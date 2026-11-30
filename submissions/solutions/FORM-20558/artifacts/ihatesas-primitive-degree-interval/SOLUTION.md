@@ -62,7 +62,7 @@ for k < n), then Sₖ(A′,j) = π⁻¹(Sₖ(A,π(j))) by induction, hence γⱼ
 All 2²⁷ = 134,217,728 order-3 dimension-3 zero patterns were enumerated (`enum3.c`,
 2.0 s): 47,792,128 are primitive and **none** has a non-interval degree set. Since γ
 and primitivity depend only on the zero pattern, this covers every nonnegative 3×3×3
-tensor. (For n ≤ 2 the degree set has at most two elements.)
+tensor. For n = 2, γⱼ ≤ (n−1)²+1 = 2, so the degree set is contained in {1,2}; for n = 1 it is {1}. The companion artifact `../ihatesas-primitive-degree-orders/orders.py` closes the order quantifier: every order-3 tensor embeds into an order-m tensor with m ≥ 3 without changing any γⱼ, and for n = 3 at order m ≥ 4 the recursion is an arbitrary monotone map on 2^[3] fixing ∅, so all 6,859 such maps were enumerated (442 primitive, none with a gap). At order 3 only pairs occur, which is the sweep above; the 6,859-map enumeration is a superset check there. Hence, for every order m ≥ 3, the answer to Question 4.2 is yes exactly for n ≤ 3.
 
 ## Extremal data
 
