@@ -8,9 +8,10 @@ Assistance: **Claude Opus 5.5** and **Claude Fable 5.2** (Claude Code)
 
 A second, separately written Lean 4 proof of the result already merged as
 `ARXM-30104/jakeybakeypants-finite-otto-quotient`. It is submitted as a **replication**
-(`replication_of`), not as a competing claim: it was developed independently and in parallel, and
-was finished at about 04:49 UTC on 2026-11-30, after the first solution was merged (04:12 UTC).
-The two files share no code.
+(`replication_of`), not as a competing claim. It was written without access to the first solution:
+our Lean file was written between about 04:14 and 04:49 UTC on 2026-11-30, after the first solution
+had been merged (04:12 UTC), which we only learned afterwards. Comparing the two files afterwards,
+they have no declaration in common and no proof text in common beyond three generic lines.
 
 ## The problem
 
