@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20141",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "Round 1 produced 1,565 challenges and allowed at most five per panellist. That forces at least 313 respondents, 74.2% of the 422 who agreed to take part. A lower turnout would make the reported count impossible.",
+  "reduction": {
+    "target": "At least 313 of 422 panellists must have answered Delphi Round 1",
+    "argument": "At most 5m submissions can come from m respondents. Thus 1,565 suggestions require m≥313, or at least 313/422≈74.2% of those who agreed. This bound is attained at the aggregate level by 313 people submitting five suggestions each. If all 422 responded, the mean number of suggestions per respondent would instead be about 3.71. These two cases both fit the totals."
+  },
+  "artifact_file": "artifacts/davegoldblatt-delphi-round1-minimum-respondents/README.md",
+  "references": [
+    "https://doi.org/10.1038/475027a",
+    "https://researchonline.lshtm.ac.uk/id/eprint/346/1/nihms312639.pdf"
+  ],
+  "payload": {
+    "scope": "This bound assumes that the limit of five applied to each eligible panelist and each counted challenge was a submitted suggestion. The actual attendance requires the response log."
+  }
+}

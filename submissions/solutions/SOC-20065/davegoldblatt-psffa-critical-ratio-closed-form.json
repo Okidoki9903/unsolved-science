@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20065",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "With λ(t)=μ(t), the PSFFA becomes dx/dτ = 1/(1+x) in operational time τ=∫μ. The exact solution is x = √((1+x₀)²+2τ) − 1: square-root growth, with no Lambert W needed.",
+  "reduction": {
+    "target": "At the critical ratio β=1 the PSFFA queue has an elementary closed form",
+    "argument": "Assuming the standard M/M/1 PSFFA form, set λ = βμ and τ(t) = ∫₀ᵗ μ(s) ds. Then dx/dτ = β − x/(1+x) = (β − (1−β)x)/(1+x).\n\nβ < 1: the equilibrium is x* = β/(1−β). Linearising there gives slope −(1−β)² in τ, so the relaxation rate in real time is μ(t)(1−β)². This rate goes to 0 as β → 1. Example: β = 1/2 gives x* = 1 and rate μ/4.\n\nβ = 1: the equation is (1+x) dx = dτ. So (1+x)² = (1+x₀)² + 2τ, and x(t) = √((1+x₀)² + 2τ(t)) − 1. The queue grows like √(2τ), with no equilibrium and no linear drift. For β > 1, dx/dτ → β − 1 as x grows, so growth is asymptotically linear.\n\nBenchmark: μ(t) = 2t and x₀ = 0, so τ = t². At t = 2, x = √9 − 1 = 2. Checking the ODE: dx/dt = 2t/√(1+2t²) = 4/3, and the right-hand side is μ/(1+x) = 4/(1+2) = 4/3."
+  },
+  "artifact_file": "artifacts/davegoldblatt-psffa-critical-ratio-closed-form/README.md",
+  "references": [
+    "https://doi.org/10.21203/rs.3.rs-3900640/v1",
+    "https://www.researchsquare.com/article/rs-3900640/latest.pdf"
+  ],
+  "payload": {
+    "scope": "Gives an elementary closed form and a verifiable instance for the boundary ratio β = 1, under the stated standard PSFFA form. It does not claim that the paper's eq. (10) is singular at β = 1 or takes any particular functional form, because the printed equation is not legible in the excerpt. It does not re-derive the paper's numerical experiments or its stability claims for β ≠ 1. If the earlier variable-ratio family includes a ratio identically equal to 1 as a member, this case is a special instance of it rather than a new result."
+  }
+}

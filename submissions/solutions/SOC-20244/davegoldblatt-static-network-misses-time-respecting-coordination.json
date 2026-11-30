@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20244",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "Two four-actor stakeholder chains with the same ties are both fully connected statically (12 of 12 ordered pairs). Once interaction order is respected, 9 versus 8 pairs can pass something onward. This makes the paper's 'temporal dynamics' critique precise for static network views. It also shows that dated, time-respecting network measures capture part of the critique, namely ordering, though not rhythm or pace.",
+  "reduction": {
+    "target": "Identical static stakeholder networks can differ in time-ordered reachability",
+    "argument": "Analytical witness with constructed data. Four stakeholders form an undirected chain A–B–C–D.\n\nStatic view: in both arrangements all 4·3 = 12 ordered pairs are reachable.\n\nArrangement 1, ties at AB=1, BC=2, CD=3. Paths must use strictly increasing times. Reachable pairs are the 6 adjacent pairs plus A→C, A→D and B→D, for 9.\n\nArrangement 2, ties at AB=1, BC=3, CD=2. Reachable pairs are the 6 adjacent pairs plus A→C and D→B, for 8. A→D, B→D, C→A and D→A all fail on order.\n\nA static network measure judges the two arrangements equivalent. Time-ordered reachability separates them (3/4 versus 2/3 of pairs), and they differ in which actors can relay information or commitments.\n\nDecision changed: on static evidence an analyst would accept the claim that the two arrangements are equivalent in coordination capacity. Order-aware evidence rejects it.\n\nThis supports the critique only against static network views. A temporal network measure, which is still a network method, recovers the difference. Frequency and pace (how often ties recur, at what interval) are not captured by reachability, so the paper's rhythm-and-pace point remains open."
+  },
+  "artifact_file": "artifacts/davegoldblatt-static-network-misses-time-respecting-coordination/README.md",
+  "references": [
+    "https://doi.org/10.1017/beq.2021.36",
+    "https://api.repository.cam.ac.uk/server/api/core/bitstreams/d81d12bd-60df-4436-a364-79e1d91ad467/content"
+  ],
+  "payload": {
+    "scope": "Formalises one strand of the paper's third critique, ordering, and shows where a dated network measure answers it and where it does not (rhythm and pace). The paper's ballet-derived structural and dyadic dimensions are not operationalised, and no real case was coded. Applying it to an empirical multi-stakeholder initiative would need dated interaction records; the paper's examples are the RSPO, FSC and MSC."
+  }
+}
