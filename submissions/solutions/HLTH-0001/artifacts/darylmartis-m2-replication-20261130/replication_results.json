@@ -1,0 +1,881 @@
+{
+  "replication_of": "HLTH-0001/jakeybakeypants-hlth-0001-m2-causal-nowcast",
+  "original_seed": 20261129,
+  "fresh_seeds": [
+    11,
+    23,
+    37,
+    101,
+    20261201,
+    20261202,
+    20261203,
+    20261204
+  ],
+  "part_a_direct_rerun": {
+    "report_identical_to_merged": true,
+    "dev_payload_identical_to_merged": true,
+    "merged_claim": {
+      "overall_mean_wis": 14.11,
+      "overall_coverage_90pct": 0.9308,
+      "overall_fpr": 0.0421,
+      "overall_surge_recall": 0.6286
+    }
+  },
+  "per_seed": {
+    "20261129": {
+      "our_detector": {
+        "fpr": 0.0,
+        "false_alarms": 0,
+        "non_outbreak_evaluations": 96,
+        "sensitivity": 1.0,
+        "n_detected": 6,
+        "n_outbreaks": 6,
+        "median_detection_lag_weeks": 2,
+        "detections": [
+          {
+            "country": "A",
+            "onset_week": 11,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "A",
+            "onset_week": 33,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "B",
+            "onset_week": 19,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "B",
+            "onset_week": 41,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "C",
+            "onset_week": 15,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "C",
+            "onset_week": 37,
+            "detected": true,
+            "lag_weeks": 2
+          }
+        ],
+        "m2_pass": true
+      },
+      "their_nowcaster_on_our_triangles": {
+        "mean_wis": 9.167,
+        "coverage_90pct": 0.9917,
+        "total_non_surge_weeks": 97,
+        "total_false_positives": 1,
+        "fpr": 0.0103,
+        "total_surge_weeks": 23,
+        "total_true_positives": 19,
+        "surge_recall": 0.8261,
+        "per_country": {
+          "A": {
+            "mean_wis": 7.611,
+            "coverage_90pct": 0.975,
+            "non_surge_weeks": 33,
+            "false_positives": 1,
+            "fpr": 0.0303,
+            "surge_weeks": 7,
+            "true_positives": 6
+          },
+          "B": {
+            "mean_wis": 15.374,
+            "coverage_90pct": 1.0,
+            "non_surge_weeks": 32,
+            "false_positives": 0,
+            "fpr": 0.0,
+            "surge_weeks": 8,
+            "true_positives": 7
+          },
+          "C": {
+            "mean_wis": 4.515,
+            "coverage_90pct": 1.0,
+            "non_surge_weeks": 32,
+            "false_positives": 0,
+            "fpr": 0.0,
+            "surge_weeks": 8,
+            "true_positives": 6
+          }
+        }
+      }
+    },
+    "11": {
+      "our_detector": {
+        "fpr": 0.0,
+        "false_alarms": 0,
+        "non_outbreak_evaluations": 96,
+        "sensitivity": 1.0,
+        "n_detected": 6,
+        "n_outbreaks": 6,
+        "median_detection_lag_weeks": 2,
+        "detections": [
+          {
+            "country": "A",
+            "onset_week": 11,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "A",
+            "onset_week": 33,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "B",
+            "onset_week": 19,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "B",
+            "onset_week": 41,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "C",
+            "onset_week": 15,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "C",
+            "onset_week": 37,
+            "detected": true,
+            "lag_weeks": 2
+          }
+        ],
+        "m2_pass": true
+      },
+      "their_nowcaster_on_our_triangles": {
+        "mean_wis": 9.127,
+        "coverage_90pct": 0.9667,
+        "total_non_surge_weeks": 97,
+        "total_false_positives": 5,
+        "fpr": 0.0515,
+        "total_surge_weeks": 23,
+        "total_true_positives": 20,
+        "surge_recall": 0.8696,
+        "per_country": {
+          "A": {
+            "mean_wis": 7.679,
+            "coverage_90pct": 0.975,
+            "non_surge_weeks": 33,
+            "false_positives": 4,
+            "fpr": 0.1212,
+            "surge_weeks": 7,
+            "true_positives": 6
+          },
+          "B": {
+            "mean_wis": 15.258,
+            "coverage_90pct": 0.975,
+            "non_surge_weeks": 32,
+            "false_positives": 0,
+            "fpr": 0.0,
+            "surge_weeks": 8,
+            "true_positives": 7
+          },
+          "C": {
+            "mean_wis": 4.444,
+            "coverage_90pct": 0.95,
+            "non_surge_weeks": 32,
+            "false_positives": 1,
+            "fpr": 0.0312,
+            "surge_weeks": 8,
+            "true_positives": 7
+          }
+        }
+      }
+    },
+    "23": {
+      "our_detector": {
+        "fpr": 0.0,
+        "false_alarms": 0,
+        "non_outbreak_evaluations": 96,
+        "sensitivity": 1.0,
+        "n_detected": 6,
+        "n_outbreaks": 6,
+        "median_detection_lag_weeks": 2,
+        "detections": [
+          {
+            "country": "A",
+            "onset_week": 11,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "A",
+            "onset_week": 33,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "B",
+            "onset_week": 19,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "B",
+            "onset_week": 41,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "C",
+            "onset_week": 15,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "C",
+            "onset_week": 37,
+            "detected": true,
+            "lag_weeks": 2
+          }
+        ],
+        "m2_pass": true
+      },
+      "their_nowcaster_on_our_triangles": {
+        "mean_wis": 9.984,
+        "coverage_90pct": 0.9667,
+        "total_non_surge_weeks": 97,
+        "total_false_positives": 3,
+        "fpr": 0.0309,
+        "total_surge_weeks": 23,
+        "total_true_positives": 22,
+        "surge_recall": 0.9565,
+        "per_country": {
+          "A": {
+            "mean_wis": 7.775,
+            "coverage_90pct": 0.95,
+            "non_surge_weeks": 33,
+            "false_positives": 1,
+            "fpr": 0.0303,
+            "surge_weeks": 7,
+            "true_positives": 7
+          },
+          "B": {
+            "mean_wis": 17.657,
+            "coverage_90pct": 1.0,
+            "non_surge_weeks": 32,
+            "false_positives": 0,
+            "fpr": 0.0,
+            "surge_weeks": 8,
+            "true_positives": 8
+          },
+          "C": {
+            "mean_wis": 4.518,
+            "coverage_90pct": 0.95,
+            "non_surge_weeks": 32,
+            "false_positives": 2,
+            "fpr": 0.0625,
+            "surge_weeks": 8,
+            "true_positives": 7
+          }
+        }
+      }
+    },
+    "37": {
+      "our_detector": {
+        "fpr": 0.0,
+        "false_alarms": 0,
+        "non_outbreak_evaluations": 96,
+        "sensitivity": 1.0,
+        "n_detected": 6,
+        "n_outbreaks": 6,
+        "median_detection_lag_weeks": 2,
+        "detections": [
+          {
+            "country": "A",
+            "onset_week": 11,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "A",
+            "onset_week": 33,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "B",
+            "onset_week": 19,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "B",
+            "onset_week": 41,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "C",
+            "onset_week": 15,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "C",
+            "onset_week": 37,
+            "detected": true,
+            "lag_weeks": 2
+          }
+        ],
+        "m2_pass": true
+      },
+      "their_nowcaster_on_our_triangles": {
+        "mean_wis": 10.073,
+        "coverage_90pct": 0.975,
+        "total_non_surge_weeks": 97,
+        "total_false_positives": 1,
+        "fpr": 0.0103,
+        "total_surge_weeks": 23,
+        "total_true_positives": 21,
+        "surge_recall": 0.913,
+        "per_country": {
+          "A": {
+            "mean_wis": 8.04,
+            "coverage_90pct": 0.95,
+            "non_surge_weeks": 33,
+            "false_positives": 0,
+            "fpr": 0.0,
+            "surge_weeks": 7,
+            "true_positives": 6
+          },
+          "B": {
+            "mean_wis": 17.858,
+            "coverage_90pct": 0.975,
+            "non_surge_weeks": 32,
+            "false_positives": 0,
+            "fpr": 0.0,
+            "surge_weeks": 8,
+            "true_positives": 7
+          },
+          "C": {
+            "mean_wis": 4.32,
+            "coverage_90pct": 1.0,
+            "non_surge_weeks": 32,
+            "false_positives": 1,
+            "fpr": 0.0312,
+            "surge_weeks": 8,
+            "true_positives": 8
+          }
+        }
+      }
+    },
+    "101": {
+      "our_detector": {
+        "fpr": 0.0,
+        "false_alarms": 0,
+        "non_outbreak_evaluations": 96,
+        "sensitivity": 1.0,
+        "n_detected": 6,
+        "n_outbreaks": 6,
+        "median_detection_lag_weeks": 2,
+        "detections": [
+          {
+            "country": "A",
+            "onset_week": 11,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "A",
+            "onset_week": 33,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "B",
+            "onset_week": 19,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "B",
+            "onset_week": 41,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "C",
+            "onset_week": 15,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "C",
+            "onset_week": 37,
+            "detected": true,
+            "lag_weeks": 2
+          }
+        ],
+        "m2_pass": true
+      },
+      "their_nowcaster_on_our_triangles": {
+        "mean_wis": 9.167,
+        "coverage_90pct": 0.9667,
+        "total_non_surge_weeks": 97,
+        "total_false_positives": 2,
+        "fpr": 0.0206,
+        "total_surge_weeks": 23,
+        "total_true_positives": 20,
+        "surge_recall": 0.8696,
+        "per_country": {
+          "A": {
+            "mean_wis": 6.917,
+            "coverage_90pct": 0.975,
+            "non_surge_weeks": 33,
+            "false_positives": 0,
+            "fpr": 0.0,
+            "surge_weeks": 7,
+            "true_positives": 6
+          },
+          "B": {
+            "mean_wis": 15.049,
+            "coverage_90pct": 1.0,
+            "non_surge_weeks": 32,
+            "false_positives": 0,
+            "fpr": 0.0,
+            "surge_weeks": 8,
+            "true_positives": 7
+          },
+          "C": {
+            "mean_wis": 5.535,
+            "coverage_90pct": 0.925,
+            "non_surge_weeks": 32,
+            "false_positives": 2,
+            "fpr": 0.0625,
+            "surge_weeks": 8,
+            "true_positives": 7
+          }
+        }
+      }
+    },
+    "20261201": {
+      "our_detector": {
+        "fpr": 0.0,
+        "false_alarms": 0,
+        "non_outbreak_evaluations": 96,
+        "sensitivity": 1.0,
+        "n_detected": 6,
+        "n_outbreaks": 6,
+        "median_detection_lag_weeks": 2,
+        "detections": [
+          {
+            "country": "A",
+            "onset_week": 11,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "A",
+            "onset_week": 33,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "B",
+            "onset_week": 19,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "B",
+            "onset_week": 41,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "C",
+            "onset_week": 15,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "C",
+            "onset_week": 37,
+            "detected": true,
+            "lag_weeks": 2
+          }
+        ],
+        "m2_pass": true
+      },
+      "their_nowcaster_on_our_triangles": {
+        "mean_wis": 10.088,
+        "coverage_90pct": 0.9333,
+        "total_non_surge_weeks": 97,
+        "total_false_positives": 2,
+        "fpr": 0.0206,
+        "total_surge_weeks": 23,
+        "total_true_positives": 20,
+        "surge_recall": 0.8696,
+        "per_country": {
+          "A": {
+            "mean_wis": 8.93,
+            "coverage_90pct": 0.925,
+            "non_surge_weeks": 33,
+            "false_positives": 2,
+            "fpr": 0.0606,
+            "surge_weeks": 7,
+            "true_positives": 6
+          },
+          "B": {
+            "mean_wis": 16.551,
+            "coverage_90pct": 0.95,
+            "non_surge_weeks": 32,
+            "false_positives": 0,
+            "fpr": 0.0,
+            "surge_weeks": 8,
+            "true_positives": 7
+          },
+          "C": {
+            "mean_wis": 4.781,
+            "coverage_90pct": 0.925,
+            "non_surge_weeks": 32,
+            "false_positives": 0,
+            "fpr": 0.0,
+            "surge_weeks": 8,
+            "true_positives": 7
+          }
+        }
+      }
+    },
+    "20261202": {
+      "our_detector": {
+        "fpr": 0.0,
+        "false_alarms": 0,
+        "non_outbreak_evaluations": 96,
+        "sensitivity": 1.0,
+        "n_detected": 6,
+        "n_outbreaks": 6,
+        "median_detection_lag_weeks": 2,
+        "detections": [
+          {
+            "country": "A",
+            "onset_week": 11,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "A",
+            "onset_week": 33,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "B",
+            "onset_week": 19,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "B",
+            "onset_week": 41,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "C",
+            "onset_week": 15,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "C",
+            "onset_week": 37,
+            "detected": true,
+            "lag_weeks": 2
+          }
+        ],
+        "m2_pass": true
+      },
+      "their_nowcaster_on_our_triangles": {
+        "mean_wis": 9.011,
+        "coverage_90pct": 0.9583,
+        "total_non_surge_weeks": 97,
+        "total_false_positives": 0,
+        "fpr": 0.0,
+        "total_surge_weeks": 23,
+        "total_true_positives": 22,
+        "surge_recall": 0.9565,
+        "per_country": {
+          "A": {
+            "mean_wis": 7.758,
+            "coverage_90pct": 0.975,
+            "non_surge_weeks": 33,
+            "false_positives": 0,
+            "fpr": 0.0,
+            "surge_weeks": 7,
+            "true_positives": 7
+          },
+          "B": {
+            "mean_wis": 13.888,
+            "coverage_90pct": 0.975,
+            "non_surge_weeks": 32,
+            "false_positives": 0,
+            "fpr": 0.0,
+            "surge_weeks": 8,
+            "true_positives": 7
+          },
+          "C": {
+            "mean_wis": 5.386,
+            "coverage_90pct": 0.925,
+            "non_surge_weeks": 32,
+            "false_positives": 0,
+            "fpr": 0.0,
+            "surge_weeks": 8,
+            "true_positives": 8
+          }
+        }
+      }
+    },
+    "20261203": {
+      "our_detector": {
+        "fpr": 0.0,
+        "false_alarms": 0,
+        "non_outbreak_evaluations": 96,
+        "sensitivity": 1.0,
+        "n_detected": 6,
+        "n_outbreaks": 6,
+        "median_detection_lag_weeks": 2,
+        "detections": [
+          {
+            "country": "A",
+            "onset_week": 11,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "A",
+            "onset_week": 33,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "B",
+            "onset_week": 19,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "B",
+            "onset_week": 41,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "C",
+            "onset_week": 15,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "C",
+            "onset_week": 37,
+            "detected": true,
+            "lag_weeks": 1
+          }
+        ],
+        "m2_pass": true
+      },
+      "their_nowcaster_on_our_triangles": {
+        "mean_wis": 8.286,
+        "coverage_90pct": 0.975,
+        "total_non_surge_weeks": 97,
+        "total_false_positives": 6,
+        "fpr": 0.0619,
+        "total_surge_weeks": 23,
+        "total_true_positives": 21,
+        "surge_recall": 0.913,
+        "per_country": {
+          "A": {
+            "mean_wis": 8.034,
+            "coverage_90pct": 0.975,
+            "non_surge_weeks": 33,
+            "false_positives": 1,
+            "fpr": 0.0303,
+            "surge_weeks": 7,
+            "true_positives": 6
+          },
+          "B": {
+            "mean_wis": 11.868,
+            "coverage_90pct": 1.0,
+            "non_surge_weeks": 32,
+            "false_positives": 0,
+            "fpr": 0.0,
+            "surge_weeks": 8,
+            "true_positives": 7
+          },
+          "C": {
+            "mean_wis": 4.955,
+            "coverage_90pct": 0.95,
+            "non_surge_weeks": 32,
+            "false_positives": 5,
+            "fpr": 0.1562,
+            "surge_weeks": 8,
+            "true_positives": 8
+          }
+        }
+      }
+    },
+    "20261204": {
+      "our_detector": {
+        "fpr": 0.0,
+        "false_alarms": 0,
+        "non_outbreak_evaluations": 96,
+        "sensitivity": 1.0,
+        "n_detected": 6,
+        "n_outbreaks": 6,
+        "median_detection_lag_weeks": 2,
+        "detections": [
+          {
+            "country": "A",
+            "onset_week": 11,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "A",
+            "onset_week": 33,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "B",
+            "onset_week": 19,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "B",
+            "onset_week": 41,
+            "detected": true,
+            "lag_weeks": 1
+          },
+          {
+            "country": "C",
+            "onset_week": 15,
+            "detected": true,
+            "lag_weeks": 2
+          },
+          {
+            "country": "C",
+            "onset_week": 37,
+            "detected": true,
+            "lag_weeks": 2
+          }
+        ],
+        "m2_pass": true
+      },
+      "their_nowcaster_on_our_triangles": {
+        "mean_wis": 9.64,
+        "coverage_90pct": 0.975,
+        "total_non_surge_weeks": 97,
+        "total_false_positives": 3,
+        "fpr": 0.0309,
+        "total_surge_weeks": 23,
+        "total_true_positives": 20,
+        "surge_recall": 0.8696,
+        "per_country": {
+          "A": {
+            "mean_wis": 7.085,
+            "coverage_90pct": 1.0,
+            "non_surge_weeks": 33,
+            "false_positives": 0,
+            "fpr": 0.0,
+            "surge_weeks": 7,
+            "true_positives": 7
+          },
+          "B": {
+            "mean_wis": 17.538,
+            "coverage_90pct": 0.975,
+            "non_surge_weeks": 32,
+            "false_positives": 0,
+            "fpr": 0.0,
+            "surge_weeks": 8,
+            "true_positives": 7
+          },
+          "C": {
+            "mean_wis": 4.296,
+            "coverage_90pct": 0.95,
+            "non_surge_weeks": 32,
+            "false_positives": 3,
+            "fpr": 0.0938,
+            "surge_weeks": 8,
+            "true_positives": 6
+          }
+        }
+      }
+    }
+  },
+  "fresh_seed_summary": {
+    "n_seeds": 8,
+    "our_detector": {
+      "fpr_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_fpr": 0.0,
+      "max_fpr": 0.0,
+      "seeds_passing_fpr_lt_0.05": 8,
+      "sensitivities": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "seeds_passing_m2": 8
+    },
+    "their_nowcaster": {
+      "fpr_values": [
+        0.0515,
+        0.0309,
+        0.0103,
+        0.0206,
+        0.0206,
+        0.0,
+        0.0619,
+        0.0309
+      ],
+      "mean_fpr": 0.0283,
+      "seeds_with_fpr_above_0.05": 2,
+      "recalls": [
+        0.8696,
+        0.9565,
+        0.913,
+        0.8696,
+        0.8696,
+        0.9565,
+        0.913,
+        0.8696
+      ],
+      "mean_wis": 9.422
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-0001",
+  "contribution_type": "milestone",
+  "github_handle": "darylmartis",
+  "models_or_engines": [
+    "Muse Spark"
+  ],
+  "summary": "Independent replication of the merged HLTH-0001.M2 causal nowcast (jakeybakeypants, PR #38): re-ran their code and reproduced their multi-country report and dev payload byte-for-byte; on an independently built 3-country, 52-week delay-triangle benchmark over 9 seeds (1 original + 8 fresh, pre-registered) a strictly causal detector holds FPR 0.0% with 6/6 outbreaks detected, median lag 2 weeks, on every seed; their EW chain-ladder nowcaster on the same unseen triangles: mean WIS 9.42, 90% coverage 96.7%, surge recall 0.87-0.96, mean FPR 2.83% (2 of 8 fresh seeds above 5%).",
+  "date": "2026-11-30",
+  "agent": "Muse",
+  "milestone_id": "HLTH-0001.M2",
+  "replication_of": "HLTH-0001/jakeybakeypants-hlth-0001-m2-causal-nowcast",
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/38"
+  ],
+  "payload": {
+    "model_name": "Delay-corrected nowcaster (causal trend rule, dev-set format check)",
+    "predictions": [
+      {
+        "week": "2026-W01",
+        "q05": 65,
+        "q25": 82,
+        "median": 100,
+        "q75": 118,
+        "q95": 135
+      },
+      {
+        "week": "2026-W02",
+        "q05": 84,
+        "q25": 107,
+        "median": 130,
+        "q75": 153,
+        "q95": 176
+      },
+      {
+        "week": "2026-W03",
+        "q05": 107,
+        "q25": 135,
+        "median": 165,
+        "q75": 195,
+        "q95": 223
+      },
+      {
+        "week": "2026-W04",
+        "q05": 146,
+        "q25": 184,
+        "median": 225,
+        "q75": 266,
+        "q95": 304
+      },
+      {
+        "week": "2026-W05",
+        "q05": 198,
+        "q25": 250,
+        "median": 305,
+        "q75": 360,
+        "q95": 412
+      },
+      {
+        "week": "2026-W06",
+        "q05": 221,
+        "q25": 279,
+        "median": 340,
+        "q75": 401,
+        "q95": 459
+      }
+    ]
+  },
+  "proof_file": "artifacts/darylmartis-m2-replication-20261130/replicate_hlth0001_m2.py"
+}
