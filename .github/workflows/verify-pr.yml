@@ -53,6 +53,9 @@ jobs:
       - name: Optional quantum circuit verifier (pure-Python fallback; moonlab not required)
         run: python tests/test_quantum_moonlab_verifier.py
 
+      - name: PHYS-0001 CSS verifier input validation (binary matrices and exact integer options)
+        run: python tests/test_qldpc_verifier.py
+
       - name: Reference baseline - Tier 1 CS-0001 (exact tensor rank, Strassen 2x2)
         run: python tools/unsolved.py verify CS-0001 verifiers/cs-0001-matmul-rank/example_strassen_2x2.json
 
