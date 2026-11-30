@@ -49,4 +49,5 @@ if __name__ == '__main__':
     if len(sys.argv) == 3:
         assert rows == extract(*sys.argv[1:])
     pooled, overlap, me, within = compute(rows)
-    assert 0 < within < 1 and 0 < me <= pooled[0]
+    assert pooled == [1878, 1066, 117232, 29375]
+    assert overlap == 106 and me == 1836 and round(float(100*within),3) == 30.839
