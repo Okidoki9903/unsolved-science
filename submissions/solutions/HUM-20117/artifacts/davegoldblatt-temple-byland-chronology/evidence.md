@@ -1,6 +1,6 @@
 # A date substitution that reverses apparent architectural priority
 
-Malcolm Thurlby argues for early connections to northern French Gothic outside the Cistercian order. His southern examples include the nave of the Templar church in London, which he dates before 1161. A catalog can reproduce the word “early” while accidentally replacing this fabric date with the date of a liturgical act. [Thurlby](https://doi.org/10.1484/J.NMS.5.131515)
+Malcolm Thurlby argues for early connections to northern French Gothic outside the Cistercian order. His southern examples include the circular nave (the Round) of the Templar church in London, which he dates before 1161. A catalog can reproduce the word “early” while accidentally replacing this fabric date with the date of a liturgical act. [Thurlby](https://doi.org/10.1484/J.NMS.5.131515)
 
 | Site and phase | Event or claim | How to use the date |
 |---|---|---|
