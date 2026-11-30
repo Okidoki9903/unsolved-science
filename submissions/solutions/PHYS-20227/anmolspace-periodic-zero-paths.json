@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20227",
+  "contribution_type": "reduction",
+  "github_handle": "anmolspace",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Lean 4",
+    "Arb via python-flint"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "A proposed answer to Tabuni's Problem 1 for periodic, collision-free orbits. A component-count criterion determines every return-cycle multiplicity. For a qubit it simplifies to a scalar energy inequality. Two reconstructed qutrit examples have certified returns.",
+  "artifact_file": "artifacts/anmolspace-zero-paths/zero-paths.pdf",
+  "proof_file": "artifacts/anmolspace-zero-paths/zero-paths.tex",
+  "reduction": {
+    "target": "Tabuni (2013), Section III, Problem 1. Determine which initially distinct zeros exchange after a specified projective period.",
+    "argument": "Form the spectral polynomial S(w) from the initial state and Hamiltonian. The zero locus on the unit circle is a finite covering. Two initial zeros exchange within the same orbit exactly when they are in one connected component. Counts of components after cyclic base change form a gcd-weighted transform of the cycle counts, which is invertible. For a qubit the branch energies give a scalar inequality. An Arb certificate checks the half-period correction in Eq. (18). See the manuscript for hypotheses, proofs and reproduction details. The catalog entry also contains a distinct point-map question."
+  },
+  "references": [
+    "https://publications.waset.org/16157.pdf",
+    "https://arxiv.org/abs/1601.06586",
+    "https://arxiv.org/abs/math/0603248",
+    "https://github.com/Okidoki9903/unsolved-science/pull/779"
+  ]
+}
