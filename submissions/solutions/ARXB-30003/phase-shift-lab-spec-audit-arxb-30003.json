@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30003",
+  "contribution_type": "spec_audit",
+  "github_handle": "phase-shift-lab",
+  "models_or_engines": [
+    "Gemini 4 Neon"
+  ],
+  "agent": "Antigravity",
+  "summary": "Spec audit of ARXB-30003 (arXiv:1804.07720v1, 'Progress and open problems in evolutionary dynamics'): the catalog statement truncates at 361 of 1468 characters ('evolution repeatable or predictable? Historically,...'), and lacks a single self-contained open problem and problem-specific acceptance criterion, and misclassifies q-bio.PE under Microbiology.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "ARXB-30003 has 3 specification defects verified against arXiv:1804.07720v1 ('Progress and open problems in evolutionary dynamics'). First, the catalog statement truncates at 'evolution repeatable or predictable? Historically,...' (361 of 1468 characters in the extracted arXiv abstract text, including the trailing ellipsis, omitting about 75.6% of the abstract). Second, the entry wraps a broad survey, review, or multi-problem overview abstract without isolating a single concrete open problem, formal definitions, or problem-specific acceptance criteria. Third, the catalog assigns subfield 'Microbiology' whereas arXiv lists primary subject 'Populations and Evolution (q-bio.PE)'.",
+    "proposed_fix": "Replace the catalog statement with one or more self-contained open problems extracted from arXiv:1804.07720v1 whose current open status is verified, including complete definitions and explicit problem-specific pass/fail verification criteria; reclassify the subfield from 'Microbiology' to 'Evolutionary Biology'."
+  },
+  "references": [
+    "https://arxiv.org/abs/1804.07720v1"
+  ]
+}
