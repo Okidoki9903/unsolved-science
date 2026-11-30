@@ -1,4 +1,4 @@
-Separable permutation Möbius extrema through length 13
+Separable permutation Möbius extrema through length 14
 ARXM-30043, a finite reduction of the open question in Section 5.1
 
 Let M(N) be the maximum signed value of μ(σ,π) over nonempty σ ≤ π
@@ -6,9 +6,9 @@ in the permutation-pattern poset, with π separable and |π|=N. In the
 Strathprints manuscript of Burstein, Jelínek, Jelínková and Steingrímsson's
 paper, Conjecture 30 gives M(N) = max_k binom(N−1−k,k), over integers
 0 ≤ 2k ≤ N−1. The paper reports checking this through N=10. We
-extend the exhaustive check to N=13. In the same range the maximum
+extend the exhaustive check to N=14. In the same range the maximum
 absolute value also equals the displayed maximum. The computation
-leaves the conjecture for N≥14 open.
+leaves the conjecture for N≥15 open.
 
 1. Coverage of upper permutations
 
@@ -64,7 +64,7 @@ removes this optimization.
 3. Reproduction and checks
 
   g++ -O3 -std=c++17 census.cpp -o census
-  ./census 13 > reproduced.csv
+  ./census 14 > reproduced.csv
   diff -u <(cut -d, -f1-8 census.csv) <(cut -d, -f1-8 reproduced.csv)
   python3 crosscheck.py
 
@@ -75,7 +75,7 @@ maxima over every separable upper permutation through length 6, checks
 the exact Möbius value of every witness in census.csv, and verifies
 the wedge formula below through length 20. See the CSV for all exact
 counts, maxima, and witnesses. The search may take several minutes
-and uses around 150 MB of memory at length 13.
+and uses around 700 MB of memory at length 14.
 
 A separate C++ program implements incidence inversion for the whole
 poset through length 12. It inserts the largest entry in every
