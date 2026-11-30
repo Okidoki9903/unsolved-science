@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21721",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Nisar–Bhatti answer Dudek's question via semi-neutral BCK-algebras; the subalgebra and ideal versions of the question must be separated.",
+  "spec_issue": {
+    "loophole": "The catalog lists this paper as an open frontier, but it claims to solve Dudek's open problem: 'describe the class of BCK-algebras in which every subset containing o is a subalgebra (an ideal)' (page 1). Its answer is semi-neutral BCK-algebras, built from semi-neutral elements y with y*x = y and x*y = x for all x ≠ y (as used in the proof of Lemma 1, page 6). The excerpts show only that this class has the property. The parenthetical question has two readings (subalgebra, ideal), and the paper's own Example 3 shows that these do not coincide.",
+    "proposed_fix": "Input: a BCK-algebra X. Verify the paper's claim that if every nonzero element is semi-neutral (x*y = x for all x ≠ y), then every subset containing o is both a subalgebra and an ideal (Lemmas 1–2, pages 1 and 6). Then determine, for each reading of Dudek's question separately, whether semi-neutrality is also necessary. Success means an if-and-only-if characterization for the ideal version and a correct, separate statement for the subalgebra version. Example 3 (page 5) separates the two readings. Its table gives a*b = o and b*a = a, so a is not semi-neutral. Yet every product x*y lies in {o, x, a}, with a arising only as b*a, so every subset containing o is closed under *. However, {o,a} is not an ideal, because b*a = a ∈ {o,a} while b ∉ {o,a}. So semi-neutrality cannot be necessary for the subalgebra version."
+  },
+  "artifact_file": "artifacts/davegoldblatt-semi-neutral-bck-subsets-ideals-vs-subalgebras/source_check.py",
+  "references": [
+    "https://openalex.org/W314907002",
+    "https://www.koreascience.or.kr:443/article/JAKO200517317985901.pdf"
+  ]
+}

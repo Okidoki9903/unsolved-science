@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21245",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Ramm's Problem 1: does a continuous, polynomially bounded planar f that is integrable on every line and has zero integral over every line vanish?",
+  "spec_issue": {
+    "loophole": "The catalog gives only a generic 'open problems in analysis' label. The source poses several distinct questions. Problem 1 (§1, p. 1) is a precisely stated injectivity question for the classical planar Radon transform under growth hypotheses (2)–(4).",
+    "proposed_fix": "Input: a continuous f on R² satisfying three conditions. (2) f is in L¹ of every line α·x = p. (3) |f(x)| ≤ c(1+|x|^m) for some constants c > 0 and m ≥ 0. (4) The integral of f over every line equals 0. Settle Ramm's Problem 1 (p. 1): either prove that f ≡ 0, or exhibit a nonzero continuous f satisfying all of (2)–(4) simultaneously. A uniqueness proof that assumes f has compact support or rapid decay does not answer the question, because (3) explicitly allows polynomial growth. Conversely, f ≡ 1 satisfies (3) with m = 0 but fails (2), since it is not integrable on lines, so it is not an admissible test case."
+  },
+  "artifact_file": "artifacts/davegoldblatt-radon-injectivity-polynomial-growth/source_check.py",
+  "references": [
+    "https://openalex.org/W2469376017",
+    "https://www.math.ksu.edu/~ramm/papers/547.pdf"
+  ]
+}

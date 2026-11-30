@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21983",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Question 2.13: is E_3(Λ) bounded by |Λ|^(3+ε) for every finite set Λ on the circle or parabola, without any separation hypothesis?",
+  "spec_issue": {
+    "loophole": "The catalog treats the whole paper as open, but its main result (Theorem 1.1, the l^2 decoupling inequality) is proved. A genuinely open item is the explicitly posed Question 2.13 on page 10, which the paper answers only for well-separated point sets.",
+    "proposed_fix": "Scope the task to Question 2.13 (page 10): for S the unit circle S^1 or the truncated parabola P^1, decide whether every finite Λ ⊂ S satisfies E_3(Λ) ≤ C_ε |Λ|^(3+ε) for each ε > 0, where E_3 is the additive energy defined in the paper's Section 2 (the excerpt does not restate the definition, so take it from there). Success is a proof valid for arbitrary finite Λ with a constant depending only on ε, or an explicit family of point sets that violates the bound. A proof covering only sets whose points are |Λ|^(-C)-separated is insufficient, because page 10 says that case already follows from Theorem 2.2. The test case is Question 2.14, lattice points on the circle of radius N^(1/2): after rescaling they are only N^(-1/2)-separated while their number is far smaller than any power of N, so Theorem 2.2 does not reach them."
+  },
+  "artifact_file": "artifacts/davegoldblatt-circle-e3-energy-question-2-13/source_check.py",
+  "references": [
+    "https://doi.org/10.4007/annals.2015.182.1.9",
+    "https://arxiv.org/pdf/1403.5335"
+  ]
+}
