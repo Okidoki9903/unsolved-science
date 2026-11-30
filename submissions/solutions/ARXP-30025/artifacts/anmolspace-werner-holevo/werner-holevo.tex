@@ -15,12 +15,12 @@
 \begin{center}
 {\LARGE\bfseries Two copies of the qutrit Werner--Holevo channel}\par
 \vspace{0.45em}
-{\large Local stability and the global output-norm crossover}\par
+{\large A proof of the predicted optimizer transition}\par
 \vspace{0.3em}
-Research draft for independent review \quad $\cdot$ \quad 30 November 2026
+Research draft by anmolspace with OpenAI Codex \quad $\cdot$ \quad 30 November 2026
 \end{center}
 
-\textbf{Abstract.} For two copies of the qutrit Werner--Holevo channel we determine which inputs maximize the output Schatten $p$-norm for every $p>1$. Product inputs give way to maximally entangled inputs at the crossing of their two known norm curves, $p_*\approx4.782311240207$. The maximally entangled orbit becomes locally maximizing earlier, at $p>3$, and is a saddle at $p=3$. The global upper bound uses a one-parameter reduction, a degree-six Hermite majorant at $p_*$ and a rational certificate. The classification addresses the Werner--Holevo case of Ruskai's Problem~8.
+\textbf{Abstract.} In 2002, R.~F. Werner and A.~S. Holevo predicted that the input maximizing the output Schatten $p$-norm for two copies of their qutrit channel switches from a product state to a maximally entangled state at $p_*\approx4.7823$. We prove their prediction for every finite $p>1$, including the equality cases. At $p_*$ both families attain the maximum and every partially entangled pure input falls strictly below it. The maximally entangled orbit becomes locally maximizing for $p>3$ and is a saddle at $p=3$. The proof uses a one-parameter reduction and a certified polynomial upper bound.
 
 \section{Statement and comparison with earlier work}
 Write $\wh(X)=(\Tr(X)I-X^T)/2$ on $3\times3$ matrices, and $\rho_\psi=(\wh\otimes\wh)(|\psi\rangle\langle\psi|)$. The probabilities in the Schmidt decomposition of a two-qutrit pure state are denoted $\lambda_1,\lambda_2,\lambda_3$. Set $a=1/3$, $b=4/3$ and $F_p(\lambda)=\Tr[(4\rho_\psi)^p]$. All norms below are Schatten norms.
@@ -37,7 +37,7 @@ For $1<p<\infty$, the maximum of $F_p$ equals $\max\{4,b^p+8a^p\}$. The equation
 The maximal output norm over all states is $\tfrac14\max\{4,b^p+8a^p\}^{1/p}$. Among pure inputs the maximally entangled orbit is a strict local minimum transverse to the orbit for $1<p<3$, a saddle at $p=3$, and a strict local maximum transverse to the orbit for $p>3$.
 \end{theorem}
 
-Werner and Holevo computed the two candidate values and obtained the violation of multiplicativity by comparing them above their crossing. They plotted the full output landscape at $p=4,5$ \cite{wh}. Datta proved multiplicativity for $1\leq p\leq2$ in arbitrary dimensions \cite{datta}. Ruskai reports a critical-point result and Shor's numerical evidence for a local transition at three \cite{ruskai}. The issue addressed here is the upper bound against \emph{every} input at all exponents and the local behavior at equality. Ruskai also asks about a broader class of sub-unitary channels, which would require a separate classification.
+Werner and Holevo explicitly stated that the maximizing input switches at the crossing and supported this prediction with plots over the Schmidt probabilities at $p=4,5$. They had already proved failure of multiplicativity above the crossing by comparing the two inputs \cite{wh}. Datta proved multiplicativity for $1\leq p\leq2$ in arbitrary dimensions \cite{datta}. M\"uller proved a related theorem for operator-convex trace functions on the same two-copy qutrit channel \cite{muller}. Nathanson and Ruskai identified the maximally entangled critical points \cite{nathanson}. Ruskai also credited Shor's numerical evidence for the local transition at three \cite{ruskai}. The contribution here is the upper bound for \emph{every} input across the full exponent range and the local classification including equality. This settles the Werner--Holevo case of Ruskai's broader Problem~8.
 
 \newpage
 \section{The spectrum and the local transition}
@@ -135,11 +135,13 @@ For finite $p>1$ the same global equality classification holds over all density 
 The pure local maximum for $p>3$ also persists among mixed inputs. To see this, diagonalize a nearby input as $\sum_j w_j|v_j\rangle\langle v_j|$ with $w_1$ largest. As the input tends to a fixed maximally entangled pure state, $w_1\to1$ and the ray of $v_1$ tends to that state. Average the pure vectors $\sum_j\epsilon_j\sqrt{w_j}v_j$ over independent symmetric signs. Their projectors average to the given input, and all these vectors tend uniformly in ray distance to the same state. The pure-state local bound applies to all of them, and convexity gives the mixed-state bound. This finishes the proof of Theorem~\ref{th:main}.
 
 \paragraph{Verification and scope.}
-The file \texttt{SpectralIdentities.lean} checks the characteristic-polynomial identity, the cubic moment, a Schmidt perturbation identity and the residual factorization in Lean~4.36.0. The rational certificate checks the inequalities in Section~5 and independently constructs the channel output using its antisymmetric Kraus matrices for 19 integer amplitude triples. It checks moments one through six on these examples. The analytic arguments about divided differences, Hermite interpolation and zeros of exponential sums are given in the text. The result concerns two uses of a specified three-dimensional channel.
+The file \texttt{SpectralIdentities.lean} checks four polynomial identities in Lean~4.36.0. The rational certificate checks Section~5 and moments one through six for 19 direct Kraus-matrix outputs. A separate implementation, \texttt{crosscheck\_crossover.py} (python-flint 0.8.0), uses the spectrum on $(x,y,y)$ directly. It consists of $x$ three times, $y$ four times and the two roots of $z^2-(2-x)z+4y^2$, obtained by dividing $P(z)$ by $z-x$. The script interpolates the residual cubic from four interior values in the Bernstein basis. All four coefficients exceed five by interval arithmetic, independently certifying positivity on $[0,1]$. The analytic steps are proved in the text.
 
 \begin{thebibliography}{9}
 \bibitem{wh} R.~F. Werner and A.~S. Holevo, \emph{Counterexample to an additivity conjecture for output purity of quantum channels}, J. Math. Phys. \textbf{43}, 4353--4357 (2002). \href{https://arxiv.org/abs/quant-ph/0203003}{arXiv:quant-ph/0203003}. See the Schmidt reduction and the figures at $p=4,5$.
 \bibitem{ruskai} M.~B. Ruskai, \emph{Some Open Problems in Quantum Information Theory} (2007), Section~4, Problem~8. \href{https://arxiv.org/abs/0708.1902}{arXiv:0708.1902}.
 \bibitem{datta} N. Datta, \emph{Multiplicativity of Maximal $p$-Norms in Werner--Holevo Channels for $1\leq p\leq2$}. \href{https://arxiv.org/abs/quant-ph/0410063}{arXiv:quant-ph/0410063}.
+\bibitem{muller} M.~P. M\"uller, \emph{Convex trace functions on quantum channels and the additivity conjecture}, Phys. Rev. A \textbf{79}, 052332 (2009), Theorem~10. \href{https://arxiv.org/abs/0809.4060}{arXiv:0809.4060}.
+\bibitem{nathanson} M. Nathanson and M.~B. Ruskai, \emph{Pauli diagonal channels constant on axes}, Appendix~B, remark~(d). \href{https://arxiv.org/abs/quant-ph/0611106}{arXiv:quant-ph/0611106}.
 \end{thebibliography}
 \end{document}
