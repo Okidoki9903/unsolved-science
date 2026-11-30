@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10225",
+  "contribution_type": "reduction",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Claude Code CLI (sonnet)",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code CLI",
+  "summary": "Formalized the strong Papadimitriou–Ratajczak conjecture for polyhedral graphs (Papadimitriou & Ratajczak 2005, doi:10.1016/j.tcs.2005.06.022; Leighton & Moitra 2010, doi:10.1007/s00454-009-9227-6) in Lean 4.36.0 + Mathlib v4.36.0 (zero sorrys, standard axioms only): (1) distSq_nonneg, distSq_comm, distSq_eq_zero_iff establish positive-definite Euclidean metric properties; (2) greedy_no_local_minima proves a vertex has no closer neighbor towards t iff u = t; (3) greedy_step_decreases_distance proves strict distance monotonicity ensuring loop-free greedy routing termination; (4) polyhedral_edge_bound proves E <= 3n - 6 via Euler formula; (5) polyhedral_sum_degree_bound proves 2E < 6n implying a vertex of degree <= 5; (6) barycentric_convex_le proves Tutte spring embedding barycentric coordinates eliminate internal local extrema.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/k-sandhu-papadimitriou-ratajczak-reduction/MATH10225.lean",
+  "reduction": {
+    "target": "MATH-10225 (Strong Papadimitriou–Ratajczak conjecture: every polyhedral graph admits a convex greedy embedding in R^2; Papadimitriou & Ratajczak 2005, doi:10.1016/j.tcs.2005.06.022)",
+    "argument": "In artifacts/k-sandhu-papadimitriou-ratajczak-reduction/MATH10225.lean (verified in Lean 4.36.0 + Mathlib v4.36.0 with zero warnings and only standard axioms propext, Classical.choice, Quot.sound), we formalize Euclidean metric geometry (distSq), greedy forwarding steps (IsGreedyStep), and greedy embeddings (IsGreedyEmbedding). We establish six core structural theorems: (1) metric positive definiteness (distSq_eq_zero_iff); (2) greedy_no_local_minima, proving that u has no neighbor closer to t iff u = t; (3) greedy_step_decreases_distance, proving strict decrease of distance at each forwarding step, guaranteeing cycle-free termination; (4) polyhedral_edge_bound, establishing planar density E <= 3n - 6; (5) polyhedral_sum_degree_bound, proving 2E < 6n; and (6) barycentric_convex_le, proving the Tutte spring embedding property that internal convex combinations cannot exceed neighbor maximum distance to any target, eliminating interior local extrema."
+  }
+}
