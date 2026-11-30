@@ -1,0 +1,9 @@
+# Two older UK age groups changed differently by sex
+
+The UK Office for National Statistics surveyed internet use over the preceding three months. Take the percentage-point gap between ages 65–74 and 75+ in Q1 2013 and Q1 2020. Men went from 27.9 to 27.2 points (−0.7). Women went from 34.0 to 34.6 (+0.6). All four subgroups increased their use. Rounding the four percentages entering each change to the nearest tenth can change that difference by at most 0.2 points. Sampling uncertainty is separate.
+
+For a common male weight w in both age groups and years, the standardized change is 0.6−1.3w. The gap grows for w below 6/13 and shrinks above 6/13 using the published point estimates. Choosing a sex distribution is therefore consequential even with exactly the same age groups and dates. This calculation concerns recent use, one of the adoption measures relevant to Charness and Boot. Repeated cross-sections cannot identify individual learning, causal effects, or a skill change.
+
+The accompanying CSV contains 32 one-decimal estimates from ONS *Internet users, UK: 2020*, Table 2B, cells C24:J25 and C27:J28. Run `python3 verify.py` for the calculation. To compare every observation with the original workbook, download the latest 2020 edition below and run `python3 verify.py /path/to/internetusers2020.xlsx`. The 6/13 threshold uses rounded point estimates and has no inferential interpretation. The repository's earlier audit proposed age stratification; this calculation isolates the sign change among older groups under a fixed standard.
+
+[ONS release and workbook](https://www.ons.gov.uk/businessindustryandtrade/itandinternetindustry/datasets/internetusers/current) · [Charness and Boot](https://doi.org/10.1177/09637214211068144) · [Prior catalog audit](https://github.com/Okidoki9903/unsolved-science/pull/66)
