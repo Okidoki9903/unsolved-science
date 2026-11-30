@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20798",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Rudolf (2019) notes that Article 22 of the EU Property Regimes Regulations leaves open whether a choice of applicable law may be implied, and sets no criteria for one.",
+  "spec_issue": {
+    "loophole": "Rudolf argues there is no reason to exclude an implied choice of law. Article 22 contains no restriction, and, citing Weber, Dutta and Hausmann, Rudolf notes that admissibility follows indirectly from Article 24(2). Rudolf also notes that in practice no criteria for an implied choice are established. Separately, Article 23(1) requires the choice-of-law agreement to be expressed in writing, dated and signed by both parties, with durable electronic records treated as equivalent. The source says this formal requirement exists to ensure awareness of the choice's implications and to protect the weaker partner. The source does not say how this formal requirement fits with an implied choice. It also says Article 24(2) covers cases of implied agreement. Whether an implied choice must sit inside a formally valid written agreement, or can be drawn from conduct, is therefore an open question this record raises; the author does not resolve it.",
+    "proposed_fix": "Work with one candidate definition: an implied choice is a written, dated agreement signed by both parties that contains no express choice clause, read for whether its terms point to the law of one State eligible under Article 22. Test candidate indicators against the author's position that implied choice is admissible. One example is drafting against one State's property-regime provisions. Separately, test when a spouse or partner could rely on Article 24(2) to deny consent to that implied choice. Article 24(2) points to the law of habitual residence at the time the court is seised, and applies only where the circumstances show it would not be reasonable to judge that person's conduct under the law specified in Article 22(1). It assumes that the two laws differ. Illustrative pair, under the candidate definition above. Couple A signs and dates a marital contract drafted around one eligible State's statutory property-regime provisions but containing no choice clause; this is a candidate implied choice. Couple B signed nothing and merely lived in that State; under this definition they have made no choice, so the law in the absence of choice (Article 26) would govern. Whether Couple B's conduct could ever count as an implied choice is exactly what the Article 23(1)/24(2) question leaves open."
+  },
+  "artifact_file": "artifacts/davegoldblatt-eu-property-regimes-implied-choice/source_check.py",
+  "references": [
+    "https://openalex.org/W3023733329",
+    "https://journals.um.si/index.php/lexonomica/article/download/219/467/"
+  ]
+}

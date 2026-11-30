@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FAIR-10043",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Sol",
+    "Python"
+  ],
+  "date": "2026-11-30",
+  "summary": "Suppose every agent assigns the same strictly positive additive value to every good, with the value allowed to vary by agent. Rank the quotients b_i/k for k from 1 through the number of goods m, retaining multiplicities. For two or more agents, a uniform-price competitive equilibrium exists exactly when the mth quotient strictly exceeds the next one. Consequently, the incomes with no competitive equilibrium lie on finitely many ratio hyperplanes. A three-agent example shows that unequal prices can support an equilibrium at a tied cutoff.",
+  "artifact_file": "artifacts/davegoldblatt-a-uniform-price-equilibrium-criterion-for-identical-indivi/audit.md",
+  "spec_issue": {
+    "loophole": "The catalog distinguishes cases by numbers of agents and goods. It does not identify interchangeable goods as an additive subclass that cannot witness nonexistence on a positive-measure set of incomes.",
+    "proposed_fix": "For complete allocations of m ≥ 1 indivisible goods with positive budgets, nonnegative prices, and strictly positive constant per-good value within each agent, record the uniform-price criterion. At a positive price q, agent i demands min(m, floor(b_i/q)) goods, equal to the number of that agent's quotients b_i/k, 1 ≤ k ≤ m, that are at least q. For at least two agents, let U and L be the mth and (m+1)st largest quotients, with repetitions retained. Total demand is exactly m if and only if L < q ≤ U. A tied cutoff requires b_i/b_j = k/l for two distinct agents, placing all failures of the uniform-price construction on finitely many measure-zero hyperplanes. At a tied cutoff, allow unequal item prices when deciding whether a competitive equilibrium exists."
+  },
+  "references": [
+    "https://arxiv.org/abs/1705.04212",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_fair_division#Competitive_equilibrium_for_almost_all_incomes"
+  ]
+}
