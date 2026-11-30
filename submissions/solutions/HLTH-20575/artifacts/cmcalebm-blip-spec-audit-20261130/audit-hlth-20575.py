@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Spec audit for Unsolved Science HLTH-20575, revision 6 (stdlib only, Python 3.10+).
+"""Spec audit for Unsolved Science HLTH-20575, revision 7 (stdlib only, Python 3.10+).
 
 Reproduces the audit's findings from a pinned, vendored snapshot so that
 offline replay needs no network; live refresh re-queries the sources and
@@ -174,6 +174,51 @@ def ci_success_probability(true_gain_points: float, se_points: float,
     return 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
 
 
+def primary_endpoint_met(received_full_dose: bool,
+                         moderate_severe_breakthrough: bool,
+                         cancelled_before_first_rdd: bool) -> bool:
+    """Primary-endpoint rule under the treatment-policy estimand (rev 7).
+
+    One unambiguous rule: a cancelled first infusion counts as NOT meeting
+    the endpoint, for any reason including progression. The hypothetical
+    question — what would have happened had the patient remained eligible
+    for carboplatin and proceeded to RDD — is a SEPARATE supplementary
+    estimand (multiple imputation + tipping-point sensitivity), never a
+    re-scoring of the primary endpoint.
+    """
+    if cancelled_before_first_rdd:
+        return False
+    return received_full_dose and not moderate_severe_breakthrough
+
+
+def sample_size_per_arm(placebo_rate: float, target_diff_points: float = 25.0,
+                        alpha: float = 0.05, power: float = 0.8) -> int:
+    """Patients per arm for a two-sample proportions test (normal approx).
+
+    Two-sided alpha, 80% detection power for an absolute gain of
+    target_diff_points. Returns ceil(n); raises ValueError when the target
+    gain is mathematically impossible (placebo_rate + target > 100%).
+    No B1 control-rate estimate exists, so callers must pass an assumed
+    placebo rate; the registered protocol must prespecify it with a
+    justification. Near the feasibility boundary the normal approximation
+    is rough — confirm by exact test or simulation at registration.
+    """
+    from statistics import NormalDist
+    p0 = placebo_rate
+    p1 = p0 + target_diff_points / 100.0
+    if p1 > 1.0:
+        raise ValueError("target gain impossible at this placebo rate")
+    z_a = NormalDist().inv_cdf(1 - alpha / 2)
+    z_b = NormalDist().inv_cdf(power)
+    n = (z_a + z_b) ** 2 * (p0 * (1 - p0) + p1 * (1 - p1)) / (p1 - p0) ** 2
+    return math.ceil(n)
+
+
+def feasible_placebo_rate(placebo_rate: float, target_diff_points: float = 25.0) -> bool:
+    """True while a target-point absolute gain is mathematically possible."""
+    return placebo_rate + target_diff_points / 100.0 <= 1.0
+
+
 def classify_evidence(record: dict) -> dict:
     """Classify one evidence record against the B1 clinical question.
 
@@ -298,6 +343,37 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
           round(ci_success_probability(25, se_80, 25), 3), 0.025)
     check("power_ci_success_at_true_gain_25_plus_2.8se",
           round(ci_success_probability(25 + 2.8 * se_80, se_80, 25), 3), 0.8)
+
+    # T2c: a CI that crosses +25 must still report the established benefit.
+    check("decision_ci_+5_to_+30", interpret_ci(5, 30),
+          {"ci_points": [5, 30], "meaningful_target_points": 25,
+           "meaningful_benefit": "unresolved", "any_benefit": "supported"})
+
+    # T2d: one unambiguous cancellation rule (treatment-policy estimand).
+    check("endpoint_cancelled_for_progression",
+          primary_endpoint_met(True, False, True), False)
+    check("endpoint_full_dose_no_breakthrough",
+          primary_endpoint_met(True, False, False), True)
+    check("endpoint_full_dose_with_breakthrough",
+          primary_endpoint_met(True, True, False), False)
+    check("endpoint_partial_dose",
+          primary_endpoint_met(False, False, False), False)
+
+    # T2e: reproducible power — per-arm n for plausible placebo rates
+    # (two-sample proportions, alpha 0.05 two-sided, 80% detection power,
+    # +25-point absolute gain). No B1 control rate exists, so the table
+    # spans scenarios; the registered protocol must prespecify its rate.
+    check("sample_size_placebo_30pct", sample_size_per_arm(0.30), 58)
+    check("sample_size_placebo_50pct", sample_size_per_arm(0.50), 55)
+    check("sample_size_placebo_60pct", sample_size_per_arm(0.60), 47)
+    check("sample_size_placebo_70pct", sample_size_per_arm(0.70), 33)
+    check("feasible_placebo_75pct", feasible_placebo_rate(0.75), True)
+    check("feasible_placebo_76pct", feasible_placebo_rate(0.76), False)
+    try:
+        sample_size_per_arm(0.80)
+        check("sample_size_placebo_80pct_raises", False, True)
+    except ValueError:
+        check("sample_size_placebo_80pct_raises", True, True)
 
     # T3: negative control — Erives et al. preprint (assay evidence only).
     # Abstract figures (91 designs, 20 active, 3 beating omalizumab in vitro)
@@ -448,7 +524,7 @@ def main() -> int:
 
     results = {
         "problem_id": "HLTH-20575",
-        "script_revision": 6,
+        "script_revision": 7,
         "mode": mode,
         "pinned_catalog_commit": PINNED_COMMIT,
         "snapshot_date": snap.get("snapshot_date"),

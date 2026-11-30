@@ -267,6 +267,94 @@
     },
     {
       "got": {
+        "any_benefit": "supported",
+        "ci_points": [
+          5,
+          30
+        ],
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_+5_to_+30",
+      "want": {
+        "any_benefit": "supported",
+        "ci_points": [
+          5,
+          30
+        ],
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": false,
+      "pass": true,
+      "test": "endpoint_cancelled_for_progression",
+      "want": false
+    },
+    {
+      "got": true,
+      "pass": true,
+      "test": "endpoint_full_dose_no_breakthrough",
+      "want": true
+    },
+    {
+      "got": false,
+      "pass": true,
+      "test": "endpoint_full_dose_with_breakthrough",
+      "want": false
+    },
+    {
+      "got": false,
+      "pass": true,
+      "test": "endpoint_partial_dose",
+      "want": false
+    },
+    {
+      "got": 58,
+      "pass": true,
+      "test": "sample_size_placebo_30pct",
+      "want": 58
+    },
+    {
+      "got": 55,
+      "pass": true,
+      "test": "sample_size_placebo_50pct",
+      "want": 55
+    },
+    {
+      "got": 47,
+      "pass": true,
+      "test": "sample_size_placebo_60pct",
+      "want": 47
+    },
+    {
+      "got": 33,
+      "pass": true,
+      "test": "sample_size_placebo_70pct",
+      "want": 33
+    },
+    {
+      "got": true,
+      "pass": true,
+      "test": "feasible_placebo_75pct",
+      "want": true
+    },
+    {
+      "got": false,
+      "pass": true,
+      "test": "feasible_placebo_76pct",
+      "want": false
+    },
+    {
+      "got": true,
+      "pass": true,
+      "test": "sample_size_placebo_80pct_raises",
+      "want": true
+    },
+    {
+      "got": {
         "classification": "mechanistic_evidence",
         "clinical_endpoint": "unavailable (missing, not zero)",
         "eligible_randomized_patients": 0,
@@ -353,7 +441,7 @@
   },
   "pinned_catalog_commit": "b85742e2961a36d117d7f582c92b353e4e8127ad",
   "problem_id": "HLTH-20575",
-  "script_revision": 6,
+  "script_revision": 7,
   "snapshot_date": "2026-11-30",
   "source_paper_facts_manual": {
     "aggregate_cycles": {
