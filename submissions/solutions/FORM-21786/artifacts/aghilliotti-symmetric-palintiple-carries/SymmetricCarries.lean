@@ -160,4 +160,73 @@ theorem symmetric_columns {n b : ℕ} (hn : 1 < n) (hb : 0 < b)
     omega
   exact paired_columns hn hb C D h0 h1 hfirst hbound hpaired
 
+
+/-- Direct finite-digit form of Holt's reflected-column conclusions. -/
+theorem finite_symmetric_palintiple {n b k : ℕ} (hn : 1 < n) (hb : 0 < b)
+    (c d : ℕ → ℕ) (hc0 : c 0 = 0) (hcarryEnd : c (k + 1) = 0)
+    (hd0 : 0 < d 0) (hdigit : ∀ j ≤ k, d j < b)
+    (hsym : ∀ j ≤ k, c (k - j) = c j)
+    (hcolumn : ∀ j ≤ k, n * d (k - j) + c j = d j + b * c (j + 1)) :
+    (n + 1) ∣ b ∧ ∀ j ≤ k + 1, c j = 0 ∨ c j = n - 1 := by
+  have hbound : ∀ j ≤ k + 1, c j ≤ n - 1 := by
+    intro j
+    induction j with
+    | zero => simp [hc0]
+    | succ i ih =>
+      intro hi
+      have hik : i ≤ k := by omega
+      have hd : d (k - i) + 1 ≤ b := by have := hdigit (k - i) (by omega); omega
+      have hsum : n * d (k - i) + n ≤ n * b := by
+        simpa [Nat.mul_add] using Nat.mul_le_mul_left n hd
+      have hold := ih (by omega)
+      have hcol := hcolumn i hik
+      have hpred : n - 1 + 1 = n := by omega
+      by_contra! h
+      have hnext : n ≤ c (i + 1) := by omega
+      have hprod := Nat.mul_le_mul_left b hnext
+      rw [Nat.mul_comm b n] at hprod
+      omega
+  let C (i : ℕ) := if i = 0 ∨ k + 2 < i then 0 else c (i - 1)
+  let D (j : ℕ) := if j ≤ k then d j else 0
+  let V (j : ℕ) := if j ≤ k then d (k - j) else 0
+  have hck : c k = 0 := by simpa [hc0] using hsym 0 (by omega)
+  have hC (i : ℕ) (hi : 0 < i) (hi' : i ≤ k + 2) : C i = c (i - 1) := by
+    simp [C, show i ≠ 0 by omega, show ¬ k + 2 < i by omega]
+  have hCzero (i : ℕ) (hi : k + 1 ≤ i) : C i = 0 := by
+    by_cases hi' : i ≤ k + 2
+    · rw [hC i (by omega) hi']
+      have hcases : i - 1 = k ∨ i - 1 = k + 1 := by omega
+      rcases hcases with h | h <;> simp [h, hck, hcarryEnd]
+    · simp [C, show k + 2 < i by omega]
+  have hf (j : ℕ) : n * V j + C (j + 1) = D j + b * C (j + 2) := by
+    by_cases hj : j ≤ k
+    · simpa [D, V, hj, hC (j + 1) (by omega) (by omega),
+        hC (j + 2) (by omega) (by omega)] using hcolumn j hj
+    · simp [D, V, hj, hCzero (j + 1) (by omega), hCzero (j + 2) (by omega)]
+  have hr (j : ℕ) : n * D j + C (j + 1) = V j + b * C j := by
+    by_cases hj : j ≤ k
+    · have h := hcolumn (k - j) (by omega)
+      rw [show k - (k - j) = j by omega, hsym j hj] at h
+      have hprev : c (k - j + 1) = C j := by
+        by_cases hz : j = 0
+        · subst j
+          simp [C, hcarryEnd]
+        rw [hC j (by omega) (by omega), ← hsym (j - 1) (by omega),
+          show k - (j - 1) = k - j + 1 by omega]
+      simpa [D, V, hj, hprev, hC (j + 1) (by omega) (by omega)] using h
+    · simp [D, V, hj, hCzero j (by omega), hCzero (j + 1) (by omega)]
+  have hCb (j : ℕ) : C j ≤ n - 1 := by
+    by_cases hj : k + 1 ≤ j
+    · rw [hCzero j hj]
+      omega
+    · by_cases hz : j = 0
+      · simp [C, hz]
+      · rw [hC j (by omega) (by omega)]
+        exact hbound (j - 1) (by omega)
+  obtain ⟨hdiv, hvals⟩ := symmetric_columns hn hb C D V (by simp [C])
+    (by simp [C, hc0]) (by simpa [D] using hd0) hCb hf hr
+  refine ⟨hdiv, ?_⟩
+  intro j hj
+  simpa [hC (j + 1) (by omega) (by omega)] using hvals (j + 1)
+
 end SymmetricCarries
