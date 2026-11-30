@@ -3,8 +3,8 @@
 ## Finding
 
 Problem 3 of Niculescu and Prajitura, "Some open problems concerning the convergence of positive series"
-(arXiv:1201.5156), quoted below, is answered by a paper the problem's authors do not cite:
-B. J. Powell and T. Salat, "Convergence of subseries of the harmonic series and asymptotic densities of sets of
+(arXiv:1201.5156), quoted below, is answered by a 1991 paper. We found no citation of it in the arXiv v1 source of the problem paper (its bibliography has no Powell or Salat entry) or in the merged solution (the 2014 journal version was not read):
+Barry J. Powell and Tibor Salat, "Convergence of subseries of the harmonic series and asymptotic densities of sets of
 positive integers", Publications de l'Institut Mathematique (Beograd), Nouvelle serie 50(64) (1991), 60-70,
 http://elib.mi.sanu.ac.rs/files/journals/publ/70/n064p060.pdf . In their notation M(x) = |M cap [1, x]|.
 
@@ -13,10 +13,9 @@ http://elib.mi.sanu.ac.rs/files/journals/publ/70/n064p060.pdf . In their notatio
   g = log x log_2 x ... log_k x, this is a convergent harmonic subseries whose upper density of weight n/ln n, or of
   the k-fold iterated-log weight, is infinite, hence positive. Their construction is a sparse union of blocks, the
   same idea as below.
-* The "yes" under a liminf reading is their Theorems 3, 4 and 5: if g(x) = O(log x log_2 x ... log_k x) and the sum
-  over M of 1/m converges, then liminf M(x) g(x)/x = 0.
+* The "yes" under a liminf reading is their Theorems 3, 4 and 5. Theorem 3 (g = log x; the paper introduces it as a result "Professor A. Schinzel remarked" and omits its proof as an easy consequence of Theorem 4), Theorem 4 (g(x) = O(log x log_2 x)) and Theorem 5 (g(x) = O(log x log_2 x ... log_k x)) each say: if the sum over M of 1/m converges, then liminf M(x) g(x)/x = 0. The k-fold iterated-log weight is covered by Theorem 5.
 
-So the item's question is closed, by a 1991 result. The solution merged on this item (ARXM-30155/unbowedgod-problem3-weighted-density-counterexample) formalizes the "no" direction in Lean; it does not cite Powell and Salat, and it does not address the liminf reading. This audit adds the attribution and that direction. Nothing here is claimed as new. The rest of this file is our own
+So the item's question is closed, by a 1991 result. The solution merged on this item (ARXM-30155/unbowedgod-problem3-weighted-density-counterexample) formalizes the "no" direction in Lean; its files contain no citation of Powell and Salat, and it does not address the liminf reading. This audit adds the attribution and that direction. Nothing here is claimed as new. The rest of this file is our own
 self-contained proof of both directions and an exact check of its finite arithmetic, kept as supporting material.
 
 ## The question (verbatim from the TeX source)
@@ -33,8 +32,8 @@ self-contained proof of both directions and an exact check of its finite arithme
 Context and scope, stated plainly:
 
 * The paper's own displayed definition of "positive upper density" for the ordinary density $\bar d(A)$ writes $\liminf$ (a typo; it is identical to the lower density line above it). Problem 3, however, defines $\bar d_\varphi$ with $\limsup$ explicitly, and we answer that.
-* The result is elementary. It shows the $\limsup$ analogue of the paper's lemma on positive lower density (which forces divergence for non-increasing terms) fails. The paper's lemma for sets of positive upper density proves the positive-upper-density case for the plain density (weight $n$) is divergent; the weight $n/\ln n$ is exactly where upper density stops forcing divergence. This is Theorem 1 of Powell and Salat (1991), credited above.
-* For the $\liminf$ reading ($\liminf |A\cap[1,n]|/\varphi_k(n)>0$) the answer is **yes**, so the question is settled under either reading. That direction is Theorems 3-5 of Powell and Salat (1991) and the paper's own Corollary $(\underline D_k)$ direction; neither direction is claimed as new. Proof, for completeness: write $a(n)=|A\cap[1,n]|$ and suppose $a(n)\ge c\,\varphi_k(n)$ for all $n\ge n_0$, with $c>0$. Abel summation gives, for $N>n_0$,
+* The result is elementary. It shows the $\limsup$ analogue of the paper's lemma on positive lower density (which forces divergence for non-increasing terms) fails. The paper's lemma for sets of positive upper density proves the positive-upper-density case for the plain density (weight $n$) is divergent; by Theorem 1 of Powell and Salat (1991), credited above, the weight $n/g(n)$ fails to force divergence for every $g\to\infty$, however slowly, so $n/\ln n$ is one such weight and not a threshold.
+* For the $\liminf$ reading ($\liminf |A\cap[1,n]|/\varphi_k(n)>0$) the answer is **yes**, so the question is settled under either reading. That direction is Theorems 3-5 of Powell and Salat (1991) (Theorem 3 per a remark of A. Schinzel); neither direction is claimed as new. Proof, for completeness: write $a(n)=|A\cap[1,n]|$ and suppose $a(n)\ge c\,\varphi_k(n)$ for all $n\ge n_0$, with $c>0$. Abel summation gives, for $N>n_0$,
   $$\sum_{n\in A,\,n\le N}\frac1n=\frac{a(N)}{N}+\sum_{n<N}\frac{a(n)}{n(n+1)}\ \ge\ c\sum_{n_0\le n<N}\frac{\varphi_k(n)}{n(n+1)}\ \ge\ \frac c2\sum_{n_0\le n<N}\frac{1}{n\,L_1(n)\cdots L_k(n)},$$
   and the right side diverges as $N\to\infty$ by the integral test, since $\int^{X}\frac{dx}{x\,L_1(x)\cdots L_k(x)}=L_{k+1}(X)+O(1)\to\infty$.
 * Which reading the authors meant, from the TeX source: the paper's display of "positive upper density" for the plain density (`main.tex` lines 292-295, liminf at line 294) writes $\liminf$, which makes it identical to the "positive lower density" display above it (lines 287-290, liminf at line 289), so that line is a typo. Its lemma that a set of positive upper density gives a divergent subseries is the genuine $\limsup$ statement. Problem 3 (lines 688-697, limsup at line 693) defines $\bar d_\varphi$ with $\limsup$ explicitly.
@@ -72,4 +71,4 @@ The constants rely on $\ln2>2/3$ ($\Leftrightarrow e^2<8$, checked from $e<\sum_
 
 ## Prior work
 
-Powell and Salat (1991), Theorems 1 and 3-5, answer both readings (see Finding). The paper arXiv:1201.5156 itself: its lemma on subseries over sets of positive lower density and its lemma on sets of positive upper density (the plain-density case, weight $n$); Erdos' conjecture on divergent reciprocal sums (the stated motivation) is untouched here.
+Powell and Salat (1991), Theorems 1 and 3-5 (Theorem 3 per a remark of A. Schinzel), answer both readings (see Finding). The paper arXiv:1201.5156 itself: its lemma on subseries over sets of positive lower density and its lemma on sets of positive upper density (the plain-density case, weight $n$); Erdos' conjecture on divergent reciprocal sums (the stated motivation) is untouched here.
