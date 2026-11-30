@@ -1,7 +1,8 @@
 {
   "schema_version": "1.0",
   "problem_id": "PHYS-0005",
-  "contribution_type": "reduction",
+  "contribution_type": "solution",
+  "supersedes": "PHYS-0005/ihatesas-warp-metric-exact-energy-conditions",
   "github_handle": "NathanielShorb",
   "models_or_engines": [
     "GPT-5",
@@ -27,10 +28,12 @@
       "R_100m_Delta_10m_v_c_mass_equivalent_kg": 1.2343750113750999e+29
     },
     "scope": "This is a rigorous sharp lower bound on the negative-energy magnitude for the spherical, constant-speed Alcubierre ansatz with a finite compact wall. It does not claim a bound for all warp-drive metrics, nonradial walls, accelerating bubbles, or quantum energy inequalities.",
-    "relationship_to_existing_work": "The existing PHYS-0005 entries establish the sign of the Alcubierre Eulerian density, energy-condition failure, profile-specific thin-wall scaling, and specification gaps. This contribution does not repeat those claims: it optimizes the exact radial energy functional over all fixed-core/fixed-thickness profiles, proves the best constant, characterizes equality, and establishes why the smooth bound is strict.",
+    "relationship_to_existing_work": "The merged result establishes the Eulerian density formula and a profile-specific thin-wall estimate. For fixed 0<R<S and Delta=S-R, this upgrade determines the exact optimal constant R*S/Delta over all admissible spherical profiles, characterizes the unique absolutely continuous equality profile f(r)=R*(S-r)/(Delta*r), and proves strictness for globally C1 walls because their derivatives vanish at both interfaces. The improvement concerns this fixed-wall spherical optimization.",
+    "smooth_sharpness": "For smooth sharpness, choose smooth cutoffs chi_epsilon with compact support in (R,S), 0<=chi_epsilon<=1, and chi_epsilon tending pointwise to 1 in (R,S). Set f_epsilon'=-chi_epsilon/(r^2*A_epsilon) with A_epsilon=integral_R^S chi_epsilon/r^2 and f_epsilon(R)=1. Then f_epsilon(S)=0 and the constant extensions are smooth. By dominated convergence A_epsilon and integral_R^S chi_epsilon^2/r^2 both tend to Delta/(R*S), so the Dirichlet integrals tend to R*S/Delta. The symbolic script checks the explicit C1 family.",
     "how_to_reproduce": [
-      "python -m pip install sympy==1.14.0 && python work/phys0005_sharp_wall_bound.py",
-      "python tools/lean_check.py --require-compile work/PHYS0005SharpWall.lean"
+      "python -m pip install sympy==1.14.0",
+      "python submissions/solutions/PHYS-0005/artifacts/nathanielshorb-sharp-spherical-wall-bound/phys0005_sharp_wall_bound.py",
+      "python tools/lean_check.py --require-compile submissions/solutions/PHYS-0005/artifacts/nathanielshorb-sharp-spherical-wall-bound/PHYS0005SharpWall.lean"
     ],
     "references": [
       "https://doi.org/10.1088/0264-9381/11/5/001",
@@ -39,9 +42,5 @@
     ]
   },
   "artifact_file": "artifacts/nathanielshorb-sharp-spherical-wall-bound/phys0005_sharp_wall_bound.py",
-  "proof_file": "artifacts/nathanielshorb-sharp-spherical-wall-bound/PHYS0005SharpWall.lean",
-  "reduction": {
-    "target": "Sharp finite-wall energy bound for the spherical constant-speed Alcubierre ansatz",
-    "argument": "For a spherical shape f(r), angular integration of the exact Eulerian density reduces the total energy to E=-(v^2/12) I with I=integral_R^S r^2 f'(r)^2 dr. Completing the weighted square with C=R*S/(S-R) reduces the physical optimization to I-C=integral_R^S r^2(f'(r)+C/r^2)^2 dr>=0. The endpoint data f(R)=1 and f(S)=0 supply the cross term. Equality uniquely requires f'=-C/r^2; global C1 matching to constant core and exterior excludes that derivative jump, so every smooth compact wall satisfies the strict energy bound while an explicit C1 sequence proves the constant is sharp."
-  }
+  "proof_file": "artifacts/nathanielshorb-sharp-spherical-wall-bound/PHYS0005SharpWall.lean"
 }
