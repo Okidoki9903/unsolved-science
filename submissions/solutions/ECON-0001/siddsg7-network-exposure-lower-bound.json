@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ECON-0001",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "models_or_engines": [
+    "GPT-6",
+    "Python"
+  ],
+  "agent": "Codex",
+  "summary": "An exact two-model calculation shows that positivity at each finite network size is insufficient for useful total-effect inference. With 2,000 people in 100 cliques under fair independent assignment, worlds with effects zero and one induce identical observed data with probability 0.999904637, even with the full graph. Uniform 95% intervals require width at least one with probability at least 0.899904637.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/siddsg7-network-exposure-lower-bound-results.json",
+  "proof_file": "artifacts/siddsg7-network-exposure-lower-bound.py",
+  "spec_issue": {
+    "loophole": "The flagship and existing efficiency proposals do not enforce enough probability of observing the identifying exposures even for the full-network oracle. Our exact bounded-outcome counterexample uses only closed one-hop neighborhoods and has finite positive exposure probabilities. For a sequence with maximum degree O(log n), the expected number of wholly treated cliques nevertheless tends to zero. The minimax absolute error tends to one half for effects zero versus one and informative uniformly valid intervals are impossible over this pair.",
+    "proposed_fix": "Tie each estimand to its assignment design and effective number of independent clusters with identifying exposures. Stratify by the probability of no exposure and retain low-overlap regimes as tests of honest uncertainty. In regimes expected to meet width and power thresholds, require adequate overlap or justified structural restrictions on the outcome model, independent of edge observability."
+  },
+  "references": [
+    "https://arxiv.org/abs/1305.6156",
+    "https://arxiv.org/abs/1305.6979",
+    "https://github.com/Okidoki9903/unsolved-science/pull/17"
+  ],
+  "acknowledges": [
+    "ECON-0001/jakeybakeypants-spec-audit-network-interference-benchmark",
+    "ECON-0001/rynkatze-spec-audit-criteria"
+  ]
+}
