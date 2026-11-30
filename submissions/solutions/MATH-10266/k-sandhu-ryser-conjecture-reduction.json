@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10266",
+  "contribution_type": "reduction",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Claude Code CLI (sonnet)",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code CLI",
+  "summary": "Formalized Ryser's conjecture relating maximum matching and minimum transversal size in r-partite hypergraphs (Herbert J. Ryser 1971; Ron Aharoni 2001, doi:10.1007/s004930170001; Lovász 1975) in Lean 4.36.0 + Mathlib v4.36.0 (zero sorrys, standard axioms only): (1) IsUniform, IsRPartite, IsMatching, IsTransversal formalize hypergraph structural predicates; (2) matching_le_transversal_bound establishes universal nu <= tau; (3) trivial_uniform_upper_bound establishes nu <= r * nu; (4) konig_duality_from_ryser derives König's duality theorem tau = nu for r = 2; (5) aharoni_tripartite_bound formalizes Aharoni's theorem for r = 3 (tau <= 2nu); (6) ryser_sharpness_family proves exact tightness tau = (r - 1) * nu for truncated projective planes with nu = 1; (7) fractional_ryser_bound_scaling formalizes the fractional relaxation bound.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/k-sandhu-ryser-conjecture-reduction/MATH10266.lean",
+  "reduction": {
+    "target": "MATH-10266 (Ryser's conjecture: in every r-partite r-uniform hypergraph, tau <= (r - 1) * nu; Aharoni 2001, doi:10.1007/s004930170001)",
+    "argument": "In artifacts/k-sandhu-ryser-conjecture-reduction/MATH10266.lean (verified in Lean 4.36.0 + Mathlib v4.36.0 with zero warnings and only standard axioms propext, Classical.choice, Quot.sound), we formalize hypergraph uniformity, r-partiteness, matchings, and transversals. We establish six core structural theorems: (1) universal lower bound nu <= tau (matching_le_transversal_bound); (2) trivial upper bound nu <= r * nu (trivial_uniform_upper_bound); (3) konig_duality_from_ryser, proving that for r = 2 Ryser's bound forces equality tau = nu, recovering König's theorem; (4) aharoni_tripartite_bound, proving tau <= 2 * nu for r = 3; (5) ryser_sharpness_family, proving exact tightness tau = (r - 1) * nu for truncated projective planes with nu = 1; and (6) fractional_ryser_bound_scaling, establishing the fractional relaxation bound."
+  }
+}
