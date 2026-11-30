@@ -76,9 +76,11 @@ If h_top(z) = 0 this is a contradiction, so d = 0, and Step 1 gives (Ch). ∎
 
 ## Consistency check against the paper
 
-Example 5.6 (positive entropy) satisfies (Ch1) and not (Ch), with density of the support 1/4. The inequality (2)
+Example 5.6 (positive entropy) satisfies (Ch1) and not (Ch); its support density is 1/2, since X_n ≠ 0
+exactly when Y_{n+1} = 1. The inequality (2)
 holds there exactly (it is checked for every word of length at most 6 by `verify_ch1.py`), and the theorem's
-bound h_top ≥ (1/8) log 2 is far below the true entropy log 2 of that process, so the theorem does not
+bound h_top ≥ (1/4) log 2 is below the entropy of that process: conditioning X_1 on all of Y_2, Y_3, ... gives
+entropy at least P(Y_2 = 1) log 2 = (1/2) log 2, so h_top(z) ≥ (1/2) log 2 for z generic for it, and the theorem does not
 contradict the example. Remark 5.7 (h_top > 0 for that z) is the same phenomenon.
 
 ## What was and was not checked
@@ -90,6 +92,5 @@ above is the argument for all z. No Lean proof was made.
 
 ## Prior work
 
-The question and Remark 5.9 are in arXiv:1410.1673. No paper citing it was found that answers Question 5.8
-(OpenAlex citer list scanned by title and abstract; full texts of citers not read). The argument above is
+The question and Remark 5.9 are in arXiv:1410.1673. The argument above is
 elementary, so an unrecorded earlier proof is possible.
