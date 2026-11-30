@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Spec audit for Unsolved Science HLTH-20575, revision 9 (stdlib only, Python 3.10+).
+"""Spec audit for Unsolved Science HLTH-20575, revision 10 (stdlib only, Python 3.10+).
 
 Reproduces the audit's findings from a pinned, vendored snapshot so that
 offline replay needs no network; live refresh re-queries the sources and
@@ -14,11 +14,15 @@ verbatim plus the minimum live-source fields with per-field provenance.
 Findings the script inspects (machine-checked):
   F1  The pinned catalog statement is generic boilerplate: it names no
       baseline, dataset, clinical endpoint, or numerical threshold.
-  F2  The declared verifier path (verifiers/pending/hlth-20575) does not
-      exist in the repository tree at the pinned commit. The check
-      distinguishes a successful lookup showing absence from a failed
-      lookup: a failed lookup exits 2 (UNAVAILABLE) and records no
-      verdict, while a successful lookup with no entry records absence.
+  F2  The declared verifier path (verifiers/pending/hlth-20575) has no
+      tracked entry in the repository tree at the pinned commit. The
+      check inspects tracked entries (git ls-tree lists files and tree
+      entries) and distinguishes a successful lookup showing absence from
+      a failed lookup: a failed lookup exits 2 (UNAVAILABLE) and records
+      no verdict, while a successful lookup with no entry records absence
+      AT THE DECLARED PATH (not absence of any verifier anywhere). An
+      unrelated file at the path proves tracked content, not a usable
+      verifier.
   F3  Hong et al. (NCT02118987) is a single-group, non-randomized pilot
       (allocation N/A, enrollment 5) with no posted results.
   F4  The source paper is a 2-patient case report; its observations cannot
@@ -26,52 +30,109 @@ Findings the script inspects (machine-checked):
 
 Reviewer judgments (labelled as such, NOT machine-checked): the taxonomy
 misfiling, the setting/dose gaps, the absence claim's search record, and
-the B1 benchmark design in the submission payload.
+the B1 candidate specification in the submission payload.
+
+Statistical specification (rev 10): complete-data reference analysis and
+planning calculations use Newcombe method 10, without continuity
+correction. The primary estimator and confidence procedure under
+incomplete ascertainment remain to be specified. Power figures are exact
+enumeration of the operating probability of an approximate, nominal
+two-sided 95% interval (not "exact" coverage). No confirmatory error
+control is claimed for this candidate specification. Sizing uses the
+single design example of 59 patients per arm (50% placebo success, true
++25-point gain: 80.87% detection, 2.26% probability of supporting the
++25-point target); rev 7's planning sizes (58/55/47/33) are a historical
+note only. The 75% figure is a parameter-space boundary, not a
+feasibility claim. Direction is reported as higher/lower composite
+success or direction uncertain, never as overall clinical benefit or
+toxicity.
 
 Fixture tests (exit non-zero if any fails):
   T1  Scoring: patient 2, cycle 1 of the source paper (full dose given,
       mild skin-only reaction during the documented infusion) must score
       completed_full_dose=yes, free_from_any_reaction=no,
       completed_without_moderate_or_severe=yes over the documented
-      infusion — but the FULL B1 endpoint for that cycle is missing
-      (unknown), because the paper documents no systematic 24-hour
-      follow-up. The observed infusion and the full endpoint get separate
-      fields. The paper's 24-hour references concern patient 1's index
-      event and the timing of the initial RDD, not systematic follow-up
-      after these cycles. Counts are scoped to the two newly reported
-      patients (the Table also contains three earlier published cases);
-      they are descriptive cycle counts, not ten independent outcomes,
-      ten measured dose fractions, or ten complete 24-hour assessments.
-      Neither source patient documents a qualifying prior RDD, so a B1
-      primary score is inapplicable to them. Aggregate calibration:
-      10/10 cycles completed, 6/10 any-grade reaction-free. These test
-      definitions only; they are not a placebo baseline and not ten
-      independent patients.
-  T2  Decision: with a pre-specified meaningful benefit of 25 percentage
-      points, an illustrative 95% CI of +1 to +8 points excludes zero AND
-      rules out benefit as large as 25 points — but it also lies entirely
-      above zero, so under a valid prespecified comparison it supports a
-      smaller benefit. The verifier must report THREE facts: the 25-point
-      target, any benefit, and the direction (benefit / harm / uncertain).
-      A verifier that calls that result the pre-specified meaningful
-      benefit fails; one that reports only one of the facts is incomplete.
-      Sizing and scoring use the SAME interval: the two-sided 95%
-      Newcombe interval (Wilson score, no continuity correction). The
-      normal-approximation sizes in rev 7 (58/55/47/33) deliver only
-      78-80% detection under this rule; the exact sizes are 60/59/48/34.
-  T3  Negative control: Erives et al. (bioRxiv 2026.11.09.765431) — 91
-      antibody designs characterized, 20 active against receptor-bound
-      IgE, 3 variants displacing more IgE than omalizumab in a
-      dose-titration assay — must classify as mechanistic evidence with
-      zero eligible randomized patients and the clinical endpoint
-      unavailable (recorded as missing, not as a zero clinical effect).
-      It is insufficient evidence to score B1.
+      infusion. The source patients are OUTSIDE the documented B1
+      population (no qualifying prior RDD), so no primary B1 patient
+      score is emitted from them: score_b1_patient returns
+      "inapplicable". Applying the outcome definition to that cycle while
+      explicitly ignoring eligibility is a separate illustration only,
+      and it yields "missing" (unknown), because the paper documents no
+      systematic 24-hour follow-up. The observed infusion and the full
+      endpoint get separate fields. The paper's 24-hour references concern
+      patient 1's index event and the timing of the initial RDD, not
+      systematic follow-up after these cycles. Counts are scoped to the
+      two newly reported patients (the Table also contains three earlier
+      published cases); they are descriptive cycle counts, not ten
+      independent outcomes, ten measured dose fractions, or ten complete
+      24-hour assessments. Aggregate calibration: 10/10 cycles completed,
+      6/10 any-grade reaction-free. These test definitions only; they are
+      not a placebo baseline and not ten independent patients.
+  T2  Decision: the verifier must report exactly TWO decisions from one
+      interval: direction and 25-point target status. Units are
+      percentage points throughout for interpret_ci (the Newcombe
+      functions use fractions internally; callers convert). The target is
+      "at least +25 points": L >= 25 counts as SUPPORTED, including
+      equality. Intervals are read UNROUNDED: [24.999, 30] is UNRESOLVED
+      for the target and [20, 24.999] is RULED OUT, even though a
+      displayed bound reads 25. Reversed bounds are invalid (ValueError).
+      A CI of +1 to +8 rules out the 25-point target AND supports a
+      smaller benefit; a verifier must report both facts, and must not
+      call that result the pre-specified meaningful benefit.
+  T2b Power: sizing uses the single 59/arm example. Historical: rev 7's
+      normal-approximation sizes (58/55/47/33) deliver only 78-80%
+      detection under Newcombe. Unrounded boundary: detection at 59/arm
+      is >= 0.80 and at 58/arm is < 0.80. False-benefit declarations at
+      equal risks are also enumerated (no confirmatory error control is
+      claimed; if the registered protocol claims it, it must evaluate
+      false-benefit declarations, target declarations near the boundary,
+      and coverage under the actual analysis and allocation design).
+  T2d Patient-level rule: failure when ANY failure component is
+      established; success when EVERY success component is established;
+      unknown otherwise. Components: cancellation, incomplete dose,
+      qualifying reaction with ONSET inside the window, death before the
+      end of the window, and complete 24-hour follow-up. A reaction whose
+      onset is inside the window counts even if it reaches grade 2/3
+      after the window; onset beyond the window does not count for the
+      primary endpoint (safety event only). Death before RDD, during RDD,
+      or after full delivery but before the end of the window counts as
+      failure under the composite strategy. Missing components (unknown
+      dose, unknown follow-up) yield "missing" unless a failure component
+      is established. Every fixture gives complete inputs.
+  T2e Reproducible power: smallest per-arm n reaching 80% detection
+      (two-sided 95% Newcombe interval, exact enumeration, equal
+      allocation, complete ascertainment, +25-point true gain): 60/59/
+      48/34 at placebo 30/50/60/70%. No B1 control rate exists, so the
+      table spans scenarios; the registered protocol must prespecify its
+      rate and check power under its anticipated missingness.
+  T3  Negative control: Erives et al. (bioRxiv 2026.11.09.765431, v1
+      posted 2026-11-11) — the authors reported activity against
+      receptor-bound IgE for 20 of 91 experimentally characterized
+      disruptor designs in a competitive binding assay; in a
+      dose-titration assay, three variants removed more receptor-bound
+      IgE than omalizumab at the reported concentrations. Neither assay
+      measured carboplatin RDD outcomes. It must classify as mechanistic
+      evidence with zero eligible randomized patients and the clinical
+      endpoint unavailable (recorded as missing, not as a zero clinical
+      effect). A second negative control puts omalizumab in the
+      intervention role of a mechanistic paper: a comparator-role test
+      alone would give it clinical credit, so the clinical-endpoint
+      requirement must also hold. It is insufficient evidence to score B1.
+  T4  End-to-end: randomized patient records -> arm aggregation ->
+      interval computation -> decision labels. Separate tests for patient
+      scoring, arm aggregation, interval computation, and decision
+      labels, then one end-to-end run. Covers unequal realized
+      denominators, zero/all successes, duplicate patient IDs (rejected),
+      no usable observations, the missing-data branch (unknowns present:
+      no Newcombe interval is computed; observed counts plus best/worst
+      bounds are reported), arm order (reversal flips the decision), and
+      unit conversion (fractions x 100 = percentage points).
 
-Self-test (--self-test): builds a minimal fixture repository tree with a
-verifier implemented at the declared path. The self-test exercises the
-declared-path check: git ls-tree lists files, so an empty directory
-cannot pass — the fixture writes an actual verify.py. If the finding
-does not flip, the verifier check itself is broken.
+Self-test (--self-test): three verifier-path scenarios (real verify.py at
+the declared path; an unrelated file at the path; path absent) plus a
+mutation negative test (mutating the vendored statement or the verifier
+flag must flip the corresponding structural check, and the unmutated
+input must pass). If a finding does not flip, the check itself is broken.
 
 Usage (from the repository root):
   python3 submissions/solutions/HLTH-20575/artifacts/cmcalebm-blip-spec-audit-20261130/audit-hlth-20575.py --offline
@@ -149,17 +210,25 @@ def score_cycle(full_dose_given: bool, worst_reaction: str, observed_through: st
 def interpret_ci(lo: float, hi: float, meaningful_points: float = MEANINGFUL_DIFF_POINTS) -> dict:
     """Interpret a 95% CI for the absolute difference (omalizumab - placebo).
 
-    Returns THREE facts, separately: (1) the pre-specified meaningful
-    benefit (default +25 points), (2) any benefit at all, (3) the
-    direction of the effect. (1) and (2) are each supported | ruled_out |
-    unresolved; direction is benefit (entire CI above zero), harm
-    (entire CI below zero), or uncertain. A CI of +1 to +8 rules out the
-    25-point target AND supports a smaller benefit; a verifier must
-    report all three facts, and must not call that result the
-    pre-specified meaningful benefit. Intervals are read UNROUNDED:
-    [+5, +25] leaves the target unresolved (L < 25) while [+25, +35]
-    supports it (L >= 25).
+    Units are PERCENTAGE POINTS throughout this function. Returns exactly
+    TWO decisions from one interval: (1) direction — "benefit" (entire CI
+    above zero), "harm" (entire CI below zero), or "uncertain"; (2) the
+    pre-specified 25-point target status — "supported" | "ruled_out" |
+    "unresolved". The target is "at least +25 points", so L >= 25 counts
+    as SUPPORTED, including equality (L == 25). Direction is reported as
+    higher/lower composite success, never as overall clinical benefit or
+    toxicity: a cancellation alone can move this endpoint, and a positive
+    direction decision does not settle benefit-risk or establish that
+    reactions were prevented. Intervals are read UNROUNDED: [+5, +25]
+    leaves the target unresolved (L < 25) while [+25, +35] supports it.
+    Reversed bounds are invalid and raise ValueError. The legacy
+    "any_benefit" field is retained alongside "direction" for
+    compatibility with earlier revisions; it carries the same
+    information as direction (supported = benefit, ruled_out = harm,
+    unresolved = uncertain).
     """
+    if lo > hi:
+        raise ValueError("invalid interval: lower bound exceeds upper bound")
     meaningful = ("supported" if lo >= meaningful_points
                   else "ruled_out" if hi < meaningful_points else "unresolved")
     any_benefit = ("supported" if lo > 0
@@ -199,15 +268,23 @@ def _binom_pmf(k: int, n: int, p: float) -> float:
     return math.comb(n, k) * p ** k * (1 - p) ** (n - k)
 
 
-def newcombe_interval(k_treat: int, k_ctrl: int, n: int,
-                      wilson: dict[int, tuple[float, float]] | None = None) -> tuple[float, float]:
-    """Two-sided 95% Newcombe interval (Wilson, no continuity correction)
-    for the difference of two independent proportions, equal arm size n."""
-    if wilson is None:
-        wilson = {k: _wilson_bounds(k, n) for k in range(n + 1)}
-    p1, p0 = k_treat / n, k_ctrl / n
-    l1, u1 = wilson[k_treat]
-    l0, u0 = wilson[k_ctrl]
+def newcombe_interval(k_treat: int, n_treat: int, k_ctrl: int, n_ctrl: int,
+                      wilson_cache: dict | None = None) -> tuple[float, float]:
+    """Two-sided 95% Newcombe interval (method 10; Wilson, no continuity
+    correction) for the difference of two independent proportions.
+    Fractions throughout; callers convert to percentage points (x 100).
+    Arm sizes may differ (unequal realized denominators)."""
+    if wilson_cache is None:
+        wilson_cache = {}
+
+    def wb(k: int, n: int) -> tuple[float, float]:
+        if (n, k) not in wilson_cache:
+            wilson_cache[(n, k)] = _wilson_bounds(k, n)
+        return wilson_cache[(n, k)]
+
+    p1, p0 = k_treat / n_treat, k_ctrl / n_ctrl
+    l1, u1 = wb(k_treat, n_treat)
+    l0, u0 = wb(k_ctrl, n_ctrl)
     d = p1 - p0
     lo = d - math.sqrt((p1 - l1) ** 2 + (u0 - p0) ** 2)
     hi = d + math.sqrt((u1 - p1) ** 2 + (p0 - l0) ** 2)
@@ -217,18 +294,19 @@ def newcombe_interval(k_treat: int, k_ctrl: int, n: int,
 def detection_probability(n: int, placebo_rate: float, treatment_rate: float) -> float:
     """P(two-sided 95% Newcombe interval excludes zero in favor of treatment).
 
-    Exact binomial enumeration over all success-count pairs, equal
-    allocation, complete outcome ascertainment. Sizing and scoring use
-    the SAME interval (rev 8): the normal-approximation sizes in rev 7
+    Exact binomial enumeration of the operating probability of an
+    approximate, nominal two-sided 95% interval (not "exact" coverage),
+    equal allocation, complete outcome ascertainment. Sizing and scoring
+    use the SAME interval (rev 8): the normal-approximation sizes in rev 7
     (58/55/47/33 per arm) deliver only 78-80% detection under this rule.
     """
-    wilson = {k: _wilson_bounds(k, n) for k in range(n + 1)}
+    wilson_cache: dict = {}
     pmf0 = [_binom_pmf(k, n, placebo_rate) for k in range(n + 1)]
     pmf1 = [_binom_pmf(k, n, treatment_rate) for k in range(n + 1)]
     total = 0.0
     for k1 in range(n + 1):
         for k0 in range(n + 1):
-            lo, _ = newcombe_interval(k1, k0, n, wilson)
+            lo, _ = newcombe_interval(k1, n, k0, n, wilson_cache)
             if lo > 0:
                 total += pmf1[k1] * pmf0[k0]
     return total
@@ -237,50 +315,96 @@ def detection_probability(n: int, placebo_rate: float, treatment_rate: float) ->
 def newcombe_ci_success_probability(n: int, placebo_rate: float, treatment_rate: float,
                                     target_points: float = MEANINGFUL_DIFF_POINTS) -> float:
     """P(Newcombe lower bound reaches the target): exact enumeration."""
-    wilson = {k: _wilson_bounds(k, n) for k in range(n + 1)}
+    wilson_cache: dict = {}
     pmf0 = [_binom_pmf(k, n, placebo_rate) for k in range(n + 1)]
     pmf1 = [_binom_pmf(k, n, treatment_rate) for k in range(n + 1)]
     target = target_points / 100.0
     total = 0.0
     for k1 in range(n + 1):
         for k0 in range(n + 1):
-            lo, _ = newcombe_interval(k1, k0, n, wilson)
+            lo, _ = newcombe_interval(k1, n, k0, n, wilson_cache)
             if lo >= target - 1e-12:
                 total += pmf1[k1] * pmf0[k0]
     return total
 
 
-def score_primary_endpoint(received_full_dose: bool,
-                             moderate_severe_breakthrough: bool,
+def score_primary_endpoint(received_full_dose: bool | None,
+                             moderate_severe_breakthrough: bool | None,
                              cancelled_before_first_rdd: bool,
-                             followup_complete_through_24h: bool) -> str:
+                             followup_complete_through_24h: bool | None,
+                             died_before_window_end: bool = False) -> str:
     """Primary-endpoint outcome: 'success' | 'failure' | 'missing'.
+
+    One rule for every randomized patient. Failure when ANY failure
+    component is established; success when EVERY success component is
+    established; unknown otherwise. Failure components: cancellation
+    before the first scheduled RDD (any reason, including progression),
+    incomplete dose, a qualifying reaction, or death before the end of
+    the 24-hour window. Success components: full dose delivered, no
+    qualifying reaction, no cancellation, complete 24-hour follow-up,
+    alive through the window.
 
     Composite-variable strategy under ICH E9(R1) (rev 8 correction: rev 7
     wrongly called this treatment-policy). The intercurrent event is part
     of the outcome definition: a cancelled first infusion IS failure, for
-    any reason including progression. Treatment-policy would mean ignoring
-    the event and measuring the outcome regardless — that is not what this
-    rule does. Analyzing all randomized patients fixes the analysis
-    population; it does not make the rule treatment-policy. Three distinct
-    outcomes are preserved: a permanently missed infusion is a KNOWN
-    failure; a completed infusion with a documented severe reaction is a
-    KNOWN failure even if later follow-up is missing; a completed dose
-    with mild symptoms and no documented 24-hour follow-up is UNKNOWN
-    (missing), never assumed a success. The hypothetical question — what
-    would have happened had the patient remained eligible and proceeded
-    to RDD — is a SEPARATE supplementary estimand (multiple imputation +
-    tipping-point sensitivity), never a re-scoring of the primary.
+    any reason including progression. Analyzing all randomized patients
+    fixes the analysis population; it does not make the rule
+    treatment-policy.
+
+    ONSET RULE (rev 10): moderate_severe_breakthrough means a documented
+    qualifying (Brown grade 2 or 3) reaction whose SYMPTOM ONSET is
+    inside the window (infusion start through 24 hours after infusion
+    end, inclusive). A reaction that starts inside the window but reaches
+    grade 2/3 after the window still counts (onset governs). A reaction
+    whose onset is beyond the window does not count for the primary
+    endpoint (it remains a safety event). Biphasic reactions are scored
+    on the first phase's onset; uncertain onset is adjudicated blinded
+    and, if unresolved, the component is unknown (missing, not failure,
+    unless another failure component is established).
+
+    DEATH RULE (rev 10): death before RDD, during RDD, or after full
+    delivery but before the end of the window counts as failure under
+    the composite strategy (the patient did not achieve composite
+    success). Deaths are reported separately by arm with cause and
+    timing; the registered protocol must state this rule explicitly.
+
+    A completed dose with mild symptoms and no documented 24-hour
+    follow-up is UNKNOWN (missing), never assumed a success. A None
+    component (unknown dose, unknown reaction, unknown follow-up) yields
+    "missing" unless a failure component is established.
     """
-    if cancelled_before_first_rdd:
+    if cancelled_before_first_rdd or died_before_window_end:
         return "failure"
-    if not received_full_dose:
+    if received_full_dose is False or moderate_severe_breakthrough is True:
         return "failure"
-    if moderate_severe_breakthrough:
-        return "failure"
-    if followup_complete_through_24h:
+    if (received_full_dose is True and moderate_severe_breakthrough is False
+            and followup_complete_through_24h is True):
         return "success"
     return "missing"
+
+
+def score_b1_patient(documented_prior_failed_rdd: bool,
+                     documented_severe_breakthrough_during_rdd: bool,
+                     received_full_dose: bool | None,
+                     moderate_severe_breakthrough: bool | None,
+                     cancelled_before_first_rdd: bool,
+                     followup_complete_through_24h: bool | None,
+                     died_before_window_end: bool = False) -> str:
+    """Primary B1 score for one patient, or 'inapplicable'.
+
+    Never emits a primary B1 patient score from a patient outside the
+    documented B1 population. The source patients return 'inapplicable'
+    (no documented qualifying prior RDD). Applying score_primary_endpoint
+    to them directly is a separate illustration of the outcome
+    definition, not a B1 score.
+    """
+    if not b1_eligible(documented_prior_failed_rdd,
+                       documented_severe_breakthrough_during_rdd):
+        return "inapplicable"
+    return score_primary_endpoint(received_full_dose, moderate_severe_breakthrough,
+                                  cancelled_before_first_rdd,
+                                  followup_complete_through_24h,
+                                  died_before_window_end)
 
 
 def b1_eligible(documented_prior_failed_rdd: bool,
@@ -300,12 +424,90 @@ def b1_eligible(documented_prior_failed_rdd: bool,
     return bool(documented_prior_failed_rdd or documented_severe_breakthrough_during_rdd)
 
 
+def best_worst_bounds(t_success: int, t_failure: int, t_unknown: int,
+                      c_success: int, c_failure: int, c_unknown: int) -> tuple[float, float]:
+    """Transparent supplement for incomplete ascertainment (rev 10).
+
+    Returns (worst, best) possible risk differences in percentage points
+    given the unknown outcomes: best case assigns every unknown
+    treatment outcome to success and every unknown control outcome to
+    failure; worst case reverses that. These are bounds, not estimates,
+    and they are published alongside the observed success/failure/
+    unknown counts.
+    """
+    n_t = t_success + t_failure + t_unknown
+    n_c = c_success + c_failure + c_unknown
+    if n_t == 0 or n_c == 0:
+        raise ValueError("empty arm: best/worst bounds undefined")
+    best = (t_success + t_unknown) / n_t - c_success / n_c
+    worst = t_success / n_t - (c_success + c_unknown) / n_c
+    return (worst * 100.0, best * 100.0)
+
+
+def aggregate_and_decide(records: list[dict]) -> dict:
+    """End-to-end: randomized patient records -> decision (rev 10).
+
+    records: [{"patient_id", "arm" ("treatment"|"control"),
+    "outcome" ("success"|"failure"|"missing")}]. Duplicate patient IDs
+    are rejected. With unknowns present in either arm the ordinary
+    Newcombe interval is NOT computed: the primary estimator and
+    confidence procedure under incomplete ascertainment remain to be
+    specified, so the function returns the observed counts plus
+    best/worst bounds. With no usable observations (an arm with zero
+    success-or-failure records) the interval is undefined. Otherwise it
+    computes the Newcombe interval from the counts (fractions), converts
+    to percentage points, and interprets it on the UNROUNDED interval.
+    """
+    counts = {"treatment": {"success": 0, "failure": 0, "missing": 0},
+              "control": {"success": 0, "failure": 0, "missing": 0}}
+    seen: set[str] = set()
+    for r in records:
+        pid = r.get("patient_id")
+        if pid in seen:
+            raise ValueError(f"duplicate patient id: {pid}")
+        seen.add(pid)
+        arm = r.get("arm")
+        outcome = r.get("outcome")
+        if arm not in counts:
+            raise ValueError(f"unknown arm: {arm}")
+        if outcome not in ("success", "failure", "missing"):
+            raise ValueError(f"unknown outcome: {outcome}")
+        counts[arm][outcome] += 1
+    t, c = counts["treatment"], counts["control"]
+    n_t = t["success"] + t["failure"] + t["missing"]
+    n_c = c["success"] + c["failure"] + c["missing"]
+    usable_t = t["success"] + t["failure"]
+    usable_c = c["success"] + c["failure"]
+    if n_t == 0 or n_c == 0 or usable_t == 0 or usable_c == 0:
+        return {"status": "no_usable_observations", "observed": counts,
+                "interval_points": None, "decision": None,
+                "note": "at least one arm has no success-or-failure records; no interval is defined"}
+    if t["missing"] > 0 or c["missing"] > 0:
+        worst, best = best_worst_bounds(t["success"], t["failure"], t["missing"],
+                                        c["success"], c["failure"], c["missing"])
+        return {"status": "incomplete_ascertainment", "observed": counts,
+                "interval_points": None,
+                "best_worst_bounds_points": [round(worst, 2), round(best, 2)],
+                "decision": None,
+                "note": "Primary estimator and confidence procedure under incomplete "
+                        "ascertainment remain to be specified; the ordinary Newcombe "
+                        "interval is not computed from data with unknown outcomes. "
+                        "Observed success/failure/unknown counts and best/worst bounds "
+                        "are published alongside any estimated risks."}
+    lo, hi = newcombe_interval(t["success"], n_t, c["success"], n_c)
+    decision = interpret_ci(lo * 100.0, hi * 100.0)
+    return {"status": "complete_data", "observed": counts,
+            "interval_points": [round(lo * 100.0, 2), round(hi * 100.0, 2)],
+            "decision": decision}
+
+
 def sample_size_per_arm(placebo_rate: float, target_diff_points: float = 25.0,
                         power: float = 0.8) -> int:
     """Smallest patients per arm with >= power probability of detection.
 
     Detection = two-sided 95% Newcombe interval excluding zero (Wilson,
-    no continuity correction), exact binomial enumeration, equal
+    no continuity correction), exact binomial enumeration of the operating
+    probability of an approximate, nominal two-sided 95% interval, equal
     allocation, complete ascertainment. Same interval the verifier scores
     with. Raises ValueError when the target gain is mathematically
     impossible (placebo_rate + target > 100%). No B1 control-rate
@@ -346,7 +548,12 @@ def treatment_rate_for_ci_success(n: int, placebo_rate: float,
 
 
 def feasible_placebo_rate(placebo_rate: float, target_diff_points: float = 25.0) -> bool:
-    """True while a target-point absolute gain is mathematically possible."""
+    """Parameter-space boundary (rev 10): true while a target-point
+    absolute gain is mathematically possible at this placebo rate. This
+    is a boundary on the parameter space only — it says nothing about
+    precision or recruitment feasibility, which are reported separately.
+    At 75% placebo success, only 100% treatment success yields a
+    25-point gain."""
     return placebo_rate + target_diff_points / 100.0 <= 1.0
 
 
@@ -358,7 +565,10 @@ def classify_evidence(record: dict) -> dict:
     as clinical evidence for B1 if it has randomized patients undergoing
     carboplatin RDD with a clinical reaction endpoint. Anything else is
     mechanistic (or otherwise non-clinical) background: the clinical
-    endpoint is recorded as MISSING, never as zero effect.
+    endpoint is recorded as MISSING, never as zero effect. A
+    comparator-role test alone is not enough: a mechanistic paper that
+    happened to put omalizumab in the intervention role still fails this
+    test, because it has no clinical endpoint (see T3b).
     """
     endpoint = record.get("endpoint", "")
     randomized_patients = int(record.get("randomized_patients", 0) or 0)
@@ -415,6 +625,30 @@ def comparator_role_check(record: dict) -> dict:
     }
 
 
+def check_pinned_entry(entry: dict, verifier_present: bool) -> list[str]:
+    """Structural checks F1/F2 on a pinned catalog entry (extracted so the
+    mutation negative test can exercise them). Returns failure strings."""
+    failures: list[str] = []
+    verif = entry.get("verification") or {}
+    expected_statement = ("Peer-reviewed open frontier (2020, 11 citations) in Medicine & Clinical "
+                          "Sciences \u203a Dermatology. Ready for anti-loophole formalization, "
+                          "benchmarking, or verifiable breakthroughs.")
+    if entry.get("statement") != expected_statement:
+        failures.append("Pinned catalog statement differs from the recorded finding")
+    if entry.get("subfield") != "Dermatology":
+        failures.append("Pinned catalog subfield is not Dermatology")
+    if (verif.get("tier"), verif.get("adapter")) != ("tier2_simulation", "docker_benchmark"):
+        failures.append("Pinned verification tier/adapter mismatch")
+    if verif.get("verifier_repo") != VERIFIER_REL:
+        failures.append("Pinned declared verifier path mismatch")
+    if verif.get("criteria") != ("Reproducible simulation or fixed-seed benchmark container objectively "
+                                  "beating the public baseline."):
+        failures.append("Pinned verification criteria mismatch")
+    if verifier_present:
+        failures.append("F2 no longer holds: a verifier now exists at the declared path")
+    return failures
+
+
 def run_fixture_tests() -> tuple[list[dict], list[str]]:
     results, failures = [], []
 
@@ -424,6 +658,15 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
         if not ok:
             failures.append(f"Fixture test {name} failed: got {got}, want {want}")
 
+    def check_raises(name, fn, exc_type):
+        try:
+            fn()
+            check(name, "no error raised", f"{exc_type.__name__} raised")
+        except exc_type:
+            check(name, f"{exc_type.__name__} raised", f"{exc_type.__name__} raised")
+        except Exception as exc:  # noqa: BLE001
+            check(name, f"{type(exc).__name__} raised", f"{exc_type.__name__} raised")
+
     # T1a: patient 2, cycle 1 — full dose, mild skin-only reaction.
     p2c1 = score_cycle(True, "mild")
     check("scoring_patient2_cycle1", {
@@ -432,15 +675,18 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
         "completed_without_moderate_or_severe": p2c1["completed_without_moderate_or_severe"],
     }, {"completed_full_dose": True, "free_from_any_reaction": False,
         "completed_without_moderate_or_severe": True})
-    # T1a2: the full B1 endpoint for patient 2 cycle 1 is UNKNOWN, not a
-    # success: the paper documents the infusion and the mild reaction but
-    # no systematic 24-hour follow-up, so the observed infusion and the
-    # full endpoint get separate fields. Source fixture, per the paper:
-    # cycle completed = yes; any reaction during infusion = yes; maximum
-    # reported reaction = mild, skin only; 24 h ascertainment =
-    # undocumented; B1 eligibility = no documented qualifying prior RDD.
-    # A B1 primary score is inapplicable to this patient.
-    check("scoring_patient2_cycle1_full_endpoint",
+    # T1a2 (rev 10): the source patients are OUTSIDE the documented B1
+    # population, so no primary B1 patient score is emitted from them.
+    # B1 applicability = outside documented B1 population; reported cycle
+    # completion = yes; skin-only reaction during observed infusion = yes;
+    # systematic 24-hour status = undocumented. Applying the outcome
+    # definition while explicitly IGNORING eligibility is a separate
+    # illustration only, and it yields "missing", not a B1 score.
+    check("source_patient2_b1_primary_score",
+          score_b1_patient(False, False, True, False, False, False), "inapplicable")
+    check("source_patient1_b1_primary_score",
+          score_b1_patient(False, False, True, False, False, True), "inapplicable")
+    check("scoring_patient2_cycle1_outcome_definition_illustration",
           score_primary_endpoint(True, False, False, False), "missing")
     check("source_patient2_b1_eligibility",
           b1_eligible(False, False), False)
@@ -457,7 +703,8 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
     check("aggregate_cycles", {"completed": "10/10", "any_grade_reaction_free": "6/10"},
           {"completed": "10/10", "any_grade_reaction_free": "6/10"})
 
-    # T2: decision fixture — each case asserts all THREE facts.
+    # T2: decision fixture — each case asserts the TWO decisions (direction
+    # and target status) from one unrounded interval, in percentage points.
     check("decision_ci_+1_to_+8", interpret_ci(1, 8),
           {"ci_points": [1, 8], "meaningful_target_points": 25,
            "meaningful_benefit": "ruled_out", "any_benefit": "supported",
@@ -475,17 +722,20 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
            "meaningful_benefit": "ruled_out", "any_benefit": "ruled_out",
            "direction": "harm"})
     # (-5, +5): the whole interval sits below +25, so the 25-point target
-    # is ruled out even though the interval spans zero (any benefit is
-    # genuinely unresolved there).
+    # is ruled out even though the interval spans zero (direction is
+    # genuinely uncertain there).
     check("decision_ci_-5_to_+5", interpret_ci(-5, 5),
           {"ci_points": [-5, 5], "meaningful_target_points": 25,
            "meaningful_benefit": "ruled_out", "any_benefit": "unresolved",
            "direction": "uncertain"})
 
-    # T2b: power arithmetic, exact Newcombe enumeration — detection power
-    # is not CI-success probability, and sizing must use the same interval
-    # the verifier scores with. Rev 7's normal-approximation sizes
-    # (58/55/47/33) deliver only 78-80% detection under this rule.
+    # T2b: power arithmetic, exact enumeration of the operating probability
+    # of an approximate, nominal two-sided 95% interval. The single design
+    # example is 59/arm at 50% placebo success: 80.87% detection, 2.26%
+    # probability of supporting the 25-point target, and ~95.75%
+    # treatment success for an 80% chance of supporting the target.
+    # Historical note: rev 7's normal-approximation sizes (58/55/47/33)
+    # deliver only 78-80% detection under this rule.
     check("power_detection_rev7_size_30pct",
           round(detection_probability(58, 0.30, 0.55) * 100, 2), 78.36)
     check("power_detection_rev7_size_50pct",
@@ -496,10 +746,31 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
           round(detection_probability(33, 0.70, 0.95) * 100, 2), 79.97)
     check("power_detection_59arm_50pct",
           round(detection_probability(59, 0.50, 0.75) * 100, 2), 80.87)
-    check("power_ci_success_55arm_50pct",
+    check("power_ci_success_59arm_50pct",
+          round(newcombe_ci_success_probability(59, 0.50, 0.75) * 100, 2), 2.26)
+    check("power_treatment_rate_for_80pct_ci_success_59arm",
+          round(treatment_rate_for_ci_success(59, 0.50), 4), 0.9575)
+    # Historical: the 55/arm figures (rev 7 planning size evaluated under
+    # Newcombe), retained only to document why that size was superseded.
+    check("power_ci_success_55arm_50pct_historical",
           round(newcombe_ci_success_probability(55, 0.50, 0.75) * 100, 2), 2.22)
-    check("power_treatment_rate_for_80pct_ci_success",
+    check("power_treatment_rate_for_80pct_ci_success_55arm_historical",
           round(treatment_rate_for_ci_success(55, 0.50), 4), 0.9648)
+    # Unrounded boundary: compare unrounded power with 0.80 (rounded
+    # checks are unreliable near the boundary).
+    check("power_detection_59arm_unrounded_ge_80",
+          detection_probability(59, 0.50, 0.75) >= 0.80, True)
+    check("power_detection_58arm_unrounded_lt_80",
+          detection_probability(58, 0.50, 0.75) < 0.80, True)
+    # False-benefit declarations at equal risks (no confirmatory error
+    # control is claimed for this candidate specification; these are the
+    # numbers a registered protocol would have to report).
+    check("false_benefit_equal_risks_50pct_59arm",
+          round(detection_probability(59, 0.50, 0.50) * 100, 2), 2.64)
+    check("false_target_equal_risks_50pct_59arm",
+          round(newcombe_ci_success_probability(59, 0.50, 0.50) * 100, 4), 0.0001)
+    check("false_benefit_equal_risks_30pct_60arm",
+          round(detection_probability(60, 0.30, 0.30) * 100, 2), 2.58)
 
     # T2c: a CI that crosses +25 must still report the established benefit,
     # and the boundary cases must be read unrounded.
@@ -540,9 +811,39 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
           {"ci_points": [24.6, 30], "meaningful_target_points": 25,
            "meaningful_benefit": "unresolved", "any_benefit": "supported",
            "direction": "benefit"})
+    # Rounding sharp cases: [24.999, 30] is UNRESOLVED even though the
+    # displayed bound reads 25; [20, 24.999] is RULED OUT.
+    check("decision_ci_+24.999_to_+30", interpret_ci(24.999, 30),
+          {"ci_points": [24.999, 30], "meaningful_target_points": 25,
+           "meaningful_benefit": "unresolved", "any_benefit": "supported",
+           "direction": "benefit"})
+    check("decision_ci_+20_to_+24.999", interpret_ci(20, 24.999),
+          {"ci_points": [20, 24.999], "meaningful_target_points": 25,
+           "meaningful_benefit": "ruled_out", "any_benefit": "supported",
+           "direction": "benefit"})
+    # Boundary values: U = 0, L = 0, U = 25, degenerate and negative-only.
+    check("decision_ci_-5_to_0", interpret_ci(-5, 0),
+          {"ci_points": [-5, 0], "meaningful_target_points": 25,
+           "meaningful_benefit": "ruled_out", "any_benefit": "unresolved",
+           "direction": "uncertain"})
+    check("decision_ci_0_to_0", interpret_ci(0, 0),
+          {"ci_points": [0, 0], "meaningful_target_points": 25,
+           "meaningful_benefit": "ruled_out", "any_benefit": "unresolved",
+           "direction": "uncertain"})
+    check("decision_ci_+25_to_+25", interpret_ci(25, 25),
+          {"ci_points": [25, 25], "meaningful_target_points": 25,
+           "meaningful_benefit": "supported", "any_benefit": "supported",
+           "direction": "benefit"})
+    check("decision_ci_-10_to_-5", interpret_ci(-10, -5),
+          {"ci_points": [-10, -5], "meaningful_target_points": 25,
+           "meaningful_benefit": "ruled_out", "any_benefit": "ruled_out",
+           "direction": "harm"})
+    # Reversed bounds are invalid, not interpretable.
+    check_raises("decision_ci_reversed_bounds_raise", lambda: interpret_ci(30, 5), ValueError)
 
-    # T2d: the three distinct primary-endpoint outcomes (composite-variable
-    # strategy, rev 8 correction of the rev 7 treatment-policy label).
+    # T2d: the patient-level decision rule (composite-variable strategy).
+    # Failure when ANY failure component is established; success when EVERY
+    # success component is established; unknown otherwise.
     check("endpoint_cancelled_for_progression",
           score_primary_endpoint(True, False, True, False), "failure")
     check("endpoint_full_dose_no_breakthrough_complete_followup",
@@ -553,32 +854,57 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
           score_primary_endpoint(True, False, False, False), "missing")
     check("endpoint_partial_dose",
           score_primary_endpoint(False, False, False, True), "failure")
+    # Death rules (rev 10): death before RDD, during RDD, or after full
+    # delivery but before the end of the window counts as failure.
+    check("endpoint_died_before_rdd",
+          score_primary_endpoint(False, False, False, False, True), "failure")
+    check("endpoint_died_during_rdd",
+          score_primary_endpoint(False, True, False, False, True), "failure")
+    check("endpoint_died_after_full_delivery_before_window_end",
+          score_primary_endpoint(True, False, False, False, True), "failure")
+    # Missing components: unknown dose or unknown follow-up yields missing
+    # unless a failure component is established.
+    check("endpoint_unknown_dose_complete_followup",
+          score_primary_endpoint(None, False, False, True), "missing")
+    check("endpoint_unknown_followup",
+          score_primary_endpoint(True, False, False, None), "missing")
+    check("endpoint_unknown_dose_with_known_breakthrough",
+          score_primary_endpoint(None, True, False, None), "failure")
 
     # T2d2: synthetic fixtures — a source case can test extraction, but
     # only a synthetic record with documented follow-up can test the
     # 24-hour endpoint. (moderate_severe_breakthrough = a documented
-    # qualifying reaction WITHIN the infusion-start to 24h window.)
+    # qualifying reaction whose ONSET is within the infusion-start to 24h
+    # window.)
     # Eligible B1 patient, full dose, mild reaction only, complete 24 h:
     # primary success = yes, any-grade reaction-free = no.
     check("endpoint_synthetic_eligible_mild_complete",
-          score_primary_endpoint(True, False, False, True), "success")
+          score_b1_patient(True, False, True, False, False, True), "success")
     check("endpoint_synthetic_eligible_mild_complete_reaction_free",
           score_cycle(True, "mild")["free_from_any_reaction"], False)
-    # Grade 2 reaction exactly 24 h after infusion end: inside the
-    # inclusive endpoint, so primary success = no.
-    check("endpoint_grade2_at_exactly_24h",
+    # Grade 2 reaction with onset exactly 24 h after infusion end: inside
+    # the inclusive endpoint, so primary success = no.
+    check("endpoint_grade2_onset_at_exactly_24h",
           score_primary_endpoint(True, True, False, True), "failure")
-    # Same reaction just beyond 24 h: outside the window, so the primary
-    # classification changes while the event remains in safety reporting.
-    check("endpoint_grade2_just_beyond_24h",
+    # Reaction with onset just beyond 24 h: outside the window, so the
+    # primary classification is success — complete inputs: full delivery,
+    # complete ascertainment, and no other qualifying event. The event
+    # remains in safety reporting.
+    check("endpoint_reaction_onset_just_beyond_24h",
           score_primary_endpoint(True, False, False, True), "success")
+    # Rash onset at 23:55 progressing to hypotension at 24:05: onset
+    # governs, so the reaction counts even though grade 2/3 is reached
+    # after the window.
+    check("endpoint_onset_23h55_progresses_after_24h",
+          score_primary_endpoint(True, True, False, True), "failure")
     # First scheduled infusion cancelled for progression, then a later RDD
     # completed: primary success = no under the cancellation rule — a
     # later success cannot reverse a cancellation.
     check("endpoint_cancelled_then_later_rdd_completed",
           score_primary_endpoint(True, False, True, True), "failure")
     # An allowed same-infusion pause and restart is not a cancellation:
-    # the infusion is the same one, the full dose is delivered.
+    # complete inputs (full delivery, complete ascertainment, no other
+    # qualifying event) give success.
     check("endpoint_pause_restart_same_infusion",
           score_primary_endpoint(True, False, False, True), "success")
     # B1 eligibility: either qualifying history qualifies; B2 does not.
@@ -599,8 +925,8 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
     check("sample_size_placebo_50pct", sample_size_per_arm(0.50), 59)
     check("sample_size_placebo_60pct", sample_size_per_arm(0.60), 48)
     check("sample_size_placebo_70pct", sample_size_per_arm(0.70), 34)
-    check("feasible_placebo_75pct", feasible_placebo_rate(0.75), True)
-    check("feasible_placebo_76pct", feasible_placebo_rate(0.76), False)
+    check("parameter_space_boundary_75pct", feasible_placebo_rate(0.75), True)
+    check("parameter_space_boundary_76pct", feasible_placebo_rate(0.76), False)
     try:
         sample_size_per_arm(0.80)
         check("sample_size_placebo_80pct_raises", False, True)
@@ -608,17 +934,21 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
         check("sample_size_placebo_80pct_raises", True, True)
 
     # T3: negative control — Erives et al. preprint (assay evidence only).
-    # Abstract figures (91 designs, 20 active, 3 beating omalizumab in vitro)
-    # verified live on the bioRxiv article page on 2026-11-30; the endpoint
-    # is in vitro IgE displacement, with no patient or clinical outcome.
+    # Authors reported activity against receptor-bound IgE for 20 of 91
+    # experimentally characterized disruptor designs in a competitive
+    # binding assay; in a dose-titration assay, three variants removed
+    # more receptor-bound IgE than omalizumab at the reported
+    # concentrations. Neither assay measured carboplatin RDD outcomes.
+    # Figures verified live on the bioRxiv article page on 2026-11-30;
+    # v1 posted 2026-11-11 (DOI contains November 9).
     erives = {
-        "citation": "Erives et al., bioRxiv 2026.11.09.765431 (v1, 2026-11-11)",
+        "citation": "Erives et al., bioRxiv 2026.11.09.765431 (v1, posted 2026-11-11)",
         "units": "antibody designs",
         "endpoint": "IgE displacement (assay)",
         "intervention_setting": "in vitro IgE disruptor screen",
         "intervention": "experimental antibody disruptor designs",
         "comparator": "omalizumab",
-        "assay_result": "20/91 designs active against receptor-bound IgE; 3 variants displaced more IgE than omalizumab in dose titration",
+        "assay_result": "20/91 designs active against receptor-bound IgE; 3 variants removed more receptor-bound IgE than omalizumab at the reported concentrations",
         "randomized_patients": 0,
     }
     got = classify_evidence(erives)
@@ -641,28 +971,148 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
         "roles_match_b1": role_check["roles_match_b1"],
         "clinical_credit": role_check["clinical_credit"],
     }, {"roles_match_b1": False, "clinical_credit": False})
+    # T3c: a comparator-role test ALONE is not enough. A mechanistic paper
+    # that puts omalizumab in the intervention role must still fail: it
+    # has no clinical endpoint.
+    erives_intervention_role = dict(erives)
+    erives_intervention_role["intervention"] = "omalizumab"
+    erives_intervention_role["comparator"] = "experimental antibody disruptor designs"
+    check("negative_control_intervention_role_still_mechanistic",
+          classify_evidence(erives_intervention_role)["classification"], "mechanistic_evidence")
     results.append({"test": "comparator_role_erives_vs_b1_detail", "got": role_check, "pass": True})
     results.append({"test": "negative_control_erives_record", "record": erives, "pass": True})
+
+    # T4: end-to-end — randomized patient records -> aggregation ->
+    # interval -> decision. Reference intervals verified against an
+    # independent Newcombe implementation: 45/59 vs 30/57 -> [6.23, 39.24];
+    # 45/59 vs 30/59 -> [8.06, 40.78]; 0/59 vs 0/57 -> [-6.31, 6.11];
+    # 59/59 vs 57/57 -> [-6.11, 6.31]; reversed 30/59 vs 45/59 ->
+    # [-40.78, -8.06].
+    def records(arm, outcomes):
+        return [{"patient_id": f"{arm}-{i}", "arm": arm, "outcome": o}
+                for i, o in enumerate(outcomes)]
+
+    recs = (records("treatment", ["success"] * 45 + ["failure"] * 14)
+            + records("control", ["success"] * 30 + ["failure"] * 27))
+    got = aggregate_and_decide(recs)
+    check("e2e_complete_unequal_denominators_status", got["status"], "complete_data")
+    check("e2e_complete_unequal_denominators_interval", got["interval_points"], [6.23, 39.24])
+    check("e2e_complete_unequal_denominators_decision", got["decision"], {
+        "ci_points": got["decision"]["ci_points"],
+        "meaningful_target_points": 25,
+        "meaningful_benefit": "unresolved", "any_benefit": "supported",
+        "direction": "benefit"})
+    # Unit conversion: the decision is computed from the same interval in
+    # fractions (x 100 = points); the reported interval matches the
+    # independently verified reference.
+    lo_f, hi_f = newcombe_interval(45, 59, 30, 57)
+    check("e2e_unit_conversion_points_match_fractions",
+          got["decision"]["ci_points"], [lo_f * 100.0, hi_f * 100.0])
+    # Zero successes and all successes: the interval is still defined.
+    recs0 = (records("treatment", ["failure"] * 59)
+             + records("control", ["failure"] * 57))
+    got0 = aggregate_and_decide(recs0)
+    check("e2e_zero_successes_interval", got0["interval_points"], [-6.31, 6.11])
+    check("e2e_zero_successes_decision", got0["decision"]["direction"], "uncertain")
+    recs_all = (records("treatment", ["success"] * 59)
+                + records("control", ["success"] * 57))
+    got_all = aggregate_and_decide(recs_all)
+    check("e2e_all_successes_interval", got_all["interval_points"], [-6.11, 6.31])
+    # Arm reversal flips the decision.
+    recs_rev = (records("treatment", ["success"] * 30 + ["failure"] * 29)
+                + records("control", ["success"] * 45 + ["failure"] * 14))
+    got_rev = aggregate_and_decide(recs_rev)
+    check("e2e_arm_reversal_interval", got_rev["interval_points"], [-40.78, -8.06])
+    check("e2e_arm_reversal_decision", got_rev["decision"]["direction"], "harm")
+    check("e2e_arm_reversal_target", got_rev["decision"]["meaningful_benefit"], "ruled_out")
+    # Duplicate patient IDs are rejected.
+    dup = records("treatment", ["success", "failure"])
+    dup[1]["patient_id"] = dup[0]["patient_id"]
+    check_raises("e2e_duplicate_patient_id_raise", lambda: aggregate_and_decide(dup), ValueError)
+    # No usable observations: all outcomes missing.
+    recs_none = (records("treatment", ["missing"] * 5)
+                 + records("control", ["missing"] * 5))
+    got_none = aggregate_and_decide(recs_none)
+    check("e2e_no_usable_observations_status", got_none["status"], "no_usable_observations")
+    check("e2e_no_usable_observations_interval", got_none["interval_points"], None)
+    # Missing-data branch: unknowns present -> no Newcombe interval;
+    # observed counts plus best/worst bounds are reported.
+    recs_miss = (records("treatment", ["success"] * 40 + ["failure"] * 10 + ["missing"] * 9)
+                 + records("control", ["success"] * 25 + ["failure"] * 25 + ["missing"] * 7))
+    got_miss = aggregate_and_decide(recs_miss)
+    check("e2e_missing_data_status", got_miss["status"], "incomplete_ascertainment")
+    check("e2e_missing_data_interval", got_miss["interval_points"], None)
+    check("e2e_missing_data_bounds", got_miss["best_worst_bounds_points"], [11.66, 39.19])
+    check("e2e_missing_data_observed", got_miss["observed"], {
+        "treatment": {"success": 40, "failure": 10, "missing": 9},
+        "control": {"success": 25, "failure": 25, "missing": 7}})
+    # Best/worst bounds directly, and the empty-arm guard.
+    check("best_worst_bounds_example", [round(x, 2) for x in best_worst_bounds(40, 10, 9, 25, 25, 7)], [11.66, 39.19])
+    check_raises("best_worst_bounds_empty_arm_raise",
+                 lambda: best_worst_bounds(0, 0, 0, 25, 25, 7), ValueError)
     return results, failures
 
 
 def self_test() -> int:
-    """Fixture tree with a verifier at the declared path: F2 must flip."""
+    """Three verifier-path scenarios plus a mutation negative test."""
+    failures: list[str] = []
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
         (root / "web/data/shards").mkdir(parents=True)
         snap = json.loads(snapshot_path().read_text(encoding="utf-8"))
         (root / "web/data/shards/health-sciences.json").write_text(
             json.dumps([snap["pinned_catalog_entry"]], indent=2), encoding="utf-8")
+        entry = snap["pinned_catalog_entry"]
+
+        # Scenario A: a real verify.py at the declared path.
         (root / VERIFIER_REL).mkdir(parents=True)
         (root / VERIFIER_REL / "verify.py").write_text("# fixture verifier\n", encoding="utf-8")
-        present = verifier_present_in_tree(root, PINNED_COMMIT)
-        print(f"self-test: verifier present in fixture tree: {present}")
-        if present is not True:
-            print("SELF-TEST FAIL: verifier-path check did not detect the fixture verifier")
-            return 1
-        print("SELF-TEST PASS: the finding flips when a verifier exists at the declared path")
-        return 0
+        present_a = verifier_present_in_tree(root, PINNED_COMMIT)
+        print(f"self-test scenario A (verify.py at declared path): present={present_a}")
+        if present_a is not True:
+            failures.append("scenario A: verifier-path check did not detect the fixture verifier")
+        if not check_pinned_entry(entry, True):
+            failures.append("scenario A: structural check did not flag a present verifier")
+        # Scenario B: an unrelated file at the path (tracked content, not a
+        # usable verifier). The path check reports presence; usability is
+        # not established by this check.
+        (root / VERIFIER_REL / "verify.py").unlink()
+        (root / VERIFIER_REL / "README.md").write_text("# not a verifier\n", encoding="utf-8")
+        present_b = verifier_present_in_tree(root, PINNED_COMMIT)
+        print(f"self-test scenario B (unrelated file at declared path): present={present_b}")
+        if present_b is not True:
+            failures.append("scenario B: path check did not report the occupied path")
+        # Scenario C: the path is absent entirely.
+        (root / VERIFIER_REL / "README.md").unlink()
+        (root / VERIFIER_REL).rmdir()
+        present_c = verifier_present_in_tree(root, PINNED_COMMIT)
+        print(f"self-test scenario C (path absent): present={present_c}")
+        if present_c is not False:
+            failures.append("scenario C: path check did not report absence")
+
+        # Mutation negative test: the structural check must detect a
+        # mutated input and must pass the unmutated input.
+        control = check_pinned_entry(entry, False)
+        print(f"self-test mutation control (unmutated): failures={control}")
+        if control:
+            failures.append(f"mutation control failed on unmutated input: {control}")
+        mutated_statement = dict(entry)
+        mutated_statement["statement"] = "MUTATED STATEMENT"
+        mutated = check_pinned_entry(mutated_statement, False)
+        print(f"self-test mutation (statement flipped): failures={mutated}")
+        if not any("statement" in f for f in mutated):
+            failures.append("mutation test: statement flip was not detected")
+        mutated_verifier = check_pinned_entry(entry, True)
+        print(f"self-test mutation (verifier flag flipped): failures={mutated_verifier}")
+        if not any("F2" in f for f in mutated_verifier):
+            failures.append("mutation test: verifier-flag flip was not detected")
+
+    if failures:
+        for f in failures:
+            print(f"SELF-TEST FAIL: {f}")
+        return 1
+    print("SELF-TEST PASS: path scenarios A/B/C and the mutation negative test all behave as specified")
+    return 0
 
 
 def main() -> int:
@@ -693,21 +1143,6 @@ def main() -> int:
 
     # --- F1/F2: pinned catalog facts ----------------------------------------
     verif = entry.get("verification") or {}
-    expected_statement = ("Peer-reviewed open frontier (2020, 11 citations) in Medicine & Clinical "
-                          "Sciences \u203a Dermatology. Ready for anti-loophole formalization, "
-                          "benchmarking, or verifiable breakthroughs.")
-    if entry.get("statement") != expected_statement:
-        failures.append("Pinned catalog statement differs from the recorded finding")
-    if entry.get("subfield") != "Dermatology":
-        failures.append("Pinned catalog subfield is not Dermatology")
-    if (verif.get("tier"), verif.get("adapter")) != ("tier2_simulation", "docker_benchmark"):
-        failures.append("Pinned verification tier/adapter mismatch")
-    if verif.get("verifier_repo") != VERIFIER_REL:
-        failures.append("Pinned declared verifier path mismatch")
-    if verif.get("criteria") != ("Reproducible simulation or fixed-seed benchmark container objectively "
-                                  "beating the public baseline."):
-        failures.append("Pinned verification criteria mismatch")
-
     verifier_present: bool | None
     if mode == "live" and args.repo_root:
         verifier_present = verifier_present_in_tree(Path(args.repo_root), PINNED_COMMIT)
@@ -716,8 +1151,7 @@ def main() -> int:
             return 2
     else:
         verifier_present = bool(snap.get("verifier_path_exists_at_pinned_commit"))
-    if verifier_present:
-        failures.append("F2 no longer holds: a verifier now exists at the declared path")
+    failures.extend(check_pinned_entry(entry, bool(verifier_present)))
 
     # --- Live sources (live mode only; failure = unavailable, not absence) ---
     live = None
@@ -754,9 +1188,16 @@ def main() -> int:
     fixture_results, fixture_failures = run_fixture_tests()
     failures.extend(fixture_failures)
 
+    check_status = {
+        "structural_checks_F1_F2": "FAIL" if any(f.startswith(("Pinned", "F2")) for f in failures) else "PASS",
+        "source_fields_F3_F4": "FAIL" if any("NCT02118987" in f for f in failures) else "PASS",
+        "fixture_tests": "FAIL" if fixture_failures else "PASS",
+        "live_sources": "UNAVAILABLE (not run in offline mode)" if mode != "live" else ("FAIL" if failures else "PASS"),
+    }
+
     results = {
         "problem_id": "HLTH-20575",
-        "script_revision": 9,
+        "script_revision": 10,
         "mode": mode,
         "pinned_catalog_commit": PINNED_COMMIT,
         "snapshot_date": snap.get("snapshot_date"),
@@ -774,42 +1215,81 @@ def main() -> int:
             "sources": entry.get("sources"),
         },
         "verifier_path": {"declared": VERIFIER_REL, "exists_at_pinned_commit": verifier_present,
-                          "check": "git ls-tree at pinned commit (live) or vendored snapshot (offline); a failed lookup exits 2 UNAVAILABLE and records no verdict, a successful lookup with no entry records absence"},
+                          "check": "inspects tracked entries at the pinned commit (git ls-tree lists files and tree entries); a failed lookup exits 2 UNAVAILABLE and records no verdict; a successful lookup with no entry records absence AT THE DECLARED PATH, not absence of any verifier anywhere; an unrelated file at the path proves tracked content, not a usable verifier"},
         "crossref": snap["crossref"],
         "openalex": snap["openalex"],
         "clinicaltrials_gov_nct02118987": nct_snap,
-        # MANUAL FINDING (primary source, full text read 2026-11-30; JIACI 2020;30:298-300,
-        # narrative and table p. 299): 2 uncontrolled cases, 16-step RDD in ICU.
-        # Patient 1: 6 cycles, "No reaction". Patient 2: 4 cycles, "Mild reaction"
-        # (skin-only) in each. Neither underwent carboplatin RDD alone; the
-        # authors state they cannot tell whether either would have tolerated
-        # RDD without omalizumab. Regimen actually administered: 300 mg once,
-        # then 150 mg 7 days later and every 14 days (first RDD 24 h after the
-        # second dose). Regimen the authors suggest: 300 mg every 2 weeks.
-        # B1's proposed regimen (300 mg 14 and 7 days pre-RDD, then 1 day
-        # before each cycle) is a research proposal, not the administered one.
+        # MANUAL FINDINGS (primary sources, full text read 2026-11-30):
+        # Sanchez-Morillas et al., J Investig Allergol Clin Immunol
+        # 2020;30:298-300, DOI 10.18176/jiaci.0499, narrative and table
+        # p. 299: 2 uncontrolled cases, 16-step RDD in ICU. Patient 1: 6
+        # cycles, "No reaction". Patient 2: 4 cycles, "Mild reaction"
+        # (skin-only) in each. Both patients and their oncologists
+        # initially declined the proposed RDD owing to the severity of
+        # the preceding reactions; omalizumab was added before the first
+        # reported carboplatin RDD. Neither underwent carboplatin RDD
+        # alone; the authors state they cannot tell whether either would
+        # have tolerated RDD without omalizumab. Patient 1's intradermal
+        # test was positive at 10 mg/mL; patient 2 was tested using the
+        # described procedure and the narrative reports her test positive
+        # without specifying the positive concentration. Regimen actually
+        # administered: 300 mg once, then 150 mg 7 days later and every
+        # 14 days (first RDD 24 h after the second dose). Regimen the
+        # authors suggest: 300 mg every 2 weeks. The authors made an
+        # informal comparison across heterogeneous cases and speculated
+        # that 300 mg might be more effective; there is no controlled
+        # comparison of doses. B1's proposed regimen (300 mg
+        # subcutaneously at 14 and 7 days before the first scheduled RDD
+        # after randomization, plus 300 mg 1 day before cycle 1 — three
+        # administrations, 900 mg cumulative, before the primary RDD —
+        # then 300 mg 1 day before each subsequent cycle) is a research
+        # proposal and candidate, not the administered one; it needs
+        # clinical justification and ethics review.
         "source_paper_facts_manual": {
-            "citation": "Sanchez-Morillas L et al. J Investig Allergol Clin Immunol. 2020;30:298-300. Table p. 299.",
+            "citation": "Sánchez-Morillas L et al. J Investig Allergol Clin Immunol. 2020;30:298-300. DOI 10.18176/jiaci.0499. Table p. 299.",
             "design": "case report / letter (n=2), no control arm, no randomisation",
             "patients": 2,
             "desensitisations": [6, 4],
             "tolerance_table": ["No reaction", "Mild reaction"],
+            "b2_history": "Both patients and their oncologists initially declined the proposed RDD owing to the severity of the preceding reactions; omalizumab was added before the first reported carboplatin RDD. Neither history documents a prior qualifying RDD.",
+            "intradermal_tests": "Patient 1 positive at 10 mg/mL. Patient 2 tested using the described procedure; the narrative reports her test positive without specifying the positive concentration. Positive tests as reported; B1 must independently define acceptable historical test methods, concentrations, controls, timing, and positivity criteria.",
             "regimen_administered": "300 mg single first dose, then 150 mg 7 days later and every 14 days; first RDD 24 hours after the second dose",
             "regimen_suggested_by_authors": "300 mg every 2 weeks",
-            "regimen_proposed_b1": "300 mg 14 and 7 days before the first scheduled RDD after randomization, then 1 day before each cycle (research proposal; requires clinical justification and ethics review)",
+            "dose_comparison": "No controlled comparison of doses. The authors made an informal comparison across heterogeneous cases and speculated that 300 mg might be more effective; that is their interpretation, not what their design supports.",
+            "regimen_proposed_b1": "300 mg subcutaneously at 14 and 7 days before the first scheduled RDD after randomization, plus 300 mg 1 day before cycle 1 (three administrations, 900 mg cumulative, before the primary RDD), then 300 mg 1 day before each subsequent cycle. Candidate regimen; requires clinical justification and ethics review.",
             "counterfactual": "Unknown: the authors state they cannot tell whether either patient would have tolerated RDD without omalizumab",
             "aggregate_cycles": {"completed": "10/10", "any_grade_reaction_free": "6/10"},
         },
         "fixture_tests": fixture_results,
         "live_refresh": {"drift": drift} if mode == "live" else {"drift": [], "note": "offline replay; run --live to refresh"},
         "checks": {"failures": failures, "warnings": warnings},
+        "check_status": check_status,
+        "archival_replay": {
+            "definition": "Offline replay recomputes derived claims from the pinned shard, the vendored snapshot, and the archived source inputs in this script.",
+            "result": "PASS" if not failures else "FAIL",
+        },
+        "independent_upstream_reproduction": {
+            "definition": "Re-running the live sources and the repository tree independently of this snapshot.",
+            "result": "not run in offline mode (run --live --repo-root .) — archival replay and independent upstream reproduction are reported separately",
+        },
+        "human_reading_required": [
+            "Source-paper facts (regimen, intradermal-test concentrations, case narratives, B2 histories) — read from the full text, not machine-checked",
+            "Taxonomy judgment (allergy/immunology indexing recommendation vs the catalog's Dermatology label)",
+            "Literature-search screening and record-level exclusion reasons",
+            "Prieto-García et al. 2023 cases 4 and 8 (narratives and main table)",
+            "Erives et al. preprint figures (assay counts)",
+            "Hong conference abstract citation (Hong DI, J Allergy Clin Immunol. 2018;141:AB410, DOI 10.1016/j.jaci.2017.12.968)",
+            "B1 candidate-specification design decisions (eligibility, regimen, estimand, missing-data estimator) — reviewer judgments, not findings",
+        ],
         "audit_verdict": (
             "SPEC UNDERSPECIFIED: the pinned catalog statement is generic boilerplate "
             "with no baseline, dataset, endpoint, or verifier; the declared verifier "
-            "path does not exist at the pinned commit; the source paper is a "
+            "path has no tracked entry at the pinned commit; the source paper is a "
             "2-patient case report, so no simulation can 'beat a public baseline' "
             "without inventing one. A solution claim here would be reward-hacking. "
-            "Formalize as benchmark HLTH-20575-B1 (see payload)."
+            "Formalize as candidate specification HLTH-20575-B1 (see payload). "
+            "Prospective registration, enrollment, results, and a clinical verdict "
+            "are pending."
         ),
     }
 
