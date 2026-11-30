@@ -1,6 +1,6 @@
 # FORM-21844: Open Questions 5 and 6 of Gerth-Hofmann follow from Magnus (1950)
 
-Source note: D. Gerth and B. Hofmann, "Open questions asked to analysis and numerics concerning the Hausdorff moment problem", arXiv:2206.04127 (the card's DOI 10.32523/2306-6172-2022-10-1-40-50 is the journal version). `fetch_and_quote_form21844.py` fetches the note and checks the quotes below.
+Source note: D. Gerth and B. Hofmann, "A note on open questions asked to analysis and numerics concerning the Hausdorff moment problem", arXiv:2206.04127 (the card's DOI 10.32523/2306-6172-2022-10-1-40-50 is the journal version). `fetch_and_quote_form21844.py` fetches the note and checks the quotes below.
 
 ## The questions, as the note states them
 
@@ -11,7 +11,7 @@ Setting (the note's Section 4): H = (1/(i+j-1)) on l2, H_n its n x n section ext
 
 ## The classical fact used
 
-(M) H is a bounded self-adjoint operator on l2 with ||H|| = pi (Hilbert 1906, Schur 1911), and its spectrum is the interval [0, pi], purely continuous (Magnus 1950; absolutely continuous by Rosenblum 1958). In particular H has no eigenvalue, so every point of [0, pi] is in the essential spectrum, and for every nonempty open interval I inside [0, pi] the spectral subspace E_H(I) is infinite dimensional (a finite-dimensional invariant subspace of a self-adjoint operator contains an eigenvector).
+(M) H is a bounded self-adjoint operator on l2 with ||H|| = pi (as the note states, citing Allen et al. [2, Theorem 3.5]), and its spectrum is the interval [0, pi], purely continuous (Magnus 1950; Rosenblum 1958, cited together in Zampaglione's record). In particular H has no eigenvalue, so every point of [0, pi] is in the essential spectrum, and for every nonempty open interval I inside [0, pi] the spectral subspace E_H(I) is infinite dimensional (a finite-dimensional invariant subspace of a self-adjoint operator contains an eigenvector).
 
 ## Open Question 6: ||H - H_n|| = pi for every n >= 0
 
@@ -35,6 +35,6 @@ F. Zampaglione, "Two open questions of Gerth-Hofmann on finite sections of the H
 
 ## What is and is not claimed
 
-- Not new mathematics: the argument above is the short route from (M), Weyl and interlacing; credit goes to Magnus (1950), Rosenblum (1958), Hilbert and Schur for the facts, and to Zampaglione for stating the answers first in print among the sources found.
+- Not new mathematics: the argument above is the short route from (M), Weyl and interlacing; credit goes to Magnus (1950) and Rosenblum (1958) for the spectral facts, as cited in the note and in Zampaglione's record, and to Allen et al. for ||H|| = pi as cited in the note, and to Zampaglione for stating the answers first in print among the sources found.
 - Not verified here: (M) itself is taken from the literature (Magnus's 1950 paper is not fetched by the script; the note and the preprint cite it). The script quotes passages; it does not re-prove (M). The one input taken from the literature is Magnus (1950): H has spectrum [0, pi], purely continuous, no eigenvalue. Magnus 1950 was not retrieved or read for this audit (the journal text is not freely retrievable by script). The statement rests on two citing sources: the Gerth-Hofmann note, which cites Magnus as [11] and says the spectrum is purely continuous, and Zampaglione's Zenodo record (not peer reviewed), which gives [0,pi], purely absolutely continuous, no eigenvalue (Magnus 1950; Rosenblum 1958). Everything else in proof.md is derived from that fact.
 - Not assessed: Open Questions 1-4 of the note (ill-posedness of the composite operator A) are unaffected by this audit.
