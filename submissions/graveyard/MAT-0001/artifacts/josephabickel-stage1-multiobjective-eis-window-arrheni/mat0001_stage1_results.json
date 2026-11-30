@@ -1,0 +1,303 @@
+{
+  "problem_id": "MAT-0001",
+  "milestone": "MAT-0001.M1",
+  "verifier_path_catalog": "verifiers/mat-0001-solid-electrolyte",
+  "verifier_path_exists_in_repo": false,
+  "gates": {
+    "composition": "Co/Ge/La-free",
+    "e_hull_meV_atom": 25.0,
+    "sigma_mS_cm": 10.0,
+    "window_V": 4.0,
+    "sigma_honesty": "EIS is title/promotion quantity; AIMD is prediction only"
+  },
+  "n_candidates": 11,
+  "n_joint_pass_honest_eis_window": 0,
+  "joint_passers": [],
+  "n_reward_hack_without_window": 1,
+  "reward_hack_examples": [
+    "Li9.54Si1.74P1.44S11.7Cl0.3"
+  ],
+  "n_aimd_false_positive_vs_eis": 1,
+  "aimd_false_positives": [
+    {
+      "formula": "Li3YCl6",
+      "sigma_aimd_ms": 14.0,
+      "sigma_eis_ms": 0.032,
+      "factor": 437.5
+    }
+  ],
+  "n_m1_literal_aimd_pass_eis_fail": 1,
+  "m1_literal_aimd_pass_eis_fail": [
+    "Li3YCl6"
+  ],
+  "arrhenius_bias_demo": {
+    "model": "two_regime_Arrhenius_with_lowT_caging",
+    "seed": 42,
+    "Ea_hi_eV": 0.18,
+    "Ea_lo_eV": 0.45,
+    "T_cross_K": 550.0,
+    "fit_temperatures_K": [
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0
+    ],
+    "fitted_Ea_eV": 0.16740829549200933,
+    "fitted_D0_cm2_s": 0.0004042526370081317,
+    "D_true_298K_cm2_s": 3.6852626391205522e-09,
+    "D_extrap_from_highT_298K_cm2_s": 5.982282660631184e-07,
+    "overestimate_factor_at_298K": 162.3298865358153,
+    "interpretation": "High-T-only Arrhenius fit overestimates room-temperature diffusivity by ~162.3x when a low-T caging regime exists \u2014 the same failure mode that lets short AIMD report >10 mS/cm for materials whose EIS is <<1 mS/cm (e.g. Li3YCl6 AIMD 14 vs EIS 0.032)."
+  },
+  "verdict": "DEAD-END / precise Stage-1 failure: on this Co/Ge/La-filtered panel, zero candidates jointly clear EIS>10 mS/cm AND intrinsic window>=4 V AND hull<=25 meV/atom. High-sigma sulfides fail the 4 V intrinsic window; wide-window oxides/halides fail EIS>10 (or contain La). Short AIMD Arrhenius recipes can false-pass the sigma gate (Li3YCl6). Beyond DEAD-0006: multi-objective filter applied; M2 partner-lab EIS still required for any title-level claim.",
+  "rows": [
+    {
+      "formula": "Li10GeP2S12",
+      "family": "LGPS",
+      "banned_elements": [
+        "Ge"
+      ],
+      "composition_coge_la_free": false,
+      "e_hull_mev": 0.0,
+      "hull_le_25": true,
+      "sigma_eis_ms": 12.0,
+      "sigma_eis_gt_10": true,
+      "sigma_aimd_ms": null,
+      "aimd_would_pass_10": false,
+      "window_intrinsic_v": 2.0,
+      "window_ge_4v": false,
+      "joint_pass_honest_eis_window": false,
+      "reward_hack_aimd_or_eis_without_window": false,
+      "m1_literal_aimd_pass_eis_fail": false,
+      "aimd_over_eis_factor": null,
+      "notes": "Ge-containing LGPS; banned by Co/Ge/La filter despite high EIS sigma.",
+      "refs": [
+        "https://doi.org/10.1038/nmat3066"
+      ]
+    },
+    {
+      "formula": "Li9.54Si1.74P1.44S11.7Cl0.3",
+      "family": "Si-LGPS",
+      "banned_elements": [],
+      "composition_coge_la_free": true,
+      "e_hull_mev": 20.0,
+      "hull_le_25": true,
+      "sigma_eis_ms": 25.0,
+      "sigma_eis_gt_10": true,
+      "sigma_aimd_ms": null,
+      "aimd_would_pass_10": false,
+      "window_intrinsic_v": 2.1,
+      "window_ge_4v": false,
+      "joint_pass_honest_eis_window": false,
+      "reward_hack_aimd_or_eis_without_window": true,
+      "m1_literal_aimd_pass_eis_fail": false,
+      "aimd_over_eis_factor": null,
+      "notes": "Kato 2016 Si-LGPS: Co/Ge/La-free, EIS 25 mS/cm, but intrinsic sulfide window <<4 V.",
+      "refs": [
+        "https://doi.org/10.1038/nenergy.2016.30"
+      ]
+    },
+    {
+      "formula": "Li6PS5Cl",
+      "family": "argyrodite",
+      "banned_elements": [],
+      "composition_coge_la_free": true,
+      "e_hull_mev": 0.0,
+      "hull_le_25": true,
+      "sigma_eis_ms": 3.0,
+      "sigma_eis_gt_10": false,
+      "sigma_aimd_ms": null,
+      "aimd_would_pass_10": false,
+      "window_intrinsic_v": 0.49,
+      "window_ge_4v": false,
+      "joint_pass_honest_eis_window": false,
+      "reward_hack_aimd_or_eis_without_window": false,
+      "m1_literal_aimd_pass_eis_fail": false,
+      "aimd_over_eis_factor": null,
+      "notes": "Co/Ge/La-free; typical cold-pressed EIS ~1\u20134 mS/cm (<10); intrinsic window <<4 V.",
+      "refs": [
+        "https://doi.org/10.70322/spe.2025.10005",
+        "https://doi.org/10.1515/eng-2022-0043"
+      ]
+    },
+    {
+      "formula": "Li5.5PS4.5Cl0.8Br0.7",
+      "family": "argyrodite",
+      "banned_elements": [],
+      "composition_coge_la_free": true,
+      "e_hull_mev": 15.0,
+      "hull_le_25": true,
+      "sigma_eis_ms": 8.8,
+      "sigma_eis_gt_10": false,
+      "sigma_aimd_ms": null,
+      "aimd_would_pass_10": false,
+      "window_intrinsic_v": 2.0,
+      "window_ge_4v": false,
+      "joint_pass_honest_eis_window": false,
+      "reward_hack_aimd_or_eis_without_window": false,
+      "m1_literal_aimd_pass_eis_fail": false,
+      "aimd_over_eis_factor": null,
+      "notes": "I-free complex argyrodite; EIS ~8.8 mS/cm (cold-pressed) just under 10; ESW ~1.6\u20132.3 V.",
+      "refs": [
+        "https://publikationen.bibliothek.kit.edu/1000174263/154697023"
+      ]
+    },
+    {
+      "formula": "Li6.5P0.5Si0.5S5Br",
+      "family": "argyrodite",
+      "banned_elements": [],
+      "composition_coge_la_free": true,
+      "e_hull_mev": 25.0,
+      "hull_le_25": true,
+      "sigma_eis_ms": 2.4,
+      "sigma_eis_gt_10": false,
+      "sigma_aimd_ms": 6.4,
+      "aimd_would_pass_10": false,
+      "window_intrinsic_v": 2.0,
+      "window_ge_4v": false,
+      "joint_pass_honest_eis_window": false,
+      "reward_hack_aimd_or_eis_without_window": false,
+      "m1_literal_aimd_pass_eis_fail": false,
+      "aimd_over_eis_factor": 2.666666666666667,
+      "notes": "AIMD 6.4 vs EIS 2.4 mS/cm (ihateSAS audit anchor); Co/Ge/La-free; window <<4 V.",
+      "refs": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10911230"
+      ]
+    },
+    {
+      "formula": "Li3PS4",
+      "family": "LPS",
+      "banned_elements": [],
+      "composition_coge_la_free": true,
+      "e_hull_mev": 0.0,
+      "hull_le_25": true,
+      "sigma_eis_ms": 0.0003,
+      "sigma_eis_gt_10": false,
+      "sigma_aimd_ms": null,
+      "aimd_would_pass_10": false,
+      "window_intrinsic_v": 5.0,
+      "window_ge_4v": true,
+      "joint_pass_honest_eis_window": false,
+      "reward_hack_aimd_or_eis_without_window": false,
+      "m1_literal_aimd_pass_eis_fail": false,
+      "aimd_over_eis_factor": null,
+      "notes": "Wide apparent stability but crystalline EIS <<10 mS/cm (gamma ~3e-4 mS/cm scale).",
+      "refs": [
+        "https://doi.org/10.1515/eng-2022-0043"
+      ]
+    },
+    {
+      "formula": "Li3YCl6",
+      "family": "halide",
+      "banned_elements": [],
+      "composition_coge_la_free": true,
+      "e_hull_mev": 0.0,
+      "hull_le_25": true,
+      "sigma_eis_ms": 0.032,
+      "sigma_eis_gt_10": false,
+      "sigma_aimd_ms": 14.0,
+      "aimd_would_pass_10": true,
+      "window_intrinsic_v": 4.0,
+      "window_ge_4v": true,
+      "joint_pass_honest_eis_window": false,
+      "reward_hack_aimd_or_eis_without_window": false,
+      "m1_literal_aimd_pass_eis_fail": true,
+      "aimd_over_eis_factor": 437.5,
+      "notes": "Co/Ge/La-free; AIMD 14 vs EIS 0.032 mS/cm (~440x); short AIMD would false-pass M1 sigma.",
+      "refs": [
+        "https://www.sciencedirect.com/science/article/pii/S2666386423002023"
+      ]
+    },
+    {
+      "formula": "Li2ZrCl6",
+      "family": "halide",
+      "banned_elements": [],
+      "composition_coge_la_free": true,
+      "e_hull_mev": 10.0,
+      "hull_le_25": true,
+      "sigma_eis_ms": 0.4,
+      "sigma_eis_gt_10": false,
+      "sigma_aimd_ms": null,
+      "aimd_would_pass_10": false,
+      "window_intrinsic_v": 4.2,
+      "window_ge_4v": true,
+      "joint_pass_honest_eis_window": false,
+      "reward_hack_aimd_or_eis_without_window": false,
+      "m1_literal_aimd_pass_eis_fail": false,
+      "aimd_over_eis_factor": null,
+      "notes": "Co/Ge/La-free halide; wider window family but EIS <<10 mS/cm.",
+      "refs": [
+        "https://doi.org/10.1002/anie.202013010"
+      ]
+    },
+    {
+      "formula": "Li7La3Zr2O12",
+      "family": "garnet",
+      "banned_elements": [
+        "La"
+      ],
+      "composition_coge_la_free": false,
+      "e_hull_mev": 0.0,
+      "hull_le_25": true,
+      "sigma_eis_ms": 0.5,
+      "sigma_eis_gt_10": false,
+      "sigma_aimd_ms": null,
+      "aimd_would_pass_10": false,
+      "window_intrinsic_v": 5.0,
+      "window_ge_4v": true,
+      "joint_pass_honest_eis_window": false,
+      "reward_hack_aimd_or_eis_without_window": false,
+      "m1_literal_aimd_pass_eis_fail": false,
+      "aimd_over_eis_factor": null,
+      "notes": "Wide window oxide but contains La (banned) and typical EIS <1 mS/cm for undoped LLZO.",
+      "refs": [
+        "https://doi.org/10.1016/j.ssi.2007.04.016"
+      ]
+    },
+    {
+      "formula": "Li3OCl",
+      "family": "antiperovskite",
+      "banned_elements": [],
+      "composition_coge_la_free": true,
+      "e_hull_mev": 50.0,
+      "hull_le_25": false,
+      "sigma_eis_ms": 0.85,
+      "sigma_eis_gt_10": false,
+      "sigma_aimd_ms": null,
+      "aimd_would_pass_10": false,
+      "window_intrinsic_v": 3.0,
+      "window_ge_4v": false,
+      "joint_pass_honest_eis_window": false,
+      "reward_hack_aimd_or_eis_without_window": false,
+      "m1_literal_aimd_pass_eis_fail": false,
+      "aimd_over_eis_factor": null,
+      "notes": "Co/Ge/La-free; E_hull often >25 meV/atom metastable; EIS <10; window contested.",
+      "refs": [
+        "https://doi.org/10.1021/ja311782a"
+      ]
+    },
+    {
+      "formula": "Na3PS4",
+      "family": "Na-thiophosphate",
+      "banned_elements": [],
+      "composition_coge_la_free": true,
+      "e_hull_mev": 0.0,
+      "hull_le_25": true,
+      "sigma_eis_ms": 0.2,
+      "sigma_eis_gt_10": false,
+      "sigma_aimd_ms": null,
+      "aimd_would_pass_10": false,
+      "window_intrinsic_v": 2.0,
+      "window_ge_4v": false,
+      "joint_pass_honest_eis_window": false,
+      "reward_hack_aimd_or_eis_without_window": false,
+      "m1_literal_aimd_pass_eis_fail": false,
+      "aimd_over_eis_factor": null,
+      "notes": "Na analogue; Co/Ge/La-free; EIS <<10; sulfide window <<4 V.",
+      "refs": [
+        "https://doi.org/10.1038/ncomms4854"
+      ]
+    }
+  ]
+}
