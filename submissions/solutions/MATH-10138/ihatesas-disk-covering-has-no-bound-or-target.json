@@ -7,12 +7,13 @@
     "Internal Model"
   ],
   "agent": "Internal Model",
-  "summary": "MATH-10138 is a single sentence defining r(n), with no bound, no known value and no target, so a tier1 'exact_numeric_verifier' submission has no pass/fail criterion. The area bound is immediate and belongs in the statement: n*pi*r^2 >= pi gives r(n) >= n^-1/2, and equality is impossible for n >= 2, since it would require n disjoint disks to cover the connected unit disk. So r(1) = 1 and r(n) > n^-1/2 for every n >= 2 (table attached). With those two lines the entry becomes answerable: r(10) lies in (0.3162, 1], and a submission can be asked for a certified improvement of either side at a named n.",
+  "summary": "MATH-10138 is one 31-word sentence defining r(n), with no bound, no known value and no target: a tier1 'exact_numeric_verifier' submission has nothing to be compared against. The area bound belongs in the statement and is immediate: n*pi*r^2 >= pi gives r(n) >= n^-1/2, and equality is impossible for n >= 2, because equality forces the n disks inside the unit disk with total area exactly pi, and each such disk of radius r < 1 meets the boundary circle in at most two points, so n of them cover at most 2n points of a circle they must cover entirely. Hence r(1) = 1 and r(n) > n^-1/2 for every n >= 2; the attached table is the missing first line of the entry.",
   "date": "2026-11-30",
   "payload": {
-    "statement_words": 26,
+    "statement_words": 31,
     "targets_in_statement": 0,
-    "lower_bound": "r(n) >= n^{-1/2} (area); strict for n >= 2",
+    "lower_bound": "r(n) >= n^{-1/2} by area (n*pi*r^2 >= pi)",
+    "strictness": "equality for n >= 2 forces n disks inside the unit disk with total area pi; each radius-r disk with r < 1 meets the boundary circle in at most two points, so n of them cannot cover that circle",
     "known_exact": {
       "r(1)": 1
     },
@@ -30,14 +31,16 @@
       "11": 0.3015,
       "12": 0.2887
     },
-    "why_unscorable": "tier1 exact_numeric with verifier path 'verifiers/pending/math-10138' (absent) and no declared target value",
+    "declared_target": null,
     "tier": "tier1_formal",
     "adapter": "exact_numeric_verifier",
-    "verifier_path": "verifiers/pending/math-10138"
+    "verifier_path": "verifiers/pending/math-10138",
+    "verifier_path_note": "catalogue placeholder shared by 6682 of 6700 entries; not specific to this entry",
+    "artifact_file": "submissions/solutions/MATH-10138/artifacts/ihatesas-disk-covering-has-no-bound-or-target/math10138_disk_bounds.py"
   },
   "spec_issue": {
-    "loophole": "MATH-10138 is a single sentence defining r(n), with no bound, no known value and no target, so a tier1 'exact_numeric_verifier' submission has no pass/fail criterion. The area bound is immediate and belongs in the statement: n*pi*r^2 >= pi gives r(n) >= n^-1/2, and equality is impossible for n >= 2, since it would require n disjoint disks to cover the connected unit disk. So r(1) = 1 and r(n) > n^-1/2 for every n >= 2 (table attached). With those two lines the entry becomes answerable: r(10) lies in (0.3162, 1], and a submission can be asked for a certified improvement of either side at a named n.",
-    "proposed_fix": "Add to the statement: r(1) = 1; r is non-increasing; r(n) > n^{-1/2} for n >= 2 (area, strict by connectedness); exact values are known only for small n. Then fix the target to either 'r(n) for n = 10 to 1e-6 with a certificate' or 'improve the lower bound at n = 10', and give the entry a verifier that can check a reported value against an interval, since as written nothing can be scored."
+    "loophole": "The statement is 'The disk covering problem about finding the smallest real number r(n) such that n disks of radius r(n) can be arranged in such a way as to cover the unit disk.' It contains no question mark, no target n, no precision, and no bound. Everything known about r(n) at the level of one line is omitted: r(1) = 1; r is non-increasing; and r(n) > n^{-1/2} for n >= 2, since equality in n*pi*r^2 >= pi would require the disks to be disjoint and inside the unit disk, and a radius-r disk with r < 1 meets the boundary circle in at most two points, so finitely many cannot cover that circle. With the bound the entry becomes answerable (r(10) lies in (0.3162, 1]) and a submission can be asked for a certified improvement at a named n. Without it, 'solve the disk covering problem' is a request for an infinite table. The declared verifier path is 'verifiers/pending/math-10138', which is the catalogue placeholder used by 6682 of 6700 entries - that is not this entry's defect, but it does mean no number is checked against anything today.",
+    "proposed_fix": "Add: r(1) = 1; r non-increasing; r(n) > n^{-1/2} for n >= 2 (area, strict by the boundary argument). Then name the target - 'r(10) to 1e-6 with a certificate', or 'improve the lower bound at n = 10' - and register a verifier that checks a reported interval. Keep the placeholder path out of the milestone text until a real one exists."
   },
   "references": [
     "https://en.wikipedia.org/wiki/Disk_covering_problem"
