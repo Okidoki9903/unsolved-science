@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20648",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "For the six p-values the abstract attaches to systemic GCS (44 children: 26 treated, 18 not), Holm correction at 0.05 retains only eosinophils (p<0.001) in any family of 6 to 50 tests containing them, whatever the unreported p-values. The Benjamini-Hochberg count is not fixed by the abstract: 6 of 6 if only these six are tested, 1 if potassium and glucose are added with assumed p>0.05. Cortisol's 0.038 becomes 0.304 under an 8-test Bonferroni.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/davegoldblatt-multiplicity-sensitivity-26-vs-18/audit.md",
+  "spec_issue": {
+    "loophole": "The conclusion that short-course treatment 'decreases the serum cortisol level' rests on p = 0.038, one of four p-values lying between 0.038 and 0.045. The abstract names at least eight outcomes examined in relation to treatment (sodium, potassium, glucose, cortisol, leukocytes, neutrophils, eosinophils, length of stay). It gives p-values for six, none for potassium or glucose, and mentions no multiplicity adjustment. It also does not say whether the laboratory p-values compare the 26 treated with the 18 untreated children or compare values before and after treatment. On the reported numbers, which findings remain significant after adjustment depends on the procedure and on a test family that the abstract does not define.",
+    "proposed_fix": "An acceptance test should fix the outcome family before testing: every full blood count and biochemistry parameter compared, plus length of stay. It should report p-values for all of them, including potassium and glucose, state the comparison type and the correction used, and report which findings are retained under that correction. Because the abstract describes a real-life study in which treatment followed clinical indications, group differences should be reported as associations rather than as effects of treatment."
+  },
+  "references": [
+    "https://doi.org/10.5603/arm.a2019.0035",
+    "https://pubmed.ncbi.nlm.nih.gov/31476008/"
+  ]
+}
