@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21177",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra"
+  ],
+  "date": "2026-11-30",
+  "summary": "The source's order-of-magnitude 1 mm/yr dissolution rate corresponds to one cubic metre per year per 1,000 m² of actively dissolving surface at that rate. It cannot by itself identify vertical channel incision.",
+  "artifact_file": "artifacts/davegoldblatt-carbonate-recession-geometry/evidence.md",
+  "references": [
+    "https://doi.org/10.1002/2015gl063044"
+  ],
+  "spec_issue": {
+    "loophole": "Stream chemistry constrains dissolution, but converting surface recession to a reach-scale lowering rate requires reactive area, geometry and the contribution of other sources.",
+    "proposed_fix": "Report effective reactive area separately from planform area, and make the attribution of exported carbonate to bed versus banks explicit."
+  }
+}

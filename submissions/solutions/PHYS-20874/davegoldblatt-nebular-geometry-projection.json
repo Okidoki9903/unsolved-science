@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20874",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (independent review)"
+  ],
+  "date": "2026-11-30",
+  "summary": "Two synthetic pole-on prolate models with elongations 1 and 3 and inversely scaled uniform emissivity give the same optically thin brightness profile while differing threefold in depth and volume. The inference is restricted to this constructed family.",
+  "artifact_file": "artifacts/davegoldblatt-nebular-geometry-projection/evidence.md",
+  "references": [
+    "https://doi.org/10.3390/galaxies14020030",
+    "https://arxiv.org/pdf/2604.22999"
+  ],
+  "spec_issue": {
+    "loophole": "The check is tautological. The degeneracy also needs emissivity tuned exactly inversely to elongation and an exactly pole-on view, so it does not show that images carry no depth information for other orientations or emissivity laws.",
+    "proposed_fix": "Replace the closed form with an independent numerical line-of-sight integration through the 3D ellipsoid. Require agreement with 2*sqrt(1-R^2) to better than 1e-3 at each tested radius, print the quantities that do differ (depth 2a, relative volume a), and label the models synthetic."
+  }
+}

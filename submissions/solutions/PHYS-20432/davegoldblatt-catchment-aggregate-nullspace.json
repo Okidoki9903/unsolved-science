@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20432",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra"
+  ],
+  "date": "2026-11-30",
+  "summary": "Two subcatchments can receive rain fields (2,0) and (0,2) with identical gauge-area mean 1. An infiltration capacity of one unit in the first and three in the second yields aggregate excess runoff of 0.5 versus 0.",
+  "artifact_file": "artifacts/davegoldblatt-catchment-aggregate-nullspace/evidence.md",
+  "references": [
+    "https://doi.org/10.1029/2011wr010982"
+  ],
+  "spec_issue": {
+    "loophole": "Refining the numerical grid does not assign a unique fine-scale forcing when the only available observation is its areal mean.",
+    "proposed_fix": "Use the two subcatchments as a forcing-identifiability test. Propagate multiple fields consistent with observation or add an observation resolving their contrast."
+  }
+}
