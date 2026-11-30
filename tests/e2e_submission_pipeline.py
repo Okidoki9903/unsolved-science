@@ -15,14 +15,17 @@ import copy
 import importlib.util
 import json
 import pathlib
+import re
 import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import submission_lib as sl  # noqa: E402
 PY = sys.executable
 SUB = ROOT / "submissions"
 DATA = ROOT / "web" / "data"
-TRACKED = [DATA / "leaderboard.json", DATA / "graveyard.json"]
+TRACKED = [DATA / "leaderboard.json", DATA / "graveyard.json", DATA / "verified.json", DATA / "empirical_track.json"]
 PASSED: list[str] = []
 FAILED: list[str] = []
 
@@ -78,6 +81,13 @@ def cleanup(before_files: set[pathlib.Path], before_dirs: set[pathlib.Path]) -> 
 
 def main() -> int:
     backups = {p: p.read_bytes() for p in TRACKED}
+    # Real contributor submissions may already exist (merged, or added by the PR under test):
+    # measure the baseline first so the checks below only count the temporary e2e files.
+    base_run = run("scripts/verify_submissions.py")
+    m = re.search(r"Summary: (\d+) passed, (\d+) failed", base_run.stdout)
+    base_passed, base_failed = (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+    run("scripts/build_community.py")
+    baseline_built = {p: p.read_bytes() for p in TRACKED}
     before_files = {p for p in SUB.rglob("*") if p.is_file()}
     before_dirs = {p for p in SUB.rglob("*") if p.is_dir()}
     strassen = json.loads((ROOT / "verifiers/cs-0001-matmul-rank/example_strassen_2x2.json").read_text())
@@ -110,7 +120,7 @@ def main() -> int:
         ok_run = run("scripts/verify_submissions.py")
         print(ok_run.stdout)
         check(ok_run.returncode == 0, "verify_submissions.py passes on 5 valid submissions")
-        check("Summary: 5 passed, 0 failed" in ok_run.stdout, "all 5 valid submissions counted")
+        check(f"Summary: {base_passed + 5} passed, {base_failed} failed" in ok_run.stdout, "all 5 valid submissions counted")
         check('"code_parameters": "[[18,2,3]]"' in ok_run.stdout and '"distance_status": "exact"' in ok_run.stdout,
               "PHYS-0001 verifier ran on the contributor payload and computed the exact distance")
         check('"record_status": "matches_best_known"' in ok_run.stdout, "CS-0001 verifier ran on the payload and compared to best known rank")
@@ -122,7 +132,11 @@ def main() -> int:
         people = {c["handle"]: c for c in lb["contributors"]}
         check(people.get("e2e-alice", {}).get("points") == 150 + 150 + 20, "e2e-alice credited 320 pts (2 milestones + 1 dead end)")
         check(people.get("e2e-bob", {}).get("points") == 500 + 50, "e2e-bob credited 550 pts (solution + spec audit)")
-        check(lb["contributors"][0]["handle"] == "e2e-bob" and lb["contributors"][-1]["reference"] is True,
+        real = [c for c in lb["contributors"] if not c.get("reference")]
+        refs_last = all(c.get("reference") for c in lb["contributors"][len(real):])
+        check(refs_last and lb["contributors"][-1]["reference"] is True
+              and all(a["points"] >= b["points"] for a, b in zip(real, real[1:]))
+              and real.index(people["e2e-bob"]) < real.index(people["e2e-alice"]),
               "contributors ranked by points, reference entries listed last and marked")
         certs = [v["certificate"] for v in people["e2e-alice"]["verified_baselines"]]
         check(all(len(c["payload_sha256"]) == 64 and "signature" not in c and c["signature_scheme"].startswith("none") for c in certs),
@@ -193,6 +207,29 @@ def main() -> int:
         for relpath, _, _ in list(bogus.values())[:3]:
             (ROOT / relpath).unlink()
 
+        # ---------------- root artifacts/ must fail with a git mv hint --------------
+        gy_rel = "submissions/graveyard/PHYS-0001/e2e-mallory-root-art.json"
+        art_rel = "artifacts/e2e-mallory-script.py"
+        put(gy_rel, {k: v for k, v in base("PHYS-0001", "dead_end", "e2e-mallory",
+                                           category="failed_attempt", **dead).items() if k != "summary"})
+        art_path = put(art_rel, "print('temporary e2e artifact')\n")
+        try:
+            layout = sl.check_artifact_layout([art_rel, gy_rel])
+            check(len(layout) == 1 and not layout[0].ok, "layout check flags a repo-root artifacts/ file")
+            dest = "submissions/graveyard/PHYS-0001/artifacts/e2e-mallory-script.py"
+            err = layout[0].errors[0]
+            check(dest in err and f"git mv {art_rel} {dest}" in err,
+                  "layout error names the exact destination and a copy-paste git mv command")
+            full = run("scripts/verify_submissions.py")
+            check(full.returncode == 1 and art_rel in full.stdout and "git mv" in full.stdout,
+                  "full-repo verify rejects a leftover root artifacts/ folder")
+        finally:
+            art_path.unlink(missing_ok=True)
+            art_dir = ROOT / "artifacts"
+            if art_dir.is_dir() and not any(art_dir.iterdir()):
+                art_dir.rmdir()
+            (ROOT / gy_rel).unlink(missing_ok=True)
+
         # ---------------- PR mode uses verifier from base ref -----------------------
         spec = importlib.util.spec_from_file_location("vs", ROOT / "scripts/verify_submissions.py")
         vs = importlib.util.module_from_spec(spec); spec.loader.exec_module(vs)
@@ -218,6 +255,10 @@ def main() -> int:
         cleanup(before_files, before_dirs)
         run("scripts/build_community.py")
     check({p for p in SUB.rglob("*") if p.is_file()} == before_files, "temporary submission files removed")
+    check(all(p.read_bytes() == baseline_built[p] for p in TRACKED),
+          "rebuild after cleanup is byte-identical to the pre-test build (no e2e residue)")
+    for p, data in backups.items():
+        p.write_bytes(data)
     check(all(p.read_bytes() == backups[p] for p in TRACKED), "leaderboard.json and graveyard.json restored byte-identical")
     print(f"\n{len(PASSED)} passed, {len(FAILED)} failed")
     return 1 if FAILED else 0
