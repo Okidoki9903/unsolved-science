@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20044",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Tests the author's thesis that publication is not a necessary condition for a precedent, or a system of precedents, to exist.",
+  "spec_issue": {
+    "loophole": "Only the abstract is available here. In it, Núñez Vaquero (2020) defends the thesis that publication is not necessary to speak of a system of precedents, or of individual precedents. The thesis depends on what counts as the 'existence' of a precedent, and the abstract does not settle that criterion.",
+    "proposed_fix": "Make the existence criterion explicit, choosing among three options: issuance by a court with authority to bind, actual uptake by later deciders, or public accessibility of the text. Then ask which criterion the author's thesis requires. Test the thesis on paired decisions that differ only in whether they were published. Decision A is unpublished but circulated internally and followed by later panels of the same court. Decision B is published but never cited or followed. Under an uptake criterion, A is a precedent and B is not, which fits the author's thesis. Under an accessibility criterion, the classification reverses."
+  },
+  "artifact_file": "artifacts/davegoldblatt-unpublished-precedent-existence/source_check.py",
+  "references": [
+    "https://doi.org/10.7203/cefd.43.17793",
+    "https://turia.uv.es/index.php/CEFD/es/article/download/17793/pdf"
+  ]
+}

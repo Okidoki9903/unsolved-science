@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FAIR-10040",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "Python"
+  ],
+  "date": "2026-11-30",
+  "summary": "Segal-Halevi’s Theorem 5 gives an additive preference profile with four goods and four buyers for which no competitive equilibrium exists on an open income region containing (160, 130, 90, 66). For the restricted profile u_i(S) = |S|, four explicit price patterns cover every vector of pairwise-distinct positive incomes, for any number of buyers n ≥ 2. At the published income vector, prices (80, 80, 130, 90) support an allocation of sizes (2, 1, 1, 0). The construction leaves open what happens when buyers agree on the ordering of individual goods but attach unequal values to them.",
+  "artifact_file": "artifacts/davegoldblatt-four-indivisible-goods-admit-a-competitive-equilibrium-at/audit.md",
+  "spec_issue": {
+    "loophole": "The catalog’s phrase “no for 4 agents, even with additive valuations” omits the quantifier over preference profiles. Its negative answer requires an additive counterexample on a positive-measure set of incomes. It does not classify every additive profile. The distinction matters even at the published example’s income vector, where changing only the valuations gives a verifiable equilibrium.",
+    "proposed_fix": "Record the four-agent negative result as existential over additive profiles. For a positive control, use four distinct indivisible goods with u_i(S) = |S|, allowing indifference between bundles of equal size and a separate nonnegative price for each good. Require a partition of all four goods, affordability of each assigned bundle, and a cost strictly above the buyer’s income for every larger bundle. With positive prices, a buyer holding k < 4 goods need only check the cheapest k+1 goods.\n\nSort the positive incomes in descending order, writing a and b for the first two and c and d for the next two when present. Use zero for a missing income. In each pattern, list bundles in descending income order and leave later buyers empty.\n\n(2,2): Give the first buyer two goods at a/2 each and the second two at b/2 each. Sufficient conditions are b > a/2 and b/2 > c. The cheapest triple costs a/2 + b > a.\n\n(3,1): Give the first buyer three goods at a/3 each and the second one at b. Sufficient conditions are 2a/3 > b and a/3 > c. Every pair costs more than b, and all four goods together cost a+b.\n\n(2,1,1), for n ≥ 3: Assign two goods at a/2 each and singletons at b and c. Sufficient conditions are b−c < a/2 < b+c and a/2 > d. Every pair costs more than b, every triple costs more than a, and every singleton costs more than d.\n\n(1,1,1,1), for n ≥ 4: Price the four goods at a, b, c and d. If c+d > a, even the richest buyer cannot afford a pair. Every unassigned buyer has income strictly below the cheapest price d.\n\nFor n = 2, the ranges b > a/2 and b < 2a/3 cover all possibilities. For n ≥ 3, use (2,1,1) whenever its conditions hold. If a/2 ≥ b+c, then 2a/3 > b and a/3 > c, giving (3,1). If a/2 ≤ b−c, then b > a/2 and c ≤ b−a/2 < b/2, giving (2,2). If a/2 ≤ d, a fourth buyer exists and c+d > 2d ≥ a, giving (1,1,1,1)."
+  },
+  "references": [
+    "https://arxiv.org/abs/1705.04212",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_fair_division#Competitive_equilibrium_for_almost_all_incomes"
+  ],
+  "acknowledges": [
+    "FAIR-10040/ihatesas-table-row-without-a-question"
+  ]
+}
