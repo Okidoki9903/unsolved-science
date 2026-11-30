@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21227",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Zeta values for A=F_q[t] are transcendental at every positive integer s; ratio to the period power and Goss interpolation only when q-1 does not divide s.",
+  "spec_issue": {
+    "loophole": "The catalog labels the survey as an undifferentiated open frontier, but Theorem 3 (packet page 6) is a proved transcendence result. The only mystery the excerpt names at that point is the classical Riemann zeta values at odd positive integers.",
+    "proposed_fix": "With A=F_q[t], the survey's zeta function ζ and the period π̃ of Theorem 1, reproduce Theorem 3 (packet page 6) as a proved result. Show that ζ(s) is transcendental for every positive integer s. Show that if s is not divisible by q-1, then ζ(s)/π̃^s and the Goss interpolation ζ_℘(s) at a prime ℘ of A are both transcendental. Success is a complete proof of all three claims, starting from Anderson's t-motives as the survey's sketch does, and recorded as a reproduction rather than an open question. Take s divisible by q-1 (the survey's 'even' case). Theorem 3 still gives transcendence of ζ(s), but makes no claim about ζ(s)/π̃^s or ζ_℘(s), so a statement asserting transcendence of the ratio for all positive s is rejected as overreach."
+  },
+  "artifact_file": "artifacts/davegoldblatt-carlitz-zeta-odd-even-transcendence-split/source_check.py",
+  "references": [
+    "https://doi.org/10.4310/pamq.2010.v6.n1.a1",
+    "https://www.intlpress.com/site/pub/files/_fulltext/journals/pamq/2010/0006/0001/PAMQ-2010-0006-0001-a001.pdf"
+  ]
+}

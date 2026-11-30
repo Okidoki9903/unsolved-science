@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21360",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Left atrial scar segmentation from LGE CMR: the reference standard is built from three observers at different centres who labelled pixels enhanced along the endocardial border.",
+  "spec_issue": {
+    "loophole": "The catalog entry gives no task definition. The paper's reference standard (PDF p. 8) is a specific manual protocol by three observers from different centres, and the excerpt describes algorithm designs, not an unsolved mathematical question.",
+    "proposed_fix": "Per the reference-standard description (PDF p. 8): for pre- and post-ablation late gadolinium enhancement CMR images of the left atrium, output a volumetric scar segmentation. The reference standard derives from the volumetric scar segmentations of three observers from different centres, blinded to scanner manufacturer and to the challenge results, who analysed each axial slice with the LA endocardial segmentation overlaid, labelled pixels enhanced along the endocardial border as scar, and corrected in coronal and sagittal slices where necessary. The excerpt gives neither the rule for combining the three observers nor the evaluation metric; both must be taken from the full paper before a method is scored. Labelling every bright pixel in the volume by an intensity threshold differs from the reference protocol, in which observers labelled enhanced pixels along the endocardial border with the LA endocardial segmentation overlaid. The submitted methods in the excerpt confine their search near the endocardium: a 6 mm band around the endocardial segmentation surface (PDF pp. 5-6) or a region 3 mm inside and outside the LA endocardium (PDF p. 7). The paper also notes that thresholding considers intensity only, so the pixels it identifies are not guaranteed to be contiguous (PDF p. 7)."
+  },
+  "artifact_file": "artifacts/davegoldblatt-la-scar-lge-three-observer-endocardial-border-reference/source_check.py",
+  "references": [
+    "https://doi.org/10.1186/1532-429x-15-105",
+    "https://jcmr-online.biomedcentral.com/counter/pdf/10.1186/1532-429X-15-105"
+  ]
+}
