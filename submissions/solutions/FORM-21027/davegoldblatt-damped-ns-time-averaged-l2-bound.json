@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21027",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Damped 3D Navier–Stokes: the long-time average of the squared L2 norm of weak solutions is at most ||f||^2 (homogeneous H^-1 norm) divided by nu*beta (Prop. 2.1).",
+  "spec_issue": {
+    "loophole": "The catalog entry states no mathematical problem and labels the paper an open frontier. The legible results in the excerpt (Theorem 1, Proposition 2.1, Theorem 2) are proved, and the excerpt formulates no precise open question.",
+    "proposed_fix": "Reproduce Proposition 2.1 (PDF p.6). Take the damped incompressible Navier–Stokes system (1.7) on R^3 with viscosity nu>0, damping beta>0, divergence-free u0 in L^2, and divergence-free time-independent f in L^2 ∩ Ḣ^{-1}. Show that every weak solution in L^∞_loc([0,∞),L^2) ∩ L^2_loc([0,∞),Ḣ^1) obeying the energy inequality (2.1) satisfies limsup_{T→∞} (1/T)∫_0^T ||u(t)||_{L^2}^2 dt ≤ ||f||_{Ḣ^{-1}}^2/(nu·beta). Success is a derivation from (2.1) and the Ḣ^{-1}–Ḣ^1 duality alone. The undamped case beta=0 is outside the statement. The right-hand side ||f||_{Ḣ^{-1}}^2/(nu·beta) is undefined there, and the term 2·beta·∫||u||_{L^2}^2 in the energy inequality (2.1), which is the quantity the proof of (2.10) bounds, vanishes. Proposition 2.1 is stated within the framework of Theorem 1, which assumes 0<beta."
+  },
+  "artifact_file": "artifacts/davegoldblatt-damped-ns-time-averaged-l2-bound/source_check.py",
+  "references": [
+    "https://doi.org/10.1007/s41808-025-00327-6",
+    "https://arxiv.org/pdf/2304.03134"
+  ]
+}

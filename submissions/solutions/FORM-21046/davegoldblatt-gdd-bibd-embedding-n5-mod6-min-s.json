@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21046",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "The minimal s for embedding a GDD(m,n,3;0,λ) in a BIBD(mn+s,3,λ) is undetermined for n≡5 (mod 6), m≡1,3 (mod 6), m≥3.",
+  "spec_issue": {
+    "loophole": "The catalog states no problem. The paper (abstract and PDF p.2) defines the minimal-s embedding problem and settles every case except n≡5 (mod 6) with m≡1,3 (mod 6), m≥3. Settled cases such as Corollary 1 (s=0 for n≡1,3 mod 6) and Corollary 2 (s=1 for n≡0,2 mod 6) must not be presented as open.",
+    "proposed_fix": "Residual open question (abstract; problem posed on PDF p.2): for n≡5 (mod 6), m≡1,3 (mod 6), m≥3 and λ≡1,5 (mod 6), determine the smallest non-negative integer s such that a group divisible design GDD(m,n,3;0,λ) (m groups of size n, block size 3, same-group pairs in no block, cross-group pairs in λ blocks) can be embedded into a BIBD(mn+s,3,λ). By Lemma 1 (PDF p.2), for n≡5 (mod 6) and λ≡1,5 (mod 6) the conditions m≡1,3 (mod 6), m≥3 are exactly the existence conditions of the GDD. Success means an explicit BIBD on mn+s points containing all blocks of the GDD, together with a proof that no smaller non-negative s admits such an embedding. For λ=1, the general theorem quoted on PDF p.2 embeds any partial Steiner triple system on u=mn points into an STS(v) for v≡1,3 (mod 6), v≥2u+1. Citing it is insufficient: it yields only an upper bound with s at least mn+1, with no minimality proof, and the paper says the GDD structure allows a much smaller v."
+  },
+  "artifact_file": "artifacts/davegoldblatt-gdd-bibd-embedding-n5-mod6-min-s/source_check.py",
+  "references": [
+    "https://doi.org/10.61091/jcmcc121-05",
+    "https://combinatorialpress.com/article/jcmcc/volume%20120/an-open-problem-in-embedding-2.pdf"
+  ]
+}

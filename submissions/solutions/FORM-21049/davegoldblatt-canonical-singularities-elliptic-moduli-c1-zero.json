@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21049",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Decide whether every singular point of the rank-two moduli scheme M(c2) on a minimal elliptic surface with kappa = 1 and c1 = 0 is canonical.",
+  "spec_issue": {
+    "loophole": "The catalog entry states no mathematical problem and files an algebraic-geometry survey (math.AG) under Number Theory. The survey poses several distinct questions; the most sharply scoped is Problem 1.4 (p. 2), on whether all singularities of M(c2) are canonical.",
+    "proposed_fix": "Problem 1.4 (p. 2): let X be a minimal complex projective smooth surface with Kodaira dimension 1, elliptic over P^1 as in the paper's Section 1 setting, with c1 = 0 and H a v-suitable ample line bundle; let M(c2) be the coarse moduli scheme of rank-two H-stable sheaves with these Chern classes. Determine whether every singular point E of M(c2) is a canonical singularity. By formula (1) each such point has completed local ring C[[t_1..t_{D+b}]]/(F_1..F_b), with b = dim Hom(E,E(K_X))° nonzero and each F_i starting in degree two. Success is a proof covering all singular points, or one explicit E shown to be non-canonical. An argument that inspects only the quadratic parts of F_1..F_b is insufficient: p. 3, citing Theorem 1.7, says second-order terms alone may fail to decide canonicity, which is why Problem 2.1 separately asks for third-order methods. Showing canonicity for only one of the three generic-fibre types (e.g. Case I) also leaves the 'all singularities' question open."
+  },
+  "artifact_file": "artifacts/davegoldblatt-canonical-singularities-elliptic-moduli-c1-zero/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.2404.05549",
+    "https://arxiv.org/pdf/2404.05549"
+  ]
+}
