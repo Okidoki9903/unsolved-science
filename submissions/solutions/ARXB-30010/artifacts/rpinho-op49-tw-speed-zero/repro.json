@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "problem_id": "ARXB-30010",
-  "title": "Open Problem 49 (Wang & Salmaniw, arXiv:2201.09150): every travelling wave of (2.9) with an even kernel has speed zero; same for system (2.10) under detailed balance",
+  "title": "ARXB-30010 (arXiv:2201.09150): travelling waves have speed zero for (2.9), (2.10) in detailed balance, and fronts/one-signed pulses of (2.20), (2.28), (2.11); OP50 logistic front speeds",
   "entrypoint": {
     "script": "tw_speed_zero.py",
     "command": "python tw_speed_zero.py",
@@ -13,7 +13,7 @@
     "hardware": "CPU, under 1 GB RAM"
   },
   "random_seed": 2201091,
-  "deterministic_notes": "The proof is in proof.md. The script checks the two identities the proof uses (int v'(g*v) = 0 for even kernels, int w' mu = 0 for localized profiles) with FFT convolution for the top-hat, Gaussian and exponential kernels of (2.3), and shows the identity fails for a non-even kernel. It then runs the gradient flow (2.9) on a periodic grid (L = 20, N = 512, semi-implicit spectral, dt = 0.002, T = 1000) and checks that it settles on a nonconstant standing pulse (zero flux, fixed peak, conserved mass, sup w >= d/gamma), and that with gamma = -3 the Gaussian and exponential kernels return to the constant state. Step 5 checks the pairing identity for system (2.10) under detailed balance. Random draws only in steps 1 and 5 (seeded). The dataset entry is the source paper, which defines the model; the script reads no data.",
+  "deterministic_notes": "The proof is in proof.md. tw_speed_zero.py checks the identities the OP49 proof uses (FFT convolution, top-hat, Gaussian and exponential kernels; fails for a non-even kernel), runs the gradient flow (2.9) to a standing pulse, and checks the (2.10) pairing identity; random draws in its steps 1 and 5 are seeded. op50_51_53_check.py (python op50_51_53_check.py op50_51_53_results.json, about 75 s, no randomness) checks the OP51 kernel reductions by quadrature and measures (2.20) front speeds with explicit finite differences; exit 0 iff the checks pass. The dataset entry is the source paper, which defines the models; the scripts read no data.",
   "datasets": [
     {
       "name": "Wang & Salmaniw, Open problems in PDE models for knowledge-based animal movement via nonlocal perception and cognitive mapping, arXiv:2201.09150v3 (PDF)",
@@ -30,15 +30,27 @@
     },
     {
       "path": "proof.md",
-      "sha256": "2f9de1ff1a99afb9965724ec04edecf17150d0f4dfd0b9a59d1df174eb48f460"
+      "sha256": "93711823e11f61c6c05b543a14f20a2a8d544909123cb0547de6fa3170ec4c34"
     },
     {
       "path": "requirements.txt",
-      "sha256": "a23aaf94250a9f53031a592980142245a848e2372b6c6c3093e8260b129265b8"
+      "sha256": "eddeb127d782d82b5731d774bf6ebeec49c64e4665bfadf5a02d715902304367"
     },
     {
       "path": "results.json",
       "sha256": "059b455a30bfbbc1170e4c873690f0354d0b2d02ef711b22e3701183898d3129"
+    },
+    {
+      "path": "front_speed.py",
+      "sha256": "4a22af51ef84f37016534f74bfa0943aeff335f8869b591f3c1b532042aa5af5"
+    },
+    {
+      "path": "op50_51_53_check.py",
+      "sha256": "5b330bf481b2b31565c18d46591e7a43f61dfd3211aa2453fa4abd6c46b5fdf8"
+    },
+    {
+      "path": "op50_51_53_results.json",
+      "sha256": "6ae5c87e0870f784359dbc9a9e0ea19aa8c325c3d2fd4c6f1df78aff7e8e6601"
     }
   ],
   "claimed_results": [
@@ -71,6 +83,26 @@
       "metric": "system (2.10): max relative pairing sum under detailed balance (all three kernels)",
       "value": 7.135716516969602e-15,
       "output_file": "results.json"
+    },
+    {
+      "metric": "OP50 (2.20), f=u(1-u), |gamma|<d, tau in {0,1,5}: min front speed (pulled value 1.9792)",
+      "value": 1.9770024687711225,
+      "output_file": "op50_51_53_results.json"
+    },
+    {
+      "metric": "same: max front speed",
+      "value": 1.979989436873642,
+      "output_file": "op50_51_53_results.json"
+    },
+    {
+      "metric": "OP50 tau=0, gamma=-6: pushed front speed",
+      "value": 2.3092825297890944,
+      "output_file": "op50_51_53_results.json"
+    },
+    {
+      "metric": "OP51 kernel reduction: max quadrature error (weak and strong Gamma kernels)",
+      "value": 1.1904921493055554e-12,
+      "output_file": "op50_51_53_results.json"
     }
   ]
 }

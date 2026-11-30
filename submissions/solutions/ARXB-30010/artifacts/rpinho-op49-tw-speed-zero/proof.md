@@ -122,3 +122,61 @@ Points 3 and 4 are on a torus and are numerical evidence, not proofs.
 * Open Problems 50, 51, 53 (delay, distributed delay, system (2.11)), and Open Problem 52 for (2.10) without
   detailed balance: those systems are not gradient flows, and travelling waves may well exist
   there.
+
+## Open Problems 50, 51 and 53: memory and marks, with f ≡ 0
+
+The same flux argument covers the three scalar models where the map lags behind the population:
+(2.20) (discrete delay), (2.28) (distributed delay, weak or strong kernel (2.27)) and (2.11) with n = 1
+(one species and its marks, p_t = αu − μp). In all three, for u = w(x − ct), the advective potential is
+a(x,t) = A(x − ct) with
+
+    A(ξ) = ∫_0^∞ (k_s ∗ w)(ξ + cs) dν(s),
+
+where ν is a finite positive measure on [0, ∞) and each k_s is an even probability kernel:
+(2.20) ν = δ_τ, k = δ; (2.28) ν = G(s) ds, k_s = heat kernel at time d₃s; (2.11) ν = α e^{−μs} ds, k = g.
+
+**Lemma.** Take f ≡ 0, and let w ∈ C² with 0 < m ≤ w ≤ M, w′ bounded, w → u_± and w′ → 0 at ±∞.
+
+(a) If u_− ≠ u_+, then c = 0.
+(b) If u_− = u_+ = u_∞, w − u_∞ ∈ L¹, and w − u_∞ has one sign (a hump or a dip), then c = 0.
+(c) If c = 0, the memory drops out: A = ν([0,∞)) K ∗ w with K = ∫ k_s dν / ν([0,∞)), an even probability
+    kernel. So the wave is a standing wave of (2.9) with kernel K: d ln w − γ ν([0,∞)) K ∗ w ≡ const.
+
+Proof. The profile satisfies −c w′ = (d w′ − γ w A′)′. A′ is bounded and tends to 0 at ±∞, and A has
+limits at ±∞ (dominated convergence). (a) Integrate over ℝ: c (u_+ − u_−) = 0. (b) Integrating from −∞
+gives −c (w − u_∞) = d w′ − γ w A′. Divide by w and integrate over [−L, L]:
+−c ∫ (w − u_∞)/w = d ln(w(L)/w(−L)) − γ (A(L) − A(−L)) → 0. The integrand on the left has one sign and is
+not identically 0, so c = 0. (c) With c = 0, w(ξ + cs) = w(ξ). ∎
+
+Consequences:
+- **OP50, (2.20) with f ≡ 0:** K = δ. Then d ln w − γ w is constant along w, and d ln u − γ u is
+  strictly monotone on each side of u = d/γ, so a continuous w is constant. (2.20) with f ≡ 0 has no
+  travelling fronts and no hump or dip pulses, for any τ, d, γ.
+- **OP51, (2.28) with f ≡ 0:** K is the Laplace kernel e^{−|x|/ℓ}/(2ℓ) for the weak kernel and
+  (1 + |x|/ℓ) e^{−|x|/ℓ}/(4ℓ) for the strong kernel, ℓ = √(d₃τ). Fronts and hump or dip pulses are
+  standing waves of (2.9) with these kernels, so the OP49 theorem applies.
+- **OP53, (2.11) with n = 1:** fronts and hump or dip pulses are standing waves of (2.9) with kernel g
+  and advection rate γα/μ.
+
+Not covered: sign-changing pulses and wave trains of the delay models. With a delay the pairing
+∫ v′(ξ) v(ξ + cτ) dξ is no longer zero, so the OP49 argument for (b)-(c) there does not carry over, and
+moving wave trains may exist.
+
+## Open Problem 50 with logistic growth: wave speed (numerical)
+
+`op50_51_53_check.py` integrates (2.20) with f(u) = u(1 − u), d = 1, from a step (history u = step for
+t ≤ 0), with conservative finite differences, and measures the speed of the u = 1/2 level between
+t = 50 and t = 100. For |γ| < d the constant states 0 and 1 are linearly stable for every τ (the
+characteristic equation is λ = −dk² + γk² e^{−λτ}, and |γ| < d gives Re λ < 0); this is the range checked.
+
+- γ ∈ {−0.9, −0.5, 0, 0.5, 0.9}, τ ∈ {0, 1, 5}: all 15 speeds are 1.9770-1.9800. The pulled-front value
+  for this window, 2 − (3/2) ln 2 / 50 = 1.9792 (Bramson's correction), is within 0.0025 of every one.
+  At h = 0.05 the two extreme cases give 1.9798 and 1.9799. So within |γ| < d, the front speed is the
+  linear speed 2√(d f′(0)) and does not depend on τ or γ, to 3 decimals.
+- Behind the front, γ = 0.9 with τ = 5 overshoots (max u = 1.18 at h = 0.1, 1.67 at h = 0.05). That part
+  is not grid-converged, and no claim is made about it.
+- Without delay and with strong repulsion the front is pushed: τ = 0, γ = −3 gives 2.041 and γ = −6 gives
+  2.309 (D(u) = d + |γ|u). With τ > 0 and |γ| > d the constant state u = 1 is linearly unstable at
+  short wavelengths, so that case was not run.
+
+The kernel reductions in (c) are checked by quadrature (max error 1.2e-12).
