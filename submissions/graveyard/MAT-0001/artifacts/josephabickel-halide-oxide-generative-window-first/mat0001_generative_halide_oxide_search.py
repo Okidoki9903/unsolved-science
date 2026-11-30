@@ -117,7 +117,7 @@ PROTOTYPES: list[Prototype] = [
         typical_red_limit_v=2.6,
         typical_ehull_mev=19.0,
         notes="Tanaka oxyhalide prototype discovered via pymatgen Substitutor.",
-        refs=["https://doi.org/10.1002/anie.202217581", "https://doi.org/10.1016/j.matt.2025.01.044"],
+        refs=["https://doi.org/10.1002/anie.202217581", "https://doi.org/10.1016/j.matt.2025.102001"],
     ),
     Prototype(
         family="LiMFCl4",
@@ -129,7 +129,7 @@ PROTOTYPES: list[Prototype] = [
         typical_red_limit_v=1.7,
         typical_ehull_mev=32.0,
         notes="Fluoro-chloride substitutions (Ceder/Jun family study); wider window than LNOC still <4 V.",
-        refs=["https://doi.org/10.1016/j.matt.2025.01.044", "https://doi.org/10.26434/chemrxiv-2024-nm8ks"],
+        refs=["https://doi.org/10.1016/j.matt.2025.102001", "https://doi.org/10.26434/chemrxiv-2024-nm8ks"],
     ),
     Prototype(
         family="antiperovskite",
@@ -259,7 +259,7 @@ LITERATURE_ANCHORS: dict[str, dict[str, Any]] = {
         "refs": [
             "https://doi.org/10.1002/anie.202217581",
             "https://doi.org/10.1021/jacs.4c03142",
-            "https://doi.org/10.1016/j.matt.2025.01.044",
+            "https://doi.org/10.1016/j.matt.2025.102001",
         ],
         "notes": (
             "EIS 10.7 mS/cm, Co/Ge/La-free, E_hull~18.5<=25 — BUT full intrinsic "
@@ -276,7 +276,7 @@ LITERATURE_ANCHORS: dict[str, dict[str, Any]] = {
         "already_published_eis_gt10": True,
         "refs": [
             "https://doi.org/10.1002/anie.202217581",
-            "https://doi.org/10.1016/j.matt.2025.01.044",
+            "https://doi.org/10.1016/j.matt.2025.102001",
         ],
         "notes": (
             "EIS 12.4 mS/cm — best generative EIS hit. Full intrinsic window "
@@ -291,7 +291,7 @@ LITERATURE_ANCHORS: dict[str, dict[str, Any]] = {
         "ox_limit_v": 4.20,
         "red_limit_v": 1.66,
         "already_published_eis_gt10": False,
-        "refs": ["https://doi.org/10.1016/j.matt.2025.01.044"],
+        "refs": ["https://doi.org/10.1016/j.matt.2025.102001"],
         "notes": "Widest LiMXCl4 window in Matter study still 2.54 V <<4; E_hull often >25; no EIS>10.",
     },
     "LiZrFCl4": {
@@ -302,7 +302,7 @@ LITERATURE_ANCHORS: dict[str, dict[str, Any]] = {
         "ox_limit_v": 4.15,
         "red_limit_v": 1.95,
         "already_published_eis_gt10": False,
-        "refs": ["https://doi.org/10.1016/j.matt.2025.01.044"],
+        "refs": ["https://doi.org/10.1016/j.matt.2025.102001"],
         "notes": "Window 2.20 V <<4; E_hull 38>25; AIMD≠EIS.",
     },
     "Li3OCl": {
@@ -511,7 +511,7 @@ def generate_candidates() -> list[GeneratedCandidate]:
                 window_source="family_prior_estimate",
                 already_published_eis_gt10=False,
                 notes="Generated fluoro-chloride; Matter study: width still <<4 V.",
-                refs=["https://doi.org/10.1016/j.matt.2025.01.044"],
+                refs=["https://doi.org/10.1016/j.matt.2025.102001"],
             )
         )
 
