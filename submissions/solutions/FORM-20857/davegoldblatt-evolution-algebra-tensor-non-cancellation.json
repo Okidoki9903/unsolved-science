@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Open: does tensor non-cancellation for a non-degenerate evolution algebra A hold exactly when every indecomposable summand of A has balance above 1?",
+  "spec_issue": {
+    "loophole": "The catalog gives no statement. The survey's Question 1 (Non-cancellation, PDF p.20) is a precise conjectured equivalence from [1, Conjecture 1.1] that is only partly proved, and the survey does not present it as a theorem.",
+    "proposed_fix": "Following Question 1 (Section 2.2.1), let A be a non-degenerate finite-dimensional evolution algebra over a field k. Decide whether non-isomorphic non-degenerate finite-dimensional evolution algebras B and C with A tensor B isomorphic to A tensor C exist if and only if every indecomposable direct summand of A has balance greater than 1, with balance as defined in [1]. Equivalently, decide whether the class of A is a zero-divisor in the Grothendieck ring of non-degenerate evolution algebras exactly in that case. Success is a proof of the implication not yet proved in [1] for general A, or an explicit A violating the equivalence. Proving the equivalence only when A is a direct sum of cyclic algebras is insufficient, because [1] already covers that case and one implication in general. A counterexample must use non-degenerate B and C that are genuinely non-isomorphic. The balance condition is on every indecomposable summand of A, not just one."
+  },
+  "artifact_file": "artifacts/davegoldblatt-evolution-algebra-tensor-non-cancellation/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.2610.22248",
+    "https://arxiv.org/pdf/2610.22248"
+  ]
+}

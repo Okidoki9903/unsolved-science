@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20869",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Planar B0-CPG recognition (contact graphs of axis-parallel grid segments) is NP-complete at maximum degree 8: a proved theorem, not an open problem.",
+  "spec_issue": {
+    "loophole": "The catalog calls this an open frontier, but the paper settles both questions it treats: Theorem 3.1 (planar B0-CPG, maximum degree 8) and Theorem 4.1 (planar B1-CPG, maximum degree 11) are proved NP-complete. The card states no mathematical task at all.",
+    "proposed_fix": "Reproduce Theorem 3.1 (PDF p. 9): give a polynomial-time map from subcubic instances of HV-Rectilinear Planarity to planar graphs X(G) of maximum degree at most 8, such that G has an HV drawing if and only if X(G) is represented by pairwise interiorly disjoint axis-parallel grid segments whose touching pairs are exactly the edges. Success requires both directions of the equivalence (Lemma 3.3), linear output size with the degree count, and NP membership through the rank-compressed coordinate certificate of Lemma 2.1. The diamond K4 minus an edge is planar with maximum degree 3, yet Lemma 3.1 shows it has no B0-CPG representation: each triangle forces a single common point, which would make the two non-adjacent vertices touch. A correct formulation rejects it because touching must coincide exactly with adjacency, so small degree and planarity alone never suffice."
+  },
+  "artifact_file": "artifacts/davegoldblatt-planar-b0-cpg-degree-8-hardness/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.2610.05838",
+    "https://arxiv.org/pdf/2610.05838"
+  ]
+}

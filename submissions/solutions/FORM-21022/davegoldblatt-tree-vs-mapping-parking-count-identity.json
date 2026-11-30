@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21022",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Survey quotes Lackner-Panholzer: mapping parking functions number n times tree parking functions, with a closed sum for F_n; these are proved counts.",
+  "spec_issue": {
+    "loophole": "The catalog calls the survey an open frontier, but the excerpts contain only proved theorems quoted from Konheim-Weiss (1966) and Lackner-Panholzer (2016), such as Theorem 3.2 and Corollary 3.4 on page 8. The survey's own open directions are not in the excerpt.",
+    "proposed_fix": "Reproduce Theorem 3.2 and Corollary 3.4 (PDF page 8), results of Lackner and Panholzer (2016) quoted by the survey. For n >= 1 let F_n be the number of pairs (T, s) with T a rooted labelled (Cayley) tree of size n and s in [n]^n a parking function for T, and let M_n be the analogous count over mappings from [n] to [n]. Show M_n = n*F_n and F_n = ((n-1)!)^2 * sum_{j=0}^{n-1} (n-j)(2n)^j / j!. Success is a proof valid for every n, plus agreement with brute-force enumeration for small n, including n = 3. Theorem 2.6 (PDF page 7) only bounds the per-tree count S(T, m) between the star and chain values, so F_n is a sum over trees and may not be computed as (number of trees) times one tree's count. The case n = 2 cannot test this: star_2 and chain_2 are the same tree (node 1 attached to root 2), and the formula gives 2 + 4, so F_2 = 6 and M_2 = 12. The case n = 3 does: F_3 = (2!)^2 * (3 + 12 + 18) = 132 and M_3 = 396, and 132 is not a multiple of the 9 rooted labelled trees on 3 nodes, so any uniform per-tree argument must be rejected."
+  },
+  "artifact_file": "artifacts/davegoldblatt-tree-vs-mapping-parking-count-identity/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.2505.15826",
+    "https://arxiv.org/pdf/2505.15826"
+  ]
+}

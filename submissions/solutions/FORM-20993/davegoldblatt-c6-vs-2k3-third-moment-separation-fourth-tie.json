@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20993",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "C6 and 2K3 are 1-WL-indistinguishable, first separated by the third spectral moment (0 vs 12), while the fourth moment alone ties at 36.",
+  "spec_issue": {
+    "loophole": "The catalog entry is generic, and the paper's three open problems (page 5) concern a pair G_S, G_R and a Theorem 4.3 that the excerpt does not define. The checkable content in the excerpt is Proposition 3.1 with Remark 3.2 (page 2), a proved case study, not an open problem.",
+    "proposed_fix": "Reproduce Proposition 3.1 and Remark 3.2 (page 2). For the 6-cycle C6 and the disjoint union 2K3 of two triangles, with m_k the trace of the k-th power of the adjacency matrix and Sigma_p = (m_1,...,m_p), show that m_1 and m_2 agree, m_3 differs (0 versus 12), and m_4 agrees (36 for both). Conclude that the separation order p*(C6, 2K3) of Definition 2.10 equals 3. Success is the explicit eigenvalue or closed-walk computation for both graphs. The claim that Sigma_4 fails to separate the pair must be rejected. By Definition 2.3 Sigma_4 contains m_3, so it separates C6 from 2K3 even though m_4 by itself ties. The abstract's phrase that the pair is not separated by Sigma_4 holds only for the single moment m_4, which is how Remark 3.2 states it."
+  },
+  "artifact_file": "artifacts/davegoldblatt-c6-vs-2k3-third-moment-separation-fourth-tie/source_check.py",
+  "references": [
+    "https://doi.org/10.54216/pmtcs.060103",
+    "https://www.americaspg.com/article/4462/pdf/stream"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20948",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Shang's preprint claims Theorem 2.1: a closed subspace of a Gateaux differentiability space is one too, answering Larman-Phelps Problem 1.8.",
+  "spec_issue": {
+    "loophole": "The catalog lists this as an open frontier, but the paper presents the subspace question (Problem 1.8, page 3) as settled by its Theorem 2.1. The excerpt shows an arXiv preprint, so the result is an author claim to be verified, not a new open problem.",
+    "proposed_fix": "Reproduce and check Theorem 2.1 (page 3). Let X be a Banach space on which every continuous convex function is Gateaux differentiable on a dense subset, and let M be a closed subspace of X. Show that every continuous convex function on M is Gateaux differentiable on a dense subset of M. Success is a complete, checkable argument covering the weak* slice Lemmas 2.2 and 2.3 and the final step on page 25 that passes from a hyperplane of M to M. A submission that claims to answer Problem 1.7 from this theorem fails. Corollary 2.6 starts from X weak Asplund yet concludes only that M is a Gateaux differentiability space, which is the weaker property, so the weak Asplund subspace question is not answered by it."
+  },
+  "artifact_file": "artifacts/davegoldblatt-gds-closed-subspace-heredity-theorem-2-1/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.2606.08192",
+    "https://arxiv.org/pdf/2606.08192"
+  ]
+}
