@@ -11,3 +11,5 @@ Identify applied mathematics and optimal control as the subject. For the regular
 [Publication](https://doi.org/10.1007/s10958-026-08509-w) · [Article record](https://arxiv.org/pdf/2502.06050)
 
 Run `python3 check.py` to reproduce the worked example.
+
+A separate submission treats the cost of an explicit slicing of the unit square. The area–effort comparison here tests whether an unconstrained-plane evolution can reach zero area under the given budget. [Related square-slicing submission](https://github.com/Okidoki9903/unsolved-science/pull/1896)
