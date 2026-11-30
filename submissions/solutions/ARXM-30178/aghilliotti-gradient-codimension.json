@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30178",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Answers the gradient-type dimension question after the §2 conjecture. Gradient affine fibrations can have an essential singular locus of any codimension m≥2.",
+  "proof_file": "artifacts/aghilliotti-gradient-codimension/GradientFibration.lean",
+  "references": [
+    "https://arxiv.org/abs/0711.0605v1",
+    "https://doi.org/10.1051/mmnp/20138118",
+    "https://www.mathnet.ru/links/6dfcbe0786c874bd80c22020ead2a7af/rm250_eng.pdf",
+    "https://doi.org/10.1016/j.jalgebra.2023.03.008"
+  ],
+  "payload": {
+    "source_question": "Ruzhansky, arXiv:0711.0605v1, §2 pp. 5–6. Is dim Ω_sing = n−2 necessary for gradient-type fibrations satisfying (A1), (A2), and (2.1)? This follows the separate conjecture that the singular locus is a union of affine spaces.",
+    "written_proof": "artifacts/aghilliotti-gradient-codimension/SOLUTION.md",
+    "example": "For m≥2, use X=C^(m²+m), Y=C^m and Ψ(x,z,y)=∑x_ij y_i y_j+∑z_i y_i³. The gradient has maximum rank 2m on y≠0, each such full level set is a single affine m²-plane, and the essential singular set is X×{0} of codimension m. At m=3 the ambient dimension, maximum rank and singular dimension are 15, 6 and 12.",
+    "formal_scope": "Lean checks the complex Fréchet derivatives, exact rank, global fibers, codimension and the failure of a continuous kernel-projector evaluation on the two axes. The written proof gives the standard Grassmannian chart and the continuous projector on the nonzero-parameter locus.",
+    "prior_work": "Ruzhansky’s Theorem 2.3 covers arbitrary holomorphic maps and his earlier survey repeats the gradient-type dimension question. Homogeneous Perazzo polynomials supply related degenerate Hessian models. The mixed-degree terms ensure a globally injective parameter and a single entire affine fiber. Existing open upstream #1032 is an abstract-truncation catalog audit."
+  }
+}
