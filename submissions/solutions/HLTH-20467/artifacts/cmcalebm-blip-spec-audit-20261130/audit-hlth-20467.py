@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit for Unsolved Science HLTH-20467 (spec audit, revision 4).
+"""Audit for Unsolved Science HLTH-20467 (spec audit, revision 5).
 
 Problem: "Critical view of anaphylaxis epidemiology: open questions and new
 perspectives" (Tanno et al., Allergy Asthma Clin Immunol 2018,
@@ -114,6 +114,40 @@ Findings (machine-checked by this script):
       tool, or episode-vs-follow-up linkage failing to beat the A-filtered
       ICD-9/10 baseline. The GA2LEN citation is completed: Dribin et al.,
       J Allergy Clin Immunol 2025;156(2):406-417.e6 (Crossref-verified).
+  F20. Stage 2 samples patients, not encounters: the sampling unit is the
+      patient (subject_id cluster), with encounters nested within sampled
+      patients, so longitudinal episode linkage is actually verifiable and
+      within-patient clustering is handled by design (DEFF), not only by
+      analysis.
+  F21. Sensitivity is candidate-pool-conditional: the target population is
+      the pre-registered candidate pool, and an optional residual stratum
+      samples encounters outside the pool at a low rate to estimate pool
+      misses. This resolves the IPW positivity assumption — every true case
+      in the target population has a nonzero inclusion probability — and
+      the residual stratum exposes how many true cases the pool misses.
+  F22. The patient-to-episode ratio criterion cannot pass vacuously: it is
+      not evaluable when the holdout contains zero recurrences, and it
+      requires at least 10 recurrent patients (patients with >= 2
+      episodes) to be evaluable at all.
+  F23. Stage 2 comparisons use paired patient-clustered bootstrap
+      differences (submission vs baseline, resampled by subject_id), not
+      independent-interval comparisons, so the comparison accounts for the
+      same patients being scored by both systems.
+  F24. The ICD-9 comparator adds pre-FY2012 999.4 ("Anaphylactic shock due
+      to serum", inactive after the FY12 addenda of October 1, 2011, which
+      added 999.41/999.42/999.49); the ICD-10 comparator uses explicit
+      7th-character stems (T78.0xx, T78.2xx, T80.5xx, T88.6xx) with
+      A = initial, D = subsequent, S = sequela.
+  F25. Rank 2's scientific falsifier (no public ICD-11-native EHR dataset)
+      is separated from its logistical gate (the France ATIH pilot needs a
+      second source); anchor_year_group is a patient-entry cohort split
+      (a patient-level field in the patients table, one row per
+      subject_id); Stage 1 scores against silver labels (ICD codes, not
+      adjudicated gold labels); the 0.85/0.90 targets are calibrated
+      against the Williamson 2026 frontier (F1-optimal PPV 0.52-0.77,
+      sensitivity 0.78-1.00 — no model reached 0.85 and 0.90 together),
+      with the inter-rater ceiling stated qualitatively (no numeric kappa
+      ceiling is asserted).
 
 Manual source-paper findings (NOT machine-checked by this script):
   M1. The paper is a critical review / perspective, not a trial; it proposes no
@@ -153,12 +187,13 @@ import argparse
 import json
 import math
 import os
+import random
 import subprocess
 import sys
 import urllib.request
 from fractions import Fraction
 
-SCRIPT_REVISION = 4
+SCRIPT_REVISION = 5
 PINNED_COMMIT = "b85742e2961a36d117d7f582c92b353e4e8127ad"
 CATALOG_CITED_BY = 106
 SNAPSHOT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -344,6 +379,13 @@ WILLIAMSON_2026 = {
     "best_auc_kpwa": 0.931,
     "ppv_range": "0.52-0.77",
     "sensitivity_range": "0.78-1.00",
+    # Numeric frontier bounds (parsed from the abstract ranges above) for
+    # target calibration: no model reached 0.85 PPV and 0.90 sensitivity
+    # together at the F1-maximizing threshold.
+    "ppv_low": 0.52,
+    "ppv_high": 0.77,
+    "sensitivity_low": 0.78,
+    "sensitivity_high": 1.00,
 }
 
 # MIMIC-IV-ED note availability (verified 2026-11-30). MIMIC-IV-Note's
@@ -372,6 +414,19 @@ MIMIC_ED_NOTES = {
                  "complaints, vitals, and Pyxis epinephrine dispensing only; "
                  "no free-text ED provider notes"),
     "temporal_holdout_unit": "anchor_year_group (3-year buckets)",
+    # anchor_year_group is a patient-level field in the patients table (one
+    # row per subject_id: "information that is consistent for the lifetime
+    # of a patient", MIMIC-IV patients-table docs). Splitting by it groups
+    # PATIENTS by entry cohort — a patient-entry cohort split, not an
+    # encounter-level temporal split.
+    "anchor_year_group_patient_level": (
+        "anchor_year_group is a patient-level field in the patients table "
+        "(one row per subject_id); splitting by it groups patients by "
+        "entry cohort, not encounters by calendar date"),
+    # Stage 1 labels are silver labels: ICD codes used as labels, not
+    # adjudicated gold-standard labels (MIMIC-IV has no gold-standard
+    # GA2LEN chart-reviewed anaphylaxis labels).
+    "stage1_labels": "silver labels (ICD codes as labels, not adjudicated gold labels)",
 }
 
 # ICD-9-CM anaphylaxis codes (verified against the CDC ICD-9-CM FY12
@@ -388,15 +443,42 @@ ICD9_ANAPHYLAXIS_CODES = [
     "999.41", "999.42", "999.49",
 ]
 
+# Pre-FY2012 ICD-9-CM code (verified against the CDC ICD-9-CM FY12 tabular
+# addenda, 2026-11-30): 999.4 "Anaphylactic shock due to serum" was the
+# serum-reaction code before FY2012. The FY12 addenda (effective October 1,
+# 2011) added 999.41 (blood/blood products), 999.42 (vaccination), and
+# 999.49 (other serum) and made 999.4 inactive. MIMIC-IV (2008-2019) spans
+# the change, so the comparator must include 999.4 for pre-Oct-2011
+# encounters. 1 (pre-FY2012) + 14 (FY2012+) = 15 codes across the full
+# MIMIC period.
+ICD9_PRE_FY2012_CODES = ["999.4"]
+
 # ICD-10-CM anaphylaxis codes (as in the rev 1/2 baseline).
 ICD10_ANAPHYLAXIS_CODES = ["T78.0", "T78.2", "T80.5", "T88.6"]
 
+# ICD-10-CM 7th-character stems for the anaphylaxis families (verified
+# 2026-11-30): each family requires a 7th character, with "x" as the
+# placeholder padding the code to six characters. A = initial encounter,
+# D = subsequent encounter, S = sequela. E.g. T80.5xxA.
+ICD10_SEVENTH_CHARACTER_STEMS = ["T78.0xx", "T78.2xx", "T80.5xx", "T88.6xx"]
+ICD10_SEVENTH_CHARACTERS = {
+    "A": "initial encounter",
+    "D": "subsequent encounter",
+    "S": "sequela",
+}
+
 # The ICD-only comparator: both code systems (MIMIC-IV spans the 2015
 # ICD-9 to ICD-10 transition), reported both raw and filtered to ICD-10-CM
-# initial-encounter (7th character "A") codes.
+# initial-encounter (7th character "A") codes. The ICD-9 list covers the
+# FY2012+ period; 999.4 covers the pre-FY2012 period.
 ICD_BASELINE = {
     "icd9_codes": ICD9_ANAPHYLAXIS_CODES,
+    "icd9_pre_fy2012_codes": ICD9_PRE_FY2012_CODES,
+    "icd9_codes_all_periods":
+        ICD9_PRE_FY2012_CODES + ICD9_ANAPHYLAXIS_CODES,
     "icd10_codes": ICD10_ANAPHYLAXIS_CODES,
+    "icd10_seventh_character_stems": ICD10_SEVENTH_CHARACTER_STEMS,
+    "seventh_characters": ICD10_SEVENTH_CHARACTERS,
     "seventh_character_filter": "A (initial encounter)",
     "reported": "raw counts and A-filtered counts, both",
 }
@@ -429,8 +511,28 @@ SAMPLE_SIZE = {
     "n_predicted_positive_wilson": 196,
     "min_confirmed_true_cases": 150,
     "min_predicted_positive_cases": 200,
-    "stage2_encounters_floor": 300,
-    "stage2_encounters_ceiling": 500,
+    # Revision 4 (2026-11-30, PR #1991 revision 4): the Stage 2 sample is
+    # counted in PATIENTS, not encounters. The sampling unit is the patient
+    # (subject_id cluster); encounters are nested within sampled patients.
+    # The 300-500 figure therefore denotes patients; the encounter count
+    # follows from the patients sampled. The minimums (150 true cases, 200
+    # predicted positives) are counted at the patient level as well.
+    "stage2_patients_floor": 300,
+    "stage2_patients_ceiling": 500,
+    # Sensitivity is candidate-pool-conditional: the target population is
+    # the pre-registered candidate pool. The residual stratum samples
+    # encounters outside the pool at a low rate to estimate pool misses;
+    # without it, cases outside the pool would have inclusion probability
+    # zero and the IPW positivity assumption would fail.
+    "sampling_unit": "patient (subject_id cluster); encounters nested within sampled patients",
+    "candidate_pool": "pre-registered before sampling; sensitivity is candidate-pool-conditional",
+    "residual_stratum": ("residual stratum: optional low-rate sample of "
+                         "encounters outside the candidate pool, estimating "
+                         "pool misses (positivity)"),
+    # The patient-to-episode ratio criterion is not evaluable below this
+    # many recurrent patients (patients with >= 2 episodes); with zero
+    # recurrences it cannot pass vacuously.
+    "ratio_metric_min_recurrent_patients": 10,
     # Correction of rev 2 (2026-11-30, PR #1991 revision 3): Carrell's ~65%
     # confirmation rate (154/239 = 64% development, 180/277 = 65%
     # validation) applies ONLY inside ICD-coded visits. It does NOT apply
@@ -487,37 +589,80 @@ RANK1_SPEC = {
     "stage1_holdout": ("Split by anchor_year_group (3-year buckets, e.g. "
                        "train 2011-2016, hold out 2017-2019) and hospital "
                        "unit, grouped strictly by subject_id (zero patient "
-                       "leakage)"),
+                       "leakage). anchor_year_group is a patient-level field "
+                       "in the patients table (one row per subject_id), so "
+                       "this is a patient-entry cohort split, not an "
+                       "encounter-level temporal split"),
     "stage2": ("Blinded dual-allergist chart adjudication of a stratified "
-               "sample of 300-500 encounters (floor 300; explicit stratum "
-               "quotas for ICD-coded vs uncoded high-risk candidates, sized "
-               "up per stratum until at least 150 confirmed true cases and "
-               "at least 200 predicted-positive cases are in hand), using "
-               "the 2024 GA2LEN clinical support tool. Reviewers are "
-               "blinded to model outputs and billing ICD codes; a third "
-               "board-certified allergist resolves disagreements"),
+               "sample of 300-500 patients (floor 300 patients; the sampling "
+               "unit is the patient (subject_id cluster), with encounters "
+               "nested within sampled patients; explicit stratum quotas for "
+               "ICD-coded vs uncoded high-risk candidates, sized up per "
+               "stratum until at least 150 confirmed true cases and at "
+               "least 200 predicted-positive cases are in hand), using the "
+               "2024 GA2LEN clinical support tool. Sensitivity is "
+               "candidate-pool-conditional: the target population is the "
+               "pre-registered candidate pool, and an optional residual "
+               "stratum samples encounters outside the pool at a low rate "
+               "to estimate pool misses. Reviewers are blinded to model "
+               "outputs and billing ICD codes; a third board-certified "
+               "allergist resolves disagreements"),
     "estimation": ("IPW / Horvitz-Thompson estimators over the sampling "
                    "strata with patient-clustered (subject_id) bootstrap "
                    "95% CIs; unweighted metrics on a stratified sample are "
                    "biased. Within-patient clustering inflates variance by "
-                   "DEFF = 1 + (mbar - 1) * rho"),
+                   "DEFF = 1 + (mbar - 1) * rho. Sensitivity is "
+                   "candidate-pool-conditional on the pre-registered "
+                   "candidate pool (residual stratum estimates pool misses, "
+                   "preserving IPW positivity). Stage 2 comparisons use "
+                   "paired patient-clustered bootstrap differences "
+                   "(submission vs baseline, resampled by subject_id)"),
     "scoring_stage1": ("Macro-F1 and Brier/CRPS on episode-vs-follow-up "
-                       "classification and recurrence-rate calibration, "
-                       "stratified by Track 1A and Track 1B"),
+                       "classification and recurrence-rate calibration "
+                       "against silver labels (ICD codes as labels, not "
+                       "adjudicated gold labels), stratified by Track 1A "
+                       "and Track 1B"),
     "scoring_stage2": ("IPW-adjusted sensitivity, specificity, PPV, and "
-                       "Weighted Interval Score (WIS) with patient-clustered "
-                       "bootstrap 95% CIs on held-out patient-level vs "
-                       "episode-level rates, reported under TRIPOD+AI. Both "
-                       "overall (coded + uncoded) and ICD-coded-conditional "
-                       "metrics must be reported"),
+                       "Weighted Interval Score (WIS) with paired "
+                       "patient-clustered bootstrap differences and 95% CIs "
+                       "on held-out patient-level vs episode-level rates, "
+                       "reported under TRIPOD+AI. Sensitivity is "
+                       "candidate-pool-conditional. Both overall (coded + "
+                       "uncoded) and ICD-coded-conditional metrics must be "
+                       "reported"),
     "success": {
         "ppv_min": 0.85,
         "sensitivity_min": 0.90,
         "patient_to_episode_ratio_error_max_pct": 10,
+        "ratio_metric_min_recurrent_patients": 10,
+        "ratio_metric_rule": ("The patient-to-episode ratio criterion is "
+                              "not evaluable when the holdout contains zero "
+                              "recurrences, and requires at least 10 "
+                              "recurrent patients (patients with >= 2 "
+                              "episodes) to be evaluable at all; a ratio "
+                              "criterion that cannot be evaluated cannot "
+                              "pass vacuously"),
+        "target_calibration": ("Thresholds are calibrated against the 2026 "
+                               "NLP frontier (Williamson et al. 2026: "
+                               "F1-optimal PPV 0.52-0.77, sensitivity "
+                               "0.78-1.00 — no model reached 0.85 PPV and "
+                               "0.90 sensitivity together): PPV >= 0.85 sits "
+                               "above the frontier maximum (a stretch target, "
+                               "not the current state of the art) while "
+                               "sensitivity >= 0.90 lies inside the frontier "
+                               "sensitivity range. Adjudicator agreement "
+                               "imposes a further ceiling on achievable "
+                               "sensitivity/PPV; that ceiling is stated "
+                               "qualitatively here (no numeric kappa ceiling "
+                               "is asserted) and is bounded below by the "
+                               "kappa < 0.60 falsifier"),
         "beats_baseline": ("ICD-9/10 baseline (ICD-9-CM 995.0, "
-                           "995.60-995.69, 999.41, 999.42, 999.49; ICD-10-CM "
-                           "T78.0/T78.2/T80.5/T88.6), reported raw and "
-                           "filtered to ICD-10-CM initial-encounter (A) codes"),
+                           "995.60-995.69, 999.4 pre-FY2012, 999.41, 999.42, "
+                           "999.49; ICD-10-CM "
+                           "T78.0/T78.2/T80.5/T88.6, with 7th-character "
+                           "stems T78.0xx/T78.2xx/T80.5xx/T88.6xx), reported "
+                           "raw and filtered to ICD-10-CM initial-encounter "
+                           "(A) codes"),
         "beats_a_filtered_baseline": ("The A-filtered ICD-9/10 baseline: "
                                       "the lower 95% cluster-bootstrap CI "
                                       "bounds of the IPW point estimates must "
@@ -536,7 +681,13 @@ RANK1_SPEC = {
                       "sensitivity >= 0.90, and <= 10% relative error in the "
                       "patient-to-episode ratio, with lower 95% "
                       "cluster-bootstrap CI bounds strictly exceeding the "
-                      "A-filtered ICD-9/10 baseline"),
+                      "A-filtered ICD-9/10 baseline. The ratio criterion "
+                      "applies only when the holdout is evaluable (>= 10 "
+                      "recurrent patients); with zero recurrences it is not "
+                      "evaluable and cannot pass vacuously. Stage 2 "
+                      "comparisons use paired patient-clustered bootstrap "
+                      "differences (submission vs baseline, resampled by "
+                      "subject_id)"),
     },
     "icd_baseline": ICD_BASELINE,
     "adjudication": ADJUDICATION,
@@ -578,13 +729,22 @@ RANK1_SPEC = {
 RANK2_SPEC = {
     "task": ("ICD-11 (4A84 + severity extension) coding validation against "
              "chart-reviewed ground truth"),
+    # Revision 4 (2026-11-30): the scientific falsifier (no public
+    # ICD-11-native dataset exists) is separated from the logistical gate
+    # (the France ATIH pilot needs a second source). The falsifier field
+    # is kept as the scientific falsifier for backward compatibility.
     "falsifier": ("No publicly accessible real-world EHR dataset natively "
                   "coded in ICD-11 exists today; Stage 2 ground truth depends "
-                  "on a bespoke hospital partnership. The only named pilot "
-                  "(France ATIH 10-hospital double-coding, ~10,000 stays) is "
-                  "reported in a commentary marked retracted and replaced, so "
-                  "it needs a second source before it is treated as "
-                  "established."),
+                  "on a bespoke hospital partnership."),
+    "scientific_falsifier": ("No publicly accessible real-world EHR dataset "
+                             "natively coded in ICD-11 exists today; Stage 2 "
+                             "ground truth depends on a bespoke hospital "
+                             "partnership."),
+    "logistical_gate": ("The only named pilot (France ATIH 10-hospital "
+                        "double-coding, ~10,000 stays) is reported in a "
+                        "commentary marked retracted and replaced, so it "
+                        "needs a second source before it is treated as "
+                        "established."),
 }
 
 RANK3_SPEC = {
@@ -735,6 +895,112 @@ def effective_n(n, deff):
     if deff <= 0:
         raise ValueError("DEFF must be positive")
     return n / deff
+
+
+def ratio_metric_evaluable(n_recurrent_patients, min_recurrent=10):
+    """Whether the patient-to-episode ratio criterion can be evaluated.
+
+    The ratio is degenerate when the holdout contains no recurrences:
+    with zero recurrent patients the observed ratio is exactly 1 and any
+    prediction of 1 scores zero error, so the criterion would pass
+    vacuously. It is evaluable only with at least min_recurrent patients
+    having >= 2 episodes (default 10). Returns False (not evaluable) rather
+    than a pass/fail verdict when the floor is not met.
+    """
+    _require_nonnegative_int("n_recurrent_patients", n_recurrent_patients)
+    _require_nonnegative_int("min_recurrent", min_recurrent)
+    if min_recurrent <= 0:
+        raise ValueError("min_recurrent must be positive")
+    return n_recurrent_patients >= min_recurrent
+
+
+def patient_to_episode_ratio_error(observed_patients, observed_episodes,
+                                   predicted_patients, predicted_episodes):
+    """Relative error of the patient-to-episode ratio (exact Fraction).
+
+    Ratio = patients / episodes. Error = |predicted - observed| / observed.
+    Caller must check ratio_metric_evaluable first: this function computes
+    the arithmetic even for a degenerate (zero-recurrence) holdout, where
+    the error is 0 by construction and must not be read as a pass.
+    """
+    for name, value in (("observed_patients", observed_patients),
+                        ("observed_episodes", observed_episodes),
+                        ("predicted_patients", predicted_patients),
+                        ("predicted_episodes", predicted_episodes)):
+        _require_nonnegative_int(name, value)
+    if observed_episodes == 0 or predicted_episodes == 0:
+        raise ValueError("episodes must be positive")
+    if observed_patients > observed_episodes:
+        raise ValueError("patients cannot exceed episodes")
+    if predicted_patients > predicted_episodes:
+        raise ValueError("patients cannot exceed episodes")
+    observed = Fraction(observed_patients, observed_episodes)
+    predicted = Fraction(predicted_patients, predicted_episodes)
+    return abs(predicted - observed) / observed
+
+
+def pool_conditional_sensitivity(tp_in_pool, cases_in_pool):
+    """Sensitivity conditional on the pre-registered candidate pool.
+
+    TP / cases, both counted inside the pool only. Sensitivity over ALL
+    true cases is a different estimand and is not identified without the
+    residual stratum, because cases outside the pool have inclusion
+    probability zero (IPW positivity). Returns an exact Fraction.
+    """
+    _require_nonnegative_int("tp_in_pool", tp_in_pool)
+    _require_nonnegative_int("cases_in_pool", cases_in_pool)
+    if cases_in_pool == 0:
+        raise ValueError("cases_in_pool must be positive")
+    if tp_in_pool > cases_in_pool:
+        raise ValueError("tp_in_pool cannot exceed cases_in_pool")
+    return Fraction(tp_in_pool, cases_in_pool)
+
+
+def paired_patient_difference(pairs):
+    """Mean paired difference at the patient level (exact Fraction).
+
+    pairs: list of (submission_correct, baseline_correct) booleans, one per
+    sampled patient. Returns mean(submission - baseline). The paired
+    difference equals the difference of the two per-patient rates, but it
+    is computed from the pairs so the comparison accounts for the same
+    patients being scored by both systems.
+    """
+    if not isinstance(pairs, list) or not pairs:
+        raise ValueError("pairs must be a non-empty list")
+    diffs = []
+    for pair in pairs:
+        if (not isinstance(pair, tuple) or len(pair) != 2
+                or not all(isinstance(x, bool) for x in pair)):
+            raise TypeError("each pair must be a tuple of two booleans")
+        diffs.append(int(pair[0]) - int(pair[1]))
+    return Fraction(sum(diffs), len(diffs))
+
+
+def cluster_bootstrap_ci(patient_values, stat, n_boot=1000, seed=20261130,
+                         alpha=0.05):
+    """Deterministic patient-clustered bootstrap CI for a statistic.
+
+    patient_values: list of per-patient values (one value per sampled
+    patient, i.e. the resampling unit is the patient). stat: callable taking
+    a list of values and returning a number. Resamples patients with
+    replacement using a fixed seed, so the result is reproducible.
+    Returns (lower, point_estimate, upper) as floats. The CI is a property
+    of the resampling design, not a claim about any real dataset.
+    """
+    if not isinstance(patient_values, list) or not patient_values:
+        raise ValueError("patient_values must be a non-empty list")
+    if n_boot <= 0:
+        raise ValueError("n_boot must be positive")
+    if not 0 < alpha < 1:
+        raise ValueError("alpha must be in (0, 1)")
+    rng = random.Random(seed)
+    n = len(patient_values)
+    point = float(stat(patient_values))
+    replicates = sorted(float(stat(rng.choices(patient_values, k=n)))
+                        for _ in range(n_boot))
+    lo_idx = int((alpha / 2) * n_boot)
+    hi_idx = min(int((1 - alpha / 2) * n_boot), n_boot - 1)
+    return (replicates[lo_idx], point, replicates[hi_idx])
 
 
 # ---------------------------------------------------------------------------
@@ -1042,8 +1308,12 @@ def run_fixture_tests():
           and SAMPLE_SIZE["min_predicted_positive_cases"]
           > SAMPLE_SIZE["n_predicted_positive_wilson"])
     check("sample_floor_below_ceiling",
-          SAMPLE_SIZE["stage2_encounters_floor"]
-          < SAMPLE_SIZE["stage2_encounters_ceiling"])
+          SAMPLE_SIZE["stage2_patients_floor"]
+          < SAMPLE_SIZE["stage2_patients_ceiling"])
+    check("sample_floor_is_patients_not_encounters",
+          SAMPLE_SIZE["stage2_patients_floor"] == 300
+          and "patient" in SAMPLE_SIZE["sampling_unit"]
+          and "subject_id" in SAMPLE_SIZE["sampling_unit"])
     # Rev 3 correction: Carrell's ~65% confirmation rate applies ONLY
     # inside ICD-coded visits. The rev 2 fixture asserting "300 encounters
     # at 65% cover the 150-case minimum" encoded a wrong assumption and is
@@ -1255,6 +1525,257 @@ def run_fixture_tests():
               for g in RANK1_SPEC["logistical_gates"])
           and any("tie-breaker" in g or "tie-breaks" in g
                   for g in RANK1_SPEC["logistical_gates"]))
+
+    # --- T19: Stage 2 patient-level (subject_id) cluster sampling ---
+    # Revision 4: the sampling unit is the patient, not the encounter.
+    # Encounters are nested within sampled patients, so longitudinal
+    # episode linkage is verifiable and clustering is handled by design.
+    check("stage2_sampling_unit_is_patient",
+          "patient" in SAMPLE_SIZE["sampling_unit"]
+          and "subject_id" in SAMPLE_SIZE["sampling_unit"]
+          and "nested" in SAMPLE_SIZE["sampling_unit"])
+    check("stage2_text_samples_patients",
+          "300-500 patients" in RANK1_SPEC["stage2"]
+          and "subject_id cluster" in RANK1_SPEC["stage2"]
+          and "nested within sampled patients" in RANK1_SPEC["stage2"])
+    check("stage2_text_no_encounter_sampling_unit",
+          "300-500 encounters" not in RANK1_SPEC["stage2"])
+    check("stage2_patient_floor_ceiling",
+          SAMPLE_SIZE["stage2_patients_floor"] == 300
+          and SAMPLE_SIZE["stage2_patients_ceiling"] == 500)
+    check("stage2_minimums_counted_at_patient_level",
+          SAMPLE_SIZE["min_confirmed_true_cases"] == 150
+          and SAMPLE_SIZE["min_predicted_positive_cases"] == 200)
+    # Cluster design check: 300 patients at 2 encounters per patient with
+    # rho = 0.5 gives DEFF 1.5 and effective n 200.
+    check("stage2_effective_n_under_clustering",
+          design_effect(2, 0.5) == 1.5
+          and effective_n(300, design_effect(2, 0.5)) == 200.0)
+    check("stage2_estimation_names_clustering",
+          "subject_id" in RANK1_SPEC["estimation"]
+          and "DEFF" in RANK1_SPEC["estimation"])
+
+    # --- T20: candidate-pool-conditional sensitivity + residual stratum ---
+    # Revision 4: sensitivity is conditional on the pre-registered pool.
+    # The residual stratum estimates pool misses, preserving IPW positivity.
+    check("pool_conditional_sensitivity_90pct",
+          pool_conditional_sensitivity(90, 100) == Fraction(9, 10))
+    check("pool_conditional_sensitivity_zero",
+          pool_conditional_sensitivity(0, 100) == Fraction(0, 1))
+    check_raises("pool_conditional_sensitivity_empty_pool",
+                 lambda: pool_conditional_sensitivity(0, 0), ValueError,
+                 match="positive")
+    check_raises("pool_conditional_sensitivity_tp_exceeds_cases",
+                 lambda: pool_conditional_sensitivity(101, 100), ValueError,
+                 match="cannot exceed")
+    # Residual stratum: N=10000 outside-pool encounters, n=100 sampled,
+    # y=2 true cases found -> IPW total 200 missed cases.
+    check("residual_stratum_ipw_total_200",
+          ipw_total([{"N": 10000, "n": 100, "y": 2}]) == Fraction(200, 1))
+    # Overall sensitivity (90 TP over 100 pool cases + 200 missed) is 0.30,
+    # far below the pool-conditional 0.90: the pool-conditional figure alone
+    # would overstate population sensitivity when the pool misses cases.
+    check("overall_sensitivity_below_pool_conditional",
+          Fraction(90, 100 + 200) < pool_conditional_sensitivity(90, 100)
+          and Fraction(90, 300) == Fraction(3, 10))
+    check("candidate_pool_preregistered",
+          "pre-registered" in SAMPLE_SIZE["candidate_pool"]
+          and "candidate-pool-conditional" in SAMPLE_SIZE["candidate_pool"])
+    check("residual_stratum_recorded",
+          "residual stratum" in SAMPLE_SIZE["residual_stratum"]
+          and "positivity" in SAMPLE_SIZE["residual_stratum"])
+    check("pool_conditional_in_spec",
+          "candidate-pool-conditional" in RANK1_SPEC["stage2"]
+          and "candidate-pool-conditional" in RANK1_SPEC["estimation"]
+          and "residual stratum" in RANK1_SPEC["stage2"])
+
+    # --- T21: zero-recurrence ratio-metric closure ---
+    # Revision 4: the ratio criterion cannot pass vacuously. It is not
+    # evaluable below 10 recurrent patients, and never with zero recurrences.
+    check("ratio_not_evaluable_zero_recurrence",
+          ratio_metric_evaluable(0) is False)
+    check("ratio_not_evaluable_below_floor",
+          ratio_metric_evaluable(9) is False)
+    check("ratio_evaluable_at_floor",
+          ratio_metric_evaluable(10) is True)
+    check("ratio_evaluable_above_floor",
+          ratio_metric_evaluable(25) is True)
+    check_raises("ratio_evaluable_negative_rejected",
+                 lambda: ratio_metric_evaluable(-1), ValueError,
+                 match="non-negative")
+    # Exact relative error: observed 20 patients / 25 episodes (ratio 4/5),
+    # predicted 20 / 24 (ratio 5/6): |5/6 - 4/5| / (4/5) = 1/24.
+    check("ratio_relative_error_1_over_24",
+          patient_to_episode_ratio_error(20, 25, 20, 24)
+          == Fraction(1, 24))
+    check("ratio_relative_error_zero_when_ratios_match",
+          patient_to_episode_ratio_error(20, 25, 16, 20)
+          == Fraction(0, 1))
+    # Degenerate holdout: 20 patients / 20 episodes gives error 0 by
+    # construction — but the criterion is not evaluable, so the 0 is never
+    # read as a pass.
+    check("ratio_zero_recurrence_error_zero_but_not_evaluable",
+          patient_to_episode_ratio_error(20, 20, 20, 20) == Fraction(0, 1)
+          and ratio_metric_evaluable(0) is False)
+    check_raises("ratio_zero_episodes_rejected",
+                 lambda: patient_to_episode_ratio_error(0, 0, 0, 0),
+                 ValueError, match="positive")
+    check_raises("ratio_patients_exceed_episodes",
+                 lambda: patient_to_episode_ratio_error(26, 25, 20, 24),
+                 ValueError, match="cannot exceed")
+    check("ratio_rule_in_spec",
+          "not evaluable" in RANK1_SPEC["success"]["ratio_metric_rule"]
+          and "10" in RANK1_SPEC["success"]["ratio_metric_rule"]
+          and "cannot pass vacuously"
+          in RANK1_SPEC["success"]["ratio_metric_rule"])
+    check("ratio_rule_in_pass_rule",
+          "not evaluable" in RANK1_SPEC["success"]["pass_rule"]
+          and ">= 10" in RANK1_SPEC["success"]["pass_rule"])
+
+    # --- T22: paired patient-clustered bootstrap differences ---
+    # Revision 4: Stage 2 comparisons use paired differences (submission vs
+    # baseline) at the patient level, bootstrapped by patient clusters.
+    check("paired_difference_one_half",
+          paired_patient_difference([(True, False), (True, True),
+                                     (False, False), (True, False)])
+          == Fraction(1, 2))
+    check("paired_difference_equals_rate_difference",
+          paired_patient_difference([(True, False), (True, True),
+                                     (False, False), (True, False)])
+          == Fraction(3, 4) - Fraction(1, 4))
+    check("paired_difference_zero_when_tied",
+          paired_patient_difference([(True, True), (False, False)])
+          == Fraction(0, 1))
+    check("paired_difference_negative",
+          paired_patient_difference([(False, True), (False, True)])
+          == Fraction(-1, 1))
+    check_raises("paired_difference_empty_rejected",
+                 lambda: paired_patient_difference([]), ValueError,
+                 match="non-empty")
+    check_raises("paired_difference_non_bool_rejected",
+                 lambda: paired_patient_difference([(1, 0)]), TypeError,
+                 match="booleans")
+    # Deterministic cluster bootstrap on synthetic per-patient paired
+    # differences [1, 0, 0, 1] (mean 0.5): the CI contains the point
+    # estimate, is non-degenerate, and is reproducible for a fixed seed.
+    _lo, _pt, _hi = cluster_bootstrap_ci(
+        [1, 0, 0, 1], lambda vals: sum(vals) / len(vals),
+        n_boot=500, seed=20261130)
+    check("cluster_bootstrap_ci_contains_point",
+          _lo <= _pt <= _hi and _pt == 0.5)
+    check("cluster_bootstrap_ci_nondegenerate", _hi > _lo)
+    check("cluster_bootstrap_ci_deterministic",
+          cluster_bootstrap_ci([1, 0, 0, 1],
+                               lambda vals: sum(vals) / len(vals),
+                               n_boot=500, seed=20261130)
+          == (_lo, _pt, _hi))
+    # A larger sample (100 patients, same mean 0.5) has a much narrower CI:
+    # width below 0.3, while the 4-patient CI is wide.
+    _lo2, _pt2, _hi2 = cluster_bootstrap_ci(
+        [1, 0, 0, 1] * 25, lambda vals: sum(vals) / len(vals),
+        n_boot=500, seed=20261130)
+    check("cluster_bootstrap_ci_narrows_with_n",
+          _pt2 == 0.5 and (_hi2 - _lo2) < 0.3 < (_hi - _lo))
+    check_raises("cluster_bootstrap_empty_rejected",
+                 lambda: cluster_bootstrap_ci([], lambda v: 0), ValueError,
+                 match="non-empty")
+    check("paired_differences_in_spec",
+          "paired" in RANK1_SPEC["scoring_stage2"]
+          and "paired" in RANK1_SPEC["success"]["pass_rule"]
+          and "bootstrap" in RANK1_SPEC["estimation"])
+
+    # --- T23: pre-FY2012 ICD-9-CM 999.4 and ICD-10-CM 7th-character stems ---
+    # Revision 4: the comparator covers the full MIMIC period. 999.4 was
+    # the serum-reaction code before the FY12 addenda (effective Oct 1,
+    # 2011) added 999.41/999.42/999.49 and made 999.4 inactive.
+    check("icd9_pre_fy2012_999_4",
+          ICD9_PRE_FY2012_CODES == ["999.4"])
+    check("icd9_999_4_not_in_fy2012_list",
+          "999.4" not in ICD9_ANAPHYLAXIS_CODES)
+    check("icd9_all_periods_fifteen_codes",
+          len(ICD_BASELINE["icd9_codes_all_periods"]) == 15
+          and len(set(ICD_BASELINE["icd9_codes_all_periods"])) == 15)
+    check("icd9_serum_codes_split_by_era",
+          all(c in ICD9_ANAPHYLAXIS_CODES
+              for c in ("999.41", "999.42", "999.49"))
+          and "999.4" in ICD9_PRE_FY2012_CODES)
+    check("icd10_stems_four_families",
+          ICD10_SEVENTH_CHARACTER_STEMS
+          == ["T78.0xx", "T78.2xx", "T80.5xx", "T88.6xx"])
+    check("icd10_stems_match_code_families",
+          all(stem[:5] in ICD10_ANAPHYLAXIS_CODES
+              for stem in ICD10_SEVENTH_CHARACTER_STEMS))
+    check("icd10_stem_plus_a_is_initial_encounter",
+          all(len(stem + "A") == 8 and (stem + "A").endswith("A")
+              and ICD10_SEVENTH_CHARACTERS["A"] == "initial encounter"
+              for stem in ICD10_SEVENTH_CHARACTER_STEMS))
+    check("icd10_seventh_characters_ads",
+          ICD10_SEVENTH_CHARACTERS
+          == {"A": "initial encounter",
+              "D": "subsequent encounter",
+              "S": "sequela"})
+    check("icd_baseline_includes_pre_fy2012_and_stems",
+          ICD_BASELINE["icd9_pre_fy2012_codes"] == ["999.4"]
+          and ICD_BASELINE["icd10_seventh_character_stems"]
+          == ICD10_SEVENTH_CHARACTER_STEMS
+          and RANK1_SPEC["icd_baseline"] is ICD_BASELINE)
+    check("beats_baseline_names_999_4_and_stems",
+          "999.4" in RANK1_SPEC["success"]["beats_baseline"]
+          and "T78.0xx" in RANK1_SPEC["success"]["beats_baseline"])
+
+    # --- T24: Rank 2 scientific falsifier vs logistical gate ---
+    # Revision 4: the two were conflated in one falsifier string. The
+    # absence of a public ICD-11-native dataset is the scientific
+    # falsifier; the ATIH pilot needing a second source is a logistical
+    # gate (it blocks execution, it does not falsify the science).
+    check("rank2_falsifier_is_scientific",
+          RANK2_SPEC["falsifier"] == RANK2_SPEC["scientific_falsifier"]
+          and "natively coded in ICD-11" in RANK2_SPEC["falsifier"])
+    check("rank2_logistical_gate_is_atih",
+          "ATIH" in RANK2_SPEC["logistical_gate"]
+          and "second source" in RANK2_SPEC["logistical_gate"])
+    check("rank2_gate_not_in_falsifier",
+          "ATIH" not in RANK2_SPEC["scientific_falsifier"]
+          and "retracted" not in RANK2_SPEC["scientific_falsifier"])
+    check("rank2_falsifier_still_present",
+          bool(RANK2_SPEC["falsifier"]))
+
+    # --- T25: anchor_year_group cohort split, silver labels, calibration ---
+    # Revision 4: anchor_year_group is a patient-level field (patients
+    # table, one row per subject_id), so the holdout is a patient-entry
+    # cohort split; Stage 1 scores against silver labels; the 0.85/0.90
+    # targets are calibrated against the Williamson 2026 frontier.
+    check("anchor_year_group_is_patient_level",
+          "patient-level" in MIMIC_ED_NOTES["anchor_year_group_patient_level"]
+          and "one row per subject_id"
+          in MIMIC_ED_NOTES["anchor_year_group_patient_level"])
+    check("holdout_is_patient_entry_cohort_split",
+          "patient-entry cohort split" in RANK1_SPEC["stage1_holdout"]
+          and "not an encounter-level temporal split"
+          in RANK1_SPEC["stage1_holdout"])
+    check("stage1_scoring_uses_silver_labels",
+          "silver labels" in RANK1_SPEC["scoring_stage1"]
+          and "not adjudicated gold labels" in RANK1_SPEC["scoring_stage1"])
+    check("mimic_notes_silver_labels_recorded",
+          "silver labels" in MIMIC_ED_NOTES["stage1_labels"])
+    check("calibration_ppv_above_frontier_max",
+          RANK1_SPEC["success"]["ppv_min"] > WILLIAMSON_2026["ppv_high"]
+          and WILLIAMSON_2026["ppv_high"] == 0.77)
+    check("calibration_sensitivity_inside_frontier_range",
+          WILLIAMSON_2026["sensitivity_low"]
+          <= RANK1_SPEC["success"]["sensitivity_min"]
+          <= WILLIAMSON_2026["sensitivity_high"])
+    check("calibration_no_model_reached_both",
+          WILLIAMSON_2026["ppv_high"] < 0.85
+          and WILLIAMSON_2026["sensitivity_high"] >= 0.90
+          and "no model reached 0.85 PPV and 0.90 sensitivity together"
+          in RANK1_SPEC["success"]["target_calibration"])
+    check("calibration_ceiling_is_qualitative",
+          "qualitatively" in RANK1_SPEC["success"]["target_calibration"]
+          and "no numeric kappa ceiling is asserted"
+          in RANK1_SPEC["success"]["target_calibration"])
+    check("calibration_stretch_target_named",
+          "stretch target" in RANK1_SPEC["success"]["target_calibration"])
 
     return results
 
