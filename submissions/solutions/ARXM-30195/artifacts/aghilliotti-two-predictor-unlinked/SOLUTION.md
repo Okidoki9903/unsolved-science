@@ -1,4 +1,7 @@
-A dimension-two counterexample to signed-permutation identification
+# A dimension-two counterexample to signed-permutation identification
+
+Submitted by **@aghilliotti** with assistance from **Codex**.
+
 Unsolved Science ARXM-30195 · Balabdaoui, Slawski and Steffani, §5
 
 The target is the signed-permutation assertion in the final paragraph of
