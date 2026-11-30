@@ -221,4 +221,140 @@ theorem strong_decreasing_stability (T : C → C) (x₀ : C)
 
 end Hilbert
 
+
+
+/-- Well-posedness of the original equation, including its uniqueness
+requirement and all sequences of vanishing original residuals. -/
+def WellPosedEquation {E : Type*} [MetricSpace E] (T : E → E) : Prop :=
+  ∃ p, T p = p ∧ (∀ q, T q = q → q = p) ∧
+    ∀ u : ℕ → E, Tendsto (fun n => dist (u n) (T (u n))) atTop (nhds 0) →
+      Tendsto u atTop (nhds p)
+
+theorem wellposed_iff_unique {E : Type*} [MetricSpace E] (T : E → E) (K : ℝ)
+    (stable : ∀ x, ∃ q, T q = q ∧ dist x q ≤ K * dist x (T x)) :
+    WellPosedEquation T ↔ ∃! p, T p = p := by
+  constructor
+  · rintro ⟨p, hp, unique, _⟩
+    exact ⟨p, hp, unique⟩
+  · rintro ⟨p, hp, unique⟩
+    refine ⟨p, hp, unique, ?_⟩
+    refine residual_convergence T p K (fun x => ?_)
+    obtain ⟨q, hq, bound⟩ := stable x
+    simpa only [unique q hq] using bound
+
+section ExactSharpness
+
+noncomputable def scalarMap (t x : ℝ) : ℝ := t * x
+
+noncomputable def scalarAverage (t l g x : ℝ) : ℝ :=
+  (1-l-g)*x + l*scalarMap t x + g*scalarMap t (scalarMap t x)
+
+noncomputable def scalarBeta (t g : ℝ) : ℝ := (1-g)*t+g*t^2
+
+theorem scalar_beta_range {t g : ℝ} (ht : 0 < t) (hti : t < 1)
+    (hg : 0 < g) (hgi : g < 1) : 0 < scalarBeta t g ∧ scalarBeta t g < 1 := by
+  unfold scalarBeta
+  have hpos : 0 < (1-g)*t := mul_pos (sub_pos.mpr hgi) ht
+  have hnonneg : 0 ≤ g*t^2 := mul_nonneg hg.le (sq_nonneg t)
+  have hdiff : 0 < g*t*(1-t) := mul_pos (mul_pos hg ht) (sub_pos.mpr hti)
+  constructor <;> nlinarith
+
+theorem scalar_k_range {t g : ℝ} (ht : 0 < t) (hti : t < 1)
+    (hg : 0 < g) (hgi : g < 1) : 0 ≤ g*t ∧ g*t < 1 := by
+  refine ⟨(mul_pos hg ht).le, ?_⟩
+  calc
+    g*t ≤ g*1 := mul_le_mul_of_nonneg_left hti.le hg.le
+    _ < 1 := by simpa using hgi
+
+private theorem scalar_dist {t : ℝ} (ht : 0 ≤ t) (x y : ℝ) :
+    dist (scalarMap t x) (scalarMap t y) = t*dist x y := by
+  rw [Real.dist_eq, Real.dist_eq]
+  unfold scalarMap
+  rw [← mul_sub, abs_mul, abs_of_nonneg ht]
+
+/-- The source's weighted orbital inequality holds for every admissible
+first weight with the same fixed second weight and beta. -/
+theorem scalar_weighted_bound {t g : ℝ} (ht : 0 < t) (hti : t < 1)
+    (hg : 0 < g) {l : ℝ} (_hl : 0 < l) (hside : l+g ≤ 1) (x : ℝ) :
+    l * dist (scalarMap t x) (scalarMap t (scalarAverage t l g x)) +
+      g * dist (scalarMap t (scalarMap t x))
+          (scalarMap t (scalarMap t (scalarAverage t l g x))) ≤
+      (l+g)*scalarBeta t g*dist x (scalarAverage t l g x) := by
+  rw [scalar_dist ht.le, scalar_dist ht.le, scalar_dist ht.le]
+  have hpos : 0 ≤ g*t*(1-t)*(1-l-g) :=
+    mul_nonneg (mul_nonneg (mul_nonneg hg.le ht.le) (sub_nonneg.mpr hti.le)) (by linarith)
+  have hcoef : l*t+g*t^2 ≤ (l+g)*scalarBeta t g := by
+    unfold scalarBeta
+    nlinarith
+  calc
+    _ = (l*t+g*t^2)*dist x (scalarAverage t l g x) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right hcoef dist_nonneg
+
+theorem scalar_w1_eq {t g : ℝ} (ht : 0 < t) (hti : t < 1) (hg : 0 < g) (x : ℝ) :
+    dist (scalarAverage t (1-g) g x) (scalarMap t x) =
+      (g*t)*dist x (scalarMap t x) := by
+  simp only [Real.dist_eq, scalarAverage, scalarMap]
+  rw [show (1-(1-g)-g)*x + (1-g)*(t*x) + g*(t*(t*x)) - t*x =
+      (-(g*t*(1-t)))*x by ring]
+  rw [show x-t*x = (1-t)*x by ring, abs_mul, abs_mul, abs_neg]
+  rw [abs_of_nonneg (mul_nonneg (mul_nonneg hg.le ht.le) (sub_nonneg.mpr hti.le)),
+      abs_of_nonneg (sub_nonneg.mpr hti.le)]
+  ring
+
+theorem scalar_residual_eq {t g : ℝ} (ht : 0 < t) (hti : t < 1) (hg : 0 < g)
+    (hgi : g < 1) (x : ℝ) :
+    dist x 0 = ((1+g*t)/(((1-g)+g)*(1-scalarBeta t g)))*dist x (scalarMap t x) := by
+  simp only [Real.dist_eq, sub_zero, scalarMap]
+  rw [show x-t*x = (1-t)*x by ring, abs_mul, abs_of_nonneg (sub_nonneg.mpr hti.le)]
+  have hb := (scalar_beta_range ht hti hg hgi).2
+  have hd : ((1-g)+g)*(1-scalarBeta t g) ≠ 0 := by
+    have h : (1-g)+g = 1 := by ring
+    rw [h, one_mul]
+    exact (sub_pos.mpr hb).ne'
+  field_simp [hd]
+  unfold scalarBeta
+  ring
+
+theorem scalar_fixed_unique {t : ℝ} (hti : t < 1) (x : ℝ) :
+    scalarMap t x = x ↔ x = 0 := by
+  unfold scalarMap
+  constructor
+  · intro h
+    have hz : (1-t)*x = 0 := by linarith
+    exact (mul_eq_zero.mp hz).resolve_left (sub_pos.mpr hti).ne'
+  · intro h
+    rw [h, mul_zero]
+
+theorem scalar_closed_graph (t : ℝ) : IsClosed (scalarMap t).graph :=
+  (show Continuous (scalarMap t) by unfold scalarMap; fun_prop).isClosed_graph
+
+private def zeroMap (_ : ℝ) : ℝ := 0
+
+theorem zero_strong_decreasing (x y t : ℝ) :
+    t * inner ℝ (x-y) (zeroMap x-zeroMap y) +
+      (1-t) * (‖x-y‖ * ‖zeroMap (zeroMap x)-zeroMap (zeroMap y)‖) ≤ 0 := by
+  simp [zeroMap]
+
+theorem zero_constituent_differences (x sx : ℝ) :
+    dist (zeroMap x) (zeroMap sx) = 0 ∧
+      dist (zeroMap (zeroMap x)) (zeroMap (zeroMap sx)) = 0 := by
+  simp [zeroMap]
+
+/-- Equation (7) at the admissible witnesses beta = 1 and gamma = 1/2. -/
+theorem zero_quadratic_at_positive_weight (l x : ℝ)
+    (_hl : 0 < l) (_hside : l+(1/2 : ℝ) ≤ 1) :
+    0 < (1/2 : ℝ) ∧ (1/2 : ℝ) ≤ (1+1^2 : ℝ)⁻¹ ∧
+    l^2 * dist (zeroMap x) (zeroMap ((1-l-1/2)*x))^2 +
+      (1/2 : ℝ)^2 * dist (zeroMap (zeroMap x))
+        (zeroMap (zeroMap ((1-l-1/2)*x)))^2 ≤
+      (l+(1/2 : ℝ))^2 * 1^2 * dist x ((1-l-1/2)*x)^2 := by
+  norm_num [zeroMap]
+  positivity
+
+theorem zero_closed_graph : IsClosed zeroMap.graph :=
+  (show Continuous zeroMap by unfold zeroMap; fun_prop).isClosed_graph
+
+theorem zero_residual_eq (x : ℝ) : dist x 0 = dist x (zeroMap x) := rfl
+
+end ExactSharpness
 end OrbitalStability
