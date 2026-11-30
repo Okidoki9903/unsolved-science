@@ -90,8 +90,8 @@ ln x0(2) = ∫₀²(x1−1) ≥ ∫₁² x1 − 2 ≥ e^{0.632K−2} − 2. Part
 κ(e^{0.632K−2}−2) − C ≤ V(1,1,K) ≤ poly(K) + Σc_i ln(1+poly(K)) = poly(K), which is impossible for large K.
 
 So **no radially unbounded V = P + Σ c_i ln(1+s_i) (P, s_i ≥ 0 polynomials, c_i > 0) is a Lyapunov function for
-the 3-chain**, and the same holds for every longer AKP chain. A V for it needs at least nested logarithms
-(e.g. ln(1+ln(1+x0²))). The 3-chain is a concrete open target for transformer- or SOS-based discovery.
+the 3-chain**, and the same holds for every longer AKP chain. A V for it must lie outside this class.
+An exponential-type V from global linearization does work (follow-up PR: `y0 = x0 exp(x1 (e^{x2}-1)/x2)`, `dV/dt = -2V`). The 3-chain is a concrete open target for transformer- or SOS-based discovery.
 Exact-formula numbers (`chain3_growth.py`): ln x0(2) = 567 at K=10 and 1.6·10⁶ at K=20, while ln|x(0)| ≈ 3.
 
 ## Limitations
