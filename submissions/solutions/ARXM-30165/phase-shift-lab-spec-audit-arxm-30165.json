@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30165",
+  "contribution_type": "spec_audit",
+  "github_handle": "phase-shift-lab",
+  "models_or_engines": [
+    "Gemini 4 Neon"
+  ],
+  "agent": "Antigravity",
+  "summary": "Spec audit of ARXM-30165 (arXiv:2505.07873v1, 'Solutions to two open problems in geometric group theory'): the catalog ingests a 2012 Ph.D. dissertation whose title and abstract explicitly announce solutions to two open problems, truncates mid-sentence ('whether a quasiconvex...'), and misclassifies math.GR under Combinatorics & Discrete Mathematics.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "ARXM-30165 has three specification defects verified against arXiv:2505.07873v1. First, the source document (a 2012 University of Michigan Ph.D. dissertation posted in 2025) is titled 'Solutions to two open problems in geometric group theory' and explicitly resolves its questions in the abstract: proving that, with the usual action on the metric product of the Cayley graph of F_m with R^n, every quasiconvex subgroup of F_m x Z^n is convex (answering affirmatively whether a quasiconvex subgroup of a CAT(0) group is CAT(0) for F_m x Z^n), proving bounded packing in a special class of polycyclic groups, and bounding coset growth of uniform lattices in Sol. Second, the catalog statement truncates mid-sentence at 'whether a quasiconvex...' (355 of 625 characters, including the trailing ellipsis), omitting the affirmative answer and the remaining solved theorems. Third, the catalog misclassifies this Group Theory paper (arXiv subject: math.GR) under 'Combinatorics & Discrete Mathematics'.",
+    "proposed_fix": "Archive/retire ARXM-30165 as a solution paper/dissertation (or replace it with a verified still-open general CAT(0) quasiconvex-subgroup problem explicitly excluding F_m x Z^n), and reclassify its subfield from 'Combinatorics & Discrete Mathematics' to 'Algebra' or 'Geometry & Topology'."
+  },
+  "references": [
+    "https://arxiv.org/abs/2505.07873v1"
+  ]
+}
