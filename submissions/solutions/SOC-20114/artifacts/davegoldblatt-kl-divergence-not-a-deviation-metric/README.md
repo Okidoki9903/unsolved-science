@@ -1,6 +1,6 @@
 # KL argument order can reverse which manufacturing process is closest to target
 
-The paper proposes mapping process distributions onto a shared statistical manifold equipped with the Fisher information metric. It then proposes using directed KL divergence as a distance between states and as a unified measure of deviation from an optimal state.
+The paper proposes mapping process distributions onto a shared statistical manifold equipped with the Fisher information metric. Its printed formula uses current-to-target KL divergence as a measure of deviation from the target. The reverse orientation below is a comparison rule.
 
 Use a constructed example with outcomes {conforming, defective}. Write P_p = (1−p, p) for the process with defect probability p. The target is P_0.20, and the two candidates are P_0.05 and P_0.40. All three distributions have full support and lie on the same regular Bernoulli manifold. For this comparison, approve the candidate with the uniquely smaller deviation score.
 
