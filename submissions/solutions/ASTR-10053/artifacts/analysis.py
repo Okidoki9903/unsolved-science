@@ -40,6 +40,7 @@ YR = 3.155693e7
 KMS = 1.0e3
 
 HUBBLE_YR = 13.8e9
+M_TOT_CODE = 1.0
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -122,11 +123,13 @@ def main():
     eta = float(np.mean([r["eta"] for r in shards])) if shards else None
     C_lit = 15.0
 
+    a_h_code = M_TOT_CODE / (4.0 * 0.1 ** 2)   # code units: G = M = 1, sigma = 0.1
     print("scattering measurements (G = M = 1, a = 1, sigma = 0.1, m_star = 1e-3):")
     for r in shards:
-        print("   a=%-4.1f a/a_h=%-7.3f b_max=%-6.2f  C=%6.2f +- %5.2f  eta=%.4f  fails=%d"
+        r["a_over_a_h"] = r["a"] / a_h_code
+        print("   a=%-4.1f a/a_h=%-7.3f b_max=%-6.2f  C=%6.2f +- %5.2f  eta=%.4f  fails=%d/%d"
               % (r["a"], r["a_over_a_h"], r["b_max"], r["C"], r["C_err"],
-                 r["eta"], r["fails"]))
+                 r["eta"], r["fails"], r.get("nphase", 8) * r.get("nb", 24)))
     if shards:
         print("   mean C = %.2f, max-min spread = %.2f (%.1f%%), mean eta = %.5f"
               % (C_meas, C_spread, 100 * C_spread / C_meas, eta))

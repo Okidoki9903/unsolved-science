@@ -48,6 +48,7 @@ NPROC = int(os.environ.get("NPROC", "1"))
 G = 1.0
 M_TOT = 1.0
 M1 = M2 = 0.5
+M3 = 1.0e-3          # field-star mass; sets the single dimensionless ratio m_star/M
 MSUN = 1.98892e30
 PC = 3.0856775814913673e16
 YR = 3.155693e7
