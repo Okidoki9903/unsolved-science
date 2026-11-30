@@ -130,7 +130,7 @@ def extra_checks():
             ok_sums = ok_sums and (x1 + x2 + x3 == 0) and (y1 + y2 + y3 == 1) and (x3 == y3)
     pz = lambda k: F(1, 2 ** (k + 1)) if k >= 0 else F(0)
     pb = F(1, 2)
-    # exact atom probabilities, from the definitions
+    # atom probabilities, hand-coded from the formulas of Example 2.6
     pmf_x = {1: pz(0)}
     pmf_y1 = {1: pb}
     pmf_y2 = {1: pb}
