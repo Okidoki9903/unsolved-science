@@ -126,14 +126,16 @@ Findings (machine-checked by this script):
       within-patient clustering is handled by design (DEFF), not only by
       analysis.
   F21. Sensitivity is candidate-pool-conditional: the target population is
-      the pre-registered candidate pool, and an optional residual stratum
-      samples encounters outside the pool at a low rate to estimate pool
+      the pre-registered candidate pool, and a mandatory residual stratum
+      samples patients outside the pool at a low rate to estimate pool
       misses. This resolves the IPW positivity assumption — every true case
       in the target population has a nonzero inclusion probability — and
       the residual stratum exposes how many true cases the pool misses.
       The benchmark (not the submitter) fixes the pre-registered pool and
       defines the residual stratum, so a submitter cannot cherry-pick a
-      narrow pool that flatters the pool-conditional figure.
+      narrow pool that flatters the pool-conditional figure. (Revision 6:
+      the stratum is mandatory, not optional, and patient-level, not
+      encounter-level — an optional stratum cannot bound pool misses.)
   F22. The patient-to-episode ratio criterion cannot pass vacuously: it is
       not evaluable when the holdout contains zero recurrences, and it
       requires at least 10 recurrent patients (patients with >= 2
@@ -145,8 +147,10 @@ Findings (machine-checked by this script):
   F24. The ICD-9 comparator adds pre-FY2012 999.4 ("Anaphylactic shock due
       to serum", inactive after the FY12 addenda of October 1, 2011, which
       added 999.41/999.42/999.49); the ICD-10 comparator uses explicit
-      7th-character stems (T78.0xx, T78.2xx, T80.5xx, T88.6xx) with
-      A = initial, D = subsequent, S = sequela.
+      7th-character patterns (T78.0[0-9]X[A/D/S], T78.2XX[A/D/S],
+      T80.5[1,2,9]X[A/D/S], T88.6XX[A/D/S]) with
+      A = initial, D = subsequent, S = sequela. (Revision 6: exact patterns,
+      not "xx" notation.)
   F25. Rank 2's scientific falsifier (no public ICD-11-native EHR dataset)
       is separated from its logistical gate (the France ATIH pilot needs a
       second source); anchor_year_group is a patient-entry cohort split
@@ -156,13 +160,38 @@ Findings (machine-checked by this script):
       above the Williamson 2026 frontier (F1-optimal PPV 0.52-0.77,
       sensitivity 0.78-1.00 — no model reached 0.85 and 0.90 together),
       with the inter-rater ceiling stated qualitatively (no numeric kappa
-      ceiling is asserted).
+      ceiling is asserted). (Revision 6: Rank 2's falsifier is replaced —
+      see F27 — because "no public dataset exists" is a logistical gate,
+      not a falsifier.)
   F26. Revision 5 aligns the success criterion to a tiered bar (pass =
       beat Carrell 78%/56% and the A-filtered ICD-9/10 baseline; stretch
       = 0.85/0.90), states that the benchmark fixes the candidate pool,
       and fixes four PR-body defects (a broken "Prior revisions below"
       pointer, a named outreach target in a public PR, the PR/script
       numbering, and repeated change lists across sections).
+  F27. Revision 6 (Neon's review of rev 4, MINOR REVISION): corrects the
+      rev 4 cluster-design arithmetic (DEFF applies to the total encounter
+      count: 300 patients x 2 encounters = 600 encounters, so n_eff =
+      600 / 1.5 = 400, not 200) and states the unit of analysis explicitly
+      (PPV/sensitivity scored at the EPISODE level, 72-hour
+      encounter-overlap matching, pi_i HT weights; encounter-level metrics
+      also reported; the 150/200 minimums counted at the episode level);
+      makes the residual stratum mandatory and patient-level; replaces the
+      unpaired CI-bounds success test with the paired-difference test (95%
+      patient-clustered bootstrap CI of the paired difference vs the
+      A-filtered baseline strictly above 0 for PPV/sensitivity, strictly
+      below 0 for ratio error); pins Stage 1 versions (MIMIC-IV v2.2 +
+      MIMIC-IV-ED v2.2 2011-2019 + MIMIC-IV-Note v2.2; v3.x adds 2020-2022
+      without matching ED coverage), trains 2008-2016 / holds out
+      2017-2019, restricts unit stratification to Track 1A, and notes the
+      Oct 1, 2015 ICD-9 to ICD-10 transition inside the training window;
+      replaces Rank 2's falsifier with adjudicator agreement on 4A84
+      subcodes/severity postcoordination below kappa < 0.60 or NLP failing
+      to beat the WHO crosswalk (the no-public-dataset point and the ATIH
+      pilot become logistical gates); states the ratio formula explicitly
+      (R = N_patients / N_episodes); and records Hazlehurst 2024's 62% ED
+      sensitivity as an upper bound (0 missed cases assumed outside the 103
+      reviewed records).
 
 Manual source-paper findings (NOT machine-checked by this script):
   M1. The paper is a critical review / perspective, not a trial; it proposes no
@@ -208,7 +237,7 @@ import sys
 import urllib.request
 from fractions import Fraction
 
-SCRIPT_REVISION = 6
+SCRIPT_REVISION = 7
 PINNED_COMMIT = "b85742e2961a36d117d7f582c92b353e4e8127ad"
 CATALOG_CITED_BY = 106
 SNAPSHOT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -342,6 +371,10 @@ CARRELL_2023 = {
 # (95% CI 11-103) in 100,634 ED encounters; 100 coded encounters, 44
 # chart-reviewed in the prior study, 29 validated (PPV 66%); estimated
 # genuine coded events 66; sensitivity 66/(66+40) = 62% (95% CI 53-71).
+# The 62% is an UPPER BOUND: the denominator assumes 0 missed cases
+# outside the 103 reviewed records (6 validated uncoded events found in
+# the 10% sample, extrapolated to ~40); any unreviewed miss lowers the
+# true sensitivity, so 62% cannot be exceeded on this design.
 HAZLEHURST_2024 = {
     "authors": "Hazlehurst B, Carrell DS et al.",
     "title": ("Finding uncoded anaphylaxis in electronic health records to "
@@ -370,6 +403,10 @@ HAZLEHURST_2024 = {
     "estimated_coded_genuine": 66,
     "sensitivity": 0.62,
     "sensitivity_ci": "53-71",
+    "sensitivity_is_upper_bound": True,
+    "sensitivity_upper_bound_note": ("62% is an upper bound: it assumes 0 "
+                                     "missed cases outside the 103 reviewed "
+                                     "records"),
 }
 
 # Weakly-supervised NLP phenotyping preprint (verified via the medRxiv API
@@ -471,11 +508,15 @@ ICD9_PRE_FY2012_CODES = ["999.4"]
 # ICD-10-CM anaphylaxis codes (as in the rev 1/2 baseline).
 ICD10_ANAPHYLAXIS_CODES = ["T78.0", "T78.2", "T80.5", "T88.6"]
 
-# ICD-10-CM 7th-character stems for the anaphylaxis families (verified
-# 2026-11-30): each family requires a 7th character, with "x" as the
-# placeholder padding the code to six characters. A = initial encounter,
-# D = subsequent encounter, S = sequela. E.g. T80.5xxA.
-ICD10_SEVENTH_CHARACTER_STEMS = ["T78.0xx", "T78.2xx", "T80.5xx", "T88.6xx"]
+# ICD-10-CM 7th-character patterns for the anaphylaxis families (verified
+# 2026-11-30; exact patterns, not "xx" notation). T78.0 takes a 5th digit
+# 0-9 plus placeholder X (T78.0[0-9]X); T78.2 and T88.6 take literal XX
+# (T78.2XX, T88.6XX); T80.5 takes 5th digit 1, 2, or 9 plus X
+# (T80.51 blood/blood products, T80.52 vaccination, T80.59 other serum).
+# 7th character A = initial encounter, D = subsequent encounter,
+# S = sequela. E.g. T80.51XA, T78.2XXA.
+ICD10_SEVENTH_CHARACTER_STEMS = ["T78.0[0-9]X[A/D/S]", "T78.2XX[A/D/S]",
+                                 "T80.5[1,2,9]X[A/D/S]", "T88.6XX[A/D/S]"]
 ICD10_SEVENTH_CHARACTERS = {
     "A": "initial encounter",
     "D": "subsequent encounter",
@@ -533,26 +574,44 @@ SAMPLE_SIZE = {
     # counted in PATIENTS, not encounters. The sampling unit is the patient
     # (subject_id cluster); encounters are nested within sampled patients.
     # The 300-500 figure therefore denotes patients; the encounter count
-    # follows from the patients sampled. The minimums (150 true cases, 200
-    # predicted positives) are counted at the patient level as well.
+    # follows from the patients sampled. Revision 6 (2026-11-30, PR #1991
+    # revision 6): the minimums (150 true cases, 200 predicted positives)
+    # are counted at the EPISODE level, and PPV/sensitivity are scored at
+    # the episode level (see scoring_unit below).
     "stage2_patients_floor": 300,
     "stage2_patients_ceiling": 500,
+    # Unit of analysis (Revision 6): PPV and sensitivity are scored at the
+    # EPISODE level — predicted vs adjudicated acute episodes matched by
+    # encounter overlap within the 72-hour episode window — with
+    # patient-level inclusion probabilities pi_i used in the
+    # Horvitz-Thompson cluster estimator; encounter-level metrics are also
+    # reported. Patient-level PPV/sensitivity cannot evaluate
+    # episode-vs-follow-up linkage, so the episode level is the scored unit.
+    "scoring_unit": ("episode level: PPV and sensitivity scored on acute "
+                     "episodes matched by encounter overlap within the "
+                     "72-hour episode window; patient-level inclusion "
+                     "probabilities pi_i in the Horvitz-Thompson estimator; "
+                     "encounter-level metrics also reported"),
     # Sensitivity is candidate-pool-conditional: the target population is
     # the pre-registered candidate pool. The residual stratum samples
-    # encounters outside the pool at a low rate to estimate pool misses;
+    # PATIENTS outside the pool at a low rate to estimate pool misses;
     # without it, cases outside the pool would have inclusion probability
     # zero and the IPW positivity assumption would fail. Revision 5
     # (2026-11-30, PR #1991 revision 5): the benchmark — not the
     # submitter — fixes the pre-registered pool and defines the residual
-    # stratum, so a submitter cannot cherry-pick a narrow pool.
+    # stratum, so a submitter cannot cherry-pick a narrow pool. Revision 6:
+    # the residual stratum is MANDATORY, not optional — a run omitting it
+    # cannot bound pool misses — and it is sampled at the patient level,
+    # consistent with Stage 2's patient-level cluster sampling.
     "sampling_unit": "patient (subject_id cluster); encounters nested within sampled patients",
     "candidate_pool": ("pre-registered before sampling and fixed by the "
                        "benchmark, not chosen by the submitter; sensitivity "
                        "is candidate-pool-conditional"),
-    "residual_stratum": ("residual stratum: optional low-rate sample of "
-                         "encounters outside the candidate pool, defined by "
+    "residual_stratum": ("residual stratum: MANDATORY low-rate sample of "
+                         "PATIENTS outside the candidate pool, defined by "
                          "the benchmark, estimating pool misses "
-                         "(positivity)"),
+                         "(positivity); a run omitting it cannot bound pool "
+                         "misses"),
     # The patient-to-episode ratio criterion is not evaluable below this
     # many recurrent patients (patients with >= 2 episodes); with zero
     # recurrences it cannot pass vacuously.
@@ -588,17 +647,20 @@ RANK1_SPEC = {
              "codes, epinephrine administration/orders, triage chief "
              "complaints, vitals, and clinical notes where available)"),
     "criteria": "2024 GA2LEN consensus definition and clinical support tool",
-    "stage1_data": ("Credentialed MIMIC-IV / MIMIC-IV-ED / MIMIC-IV-Note "
-                    "cohort (longitudinal subject_id + hadm_id + stay_id; "
-                    "ICD-9/10 only, no native ICD-11 codes, no "
-                    "gold-standard anaphylaxis labels), split into Track 1A "
-                    "(admitted ED-to-inpatient stays with MIMIC-IV-Note "
-                    "discharge summaries; admission-severity selection bias "
-                    "must be reported) and Track 1B (treat-and-release ED "
-                    "stays: structured triage text, vitals, and Pyxis "
-                    "epinephrine dispensing only; no free-text ED provider "
-                    "notes). MIMIC-IV is a single-center dataset (Beth "
-                    "Israel Deaconess Medical Center, Boston)"),
+    "stage1_data": ("Credentialed MIMIC-IV v2.2 / MIMIC-IV-ED v2.2 "
+                    "(2011-2019) / MIMIC-IV-Note v2.2 cohort (MIMIC-IV v2.2 "
+                    "spans 2008-2019; MIMIC-IV v3.x adds 2020-2022 without "
+                    "matching ED v2.2 coverage; longitudinal subject_id + "
+                    "hadm_id + stay_id; ICD-9/10 only, no native ICD-11 "
+                    "codes, no gold-standard anaphylaxis labels), split into "
+                    "Track 1A (admitted ED-to-inpatient stays with "
+                    "MIMIC-IV-Note discharge summaries; admission-severity "
+                    "selection bias must be reported) and Track 1B "
+                    "(treat-and-release ED stays: structured triage text, "
+                    "vitals, and Pyxis epinephrine dispensing only; no "
+                    "free-text ED provider notes). MIMIC-IV is a "
+                    "single-center dataset (Beth Israel Deaconess Medical "
+                    "Center, Boston)"),
     "tracks": {
         "1A": MIMIC_ED_NOTES["track_1a"],
         "1B": MIMIC_ED_NOTES["track_1b"],
@@ -611,36 +673,48 @@ RANK1_SPEC = {
                                  "institution is a required Stage 2 element, "
                                  "not optional"),
     "stage1_holdout": ("Split by anchor_year_group (3-year buckets, e.g. "
-                       "train 2011-2016, hold out 2017-2019) and hospital "
-                       "unit, grouped strictly by subject_id (zero patient "
+                       "train 2008-2016, hold out 2017-2019) and hospital "
+                       "unit (inpatient unit stratification applies only to "
+                       "Track 1A, using the index-admission unit; Track 1B "
+                       "treat-and-release stays have no inpatient unit), "
+                       "grouped strictly by subject_id (zero patient "
                        "leakage). anchor_year_group is a patient-level field "
                        "in the patients table (one row per subject_id), so "
                        "this is a patient-entry cohort split, not an "
-                       "encounter-level temporal split"),
+                       "encounter-level temporal split. The October 1, 2015 "
+                       "ICD-9 to ICD-10 transition falls inside the training "
+                       "window, so Stage 1 holdout performance partly "
+                       "reflects ICD-9/10 label-schema shift"),
     "stage2": ("Blinded dual-allergist chart adjudication of a stratified "
                "sample of 300-500 patients (floor 300 patients; the sampling "
                "unit is the patient (subject_id cluster), with encounters "
                "nested within sampled patients; explicit stratum quotas for "
                "ICD-coded vs uncoded high-risk candidates, sized up per "
-               "stratum until at least 150 confirmed true cases and at "
-               "least 200 predicted-positive cases are in hand), using the "
-               "2024 GA2LEN clinical support tool. Sensitivity is "
+               "stratum until at least 150 confirmed true episodes and at "
+               "least 200 predicted-positive episodes are in hand), using "
+               "the 2024 GA2LEN clinical support tool. Sensitivity is "
                "candidate-pool-conditional: the target population is the "
                "pre-registered candidate pool, fixed by the benchmark (not "
-               "chosen by the submitter), and an optional residual stratum "
-               "defined by the benchmark samples encounters outside the "
-               "pool at a low rate to estimate pool misses. Reviewers are "
-               "blinded to model outputs and billing ICD codes; a third "
-               "board-certified allergist resolves disagreements"),
+               "chosen by the submitter), and a mandatory residual stratum "
+               "defined by the benchmark samples patients outside the pool "
+               "at a low rate to estimate pool misses; a run omitting it "
+               "cannot bound pool misses. Reviewers are blinded to model "
+               "outputs and billing ICD codes; a third board-certified "
+               "allergist resolves disagreements"),
     "estimation": ("IPW / Horvitz-Thompson estimators over the sampling "
                    "strata with patient-clustered (subject_id) bootstrap "
                    "95% CIs; unweighted metrics on a stratified sample are "
                    "biased. Within-patient clustering inflates variance by "
-                   "DEFF = 1 + (mbar - 1) * rho. Sensitivity is "
+                   "DEFF = 1 + (mbar - 1) * rho. PPV and sensitivity are "
+                   "scored at the episode level (predicted vs adjudicated "
+                   "acute episodes matched by encounter overlap within the "
+                   "72-hour episode window), with patient-level inclusion "
+                   "probabilities pi_i in the Horvitz-Thompson estimator; "
+                   "encounter-level metrics are also reported. Sensitivity is "
                    "candidate-pool-conditional on the pre-registered "
-                   "candidate pool, fixed by the benchmark (residual "
-                   "stratum estimates pool misses, preserving IPW "
-                   "positivity). Stage 2 comparisons use "
+                   "candidate pool, fixed by the benchmark (mandatory "
+                   "patient-level residual stratum estimates pool misses, "
+                   "preserving IPW positivity). Stage 2 comparisons use "
                    "paired patient-clustered bootstrap differences "
                    "(submission vs baseline, resampled by subject_id)"),
     "scoring_stage1": ("Macro-F1 and Brier/CRPS on episode-vs-follow-up "
@@ -651,9 +725,12 @@ RANK1_SPEC = {
     "scoring_stage2": ("IPW-adjusted sensitivity, specificity, PPV, and "
                        "Weighted Interval Score (WIS) with paired "
                        "patient-clustered bootstrap differences and 95% CIs "
-                       "on held-out patient-level vs episode-level rates, "
-                       "reported under TRIPOD+AI. Sensitivity is "
-                       "candidate-pool-conditional. Both overall (coded + "
+                       "on held-out episode-level rates (PPV and sensitivity "
+                       "scored at the episode level: predicted vs adjudicated "
+                       "acute episodes matched by encounter overlap within "
+                       "the 72-hour episode window; encounter-level metrics "
+                       "also reported), reported under TRIPOD+AI. Sensitivity "
+                       "is candidate-pool-conditional. Both overall (coded + "
                        "uncoded) and ICD-coded-conditional metrics must be "
                        "reported"),
     "success": {
@@ -676,7 +753,11 @@ RANK1_SPEC = {
                               "recurrent patients (patients with >= 2 "
                               "episodes) to be evaluable at all; a ratio "
                               "criterion that cannot be evaluated cannot "
-                              "pass vacuously"),
+                              "pass vacuously. The ratio is R = N_patients / "
+                              "N_episodes and the relative error is "
+                              "|R_hat - R| / R (e.g. observed 20 patients / "
+                              "25 episodes vs predicted 20 / 24 gives "
+                              "|5/6 - 4/5| / (4/5) = 1/24)"),
         "target_calibration": ("Thresholds are calibrated against the 2026 "
                                "NLP frontier (Williamson et al. 2026: "
                                "F1-optimal PPV 0.52-0.77, sensitivity "
@@ -695,13 +776,17 @@ RANK1_SPEC = {
                            "995.60-995.69, 999.4 pre-FY2012, 999.41, 999.42, "
                            "999.49; ICD-10-CM "
                            "T78.0/T78.2/T80.5/T88.6, with 7th-character "
-                           "stems T78.0xx/T78.2xx/T80.5xx/T88.6xx), reported "
+                           "patterns T78.0[0-9]X[A/D/S], T78.2XX[A/D/S], "
+                           "T80.5[1,2,9]X[A/D/S], T88.6XX[A/D/S]), reported "
                            "raw and filtered to ICD-10-CM initial-encounter "
                            "(A) codes"),
         "beats_a_filtered_baseline": ("The A-filtered ICD-9/10 baseline: "
-                                      "the lower 95% cluster-bootstrap CI "
-                                      "bounds of the IPW point estimates must "
-                                      "strictly exceed it"),
+                                      "the 95% patient-clustered bootstrap CI "
+                                      "of the paired difference (submission "
+                                      "minus baseline) must be strictly above "
+                                      "0 for PPV and candidate-pool-conditional "
+                                      "sensitivity, and strictly below 0 for "
+                                      "patient-to-episode ratio error"),
         "beats_nlp_baseline": ("Carrell et al. 2023 NLP+ML (external PPV "
                                "0.78, sensitivity 0.56, conditional on "
                                "ICD-coded visits); the B1 pass bar is to "
@@ -715,14 +800,18 @@ RANK1_SPEC = {
                            "2024 (all-ED ICD-10-CM sensitivity 62% / PPV "
                            "66%)"),
         "pass_rule": ("PASS: the IPW point estimates beat Carrell et al. "
-                      "2023 (PPV > 0.78, sensitivity > 0.56), with the lower "
-                      "95% cluster-bootstrap CI bounds strictly exceeding "
-                      "the A-filtered ICD-9/10 baseline, and <= 10% "
+                      "2023 (PPV > 0.78, sensitivity > 0.56), with the 95% "
+                      "patient-clustered bootstrap CI of the paired "
+                      "difference vs the A-filtered ICD-9/10 baseline "
+                      "strictly above 0 for PPV and candidate-pool-conditional "
+                      "sensitivity and strictly below 0 for patient-to-episode "
+                      "ratio error, and <= 10% "
                       "relative error in the patient-to-episode ratio when "
                       "the ratio criterion is evaluable (>= 10 recurrent "
                       "patients; with zero recurrences it is not evaluable "
                       "and cannot pass vacuously). STRETCH: PPV >= 0.85 and "
-                      "sensitivity >= 0.90. Stage 2 comparisons use paired "
+                      "sensitivity >= 0.90, with the paired-difference CI "
+                      "likewise above 0. Stage 2 comparisons use paired "
                       "patient-clustered bootstrap differences (submission "
                       "vs baseline, resampled by subject_id)"),
     },
@@ -766,22 +855,37 @@ RANK1_SPEC = {
 RANK2_SPEC = {
     "task": ("ICD-11 (4A84 + severity extension) coding validation against "
              "chart-reviewed ground truth"),
-    # Revision 4 (2026-11-30): the scientific falsifier (no public
-    # ICD-11-native dataset exists) is separated from the logistical gate
-    # (the France ATIH pilot needs a second source). The falsifier field
+    # Revision 6 (2026-11-30): the rev 4/5 "scientific falsifier" (no
+    # public ICD-11-native dataset exists) is a data-availability blocker,
+    # not a falsifier — gates block execution, they do not falsify the
+    # science. The scientific falsifier is now adjudicator agreement on
+    # 4A84 subcodes/severity postcoordination, or NLP failing to beat the
+    # automated WHO crosswalk. The no-public-dataset point and the ATIH
+    # pilot's retracted source are logistical gates. The falsifier field
     # is kept as the scientific falsifier for backward compatibility.
-    "falsifier": ("No publicly accessible real-world EHR dataset natively "
-                  "coded in ICD-11 exists today; Stage 2 ground truth depends "
-                  "on a bespoke hospital partnership."),
-    "scientific_falsifier": ("No publicly accessible real-world EHR dataset "
-                             "natively coded in ICD-11 exists today; Stage 2 "
-                             "ground truth depends on a bespoke hospital "
-                             "partnership."),
-    "logistical_gate": ("The only named pilot (France ATIH 10-hospital "
-                        "double-coding, ~10,000 stays) is reported in a "
-                        "commentary marked retracted and replaced, so it "
-                        "needs a second source before it is treated as "
-                        "established."),
+    "falsifier": ("Blinded dual-adjudicator inter-rater agreement on "
+                  "ICD-11 4A84 subcodes and severity postcoordination falls "
+                  "below kappa < 0.60 on retrospective EHR charts, or "
+                  "free-text NLP pipelines fail to beat the automated WHO "
+                  "ICD-10-to-ICD-11 crosswalk on chart-reviewed ground "
+                  "truth."),
+    "scientific_falsifier": ("Blinded dual-adjudicator inter-rater "
+                             "agreement on ICD-11 4A84 subcodes and severity "
+                             "postcoordination falls below kappa < 0.60 on "
+                             "retrospective EHR charts, or free-text NLP "
+                             "pipelines fail to beat the automated WHO "
+                             "ICD-10-to-ICD-11 crosswalk on chart-reviewed "
+                             "ground truth."),
+    "logistical_gate": ("No publicly accessible real-world EHR dataset "
+                        "natively coded in ICD-11 exists today (only 14 "
+                        "countries report ICD-11 data; major academic "
+                        "systems are still piloting through ~2030), so Stage "
+                        "2 ground truth depends on a bespoke hospital "
+                        "partnership. The only named pilot (France ATIH "
+                        "10-hospital double-coding, ~10,000 stays) is "
+                        "reported in a commentary marked retracted and "
+                        "replaced, so it needs a second source before it is "
+                        "treated as established."),
 }
 
 RANK3_SPEC = {
@@ -1539,10 +1643,14 @@ def run_fixture_tests():
     check("icd_baseline_in_spec",
           RANK1_SPEC["icd_baseline"] is ICD_BASELINE
           and "995.0" in RANK1_SPEC["success"]["beats_baseline"])
-    check("pass_rule_lower_ci_exceeds_a_filtered",
-          "lower 95% cluster-bootstrap CI bounds strictly exceeding"
-          in RANK1_SPEC["success"]["pass_rule"]
+    check("pass_rule_paired_ci_above_zero",
+          "paired difference" in RANK1_SPEC["success"]["pass_rule"]
+          and "strictly above 0" in RANK1_SPEC["success"]["pass_rule"]
+          and "strictly below 0" in RANK1_SPEC["success"]["pass_rule"]
           and "A-filtered" in RANK1_SPEC["success"]["pass_rule"])
+    check("pass_rule_no_unpaired_ci_bounds",
+          "lower 95% cluster-bootstrap CI bounds strictly exceeding"
+          not in RANK1_SPEC["success"]["pass_rule"])
     check("report_against_both_baselines",
           "Carrell" in RANK1_SPEC["success"]["report_against"]
           and "Hazlehurst" in RANK1_SPEC["success"]["report_against"])
@@ -1595,14 +1703,25 @@ def run_fixture_tests():
     check("stage2_patient_floor_ceiling",
           SAMPLE_SIZE["stage2_patients_floor"] == 300
           and SAMPLE_SIZE["stage2_patients_ceiling"] == 500)
-    check("stage2_minimums_counted_at_patient_level",
+    check("stage2_minimums_counted_at_episode_level",
           SAMPLE_SIZE["min_confirmed_true_cases"] == 150
-          and SAMPLE_SIZE["min_predicted_positive_cases"] == 200)
-    # Cluster design check: 300 patients at 2 encounters per patient with
-    # rho = 0.5 gives DEFF 1.5 and effective n 200.
+          and SAMPLE_SIZE["min_predicted_positive_cases"] == 200
+          and "episode level" in SAMPLE_SIZE["scoring_unit"])
+    # Cluster design check (Revision 6 corrects a Revision 4 arithmetic
+    # error): DEFF = 1 + (mbar - 1) * rho applies to the TOTAL encounter
+    # count, not the cluster count. 300 patients at 2 encounters per
+    # patient give N = 600 encounters; at rho = 0.5, DEFF = 1.5, so
+    # n_eff = 600 / 1.5 = 400 effective encounters — never fewer than the
+    # 300 independent patient clusters. Rev 4 asserted 300 / 1.5 = 200,
+    # which divided the cluster count by DEFF instead of the encounter
+    # count.
     check("stage2_effective_n_under_clustering",
           design_effect(2, 0.5) == 1.5
-          and effective_n(300, design_effect(2, 0.5)) == 200.0)
+          and effective_n(600, design_effect(2, 0.5)) == 400.0
+          and effective_n(600, 1.5) >= 300)
+    check("stage2_effective_n_never_below_clusters",
+          effective_n(600, design_effect(2, 0.5)) >= 300
+          and effective_n(300, 1.0) == 300.0)
     check("stage2_estimation_names_clustering",
           "subject_id" in RANK1_SPEC["estimation"]
           and "DEFF" in RANK1_SPEC["estimation"])
@@ -1640,11 +1759,27 @@ def run_fixture_tests():
           and "not chosen by the submitter" in SAMPLE_SIZE["candidate_pool"]
           and "fixed by the benchmark" in RANK1_SPEC["stage2"]
           and "fixed by the benchmark" in RANK1_SPEC["estimation"])
+    # Revision 6: the residual stratum is MANDATORY and sampled at the
+    # PATIENT level (patients outside the pool), consistent with Stage 2's
+    # patient-level cluster sampling. An optional, encounter-level stratum
+    # cannot bound pool misses and re-opens the positivity violation.
     check("residual_stratum_defined_by_benchmark",
           "defined by the benchmark" in SAMPLE_SIZE["residual_stratum"])
+    check("residual_stratum_mandatory_not_optional",
+          "MANDATORY" in SAMPLE_SIZE["residual_stratum"]
+          and "optional" not in SAMPLE_SIZE["residual_stratum"].lower())
+    check("residual_stratum_patient_level",
+          "PATIENTS outside" in SAMPLE_SIZE["residual_stratum"]
+          and "encounters outside" not in SAMPLE_SIZE["residual_stratum"])
     check("residual_stratum_recorded",
           "residual stratum" in SAMPLE_SIZE["residual_stratum"]
-          and "positivity" in SAMPLE_SIZE["residual_stratum"])
+          and "positivity" in SAMPLE_SIZE["residual_stratum"]
+          and "cannot bound pool misses"
+          in SAMPLE_SIZE["residual_stratum"])
+    check("residual_stratum_mandatory_in_stage2",
+          "mandatory residual stratum" in RANK1_SPEC["stage2"]
+          and "patients outside the pool" in RANK1_SPEC["stage2"]
+          and "cannot bound pool misses" in RANK1_SPEC["stage2"])
     check("pool_conditional_in_spec",
           "candidate-pool-conditional" in RANK1_SPEC["stage2"]
           and "candidate-pool-conditional" in RANK1_SPEC["estimation"]
@@ -1762,14 +1897,20 @@ def run_fixture_tests():
           and "999.4" in ICD9_PRE_FY2012_CODES)
     check("icd10_stems_four_families",
           ICD10_SEVENTH_CHARACTER_STEMS
-          == ["T78.0xx", "T78.2xx", "T80.5xx", "T88.6xx"])
+          == ["T78.0[0-9]X[A/D/S]", "T78.2XX[A/D/S]",
+              "T80.5[1,2,9]X[A/D/S]", "T88.6XX[A/D/S]"])
     check("icd10_stems_match_code_families",
           all(stem[:5] in ICD10_ANAPHYLAXIS_CODES
               for stem in ICD10_SEVENTH_CHARACTER_STEMS))
-    check("icd10_stem_plus_a_is_initial_encounter",
-          all(len(stem + "A") == 8 and (stem + "A").endswith("A")
-              and ICD10_SEVENTH_CHARACTERS["A"] == "initial encounter"
-              for stem in ICD10_SEVENTH_CHARACTER_STEMS))
+    check("icd10_stems_exact_patterns_not_xx",
+          all(stem.endswith("[A/D/S]")
+              for stem in ICD10_SEVENTH_CHARACTER_STEMS)
+          and not any(stem in ("T78.0xx", "T78.2xx", "T80.5xx", "T88.6xx")
+                      for stem in ICD10_SEVENTH_CHARACTER_STEMS))
+    check("icd10_stem_examples_well_formed",
+          ICD10_SEVENTH_CHARACTERS["A"] == "initial encounter"
+          and len("T80.51XA") == 8 and "T80.51XA".endswith("A")
+          and len("T78.2XXA") == 8 and "T78.2XXA".endswith("A"))
     check("icd10_seventh_characters_ads",
           ICD10_SEVENTH_CHARACTERS
           == {"A": "initial encounter",
@@ -1782,18 +1923,29 @@ def run_fixture_tests():
           and RANK1_SPEC["icd_baseline"] is ICD_BASELINE)
     check("beats_baseline_names_999_4_and_stems",
           "999.4" in RANK1_SPEC["success"]["beats_baseline"]
-          and "T78.0xx" in RANK1_SPEC["success"]["beats_baseline"])
+          and "T78.0[0-9]X[A/D/S]" in RANK1_SPEC["success"]["beats_baseline"]
+          and "T80.5[1,2,9]X[A/D/S]"
+          in RANK1_SPEC["success"]["beats_baseline"])
 
-    # --- T24: Rank 2 scientific falsifier vs logistical gate ---
-    # Revision 4: the two were conflated in one falsifier string. The
-    # absence of a public ICD-11-native dataset is the scientific
-    # falsifier; the ATIH pilot needing a second source is a logistical
-    # gate (it blocks execution, it does not falsify the science).
+    # --- T24: Rank 2 scientific falsifier vs logistical gates ---
+    # Revision 6: the rev 4/5 "falsifier" (no public ICD-11-native dataset
+    # exists) is a data-availability blocker, not a falsifier — gates block
+    # execution, they do not falsify the science. The scientific falsifier
+    # is now adjudicator agreement on 4A84 subcodes/severity
+    # postcoordination (kappa < 0.60) or NLP failing to beat the automated
+    # WHO ICD-10-to-ICD-11 crosswalk. The no-public-dataset point and the
+    # ATIH pilot's retracted source are logistical gates.
     check("rank2_falsifier_is_scientific",
           RANK2_SPEC["falsifier"] == RANK2_SPEC["scientific_falsifier"]
-          and "natively coded in ICD-11" in RANK2_SPEC["falsifier"])
-    check("rank2_logistical_gate_is_atih",
-          "ATIH" in RANK2_SPEC["logistical_gate"]
+          and "kappa < 0.60" in RANK2_SPEC["falsifier"]
+          and "4A84" in RANK2_SPEC["falsifier"]
+          and "crosswalk" in RANK2_SPEC["falsifier"])
+    check("rank2_falsifier_not_a_data_gap",
+          "No publicly accessible" not in RANK2_SPEC["falsifier"])
+    check("rank2_logistical_gate_is_data_gap_and_atih",
+          "No publicly accessible" in RANK2_SPEC["logistical_gate"]
+          and "natively coded in ICD-11" in RANK2_SPEC["logistical_gate"]
+          and "ATIH" in RANK2_SPEC["logistical_gate"]
           and "second source" in RANK2_SPEC["logistical_gate"])
     check("rank2_gate_not_in_falsifier",
           "ATIH" not in RANK2_SPEC["scientific_falsifier"]
@@ -1838,6 +1990,29 @@ def run_fixture_tests():
           in RANK1_SPEC["success"]["target_calibration"])
     check("calibration_stretch_target_named",
           "stretch target" in RANK1_SPEC["success"]["target_calibration"])
+    # Revision 6: Stage 1 versions are pinned (MIMIC-IV v2.2 spans
+    # 2008-2019; MIMIC-IV-ED v2.2 spans 2011-2019; MIMIC-IV v3.x adds
+    # 2020-2022 without matching ED v2.2 coverage). The holdout trains on
+    # 2008-2016 and holds out 2017-2019 (the old 2011-2016 train window
+    # omitted 2008-2010 patients); unit stratification applies only to
+    # Track 1A; the October 1, 2015 ICD-9 to ICD-10 transition falls inside
+    # the training window.
+    check("stage1_versions_pinned",
+          "MIMIC-IV v2.2" in RANK1_SPEC["stage1_data"]
+          and "MIMIC-IV-ED v2.2" in RANK1_SPEC["stage1_data"]
+          and "2011-2019" in RANK1_SPEC["stage1_data"]
+          and "2020-2022" in RANK1_SPEC["stage1_data"])
+    check("holdout_trains_2008_2016",
+          "train 2008-2016" in RANK1_SPEC["stage1_holdout"]
+          and "hold out 2017-2019" in RANK1_SPEC["stage1_holdout"]
+          and "train 2011-2016" not in RANK1_SPEC["stage1_holdout"])
+    check("unit_stratification_track_1a_only",
+          "only to Track 1A" in RANK1_SPEC["stage1_holdout"]
+          and "index-admission unit" in RANK1_SPEC["stage1_holdout"]
+          and "no inpatient unit" in RANK1_SPEC["stage1_holdout"])
+    check("icd_transition_inside_training_window",
+          "October 1, 2015" in RANK1_SPEC["stage1_holdout"]
+          and "label-schema shift" in RANK1_SPEC["stage1_holdout"])
 
     # --- T26: tiered success bar (Revision 5) ---
     # PASS beats Carrell and the A-filtered ICD baseline; STRETCH is
@@ -1850,9 +2025,14 @@ def run_fixture_tests():
           "0.78" in RANK1_SPEC["success"]["pass_rule"]
           and "0.56" in RANK1_SPEC["success"]["pass_rule"]
           and "Carrell" in RANK1_SPEC["success"]["pass_rule"])
-    check("tiered_pass_requires_a_filtered_ci",
+    check("tiered_pass_requires_paired_a_filtered_ci",
           "A-filtered" in RANK1_SPEC["success"]["pass_rule"]
-          and "strictly exceed" in RANK1_SPEC["success"]["pass_rule"])
+          and "paired difference" in RANK1_SPEC["success"]["pass_rule"]
+          and "strictly above 0" in RANK1_SPEC["success"]["pass_rule"]
+          and "strictly below 0" in RANK1_SPEC["success"]["pass_rule"])
+    check("tiered_pass_no_unpaired_ci_bounds",
+          "lower 95% cluster-bootstrap CI bounds strictly exceeding"
+          not in RANK1_SPEC["success"]["pass_rule"])
     check("tiered_stretch_in_pass_rule",
           "0.85" in RANK1_SPEC["success"]["pass_rule"]
           and "0.90" in RANK1_SPEC["success"]["pass_rule"])
@@ -1874,6 +2054,55 @@ def run_fixture_tests():
     check("tiered_sample_size_computed_at_stretch",
           SAMPLE_SIZE["stretch_sensitivity_target"] == 0.90
           and SAMPLE_SIZE["stretch_ppv_target"] == 0.85)
+
+    # --- T27: episode-level scoring unit, ratio formula, Hazlehurst upper
+    # bound (Revision 6) ---
+    # PPV and sensitivity are scored at the EPISODE level (predicted vs
+    # adjudicated acute episodes matched by encounter overlap within the
+    # 72-hour episode window), with patient-level inclusion probabilities
+    # pi_i in the Horvitz-Thompson estimator; encounter-level metrics are
+    # also reported. The ratio error formula is explicit: R = N_patients /
+    # N_episodes, relative error |R_hat - R| / R. Hazlehurst 2024's 62% ED
+    # sensitivity is an UPPER BOUND (0 missed cases assumed outside the 103
+    # reviewed records).
+    check("scoring_unit_is_episode_level",
+          "episode level" in SAMPLE_SIZE["scoring_unit"]
+          and "72-hour episode window" in SAMPLE_SIZE["scoring_unit"]
+          and "pi_i" in SAMPLE_SIZE["scoring_unit"])
+    check("episode_level_in_estimation",
+          "episode level" in RANK1_SPEC["estimation"]
+          and "72-hour episode window" in RANK1_SPEC["estimation"]
+          and "pi_i" in RANK1_SPEC["estimation"])
+    check("episode_level_in_scoring_stage2",
+          "episode level" in RANK1_SPEC["scoring_stage2"]
+          and "encounter-level metrics" in RANK1_SPEC["scoring_stage2"])
+    check("episode_level_in_stage2",
+          "150 confirmed true episodes"
+          in RANK1_SPEC["stage2"]
+          and "200 predicted-positive episodes" in RANK1_SPEC["stage2"])
+    check("ratio_formula_explicit",
+          "R = N_patients / N_episodes"
+          in RANK1_SPEC["success"]["ratio_metric_rule"]
+          and "|R_hat - R| / R" in RANK1_SPEC["success"]["ratio_metric_rule"]
+          and "1/24" in RANK1_SPEC["success"]["ratio_metric_rule"])
+    check("ratio_formula_matches_function",
+          patient_to_episode_ratio_error(20, 25, 20, 24)
+          == Fraction(1, 24))
+    check("hazlehurst_sensitivity_is_upper_bound",
+          HAZLEHURST_2024["sensitivity_is_upper_bound"] is True
+          and "upper bound" in HAZLEHURST_2024["sensitivity_upper_bound_note"]
+          and "103 reviewed" in
+          HAZLEHURST_2024["sensitivity_upper_bound_note"])
+    check("hazlehurst_sensitivity_arithmetic",
+          Fraction(66, 66 + 40) == Fraction(33, 53)
+          and abs(float(Fraction(66, 106)) - 0.62) < 0.005)
+    check("paired_criterion_in_beats_a_filtered",
+          "paired difference" in
+          RANK1_SPEC["success"]["beats_a_filtered_baseline"]
+          and "strictly above 0" in
+          RANK1_SPEC["success"]["beats_a_filtered_baseline"]
+          and "strictly below 0" in
+          RANK1_SPEC["success"]["beats_a_filtered_baseline"])
 
     return results
 

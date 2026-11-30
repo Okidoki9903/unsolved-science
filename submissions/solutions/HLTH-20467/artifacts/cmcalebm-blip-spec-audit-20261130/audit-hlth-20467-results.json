@@ -1,9 +1,9 @@
 {
-  "script_revision": 6,
+  "script_revision": 7,
   "pinned_commit": "b85742e2961a36d117d7f582c92b353e4e8127ad",
   "mode": "offline",
-  "fixtures_total": 211,
-  "fixtures_passed": 211,
+  "fixtures_total": 232,
+  "fixtures_passed": 232,
   "fixtures": [
     {
       "name": "pinned_entry_id",
@@ -510,7 +510,11 @@
       "pass": true
     },
     {
-      "name": "pass_rule_lower_ci_exceeds_a_filtered",
+      "name": "pass_rule_paired_ci_above_zero",
+      "pass": true
+    },
+    {
+      "name": "pass_rule_no_unpaired_ci_bounds",
       "pass": true
     },
     {
@@ -574,11 +578,15 @@
       "pass": true
     },
     {
-      "name": "stage2_minimums_counted_at_patient_level",
+      "name": "stage2_minimums_counted_at_episode_level",
       "pass": true
     },
     {
       "name": "stage2_effective_n_under_clustering",
+      "pass": true
+    },
+    {
+      "name": "stage2_effective_n_never_below_clusters",
       "pass": true
     },
     {
@@ -622,7 +630,19 @@
       "pass": true
     },
     {
+      "name": "residual_stratum_mandatory_not_optional",
+      "pass": true
+    },
+    {
+      "name": "residual_stratum_patient_level",
+      "pass": true
+    },
+    {
       "name": "residual_stratum_recorded",
+      "pass": true
+    },
+    {
+      "name": "residual_stratum_mandatory_in_stage2",
       "pass": true
     },
     {
@@ -750,7 +770,11 @@
       "pass": true
     },
     {
-      "name": "icd10_stem_plus_a_is_initial_encounter",
+      "name": "icd10_stems_exact_patterns_not_xx",
+      "pass": true
+    },
+    {
+      "name": "icd10_stem_examples_well_formed",
       "pass": true
     },
     {
@@ -770,7 +794,11 @@
       "pass": true
     },
     {
-      "name": "rank2_logistical_gate_is_atih",
+      "name": "rank2_falsifier_not_a_data_gap",
+      "pass": true
+    },
+    {
+      "name": "rank2_logistical_gate_is_data_gap_and_atih",
       "pass": true
     },
     {
@@ -818,6 +846,22 @@
       "pass": true
     },
     {
+      "name": "stage1_versions_pinned",
+      "pass": true
+    },
+    {
+      "name": "holdout_trains_2008_2016",
+      "pass": true
+    },
+    {
+      "name": "unit_stratification_track_1a_only",
+      "pass": true
+    },
+    {
+      "name": "icd_transition_inside_training_window",
+      "pass": true
+    },
+    {
       "name": "tiered_pass_rule_names_pass_and_stretch",
       "pass": true
     },
@@ -826,7 +870,11 @@
       "pass": true
     },
     {
-      "name": "tiered_pass_requires_a_filtered_ci",
+      "name": "tiered_pass_requires_paired_a_filtered_ci",
+      "pass": true
+    },
+    {
+      "name": "tiered_pass_no_unpaired_ci_bounds",
       "pass": true
     },
     {
@@ -847,6 +895,42 @@
     },
     {
       "name": "tiered_sample_size_computed_at_stretch",
+      "pass": true
+    },
+    {
+      "name": "scoring_unit_is_episode_level",
+      "pass": true
+    },
+    {
+      "name": "episode_level_in_estimation",
+      "pass": true
+    },
+    {
+      "name": "episode_level_in_scoring_stage2",
+      "pass": true
+    },
+    {
+      "name": "episode_level_in_stage2",
+      "pass": true
+    },
+    {
+      "name": "ratio_formula_explicit",
+      "pass": true
+    },
+    {
+      "name": "ratio_formula_matches_function",
+      "pass": true
+    },
+    {
+      "name": "hazlehurst_sensitivity_is_upper_bound",
+      "pass": true
+    },
+    {
+      "name": "hazlehurst_sensitivity_arithmetic",
+      "pass": true
+    },
+    {
+      "name": "paired_criterion_in_beats_a_filtered",
       "pass": true
     }
   ]
