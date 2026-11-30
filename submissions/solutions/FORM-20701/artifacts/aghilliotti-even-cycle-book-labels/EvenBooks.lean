@@ -1,4 +1,6 @@
 import Mathlib.Data.Finset.Card
+import Mathlib.Data.Fintype.EquivFin
+import Mathlib.Tactic
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Order.Interval.Finset.Nat
 
@@ -361,5 +363,98 @@ theorem label_range {r b z : ℕ} :
       unfold order at hlarge
       omega
     exact ⟨.mid ⟨z, hm⟩, rfl⟩
+
+
+abbrev EdgeSlot (r b : ℕ) :=
+  Unit ⊕ ((Fin r × Fin 6) ⊕ ({t // t ∈ triangles r b} × Bool))
+
+def lowerVertex {r b : ℕ} (hb : 1 ≤ b) (j : Fin r) : Vertex r b :=
+  .mid ⟨lower r j.val, endpoints_in_middle hb
+    (Finset.mem_image.mpr ⟨(j,false), Finset.mem_univ _, rfl⟩)⟩
+
+def upperVertex {r b : ℕ} (hb : 1 ≤ b) (j : Fin r) : Vertex r b :=
+  .mid ⟨upper r j.val, endpoints_in_middle hb
+    (Finset.mem_image.mpr ⟨(j,true), Finset.mem_univ _, rfl⟩)⟩
+
+def triangleVertex {r b : ℕ} (t : {t // t ∈ triangles r b}) : Vertex r b :=
+  .mid ⟨t.val, (Finset.mem_sdiff.mp t.property).1⟩
+
+/-- Actual endpoint occurrences in the two square pages and each triangle.
+The first slot is the common spine. -/
+def bookEndpoints {r b : ℕ} (hb : 1 ≤ b) : EdgeSlot r b → Vertex r b × Vertex r b
+  | .inl _ => (.left, .right)
+  | .inr (.inl (j, 0)) => (.left, lowerVertex hb j)
+  | .inr (.inl (j, 1)) => (lowerVertex hb j, .small j)
+  | .inr (.inl (j, 2)) => (.small j, .right)
+  | .inr (.inl (j, 3)) => (.left, .large j)
+  | .inr (.inl (j, 4)) => (.large j, upperVertex hb j)
+  | .inr (.inl (j, 5)) => (upperVertex hb j, .right)
+  | .inr (.inr (t, false)) => (.left, triangleVertex t)
+  | .inr (.inr (t, true)) => (triangleVertex t, .right)
+
+def bookSum {r b : ℕ} (hb : 1 ≤ b) (e : EdgeSlot r b) : ℕ :=
+  label (bookEndpoints hb e).1 + label (bookEndpoints hb e).2
+
+theorem emitted_iff_edgeSlot {r b z : ℕ} (hb : 1 ≤ b) :
+    emitted r b z ↔ ∃ e : EdgeSlot r b, z = bookSum hb e := by
+  constructor
+  · rintro (hs | ⟨j, h₀ | h₁ | h₂ | h₃ | h₄ | h₅⟩ | ⟨t, ht, ht₀ | ht₁⟩)
+    · exact ⟨.inl (), hs.trans (Nat.add_comm _ _)⟩
+    · exact ⟨.inr (.inl (j, 0)), h₀⟩
+    · exact ⟨.inr (.inl (j, 1)), h₁⟩
+    · exact ⟨.inr (.inl (j, 2)), h₂⟩
+    · exact ⟨.inr (.inl (j, 3)), h₃⟩
+    · exact ⟨.inr (.inl (j, 4)), h₄⟩
+    · exact ⟨.inr (.inl (j, 5)), h₅⟩
+    · exact ⟨.inr (.inr (⟨t, ht⟩, false)), ht₀⟩
+    · exact ⟨.inr (.inr (⟨t, ht⟩, true)), ht₁⟩
+  · rintro ⟨e, rfl⟩
+    rcases e with spine | ⟨j,i⟩ | ⟨⟨t,ht⟩,i⟩
+    · exact Or.inl (Nat.add_comm _ _)
+    · refine Or.inr (Or.inl ⟨j, ?_⟩)
+      fin_cases i
+      · exact Or.inl rfl
+      · exact Or.inr (Or.inl rfl)
+      · exact Or.inr (Or.inr (Or.inl rfl))
+      · exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr rfl))))
+    · refine Or.inr (Or.inr ⟨t,ht,?_⟩)
+      cases i
+      · exact Or.inl rfl
+      · exact Or.inr rfl
+
+def positiveEdgeLabel {r b : ℕ} (hb : 1 ≤ b) (e : EdgeSlot r b) :
+    ↥(Finset.Icc (order r b + 1) (order r b + edgeCount r b)) := by
+  refine ⟨edgeLabel r b (bookSum hb e), Finset.mem_Icc.mpr ?_⟩
+  exact (edge_labels_exact hb).mp ⟨_, (emitted_iff_edgeSlot hb).mpr ⟨e,rfl⟩, rfl⟩
+
+theorem graph_edge_labels {r b : ℕ} (hb : 1 ≤ b) :
+    Function.Bijective (positiveEdgeLabel (r := r) hb) := by
+  apply (Fintype.bijective_iff_surjective_and_card _).mpr
+  constructor
+  · intro ⟨k,hk⟩
+    obtain ⟨s,hs,he⟩ := (edge_labels_exact hb).mpr (Finset.mem_Icc.mp hk)
+    obtain ⟨e,rfl⟩ := (emitted_iff_edgeSlot hb).mp hs
+    exact ⟨e, Subtype.ext he.symm⟩
+  · simp [Fintype.card_sum, Fintype.card_prod, triangles_card hb]
+    unfold edgeCount
+    omega
+
+/-- The whole source graph label assignment: label the vertex and actual
+edge slots bijectively in their disjoint consecutive ranges and give every
+edge exactly the stated total using its actual endpoints. -/
+theorem book_super_edge_magic (r b : ℕ) (hb : 1 ≤ b) :
+    Function.Injective (@label r b) ∧
+    (∀ z, (∃ v : Vertex r b, label v = z) ↔ 1 ≤ z ∧ z ≤ order r b) ∧
+    Function.Bijective (positiveEdgeLabel (r := r) hb) ∧
+    ∀ e : EdgeSlot r b,
+      label (bookEndpoints hb e).1 + label (bookEndpoints hb e).2 +
+        (positiveEdgeLabel hb e).val = 11*r+3*b+6 := by
+  refine ⟨label_injective r b, fun _ => label_range, graph_edge_labels hb, ?_⟩
+  intro e
+  have h := each_edge_is_magic hb ((emitted_iff_edgeSlot hb).mpr ⟨e,rfl⟩)
+  rw [magic_formula] at h
+  exact h
 
 end EvenCycleBooks
