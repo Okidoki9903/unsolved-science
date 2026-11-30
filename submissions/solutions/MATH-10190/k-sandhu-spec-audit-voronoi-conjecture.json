@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10190",
+  "contribution_type": "spec_audit",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Codex CLI (gpt-6-luna)",
+    "Python 3.13"
+  ],
+  "agent": "Codex CLI",
+  "summary": "Spec audit of MATH-10190 (Voronoi's conjecture on parallelohedra): the catalog statement gives an informal one-sentence query ('Does every higher-dimensional tiling by translations of convex polytope tiles have an affine transformation taking it to a Voronoi diagram?'), completely omitting the precise formal definitions of parallelohedra in R^d, full-rank lattices Lambda, Dirichlet–Voronoi polyhedra V(Lambda), affine transformation equivalence, Minkowski conditions (centrosymmetry, facet-to-facet contacts), and historical dimension resolutions (d <= 2 by Voronoi 1908, d = 3 by Delone 1929, d = 4 by Zhitomirskii 1929, d = 5 by Garber 2025, leaving d >= 6 open). Backed by a reproducible Python script verifying Voronoi facet half-planes and validating primary Crossref DOI (10.1007/s00454-014-9660-z).",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "Four critical flaws leave MATH-10190 underspecified and incomplete: (1) Informal query without algebraic/geometric specifications: fails to define a d-dimensional parallelohedron P (a convex polytope whose translation copies form a face-to-face tiling of R^d), a full-rank lattice Lambda subset R^d, or its Dirichlet–Voronoi cell V(Lambda) = {x in R^d : ||x|| <= ||x - v|| for all v in Lambda}. (2) Omission of affine equivalence definition: fails to define the affine transformation A in GL_d(R), b in R^d such that A(P) + b = V(Lambda), which preserves combinatorial face lattices and volume ratios. (3) Omission of structural polytope constraints: parallelohedra are necessarily centrally symmetric and their facet projections along 2D belt faces are either quadrilaterals or centrally symmetric hexagons (Minkowski's characterization). (4) Missing dimension resolution landscape: omits that Georges Voronoi posed this conjecture in 1908 (part of Hilbert's 18th problem), proved it for d <= 2, Delone proved d = 3 (1929), Zhitomirskii proved d = 4 (1929), and Alexey Garber proved d = 5 (Invent. Math. 2025), leaving d >= 6 as a premier open problem in discrete and convex geometry. Our companion Python verification script independently tests the Voronoi half-plane structure and confirms the literature DOI.",
+    "proposed_fix": "State the problem precisely under its standard mathematical name ('Voronoi's Conjecture on Parallelohedra'): 'Let P subset R^d be a convex polytope whose translates tile R^d face-to-face. Does there exist a full-rank lattice Lambda subset R^d and an affine transformation phi : R^d -> R^d such that phi(P) is the Dirichlet–Voronoi polytope V(Lambda)?' Explicitly specify the settled dimensions d <= 5 and cite Georges Voronoi (J. Reine Angew. Math. 134:198–287, 1908) and Garber et al. (Discrete Comput. Geom. 53(2):245–260, 2015, DOI 10.1007/s00454-014-9660-z)."
+  },
+  "artifact_file": "artifacts/k-sandhu-spec-audit-voronoi-conjecture/verify_voronoi_conjecture.py",
+  "references": [
+    "https://doi.org/10.1007/s00454-014-9660-z"
+  ]
+}
