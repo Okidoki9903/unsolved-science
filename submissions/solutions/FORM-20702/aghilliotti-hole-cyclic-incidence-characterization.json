@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20702",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": ["GPT-6.2 Sol (medium)", "Lean 4.36.0", "Mathlib 4.36.0", "Python 3"],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Answers Beisegel's GROW 2024 p. 9 Problem 1. A graph is hole-cyclically orientable exactly when its undirected incidence graph joined at chordless-cycle corners is bipartite.",
+  "proof_file": "artifacts/aghilliotti-hole-cyclic-incidence-characterization/Incidence.lean",
+  "artifact_file": "artifacts/aghilliotti-hole-cyclic-incidence-characterization/verify.py",
+  "payload": {
+    "theorem": "Join the two incidences of every edge and the two incidences at each corner of every chordless cycle of length at least four. The original graph is hole-cyclically orientable exactly when this undirected incidence graph is bipartite.",
+    "scope": "Lean proves the full incidence-bipartiteness criterion for arbitrary simple graphs and indexed chordless cycles. The manuscript derives the ordinary connected-component construction and a polynomial recognizer. Printed Problem 2, linear-time recognition, remains open.",
+    "prior_work": "Beisegel et al. (2022), Definition 1.3, already connect induced two-edge paths closing to holes with paths through the exterior of a closed neighborhood. Their conclusion asks about polynomial recognition. Open repository spec audit #1857 concerns a distinct printed p. 13 problem on color multiplicities."
+  },
+  "references": [
+    "https://doi.org/10.26127/BTUOpen-7129",
+    "https://doi.org/10.1016/j.dam.2021.12.006",
+    "https://arxiv.org/abs/1907.12078",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1857"
+  ]
+}
