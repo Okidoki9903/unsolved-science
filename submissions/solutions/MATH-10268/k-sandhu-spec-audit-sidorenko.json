@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10268",
+  "contribution_type": "spec_audit",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Codex CLI (gpt-6-luna)",
+    "Python 3.13"
+  ],
+  "agent": "Codex CLI",
+  "summary": "MATH-10268 ('Sidorenko\\'s conjecture on homomorphism densities of graphs in graphons') exhibits four critical specification defects: (1) title description rather than a verifiable mathematical statement, completely omitting the conjecture inequality t(H, W) >= t(K_2, W)^{|E(H)|}; (2) failure to specify that H must be bipartite (as non-bipartite graphs, such as triangles K_3, fail the inequality on bipartite graphons where t(K_3, W) = 0 < p^3); (3) omission of foundational literature and established subclasses, notably Sidorenko (1991/1993, Discrete Math. Appl. 2(5):489-514, DOI 10.1515/dma.1992.2.5.489) and proofs for trees, even cycles, hypercubes, and reflection graphs by Conlon, Fox, and Sudakov; and (4) absence of machine verification schemas. A reproducible Python verification script models the integral homomorphism density on step graphons and confirms the strict necessity of the bipartite condition.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The catalog problem has four specification defects: (1) Missing problem statement: The one-line catalog entry 'Sidorenko\\'s conjecture on homomorphism densities of graphs in graphons' describes a research topic rather than stating an inequality or decision problem. (2) Missing bipartite hypothesis: Omits the essential condition that H = (V, E) must be a bipartite graph. Without bipartiteness, the conjecture is trivially false for all odd cycles (e.g. K_3 has t(K_3, W) = 0 on any bipartite graphon with edge density p > 0, violating t(K_3, W) >= p^3). (3) Omission of benchmark progress: Omits Sidorenko's original paper (1991, DOI 10.1515/dma.1992.2.5.489) and proven classes (trees, cycles C_{2k}, complete bipartite graphs K_{a, b}, hypercubes Q_d). (4) Pending verifier lacking machine verification schemas.",
+    "proposed_fix": "State the conjecture formally as: 'For every bipartite graph H = (V, E) and every graphon W: [0, 1]^2 -> [0, 1], does the homomorphism density satisfy t(H, W) >= t(K_2, W)^{|E(H)|}?', define graphons and homomorphism densities, cite Sidorenko (1991), and attach automated verifier criteria."
+  },
+  "artifact_file": "artifacts/k-sandhu-spec-audit-sidorenko/verify_sidorenko.py",
+  "references": [
+    "https://doi.org/10.1515/dma.1992.2.5.489"
+  ]
+}
