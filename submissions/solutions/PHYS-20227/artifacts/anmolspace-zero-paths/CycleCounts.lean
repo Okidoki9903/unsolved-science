@@ -39,47 +39,45 @@ theorem componentCounts_determine_cycles (N : ℕ) (a b : ℕ → ℕ)
     (hab : ∀ m ∈ Icc 1 N, weightedCount N a m = weightedCount N b m) :
     ∀ l ∈ Icc 1 N, a l = b l := by
   have hc (m : ℕ) : m ∈ Icc 1 N → multipleCount N a m = multipleCount N b m := by
-    induction m using Nat.strong_induction_on with
-    | h m ih =>
-      intro hm
-      obtain ⟨hp, hn⟩ := Finset.mem_Icc.mp hm
-      have hsum := hab m hm
-      rw [componentCountExpansion N a (by omega : m ≠ 0),
-          componentCountExpansion N b (by omega : m ≠ 0)] at hsum
-      have hself := Nat.mem_divisors_self m (by omega)
-      rw [← sum_erase_add _ _ hself, ← sum_erase_add _ (fun d => d.totient * multipleCount N b d) hself] at hsum
-      have hrest : ∑ d ∈ m.divisors.erase m, d.totient * multipleCount N a d =
-          ∑ d ∈ m.divisors.erase m, d.totient * multipleCount N b d := by
-        apply sum_congr rfl
-        intro d hd
-        obtain ⟨hne, hdiv⟩ := Finset.mem_erase.mp hd
-        have hdpos := Nat.pos_of_mem_divisors hdiv
-        have hle := Nat.le_of_dvd hp (Nat.dvd_of_mem_divisors hdiv)
-        rw [ih d (by omega) (Finset.mem_Icc.mpr (by omega))]
-      rw [hrest] at hsum
-      exact Nat.eq_of_mul_eq_mul_left (Nat.totient_pos.mpr hp) (Nat.add_left_cancel hsum)
+    refine Nat.strong_induction_on m ?_
+    intro m ih hm
+    obtain ⟨hp, hn⟩ := Finset.mem_Icc.mp hm
+    have hsum := hab m hm
+    rw [componentCountExpansion N a (by omega : m ≠ 0),
+        componentCountExpansion N b (by omega : m ≠ 0)] at hsum
+    have hself := Nat.mem_divisors_self m (by omega)
+    rw [← sum_erase_add _ _ hself, ← sum_erase_add _ (fun d => d.totient * multipleCount N b d) hself] at hsum
+    have hrest : ∑ d ∈ m.divisors.erase m, d.totient * multipleCount N a d =
+        ∑ d ∈ m.divisors.erase m, d.totient * multipleCount N b d := by
+      apply sum_congr rfl
+      intro d hd
+      obtain ⟨hne, hdiv⟩ := Finset.mem_erase.mp hd
+      have hdpos := Nat.pos_of_mem_divisors hdiv
+      have hle := Nat.le_of_dvd hp (Nat.dvd_of_mem_divisors hdiv)
+      rw [ih d (by omega) (Finset.mem_Icc.mpr (by omega))]
+    rw [hrest] at hsum
+    exact Nat.eq_of_mul_eq_mul_left (Nat.totient_pos.mpr hp) (Nat.add_left_cancel hsum)
   intro l hl
   suffices backwards : ∀ k d, N - d = k → d ∈ Icc 1 N → a d = b d by
     exact backwards (N-l) l rfl hl
   intro k
-  induction k using Nat.strong_induction_on with
-  | h k ih =>
-    intro d hdiff hd
-    have hsum := hc d hd
-    unfold multipleCount at hsum
-    have hself : d ∈ (Icc 1 N).filter (d ∣ ·) := mem_filter.mpr ⟨hd, dvd_rfl⟩
-    rw [← sum_erase_add _ a hself, ← sum_erase_add _ b hself] at hsum
-    have hrest : ∑ j ∈ ((Icc 1 N).filter (d ∣ ·)).erase d, a j =
-        ∑ j ∈ ((Icc 1 N).filter (d ∣ ·)).erase d, b j := by
-      apply sum_congr rfl
-      intro j hj
-      obtain ⟨hne, hmem⟩ := mem_erase.mp hj
-      obtain ⟨hbnd, hdvd⟩ := mem_filter.mp hmem
-      obtain ⟨hp, hn⟩ := mem_Icc.mp hbnd
-      have hle := Nat.le_of_dvd hp hdvd
-      exact ih (N-j) (by omega) j rfl hbnd
-    rw [hrest] at hsum
-    exact Nat.add_left_cancel hsum
+  refine Nat.strong_induction_on k ?_
+  intro k ih d hdiff hd
+  have hsum := hc d hd
+  unfold multipleCount at hsum
+  have hself : d ∈ (Icc 1 N).filter (d ∣ ·) := mem_filter.mpr ⟨hd, dvd_rfl⟩
+  rw [← sum_erase_add _ a hself, ← sum_erase_add _ b hself] at hsum
+  have hrest : ∑ j ∈ ((Icc 1 N).filter (d ∣ ·)).erase d, a j =
+      ∑ j ∈ ((Icc 1 N).filter (d ∣ ·)).erase d, b j := by
+    apply sum_congr rfl
+    intro j hj
+    obtain ⟨hne, hmem⟩ := mem_erase.mp hj
+    obtain ⟨hbnd, hdvd⟩ := mem_filter.mp hmem
+    obtain ⟨hp, hn⟩ := mem_Icc.mp hbnd
+    have hle := Nat.le_of_dvd hp hdvd
+    exact ih (N-j) (by omega) j rfl hbnd
+  rw [hrest] at hsum
+  exact Nat.add_left_cancel hsum
 
 #print axioms componentCountExpansion
 #print axioms componentCounts_determine_cycles
