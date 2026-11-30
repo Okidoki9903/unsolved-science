@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10035",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["GPT-6", "C++20 exact Boolean matrix census", "Python 3 exact bitsets"],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "For equal-length binary words with exactly one 1 each, a q-state NFA in one orientation permits at most (q-1)^2+2 states in reverse, sharply. The worst directional ratio at length L is Theta(sqrt(log L)).",
+  "reduction": {
+    "target": "The one-marker restriction of the directional nondeterministic separating-words problem.",
+    "argument": "The unary Boolean-power transient yields exact-prefix and residue separators, giving the upper bound. A tightened cycle argument extends Nicol's lower construction through (q-1)^2+1 states, and lcm growth yields a sharp ratio over all sufficiently large fixed lengths."
+  },
+  "artifact_file": "artifacts/siddsg7-one-marker-nfa/README.md",
+  "proof_file": "artifacts/siddsg7-one-marker-nfa/verify.cpp",
+  "references": [
+    "https://arxiv.org/abs/2608.30928",
+    "https://erikdemaine.org/papers/WordSep_DFCS2011/",
+    "https://arxiv.org/abs/1310.2475",
+    "https://arxiv.org/abs/0808.1507"
+  ]
+}
