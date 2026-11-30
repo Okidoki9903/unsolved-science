@@ -10,7 +10,9 @@ To see this, write the entries as offsets from e. In row order they are (x,−x�
 
 ## Excluding centers with only one prime congruent to 1 modulo 4
 
-If the center root m has at most one distinct prime factor congruent to 1 modulo 4, no nine-distinct-square solution has center m². This known prime-power obstruction also excludes arbitrarily high powers. The proof uses positive offsets, so changing the signs or order of the two corner offsets leaves it applicable. [Schwarz, prime-power centers, §5](https://github.com/uwe-schwarz/magic-squares-of-squares/blob/f330e01d40e9d5af2bb126434d491a70e765e075/research/prime-support/hourglass-sunit.md)
+If the center root m has at most one distinct prime factor congruent to 1 modulo 4, no nine-distinct-square solution has center m². Voronsbekher proves the prime-power obstruction already for a seven-cell hourglass. Theorem 1, Lemmas 4, 7 and 9, and Proposition 11 give the Pythagorean representation, common-factor removal and valuation argument used here. [Voronsbekher, primary preprint](https://doi.org/10.5281/zenodo.21910218)
+
+The obstruction applies to arbitrarily high powers. The proof uses positive offsets, so changing the signs or order of the two corner offsets leaves it applicable. [Schwarz, prime-power centers, §5](https://github.com/uwe-schwarz/magic-squares-of-squares/blob/f330e01d40e9d5af2bb126434d491a70e765e075/research/prime-support/hourglass-sunit.md)
 
 First remove from m its factor d supported on 2 and on primes congruent to 3 modulo 4. If such an odd prime q divides m, the identity U²+V² = m² forces q to divide both legs, since −1 is a quadratic nonresidue modulo q. If 2 divides m, reduction modulo 4 also makes each leg even. Dividing and repeating at every prime power proves D(m) = d²D(m/d). If m/d = 1, this set is empty.
 
