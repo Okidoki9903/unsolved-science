@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20270",
+  "contribution_type": "solution",
+  "github_handle": "raidwaleed",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "Lean 4.33.1",
+    "Mathlib v4.33.1"
+  ],
+  "summary": "Lean 4 formalization of the published answer (A. Xu, Appl. Anal. Discrete Math. 13 (2019) 61-72) to Simsek's open problem on B(d,k) = d^d/dt^d (e^t+1)^k at t=0. Covers only part of the published answer (the paper lists Corollaries 1, 3, 4 and 5; this package has 1 and 3, which answer parts I and II): (I) Corollary 1, 2^d B(d,k) = 2^k (k^d + x_1 k^(d-1) + ... + x_(d-1) k) with x_(d-i) = sum_{j=i}^d s(j,i) S(d,j) 2^(d-j), plus the general-lambda Theorem 1; (II) Corollary 3, sum_{k>=1} B(d,k) x^k = sum_{j=1}^d j! S(d,j) x^j/(1-2x)^(j+1) for |x|<1/2 (2x/(1-2x) for d=0), as a HasSum. Also proves Golombek's derivative definition equals the finite sum, Stirling identities (12)-(13), and Remark 4 (x_3 = -2 for d = 4). Missing: Corollaries 4 and 5 (a recurrence for f_d and its Eulerian-polynomial form), Theorems 2-6 for general lambda, Corollary 2 and Lemma 1. The result is published; this is not a new solution.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "references": [
+    "https://doi.org/10.2298/aadm180804021x",
+    "http://pefmath.etf.rs/vol13num1/AADM-Vol13-No1-61-72.pdf"
+  ],
+  "artifact_file": "artifacts/raidwaleed-xu-simsek-bdk-stirling-lean/SOLUTION.md",
+  "proof_file": "artifacts/raidwaleed-xu-simsek-bdk-stirling-lean/Form20270.lean"
+}
