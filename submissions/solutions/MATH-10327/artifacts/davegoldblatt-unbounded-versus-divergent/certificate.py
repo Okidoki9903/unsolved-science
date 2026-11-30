@@ -2,6 +2,8 @@
 
 The card asks that representation counts tend to infinity. Let B consist of all positive odd integers together with 2. Every even integer ≥2 is a sum of two odd members and every odd integer ≥3 is 2 plus an odd member. Thus B is an asymptotic basis of order two, yet every odd integer ≥3 has exactly one unordered representation. At even n=2m the odd-odd representations are m ordered pairs or ceil(m/2) unordered pairs, with the extra 2+2 at n=4. Hence the representation function is unbounded without tending to infinity. Counting ordered pairs instead merely doubles the bounded odd subsequence.
 
+Proof.lean proves every n≥2 is represented and classifies every representation at odd n.
+
 Run with Python 3.10 or later.
 """
 
