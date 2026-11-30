@@ -1,4 +1,5 @@
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
+import Mathlib.GroupTheory.Index
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.NumberTheory.Divisors
@@ -120,5 +121,40 @@ theorem divisor_sum_bound_of_dvd {m n : ℕ} (hn : n ≠ 0) (divides : m ∣ n)
   calc
     k * (∑ d ∈ m.divisors, d) ≤ 2*n := hsum.trans h
     _ = k * (2*m) := by rw [hk]; ac_rfl
+
+
+/-- Membership in the class asked about in both printed problems. -/
+noncomputable def InClass (G : Type*) [Group G] [Finite G] : Prop :=
+  letI := Fintype.ofFinite G
+  letI := subgroupFintype G
+  (∑ H : Subgroup G, Monoid.exponent H) ≤ 2 * Monoid.exponent G
+
+theorem inClass_iff (G : Type*) [Group G] [Finite G] :
+    InClass G ↔ IsCyclic G ∧ (∑ d ∈ (Nat.card G).divisors, d) ≤ 2 * Nat.card G := by
+  let := Fintype.ofFinite G
+  exact classification G
+
+/-- Explicit subgroup half of the closure question. -/
+theorem closed_subgroups (G : Type*) [Group G] [Finite G] (hG : InClass G)
+    (H : Subgroup G) : InClass H := by
+  obtain ⟨hcyc, hsum⟩ := (inClass_iff G).mp hG
+  let := hcyc
+  apply (inClass_iff H).mpr
+  exact ⟨inferInstance, divisor_sum_bound_of_dvd (Nat.card_pos (α := G)).ne'
+    (Subgroup.card_subgroup_dvd_card H) hsum⟩
+
+/-- Every finite homomorphic image of a member also belongs to the class. -/
+theorem closed_images (G K : Type*) [Group G] [Group K] [Finite G] [Finite K]
+    (hG : InClass G) (f : G →* K) (hf : Function.Surjective f) : InClass K := by
+  obtain ⟨hcyc, hsum⟩ := (inClass_iff G).mp hG
+  let := hcyc
+  apply (inClass_iff K).mpr
+  exact ⟨isCyclic_of_surjective f hf, divisor_sum_bound_of_dvd (Nat.card_pos (α := G)).ne'
+    (Subgroup.card_dvd_of_surjective hf) hsum⟩
+
+/-- Explicit quotient half of the closure question. -/
+theorem closed_quotients (G : Type*) [Group G] [Finite G] (hG : InClass G)
+    (H : Subgroup G) [H.Normal] : InClass (G ⧸ H) :=
+  closed_images G (G ⧸ H) hG (QuotientGroup.mk' H) (QuotientGroup.mk'_surjective H)
 
 end ExponentCount

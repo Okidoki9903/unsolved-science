@@ -26,3 +26,5 @@ $$
 \frac{\sigma(m)}m=\sum_{d\mid m}\frac1d \le \sum_{d\mid n}\frac1d=\frac{\sigma(n)}n.
 $$
 The subgroups and homomorphic images of a cyclic group are cyclic of orders dividing its order. Hence when $\sigma(n)\le2n$, each such order $m$ satisfies $\sigma(m)\le2m$. This proves both closure assertions in Problem 2.
+
+In `ExponentCount.lean`, `inClass_iff` checks the full classification. The theorems `closed_subgroups`, `closed_images`, and `closed_quotients` apply the divisor-sum bound to group orders and prove both closure claims directly.
