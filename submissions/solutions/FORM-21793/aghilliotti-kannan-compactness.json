@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21793",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Two of Debnath's compact-valued fixed-point conclusions extend to closed bounded values. The stated Theorems 2.7 and 3.1 and Corollary 3.2 fail even for singleton values on the real line.",
+  "proof_file": "artifacts/aghilliotti-kannan-compactness/Compactness.lean",
+  "references": [
+    "https://doi.org/10.24193/fpt-ro.2025.2.08",
+    "https://doi.org/10.3390/axioms11020076",
+    "https://doi.org/10.1155/jofs/1157040",
+    "https://doi.org/10.3390/axioms10030212",
+    "https://doi.org/10.1186/s13662-021-03462-1",
+    "https://doi.org/10.1155/2010/178421",
+    "https://doi.org/10.2140/pjm.1969.30.475",
+    "https://doi.org/10.1002/mma.7875"
+  ],
+  "payload": {
+    "source_question": "Debnath, On some open questions about multivalued enriched interpolative Kannan and Ćirić-Reich-Rus type contractions in a Banach space, §5(9), p. 474, proposes dropping compactness of the images in the paper's fixed-point results. The five compact-valued statements are Theorems 2.2, 2.5, 2.7, 3.1 and Corollary 3.2.",
+    "written_proof": "artifacts/aghilliotti-kannan-compactness/SOLUTION.md",
+    "formal_scope": "KannanCompactness.cross_counterexample and subhomogeneous_counterexample use actual Hausdorff and point-to-set distances on the real line. normalized_closed_bounded proves the normalized closed bounded single-map result. The manuscript transports the single-map result through averaging, constructs noncompact Banach-space examples, and gives a closed bounded pair theorem under separate single-map estimates.",
+    "prior_work": "Alansari–Ali already prove the normalized positive statements. Ansari–Nazari–Jafari Petroudi identify gaps in Theorem 2.7 and Corollary 3.2, and Gaba–Aydi–Mlaiki give an analogous two-point metric example. The Banach-space counterexamples and the counterexample to the stated homogeneous cross-map Theorem 3.1 are the new results.",
+    "scope": "Theorem 3.1 is read with its printed cross-comparison hypothesis. Its proof mentions separate interpolative contractions. Adding those separate conditions gives the positive pair theorem in the manuscript."
+  }
+}
