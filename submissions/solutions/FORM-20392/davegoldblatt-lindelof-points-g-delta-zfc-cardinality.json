@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20392",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Arhangel'skii's Problem 1: in ZFC, must a Lindelof space whose points are all G-delta have cardinality at most continuum? Only consistency of 'no' is known.",
+  "spec_issue": {
+    "loophole": "The catalog gives only the survey title, although the survey lists 20 separate problems with different statuses. Problem 1 (1969, page 2) has a precise residual: a consistent negative answer is already known, and what is missing is a ZFC example.",
+    "proposed_fix": "Following Problem 1 (page 2), construct in ZFC alone, with no additional set-theoretic hypothesis, a Lindelof space X in which every point is a G-delta and |X| > 2^omega. Since a negative answer is already known to be consistent, a ZFC proof of the bound |X| <= 2^omega is not available; the only other resolution is a model of ZFC in which the bound holds for all such spaces. Success is one of these two outcomes, stated with the axioms used. A large Lindelof space with G-delta points built under an extra axiom or in a forcing extension is insufficient, since the survey already records the answer as consistently 'no'. A candidate with countable tightness is also excluded, because the survey states the answer is 'yes' under that assumption."
+  },
+  "artifact_file": "artifacts/davegoldblatt-lindelof-points-g-delta-zfc-cardinality/source_check.py",
+  "references": [
+    "https://openalex.org/W2554071356",
+    "https://ibn.idsi.md/sites/default/files/imag_file/Selected%20old%20open%20problems%20in%20General%20Topology.pdf"
+  ]
+}

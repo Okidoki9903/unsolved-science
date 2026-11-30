@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20210",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Conjecture 6.1: quotients of Bruhat-Tits buildings by lattices in simple p-adic groups of rank d >= 3, p large, have positive 1-cocycle Cheeger constant in Sym.",
+  "spec_issue": {
+    "loophole": "The catalog entry has no mathematical content. Conjecture 6.1 (PDF page 22) is the paper's precise unproved statement; the paper proves only the conditional Theorem 6.4 that it would imply the existence of non-sofic groups.",
+    "proposed_fix": "Per Conjecture 6.1 on PDF page 22, let G be a simple p-adic Lie group of rank d >= 3 with p >= p(d) sufficiently large, B its Bruhat-Tits building, and Gamma any lattice of G. Prove that the cocycle Cheeger constant with permutation coefficients satisfies h_1(Gamma\\B, Sym) > 0. The paper notes that much less suffices for Theorem 6.4: inequality (6.1) for a single suitable lattice Gamma_0 in Sp(2n, Q_p), with n and p fixed, would already count as a significant partial result. Conjecture 6.1 concerns the cocycle Cheeger constant h_1 with Sym coefficients, which the paper keeps distinct from the coboundary constant h^B_1 (compare Problems 6.5 and 6.6 on PDF page 23). In the F2 setting of Problem 1.3, PDF page 3 notes that a quotient Gamma\\B by a cocompact lattice can have a vanishing coboundary Cheeger constant (see [Lub87]), so a coboundary-expansion statement is a different claim from (6.1) and can fail there. An expansion result with F2 coefficients, as in [KKL16] and [EK16], also does not establish (6.1), which is stated for Sym coefficients and which the authors say they cannot currently prove."
+  },
+  "artifact_file": "artifacts/davegoldblatt-permutation-cocycle-expansion-padic-lattice-quotients/source_check.py",
+  "references": [
+    "https://doi.org/10.1016/j.aim.2025.110117",
+    "https://arxiv.org/pdf/2311.06706"
+  ]
+}

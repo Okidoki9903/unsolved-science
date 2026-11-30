@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20203",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Problem 3.4: is a W^{1,n} weak solution of the H-system with bounded Lipschitz H continuous when only k of its n+1 coordinate functions are bounded, 1 <= k <= n?",
+  "spec_issue": {
+    "loophole": "The catalog entry gives no statement. Problem 3.4 (PDF page 9) is a scoped sub-question of the main regularity Problem 2.4 (PDF page 4): it adds boundedness of some, but not all, coordinate functions.",
+    "proposed_fix": "Per Problem 3.4 on PDF page 9, let u = (u_1, ..., u_{n+1}) in W^{1,n}(Omega, R^{n+1}) be a weak solution of the H-system (2.5) with H: R^{n+1} -> R bounded and Lipschitz, in the higher-dimensional setting n > 2 of Problem 2.4. Assume that k of the coordinate functions u_i are bounded, for some k in {1, ..., n}. Decide whether u must be continuous: success is a proof for a stated k and n, or a discontinuous weak solution meeting all hypotheses. The case n = 2 is excluded as already settled: the paper says the answer to Problem 2.4 is positive there by Bethuel, with no boundedness assumption needed. An argument that needs all n+1 coordinates bounded also falls outside the question, since k ranges only up to n."
+  },
+  "artifact_file": "artifacts/davegoldblatt-h-system-continuity-partially-bounded-coordinates/source_check.py",
+  "references": [
+    "https://doi.org/10.4171/emss/4-1-2",
+    "https://arxiv.org/pdf/1606.07891"
+  ]
+}
