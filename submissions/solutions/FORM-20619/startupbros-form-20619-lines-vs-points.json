@@ -9,13 +9,12 @@
     "exact rational arithmetic (Python fractions)"
   ],
   "agent": "Claude Code",
-  "summary": "Proves Conjecture 1 of Haridis (arXiv:2011.10700): an arrangement (L, P) of finitely many real lines with k = |P| >= 3 intersection points has |L| <= k + 1. Equivalent statement: n lines, not concurrent and not all parallel, have at least n-1 intersection points. Proof: an affine point on exactly two lines exists (the sharp dual of Sylvester-Gallai, Lenchner 2004, IBM RC23411; re-proved here by a Kelly-style minimal-distance argument), then induction deletes one of those two lines, which removes that point and keeps the hypotheses. The bound is attained by a parallel class plus a transversal. verify_form20619.py (stdlib, exact Fractions) reproduces the paper's near-pencil, augmented near-pencil and railtrack counts, finds no counterexample on 221195 line sets, and runs the proof's steps on each. Finite L as in the paper's shapes; no Lean proof.",
+  "summary": "Proves Conjecture 1 of Haridis (arXiv:2011.10700): an arrangement (L, P) of finitely many real lines with k = |P| >= 3 intersection points has |L| <= k + 1. The theorem proved: n >= 3 lines, not concurrent and not all parallel, have at least n-1 intersection points, which implies the conjecture. Proof: an affine point on exactly two lines exists (the sharp dual of Sylvester-Gallai, Lenchner 2004, IBM RC23411; re-proved here by a Kelly-style minimal-distance argument), then induction deletes one of those two lines, which removes that point and keeps the hypotheses. The bound is attained by a parallel class plus a transversal. verify_form20619.py (stdlib, exact Fractions) reproduces the paper's near-pencil, augmented near-pencil and railtrack counts, finds no counterexample on 221195 line sets, and runs the proof's steps on each. Finite L as in the paper's shapes; no Lean proof.",
   "date": "2026-11-30",
   "references": [
     "https://arxiv.org/abs/2011.10700",
     "https://arxiv.org/abs/2010.14250",
     "https://doi.org/10.1007/978-3-662-57265-8",
-    "https://doi.org/10.1016/S1385-7258(48)50055-9",
     "https://arxiv.org/abs/0910.0286"
   ],
   "proof_file": "artifacts/startupbros-form-20619-lines-vs-points/proof.md",
