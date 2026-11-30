@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20777",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "agent": "Codex",
+  "models_or_engines": ["GPT-6.2 Sol (medium)", "Lean 4.36.0", "Mathlib 4.36.0"],
+  "date": "2026-11-30",
+  "summary": "Answers the norm-closure question negatively. The zero-first-weight limit of infinite-multiplicity D-symmetric shifts has an adjoint-derivation block that no compact perturbation can remove. An additional square-zero partial isometry has exact distance 1/2 from the set.",
+  "proof_file": "artifacts/aghilliotti-compact-perturbations-of-d-symmetric-operators/SOLUTION.md",
+  "payload": {
+    "source_scope": "Mecheri, D-symmetric operators: Comments and some open problems, §2 p. 80, reposing Anderson–Bunce–Deddens–Williams, §6(b) p. 226. The question asks whether the sum of the D-symmetric operators and the compact ideal is norm closed.",
+    "result": "On a countable Hilbert sum of infinite-dimensional levels, shift the first level with weight epsilon and all others with weight one. For epsilon=0 the ordinary derivation always has zero compression from level zero to level one. The adjoint derivation has a witness with the identity between these infinite levels. Compact perturbations cannot remove the discrepancy. A separate sharp distance argument also refutes the claimed density in Mecheri’s Theorem 2.7.",
+    "prior_work": "Stampfli’s Theorem 12 establishes D-symmetry of the positive-weight family, which the manuscript also proves directly. The preceding finite-multiplicity degeneration from Stampfli admits compact repair. Anderson–Bunce–Deddens–Williams supply the character criterion used in the sharp distance argument.",
+    "verification_scope": "Written primary proof supplies the operator-theoretic inputs. The Lean theorem proves nonclosure of the exact compact-repair set on the concrete Hilbert sum, including the noncompact block and convergence, using explicit hypotheses for positive-weight D-symmetry (Stampfli or the direct proof in the manuscript) and compactness of adjoints of compact operators (Schauder’s theorem). The separate sharp distance argument is verified in writing.",
+    "reproduce": "From the repository root run python3 tools/lean_check.py --require-compile submissions/solutions/FORM-20777/artifacts/aghilliotti-compact-perturbations-of-d-symmetric-operators/Nonclosure.lean."
+  },
+  "references": [
+    "https://ftp5.gwdg.de/pub/EMIS/journals/BJMA/tex_v2_n1_a11.pdf#page=3",
+    "https://acta.bibl.u-szeged.hu/14675/1/math_040_fasc_003_004_211-227.pdf#page=16",
+    "https://msp.org/pjm/1979/82-1/pjm-v82-n1-p22-s.pdf#page=12",
+    "https://doi.org/10.15446/recolma.v56n2.108371",
+    "https://www.periodicos.uem.br/ojs/index.php/BSocParanMat/article/view/81695"
+  ]
+}
