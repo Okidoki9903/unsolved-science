@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20426",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Open (Kuksin, Bourgain): do short-range lattice Hamiltonians have infinite-dimensional KAM tori whose actions decay only polynomially, I_j ≈ |j|^(−M)?",
+  "spec_issue": {
+    "loophole": "The catalog statement names no problem. The survey's Problem 1 (page 3) is a specific open question about the decay rate of actions on infinite-dimensional tori, distinct from the proved Theorems 1–3 that the survey reviews.",
+    "proposed_fix": "Take the Hamiltonian H = Σ ω_j I_j + ε Σ f_<i,j> on Z^d with analytic coupling of order O(I²) that is short range (exponentially decaying in |i − j|) or finite range. Decide Problem 1 (page 3): for small ε and a large-probability set of frequencies ω as in Theorem 1, is there an invariant infinite-dimensional torus near initial actions I_j^0 ≈ |j|^(−M) for some large M > 0? Success is an existence theorem with explicit M and frequency set, or a proof that no such tori exist under stated hypotheses. Tori with actions decaying like exp(−|j|^(d+α)) (Theorem 1) or exp(−(log|j|)^(1+α)) (Pöschel's weaker restriction) do not answer the question, because both decay faster than every power of |j|. The N-dimensional tori of Theorem 2 do not count either, since they are finite-dimensional."
+  },
+  "artifact_file": "artifacts/davegoldblatt-kam-polynomial-decay-infinite-tori/source_check.py",
+  "references": [
+    "https://doi.org/10.1007/s11425-014-4779-1",
+    "https://arxiv.org/pdf/1212.4559"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20574",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Problem 5: is every infinite-dimensional complemented subspace of L1 isomorphic to L1 or to l1?",
+  "spec_issue": {
+    "loophole": "The catalog gives no statement, while the survey lists many separate problems. Problem 5 (p. 5, attributed to [79]) is the specific question on complemented subspaces of L1, and the surrounding text records partial results that narrow it.",
+    "proposed_fix": "Let E be an infinite-dimensional complemented subspace of L1. Decide Problem 5 (p. 5): must E be isomorphic to L1 or to l1 (equivalently, to an L1(nu)-space)? The source records that E is isomorphic to L1 whenever it contains a subspace isomorphic to L1. The residual task is therefore to show that every complemented E containing no isomorphic copy of L1 is isomorphic to l1, or to construct a complemented E isomorphic to neither space. An argument using only properties shared by Lp for 1 < p < infinity, p not 2, must fail, because the source records uncountably many mutually non-isomorphic complemented subspaces there. An uncomplemented subspace of L1 isomorphic to l1 or L1 (which exists per [10]) is not a counterexample, since the question concerns complemented subspaces only."
+  },
+  "artifact_file": "artifacts/davegoldblatt-complemented-subspaces-of-l1-dichotomy/source_check.py",
+  "references": [
+    "https://doi.org/10.30970/ms.24.2.173-191"
+  ]
+}

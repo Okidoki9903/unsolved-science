@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20554",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Ein–Lazarsfeld Conjecture 1.10: K_{p,q}(X,B;L_d) vanishes for p <= C·d^(q-1) when d is large, for each q in [2,n].",
+  "spec_issue": {
+    "loophole": "The catalog files this under Number Theory with no statement. The paper is an algebraic-geometry survey, and it names Conjecture 1.10 (p. 8) as its main open problem on the rough asymptotics of the Koszul cohomology groups K_{p,q}.",
+    "proposed_fix": "In the setting of Theorem 1.8 (a smooth projective variety X of dimension n, embedding line bundles L_d determined by data A and P, and a twisting divisor B), fix q with 2 <= q <= n. Prove Conjecture 1.10 (p. 8): there is a constant C_3 depending only on X, A, B and P such that K_{p,q}(X,B;L_d) = 0 for all p <= C_3·d^(q-1) and all sufficiently large d. By Raicu's reduction cited on that page, it suffices to treat X = P^n. Success is a proof for some q not already covered, or a refutation showing nonvanishing for p <= epsilon·d^(q-1) for every epsilon > 0 along arbitrarily large d. Proving the vanishing only for q = 2, or only for q = n on Veronese embeddings, does not count. The source says q = 2 essentially follows from Theorem F and that q = n is verified for Veronese embeddings in Example 2.4. The constant C_3 must also be independent of d and p, not chosen degree by degree."
+  },
+  "artifact_file": "artifacts/davegoldblatt-asymptotic-vanishing-koszul-kpq/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.1605.07477",
+    "https://arxiv.org/pdf/1605.07477"
+  ]
+}
