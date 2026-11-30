@@ -11,7 +11,7 @@
   "date": "2026-11-30",
   "reduction": {
     "target": "Reduce the sign of the change in the sex-standardized older-age gap to its chosen fixed weight",
-    "argument": "Contrasting the two age groups within each sex using the same survey question gives opposite endpoint changes. With male weight w in both groups in both years the result is 0.6−1.3w, with a boundary at 6/13 for the reported estimates. All 32 extracted cells can be compared with the ONS workbook."
+    "argument": "Comparing ages 65–74 and 75+ within each sex gives opposite endpoint changes in the published point estimates. With common male weight w, the change is 0.6−1.3w percentage points and crosses zero at w=6/13. Nearest-tenth rounding alone bounds the crossover between 4/13 and 8/13. The script verifies all 32 percentages against the ONS workbook."
   },
   "artifact_file": "artifacts/davegoldblatt-age-sex-gaps/README.md",
   "proof_file": "artifacts/davegoldblatt-age-sex-gaps/verify.py",
@@ -26,6 +26,10 @@
       2013,
       2020
     ],
-    "null_weight": "6/13"
+    "null_weight": "6/13",
+    "rounding_only_crossover_bounds": [
+      "4/13",
+      "8/13"
+    ]
   }
 }

@@ -43,3 +43,10 @@ if __name__ == '__main__':
     assert f == F(6,13) and f*delta['Men']+(1-f)*delta['Women'] == 0
     assert max(delta.values()) > F(1,5) and min(delta.values()) < -F(1,5)
     print('Male weight at zero change:', f)
+    # Each sex-specific change combines four estimates rounded to the nearest 0.1.
+    error = 4 * F(1, 20)
+    a, b = delta['Women'], -delta['Men']
+    lower = (a-error) / ((a-error) + (b+error))
+    upper = (a+error) / ((a+error) + (b-error))
+    assert (lower, upper) == (F(4,13), F(8,13))
+    print('Crossover range from rounding alone:', lower, 'to', upper)
