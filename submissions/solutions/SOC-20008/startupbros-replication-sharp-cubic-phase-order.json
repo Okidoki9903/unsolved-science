@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20008",
+  "contribution_type": "solution",
+  "github_handle": "StartupBros",
+  "models_or_engines": ["claude", "python-fractions"],
+  "summary": "Independent replication of SOC-20008/jakeybakeypants-solution-sharp-cubic-phase-order. A separate stdlib implementation computes the minimal order from exact Gaussian-rational powers of (b+id), rebuilds the polygon generator and the diagonal similarity by its own exact solves, and compares the PH transfer function with c(a^2+b^2)/((s+c)((s+a)^2+b^2)) at n+4 rational points by exact elimination. It reproduces all nine merged fixtures (orders 3,3,3,4,4,5,5,13,32) and adds a further case. The merged script was also run: same orders.",
+  "date": "2026-11-30",
+  "replication_of": "SOC-20008/jakeybakeypants-solution-sharp-cubic-phase-order",
+  "payload": {
+    "key_numbers": {
+      "cases_checked": 10,
+      "cases_agreeing_with_merged_orders": 9,
+      "largest_order": 32
+    }
+  },
+  "artifact_file": "artifacts/startupbros-replication-phase-order.py",
+  "references": [
+    "https://doi.org/10.1080/0020717031000114986"
+  ]
+}
