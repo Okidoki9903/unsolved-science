@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30070",
+  "contribution_type": "spec_audit",
+  "github_handle": "phase-shift-lab",
+  "models_or_engines": [
+    "Gemini 4 Neon",
+    "arXiv primary abstract cross-check"
+  ],
+  "agent": "Antigravity",
+  "summary": "Spec audit of ARXM-30070 (arXiv:2503.06904v1, Liming Sun, Juncheng Wei & Wen Yang, 'On Brezis' First Open Problem: A Complete Solution'): the catalog ingests a paper whose title and abstract explicitly announce a complete resolution of Brezis' Open Problem 1.1, truncates mid-sentence ('Brezis-Nirenberg problem on a...'), and misclassifies this PDE paper under Optimization & Operations Research.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "ARXM-30070 has three specification defects verified against arXiv:2503.06904v1. First, the source paper already completely solves Open Problem 1.1: its title is 'On Brezis' First Open Problem: A Complete Solution' and its abstract explicitly states 'We provide a complete resolution to the first one--Open Problem 1.1--in Brezis's favorite open problems list: the existence of solutions to the long-standing Brezis-Nirenberg problem on a three-dimensional ball.' Second, the catalog statement truncates mid-sentence at 'Brezis-Nirenberg problem on a...' (dropping 'three-dimensional ball.' and the full result establishing infinitely many sign-changing nonradial solutions for the full parameter range) and retains raw TeX formatting ('H.\\,Brezis', double-backtick quotes). Third, the catalog misclassifies this elliptic PDE problem under 'Optimization & Operations Research' instead of 'Analysis & PDEs'.",
+    "proposed_fix": "Archive/retire ARXM-30070 as already completely resolved by Sun--Wei--Yang (arXiv:2503.06904v1), correct its subfield metadata to 'Analysis & PDEs' if kept for record, and exclude papers announcing complete solutions from open-problem ingestion."
+  },
+  "references": [
+    "https://arxiv.org/abs/2503.06904v1"
+  ]
+}
