@@ -17,7 +17,8 @@ B=999 gives 202,660 fractions and maximum length 27 at 881/937, matching the
 public b<10,000 report and the independent C+GMP sweep.  The b < 10,000 sweep
 (20,263,332 fractions, maximum length 32, exactly four 32-term cases) was run
 with odd_greedy_fast.c, which uses the proved monotone rule instead of the
-used-set; the two agree on every length histogram below 1,000.
+used-set; the count and maximum agree, and the literal C used-set program
+(odd_greedy_usedset.c) supplies the matching b<=999 length histogram.
 
 Public report: https://erdosproblemaday.com/day/282-odd-greedy-after-the-factorial-runs-out
 """
