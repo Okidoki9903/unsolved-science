@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30034",
+  "contribution_type": "reduction",
+  "github_handle": "shunyaekam",
+  "date": "2026-11-30",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Sol",
+    "C++17",
+    "Python",
+    "SymPy 1.14"
+  ],
+  "summary": "Reduce the diameter-three case of the primitive distance-regular quantum-walk rank question (arXiv v1 Problem 4.1) to a single possible integer eigenvalue. Rule it out for every adjacency valency through 512. This is a partial reduction of the source problem. Higher valencies and diameters remain open.",
+  "reduction": {
+    "target": "In the diameter-three case a singular example must have valency above 512 and an integer adjacency root passing the displayed intersection-array conditions. The unrestricted primitive distance-regular full-rank conjecture remains open.",
+    "argument": "The average mixing matrix sums positive semidefinite Schur squares of the eigenprojectors. If at most one nonprincipal mode survived, all relation cosines of a surviving projector would satisfy a common quadratic with one root equal to one. Primitivity forces all nonidentity cosines to take the other root, making that projector I-J/N, incompatible with further modes. At least two nonprincipal modes therefore survive, leaving at most one failing mode in diameter three. The rational trace criterion forces this one eigenvalue to be integral. Eliminating the last cosine yields a quadratic for the integer root. The reproducible bounded scan examines 5,583,362,419 integral arrays and emits 26,213 candidate pairs. An independent quotient-matrix replay excludes 12,567 by disconnectedness, 13,465 by multiplicity and the final 181 by nonzero first trace moment. A separate floor sum checks the array count. Full proof, assumptions, scripts and expected outputs are linked at an immutable revision."
+  },
+  "references": [
+    "https://arxiv.org/abs/2404.02236",
+    "https://arxiv.org/abs/1103.2578",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1219",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1224",
+    "https://github.com/shunyaekam/oo-research/blob/dcf12d9be9b72c179fb571eefc0f74bedbec9225/campaign/quantum-walks/distance-rank/diameter-three.md",
+    "https://github.com/shunyaekam/oo-research/blob/dcf12d9be9b72c179fb571eefc0f74bedbec9225/campaign/quantum-walks/distance-rank/diameter-three-audit.md",
+    "https://github.com/shunyaekam/oo-research/blob/dcf12d9be9b72c179fb571eefc0f74bedbec9225/campaign/quantum-walks/distance-rank/diameter-three-results.txt"
+  ]
+}
