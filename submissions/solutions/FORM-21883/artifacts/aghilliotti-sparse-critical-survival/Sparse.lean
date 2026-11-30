@@ -1,5 +1,6 @@
 import Mathlib.Probability.ProbabilityMassFunction.Constructions
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.PSeries
 import Mathlib.Tactic
 
 noncomputable section
@@ -420,5 +421,306 @@ theorem printed_conjecture_one_counterexample (hd : SubcriticalDecay) :
   simp only [ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_natCast,
     ENNReal.toReal_one] at hreal
   linarith [hN n hlarge]
+
+def zeroIndicator (k : ℕ) : ℝ≥0∞ := if k = 0 then 1 else 0
+def zeroMass (p : PMF ℕ) : ℝ≥0∞ := expectation p zeroIndicator
+lemma zeroMass_add_survival (p : PMF ℕ) : zeroMass p + survival p = 1 := by
+  rw [zeroMass, survival, ← expectation_add]
+  have h : (fun x => zeroIndicator x + survivor x) = (fun _ : ℕ => (1 : ℝ≥0∞)) := by
+    funext x; by_cases hx : x = 0 <;> simp [zeroIndicator, survivor, hx]
+  rw [h, expectation_const]
+lemma survival_le_one (p : PMF ℕ) : survival p ≤ 1 :=
+  (le_add_self : survival p ≤ zeroMass p + survival p).trans_eq (zeroMass_add_survival p)
+lemma zeroMass_le_one (p : PMF ℕ) : zeroMass p ≤ 1 :=
+  (le_self_add : zeroMass p ≤ zeroMass p + survival p).trans_eq (zeroMass_add_survival p)
+
+lemma expectation_product (p : PMF ℕ) (f g : ℕ → ℝ≥0∞) :
+    expectation p (fun x => expectation p (fun y => f x * g y)) =
+    expectation p f * expectation p g := by
+  simp_rw [expectation_scale, mul_comm (_ : ℝ≥0∞) (expectation p g), expectation_scale]
+
+lemma zero_pair_indicator (x y : ℕ) :
+    zeroIndicator (x+y) = zeroIndicator x * zeroIndicator y := by
+  by_cases hx : x = 0 <;> by_cases hy : y = 0 <;> simp [zeroIndicator, hx, hy]
+
+lemma mgf_pair_identity (x y : ℕ) :
+    (2 : ℝ≥0∞) * 2^(x+y-1) = 2^x * 2^y + zeroIndicator x * zeroIndicator y := by
+  rw [← zero_pair_indicator, ← pow_add]
+  cases h : x+y with
+  | zero => simp [zeroIndicator, ← two_mul]
+  | succ k => simp [zeroIndicator, pow_succ']
+
+lemma weighted_pair_identity (x y : ℕ) :
+    (2 : ℝ≥0∞) * ((x+y-1 : ℕ) : ℝ≥0∞) * 2^(x+y-1) + 2^(x+y) =
+      ((x+y : ℕ) : ℝ≥0∞) * 2^(x+y) + zeroIndicator x * zeroIndicator y := by
+  rw [← zero_pair_indicator]
+  cases h : x+y with
+  | zero => simp [zeroIndicator]
+  | succ k =>
+    simp only [Nat.add_one_sub_one, Nat.cast_succ, zeroIndicator, Nat.succ_ne_zero,
+      pow_succ', add_mul, one_mul]
+    ac_rfl
+
+lemma expectation_step_scale (p : PMF ℕ) (u : ℝ≥0∞) (f : ℕ → ℝ≥0∞) :
+    u * expectation (step p) f =
+      expectation p (fun x => expectation p (fun y => u * f (x+y-1))) := by
+  simp only [expectation_step, expectation_scale]
+
+lemma double_expectation_add (p : PMF ℕ) (f g : ℕ → ℕ → ℝ≥0∞) :
+    expectation p (fun x => expectation p (fun y => f x y + g x y)) =
+      expectation p (fun x => expectation p (f x)) +
+      expectation p (fun x => expectation p (g x)) := by
+  simp only [expectation_add]
+
+lemma mgf_step (p : PMF ℕ) :
+    (2 : ℝ≥0∞)*mgf (step p) = mgf p * mgf p + zeroMass p * zeroMass p := by
+  unfold mgf zeroMass
+  rw [expectation_step_scale]
+  simp_rw [mgf_pair_identity]
+  rw [double_expectation_add, expectation_product, expectation_product]
+
+lemma weightedFirst_step (p : PMF ℕ) :
+    (2 : ℝ≥0∞)*weightedFirst (step p) + mgf p * mgf p =
+      weightedFirst p * mgf p + mgf p * weightedFirst p + zeroMass p * zeroMass p := by
+  unfold weightedFirst mgf zeroMass
+  rw [expectation_step_scale, ← expectation_product p (fun x => 2^x),
+    ← double_expectation_add]
+  have h (x y : ℕ) :
+      (2 : ℝ≥0∞) * (↑(x + y - 1) * 2 ^ (x+y-1)) + 2^x * 2^y =
+        (x * 2^x) * 2^y + 2^x * (y * 2^y) + zeroIndicator x * zeroIndicator y := by
+    rw [← mul_assoc, ← pow_add, weighted_pair_identity, Nat.cast_add, add_mul, pow_add]
+    ac_rfl
+  simp_rw [h]
+  rw [double_expectation_add, double_expectation_add]
+  simp only [expectation_product]
+
+lemma mgf_le_weightedFirst_add_one (p : PMF ℕ) : mgf p ≤ weightedFirst p + 1 := by
+  rw [critical_identity]
+  exact le_self_add
+
+lemma finite_support_step {p : PMF ℕ} (hp : p.support.Finite) : (step p).support.Finite := by
+  have hf : ((fun x : ℕ × ℕ => x.1+x.2-1) '' (p.support ×ˢ p.support)).Finite :=
+    (hp.prod hp).image _
+  apply hf.subset
+  intro z hz
+  obtain ⟨x, hx, hz⟩ := (PMF.mem_support_bind_iff _ _ _).mp hz
+  obtain ⟨y, hy, rfl⟩ := (PMF.mem_support_map_iff _ _ _).mp hz
+  exact ⟨(x,y), ⟨hx,hy⟩, rfl⟩
+
+lemma finite_support_generation {p : PMF ℕ} (hp : p.support.Finite) (n : ℕ) :
+    (generation p n).support.Finite := by
+  induction n with
+  | zero => exact hp
+  | succ n ih => exact finite_support_step ih
+
+lemma expectation_ne_top_of_finite {p : PMF ℕ} (hp : p.support.Finite) (f : ℕ → ℝ≥0∞)
+    (hf : ∀ k, f k ≠ ∞) : expectation p f ≠ ∞ := by
+  classical
+  rw [expectation, tsum_eq_sum (s := hp.toFinset)]
+  · exact ENNReal.sum_ne_top.mpr fun k hk => ENNReal.mul_ne_top (p.apply_ne_top k) (hf k)
+  · intro k hk
+    have hz : p k = 0 := by simpa [PMF.mem_support_iff] using hk
+    simp [hz]
+
+def gReal (p : PMF ℕ) : ℝ := (mgf p).toReal - 1
+def survivalReal (p : PMF ℕ) : ℝ := (survival p).toReal
+def defect (p : PMF ℕ) : ℝ := (mgf p).toReal - (weightedFirst p).toReal
+
+lemma mgf_ne_top {p : PMF ℕ} (hp : p.support.Finite) : mgf p ≠ ∞ :=
+  expectation_ne_top_of_finite hp _ fun _ => by finiteness
+
+lemma weightedFirst_ne_top {p : PMF ℕ} (hp : p.support.Finite) : weightedFirst p ≠ ∞ :=
+  expectation_ne_top_of_finite hp _ fun _ => by finiteness
+
+lemma real_survival_range (p : PMF ℕ) : survivalReal p ∈ Set.Icc (0:ℝ) 1 := by
+  refine ⟨ENNReal.toReal_nonneg, ?_⟩
+  simpa [survivalReal] using ENNReal.toReal_mono ENNReal.one_ne_top (survival_le_one p)
+
+lemma real_survival_le_g {p : PMF ℕ} (hp : p.support.Finite) :
+    survivalReal p ≤ gReal p := by
+  have h : survival p + 1 ≤ mgf p := by
+    rw [survival, mgf, ← expectation_const p 1, ← expectation_add]
+    apply expectation_mono
+    intro x
+    rcases x with _ | x
+    · simp [survivor]
+    · simpa [survivor, one_add_one_eq_two] using pow_le_pow_right' (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+        (show 1 ≤ x+1 by omega)
+  unfold survivalReal gReal
+  have hz := ENNReal.toReal_mono (mgf_ne_top hp) h
+  rw [ENNReal.toReal_add (ne_top_of_le_ne_top ENNReal.one_ne_top (survival_le_one p))
+    ENNReal.one_ne_top, ENNReal.toReal_one] at hz
+  linarith
+
+lemma defect_formula {p : PMF ℕ} (hp : p.support.Finite) :
+    defect p = 1 - (expectation p gain).toReal := by
+  have h := congrArg ENNReal.toReal (critical_identity p)
+  rw [ENNReal.toReal_add (weightedFirst_ne_top hp) ENNReal.one_ne_top, ENNReal.toReal_add
+    (mgf_ne_top hp) (expectation_ne_top_of_finite hp gain gain_ne_top), ENNReal.toReal_one] at h
+  unfold defect
+  linarith
+
+lemma defect_step {p : PMF ℕ} (hp : p.support.Finite) :
+    defect (step p) = (1+gReal p) * defect p := by
+  have hw := congrArg ENNReal.toReal (weightedFirst_step p)
+  have hg := congrArg ENNReal.toReal (mgf_step p)
+  have hz := ne_top_of_le_ne_top ENNReal.one_ne_top (zeroMass_le_one p)
+  have hm := mgf_ne_top hp
+  have hws := weightedFirst_ne_top (finite_support_step hp)
+  have hw0 := weightedFirst_ne_top hp
+  simp only [ENNReal.toReal_mul, ENNReal.toReal_ofNat] at hw hg
+  rw [ENNReal.toReal_add (ENNReal.mul_ne_top (by finiteness) hws) (ENNReal.mul_ne_top hm hm),
+      ENNReal.toReal_add (ENNReal.add_ne_top.mpr ⟨ENNReal.mul_ne_top hw0 hm,
+          ENNReal.mul_ne_top hm hw0⟩) (ENNReal.mul_ne_top hz hz),
+      ENNReal.toReal_add (ENNReal.mul_ne_top hw0 hm) (ENNReal.mul_ne_top hm hw0)] at hw
+  simp only [ENNReal.toReal_mul, ENNReal.toReal_ofNat] at hw
+  rw [ENNReal.toReal_add (ENNReal.mul_ne_top hm hm) (ENNReal.mul_ne_top hz hz)] at hg
+  simp only [ENNReal.toReal_mul] at hg
+  unfold defect gReal
+  nlinarith
+
+lemma survival_recurrence {p : PMF ℕ} (hp : p.support.Finite) :
+    2 * gReal (step p) =
+      2*gReal p + (gReal p)^2 - 2*survivalReal p + (survivalReal p)^2 := by
+  have h := congrArg ENNReal.toReal (mgf_step p)
+  have hz := ne_top_of_le_ne_top ENNReal.one_ne_top (zeroMass_le_one p)
+  have hs := ne_top_of_le_ne_top ENNReal.one_ne_top (survival_le_one p)
+  have hm := mgf_ne_top hp
+  rw [ENNReal.toReal_add (ENNReal.mul_ne_top hm hm) (ENNReal.mul_ne_top hz hz)] at h
+  simp only [ENNReal.toReal_mul, ENNReal.toReal_ofNat] at h
+  have hsum := congrArg ENNReal.toReal (zeroMass_add_survival p)
+  rw [ENNReal.toReal_add hz hs, ENNReal.toReal_one] at hsum
+  unfold survivalReal gReal
+  calc
+    2 * ((mgf (step p)).toReal - 1) =
+      (mgf p).toReal * (mgf p).toReal + (zeroMass p).toReal * (zeroMass p).toReal - 2 := by linarith
+    _ = _ := by
+      rw [show (zeroMass p).toReal = 1 - (survival p).toReal by linarith]
+      ring
+
+open Finset
+
+lemma weighted_sum_telescopes (g : ℕ → ℝ) (N : ℕ) :
+    (∑ n ∈ range N, (n:ℝ) * (g n-g (n+1))) =
+      (∑ n ∈ range N, g n) - (N:ℝ) * g N - g 0 + g N := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    rw [sum_range_succ, sum_range_succ, ih, Nat.cast_succ]
+    ring
+
+lemma weighted_survival_summable {g s d : ℕ → ℝ}
+    (hg : ∀ n, 0 ≤ g n) (hs : ∀ n, s n ∈ Set.Icc (0:ℝ) 1)
+    (hd : ∀ n, d n ≤ 1) (hd0 : 0 < d 0)
+    (hdr : ∀ n, d (n+1) = (1+g n) * d n)
+    (hr : ∀ n, 2*g (n+1) = 2*g n + (g n)^2 - 2*s n + (s n)^2) :
+    Summable (fun n : ℕ => (n:ℝ) * s n) := by
+  have hdn : ∀ n, d 0 ≤ d n := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      rw [hdr]
+      nlinarith [mul_nonneg (hg n) (hd0.le.trans ih)]
+  have hpos (n : ℕ) : 0 < d n := hd0.trans_le (hdn n)
+  have hsum (N : ℕ) : (∑ n ∈ range N, g n) ≤ 1 / d 0 := by
+    apply (le_div_iff₀ hd0).mpr
+    calc
+      _ = ∑ n ∈ range N, g n * d 0 := by rw [sum_mul]
+      _ ≤ ∑ n ∈ range N, (d (n+1) - d n) :=
+        sum_le_sum fun n hn => by rw [hdr]; nlinarith [mul_nonneg (hg n) (sub_nonneg.mpr (hdn n))]
+      _ = d N-d 0 := sum_range_sub d N
+      _ ≤ _ := by linarith [hd N]
+  have hratio : Antitone (fun n => g n / d n) := by
+    apply antitone_nat_of_succ_le
+    intro n
+    apply (div_le_div_iff₀ (hpos (n+1)) (hpos n)).mpr
+    rw [hdr, ← mul_assoc]
+    apply mul_le_mul_of_nonneg_right _ (hpos n).le
+    nlinarith [hr n, mul_nonneg (hs n).1 (sub_nonneg.mpr (hs n).2), sq_nonneg (g n)]
+  have hbound (n : ℕ) : (n:ℝ) * g n ≤ (1 / d 0) / d 0 := by
+    have hpoint (i : ℕ) (hi : i ∈ range n) : g n * d 0 ≤ g i := by
+      have hle := (div_le_div_iff₀ (hpos n) (hpos i)).mp (hratio (Nat.le_of_lt (mem_range.mp hi)))
+      calc
+        _ ≤ g n * d i := mul_le_mul_of_nonneg_left (hdn i) (hg n)
+        _ ≤ g i * d n := hle
+        _ ≤ _ := by simpa using mul_le_mul_of_nonneg_left (hd n) (hg i)
+    apply (le_div_iff₀ hd0).mpr
+    calc
+      _ = ∑ i ∈ range n, g n * d 0 := by simp [mul_assoc]
+      _ ≤ _ := sum_le_sum hpoint
+      _ ≤ _ := hsum n
+  have hpoint (n : ℕ) : (n:ℝ) * s n ≤ 2 * ((n:ℝ) * (g n-g (n+1))) + ((1 / d 0)/d 0)*g n := by
+    have hle : s n ≤ 2*(g n-g (n+1))+(g n)^2 := by
+      nlinarith [hr n, mul_nonneg (hs n).1 (sub_nonneg.mpr (hs n).2)]
+    have h1 := mul_le_mul_of_nonneg_left hle (Nat.cast_nonneg n)
+    have h2 := mul_le_mul_of_nonneg_right (hbound n) (hg n)
+    nlinarith
+  apply summable_of_sum_range_le (c := (2+(1/d 0)/d 0)*(1/d 0)) (fun n => mul_nonneg (Nat.cast_nonneg n) (hs n).1)
+  intro N
+  calc
+    _ ≤ ∑ n ∈ range N, (2 * ((n:ℝ) * (g n-g (n+1))) + ((1 / d 0)/d 0)*g n) :=
+      sum_le_sum fun n _ => hpoint n
+    _ ≤ (2+(1/d 0)/d 0) * (∑ n ∈ range N, g n) := by
+      rw [sum_add_distrib, ← mul_sum, ← mul_sum, weighted_sum_telescopes]
+      cases N with
+      | zero => simp
+      | succ N =>
+        have h1 := mul_nonneg (show 0 ≤ ((N+1 : ℕ):ℝ)-1 by rw [Nat.cast_add, Nat.cast_one, add_sub_cancel_right]; exact Nat.cast_nonneg N) (hg (N+1))
+        linarith [hg 0]
+    _ ≤ _ := mul_le_mul_of_nonneg_left (hsum N) (by positivity)
+
+lemma subcriticalDecay : SubcriticalDecay := by
+  intro p hp hcrit N
+  let f := generation p
+  let g := fun n => gReal (f n)
+  let s := fun n => survivalReal (f n)
+  let d := fun n => defect (f n)
+  have hf (n : ℕ) : (f n).support.Finite := finite_support_generation hp n
+  have hsum : Summable (fun n : ℕ => (n:ℝ) * s n) := by
+    apply weighted_survival_summable (g := g) (d := d)
+    · intro n
+      exact (real_survival_range (f n)).1.trans (real_survival_le_g (hf n))
+    · intro n
+      exact real_survival_range (f n)
+    · intro n
+      dsimp [d]
+      rw [defect_formula (hf n)]
+      exact sub_le_self _ ENNReal.toReal_nonneg
+    · dsimp [d, f, generation]
+      rw [defect_formula hp]
+      have hh := (ENNReal.toReal_lt_toReal (ne_top_of_lt (hcrit.trans ENNReal.one_lt_top))
+        ENNReal.one_ne_top).mpr hcrit
+      simpa using sub_pos.mpr hh
+    · intro n
+      exact defect_step (hf n)
+    · intro n
+      exact survival_recurrence (hf n)
+  by_contra! hbad
+  have hn : ¬ Summable (fun n : ℕ => 1 / ((n+(N+1) : ℕ):ℝ)) :=
+    fun h => Real.not_summable_one_div_natCast ((summable_nat_add_iff (N+1)).mp h)
+  apply hn
+  have htail := (summable_nat_add_iff (N+1)).mpr hsum
+  refine (htail.mul_left 2).of_nonneg_of_le (fun n => by positivity) ?_
+  intro n
+  let k := n+(N+1)
+  have hkle : N ≤ k := by dsimp [k]; omega
+  have hkpos : 0 < (k:ℝ) := by dsimp [k]; positivity
+  have hh := hbad k hkle
+  have htop : (k : ℝ≥0∞)^2 * survival (f k) ≠ ∞ :=
+    ENNReal.mul_ne_top (by finiteness) (ne_top_of_le_ne_top ENNReal.one_ne_top (survival_le_one _))
+  have hh' := (ENNReal.toReal_lt_toReal (by finiteness : (2 : ℝ≥0∞)⁻¹ ≠ ∞) htop).mpr hh
+  simp only [ENNReal.toReal_inv, ENNReal.toReal_ofNat, ENNReal.toReal_mul,
+    ENNReal.toReal_pow, ENNReal.toReal_natCast] at hh'
+  change (2 : ℝ)⁻¹ < (k:ℝ)^2 * s k at hh'
+  change 1 / (k:ℝ) ≤ 2 * ((k:ℝ) * s k)
+  apply (div_le_iff₀ hkpos).mpr
+  nlinarith
+
+theorem printed_conjecture_one_is_false :
+    ∃ p : PMF ℕ, weightedFirst p = mgf p ∧ mgf p ≠ ∞ ∧
+      0 ∈ p.support ∧ (∃ k > 0, k ∈ p.support) ∧
+      ¬ Tendsto (fun n : ℕ => (n : ℝ)^2 * (survival (generation p n)).toReal) atTop (𝓝 4) :=
+  printed_conjecture_one_counterexample subcriticalDecay
 
 end SparseCritical
