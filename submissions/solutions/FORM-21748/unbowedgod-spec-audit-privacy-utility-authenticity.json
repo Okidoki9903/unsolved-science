@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21748",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "summary": "Spec audit of FORM-21748 (Tang, Privacy-Preserving Contact Tracing, arXiv:2004.06818). The entry states no question, and the paper gives observations and a research agenda, not a conjecture. Its central challenge, balancing authenticity and privacy, has no formal system model. A Lean file shows that the literal requirements are impossible together, trivially satisfiable without a utility floor, or governed by an elementary bound that is already tight. No open problem is claimed solved.",
+  "proof_file": "artifacts/unbowedgod-privacy-utility-authenticity-underspecified/ContactTracingAudit.lean",
+  "spec_issue": {
+    "loophole": "The statement is generic boilerplate and calls the source peer-reviewed, while the linked source is an arXiv preprint. Sect. 4 lists four observations and a roadmap (bridge the gap with health authorities, model the risks, build incentives); Sect. 2.2 names the requirements utility, authenticity and privacy in words only. No adversary, participants, privacy measure, error rates or trust assumptions are fixed, so opposite 'results' are one-liners. (1) Full privacy: a user with a single contact learns that contact's status with advantage at least 1 - fn - fp, whatever the cryptography, so correct alerts and perfect privacy are incompatible (privacy_ge_utility, dp_ge_utility, perfect_privacy_impossible). (2) No utility floor: an app that never alerts is perfectly private (silent_app_private). (3) Authenticity 'by anybody including the user herself': if a report is computed from the user's own secrets and claimed trail and honest reports are accepted, any false trail is accepted (no_self_authenticity), and a receiver that only hears beacons cannot tell a relay from a meeting (relay_indistinguishable). (4) Authenticity against deniability, the challenge Sect. 4 stresses: a judge with acceptance c on genuine evidence and at most s on self-made evidence forces simulation error at least c - s (authenticity_vs_deniability), and that bound is attained (tradeoff_tight). Any of these could be filed as a breakthrough although all are elementary.",
+    "proposed_fix": "Replace the statement with a named, quantified problem, for example: in a fixed decentralized proximity-tracing model (participants, Bluetooth-only channel with bounded relay delay, honest-but-curious or malicious server, stated trusted hardware or attested location), give a protocol with missed-alert rate at most fn, false-alert rate at most fp, relay/replay success at most r, evidence-simulation error at most d, and linkability advantage beyond the unavoidable 1 - fn - fp at most e, using at most B bits per epoch and D bits downloaded per day; or prove a lower bound that beats the elementary tradeoffs in the attached file. Fix the numbers and the baseline (for example DP-3T or the exposure notification API). State that the generic impossibilities, the silent app and the c - s bound do not count. Correct the peer-reviewed label, and move questions about trust consensus, regulation and incentives to a non-formal tier or archive them."
+  },
+  "references": [
+    "https://arxiv.org/abs/2004.06818"
+  ]
+}
