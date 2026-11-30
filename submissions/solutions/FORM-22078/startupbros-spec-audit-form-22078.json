@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22078",
+  "contribution_type": "spec_audit",
+  "github_handle": "StartupBros",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "Python 3"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit of FORM-22078: the entry wraps 'Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions' (arXiv, 2025), and the abstract reports a result and the catalog statement contains no question.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "FORM-22078 is listed as an open problem (status 'open'), but its statement is only catalog boilerplate: 'Peer-reviewed open frontier (2025, 116 citations) in Mathematics › Analysis & PDEs. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.' Its only source is 'Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions' (arXiv, 2025; doi:10.48550/arxiv.2502.17655). The abstract says: 'we prove that every Kakeya set in $\\mathbb{R}^3$ has Minkowski and Hausdorff dimension 3.' The catalog statement contains no question, and the abstract reports a result. The card routes it to tier1_formal / exact_numeric_verifier at verifiers/pending/form-22078, with the generic criteria string 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation, submitted via reproducible PR.', which names no object to prove or compute. ",
+    "proposed_fix": "Set the status of FORM-22078 to archived, keep the source as a literature reference."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2502.17655",
+    "https://api.openalex.org/works/W4415186882"
+  ]
+}
