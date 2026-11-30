@@ -154,9 +154,9 @@ def main() -> int:
                         "Observed curve and baryonic model are reused public reductions, not an independent reduction of telescope observations."]
     }
     args.output.mkdir(parents=True, exist_ok=True)
-    (args.output / "results.json").write_text(json.dumps(results, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    (args.output / "results.json").write_bytes((json.dumps(results, indent=2, allow_nan=False) + "\n").encode("utf-8"))
     with (args.output / "curve.csv").open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(file, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     x = [r["radius_kpc"] for r in rows]
