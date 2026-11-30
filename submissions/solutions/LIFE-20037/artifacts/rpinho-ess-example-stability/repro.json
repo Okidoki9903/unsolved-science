@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20037",
+  "title": "Bernhard & Shaiju ESS example: exact negative-definite identity, global replicator basin on states charging 0 and 1, and failure of weak asymptotic stability",
+  "entrypoint": {
+    "script": "ess_check.py",
+    "command": "python ess_check.py results.json",
+    "expected_runtime_minutes": 1
+  },
+  "environment": {
+    "python": "3.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU, under 1 GB RAM"
+  },
+  "random_seed": 1,
+  "deterministic_notes": "Claims A and B use exact rational arithmetic (fractions). Claim A draws 400 random finitely supported measures with random.Random(1). Claim C integrates the replicator dynamics with scipy LSODA (rtol 1e-9) on a fixed geometric grid; no randomness. The proof is in proof.md. The dataset entry is the source paper, which defines the example; the script reads no data. Exit 0 iff A and B hold exactly and W1 decreases monotonically in all six runs of C.",
+  "datasets": [
+    {
+      "name": "Bernhard & Shaiju, Evolutionarily Stable Strategies and Dynamics: Tutorial, Example, and Open Problems (PDF, revised 2007)",
+      "url": "https://www-sop.inria.fr/members/Pierre.Bernhard/publications/bersha05.pdf",
+      "sha256": "ecdd0b5603f4ed82c1523b1bb43bc4386daf81774f4d78d9786500b60dc4f9f0",
+      "version": "revised 2007-03-02",
+      "license": "author-hosted preprint, all rights reserved by the authors (cited, not redistributed)"
+    }
+  ],
+  "files": [
+    {
+      "path": "ess_check.py",
+      "sha256": "41ee882e6db48decea6a158995de19951c8441d40ed77055b0302465b104a6be"
+    },
+    {
+      "path": "proof.md",
+      "sha256": "05a648868629a4f478bc67b689258ce7d961b04c2bf095de13e86ce156dac46a"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "eddeb127d782d82b5731d774bf6ebeec49c64e4665bfadf5a02d715902304367"
+    },
+    {
+      "path": "results.json",
+      "sha256": "e957958d3919cf1d52c3e7cf2bf88eed51f6141d81a8733a6eab26a0653355f2"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "claim A: F(p,q)-F(q,q) == (1+lam)*int(Q-P)^2 exactly, number of random rational trials passed",
+      "value": 400,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "claim B: p_eps rest points, exact, all 9 (lam,eps) cases",
+      "value": 1,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "claim C: max W1(q(400),p) over 6 atomless initial densities",
+      "value": 0.01620964995778843,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "claim C: min W1(q(400),p) over 6 atomless initial densities",
+      "value": 0.008668200786364317,
+      "output_file": "results.json"
+    }
+  ]
+}

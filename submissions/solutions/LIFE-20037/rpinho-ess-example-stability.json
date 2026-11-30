@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20037",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "claude-code (claude-opus-5-5)"
+  ],
+  "summary": "Partial: in Bernhard & Shaiju's own ESS example, F(p,q)-F(q,q) = (1+lam) int (Q-P)^2 exactly, so the replicator dynamics converges to p from every state charging 0 and 1; but rest points p_eps -> p weakly, so p is not asymptotically stable in the weak topology",
+  "date": "2026-11-30",
+  "agent": "claude-code (claude-opus-5-5)",
+  "references": [
+    "https://www-sop.inria.fr/members/Pierre.Bernhard/publications/bersha05.pdf",
+    "https://arxiv.org/abs/1605.07544"
+  ],
+  "payload": {
+    "result": "Partial answer to the open problem of Bernhard & Shaiju (Section 5) for their own example H(x,y) = max{x-y, lam(y-x)} on [0,1].",
+    "identity": "F(p,q) - F(q,q) = (1+lam) * int_0^1 (Q - P)^2 dt for every probability measure q (exact; the game is strictly negative definite).",
+    "variation_norm": "From every q(0) with atoms at 0 and 1, V = sum_i p_i ln(p_i/q_i) has dV/dt = -(1+lam) int (Q-P)^2, and q(t) -> p weakly (global basin). Local variation-norm asymptotic stability is Hingu, Rao & Shaiju, arXiv:1605.07544, Thm 11.",
+    "weak_topology": "Not asymptotically stable: p_eps = lam/(1+lam) d_eps + 1/(1+lam) d_{1-eps} is a rest point for every eps in (0,1/2), W1(p_eps,p) = eps, and G(0,p_eps) - F(p_eps,p_eps) = lam*eps > 0.",
+    "numerics": "From 6 atomless initial densities (lam = 0.3, 0.7), W1(q(t),p) decreases to 0.009-0.016 at t = 400, roughly like 1/t. Evidence only.",
+    "still_open": "Proof of weak convergence from atomless densities; weak Lyapunov stability (Oechssler & Riedel 2002 cover doubly symmetric games only).",
+    "reproduce": "python ess_check.py results.json (exit 0)"
+  },
+  "proof_file": "artifacts/rpinho-ess-example-stability/repro.json"
+}
