@@ -6,6 +6,8 @@ Illustrative synthetic county: jail falls from 1,000 to 800 because 200 people a
 
 Illustrative synthetic county: the confined count fell by 200, but the total footprint (confined plus supervised or monitored) changed by 0. Incarceration fell while the system's overall footprint did not shrink. Arithmetic: (800+2200)-(1000+2000) = 0.
 
+Related work: Daryl Martis’s PR #1856 audits the general benchmark for this policy brief. The county comparison here tests the specific case in which jail counts fall as electronic monitoring expands. https://github.com/Okidoki9903/unsolved-science/pull/1856
+
 PDF pages are counted from 1. The check matches both passages against the cited edition.
 """
 
