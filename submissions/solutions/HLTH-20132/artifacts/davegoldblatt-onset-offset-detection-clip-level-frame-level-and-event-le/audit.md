@@ -16,3 +16,5 @@ Classify the entry under respiratory audio signal processing. For a claimed chal
 - `2*1/(2*1+0+1) = 2/3`
 
 [Publication](https://doi.org/10.1109/ieeedata.2024.3477390)
+
+A separate SPRSound audit examines patient overlap, public test labels and the choice of baseline. The example here holds the recordings fixed and changes how a detector is scored. [Related submission](https://github.com/Okidoki9903/unsolved-science/pull/1802).
