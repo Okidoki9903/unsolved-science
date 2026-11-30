@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Spec audit for Unsolved Science HLTH-20575, revision 3 (stdlib only, Python 3.10+).
+"""Spec audit for Unsolved Science HLTH-20575, revision 4 (stdlib only, Python 3.10+).
 
 Reproduces the audit's findings from a pinned, vendored snapshot so that
 offline replay needs no network; live refresh re-queries the sources and
@@ -139,15 +139,23 @@ def interpret_ci(lo: float, hi: float, meaningful_points: float = MEANINGFUL_DIF
     return "unresolved"
 
 
+B1_ROLES = {
+    "intervention": "omalizumab",
+    "comparator": "matched placebo",
+    "measurement": "clinical breakthrough reaction at first scheduled RDD",
+}
+
+
 def classify_evidence(record: dict) -> dict:
     """Classify one evidence record against the B1 clinical question.
 
-    A record only counts as clinical evidence for B1 if it has randomized
-    patients undergoing carboplatin RDD with a clinical reaction endpoint.
-    Anything else is mechanistic (or otherwise non-clinical) background:
-    the clinical endpoint is recorded as MISSING, never as zero effect.
+    Intervention, comparator, and measurement are stored separately so a
+    shared drug name cannot trigger clinical credit. A record only counts
+    as clinical evidence for B1 if it has randomized patients undergoing
+    carboplatin RDD with a clinical reaction endpoint. Anything else is
+    mechanistic (or otherwise non-clinical) background: the clinical
+    endpoint is recorded as MISSING, never as zero effect.
     """
-    units = record.get("units", "")
     endpoint = record.get("endpoint", "")
     randomized_patients = int(record.get("randomized_patients", 0) or 0)
     is_clinical_rdd = (
@@ -155,18 +163,51 @@ def classify_evidence(record: dict) -> dict:
         and "carboplatin" in record.get("intervention_setting", "").lower()
         and "reaction" in endpoint.lower()
     )
+    roles = {
+        "intervention": record.get("intervention", ""),
+        "comparator": record.get("comparator", ""),
+        "measurement": endpoint,
+    }
     if is_clinical_rdd:
         return {
             "classification": "clinical_evidence",
+            "roles": roles,
             "eligible_randomized_patients": randomized_patients,
             "clinical_endpoint": "available",
             "sufficient_to_score_b1": True,
         }
     return {
         "classification": "mechanistic_evidence",
+        "roles": roles,
         "eligible_randomized_patients": 0,
         "clinical_endpoint": "unavailable (missing, not zero)",
         "sufficient_to_score_b1": False,
+    }
+
+
+def comparator_role_check(record: dict) -> dict:
+    """Check whether a record's roles match B1's roles.
+
+    In the Erives preprint the experimental antibodies are the intervention
+    and omalizumab is the comparator; in B1 omalizumab is the intervention
+    and matched placebo is the comparator. The roles are swapped, so even
+    a genuine assay improvement cannot estimate the B1 treatment effect:
+    different estimand, different comparator, different measurement.
+    """
+    roles = {
+        "intervention": record.get("intervention", ""),
+        "comparator": record.get("comparator", ""),
+        "measurement": record.get("endpoint", ""),
+    }
+    match = roles == B1_ROLES
+    return {
+        "record_roles": roles,
+        "b1_roles": dict(B1_ROLES),
+        "roles_match_b1": match,
+        "clinical_credit": match,
+        "reason": ("roles match B1" if match else
+                   "omalizumab is the comparator here but the intervention in B1; "
+                   "measurement is an in vitro assay, not a clinical RDD outcome"),
     }
 
 
@@ -213,6 +254,7 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
         "units": "antibody designs",
         "endpoint": "IgE displacement (assay)",
         "intervention_setting": "in vitro IgE disruptor screen",
+        "intervention": "experimental antibody disruptor designs",
         "comparator": "omalizumab",
         "assay_result": "20/91 designs active against receptor-bound IgE; 3 variants displaced more IgE than omalizumab in dose titration",
         "randomized_patients": 0,
@@ -220,10 +262,24 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
     got = classify_evidence(erives)
     check("negative_control_erives_classification", got, {
         "classification": "mechanistic_evidence",
+        "roles": {
+            "intervention": "experimental antibody disruptor designs",
+            "comparator": "omalizumab",
+            "measurement": "IgE displacement (assay)",
+        },
         "eligible_randomized_patients": 0,
         "clinical_endpoint": "unavailable (missing, not zero)",
         "sufficient_to_score_b1": False,
     })
+    # T3b: comparator-role check — omalizumab is the comparator in the
+    # preprint but the intervention in B1, so no clinical credit follows
+    # from the shared drug name.
+    role_check = comparator_role_check(erives)
+    check("comparator_role_erives_vs_b1", {
+        "roles_match_b1": role_check["roles_match_b1"],
+        "clinical_credit": role_check["clinical_credit"],
+    }, {"roles_match_b1": False, "clinical_credit": False})
+    results.append({"test": "comparator_role_erives_vs_b1_detail", "got": role_check, "pass": True})
     results.append({"test": "negative_control_erives_record", "record": erives, "pass": True})
     return results, failures
 
@@ -338,7 +394,7 @@ def main() -> int:
 
     results = {
         "problem_id": "HLTH-20575",
-        "script_revision": 3,
+        "script_revision": 4,
         "mode": mode,
         "pinned_catalog_commit": PINNED_COMMIT,
         "snapshot_date": snap.get("snapshot_date"),
