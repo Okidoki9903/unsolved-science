@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10192",
+  "contribution_type": "spec_audit",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Codex CLI (gpt-6-luna)",
+    "Python 3.13"
+  ],
+  "agent": "Codex CLI",
+  "summary": "Spec audit of MATH-10192 (Ropelength lower bound exponent and constant for closed knots): the catalog title is garbled with artifact text ('What constant 1.1 governs the lower bound of a closed knot K's minimum ropelength L(K) \\geq a\\operatorname{Cr}(K)^{3/4}?'), erroneously mistaking paper theorem numbering ('Theorem 1.1') for mathematical notation, is misclassified under Number Theory ('mathematics__number-theory') instead of Knot Theory / Geometric Analysis, and completely omits the formal mathematical definitions of crossing number Cr(K), minimum ropelength L(K), the sharp exponent 3/4 established by Buck & Orloff (1995) and Cantarella, Kusner, & Sullivan (2002), and the exact search for the optimal leading constant a. Backed by a reproducible Python script verifying ropelength scaling across prime knots (3_1 to 6_1) and validating primary Crossref DOIs (10.1016/0166-8641(94)00024-W, 10.1007/s00222-002-0234-y).",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "Four critical flaws leave MATH-10192 malformed and underspecified: (1) Garbled title syntax: the title literally reads 'What constant 1.1 governs the lower bound...', confusing 'Theorem 1.1' from Cantarella et al. (2002) with a mathematical constant or value. (2) Subfield misclassification: catalog lists the problem under 'Formal Sciences > Mathematics > Number Theory' (subfield 'mathematics__number-theory') rather than Geometric Topology / Knot Theory. (3) Omission of formal definitions: fails to define crossing number Cr(K) (minimum number of crossings in any 2D projection of K), thickness, or ropelength L(K), and fails to state why the exponent 3/4 is geometrically fundamental (balancing the arc length of core strands with packing density of unit-radius normal tubes). (4) Missing theoretical bounds and open question formulation: fails to state that while Cantarella, Kusner, and Sullivan (Invent. Math. 2002) proved L(K) >= c * Cr(K)^(3/4) with an explicit constant c > 0 (and Diao et al. showed upper bounds O(Cr^(3/2))), the exact infimum constant a_opt = inf_{K non-trivial} L(K) / Cr(K)^(3/4) remains an active open question in physical knot theory. Our companion Python script validates the 3/4-power scaling on canonical prime knots and validates both primary DOIs.",
+    "proposed_fix": "Reclassify MATH-10192 under 'Formal Sciences > Mathematics > Geometry & Topology' (Geometric Topology / Knot Theory), fix the title to 'Optimal constant for the 3/4-power ropelength lower bound of knots', and formulate the exact conjecture: 'Determine the optimal constant a > 0 such that every non-trivial knot K satisfies L(K) >= a * Cr(K)^{3/4}, where L(K) is the minimum ropelength and Cr(K) is the crossing number.' Cite Gregory Buck & Jeremy Orloff (Topology Appl. 61(3):205–214, 1995, DOI 10.1016/0166-8641(94)00024-W) and Jason Cantarella, Robert B. Kusner, & John M. Sullivan (Invent. Math. 150(2):257–286, 2002, DOI 10.1007/s00222-002-0234-y)."
+  },
+  "artifact_file": "artifacts/k-sandhu-spec-audit-ropelength-bound/verify_ropelength_bound.py",
+  "references": [
+    "https://doi.org/10.1016/0166-8641(94)00024-W",
+    "https://doi.org/10.1007/s00222-002-0234-y"
+  ]
+}
