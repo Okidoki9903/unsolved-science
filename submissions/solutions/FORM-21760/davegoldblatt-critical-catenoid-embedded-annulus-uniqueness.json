@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21760",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Li's Open Question 5: is the critical catenoid the only embedded free boundary minimal annulus in the unit 3-ball, up to rigid motions?",
+  "spec_issue": {
+    "loophole": "The catalog entry gives only the survey title, while the survey lists five numbered questions of very different scope. Open Question 5 (Section 4.2, p. 16) is the sharply stated one: uniqueness of the critical catenoid among embedded annuli.",
+    "proposed_fix": "Following Open Question 5 (p. 16): let Sigma be an embedded free boundary minimal annulus in the Euclidean unit ball B^3. Decide whether Sigma must coincide with the critical catenoid after a rigid motion of B^3. Success is a proof of uniqueness for all embedded annuli, or an embedded free boundary minimal annulus not congruent to the critical catenoid. A rotated copy of the critical catenoid is not a counterexample, because uniqueness is asserted only up to rigid motions. An immersed but non-embedded annulus would bear on the broader unproved claim of [85] about all annuli, but would not settle Question 5, which is restricted to embedded ones."
+  },
+  "artifact_file": "artifacts/davegoldblatt-critical-catenoid-embedded-annulus-uniqueness/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.1907.05053",
+    "https://arxiv.org/pdf/1907.05053"
+  ]
+}
