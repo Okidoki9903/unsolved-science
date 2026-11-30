@@ -1,0 +1,117 @@
+{
+ "id": "fig2_B_AKP",
+ "name": "Ahmadi-Krstic-Parrilo system (no polynomial Lyapunov function); V from Alfarano-Charton-Hayat Fig. 2",
+ "variables": [
+  "x0",
+  "x1"
+ ],
+ "f": [
+  "-x0 + x0*x1",
+  "-x1"
+ ],
+ "V": {
+  "poly": "x1^2",
+  "logs": [
+   {
+    "c": "1",
+    "s": "5*x0^2"
+   }
+  ]
+ },
+ "certificates": {
+  "P_nonneg": {
+   "basis": [
+    [
+     0,
+     1
+    ]
+   ],
+   "gram": [
+    [
+     "1"
+    ]
+   ]
+  },
+  "s_nonneg": [
+   {
+    "basis": [
+     [
+      1,
+      0
+     ]
+    ],
+    "gram": [
+     [
+      "5"
+     ]
+    ]
+   }
+  ],
+  "V_lower": {
+   "basis": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "gram": [
+    [
+     "9/10",
+     "0"
+    ],
+    [
+     "0",
+     "49/10"
+    ]
+   ],
+   "eps": "1/10",
+   "powers": [
+    1,
+    1
+   ]
+  },
+  "decrease": {
+   "basis": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "gram": [
+    [
+     "19/10",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "99/10",
+     "-5"
+    ],
+    [
+     "0",
+     "-5",
+     "10"
+    ]
+   ],
+   "delta": "1/10",
+   "powers": [
+    1,
+    1
+   ]
+  }
+ },
+ "claim": "global_asymptotic_stability"
+}

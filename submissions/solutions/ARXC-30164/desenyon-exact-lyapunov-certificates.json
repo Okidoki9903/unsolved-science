@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "github_handle": "desenyon",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "problem_id": "ARXC-30164",
+  "contribution_type": "reduction",
+  "summary": "Exact (rational, floating-point-free) certification of GLOBAL Lyapunov functions V = P + sum c_i ln(1+s_i) for polynomial systems, plus convex synthesis of such V. A pure-Python checker turns rational SOS Gram certificates into proofs of global stability or global asymptotic stability (GAS). All 8 examples printed in arXiv:2410.08304 are certified exactly. The paper checked them by floating-point SOS, shgo, or dReal in a ball. This includes an exact global proof for the log-type V = ln(1+5x0^2)+x1^2 of the Ahmadi-Krstic-Parrilo system, which has no polynomial Lyapunov function. Two printed systems (App. F.2, Table 14 #4) have lines of equilibria, so they are stable but not asymptotically stable. With the s_i fixed, dV/dt is linear in the unknowns, so one SDP synthesizes log-polynomial V. Five new systems are certified GAS this way, three of them provably without any polynomial Lyapunov function. The general problem is NOT solved.",
+  "proof_file": "artifacts/desenyon-exact-lyapunov-certificates/lyapunov_cert.py",
+  "reduction": {
+    "target": "Global Lyapunov certification of polynomial systems over the log-polynomial class V = P + sum_i c_i ln(1+s_i) (s_i fixed)",
+    "argument": "For x' = f(x) polynomial and V = P + sum c_i ln(1+s_i), with M = prod(1+s_i) and N = M grad(P).f + sum c_i (M/(1+s_i)) grad(s_i).f, we have dV/dt = N/M and M >= 1. Four SOS conditions are sufficient for global stability: P >= 0, s_i >= 0, P + sum s_i - eps sum x_j^(2 r_j) >= 0 with eps > 0, and -N - delta sum x_j^(2 r'_j) >= 0. Every term of V is >= 0, which gives positive definiteness. Radial unboundedness follows from V >= min(1, min c_i) ln(1 + eps sum x^(2r)/(m+1)), using P >= ln(1+P). Then dV/dt <= 0, and dV/dt < 0 off the origin if delta > 0, which gives GAS by Barbashin-Krasovskii. With the s_i fixed, N is linear in (coefficients of P, c_i), so the search is one SDP. Floating-point SDP output is rounded to rationals and projected exactly onto the coefficient constraints. artifacts/.../lyapunov_cert.py then checks each identity exactly and checks PSD by exact LDL^T, using only Python fractions. Results: certs/ holds 8 exact certificates for the paper's printed examples (6 GAS, 2 Lyapunov-stable only because of equilibrium lines). certs_new/ holds GAS certificates for AKP2, AKP_quad (x0'=-x0+x0 x1^2), AKP_twogain, AKP_mutual and AKP_cubicdamp, plus a polynomial V for AKP_cubicdamp. A growth lemma shows that AKP2, AKP_quad, AKP_twogain and AKP_mutual admit no polynomial Lyapunov function, strict or not. Its key step: a radially unbounded polynomial grows at least like kappa|x|^alpha (semialgebraic growth dichotomy). Each of these systems has a super-polynomial transient, e.g. ln x0(1) >= 0.43K^2 - 1 from (1,K). test_lyapunov_cert.py re-verifies all 14 certificates and runs 9 tamper tests, including an indefinite Gram matrix that still matches the polynomial identity. All pass. README.md contains the proofs. Run: python3 test_lyapunov_cert.py (no dependencies)."
+  },
+  "references": [
+    "https://arxiv.org/abs/2410.08304"
+  ]
+}
