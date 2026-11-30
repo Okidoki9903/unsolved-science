@@ -388,6 +388,7 @@ class _FakeClient:
         self.prs: dict[int, dict] = {}
         self.open_list: list[dict] = []
         self.sha_index: dict[str, list[dict]] = {}
+        self.head_index: dict[tuple[str, str], list[dict]] = {}
         self.files: dict[int, list[dict]] = {}
         self.checks: dict[str, list[dict]] = {}
         self.blobs: dict[str, str] = {}
@@ -408,6 +409,9 @@ class _FakeClient:
 
     def prs_for_sha(self, sha: str) -> list[dict]:
         return list(self.sha_index.get(sha, []))
+
+    def open_prs_for_head(self, owner: str, branch: str) -> list[dict]:
+        return list(self.head_index.get((owner, branch), []))
 
     def list_files(self, number: int) -> list[dict]:
         self.file_calls += 1
@@ -485,6 +489,29 @@ class SelectAndBudgetTests(unittest.TestCase):
         prs, targeted = am.select_prs(client, sha="missing", numbers=[])
         self.assertTrue(targeted)
         self.assertEqual(prs, [])
+
+    def test_fork_pr_is_found_by_head_owner_and_branch(self) -> None:
+        client = _FakeClient()
+        _ready_submission(client, 10, "aaa")
+        client.sha_index.clear()  # commits/{sha}/pulls finds nothing for fork heads
+        client.head_index[("bob", "submit/x")] = [_list_pr(10, "aaa")]
+        prs, targeted = am.select_prs(client, sha="aaa", numbers=[], head_owner="bob", head_branch="submit/x")
+        self.assertTrue(targeted)
+        self.assertEqual([p["number"] for p in prs], [10])
+
+    def test_fork_pr_with_a_newer_head_is_not_selected(self) -> None:
+        client = _FakeClient()
+        client.head_index[("bob", "submit/x")] = [_list_pr(10, "newer")]
+        prs, targeted = am.select_prs(client, sha="aaa", numbers=[], head_owner="bob", head_branch="submit/x")
+        self.assertTrue(targeted)
+        self.assertEqual(prs, [])
+
+    def test_head_lookup_encodes_owner_and_branch(self) -> None:
+        client = am.GitHubClient("t", "o/r")
+        seen = []
+        client._request = lambda method, path, **kw: seen.append(path) or []
+        client.open_prs_for_head("bob", "submit/a b&c")
+        self.assertEqual(seen, ["/repos/o/r/pulls?state=open&head=bob%3Asubmit%2Fa+b%26c"])
 
     def test_sweep_stops_at_max_merges_and_max_inspect(self) -> None:
         client = _FakeClient()

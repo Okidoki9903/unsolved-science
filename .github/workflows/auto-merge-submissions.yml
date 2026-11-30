@@ -59,6 +59,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           WORKFLOW_HEAD_SHA: ${{ github.event.workflow_run.head_sha || '' }}
+          WORKFLOW_HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login || '' }}
+          WORKFLOW_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch || '' }}
           MAX_MERGES_PER_RUN: "80"
           MAX_INSPECT_PER_RUN: "200"
         run: |
