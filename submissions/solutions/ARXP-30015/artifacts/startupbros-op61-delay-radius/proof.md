@@ -98,6 +98,25 @@ For T ≥ max(1, 1/λ), p(T) = λ²T^{2k} − 2λT^{2k+1} + T² < 0, so ρ(M^(δ
 fixed λ ∈ (0,1) and k ≥ 1. `verify_op61.py`, part C, checks this exactly for λ ∈ {1/10, 1/2, 9/10},
 k ∈ {1,2,3} and T ∈ {10, 100, 1000}.
 
+## Result 4: positive semidefinite M (the Wishart case) also fails, for one exact instance
+
+Take n = ℓ = 3 (scalar blocks), k = 5, λ = 99/100, s = 1, and δ = [[0,5,5],[3,0,4],[3,5,0]] (zero diagonal, all
+entries ≤ k). Let u = (573600, −522800, 552921)/952921, a rational unit vector (stereographic image of
+(1434/1000, −1307/1000)), and
+
+  M = (99/100)(I − u uᵀ).
+
+M is symmetric, M² = (99/100)M and tr M = 2·(99/100), so its eigenvalues are 99/100, 99/100 and 0: M is positive
+semidefinite of rank 2 with ρ(M) = 99/100 exactly. The reduced characteristic polynomial of M^(δ) (zero roots
+removed) has degree 16. An exact Schur–Cohn count over ℚ finds 14 roots in |z| < 1 and none on |z| = 1, so two
+roots have |z| > 1 and ρ(M^(δ)) > 1 (numerically about 1.0386). Hence ρ(M^(δ)) > 1 > λ^{1/(k+1)} and the iteration
+diverges, although ρ(M) < 1. This answers Open Problem 6.1 negatively within positive semidefinite M, for this
+instance. The check is `certify_psd.py` (with `schur_cohn.py`), and its output is stored in
+`psd_certificate.json`; all arithmetic uses Python `fractions`.
+
+This is one instance. It is not a family, it does not cover k = 1 or 2, and the Schur–Cohn count certifies that a
+root lies outside the unit disk, not the value 1.0386.
+
 ## What does hold
 
 If ρ(M) is replaced by μ = ρ(|M|), where |M| is the entrywise absolute value (for blocks, the ℓ×ℓ matrix of
@@ -111,14 +130,15 @@ This is the quantitative form of the classical sufficiency theorem, and we make 
 
 ## Scope
 
-**Claimed:** Theorem 1, the 16 certified block-Jacobi-shape instances, and the unbounded family. Together they
+**Claimed:** Theorem 1, the 16 certified block-Jacobi-shape instances, the unbounded family, and the single
+positive semidefinite instance of Result 4. Together they
 answer both questions of Open Problem 6.1 negatively, including within symmetric matrices with ‖M‖₂ = ρ(M).
 The general-M answer was first given publicly in trureturing#21351, credited above.
 
 **Not claimed:**
-- *Positive semidefinite M (the Wishart ensemble).* A hill-climb over PSD M found no violation in 63 cells
-  (n ≤ 6, k ≤ 3, λ ∈ {0.1, 0.5, 0.9}). The best ratio was 0.992. The bound may hold there, and we leave that
-  open.
+- *Positive semidefinite M with k = 1 or k = 2.* The certificate below has k = 5. For k = 1, 2 no PSD violation
+  was found and nothing is proved either way; the question stays open there. Whether the PSD violation extends to
+  every λ ∈ (0,1) and every k ≥ 1 is also not shown.
 - *The other problems in the paper* (2.1, 3.1, 3.2, 4.2; Sections 1, 5 and 7).
 - *A closed form for the block-Jacobi instances.*
 
@@ -126,4 +146,5 @@ The general-M answer was first given publicly in trureturing#21351, credited abo
 
 ```
 python3 verify_op61.py            # stdlib only; exit 0 = all 78 exact checks pass
+python3 certify_psd.py            # stdlib only; exit 0 = the PSD certificate (Result 4) checks exactly
 ```
