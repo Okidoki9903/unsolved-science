@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30009",
+  "contribution_type": "spec_audit",
+  "github_handle": "phase-shift-lab",
+  "models_or_engines": [
+    "Gemini 4 Neon"
+  ],
+  "agent": "Antigravity",
+  "summary": "Spec audit of ARXB-30009 (arXiv:2410.03976v1, 'An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks?'): the catalog statement truncates at 356 of 1640 characters ('phenotypes within a qualitative, predictive...'), and lacks a single self-contained open problem and problem-specific acceptance criterion, and misclassifies q-bio.MN under Ecology.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "ARXB-30009 has 3 specification defects verified against arXiv:2410.03976v1 ('An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks?'). First, the catalog statement truncates at 'phenotypes within a qualitative, predictive...' (356 of 1640 characters in the extracted arXiv abstract text, including the trailing ellipsis, omitting about 78.5% of the abstract). Second, the entry does not formulate a complete, self-contained open problem or problem-specific acceptance criteria. Third, the catalog assigns subfield 'Ecology' whereas arXiv lists primary subject 'Molecular Networks (q-bio.MN)'.",
+    "proposed_fix": "Replace the catalog statement with a formal, self-contained statement of the specific question posed in the title (why motif-avoidant attractors are rare in asynchronous Boolean networks) extracted from arXiv:2410.03976v1 whose current open status is verified, including complete definitions and explicit problem-specific pass/fail verification criteria; re-evaluate the subfield away from 'Ecology' to align with Molecular Networks (q-bio.MN)."
+  },
+  "references": [
+    "https://arxiv.org/abs/2410.03976v1"
+  ]
+}
