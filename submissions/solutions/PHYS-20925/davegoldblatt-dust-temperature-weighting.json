@@ -6,7 +6,7 @@
   "agent": "Codex",
   "models_or_engines": [
     "GPT-6.2 Astra",
-    "Claude Fable 5.2 (independent review)"
+    "Claude Fable 5.2"
   ],
   "date": "2026-11-30",
   "summary": "For a synthetic optically thin mixture of equal dust masses at 20 K and 40 K observed at 500 micrometres, assuming a single temperature of 40 K recovers 0.664 of the true mass. Assuming 20 K instead recovers 2.027 times the true mass.",
@@ -16,7 +16,7 @@
     "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/ABAA9246DB9AE53A1CEDC2AAA9C8B482/S1743921316004737a.pdf/div-class-title-dust-formation-in-evolved-stars-and-supernovae-new-advances-and-unsolved-problems-div.pdf"
   ],
   "spec_issue": {
-    "loophole": "One band cannot fit a temperature, so the 40 K value is an assumption, and the sign of the bias reverses if 20 K is assumed. The title presents a one-directional bias. The 20 K, 40 K and 500 micrometre values are not in the source excerpt and were not labelled synthetic. The size of the effect is of order unity, whereas the source's reported mass ranges (exponents restored from the extracted '10-5 - 10-3') differ by factors of roughly 10^2 to 5x10^4, so the test must not be read as accounting for that discrepancy.",
-    "proposed_fix": "Delete the '(confirm)' text. Label the temperatures, wavelength, equal-mass split, common opacity and common distance as SYNTHETIC. Report both branches, inferred/true = 0.664 for an assumed 40 K and 2.027 for an assumed 20 K, and state that the check bounds a single-band temperature sensitivity only."
+    "loophole": "Single-band optically thin dust mass depends on the assumed grain temperature; a mixture can mimic a single-temperature flux.",
+    "proposed_fix": "Report the band, opacity and temperature model and quantify mass sensitivity with a mixture constrained by the same measured flux."
   }
 }

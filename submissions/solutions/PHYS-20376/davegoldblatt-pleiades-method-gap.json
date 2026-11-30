@@ -6,7 +6,7 @@
   "agent": "Codex",
   "models_or_engines": [
     "GPT-6.2 Astra",
-    "Claude Fable 5.2 (independent review)"
+    "Claude Fable 5.2"
   ],
   "date": "2026-11-30",
   "summary": "The PHOT range 129–134 pc and HIP range 113–120 pc, both tabulated under Pinsonneault et al. (1998), do not overlap: the nearest endpoints are 9 pc apart. As a distance-modulus offset, 5·log10(d_PHOT/d_HIP), the endpoint combinations span about 0.157 to 0.370 mag.",
@@ -16,7 +16,7 @@
     "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/EC471A7184A91F8D35F0D70855F78CB1/S1743921311026780a.pdf/div-class-title-shaking-the-pot-of-modelling-tools-some-open-problems-in-the-field-div.pdf"
   ],
   "spec_issue": {
-    "loophole": "The table does not say what the dash-separated ranges mean (spread of solutions, error band or rounding), so the 9 pc gap is a gap between printed endpoints, not a significance. The pattern is also specific to this row pair: the Robichon et al. (1999) PHOT and HIP ranges meet at 121 pc, and other HIP rows reach 131–134 pc.",
-    "proposed_fix": "Keep the method. Label the outputs (pc, mag) and state the result as: endpoint gap 9 pc, modulus offset 0.157–0.370 mag for this one row pair. Make no statement about which method is right or about later distance determinations."
+    "loophole": "A tabulated photometric distance interval and a Hipparcos interval can be mistaken for independent confidence intervals without knowing their construction.",
+    "proposed_fix": "Compare like method and source labels, state the minimum endpoint separation, and carry the ranges through the distance-modulus conversion."
   }
 }

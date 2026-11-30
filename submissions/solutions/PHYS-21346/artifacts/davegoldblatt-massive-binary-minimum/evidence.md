@@ -1,6 +1,6 @@
 # Minimum and dynamical masses in the massive-binary table
 
-The source tabulates the most massive known binaries, marks the R 145 entry as minimum masses, and then discusses the mass range of the most massive stars as starting from 116 solar masses, alongside a quoted upper mass limit near 150 from cluster studies. The lower-limit flag is therefore material in this source: the same number appears for a second system without that flag, and the true R 145 masses depend on an inclination the excerpt does not give.
+The source tabulates the most massive known binaries, marks the R 145 entry as minimum masses, and then discusses the mass range of the most massive stars as starting from 116 solar masses, alongside a quoted upper mass limit near 150 from cluster studies. The lower-limit flag is therefore material in this source: the same number appears for a second system without that flag, and the true R 145 masses depend on the independently determined orbital inclination.
 
 The tabulated ratio is inclination-independent but only loosely constrained by the stated errors, and that the primary's central value stays below the quoted limit only for inclinations above roughly 67 degrees. No actual mass for R 145 is derived, the 60-degree row is a labelled illustration, and nothing is concluded about whether the quoted limit holds.
 

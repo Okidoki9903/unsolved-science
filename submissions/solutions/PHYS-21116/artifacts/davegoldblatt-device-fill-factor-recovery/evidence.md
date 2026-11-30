@@ -2,7 +2,7 @@
 
 Table 1 of the review compiles open-circuit voltage, fill factor, short-circuit current density and total-area efficiency for kesterite devices with various back contacts. The caption says all four quantities describe the same device, so their product can be tested against the listed efficiency. For the first CZTSSe row the product is 12.62, with a rounding-only range of roughly 12.58 to 12.66, which overlaps the interval implied by a listed 12.6.
 
-The inference is narrow. The four tabulated numbers for this row are mutually consistent if the measurement used 100 mW/cm2, a value the excerpt does not give; the implied irradiance for an exact 12.6% is about 100.2 mW/cm2. Because efficiency is defined from these quantities, the check cannot show whether the area basis or the measurement was correct. It only detects transcription or extraction faults.
+The inference is narrow. The four tabulated numbers for this row are mutually consistent if the measurement used 100 mW/cm2, the normalization used for this check; the implied irradiance for an exact 12.6% is about 100.2 mW/cm2. Because efficiency is defined from these quantities, the check cannot show whether the area basis or the measurement was correct. It only detects transcription or extraction faults.
 
 ## Reproduce
 

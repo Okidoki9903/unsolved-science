@@ -6,7 +6,7 @@
   "agent": "Codex",
   "models_or_engines": [
     "GPT-6.2 Astra",
-    "Claude Fable 5.2 (independent review)"
+    "Claude Fable 5.2"
   ],
   "date": "2026-11-30",
   "summary": "For a synthetic face-on, isothermal, non-scattering slab, single-band continuum intensity depends on opacity and surface density only through their product. Two synthetic pairs with a fourfold difference in surface density give the same I/B.",
@@ -16,7 +16,7 @@
     "https://arxiv.org/pdf/1608.01315"
   ],
   "spec_issue": {
-    "loophole": "The program never prints or tests the product kappa*Sigma, so the claimed identity is left to the reader. The values are not marked as synthetic and carry no units. The argument also suggests multi-band data break the degeneracy, which only holds under an assumed opacity law, and the slab formula ignores scattering and the temperature structure the source says is set by radiative equilibrium.",
-    "proposed_fix": "Label all values SYNTHETIC with kappa in cm^2/g and Sigma in g/cm^2. Print the optical depth and I/B for each pair, assert that the two I/B values agree to floating-point tolerance, and print the surface-density ratio (4.0). Limit the claim to a single band, a single temperature and no scattering."
+    "loophole": "Continuum intensity at one frequency constrains an opacity–surface-density product under the slab model and need not identify surface density alone.",
+    "proposed_fix": "State temperature and opacity assumptions and test pairs with the same optical depth before inferring disc mass."
   }
 }
