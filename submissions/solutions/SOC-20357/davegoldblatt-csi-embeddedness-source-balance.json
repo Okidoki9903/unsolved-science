@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20357",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "Only 6 of the 16 interviews in Table 2 come from international organizations, and Case 2 (Tencent) has none. Its two interviews are with a company vice president and staff. Any trust-based embeddedness evidence drawn from Case 2 therefore rests on firm-side testimony plus 11 archival items, with no account from WFP or any other international partner.",
+  "reduction": {
+    "target": "The Tencent case has no interview from an international organization, though embeddedness with such organizations is the paper's first mechanism",
+    "argument": "1) Interview totals are 5+2+6+3=16. International-organization interviews are 1+0+3+2=6, so 6/16=3/8. Case 2 contributes 0 of those 6, and its 2 interviews are the company vice president and staff.\n2) The abstract names embeddedness in partnerships with international organizations, 'based on deep-rooted trust', as the first mechanism. Table 1 lists WFP among Tencent's partners.\n3) Consequence: Cases 1, 3 and 4 offer testimony from the international-organization side of the partnership, but Case 2 does not. The excerpted trust passage quotes a Tencent vice president on partners delivering more than committed without opportunism. Wherever Case 2 is used as evidence of trust-based embeddedness, that evidence is one-sided because of how the sample was built, not because of an analytic choice.\n4) Acceptance condition: cross-case statements that embeddedness with international organizations held across the four cases should be qualified. They are triangulated from the international-partner side in three cases and from the firm side only in Case 2."
+  },
+  "artifact_file": "artifacts/davegoldblatt-csi-embeddedness-source-balance/README.md",
+  "references": [
+    "https://doi.org/10.1111/jpim.12691",
+    "https://ora.ox.ac.uk/objects/uuid:cc9103b6-6342-4d42-ab6e-cbc9fbf2f919/files/r9s1617089"
+  ],
+  "payload": {
+    "scope": "This is measured from Table 2 and the excerpted text only. It does not claim that the Tencent–WFP partnership was formed during the crisis, or that the paper's coding is wrong. It audits whose voice supports each case. No dated external record of earlier Tencent Foundation–WFP collaboration was checked."
+  }
+}

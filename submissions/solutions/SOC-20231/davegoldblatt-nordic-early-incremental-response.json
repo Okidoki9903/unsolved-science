@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20231",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Asks whether the authors' synthesis, that Nordic challenges are solved incrementally and often at an early stage with a broadening range of actors, holds across both the exogenous and the endogenous challenges the special issue studies.",
+  "spec_issue": {
+    "loophole": "The authors' introduction to a special issue concludes that, 'although not perfect,' challenges are solved incrementally and often at an early stage. They restate this as the Nordic regulatory model being 'highly adaptable'. Separately, they report high variation within the Nordics and a trend over time toward a broader range of actors in the policy and regulatory process. The abstract does not say how 'early stage' or 'broader range of actors' is measured. It also does not say whether the pattern differs between the exogenous challenges (market liberalization promoted by EU integration and the gig economy, and the COVID-19 pandemic) and the endogenous ones (regulation of child-care quality and retirement ages).",
+    "proposed_fix": "Code each case study in the special issue on two measures. The first is the lag from when the challenge first appears on a national policy agenda to the first binding regulatory response. The second is the count of distinct actor types (state, social partners, municipalities, civil society, firms) in the process at onset and at resolution. Then test whether early responses and actor broadening occur within both the exogenous and the endogenous set, and within each Nordic country studied. This shows whether the adaptability claim holds across challenge types or rests on some of them. To show the pattern is distinctively Nordic, and so a lesson for other political economies, comparable cases from other models would also be needed. Hypothetical cases, not drawn from the special issue. In one, a Nordic country regulates gig-platform work before such work becomes widespread. In the other, a retirement-age reform passes only after years of fiscal pressure. Both may be incremental, but only the first is early. The authors say challenges are solved 'often', not always, at an early stage, so one late case does not refute the claim. The test is whether early responses are common within both the exogenous and the endogenous set rather than confined to one."
+  },
+  "artifact_file": "artifacts/davegoldblatt-nordic-early-incremental-response/source_check.py",
+  "references": [
+    "https://doi.org/10.1111/rego.12494",
+    "https://api.crossref.org/works/10.1111/rego.12494"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20670",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "Narrowing a 10 km river to 275 m reclaims 160 ha if the former bed averaged 435 m and 200 ha if it averaged 475 m. Both are inside the stated 300–600 m range, so both figures are geometrically feasible. Whatever the total, the planned shares put gardens plus promenades at 1.6–2.1 times the land set aside for cost-recovery sales.",
+  "reduction": {
+    "target": "Sabarmati's 160 and 200 ha reclamation figures imply 435 m and 475 m mean former bed widths over 10 km, and open space is 1.6–2.1 times the saleable land",
+    "argument": "Reclaimed area in hectares = L(m)×(W−275)/10,000. With L = 10,000 m this equals W − 275. So 160 ha implies a mean former width of W = 435 m and 200 ha implies W = 475 m. The feasible range is 25 ha at W = 300 to 325 ha at W = 600, so both reported figures fit the stated bed widths. The upward revision is consistent with a wider mean bed, but the source does not say what changed. For comparison, holding the 160-ha-implied W = 435 m, 200 ha would need L = 2,000,000/160 = 12,500 m. Land use at 200 ha: private 30–40 ha, gardens plus promenades 32% = 64 ha, and a residual for other public facilities of 100−(15 to 20)−30−26−6 = 18–23%. Open space is therefore 32/20 = 1.6 to 32/15 ≈ 2.1 times the saleable land at any total. This puts a number on the designer's 'adding open spaces' framing alongside the cost-recovery allocation."
+  },
+  "artifact_file": "artifacts/davegoldblatt-sabarmati-reclamation-implied-width/README.md",
+  "references": [
+    "https://doi.org/10.6092/issn.2612-0496/8746",
+    "https://cpcl.unibo.it/article/download/8746/10129"
+  ],
+  "payload": {
+    "scope": "This assumes uniform narrowing over the stated 10 km and counts all reclamation as former bed width. Bank land above the old bed, or a changed alignment, would alter the implied W. It does not establish why the figure rose from 160 to 200 ha. The shares are planned, not built. Acceptance condition: compare against SRFDCL's published length and per-bank widths."
+  }
+}

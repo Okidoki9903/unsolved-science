@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20301",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "The abstract argues social work research should more consistently link case and cause, bringing micro-, mezzo- and macro-level information together, and that the profession should scale up practice and research inquiry rather than stay at individual-level interventions.",
+  "spec_issue": {
+    "loophole": "Only the abstract is available. It claims social work seems reluctant to engage with social problems beyond individual-level interventions. It calls for research that links case and cause across micro, mezzo and macro information. It does not say how to tell whether a given study or intervention has actually been scaled up.",
+    "proposed_fix": "As a constructed operationalization not drawn from the paper, define a study as linking case and cause when it pairs individual-level (micro) case data with mezzo- or macro-level information about a cause-level target, such as a policy, market or public-facing change, and reports both. Code a sample of social work research on one problem, for example infant mortality. For each study, record whether it stays at the case level or links case and cause. Also record whether it uses either of the two scaling-up strategies the abstract names: a critical economic lens or engagement with diverse publics. This turns the reticence claim, as it applies to research, into a countable share of studies. It does not measure practice. A study of an individual home-visiting intervention that reports only the outcomes of the families served is case-only. The same study counts as linked if it also uses its case data to identify and test an economic or structural driver of infant mortality."
+  },
+  "artifact_file": "artifacts/davegoldblatt-case-and-cause-scaling-up/source_check.py",
+  "references": [
+    "https://doi.org/10.1177/1049731516658352",
+    "https://api.crossref.org/works/10.1177/1049731516658352"
+  ]
+}

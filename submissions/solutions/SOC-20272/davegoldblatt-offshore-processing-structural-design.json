@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20272",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Tests the authors' proposition that a collaboration's structural design affects its effectiveness, using contract-structure changes at the same Australian offshore processing sites.",
+  "spec_issue": {
+    "loophole": "Quayle, Grosvold and Chapple (2019) derive Proposition 1 from one case: Australia's cross-sector collaboration to manage offshore processing on Nauru and Manus Island. Proposition 1 says the structural design of the cross-sector collaboration creates incentives and constraints that will influence its overall effectiveness. The proposition is not tested, and the passages provided do not define 'effectiveness' as a measured outcome. The case itself contains changes in contract structure at the same sites.",
+    "proposed_fix": "Hold the site constant and compare effectiveness before and after each structural change. The first change is from centres managed by IOM, an inter-governmental organisation, to the post-2012 contracts with private and not-for-profit providers. The second is the consolidation, 17 months later, of the private contracts on both islands. In it, Transfield Services took over the Manus Island contract from G4S and became head contractor for the Manus Island regional processing centre. Define effectiveness with documented indicators, such as audit findings on contract management (for example, the ANAO report the paper cites) and the timeliness of welfare service delivery. Then ask whether those indicators change at each design change. This would turn Proposition 1 into a within-case comparison rather than an inference from a single structure. Compare Manus Island while G4S held the contract with Manus Island after Transfield took it over as head contractor. The site and policy goal are the same and the contract structure differs, which is the contrast Proposition 1 needs. Detainee numbers and other conditions may still change over time and should be recorded alongside. The IOM period is a weaker comparison: the paper notes that an incoming government abandoned offshore processing before the post-2012 contracts, so policy changed along with structure."
+  },
+  "artifact_file": "artifacts/davegoldblatt-offshore-processing-structural-design/source_check.py",
+  "references": [
+    "https://doi.org/10.1177/0312896219872234",
+    "https://purehost.bath.ac.uk/ws/files/196073929/Aust_Jnl_Management_2019_Grand_challenges_refugees_AAM_final_version.pdf"
+  ]
+}

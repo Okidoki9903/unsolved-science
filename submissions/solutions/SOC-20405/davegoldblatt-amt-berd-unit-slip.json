@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20405",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "The report puts 2012 EU-28 business R&D for Advanced Manufacturing Technologies at about €13bn under the transnational method and '10 million' under the national method. Read literally, that is a 1,300-fold drop. The other method changes reported in the same paragraph are 2.5-fold or smaller, so €10bn, a 23% fall, is the consistent reading.",
+  "reduction": {
+    "target": "The '10 million' national-method figure for Advanced Manufacturing is probably a unit slip for '10 billion'",
+    "argument": "Read literally, the AMT fall is 13,000/10 = 1,300-fold. The other two comparisons in the same paragraph are much smaller. Advanced Materials rises by 15/6 = 2.5×. Transport falls by (85−63)/85 = 22/85 ≈ 25.9%. The stated cause is a low ratio of international to national filings in one engineering field. That re-weighting can shrink the field's patent share, but it is not plausible that it removes almost all of a field whose transnational estimate is more than twice that of Advanced Materials. Read as €10bn, the AMT fall is 3/13 ≈ 23%, the same order as the transport change. The reading matters for comparing KETs. Under the €10bn reading, the method switch reverses the AMT–Advanced Materials order modestly: 13 vs 6 becomes 10 vs 15. Under the literal reading, Advanced Materials would be 1,500 times AMT under the national method."
+  },
+  "artifact_file": "artifacts/davegoldblatt-amt-berd-unit-slip/README.md",
+  "references": [
+    "https://doi.org/10.2760/39818",
+    "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC109299/jrc109299_report_on_sgcs_and_kets_with_identifiers.pdf"
+  ],
+  "payload": {
+    "scope": "This is an internal-consistency check, not a recomputation of BERD. It should be confirmed against the 2012 AMT value plotted in the national-method KET panel (Figure 2) or the underlying estimates. Neither is legible in the supplied rows. The same paragraph contains a second editing slip ('It is 85 billion Euros are estimated'), which fits loose copy-editing but does not prove the unit error."
+  }
+}

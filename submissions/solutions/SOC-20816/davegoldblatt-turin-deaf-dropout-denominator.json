@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20816",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "The paper reports 34 dropouts among 81 enrolled students and calls it one third, but that is 42% (one third would be 27). Of students with a resolved outcome, 61% withdrew. Even if every open case graduates, the dropout share stays above one third.",
+  "reduction": {
+    "target": "Turin d/Deaf dropouts are 42% of enrolments, not one third, and the bound only rises",
+    "argument": "34/81 = 0.420. One third of 81 is 27, so 'one third' understates the count by 7 students.\n\nResolved outcomes: 22 graduates + 34 dropouts = 56. Among these, 34/56 = 60.7% dropped out and 39.3% graduated. That leaves 81−56 = 25 students with neither outcome. Adding the 7 graduates now enrolled in an MA gives 25+7 = 32. This is exactly the paper's count of currently enrolled students (Table 1), which is consistent with reading 81, 34 and 22 as one person-level frame, though it does not prove it.\n\nRight-censoring bounds for the eventual dropout share among the 81: if all 25 open cases graduate, 34/81 = 42.0%; if all 25 drop out, 59/81 = 72.8%. Recorded dropouts can only increase as open cases resolve, so 'one third' lies below the lower bound under every assignment of the open cases."
+  },
+  "artifact_file": "artifacts/davegoldblatt-turin-deaf-dropout-denominator/README.md",
+  "references": [
+    "https://openalex.org/W7236528061",
+    "https://journals.azbuki.bg/pedagogy/the-inclusion-of-ddeaf-students-in-the-universities-of-turin-italy-services-provided-individual-plans-and-open-questions/pdf.pdf"
+  ],
+  "payload": {
+    "scope": "This is arithmetic on the published counts only. The 42% figure uses only the paper's own 34 and 81. The resolved-outcome split and the bounds additionally assume that the 22 graduates (since 2000/2001) and the 34 dropouts (observed period) share one window and one person-level frame; the 25+7 = 32 match supports this but does not prove it. If transfers were counted as dropouts, reclassifying them would change the 34 and hence all shares. No causal claim is made."
+  }
+}
