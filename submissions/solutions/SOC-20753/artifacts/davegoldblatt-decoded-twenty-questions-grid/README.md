@@ -1,23 +1,16 @@
-# The surviving question grid crosses is and ought with affirmative and negative forms
+# The object named in Wood’s sustainability question changes which transition passes the test
 
-The extract repeats four clause patterns under the 'For whom/what' and 'How' stems: 'is it being', 'is it not being', 'ought it to be', and 'ought it not to be'. The clipped preceding row repeats 'doing the sustaining'. The following paragraph says the phrasing was kept uniform for ease of recall and allows readers to start with whichever question is most salient. A separate passage uses 'What ought to be sustained?' in an illustration credited to Partridge.
+Wood’s author-posted list prints all twenty questions. The grid has five subjects (object, reason, agent, beneficiary and method), two modes (current or ought) and two polarities. The published example describes whale oil used for lighting and lubrication, and a shift from sustaining whale-oil reserves to sustaining resources for future needs.
 
-Decode the repeated tokens 1% as 'is', '() as 'not', and (+H-) as 'ought'. Read across the 'How' row to recover 'How is it being sustained?', 'How is it not being sustained?', 'How ought it to be sustained?', and 'How ought it not to be sustained?'. The 'For whom/what' row uses the same four clauses. Holding the stem fixed lets a reader shift from describing current practice to asking what should happen while keeping the focus on the same beneficiaries or methods. Two modalities and two polarities give four forms per row. If all twenty questions follow that pattern, twenty divided by four gives five rows.
+Use lighting as one explicitly delimited service in the article’s example. Score a constructed transition on two separately recorded conditions: whale oil is still in use for lighting and lighting remains available. Replacing all whale-oil lamps while preserving lighting scores 0 on the first and 1 on the second. Ending the use of whale oil and losing lighting scores 0 on both. The same commodity response therefore cannot classify whether the service was sustained. Recording the object before asking about method makes the two otherwise conflated transitions distinguishable.
 
-The supplied text supports two complete rows and part of a third. The five-row structure is an inference from the abstract's total. The extract also contains decoding irregularities. H yields 'g' in 'ought' and needs to be read as 'S' in 'Secondly'. Some instances of the final word decode literally as 'sustaned' and are normalized to 'sustained' using complete instances elsewhere in the extract.
+Both transitions are constructed acceptance tests. The historical passage motivates which objects to compare; it does not report lighting coverage under either transition. The twenty prompts do not measure that coverage or rank technologies.
 
-### Arithmetic replay
+Run `python3 verify.py` in this directory. The reproducible output is
 
-Each row compares two exact rational expressions.
+```text
+replacement (0, 1)
+service loss (0, 0)
+```
 
-| Calculation | Comparison | Common value |
-|---|---|---|
-| `2*2` | `4` | `4` |
-| `20/4` | `5` | `5` |
-
-### Evidence locations
-
-- Article search phrase “Another option is to pick any question”.
-- Article search phrase “Mill’s distinction between ‘dead dogma’ and ‘living truth’”.
-
-[Catalog source](https://doi.org/10.31273/eirj.v13i1.1747) · [Full text](https://exchanges.warwick.ac.uk/index.php/exchanges/article/download/1747/1637)
+[Source 1](https://exchanges.warwick.ac.uk/index.php/exchanges/article/download/1747/1637) · [Source 2](https://figshare.com/articles/preprint/20_Open_Questions_to_Prompt_and_Perpetuate_Sustainability_Culture_/29333606) · [Source 3](https://doi.org/10.31273/eirj.v13i1.1747)
