@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit for Unsolved Science HLTH-20467 (spec audit, revision 3).
+"""Audit for Unsolved Science HLTH-20467 (spec audit, revision 4).
 
 Problem: "Critical view of anaphylaxis epidemiology: open questions and new
 perspectives" (Tanno et al., Allergy Asthma Clin Immunol 2018,
@@ -65,10 +65,55 @@ Findings (machine-checked by this script):
       Center, Boston); hospital-observed recurrence must not be equated
       with population-wide recurrence, and external validation on a second
       institution is a required Stage 2 element. Scientific falsifiers
-      (the criteria cannot be operationalized from notes; the pipeline
-      cannot beat the ICD baseline) are separated from logistical
-      feasibility gates (too few true cases; no two allergists available),
-      which block execution without falsifying the science.
+      are separated from logistical feasibility gates, which block
+      execution without falsifying the science.
+  F14. The published ICD-code baseline is split into coded-conditional and
+      all-ED figures: Carrell et al. 2023 sampled only ICD-coded visits
+      (external PPV 78%, sensitivity 56% conditional on coded visits),
+      while Hazlehurst, Carrell et al. 2024 (Am J Epidemiol 2024;193:1494-
+      1496, DOI 10.1093/aje/kwae063) estimated all-ED ICD-10-CM sensitivity
+      at 62% (95% CI 53-71) and PPV 66% (29/44 chart-reviewed coded events
+      validated), with ~40 genuine uncoded events estimated in 100,634 ED
+      encounters — so ~38% of true ED anaphylaxis events are uncoded.
+      Williamson et al. 2026 (medRxiv preprint, DOI 10.64898/2026.06.09.
+      26355005) extends this line to weakly-supervised NLP phenotyping
+      (best AUC 0.931 at KPWA; PPV 0.52-0.77, sensitivity 0.78-1.00).
+  F15. MIMIC-IV-ED note availability is split into Track 1A and Track 1B:
+      MIMIC-IV-Note discharge summaries exist only for hospitalizations
+      (keyed by hadm_id); 203,016 of 425,087 ED stays in MIMIC-IV-ED v2.2
+      have a linked hospital admission, so ~222,071 treat-and-release
+      stays have no discharge summary at all. Track 1A (admitted
+      ED-to-inpatient, discharge summaries) carries admission-severity
+      selection bias; Track 1B (treat-and-release) uses structured triage
+      text, vitals, and Pyxis epinephrine dispensing only. Temporal
+      holdouts use MIMIC-IV's 3-year anchor_year_group buckets, not exact
+      calendar years (dates are shifted).
+  F16. Stage 2 estimation must use inverse-probability weighting (IPW /
+      Horvitz-Thompson) over explicit stratum quotas (ICD-coded vs uncoded
+      high-risk candidates) with patient-clustered (subject_id) bootstrap
+      95% CIs; unweighted metrics on a stratified sample are biased, and
+      within-patient clustering inflates variance by DEFF = 1 + (mbar-1)
+      * rho. Correction of rev 2: Carrell's ~65% confirmation rate holds
+      only inside ICD-coded visits, so "300 encounters yield ~195
+      confirmed cases" is wrong for the broader candidate pool; the
+      minimums (150 true cases, 200 predicted positives) are met by
+      sizing up per stratum, not by assuming a confirmation rate.
+  F17. The ICD-only baseline covers both ICD-9-CM (995.0, 995.60-995.69,
+      999.41, 999.42, 999.49 — verified against the CDC ICD-9-CM FY12
+      tabular addenda) and ICD-10-CM (T78.0, T78.2, T80.5, T88.6),
+      reported both raw and filtered to ICD-10-CM initial-encounter (A)
+      7th-character codes, so submissions do not beat a strawman.
+  F18. Stage 2 adjudication is blinded: the dual allergists must be
+      blinded to both model outputs and billing ICD codes (preventing
+      incorporation bias), with a third board-certified allergist
+      adjudicating disagreements.
+  F19. The scientific falsifier is tightened from "better than chance" to
+      a clinical reliability floor: blinded dual-allergist inter-rater
+      agreement below Cohen's kappa < 0.60 (or Gwet's AC1 < 0.65) on
+      retrospective EHR charts using the 2024 GA2LEN clinical support
+      tool, or episode-vs-follow-up linkage failing to beat the A-filtered
+      ICD-9/10 baseline. The GA2LEN citation is completed: Dribin et al.,
+      J Allergy Clin Immunol 2025;156(2):406-417.e6 (Crossref-verified).
 
 Manual source-paper findings (NOT machine-checked by this script):
   M1. The paper is a critical review / perspective, not a trial; it proposes no
@@ -113,7 +158,7 @@ import sys
 import urllib.request
 from fractions import Fraction
 
-SCRIPT_REVISION = 3
+SCRIPT_REVISION = 4
 PINNED_COMMIT = "b85742e2961a36d117d7f582c92b353e4e8127ad"
 CATALOG_CITED_BY = 106
 SNAPSHOT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -237,7 +282,138 @@ CARRELL_2023 = {
     "external_sensitivity": 0.56,
 }
 
-# Stage 2 adjudication sample sizing (binomial formula
+# All-ED ICD-code performance (verified against the Oxford Academic full
+# text 2026-11-30: Am J Epidemiol 2024;193(10):1494-1496, DOI
+# 10.1093/aje/kwae063, PMID 38751242). Setting: Kaiser Permanente Northwest
+# ED encounters, 2018. A 10% random sample (9,995 of 99,904 eligible
+# encounters, 9,272 patients) yielded 103 records for review and 6 validated
+# uncoded events; 4 of the 6 would be missed by code-based algorithms (2
+# would likely have been detected). Extrapolated: ~40 genuine uncoded events
+# (95% CI 11-103) in 100,634 ED encounters; 100 coded encounters, 44
+# chart-reviewed in the prior study, 29 validated (PPV 66%); estimated
+# genuine coded events 66; sensitivity 66/(66+40) = 62% (95% CI 53-71).
+HAZLEHURST_2024 = {
+    "authors": "Hazlehurst B, Carrell DS et al.",
+    "title": ("Finding uncoded anaphylaxis in electronic health records to "
+              "estimate the sensitivity of International Classification of "
+              "Diseases, Tenth Revision, Clinical Modification codes"),
+    "journal": "Am J Epidemiol",
+    "year": 2024,
+    "volume": 193,
+    "issue": 10,
+    "pages": "1494-1496",
+    "doi": "10.1093/aje/kwae063",
+    "pmid": 38751242,
+    "site": "Kaiser Permanente Northwest (KPNW), ED encounters 2018",
+    "ed_encounters_total": 100634,
+    "sample_encounters": 9995,
+    "sample_patients": 9272,
+    "reviewed": 103,
+    "validated_uncoded": 6,
+    "missed_by_codes": 4,
+    "estimated_uncoded_total": 40,
+    "estimated_uncoded_ci": "11-103",
+    "coded_encounters": 100,
+    "coded_reviewed": 44,
+    "coded_validated": 29,
+    "ppv": 0.66,
+    "estimated_coded_genuine": 66,
+    "sensitivity": 0.62,
+    "sensitivity_ci": "53-71",
+}
+
+# Weakly-supervised NLP phenotyping preprint (verified via the medRxiv API
+# and PubMed esummary 2026-11-30: abstract read in full from the API).
+# Two systems (Kaiser Permanente Washington and Vanderbilt); best AUC 0.931
+# for an NLP-based silver-label model at KPWA; PPV 0.52-0.77 and sensitivity
+# 0.78-1.00 at the F1-maximizing threshold depending on model and site.
+# Note: clinical text at KPWA was available only for outpatient encounters
+# and secure messaging.
+WILLIAMSON_2026 = {
+    "authors": "Williamson BD et al.",
+    "title": ("Identifying anaphylaxis using weakly-supervised prediction "
+              "models and natural language processing"),
+    "journal": "medRxiv (preprint)",
+    "year": 2026,
+    "doi": "10.64898/2026.06.09.26355005",
+    "pmid": 42369512,
+    "posted": "2026-06-17",
+    "version": 1,
+    "sites": ("Kaiser Permanente Washington (KPWA) and Vanderbilt "
+              "University Medical Center (VUMC)"),
+    "best_auc_kpwa": 0.931,
+    "ppv_range": "0.52-0.77",
+    "sensitivity_range": "0.78-1.00",
+}
+
+# MIMIC-IV-ED note availability (verified 2026-11-30). MIMIC-IV-Note's
+# discharge table holds discharge summaries for hospitalizations only
+# (MIMIC docs: "Discharge summaries for hospitalizations", keyed by
+# hadm_id); treat-and-release ED stays have no discharge summary. ED stay
+# counts (MIMIC-IV-ED v2.2, edstays = 425,087 rows, MIMIC docs): 203,016
+# stays have a linked hospital admission (Brown CODIAC MIMIC-IV
+# documentation; independently, a 2026 analysis of MIMIC-IV-ED v2.2
+# reports the same count), so 425,087 - 203,016 = 222,071 stays have no
+# linked admission. Note: the ED disposition field records 158,010 stays
+# as ADMITTED, a different and narrower count than the hadm_id linkage;
+# the linkage count is the operative one for discharge-summary
+# availability. Temporal splits use anchor_year_group (3-year buckets in
+# the patients table), not exact calendar years (dates are shifted).
+MIMIC_ED_NOTES = {
+    "ed_stays_total": 425087,
+    "linked_hospital_admission": 203016,
+    "no_linked_admission": 222071,
+    "disposition_admitted": 158010,
+    "note_source": ("MIMIC-IV-Note discharge table: discharge summaries for "
+                    "hospitalizations only, keyed by hadm_id"),
+    "track_1a": ("Admitted ED-to-inpatient stays with discharge summaries; "
+                 "admission-severity selection bias must be reported"),
+    "track_1b": ("Treat-and-release ED stays: structured triage chief "
+                 "complaints, vitals, and Pyxis epinephrine dispensing only; "
+                 "no free-text ED provider notes"),
+    "temporal_holdout_unit": "anchor_year_group (3-year buckets)",
+}
+
+# ICD-9-CM anaphylaxis codes (verified against the CDC ICD-9-CM FY12
+# tabular addenda and index, 2026-11-30): 995.0 anaphylactic reaction or
+# shock; 995.60-995.69 anaphylactic reaction due to food (unspecified,
+# peanuts, crustaceans, fruits/vegetables, tree nuts/seeds, fish, food
+# additives, milk products, eggs, other specified food); 999.41 due to
+# administration of blood/blood products, 999.42 due to vaccination,
+# 999.49 due to other serum. 1 + 10 + 3 = 14 codes.
+ICD9_ANAPHYLAXIS_CODES = [
+    "995.0",
+    "995.60", "995.61", "995.62", "995.63", "995.64",
+    "995.65", "995.66", "995.67", "995.68", "995.69",
+    "999.41", "999.42", "999.49",
+]
+
+# ICD-10-CM anaphylaxis codes (as in the rev 1/2 baseline).
+ICD10_ANAPHYLAXIS_CODES = ["T78.0", "T78.2", "T80.5", "T88.6"]
+
+# The ICD-only comparator: both code systems (MIMIC-IV spans the 2015
+# ICD-9 to ICD-10 transition), reported both raw and filtered to ICD-10-CM
+# initial-encounter (7th character "A") codes.
+ICD_BASELINE = {
+    "icd9_codes": ICD9_ANAPHYLAXIS_CODES,
+    "icd10_codes": ICD10_ANAPHYLAXIS_CODES,
+    "seventh_character_filter": "A (initial encounter)",
+    "reported": "raw counts and A-filtered counts, both",
+}
+
+# Stage 2 adjudication protocol (blinding prevents incorporation bias).
+ADJUDICATION = {
+    "reviewers": "two board-certified allergists",
+    "blinded_to": ["model outputs", "billing ICD codes"],
+    "tie_breaker": "third board-certified allergist",
+    "tool": "2024 GA2LEN clinical support tool",
+    "kappa_threshold": 0.60,
+    "gwet_ac1_threshold": 0.65,
+    "kappa_rule": ("Cohen's kappa < 0.60 (or Gwet's AC1 < 0.65) on blinded "
+                   "retrospective EHR charts falsifies the benchmark"),
+}
+
+# Stage 2 sample sizing (binomial formula
 # n = z^2 p(1-p) / d^2, z = 1.96, d = 0.05; Wilson values computed by
 # required_n_wilson below). The 300-encounter floor is sized up until the
 # minimums are met; it is not a guarantee.
@@ -255,7 +431,24 @@ SAMPLE_SIZE = {
     "min_predicted_positive_cases": 200,
     "stage2_encounters_floor": 300,
     "stage2_encounters_ceiling": 500,
+    # Correction of rev 2 (2026-11-30, PR #1991 revision 3): Carrell's ~65%
+    # confirmation rate (154/239 = 64% development, 180/277 = 65%
+    # validation) applies ONLY inside ICD-coded visits. It does NOT apply
+    # to the broader candidate pool (which adds uncoded allergic-reaction
+    # and epinephrine visits, where the confirmation rate is unknown and
+    # lower). Rev 2's "300 encounters yield ~195 confirmed cases" is
+    # therefore wrong and is retracted here: the minimums are met by
+    # explicit per-stratum quotas and sizing up, not by assuming a rate.
     "confirmation_rate": "154/239 = 64% (development), 180/277 = 65% (validation), Carrell et al. 2023",
+    "confirmation_rate_scope": ("Carrell's ~65% confirmation rate applies "
+                                "ONLY inside ICD-coded visits, not to the "
+                                "broader candidate pool; rev 2's '300 "
+                                "encounters yield ~195 confirmed cases' is "
+                                "corrected and retracted"),
+    "stratum_quotas_required": True,
+    "estimators": ("IPW / Horvitz-Thompson with patient-clustered "
+                   "(subject_id) bootstrap 95% CIs"),
+    "deff_formula": "DEFF = 1 + (mbar - 1) * rho",
 }
 
 # The formalized problem statement (Rank 1 of three candidates; Ranks 2-3
@@ -264,14 +457,26 @@ SAMPLE_SIZE = {
 # sources are named so a maintainer can check them.
 RANK1_SPEC = {
     "task": ("Episode-vs-patient disambiguation and recurrence estimation on "
-             "longitudinal EHR data"),
+             "longitudinal EHR data, over both ICD-coded anaphylaxis "
+             "encounters and uncoded high-risk candidates (allergic-reaction "
+             "codes, epinephrine administration/orders, triage chief "
+             "complaints, vitals, and clinical notes where available)"),
     "criteria": "2024 GA2LEN consensus definition and clinical support tool",
-    "stage1_data": ("Credentialed MIMIC-IV / MIMIC-IV-ED cohort "
-                    "(longitudinal subject_id + hadm_id + stay_id + discharge "
-                    "notes; ICD-9/10 only, no native ICD-11 codes, no "
-                    "gold-standard anaphylaxis labels). MIMIC-IV is a "
-                    "single-center dataset (Beth Israel Deaconess Medical "
-                    "Center, Boston)"),
+    "stage1_data": ("Credentialed MIMIC-IV / MIMIC-IV-ED / MIMIC-IV-Note "
+                    "cohort (longitudinal subject_id + hadm_id + stay_id; "
+                    "ICD-9/10 only, no native ICD-11 codes, no "
+                    "gold-standard anaphylaxis labels), split into Track 1A "
+                    "(admitted ED-to-inpatient stays with MIMIC-IV-Note "
+                    "discharge summaries; admission-severity selection bias "
+                    "must be reported) and Track 1B (treat-and-release ED "
+                    "stays: structured triage text, vitals, and Pyxis "
+                    "epinephrine dispensing only; no free-text ED provider "
+                    "notes). MIMIC-IV is a single-center dataset (Beth "
+                    "Israel Deaconess Medical Center, Boston)"),
+    "tracks": {
+        "1A": MIMIC_ED_NOTES["track_1a"],
+        "1B": MIMIC_ED_NOTES["track_1b"],
+    },
     "single_center_limitation": ("MIMIC-IV is a single-center dataset "
                                  "(Beth Israel Deaconess Medical Center, "
                                  "Boston). Hospital-observed recurrence must "
@@ -279,44 +484,91 @@ RANK1_SPEC = {
                                  "recurrence; external validation on a second "
                                  "institution is a required Stage 2 element, "
                                  "not optional"),
-    "stage1_holdout": "Hidden temporal / hospital-unit holdout",
+    "stage1_holdout": ("Split by anchor_year_group (3-year buckets, e.g. "
+                       "train 2011-2016, hold out 2017-2019) and hospital "
+                       "unit, grouped strictly by subject_id (zero patient "
+                       "leakage)"),
     "stage2": ("Blinded dual-allergist chart adjudication of a stratified "
-               "sample of 300-500 encounters (floor 300; sized up until at "
-               "least 150 confirmed true cases and at least 200 "
-               "predicted-positive cases are in hand), using the 2024 GA2LEN "
-               "clinical support tool"),
+               "sample of 300-500 encounters (floor 300; explicit stratum "
+               "quotas for ICD-coded vs uncoded high-risk candidates, sized "
+               "up per stratum until at least 150 confirmed true cases and "
+               "at least 200 predicted-positive cases are in hand), using "
+               "the 2024 GA2LEN clinical support tool. Reviewers are "
+               "blinded to model outputs and billing ICD codes; a third "
+               "board-certified allergist resolves disagreements"),
+    "estimation": ("IPW / Horvitz-Thompson estimators over the sampling "
+                   "strata with patient-clustered (subject_id) bootstrap "
+                   "95% CIs; unweighted metrics on a stratified sample are "
+                   "biased. Within-patient clustering inflates variance by "
+                   "DEFF = 1 + (mbar - 1) * rho"),
     "scoring_stage1": ("Macro-F1 and Brier/CRPS on episode-vs-follow-up "
-                       "classification and recurrence-rate calibration"),
-    "scoring_stage2": ("Sensitivity, specificity, PPV, and Weighted Interval "
-                       "Score (WIS) on held-out patient-level vs episode-level "
-                       "rates, reported under TRIPOD+AI"),
+                       "classification and recurrence-rate calibration, "
+                       "stratified by Track 1A and Track 1B"),
+    "scoring_stage2": ("IPW-adjusted sensitivity, specificity, PPV, and "
+                       "Weighted Interval Score (WIS) with patient-clustered "
+                       "bootstrap 95% CIs on held-out patient-level vs "
+                       "episode-level rates, reported under TRIPOD+AI. Both "
+                       "overall (coded + uncoded) and ICD-coded-conditional "
+                       "metrics must be reported"),
     "success": {
         "ppv_min": 0.85,
         "sensitivity_min": 0.90,
         "patient_to_episode_ratio_error_max_pct": 10,
-        "beats_baseline": "ICD-code-only encounter counts (T78.0/T78.2/T80.5/T88.6)",
+        "beats_baseline": ("ICD-9/10 baseline (ICD-9-CM 995.0, "
+                           "995.60-995.69, 999.41, 999.42, 999.49; ICD-10-CM "
+                           "T78.0/T78.2/T80.5/T88.6), reported raw and "
+                           "filtered to ICD-10-CM initial-encounter (A) codes"),
+        "beats_a_filtered_baseline": ("The A-filtered ICD-9/10 baseline: "
+                                      "the lower 95% cluster-bootstrap CI "
+                                      "bounds of the IPW point estimates must "
+                                      "strictly exceed it"),
         "beats_nlp_baseline": ("Carrell et al. 2023 NLP+ML (external PPV "
-                               "0.78, sensitivity 0.56); the B1 thresholds "
-                               "are set above the best published externally "
+                               "0.78, sensitivity 0.56, conditional on "
+                               "ICD-coded visits); the B1 thresholds are set "
+                               "above the best published externally "
                                "validated NLP baseline, not arbitrarily"),
+        "report_against": ("Direct head-to-head metrics against Carrell et "
+                           "al. 2023 (ICD-coded conditional external PPV "
+                           "78% / sensitivity 56%) and Hazlehurst et al. "
+                           "2024 (all-ED ICD-10-CM sensitivity 62% / PPV "
+                           "66%)"),
+        "pass_rule": ("The IPW point estimate must achieve PPV >= 0.85, "
+                      "sensitivity >= 0.90, and <= 10% relative error in the "
+                      "patient-to-episode ratio, with lower 95% "
+                      "cluster-bootstrap CI bounds strictly exceeding the "
+                      "A-filtered ICD-9/10 baseline"),
     },
+    "icd_baseline": ICD_BASELINE,
+    "adjudication": ADJUDICATION,
     "loophole_closure": ("Evaluate on a hidden holdout with blinded "
                          "adjudication distinguishing follow-up visits, "
                          "biphasic reactions, and distinct recurrences; "
-                         "require external validation on a second institution "
-                         "(a required Stage 2 element, not optional) or a "
-                         "temporal split"),
+                         "require a mandatory uncoded-candidate stratum with "
+                         "IPW scoring, blinded dual-allergist adjudication "
+                         "with a third-reviewer tie-break, and external "
+                         "validation on a second institution (a required "
+                         "Stage 2 element, not optional) or a temporal "
+                         "split. A pipeline that samples only ICD-coded "
+                         "encounters (missing ~38% of true ED cases), "
+                         "deduplicates by exact subject_id + a fixed-day "
+                         "window without verifying whether a repeat visit is "
+                         "a follow-up/prescription refill vs a new reaction, "
+                         "or overfits to BIDMC templates does not pass"),
     "scientific_falsifiers": [
-        ("Blinded adjudication shows the 2024 GA2LEN criteria cannot be "
-         "operationalized from EHR notes at better than chance"),
-        ("Episode-vs-follow-up linkage cannot beat the ICD-code-only "
-         "baseline on the hidden holdout"),
+        ("Blinded dual-allergist inter-rater agreement below Cohen's kappa "
+         "< 0.60 (or Gwet's AC1 < 0.65) on retrospective EHR charts using "
+         "the 2024 GA2LEN clinical support tool, demonstrating the criteria "
+         "cannot be reliably operationalized from routine EHR documentation"),
+        ("Episode-vs-follow-up linkage fails to beat the A-filtered "
+         "ICD-9/10 baseline on the Stage 2 hidden holdout"),
     ],
     "logistical_gates": [
         ("Insufficient true anaphylaxis cases in MIMIC-IV-ED with complete "
          "clinical notes for reliable recurrence estimation"),
         ("No two independent allergists available for Stage 2 chart "
-         "adjudication"),
+         "adjudication (plus a third for tie-breaks)"),
+        ("No external institution with full ED free-text notes available "
+         "for Stage 2"),
     ],
     "logistical_note": ("Logistical gates block the benchmark's execution; "
                         "they do not falsify the science. Only the "
@@ -442,6 +694,47 @@ def required_n_wilson(p, half_width, z=1.96):
         if n > 100000:
             raise ValueError("no n found below 100000")
     return n
+
+
+def ipw_total(strata):
+    """Horvitz-Thompson total from stratified sampling.
+
+    strata: list of dicts with exact integer population size N, sampled
+    count n, and observed positives y in the stratum. Returns the estimated
+    population total sum(N_h * y_h / n_h) as an exact Fraction. An
+    unweighted (naive) total over the sampled records is biased when
+    sampling fractions differ across strata; IPW corrects it.
+    """
+    total = Fraction(0, 1)
+    for s in strata:
+        N = _require_nonnegative_int("stratum N", s["N"])
+        n = _require_nonnegative_int("stratum n", s["n"])
+        y = _require_nonnegative_int("stratum y", s["y"])
+        if n == 0:
+            raise ValueError("stratum n must be positive")
+        if y > n:
+            raise ValueError("stratum y cannot exceed n")
+        total += Fraction(N * y, n)
+    return total
+
+
+def design_effect(mean_cluster_size, rho):
+    """Variance inflation from within-patient clustering:
+    DEFF = 1 + (mbar - 1) * rho. mbar >= 1, rho in [0, 1]."""
+    if mean_cluster_size < 1:
+        raise ValueError("mean cluster size must be >= 1")
+    if not 0 <= rho <= 1:
+        raise ValueError("rho must be in [0, 1]")
+    return 1 + (mean_cluster_size - 1) * rho
+
+
+def effective_n(n, deff):
+    """Cluster-adjusted effective sample size: n / DEFF."""
+    if n <= 0:
+        raise ValueError("n must be positive")
+    if deff <= 0:
+        raise ValueError("DEFF must be positive")
+    return n / deff
 
 
 # ---------------------------------------------------------------------------
@@ -751,9 +1044,20 @@ def run_fixture_tests():
     check("sample_floor_below_ceiling",
           SAMPLE_SIZE["stage2_encounters_floor"]
           < SAMPLE_SIZE["stage2_encounters_ceiling"])
-    check("sample_floor_covers_true_case_minimum_at_carrell_rate",
-          int(SAMPLE_SIZE["stage2_encounters_floor"] * 0.65)
-          >= SAMPLE_SIZE["min_confirmed_true_cases"])
+    # Rev 3 correction: Carrell's ~65% confirmation rate applies ONLY
+    # inside ICD-coded visits. The rev 2 fixture asserting "300 encounters
+    # at 65% cover the 150-case minimum" encoded a wrong assumption and is
+    # removed; the minimums are met by per-stratum quotas and sizing up.
+    check("sample_confirmation_rate_scope_corrected",
+          "ONLY inside ICD-coded visits"
+          in SAMPLE_SIZE["confirmation_rate_scope"]
+          and "corrected and retracted"
+          in SAMPLE_SIZE["confirmation_rate_scope"])
+    check("sample_stratum_quotas_required",
+          SAMPLE_SIZE["stratum_quotas_required"] is True)
+    check("sample_estimators_ipw",
+          "IPW" in SAMPLE_SIZE["estimators"]
+          and "subject_id" in SAMPLE_SIZE["estimators"])
     check_raises("sample_p_out_of_range",
                  lambda: required_n_normal(1.0, 0.05), ValueError,
                  match="in (0, 1)")
@@ -777,12 +1081,180 @@ def run_fixture_tests():
           any("adjudication" in f or "operationalized" in f
               for f in RANK1_SPEC["scientific_falsifiers"]))
     check("falsifiers_scientific_mention_baseline",
-          any("ICD-code-only" in f
+          any("ICD-code-only" in f or "A-filtered" in f
               for f in RANK1_SPEC["scientific_falsifiers"]))
     check("gates_logistical_mention_cases",
           any("cases" in g for g in RANK1_SPEC["logistical_gates"]))
     check("gates_logistical_mention_allergists",
           any("allergists" in g for g in RANK1_SPEC["logistical_gates"]))
+
+    # --- T14: Hazlehurst et al. 2024 all-ED ICD-code performance ---
+    # 66 genuine coded events / (66 coded + 40 uncoded) = 62% sensitivity;
+    # 29/44 chart-reviewed coded events validated = 66% PPV; 40/106 = 38%
+    # of true ED events uncoded.
+    check("hazlehurst_doi", HAZLEHURST_2024["doi"] == "10.1093/aje/kwae063")
+    check("hazlehurst_pmid", HAZLEHURST_2024["pmid"] == 38751242)
+    check("hazlehurst_citation", HAZLEHURST_2024["volume"] == 193
+          and HAZLEHURST_2024["issue"] == 10
+          and HAZLEHURST_2024["pages"] == "1494-1496")
+    check("hazlehurst_sensitivity_62pct",
+          Fraction(HAZLEHURST_2024["estimated_coded_genuine"],
+                   HAZLEHURST_2024["estimated_coded_genuine"]
+                   + HAZLEHURST_2024["estimated_uncoded_total"])
+          == Fraction(66, 106)
+          and round(66 / 106 * 100) == 62
+          and HAZLEHURST_2024["sensitivity"] == 0.62)
+    check("hazlehurst_sensitivity_ci",
+          HAZLEHURST_2024["sensitivity_ci"] == "53-71")
+    check("hazlehurst_ppv_66pct",
+          Fraction(HAZLEHURST_2024["coded_validated"],
+                   HAZLEHURST_2024["coded_reviewed"])
+          == Fraction(29, 44)
+          and round(29 / 44 * 100) == 66
+          and HAZLEHURST_2024["ppv"] == 0.66)
+    check("hazlehurst_uncoded_share_38pct",
+          round(HAZLEHURST_2024["estimated_uncoded_total"]
+                / (HAZLEHURST_2024["estimated_coded_genuine"]
+                   + HAZLEHURST_2024["estimated_uncoded_total"]) * 100)
+          == 38)
+    check("hazlehurst_sample_10pct",
+          HAZLEHURST_2024["sample_encounters"] == 9995
+          and HAZLEHURST_2024["ed_encounters_total"] == 100634)
+    check("hazlehurst_carrell_conditional_vs_all_ed",
+          CARRELL_2023["external_sensitivity"]
+          != HAZLEHURST_2024["sensitivity"]
+          and "conditional" in RANK1_SPEC["success"]["beats_nlp_baseline"])
+    check("williamson_2026_preprint",
+          WILLIAMSON_2026["doi"] == "10.64898/2026.06.09.26355005"
+          and WILLIAMSON_2026["pmid"] == 42369512
+          and WILLIAMSON_2026["posted"] == "2026-06-17"
+          and WILLIAMSON_2026["version"] == 1)
+    check("williamson_2026_auc",
+          WILLIAMSON_2026["best_auc_kpwa"] == 0.931)
+
+    # --- T15: MIMIC-IV-ED note-availability split (Track 1A / 1B) ---
+    check("mimic_ed_total_425087",
+          MIMIC_ED_NOTES["ed_stays_total"] == 425087)
+    check("mimic_ed_linked_plus_unlinked_is_total",
+          MIMIC_ED_NOTES["linked_hospital_admission"]
+          + MIMIC_ED_NOTES["no_linked_admission"]
+          == MIMIC_ED_NOTES["ed_stays_total"])
+    check("mimic_ed_linked_203016",
+          MIMIC_ED_NOTES["linked_hospital_admission"] == 203016)
+    check("mimic_ed_unlinked_majority",
+          MIMIC_ED_NOTES["no_linked_admission"]
+          > MIMIC_ED_NOTES["ed_stays_total"] // 2)
+    check("mimic_ed_disposition_narrower_than_linkage",
+          MIMIC_ED_NOTES["disposition_admitted"]
+          < MIMIC_ED_NOTES["linked_hospital_admission"])
+    check("mimic_ed_notes_hospitalizations_only",
+          "hospitalizations only" in MIMIC_ED_NOTES["note_source"]
+          and "hadm_id" in MIMIC_ED_NOTES["note_source"])
+    check("tracks_1a_1b_recorded",
+          "discharge summaries" in RANK1_SPEC["tracks"]["1A"]
+          and "Pyxis" in RANK1_SPEC["tracks"]["1B"]
+          and "no free-text ED provider notes"
+          in RANK1_SPEC["tracks"]["1B"])
+    check("holdout_anchor_year_group",
+          "anchor_year_group" in RANK1_SPEC["stage1_holdout"]
+          and "subject_id" in RANK1_SPEC["stage1_holdout"])
+
+    # --- T16: IPW estimation and patient clustering ---
+    # Two-stratum synthetic example: coded stratum N=1000, n=100, y=65;
+    # uncoded stratum N=9000, n=100, y=5. HT total = 650 + 450 = 1100,
+    # while the naive unweighted total (70) is far below it.
+    check("ipw_total_two_strata",
+          ipw_total([{"N": 1000, "n": 100, "y": 65},
+                     {"N": 9000, "n": 100, "y": 5}])
+          == Fraction(1100, 1))
+    check("ipw_total_beats_naive",
+          ipw_total([{"N": 1000, "n": 100, "y": 65},
+                     {"N": 9000, "n": 100, "y": 5}])
+          != 65 + 5)
+    check("ipw_total_single_stratum",
+          ipw_total([{"N": 500, "n": 50, "y": 10}]) == Fraction(100, 1))
+    check_raises("ipw_y_exceeds_n",
+                 lambda: ipw_total([{"N": 100, "n": 10, "y": 11}]),
+                 ValueError, match="cannot exceed")
+    check_raises("ipw_n_zero",
+                 lambda: ipw_total([{"N": 100, "n": 0, "y": 0}]),
+                 ValueError, match="positive")
+    check("deff_no_clustering", design_effect(1, 0.5) == 1.0)
+    check("deff_two_per_patient_rho_half",
+          design_effect(2, 0.5) == 1.5)
+    check("deff_five_per_patient_rho_quarter",
+          design_effect(5, 0.25) == 2.0)
+    check("effective_n_halved_at_deff_2",
+          effective_n(300, 2.0) == 150.0)
+    check_raises("deff_rho_out_of_range",
+                 lambda: design_effect(2, 1.5), ValueError,
+                 match="in [0, 1]")
+    check("estimation_requires_ipw",
+          "IPW" in RANK1_SPEC["estimation"]
+          and "subject_id" in RANK1_SPEC["estimation"]
+          and "DEFF" in RANK1_SPEC["estimation"])
+    check("scoring_stage2_ipw_and_cluster_bootstrap",
+          "IPW-adjusted" in RANK1_SPEC["scoring_stage2"]
+          and "clustered bootstrap" in RANK1_SPEC["scoring_stage2"]
+          and "coded-conditional" in RANK1_SPEC["scoring_stage2"])
+
+    # --- T17: full ICD-9/10 baseline with 7th-character A filter ---
+    check("icd9_fourteen_codes", len(ICD9_ANAPHYLAXIS_CODES) == 14)
+    check("icd9_includes_995_0", "995.0" in ICD9_ANAPHYLAXIS_CODES)
+    check("icd9_food_range_complete",
+          all(f"995.{i}" in ICD9_ANAPHYLAXIS_CODES
+              for i in ("60", "61", "62", "63", "64",
+                        "65", "66", "67", "68", "69")))
+    check("icd9_serum_codes",
+          all(c in ICD9_ANAPHYLAXIS_CODES
+              for c in ("999.41", "999.42", "999.49")))
+    check("icd10_four_codes", ICD10_ANAPHYLAXIS_CODES ==
+          ["T78.0", "T78.2", "T80.5", "T88.6"])
+    check("icd_baseline_a_filter",
+          ICD_BASELINE["seventh_character_filter"].startswith("A")
+          and ICD_BASELINE["reported"]
+          == "raw counts and A-filtered counts, both")
+    check("icd_baseline_in_spec",
+          RANK1_SPEC["icd_baseline"] is ICD_BASELINE
+          and "995.0" in RANK1_SPEC["success"]["beats_baseline"])
+    check("pass_rule_lower_ci_exceeds_a_filtered",
+          "lower 95% cluster-bootstrap CI bounds strictly exceeding"
+          in RANK1_SPEC["success"]["pass_rule"]
+          and "A-filtered" in RANK1_SPEC["success"]["pass_rule"])
+    check("report_against_both_baselines",
+          "Carrell" in RANK1_SPEC["success"]["report_against"]
+          and "Hazlehurst" in RANK1_SPEC["success"]["report_against"])
+
+    # --- T18: blinded adjudication and the kappa falsifier ---
+    check("adjudication_blinded_to_model_and_codes",
+          ADJUDICATION["blinded_to"]
+          == ["model outputs", "billing ICD codes"])
+    check("adjudication_tie_breaker",
+          ADJUDICATION["tie_breaker"] == "third board-certified allergist")
+    check("kappa_threshold_060",
+          ADJUDICATION["kappa_threshold"] == 0.60)
+    check("gwet_ac1_threshold_065",
+          ADJUDICATION["gwet_ac1_threshold"] == 0.65)
+    check("falsifier_kappa_in_spec",
+          any("kappa" in f and "< 0.60" in f
+              for f in RANK1_SPEC["scientific_falsifiers"]))
+    check("falsifier_gwet_in_spec",
+          any("AC1 < 0.65" in f
+              for f in RANK1_SPEC["scientific_falsifiers"]))
+    check("falsifier_a_filtered_baseline_in_spec",
+          any("A-filtered" in f
+              for f in RANK1_SPEC["scientific_falsifiers"]))
+    check("falsifier_no_better_than_chance_removed",
+          not any("better than chance" in f
+                  for f in RANK1_SPEC["scientific_falsifiers"]))
+    check("adjudication_in_spec",
+          RANK1_SPEC["adjudication"] is ADJUDICATION
+          and "third" in RANK1_SPEC["stage2"])
+    check("gates_include_external_notes_and_tie_breaker",
+          any("free-text notes" in g
+              for g in RANK1_SPEC["logistical_gates"])
+          and any("tie-breaker" in g or "tie-breaks" in g
+                  for g in RANK1_SPEC["logistical_gates"]))
 
     return results
 
