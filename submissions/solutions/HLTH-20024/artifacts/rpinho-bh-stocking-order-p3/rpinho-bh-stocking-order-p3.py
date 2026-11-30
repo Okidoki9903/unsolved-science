@@ -22,6 +22,13 @@ Checks (exit 0 = all pass):
   2. the survey's own worked example (mu=2, K=3, h=(1, 2, 2+h)): difference of averages
      27 h (h+1) / (46 (11h+103)(5h+46));
   3. 1,000 random cases: forward iteration vs the formula (error < 1e-9 of the average).
+  4. Harvesting (Open Problem 3.2, Eq. 3.5 with p = 3): the identity is algebraic, so it holds with
+     eta_j = -H_j/K whenever both orders have a positive attracting 3-cycle. Then the sign is
+     -orientation(H) * sign(Q01 Q02 Q12). Q_ab = A_a A_b - mu with A = (mu-1) eta + mu + 1 (exact),
+     and A >= 2 sqrt(mu) when H_j/K <= (sqrt(mu)-1)^2/(mu-1), the constant-harvest maximum, so
+     Q > 0 and the cyclically increasing HARVEST order gives the strictly smaller average.
+     Beyond that bound (one quota above the constant maximum), Q > 0 is checked numerically on
+     random persistent cases; it is not proved here.
 """
 import sys
 import numpy as np
@@ -95,10 +102,50 @@ def check_numeric(F, n=1000):
     assert worst < 1e-9, worst
     return worst
 
+def check_harvesting(F, n=20000):
+    A = lambda e: (mu - 1) * e + mu + 1
+    Q = lambda a, b: (mu - 1) ** 2 * a * b + (mu ** 2 - 1) * (a + b) + mu ** 2 + mu + 1
+    assert sp.expand(Q(e0, e1) - (A(e0) * A(e1) - mu)) == 0
+    H = sp.Symbol('H', nonnegative=True)
+    # A at the constant-harvest maximum H = (sqrt(mu)-1)^2/(mu-1) equals 2 sqrt(mu); A decreases in H
+    assert sp.simplify(A(-(sp.sqrt(mu) - 1) ** 2 / (mu - 1)) - 2 * sp.sqrt(mu)) == 0
+    f = sp.lambdify((mu, e0, e1, e2), F, 'math')
+    rng = np.random.default_rng(4)
+    def roots(m, hs):
+        P = np.eye(2)
+        for h in hs:
+            P = np.array([[m + (m - 1) * h, h], [m - 1, 1.0]]) @ P
+        a, b, c, d = P.ravel()
+        D = (a - d) ** 2 + 4 * b * c
+        return None if D < 0 else ((a - d) + np.sqrt(D)) / (2 * c)
+    valid, agree, beyond = 0, 0, 0
+    for _ in range(n):
+        m = 1 + 10 ** rng.uniform(-1.5, 1.5)
+        Hs = rng.uniform(0, 2, 3) * (np.sqrt(m) - 1) ** 2 / (m - 1)
+        hs = list(-Hs); hr = [hs[0], hs[2], hs[1]]
+        up1 = [roots(m, hs[r:] + hs[:r]) for r in range(3)]
+        up2 = [roots(m, hr[r:] + hr[:r]) for r in range(3)]
+        if any(u is None or u <= 0 for u in up1 + up2):
+            continue
+        valid += 1
+        beyond += Hs.max() > (np.sqrt(m) - 1) ** 2 / (m - 1)
+        q = [(m - 1) ** 2 * a * b + (m ** 2 - 1) * (a + b) + m ** 2 + m + 1
+             for a, b in ((hs[0], hs[1]), (hs[0], hs[2]), (hs[1], hs[2]))]
+        assert min(q) > 0
+        d_exact = sum(up1) - sum(up2)
+        assert abs(d_exact - f(m, *hs)) <= 1e-9 * max(1.0, abs(sum(up1)))
+        inc = (Hs[1] - Hs[0]) * (Hs[2] - Hs[1]) * (Hs[0] - Hs[2]) < 0   # H cyclically increasing
+        agree += (d_exact < 0) == inc or d_exact == 0
+    assert agree == valid
+    return valid, beyond
+
 if __name__ == "__main__":
     F = check_symbolic()
     print("1. exact identity: sum(h0,h1,h2) - sum(h0,h2,h1) =", sp.factor(F), "(K = 1)")
     print("2. survey example reproduced:", check_survey_example(F))
     print("3. numeric check, worst error relative to the average:", check_numeric(F))
+    v, b = check_harvesting(F)
+    print("4. harvesting: formula and sign rule hold in", v, "random persistent cases,", b,
+          "of them with a quota above the constant-harvest maximum")
     print("PASS")
     sys.exit(0)
