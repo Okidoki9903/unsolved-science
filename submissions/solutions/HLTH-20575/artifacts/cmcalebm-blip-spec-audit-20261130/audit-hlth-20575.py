@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Spec audit for Unsolved Science HLTH-20575, revision 5 (stdlib only, Python 3.10+).
+"""Spec audit for Unsolved Science HLTH-20575, revision 6 (stdlib only, Python 3.10+).
 
 Reproduces the audit's findings from a pinned, vendored snapshot so that
 offline replay needs no network; live refresh re-queries the sources and
@@ -66,6 +66,7 @@ unavailable (no verdict is recorded in that case).
 """
 import argparse
 import json
+import math
 import subprocess
 import sys
 import tempfile
@@ -154,6 +155,23 @@ B1_ROLES = {
     "comparator": "matched placebo",
     "measurement": "clinical breakthrough reaction at first scheduled RDD",
 }
+
+
+def ci_success_probability(true_gain_points: float, se_points: float,
+                           target_points: float = MEANINGFUL_DIFF_POINTS) -> float:
+    """Probability that the lower end of a two-sided 95% CI reaches the target.
+
+    Normal approximation: estimate ~ N(true_gain, se^2); lower bound =
+    estimate - 1.96*se, so P(lower bound >= target) =
+    Phi((true_gain - target)/se - 1.96). At a true gain exactly equal to
+    the target this is Phi(-1.96) = 2.5%: an 80% chance of DETECTING a
+    25-point gain (standard test, alpha 0.05 two-sided) is a different
+    promise from an 80% chance of the lower CI bound reaching +25. The
+    latter needs a true gain of target + 2.8*se. The sample-size rationale
+    must say which question its 80% answers.
+    """
+    z = (true_gain_points - target_points) / se_points - 1.96
+    return 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
 
 
 def classify_evidence(record: dict) -> dict:
@@ -268,6 +286,18 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
     check("decision_ci_-5_to_+5", interpret_ci(-5, 5),
           {"ci_points": [-5, 5], "meaningful_target_points": 25,
            "meaningful_benefit": "ruled_out", "any_benefit": "unresolved"})
+
+    # T2b: power arithmetic — detection power is not CI-success probability.
+    # The SE that gives 80% detection power for a 25-point gain at
+    # two-sided alpha 0.05 is 25/2.8 points. At that SE, a true gain of
+    # exactly +25 gives only a ~2.5% chance of the lower CI bound reaching
+    # +25; reaching 80% on the CI criterion needs a true gain of +25 plus
+    # 2.8 standard errors.
+    se_80 = MEANINGFUL_DIFF_POINTS / 2.8
+    check("power_ci_success_at_true_gain_25",
+          round(ci_success_probability(25, se_80, 25), 3), 0.025)
+    check("power_ci_success_at_true_gain_25_plus_2.8se",
+          round(ci_success_probability(25 + 2.8 * se_80, se_80, 25), 3), 0.8)
 
     # T3: negative control — Erives et al. preprint (assay evidence only).
     # Abstract figures (91 designs, 20 active, 3 beating omalizumab in vitro)
@@ -418,7 +448,7 @@ def main() -> int:
 
     results = {
         "problem_id": "HLTH-20575",
-        "script_revision": 5,
+        "script_revision": 6,
         "mode": mode,
         "pinned_catalog_commit": PINNED_COMMIT,
         "snapshot_date": snap.get("snapshot_date"),
