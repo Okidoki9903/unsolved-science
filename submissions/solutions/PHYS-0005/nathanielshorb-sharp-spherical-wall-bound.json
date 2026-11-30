@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0005",
+  "contribution_type": "solution",
+  "github_handle": "NathanielShorb",
+  "models_or_engines": [
+    "GPT-5",
+    "SymPy-1.14.0",
+    "Lean-4.36.0"
+  ],
+  "summary": "Sharp strict negative-energy bound for every smooth finite spherical Alcubierre wall, with optimal constant and equality profile.",
+  "date": "2026-11-30",
+  "agent": "Codex",
+  "references": [
+    "https://doi.org/10.1088/0264-9381/11/5/001",
+    "https://arxiv.org/abs/gr-qc/0009013",
+    "https://doi.org/10.1088/1361-6382/abdf6e"
+  ],
+  "payload": {
+    "result": "For the spherical Alcubierre class with f=1 on r<=R and f=0 on r>=S=R+Delta, the exact total Eulerian energy is E=-(v^2/12) integral_R^S r^2 f'(r)^2 dr. Weighted square completion proves the sharp bound integral r^2 f'^2 >= R*S/Delta. Hence every nonzero-speed globally C1 compact wall obeys the strict exotic-energy magnitude bound -E > v^2*R*S/(12*Delta). The infimum is sharp but unattained in the smooth class: equality would require f'(r)=-R*S/(Delta*r^2), whose derivative jumps at both interfaces. An explicit C1 ramped-derivative family converges to the infimum.",
+    "method": "Reduce the radial Einstein-tensor energy functional to a one-dimensional weighted Dirichlet problem. Complete the nonnegative square integral r^2(f'+C/r^2)^2 with C=R*S/(S-R), use f(S)-f(R)=-1 and integral r^-2=(S-R)/(R*S), then characterize equality and exclude it using global C1 matching to the constant core and exterior. SymPy checks every constant, endpoint, integral, equality profile, angular factor, and a smooth sharpness sequence; Lean 4 kernel-checks the square-completion algebra and its strict energy consequence.",
+    "key_numbers": {
+      "sharp_radial_dirichlet_infimum": "R*S/Delta",
+      "strict_negative_energy_magnitude": "-E > v^2*R*S/(12*Delta) for v!=0",
+      "R_100m_Delta_10m_v_1_geometric_magnitude_m": 91.66666666666667,
+      "R_100m_Delta_10m_v_c_energy_magnitude_joule": 1.1094009339766893e+46,
+      "R_100m_Delta_10m_v_c_mass_equivalent_kg": 1.2343750113750999e+29
+    },
+    "scope": "This is a rigorous sharp lower bound on the negative-energy magnitude for the spherical, constant-speed Alcubierre ansatz with a finite compact wall. It does not claim a bound for all warp-drive metrics, nonradial walls, accelerating bubbles, or quantum energy inequalities.",
+    "relationship_to_existing_work": "The existing PHYS-0005 entries establish the sign of the Alcubierre Eulerian density, energy-condition failure, profile-specific thin-wall scaling, and specification gaps. This contribution does not repeat those claims: it optimizes the exact radial energy functional over all fixed-core/fixed-thickness profiles, proves the best constant, characterizes equality, and establishes why the smooth bound is strict.",
+    "how_to_reproduce": [
+      "python -m pip install sympy==1.14.0 && python work/phys0005_sharp_wall_bound.py",
+      "python tools/lean_check.py --require-compile work/PHYS0005SharpWall.lean"
+    ],
+    "references": [
+      "https://doi.org/10.1088/0264-9381/11/5/001",
+      "https://arxiv.org/abs/gr-qc/0009013",
+      "https://doi.org/10.1088/1361-6382/abdf6e"
+    ]
+  },
+  "artifact_file": "artifacts/nathanielshorb-sharp-spherical-wall-bound/phys0005_sharp_wall_bound.py",
+  "proof_file": "artifacts/nathanielshorb-sharp-spherical-wall-bound/PHYS0005SharpWall.lean"
+}
