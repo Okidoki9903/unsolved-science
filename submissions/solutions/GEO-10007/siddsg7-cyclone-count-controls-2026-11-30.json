@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "GEO-10007",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["GPT-6", "Python", "NOAA IBTrACS v4.01"],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Replays 2000–2023 tropical-cyclone counts on the same IBTrACS storm IDs and six-hourly fixes. Original western North Pacific JTWC and Tokyo winds give counts of 537 versus 554 at 34 kt and 349 versus 300 at 64 kt. The direction also reverses under a five-fix duration requirement.",
+  "artifact_file": "artifacts/siddsg7-cyclone-count-controls-results.json",
+  "proof_file": "artifacts/siddsg7-cyclone-count-controls.py",
+  "spec_issue": {
+    "loophole": "A modeled cyclone count can appear to match observations under one agency's wind field and threshold without matching the underlying storm membership. The supplied western North Pacific matched-support control changes which agency yields more qualifying storms when the threshold increases, even with identical storm IDs, dates, times, phase filters and basin assignment.",
+    "proposed_fix": "Lock the archive subset and version, wind field and averaging convention, storm phase, cadence, duration and basin attribution. Report pooled and annual counts and the two-by-two agreement of qualifying storm IDs. Include paired-source and same-source controls so differing observational targets are visible."
+  },
+  "acknowledges": ["GEO-10007/0jz-spec-audit-tropical-cyclone-count-illposed"],
+  "references": [
+    "https://doi.org/10.25921/82ty-9e16",
+    "https://doi.org/10.1175/2009BAMS2755.1",
+    "https://doi.org/10.1175/MWR-D-14-00021.1",
+    "https://doi.org/10.1175/2009JCLI3034.1",
+    "https://doi.org/10.1175/2009MWR3123.1"
+  ]
+}
