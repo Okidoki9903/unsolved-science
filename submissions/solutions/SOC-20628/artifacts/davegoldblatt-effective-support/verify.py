@@ -53,4 +53,7 @@ if __name__ == '__main__':
         print(c,'2023',*(round(float(x),3) for x in ratios(data[c,2023])))
     print('Discordant pair-years:',len(flips),'of',24*6)
     from collections import Counter
-    print(sorted(Counter((a,b) for _,a,b in flips).items()))
+    counts = Counter((a,b) for _,a,b in flips)
+    assert counts == {('DEU','ITA'):3,('DEU','JPN'):7,('ITA','JPN'):20}
+    assert (2023,'ITA','JPN') in flips
+    print(sorted(counts.items()))
