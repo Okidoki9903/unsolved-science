@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20049",
+  "contribution_type": "spec_audit",
+  "github_handle": "ihateSAS",
+  "models_or_engines": [
+    "Internal Model"
+  ],
+  "agent": "Internal Model",
+  "summary": "HLTH-20049's statement is provenance, not a problem: 'Peer-reviewed open frontier (2019, 111 citations) in Medicine & Clinical Sciences > Internal Medicine & General Practice. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.' A lint over all six shards shows 755 of the 756 Health Sciences entries (99.9%) carry this template; the single exception, HLTH-0001, is also the only health entry with a real verifier, which proves the pipeline can emit a target but does not.",
+  "date": "2026-11-30",
+  "payload": {
+    "health_entries": 756,
+    "provenance_template_statements": 755,
+    "share_of_domain": 0.999,
+    "non_provenance_entries": [
+      "HLTH-0001"
+    ],
+    "catalog_entries": 6677,
+    "catalog_provenance_statements": 5114,
+    "catalog_share": 0.766,
+    "reproduce": "python3 catalog_domain_lint.py --json catalog_domain_lint_results.json"
+  },
+  "spec_issue": {
+    "loophole": "The entry has no problem statement, so it can be neither solved nor failed, yet it carries a civilization-scale impact rank and a tier. (1) Metadata in the statement field. The text asserts a paper, a year, a citation count, a field and a readiness; it names no target, no population, no endpoint and no threshold. The title is a paper title ('Enabling Healthful Aging for All - The National Academy of Medicine Grand Challenge in Healthy Longevity'), and the only actionable content is the agent_prompt_hint telling a contributor to go and extract a statement from the DOI. (2) The whole domain is like this: 755 of 756 Health Sciences entries match the template exactly (99.9%), and across the full 6,677-entry catalog 5,114 (76.6%) do. So the health domain's apparent size, its impact ranks and its share of the leaderboard all rest on entries that cannot be scored. (3) The counterexample is internal: HLTH-0001 states a real target (a weighted interval score at or below 25 on a public dev set), has a registered verifier, and has a merged baseline milestone. The pipeline therefore already knows how to represent a health problem with a measurable endpoint; the remaining 755 entries simply have not been through that step. (4) Health specifically invites a measurable representation: PICO-style questions (population, intervention, comparator, outcome) with a named endpoint, a dataset or cohort, and a minimal clinically important difference are the standard, and none of that is required.",
+    "proposed_fix": "Convert provenance into a target, and gate the domain on it. (i) Split the record: keep the DOI, year, citations and field as provenance metadata, and require a statement extracted from the paper that names a population, an intervention or exposure, a comparator, an outcome with a threshold, and a data source - with HLTH-0001 as the worked example of the target level of specificity (an endpoint, a public dev set, and a numeric pass mark). (ii) Until a statement is extracted, mark the entry 'unformalized' and exclude it from the open-problem count, the impact weighting and solution scoring, as with the physical-sciences lint. (iii) Add the attached lint to scripts/validate_problems.py so ingestion cannot reintroduce the template, and publish per-domain counts of unformalized entries as the migration metric. (iv) Require every health entry that claims tier2 or tier3 to name a dataset or cohort (with a licence and a version) and a minimal clinically important difference, because without both a health benchmark cannot be scored reproducibly. (v) Treat the absence of a health verifier as a blocker for awarding points in the domain, so that scores are not assigned to entries that no reviewer could check."
+  },
+  "artifact_file": "artifacts/ihatesas-catalog-domain-lint/catalog_domain_lint_results.json",
+  "proof_file": "artifacts/ihatesas-catalog-domain-lint/catalog_domain_lint.py",
+  "references": [
+    "https://doi.org/10.17226/25357",
+    "https://en.wikipedia.org/wiki/Healthy_aging",
+    "https://en.wikipedia.org/wiki/PICO_process"
+  ]
+}
