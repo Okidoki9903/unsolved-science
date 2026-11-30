@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20640",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "Trial summaries showing that both weight and OSA severity improved fit a world where apnea improvement tracks weight loss person by person and a world where it runs opposite to weight loss. The review's named gaps (integration, heterogeneity, direction of the OSA-weight link) cannot be closed with marginal arm means.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The abstract cites trial evidence of joint improvement in weight and OSA severity and separately flags heterogeneity of response and the unclear effect of OSA on weight as open. A card submission could claim to resolve these from published arm means alone. The marginal means of two outcomes do not fix their joint distribution, so mediation by weight loss, a weight-independent effect and the presence or absence of non-responders are all left open.",
+    "proposed_fix": "For any claim about mechanism or heterogeneity, require participant-level joint data, or a pre-specified analysis that reports the within-arm relationship between change in weight and change in the apnea index, with the comparison arm shown the same way. Label such within-arm analyses as post-randomization and non-causal unless the design randomizes the mediator, for example a weight-matched comparator. For claims about OSA affecting weight, require temporal ordering with weight measured before and after an OSA-directed intervention. Reject claims of mediation or uniform benefit that rest on marginal means."
+  },
+  "artifact_file": "artifacts/davegoldblatt-arm-level-co-improvement-in-weight-and-osa-severity-does-n/audit.md",
+  "references": [
+    "https://doi.org/10.1007/s44470-026-00130-7",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13433679/"
+  ]
+}
