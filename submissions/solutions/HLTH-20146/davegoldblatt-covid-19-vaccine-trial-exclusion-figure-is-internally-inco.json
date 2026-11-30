@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20146",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The editorial pairs 98.7% with the fraction 88/90, but 88/90 equals 97.8% and no numerator over 90 rounds to 98.7%. The two readings imply either 2 or about 1 pregnancy-inclusive vaccine trials, a near twofold ambiguity in the quantity of interest.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The discussion reports the share of COVID-19 vaccine trials (May to October 2020) excluding pregnant women as a percentage with its count in parentheses. The pair does not reconcile: 88/90 = 97.78%, and 89/90 = 98.89%, so 98.7% is unreachable with denominator 90. The pattern is consistent with a digit transposition (97.8 vs 98.7) or a wrong numerator or denominator, and the supplied text cannot say which. The complement, which is the inclusion rate any benchmark would track, is 2/90 = 2.2% on the count reading but 1.3% (about 1.17 trials of 90) on the percentage reading. This differs from the earlier batch audit of this card, which is described as a metadata and loophole check.",
+    "proposed_fix": "Any baseline taken from this card must cite the count form (88 excluding, 2 including, of 90) or the percentage, not both, and must flag the figure as unreconciled until checked against the cited primary trial-registry review. A submission claiming improvement over the 'vaccine-trial inclusion baseline' is accepted only if it states the numerator and denominator it uses and the result holds under both readings (inclusion of 1 or 2 trials in 90)."
+  },
+  "artifact_file": "artifacts/davegoldblatt-covid-19-vaccine-trial-exclusion-figure-is-internally-inco/audit.md",
+  "references": [
+    "https://doi.org/10.3389/fdsfr.2023.1187070",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12443086/"
+  ]
+}

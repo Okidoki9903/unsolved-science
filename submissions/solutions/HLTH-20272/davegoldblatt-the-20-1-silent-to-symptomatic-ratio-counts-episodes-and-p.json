@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20272",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The paper's frequency statements use three different units and populations: share of patients, ratio of episodes, and share of screened asymptomatic subjects. The same 21:1 episode ratio is compatible with 25% or 100% of patients having silent ischaemia. The screening-cohort figure also names a test that, as written, is not on the paper's own list of ischaemia tests.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The text says asymptomatic ischaemia occurs in 25–50% of patients with ischaemic heart disease, that it occurs relative to symptomatic episodes at a ratio above 20:1, and that 12.5% of 12,866 asymptomatic risk-factor subjects had silent ischaemia. The abstract states that silent ischaemia is the majority of episodes at Holter monitoring, but its closing claim that silent ischaemia is more frequent than symptomatic ischaemia carries no unit. Two further problems affect the screening figure. The paper's definition requires ischaemia in the presence of coronary artery disease and distinguishes it from silent coronary artery disease, but the screening cohorts are described as asymptomatic subjects with coronary risk factors or subjects without known coronary heart disease, so a positive test there is not SMI by that definition without CAD confirmation. The detection method named for the 12,866-subject cohort is 'the transthoracic echocardiogram', with no stress or provocation stated. The paper's list of objective evidence is exercise stress test, Holter-ECG, SPECT/PET imaging, stress echocardiography and invasive pressure indices, so the method as written matches none of them unless a stress protocol is implied. The supplied text cannot settle whether this is a wording slip or a different test, so it should be checked against the original trial report. Also, 12.5% of 12,866 is 1608.25, so the percentage is rounded: any count from 1,602 to 1,614 rounds to 12.5%, and the numerator is not recoverable from the text.",
+    "proposed_fix": "Require every frequency or 'more frequent than' claim on this card to state its unit (patients, episodes, or patient-time), detection modality, monitoring duration and population (documented CAD or not). Accept patient-level prevalence only from a per-patient distribution of episodes, not from an episode ratio. Count screening positives in subjects without documented CAD as 'positive test, CAD unconfirmed', not as SMI. Hold the 12.5% figure as unverified until the test modality and numerator are confirmed in the primary trial publication."
+  },
+  "artifact_file": "artifacts/davegoldblatt-the-20-1-silent-to-symptomatic-ratio-counts-episodes-and-p/audit.md",
+  "references": [
+    "https://doi.org/10.1093/eurheartj/suaa141",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7904061/"
+  ]
+}
