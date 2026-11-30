@@ -146,8 +146,12 @@ theorem exists_R_pow_eq (A : Matrix (Fin n) (Fin n) ℂ) : ∃ k, R (A ^ k) = R 
   rw [R_pow_eq_range, R_pow_eq_range, ← hN N le_rfl, ← hN (N + 1) (Nat.le_succ N)]
 
 /-- `R(A^k) = R(A^(k+1))` holds at `k = ind A` ... -/
-theorem ind_spec (A : Matrix (Fin n) (Fin n) ℂ) : R (A ^ ind A) = R (A ^ (ind A + 1)) :=
-  Nat.sInf_mem (exists_R_pow_eq A)
+theorem ind_spec (A : Matrix (Fin n) (Fin n) ℂ) : R (A ^ ind A) = R (A ^ (ind A + 1)) := by
+  obtain ⟨k, hk⟩ := exists_R_pow_eq A
+  have hk' : k ∈ {j : ℕ | R (A ^ j) = R (A ^ (j + 1))} := hk
+  have hmem : sInf {j : ℕ | R (A ^ j) = R (A ^ (j + 1))} ∈
+      {j : ℕ | R (A ^ j) = R (A ^ (j + 1))} := Nat.sInf_mem ⟨k, hk'⟩
+  exact hmem
 
 /-- ... and fails for every smaller `j`. -/
 theorem R_pow_ne_of_lt_ind {A : Matrix (Fin n) (Fin n) ℂ} {j : ℕ} (hj : j < ind A) :
