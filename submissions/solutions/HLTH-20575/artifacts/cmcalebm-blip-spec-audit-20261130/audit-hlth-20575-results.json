@@ -90,6 +90,24 @@
       }
     },
     {
+      "got": "missing",
+      "pass": true,
+      "test": "scoring_patient2_cycle1_full_endpoint",
+      "want": "missing"
+    },
+    {
+      "got": false,
+      "pass": true,
+      "test": "source_patient2_b1_eligibility",
+      "want": false
+    },
+    {
+      "got": false,
+      "pass": true,
+      "test": "source_patient1_b1_eligibility",
+      "want": false
+    },
+    {
       "got": {
         "completed_full_dose": true,
         "completed_without_moderate_or_severe": true,
@@ -150,6 +168,7 @@
           1,
           8
         ],
+        "direction": "benefit",
         "meaningful_benefit": "ruled_out",
         "meaningful_target_points": 25
       },
@@ -161,6 +180,7 @@
           1,
           8
         ],
+        "direction": "benefit",
         "meaningful_benefit": "ruled_out",
         "meaningful_target_points": 25
       }
@@ -172,6 +192,7 @@
           26,
           40
         ],
+        "direction": "benefit",
         "meaningful_benefit": "supported",
         "meaningful_target_points": 25
       },
@@ -183,6 +204,7 @@
           26,
           40
         ],
+        "direction": "benefit",
         "meaningful_benefit": "supported",
         "meaningful_target_points": 25
       }
@@ -194,6 +216,7 @@
           10,
           30
         ],
+        "direction": "benefit",
         "meaningful_benefit": "unresolved",
         "meaningful_target_points": 25
       },
@@ -205,6 +228,7 @@
           10,
           30
         ],
+        "direction": "benefit",
         "meaningful_benefit": "unresolved",
         "meaningful_target_points": 25
       }
@@ -216,6 +240,7 @@
           -5,
           -1
         ],
+        "direction": "harm",
         "meaningful_benefit": "ruled_out",
         "meaningful_target_points": 25
       },
@@ -227,6 +252,7 @@
           -5,
           -1
         ],
+        "direction": "harm",
         "meaningful_benefit": "ruled_out",
         "meaningful_target_points": 25
       }
@@ -238,6 +264,7 @@
           -5,
           5
         ],
+        "direction": "uncertain",
         "meaningful_benefit": "ruled_out",
         "meaningful_target_points": 25
       },
@@ -249,21 +276,52 @@
           -5,
           5
         ],
+        "direction": "uncertain",
         "meaningful_benefit": "ruled_out",
         "meaningful_target_points": 25
       }
     },
     {
-      "got": 0.025,
+      "got": 78.36,
       "pass": true,
-      "test": "power_ci_success_at_true_gain_25",
-      "want": 0.025
+      "test": "power_detection_rev7_size_30pct",
+      "want": 78.36
     },
     {
-      "got": 0.8,
+      "got": 78.88,
       "pass": true,
-      "test": "power_ci_success_at_true_gain_25_plus_2.8se",
-      "want": 0.8
+      "test": "power_detection_rev7_size_50pct",
+      "want": 78.88
+    },
+    {
+      "got": 79.24,
+      "pass": true,
+      "test": "power_detection_rev7_size_60pct",
+      "want": 79.24
+    },
+    {
+      "got": 79.97,
+      "pass": true,
+      "test": "power_detection_rev7_size_70pct",
+      "want": 79.97
+    },
+    {
+      "got": 80.87,
+      "pass": true,
+      "test": "power_detection_59arm_50pct",
+      "want": 80.87
+    },
+    {
+      "got": 2.22,
+      "pass": true,
+      "test": "power_ci_success_55arm_50pct",
+      "want": 2.22
+    },
+    {
+      "got": 0.9648,
+      "pass": true,
+      "test": "power_treatment_rate_for_80pct_ci_success",
+      "want": 0.9648
     },
     {
       "got": {
@@ -272,6 +330,7 @@
           5,
           30
         ],
+        "direction": "benefit",
         "meaningful_benefit": "unresolved",
         "meaningful_target_points": 25
       },
@@ -283,57 +342,286 @@
           5,
           30
         ],
+        "direction": "benefit",
         "meaningful_benefit": "unresolved",
         "meaningful_target_points": 25
       }
     },
     {
-      "got": false,
+      "got": {
+        "any_benefit": "supported",
+        "ci_points": [
+          5,
+          25
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_+5_to_+25",
+      "want": {
+        "any_benefit": "supported",
+        "ci_points": [
+          5,
+          25
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "supported",
+        "ci_points": [
+          25,
+          35
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "supported",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_+25_to_+35",
+      "want": {
+        "any_benefit": "supported",
+        "ci_points": [
+          25,
+          35
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "supported",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "ruled_out",
+        "ci_points": [
+          -8,
+          -1
+        ],
+        "direction": "harm",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_-8_to_-1",
+      "want": {
+        "any_benefit": "ruled_out",
+        "ci_points": [
+          -8,
+          -1
+        ],
+        "direction": "harm",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "supported",
+        "ci_points": [
+          1,
+          30
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_+1_to_+30",
+      "want": {
+        "any_benefit": "supported",
+        "ci_points": [
+          1,
+          30
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "unresolved",
+        "ci_points": [
+          -8,
+          8
+        ],
+        "direction": "uncertain",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_-8_to_+8",
+      "want": {
+        "any_benefit": "unresolved",
+        "ci_points": [
+          -8,
+          8
+        ],
+        "direction": "uncertain",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "unresolved",
+        "ci_points": [
+          0,
+          25
+        ],
+        "direction": "uncertain",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_0_to_+25",
+      "want": {
+        "any_benefit": "unresolved",
+        "ci_points": [
+          0,
+          25
+        ],
+        "direction": "uncertain",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "supported",
+        "ci_points": [
+          24.6,
+          30
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_+24.6_to_+30",
+      "want": {
+        "any_benefit": "supported",
+        "ci_points": [
+          24.6,
+          30
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": "failure",
       "pass": true,
       "test": "endpoint_cancelled_for_progression",
+      "want": "failure"
+    },
+    {
+      "got": "success",
+      "pass": true,
+      "test": "endpoint_full_dose_no_breakthrough_complete_followup",
+      "want": "success"
+    },
+    {
+      "got": "failure",
+      "pass": true,
+      "test": "endpoint_full_dose_breakthrough_incomplete_followup",
+      "want": "failure"
+    },
+    {
+      "got": "missing",
+      "pass": true,
+      "test": "endpoint_full_dose_mild_incomplete_followup",
+      "want": "missing"
+    },
+    {
+      "got": "failure",
+      "pass": true,
+      "test": "endpoint_partial_dose",
+      "want": "failure"
+    },
+    {
+      "got": "success",
+      "pass": true,
+      "test": "endpoint_synthetic_eligible_mild_complete",
+      "want": "success"
+    },
+    {
+      "got": false,
+      "pass": true,
+      "test": "endpoint_synthetic_eligible_mild_complete_reaction_free",
       "want": false
+    },
+    {
+      "got": "failure",
+      "pass": true,
+      "test": "endpoint_grade2_at_exactly_24h",
+      "want": "failure"
+    },
+    {
+      "got": "success",
+      "pass": true,
+      "test": "endpoint_grade2_just_beyond_24h",
+      "want": "success"
+    },
+    {
+      "got": "failure",
+      "pass": true,
+      "test": "endpoint_cancelled_then_later_rdd_completed",
+      "want": "failure"
+    },
+    {
+      "got": "success",
+      "pass": true,
+      "test": "endpoint_pause_restart_same_infusion",
+      "want": "success"
     },
     {
       "got": true,
       "pass": true,
-      "test": "endpoint_full_dose_no_breakthrough",
+      "test": "b1_eligible_prior_failed_rdd",
+      "want": true
+    },
+    {
+      "got": true,
+      "pass": true,
+      "test": "b1_eligible_severe_breakthrough_only",
       "want": true
     },
     {
       "got": false,
       "pass": true,
-      "test": "endpoint_full_dose_with_breakthrough",
+      "test": "b1_eligible_first_rdd_after_anaphylaxis",
       "want": false
     },
     {
-      "got": false,
-      "pass": true,
-      "test": "endpoint_partial_dose",
-      "want": false
-    },
-    {
-      "got": 58,
+      "got": 60,
       "pass": true,
       "test": "sample_size_placebo_30pct",
-      "want": 58
+      "want": 60
     },
     {
-      "got": 55,
+      "got": 59,
       "pass": true,
       "test": "sample_size_placebo_50pct",
-      "want": 55
+      "want": 59
     },
     {
-      "got": 47,
+      "got": 48,
       "pass": true,
       "test": "sample_size_placebo_60pct",
-      "want": 47
+      "want": 48
     },
     {
-      "got": 33,
+      "got": 34,
       "pass": true,
       "test": "sample_size_placebo_70pct",
-      "want": 33
+      "want": 34
     },
     {
       "got": true,
@@ -441,7 +729,7 @@
   },
   "pinned_catalog_commit": "b85742e2961a36d117d7f582c92b353e4e8127ad",
   "problem_id": "HLTH-20575",
-  "script_revision": 7,
+  "script_revision": 9,
   "snapshot_date": "2026-11-30",
   "source_paper_facts_manual": {
     "aggregate_cycles": {
@@ -465,7 +753,7 @@
     ]
   },
   "verifier_path": {
-    "check": "git ls-tree at pinned commit (live) or vendored snapshot (offline)",
+    "check": "git ls-tree at pinned commit (live) or vendored snapshot (offline); a failed lookup exits 2 UNAVAILABLE and records no verdict, a successful lookup with no entry records absence",
     "declared": "verifiers/pending/hlth-20575",
     "exists_at_pinned_commit": false
   }
