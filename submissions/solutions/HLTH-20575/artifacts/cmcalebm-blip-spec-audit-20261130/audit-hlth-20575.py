@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Spec audit for Unsolved Science HLTH-20575, revision 13 (stdlib only, Python 3.10+).
+"""Spec audit for Unsolved Science HLTH-20575, revision 14 (stdlib only, Python 3.10+).
 
 Reproduces the audit's findings from a pinned, vendored snapshot so that
 offline replay needs no network; live refresh re-queries the sources and
@@ -28,6 +28,14 @@ Findings the script inspects (machine-checked):
       verifier.
   F3  Hong et al. (NCT02118987) is a single-group, non-randomized pilot
       (allocation N/A, enrollment 5) with no posted results.
+  F4  Stein et al. 2022 (NCT02266355) is the second prospective
+      omalizumab-desensitization pilot (n=9, single-arm, oxaliplatin,
+      grade 1/2 reactions only). It was absent from revisions 1-13
+      because the PubMed search was carboplatin-scoped; the record is
+      now part of the screened evidence base (STEIN_2022), classified
+      as outside B1 eligibility (single-arm, non-carboplatin, grade 1/2)
+      but inside the prospective-evidence-base count. It does not change
+      the "no eligible randomized trial" finding.
 
 Manual source-paper finding (NOT machine-checked): the source paper is a
 2-patient case report; its observations cannot establish what either
@@ -39,7 +47,7 @@ Reviewer judgments (labelled as such, NOT machine-checked): the taxonomy
 misfiling, the setting/dose gaps, the absence claim's search record, and
 the B1 candidate specification in the submission payload.
 
-Statistical specification (rev 13): complete-data reference analysis and
+Statistical specification (rev 14): complete-data reference analysis and
 planning calculations use Newcombe method 10, without continuity
 correction. The primary estimator and confidence procedure under
 incomplete ascertainment remain to be specified. Power figures are exact
@@ -55,7 +63,16 @@ success or direction uncertain, never as overall clinical benefit or
 toxicity. newcombe_interval() and _wilson_bounds() reject fractional and
 boolean counts at runtime, so the "never feed fractional imputed counts
 to ordinary Newcombe" rule is enforced at the interval function itself,
-not only in aggregate_and_decide().
+not only in aggregate_and_decide(). Moderate gains are underpowered at
+the design example: a true +15-point gain (65% vs 50%) has 38.08%
+detection at 59/arm and a +10-point gain (60% vs 50%) 19.66%; the
+smallest per-arm n reaching 80% detection at +15 is 167 (80.13%; 79.74%
+at 166). At 60% placebo success a +25-point gain needs 85% treatment
+success, at 70% it needs 95%, at 75% it needs 100%: the +25 target is
+out of reach at plausible control rates. The candidate specification is
+unchanged in revision 14; the sequencing changes instead: systematic
+review, then registry, then feasibility pilot, then the definitive RCT
+only if the gates pass (see the revision 14 note in the submission).
 
 Fixture tests (exit non-zero if any fails):
   T1  Scoring: patient 2, cycle 1 of the source paper (full dose given,
@@ -98,6 +115,9 @@ Fixture tests (exit non-zero if any fails):
       claimed; if the registered protocol claims it, it must evaluate
       false-benefit declarations, target declarations near the boundary,
       and coverage under the actual analysis and allocation design).
+      (rev 14) Moderate gains are underpowered at the design example:
+      +15 points detects at 38.08% at 59/arm, +10 at 19.66%; the
+      smallest per-arm n reaching 80% detection at +15 is 167.
   T2d Patient-level rule: failure when ANY failure component is
       established; success when EVERY success component is established;
       unknown otherwise. Components: cancellation, incomplete dose,
@@ -152,6 +172,15 @@ Fixture tests (exit non-zero if any fails):
       newcombe_interval() and _wilson_bounds() reject fractional and
       boolean counts at runtime (rev 11).
 
+  T5  (rev 14) Stein record: Stein et al. 2022 (NCT02266355, PMID
+      35849782) is recorded in the screened evidence base with its
+      design (single-arm, oxaliplatin, grade 1/2 reactions only, n=9 of
+      12 planned, 12% HSR rate over 58 cycles). It is classified as
+      outside B1 eligibility and outside the randomized-trial count, but
+      inside the prospective-pilot count (Hong + Stein = 2). The checks
+      assert the audit's own record; the record's fields were verified
+      against ClinicalTrials.gov API v2 and PubMed esummary, 2026-11-30.
+
 Self-test (--self-test): four verifier-path scenarios in a temporary git
 repository (real verify.py at the declared path; an unrelated file at the
 path; path absent; lookup failure on a nonexistent commit, which must
@@ -184,6 +213,36 @@ CATALOG_REL = "web/data/shards/health-sciences.json"
 VERIFIER_REL = "verifiers/pending/hlth-20575"
 UA = {"User-Agent": "unsolved-science-audit-hlth-20575/3.0"}
 MEANINGFUL_DIFF_POINTS = 25
+
+# Stein et al. 2022 (NCT02266355) — the second prospective
+# omalizumab-desensitization pilot. Recorded in revision 14; absent from
+# revisions 1-13 because the PubMed search was carboplatin-scoped
+# ("omalizumab AND carboplatin AND desensitization"). Fields verified
+# against ClinicalTrials.gov API v2 and PubMed esummary, 2026-11-30.
+STEIN_2022 = {
+    "pmid": "35849782",
+    "doi": "10.46883/2022.25920965",
+    "nct": "NCT02266355",
+    "authors": "Stein S, Dooley K, Ubohla NV, Hochster HS",
+    "journal": "Oncology (Williston Park) 2022;36(7):414-419",
+    "sponsor": "Yale University",
+    "phase": "PHASE1",
+    "status": "COMPLETED",
+    "enrolled": 9,
+    "planned": 12,
+    "allocation": "NA",
+    "drug": "oxaliplatin",
+    "index_reaction_grade": "1/2",
+    "regimen": "omalizumab 300 mg SC every 2 weeks alternating with oxaliplatin",
+    "design": "single-arm prospective pilot, prespecified 1-sided binomial design (null 70% HSR rate to 35%)",
+    "hsr_rate_pct_over_cycles": 12,
+    "cycles": 58,
+    "completed_ge_2_cycles": "8/9",
+    "completed_ge_4_cycles": "7/9",
+    "eligible_randomized_trial": False,
+    "in_prospective_pilot_count": True,
+    "b1_eligible": False,
+}
 
 
 def script_dir() -> Path:
@@ -859,6 +918,21 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
           round(newcombe_ci_success_probability(59, 0.50, 0.50) * 100, 4), 0.0001)
     check("false_benefit_equal_risks_30pct_60arm",
           round(detection_probability(60, 0.30, 0.30) * 100, 2), 2.58)
+    # (rev 14) Moderate gains are underpowered at the 59/arm design
+    # example: +15 points (65% vs 50%) detects at 38.08%, +10 points
+    # (60% vs 50%) at 19.66%. The smallest per-arm n reaching 80%
+    # detection at +15 is 167 (80.13%; 79.74% at 166). All figures are
+    # exact enumeration under the same Newcombe rule as the +25 figures.
+    check("power_detection_59arm_15pt",
+          round(detection_probability(59, 0.50, 0.65) * 100, 2), 38.08)
+    check("power_detection_59arm_10pt",
+          round(detection_probability(59, 0.50, 0.60) * 100, 2), 19.66)
+    check("power_smallest_n_15pt_167",
+          sample_size_per_arm(0.50, 15.0), 167)
+    check("power_detection_167arm_15pt",
+          round(detection_probability(167, 0.50, 0.65) * 100, 2), 80.13)
+    check("power_detection_166arm_15pt_lt_80",
+          detection_probability(166, 0.50, 0.65) < 0.80, True)
 
     # T2c: a CI that crosses +25 must still report the established benefit,
     # and the boundary cases must be read unrounded.
@@ -1192,6 +1266,25 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
     check_raises("newcombe_bool_counts_rejected",
                  lambda: newcombe_interval(True, 59, False, 57), TypeError,
                  match="exact integers")
+
+    # T5 (rev 14): Stein et al. 2022 record. The record was absent from
+    # revisions 1-13 because the PubMed search was carboplatin-scoped.
+    # Its fields are verified against ClinicalTrials.gov API v2 and PubMed
+    # esummary (2026-11-30); the checks below assert the audit's own
+    # record, not the clinical truth.
+    check("stein_pmid", STEIN_2022["pmid"], "35849782")
+    check("stein_doi", STEIN_2022["doi"], "10.46883/2022.25920965")
+    check("stein_nct", STEIN_2022["nct"], "NCT02266355")
+    check("stein_enrolled_lt_planned",
+          STEIN_2022["enrolled"] < STEIN_2022["planned"], True)
+    check("stein_single_arm", STEIN_2022["allocation"], "NA")
+    check("stein_not_carboplatin", STEIN_2022["drug"], "oxaliplatin")
+    check("stein_grade_not_b1", STEIN_2022["index_reaction_grade"], "1/2")
+    check("stein_not_randomized_trial",
+          STEIN_2022["eligible_randomized_trial"], False)
+    check("stein_in_prospective_pilot_count",
+          STEIN_2022["in_prospective_pilot_count"], True)
+    check("stein_not_b1_eligible", STEIN_2022["b1_eligible"], False)
     return results, failures
 
 
@@ -1381,7 +1474,7 @@ def main() -> int:
 
     results = {
         "problem_id": "HLTH-20575",
-        "script_revision": 13,
+        "script_revision": 14,
         "mode": mode,
         "pinned_catalog_commit": PINNED_COMMIT,
         "snapshot_date": snap.get("snapshot_date"),
