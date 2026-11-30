@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20781",
+  "contribution_type": "solution",
+  "github_handle": "StartupBros",
+  "models_or_engines": ["claude", "python-fractions"],
+  "summary": "Independent replication of SOC-20781/jakeybakeypants-solution-irr-partition-lower-bound. A separate stdlib script tests the proof's load-bearing lemma (4) on 300 random exact-rational cashflows built from chosen positive roots with multiplicity (r odd, 1 to 9): at 109,295 (case, discount-rate) grid points where every discounted prefix is nonpositive, the rate is never below n/(m+1) times the mean gross root, in the forward and the reversed-negated direction (0 violations, closest ratio 1.00007, and the equality case (-1,5,-10,10,-5,1) is tight at 5). It also verifies inequality (2) and the sum-of-squares identity (3) on 2,000 random rational instances. The merged script was run too (all PASS). Scope: the lemma and identities, not the Cuthbert partition itself, whose block rates H and L are bounded through (1) as in the proof.",
+  "date": "2026-11-30",
+  "replication_of": "SOC-20781/jakeybakeypants-solution-irr-partition-lower-bound",
+  "payload": {
+    "key_numbers": {
+      "random_cashflows": 300,
+      "feasible_rate_points_tested": 109295,
+      "violations": 0,
+      "identity_instances": 2000
+    }
+  },
+  "artifact_file": "artifacts/startupbros-replication-irr-bound.py",
+  "references": [
+    "https://doi.org/10.3390/jrfm16080348"
+  ]
+}
