@@ -2,6 +2,8 @@
 
 For composite n with φ(n)|(n−1), n is squarefree: if p²|n then p|φ(n) but p∤n−1. It is odd since φ(n) is even for n>2. Fix a squarefree proper factor P>1 containing all prime factors except the largest q. Necessarily q−1 divides P−1, since q−1 divides Pq−1=P(q−1)+(P−1). Define h=(P−1)/(q−1). Exactly when q is prime, q exceeds every prime factor of P, and φ(P) divides P+h, the extension Pq satisfies the Lehmer divisibility, with index (P+h)/φ(P). This follows by dividing Pq−1 by q−1 before testing φ(P). Thus there is no unbounded search in the last factor at any fixed P. The equivalence refines a direct search and supplies no bound on admissible kernels.
 
+Proof.lean proves the exact divisibility equivalence for every kernel and candidate last factor with the stated quotient.
+
 Run with Python 3.10 or later.
 """
 
