@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20467",
+  "contribution_type": "spec_audit",
+  "github_handle": "cmcalebm-blip",
+  "models_or_engines": [
+    "Muse Spark"
+  ],
+  "summary": "Spec audit: HLTH-20467 is generic boilerplate with no baseline, dataset, endpoint, or verifier; the source paper is a critical review with no primary dataset, so any simulation solution would invent its own baseline. Formalized as candidate benchmark HLTH-20467-B1 (episode-vs-patient disambiguation on longitudinal EHR data, two-stage: MIMIC-IV holdout, then blinded dual-allergist adjudication), with numeric success thresholds and a named falsifier, plus two ranked alternates. The audit also corrects two of the paper's percentages and records the 2018-2026 status of the four open questions.",
+  "date": "2026-11-30",
+  "agent": "Muse",
+  "payload": {
+    "baseline_audit": {
+      "artifact_results_file": "artifacts/cmcalebm-blip-spec-audit-20261130/audit-hlth-20467-results.json",
+      "caveats": [
+        "Citation counts are source-specific snapshot metadata, not stable facts: OpenAlex cited_by_count is 107 (live 2026-11-30, drift +1 from the catalog's 106); Crossref is-referenced-by-count was not re-checked for this entry. Live refresh may legitimately change the counts; the audit records drift separately.",
+        "The paper's Table 2 percentages are CORRECTED, not repeated as written. The text says '100% of these documents used the ICD definition' where 'these' is the 40% (6/15) large population-based studies — only 7/15 studies in Table 2 used ICD codes at all (Cetinkaya, Harduar-Morano, Jeppesen, Lee, Mullins, Tejedor Alonso, Turner). The '71% secondary data' figure as stated ('71% of all the studies') is arithmetically impossible for n=15 (10/15 is 66.7%, 11/15 is 73.3%); it matches 5/7 = 71.4% of the ICD-based subset. Australian auto-injector activations are 6 and 8 per 1,000 students at risk in 2010 and 2014, not 2009 and 2014.",
+        "WAO 2020 did NOT repeat the four open questions verbatim: a text search of the guidance finds 'open questions' only in the reference list (citing Tanno et al. 2018). Question II (prevalence vs incidence) remains unsettled because no guidance or meta-analysis has adopted one measure as the standard, not because WAO restated the question.",
+        "Two negatives are search-scoped, not absolute: no published real-world EHR chart-review validation study reporting sensitivity, specificity, or PPV for ICD-11 4A84 codes was found as of November 2026 (prior validation was vignette-based field testing of the draft classification, Tanno et al., Allergy 2017, DOI 10.1111/all.13093; chart-review validations remain ICD-10-based), and no Orphanet ORPHAcode exists for anaphylaxis as a standalone rare disease (only specific rare mimics or predisposing disorders, e.g. systemic capillary leak syndrome ORPHA:188, diffuse cutaneous mastocytosis ORPHA:79456). Unpublished or non-indexed pilots were not queried.",
+        "The France ATIH double-coding pilot (10 hospitals, ~10,000 stays, 2025 call, pilots 2026-2027) is reported in Boussat et al. 2025 (Health Affairs Scholar, PMC12208713), a commentary marked RETRACTED AND REPLACED on PMC. The pilot facts need a second source before Rank 2's Stage 2 is treated as established.",
+        "The 2024 GA2LEN consensus endorsement is '>93% of its expert panel' (46-member panel, 12-member writing group); the exact 93.5% figure was not independently re-verified. Loke et al. 2016 abstract confidence intervals and the 6/8 per 1,000 activation rates outside Tanno et al. were not independently re-verified; the Montpellier reference (ref 29) full text was not read.",
+        "MIMIC-IV contains ICD-9/10 codes only; it has no native ICD-11 codes and no gold-standard GA2LEN/NIAID-FAAN chart-reviewed anaphylaxis labels. A benchmark built on it does not duplicate any existing benchmark."
+      ],
+      "data_source": "Pinned catalog entry at upstream commit b85742e2961a36d117d7f582c92b353e4e8127ad (canonical upstream repository https://github.com/Okidoki9903/unsolved-science, web/data/shards/health-sciences.json; entry id HLTH-20467; fields statement, subfield, verification.tier, verification.adapter, verification.verifier_repo, verification.criteria, cited_by_count), vendored as catalog-hlth-20467-pinned-b85742e.json; live OpenAlex query on 2026-11-30 (see audit-hlth-20467-results.json, live section)."
+    },
+    "bibliographic_note": "Publisher and PubMed identify the source article (Allergy Asthma Clin Immunol 2018;14:7, PMID 29632547, PMCID PMC5883526, open access, 42 referenced works). Citation counts are source-specific snapshot metadata. Panesar et al. 2013 DOI 10.1111/all.12272 was verified via PubMed esummary; two earlier DOI guesses (10.1111/all.12135, 10.1111/all.12172) were wrong (unrelated papers) and must never be cited. The pinned record labels the entry Pediatrics; the reviewer recommends allergy/immunology and epidemiology indexing.",
+    "how_to_reproduce": "From the repository root: python3 submissions/solutions/HLTH-20467/artifacts/cmcalebm-blip-spec-audit-20261130/audit-hlth-20467.py --offline (Python 3.10+ standard library only, no dependencies, no network) replays the pinned snapshot and exits 0 only if every structural check and fixture test passes (51/51). python3 .../audit-hlth-20467.py --live --repo-root . re-queries OpenAlex and reports citation-count drift separately; an unreachable API exits 2 (UNAVAILABLE) and records no verdict. python3 .../audit-hlth-20467.py --self-test runs git-backed verifier-path scenarios (absent/present/bogus-commit/no-.git). Archival replay (offline, from the vendored snapshot) and independent upstream reproduction (live, re-querying the sources and the repository tree) are reported separately in the results JSON.",
+    "key_numbers": {
+      "australian_at_risk_pct_2009": 0.98,
+      "australian_at_risk_pct_2014": 1.38,
+      "auto_injector_activation_per_1000_at_risk": "6 (2010) and 8 (2014)",
+      "auto_injector_available_pct_countries": "<35",
+      "benchmark_pass": "NOT MET: no baseline, dataset, endpoint, or verifier exists at the pinned catalog commit; the source paper is a critical review with no primary dataset.",
+      "catalog_cited_by_count": 106,
+      "citation_drift": 1,
+      "distinct_runtime_assertions": 51,
+      "european_incidence_per_100k_py": "1.5-7.9",
+      "french_severe_per_100k_py": 9.2,
+      "icd11_beta_codes": "4B50-4B5Z (November 2016 version, Table 1)",
+      "icd11_code": "4A84",
+      "icd11_severity_extensions": "XS09 grade 1, XS59 grade 2, XS2Y grade 3, XS85 grade 4",
+      "lifetime_estimate_pct": "0.3 (95% CI 0.1-0.5)",
+      "nora_registry_cases_march_2024": 16988,
+      "openalex_cited_by_count": 107,
+      "puhringer_2023_annual_increase_pct": 7.4,
+      "puhringer_2023_articles": 46,
+      "puhringer_2023_distinct_definitions": 37,
+      "puhringer_2023_pooled_ci": "21-103",
+      "puhringer_2023_pooled_incidence_per_100k": 46,
+      "rank1_success_ppv_min": 0.85,
+      "rank1_success_ratio_error_max_pct": 10,
+      "rank1_success_sensitivity_min": 0.9,
+      "review_hospitalization_or_ed": 10,
+      "review_icd_based": 7,
+      "review_ignoring_recurrence": 9,
+      "review_large_population_based": 6,
+      "review_national_databases": 10,
+      "review_studies": 15,
+      "source_paper_patients": 0,
+      "source_paper_referenced_works": 42,
+      "us_inpatient_rate": "1 in 3000 inpatients",
+      "verifier_implemented": false,
+      "wao2020_eai_available_pct_of_195_countries": 32
+    },
+    "limitations": "The audit is a specification audit, not a benchmark implementation: no MIMIC-IV cohort was extracted, no pipeline was built, and no adjudication was performed. Stage 1 requires credentialed MIMIC-IV access; Stage 2 requires funding and two independent allergists. The 'no existing benchmark' and 'no 4A84 chart-review validation' claims are search-scoped negatives (see caveats). The France ATIH pilot facts rest on a retracted-and-replaced commentary and need a second source. The Loke et al. 2016 confidence intervals, the 6/8 per 1,000 activation rates outside Tanno et al., and the Montpellier ref 29 full text were not independently re-verified. Raw API responses from the 2026-11-30 verification pass were not archived with hashes; the verification log is notes-verified-facts.md in the author's workspace, not in the repo.",
+    "loophole": "HLTH-20467 has three structural specification failures, verified against the pinned catalog at upstream commit b85742e2961a36d117d7f582c92b353e4e8127ad (canonical upstream repository https://github.com/Okidoki9903/unsolved-science, web/data/shards/health-sciences.json): (1) Empty verifiable core - the listed information does not define a reproducible problem: its catalog statement is generic boilerplate (a paper title plus a taxonomy label), with no baseline, dataset, clinical endpoint, numerical threshold, or scoring rule, and no threshold a submission could pass or fail. (2) No verifier - the declared verifier path verifiers/pending/hlth-20467 has no tracked implementation at the pinned commit, so nothing can be checked. (3) Source mismatch - the source paper (Tanno et al. 2018) is a critical review / perspective with no primary dataset: it identifies measurement, coding-validity, and case-definition gaps, not a single solvable analytical conjecture. A direct breakthrough attempt would have to invent its own dataset, endpoint, and scoring, which is exactly the loophole the anti-loophole rule forbids: any simulation using assumptions supplied by the submitter cannot by itself establish an epidemiological result.",
+    "loophole_free_spec": {
+      "alternates": [
+        {
+          "falsifier": "No publicly accessible real-world EHR dataset natively coded in ICD-11 exists today; Stage 2 ground truth depends on a bespoke hospital partnership. The only named pilot (France ATIH 10-hospital double-coding, ~10,000 stays) is reported in a commentary marked retracted and replaced, so it needs a second source before it is treated as established.",
+          "name": "ICD-11 (4A84 + severity extension) coding validation against chart-reviewed ground truth",
+          "rank": 2
+        },
+        {
+          "falsifier": "Ground-truth 'true incidence' does not exist in administrative holdouts: a model that accurately predicts noisy ICD-10 hospitalization counts still cannot resolve whether the underlying trend is biological or methodological (Open Question IV).",
+          "name": "Pre-registered reproducible anaphylaxis epidemiology protocol scored on a hidden holdout",
+          "rank": 3
+        }
+      ],
+      "criteria": "2024 GA2LEN consensus definition and clinical support tool (Dribin et al., J Allergy Clin Immunol 2025, DOI 10.1016/j.jaci.2025.01.021)",
+      "falsifier": "Insufficient true anaphylaxis cases in MIMIC-IV-ED with complete clinical notes for reliable recurrence estimation, or inability to fund/recruit two independent allergists for Stage 2 chart adjudication.",
+      "id": "HLTH-20467-B1",
+      "loophole_closure": "Evaluate on a hidden holdout with blinded allergist adjudication distinguishing follow-up visits, biphasic reactions, and distinct recurrences; require external validation on a second institution or temporal split. A pipeline that deduplicates by exact subject_id + a fixed-day window without verifying whether a repeat visit is a follow-up/prescription refill vs a new reaction does not pass.",
+      "name": "Episode-vs-patient disambiguation and recurrence estimation on longitudinal EHR data",
+      "proposed_fix": "Formalize HLTH-20467 as a benchmark for episode-vs-patient disambiguation in anaphylaxis epidemiology (HLTH-20467-B1). Task: given a de-identified longitudinal EHR/ED encounter extract (ICD-9/10 codes, timestamps, epinephrine orders, vitals, de-identified notes), (1) classify true anaphylaxis episodes under the 2024 GA2LEN consensus criteria, (2) link encounters into distinct acute episodes vs follow-up/biphasic visits, (3) output calibrated patient-level vs episode-level incidence and recurrence. Stage 1 (in silico): credentialed MIMIC-IV/MIMIC-IV-ED cohort with a hidden temporal/hospital-unit holdout; score macro-F1 and Brier/CRPS on episode-vs-follow-up classification and recurrence calibration. Stage 2 (expert confirmation): blinded dual-allergist adjudication of a stratified 300-500-encounter sample using the 2024 GA2LEN clinical support tool; score sensitivity, specificity, PPV, and Weighted Interval Score on held-out patient- vs episode-level rates, reported under TRIPOD+AI. Success: PPV >= 0.85, sensitivity >= 0.90, <=10% relative error in the patient-to-episode ratio on the Stage 2 holdout, beating the ICD-code-only baseline (raw T78.0/T78.2/T80.5/T88.6 encounter counts). Loophole closure: evaluate only on the hidden holdout with blinded adjudication distinguishing follow-up visits, biphasic reactions, and distinct recurrences; require external validation on a second institution or temporal split. Every submission must state its case definition, denominator, and recurrence rule exactly; episode counts alone never establish patient counts. Falsifier: insufficient true anaphylaxis cases with complete notes in MIMIC-IV-ED, or no two independent allergists available for Stage 2.",
+      "stage1_data": "Credentialed MIMIC-IV / MIMIC-IV-ED cohort (longitudinal subject_id + hadm_id + stay_id + discharge notes; ICD-9/10 only, no native ICD-11 codes, no gold-standard anaphylaxis labels) with a hidden temporal / hospital-unit holdout",
+      "stage1_scoring": "Macro-F1 and Brier/CRPS on episode-vs-follow-up classification and recurrence-rate calibration against silver/adjudicated labels",
+      "stage2": "Blinded dual-allergist chart adjudication of a stratified sample (300-500 encounters) using the 2024 GA2LEN clinical support tool",
+      "stage2_scoring": "Sensitivity, specificity, PPV, and Weighted Interval Score (WIS) on held-out expert-adjudicated patient-level vs episode-level rates, reported under TRIPOD+AI",
+      "success_criteria": {
+        "beats_baseline": "ICD-code-only encounter counts (raw T78.0/T78.2/T80.5/T88.6)",
+        "patient_to_episode_ratio_error_max_pct": 10,
+        "ppv_min": 0.85,
+        "sensitivity_min": 0.9
+      },
+      "task": "Given a de-identified longitudinal EHR/ED encounter extract containing candidate anaphylaxis and allergic-reaction encounters (ICD-9/10 codes, timestamps, epinephrine orders, vitals, de-identified clinical notes), build a deterministic + NLP pipeline that (1) classifies true anaphylaxis episodes under the 2024 GA2LEN criteria, (2) links encounters into distinct acute episodes vs biphasic/follow-up visits, and (3) outputs calibrated patient-level vs episode-level incidence and recurrence distributions.",
+      "taxonomy_fix": "The pinned record labels the entry Pediatrics. The source paper is an epidemiology / classification perspective on anaphylaxis; the reviewer recommends allergy/immunology and epidemiology indexing."
+    },
+    "method": "Revision 2 (2026-11-30). The audit script (audit-hlth-20467.py, stdlib only) replays a pinned, vendored snapshot (catalog-hlth-20467-pinned-b85742e.json): the HLTH-20467 entry is reproduced exactly; the declared verifier path is checked against the repository tree at the pinned commit; the source paper was read in full (PMC5883526) and its 15-study review (Table 2) was counted row by row; post-2018 anchors were verified against primary sources (WAO Guidance 2020 PMC7607509; Pühringer et al. 2023 PMC10749935 full text; GA2LEN 2024 consensus via OpenAlex; ICD-11 MMS v2026-01 via Find-A-Code; NORA registry PMC11915352; ICD-11 implementation commentary PMC12208713). An external research model (Gemini Neon) produced a research brief; every load-bearing claim in it was checked against a primary source before adoption, and two of its claims were corrected (the Table 2 percentages and the WAO 2020 'verbatim' wording). The episode-vs-patient inflation is demonstrated with exact Fraction arithmetic on synthetic fixtures (labelled synthetic, never clinical evidence). Modes: --offline (default, no network), --live --repo-root . (re-queries OpenAlex and the tree; unreachable API exits 2 = UNAVAILABLE), --self-test (git-backed verifier-path scenarios).",
+    "problem_id": "HLTH-20467",
+    "references": [
+      "Tanno LK et al. Critical view of anaphylaxis epidemiology: open questions and new perspectives. Allergy Asthma Clin Immunol. 2018;14:7. DOI 10.1186/s13223-018-0234-0. PMID 29632547. PMCID PMC5883526.",
+      "Panesar SS et al. The epidemiology of anaphylaxis in Europe: a systematic review. Allergy. 2013;68:1353-61. DOI 10.1111/all.12272. PMID 24117770.",
+      "Neugut AI, Ghatak AT, Miller RL. Anaphylaxis in the United States: an investigation into its epidemiology. Arch Intern Med. 2001;161:15-21. DOI 10.1001/archinte.161.1.15. PMID 11146694.",
+      "Cardona V et al. World Allergy Organization anaphylaxis guidance 2020. World Allergy Organ J. 2020;13:100472. DOI 10.1016/j.waojou.2020.100472. PMID 33204386. PMCID PMC7607509.",
+      "Muraro A et al. EAACI guidelines: Anaphylaxis (2021 update). Allergy. 2022;77:357-377. DOI 10.1111/all.15032. PMID 34343358.",
+      "Dribin TE et al. Anaphylaxis definition, overview, and clinical support tool: 2024 consensus report - a GA2LEN project. J Allergy Clin Immunol. 2025. DOI 10.1016/j.jaci.2025.01.021. PMID 39880313.",
+      "Pühringer V, Jilma B, Herkner H. Population-based incidence of all-cause anaphylaxis and its development over time: a systematic review and meta-analysis. Front Allergy. 2023;4:1249280. DOI 10.3389/falgy.2023.1249280. PMID 38148907. PMCID PMC10749935.",
+      "Loke P et al. Statewide prevalence of school children at risk of anaphylaxis and rate of adrenaline autoinjector activation in Victorian government schools, Australia. J Allergy Clin Immunol. 2016. (Abstract only re-checked; full text not accessed.)",
+      "Tanno LK et al. Reaching multidisciplinary consensus on classification of anaphylaxis for the eleventh revision of the World Health Organization's (WHO) International Classification of Diseases (ICD-11). Orphanet J Rare Dis. 2017;12:53. DOI 10.1186/s13023-017-0609-9. (Vignette-based field testing of the draft ICD-11 classification.)",
+      "Mesfin Y et al. Positive predictive value of ICD-10 codes to detect anaphylaxis due to vaccination. Pharmacoepidemiol Drug Saf. 2019. DOI 10.1002/pds.4877. (ICD-10 validation, not ICD-11.)",
+      "Harduar-Morano L et al. Capturing anaphylaxis through medical records: are ICD and CPT codes sufficient? Ann Allergy Asthma Immunol. 2010. DOI 10.1016/j.jaci.2010.04.017. (ICD-9/10 validation.)",
+      "Worm M et al. Recent findings from the anaphylaxis registry: where are we, where do we want to go? Allergol Select. 2025;9:21-28. PMCID PMC11915352. (NORA: 16,988 cases by March 2024.)",
+      "Boussat B, Jakob R, Boyer L, Romano PS. Strategic pathways to International Classification of Diseases, 11th Revision, adoption in France and the United States. Health Affairs Scholar. 2025. PMCID PMC12208713. (Commentary marked RETRACTED AND REPLACED on PMC; ATIH pilot facts need a second source.)",
+      "ICD-11 for Mortality and Morbidity Statistics (MMS), v2026-01: 4A84 Anaphylaxis and severity extensions XS09/XS59/XS2Y/XS85 (Find-A-Code). ICD-11 adopted by the 72nd World Health Assembly, May 2019; in effect 1 January 2022."
+    ],
+    "result": "Spec audit, not a clinical solution: HLTH-20467 is submitted as a specification audit. The author reports that the pinned catalog entry omits a baseline, dataset, endpoint, numerical threshold, and scoring rule, and that its declared verifier path has no tracked implementation at that commit. The source paper is a critical review / perspective with no primary dataset, so a direct breakthrough attempt would have to invent its own baseline. The audit formalizes the loophole-free verifiable problem HLTH-20467-B1 (episode-vs-patient disambiguation and recurrence estimation on longitudinal EHR data, two-stage: in-silico MIMIC-IV holdout, then blinded dual-allergist adjudication), with numeric success thresholds and a named falsifier, plus two ranked alternates (ICD-11 4A84 coding validation; pre-registered protocol on a hidden holdout) with their own falsifiers. The audit also corrects two of the source paper's percentages (the 100% ICD figure applies only to the 6 large population-based studies; the 71% secondary-data figure is arithmetically impossible for n=15) and records the 2018-2026 status of the four open questions: (I) partially settled (WAO 2020, EAACI 2021, GA2LEN 2024 unified definition, but 37 definitions across 46 studies in 2023); (II) unsettled; (III) supported for all-cause incidence (Pühringer 2023: 46/100,000 person-years, 95% CI 21-103); (IV) unsettled (7.4%/year increase, but data-source confounding prevents separating true rise from ascertainment drift).",
+    "search_methodology": "Dated searches 2026-11-30: PubMed esummary for PMID 29632547 (source paper); PMC full text PMC5883526 (read in full, Table 2 counted row by row); WAO Guidance 2020 PMC7607509 (epidemiology section and criteria, read); Pühringer et al. 2023 PMC10749935 (abstract + confounder and definition sections, read); OpenAlex API for DOI 10.1186/s13223-018-0234-0 (cited_by_count 107), DOI 10.1016/j.jaci.2025.01.021 (GA2LEN 2024 consensus, JACI 2025, PMID 39880313), DOI 10.1111/all.15032 (EAACI 2021 update, PMID 34343358), DOI 10.1001/archinte.161.1.15 (Neugut 2001, PMID 11146694), DOI 10.3389/falgy.2023.1249280 (Pühringer 2023, PMID 38148907); Find-A-Code ICD-11 MMS v2026-01 (4A84 hierarchy and XS09/XS59/XS2Y/XS85 severity extensions); NORA registry PMC11915352; ICD-11 implementation commentary PMC12208713. An external research model (Gemini Neon) was used for the literature survey; every load-bearing claim was re-checked against a primary source by the author (see notes-verified-facts.md verification log).",
+    "source_paper": {
+      "central_measurement_claim": "Anaphylaxis is defined as a reaction (an event), so counting reactions overstates the number of cases (patients); cumulative incidence is an inadequate frequency measure and recurrence must be distinguished from first episodes.",
+      "citation": "Tanno LK, Bierrenbach AL, Simons FER, Cardona V, Thong BY, Molinari N, Calderon MA, Worm M, Chang YS, Papadopoulos NG, Casale T, Demoly P, on behalf of the Joint Allergy Academies. Critical view of anaphylaxis epidemiology: open questions and new perspectives. Allergy Asthma Clin Immunol. 2018;14:7.",
+      "doi": "10.1186/s13223-018-0234-0",
+      "journal": "Allergy, Asthma & Clinical Immunology",
+      "open_questions": [
+        "(I) regional variations in concepts and definitions",
+        "(II) whether prevalence or incidence is the best measure of frequency",
+        "(III) whether the frequency of anaphylaxis is higher than previously thought",
+        "(IV) whether the increasing incidence published is real or reflects different methodologies and definitions"
+      ],
+      "pmcid": "PMC5883526",
+      "pmid": 29632547,
+      "primary_topic_openalex": "Food Allergy and Anaphylaxis Research",
+      "referenced_works_count": 42,
+      "type": "Critical review / perspective; no primary dataset, no new data",
+      "year": 2018
+    },
+    "title": "Critical view of anaphylaxis epidemiology: open questions and new perspectives"
+  },
+  "artifact_file": "artifacts/cmcalebm-blip-spec-audit-20261130/audit-hlth-20467-results.json",
+  "proof_file": "artifacts/cmcalebm-blip-spec-audit-20261130/audit-hlth-20467.py",
+  "spec_issue": {
+    "loophole": "HLTH-20467 has three structural specification failures, verified against the pinned catalog at upstream commit b85742e2961a36d117d7f582c92b353e4e8127ad (canonical upstream repository https://github.com/Okidoki9903/unsolved-science, web/data/shards/health-sciences.json): (1) Empty verifiable core - the listed information does not define a reproducible problem: its catalog statement is generic boilerplate (a paper title plus a taxonomy label), with no baseline, dataset, clinical endpoint, numerical threshold, or scoring rule, and no threshold a submission could pass or fail. (2) No verifier - the declared verifier path verifiers/pending/hlth-20467 has no tracked implementation at the pinned commit, so nothing can be checked. (3) Source mismatch - the source paper (Tanno et al. 2018) is a critical review / perspective with no primary dataset: it identifies measurement, coding-validity, and case-definition gaps, not a single solvable analytical conjecture. A direct breakthrough attempt would have to invent its own dataset, endpoint, and scoring, which is exactly the loophole the anti-loophole rule forbids: any simulation using assumptions supplied by the submitter cannot by itself establish an epidemiological result.",
+    "proposed_fix": "Formalize HLTH-20467 as a benchmark for episode-vs-patient disambiguation in anaphylaxis epidemiology (HLTH-20467-B1). Task: given a de-identified longitudinal EHR/ED encounter extract (ICD-9/10 codes, timestamps, epinephrine orders, vitals, de-identified notes), (1) classify true anaphylaxis episodes under the 2024 GA2LEN consensus criteria, (2) link encounters into distinct acute episodes vs follow-up/biphasic visits, (3) output calibrated patient-level vs episode-level incidence and recurrence. Stage 1 (in silico): credentialed MIMIC-IV/MIMIC-IV-ED cohort with a hidden temporal/hospital-unit holdout; score macro-F1 and Brier/CRPS on episode-vs-follow-up classification and recurrence calibration. Stage 2 (expert confirmation): blinded dual-allergist adjudication of a stratified 300-500-encounter sample using the 2024 GA2LEN clinical support tool; score sensitivity, specificity, PPV, and Weighted Interval Score on held-out patient- vs episode-level rates, reported under TRIPOD+AI. Success: PPV >= 0.85, sensitivity >= 0.90, <=10% relative error in the patient-to-episode ratio on the Stage 2 holdout, beating the ICD-code-only baseline (raw T78.0/T78.2/T80.5/T88.6 encounter counts). Loophole closure: evaluate only on the hidden holdout with blinded adjudication distinguishing follow-up visits, biphasic reactions, and distinct recurrences; require external validation on a second institution or temporal split. Every submission must state its case definition, denominator, and recurrence rule exactly; episode counts alone never establish patient counts. Falsifier: insufficient true anaphylaxis cases with complete notes in MIMIC-IV-ED, or no two independent allergists available for Stage 2."
+  }
+}
