@@ -81,6 +81,6 @@ Proved only in writing:
 These checks were run locally with Lean 4.33.1 and Mathlib v4.33.1:
 
 - `lake env lean EllipsoidConcurrence.lean` exits 0 with no output, so there are no errors and no warnings.
-- On a temporary copy, `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound` for all 38 theorems.
+- On a temporary copy, `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound` for all 39 theorems.
 
 The site's Lean 4.36.0 / Mathlib v4.36.0 is not installed here, so the file has not been run against that version.

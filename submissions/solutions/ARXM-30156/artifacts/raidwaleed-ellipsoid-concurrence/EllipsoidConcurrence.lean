@@ -4,7 +4,7 @@ import Mathlib
 # Polyhedra circumscribed about an ellipsoid: the affine certificate
 
 Companion file to the reduction of Open Problem 2.5 to Open Problem 2.4 in F. Smarandache,
-"Nine Solved and Nine Open Problems in Elementary Geometry", arXiv:1003.2153v4, p. 2.
+*Nine Solved and Nine Open Problems in Elementary Geometry*, arXiv:1003.2153v4, p. 2.
 
 Everything is written in coordinates of real 3-space. `M` is an arbitrary real 3 × 3 matrix with
 `det M ≠ 0`, entered entry by entry, `o` is a point, and `φ u = o + M u` is the corresponding
