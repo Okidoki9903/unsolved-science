@@ -17,10 +17,10 @@ Let $k = |P|$, $n = |L|$, and $s = |D|$ (where $D$ is the set of distinct slopes
 
 | Haridis Problem / Conjecture | Status in this Submission | Formalized Lean Theorem(s) |
 |---|---|---|
-| **Conjecture 1 (Problem 1 upper bound, §4 p. 11):** $n \le k + 1$ for $k \ge 3$ (sharp) | **PROVED (for all $k \ge 2$, sharp for all $k \ge 2$)** | `haridis_conjecture_1`, `exists_railtrack` |
+| **Conjecture 1 (Problem 1 upper bound, §4 p. 11):** $n \le k + 1$ for $k \ge 3$ (sharp) | **PROVED (for all $k \ge 2$, sharp for all $k \ge 2$)** | `haridis_conjecture_1`, `haridis_k_eq_two`, `exists_railtrack`, `exists_augmented_near_pencil` |
 | **Problem 1 lower bound (§2 p. 5, §4 p. 11):** *"No comparable conjecture or a concrete result is known for a lower bound"* | **PROVED EXACTLY (sharp for every $k \ge 1$):** $n \ge n_{\min}(k) := \min\{n \in \mathbb{N} : \binom{n}{2} \ge k\}$ | `haridis_problem_1_lower_bound`, `exists_arrangement_min_lines` |
-| **Problem 2 (Slope bounds, §2 p. 5, §4 p. 11):** $2 \le s \le k$ for $k \ge 3$ (sharp) | **PROVED (for all $k \ge 2$, both bounds sharp for all $k \ge 3$)** | `haridis_problem_2_slope_bounds`, `exists_railtrack`, `exists_near_pencil` |
-| **Section 4 Linear-Space Characterization (§4 pp. 10–11):** Linear spaces for $k > 5$ are precisely near-pencils (with one isolated exception at $k = 5$) | **PROVED COMPLETELY (for all $k \ge 3$):** near-pencil ($n = k$) or $(k, n) = (5, 6)$ | `haridis_linear_space_classification`, `haridis_linear_space_gt_five` |
+| **Problem 2 (Slope bounds, §2 p. 5, §4 p. 11):** $2 \le s \le k$ for $k \ge 3$ (sharp) | **PROVED (for all $k \ge 2$, both bounds sharp for all $k \ge 3$)** | `haridis_problem_2_slope_bounds`, `exists_railtrack`, `exists_near_pencil_linear_space` |
+| **Section 4 Linear-Space Characterization (§4 pp. 10–11):** Linear spaces for $k > 5$ are precisely near-pencils (with one isolated exception at $k = 5$) | **PROVED COMPLETELY (including `↔` for $k > 5$, geometric structure, and existence of the isolated $(5, 6, 4)$ exception):** | `haridis_linear_space_classification`, `haridis_linear_space_gt_five_iff`, `exists_near_pencil_linear_space`, `exists_five_point_linear_space` |
 | **Problem 3 (Enumeration, §2 p. 5):** Count combinatorially / projectively distinct arrangements with exactly $k$ points | **OPEN / UNADDRESSED** | — |
 
 All four resolved statements are bundled together in the master theorem `Form20619.form_20619_main`.
@@ -59,9 +59,10 @@ Given a finite set $L$ of lines in $\mathbb{R}^2$ that are neither all parallel 
 - **Problem 2 (`2 ≤ |D| ≤ k` for `k ≥ 2`):**
   - Lower bound $|D| \ge 2$ follows immediately from $k \ge 2 > 0$ (not all lines parallel).
   - Upper bound $|D| \le k$: if $|D| < |L|$, Conjecture 1 gives $|D| \le |L| - 1 \le k$. If $|D| = |L|$ (all lines pairwise nonparallel), the same induction (`card_le_interPoints_of_pairwise_not_parallel`) yields $|L| \le |P(L)| = k$ (since in the concurrent subcase no line of $L'$ is parallel to $\ell_1$, yielding $1 + |L'| = |L|$ points).
-- **Tightness (`exists_railtrack`, `exists_near_pencil`):**
+- **Tightness (`exists_railtrack`, `exists_near_pencil_linear_space`, `exists_augmented_near_pencil`):**
   - Railtrack ($y = 0$ and $x = 0, 1, \dots, k-1$) achieves $(|P|, |L|, |D|) = (k, k + 1, 2)$ for all $k \ge 2$.
-  - Near-pencil ($y = 0$ and $x + j y = j$ for $j = 0, \dots, k-2$) achieves $(|P|, |L|, |D|) = (k, k, k)$ for all $k \ge 3$.
+  - Near-pencil ($y = 0$ and $x + j y = j$ for $j = 0, \dots, k-2$) achieves $(|P|, |L|, |D|) = (k, k, k)$ for all $k \ge 3$ and satisfies both `IsNearPencil` and `IsLinearSpace`.
+  - Augmented near-pencil (adding $y = 1$ through the apex $(0, 1)$) achieves $(|P|, |L|, |D|) = (k, k + 1, k)$ for all $k \ge 3$ and satisfies neither `IsLinearSpace` nor `IsNearPencil` (confirming Haridis §4 p. 11).
 
 ### 3.3. Problem 1 Exact Lower Bound (`haridis_problem_1_lower_bound`, `exists_arrangement_min_lines`)
 - **Lower bound:** Mapping each $p \in P$ to an unordered pair of distinct lines of $L$ meeting at $p$ is injective into $\binom{L}{2}$, so $k = |P| \le \binom{|L|}{2}$.
@@ -70,12 +71,14 @@ Given a finite set $L$ of lines in $\mathbb{R}^2$ that are neither all parallel 
   Form a list of $n$ prescribed slope classes consisting of $q$ parallel triples (each eliminating $\binom{3}{2} = 3$ intersections), $r$ parallel pairs (each eliminating $\binom{2}{2} = 1$ intersection), and $s = n - 3q - 2r \ge 0$ singleton slopes. Inductively choosing each line's offset $c \in \mathbb{R}$ outside the finite forbidden set of existing offsets and offsets hitting existing pairwise intersections (`exists_general_lines_with_slopes`) yields an arrangement with zero triple concurrencies, $|L| = n$, and
   $$|P| = \binom{n}{2} - (3q + r) = \binom{n}{2} - d = k.$$
 
-### 3.4. Section 4 Linear-Space Classification (`haridis_linear_space_classification`)
+### 3.4. Section 4 Linear-Space Classification (`haridis_linear_space_classification`, `haridis_linear_space_gt_five_iff`, `exists_five_point_linear_space`)
+Following Haridis §4 (p. 8), `IsNearPencil L P` requires a base line $\ell_0 \in L$ containing $k - 1$ points (all of $P$ except a unique apex $a \in P$), every other line $\ell \in L \setminus \{\ell_0\}$ to contain $a$ and have exactly $2$ points of $P$, and every point $p \in P \setminus \{a\}$ to be joined to $a$ by a line of $L$. Thus every near-pencil arrangement with $k \ge 3$ is automatically a linear space (`IsNearPencil.isLinearSpace`), while augmented near-pencils are explicitly excluded (`exists_augmented_near_pencil`).
+
 Let $(L, P)$ be a linear-space arrangement with $k = |P| \ge 3$ that is not a near-pencil.
 1. **Primal Sylvester–Gallai (`sylvester_gallai_linear_space`):** Minimizing $d(p, \ell)$ over non-incident $(p, \ell) \in P \times L$ and applying `Line2D.kelly_drop` yields an ordinary line $\ell_0 \in L$ with $P \cap \ell_0 = \{a, b\}$.
 2. **Parallel pair in $R = P \setminus \{a, b\}$:** Since $(L, P)$ is not a near-pencil, $R$ is contained neither in any line through $a$ nor in any line through $b$; picking three points $c, d, e \in R$ forces at least one pair to determine a line parallel to $\ell_0$.
 3. **Harmonic/Trapezoid Rigidity (`trapezoid_must_be_parallelogram`):** Using orthonormal coordinates $(x(p), y(p)) = (\langle p, u_0 \rangle, \text{sdist}(\ell_0, p))$ relative to $\ell_0$, if $c, d \in R$ lie on a line parallel to $\ell_0$ ($y(c) = y(d) = s \neq 0$) and $x(d) - x(c) \neq \pm(x(b) - x(a))$, then both $ac \cap bd = \{f\}$ and $ad \cap bc = \{e\}$ exist in $P$ with $y(e) \neq y(f)$, and the line $ef \in L$ intersects $\ell_0$ at the midpoint $x(m) = \frac{x(a) + x(b)}{2} \notin \{x(a), x(b)\}$, contradicting $P \cap \ell_0 = \{a, b\}$.
-4. **Uniqueness of $(k, n) = (5, 6)$:** Thus $a, b, d, c$ is a parallelogram with diagonal center $e = ad \cap bc \in P$ ($y(e) = s/2$). Any sixth point $w \in P \setminus \{a, b, c, d, e\}$ cannot have $y(w) = 0$ (since $P \cap \ell_0 = \{a, b\}$) nor $y(w) = s$ (applying trapezoid rigidity to $(c, w)$ and $(d, w)$ forces $x(b) = x(a)$); hence $wc$ and $wd$ both meet $\ell_0$ in distinct points of $\{a, b\}$, forcing either $w \in ac \cap bd = \emptyset$ or $w \in ad \cap bc = \{e\}$, contradiction. Therefore $P = \{a, b, c, d, e\}$ ($k = 5$) and $L = \{ab, cd, ac, bd, ad, bc\}$ ($n = 6$).
+4. **Uniqueness & Existence of $(k, n, s) = (5, 6, 4)$:** Thus $a, b, d, c$ is a parallelogram ($ab \parallel cd$, $ac \parallel bd$) with diagonal center $e = ad \cap bc \in P$ ($y(e) = s/2$). Any sixth point $w \in P \setminus \{a, b, c, d, e\}$ cannot have $y(w) = 0$ (since $P \cap \ell_0 = \{a, b\}$) nor $y(w) = s$ (applying trapezoid rigidity to $(c, w)$ and $(d, w)$ forces $x(b) = x(a)$); hence $wc$ and $wd$ both meet $\ell_0$ in distinct points of $\{a, b\}$, forcing either $w \in ac \cap bd = \emptyset$ or $w \in ad \cap bc = \{e\}$, contradiction. Therefore $P = \{a, b, c, d, e\}$ ($k = 5$), $L = \{ab, cd, ac, bd, ad, bc\}$ ($n = 6$), and $|D| = 4$ (`IsParallelogramWithDiagonals L P`). Consequently, for every $k > 5$, `IsLinearSpace L P ↔ IsNearPencil L P` (`haridis_linear_space_gt_five_iff`). Finally, `exists_five_point_linear_space` exhibits the concrete square $[0, 2]^2$ with center $(1, 1)$ and its 4 sides + 2 diagonals, proving the isolated $k = 5$ exception is inhabited and not a near-pencil.
 
 ---
 

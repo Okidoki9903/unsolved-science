@@ -503,7 +503,7 @@ private lemma tangent_coord_ne {l : Line2D} {p q : ℝ × ℝ}
 
 /-- **Lenchner's Affine Ordinary Point Theorem** (sharp dual of Sylvester–Gallai in `ℝ²`):
 If `L` is a finite set of lines in `ℝ²` that are neither all parallel nor all concurrent, then
-there exists an affine intersection point `p ∈ interPoints L` lying on **exacty two** lines of `L`. -/
+there exists an affine intersection point `p ∈ interPoints L` lying on **exactly two** lines of `L`. -/
 theorem exists_ordinary_point {L : Finset Line2D}
     (h_not_par : ∃ l₁ ∈ L, ∃ l₂ ∈ L, ¬ l₁.Parallel l₂)
     (h_not_conc : ∀ p : ℝ × ℝ, ∃ l ∈ L, ¬ l.contains p) :
@@ -1701,9 +1701,59 @@ structure IsLinearSpace (L : Finset Line2D) (P : Finset (ℝ × ℝ)) : Prop whe
   two_points_line : ∀ p ∈ P, ∀ q ∈ P, p ≠ q → ∃ l ∈ L, l.contains p ∧ l.contains q
   line_two_points : ∀ l ∈ L, 2 ≤ (pointsOn P l).card
 
-/-- A near-pencil arrangement: some line `l ∈ L` contains `|P| - 1` points of `P`. -/
+/-- Haridis's exact definition (arXiv:2011.10700v2, Section 4, p. 8) of a **near-pencil**
+arrangement: one line `l₀ ∈ L` contains `k - 1` points of `P`, and all other lines in `L`
+contain exactly `2` points of `P`, connecting the unique `k`th point (`apex`) with each of
+the `k - 1` points on `l₀`. -/
 def IsNearPencil (L : Finset Line2D) (P : Finset (ℝ × ℝ)) : Prop :=
-  ∃ l ∈ L, (pointsOn P l).card = P.card - 1
+  ∃ l₀ ∈ L, ∃ apex ∈ P,
+    (∀ p ∈ P, l₀.contains p ↔ p ≠ apex) ∧
+    (∀ l ∈ L, l ≠ l₀ → (pointsOn P l).card = 2 ∧ l.contains apex) ∧
+    (∀ p ∈ P, p ≠ apex → ∃ l ∈ L, l.contains apex ∧ l.contains p)
+
+/-- Haridis's isolated 5-point linear space (arXiv:2011.10700v2, Section 4, p. 10 & Appendix A, p. 15):
+a parallelogram `a, b, d, c` (`ab ∥ cd`, `ac ∥ bd`) together with its two diagonals `ad, bc`
+meeting at the 5th point `e`, with `|P| = 5`, `|L| = 6`, and `|distinctSlopes L| = 4`. -/
+def IsParallelogramWithDiagonals (L : Finset Line2D) (P : Finset (ℝ × ℝ)) : Prop :=
+  ∃ a b c d e : ℝ × ℝ, ∃ lab lcd lac lbd lad lbc : Line2D,
+    P = {a, b, c, d, e} ∧ P.card = 5 ∧
+    L = {lab, lcd, lac, lbd, lad, lbc} ∧ L.card = 6 ∧
+    (distinctSlopes L).card = 4 ∧
+    lab.Parallel lcd ∧ lac.Parallel lbd ∧
+    lab.contains a ∧ lab.contains b ∧
+    lcd.contains c ∧ lcd.contains d ∧
+    lac.contains a ∧ lac.contains c ∧
+    lbd.contains b ∧ lbd.contains d ∧
+    lad.contains a ∧ lad.contains d ∧ lad.contains e ∧
+    lbc.contains b ∧ lbc.contains c ∧ lbc.contains e
+
+/-- Every near-pencil arrangement with `k = |P| ≥ 3` is a linear space. -/
+theorem IsNearPencil.isLinearSpace {L : Finset Line2D} {P : Finset (ℝ × ℝ)}
+    (hA : IsArrangement L P) (hk : 3 ≤ P.card) (hnp : IsNearPencil L P) :
+    IsLinearSpace L P := by
+  rcases hnp with ⟨l₀, hl₀_L, apex, hapex_P, hbase, hothers, hconn⟩
+  refine ⟨hA, ?_, ?_⟩
+  · intro p hp q hq hpq
+    by_cases hpa : p = apex
+    · subst hpa
+      exact hconn q hq hpq.symm
+    · by_cases hqa : q = apex
+      · subst hqa
+        obtain ⟨l, hl, hla, hlp⟩ := hconn p hp hpa
+        exact ⟨l, hl, hlp, hla⟩
+      · exact ⟨l₀, hl₀_L, (hbase p hp).mpr hpa, (hbase q hq).mpr hqa⟩
+  · intro l hl
+    by_cases hll₀ : l = l₀
+    · subst hll₀
+      have heq : pointsOn P l = P.erase apex := by
+        ext p
+        simp only [pointsOn, Finset.mem_filter, Finset.mem_erase]
+        constructor
+        · rintro ⟨hpP, hpl⟩; exact ⟨(hbase p hpP).mp hpl, hpP⟩
+        · rintro ⟨hne, hpP⟩; exact ⟨hpP, (hbase p hpP).mpr hne⟩
+      rw [heq, Finset.card_erase_of_mem hapex_P]
+      omega
+    · rw [(hothers l hl hll₀).1]
 
 /-- Primal Sylvester–Gallai for linear-space arrangements (direct corollary of `kelly_drop`):
 every linear-space arrangement `(L, P)` with `|P| ≥ 3` has an ordinary line containing
@@ -1987,11 +2037,13 @@ private lemma trapezoid_must_be_parallelogram {L : Finset Line2D} {P : Finset (�
   · exact hA_ne (by linarith)
   · exact hA_ne (by linarith)
 
-/-- Helper: in any near-pencil linear space `(L, P)` with `|P| ≥ 3`, `|L| = |P|`. -/
-private lemma linear_space_near_pencil_card {L : Finset Line2D} {P : Finset (ℝ × ℝ)}
-    (hLS : IsLinearSpace L P) (hk : 3 ≤ P.card) (hnp : IsNearPencil L P) :
-    L.card = P.card := by
-  rcases hnp with ⟨l₀, hl₀_L, hcard₀⟩
+/-- Helper: in any linear space `(L, P)` with `|P| ≥ 3` that has a line containing `|P| - 1` points,
+`(L, P)` satisfies Haridis's full `IsNearPencil` definition, with `|L| = |P|` and `|distinctSlopes L| = |P|`. -/
+private lemma linear_space_of_base_line_card {L : Finset Line2D} {P : Finset (ℝ × ℝ)}
+    (hLS : IsLinearSpace L P) (hk : 3 ≤ P.card)
+    (hbase : ∃ l ∈ L, (pointsOn P l).card = P.card - 1) :
+    IsNearPencil L P ∧ L.card = P.card ∧ (distinctSlopes L).card = P.card := by
+  rcases hbase with ⟨l₀, hl₀_L, hcard₀⟩
   have hdiff_card : (P \ pointsOn P l₀).card = 1 := by
     have hsub : pointsOn P l₀ ⊆ P := Finset.filter_subset _ _
     rw [Finset.card_sdiff_of_subset hsub, hcard₀]; omega
@@ -2054,20 +2106,74 @@ private lemma linear_space_near_pencil_card {L : Finset Line2D} {P : Finset (ℝ
     rw [← hbij_img, Finset.card_image_of_injective _ hbij_inj, Finset.card_attach]
   rw [Finset.card_erase_of_mem hl₀_L] at hcard_er
   have hL_pos : 1 ≤ L.card := Finset.card_pos.mpr ⟨l₀, hl₀_L⟩
-  omega
+  have hL_card : L.card = P.card := by omega
+  -- Every line l ∈ L \ {l₀} is g q for some q ∈ pointsOn P l₀, hence pointsOn P l = {apex, q} has card 2
+  have hother_spec : ∀ l ∈ L, l ≠ l₀ → (pointsOn P l).card = 2 ∧ l.contains apex := by
+    intro l hlL hlne
+    have hl_er : l ∈ L.erase l₀ := Finset.mem_erase.mpr ⟨hlne, hlL⟩
+    rw [← hbij_img] at hl_er
+    rcases Finset.mem_image.mp hl_er with ⟨⟨q, hq⟩, _, rfl⟩
+    have ⟨hqP, hq0⟩ := Finset.mem_filter.mp hq
+    have hne_aq : apex ≠ q := fun h => hapex_not (h ▸ hq0)
+    have hpts : pointsOn P (g q hq) = {apex, q} := by
+      ext p
+      simp only [pointsOn, Finset.mem_filter, Finset.mem_insert, Finset.mem_singleton]
+      constructor
+      · rintro ⟨hpP, hpg⟩
+        by_cases hpa : p = apex
+        · exact Or.inl hpa
+        · right
+          by_contra hpq
+          have hp0 : l₀.contains p := hP_split p hpP hpa
+          exact (Finset.mem_erase.mp (hg_mem q hq)).1
+            (Line2D.eq_of_contains_two hpq hpg (hg_q q hq) hp0 hq0)
+      · rintro (hpa | hpq)
+        · rw [hpa]; exact ⟨hapex_P, hg_a q hq⟩
+        · rw [hpq]; exact ⟨hqP, hg_q q hq⟩
+    exact ⟨by rw [hpts, Finset.card_pair hne_aq], hg_a q hq⟩
+  -- All lines in L are pairwise nonparallel, so (distinctSlopes L).card = L.card = P.card
+  have hslope_inj : Set.InjOn Line2D.slope (L : Set Line2D) := by
+    intro l₁ h₁ l₂ h₂ hpar
+    by_cases h10 : l₁ = l₀
+    · subst h10
+      by_cases h20 : l₂ = l₁
+      · exact h20.symm
+      · have hl2_er : l₂ ∈ L.erase l₁ := Finset.mem_erase.mpr ⟨h20, h₂⟩
+        rw [← hbij_img] at hl2_er
+        rcases Finset.mem_image.mp hl2_er with ⟨⟨q, hq⟩, _, rfl⟩
+        exact Line2D.eq_of_parallel_of_contains hpar (Finset.mem_filter.mp hq).2 (hg_q q hq)
+    · by_cases h20 : l₂ = l₀
+      · subst h20
+        have hl1_er : l₁ ∈ L.erase l₂ := Finset.mem_erase.mpr ⟨h10, h₁⟩
+        rw [← hbij_img] at hl1_er
+        rcases Finset.mem_image.mp hl1_er with ⟨⟨q, hq⟩, _, rfl⟩
+        exact Line2D.eq_of_parallel_of_contains hpar (hg_q q hq) (Finset.mem_filter.mp hq).2
+      · exact Line2D.eq_of_parallel_of_contains hpar (hother_spec l₁ h₁ h10).2 (hother_spec l₂ h₂ h20).2
+  have hD_card : (distinctSlopes L).card = P.card := by
+    rw [distinctSlopes, Finset.card_image_of_injOn hslope_inj, hL_card]
+  have hnp : IsNearPencil L P := by
+    refine ⟨l₀, hl₀_L, apex, hapex_P, ?_, hother_spec, ?_⟩
+    · intro p hpP
+      exact ⟨fun hpl hpa => hapex_not (hpa ▸ hpl), hP_split p hpP⟩
+    · intro p hpP hpa
+      have hp_in : p ∈ pointsOn P l₀ := Finset.mem_filter.mpr ⟨hpP, hP_split p hpP hpa⟩
+      exact ⟨g p hp_in, (Finset.mem_erase.mp (hg_mem p hp_in)).2, hg_a p hp_in, hg_q p hp_in⟩
+  exact ⟨hnp, hL_card, hD_card⟩
 
 /-- **Haridis Section 4 Linear-Space Classification Theorem (arXiv:2011.10700v2, pp. 10–11):**
 Every linear-space arrangement `(L, P)` in `ℝ²` with `k = |P| ≥ 3` is EITHER:
-1. a **near-pencil** (`IsNearPencil L P ∧ L.card = P.card`), OR
-2. the isolated 5-point, 6-line parallelogram-with-diagonals configuration (`P.card = 5 ∧ L.card = 6`).
+1. a **near-pencil** (`IsNearPencil L P ∧ L.card = P.card ∧ (distinctSlopes L).card = P.card`), OR
+2. the isolated 5-point, 6-line, 4-slope parallelogram-with-diagonals configuration
+   (`IsParallelogramWithDiagonals L P`, with `P.card = 5`, `L.card = 6`, `(distinctSlopes L).card = 4`).
 
-In particular, for every `k > 5`, a linear-space arrangement with `k` registration marks
-must be a near-pencil. -/
+In particular, for every `k > 5`, an arrangement with `k` registration marks is a linear space
+if and only if it is a near-pencil. -/
 theorem haridis_linear_space_classification {L : Finset Line2D} {P : Finset (ℝ × ℝ)}
     (hLS : IsLinearSpace L P) (hk : 3 ≤ P.card) :
-    (IsNearPencil L P ∧ L.card = P.card) ∨ (P.card = 5 ∧ L.card = 6) := by
-  by_cases hnp : IsNearPencil L P
-  · exact Or.inl ⟨hnp, linear_space_near_pencil_card hLS hk hnp⟩
+    (IsNearPencil L P ∧ L.card = P.card ∧ (distinctSlopes L).card = P.card) ∨
+    IsParallelogramWithDiagonals L P := by
+  by_cases hnp : ∃ l ∈ L, (pointsOn P l).card = P.card - 1
+  · exact Or.inl (linear_space_of_base_line_card hLS hk hnp)
   · right
     -- By primal Sylvester-Gallai, pick an ordinary line l₀ ∈ L with P ∩ l₀ = {a, b}
     obtain ⟨l₀, hl₀_L, hcard₀⟩ := sylvester_gallai_linear_space hLS hk
@@ -2396,16 +2502,528 @@ theorem haridis_linear_space_classification {L : Finset Line2D} {P : Finset (ℝ
           Finset.card_insert_of_notMem (by simp [hac_ne_bd, hac_ne_ad, hac_ne_bc]),
           Finset.card_insert_of_notMem (by simp [hbd_ne_ad, hbd_ne_bc]),
           Finset.card_pair had_ne_bc]
-    exact ⟨hP_card, hL_card⟩
+    have hpar_l0_cd : l₀.Parallel lcd :=
+      ((parallel_base_iff_ty_eq hlcd_c hlcd_d hcd).mpr hty_cd).symm
+    have hD_eq : distinctSlopes L = {l₀.slope, lac.slope, lad.slope, lbc.slope} := by
+      ext s
+      simp only [distinctSlopes, hL_eq, Finset.mem_image, Finset.mem_insert, Finset.mem_singleton]
+      constructor
+      · rintro ⟨l, rfl | rfl | rfl | rfl | rfl | rfl, rfl⟩
+        · exact Or.inl rfl
+        · exact Or.inl hpar_l0_cd.symm
+        · exact Or.inr (Or.inl rfl)
+        · exact Or.inr (Or.inl hpar_ac_bd.symm)
+        · exact Or.inr (Or.inr (Or.inl rfl))
+        · exact Or.inr (Or.inr (Or.inr rfl))
+      · rintro (rfl | rfl | rfl | rfl)
+        · exact ⟨l₀, Or.inl rfl, rfl⟩
+        · exact ⟨lac, Or.inr (Or.inr (Or.inl rfl)), rfl⟩
+        · exact ⟨lad, Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl)))), rfl⟩
+        · exact ⟨lbc, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr rfl)))), rfl⟩
+    have hs0_ac : l₀.slope ≠ lac.slope := fun h =>
+      hl0_ne_ac (Line2D.eq_of_parallel_of_contains h ha0 hlac_a)
+    have hs0_ad : l₀.slope ≠ lad.slope := fun h =>
+      hl0_ne_ad (Line2D.eq_of_parallel_of_contains h ha0 hlad_a)
+    have hs0_bc : l₀.slope ≠ lbc.slope := fun h =>
+      hl0_ne_bc (Line2D.eq_of_parallel_of_contains h hb0 hlbc_b)
+    have hsac_ad : lac.slope ≠ lad.slope := fun h =>
+      hac_ne_ad (Line2D.eq_of_parallel_of_contains h hlac_a hlad_a)
+    have hsac_bc : lac.slope ≠ lbc.slope := fun h =>
+      hac_ne_bc (Line2D.eq_of_parallel_of_contains h hlac_c hlbc_c)
+    have hsad_bc : lad.slope ≠ lbc.slope := hnp_diag
+    have hD_card : (distinctSlopes L).card = 4 := by
+      rw [hD_eq]
+      rw [Finset.card_insert_of_notMem (by simp [hs0_ac, hs0_ad, hs0_bc]),
+          Finset.card_insert_of_notMem (by simp [hsac_ad, hsac_bc]),
+          Finset.card_pair hsad_bc]
+    exact ⟨a, b, c, d, e, l₀, lcd, lac, lbd, lad, lbc,
+      hP_eq, hP_card, hL_eq, hL_card, hD_card,
+      hpar_l0_cd, hpar_ac_bd,
+      ha0, hb0, hlcd_c, hlcd_d, hlac_a, hlac_c, hlbd_b, hlbd_d,
+      hlad_a, hlad_d, he_ad, hlbc_b, hlbc_c, he_bc⟩
 
 /-- Corollary (Haridis Section 4, p. 11): Every linear-space arrangement with `k > 5`
-registration marks is a near-pencil (and hence has `|L| = k`). -/
+registration marks is a near-pencil (with `|L| = k` and `|D| = k`). -/
 theorem haridis_linear_space_gt_five {L : Finset Line2D} {P : Finset (ℝ × ℝ)}
     (hLS : IsLinearSpace L P) (hk : 5 < P.card) :
-    IsNearPencil L P ∧ L.card = P.card := by
-  rcases haridis_linear_space_classification hLS (by omega) with h | ⟨h5, _⟩
+    IsNearPencil L P ∧ L.card = P.card ∧ (distinctSlopes L).card = P.card := by
+  rcases haridis_linear_space_classification hLS (by omega) with h | hpara
   · exact h
-  · omega
+  · rcases hpara with ⟨_, _, _, _, _, _, _, _, _, _, _, _, h5, _⟩
+    omega
+
+/-- **Haridis Section 4 "If and Only If" Characterization (arXiv:2011.10700v2, p. 11):**
+For any arrangement `(L, P)` with `k = |P| > 5` registration marks, `(L, P)` is a linear space
+**if and only if** it is a near-pencil. -/
+theorem haridis_linear_space_gt_five_iff {L : Finset Line2D} {P : Finset (ℝ × ℝ)}
+    (hA : IsArrangement L P) (hk : 5 < P.card) :
+    IsLinearSpace L P ↔ IsNearPencil L P :=
+  ⟨fun hLS => (haridis_linear_space_gt_five hLS hk).1,
+   fun hnp => hnp.isLinearSpace hA (by omega)⟩
+
+/-- Exact characterization for `k = 2` (Haridis Section 3, p. 6): every arrangement with
+`2` registration marks has exactly `3` construction lines and `2` distinct slopes. -/
+theorem haridis_k_eq_two {L : Finset Line2D} {P : Finset (ℝ × ℝ)}
+    (hA : IsArrangement L P) (hk : P.card = 2) :
+    L.card = 3 ∧ (distinctSlopes L).card = 2 := by
+  have hup := haridis_conjecture_1 hA (by omega)
+  have hlo := haridis_problem_1_lower_bound hA
+  have hsl := haridis_problem_2_slope_bounds hA (by omega)
+  have hge3 : 3 ≤ L.card := by
+    by_contra hlt
+    rcases (by omega : L.card = 0 ∨ L.card = 1 ∨ L.card = 2) with h | h | h <;>
+      (rw [h, hk] at hlo; exact absurd hlo (by decide))
+  omega
+
+/-- **Existence of Near-Pencil Linear Spaces for every `k ≥ 3`:**
+Strengthens `exists_near_pencil` to confirm Haridis's full `IsNearPencil` and `IsLinearSpace`
+predicates alongside `(|P|, |L|, |D|) = (k, k, k)`. -/
+theorem exists_near_pencil_linear_space (k : ℕ) (hk : 3 ≤ k) :
+    ∃ L P, IsLinearSpace L P ∧ IsNearPencil L P ∧
+      P.card = k ∧ L.card = k ∧ (distinctSlopes L).card = k := by
+  let rays : Finset Line2D := (Finset.range (k - 1)).image (fun i : ℕ => rayLine (i : ℝ))
+  let L : Finset Line2D := insert (hline 0) rays
+  let basePts : Finset (ℝ × ℝ) := (Finset.range (k - 1)).image (fun i : ℕ => ((i : ℝ), (0 : ℝ)))
+  let P : Finset (ℝ × ℝ) := insert ((0 : ℝ), (1 : ℝ)) basePts
+  have hray_inj : Function.Injective (fun i : ℕ => rayLine (i : ℝ)) := by
+    intro i j hij
+    exact Nat.cast_injective ((rayLine_slope_eq_iff _ _).mp (congr_arg Line2D.slope hij))
+  have hnot_h : hline 0 ∉ rays := by
+    intro hm
+    rcases Finset.mem_image.mp hm with ⟨i, _, hi⟩
+    exact rayLine_not_parallel_hline (i : ℝ) 0 (congr_arg Line2D.slope hi)
+  have hL_card : L.card = k := by
+    rw [Finset.card_insert_of_notMem hnot_h, Finset.card_image_of_injective _ hray_inj,
+      Finset.card_range]
+    omega
+  have hnot_apex : ((0 : ℝ), (1 : ℝ)) ∉ basePts := by
+    intro hm
+    rcases Finset.mem_image.mp hm with ⟨i, _, hi⟩
+    have := congr_arg Prod.snd hi; norm_num at this
+  have hP_card : P.card = k := by
+    rw [Finset.card_insert_of_notMem hnot_apex, Finset.card_image_of_injective, Finset.card_range]
+    · omega
+    · intro i j hij; exact Nat.cast_injective (congr_arg Prod.fst hij)
+  have hpw : Set.InjOn Line2D.slope (L : Set Line2D) := by
+    intro l₁ h₁ l₂ h₂ hpar
+    rcases Finset.mem_insert.mp h₁ with rfl | h₁' <;>
+      rcases Finset.mem_insert.mp h₂ with rfl | h₂'
+    · rfl
+    · rcases Finset.mem_image.mp h₂' with ⟨j, _, rfl⟩
+      exact absurd hpar.symm (rayLine_not_parallel_hline _ _)
+    · rcases Finset.mem_image.mp h₁' with ⟨i, _, rfl⟩
+      exact absurd hpar (rayLine_not_parallel_hline _ _)
+    · rcases Finset.mem_image.mp h₁' with ⟨i, _, rfl⟩
+      rcases Finset.mem_image.mp h₂' with ⟨j, _, rfl⟩
+      rw [(rayLine_slope_eq_iff _ _).mp hpar]
+  have hD_card : (distinctSlopes L).card = k := by
+    rw [distinctSlopes, Finset.card_image_of_injOn hpw, hL_card]
+  have hP_eq : P = interPoints L := by
+    ext p
+    rw [mem_interPoints_iff]
+    constructor
+    · intro hp
+      rcases Finset.mem_insert.mp hp with rfl | hp'
+      · exact ⟨rayLine 0, Finset.mem_insert_of_mem
+            (Finset.mem_image.mpr ⟨0, Finset.mem_range.mpr (by omega), by simp⟩),
+          rayLine 1, Finset.mem_insert_of_mem
+            (Finset.mem_image.mpr ⟨1, Finset.mem_range.mpr (by omega), by simp⟩),
+          by rw [rayLine_slope_eq_iff]; norm_num,
+          by rw [rayLine_contains]; norm_num, by rw [rayLine_contains]; norm_num⟩
+      · rcases Finset.mem_image.mp hp' with ⟨i, hi, rfl⟩
+        exact ⟨rayLine (i : ℝ), Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hi),
+          hline 0, Finset.mem_insert_self _ _, rayLine_not_parallel_hline _ _,
+          by rw [rayLine_contains]; ring, by rw [hline_contains]⟩
+    · rintro ⟨l₁, h₁, l₂, h₂, hnp, hp₁, hp₂⟩
+      rcases Finset.mem_insert.mp h₁ with rfl | h₁' <;>
+        rcases Finset.mem_insert.mp h₂ with rfl | h₂'
+      · exact absurd (Line2D.parallel_refl _) hnp
+      · rcases Finset.mem_image.mp h₂' with ⟨j, hj, rfl⟩
+        rw [hline_contains] at hp₁; rw [rayLine_contains] at hp₂
+        have hx : p.1 = (j : ℝ) := by rw [hp₁] at hp₂; linarith
+        exact Finset.mem_insert_of_mem (Finset.mem_image.mpr ⟨j, hj, Prod.ext hx.symm hp₁.symm⟩)
+      · rcases Finset.mem_image.mp h₁' with ⟨i, hi, rfl⟩
+        rw [rayLine_contains] at hp₁; rw [hline_contains] at hp₂
+        have hx : p.1 = (i : ℝ) := by rw [hp₂] at hp₁; linarith
+        exact Finset.mem_insert_of_mem (Finset.mem_image.mpr ⟨i, hi, Prod.ext hx.symm hp₂.symm⟩)
+      · rcases Finset.mem_image.mp h₁' with ⟨i, _, rfl⟩
+        rcases Finset.mem_image.mp h₂' with ⟨j, _, rfl⟩
+        have hij : (i : ℝ) ≠ (j : ℝ) := mt (rayLine_slope_eq_iff _ _).mpr hnp
+        rw [rayLine_contains] at hp₁ hp₂
+        have hy : p.2 = 1 := by
+          have : ((i : ℝ) - (j : ℝ)) * (p.2 - 1) = 0 := by linarith
+          rcases mul_eq_zero.mp this with h | h
+          · exact absurd (sub_eq_zero.mp h) hij
+          · linarith
+        have hx : p.1 = 0 := by rw [hy] at hp₁; linarith
+        have hp_eq : p = (0, 1) := Prod.ext hx hy
+        rw [hp_eq]
+        exact Finset.mem_insert_self _ _
+  have hA : IsArrangement L P := hP_eq ▸ isArrangement_interPoints L
+  have hnp : IsNearPencil L P := by
+    refine ⟨hline 0, Finset.mem_insert_self _ _, ((0 : ℝ), (1 : ℝ)), Finset.mem_insert_self _ _,
+      ?_, ?_, ?_⟩
+    · intro p hp
+      rcases Finset.mem_insert.mp hp with rfl | hp'
+      · simp [hline_contains]
+      · rcases Finset.mem_image.mp hp' with ⟨i, _, rfl⟩
+        simp only [hline_contains, ne_eq, Prod.mk.injEq, true_iff, not_and]
+        intro _; norm_num
+    · intro l hl hlne
+      have hl_ray : l ∈ rays := (Finset.mem_insert.mp hl).resolve_left hlne
+      rcases Finset.mem_image.mp hl_ray with ⟨i, hi, rfl⟩
+      have hpts : pointsOn P (rayLine (i : ℝ)) = {((0 : ℝ), (1 : ℝ)), ((i : ℝ), (0 : ℝ))} := by
+        ext p
+        simp only [pointsOn, Finset.mem_filter, Finset.mem_insert, Finset.mem_singleton, rayLine_contains]
+        constructor
+        · rintro ⟨hpP, hcon⟩
+          rcases Finset.mem_insert.mp hpP with rfl | hp'
+          · exact Or.inl rfl
+          · rcases Finset.mem_image.mp hp' with ⟨j, _, rfl⟩
+            right; exact Prod.ext (by linarith) rfl
+        · rintro (rfl | rfl)
+          · exact ⟨Finset.mem_insert_self _ _, by ring⟩
+          · exact ⟨Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hi), by ring⟩
+      have hpair_ne : ((0 : ℝ), (1 : ℝ)) ≠ ((i : ℝ), (0 : ℝ)) := by
+        intro h; have := congr_arg Prod.snd h; norm_num at this
+      exact ⟨by rw [hpts, Finset.card_pair hpair_ne], by rw [rayLine_contains]; ring⟩
+    · intro p hp hne
+      rcases Finset.mem_insert.mp hp with rfl | hp'
+      · exact absurd rfl hne
+      · rcases Finset.mem_image.mp hp' with ⟨i, hi, rfl⟩
+        exact ⟨rayLine (i : ℝ), Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hi),
+          by rw [rayLine_contains]; ring, by rw [rayLine_contains]; ring⟩
+  exact ⟨L, P, hnp.isLinearSpace hA (by omega), hnp, hP_card, hL_card, hD_card⟩
+
+/-- **Existence of Augmented Near-Pencils for every `k ≥ 3` (Haridis Section 4, pp. 8 & 11):**
+Attains `(|P|, |L|, |D|) = (k, k + 1, k)` and is neither a linear space nor a near-pencil
+(because the parallel line through the apex contains only `1` point of `P`). -/
+theorem exists_augmented_near_pencil (k : ℕ) (hk : 3 ≤ k) :
+    ∃ L P, IsArrangement L P ∧ ¬ IsLinearSpace L P ∧ ¬ IsNearPencil L P ∧
+      P.card = k ∧ L.card = k + 1 ∧ (distinctSlopes L).card = k := by
+  let rays : Finset Line2D := (Finset.range (k - 1)).image (fun i : ℕ => rayLine (i : ℝ))
+  let L0 : Finset Line2D := insert (hline 0) rays
+  let L : Finset Line2D := insert (hline 1) L0
+  let basePts : Finset (ℝ × ℝ) := (Finset.range (k - 1)).image (fun i : ℕ => ((i : ℝ), (0 : ℝ)))
+  let P : Finset (ℝ × ℝ) := insert ((0 : ℝ), (1 : ℝ)) basePts
+  have hray_inj : Function.Injective (fun i : ℕ => rayLine (i : ℝ)) := by
+    intro i j hij
+    exact Nat.cast_injective ((rayLine_slope_eq_iff _ _).mp (congr_arg Line2D.slope hij))
+  have hnot_h0 : hline 0 ∉ rays := by
+    intro hm
+    rcases Finset.mem_image.mp hm with ⟨i, _, hi⟩
+    exact rayLine_not_parallel_hline (i : ℝ) 0 (congr_arg Line2D.slope hi)
+  have hnot_h1 : hline 1 ∉ L0 := by
+    intro hm
+    rcases Finset.mem_insert.mp hm with h01 | hr
+    · have := congr_arg Line2D.c h01; norm_num [hline] at this
+    · rcases Finset.mem_image.mp hr with ⟨i, _, hi⟩
+      exact rayLine_not_parallel_hline (i : ℝ) 1 (congr_arg Line2D.slope hi)
+  have hL_card : L.card = k + 1 := by
+    rw [Finset.card_insert_of_notMem hnot_h1, Finset.card_insert_of_notMem hnot_h0,
+      Finset.card_image_of_injective _ hray_inj, Finset.card_range]
+    omega
+  have hnot_apex : ((0 : ℝ), (1 : ℝ)) ∉ basePts := by
+    intro hm
+    rcases Finset.mem_image.mp hm with ⟨i, _, hi⟩
+    have := congr_arg Prod.snd hi; norm_num at this
+  have hP_card : P.card = k := by
+    rw [Finset.card_insert_of_notMem hnot_apex, Finset.card_image_of_injective, Finset.card_range]
+    · omega
+    · intro i j hij; exact Nat.cast_injective (congr_arg Prod.fst hij)
+  have hD_eq : distinctSlopes L = distinctSlopes L0 := by
+    ext s
+    simp only [distinctSlopes, L, Finset.mem_image, Finset.mem_insert]
+    constructor
+    · rintro ⟨l, rfl | hl0, rfl⟩
+      · exact ⟨hline 0, Finset.mem_insert_self _ _, rfl⟩
+      · exact ⟨l, hl0, rfl⟩
+    · rintro ⟨l, hl0, rfl⟩
+      exact ⟨l, Or.inr hl0, rfl⟩
+  have hpw0 : Set.InjOn Line2D.slope (L0 : Set Line2D) := by
+    intro l₁ h₁ l₂ h₂ hpar
+    rcases Finset.mem_insert.mp h₁ with rfl | h₁' <;>
+      rcases Finset.mem_insert.mp h₂ with rfl | h₂'
+    · rfl
+    · rcases Finset.mem_image.mp h₂' with ⟨j, _, rfl⟩
+      exact absurd hpar.symm (rayLine_not_parallel_hline _ _)
+    · rcases Finset.mem_image.mp h₁' with ⟨i, _, rfl⟩
+      exact absurd hpar (rayLine_not_parallel_hline _ _)
+    · rcases Finset.mem_image.mp h₁' with ⟨i, _, rfl⟩
+      rcases Finset.mem_image.mp h₂' with ⟨j, _, rfl⟩
+      rw [(rayLine_slope_eq_iff _ _).mp hpar]
+  have hD_card : (distinctSlopes L).card = k := by
+    rw [hD_eq, distinctSlopes, Finset.card_image_of_injOn hpw0,
+      Finset.card_insert_of_notMem hnot_h0, Finset.card_image_of_injective _ hray_inj,
+      Finset.card_range]
+    omega
+  have hP_eq : P = interPoints L := by
+    ext p
+    rw [mem_interPoints_iff]
+    constructor
+    · intro hp
+      rcases Finset.mem_insert.mp hp with rfl | hp'
+      · exact ⟨rayLine 0, Finset.mem_insert_of_mem (Finset.mem_insert_of_mem
+            (Finset.mem_image.mpr ⟨0, Finset.mem_range.mpr (by omega), by simp⟩)),
+          hline 1, Finset.mem_insert_self _ _, rayLine_not_parallel_hline _ _,
+          by rw [rayLine_contains]; norm_num, by rw [hline_contains]⟩
+      · rcases Finset.mem_image.mp hp' with ⟨i, hi, rfl⟩
+        exact ⟨rayLine (i : ℝ), Finset.mem_insert_of_mem (Finset.mem_insert_of_mem
+            (Finset.mem_image_of_mem _ hi)),
+          hline 0, Finset.mem_insert_of_mem (Finset.mem_insert_self _ _),
+          rayLine_not_parallel_hline _ _,
+          by rw [rayLine_contains]; ring, by rw [hline_contains]⟩
+    · rintro ⟨l₁, h₁, l₂, h₂, hnp, hp₁, hp₂⟩
+      have h_mem_h1 : ∀ l ∈ L0, ¬ (hline 1).Parallel l → (hline 1).contains p → l.contains p → p ∈ P := by
+        intro l hl hnp' hp_h1 hp_l
+        rcases Finset.mem_insert.mp hl with rfl | hl'
+        · exact absurd rfl hnp'
+        · rcases Finset.mem_image.mp hl' with ⟨j, _, rfl⟩
+          rw [hline_contains] at hp_h1; rw [rayLine_contains] at hp_l
+          have hx : p.1 = 0 := by rw [hp_h1] at hp_l; linarith
+          have hp_eq : p = (0, 1) := Prod.ext hx hp_h1
+          rw [hp_eq]; exact Finset.mem_insert_self _ _
+      rcases Finset.mem_insert.mp h₁ with rfl | h₁'
+      · rcases Finset.mem_insert.mp h₂ with rfl | h₂'
+        · exact absurd (Line2D.parallel_refl _) hnp
+        · exact h_mem_h1 l₂ h₂' hnp hp₁ hp₂
+      · rcases Finset.mem_insert.mp h₂ with rfl | h₂'
+        · exact h_mem_h1 l₁ h₁' (fun h => hnp h.symm) hp₂ hp₁
+        · rcases Finset.mem_insert.mp h₁' with rfl | h₁'' <;>
+            rcases Finset.mem_insert.mp h₂' with rfl | h₂''
+          · exact absurd (Line2D.parallel_refl _) hnp
+          · rcases Finset.mem_image.mp h₂'' with ⟨j, hj, rfl⟩
+            rw [hline_contains] at hp₁; rw [rayLine_contains] at hp₂
+            have hx : p.1 = (j : ℝ) := by rw [hp₁] at hp₂; linarith
+            exact Finset.mem_insert_of_mem (Finset.mem_image.mpr ⟨j, hj, Prod.ext hx.symm hp₁.symm⟩)
+          · rcases Finset.mem_image.mp h₁'' with ⟨i, hi, rfl⟩
+            rw [rayLine_contains] at hp₁; rw [hline_contains] at hp₂
+            have hx : p.1 = (i : ℝ) := by rw [hp₂] at hp₁; linarith
+            exact Finset.mem_insert_of_mem (Finset.mem_image.mpr ⟨i, hi, Prod.ext hx.symm hp₂.symm⟩)
+          · rcases Finset.mem_image.mp h₁'' with ⟨i, _, rfl⟩
+            rcases Finset.mem_image.mp h₂'' with ⟨j, _, rfl⟩
+            have hij : (i : ℝ) ≠ (j : ℝ) := mt (rayLine_slope_eq_iff _ _).mpr hnp
+            rw [rayLine_contains] at hp₁ hp₂
+            have hy : p.2 = 1 := by
+              have : ((i : ℝ) - (j : ℝ)) * (p.2 - 1) = 0 := by linarith
+              rcases mul_eq_zero.mp this with h | h
+              · exact absurd (sub_eq_zero.mp h) hij
+              · linarith
+            have hx : p.1 = 0 := by rw [hy] at hp₁; linarith
+            have hp_eq : p = (0, 1) := Prod.ext hx hy
+            rw [hp_eq]; exact Finset.mem_insert_self _ _
+  have hA : IsArrangement L P := hP_eq ▸ isArrangement_interPoints L
+  have hh1_pts : pointsOn P (hline 1) = {((0 : ℝ), (1 : ℝ))} := by
+    ext p
+    simp only [pointsOn, Finset.mem_filter, Finset.mem_singleton, hline_contains]
+    constructor
+    · rintro ⟨hpP, hp1⟩
+      rcases Finset.mem_insert.mp hpP with rfl | hp'
+      · rfl
+      · rcases Finset.mem_image.mp hp' with ⟨i, _, rfl⟩
+        norm_num at hp1
+    · rintro rfl
+      exact ⟨Finset.mem_insert_self _ _, rfl⟩
+  have hnot_LS : ¬ IsLinearSpace L P := by
+    intro hLS
+    have hge2 := hLS.line_two_points (hline 1) (Finset.mem_insert_self _ _)
+    rw [hh1_pts, Finset.card_singleton] at hge2
+    omega
+  have hnot_np : ¬ IsNearPencil L P := fun hnp => hnot_LS (hnp.isLinearSpace hA (by omega))
+  exact ⟨L, P, hA, hnot_LS, hnot_np, hP_card, hL_card, hD_card⟩
+
+/-- **Existence of Haridis's Isolated 5-Point Linear Space (arXiv:2011.10700v2, Section 4, p. 10):**
+The unit square `[0, 2]²` with center `(1, 1)` and its 4 side lines + 2 diagonals forms a linear-space
+arrangement with `(|P|, |L|, |D|) = (5, 6, 4)` that is NOT a near-pencil (confirming that the `k = 5`
+exception in `haridis_linear_space_classification` is inhabited and genuinely isolated). -/
+theorem exists_five_point_linear_space :
+    ∃ L P, IsLinearSpace L P ∧ ¬ IsNearPencil L P ∧ IsParallelogramWithDiagonals L P := by
+  let a : ℝ × ℝ := (0, 0)
+  let b : ℝ × ℝ := (2, 0)
+  let c : ℝ × ℝ := (0, 2)
+  let d : ℝ × ℝ := (2, 2)
+  let e : ℝ × ℝ := (1, 1)
+  let lab : Line2D := hline 0
+  let lcd : Line2D := hline 2
+  let lac : Line2D := vline 0
+  let lbd : Line2D := vline 2
+  let lad : Line2D := Line2D.mkNormalized 1 (-1) 0 (by norm_num)
+  let lbc : Line2D := Line2D.mkNormalized 1 1 2 (by norm_num)
+  let P : Finset (ℝ × ℝ) := {a, b, c, d, e}
+  let L : Finset Line2D := {lab, lcd, lac, lbd, lad, lbc}
+  have hlad_iff : ∀ p : ℝ × ℝ, lad.contains p ↔ p.1 - p.2 = 0 := fun p => by
+    rw [show lad = Line2D.mkNormalized 1 (-1) 0 (by norm_num) from rfl,
+      Line2D.mkNormalized_contains]; ring_nf
+  have hlbc_iff : ∀ p : ℝ × ℝ, lbc.contains p ↔ p.1 + p.2 = 2 := fun p => by
+    rw [show lbc = Line2D.mkNormalized 1 1 2 (by norm_num) from rfl,
+      Line2D.mkNormalized_contains]; ring_nf
+  have hab_a : lab.contains a := by simp [lab, a, hline_contains]
+  have hab_b : lab.contains b := by simp [lab, b, hline_contains]
+  have hcd_c : lcd.contains c := by simp [lcd, c, hline_contains]
+  have hcd_d : lcd.contains d := by simp [lcd, d, hline_contains]
+  have hac_a : lac.contains a := by simp [lac, a, vline_contains]
+  have hac_c : lac.contains c := by simp [lac, c, vline_contains]
+  have hbd_b : lbd.contains b := by simp [lbd, b, vline_contains]
+  have hbd_d : lbd.contains d := by simp [lbd, d, vline_contains]
+  have had_a : lad.contains a := by rw [hlad_iff]; norm_num [a]
+  have had_d : lad.contains d := by rw [hlad_iff]; norm_num [d]
+  have had_e : lad.contains e := by rw [hlad_iff]; norm_num [e]
+  have hbc_b : lbc.contains b := by rw [hlbc_iff]; norm_num [b]
+  have hbc_c : lbc.contains c := by rw [hlbc_iff]; norm_num [c]
+  have hbc_e : lbc.contains e := by rw [hlbc_iff]; norm_num [e]
+  have hpar_ab_cd : lab.Parallel lcd := rfl
+  have hpar_ac_bd : lac.Parallel lbd := rfl
+  have hnp_ab_ac : ¬ lab.Parallel lac := fun h => vline_not_parallel_hline 0 0 h.symm
+  have hnp_ab_ad : ¬ lab.Parallel lad := by
+    intro h
+    have heq := Line2D.eq_of_parallel_of_contains h hab_a had_a
+    have h1 : lab.contains d := heq ▸ had_d
+    simp [lab, d, hline_contains] at h1
+  have hnp_ab_bc : ¬ lab.Parallel lbc := by
+    intro h
+    have heq := Line2D.eq_of_parallel_of_contains h hab_b hbc_b
+    have h1 : lab.contains c := heq ▸ hbc_c
+    simp [lab, c, hline_contains] at h1
+  have hnp_ac_ad : ¬ lac.Parallel lad := by
+    intro h
+    have heq := Line2D.eq_of_parallel_of_contains h hac_a had_a
+    have h1 : lac.contains d := heq ▸ had_d
+    simp [lac, d, vline_contains] at h1
+  have hnp_ac_bc : ¬ lac.Parallel lbc := by
+    intro h
+    have heq := Line2D.eq_of_parallel_of_contains h hac_c hbc_c
+    have h1 : lac.contains b := heq ▸ hbc_b
+    simp [lac, b, vline_contains] at h1
+  have hnp_ad_bc : ¬ lad.Parallel lbc := by
+    intro h
+    have heq := Line2D.eq_of_parallel_of_contains h had_e hbc_e
+    have h1 : lad.contains b := heq ▸ hbc_b
+    rw [hlad_iff] at h1; norm_num [b] at h1
+  -- Verify P = interPoints L
+  have hP_eq : P = interPoints L := by
+    ext p
+    rw [mem_interPoints_iff]
+    constructor
+    · intro hp
+      simp only [P, Finset.mem_insert, Finset.mem_singleton] at hp
+      rcases hp with rfl | rfl | rfl | rfl | rfl
+      · exact ⟨lab, by simp [L], lac, by simp [L], hnp_ab_ac, hab_a, hac_a⟩
+      · exact ⟨lab, by simp [L], lbd, by simp [L], fun h => hnp_ab_ac (h.trans hpar_ac_bd.symm), hab_b, hbd_b⟩
+      · exact ⟨lcd, by simp [L], lac, by simp [L], fun h => hnp_ab_ac (hpar_ab_cd.trans h), hcd_c, hac_c⟩
+      · exact ⟨lcd, by simp [L], lbd, by simp [L], fun h => hnp_ab_ac ((hpar_ab_cd.trans h).trans hpar_ac_bd.symm), hcd_d, hbd_d⟩
+      · exact ⟨lad, by simp [L], lbc, by simp [L], hnp_ad_bc, had_e, hbc_e⟩
+    · rintro ⟨l₁, h₁, l₂, h₂, hnp, hp₁, hp₂⟩
+      simp only [L, Finset.mem_insert, Finset.mem_singleton] at h₁ h₂
+      simp only [P, Finset.mem_insert, Finset.mem_singleton]
+      rcases h₁ with rfl | rfl | rfl | rfl | rfl | rfl <;>
+        rcases h₂ with rfl | rfl | rfl | rfl | rfl | rfl
+      all_goals
+        try exact absurd (Line2D.parallel_refl _) hnp
+      all_goals
+        simp only [lab, lcd, lac, lbd, hline_contains, vline_contains, hlad_iff, hlbc_iff] at hp₁ hp₂
+        first
+        | (left; exact Prod.ext (by linarith) (by linarith))
+        | (right; left; exact Prod.ext (by linarith) (by linarith))
+        | (right; right; left; exact Prod.ext (by linarith) (by linarith))
+        | (right; right; right; left; exact Prod.ext (by linarith) (by linarith))
+        | (right; right; right; right; exact Prod.ext (by linarith) (by linarith))
+  have hA : IsArrangement L P := hP_eq ▸ isArrangement_interPoints L
+  have hP_card : P.card = 5 := by
+    simp only [P, a, b, c, d, e]
+    rw [Finset.card_insert_of_notMem (by norm_num),
+        Finset.card_insert_of_notMem (by norm_num),
+        Finset.card_insert_of_notMem (by norm_num),
+        Finset.card_insert_of_notMem (by norm_num),
+        Finset.card_singleton]
+  have hLS : IsLinearSpace L P := by
+    refine ⟨hA, ?_, ?_⟩
+    · intro p hp q hq hpq
+      simp only [P, Finset.mem_insert, Finset.mem_singleton] at hp hq
+      rcases hp with rfl | rfl | rfl | rfl | rfl <;>
+        rcases hq with rfl | rfl | rfl | rfl | rfl
+      · exact absurd rfl hpq
+      · exact ⟨lab, by simp [L], hab_a, hab_b⟩
+      · exact ⟨lac, by simp [L], hac_a, hac_c⟩
+      · exact ⟨lad, by simp [L], had_a, had_d⟩
+      · exact ⟨lad, by simp [L], had_a, had_e⟩
+      · exact ⟨lab, by simp [L], hab_b, hab_a⟩
+      · exact absurd rfl hpq
+      · exact ⟨lbc, by simp [L], hbc_b, hbc_c⟩
+      · exact ⟨lbd, by simp [L], hbd_b, hbd_d⟩
+      · exact ⟨lbc, by simp [L], hbc_b, hbc_e⟩
+      · exact ⟨lac, by simp [L], hac_c, hac_a⟩
+      · exact ⟨lbc, by simp [L], hbc_c, hbc_b⟩
+      · exact absurd rfl hpq
+      · exact ⟨lcd, by simp [L], hcd_c, hcd_d⟩
+      · exact ⟨lbc, by simp [L], hbc_c, hbc_e⟩
+      · exact ⟨lad, by simp [L], had_d, had_a⟩
+      · exact ⟨lbd, by simp [L], hbd_d, hbd_b⟩
+      · exact ⟨lcd, by simp [L], hcd_d, hcd_c⟩
+      · exact absurd rfl hpq
+      · exact ⟨lad, by simp [L], had_d, had_e⟩
+      · exact ⟨lad, by simp [L], had_e, had_a⟩
+      · exact ⟨lbc, by simp [L], hbc_e, hbc_b⟩
+      · exact ⟨lbc, by simp [L], hbc_e, hbc_c⟩
+      · exact ⟨lad, by simp [L], had_e, had_d⟩
+      · exact absurd rfl hpq
+    · intro l hl
+      have hpair_le : ∀ p q : ℝ × ℝ, p ≠ q → p ∈ P → q ∈ P → l.contains p → l.contains q →
+          2 ≤ (pointsOn P l).card := by
+        intro p q hpq hpP hqP hpl hql
+        calc 2 = ({p, q} : Finset (ℝ × ℝ)).card := (Finset.card_pair hpq).symm
+          _ ≤ (pointsOn P l).card := Finset.card_le_card (by
+              intro x hx
+              rcases Finset.mem_insert.mp hx with rfl | hx'
+              · exact Finset.mem_filter.mpr ⟨hpP, hpl⟩
+              · rw [Finset.mem_singleton.mp hx']; exact Finset.mem_filter.mpr ⟨hqP, hql⟩)
+      simp only [L, Finset.mem_insert, Finset.mem_singleton] at hl
+      rcases hl with rfl | rfl | rfl | rfl | rfl | rfl
+      · exact hpair_le a b (by norm_num [a, b]) (by simp [P]) (by simp [P]) hab_a hab_b
+      · exact hpair_le c d (by norm_num [c, d]) (by simp [P]) (by simp [P]) hcd_c hcd_d
+      · exact hpair_le a c (by norm_num [a, c]) (by simp [P]) (by simp [P]) hac_a hac_c
+      · exact hpair_le b d (by norm_num [b, d]) (by simp [P]) (by simp [P]) hbd_b hbd_d
+      · exact hpair_le a d (by norm_num [a, d]) (by simp [P]) (by simp [P]) had_a had_d
+      · exact hpair_le b c (by norm_num [b, c]) (by simp [P]) (by simp [P]) hbc_b hbc_c
+  have hnot_np : ¬ IsNearPencil L P := by
+    rintro ⟨l₀, hl₀_L, apex, hapex_P, hbase, _, _⟩
+    have h4 : (pointsOn P l₀).card = 4 := by
+      have heq : pointsOn P l₀ = P.erase apex := by
+        ext p
+        simp only [pointsOn, Finset.mem_filter, Finset.mem_erase]
+        exact ⟨fun ⟨hp, hpl⟩ => ⟨(hbase p hp).mp hpl, hp⟩, fun ⟨hne, hp⟩ => ⟨hp, (hbase p hp).mpr hne⟩⟩
+      rw [heq, Finset.card_erase_of_mem hapex_P, hP_card]
+    -- Yet every line in L misses at least 2 points of P, so (pointsOn P l₀).card ≤ 3!
+    have hle3 : (pointsOn P l₀).card ≤ 3 := by
+      have hmiss2 : ∀ u v : ℝ × ℝ, u ≠ v → u ∈ P → v ∈ P → ¬ l₀.contains u → ¬ l₀.contains v →
+          (pointsOn P l₀).card ≤ 3 := by
+        intro u v huv huP hvP hnu hnv
+        have hsub : pointsOn P l₀ ⊆ (P.erase u).erase v := by
+          intro p hp
+          have ⟨hpP, hpl⟩ := Finset.mem_filter.mp hp
+          exact Finset.mem_erase.mpr ⟨fun h => hnv (h ▸ hpl),
+            Finset.mem_erase.mpr ⟨fun h => hnu (h ▸ hpl), hpP⟩⟩
+        have hle := Finset.card_le_card hsub
+        rw [Finset.card_erase_of_mem (Finset.mem_erase.mpr ⟨huv.symm, hvP⟩),
+            Finset.card_erase_of_mem huP, hP_card] at hle
+        exact hle
+      simp only [L, Finset.mem_insert, Finset.mem_singleton] at hl₀_L
+      rcases hl₀_L with rfl | rfl | rfl | rfl | rfl | rfl
+      · exact hmiss2 c d (by norm_num [c, d]) (by simp [P]) (by simp [P])
+          (by simp [lab, c, hline_contains]) (by simp [lab, d, hline_contains])
+      · exact hmiss2 a b (by norm_num [a, b]) (by simp [P]) (by simp [P])
+          (by simp [lcd, a, hline_contains]) (by simp [lcd, b, hline_contains])
+      · exact hmiss2 b d (by norm_num [b, d]) (by simp [P]) (by simp [P])
+          (by simp [lac, b, vline_contains]) (by simp [lac, d, vline_contains])
+      · exact hmiss2 a c (by norm_num [a, c]) (by simp [P]) (by simp [P])
+          (by simp [lbd, a, vline_contains]) (by simp [lbd, c, vline_contains])
+      · exact hmiss2 b c (by norm_num [b, c]) (by simp [P]) (by simp [P])
+          (by rw [hlad_iff]; norm_num [b]) (by rw [hlad_iff]; norm_num [c])
+      · exact hmiss2 a d (by norm_num [a, d]) (by simp [P]) (by simp [P])
+          (by rw [hlbc_iff]; norm_num [a]) (by rw [hlbc_iff]; norm_num [d])
+    omega
+  rcases haridis_linear_space_classification hLS (by omega) with ⟨hnp, _⟩ | hpara
+  · exact absurd hnp hnot_np
+  · exact ⟨L, P, hLS, hnot_np, hpara⟩
 
 /-! ## Section 6: Master Bundled Theorem for `FORM-20619` -/
 
@@ -2416,10 +3034,11 @@ arXiv:2011.10700v2):
 2. **Problem 1 lower bound:** `k ≤ |L|.choose 2` for all arrangements, and attained for every `k ≥ 1`.
 3. **Problem 2 (exact slope bounds):** `2 ≤ |D| ≤ k` for all `k ≥ 3` (in fact `k ≥ 2`), with both
    endpoints attained for all `k ≥ 3` (railtrack achieves `(|L|, |D|) = (k + 1, 2)`, near-pencil
-   achieves `(|L|, |D|) = (k, k)`).
+   achieves `(|L|, |D|) = (k, k)`, and augmented near-pencil achieves `(|L|, |D|) = (k + 1, k)`).
 4. **Section 4 linear-space classification:** every linear-space arrangement with `k ≥ 3` is either
-   a near-pencil (`|L| = k`) or the isolated `(k, |L|) = (5, 6)` parallelogram-with-diagonals
-   arrangement (hence for `k > 5`, linear space implies near-pencil). -/
+   a near-pencil (`|L| = |D| = k`) or the isolated 5-point, 6-line, 4-slope parallelogram-with-diagonals
+   configuration (`IsParallelogramWithDiagonals L P`, proved inhabited and non-near-pencil);
+   and for every `k > 5`, an arrangement is a linear space **if and only if** it is a near-pencil. -/
 theorem form_20619_main :
     (∀ L P, IsArrangement L P → 3 ≤ P.card → L.card ≤ P.card + 1) ∧
     (∀ L P, IsArrangement L P → P.card ≤ L.card.choose 2) ∧
@@ -2429,15 +3048,23 @@ theorem form_20619_main :
       2 ≤ (distinctSlopes L).card ∧ (distinctSlopes L).card ≤ P.card) ∧
     (∀ k, 3 ≤ k →
       (∃ L P, IsArrangement L P ∧ P.card = k ∧ L.card = k + 1 ∧ (distinctSlopes L).card = 2) ∧
-      (∃ L P, IsArrangement L P ∧ P.card = k ∧ L.card = k ∧ (distinctSlopes L).card = k)) ∧
+      (∃ L P, IsLinearSpace L P ∧ IsNearPencil L P ∧ P.card = k ∧ L.card = k ∧ (distinctSlopes L).card = k) ∧
+      (∃ L P, IsArrangement L P ∧ ¬ IsLinearSpace L P ∧ ¬ IsNearPencil L P ∧
+        P.card = k ∧ L.card = k + 1 ∧ (distinctSlopes L).card = k)) ∧
     (∀ L P, IsLinearSpace L P → 3 ≤ P.card →
-      (IsNearPencil L P ∧ L.card = P.card) ∨ (P.card = 5 ∧ L.card = 6)) :=
+      (IsNearPencil L P ∧ L.card = P.card ∧ (distinctSlopes L).card = P.card) ∨
+      IsParallelogramWithDiagonals L P) ∧
+    (∀ L P, IsArrangement L P → 5 < P.card → (IsLinearSpace L P ↔ IsNearPencil L P)) ∧
+    (∃ L P, IsLinearSpace L P ∧ ¬ IsNearPencil L P ∧ IsParallelogramWithDiagonals L P) :=
   ⟨fun _ _ hA hk => haridis_conjecture_1 hA (by omega),
    fun _ _ hA => haridis_problem_1_lower_bound hA,
    exists_arrangement_min_lines,
    fun _ _ hA hk => haridis_problem_2_slope_bounds hA (by omega),
-   fun k hk => ⟨exists_railtrack k (by omega), exists_near_pencil k hk⟩,
-   fun _ _ hLS hk => haridis_linear_space_classification hLS hk⟩
+   fun k hk => ⟨exists_railtrack k (by omega), exists_near_pencil_linear_space k hk,
+     exists_augmented_near_pencil k hk⟩,
+   fun _ _ hLS hk => haridis_linear_space_classification hLS hk,
+   fun _ _ hA hk => haridis_linear_space_gt_five_iff hA hk,
+   exists_five_point_linear_space⟩
 
 end Form20619
 
