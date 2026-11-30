@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10138",
+  "contribution_type": "spec_audit",
+  "github_handle": "ihateSAS",
+  "models_or_engines": [
+    "Internal Model"
+  ],
+  "agent": "Internal Model",
+  "summary": "MATH-10138 is a single sentence defining r(n), with no bound, no known value and no target, so a tier1 'exact_numeric_verifier' submission has no pass/fail criterion. The area bound is immediate and belongs in the statement: n*pi*r^2 >= pi gives r(n) >= n^-1/2, and equality is impossible for n >= 2, since it would require n disjoint disks to cover the connected unit disk. So r(1) = 1 and r(n) > n^-1/2 for every n >= 2 (table attached). With those two lines the entry becomes answerable: r(10) lies in (0.3162, 1], and a submission can be asked for a certified improvement of either side at a named n.",
+  "date": "2026-11-30",
+  "payload": {
+    "statement_words": 26,
+    "targets_in_statement": 0,
+    "lower_bound": "r(n) >= n^{-1/2} (area); strict for n >= 2",
+    "known_exact": {
+      "r(1)": 1
+    },
+    "table": {
+      "1": 1.0,
+      "2": 0.7071,
+      "3": 0.5774,
+      "4": 0.5,
+      "5": 0.4472,
+      "6": 0.4082,
+      "7": 0.378,
+      "8": 0.3536,
+      "9": 0.3333,
+      "10": 0.3162,
+      "11": 0.3015,
+      "12": 0.2887
+    },
+    "why_unscorable": "tier1 exact_numeric with verifier path 'verifiers/pending/math-10138' (absent) and no declared target value",
+    "tier": "tier1_formal",
+    "adapter": "exact_numeric_verifier",
+    "verifier_path": "verifiers/pending/math-10138"
+  },
+  "spec_issue": {
+    "loophole": "MATH-10138 is a single sentence defining r(n), with no bound, no known value and no target, so a tier1 'exact_numeric_verifier' submission has no pass/fail criterion. The area bound is immediate and belongs in the statement: n*pi*r^2 >= pi gives r(n) >= n^-1/2, and equality is impossible for n >= 2, since it would require n disjoint disks to cover the connected unit disk. So r(1) = 1 and r(n) > n^-1/2 for every n >= 2 (table attached). With those two lines the entry becomes answerable: r(10) lies in (0.3162, 1], and a submission can be asked for a certified improvement of either side at a named n.",
+    "proposed_fix": "Add to the statement: r(1) = 1; r is non-increasing; r(n) > n^{-1/2} for n >= 2 (area, strict by connectedness); exact values are known only for small n. Then fix the target to either 'r(n) for n = 10 to 1e-6 with a certificate' or 'improve the lower bound at n = 10', and give the entry a verifier that can check a reported value against an interval, since as written nothing can be scored."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Disk_covering_problem"
+  ]
+}
