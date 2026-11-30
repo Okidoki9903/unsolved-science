@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21886",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Answers the uniqueness question negatively: one continuous scalar pseudomonotone variational inequality has arbitrarily many distinct Tikhonov-regularized solutions as the positive parameter tends to zero.",
+  "proof_file": "artifacts/aghilliotti-tikhonov-nonuniqueness/Tikhonov.lean",
+  "references": [
+    "https://doi.org/10.1080/00036811.2011.577743",
+    "https://math.ac.vn/uploads/files/0603283.pdf#page=7",
+    "https://doi.org/10.1007/s10957-008-9376-4",
+    "https://doi.org/10.1007/s11590-013-0659-9",
+    "https://doi.org/10.1016/j.na.2011.05.091",
+    "https://doi.org/10.1080/01630563.2013.813857",
+    "https://tckh.dlu.edu.vn/index.php/tckhdhdl/article/view/196"
+  ],
+  "payload": {
+    "source_question": "Khanh (2012), §2, pp. 1692–1693, uniqueness part of the open question quoted from Hao (2006), §3, pp. 288–289.",
+    "scope": "A fixed compact closed convex interval K and a continuous pseudomonotone scalar F have a unique original solution. For every 0 < epsilon < 1/1296 the regularized variational inequality has at least two solutions. For every integer J ≥ 1, it has at least J solutions whenever 0 < epsilon < (10J+10)^(-4). Tam–Yao–Yen already refuted the separate pseudomonotonicity part.",
+    "formal_scope": "Tikhonov.problem_uniqueness and Tikhonov.eventually_many_solutions check the original hypotheses, the uniqueness counterexample with exact quantifiers, and the parametric lower bound on distinct regularized solutions in the same example.",
+    "written_proof": "artifacts/aghilliotti-tikhonov-nonuniqueness/SOLUTION.md"
+  }
+}
