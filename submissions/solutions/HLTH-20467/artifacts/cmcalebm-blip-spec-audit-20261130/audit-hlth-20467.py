@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit for Unsolved Science HLTH-20467 (spec audit, revision 2).
+"""Audit for Unsolved Science HLTH-20467 (spec audit, revision 3).
 
 Problem: "Critical view of anaphylaxis epidemiology: open questions and new
 perspectives" (Tanno et al., Allergy Asthma Clin Immunol 2018,
@@ -44,6 +44,31 @@ Findings (machine-checked by this script):
   F9. The Rank 1 formalization is recorded as structured data with numeric
       success thresholds (PPV >= 0.85, sensitivity >= 0.90, patient-to-
       episode ratio error <= 10%) and a named falsifier.
+  F10. The source-paper citation is corrected: Allergy Asthma Clin Immunol
+      2018;14:12, not 14:7 (PubMed esummary for PMID 29632547 returns
+      volume 14, pages 12; corrected 2026-11-30 in PR #1991 revision 2).
+  F11. The published NLP baseline is recorded: Carrell et al. 2023 (Am J
+      Epidemiol 2023;192:283-295, DOI 10.1093/aje/kwac182) achieved
+      externally validated PPV 78% and sensitivity 56% (development 79% /
+      66%) on 516 patients at two Northwest US institutions, 2015-2019.
+      The B1 thresholds (PPV >= 0.85, sensitivity >= 0.90) are justified
+      as beating that externally validated baseline, not as arbitrary
+      numbers; submissions must beat both the ICD-code-only baseline and
+      report against the Carrell baseline.
+  F12. The Stage 2 sample size is justified by the binomial formula
+      n = z^2 p(1-p) / d^2 (z = 1.96, d = 0.05): 139 true cases to
+      estimate sensitivity 0.90, 196 predicted positives to estimate PPV
+      0.85 (Wilson: 141 and 196). The sample must contain at least 150
+      confirmed true cases and at least 200 predicted-positive cases; 300
+      encounters is a floor, sized up until those minimums are met.
+  F13. MIMIC-IV is a single-center dataset (Beth Israel Deaconess Medical
+      Center, Boston); hospital-observed recurrence must not be equated
+      with population-wide recurrence, and external validation on a second
+      institution is a required Stage 2 element. Scientific falsifiers
+      (the criteria cannot be operationalized from notes; the pipeline
+      cannot beat the ICD baseline) are separated from logistical
+      feasibility gates (too few true cases; no two allergists available),
+      which block execution without falsifying the science.
 
 Manual source-paper findings (NOT machine-checked by this script):
   M1. The paper is a critical review / perspective, not a trial; it proposes no
@@ -88,7 +113,7 @@ import sys
 import urllib.request
 from fractions import Fraction
 
-SCRIPT_REVISION = 2
+SCRIPT_REVISION = 3
 PINNED_COMMIT = "b85742e2961a36d117d7f582c92b353e4e8127ad"
 CATALOG_CITED_BY = 106
 SNAPSHOT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -173,6 +198,66 @@ PUHRINGER_2023 = {
     "all_ages_per_100k": 53,
 }
 
+# Source-paper citation, corrected 2026-11-30 (PR #1991 revision 2):
+# Allergy Asthma Clin Immunol 2018;14:12, NOT 14:7. PubMed esummary for
+# PMID 29632547 returns volume 14, pages 12.
+SOURCE_CITATION = (
+    "Tanno LK et al. Critical view of anaphylaxis epidemiology: open "
+    "questions and new perspectives. Allergy Asthma Clin Immunol. "
+    "2018;14:12. DOI 10.1186/s13223-018-0234-0. PMID 29632547. "
+    "PMCID PMC5883526."
+)
+
+# Published NLP+ML baseline for anaphylaxis identification (verified
+# against the Oxford Academic article page 2026-11-30: abstract figures
+# and DOI 10.1093/aje/kwac182 read directly from the page).
+CARRELL_2023 = {
+    "authors": "Carrell DS et al.",
+    "title": ("Improving Methods of Identifying Anaphylaxis for Medical "
+              "Product Safety Surveillance Using Natural Language Processing "
+              "and Machine Learning"),
+    "journal": "Am J Epidemiol",
+    "year": 2023,
+    "volume": 192,
+    "issue": 2,
+    "pages": "283-295",
+    "doi": "10.1093/aje/kwac182",
+    "n_patients": 516,
+    "sites": ("2 integrated health-care institutions in the Northwest US "
+              "(Kaiser Permanente Washington: development; Kaiser "
+              "Permanente Northwest: external validation)"),
+    "years": "2015-2019",
+    "development_events": 239,
+    "development_confirmed": 154,   # 154/239 = 64% met adjudication criteria
+    "validation_events": 277,
+    "validation_confirmed": 180,     # 180/277 = 65% met adjudication criteria
+    "development_ppv": 0.79,
+    "development_sensitivity": 0.66,
+    "external_ppv": 0.78,
+    "external_sensitivity": 0.56,
+}
+
+# Stage 2 adjudication sample sizing (binomial formula
+# n = z^2 p(1-p) / d^2, z = 1.96, d = 0.05; Wilson values computed by
+# required_n_wilson below). The 300-encounter floor is sized up until the
+# minimums are met; it is not a guarantee.
+SAMPLE_SIZE = {
+    "sensitivity_target": 0.90,
+    "ppv_target": 0.85,
+    "half_width": 0.05,
+    "z": 1.96,
+    "formula": "n = z^2 p(1-p) / d^2 (normal approximation to the binomial)",
+    "n_true_cases_normal": 139,
+    "n_predicted_positive_normal": 196,
+    "n_true_cases_wilson": 141,
+    "n_predicted_positive_wilson": 196,
+    "min_confirmed_true_cases": 150,
+    "min_predicted_positive_cases": 200,
+    "stage2_encounters_floor": 300,
+    "stage2_encounters_ceiling": 500,
+    "confirmation_rate": "154/239 = 64% (development), 180/277 = 65% (validation), Carrell et al. 2023",
+}
+
 # The formalized problem statement (Rank 1 of three candidates; Ranks 2-3
 # are alternates with their own falsifiers). This is the audit's proposal,
 # not a claim about existing data: the thresholds are the audit's, the data
@@ -184,11 +269,22 @@ RANK1_SPEC = {
     "stage1_data": ("Credentialed MIMIC-IV / MIMIC-IV-ED cohort "
                     "(longitudinal subject_id + hadm_id + stay_id + discharge "
                     "notes; ICD-9/10 only, no native ICD-11 codes, no "
-                    "gold-standard anaphylaxis labels)"),
+                    "gold-standard anaphylaxis labels). MIMIC-IV is a "
+                    "single-center dataset (Beth Israel Deaconess Medical "
+                    "Center, Boston)"),
+    "single_center_limitation": ("MIMIC-IV is a single-center dataset "
+                                 "(Beth Israel Deaconess Medical Center, "
+                                 "Boston). Hospital-observed recurrence must "
+                                 "NOT be equated with population-wide "
+                                 "recurrence; external validation on a second "
+                                 "institution is a required Stage 2 element, "
+                                 "not optional"),
     "stage1_holdout": "Hidden temporal / hospital-unit holdout",
     "stage2": ("Blinded dual-allergist chart adjudication of a stratified "
-               "sample of 300-500 encounters, using the 2024 GA2LEN clinical "
-               "support tool"),
+               "sample of 300-500 encounters (floor 300; sized up until at "
+               "least 150 confirmed true cases and at least 200 "
+               "predicted-positive cases are in hand), using the 2024 GA2LEN "
+               "clinical support tool"),
     "scoring_stage1": ("Macro-F1 and Brier/CRPS on episode-vs-follow-up "
                        "classification and recurrence-rate calibration"),
     "scoring_stage2": ("Sensitivity, specificity, PPV, and Weighted Interval "
@@ -199,16 +295,32 @@ RANK1_SPEC = {
         "sensitivity_min": 0.90,
         "patient_to_episode_ratio_error_max_pct": 10,
         "beats_baseline": "ICD-code-only encounter counts (T78.0/T78.2/T80.5/T88.6)",
+        "beats_nlp_baseline": ("Carrell et al. 2023 NLP+ML (external PPV "
+                               "0.78, sensitivity 0.56); the B1 thresholds "
+                               "are set above the best published externally "
+                               "validated NLP baseline, not arbitrarily"),
     },
     "loophole_closure": ("Evaluate on a hidden holdout with blinded "
                          "adjudication distinguishing follow-up visits, "
                          "biphasic reactions, and distinct recurrences; "
                          "require external validation on a second institution "
-                         "or temporal split"),
-    "falsifier": ("Insufficient true anaphylaxis cases in MIMIC-IV-ED with "
-                  "complete clinical notes for reliable recurrence estimation, "
-                  "or inability to fund/recruit two independent allergists "
-                  "for Stage 2 chart adjudication"),
+                         "(a required Stage 2 element, not optional) or a "
+                         "temporal split"),
+    "scientific_falsifiers": [
+        ("Blinded adjudication shows the 2024 GA2LEN criteria cannot be "
+         "operationalized from EHR notes at better than chance"),
+        ("Episode-vs-follow-up linkage cannot beat the ICD-code-only "
+         "baseline on the hidden holdout"),
+    ],
+    "logistical_gates": [
+        ("Insufficient true anaphylaxis cases in MIMIC-IV-ED with complete "
+         "clinical notes for reliable recurrence estimation"),
+        ("No two independent allergists available for Stage 2 chart "
+         "adjudication"),
+    ],
+    "logistical_note": ("Logistical gates block the benchmark's execution; "
+                        "they do not falsify the science. Only the "
+                        "scientific falsifiers can invalidate the benchmark."),
 }
 
 RANK2_SPEC = {
@@ -295,6 +407,41 @@ def rates_from_episode_list(episodes_per_patient, person_years):
     return (episode_rate_per_100k(episodes, person_years),
             patient_rate_per_100k(patients, person_years),
             inflation_factor(episodes, patients))
+
+
+def required_n_normal(p, half_width, z=1.96):
+    """Binomial sample size for a proportion: n = z^2 p(1-p) / d^2, rounded
+    up. p is the anticipated proportion, half_width the 95% CI half-width."""
+    if not 0 < p < 1:
+        raise ValueError("p must be in (0, 1)")
+    if half_width <= 0:
+        raise ValueError("half_width must be positive")
+    return math.ceil(z * z * p * (1 - p) / (half_width * half_width))
+
+
+def wilson_half_width(p, n, z=1.96):
+    """Half-width of the Wilson score interval for proportion p at size n."""
+    if not 0 < p < 1:
+        raise ValueError("p must be in (0, 1)")
+    if n <= 0:
+        raise ValueError("n must be positive")
+    denom = 1 + z * z / n
+    inner = p * (1 - p) / n + z * z / (4 * n * n)
+    return z * math.sqrt(inner) / denom
+
+
+def required_n_wilson(p, half_width, z=1.96):
+    """Smallest n whose Wilson half-width is <= half_width (linear search)."""
+    if not 0 < p < 1:
+        raise ValueError("p must be in (0, 1)")
+    if half_width <= 0:
+        raise ValueError("half_width must be positive")
+    n = 1
+    while wilson_half_width(p, n, z) > half_width:
+        n += 1
+        if n > 100000:
+            raise ValueError("no n found below 100000")
+    return n
 
 
 # ---------------------------------------------------------------------------
@@ -529,9 +676,113 @@ def run_fixture_tests():
           and succ["patient_to_episode_ratio_error_max_pct"] > 0)
     check("rank1_stage1_data_named", bool(RANK1_SPEC["stage1_data"]))
     check("rank1_stage2_adjudication_named", bool(RANK1_SPEC["stage2"]))
-    check("rank1_falsifier_present", bool(RANK1_SPEC["falsifier"]))
+    check("rank1_scientific_falsifiers_present",
+          isinstance(RANK1_SPEC["scientific_falsifiers"], list)
+          and len(RANK1_SPEC["scientific_falsifiers"]) >= 2)
+    check("rank1_logistical_gates_present",
+          isinstance(RANK1_SPEC["logistical_gates"], list)
+          and len(RANK1_SPEC["logistical_gates"]) >= 2)
+    check("rank1_logistical_note_present",
+          "do not falsify" in RANK1_SPEC["logistical_note"])
     check("rank2_falsifier_present", bool(RANK2_SPEC["falsifier"]))
     check("rank3_falsifier_present", bool(RANK3_SPEC["falsifier"]))
+
+    # --- T9: source-paper citation corrected (14:12, not 14:7) ---
+    check("citation_is_14_12", "14:12" in SOURCE_CITATION)
+    check("citation_not_14_7", "14:7" not in SOURCE_CITATION)
+    check("citation_doi_pmid_present",
+          "10.1186/s13223-018-0234-0" in SOURCE_CITATION
+          and "29632547" in SOURCE_CITATION)
+
+    # --- T10: Carrell et al. 2023 NLP baseline (bookkeeping + threshold anchor) ---
+    check("carrell_doi", CARRELL_2023["doi"] == "10.1093/aje/kwac182")
+    check("carrell_n_patients_516",
+          CARRELL_2023["n_patients"] == 516
+          and CARRELL_2023["development_events"]
+          + CARRELL_2023["validation_events"] == 516)
+    check("carrell_confirmation_rates",
+          round(CARRELL_2023["development_confirmed"]
+                / CARRELL_2023["development_events"] * 100) == 64
+          and round(CARRELL_2023["validation_confirmed"]
+                    / CARRELL_2023["validation_events"] * 100) == 65)
+    check("carrell_external_ppv_sens",
+          CARRELL_2023["external_ppv"] == 0.78
+          and CARRELL_2023["external_sensitivity"] == 0.56)
+    check("carrell_development_ppv_sens",
+          CARRELL_2023["development_ppv"] == 0.79
+          and CARRELL_2023["development_sensitivity"] == 0.66)
+    check("carrell_external_below_development",
+          CARRELL_2023["external_ppv"]
+          <= CARRELL_2023["development_ppv"]
+          and CARRELL_2023["external_sensitivity"]
+          <= CARRELL_2023["development_sensitivity"])
+    check("rank1_thresholds_beat_carrell",
+          succ["ppv_min"] > CARRELL_2023["external_ppv"]
+          and succ["sensitivity_min"]
+          > CARRELL_2023["external_sensitivity"])
+    check("rank1_nlp_baseline_recorded",
+          "Carrell" in succ["beats_nlp_baseline"])
+
+    # --- T11: Stage 2 sample-size arithmetic (binomial formula, computed) ---
+    check("sample_n_true_cases_normal",
+          required_n_normal(0.90, 0.05) == 139
+          and required_n_normal(0.90, 0.05)
+          == SAMPLE_SIZE["n_true_cases_normal"])
+    check("sample_n_predicted_positive_normal",
+          required_n_normal(0.85, 0.05) == 196
+          and required_n_normal(0.85, 0.05)
+          == SAMPLE_SIZE["n_predicted_positive_normal"])
+    check("sample_n_true_cases_wilson",
+          required_n_wilson(0.90, 0.05) == 141
+          and required_n_wilson(0.90, 0.05)
+          == SAMPLE_SIZE["n_true_cases_wilson"])
+    check("sample_n_predicted_positive_wilson",
+          required_n_wilson(0.85, 0.05) == 196
+          and required_n_wilson(0.85, 0.05)
+          == SAMPLE_SIZE["n_predicted_positive_wilson"])
+    check("sample_wilson_hw_at_n_minus_1_above",
+          wilson_half_width(0.90, 140) > 0.05
+          and wilson_half_width(0.85, 195) > 0.05)
+    check("sample_minimums_above_requirements",
+          SAMPLE_SIZE["min_confirmed_true_cases"]
+          > SAMPLE_SIZE["n_true_cases_wilson"]
+          and SAMPLE_SIZE["min_predicted_positive_cases"]
+          > SAMPLE_SIZE["n_predicted_positive_wilson"])
+    check("sample_floor_below_ceiling",
+          SAMPLE_SIZE["stage2_encounters_floor"]
+          < SAMPLE_SIZE["stage2_encounters_ceiling"])
+    check("sample_floor_covers_true_case_minimum_at_carrell_rate",
+          int(SAMPLE_SIZE["stage2_encounters_floor"] * 0.65)
+          >= SAMPLE_SIZE["min_confirmed_true_cases"])
+    check_raises("sample_p_out_of_range",
+                 lambda: required_n_normal(1.0, 0.05), ValueError,
+                 match="in (0, 1)")
+    check_raises("sample_half_width_nonpositive",
+                 lambda: required_n_wilson(0.90, 0), ValueError,
+                 match="positive")
+
+    # --- T12: single-center limitation ---
+    check("single_center_limitation_present",
+          "single-center" in RANK1_SPEC["single_center_limitation"])
+    check("single_center_site_named",
+          "Beth Israel Deaconess" in RANK1_SPEC["single_center_limitation"])
+    check("single_center_no_population_equation",
+          "must NOT be equated" in RANK1_SPEC["single_center_limitation"])
+    check("single_center_external_required",
+          "required Stage 2 element" in RANK1_SPEC["single_center_limitation"]
+          and "required Stage 2 element" in RANK1_SPEC["loophole_closure"])
+
+    # --- T13: falsifier split (scientific vs logistical) ---
+    check("falsifiers_scientific_mention_notes",
+          any("adjudication" in f or "operationalized" in f
+              for f in RANK1_SPEC["scientific_falsifiers"]))
+    check("falsifiers_scientific_mention_baseline",
+          any("ICD-code-only" in f
+              for f in RANK1_SPEC["scientific_falsifiers"]))
+    check("gates_logistical_mention_cases",
+          any("cases" in g for g in RANK1_SPEC["logistical_gates"]))
+    check("gates_logistical_mention_allergists",
+          any("allergists" in g for g in RANK1_SPEC["logistical_gates"]))
 
     return results
 
