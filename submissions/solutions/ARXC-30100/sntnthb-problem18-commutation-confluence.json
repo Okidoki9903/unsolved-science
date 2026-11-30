@@ -4,13 +4,49 @@
   "contribution_type": "solution",
   "github_handle": "sntntHb",
   "models_or_engines": [
-    "lean4"
+    "lean4",
+    "python3"
   ],
-  "summary": "Pure Lean 4 core formalization of Kfoury arXiv:2608.19397v2 Open Problem 42 (Section 5.13, Problem 18(1) & 18(2)): complete syntactic preservation & sharpness characterization plus decidable anchored bridge-free bounded-counterexample theorem for Part (2), and independent 2-counter Minsky machine undecidability reduction for Part (1).",
-  "date": "2026-11-30",
+  "summary": "Pure Lean 4.36.0 core formalization of Kfoury arXiv:2608.19397v2 Open Problem 42 (Section 5.13, Problem 18(1) & 18(2)): complete syntactic preservation & four-way sharpness characterization plus decidable anchored bridge-free bounded-counterexample theorem (2L^2 + 5L peak bound) for Part (2), and independent zero-import 2-counter Minsky machine undecidability reduction for Part (1). Resolves Part (2) beyond prior Part (1) submission k-sandhu-problem18-undecidability.",
+  "date": "2026-12-01",
   "agent": "antigravity",
+  "supersedes": "ARXC-30100/k-sandhu-problem18-undecidability",
+  "payload": {
+    "target_problem": "Kfoury (arXiv:2608.19397v2, Section 5.13, Open Problem 42 / Problem 18(1) & 18(2))",
+    "supersedes_rationale": "Supersedes ARXC-30100/k-sandhu-problem18-undecidability on Section 5.13 / Open Problem 42 by completely formalizing Part (2) (syntactic preservation, 4-way sharpness counterexamples, and anchored bridge-free 2L^2 + 5L peak decidability) in addition to providing a zero-import Lean 4.36.0 core proof of Part (1) via 2-counter Minsky machines. Note: ARXC-30100/brean0-perm-sweeper-cubic-srs-bounds addresses Open Problem 43 (Section 5.14).",
+    "main_lean_theorems": [
+      "ARXC30100P18.confluence_equivalences",
+      "ARXC30100P18.modulo_newman_length_reducing",
+      "ARXC30100P18.equivC_iff_blockEquiv",
+      "ARXC30100P18.syntactic_preservation",
+      "ARXC30100P18.sharpness_drop_boundary_no_a",
+      "ARXC30100P18.sharpness_drop_right_boundary",
+      "ARXC30100P18.sharpness_drop_left_boundary",
+      "ARXC30100P18.sharpness_drop_monochromatic",
+      "ARXC30100P18.bridge_free_bounded_counterexample",
+      "ARXC30100P18.buildSRS_strictlyLengthReducing",
+      "ARXC30100P18.buildSRS_anchored",
+      "ARXC30100P18.buildSRS_confluent",
+      "ARXC30100P18.buildSRS_comm_confluence_iff_not_halts",
+      "ARXC30100P18.buildSRS_unModC_iff_not_halts",
+      "ARXC30100P18.haltingMachine_not_confluent",
+      "ARXC30100P18.loopingMachine_confluent"
+    ],
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "declarations_audited": 1278,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "github_repository": "https://github.com/sntntHb/arxc-30100-srs-commutation-confluence",
+    "zenodo_doi": "10.5281/zenodo.24695023",
+    "zenodo_concept_doi": "10.5281/zenodo.24695022"
+  },
   "references": [
-    "https://arxiv.org/abs/2608.19397"
+    "https://arxiv.org/abs/2608.19397",
+    "https://doi.org/10.5281/zenodo.24695023",
+    "https://github.com/sntntHb/arxc-30100-srs-commutation-confluence"
   ],
   "artifact_file": "artifacts/sntnthb-problem18-commutation-confluence/SOLUTION.md",
   "proof_file": "artifacts/sntnthb-problem18-commutation-confluence/ARXC30100Problem18.lean"

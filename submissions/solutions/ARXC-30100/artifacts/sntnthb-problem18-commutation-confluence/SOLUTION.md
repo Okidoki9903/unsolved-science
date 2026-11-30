@@ -2,10 +2,14 @@
 
 - **Problem ID**: `ARXC-30100`
 - **Source**: Assaf Kfoury, *"String Rewriting Systems: Brief Introduction and Sample of Open Problems"*, [`arXiv:2608.19397v2`](https://arxiv.org/abs/2608.19397) (2026), Section 5.13, Open Problem 42 (Problem 18(1) & 18(2)).
+- **Standalone Archive & CI**:
+  - GitHub Repository (with `Verify Lean 4 Proof & Adversarial Traces` workflow): [`sntntHb/arxc-30100-srs-commutation-confluence`](https://github.com/sntntHb/arxc-30100-srs-commutation-confluence)
+  - Zenodo Version DOI (`v1.0.0`): [`10.5281/zenodo.24695023`](https://doi.org/10.5281/zenodo.24695023)
+  - Zenodo Concept DOI (all versions): [`10.5281/zenodo.24695022`](https://doi.org/10.5281/zenodo.24695022)
 - **Background & Attribution**:
   - Paliath Narendran & Friedrich Otto (1988), *"Preperfectness is undecidable for Thue systems containing only length-reducing rules and a single commutation rule"*, *Information Processing Letters* 29(3):125–130.
   - Marvin L. Minsky (1961), *"Recursive Unsolvability of Post's Problem of 'Tag' and Other Topics in Theory of Turing Machines"*, *Annals of Mathematics* 74(3):437–455.
-  - Merged **PR #1347** (`k-sandhu`, merged `2026-11-30T17:08:38Z`) formalized **Part (1)** using a Turing-machine reduction in Lean 4 + Mathlib (`ConfluenceCommutationUndecidable.lean`).
+  - Merged **PR #1347** (`k-sandhu`, merged `2026-11-30T17:08:38Z`) formalized **Part (1)** using a Turing-machine reduction in Lean 4 + Mathlib (`ConfluenceCommutationUndecidable.lean`). Note that `ARXC-30100/brean0-perm-sweeper-cubic-srs-bounds` addresses Open Problem 43 (Section 5.14), whereas this submission supersedes `ARXC-30100/k-sandhu-problem18-undecidability` on Section 5.13 / Open Problem 42.
   - **What this contribution adds**:
     1. **Complete formal resolution of Open Problem 42, Part (2)** (which remained open): exact syntactic sufficient conditions preserving uniqueness of normal forms modulo $C = \{ab \leftrightarrow ba\}$, four mechanized sharpness counterexamples proving every syntactic hypothesis is necessary, and a bounded-counterexample decidability theorem (`2L^2 + 5L` peak bound) for anchored bridge-free strictly length-reducing SRSs.
     2. **Independent pure Lean 4.36.0 core (zero-import) formalization of Part (1)** via a 2-counter Minsky machine reduction (`buildSRS`), proving `Confluent (buildSRS M ++ commRules Sym.a Sym.b) ↔ ¬ Halts M` and `UniqueNormalFormsModC (buildSRS M) Sym.a Sym.b ↔ ¬ Halts M`, together with concrete 1-state halting and looping instances.
@@ -28,8 +32,8 @@ For any finite SRS $R$ satisfying `StrictlyLengthReducing R` and commutation pai
   2. `MonochromaticAB a b r.lhs` (no adjacent `[a, b]` or `[b, a]` factor occurs inside `r.lhs`),
   then introducing $C = \{ab \leftrightarrow ba\}$ preserves `UniqueNormalFormsModC R a b` and `Confluent (R ++ commRules a b)`.
 - **Exact Four-Way Sharpness (`lines 1167–1402`)**:
-  Dropping any single component breaks `UniqueNormalFormsModC` even for strictly length-reducing confluent 2-rule SRSs:
-  - `sharpness_drop_boundary_no_a` (`R1 = [ca → d, b → e]`, line 1167): single-letter `{a, b}` rule.
+  Dropping any single component breaks `UniqueNormalFormsModC` even for strictly length-reducing confluent SRSs:
+  - `sharpness_drop_boundary_no_a` (`R1 = [xb → y1, bz → y2, y1 z → u, x y2 → u]`, line 1167): drops `BoundaryIsolated` completely (`a` does not appear anywhere in `R1`).
   - `sharpness_drop_right_boundary` (`R2 = [ca → d, cb → e]`, line 1253): drops only right boundary isolation.
   - `sharpness_drop_left_boundary` (`R2' = [ac → d, bc → e]`, line 1293): drops only left boundary isolation.
   - `sharpness_drop_monochromatic` (`R3 = [cabd → e, cbad → f]`, line 1364): satisfies full `BoundaryIsolated`, drops only `MonochromaticAB`.
@@ -39,11 +43,12 @@ For any finite SRS $R$ satisfying `StrictlyLengthReducing R` and commutation pai
   - **`bridge_free_bounded_counterexample`** (`ARXC30100Problem18.lean:1909`): For any strictly length-reducing, `AnchoredRules`, `BridgeFree` SRS $R$ with $a \neq b$, if $R \cup C$ is non-confluent then there exists a non-joinable modulo-$C$ peak $(w_1, w_2, u, v)$ with
     $$|w_1| \le 2 L^2 + 5 L \quad (L = \text{maxLhsLen}(R)).$$
   Because only finitely many words have length $\le 2L^2 + 5L$, confluence modulo $C$ (and hence `UniqueNormalFormsModC`) is decidable for all anchored, bridge-free, strictly length-reducing SRSs.
+  *(Scope note: By Part (1) undecidability, general strictly length-reducing confluent SRSs without syntactic isolation or bridge-freedom cannot be reduced to a decidable subclass; hence Part (2) establishes exact syntactic preservation conditions + 4-way sharpness for general systems and identifies the anchored bridge-free decidable subclass.)*
 
 ### 3. Open Problem 42(1) — Pure Lean 4 Core Undecidability Reduction (`Section 4`)
 For any 2-counter Minsky machine $M$ (`CounterMachine n`), `buildSRS M` (line 2950) encodes machine configurations as $2^x 3^y 5^t$ in unary between boundary markers `L` and `R1, R2`, guarded by trigger rules `L1 L2 a → L (head R chk)` and `a R1 R2 → Z` and a lookahead pre-check sweep `chk` ($D = 30$) ensuring divisibility by $5^2$ and coprimality to $2, 3$ from `(M.init, 0, 0)`:
 - `buildSRS_strictlyLengthReducing` (line 3124): strictly length-reducing via `D + 1` bulk lookahead and `m < D`, `k < r`.
-- `buildSRS_anchored` (line 3158): every rule in `buildSRS M` contains at least one non-`{a, b}` symbol; only `{trig1Rule, trig2Rule}` form a single `a`-bridge, demonstrating exact sharpness at the boundary between `BridgeFree` decidability and co-RE-hardness.
+- `buildSRS_anchored` (line 3158): every rule in `buildSRS M` contains at least one non-`{a, b}` symbol; among non-sink rules, only `{trig1Rule, trig2Rule}` form a single `a`-bridge, demonstrating exact tightness at the boundary between `BridgeFree` decidability and co-RE-hardness.
 - `buildSRS_confluent` (line 3834): `buildSRS M` alone is always confluent.
 - `buildSRS_not_confluent_of_halts` (line 4731): if `Halts M`, commuting `a` across $b^{5^{2k+4}}$ diverges between the irreducible halting word and `[Z]`.
 - `buildSRS_comm_confluent_of_not_halts` (line 6066): if `¬ Halts M`, exhaustive separator/overlap analysis (`joinable_of_sep_lt`, `joinable_of_sep_adj`, `overlap_same_rule`, `joinable_of_same_rule_same_pos`) proves confluence of `buildSRS M ++ commRules Sym.a Sym.b`.
