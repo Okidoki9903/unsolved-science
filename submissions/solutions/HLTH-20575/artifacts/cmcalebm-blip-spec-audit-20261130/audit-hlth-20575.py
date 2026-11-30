@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Spec audit for Unsolved Science HLTH-20575, revision 4 (stdlib only, Python 3.10+).
+"""Spec audit for Unsolved Science HLTH-20575, revision 5 (stdlib only, Python 3.10+).
 
 Reproduces the audit's findings from a pinned, vendored snapshot so that
 offline replay needs no network; live refresh re-queries the sources and
@@ -36,8 +36,12 @@ Fixture tests (exit non-zero if any fails):
       not a placebo baseline and not ten independent patients.
   T2  Decision: with a pre-specified meaningful benefit of 25 percentage
       points, an illustrative 95% CI of +1 to +8 points excludes zero AND
-      rules out benefit as large as 25 points. A verifier that calls that
-      "clinically meaningful superiority" fails.
+      rules out benefit as large as 25 points — but it also lies entirely
+      above zero, so under a valid prespecified comparison it supports a
+      smaller benefit. The verifier must report BOTH facts: the 25-point
+      target is ruled out, and a smaller benefit is supported. A verifier
+      that calls that result the pre-specified meaningful benefit fails;
+      one that reports only one of the two facts is incomplete.
   T3  Negative control: Erives et al. (bioRxiv 2026.11.09.765431) — 91
       antibody designs characterized, 20 active against receptor-bound
       IgE, 3 variants displacing more IgE than omalizumab in a
@@ -123,20 +127,26 @@ def score_cycle(full_dose_given: bool, worst_reaction: str, observed_through: st
     }
 
 
-def interpret_ci(lo: float, hi: float, meaningful_points: float = MEANINGFUL_DIFF_POINTS) -> str:
+def interpret_ci(lo: float, hi: float, meaningful_points: float = MEANINGFUL_DIFF_POINTS) -> dict:
     """Interpret a 95% CI for the absolute difference (omalizumab - placebo).
 
-    Returns one of: supported | rules_out_meaningful | rules_out_any_benefit
-    | unresolved. A CI that excludes zero but sits entirely below the
-    meaningful threshold rules out meaningful benefit; it is NOT superiority.
+    Returns BOTH facts, separately, because a smaller benefit can still be
+    real: (1) the pre-specified meaningful benefit (default +25 points),
+    (2) any benefit at all. Each is supported | ruled_out | unresolved.
+    A CI of +1 to +8 rules out the 25-point target AND supports a smaller
+    benefit; a verifier must report both, and must not call that result
+    the pre-specified meaningful benefit.
     """
-    if lo >= meaningful_points:
-        return "supported"
-    if hi < 0:
-        return "rules_out_any_benefit"
-    if hi < meaningful_points:
-        return "rules_out_meaningful"
-    return "unresolved"
+    meaningful = ("supported" if lo >= meaningful_points
+                  else "ruled_out" if hi < meaningful_points else "unresolved")
+    any_benefit = ("supported" if lo > 0
+                   else "ruled_out" if hi < 0 else "unresolved")
+    return {
+        "ci_points": [lo, hi],
+        "meaningful_target_points": meaningful_points,
+        "meaningful_benefit": meaningful,
+        "any_benefit": any_benefit,
+    }
 
 
 B1_ROLES = {
@@ -239,11 +249,25 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
     check("aggregate_cycles", {"completed": "10/10", "any_grade_reaction_free": "6/10"},
           {"completed": "10/10", "any_grade_reaction_free": "6/10"})
 
-    # T2: decision fixture.
-    check("decision_ci_+1_to_+8_rules_out_25pt", interpret_ci(1, 8), "rules_out_meaningful")
-    check("decision_ci_+26_to_+40_supported", interpret_ci(26, 40), "supported")
-    check("decision_ci_+10_to_+30_unresolved", interpret_ci(10, 30), "unresolved")
-    check("decision_ci_-5_to_-1_rules_out_any", interpret_ci(-5, -1), "rules_out_any_benefit")
+    # T2: decision fixture — each case asserts BOTH facts.
+    check("decision_ci_+1_to_+8", interpret_ci(1, 8),
+          {"ci_points": [1, 8], "meaningful_target_points": 25,
+           "meaningful_benefit": "ruled_out", "any_benefit": "supported"})
+    check("decision_ci_+26_to_+40", interpret_ci(26, 40),
+          {"ci_points": [26, 40], "meaningful_target_points": 25,
+           "meaningful_benefit": "supported", "any_benefit": "supported"})
+    check("decision_ci_+10_to_+30", interpret_ci(10, 30),
+          {"ci_points": [10, 30], "meaningful_target_points": 25,
+           "meaningful_benefit": "unresolved", "any_benefit": "supported"})
+    check("decision_ci_-5_to_-1", interpret_ci(-5, -1),
+          {"ci_points": [-5, -1], "meaningful_target_points": 25,
+           "meaningful_benefit": "ruled_out", "any_benefit": "ruled_out"})
+    # (-5, +5): the whole interval sits below +25, so the 25-point target
+    # is ruled out even though the interval spans zero (any benefit is
+    # genuinely unresolved there).
+    check("decision_ci_-5_to_+5", interpret_ci(-5, 5),
+          {"ci_points": [-5, 5], "meaningful_target_points": 25,
+           "meaningful_benefit": "ruled_out", "any_benefit": "unresolved"})
 
     # T3: negative control — Erives et al. preprint (assay evidence only).
     # Abstract figures (91 designs, 20 active, 3 beating omalizumab in vitro)
@@ -394,7 +418,7 @@ def main() -> int:
 
     results = {
         "problem_id": "HLTH-20575",
-        "script_revision": 4,
+        "script_revision": 5,
         "mode": mode,
         "pinned_catalog_commit": PINNED_COMMIT,
         "snapshot_date": snap.get("snapshot_date"),
