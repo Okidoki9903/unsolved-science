@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30131",
+  "contribution_type": "reduction",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "summary": "Core Lean 4 formalization of Wei Luo (2005) inclusion depth reductions and decidable classes for non-erasing pattern languages (phi(p) = 2|p| - #var(p)): unconditional lower bound, exact Question 2 <-> Conjecture 1 equivalence, dead-end bug witness (x0 x0 has depth >= 2 > n-1), unbounded-length Conjecture 1 proofs for equal length, pattern substitutions, constant-count monotonicity and regular patterns q, 2|q| <= |p|, large alphabets, all #var(p) <= 5 over |Sigma| >= 2, and a binary non-substitution strict inclusion witness.",
+  "date": "2026-11-30",
+  "agent": "antigravity",
+  "proof_file": "artifacts/sntnthb-inclusion-depth-reduction/Proof.lean",
+  "reduction": {
+    "target": "Question 2 (ID_Sigma(p) = 2|p| - #var(p) - 1) & Conjecture 1 (L(p) < L(q) => phi(p) > phi(q)), Wei Luo (COLT 2005, |Sigma| >= 2)",
+    "argument": "In standalone core Lean 4 (524 declarations verified with zero sorry and only standard axioms propext, Classical.choice, Quot.sound in artifacts/sntnthb-inclusion-depth-reduction/Proof.lean), we prove: (1) Unconditional lower bound: every non-empty pattern p over any alphabet |alpha| >= 2 satisfies StrictChain p (phi p - 1) (unconditional_lower_bound), where phi p = 2 * p.length - numVars p. (2) Dead-end bug witness: dead_end_bug_witness proves StrictChain [var 0, var 0] 2 over Bool, refuting the claim in submissions/graveyard/ARXC-30131/artifacts/jakeybakeypants-audit-arxc-30131.py that constant-free length-n patterns have inclusion depth n - 1 (its generator omitted variable-unlinking steps such as x0 x1 -> x0 x0). (3) Exact bidirectional equivalence: question2_iff_conjecture1 establishes Question2 alpha <-> Conjecture1 alpha (strengthening Wei Luo 2005 by proving the forward implication from unconditional_lower_bound). (4) Unbounded-length Conjecture 1 theorems over any |alpha| >= 2: equal-length patterns (conjecture1_of_equal_length), non-erasing pattern substitutions (conjecture1_of_patSubst), constant-count and total-constant monotonicity (constCount_le_of_langSub, totalConsts_le_of_langSub), all regular q (conjecture1_of_regular), length-doubling 2|q| <= |p| (conjecture1_of_length_ge_two_mul), large alphabets avoiding constants of p ++ q (patSubst_of_large_alphabet, conjecture1_of_large_alphabet), and all patterns with numVars p <= 5 regardless of |p| and |alpha| >= 2 (conjecture1_of_numVars_le_five, handling the #var(p)=5, #var(q)=3, d=1, 2 singletons pigeonhole case via common constant-ground word collision). (5) Concrete binary non-substitution witness: non_subst_binary_inclusion proves LangStrict (x0 x1 x2 x3 x4 x5) (x0 x1 x1 x2) over Bool with no non-erasing pattern substitution from q to p, yet phi q = 5 < 6 = phi p. Open boundary: Conjecture 1 (equivalently Question 2) for general non-regular q with numVars p >= 6 over small alphabets (|Sigma| < numVars p, especially binary) where non-substitution inclusions occur remains open."
+  },
+  "references": [
+    "https://arxiv.org/abs/2605.30389v1"
+  ]
+}
