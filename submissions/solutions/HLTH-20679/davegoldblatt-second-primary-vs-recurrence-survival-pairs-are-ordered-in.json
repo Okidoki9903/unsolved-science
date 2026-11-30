@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20679",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The two quoted survival pairs (38% vs 41% and 44.6% vs 29.2%) cannot both follow the stated order 'second primaries vs recurrence' while both showing better survival for second primaries. Using the larger pair, the same subgroup survivals put a series in the under-30%, 30–40% or over-40% bin depending only on the share of second primaries.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The abstract says survival is slightly to significantly better for second primaries than for recurrence. In the first pair the lower number comes first (38 then 41) and in the second the higher comes first (44.6 then 29.2). Either the first pair is listed in reverse order, or it actually shows slightly worse survival for second primaries; the text does not settle which. Separately, the ten-study summary (4 below 30%, 3 at 30–40%, 3 above 40%) sorts series by overall 5-year survival without the indication mix. The quoted subgroup gap of 15.4 points is wider than the middle bin, so the bins cannot be read as differences in results between centres.",
+    "proposed_fix": "Accept a subgroup survival comparison on this card only when each number carries its subgroup label and source study. Mark the 38/41 pair 'direction unresolved' until checked against the cited primary study. Accept cross-study bin comparisons of 5-year survival only when stratified by indication (second primary vs recurrence) or accompanied by each series' case-mix proportion."
+  },
+  "artifact_file": "artifacts/davegoldblatt-second-primary-vs-recurrence-survival-pairs-are-ordered-in/audit.md",
+  "references": [
+    "https://doi.org/10.21037/shc.2019.09.04"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20339",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "On full-sample denominators (113 and 100), the reported shifts are 59/113 vs 59/100 and 29/113 vs 29/100. These are sample-proportion rises of about 6.8 and 3.3 points, with 95% intervals of roughly −6.5 to +20.1 and −8.7 to +15.3 points. The non-significant result therefore cannot distinguish a small decline from a rise of about 20 points in awareness. The identical numerators in both years are a coincidence to confirm against the paper's tables, not evidence that the rise is an artifact of sample size.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The abstract reports percentages only, with p>0.05, for two differently sized groups (113 and 100), and concludes that the dynamics were insignificant. Read as 'statistically non-significant', that matches the data. Read as 'no meaningful change', it is unsupported, because no numerator, effect estimate or interval is given. If the percentages use the full samples, 52% of 113 can only be 59 patients and 26% of 113 can only be 29 patients; the 2014 figures of 59% and 29% of 100 are also 59 and 29 patients. Equal counts in a smaller sample are a genuinely higher sample proportion, so this coincidence does not explain the rise away. It is flagged only because matching numerators on two items are unusual enough to warrant confirming the denominators in the full text. The abstract does not say whether the 2011 and 2014 groups share patients. The card title's 'three-year dynamics' suggests a followed cohort, whereas the described design reads as two separately examined samples. The card's criterion (in-silico screening then lab confirmation) has no counterpart in a questionnaire and record audit.",
+    "proposed_fix": "Accept a 'no meaningful change' claim for this card only if (a) numerator and denominator are given for each year and each item, (b) the design is labelled repeated cross-section rather than within-patient change, and (c) a confidence interval for the difference in proportions lies wholly inside a pre-stated equivalence margin. A p>0.05 alone should be scored as 'inconclusive', not as 'stable'."
+  },
+  "artifact_file": "artifacts/davegoldblatt-52-59-and-26-29-with-p-0-05-are-inconclusive/audit.md",
+  "references": [
+    "https://doi.org/10.20996/1819-6446-2015-11-5-504-509"
+  ]
+}
