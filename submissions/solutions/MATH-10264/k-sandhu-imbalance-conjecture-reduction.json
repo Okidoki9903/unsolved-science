@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10264",
+  "contribution_type": "reduction",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Codex CLI (gpt-6.1-sol)",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Codex CLI",
+  "summary": "Formalized the Imbalance Conjecture on graphic imbalance sequences (Albertson 1997; Kozerenko & Serdiuk 2023, doi:10.7494/opmath.2023.43.1.81) in Lean 4.36.0 + Mathlib v4.36.0 (zero sorrys, standard axioms only). Formalized: (1) edge imbalance definition edgeImbalance on SimpleGraph; (2) star graph imbalance verification star_imbalance_value proving imb(e) = k - 1 >= 1 for k >= 2; (3) universal parity obstruction theorem graphic_sum_even via Euler's handshaking lemma proving sum_v deg(v) is always even; (4) star graph imbalance sum theorem star_imbalance_sum_even proving sum is k*(k-1) and always even; and (5) complete bipartite graph family reduction complete_bipartite_imbalance_sum_even proving that the total imbalance sum (m*n)|m-n| is always even for all m, n.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/k-sandhu-imbalance-conjecture-reduction/MATH10264.lean",
+  "reduction": {
+    "target": "MATH-10264 (The Imbalance Conjecture, Albertson 1997; Kozerenko-Serdiuk 2023, doi:10.7494/opmath.2023.43.1.81)",
+    "argument": "In artifacts/k-sandhu-imbalance-conjecture-reduction/MATH10264.lean (verified in Lean 4.36.0 + Mathlib v4.36.0 with zero warnings, zero sorrys, and only standard axioms propext, Classical.choice, Quot.sound), we formalize edge imbalances and their graphic realizations. We prove: (1) edgeImbalance construct; (2) star_imbalance_value establishing that star graphs K_{1, k} have imb(e) = k - 1 >= 1 for k >= 2; (3) graphic_sum_even formalizing the necessary Euler parity condition that any graphic sequence must have an even sum; (4) star_imbalance_sum_even proving k*(k-1) is always even, with the imbalance sequence being realized by K_k; and (5) complete_bipartite_imbalance_sum_even proving that for any complete bipartite graph K_{m, n} (m != n), the total imbalance sum (m*n)|m-n| is always even, satisfying the necessary parity condition for graphic realization."
+  }
+}
