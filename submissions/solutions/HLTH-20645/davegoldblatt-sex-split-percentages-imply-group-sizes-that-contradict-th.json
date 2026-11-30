@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20645",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The physician obesity percentages (4.3% and 25.7%) fit only groups of 23 and 35, which puts the 4.3% in the group the abstract's own sex split identifies as men, not women. The awareness comparison called non-significant has a t statistic near 2.9 when recomputed from the reported means, SDs and sample sizes.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "With 58 physicians of whom 40% are men, the split is 23 men and 35 women. Among denominators up to 58, 25.7% is reachable only as 9/35, and 4.3% fits 1/23. The sentence attributes 4.3% to female physicians, so either the 40% figure or the 'respectively' ordering is inverted. In the hypertension contrast, 13.0% fits 3/23 but 2.6% is not attainable with 35 (1/35 is 2.9%); it needs a denominator of 38 or 39. Separately, 4.9 (SD 2.0) in 58 physicians versus 3.9 (SD 1.6) in 52 patients gives a squared t of about 8.46 (t about 2.91), well past the 5% threshold, yet the difference is described as not significant. There is also an unexplained drop from 55 enrolled patients to 52 analysed.",
+    "proposed_fix": "Accept a subgroup percentage only when it is reported as count/denominator and the denominators sum to the analysed cohort (58 physicians, 52 patients). Flag any percentage that no integer count over the stated denominator reproduces to the printed precision. For each comparison, name the test used and require that a recomputation from the reported summary statistics agrees in direction with the stated significance, or that the discrepancy is explained (for example a rank test on skewed counts)."
+  },
+  "artifact_file": "artifacts/davegoldblatt-sex-split-percentages-imply-group-sizes-that-contradict-th/audit.md",
+  "references": [
+    "https://doi.org/10.18705/1607-419x-2022-28-6-641-649"
+  ]
+}

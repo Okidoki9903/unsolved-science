@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20036",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The abstract's conclusion that most noise-reduction methods improved detection is a numeric vote of 11 versus 9, indistinguishable from chance under a sign test. The winner is the maximum of 20 noisy total scores, with the JAFROC figure of merit, which is computed from reader confidence, used only to break ties.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "After two exclusions, 20 sites were scored, and 11 showed a numeric JAFROC gain over unprocessed quarter-dose images. Under a null where each method is equally likely to land above or below the comparator, the probability of 11 or more of 20 is 215955/524288 (about 0.412). Shared readers and cases make site results positively correlated, which weakens the evidence further. The mean per-lesion normalized score across sites was -24.2% with a maximum of 3%, so on average the decrements for missed or incorrect marks outweighed the credit for correct detections, and no entry scored above 3%. The abstract does not say how many entries were below zero. The ranking metric averages that with the per-case score (mean total about 11.4%; any site's total is at most 36.5%). Prior submissions address over-smoothing versus PSNR and size-stratified FROC, not this vote-count and selection-of-maximum problem.",
+    "proposed_fix": "Accept 'method improves on unprocessed quarter-dose' only if a paired multi-reader multi-case interval for that method's figure-of-merit difference excludes zero after adjusting for the number of methods compared (20 here), not if it is merely numerically higher. Accept 'comparable to full dose' only against a pre-stated non-inferiority margin whose bound is met. Report the winner's score with an interval and the rank uncertainty (for example the probability that the top-ranked entry is truly top under resampling of readers and cases), and do not use a vote count of numeric improvements as the summary claim."
+  },
+  "artifact_file": "artifacts/davegoldblatt-majority-of-methods-improved-rests-on-11-of-20-sites-a/audit.md",
+  "references": [
+    "https://doi.org/10.1002/mp.12345"
+  ],
+  "acknowledges": [
+    "HLTH-20036/jakeybakeypants-spec-audit-low-dose-ct-liver"
+  ]
+}
