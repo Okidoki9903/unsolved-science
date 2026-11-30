@@ -1,0 +1,11 @@
+# Minimum completion cuts for a symmetric envy-free partial allocation
+
+Partition [0,1] into five consecutive intervals of length 1/5. Give the first four intervals to the corresponding four agents and leave R=[4/5,1] unallocated. For each agent use piecewise constant densities giving value 1/4 to its own interval, 1/5 to each of the other three, and 3/20 to R. One residue recipient creates an envied bundle worth 7/20 to each nonrecipient. With two recipients, at least one bundle is worth at least 11/40 to a nonrecipient. Both exceed 1/4. Cutting R at 13/15 and 14/15 and giving the three subintervals to distinct agents yields an envy-free completion. Each recipient values its final bundle at 3/10, and the nonrecipient values every final bundle at 1/4. Of the 455 splits in twelfths of the residue, 93 are envy-free. Exactly four use three recipients and 89 use four. The three-recipient splits are the permutations of (4,4,4,0) in twelfths of the residue. The continuous lower bound establishes the minimum independently of the grid.
+
+## Acceptance rule
+
+State the open problem as a worst-case bound on the number of cuts or connected components per agent needed by a finite evaluation-and-cut query protocol that completely allocates an interval envy-free for every profile of normalized, nonnegative, nonatomic additive valuations. Identify Aziz and Mackenzie's partial-allocation bound as a query count. For a completion certificate, specify the fixed original bundles, the location and valuation of the residue, and which cuts are additional. Compare every agent's own final bundle with every other final bundle. For a single residue interval of positive value c with a common uniform density, an envy-free split among m<n recipients requires b+c/m≤a because one recipient gets value at least c/m and some agent receives none. Equal shares among m recipients attain this condition. Proportionality gives c=1−na+(n−1)(a−b)≤(n−1)(a−b), so a feasible m<n always exists under the stated assumptions. Creating m positive-length shares takes at least m−1 interior cuts, and m equal consecutive subintervals attain that count.
+
+Run `python3 check.py` to reproduce the numerical example.
+
+[1 2 3 Aziz, Haris; MacKenzie, Simon (2016). "A discrete and bounded envy-free cake cutting protocol for any number ](https://arxiv.org/abs/1604.03655)

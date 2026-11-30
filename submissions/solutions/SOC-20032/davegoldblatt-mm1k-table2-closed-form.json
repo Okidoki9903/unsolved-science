@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20032",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "All six printed entries match the candidate expression −K/[3(K+1)]. Its implied departure variance ratio gives 1/2 at capacity 1, which agrees with a direct renewal calculation. Extrapolating from capacities 150 and 300 comes within 0.00000734 of the paper’s reported limit of −1/3.",
+  "reduction": {
+    "target": "The M/M/1/K row matches −K/[3(K+1)] to six decimal places",
+    "argument": "Evaluating −K/[3(K+1)] at the six tabulated capacities gives −50/153, −100/303, −150/453, −200/603, −250/753, and −300/903. Each rounds to the corresponding printed entry. Solving K(γ*_K − 2/3) = −K/[3(K+1)] gives the candidate expression γ*_K = (2K+1)/[3(K+1)]. At K = 1 and equal arrival and service rates, each interdeparture time is the sum of two independent exponentials of the same rate, one for the idle period and one for service. Its squared coefficient of variation is 1/2, which agrees with the candidate. Applying 2S(300) − S(150) to the candidate scaled sequence gives −15150/45451 = −1/3 + 1/(3 × 45451). Applying the same extrapolation to the three other printed rows gives −0.0149274 for (0.4, 0.7), 0.333274 for (0.4, 1.5), and 0.744354 for (1.3, 1.5)."
+  },
+  "artifact_file": "artifacts/davegoldblatt-mm1k-table2-closed-form/README.md",
+  "references": [
+    "https://doi.org/10.1007/s11134-011-9249-7",
+    "https://pure.tue.nl/ws/files/3317668/669045.pdf"
+  ],
+  "payload": {
+    "scope": "The reconstruction establishes agreement at the six displayed capacities and independently checks capacity 1. The exact limiting coefficient comes from the paper’s account of equation (2). The extrapolations for the other rows are numerical estimates from rounded entries."
+  }
+}

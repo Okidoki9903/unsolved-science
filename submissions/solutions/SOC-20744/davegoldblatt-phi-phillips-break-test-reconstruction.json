@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20744",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "Equation 6 writes the post-1985 coefficient as an increment to the baseline slope. Table 5 presents −3.14 as the post-1985 slope. With a baseline of −30.3, that table reading implies an interaction of +27.16. A zero-covariance calculation reproduces the displayed break statistic to two decimals.",
+  "reduction": {
+    "target": "Table 5 reports a post-1985 φ slope of −3.14, implying a +27.16 interaction in Equation 6",
+    "argument": "In Equation 6, the baseline slope applies throughout and the interaction applies after 1985. Inserting −3.14 as the interaction would give a post-1985 slope of −33.44 and a test of equal slopes with t = −3.14/3.05 ≈ −1.03 and the table's p = 0.303. Reading the rows as regime-specific slopes gives a post-minus-pre change of −3.14 − (−30.3) = +27.16. Equation 6 can express those slopes by using +27.16 as the interaction, or by multiplying each reported slope by its own regime indicator. For the pre-minus-post contrast, assuming zero covariance gives SE = √(10.21² + 3.05²) ≈ 10.656 and t ≈ −2.549, which rounds to the reported −2.55. The reported p = 0.303 is then the test that the post-1985 slope equals zero, while p = 0.011 is the reported test that the two slopes are equal."
+  },
+  "artifact_file": "artifacts/davegoldblatt-phi-phillips-break-test-reconstruction/README.md",
+  "references": [
+    "https://doi.org/10.5281/zenodo.21760137",
+    "https://zenodo.org/records/21781553/files/Harvey_Extension_v9_corrected.pdf"
+  ],
+  "payload": {
+    "scope": "The calculation uses the rounded rows from the joint model in Table 5. The split-sample estimates are a separate robustness check. The extract leaves the coefficient covariance and exact implementation of the break test unverified."
+  }
+}

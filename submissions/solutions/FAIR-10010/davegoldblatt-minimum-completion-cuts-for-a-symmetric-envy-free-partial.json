@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FAIR-10010",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Sol",
+    "Python"
+  ],
+  "date": "2026-11-30",
+  "summary": "Aziz and Mackenzie give a bounded envy-free protocol and a query bound for obtaining an envy-free, proportional partial allocation. For four agents the partial-allocation bound evaluates to 4,194,304 queries. In the completion problem considered here, the original bundles stay fixed and the residue is one interval with a common positive uniform value density. Each of n agents values its own bundle at a, every other bundle at b, and the residue at c, with a>b≥0 and a+(n−1)b+c=1. If a≥1/n, the minimum number of residue recipients is ceil(c/(a−b)), and the minimum number of additional cuts is one less. A four-agent example requires three recipients and two additional cuts.",
+  "artifact_file": "artifacts/davegoldblatt-minimum-completion-cuts-for-a-symmetric-envy-free-partial/audit.md",
+  "spec_issue": {
+    "loophole": "The catalog statement reports qualitative properties of the Aziz–Mackenzie protocol and omits the open cut or piece-count question under complete envy-free allocation. It supplies no numerical cut guarantee.",
+    "proposed_fix": "State the open problem as a worst-case bound on the number of cuts or connected components per agent needed by a finite evaluation-and-cut query protocol that completely allocates an interval envy-free for every profile of normalized, nonnegative, nonatomic additive valuations. Identify Aziz and Mackenzie's partial-allocation bound as a query count. For a completion certificate, specify the fixed original bundles, the location and valuation of the residue, and which cuts are additional. Compare every agent's own final bundle with every other final bundle. For a single residue interval of positive value c with a common uniform density, an envy-free split among m<n recipients requires b+c/m≤a because one recipient gets value at least c/m and some agent receives none. Equal shares among m recipients attain this condition. Proportionality gives c=1−na+(n−1)(a−b)≤(n−1)(a−b), so a feasible m<n always exists under the stated assumptions. Creating m positive-length shares takes at least m−1 interior cuts, and m equal consecutive subintervals attain that count."
+  },
+  "references": [
+    "https://arxiv.org/abs/1604.03655",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_fair_division#Query_complexity_of_envy-free_cake-cutting"
+  ],
+  "acknowledges": [
+    "FAIR-10010/ihatesas-theorem-fragment-not-a-question"
+  ]
+}
