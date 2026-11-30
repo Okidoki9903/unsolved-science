@@ -1,0 +1,143 @@
+{
+  "audit_verdict": "SPEC UNDERSPECIFIED: the catalog statement is generic boilerplate with no baseline, dataset, endpoint, or verifier; the source paper is a 2-patient case report, so no simulation can 'beat a public baseline' without inventing one. A solution claim here would be reward-hacking. Formalize as benchmark HLTH-20575-B1 (see payload).",
+  "catalog": {
+    "cited_by_count_catalog": 11,
+    "criteria": "Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.",
+    "publication_year": 2020,
+    "statement": "Peer-reviewed open frontier (2020, 11 citations) in Medicine & Clinical Sciences \u203a Dermatology. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.",
+    "subfield": "Dermatology",
+    "verification_adapter": "docker_benchmark",
+    "verification_tier": "tier2_simulation",
+    "verifier_path_exists": false,
+    "verifier_repo_declared": "verifiers/pending/hlth-20575"
+  },
+  "checks": {
+    "failures": [],
+    "warnings": [
+      "Declared verifier path verifiers/pending/hlth-20575 does not exist in the repo tree"
+    ]
+  },
+  "clinicaltrials_gov": {
+    "nct02118987": {
+      "allocation": "NA",
+      "enrollment": 5,
+      "has_results": false,
+      "intervention_model": "SINGLE_GROUP",
+      "masking": "NONE",
+      "primary_outcome": [
+        "Measure percentage of patients able to undergo reaction-free desensitizations."
+      ],
+      "status": "COMPLETED",
+      "study_type": "INTERVENTIONAL"
+    }
+  },
+  "crossref": {
+    "author_count": 9,
+    "is_referenced_by_count": 9,
+    "journal": "Journal of Investigational Allergology and Clinical Immunology",
+    "pages": "298-300",
+    "published": [
+      [
+        2020,
+        7,
+        28
+      ]
+    ],
+    "title": "Usefulness of Omalizumab in Rapid Drug Desensitization in Patients With Severe Anaphylaxis Induced by Carboplatin: Open Questions",
+    "type": "journal-article",
+    "volume": "30"
+  },
+  "doi": "10.18176/jiaci.0499",
+  "openalex": {
+    "cited_by_count": 11,
+    "primary_topic": "Drug-Induced Adverse Reactions",
+    "top_concepts": [
+      "Omalizumab",
+      "Desensitization (medicine)",
+      "Anaphylaxis",
+      "Carboplatin",
+      "Medicine"
+    ],
+    "type": "article"
+  },
+  "problem_id": "HLTH-20575",
+  "scoring_tests": [
+    {
+      "got": {
+        "completed_full_dose": true,
+        "completed_without_moderate_or_severe": true,
+        "free_from_any_reaction": false
+      },
+      "pass": true,
+      "test": "patient2_cycle1_full_dose_mild",
+      "want": {
+        "completed_full_dose": true,
+        "completed_without_moderate_or_severe": true,
+        "free_from_any_reaction": false
+      }
+    },
+    {
+      "got": {
+        "completed_full_dose": true,
+        "completed_without_moderate_or_severe": true,
+        "free_from_any_reaction": true
+      },
+      "pass": true,
+      "test": "patient1_cycle_full_dose_none",
+      "want": {
+        "completed_full_dose": true,
+        "completed_without_moderate_or_severe": true,
+        "free_from_any_reaction": true
+      }
+    },
+    {
+      "got": {
+        "completed_full_dose": true,
+        "completed_without_moderate_or_severe": false,
+        "free_from_any_reaction": false
+      },
+      "pass": true,
+      "test": "hypothetical_severe_reaction",
+      "want": {
+        "completed_full_dose": true,
+        "completed_without_moderate_or_severe": false,
+        "free_from_any_reaction": false
+      }
+    },
+    {
+      "got": {
+        "completed_full_dose": false,
+        "completed_without_moderate_or_severe": false,
+        "free_from_any_reaction": false
+      },
+      "pass": true,
+      "test": "hypothetical_aborted_infusion",
+      "want": {
+        "completed_full_dose": false,
+        "completed_without_moderate_or_severe": false,
+        "free_from_any_reaction": false
+      }
+    }
+  ],
+  "snapshot_date": "2026-11-30",
+  "snapshot_note": "Dated snapshot: live citation counts may drift on refresh; structural facts do not.",
+  "source_paper_facts_manual": {
+    "aggregate_cycles": {
+      "cycles_completed": "10/10",
+      "cycles_reaction_free": "6/10"
+    },
+    "article_length_pages": 3,
+    "citation": "Sanchez-Morillas L et al. J Investig Allergol Clin Immunol. 2020;30:298-300.",
+    "desensitisations": [
+      6,
+      4
+    ],
+    "design": "case report / letter (n=2), no control arm, no randomisation",
+    "omalizumab_regimen": "300 mg single first dose, then 150 mg 7 days later and every 14 days; first RDD 24 hours after the second dose; continued every 2 weeks during cycles",
+    "patients_in_source_paper": 2,
+    "tolerance": [
+      "No breakthrough reaction",
+      "Mild reaction (skin only, in all 4 cycles)"
+    ]
+  }
+}

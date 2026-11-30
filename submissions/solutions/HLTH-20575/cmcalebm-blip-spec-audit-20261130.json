@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20575",
+  "contribution_type": "spec_audit",
+  "github_handle": "cmcalebm-blip",
+  "models_or_engines": [
+    "Muse Spark"
+  ],
+  "summary": "Spec audit: HLTH-20575 is generic boilerplate with no baseline, dataset, endpoint, or verifier; the source paper is a 2-patient case report, so any simulation solution would invent its own baseline. Formalized as benchmark HLTH-20575-B1, a pre-registered placebo-controlled RCT.",
+  "date": "2026-11-30",
+  "agent": "Muse",
+  "payload": {
+    "baseline_audit": {
+      "artifact_results_file": "artifacts/audit-hlth-20575-results.json",
+      "caveats": [
+        "OpenAlex cited_by_count is 11, matching the catalog's '11 citations'; Crossref is-referenced-by-count is 9 — the two counters differ by source, so the catalog's single number is source-dependent, not a stable fact.",
+        "CORRECTED 2026-11-30 (Astra 6.2 cross-check, verified against the ClinicalTrials.gov registry): Hong et al. (NCT02118987) was NOT a randomized trial — it was an open-label, nonrandomized Phase 1 single-arm pilot (INTERVENTIONAL, SINGLE_GROUP, allocation NA, enrollment 5). The registry posts NO results. A reaction-free percentage and confidence interval circulated in secondary reporting could not be verified from the registry (no posted results) or the conference abstract, so those figures are REMOVED from this audit and appear nowhere as findings. We identified no eligible randomized trial of omalizumab in chemotherapy desensitization.",
+        "No RCTs, systematic reviews, or meta-analyses of omalizumab in chemotherapy desensitization were published 2023-2026 (Gemini Neon cross-check). The highest-level 2023-2026 studies are small observational cohorts/case series: Bulut & Yegin Katran 2025 (retrospective cohort, 80 RDD patients, 10 on omalizumab), Grover et al. 2024 (case series, n=8), Prieto-García et al. 2023 JIACI (case series, n=8). Two 2025-2026 reviews (Kosztulska et al. 2025, Int J Mol Sci; Copaescu et al. 2026, EAACI Task Force, Clin Transl Allergy) confirm no RCTs or meta-analyses exist and classify the evidence as low quality.",
+        "Evidence gap the audit must name: WHEN the adjunct is tested. Sanchez-Morillas used omalizumab at the first RDD after severe carboplatin anaphylaxis; Hong enrolled patients who had already had breakthrough reactions during RDD. Pooling the two settings would blur who benefits — a benchmark must specify one setting and not pool them.",
+        "Dose gap: the source paper suggests 300 mg every 2 weeks, but its two patients actually received 300 mg once, then 150 mg 7 days later and every 14 days. The suggested regimen and the administered regimen differ.",
+        "A 2020 peer-reviewed review (Curr Opin Allergy Clin Immunol, PMID 32398420) concluded the scarce evidence is 'insufficient to predict the effectiveness of omalizumab in rapid drug desensitization procedures'.",
+        "The catalog files the problem under Dermatology, but OpenAlex's primary topic is Drug-Induced Adverse Reactions and the paper is allergy/immunology — a taxonomy misfiling.",
+        "The 2021 systematic review (PMC8667670) found great heterogeneity in omalizumab dose and timing across all published cases, with no two studies using the same regimen — so there is no standard intervention to simulate against."
+      ],
+      "data_source": "Live Crossref, OpenAlex, and ClinicalTrials.gov API v2 queries on 2026-11-30 (see audit-hlth-20575-results.json), plus a Gemini Neon literature cross-check on 2026-11-30 covering 2023-2026 RCTs, reviews, and cohorts."
+    },
+    "how_to_reproduce": "python3 audit-hlth-20575.py (Python 3.10+ standard library only, no dependencies). Queries Crossref, OpenAlex, and ClinicalTrials.gov API v2 live, writes audit-hlth-20575-results.json, and exits 0 only if all three APIs resolve. Re-running produces byte-identical results output (verified by diff on 2026-11-30).",
+    "key_numbers": {
+      "benchmark_pass": "NOT MET: no baseline, dataset, endpoint, or verifier exists; the source evidence is n=2 uncontrolled cases plus one n=5 single-arm pilot with no posted results; we identified no eligible randomized trial.",
+      "clinicaltrials_gov_omalizumab_desensitization_studies_returned": 6,
+      "crossref_is_referenced_by_count": 9,
+      "openalex_cited_by_count": 11,
+      "source_paper_pages": 3,
+      "source_paper_patients": 2,
+      "verifier_implemented": false,
+      "randomized_trials_omalizumab_chemo_rdd_total": 0,
+      "hong_prospective_pilot_patients": 5,
+      "hong_design": "open-label, nonrandomized Phase 1 single-arm pilot",
+      "hong_dropout_cytokine_storm_like": 1,
+      "rcts_2023_2026": 0,
+      "hong_registry_results_posted": false,
+      "hong_primary_outcome_registry": "Percentage of patients able to undergo reaction-free desensitisations",
+      "hong_design_verified_registry": "INTERVENTIONAL, SINGLE_GROUP, allocation NA, enrollment 5",
+      "source_paper_cycles_completed": "10/10",
+      "source_paper_cycles_reaction_free": "6/10",
+      "eligible_randomized_trials_identified": 0
+    },
+    "limitations": "This is a specification audit and public-database baseline only. It does not test omalizumab, run a trial, or claim any clinical efficacy. It also does not settle the source paper's open questions — only the benchmark that could settle them. General research information only, not medical advice for any individual.",
+    "loophole": "HLTH-20575 has three structural specification failures: (1) Empty verifiable core — its catalog statement is generic boilerplate with no question, baseline, dataset, endpoint, or implemented verifier (verifiers/pending/hlth-20575 does not exist), so any simulation that invents its own baseline and beats it could claim a full solution; (2) Evidence-base mismatch — the source paper is a 2-patient uncontrolled case report (JIACI 2020;30:298-300), and the only prospective trial (Hong et al., NCT02118987, n=5) was an open-label, nonrandomized Phase 1 single-arm pilot (registry-verified: SINGLE_GROUP, allocation NA, enrollment 5) with NO results posted on the registry and one dropout after a cytokine storm-like reaction — and we identified no eligible randomized trial at all — so a simulation calibrated to these numbers can produce any desired 'effect' by choosing its assumptions; (3) Taxonomy misfiling under Dermatology (OpenAlex primary topic: Drug-Induced Adverse Reactions) plus heterogeneous omalizumab regimens across the literature (300 mg vs 600/300 mg vs 300/150 mg; 1, 7, or 14-day intervals), so there is no standard intervention, comparator, or outcome to benchmark against.",
+    "loophole_free_spec": {
+      "explicit_non_passes": [
+        "Case reports or uncontrolled case series (including n=2 reports like the source paper) presented as efficacy evidence",
+        "Simulations or in-silico models that invent their own baseline, calibrate to aggregate case-report rates, or claim to 'beat' a baseline no dataset defines",
+        "Retrospective chart reviews without a concurrent control arm",
+        "Total/free IgE level changes, skin-test conversion, or basophil activation as a surrogate for clinical reaction-free desensitization without the clinical endpoint",
+        "Single-arm 'compassionate use' desensitization success rates without a comparator"
+      ],
+      "id": "HLTH-20575-B1",
+      "intervention_and_comparator": "Fixed omalizumab 300 mg subcutaneously 14 and 7 days before the first scheduled RDD after randomization, then 1 day before each cycle, versus matched placebo, double-blind, on top of identical standard premedication and desensitization steps; a weight/IgE-dosed arm is a pre-specified secondary comparison, not a substitute primary. Note the dose gap in the source paper: it suggests 300 mg every 2 weeks, but its patients actually received 300 mg once, then 150 mg 7 days later and every 14 days — the benchmark fixes one regimen and does not mix the two.",
+      "name": "Pre-registered placebo-controlled RCT of omalizumab as adjuvant in carboplatin rapid drug desensitization (the first RCT in this space)",
+      "pass_criteria": "Two scores are kept separate: (A) CONDUCT — was the trial run and analyzed as registered (authenticated trial record, auditable outcome data, code reproducing the prespecified estimate and CI); (B) EFFICACY — the drug effect on the single primary endpoint above. For efficacy, before enrollment fix the clinically meaningful absolute difference at 25 percentage points and the sample-size rationale. Interpret the 95% CI for the absolute difference (omalizumab minus placebo) on that endpoint exactly: SUPPORTED if the entire CI lies at or above +25 points; RULED OUT for that magnitude if the entire CI lies below +25 points (and ruled out for any benefit if the entire CI lies below 0); UNRESOLVED otherwise. A small positive effect whose CI sits below +25 points does NOT pass. A fixed-seed simulation may test the analysis code only; its output supplies no observations about patients.",
+      "population": "Adults with grade 3 (Brown scale) IgE-mediated carboplatin hypersensitivity (positive skin test) who failed a standard 12-16 step rapid drug desensitization or had a severe breakthrough reaction during one. Patients attempting their first RDD are NOT eligible for this benchmark; their question is the separate benchmark HLTH-20575-B2 below.",
+      "primary_endpoint": "Proportion of randomized patients who receive the full planned carboplatin dose at their FIRST scheduled RDD after randomization without a moderate or severe breakthrough reaction (Brown scale) through a fixed observation window (infusion start through 24 hours after infusion end), with blinded adjudication. Report any-grade reactions, severe reactions, rescue treatment, and full-dose completion as separate secondary outcomes — the source paper's second patient completed all 4 cycles while reacting mildly in all 4, so completion and reaction-free must never be collapsed into one number.",
+      "taxonomy_fix": "Reclassify from Health Sciences > Medicine & Clinical Sciences > Dermatology to Allergy & Clinical Immunology (OpenAlex primary topic: Drug-Induced Adverse Reactions).",
+      "calibration_check": "Any analysis code submitted with the benchmark must reproduce the source paper's observed counts exactly: 10/10 cycles completed and 6/10 cycles reaction-free across the two patients.",
+      "setting": "RDD after a failed or breakthrough desensitization (the Hong setting). One setting only — first-RDD-after-anaphylaxis and post-breakthrough data must not be pooled.",
+      "scoring_test": "Decisive case from the source paper — patient 2, cycle 1: full dose given, mild skin-only reaction. A working scorer MUST return: completed_full_dose=yes, free_from_any_reaction=no, completed_without_moderate_or_severe=yes. The aggregate calibration check (10/10 cycles completed, 6/10 reaction-free) must also pass, but it cannot substitute for this case: it passes without ever testing the primary endpoint outcome. Implemented as scoring tests in audit-hlth-20575.py; the script exits non-zero if any test fails.",
+      "separate_benchmark_b2": "HLTH-20575-B2 (first-RDD question, sketched not specified): same design, but the population is patients with severe carboplatin anaphylaxis attempting their FIRST RDD (the Sanchez-Morillas setting), with the same single primary endpoint and CI interpretation rule. B1 and B2 must not pool their data."
+    },
+    "method": "Ran a zero-dependency Python 3.12 audit script (audit-hlth-20575.py, stdlib only) querying Crossref (DOI 10.18176/jiaci.0499), OpenAlex (same DOI), and ClinicalTrials.gov API v2 (omalizumab + desensitization; NCT02118987 detail) live on 2026-11-30, with identical output on re-run. Cross-checked the source paper's sample size and regimen against the peer-reviewed 2021 systematic review of omalizumab in chemotherapy desensitisation (PMCID PMC8667670, Table 2) and the only prospective trial (Hong et al., NCT02118987, reported at AAAAI/WAO 2018). A Gemini Neon literature cross-check on 2026-11-30 corrected an error in the first draft: Hong et al. (NCT02118987) is a nonrandomized single-arm pilot, not an RCT; it also identified no RCTs, systematic reviews, or meta-analyses for 2023-2026. An Astra 6.2 cross-check on 2026-11-30 corrected two further errors: the secondary-reported reaction-free figures were removed as unverifiable from primary sources (registry posts no results), and the source-paper tolerance wording was corrected to 'No breakthrough reaction' / 'Mild reaction'. Astra also supplied the 10/10-completed vs 6/10-reaction-free calibration check and the setting/dose gaps now in the benchmark. An Astra 6.2 review of PR #1848 on 2026-11-30 requested changes; this revision implements all five: retracted secondary-reported figures purged from every file including the script; the script now reads the pinned catalog, checks the verifier path, saves the full registry design fields, and fails loudly on structural errors; the benchmark uses one patient-level endpoint throughout with an exact CI interpretation rule; population and setting are fixed to post-breakthrough RDD only (first-RDD is separate benchmark B2); and the absence claim is now 'identified no eligible randomized trial' with dated searches, plus the corrected Prieto-García et al. 2023 attribution.",
+    "problem_id": "HLTH-20575",
+    "references": [
+      "https://doi.org/10.18176/jiaci.0499",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8667670/",
+      "https://clinicaltrials.gov/study/NCT02118987",
+      "https://api.crossref.org/works/10.18176/jiaci.0499",
+      "https://api.openalex.org/works/https://doi.org/10.18176/jiaci.0499",
+      "https://pubmed.ncbi.nlm.nih.gov/32101175/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12386994/",
+      "https://pubmed.ncbi.nlm.nih.gov/40682225/",
+      "https://pubmed.ncbi.nlm.nih.gov/37082897/"
+    ],
+    "result": "Spec audit, not a clinical solution: HLTH-20575's catalog statement is generic boilerplate ('Peer-reviewed open frontier (2020, 11 citations)... Ready for anti-loophole formalization') with no baseline, dataset, endpoint, or implemented verifier (verifiers/pending/hlth-20575 does not exist). The source paper is a 2-patient case report, so there is no public baseline for any simulation to 'beat' — any solution claim here would invent its own baseline and reward-hack the spec. A Gemini Neon cross-check on 2026-11-30 identified no eligible randomized trial of omalizumab in chemotherapy desensitization (Hong et al. NCT02118987 was a nonrandomized single-arm pilot with no posted results, not an RCT) and no RCTs, systematic reviews, or meta-analyses published 2023-2026. This submission (revision 2, after an Astra 6.2 review of PR #1848) formalizes HLTH-20575 into a concrete benchmark (HLTH-20575-B1: pre-registered, placebo-controlled RCT of omalizumab as adjuvant in carboplatin rapid drug desensitization after a failed or breakthrough desensitization), with one patient-level endpoint, an exact CI interpretation rule, a scoring test from the source paper's own cases, and a dated, reproducible search record, grounded in a live Crossref / OpenAlex / ClinicalTrials.gov audit.",
+    "source_paper": {
+      "citation": "Sanchez-Morillas L, Casado Herraez A, Rubio-Perez M, Robledo Echarren T, Gonzalez Gutierrez ML, Cimarra M, Vazquez Cortes S, Cerecedo I, Fernandez-Rivas M. Usefulness of Omalizumab in Rapid Drug Desensitization in Patients With Severe Anaphylaxis Induced by Carboplatin: Open Questions. J Investig Allergol Clin Immunol. 2020;30(4):298-300. doi:10.18176/jiaci.0499",
+      "desensitisations": [
+        6,
+        4
+      ],
+      "drug": "carboplatin, grade 3 (Brown scale) IgE-mediated hypersensitivity",
+      "omalizumab_regimen": "300 mg single first dose, then 150 mg 7 days later and every 14 days; first RDD 24 hours after the second dose; continued every 2 weeks during cycles",
+      "patients": 2,
+      "tolerance": [
+        "No breakthrough reaction",
+        "Mild reaction (skin only, in all 4 cycles)"
+      ],
+      "type": "Case report / letter (3 pages), n=2, no control arm, no randomisation",
+      "what_it_does_not_contain": "No control group, no pre-specified endpoint, no dosing comparison, no statistical analysis, and no basis for a baseline that a simulation could beat.",
+      "pmid": "32101175",
+      "access": "Open access (CC BY-NC 4.0); no abstract published — PubMed lists 'No abstract available'",
+      "desensitization_protocol": "16-step rapid drug desensitization in the intensive care unit",
+      "authors_open_questions": "The authors state explicitly they do not know whether either patient would have tolerated RDD without omalizumab; the omalizumab dose was decided arbitrarily (asthma dosing is weight/IgE-based, urticaria dosing is 300 mg, and the 16-week aspirin-desensitization lead-in is impossible in chemotherapy); only 6 prior publications on omalizumab as a desensitization adjuvant existed at the time.",
+      "cycles": "10 total: patient 1 tolerated 6/6 with no reactions; patient 2 completed 4/4 with mild skin-only reactions (steps 12, 14, 16, 16)",
+      "dose_discrepancy": "The paper suggests 300 mg every 2 weeks, but the two patients actually received 300 mg once, then 150 mg 7 days later and every 14 days thereafter"
+    },
+    "title": "Usefulness of Omalizumab in Rapid Drug Desensitization in Patients With Severe Anaphylaxis Induced by Carboplatin: Open Questions",
+    "search_methodology": {
+      "claim": "We identified no eligible randomized trial of omalizumab in chemotherapy rapid drug desensitization.",
+      "databases_and_queries_2026_11_30": [
+        "ClinicalTrials.gov API v2: query.cond=Omalizumab + query.intr=Desensitization (6 studies returned, 2026-11-30); NCT02118987 detail record (SINGLE_GROUP, allocation NA, enrollment 5, no resultsSection). Note: this query places omalizumab in the condition field and returns one page of 10, including food-allergy studies — it is a screen, not an exhaustive search.",
+        "PubMed / OpenAlex / Crossref: DOI 10.18176/jiaci.0499 and title searches for omalizumab + chemotherapy desensitization (2026-11-30).",
+        "Gemini Neon literature cross-check (2026-11-30): PubMed/PMC/Embase-style sweep for 2023-2026 RCTs, systematic reviews, and meta-analyses; found none — highest-level 2023-2026 studies are the Bulut 2025 cohort, Grover 2024 series, and Prieto-García 2023 series.",
+        "Astra 6.2 primary-source cross-check (2026-11-30): registry record + conference abstract for NCT02118987; confirmed no posted results and no randomized carboplatin-specific trial in the sources searched."
+      ],
+      "eligibility_criteria": "Randomized controlled trial, human patients, omalizumab as adjuvant to rapid drug desensitization for chemotherapy (any chemotherapeutic), with a clinical reaction outcome. Single-arm pilots, case series, case reports, and retrospective cohorts are not eligible.",
+      "limitation": "Absence is stated as 'identified no eligible trial' under the searches above, not as a proof that no such trial exists anywhere."
+    }
+  },
+  "artifact_file": "artifacts/cmcalebm-blip-spec-audit-hlth-20575/audit-hlth-20575-results.json",
+  "proof_file": "artifacts/cmcalebm-blip-spec-audit-hlth-20575/audit-hlth-20575.py",
+  "spec_issue": {
+    "loophole": "HLTH-20575 has three structural specification failures: (1) Empty verifiable core - its catalog statement is generic boilerplate with no question, baseline, dataset, endpoint, or implemented verifier (verifiers/pending/hlth-20575 does not exist), so any simulation that invents its own baseline and beats it could claim a full solution; (2) Evidence-base mismatch - the source paper is a 2-patient uncontrolled case report (JIACI 2020;30:298-300), and the only prospective trial (Hong et al., NCT02118987, n=5) was an open-label, nonrandomized Phase 1 single-arm pilot (registry-verified: SINGLE_GROUP, allocation NA, enrollment 5) with NO results posted on the registry and one dropout after a cytokine storm-like reaction, and we identified no eligible randomized trial at all, so a simulation calibrated to these numbers can produce any desired effect by choosing its assumptions; (3) Taxonomy misfiling under Dermatology (OpenAlex primary topic: Drug-Induced Adverse Reactions) plus heterogeneous omalizumab regimens across the literature, so there is no standard intervention, comparator, or outcome to benchmark against. The audit also names the setting gap (first RDD after anaphylaxis vs RDD after breakthrough reactions must not be pooled) and the dose gap (the paper suggests 300 mg every 2 weeks but its patients received 300 mg once then 150 mg).",
+    "proposed_fix": "Reclassify from Dermatology to Allergy and Clinical Immunology and formalize as benchmark HLTH-20575-B1: pre-registered, double-blind, placebo-controlled RCT in adults with grade 3 IgE-mediated carboplatin hypersensitivity who failed standard rapid drug desensitization or had a severe breakthrough reaction; intervention fixed omalizumab 300 mg 14 and 7 days before the first scheduled RDD after randomization, then 1 day before each cycle, versus placebo. Primary endpoint: proportion of randomized patients receiving the full planned carboplatin dose at their first scheduled RDD after randomization without a moderate or severe breakthrough reaction (Brown scale) through a fixed window (infusion start through 24 hours after infusion end), blinded adjudication; report any-grade reactions, severe reactions, rescue treatment, and full-dose completion separately. Two scores kept separate: conduct (trial run and analyzed as registered, auditable data, reproducible analysis code) and efficacy. Efficacy interpretation rule, fixed before enrollment with a 25-point clinically meaningful difference: SUPPORTED if the entire 95% CI for the absolute difference lies at or above +25 points; RULED OUT for that magnitude if the entire CI lies below +25 points; UNRESOLVED otherwise. Scoring test: patient 2 cycle 1 (full dose, mild skin reaction) must score completed=yes, reaction-free=no, without-moderate-or-severe=yes; aggregate calibration 10/10 completed, 6/10 reaction-free. First-RDD-after-anaphylaxis is a separate benchmark B2, not pooled. Explicitly reject case reports, uncontrolled series, simulations that invent their own baseline, retrospective reviews without a control arm, and IgE or skin-test surrogates without the clinical endpoint."
+  },
+  "references": [
+    "https://doi.org/10.18176/jiaci.0499",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8667670/",
+    "https://clinicaltrials.gov/study/NCT02118987"
+  ]
+}
