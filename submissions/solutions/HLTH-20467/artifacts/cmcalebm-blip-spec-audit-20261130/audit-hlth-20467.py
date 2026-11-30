@@ -192,6 +192,14 @@ Findings (machine-checked by this script):
       (R = N_patients / N_episodes); and records Hazlehurst 2024's 62% ED
       sensitivity as an upper bound (0 missed cases assumed outside the 103
       reviewed records).
+  F28. Revision 7 (external review of the rev 6 PR body): corrects the
+      ATIH pilot's PMC source from 'marked retracted and replaced' to a
+      replacement commentary (PMC12208713, replacing retracted qxaf037);
+      all other changes are PR-body presentation (summary/count fixes,
+      the 1/24 example grounded in the Success criterion,
+      verification-tier reclassification and deduplication, an AnaBench
+      version-label alignment, an encounter-level n_eff clarification,
+      a tightened positivity statement, and formatting fixes).
 
 Manual source-paper findings (NOT machine-checked by this script):
   M1. The paper is a critical review / perspective, not a trial; it proposes no
@@ -237,7 +245,7 @@ import sys
 import urllib.request
 from fractions import Fraction
 
-SCRIPT_REVISION = 7
+SCRIPT_REVISION = 8
 PINNED_COMMIT = "b85742e2961a36d117d7f582c92b353e4e8127ad"
 CATALOG_CITED_BY = 106
 SNAPSHOT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -861,7 +869,7 @@ RANK2_SPEC = {
     # science. The scientific falsifier is now adjudicator agreement on
     # 4A84 subcodes/severity postcoordination, or NLP failing to beat the
     # automated WHO crosswalk. The no-public-dataset point and the ATIH
-    # pilot's retracted source are logistical gates. The falsifier field
+    # pilot's replacement-commentary source are logistical gates. The falsifier field
     # is kept as the scientific falsifier for backward compatibility.
     "falsifier": ("Blinded dual-adjudicator inter-rater agreement on "
                   "ICD-11 4A84 subcodes and severity postcoordination falls "
@@ -883,9 +891,9 @@ RANK2_SPEC = {
                         "2 ground truth depends on a bespoke hospital "
                         "partnership. The only named pilot (France ATIH "
                         "10-hospital double-coding, ~10,000 stays) is "
-                        "reported in a commentary marked retracted and "
-                        "replaced, so it needs a second source before it is "
-                        "treated as established."),
+                        "reported in a replacement commentary (PMC12208713, replacing "
+                        "retracted qxaf037), so it still needs a primary "
+                        "ATIH source before it is treated as established."),
 }
 
 RANK3_SPEC = {
@@ -1934,7 +1942,7 @@ def run_fixture_tests():
     # is now adjudicator agreement on 4A84 subcodes/severity
     # postcoordination (kappa < 0.60) or NLP failing to beat the automated
     # WHO ICD-10-to-ICD-11 crosswalk. The no-public-dataset point and the
-    # ATIH pilot's retracted source are logistical gates.
+    # ATIH pilot's replacement-commentary source are logistical gates.
     check("rank2_falsifier_is_scientific",
           RANK2_SPEC["falsifier"] == RANK2_SPEC["scientific_falsifier"]
           and "kappa < 0.60" in RANK2_SPEC["falsifier"]
@@ -1946,10 +1954,16 @@ def run_fixture_tests():
           "No publicly accessible" in RANK2_SPEC["logistical_gate"]
           and "natively coded in ICD-11" in RANK2_SPEC["logistical_gate"]
           and "ATIH" in RANK2_SPEC["logistical_gate"]
-          and "second source" in RANK2_SPEC["logistical_gate"])
+          and "primary ATIH source" in RANK2_SPEC["logistical_gate"])
     check("rank2_gate_not_in_falsifier",
           "ATIH" not in RANK2_SPEC["scientific_falsifier"]
           and "retracted" not in RANK2_SPEC["scientific_falsifier"])
+    check("rank2_gate_names_replacement_commentary",
+          "replacement commentary" in RANK2_SPEC["logistical_gate"]
+          and "PMC12208713" in RANK2_SPEC["logistical_gate"]
+          and "qxaf037" in RANK2_SPEC["logistical_gate"]
+          and "marked retracted and replaced"
+          not in RANK2_SPEC["logistical_gate"])
     check("rank2_falsifier_still_present",
           bool(RANK2_SPEC["falsifier"]))
 
