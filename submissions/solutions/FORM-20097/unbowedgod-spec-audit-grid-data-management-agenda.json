@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20097",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "date": "2026-11-30",
+  "summary": "Source-verified audit. The full text (HAL inria-00473481) is a 2007 research-agenda survey. It names eight techniques that require further research and contains no conjecture, bound or formal model, so a formal or exact numeric claim would be about a problem chosen by the contributor. The audit isolates the three sentences that use the word open and proposes a checkable replacement for the one that admits a model.",
+  "references": [
+    "https://doi.org/10.1007/s10723-007-9081-9",
+    "https://inria.hal.science/inria-00473481"
+  ],
+  "spec_issue": {
+    "loophole": "Section 4 lists schema management, data source discovery, query processing, load balancing, replication and caching, workflow management, autonomic data management, and data security and privacy as techniques that 'require further research'. The paper gives no system model (failures, churn, synchrony, adversary), no cost model and no target guarantee for any of them, and Section 5 asks for extensive experimentation to learn which P2P techniques suit which applications. The word open is attached to only three sentences: processing workflows in a Grid is 'an open issue', enforcing intellectual property rights on data contents is 'an open issue', and 'an open problem is the automatic definition and allocation of data replicas to deal with load increases'. None is a statement that can be true or false. A contributor could formalize any textbook fact, such as quorum intersection, a consistency and availability trade-off, or logarithmic DHT routing (which the paper itself recalls as known), and present it as a solution. The summary that no single P2P architecture dominates is a qualitative conclusion of the authors, not an open question. The catalog's exact_numeric_verifier adapter therefore has no input, no reference value and no success condition.",
+    "proposed_fix": "Mark the entry as a survey and split off one formal child problem, replica allocation under load increase. Input: a connected graph with positive integer edge costs, node capacities, a catalog of unit-size items, at most k replicas per item, an integer cost D for creating or moving one replica, and an online sequence of read and write requests. A read pays the distance to the nearest replica that has capacity left; a write pays the total cost of a minimum tree joining the writer and all replicas of the item. Node arrivals and departures are part of the sequence, with at most f departures between consecutive requests. Ask for upper and lower bounds on the competitive ratio, deterministic and randomized, as a function of the number of nodes, k, f and D. For a lower bound, the verifier replays the adversary exactly against the named algorithm and computes the offline optimum by dynamic programming on small instances. For an upper bound, require a Lean proof of the potential-function inequality for every step. Bounds already implied by known file allocation and k-server results must be cited and do not count. Workflow scheduling needs its own fixed task graph, machine and cost model. Security and intellectual property enforcement need a stated adversary and a security definition before any formal claim is accepted."
+  }
+}
