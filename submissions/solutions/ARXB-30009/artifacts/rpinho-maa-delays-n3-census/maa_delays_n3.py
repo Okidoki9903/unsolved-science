@@ -400,6 +400,10 @@ def validate():
         if e[2] is not None:
             assert good == e[2], (k, good)
     assert n2 == 4   # the paper's "sole" 2-variable MAA network, up to the 4 parity changes
+    # Example 4 (Appendix A.3, Fig. A1): 6 of 9 single delays fail, 3 of them blocked by unreachability
+    # (C->A and its rotations); the 3 self-edges clear it. m = 1, d = 3.
+    code4 = int(E4[0]) | (int(E4[1]) << 8) | (int(E4[2]) << 16)
+    assert tuple(int(v) for v in analyze(code4)) == (1, 3, 9, 6, 3, 3)
     return {k: {"maa": int(v[0]), "min_delays": int(v[1][0]), "working_edge_sets": int(v[1][1]),
                 "edges": int(v[1][2])} for k, v in rows.items()} | {"two_variable_networks_with_MAA": int(n2)}
 
