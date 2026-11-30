@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20661",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "A 2019 review abstract links populist voting to economic shocks and to party strategy. The proposed test separates voter demand from party supply.",
+  "spec_issue": {
+    "loophole": "The abstract concerns the rise of populism in Europe. It argues that the simultaneity of macro-economic shocks from the financial crisis, globalization and technological change increased inequality between skill and income groups. This in turn increased the demand for populist policies among those on the losing side of economic development. Immigration and austerity policies exacerbated perceived distributional conflict. The abstract then says economics alone is not sufficient to explain the large increases in populist support. It names culture and the individual voter's decision as further factors. It also says populist parties are particularly successful in developing strategies to attract voters anxious about current and future economic developments. The catalog line does not say which channel a new result should isolate: a change in who is economically exposed, or a change in how well parties convert economic anxiety into votes.",
+    "proposed_fix": "Restrict to elections in which a populist party is on the ballot. Hold each voter's exposure to the shocks fixed, for example by skill and income group and by local trade or automation exposure. Then ask whether the probability of a populist vote is higher where the populist party campaigns on economic anxiety than where it campaigns mainly on other themes. Parties may choose that message where anxiety is already high. So use variation in campaign emphasis that is not set in response to local demand, or control for pre-campaign measures of anxiety. A campaign-emphasis gradient at fixed exposure would bear on the abstract's party-strategy channel. It would not test the cultural channel the abstract also names, so it addresses only part of the claim that economics alone is insufficient. Constructed illustration: take two equally exposed low-skill voters in regions hit by the same shock. Each region has a populist party on the ballot, but only one region's party runs an economic-anxiety campaign. Similar populist vote rates would suggest that campaign emphasis adds little beyond exposure. A higher rate only where the party ran that campaign would suggest strategy carries weight of its own, provided the campaign choice did not follow pre-existing differences in anxiety."
+  },
+  "artifact_file": "artifacts/davegoldblatt-populist-demand-vs-party-strategy/source_check.py",
+  "references": [
+    "https://openalex.org/W3094661317",
+    "https://EconPapers.repec.org/paper/agzwpaper/1901.htm"
+  ]
+}

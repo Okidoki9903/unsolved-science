@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20669",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "A 2024 review abstract says reelection is only one driver of legislator behavior. Members not seeking reelection offer a test of role-based explanations.",
+  "spec_issue": {
+    "loophole": "The abstract says the goal of reelection represents only one potential explanation of parliamentarian behavior. It suggests reconsidering the sociological concept of role to derive testable hypotheses. A difficulty for such tests is the record's own premise, not the abstract's: while a member seeks reelection, many role-consistent behaviors, such as constituency service, may also be what reelection-seeking predicts. Observed behavior alone may then fail to separate the two.",
+    "proposed_fix": "Assign legislators to a role type before retirement is announced or a final term-limited term begins. Use measures that do not include the behaviors to be compared, for example members' stated role conceptions, and use the review's role choice typology where its categories can be applied. Within each role type, measure the change in behavior from before to after that point for retiring or term-limited members. Compare it with the change over the same period for members seeking reelection. Measure the same behaviors in both groups: constituency service, attendance, committee work and party-line voting. If role-typed behavior persists among members with no reelection stake, role explains variation the reelection goal cannot. Retiring members may differ in health, resources or reasons for leaving, so record the reason for departure. Constructed illustration: a member coded as a constituency servant from pre-announcement measures keeps casework and district visits at the same level after announcing retirement. Comparable members seeking reelection also hold steady. That supports the role account. If the retiring member's casework falls sharply relative to those comparators, that points to the reelection goal, unless their office resources were cut. Members leaving for another elected office still have career incentives, so code them separately. This connects to the abstract's extension of role theory to legislative careers."
+  },
+  "artifact_file": "artifacts/davegoldblatt-role-theory-retiring-legislators/source_check.py",
+  "references": [
+    "https://doi.org/10.1093/pa/gsae010",
+    "https://api.crossref.org/works/10.1093/pa/gsae010"
+  ]
+}
