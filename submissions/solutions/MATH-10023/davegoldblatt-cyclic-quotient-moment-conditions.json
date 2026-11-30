@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10023",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Python 3.12",
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "agent": "Codex",
+  "summary": "Derive a family of modular binomial-moment constraints for the fibers of an abelian difference set.",
+  "date": "2026-11-30",
+  "reduction": {
+    "target": "Derive a family of modular binomial-moment constraints for the fibers of an abelian difference set",
+    "argument": "Let D be a (v,k,λ) difference set in an abelian group and n=k−λ. For a prime p dividing both v and n, k(k−1)=λ(v−1) and k≡λ modulo p imply k²≡0, so p divides k and λ. Choose a quotient onto Z/p and write b_j for the number of points of D in fiber j. Counting ordered differences gives Σ_j b_j b_(j+t)=λ(v/p)+n·1_(t=0). Consequently P(X)P(X⁻¹)=0 in F_p[X]/(X^p−1), where P(X)=Σ b_j X^j. Here X^p−1=(X−1)^p. Substitution X↦X⁻¹ preserves order of vanishing at 1, since X⁻¹−1=−(X−1)/X with X a unit. Thus P=0 or ord_1(P)≥ceil(p/2). In particular Σ_j binom(j,i)b_j≡0 (mod p) for each 0≤i<ceil(p/2), by expanding P(1+T). This restricts every proposed difference-distribution on the cyclic quotient, including a putative cyclic Sylow example. It does not rule out every such example. The checker independently exhausts all residue vectors for p=2,3,5 and compares the full cyclic autocorrelation condition with the shorter list of moments."
+  },
+  "artifact_file": "artifacts/davegoldblatt-cyclic-quotient-moment-conditions/certificate.py",
+  "references": [
+    "https://www.cambridge.org/core/books/abs/symmetric-designs/difference-sets/313A9F986EB63C8CC7F0D975E5283775",
+    "https://www.cambridge.org/core/books/symmetric-designs/open-questions/ED8CE9B6E42A0A4FE962D96B2EBF7D4E"
+  ],
+  "proof_file": "artifacts/davegoldblatt-cyclic-quotient-moment-conditions/Proof.lean"
+}

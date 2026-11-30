@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21864",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Theorem 6: in Gödel variant 2 and Scott's variant with Ax1Gen, Th3, necessary existence and modal collapse hold with no frame condition, without nominals.",
+  "spec_issue": {
+    "loophole": "The catalog presents the Notes' questions as an open frontier, but the paper answers them. Theorem 6 (PDF p.9) and the summary table (PDF p.26) record Questions 1 and 3 as holding already in K under the conjunction axiom Ax1Gen, so what remains is verification, not an open problem.",
+    "proposed_fix": "Reproduce Theorem 6(a)-(b) (PDF p.9) for variant 2 and for Scott's variant with Ax1Gen, with no condition on the accessibility relation. First derive that an actual God-like being exists at every world (Theorem 4, from Ax1Gen, Ax2a and Ax4; Theorem 5 uses A1 and A2 instead). Then derive Th3 (possible existence implies necessary existence), Th5/T3, and the collapse 'phi implies necessarily phi' for every phi, using additionally only Th1 (resp. T2). Success is a derivation in which every substituted term lies in the modal object language, with no nominal or satisfaction operator. Part (c), OneWorld (if w accesses v then v = w), must be excluded from the hybrid-free claim. Its proof applies the collapse to the nominal 'lambda u. u = w', so it is a statement about the embedding's models, and a submission certifying (c) as nominal-free is rejected."
+  },
+  "artifact_file": "artifacts/davegoldblatt-goedel-variant2-theorem-6-hybrid-free-collapse/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.2609.36279",
+    "https://arxiv.org/pdf/2609.36279"
+  ]
+}
