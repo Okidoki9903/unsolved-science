@@ -6,7 +6,7 @@ The standard statement takes f monic, or concludes f = c(X−r)ᵈ with c ≠ 0.
 
 ## Degree-four regression cases
 
-Over an algebraically closed field the exceptions to the normalized degree-four statement using Hasse derivatives are exactly the characteristics 3, 5 and 7. This is a known result of Draisma and de Jong. Here is an independent short elimination useful for validating the normalization.
+Over an algebraically closed field the exceptions to the normalized degree-four statement using Hasse derivatives are exactly the characteristics 3, 5 and 7. Use the published calculation together with the authors’ correction. The correction explicitly adds the prime 5 when the centered quartic has zero linear coefficient. [Draisma and de Jong, erratum to Theorem 7](https://math-unibe.ch/jdraisma/publications/erratumcasasalvero.pdf) Here is an independent short elimination useful for validating the normalization.
 
 When the characteristic is not 2, translate the common root of the monic quartic and its third Hasse derivative to zero. The latter has leading coefficient 4, so the translated cubic coefficient and constant term vanish. Write f = X⁴+aX²+bX. The two other Hasse derivatives are 4X³+2aX+b and 6X²+a.
 
