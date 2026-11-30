@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20128",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib 4.36.0",
+    "Python 3"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Disproves Vempala’s 2010 Conjecture 26. A finite convex partition of each product exponential law or uniform simplex in dimension 2n amplifies mean largest conditional variance by at least H(2n)^2/6.",
+  "proof_file": "artifacts/aghilliotti-convex-partition-variance/SOLUTION.md",
+  "artifact_file": "artifacts/aghilliotti-convex-partition-variance/verify.py",
+  "payload": {
+    "theorem": "For every n ≥ 1 there is a partition of R^(2n) into n convex Borel cells whose average largest conditional variances for either independent rate-one exponentials or the compact uniform simplex is at least H(2n)^2/6 times the largest unconditional variance, where H(m) is the mth harmonic number. This contradicts any universal bound.",
+    "scope": "The written proof identifies the actual product and uniform simplex laws by changes of variables. Lean checks that the finite cells form a convex partition, the exact split and gamma moments, and an unbounded log-squared lower bound. The exact rational replay checks independent product and simplex integrations in 32 even dimensions.",
+    "prior_work": "Brosse and the Numina Collaboration, Chapter 22, use the same fixed-pair split identity for a different fixed-frame resampling statistic. The counterexample addresses Vempala’s stronger convex-partition conjecture and does not contradict ordinary KLS. Same-ID #1803 audits earlier Theorems 15–16."
+  },
+  "references": [
+    "https://doi.org/10.4230/LIPIcs.FSTTCS.2010.42",
+    "https://drops.dagstuhl.de/storage/00lipics/lipics-vol008-fsttcs2010/LIPIcs.FSTTCS.2010.42/LIPIcs.FSTTCS.2010.42.pdf#page=13",
+    "https://human-ai-mathematics.github.io/kls-conjecture-search/conditional-fiber-frame/",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1803"
+  ]
+}
