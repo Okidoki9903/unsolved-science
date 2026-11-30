@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20739",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0 with pinned Mathlib",
+    "Python 3 exact rational arithmetic"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Proves all four signs conjectured in Problem 3 for the partition power-product coefficients. For k≥1, n(8k)>0 while n(8k+2), n(8k+4), and n(8k+6) are all negative.",
+  "payload": {
+    "source_question": "Alkauskas, arXiv:1609.09842, Problem 3, p. 3. For the uniquely defined coefficients in ∏(1+n_k x^k)=∏(1−x^k)⁻¹, are n(8k+2), n(8k+4), and n(8k+6) negative and n(8k) positive for every k≥1?",
+    "scope": "Complete proof of the four explicit sign assertions. The paper also invites exploration of other arithmetic properties.",
+    "method": "Group the exact divisor recurrence by the power of two in the index. Normalize the odd parts and use a geometric series to bound contributions from proper divisors. Uniform induction gives all unbounded parameter cases from finitely many exact inequalities.",
+    "verification": "Lean theorem PartitionSigns.problem_three proves all four exact sign assertions from the corresponding normalized divisor recurrence. Lean checks the uniform induction, divisor and tail bounds, finite inequalities, and signs without asserted auxiliary hypotheses. The accompanying manuscript gives the derivation of the recurrence from the defining power product and credits the original recurrence. A separate Python exact arithmetic verifier evaluates the finite caps and small cases.",
+    "prior_scope": "The recurrence is credited to Alkauskas's 2008/2009 paper. OEIS A220420 still lists the 2016 sign conjecture. Open #1840 is a source audit of the distinct Problem 7."
+  },
+  "artifact_file": "artifacts/aghilliotti-partition-signs-lean/proof.md",
+  "proof_file": "artifacts/aghilliotti-partition-signs-lean/PartitionSigns.lean",
+  "references": [
+    "https://arxiv.org/pdf/1609.09842#page=3",
+    "https://arxiv.org/pdf/0801.0805",
+    "https://oeis.org/A220420",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1840"
+  ]
+}
