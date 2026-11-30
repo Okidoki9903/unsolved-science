@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20608",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit of SOC-20608 (Moulin, Cost Sharing in Networks: Some Open Questions, IGTR 15(2), 2013). The entry states no open question, its source abstract is programmatic, and its benchmark criterion names no metric or baseline. A Lean-checked three-agent capacity network shows that the only phenomenon the abstract names, an empty Stand Alone core, has an elementary witness and so cannot serve as the target.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/unbowedgod-empty-stand-alone-core/EmptyStandAloneCore.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement is generic boilerplate. The source abstract says work on network cost sharing has concentrated on the Stand Alone core, has ignored combinatorial problems where that core can be empty, and that there is room for an axiomatic theory, with the computational complexity of optimal solutions as an obstacle. That is a research programme with no decidable statement: no problem class, axioms, cost-sharing rule or complexity question is fixed, and 'objectively beating the public baseline' names no baseline. A submission could therefore present an empty-core network as a breakthrough. The attached Lean file shows how cheap that is: with parallel links of cost 1 and capacity 2, three agents have cost(S)=ceil(|S|/2), proved to be the true minimum (cost_isLeast) and subadditive (cost_subadditive), yet each pair pays at most 1, forcing a total of at most 3/2 < 2 (core_empty). Emptiness also depends on unstated modelling choices such as capacities or undemanded nodes, so contradictory-looking results could both be filed. The full text was not openly available to us (the author's repository record lists no full text), so this audit does not speak for the specific questions in its body.",
+    "proposed_fix": "Replace the statement with one or more named questions quoted from the paper's body, each fixing: (1) the network problem class, including source, demands, capacities and whether undemanded nodes are allowed; (2) the domain of cost data; (3) the exact axioms and the cost-sharing rule sought, or the impossibility to be shown; (4) any computational restriction, e.g. a rule computable in polynomial time although the optimum is NP-hard. Switch the verifier from docker_benchmark to formal proof review. State explicitly that exhibiting an empty or nonempty Stand Alone core for a single instance does not count. If the body has no such statement, archive the entry as a survey."
+  },
+  "references": [
+    "https://doi.org/10.1142/S021919891340001X",
+    "http://eprints.gla.ac.uk/82184/"
+  ]
+}
