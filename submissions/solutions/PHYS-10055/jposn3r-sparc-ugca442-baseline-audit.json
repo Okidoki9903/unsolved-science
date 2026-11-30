@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10055",
+  "contribution_type": "spec_audit",
+  "github_handle": "jposn3r",
+  "models_or_engines": ["Codex (exact runtime model identifier unavailable)", "CPython 3.9.13", "matplotlib 3.9.4"],
+  "agent": "Codex; separate AI author and independent AI reviewer",
+  "summary": "Provide a hash-pinned, eight-point reproduction of the UGCA 442 rotation-curve baseline in Lelli et al. (2016), Figure 5 lower-right, and propose an empirical acceptance protocol for PHYS-10055. The current zero-approximation formal/numeric criterion supplies neither a dataset nor a physical-model comparison. Source-table agreement is within stated rounding tolerances. This reproduces known data and is a specification audit, not a solution of the galaxy rotation problem or new evidence distinguishing dark matter from modified gravity.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jposn3r-ugca442-baseline/repro.json",
+  "proof_file": "artifacts/jposn3r-ugca442-baseline/README.md",
+  "spec_issue": {
+    "loophole": "PHYS-10055 asks whether dark matter explains galaxy rotation, but its acceptance criterion is formal proof or exact numeric verification with zero approximation; its referenced verifiers/pending/phys-10055 path does not exist and no verifier is registered. A contributor could call a lookup table V_model(r_i)=V_observed(r_i) an exact zero-residual verification, or prove arithmetic identities about those numbers, while testing no physical explanation. Conversely, public data have finite precision and observational uncertainties, so exact equality is the wrong empirical criterion. This artifact demonstrates a bounded alternative using a named published figure, fixed parameters, pinned public inputs, and explicit source-rounding tolerances.",
+    "proposed_fix": "Keep the parent question open and replace the criterion with: 'Empirical claims must identify and hash the public sample; state the physical model, units, distance/inclination treatment, stellar mass-to-light ratios, gas convention, uncertainty/covariance model and selection rules; compare preregistered predictions or fits against a named baseline and held-out evaluation with an explicit statistic and tolerance; supply pinned code/environment and a rerun command; require independent reproduction and domain review. Reproducing a published curve is a baseline contribution, not a resolution of the parent question.' As a proposed first baseline (not an existing registered milestone), reproduce UGCA 442 in SPARC 2016 Figure 5 at its eight tabulated radii using Eq. 2, U_disk=0.5, U_bulge=0.7, D=4.35 Mpc and i=64 degrees. Require raw radius/table agreement within 0.0051 kpc and velocity-column agreement within 0.051 km/s of printed Table 2, and Vbar agreement from rounded Table 2 within 0.1 km/s. These are numerical reproduction tolerances, not observational significance cutoffs. Full model discrimination needs a broader sample and nuisance-parameter assessment."
+  },
+  "references": [
+    "https://doi.org/10.3847/0004-6256/152/6/157",
+    "https://astroweb.case.edu/ssm/papers/AJv152n157.pdf",
+    "https://astroweb.case.edu/SPARC/",
+    "https://astroweb.case.edu/SPARC/Rotmod_LTG.zip",
+    "https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt",
+    "https://ui.adsabs.harvard.edu/abs/2000AJ....120.3027C/abstract",
+    "https://github.com/Okidoki9903/unsolved-science/issues/23"
+  ]
+}
