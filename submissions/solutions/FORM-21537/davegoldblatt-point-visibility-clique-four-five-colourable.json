@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21537",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Open Problem 4 of Ghosh–Goswami: show every point-set visibility graph with clique number at most 4 is 5-colourable.",
+  "spec_issue": {
+    "loophole": "The catalog entry only repeats the survey title and names no problem, although the paper lists many separate ones. Open Problem 4 (Section 2.2, PDF p.6) is a specific colouring statement with a fixed clique bound and a fixed colour bound.",
+    "proposed_fix": "Let P be a finite set of points in the plane, collinearities allowed, and let G be its visibility graph: two points are adjacent exactly when the segment joining them contains no other point of P. Following Open Problem 4 (PDF p.6), prove that clique number ω(G) ≤ 4 forces chromatic number χ(G) ≤ 5. Success is a proof valid for every finite point set, or an explicit point set with ω(G) = 4 whose visibility graph is verified to need 6 colours. The survey's Figure 6(a) point set has ω = 4 and needs 5 colours, so a claimed bound of 4 colours is rejected. Pfender's Lemma 3 gives point sets with ω = 6 and arbitrarily large χ, so any argument that would also apply at ω = 6 must be wrong."
+  },
+  "artifact_file": "artifacts/davegoldblatt-point-visibility-clique-four-five-colourable/source_check.py",
+  "references": [
+    "https://doi.org/10.1145/2543581.2543589",
+    "https://arxiv.org/pdf/1012.5187"
+  ]
+}

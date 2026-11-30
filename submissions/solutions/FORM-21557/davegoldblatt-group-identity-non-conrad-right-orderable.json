@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21557",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Comment 2.35: is there a right-orderable group satisfying a group identity that admits no Conrad right order? Amenable groups are ruled out.",
+  "spec_issue": {
+    "loophole": "The catalog entry states no problem, and the survey's lists include items already answered in the text (for example 2.21 and 2.22). The comment on Problem 2.35 (PDF page 16) isolates a residual question: no right-orderable group satisfying a group identity is known to fail Conrad right-orderability.",
+    "proposed_fix": "A right order on a group is Conrad if 1 < f < g implies f g^m f^{-1} > g for some positive integer m (p. 10; m = 2 always suffices). Following the comment on 2.35 (p. 16), either construct a right-orderable group G satisfying a nontrivial group identity such that no right order on G is Conrad, or prove every right-orderable group satisfying such an identity admits a Conrad right order. A construction must state the identity, prove right-orderability, and show every right order on G has a pair f, g violating the Conrad condition. Any amenable candidate is rejected, since every right-orderable amenable group is Conrad right-orderable (Witte Morris [72]); a counterexample must be a non-amenable group satisfying an identity. Exhibiting one non-Conrad right order on G is also insufficient, because the property requires that no right order on G is Conrad."
+  },
+  "artifact_file": "artifacts/davegoldblatt-group-identity-non-conrad-right-orderable/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.0906.2621",
+    "https://arxiv.org/pdf/0906.2621"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21599",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Lyapin Notebook Problem 5.3: does every periodic commutative semigroup embed in the power semigroup over a periodic Abelian group?",
+  "spec_issue": {
+    "loophole": "The catalog files this algebra collection under algorithms and names no problem. Problem 5.3 (PDF page 14, Bershadsky–Kublanovsky) is a specific yes/no embedding question, and the paper records partial positive cases from [3].",
+    "proposed_fix": "Input: a periodic commutative semigroup S. Decide Problem 5.3 (PDF page 14): does there always exist a periodic Abelian group G and an injective homomorphism from S into the power semigroup over G, in the sense of the paper's Section 5? Success is a construction of G and the embedding valid for every such S, or one explicit periodic commutative semigroup (necessarily non-regular, given the cited result) with a proof that no periodic Abelian G admits such an embedding. A regular commutative semigroup cannot serve as a counterexample, because the paper states the answer is yes for all of them. Dropping the hypotheses on S is also excluded, since the paper notes that not every semigroup embeds in the power semigroup over a periodic group. The open content is therefore the periodic, commutative, non-regular case."
+  },
+  "artifact_file": "artifacts/davegoldblatt-periodic-commutative-into-power-semigroup/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.2604.04763",
+    "https://arxiv.org/pdf/2604.04763"
+  ]
+}
