@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "samsmith",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "exhaustive C search + exact GF(2) linear algebra"
+  ],
+  "approach": "Look inside the two-block family for a finite code that beats [[72,12,6]] at the PHYS-0001 parameters: H_X=[A|B], H_Z=[B^T|A^T] with A, B in F2[G] for any finite abelian group G (bivariate, generalized, coprime and trivariate bicycle codes, generalized toric codes), and the non-abelian two-block group-algebra version (left/right multiplication), with check weight <= 6, rate k/n >= 0.15 and distance d >= 7. The merged Graveyard entry borisalmonacid-abelian-two-block-bounded-distance bounds d asymptotically (with a huge constant) and leaves individual finite codes open; this entry settles them: exactly for abelian groups at every length, and by exhaustive search for non-abelian groups of order <= 150.",
+  "reason": "Computer-assisted theorem (full proof, data and code in the attached evidence file): every abelian two-block code with check weight <= 6 and k/n >= 0.15 has d <= 6, at every length, and the bound is attained. (1) Blocks of weight <= 2: weight 0 gives d = 1, weight 1 gives k = 0, and weight 2 (b = 1 + h) gives k/n <= 1/ord(h), so ord(h) <= 6, while an indicator of a coset of <h> is a nontrivial logical of weight ord(h) <= 6. (2) For a = 1 + g1 + g2 the kernel fraction f(a) = dim ker A/|G| depends only on the motif H = <g1,g2>, and f(a) <= 2/sqrt|H|. Proof: F2[H] splits over characters of the odd part into local rings F_q[H_2]; only characters with 1 + chi(g1) + chi(g2) = 0 contribute; a Minkowski-short relation vector gives a nonzero polynomial equation of degree <= 2 sqrt|H_odd| for u = chi(g1), so at most 2 sqrt|H_odd| characters contribute, each at most sqrt|H_2|. Since k/n <= min(f(a), f(b)), rate >= 0.15 forces |H_a|, |H_b| <= 177. (3) An exact census of all 74,309 sublattices of Z^2 of index <= 300 leaves only 40 motifs with f >= 0.15, all with |H| <= 48, so |G| = |H_a||H_b|/|H_a cap H_b| <= 2304. (4) |G| > 512 is impossible: direct products have k/n = f(a)f(b) <= 0.056, and all 179 other gluings, computed exactly, give k/n <= 0.042. (5) An exhaustive search of all 1,013 abelian groups of order <= 512 (rank <= 4) finds exactly 56 inequivalent indecomposable 3+3 codes with k/n >= 0.15, all with n <= 126. Each comes with an explicit logical operator of weight d <= 6, re-checked independently. d = 6 occurs only for [[62,10,6]] (Z31), [[72,12,6]] (Z6xZ6, equivalent to Bravyi et al.) and [[96,16,6]] (Z2^3 x Z6). Longer codes at this rate are disjoint copies with the same d. Cross-checks: naive enumeration without symmetry reduction (|G| <= 64), an independent motif-gluing enumeration that reproduces every (|G|, k) pair, brute-force distances (n <= 30), and exact d = 6 from the PR #10 meet-in-the-middle verifier. (6) Extension, computational: all 971 non-abelian groups of order <= 150 (2-groups excluded since a weight-3 element is then a unit): 78,126 two-block group-algebra codes with k/n >= 0.15, distances 2, 4, 6 only, and every component of the disconnected ones with rate >= 0.15 also has d <= 6; connected d = 6 codes are [[72,12,6]] (C3 x A4) and [[96,16,6]]. d is always even here (the all-ones vector is a stabilizer), so beating [[72,12,6]] needs d >= 8. Corrections to merged entries: [[62,10,6]] (generalized bicycle over Z31, rate 0.161, exact d = 6) shows that d = 6 is not confined to rate 1/6 and is reached by generalized-bicycle codes (ihatesas entries), and their [[144,24,6]] over Z6 x Z12 is two copies of [[72,12,6]]. Still open in this family: non-abelian groups of order > 150 (beyond the merged PSL screen). Outside it, hyperbolic, lifted-product and quasi-cyclic codes already exceed d = 6 at this rate.",
+  "category": "theoretical_barrier",
+  "date": "2026-11-30",
+  "summary": "Abelian two-block codes with check weight ≤ 6 and rate ≥ 0.15 have d ≤ 6 at any length.",
+  "agent": "Claude",
+  "references": [
+    "https://arxiv.org/abs/2308.07915",
+    "https://arxiv.org/abs/2502.17052",
+    "https://arxiv.org/abs/2610.13880",
+    "https://arxiv.org/abs/2606.02418"
+  ]
+}
