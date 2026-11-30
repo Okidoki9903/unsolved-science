@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20161",
+  "contribution_type": "solution",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Refutes the open conjecture of Fragouli and Soljanin that alphabets of size O(√N) suffice for linear network coding multicast with N receivers (Network Coding Fundamentals, Sect. 7.1.2; attributed to the FORM-20161 paper in arXiv:1901.01058). Lean proves: (1) for no constant C is every feasible rate-4 multicast network solvable over some field with at most C√N elements; (2) for every α < 2/3, alphabets of size O(N^α) do not suffice, via explicit networks with N ≤ 2(d+1)(12d+17)t^(3d+4)(log2 t + 1) receivers and no solution over any field with at most t^(2d+2) elements; (3) a network with 2^(k+1)+k receivers is unsolvable over the field with 2^k elements, so the sufficient condition q ≥ N is optimal up to a factor 2. Scope: scalar linear codes; the gap between N^(2/3) and N for the smallest alphabet, vector codes, security and cost questions stay open. The paywalled article itself was not read.",
+  "artifact_file": "artifacts/unbowedgod-sqrt-alphabet-conjecture-refuted-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-sqrt-alphabet-conjecture-refuted-lean4/AlphabetSize.lean",
+  "references": [
+    "https://doi.org/10.1007/s10623-015-0155-6",
+    "https://9p.io/who/emina/papers/NCF.pdf",
+    "https://arxiv.org/abs/1901.01058",
+    "https://arxiv.org/abs/1401.3075"
+  ],
+  "payload": {
+    "source_question": "Alphabet size for multicast with N receivers: is O(√N) sufficient for all networks? Fragouli and Soljanin, Network Coding Fundamentals (2007), Sect. 7.1.2, recorded as an open conjecture; attributed to the FORM-20161 article by Cai, Chrisnata, Etzion, Schwartz, Wachter-Zeh (arXiv:1901.01058, reference [11]).",
+    "answer": "False, both for the smallest field and for the threshold above which every field works. The smallest sufficient field size can be at least N^(4/7-o(1)) with 4 source symbols and N^(2/3-o(1)) in general; the threshold is linear in N.",
+    "theorems": [
+      "MulticastAlphabet.sqrt_conjecture_false",
+      "MulticastAlphabet.sqrt_conjecture_false_all",
+      "MulticastAlphabet.hard_network",
+      "MulticastAlphabet.two_thirds",
+      "MulticastAlphabet.char_two_network",
+      "MulticastAlphabet.linear_threshold"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20161/artifacts/unbowedgod-sqrt-alphabet-conjecture-refuted-lean4/AlphabetSize.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
