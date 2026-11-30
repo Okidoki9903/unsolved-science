@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30050",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0 with pinned Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Disproves Abate’s Open Problem 7. A finite superattracting germ can have a conical postcritical set and fail to be locally conjugate to its degenerate lowest homogeneous term.",
+  "payload": {
+    "source_question": "Marco Abate, Open problems in local discrete holomorphic dynamics, §3.2 OP7, printed p. 272. Does an analytic-cone postcritical set imply local holomorphic conjugacy to the lowest homogeneous term when that term is degenerate?",
+    "example": "F(z,w)=(z²,w³) has postcritical set zw=0 and first homogeneous term H(z,w)=(z²,0). The zero fiber of F is the origin, while the zero fiber of H is a line.",
+    "scope": "Negative answer to OP7 as stated. The original germ F is finite and dominant; the question permits any degenerate H. The example excludes even local topological conjugacy.",
+    "verification": "Lean theorem AbateCone.abate_op7 checks the actual complex analytic map, derivative, leading-degree decomposition, conical forward critical union, and failure of a locally injective germ conjugacy.",
+    "prior_scope": "Buff–Epstein–Koch’s adapted theorem retains both coordinate degrees and gives the model F. Abate–Raissy Proposition 1.2(iii) gives a formal normal-form family permitting the cubic tail. This entry answers the source’s ordinary leading-term conjugacy question. Existing #1721 is a specification audit."
+  },
+  "artifact_file": "artifacts/aghilliotti-degenerate-bottcher-cone/proof.md",
+  "proof_file": "artifacts/aghilliotti-degenerate-bottcher-cone/AbateCone.lean",
+  "references": [
+    "https://people.dm.unipi.it/abate/articoli/artric/files/10.1007_s13324-011-0017-y.pdf#page=14",
+    "https://arxiv.org/pdf/1107.4876v1#page=13",
+    "https://arxiv.org/abs/1104.2981",
+    "https://doi.org/10.3934/dcds.2013.33.1773"
+  ]
+}
