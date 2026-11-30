@@ -61,6 +61,28 @@ so μ′ ≡ 0. Then (TW) gives c w′ ≡ 0: either c = 0 or w is constant.
 (c) Do the same over one period. The boundary terms cancel by periodicity, and
 ∫_0^P v′ (g∗v) = 0 by the same argument with Fourier series. ∎
 
+## Systems (2.10) under detailed balance (part of Open Problem 52)
+
+For n species, u_{i,t} = d_i u_{i,xx} − (u_i Σ_j γ_ij (g∗u_j)_x)_x. Suppose there are weights a_i > 0
+with a_i γ_ij = a_j γ_ji (detailed balance; self-interaction γ_ii = 0 is allowed). Then every
+travelling wave (w_1, …, w_n)(x − ct) has c = 0, under the same assumptions as (a)–(c) for each
+species.
+
+Proof. With μ_i = d_i ln w_i − Σ_j γ_ij g∗w_j, each species satisfies −c w_i′ = (w_i μ_i′)′. If some
+species has different limits, integrating its equation gives c = 0 as in (a). Otherwise, multiply
+equation i by a_i μ_i, integrate and sum over i:
+
+    −c Σ_i a_i ∫ w_i′ μ_i = −Σ_i a_i ∫ w_i (μ_i′)².
+
+The entropy and constant terms on the left vanish as in (b), which leaves Σ_ij S_ij B_ij with
+S_ij = a_i γ_ij and B_ij = ∫ v_i′ (g∗v_j). Here B is antisymmetric: integrate by parts, and use that
+g is even. S is symmetric by detailed balance. So the sum is 0, every μ_i is constant, and c = 0. ∎
+
+Without detailed balance, for example pursuit–evasion with γ_12 > 0 > γ_21, the pairing does not
+vanish (check 5 in the script), so this argument says nothing. A short scan with self-attraction
+plus pursuit–evasion (top-hat, L = 20) gave irregular moving patterns but no clean constant-speed
+wave. We did not pursue it, and make no claim either way.
+
 ## Which standing waves can exist
 
 A standing pulse on the background u_∞ satisfies d (ln w − ln u_∞) = γ g∗v. Multiply by v and
@@ -97,6 +119,6 @@ Points 3 and 4 are on a torus and are numerical evidence, not proofs.
   this is not proved here.
 * A rigorous existence proof for standing pulses on ℝ (only computed on a torus), and the γ < 0
   top-hat case.
-* Open Problems 50–53 (delay, distributed delay, systems (2.10) and (2.11)). Systems (2.10) with a
-  non-symmetric interaction matrix γ_ij are not gradient flows, and travelling waves may well exist
+* Open Problems 50, 51, 53 (delay, distributed delay, system (2.11)), and Open Problem 52 for (2.10) without
+  detailed balance: those systems are not gradient flows, and travelling waves may well exist
   there.

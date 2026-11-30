@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "problem_id": "ARXB-30010",
-  "title": "Open Problem 49 (Wang & Salmaniw, arXiv:2201.09150): every travelling wave of the nonlocal aggregation model (2.9) with an even detection kernel has speed zero",
+  "title": "Open Problem 49 (Wang & Salmaniw, arXiv:2201.09150): every travelling wave of (2.9) with an even kernel has speed zero; same for system (2.10) under detailed balance",
   "entrypoint": {
     "script": "tw_speed_zero.py",
     "command": "python tw_speed_zero.py",
@@ -13,7 +13,7 @@
     "hardware": "CPU, under 1 GB RAM"
   },
   "random_seed": 2201091,
-  "deterministic_notes": "The proof is in proof.md. The script checks the two identities the proof uses (int v'(g*v) = 0 for even kernels, int w' mu = 0 for localized profiles) with FFT convolution for the top-hat, Gaussian and exponential kernels of (2.3), and shows the identity fails for a non-even kernel. It then runs the gradient flow (2.9) on a periodic grid (L = 20, N = 512, semi-implicit spectral, dt = 0.002, T = 1000) and checks that it settles on a nonconstant standing pulse (zero flux, fixed peak, conserved mass, sup w >= d/gamma), and that with gamma = -3 the Gaussian and exponential kernels return to the constant state. Random draws only in step 1 (seeded). The dataset entry is the source paper, which defines the model; the script reads no data.",
+  "deterministic_notes": "The proof is in proof.md. The script checks the two identities the proof uses (int v'(g*v) = 0 for even kernels, int w' mu = 0 for localized profiles) with FFT convolution for the top-hat, Gaussian and exponential kernels of (2.3), and shows the identity fails for a non-even kernel. It then runs the gradient flow (2.9) on a periodic grid (L = 20, N = 512, semi-implicit spectral, dt = 0.002, T = 1000) and checks that it settles on a nonconstant standing pulse (zero flux, fixed peak, conserved mass, sup w >= d/gamma), and that with gamma = -3 the Gaussian and exponential kernels return to the constant state. Step 5 checks the pairing identity for system (2.10) under detailed balance. Random draws only in steps 1 and 5 (seeded). The dataset entry is the source paper, which defines the model; the script reads no data.",
   "datasets": [
     {
       "name": "Wang & Salmaniw, Open problems in PDE models for knowledge-based animal movement via nonlocal perception and cognitive mapping, arXiv:2201.09150v3 (PDF)",
@@ -26,11 +26,11 @@
   "files": [
     {
       "path": "tw_speed_zero.py",
-      "sha256": "79e230ac41760d6dc5abcd2df90246af7f362010102bb5395f0a505db3ca05e7"
+      "sha256": "ee99d533af7d45de7dc29df3b9797b427360385ee589b3f7ec9e83d1cb0667f6"
     },
     {
       "path": "proof.md",
-      "sha256": "209d4cfa49b99eb76bc233f31c1031fb1e14732890cb4141c53bb75d34a3eba2"
+      "sha256": "2f9de1ff1a99afb9965724ec04edecf17150d0f4dfd0b9a59d1df174eb48f460"
     },
     {
       "path": "requirements.txt",
@@ -38,7 +38,7 @@
     },
     {
       "path": "results.json",
-      "sha256": "9c43717d9296b4d4bfef6ba8d6cd4fce98337ce22cdfc0391b7423ab3d705da2"
+      "sha256": "059b455a30bfbbc1170e4c873690f0354d0b2d02ef711b22e3701183898d3129"
     }
   ],
   "claimed_results": [
@@ -65,6 +65,11 @@
     {
       "metric": "standing pulse, Gaussian kernel, gamma=1.1: relative zero-flux residual",
       "value": 2.0442219580708612e-14,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "system (2.10): max relative pairing sum under detailed balance (all three kernels)",
+      "value": 7.135716516969602e-15,
       "output_file": "results.json"
     }
   ]

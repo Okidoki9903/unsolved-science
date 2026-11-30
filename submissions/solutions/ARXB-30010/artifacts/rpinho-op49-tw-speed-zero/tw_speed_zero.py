@@ -21,6 +21,9 @@ The script checks (exit 0 = all pass), on a periodic grid of length L >> R with 
      conserved, and sup w > d / gamma;
   4. for gamma < 0 with the Gaussian and exponential kernels (positive Fourier transform), the
      flow from the same bump returns to the constant state, as the uniqueness argument says.
+  5. for the system (2.10), the pairing sum_ij a_i gamma_ij int v_i' (g*v_j) vanishes under detailed
+     balance a_i gamma_ij = a_j gamma_ji (so travelling waves of (2.10) also have c = 0 there), and
+     does not vanish for pursuit-evasion couplings gamma_12 = -gamma_21.
 """
 import json
 import sys
@@ -140,13 +143,47 @@ def check_repulsive_returns_to_constant():
     return out
 
 
+def check_system_detailed_balance(rng):
+    """System (2.10): sum_ij a_i gamma_ij int v_i' (g*v_j) = 0 when a_i gamma_ij = a_j gamma_ji
+    (detailed balance), and not in general otherwise (pursuit-evasion gamma_12 = -gamma_21)."""
+    out = {}
+    for kind in ("top-hat", "gaussian", "exponential"):
+        G = ghat(kind, 1.0)
+        worst_db, best_non = 0.0, 0.0
+        for _ in range(20):
+            n = 3
+            vs = []
+            for _ in range(n):
+                v = np.zeros(N)
+                for _ in range(3):
+                    v += rng.normal() * np.exp(-((x - rng.uniform(-5, 5)) / rng.uniform(0.3, 1.5)) ** 2)
+                vs.append(v)
+            B = np.array([[np.sum(deriv(vs[i]) * conv(G, vs[j])) * dx for j in range(n)]
+                          for i in range(n)])
+            scale = np.abs(B).max()
+            a = np.exp(rng.normal(size=n))
+            S = rng.normal(size=(n, n))
+            S = S + S.T                      # S_ij = a_i gamma_ij symmetric
+            gamma = S / a[:, None]
+            val = float(np.sum(a[:, None] * gamma * B))
+            worst_db = max(worst_db, abs(val) / scale)
+            gpe = np.zeros((n, n))
+            gpe[0, 1], gpe[1, 0] = 2.0, -2.0  # pursuit-evasion, no detailed balance
+            best_non = max(best_non, abs(float(np.sum(gpe * B))) / scale)
+        out[kind] = {"detailed_balance_max_relative": worst_db,
+                     "pursuit_evasion_max_relative": best_non}
+        assert worst_db < 1e-10 and best_non > 1e-2, kind
+    return out
+
+
 def main():
     rng = np.random.default_rng(SEED)
     res = {"seed": SEED, "grid": {"L": L, "N": N},
            "antisymmetry_relative_max": check_antisymmetry(rng),
            "energy_identity_abs": check_energy_identity(rng),
            "standing_pulses_gamma_positive": check_standing_pulses(),
-           "gamma_negative_final_oscillation": check_repulsive_returns_to_constant()}
+           "gamma_negative_final_oscillation": check_repulsive_returns_to_constant(),
+           "system_2_10_pairing": check_system_detailed_balance(np.random.default_rng(SEED + 1))}
     with open("results.json", "w") as fh:
         json.dump(res, fh, indent=2, sort_keys=True)
     print(json.dumps(res, indent=2, sort_keys=True))
