@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20634",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "For synthetic periods at COP 2 and COP 4, the aggregate COP (total heat over total electricity) is 2.667 with equal heat and 2.286 when three quarters of the heat falls in the low-COP period, against an arithmetic mean of 3.0. The case tests only that an aggregate COP is a heat-weighted harmonic mean; it reports no measured performance.",
+  "artifact_file": "artifacts/davegoldblatt-heat-pump-seasonal-cop/evidence.md",
+  "references": [
+    "https://doi.org/10.3389/fther.2022.940072",
+    "https://www.frontiersin.org/articles/10.3389/fther.2022.940072/pdf"
+  ],
+  "spec_issue": {
+    "loophole": "An arithmetic average of component heat-pump coefficients of performance is generally different from total heat delivered divided by total electrical input.",
+    "proposed_fix": "Aggregate measured heat and electricity over matching intervals and test sensitivity to when the heat demand occurs."
+  }
+}

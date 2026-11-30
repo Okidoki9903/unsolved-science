@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20072",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "For 30 independent synthetic years, encounter risk is 0.260 at constant 0.01, 0.455 for a linear rise from 0.01 to 0.03, and 0.455 at constant 0.02. The comparison shows the gap comes from the mean exceedance probability over the window, not from the trend shape or its direction.",
+  "artifact_file": "artifacts/davegoldblatt-flood-exceedance-lifetime/evidence.md",
+  "references": [
+    "https://doi.org/10.1080/02626667.2024.2385686",
+    "https://cris.unibo.it/bitstream/11585/1000974/2/The%20legacy%20of%20STAHY.pdf"
+  ],
+  "spec_issue": {
+    "loophole": "A single nominal flood return period does not fix the encounter probability when annual exceedance probabilities change over a planning horizon.",
+    "proposed_fix": "Specify each year's exceedance probability, horizon and dependence model, and compare with a stationary control of the same mean probability."
+  }
+}

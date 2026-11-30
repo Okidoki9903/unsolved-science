@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20719",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "Thermal energy per cubic metre of distillate scales as 1/GOR. Using the source's reported 34.4% relative GOR improvement, the thermal requirement falls by 25.6% whatever the baseline, and absolute values are shown only for a labelled synthetic baseline inside the source's below-1 range.",
+  "artifact_file": "artifacts/davegoldblatt-distillation-heat-recovery/evidence.md",
+  "references": [
+    "https://doi.org/10.11113/amst.v26n3.249",
+    "https://amst.utm.my/index.php/amst/article/download/249/275"
+  ],
+  "spec_issue": {
+    "loophole": "A percentage improvement in gained output ratio is not the same percentage reduction in external heat input for a fixed distillate output.",
+    "proposed_fix": "Convert both operating points to external heat per cubic metre using the same latent-heat basis and report thermal and electrical requirements separately."
+  }
+}
