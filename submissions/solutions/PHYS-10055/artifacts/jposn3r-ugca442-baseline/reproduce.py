@@ -174,6 +174,9 @@ def main() -> int:
     fig.text(0.5, 0.035, "Lelli, McGaugh & Schombert (2016), Fig. 5 lower-right / Table 2\nNumerical reconstruction at 8 published radii; fixed SPARC distance and inclination", ha="center", fontsize=8)
     fig.savefig(args.output / "ugca442-baseline.png", dpi=180, bbox_inches="tight")
     fig.savefig(args.output / "ugca442-baseline.svg", bbox_inches="tight", metadata={"Date": None})
+    # Keep the generated text identical to Git's LF-normalized public blob.
+    svg_path = args.output / "ugca442-baseline.svg"
+    svg_path.write_bytes(svg_path.read_bytes().replace(b"\r\n", b"\n"))
     plt.close(fig)
     print(json.dumps(results, indent=2, allow_nan=False))
     return 0 if results["source_checks_pass"] else 1
