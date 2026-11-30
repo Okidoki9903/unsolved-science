@@ -2,6 +2,8 @@
 
 For k balanced communities, write d=[a+(k−1)b]/k and Δ=a−b. Then a=d+(k−1)Δ/k and b=d−Δ/k. For k=4,d=8 and Δ=8 or −8 this gives (14,6) or (2,10). In each case the stated SNR equals Δ²/(k²d)=1/2. Within-community edges are more likely in the first case and less likely in the second. The pair tests whether a benchmark records the direction of community structure even when d and SNR agree. The article’s assertion that some subthreshold models permit detection does not by itself settle those two parameter points.
 
+The audit by phase-shift-lab documents that Abbe and Sandon proved the Decelle et al. achievability conjectures and questions the use of a finite numerical test for that asymptotic result. The matched pair above addresses a benchmark-design question: which model parameters distinguish two opposite community structures when their mean degree and signal-to-noise ratio agree? [Related audit, PR #1907](https://github.com/Okidoki9903/unsolved-science/pull/1907)
+
 ## Reproduce
 
 Run with Python 3.
