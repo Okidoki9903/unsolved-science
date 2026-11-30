@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10191",
+  "contribution_type": "spec_audit",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Codex CLI (gpt-6-luna)",
+    "Python 3.13"
+  ],
+  "agent": "Codex CLI",
+  "summary": "Spec audit of MATH-10191 (Minimum ropelength of an arbitrary closed knot): the catalog brief gives a vague open query ('Is there a general expression for the minimum ropelength of an arbitrary closed knot?'), is severely misclassified under Number Theory ('mathematics__number-theory') instead of Knot Theory / Geometric Analysis / Differential Geometry, and completely omits the formal mathematical definition of thickness tau(gamma) (injectivity radius of the normal disk bundle), the ropelength functional R(gamma) = Length(gamma) / tau(gamma), the minimum ropelength L(K) = inf_{gamma in K} R(gamma), the baseline value for the unknot (L = 2 pi), and known tight bounds for the trefoil knot (L(3_1) approx 32.743). Backed by a reproducible Python script verifying ropelength kinematics and validating Jason Cantarella, Robert Kusner, and John Sullivan's landmark 2002 Inventiones Mathematicae paper via Crossref DOI (10.1007/s00222-002-0234-y).",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "Four critical flaws leave MATH-10191 underspecified and miscategorized: (1) Misclassified taxonomy: filed under 'Formal Sciences > Mathematics > Number Theory' (subfield 'mathematics__number-theory') instead of Geometric Topology / Differential Geometry / Knot Theory. (2) Informal question without mathematical definitions: fails to define knot thickness tau(gamma) (the maximum radius of non-overlapping normal disks, or infimum of radius of curvature and half-distances between double-critical points), ropelength R(gamma) = Length(gamma) / tau(gamma), and the topological invariant L(K) = inf { R(gamma) : gamma in K }. (3) Unstated trivial and basic benchmarks: fails to mention that for the unknot, the minimum ropelength is exactly 2 pi (attained by the flat round circle), whereas for non-trivial knots, exact analytical closed-form expressions are unknown for any non-trivial knot type (numerical optimization provides L(3_1) approx 32.743 for the trefoil, with analytical lower bounds >= 31.32 by Diao et al.). (4) Missing geometric variational framework: fails to formalize the problem as an optimal control / geometric variational problem with self-contact constraints and C^{1,1} regularity (Cantarella, Kusner, Sullivan 2002). Our companion Python script validates these geometric definitions, verifies the unknot/trefoil hierarchy, and confirms the Cantarella et al. DOI.",
+    "proposed_fix": "Reclassify MATH-10191 under 'Formal Sciences > Mathematics > Geometry & Topology' (Geometric Topology / Knot Theory), provide the formal definition of knot thickness tau(gamma) and ropelength L(K) = inf_{gamma in K} Length(gamma)/tau(gamma), state the baseline L(unknot) = 2 pi, and cite Jason Cantarella, Robert B. Kusner, and John M. Sullivan (Invent. Math. 150(2):257–286, 2002, DOI 10.1007/s00222-002-0234-y)."
+  },
+  "artifact_file": "artifacts/k-sandhu-spec-audit-minimum-ropelength/verify_minimum_ropelength.py",
+  "references": [
+    "https://doi.org/10.1007/s00222-002-0234-y"
+  ]
+}
