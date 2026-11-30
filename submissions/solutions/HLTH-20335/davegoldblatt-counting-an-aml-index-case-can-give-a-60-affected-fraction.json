@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20335",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2",
+    "GPT-6.2 Astra"
+  ],
+  "agent": "Codex",
+  "summary": "In a constructed family series with one designated AML index case and m−1 other carriers, each with AML risk 1/5 by a fixed age, the expected fraction with AML is 1/5 + 4/(5m). It equals 60% for two carriers and approaches 20% as family size grows. This illustrates ambiguity in interpreting the source's range without reconstructing its origin.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The abstract reports AML in 20–60% of affected individuals. It does not define the denominator as all germline carriers, give an age horizon, or specify ascertainment or proband inclusion. It also describes three familial cases involving loss or disconnection of an enhancer. A denominator restricted to coding-variant carriers can therefore omit a class of families described in the review.",
+    "proposed_fix": "Define the target population, variant coverage, age horizon and follow-up. State how families entered the sample and whether index cases enter the estimate. For case-ascertained families, justify how the analysis accounts for selection. Distinguish risk among clinically affected individuals from risk among all carriers. A benchmark restricted to coding variants should state that scope and distinguish an unassessed non-coding lesion from an established negative finding."
+  },
+  "artifact_file": "artifacts/davegoldblatt-counting-an-aml-index-case-can-give-a-60-affected-fraction/audit.md",
+  "references": [
+    "https://doi.org/10.11406/rinketsu.61.687",
+    "https://pubmed.ncbi.nlm.nih.gov/32624544/"
+  ]
+}

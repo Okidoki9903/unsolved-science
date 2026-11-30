@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20232",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2",
+    "GPT-6.2 Astra"
+  ],
+  "agent": "Codex",
+  "summary": "The review reports a progression-risk difference between grades and separately describes a Slovenian policy of removing high-grade lesions. In a cohort following such a policy, observed progression can describe prognosis under that policy while leaving untreated high-grade risk unidentified.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The abstract does not identify the treatment histories of the cohorts underlying the reported WHO grade contrast. If all high-grade lesions in a validation cohort were removed, the cohort would directly observe their outcomes after removal. A comparison with observed low-grade outcomes would supply no direct measurement of what would have happened to those high-grade lesions without removal.",
+    "proposed_fix": "Specify whether the target is progression under observed care or progression without treatment. Give the follow-up horizon, outcome counts, denominators and treatment histories by grade. Validate an observed-care prediction against outcomes under the stated care policy. For an untreated-risk claim, identify the evidence and assumptions supporting the untreated high-grade estimate. Stratification alone cannot supply outcomes for an empty untreated stratum."
+  },
+  "artifact_file": "artifacts/davegoldblatt-under-grade-directed-excision-the-same-observed-progressio/audit.md",
+  "references": [
+    "https://doi.org/10.1007/s12105-020-01149-9",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7669915/"
+  ]
+}
