@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21844",
+  "contribution_type": "spec_audit",
+  "github_handle": "StartupBros",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5",
+    "python3 standard library"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit of FORM-21844 (Gerth and Hofmann, arXiv:2206.04127, doi:10.32523/2306-6172-2022-10-1-40-50). The card lists the note's Open Question 5 (is lim sigma_i(H_n) = pi for each fixed i?) and Open Question 6 (how does ||H - H_n|| behave in n?) as open. Both follow from Magnus's 1950 theorem that the Hilbert matrix has purely continuous spectrum [0, pi] (the note itself states the spectrum is purely continuous and cites Magnus) together with Weyl's theorem on the essential spectrum and Cauchy interlacing with the min-max principle: ||H - H_n|| = pi for every n and sigma_i(H_n) increases to pi. proof.md gives the short argument. A 2026 Zenodo preprint (F. Zampaglione, doi:10.5281/zenodo.22736840, 2026-09-13, not peer reviewed) states both answers. The script fetches the note and the preprint record and checks each quoted passage verbatim. Not new mathematics; Open Questions 1-4 of the note (ill-posedness of the composite Hausdorff moment operator) are not assessed here. The one input taken from the literature is Magnus (1950): H has spectrum [0, pi], purely continuous, no eigenvalue. Magnus 1950 was not retrieved or read for this audit (the journal text is not freely retrievable by script). The statement rests on two citing sources: the Gerth-Hofmann note, which cites Magnus as [11] and says the spectrum is purely continuous, and Zampaglione's Zenodo record (not peer reviewed), which gives [0,pi], purely absolutely continuous, no eigenvalue (Magnus 1950; Rosenblum 1958). Everything else in proof.md is derived from that fact.",
+  "date": "2026-11-30",
+  "references": [
+    "https://arxiv.org/abs/2206.04127",
+    "https://doi.org/10.32523/2306-6172-2022-10-1-40-50",
+    "https://doi.org/10.5281/zenodo.22736840"
+  ],
+  "artifact_file": "artifacts/startupbros-hilbert-oq5-oq6-answered-by-magnus-spectrum/fetch_and_quote_form21844.py",
+  "spec_issue": {
+    "loophole": "The card presents the Gerth-Hofmann note as an open frontier, but its Open Questions 5 and 6 are consequences of a 1950 classical result, so a 'solution' to them would re-derive known mathematics. The one input taken from the literature is Magnus (1950): H has spectrum [0, pi], purely continuous, no eigenvalue. Magnus 1950 was not retrieved or read for this audit (the journal text is not freely retrievable by script). The statement rests on two citing sources: the Gerth-Hofmann note, which cites Magnus as [11] and says the spectrum is purely continuous, and Zampaglione's Zenodo record (not peer reviewed), which gives [0,pi], purely absolutely continuous, no eigenvalue (Magnus 1950; Rosenblum 1958). Everything else in proof.md is derived from that fact. The note says: 'the spectrum of H is purely continuous' (citing W. Magnus, On the spectrum of Hilbert's matrix, Amer. J. Math. 72 (1950) 699-704, which, per the note and Zampaglione, gives spectrum [0, pi] with no eigenvalue). (OQ6) H_n has finite rank, so H - H_n has the same essential spectrum [0, pi] (Weyl), whence ||H - H_n|| >= pi; the entrywise bound 0 <= H - H_n <= H and ||H|| = pi (Hilbert) give <= pi. So the norm equals pi for every n; the note's 'it seems plausible' is a theorem. (OQ5) H_n is a Gram matrix, hence PSD, so sigma_i = lambda_i; H_n is a principal submatrix of H_{n+1}, so lambda_i(H_n) is nondecreasing and at most pi (Cauchy interlacing); since the spectral subspace of H for [pi - e, pi] is infinite dimensional (no eigenvalues), min-max gives lambda_i(H_n) >= pi - 2e for large n. The second half of OQ5 ('if not, what is the behaviour') therefore never arises. The same two answers are stated in Zampaglione's Zenodo preprint (doi:10.5281/zenodo.22736840). The card also carries no formal statement: the 'exact_numeric_verifier' criterion has no exact numeric target for a norm identity on an infinite matrix.",
+    "proposed_fix": "Mark OQ5 and OQ6 of arXiv:2206.04127 resolved: ||H - H_n|| = pi for all n >= 0 and sigma_i(H_n) nondecreasing with limit pi, by Magnus (1950) [spectrum [0,pi], purely continuous] with Weyl's theorem and Cauchy interlacing, credit also Rosenblum (1958) and F. Zampaglione (doi:10.5281/zenodo.22736840). Restate the item's open content as the note's remaining questions OQ1-OQ4 (the infinite-dimensional subspace on which the inverse of the Hausdorff moment operator is continuous; moderate versus exponential ill-posedness of the composite operator A; conditions for exponential ill-posedness with kernels of limited smoothness; the singular functions of A), with a pinned target for OQ2 such as an explicit lower or upper bound on sigma_i(A) as i grows."
+  },
+  "proof_file": "artifacts/startupbros-hilbert-oq5-oq6-answered-by-magnus-spectrum/proof.md"
+}
