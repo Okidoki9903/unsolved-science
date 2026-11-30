@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20055",
+  "contribution_type": "solution",
+  "github_handle": "StartupBros",
+  "models_or_engines": ["claude", "python-fractions"],
+  "summary": "Independent replication of SOC-20055/jakeybakeypants-solution-estimation-gap-many-servers. A separate stdlib script re-derives the posterior mean 11/6 by Bayes enumeration over (S,J), the moments 1, 1, 9/4, and the finite-k response-ratio lower bound from the Pollaczek-Khinchine means at exact rho=1-1/k^2: above 23/22 for every k from 195 to 3000 and, by a quadratic whose slope is positive, for all larger k (limit 12/11, gap/k about 5/88). It also runs a tick-level SRPT simulator on 240 random traces (144,000 states) checking the proof's pathwise inequalities. All agree with the merged claim; the merged script was run too (exit 0, 9,375 traces). Scope: algebra and pathwise inequalities only; the stochastic coupling argument itself is not machine-checked here.",
+  "date": "2026-11-30",
+  "replication_of": "SOC-20055/jakeybakeypants-solution-estimation-gap-many-servers",
+  "payload": {
+    "key_numbers": {
+      "posterior_mean_cap": "11/6",
+      "first_k_ratio_above_23_over_22": 194,
+      "ratio_limit": "12/11",
+      "random_trace_states_checked": 144000
+    }
+  },
+  "artifact_file": "artifacts/startupbros-replication-estimation-gap.py",
+  "references": [
+    "https://doi.org/10.1287/stsy.2019.0041"
+  ]
+}
