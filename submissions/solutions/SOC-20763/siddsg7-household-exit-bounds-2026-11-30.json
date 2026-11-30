@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20763",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["GPT-6", "Python"],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Derives sharp attainable individual poverty-exit counts from exact household totals under a divisible, nonnegative-transfer model. Two compatible sharing scenarios reverse the ranking of equal-budget policies, even with fixed individual baselines.",
+  "proof_file": "artifacts/siddsg7-household-exit-bounds.py",
+  "artifact_file": "artifacts/siddsg7-household-exit-bounds-results.json",
+  "spec_issue": {
+    "loophole": "A household-level targeting evaluation can report a verified crossing of the household poverty line even when zero individual exits are compatible with the same observed totals. Identical household totals and fixed individual baselines can also support opposite equal-budget policy rankings when individual increments are unobserved.",
+    "proposed_fix": "Define the outcome at the individual level and specify the consumption-allocation assumptions. Include a sharp-interval control for divisible nonnegative transfers when allocations are unobserved, or corroborate person-level outcomes with individual data."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10797-025-09929-1",
+    "https://doi.org/10.2307/20075896"
+  ]
+}
