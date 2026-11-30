@@ -1282,6 +1282,26 @@
       "pass": true,
       "test": "stein_not_b1_eligible",
       "want": false
+    },
+    {
+      "got": {
+        "copies_identical": true,
+        "found": true,
+        "names_hong": true,
+        "names_stein": true,
+        "no_only_prospective_trial": true,
+        "under_limit": true
+      },
+      "pass": true,
+      "test": "loophole_prospective_wording",
+      "want": {
+        "copies_identical": true,
+        "found": true,
+        "names_hong": true,
+        "names_stein": true,
+        "no_only_prospective_trial": true,
+        "under_limit": true
+      }
     }
   ],
   "human_reading_required": [
@@ -1313,7 +1333,7 @@
   },
   "pinned_catalog_commit": "b85742e2961a36d117d7f582c92b353e4e8127ad",
   "problem_id": "HLTH-20575",
-  "script_revision": 14,
+  "script_revision": 15,
   "snapshot_date": "2026-11-30",
   "source_paper_facts_manual": {
     "aggregate_cycles": {

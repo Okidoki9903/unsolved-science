@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Spec audit for Unsolved Science HLTH-20575, revision 14 (stdlib only, Python 3.10+).
+"""Spec audit for Unsolved Science HLTH-20575, revision 15 (stdlib only, Python 3.10+).
 
 Reproduces the audit's findings from a pinned, vendored snapshot so that
 offline replay needs no network; live refresh re-queries the sources and
@@ -181,6 +181,17 @@ Fixture tests (exit non-zero if any fails):
       assert the audit's own record; the record's fields were verified
       against ClinicalTrials.gov API v2 and PubMed esummary, 2026-11-30.
 
+  T6  (rev 15) Loophole wording: the submission payload's loophole must
+      describe the prospective evidence base as TWO single-arm pilots
+      (Hong + Stein), not Hong alone. Revision 14 added Stein to the
+      screened evidence base but left "the only prospective trial
+      (Hong ...)" in both loophole copies (spec_issue.loophole and
+      payload.loophole); an independent reviewer of rev 14 caught it.
+      The check reads the payload next to this script and asserts the
+      corrected wording names both pilots, contains no "only prospective
+      trial", keeps the two copies identical, and stays under the
+      3000-character limit.
+
 Self-test (--self-test): four verifier-path scenarios in a temporary git
 repository (real verify.py at the declared path; an unrelated file at the
 path; path absent; lookup failure on a nonexistent commit, which must
@@ -247,6 +258,31 @@ STEIN_2022 = {
 
 def script_dir() -> Path:
     return Path(__file__).resolve().parent
+
+
+def submission_loophole_text() -> tuple[str | None, bool | None]:
+    """Loophole text of the submission payload next to this script.
+
+    Returns (text, copies_identical). In the repo layout the envelope is
+    submissions/solutions/HLTH-20575/cmcalebm-blip-spec-audit-20261130.json
+    (two levels above the artifacts dir), so both copies can be compared;
+    in the working copy the payload object is solution.json beside the
+    script, so copies_identical is None. Returns (None, None) when no
+    payload file is found.
+    """
+    envelope_path = script_dir().parent.parent / "cmcalebm-blip-spec-audit-20261130.json"
+    if envelope_path.is_file():
+        env = json.loads(envelope_path.read_text(encoding="utf-8"))
+        loop1 = (env.get("spec_issue") or {}).get("loophole")
+        loop2 = (env.get("payload") or {}).get("loophole")
+        if loop1 is None or loop2 is None:
+            return None, False
+        return loop1, loop1 == loop2
+    payload_path = script_dir() / "solution.json"
+    if payload_path.is_file():
+        payload = json.loads(payload_path.read_text(encoding="utf-8"))
+        return payload.get("loophole"), None
+    return None, None
 
 
 def snapshot_path() -> Path:
@@ -1285,6 +1321,25 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
     check("stein_in_prospective_pilot_count",
           STEIN_2022["in_prospective_pilot_count"], True)
     check("stein_not_b1_eligible", STEIN_2022["b1_eligible"], False)
+
+    # T6 (rev 15): the submission payload's loophole must describe the
+    # prospective evidence base as TWO single-arm pilots (Hong + Stein).
+    # Rev 14 added Stein to the screened evidence base but left "the only
+    # prospective trial (Hong ...)" in both loophole copies; an
+    # independent reviewer of rev 14 caught it. The check reads the
+    # payload next to this script (envelope in the repo layout, payload
+    # object in the working copy) and fails loudly if no payload file
+    # is found.
+    loop, copies_equal = submission_loophole_text()
+    check("loophole_prospective_wording", {
+        "found": loop is not None,
+        "no_only_prospective_trial": loop is None or "only prospective trial" not in loop,
+        "names_hong": loop is not None and "Hong et al., NCT02118987" in loop,
+        "names_stein": loop is not None and "Stein et al. 2022, NCT02266355" in loop,
+        "copies_identical": copies_equal is not False,
+        "under_limit": loop is None or len(loop) <= 3000,
+    }, {"found": True, "no_only_prospective_trial": True, "names_hong": True,
+        "names_stein": True, "copies_identical": True, "under_limit": True})
     return results, failures
 
 
@@ -1474,7 +1529,7 @@ def main() -> int:
 
     results = {
         "problem_id": "HLTH-20575",
-        "script_revision": 14,
+        "script_revision": 15,
         "mode": mode,
         "pinned_catalog_commit": PINNED_COMMIT,
         "snapshot_date": snap.get("snapshot_date"),
