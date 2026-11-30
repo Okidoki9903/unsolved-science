@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Spec audit for Unsolved Science HLTH-20575, revision 11 (stdlib only, Python 3.10+).
+"""Spec audit for Unsolved Science HLTH-20575, revision 12 (stdlib only, Python 3.10+).
 
 Reproduces the audit's findings from a pinned, vendored snapshot so that
 offline replay needs no network; live refresh re-queries the sources and
-reports drift separately. An unavailable API is reported as UNAVAILABLE and
-never counts as evidence of absence.
+reports drift separately. In --live --repo-root . mode the catalog entry
+is also loaded from the repository tree at the pinned commit (git show)
+and cross-checked against the vendored snapshot, so the independent
+upstream reproduction actually inspects the tree. An unavailable API is
+reported as UNAVAILABLE and never counts as evidence of absence.
 
 Pinned catalog: upstream commit b85742e2961a36d117d7f582c92b353e4e8127ad,
 web/data/shards/health-sciences.json. The snapshot file committed next to
@@ -36,7 +39,7 @@ Reviewer judgments (labelled as such, NOT machine-checked): the taxonomy
 misfiling, the setting/dose gaps, the absence claim's search record, and
 the B1 candidate specification in the submission payload.
 
-Statistical specification (rev 11): complete-data reference analysis and
+Statistical specification (rev 12): complete-data reference analysis and
 planning calculations use Newcombe method 10, without continuity
 correction. The primary estimator and confidence procedure under
 incomplete ascertainment remain to be specified. Power figures are exact
@@ -104,7 +107,10 @@ Fixture tests (exit non-zero if any fails):
       after the window; onset beyond the window does not count for the
       primary endpoint (safety event only). Onset is computed by
       is_qualifying_reaction() from onset time and worst Brown grade, not
-      passed in pre-adjudicated. Death before RDD, during RDD,
+      passed in pre-adjudicated. A patient with no reaction (worst grade
+      below 2) has no qualifying reaction even with no onset time
+      recorded; an unknown grade is unknown, and a non-finite onset time
+      is invalid (rev 12). Death before RDD, during RDD,
       or after full delivery but before the end of the window counts as
       failure under the composite strategy. Missing components (unknown
       dose, unknown follow-up, unknown cancellation, unknown vital
@@ -156,7 +162,7 @@ the check itself is broken.
 
 Usage (from the repository root):
   python3 submissions/solutions/HLTH-20575/artifacts/cmcalebm-blip-spec-audit-20261130/audit-hlth-20575.py --offline
-  python3 submissions/solutions/HLTH-20575/artifacts/cmcalebm-blip-spec-audit-20261130/audit-hlth-20575.py --live
+  python3 submissions/solutions/HLTH-20575/artifacts/cmcalebm-blip-spec-audit-20261130/audit-hlth-20575.py --live --repo-root .
   python3 submissions/solutions/HLTH-20575/artifacts/cmcalebm-blip-spec-audit-20261130/audit-hlth-20575.py --self-test
 
 Exit codes: 0 = all structural checks and fixture tests passed;
@@ -212,6 +218,25 @@ def verifier_present_in_tree(repo_root: Path, commit: str) -> bool | None:
     return p.exists()
 
 
+def catalog_entry_in_tree(repo_root: Path, commit: str) -> dict | None:
+    """Load HLTH-20575 from CATALOG_REL at commit, or None if not checkable."""
+    git = repo_root / ".git"
+    if not git.exists():
+        return None
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(repo_root), "show", f"{commit}:{CATALOG_REL}"],
+            capture_output=True, text=True, timeout=30, check=True,
+        )
+        shard = json.loads(out.stdout)
+    except (subprocess.SubprocessError, OSError, json.JSONDecodeError):
+        return None
+    for item in shard:
+        if isinstance(item, dict) and item.get("id") == "HLTH-20575":
+            return item
+    return None
+
+
 def score_cycle(full_dose_given: bool, worst_reaction: str, observed_through: str = "documented infusion") -> dict:
     """Score one desensitization cycle. worst_reaction: none|mild|moderate|severe.
 
@@ -247,7 +272,9 @@ def interpret_ci(lo: float, hi: float, meaningful_points: float = MEANINGFUL_DIF
     information as direction (supported = benefit, ruled_out = harm,
     unresolved = uncertain).
     """
-    if not (math.isfinite(lo) and math.isfinite(hi)) or lo > hi:
+    if not (math.isfinite(lo) and math.isfinite(hi)):
+        raise ValueError("invalid interval: bounds must be finite")
+    if lo > hi:
         raise ValueError("invalid interval: lower bound exceeds upper bound")
     meaningful = ("supported" if lo >= meaningful_points
                   else "ruled_out" if hi < meaningful_points else "unresolved")
@@ -361,10 +388,14 @@ def is_qualifying_reaction(onset_hours_post_infusion: float | None,
                            window_hours: float = 24.0) -> bool | None:
     """Onset-governs rule: Brown grade >= 2 with symptom onset <= window_hours
     counts even if progression to grade 2/3 occurs after the window."""
-    if onset_hours_post_infusion is None or worst_grade is None:
+    if worst_grade is None or isinstance(worst_grade, bool):
         return None
     if worst_grade < 2:
         return False
+    if onset_hours_post_infusion is None:
+        return None
+    if isinstance(onset_hours_post_infusion, bool) or not math.isfinite(onset_hours_post_infusion):
+        raise ValueError(f"invalid onset time: {onset_hours_post_infusion!r}")
     return onset_hours_post_infusion <= window_hours
 
 
@@ -892,6 +923,7 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
     check_raises("decision_ci_reversed_bounds_raise", lambda: interpret_ci(30, 5), ValueError)
     # Non-finite bounds are invalid, not interpretable.
     check_raises("decision_ci_nan_raises", lambda: interpret_ci(float("nan"), 10.0), ValueError)
+    check_raises("decision_ci_inf_raises", lambda: interpret_ci(0.0, float("inf")), ValueError)
 
     # T2d: the patient-level decision rule (composite-variable strategy).
     # Failure when ANY failure component is established; success when EVERY
@@ -956,6 +988,15 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
           score_primary_endpoint(True, False, False, True, None), "missing")
     check("endpoint_unknown_cancellation",
           score_primary_endpoint(True, False, None, True, False), "missing")
+    # is_qualifying_reaction edge cases (rev 12): no reaction and no
+    # onset time is False, not unknown; an unknown grade is unknown; a
+    # non-finite onset time is invalid.
+    check("qualifying_reaction_no_reaction_no_onset",
+          is_qualifying_reaction(None, 0), False)
+    check("qualifying_reaction_unknown_grade",
+          is_qualifying_reaction(24.0, None), None)
+    check_raises("qualifying_reaction_nan_onset_raise",
+                 lambda: is_qualifying_reaction(float("nan"), 2), ValueError)
     # First scheduled infusion cancelled for progression, then a later RDD
     # completed: primary success = no under the cancellation rule — a
     # later success cannot reverse a cancellation.
@@ -1246,15 +1287,24 @@ def main() -> int:
         return 2
 
     # --- F1/F2: pinned catalog facts ----------------------------------------
-    verif = entry.get("verification") or {}
+    # In live mode the catalog entry is loaded from the repository tree at
+    # the pinned commit and cross-checked against the vendored snapshot,
+    # so the independent upstream reproduction actually inspects the tree
+    # instead of re-reading the snapshot it claims to reproduce.
     verifier_present: bool | None
     if mode == "live" and args.repo_root:
-        verifier_present = verifier_present_in_tree(Path(args.repo_root), PINNED_COMMIT)
-        if verifier_present is None:
-            print("UNAVAILABLE: could not check the verifier path at the pinned commit")
+        repo_path = Path(args.repo_root)
+        verifier_present = verifier_present_in_tree(repo_path, PINNED_COMMIT)
+        live_entry = catalog_entry_in_tree(repo_path, PINNED_COMMIT)
+        if verifier_present is None or live_entry is None:
+            print("UNAVAILABLE: could not read the pinned catalog entry or verifier path at the pinned commit")
             return 2
+        if live_entry != entry:
+            failures.append("Pinned catalog entry in repo tree differs from vendored snapshot")
+        entry = live_entry
     else:
         verifier_present = bool(snap.get("verifier_path_exists_at_pinned_commit"))
+    verif = entry.get("verification") or {}
     failures.extend(check_pinned_entry(entry, bool(verifier_present)))
 
     # --- Live sources (live mode only; failure = unavailable, not absence) ---
@@ -1311,7 +1361,7 @@ def main() -> int:
 
     results = {
         "problem_id": "HLTH-20575",
-        "script_revision": 11,
+        "script_revision": 12,
         "mode": mode,
         "pinned_catalog_commit": PINNED_COMMIT,
         "snapshot_date": snap.get("snapshot_date"),
