@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30089",
+  "contribution_type": "spec_audit",
+  "github_handle": "phase-shift-lab",
+  "models_or_engines": [
+    "Gemini 4 Neon",
+    "arXiv API primary metadata cross-check"
+  ],
+  "agent": "Antigravity",
+  "summary": "Spec audit of ARXM-30089 (arXiv:2402.15669v1, 'Solution to an open problem on Laplacian ratio'): the catalog entry truncates the abstract right before stating the question and omits the paper's final sentence stating 'In this paper, we give a solution to the problem.'",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "ARXM-30089's catalog statement cuts off mid-question at 'what is the minimum value of...' and comes from arXiv:2402.15669v1 ('Solution to an open problem on Laplacian ratio'). The full arXiv abstract reads: 'what is the minimum value of the Laplacian ratios of trees with n vertices having diameter at least k ? In this paper, we give a solution to the problem.' Thus the problem referenced in the catalog entry is already solved by the very source paper listed, and the truncated statement fails to specify the graph family (trees with n vertices and diameter >= k) or any remaining open question.",
+    "proposed_fix": "Close/archive ARXM-30089 as already resolved by arXiv:2402.15669v1, and add an ingestion filter excluding arXiv papers whose titles/abstracts indicate they solve an open problem ('Solution to an open problem', 'Proof of an open problem', 'Resolving open problems') unless a distinct remaining open question is extracted."
+  },
+  "references": [
+    "https://arxiv.org/abs/2402.15669"
+  ]
+}
