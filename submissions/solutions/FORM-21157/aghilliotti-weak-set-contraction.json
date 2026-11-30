@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21157",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Answers Amini-Harandi's fixed-point question for closed bounded values. The exact control class is characterized by a positive truncated linear minorant, which gives an orbit with geometrically decreasing steps.",
+  "proof_file": "artifacts/aghilliotti-weak-set-contraction/BoundedHausdorff.lean",
+  "references": [
+    "https://arxiv.org/pdf/1506.05060#page=4",
+    "https://doi.org/10.1186/s13663-016-0501-z",
+    "https://doi.org/10.1016/j.na.2010.02.045"
+  ],
+  "payload": {
+    "source_question": "Khojasteh–Karapinar–Khandani, Open Problem 2 in the preprint §2, corresponding to Problem 1.3 in the published paper.",
+    "scope": "For every weak contraction with the printed control class and nonempty closed bounded values on a nonempty complete metric space, there is a fixed point. The control class is exactly the nonnegative functions with θ(t) ≥ c·min(t,1) on [0,∞) for some c>0. This implies a geometric successive-step bound and removes the compactness requirement.",
+    "formal_scope": "WeakSetContraction.sourceControl_iff, geometric_orbit and published_problem_1_3 encode the exact control characterization, geometric orbit theorem and full printed fixed-point result using Mathlib's Hausdorff distance.",
+    "written_proof": "artifacts/aghilliotti-weak-set-contraction/SOLUTION.md"
+  }
+}
