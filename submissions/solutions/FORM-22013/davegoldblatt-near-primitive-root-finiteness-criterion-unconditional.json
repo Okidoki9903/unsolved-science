@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22013",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Moree's Conjecture 3: for squarefree g > 1 and t ≥ 1, N_{g,t} is finite iff g ≡ 1 (mod 4), t is odd and g | t; known under GRH only.",
+  "spec_issue": {
+    "loophole": "The catalog entry names a whole survey rather than a problem. A precise open item is Conjecture 3 on PDF page 38, which corrects the false Golomb-type Conjecture 2 and which the survey says can be shown on GRH. The residual open question is therefore the unconditional statement.",
+    "proposed_fix": "Take Conjecture 3 (PDF page 38). For squarefree g > 1 and a positive integer t, let N_{g,t} be the set of near-primitive-root primes of index t, i.e. primes p with residual index r_p(g) = t as used in the page's argument. Prove without GRH that N_{g,t} is finite exactly when g ≡ 1 (mod 4), t is odd and g | t. Also prove that in every other case N_{g,t} has a natural density equal to a positive constant, depending on g and t, times the t = 1 Artin density. A GRH-conditional proof reproduces what the survey says is already obtainable and does not count as resolving the conjecture. Test g = 5, t = 5: g ≡ 1 (mod 4), t is odd and g | t, so the correct statement must give a finite set. Quadratic reciprocity makes 5 a square modulo every prime p ≡ 1 (mod 5), which forces r_p(5) to be even. A formulation asserting infinitude for all squarefree g and all t (Conjecture 2) is refuted by this pair."
+  },
+  "artifact_file": "artifacts/davegoldblatt-near-primitive-root-finiteness-criterion-unconditional/source_check.py",
+  "references": [
+    "https://doi.org/10.1515/integers-2012-0043",
+    "https://arxiv.org/pdf/math/0412262"
+  ]
+}
