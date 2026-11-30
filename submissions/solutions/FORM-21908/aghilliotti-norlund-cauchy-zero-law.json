@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21908",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0"
+  ],
+  "date": "2026-11-30",
+  "summary": "Proves Oury’s §12.2 Cauchy zero law for every fixed positive integer order of the Nörlund polynomials. The CDF converges at every real cutoff, with uniform error O(p^(-1/2)) proved in writing.",
+  "proof_file": "artifacts/aghilliotti-norlund-cauchy-zero-law/RootGrid.lean",
+  "payload": {
+    "source_scope": "Oury, A two-index polynomial family, English working note, Zenodo 22301589, §12.2 p. 43, stated Cauchy limit. Existing PR #792 treats the distinct §12.1 conjecture on simplicity for arbitrary moment laws.",
+    "result": "The empirical imaginary zero law at fixed integer order n and degree p converges to Cauchy(0,n/2). The manuscript proves the uniform O(p^(-1/2)) CDF bound and, separately, a fixed-rank Hermite splitting formula for the extreme zero clusters.",
+    "method": "Two endpoint powers in the exact centered finite difference give an alternating cosine grid. The interior terms have an explicit uniform bound. Distinct grid cells provide the correct lower count, and the total degree gives the matching upper count.",
+    "verification_scope": "Lean states the actual polynomial and canonical root set and proves CDF convergence conditional on the established KTV Proposition 2.5 facts: degree, nonvanishing, line location and root simplicity, with direct source correspondence and p=0 given in the manuscript. Weak convergence follows by continuity of the limiting CDF. The uniform rate and extreme splitting are written results."
+  },
+  "references": [
+    "https://doi.org/10.5281/zenodo.22301589",
+    "https://doi.org/10.1007/s00365-020-09507-0",
+    "https://arxiv.org/abs/0909.3184"
+  ]
+}
