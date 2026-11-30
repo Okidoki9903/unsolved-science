@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20221",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Section 6. No finite stability constant exists for the intended one-sided coordinate-convex inequality on the unit square. The literal display has sharp constant 1 there.",
+  "proof_file": "artifacts/aghilliotti-coordinate-stability/CoordinateStability.lean",
+  "references": [
+    "https://doi.org/10.3390/math12081238",
+    "https://repository.up.ac.za/server/api/core/bitstreams/05f08c72-374f-4a75-acd9-d07956bbf3b8/content",
+    "https://doi.org/10.11650/twjm/1500574995",
+    "https://doi.org/10.1186/1029-242X-2012-20",
+    "https://doi.org/10.1080/10652469.2013.824436",
+    "https://doi.org/10.1007/978-1-4613-8360-4_12",
+    "https://doi.org/10.1007/PL00009331"
+  ],
+  "payload": {
+    "source_question": "Afzal, Breaz, Abbas, Cotîrlă, Khan and Rapeanu (2024), §6 on pp. 30–31, asks for uniform Hyers–Ulam constants for the one-sided epsilon relaxation of two-dimensional coordinate convexity.",
+    "written_proof": "artifacts/aghilliotti-coordinate-stability/SOLUTION.md",
+    "formal_scope": "CoordinateStability.no_finite_stability_constant gives a continuous nonnegative real function on the fixed unit square, checks the corrected product-corner inequality at defect 1 for all endpoints and weights, and gives a point of error greater than any proposed bound for every exact comparison map. CoordinateStability.printed_exact_constant, printed_approximation and printed_constant_sharp prove the literal unit-square results under the published weight ordering.",
+    "source_normalization": "The published display swaps weights and coordinate endpoints, as do Definitions 4 and 7. Remark 2 points to Dragomir's ordinary coordinate convexity, recovered by applying the two one-variable inequalities. The manuscript states both versions explicitly. The earlier absolute-value condition of Proposition 2 is separate.",
+    "prior_work": "The four-point planar T4 arrangement for exact separate convexity is classical. The proof uses these cyclic coordinates with a particular piecewise bilinear profile, uniform positive defect bound and an unbounded approximation gap on a fixed square."
+  }
+}
