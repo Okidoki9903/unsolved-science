@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20384",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Field study tracing how EU smart-specialization goals were translated into a local science park partnership, with partnership-behavior rules carried by spatial requirements.",
+  "spec_issue": {
+    "loophole": "Ungureanu (2023) reports that EU requirements on how partnerships should behave were entrenched in requirements on how space should be configured. The paper also reports that municipality architects attempted to adhere scrupulously to the policymakers' space configuration requirements. The partnership ended in crisis and risked default. The excerpts leave open whether the crisis followed from translating behavioral rules into spatial form, or from the regional social and economic conditions that the EU guidance itself flagged as decisive for partnership success.",
+    "proposed_fix": "Code each EU and regional requirement as behavioral (for example, a feasibility audit before commitment, or stage-gate termination) or spatial (site, building, mobility). For the local partnership, trace whether each requirement was enacted as conduct, only as a design element, or both. If other parks in the regional network of 10 were established, a new comparison could ask whether parks that enacted behavioral requirements as conduct avoided the crisis seen in the prototype. Under the proposed coding, the warning to provide 'not just sites but services' is a behavioral requirement. In the architects' model it appears as drawn silhouettes of businesspeople and visitors. That is a spatial rendering. It would count as behavioral enactment only if a service commitment were documented separately. A stage-gate review that actually halted a phase would be the contrasting, behavioral enactment."
+  },
+  "artifact_file": "artifacts/davegoldblatt-stp-space-encodes-partnership-rules/source_check.py",
+  "references": [
+    "https://doi.org/10.1007/s10551-023-05359-3",
+    "https://iris.unimore.it/bitstream/11380/1335166/3/JBE%20Ungureanu%20draft%20before%20publication.pdf"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20404",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Among the four 'key strategies' it reports, the abstract lists that the potential benefits of partnering with business outweigh the risks. This is leaders' perceived balance, not a strategy and not a measured outcome of partnerships.",
+  "spec_issue": {
+    "loophole": "The abstract says qualitative findings from interviews with members of the Council on Social Work Education's Leadership Roundtable identify four key strategies. Three of them are actions: more interdisciplinary work, equipping students for collaborative work, and a cohesive message from the field. The fourth, that the potential benefits of partnering with business outweigh the risks, is an assessment of anticipated threats and opportunities. It does not say what to do, and it does not record whether realized partnerships delivered benefits or incurred threats.",
+    "proposed_fix": "Report the fourth item as leaders' perceived net balance, separate from the three action strategies. A new test would elicit the specific threats and opportunities leaders anticipate. It would then follow actual social work and business partnerships and record which anticipated benefits and which anticipated threats occurred, and how they compared. A leader who expects net benefit from a partnership that has not yet formed counts toward the authors' fourth item. Suppose the same partnership forms and incurs one anticipated threat while delivering several anticipated benefits. The proposed test would record both. It would count against net benefit only if the realized costs outweighed the realized benefits."
+  },
+  "artifact_file": "artifacts/davegoldblatt-perceived-vs-realized-partnership-balance/source_check.py",
+  "references": [
+    "https://doi.org/10.1093/sw/swy015",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A29688557%20AND%20SRC%3AMED&resulttype=core&format=json"
+  ]
+}

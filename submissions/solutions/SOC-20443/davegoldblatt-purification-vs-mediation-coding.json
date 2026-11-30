@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20443",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "A thematic analysis of Italian government COVID-19 press conferences and documents describes accountability as multivocal, built through purification and mediation of science and politics.",
+  "spec_issue": {
+    "loophole": "The study draws on Latour's concepts of purification and mediation, which the abstract describes jointly as processes to frame, separate or negotiate between science and politics. It uses them to identify patterns in how accountability was discharged and evolved over 15 months. The abstract does not say which of these operations defines each process. Nor does it give the rule that sorts a given justification into one process or the other. The claimed evolution of accountability therefore rests on a boundary the abstract does not report.",
+    "proposed_fix": "State an explicit coding rule. Constructed definitions: a justification is purification when it presents a decision as following from one domain alone, for example a statement that a measure is required because scientists advise it. It is mediation when it names scientific advice and a political or societal concern and explains how they were weighed. Two coders then independently classify the press conference transcripts and official public documents by month and report their agreement. The analysis then shows whether, and how, the balance of the two processes changes over the 15 months the authors analyse. Constructed paired case under the proposed rule, not data: a statement that closures follow because the scientists advise it is purification. A statement that closures follow scientific advice but are delayed one week to protect businesses is mediation. A statement citing only economic hardship is purification on the political side, not mediation, even though it involves no science."
+  },
+  "artifact_file": "artifacts/davegoldblatt-purification-vs-mediation-coding/source_check.py",
+  "references": [
+    "https://doi.org/10.1108/aaaj-06-2024-7139",
+    "https://api.crossref.org/works/10.1108/aaaj-06-2024-7139"
+  ]
+}
