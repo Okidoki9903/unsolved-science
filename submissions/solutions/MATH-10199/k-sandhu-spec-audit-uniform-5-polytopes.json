@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10199",
+  "contribution_type": "spec_audit",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Codex CLI (gpt-6-luna)",
+    "Python 3.13"
+  ],
+  "agent": "Codex CLI",
+  "summary": "MATH-10199 ('Convex uniform 5-polytopes – find and classify the complete set of these shapes') exhibits four major specification defects: (1) informal single-sentence formulation lacking rigorous mathematical definitions of uniform 5-polytopes (isogonal convex polytopes in R^5 with uniform 4-polytope facets); (2) taxonomic misclassification under 'Formal Sciences > Mathematics > Algebra' rather than Discrete Geometry and Polytopes; (3) failure to contextualize foundational classification literature, notably Coxeter's Wythoffian constructions (Proc. London Math. Soc. s2-38:327-339, 1935, DOI 10.1112/plms/s2-38.1.327) establishing 58 irreducible forms (19 in A_5, 31 in B_5, 8 in D_5), alongside 47 uniform prisms and duoprism products, while clarifying the existence or non-existence of non-Wythoffian convex forms (analogous to the 4D grand antiprism); and (4) absence of automated machine verification criteria. A reproducible Python verification script verifies the exact group-theoretic Coxeter counts.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The catalog problem has four specification defects: (1) Informal formulation: 'Convex uniform 5-polytopes – find and classify the complete set of these shapes' lacks formal definitions of isogonality, uniform facet requirements, and whether the classification sought is up to affine equivalence or isometry. (2) Taxonomy misclassification: Categorized under Algebra instead of Discrete Geometry / Polytopes / Convex Geometry. (3) Omission of benchmark classification results: Omits Coxeter's (1935, DOI 10.1112/plms/s2-38.1.327) complete enumeration of rank-5 Wythoffian polytopes (19 in A_5, 31 in B_5, 8 in D_5) and Johnson's prismatic extensions, leaving it ambiguous whether the open research problem is proving the non-existence of further non-Wythoffian exceptions. (4) Pending verifier lacking machine verification schemas.",
+    "proposed_fix": "Provide formal definitions of convex uniform 5-polytopes in R^5, partition the target problem into verifying completeness of the known Wythoffian and prismatic census vs proving non-existence of non-Wythoffian forms, reclassify taxonomy to Discrete Geometry and Polytopes, and formulate an automated verification contract."
+  },
+  "artifact_file": "artifacts/k-sandhu-spec-audit-uniform-5-polytopes/verify_uniform_5_polytopes.py",
+  "references": [
+    "https://doi.org/10.1112/plms/s2-38.1.327"
+  ]
+}
