@@ -1,0 +1,126 @@
+{
+  "grids": {
+    "2": {
+      "candidate_ranks_checked": 18,
+      "pairwise_false_acceptances": 0
+    },
+    "3": {
+      "candidate_ranks_checked": 162,
+      "pairwise_false_acceptances": 0
+    },
+    "4": {
+      "candidate_ranks_checked": 1944,
+      "pairwise_false_acceptances": 2
+    }
+  },
+  "single_example": {
+    "prices_A_through_D": [
+      1,
+      2,
+      3,
+      2
+    ],
+    "observed_order": "ABCD",
+    "compatible_ranks_and_witness_values": {
+      "ABCD": [
+        "23/5",
+        "22/5",
+        "21/5",
+        "3"
+      ],
+      "ACBD": [
+        "22/5",
+        "17/5",
+        "21/5",
+        "3"
+      ],
+      "BACD": [
+        "22/5",
+        "23/5",
+        "21/5",
+        "3"
+      ],
+      "BCAD": [
+        "18/5",
+        "22/5",
+        "21/5",
+        "3"
+      ],
+      "CABD": [
+        "18/5",
+        "17/5",
+        "21/5",
+        "3"
+      ],
+      "CBAD": [
+        "16/5",
+        "17/5",
+        "21/5",
+        "3"
+      ],
+      "CBDA": [
+        "14/5",
+        "17/5",
+        "21/5",
+        "3"
+      ]
+    },
+    "false_acceptances_under_pair_rule": [
+      "BCDA"
+    ],
+    "all_pair_comparisons_shared_by_compatible_ranks": [
+      "BD",
+      "CD"
+    ],
+    "obstruction_for_BCDA": {
+      "cycle": [
+        0,
+        3,
+        2,
+        1,
+        0
+      ],
+      "weight_sum": "0"
+    }
+  },
+  "joint_example": {
+    "rounds": [
+      {
+        "prices_A_through_C": [
+          1,
+          1,
+          2
+        ],
+        "observed_order": "ABC"
+      },
+      {
+        "prices_A_through_C": [
+          2,
+          1,
+          1
+        ],
+        "observed_order": "CAB"
+      }
+    ],
+    "intersection_ignoring_shared_values": [
+      "ACB",
+      "CAB"
+    ],
+    "jointly_compatible_ranks_and_witness_values": {
+      "ACB": [
+        "15/4",
+        "5/2",
+        "3"
+      ]
+    },
+    "joint_obstruction_for_CAB": {
+      "cycle": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "weight_sum": "0"
+    }
+  }
+}
