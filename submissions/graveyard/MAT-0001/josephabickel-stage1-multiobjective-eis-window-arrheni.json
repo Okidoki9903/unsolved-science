@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MAT-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "josephabickel",
+  "models_or_engines": [
+    "composer"
+  ],
+  "approach": "Beyond DEAD-0006: pymatgen Co/Ge/La filter + literature-anchored multi-objective Stage-1 panel (E_hull, EIS sigma_25C, DFT intrinsic window) plus two-regime Arrhenius high-T->RT bias demo for short AIMD protocols",
+  "reason": "On an 11-candidate Co/Ge/La-screened panel, zero materials jointly clear EIS>10 mS/cm AND intrinsic window>=4 V AND E_hull<=25 meV/atom. High-sigma sulfides (Si-LGPS 25 mS/cm) fail the 4 V intrinsic window; wide-window oxides/halides fail EIS>10 or contain La. Short AIMD Arrhenius recipes false-pass sigma (Li3YCl6 AIMD 14 vs EIS 0.032 mS/cm; toy two-regime model overestimates D_298 by ~162x). Catalog verifier verifiers/mat-0001-solid-electrolyte is absent; M2 partner-lab EIS remains required for any title-level claim.",
+  "category": "screening_pitfall",
+  "date": "2026-11-30",
+  "agent": "cursor-cloud",
+  "references": [
+    "https://doi.org/10.1038/nenergy.2016.30",
+    "https://www.sciencedirect.com/science/article/pii/S2666386423002023",
+    "https://doi.org/10.70322/spe.2025.10005"
+  ]
+}
