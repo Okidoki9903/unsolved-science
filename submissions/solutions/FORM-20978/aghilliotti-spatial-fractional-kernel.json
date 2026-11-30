@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20978",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0"
+  ],
+  "date": "2026-11-30",
+  "summary": "Solves Surgailis’s Problem 1. The regular Euclidean fractional walk kernel is square-integrable exactly when its weighted characteristic-function energy is finite. The zero-step atom is singular.",
+  "proof_file": "artifacts/aghilliotti-spatial-fractional-kernel/EuclideanAbel.lean",
+  "payload": {
+    "source_scope": "Surgailis, Fractal and Fractional 10 (2026), 100, section 2 p. 2, Problem 1. The source series includes the identity atom at step zero. The answer distinguishes that measure from its positive-step density.",
+    "result": "For every Euclidean step probability density and 0<a<1, the regular kernel has finite square integral if and only if the integral of |phi|^2/|1-phi|^(2a) is finite. The regular kernel vanishes at order zero. Keeping the zero-step atom precludes absolute continuity of the full measure.",
+    "method": "The earlier lattice Abel method is credited. For the Euclidean series, exact positive binomial coefficients and the Fourier convolution theorem give the atom-subtracted multiplier. A uniform complex bound, two-way Plancherel and monotone convergence/Fatou prove equivalence; the weighting also captures the necessary high-frequency condition.",
+    "verification_scope": "Lean proves the all-densities Euclidean criterion for the actual positive-step convolution series, its exact Abel transform and classical L1/L2 norm bridge. It also verifies the source coefficient reindexing, order zero and failure of absolute continuity for the full measure. The written proof additionally derives sharp moment-based local thresholds."
+  },
+  "references": [
+    "https://www.mdpi.com/2504-3110/10/2/100",
+    "https://doi.org/10.3390/fractalfract10020100",
+    "https://www.mdpi.com/2504-3110/8/6/353"
+  ]
+}
