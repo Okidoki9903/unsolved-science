@@ -1,9 +1,16 @@
-# Prior model odds and the replication verdict
+# Changing the alternative model and changing the prior model odds
 
-Kanai asked how replications should incorporate earlier findings. In the replication team's subsequent reply, Table 1 lists both the planned confirmatory Bayes factor BF₀₁ and an exploratory factor BF₀ᵣ using an alternative informed by the original study. We use *all 17* effects and keep the two factors paired by effect. A factor in this orientation multiplies prior null-to-alternative odds. At prior alternative-to-null odds t, the posterior favors the alternative exactly when BF < t.
+Kanai asked how a replication should use earlier findings. Boekel and colleagues report two Bayes factors for each of 17 effects in Table 1 of their reply. The planned analysis uses the confirmatory alternative. The exploratory analysis uses an alternative informed by the original study. Both factors compare the null with their respective alternative.
 
-With equal prior odds, effects 12 through 16 favor the null under the confirmatory analysis and the alternative under the exploratory analysis. At the customary factor-of-three evidence threshold, the confirmatory/exploratory counts favoring the null are 8/9. The counts favoring the alternative are 0/1. Thus similar aggregate totals at a stronger cutoff can conceal five individual directional changes at the equal-odds cutoff. The supplied script also changes the prior *model odds* while holding each published factor fixed. Changing those odds is a separate operation from changing the prior *within* the alternative.
+**Changing the alternative.** Fix equal prior model odds. Apply the same evidence rule to both factors and match the results by effect ID. A factor above 1 favors the null. At the stronger cutoff, put factors ≥3 in the null category, factors ≤1/3 in the alternative category, and all others in the middle.
 
-Run `python3 verify.py` to replay the paired counts for odds 1/3, 1 and 3 from the transcribed Table 1. This comparison uses published rounded factors. The outcomes share studies and participants. It supplies no independent-binomial inference, causal attribution or judgment of which prior is best. Each setting compares the null with the alternative of that particular analysis.
+| Evidence rule | Confirmatory totals | Exploratory totals | Matched transitions, confirmatory to exploratory |
+|---|---|---|---|
+| Direction (factor 1) | 16 null, 1 alternative | 11 null, 6 alternative | 11 stay null, 1 stays alternative, and effects 12–16 move from null to alternative |
+| Factor of three | 8 null, 9 middle, 0 alternative | 9 null, 7 middle, 1 alternative | 8 stay null and 7 stay in the middle. Effect 7 moves from middle to alternative. Effect 11 moves from middle to null. |
 
-[Kanai commentary](https://doi.org/10.1016/j.cortex.2015.02.020) · [Boekel et al. reply, Table 1](https://pure.uva.nl/ws/files/61950135/1_s2.0_S001094521500221X_main.pdf)
+The source table reports factors to two decimals. The nearest reported factors to the three boundaries are 0.27 (near 1/3), 1.06 (near 1), and 3.32 (near 3). Rounding to the nearest 0.01 preserves every classification.
+
+**Changing the prior model odds.** Hold each published factor fixed. With prior alternative-to-null odds t, the posterior alternative-to-null odds equal t/BF. For t of 1/3, 1, and 3, the confirmatory counts favoring the alternative are 0, 1, and 9. The corresponding exploratory counts are 1, 6, and 8.
+
+Run `python3 verify.py` to replay the counts from the 17 published pairs. Several effects share studies or participants, so the counts describe these effects without an independence assumption. [Kanai commentary](https://doi.org/10.1016/j.cortex.2015.02.020) · [Boekel et al. reply, Table 1](https://pure.uva.nl/ws/files/61950135/1_s2.0_S001094521500221X_main.pdf)

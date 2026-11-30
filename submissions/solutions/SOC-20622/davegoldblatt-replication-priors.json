@@ -7,11 +7,11 @@
     "GPT-6.2 Astra",
     "Python 3 standard library"
   ],
-  "summary": "Paired reanalysis of all 17 published replication factors finds five effects change which model has higher posterior probability under equal prior odds, while the factor-of-three null counts move only from eight to nine.",
+  "summary": "Across 17 paired effects, switching from the confirmatory to the exploratory alternative changes five directional verdicts at factor 1. At the factor-of-three cutoff, two effects leave the middle category, one toward each model.",
   "date": "2026-11-30",
   "reduction": {
     "target": "Reduce a binary replication verdict to its explicitly chosen alternative and prior model odds",
-    "argument": "Reorient the reported null-over-alternative Bayes factors into posterior odds using a common model-odds setting. The paired effect IDs reveal five directional flips at equal odds. Cross-checking factor-of-three counts reproduces the replication authors’ aggregate summary."
+    "argument": "Compare the two factors for each effect at the same threshold and equal prior model odds. At factor 1, totals move from 16 null and 1 alternative to 11 and 6. At factor three, null/middle/alternative totals move from 8/9/0 to 9/7/1. Separately, vary prior model odds with each factor held fixed. All categories survive nearest-hundredth rounding."
   },
   "artifact_file": "artifacts/davegoldblatt-replication-priors/README.md",
   "proof_file": "artifacts/davegoldblatt-replication-priors/verify.py",
@@ -27,6 +27,16 @@
       15,
       16
     ],
-    "paired_effects": 17
+    "paired_effects": 17,
+    "factor_three_transitions": {
+      "middle_to_alternative": [
+        7
+      ],
+      "middle_to_null": [
+        11
+      ],
+      "unchanged_null": 8,
+      "unchanged_middle": 7
+    }
   }
 }
