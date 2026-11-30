@@ -1,21 +1,9 @@
 #!/usr/bin/env python3
-"""Exact-arithmetic checks for the Katai H_t counterexample (FORM-20768).
+"""Katai H_t counterexample (FORM-20768).
 
 R(z) = exp(-2z/(1-z)) = sum t_n z^n,
 f(z) = (1/(1-z)) * Int_0^1 phi(s) exp(-s(1+z)/(1-z)) ds,   phi(s) = s^M (1-s)^M, M = 6,
 b_n = f_n (real, f = sum f_n z^n).  Claim: sum_v b_{v+l} t_v = 0 for every l >= 0.
-
-Finite claims checked here (stdlib only; Fractions and integers; no floats in any assert):
- 1. calibration: R = 1 - z/2 forces b_{l+1} = 2 b_l (no nonzero l^1 solution), and R = 1 - 2z
-    has the elementary solution b_v = 2^-v (Theorem 3 mechanism).
- 2. t_0 = 1, and the closed form t_n = sum_k (-2)^k/k! C(n-1,k-1) equals the power series of
-    exp(-2z/(1-z)) (computed independently by the recurrence n e_n = sum k u_k e_{n-k}).
- 3. phi^(j)(0) = phi^(j)(1) = 0 for j < M (boundary terms of the integrations by parts vanish).
- 4. Exact coefficients f_n in Q + Q/e, and a rigorous rational enclosure of 1/e.
- 5. f_0 > 0 (f is not zero); truncated pairings P_l(V) = sum_{v<=V} f_{v+l} t_v are enclosed
-    in exact intervals and shrink toward 0 as V grows.  This is a sanity check only: the exact
-    vanishing of the infinite sums is proved analytically in proof.md and is NOT established
-    by a finite truncation.
 """
 from fractions import Fraction as Fr
 from math import comb, factorial

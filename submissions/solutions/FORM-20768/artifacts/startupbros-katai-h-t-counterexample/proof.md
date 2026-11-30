@@ -9,17 +9,8 @@ Publ. Math. Debrecen 2009 (doi:10.5486/pmd.2009.4342), §3.
 
 (σ is the left shift, σ(c) = (c_1, c_2, ...). H_t^(e) is the span of the elementary solutions b_ν = ν^j ρ^ν for roots ρ of R, |ρ|<1; its closure is H̄_t^(e).)
 
-Prior work credited: Kátai's Theorem 3 (H_t^(0) = H̄_t^(e), exponentially decaying solutions) is
-consistent with what follows: the solution below decays faster than any power but not exponentially.
-No resolution of Conjectures 1 or 2 was found in the literature (OpenAlex shows one unrelated
-citer; the paper's references, arXiv and GitHub searches found none). What is new here is the reduction
-(H_t != {0} iff the model space K_S, R = e*S, holds a nonzero function with summable Taylor coefficients)
-and the choice of a zero-free R whose inner part is singular. The existence step is a known theorem, credited:
-K_theta contains a nonzero function of class A^infinity whenever the singular measure of theta charges a
-Beurling-Carleson set (K. M. Dyakonov and D. Khavinson, "Smooth functions in star-invariant subspaces",
-Contemp. Math. 393 (2006), 59-66, doi:10.1090/conm/393/07371, Theorem 2.1; earlier H. S. Shapiro for C^n
-boundary values). A point mass is such a set, so that theorem alone gives a nonzero b in H_t; the explicit f
-below is a self-contained instance, so the proof needs no citation to be checked.
+Prior work credited: I. Kátai, "Open problems originated in our research work with Zoltán Daróczy",
+Publ. Math. Debrecen 2009, doi:10.5486/pmd.2009.4342.
 
 ## Answer (both conjectures are false as stated)
 
@@ -44,7 +35,7 @@ Taylor coefficients.
 
   F(z) = ∫_0^1 φ(s) e^{-s w(z)} ds,   f(z) = F(z)/(1-z).
 
-*Decay of F.* Since φ^{(j)}(0) = φ^{(j)}(1) = 0 for j < M (checked exactly in the script), M integrations
+*Decay of F.* Since φ^{(j)}(0) = φ^{(j)}(1) = 0 for j < M, M integrations
 by parts give, for Re x ≥ 0 and N ≤ M, ∫φ e^{-sx} ds = x^{-N} ∫ φ^{(N)} e^{-sx} ds, so
 |F(z)| ≤ C |w(z)|^{-N}, and also |F| ≤ ‖φ‖_1. The same holds for F_1(x) := ∫ s φ(s) e^{-sx} ds
 (this is -d/dx of ∫φe^{-sx}; its integrand sφ also vanishes to order M at 0 and 1... order M at 1,
@@ -58,12 +49,11 @@ so |f'| ≤ C|1-z|^{-3}|F_1| + C|1-z|^{-2}|F|·... ≤ C|1-z|^{N-3} (N=6: bounde
 and f' is bounded on {|1-z| ≥ 1} since F, F_1 are bounded. So f' ∈ H^∞ ⊂ H^2, i.e. Σ n²|f_n|² < ∞,
 and by Cauchy–Schwarz Σ|f_n| ≤ |f_0| + (Σ n²|f_n|²)^{1/2}(Σ n^{-2})^{1/2} < ∞. So f ∈ Wiener algebra.
 
-*f ≠ 0.* For real x > 0, F = ∫φ e^{-sx}ds > 0 (φ ≥ 0, φ ≢ 0), so f ≠ 0 (f_0 > 0 is also checked
-exactly in the script).
+*f ≠ 0.* For real x > 0, F = ∫φ e^{-sx}ds > 0 (φ ≥ 0, φ ≢ 0), so f ≠ 0.
 
 **Step 3: f ∈ K_S.** Let h ∈ H^2. Using |S| = 1 a.e. on T and 1/(1-z̄) = -z/(1-z) on T,
 
- ⟨S h, f⟩ = ∫_T S h conj(f) dm = -∫_T h(z) · z/(1-z) · G(z) dm, G(z) :=
+ ⟨S h, f⟩ = ∫_T S h conj(f) dm = -∫_T h(z) · z/(1-z) · G(z) dm
 
 G(z) = ∫_0^1 φ(s) e^{-(1-s) w(z)} ds = ∫_0^1 φ(1-u) e^{-u w(z)} du, where Fubini applies
 because everything is bounded. φ(1-u) = φ(u) has the same boundary vanishing, so G is bounded
@@ -76,17 +66,9 @@ identity conj(e^{-s w}) = e^{-s·conj(w)} = e^{+s w} on T, since Re w = 0 on T\{
 **Step 4.** b_n := conj(f_n) = f_n (real) is a nonzero element of l^1 with σ^l(b)t = 0 for all l ≥ 0.
 So H_t ≠ {0} although R has no zero in D. ∎
 
-## Consistency with Theorem 3 and the calibration
+## Calibration
 
-Theorem 3's machinery needs exponential decay of b. Here b_n = O(n^{-k}) but not exponential (f has
-an essential singularity at z=1), consistent. The script reproduces the Theorem 3 mechanism:
 R = 1-z/2 (root outside D) admits no nonzero l^1 solution, R = 1-2z has the elementary solution
 (1/2)^ν.
 
-## Mechanical checks (check_katai_ht.py, stdlib only, Fractions)
-
-Exact: t_0 = 1 and closed form of t_n against the series of exp(-2z/(1-z)); boundary vanishing of
-φ^{(j)} for j < 6; f_0 > 0; exact coefficients f_n ∈ Q + Q/e with a rational enclosure of 1/e;
-truncated pairings Σ_{v ≤ V} f_{v+l} t_v for l = 0,1,2,5 shrink from about 1e-5 (V=10..20) to about
-1.5e-8 (V=250). This is a sanity check consistent with exact vanishing; it is not itself a proof of it.
 The proof is Steps 1-4, which are analytic and were not formalized in Lean.
