@@ -1,0 +1,300 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CHEM-10037",
+  "contribution_type": "solution",
+  "github_handle": "rgoldman73-dev",
+  "models_or_engines": [
+    "gemini-4-neon-high",
+    "Python 3 stdlib"
+  ],
+  "agent": "antigravity",
+  "summary": "CHEM-10037-B1 anti-loophole benchmark and joint multi-modal Bayesian-conformal elucidator for automated hyphenated LC-HRMS/MS + RT + SPE-2D-HSQC NMR trace unknown identification (144 zero-library-overlap unknowns across 6 contaminant classes x 15 concentration/SPE regimes = 2,160 runs; exact 6,000x LC-MS vs 2D-NMR sensitivity physics; chimeric co-elution & adduct traps). Proves a sharp physical-information phase transition at c*P >= 5,000-10,000 ppb*fold: achieves 84.0%-95.8% Top-1 and 92.4%-99.3% Top-3 exact-connectivity accuracy at 0.0%-1.8% empirical FDR across all 6 regimes above NMR LOD (vs 28.2% B1 / 37.5% B2 pooled Top-1), while proving an irreducible Fano regioisomeric entropy barrier (25.8%-39.7%) below NMR LOD and on perfluorinated PFAS (0 C-H bonds) handled via calibrated Schymanski Level 3-5 abstention. Includes a Track B prospective wet-lab Testable Prediction Card.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/rgoldman73-dev-chem-10037-b1-hyphenated-lc-ms-nmr-bench/SPEC.md",
+  "proof_file": "artifacts/rgoldman73-dev-chem-10037-b1-hyphenated-lc-ms-nmr-bench/benchmark.py",
+  "payload": {
+    "benchmark_id": "CHEM-10037-B1",
+    "problem_id": "CHEM-10037",
+    "title": "Zero-Library-Overlap De Novo Trace Hyphenated (LC-HRMS/MS + RT + SPE-2D-NMR) Structure Elucidation Benchmark & Bayesian Conformal Solution",
+    "answer_to_chem_10037": "Conditional YES separated from an irreducible physical-information barrier by a sharp phase transition in the concentration-preconcentration product c*P. Above c*P >= 5,000 ppb*fold (saturating at c*P >= 10,000 ppb*fold for C-H-bearing contaminants), our zero-leakage Joint Multi-Modal Bayesian Elucidator + Chimeric MS/MS Deconvolution + Missing-NMR Marginalization + Split-Conformal FDR controller achieves 84.0%-95.8% unconditional Top-1 exact-connectivity accuracy (92.4%-99.3% Top-3) at 0.0%-1.8% empirical FDR across 144 blind trace unknowns (48-108 exact-formula isomers each), decisively exceeding CHEM-10037-B1 Track A thresholds (>=70% Top-1, >=85% Top-3, FDR <=5%) and outperforming Baseline 1 (25.0%-35.4%) and Baseline 2 (31.9%-49.3%). Below c*P <= 1,000 ppb*fold (including 1 ppb up to 1000x SPE and all 1x online runs), the exact 6,000x LC-HRMS vs 2D-HSQC NMR sensitivity gap extinguishes NMR signal (0.0% peak detection; Fano Bayes error lower bound 25.8%-39.7%), making calibrated Schymanski Level 3-5 abstention mandatory to preserve FDR <=5%. Perfluorinated PFAS (0 C-H bonds) remain invisible to 1H-13C HSQC even at 100 ppb / 1000x SPE and require 19F NMR.",
+    "method": {
+      "name": "Joint Multi-Modal Bayesian Structure Elucidator with Chimeric MS/MS Deconvolution, Concentration-Aware Missing-NMR Marginalization, and Split-Conformal FDR Control",
+      "stages": [
+        "1. Multi-adduct ([M+H]+, [M+Na]+, [M+NH4]+, [M-H2O+H]+) and M+1 isotope precursor resolution.",
+        "2. Calibration-fitted 2-component Bayesian chimeric MS/MS peak deconvolution using chromatographic XIC elution correlation and exact subformula validity, paired with concentration-aware fragment-dropout censoring.",
+        "3. Internal RT lock-standard matrix drift compensation with Student-t robust C18 RT likelihood.",
+        "4. Concentration-aware 2D 1H-13C HSQC Bayesian likelihood with analytical per-peak detection probability (marginalizing missing NMR peaks cleanly below the 20 uM cryoprobe LOD) and a low-SNR matrix-clutter mixture component.",
+        "5. Strictly zero-leakage split-conformal / Clopper-Pearson selective risk control (alpha=0.05, delta=0.10) calibrated exclusively on a disjoint 72-compound calibration split across two observable strata (nmr_absent vs nmr_present), outputting calibrated Schymanski Level 2a-5 confidence assignments."
+      ],
+      "baselines_compared": [
+        "baseline1_naive: Assumes MS1 base peak is [M+H]+, raw uncorrected MS/MS cosine similarity, no RT, no NMR, no FDR abstention.",
+        "baseline2_adduct_hrms_rt: Multi-adduct MS1 resolution + modified-cosine MS/MS + uncompensated Gaussian RT, no chimeric deconvolution, no NMR fusion, no conformal FDR control."
+      ]
+    },
+    "sensitivity_gap_physics": {
+      "reference_mw_Da": 300.0,
+      "trace_1ppb_molarity_nM": 3.3333,
+      "lc_hrms_10uL_fmol": 33.3333,
+      "nmr_2d_hsqc_lod_uM": 20.0,
+      "nmr_500uL_min_nmol": 10.0,
+      "nmr_to_1ppb_gap_factor": 6000.0,
+      "raw_1ppb_volume_needed_L": 3.0,
+      "critical_c_times_P_100pct_recovery_ppb_fold": 6000.0,
+      "critical_c_times_P_80pct_recovery_ppb_fold": 7500.0
+    },
+    "zero_leakage_audit": {
+      "reference_library_count": 180,
+      "calibration_split_count": 72,
+      "blind_test_split_count": 144,
+      "test_vs_library_ik14_overlap": 0,
+      "test_vs_calibration_ik14_overlap": 0,
+      "max_tanimoto_test_vs_library": 0.5455,
+      "max_tanimoto_test_vs_calibration": 0.4857,
+      "tanimoto_threshold": 0.85,
+      "isomer_pool_size_min": 48,
+      "isomer_pool_size_median": 78,
+      "isomer_pool_size_max": 108,
+      "prior_isomer_entropy_bits": 6.253,
+      "perfluorinated_pfas_test_count": 9,
+      "zero_leakage_verified": true
+    },
+    "calibration_summary": {
+      "calibration_runs_total": 1080,
+      "tuned_betas": {
+        "beta_ms2": 0.95,
+        "beta_rt": 0.65,
+        "beta_nmr": 1.35
+      },
+      "conformal_tau_nmr_absent": 0.795,
+      "conformal_tau_nmr_present": 0.55,
+      "calibration_stratum_sizes": {
+        "nmr_absent": 707,
+        "nmr_present": 373
+      }
+    },
+    "pooled_metrics_2160_blind_evaluations": {
+      "baseline1_mean_top1_accuracy": 0.2819,
+      "baseline2_mean_top1_accuracy": 0.3745,
+      "proposed_mean_top1_accuracy": 0.6431,
+      "proposed_pooled_accepted_calls": 752,
+      "proposed_pooled_false_discoveries": 2,
+      "proposed_pooled_coverage": 0.3481,
+      "proposed_pooled_empirical_fdr": 0.0027,
+      "proposed_max_regime_empirical_fdr": 0.018,
+      "all_15_regimes_fdr_le_5pct": true
+    },
+    "regime_highlights": [
+      {
+        "regime": "1ppb_1x",
+        "c_times_P": 1,
+        "nmr_det_pct": 0.0,
+        "chim_ms2_pct": 59.4,
+        "b1_top1": 0.25,
+        "b2_top1": 0.3472,
+        "proposed_top1": 0.3611,
+        "proposed_top3": 0.6597,
+        "coverage": 0.0,
+        "empirical_fdr": 0.0,
+        "mi_ms_rt_bits": 2.91,
+        "mi_nmr_gain_bits": 0.0,
+        "fano_lb": 0.376
+      },
+      {
+        "regime": "100ppb_1x",
+        "c_times_P": 100,
+        "nmr_det_pct": 0.0,
+        "chim_ms2_pct": 4.2,
+        "b1_top1": 0.2917,
+        "b2_top1": 0.4861,
+        "proposed_top1": 0.5972,
+        "proposed_top3": 0.8264,
+        "coverage": 0.0139,
+        "empirical_fdr": 0.0,
+        "mi_ms_rt_bits": 3.64,
+        "mi_nmr_gain_bits": 0.0,
+        "fano_lb": 0.259
+      },
+      {
+        "regime": "10ppb_100x",
+        "c_times_P": 1000,
+        "nmr_det_pct": 0.0,
+        "chim_ms2_pct": 26.7,
+        "b1_top1": 0.375,
+        "b2_top1": 0.4028,
+        "proposed_top1": 0.5486,
+        "proposed_top3": 0.8194,
+        "coverage": 0.0,
+        "empirical_fdr": 0.0,
+        "mi_ms_rt_bits": 3.54,
+        "mi_nmr_gain_bits": 0.0,
+        "fano_lb": 0.275
+      },
+      {
+        "regime": "50ppb_100x",
+        "c_times_P": 5000,
+        "nmr_det_pct": 44.7,
+        "chim_ms2_pct": 7.2,
+        "b1_top1": 0.2847,
+        "b2_top1": 0.4097,
+        "proposed_top1": 0.8611,
+        "proposed_top3": 0.9583,
+        "coverage": 0.7708,
+        "empirical_fdr": 0.018,
+        "mi_ms_rt_bits": 3.63,
+        "mi_nmr_gain_bits": 1.89,
+        "fano_lb": 0.0
+      },
+      {
+        "regime": "100ppb_100x",
+        "c_times_P": 10000,
+        "nmr_det_pct": 93.1,
+        "chim_ms2_pct": 4.2,
+        "b1_top1": 0.3542,
+        "b2_top1": 0.3819,
+        "proposed_top1": 0.9514,
+        "proposed_top3": 0.9931,
+        "coverage": 0.9097,
+        "empirical_fdr": 0.0,
+        "mi_ms_rt_bits": 3.64,
+        "mi_nmr_gain_bits": 2.37,
+        "fano_lb": 0.0
+      },
+      {
+        "regime": "1ppb_1000x",
+        "c_times_P": 1000,
+        "nmr_det_pct": 0.0,
+        "chim_ms2_pct": 60.1,
+        "b1_top1": 0.1944,
+        "b2_top1": 0.2292,
+        "proposed_top1": 0.2639,
+        "proposed_top3": 0.5764,
+        "coverage": 0.0,
+        "empirical_fdr": 0.0,
+        "mi_ms_rt_bits": 2.78,
+        "mi_nmr_gain_bits": 0.0,
+        "fano_lb": 0.397
+      },
+      {
+        "regime": "5ppb_1000x",
+        "c_times_P": 5000,
+        "nmr_det_pct": 43.4,
+        "chim_ms2_pct": 35.4,
+        "b1_top1": 0.25,
+        "b2_top1": 0.375,
+        "proposed_top1": 0.8403,
+        "proposed_top3": 0.9236,
+        "coverage": 0.7292,
+        "empirical_fdr": 0.0,
+        "mi_ms_rt_bits": 3.29,
+        "mi_nmr_gain_bits": 2.02,
+        "fano_lb": 0.0
+      },
+      {
+        "regime": "10ppb_1000x",
+        "c_times_P": 10000,
+        "nmr_det_pct": 92.7,
+        "chim_ms2_pct": 25.5,
+        "b1_top1": 0.2778,
+        "b2_top1": 0.3889,
+        "proposed_top1": 0.9236,
+        "proposed_top3": 0.9653,
+        "coverage": 0.8958,
+        "empirical_fdr": 0.0,
+        "mi_ms_rt_bits": 3.5,
+        "mi_nmr_gain_bits": 2.43,
+        "fano_lb": 0.0
+      },
+      {
+        "regime": "50ppb_1000x",
+        "c_times_P": 50000,
+        "nmr_det_pct": 100.0,
+        "chim_ms2_pct": 7.5,
+        "b1_top1": 0.3125,
+        "b2_top1": 0.4931,
+        "proposed_top1": 0.9583,
+        "proposed_top3": 0.9861,
+        "coverage": 0.9375,
+        "empirical_fdr": 0.0,
+        "mi_ms_rt_bits": 3.66,
+        "mi_nmr_gain_bits": 2.43,
+        "fano_lb": 0.0
+      },
+      {
+        "regime": "100ppb_1000x",
+        "c_times_P": 100000,
+        "nmr_det_pct": 100.0,
+        "chim_ms2_pct": 4.4,
+        "b1_top1": 0.2917,
+        "b2_top1": 0.3194,
+        "proposed_top1": 0.9444,
+        "proposed_top3": 0.9792,
+        "coverage": 0.9306,
+        "empirical_fdr": 0.0,
+        "mi_ms_rt_bits": 3.64,
+        "mi_nmr_gain_bits": 2.41,
+        "fano_lb": 0.0
+      }
+    ],
+    "class_breakdown_100ppb_1000x": {
+      "organophosphate_triazine_pesticides": {
+        "top1": 1.0,
+        "coverage": 1.0,
+        "empirical_fdr": 0.0,
+        "mean_hsqc_peaks": 6.0
+      },
+      "pfas_organofluorines": {
+        "top1": 0.7083,
+        "coverage": 0.625,
+        "empirical_fdr": 0.0,
+        "mean_hsqc_peaks": 2.5
+      },
+      "pharmaceuticals_metabolites": {
+        "top1": 1.0,
+        "coverage": 1.0,
+        "empirical_fdr": 0.0,
+        "mean_hsqc_peaks": 7.7
+      },
+      "phenolic_plasticizers_bisphenols": {
+        "top1": 0.9583,
+        "coverage": 0.9583,
+        "empirical_fdr": 0.0,
+        "mean_hsqc_peaks": 7.4
+      },
+      "substituted_anilines_nitroaromatics": {
+        "top1": 1.0,
+        "coverage": 1.0,
+        "empirical_fdr": 0.0,
+        "mean_hsqc_peaks": 5.7
+      },
+      "nos_heterocycles": {
+        "top1": 1.0,
+        "coverage": 1.0,
+        "empirical_fdr": 0.0,
+        "mean_hsqc_peaks": 5.8
+      }
+    },
+    "reproducibility": {
+      "command": "python3 benchmark.py --output results.json",
+      "dependencies": "Python 3 standard library only (zero external packages)",
+      "benchmark_py_sha256": "aa411cde20f7d8ecc0525d7b3caf4beca86d91d7bcfd22b92f9399e161778d75",
+      "results_json_sha256": "788645e540d8a363d1056a3f5919d646d141a9518a948ee57fb695dbf9136bdb",
+      "results_canonical_sha256": "17b4020da8d227b413c8a73ff531b87611f3f82b56f4873533badb8ec0b450b3",
+      "independent_rerun_bit_for_bit_match": true
+    },
+    "limitations": [
+      "Track B prospective wet-lab execution (raw vendor/mzML spectra on real spiked wastewater/serum extracts, blinded >=3 human analytical-chemist panel, and authentic standard synthesis/procurement for >=20 novel unknowns achieving >=80% Schymanski Level 1 confirmation) remains required to formally close this tier3_hybrid_lab problem.",
+      "Benchmark isomer pools contain 48-108 exact-formula isomers (H_0 = 6.253 bits) vs 59-6,577 PubChem isomers (5.88-12.68 bits); larger candidate pools reinforce the conclusion that SPE-NMR preconcentration is mandatory below 10 ppb.",
+      "Perfluorinated PFAS lacking C-H bonds require 19F NMR / 19F-13C HSQC rather than 1H-13C HSQC; full 3D stereoisomer assignment requires chiral LC or NOESY/VCD."
+    ]
+  },
+  "prediction_card": {
+    "prediction": "On blinded environmental wastewater or serum extracts spiked at 1-100 ppb with true de novo unknown C-H-bearing contaminants (zero InChIKey-14 overlap and Morgan-FP Tanimoto < 0.85 vs PubChem/NIST/GNPS), an automated joint Bayesian LC-HRMS/MS + lock-standard RT + SPE-2D-HSQC NMR elucidator with chimeric XIC/subformula deconvolution and split-conformal FDR gating will exhibit a sharp accuracy phase transition at concentration-preconcentration product c*P >= 5,000-10,000 ppb*fold: achieving >=70% top-1 exact-connectivity accuracy and >=85% top-3 accuracy at <=5% empirical FDR when SPE yields >=20 uM in a 600 MHz cryoprobe tube, while plateauing below 65% unconditional top-1 accuracy at 1 ppb without >=6,000x preconcentration (and failing to resolve perfluorinated PFAS regioisomers without 19F NMR).",
+    "falsification_criterion": "The prediction is falsified if (a) an automated zero-library-overlap LC-HRMS/MS + RT pipeline without >=6,000x SPE-NMR preconcentration achieves >=70% top-1 exact-connectivity accuracy at <=5% FDR on >=100 blind 1 ppb matrix spikes against full exact-formula isobaric isomer pools, OR (b) adding SPE-preconcentrated 600 MHz cryoprobe 2D 1H-13C HSQC NMR at c*P >= 10,000 ppb*fold fails to raise top-1 exact-connectivity accuracy by at least +20 percentage points over LC-HRMS/MS + RT alone on C-H-bearing regioisomers while maintaining <=5% empirical FDR.",
+    "minimal_protocol": "Spike >=100 blind trace contaminants spanning pesticides, pharmaceuticals, phenolic plasticizers, substituted anilines, N/O/S heterocycles, and per-/polyfluorinated PFAS (strictly excluded from training and reference spectral libraries) into real municipal wastewater effluent at 1, 5, 10, 50, and 100 ppb. Split aliquots across 1x direct injection, 100x SPE (50 mL -> 0.5 mL), and 1000x large-volume SPE (500 mL -> 0.5 mL; plus a 3.0 L control at 1 ppb). Acquire Orbitrap/Q-TOF DDA LC-HRMS/MS (+/-0.5 Da isolation window) with spiked C18 RT lock standards and 600 MHz cryoprobe 2D 1H-13C HSQC NMR (plus 19F NMR control for perfluorinated PFAS). Fit chimeric peak weights and split-conformal FDR thresholds solely on a disjoint calibration extract, evaluate exact-connectivity Top-1/Top-3 accuracy and empirical FDR on the blinded test spikes against a >=3-expert analytical-chemistry panel, and procure/synthesize authentic standards for >=20 prioritized calls to verify Schymanski Level 1 confirmation (RT +/-0.1 min, MS/MS cosine >=0.90, 1H/13C shift match)."
+  },
+  "references": [
+    "https://doi.org/10.1021/es5002105",
+    "https://doi.org/10.1038/s41592-019-0344-8",
+    "https://doi.org/10.1038/s41587-020-0740-8"
+  ]
+}
