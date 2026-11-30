@@ -2,6 +2,8 @@
 
 Order the three positive denominators x≤y≤z. Then n/4<x≤3n/4. For each such x write 4/n−1/x=A/B in lowest terms. Clearing the remaining equation gives (Ay−B)(Az−B)=B². Conversely take a positive divisor d≤B of B², put e=B²/d, and require A|d+B and A|e+B. Then y=(d+B)/A, z=(e+B)/A yield the exact solutions once x≤y. The factor positivity follows because each single reciprocal is strictly smaller than their sum. The script compares the full list, including multiplicities of repeated denominators, with an independent ordered y scan through n=140. The cited work distinguishes different arithmetic families of solutions.
 
+Proof.lean establishes the divisor-factorization equivalence in both directions for arbitrary integers with nonzero residual numerator.
+
 Run with Python 3.10 or later.
 """
 
