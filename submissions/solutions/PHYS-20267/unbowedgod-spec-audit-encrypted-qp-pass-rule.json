@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20267",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit of PHYS-20267. The entry wraps Adamek, Binfet, Beraldo Bandeira, Faulwasser and Schulze Darup, 'Toward Encrypted OPF Across Transmission and Distribution' (doi:10.1002/rnc.70731) without a task, a security requirement or a baseline. A fixed-seed benchmark that 'beats the public baseline' can be won by weakening exactly what the paper is about (no intermediate decryption), by lowering ciphertext security, or by shrinking or under-solving the quadratic program. The audit proposes a pass rule that closes these routes. Based on the abstract and the Crossref/OpenAlex records; the full text was not accessible.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The statement of PHYS-20267 is catalog boilerplate, and its criterion is 'reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' (verifiers/pending/phys-20267). The abstract of the source says that existing privacy-preserving OPF methods are 'typically distributed or require decryption of intermediate results' and proposes 'the encrypted solution of a centralized problem formulation using the alternating direction method of multipliers (ADMM)', calling it a pioneering step for large-scale quadratic programs. Nothing in the entry fixes what must stay encrypted, and the paper's title announces several open problems, none of which is named. A submission can therefore beat any runtime number without progress: (a) decrypting iterates, residuals or the active set between ADMM steps, the practice the paper sets out to avoid; (b) lowering the security level or the ciphertext precision, which makes every homomorphic operation cheaper; (c) keeping the cost, constraints or the factorised system matrix in plaintext, which discloses the operators' models; (d) using a smaller or better conditioned network, or a horizon of one step; (e) stopping after a fixed small number of iterations, where clipping by a low-degree polynomial leaves constraint violations that are never measured; (f) more cores or another machine, since no hardware or thread count is fixed. Absolute residual tolerances add a further route: scaling the cost and constraints scales them.",
+    "proposed_fix": "Replace the statement with one task: 'Given a published network case file and a convex QP formulation min 1/2 z'Hz + f'z s.t. Gz <= g, Ez = e obtained from it by a fixed script, compute an encrypted approximate solution such that the evaluating server only ever sees ciphertexts of H, f, G, g, E, e and of all iterates, and the only decryption is of the final output by the data owners.' Pass rule, all required: (1) a machine-readable transcript listing every plaintext input to the server and every decryption, with zero decryptions before the output; (2) at least 128-bit security for the stated ring dimension and modulus, checked by a pinned version of the lattice estimator or the homomorphic encryption security standard tables; (3) after decryption, relative suboptimality (J - J*)/|J*| and constraint violation relative to the constraint scale, both at most 1e-3 against a pinned plaintext solver, on at least 20 seeds of the load profile, reporting the worst case; (4) the same case file, variable count and constraint count as the baseline, plus one network at least four times larger; (5) the baseline is the authors' released implementation at a pinned commit, or an independent OpenFHE implementation of the same ADMM if none is released, rerun in the same container with a fixed thread count; (6) the score is the median wall-clock time and the peak memory, reported together with the security level. Any trade of (1), (2) or (3) for speed fails. List the paper's remaining open problems as separate entries, each quoted from the full text, and do not accept a convergence proof for plaintext ADMM as a solution."
+  },
+  "references": [
+    "https://doi.org/10.1002/rnc.70731",
+    "https://api.crossref.org/works/10.1002/rnc.70731",
+    "https://doi.org/10.1561/2200000016"
+  ]
+}
