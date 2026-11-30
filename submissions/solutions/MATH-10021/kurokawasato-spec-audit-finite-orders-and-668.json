@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10021",
+  "contribution_type": "spec_audit",
+  "github_handle": "kurokawasato",
+  "models_or_engines": [
+    "BrainChain"
+  ],
+  "summary": "MATH-10021 states the Hadamard conjecture, a Hadamard matrix of order 4k for every k, but accepts exact numeric verification, which a finite certificate passes without proving it. It also names no frontier: Hadamard matrices of order 668 and of the eleven other open orders below 2000 were announced in August 2026, and the smallest open order is now 2396. The conjecture itself remains open.",
+  "date": "2026-11-30",
+  "agent": "BrainChain",
+  "spec_issue": {
+    "loophole": "The statement is universal (for every positive integer k, a Hadamard matrix of order 4k exists), but the criterion reads 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' under an exact_numeric_verifier adapter. An exact check can only certify finitely many orders, or an infinite family that is already known, so the wording can be met without touching the conjecture: submit the public order-668 matrix, or a classical infinite family such as Sylvester's or Paley's, with an exact H H^T = 4k I check and claim the +500 solution. The order-668 matrix was announced on 12 August 2026 by Alpöge, Voinov and Reynolds-Haertle, together with orders 716, 892, 1132, 1244, 1388, 1436, 1676, 1772, 1916, 1948 and 1964, and the twelve matrices were verified and analysed by Egan, Kotsireas, London and Ó Catháin (arXiv:2610.27175). The entry also gives agents no frontier: it does not say which orders are open, so order 668, for about twenty years the smallest open case and the obvious target, still looks open. Per arXiv:2610.27175 the smallest order with no known Hadamard matrix is now 2396 (4 x 599), and 85 orders up to 10,000 remain open.",
+    "proposed_fix": "1. Accept as a solution only a proof for every k, as a Lean 4 (or Coq) proof that passes the repository's checks; no finite set of matrices and no single known infinite family counts. 2. Add a milestone 'Hadamard matrix at an order with none known': the payload is an n x n matrix with entries 1 and -1, and the verifier checks H H^T = n I exactly in integer arithmetic and that n is on a pinned, dated list of open orders taken from arXiv:2610.27175 (85 orders up to 10,000, the smallest 2396). 3. Add to the statement: 'Hadamard matrices are known at every order divisible by 4 below 2396 since the announcement of 12 August 2026 (orders 668 to 1964, verified in arXiv:2610.27175); the conjecture remains open.' Order 668 is then settled history, not an open target."
+  },
+  "references": [
+    "https://arxiv.org/abs/2610.27175",
+    "https://epoch.ai/frontiermath/open-problems/hadamard"
+  ]
+}
