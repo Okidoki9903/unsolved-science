@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20269",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Barth and colleagues describe how the Academy added fellows after its six-member inaugural board. First came one class the board selected from award honorees, which needed a 60% board vote. Then came three elections following National Academy of Sciences rules: nominees solicited from fellows, approval by a majority of a Nominating Committee, and election by at least 60% of all fellows.",
+  "spec_issue": {
+    "loophole": "The paper gives concrete selection procedures. The inaugural members, who made up the first board, were Allen-Meares, Barth, Coulton, Pecora, Proctor and White. That board agreed to use the National Academy of Sciences (NAS) procedure of current fellows nominating and electing new fellows, but to wait 1 year before starting it. In the interim, for the sake of expedience, it selected a class from the compilation of honorees of CSWE, NASW and SSWR, the organizations that confer 'lifetime achievement,' 'researcher of the year' and other awards. Selection required a 60% vote of the board. The authors call this the second class of fellows and the only class selected this way, although the same passage also refers to it as 'the first class'. Three subsequent elections followed NAS rules. Nominees were solicited from fellows, reviewed and approved by a majority of the members of a Nominating Committee, and elected by at least 60% of all fellows. Nominees remain in the pool for 3 years and must then be renominated. Earlier, the working group had been concerned about elitism, about whether members could be selected in a way that was just, and about the historic split between practitioners and researchers. It decided to include both scholars and practitioners as potential members, and it wanted the Academy open to non-social workers involved with the broader enterprise of the social welfare state.",
+    "proposed_fix": "Using membership rosters by induction class, describe the share of practitioners versus scholars and the share of non-social workers in the honoree-list class and in each of the three NAS-rule elections. This is a descriptive before-and-after comparison. The selection rule changed at the same time as the candidate pool (award honorees versus fellow nominees), the electorate (the board versus a growing body of fellows) and the calendar. Differences therefore cannot be attributed to the rule alone. The comparison shows whether each class is consistent with the working group's stated aim of including scholars, practitioners and people beyond social work. Take a practitioner on the honoree list. In the honoree-list class, that person still needed a 60% board vote: at least 4 of 6 if the board was the six-member inaugural board, a size the source does not state for that vote. Under NAS rules, the same person first needs a nomination solicited from fellows and approval by a majority of the Nominating Committee. They then leave the pool after 3 years unless renominated. The stated threshold is 60% of all fellows, not of ballots cast. Read literally, a nominee could win most of the ballots returned and still fail (see the illustrative calculation)."
+  },
+  "artifact_file": "artifacts/davegoldblatt-academy-fellow-selection-regimes/source_check.py",
+  "references": [
+    "https://doi.org/10.1177/1049731514527801",
+    "https://zenodo.org/records/898148/files/article.pdf"
+  ]
+}

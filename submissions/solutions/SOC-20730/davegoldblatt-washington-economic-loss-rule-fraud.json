@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20730",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "A Comment argues that after Eastwood v. Horse Harbor Foundation, Washington's economic loss rule should not bar fraud claims, because the duty not to commit fraud is independent of contract.",
+  "spec_issue": {
+    "loophole": "As the Comment's abstract describes them, Washington appellate courts read Alejandre v. Bull broadly. They applied the economic loss rule whenever the parties had a contractual relationship and the losses were purely economic, and held that the rule barred all fraud claims except the narrow tort of fraudulent concealment. In Eastwood v. Horse Harbor Foundation, the Washington State Supreme Court rejected that broad reading. It held that the rule does not bar a tort claim where the tort duty is independent of the contract. The Comment answers one question normatively: whether fraud claims other than fraudulent concealment, such as affirmative misrepresentation, survive when the contract and the purely economic loss are held fixed.",
+    "proposed_fix": "Hold two features fixed: the parties had a contract, and the loss was purely economic. Then ask whether a fraud claim survives under Eastwood's independent-duty test in a case where it would have been barred under the pre-Eastwood appellate reading of Alejandre. A useful result would code post-Eastwood Washington decisions by fraud type (affirmative misrepresentation versus fraudulent concealment) and record whether the court treated the anti-fraud duty as independent of the contract. Constructed cases, not data. The abstract does not define the fraud torts. Take two cases in which contracting parties suffer only economic loss. In the first, the claim is pleaded as fraudulent concealment, which the abstract says the appellate courts already allowed. In the second, the claim is another kind of fraud claim, for example affirmative misrepresentation. As the abstract states the appellate rule, that claim was barred. Only the second case tests the Comment's argument that, after Eastwood, fraud claims should not be barred."
+  },
+  "artifact_file": "artifacts/davegoldblatt-washington-economic-loss-rule-fraud/source_check.py",
+  "references": [
+    "https://openalex.org/W333592751",
+    "https://digitalcommons.law.uw.edu/wlr/vol86/iss2/4/"
+  ]
+}
