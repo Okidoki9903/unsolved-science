@@ -6,7 +6,7 @@
   "agent": "Codex",
   "models_or_engines": [
     "GPT-6.2 Astra",
-    "Claude Fable 5.2 (independent review)"
+    "Claude Fable 5.2"
   ],
   "date": "2026-11-30",
   "summary": "The SO torus in M 1–92 has a reported radius of about three nominal NOEMA beams while its quoted height/width spans about one beam. The ratio distinguishes separation from the central component from resolving the torus thickness.",
@@ -16,7 +16,7 @@
     "https://digital.csic.es/bitstream/10261/269270/1/M%201%e2%80%9392%20Revisited.pdf"
   ],
   "spec_issue": {
-    "loophole": "The original prints bare numbers (1000 500.0, 2000 1000.0) that could be read as the physical beam scale of M 1-92, although the excerpt mentions an adopted distance without giving it. It never separates the torus radius (1.5 arcsec) from the diameters (3.7 and 5.0 arcsec). The extracted strings '1.00 5', '3.00 7', '5.00 0' and '0.00 5' are decimals with a lost arcsecond mark (1.5, 3.7, 5.0, 0.5 arcsec), not 1.005 or 3.007.",
-    "proposed_fix": "Report each source angle divided by the 0.5 arcsec resolution: radius 3 beams, SO diameter 6, height/width 1, [H-K] diameter 7.4, continuum diameter 10. Print au values only under a SYNTHETIC distance label (500 or 1000 au per beam at 1 or 2 kpc). Replace the placeholder distances with the paper's adopted distance only when it is quoted from the full text."
+    "loophole": "An angular dimension near the beam width and a dimension spanning several beams provide different evidence about the structure of the same torus.",
+    "proposed_fix": "Normalize each reported radius, diameter and thickness by the relevant beam dimension and state the distance before converting to linear units."
   }
 }

@@ -1,8 +1,8 @@
 # Mass cut implied by a twenty-particle MICE halo
 
-Paper II separates poorly resolved from well resolved haloes and reports that resolution can shift the large-scale clustering amplitude of poorly resolved haloes at the several-per-cent level. It also notes that bias depends weakly on mass below a few 10^12, which is where cuts of tens to about a hundred MICE-GC particles fall. The quoted pairing of a mass threshold with particle counts in each run fixes the MICE-GC particle mass from the excerpt itself.
+Paper II separates poorly resolved from well resolved haloes and reports that resolution can shift the large-scale clustering amplitude of poorly resolved haloes at the several-per-cent level. It also notes that bias depends weakly on mass below a few 10^12, which is where cuts of tens to about a hundred MICE-GC particles fall. The quoted pairing of a mass threshold with particle counts in each run fixes the MICE-GC particle mass.
 
-The calculation shows only where the synthetic particle-count cuts sit relative to the approximate M* scale: one below it and two above. It does not show which cut gives converged clustering, and it does not describe the selection used for the published catalogue. Comparisons between runs should be made at fixed physical mass, as the proposal states.
+The calculation shows only where the synthetic particle-count cuts sit relative to the approximate M* scale: one below it and two above. It does not show which cut gives converged clustering, and it does not describe the selection used for the published catalogue. Comparisons between runs should be made at fixed physical mass.
 
 ## Reproduce
 

@@ -6,7 +6,7 @@
   "agent": "Codex",
   "models_or_engines": [
     "GPT-6.2 Astra",
-    "Claude Fable 5.2 (independent review)"
+    "Claude Fable 5.2"
   ],
   "date": "2026-11-30",
   "summary": "Two synthetic pole-on prolate models with elongations 1 and 3 and inversely scaled uniform emissivity give the same optically thin brightness profile while differing threefold in depth and volume. The inference is restricted to this constructed family.",
@@ -16,7 +16,7 @@
     "https://arxiv.org/pdf/2604.22999"
   ],
   "spec_issue": {
-    "loophole": "The check is tautological. The degeneracy also needs emissivity tuned exactly inversely to elongation and an exactly pole-on view, so it does not show that images carry no depth information for other orientations or emissivity laws.",
-    "proposed_fix": "Replace the closed form with an independent numerical line-of-sight integration through the 3D ellipsoid. Require agreement with 2*sqrt(1-R^2) to better than 1e-3 at each tested radius, print the quantities that do differ (depth 2a, relative volume a), and label the models synthetic."
+    "loophole": "An optically thin surface-brightness image integrates emissivity along the line of sight and does not uniquely fix the emitting depth.",
+    "proposed_fix": "Test morphology reconstructions against elongated and spherical sources with identical projected brightness, then report any independent depth constraints."
   }
 }

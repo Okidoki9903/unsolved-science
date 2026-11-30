@@ -6,7 +6,7 @@
   "agent": "Codex",
   "models_or_engines": [
     "GPT-6.2 Astra",
-    "Claude Fable 5.2 (independent review)"
+    "Claude Fable 5.2"
   ],
   "date": "2026-11-30",
   "summary": "Converts synthetic 20-, 50- and 100-particle cuts in MICE-GC to halo masses of about 0.59, 1.47 and 2.93 times 10^12 h^-1 Msun, which bracket the abstract's M* of about 10^12. It does not claim the paper applied these cuts.",
@@ -17,7 +17,7 @@
     "https://arxiv.org/pdf/1312.2013"
   ],
   "spec_issue": {
-    "loophole": "Residual limitation: a particle-count cut is not portable across MICE runs, since the excerpt's 1.83e13 threshold corresponds to 625, 78 and 5 particles in the three simulations. The title could also be read as saying the catalogue limit is 20 particles, whereas the abstract says only that haloes are resolved down to a few 10^11.",
-    "proposed_fix": "Method unchanged. Label 20/50/100 as synthetic in the output, keep the one-line excerpt check of the particle mass, and word 'straddle M*' as an order-of-magnitude statement because the abstract gives M* only approximately."
+    "loophole": "A fixed minimum halo-particle count does not select a fixed physical mass across simulation runs with different particle masses.",
+    "proposed_fix": "Report the particle mass, minimum particle count and the resulting mass cut for each catalogue before comparing the populations."
   }
 }

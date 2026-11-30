@@ -1,6 +1,6 @@
 # Simulation size for rare satellite-plane analogues
 
-The review states that full phase-space analogues of the observed satellite planes are rare in the simulations it surveys. It quotes about 0.2 per cent for the Milky Way case, as a share of 4800 mock-observed realisations, and 0.04 to 0.17 per cent for the Andromeda plane in one simulation. Higher figures in the excerpt apply to spatial flattening alone or to an analysis the review reports as criticised for looser matching. These rarity levels are what make sample size material here.
+The review states that full phase-space analogues of the observed satellite planes are rare in the simulations it surveys. It quotes about 0.2 per cent for the Milky Way case, as a share of 4800 mock-observed realisations, and 0.04 to 0.17 per cent for the Andromeda plane in one simulation. Higher figures in the article apply to spatial flattening alone or to an analysis the review reports as criticised for looser matching. These rarity levels are what make sample size material here.
 
 The calculation converts each quoted frequency into a host count under independence and a fixed, pre-specified analogue definition. It shows that a sample of 100 would more likely than not contain no analogue even at the 0.5 per cent reference. It says nothing about the true frequency or about any proposed explanation, and correlated realisations or criteria chosen after seeing the data would invalidate the counts.
 

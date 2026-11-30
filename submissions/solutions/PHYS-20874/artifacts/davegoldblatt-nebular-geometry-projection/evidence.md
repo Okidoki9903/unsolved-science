@@ -1,6 +1,6 @@
 # An unresolved line-of-sight dimension of a planetary nebula
 
-The review lists the true 3D morphology of planetary nebulae first among its unsolved problems. It separately lists the distribution of dust and molecular gas relative to the optical nebulosity, which is why the optically thin, dust-free assumption has to be stated. The excerpt also quotes typical shell expansion speeds, so kinematic information exists, but it gives no velocity law that would convert such data into depth.
+The review lists the true 3D morphology of planetary nebulae first among its unsolved problems. It separately lists the distribution of dust and molecular gas relative to the optical nebulosity, which is why the optically thin, dust-free assumption has to be stated. A velocity-based reconstruction requires an independently justified map from velocity to position.
 
 The numerical integration shows that, within this pole-on uniform family, the two models are indistinguishable in brightness at the sampled radii although their line-of-sight extent and volume differ by a factor of three. That supports only the narrow statement that one optically thin image does not fix depth for this family. It makes no claim about any observed nebula.
 

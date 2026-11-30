@@ -2,7 +2,7 @@
 
 The source reports NOEMA maps at about half-arcsecond resolution and describes the SO emission as an unresolved central core plus a detached torus of radius 1.5 arcsec and height/width 0.5 arcsec. It compares this with a 3.7 arcsec diameter torus in an [H-K] colour image and a 5.0 arcsec diameter continuum component. It also says that, because the central clump is practically unresolved, its temperature and density are lower limits, which is why the ratio of structure size to beam matters for this source.
 
-The torus radius spans three resolution elements, so the ring is separated from the core, while its height/width equals one resolution element and is therefore not shown to be resolved. The 0.7 arcsec gap between the SO diameter (twice the stated radius) and the [H-K] diameter is 1.4 beams, but the excerpt gives no resolution for the [H-K] image, so no significance is attached. All au figures depend on a distance the excerpt does not supply and are illustrative only.
+The torus radius spans three resolution elements, so the ring is separated from the core, while its height/width equals one resolution element and is therefore not shown to be resolved. The 0.7 arcsec gap between the SO diameter (twice the stated radius) and the [H-K] diameter is 1.4 beams, whose significance depends on the resolution of both images. The linear dimensions in au are illustrative and scale in proportion to the assumed distance.
 
 ## Reproduce
 
