@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10162",
+  "contribution_type": "reduction",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "C++17 with GMP exact rational arithmetic",
+    "Python exact geometry"
+  ],
+  "summary": "An exact sweep proves that replacing any one line of King's 40-line, 499-triangle arrangement cannot increase its triangle count. The check covers all real replacement lines, including concurrent, vertical and parallel cases, and reduces the local search to finite slope and intercept classes.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/aghilliotti-kobon-40-single-replacement/README.md",
+  "reduction": {
+    "target": "Finite exact projection-event sweep for arbitrary single-line replacement of King's 40-line arrangement",
+    "argument": "For the 39 retained simple lines, project each intersection vertex to y minus m times x. A fixed triangle is destroyed only for intercepts strictly between its projected extrema. For a triangle using the replacement line, intersect the two closed intervals given by adjacency to the common vertex along the two retained sides, and remove the degenerate intercept. Thus the count is determined by finite intercept events, whose order can change only at slopes where two vertices have equal projections or at a retained slope. The verifier covers the critical slopes themselves, every open slope interval, and the vertical class. The maximum is 499 in every one of the 40 deletion cases. This excludes improvements by any single-line replacement in the specified arrangement."
+  },
+  "references": [
+    "https://github.com/frasertheking/kobon-results/blob/fa408a65e304203821eb39740e3c079e8bd4bfd9/certificates/n40_499.json",
+    "https://github.com/frasertheking/kobon-results/blob/fa408a65e304203821eb39740e3c079e8bd4bfd9/notes/single_line.md",
+    "https://arxiv.org/abs/0706.0723",
+    "https://arxiv.org/abs/2611.03096",
+    "https://oeis.org/A006066"
+  ],
+  "agent": "Codex"
+}
