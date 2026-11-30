@@ -151,13 +151,24 @@ theorem mem_spectrum_of_eigen {ι : Type*} [Fintype ι] [DecidableEq ι] (A : Ma
     by_cases hij : i = j <;> simp [Matrix.algebraMap_matrix_apply, hij]
   rw [hmap, ← RingHom.map_det, hdet, map_zero]
 
+/-- `specRad` as a supremum over the complex spectrum.  In Mathlib v4.33 this is the definition of
+`spectralRadius`; from the version that defines it through the quasispectrum on, it is
+`spectralRadius_eq_of_unital`.  The proof accepts either, so the file compiles on both. -/
+theorem specRad_eq_iSup {ι : Type*} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι ℝ) :
+    specRad A = ⨆ k ∈ spectrum ℂ (A.map (algebraMap ℝ ℂ)), ((‖k‖₊ : ℝ≥0) : ℝ≥0∞) := by
+  unfold specRad
+  first
+    | exact spectralRadius_eq_of_unital _
+    | rfl
+
 /-- A real eigenvalue `μ > 1` forces the spectral radius above `1`. -/
 theorem one_lt_specRad_of_eigen {ι : Type*} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι ℝ)
     (μ : ℝ) (hμ : 1 < μ) (v : ι → ℝ) (hv : v ≠ 0) (h : A *ᵥ v = μ • v) :
     1 < specRad A := by
   have hmem := mem_spectrum_of_eigen A μ v hv h
-  have hle : ((‖(μ : ℂ)‖₊ : ℝ≥0) : ℝ≥0∞) ≤ specRad A :=
-    le_iSup₂ (f := fun (k : ℂ) (_ : k ∈ spectrum ℂ (A.map (algebraMap ℝ ℂ))) =>
+  have hle : ((‖(μ : ℂ)‖₊ : ℝ≥0) : ℝ≥0∞) ≤ specRad A := by
+    rw [specRad_eq_iSup]
+    exact le_iSup₂ (f := fun (k : ℂ) (_ : k ∈ spectrum ℂ (A.map (algebraMap ℝ ℂ))) =>
       ((‖k‖₊ : ℝ≥0) : ℝ≥0∞)) (μ : ℂ) hmem
   refine lt_of_lt_of_le ?_ hle
   rw [ENNReal.one_lt_coe_iff, ← NNReal.coe_lt_coe, coe_nnnorm, Complex.norm_real,
@@ -176,6 +187,7 @@ theorem specRad_eq_of {ι : Type*} [Fintype ι] [DecidableEq ι] (A : Matrix ι 
     congr 1
     ext
     simp
+  rw [specRad_eq_iSup]
   apply le_antisymm
   · exact iSup₂_le fun z hz => (key z hz).le
   · rw [← key z₀ hz₀]
