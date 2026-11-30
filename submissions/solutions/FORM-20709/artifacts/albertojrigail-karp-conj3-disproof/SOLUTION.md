@@ -5,10 +5,11 @@
 The catalog entry **`FORM-20709`** corresponds to the workshop problem collection *Open problems on polynomials, their zero distribution and related questions: 2023* (`arXiv:2312.07754v1`, edited by L. Kryvonos), which compiles open problems from six contributors (Y. Barhoumi-Andréani, D. Karp, A. Kuijlaars, G. Nikolov, E. Saff, and B. Shapiro).
 
 - **Resolved in this submission (formally verified in Lean 4.36.0 / Mathlib v4.36.0):**
-  **Dmitrii Karp's Conjecture 3** (Section *Dmitrii Karp, 1. Toeplitz determinants of Pochhammers*, `arXiv:2312.07754v1`) is **disproved**. Specifically, at $r = 2$ and $d = 2 \ge r$, for **every integer $n \ge 31$**, we construct:
-  1. an explicit strictly positive integer $PF_2$ sequence $\{f_k\}_{k=0}^n$ (all $1 \times 1$ and $2 \times 2$ minors of its infinite Toeplitz matrix $(f_{i-j})_{i,j \in \mathbb{Z}}$ are $\ge 0$) whose Karp polynomial $P_n^2(z) = P_n(z)$ has a complex zero strictly in the **open right half-plane** $\operatorname{Re}(z) > 0$; and
-  2. a **strictly positive, strictly log-concave (strictly $PF_2$)** sequence $\{g_k\}_{k=0}^n$ (with $g_k^2 > g_{k-1} g_{k+1}$ for all $1 \le k \le n - 1$, and every non-degenerate $2 \times 2$ Toeplitz minor strictly positive) whose Karp polynomial $P_n^2(z) = P_n(z)$ likewise has a zero strictly in the open right half-plane $\operatorname{Re}(z) > 0$.
-  We also prove the **exact closed-form Ballot-Pochhammer decomposition** of $P_n(z)$ for all $n \ge 2$ and arbitrary real sequences $f$, and record an additional exact integer $PF_2$ counterexample at $n = 15$ verified via exact rational Routh-Hurwitz arithmetic.
+  **Dmitrii Karp's Conjecture 3** (Section *Dmitrii Karp, 1. Toeplitz determinants of Pochhammers*, `arXiv:2312.07754v1`) is **disproved**. Specifically, at $r = 2$ and $d = 2 \ge r$:
+  1. For **every integer $n \ge 31$**, we construct an explicit strictly positive integer $PF_2$ sequence $\{f_k\}_{k=0}^n$ (all $1 \times 1$ and $2 \times 2$ minors of its infinite Toeplitz matrix $(f_{i-j})_{i,j \in \mathbb{Z}}$ are $\ge 0$) whose Karp polynomial $P_n^2(z) = P_n(z)$ has a complex zero strictly in the **open right half-plane** $\operatorname{Re}(z) > 0$.
+  2. For **every integer $n \ge 31$**, we construct a **strictly positive, strictly log-concave (strictly $PF_2$)** sequence $\{g_k\}_{k=0}^n$ (with $g_k^2 > g_{k-1} g_{k+1}$ for all $1 \le k \le n - 1$, and every non-degenerate $2 \times 2$ Toeplitz minor — i.e., whenever both diagonal entries lie in $\{0,\dots,n\}$, the exact condition under which the minor is not identically zero by support — strictly positive) whose Karp polynomial $P_n^2(z) = P_n(z)$ likewise has a zero strictly in $\operatorname{Re}(z) > 0$.
+  3. Already at **$n = 15$** ($\deg P_{15}^2 = 13$), we formally prove that the explicit two-digit strictly positive, strictly log-concave (strictly $PF_2$) integer sequence $(1, 50, 51, 52, 53, 54, 55, 56, 56, 55, 54, 53, 52, 51, 50, 1)$ yields a complex zero of $P_{15}^2(z)$ strictly in $\operatorname{Re}(z) > 0$.
+  4. We also prove the **exact closed-form Ballot-Pochhammer decomposition** of $P_n(z)$ for all $n \ge 2$ and arbitrary real sequences $f$.
 - **Not claimed / remaining sub-problems in `arXiv:2312.07754v1`:**
   Karp's Conjecture 2 ($r \ge 3$ for $PF_\infty$), Karp's hypergeometric generating function problem, Barhoumi-Andréani's Questions 1–2, Kuijlaars's complex orthogonal polynomial problem, Saff's annulus equilibrium problem, and Shapiro's Conjectures 1–3 remain open in this submission. (Note also that Karp's Conjecture 1 for positive $PF_\infty$ sequences was addressed in `arXiv:2610.18895`, and Nikolov's Snake Polynomial Conjecture was separately resolved under `ARXM-30002`.)
 
@@ -101,25 +102,31 @@ Choosing $\delta = \min\!\left(1,\, \frac{c_{\min}(\operatorname{Re}(z_0))^{n-2}
 
 ---
 
-### Remark: Smaller-Degree Counterexample ($n = 15$)
+### Theorem 4 (Small-Degree Strictly $PF_2$ Disproof at $n = 15$)
 
-Using higher-order step combinations (beyond $m = 4$), Hurwitz stability for strictly positive integer $PF_2$ sequences already fails at **$n = 15$** ($\deg P_{15} = 13$). For instance, the symmetric integer $PF_2$ sequence
-$$f_0 = f_{15} = 1, \qquad f_k = 10^4 \cdot 51^{d_k} \cdot 50^{6 - d_k} \quad (1 \le k \le 14,\; d_k = \min(k - 1, 6, 14 - k))$$
-produces an exact Routh-Hurwitz first column with sign pattern $(+,+,+,+,+,+,+,+,+,+,-,+,+,+)$, i.e., two sign changes and hence two complex conjugate zeros in the open right half-plane. (Our Lean 4 formalization proves the stronger infinite family for all $n \ge 31$ via the exact cubic quotient.)
+Using all $7$ step-basis terms in Theorem 1, Hurwitz stability already fails for a **two-digit strictly positive, strictly log-concave (strictly $PF_2$) integer sequence** at **$n = 15$** ($\deg P_{15}^2 = 13$):
+$$f = (1, 50, 51, 52, 53, 54, 55, 56, 56, 55, 54, 53, 52, 51, 50, 1).$$
+Strict log-concavity holds immediately ($f_k^2 - f_{k-1} f_{k+1} \in \{1, 46, 1559\}$ for $1 \le k \le 14$), so $f$ satisfies `IsStrictlyPF2 15`. By Theorem 1, every term $S_{15, m}(z)$ ($1 \le m \le 7$) shares the common factor $(z+1)_7$, yielding the exact degree-$6$ factorization (`karpPoly_counterSeq15_factor`):
+$$P_{15}^2(z) = 840\,(z+1)_7\,Q_{15}(z),$$
+$$Q_{15}(z) = 47{,}029\,z^6 + 1{,}006{,}665\,z^5 + 8{,}996{,}875\,z^4 + 46{,}966{,}875\,z^3 + 178{,}481{,}896\,z^2 + 512{,}608{,}020\,z + 771{,}891{,}120.$$
+Evaluating $Q_{15}$ at the explicit rational Gaussian point
+$$z_0 = \frac{953{,}088{,}287}{10^{10}} + \frac{40{,}342{,}018{,}419}{10^{10}}\,i \qquad (\operatorname{Re}(z_0) > 0)$$
+gives $\|Q_{15}(z_0)\|^2 < \bigl(47{,}029 \cdot (\operatorname{Re} z_0)^6\bigr)^2$ by exact rational arithmetic (`norm_num`). By `exists_rhp_root_of_small_eval`, $Q_{15}(z)$ — and hence $P_{15}^2(z)$ — has a complex zero strictly in the open right half-plane $\operatorname{Re}(z) > 0$ (`karp_conjecture3_disproof_n15`).
 
 ---
 
 ## Formal Verification in Lean 4.36.0 / Mathlib v4.36.0
 
-The complete formal proof is provided in `KarpConjecture3Disproof.lean` (`namespace KarpConjecture3`), verified against the repository's Lean 4.36.0 / Mathlib v4.36.0 environment using `tools/lean_check.py --require-compile`:
+The complete formal proof is provided in `KarpConjecture3Disproof.lean` (`namespace KarpConjecture3`), compiling with **zero errors and zero compiler/linter warnings** against Lean 4.36.0 / Mathlib v4.36.0 and passing `tools/lean_check.py --require-compile`:
 
 - **`karpPolyHigher_two`**: `karpPolyHigher 2 n f z = karpPoly n f z`
-- **`isPF2_of_pos_logConcave`** & **`isStrictlyPF2_of_pos_strictLogConcave`**: Exact infinite Toeplitz matrix minor criteria
+- **`isPF2_of_pos_logConcave`**, **`toeplitz_minor_eq_zero_of_degenerate`**, & **`isStrictlyPF2_of_pos_strictLogConcave`**: Exact infinite Toeplitz matrix minor criteria (including the exact iff characterization of non-degenerate $2 \times 2$ minors for $\{0,\dots,n\}$-supported sequences)
 - **`karpPoly_eq_sum_stepPoly`**: Exact Ballot-Pochhammer decomposition (Theorem 1)
 - **`karp_conjecture3_disproof_all_n_ge_31`**: Explicit positive integer $PF_2$ disproof with $\operatorname{Re}(z) > 0$ for all $n \ge 31$ (Theorem 2)
 - **`karp_conjecture3_disproof_strictly_pf2_all_n_ge_31`**: Strictly log-concave / strictly $PF_2$ disproof with $\operatorname{Re}(z) > 0$ for all $n \ge 31$ (Theorem 3)
+- **`karp_conjecture3_disproof_n15`**: Explicit two-digit strictly positive, strictly log-concave (strictly $PF_2$) integer disproof with $\operatorname{Re}(z) > 0$ at $n = 15$ (Theorem 4)
 
-Audit result: **0 `sorry`, 0 `admit`, 0 `native_decide`, 0 custom axioms** — `Lean.collectAxioms` passes on all 453 declarations using only `propext`, `Classical.choice`, `Quot.sound`.
+Audit result: **0 `sorry`, 0 `admit`, 0 `native_decide`, 0 custom axioms, 0 warnings** — `Lean.collectAxioms` passes on all **484 declarations** using only `propext`, `Classical.choice`, `Quot.sound`.
 
 ---
 

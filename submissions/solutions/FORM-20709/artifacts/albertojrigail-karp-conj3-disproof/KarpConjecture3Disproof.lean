@@ -1,4 +1,4 @@
-import Mathlib.Data.Complex.Basic
+import Mathlib.Basic.Complex.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Data.Matrix.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -44,8 +44,14 @@ We establish the following results with zero `sorry` and only the standard Lean 
 5. **Disproof for Every `n ≥ 31` via Strictly Log-Concave / Strictly `PF_2` Sequences
    (`karp_conjecture3_disproof_strictly_pf2_all_n_ge_31`):**
    For every `n ≥ 31`, there exists a strictly positive, strictly log-concave sequence
-   (with every non-degenerate `2 × 2` Toeplitz minor strictly positive) whose polynomial
-   `P_n^2(z)` has a zero `z ∈ ℂ` strictly in the open right half-plane `Re(z) > 0`.
+   (with every non-degenerate `2 × 2` Toeplitz minor strictly positive, i.e., every `2 × 2`
+   minor whose diagonal entries lie in `{0,…,n}`) whose polynomial `P_n^2(z)` has a zero
+   `z ∈ ℂ` strictly in the open right half-plane `Re(z) > 0`.
+6. **Small-Degree Strictly `PF_2` Disproof at `n = 15` (`karp_conjecture3_disproof_n15`):**
+   At `n = 15` (`deg P_15 = 13`), the explicit two-digit strictly positive, strictly log-concave
+   integer sequence `(1, 50, 51, 52, 53, 54, 55, 56, 56, 55, 54, 53, 52, 51, 50, 1)` satisfies
+   `IsStrictlyPF2 15` and factors as `P_15^2(z) = 840 · (z+1)_7 · Q_15(z)` (`deg Q_15 = 6`),
+   yielding a complex zero strictly in `Re(z) > 0`.
 -/
 
 namespace KarpConjecture3
@@ -120,9 +126,11 @@ theorem karpPolyHigher_two (n : ℕ) (f : ℕ → ℝ) (z : ℂ) :
     have hkle : k ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
     refine ⟨![k, n - k], ?_, rfl⟩
     simp only [Finset.mem_filter, Fintype.mem_piFinset, Finset.mem_range, Fin.sum_univ_two,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+      Matrix.cons_val_zero, Matrix.cons_val_one]
     refine ⟨fun i => ?_, by omega⟩
-    fin_cases i <;> simp <;> omega
+    fin_cases i
+    · simp [hkle]
+    · simp
   · intro ks hks
     simp only [Finset.mem_filter, Fintype.mem_piFinset, Finset.mem_range, Fin.sum_univ_two] at hks
     have hks1 : ks 1 = n - ks 0 := by omega
@@ -151,12 +159,14 @@ def IsPF2 (n : ℕ) (f : ℕ → ℝ) : Prop :=
         toeplitzEntry n f i₁ j₂ * toeplitzEntry n f i₂ j₁)
 
 /-- Strict `PF_2`: `IsPF2`, strictly positive on `{0,…,n}`, strictly log-concave,
-and every non-degenerate `2 × 2` Toeplitz minor (with all four indices in `{0,…,n}`) is `> 0`. -/
+and every non-degenerate `2 × 2` Toeplitz minor (whenever both diagonal entries lie in
+`{0,…,n}`, the exact condition under which the minor is not forced to zero by support) is `> 0`. -/
 def IsStrictlyPF2 (n : ℕ) (f : ℕ → ℝ) : Prop :=
   IsPF2 n f ∧
   (∀ k ≤ n, 0 < f k) ∧
   (∀ k, 1 ≤ k → k < n → f (k - 1) * f (k + 1) < f k * f k) ∧
-  (∀ i₁ i₂ j₁ j₂ : ℤ, i₁ < i₂ → j₁ < j₂ → 0 ≤ i₁ - j₂ → i₂ - j₁ ≤ n →
+  (∀ i₁ i₂ j₁ j₂ : ℤ, i₁ < i₂ → j₁ < j₂ →
+    0 ≤ i₁ - j₁ → i₁ - j₁ ≤ n → 0 ≤ i₂ - j₂ → i₂ - j₂ ≤ n →
     0 < toeplitzEntry n f i₁ j₁ * toeplitzEntry n f i₂ j₂ -
         toeplitzEntry n f i₁ j₂ * toeplitzEntry n f i₂ j₁)
 
@@ -278,9 +288,9 @@ theorem isPF2_of_pos_logConcave {n : ℕ} {f : ℕ → ℝ}
         unfold toeplitzEntry
         by_cases h1 : 0 ≤ i₁ - j₂
         · have h2 : ¬ (0 ≤ i₂ - j₁ ∧ i₂ - j₁ ≤ (n : ℤ)) := fun h => hbound ⟨h1, h.2⟩
-          rw [if_neg h2, mul_zero]
+          rw [ite_eq_right h2, mul_zero]
         · have h2 : ¬ (0 ≤ i₁ - j₂ ∧ i₁ - j₂ ≤ (n : ℤ)) := fun h => h1 h.1
-          rw [if_neg h2, zero_mul]
+          rw [ite_eq_right h2, zero_mul]
       rw [hzero, sub_zero]
       have hnonneg : ∀ i j, 0 ≤ toeplitzEntry n f i j := by
         intro i j; unfold toeplitzEntry; split_ifs with h
@@ -288,35 +298,75 @@ theorem isPF2_of_pos_logConcave {n : ℕ} {f : ℕ → ℝ}
         · exact le_rfl
       exact mul_nonneg (hnonneg i₁ j₁) (hnonneg i₂ j₂)
 
+/-- Every `2 × 2` Toeplitz minor whose diagonal entries do not both lie in `{0,…,n}`
+vanishes identically for every sequence `f`, confirming that `0 ≤ i₁ - j₁ ≤ n` and
+`0 ≤ i₂ - j₂ ≤ n` is the exact non-degeneracy condition for finite `{0,…,n}`-supported sequences. -/
+theorem toeplitz_minor_eq_zero_of_degenerate (n : ℕ) (f : ℕ → ℝ)
+    (i₁ i₂ j₁ j₂ : ℤ) (hi : i₁ < i₂) (hj : j₁ < j₂)
+    (hdeg : ¬ (0 ≤ i₁ - j₁ ∧ i₁ - j₁ ≤ n ∧ 0 ≤ i₂ - j₂ ∧ i₂ - j₂ ≤ n)) :
+    toeplitzEntry n f i₁ j₁ * toeplitzEntry n f i₂ j₂ -
+      toeplitzEntry n f i₁ j₂ * toeplitzEntry n f i₂ j₁ = 0 := by
+  have hdiag : toeplitzEntry n f i₁ j₁ * toeplitzEntry n f i₂ j₂ = 0 := by
+    unfold toeplitzEntry
+    by_cases h1 : 0 ≤ i₁ - j₁ ∧ i₁ - j₁ ≤ (n : ℤ)
+    · have h2 : ¬ (0 ≤ i₂ - j₂ ∧ i₂ - j₂ ≤ (n : ℤ)) := fun h => hdeg ⟨h1.1, h1.2, h.1, h.2⟩
+      rw [ite_eq_right h2, mul_zero]
+    · rw [ite_eq_right h1, zero_mul]
+  have hoff : toeplitzEntry n f i₁ j₂ * toeplitzEntry n f i₂ j₁ = 0 := by
+    unfold toeplitzEntry
+    by_cases h1 : 0 ≤ i₁ - j₂ ∧ i₁ - j₂ ≤ (n : ℤ)
+    · have h2 : ¬ (0 ≤ i₂ - j₁ ∧ i₂ - j₁ ≤ (n : ℤ)) := by
+        intro h2
+        apply hdeg
+        omega
+      rw [ite_eq_right h2, mul_zero]
+    · rw [ite_eq_right h1, zero_mul]
+  rw [hdiag, hoff, sub_zero]
+
 theorem isStrictlyPF2_of_pos_strictLogConcave {n : ℕ} {f : ℕ → ℝ}
     (hpos : ∀ k ≤ n, 0 < f k)
     (hlc : ∀ k, 1 ≤ k → k < n → f (k - 1) * f (k + 1) < f k * f k) :
     IsStrictlyPF2 n f := by
   refine ⟨isPF2_of_pos_logConcave hpos (fun k h1 h2 => le_of_lt (hlc k h1 h2)), hpos, hlc, ?_⟩
-  intro i₁ i₂ j₁ j₂ hi hj hc hb
-  have h11 : 0 ≤ i₁ - j₁ ∧ i₁ - j₁ ≤ n := by omega
-  have h22 : 0 ≤ i₂ - j₂ ∧ i₂ - j₂ ≤ n := by omega
-  have h12 : 0 ≤ i₁ - j₂ ∧ i₁ - j₂ ≤ n := by omega
-  have h21 : 0 ≤ i₂ - j₁ ∧ i₂ - j₁ ≤ n := by omega
-  simp only [toeplitzEntry, h11, h22, h12, h21, and_self, ↓reduceIte]
-  set c := (i₁ - j₂).toNat
-  set d := (i₂ - j₂).toNat
-  set s := (j₂ - j₁).toNat
-  have ha_eq : (i₁ - j₁).toNat = c + s := by omega
-  have hb_eq : (i₂ - j₁).toNat = d + s := by omega
-  have hcd : c < d := by omega
-  have hspos : 0 < s := by omega
-  have hds : d + s ≤ n := by omega
-  rw [ha_eq, hb_eq, sub_pos]
-  have hprod :
-      (∏ t ∈ Finset.range s, (f (d + t + 1) / f (d + t))) <
-      (∏ t ∈ Finset.range s, (f (c + t + 1) / f (c + t))) := by
-    refine prod_range_lt hspos (fun t ht => ?_) (fun t ht => ?_)
-    · exact div_pos (hpos _ (by omega)) (hpos _ (by omega))
-    · exact ratio_strictAnti_of_strictLogConcave hpos hlc (c + t) (d + t) (by omega) (by omega)
-  rw [prod_ratio_eq_div hpos d s hds, prod_ratio_eq_div hpos c s (by omega)] at hprod
-  rw [div_lt_div_iff₀ (hpos d (by omega)) (hpos c (by omega))] at hprod
-  linarith
+  intro i₁ i₂ j₁ j₂ hi hj h11_lo h11_hi h22_lo h22_hi
+  by_cases hbound : 0 ≤ i₁ - j₂ ∧ i₂ - j₁ ≤ (n : ℤ)
+  · have hc : 0 ≤ i₁ - j₂ := hbound.1
+    have hb : i₂ - j₁ ≤ n := hbound.2
+    have h11 : 0 ≤ i₁ - j₁ ∧ i₁ - j₁ ≤ n := ⟨h11_lo, h11_hi⟩
+    have h22 : 0 ≤ i₂ - j₂ ∧ i₂ - j₂ ≤ n := ⟨h22_lo, h22_hi⟩
+    have h12 : 0 ≤ i₁ - j₂ ∧ i₁ - j₂ ≤ n := by omega
+    have h21 : 0 ≤ i₂ - j₁ ∧ i₂ - j₁ ≤ n := by omega
+    simp only [toeplitzEntry, h11, h22, h12, h21, and_self, ↓reduceIte]
+    set c := (i₁ - j₂).toNat
+    set d := (i₂ - j₂).toNat
+    set s := (j₂ - j₁).toNat
+    have ha_eq : (i₁ - j₁).toNat = c + s := by omega
+    have hb_eq : (i₂ - j₁).toNat = d + s := by omega
+    have hcd : c < d := by omega
+    have hspos : 0 < s := by omega
+    have hds : d + s ≤ n := by omega
+    rw [ha_eq, hb_eq, sub_pos]
+    have hprod :
+        (∏ t ∈ Finset.range s, (f (d + t + 1) / f (d + t))) <
+        (∏ t ∈ Finset.range s, (f (c + t + 1) / f (c + t))) := by
+      refine prod_range_lt hspos (fun t ht => ?_) (fun t ht => ?_)
+      · exact div_pos (hpos _ (by omega)) (hpos _ (by omega))
+      · exact ratio_strictAnti_of_strictLogConcave hpos hlc (c + t) (d + t) (by omega) (by omega)
+    rw [prod_ratio_eq_div hpos d s hds, prod_ratio_eq_div hpos c s (by omega)] at hprod
+    rw [div_lt_div_iff₀ (hpos d (by omega)) (hpos c (by omega))] at hprod
+    linarith
+  · have hzero : toeplitzEntry n f i₁ j₂ * toeplitzEntry n f i₂ j₁ = 0 := by
+      unfold toeplitzEntry
+      by_cases h1 : 0 ≤ i₁ - j₂
+      · have h2 : ¬ (0 ≤ i₂ - j₁ ∧ i₂ - j₁ ≤ (n : ℤ)) := fun h => hbound ⟨h1, h.2⟩
+        rw [ite_eq_right h2, mul_zero]
+      · have h2 : ¬ (0 ≤ i₁ - j₂ ∧ i₁ - j₂ ≤ (n : ℤ)) := fun h => h1 h.1
+        rw [ite_eq_right h2, zero_mul]
+    have h11 : 0 ≤ i₁ - j₁ ∧ i₁ - j₁ ≤ (n : ℤ) := ⟨h11_lo, h11_hi⟩
+    have h22 : 0 ≤ i₂ - j₂ ∧ i₂ - j₂ ≤ (n : ℤ) := ⟨h22_lo, h22_hi⟩
+    rw [hzero, sub_zero]
+    simp only [toeplitzEntry, h11, h22, and_self, ↓reduceIte]
+    exact mul_pos (hpos _ (by omega)) (hpos _ (by omega))
 
 /-! ## Section 3: Exact Ballot-Pochhammer Decomposition (Theorem 1) -/
 
@@ -525,7 +575,7 @@ private lemma pair_term_one (n : ℕ) (hn : 3 ≤ n) (z : ℂ) :
     have hsub1 : (z + 1) + ((n - 3 : ℕ) : ℂ) = z + ((n - 2 : ℕ) : ℂ) := by
       rw [Nat.cast_sub (by omega : 3 ≤ n), Nat.cast_sub (by omega : 2 ≤ n)]; norm_num; ring
     have hsub2 : (z + 1) + ((n - 3 + 1 : ℕ) : ℂ) = z + ((n - 1 : ℕ) : ℂ) := by
-      push_cast [Nat.cast_sub (by omega : 3 ≤ n), Nat.cast_sub (by omega : 1 ≤ n)]; norm_num; ring
+      push_cast [Nat.cast_sub (by omega : 3 ≤ n), Nat.cast_sub (by omega : 1 ≤ n)]; ring
     rw [hsub1, hsub2]
   have hp_n2 : poch (z + 1) (n - 2) = poch (z + 1) (n - 3) * (z + ((n - 2 : ℕ) : ℂ)) := by
     have : n - 2 = (n - 3) + 1 := by omega
@@ -566,7 +616,7 @@ private lemma pair_term_ge_two (n m : ℕ) (hm : 2 ≤ m) (h2m : 2 * m < n) (z :
     have hsub1 : (z + 1) + ((m - 2 : ℕ) : ℂ) = z + ((m - 1 : ℕ) : ℂ) := by
       rw [Nat.cast_sub (by omega : 2 ≤ m), Nat.cast_sub (by omega : 1 ≤ m)]; norm_num; ring
     have hsub2 : (z + 1) + ((m - 2 + 1 : ℕ) : ℂ) = z + (m : ℂ) := by
-      push_cast [Nat.cast_sub (by omega : 2 ≤ m)]; norm_num; ring
+      push_cast [Nat.cast_sub (by omega : 2 ≤ m)]; ring
     rw [hsub1, hsub2]
   have h_zm1nm : poch (z - 1) (n - m) = (z - 1) * poch z (n - m - 1) := by
     have : n - m = (n - m - 1) + 1 := by omega
@@ -726,7 +776,7 @@ private lemma mid_term_even (m : ℕ) (hm : 1 ≤ m) (z : ℂ) :
       have hs1 : (z + 1) + ((m - 2 : ℕ) : ℂ) = z + ((m - 1 : ℕ) : ℂ) := by
         rw [Nat.cast_sub (by omega : 2 ≤ m), Nat.cast_sub (by omega : 1 ≤ m)]; norm_num; ring
       have hs2 : (z + 1) + ((m - 2 + 1 : ℕ) : ℂ) = z + (m : ℂ) := by
-        push_cast [Nat.cast_sub (by omega : 2 ≤ m)]; norm_num; ring
+        push_cast [Nat.cast_sub (by omega : 2 ≤ m)]; ring
       rw [hs1, hs2]
     have h_zm1m : poch (z - 1) m = (z - 1) * poch z (m - 1) := by
       have : m = (m - 1) + 1 := by omega
@@ -790,7 +840,7 @@ private lemma sum_range_pair_fold (n : ℕ) (g : ℕ → ℂ) :
   rcases Nat.even_or_odd n with ⟨q, hq⟩ | ⟨q, hq⟩
   · have hev : Even n := ⟨q, hq⟩
     have hq_eq : n / 2 = q := by omega
-    rw [if_pos hev, hq_eq, Finset.sum_add_distrib]
+    rw [ite_eq_left hev, hq_eq, Finset.sum_add_distrib]
     have hsplit : Finset.range (n + 1) =
         Finset.range q ∪ {q} ∪ (Finset.range q).image (fun m => n - m) := by
       ext k
@@ -823,7 +873,7 @@ private lemma sum_range_pair_fold (n : ℕ) (g : ℕ → ℂ) :
   · have hodd : ¬ Even n := by
       rintro ⟨r, hr⟩; omega
     have hq_eq : n / 2 = q := by omega
-    rw [if_neg hodd, hq_eq, Finset.sum_add_distrib]
+    rw [ite_eq_right hodd, hq_eq, Finset.sum_add_distrib]
     have hsplit : Finset.range (n + 1) =
         Finset.range (q + 1) ∪ (Finset.range (q + 1)).image (fun m => n - m) := by
       ext k
@@ -953,7 +1003,7 @@ theorem karpPoly_eq_sum_stepPoly (n : ℕ) (hn : 2 ≤ n) (f : ℕ → ℝ) (z :
     have hlast_zero : stepPoly n (n / 2 + 1) z = 0 := by
       have hm2 : 2 ≤ n / 2 + 1 := by omega
       have h0 := ballotCoeff_odd_mid n (n / 2 + 1) hm2 (by omega)
-      rw [stepPoly, if_neg (by omega), if_neg (by omega), h0]
+      rw [stepPoly, ite_eq_right (by omega), ite_eq_right (by omega), h0]
       simp
     have hsp := sum_by_parts (n / 2) w (fun m => stepPoly n m z) hU0
     rw [Finset.sum_range_succ, hlast_zero, sub_zero]
@@ -993,7 +1043,7 @@ theorem exists_rhp_root_of_cubic_routh {a3 a2 a1 a0 : ℝ}
   obtain ⟨r1, _, hr1⟩ := intermediate_value_Icc (show -M ≤ 0 by linarith) hcont.continuousOn hmem
   have hr1_neg : r1 < 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     have : 0 < g r1 := by
       simp only [g]
       have : 0 ≤ a3 * r1 ^ 3 := by positivity
@@ -1014,7 +1064,7 @@ theorem exists_rhp_root_of_cubic_routh {a3 a2 a1 a0 : ℝ}
     linarith
   have hb_neg : b < 0 := by
     by_contra hb_nonneg
-    push_neg at hb_nonneg
+    push Not at hb_nonneg
     have ha2 : a2 / a3 = α + b := by simp [b]
     have ha0 : a0 / a3 = α * c := by simp only [c]; field_simp [ne_of_gt h3, ne_of_gt hα]
     have hdiff : (a2 / a3) * (a1 / a3) - (a0 / a3) = α ^ 2 * b + α * b ^ 2 + b * c := by
@@ -1056,7 +1106,7 @@ theorem exists_rhp_root_of_cubic_routh {a3 a2 a1 a0 : ℝ}
     · simp only [Complex.ofReal_re, x]
       have : 0 ≤ Real.sqrt (b ^ 2 - 4 * c) := Real.sqrt_nonneg _
       linarith
-  · push_neg at hdisc
+  · push Not at hdisc
     let y : ℝ := Real.sqrt (4 * c - b ^ 2) / 2
     let z : ℂ := ⟨-b / 2, y⟩
     refine ⟨z, ?_, ?_⟩
@@ -1129,7 +1179,7 @@ theorem exists_rhp_root_of_small_eval (P : Polynomial ℂ) (hP : P ≠ 0)
     (hsmall : ‖P.eval z₀‖ < ‖P.leadingCoeff‖ * z₀.re ^ P.natDegree) :
     ∃ r : ℂ, P.eval r = 0 ∧ 0 < r.re := by
   by_contra hall
-  push_neg at hall
+  push Not at hall
   have hge := norm_eval_ge_of_roots_re_le_zero P.natDegree P rfl hP hall z₀ hz₀
   linarith
 
@@ -1221,7 +1271,7 @@ lemma counterSeq_logConcave (n : ℕ) (hn : 8 ≤ n) :
        else if min k (n - k) = 2 then 1010000
        else if min k (n - k) = 3 then 1020100
        else 1030301) = 1030301 := by
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
   rw [hval_k]
   exact mul_le_mul (hle_max (k - 1)) (hle_max (k + 1)) (hpos_m (k + 1)) (by norm_num)
 
@@ -1367,13 +1417,13 @@ theorem karpPoly_counterSeq_factor (n : ℕ) (hn : 8 ≤ n) (z : ℂ) :
       have h1 : counterSeq n m = 1030301 := by
         unfold counterSeq
         have : min m (n - m) ≥ 4 := by omega
-        rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+        rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
       have h2 : counterSeq n (n - m) = 1030301 := by
         rw [counterSeq_symm n m (by omega), h1]
       have h3 : counterSeq n (m - 1) = 1030301 := by
         unfold counterSeq
         have : min (m - 1) (n - (m - 1)) ≥ 4 := by omega
-        rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+        rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
       have h4 : counterSeq n (n - m + 1) = 1030301 := by
         have hsub : n - m + 1 = n - (m - 1) := by omega
         rw [hsub, counterSeq_symm n (m - 1) (by omega), h3]
@@ -1930,6 +1980,179 @@ theorem karp_conjecture3_disproof_strictly_pf2_all_n_ge_31 (n : ℕ) (hn : 31 �
   refine ⟨g, hg_spf2, ⟨r, hr_root, hr_re⟩, ?_⟩
   intro hhurwitz
   have := hhurwitz r hr_root
+  linarith
+
+/-! ## Section 7: Small-Degree Strictly `PF_2` Disproof at `n = 15` (Theorem 4) -/
+
+/-- Explicit two-digit strictly positive, strictly log-concave integer sequence at `n = 15`:
+`(1, 50, 51, 52, 53, 54, 55, 56, 56, 55, 54, 53, 52, 51, 50, 1)`. -/
+def counterSeq15 (k : ℕ) : ℝ :=
+  if k = 0 ∨ k = 15 then 1 else 49 + (min k (15 - k) : ℝ)
+
+theorem counterSeq15_isStrictlyPF2 : IsStrictlyPF2 15 counterSeq15 := by
+  refine isStrictlyPF2_of_pos_strictLogConcave ?_ ?_
+  · intro k hk
+    interval_cases k <;> norm_num [counterSeq15]
+  · intro k hk1 hkn
+    interval_cases k <;> norm_num [counterSeq15]
+
+/-- Reduced degree-6 quotient polynomial `Q₁₅(z) = P₁₅(z) / (840 · (z + 1)_7)`. -/
+private noncomputable def counterPoly15 : Polynomial ℂ :=
+  Polynomial.C 771891120 +
+  Polynomial.C 512608020 * Polynomial.X +
+  Polynomial.C 178481896 * Polynomial.X ^ 2 +
+  Polynomial.C 46966875 * Polynomial.X ^ 3 +
+  Polynomial.C 8996875 * Polynomial.X ^ 4 +
+  Polynomial.C 1006665 * Polynomial.X ^ 5 +
+  Polynomial.C 47029 * Polynomial.X ^ 6
+
+private lemma counterPoly15_deg_lc :
+    counterPoly15 ≠ 0 ∧ counterPoly15.natDegree = 6 ∧ counterPoly15.leadingCoeff = 47029 := by
+  have h6 : counterPoly15.coeff 6 = 47029 := by
+    simp [counterPoly15, Polynomial.coeff_X_pow]
+  have hgt : ∀ d, 6 < d → counterPoly15.coeff d = 0 := by
+    intro d hd
+    have h0 : d ≠ 0 := by omega
+    have h1 : 1 ≠ d := by omega
+    have h2 : d ≠ 2 := by omega
+    have h3 : d ≠ 3 := by omega
+    have h4 : d ≠ 4 := by omega
+    have h5 : d ≠ 5 := by omega
+    have h6' : d ≠ 6 := by omega
+    simp [counterPoly15, Polynomial.coeff_X_pow, Polynomial.coeff_X, Polynomial.coeff_C,
+      h0, h1, h2, h3, h4, h5, h6']
+  have hne : counterPoly15 ≠ 0 := by
+    intro h0
+    rw [h0, Polynomial.coeff_zero] at h6
+    norm_num at h6
+  have hdeg : counterPoly15.natDegree = 6 := by
+    apply le_antisymm
+    · exact Polynomial.natDegree_le_iff_coeff_eq_zero.mpr hgt
+    · exact Polynomial.le_natDegree_of_ne_zero (by rw [h6]; norm_num)
+  refine ⟨hne, hdeg, ?_⟩
+  rw [Polynomial.leadingCoeff, hdeg, h6]
+
+/-- Exact factorization `P₁₅(counterSeq15, z) = 840 · (z + 1)_7 · counterPoly15(z)`. -/
+theorem karpPoly_counterSeq15_factor (z : ℂ) :
+    karpPoly 15 counterSeq15 z = 840 * poch (z + 1) 7 * counterPoly15.eval z := by
+  rw [karpPoly_eq_sum_stepPoly 15 (by omega) counterSeq15 z]
+  have hIcc : Finset.Icc 1 (15 / 2) = {1, 2, 3, 4, 5, 6, 7} := by decide
+  rw [hIcc]
+  rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_singleton]
+  have hb1 : ballotCoeff 15 1 = 210 := by decide
+  have hb2 : ballotCoeff 15 2 = 2520 := by decide
+  have hb3 : ballotCoeff 15 3 = 13650 := by decide
+  have hb4 : ballotCoeff 15 4 = 43680 := by decide
+  have hb5 : ballotCoeff 15 5 = 90090 := by decide
+  have hb6 : ballotCoeff 15 6 = 120120 := by decide
+  have hb7 : ballotCoeff 15 7 = 90090 := by decide
+  have hp13 : poch (z + 1) 13 = poch (z + 1) 7 * poch (z + 8) 6 := by
+    have h := poch_add (z + 1) 7 6
+    have h8 : z + 1 + (7 : ℂ) = z + 8 := by ring
+    simpa [h8] using h
+  have hpz : ∀ k, poch z (8 + k) = z * poch (z + 1) 7 * poch (z + 8) k := by
+    intro k
+    have h1 : 8 + k = (7 + k) + 1 := by omega
+    rw [h1, poch_succ_left, poch_add (z + 1) 7 k]
+    have h8 : z + 1 + ((7 : ℕ) : ℂ) = z + 8 := by push_cast; ring
+    rw [h8]; ring
+  have hs1 : stepPoly 15 1 z = 210 * poch (z + 1) 7 * poch (z + 8) 6 := by
+    simp only [stepPoly, one_ne_zero, ↓reduceIte, hb1, hp13]
+    push_cast; ring
+  have hs2 : stepPoly 15 2 z = 2520 * poch (z + 1) 7 * (z * poch (z + 8) 5) := by
+    simp only [stepPoly, OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one, ↓reduceIte, hb2]
+    have h13 : (15 - 2 : ℕ) = 8 + 5 := rfl
+    have h0 : (2 - 2 : ℕ) = 0 := rfl
+    rw [h13, h0, hpz 5, poch_zero]
+    push_cast; ring
+  have hs3 : stepPoly 15 3 z = 13650 * poch (z + 1) 7 * (z * poch (z + 8) 4 * poch (z + 1) 1) := by
+    simp only [stepPoly, OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one, ↓reduceIte, hb3]
+    have h12 : (15 - 3 : ℕ) = 8 + 4 := rfl
+    have h1 : (3 - 2 : ℕ) = 1 := rfl
+    rw [h12, h1, hpz 4]
+    push_cast; ring
+  have hs4 : stepPoly 15 4 z = 43680 * poch (z + 1) 7 * (z * poch (z + 8) 3 * poch (z + 1) 2) := by
+    simp only [stepPoly, OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one, ↓reduceIte, hb4]
+    have h11 : (15 - 4 : ℕ) = 8 + 3 := rfl
+    have h2 : (4 - 2 : ℕ) = 2 := rfl
+    rw [h11, h2, hpz 3]
+    push_cast; ring
+  have hs5 : stepPoly 15 5 z = 90090 * poch (z + 1) 7 * (z * poch (z + 8) 2 * poch (z + 1) 3) := by
+    simp only [stepPoly, OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one, ↓reduceIte, hb5]
+    have h10 : (15 - 5 : ℕ) = 8 + 2 := rfl
+    have h3 : (5 - 2 : ℕ) = 3 := rfl
+    rw [h10, h3, hpz 2]
+    push_cast; ring
+  have hs6 : stepPoly 15 6 z = 120120 * poch (z + 1) 7 * (z * poch (z + 8) 1 * poch (z + 1) 4) := by
+    simp only [stepPoly, OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one, ↓reduceIte, hb6]
+    have h9 : (15 - 6 : ℕ) = 8 + 1 := rfl
+    have h4 : (6 - 2 : ℕ) = 4 := rfl
+    rw [h9, h4, hpz 1]
+    push_cast; ring
+  have hs7 : stepPoly 15 7 z = 90090 * poch (z + 1) 7 * (z * poch (z + 8) 0 * poch (z + 1) 5) := by
+    simp only [stepPoly, OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one, ↓reduceIte, hb7]
+    have h8 : (15 - 7 : ℕ) = 8 + 0 := rfl
+    have h5 : (7 - 2 : ℕ) = 5 := rfl
+    rw [h8, h5, hpz 0]
+    push_cast; ring
+  rw [hs1, hs2, hs3, hs4, hs5, hs6, hs7]
+  have hw1 : counterSeq15 1 * counterSeq15 (15 - 1) - counterSeq15 (1 - 1) * counterSeq15 (15 - 1 + 1) = 2499 := by
+    norm_num [counterSeq15]
+  have hw2 : counterSeq15 2 * counterSeq15 (15 - 2) - counterSeq15 (2 - 1) * counterSeq15 (15 - 2 + 1) = 101 := by
+    norm_num [counterSeq15]
+  have hw3 : counterSeq15 3 * counterSeq15 (15 - 3) - counterSeq15 (3 - 1) * counterSeq15 (15 - 3 + 1) = 103 := by
+    norm_num [counterSeq15]
+  have hw4 : counterSeq15 4 * counterSeq15 (15 - 4) - counterSeq15 (4 - 1) * counterSeq15 (15 - 4 + 1) = 105 := by
+    norm_num [counterSeq15]
+  have hw5 : counterSeq15 5 * counterSeq15 (15 - 5) - counterSeq15 (5 - 1) * counterSeq15 (15 - 5 + 1) = 107 := by
+    norm_num [counterSeq15]
+  have hw6 : counterSeq15 6 * counterSeq15 (15 - 6) - counterSeq15 (6 - 1) * counterSeq15 (15 - 6 + 1) = 109 := by
+    norm_num [counterSeq15]
+  have hw7 : counterSeq15 7 * counterSeq15 (15 - 7) - counterSeq15 (7 - 1) * counterSeq15 (15 - 7 + 1) = 111 := by
+    norm_num [counterSeq15]
+  rw [hw1, hw2, hw3, hw4, hw5, hw6, hw7]
+  simp only [counterPoly15, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C,
+    Polynomial.eval_X, Polynomial.eval_pow, poch, Complex.ofReal_ofNat]
+  push_cast
+  ring
+
+/-- **Theorem 4 (Small-Degree Strictly `PF_2` Disproof at `n = 15`):**
+Already at `n = 15` (`deg P_15 = 13`), the explicit two-digit strictly positive, strictly
+log-concave integer sequence `(1, 50, 51, 52, 53, 54, 55, 56, 56, 55, 54, 53, 52, 51, 50, 1)`
+satisfies `IsStrictlyPF2 15` (every non-degenerate `2 × 2` Toeplitz minor strictly `> 0`), yet
+Karp's polynomial `P_15^2(z)` has a complex root strictly in `Re(z) > 0` and is not Hurwitz stable. -/
+theorem karp_conjecture3_disproof_n15 :
+    IsStrictlyPF2 15 counterSeq15 ∧
+    (∃ z : ℂ, karpPolyHigher 2 15 counterSeq15 z = 0 ∧ 0 < z.re) ∧
+    ¬ IsHurwitzStable (karpPolyHigher 2 15 counterSeq15) := by
+  have hspf2 : IsStrictlyPF2 15 counterSeq15 := counterSeq15_isStrictlyPF2
+  obtain ⟨hQ_ne, hQ_deg, hQ_lc⟩ := counterPoly15_deg_lc
+  let z₀ : ℂ := ⟨953088287 / 10000000000, 40342018419 / 10000000000⟩
+  have hz₀_re : 0 < z₀.re := by norm_num [z₀]
+  have hsmall_sq : ‖counterPoly15.eval z₀‖ ^ 2 <
+      (‖counterPoly15.leadingCoeff‖ * z₀.re ^ counterPoly15.natDegree) ^ 2 := by
+    rw [hQ_deg, hQ_lc, Complex.sq_norm, Complex.normSq_apply]
+    have hlc_norm : ‖(47029 : ℂ)‖ = 47029 := by
+      rw [show (47029 : ℂ) = ((47029 : ℝ) : ℂ) by norm_num, Complex.norm_real, Real.norm_eq_abs]
+      norm_num
+    rw [hlc_norm]
+    simp only [counterPoly15, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C,
+      Polynomial.eval_X, pow_succ, pow_zero, one_mul,
+      Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, z₀]
+    norm_num
+  have hsmall : ‖counterPoly15.eval z₀‖ <
+      ‖counterPoly15.leadingCoeff‖ * z₀.re ^ counterPoly15.natDegree := by
+    have h1 : 0 ≤ ‖counterPoly15.eval z₀‖ := norm_nonneg _
+    have h2 : 0 ≤ ‖counterPoly15.leadingCoeff‖ * z₀.re ^ counterPoly15.natDegree := by positivity
+    nlinarith
+  obtain ⟨r, hr_root, hr_re⟩ := exists_rhp_root_of_small_eval counterPoly15 hQ_ne z₀ hz₀_re hsmall
+  have hr_karp : karpPolyHigher 2 15 counterSeq15 r = 0 := by
+    rw [karpPolyHigher_two, karpPoly_counterSeq15_factor, hr_root, mul_zero]
+  refine ⟨hspf2, ⟨r, hr_karp, hr_re⟩, ?_⟩
+  intro hhurwitz
+  have := hhurwitz r hr_karp
   linarith
 
 end KarpConjecture3
