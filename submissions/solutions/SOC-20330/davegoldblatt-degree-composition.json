@@ -7,11 +7,11 @@
     "GPT-6.2 Astra",
     "Python 3 standard library"
   ],
-  "summary": "In revised 2022–23 IPEDS data 56.763% of environmental engineering bachelor’s awards went to women. Across 106 institutions offering both categories, the gap above institution-weighted other engineering is 30.839 percentage points.",
+  "summary": "Women received 56.763% of US environmental engineering bachelor’s awards in revised 2022–23 IPEDS records. Across 106 schools awarding both categories, the gap is 30.839 percentage points when each school’s weight equals its share of environmental awards.",
   "date": "2026-11-30",
   "reduction": {
     "target": "Separate a national field-of-degree representation contrast from the mix of awarding institutions",
-    "argument": "Use first-major bachelor’s awards in US states and DC. Within common-support institutions, weight the local comparator rates by the same environmental award counts that determine the focal field share. This yields a replayable institution-standardized contrast using all corresponding federal records."
+    "argument": "Take a separate 2022–23 IPEDS cross-section of first-major bachelor’s awards in the US states and DC. Blaney et al. reported earlier data from the American Society for Engineering Education. In the 106 schools with both categories, weight each school’s other-engineering rate by its environmental award count divided by 1,836."
   },
   "artifact_file": "artifacts/davegoldblatt-degree-composition/README.md",
   "proof_file": "artifacts/davegoldblatt-degree-composition/verify.py",
@@ -22,6 +22,7 @@
   ],
   "payload": {
     "matched_institutions": 106,
-    "matched_env_awards": 1836
+    "matched_env_awards": 1836,
+    "school_weight": "environmental bachelor’s awards at school / 1,836 across schools awarding both categories"
   }
 }

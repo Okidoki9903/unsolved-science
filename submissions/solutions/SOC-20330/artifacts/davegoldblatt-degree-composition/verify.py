@@ -39,7 +39,7 @@ def compute(data):
     within = (mew - predicted) / me
     print(f'Environmental {ew}/{e} = {100*ew/e:.3f}%; other {ow}/{o} = {100*ow/o:.3f}%')
     print(f'Overlap {len(matched)} schools, {mew}/{me} environmental awards to women; '
-          f'weighted comparator {float(100*predicted/me):.3f}%, gap {float(100*within):.3f} pp')
+          f'comparator weighted by environmental award counts {float(100*predicted/me):.3f}%, gap {float(100*within):.3f} pp')
     return pooled, len(matched), me, within
 
 
