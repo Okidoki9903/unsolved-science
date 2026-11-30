@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Spec audit for Unsolved Science HLTH-20575, revision 12 (stdlib only, Python 3.10+).
+"""Spec audit for Unsolved Science HLTH-20575, revision 13 (stdlib only, Python 3.10+).
 
 Reproduces the audit's findings from a pinned, vendored snapshot so that
 offline replay needs no network; live refresh re-queries the sources and
@@ -39,7 +39,7 @@ Reviewer judgments (labelled as such, NOT machine-checked): the taxonomy
 misfiling, the setting/dose gaps, the absence claim's search record, and
 the B1 candidate specification in the submission payload.
 
-Statistical specification (rev 12): complete-data reference analysis and
+Statistical specification (rev 13): complete-data reference analysis and
 planning calculations use Newcombe method 10, without continuity
 correction. The primary estimator and confidence procedure under
 incomplete ascertainment remain to be specified. Power figures are exact
@@ -735,12 +735,16 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
         if not ok:
             failures.append(f"Fixture test {name} failed: got {got}, want {want}")
 
-    def check_raises(name, fn, exc_type):
+    def check_raises(name, fn, exc_type, match=None):
         try:
             fn()
             check(name, "no error raised", f"{exc_type.__name__} raised")
-        except exc_type:
-            check(name, f"{exc_type.__name__} raised", f"{exc_type.__name__} raised")
+        except exc_type as exc:
+            if match is not None and match not in str(exc):
+                check(name, f"{exc_type.__name__} raised: {exc}",
+                      f"{exc_type.__name__} raised with {match!r}")
+            else:
+                check(name, f"{exc_type.__name__} raised", f"{exc_type.__name__} raised")
         except Exception as exc:  # noqa: BLE001
             check(name, f"{type(exc).__name__} raised", f"{exc_type.__name__} raised")
 
@@ -763,12 +767,15 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
           score_b1_patient(False, False, True, False, False, False), "inapplicable")
     check("source_patient1_b1_primary_score",
           score_b1_patient(False, False, True, False, False, True), "inapplicable")
-    check("scoring_patient2_cycle1_outcome_definition_illustration",
-          score_primary_endpoint(True, False, False, False), "missing")
-    check("source_patient2_b1_eligibility",
-          b1_eligible(False, False), False)
-    check("source_patient1_b1_eligibility",
-          b1_eligible(False, False), False)
+    # (rev 13) Fixture hygiene: the per-patient B1 status of the source
+    # patients is already asserted above via score_b1_patient ->
+    # "inapplicable", and the patient 2 cycle 1 illustration (full dose,
+    # mild reaction, no 24-hour follow-up -> "missing") is asserted once
+    # in T2d as endpoint_full_dose_mild_incomplete_followup. The general
+    # rule (no qualifying prior RDD -> not B1-eligible) is asserted once
+    # in T2d2 as b1_eligible_first_rdd_after_anaphylaxis. The identical
+    # calls were previously asserted again here under scenario aliases;
+    # they are one computation each, so they are not re-asserted.
     # T1b: the other cells of the truth table.
     check("scoring_no_reaction", {k: v for k, v in score_cycle(True, "none").items() if k != "observation_window"},
           {"completed_full_dose": True, "free_from_any_reaction": True, "completed_without_moderate_or_severe": True})
@@ -920,10 +927,13 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
            "meaningful_benefit": "ruled_out", "any_benefit": "ruled_out",
            "direction": "harm"})
     # Reversed bounds are invalid, not interpretable.
-    check_raises("decision_ci_reversed_bounds_raise", lambda: interpret_ci(30, 5), ValueError)
+    check_raises("decision_ci_reversed_bounds_raise", lambda: interpret_ci(30, 5), ValueError,
+                 match="lower bound exceeds upper bound")
     # Non-finite bounds are invalid, not interpretable.
-    check_raises("decision_ci_nan_raises", lambda: interpret_ci(float("nan"), 10.0), ValueError)
-    check_raises("decision_ci_inf_raises", lambda: interpret_ci(0.0, float("inf")), ValueError)
+    check_raises("decision_ci_nan_raises", lambda: interpret_ci(float("nan"), 10.0), ValueError,
+                 match="bounds must be finite")
+    check_raises("decision_ci_inf_raises", lambda: interpret_ci(0.0, float("inf")), ValueError,
+                 match="bounds must be finite")
 
     # T2d: the patient-level decision rule (composite-variable strategy).
     # Failure when ANY failure component is established; success when EVERY
@@ -996,17 +1006,22 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
     check("qualifying_reaction_unknown_grade",
           is_qualifying_reaction(24.0, None), None)
     check_raises("qualifying_reaction_nan_onset_raise",
-                 lambda: is_qualifying_reaction(float("nan"), 2), ValueError)
+                 lambda: is_qualifying_reaction(float("nan"), 2), ValueError,
+                 match="invalid onset time")
     # First scheduled infusion cancelled for progression, then a later RDD
     # completed: primary success = no under the cancellation rule — a
     # later success cannot reverse a cancellation.
     check("endpoint_cancelled_then_later_rdd_completed",
           score_primary_endpoint(True, False, True, True), "failure")
-    # An allowed same-infusion pause and restart is not a cancellation:
-    # complete inputs (full delivery, complete ascertainment, no other
-    # qualifying event) give success.
-    check("endpoint_pause_restart_same_infusion",
-          score_primary_endpoint(True, False, False, True), "success")
+    # (rev 13) Pause/restart: an allowed same-infusion pause and restart
+    # is not a cancellation, so with full delivery, complete
+    # ascertainment, and no other qualifying event the endpoint is
+    # success — that computation is already asserted once above as
+    # endpoint_full_dose_no_breakthrough_complete_followup. Whether a
+    # given interruption counts as a pause or a cancellation is an
+    # upstream protocol classification, not a parameter of
+    # score_primary_endpoint, so it has no separate runtime check; the
+    # rule lives in the candidate specification text.
     # B1 eligibility: either qualifying history qualifies; B2 does not.
     check("b1_eligible_prior_failed_rdd",
           b1_eligible(True, False), True)
@@ -1123,7 +1138,8 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
           (got_raw["status"], got_raw["interval_points"], got_raw["decision"]["direction"]),
           ("complete_data", [6.23, 39.24], "benefit"))
     check_raises("e2e_missing_patient_id_raise",
-                 lambda: aggregate_and_decide([{"arm": "treatment", "outcome": "success"}]), ValueError)
+                 lambda: aggregate_and_decide([{"arm": "treatment", "outcome": "success"}]), ValueError,
+                 match="missing or invalid patient id")
     # Zero successes and all successes: the interval is still defined.
     recs0 = (records("treatment", ["failure"] * 59)
              + records("control", ["failure"] * 57))
@@ -1144,7 +1160,8 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
     # Duplicate patient IDs are rejected.
     dup = records("treatment", ["success", "failure"])
     dup[1]["patient_id"] = dup[0]["patient_id"]
-    check_raises("e2e_duplicate_patient_id_raise", lambda: aggregate_and_decide(dup), ValueError)
+    check_raises("e2e_duplicate_patient_id_raise", lambda: aggregate_and_decide(dup), ValueError,
+                 match="duplicate patient id")
     # No usable observations: all outcomes missing.
     recs_none = (records("treatment", ["missing"] * 5)
                  + records("control", ["missing"] * 5))
@@ -1165,13 +1182,16 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
     # Best/worst bounds directly, and the empty-arm guard.
     check("best_worst_bounds_example", [round(x, 2) for x in best_worst_bounds(40, 10, 9, 25, 25, 7)], [11.66, 39.19])
     check_raises("best_worst_bounds_empty_arm_raise",
-                 lambda: best_worst_bounds(0, 0, 0, 25, 25, 7), ValueError)
+                 lambda: best_worst_bounds(0, 0, 0, 25, 25, 7), ValueError,
+                 match="empty arm")
     # Integer-only counts: fractional imputed counts and booleans are
     # rejected at the interval function itself, not only in aggregation.
     check_raises("newcombe_fractional_counts_rejected",
-                 lambda: newcombe_interval(40.5, 59, 25.3, 57), TypeError)
+                 lambda: newcombe_interval(40.5, 59, 25.3, 57), TypeError,
+                 match="exact integers")
     check_raises("newcombe_bool_counts_rejected",
-                 lambda: newcombe_interval(True, 59, False, 57), TypeError)
+                 lambda: newcombe_interval(True, 59, False, 57), TypeError,
+                 match="exact integers")
     return results, failures
 
 
@@ -1361,7 +1381,7 @@ def main() -> int:
 
     results = {
         "problem_id": "HLTH-20575",
-        "script_revision": 12,
+        "script_revision": 13,
         "mode": mode,
         "pinned_catalog_commit": PINNED_COMMIT,
         "snapshot_date": snap.get("snapshot_date"),
