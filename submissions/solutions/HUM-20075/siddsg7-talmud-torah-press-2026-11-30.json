@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HUM-20075",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["GPT-6", "Primary-source collation"],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Collates dated French newspaper scans and Adler’s text to distinguish the 20 July 1898 Talmud Torah fire, the school mentioned in 1902, and the communal temple with shifting 1904 inauguration announcements. Adler’s printed photograph has no capture date, despite differing dates in the later architectural study’s text and caption.",
+  "proof_file": "artifacts/siddsg7-talmud-torah-press-evidence.md",
+  "artifact_file": "artifacts/siddsg7-talmud-torah-press-evidence.csv",
+  "spec_issue": {
+    "loophole": "A reconstruction indexed by name and year alone can conflate distinct Talmud Torah components, treat a planned ceremony as completed, or promote a later figure label to a photograph capture date. The 12 May 1904 newspaper directly distinguishes the temple from its namesake school, and the press carried more than one planned inauguration date.",
+    "proposed_fix": "Record component, source date, event date and evidentiary status in each record. Preserve separate values for press announcements, reports of completed events, eyewitness observations and later attributions. Require photograph dates to have independent support when attributing visible fabric to a fire or reconstruction interval."
+  },
+  "acknowledges": [
+    "HUM-20075/jakeybakeypants-spec-audit-historical-map-controls",
+    "HUM-20075/davegoldblatt-salonika-site-and-function"
+  ],
+  "references": [
+    "https://doi.org/10.48248/issn.2037-741x/769",
+    "https://archive.saloni.ca/1336",
+    "https://upload.wikimedia.org/wikipedia/commons/3/3f/Jews_in_many_lands_%28IA_jewsinmanylands00adleiala%29.pdf",
+    "https://jewishmuseum.gr/en/video-en/jewish-community-of-thessaloniki-talmud-torah/"
+  ]
+}
