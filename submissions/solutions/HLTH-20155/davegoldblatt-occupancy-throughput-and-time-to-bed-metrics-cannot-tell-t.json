@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20155",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "Two constructed emergency departments with identical occupancy, patients treated per hour, queue growth and time-to-bed respond differently to an output-side intervention: no change in one, doubled capacity in the other. A crowding benchmark that scores only those metrics therefore cannot decide whether such an intervention beats the baseline. In-bed time per patient, or equivalently the split of bed-hours between treatment and boarding, is what separates them.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The source frames crowding through the Asplin model of three processes (input, throughput, output) and singles out boarders, admitted inpatients waiting for beds, as a particular feature of overwhelmed departments that creates access problems. This audit assumes that boarders occupy emergency treatment beds while they wait. The card asks only for a simulation that beats a public baseline, and does not require the simulator to separate treatment bed-time from boarding bed-time. A simulator calibrated to occupancy and waits alone is consistent with both a throughput-bound and an output-bound department. The measured gain of any output-side or throughput-side intervention is then set by an unreported modelling choice, not by the intervention.",
+    "proposed_fix": "Accept a benchmark result only if (1) the simulator logs boarding bed-hours separately from active-treatment bed-hours, alongside the arrival rate; (2) the submission declares which of the three processes it acts on; and (3) the gain over baseline is reported at two or more pre-declared boarding fractions, including zero and the calibrated value. A claim is scoped to the boarding fractions at which it was shown, and a result reported only on pooled occupancy or wait metrics is marked non-identified."
+  },
+  "artifact_file": "artifacts/davegoldblatt-occupancy-throughput-and-time-to-bed-metrics-cannot-tell-t/audit.md",
+  "references": [
+    "https://doi.org/10.3389/femer.2023.1310474"
+  ]
+}

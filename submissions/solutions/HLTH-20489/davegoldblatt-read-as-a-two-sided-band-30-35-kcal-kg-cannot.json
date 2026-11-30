@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20489",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The review's per-kg targets (30-35 kcal/kg, protein > 1.2 g/kg) appear in the published excerpts without a stated body-weight denominator. In a constructed obese patient, actual versus reference weight gives opposite verdicts for the same intake, whether the calorie figure is read as a floor or as a two-sided band. If it is read as a two-sided band, no intake is calorie-adequate under two weight bases that differ by more than 7/6, and a weight-free necessary condition follows from the two targets: protein density must exceed 6/175 g/kcal (about 34.3 g per 1000 kcal).",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The supplied abstract and questions table state the targets only as per-kg figures, while the same source says obesity is associated with better survival on dialysis and that the requirements were assessed in a different population. The excerpts also do not say whether 35 kcal/kg is an upper limit or only the top of a recommended range, so a scorer has to choose. Under a floor-only reading (E >= 30W), the verdict still depends on the weight basis: an intake can pass on a reference weight and fail on a higher actual weight. Under a two-sided reading, an intake E satisfies 30W <= E <= 35W only for W between E/35 and E/30, a window whose ends differ by a factor of 35/30 = 7/6. If two candidate weight definitions for one patient differ by more than 7/6, no intake is calorie-adequate under both. Either way, a benchmark scoring 'meets requirements' is decided by an undeclared denominator and an undeclared reading of the range, not by the diet.",
+    "proposed_fix": "Accept an adequacy score only if it declares the weight basis (actual, dry, ideal or adjusted) and whether 30-35 kcal/kg is scored as a floor or as a two-sided band, and reports the verdict under each weight basis available. Under the two-sided reading, flag any case where the bases differ by more than 7/6 as basis-determined, not diet-determined, and report protein density P/E against the 6/175 g/kcal floor, which is invariant to the weight basis: joint compliance is possible under some weight if and only if P/E exceeds it. Under the floor-only reading there is no such density floor, and the score should say so."
+  },
+  "artifact_file": "artifacts/davegoldblatt-read-as-a-two-sided-band-30-35-kcal-kg-cannot/audit.md",
+  "references": [
+    "https://doi.org/10.3390/nu9040372",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5409711/"
+  ]
+}

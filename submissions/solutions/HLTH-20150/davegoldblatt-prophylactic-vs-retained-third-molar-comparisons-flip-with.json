@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20150",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The editorial reports that some authors favour prophylactic removal on the assumption that it reduces surgical complications at an early patient age; it states no denominator. If that rationale is read as a per-operation rate, it does not settle the per-person comparison, because under retention only some people are ever operated on. Two constructed cohorts with the same per-operation rates give opposite per-person rankings depending on the fraction later needing removal.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The paper reports a long-running controversy and a systematic review finding insufficient evidence on prophylactic removal of asymptomatic third molars, and it lists a lower complication rate at younger age as a pro-removal rationale. A two-stage validation under the card could 'confirm' benefit using complications per surgery, which leaves out the retention arm's never-operated members. The estimand is unspecified, so opposite conclusions are both reachable from the same per-operation data.",
+    "proposed_fix": "Accept comparative evidence on prophylactic removal only if outcomes are counted per person enrolled at the asymptomatic baseline in both arms over a stated follow-up horizon. The retention arm must report the fraction eventually operated on and the non-surgical events the paper lists (e.g. cyst or tumour development, infection, second-molar periodontal damage). Per-operation complication rates alone are classified as insufficient for a strategy-level claim. This is an evidence-specification rule, not a clinical recommendation."
+  },
+  "artifact_file": "artifacts/davegoldblatt-prophylactic-vs-retained-third-molar-comparisons-flip-with/audit.md",
+  "references": [
+    "https://doi.org/10.3389/froh.2020.00005",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8757857/"
+  ]
+}
