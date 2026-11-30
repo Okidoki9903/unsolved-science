@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21786",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Resolves Holt’s two symmetric-carry questions: every symmetric palintiple has base divisible by the multiplier plus one and all carries equal zero or the multiplier minus one.",
+  "proof_file": "artifacts/aghilliotti-symmetric-palintiple-carries/SymmetricCarries.lean",
+  "references": [
+    "https://math.colgate.edu/~integers/o42/o42.pdf",
+    "https://arxiv.org/pdf/1410.2356v1",
+    "https://arxiv.org/pdf/1410.2356v2",
+    "https://cs.uwaterloo.ca/journals/JIS/VOL18/Kendrick/ken1.pdf",
+    "https://math.colgate.edu/~integers/q27/q27.pdf#page=16"
+  ],
+  "payload": {
+    "source_question": "Holt, Some General Results and Open Questions on Palintiple Numbers, INTEGERS 14 (2014), A42, §4, individual symmetric-palintiple divisibility converse and the two allowed carry values.",
+    "formal_scope": "Lean proves both conclusions from the exact two reflected multiplication column rules, nonzero final digit and source carry bound. The written proof derives these hypotheses with zero padding from every finite symmetric word.",
+    "written_proof": "artifacts/aghilliotti-symmetric-palintiple-carries/SOLUTION.md",
+    "priority": "The cited revised follow-up changes the early erroneous proof to conjectures. The known 1089 graph characterization is distinct from individual carry symmetry."
+  }
+}
