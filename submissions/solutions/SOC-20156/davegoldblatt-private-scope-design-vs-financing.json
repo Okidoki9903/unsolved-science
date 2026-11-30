@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20156",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Splits the private-scope spectrum used in the review into design and financing roles, so the effects the review associates with each can be tested separately.",
+  "spec_issue": {
+    "loophole": "The review arranges collaboration forms on one spectrum of increasing private scope (Figure 1, adapted from Roehrich et al., 2014). It cites research (Iossa & Martimort, 2012; Quélin et al., 2019) that defines private scope as private actors taking on sequential tasks: from managing and maintaining existing public assets, to helping finance, to designing processes and infrastructure. The review says greater private scope potentially enhances synergies in operation and design. It also says greater private investment entails substantial risk when governments are prone to renegotiate and fail to commit to prespecified clauses. On the spectrum, private design appears only together with private financing. So outcomes observed for design-bearing forms combine any design synergies with the exposure that comes from investment.",
+    "proposed_fix": "To isolate design, compare concessions with private investment against concessions with private design and investment. In Table 2 both involve private investment, construction and long-term operation, and only the second adds private design. Measure whole-life maintenance cost of the asset, following the highway example the review cites from Bennett and Iossa (2006). To isolate financing, compare lease, operation and maintenance contracts (private operation, no private financing) against concessions with private investment. Because concessions also add construction and longer terms, match on asset type and contract length. Measure the private party's losses from renegotiated or unenforced terms, reported separately for governments with and without a record of renegotiating, since the review states the risk only for governments prone to renegotiate. Table 2's own examples show why matching is needed. Cameroon's 10-year affermage contract for water sanitation (private operation, no private financing) and the Bangkok Skytrain 30-year concession (private operation and investment) differ in financing. They also differ in sector, country, contract length and construction, so they illustrate the financing contrast without isolating it. A constructed comparator, not drawn from the review, is a publicly financed contract in which the private party designs, builds and operates. It has no position on the one-dimensional spectrum. If such contracts showed the maintenance gains without the investor's renegotiation exposure, design and financing would be separate dimensions."
+  },
+  "artifact_file": "artifacts/davegoldblatt-private-scope-design-vs-financing/source_check.py",
+  "references": [
+    "https://doi.org/10.1177/01492063221148992",
+    "https://journals.sagepub.com/doi/pdf/10.1177/01492063221148992"
+  ]
+}

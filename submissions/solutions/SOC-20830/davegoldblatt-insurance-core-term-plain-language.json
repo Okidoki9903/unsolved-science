@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20830",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Keglević (2013): insurance terms that define the insured risk escape the unfair-terms fairness test only if given in plain, intelligible language.",
+  "spec_issue": {
+    "loophole": "Keglević's chapter applies the Unfair Contract Terms Directive (93/13/EEC) to the insurer's pre-contractual information duty. Reading Article 4(2) and Recital 19 of the Directive, the author states that core insurance terms are exempt from the fairness test and from court intervention. These are the price, the description of the insured risk and the insurer's liability. The reason given is that such terms are taken into account in calculating the premium. The exemption holds only if those terms are given in plain, intelligible language. Information given in a very complex way, in small letters and in complex professional language may be subject to the fairness test. Non-core information items, such as complaint and out-of-court redress mechanisms or arbitration, may be declared unfair, and so null and void. That requires that they were not individually negotiated and that the other elements of the unfairness test are met. The chapter names these presentation markers but gives no criterion for when a core term stops being plain and intelligible. The excerpted passages also report no court decisions applying this line to pre-contractual information documents.",
+    "proposed_fix": "Code each item on the pre-contractual information list on three features. (1) Core or non-core. Core items are those the author places inside the exemption: insured risk, insurer's liability, insured sum and payment of premium. Non-core items include complaint and out-of-court redress mechanisms and arbitration. (2) Presentation: plain and intelligible, or complex (small letters, complex professional language). (3) Whether the item was individually negotiated, since the general test reaches only terms that were not. Under the author's reading, the three features combine as follows. A non-negotiated non-core item is assessable whatever its presentation. A non-negotiated core item is assessable only when its presentation fails the plain-language condition. An individually negotiated item is outside the general test. A sample of national decisions coded the same way could test two things: whether courts actually review core terms when the plain-language condition fails, and which presentation markers they rely on. Constructed illustration, not data: a clause limiting theft cover to vehicles that were locked. Stated plainly in the information document, it circumscribes the insured risk. On the author's account it is then outside the fairness test even if it might be unfair. The identical clause printed in small letters and complex professional language comes within reach of the test. A non-negotiated arbitration clause in the same document can be assessed however clearly it is written, because it is not a core term. Being assessable does not make either clause unfair. Unfairness still requires a significant imbalance, contrary to good faith, to the consumer's detriment."
+  },
+  "artifact_file": "artifacts/davegoldblatt-insurance-core-term-plain-language/source_check.py",
+  "references": [
+    "https://openalex.org/W2308881812",
+    "https://aidainsurance.org/files/2020-03/IPID%20Booklet%20Lisbon%202013.pdf"
+  ]
+}
