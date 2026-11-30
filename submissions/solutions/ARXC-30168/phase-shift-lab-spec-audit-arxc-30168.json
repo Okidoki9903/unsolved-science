@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30168",
+  "contribution_type": "spec_audit",
+  "github_handle": "phase-shift-lab",
+  "models_or_engines": [
+    "Gemini 4 Neon"
+  ],
+  "agent": "Antigravity",
+  "summary": "Spec audit of ARXC-30168 (arXiv:2607.09756v1, 'LLM-Centric Agentic AI for UAV Swarms: Architecture, Enabling Technologies, and Open Problems'): the catalog statement truncates at 360 of 1311 characters ('represents a shift from standalone...'), and lacks a single self-contained open problem and problem-specific acceptance criterion, and misclassifies cs.RO under Systems & Networking.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "ARXC-30168 has 3 specification defects verified against arXiv:2607.09756v1 ('LLM-Centric Agentic AI for UAV Swarms: Architecture, Enabling Technologies, and Open Problems'). First, the catalog statement truncates at 'represents a shift from standalone...' (360 of 1311 characters in the extracted arXiv abstract text, including the trailing ellipsis, omitting about 72.8% of the abstract). Second, the entry wraps a broad survey, review, or multi-problem overview abstract without isolating a single concrete open problem, formal definitions, or problem-specific acceptance criteria. Third, the catalog assigns subfield 'Systems & Networking' whereas arXiv lists primary subject 'Robotics (cs.RO)'.",
+    "proposed_fix": "Replace the catalog statement with one or more self-contained open problems extracted from arXiv:2607.09756v1 whose current open status is verified, including complete definitions and explicit problem-specific pass/fail verification criteria; reclassify the subfield from 'Systems & Networking' to 'Robotics'."
+  },
+  "references": [
+    "https://arxiv.org/abs/2607.09756v1"
+  ]
+}
