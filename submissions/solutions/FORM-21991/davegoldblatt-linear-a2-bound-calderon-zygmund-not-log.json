@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21991",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Theorem 1.1: an L^2-bounded Calderón–Zygmund operator T satisfies ||T||_{L^2(w)} ≤ c(n,T)||w||_{A_2}, linear in the A_2 constant.",
+  "spec_issue": {
+    "loophole": "The catalog marks the paper as an open frontier, yet Theorem 1.1 (PDF p. 1) is a proved result, and the paper itself says the conjecture was already settled by Hytönen. The catalog omits the operator class, the weight class and the linear-dependence requirement.",
+    "proposed_fix": "Reproduce Theorem 1.1 (PDF p. 1): for an L^2 bounded Calderón–Zygmund operator T on R^n and a weight w with ||w||_{A_2}=sup_Q w(Q)w^{-1}(Q)/|Q|^2 finite, prove ||T||_{L^2(w)} ≤ c(n,T)||w||_{A_2}. Success requires a constant depending only on n and T and first-power dependence on the A_2 constant. The paper's route uses the local mean oscillation decomposition into a sparse family (Theorem 2.2, PDF p. 5) instead of Haar shift operators. A proof yielding ||w||_{A_2} log(1+||w||_{A_2}) for general T, the earlier bound credited to Pérez, Treil and Volberg, is insufficient. It grows faster than linearly in the A_2 constant, whereas Theorem 1.1 demands the first power."
+  },
+  "artifact_file": "artifacts/davegoldblatt-linear-a2-bound-calderon-zygmund-not-log/source_check.py",
+  "references": [
+    "https://doi.org/10.1093/imrn/rns145",
+    "https://arxiv.org/pdf/1202.2824"
+  ]
+}
