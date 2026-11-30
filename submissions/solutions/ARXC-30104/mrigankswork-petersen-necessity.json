@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30104",
+  "contribution_type": "solution",
+  "github_handle": "mrigankswork",
+  "models_or_engines": [
+    "Claude Opus 5.5 (Claude Code)",
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "PARTIAL RESULT for this multi-question entry. (1) Proves the necessity half of the first conjecture of section 3.A of arXiv 2202.10663: if a graph homeomorphic to the Petersen graph is geodetic, then each path of two successive segments is a geodesic, each cycle with five segments is odd, and all cycles with six segments have equal length. Lean 4 proof (standard axioms only) and a human proof without computation. (2) With the known sufficiency, answers question 3.B.1 for labelled subdivisions: exactly C(d+3,5) of diameter d (human proof, not in Lean). NOT settled: the second statement of section 3.A (Hoffman-Singleton, degree 57), isomorphism classes, and the other questions of the paper. Complements pull request 2124, which counts inside the sufficient family and leaves necessity open. AI-assisted; not peer reviewed.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "artifact_file": "artifacts/mrigankswork-petersen-necessity/README.md",
+  "proof_file": "artifacts/mrigankswork-petersen-necessity/Necessity.lean",
+  "references": [
+    "https://arxiv.org/abs/2202.10663",
+    "https://arxiv.org/abs/1611.01873",
+    "https://arxiv.org/abs/2308.08970",
+    "https://github.com/mrigankswork/geodetic-petersen-necessity",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2124",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1333"
+  ]
+}
