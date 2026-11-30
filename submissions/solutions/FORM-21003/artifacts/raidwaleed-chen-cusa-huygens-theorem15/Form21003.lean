@@ -402,17 +402,21 @@ theorem four_fifths_lt_a0 : 4 / 5 < a0 := by
 theorem lemma6 : 89 / 100 < a0 ∧ a0 < 9 / 10 := by
   have hL : 0 < Real.log (π / 2) := Real.log_pos (by linarith [Real.pi_gt_three])
   have hp1 : (1.57 : ℝ) ≤ π / 2 := by linarith [Real.pi_gt_d2]
-  have hp2 : π / 2 ≤ (1.575 : ℝ) := by linarith [Real.pi_lt_d2]
   constructor
-  · have h : (π / 2) ^ 89 < (3 / 2 : ℝ) ^ 100 := by
-      calc (π / 2) ^ 89 ≤ (1.575 : ℝ) ^ 89 := by gcongr
-        _ < (3 / 2) ^ 100 := by norm_num
+  · -- `89/100 < 35/39 < a₀`; the second inequality is `(π/2)^35 < (3/2)^39`
+    have hp : π / 2 ≤ (1.5708 : ℝ) := by linarith [Real.pi_lt_d4]
+    have h : (π / 2) ^ 35 < (3 / 2 : ℝ) ^ 39 := by
+      calc (π / 2) ^ 35 ≤ (1.5708 : ℝ) ^ 35 := by gcongr
+        _ < (3 / 2) ^ 39 := by norm_num
     have h1 := Real.log_lt_log (by positivity) h
     rw [Real.log_pow, Real.log_pow] at h1
     push_cast at h1
-    unfold a0
-    rw [lt_div_iff₀ hL]
-    linarith
+    have h2 : (35 / 39 : ℝ) < a0 := by
+      unfold a0
+      rw [lt_div_iff₀ hL]
+      linarith
+    have h3 : (89 / 100 : ℝ) < 35 / 39 := by norm_num
+    exact lt_trans h3 h2
   · have h : (3 / 2 : ℝ) ^ 10 < (π / 2) ^ 9 := by
       calc (3 / 2 : ℝ) ^ 10 < (1.57 : ℝ) ^ 9 := by norm_num
         _ ≤ (π / 2) ^ 9 := by gcongr
