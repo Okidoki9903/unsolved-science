@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10068",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "claude-code (claude-opus-5-5)"
+  ],
+  "summary": "Partial: Lean 4 proof that every ABC (Beltrami) initial field of any size and any period 1/n gives a global smooth periodic solution of unforced 3D Navier-Stokes, u = e^{-nu k^2 t} U with p = -e^{-2 nu k^2 t}(|U|^2/2 - const). The convection term is not zero, unlike the merged shear milestone.",
+  "date": "2026-11-30",
+  "agent": "claude-code (claude-opus-5-5)",
+  "references": [
+    "https://doi.org/10.1002/fld.1650190502"
+  ],
+  "payload": {
+    "result": "Partial answer: every Arnold-Beltrami-Childress initial field U = (A sin kx2 + C cos kx1, B sin kx0 + A cos kx2, C sin kx1 + B cos kx0) with k = 2 pi n, of any size, has a global smooth unit-periodic solution of the unforced 3D Navier-Stokes equations: u = e^{-nu k^2 t} U, p = -e^{-2 nu k^2 t} (A C sin kx2 cos kx1 + A B sin kx0 cos kx2 + B C sin kx1 cos kx0). Unlike unidirectional shear, the convection term is not zero (at x = 0, component 0 equals e^{-2 nu k^2 t} A B k); the pressure absorbs it because U is a curl eigenfield.",
+    "method": "Lean 4 + Mathlib, no sorry. All derivatives are computed along coordinate lines with HasDerivAt. Lemmas: dU (all nine first derivatives), laplacian_U (Laplacian = -k^2 U), beltrami_identity (sum_j U_j d_j U_i = d_i P with P = |U|^2/2 - (A^2+B^2+C^2)/2), incompressible_U, U_periodic and P_periodic (k = 2 pi n). The solution predicate PeriodicSolution is copied verbatim from aghilliotti's merged PeriodicShear.lean (MATH-10002), which is Fefferman's periodic Clay formulation in coordinates.",
+    "main_theorems": [
+      "ABCFlow.abc_global_smooth",
+      "ABCFlow.beltrami_identity",
+      "ABCFlow.convection_nonzero",
+      "ABCFlow.laplacian_U",
+      "ABCFlow.P_half_norm_sq"
+    ],
+    "scope": "One explicit 4-parameter family (A, B, C, n) of periodic initial data, for every viscosity and every size. It is not a general regularity criterion and says nothing about generic data, uniqueness or the whole-space alternative. The family is classical (exact unsteady Beltrami solutions); what is new is the Lean proof against the coordinate Clay definitions.",
+    "relationship_to_existing_work": "Extends the merged MATH-10002 milestone aghilliotti-periodic-shear-regularity, whose shear flows have (u.grad)u = 0, to a fully three-dimensional family where the nonlinear term is nonzero and is balanced by the pressure. Same PeriodicSolution structure, checked identical. The 0jz reduction on MATH-10002 records that it is the same problem as PHYS-10068.",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python tools/lean_check.py --require-compile submissions/solutions/PHYS-10068/artifacts/rpinho-lean4-abc-beltrami-global-smooth/PHYS10068ABCGlobalSmooth.lean"
+    ],
+    "references": [
+      "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf",
+      "https://doi.org/10.1017/S0022112086002859",
+      "https://doi.org/10.1002/fld.1650190502"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-lean4-abc-beltrami-global-smooth/PHYS10068ABCGlobalSmooth.lean"
+}
