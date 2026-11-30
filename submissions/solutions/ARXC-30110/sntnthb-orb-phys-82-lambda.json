@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30110",
+  "contribution_type": "solution",
+  "supersedes": "ARXC-30110/sntnthb-orb-phys-69-sklyanin",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Formally resolves ORB-PHYS-82 inside OpenProblemBench (ARXC-30110, arXiv:2610.11118v1): complete integrality classification for generalized lambda functions Lambda_k = W_{[k,2,1]}(tau) in the excluded regime delta = gcd(k, N) > 1 with 3 | delta or N/delta a prime power. Proves Parts (a) and (b) are equivalent and hold iff delta = 2 or N/delta is not a prime power, with universal norm valuation obstruction v_p(C(N,k)) <= -12 and explicit cyclotomic/CM counterexample polynomials. Formalized in pure Lean 4.36.0 core (LambdaIntegrality.lean, 1,330 lines, 283 declarations audited to standard axioms only, zero imports, zero sorry) and verified via pure-stdlib Python checks (verify_all.py).",
+  "date": "2026-12-01",
+  "proof_file": "artifacts/sntnthb-orb-phys-82-lambda/LambdaIntegrality.lean",
+  "artifact_file": "artifacts/sntnthb-orb-phys-82-lambda/SOLUTION.md",
+  "references": [
+    "https://arxiv.org/abs/2610.11118v1",
+    "https://huggingface.co/datasets/zyli0627/OpenProblemBench/blob/main/problems/ORB-PHYS-82/README.md",
+    "https://arxiv.org/abs/1110.4429",
+    "https://arxiv.org/abs/1110.6489"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30110",
+    "subproblem": "ORB-PHYS-82",
+    "relationship_to_other_arxc_30110_submissions": "Distinct OpenProblemBench subproblem (ORB-PHYS-82: generalized lambda integrality classification) expanding formal coverage of ARXC-30110 alongside merged PR #2886 (ORB-PHYS-69: Sklyanin algebra classification) and open PR #2834 (ORB-PHYS-59: Maximum-Velocity Quantum Circuits).",
+    "status": "SOLVED_COMPLETE",
+    "dichotomy_condition": "delta == 2 or N / delta is not a prime power",
+    "lean4_formal_verification": {
+      "file": "LambdaIntegrality.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "declarations_audited": 283,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "part_a_not_prime_power",
+        "part_a_delta_two",
+        "part_a_fails_at_infty",
+        "part_a_excluded_iff",
+        "norm_val_strictly_neg",
+        "monic_rational_root_int",
+        "no_rational_root_9_3_rho",
+        "witness_cyclotomic_9_3",
+        "witness_cyclotomic_12_3",
+        "witness_cyclotomic_12_4",
+        "witness_cyclotomic_15_5"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-orb-phys-82-lambda/verify_all.py"
+  }
+}
