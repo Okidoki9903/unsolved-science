@@ -27,47 +27,6 @@ theorem sign_inv (i : C2) : sign (-i) * sign i = 1 := by
 theorem phase_inv (j : C3) : phase (-j) * phase j = 1 := by
   rw [← phase_add, neg_add_cancel, phase_zero]
 
-structure P where
-  x : F
-  y : F
-  z : F
-  i : C2
-  j : C3
-  deriving DecidableEq
-
-@[ext] theorem P.ext {a b : P} (hx : a.x = b.x) (hy : a.y = b.y)
-    (hz : a.z = b.z) (hi : a.i = b.i) (hj : a.j = b.j) : a = b := by
-  cases a; cases b; simp_all
-
-instance : One P := ⟨⟨0,0,0,0,0⟩⟩
-instance : Mul P := ⟨fun a b =>
-  ⟨a.x + sign a.i * b.x,
-  a.y + phase a.j * b.y,
-  a.z + sign a.i * phase a.j * b.z + a.x * phase a.j * b.y,
-  a.i + b.i, a.j + b.j⟩⟩
-instance : Inv P := ⟨fun a =>
-  ⟨-sign (-a.i) * a.x, -phase (-a.j) * a.y,
-    sign (-a.i) * phase (-a.j) * (a.x * a.y - a.z), -a.i, -a.j⟩⟩
-
-theorem mul_def (a b : P) :
-  a*b = ⟨a.x + sign a.i * b.x,
-    a.y + phase a.j * b.y,
-    a.z + sign a.i * phase a.j * b.z + a.x * phase a.j * b.y,
-    a.i + b.i, a.j + b.j⟩ := rfl
-theorem inv_def (a : P) :
-  a⁻¹ = ⟨-sign (-a.i) * a.x, -phase (-a.j) * a.y,
-    sign (-a.i) * phase (-a.j) * (a.x * a.y - a.z), -a.i, -a.j⟩ := rfl
-theorem one_def : (1 : P) = ⟨0,0,0,0,0⟩ := rfl
-
-instance : Group P where
-  mul_assoc a b c := by
-    ext <;> simp only [mul_def, sign_add, phase_add] <;> ring
-  one_mul a := by ext <;> simp [mul_def, one_def]
-  mul_one a := by ext <;> simp [mul_def, one_def]
-  inv_mul_cancel a := by
-    ext <;> simp only [mul_def, inv_def, one_def, neg_add_cancel] <;> ring
-
-
 private theorem pow_range_eq_subgroup {G : Type*} [Group G] {H : Subgroup G}
     {k : ℕ} (hk : k.Coprime (Nat.card H)) (mem : ∀ g : G, g ^ k ∈ H) :
     Set.range (fun g : G ↦ g ^ k) = (H : Set G) := by
@@ -85,167 +44,6 @@ private theorem pow_range_eq_subgroup {G : Type*} [Group G] {H : Subgroup G}
 
 private theorem zmod_card (n : ℕ) [NeZero n] : Nat.card (ZMod n) = n := by
   rw [Nat.card_eq_fintype_card, ZMod.card]
-
-def iProj : P →* Multiplicative C2 where
-  toFun a := Multiplicative.ofAdd a.i
-  map_one' := rfl
-  map_mul' _ _ := rfl
-
-def jProj : P →* Multiplicative C3 where
-  toFun a := Multiplicative.ofAdd a.j
-  map_one' := rfl
-  map_mul' _ _ := rfl
-
-abbrev sq : Subgroup P := iProj.ker
-abbrev cu : Subgroup P := jProj.ker
-
-private def sqEquiv : sq ≃ F × F × F × C3 where
-  toFun a := (a.1.x,a.1.y,a.1.z,a.1.j)
-  invFun a := ⟨⟨a.1,a.2.1,a.2.2.1,0,a.2.2.2⟩,rfl⟩
-  left_inv a := by
-    have hi : a.1.i = 0 := a.2
-    apply Subtype.ext
-    ext <;> simp [hi]
-  right_inv _ := rfl
-
-private def cuEquiv : cu ≃ F × F × F × C2 where
-  toFun a := (a.1.x,a.1.y,a.1.z,a.1.i)
-  invFun a := ⟨⟨a.1,a.2.1,a.2.2.1,a.2.2.2,0⟩,rfl⟩
-  left_inv a := by
-    have hj : a.1.j = 0 := a.2
-    apply Subtype.ext
-    ext <;> simp [hj]
-  right_inv _ := rfl
-
-private def pEquiv : P ≃ F × F × F × C2 × C3 where
-  toFun a := (a.x,a.y,a.z,a.i,a.j)
-  invFun a := ⟨a.1,a.2.1,a.2.2.1,a.2.2.2.1,a.2.2.2.2⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-
-theorem order_P : Nat.card P = 2058 := by
-  rw [Nat.card_congr pEquiv]
-  simp only [Nat.card_prod, zmod_card]
-
-theorem P_squares : Set.range (fun a : P ↦ a^2) = (sq : Set P) := by
-  apply pow_range_eq_subgroup
-  · rw [Nat.card_congr sqEquiv]
-    simp only [Nat.card_prod, zmod_card]
-    decide
-  · intro a
-    change iProj (a^2) = 1
-    rw [map_pow]
-    change (2:ℕ) • a.i = 0
-    rw [nsmul_eq_mul, ZMod.natCast_self, zero_mul]
-
-theorem P_cubes : Set.range (fun a : P ↦ a^3) = (cu : Set P) := by
-  apply pow_range_eq_subgroup
-  · rw [Nat.card_congr cuEquiv]
-    simp only [Nat.card_prod, zmod_card]
-    decide
-  · intro a
-    change jProj (a^3) = 1
-    rw [map_pow]
-    change (3:ℕ) • a.j = 0
-    rw [nsmul_eq_mul, ZMod.natCast_self, zero_mul]
-
-private theorem comm_i (a b : P) : (⁅a,b⁆ : P).i = 0 := by
-  change iProj ⁅a,b⁆ = 1
-  rw [map_commutatorElement]
-  simp [commutatorElement_def]
-
-private theorem comm_j (a b : P) : (⁅a,b⁆ : P).j = 0 := by
-  change jProj ⁅a,b⁆ = 1
-  rw [map_commutatorElement]
-  simp [commutatorElement_def]
-
-private def squareDerivedBound : Subgroup P where
-  carrier := {a | a.x = 0 ∧ a.i = 0 ∧ a.j = 0}
-  one_mem' := ⟨rfl,rfl,rfl⟩
-  mul_mem' := by
-    intro a b ha hb
-    rcases ha with ⟨hax,hai,haj⟩
-    rcases hb with ⟨hbx,hbi,hbj⟩
-    exact ⟨by simp [mul_def,hax,hbx], by simp [mul_def,hai,hbi], by simp [mul_def,haj,hbj]⟩
-  inv_mem' := by
-    intro a ha
-    rcases ha with ⟨hx,hi,hj⟩
-    exact ⟨by simp [inv_def,hx], by simp [inv_def,hi], by simp [inv_def,hj]⟩
-
-private def cubeDerivedBound : Subgroup P where
-  carrier := {a | a.y = 0 ∧ a.i = 0 ∧ a.j = 0}
-  one_mem' := ⟨rfl,rfl,rfl⟩
-  mul_mem' := by
-    intro a b ha hb
-    rcases ha with ⟨hay,hai,haj⟩
-    rcases hb with ⟨hby,hbi,hbj⟩
-    exact ⟨by simp [mul_def,hay,hby], by simp [mul_def,hai,hbi], by simp [mul_def,haj,hbj]⟩
-  inv_mem' := by
-    intro a ha
-    rcases ha with ⟨hy,hi,hj⟩
-    exact ⟨by simp [inv_def,hy], by simp [inv_def,hi], by simp [inv_def,hj]⟩
-
-def metabelian {G : Type*} [Group G] (S : Subgroup G) : Prop :=
-  ∀ a b : ↥(⁅S,S⁆ : Subgroup G), a*b = b*a
-
-/-- The ambient derived subgroup used above identifies with the intrinsic one. -/
-theorem metabelian_iff_intrinsic {G : Type*} [Group G] (S : Subgroup G) :
-    metabelian S ↔ ∀ a b : commutator S, a * b = b * a := by
-  let e : commutator S ≃* (⁅S,S⁆ : Subgroup G) :=
-    ((commutator S).equivMapOfInjective S.subtype Subtype.val_injective).trans
-      (MulEquiv.subgroupCongr S.map_subtype_commutator)
-  constructor
-  · intro h a b
-    apply e.injective
-    simpa only [map_mul] using h (e a) (e b)
-  · intro h a b
-    apply e.symm.injective
-    simpa only [map_mul] using h (e.symm a) (e.symm b)
-
-theorem squares_metabelian : metabelian sq := by
-  have bound : ⁅sq,sq⁆ ≤ squareDerivedBound := by
-    apply Subgroup.commutator_le.mpr
-    intro a ha b hb
-    refine ⟨?_,comm_i a b,comm_j a b⟩
-    have hai : a.i = 0 := ha
-    have hbi : b.i = 0 := hb
-    simp [commutatorElement_def,mul_def,inv_def,hai,hbi]
-  intro a b
-  obtain ⟨hax,hai,haj⟩ := bound a.2
-  obtain ⟨hbx,hbi,hbj⟩ := bound b.2
-  apply Subtype.ext
-  change a.1*b.1 = b.1*a.1
-  ext <;> simp [mul_def,hax,hai,haj,hbx,hbi,hbj,add_comm]
-
-theorem cubes_metabelian : metabelian cu := by
-  have bound : ⁅cu,cu⁆ ≤ cubeDerivedBound := by
-    apply Subgroup.commutator_le.mpr
-    intro a ha b hb
-    refine ⟨?_,comm_i a b,comm_j a b⟩
-    have haj : a.j = 0 := ha
-    have hbj : b.j = 0 := hb
-    simp [commutatorElement_def,mul_def,inv_def,haj,hbj]
-  intro a b
-  obtain ⟨hay,hai,haj⟩ := bound a.2
-  obtain ⟨hby,hbi,hbj⟩ := bound b.2
-  apply Subtype.ext
-  change a.1*b.1 = b.1*a.1
-  ext <;> simp [mul_def,hay,hai,haj,hby,hbi,hbj,add_comm]
-
-theorem P_not_metabelian : ¬ metabelian (⊤ : Subgroup P) := by
-  let a : P := ⟨0,0,0,1,0⟩
-  let b : P := ⟨0,0,0,0,1⟩
-  let x : P := ⟨1,0,0,0,0⟩
-  let y : P := ⟨0,1,0,0,0⟩
-  have ha : ⁅a,x⁆ ∈ ⁅(⊤ : Subgroup P),⊤⁆ :=
-    Subgroup.commutator_mem_commutator (Subgroup.mem_top a) (Subgroup.mem_top x)
-  have hb : ⁅b,y⁆ ∈ ⁅(⊤ : Subgroup P),⊤⁆ :=
-    Subgroup.commutator_mem_commutator (Subgroup.mem_top b) (Subgroup.mem_top y)
-  intro h
-  have heq := congrArg Subtype.val (h ⟨⁅a,x⁆,ha⟩ ⟨⁅b,y⁆,hb⟩)
-  have hne : ⁅a,x⁆ * ⁅b,y⁆ ≠ ⁅b,y⁆ * ⁅a,x⁆ := by decide
-  exact hne heq
-
 
 private def xPhase (same : Bool) (i : C2) (j : C3) : F :=
   if same then sign i * phase j else sign i
@@ -455,5 +253,36 @@ theorem groups_not_isomorphic : IsEmpty (A true ≃* A false) := by
   have he : e z = e 1 := (transverse_center_trivial _ hz).trans e.map_one.symm
   have hne : z ≠ 1 := by decide
   exact hne (e.injective he)
+
+
+theorem square_subgroup_proper (s : Bool) : aSq s ≠ ⊤ := by
+  intro h
+  have hm : (⟨0,0,1,0⟩ : A s) ∈ aSq s := by rw [h]; exact Subgroup.mem_top _
+  change (1 : C2) = 0 at hm
+  exact one_ne_zero hm
+
+theorem cube_subgroup_proper (s : Bool) : aCu s ≠ ⊤ := by
+  intro h
+  have hm : (⟨0,0,0,1⟩ : A s) ∈ aCu s := by rw [h]; exact Subgroup.mem_top _
+  change (1 : C3) = 0 at hm
+  exact one_ne_zero hm
+
+/-- Both power sets are actual proper subgroups at coprime divisors.
+The pair agrees up to isomorphism in both coordinates but not as a group. -/
+theorem conjecture_one_counterexample :
+    Nat.Coprime 2 3 ∧
+    (∀ s : Bool, 2 ∣ Nat.card (A s) ∧ 3 ∣ Nat.card (A s)) ∧
+    (∀ s : Bool, Set.range (fun a : A s => a^2) = (aSq s : Set (A s)) ∧
+      Set.range (fun a : A s => a^3) = (aCu s : Set (A s)) ∧
+      aSq s ≠ ⊤ ∧ aCu s ≠ ⊤) ∧
+    Nonempty (aSq true ≃* aSq false) ∧
+    Nonempty (aCu true ≃* aCu false) ∧
+    IsEmpty (A true ≃* A false) := by
+  refine ⟨by decide, ?_, ?_, ⟨squares_isomorphic⟩, ⟨cubes_isomorphic⟩, groups_not_isomorphic⟩
+  · intro s
+    rw [aOrder]
+    decide
+  · intro s
+    exact ⟨aSquares s, aCubes s, square_subgroup_proper s, cube_subgroup_proper s⟩
 
 end MonicGroups
