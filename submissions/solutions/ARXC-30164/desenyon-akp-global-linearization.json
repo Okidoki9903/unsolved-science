@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30164",
+  "contribution_type": "reduction",
+  "github_handle": "desenyon",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "summary": "Closed-form, exactly verified global Lyapunov functions for the Ahmadi-Krstic-Parrilo (AKP) family via global linearization. This includes the AKP 3-chain x0'=x0(x1-1), x1'=x1(x2-1), x2'=-x2, where every log-polynomial V provably fails. With y2=x2, y1=x1 e^{x2}, y0=x0 exp(x1 (e^{x2}-1)/x2), the system becomes dy/dt=-y exactly, so V=|y|^2 has dV/dt=-2V. A dependency-free exact checker certifies these exponential-type V for AKP2, AKP_quad, AKP_twogain, AKP_mutual and the 3-chain. A flow-integral formula gives V for every chain length. The general open problem is not solved.",
+  "proof_file": "artifacts/desenyon-akp-global-linearization/exp_lyapunov_cert.py",
+  "reduction": {
+    "target": "Global Lyapunov functions for globally linearizable polynomial systems (AKP chain family)",
+    "argument": "If a global C^1 change of coordinates y = Phi(x) satisfies dy/dt = -r y, then V = |Phi(x)|^2 is a global Lyapunov function with dV/dt = -2rV. So finding V reduces to finding linearizing coordinates, i.e. principal Koopman eigenfunctions. For the AKP chains these are explicit: for the n-chain, y_i = x_i exp(G_i) with G_i(x) = int_0^inf x_{i+1}(s;x) ds along the flow. Then dG_i/dt = -x_{i+1}, so dy_i/dt = -y_i. G_i depends only on x_{i+1..n}, so the map is triangular with positive multipliers and is a homeomorphism of R^n. For the 3-chain, G0 = x1 (e^{x2}-1)/x2 and G1 = x2. artifacts/.../exp_lyapunov_cert.py checks five things, all as exact polynomial identities in Q[x, a_k] with a_k = exp(N_k/d_k): (1) D(N_k/d_k) equals the claimed rate, (2) N_k vanishes on d_k = 0 (removable singularity), (3) triangularity of the multipliers, (4) D(y_i) = -r y_i, (5) each variable is used exactly once. It certifies AKP2 (V = x0^2 e^{2x1} + x1^2), AKP_quad, AKP_twogain, AKP_mutual and the 3-chain. The tests reject 7 tampered certificates. An RK4 cross-check confirms V(x(t)) = V(x0) e^{-2t} to 8e-12. This complements PR #2426 (log-polynomial certificates) and sharpens PR #2427: only single-log V are ruled out for the chain, and an exponential-type V exists. For the 4-chain, G0 = x1 int_0^1 exp(x2 (e^{x3 u}-1)/x3) du is non-elementary. Its exact certification is left open. Run: python3 test_exp_lyapunov_cert.py (no dependencies)."
+  },
+  "references": [
+    "https://arxiv.org/abs/2410.08304"
+  ]
+}
