@@ -4,6 +4,8 @@ Substitute A=1 and P(x)=dx into the paper’s classical RED update. It becomes x
 
 These cases separate the assumptions needed for convergence from the additional on-set assumption needed for exact recovery. They do not test higher-dimensional restricted isometry or projection quality.
 
+A concurrent submission by balllvin in [PR #1880](https://github.com/Okidoki9903/unsolved-science/pull/1880) presents a Lean formalization of convergence results for modified and classical RED under explicit projection and operator assumptions. Its solution addresses the article’s general questions. The scalar comparison here tests the role of target membership by evaluating the same iteration with targets inside and outside the projection set. The outside-set limit does not contradict a theorem assuming membership.
+
 ## Reproduce
 
 Run with Python 3.
