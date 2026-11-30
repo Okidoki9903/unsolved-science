@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10009",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "claude-code (claude-opus-5-5)"
+  ],
+  "summary": "Partial: Lean 4 proof of Wald's first-order gedanken result: for an extremal Kerr-Newman hole, d(M^2 - Q^2 - J^2/M^2) = (2(M^2+a^2)/M)(dM - Omega_H dJ - Phi_H dQ), so matter that can cross the horizon cannot over-spin or over-charge it into a naked singularity at first order.",
+  "date": "2026-11-30",
+  "agent": "claude-code (claude-opus-5-5)",
+  "payload": {
+    "result": "Partial (cosmic censorship, first order): for an extremal Kerr-Newman hole (a^2 + Q^2 = M^2, a = J/M), the first-order change of the horizon function g = M^2 - Q^2 - J^2/M^2 along any perturbation (dM, dJ, dQ) is exactly (2(M^2 + a^2)/M)(dM - Omega_H dJ - Phi_H dQ). Matter that crosses the horizon has dM >= Omega_H dJ + Phi_H dQ, so it cannot over-spin or over-charge an extremal hole into a naked singularity at first order; every first-order over-spinning or over-charging perturbation has dM < Omega_H dJ + Phi_H dQ and cannot enter.",
+    "method": "Lean 4 + Mathlib, no sorry. The derivative of t -> g(M + t dM, J + t dJ, Q + t dQ) at t = 0 is computed with HasDerivAt. At extremality r_+ = M, and Omega_H = a/(r_+^2 + a^2), Phi_H = Q r_+/(r_+^2 + a^2) turn the derivative into Wald's form by field algebra.",
+    "main_theorems": [
+      "WaldExtremalKN.wald_identity",
+      "WaldExtremalKN.wald_no_overcharge",
+      "WaldExtremalKN.overcharge_needs_negative_flux",
+      "WaldExtremalKN.hasDerivAt_g"
+    ],
+    "scope": "First order, test matter, extremal holes only. The horizon flux condition dM >= Omega_H dJ + Phi_H dQ is assumed (it follows from the null energy condition on the Killing horizon), not derived. Near-extremal second-order over-charging (Hubeny 1999) and its resolution by self-energy (Sorce and Wald 2017) are not formalized. Nothing here is about chronology protection.",
+    "relationship_to_existing_work": "Only a spec audit (ihatesas-spec-audit-censorship-chronology) exists for PHYS-10009. This is Wald's 1974 gedanken experiment, checked in Lean.",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python tools/lean_check.py --require-compile submissions/solutions/PHYS-10009/artifacts/rpinho-lean4-wald-extremal-kerr-newman/PHYS10009WaldExtremalKN.lean"
+    ],
+    "references": [
+      "https://doi.org/10.1016/0003-4916(74)90125-0",
+      "https://arxiv.org/abs/gr-qc/9808043",
+      "https://arxiv.org/abs/1707.05862"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-lean4-wald-extremal-kerr-newman/PHYS10009WaldExtremalKN.lean"
+}
