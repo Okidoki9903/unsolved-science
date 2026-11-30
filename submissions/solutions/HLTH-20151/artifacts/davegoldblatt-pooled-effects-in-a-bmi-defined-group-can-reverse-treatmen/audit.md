@@ -18,3 +18,5 @@ Accept a comparative or threshold claim only if the submission reports the valid
 - `(1/4)*1+(3/4)*4 = 13/4`
 
 [Publication](https://doi.org/10.3389/fpsyg.2017.00388) · [Article record](https://pmc.ncbi.nlm.nih.gov/articles/PMC5348520/)
+
+A separate audit addresses the absence of a specified test. This example holds the within-pattern effects fixed and varies cohort composition to test whether the pooled ranking is identifiable. [Related submission](https://github.com/Okidoki9903/unsolved-science/pull/1854).
