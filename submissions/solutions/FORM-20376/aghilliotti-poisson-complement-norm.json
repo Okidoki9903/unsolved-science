@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20376",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "The norm of the Poisson complement on complex L^p of the circle is the sharp mean-complement constant C_p at every radius and every 1<p<infinity, answering the L^p Poisson clause of Open Problem 5.2.",
+  "proof_file": "artifacts/aghilliotti-poisson-complement-norm/KernelBounds.lean",
+  "references": [
+    "https://doi.org/10.1016/j.indag.2023.10.004",
+    "https://doi.org/10.1002/mana.202100217",
+    "https://arxiv.org/abs/2309.11360",
+    "https://arxiv.org/abs/2605.10469"
+  ],
+  "payload": {
+    "source_question": "The L^p Poisson-convolution clause of Open Problem 5.2, printed p. 153, and the Hardy compact-approximation norm comparison after Open Problem 5.5, printed p. 154.",
+    "result": "For 1<p<infinity and every 0≤r<1 the Poisson complement on complex L^p has norm C_p, the explicit Franchetti constant in source Eq. (1.5).",
+    "formal_scope": "PoissonComplement.lp_poisson_norm_eq_mean_complement proves the exact equality of operator norms on Mathlib complex Lp for every finite p≥1 and 0≤r<1. The code uses the actual Poisson kernel and probability Haar arclength. The published Eq. (1.5) identifies the right-hand norm with C_p for 1<p<infinity.",
+    "written_scope": "The manuscript also proves Hardy radius independence, the explicit comparison M(H^p)=||I-K_0|| for all finite p≥1, and M^*(H^p)=||I-K_0|| for 1<p<infinity. The general numerical Hardy shift norm and Fejer questions remain separate.",
+    "written_proof": "artifacts/aghilliotti-poisson-complement-norm/SOLUTION.md"
+  }
+}
