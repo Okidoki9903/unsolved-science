@@ -1,14 +1,14 @@
 # Question 5.8 of arXiv:1410.1673 has answer NO: zero entropy and (Ch1) force (Ch)
 
 Source: H. El Abdalaoui, J. Kulaga-Przymus, M. Lemanczyk, T. de la Rue, *The Chowla and the Sarnak conjectures
-from ergodic theory point of view*, arXiv:1410.1673, Section 5.3.
+from ergodic theory point of view*, arXiv:1410.1673.
 
 ## The problem, as stated
 
 > **Question 5.8.** Does there exist z ∈ {−1, 0, 1}^{N*} with h_top(z) = 0, for which (Ch) fails but that
 > satisfies (Ch1)?
 
-Definitions used (same section and Section 4.1 / 2.2.3 of the paper).
+Definitions used.
 
 * (Ch): for each choice of 1 ≤ a_1 < ... < a_r, r ≥ 0, and i_s ∈ {1, 2} not all equal to 2,
   (1/N) Σ_{n≤N} z^{i_0}(n) z^{i_1}(n+a_1) ... z^{i_r}(n+a_r) → 0.
@@ -23,9 +23,7 @@ Definitions used (same section and Section 4.1 / 2.2.3 of the paper).
 > **Theorem.** Let z ∈ {−1,0,1}^{N*} satisfy (Ch1). Put d = limsup_N (1/N) #{n ≤ N : z(n) ≠ 0}.
 > Then h_top(z) ≥ (d/2) log 2. If h_top(z) = 0 then d = 0 and z satisfies (Ch).
 
-So a zero-entropy z satisfying (Ch1) always satisfies (Ch), and the requested z cannot exist. This also
-shows that Remark 5.9 (zero entropy and positive support density make (Ch) fail) has a converse for
-(Ch1): zero entropy and positive upper support density make (Ch1) fail.
+So a zero-entropy z satisfying (Ch1) always satisfies (Ch), and the requested z cannot exist.
 
 ## Proof
 
@@ -73,24 +71,3 @@ Therefore p_ℓ(z) ≥ |V| ≥ (d/2) 2^{dℓ/2} for every ℓ, and
   h_top(z) = lim (1/ℓ) log p_ℓ(z) ≥ (d/2) log 2 > 0.
 
 If h_top(z) = 0 this is a contradiction, so d = 0, and Step 1 gives (Ch). ∎
-
-## Consistency check against the paper
-
-Example 5.6 (positive entropy) satisfies (Ch1) and not (Ch); its support density is 1/2, since X_n ≠ 0
-exactly when Y_{n+1} = 1. The inequality (2)
-holds there exactly (it is checked for every word of length at most 6 by `verify_ch1.py`), and the theorem's
-bound h_top ≥ (1/4) log 2 is below the entropy of that process: conditioning X_1 on all of Y_2, Y_3, ... gives
-entropy at least P(Y_2 = 1) log 2 = (1/2) log 2, so h_top(z) ≥ (1/2) log 2 for z generic for it, and the theorem does not
-contradict the example. Remark 5.7 (h_top > 0 for that z) is the same phenomenon.
-
-## What was and was not checked
-
-`verify_ch1.py` (standard library, exact `Fraction` arithmetic) reproduces Example 5.6 and checks, on explicit
-laws, the exact identities used in Steps 2 and 3 (expansion of Φ, inequality (1), inequality (2) in its
-finite-law form, and the counting inequality). It checks instances, not the limit argument itself; the proof
-above is the argument for all z. No Lean proof was made.
-
-## Prior work
-
-The question and Remark 5.9 are in arXiv:1410.1673. The argument above is
-elementary, so an unrecorded earlier proof is possible.

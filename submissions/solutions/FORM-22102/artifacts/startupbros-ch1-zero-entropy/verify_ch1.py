@@ -1,21 +1,4 @@
-"""Exact checks for the argument that (Ch1) + h_top = 0 forces a support of upper density 0.
-Standard library only; every deciding step uses fractions.Fraction or integers.
-
-Checks
- C1 calibration (Example 5.6 of arXiv:1410.1673): X_n = Y_n 1[Y_{n+1}=1]; all
-    multilinear moments over distinct positions vanish (lengths 1..7), and
-    E(X_1^2 X_2) = 1/4.
- C2 key inequality on Example 5.6, all 3^l words w, l <= 6:
-    P(w) <= P(window agrees with w on supp w) <= 2^{-|supp w|}.
- C3 expansion identity on all words of length 5:
-    E prod_{j in supp w}(1 + w_j x_j) = sum_{A subset supp w} w_A E x_A = 1
-    and it is >= 2^{|supp w|} * P(cylinder of w on supp w).
- C4 the same inequality on 60 random exact 'splitting-tree' laws, which are other
-    probability laws solving the vanishing-moment system (moments verified exactly).
- C5 counting step on those laws: with d = E|supp|/l and t = d*l/2, the mass of
-    words with |supp| >= t is >= d/2, and each such word has mass <= 2^{-t}, so
-    the number of words is >= (d/2) 2^t.  Checked in exact arithmetic.
-"""
+""""""
 import itertools
 import random
 from fractions import Fraction as F
@@ -60,7 +43,6 @@ def cylinder_mass(law, w):
 
 n_checks = 0
 
-# C1 calibration
 for l in range(1, 8):
     law = example56_law(l)
     assert sum(law.values()) == 1
@@ -69,9 +51,8 @@ for l in range(1, 8):
 val = expect(example56_law(2), lambda w: w[0] ** 2 * w[1])
 assert val == F(1, 4), val
 n_checks += 1
-print("C1 ok: Example 5.6 multilinear moments vanish for l<=7; E(X1^2 X2) =", val)
+print("Example 5.6 multilinear moments vanish for l<=7; E(X1^2 X2) =", val)
 
-# C2, C3
 for l in range(1, 7):
     law = example56_law(l)
     for w in itertools.product((-1, 0, 1), repeat=l):
@@ -93,10 +74,10 @@ for l in range(1, 7):
             assert lhs == rhs == 1, (w, lhs, rhs)
             assert lhs >= 2 ** s * cyl
             n_checks += 1
-print("C2/C3 ok: P(w) <= P(cylinder on supp w) <= 2^-|supp w| for every word, l<=6")
+print("P(w) <= P(cylinder on supp w) <= 2^-|supp w|")
 
 
-# C4/C5: random splitting-tree laws
+# random splitting-tree laws
 def random_tree_law(l, rng):
     law = {tuple([0] * l): F(1)}
     for _ in range(rng.randint(1, 3 * l)):
@@ -132,11 +113,10 @@ for trial in range(60):
         big = [w for w in law if len(supp(w)) >= t]
         mass = sum(law[w] for w in big)
         assert mass >= d / 2
-        # counting: mass <= #big * 2^{-ceil(t)} because each such word has p <= 2^{-|supp|} <= 2^{-t}
         assert all(law[w] ** 2 * 4 ** len(supp(w)) <= 1 for w in big)
         assert all(F(len(supp(w))) >= t for w in big)
         assert F(len(big)) * F(1, 1) >= mass * min(F(2) ** len(supp(w)) for w in big)
         nontrivial += 1
         n_checks += 1
-print("C4/C5 ok: 60 random exact tree laws; %d with nonzero support density" % nontrivial)
-print("TOTAL exact checks:", n_checks)
+print("60 tree laws; %d with nonzero support density" % nontrivial)
+print("checks:", n_checks)
