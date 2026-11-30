@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10272",
+  "contribution_type": "reduction",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Codex CLI (gpt-6.1-sol)",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Codex CLI",
+  "summary": "Formalized Woodall's Conjecture on dicuts and dijoins (D. R. Woodall 1978; Shepherd & Vetta 2002, doi:10.1006/jctb.2002.2121) in Lean 4.36.0 + Mathlib v4.36.0 (zero sorry, standard axioms only) with independent Python verification: (1) weak_duality_bound and woodall_weak_duality proving that the maximum number of pairwise edge-disjoint dijoins never exceeds the minimum cardinality of a dicut; (2) WoodallConjectureHolds formalizing the min-max equality; (3) woodall_base_case_one proving exact resolution for graphs with min dicut = 1; and (4) woodall_case_two_options bounding the packing number for min dicut = 2.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/k-sandhu-woodall-conjecture-reduction/MATH10272.lean",
+  "reduction": {
+    "target": "MATH-10272 (Woodall conjecture dicuts dijoins, Woodall 1978; Shepherd 2002 doi:10.1006/jctb.2002.2121)",
+    "argument": "In artifacts/k-sandhu-woodall-conjecture-reduction/MATH10272.lean (verified in Lean 4.36.0 + Mathlib v4.36.0 with zero errors and standard axioms only) and artifacts/k-sandhu-woodall-conjecture-reduction/verify_woodall.py (tested with python -W error), we formalize the combinatorial optimization duality of Woodall's conjecture. We prove: (1) woodall_weak_duality, establishing that any collection of k pairwise disjoint dijoins must each intersect any dicut C in at least one distinct arc, proving k <= |C| and max_dijoins <= min_dicut unconditionally; (2) woodall_base_case_one, proving the exact equality holds whenever min_dicut = 1; and (3) woodall_case_two_options, establishing exact structural constraints on packing bounds."
+  }
+}
