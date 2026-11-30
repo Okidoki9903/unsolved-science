@@ -15,7 +15,7 @@ is the baseline against which a claimed fall can be tested.
 population by 5-year age group from the World Bank API (`SP.POP.xxxx.FE`, UN WPP based) for every country
 with a World Bank code, WHO population otherwise (never mixed within a country).
 Snapshot: `who_female_cancer_asr.csv`, 10,383 rows, 537 country-site series, 135 countries,
-sha256 `13ac25ce...dbc`, rebuilt byte for byte by `build_snapshot.py`.
+sha256 `023e2875...7b2` (CRLF normalised to LF), rebuilt byte for byte by `build_snapshot.py`.
 
 | WHO input | sha256 |
 |---|---|
@@ -60,7 +60,7 @@ Public retrospective truth cannot be protected, so `retro` never gives leaderboa
 
 **The real hidden holdout: `prospective_forecasts.json`.** 846 forecast cells (282 series, target years
 2023-2027) for country-years absent from the WHO release used here, with both baselines' forecasts frozen
-alongside, sha256 `d3362e9a...466`. When WHO publishes those years, rebuild the snapshot and run
+alongside, sha256 `9271709a...1bc` (CRLF normalised). When WHO publishes those years, rebuild the snapshot and run
 `python verify_benchmark.py score-prospective prospective_forecasts.json <new_snapshot.csv>`.
 
 **Reproduce** (Python 3.10+, standard library, about 1 min):

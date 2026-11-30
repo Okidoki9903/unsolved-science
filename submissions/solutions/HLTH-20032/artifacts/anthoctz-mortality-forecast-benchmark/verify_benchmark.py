@@ -68,7 +68,7 @@ from datetime import datetime, timezone
 
 HERE = pathlib.Path(__file__).resolve().parent
 SNAPSHOT = HERE / "who_female_cancer_asr.csv"
-SNAPSHOT_SHA256 = "13ac25cebc27be345b04eda86f0ec442ef8fa35e3969cb85d9501003fa550dbc"
+SNAPSHOT_SHA256 = "023e2875ecae1bd9792b1730268cd36b94e38e22554753084718b9300c1227b2"
 DEV_ORIGINS = [2006, 2008, 2010]
 TEST_ORIGINS = [2013, 2015, 2017, 2019]
 HORIZONS = [1, 2, 3, 4, 5]
@@ -261,7 +261,8 @@ def summarise(model_cells, base_cells, seed=PUBLIC_SEED) -> dict:
 
 
 def sha256(p: pathlib.Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    """sha256 with CRLF normalised to LF, so the pins hold on Windows (git autocrlf) and on Linux."""
+    return hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def cmd_retro(a) -> int:
@@ -303,7 +304,7 @@ def cmd_retro(a) -> int:
     text = json.dumps(report, indent=2)
     print(text)
     if a.json:
-        pathlib.Path(a.json).write_text(text + "\n", encoding="utf-8")
+        pathlib.Path(a.json).write_text(text + "\n", encoding="utf-8", newline="\n")
     return 0 if ok else 1
 
 
@@ -337,7 +338,7 @@ def cmd_prospective(a) -> int:
     doc = {"benchmark": "HLTH-20032 prospective", "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "snapshot_sha256": sha256(snap), "model": pathlib.Path(a.model).name, "model_sha256": sha256(pathlib.Path(a.model)),
            "quantiles": QUANTILES, "cells": len(out), "forecasts": out}
-    pathlib.Path(a.out).write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    pathlib.Path(a.out).write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"froze {len(out)} forecast cells ({len(series)} series) -> {a.out}; sha256 {sha256(pathlib.Path(a.out))}")
     return 0
 

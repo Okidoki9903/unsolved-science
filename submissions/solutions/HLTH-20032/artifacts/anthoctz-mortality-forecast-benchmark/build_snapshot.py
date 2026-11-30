@@ -211,11 +211,12 @@ def main() -> int:
                      "iso3": iso, "deaths": int(round(slot["total"])), "pop": int(float(p["Pop1"] or 0)),
                      "pop_source": "worldbank" if iso else "who", "asr": f"{val:.4f}"})
     with out.open("w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     print(f"rows {len(rows)}, skipped {dict(skipped)}")
-    print(f"sha256 {hashlib.sha256(out.read_bytes()).hexdigest()}")
+    digest = hashlib.sha256(out.read_bytes().replace(b"\r\n", b"\n")).hexdigest()   # no backslash in f-string (3.10)
+    print(f"sha256 {digest}  (CRLF normalised to LF)")
     return 0
 
 
