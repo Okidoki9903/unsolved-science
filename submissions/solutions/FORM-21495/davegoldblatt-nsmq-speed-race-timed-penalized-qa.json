@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21495",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "NSMQ Speed Race as an AI task: answer science and maths questions within 10 or 30 seconds under 3/2/1 scoring with a -1 penalty.",
+  "spec_issue": {
+    "loophole": "The catalog statement gives no task. The paper proposes an AI contestant for Ghana's National Science and Maths Quiz and specifies round rules; Section 2.2 (Speed Race) gives a concrete scoring and timing protocol, and the excerpt reports no system that meets it.",
+    "proposed_fix": "Build a system that plays Round 2 (Section 2.2) under the stated rules: questions are directed to all three teams simultaneously, a team answers by ringing its bell, and an answer must come within 10 seconds, or 30 seconds for questions that involve calculations. Score it by the stated rule: 3, 2 or 1 points for a correct answer on the first, second or third attempt, and -1 for a wrongly answered question. The paper's title asks whether an AI can win the quiz; the excerpt states no Round 2-specific success threshold and no held-out-question protocol, so the measure is the Round 2 point total under these rules. For the paper's Round 2 example about the incorrect name 2-ethylpentane, the answer 3-methylhexane produced with unrestricted offline time does not count, because the time limit (10 seconds, or 30 seconds for calculation questions) is part of the round. Two systems with the same number of correct answers are not equivalent either: a correct answer is worth 3, 2 or 1 points depending on the attempt, and each wrong answer costs a point, so accuracy on attempted questions alone does not determine the Round 2 score."
+  },
+  "artifact_file": "artifacts/davegoldblatt-nsmq-speed-race-timed-penalized-qa/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.2301.13089",
+    "https://arxiv.org/pdf/2301.13089"
+  ]
+}

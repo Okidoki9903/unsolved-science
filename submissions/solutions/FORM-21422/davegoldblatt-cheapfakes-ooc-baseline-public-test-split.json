@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21422",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Out-of-context caption detection: the baseline scores 0.82 accuracy, 0.81 F1 and 0.64 MCC on the 1000-image public test split; ranking uses a hidden split.",
+  "spec_issue": {
+    "loophole": "The catalog entry gives no task, metric or baseline. Section 4.3 and Table 2 (page 5) fix a reference baseline on the public test split, and page 3 states that submissions are evaluated on a hidden split.",
+    "proposed_fix": "Given an image and its associated captions, classify the sample as out-of-context or not, and report accuracy, precision, recall, F1 and Matthews correlation on the public test split (1000 images, 2000 captions, Table 1). A result counts as beating the reference only if it exceeds the Table 2 baseline (accuracy 0.82, F1 0.81, MCC 0.64) on that same split. Latency, trainable-parameter count and model size are reported separately, against 35 ms, 2.5 million and 10.2 MB. Comparing a new model against the accuracy published in the original baseline paper is rejected. Page 5 notes that figure came from a slightly different dataset, so only the 0.82 public-test value is a like-for-like reference."
+  },
+  "artifact_file": "artifacts/davegoldblatt-cheapfakes-ooc-baseline-public-test-split/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.2107.05297",
+    "https://arxiv.org/pdf/2107.05297"
+  ]
+}

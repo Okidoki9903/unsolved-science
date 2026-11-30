@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21444",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "The 2022 cheapfakes challenge has two tasks with separate public test splits; training and validation splits carry no context annotation.",
+  "spec_issue": {
+    "loophole": "The catalog entry states no task. Page 3 and Table 1 define a binary out-of-context label over an image with two captions, give separate Task 1 and Task 2 public test splits, and say that evaluation uses hidden test splits.",
+    "proposed_fix": "For Task 1, given an image with caption1 and caption2, predict the label 1 (out-of-context) or 0 (not out-of-context). Table 1 gives the Task 1 public test split as 1000 images and 2000 captions with context annotation, and marks the training (161752 images, 360749 captions) and validation (41006 images, 90036 captions) splits as having no context annotation. Submissions are evaluated by the organizers on hidden test splits that are not made public, per page 3. A result on the Task 1 public test split is not a result on Task 2. Table 1 lists the Task 2 public test split as 100 images with 100 captions, one caption per image, whereas the page-3 label field is defined over two captions for one image, matching Task 1's 2000 captions for 1000 images. The excerpt does not define Task 2 beyond that table row."
+  },
+  "artifact_file": "artifacts/davegoldblatt-cheapfakes-two-task-splits-unlabelled-training/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.2207.14534",
+    "https://arxiv.org/pdf/2207.14534"
+  ]
+}
