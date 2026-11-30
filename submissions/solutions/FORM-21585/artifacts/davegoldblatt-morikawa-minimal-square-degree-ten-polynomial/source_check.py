@@ -1,6 +1,6 @@
 """Morikawa’s Unsolved Problem
 
-The authors establish the reduction to Con6, the uniqueness of the minimizer, the degree-10 polynomial, and (per the abstract) algebraic non-solvability. The excerpt identifies nothing as remaining open.
+The minimizing parameter x_m satisfies the degree-ten polynomial of Proposition 4.4 (PDF page 19). The minimum side length is μ(r)=z(x_m). Theorem 5.4 (PDF page 23) rules out a formula by radicals in the radius r for μ on any infinite subset of [1,∞).
 
 Reproduce Proposition 4.4. For fixed radius r >= 1 with k = sqrt(r), let x_m be the unique minimum point of the function z of Proposition 4.2 on the interval (1 - 1/sqrt(2), 1), so the minimal side length is mu(r) = z(x_m). Show that x_m is a root of the polynomial f4(f1 f7 + f2 f6 - 2 f3 f5)^2 - (f3^2 f4 + f5^2 - f1 f4 f6 - f2 f7)^2, with f1 to f7 as listed on page 19. Success is a derivation or symbolic check from z'(x_m) = 0, together with the reduction to configuration Con6 from Proposition 3.17.
 
@@ -11,7 +11,7 @@ The page numbers count PDF pages from 1. The script verifies the edition and the
 
 PDF_URL = 'https://arxiv.org/pdf/2008.00922'
 PDF_SHA256 = '67509b865faa33dc3b0f42153dbb84a12f6b3c3999be250561b11b6e82168fa8'
-EVIDENCE = [(19, 'is a root of the 10th degree polynomial'), (17, 'The minimum occurs at a unique point')]
+EVIDENCE = [(19, 'is a root of the 10th degree polynomial'), (23, 'Theorem 5.4. There is no infinite subset')]
 
 from argparse import ArgumentParser
 from hashlib import sha256
