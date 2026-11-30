@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Spec audit for Unsolved Science HLTH-20575, revision 15 (stdlib only, Python 3.10+).
+"""Spec audit for Unsolved Science HLTH-20575, revision 17 (stdlib only, Python 3.10+).
 
 Reproduces the audit's findings from a pinned, vendored snapshot so that
 offline replay needs no network; live refresh re-queries the sources and
@@ -69,7 +69,12 @@ detection at 59/arm and a +10-point gain (60% vs 50%) 19.66%; the
 smallest per-arm n reaching 80% detection at +15 is 167 (80.13%; 79.74%
 at 166). At 60% placebo success a +25-point gain needs 85% treatment
 success, at 70% it needs 95%, at 75% it needs 100%: the +25 target is
-out of reach at plausible control rates. The candidate specification is
+out of reach at plausible control rates. Revision 17: the target-support
+probability in newcombe_ci_success_probability() now uses the literal
+comparison (lo >= target), matching the decision rule exactly; the 1e-12
+tolerance is removed. The closest count-pair lower bounds are ~0.028/
+0.044 percentage points from the 25-point boundary at 55/59 per arm, so
+no published figure changes; the full suite was re-run to confirm. The candidate specification is
 unchanged in revision 14; the sequencing changes instead: systematic
 review, then registry, then feasibility pilot, then the definitive RCT
 only if the gates pass (see the revision 14 note in the submission).
@@ -138,6 +143,18 @@ Fixture tests (exit non-zero if any fails):
       None for cancellation or vital status is unknown, never False (rev
       11: None no longer evaluates as False). Every fixture gives
       complete inputs.
+  T2d1 (rev 17) Separate fields: the observed-infusion findings and the
+      full primary endpoint are separate outputs from the same synthetic
+      patient record. Three integration fixtures: (A) permanently
+      cancelled infusion — observed infusion not applicable, full
+      endpoint failure; (B) completed dose with a documented Brown
+      grade 3 reaction during infusion and incomplete follow-up —
+      observed infusion completed without moderate-or-severe = no, full
+      endpoint failure; (C) completed dose with mild observed symptoms
+      and incomplete follow-up — observed infusion completed without
+      moderate-or-severe = yes, full endpoint missing, never success.
+      The individual rules were already covered by T2d fixtures; T2d1
+      asserts the combined output structure.
   T2e Reproducible power: smallest per-arm n reaching 80% detection
       (two-sided 95% Newcombe interval, exact enumeration, equal
       allocation, complete ascertainment, +25-point true gain): 60/59/
@@ -473,7 +490,7 @@ def newcombe_ci_success_probability(n: int, placebo_rate: float, treatment_rate:
     for k1 in range(n + 1):
         for k0 in range(n + 1):
             lo, _ = newcombe_interval(k1, n, k0, n, wilson_cache)
-            if lo >= target - 1e-12:
+            if lo >= target:
                 total += pmf1[k1] * pmf0[k0]
     return total
 
@@ -1075,6 +1092,95 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
     check("endpoint_unknown_dose_with_known_breakthrough",
           score_primary_endpoint(None, True, False, None), "failure")
 
+    # T2d1 (rev 17): observed-infusion findings and full primary
+    # endpoint are separate outputs from the same synthetic patient.
+    def score_observed_and_primary(observed_infusion, full_endpoint):
+        observed = (
+            None if observed_infusion is None
+            else score_cycle(**observed_infusion)
+        )
+        return {
+            "observed_infusion": observed,
+            "full_endpoint": score_b1_patient(
+                documented_prior_failed_rdd=True,
+                documented_severe_breakthrough_during_rdd=False,
+                **full_endpoint,
+            ),
+        }
+    # A: permanently cancelled; no infusion was observed.
+    check(
+        "separate_fields_cancelled_infusion",
+        score_observed_and_primary(
+            observed_infusion=None,
+            full_endpoint={
+                "received_full_dose": False,
+                "moderate_severe_breakthrough": None,
+                "cancelled_before_first_rdd": True,
+                "followup_complete_through_24h": None,
+                "died_before_window_end": None,
+            },
+        ),
+        {
+            "observed_infusion": None,
+            "full_endpoint": "failure",
+        },
+    )
+    # B: completed dose, documented Brown grade 3 reaction
+    # during infusion, subsequent follow-up incomplete.
+    check(
+        "separate_fields_severe_incomplete_followup",
+        score_observed_and_primary(
+            observed_infusion={
+                "full_dose_given": True,
+                "worst_reaction": "severe",
+            },
+            full_endpoint={
+                "received_full_dose": True,
+                "moderate_severe_breakthrough":
+                    is_qualifying_reaction(-0.5, 3),
+                "cancelled_before_first_rdd": False,
+                "followup_complete_through_24h": False,
+                "died_before_window_end": None,
+            },
+        ),
+        {
+            "observed_infusion": {
+                "completed_full_dose": True,
+                "free_from_any_reaction": False,
+                "completed_without_moderate_or_severe": False,
+                "observation_window": "documented infusion",
+            },
+            "full_endpoint": "failure",
+        },
+    )
+    # C: completed dose, mild observed symptoms, incomplete
+    # reaction ascertainment; survival independently confirmed.
+    check(
+        "separate_fields_mild_incomplete_followup",
+        score_observed_and_primary(
+            observed_infusion={
+                "full_dose_given": True,
+                "worst_reaction": "mild",
+            },
+            full_endpoint={
+                "received_full_dose": True,
+                "moderate_severe_breakthrough": None,
+                "cancelled_before_first_rdd": False,
+                "followup_complete_through_24h": False,
+                "died_before_window_end": False,
+            },
+        ),
+        {
+            "observed_infusion": {
+                "completed_full_dose": True,
+                "free_from_any_reaction": False,
+                "completed_without_moderate_or_severe": True,
+                "observation_window": "documented infusion",
+            },
+            "full_endpoint": "missing",
+        },
+    )
+
     # T2d2: synthetic fixtures — a source case can test extraction, but
     # only a synthetic record with documented follow-up can test the
     # 24-hour endpoint. (moderate_severe_breakthrough = a documented
@@ -1529,7 +1635,7 @@ def main() -> int:
 
     results = {
         "problem_id": "HLTH-20575",
-        "script_revision": 15,
+        "script_revision": 17,
         "mode": mode,
         "pinned_catalog_commit": PINNED_COMMIT,
         "snapshot_date": snap.get("snapshot_date"),
