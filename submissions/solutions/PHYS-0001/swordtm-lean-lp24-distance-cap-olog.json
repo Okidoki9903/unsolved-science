@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SwordTM",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "summary": "Lean 4 proof (Mathlib, standard axioms only, 139 declarations): every weight-6 (2,4) lifted-product code with single-group-element base matrices over a finite group G (n = 20|G|, rate >= 1/5) has X-distance at most 2*(floor(log_3(2|G|)) + 1) = O(log n), whenever one slice's generation hypothesis holds. This fully formalizes that the family cannot reach PHYS-0001's sqrt(n) distance (M3): it adds a machine-checked Moore-type bound (a short nonzero cycle always exists in the 4-regular slice graph) to the slice-logical theorem of PR #2978.",
+  "reduction": {
+    "target": "PHYS-0001.M3 (asymptotic distance) for the monomial (2,4) lifted-product family",
+    "argument": "LPCap.distance_cap combines two parts. (1) LPSlice (also in PR #2978): for a nonzero f with even degree at every vertex of the slice graph of B (vertices Fin 2 x G; edge (j,x) joins (0, x B0j^-1) and (1, x B1j^-1)), the vector equal to f on block-1 slice i is in ker H_Z, and if the elements u_b u_a^-1 (u_a = (A 1 a)^-1 A 0 a, a,b != i) generate G it is not in the row space of H_X; so d_X <= wt f. (2) LPMoore: a walk is a word of edge labels from a start vertex; repeating a label retraces the same edge, so words with distinct consecutive labels are non-backtracking. Ternary words of length r encode injectively into 3^r non-backtracking label words; with 2|G| < 3^r two of them share an endpoint (pigeonhole). Stripping their common prefix gives a non-backtracking closed walk of length <= 2r, and closed_walk (strong induction: if the GF(2) edge vector vanishes, the first edge reappears and cutting there gives a shorter non-backtracking closed walk) yields a nonzero slice cycle of weight <= 2r. Taking r = log_3(2|G|) + 1 gives exists_short_slice_cycle_log, and combining with (1) gives d_X <= 2(log_3(2|G|)+1) = 2 log_3(n/10) + O(1). Consequences: the dead ends #2915 (d <= 6 for |G| <= 26) and the O(log n) LP codes of #1359 are explained, and no choice of group or base matrices in this family (under the hypothesis, which holds for most random A) gives d = Omega(sqrt n)."
+  },
+  "date": "2026-12-01",
+  "agent": "claude-code",
+  "model": "Claude Opus 5.5",
+  "model_provider": "anthropic",
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/2978",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2931",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2915"
+  ],
+  "proof_file": "artifacts/swordtm-lean-lp24-distance-cap-olog/DistanceCapLP24.lean"
+}
