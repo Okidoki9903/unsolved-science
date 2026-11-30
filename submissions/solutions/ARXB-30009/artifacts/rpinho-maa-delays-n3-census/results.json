@@ -100,5 +100,63 @@
    ]
   ]
  },
- "runtime_seconds": 7.6
+ "unreachability_single_MAA_networks": {
+  "d=2,m=0": {
+   "networks": 153144,
+   "need_1_delay": 149760,
+   "need_2_delays": 3384,
+   "single_delays_failed": 726408,
+   "single_delays_blocked_by_unreachability": 255528,
+   "networks_with_a_blocked_single_delay": 153144,
+   "need_2_and_some_single_delay_blocked": 3384
+  },
+  "d=2,m=1": {
+   "networks": 137184,
+   "need_1_delay": 137184,
+   "need_2_delays": 0,
+   "single_delays_failed": 584064,
+   "single_delays_blocked_by_unreachability": 195264,
+   "networks_with_a_blocked_single_delay": 106008,
+   "need_2_and_some_single_delay_blocked": 0
+  },
+  "d=3,m=1": {
+   "networks": 523120,
+   "need_1_delay": 523120,
+   "need_2_delays": 0,
+   "single_delays_failed": 1870920,
+   "single_delays_blocked_by_unreachability": 44400,
+   "networks_with_a_blocked_single_delay": 40776,
+   "need_2_and_some_single_delay_blocked": 0
+  },
+  "d=3,m=2": {
+   "networks": 2744,
+   "need_1_delay": 2528,
+   "need_2_delays": 216,
+   "single_delays_failed": 8952,
+   "single_delays_blocked_by_unreachability": 0,
+   "networks_with_a_blocked_single_delay": 0,
+   "need_2_and_some_single_delay_blocked": 0
+  }
+ },
+ "example_m0_self_edge_blocked": {
+  "truth_tables": [
+   "01111100",
+   "01100010",
+   "01001000"
+  ],
+  "A": "(A & ~B) | (B & ~C) | (C & ~B)",
+  "B": "(B & ~A) | (A & ~B & ~C)",
+  "C": "(A & ~B & ~C) | (C & ~A & ~B)",
+  "MAA_states_ABC": [
+   "100",
+   "110",
+   "101"
+  ],
+  "trap_space": "000",
+  "m": 0,
+  "d": 2,
+  "min_delays": 2,
+  "note": "Delay on the self-edge A->A: memory states with delay = 0 over the MAA reach 000, but A is constant (1) on the MAA, so the delay node never holds 0 there and these states are unreachable. Every single delay fails; 2 delays clear it."
+ },
+ "runtime_seconds": 15.8
 }

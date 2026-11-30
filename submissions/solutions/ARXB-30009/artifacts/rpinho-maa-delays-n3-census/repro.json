@@ -13,7 +13,7 @@
     "hardware": "CPU, under 1 GB RAM (numba, multithreaded)"
   },
   "random_seed": 0,
-  "deterministic_notes": "No randomness. The script enumerates all 2^24 truth-table triples, finds attractors as terminal SCCs of the asynchronous state transition graph, computes the smallest trap space containing each attractor, and calls an attractor motif-avoidant when that trap space strictly contains another attractor's trap closure (i.e. it is not a minimal trap space). For every network with an MAA it tries linear extensions of 1, 2, then 3 distinct interaction-graph edges and records the smallest number that leaves no MAA in the extended network. It first asserts the paper's own Examples 2-6 and 10 (N=3). The dataset entry is the source paper (CC BY 4.0), which defines the objects; the script reads no data.",
+  "deterministic_notes": "No randomness. The script enumerates all 2^24 truth-table triples, finds attractors as terminal SCCs of the asynchronous state transition graph, computes the smallest trap space containing each attractor, and calls an attractor motif-avoidant when that trap space strictly contains another attractor's trap closure (i.e. it is not a minimal trap space). For every network with an MAA it tries linear extensions of 1, 2, then 3 distinct interaction-graph edges and records the smallest number that leaves no MAA in the extended network. It first asserts the paper's own Examples 2-6 and 10 (N=3). The dataset entry is the source paper (CC BY 4.0), which defines the objects; the script reads no data. It then runs the Appendix A.3 unreachability analysis on every single-MAA network and every single-edge delay (exact reachability in the 16-state extended network).",
   "datasets": [
     {
       "name": "Pastva, Park, Huvar, Rozum, Albert (2024), An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks? arXiv:2410.03976v1 (PDF)",
@@ -26,7 +26,7 @@
   "files": [
     {
       "path": "maa_delays_n3.py",
-      "sha256": "62c62ece733dced9c3f50649ae385c53165c9726f1de2e5b0e672b7a7d02eb4d"
+      "sha256": "81e0fa65b7e1a8fd64a5021ca8f36866989624df3bae777ab2120ddb51acd09e"
     },
     {
       "path": "requirements.txt",
@@ -34,7 +34,7 @@
     },
     {
       "path": "results.json",
-      "sha256": "6fd6770e7f20084ba36f400d95cadb09a99fc27b6ef9c91f2cac722bf421dabb"
+      "sha256": "fac3b3c0682e63ee64c6235de26ac7881c1ae83d4f88447c91cc6faa2c12e8b4"
     }
   ],
   "claimed_results": [
@@ -66,6 +66,16 @@
     {
       "metric": "symmetry classes with a single MAA that need 2 delays",
       "value": 79,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "single delays blocked by unreachability when m = 2 (2,744 networks)",
+      "value": 0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "m = 0 networks (d = 2) where unreachability is why a second delay is needed",
+      "value": 3384,
       "output_file": "results.json"
     }
   ]

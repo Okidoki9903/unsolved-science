@@ -243,6 +243,119 @@ def canon_all(codes, perms):
         out[t] = best
     return out
 
+@njit(cache=True)
+def analyze(code):
+    """Unreachability analysis (paper, Appendix A.3) for a 3-variable network with exactly one MAA.
+    m: minimal disagreement, over MAA states and minimal trap spaces inside the MAA's trap closure,
+       counted on the MAA's oscillating nodes only; d: number of oscillating nodes.
+    For every single-edge delay j -> i: 'fail' = the canonical copies of the MAA states (delay node equal
+    to its parent) cannot reach the lifted trap space; 'blocked' = it fails AND some memory copy of an MAA
+    state (delay node different from its parent) that is unreachable from the canonical copies can reach a
+    terminal SCC of the extended network lying over the trap space. Returns (m, d, edges, fail, blocked, success)."""
+    n = 3
+    F = decode3(code)
+    att = attractors(F, n)
+    k = att.shape[0]
+    cl = np.zeros(k, dtype=np.uint64)
+    for a in range(k):
+        cl[a] = trap_closure(F, n, att[a])[2]
+    ia = -1
+    for a in range(k):
+        for b in range(k):
+            if (att[b] & cl[a]) == att[b] and cl[b] != cl[a]:
+                ia = a
+    if ia < 0:
+        return -1, 0, 0, 0, 0, 0
+    A = att[ia]; SA = cl[ia]
+    # minimal trap spaces inside SA: closures of attractors inside SA that are minimal (no smaller closure inside)
+    Tset = uint64(0)
+    Tfix = np.zeros(k, dtype=np.int64); Tval = np.zeros(k, dtype=np.int64); nt = 0
+    for b in range(k):
+        if (att[b] & SA) == att[b] and cl[b] != SA:
+            minimal = True
+            for c in range(k):
+                if (cl[c] & cl[b]) == cl[c] and cl[c] != cl[b] and (att[c] & SA) == att[c]:
+                    minimal = False
+            if minimal:
+                Tset |= cl[b]
+                fx, vl, S = trap_closure(F, n, att[b])
+                Tfix[nt] = fx; Tval[nt] = vl; nt += 1
+    # oscillating nodes of A
+    andA = 7; orA = 0
+    for x in range(8):
+        if bit(A, x):
+            andA &= x; orA |= x
+    osc = orA & ~andA & 7
+    d = 0
+    for i in range(3):
+        d += (osc >> i) & 1
+    m = 99
+    for x in range(8):
+        if bit(A, x):
+            for t in range(nt):
+                dis = 0
+                for i in range(3):
+                    if (osc >> i) & 1 and (Tfix[t] >> i) & 1 and ((x >> i) & 1) != ((Tval[t] >> i) & 1):
+                        dis += 1
+                if dis < m:
+                    m = dis
+    nfail = 0; nblk = 0; nsucc = 0; ne = 0
+    for i in range(3):
+        for j in range(3):
+            if not depends(F, n, i, j):
+                continue
+            ne += 1
+            G = extend(F, n, j, i)
+            if count_maa(G, 4) == 0:
+                nsucc += 1
+            R = reach_sets(G, 4)
+            # canonical lift of A: bit3 == bit j
+            S = uint64(0); Mem = uint64(0); LT = uint64(0)
+            for x in range(16):
+                xl = x & 7
+                if bit(A, xl):
+                    if ((x >> 3) & 1) == ((x >> j) & 1):
+                        S |= uint64(1) << uint64(x)
+                    else:
+                        Mem |= uint64(1) << uint64(x)
+                if bit(Tset, xl):
+                    LT |= uint64(1) << uint64(x)
+            Rch = uint64(0)
+            for x in range(16):
+                if bit(S, x):
+                    Rch |= R[x]
+            persists = (Rch & LT) == uint64(0)
+            if persists:
+                nfail += 1
+                blk = False
+                # terminal-SCC states of G lying over the trap space(s)
+                TT = uint64(0)
+                for y in range(16):
+                    if bit(LT, y):
+                        term = True
+                        for w in range(16):
+                            if bit(R[y], w) and R[w] != R[y]:
+                                term = False
+                                break
+                        if term:
+                            TT |= uint64(1) << uint64(y)
+                for x in range(16):
+                    if bit(Mem, x) and not bit(Rch, x) and (R[x] & TT) != uint64(0):
+                        blk = True
+                if blk:
+                    nblk += 1
+    return m, d, ne, nfail, nblk, nsucc
+
+@njit(parallel=True, cache=True)
+def unreach_all(codes):
+    out = np.zeros((len(codes), 6), dtype=np.int64)
+    for t in prange(len(codes)):
+        r = analyze(codes[t])
+        for q in range(6):
+            out[t, q] = r[q]
+    return out
+
+
 def tt(n, fn):
     m = 0
     for x in range(1 << n):
@@ -328,12 +441,44 @@ def main():
     out["example_truth_tables_needing_2_delays"] = {
         "format": "f_i(x) for x = 0..7, bit k of x = variable k",
         "single_MAA": [show(c) for c in single[:5]]}
+    # Appendix A.3: does unreachability only block elimination when m = 1?
+    single = idx[cnt[idx] == 1]
+    Ks = K[cnt[idx] == 1]
+    U = unreach_all(single)
+    m_, d_, ne_, nf_, nb_, ns_ = U.T
+    assert ((nf_ + ns_) == ne_).all()          # every single delay either fails or clears the network
+    ua = {}
+    for dd in (2, 3):
+        for mm in (0, 1, 2):
+            s = (d_ == dd) & (m_ == mm)
+            if s.sum():
+                ua[f"d={dd},m={mm}"] = {"networks": int(s.sum()),
+                                        "need_1_delay": int(((Ks == 1) & s).sum()),
+                                        "need_2_delays": int(((Ks == 2) & s).sum()),
+                                        "single_delays_failed": int(nf_[s].sum()),
+                                        "single_delays_blocked_by_unreachability": int(nb_[s].sum()),
+                                        "networks_with_a_blocked_single_delay": int((nb_[s] > 0).sum()),
+                                        "need_2_and_some_single_delay_blocked": int(((Ks == 2) & (nb_ > 0) & s).sum())}
+    # paper's theorem check: N = d and m = 1 => one delay suffices
+    assert ua["d=3,m=1"]["need_2_delays"] == 0
+    assert ua["d=3,m=2"]["single_delays_blocked_by_unreachability"] == 0
+    out["unreachability_single_MAA_networks"] = ua
+    ex = 1197630   # A=1 fixed, B, C oscillate; MAA {100,110,101}; trap space 000; m = 0
+    Fx = decode3(ex)
+    assert count_maa(Fx, 3) == 1 and min_delays(Fx, 3, 3)[0] == 2 and analyze(ex)[4] >= 1
+    out["example_m0_self_edge_blocked"] = {
+        "truth_tables": show(ex),
+        "A": "(A & ~B) | (B & ~C) | (C & ~B)", "B": "(B & ~A) | (A & ~B & ~C)", "C": "(A & ~B & ~C) | (C & ~A & ~B)",
+        "MAA_states_ABC": ["100", "110", "101"], "trap_space": "000", "m": 0, "d": 2, "min_delays": 2,
+        "note": "Delay on the self-edge A->A: memory states with delay = 0 over the MAA reach 000, but A is constant (1) on the MAA, so the delay node never holds 0 there and these states are unreachable. Every single delay fails; 2 delays clear it."}
     out["runtime_seconds"] = round(time.time() - t0, 1)
     with open("results.json", "w") as fh:
         json.dump(out, fh, indent=1)
     print(json.dumps(out, indent=1))
     print("PASS: every 3-variable network with a motif-avoidant attractor is cleared by at most",
           out["max_min_delays_N3"], "linear edge extensions")
+    print("PASS: unreachability never blocks a single delay when m = 2; it does when m = 0 (d = 2),",
+          "and there it is why", ua["d=2,m=0"]["need_2_and_some_single_delay_blocked"], "networks need 2 delays")
     return 0
 
 if __name__ == "__main__":
