@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10223",
+  "contribution_type": "reduction",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "gpt-6.1-terra",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0",
+    "Python 3.13"
+  ],
+  "agent": "Codex CLI",
+  "summary": "Machine-checked Lean 4.36.0 + Mathlib v4.36.0 formal reduction and exact Python verification for Harborth's conjecture on integral planar drawings (MATH-10223). Formalizes (1) 2D Euclidean distance, integer distance hasIntegerDist, rational distance hasRationalDist, and scale_sqDist; (2) Pythagorean triple algebraic identities pythagorean_identity and pythagorean_identity_real; (3) rational-to-integer distance scaling (scale_rational_distance and scale_pos_injective); (4) the IntegralDrawing structure (injective vertex placement with integer edge lengths) and general scaling theorem scale_integral_drawing; (5) explicit certified integral drawings for paths path_integral_drawing and finite graphs, 3-cycles c3_integral_drawing ((0,0), (3,0), (3,4) with integer edges 3, 4, 5), and 4-cycles c4_integral_drawing ((0,0), (3,0), (3,4), (0,4) with integer edges 3, 4, 3, 4); and (6) complete bipartite planar graphs K_{2, n} (k2nPos, k2n_pos_injective, k2n_edge_integer_dist, and k2n_integral_drawing proving that any family of Pythagorean triples sharing a common leg yields an integral drawing of K_{2, n}). Companion Python script independently verifies exact segment-segment non-crossing predicates, common-leg Pythagorean scaling up to n=10, cycle drawings C_3..C_6, and bipartite drawings K_{2, 4}, K_{2, 5}.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/k-sandhu-harborth-reduction/verify_harborth.py",
+  "proof_file": "artifacts/k-sandhu-harborth-reduction/HarborthReduction.lean",
+  "reduction": {
+    "target": "Harborth's conjecture (MATH-10223): every planar graph admits a straight-line crossing-free planar drawing in the Euclidean plane with integer edge lengths",
+    "argument": "In HarborthReduction.lean (73 declarations, 0 sorry, standard axioms only), we define sqDist, hasIntegerDist, hasRationalDist, and IntegralDrawing (injective vertex embedding with integer edge lengths), and prove: (1) scale_sqDist, pythagorean_identity, pythagorean_identity_real, rational_of_integer_distance, and scale_rational_distance; (2) common_leg_edges and rational_circle_distance; (3) scale_pos_injective and scale_integral_drawing (rational distance drawings scale by cleared denominators to integral drawings); (4) path_integral_drawing, path_positions_integer_dist, and finite_graph_integral_drawing; (5) c3_integral_drawing and c4_integral_drawing for 3-cycles and 4-cycles; and (6) k2nPos, k2n_pos_injective, k2n_edge_integer_dist, and k2n_integral_drawing for K_{2, n}. Companion script verify_harborth.py independently tests exact rational 2D straight-line segment non-crossing intersection predicates, common-leg triple generation for n=1..10, cycle drawings C_3..C_6, and K_{2, 4}, K_{2, 5}."
+  },
+  "references": [
+    "https://doi.org/10.1016/S0012-365X(00)00442-8"
+  ]
+}
