@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20803",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Simpson's 2019 note argues that Johnson's vagueness right reaches career-offender sentences fixed under the mandatory Guidelines, unlike the advisory Guidelines addressed in Beckles.",
+  "spec_issue": {
+    "loophole": "The note centers on what the Supreme Court has 'recognized' for purposes of the one-year limitation period in 28 U.S.C. § 2255(f)(3). The Fourth Circuit in Brown (2017) held that a right is not recognized if it remains an open question in Supreme Court precedent, relying on Justice Sotomayor's Beckles footnote. Simpson argues that Johnson recognized a broader right: not to have a sentence fixed by an unconstitutionally vague provision. The deciding condition is whether the Guidelines fixed the sentence (mandatory, 1987 to 2005) or merely guided discretion (advisory, after Booker).",
+    "proposed_fix": "Restrict the claim to people sentenced as career offenders under the residual clause of the mandatory Guidelines (1987 to 2005, before Booker) who filed within one year of Johnson. Then separate the two questions the note separates. (1) Timeliness under § 2255(f)(3): Brown, Raybon, Green and Blackstone hold such motions untimely because the asserted right remains an open question. The Seventh Circuit (Cross) holds otherwise. (2) Merits: the petitioner must still show the Supreme Court recognized the asserted right and made it retroactive. The note says the majority approach has not reached this question. On (2), ask whether applying Johnson to the materially identical clause is a 'straightforward application', as Judge Moore argued by analogy to Dimaya, or a new rule under Teague. The note's position is that such claims are both timely and meritorious. Beckles (convicted in 2007, sentenced under the advisory Guidelines) is outside Simpson's claim. As the note reports the Court's reasoning, the advisory Guidelines do not fix the permissible range of sentences. Brown (sentenced while the Guidelines were mandatory) falls inside it. Simpson treats the identical clause text as decisive only where the Guidelines had the force and effect of law."
+  },
+  "artifact_file": "artifacts/davegoldblatt-johnson-mandatory-vs-advisory-guidelines/source_check.py",
+  "references": [
+    "https://openalex.org/W3087940254",
+    "https://static1.squarespace.com/static/5d28bbdff1b73800019f9a52/t/68d5f9523b51d039b8d83846/1758853458726/108KLJIssue2.pdf"
+  ]
+}

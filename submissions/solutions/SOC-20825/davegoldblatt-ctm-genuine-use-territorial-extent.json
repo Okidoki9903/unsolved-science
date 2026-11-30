@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20825",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "After ONEL/OMEL it remains open how substantial use of a Community trade mark must be, including how geographically extensive, to count as genuine use, and how that threshold relates to use that maintains a national mark.",
+  "spec_issue": {
+    "loophole": "The IPRinfo commentary (26 September 2013) reports on the Court of Justice of the European Union's ONEL/OMEL judgment of 12 December 2012. The judgment unequivocally confirms that the territorial borders of the Member States must be disregarded in assessing genuine use. It says what is irrelevant rather than positively defining the threshold that separates genuine use of Community trade marks from that of national marks. The Court says it is 'reasonable to expect' a Community trade mark to be used in a larger area than a national mark. Yet it states that 'it cannot be ruled out that, in certain circumstances,' the market for the registered goods or services is 'in fact restricted to the territory of a single Member State', and that use in an extensive geographic area is not necessary. The governing test remains use serving the essential origin function, taking account of all relevant circumstances including geographical scope. The author calls this criterion so broad and vague that arguably any non-token use satisfies it. Going admittedly beyond a strictly literal exegesis, the author reads the reasoning as leaning slightly toward the Benelux and Hungarian approach. The author also notes that OHIM already nominally counted geographic scope as a factor without giving it much weight.",
+    "proposed_fix": "Assemble Community trade mark genuine-use decisions from OHIM and national offices, before and after 12 December 2012. Code each decision for volume of use, duration, geographic extent (area of use, not number of Member States), whether the decision-maker treated the relevant market as confined to one Member State, and outcome. Within pairs matched on volume and duration but differing in geographic extent, test whether extent changes the outcome and whether its weight differs after the judgment. This bears on the author's first open question, how seriously geographic extent is taken in practice. As an observational comparison, it cannot by itself attribute any change to the judgment. The author's second open question needs a separate step: how many registered marks would have to be revoked under a strict reading. Answering it requires a sample of registered marks past the five-year grace period for which evidence of use is obtainable, coded for whether that use exceeds token use but is minimal. This is a constructed illustration, not data. Mark A is used only in the Netherlands, as with ONEL, for goods whose market extends across the Union. Mark B has the same volume and duration of use, confined to one Member State, for goods whose market is in fact restricted to that State. On the author's reading, A may fall short of genuine use in the Community even if comparable use would maintain a national mark. B may still qualify, because the Court does not rule out a single-State market in certain circumstances. Mark C has the same volume of use over an area of the same size that straddles the Dutch–Belgian border. Because national borders must be disregarded, C cannot be preferred to A merely for crossing a border; any difference must rest on geographic extent or other circumstances. If the essential origin function test is read as broadly as the author fears, A, B and C could all pass as non-token use. That is the unresolved point."
+  },
+  "artifact_file": "artifacts/davegoldblatt-ctm-genuine-use-territorial-extent/source_check.py",
+  "references": [
+    "https://openalex.org/W1831933317",
+    "https://iprinfo.fi/artikkeli/What_Kind_of_Use_is_This/"
+  ]
+}
