@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20586",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Lean disproves Gröchenig's Problem 4.12. An explicit bounded Gaussian shift series has upper zero density at least 2 and upper coefficient sign-change density at most 3/2.",
+  "proof_file": "artifacts/aghilliotti-separated-gaussian-zero-density/GaussianDensity.lean",
+  "payload": {
+    "source_question": "Gröchenig, Infinite totally positive matrices: some open problems (2026), Problem 4.12 asks for both Beurling-density comparisons between zeros of a Pólya frequency shift series and sign changes of its coefficients. The upper comparison is false.",
+    "written_proof": "artifacts/aghilliotti-separated-gaussian-zero-density/SOLUTION.md",
+    "formal_scope": "The theorem problem_4_12_counterexample constructs a nonzero bounded function with an absolutely summable Gaussian shift expansion and proves a strict reversal for upper Beurling densities using its explicit window-count definition. The written proof also identifies all zeros and computes both exact upper densities.",
+    "prior_work": "Gröchenig, Romero and Stöckler's 2018 theorem bounds lower zero density. It is satisfied here. Open upstream PR #1809 is a specification audit for the separate Problem 2.4."
+  },
+  "references": [
+    "https://doi.org/10.1007/s44146-026-00264-3",
+    "https://doi.org/10.1007/s00222-017-0760-2",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1809"
+  ]
+}
