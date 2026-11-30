@@ -2,6 +2,7 @@
   "schema_version": "1.0",
   "problem_id": "ARXM-30092",
   "contribution_type": "solution",
+  "supersedes": "ARXM-30092/brean0-tableau-tree-automorphisms-p2-p3-p8-p9",
   "github_handle": "sntntHb",
   "models_or_engines": [
     "Gemini 4 Neon",
@@ -18,6 +19,7 @@
   "payload": {
     "problem_id": "ARXM-30092",
     "subproblem": "Problem 45",
+    "relationship_to_existing_work": "ARXM-30092 is a 50-problem notebook (arXiv:2509.25446v3). The merged submission ARXM-30092/brean0-tableau-tree-automorphisms-p2-p3-p8-p9 resolves Problems 2, 3, 8, and 9 without a Lean formalization. This submission resolves a distinct open problem in the same notebook (Problem 45) with a complete machine-checked Lean 4.36.0 pure-core formalization (715 declarations, zero sorry, standard axioms only), extending verified coverage of ARXM-30092 for maintainer review rather than replacing Brean0's work on Problems 2, 3, 8, 9.",
     "answer": "No in general; complete necessary and sufficient classification proved",
     "char_zero_dichotomy": "(V_0 != {0}) and (D(V_1) != V_0 or forall n >= 1, D(V_{n+1}) = V_n)",
     "counterexample": "V_0 = K, V_1 = K, V_{n+2} = {0}, D_0 = id over any field K with char(K) != 2",
