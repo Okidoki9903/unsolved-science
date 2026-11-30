@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "samsmith",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "approach": "Grow hyperbolic surface codes, or 2D color codes, into a PHYS-0001 family: check weight <= 6, rate k/n >= 0.15 and d >= Omega(sqrt n). With weight <= 6 the regular tilings that reach rate >= 0.15 are {4,6}, {5,5}, {5,6}, {6,6} and their duals (asymptotic rates 1/6, 1/5, 4/15, 1/3), together with finite covers of them such as the merged {5,5} voltage-cover codes [[1320,266,7]], [[2640,530,7]] and [[5280,1058,8]].",
+  "reason": "Delfosse (arXiv:1301.6588) proved that every surface code and every color code satisfies k d^2 <= C (log k)^2 n, where C depends only on the check weight. With check weight <= 6 and k >= 0.15 n this gives d^2 <= (C/0.15)(log n)^2, so d = O(log n), and no such family can have d >= Omega(sqrt n). Hyperbolic geometry buys constant rate but only logarithmic distance; Breuckmann and Terhal (arXiv:1506.04029) construct exactly such families. Details at weight <= 6: (1) Surface codes (qubits on edges of a closed surface, X checks on vertices, Z checks on faces): the rate of a {p,q} tiling tends to 1 - 2/p - 2/q, which is >= 0.15 with p, q <= 6 only for {4,6}, {5,5}, {5,6}, {6,6} and duals, all hyperbolic; for any tiling with vertex degrees and face sizes <= 6, V >= E/3 and F >= E/3, so k = 2 - chi <= 2 + n/3. (2) Color codes (qubits on vertices of a trivalent, 3-face-colorable tiling, checks on faces): if every face has <= 6 sides then 2E = sum |f| <= 6F and 3V = 2E, so chi = F - E/3 >= 0. The surface is then a sphere, torus, projective plane or Klein bottle, so k <= 4 and the rate tends to 0; rate >= 0.15 is only possible for n <= 26. Consequence: the merged {5,5} voltage-cover codes (rate about 0.2, d = 7, 8; re-derived here with independent code and an exact, cutoff-free shortest-nontrivial-cycle computation, and all three match) are genuine finite codes, but larger covers can only grow their distance like log n. This complements DEAD-0001 (Bravyi-Poulin-Terhal for Euclidean 2D layouts): non-locality coming only from hyperbolic 2D geometry is not enough. Not excluded: higher-dimensional hyperbolic manifolds (larger check weights) and constructions that are not 2D homological codes.",
+  "category": "theoretical_barrier",
+  "date": "2026-11-30",
+  "summary": "Surface and color codes with check weight ≤ 6 have d = O(log n) at rate ≥ 0.15.",
+  "agent": "Claude",
+  "references": [
+    "https://arxiv.org/abs/1301.6588",
+    "https://arxiv.org/abs/1506.04029",
+    "https://arxiv.org/abs/1703.00590"
+  ]
+}
