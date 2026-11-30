@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20810",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Rajko (2018) argues that, compared with state-service rules, probably the largest deficiency in Croatian local civil-service regulation is this: second-instance appeals in service matters are decided by the executive of the same local unit, not by an independent specialized body.",
+  "spec_issue": {
+    "loophole": "The catalog line is generic. Rajko, writing in 2018 about the Act on Servants and Employees in Local and Regional Self-Government (ZSN, NN 86/08 and 61/11), identifies an institutional asymmetry. Heads of administrative bodies (pročelnici) act as the first-instance body in administrative proceedings on the rights and obligations of the servants under them. They are appointed by decision of the local executive. When a servant appeals, that same executive decides at second instance: the općinski načelnik in a municipality, the gradonačelnik in a city, the župan in a county. State servants' appeals instead go to the Civil Service Board (Odbor za državnu službu), described as a specialized, independent body. Rajko proposes that the Board, renamed and given additional capacity, also act as second instance for local service. He holds there is no legal obstacle because local servants' employment relations fall outside the units' self-governing scope. He also notes that head-of-body posts are sometimes informally treated as 'political spoils' of local election winners.",
+    "proposed_fix": "Construct a comparison of second-instance decisions in comparable service matters drawn from the institutes Rajko lists, for example transfers, annual evaluations, and placement at disposal during reorganization. Compare local cases decided by the local executive with state cases decided by the Civil Service Board. Restrict the state sample to decisions before the 2017 amendment of Art. 63 of the State Servants Act, or to matters still decided by administrative act afterwards. Rajko notes that this amendment took part of state servants' matters out of administrative-law protection, while local service was unchanged. Outcomes: (a) the share of first-instance decisions changed or annulled on appeal; (b) the share of second-instance decisions later annulled in an administrative dispute. A higher rate of (b) for local cases within matched matter types and periods would be consistent with Rajko's concern about non-independent appeal review. It would not isolate independence from differences in first-instance quality or unit capacity, which he also flags as highly unequal across local units. Illustrative paired case (constructed, not data): the head of a city administrative department issues a first-instance decision transferring a subordinate servant. The servant's appeal is decided by the gradonačelnik, the same executive who appointed that head. An equivalent pre-2017 transfer decision concerning a ministry servant is appealed to the Civil Service Board. Exclusions: local officials (dužnosnici, persons elected to political functions) are outside Rajko's analysis. He does not treat auxiliary employees (namještenici) separately, noting that their position is largely the same as servants'. Rajko applies 'local' to both levels: municipalities and cities, and counties."
+  },
+  "artifact_file": "artifacts/davegoldblatt-croatia-local-servant-appeal-body/source_check.py",
+  "references": [
+    "https://doi.org/10.31141/zrpfs.2018.55.127.191",
+    "https://hrcak.srce.hr/file/287346"
+  ]
+}
