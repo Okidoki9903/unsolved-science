@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20616",
+  "contribution_type": "spec_audit",
+  "github_handle": "StartupBros",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5",
+    "python3 standard library"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit of SOC-20616 (R. Wang, 'Current open questions in complete mixability', Probab. Surv. 12 (2015), doi:10.1214/14-PS250, arXiv:1411.6190). Its Open Problem 1 asks whether the center of mixability is always unique for a distribution on R (or R^d). The card lists the survey as an open frontier, but the question is answered in the negative: Chen and Shepp gave an early non-explicit example, and Puccetti, Rigo, Wang and Wang (arXiv:1704.02660, Example 2.6) give an explicit one, a joint mix (nu, nu, gamma) with centers 0 and 1, so that mu = (2 nu + gamma)/3 is 3-completely mixable with 3-centers 0 and 1/3. The script fetches the three sources, checks each quoted passage verbatim, and verifies Example 2.6 in exact rational arithmetic (sums 0 and 1 on every atom pair, equal marginals on the atoms 1, 2, ..., 2^60). Only Open Problem 1 is covered; the survey's other problems are untouched.",
+  "date": "2026-11-30",
+  "references": [
+    "https://doi.org/10.1214/14-ps250",
+    "https://arxiv.org/abs/1411.6190",
+    "https://arxiv.org/abs/1704.02660"
+  ],
+  "artifact_file": "artifacts/startupbros-mixability-center-uniqueness-answered-no/fetch_and_quote_soc20616.py",
+  "spec_issue": {
+    "loophole": "SOC-20616 is the 2015 survey of open questions in complete mixability, listed as open with no formal statement (a 'protocol_peer_review' tier 3 criterion about lab confirmation that does not apply to a probability-theory survey). Its Open Problem 1 ('Is the center of mixability always unique for a distribution on R (or R^d)?') is no longer open: Puccetti-Rigo-Wang-Wang (arXiv:1704.02660) write that the question 'was stated as an open problem in [17, 11, 19]' (19 is this survey), that the Chen-Shepp example provides 'an early negative answer', and give Example 2.6: Z geometric with P(Z = k) = 2^-(k+1), B Bernoulli(1/2) independent, X1 = X2 = 2^Z, X3 = -2^(Z+1), Y1 = B 2^(Z+1) + (1-B), Y2 = (1-B) 2^(Z+1) + B, Y3 = X3; then X1 + X2 + X3 = 0, Y1 + Y2 + Y3 = 1, and (X1, X2, X3), (Y1, Y2, Y3) have the same marginals, so the triplet (nu, nu, gamma) is jointly mixable with centers 0 and 1 and mu = (2 nu + gamma)/3 is 3-CM with centers 0 and 1/3 (the only two, by their Example 3.6). Embedding R in R^d on the first coordinate gives the same for R^d. A 'solution' to Open Problem 1 would re-derive a published counterexample, and the item as stated has no pinned, checkable open target.",
+    "proposed_fix": "Mark Open Problem 1 of arXiv:1411.6190 resolved negatively, crediting Chen and Shepp (their example, cited in arXiv:1704.02660) and G. Puccetti, P. Rigo, B. Wang and R. Wang (arXiv:1704.02660, Example 2.6, an explicit JM triplet with centers 0 and 1). Re-scope the item to the survey's still-open problems and give each a formal statement with an exact target; the natural follow-up that the PRWW paper itself raises is which points of [a, b] are centers of a given CM distribution (their Section 3), and a characterisation of the set of centers beyond Cauchy marginals. Set the verifier to exact rational certificates of mixing couplings, as the script does for Example 2.6."
+  }
+}
