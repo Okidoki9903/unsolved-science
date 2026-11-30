@@ -13,7 +13,7 @@
     "hardware": "CPU, under 1 GB RAM (numba, multithreaded)"
   },
   "random_seed": 0,
-  "deterministic_notes": "No randomness. The script enumerates all 2^24 truth-table triples, finds attractors as terminal SCCs of the asynchronous state transition graph, computes the smallest trap space containing each attractor, and calls an attractor motif-avoidant when that trap space strictly contains another attractor's trap closure (i.e. it is not a minimal trap space). For every network with an MAA it tries linear extensions of 1, 2, then 3 distinct interaction-graph edges and records the smallest number that leaves no MAA in the extended network. It first asserts the paper's own Examples 2-6 and 10 (N=3). The dataset entry is the source paper (CC BY 4.0), which defines the objects; the script reads no data. It then runs the Appendix A.3 unreachability analysis on every single-MAA network and every single-edge delay (exact reachability in the 16-state extended network).",
+  "deterministic_notes": "No randomness. The script enumerates all 2^24 truth-table triples, finds attractors as terminal SCCs of the asynchronous state transition graph, computes the smallest trap space containing each attractor, and calls an attractor motif-avoidant when that trap space strictly contains another attractor's trap closure (i.e. it is not a minimal trap space). For every network with an MAA it tries linear extensions of 1, 2, then 3 distinct interaction-graph edges and records the smallest number that leaves no MAA in the extended network. It first asserts the paper's own Examples 2-6 and 10 (N=3). The dataset entry is the source paper (CC BY 4.0), which defines the objects; the script reads no data. It then runs the Appendix A.3 unreachability analysis on every single-MAA network and every single-edge delay (exact reachability in the 16-state extended network). A second script, maa_n4_unreachability.py (python maa_n4_unreachability.py, about 1 minute), samples 4,000,000 random 4-variable networks from fixed splitmix64 seeds and re-checks one N = 4 example with an independent brute-force implementation (plain Python, no shared code).",
   "datasets": [
     {
       "name": "Pastva, Park, Huvar, Rozum, Albert (2024), An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks? arXiv:2410.03976v1 (PDF)",
@@ -29,12 +29,20 @@
       "sha256": "5471e88593b02df89083508494aabe8d831cb785b0e2bbd75dbc090243a0bb8a"
     },
     {
+      "path": "maa_n4_unreachability.py",
+      "sha256": "d57309fa7dd67cce5c3dd46bc2891a2e1b2d2082f06f140f480276efa8ceebc8"
+    },
+    {
       "path": "requirements.txt",
       "sha256": "b61b616fdd73f7346c1082e0ef133ae71ada526d4677d088af9b4a959bf2d6e0"
     },
     {
       "path": "results.json",
       "sha256": "5bca4826e982a8d18e17c943582864f3a75f7998a312a95cd856f85db8472aee"
+    },
+    {
+      "path": "results_n4.json",
+      "sha256": "4e12aba0b7bd6d8b8804e02b6d0dec3b397a3daf09e481d63f5b9299c71dcffc"
     }
   ],
   "claimed_results": [
@@ -77,6 +85,21 @@
       "metric": "m = 0 networks (d = 2) where unreachability is why a second delay is needed",
       "value": 3384,
       "output_file": "results.json"
+    },
+    {
+      "metric": "N = 4 sample: m = 2 networks with a single delay blocked by unreachability",
+      "value": 499,
+      "output_file": "results_n4.json"
+    },
+    {
+      "metric": "N = 4 example (independent check): m",
+      "value": 2,
+      "output_file": "results_n4.json"
+    },
+    {
+      "metric": "N = 4 example (independent check): single delays that clear it, of 16",
+      "value": 0,
+      "output_file": "results_n4.json"
     }
   ]
 }

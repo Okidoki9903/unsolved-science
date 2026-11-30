@@ -1,0 +1,67 @@
+{
+ "sample": "4,000,000 random 4-variable networks (splitmix64, seeds 12345 and 12345+1e9)",
+ "single_MAA_networks_by_m": {
+  "m=0": {
+   "networks": 53486,
+   "single_delays_failed": 561158,
+   "blocked_by_unreachability": 211635,
+   "networks_with_a_block": 53388
+  },
+  "m=1": {
+   "networks": 148435,
+   "single_delays_failed": 1177787,
+   "blocked_by_unreachability": 111609,
+   "networks_with_a_block": 40480
+  },
+  "m=2": {
+   "networks": 1817,
+   "single_delays_failed": 13099,
+   "blocked_by_unreachability": 903,
+   "networks_with_a_block": 499
+  },
+  "m=3": {
+   "networks": 2,
+   "single_delays_failed": 8,
+   "blocked_by_unreachability": 0,
+   "networks_with_a_block": 0
+  }
+ },
+ "m>=2_networks_with_a_single_delay_blocked_by_unreachability": 499,
+ "of_which_no_single_delay_clears": 1,
+ "example_independent_check": {
+  "code": 4282468880228148744,
+  "truth_tables_x0..x15": [
+   "0001000001100111",
+   "1001010111110011",
+   "1000001101000110",
+   "0111011011011100"
+  ],
+  "state_format": "bits x0 x1 x2 x3 (x0 first)",
+  "minimal_trap_spaces": [
+   "1011"
+  ],
+  "MAA_states": [
+   "0000",
+   "0010",
+   "0100",
+   "0101",
+   "1101"
+  ],
+  "d": 4,
+  "m": 2,
+  "edges": 16,
+  "single_delays_failing": 16,
+  "single_delays_clearing": 0,
+  "blocked": [
+   {
+    "edge": "x0 -> x1",
+    "unreachable_memory_states_reaching_trap_space": [
+     "0000|delay=1",
+     "0010|delay=1"
+    ]
+   }
+  ],
+  "some_pair_clears": true
+ },
+ "runtime_seconds": 10.6
+}
