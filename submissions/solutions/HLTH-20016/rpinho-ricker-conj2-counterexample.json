@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20016",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "claude-code (claude-opus-5-5)"
+  ],
+  "summary": "Partial: certified counterexample to Conjecture 2 (Luis 2024). For p=3, alpha=(4/5,7/10,1/5), c0=1/40, c1=-3/10, sigma^2=3/2, a locally stable 3-cycle coexists with a locally stable 6-cycle, both in the open first quadrant, so the 3-cycle is not globally stable. Interval-arithmetic (Krawczyk + Jury) certificate.",
+  "date": "2026-11-30",
+  "agent": "claude-code (claude-opus-5-5)",
+  "references": [
+    "https://doi.org/10.3390/axioms13040246"
+  ],
+  "payload": {
+    "result": "Counterexample to Conjecture 2 of Luis (Axioms 2024): a locally asymptotically stable 3-periodic cycle that is not globally asymptotically stable, because a second locally asymptotically stable orbit (period 6) coexists with it.",
+    "status": "partial: settles Conjecture 2 (false as stated); Conjectures 1, 3, 4 and Problems 1-5 are not addressed",
+    "model": "x(t+1) = x(t) exp(alpha(t) - u(t)^2/2 - c0 x(t)), u(t+1) = (1 - sigma^2) u(t) - c1 sigma^2 x(t)  (Model (1) of the paper)",
+    "parameters": {
+      "p": 3,
+      "alpha": [
+        "4/5",
+        "7/10",
+        "1/5"
+      ],
+      "c0": "1/40",
+      "c1": "-3/10",
+      "sigma2": "3/2"
+    },
+    "hypotheses_checked": "0 < alpha(t) < 1, 0 < sigma^2 < 2, c1 != 0; sigma^2 = 3/2 is also inside the range 1 < sigma^2 < 2 of Theorem 2",
+    "cycle_3": {
+      "phase0_point": [
+        "3.036915763791943",
+        "1.320069052098940"
+      ],
+      "monodromy_trace": "-1.3004331",
+      "monodromy_det": "0.4816961",
+      "spectral_radius": "0.694"
+    },
+    "orbit_6": {
+      "phase0_point": [
+        "2.501795659277105",
+        "1.773914426940541"
+      ],
+      "monodromy_trace": "0.3077284",
+      "monodromy_det": "0.0313744",
+      "spectral_radius": "0.177"
+    },
+    "min_u_over_both_orbits": "0.2388",
+    "certificate": "mpmath interval arithmetic (40 digits, outward rounding): Krawczyk test proves a unique zero of F^3 - id and of F^6 - id in boxes of radius 1e-9; Jury conditions det < 1 and |trace| < 1 + det hold for every matrix in the interval monodromy enclosures; all orbit boxes lie in x > 0, u > 0; the 6-orbit boxes are disjoint from the 3-cycle boxes and from each other three steps apart.",
+    "reproduce": "python3 rpinho-ricker-conj2-certificate.py  (needs mpmath; prints CERTIFIED and exits 0)",
+    "how_found": "Basin scan of 57,024 orbits over 1,188 random periodic parameter sets with a locally stable p-cycle (p = 2, 3, 4) found 5 sets with a second stable cycle; this is the one with both orbits in the open first quadrant, rounded to simple rationals.",
+    "source": "https://doi.org/10.3390/axioms13040246"
+  },
+  "proof_file": "artifacts/rpinho-ricker-conj2-counterexample/rpinho-ricker-conj2-certificate.py"
+}
