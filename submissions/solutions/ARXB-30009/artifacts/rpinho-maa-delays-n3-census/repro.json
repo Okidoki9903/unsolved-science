@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30009",
+  "title": "Exhaustive census of motif-avoidant attractors in all 3-variable asynchronous Boolean networks and the minimum number of edge delays that removes them",
+  "entrypoint": {
+    "script": "maa_delays_n3.py",
+    "command": "python maa_delays_n3.py",
+    "expected_runtime_minutes": 1
+  },
+  "environment": {
+    "python": "3.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU, under 1 GB RAM (numba, multithreaded)"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "No randomness. The script enumerates all 2^24 truth-table triples, finds attractors as terminal SCCs of the asynchronous state transition graph, computes the smallest trap space containing each attractor, and calls an attractor motif-avoidant when that trap space strictly contains another attractor's trap closure (i.e. it is not a minimal trap space). For every network with an MAA it tries linear extensions of 1, 2, then 3 distinct interaction-graph edges and records the smallest number that leaves no MAA in the extended network. It first asserts the paper's own Examples 2-6 and 10 (N=3). The dataset entry is the source paper (CC BY 4.0), which defines the objects; the script reads no data.",
+  "datasets": [
+    {
+      "name": "Pastva, Park, Huvar, Rozum, Albert (2024), An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks? arXiv:2410.03976v1 (PDF)",
+      "url": "https://arxiv.org/pdf/2410.03976v1",
+      "sha256": "5347c0f12a354b14c4148d281624ca0677faac34ded9fb2455142e4d07ddc611",
+      "version": "v1",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "maa_delays_n3.py",
+      "sha256": "62c62ece733dced9c3f50649ae385c53165c9726f1de2e5b0e672b7a7d02eb4d"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "b61b616fdd73f7346c1082e0ef133ae71ada526d4677d088af9b4a959bf2d6e0"
+    },
+    {
+      "path": "results.json",
+      "sha256": "6fd6770e7f20084ba36f400d95cadb09a99fc27b6ef9c91f2cac722bf421dabb"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "3-variable Boolean networks with a motif-avoidant attractor (of 16,777,216)",
+      "value": 817092,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "maximum over those networks of the minimum number of linear edge extensions that leaves no MAA",
+      "value": 2,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "networks needing exactly 2 delays",
+      "value": 3984,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "networks needing 3 delays",
+      "value": 0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "symmetry classes (permutations x parity changes) with an MAA",
+      "value": 17363,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "symmetry classes with a single MAA that need 2 delays",
+      "value": 79,
+      "output_file": "results.json"
+    }
+  ]
+}
