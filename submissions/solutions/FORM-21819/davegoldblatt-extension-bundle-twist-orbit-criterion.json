@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21819",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Proposition 2.3 determines exactly when two extension bundles on a weighted projective line of three weights differ by a line bundle twist.",
+  "spec_issue": {
+    "loophole": "The catalog calls this an open frontier, but the paper answers both Kussin-Lenzing-Meltzer questions positively (Theorems A and B). The orbit count of Question A rests on the proved criterion in Proposition 2.3 on page 4.",
+    "proposed_fix": "Reproduce Proposition 2.3 (p. 4) for a weighted projective line with weight triple (p1,p2,p3). Take x = sum of l_i x_i with 0 <= l_i <= p_i - 2, and y, z in the grading group L. Show that the extension bundle E<x> is isomorphic to the twist E<y>(z) if and only if either y = x and z = 0, or for some j in {1,2,3}, y = l_j x_j + sum over i != j of (p_i - 2 - l_i) x_i and z = sum over i != j of (l_i + 1) x_i - c. Success is a proof of both directions (the paper compares classes in K_0); this verifies a proved result, not an open problem. Case (ii) returns y = x only if p_i - 2 - l_i = l_i for both indices i != j, which forces two even weights. So with at most one even weight every x has three distinct partners, matching the factor 1/4 times the product of (p_i - 1) in Theorem A for m <= 1; a count ignoring case (ii) only recovers the earlier upper bound."
+  },
+  "artifact_file": "artifacts/davegoldblatt-extension-bundle-twist-orbit-criterion/source_check.py",
+  "references": [
+    "https://doi.org/10.1016/j.jalgebra.2024.08.015",
+    "https://arxiv.org/pdf/2401.02179"
+  ]
+}
