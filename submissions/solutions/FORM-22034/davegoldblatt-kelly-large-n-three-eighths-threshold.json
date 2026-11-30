@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22034",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Kühn–Osthus prove Hamilton decompositions of r-regular oriented graphs with r ≥ 3n/8 + εn for large n; optimality of 3n/8 is left unclear.",
+  "spec_issue": {
+    "loophole": "The catalog marks Kelly's conjecture as an open frontier, but Theorem 1.1 (p.2) proves it for all sufficiently large regular tournaments. What the paper leaves unresolved is whether the degree bound 3n/8 + εn is best possible, and the regime r < (3n − 4)/8.",
+    "proposed_fix": "Reproduce Theorem 1.1 (p.2): for every ε > 0 there is n0 such that every r-regular oriented graph on n ≥ n0 vertices with r ≥ 3n/8 + εn has a decomposition into edge-disjoint Hamilton cycles. Regular tournaments on n ≥ n0 vertices are the special case. The residual question (p.2) is whether this lower bound on r is best possible. Success on it means one of two results. Either prove, for some constant c < 3/8, that every r-regular oriented graph on sufficiently many n vertices with r ≥ cn has a Hamilton decomposition. Or exhibit, for every ε > 0 and arbitrarily large n, an r-regular oriented graph on n vertices with r ≥ (3/8 − ε)n and no Hamilton decomposition. The paper adds that for r < (3n − 4)/8 it is not even known whether an r-regular oriented graph contains a single Hamilton cycle. Regularity matters. The paper notes oriented graphs whose in- and outdegrees are all very close to 3n/8 but which contain no Hamilton cycle. These are not regular, so they do not show that 3/8 is optimal for regular oriented graphs, and any improvement below 3n/8 must use regularity rather than degree conditions alone. Also, n0 depends on ε and is only shown to exist. The theorem therefore does not settle Kelly's conjecture for regular tournaments of small order, and a submission claiming the conjecture for all n from this paper is rejected."
+  },
+  "artifact_file": "artifacts/davegoldblatt-kelly-large-n-three-eighths-threshold/source_check.py",
+  "references": [
+    "https://doi.org/10.1016/j.aim.2013.01.005",
+    "https://arxiv.org/pdf/1202.6219"
+  ]
+}

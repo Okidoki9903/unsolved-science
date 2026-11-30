@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10449",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "summary": "Restrict every prime divisor of a prime-index Wagstaff candidate to one residue class.",
+  "date": "2026-11-30",
+  "reduction": {
+    "target": "Restrict every prime divisor of a prime-index Wagstaff candidate to one residue class",
+    "argument": "For prime p≥5 put W_p=(2^p+1)/3. Write p=6k±1 and use the period-six cycle of 2 modulo 9: 2^p+1 is 3 or 6 modulo 9, so 3 does not divide W_p. Any prime q dividing W_p is odd and has 2^p≡−1 modulo q. The multiplicative order of 2 divides 2p and does not divide p. The remaining choices are 2 and 2p; order 2 would give q|3. Therefore ord_q(2)=2p and q≡1 modulo 2p. Conversely a prime of order 2p divides W_p. This gives an exact factor test for prime indices. Since W_p is composite precisely when it has a prime factor up to its square root, the search can restrict trial factors to 2pj+1. The checker compares complete prime factorizations and the congruence/order test for prime indices through 43, and verifies the exceptional small indices directly. Infinitude is left open by this criterion."
+  },
+  "artifact_file": "artifacts/davegoldblatt-wagstaff-factor-order/certificate.py",
+  "references": [
+    "https://arxiv.org/abs/2605.18555",
+    "https://oeis.org/A000979"
+  ]
+}
