@@ -65,7 +65,7 @@ theorem even_mul : ∀ a b : ZMod 4, π a = 0 → π b = 0 → a * b = 0 := by d
 
 theorem sq_eq_zero_of_red {D : (ZMod 4)[X]} (h : red D = 0) : D * D = 0 := by
   have hc : ∀ k, π (D.coeff k) = 0 := fun k => by
-    have := congrArg (fun p => Polynomial.coeff p k) h
+    have := congrArg (fun p : (ZMod 2)[X] => p.coeff k) h
     simpa [red, Polynomial.coeff_map] using this
   ext n
   rw [Polynomial.coeff_mul]
@@ -205,7 +205,7 @@ open scoped Classical
 theorem two_eq_C : (2 : (ZMod 4)[X]) = C 2 := (map_ofNat C 2).symm
 
 theorem coeff_red_zero {D : (ZMod 4)[X]} (h : red D = 0) (k : ℕ) : π (D.coeff k) = 0 := by
-  have := congrArg (fun p => Polynomial.coeff p k) h
+  have := congrArg (fun p : (ZMod 2)[X] => p.coeff k) h
   simpa [red, Polynomial.coeff_map] using this
 
 theorem mul_eq_zero_of_red {D E : (ZMod 4)[X]} (hD : red D = 0) (hE : red E = 0) :
@@ -224,7 +224,7 @@ theorem red_eq_zero_of_two_mul {D : (ZMod 4)[X]} (h : (2 : (ZMod 4)[X]) * D = 0)
     red D = 0 := by
   have key : ∀ c : ZMod 4, 2 * c = 0 → π c = 0 := by decide
   ext n
-  have := congrArg (fun p => Polynomial.coeff p n) h
+  have := congrArg (fun p : (ZMod 4)[X] => p.coeff n) h
   simp only [two_eq_C, Polynomial.coeff_C_mul, Polynomial.coeff_zero] at this
   simpa [red, Polynomial.coeff_map] using key _ this
 
@@ -552,10 +552,10 @@ theorem factorization_three : Factorization 3 2 ![X - 1, X ^ 2 + X + 1] where
     fin_cases i <;> fin_cases j
     · rfl
     · exfalso
-      have := congrArg (fun q => Polynomial.coeff q 2) h
+      have := congrArg (fun q : (ZMod 2)[X] => q.coeff 2) h
       simp [red, Polynomial.coeff_X, Polynomial.coeff_one] at this
     · exfalso
-      have := congrArg (fun q => Polynomial.coeff q 2) h
+      have := congrArg (fun q : (ZMod 2)[X] => q.coeff 2) h
       simp [red, Polynomial.coeff_X, Polynomial.coeff_one] at this
     · rfl
 
