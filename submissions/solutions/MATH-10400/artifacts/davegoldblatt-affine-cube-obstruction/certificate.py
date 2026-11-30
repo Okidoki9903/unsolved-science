@@ -4,6 +4,8 @@ Suppose the cubic and quadratic coefficients of F(T)=Σ(a_i T+b_i)^3 vanish, wit
 
 The familiar identity (T−1)³+(T+1)³+(−T)³+(−T)³=6T illustrates the permitted classes. The cited treatment describes Dem’janenko's constructions and the distinction between the admissible residue classes for those results.
 
+Proof.lean verifies both modular obstructions by kernel enumeration and the shifted-coefficient identity for arbitrary integers. The normalization and their combination are proved above.
+
 Run with Python 3.10 or later.
 """
 
