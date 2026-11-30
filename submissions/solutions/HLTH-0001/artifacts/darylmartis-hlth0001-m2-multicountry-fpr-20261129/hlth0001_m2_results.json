@@ -1,0 +1,292 @@
+{
+  "problem_id": "HLTH-0001",
+  "milestone_id": "HLTH-0001.M2",
+  "protocol": {
+    "seed": 20261129,
+    "weeks": 52,
+    "countries": {
+      "A": {
+        "baseline": 100,
+        "delay": [
+          0.5,
+          0.35,
+          0.12,
+          0.03
+        ]
+      },
+      "B": {
+        "baseline": 200,
+        "delay": [
+          0.25,
+          0.35,
+          0.25,
+          0.15
+        ]
+      },
+      "C": {
+        "baseline": 60,
+        "delay": [
+          0.7,
+          0.25,
+          0.05,
+          0.0
+        ]
+      }
+    },
+    "outbreak_onsets_0based": {
+      "A": [
+        11,
+        33
+      ],
+      "B": [
+        19,
+        41
+      ],
+      "C": [
+        15,
+        37
+      ]
+    },
+    "outbreak_multipliers": [
+      1.6,
+      2.2,
+      2.8,
+      2.0
+    ],
+    "alarm_factor": 1.4,
+    "z90": 1.645,
+    "evaluation_start_week": 12,
+    "pass_criterion": "FPR < 0.05 on non-outbreak evaluations",
+    "anti_degeneracy_guardrails": "sensitivity >= 4/6 outbreaks detected within onset+2 weeks, median detection lag <= 2 weeks",
+    "detector": "alarm iff delay-corrected nowcast lower 90% bound > 1.4x causal trailing baseline (weeks T-12..T-4), onset week T-1, completeness F = p0+p1"
+  },
+  "true_cases": {
+    "A": [
+      80,
+      100,
+      89,
+      89,
+      127,
+      121,
+      99,
+      112,
+      97,
+      113,
+      105,
+      167,
+      236,
+      304,
+      205,
+      120,
+      108,
+      103,
+      103,
+      103,
+      101,
+      117,
+      108,
+      92,
+      117,
+      105,
+      99,
+      102,
+      108,
+      83,
+      101,
+      86,
+      94,
+      137,
+      198,
+      256,
+      183,
+      92,
+      94,
+      89,
+      85,
+      81,
+      104,
+      92,
+      97,
+      87,
+      89,
+      111,
+      99,
+      81,
+      90,
+      106
+    ],
+    "B": [
+      204,
+      198,
+      217,
+      214,
+      214,
+      209,
+      227,
+      221,
+      216,
+      203,
+      223,
+      190,
+      216,
+      205,
+      217,
+      225,
+      199,
+      231,
+      215,
+      335,
+      451,
+      632,
+      403,
+      210,
+      211,
+      224,
+      191,
+      211,
+      217,
+      201,
+      185,
+      187,
+      174,
+      202,
+      155,
+      160,
+      174,
+      188,
+      189,
+      174,
+      174,
+      283,
+      362,
+      528,
+      359,
+      196,
+      205,
+      173,
+      219,
+      204,
+      199,
+      199
+    ],
+    "C": [
+      68,
+      54,
+      61,
+      61,
+      60,
+      70,
+      63,
+      60,
+      65,
+      53,
+      77,
+      58,
+      61,
+      56,
+      52,
+      115,
+      142,
+      179,
+      120,
+      79,
+      78,
+      72,
+      58,
+      59,
+      60,
+      65,
+      58,
+      56,
+      67,
+      50,
+      50,
+      52,
+      53,
+      58,
+      56,
+      43,
+      54,
+      72,
+      117,
+      146,
+      107,
+      56,
+      61,
+      51,
+      59,
+      57,
+      50,
+      68,
+      67,
+      56,
+      60,
+      60
+    ]
+  },
+  "evaluation": {
+    "total_evaluations_non_outbreak": 96,
+    "total_false_alarms": 0,
+    "fpr": 0.0,
+    "per_country": {
+      "A": {
+        "evaluations": 32,
+        "false_alarms": 0
+      },
+      "B": {
+        "evaluations": 32,
+        "false_alarms": 0
+      },
+      "C": {
+        "evaluations": 32,
+        "false_alarms": 0
+      }
+    },
+    "detections": [
+      {
+        "country": "A",
+        "onset_week": 11,
+        "detected": true,
+        "lag_weeks": 2
+      },
+      {
+        "country": "A",
+        "onset_week": 33,
+        "detected": true,
+        "lag_weeks": 2
+      },
+      {
+        "country": "B",
+        "onset_week": 19,
+        "detected": true,
+        "lag_weeks": 2
+      },
+      {
+        "country": "B",
+        "onset_week": 41,
+        "detected": true,
+        "lag_weeks": 1
+      },
+      {
+        "country": "C",
+        "onset_week": 15,
+        "detected": true,
+        "lag_weeks": 1
+      },
+      {
+        "country": "C",
+        "onset_week": 37,
+        "detected": true,
+        "lag_weeks": 2
+      }
+    ],
+    "n_outbreaks": 6,
+    "n_detected": 6,
+    "sensitivity": 1.0,
+    "median_detection_lag_weeks": 2,
+    "pass_fpr_lt_0.05": true,
+    "pass_sensitivity_ge_4_of_6": true,
+    "pass_median_lag_le_2": true
+  },
+  "m2_pass": true
+}
