@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21901",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "agent": "Codex",
+  "models_or_engines": ["GPT-6.2 Sol (medium)", "Lean 4.36.0", "Mathlib 4.36.0"],
+  "date": "2026-11-30",
+  "summary": "Answers Question 1, Approach C, negatively. In a compact CAT(0) space made by gluing Euclidean pages, three monotone tangent vectors force an empty resolvent at the origin in every maximal extension.",
+  "proof_file": "artifacts/aghilliotti-cat0-tangent-minty-counterexample/SOLUTION.md",
+  "artifact_file": "artifacts/aghilliotti-cat0-tangent-minty-counterexample/Coordinates.lean",
+  "payload": {
+    "source_scope": "Parin Chaipunya, arXiv:2610.25080v1, Question 1, Approach C, monotonicity (1.3); no full-domain hypothesis. The paper resolves Approaches A and B and proves an affirmative tangent result on one tripod.",
+    "construction": "Glue a Euclidean quadrant along each of three rays in a plane spaced 120 degrees apart and take the closed unit ball. At the three unit seam points take the tangent vector with inward radial component 1/2 and transverse component sqrt(3)/2 into the attached quadrant.",
+    "result": "The three anchor pairs are exactly monotone. For every point a candidate resolvent tangent to the origin violates at least one anchor inequality. A maximal monotone extension exists and has empty resolvent at the origin for parameter 1.",
+    "verification_scope": "Written proof identifies the gluing metric, Alexandrov inner products and each geodesic case. Pinned Lean certifies the algebra for all coordinate points, compact restriction, and the abstract maximal monotone extension step without numerical approximation. It uses the written identification to interpret the coordinate tests as Approach C.",
+    "related_repository_work": "PR #1860 has a source specification audit identifying the exact unresolved Approach C case. It supplies no solution to that question."
+  },
+  "references": [
+    "https://arxiv.org/pdf/2610.25080v1",
+    "https://doi.org/10.1007/978-3-662-12494-9",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1860"
+  ]
+}
