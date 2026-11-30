@@ -170,5 +170,7 @@ Clean Lean 4 verified proofs can be prepared for a *human* Mathlib discussion â€
 
 ## Attribution & License
 
+- Code: [MIT License](LICENSE).
+- Problem catalog and data: [CC BY 4.0](LICENSE-DATA.md); records taken from Wikipedia stay under CC BY-SA, as set out in [LICENSE-DATA.md](LICENSE-DATA.md).
 - Scientific taxonomy derived from **SciNet: The Anatomy of Science v1.11.0** by Cristian Alamos & Lukas Althoff (Stanford University), licensed under **CC BY 4.0**.
 - Open problem records sourced from public literature metadata via **OpenAlex**, **arXiv**, and **Wikipedia**.
