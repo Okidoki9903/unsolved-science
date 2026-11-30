@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20265",
+  "contribution_type": "solution",
+  "github_handle": "raidwaleed",
+  "models_or_engines": ["Claude Opus 5.5", "Lean 4.33.1", "Mathlib v4.33.1"],
+  "summary": "Lean 4 formalization of the published answer of Ferreyra, Lattanzi, Levis and Thome (Electron. J. Linear Algebra 36 (2020) 55-66, doi:10.13001/ela.2020.4965) to the Wang-Liu question whether B{GD} ⊆ A{GD} implies A ≤GD B for complex square matrices. The answer is no. The file defines the matrix index, G-Drazin inverses (eq. (1.1)), the G-Drazin partial order (Definition 1.1) and the space pre-order from scratch (Mathlib has none of them), and proves: converse_false (the negative answer, also for the single-inverse form of Definition 1.1); Example 3.1 (n = 3) and Example 2.6 (n = 4) in full, with exact indices, B{GD} nonempty, B{GD} ⊆ A{GD}, A not ⪯s B and A not ≤GD B; the paper's witness A(I - B⁻B) ≠ 0; counterexamples for every n ≥ 3 (the Section 3 Algorithm with t = 2, d = 1); A ≤GD B implies A ⪯s B; Theorem 2.4 (ii) ⇒ (i) for matrices B that have a G-Drazin inverse; and that the index is well defined for every matrix. Not formalized: Wang-Liu's implication (2.6), the existence of G-Drazin inverses for all matrices, Theorems 2.5, 2.10, 2.11. Compiles with no sorry; only propext, Classical.choice and Quot.sound. The result is published; no novelty is claimed.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "references": [
+    "https://doi.org/10.13001/ela.2020.4965",
+    "https://journals.uwyo.edu/index.php/ela/article/view/4965"
+  ],
+  "artifact_file": "artifacts/raidwaleed-g-drazin-converse-counterexample/SOLUTION.md",
+  "proof_file": "artifacts/raidwaleed-g-drazin-converse-counterexample/GDrazinConverse.lean"
+}
