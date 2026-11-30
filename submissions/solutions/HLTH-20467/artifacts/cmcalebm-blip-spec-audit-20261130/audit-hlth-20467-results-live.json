@@ -1,9 +1,9 @@
 {
-  "script_revision": 5,
+  "script_revision": 6,
   "pinned_commit": "b85742e2961a36d117d7f582c92b353e4e8127ad",
   "mode": "live",
-  "fixtures_total": 198,
-  "fixtures_passed": 198,
+  "fixtures_total": 211,
+  "fixtures_passed": 211,
   "fixtures": [
     {
       "name": "pinned_entry_id",
@@ -178,11 +178,19 @@
       "pass": true
     },
     {
-      "name": "rank1_ppv_threshold",
+      "name": "rank1_stretch_ppv_threshold",
       "pass": true
     },
     {
-      "name": "rank1_sensitivity_threshold",
+      "name": "rank1_stretch_sensitivity_threshold",
+      "pass": true
+    },
+    {
+      "name": "rank1_pass_ppv_threshold",
+      "pass": true
+    },
+    {
+      "name": "rank1_pass_sensitivity_threshold",
       "pass": true
     },
     {
@@ -254,7 +262,11 @@
       "pass": true
     },
     {
-      "name": "rank1_thresholds_beat_carrell",
+      "name": "rank1_pass_bar_equals_carrell",
+      "pass": true
+    },
+    {
+      "name": "rank1_stretch_exceeds_carrell",
       "pass": true
     },
     {
@@ -602,6 +614,14 @@
       "pass": true
     },
     {
+      "name": "candidate_pool_fixed_by_benchmark",
+      "pass": true
+    },
+    {
+      "name": "residual_stratum_defined_by_benchmark",
+      "pass": true
+    },
+    {
       "name": "residual_stratum_recorded",
       "pass": true
     },
@@ -795,6 +815,38 @@
     },
     {
       "name": "calibration_stretch_target_named",
+      "pass": true
+    },
+    {
+      "name": "tiered_pass_rule_names_pass_and_stretch",
+      "pass": true
+    },
+    {
+      "name": "tiered_pass_beats_carrell",
+      "pass": true
+    },
+    {
+      "name": "tiered_pass_requires_a_filtered_ci",
+      "pass": true
+    },
+    {
+      "name": "tiered_stretch_in_pass_rule",
+      "pass": true
+    },
+    {
+      "name": "tiered_pass_below_stretch",
+      "pass": true
+    },
+    {
+      "name": "tiered_stretch_above_frontier_max",
+      "pass": true
+    },
+    {
+      "name": "tiered_ratio_criterion_unchanged",
+      "pass": true
+    },
+    {
+      "name": "tiered_sample_size_computed_at_stretch",
       "pass": true
     }
   ],

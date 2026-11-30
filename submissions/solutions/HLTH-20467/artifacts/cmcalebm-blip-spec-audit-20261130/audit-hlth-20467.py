@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit for Unsolved Science HLTH-20467 (spec audit, revision 5).
+"""Audit for Unsolved Science HLTH-20467 (spec audit, revision 6).
 
 Problem: "Critical view of anaphylaxis epidemiology: open questions and new
 perspectives" (Tanno et al., Allergy Asthma Clin Immunol 2018,
@@ -41,8 +41,10 @@ Findings (machine-checked by this script):
   F8. Post-2018 anchors are recorded as verified constants (Pühringer et al.
       2023: pooled 46/100,000 person-years, 95% CI 21-103; +7.4%/year;
       37 distinct definitions across 46 publications).
-  F9. The Rank 1 formalization is recorded as structured data with numeric
-      success thresholds (PPV >= 0.85, sensitivity >= 0.90, patient-to-
+  F9. The Rank 1 formalization is recorded as structured data with a
+      tiered success bar (pass = beat Carrell et al. 2023's externally
+      validated 78% PPV / 56% sensitivity and the A-filtered ICD-9/10
+      baseline; stretch = PPV >= 0.85, sensitivity >= 0.90, patient-to-
       episode ratio error <= 10%) and a named falsifier.
   F10. The source-paper citation is corrected: Allergy Asthma Clin Immunol
       2018;14:12, not 14:7 (PubMed esummary for PMID 29632547 returns
@@ -51,16 +53,20 @@ Findings (machine-checked by this script):
       Epidemiol 2023;192:283-295, DOI 10.1093/aje/kwac182) achieved
       externally validated PPV 78% and sensitivity 56% (development 79% /
       66%) on 516 patients at two Northwest US institutions, 2015-2019.
-      The B1 thresholds (PPV >= 0.85, sensitivity >= 0.90) are justified
-      as beating that externally validated baseline, not as arbitrary
-      numbers; submissions must beat both the ICD-code-only baseline and
-      report against the Carrell baseline.
+      The B1 pass bar is to beat that externally validated baseline
+      (PPV > 0.78, sensitivity > 0.56), with PPV >= 0.85 and sensitivity
+      >= 0.90 as a stretch goal above the Williamson 2026 frontier;
+      submissions must beat both the ICD-code-only baseline and report
+      against the Carrell baseline.
   F12. The Stage 2 sample size is justified by the binomial formula
       n = z^2 p(1-p) / d^2 (z = 1.96, d = 0.05): 139 true cases to
       estimate sensitivity 0.90, 196 predicted positives to estimate PPV
       0.85 (Wilson: 141 and 196). The sample must contain at least 150
       confirmed true cases and at least 200 predicted-positive cases; 300
-      encounters is a floor, sized up until those minimums are met.
+      patients is a floor, sized up until those minimums are met. The
+      n values are computed at the stretch targets (0.90/0.85); the
+      precision requirements for the tiered pass bar are re-computed when
+      the bar is re-set after the coverage audit and pilot.
   F13. MIMIC-IV is a single-center dataset (Beth Israel Deaconess Medical
       Center, Boston); hospital-observed recurrence must not be equated
       with population-wide recurrence, and external validation on a second
@@ -125,6 +131,9 @@ Findings (machine-checked by this script):
       misses. This resolves the IPW positivity assumption — every true case
       in the target population has a nonzero inclusion probability — and
       the residual stratum exposes how many true cases the pool misses.
+      The benchmark (not the submitter) fixes the pre-registered pool and
+      defines the residual stratum, so a submitter cannot cherry-pick a
+      narrow pool that flatters the pool-conditional figure.
   F22. The patient-to-episode ratio criterion cannot pass vacuously: it is
       not evaluable when the holdout contains zero recurrences, and it
       requires at least 10 recurrent patients (patients with >= 2
@@ -143,11 +152,17 @@ Findings (machine-checked by this script):
       second source); anchor_year_group is a patient-entry cohort split
       (a patient-level field in the patients table, one row per
       subject_id); Stage 1 scores against silver labels (ICD codes, not
-      adjudicated gold labels); the 0.85/0.90 targets are calibrated
-      against the Williamson 2026 frontier (F1-optimal PPV 0.52-0.77,
+      adjudicated gold labels); the 0.85/0.90 targets are a stretch goal
+      above the Williamson 2026 frontier (F1-optimal PPV 0.52-0.77,
       sensitivity 0.78-1.00 — no model reached 0.85 and 0.90 together),
       with the inter-rater ceiling stated qualitatively (no numeric kappa
       ceiling is asserted).
+  F26. Revision 5 aligns the success criterion to a tiered bar (pass =
+      beat Carrell 78%/56% and the A-filtered ICD-9/10 baseline; stretch
+      = 0.85/0.90), states that the benchmark fixes the candidate pool,
+      and fixes four PR-body defects (a broken "Prior revisions below"
+      pointer, a named outreach target in a public PR, the PR/script
+      numbering, and repeated change lists across sections).
 
 Manual source-paper findings (NOT machine-checked by this script):
   M1. The paper is a critical review / perspective, not a trial; it proposes no
@@ -193,7 +208,7 @@ import sys
 import urllib.request
 from fractions import Fraction
 
-SCRIPT_REVISION = 5
+SCRIPT_REVISION = 6
 PINNED_COMMIT = "b85742e2961a36d117d7f582c92b353e4e8127ad"
 CATALOG_CITED_BY = 106
 SNAPSHOT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -500,8 +515,11 @@ ADJUDICATION = {
 # required_n_wilson below). The 300-encounter floor is sized up until the
 # minimums are met; it is not a guarantee.
 SAMPLE_SIZE = {
-    "sensitivity_target": 0.90,
-    "ppv_target": 0.85,
+    # Sizing is computed at the stretch targets (0.90 sensitivity, 0.85
+    # PPV); the precision requirements for the tiered pass bar are
+    # re-computed when the bar is re-set after the coverage audit/pilot.
+    "stretch_sensitivity_target": 0.90,
+    "stretch_ppv_target": 0.85,
     "half_width": 0.05,
     "z": 1.96,
     "formula": "n = z^2 p(1-p) / d^2 (normal approximation to the binomial)",
@@ -523,12 +541,18 @@ SAMPLE_SIZE = {
     # the pre-registered candidate pool. The residual stratum samples
     # encounters outside the pool at a low rate to estimate pool misses;
     # without it, cases outside the pool would have inclusion probability
-    # zero and the IPW positivity assumption would fail.
+    # zero and the IPW positivity assumption would fail. Revision 5
+    # (2026-11-30, PR #1991 revision 5): the benchmark — not the
+    # submitter — fixes the pre-registered pool and defines the residual
+    # stratum, so a submitter cannot cherry-pick a narrow pool.
     "sampling_unit": "patient (subject_id cluster); encounters nested within sampled patients",
-    "candidate_pool": "pre-registered before sampling; sensitivity is candidate-pool-conditional",
+    "candidate_pool": ("pre-registered before sampling and fixed by the "
+                       "benchmark, not chosen by the submitter; sensitivity "
+                       "is candidate-pool-conditional"),
     "residual_stratum": ("residual stratum: optional low-rate sample of "
-                         "encounters outside the candidate pool, estimating "
-                         "pool misses (positivity)"),
+                         "encounters outside the candidate pool, defined by "
+                         "the benchmark, estimating pool misses "
+                         "(positivity)"),
     # The patient-to-episode ratio criterion is not evaluable below this
     # many recurrent patients (patients with >= 2 episodes); with zero
     # recurrences it cannot pass vacuously.
@@ -602,19 +626,21 @@ RANK1_SPEC = {
                "least 200 predicted-positive cases are in hand), using the "
                "2024 GA2LEN clinical support tool. Sensitivity is "
                "candidate-pool-conditional: the target population is the "
-               "pre-registered candidate pool, and an optional residual "
-               "stratum samples encounters outside the pool at a low rate "
-               "to estimate pool misses. Reviewers are blinded to model "
-               "outputs and billing ICD codes; a third board-certified "
-               "allergist resolves disagreements"),
+               "pre-registered candidate pool, fixed by the benchmark (not "
+               "chosen by the submitter), and an optional residual stratum "
+               "defined by the benchmark samples encounters outside the "
+               "pool at a low rate to estimate pool misses. Reviewers are "
+               "blinded to model outputs and billing ICD codes; a third "
+               "board-certified allergist resolves disagreements"),
     "estimation": ("IPW / Horvitz-Thompson estimators over the sampling "
                    "strata with patient-clustered (subject_id) bootstrap "
                    "95% CIs; unweighted metrics on a stratified sample are "
                    "biased. Within-patient clustering inflates variance by "
                    "DEFF = 1 + (mbar - 1) * rho. Sensitivity is "
                    "candidate-pool-conditional on the pre-registered "
-                   "candidate pool (residual stratum estimates pool misses, "
-                   "preserving IPW positivity). Stage 2 comparisons use "
+                   "candidate pool, fixed by the benchmark (residual "
+                   "stratum estimates pool misses, preserving IPW "
+                   "positivity). Stage 2 comparisons use "
                    "paired patient-clustered bootstrap differences "
                    "(submission vs baseline, resampled by subject_id)"),
     "scoring_stage1": ("Macro-F1 and Brier/CRPS on episode-vs-follow-up "
@@ -631,8 +657,17 @@ RANK1_SPEC = {
                        "uncoded) and ICD-coded-conditional metrics must be "
                        "reported"),
     "success": {
-        "ppv_min": 0.85,
-        "sensitivity_min": 0.90,
+        # Revision 5 (2026-11-30, PR #1991 revision 5): the success
+        # criterion is tiered. PASS beats the best published externally
+        # validated NLP baseline (Carrell 2023: 78% PPV / 56% sensitivity)
+        # and the A-filtered ICD-9/10 baseline. STRETCH is PPV >= 0.85 and
+        # sensitivity >= 0.90 — above the Williamson 2026 frontier maximum
+        # and likely unrealistic. The sample-size arithmetic is computed at
+        # the stretch targets (see SAMPLE_SIZE).
+        "pass_ppv_min": 0.78,
+        "pass_sensitivity_min": 0.56,
+        "stretch_ppv_min": 0.85,
+        "stretch_sensitivity_min": 0.90,
         "patient_to_episode_ratio_error_max_pct": 10,
         "ratio_metric_min_recurrent_patients": 10,
         "ratio_metric_rule": ("The patient-to-episode ratio criterion is "
@@ -646,11 +681,11 @@ RANK1_SPEC = {
                                "NLP frontier (Williamson et al. 2026: "
                                "F1-optimal PPV 0.52-0.77, sensitivity "
                                "0.78-1.00 — no model reached 0.85 PPV and "
-                               "0.90 sensitivity together): PPV >= 0.85 sits "
-                               "above the frontier maximum (a stretch target, "
-                               "not the current state of the art) while "
-                               "sensitivity >= 0.90 lies inside the frontier "
-                               "sensitivity range. Adjudicator agreement "
+                               "0.90 sensitivity together): the stretch "
+                               "targets (PPV >= 0.85, sensitivity >= 0.90) "
+                               "sit above the frontier maximum, while the "
+                               "pass bar (beat Carrell 78%/56%) sits inside "
+                               "the frontier range. Adjudicator agreement "
                                "imposes a further ceiling on achievable "
                                "sensitivity/PPV; that ceiling is stated "
                                "qualitatively here (no numeric kappa ceiling "
@@ -669,25 +704,27 @@ RANK1_SPEC = {
                                       "strictly exceed it"),
         "beats_nlp_baseline": ("Carrell et al. 2023 NLP+ML (external PPV "
                                "0.78, sensitivity 0.56, conditional on "
-                               "ICD-coded visits); the B1 thresholds are set "
-                               "above the best published externally "
-                               "validated NLP baseline, not arbitrarily"),
+                               "ICD-coded visits); the B1 pass bar is to "
+                               "beat this externally validated baseline, "
+                               "with PPV >= 0.85 and sensitivity >= 0.90 as "
+                               "a stretch goal above the Williamson 2026 "
+                               "frontier"),
         "report_against": ("Direct head-to-head metrics against Carrell et "
                            "al. 2023 (ICD-coded conditional external PPV "
                            "78% / sensitivity 56%) and Hazlehurst et al. "
                            "2024 (all-ED ICD-10-CM sensitivity 62% / PPV "
                            "66%)"),
-        "pass_rule": ("The IPW point estimate must achieve PPV >= 0.85, "
-                      "sensitivity >= 0.90, and <= 10% relative error in the "
-                      "patient-to-episode ratio, with lower 95% "
-                      "cluster-bootstrap CI bounds strictly exceeding the "
-                      "A-filtered ICD-9/10 baseline. The ratio criterion "
-                      "applies only when the holdout is evaluable (>= 10 "
-                      "recurrent patients); with zero recurrences it is not "
-                      "evaluable and cannot pass vacuously. Stage 2 "
-                      "comparisons use paired patient-clustered bootstrap "
-                      "differences (submission vs baseline, resampled by "
-                      "subject_id)"),
+        "pass_rule": ("PASS: the IPW point estimates beat Carrell et al. "
+                      "2023 (PPV > 0.78, sensitivity > 0.56), with the lower "
+                      "95% cluster-bootstrap CI bounds strictly exceeding "
+                      "the A-filtered ICD-9/10 baseline, and <= 10% "
+                      "relative error in the patient-to-episode ratio when "
+                      "the ratio criterion is evaluable (>= 10 recurrent "
+                      "patients; with zero recurrences it is not evaluable "
+                      "and cannot pass vacuously). STRETCH: PPV >= 0.85 and "
+                      "sensitivity >= 0.90. Stage 2 comparisons use paired "
+                      "patient-clustered bootstrap differences (submission "
+                      "vs baseline, resampled by subject_id)"),
     },
     "icd_baseline": ICD_BASELINE,
     "adjudication": ADJUDICATION,
@@ -1226,11 +1263,20 @@ def run_fixture_tests():
           < PUHRINGER_2023["all_ages_per_100k"])
 
     # --- T8: Rank 1 formalization (bookkeeping: thresholds present, sane) ---
+    # Revision 5: the bar is tiered. STRETCH is 0.85/0.90; PASS beats
+    # Carrell (0.78/0.56) and the A-filtered ICD baseline.
     succ = RANK1_SPEC["success"]
-    check("rank1_ppv_threshold", succ["ppv_min"] == 0.85
-          and 0 < succ["ppv_min"] < 1)
-    check("rank1_sensitivity_threshold", succ["sensitivity_min"] == 0.90
-          and 0 < succ["sensitivity_min"] < 1)
+    check("rank1_stretch_ppv_threshold",
+          succ["stretch_ppv_min"] == 0.85
+          and 0 < succ["stretch_ppv_min"] < 1)
+    check("rank1_stretch_sensitivity_threshold",
+          succ["stretch_sensitivity_min"] == 0.90
+          and 0 < succ["stretch_sensitivity_min"] < 1)
+    check("rank1_pass_ppv_threshold", succ["pass_ppv_min"] == 0.78
+          and 0 < succ["pass_ppv_min"] < 1)
+    check("rank1_pass_sensitivity_threshold",
+          succ["pass_sensitivity_min"] == 0.56
+          and 0 < succ["pass_sensitivity_min"] < 1)
     check("rank1_ratio_error_bound", succ["patient_to_episode_ratio_error_max_pct"] == 10
           and succ["patient_to_episode_ratio_error_max_pct"] > 0)
     check("rank1_stage1_data_named", bool(RANK1_SPEC["stage1_data"]))
@@ -1275,9 +1321,15 @@ def run_fixture_tests():
           <= CARRELL_2023["development_ppv"]
           and CARRELL_2023["external_sensitivity"]
           <= CARRELL_2023["development_sensitivity"])
-    check("rank1_thresholds_beat_carrell",
-          succ["ppv_min"] > CARRELL_2023["external_ppv"]
-          and succ["sensitivity_min"]
+    # Revision 5: the pass bar IS Carrell's externally validated figures
+    # (beat them to pass); the stretch targets sit above them.
+    check("rank1_pass_bar_equals_carrell",
+          succ["pass_ppv_min"] == CARRELL_2023["external_ppv"]
+          and succ["pass_sensitivity_min"]
+          == CARRELL_2023["external_sensitivity"])
+    check("rank1_stretch_exceeds_carrell",
+          succ["stretch_ppv_min"] > CARRELL_2023["external_ppv"]
+          and succ["stretch_sensitivity_min"]
           > CARRELL_2023["external_sensitivity"])
     check("rank1_nlp_baseline_recorded",
           "Carrell" in succ["beats_nlp_baseline"])
@@ -1581,6 +1633,15 @@ def run_fixture_tests():
     check("candidate_pool_preregistered",
           "pre-registered" in SAMPLE_SIZE["candidate_pool"]
           and "candidate-pool-conditional" in SAMPLE_SIZE["candidate_pool"])
+    # Revision 5: the benchmark fixes the pool; the submitter cannot
+    # cherry-pick a narrow pool that flatters the pool-conditional figure.
+    check("candidate_pool_fixed_by_benchmark",
+          "fixed by the benchmark" in SAMPLE_SIZE["candidate_pool"]
+          and "not chosen by the submitter" in SAMPLE_SIZE["candidate_pool"]
+          and "fixed by the benchmark" in RANK1_SPEC["stage2"]
+          and "fixed by the benchmark" in RANK1_SPEC["estimation"])
+    check("residual_stratum_defined_by_benchmark",
+          "defined by the benchmark" in SAMPLE_SIZE["residual_stratum"])
     check("residual_stratum_recorded",
           "residual stratum" in SAMPLE_SIZE["residual_stratum"]
           and "positivity" in SAMPLE_SIZE["residual_stratum"])
@@ -1759,11 +1820,12 @@ def run_fixture_tests():
     check("mimic_notes_silver_labels_recorded",
           "silver labels" in MIMIC_ED_NOTES["stage1_labels"])
     check("calibration_ppv_above_frontier_max",
-          RANK1_SPEC["success"]["ppv_min"] > WILLIAMSON_2026["ppv_high"]
+          RANK1_SPEC["success"]["stretch_ppv_min"]
+          > WILLIAMSON_2026["ppv_high"]
           and WILLIAMSON_2026["ppv_high"] == 0.77)
     check("calibration_sensitivity_inside_frontier_range",
           WILLIAMSON_2026["sensitivity_low"]
-          <= RANK1_SPEC["success"]["sensitivity_min"]
+          <= RANK1_SPEC["success"]["stretch_sensitivity_min"]
           <= WILLIAMSON_2026["sensitivity_high"])
     check("calibration_no_model_reached_both",
           WILLIAMSON_2026["ppv_high"] < 0.85
@@ -1776,6 +1838,42 @@ def run_fixture_tests():
           in RANK1_SPEC["success"]["target_calibration"])
     check("calibration_stretch_target_named",
           "stretch target" in RANK1_SPEC["success"]["target_calibration"])
+
+    # --- T26: tiered success bar (Revision 5) ---
+    # PASS beats Carrell and the A-filtered ICD baseline; STRETCH is
+    # 0.85/0.90. The ratio criterion is unchanged (<= 10% error, evaluable
+    # only at >= 10 recurrent patients).
+    check("tiered_pass_rule_names_pass_and_stretch",
+          "PASS:" in RANK1_SPEC["success"]["pass_rule"]
+          and "STRETCH:" in RANK1_SPEC["success"]["pass_rule"])
+    check("tiered_pass_beats_carrell",
+          "0.78" in RANK1_SPEC["success"]["pass_rule"]
+          and "0.56" in RANK1_SPEC["success"]["pass_rule"]
+          and "Carrell" in RANK1_SPEC["success"]["pass_rule"])
+    check("tiered_pass_requires_a_filtered_ci",
+          "A-filtered" in RANK1_SPEC["success"]["pass_rule"]
+          and "strictly exceed" in RANK1_SPEC["success"]["pass_rule"])
+    check("tiered_stretch_in_pass_rule",
+          "0.85" in RANK1_SPEC["success"]["pass_rule"]
+          and "0.90" in RANK1_SPEC["success"]["pass_rule"])
+    check("tiered_pass_below_stretch",
+          RANK1_SPEC["success"]["pass_ppv_min"]
+          < RANK1_SPEC["success"]["stretch_ppv_min"]
+          and RANK1_SPEC["success"]["pass_sensitivity_min"]
+          < RANK1_SPEC["success"]["stretch_sensitivity_min"])
+    check("tiered_stretch_above_frontier_max",
+          RANK1_SPEC["success"]["stretch_ppv_min"]
+          > WILLIAMSON_2026["ppv_high"]
+          and RANK1_SPEC["success"]["stretch_sensitivity_min"]
+          <= WILLIAMSON_2026["sensitivity_high"])
+    check("tiered_ratio_criterion_unchanged",
+          RANK1_SPEC["success"]["patient_to_episode_ratio_error_max_pct"]
+          == 10
+          and RANK1_SPEC["success"]["ratio_metric_min_recurrent_patients"]
+          == 10)
+    check("tiered_sample_size_computed_at_stretch",
+          SAMPLE_SIZE["stretch_sensitivity_target"] == 0.90
+          and SAMPLE_SIZE["stretch_ppv_target"] == 0.85)
 
     return results
 
