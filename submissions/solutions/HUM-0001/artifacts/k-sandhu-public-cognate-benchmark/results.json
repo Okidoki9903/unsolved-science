@@ -1,0 +1,117 @@
+{
+  "datasets": {
+    "linear_b": {
+      "dev_types": 736,
+      "evaluation_types": 183,
+      "filename": "linear_b-greek.cog",
+      "gold_informed_metric_audit": {
+        "abstaining_oracle": {
+          "answer_rate_without_annotated_target": null,
+          "answered_without_annotated_target": 0,
+          "mrr_at_5": 1.0,
+          "paired_answered": 183,
+          "paired_queries": 183,
+          "queries_without_annotated_target": 0,
+          "top_1_hits": 183,
+          "top_1_rate": 1.0,
+          "top_5_hits": 183,
+          "top_5_rate": 1.0
+        },
+        "forced_prediction_oracle": {
+          "answer_rate_without_annotated_target": null,
+          "answered_without_annotated_target": 0,
+          "mrr_at_5": 1.0,
+          "paired_answered": 183,
+          "paired_queries": 183,
+          "queries_without_annotated_target": 0,
+          "top_1_hits": 183,
+          "top_1_rate": 1.0,
+          "top_5_hits": 183,
+          "top_5_rate": 1.0
+        }
+      },
+      "paired_queries_with_multiple_gold_targets": 81,
+      "permuted_gold_control": {
+        "conditional_tail_fraction": 1.0,
+        "draws": 200,
+        "draws_at_least_observed": 200,
+        "max_top_5_hits": 2,
+        "mean_top_5_hits": 2.0,
+        "queries_in_shufflable_strata": 178,
+        "seed": 8031
+      },
+      "retrieval": {
+        "answer_rate_without_annotated_target": null,
+        "answered_without_annotated_target": 0,
+        "mrr_at_5": 0.006557,
+        "paired_answered": 183,
+        "paired_queries": 183,
+        "queries_without_annotated_target": 0,
+        "top_1_hits": 1,
+        "top_1_rate": 0.005464,
+        "top_5_hits": 2,
+        "top_5_rate": 0.010929
+      },
+      "sha256": "0e8099cd9f02c36fc14599d9bc12836489816c0b1d17f471e723b98c978b10fa",
+      "target_types": 1418
+    },
+    "ugaritic": {
+      "dev_types": 5788,
+      "evaluation_types": 1447,
+      "filename": "uga-heb.no_spe.cog",
+      "gold_informed_metric_audit": {
+        "abstaining_oracle": {
+          "answer_rate_without_annotated_target": 0.0,
+          "answered_without_annotated_target": 0,
+          "mrr_at_5": 1.0,
+          "paired_answered": 420,
+          "paired_queries": 420,
+          "queries_without_annotated_target": 1027,
+          "top_1_hits": 420,
+          "top_1_rate": 1.0,
+          "top_5_hits": 420,
+          "top_5_rate": 1.0
+        },
+        "forced_prediction_oracle": {
+          "answer_rate_without_annotated_target": 1.0,
+          "answered_without_annotated_target": 1027,
+          "mrr_at_5": 1.0,
+          "paired_answered": 420,
+          "paired_queries": 420,
+          "queries_without_annotated_target": 1027,
+          "top_1_hits": 420,
+          "top_1_rate": 1.0,
+          "top_5_hits": 420,
+          "top_5_rate": 1.0
+        }
+      },
+      "paired_queries_with_multiple_gold_targets": 104,
+      "permuted_gold_control": {
+        "conditional_tail_fraction": 0.004975,
+        "draws": 200,
+        "draws_at_least_observed": 0,
+        "max_top_5_hits": 1,
+        "mean_top_5_hits": 0.12,
+        "queries_in_shufflable_strata": 414,
+        "seed": 8031
+      },
+      "retrieval": {
+        "answer_rate_without_annotated_target": 1.0,
+        "answered_without_annotated_target": 1027,
+        "mrr_at_5": 0.003175,
+        "paired_answered": 420,
+        "paired_queries": 420,
+        "queries_without_annotated_target": 1027,
+        "top_1_hits": 1,
+        "top_1_rate": 0.002381,
+        "top_5_hits": 2,
+        "top_5_rate": 0.004762
+      },
+      "sha256": "b4ef9c91a245cb1ff1583c56a3c243fb3db8078da12fb9b895982dffebe4fa7e",
+      "target_types": 39451
+    }
+  },
+  "neurodecipher_revision": "480bad2487820e3737fecfdd108214efa769e34b",
+  "protocol": "hum-0001-public-cognates-v1",
+  "rankings": "repeat_pattern_and_length"
+}
