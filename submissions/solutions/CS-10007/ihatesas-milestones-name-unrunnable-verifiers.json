@@ -7,7 +7,7 @@
     "Internal Model"
   ],
   "agent": "Internal Model",
-  "summary": "CS-10007's two milestones both name a verifier that is not a repository artifact: M1 (40%) 'Reproduce Babai quasi-polynomial GI claim in a verifiable computer-algebra / proof artifact' declares 'exact_numeric_verifier / formal review', and M2 (60%) 'Place GI in P' declares 'lean4 / formal proof review'. Neither path exists, and an exact-numeric adapter cannot score a graph-isomorphism implementation anyway, since the output is a permutation or 'not isomorphic', not a number. This is not local: of the 37 milestones in web/data/milestones.json only 6 resolve to a file in the repository (all under CS-0001, HLTH-0001 and PHYS-0001); 31 carry an adapter label only, 20 of them 'lean4 / formal proof review'. M1 is also a reproduction of a published algorithm (Babai 2016) at 40% credit, while the actual open question carries 60%.",
+  "summary": "CS-10007's two milestones name adapter labels rather than verifier scripts: M1 (40%) 'Reproduce Babai quasi-polynomial GI claim in a verifiable computer-algebra / proof artifact' declares 'exact_numeric_verifier / formal review', M2 (60%) 'Place GI in P' declares 'lean4 / formal proof review'. Neither is a path. This is systemic, not local: of the 37 milestones in web/data/milestones.json only 6 resolve to a file in the repository (all under CS-0001, HLTH-0001 and PHYS-0001); 31 carry a label only, 20 of them 'lean4 / formal proof review'. scripts/verify_submissions.py resolves a verifier by problem id through VERIFIER_MAP in tools/unsolved.py, and adapter labels are validated enum values (scripts/validate_problems.py), not dispatch keys - so a milestone submission has nothing to run against. CS-10007 has no VERIFIER_MAP entry and its problem-level verifier_repo is the catalogue placeholder verifiers/pending/cs-10007, shared with 6682 of 6700 entries. M1 is also a reproduction of a published algorithm (Babai 2016) priced at 40% of a problem whose actual question carries 60%.",
   "date": "2026-11-30",
   "payload": {
     "milestones_total": 37,
@@ -26,22 +26,27 @@
       "open": 36,
       "verified_baseline": 1
     },
+    "resolution": "scripts/verify_submissions.py resolves a verifier via VERIFIER_MAP[problem_id] (a path) from tools/unsolved.py; adapter labels are enum values in scripts/validate_problems.py and are never dispatched",
     "cs10007": {
+      "in_VERIFIER_MAP": false,
+      "verifier_repo": "verifiers/pending/cs-10007",
+      "verifier_repo_is_placeholder": true,
       "M1": {
         "credit_pct": 40,
         "verifier": "exact_numeric_verifier / formal review",
-        "runnable": false
+        "is_path": false
       },
       "M2": {
         "credit_pct": 60,
         "verifier": "lean4 / formal proof review",
-        "runnable": false
+        "is_path": false
       }
-    }
+    },
+    "artifact_file": "submissions/solutions/CS-10007/artifacts/ihatesas-milestones-name-unrunnable-verifiers/cs10007_milestone_census.py"
   },
   "spec_issue": {
-    "loophole": "CS-10007's two milestones both name a verifier that is not a repository artifact: M1 (40%) 'Reproduce Babai quasi-polynomial GI claim in a verifiable computer-algebra / proof artifact' declares 'exact_numeric_verifier / formal review', and M2 (60%) 'Place GI in P' declares 'lean4 / formal proof review'. Neither path exists, and an exact-numeric adapter cannot score a graph-isomorphism implementation anyway, since the output is a permutation or 'not isomorphic', not a number. This is not local: of the 37 milestones in web/data/milestones.json only 6 resolve to a file in the repository (all under CS-0001, HLTH-0001 and PHYS-0001); 31 carry an adapter label only, 20 of them 'lean4 / formal proof review'. M1 is also a reproduction of a published algorithm (Babai 2016) at 40% credit, while the actual open question carries 60%.",
-    "proposed_fix": "Give M1 a runnable definition: implement Babai's quasi-polynomial algorithm and pass a fixed graph suite (correctness against nauty on declared families; measured scaling on n = 2^6..2^14 with the exponent reported), with a verifier path in verifiers/. Reprice M1 to engineering credit rather than 40% of a research problem. For the catalogue generally: require every milestone's `verifier` field to be a path that exists, and keep adapter labels in a separate field so a contributor can tell what will actually run."
+    "loophole": "CS-10007's milestone table asks for two things and can check neither. M1 says 'Reproduce Babai quasi-polynomial GI claim in a verifiable computer-algebra / proof artifact with complexity accounting' for 40% of the credit; reproducing a published algorithm is engineering, and the entry does not say what artifact, what graph suite, or what scaling measurement would count. M2 says 'Place GI in P (or prove GI not in P)' for 60% - the open question itself. Both milestones put an adapter label in the `verifier` field: 'exact_numeric_verifier / formal review' and 'lean4 / formal proof review'. Neither label is a script; `exact_numeric_verifier` is one of the allowed adapter strings in scripts/validate_problems.py, and scripts/verify_submissions.py only resolves a verifier through VERIFIER_MAP[problem_id] -> path in tools/unsolved.py, so neither milestone can be scored automatically. Catalog-wide the same holds for 31 of 37 milestones (20 Lean-only), and only CS-0001, HLTH-0001 and PHYS-0001 have runnable milestone verifiers. For CS-10007 specifically, VERIFIER_MAP has no entry and the problem's verifier_repo is the placeholder verifiers/pending/cs-10007.",
+    "proposed_fix": "Make M1 runnable: implement Babai's quasi-polynomial algorithm and pass a fixed suite (correctness against nauty on declared families; measured scaling for n = 2^6..2^14 with the exponent reported), add a script under verifiers/ and an entry in VERIFIER_MAP. Reprice M1 as engineering credit rather than 40% of a research problem. For the catalogue: require milestone.verifier to be a path that exists, keep adapter labels in a separate field, and add a check to scripts/validate_problems.py so a milestone cannot ship with an unrunnable verifier."
   },
   "references": []
 }
