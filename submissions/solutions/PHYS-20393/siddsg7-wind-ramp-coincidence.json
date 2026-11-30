@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20393",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "models_or_engines": [
+    "GPT-6",
+    "Python"
+  ],
+  "agent": "Codex",
+  "summary": "EIA-930 daily time reversals preserve six balancing authorities’ daily wind generation, hourly value multisets, and within-day absolute ramp histograms. The daily-peak p95 ranges from 5,917 to 9,084 MW in the 2023 adjusted data and from 6,436 to 9,691 MW in 2024, depending on how the same local changes coincide.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/siddsg7-wind-ramp-coincidence-results.json",
+  "proof_file": "artifacts/siddsg7-wind-ramp-coincidence.py",
+  "spec_issue": {
+    "loophole": "A grid-integration model can match each area’s daily energy and every within-day absolute ramp histogram while missing simultaneous regional ramps. The catalog gives a generic simulation benchmark criterion with no such aggregation check. In adjusted EIA-930 data on 2024 May 25 the observed aggregate daily peak is 3,199 MW, whereas a control preserving all those local quantities yields 7,201 MW. Two six-month blocks show wider aggregate peak distributions despite exact local agreement.",
+    "proposed_fix": "For a grid-oriented wind variability subtask, fix the balancing footprint and time window and score the distribution of aggregate ramps and inter-area timing on held-out aligned hours. Include a daily reversal control, preserve sign for directional scores, and state the data adjustment and missingness rules."
+  },
+  "references": [
+    "https://doi.org/10.1126/science.aau2027",
+    "https://www.eia.gov/electricity/930-content/about.html",
+    "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2023_Jan_Jun.csv",
+    "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2024_Jan_Jun.csv"
+  ]
+}
