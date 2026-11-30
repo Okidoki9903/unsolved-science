@@ -200,6 +200,17 @@ Findings (machine-checked by this script):
       verification-tier reclassification and deduplication, an AnaBench
       version-label alignment, an encounter-level n_eff clarification,
       a tightened positivity statement, and formatting fixes).
+  F29. Revision 9 (2026-11-30): corrects the ATIH misattribution. The
+      France ATIH pilot is a general PMSI MCO double-coding pilot (12
+      mixed facilities — 4 CHU, 6 CH, 1 ESPIC, 1 EBL — across 8 regions,
+      each committing 500-1,000 doubly coded stays; collection from
+      September 15, 2025), not an anaphylaxis-specific pilot; Boussat et
+      al.'s "10 major university hospitals, ~10,000 stays" were
+      pre-selection estimates from the original December 2024 call. The
+      pilot is dropped from Rank 2's logistical gate, which now states
+      only that no public anaphylaxis-specific ICD-11 dataset exists.
+      Primary sources: ATIH pilot page and call for applications (both
+      read 2026-11-30).
 
 Manual source-paper findings (NOT machine-checked by this script):
   M1. The paper is a critical review / perspective, not a trial; it proposes no
@@ -245,7 +256,7 @@ import sys
 import urllib.request
 from fractions import Fraction
 
-SCRIPT_REVISION = 8
+SCRIPT_REVISION = 9
 PINNED_COMMIT = "b85742e2961a36d117d7f582c92b353e4e8127ad"
 CATALOG_CITED_BY = 106
 SNAPSHOT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -860,6 +871,22 @@ RANK1_SPEC = {
                         "scientific falsifiers can invalidate the benchmark."),
 }
 
+# Revision 9 (2026-11-30): corrected ATIH pilot facts, verified against
+# primary sources (ATIH pilot page and call for applications, both read
+# 2026-11-30). The pilot is a general PMSI MCO double-coding pilot, NOT
+# an anaphylaxis-specific pilot, and is dropped from Rank 2's gate.
+ATIH_PILOT_CORRECTION = {
+    "facilities_selected": 12,
+    "facility_mix": {"CHU": 4, "CH": 6, "ESPIC": 1, "EBL": 1},
+    "regions": 8,
+    "stays_per_facility_min": 500,
+    "stays_per_facility_max": 1000,
+    "collection_start": "2025-09-15",
+    "scope": "general PMSI MCO double-coding (medicine, surgery, obstetrics)",
+    "anaphylaxis_specific": False,
+    "boussat_figures_are_pre_selection_estimates": True,
+}
+
 RANK2_SPEC = {
     "task": ("ICD-11 (4A84 + severity extension) coding validation against "
              "chart-reviewed ground truth"),
@@ -868,9 +895,13 @@ RANK2_SPEC = {
     # not a falsifier — gates block execution, they do not falsify the
     # science. The scientific falsifier is now adjudicator agreement on
     # 4A84 subcodes/severity postcoordination, or NLP failing to beat the
-    # automated WHO crosswalk. The no-public-dataset point and the ATIH
-    # pilot's replacement-commentary source are logistical gates. The falsifier field
-    # is kept as the scientific falsifier for backward compatibility.
+    # automated WHO crosswalk. The falsifier field is kept as the
+    # scientific falsifier for backward compatibility.
+    # Revision 9 (2026-11-30): the France ATIH pilot is dropped from the
+    # logistical gate — it is a general PMSI MCO double-coding pilot, not
+    # an anaphylaxis-specific pilot, so it cannot serve as Rank 2's data
+    # source. The gate now states only that no public anaphylaxis-specific
+    # ICD-11 dataset exists.
     "falsifier": ("Blinded dual-adjudicator inter-rater agreement on "
                   "ICD-11 4A84 subcodes and severity postcoordination falls "
                   "below kappa < 0.60 on retrospective EHR charts, or "
@@ -887,13 +918,10 @@ RANK2_SPEC = {
     "logistical_gate": ("No publicly accessible real-world EHR dataset "
                         "natively coded in ICD-11 exists today (only 14 "
                         "countries report ICD-11 data; major academic "
-                        "systems are still piloting through ~2030), so Stage "
-                        "2 ground truth depends on a bespoke hospital "
-                        "partnership. The only named pilot (France ATIH "
-                        "10-hospital double-coding, ~10,000 stays) is "
-                        "reported in a replacement commentary (PMC12208713, replacing "
-                        "retracted qxaf037), so it still needs a primary "
-                        "ATIH source before it is treated as established."),
+                        "systems are still piloting through ~2030), and no "
+                        "public anaphylaxis-specific ICD-11 dataset exists, "
+                        "so Stage 2 ground truth depends on a bespoke "
+                        "hospital partnership."),
 }
 
 RANK3_SPEC = {
@@ -1941,8 +1969,12 @@ def run_fixture_tests():
     # execution, they do not falsify the science. The scientific falsifier
     # is now adjudicator agreement on 4A84 subcodes/severity
     # postcoordination (kappa < 0.60) or NLP failing to beat the automated
-    # WHO ICD-10-to-ICD-11 crosswalk. The no-public-dataset point and the
-    # ATIH pilot's replacement-commentary source are logistical gates.
+    # WHO ICD-10-to-ICD-11 crosswalk. The no-public-dataset point is a
+    # logistical gate.
+    # Revision 9: the France ATIH pilot is dropped from the gate — it is a
+    # general PMSI MCO double-coding pilot, not an anaphylaxis-specific
+    # pilot, so it cannot serve as Rank 2's data source. The corrected
+    # ATIH facts are recorded in ATIH_PILOT_CORRECTION and checked here.
     check("rank2_falsifier_is_scientific",
           RANK2_SPEC["falsifier"] == RANK2_SPEC["scientific_falsifier"]
           and "kappa < 0.60" in RANK2_SPEC["falsifier"]
@@ -1950,20 +1982,29 @@ def run_fixture_tests():
           and "crosswalk" in RANK2_SPEC["falsifier"])
     check("rank2_falsifier_not_a_data_gap",
           "No publicly accessible" not in RANK2_SPEC["falsifier"])
-    check("rank2_logistical_gate_is_data_gap_and_atih",
+    check("rank2_logistical_gate_is_data_gap_no_atih",
           "No publicly accessible" in RANK2_SPEC["logistical_gate"]
           and "natively coded in ICD-11" in RANK2_SPEC["logistical_gate"]
-          and "ATIH" in RANK2_SPEC["logistical_gate"]
-          and "primary ATIH source" in RANK2_SPEC["logistical_gate"])
+          and "anaphylaxis-specific" in RANK2_SPEC["logistical_gate"]
+          and "ATIH" not in RANK2_SPEC["logistical_gate"]
+          and "10-hospital" not in RANK2_SPEC["logistical_gate"]
+          and "10,000" not in RANK2_SPEC["logistical_gate"])
     check("rank2_gate_not_in_falsifier",
           "ATIH" not in RANK2_SPEC["scientific_falsifier"]
           and "retracted" not in RANK2_SPEC["scientific_falsifier"])
-    check("rank2_gate_names_replacement_commentary",
-          "replacement commentary" in RANK2_SPEC["logistical_gate"]
-          and "PMC12208713" in RANK2_SPEC["logistical_gate"]
-          and "qxaf037" in RANK2_SPEC["logistical_gate"]
-          and "marked retracted and replaced"
-          not in RANK2_SPEC["logistical_gate"])
+    check("rank2_gate_corrected_atih_facts",
+          ATIH_PILOT_CORRECTION["facilities_selected"] == 12
+          and sum(ATIH_PILOT_CORRECTION["facility_mix"].values()) == 12
+          and ATIH_PILOT_CORRECTION["facility_mix"]["CHU"] == 4
+          and ATIH_PILOT_CORRECTION["facility_mix"]["CH"] == 6
+          and ATIH_PILOT_CORRECTION["regions"] == 8
+          and ATIH_PILOT_CORRECTION["stays_per_facility_min"] == 500
+          and ATIH_PILOT_CORRECTION["stays_per_facility_max"] == 1000
+          and ATIH_PILOT_CORRECTION["collection_start"] == "2025-09-15"
+          and "general PMSI MCO" in ATIH_PILOT_CORRECTION["scope"]
+          and ATIH_PILOT_CORRECTION["anaphylaxis_specific"] is False
+          and ATIH_PILOT_CORRECTION[
+              "boussat_figures_are_pre_selection_estimates"] is True)
     check("rank2_falsifier_still_present",
           bool(RANK2_SPEC["falsifier"]))
 
