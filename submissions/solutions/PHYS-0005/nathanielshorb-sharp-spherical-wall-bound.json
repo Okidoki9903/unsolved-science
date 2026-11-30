@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "problem_id": "PHYS-0005",
-  "contribution_type": "solution",
+  "contribution_type": "reduction",
   "github_handle": "NathanielShorb",
   "models_or_engines": [
     "GPT-5",
@@ -39,5 +39,9 @@
     ]
   },
   "artifact_file": "artifacts/nathanielshorb-sharp-spherical-wall-bound/phys0005_sharp_wall_bound.py",
-  "proof_file": "artifacts/nathanielshorb-sharp-spherical-wall-bound/PHYS0005SharpWall.lean"
+  "proof_file": "artifacts/nathanielshorb-sharp-spherical-wall-bound/PHYS0005SharpWall.lean",
+  "reduction": {
+    "target": "Sharp finite-wall energy bound for the spherical constant-speed Alcubierre ansatz",
+    "argument": "For a spherical shape f(r), angular integration of the exact Eulerian density reduces the total energy to E=-(v^2/12) I with I=integral_R^S r^2 f'(r)^2 dr. Completing the weighted square with C=R*S/(S-R) reduces the physical optimization to I-C=integral_R^S r^2(f'(r)+C/r^2)^2 dr>=0. The endpoint data f(R)=1 and f(S)=0 supply the cross term. Equality uniquely requires f'=-C/r^2; global C1 matching to constant core and exterior excludes that derivative jump, so every smooth compact wall satisfies the strict energy bound while an explicit C1 sequence proves the constant is sharp."
+  }
 }
