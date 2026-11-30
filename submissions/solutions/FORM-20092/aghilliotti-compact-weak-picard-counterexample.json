@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20092",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Disproves Open question 2D. A continuous map of the compact square has its fixed set as the intersection of its iterated images, yet no topologically equivalent scalar metric makes its successive orbit steps contract geometrically.",
+  "payload": {
+    "source_question": "Rus, Petruşel and Şerban, Fixed Point Theory 7 (2006), p. 19, Open question 2D. Can every continuous self-map of a compact K-metric space whose iterated-image intersection is its fixed point set be equipped with a topologically equivalent K-metric having a power-decaying positive linear bound on successive orbit steps?",
+    "scope": "Full negative answer to the universal fixed-K question by choosing the scalar cone K=R_{≥0}, as allowed in the source. This concerns only Open question 2D.",
+    "counterexample": "On X=[0,1]^2 apply A(x,y)=((x+y)/(1+y),y/(1+y)). Its iterated-image intersection is its fixed bottom edge. The points (0,1/k) converge to (0,0) while their kth iterates converge to (1/2,0). A topologically equivalent scalar metric with the requested step estimate would force both limits to be (0,0).",
+    "verification": "Lean theorem WeakPicard2D.counterexample checks compactness, continuity, the exact intersection identity and impossibility for any MetricSpace inducing the square topology and any positive real-linear S whose powers tend to zero at 1. The latter is weaker than the source requirement on S.",
+    "prior_scope": "Rus (1993) and Petruşel–Rus–Şerban (2013) are credited for constructing metrics with no topology requirement or with the singleton fixed set hypothesis. The solution also compares earlier and later remetrization and equicontinuity results."
+  },
+  "artifact_file": "artifacts/aghilliotti-compact-weak-picard-counterexample/proof.md",
+  "proof_file": "artifacts/aghilliotti-compact-weak-picard-counterexample/ReMetric.lean",
+  "references": [
+    "https://www.math.ubbcluj.ro/~nodeacj/download.php?f=061rus.pdf",
+    "https://www.kurims.kyoto-u.ac.jp/EMIS/journals/CMUC/pdf/cmuc9304/rus.pdf",
+    "https://www.academia.edu/106362497/The_role_of_equivalent_metrics_in_fixed_point_theory",
+    "https://doi.org/10.15388/namc.2026.31.47703",
+    "https://arxiv.org/abs/2605.30923"
+  ]
+}
