@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21137",
+  "contribution_type": "spec_audit",
+  "github_handle": "StartupBros",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5",
+    "python3 standard library"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit of FORM-21137 (G. Alpan and A. Goncharov, 'Some open problems concerning orthogonal polynomials on fractals and related questions', arXiv:1612.00862). Their Problem 3, posed by A. Volberg, asks for a compact set K on the line whose Green function with pole at infinity is two-sided Holder: C1 d^alpha <= g(z) <= C2 d^alpha for d = dist(z, K) small. It is answered yes by D. David, C. Jeznach and A. Julia (arXiv:2303.02055, Theorem 1.1): for every dimension delta below a threshold there is a compact Ahlfors regular K of dimension delta (contained in a line when delta < 0.249) with two-sided bound dist^delta for the Green function; the paper proves the pole-at-infinity version first. It also realises the power-modulus case of Problem 2, of which Problem 3 is the Holder instance. General-modulus Problems 1 and 2 (Problem 1 needs an upper Holder bound the theorem does not state) and Problems 4-11 are untouched. The script fetches both papers and checks every quoted passage verbatim.",
+  "date": "2026-11-30",
+  "references": [
+    "https://arxiv.org/abs/1612.00862",
+    "https://arxiv.org/abs/2303.02055"
+  ],
+  "artifact_file": "artifacts/startupbros-green-function-holder-cantor-set-answered/fetch_and_quote_form21137.py",
+  "spec_issue": {
+    "loophole": "The card lists the whole 11-problem Alpan-Goncharov list as one open frontier with no formal statement, although its Problem 3 ('Find a compact set K on the line such that for some alpha > 0 and constants C1, C2, if delta = dist(z, K) is small enough then C1 delta^alpha <= g(z) <= C2 delta^alpha', 'posed by A. Volberg on his seminar') has an affirmative answer in print. David-Jeznach-Julia, arXiv:2303.02055, Theorem 1.1: 'There exists delta_M in (0, 1] such that for delta in (0, delta_M), there exists a compact Ahlfors regular set K of dimension delta' whose Green function satisfies C^-1 dist(y, K)^delta <= G(y) <= C dist(y, K)^delta near K, and 'if delta is smaller than a certain delta_1 in (0, 1/2) the set K can be contained in a line' (they prove delta_1 = 0.249). The paper states the theorem for a finite pole but notes 'the analogous result with a pole at infinity follows, and in fact this is what we will prove first', so alpha = delta works in Problem 3. Hence the power-modulus case omega(t) = t^alpha of Problem 2 (pointwise bounds on g) is also realised (for alpha below delta_M in the plane, below 0.249 on the line; on the line no alpha above 1/2 is possible, as Problem 3's own text notes). Anyone attacking Problem 3 or a power modulus in Problem 2 would repeat this construction. What is not answered: Problem 1 (the modulus of continuity of g, which also needs an upper Holder estimate) and Problem 2 for a general modulus, power moduli with alpha in [0.249, 1/2] on the line, and Problems 4-11.",
+    "proposed_fix": "Mark Problem 3 resolved (and the power-modulus instance of Problem 2) by David-Jeznach-Julia, arXiv:2303.02055, Theorem 1.1 (Ahlfors regular Cantor sets, on a line for small dimension, with g ~ dist^delta, pole at infinity proved in their Section 3), crediting them and Volberg for the question. Restate the open content as: (i) Problem 1, and Problem 2 for a prescribed general modulus omega, in particular other moduli such as omega(t) = 1/log(1/t)^beta or omega(t) = t^alpha for alpha in [0.249, 1/2] on the line; and (ii) Problems 4-11, each given its own item with a formal statement and an exact pass condition (the present card has neither)."
+  }
+}
