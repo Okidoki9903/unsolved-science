@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20170",
+  "contribution_type": "spec_audit",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "The entry has no mathematical statement, and the one recoverable from the source abstract (global convergence of PRP and BFGS for nonconvex functions under the weak Wolfe-Powell line search) is described by that abstract as already settled negatively; the paper proposes different, projected methods. Lean 4 proof that the PRP half is not even well posed without a descent safeguard: for q(x) = ||x||^2/2 on any nonzero inner product space, all 0 < delta < 1/2, delta < sigma < 1 and every nonzero start, an admissible first step leads to a nonstationary point whose PRP direction is an ascent direction with no admissible step. Also proved: in dimension one every descent method with WWP steps has inf |f'(x_k)| = 0 for differentiable f bounded below with continuous derivative, convex or not, so a well-posed target must fix the dimension and the descent property. The article body is paywalled and was not read; no claim is made about its theorems. PRP ascent directions are known (Gilbert-Nocedal 1992).",
+  "artifact_file": "artifacts/unbowedgod-prp-wwp-breakdown-lean4/AUDIT.md",
+  "proof_file": "artifacts/unbowedgod-prp-wwp-breakdown-lean4/PrpWolfe.lean",
+  "spec_issue": {
+    "loophole": "The entry asks for a proof about 'two open problems' that it never states. Read from the source abstract they are the global convergence of the Polak-Ribiere-Polyak method and of BFGS for nonconvex functions under the weak Wolfe-Powell line search. (1) The abstract itself says both fail, even under exact line search, so the target is already settled. (2) The PRP target is not well posed: with an arbitrary admissible WWP step the method has no second iterate already for ||x||^2/2, from every nonzero start and for all 0 < delta < 1/2, delta < sigma < 1 (PrpWolfe.prp_breakdown, PrpWolfe.no_run). Anyone can therefore 'refute' or, by silently assuming descent, 'prove' the cataloged claim. (3) In dimension one the claim is true for every descent method and every differentiable f bounded below with continuous derivative (PrpWolfe.one_dim_convergence), so an unspecified dimension is another loophole. (4) The paper's projected algorithms are different methods, so a convergence proof for them does not answer (1).",
+    "proposed_fix": "Split the entry in two explicit statements and fix every parameter: f : R^n -> R with n >= 2, C^1 with Lipschitz gradient and bounded level set; WWP with 0 < delta < 1/2 and delta < sigma < 1; a stated rule that selects the step; for PRP, the descent condition <g_k, d_k> < 0 (or a stated restart rule) as a hypothesis; the conclusion liminf ||g_k|| = 0. Mark the unmodified PRP and BFGS versions as settled negatively (Powell 1984; Dai 2003) and accept only new content, for example sharp dimension or step-selection rules. If the projected algorithms are the intended target, state their update formulas and list the question as convergence of those algorithms, not of PRP or BFGS."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10957-020-01710-0",
+    "https://doi.org/10.1137/S1052623401383455",
+    "https://doi.org/10.1137/0802003"
+  ],
+  "payload": {
+    "theorems": [
+      "PRPWolfe.prp_breakdown",
+      "PRPWolfe.no_run",
+      "PRPWolfe.one_dim_convergence",
+      "PRPWolfe.strongConvexOn_q"
+    ],
+    "source_access": "abstract and Crossref reference list only; article body not read (paywalled)",
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20170/artifacts/unbowedgod-prp-wwp-breakdown-lean4/PrpWolfe.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
