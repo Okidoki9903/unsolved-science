@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20484",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "Because the published pyrosequencing windows average different CpG sites and the paper reports heterogeneous methylation across them, a single percentage cut-off does not define one classification. Two constructed specimens swap labels between the two best-supported windows.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The guide lists several analysed windows (74-78, 72-83, 74-89, 84-89 and others), says most studies take the unweighted mean across sites, and reports that methylation across the longer window was often heterogeneous. It also reports that prognostic significance was tested for 72-78, 72-80 and 72-83 and proven only for the latter two, while 74-78, which lies inside 72-78, is described as the best-supported region. These results come from different studies, so the supplied text does not show that the two extra sites caused the difference, only that verdicts are reported per window and do not transfer between overlapping windows. The guide already names site selection and the cut-off as its main unresolved issues. The addition here is that they must be fixed jointly with the averaging rule before any label can be scored. The card asks for a benchmark that beats a public baseline, but a 'methylated versus unmethylated' label is not a fixed target until the site set, the averaging rule and the cut-off are fixed together. A method could beat the baseline simply by choosing the window that agrees with the reference labels.",
+    "proposed_fix": "A benchmark entry must declare, before scoring, the exact CpG site list, the aggregation rule (unweighted mean or stated weights) and the cut-off as a single triple. It must report its classification of every specimen under each of the published windows it has data for, and report the count of specimens whose label differs between windows as a discordance band. Accuracy claims are accepted only on specimens outside that band, or with the band scored separately. A cut-off derived on one window may not be reused on another without re-derivation."
+  },
+  "artifact_file": "artifacts/davegoldblatt-the-same-specimen-can-be-mgmt-methylated-under-the-cpg-74/audit.md",
+  "references": [
+    "https://doi.org/10.5414/np300904",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4542181/"
+  ]
+}
