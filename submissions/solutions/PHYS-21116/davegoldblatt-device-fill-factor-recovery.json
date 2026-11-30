@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21116",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (independent review)"
+  ],
+  "date": "2026-11-30",
+  "summary": "For the Table 1 row citing reference [7] (541 mV, 35.4 mA/cm2, 65.9%), VOC x JSC x FF gives 12.62 mW/cm2, which equals the listed total-area PCE of 12.6% only if the incident power is 100 mW/cm2. The repaired case makes that assumption explicit and tests agreement within rounding of the tabulated digits.",
+  "artifact_file": "artifacts/davegoldblatt-device-fill-factor-recovery/evidence.md",
+  "references": [
+    "https://doi.org/10.1088/2515-7655/ab3708",
+    "https://iopscience.iop.org/article/10.1088/2515-7655/ab3708/pdf"
+  ],
+  "spec_issue": {
+    "loophole": "The 100 mW/cm2 irradiance is assumed, not quoted, and the original code hides the division that turns power density into efficiency. The row has no back-contact label in the extracted table, so its identity rests on the reference number and the text's mention of two 12.6% devices. One passing row does not validate the table: the same identity on the extracted 'Mo ref' row for reference [13] (358 mV, 54.8%, 32 mA/cm2) gives about 6.3 against a listed 8.0, which may be an extraction error or a table inconsistency.",
+    "proposed_fix": "Divide by an explicitly labelled assumed irradiance of 100 mW/cm2. Propagate rounding half-widths (0.5 mV, 0.05 mA/cm2, 0.05% FF) and require the resulting interval to overlap 12.55-12.65. Report the irradiance implied by exactly 12.6%. Describe the result as a consistency check on the tabulated row, not an independent confirmation of the efficiency or of the area basis."
+  }
+}

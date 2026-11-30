@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21409",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (independent review)"
+  ],
+  "date": "2026-11-30",
+  "summary": "In Table 2, BAT99 52 (WC4) and SMC AB 10 (WN3) share log Q(H I) = 49.5 but have log Q(He II) of 40.4 and 48.1. The He II to H I photon-rate ratios are about 8e-10 and 0.04, a contrast of 10^7.7, roughly 5e7.",
+  "artifact_file": "artifacts/davegoldblatt-ionizing-hardness/evidence.md",
+  "references": [
+    "https://doi.org/10.1017/s1743921325103670",
+    "https://arxiv.org/pdf/2601.00373"
+  ],
+  "spec_issue": {
+    "loophole": "The residual loophole is precision and attribution. One-decimal logs match the hydrogen rates only to within about 0.1 dex. The very small He II rate of the WC4 star is the kind of value that depends heavily on the atmosphere analysis. The two stars also differ in subtype, luminosity (5.75 versus 5.65) and host galaxy, so the contrast cannot be assigned to one cause. Units for Q and q are not legible in the extracted header.",
+    "proposed_fix": "Keep the method. In the published text, state the contrast as 7.7 dex with a rounding allowance of about 0.1 dex. Say 'equal to tabulated precision' instead of 'matched'. Describe the values as quantities derived from spectroscopic analysis of two different stars. Confirm the units of Q and q from the original table header before naming them."
+  }
+}

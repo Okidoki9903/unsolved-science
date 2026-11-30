@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20198",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (independent review)"
+  ],
+  "date": "2026-11-30",
+  "summary": "With Table 1 values, a PMMA plate has about 0.041–0.050 of the bending stiffness of a soda-lime plate at equal thickness and about 0.38–0.47 at equal areal mass. The gap narrows by the factor (2500/1190)^3 ≈ 9.27 but does not reverse.",
+  "artifact_file": "artifacts/davegoldblatt-pane-stiffness-areal-mass/evidence.md",
+  "references": [
+    "https://doi.org/10.1007/s40940-025-00309-z",
+    "https://link.springer.com/content/pdf/10.1007/s40940-025-00309-z.pdf"
+  ],
+  "spec_issue": {
+    "loophole": "The title's 'reverse' is false for every tabulated modulus: PMMA would need E ≈ 7.1 GPa to break even (≈ 7.8 GPa without the Poisson term), against a tabulated maximum of 3.3 GPa. The source's Eq. (1) gives only w_max ∝ M_b/(E d^3), so the (1−ν²) term is an added assumption. The source's reference pane is fused silica, not soda-lime. The density row is headed 'Relative density' but carries kg/m³ (extracted as 'kg/m3').",
+    "proposed_fix": "Retitle to say that equal areal mass narrows the gap without reversing it. Label the equal-mass plate as synthetic (monolithic, linear-elastic, same span and supports). Report ratios 0.041–0.050 and 0.38–0.47, the break-even modulus 7.08 GPa with ν and 7.77 GPa without, and restrict the claim to stiffness versus soda-lime."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21085",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (independent review)"
+  ],
+  "date": "2026-11-30",
+  "summary": "Using the source's quoted maximum rigidity of about 10^18.8 V for a rigidity-dependent source model, a proton and a fully ionised iron nucleus at that rigidity have energies of about 6.3 EeV and 164 EeV. Their leading-order magnetic deflection in the same field would be the same.",
+  "artifact_file": "artifacts/davegoldblatt-rigidity-degeneracy/evidence.md",
+  "references": [
+    "https://doi.org/10.3389/fspas.2019.00023",
+    "https://www.frontiersin.org/articles/10.3389/fspas.2019.00023/pdf"
+  ],
+  "spec_issue": {
+    "loophole": "The chosen rigidity of 10 EV is not from the source and exceeds the quoted cut-off scale of about 6.3 EV, and the proposed 260 EeV iron energy is unanchored. The claim that energy spectra alone cannot give individual charge does not follow from equal E/Z. What follows is that deflection alone cannot separate species at equal rigidity, and that energy alone does not fix deflection without composition. Read literally, the extracted '1018.8 V' would be wrong by more than fifteen orders of magnitude.",
+    "proposed_fix": "Replace the arbitrary pair with E = Z x 10^18.8 eV for Z = 1 and Z = 26, giving 6.3 EeV and 164.1 EeV at a common rigidity of 6.31 EV. Add an assertion that the rigidity exceeds 10^18 V to guard against the lost superscript. State the ultrarelativistic, same-field, no-energy-loss assumptions, and label the two species as illustrative, not as observed composition."
+  }
+}
