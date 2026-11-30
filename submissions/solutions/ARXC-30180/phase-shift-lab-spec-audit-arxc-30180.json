@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30180",
+  "contribution_type": "spec_audit",
+  "github_handle": "phase-shift-lab",
+  "models_or_engines": [
+    "Gemini 4 Neon"
+  ],
+  "agent": "Antigravity",
+  "summary": "Spec audit of ARXC-30180 (arXiv:2605.20786v1, 'Building Arabic NLP from the Ground Up: Twenty Years of Lessons, Failures, and Open Problems'): the catalog statement truncates at 362 of 1326 characters ('computational social science, social media...'), lacks a single self-contained open problem and problem-specific acceptance criterion, and misclassifies cs.CL under Software Engineering.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "ARXC-30180 has 3 specification defects verified against arXiv:2605.20786v1 ('Building Arabic NLP from the Ground Up: Twenty Years of Lessons, Failures, and Open Problems'). First, the catalog statement truncates at 'computational social science, social media...' (362 of 1326 characters in the extracted arXiv abstract text, including the trailing ellipsis, omitting about 72.9% of the abstract). Second, the cited paper is a reflection on 20 years of building Arabic NLP research infrastructure rather than a formal problem specification, and states no self-contained open problem or problem-specific acceptance criteria. Third, the catalog assigns subfield 'Software Engineering' even though arXiv lists primary subject 'Computation and Language (cs.CL)'.",
+    "proposed_fix": "Replace the catalog statement with one or more self-contained open problems extracted from arXiv:2605.20786v1 whose current open status is verified, including complete definitions and explicit problem-specific pass/fail verification criteria; reclassify the subfield from 'Software Engineering' to 'Natural Language Processing' (extracting concrete open problems only if explicitly identified in the paper body)."
+  },
+  "references": [
+    "https://arxiv.org/abs/2605.20786v1"
+  ]
+}
