@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10085",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3 (stdlib)"
+  ],
+  "date": "2026-11-30",
+  "summary": "Compare published monarch tag recovery rows and WWF–CONANP colony footprints over five recent winters. In 2023 the El Rosario share is 95.93% of recovery rows and 21.78% of surveyed area. A documented 1997 tag appears in report season 2025 after its physical recovery in 2026.",
+  "artifact_file": "artifacts/siddsg7-monarch-recovery-footprint/analysis.md",
+  "references": [
+    "https://monarchwatch.org/tagging/#recoveries",
+    "https://monarchwatch.org/blog/2026/04/22/decades-old-monarch-watch-tag-recovered/",
+    "https://wwflac.awsassets.panda.org/downloads/monitoreo-mariposa-monarca-en-mexico-2023-2024.pdf",
+    "https://monarchwatch.org/a/wwf/2025_Monitoreo_Mariposa_Monarca_en_Mexico_2025-2026.pdf",
+    "https://doi.org/10.3389/fevo.2020.00264"
+  ],
+  "spec_issue": {
+    "loophole": "The public recovery rows can be mistaken for the migration cohort or used to infer the distribution of winter destinations directly. El Rosario accounts for 95.93% of rows and 21.78% of winter survey area in the 2023 comparison. A tag applied in 1997 is in report season 2025. The public list gives no individual release date or route.",
+    "proposed_fix": "Record tagging date, physical detection date, report season and site coverage when using recoveries to test a destination model. Compare endpoint geography with colony surveys, accounting for the different measures and the recovery process. Tie claims about navigation to flight-track or displacement observations."
+  }
+}

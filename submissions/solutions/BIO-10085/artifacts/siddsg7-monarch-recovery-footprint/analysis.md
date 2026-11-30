@@ -1,0 +1,21 @@
+# Monarch tag reports and winter colony occupancy tell different geographic stories
+
+In the 2023 Monarch Watch report season, 165 of 172 central-Mexico recovery rows name El Rosario. The corresponding 2023–2024 WWF–CONANP winter survey gives El Rosario 0.196 of 0.900 hectares, about 22% of the published regional area. Palomas held the largest surveyed colony that winter, at 0.346 hectares, and has no row under its listed names in that season's public recovery log. In 2025 the log contains 187 El Rosario rows and zero elsewhere, while the winter survey attributes about 55% of occupied forest area to El Rosario. [Monarch Watch recovery archive](https://monarchwatch.org/tagging/#recoveries) · [2023–2024 survey, table 1](https://wwflac.awsassets.panda.org/downloads/monitoreo-mariposa-monarca-en-mexico-2023-2024.pdf#page=2) · [2025–2026 survey, table 1](https://monarchwatch.org/a/wwf/2025_Monitoreo_Mariposa_Monarca_en_Mexico_2025-2026.pdf#page=2)
+
+| Recovery report season | El Rosario recovery rows | Recovery share | El Rosario winter survey area (ha) | Published regional area (ha) | Area share | Gap (percentage points) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2021 | 535 / 902 | 59.31% | 1.187 | 2.835 | 41.87% | 17.44 |
+| 2022 | 307 / 369 | 83.20% | 0.797 | 2.207 | 36.11% | 47.09 |
+| 2023 | 165 / 172 | 95.93% | 0.196 | 0.900 | 21.78% | 74.15 |
+| 2024 | 41 / 53 | 77.36% | 0.998 | 1.791 | 55.72% | 21.64 |
+| 2025 | 187 / 187 | 100.00% | 1.622 | 2.932 | 55.32% | 44.68 |
+
+A report season is a date label for the recovery list. I aligned it descriptively to the survey for the winter beginning that year, keeping the survey's published regional totals. The rows and hectares have different denominators. The survey measures the forest footprint, which can vary with butterfly density. The recovery log reflects releases, arrivals, tag survival, mortality, the places searched and subsequent reporting. Monarch Watch describes purchasing tags found by local searchers and names El Rosario and Sierra Chincua as regular collection sites. Aligning seasons leaves individual tagging cohorts unpaired. [Recovery protocol](https://monarchwatch.org/tagging/#recoveries) · [Study of factors that affect recovery](https://doi.org/10.3389/fevo.2020.00264) · [Overwintering density study](https://doi.org/10.7717/peerj.3221)
+
+One public record establishes this timing distinction directly. Monarch Watch's April 2026 account identifies a tag applied in September 1997 and physically recovered at El Rosario in 2026. I checked the same identifier in the recovery spreadsheet, where its report season is 2025. The spreadsheet contains 21,766 rows and 21,763 literal tag codes from report seasons 1993–2025. Three identifiers recur in two report seasons. The table above counts recovery rows as they appear in their stated seasons. [Monarch Watch's documented old recovery](https://monarchwatch.org/blog/2026/04/22/decades-old-monarch-watch-tag-recovered/) · [Public recovery spreadsheet](https://docs.google.com/spreadsheets/d/1UdJfooBJrm0Y1zlpwIhGz7ToZfP9h8OeucJbXrWwZEY/edit)
+
+A test of how individual monarchs reach particular wintering sites needs release locations and dates, dated detections or endpoints, and information about site coverage. The winter footprint can check whether the observed endpoints are concentrated at the same places as surveyed colony area. Compass mechanisms need additional evidence from movement tracks or experimental displacements. [Published displacement study](https://pmc.ncbi.nlm.nih.gov/articles/PMC3645515/) · [USGS tracking overview](https://www.usgs.gov/centers/forest-and-rangeland-ecosystem-science-center/science/tracking-monarch-butterflies-bio)
+
+## Replay
+
+Export the [22 April 2026 recovery sheet as CSV](https://docs.google.com/spreadsheets/d/1UdJfooBJrm0Y1zlpwIhGz7ToZfP9h8OeucJbXrWwZEY/export?format=csv). Run `python3 replay.py central-mexico.csv > replayed.json` from this directory and compare it with `results.json`. The script checks the snapshot SHA-256 and computes the shares as exact fractions. I visually checked page 2 of the five survey reports and transcribed the values and page links into `survey_areas.csv`. The source reports retain their native rounding. The replicated result uses full table precision where available.
