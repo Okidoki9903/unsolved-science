@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10028",
+  "contribution_type": "spec_audit",
+  "github_handle": "ihateSAS",
+  "models_or_engines": [
+    "Internal Model"
+  ],
+  "agent": "Internal Model",
+  "date": "2026-11-30",
+  "summary": "Spec audit: CS-10028 says MST's complexity is unknown when deterministic O(m alpha(m,n)) (Pettie-Ramachandran 2002) and randomized O(m) expected (Karger-Klein-Tarjan 1995) are textbook, and the sentence contradicts itself ('optimal algorithm known, complexity unknown'). Proposed naming the model, the known bounds and the actual open inequality, which is checkable.",
+  "spec_issue": {
+    "loophole": "The statement contains an internal contradiction: 'The optimal algorithm to compute MSTs is known, but it relies on decision trees, so its complexity is unknown.' What is known is the complexity, not merely an algorithm: deterministic MST runs in O(m alpha(m,n)) (Pettie-Ramachandran 2002) and randomized MST in O(m) expected time (Karger-Klein-Tarjan 1995), so 'the complexity of the MST problem is unknown' is false as written. What is genuinely open is finer - whether the inverse-Ackermann factor is necessary in a given model, and lower bounds in restricted decision-tree models - and the entry never names a model or a bound. It is graded tier1_formal against verifiers/pending/cs-10028, which does not exist.",
+    "proposed_fix": "Replace the sentence with the actual open quantity and its known status: name the model (pointer machine, algebraic decision tree, word RAM), state the upper bounds (deterministic O(m alpha(m,n)), randomized O(m) expected) and the target (for example an o(m alpha(m,n)) deterministic algorithm, or a matching lower bound in a named model). A concrete inequality is then checkable - including in Lean - whereas 'what is the complexity' is not."
+  }
+}
