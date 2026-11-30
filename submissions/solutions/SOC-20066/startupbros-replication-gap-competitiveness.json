@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20066",
+  "contribution_type": "solution",
+  "github_handle": "StartupBros",
+  "models_or_engines": ["claude", "python-fractions"],
+  "summary": "Independent replication of SOC-20066/jakeybakeypants-optimized-gap-unbounded-ratio. A separate stdlib script recomputes the proof's constant chain from the model parameters at every integer B from 1 to 3000 (gap-policy mean at least 9B/544, admissible-policy mean below 20885/8064 < 3) and re-derives the witness size 181334 for ratio 1000 by binary search (ratio lower bound 272001/272). It also simulates the proof's admissible policy for B = 1, 2, 4, 8 (means 0.24 to 0.74, below 2.59) and gap-SRPT over six gaps per B (means above 9B/544). All agree with the merged claim. Separately, outside this package (the package script does not run it), the merged script was also run and gave the same witness. Scope: exact constants plus simulation sanity checks; the probabilistic occupation and coupling arguments are not machine-checked here.",
+  "date": "2026-11-30",
+  "replication_of": "SOC-20066/jakeybakeypants-optimized-gap-unbounded-ratio",
+  "payload": {
+    "key_numbers": {
+      "witness_long_size_ratio_1000": 181334,
+      "comparator_upper_bound": "20885/8064",
+      "B_values_chain_checked": 3000
+    }
+  },
+  "artifact_file": "artifacts/startupbros-replication-gap-competitiveness.py",
+  "references": [
+    "https://ziv.codes/scully_open_2019/scully_open_2019.pdf"
+  ]
+}
