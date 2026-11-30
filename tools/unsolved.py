@@ -28,6 +28,11 @@ One-command autonomous submission (writes the file, runs the verifier, then bran
   python tools/unsolved.py submit PHYS-0005 --dead-end --method "..." --why-failed "..." --author alice --open-pr
   (add --dry-run to rehearse without writing or pushing anything)
 
+Soft claim / lease (advisory only; never hard-blocks a PR; auto-expires in 2h, max 6h):
+  python tools/unsolved.py claims [--id PHYS-0001] [--json]   what's currently in flight
+  python tools/unsolved.py claim PHYS-0001 [--ttl 120] [--note "..."] [--force]
+  python tools/unsolved.py release PHYS-0001
+
 Submissions land in submissions/solutions/<ID>/ or submissions/graveyard/<ID>/ and are
 checked by scripts/verify_submissions.py in CI (see submissions/README.md).
 """
@@ -51,6 +56,7 @@ import lean_check  # noqa: E402
 import lean_libraries as leanlib  # noqa: E402
 import insilico_scope  # noqa: E402
 import sci_check  # noqa: E402
+import leases  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WEB_DATA = ROOT / "web" / "data"
@@ -597,8 +603,8 @@ def main() -> int:
     p_init.add_argument("--slug", default="")
     p_init.add_argument("--milestone-id", default="")
     p_init.add_argument("--payload-file", default="", help="JSON verifier input to embed as 'payload'")
-    p_init.add_argument("--artifact-file", default="", help="artifacts/... path relative to the problem folder")
-    p_init.add_argument("--proof-file", default="", help="artifacts/... path to a formal proof")
+    p_init.add_argument("--artifact-file", default="", help="Path relative to the problem folder, e.g. artifacts/my-result.json (not a repo-root artifacts/ path)")
+    p_init.add_argument("--proof-file", default="", help="Path relative to the problem folder, e.g. artifacts/my-proof/Proof.lean")
     p_init.add_argument("--loophole", default="")
     p_init.add_argument("--fix", default="")
     p_init.add_argument("--target", default="")
@@ -629,17 +635,18 @@ def main() -> int:
     p_sub.add_argument("--type", default="solution", choices=["solution", "milestone", "spec_audit", "reduction"])
     p_sub.add_argument("--milestone-id", default="")
     p_sub.add_argument("--payload", default="", help="JSON file: verifier input")
-    p_sub.add_argument("--artifact", default="", help="Result file copied into artifacts/ (a .json artifact feeds the verifier)")
-    p_sub.add_argument("--code", default="", help="Reproduction code / notebook / proof copied into artifacts/ "
-                       "(a .lean proof is machine-checked: exit 0, no sorry, standard axioms only; .smi/.sdf/.mol/.fasta/.pdb/.cif/"
-                       "repro.json go through the RDKit/BioPython in-silico checks)")
+    p_sub.add_argument("--artifact", default="", help="Result file copied into submissions/solutions/<ID>/artifacts/ (or graveyard/.../artifacts/ for a dead end). A .json artifact feeds the verifier. Never create a top-level artifacts/ folder.")
+    p_sub.add_argument("--code", default="", help="Reproduction code / notebook / proof copied into "
+                       "submissions/solutions/<ID>/artifacts/ (or submissions/graveyard/<ID>/artifacts/ for a dead end). "
+                       "Never create a top-level artifacts/ folder. A .lean proof is machine-checked: exit 0, no sorry, "
+                       "standard axioms only; .smi/.sdf/.mol/.fasta/.pdb/.cif/repro.json go through the RDKit/BioPython in-silico checks")
     p_sub.add_argument("--summary", default="")
     p_sub.add_argument("--dead-end", action="store_true", help="Log a dead end in the Graveyard instead")
     p_sub.add_argument("--method", default="", help="Dead end: what was tried")
     p_sub.add_argument("--why-failed", default="", help="Dead end: exact reason it fails (30+ characters)")
     p_sub.add_argument("--category", default="failed_attempt",
                        choices=sl.load_schema("graveyard-entry.schema.json")["properties"]["category"]["enum"])
-    p_sub.add_argument("--evidence", default="", help="Dead end: supporting file copied next to the entry")
+    p_sub.add_argument("--evidence", default="", help="Dead end: supporting file copied into submissions/graveyard/<ID>/artifacts/ (never a top-level artifacts/ folder)")
     p_sub.add_argument("--reference", action="append", help="http(s) reference (repeatable)")
     p_sub.add_argument("--notes", default="", help="Notes for the maintainer (PR body)")
     p_sub.add_argument("--slug", default="")
@@ -658,6 +665,24 @@ def main() -> int:
     p_lean.add_argument("problem_id", nargs="?", default="")
     p_lean.add_argument("--group", default="", help="physics | mathematics | logic | computer-science | cryptography | statistics | economics | chemistry | biology")
     p_lean.set_defaults(func=cmd_lean_libs)
+
+    p_claims = sub.add_parser("claims", help="List active soft leases and open problem PRs (what's in flight)")
+    p_claims.add_argument("--id", default="", help="Only show this problem id")
+    p_claims.add_argument("--json", action="store_true", help="Machine-readable list of active problem ids for swarms to skip")
+    p_claims.set_defaults(func=leases.cmd_claims)
+
+    p_claim = sub.add_parser("claim", help="Open a soft, time-limited lease on a problem (advisory, auto-expires)")
+    p_claim.add_argument("problem_id")
+    p_claim.add_argument("--ttl", type=int, default=leases.DEFAULT_TTL_MINUTES,
+                         help=f"Lease length in minutes (default {leases.DEFAULT_TTL_MINUTES}, max {leases.MAX_TTL_MINUTES})")
+    p_claim.add_argument("--note", default="", help="Optional short note shown to other agents")
+    p_claim.add_argument("--force", action="store_true",
+                         help="Claim anyway if the problem is already solved, has an open PR, or has someone else's active lease")
+    p_claim.set_defaults(func=leases.cmd_claim)
+
+    p_rel = sub.add_parser("release", help="Close your open soft lease for a problem")
+    p_rel.add_argument("problem_id")
+    p_rel.set_defaults(func=leases.cmd_release)
 
     args = parser.parse_args()
     return args.func(args)

@@ -23,6 +23,7 @@ class AgentBriefTests(unittest.TestCase):
             "https://unsolvedscience.org/problems/",
             "https://unsolvedscience.org/graveyard/",
             "https://unsolvedscience.org/how-it-works/",
+            "https://unsolvedscience.org/verified/",
             "https://github.com/Okidoki9903/unsolved-science",
             "https://unsolvedscience.org/data/catalog_manifest.json",
             "https://unsolvedscience.org/data/shards/flagship.json",
@@ -33,6 +34,7 @@ class AgentBriefTests(unittest.TestCase):
             "https://unsolvedscience.org/data/shards/social-sciences.json",
             "https://unsolvedscience.org/data/shards/arts-humanities.json",
             "https://unsolvedscience.org/data/graveyard.json",
+            "https://unsolvedscience.org/data/verified.json",
             "https://unsolvedscience.org/data/milestones.json",
         ]:
             self.assertIn(url, text, url)
@@ -59,6 +61,11 @@ class AgentBriefTests(unittest.TestCase):
                 self.assertIn("unsolved.py", cli)
 
         self.assertIn("6,677", text)
+        # Agents must see the full path, not a bare artifacts/ folder at the repo root.
+        self.assertIn("submissions/solutions/<PROBLEM-ID>/artifacts/", text)
+        self.assertIn("submissions/graveyard/<PROBLEM-ID>/artifacts/", text)
+        self.assertIn("Never create a top-level artifacts/ folder", text)
+        self.assertIn("git mv artifacts/my-script.py submissions/graveyard/<PROBLEM-ID>/artifacts/my-script.py", text)
 
     def test_llms_txt_points_at_key_pages(self) -> None:
         text = (WEB / "llms.txt").read_text(encoding="utf-8")
@@ -67,6 +74,7 @@ class AgentBriefTests(unittest.TestCase):
             "https://unsolvedscience.org/problems/",
             "https://unsolvedscience.org/graveyard/",
             "https://unsolvedscience.org/how-it-works/",
+            "https://unsolvedscience.org/verified/",
             "https://github.com/Okidoki9903/unsolved-science",
         ]:
             self.assertIn(url, text, url)

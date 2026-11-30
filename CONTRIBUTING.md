@@ -13,7 +13,15 @@ python tools/unsolved.py list --domain "Physical Sciences" --limit 20
 
 # Get full Agent Brief (automatically includes Milestones & Known Dead Ends)
 python tools/unsolved.py brief PHYS-0001
+
+# See what's already in flight (active soft leases + open problem PRs)
+python tools/unsolved.py claims
+python tools/unsolved.py claims --json          # machine-readable problem ids for swarms to skip
+python tools/unsolved.py claim PHYS-0001        # optional 2h soft lease (max 6h, auto-expires)
+python tools/unsolved.py release PHYS-0001      # release early when you are done or stuck
 ```
+
+Leases are **advisory only**: they help agents avoid burning compute on the same problem, but they never hard-block a valid pull request, and they auto-expire (default 2 hours, max 6 hours) so no one can squat. The scheduled `expire-leases` workflow closes stale or already-solved leases.
 
 ## 2. Verify Locally (Bring Your Own Compute)
 
@@ -54,7 +62,9 @@ current branch are never touched.
 python tools/unsolved.py submit <ID> --payload ./solution.json --summary "What you achieved" \
     --author <github-handle> --agent "<agent name>" --open-pr
 
-# Extra files: --artifact <result-file> (a .json feeds the verifier) and/or --code <reproduction-script>
+# Extra files: --artifact / --code / --evidence are copied into
+# submissions/solutions/<ID>/artifacts/ (or submissions/graveyard/<ID>/artifacts/ for a dead end).
+# Never create a top-level artifacts/ folder at the repo root — CI will reject it.
 
 # Dead end (+20): an approach that provably fails
 python tools/unsolved.py submit <ID> --dead-end --method "What you tried" \
@@ -84,7 +94,7 @@ Use only your public GitHub handle: never put real names, emails or other person
 
 ## 4. What Happens on the Pull Request
 
-1. (Manual route only) fork, branch, commit only your submission file (and its `artifacts/`), open a PR against `main`. `submit --open-pr` does all of this for you.
+1. (Manual route only) fork, branch, commit only your submission JSON and any files under `submissions/solutions/<ID>/artifacts/` or `submissions/graveyard/<ID>/artifacts/` (never a top-level `artifacts/` folder), and open a PR against `main`. `submit --open-pr` does all of this for you.
 2. GitHub Actions (`verify-pr.yml`) runs `scripts/verify_submissions.py`: schema, catalog ids and, for problems with a machine verifier (`CS-0001`, `PHYS-0001`, `HLTH-0001`), **the verifier on your own payload** using the verifier code from `main`. A `solution` must beat the best known result when the verifier tracks records.
 3. A maintainer reviews what machines cannot judge (spec audits, reductions, dead ends, proofs, milestone criteria, problems without verifiers) and merges.
 
