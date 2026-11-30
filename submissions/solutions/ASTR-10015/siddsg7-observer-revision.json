@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ASTR-10015",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["GPT-6", "Python standard library exact fractions"],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Matches historical sunspot revisions on 756 observer-days and replays annual observer coverage. Group totals fall 50.49% and 30.41% while just five active-day labels change on matched records.",
+  "spec_issue": {
+    "loophole": "A recovery benchmark can treat corrected group counts, spot presence and changes in observer coverage as interchangeable. Including presence-only reports changes the 1719 replay from 225/268 to 230/272. The 1721 year ranking is sensitive to Alischer-only dates and the revised archive has no exact Rost group counts for 1721.",
+    "proposed_fix": "Publish a versioned observed-day projection with observer identity and explicit presence-only status. Use separate matched group abundance and active-day metrics. Report the observer-coverage sensitivity and specify the treatment of missing dates before scoring modeled recovery."
+  },
+  "acknowledges": ["ASTR-10015/jakeybakeypants-spec-audit-maunder-grand-minima"],
+  "artifact_file": "artifacts/siddsg7-observer-revision/README.md",
+  "references": [
+    "https://doi.org/10.1007/s11207-016-0982-2",
+    "https://doi.org/10.3847/1538-4357/ad3fb9",
+    "https://www.sidc.be/SILSO/DATA/GroupNumber/GNobservations_JV_V1-12.csv",
+    "https://content.cld.iop.org/journals/0004-637X/968/2/65/revision1/apjad3fb9t1_mrt.txt"
+  ]
+}
