@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21076",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0",
+    "Python exact arithmetic"
+  ],
+  "agent": "Codex",
+  "summary": "Refutes Conjectures 1 and 2 of Shtawzen (2022) using finite monic groups with m=2 and n=3. Two nonisomorphic groups of order 294 have isomorphic corresponding power subgroups. A group of order 2058 is not metabelian even though both power subgroups are. Lean verifies the groups and the counterexamples. Conjecture 3 follows from the classical Fitting theorem.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/aghilliotti-monic-group-power-subgroups/SOLUTION.md",
+  "proof_file": "artifacts/aghilliotti-monic-group-power-subgroups/Model.lean",
+  "references": [
+    "https://doi.org/10.54216/GJMSA.010105",
+    "https://americaspg.com/article/1303/pdf/stream",
+    "https://doi.org/10.1017/S1446788700017067"
+  ],
+  "payload": {
+    "source_question": "Shtawzen (2022), Conjectures 1–3 on finite monic groups and their coprime power subgroups.",
+    "result": "Conjectures 1 and 2 are false with m=2 and n=3. Under the standard interpretation of metanilpotent, Conjecture 3 is a consequence of the classical normal-product theorem of Fitting.",
+    "formal_scope": "Lean verifies the finite group laws, cardinalities, identifications of the actual power sets with subgroups, the corresponding subgroup isomorphisms and whole-group nonisomorphism, and the positive and negative metabelianity claims. Conjecture 3 is discussed in the written proof.",
+    "theorems": [
+      "MonicGroups.aOrder",
+      "MonicGroups.aSquares",
+      "MonicGroups.aCubes",
+      "MonicGroups.squares_isomorphic",
+      "MonicGroups.cubes_isomorphic",
+      "MonicGroups.groups_not_isomorphic",
+      "MonicGroups.order_P",
+      "MonicGroups.P_squares",
+      "MonicGroups.P_cubes",
+      "MonicGroups.squares_metabelian",
+      "MonicGroups.cubes_metabelian",
+      "MonicGroups.P_not_metabelian"
+    ],
+    "reproduction": "Run python verify.py in the artifact directory and python tools/lean_check.py --require-compile submissions/solutions/FORM-21076/artifacts/aghilliotti-monic-group-power-subgroups/Model.lean from the repository root."
+  }
+}
