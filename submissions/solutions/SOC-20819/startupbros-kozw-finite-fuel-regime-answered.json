@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20819",
+  "contribution_type": "spec_audit",
+  "github_handle": "StartupBros",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5",
+    "python3 standard library"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit of SOC-20819 (J. Moriarty, 'A geometric answer to an open question of singular control with stopping', arXiv:1509.08224, doi:10.48550/arxiv.1509.08224). The card lists as open the finite-fuel singular control problem with discretionary stopping that Karatzas, Ocone, Wang and Zervos (Stochastics 2000) left open for the intermediate running-cost regime lambda in (lambda^*, alpha delta) (lambda^* < alpha delta is the upper end of the range KOWZ solved). The cited source is itself a partial answer: it solves lambda in (lambda_dagger, alpha delta) for small fuel, answers KOWZ's question on C^1 smooth fit across the boundaries in that range, and says the rest remains open. The full intermediate regime, both lambda in [lambda_dagger, alpha delta) and lambda in (lambda^*, lambda_dagger), for all fuel levels, is claimed resolved by Moriarty and Rodosthenous (arXiv:2411.04301, v3). The script fetches both papers and checks the quoted passages verbatim. Caveat: the full intermediate regime (both sub-regimes, all fuel levels) rests on a single unrefereed arXiv preprint, Moriarty and Rodosthenous arXiv:2411.04301 v3 (19 Nov 2026; comment: \"To appear in The Annals of Applied Probability\", not yet published); its proofs were not checked here. The partial result in arXiv:1509.08224 (v1, 2015, arXiv only) also has no journal version.",
+  "date": "2026-11-30",
+  "references": [
+    "https://arxiv.org/abs/1509.08224",
+    "https://arxiv.org/abs/2411.04301"
+  ],
+  "artifact_file": "artifacts/startupbros-kozw-finite-fuel-regime-answered/fetch_and_quote_soc20819.py",
+  "spec_issue": {
+    "loophole": "The card is a generic 'open frontier' stub whose single source is a paper titled as an answer ('A geometric answer to an open question ...'); there is no formal statement, the tier1 'exact_numeric_verifier' criterion cannot express a continuous-time free-boundary result, and the question it points at is no longer open. Per the source's own abstract it 'solve[s] a problem of singular stochastic control with discretionary stopping, suggested as an interesting open problem by Karatzas, Ocone, Wang and Zervos (2000), by providing suitable candidates for the moving boundaries in an unsolved parameter range'; its Section 5 restricts to lambda in (lambda_dagger, alpha delta) and states that lambda in (lambda^*, lambda_dagger) 'remains an interesting open problem'. That remainder, and all fuel levels, are then addressed in arXiv:2411.04301 (Moriarty and Rodosthenous): 'We resolve a long-standing open question posed by Karatzas, Ocone, Wang, and Zervos', Section 4 for lambda in [lambda_dagger, alpha delta) and Section 5 for the 'remaining open regime' lambda in (lambda^*, lambda_dagger), with an explicit candidate 'for all fuel levels' and a verification theorem; it also finds a disconnected waiting region. A contributor 'solving' the KOWZ intermediate regime would repeat these two papers. Only the verification of those proofs and the extensions the authors defer ('such developments are deferred to future work') remain.",
+    "proposed_fix": "Mark the KOWZ (2000) intermediate-regime finite-fuel control problem answered: partially by Moriarty (arXiv:1509.08224; lambda in (lambda_dagger, alpha delta), small fuel, plus the C^1 smooth-fit question in that range) and in full by Moriarty and Rodosthenous (arXiv:2411.04301 v3, unrefereed; regimes [lambda_dagger, alpha delta) and (lambda^*, lambda_dagger), all fuel levels). Credit both and Karatzas, Ocone, Wang and Zervos for the problem. Re-scope the item to a checkable open target: an independent formal or exact-arithmetic verification of the free-boundary system and verification theorem in arXiv:2411.04301 for a fixed parameter set (e.g. alpha = delta = 1 and a lambda in each regime), or one of the extensions that paper defers to future work. State the numeric parameters and the exact pass condition, since the present card has neither."
+  }
+}
