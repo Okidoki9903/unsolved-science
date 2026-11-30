@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20732",
+  "contribution_type": "spec_audit",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "The entry has no mathematical statement. The source abstract asks for central-limit-type statements for estimators of min E[F(x, xi)] with f strongly convex. Lean 4 proof that strong convexity alone does not give a normal limit: for F(x, xi) = x^2/2 + |x| - xi*x with xi ~ N(1,1), every F(., xi) is strongly convex and the minimiser is 0, yet the proximal-gradient step with a batch of N independent samples (which is also the sample-average minimiser) has normalised errors sqrt(N)(x_N - x*) that converge weakly to no Gaussian law of any mean and variance, degenerate ones included. The law for independent samples is computed exactly in Lean. The proposed fix names the scheme, adds smoothness at the solution (or a constrained limit law), and excludes the smooth variance-reduced cases already settled by Lei and Shanbhag (arXiv:2006.07769). Access: the abstract was read; the article body was not accessible, so no claim is made about the authors' detailed questions. Non-Gaussian limits at kinks are classical.",
+  "artifact_file": "artifacts/unbowedgod-strong-convexity-no-normal-limit-lean4/AUDIT.md",
+  "proof_file": "artifacts/unbowedgod-strong-convexity-no-normal-limit-lean4/CltAudit.lean",
+  "spec_issue": {
+    "loophole": "The entry states no problem, and the only hypothesis in the source abstract is that f is strongly convex; the scheme, the batch rule, the normalisation and the smoothness of f are not specified. Under these hypotheses the natural reading (the normalised error of a convergent iterative scheme has a normal limit) is false for a trivial reason: for F(x, xi) = x^2/2 + |x| - xi*x with xi ~ N(1,1) the batch-N proximal-gradient estimator has sqrt(N)(x_N - x*) equal to 0 with probability bounded below and at least 1 with probability bounded below, for every N, so no Gaussian law (of any mean or variance, zero included) is a weak limit (CLTAudit.no_gaussian_limit, with the exact law in CLTAudit.estimator_law). A submission could therefore 'refute' the entry through the kink, or 'solve' it by adding smoothness and reproving a published theorem.",
+    "proposed_fix": "State the target explicitly: the scheme (for example accelerated variance-reduced proximal gradient), the step sizes and batch sizes N_k, the normalisation, and the mode of convergence. Require either f twice continuously differentiable near x* with positive definite Hessian, or, for composite f = g + r with nonsmooth r, ask for the limit law explicitly (a projected, generally non-Gaussian law). State the noise assumptions. Record that the smooth strongly convex unaccelerated, accelerated and heavy-ball variance-reduced cases have central limit theorems and confidence statements in Lei and Shanbhag (arXiv:2006.07769), which also discusses constrained and nonsmooth extensions under conditions, so only cases outside that paper count as open."
+  },
+  "references": [
+    "https://doi.org/10.1287/stsy.2019.0043",
+    "https://arxiv.org/abs/2006.07769"
+  ],
+  "payload": {
+    "theorems": [
+      "CLTAudit.no_gaussian_limit",
+      "CLTAudit.estimator_law",
+      "CLTAudit.strongConvexOn_F",
+      "CLTAudit.prox_step",
+      "CLTAudit.objective_min"
+    ],
+    "source_access": "abstract only (Crossref and a 2021 archive copy of the article page); article body not read",
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20732/artifacts/unbowedgod-strong-convexity-no-normal-limit-lean4/CltAudit.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
