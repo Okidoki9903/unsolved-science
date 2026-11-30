@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Spec audit for Unsolved Science HLTH-20575, revision 10 (stdlib only, Python 3.10+).
+"""Spec audit for Unsolved Science HLTH-20575, revision 11 (stdlib only, Python 3.10+).
 
 Reproduces the audit's findings from a pinned, vendored snapshot so that
 offline replay needs no network; live refresh re-queries the sources and
@@ -25,14 +25,18 @@ Findings the script inspects (machine-checked):
       verifier.
   F3  Hong et al. (NCT02118987) is a single-group, non-randomized pilot
       (allocation N/A, enrollment 5) with no posted results.
-  F4  The source paper is a 2-patient case report; its observations cannot
-      establish what either patient would have experienced with RDD alone.
+
+Manual source-paper finding (NOT machine-checked): the source paper is a
+2-patient case report; its observations cannot establish what either
+patient would have experienced with RDD alone. Recorded in
+source_paper_facts_manual and human_reading_required, not asserted by
+the machine-checked structural checks.
 
 Reviewer judgments (labelled as such, NOT machine-checked): the taxonomy
 misfiling, the setting/dose gaps, the absence claim's search record, and
 the B1 candidate specification in the submission payload.
 
-Statistical specification (rev 10): complete-data reference analysis and
+Statistical specification (rev 11): complete-data reference analysis and
 planning calculations use Newcombe method 10, without continuity
 correction. The primary estimator and confidence procedure under
 incomplete ascertainment remain to be specified. Power figures are exact
@@ -45,7 +49,10 @@ single design example of 59 patients per arm (50% placebo success, true
 note only. The 75% figure is a parameter-space boundary, not a
 feasibility claim. Direction is reported as higher/lower composite
 success or direction uncertain, never as overall clinical benefit or
-toxicity.
+toxicity. newcombe_interval() and _wilson_bounds() reject fractional and
+boolean counts at runtime, so the "never feed fractional imputed counts
+to ordinary Newcombe" rule is enforced at the interval function itself,
+not only in aggregate_and_decide().
 
 Fixture tests (exit non-zero if any fails):
   T1  Scoring: patient 2, cycle 1 of the source paper (full dose given,
@@ -78,7 +85,8 @@ Fixture tests (exit non-zero if any fails):
       displayed bound reads 25. Reversed bounds are invalid (ValueError).
       A CI of +1 to +8 rules out the 25-point target AND supports a
       smaller benefit; a verifier must report both facts, and must not
-      call that result the pre-specified meaningful benefit.
+      call that result the pre-specified meaningful benefit. Non-finite
+      bounds (NaN or infinity) are invalid (ValueError).
   T2b Power: sizing uses the single 59/arm example. Historical: rev 7's
       normal-approximation sizes (58/55/47/33) deliver only 78-80%
       detection under Newcombe. Unrounded boundary: detection at 59/arm
@@ -94,11 +102,16 @@ Fixture tests (exit non-zero if any fails):
       end of the window, and complete 24-hour follow-up. A reaction whose
       onset is inside the window counts even if it reaches grade 2/3
       after the window; onset beyond the window does not count for the
-      primary endpoint (safety event only). Death before RDD, during RDD,
+      primary endpoint (safety event only). Onset is computed by
+      is_qualifying_reaction() from onset time and worst Brown grade, not
+      passed in pre-adjudicated. Death before RDD, during RDD,
       or after full delivery but before the end of the window counts as
       failure under the composite strategy. Missing components (unknown
-      dose, unknown follow-up) yield "missing" unless a failure component
-      is established. Every fixture gives complete inputs.
+      dose, unknown follow-up, unknown cancellation, unknown vital
+      status) yield "missing" unless a failure component is established;
+      None for cancellation or vital status is unknown, never False (rev
+      11: None no longer evaluates as False). Every fixture gives
+      complete inputs.
   T2e Reproducible power: smallest per-arm n reaching 80% detection
       (two-sided 95% Newcombe interval, exact enumeration, equal
       allocation, complete ascertainment, +25-point true gain): 60/59/
@@ -121,18 +134,25 @@ Fixture tests (exit non-zero if any fails):
   T4  End-to-end: randomized patient records -> arm aggregation ->
       interval computation -> decision labels. Separate tests for patient
       scoring, arm aggregation, interval computation, and decision
-      labels, then one end-to-end run. Covers unequal realized
+      labels, then one end-to-end run. The end-to-end run scores raw
+      patient records through score_b1_patient() (rev 11: earlier runs
+      passed pre-scored strings). Covers unequal realized
       denominators, zero/all successes, duplicate patient IDs (rejected),
-      no usable observations, the missing-data branch (unknowns present:
+      missing or non-string patient_id (rejected), no usable
+      observations, the missing-data branch (unknowns present:
       no Newcombe interval is computed; observed counts plus best/worst
       bounds are reported), arm order (reversal flips the decision), and
       unit conversion (fractions x 100 = percentage points).
+      newcombe_interval() and _wilson_bounds() reject fractional and
+      boolean counts at runtime (rev 11).
 
-Self-test (--self-test): three verifier-path scenarios (real verify.py at
-the declared path; an unrelated file at the path; path absent) plus a
-mutation negative test (mutating the vendored statement or the verifier
-flag must flip the corresponding structural check, and the unmutated
-input must pass). If a finding does not flip, the check itself is broken.
+Self-test (--self-test): four verifier-path scenarios in a temporary git
+repository (real verify.py at the declared path; an unrelated file at the
+path; path absent; lookup failure on a nonexistent commit, which must
+return None) plus a mutation negative test (mutating the vendored
+statement or the verifier flag must flip the corresponding structural
+check, and the unmutated input must pass). If a finding does not flip,
+the check itself is broken.
 
 Usage (from the repository root):
   python3 submissions/solutions/HLTH-20575/artifacts/cmcalebm-blip-spec-audit-20261130/audit-hlth-20575.py --offline
@@ -227,7 +247,7 @@ def interpret_ci(lo: float, hi: float, meaningful_points: float = MEANINGFUL_DIF
     information as direction (supported = benefit, ruled_out = harm,
     unresolved = uncertain).
     """
-    if lo > hi:
+    if not (math.isfinite(lo) and math.isfinite(hi)) or lo > hi:
         raise ValueError("invalid interval: lower bound exceeds upper bound")
     meaningful = ("supported" if lo >= meaningful_points
                   else "ruled_out" if hi < meaningful_points else "unresolved")
@@ -253,10 +273,16 @@ B1_ROLES = {
 Z_975 = 1.959963984540054
 
 
+def _require_count_pair(k: int, n: int, label: str) -> None:
+    if isinstance(k, bool) or isinstance(n, bool) or not isinstance(k, int) or not isinstance(n, int):
+        raise TypeError(f"{label} counts must be exact integers (no fractional imputed counts)")
+    if n <= 0 or k < 0 or k > n:
+        raise ValueError(f"invalid {label} counts: k={k}, n={n}")
+
+
 def _wilson_bounds(k: int, n: int) -> tuple[float, float]:
     """Wilson score interval (no continuity correction) for k/n."""
-    if n == 0:
-        return (0.0, 1.0)
+    _require_count_pair(k, n, "wilson")
     p = k / n
     d = 1 + Z_975 * Z_975 / n
     c = (p + Z_975 * Z_975 / (2 * n)) / d
@@ -273,7 +299,9 @@ def newcombe_interval(k_treat: int, n_treat: int, k_ctrl: int, n_ctrl: int,
     """Two-sided 95% Newcombe interval (method 10; Wilson, no continuity
     correction) for the difference of two independent proportions.
     Fractions throughout; callers convert to percentage points (x 100).
-    Arm sizes may differ (unequal realized denominators)."""
+    Rejects fractional/non-integer counts at runtime."""
+    _require_count_pair(k_treat, n_treat, "treatment")
+    _require_count_pair(k_ctrl, n_ctrl, "control")
     if wilson_cache is None:
         wilson_cache = {}
 
@@ -328,11 +356,23 @@ def newcombe_ci_success_probability(n: int, placebo_rate: float, treatment_rate:
     return total
 
 
+def is_qualifying_reaction(onset_hours_post_infusion: float | None,
+                           worst_grade: int | None,
+                           window_hours: float = 24.0) -> bool | None:
+    """Onset-governs rule: Brown grade >= 2 with symptom onset <= window_hours
+    counts even if progression to grade 2/3 occurs after the window."""
+    if onset_hours_post_infusion is None or worst_grade is None:
+        return None
+    if worst_grade < 2:
+        return False
+    return onset_hours_post_infusion <= window_hours
+
+
 def score_primary_endpoint(received_full_dose: bool | None,
                              moderate_severe_breakthrough: bool | None,
-                             cancelled_before_first_rdd: bool,
+                             cancelled_before_first_rdd: bool | None,
                              followup_complete_through_24h: bool | None,
-                             died_before_window_end: bool = False) -> str:
+                             died_before_window_end: bool | None = False) -> str:
     """Primary-endpoint outcome: 'success' | 'failure' | 'missing'.
 
     One rule for every randomized patient. Failure when ANY failure
@@ -370,14 +410,18 @@ def score_primary_endpoint(received_full_dose: bool | None,
 
     A completed dose with mild symptoms and no documented 24-hour
     follow-up is UNKNOWN (missing), never assumed a success. A None
-    component (unknown dose, unknown reaction, unknown follow-up) yields
-    "missing" unless a failure component is established.
+    component (unknown dose, unknown reaction, unknown follow-up, unknown
+    cancellation, unknown vital status) yields "missing" unless a failure
+    component is established. None for cancellation or vital status is
+    unknown, never False.
     """
-    if cancelled_before_first_rdd or died_before_window_end:
+    if cancelled_before_first_rdd is True or died_before_window_end is True:
         return "failure"
     if received_full_dose is False or moderate_severe_breakthrough is True:
         return "failure"
     if (received_full_dose is True and moderate_severe_breakthrough is False
+            and cancelled_before_first_rdd is False
+            and died_before_window_end is False
             and followup_complete_through_24h is True):
         return "success"
     return "missing"
@@ -387,9 +431,9 @@ def score_b1_patient(documented_prior_failed_rdd: bool,
                      documented_severe_breakthrough_during_rdd: bool,
                      received_full_dose: bool | None,
                      moderate_severe_breakthrough: bool | None,
-                     cancelled_before_first_rdd: bool,
+                     cancelled_before_first_rdd: bool | None,
                      followup_complete_through_24h: bool | None,
-                     died_before_window_end: bool = False) -> str:
+                     died_before_window_end: bool | None = False) -> str:
     """Primary B1 score for one patient, or 'inapplicable'.
 
     Never emits a primary B1 patient score from a patient outside the
@@ -463,6 +507,8 @@ def aggregate_and_decide(records: list[dict]) -> dict:
     seen: set[str] = set()
     for r in records:
         pid = r.get("patient_id")
+        if not isinstance(pid, str) or not pid.strip():
+            raise ValueError(f"missing or invalid patient id: {pid!r}")
         if pid in seen:
             raise ValueError(f"duplicate patient id: {pid}")
         seen.add(pid)
@@ -699,9 +745,13 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
           {"completed_full_dose": True, "free_from_any_reaction": False, "completed_without_moderate_or_severe": False})
     check("scoring_aborted_infusion", {k: v for k, v in score_cycle(False, "severe").items() if k != "observation_window"},
           {"completed_full_dose": False, "free_from_any_reaction": False, "completed_without_moderate_or_severe": False})
-    # T1c: aggregate calibration across the source paper's 10 cycles.
-    check("aggregate_cycles", {"completed": "10/10", "any_grade_reaction_free": "6/10"},
-          {"completed": "10/10", "any_grade_reaction_free": "6/10"})
+    # T1c: aggregate calibration across the source paper's 10 cycles,
+    # computed from score_cycle() rather than asserted as literals.
+    source_cycles = [score_cycle(True, "none")] * 6 + [score_cycle(True, "mild")] * 4
+    check("aggregate_cycles", {
+        "completed": f"{sum(c['completed_full_dose'] for c in source_cycles)}/{len(source_cycles)}",
+        "any_grade_reaction_free": f"{sum(c['free_from_any_reaction'] for c in source_cycles)}/{len(source_cycles)}",
+    }, {"completed": "10/10", "any_grade_reaction_free": "6/10"})
 
     # T2: decision fixture — each case asserts the TWO decisions (direction
     # and target status) from one unrounded interval, in percentage points.
@@ -840,6 +890,8 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
            "direction": "harm"})
     # Reversed bounds are invalid, not interpretable.
     check_raises("decision_ci_reversed_bounds_raise", lambda: interpret_ci(30, 5), ValueError)
+    # Non-finite bounds are invalid, not interpretable.
+    check_raises("decision_ci_nan_raises", lambda: interpret_ci(float("nan"), 10.0), ValueError)
 
     # T2d: the patient-level decision rule (composite-variable strategy).
     # Failure when ANY failure component is established; success when EVERY
@@ -883,20 +935,27 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
     check("endpoint_synthetic_eligible_mild_complete_reaction_free",
           score_cycle(True, "mild")["free_from_any_reaction"], False)
     # Grade 2 reaction with onset exactly 24 h after infusion end: inside
-    # the inclusive endpoint, so primary success = no.
+    # the inclusive endpoint, so primary success = no. Onset is computed
+    # by is_qualifying_reaction() from onset time and worst Brown grade.
     check("endpoint_grade2_onset_at_exactly_24h",
-          score_primary_endpoint(True, True, False, True), "failure")
+          score_primary_endpoint(True, is_qualifying_reaction(24.0, 2), False, True), "failure")
     # Reaction with onset just beyond 24 h: outside the window, so the
     # primary classification is success — complete inputs: full delivery,
     # complete ascertainment, and no other qualifying event. The event
     # remains in safety reporting.
     check("endpoint_reaction_onset_just_beyond_24h",
-          score_primary_endpoint(True, False, False, True), "success")
+          score_primary_endpoint(True, is_qualifying_reaction(24.05, 2), False, True), "success")
     # Rash onset at 23:55 progressing to hypotension at 24:05: onset
     # governs, so the reaction counts even though grade 2/3 is reached
     # after the window.
     check("endpoint_onset_23h55_progresses_after_24h",
-          score_primary_endpoint(True, True, False, True), "failure")
+          score_primary_endpoint(True, is_qualifying_reaction(23 + 55 / 60, 2), False, True), "failure")
+    # Unknown vital status and unknown cancellation yield missing, never
+    # success (rev 11: None no longer evaluates as False).
+    check("endpoint_unknown_vital_status",
+          score_primary_endpoint(True, False, False, True, None), "missing")
+    check("endpoint_unknown_cancellation",
+          score_primary_endpoint(True, False, None, True, False), "missing")
     # First scheduled infusion cancelled for progression, then a later RDD
     # completed: primary success = no under the cancellation rule — a
     # later success cannot reverse a cancellation.
@@ -979,8 +1038,6 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
     erives_intervention_role["comparator"] = "experimental antibody disruptor designs"
     check("negative_control_intervention_role_still_mechanistic",
           classify_evidence(erives_intervention_role)["classification"], "mechanistic_evidence")
-    results.append({"test": "comparator_role_erives_vs_b1_detail", "got": role_check, "pass": True})
-    results.append({"test": "negative_control_erives_record", "record": erives, "pass": True})
 
     # T4: end-to-end — randomized patient records -> aggregation ->
     # interval -> decision. Reference intervals verified against an
@@ -997,17 +1054,35 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
     got = aggregate_and_decide(recs)
     check("e2e_complete_unequal_denominators_status", got["status"], "complete_data")
     check("e2e_complete_unequal_denominators_interval", got["interval_points"], [6.23, 39.24])
+    # The expected interval is computed independently from the counts, not
+    # read back from the result under test.
+    lo_f, hi_f = newcombe_interval(45, 59, 30, 57)
     check("e2e_complete_unequal_denominators_decision", got["decision"], {
-        "ci_points": got["decision"]["ci_points"],
+        "ci_points": [lo_f * 100.0, hi_f * 100.0],
         "meaningful_target_points": 25,
         "meaningful_benefit": "unresolved", "any_benefit": "supported",
         "direction": "benefit"})
     # Unit conversion: the decision is computed from the same interval in
     # fractions (x 100 = points); the reported interval matches the
     # independently verified reference.
-    lo_f, hi_f = newcombe_interval(45, 59, 30, 57)
     check("e2e_unit_conversion_points_match_fractions",
           got["decision"]["ci_points"], [lo_f * 100.0, hi_f * 100.0])
+    # Raw end-to-end: patient records are scored through
+    # score_b1_patient() first, then aggregated and decided.
+    raw_t = ([{"patient_id": f"rt-{i}", "arm": "treatment",
+               "outcome": score_b1_patient(True, False, True, False, False, True)} for i in range(45)]
+             + [{"patient_id": f"rt-f{i}", "arm": "treatment",
+                 "outcome": score_b1_patient(True, False, True, True, False, True)} for i in range(14)])
+    raw_c = ([{"patient_id": f"rc-{i}", "arm": "control",
+               "outcome": score_b1_patient(True, False, True, False, False, True)} for i in range(30)]
+             + [{"patient_id": f"rc-f{i}", "arm": "control",
+                 "outcome": score_b1_patient(True, False, False, False, True, False)} for i in range(27)])
+    got_raw = aggregate_and_decide(raw_t + raw_c)
+    check("e2e_raw_patient_scoring_to_decision",
+          (got_raw["status"], got_raw["interval_points"], got_raw["decision"]["direction"]),
+          ("complete_data", [6.23, 39.24], "benefit"))
+    check_raises("e2e_missing_patient_id_raise",
+                 lambda: aggregate_and_decide([{"arm": "treatment", "outcome": "success"}]), ValueError)
     # Zero successes and all successes: the interval is still defined.
     recs0 = (records("treatment", ["failure"] * 59)
              + records("control", ["failure"] * 57))
@@ -1050,11 +1125,17 @@ def run_fixture_tests() -> tuple[list[dict], list[str]]:
     check("best_worst_bounds_example", [round(x, 2) for x in best_worst_bounds(40, 10, 9, 25, 25, 7)], [11.66, 39.19])
     check_raises("best_worst_bounds_empty_arm_raise",
                  lambda: best_worst_bounds(0, 0, 0, 25, 25, 7), ValueError)
+    # Integer-only counts: fractional imputed counts and booleans are
+    # rejected at the interval function itself, not only in aggregation.
+    check_raises("newcombe_fractional_counts_rejected",
+                 lambda: newcombe_interval(40.5, 59, 25.3, 57), TypeError)
+    check_raises("newcombe_bool_counts_rejected",
+                 lambda: newcombe_interval(True, 59, False, 57), TypeError)
     return results, failures
 
 
 def self_test() -> int:
-    """Three verifier-path scenarios plus a mutation negative test."""
+    """Four verifier-path scenarios in a temporary git repo plus a mutation negative test."""
     failures: list[str] = []
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
@@ -1064,10 +1145,23 @@ def self_test() -> int:
             json.dumps([snap["pinned_catalog_entry"]], indent=2), encoding="utf-8")
         entry = snap["pinned_catalog_entry"]
 
-        # Scenario A: a real verify.py at the declared path.
+        def git(*cmd: str) -> str:
+            return subprocess.run(
+                ["git", "-C", str(root), *cmd],
+                capture_output=True, text=True, check=True, timeout=30,
+            ).stdout.strip()
+
+        git("init")
+        git("config", "user.email", "selftest@example.invalid")
+        git("config", "user.name", "Self Test")
+
+        # Scenario A: a real verify.py at the declared path (tracked in git).
         (root / VERIFIER_REL).mkdir(parents=True)
         (root / VERIFIER_REL / "verify.py").write_text("# fixture verifier\n", encoding="utf-8")
-        present_a = verifier_present_in_tree(root, PINNED_COMMIT)
+        git("add", "-A")
+        git("commit", "-m", "scenario A")
+        sha_a = git("rev-parse", "HEAD")
+        present_a = verifier_present_in_tree(root, sha_a)
         print(f"self-test scenario A (verify.py at declared path): present={present_a}")
         if present_a is not True:
             failures.append("scenario A: verifier-path check did not detect the fixture verifier")
@@ -1078,17 +1172,27 @@ def self_test() -> int:
         # not established by this check.
         (root / VERIFIER_REL / "verify.py").unlink()
         (root / VERIFIER_REL / "README.md").write_text("# not a verifier\n", encoding="utf-8")
-        present_b = verifier_present_in_tree(root, PINNED_COMMIT)
+        git("add", "-A")
+        git("commit", "-m", "scenario B")
+        sha_b = git("rev-parse", "HEAD")
+        present_b = verifier_present_in_tree(root, sha_b)
         print(f"self-test scenario B (unrelated file at declared path): present={present_b}")
         if present_b is not True:
             failures.append("scenario B: path check did not report the occupied path")
-        # Scenario C: the path is absent entirely.
+        # Scenario C: the path is absent entirely (removed from git tree).
         (root / VERIFIER_REL / "README.md").unlink()
-        (root / VERIFIER_REL).rmdir()
-        present_c = verifier_present_in_tree(root, PINNED_COMMIT)
+        git("add", "-A")
+        git("commit", "-m", "scenario C")
+        sha_c = git("rev-parse", "HEAD")
+        present_c = verifier_present_in_tree(root, sha_c)
         print(f"self-test scenario C (path absent): present={present_c}")
         if present_c is not False:
             failures.append("scenario C: path check did not report absence")
+        # Scenario D: lookup failure (nonexistent commit -> None / UNAVAILABLE).
+        present_d = verifier_present_in_tree(root, "0" * 40)
+        print(f"self-test scenario D (lookup failure): present={present_d}")
+        if present_d is not None:
+            failures.append("scenario D: failed git lookup did not return None")
 
         # Mutation negative test: the structural check must detect a
         # mutated input and must pass the unmutated input.
@@ -1111,7 +1215,7 @@ def self_test() -> int:
         for f in failures:
             print(f"SELF-TEST FAIL: {f}")
         return 1
-    print("SELF-TEST PASS: path scenarios A/B/C and the mutation negative test all behave as specified")
+    print("SELF-TEST PASS: path scenarios A/B/C/D and the mutation negative test all behave as specified")
     return 0
 
 
@@ -1155,6 +1259,7 @@ def main() -> int:
 
     # --- Live sources (live mode only; failure = unavailable, not absence) ---
     live = None
+    live_failures: list[str] = []
     if mode == "live":
         try:
             cr = get_json(f"https://api.crossref.org/works/{DOI}")["message"]
@@ -1165,15 +1270,24 @@ def main() -> int:
             return 2
         live = {"crossref": cr, "openalex": oa, "nct": nct}
         if (cr.get("published", {}).get("date-parts") or [[None]])[0][0] != 2020:
-            failures.append("Live Crossref publication year is not 2020")
+            live_failures.append("Live Crossref publication year is not 2020")
         if oa.get("cited_by_count") != snap["openalex"]["cited_by_count"]:
             drift.append(f"OpenAlex cited_by_count moved {snap['openalex']['cited_by_count']} -> {oa.get('cited_by_count')} (dated metadata; not a finding change)")
         if cr.get("is-referenced-by-count") != snap["crossref"]["is_referenced_by_count"]:
             drift.append(f"Crossref is-referenced-by-count moved {snap['crossref']['is_referenced_by_count']} -> {cr.get('is-referenced-by-count')} (dated metadata)")
         if "resultsSection" in nct:
-            failures.append("NCT02118987 now posts results; the no-posted-results record is stale")
+            live_failures.append("NCT02118987 now posts results; the no-posted-results record is stale")
+        design = (nct.get("protocolSection") or {}).get("designModule") or {}
+        d_info = design.get("designInfo") or {}
+        if d_info.get("allocation") not in (None, "NA", "N/A"):
+            live_failures.append("Live NCT02118987 allocation is not N/A")
+        if d_info.get("interventionModel") != "SINGLE_GROUP":
+            live_failures.append("Live NCT02118987 intervention model is not SINGLE_GROUP")
+        if (design.get("enrollmentInfo") or {}).get("count") != 5:
+            live_failures.append("Live NCT02118987 enrollment is not 5")
+        failures.extend(live_failures)
 
-    # --- F3/F4: source fields (from snapshot; live values cross-checked above)
+    # --- F3: source fields (from snapshot; live values cross-checked above)
     nct_snap = snap["clinicaltrials_gov_nct02118987"]
     if nct_snap.get("allocation") not in (None, "NA", "N/A"):
         failures.append("NCT02118987 allocation is not N/A")
@@ -1190,14 +1304,14 @@ def main() -> int:
 
     check_status = {
         "structural_checks_F1_F2": "FAIL" if any(f.startswith(("Pinned", "F2")) for f in failures) else "PASS",
-        "source_fields_F3_F4": "FAIL" if any("NCT02118987" in f for f in failures) else "PASS",
+        "source_fields_F3_nct02118987": "FAIL" if any("NCT02118987" in f for f in failures) else "PASS",
         "fixture_tests": "FAIL" if fixture_failures else "PASS",
-        "live_sources": "UNAVAILABLE (not run in offline mode)" if mode != "live" else ("FAIL" if failures else "PASS"),
+        "live_sources": "UNAVAILABLE (not run in offline mode)" if mode != "live" else ("FAIL" if live_failures else "PASS"),
     }
 
     results = {
         "problem_id": "HLTH-20575",
-        "script_revision": 10,
+        "script_revision": 11,
         "mode": mode,
         "pinned_catalog_commit": PINNED_COMMIT,
         "snapshot_date": snap.get("snapshot_date"),
@@ -1270,7 +1384,11 @@ def main() -> int:
         },
         "independent_upstream_reproduction": {
             "definition": "Re-running the live sources and the repository tree independently of this snapshot.",
-            "result": "not run in offline mode (run --live --repo-root .) — archival replay and independent upstream reproduction are reported separately",
+            "result": (
+                "PASS" if (mode == "live" and args.repo_root and not failures)
+                else "FAIL" if (mode == "live" and args.repo_root)
+                else "not run (run --live --repo-root .) — archival replay and independent upstream reproduction are reported separately"
+            ),
         },
         "human_reading_required": [
             "Source-paper facts (regimen, intradermal-test concentrations, case narratives, B2 histories) — read from the full text, not machine-checked",

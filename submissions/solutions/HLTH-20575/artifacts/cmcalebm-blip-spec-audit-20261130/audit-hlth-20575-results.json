@@ -31,7 +31,7 @@
   "check_status": {
     "fixture_tests": "PASS",
     "live_sources": "UNAVAILABLE (not run in offline mode)",
-    "source_fields_F3_F4": "PASS",
+    "source_fields_F3_nct02118987": "PASS",
     "structural_checks_F1_F2": "PASS"
   },
   "checks": {
@@ -730,6 +730,12 @@
       "want": "ValueError raised"
     },
     {
+      "got": "ValueError raised",
+      "pass": true,
+      "test": "decision_ci_nan_raises",
+      "want": "ValueError raised"
+    },
+    {
       "got": "failure",
       "pass": true,
       "test": "endpoint_cancelled_for_progression",
@@ -824,6 +830,18 @@
       "pass": true,
       "test": "endpoint_onset_23h55_progresses_after_24h",
       "want": "failure"
+    },
+    {
+      "got": "missing",
+      "pass": true,
+      "test": "endpoint_unknown_vital_status",
+      "want": "missing"
+    },
+    {
+      "got": "missing",
+      "pass": true,
+      "test": "endpoint_unknown_cancellation",
+      "want": "missing"
     },
     {
       "got": "failure",
@@ -942,39 +960,6 @@
       "want": "mechanistic_evidence"
     },
     {
-      "got": {
-        "b1_roles": {
-          "comparator": "matched placebo",
-          "intervention": "omalizumab",
-          "measurement": "clinical breakthrough reaction at first scheduled RDD"
-        },
-        "clinical_credit": false,
-        "reason": "omalizumab is the comparator here but the intervention in B1; measurement is an in vitro assay, not a clinical RDD outcome",
-        "record_roles": {
-          "comparator": "omalizumab",
-          "intervention": "experimental antibody disruptor designs",
-          "measurement": "IgE displacement (assay)"
-        },
-        "roles_match_b1": false
-      },
-      "pass": true,
-      "test": "comparator_role_erives_vs_b1_detail"
-    },
-    {
-      "pass": true,
-      "record": {
-        "assay_result": "20/91 designs active against receptor-bound IgE; 3 variants removed more receptor-bound IgE than omalizumab at the reported concentrations",
-        "citation": "Erives et al., bioRxiv 2026.11.09.765431 (v1, posted 2026-11-11)",
-        "comparator": "omalizumab",
-        "endpoint": "IgE displacement (assay)",
-        "intervention": "experimental antibody disruptor designs",
-        "intervention_setting": "in vitro IgE disruptor screen",
-        "randomized_patients": 0,
-        "units": "antibody designs"
-      },
-      "test": "negative_control_erives_record"
-    },
-    {
       "got": "complete_data",
       "pass": true,
       "test": "e2e_complete_unequal_denominators_status",
@@ -1027,6 +1012,32 @@
         6.225192972202712,
         39.2361249236198
       ]
+    },
+    {
+      "got": [
+        "complete_data",
+        [
+          6.23,
+          39.24
+        ],
+        "benefit"
+      ],
+      "pass": true,
+      "test": "e2e_raw_patient_scoring_to_decision",
+      "want": [
+        "complete_data",
+        [
+          6.23,
+          39.24
+        ],
+        "benefit"
+      ]
+    },
+    {
+      "got": "ValueError raised",
+      "pass": true,
+      "test": "e2e_missing_patient_id_raise",
+      "want": "ValueError raised"
     },
     {
       "got": [
@@ -1169,6 +1180,18 @@
       "pass": true,
       "test": "best_worst_bounds_empty_arm_raise",
       "want": "ValueError raised"
+    },
+    {
+      "got": "TypeError raised",
+      "pass": true,
+      "test": "newcombe_fractional_counts_rejected",
+      "want": "TypeError raised"
+    },
+    {
+      "got": "TypeError raised",
+      "pass": true,
+      "test": "newcombe_bool_counts_rejected",
+      "want": "TypeError raised"
     }
   ],
   "human_reading_required": [
@@ -1182,7 +1205,7 @@
   ],
   "independent_upstream_reproduction": {
     "definition": "Re-running the live sources and the repository tree independently of this snapshot.",
-    "result": "not run in offline mode (run --live --repo-root .) \u2014 archival replay and independent upstream reproduction are reported separately"
+    "result": "not run (run --live --repo-root .) \u2014 archival replay and independent upstream reproduction are reported separately"
   },
   "live_refresh": {
     "drift": [],
@@ -1200,7 +1223,7 @@
   },
   "pinned_catalog_commit": "b85742e2961a36d117d7f582c92b353e4e8127ad",
   "problem_id": "HLTH-20575",
-  "script_revision": 10,
+  "script_revision": 11,
   "snapshot_date": "2026-11-30",
   "source_paper_facts_manual": {
     "aggregate_cycles": {
