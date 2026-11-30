@@ -119,4 +119,4 @@ for trial in range(60):
         nontrivial += 1
         n_checks += 1
 print("60 tree laws; %d with nonzero support density" % nontrivial)
-print("checks:", n_checks)
+

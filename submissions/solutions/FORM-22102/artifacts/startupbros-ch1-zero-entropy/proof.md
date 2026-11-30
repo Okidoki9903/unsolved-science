@@ -29,7 +29,7 @@ So a zero-entropy z satisfying (Ch1) always satisfies (Ch), and the requested z 
 
 **Step 1: d = 0 implies (Ch).** Every product z^{i_0}(n) ... z^{i_r}(n+a_r) with i_s ∈ {1,2} has absolute value
 at most 1[z(n) ≠ 0]. So the averages in (Ch) are bounded by (1/N) #{n ≤ N : z(n) ≠ 0}, which tends to 0 when d = 0.
-Hence, once d = 0, (Ch) holds. This is the only place (Ch) is used; the rest assumes only (Ch1).
+Hence, once d = 0, (Ch) holds.
 
 **Step 2: a frequency bound from (Ch1).** Fix ℓ ≥ 1 and a word v ∈ {−1,0,1}^ℓ. Let S = {j ∈ {0,...,ℓ−1} : v_j ≠ 0}
 and s = |S|. For n ≥ 1 put
@@ -42,7 +42,7 @@ Each factor lies in {0, 1, 2}, and it equals 2 exactly when z(n+j) = v_j. So Φ_
 
 (if the block equals v then every factor is 2; if S = ∅ the product is 1 and (1) is trivial).
 Expanding the product gives Φ_n = Σ_{A⊆S} v_A ∏_{j∈A} z(n+j), with v_A = ∏_{j∈A} v_j. The term A = ∅ is 1.
-For A = {b_0 < b_1 < ... < b_r} ≠ ∅ put m = n + b_0 and a_i = b_i − b_0. The summand is
+For A = {b_0 < b_1 < ... < b_r} ≠ ∅ put m = n + b_0 and a_i = b_i − b_0. Then ∏_{j∈A} z(n+j) =
 z(m) z(m+a_1) ... z(m+a_r). Summing over n ≤ N means summing over m in [1+b_0, N+b_0], which differs from
 [1, N] by at most 2 b_0 terms, each of absolute value at most 1. By (Ch1),
 (1/N) Σ_{n≤N} ∏_{j∈A} z(n+j) → 0. There are at most 2^ℓ sets A, so
