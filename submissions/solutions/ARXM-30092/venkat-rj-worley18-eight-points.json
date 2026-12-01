@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30092",
+  "contribution_type": "reduction",
+  "github_handle": "Venkat-RJ",
+  "models_or_engines": [
+    "Codex",
+    "Lean 4.36.0",
+    "OR-Tools CP-SAT 9.14"
+  ],
+  "summary": "An explicit 184-element lattice with eight join-irreducibles and 80 meet-irreducibles proves f(8) >= 80 for Worley Problem 18. Uniform-layer extension gives f(9) >= 150 and f(10) >= 276.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/venkat-rj-worley18/Proof.md",
+  "proof_file": "artifacts/venkat-rj-worley18/Construction.lean",
+  "reduction": {
+    "target": "Certify lower bounds for the extremal lattice problem by constructing union-independent families and taking the intersection closure of their complements",
+    "argument": "Split eight points into four-point blocks A,B and distinguish p in B. Take the six pairs of A, the four triples of B, the six pairs of A extended by p, and every four-set except B and the five four-subsets of A union {p}. Each of the resulting 80 sets has a private point among its strictly smaller selected subsets. The intersection closure of their complements has all eight singletons as its join-irreducibles and precisely the 80 generators as its meet-irreducibles. Independent Hasse-diagram enumeration finds 184 elements and both claimed counts. Lean certifies the 80-mask family and union independence. The exact maximum remains open."
+  },
+  "references": [
+    "https://theworld.com/~worley/Math/problem-notebook.pdf#nameddest=problem-18",
+    "https://oeis.org/A347025",
+    "https://doi.org/10.1016/j.laa.2011.03.061",
+    "https://github.com/willblair0708/verified-combinatorics/tree/main/union-free-A347025"
+  ]
+}
