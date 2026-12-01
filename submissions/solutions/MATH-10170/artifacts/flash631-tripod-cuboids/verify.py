@@ -1,6 +1,7 @@
 """Replay the tripod grid-exponent certificate. Only the Python standard library is needed."""
 
 import argparse
+from bisect import bisect_left
 import hashlib
 import json
 from itertools import accumulate, combinations
@@ -14,6 +15,20 @@ SOURCE = ("https://raw.githubusercontent.com/aomussi/ai-math-open-problems/"
           "results/green-problem-88/certificate/boxes-1882.json")
 DIGEST = "107223f71a138809abe458e1540ec231b06ff43018de708d958b6c75196d8425"
 SCALE = 1 << 100
+
+
+def remap_boundaries(boxes, old_widths, splits):
+    if len(splits) != 3:
+        raise ValueError("expected split locations on three axes")
+    for axis, locations in zip(old_widths, splits):
+        if (any(type(i) is not int or not 0 <= i < len(axis) for i in locations)
+                or locations != sorted(set(locations))):
+            raise ValueError("invalid split interval indices")
+    return [
+        [[lo + bisect_left(locations, lo), hi + bisect_left(locations, hi)]
+         for (lo, hi), locations in zip(box, splits)]
+        for box in boxes
+    ]
 
 
 def check_boxes(boxes, widths, denominator):
@@ -74,18 +89,22 @@ def main():
     source = json.loads(raw)
     cert = json.loads((HERE / "certificate.json").read_bytes())
     base = source["boxes"]
-    boxes = list(base)
+    splits = cert["split_interval_indices"]
+    remapped = remap_boundaries(base, source["axis_widths"], splits)
+    boxes = list(remapped)
     seen = set()
     for i, replacement in cert["replacements"]:
         if type(i) is not int or not 0 <= i < len(base) or i in seen:
             raise ValueError("invalid replacement index")
         if len(replacement) != 3 or not all(a <= x < y <= b for (a, b), (x, y)
-                                            in zip(replacement, base[i])):
+                                            in zip(replacement, remapped[i])):
             raise ValueError("an extension must contain the old interval in boundary indices")
         seen.add(i)
         boxes[i] = replacement
     boxes.extend(cert["additions"])
-    if list(map(len, cert["axis_widths"])) != list(map(len, source["axis_widths"])):
+    expected_width_counts = [len(axis) + len(locations)
+                             for axis, locations in zip(source["axis_widths"], splits)]
+    if list(map(len, cert["axis_widths"])) != expected_width_counts:
         raise ValueError("number of elementary intervals changed")
     bits = cert["exponent_bits"]
     tick = cert["lower_tick"]
