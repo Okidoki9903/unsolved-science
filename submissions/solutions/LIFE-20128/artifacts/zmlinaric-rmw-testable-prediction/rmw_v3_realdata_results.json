@@ -1,0 +1,778 @@
+{
+ "problem_id": "LIFE-20128",
+ "purpose": "semi-synthetic real-data test of RM-W version 3; truth by construction (random split + binomial thinning)",
+ "data": {
+  "n_ticks": 28,
+  "n_asv": 2616,
+  "dominant_asv": "ASV1",
+  "dominant_share_median": 0.859,
+  "sha256_tick_counts_by_tick_csv": "bda6fd13da3983af100a2eb167da62e8a90a9e20bb2ad644d6b24d9aa5dcf272"
+ },
+ "config": {
+  "master_seed": 90417,
+  "n_splits": 200,
+  "alpha": 0.05,
+  "fold": 4.0,
+  "prevalence_filter": 0.1,
+  "rmw": {
+   "REF_FRAC": 0.5,
+   "DOM_CAP": 0.25,
+   "BIAS_EST": "mode",
+   "SYMMETRIC_ELIGIBILITY": true
+  }
+ },
+ "environment": {
+  "python": "3.11.16",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1"
+ },
+ "scenarios": [
+  {
+   "scenario": 0,
+   "label": "no signal",
+   "load": 1.0,
+   "depth_ratio": 1.0,
+   "frac_da": 0.0,
+   "direction": "balanced",
+   "n_splits": 200,
+   "mean_zero_fraction_g0": 0.701,
+   "mean_zero_fraction_g1": 0.699,
+   "methods": {
+    "TSS-W": {
+     "FDR_mean_FDP": 0.0,
+     "FDR_lower95_one_sided": 0.0,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0,
+     "frac_splits_with_any_false_discovery": 0.0,
+     "mean_discoveries": 0.0,
+     "mean_false_discoveries": 0.0
+    },
+    "RAR-W": {
+     "FDR_mean_FDP": 0.0,
+     "FDR_lower95_one_sided": 0.0,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0,
+     "frac_splits_with_any_false_discovery": 0.0,
+     "mean_discoveries": 0.0,
+     "mean_false_discoveries": 0.0
+    },
+    "CLR-W": {
+     "FDR_mean_FDP": 0.005,
+     "FDR_lower95_one_sided": -0.0032,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0,
+     "frac_splits_with_any_false_discovery": 0.005,
+     "mean_discoveries": 0.04,
+     "mean_false_discoveries": 0.04
+    },
+    "RM-W": {
+     "FDR_mean_FDP": 0.0,
+     "FDR_lower95_one_sided": 0.0,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0,
+     "frac_splits_with_any_false_discovery": 0.0,
+     "mean_discoveries": 0.0,
+     "mean_false_discoveries": 0.0
+    }
+   }
+  },
+  {
+   "scenario": 1,
+   "label": "no signal, depth ratio 10",
+   "load": 1.0,
+   "depth_ratio": 10.0,
+   "frac_da": 0.0,
+   "direction": "balanced",
+   "n_splits": 200,
+   "mean_zero_fraction_g0": 0.649,
+   "mean_zero_fraction_g1": 0.798,
+   "methods": {
+    "TSS-W": {
+     "FDR_mean_FDP": 0.07,
+     "FDR_lower95_one_sided": 0.0402,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0,
+     "frac_splits_with_any_false_discovery": 0.07,
+     "mean_discoveries": 0.15,
+     "mean_false_discoveries": 0.15
+    },
+    "RAR-W": {
+     "FDR_mean_FDP": 0.0,
+     "FDR_lower95_one_sided": 0.0,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0,
+     "frac_splits_with_any_false_discovery": 0.0,
+     "mean_discoveries": 0.0,
+     "mean_false_discoveries": 0.0
+    },
+    "CLR-W": {
+     "FDR_mean_FDP": 1.0,
+     "FDR_lower95_one_sided": 1.0,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.0,
+     "frac_splits_with_any_false_discovery": 1.0,
+     "mean_discoveries": 160.97,
+     "mean_false_discoveries": 160.97
+    },
+    "RM-W": {
+     "FDR_mean_FDP": 0.005,
+     "FDR_lower95_one_sided": -0.0032,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0,
+     "frac_splits_with_any_false_discovery": 0.005,
+     "mean_discoveries": 0.01,
+     "mean_false_discoveries": 0.01
+    }
+   }
+  },
+  {
+   "scenario": 2,
+   "label": "no signal, dominant load x10",
+   "load": 10.0,
+   "depth_ratio": 1.0,
+   "frac_da": 0.0,
+   "direction": "balanced",
+   "n_splits": 200,
+   "mean_zero_fraction_g0": 0.651,
+   "mean_zero_fraction_g1": 0.796,
+   "methods": {
+    "TSS-W": {
+     "FDR_mean_FDP": 0.9764,
+     "FDR_lower95_one_sided": 0.9665,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.385,
+     "frac_splits_with_any_false_discovery": 0.995,
+     "mean_discoveries": 24.0,
+     "mean_false_discoveries": 23.61
+    },
+    "RAR-W": {
+     "FDR_mean_FDP": 0.9392,
+     "FDR_lower95_one_sided": 0.916,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.325,
+     "frac_splits_with_any_false_discovery": 0.96,
+     "mean_discoveries": 14.36,
+     "mean_false_discoveries": 14.03
+    },
+    "CLR-W": {
+     "FDR_mean_FDP": 0.9999,
+     "FDR_lower95_one_sided": 0.9998,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.05,
+     "frac_splits_with_any_false_discovery": 1.0,
+     "mean_discoveries": 135.97,
+     "mean_false_discoveries": 135.93
+    },
+    "RM-W": {
+     "FDR_mean_FDP": 0.0072,
+     "FDR_lower95_one_sided": -0.0015,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.255,
+     "frac_splits_with_any_false_discovery": 0.01,
+     "mean_discoveries": 0.34,
+     "mean_false_discoveries": 0.08
+    }
+   }
+  },
+  {
+   "scenario": 3,
+   "label": "no signal, dominant load x10, depth ratio 10",
+   "load": 10.0,
+   "depth_ratio": 10.0,
+   "frac_da": 0.0,
+   "direction": "balanced",
+   "n_splits": 200,
+   "mean_zero_fraction_g0": 0.602,
+   "mean_zero_fraction_g1": 0.908,
+   "methods": {
+    "TSS-W": {
+     "FDR_mean_FDP": 0.9944,
+     "FDR_lower95_one_sided": 0.9939,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.85,
+     "frac_splits_with_any_false_discovery": 1.0,
+     "mean_discoveries": 174.64,
+     "mean_false_discoveries": 173.79
+    },
+    "RAR-W": {
+     "FDR_mean_FDP": 0.9193,
+     "FDR_lower95_one_sided": 0.8952,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.265,
+     "frac_splits_with_any_false_discovery": 0.96,
+     "mean_discoveries": 4.38,
+     "mean_false_discoveries": 4.12
+    },
+    "CLR-W": {
+     "FDR_mean_FDP": 0.9976,
+     "FDR_lower95_one_sided": 0.9976,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 1.0,
+     "frac_splits_with_any_false_discovery": 1.0,
+     "mean_discoveries": 418.02,
+     "mean_false_discoveries": 417.02
+    },
+    "RM-W": {
+     "FDR_mean_FDP": 0.0,
+     "FDR_lower95_one_sided": 0.0,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0,
+     "frac_splits_with_any_false_discovery": 0.0,
+     "mean_discoveries": 0.0,
+     "mean_false_discoveries": 0.0
+    }
+   }
+  },
+  {
+   "scenario": 4,
+   "label": "10% of taxa 4-fold, balanced",
+   "load": 1.0,
+   "depth_ratio": 1.0,
+   "frac_da": 0.1,
+   "direction": "balanced",
+   "n_splits": 200,
+   "mean_zero_fraction_g0": 0.705,
+   "mean_zero_fraction_g1": 0.697,
+   "methods": {
+    "TSS-W": {
+     "FDR_mean_FDP": 0.0,
+     "FDR_lower95_one_sided": 0.0,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.001,
+     "frac_splits_with_any_false_discovery": 0.0,
+     "mean_discoveries": 0.12,
+     "mean_false_discoveries": 0.0
+    },
+    "RAR-W": {
+     "FDR_mean_FDP": 0.0,
+     "FDR_lower95_one_sided": 0.0,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0011,
+     "frac_splits_with_any_false_discovery": 0.0,
+     "mean_discoveries": 0.13,
+     "mean_false_discoveries": 0.0
+    },
+    "CLR-W": {
+     "FDR_mean_FDP": 0.0025,
+     "FDR_lower95_one_sided": -0.0016,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0007,
+     "frac_splits_with_any_false_discovery": 0.005,
+     "mean_discoveries": 0.09,
+     "mean_false_discoveries": 0.01
+    },
+    "RM-W": {
+     "FDR_mean_FDP": 0.0075,
+     "FDR_lower95_one_sided": -0.0017,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0009,
+     "frac_splits_with_any_false_discovery": 0.01,
+     "mean_discoveries": 0.14,
+     "mean_false_discoveries": 0.02
+    }
+   }
+  },
+  {
+   "scenario": 5,
+   "label": "10% of taxa 4-fold, all up",
+   "load": 1.0,
+   "depth_ratio": 1.0,
+   "frac_da": 0.1,
+   "direction": "all_up",
+   "n_splits": 200,
+   "mean_zero_fraction_g0": 0.704,
+   "mean_zero_fraction_g1": 0.698,
+   "methods": {
+    "TSS-W": {
+     "FDR_mean_FDP": 0.0,
+     "FDR_lower95_one_sided": 0.0,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0009,
+     "frac_splits_with_any_false_discovery": 0.0,
+     "mean_discoveries": 0.11,
+     "mean_false_discoveries": 0.0
+    },
+    "RAR-W": {
+     "FDR_mean_FDP": 0.0,
+     "FDR_lower95_one_sided": 0.0,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0009,
+     "frac_splits_with_any_false_discovery": 0.0,
+     "mean_discoveries": 0.11,
+     "mean_false_discoveries": 0.0
+    },
+    "CLR-W": {
+     "FDR_mean_FDP": 0.0044,
+     "FDR_lower95_one_sided": -0.0028,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0004,
+     "frac_splits_with_any_false_discovery": 0.005,
+     "mean_discoveries": 0.12,
+     "mean_false_discoveries": 0.07
+    },
+    "RM-W": {
+     "FDR_mean_FDP": 0.02,
+     "FDR_lower95_one_sided": 0.0037,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0005,
+     "frac_splits_with_any_false_discovery": 0.02,
+     "mean_discoveries": 0.14,
+     "mean_false_discoveries": 0.08
+    }
+   }
+  },
+  {
+   "scenario": 6,
+   "label": "10% of taxa 4-fold, balanced, depth ratio 10",
+   "load": 1.0,
+   "depth_ratio": 10.0,
+   "frac_da": 0.1,
+   "direction": "balanced",
+   "n_splits": 200,
+   "mean_zero_fraction_g0": 0.652,
+   "mean_zero_fraction_g1": 0.796,
+   "methods": {
+    "TSS-W": {
+     "FDR_mean_FDP": 0.1017,
+     "FDR_lower95_one_sided": 0.0706,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.0031,
+     "frac_splits_with_any_false_discovery": 0.15,
+     "mean_discoveries": 0.49,
+     "mean_false_discoveries": 0.2
+    },
+    "RAR-W": {
+     "FDR_mean_FDP": 0.0,
+     "FDR_lower95_one_sided": 0.0,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0009,
+     "frac_splits_with_any_false_discovery": 0.0,
+     "mean_discoveries": 0.09,
+     "mean_false_discoveries": 0.0
+    },
+    "CLR-W": {
+     "FDR_mean_FDP": 0.8859,
+     "FDR_lower95_one_sided": 0.8753,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.1368,
+     "frac_splits_with_any_false_discovery": 1.0,
+     "mean_discoveries": 142.44,
+     "mean_false_discoveries": 129.68
+    },
+    "RM-W": {
+     "FDR_mean_FDP": 0.01,
+     "FDR_lower95_one_sided": -0.0016,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0002,
+     "frac_splits_with_any_false_discovery": 0.01,
+     "mean_discoveries": 0.05,
+     "mean_false_discoveries": 0.03
+    }
+   }
+  },
+  {
+   "scenario": 7,
+   "label": "10% of taxa 4-fold, all up, dominant load x10",
+   "load": 10.0,
+   "depth_ratio": 1.0,
+   "frac_da": 0.1,
+   "direction": "all_up",
+   "n_splits": 200,
+   "mean_zero_fraction_g0": 0.653,
+   "mean_zero_fraction_g1": 0.794,
+   "methods": {
+    "TSS-W": {
+     "FDR_mean_FDP": 0.953,
+     "FDR_lower95_one_sided": 0.9377,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.0083,
+     "frac_splits_with_any_false_discovery": 0.99,
+     "mean_discoveries": 22.66,
+     "mean_false_discoveries": 21.9
+    },
+    "RAR-W": {
+     "FDR_mean_FDP": 0.949,
+     "FDR_lower95_one_sided": 0.931,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.0053,
+     "frac_splits_with_any_false_discovery": 0.98,
+     "mean_discoveries": 14.34,
+     "mean_false_discoveries": 13.86
+    },
+    "CLR-W": {
+     "FDR_mean_FDP": 0.9246,
+     "FDR_lower95_one_sided": 0.9182,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.1428,
+     "frac_splits_with_any_false_discovery": 1.0,
+     "mean_discoveries": 136.18,
+     "mean_false_discoveries": 123.08
+    },
+    "RM-W": {
+     "FDR_mean_FDP": 0.0,
+     "FDR_lower95_one_sided": 0.0,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0026,
+     "frac_splits_with_any_false_discovery": 0.0,
+     "mean_discoveries": 0.23,
+     "mean_false_discoveries": 0.0
+    }
+   }
+  },
+  {
+   "scenario": 8,
+   "label": "10% of taxa 4-fold, balanced, dominant load x10, depth ratio 10",
+   "load": 10.0,
+   "depth_ratio": 10.0,
+   "frac_da": 0.1,
+   "direction": "balanced",
+   "n_splits": 200,
+   "mean_zero_fraction_g0": 0.602,
+   "mean_zero_fraction_g1": 0.909,
+   "methods": {
+    "TSS-W": {
+     "FDR_mean_FDP": 0.8963,
+     "FDR_lower95_one_sided": 0.893,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.2265,
+     "frac_splits_with_any_false_discovery": 1.0,
+     "mean_discoveries": 182.8,
+     "mean_false_discoveries": 164.65
+    },
+    "RAR-W": {
+     "FDR_mean_FDP": 0.7698,
+     "FDR_lower95_one_sided": 0.7345,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.0106,
+     "frac_splits_with_any_false_discovery": 0.91,
+     "mean_discoveries": 4.62,
+     "mean_false_discoveries": 3.77
+    },
+    "CLR-W": {
+     "FDR_mean_FDP": 0.9136,
+     "FDR_lower95_one_sided": 0.9123,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.454,
+     "frac_splits_with_any_false_discovery": 1.0,
+     "mean_discoveries": 414.18,
+     "mean_false_discoveries": 378.39
+    },
+    "RM-W": {
+     "FDR_mean_FDP": 0.0,
+     "FDR_lower95_one_sided": 0.0,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0002,
+     "frac_splits_with_any_false_discovery": 0.0,
+     "mean_discoveries": 0.01,
+     "mean_false_discoveries": 0.0
+    }
+   }
+  },
+  {
+   "scenario": 9,
+   "label": "30% of taxa 4-fold, all up, dominant load x10",
+   "load": 10.0,
+   "depth_ratio": 1.0,
+   "frac_da": 0.3,
+   "direction": "all_up",
+   "n_splits": 200,
+   "mean_zero_fraction_g0": 0.662,
+   "mean_zero_fraction_g1": 0.786,
+   "methods": {
+    "TSS-W": {
+     "FDR_mean_FDP": 0.8388,
+     "FDR_lower95_one_sided": 0.8066,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.0044,
+     "frac_splits_with_any_false_discovery": 0.925,
+     "mean_discoveries": 15.59,
+     "mean_false_discoveries": 14.39
+    },
+    "RAR-W": {
+     "FDR_mean_FDP": 0.8457,
+     "FDR_lower95_one_sided": 0.8101,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.0025,
+     "frac_splits_with_any_false_discovery": 0.9,
+     "mean_discoveries": 10.04,
+     "mean_false_discoveries": 9.37
+    },
+    "CLR-W": {
+     "FDR_mean_FDP": 0.8009,
+     "FDR_lower95_one_sided": 0.7822,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.0958,
+     "frac_splits_with_any_false_discovery": 0.99,
+     "mean_discoveries": 92.28,
+     "mean_false_discoveries": 66.08
+    },
+    "RM-W": {
+     "FDR_mean_FDP": 0.0,
+     "FDR_lower95_one_sided": 0.0,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.001,
+     "frac_splits_with_any_false_discovery": 0.0,
+     "mean_discoveries": 0.28,
+     "mean_false_discoveries": 0.0
+    }
+   }
+  }
+ ],
+ "posthoc_power_scenarios": [
+  {
+   "scenario": 0,
+   "label": "post hoc: 20% of prevalent taxa 50-fold, balanced",
+   "load": 1.0,
+   "depth_ratio": 1.0,
+   "direction": "balanced",
+   "cand_prev": 0.75,
+   "fold": 50.0,
+   "frac_da": 0.2,
+   "n_splits": 200,
+   "mean_zero_fraction_g0": 0.702,
+   "mean_zero_fraction_g1": 0.706,
+   "methods": {
+    "TSS-W": {
+     "FDR_mean_FDP": 0.0071,
+     "FDR_lower95_one_sided": 0.0042,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.5443,
+     "frac_splits_with_any_false_discovery": 0.08,
+     "mean_discoveries": 12.07,
+     "mean_false_discoveries": 0.1
+    },
+    "RAR-W": {
+     "FDR_mean_FDP": 0.006,
+     "FDR_lower95_one_sided": 0.0031,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.4752,
+     "frac_splits_with_any_false_discovery": 0.06,
+     "mean_discoveries": 10.54,
+     "mean_false_discoveries": 0.08
+    },
+    "CLR-W": {
+     "FDR_mean_FDP": 0.0243,
+     "FDR_lower95_one_sided": 0.0131,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.6177,
+     "frac_splits_with_any_false_discovery": 0.155,
+     "mean_discoveries": 14.6,
+     "mean_false_discoveries": 1.0
+    },
+    "RM-W": {
+     "FDR_mean_FDP": 0.0214,
+     "FDR_lower95_one_sided": 0.0131,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.632,
+     "frac_splits_with_any_false_discovery": 0.16,
+     "mean_discoveries": 14.38,
+     "mean_false_discoveries": 0.47
+    }
+   }
+  },
+  {
+   "scenario": 1,
+   "label": "post hoc: 20% of prevalent taxa 50-fold, all up",
+   "load": 1.0,
+   "depth_ratio": 1.0,
+   "direction": "all_up",
+   "cand_prev": 0.75,
+   "fold": 50.0,
+   "frac_da": 0.2,
+   "n_splits": 200,
+   "mean_zero_fraction_g0": 0.708,
+   "mean_zero_fraction_g1": 0.699,
+   "methods": {
+    "TSS-W": {
+     "FDR_mean_FDP": 0.006,
+     "FDR_lower95_one_sided": 0.0028,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.5295,
+     "frac_splits_with_any_false_discovery": 0.055,
+     "mean_discoveries": 11.73,
+     "mean_false_discoveries": 0.08
+    },
+    "RAR-W": {
+     "FDR_mean_FDP": 0.0044,
+     "FDR_lower95_one_sided": 0.0015,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.4645,
+     "frac_splits_with_any_false_discovery": 0.045,
+     "mean_discoveries": 10.29,
+     "mean_false_discoveries": 0.07
+    },
+    "CLR-W": {
+     "FDR_mean_FDP": 0.0123,
+     "FDR_lower95_one_sided": 0.0045,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.5916,
+     "frac_splits_with_any_false_discovery": 0.1,
+     "mean_discoveries": 13.8,
+     "mean_false_discoveries": 0.79
+    },
+    "RM-W": {
+     "FDR_mean_FDP": 0.0149,
+     "FDR_lower95_one_sided": 0.0089,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.6205,
+     "frac_splits_with_any_false_discovery": 0.125,
+     "mean_discoveries": 13.96,
+     "mean_false_discoveries": 0.32
+    }
+   }
+  },
+  {
+   "scenario": 2,
+   "label": "post hoc: 20% of prevalent taxa 50-fold, balanced, depth ratio 10",
+   "load": 1.0,
+   "depth_ratio": 10.0,
+   "direction": "balanced",
+   "cand_prev": 0.75,
+   "fold": 50.0,
+   "frac_da": 0.2,
+   "n_splits": 200,
+   "mean_zero_fraction_g0": 0.654,
+   "mean_zero_fraction_g1": 0.803,
+   "methods": {
+    "TSS-W": {
+     "FDR_mean_FDP": 0.0969,
+     "FDR_lower95_one_sided": 0.0829,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.4552,
+     "frac_splits_with_any_false_discovery": 0.53,
+     "mean_discoveries": 11.41,
+     "mean_false_discoveries": 1.41
+    },
+    "RAR-W": {
+     "FDR_mean_FDP": 0.0017,
+     "FDR_lower95_one_sided": -0.0011,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.1561,
+     "frac_splits_with_any_false_discovery": 0.005,
+     "mean_discoveries": 3.44,
+     "mean_false_discoveries": 0.01
+    },
+    "CLR-W": {
+     "FDR_mean_FDP": 0.8019,
+     "FDR_lower95_one_sided": 0.7802,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.6396,
+     "frac_splits_with_any_false_discovery": 1.0,
+     "mean_discoveries": 166.76,
+     "mean_false_discoveries": 152.72
+    },
+    "RM-W": {
+     "FDR_mean_FDP": 0.0068,
+     "FDR_lower95_one_sided": 0.0022,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.2124,
+     "frac_splits_with_any_false_discovery": 0.035,
+     "mean_discoveries": 4.71,
+     "mean_false_discoveries": 0.05
+    }
+   }
+  },
+  {
+   "scenario": 3,
+   "label": "post hoc: 20% of prevalent taxa 50-fold, all up, dominant load x10",
+   "load": 10.0,
+   "depth_ratio": 1.0,
+   "direction": "all_up",
+   "cand_prev": 0.75,
+   "fold": 50.0,
+   "frac_da": 0.2,
+   "n_splits": 200,
+   "mean_zero_fraction_g0": 0.663,
+   "mean_zero_fraction_g1": 0.793,
+   "methods": {
+    "TSS-W": {
+     "FDR_mean_FDP": 0.8126,
+     "FDR_lower95_one_sided": 0.7826,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.058,
+     "frac_splits_with_any_false_discovery": 0.975,
+     "mean_discoveries": 19.41,
+     "mean_false_discoveries": 18.09
+    },
+    "RAR-W": {
+     "FDR_mean_FDP": 0.7944,
+     "FDR_lower95_one_sided": 0.7598,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.0379,
+     "frac_splits_with_any_false_discovery": 0.925,
+     "mean_discoveries": 11.91,
+     "mean_false_discoveries": 11.04
+    },
+    "CLR-W": {
+     "FDR_mean_FDP": 0.8113,
+     "FDR_lower95_one_sided": 0.7887,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.3968,
+     "frac_splits_with_any_false_discovery": 0.995,
+     "mean_discoveries": 133.34,
+     "mean_false_discoveries": 124.25
+    },
+    "RM-W": {
+     "FDR_mean_FDP": 0.0109,
+     "FDR_lower95_one_sided": 0.0043,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.26,
+     "frac_splits_with_any_false_discovery": 0.05,
+     "mean_discoveries": 6.1,
+     "mean_false_discoveries": 0.15
+    }
+   }
+  },
+  {
+   "scenario": 4,
+   "label": "post hoc: 20% of prevalent taxa 50-fold, balanced, dominant load x10, depth ratio 10",
+   "load": 10.0,
+   "depth_ratio": 10.0,
+   "direction": "balanced",
+   "cand_prev": 0.75,
+   "fold": 50.0,
+   "frac_da": 0.2,
+   "n_splits": 200,
+   "mean_zero_fraction_g0": 0.607,
+   "mean_zero_fraction_g1": 0.911,
+   "methods": {
+    "TSS-W": {
+     "FDR_mean_FDP": 0.9119,
+     "FDR_lower95_one_sided": 0.9062,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.5522,
+     "frac_splits_with_any_false_discovery": 1.0,
+     "mean_discoveries": 172.76,
+     "mean_false_discoveries": 160.53
+    },
+    "RAR-W": {
+     "FDR_mean_FDP": 0.4979,
+     "FDR_lower95_one_sided": 0.4661,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.1197,
+     "frac_splits_with_any_false_discovery": 0.87,
+     "mean_discoveries": 6.63,
+     "mean_false_discoveries": 3.96
+    },
+    "CLR-W": {
+     "FDR_mean_FDP": 0.9667,
+     "FDR_lower95_one_sided": 0.9662,
+     "FDR_violation_detected": true,
+     "power_mean_TPR": 0.6251,
+     "frac_splits_with_any_false_discovery": 1.0,
+     "mean_discoveries": 417.16,
+     "mean_false_discoveries": 403.31
+    },
+    "RM-W": {
+     "FDR_mean_FDP": 0.0013,
+     "FDR_lower95_one_sided": -0.0008,
+     "FDR_violation_detected": false,
+     "power_mean_TPR": 0.0295,
+     "frac_splits_with_any_false_discovery": 0.005,
+     "mean_discoveries": 0.66,
+     "mean_false_discoveries": 0.01
+    }
+   }
+  }
+ ]
+}
