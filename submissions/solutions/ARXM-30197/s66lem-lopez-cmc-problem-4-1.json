@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30197",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Unconditionally refutes all three parts (1), (2), and (3) simultaneously of Problem 4.1 ([4*], Section 4) in Rafael Lopez, Open problems on compact constant mean curvature surfaces with boundary (arXiv:2505.01143v1, May 2025; ARXM-30197). For every odd integer k >= 3 and every 0 < c < c_max(k) := (k^2 - 1)(k^2 - 3)/(4 k^2), the real-analytic strictly convex constant-width planar domain Omega_{k,c,eps} with support function h_eps(theta) = 1 - c eps^2 + eps cos(k theta) simultaneously satisfies |Omega| H^2 < pi, L H^2 < 2 pi (and L|H| < 2 pi), and diam(Omega) < 2/|H| at H = 1 for all eps in (0, 1/k^2), yet admits no classical solution u in C^2(Omega) cap C^0(closure(Omega)) to div(Du / sqrt(1 + |Du|^2)) = 2 with u = 0 on boundary(Omega) for all sufficiently small eps > 0 (canonical rational witness: k = 3, c = 1/2 < 4/3 = c_max(3)). Homothety extends the disproof to every H != 0. Because |Omega| H^2 < pi automatically enforces the Giusti-Cheeger condition 2|H| < h(Omega), the proof avoids any a priori C^1(closure(Omega)) regularity assumption by combining the Serrin-Rosenberg superharmonic height bound, exact B_1 calibration, direct boundary first-variation verification, Hausdorff support convergence + Allard boundary varifold regularity (1975), orthogonal Schauder O(eps) estimates, closed-form homogeneous Jacobi modes f_k(t) = ((k+t)/k)((1-t)/(1+t))^{k/2} on S^2_-, and O(eps^2) exact conormal flux asymptotics yielding a flux-overhang contradiction. Includes standalone stdlib-only verifier with nonlinear 2D spectral CMC solver.",
+  "date": "2026-12-01",
+  "references": [
+    "https://arxiv.org/abs/2505.01143v1"
+  ],
+  "artifact_file": "artifacts/s66lem-lopez-cmc-problem-4-1/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-lopez-cmc-problem-4-1/verify.py"
+}
