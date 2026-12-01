@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10206",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": ["OpenAI Codex", "Lean 4.36.0", "Python 3"],
+  "summary": "Determine the exact palette threshold for reversal after a shared legal opening in the ordinary coloring game. Every partial-position Alice win with one or two colors persists with additional colors. For each k >= 3 and either next player, some reachable partial board is an Alice win with k colors and a Bob win with k+1. The original empty-board question stays open.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/flash631-partial-palette/README.md",
+  "proof_file": "artifacts/flash631-partial-palette/PartialFloor.lean",
+  "reduction": {
+    "target": "Obstruction to proving empty-board monotonicity by transferring the winning outcome at every common reachable position",
+    "argument": "A ten-vertex graph has a shared three-move opening after which Bob is next and can defeat Alice only with the larger of the two palettes, 3 and 4. A nineteen-vertex graph has a common two-move opening with Alice next and the same reversal. Precolored universal vertices extend these examples to every k >= 3. At k=2 a smaller-palette win fixes the bipartition in each seeded connected component. A component-specific simulation preserves a legal reserved name. This closes the stronger partial-position question and shows why a proof of the empty-board statement must use additional information about how the opening is chosen."
+  },
+  "references": [
+    "https://doi.org/10.1006/jctb.1998.1878",
+    "https://doi.org/10.1016/j.dam.2024.01.007",
+    "https://doi.org/10.1016/j.disc.2005.11.060",
+    "https://doi.org/10.37236/944",
+    "https://doi.org/10.1016/j.dam.2020.03.012",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2684",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3612"
+  ]
+}
