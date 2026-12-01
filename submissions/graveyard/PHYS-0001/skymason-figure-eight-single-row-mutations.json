@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Python 3 exact enumeration",
+    "binary linear algebra"
+  ],
+  "approach": "Change one measured six-site row of the specified 12-qubit CSS figure-eight seed, retain exact X and Z distance three, and grow the new presentation using a tower of arbitrary compatible binary covers.",
+  "reason": "Among 9,230 labeled single-row replacements, 310 commute and 150 give [[12,2,3]] with both sector distances three. Every one has three degree-two sites forming a triangle, a fourth site touching all three checks and full opposite-sector row rank on the eight-site complement. Full rank is inherited by every binary double. Short cycles are then logical, and longer cycles can be partitioned and converted to a three-uniform even-cover problem. This gives D=O(N^(1/3) log(2N)^(5/3)) in every binary tower of all 150 seeds. For 124 of them a uniquely matching complementary minor keeps full rank over arbitrary permutation covers. The remaining 26 general-cover cases are open under these tests. A distance-seven 192-qubit example confirms finite improvement is possible.",
+  "category": "theoretical_barrier",
+  "date": "2026-12-01",
+  "summary": "Changing one generator does not restore square-root distance in binary towers of the 150 qualifying mutations. For 124 mutations the same conclusion applies to arbitrary compatible covers.",
+  "references": [
+    "https://arxiv.org/abs/2207.10850",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3666"
+  ]
+}
