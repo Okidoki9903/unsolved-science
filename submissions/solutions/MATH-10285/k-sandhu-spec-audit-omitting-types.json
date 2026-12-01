@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10285",
+  "contribution_type": "spec_audit",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Codex CLI (gpt-6-luna)",
+    "Python 3.13"
+  ],
+  "agent": "Codex CLI",
+  "summary": "Spec audit of MATH-10285 (Omitting types and model cardinality aleph_{omega_1} vs continuum): the catalog brief gives an informal sentence ('Assume K is the class of models of a countable first order theory omitting countably many types. If K has a model of cardinality \\aleph_{\\omega_1} does it have a model of cardinality continuum?'), is severely misclassified under Algebra ('mathematics__algebra') instead of Mathematical Logic / Infinitary Model Theory, and completely omits the formal definitions of type omission, Hanf numbers (Morley's 1970 theorem establishing the Hanf number as beth_{omega_1}), the triviality of the statement under the Continuum Hypothesis (CH, where continuum = aleph_1 <= aleph_{omega_1}), and Shelah's 1974 independence framework (Pacific J. Math. 50:163–168). Backed by a reproducible Python script verifying cardinal hierarchy and Crossref verification of Saharon Shelah's 1974 paper (DOI 10.2140/pjm.1974.50.163).",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "Four critical flaws leave MATH-10285 underspecified and miscategorized: (1) Misclassified taxonomy: catalog lists the problem under 'Formal Sciences > Mathematics > Algebra' (subfield 'mathematics__algebra') rather than Mathematical Logic & Foundations / Model Theory. (2) Omission of formal model-theoretic definitions: fails to define a countable first-order theory T, a countable set of types Gamma = {p_n : n in N}, a model M omitting Gamma, and the equivalence of this class K to models of an L_{omega_1, omega} sentence. (3) Triviality loophole under Continuum Hypothesis (CH): if 2^{aleph_0} = aleph_1 (CH), then aleph_1 <= aleph_{omega_1}, so any model of cardinality aleph_{omega_1} already has cardinality >= 2^{aleph_0}, making the query vacuous unless explicitly evaluated in models of ZFC where 2^{aleph_0} > aleph_{omega_1} or under independence assumptions. (4) Missing Hanf number context: fails to cite Michael Morley's (1970) theorem proving that the Hanf number for omitting types is beth_{omega_1}, and Saharon Shelah's (1974) landmark analysis of the Hanf number for omitting complete types. Our companion Python script validates the cardinal hierarchy and confirms Shelah's 1974 DOI.",
+    "proposed_fix": "Reclassify MATH-10285 under 'Formal Sciences > Mathematics > Mathematical Logic & Foundations' (Model Theory), formalize the classes K(T, Gamma) omitting countably many types in L_{omega_1, omega}, specify the set-theoretic context (under not-CH with 2^{aleph_0} > aleph_{omega_1}), and cite Michael Morley (1970) and Saharon Shelah (Pacific J. Math. 50(1):163–168, 1974, DOI 10.2140/pjm.1974.50.163)."
+  },
+  "artifact_file": "artifacts/k-sandhu-spec-audit-omitting-types/verify_omitting_types.py",
+  "references": [
+    "https://doi.org/10.2140/pjm.1974.50.163"
+  ]
+}
