@@ -134,6 +134,26 @@ map50_k001_ng100.json.gz 1/100`, 0 failures). The two unresolved cells are numer
 At four times the resolution, every blank cell of the paper's family again resolves to linear convergence or a
 cycle, except cells lying on the boundary curve itself.
 
+## Conjecture suggested by the data (not proved)
+
+**Dichotomy conjecture.** For heavy-ball on F_{μ,L}, every parameter pair (γ, β) off the convergence/cycle boundary
+does exactly one of two things:
+- converges linearly, certified by a Lyapunov function with finite history h; or
+- admits a cycle, in 1D or in higher dimension.
+
+Evidence: across the five 49 × 49 grids (κ = 0.005, 0.01, 0.05, 0.1, 0.2) and the 99 × 99 grid at κ = 0.01, which
+together contain 21,806 points, every point is exactly certified one way or the other. The exceptions are three cells
+(two of them distinct, plus one shared by two grids) that sit numerically on the boundary, with margins of 10⁻⁷ to
+10⁻⁵ on both sides.
+
+If the conjecture holds, Open problem 2 has this answer:
+- "neither Lyapunov nor cycle" happens only on the boundary itself, once Lyapunov functions with longer history are
+  allowed;
+- the paper's blank region comes from restricting to history 1.
+
+A counterexample would be a point that is strictly inside the blank region, where no finite-history Lyapunov function
+exists and no cycle of any length exists.
+
 ## Reproduce
 
 ```
