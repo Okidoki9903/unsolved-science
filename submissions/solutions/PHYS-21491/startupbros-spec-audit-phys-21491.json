@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21491",
+  "contribution_type": "spec_audit",
+  "github_handle": "StartupBros",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Python 3"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit of PHYS-21491: the entry wraps 'Merging the weak gravity and distance conjectures using BPS extremal black holes', and the abstract reports a result and the catalog statement contains no question.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "Its only source is 'Merging the weak gravity and distance conjectures using BPS extremal black holes' (doi:10.1007/jhep01(2021)176). The abstract says: 'We show that the BPS bound coincides with the black hole extremality bound in these infinite distance limits, and that the charge-to-mass vectors of the BPS states lie on degenerate ellipsoids with only two non-degenerate directions, regardless of the number of moduli or gauge fields.' The catalog statement contains no question, and the abstract reports a result. The card routes it to tier1_formal / exact_numeric_verifier, with the generic criteria string 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation, submitted via reproducible PR.', which names no object to prove or compute.",
+    "proposed_fix": "Give PHYS-21491 a statement that poses a checkable question, and criteria that name the object to prove or compute."
+  },
+  "acknowledges": [
+    "PHYS-21491/davegoldblatt-two-directions-three-components"
+  ],
+  "references": [
+    "https://doi.org/10.1007/jhep01(2021)176"
+  ]
+}
