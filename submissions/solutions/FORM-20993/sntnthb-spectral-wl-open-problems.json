@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20993",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Formally resolves all three Open Problems in Section 8 of Murat Ozcek (2026, PMTCS 6(1), DOI 10.54216/PMTCS.060103). (1) OP1 (open_problem_1_complete): proves Shrikhande G_S and L(K_{4,4})=G_R are srg(16,6,2,2) with equal spectral moments for all p, 2-WL/Bose-Mesner indistinguishability, equal hom(F,G) for all 531 binary relations on k<=3 vertices and all 63 non-K_4 simple 4-vertex graphs, while hom(K_4,G_S)=0 != 192=hom(K_4,G_R), giving k*=4 uniquely via K_4. (2) OP2 (open_problem_2_complete): proves via Q-projectors P_0,P_4,P_8 and O(d)-Gram completeness that every canonical basis-/sign-invariant encoding with dim<6 and every 1-,2-,3-tuple/2-WL spectral readout agrees identically, while Phi_4(8*P_4(G))=64*hom(K_4,G) separates G_S (0) from G_R (12288) at minimum eigenspace dim d=6 (E_4) and order r=4 (3-WL). (3) OP3 (open_problem_3_complete): constructs block-flip Latin square primitive SRGs L_3(2k) (v=4k^2, k>=55) giving a single-parameter cospectral fiber >= 2^k*N^4 against <= N^4 total parameter tuples, proving the graph-level cospectral fraction converges to 1 exponentially fast (with honest distinction from parameter-tuple limiting density). Formalized in pure Lean 4.36.0 core (SpectralWL.lean, 4,945 lines, 766 decls, zero imports/sorry) and verified via pure-stdlib verify_all.py.",
+  "date": "2026-12-01",
+  "proof_file": "artifacts/sntnthb-spectral-wl-open-problems/SpectralWL.lean",
+  "artifact_file": "artifacts/sntnthb-spectral-wl-open-problems/README.md",
+  "references": [
+    "https://doi.org/10.54216/PMTCS.060103",
+    "https://www.americaspg.com/journal/40/article/4462"
+  ],
+  "payload": {
+    "problem_id": "FORM-20993",
+    "paper_doi": "10.54216/PMTCS.060103",
+    "status": "SOLVED_COMPLETE",
+    "open_problems_resolved": {
+      "open_problem_1": "k* = 4, uniquely achieved by K_4 among all 64 labeled 4-vertex simple graphs (hom(K_4, G_S) = 0 vs hom(K_4, G_R) = 192; all 531 k<=3 relations and all 63 non-K_4 simple 4-vertex graphs agree)",
+      "open_problem_2": "Minimum eigenspace dimension d = 6 (E_4, dim 6; or 7 including E_0) and minimum tensor/readout order r = 4 (3-WL) via S_16 x O(6)-invariant Phi_4(8*P_4(G)) = 64*hom(K_4, G); all dim < 6 and all 1-, 2-, 3-tuple / 2-WL canonical spectral readouts provably fail",
+      "open_problem_3": "Graph-level cospectral-mate fraction among primitive SRGs converges to 1 exponentially fast (single-parameter block-flip Latin square fiber >= 2^k * N^4 vs <= N^4 parameter tuples for all k >= 55; explicit distinction maintained from parameter-tuple limiting density)"
+    },
+    "lean4_formal_verification": {
+      "file": "SpectralWL.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "declarations_audited": 766,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "srg_all_spectral_moments_eq",
+        "srg16_hom_le3_eq",
+        "srg16_hom4_nonK4_eq",
+        "open_problem_1_complete",
+        "orth_basis_gram_complete",
+        "laplacian_projectors_exact",
+        "open_problem_2_triple_Q4_blind",
+        "open_problem_2_triple_Q8_blind",
+        "phi4_Q4_eq_64_homK4",
+        "open_problem_2_complete",
+        "lsGraph_isPrimitiveSRG",
+        "lsGraph_clique_is_line",
+        "nonIso_srg_exponential_fiber",
+        "srg_param_tuples_le_pow4",
+        "open_problem_3_complete"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-spectral-wl-open-problems/verify_all.py"
+  }
+}
