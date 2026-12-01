@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10316",
+  "contribution_type": "spec_audit",
+  "github_handle": "costasboom",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "Specify the exact witness conditions and distinguish a bounded search from a proof of nonexistence for coprime amicable pairs.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/costasboom-coprime-amicable-witness-checks/verify_witness_checks.py",
+  "spec_issue": {
+    "loophole": "The catalog accepts exact numeric verification without saying what must be verified or what a finite search can establish. Equal total divisor sums and coprimality alone admit (14, 15), whose total divisor sums are both 24 instead of 29. One proper-divisor-sum equality admits the coprime pair (7, 8), since s(8)=7 but s(7)=1. Mutual proper-divisor sums alone admit (220, 284), which have gcd 4.",
+    "proposed_fix": "Define s(k) as the sum of all positive proper divisors of k, with s(1)=0. An affirmative answer must provide integers 1 <= m < n and exact checks of gcd(m,n)=1, s(m)=n, and s(n)=m. The two proper-divisor-sum equalities are equivalent to requiring both total divisor sums to equal m+n. Validate any supplied factorization for primality and completeness before using it to compute divisor sums. A negative answer must prove that every pair in the domain fails at least one check. For a finite search, report the exact domain covered and keep the unbounded question open. Paul Pollack gives the standard amicability criterion and discusses established bounds for the coprime case."
+  },
+  "references": [
+    "https://pollack.uga.edu/borhoexplicit3.pdf"
+  ]
+}
