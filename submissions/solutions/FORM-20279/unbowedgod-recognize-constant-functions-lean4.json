@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20279",
+  "contribution_type": "solution",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Answers Open question 2 of the source (R. Ignat, Houston J. Math. 31, 2005) in the affirmative: if omega is in W, the integral of omega(t)/t^2 over (1, infinity) diverges, and f is continuous on a domain Omega of R^N with finite double integral of omega(|f(x)-f(y)|/|x-y|) |x-y|^(-N), then f is constant. Lean proves the stronger statement for every f in L^1_loc(Omega), in every dimension and for every connected open set. Gobbino and Picenni (2022) had proved this for bounded, a.e. approximately differentiable f and for BV, refuted Open question 1 (all measurable f), and listed the L^infinity and L^1 cases and the continuous case suggested by Ignat as open. New idea: a logarithmic average over the scale replaces the area formula, so no differentiability is needed. Scope: f with only a moment of order less than 1, Gobbino-Picenni's Open problems 1, 4 and 5, and a necessary and sufficient condition for all measurable f (Ignat's Problem 1) are not addressed. Prior-art check: all works citing Ignat or Gobbino-Picenni in OpenAlex.",
+  "artifact_file": "artifacts/unbowedgod-recognize-constant-functions-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-recognize-constant-functions-lean4/RecognizeConstant.lean",
+  "references": [
+    "https://www.math.univ-toulouse.fr/~rignat/Ignat_HJM.pdf",
+    "https://arxiv.org/abs/2004.00608",
+    "https://doi.org/10.1142/s0219199722500389"
+  ],
+  "payload": {
+    "source_question": "R. Ignat, On an open problem about how to recognize constant functions (2005), Open question 2.",
+    "answer": "Yes. Every continuous f, and more generally every f in L^1_loc of a connected open set, with finite functional is constant, for every omega in W with divergent integral of omega(t)/t^2 at infinity.",
+    "theorems": [
+      "IgnatConstant.ignat_open_question_two",
+      "IgnatConstant.constant_of_locallyIntegrable",
+      "IgnatConstant.constant_of_essBounded",
+      "IgnatConstant.oneD",
+      "IgnatConstant.slope_density",
+      "IgnatConstant.key_eps",
+      "IgnatConstant.key_log"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20279/artifacts/unbowedgod-recognize-constant-functions-lean4/RecognizeConstant.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
