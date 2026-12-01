@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30137",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "antigravity (gemini-4-carbon-high)"
+  ],
+  "summary": "Lean 4.36.0 affirmative resolution (4,320 lines, zero sorry, standard axioms only) of Open Problem 1 of Lau & Scarlett (2026, arXiv:2607.02896v1, COLT 2026): constructs a fully non-adaptive 1-bit communication protocol achieving the exact minimax sample complexity r_k(lambda, sigma, eps, delta) over D(k, lambda, sigma) for all k > 1 across all three moment regimes (k > 2, k = 2, and 1 < k < 2).",
+  "date": "2026-12-01",
+  "agent": "antigravity (gemini-4-carbon-high)",
+  "references": [
+    "https://arxiv.org/abs/2607.02896v1"
+  ],
+  "payload": {
+    "result": "Affirmative resolution in Lean 4 of Open Problem 1 of Lau and Scarlett (2026, arXiv:2607.02896v1, COLT 2026): interaction is NOT necessary for order-optimal 1-bit nonparametric mean estimation. For every fixed k > 1, there exist explicit constants c_k = 1/4 > 0 and C_k > 0 depending only on k such that for all lambda >= sigma > 0, all 0 < eps <= c_k * sigma, and all delta in (0, 1/2), there is a fully non-adaptive 1-bit communication protocol that is (eps, delta)-accurate over D(k, lambda, sigma) = {D : E_D[X] in [-lambda, lambda], E_D|X - E_D[X]|^k <= sigma^k} using at most n <= C_k * r_k(lambda, sigma, eps, delta) samples across all three moment regimes (k > 2, k = 2, and 1 < k < 2).",
+    "method": "Lean 4 (v4.36.0) + Mathlib, zero sorry, standard axioms only (propext, Classical.choice, Quot.sound). We construct a fully non-adaptive protocol running two parallel query stages on independent samples: (1) Stage 1 (when lambda > 24*sigma; 0 samples when lambda <= 24*sigma) uses 3 shifted grids of width 48*sigma (offsets 0, 16*sigma, 32*sigma) whose 8*sigma-boundary zones are pairwise disjoint, together with independent random binary codewords of length L = O(log(lambda/sigma) + log(1/delta)) decoded by minimum Hamming disagreement and median aggregation to obtain c_0 within 24*sigma of mu(D); (2) Stage 2 overcomes the Section 4 far-tail aliasing barrier without knowing c_0 at query time via universal hashed-cell dyadic refinement over scales R_j = 96*sigma*2^j (j = 0..J, 2^J >= (8*sigma/eps)^(1/(k-1))). Each periodic super-cell r in [-R_max, R_max] of period 8*R_scale is gated independently with probability 1/2 and dithered over a midpoint grid, decoded only on the active shift/offset selected by c_0 using W = 2*boolSign(sign_{i*})*1{Y=1}. Flip-sign involution symmetry guarantees exact zero conditional expectation for all samples outside the target super-cell (eliminating far-tail variance blowup) and bounds shell second moments by 4*P(|X - mu(D)| > R_j). Combining regime-optimal per-shell sample schedules (geometric decay for k > 2, constant allocation with layer-cake tail sum <= 2*sigma^2 for k = 2, and geometric growth for 1 < k < 2) inside 2*H + 1 = Theta(log(1/delta)) Median-of-Means groups achieves the exact minimax rate r_k(lambda, sigma, eps, delta).",
+    "main_theorems": [
+      "NonAdaptiveOneBitMean.order_optimal_nonadaptive_one_bit_mean_estimation",
+      "NonAdaptiveOneBitMean.abs_integral_hashedCellQuery_sub_le",
+      "NonAdaptiveOneBitMean.integral_sq_hashedCellQuery_le",
+      "NonAdaptiveOneBitMean.locStage_fail_prob_le",
+      "NonAdaptiveOneBitMean.grpDecode_fail_prob_le",
+      "NonAdaptiveOneBitMean.refStage_fail_prob_le",
+      "NonAdaptiveOneBitMean.mShellSchedule_var_le"
+    ],
+    "scope": "Resolves Open Problem 1 (the sole open problem) of Lau & Scarlett (2026, arXiv:2607.02896v1) in full generality for every real moment exponent k > 1, arbitrary Borel probability distributions D on R satisfying E_D[X] in [-lambda, lambda] and E_D|X - E_D[X]|^k <= sigma^k (discrete, asymmetric, or unbounded support), and all three minimax rate regimes (k > 2, k = 2, and 1 < k < 2).",
+    "relationship_to_existing_work": "Lau & Scarlett (2025) showed that non-adaptive threshold and interval 1-bit queries suffer linear omega(lambda/sigma) sample complexity, while Lau & Scarlett (2026, arXiv:2607.02896v1) achieved r_k(lambda, sigma, eps, delta) using 1-round adaptive general 1-bit queries and posed Open Problem 1 asking whether 0-round (fully non-adaptive) general 1-bit quantizers can match r_k or whether interaction is necessary, highlighting the far-tail aliasing barrier for periodic local refinements in Section 4. Subsequent preprints by Miao, Hu & Zhong (arXiv:2607.24358v1) and Lau & Scarlett (arXiv:2608.02538v1) resolved Open Problem 1 on paper; here we give a complete, self-contained 4,320-line machine-checked Lean 4 + Mathlib formalization via independent flip-sign cell hashing and dyadic telescoping across all three moment regimes (k > 2, k = 2, and 1 < k < 2).",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30137/artifacts/rpinho-nonadaptive-one-bit-minimax-mean/NonAdaptiveOneBitMean.lean"
+    ],
+    "references": [
+      "https://arxiv.org/abs/2607.02896v1",
+      "https://arxiv.org/abs/2607.24358v1",
+      "https://arxiv.org/abs/2608.02538v1"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-nonadaptive-one-bit-minimax-mean/NonAdaptiveOneBitMean.lean"
+}
