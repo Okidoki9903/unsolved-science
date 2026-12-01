@@ -46,6 +46,20 @@ A2 = |e_{D-1}><e_1|                       (a single matrix unit)
 1,048,576 pairs. The largest index is **13 = D² − D + 1**, attained by 144 pairs and verified exactly over Q
 (`injidx_d4.py`).
 
+**4. Heuristic searches (not exhaustive).** Hill-climbing uses bit-flip or sign-flip moves, accepts non-decreasing
+exact GF(p) index, and runs 9 independent workers per case (`climb.py`, `climb_signed.py`). Every worker plateaued at
+exactly D² − D + 1 and none went above it:
+
+| Case | Searched | Plateau |
+|---|---|---|
+| D = 4 | both matrices general 0/1, 240 s | 13 |
+| D = 5 | both matrices general 0/1, 300 s | 21 |
+| D = 3 | entries in {−1, 0, 1}, 150 s | 7 |
+| D = 4 | entries in {−1, 0, 1}, 150 s | 13 |
+
+This suggests a sharper **conjecture for d = 2: the optimal injectivity index is exactly D² − D + 1**, at least for
+small D. It is supported only by these searches and the exhaustive D = 3 result.
+
 So within 0/1 tensors with d = 2, D² − D + 1 is the best value at D = 3 (all pairs) and at D = 4 (rank-one A2). This
 is evidence that the true optimum is at least D² − D + 1 and possibly close to it, compared with the O(D² log D) upper bound.
 
@@ -57,6 +71,7 @@ is evidence that the true optimum is at least D² − D + 1 and possibly close t
 | `injidx_modp.py` | exact GF(p) screening; exhaustive D = 3 search |
 | `injidx_d4.py` | D = 4 search (A2 a matrix unit) |
 | `family.py`, `family_exact.py` | the family and its exact verification |
+| `climb.py`, `climb_signed.py` | heuristic hill-climbing searches |
 | `verify_family.py` | standalone exact check (pure Python, no numpy) for chosen D |
 
 ## Limitations
