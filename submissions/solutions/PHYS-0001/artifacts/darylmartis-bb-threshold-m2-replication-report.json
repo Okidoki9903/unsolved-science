@@ -1,0 +1,386 @@
+{
+ "title": "Replication report: Brean0 PHYS-0001.M2 threshold claim (PR #288)",
+ "problem_id": "PHYS-0001",
+ "milestone_id": "PHYS-0001.M2",
+ "claim_under_audit": {
+  "submission": "PHYS-0001/brean0-bb-7tick-bposd-threshold-m2",
+  "pr": "https://github.com/Okidoki9903/unsolved-science/pull/288",
+  "merged_at": "2026-11-30T15:07:53Z",
+  "claimed": "circuit-level depolarizing threshold p_th >= 0.8% certified",
+  "headline_numbers": {
+   "equal_rounds_R6": {
+    "Z": 0.00911,
+    "X": 0.00887
+   },
+   "equal_rounds_R12": {
+    "Z": 0.00826,
+    "X": 0.00819
+   }
+  },
+  "standard_Rd_numbers_in_same_submission": {
+   "Z": 0.007832,
+   "X": 0.007662
+  }
+ },
+ "method": {
+  "protocol_replicated": "Brean0 certify_phys0001_m2.py exactly: BB72 [[72,12,6]] (l=6,m=6) and BB144 [[144,12,12]] (l=12,m=6), A=x^3+y+y^2, B=y^3+x+x^2; exact 7-tick pipelined interleaved syndrome-extraction schedule; full uniform circuit-level depolarizing noise; Z-memory and X-memory experiments; ldpc BpOsdDecoder min-sum, scaling 0.625, max_iter=50, osd_cs order 7; crossing by linear interpolation of (p_L,BB144 - p_L,BB72) sign change; 10,000-replicate parametric bootstrap",
+  "standard_definition": "threshold = crossing of per-round logical error-rate curves with each code run for R=d rounds (BB72 R=6, BB144 R=12)",
+  "environment": "Stim 1.16.0, ldpc 2.4.1, numpy 2.5.5, scipy 1.18.1",
+  "stages": "stage 1: 2000 shots/point, fresh seeds base 20261201 (BB144 points run as 2x1000-shot chunks, seeds base 20261301, after runtime restarts killed 2000-shot jobs; chunks pool by summing fails/shots, identical totals). stage 2: top-ups at the bracketing p-values in +2000-shot increments (1000-shot chunks, fresh seeds base 20261251) until the bootstrap 95% CI on the crossing excluded 0.008 or 8000 shots/point was reached. Final shots per bracketing point: Z 0.0075/0.008 = 4000; X 0.0075 = 6000, X 0.008 = 4000; all other points 2000.",
+  "preregistration": "refute_brean0_prereg.md in the working clone (bars written before any new computation; chunking addendum 2026-11-30 and stage-2 X-only addendum 2026-12-01 change only job sizing, not totals, bars, or estimator)"
+ },
+ "R1_brean0_own_data": {
+  "description": "Brean0's own estimator functions, run on their own 64 published points (bootstrap 10,000 replicates, seed 20261202). Reproduces their published crossings to all digits.",
+  "crossings": {
+   "rounds_eq_d_Z": {
+    "n_valid_bootstraps": 10000,
+    "p_th_point": 0.007832,
+    "p_th_boot_median": 0.007759,
+    "p_th_ci95": [
+     0.007254,
+     0.008286
+    ],
+    "prob_above_0p8pct": 0.2854
+   },
+   "rounds_eq_d_X": {
+    "n_valid_bootstraps": 10000,
+    "p_th_point": 0.007662,
+    "p_th_boot_median": 0.007597,
+    "p_th_ci95": [
+     0.007313,
+     0.0081
+    ],
+    "prob_above_0p8pct": 0.2175
+   },
+   "equal_rounds_6_Z": {
+    "n_valid_bootstraps": 10000,
+    "p_th_point": 0.009112,
+    "p_th_boot_median": 0.009087,
+    "p_th_ci95": [
+     0.008679,
+     0.009645
+    ],
+    "prob_above_0p8pct": 0.9955
+   },
+   "equal_rounds_6_X": {
+    "n_valid_bootstraps": 9980,
+    "p_th_point": 0.008868,
+    "p_th_boot_median": 0.008688,
+    "p_th_ci95": [
+     0.0083,
+     0.009929
+    ],
+    "prob_above_0p8pct": 0.9993
+   },
+   "equal_rounds_12_Z": {
+    "n_valid_bootstraps": 10000,
+    "p_th_point": 0.008264,
+    "p_th_boot_median": 0.008241,
+    "p_th_ci95": [
+     0.007397,
+     0.008598
+    ],
+    "prob_above_0p8pct": 0.8382
+   },
+   "equal_rounds_12_X": {
+    "n_valid_bootstraps": 10000,
+    "p_th_point": 0.008186,
+    "p_th_boot_median": 0.008185,
+    "p_th_ci95": [
+     0.007815,
+     0.008513
+    ],
+    "prob_above_0p8pct": 0.9156
+   }
+  },
+  "finding": "Under the standard R=d definition, Brean0's own data gives p_th = 0.007832 (Z) and 0.007662 (X), both BELOW 0.008, with P(p_th >= 0.008) = 0.285 (Z) / 0.218 (X). The headline numbers above 0.008 come only from the equal-round crossings."
+ },
+ "R2_independent_replication": {
+  "pooled_points": [
+   {
+    "protocol": "rounds_eq_d",
+    "basis": "X",
+    "code": "BB144",
+    "rounds": 12,
+    "p": 0.007,
+    "shots": 4000,
+    "fails": 2045,
+    "p_round": 0.057914
+   },
+   {
+    "protocol": "rounds_eq_d",
+    "basis": "X",
+    "code": "BB144",
+    "rounds": 12,
+    "p": 0.0075,
+    "shots": 6000,
+    "fails": 4036,
+    "p_round": 0.088865
+   },
+   {
+    "protocol": "rounds_eq_d",
+    "basis": "X",
+    "code": "BB144",
+    "rounds": 12,
+    "p": 0.008,
+    "shots": 4000,
+    "fails": 3139,
+    "p_round": 0.120143
+   },
+   {
+    "protocol": "rounds_eq_d",
+    "basis": "X",
+    "code": "BB144",
+    "rounds": 12,
+    "p": 0.0085,
+    "shots": 2000,
+    "fails": 1736,
+    "p_round": 0.155277
+   },
+   {
+    "protocol": "rounds_eq_d",
+    "basis": "X",
+    "code": "BB72",
+    "rounds": 6,
+    "p": 0.007,
+    "shots": 4000,
+    "fails": 1436,
+    "p_round": 0.071441
+   },
+   {
+    "protocol": "rounds_eq_d",
+    "basis": "X",
+    "code": "BB72",
+    "rounds": 6,
+    "p": 0.0075,
+    "shots": 6000,
+    "fails": 2570,
+    "p_round": 0.088989
+   },
+   {
+    "protocol": "rounds_eq_d",
+    "basis": "X",
+    "code": "BB72",
+    "rounds": 6,
+    "p": 0.008,
+    "shots": 4000,
+    "fails": 2001,
+    "p_round": 0.109176
+   },
+   {
+    "protocol": "rounds_eq_d",
+    "basis": "X",
+    "code": "BB72",
+    "rounds": 6,
+    "p": 0.0085,
+    "shots": 2000,
+    "fails": 1139,
+    "p_round": 0.131049
+   },
+   {
+    "protocol": "rounds_eq_d",
+    "basis": "Z",
+    "code": "BB144",
+    "rounds": 12,
+    "p": 0.007,
+    "shots": 2000,
+    "fails": 1011,
+    "p_round": 0.056995
+   },
+   {
+    "protocol": "rounds_eq_d",
+    "basis": "Z",
+    "code": "BB144",
+    "rounds": 12,
+    "p": 0.0075,
+    "shots": 4000,
+    "fails": 2633,
+    "p_round": 0.085587
+   },
+   {
+    "protocol": "rounds_eq_d",
+    "basis": "Z",
+    "code": "BB144",
+    "rounds": 12,
+    "p": 0.008,
+    "shots": 4000,
+    "fails": 3103,
+    "p_round": 0.117135
+   },
+   {
+    "protocol": "rounds_eq_d",
+    "basis": "Z",
+    "code": "BB144",
+    "rounds": 12,
+    "p": 0.0085,
+    "shots": 2000,
+    "fails": 1717,
+    "p_round": 0.15037
+   },
+   {
+    "protocol": "rounds_eq_d",
+    "basis": "Z",
+    "code": "BB72",
+    "rounds": 6,
+    "p": 0.007,
+    "shots": 2000,
+    "fails": 729,
+    "p_round": 0.072773
+   },
+   {
+    "protocol": "rounds_eq_d",
+    "basis": "Z",
+    "code": "BB72",
+    "rounds": 6,
+    "p": 0.0075,
+    "shots": 4000,
+    "fails": 1756,
+    "p_round": 0.091844
+   },
+   {
+    "protocol": "rounds_eq_d",
+    "basis": "Z",
+    "code": "BB72",
+    "rounds": 6,
+    "p": 0.008,
+    "shots": 4000,
+    "fails": 2011,
+    "p_round": 0.10992
+   },
+   {
+    "protocol": "rounds_eq_d",
+    "basis": "Z",
+    "code": "BB72",
+    "rounds": 6,
+    "p": 0.0085,
+    "shots": 2000,
+    "fails": 1156,
+    "p_round": 0.133932
+   }
+  ],
+  "crossings": {
+   "Z": {
+    "n_valid_bootstraps": 10000,
+    "p_th_point": 0.007732,
+    "p_th_boot_median": 0.007731,
+    "p_th_ci95": [
+     0.007556,
+     0.007937
+    ],
+    "prob_above_0p8pct": 0.0129
+   },
+   "X": {
+    "n_valid_bootstraps": 10000,
+    "p_th_point": 0.007506,
+    "p_th_boot_median": 0.007503,
+    "p_th_ci95": [
+     0.007376,
+     0.007664
+    ],
+    "prob_above_0p8pct": 0.0001
+   }
+  },
+  "finding": "Independent replication with fresh seeds/shots reproduces the R=d crossings below the bar in both bases: Z 0.007732, 95% CI [0.007556, 0.007937]; X 0.007506, 95% CI [0.007376, 0.007664]. Both CI upper bounds are below 0.008."
+ },
+ "R3_independent_fss": {
+  "description": "Separate pipeline: Bravyi et al. Table-5 depth-7 circuit, Sec. 6 depolarizing noise, Stim + ldpc BP-OSD-CS order 1 (split decoder), finite-size scaling over [[72,12,6]] / [[108,8,10]] / [[144,12,12]].",
+  "cross_66_96": {
+   "point": 0.005833804848400278,
+   "median": 0.005692761939468921,
+   "ci95": [
+    0.0051458611999599,
+    0.00598173077281601
+   ],
+   "frac_ge_0.008": 0.0,
+   "n_boot": 1155
+  },
+  "cross_96_126": {
+   "point": null,
+   "median": 0.005104524600006444,
+   "ci95": [
+    0.00500237244578634,
+    0.005603997597759423
+   ],
+   "frac_ge_0.008": 0.0,
+   "n_boot": 33
+  },
+  "p005_ordering": {
+   "66": 0.08943180695514641,
+   "96": 0.07174058895446223,
+   "126": 0.09421528736363749
+  },
+  "split_osdcs_points_Z": [
+   {
+    "code": "[[72,12,6]]",
+    "code_idx": 0,
+    "basis": "Z",
+    "p": 0.005,
+    "shots": 200,
+    "fails": 86,
+    "p_L": 0.08943180695514641
+   },
+   {
+    "code": "[[72,12,6]]",
+    "code_idx": 0,
+    "basis": "Z",
+    "p": 0.006,
+    "shots": 200,
+    "fails": 125,
+    "p_L": 0.1508093352175236
+   },
+   {
+    "code": "[[108,8,10]]",
+    "code_idx": 1,
+    "basis": "Z",
+    "p": 0.005,
+    "shots": 200,
+    "fails": 105,
+    "p_L": 0.07174058895446223
+   },
+   {
+    "code": "[[108,8,10]]",
+    "code_idx": 1,
+    "basis": "Z",
+    "p": 0.006,
+    "shots": 200,
+    "fails": 164,
+    "p_L": 0.15758275138589717
+   },
+   {
+    "code": "[[144,12,12]]",
+    "code_idx": 2,
+    "basis": "Z",
+    "p": 0.005,
+    "shots": 200,
+    "fails": 139,
+    "p_L": 0.09421528736363749
+   },
+   {
+    "code": "[[144,12,12]]",
+    "code_idx": 2,
+    "basis": "Z",
+    "p": 0.006,
+    "shots": 50,
+    "fails": 47,
+    "p_L": 0.2089949232261511
+   }
+  ],
+  "finding": "Family threshold 0.005834, 95% CI [0.005146, 0.005982]; 0/1155 bootstraps >= 0.008. The (9,6)x(12,6) crossing is not computable (only one (12,6) OSD-CS point exists, p=0.005); its bootstrap median 0.00510 is also below 0.008. Note the p=0.005 ordering violation ((12,6) p_L 0.0942 > (9,6) 0.0717), consistent with the size-dependent split-decoder penalty documented in the M2 measurement; it does not affect the (6,6)x(9,6) crossing."
+ },
+ "bars": {
+  "R1": true,
+  "R2": true,
+  "R3": true,
+  "ALL": true
+ },
+ "verdict": "SUBMIT spec audit (refutation confirmed)",
+ "caveats": [
+  "The replication re-uses Brean0's own circuit builder, decoder settings, crossing estimator and bootstrap: independence is in the data (fresh seeds and shots), not in the estimator choice. A different decoder or estimator could shift the crossing, but the R=d numbers agree with Brean0's own data to ~0.0001-0.0002.",
+  "One outlying point: replicated X BB144 p=0.0085 gives p_round 0.15528 (2000 shots) vs Brean0's 0.16881 (800 shots), a ~1.7 combined-sigma deviation, consistent with statistical fluctuation. It sits outside the crossing bracket in both bases and does not move either crossing; it is reported for completeness.",
+  "Stage-1 BB144 jobs took ~6500 s wall each (OSD-CS order 7 on the 12-round DEM is expensive); the run survived 7 runtime restarts because every point was saved incrementally and the remaining points were re-run as 1000-shot chunks."
+ ],
+ "references": [
+  "https://github.com/Okidoki9903/unsolved-science/pull/288",
+  "https://doi.org/10.1038/s41586-024-07137-6"
+ ]
+}
