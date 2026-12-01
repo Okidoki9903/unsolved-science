@@ -91,7 +91,7 @@ def vectors(bounds):
     return product(*(range(x + 1) for x in bounds))
 
 
-def exclude(largest_size):
+def exclude(largest_size, target=82, block_tests=()):
     # Blocks are the private point, the other points of its set, and the exterior.
     blocks = (1, largest_size - 1, 8 - largest_size)
     types = [u for u in vectors(blocks) if 0 < sum(u) <= largest_size
@@ -100,7 +100,7 @@ def exclude(largest_size):
     model = cp_model.CpModel()
     counts = [model.new_int_var(int(u == (1, largest_size - 1, 0)), cap, str(u))
               for u, cap in zip(types, capacity)]
-    model.add(sum(counts) == 82)
+    model.add(sum(counts) == target)
     for m, inequalities in ((5, FIVE), (6, SIX)):
         for free in vectors(blocks):
             if sum(free) != m:
@@ -121,12 +121,24 @@ def exclude(largest_size):
                     scale = lcm(*(w.denominator for _, w in weighted))
                     model.add(sum(int(w * scale) * counts[j] for j, w in weighted)
                               <= q[-1] * scale)
+    for free, weights, bound in block_tests:
+        weight_by_type = dict(zip(list(vectors(free))[1:], weights, strict=True))
+        for base in vectors([g - d for g, d in zip(blocks, free)]):
+            weighted = []
+            for j, (u, cap) in enumerate(zip(types, capacity)):
+                offset = tuple(t - b for t, b in zip(u, base))
+                weight = weight_by_type.get(offset, 0)
+                if weight:
+                    ways = prod(comb(d, t) for d, t in zip(free, offset))
+                    weighted.append((j, Fraction(weight * ways, cap)))
+            scale = lcm(*(w.denominator for _, w in weighted))
+            model.add(sum(int(w * scale) * counts[j] for j, w in weighted) <= bound * scale)
     solver = cp_model.CpSolver()
     solver.parameters.num_workers = 4
     status = solver.solve(model)
     if status != cp_model.INFEASIBLE:
         raise RuntimeError(f"largest size {largest_size}: {solver.status_name(status)}")
-    print(f"Largest selected set of size {largest_size}: no integer solution at total 82.")
+    print(f"Largest selected set of size {largest_size}: no integer solution at total {target}.")
 
 
 if __name__ == "__main__":
