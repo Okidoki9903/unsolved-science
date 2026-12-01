@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10281",
+  "contribution_type": "spec_audit",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Codex CLI (gpt-6-luna)",
+    "Python 3.13"
+  ],
+  "agent": "Codex CLI",
+  "summary": "Spec audit of MATH-10281 (Tarski's exponential function problem): the catalog brief gives an informal one-sentence query ('is the theory of the real numbers with the exponential function decidable?'), completely omitting the precise formal definition of the structure R_exp = <R, +, -, *, <, 0, 1, exp> in first-order logic, the contrast with Tarski's 1948 quantifier elimination for R_alg, the landmark theorem of Alex Wilkie (J. Amer. Math. Soc. 1996) proving model completeness and o-minimality of R_exp, and the breakthrough theorem of Angus Macintyre and Alex Wilkie (1996) proving that Th(R_exp) is decidable conditional on Schanuel's conjecture in transcendental number theory. Backed by a reproducible Python script verifying o-minimality and isolated roots of exponential polynomials, and Crossref verification of Wilkie (JAMS 1996, DOI 10.1090/S0894-0347-96-00216-0) and Macintyre & Wilkie (1997, DOI 10.1007/978-94-015-8923-9_11).",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "Four critical flaws leave MATH-10281 underspecified: (1) Informal query without first-order logical specification: fails to define the language L_exp = {+, -, *, <, 0, 1, exp} and the first-order structure R_exp = <R, +, -, *, <, 0, 1, exp>, where exp(x) = e^x. (2) Omission of Tarski's baseline theorem: fails to state Alfred Tarski's (1948) foundational theorem proving that the real closed field R_alg = <R, +, -, *, <, 0, 1> is decidable with quantifier elimination, which motivated Tarski to ask whether adding the exponential function preserves decidability. (3) Omission of Wilkie's o-minimality theorem: fails to cite Alex Wilkie's (1996) landmark result proving that R_exp is model complete and o-minimal (every definable set in R is a finite union of points and open intervals, which avoids the Gödelian undecidability that would arise if the integers Z were definable, as happens when sin(x) is added). (4) Missing reduction to Schanuel's conjecture: fails to state the conditional resolution by Angus Macintyre and Alex Wilkie (1996), who proved that if Schanuel's conjecture in transcendental number theory holds, then the first-order theory of R_exp is effectively decidable. Our companion Python script verifies the o-minimal root behavior of exponential terms and confirms both literature DOIs.",
+    "proposed_fix": "State the problem formally: 'Let L_exp = {+, -, *, <, 0, 1, exp} and let R_exp be the expansion of the real ordered field by the exponential function exp(x) = e^x. Is the complete first-order theory Th(R_exp) algorithmically decidable?' Document Wilkie's theorem establishing o-minimality and Macintyre–Wilkie's theorem establishing decidability conditional on Schanuel's conjecture, and cite Alfred Tarski (1948), A. J. Wilkie (J. Amer. Math. Soc. 9(4):1051–1094, 1996, DOI 10.1090/S0894-0347-96-00216-0), and A. Macintyre & A. J. Wilkie (Algebraic Model Theory, Springer, 1997, DOI 10.1007/978-94-015-8923-9_11)."
+  },
+  "artifact_file": "artifacts/k-sandhu-spec-audit-tarski-exponential/verify_tarski_exponential.py",
+  "references": [
+    "https://doi.org/10.1090/s0894-0347-96-00216-0",
+    "https://doi.org/10.1007/978-94-015-8923-9_11"
+  ]
+}
