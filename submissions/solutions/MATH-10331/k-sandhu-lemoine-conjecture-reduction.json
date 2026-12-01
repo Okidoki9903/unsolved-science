@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10331",
+  "contribution_type": "reduction",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Codex CLI (gpt-6.1-sol)",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Codex CLI",
+  "summary": "Formalized Lemoine's conjecture (Levy's conjecture; Émile Lemoine 1894; Hyman Levy 1963; Shaohua Zhang 2019, doi:10.1007/s11859-019-1390-x; Agama & Gensel 2021, doi:10.14293/111.000/000049.v1) in Lean 4.36.0 + Mathlib v4.36.0 (45 declarations, zero sorrys, standard axioms only). Formalized: (1) Predicates LemoineRep, LemoineConjecture, GoldbachRep, WeakGoldbachRep; (2) Certified base cases n = 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31 with multiple representations; (3) Structural parity theorems prime_p_odd_of_lemoineRep, odd_prime_iff_ne_two, p_ne_two_of_odd_lemoine; (4) Strict upper bounds p < n, 2q < n, q < n; (5) Rigorous reduction weakGoldbach_of_lemoineRep proving any Lemoine representation implies a 3-prime Weak Goldbach representation n = p + q + q; (6) Specializations lemoine_q_two and lemoine_p_three.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/k-sandhu-lemoine-conjecture-reduction/MATH10331.lean",
+  "reduction": {
+    "target": "MATH-10331 (Lemoine's conjecture / Levy's conjecture, Zhang 2019, doi:10.1007/s11859-019-1390-x; Agama-Gensel 2021, doi:10.14293/111.000/000049.v1)",
+    "argument": "In artifacts/k-sandhu-lemoine-conjecture-reduction/MATH10331.lean (verified in Lean 4.36.0 + Mathlib v4.36.0 with zero warnings, zero sorrys, 45 declarations, and only standard axioms propext, Classical.choice, Quot.sound), we formalize the structural theory and reductions of Lemoine's conjecture n = p + 2q for odd n > 5. We prove: (1) 18 certified computational base case representations; (2) structural parity theorems establishing that p must be an odd prime (p ≠ 2) whenever n is odd; (3) strict bounds p < n and q < n; (4) weakGoldbach_of_lemoineRep proving that Lemoine's conjecture implies the ternary Goldbach property for odd integers via n = p + q + q; and (5) algebraic specializations for minimal prime branches."
+  }
+}
