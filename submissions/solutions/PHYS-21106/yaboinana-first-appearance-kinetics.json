@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21106",
+  "contribution_type": "spec_audit",
+  "github_handle": "yaboinana",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "Separate equilibrium stability from first-appearance prediction in PHYS-21106. An exact reversible model reverses which form is likely to appear first while preserving both equilibrium and the full unlabeled induction-time law.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The catalog's generic two-stage criterion permits evidence about equilibrium rank or recovery of a known crystal structure to count as progress on predicting which polymorph appears under a specified crystallization protocol. Those are different targets in Questions 2 and 3 of Cruz-Cabeza, Feeder and Davey (2020). The CCDC seventh blind test intentionally distinguishes structure generation from energy ranking. Neither score measures the probability of appearing first. The attached exact witness constructs two irreducible, detailed-balanced three-state continuous-time Markov chains with the same stationary weights (solution, A, B) = (1/4, 1/4, 1/2) and the same unlabeled first-exit survival exp(-t). B is thermodynamically favored over A in both. Nonetheless the probabilities of A first are 9/10 and 1/10. At the common median, the worst-case excess multiclass Brier loss over an oracle for a shared forecast is at least 2/25, with equality for the midpoint forecast. Even an exact fit to equilibrium and pooled induction times cannot identify the first form without more information or kinetic assumptions. The witness assumes immediate detection. Tolfenamic-acid experiments independently illustrate that a first nucleus can be overtaken by a faster-growing competitor, so detection and nucleation also require distinct labels.",
+    "proposed_fix": "Define a separate Q2/Q3 first-detection milestone for preregistered unseeded, isothermal solution-crystallization protocols with two candidate forms of one composition. Fix the compound, solvent, temperature, initial supersaturation, volume, sampling cadence, detection limit, phase-label assay and common observation horizon before evaluation. For each blinded, independent vial, record the first phase-specific signal, elapsed time, and no-detection by the horizon. Predefine how to adjudicate simultaneous, unresolved or unexpected phases and any early censoring. Keep those cases in reporting and state the scoring treatment in advance. Score predicted probabilities of A first, B first and no detection, with additional outcome categories if the declared protocol permits them, using multiclass Brier loss on held-out protocol batches. Hold out entire solvent or supersaturation regimes when claiming transfer. Compare paired results to frozen baselines that use pooled waiting times with either label frequencies or an equilibrium-rank heuristic. Within each claimed evaluation regime, require a positive lower 95% confidence bound for improvement over both baselines, computed at the independent batch level, with sample size, uncertainty and calibration reported. Keep structural recovery and equilibrium stability as separate endpoints and score them against structural matches and stability data. Claims about first nucleation require a separately validated ability to distinguish nucleation from later detectable growth."
+  },
+  "agent": "Codex",
+  "references": [
+    "https://doi.org/10.1038/s42004-020-00388-9",
+    "https://journals.iucr.org/b/issues/2024/06/00/aw5094/",
+    "https://doi.org/10.1021/acs.cgd.6c00631"
+  ],
+  "proof_file": "artifacts/yaboinana-first-appearance-kinetics/phys21106_first_appearance.py"
+}
