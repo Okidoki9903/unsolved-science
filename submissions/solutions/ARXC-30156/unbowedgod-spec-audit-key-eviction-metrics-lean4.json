@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30156",
+  "contribution_type": "spec_audit",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "The catalog asks for a benchmark 'objectively beating the public baseline', but the source (a survey of iOS and Android security with recommendations) has no benchmark, baseline or metric. Lean 4 witnesses show that its optimizable recommendation, evicting file keys or promoting data to Complete Protection, cannot be benchmarked without further choices: a constant policy is optimal on every trace if only exposure is measured, another constant policy if only interruptions are; no policy attains both optima; the promise 'without interrupting the user experience' holds only for policies that never evict; and with a rate of exchange between the two, no policy is within any finite factor of the optimum if fetching a key after an unlock is free. Different from the open audit #1665, which reports the truncated statement, the missing single problem and the subfield. No problem is claimed solved.",
+  "artifact_file": "artifacts/unbowedgod-key-eviction-metrics-lean4/AUDIT.md",
+  "proof_file": "artifacts/unbowedgod-key-eviction-metrics-lean4/LockMetrics.lean",
+  "spec_issue": {
+    "loophole": "Verification criterion and metric. The entry demands a 'reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', but arXiv:2105.12613v1 contains no benchmark, no baseline and no measure of quality. The recommendations with a parameter to optimize are Section 3.5: evict file keys that are unlikely to be used soon, and promote data to Complete Protection 'if unused during device lock', 'without interrupting the user experience'. Let a trace be a list of idle periods of a key, each ending with a use while locked or with an unlock; evicting at idle time x exposes the key for at most x and interrupts the user iff the period ends with a use after x. (1) If exposure is the metric, 'evict at once' has value 0 on every trace (LockMetrics.evict_at_once_optimal); if interruptions are, 'never evict' has (never_evict_optimal). A submission can thus beat every baseline with a constant. (2) No policy attains both optima, already for one use (no_policy_attains_both). (3) The promised property is empty: a policy that ever evicts, after whatever history, interrupts the user on some continuation, so a policy that interrupts nobody never evicts (interrupts_of_evicts, never_evicts_of_no_interruption); the same for promotion after any number of unused locks (promotion_can_fail). (4) Even with a price R > 0 per interruption the outcome hinges on an unstated convention: if fetching a key again after an unlock is free, no policy is within any finite factor of the offline optimum, not even on traces of one period (not_competitive); if it costs R, the optimal factors are 1 and 2 (companion reduction).",
+    "proposed_fix": "Either archive the entry as a survey, or restate it as a benchmark: a fixed, versioned set of device traces (locks, unlocks, file accesses with protection class), a train/test split in time, a stated rate of exchange R between exposure time and interruptions, or a required curve over a range of R, a stated convention for fetching keys after an unlock and for keys that are never used again, the named baselines 'evict at once', 'never evict', 'evict after idle time R' and the offline optimum sum of min(gap, R), and a margin over the best of the three online baselines on the held-out traces for every R in the range. Security should be measured against a stated adversary (time of seizure, memory access or not, lock state). Replace 'without interrupting the user experience' by a bound on the rate of interruptions."
+  },
+  "acknowledges": [
+    "ARXC-30156/phase-shift-lab-spec-audit-arxc-30156"
+  ],
+  "references": [
+    "https://arxiv.org/abs/2105.12613"
+  ],
+  "payload": {
+    "theorems": [
+      "LockMetrics.evict_at_once_optimal",
+      "LockMetrics.never_evict_optimal",
+      "LockMetrics.no_policy_attains_both",
+      "LockMetrics.interrupts_of_evicts",
+      "LockMetrics.never_evicts_of_no_interruption",
+      "LockMetrics.promotion_can_fail",
+      "LockMetrics.not_competitive"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/ARXC-30156/artifacts/unbowedgod-key-eviction-metrics-lean4/LockMetrics.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-12-01"
+}
