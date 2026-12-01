@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Python 3 exact enumeration",
+    "binary linear algebra"
+  ],
+  "approach": "Take arbitrary finite Tanner covers of the specified 12-qubit figure-eight CSS presentation to retain six-qubit checks and positive rate while seeking square-root distance.",
+  "reason": "For every m-sheet cover whose lifted checks commute, D=min(dX,dZ) is O(m^(1/3) log(2m)^(5/3)), including nonregular covers and sheet-dependent overlap pairings. Two opposite-sector triangles have the same cycle lengths. Short dual cycles either give a logical or bound the number of independent syndrome rows. Binning the long cycles turns the remaining columns into a three-uniform hypergraph. The Hsieh-Kothari-Mohanty even-cover theorem yields more than 2m/3 independent bounded-weight normalizers in a region containing at most floor(2m/3) stabilizers. This also covers every further lift of the displayed 96-qubit descendant. For that descendant, the optimal abelian-cover distance is exactly 16 in both sectors.",
+  "category": "theoretical_barrier",
+  "date": "2026-12-01",
+  "summary": "The 12-qubit figure-eight Tanner presentation and every one of its iterated covers miss the requested asymptotic distance, including covers with noncommuting sheet permutations.",
+  "references": [
+    "https://arxiv.org/abs/2207.10850",
+    "https://doi.org/10.1137/1.9781611977554.ch89"
+  ]
+}
