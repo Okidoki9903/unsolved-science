@@ -7,25 +7,28 @@
     "lean4",
     "python3"
   ],
-  "summary": "Standalone zero-import Lean 4.36.0 (standard library only, no Mathlib) formalization of Kfoury arXiv:2608.19397v2 Open Problem 42 (Section 5.13, Problem 18(1) & 18(2)): proves the complete 16-profile if-and-only-if syntactic dichotomy (syntactic_profile_dichotomy, polarized_preservation, five mechanized sharpness counterexamples including sharpness_drop_anchored) and decidable anchored bridge-free bounded-counterexample theorem (2L^2 + 5L peak bound) for Part (2), plus bundled 2-counter Minsky machine undecidability reduction (open_problem_42_part1) for Part (1). Audited across 1,352 declarations (standard axioms only). Supersedes ARXC-30100/k-sandhu-problem18-undecidability on Section 5.13 / Open Problem 42.",
+  "summary": "Standalone zero-import Lean 4.36.0 (standard library only, no Mathlib) formalization (7,502 lines, 1,373 declarations, standard axioms only) of Kfoury arXiv:2608.19397v2 Open Problem 42 (Section 5.13, Problem 18(1) & 18(2)): proves the complete 16-profile if-and-only-if dichotomy (syntactic_profile_dichotomy, polarized_preservation, five sharpness counterexamples including sharpness_drop_anchored), its non-monochromatic C-closed boundary-polarized extension (cClosed_polarized_preservation, cClosed_nonmono_example), and the safe-unanchored bridge-free decidability theorem (bridge_free_safe_unanchored_bounded_counterexample + bridge_free_bounded_counterexample, 2L^2 + 5L peak bound) for Part (2), plus bundled 2-counter Minsky machine undecidability reduction (open_problem_42_part1) for Part (1). Supersedes ARXC-30100/k-sandhu-problem18-undecidability on Section 5.13 / Open Problem 42.",
   "date": "2026-12-01",
   "agent": "antigravity",
   "supersedes": "ARXC-30100/k-sandhu-problem18-undecidability",
   "payload": {
     "target_problem": "Kfoury (arXiv:2608.19397v2, Section 5.13, Open Problem 42 / Problem 18(1) & 18(2))",
-    "supersedes_rationale": "Supersedes ARXC-30100/k-sandhu-problem18-undecidability on Section 5.13 / Open Problem 42 by completely formalizing Part (2) via the exact 16-profile iff dichotomy (syntactic_profile_dichotomy + polarized_preservation + 5-way sharpness including sharpness_drop_anchored) and anchored bridge-free 2L^2 + 5L peak decidability, in addition to providing a zero-import Lean 4.36.0 (standard library only) 2-counter Minsky reduction (open_problem_42_part1) for Part (1). Note: ARXC-30100/brean0-perm-sweeper-cubic-srs-bounds addresses Open Problem 43 (Section 5.14).",
+    "supersedes_rationale": "Supersedes ARXC-30100/k-sandhu-problem18-undecidability on Section 5.13 / Open Problem 42 by completely formalizing Part (2) via the exact 16-profile iff dichotomy (syntactic_profile_dichotomy + polarized_preservation + 5-way sharpness including sharpness_drop_anchored), its non-monochromatic C-closed extension (cClosed_polarized_preservation + cClosed_nonmono_example), and safe-unanchored bridge-free 2L^2 + 5L peak decidability (bridge_free_safe_unanchored_bounded_counterexample), in addition to providing a zero-import Lean 4.36.0 (standard library only) 2-counter Minsky reduction (open_problem_42_part1) for Part (1). Note: ARXC-30100/brean0-perm-sweeper-cubic-srs-bounds addresses Open Problem 43 (Section 5.14).",
     "main_lean_theorems": [
       "ARXC30100P18.confluence_equivalences",
       "ARXC30100P18.modulo_newman_length_reducing",
       "ARXC30100P18.equivC_iff_blockEquiv",
       "ARXC30100P18.syntactic_preservation",
       "ARXC30100P18.polarized_preservation",
+      "ARXC30100P18.cClosed_polarized_preservation",
+      "ARXC30100P18.cClosed_nonmono_example",
       "ARXC30100P18.syntactic_profile_dichotomy",
       "ARXC30100P18.sharpness_drop_anchored",
       "ARXC30100P18.sharpness_drop_boundary_no_a",
       "ARXC30100P18.sharpness_drop_right_boundary",
       "ARXC30100P18.sharpness_drop_left_boundary",
       "ARXC30100P18.sharpness_drop_monochromatic",
+      "ARXC30100P18.bridge_free_safe_unanchored_bounded_counterexample",
       "ARXC30100P18.bridge_free_bounded_counterexample",
       "ARXC30100P18.open_problem_42_part1",
       "ARXC30100P18.buildSRS_strictlyLengthReducing",
@@ -37,19 +40,20 @@
       "ARXC30100P18.loopingMachine_confluent"
     ],
     "lean_toolchain": "leanprover/lean4:v4.36.0",
-    "declarations_audited": 1352,
+    "declarations_audited": 1373,
     "axioms": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
     "github_repository": "https://github.com/sntntHb/arxc-30100-srs-commutation-confluence",
-    "zenodo_doi": "10.5281/zenodo.24697230",
+    "zenodo_doi": "10.5281/zenodo.24716635",
     "zenodo_concept_doi": "10.5281/zenodo.24695022"
   },
   "references": [
     "https://arxiv.org/abs/2608.19397",
-    "https://doi.org/10.5281/zenodo.24697230",
+    "https://doi.org/10.5281/zenodo.24716635",
+    "https://doi.org/10.5281/zenodo.24695022",
     "https://github.com/sntntHb/arxc-30100-srs-commutation-confluence"
   ],
   "artifact_file": "artifacts/sntnthb-problem18-commutation-confluence/SOLUTION.md",
