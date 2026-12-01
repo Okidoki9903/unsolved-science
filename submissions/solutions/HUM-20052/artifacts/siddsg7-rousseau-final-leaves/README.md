@@ -1,0 +1,27 @@
+# Title pages and final leaves in four 1762 Rousseau copies
+
+The 1762 date and Amsterdam–Rey imprint cannot distinguish the surviving settings of *Du contract social*. A copy-level collation confirms that both endings survive in the BnF octavo and the independently reset Fisher Library reprint, with different pagination. The Madrid scan promoted by the CSIC in October 2026 as a first edition matches the distinctive evidence for a 202-page counterfeit described by Bernard Gagnebin. The match concerns the digitized copy; the actual printer remains undetermined. [Leigh bibliography review](https://doi.org/10.2307/3731506), [Gagnebin's checklist, section D](https://fr.wikisource.org/wiki/Discussion:Du_contrat_social#D._Contrfaçons_de_1762), [CSIC announcement](https://www.youtube.com/watch?v=e5ANLbiFpzA)
+
+## Paris and Geneva
+
+The BnF copy RES P-R-672 shows the full *Du contract social* title with the standing figure holding scales. In the Gallica-derived DjVu, frames **333–334 and 339–340** produce the reading sequence **321–324** with the civil-marriage note and the conclusion beginning on p. 324. Frames **335–338** give the reset sequence **321–323, [324]**. The civil-religion chapter ends on p. 322, the conclusion is on p. 323, and the unnumbered p. [324] carries Rey's catalogue. The four reset frames occur between the two pairs of earlier frames in the digital object. The Wikisource index correctly groups each textual state and allows either to be checked against the scans. A linear page importer needs to preserve the frame identities to recover both reading sequences. [BnF holding](https://catalogue.bnf.fr/ark:/12148/cb32588839b), [Gallica-derived facsimile index](https://fr.wikisource.org/wiki/Livre:Rousseau_-_Du_contrat_social_1762a.djvu)
+
+The Bibliothèque de Genève copy Df 92 pairs a full type A title with Rey's catalogue. Its publicly indexed title and catalogue are separate image extracts from the same identified copy, giving a direct example of a type A title co-occurring with the reset ending's catalogue. The default 323-page bibliographic collation describes the Geneva copy and does not encode the extra earlier pages visible in the Paris facsimile. This check uses the Geneva title and catalogue images. [Geneva copy record](https://doi.org/10.3931/e-rara-7948), [Geneva title image](https://www.e-rara.ch/download/pdf/5339130.pdf#page=2), [Geneva catalogue image](https://www.e-rara.ch/download/pdf/5339226.pdf#page=2)
+
+## Toronto and Madrid controls
+
+The Fisher Library copy titled *Suivant la copie imprimée à Amsterdam* has two printed pairs of **211–212**. The first, PDF frames **229–230**, has the civil-marriage note on 211 and the entire conclusion at the bottom of 212. The second, frames **231–232**, has continuous main text, starts the conclusion on 211, and finishes it on 212. The title reproduces a standing figure but adds a line identifying the work as following the Amsterdam printing. The holding institution describes it as pirated. The doubled ending is therefore insufficient evidence for identifying the original octavo. [Fisher Library scan and metadata](https://archive.org/details/jducontractsocia00rous), [Fisher Library PDF, frame 229](https://archive.org/download/jducontractsocia00rous/jducontractsocia00rous.pdf#page=229)
+
+The Madrid copy (F.E.) 4-555 has a small crown above a typographic ornament below the epigraph, visible on PDF frame **3**. The table spans four preliminaries on frames **5–8**, the main text begins on frame **9**, and the book ends at printed p. **202**, on frame **210**. Printed pp. **201–202** show continuous text through the place where the Paris note occurs and finish with the conclusion. A blank opening follows in the scan. Crown, four table pages, and the 202-page ending together match Gagnebin's item 5 in the group of counterfeits following Rey's duodecimo pagination. His description of Rey's own 202-page duodecimo instead records a standing figure, eight numbered preliminary pages, and a publisher's catalogue. The physical-format terminology here follows the bibliography. A scanned page height alone cannot establish sheet folding. [Madrid copy record](https://simurg.csic.es/view/2209148), [Madrid PDF, title](https://simurg.csic.es/download/attachment/2209148/4540455#page=3), [Gagnebin's description of Rey's edition and its counterfeits](https://fr.wikisource.org/wiki/Discussion:Du_contrat_social#C._Édition_in-12_de_M._M._Rey)
+
+## Rechecking the observations
+
+The accompanying CSV gives the 21 inspected locations with frame numbers and stable source links. PDF frame numbers start at one and some repositories ignore PDF page fragments on their download route. The BnF links point to the individual facsimile frames. The checks use the title ornament, preliminary leaves, main-text continuity at the relevant note, conclusion placement, and terminal catalogue. They leave open the printing attribution and the physical history of how the compared leaves came to be bound together. No scan images are redistributed.
+
+The public file versions used for the three frame-numbered sources have these SHA-256 digests.
+
+| File | SHA-256 |
+| --- | --- |
+| BnF facsimile DjVu | 115b0c15ac689fc10bd260384583129e1d0c6e5ac9afbdbb8385ccac1b0f7a9b |
+| Toronto PDF | c017b78680b41c925e1c2691b3db8f73b454d9e6b4bee65c271c6c3ff03f6bc8 |
+| Madrid PDF | f2d6a27061bcf3fc3fb54f4eccabe2cd52e86dcb0e816f00e92e16f855bc85c7 |
