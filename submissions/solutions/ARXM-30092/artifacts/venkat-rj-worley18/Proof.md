@@ -1,6 +1,6 @@
 # A finite lattice with 8 join-irreducibles and 80 meet-irreducibles
 
-Worley’s Problem 18 asks for the maximum number $f(n)$ of meet-irreducibles in a finite lattice with $n$ join-irreducibles. Here is a construction proving $f(8)\ge80$. The OEIS entry for the equivalent union-independent set-family problem records a lower bound of 79 at eight points. A separate finite certificate proves $f(8)\le83$. The exact value remains open. [Problem 18](https://theworld.com/~worley/Math/problem-notebook.pdf#nameddest=problem-18) · [OEIS A347025](https://oeis.org/A347025)
+Worley’s Problem 18 asks for the maximum number $f(n)$ of meet-irreducibles in a finite lattice with $n$ join-irreducibles. Here is a construction proving $f(8)\ge80$. The OEIS entry for the equivalent union-independent set-family problem records a lower bound of 79 at eight points. A finite counting argument rules out 82 or more. This leaves $f(8)\in\{80,81\}$. [Problem 18](https://theworld.com/~worley/Math/problem-notebook.pdf#nameddest=problem-18) · [OEIS A347025](https://oeis.org/A347025)
 
 ## Construction
 
@@ -51,6 +51,28 @@ These six applications suffice at $n=8$. Each row specifies $m$, $b$, the weight
 The [standalone certificate](check_upper.py) verifies the table and the final integer calculation. It enumerates the 1,385,552 union-independent families on five points, recording their 766 distinct size profiles. It tests its five-point inequalities on every profile. It then transfers those inequalities to six points and enumerates the remaining integer profiles. Two elementary restrictions sharpen that enumeration. If the whole ground set is selected, its private point occurs in no other member. Also, the union of selected singletons cannot be a selected set of size two or greater. Exactly 24,725 six-point profiles survive these necessary tests. Each satisfies every six-point row used above.
 
 Finally the certificate clears the binomial denominators and checks every possible eight-point integer profile of total 84 against the six rows. Its search prunes a partial assignment only if its remaining capacity is too small or even the cheapest completion exceeds an inequality. No profile survives. The upper bound uses integer arithmetic and the Python standard library. It requires no optimization software. Together with the construction this gives $80\le f(8)\le83$.
+
+## Sharpening the upper bound to 81
+
+Suppose a union-independent family has at least 82 members. Retain exactly 82. In this smaller family choose a largest member $S$, write $k=|S|$, and choose a private point $p$ of $S$. Split the eight points into three labeled blocks, namely $\{p\}$, $S\setminus\{p\}$ and the exterior of $S$. Their sizes are $g=(1,k-1,8-k)$.
+
+Let $x_u$ count selected sets whose three block counts equal $u$. There are $C_u=\prod_j\binom{g_j}{u_j}$ sets of that type. Each $x_u$ is an integer between zero and $C_u$. The type of $S$ is selected. Types of total size greater than $k$ are absent, as is every proper subset of $S$ containing $p$. The remaining counts must sum to 82. We impose no symmetry on the selected family.
+
+Choose free points with block counts $d$ and disjoint base points with counts $b$, uniformly among choices of these types. For an offset $u-b$ satisfying $0\le u_j-b_j\le d_j$ and $i=\sum_j(u_j-b_j)>0$, the expected number of selected sets of type $u$ on this face equals
+$
+x_u\,\frac{\prod_j\binom{d_j}{u_j-b_j}}{C_u}.
+$
+Indeed a face has exactly the numerator many positions of this type, and block permutations distribute each position uniformly over the $C_u$ sets. Consequently each verified inequality on $m=\sum_j d_j$ points gives another necessary linear inequality in the $x_u$ by multiplying this expression by the size-$i$ weight and summing over types.
+
+The [replay for 81](check_81.py) applies this formula to every five- and six-point face type. It checks all five-point inequalities against the directly enumerated families. For the six-point inequalities, the previous relaxation leaves 153 potentially offending size profiles. The [six-point subset search](check_six.cpp) tests each of those profiles by inclusion and exclusion on the 63 nonempty sets. It rejects an addition only when it breaks union independence or when there are too few remaining sets of some required size. A forced layer is included before continuing. Relabeling the singletons, or one selected member if there are no singletons, removes equivalent cases. No exceptional profile is realizable.
+
+For each $k=1,\ldots,8$, the replay clears all denominators, imposes the integer capacities and the sum 82, and runs CP-SAT to completion. All eight instances are infeasible. This excludes 82, and heredity excludes every larger family. The argument leaves two possibilities, 80 and 81. The Lean theorem certifies the lower construction. The upper bound uses the exact enumeration and integer feasibility checks described here.
+
+To run the stronger check from the artifacts directory, use a C++20 compiler available as `c++` and run the following command.
+
+```sh
+uv run --no-project --python 3.12 --with ortools==9.14.6206 python check_81.py
+```
 
 ## Two direct consequences
 
