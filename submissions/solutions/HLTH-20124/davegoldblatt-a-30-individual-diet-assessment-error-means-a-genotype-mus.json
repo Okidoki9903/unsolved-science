@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20124",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "Taking the paper's roughly 30% individual dietary-assessment error as a relative bound, a single measured intake can show 'adequate for non-carriers but inadequate for carriers' only if the carrier requirement is at least 13/7 (about 1.86) times the non-carrier requirement. Smaller genotype effects cannot be validated at the individual level from one measurement.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The paper frames individualised nutrition as the application and names two SNPs that change nutrient requirements in sizeable population fractions. It also says individual intake estimates may be off by 30% or more. The card's benchmark criterion does not say how intake is measured or how large a requirement shift a method must resolve, so a simulation can 'beat a baseline' by assuming error-free intake, a condition the source says does not hold.",
+    "proposed_fix": "Any individual-level nutrient-gene benchmark must declare the relative intake error e used in simulation (no smaller than 0.3 unless an intake-validation dataset is supplied) and the requirement ratio k between genotype classes. It must report the fraction of simulated individuals whose adequacy classification is certifiable under that error. Claims of genotype-specific recommendation accuracy are accepted only for k at or above (1+e)/(1-e), or with repeated-measure or biomarker designs whose effective error is stated and justified."
+  },
+  "artifact_file": "artifacts/davegoldblatt-a-30-individual-diet-assessment-error-means-a-genotype-mus/audit.md",
+  "references": [
+    "https://doi.org/10.3389/fgene.2010.00002",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268351/"
+  ]
+}

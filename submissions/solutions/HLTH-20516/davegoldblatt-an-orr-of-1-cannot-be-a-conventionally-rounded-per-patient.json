@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20516",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The table row for the 51-patient retrospective study of recurrent OCCC reports an objective response rate of 1% in platinum-resistant disease, but the smallest nonzero per-patient rate among 51 or fewer patients is 1/51 = 1.96%, which rounds to 2%. Under round-to-nearest reporting the figure therefore has a denominator of at least 67 units that are not patients; otherwise it is truncated or mis-transcribed. In any of these cases it cannot be pooled with per-patient rates as a baseline until its numerator, denominator and unit are confirmed.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The row lists N = 51 and ORR 1% for the platinum-resistant subset. Under round-to-nearest reporting, a percentage printed as 1% needs a proportion in [0.5%, 1.5%). With one responder that requires at least 67 units (1/67 = 1.49%, while 1/66 = 1.52%), and with zero responders the rate is 0%. No subset of 51 patients can produce it; the remaining possibilities are a non-patient unit, truncation of 1/51, or a transcription error, and the supplied table does not say which. The adjacent row (N = 75, ORR 6%) is attainable per patient, so the two rows that would form the 'public baseline' for platinum-resistant OCCC may be on different units of analysis. This is distinct from the prior submission's tier-mismatch and HGSC-extrapolation points.",
+    "proposed_fix": "Admit a baseline response rate to the benchmark only with an explicit numerator, denominator and unit (patients, regimens or treatment lines), confirmed against the cited primary report. Reject any row whose percentage is unattainable from the stated N. Do not pool or compare per-regimen and per-patient rates, and require submissions to declare which unit their simulated or observed ORR uses."
+  },
+  "artifact_file": "artifacts/davegoldblatt-an-orr-of-1-cannot-be-a-conventionally-rounded-per-patient/audit.md",
+  "references": [
+    "https://doi.org/10.1093/oncolo/oyae325",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11756325/"
+  ]
+}

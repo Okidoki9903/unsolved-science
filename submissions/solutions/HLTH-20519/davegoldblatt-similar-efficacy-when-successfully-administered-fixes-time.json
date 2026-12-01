@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20519",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The review's equivalence statement for naltrexone is conditional on completing induction, which for naltrexone requires full detoxification first while agonists can start at the treatment decision. Two constructed cohorts with identical per-initiator relapse give opposite verdicts on a from-decision comparison, so the card needs a declared estimand and time zero.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The source says naltrexone requires full detoxification before initiation, that withdrawal lasts four to ten days and many patients do not complete it, and that efficacy is similar to agonists once naltrexone is successfully administered. That is a comparison among initiators, with naltrexone's clock starting after a selection step the agonist arm does not have. A benchmark scored on post-initiation relapse cannot distinguish a world where induction loss is equal across arms from one where it is much larger for naltrexone. This is a pre-initiation estimand issue, separate from the prior submission's post-initiation urine-screen attrition point.",
+    "proposed_fix": "Accept a comparative claim only if it states (a) time zero as the treatment decision or randomization for every arm, (b) the count failing to initiate in each arm, and (c) both the from-decision result with non-initiators retained in the denominator and the per-initiator result. A claim of equivalence must hold on the from-decision analysis under a margin fixed in advance. Per-initiator equivalence must be labelled as conditional on induction."
+  },
+  "artifact_file": "artifacts/davegoldblatt-similar-efficacy-when-successfully-administered-fixes-time/audit.md",
+  "references": [
+    "https://doi.org/10.3389/fpsyt.2022.1046648",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9664560/"
+  ]
+}

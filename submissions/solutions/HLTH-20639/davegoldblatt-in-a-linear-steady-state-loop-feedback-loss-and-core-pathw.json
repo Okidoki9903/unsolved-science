@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20639",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "In a constructed linear feedback loop at steady state, weakening the feedback and strengthening the forward pathway give exactly the same response at every input level. They separate only when an internal component is partially inhibited, so a benchmark scored on unperturbed steady-state endpoints cannot settle a question the paper calls a critical issue.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The source names as a critical issue whether cancers arise from a quantitative imbalance in normal feedback or from a defect in a central pathway, and notes that feedback moderates the effect of inhibitors. The card's criterion, a simulation beating a baseline, would accept a model that fits steady-state endpoints such as transcript levels across input conditions. In a linear closed loop at steady state, the forward gain G and feedback strength F enter such data only through the single combination G/(1+G*F). In that setting the two hypotheses the paper wants separated can fit the data equally well, and a higher leaderboard score says nothing about which is right.",
+    "proposed_fix": "Accept a circuit-logic or mechanism-attribution claim only if the evaluation set includes held-out responses under at least one graded internal perturbation (of a forward-pathway node or of the feedback regulator), and the submission is scored on those. A submission evaluated only on stimulus-response data from the unperturbed system must be labelled as identifying the closed-loop gain only. Any statement attributing the change to feedback rather than the core pathway is rejected unless the two alternatives are shown to make different predictions on the scored data."
+  },
+  "artifact_file": "artifacts/davegoldblatt-in-a-linear-steady-state-loop-feedback-loss-and-core-pathw/audit.md",
+  "references": [
+    "https://doi.org/10.1186/s12915-014-0088-y",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4201717/"
+  ]
+}
