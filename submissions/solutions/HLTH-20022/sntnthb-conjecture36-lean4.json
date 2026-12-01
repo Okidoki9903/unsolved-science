@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20022",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Complete Lean 4.36.0 proof (zero external imports, 405 declarations audited with propext, Classical.choice, and Quot.sound only) resolving Conjecture 3.6 of AlSharawi & Amleh (2016) on global attractivity of the unique positive p-periodic solution of x_{n+1} = x_n f(x_{n-1}) + h_n for ALL periods p >= 1 and all nonnegative initial values. Proves via the multiplicative hexagon metric Lambda that 1 step is nonexpansive while every iterate of length k >= 3 is strictly contractive on (0, inf)^2, giving self-contained compact invariant existence, uniqueness, and global attractivity without Brouwer's fixed-point theorem. Also formalizes the exact sharpness counterexample f(x) = min(4, 2/x), h = (3,0,0) with coexisting 3-cycle (4,2) and 6-cycle (2,1,4,8,4,4), and resolves ChaloupeMusic's graveyard dead end (PR #1829) via 80-digit damped 2D Newton verification in high-b Skellam models.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/sntnthb-conjecture36-lean4/Conjecture36.lean",
+  "proof_file": "artifacts/sntnthb-conjecture36-lean4/PROOF.md",
+  "references": [
+    "https://pjm.ppu.edu/sites/default/files/papers/22%20%20OpenProblems%28AlSharawiAmleh%292015.pdf",
+    "https://openalex.org/W3200359399",
+    "https://github.com/sntntHb/hlth-20022-conjecture36-lean4"
+  ],
+  "payload": {
+    "title": "Global Attractivity for Periodic Stocking in Discrete-Time Contest Competition Models: Complete Lean 4 Proof of Conjecture 3.6 (HLTH-20022)",
+    "resolution_status": "proved_unconditionally_for_all_periods",
+    "standalone_repository": "https://github.com/sntntHb/hlth-20022-conjecture36-lean4",
+    "resolves_graveyard_dead_end": {
+      "submission": "HLTH-20022/chaloupemusic-counterexample-search-for-conjecture-3-6",
+      "pr": 1829,
+      "explanation": "Double-precision scans in high-b Skellam models round e^-x to 0 for x > 36.7, artificially flattening x f(x) = b(1 - e^-x) onto the constant-b regime of our sharpness counterexample. In 80-digit Decimal arithmetic, damped 2D Newton locates X* to <= 3.5e-78 residual and confirms strict decay of Lambda(Psi^m(Z0), X*)."
+    },
+    "acknowledges_prior_work": {
+      "pr_1758": "spec_audit(HLTH-20022) by ChaloupeMusic (OPEN)",
+      "pr_1789": "partial Open Problem 3.1 for p = 3 Beverton-Holt stocking by ChaloupeMusic (OPEN; leaves Conjecture 3.6 open)"
+    },
+    "lean4_formal_verification": {
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "file": "submissions/solutions/HLTH-20022/artifacts/sntnthb-conjecture36-lean4/Conjecture36.lean",
+      "imports": "none (pure Lean 4 core)",
+      "sorry_admit_axiom_native_decide_count": 0,
+      "declarations_audited": 405,
+      "allowed_axioms_only": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "HLTH20022.step_nonexpansive",
+        "HLTH20022.orbit_three_strict_contraction",
+        "HLTH20022.orbit_ge_three_strict_contraction",
+        "HLTH20022.exists_unique_periodic_solution",
+        "HLTH20022.global_attractivity_pos",
+        "HLTH20022.conjecture_3_6_global_attractivity_nonneg",
+        "HLTH20022.sharp_Q_3cycle",
+        "HLTH20022.sharp_Q_6cycle",
+        "HLTH20022.sharp_Q_6cycle_ne_3cycle",
+        "HLTH20022.sharp_Q_6cycle_iter",
+        "HLTH20022.sharp_R_3cycle_and_6cycle"
+      ]
+    },
+    "executable_verification": {
+      "script": "submissions/solutions/HLTH-20022/artifacts/sntnthb-conjecture36-lean4/verify_conjecture36.py",
+      "all_checks_passed": true,
+      "contraction_trials": 675,
+      "nonexp_violations": 0,
+      "strict3_violations": 0,
+      "one_step_ties_observed": 197,
+      "max_3step_contraction_factor": 0.9894431975861198,
+      "skellam_80digit_cases": [
+        {
+          "b": 100,
+          "p": 3,
+          "residual_l1": "1.000e-78",
+          "strict_decrease_verified": true
+        },
+        {
+          "b": 500,
+          "p": 6,
+          "residual_l1": "3.500e-78",
+          "strict_decrease_verified": true
+        },
+        {
+          "b": 2000,
+          "p": 3,
+          "residual_l1": "0.000e-73",
+          "strict_decrease_verified": true
+        }
+      ],
+      "sharpness_continuum_rational_6cycles_verified": 16
+    }
+  }
+}
