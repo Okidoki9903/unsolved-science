@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21470",
+  "contribution_type": "spec_audit",
+  "github_handle": "StartupBros",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Python 3"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit of PHYS-21470: the entry wraps 'Tensionless strings and the weak gravity conjecture', and the abstract reports a result and the catalog statement contains no question.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "Its only source is 'Tensionless strings and the weak gravity conjecture' (doi:10.1007/jhep10(2018)164). The abstract says: 'We show that such a limit must be located at infinite distance in the moduli space.' The catalog statement contains no question, and the abstract reports a result. The card routes it to tier1_formal / exact_numeric_verifier, with the generic criteria string 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation, submitted via reproducible PR.', which names no object to prove or compute.",
+    "proposed_fix": "Give PHYS-21470 a statement that poses a checkable question, and criteria that name the object to prove or compute."
+  },
+  "acknowledges": [
+    "PHYS-21470/davegoldblatt-charge-sublattice-excitation-level"
+  ],
+  "references": [
+    "https://doi.org/10.1007/jhep10(2018)164"
+  ]
+}
