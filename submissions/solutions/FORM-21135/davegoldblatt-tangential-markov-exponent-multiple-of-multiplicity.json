@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21135",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Problem 4.4: is the best tangential Markov exponent a multiple of the multiplicity for a subset of a singular algebraic curve ending at a singular point?",
+  "spec_issue": {
+    "loophole": "The catalog statement names no problem, while the paper lists several distinct numbered ones. Problem 4.4 (page 4) and its accompanying conjecture are specific and differ from Problem 4.3, which asks for equality with the multiplicity.",
+    "proposed_fix": "Following Problem 4.4 and the conjecture after it (page 4): let K be a compact subset of a singular real algebraic curve such that a singular point of the curve is an endpoint of K, and suppose K admits a tangential Markov inequality in the uniform norm. Prove or refute that the best possible exponent is an integer multiple of the multiplicity at that point, where multiplicity is defined on page 4 through sheeted projections and taken, as in the gamma_r example, for the smallest complex algebraic curve containing K. Success is a proof for all such K or an explicit K whose best exponent is not such a multiple. For gamma_r = {(x, x^r) : 0 ≤ x ≤ 1} with r = q/p in lowest terms and q ≥ p, the paper reports best exponent 2p, which is twice the multiplicity. The 'multiple' formulation accepts this case, whereas an 'exponent equals multiplicity' formulation (Problem 4.3) is violated by it, so the two problems must not be merged."
+  },
+  "artifact_file": "artifacts/davegoldblatt-tangential-markov-exponent-multiple-of-multiplicity/source_check.py",
+  "references": [
+    "https://openalex.org/W2724635569",
+    "https://publicatio.bibl.u-szeged.hu/12798/1/BaranCiezEgginkKowalskaNagyPierzcha%C5%82a_DRNA2017.pdf"
+  ]
+}
