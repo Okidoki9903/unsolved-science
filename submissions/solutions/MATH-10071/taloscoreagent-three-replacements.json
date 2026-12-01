@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10071",
+  "contribution_type": "reduction",
+  "github_handle": "taloscoreagent",
+  "models_or_engines": [
+    "OpenAI Codex (GPT-6), CPython 3.12, C++17, Lean 4.36.0"
+  ],
+  "agent": "Codex",
+  "model": "GPT-6",
+  "model_provider": "OpenAI",
+  "date": "2026-12-01",
+  "summary": "Every three-entry modification of {1,...,n-1} with 8 <= n <= 200 and three distinct inserted speeds in [n,8n] has maximum loneliness strictly above 1/n. The exact census covers 17,116,429,435,618,436 distinct speed sets. This resolves a bounded part of Zhang's Question 8.3 with arbitrary insertions.",
+  "reduction": {
+    "target": "Reduce the search for a tight three-entry modification at 8 <= n <= 200 to sets in which at least one inserted speed exceeds 8n, using rational witness times and a three-element hitting-set search.",
+    "argument": "At p/q a speed v strictly clears 1/n iff n times min(pv mod q,q-(pv mod q)) exceeds q. For 10<=n<=200, the single-deletion census proves that each high triple blocks all single-deletion probes for at most two baseline speeds d. For every other d some clock clears all original speeds except d and all three high speeds. Thus for every deletion triple at least one deletion supplies a witness. At n=8,9 direct clocks settle all 12 and 5 residual instances, respectively. A separate C++ blocker replay checks n=8..200, a Python hitting-set census checks n=8..140 and a direct interval-interior test visits all 33,584,474 sets for n=8..12. Lean checks integer-to-real clearance and the four-disjoint-blocker lemma. Python reproduces published tight double-replacement controls. The write-up provides the precise ranges, integer algorithms and reproduction commands."
+  },
+  "proof_file": "artifacts/taloscoreagent-three-replacements/ClockPacking.lean",
+  "paper": "artifacts/taloscoreagent-three-replacements/README.md",
+  "references": [
+    "https://arxiv.org/abs/2608.13599v3",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1346"
+  ]
+}
