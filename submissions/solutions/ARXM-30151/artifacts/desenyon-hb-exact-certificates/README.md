@@ -134,6 +134,23 @@ map50_k001_ng100.json.gz 1/100`, 0 failures). The two unresolved cells are numer
 At four times the resolution, every blank cell of the paper's family again resolves to linear convergence or a
 cycle, except cells lying on the boundary curve itself.
 
+## Result 6: continuum (region) certificates
+
+`hb_region.py` checks that **one** history-h Lyapunov certificate is valid for **every** (γ, β) in a box.
+- *Fixed parts.* The linear (function-value) conditions do not depend on (γ, β), so they are checked once, exactly.
+- *Varying parts.* The residual forms are polynomial matrices in (γ − γ_c, β − β_c), computed exactly. The affine
+  part is checked to be NSD with margin δ at the 4 box corners, by exact LDLᵀ; by convexity it is then NSD on the
+  whole box. δ bounds the degree-≥2 terms through exact Frobenius norms.
+- *Frame.* For condition (B) a parameter-free frame is used (drop g_{t−h}), which is valid since β ≠ 0 on the box.
+- *Search.* The certificate is found by a robust SDP imposed at all four corners at once.
+
+**Theorem (exact certificate `box_324_125_11_25.json`, `python3 verify_region.py box_324_125_11_25.json`).** For
+μ/L = 1/100, heavy-ball converges linearly, with V_{t+1} ≤ (9999/10000)·V_t for one fixed history-2 V, for every
+(γ, β) in the box [324/125 − 1/256, 324/125 + 1/256] × [11/25 − 1/256, 11/25 + 1/256]. The box contains the point
+(324/125, 11/25), where the paper's one-step Lyapunov family provably fails (Farkas). So the set of parameters where
+HB converges but the one-step family does not certify it has nonempty interior around that point. This is a
+statement about a continuum, not only about grid points.
+
 ## Conjecture suggested by the data (not proved)
 
 **Dichotomy conjecture.** For heavy-ball on F_{μ,L}, every parameter pair (γ, β) off the convergence/cycle boundary
