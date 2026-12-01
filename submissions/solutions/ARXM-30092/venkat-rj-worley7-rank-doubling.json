@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30092",
+  "contribution_type": "reduction",
+  "github_handle": "Venkat-RJ",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "Rank doubling in the colored Young-Fibonacci Hasse graph cannot give sublinear covering distance. Some rank-2n words have distance at least (2/3-o(1))n from the entire image. Even the uniformly sampled rank has exponentially small coverage within n/100 steps.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/venkat-rj-worley7/Proof.md",
+  "reduction": {
+    "target": "Test the near-image requirement of Worley Problem 7 in the ordinary Hasse graph metric, for arbitrary rank-doubling maps and each positive number of colors.",
+    "argument": "A prefix of R+1 singleton letters protects an arbitrary suffix for R moves. Target words with distinct protected suffixes of the same rank need distinct image centers, and rank doubling bounds how many sources can supply those centers. The rank recurrence gives a linear worst-case obstruction. Counting insertions and deletions around all eligible centers gives exponential decay of the covered fraction under uniform sampling. Other metrics and limit shapes remain open."
+  },
+  "references": [
+    "https://theworld.com/~worley/Math/problem-notebook.pdf#nameddest=problem-7",
+    "https://math.mit.edu/~rstan/pubs/pubfiles/77.pdf"
+  ]
+}
