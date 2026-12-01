@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10074",
+  "contribution_type": "reduction",
+  "github_handle": "taloscoreagent",
+  "models_or_engines": ["OpenAI Codex", "Lean 4.36.0", "Python"],
+  "agent": "Codex",
+  "summary": "For the classical Erdős modular-parabola base on a prime grid, a Lean proof reduces exact testing of a new lattice point to one candidate partner per base column. An exhaustive Python search finds that the maximum sizes retaining the full base are 37, 49 and 50 for grid widths 23, 29 and 31 respectively. These bounds concern extensions of that particular base. The unrestricted grid maximum remains a separate question.",
+  "date": "2026-12-01",
+  "reduction": {
+    "target": "Identify every ordinary lattice secant blocking insertion into the fixed Erdős parabola in a prime p × p grid.",
+    "argument": "Use the least nonnegative representatives of (a,a² mod p). Through distinct base columns a,b and an off-base point (u,v), the signed area factors modulo p as (b−a)((a−u)(b−u)−(u²−v)). Integer collinearity forces a≠u and b=u+(u²−v)/(a−u) in F_p; the area on the integer representatives then decides whether this candidate secant actually blocks insertion. The Lean file proves both directions and proves the base has no collinear triple for every prime. The Python code independently reconstructs blocked cells by tracing primitive lattice directions. It exhausts the possible extensions by enforcing a capacity of two on each ordinary grid line and checks each reported witness directly. A second search branches over columns and reproduces every fixed-base optimum through p=23. The reported maxima for all primes p=2 through 31, in order, are 4, 5, 10, 11, 18, 23, 29, 31, 37, 49, 50. The finite optimum counts come from reproducible enumeration. The prime-uniform eligibility criterion is the part checked in Lean."
+  },
+  "artifact_file": "artifacts/taloscoreagent-parabola-secants/parabola_extensions.py",
+  "proof_file": "artifacts/taloscoreagent-parabola-secants/ParabolaSecants.lean",
+  "references": [
+    "https://doi.org/10.1112/jlms/s1-26.3.198",
+    "https://www.sciencedirect.com/science/article/pii/S0195669823001130"
+  ]
+}
