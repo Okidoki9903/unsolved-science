@@ -108,7 +108,7 @@ def p_str(a, names):
 
 
 # ----------------------------------------------------------------------------- parser
-_TOKEN = re.compile(r"\s*(?:(\d+(?:\.\d+)?)|([A-Za-z_][A-Za-z_0-9]*)|(\*\*|[-+*/^()]))")
+_TOKEN = r"\s*(?:(\d+(?:\.\d+)?)|([A-Za-z_][A-Za-z_0-9]*)|(\*\*|[-+*/^()]))"
 
 
 def parse_poly(text: str, names: list[str]):
@@ -118,10 +118,10 @@ def parse_poly(text: str, names: list[str]):
     pos = 0
     text = text.strip()
     while pos < len(text):
-        m = _TOKEN.match(text, pos)
-        if not m or m.end() == pos:
+        m = re.match(_TOKEN, text[pos:])
+        if not m or m.end() == 0:
             raise ValueError(f"cannot parse near {text[pos:pos + 15]!r}")
-        pos = m.end()
+        pos += m.end()
         if m.group(1):
             toks.append(("num", m.group(1)))
         elif m.group(2):
