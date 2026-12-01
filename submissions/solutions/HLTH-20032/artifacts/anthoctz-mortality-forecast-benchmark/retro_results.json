@@ -1,0 +1,112 @@
+{
+  "benchmark": "HLTH-20032 female cancer mortality forecasting (proposed milestone)",
+  "snapshot_sha256": "023e2875ecae1bd9792b1730268cd36b94e38e22554753084718b9300c1227b2",
+  "model": "model_pooled_damped.py",
+  "model_sha256": "75f57f2bd2ea2dd6aed0b9f181b89f895fab2b12b40808e30e109379495bc1bb",
+  "dev": {
+    "cells": 3115,
+    "series": 287,
+    "countries": 79,
+    "mean_wis_model": 0.06679,
+    "mean_wis_baselines": {
+      "random_walk": 0.08163,
+      "loglinear_trend": 0.08024
+    },
+    "best_baseline": "loglinear_trend",
+    "rel_wis": 0.8323,
+    "rel_wis_ci95": [
+      0.7801,
+      0.883
+    ],
+    "coverage_90": 0.9053,
+    "coverage_50": 0.4982,
+    "baseline_coverage_90": {
+      "random_walk": 0.9111,
+      "loglinear_trend": 0.7605
+    },
+    "rel_wis_by_site": {
+      "breast": {
+        "cells": 858,
+        "rel_wis": 0.8347
+      },
+      "cervix": {
+        "cells": 753,
+        "rel_wis": 0.7897
+      },
+      "ovary": {
+        "cells": 760,
+        "rel_wis": 0.8843
+      },
+      "uterus": {
+        "cells": 744,
+        "rel_wis": 0.8319
+      }
+    },
+    "rel_wis_by_horizon": {
+      "1": 0.9201,
+      "2": 0.8684,
+      "3": 0.8372,
+      "4": 0.7835,
+      "5": 0.7893
+    }
+  },
+  "test": {
+    "cells": 5484,
+    "series": 357,
+    "countries": 99,
+    "mean_wis_model": 0.06044,
+    "mean_wis_baselines": {
+      "random_walk": 0.07213,
+      "loglinear_trend": 0.06899
+    },
+    "best_baseline": "loglinear_trend",
+    "rel_wis": 0.8761,
+    "rel_wis_ci95": [
+      0.8367,
+      0.9133
+    ],
+    "coverage_90": 0.8776,
+    "coverage_50": 0.4925,
+    "baseline_coverage_90": {
+      "random_walk": 0.9003,
+      "loglinear_trend": 0.7611
+    },
+    "rel_wis_by_site": {
+      "breast": {
+        "cells": 1514,
+        "rel_wis": 0.8569
+      },
+      "cervix": {
+        "cells": 1292,
+        "rel_wis": 0.8597
+      },
+      "ovary": {
+        "cells": 1354,
+        "rel_wis": 0.9337
+      },
+      "uterus": {
+        "cells": 1324,
+        "rel_wis": 0.8571
+      }
+    },
+    "rel_wis_by_horizon": {
+      "1": 0.9281,
+      "2": 0.9072,
+      "3": 0.8809,
+      "4": 0.8487,
+      "5": 0.8325
+    },
+    "rel_wis_second_seed": 0.8762,
+    "checks": {
+      "rel_wis_le_0.95": true,
+      "ci95_upper_lt_1": true,
+      "coverage_90_in_[0.82,0.97]": true,
+      "every_site_rel_wis_le_1.05": true,
+      "blinding_stable": true,
+      "not_implausibly_good_(rel_wis>=0.60)": true
+    }
+  },
+  "retro_pass": true,
+  "leaderboard_grade": false,
+  "note": "Retrospective truth is public: a pass shows the model is well-formed, calibrated and skilful on a blinded backtest, but it cannot exclude memorisation. Leaderboard credit requires the prospective track (forecasts frozen before WHO publishes the target years)."
+}
