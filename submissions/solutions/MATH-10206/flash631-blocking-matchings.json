@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10206",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": ["OpenAI Codex", "Lean 4.36.0", "Python 3"],
+  "summary": "An empty-board counterexample requires a smaller-palette winning path to a Bob turn with all colors used and two distinct vertices whose remaining colors can each be assigned to distinct available neighbors. A consequence is palette monotonicity when deleting one vertex leaves just one partition among all proper k-colorings. This covers graphs with multiple optimal partitions and arbitrarily large game coloring number.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/flash631-blocking-matchings/README.md",
+  "proof_file": "artifacts/flash631-blocking-matchings/AnchoredPalette.lean",
+  "reduction": {
+    "target": "A covering matching at each of two distinct uncolored vertices on the same reachable turn, and a sufficient condition on a one-vertex deletion",
+    "argument": "At a Bob turn on a smaller-palette winning path, define a vertex to be vulnerable when a matching assigns every still-legal color to a different uncolored neighbor that can use it. Such a matching exactly characterizes whether a future legal sequence can block all reserved colors there. A first fresh name beyond the simulated palette removes no reserved color. With at most one vulnerable vertex, Alice can protect it immediately and all other vertices retain a legal reserved color. If deleting one vertex fixes the partition of every proper k-coloring, using all k names fixes their assignments on the remaining core, which rules out these matchings. The full general monotonicity question remains open."
+  },
+  "references": [
+    "https://doi.org/10.1006/jctb.1998.1878",
+    "https://doi.org/10.1016/j.dam.2024.01.007",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3612",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1296"
+  ]
+}
