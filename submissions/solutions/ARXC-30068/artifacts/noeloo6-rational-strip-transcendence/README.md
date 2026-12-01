@@ -29,3 +29,13 @@ Starting from rational input, arithmetic operations and extraction of integer-or
 ## Verification
 
 Lean differentiates the scalar objective and checks that its positive stationary displacement must lie outside any square-root-closed real subfield satisfying the positive-exponential exclusion. For the field of real algebraic numbers the latter premise is exactly the classical Hermite–Lindemann consequence cited above. The reduction over arbitrary curves and the uniqueness of its equality cases are proved in the write-up. [Lean certificate](StripCost.lean)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30068` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `StripCost.lean` covering `norm_derivative`, `cost_derivative`, `outside_field` (no `sorry`, no custom axioms).
+- **Limitations and scope:** The Lean 4 artifact `StripCost.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30068` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30068/artifacts/noeloo6-rational-strip-transcendence/StripCost.lean
+```

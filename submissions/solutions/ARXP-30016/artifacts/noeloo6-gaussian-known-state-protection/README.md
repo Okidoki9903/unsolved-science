@@ -60,3 +60,14 @@ For the low-transmission case, multiplying the difference between the claimed op
 ## Verification
 
 `python check.py` verifies six rational symplectic-kernel examples, 21 attaining decoders and 4,725 exact photon probabilities against independent attenuator–amplifier counting. The two noise matrices diag(0,0,1,1) and diag(0,1,0,1) have equal ordinary rank but respectively one and zero transmissible modes. For other physical Gaussian channels, `python check.py noise.json` returns canonical pairs in ker Y (interleaved q,p order, rational numbers or fraction strings). Physical admissibility of the supplied channel is assumed. `PhotonRecovery.lean` proves the high-transmission bound and polynomial certificates for both optimal gauge-covariant branches. The Gaussian-channel structural results are proved above.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXP-30016` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `PhotonRecovery.lean` covering `unrestricted_high_transmission`, `square_certificate`, `no_gain`, `thermal_ceiling`, `exceeds_thermal` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `PhotonRecovery.lean` formally certifies the supporting declarations listed above; the surrounding analytic arguments and any companion scripts remain subject to independent statement review against `ARXP-30016`.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXP-30016/artifacts/noeloo6-gaussian-known-state-protection/PhotonRecovery.lean
+(cd submissions/solutions/ARXP-30016/artifacts/noeloo6-gaussian-known-state-protection && python3 check.py)
+```

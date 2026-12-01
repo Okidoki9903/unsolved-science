@@ -44,3 +44,14 @@ Fix any desired resultant ρ∈(0,1), as close to one as desired. There is a uni
 Run `python check.py` for 36 exact harmonic/action witnesses and three separate finite-grid checks of conditional entropy duality. `PhaseRegion.lean` verifies the strict determinant drop and the centered and antipodal block identities. The general attainable-region and Gaussian proofs are provided above.
 
 A companion note answers the entropy-probe and equilibrium-transformation question in §4.9, identifies the prior ellipsoid theorem applicable to §4.8, and gives a four-sphere counterexample to the generalized Kähler conclusion in §4.10. [Entropy rigidity and its limits](entropy-rigidity.md)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXP-30076` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `PhaseRegion.lean` covering `strict_drop`, `centered_determinant`, `antipodal_section` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `PhaseRegion.lean` formally certifies the supporting declarations listed above; the surrounding analytic arguments and any companion scripts remain subject to independent statement review against `ARXP-30076`.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXP-30076/artifacts/noeloo6-equipartition-entropy-region/PhaseRegion.lean
+(cd submissions/solutions/ARXP-30076/artifacts/noeloo6-equipartition-entropy-region && python3 check.py)
+```

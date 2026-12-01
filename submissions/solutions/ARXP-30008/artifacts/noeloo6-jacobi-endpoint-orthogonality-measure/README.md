@@ -81,3 +81,14 @@ negative eigenparameters, and a zero eigenparameter precisely when some $D_n=0$.
 ## Numerical and formal checks
 
 Run `python3 check.py` with the standard library. Independent tridiagonal inertia and continued-fraction residues agree with the midpoint Wronskian and beta-integral weights at 30 atoms across eight parameter tuples. Eight inhomogeneous-ODE transforms are compared to finite Jacobi continued fractions. The script also checks three normalized Fredholm determinants, gamma normalizations at negative shifts, and hyperbolic negative-node examples with three and zero nodes. Its endpoint calculations use 48-digit decimal arithmetic. `JacobiMeasure.lean` checks the norm invariant and obstruction, the shift and coefficient algebra, and midpoint gluing. The endpoint analysis, spectral identification and trace argument are proved above. [Hosted compiler and axiom check](https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46426646430)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXP-30008` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `JacobiMeasure.lean` covering `diagonal_shift`, `diagonal_increases`, `norm_invariant`, `positive_parameter_necessary`, `endpoint_coefficient`, `wronskian_gluing` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `JacobiMeasure.lean` formally certifies the supporting declarations listed above; the surrounding analytic arguments and any companion scripts remain subject to independent statement review against `ARXP-30008`.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXP-30008/artifacts/noeloo6-jacobi-endpoint-orthogonality-measure/JacobiMeasure.lean
+(cd submissions/solutions/ARXP-30008/artifacts/noeloo6-jacobi-endpoint-orthogonality-measure && python3 check.py)
+```

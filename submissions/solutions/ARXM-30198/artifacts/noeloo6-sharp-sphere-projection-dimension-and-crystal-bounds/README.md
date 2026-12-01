@@ -29,3 +29,14 @@ More generally, any open map from a compact simply connected ball to a connected
 ## Verification
 
 The Lean file checks the quantitative cap bound, the algebra of the Householder map, the example obstructing a linear modulus, the two minimum-height image identities, and the counting arithmetic for the crystallographic argument. The topology and the general fixed-torus argument are proved in the written text. The independent Python verifier checks sample affine cyclic actions and their fixed sets using exact arithmetic. [Lean certificate](GalleryBounds.lean) · [Exact verifier](check.py)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30198` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `GalleryBounds.lean` covering `cap_margin`, `chord_square`, `reflection_preserves_norm`, `reflection_sends_pole`, `required_displacement`, `minimum_open_sublevel`, and 6 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `GalleryBounds.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30198` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30198/artifacts/noeloo6-sharp-sphere-projection-dimension-and-crystal-bounds/GalleryBounds.lean
+(cd submissions/solutions/ARXM-30198/artifacts/noeloo6-sharp-sphere-projection-dimension-and-crystal-bounds && python3 check.py)
+```

@@ -38,3 +38,14 @@ Fix $0<q<1$ and set $h(x)=x/(1+x)$, $\lambda=qh$, $\mu=(1-q)h$, $\eta=h$. The op
 $$\sum_{j\ge0}q^j\left(\frac{t^{4j}}{(4j)!}+\frac{t^{4j+1}}{(4j+1)!}\right),\qquad
 \sum_{j\ge0}q^{j+1}\left(\frac{t^{4j+2}}{(4j+2)!}+\frac{t^{4j+3}}{(4j+3)!}\right).$$
 For instance the convolution of $e^{-x}(1+x)$ with the Erlang shape $d$ density gives $e^{-t}(t^d/d!+t^{d+1}/(d+1)!)$. An independent four-state continuous-time Markov generator, with absorption on completion, gives the same derivatives of both untilted masses through order 40 for three rational $q$ values and both injection conventions. Run `python3 phase_check.py` to reproduce all 492 exact comparisons. The arbitrary-rate result follows from the measure argument above. [Independent phase check](phase_check.py)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30029` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `BoundarySystem.lean` covering `boundary_sums`, `unique_sums`, `printed_difference` (no `sorry`, no custom axioms). Exact companion verification script(s): `phase_check.py`.
+- **Limitations and scope:** The Lean 4 artifact `BoundarySystem.lean` formally certifies the supporting declarations listed above; the surrounding analytic arguments and any companion scripts remain subject to independent statement review against `ARXM-30029`.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30029/artifacts/noeloo6-reliability-renewal-inverse/BoundarySystem.lean
+(cd submissions/solutions/ARXM-30029/artifacts/noeloo6-reliability-renewal-inverse && python3 phase_check.py)
+```

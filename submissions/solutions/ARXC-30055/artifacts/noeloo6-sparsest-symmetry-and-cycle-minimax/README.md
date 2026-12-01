@@ -46,3 +46,15 @@ The two polynomials are monic, so cancellation is equivalent to opposite cycle s
 As a separate check on the exceptional order nine, the `ge10c.g6` file in McKay’s catalogue contains 797 nine-vertex graphs among its 2,322 connected ten-edge graphs. Of these, 130 are bipartite. Across all four normalized signings of the other 667 graphs, 204 have symmetric spectrum. Direct automorphism and switch propagation find a sign reversal in each of the 204. Run `python3 check.py --catalog /path/to/ge10c.g6` to repeat this independent calculation. The catalogue file has SHA-256 `cbebf320a2ab7f39c018bed0316d43a7653e8a89c8ab26b1638d736023090215`. [Independent input](https://users.cecs.anu.edu.au/~bdm/data/ge10c.g6)
 
 Run `python3 sparse.py` and `python3 check.py` with the standard library. The former proves the finite exclusions needed for the minimum-edge theorem. The latter checks explicit witnesses, exact determinant inequalities, the chain graph and book thresholds. `SignedCertificates.lean` separately checks finite signed matrices and several algebraic steps. The general graph-theoretic and spectral arguments are in the accompanying text.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30055` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `SignedCertificates.lean` covering `step`, `minors`, `tabulate`, `chainEdge`, `shifted`, `four_triangle_separation`, and 12 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`, `sparse.py`.
+- **Limitations and scope:** The Lean 4 artifact `SignedCertificates.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30055` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30055/artifacts/noeloo6-sparsest-symmetry-and-cycle-minimax/SignedCertificates.lean
+(cd submissions/solutions/ARXC-30055/artifacts/noeloo6-sparsest-symmetry-and-cycle-minimax && python3 check.py)
+(cd submissions/solutions/ARXC-30055/artifacts/noeloo6-sparsest-symmetry-and-cycle-minimax && python3 sparse.py)
+```

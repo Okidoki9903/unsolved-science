@@ -37,3 +37,14 @@ Let A be any finite bounded real alphabet of size r, sampled independently and u
 There are finitely many possible coefficient pairs, since they are determined by M[j,0] and M[j+1,1] in A. Unless both coefficients vanish the displayed polynomial is unbounded as k increases. Thus, beyond a threshold uniform over this finite alphabet, both must vanish. The first 2h such free entries must be zero, so the limsup of the ratio is at most r^(−2h) for every h. If the alphabet is {0}, the identity always occurs and has probability one.
 
 Run `python count.py` for six complete independent matrix censuses, forty exact size-four counts and forty cutoff checks. `Subdiagonal.lean` verifies the slope elimination, the finite-box contradiction with its inequalities, and the size-four dependency. The generating-series derivation and probabilistic count are given above.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXP-30012` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `Subdiagonal.lean` covering `eliminate_slope`, `box_obstruction`, `size_four` (no `sorry`, no custom axioms). Exact companion verification script(s): `count.py`.
+- **Limitations and scope:** The Lean 4 artifact `Subdiagonal.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXP-30012` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXP-30012/artifacts/noeloo6-finite-substitution-extinction/Subdiagonal.lean
+(cd submissions/solutions/ARXP-30012/artifacts/noeloo6-finite-substitution-extinction && python3 count.py)
+```

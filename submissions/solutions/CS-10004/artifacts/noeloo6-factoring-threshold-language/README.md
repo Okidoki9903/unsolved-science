@@ -15,3 +15,13 @@ The Lean theorem `member_encode` recovers the intended arithmetic predicate on e
 Consequently a decider gives the following deterministic polynomial-time reduction to complete factorization. For $n\ge2$, first query $(n,n-1)$. A negative answer certifies primality. After an affirmative answer, binary search on $[2,n-1]$ finds the first affirmative threshold and hence the least prime factor. Divide by it, append it to the output and continue on the quotient until reaching 1 or a prime. There are at most $\lfloor\log_2 n\rfloor$ divisions and $O((1+\log n)^2)$ decider calls, all on inputs of $O(1+\log n)$ bits. In the opposite direction a factoring algorithm answers the threshold query by inspecting the smallest factor and requiring it to be proper. Both directions use polynomially many elementary bit operations in addition to the hypothesized algorithm.
 
 This submission specifies the open complexity question and proves its arithmetic semantics. The polynomial-time decider itself is the existential question.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `CS-10004` (`milestone`, milestone `CS-10004.M1`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `FactoringLanguage.lean` covering `hasSmallFactor`, `encode`, `member`, `member_encode`, `threshold`, `run`, and 1 additional declarations (no `sorry`, no custom axioms).
+- **Limitations and scope:** This milestone (`CS-10004.M1`) formalizes the specific target described above and does not claim a full resolution of the parent problem `CS-10004`.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/CS-10004/artifacts/noeloo6-factoring-threshold-language/FactoringLanguage.lean
+```

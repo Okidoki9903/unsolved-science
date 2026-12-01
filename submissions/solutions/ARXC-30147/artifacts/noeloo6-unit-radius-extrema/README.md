@@ -27,3 +27,14 @@ Definition 12 in §3.4 allows subtrees anywhere in the metric graph and asks for
 ## Verification
 
 The geometry and extremizers are proved above. Lean checks the finite vertex-cover rounding, including the one-vertex deletion, and the independence ratio deduction. The Python certificate checks the matching examples on complete graphs of orders 2 through 15. It verifies coverage of each full edge using exact integer distances on subdivided edges and a closed-interval test. [Lean certificate](MetricRounding.lean) · [Run with Python 3](check_examples.py)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30147` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `MetricRounding.lean` covering `sharp_rounding`, `packing_count` (no `sorry`, no custom axioms). Exact companion verification script(s): `check_examples.py`.
+- **Limitations and scope:** The Lean 4 artifact `MetricRounding.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30147` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30147/artifacts/noeloo6-unit-radius-extrema/MetricRounding.lean
+(cd submissions/solutions/ARXC-30147/artifacts/noeloo6-unit-radius-extrema && python3 check_examples.py)
+```

@@ -18,3 +18,13 @@ The union occupies 116 of the $12^3$ residue triples modulo 12. Each coordinate 
 ## Verification and attribution
 
 The Lean declaration `BealFamilies.no_solution` proves the quantified statement above. It instantiates Mathlib's existing `fermatLastTheoremThree` and `not_fermat_42`. The classical theorems and their Mathlib proofs are prior work. This contribution packages their mixed-exponent consequence as a machine-checked milestone. [Lean proof](BealFamilies.lean) · [Mathlib cubic theorem](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/NumberTheory/FLT/Three.lean) · [Mathlib fourth-power descent](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/NumberTheory/FLT/Four.lean)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `MATH-10390` (`milestone`, milestone `MATH-10390.M2`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `BealFamilies.lean` covering `no_solution` (no `sorry`, no custom axioms).
+- **Limitations and scope:** This milestone (`MATH-10390.M2`) formalizes the specific target described above and does not claim a full resolution of the parent problem `MATH-10390`.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/MATH-10390/artifacts/noeloo6-beal-exponent-families/BealFamilies.lean
+```

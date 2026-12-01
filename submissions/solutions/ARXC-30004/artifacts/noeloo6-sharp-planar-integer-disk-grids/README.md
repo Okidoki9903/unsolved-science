@@ -29,3 +29,14 @@ Use four unit cardinal vectors $e_j$, indexed cyclically. In layer $i=0,\ldots,L
 [Universal upper bound and precision proof](UPPER.md) · [Lean certificate](DiskBounds.lean) · [Independent integer verifier](check.py)
 
 The Lean certificate checks the quantitative contact, rounding, triple-intersection and iterated area inequalities and both finite incidence templates. The topology, circle-packing application and counting of output bits are proved in the text. Running `python3 check.py` independently tests every pair of disks for the first twelve cylinders, including strict edge overlap and exclusion of other centers.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30004` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `DiskBounds.lean` covering `contact_gap`, `shield_segment`, `rounding_margins`, `no_triple_slack`, `area_step`, `nested_area`, and 4 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `DiskBounds.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30004` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30004/artifacts/noeloo6-sharp-planar-integer-disk-grids/DiskBounds.lean
+(cd submissions/solutions/ARXC-30004/artifacts/noeloo6-sharp-planar-integer-disk-grids && python3 check.py)
+```
