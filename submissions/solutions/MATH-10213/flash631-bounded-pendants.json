@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10213",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": ["OpenAI Codex", "Python 3.12", "Lean 4.36.0"],
+  "date": "2026-12-02",
+  "summary": "Verify Rosa's conjecture at every order for a triangular cactus with a hub incident to all but four or all but five blocks. The 38 and 119 rooted types have compatible affine labelings that extend using Langford pairings. A shared checker verifies 2,611 exceptional-order labelings. The full conjecture remains open.",
+  "artifact_file": "artifacts/flash631-bounded-pendants/README.md",
+  "proof_file": "artifacts/flash631-bounded-pendants/Extend.lean",
+  "reduction": {
+    "target": "Together with the known at-most-three-pendant result, restrict possible counterexamples to triangular cacti with at least six blocks away from every vertex.",
+    "argument": "Root the block-vertex incidence tree at the hub and remove the plain hub vanes. A weighted multiset recurrence enumerates every remaining rooted shape. Each shape has a checked affine seed on r blocks whose edge differences at final order N are 1 through r and N+1 through N+2r. For N at least 3r+1, Simpson's perfect or hooked Langford pairing supplies the remaining differences by adding plain hub vanes. The hooked hole becomes the missing difference 3N. The exceptional feasible orders below this threshold have explicit labelings. Lean checks the extension under the seed and pairing hypotheses. Python checks the affine seeds, the finite exceptional orders, and completeness of the rooted table."
+  },
+  "references": [
+    "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+    "https://doi.org/10.1016/0012-365X(83)90008-0",
+    "https://files01.core.ac.uk/download/491343147.pdf#page=66",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2160"
+  ]
+}

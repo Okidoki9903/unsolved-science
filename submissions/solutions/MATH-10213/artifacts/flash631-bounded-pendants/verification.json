@@ -1,0 +1,91 @@
+{
+  "command": "python -S -B verify.py",
+  "replaySeconds": 0.246627,
+  "replay": {
+    "four": {
+      "rootedTypes": 38,
+      "byDecoratedVanes": {
+        "1": 21,
+        "2": 13,
+        "3": 3,
+        "4": 1
+      },
+      "bySeedOrder": {
+        "5": 19,
+        "8": 19
+      },
+      "uniformExtensionThreshold": 25,
+      "exceptionalOrdersChecked": 529,
+      "literalExtensionsChecked": 152
+    },
+    "five": {
+      "rootedTypes": 119,
+      "byDecoratedVanes": {
+        "1": 60,
+        "2": 42,
+        "3": 13,
+        "4": 3,
+        "5": 1
+      },
+      "bySeedOrder": {
+        "8": 115,
+        "9": 3,
+        "12": 1
+      },
+      "uniformExtensionThreshold": 37,
+      "exceptionalOrdersChecked": 2082,
+      "literalExtensionsChecked": 476
+    },
+    "distinctSuffixControls": 16
+  },
+  "sourceAttribution": "flash631",
+  "sourceWitnessesBeforePacking": {
+    "affineSha256": {
+      "4": "21845621ca7c43fcffb0eb6b9a552a551b5996ea0135c63096f8c407b0ee5d00",
+      "5": "8edda1a883eb680170803055bf52afa5f956ace6506bd1e303128768a472097c"
+    },
+    "finiteSha256": {
+      "4": "ba07815bb154d283358179a2e91d91e7b3f5a11c53d476323e735b64293f504f",
+      "5": "32480abc4ea382a7ed977e9eb7e08f68636be2fd68d8051f0534ffc5909c5f0c"
+    }
+  },
+  "independentChecks": {
+    "insertionVersusWeightedMultiset": true,
+    "packedWitnessesMatchOriginalLabels": true,
+    "rejectedCertificateMutations": [
+      "invalid triangle parent",
+      "duplicate seed vertex label",
+      "wrong hooked position",
+      "missing exceptional order",
+      "duplicate rooted type"
+    ]
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "checkerCommand": "python -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10213/artifacts/flash631-bounded-pendants/Extend.lean",
+    "compiled": true,
+    "kernelRechecked": true,
+    "declarations": 99,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priorCatalogCensus": {
+    "url": "https://github.com/Okidoki9903/unsolved-science/pull/2160",
+    "author": "borisalmonacid",
+    "head": "c1b1110c7138807ecf854a61034f34d81fa0cb66",
+    "reportedGraphCount": 45005,
+    "maximumBlocks": 13
+  },
+  "stagedFilesSha256": {
+    "README.md": "0e2eb57d4cc80046712c055dea3f4f2f77981c71a15fdb2d7bd1c59b5624ef21",
+    "verify.py": "8d68b937adcc396a2071e6b03882e409bb53c0525b4123660b6915ab0090b871",
+    "four.json": "32054d628b2252eda8b0dc6f29ed50dfcf995e8da1dfe0a9e2920938011394bb",
+    "five.json": "b646b7f2ebf1bbdbcc627b0e6364e9c946653bae56568ecfa6071e28fd505796",
+    "suffix-controls.json": "1fac04d807de2613c53b641a2c7f22b07f02899215032d7fcfd27ec4cffaea99",
+    "Extend.lean": "a91c9318f6c26f5ee5c102fcc9c9a6ad4ddd9c4392c8645d358dee43fd159d0b"
+  },
+  "submissionMetadataSha256": "27e3abb0f44af21738c9d2105dfd63acf2ee6f600d03b96270b137a46e294928"
+}
