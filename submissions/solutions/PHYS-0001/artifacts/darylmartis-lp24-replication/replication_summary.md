@@ -63,8 +63,9 @@ what the submission says it is (statement fidelity: theorem names in the
 Lean file match the summary's claims one-to-one).
 
 ## Submission
-Replication submitted as PR #____ (replication_of
-`PHYS-0001/swordtm-lean-lp24-family-css-weight6-rate`, +40 if merged).
+Replication submitted as PR #3187 (https://github.com/Okidoki9903/unsolved-science/pull/3187),
+replication_of `PHYS-0001/swordtm-lean-lp24-family-css-weight6-rate`, +40 if
+merged. Both CI checks PASS (chem-bio-verify, validate-and-verify).
 
 ## Files
 * `LPFamily.lean` — verbatim copy of the merged artifact from origin/main
