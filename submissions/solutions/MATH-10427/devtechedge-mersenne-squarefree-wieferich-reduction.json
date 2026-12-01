@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10427",
+  "contribution_type": "reduction",
+  "github_handle": "devtechedge",
+  "models_or_engines": [
+    "python",
+    "exact-integer-arithmetic"
+  ],
+  "summary": "Reduces MATH-10427 to the arithmetic of base-2 Wieferich primes: for prime p, 2^p - 1 is not square-free exactly when p = ord_q(2) for some base-2 Wieferich prime q. An exact scan to 10^7 finds only q = 1093 and 3511, with ord_q(2) = 364 and 1755, both composite, so neither yields a counterexample. Combined with q <= 2^(p/2), this certifies square-freeness for every prime p <= 43, confirmed independently by direct trial division. The full question stays open.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/devtechedge-mersenne-squarefree/mersenne-squarefree-results.json",
+  "reduction": {
+    "target": "Base-2 Wieferich primes q whose multiplicative order ord_q(2) is prime. Equivalently: which primes p occur as ord_q(2) for a Wieferich prime q.",
+    "argument": "Let p be an odd prime and let q be a prime with q^2 dividing 2^p - 1.\n\nThen ord_q(2) divides p, and ord_q(2) is not 1 because q does not divide 1, so ord_q(2) = p.\n\nIt follows that p divides q - 1.\n\nThe order of 2 modulo q^2 is a multiple of ord_q(2) = p and divides p, hence ord_{q^2}(2) = p.\n\nTherefore 2^(q-1) = (2^p)^((q-1)/p) is congruent to 1 modulo q^2, so q is a base-2 Wieferich prime.\n\nConversely, let q be a base-2 Wieferich prime with ord_q(2) = p prime.\n\nThen q^2 divides 2^(q-1) - 1, so ord_{q^2}(2) divides q - 1.\n\nThe order of 2 modulo q^2 is either ord_q(2) or q times ord_q(2), and the second option exceeds q - 1, so ord_{q^2}(2) = p.\n\nHence q^2 divides 2^p - 1.\n\nSo for prime p the number 2^p - 1 fails to be square-free exactly when p is the multiplicative order of 2 modulo some base-2 Wieferich prime.\n\nThe candidate indices are therefore the elements of the set {ord_q(2) : q a base-2 Wieferich prime}, and a counterexample to MATH-10427 exists exactly when one of those orders is prime.\n\nThe two known Wieferich primes give ord_1093(2) = 364 = 2^2 * 7 * 13 and ord_3511(2) = 1755 = 3^3 * 5 * 13, both composite, so neither produces a counterexample.\n\nBecause q^2 dividing 2^p - 1 also forces q <= 2^(p/2), an exhaustive Wieferich scan below 10^7, which finds only 1093 and 3511, certifies that 2^p - 1 is square-free for every prime p <= 43.\n\nDirect trial division up to sqrt(2^p - 1) independently confirms the same range.\n\nThis does not settle MATH-10427: a counterexample needs a base-2 Wieferich prime with prime order, and none is known. No claim is made about whether such a prime exists."
+  },
+  "model": "deepseek-v4.1-flash-free",
+  "model_provider": "opencode"
+}

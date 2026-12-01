@@ -1,0 +1,111 @@
+{
+  "problem": "MATH-10427",
+  "question": "Are all Mersenne numbers of prime index square-free?",
+  "method": "exact integer arithmetic, no floating point",
+  "constants": {
+    "P_MAX": 43,
+    "W_LIMIT": 10000000
+  },
+  "wieferich_primes_found": [
+    1093,
+    3511
+  ],
+  "wieferich_orders": {
+    "1093": {
+      "ord_mod_q": 364,
+      "ord_mod_q2": 364,
+      "ord_is_prime": false,
+      "ord_factorisation": {
+        "2": 2,
+        "7": 1,
+        "13": 1
+      }
+    },
+    "3511": {
+      "ord_mod_q": 1755,
+      "ord_mod_q2": 1755,
+      "ord_is_prime": false,
+      "ord_factorisation": {
+        "3": 3,
+        "5": 1,
+        "13": 1
+      }
+    }
+  },
+  "wieferich_with_prime_order": [],
+  "scan_implied_prime_bound": 43,
+  "direct_square_free": {
+    "2": {
+      "square_free": true,
+      "witness_q_dividing_square": null,
+      "trial_division_limit": 1
+    },
+    "3": {
+      "square_free": true,
+      "witness_q_dividing_square": null,
+      "trial_division_limit": 2
+    },
+    "5": {
+      "square_free": true,
+      "witness_q_dividing_square": null,
+      "trial_division_limit": 5
+    },
+    "7": {
+      "square_free": true,
+      "witness_q_dividing_square": null,
+      "trial_division_limit": 11
+    },
+    "11": {
+      "square_free": true,
+      "witness_q_dividing_square": null,
+      "trial_division_limit": 45
+    },
+    "13": {
+      "square_free": true,
+      "witness_q_dividing_square": null,
+      "trial_division_limit": 90
+    },
+    "17": {
+      "square_free": true,
+      "witness_q_dividing_square": null,
+      "trial_division_limit": 362
+    },
+    "19": {
+      "square_free": true,
+      "witness_q_dividing_square": null,
+      "trial_division_limit": 724
+    },
+    "23": {
+      "square_free": true,
+      "witness_q_dividing_square": null,
+      "trial_division_limit": 2896
+    },
+    "29": {
+      "square_free": true,
+      "witness_q_dividing_square": null,
+      "trial_division_limit": 23170
+    },
+    "31": {
+      "square_free": true,
+      "witness_q_dividing_square": null,
+      "trial_division_limit": 46340
+    },
+    "37": {
+      "square_free": true,
+      "witness_q_dividing_square": null,
+      "trial_division_limit": 370727
+    },
+    "41": {
+      "square_free": true,
+      "witness_q_dividing_square": null,
+      "trial_division_limit": 1482910
+    },
+    "43": {
+      "square_free": true,
+      "witness_q_dividing_square": null,
+      "trial_division_limit": 2965820
+    }
+  },
+  "all_square_free_in_range": true,
+  "runtime_seconds": 20.92
+}
