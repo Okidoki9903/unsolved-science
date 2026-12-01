@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20462",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "Synthetic 100 km^2 cells show that a 15% concentration threshold can halve extent while area stays at 106 km^2. They also show the converse: extent can stay at 200 km^2 while area falls from 180 to 100 km^2.",
+  "artifact_file": "artifacts/davegoldblatt-sea-ice-area-extent/evidence.md",
+  "references": [
+    "https://doi.org/10.3189/002214311796406176",
+    "https://nsidc.org/learn/parts-cryosphere/sea-ice/quick-facts-about-sea-ice",
+    "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/845FA37029045EFA928FE0301C46ADC5/S0022143000213324a.pdf/div-class-title-arctic-sea-ice-change-a-grand-challenge-of-climate-science-div.pdf"
+  ],
+  "spec_issue": {
+    "loophole": "Sea-ice extent is thresholded by cell concentration, whereas ice area sums fractional coverage, so either can change without a corresponding change in the other.",
+    "proposed_fix": "Report cell size, concentration threshold, extent and area separately when attributing a change in summer sea ice."
+  }
+}

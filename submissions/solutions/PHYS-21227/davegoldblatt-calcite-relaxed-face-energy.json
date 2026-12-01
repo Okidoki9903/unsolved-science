@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21227",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "With reference superscripts stripped, three of the four positive/negative pairs reproduce the printed percentage differences (15.4, 22.3, −4.3). The {10.4} pair gives 103.6% against a printed +104.0, so the 2.036 energy ratio depends on an unverified decode of that row.",
+  "artifact_file": "artifacts/davegoldblatt-calcite-relaxed-face-energy/evidence.md",
+  "references": [
+    "https://doi.org/10.1039/c3ce40203g",
+    "https://iris.unito.it/bitstream/2318/134067/3/Aquilano_et_al_2013_OA.pdf"
+  ],
+  "spec_issue": {
+    "loophole": "Opposite signs of the calcite face indices denote inequivalent relaxed surfaces. Confusing reference superscripts with measured digits can also distort their energy contrast.",
+    "proposed_fix": "Read the signed indices and base energy entries from Table 2, recalculate relative differences, and distinguish Wulff support distances from face areas."
+  }
+}
