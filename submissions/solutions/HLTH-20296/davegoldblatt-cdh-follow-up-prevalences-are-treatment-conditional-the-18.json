@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20296",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "Two headline follow-up figures cannot be read as natural history because treated patients may be counted as disease-free. The fall in reflux prevalence from 53% to 35% could be wholly or largely produced by surgery, and the share discharged on pulmonary vasodilators is larger than the highest echocardiographic PH prevalence at discharge.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "Reflux: pooled prevalence is 53% in neonates and 35% after one year, a drop of 18 points, and anti-reflux surgery is reported in 8–21% of cases. If the surgery percentage refers to all CDH patients and operated patients are no longer counted as having reflux, surgery alone accounts for between 8/18 and more than all of the drop. If it refers to reflux patients only, surgery removes about 4.2 to 11.1 points, i.e. 24% to 62% of the drop. The text does not say which denominator applies, and it also notes that testing only symptomatic patients under-detects reflux. PH: longitudinal echo cohorts give 2–11% at discharge, while up to 17% are discharged on vasodilators. If both upper figures held in one cohort, at least 6% of dischargees would be treated without echo-defined PH, so an echo-only label misses treated disease. The figures come from different cohorts, so this is a bound on what the labels permit, not an estimate.",
+    "proposed_fix": "Longitudinal prevalence in a follow-up benchmark must use at least three states per condition: active disease, treated or controlled (operated for reflux; on vasodilator or oxygen for PH), and absent. It must also state the ascertainment method (systematic monitoring versus symptom-triggered testing; echo versus catheter). A reported decline is accepted as resolution only if the treated state is shown separately and the denominator of every percentage is stated. For PH, the outcome label is the union of echo evidence and ongoing therapy, matching the review's own empirical follow-up rule."
+  },
+  "artifact_file": "artifacts/davegoldblatt-cdh-follow-up-prevalences-are-treatment-conditional-the-18/audit.md",
+  "references": [
+    "https://doi.org/10.3389/fped.2022.977354",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9645578/"
+  ]
+}

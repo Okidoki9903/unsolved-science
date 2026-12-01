@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20162",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The source says slide tracheoplasty has lower mortality, quoting 10-30%, but the patch series it cites works out to 5/26 = 19.2%, inside that range. The figures as given do not support a direction of difference.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The text reports a pericardial patch series of 26 patients with five hospital deaths and two re-interventions and calls its long-term outcomes successful. It then credits slide tracheoplasty with lower mortality 'as compared to other techniques', with rates spanning 10 to 30% across authors. No comparator rate, denominator or follow-up horizon is stated for 'lower', and the patch series is the only other mortality figure in the passage. The patch outcome is hospital deaths in a series described as long-term. The slide mortality range has no stated horizon, and the adjacent sentence describes slide outcomes as short-term. The re-intervention count is given against the whole series, with no statement of how many patients were alive and at risk. The card's criterion would let 'slide tracheoplasty reduces mortality' be taken as an established baseline.",
+    "proposed_fix": "Accept a comparative mortality claim between airway reconstruction techniques only if each arm reports events over denominator with an interval, the same mortality definition and follow-up horizon, and an explicit named comparator. Re-intervention must be reported among patients alive and at risk. When the comparator's point estimate falls inside the other arm's quoted range, the card must record the direction as undetermined."
+  },
+  "artifact_file": "artifacts/davegoldblatt-patch-tracheoplasty-series-5-26-hospital-deaths-19-2-lies/audit.md",
+  "references": [
+    "https://doi.org/10.3389/fped.2013.00010",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3860887/"
+  ]
+}
