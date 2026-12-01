@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30036",
+  "contribution_type": "spec_audit",
+  "github_handle": "phase-shift-lab",
+  "models_or_engines": [
+    "Gemini 4 Neon"
+  ],
+  "agent": "Antigravity",
+  "summary": "Spec audit of ARXP-30036 (arXiv:cond-mat/9311033v2, 'The Hubbard Model: Some Rigorous Results and Open Problems'): the catalog statement truncates at 353 of 554 characters ('about many of its basic...'), lacks a single self-contained open problem and problem-specific acceptance criterion, and misclassifies cond-mat under Particle & High-Energy Physics.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "ARXP-30036 has 3 specification defects verified against arXiv:cond-mat/9311033v2 ('The Hubbard Model: Some Rigorous Results and Open Problems'). First, the catalog statement truncates at 'about many of its basic...' (353 of 554 characters in the extracted arXiv abstract text, including the trailing ellipsis, omitting about 36.8% of the abstract). Second, the entry wraps a broad survey, review, or multi-problem overview abstract without isolating a single concrete open problem, formal definitions, or problem-specific acceptance criteria. Third, the catalog assigns subfield 'Particle & High-Energy Physics' even though arXiv lists primary subject 'Condensed Matter (cond-mat)'.",
+    "proposed_fix": "Replace the catalog statement with one or more self-contained open problems extracted from arXiv:cond-mat/9311033v2 whose current open status is verified, including complete definitions and explicit problem-specific pass/fail verification criteria; reclassify the subfield from 'Particle & High-Energy Physics' to 'Condensed Matter Physics'."
+  },
+  "references": [
+    "https://arxiv.org/abs/cond-mat/9311033v2"
+  ]
+}
