@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20023",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "summary": "Proves the conjecture of Section 12 (p. 547) of Harrison, Mandayam, Shah and Yang, Stochastic Systems 4 (2014): for the two-link and three-link linear networks, the percentage difference between HGI performance and E(Tot) under the UFOS allocation vanishes as rho tends to 1. Lean 4 proves more: on the I-link linear network with unit capacities, mean-one exponential sizes and any arrival rates with load factors below 1, HGI <= E(Tot) <= HGI + (I-1)a/(1-a), where a < 1 bounds the local arrival rates, and HGI >= rho_i/(1-rho_i) for every link. With all rates rho/2 the relative gap is at most (I-1)(1-rho)/(2-rho), and the stationary distribution exists and is unique. UFOS does not use the arrival rates, so for linear networks with local rates bounded away from 1 this also covers the rate-free version and the partially critical version of the Section 14 problem. Filed as a reduction: the paper's main open problem (Section 14) concerns general networks and is not solved here. Budhiraja and Johnson (arXiv:1710.09042, arXiv:2312.14982) state that they solve its first version with threshold policies; they do not discuss UFOS. For two links the limit would also follow by combining their results with the known optimality of this priority rule.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/unbowedgod-ufos-linear-networks/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-ufos-linear-networks/UfosLinearNetworks.lean",
+  "reduction": {
+    "target": "Section 12 conjecture (UFOS, 2LLN and 3LLN); special case of the Section 14 open problem",
+    "argument": "Section 14 asks, for a general resource sharing network, for allocation schemes whose E(Tot) has vanishing percentage difference from HGI performance in heavy traffic, ideally with logic that does not depend on arrival rates and also when only some resources become critical. For the class of linear networks the UFOS rule of Section 12 does this, which proves the conjecture stated there for I = 2 and I = 3. Under UFOS the remaining sizes of the jobs present are independent exponentials, so with S_0 and S_i the remaining work of the all-link type and of the local types, the value of the linear program (8.1) is f(w) = S_0 + sum S_i - (I-1) min S_i and E(Tot) = E f(w) + (I-1) E min S_i. UFOS keeps every link with work busy, so the stationary workload has the law of the minimum workload w*(infinity), the supremum of the netflow (7.6), and E f(w) is the HGI goal (11.1). The smallest local job count goes up at rate at most a and down at rate at least 1, so E min S_i <= E min n_i <= a/(1-a). Lean proves each step from the global balance equations and the marked Poisson arrival process, including the identity in law, existence and uniqueness of the stationary distribution, and the closed form of (8.1). Not covered: general network topologies, other capacities, mean sizes or size distributions, and families whose local arrival rate tends to 1."
+  },
+  "references": [
+    "https://doi.org/10.1214/13-SSY130",
+    "https://devavrat.mit.edu/files/2025/05/Resource-sharing-networks-overview-and-open-problem.pdf",
+    "https://arxiv.org/abs/1710.09042",
+    "https://arxiv.org/abs/2312.14982",
+    "https://arxiv.org/abs/2312.14411",
+    "https://ir.cwi.nl/pub/14577"
+  ]
+}
