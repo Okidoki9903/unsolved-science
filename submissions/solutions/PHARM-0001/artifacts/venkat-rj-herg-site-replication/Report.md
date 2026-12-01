@@ -31,6 +31,19 @@ Using within-lab medians, 66 of 498 pairs disagreed. Requiring at least four rea
 
 The primary conclusion is confined to transfer between laboratories. A report using this gate should retain the concentration basis, site readouts and replicate counts so a reviewer can see how close a candidate lies to the cutoff. The data here test existing products and do not supply measurements on a proposed challenge molecule.
 
+## External manual patch-clamp study
+
+A second paper reported manual patch-clamp observations from five labs at near-physiological temperature. Its supplement provides both nominal and author-corrected bath concentrations. Most corrections use losses measured by LC-MS/MS in matching satellite experiments. In one laboratory's second phase the investigators also measured samples from individual recording experiments. We fixed two analyses before scoring this workbook. Both use only main-series measurements and the same list of marketed reference drugs. [Manual study](https://doi.org/10.1038/s41598-025-15761-8) · [Source workbook](https://osf.io/download/4mn3c/)
+
+| Included nominal 10 µM observations | Drugs with ≥2 eligible labs | Drug-lab means | Readouts | Discordant pairs |
+| --- | ---: | ---: | ---: | ---: |
+| All eligible main-series observations | 8 | 23 | 111 | 1/24 |
+| Also require corrected bath concentration in [9,11] µM | 5 | 14 | 64 | 1/14 |
+
+The workbook contains 2,710 rows, of which 1,570 were main-series marketed-reference readouts. At nominal 10 µM there were 131 raw rows; 84 survived the corrected-concentration window before enforcing the replicate and site minimums. Mexiletine crossed the gate in both analyses: lab 4 measured a mean of 22.10% block and lab 5 measured 18.79%, each based on four readouts. Its threshold disagreement therefore recurred in two study datasets. The two means are close to 20%. A 10% corrected-concentration window remains broader than exactly 10 µM.
+
+The manual and automated studies use different protocols and drug-lab panels. The pair counts cannot establish that one platform is intrinsically more reproducible. The complement of the laboratory discordance fraction is an agreement rate, not clinical predictive accuracy.
+
 ## Replay
 
 Use Python 3.10 or later. The normal replay uses the checked-in FDA product selection so later Orange Book updates do not alter eligibility.
@@ -45,3 +58,13 @@ python3 audit.py cipa
 The expected commit is `931beb426374e1ffaf4f483ad050905b1cd4b23c`. If the branch advances, fetch and check out that commit before replay. The independent audit checks all source hashes, rebuilds each 10 µM group with decimal arithmetic, and computes pair counts by a separate SQL join. To recreate the product selection from the same November 2026 Orange Book archive, pass `--orange-book EOBZIP.zip` to the first script. Drug/site estimates and the leave-one-site-out predictions are in the adjacent JSON lines. The fixed protocol and sensitivity plan are in `protocol.md`.
 
 Earlier catalog work checked the availability of hERG evidence and proposed a quantitative rule. This submission contributes the matched cross-laboratory measurement benchmark for the cardiac-safety part of PHARM-0001. [Earlier catalog audit](https://github.com/Okidoki9903/unsolved-science/pull/56)
+
+To replay the external comparison, download the OSF workbook and run both checks.
+
+```sh
+curl -fLsS https://osf.io/download/4mn3c/ -o herg-meta.xlsx
+uv run --with openpyxl==3.1.5 python manual.py herg-meta.xlsx
+python3 audit_manual.py herg-meta.xlsx
+```
+
+The first script checks the OSF file SHA-256 and reads the workbook. The second parses the underlying XML directly and reproduces the site means and discordant calls with decimal arithmetic.
