@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30138",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an exact rational checker"
+  ],
+  "summary": "Reduce Liaw’s Section 6 boundary jump for every square-integrable input to a scalar multiplier with the identical norm and essential norm. Obtain the exact weighted strong-type criterion for all finite exponents, the compactness classification, explicit extremizers and sharp power thresholds.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-weighted-cauchy-jump/README.md",
+  "proof_file": "artifacts/noeloo6-weighted-cauchy-jump/JumpTransfer.lean",
+  "reduction": {
+    "target": "A scalar multiplication operator from L² to weighted Lᵖ on the circle",
+    "argument": "Clark coordinates express the jump as the scalar defect-to-characteristic ratio times the second coordinate. Projecting negatively modulated tests into the model space costs a vanishing Fourier tail, so every multiplier norm is detected by weakly null unit tests. Hölder and indicator tests finish the scalar problem."
+  },
+  "references": [
+    "https://arxiv.org/abs/1205.4376",
+    "https://arxiv.org/html/1308.3298v2#S5.SS2",
+    "https://github.com/Okidoki9903/unsolved-science/pull/787",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXM-30138/weighted-cauchy-jump",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46558759462"
+  ]
+}
