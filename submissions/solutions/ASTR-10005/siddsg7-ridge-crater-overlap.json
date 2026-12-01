@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ASTR-10005",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": ["GPT-6.2", "Python 3", "Pillow", "rational coordinate arithmetic"],
+  "date": "2026-12-01",
+  "summary": "Digitizes the spatial overlap between the Cassini ridge profile figure and the 2026 polygonal-crater figures. Nine crater IDs agree under the 10-degree latitude and 2-degree longitude rule, with eight in one 43-degree sector. Demonstrates sensitivity to the latitude window and bounds the steep-face fractions from the published slope summaries.",
+  "reduction": {
+    "target": "Determine where the published topographic and polygonal-crater evidence can be compared on Iapetus.",
+    "argument": "Recover ridge-mark longitudes from the authors' original colored Cassini figure and independently digitize the plotted crater IDs in two later maps. Normalize the east and west longitude conventions and reapply four latitude windows and multiple image masks and buffers. Nine matches agree under the default cut, seven survive a quarter-degree interior margin in both maps, and stricter latitude windows reveal discrepancies. A sharp shifted-mean inequality limits what triangular face slope summaries imply about the fraction above the lower cited angle of repose."
+  },
+  "acknowledges": ["ASTR-10005/jakeybakeypants-spec-audit-iapetus-ridge"],
+  "artifact_file": "artifacts/siddsg7-ridge-crater-overlap/README.md",
+  "references": [
+    "https://doi.org/10.1016/j.icarus.2014.04.025",
+    "https://arxiv.org/abs/1404.2337",
+    "https://www.hou.usra.edu/meetings/lpsc2026/pdf/1325.pdf",
+    "https://doi.org/10.1016/j.icarus.2026.117240"
+  ]
+}
