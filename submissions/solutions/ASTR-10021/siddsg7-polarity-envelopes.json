@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ASTR-10021",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["openai-codex", "numpy", "openpyxl"],
+  "date": "2026-12-01",
+  "summary": "From 2,854 ARISE v4.0 regions, obtains a sharp minimum of 98 reversed centroid orders despite allowing a separate latitude shift of up to five degrees in every Carrington rotation.",
+  "artifact_file": "artifacts/siddsg7-polarity-envelopes/results.json",
+  "proof_file": "artifacts/siddsg7-polarity-envelopes/README.md",
+  "reduction": {
+    "target": "Exact finite-sample envelopes for Hale-law classifications under bounded latitude shifts",
+    "argument": "For fixed cycle labels and longitude-leading ordering, every latitude-based hemisphere assignment changes only at a tabulated centroid latitude. A sweep computes exact attainable counts for latitude cuts within a band, and independent grouping by rotation gives sharp extrema for rotation-specific cuts. After removing uncertain cycle transitions and near-meridional centroid orderings from ARISE v4.0, 98 reversals survive even this flexible five-degree shift. The corresponding bipolar-centroid, flux-balance and dipole comparisons delimit what remains for physical interpretation."
+  },
+  "references": [
+    "https://doi.org/10.5281/zenodo.18830004",
+    "https://doi.org/10.3847/1538-4365/acef1b",
+    "https://doi.org/10.3847/1538-4357/ad5b5f",
+    "https://www.sidc.be/index.php/SILSO/cyclesmm",
+    "https://fits.gsfc.nasa.gov/wcs/coordinates.pdf"
+  ]
+}
