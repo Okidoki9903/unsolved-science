@@ -30,16 +30,17 @@ COLT 2005 / arXiv:2605.30389v1) by verifying concrete adversarial traces:
      due to single-occurrence expansion limits and common all-a0 word collision.
 
 4. Criterion 4 — Open-Boundary Honesty Metadata:
-   - Explicitly records all 17 formalized theorem classes (including `#singleVars(q) <= 2`
-     at `d=1`, `#var(q) <= 3`, `#var(p) <= 7` at `d >= 2`, `4*#var(q) <= |p| - |q|`, and
-     constant-free all-distinct `p` at `d = 1`), leaving only `#var(q) >= 4` with
-     `1 <= |p| - |q| < 4 * #var(q)` outside covered classes over small alphabets open.
+   - Explicitly records all 25 formalized theorem classes (including v3.0.0 extensions:
+     `#singleVars(q) = 0` up to `#var(q) <= 7`, `#singleVars(q) <= 1` up to `#var(q) <= 6`,
+     `#singleVars(q) <= 2` with `#var(q) <= d`, `#singleVars(q) <= |Sigma|` at `d = 1`,
+     `#var(q) <= 4` and `2*#var(q) <= d` at `|Sigma| >= 3`, and `#var(q) <= 5` and
+     `#var(q) <= d` at `|Sigma| >= 4`), leaving only the strictly narrower v3.0.0 frontier open.
 
-5. Criterion 5 — Weighted-Composition Bounds, `4*#var(q) <= d`, & All-Distinct `d=1` Checks:
-   - Verifies the exact weighted-composition bound `Q(k, d)` for `#var(q) <= 3`
-     (including exact boundary values `Q(3,2)=112 < 128 = 2^7`, `Q(3,3)=320 < 512 = 2^9`,
-     and `2*(d+1) < 2^d` for `d >= 4`), `2 * binChoose(d + r, r) < 2^d` across `4*k <= d`,
-     and explicit non-regular separation for constant-free all-distinct `p` at `d = 1`.
+5. Criterion 5 — Weighted-Composition Bounds, `4*#var(q) <= d`, & v3.0.0 Frontier Checks:
+   - Verifies the exact weighted-composition bound `Q(k, d)` for `#var(q) <= 3`,
+     `2 * binChoose(d + r, r) < 2^d` across `4*k <= d`, `s = 0` (`k <= 7`), `s = 1` (`k <= 6`),
+     `s <= 2` (`k <= d`), ternary (`|Sigma| >= 3`: `k <= 4` and `2k <= d`), quaternary
+     (`|Sigma| >= 4`: `k <= 5` and `k <= d`), and explicit non-regular separation at `d = 1`.
 
 Stdlib-only, deterministic, emits JSON to stdout (or --output PATH), exits 0 iff all pass.
 """
@@ -553,14 +554,25 @@ def verify_criterion_4_open_boundary_honesty() -> dict[str, Any]:
         "conjecture1_of_numVars_p_le_seven_diff_ge_two (#var(p) <= 7 at |p| - |q| >= 2, |Sigma| >= 2)",
         "conjecture1_of_diff_ge_four_numVars_q (4 * #var(q) <= |p| - |q|, unbounded #var(p) and #var(q))",
         "conjecture1_of_all_distinct_p_diff_one (constant-free all-distinct p at |p| - |q| = 1, |Sigma| >= 2)",
+        "conjecture1_of_no_singleVars_numVars_q_le_seven (#singleVars(q) = 0, #var(q) <= 7, |Sigma| >= 2)",
+        "conjecture1_of_singleVars_le_one_numVars_q_le_six (#singleVars(q) <= 1, #var(q) <= 6, |Sigma| >= 2)",
+        "conjecture1_of_singleVars_le_one_two_numVars_q_le_diff (#singleVars(q) <= 2, #var(q) <= |p| - |q|, |Sigma| >= 2)",
+        "conjecture1_of_singleVars_le_alpha_diff_one (#singleVars(q) <= |Sigma| at |p| - |q| = 1)",
+        "conjecture1_of_numVars_q_le_four_of_alpha_ge_three (#var(q) <= 4, |Sigma| >= 3)",
+        "conjecture1_of_diff_ge_two_numVars_q_of_alpha_ge_three (2 * #var(q) <= |p| - |q|, |Sigma| >= 3)",
+        "conjecture1_of_numVars_q_le_five_of_alpha_ge_four (#var(q) <= 5, |Sigma| >= 4)",
+        "conjecture1_of_diff_ge_numVars_q_of_alpha_ge_four (#var(q) <= |p| - |q| at |p| - |q| >= 2, |Sigma| >= 4)",
     ]
     open_boundary = (
-        "Conjecture 1 (equivalently Question 2) for general non-regular patterns q "
-        "with #var(q) >= 4 and 1 <= |p| - |q| < 4 * #var(q) over small alphabets "
-        "(|Sigma| < #var(p), excluding #singleVars(q) <= 2 at d = 1 and constant-free "
-        "all-distinct p at d = 1) remains open."
+        "Conjecture 1 (equivalently Question 2) for general non-regular patterns q over small "
+        "alphabets (|Sigma| < #var(p)) outside the v3.0.0 covered regimes remains open: "
+        "(i) binary |Sigma| = 2 with #singleVars(q) = 0 and #var(q) >= 8, #singleVars(q) = 1 and "
+        "#var(q) >= 7, #singleVars(q) in {1, 2} with #var(q) > |p| - |q|, or #singleVars(q) >= 3 "
+        "with 2 <= |p| - |q| < 4 * #var(q); (ii) ternary |Sigma| = 3 with #var(q) >= 5 and "
+        "1 <= |p| - |q| < 2 * #var(q); (iii) |Sigma| >= 4 with #var(q) >= 6 and "
+        "1 <= |p| - |q| < #var(q) (and #singleVars(q) > |Sigma| at |p| - |q| = 1)."
     )
-    assert len(proved_classes) == 17
+    assert len(proved_classes) == 25
     return {
         "passed": True,
         "open_boundary_explicitly_marked": True,
@@ -625,6 +637,42 @@ def verify_criterion_5_extended_frontier_bounds() -> dict[str, Any]:
             "witness_in_Lp_minus_Lq": sep,
         })
 
+    # 5d. v3.0.0 frontier inequalities (s=0 k<=7, s=1 k<=6, s<=2 k<=d, |Sigma|>=3, |Sigma|>=4).
+    v3_checks = 0
+    for u in range(2, 31):
+        assert 2 * math.comb(u + 6, 6) < 2 ** (3 * u)
+        v3_checks += 1
+    for k in (4, 5, 6):
+        for d in range(2, 8):
+            s = sum(math.comb(tr + k - 2, k - 2) * (2 ** (d - tr)) for tr in range(d // 2 + 1))
+            assert s < 2 ** (2 * d), (k, d, s)
+            v3_checks += 1
+    for u in range(4, 31):
+        assert 2 * math.comb(u + 4, 4) < 2 ** (2 * u)
+        v3_checks += 1
+    for k in range(4, 18):
+        for u in range(k, k + 12):
+            assert 2 * math.comb(u + k - 1, k - 1) < 2 ** (2 * u)
+            v3_checks += 1
+    for r in range(2, 12):
+        for d in range(2 * r + 2, 2 * r + 15):
+            assert 3 * math.comb(d + r, r) < 2 * (3 ** d)
+            v3_checks += 1
+    for d in range(3, 8):
+        assert 3 * math.comb(d + 2, 2) < 2 * (3 ** d)
+        v3_checks += 1
+    for A in range(3, 12):
+        assert 6 * (A ** 6) + (A ** 5) < A ** 8
+        v3_checks += 1
+    for A in range(4, 10):
+        for r in range(3, 10):
+            for d in range(r + 2, r + 12):
+                assert A * math.comb(d + r, r) <= A ** d
+                v3_checks += 1
+        for d in (2, 3, 4):
+            assert A * math.comb(d + 3, 3) <= (A - 1) * (A ** d)
+            v3_checks += 1
+
     return {
         "passed": True,
         "numvars_q_le_3_pairs_checked": numvars_q_le_3_checked,
@@ -632,6 +680,7 @@ def verify_criterion_5_extended_frontier_bounds() -> dict[str, Any]:
         "linear_4k_le_d_pairs_checked": linear_4k_checked,
         "all_distinct_d1_separations_verified": len(all_distinct_verified),
         "all_distinct_d1_cases": all_distinct_verified,
+        "v3_frontier_checks": v3_checks,
     }
 
 
