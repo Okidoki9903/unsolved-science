@@ -27,10 +27,11 @@ check every 2-connected graph of maximum degree ≤ 3, which nauty enumerates as
 | 5–12 | 4 + 10 + 18 + 49 + 115 + 349 + 1,011 + 3,421 = 4,977 | 0 | 0 |
 | 13 | 11,679 | 0 | 0 |
 | 14 | 43,418 | 0 | 0 |
-| **total, n ≤ 14** | **60,078** | **K4 only** | **K4 only** |
+| 15 | 165,993 | 0 | 0 |
+| **total, n ≤ 15** | **226,071** | **K4 only** | **K4 only** |
 
-**Theorem (computer-verified).** Let G be any graph of maximum degree ≤ 3 all of whose blocks have at most 14
-vertices; in particular, any graph of maximum degree ≤ 3 on at most 14 vertices.
+**Theorem (computer-verified).** Let G be any graph of maximum degree ≤ 3 all of whose blocks have at most 15
+vertices; in particular, any graph of maximum degree ≤ 3 on at most 15 vertices.
 - If no block of G is K4, then every chromatic root of G satisfies |q| < 29/10.
 - Otherwise, the only chromatic root with |q| ≥ 29/10 is q = 3.
 
@@ -39,7 +40,7 @@ So for these graphs C_opt(3) = 3, and the gap is real: the next-largest modulus 
 
 **Reproduce.** `brew install nauty`, then:
 ```
-for n in $(seq 3 14); do geng -C -D3 -q $n | python3 -I exhaustive.py $n; done
+for n in $(seq 3 15); do geng -C -D3 -q $n | python3 -I exhaustive.py $n; done
 ```
 `python3 -I test_chromatic.py` runs the independent checks:
 - the chromatic polynomial against brute-force colouring counts (k = 0..4, 60 random subcubic graphs);
