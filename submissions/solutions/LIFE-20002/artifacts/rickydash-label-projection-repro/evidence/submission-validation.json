@@ -1,0 +1,20 @@
+{
+  "base_commit": "4c252b987f143fad7bcd54bbc4f1f2ea9db0b782",
+  "command": "python scripts/verify_submissions.py --base 4c252b987f143fad7bcd54bbc4f1f2ea9db0b782 --json /tmp/submission-validation.json",
+  "exit_code": 0,
+  "scope": "Static schema, catalog, and artifact integrity checks; not scientific execution or peer review.",
+  "results": [
+    {
+      "path": "submissions/solutions/LIFE-20002/rickydash-label-projection-split-reproducibility.json",
+      "ok": true,
+      "type": "spec_audit",
+      "errors": [],
+      "human_review": [
+        "artifact_file (reproducibility): in-silico checks passed; a domain reviewer still assesses the scientific claim (synthesis, assays, wet-lab or clinical validation are not machine-checked)",
+        "proof_file is not machine-checked (only .lean proofs and chemistry/biology artifacts are): a maintainer must run/inspect it",
+        "spec_audit contributions are reviewed by a maintainer (schema + catalog checked automatically)"
+      ],
+      "verifier_report": null
+    }
+  ]
+}

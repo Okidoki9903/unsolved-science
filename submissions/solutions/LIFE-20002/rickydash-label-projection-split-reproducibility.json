@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20002",
+  "contribution_type": "spec_audit",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6 Astra Pro"
+  ],
+  "summary": "Reproduced and repaired a seed-zero defect in the existing Open Problems label-projection data processor: an explicit seed of 0 bypassed Python RNG seeding, so the selected test batches depended on incoming RNG state. The one-line guard repair preserves tested nonzero and omitted-seed behavior. A locked, checksum-pinned experiment executes the actual Viash 0.9.7 executable components with a native-engine override, the official 600-cell test resource, unchanged Logistic Regression and KNN methods, and the official accuracy/F1 metrics. The bundle includes deterministic regression evidence, independently repeated split memberships, a reusable split-integrity audit, complete class support, raw small outputs and reproduction commands. This is a bounded software-correctness and split-provenance contribution, not a biological generalization, leaderboard improvement or solution of LIFE-20002.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/rickydash-label-projection-repro/repro.json",
+  "proof_file": "artifacts/rickydash-label-projection-repro/reproduce.py",
+  "spec_issue": {
+    "loophole": "The label-projection processor at f37b6048a071ee81280b05e4b5c582903fa6287b accepts an optional integer --seed, but `if par[\"seed\"]:` skips seeding for the valid integer 0. A controlled categorical fixture demonstrates that seed 0 can select batches from the incoming RNG state instead of random.Random(0).sample. Therefore a reported seed of 0 does not identify the intended evaluation split, undermining reproducible method comparisons. Recording only a seed also omits input identity and category order, which affect the selected cells. This audit is distinct from the acknowledged audit of umbrella scope, batch-integration collapse and perturbation-mean metrics: it demonstrates an executable defect in the existing label-projection task and supplies precise split identity checks, without adopting new biological thresholds or changing its batch-held-out protocol.",
+    "proposed_fix": "Replace the truthiness guard with `if par[\"seed\"] is not None:`. Test seed 0, a nonzero seed and omitted-seed behavior against controlled incoming RNG states; verify seeded membership in independent executable processes and retain compatibility for nonzero seeds and intentional absence of reseeding. For reproducible comparisons, pin input/source/configuration hashes, Python/dependency versions, ordered batch categories, selected batches and ordered cell/feature membership hashes; verify complete disjoint train/query partitions, batch disjointness for the declared batch-holdout protocol, query/solution alignment and absence of known label fields from method-facing query data. Fix split/method/metric choices before results, preserve every query cell, and report complete class support and unseen query labels after prediction. The attached implementation and results instantiate these checks on one official small resource. They do not alter the task API, infer independent-study generalization, impose donor separation beyond the declared protocol, or establish training-only PCA/HVG preprocessing."
+  },
+  "acknowledges": [
+    "LIFE-20002/jakeybakeypants-spec-audit-single-cell-benchmark"
+  ],
+  "references": [
+    "https://doi.org/10.1038/s41587-025-02694-w",
+    "https://github.com/openproblems-bio/task_label_projection/tree/f37b6048a071ee81280b05e4b5c582903fa6287b",
+    "https://github.com/openproblems-bio/task_label_projection/blob/f37b6048a071ee81280b05e4b5c582903fa6287b/src/data_processors/process_dataset/script.py",
+    "https://github.com/openproblems-bio/task_label_projection/issues/1",
+    "https://github.com/Okidoki9903/unsolved-science/pull/484",
+    "https://openproblems-data.s3.amazonaws.com/resources_test/common/cxg_immune_cell_atlas/dataset.h5ad",
+    "https://github.com/RickyDash/unsolved-science/commit/6ed517041919fb19b67f6532a863a7a3dc74a967",
+    "https://openproblems.bio/benchmarks/label_projection/"
+  ],
+  "payload": {
+    "scope": "Software correctness, split integrity and bounded reproducibility; no scientific solution or new method is claimed.",
+    "source_revisions": {
+      "catalog_base": "eeea7bc22b9913dcdafa941639f91c50e2f9999b",
+      "task_base": "f37b6048a071ee81280b05e4b5c582903fa6287b",
+      "common_submodule": "d2678f23bc1ac2ec0a87574b6622bbbc00828e6f",
+      "openproblems_helpers": "1a25802f0a764a3edc7ec17947ac24c6d5c2a12d",
+      "locked_protocol_commit": "6ed517041919fb19b67f6532a863a7a3dc74a967",
+      "local_task_patch_commit": "624dc5217caf7691b1823b8aa735da78272ca778"
+    },
+    "repair": {
+      "path": "src/data_processors/process_dataset/script.py",
+      "before": "if par[\"seed\"]:",
+      "after": "if par[\"seed\"] is not None:",
+      "patch_file": "artifacts/rickydash-label-projection-repro/upstream.patch",
+      "upstream_status": "Focused patch prepared locally; no upstream task PR has been opened."
+    },
+    "execution": {
+      "viash_version": "0.9.7",
+      "runner": "executable",
+      "engine": "native through explicit configuration override .engines := []",
+      "docker_executed": false,
+      "nextflow_executed": false,
+      "split_parameters": {
+        "obs_batch": "batch",
+        "obs_label": "cell_type",
+        "num_test_batches": 1,
+        "seeds": [
+          0,
+          123
+        ]
+      },
+      "methods": [
+        "logistic_regression",
+        "knn"
+      ],
+      "method_configuration": "Existing component defaults and supplied X_pca; no scaling, class balancing, tuning, class filtering or label remapping.",
+      "official_metrics": [
+        "accuracy",
+        "f1_macro",
+        "f1_micro",
+        "f1_weighted"
+      ],
+      "protocol_file": "artifacts/rickydash-label-projection-repro/PROTOCOL.md",
+      "command_log": "artifacts/rickydash-label-projection-repro/results/commands.json",
+      "verification_record": "artifacts/rickydash-label-projection-repro/results/verification.json"
+    },
+    "dataset": {
+      "name": "Open Problems official cxg_immune_cell_atlas small test resource",
+      "url": "https://openproblems-data.s3.amazonaws.com/resources_test/common/cxg_immune_cell_atlas/dataset.h5ad",
+      "sha256": "ebd4d9fb921da72b505e219161f7c418fae9131123411cca635696b538106b5c",
+      "cells": 600,
+      "features": 1500,
+      "pca_dimensions": 50,
+      "metadata_observation": "Batches A29, A31 and A35 each match the donor_id of the same name in this resource; all share one dataset_id. This does not establish independent-study validation.",
+      "provenance_file": "artifacts/rickydash-label-projection-repro/results/dataset_provenance.json"
+    },
+    "evidence": {
+      "original_zero_seed_regression": "Fails deterministically under a controlled incoming RNG state; no reliance on two unseeded runs differing by chance.",
+      "repaired_processor": "Generic official-resource and seed-regression tests pass with the native executable workflow.",
+      "compatibility": "Controlled nonzero-seed and omitted-seed cases pass on both versions; the real seed-123 membership is unchanged.",
+      "seeded_repetition": "Repaired seed-0 and seed-123 splits each repeat identically in separate executable processes.",
+      "split_audit": "Checks unique identities, faithful complete ordered partitions, train/query batch and cell disjointness, aligned query/solution features and identities, label fidelity and known label-field absence from query input.",
+      "class_support": "Computed after prediction; no held-out or rare labels were removed from evaluation.",
+      "regression_record": "artifacts/rickydash-label-projection-repro/evidence/processor-test-evidence.json"
+    },
+    "splits": [
+      {
+        "seed": 0,
+        "selected_test_batches": [
+          "A31"
+        ],
+        "train_cells": 419,
+        "query_cells": 181,
+        "query_cells_with_unseen_labels": 2,
+        "unseen_query_labels": [
+          "erythroid lineage cell"
+        ],
+        "audit_file": "artifacts/rickydash-label-projection-repro/results/seed_0_split_audit.json"
+      },
+      {
+        "seed": 123,
+        "selected_test_batches": [
+          "A29"
+        ],
+        "train_cells": 344,
+        "query_cells": 256,
+        "query_cells_with_unseen_labels": 1,
+        "unseen_query_labels": [
+          "progenitor cell"
+        ],
+        "audit_file": "artifacts/rickydash-label-projection-repro/results/seed_123_split_audit.json"
+      }
+    ],
+    "raw_metric_results": [
+      {
+        "accuracy": 0.430939226519337,
+        "f1_macro": 0.3388574581531176,
+        "f1_micro": 0.430939226519337,
+        "f1_weighted": 0.42042133074966687,
+        "max_rss_kib": 174088,
+        "method": "logistic_regression",
+        "seed": 0,
+        "wall_seconds": 1.27746949900029
+      },
+      {
+        "accuracy": 0.3149171270718232,
+        "f1_macro": 0.2124893459714888,
+        "f1_micro": 0.3149171270718232,
+        "f1_weighted": 0.23361478913965103,
+        "max_rss_kib": 175376,
+        "method": "knn",
+        "seed": 0,
+        "wall_seconds": 1.461589312000342
+      },
+      {
+        "accuracy": 0.47265625,
+        "f1_macro": 0.3282285417758491,
+        "f1_micro": 0.47265625,
+        "f1_weighted": 0.44867298807667827,
+        "max_rss_kib": 173356,
+        "method": "logistic_regression",
+        "seed": 123,
+        "wall_seconds": 1.2665132600000106
+      },
+      {
+        "accuracy": 0.38671875,
+        "f1_macro": 0.21134251452066,
+        "f1_micro": 0.38671875,
+        "f1_weighted": 0.3211704880993108,
+        "max_rss_kib": 175148,
+        "method": "knn",
+        "seed": 123,
+        "wall_seconds": 1.229339987000003
+      }
+    ],
+    "metric_results_file": "artifacts/rickydash-label-projection-repro/results/metrics.json",
+    "limitations": [
+      "One 600-cell test resource establishes software execution, not broad biological generalization or method superiority.",
+      "The comparison uses the official batch-holdout task; no new-dataset transfer or multi-study independence claim is made.",
+      "Supplied normalized/HVG/PCA fields are retained; strictly training-fitted preprocessing was not evaluated.",
+      "Logistic Regression emitted convergence warnings under unchanged defaults; no post-result tuning was performed.",
+      "No confidence interval treats correlated cells as independent biological replicates.",
+      "The native Viash execution is not a successful Docker or Nextflow container-workflow run.",
+      "No scientific verifier is registered for LIFE-20002. Schema and repro-manifest validation establish packaging integrity only; expert review remains required."
+    ]
+  }
+}
