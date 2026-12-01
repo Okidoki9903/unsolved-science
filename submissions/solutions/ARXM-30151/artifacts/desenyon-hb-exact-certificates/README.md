@@ -7,10 +7,28 @@ Open problem 1 is settled (arXiv:2610.25104; Lean proof merged in PR #594).
 
 HB_{γ,β}: `x_{t+1} = x_t − γ f'(x_t) + β (x_t − x_{t−1})`, with f in F_{μ,L}, L = 1, μ = 1/100.
 
-**This does not settle Open problem 2.** It contributes three things:
-1. Exact certificate tools for all four statements: Lyapunov exists, cycle exists, no Lyapunov, no cycle up to length K.
-2. An exactly certified version of the paper's map at κ = 0.01.
-3. One explicit parameter point with exact proofs of *both* non-existence statements, within the stated families.
+**Main finding.** The blank region of the paper's Fig. 2 is, on our grids, an artifact of the paper's *one-step*
+Lyapunov family. A history-h Lyapunov function (V_t depends on f, x, g at times t−h..t; h = 1 is the paper's family)
+exactly certifies **linear convergence** at the boundary points where the one-step family provably fails.
+
+Concretely, at (γ, β) = (324/125, 11/25), κ = 0.01, three things hold:
+- **No one-step Lyapunov function.** An exact Farkas certificate shows that no Lyapunov function of the paper's form
+  exists, for any ρ ≤ 1.
+- **Linear convergence.** An exact **history-2 Lyapunov certificate** proves that HB converges linearly on all of
+  F_{μ,L}, in every dimension (V_{t+1} ≤ 0.999·V_t and f(x_{t+1}) − f* ≤ V_{t+1}).
+- **No cycle of any length.** Linear convergence excludes cycles of every length, which subsumes the separate exact
+  exclusion of cycles of length ≤ 48.
+
+So, reading "Lyapunov function" as the paper's one-step family, Question 1 of Open problem 2 has answer **yes** at
+this point, and Question 2 ("what happens then?") has answer **HB converges linearly**, certified by a longer-history
+Lyapunov function. Reading "Lyapunov function" in general, this point is not a "neither" point at all.
+
+Both grids are now exactly classified, apart from one cell:
+- **κ = 0.1:** all 2,401 points. 1,761 converge linearly (10 of them need history 2–4) and 640 cycle.
+- **κ = 0.01:** 2,400 of 2,401 points. 1,721 converge linearly (8 need history 2–4) and 679 cycle.
+
+The remaining cell, (196/625, 24/25), has numerical margins of about −10⁻⁵ on both sides. **This does not settle Open
+problem 2 in general:** it covers two κ values on one grid resolution, and the boundary curve itself is not covered.
 
 ## Certificates (all checked with `fractions.Fraction` only: no floating point, no numpy at check time)
 
@@ -21,6 +39,7 @@ HB_{γ,β}: `x_{t+1} = x_t − γ f'(x_t) + β (x_t − x_{t−1})`, with f in F
 | `hb_cycles_nd.py` | **Cycle exists (any dimension).** | Rational PSD Gram matrix W = VVᵀ of the iterates plus function values satisfying all K(K−1) interpolation inequalities. |
 | `hb_farkas.py` | **No Lyapunov function of the paper's form exists, for any ρ ≤ 1.** | Farkas-type dual (Y_A, Y_B ⪰ 0, w). Covers all ρ ≤ 1 because, for β ≠ 0, a ρ < 1 certificate converts into a ρ = 1 one. |
 | `hb_nocycle_nd.py` | **No K-cycle exists, in any dimension.** | Dual of the Gram SDP: λ_ij ≥ 0 with zero net flow and Σλ_ij Q_ij − τC ⪰ 0 with τ > 0. |
+| `hb_lyap_h.py` | **History-h Lyapunov function exists** (h = 1 is the paper's family): V_t = Σ_{i≤h} l_i(f_{t−i}−f*) + q(x_{t−h..t}, g_{t−h..t}). Proves linear convergence on all of F_{μ,L}, any dimension, and hence excludes cycles of every length. | Same S-procedure over interpolation inequalities among {*, t−h, …, t+1}, residuals NSD on their spans by exact LDLᵀ. `test_interp_h.py` regression-tests the inequality for h = 1, 2, 3. |
 | `hb_nocycle.py` | No 1D K-cycle exists. Subsumed by the any-dimension version; kept for small K. | LP Farkas certificate for every ordering. |
 
 `test_interp.py` checks the interpolation inequality used by every module against the direct
@@ -80,6 +99,24 @@ At **(γ, β) = (1628/625, 12/25), κ = 0.1**:
 
 So the "neither (within the stated families)" phenomenon of Result 2 is not specific to κ = 0.01.
 
+## Result 4: history-h Lyapunov functions resolve the boundary
+
+`certify_h_all.py`, `certify_h_rest.py`; each certificate is re-checked by `verify_map.py` or `verify_lyap_h.py`.
+
+| Grid | Boundary cells left by one-step Lyapunov + cycles | Certified by history 2 / 3 / 4 | Left |
+|---|---|---|---|
+| κ = 0.01 | 9 | 3 / 2 / 3 | 1, (196/625, 24/25) |
+| κ = 0.1 | 10 | 6 / 3 / 1 | 0 |
+
+Every certified cell converges linearly, with ρ = 9999/10000 for V. In particular this covers the two "neither (paper's
+family)" points of Results 2 and 3:
+- (324/125, 11/25) at κ = 0.01: `lyap_h2_324_125_11_25.json`, `python3 verify_lyap_h.py lyap_h2_324_125_11_25.json`.
+- (1628/625, 12/25) at κ = 0.1: certificate inside `map50_k01.json`.
+
+*Numerical consistency check* (PEP, `hb_pep.py`): at (324/125, 11/25) the worst-case f(x_N) − f* from x_{−1} = x_0 is
+1.06, 1.03, 0.90, 0.64, 0.47, 0.32, 0.22 for N = 5, 10, 20, 40, 60, 80, 100. That is about 0.98 per step, consistent
+with linear convergence.
+
 ## Reproduce
 
 ```
@@ -94,7 +131,7 @@ python3 run_map.py 1/100 50 map50.json && python3 resolve_none.py 24
 ## Limitations
 
 - Two κ values (0.01, 0.1) and one grid resolution are covered.
-- The "no Lyapunov" statement is for the paper's family, certified by the standard interpolation-based S-procedure.
+- The "no Lyapunov" statement is for the paper's one-step family (longer histories do succeed there, see Result 4), certified by the standard interpolation-based S-procedure.
   It is not a statement about all Lyapunov functions.
 - "No cycle" is proved only up to the stated length K.
 - Gram rank 3 is what the SDP returned. The minimal dimension of those cycles may be 2.
