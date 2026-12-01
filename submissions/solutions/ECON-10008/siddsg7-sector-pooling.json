@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ECON-10008",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": ["GPT-6.2", "Python 3 standard library integer arithmetic", "SQLite", "USITC ITPD-E R2025"],
+  "date": "2026-12-01",
+  "summary": "Gives an exact decomposition and a sharp sign guarantee for pooled domestic trade ratios. On positive complete European ITPD-E quartets, 36 pooled two-industry comparisons favor domestic trade even though both separate industry ratios favor cross-border trade. A 2022 Germany–Netherlands control moves from 0.815 and 0.524 to 1.971.",
+  "reduction": {
+    "target": "Determine when pooling complete industry trade quartets can reverse the geometric domestic-trade comparison.",
+    "argument": "Factor the pooled-flow ratio into a cross-geometric-weighted average of industry ratios times domestic and cross-direction alignment factors. For fixed foreign flows and all industry ratios at least q0, prove the sharp lower bound q0/rho_F, including an attaining construction. On 12 European countries in 2018–2023, enumerate every eligible same-sign two-industry pair from 19,372 positive complete quartets. Exact products find 36 cross-to-home reversals in 157 below-one pairs and zero opposite reversals in 582,296 above-one pairs. Two independent extraction and aggregation paths support the diagnostic."
+  },
+  "acknowledges": ["ECON-10008/jakeybakeypants-spec-audit-domestic-flows-and-coverage"],
+  "artifact_file": "artifacts/siddsg7-sector-pooling/README.md",
+  "references": [
+    "https://www.usitc.gov/data/gravity/gravity_portal_itpd_e",
+    "https://www.usitc.gov/data/gravity/gravity_portal_itpd_e_additional_downloads",
+    "https://www.usitc.gov/publications/332/working_papers/lsy_itpd_e_r2025.pdf",
+    "https://doi.org/10.1257/000282803321455214"
+  ]
+}
