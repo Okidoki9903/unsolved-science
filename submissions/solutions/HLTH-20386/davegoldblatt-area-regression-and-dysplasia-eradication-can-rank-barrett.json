@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20386",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2",
+    "GPT-6.2 Astra"
+  ],
+  "agent": "Codex",
+  "summary": "The 2005 abstract distinguishes treating dysplastic foci from regressing the entire Barrett's field. A constructed example gives opposite rankings on percentage-area regression and complete dysplasia eradication. Neither outcome clears the entire field. The card needs a stated endpoint and comparator before a claim to beat baseline can be scored.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The abstract describes dysplastic foci within a potentially wider metaplastic field. A high percentage of regressed area does not identify the histology of the remaining area. Conversely, clearing dysplasia does not establish how much metaplastic tissue remains. The abstract's account of available treatments is dated to 2005, and it supplies no numerical comparator for either endpoint.",
+    "proposed_fix": "Specify the baseline indication, assessment time, mapping method and dated comparator. For patients with dysplasia at baseline, report the fraction with no dysplasia detected in any assessed zone. For patients with mapped Barrett's mucosa at baseline, report the fraction with complete regression of that field. State how unassessed zones are handled. Report percentage-area regression separately if measured, and identify which endpoint determines the benchmark ranking."
+  },
+  "artifact_file": "artifacts/davegoldblatt-area-regression-and-dysplasia-eradication-can-rank-barrett/audit.md",
+  "references": [
+    "https://doi.org/10.1016/s1572-1000(05)00032-3",
+    "https://pubmed.ncbi.nlm.nih.gov/25048556/"
+  ]
+}
