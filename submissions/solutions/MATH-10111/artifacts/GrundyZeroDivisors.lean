@@ -1,6 +1,7 @@
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Nat.Bitwise
 import Mathlib.Data.Nat.Find
+import Mathlib.Tactic.FinCases
 
 namespace GrundyZeroDivisors
 
@@ -109,9 +110,145 @@ private theorem prefix_correct (ok : (List.range 1223).all rowOK = true) :
       apply List.mem_toFinset.mpr
       exact good.2 _ smaller
 
-set_option maxRecDepth 16384 in
-set_option maxHeartbeats 4000000 in
-private theorem table_ok : (List.range 1223).all rowOK = true := by decide +kernel
+/-- A bit is set exactly when its index occurs among the option nimbers. -/
+private def optionMask : List ℕ → ℕ
+  | [] => 0
+  | x :: xs => 2 ^ x ||| optionMask xs
+
+private theorem mask_correct (xs : List ℕ) (i : ℕ) :
+    (optionMask xs).testBit i = xs.contains i := by
+  induction xs with
+  | nil => simp [optionMask]
+  | cons x xs ih =>
+    simp only [optionMask, Nat.testBit_or, Nat.testBit_two_pow, ih, List.contains_cons]
+    by_cases h : x = i
+    · subst i; simp
+    · simp [h, Ne.symm h]
+
+private def quickRow (n : ℕ) : Bool :=
+  let mask := optionMask (moves lookup n)
+  !(mask.testBit (lookup n)) && (List.range (lookup n)).all mask.testBit
+
+private theorem quickRow_correct (n : ℕ) : quickRow n = rowOK n := by
+  have masks (xs : List ℕ) : (optionMask xs).testBit = xs.contains := funext (mask_correct xs)
+  simp only [quickRow, rowOK, masks]
+
+/-- Batches limit the amount of reduction retained by a single kernel computation. -/
+private def batch (start : ℕ) := (List.range' start (min 64 (1223 - start))).all quickRow
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_0 : batch 0 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_1 : batch 64 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_2 : batch 128 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_3 : batch 192 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_4 : batch 256 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_5 : batch 320 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_6 : batch 384 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_7 : batch 448 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_8 : batch 512 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_9 : batch 576 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_10 : batch 640 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_11 : batch 704 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_12 : batch 768 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_13 : batch 832 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_14 : batch 896 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_15 : batch 960 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_16 : batch 1024 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_17 : batch 1088 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_18 : batch 1152 = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+private theorem batch_19 : batch 1216 = true := by decide +kernel
+
+private theorem allBatches (i : Fin 20) : batch (64 * i.val) = true := by
+  fin_cases i
+  · exact batch_0
+  · exact batch_1
+  · exact batch_2
+  · exact batch_3
+  · exact batch_4
+  · exact batch_5
+  · exact batch_6
+  · exact batch_7
+  · exact batch_8
+  · exact batch_9
+  · exact batch_10
+  · exact batch_11
+  · exact batch_12
+  · exact batch_13
+  · exact batch_14
+  · exact batch_15
+  · exact batch_16
+  · exact batch_17
+  · exact batch_18
+  · exact batch_19
+
+private theorem table_ok : (List.range 1223).all rowOK = true := by
+  apply List.all_eq_true.mpr
+  intro n hn
+  have hn := List.mem_range.mp hn
+  let i : Fin 20 := ⟨n / 64, by omega⟩
+  have mem : n ∈ List.range' (64 * i.val) (min 64 (1223 - 64 * i.val)) := by
+    simp only [List.mem_range'_1, i]
+    omega
+  rw [← quickRow_correct]
+  exact List.all_eq_true.mp (allBatches i) n mem
 
 /-- Positive zero heaps through 1222, with a kernel-checked link to the game below. -/
 def recordedZeros : List ℕ := [1, 2, 4, 7, 10, 20, 23, 26, 50, 53, 270, 273, 276, 282,
