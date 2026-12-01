@@ -23,14 +23,15 @@ So, reading "Lyapunov function" as the paper's one-step family, Question 1 of Op
 this point, and Question 2 ("what happens then?") has answer **HB converges linearly**, certified by a longer-history
 Lyapunov function. Reading "Lyapunov function" in general, this point is not a "neither" point at all.
 
-Four grids (49×49 each) are now exactly classified, apart from one cell:
+Five grids (49×49 each) are now exactly classified, apart from one cell:
 - **κ = 0.2:** all 2,401 points. 1,808 converge linearly (16 need history 2–6) and 593 cycle.
 - **κ = 0.1:** all 2,401 points. 1,761 converge linearly (10 of them need history 2–4) and 640 cycle.
 - **κ = 0.05:** all 2,401 points. 1,740 converge linearly (9 need history 2–4) and 661 cycle.
+- **κ = 0.005:** all 2,401 points. 1,719 converge linearly (8 need history 2–5) and 682 cycle.
 - **κ = 0.01:** 2,400 of 2,401 points. 1,721 converge linearly (8 need history 2–4) and 679 cycle.
 
 The remaining cell, (196/625, 24/25), sits numerically on the boundary. History-h Lyapunov margins stay at about −7·10⁻⁶ for h = 6, 8, 10 at ρ = 0.999999. Any-dimension cycle margins approach 0 near K = 30–31 (−1.4·10⁻⁶) and grow again for larger K (`last_point_h.py`, `last_point_h.out`). Neither side certifies. **This does not settle Open
-problem 2 in general:** it covers four κ values (0.01, 0.05, 0.1, 0.2) on one grid resolution, and the boundary curve itself is not covered.
+problem 2 in general:** it covers five κ values (0.005, 0.01, 0.05, 0.1, 0.2) on one grid resolution, and the boundary curve itself is not covered.
 
 ## Certificates (all checked with `fractions.Fraction` only: no floating point, no numpy at check time)
 
@@ -111,6 +112,7 @@ So the "neither (within the stated families)" phenomenon of Result 2 is not spec
 | κ = 0.1 | 10 | 6 / 3 / 1 | 0 |
 | κ = 0.05 | 9 | 7 / 1 / 1 | 0 |
 | κ = 0.2 | 16 | 8 / 4 / 3 (+1 with h = 6) | 0 |
+| κ = 0.005 | 8 (after 1 more Gram cycle) | 3 / 3 / 1 (+1 with h = 5) | 0 |
 
 Every certified cell converges linearly, with ρ = 9999/10000 for V. In particular this covers the two "neither (paper's
 family)" points of Results 2 and 3:
@@ -134,7 +136,7 @@ python3 run_map.py 1/100 50 map50.json && python3 resolve_none.py 24
 
 ## Limitations
 
-- Four κ values (0.01, 0.05, 0.1, 0.2) and one grid resolution are covered (`full_pipeline.sh MU TAG` reproduces any κ).
+- Five κ values (0.005, 0.01, 0.05, 0.1, 0.2) and one grid resolution are covered (`full_pipeline.sh MU TAG` reproduces any κ).
 - The "no Lyapunov" statement is for the paper's one-step family (longer histories do succeed there, see Result 4), certified by the standard interpolation-based S-procedure.
   It is not a statement about all Lyapunov functions.
 - "No cycle" is proved only up to the stated length K.
