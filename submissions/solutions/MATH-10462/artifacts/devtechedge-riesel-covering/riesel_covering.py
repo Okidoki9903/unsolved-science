@@ -268,8 +268,8 @@ def main():
     if "--self-test" in sys.argv:
         return 0 if self_test() else 1
 
-    report = {"published_coverings": {}, "progression": {}, "candidates": {},
-              "search_period": 360}
+    report = {"published_coverings": {}, "progression": {},
+              "per_candidate_search": {}, "search_period": 360}
 
     for k, primes in PUBLISHED.items():
         good, classes, period, uncovered = verify_covering(k, primes)
@@ -304,14 +304,14 @@ def main():
         found = search_covering(k, L)
         if not found:
             none_found += 1
-        report["candidates"][str(k)] = {
+        report["per_candidate_search"][str(k)] = {
             "covering_with_period_dividing_%d" % L: found,
             "exists": bool(found),
         }
         print(f"candidate {k}: covering with period dividing {L}: "
               f"{found if found else 'none'}")
 
-    report["candidates_without_covering"] = none_found
+    report["per_candidate_without_covering"] = none_found
     report["candidate_count"] = len(REMAINING)
     report["eliminated_count"] = len(ELIMINATED)
     report["eliminated"] = ELIMINATED
