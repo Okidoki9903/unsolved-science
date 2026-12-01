@@ -2,24 +2,26 @@
 
 **Author:** `albertojrigail`  
 **Source paper:** Aurél Galántai, *"The Nelder–Mead Simplex Algorithm Is Sixty Years Old: New Convergence Results and Open Questions"*, *Algorithms* **17**(11), 523 (2024), [`https://doi.org/10.3390/a17110523`](https://doi.org/10.3390/a17110523).  
-**Formal verification:** Complete, zero-sorry Lean 4.36.0 / Mathlib v4.36.0 proof in `NelderMeadQuasiconvex.lean` (213 declarations; axiom audit passes with only `propext`, `Classical.choice`, `Quot.sound`).
+**Formal verification:** Complete, zero-sorry Lean 4.36.0 / Mathlib v4.36.0 proof in `NelderMeadQuasiconvex.lean` (218 declarations; axiom audit passes with only `propext`, `Classical.choice`, `Quot.sound`).
 
 ---
 
 ## 1. Exact Open Questions & Explicit Scope
 
-In Section 7 (*Conclusions*) of Galántai (2024), the author poses two explicit theoretical open questions concerning the convergence of vertex function values $f_i^{(k)} \to f_i^*$ for Algorithm 1 (original Nelder–Mead) and Algorithm 2 (ordered Nelder–Mead of Lagarias–Reeds–Wright–Wright):
+In Section 7 (*Computational Results and Conclusions*, pp. 18–19) of Galántai (2024), the author poses two explicit theoretical open questions concerning the convergence of vertex function values $f_i^{(k)} \to f_i^*$ for Algorithm 1 (original Nelder–Mead) and Algorithm 2 (ordered Nelder–Mead of Lagarias–Reeds–Wright–Wright), plus an empirical conjecture on convergence-set matrix-product ratios:
 
-1. **Open Question 1 (Higher Dimensions $n > 2$):** *"The extension of Theorems 2, 3 or 4 for $n > 2$ is an open question. For $n = 2$, all proofs exploit (implicitly or explicitly) an involutory property, which does not hold for $n \ge 3$."*
+1. **Open Question 1 (Higher Dimensions $n > 2$):** *"The extension of Theorems 2, 3 or 4 for $n > 2$ is an open question. For $n = 2$, all proofs exploit (implicitly or explicitly) an involuntory [sic] property, which does not hold for $n \ge 3$."*
 2. **Open Question 2 (Relaxing Convexity):** *"How the convexity assumptions can be relaxed further is also an open question. If $f$ is quasiconvex on $\mathbb{R}^2$ and bounded from below, then $f_2^* = f_3^*$. However, the other parts of the proof do not work."*
+3. **Convergence-Set Ratio Conjecture (p. 19):** *"Although the ratios cannot achieve $1$, it is conjectured that they might be quite close to $1$ for a large $\ell$."*
 
 ### Transparent Scope Summary
 
 | Question / Claim in Galántai (2024) | Status in This Submission | Lean 4 Theorem(s) |
 |---|---|---|
-| **Open Question 2** (Relaxing convexity to quasiconvexity on $\mathbb{R}^2$ for both Algorithm 1 & Algorithm 2) | **Completely resolved (sharp characterization):** Upper semicontinuity is both sufficient (yielding $f_1^* = f_2^* = f_3^*$ for all bounded-below upper-semicontinuous quasiconvex functions, in particular all continuous quasiconvex functions, without convexity, bounded level sets, or simplex non-degeneracy) and necessary (even strictly quasiconvex, lower semicontinuous, coercive functions fail). | `alg2_converges_R2`, `alg2_converges_R2_continuous`, `alg1_converges_R2`, `alg1_converges_R2_continuous`, `counterexample_strictly_quasiconvex` |
-| **Galántai's unqualified claim** *"If $f$ is quasiconvex on $\mathbb{R}^2$ and bounded from below, then $f_2^* = f_3^*$"* | **Refuted & corrected:** False without upper semicontinuity (explicit coercive, lower-semicontinuous quasiconvex counterexample gives $f_1^* = 0 < f_2^* = 1 < f_3^* = 2$ for both algorithms). True in **every dimension $n \ge 1$** ($f_n^* = f_{n+1}^*$) once upper semicontinuity is added. | `counterexample_three_distinct_limits`, `alg2_last_two_eq`, `alg1_top_two_eq` |
+| **Open Question 2** (Relaxing convexity to quasiconvexity on $\mathbb{R}^2$ for both Algorithm 1 & Algorithm 2) | **Completely resolved (sharp characterization):** Upper semicontinuity is both sufficient (yielding $f_1^* = f_2^* = f_3^*$ for all bounded-below upper-semicontinuous quasiconvex functions, in particular all continuous quasiconvex functions, without convexity, bounded level sets, or simplex non-degeneracy) and necessary (even strictly quasiconvex, lower semicontinuous, coercive functions fail). | `alg2_converges_R2`, `alg2_converges_R2_continuous`, `alg2_converges_R2_tendsto`, `alg1_converges_R2`, `alg1_converges_R2_continuous`, `alg1_converges_R2_tendsto`, `counterexample_strictly_quasiconvex` |
+| **Galántai's unqualified claim** *"If $f$ is quasiconvex on $\mathbb{R}^2$ and bounded from below, then $f_2^* = f_3^*$"* | **Refuted & corrected:** False without upper semicontinuity (explicit coercive, lower-semicontinuous quasiconvex counterexample whose **unique** trajectory under both algorithms gives $f_1^* = 0 < f_2^* = 1 < f_3^* = 2$). True in **every dimension $n \ge 1$** ($f_n^* = f_{n+1}^*$) once upper semicontinuity is added. | `counterexample_three_distinct_limits`, `alg2_last_two_eq`, `alg2_last_two_tendsto`, `alg1_top_two_eq`, `alg1_top_two_tendsto` |
 | **Open Question 1** (Full convergence $f_1^* = \dots = f_{n+1}^*$ for convex / continuous quasiconvex functions in dimensions $n \ge 3$) | **Open (not claimed resolved).** Our general-dimension Theorem A establishes the top-two equality $f_n^* = f_{n+1}^*$ for all $n \ge 1$ under upper-semicontinuous quasiconvexity, but full equality of all $n+1$ limits for $n \ge 3$ remains open. | `alg2_last_two_eq`, `alg1_top_two_eq` (partial progress for $n \ge 3$) |
+| **Section 7 Ratio Conjecture** (Convergence-set ratios $r(n,\ell), \tilde{r}(n,\ell), r_w(n,\ell), \tilde{r}_w(n,\ell)$ approaching $1$ for large $\ell$) | **Open (not claimed resolved).** | — |
 
 ---
 
@@ -27,7 +29,7 @@ In Section 7 (*Conclusions*) of Galántai (2024), the author poses two explicit 
 
 Let $E$ be any real Banach space (in particular $E = \mathbb{R}^n$ with `Fin n → ℝ`), and consider both:
 - **Algorithm 2 (Ordered Nelder–Mead)** (`IsAlg2Seq`), maintaining $f(x_1^{(k)}) \le \dots \le f(x_{n+1}^{(k)})$ via Galántai's exact decision boundaries, highest-index insertion rule (Eq. (2)–(3)), and shrink tie-breaking rule; and
-- **Algorithm 1 (Original Nelder–Mead)** (`IsAlg1Seq`), operating on unordered simplices with arbitrary valid tie-breaking for $(\ell_k, m_k, h_k)$.
+- **Algorithm 1 (Original Nelder–Mead)** (`IsAlg1Seq`), operating on unordered simplices with arbitrary valid index choices $(\ell_k, m_k, h_k)$ satisfying Galántai's exact Section 2 (p. 2) conditions (only $m_k \ne h_k$; $\ell_k$ may coincide with $m_k$ or $h_k$ on ties).
 
 For any quasiconvex $f : E \to \mathbb{R}$ bounded below, each vertex value sequence $k \mapsto f(x_i^{(k)})$ is antitone and converges to $f_i^* := \inf_k f(x_i^{(k)})$ (`alg2_tendsto_limits`, `alg1_tendsto_limits`, formalizing Lemmas 3 and 7 of Galántai 2024).
 
@@ -71,9 +73,9 @@ forcing $f(u_{k_1+m}) = f(w_{k_1+m}) = L$, contradicting (2). $\square$
 Define $f_{\text{three}} : \mathbb{R}^2 \to \mathbb{R}$ by
 $$f_{\text{three}}(x_1, x_2) = \max\!\left(\begin{cases} 0 & \text{if } (x_1, x_2) = (0, 0), \\ 1 & \text{if } x_2 = 0 \text{ and } x_1 \ne 0, \\ 2 & \text{if } x_2 \ne 0, \end{cases}\;\; |x_1| + |x_2|\right).$$
 - $f_{\text{three}}$ is **quasiconvex**, **lower semicontinuous**, **bounded below by $0$**, and has **compact convex sublevel sets** for every $c \in \mathbb{R}$.
-- Starting from the non-degenerate initial simplex $S^{(0)} = ((0, 0), (\frac{1}{2}, 0), (0, \frac{1}{2}))$ ($\det = \frac{1}{4} \ne 0$), every iteration of **both Algorithm 2 and Algorithm 1** evaluates $f_{\text{three}}(x_r^{(k)}) = f_{\text{three}}(x_{ic}^{(k)}) = 2 = f_3^{(k)}$ and performs a **shrink**, yielding
+- Starting from the non-degenerate initial simplex $S^{(0)} = ((0, 0), (\frac{1}{2}, 0), (0, \frac{1}{2}))$ ($\det = \frac{1}{4} \ne 0$), every iteration of **both Algorithm 2 and Algorithm 1** evaluates $f_{\text{three}}(x_r^{(k)}) = f_{\text{three}}(x_{ic}^{(k)}) = 2 = f_3^{(k)}$ and is forced to perform a **shrink**, so the **unique** trajectory of both algorithms is
 $$S^{(k)} = \bigl((0, 0),\; (2^{-(k+1)}, 0),\; (0, 2^{-(k+1)})\bigr), \qquad \bigl(f_1^{(k)}, f_2^{(k)}, f_3^{(k)}\bigr) = (0, 1, 2) \quad \forall k \ge 0.$$
-- Hence $f_1^* = 0 < f_2^* = 1 < f_3^* = 2$, directly refuting Galántai's unqualified assertion that $f_2^* = f_3^*$ holds for all bounded-below quasiconvex functions on $\mathbb{R}^2$.
+- Hence $f_1^* = 0 < f_2^* = 1 < f_3^* = 2$ for every valid trajectory from $S^{(0)}$, directly refuting Galántai's unqualified assertion that $f_2^* = f_3^*$ holds for all bounded-below quasiconvex functions on $\mathbb{R}^2$.
 
 ### Counterexample 2: Strict Quasiconvexity + Lower Semicontinuity Still Fails (`counterexample_strictly_quasiconvex`)
 Define $f_{\text{strict}} : \mathbb{R}^2 \to \mathbb{R}$ by
@@ -91,14 +93,14 @@ $$f_1^* = 0 < 1 = f_2^* = f_3^*.$$
 
 All results above are formally verified with zero `sorry`, zero `admit`, zero custom `axiom`, and zero warnings against pinned Lean 4.36.0 / Mathlib v4.36.0 (`formal/`):
 
-- `NelderMeadQuasiconvex.alg2_last_two_eq` (Theorem A1, Algorithm 2, all $n \ge 1$)
-- `NelderMeadQuasiconvex.alg1_top_two_eq` (Theorem A2, Algorithm 1, all $n \ge 1$)
-- `NelderMeadQuasiconvex.alg2_converges_R2` & `alg2_converges_R2_continuous` (Theorem B1, Algorithm 2, $n = 2$)
-- `NelderMeadQuasiconvex.alg1_converges_R2` & `alg1_converges_R2_continuous` (Theorem B2, Algorithm 1, $n = 2$)
-- `NelderMeadQuasiconvex.counterexample_three_distinct_limits` (Counterexample 1, both algorithms)
-- `NelderMeadQuasiconvex.counterexample_strictly_quasiconvex` (Counterexample 2, both algorithms, universal over all trajectories + existence)
+- `NelderMeadQuasiconvex.alg2_last_two_eq` & `alg2_last_two_tendsto` (Theorem A1, Algorithm 2, all $n \ge 1$)
+- `NelderMeadQuasiconvex.alg1_top_two_eq` & `alg1_top_two_tendsto` (Theorem A2, Algorithm 1, all $n \ge 1$)
+- `NelderMeadQuasiconvex.alg2_converges_R2`, `alg2_converges_R2_continuous`, & `alg2_converges_R2_tendsto` (Theorem B1, Algorithm 2, $n = 2$)
+- `NelderMeadQuasiconvex.alg1_converges_R2`, `alg1_converges_R2_continuous`, & `alg1_converges_R2_tendsto` (Theorem B2, Algorithm 1, $n = 2$)
+- `NelderMeadQuasiconvex.counterexample_three_distinct_limits` (Counterexample 1, both algorithms, unique trajectory + `Tendsto`)
+- `NelderMeadQuasiconvex.counterexample_strictly_quasiconvex` (Counterexample 2, both algorithms, universal over all trajectories + existence + `Tendsto`)
 
 Verified via:
 - `env -C formal lake env lean <path>/NelderMeadQuasiconvex.lean` (exit 0, zero warnings)
-- `python3 tools/lean_check.py --require-compile <path>/NelderMeadQuasiconvex.lean` (exit 0; 213 declarations audited; only standard axioms `propext`, `Classical.choice`, `Quot.sound`)
+- `python3 tools/lean_check.py --require-compile <path>/NelderMeadQuasiconvex.lean` (exit 0; 218 declarations audited; only standard axioms `propext`, `Classical.choice`, `Quot.sound`)
 - `python3 tools/unsolved.py check <submission>.json` and `python3 scripts/verify_submissions.py`

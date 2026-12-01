@@ -878,10 +878,12 @@ def IsAlg2Step {d : ℕ} (f : E → ℝ) (x x' : Fin (d + 2) → E) : Prop :=
 def IsAlg2Seq {d : ℕ} (f : E → ℝ) (S : ℕ → Fin (d + 2) → E) : Prop :=
   IsSorted f (S 0) ∧ ∀ k, IsAlg2Step f (S k) (S (k + 1))
 
-/-- One iteration of Algorithm 1 (Original Nelder–Mead, Galántai 2024, Section 2). -/
+/-- One iteration of Algorithm 1 (Original Nelder–Mead, Galántai 2024, Section 2, p. 2–3).
+    Note that per Galántai (2024), only `m ≠ h` is required (`m` maximizes over `i ≠ h`);
+    `ℓ` may coincide with `m` or `h` when vertex values tie. -/
 def IsAlg1Step {d : ℕ} (f : E → ℝ) (x x' : Fin (d + 2) → E) : Prop :=
   ∃ ℓ m h : Fin (d + 2),
-    ℓ ≠ h ∧ m ≠ h ∧ (1 ≤ d → ℓ ≠ m) ∧
+    m ≠ h ∧
     (∀ i, f (x ℓ) ≤ f (x i)) ∧
     (∀ i, f (x i) ≤ f (x h)) ∧
     (∀ i, i ≠ h → f (x i) ≤ f (x m)) ∧
@@ -1058,7 +1060,7 @@ lemma alg2_tendsto_limits {d : ℕ} {f : E → ℝ} {S : ℕ → Fin (d + 2) →
 lemma alg1_step_le {d : ℕ} {f : E → ℝ} {x x' : Fin (d + 2) → E}
     (hqc : QuasiconvexOn ℝ Set.univ f) (hstep : IsAlg1Step f x x') :
     ∀ i, f (x' i) ≤ f (x i) := by
-  rcases hstep with ⟨ℓ, m, h, _, _, _, hmin, hmax, hm, hbr⟩
+  rcases hstep with ⟨ℓ, m, h, _, hmin, hmax, hm, hbr⟩
   have hupd : ∀ v, f v ≤ f (x h) → ∀ i, f (Function.update x h v i) ≤ f (x i) := by
     intro v hv i
     by_cases hi : i = h
@@ -1315,7 +1317,7 @@ theorem alg1_top_two_eq [CompleteSpace E] {d : ℕ}
     · intro _ _; rfl
   have htail : ∀ k, WorstTailStep (g k) (g (k + 1)) (w k) (w (k + 1)) := by
     intro k
-    rcases hseq (K + k) with ⟨ℓ, m, hk, hℓh, hmh, _, hmin, hmax, hm, hbr⟩
+    rcases hseq (K + k) with ⟨ℓ, m, hk, hmh, hmin, hmax, hm, hbr⟩
     -- Prove `hk = h` because `h` is the unique vertex with `f ≥ L h`.
     have hhk : hk = h := by
       by_contra hne_hk
@@ -1325,6 +1327,12 @@ theorem alg1_top_two_eq [CompleteSpace E] {d : ℕ}
       have h3 : L h ≤ f (S (K + k) h) := hw_ge_L k
       linarith
     rcases hhk.symm with rfl
+    have hℓh : ℓ ≠ h := by
+      intro hEq
+      have h1 : f (S (K + k) h) ≤ f (S (K + k) (emb 0)) := by rw [← hEq]; exact hmin (emb 0)
+      have h2 : f (S (K + k) (emb 0)) ≤ M := hg_le_M k 0
+      have h3 : L h ≤ f (S (K + k) h) := hw_ge_L k
+      linarith
     rcases hemb_surj ℓ hℓh with ⟨iℓ, hiℓ⟩
     rcases hemb_surj m hmh with ⟨im, him⟩
     have hfℓ_lt : f (S (K + k) ℓ) < L h := by rw [← hiℓ]; exact lt_of_le_of_lt (hg_le_M k iℓ) hML
@@ -1363,6 +1371,36 @@ theorem alg1_top_two_eq [CompleteSpace E] {d : ℕ}
       · change S (K + (k + 1)) h = (1 / 2 : ℝ) • (S (K + k) (emb iℓ) + S (K + k) h)
         rw [← add_assoc, hshr h, hiℓ, add_comm]
   exact no_gap_worst_vertex hqc husc hML (hg_le_M 0) hw_ge_L htail
+
+/-- Explicit limit (`Tendsto`) form of Theorem A1 (Algorithm 2, all dimensions `n = d + 1 ≥ 1`). -/
+theorem alg2_last_two_tendsto [CompleteSpace E] {d : ℕ}
+    {f : E → ℝ} {S : ℕ → Fin (d + 2) → E}
+    (hqc : QuasiconvexOn ℝ Set.univ f)
+    (husc : UpperSemicontinuous f)
+    (hbdd : BddBelow (Set.range f))
+    (hseq : IsAlg2Seq f S) :
+    ∃ L : ℝ,
+      Tendsto (fun k => f (S k (Fin.last d).castSucc)) atTop (nhds L) ∧
+      Tendsto (fun k => f (S k (Fin.last (d + 1)))) atTop (nhds L) := by
+  have hlim := (alg2_tendsto_limits hqc hbdd hseq).1
+  have heq := alg2_last_two_eq hqc husc hbdd hseq
+  exact ⟨⨅ k, f (S k (Fin.last (d + 1))), heq ▸ hlim (Fin.last d).castSucc, hlim (Fin.last (d + 1))⟩
+
+/-- Explicit limit (`Tendsto`) form of Theorem A2 (Algorithm 1, all dimensions `n = d + 1 ≥ 1`). -/
+theorem alg1_top_two_tendsto [CompleteSpace E] {d : ℕ}
+    {f : E → ℝ} {S : ℕ → Fin (d + 2) → E}
+    (hqc : QuasiconvexOn ℝ Set.univ f)
+    (husc : UpperSemicontinuous f)
+    (hbdd : BddBelow (Set.range f))
+    (hseq : IsAlg1Seq f S)
+    (h : Fin (d + 2))
+    (hmaxL : ∀ i, (⨅ k, f (S k i)) ≤ (⨅ k, f (S k h))) :
+    ∃ j : Fin (d + 2), j ≠ h ∧ ∃ L : ℝ,
+      Tendsto (fun k => f (S k j)) atTop (nhds L) ∧
+      Tendsto (fun k => f (S k h)) atTop (nhds L) := by
+  have hlim := alg1_tendsto_limits hqc hbdd hseq
+  rcases alg1_top_two_eq hqc husc hbdd hseq h hmaxL with ⟨j, hjne, hjeq⟩
+  exact ⟨j, hjne, ⨅ k, f (S k h), hjeq ▸ hlim j, hlim h⟩
 
 /-! ## Part 5: Theorem B — Full Convergence `f_1^* = f_2^* = f_3^*` for 2-Simplices (Resolving Open Question 2) -/
 
@@ -1650,6 +1688,23 @@ theorem alg2_converges_R2_continuous [CompleteSpace E]
     (⨅ k, f (S k 0)) = (⨅ k, f (S k 1)) ∧ (⨅ k, f (S k 1)) = (⨅ k, f (S k 2)) :=
   alg2_converges_R2 hqc hcont.upperSemicontinuous hbdd hseq
 
+/-- Explicit limit (`Tendsto`) form of Theorem B1 (Algorithm 2 on `ℝ²` / any real Banach space):
+    all three vertex value sequences converge to a common finite limit `L`. -/
+theorem alg2_converges_R2_tendsto [CompleteSpace E]
+    {f : E → ℝ} {S : ℕ → Fin 3 → E}
+    (hqc : QuasiconvexOn ℝ Set.univ f)
+    (husc : UpperSemicontinuous f)
+    (hbdd : BddBelow (Set.range f))
+    (hseq : IsAlg2Seq f S) :
+    ∃ L : ℝ, ∀ i : Fin 3, Tendsto (fun k => f (S k i)) atTop (nhds L) := by
+  have hlim := (alg2_tendsto_limits hqc hbdd hseq).1
+  have ⟨h01, h12⟩ := alg2_converges_R2 hqc husc hbdd hseq
+  refine ⟨⨅ k, f (S k 0), fun i => ?_⟩
+  fin_cases i
+  · exact hlim 0
+  · exact h01 ▸ hlim 1
+  · exact (h01.trans h12) ▸ hlim 2
+
 /-- **Theorem B2 (Algorithm 1 on `ℝ²` / any real Banach space)**:
     If `f : E → ℝ` is quasiconvex, upper semicontinuous, and bounded below, then EVERY
     Algorithm 1 trajectory `S : ℕ → Fin 3 → E` converges to a common limiting function value:
@@ -1720,7 +1775,9 @@ theorem alg1_converges_R2 [CompleteSpace E]
          (f (S (K + k) h) ≤ f xr ∧ f (S (K + k) h) ≤ f xic)) ∧
         ∀ i, S (K + k + 1) i = (1 / 2 : ℝ) • (S (K + k) i + S (K + k) i_min))) := by
     intro k
-    rcases hseq (K + k) with ⟨ℓ, m, h, hℓh, hmh, hℓm, hmin, hmax, hm, hbr⟩
+    rcases hseq (K + k) with ⟨ℓ, m, h, hmh, hmin, hmax, hm, hbr⟩
+    have hlt_k : f (S (K + k) i_min) < L i_max :=
+      lt_of_le_of_lt (hanti i_min (Nat.le_add_right K k)) hfx₀
     have hℓ_eq : ℓ = i_min := by
       by_contra hne
       have hcov : ℓ = i_mid ∨ ℓ = i_max := by
@@ -1733,11 +1790,25 @@ theorem alg1_converges_R2 [CompleteSpace E]
         · rw [hℓ, ← hL_mid]; exact hL_le i_mid (K + k)
         · rw [hℓ]; exact hL_le i_max (K + k)
       have hle_min := hmin i_min
-      have hlt_k : f (S (K + k) i_min) < L i_max :=
-        lt_of_le_of_lt (hanti i_min (Nat.le_add_right K k)) hfx₀
       linarith
-    subst hℓ_eq
-    exact ⟨m, h, hℓh, hmh, hℓm (le_refl 1), hmin, hmax, hm, hbr⟩
+    rcases hℓ_eq.symm with rfl
+    have hℓh : i_min ≠ h := by
+      intro hEq
+      have h1 : L i_max ≤ f (S (K + k) i_max) := hL_le i_max (K + k)
+      have h2 : f (S (K + k) i_max) ≤ f (S (K + k) i_min) := hEq ▸ hmax i_max
+      linarith
+    have hℓm : i_min ≠ m := by
+      intro hEq
+      by_cases h_eq_max : h = i_max
+      · have h1 : L i_max ≤ f (S (K + k) i_mid) := by rw [← hL_mid]; exact hL_le i_mid (K + k)
+        have h2 : f (S (K + k) i_mid) ≤ f (S (K + k) i_min) :=
+          hEq ▸ hm i_mid (by rw [h_eq_max]; exact hmid_ne)
+        linarith
+      · have h1 : L i_max ≤ f (S (K + k) i_max) := hL_le i_max (K + k)
+        have h2 : f (S (K + k) i_max) ≤ f (S (K + k) i_min) :=
+          hEq ▸ hm i_max (Ne.symm h_eq_max)
+        linarith
+    exact ⟨m, h, hℓh, hmh, hℓm, hmin, hmax, hm, hbr⟩
   -- Prove `S (K + k) i_min = x₀` for all `k`.
   have hx0_fix : ∀ k, S (K + k) i_min = x₀ := by
     intro k
@@ -1915,6 +1986,23 @@ theorem alg1_converges_R2_continuous [CompleteSpace E]
     (⨅ k, f (S k 0)) = (⨅ k, f (S k 1)) ∧ (⨅ k, f (S k 1)) = (⨅ k, f (S k 2)) :=
   alg1_converges_R2 hqc hcont.upperSemicontinuous hbdd hseq
 
+/-- Explicit limit (`Tendsto`) form of Theorem B2 (Algorithm 1 on `ℝ²` / any real Banach space):
+    all three vertex value sequences converge to a common finite limit `L`. -/
+theorem alg1_converges_R2_tendsto [CompleteSpace E]
+    {f : E → ℝ} {S : ℕ → Fin 3 → E}
+    (hqc : QuasiconvexOn ℝ Set.univ f)
+    (husc : UpperSemicontinuous f)
+    (hbdd : BddBelow (Set.range f))
+    (hseq : IsAlg1Seq f S) :
+    ∃ L : ℝ, ∀ i : Fin 3, Tendsto (fun k => f (S k i)) atTop (nhds L) := by
+  have hlim := alg1_tendsto_limits hqc hbdd hseq
+  have ⟨h01, h12⟩ := alg1_converges_R2 hqc husc hbdd hseq
+  refine ⟨⨅ k, f (S k 0), fun i => ?_⟩
+  fin_cases i
+  · exact hlim 0
+  · exact h01 ▸ hlim 1
+  · exact (h01.trans h12) ▸ hlim 2
+
 /-! ### Step-Existence Lemmas (Non-Vacuity of Algorithm 1 and Algorithm 2 Trajectories) -/
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
@@ -2040,19 +2128,10 @@ lemma alg1_step_exists {d : ℕ} (f : E → ℝ) (x : Fin (d + 2) → E) :
   let ℓ : Fin (d + 2) := σ 0
   let m : Fin (d + 2) := σ (Fin.last d).castSucc
   let h : Fin (d + 2) := σ (Fin.last (d + 1))
-  have hℓh : ℓ ≠ h := fun heq => by
-    have := σ.injective heq
-    have : (0 : Fin (d + 2)).1 = (Fin.last (d + 1)).1 := congrArg Fin.val this
-    simp at this
   have hmh : m ≠ h := fun heq => by
     have := σ.injective heq
     have : ((Fin.last d).castSucc : Fin (d + 2)).1 = (Fin.last (d + 1)).1 := congrArg Fin.val this
     simp at this
-  have hℓm : 1 ≤ d → ℓ ≠ m := fun hd heq => by
-    have := σ.injective heq
-    have : (0 : Fin (d + 2)).1 = ((Fin.last d).castSucc : Fin (d + 2)).1 := congrArg Fin.val this
-    simp at this
-    omega
   have hmin : ∀ i, f (x ℓ) ≤ f (x i) := fun i => by
     have := hmono (Fin.zero_le (σ.symm i))
     simpa [ℓ, Function.comp] using this
@@ -2073,23 +2152,23 @@ lemma alg1_step_exists {d : ℕ} (f : E → ℝ) (x : Fin (d + 2) → E) :
   let xic := nmInContract x h
   by_cases hlt_r0 : f xr < f (x ℓ)
   · by_cases hlt_er : f xe < f xr
-    · exact ⟨Function.update x h xe, ℓ, m, h, hℓh, hmh, hℓm, hmin, hmax, hm, Or.inr (Or.inl ⟨hlt_r0, hlt_er, rfl⟩)⟩
+    · exact ⟨Function.update x h xe, ℓ, m, h, hmh, hmin, hmax, hm, Or.inr (Or.inl ⟨hlt_r0, hlt_er, rfl⟩)⟩
     · push Not at hlt_er
-      exact ⟨Function.update x h xr, ℓ, m, h, hℓh, hmh, hℓm, hmin, hmax, hm, Or.inr (Or.inr (Or.inl ⟨hlt_r0, hlt_er, rfl⟩))⟩
+      exact ⟨Function.update x h xr, ℓ, m, h, hmh, hmin, hmax, hm, Or.inr (Or.inr (Or.inl ⟨hlt_r0, hlt_er, rfl⟩))⟩
   · push Not at hlt_r0
     by_cases hlt_rm : f xr < f (x m)
-    · exact ⟨Function.update x h xr, ℓ, m, h, hℓh, hmh, hℓm, hmin, hmax, hm, Or.inl ⟨hlt_r0, hlt_rm, rfl⟩⟩
+    · exact ⟨Function.update x h xr, ℓ, m, h, hmh, hmin, hmax, hm, Or.inl ⟨hlt_r0, hlt_rm, rfl⟩⟩
     · push Not at hlt_rm
       by_cases hlt_rh : f xr < f (x h)
       · by_cases hle_oc : f xoc ≤ f xr
-        · exact ⟨Function.update x h xoc, ℓ, m, h, hℓh, hmh, hℓm, hmin, hmax, hm, Or.inr (Or.inr (Or.inr (Or.inl ⟨hlt_rm, hlt_rh, hle_oc, rfl⟩)))⟩
+        · exact ⟨Function.update x h xoc, ℓ, m, h, hmh, hmin, hmax, hm, Or.inr (Or.inr (Or.inr (Or.inl ⟨hlt_rm, hlt_rh, hle_oc, rfl⟩)))⟩
         · push Not at hle_oc
-          exact ⟨fun i => (1 / 2 : ℝ) • (x i + x ℓ), ℓ, m, h, hℓh, hmh, hℓm, hmin, hmax, hm, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨Or.inl ⟨hlt_rm, hlt_rh, hle_oc⟩, fun _ => rfl⟩))))⟩
+          exact ⟨fun i => (1 / 2 : ℝ) • (x i + x ℓ), ℓ, m, h, hmh, hmin, hmax, hm, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨Or.inl ⟨hlt_rm, hlt_rh, hle_oc⟩, fun _ => rfl⟩))))⟩
       · push Not at hlt_rh
         by_cases hlt_ic : f xic < f (x h)
-        · exact ⟨Function.update x h xic, ℓ, m, h, hℓh, hmh, hℓm, hmin, hmax, hm, Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hlt_rh, hlt_ic, rfl⟩))))⟩
+        · exact ⟨Function.update x h xic, ℓ, m, h, hmh, hmin, hmax, hm, Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hlt_rh, hlt_ic, rfl⟩))))⟩
         · push Not at hlt_ic
-          exact ⟨fun i => (1 / 2 : ℝ) • (x i + x ℓ), ℓ, m, h, hℓh, hmh, hℓm, hmin, hmax, hm, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨Or.inr ⟨hlt_rh, hlt_ic⟩, fun _ => rfl⟩))))⟩
+          exact ⟨fun i => (1 / 2 : ℝ) • (x i + x ℓ), ℓ, m, h, hmh, hmin, hmax, hm, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨Or.inr ⟨hlt_rh, hlt_ic⟩, fun _ => rfl⟩))))⟩
 
 /-- For any `f` and initial simplex `S₀`, an infinite Algorithm 1 sequence starting at `S₀` exists. -/
 theorem alg1_seq_exists {d : ℕ} (f : E → ℝ) (S₀ : Fin (d + 2) → E) :
@@ -2364,9 +2443,10 @@ lemma SThree_shrink_eq (k : ℕ) (i : Fin 3) :
     SThree (k + 1) i = (1 / 2 : ℝ) • (SThree k 0 + SThree k i) := by
   fin_cases i <;> ext j <;> fin_cases j <;> simp [SThree, pow_succ']
 
-/-- **Counterexample 1**: `SThree` is a valid trajectory of BOTH Algorithm 2 AND Algorithm 1
-    on the quasiconvex, lower semicontinuous, coercive function `fThree`, starting from a
-    non-degenerate simplex, with three distinct limiting vertex values `0 < 1 < 2`. -/
+/-- **Counterexample 1**: `SThree` is the UNIQUE trajectory of BOTH Algorithm 2 AND Algorithm 1
+    on the quasiconvex, lower semicontinuous, coercive function `fThree` starting from the
+    non-degenerate simplex `SThree 0 = (0, (1/2, 0), (0, 1/2))`, with three distinct limiting
+    vertex values `fThree (S k 0) → 0`, `fThree (S k 1) → 1`, `fThree (S k 2) → 2`. -/
 theorem counterexample_three_distinct_limits :
     QuasiconvexOn ℝ Set.univ fThree ∧
     LowerSemicontinuous fThree ∧
@@ -2375,6 +2455,11 @@ theorem counterexample_three_distinct_limits :
     det2 (SThree 0 1 - SThree 0 0) (SThree 0 2 - SThree 0 0) ≠ 0 ∧
     IsAlg2Seq fThree SThree ∧
     IsAlg1Seq fThree SThree ∧
+    (∀ S, S 0 = SThree 0 → IsAlg2Seq fThree S → S = SThree) ∧
+    (∀ S, S 0 = SThree 0 → IsAlg1Seq fThree S → S = SThree) ∧
+    Tendsto (fun k => fThree (SThree k 0)) atTop (nhds 0) ∧
+    Tendsto (fun k => fThree (SThree k 1)) atTop (nhds 1) ∧
+    Tendsto (fun k => fThree (SThree k 2)) atTop (nhds 2) ∧
     (⨅ k, fThree (SThree k 0)) = 0 ∧
     (⨅ k, fThree (SThree k 1)) = 1 ∧
     (⨅ k, fThree (SThree k 2)) = 2 := by
@@ -2396,14 +2481,114 @@ theorem counterexample_three_distinct_limits :
     intro k
     rcases fThree_SThree k with ⟨h0, h1, h2⟩
     rcases SThree_reflect_inContract k with ⟨hr, hic⟩
-    refine ⟨0, 1, 2, by decide, by decide, fun _ => by decide, ?_, ?_, ?_, ?_⟩
+    refine ⟨0, 1, 2, by decide, ?_, ?_, ?_, ?_⟩
     · intro i; fin_cases i <;> simp_all
     · intro i; fin_cases i <;> simp_all
     · intro i hi; fin_cases i <;> simp_all
     · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨Or.inr ⟨by linarith, by linarith⟩, fun i => ?_⟩))))
       rw [SThree_shrink_eq k i, add_comm]
+  have huniq2 : ∀ S, S 0 = SThree 0 → IsAlg2Seq fThree S → S = SThree := by
+    intro S hS0 hseq
+    funext k
+    induction k with
+    | zero => exact hS0
+    | succ k ih =>
+      have hst := hseq.2 k
+      rw [ih] at hst
+      dsimp only [IsAlg2Step] at hst
+      have hlast2 : Fin.last (1 + 1) = (2 : Fin 3) := rfl
+      have hmid1 : (Fin.last 1).castSucc = (1 : Fin 3) := rfl
+      rw [hlast2, hmid1] at hst
+      rcases fThree_SThree k with ⟨h0, h1, h2⟩
+      rcases SThree_reflect_inContract k with ⟨hr, hic⟩
+      rcases hst with ⟨_, hlt, _⟩ | ⟨hlt, _, _⟩ | ⟨hlt, _, _⟩ | ⟨_, hlt, _, _⟩ | ⟨_, hlt, _⟩ | ⟨_, hshr⟩
+      · linarith
+      · linarith
+      · linarith
+      · linarith
+      · linarith
+      · rcases hshr with ⟨σ, hx', hsort', _⟩
+        have hval : ∀ i : Fin 3, fThree (S (k + 1) i) = fThree (SThree (k + 1) (σ i)) := by
+          intro i; rw [hx' i, ← SThree_shrink_eq k (σ i)]
+        have hσ0 : σ 0 = 0 := by
+          by_contra hne0
+          have hge1 : (1 : ℝ) ≤ fThree (SThree (k + 1) (σ 0)) := by
+            rcases fThree_SThree (k + 1) with ⟨_, ha, hb⟩
+            have hcases : σ 0 = 1 ∨ σ 0 = 2 := by
+              have hlem : ∀ a : Fin 3, a ≠ 0 → a = 1 ∨ a = 2 := by decide
+              exact hlem (σ 0) hne0
+            rcases hcases with h | h <;> rw [h] <;> linarith
+          have hle := hsort' (Fin.zero_le (σ.symm 0))
+          change fThree (S (k + 1) 0) ≤ fThree (S (k + 1) (σ.symm 0)) at hle
+          rw [hval 0, hval (σ.symm 0), Equiv.apply_symm_apply, (fThree_SThree (k + 1)).1] at hle
+          linarith
+        have hσ2 : σ 2 = 2 := by
+          by_contra hne2
+          have hle1 : fThree (SThree (k + 1) (σ 2)) ≤ 1 := by
+            rcases fThree_SThree (k + 1) with ⟨ha, hb, _⟩
+            have hcases : σ 2 = 0 ∨ σ 2 = 1 := by
+              have hlem : ∀ a : Fin 3, a ≠ 2 → a = 0 ∨ a = 1 := by decide
+              exact hlem (σ 2) hne2
+            rcases hcases with h | h <;> rw [h] <;> linarith
+          have hle := hsort' (Fin.le_last (σ.symm 2))
+          change fThree (S (k + 1) (σ.symm 2)) ≤ fThree (S (k + 1) 2) at hle
+          rw [hval (σ.symm 2), Equiv.apply_symm_apply, hval 2, (fThree_SThree (k + 1)).2.2] at hle
+          linarith
+        have hσ1 : σ 1 = 1 := by
+          have h10 : σ 1 ≠ 0 := fun h => absurd (σ.injective (h.trans hσ0.symm)) (by decide)
+          have h12 : σ 1 ≠ 2 := fun h => absurd (σ.injective (h.trans hσ2.symm)) (by decide)
+          have hlem : ∀ a : Fin 3, a ≠ 0 → a ≠ 2 → a = 1 := by decide
+          exact hlem (σ 1) h10 h12
+        funext i
+        rw [hx' i, ← SThree_shrink_eq k (σ i)]
+        fin_cases i
+        · simp [hσ0]
+        · simp [hσ1]
+        · simp [hσ2]
+  have huniq1 : ∀ S, S 0 = SThree 0 → IsAlg1Seq fThree S → S = SThree := by
+    intro S hS0 hseq
+    funext k
+    induction k with
+    | zero => exact hS0
+    | succ k ih =>
+      have hst := hseq k
+      rw [ih] at hst
+      rcases hst with ⟨ℓ, m, h, hmh, hmin, hmax, hm, hbr⟩
+      rcases fThree_SThree k with ⟨h0, h1, h2⟩
+      have hℓ0 : ℓ = 0 := by
+        have hle := hmin 0
+        fin_cases ℓ
+        · rfl
+        · change fThree (SThree k 1) ≤ fThree (SThree k 0) at hle; linarith
+        · change fThree (SThree k 2) ≤ fThree (SThree k 0) at hle; linarith
+      have hh2 : h = 2 := by
+        have hle := hmax 2
+        fin_cases h
+        · change fThree (SThree k 2) ≤ fThree (SThree k 0) at hle; linarith
+        · change fThree (SThree k 2) ≤ fThree (SThree k 1) at hle; linarith
+        · rfl
+      subst hℓ0; subst hh2
+      have hm1 : m = 1 := by
+        have hle := hm 1 (by decide)
+        fin_cases m
+        · change fThree (SThree k 1) ≤ fThree (SThree k 0) at hle; linarith
+        · rfl
+        · exact (hmh rfl).elim
+      subst hm1
+      rcases SThree_reflect_inContract k with ⟨hr, hic⟩
+      rcases hbr with ⟨_, hlt, _⟩ | ⟨hlt, _, _⟩ | ⟨hlt, _, _⟩ | ⟨_, hlt, _, _⟩ | ⟨_, hlt, _⟩ | ⟨_, hshr⟩
+      · linarith
+      · linarith
+      · linarith
+      · linarith
+      · linarith
+      · funext i
+        rw [hshr i, add_comm, ← SThree_shrink_eq k i]
   refine ⟨fThree_quasiconvex, fThree_lsc, fThree_bddBelow, fThree_compact_sublevel,
-    SThree_nondegenerate, halg2, halg1, ?_, ?_, ?_⟩
+    SThree_nondegenerate, halg2, halg1, huniq2, huniq1, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simp [fun k => (fThree_SThree k).1]
+  · simp [fun k => (fThree_SThree k).2.1]
+  · simp [fun k => (fThree_SThree k).2.2]
   · simp [fun k => (fThree_SThree k).1]
   · simp [fun k => (fThree_SThree k).2.1]
   · simp [fun k => (fThree_SThree k).2.2]
@@ -2646,8 +2831,8 @@ lemma isAlg2Seq_fStrict_to_gQuad {S : ℕ → Fin 3 → R2} (hseq : IsAlg2Seq fS
 lemma isAlg1Seq_fStrict_to_gQuad {S : ℕ → Fin 3 → R2} (hseq : IsAlg1Seq fStrict S) :
     IsAlg1Seq gQuad S := by
   intro k
-  rcases hseq k with ⟨ℓ, m, h, hℓh, hmh, hℓm, hmin, hmax, hm, hbr⟩
-  refine ⟨ℓ, m, h, hℓh, hmh, hℓm,
+  rcases hseq k with ⟨ℓ, m, h, hmh, hmin, hmax, hm, hbr⟩
+  refine ⟨ℓ, m, h, hmh,
     fun i => (fStrict_le_iff_gQuad_le _ _).mp (hmin i),
     fun i => (fStrict_le_iff_gQuad_le _ _).mp (hmax i),
     fun i hi => (fStrict_le_iff_gQuad_le _ _).mp (hm i hi), ?_⟩
@@ -2701,8 +2886,14 @@ theorem counterexample_strictly_quasiconvex :
     (∃ S, S 0 = SStrict0 ∧ IsAlg2Seq fStrict S) ∧
     (∃ S, S 0 = SStrict0 ∧ IsAlg1Seq fStrict S) ∧
     (∀ S, S 0 = SStrict0 → IsAlg2Seq fStrict S →
+      Tendsto (fun k => fStrict (S k 0)) atTop (nhds 0) ∧
+      Tendsto (fun k => fStrict (S k 1)) atTop (nhds 1) ∧
+      Tendsto (fun k => fStrict (S k 2)) atTop (nhds 1) ∧
       (⨅ k, fStrict (S k 0)) = 0 ∧ (⨅ k, fStrict (S k 1)) = 1 ∧ (⨅ k, fStrict (S k 2)) = 1) ∧
     (∀ S, S 0 = SStrict0 → IsAlg1Seq fStrict S →
+      Tendsto (fun k => fStrict (S k 0)) atTop (nhds 0) ∧
+      Tendsto (fun k => fStrict (S k 1)) atTop (nhds 1) ∧
+      Tendsto (fun k => fStrict (S k 2)) atTop (nhds 1) ∧
       (⨅ k, fStrict (S k 0)) = 0 ∧ (⨅ k, fStrict (S k 1)) = 1 ∧ (⨅ k, fStrict (S k 2)) = 1) := by
   refine ⟨fStrict_strictly_quasiconvex, fStrict_lsc, fStrict_compact_sublevel, fStrict_unique_min,
     SStrict0_nondegenerate, alg2_seq_exists fStrict SStrict0 fStrict_quasiconvex SStrict0_sorted,
@@ -2805,11 +2996,13 @@ theorem counterexample_strictly_quasiconvex :
       ⟨0, by rintro _ ⟨k, rfl⟩; exact gQuad_nonneg _⟩
     have hbdd_g2 : BddBelow (Set.range (fun k => gQuad (S k 2))) :=
       ⟨0, by rintro _ ⟨k, rfl⟩; exact gQuad_nonneg _⟩
-    refine ⟨hf0, ?_, ?_⟩
-    · simp_rw [hf1_eq]
-      rw [ciInf_const_add 1 hbdd_g1, hg1, add_zero]
-    · simp_rw [hf2_eq]
-      rw [ciInf_const_add 1 hbdd_g2, hg2, add_zero]
+    have hf1 : (⨅ k, fStrict (S k 1)) = 1 := by
+      simp_rw [hf1_eq]; rw [ciInf_const_add 1 hbdd_g1, hg1, add_zero]
+    have hf2 : (⨅ k, fStrict (S k 2)) = 1 := by
+      simp_rw [hf2_eq]; rw [ciInf_const_add 1 hbdd_g2, hg2, add_zero]
+    have hbdd_f : BddBelow (Set.range fStrict) := ⟨0, by rintro _ ⟨x, rfl⟩; exact fStrict_nonneg x⟩
+    have hlim_f := (alg2_tendsto_limits fStrict_quasiconvex hbdd_f hseq).1
+    exact ⟨hf0 ▸ hlim_f 0, hf1 ▸ hlim_f 1, hf2 ▸ hlim_f 2, hf0, hf1, hf2⟩
   · -- Part B: Universal result for Algorithm 1 trajectories starting at `SStrict0`.
     intro S hS0 hseq
     have hinv : ∀ k, S k 0 = 0 ∧ det2 (S k 1) (S k 2) ≠ 0 := by
@@ -2818,7 +3011,7 @@ theorem counterexample_strictly_quasiconvex :
       | zero => rw [hS0]; exact ⟨rfl, by simp [det2, SStrict0]⟩
       | succ k ih =>
         rcases ih with ⟨h0k, hdet⟩
-        rcases hseq k with ⟨ℓ, m, h, hℓh, hmh, hℓm, hmin, _, _, hbr⟩
+        rcases hseq k with ⟨ℓ, m, h, hmh, hmin, hmax, hm, hbr⟩
         have hℓ0 : ℓ = 0 := by
           by_contra hne0
           have hcases : ℓ = 1 ∨ ℓ = 2 := by
@@ -2833,9 +3026,26 @@ theorem counterexample_strictly_quasiconvex :
           rw [h0k] at hle
           linarith
         subst hℓ0
+        have hℓh : (0 : Fin 3) ≠ h := by
+          intro hEq
+          have hlt := fStrict_unique_min (S k 1) (det2_ne_zero_fst_ne_zero hdet)
+          have hle := hmax 1
+          rw [← hEq, h0k] at hle
+          linarith
+        have hℓm : (0 : Fin 3) ≠ m := by
+          intro hEq
+          by_cases hh1 : h = 1
+          · have hlt := fStrict_unique_min (S k 2) (det2_ne_zero_snd_ne_zero hdet)
+            have hle := hm 2 (by rw [hh1]; decide)
+            rw [← hEq, h0k] at hle
+            linarith
+          · have hlt := fStrict_unique_min (S k 1) (det2_ne_zero_fst_ne_zero hdet)
+            have hle := hm 1 (Ne.symm hh1)
+            rw [← hEq, h0k] at hle
+            linarith
         have hmh_cases : (m = 1 ∧ h = 2) ∨ (m = 2 ∧ h = 1) := by
           have hlem : ∀ a b : Fin 3, 0 ≠ b → a ≠ b → 0 ≠ a → (a = 1 ∧ b = 2) ∨ (a = 2 ∧ b = 1) := by decide
-          exact hlem m h hℓh hmh (hℓm (le_refl 1))
+          exact hlem m h hℓh hmh hℓm
         have hupd : ∀ α : ℝ, α ≠ 0 → S (k + 1) = Function.update (S k) h (nmLine (S k) h α) →
             S (k + 1) 0 = 0 ∧ det2 (S (k + 1) 1) (S (k + 1) 2) ≠ 0 := by
           intro α hα hup
@@ -2878,11 +3088,13 @@ theorem counterexample_strictly_quasiconvex :
       ⟨0, by rintro _ ⟨k, rfl⟩; exact gQuad_nonneg _⟩
     have hbdd_g2 : BddBelow (Set.range (fun k => gQuad (S k 2))) :=
       ⟨0, by rintro _ ⟨k, rfl⟩; exact gQuad_nonneg _⟩
-    refine ⟨hf0, ?_, ?_⟩
-    · simp_rw [hf1_eq]
-      rw [ciInf_const_add 1 hbdd_g1, hg1, add_zero]
-    · simp_rw [hf2_eq]
-      rw [ciInf_const_add 1 hbdd_g2, hg2, add_zero]
+    have hf1 : (⨅ k, fStrict (S k 1)) = 1 := by
+      simp_rw [hf1_eq]; rw [ciInf_const_add 1 hbdd_g1, hg1, add_zero]
+    have hf2 : (⨅ k, fStrict (S k 2)) = 1 := by
+      simp_rw [hf2_eq]; rw [ciInf_const_add 1 hbdd_g2, hg2, add_zero]
+    have hbdd_f : BddBelow (Set.range fStrict) := ⟨0, by rintro _ ⟨x, rfl⟩; exact fStrict_nonneg x⟩
+    have hlim_f := alg1_tendsto_limits fStrict_quasiconvex hbdd_f hseq
+    exact ⟨hf0 ▸ hlim_f 0, hf1 ▸ hlim_f 1, hf2 ▸ hlim_f 2, hf0, hf1, hf2⟩
 
 end Counterexamples
 
