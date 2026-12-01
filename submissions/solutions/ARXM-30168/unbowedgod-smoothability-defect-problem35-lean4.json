@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30168",
+  "contribution_type": "solution",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "Claude Opus 5.5 (claude-opus-5-5)",
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Answers the explicit question of Problem XXXV of arXiv:2307.08777 (can the smoothability defect exceed the degree?) affirmatively in Lean 4.36.0, standard axioms only. Over every infinite field, hence every algebraically closed field of any characteristic, there is a local algebra of degree 28 with m^3=0 such that every smoothable finite algebra surjecting onto it has degree at least 57, so delta >= 29 > 28. The defect is also proved finite for these algebras (no vacuity) and to grow at least quadratically: degree d=3m+1 reaches floor(m(2m+1)/3)-d, so delta is not bounded by any multiple of the degree. Smoothability is formalized as existence of a finite flat k[[t]]-algebra with geometrically reduced generic fibre and the given special fibre (section 2.9 of the source). Scope: settles the yes/no question and gives a lower bound; it does not determine delta in general, gives no explicit structure constants, and does not touch Problem XXXVI. The method is a parameter count in the style of generic border rank bounds, which is standard; no published answer to the question was found.",
+  "date": "2026-11-30",
+  "references": [
+    "https://arxiv.org/abs/2307.08777",
+    "https://arxiv.org/abs/1703.02770"
+  ],
+  "artifact_file": "artifacts/unbowedgod-smoothability-defect-problem35-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-smoothability-defect-problem35-lean4/Solution.lean"
+}
