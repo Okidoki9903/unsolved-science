@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21807",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Kucharz Question 2: can every smooth map from a compact connected nonsingular real algebraic n-fold, n odd, to the n-sphere be approximated by regular maps?",
+  "spec_issue": {
+    "loophole": "The catalog entry is generic (and filed under Number Theory), while the paper poses 12 separate questions. Question 2 (Section 2) is open for every odd n except n=1, with a proved dichotomy from [11, Theorem 1.8] when X is orientable.",
+    "proposed_fix": "Address Question 2. Let X be a compact connected nonsingular real algebraic variety of odd dimension n≥3. Decide whether the regular maps from X to the unit n-sphere are dense in the space of smooth maps with the smooth topology. Success is a proof of density for all such X, or a specific X with a smooth map that is not a limit of regular maps. For orientable X, showing that every even-degree map is approximable settles nothing, since both branches of the known dichotomy already contain those maps. The deciding test is whether some regular map from X to the n-sphere has odd topological degree, which rules out the even-degree branch; non-orientable X is not covered by the dichotomy at all."
+  },
+  "artifact_file": "artifacts/davegoldblatt-odd-sphere-regular-approximation-degree-parity/source_check.py",
+  "references": [
+    "https://doi.org/10.22199/issn.0717-6279-5278",
+    "https://www.revistaproyecciones.cl/index.php/proyecciones/article/download/5278/4006"
+  ]
+}

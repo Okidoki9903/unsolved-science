@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21793",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Theorem 3.1: two compact-valued multimaps on a Banach space obeying an enriched interpolative Kannan inequality off their fixed-point sets share a fixed point.",
+  "spec_issue": {
+    "loophole": "The catalog labels the paper an open frontier, but it states and proves fixed-point theorems written to answer earlier questions. Theorem 3.1 (Section 3) is a proved result, and the excerpt poses no residual open question.",
+    "proposed_fix": "Reproduce Theorem 3.1. Let X be a Banach space with d(x,y)=||x-y||, and let Φ,Ψ: X→BC(X) have compact values. Assume single constants k≥0, σ in [0,1), A in (0,1) such that H(kx+Φx, ky+Ψy) ≤ σ·D(x,Φx)^A·D(y,Ψy)^(1-A) for all x outside Fix(Φ) and all y outside Fix(Ψ), with H and D as in the paper. Success is a complete proof that the pair has a common fixed point (the paper's CFP), not a new open claim. In Example 3.3, Φx={x,x+3} for x≥3, so every such x is a fixed point and D(x,Φx)=0. If the inequality were demanded for all x,y, it would force ky+Ψy to equal {(k+1)x,(k+1)x+3} for every x≥3, which is impossible since these sets differ; the restriction to non-fixed points is therefore scope-critical."
+  },
+  "artifact_file": "artifacts/davegoldblatt-enriched-interpolative-kannan-pair-common-fixed-point/source_check.py",
+  "references": [
+    "https://doi.org/10.24193/fpt-ro.2025.2.08",
+    "https://www.math.ubbcluj.ro/~nodeacj/download.php?f=252-deb-23-0139-final-fin.pdf"
+  ]
+}

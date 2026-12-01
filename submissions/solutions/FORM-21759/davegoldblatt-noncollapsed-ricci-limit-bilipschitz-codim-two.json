@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21759",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Naber's Open Problem 2.2: is a noncollapsed Ricci limit space bi-Lipschitz to a manifold off a codimension-two set?",
+  "spec_issue": {
+    "loophole": "The catalog entry names no problem at all, only the survey title. The paper states several distinct items; Open Problem 2.2 (p. 3) is a specific bi-Lipschitz question, separate from the homeomorphic-manifold Conjecture 2.4 on the same page.",
+    "proposed_fix": "Following Open Problem 2.2 (p. 3): let pointed Riemannian n-manifolds (M_i, g_i, p_i) converge to (X, d, p) with Ric_i >= -lambda and Vol(B_1(p_i)) > v > 0. Decide whether there is a subset of X of codimension two outside of which X is bi-Lipschitz to a manifold. Success is a proof under exactly these two hypotheses, or a limit space satisfying them for which no such subset exists. A topological answer does not meet the criterion. In Example 2.3 (Colding–Naber [7]) the limit space X is homeomorphic to R^n and every tangent cone is R^n. Yet no homeomorphism of B_1(p) onto its image that is harmonic or a collection of distance functions is bi-Lipschitz. A homeomorphism to a manifold off a codimension-two set, or a chart of that type on a ball around such a point, therefore does not supply the bi-Lipschitz structure the question asks for. The example is a single distinguished point and does not settle the question either way."
+  },
+  "artifact_file": "artifacts/davegoldblatt-noncollapsed-ricci-limit-bilipschitz-codim-two/source_check.py",
+  "references": [
+    "https://doi.org/10.3842/sigma.2020.104",
+    "https://arxiv.org/pdf/2010.10031"
+  ]
+}

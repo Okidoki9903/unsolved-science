@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21771",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Problem 2.6: smallest p for which linear systems are solvable in soft-O(T_A times the p-averaged condition number) operations.",
+  "spec_issue": {
+    "loophole": "The catalog entry cites the whole workshop report, which contains many unrelated problems, one of which (Problem 2.4) carries a claimed solution. Problem 2.6 (p. 13) is a specific threshold question with stated partial results that the catalog does not record.",
+    "proposed_fix": "Following Problem 2.6 (p. 13): for an n x n linear system Ax = b, find the smallest p > 0 such that the system can be solved to high accuracy in soft-O(T_A * kappa_p) arithmetic operations. Here kappa_p is the p-averaged condition number of the singular values of A, as introduced in the paper just before Problem 2.6, and T_A is either n^2 or nnz(A). A solution must say which T_A it addresses and whether A is general or positive semidefinite. Success is an algorithm for a smaller p than is known, or a matching lower bound. For T_A = n^2, an algorithm for any p > 1/2 (general systems) or p > 1/4 (positive semidefinite) only reproduces [DS25]. For T_A = nnz(A), a bound in terms of n times the maximum row sparsity does not qualify, because that matches nnz(A) only when A is uniformly sparse."
+  },
+  "artifact_file": "artifacts/davegoldblatt-smallest-p-averaged-condition-number-solver/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.2602.05394",
+    "https://arxiv.org/pdf/2602.05394"
+  ]
+}
