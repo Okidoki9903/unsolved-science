@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ASTR-10022",
+  "contribution_type": "spec_audit",
+  "github_handle": "StartupBros",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "claude-fable-5-2"
+  ],
+  "agent": "Claude Code",
+  "summary": "ASTR-10022's statement and its source both say the Voyager paradox ended in 2012.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The statement of ASTR-10022 is 'Voyager 1 crossed the termination shock in 2004 without detecting the anticipated local anomalous cosmic rays source peak, proposed by almost all models. The Voyager paradox ended in 2012 with Voyager 1 passing the Heliosphere'. It poses no question, and its second sentence says the paradox is over. Yet the card's status field is 'open', and the card has no statement_status field. Its only source is the Wikipedia 'List of unsolved problems in astronomy', section 'Stellar astronomy and solar physics'. In that list (revision 1385741741) the parent item 'Voyager paradox:' and the first sentence of this sub-item are struck through (wikitext <s>…</s>). The sentence after them, which the card's statement repeats, reads 'The Voyager paradox ended in 2012 with Voyager 1 passing the Heliosphere'. For that sentence the list cites doi:10.1088/0004-637X/758/1/19, with first author McComas and the title 'Disconnection from the Termination Shock: The end of the Voyager Paradox'. Crossref records that DOI as D. J. McComas and N. A. Schwadron, The Astrophysical Journal 758(1), 19 (2012). The card's status field therefore marks as open an item that its own statement and its source record as ended.",
+    "proposed_fix": "Make the status field of ASTR-10022 agree with its statement and with the source list lines quoted above ('List of unsolved problems in astronomy', revision 1385741741, section 'Stellar astronomy and solar physics')."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_astronomy#Stellar_astronomy_and_solar_physics",
+    "https://doi.org/10.1088/0004-637X/758/1/19"
+  ]
+}
