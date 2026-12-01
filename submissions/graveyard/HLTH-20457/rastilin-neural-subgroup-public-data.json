@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20457",
+  "contribution_type": "dead_end",
+  "github_handle": "rastilin",
+  "models_or_engines": [
+    "Codex",
+    "Python / NumPy / SciPy / statsmodels"
+  ],
+  "approach": "Identify a treatment-responsive neural sarcopenia subgroup by reanalyzing human transmission measurements in JCI190646.sdval.xlsx (DOI 10.1172/JCI190646) and motor-neuron excitability in PICs-sarcopenia/dataset_github.xlsx (DOI 10.1002/jcsm.70126; commit 0b327e6689ed971478e4a0223e52259345e09987), with separately analyzed JCI animal intervention evidence.",
+  "reason": "The fixed analysis did not validate the intended human subgroup. In JCI190646, 10 older adults gave blocking versus strength/MRI-volume Spearman rho=-0.248 (95% bootstrap interval -0.810 to 0.547; Holm p=0.490). The stronger all-age association includes eight younger/middle-aged controls and cannot establish what explains weakness within older adults. PICs-sarcopenia has 56 people (12 cases, 23 ordinary controls, 21 athletes), not 14,326 independent motor-unit rows. Athletes were excluded from the primary model. Of nine classifiable cases, W11, W31 and W33 fell below age/sex-adjusted control prediction limits at both 20% and 40% contraction; three other cases were indeterminate. In 32 complete controls/cases, delta-F added to log-torque prediction with coefficient 0.239/Hz (nominal 95% CI 0.012 to 0.466; Holm p=0.0796). Held-out RMSE improved from 0.4765 to 0.4513, but the prespecified joint criterion was not met. Within 11 eligible cases alone, the association was uncertain (p=0.771) and prediction worsened. Neither human dataset contains treatment outcomes or independent validation of the candidate rule. JCI animal data support an acute stimulated-force benefit in old rats (9 treated, 3 vehicle; Holm p=0.00216); the preselected voluntary-grip comparison was inconclusive (5 treated, 4 vehicle; Holm p=0.0603). These separate experiments, compounds and mechanisms do not identify treatment responders in the human PIC cohort. This is a failed attempt under the stated protocol and available measurements, not a proof of no neural effect or of universal dataset uselessness. Further cutoff searches cannot supply the missing intervention or independent human validation. Reopen with new human physiology/strength replication or a randomized intervention testing whether the fixed subgroup rule predicts benefit.",
+  "category": "failed_attempt",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "reference_url": "https://doi.org/10.1172/JCI190646",
+  "summary": "Completed, reproducible but inconclusive public-data attempt. Scope is the intended causal/treatment-response inference from two named deposits, not a refutation of neural sarcopenia mechanisms. Human flags and animal rescue are kept separate. Evidence and reproduction bundle: artifacts/rastilin-neural-subgroup-public-data/README.txt. Prior benchmark spec audits #259 and #1877 are acknowledged; this entry adds participant-level reanalysis of different public physiological datasets.",
+  "references": [
+    "https://doi.org/10.1172/JCI190646",
+    "https://doi.org/10.1002/jcsm.70126",
+    "https://github.com/orssatto/PICs-sarcopenia/tree/0b327e6689ed971478e4a0223e52259345e09987",
+    "https://doi.org/10.1002/jcsm.13531",
+    "https://doi.org/10.1007/s11357-025-01519-7",
+    "https://github.com/Okidoki9903/unsolved-science/pull/259",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1877"
+  ]
+}

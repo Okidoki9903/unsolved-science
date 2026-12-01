@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "date": "2026-12-02",
+  "scope": "Two separate exploratory human physiological subgroup analyses, plus a reanalysis of public junction-treatment animal data.",
+  "prior_information": "Published findings, workbook schemas, example values, group counts and missingness were inspected during planning. This is a frozen prospective analysis specification for our reanalysis, not blinded discovery or external preregistration.",
+  "seed": 204572,
+  "bootstrap_replicates": 10000,
+  "permutation_replicates": 99999,
+  "inputs": {
+    "jci": "10.1172/JCI190646",
+    "pics": "10.1002/jcsm.70126",
+    "pics_commit": "0b327e6689ed971478e4a0223e52259345e09987",
+    "counterevidence": "10.1002/jcsm.13531",
+    "excitability_intervention_context": "10.1007/s11357-025-01519-7"
+  },
+  "inference": {
+    "human_family": "Holm across older-only blocking-strength Spearman and PIC primary adjusted deltaf coefficient; two-sided alpha .05",
+    "animal_strength_family": "Holm across old-rat acute force change and baseline-adjusted mean on-treatment grip strength; two-sided alpha .05",
+    "other_comparisons": "Descriptive exploratory intervals and unadjusted p values, explicitly identified.",
+    "ols": "HC3 covariance, Student t reference with residual degrees of freedom.",
+    "bootstrap": "Percentile 95% intervals; independent participants/animals, never motor units as independent people.",
+    "missingness": "No imputation. Record every excluded participant/comparison. Keep no observed blocking distinct from no dysfunction."
+  },
+  "transmission": {
+    "expected": {
+      "old": 10,
+      "adult": 8
+    },
+    "join": "Recompute quality = relative isokinetic strength * bodyweight / quadriceps MRI volume. Require unique match to Figure 1 e and f at 4 decimal places; cross-check Figure 1 b/c/d group membership. Ambiguous joins remain unresolved and excluded only from linked analyses.",
+    "candidate": "Published weak older label AND observed percentage of synapses with blocking > 0. This is a co-occurrence flag, not causal diagnosis or validated cutoff.",
+    "primary": "All older participants: Spearman(blocking_percent, strength_per_volume). Two-sided Monte Carlo permutation p on ranks; 10000 participant bootstrap CI; leave-one-participant-out coefficients.",
+    "secondary": "Jitter vs quality; blocking vs SPPB, stair climb power and four-square time; nine weak older participants only. Published all-age comparison separately labelled.",
+    "zero_stair_power": "Retain zero: source explicitly says unable to perform, not missing.",
+    "age_discrepancy": "Retain deposited individual ages; flag disagreement with prose range if present.",
+    "stop": "No validated subtype, clinical prevalence, or human treatment prediction from n=10."
+  },
+  "excitability": {
+    "expected_groups": {
+      "Control": 23,
+      "Sarcopenia": 12,
+      "Athlete": 21
+    },
+    "unit_key": [
+      "participant",
+      "intensity",
+      "contraction",
+      "mu_id"
+    ],
+    "duplicates": "Exclude all rows belonging to a nonunique unit key from primary; retained-as-deposited sensitivity, no silent collapse.",
+    "primary_metric": "Within participant/intensity/contraction, mean of finite deltaf where 0 <= recruitment_threshold <= 20; then equally weight valid contraction means. Require >=2 valid contractions for each intensity.",
+    "primary_intensity": "i20%",
+    "confirmation_intensity": "i40%",
+    "exploratory_intensity": "i60%",
+    "metadata": "Require repeated clinical fields consistent within participant; do not average conflicts. Primary clinical outcome force converted with authors' constant ((226.8/(20*5*5000))*1000)*9.81*0.1405; leg_mass = right_leg_smm + left_leg_smm.",
+    "reference_model": "At each of 20% and 40%, controls with eligible data only: deltaf ~ intercept + age + male. Lower individual prediction bound = prediction - t_.95,df * residual_sd * sqrt(1+x'(X'X)^-1 x). For control display, exclude that participant from reference fit.",
+    "reference_support": "No candidate classification if age outside min/max same-sex eligible controls at either intensity, missing intensity, rank-deficient reference, or absent same-sex controls.",
+    "candidate": "Source Sarcopenia label AND deltaf below lower reference bound at BOTH 20% and 40%; otherwise not flagged, with indeterminate separate. Values equality to bound are not low. Control/athlete low flags reported separately, not relabelled sarcopenia.",
+    "reference_bootstrap": "Resample controls within sex, with the same participant draws across intensities. Refit both reference models; 10000 draws. Apply original reference support; report valid resamples, bound intervals and fraction satisfying BOTH limits, not a new threshold on bootstrap probability.",
+    "primary_model": "Control+Sarcopenia complete participants: log(torque_Nm) ~ intercept + age + male + log(bilateral_leg_mass_kg) + deltaf_i20. No group label, athletes, or outcome-based model selection.",
+    "incremental_value": "Compare primary model with identical base model excluding deltaf, same participants, exact leave-one-participant-out log-torque RMSE. Positive additional evidence requires positive adjusted coefficient surviving human-family Holm AND lower full-model held-out RMSE.",
+    "sensitivities": [
+      "retain duplicate keys as deposited",
+      "use deltaf_i40",
+      "use deltaf_i60 exploratory",
+      "add mean recruitment threshold at primary intensity",
+      "exclude participants outside same-sex primary control age range",
+      "repeat association within Sarcopenia cases only, descriptive if estimable"
+    ],
+    "secondary_outcomes": "5-times sit-to-stand power/bodymass and four-square step time using same covariates; exploratory. Avoid grip/gait classification as an independent validation outcome."
+  },
+  "animals": {
+    "rat_acute": "Figure 5 e old drug n=9 versus old vehicle n=3. Primary outcome after-minus-baseline stimulated-force AUC (g*s); Welch two-sided t CI and p. Percent change sensitivity. Adult drug n=3 descriptive only.",
+    "rat_grip": "Figure 5 f drug n=5 versus vehicle n=4. Primary mean(day4,day7) grip g/gBW ~ intercept + baseline + treatment, HC3 t. Both on-treatment days required. Day8 baseline-adjusted washout separate; day4 and day7 descriptive.",
+    "rat_robustness": "Leave-one-animal-out primary effect estimates; preserve group size and pairing; do not claim randomized inference unless allocation verified. Do not select favorable day/dose.",
+    "mouse_rns": "Supplementary Figure 7 a, randomized old drug vs vehicle. Primary mechanistic outcome post-dose 50Hz signed CMAP change metric ~ intercept + baseline_50Hz + treatment, HC3 t. Verify sign from methods; positive movement toward zero from negative decrement means improvement. Jitter and blocking after treatment supporting Welch comparisons; sex-adjusted RNS sensitivity.",
+    "cross_experiment_linkage": "No linking rat baseline SFEMG to strength response across sheets without explicit verified IDs. No pooling species, compounds, or experiments.",
+    "excitability_context": "5-HT2C animal study evaluated from publication and supplement only; no new quantitative reanalysis or human efficacy claim."
+  },
+  "deliverables": [
+    "candidate and participant tables with source-cell provenance",
+    "statistical tables, bootstrap arrays and sensitivity results",
+    "source and run manifests",
+    "standalone PNG/PDF figures",
+    "assessment and reproduction instructions",
+    "meaningful numerical and data-integrity tests"
+  ],
+  "stop_rule": "One specified analysis and named sensitivities. No discovery expansion, new thresholds chosen after results, inferred real identities, external contact or treatment administration. Null/inconclusive results are retained."
+}
