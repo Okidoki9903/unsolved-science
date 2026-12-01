@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21940",
+  "contribution_type": "solution",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Answers the question that closes the source (De Koninck and Kátai 2021): for M = diag(m_1,…,m_k) with |m_j| > 1 and a complete residue system A containing 0, is the condition gcd of the j-th coordinates of A = 1 for every j sufficient for (A, M) to be a just touching covering system (JTCS)? No. Lean proves that for every k ≥ 2 and every such M there is an A satisfying all the gcd conditions that is not a JTCS, in the source's own sense (overlaps of integer translates of H have Lebesgue measure 0) and in the arithmetic sense (Γ − Γ ≠ Z^k). If some |m_j| ≥ 3 the digits can even generate Z^k as a group, and the failure persists under the source's hypothesis of distinct eigenvalues |λ_1| > … > |λ_k| > 1. Example: M = diag(3,2), A = {(0,0),(1,0),(2,1),(0,3),(1,3),(2,4)}. For product digit sets the one-dimensional representations combine, so with the source's Theorem A the condition is sufficient there. Scope: the yes/no question is settled; no new complete characterisation is given. The mechanism is an instance of the quasi-product form known from Lagarias and Wang (1997); no earlier answer to this question was found.",
+  "artifact_file": "artifacts/unbowedgod-jtcs-gcd-condition-refuted-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-jtcs-gcd-condition-refuted-lean4/JustTouching.lean",
+  "references": [
+    "https://doi.org/10.71352/ac.52.093",
+    "https://ac.inf.elte.hu/Vol_052_2021/doi/093_52.pdf",
+    "https://arxiv.org/abs/1203.0758"
+  ],
+  "payload": {
+    "source_question": "De Koninck and Kátai, Annales Univ. Sci. Budapest., Sect. Comp. 52 (2021), p. 95: GCD of the j-th coordinates equal to 1 for each j. 'The question is: Is this condition sufficient?'",
+    "answer": "No, for every dimension k >= 2 and every diagonal M with |m_j| > 1.",
+    "example": "M = diag(3,2), A = {(0,0),(1,0),(2,1),(0,3),(1,3),(2,4)}; (0,1) is not in Γ - Γ although A generates Z^2.",
+    "theorems": [
+      "JustTouching.gcd_condition_never_sufficient",
+      "JustTouching.generating_not_sufficient",
+      "JustTouching.question_answer",
+      "JustTouching.question_answer_distinct_eigenvalues",
+      "JustTouching.smallest_instance",
+      "JustTouching.product_digits_suffice"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-21940/artifacts/unbowedgod-jtcs-gcd-condition-refuted-lean4/JustTouching.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
