@@ -27,7 +27,7 @@ Both grids are now exactly classified, apart from one cell:
 - **κ = 0.1:** all 2,401 points. 1,761 converge linearly (10 of them need history 2–4) and 640 cycle.
 - **κ = 0.01:** 2,400 of 2,401 points. 1,721 converge linearly (8 need history 2–4) and 679 cycle.
 
-The remaining cell, (196/625, 24/25), has numerical margins of about −10⁻⁵ on both sides. **This does not settle Open
+The remaining cell, (196/625, 24/25), sits numerically on the boundary. History-h Lyapunov margins stay at about −7·10⁻⁶ for h = 6, 8, 10 at ρ = 0.999999. Any-dimension cycle margins approach 0 near K = 30–31 (−1.4·10⁻⁶) and grow again for larger K (`last_point_h.py`, `last_point_h.out`). Neither side certifies. **This does not settle Open
 problem 2 in general:** it covers two κ values on one grid resolution, and the boundary curve itself is not covered.
 
 ## Certificates (all checked with `fractions.Fraction` only: no floating point, no numpy at check time)
