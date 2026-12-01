@@ -869,6 +869,7 @@ function renderLeaderboard() {
           <span class="podium-handle">@${esc(c.handle)}</span>
           <span class="podium-sub">${esc(lbSubtitle(c))}</span>
           <span class="podium-badge">${esc(c.badge)}</span>
+          ${credibilityTierBadge(c.highest_tier)}
           <span class="podium-points"><strong>${c.points.toLocaleString()}</strong> pts</span>
         </button>
       `).join("")}
@@ -884,30 +885,6 @@ function renderLeaderboard() {
     <div class="vf-filters" role="toolbar" aria-label="Leaderboard tier filter">
       ${[[0, "All tiers"], [2, "T2+ only"], [4, "T4+ only"]].map(([rank, lbl]) =>
         `<button type="button" class="vf-chip${minTier === rank ? " is-on" : ""}" aria-pressed="${minTier === rank}" onclick="setLbMinTier(${rank})">${esc(lbl)}</button>`).join("")}
-    </div>
-    <div class="lb-gallery" role="list" aria-label="Contributors">
-      ${sorted.filter(c => !c.reference).map((c, idx) => {
-        const refutedVal = typeof c.refuted_count === "number" ? c.refuted_count.toLocaleString() : "—";
-        const tBadge = credibilityTierBadge(c.highest_tier);
-        return `
-        <article class="lb-card" role="listitem" tabindex="0" onclick="openProfileModal('${esc(c.handle)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProfileModal('${esc(c.handle)}')}">
-          <div class="lb-card-head">
-            <span class="lb-card-rank">#${idx + 1}</span>
-            ${lbAvatar(c, 42)}
-            <div class="lb-card-id">
-              <div class="lb-handle">@${esc(c.handle)}</div>
-              <div class="lb-sub">${esc(c.badge || lbSubtitle(c))}</div>
-            </div>
-          </div>
-          ${tBadge ? `<div class="lb-card-tier">${tBadge}</div>` : ""}
-          <dl class="lb-card-metrics">
-            <div class="lb-metric"><dt>Score</dt><dd>${c.points.toLocaleString()}</dd></div>
-            <div class="lb-metric"><dt>Verified</dt><dd>${c.solved_count}</dd></div>
-            <div class="lb-metric"><dt>Milestones</dt><dd>${c.milestones_verified}</dd></div>
-            <div class="lb-metric"><dt>Refuted</dt><dd>${refutedVal}</dd></div>
-          </dl>
-        </article>`;
-      }).join("")}
     </div>
     <div class="lb-wrap">
       <table class="lb-table lb-rich">
