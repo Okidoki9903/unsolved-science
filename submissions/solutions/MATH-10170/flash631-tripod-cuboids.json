@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10170",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "models_or_engines": ["Codex", "Python cuboid expansion and width search"],
+  "agent": "Codex",
+  "summary": "A family of 1,882 pairwise 2-comparable open cuboids gives a tripod packing growth exponent strictly above 1.55902934. The construction extends 134 cuboids of Shuma Sato's previously reported family and changes the elementary interval widths. An integer verifier checks all 1,770,021 pairs in each layout, then bounds the two volume-power sums on opposite sides of one at the same rational exponent.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/flash631-tripod-cuboids/README.md",
+  "reduction": {
+    "target": "The volume-power criterion of Gowers and Long for a finite family of 2-comparable open cuboids",
+    "argument": "Let rho_3 be the supremum of log f(n)/log n for n >= 2, where f(n) is the maximum grid tripod packing size. A packing of integer centers is equivalent to a pairwise 2-comparable set. For the open cuboids, the checker verifies separation in one common direction on at least two axes for every pair. With v_B the normalized cuboid volumes, F(a) = sum_B v_B^a decreases continuously to zero. Integer square-root and multiplication enclosures prove F(2285561183166/2^42) > 1 for the modified family and F(2285561183166/2^42) < 1 for Sato's pinned original. Its unique root F(a_*) = 1 for the modified family lies above the test exponent. Lemma 3.3 of Gowers and Long gives rho_3 >= 3a_* > 1.55902934. The exact growth exponent remains open."
+  },
+  "references": [
+    "https://arxiv.org/pdf/1609.08688",
+    "https://hexagonmath.org/pdf/2611.01237v3",
+    "https://github.com/aomussi/ai-math-open-problems/blob/ec547e4bd7301927a3208579792f146a16aac306/results/green-problem-88/certificate/boxes-1882.json",
+    "https://doi.org/10.1007/s00454-018-0012-2"
+  ]
+}
