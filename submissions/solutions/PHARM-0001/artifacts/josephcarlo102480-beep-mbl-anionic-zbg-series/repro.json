@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHARM-0001",
+  "title": "Anionic zinc-binding-group series for NDM-1 / VIM-2 designed to avoid the hERG pharmacophore",
+  "entrypoint": {
+    "script": "screen.py",
+    "command": "python3 screen.py && python3 geometry.py",
+    "expected_runtime_minutes": 2
+  },
+  "environment": {
+    "python": "3.13",
+    "requirements": "requirements.txt",
+    "hardware": "CPU only (no GPU required)"
+  },
+  "random_seed": 20261201,
+  "deterministic_notes": "screen.py and geometry.py are fully deterministic given the shipped CSV snapshots and seed 20261201 (RDKit ETKDGv3 randomSeed, scikit-learn random_state, StratifiedKFold shuffle seed all set). The only network call at screen time is the PubChem PUG REST InChIKey novelty lookup, whose result is recorded per candidate in screen_results.json; fetch_chembl.py re-downloads the ChEMBL snapshots and is not part of the deterministic path because ChEMBL is updated over time.",
+  "datasets": [
+    {
+      "name": "ChEMBL hERG (CHEMBL240) IC50 activities, snapshot 2026-12-01",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL240&standard_type=IC50",
+      "sha256": "6aa43b61cf991882ffe12e5c53db9fc7e609db5b5d8c4259abe9135e336b53f0",
+      "version": "snapshot 2026-12-01 (ChEMBL 35 API)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "name": "ChEMBL metallo-beta-lactamase activities (NDM-1 CHEMBL5465386, VIM-2 CHEMBL5798, IMP-1 CHEMBL3562178), snapshot 2026-12-01",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL5465386&standard_type=IC50",
+      "sha256": "f687cbb14540ae8bffd90e6a8df9c6912fa9da01ecf32f64f6461b5a27430561",
+      "version": "snapshot 2026-12-01 (ChEMBL 35 API)",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "screen.py",
+      "sha256": "d7769aa6a58d2f84b2e0617237da93844bd640c2be6fcf8c4587d7e9cef8de68"
+    },
+    {
+      "path": "enumerate_lib.py",
+      "sha256": "31af08fae9387134fd80d235d70148aad7deb0ad0de1935baff937dc19708c2d"
+    },
+    {
+      "path": "geometry.py",
+      "sha256": "d3e2a039f6d760b26c83b9b844c0bd0b71ed36a8269fb84009ad104b42f3d70e"
+    },
+    {
+      "path": "fetch_chembl.py",
+      "sha256": "0db197c0f116f263c3fd68c304b7071c27726d5fcfa93a7ef622a236dbc26930"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "fb9653604fab265a4ccb1fe0e27acd59c660ba0be13cc910f7e18bda155707df"
+    },
+    {
+      "path": "candidates.smi",
+      "sha256": "27d6c9fbfa215b953c4b76630d5d85a9f5c0a9a50eef4d728b04ad74bd220ee0"
+    },
+    {
+      "path": "candidates.csv",
+      "sha256": "9662aa28ceb5a98ba60295e19a3ffc3db6da909607994f459201ab5ba8f10ce6"
+    },
+    {
+      "path": "screen_results.json",
+      "sha256": "5d143cc97dd84894e2f092df3f9789da38a5e46abb0a6386daf79e5aa93e61d9"
+    },
+    {
+      "path": "geometry_results.json",
+      "sha256": "a7b8b8af2ee1edb25689eef10821338373d5c4da1c3c12cbe80bf26646525434"
+    },
+    {
+      "path": "herg_chembl240_ic50.csv",
+      "sha256": "6aa43b61cf991882ffe12e5c53db9fc7e609db5b5d8c4259abe9135e336b53f0"
+    },
+    {
+      "path": "mbl_actives.csv",
+      "sha256": "f687cbb14540ae8bffd90e6a8df9c6912fa9da01ecf32f64f6461b5a27430561"
+    },
+    {
+      "path": "README.md",
+      "sha256": "aada9f1ea2ca298b2d6b2e83038d2cfcd53f0be54a91e975c84a0cfc4b514d5f"
+    },
+    {
+      "path": "RESULTS.md",
+      "sha256": "730fe0e79679af4a0bccd67ea571dfa924b6270003ae0b5e84d7169142d8c7ab"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "candidates passing every stage-1 gate (selected series size)",
+      "value": 9,
+      "output_file": "candidates.csv"
+    },
+    {
+      "metric": "library members enumerated and sanitized",
+      "value": 101,
+      "output_file": "screen_results.json"
+    },
+    {
+      "metric": "hERG classifier 5-fold CV ROC-AUC",
+      "value": 0.868,
+      "tolerance": 0.01,
+      "output_file": "screen_results.json"
+    },
+    {
+      "metric": "hERG classifier 5-fold CV average precision",
+      "value": 0.855,
+      "tolerance": 0.01,
+      "output_file": "screen_results.json"
+    },
+    {
+      "metric": "hERG classifier 5-fold CV balanced accuracy at p=0.5",
+      "value": 0.786,
+      "tolerance": 0.01,
+      "output_file": "screen_results.json"
+    },
+    {
+      "metric": "hERG training molecules after median aggregation",
+      "value": 13838,
+      "output_file": "screen_results.json"
+    },
+    {
+      "metric": "maximum ECFP4 Tanimoto of any selected candidate to a named beta-lactamase inhibitor",
+      "value": 0.324,
+      "tolerance": 0.01,
+      "output_file": "candidates.csv"
+    },
+    {
+      "metric": "maximum ECFP4 Tanimoto of any selected candidate to a ChEMBL MBL active (<=10 uM)",
+      "value": 0.324,
+      "tolerance": 0.01,
+      "output_file": "candidates.csv"
+    },
+    {
+      "metric": "maximum Ertl SA score across the selected series",
+      "value": 2.95,
+      "tolerance": 0.05,
+      "output_file": "candidates.csv"
+    },
+    {
+      "metric": "maximum modelled p(hERG IC50 < 10 uM) across the selected series",
+      "value": 0.197,
+      "tolerance": 0.01,
+      "output_file": "candidates.csv"
+    },
+    {
+      "metric": "minimum ESOL-predicted aqueous solubility across the selected series (uM)",
+      "value": 1142.7,
+      "tolerance": 1.0,
+      "output_file": "candidates.csv"
+    }
+  ]
+}
