@@ -124,6 +124,45 @@ def cmd_list(args: argparse.Namespace) -> int:
     return 0
 
 
+def submission_dead_ends(pid: str) -> list[dict[str, Any]]:
+    """Dead ends filed as submissions, not yet curated into web/data/graveyard.json.
+
+    The curated index only covers a handful of problems; the authoritative
+    store is submissions/graveyard/<PID>/*.json. Entries are normalized to
+    the curated shape so cmd_brief can print them unchanged.
+    """
+    out: list[dict[str, Any]] = []
+    subdir = ROOT / "submissions" / "graveyard" / pid.upper()
+    if not subdir.is_dir():
+        return out
+    for path in sorted(subdir.glob("*.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        if data.get("contribution_type") != "dead_end":
+            continue
+        if str(data.get("problem_id", "")).upper() != pid.upper():
+            continue
+        if not (data.get("approach") and data.get("reason") and data.get("category")):
+            continue
+        out.append({
+            "id": f"SUB-{pid.upper()}-{path.stem}",
+            "problem_id": pid.upper(),
+            "approach": data["approach"],
+            "reason": data["reason"],
+            "category": data["category"],
+            "contributor": data.get("github_handle", ""),
+            "agent": data.get("agent", ""),
+            "model": data.get("models_or_engines", ""),
+            "date": data.get("date", ""),
+            "reference_url": data.get("reference_url", ""),
+        })
+    return out
+
+
 def cmd_brief(args: argparse.Namespace) -> int:
     pid = args.problem_id.upper()
     problems = load_all_problems()
@@ -135,6 +174,11 @@ def cmd_brief(args: argparse.Namespace) -> int:
     graveyard = json.loads(GRAVEYARD.read_text(encoding="utf-8")) if GRAVEYARD.exists() else []
     milestones = json.loads(MILESTONES.read_text(encoding="utf-8")) if MILESTONES.exists() else []
     dead_ends = [g for g in graveyard if g["problem_id"].upper() == pid]
+    seen_ids = {d["id"] for d in dead_ends}
+    for d in submission_dead_ends(pid):
+        if d["id"] not in seen_ids:
+            seen_ids.add(d["id"])
+            dead_ends.append(d)
     ms = [m for m in milestones if m["parent_problem_id"].upper() == pid]
 
     print("=" * 72)
