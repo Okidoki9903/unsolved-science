@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ECON-10005",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["openai-codex", "python-fractions", "pandas"],
+  "date": "2026-12-01",
+  "summary": "Exact finite-sample feasibility tests for positive monotone consumption discount factors. In the US panel, adding 2020 removes every nonnegative CRRA root while a more general monotone discount factor still prices both assets.",
+  "artifact_file": "artifacts/siddsg7-consumption-prefix/results.json",
+  "proof_file": "artifacts/siddsg7-consumption-prefix/README.md",
+  "reduction": {
+    "target": "Exact lower-consumption cumulative excess and bill returns on finite annual support",
+    "argument": "Every nonnegative nonincreasing consumption discount factor is a nonnegative sum of lower-growth threshold indicators. Normalizing to the bill Euler moment makes the excess moment a convex combination of cumulative excess-to-bill ratios. Positive weights additionally require a positive full-support coefficient. The sharp positive weight-ratio bound and rational enclosures of CRRA moments certify infeasibility on continuous parameter ranges, including all nonnegative coefficients for the US 1950–2020 sample. An exact sign bracket proves a root for 1950–2019. This reduction concerns the empirical unconditional moments in the specified panel."
+  },
+  "references": [
+    "https://www.macrohistory.net/database/",
+    "https://www.macrohistory.net/app/download/9834516169/JST_documentationR6.pdf?t=1676279836",
+    "https://www.nber.org/papers/w24112",
+    "https://rajnishmehra.com/publication/the-equity-premium-a-puzzle/"
+  ]
+}
