@@ -1,7 +1,8 @@
 /-!
 # ARXC-30131: Inclusion Depth of Non-Erasing Pattern Languages
 
-Formalization in core Lean 4 (no external imports, no `sorry`, standard axioms only) of:
+Formalization in core Lean 4 (no external imports, no `sorry`, zero `native_decide`,
+standard axioms `[propext, Classical.choice, Quot.sound]` only) of:
 1. Exact formalization of non-erasing pattern languages `L_α(p)`, strict inclusion chains
    `StrictChain p k`, Wei Luo's combinatorial measure `φ(p) = 2|p| - #var(p)`, Question 2,
    and Conjecture 1 from Wei Luo (COLT 2005 / arXiv:2605.30389v1).
@@ -14,12 +15,25 @@ Formalization in core Lean 4 (no external imports, no `sorry`, standard axioms o
    - regular (read-once) `q`, plus constant-count monotonicity `constCount c q ≤ constCount c p`,
    - large length ratio `2|q| ≤ |p|`,
    - large-alphabet pairs (when enough fresh terminals exist to separate variables of `p`),
-   - all pairs with `#var(p) ≤ 5` (unrestricted pattern length and unrestricted alphabet size `≥ 2`).
+   - all pairs with `#var(p) ≤ 5` (unrestricted lengths & alphabets `≥ 2`),
+   - **all pairs with `#var(q) ≤ 3`** (`conjecture1_of_numVars_q_le_three`, unbounded `#var(p)`,
+     unbounded lengths & alphabets `≥ 2`), plus `#var(p) ≤ 7` when `|q| + 2 ≤ |p|`,
+   - **all `|p| = |q| + 1` pairs with `≤ 2` single-occurrence variables in `q`**
+     (`conjecture1_of_singleVars_le_two_diff_one`, unbounded `#var(p)` and `#var(q)`),
+   - **all pairs with `4 · #var(q) ≤ |p| - |q|`** (`conjecture1_of_diff_ge_four_numVars_q`,
+     via the universal weighted-composition counting bound `boolWords_card_le_qCompBound`
+     and `two_mul_binChoose_lt_pow`, unbounded `#var(p)` and `#var(q)`),
+   - **all `|p| = |q| + 1` pairs where `p` is constant-free and all-distinct**
+     (`conjecture1_of_all_distinct_p_diff_one`, unbounded `#var(p)` over any `|α| ≥ 2`).
 5. Concrete binary witnesses:
    - `non_subst_binary_inclusion`: `p = x₀ x₁ x₂ x₃ x₄ x₅`, `q = x₀ x₁ x₁ x₂` over `Bool`
      satisfies `L(p) ⊂ L(q)` with no non-erasing substitution `h(q) = p` and `φ(q) = 5 < 6 = φ(p)`.
    - `dead_end_bug_witness`: `p = x₀ x₀` has `StrictChain p 2`, refuting the prior graveyard
      claim that every constant-free pattern of length `n` has inclusion depth `n - 1`.
+
+Open boundary explicitly recorded: Conjecture 1 for non-regular `q` with `#var(q) ≥ 4` and
+`1 ≤ |p| - |q| < 4 · #var(q)` over small alphabets (outside `#var(p) ≤ 5`, `#singleVars(q) ≤ 2`
+at `d = 1`, and constant-free all-distinct `p` at `d = 1`) remains open.
 -/
 
 namespace PatternDepth
@@ -3398,4 +3412,1686 @@ theorem non_subst_binary_inclusion :
 theorem dead_end_bug_witness :
     StrictChain ([Token.var 0, Token.var 0] : Pattern Bool) 2 :=
   unconditional_lower_bound false true Bool.false_ne_true [Token.var 0, Token.var 0] (by simp)
+
+/-! ## Section 12: Universal Length-Composition Word-Counting Bound -/
+
+/-- Binomial coefficient `C(n, k)` in core Lean 4. -/
+def binChoose : Nat → Nat → Nat
+  | _, 0 => 1
+  | 0, _ + 1 => 0
+  | n + 1, k + 1 => binChoose n k + binChoose n (k + 1)
+
+theorem binChoose_lt_eq_zero : ∀ (n k : Nat), n < k → binChoose n k = 0
+  | 0, 0, h => absurd h (Nat.lt_irrefl 0)
+  | 0, _ + 1, _ => rfl
+  | n + 1, 0, h => absurd h (Nat.not_lt_zero _)
+  | n + 1, k + 1, h => by
+      simp only [binChoose]
+      rw [binChoose_lt_eq_zero n k (by omega), binChoose_lt_eq_zero n (k + 1) (by omega)]
+
+theorem binChoose_self_add (n : Nat) : binChoose n n = 1 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      simp only [binChoose, ih, binChoose_lt_eq_zero n (n + 1) (Nat.lt_succ_self n)]
+
+theorem binChoose_pos : ∀ (n k : Nat), k ≤ n → 1 ≤ binChoose n k
+  | _, 0, _ => by simp [binChoose]
+  | 0, k + 1, h => by omega
+  | n + 1, k + 1, h => by
+      simp only [binChoose]
+      have h1 := binChoose_pos n k (by omega)
+      omega
+
+theorem binChoose_mono_left : ∀ {n₁ n₂ : Nat} (k : Nat), n₁ ≤ n₂ → binChoose n₁ k ≤ binChoose n₂ k := by
+  intro n₁ n₂ k hle
+  induction hle generalizing k with
+  | refl => exact Nat.le_refl _
+  | step _ ih =>
+      cases k with
+      | zero => simp [binChoose]
+      | succ k =>
+          simp only [binChoose]
+          have := ih (k + 1)
+          omega
+
+/-- Hockey-stick identity summed via `List.range (s + 1)` descending `s - a`. -/
+theorem sum_binChoose_sub (m s : Nat) :
+    ((List.range (s + 1)).map (fun a => binChoose ((s - a) + m) m)).sum =
+      binChoose (s + m + 1) (m + 1) := by
+  induction s with
+  | zero =>
+      simp only [List.range_succ, List.range_zero, List.nil_append, List.map_singleton,
+        List.sum_singleton, Nat.sub_zero, Nat.zero_add]
+      cases m with
+      | zero => rfl
+      | succ m =>
+          rw [binChoose_self_add, binChoose_self_add]
+  | succ s ih =>
+      rw [List.range_succ_eq_map]
+      simp only [List.map_cons, List.map_map, List.sum_cons, Nat.sub_zero]
+      have hmap : List.map ((fun a => binChoose (s + 1 - a + m) m) ∘ Nat.succ) (List.range (s + 1)) =
+          List.map (fun a => binChoose (s - a + m) m) (List.range (s + 1)) := by
+        apply List.map_congr_left
+        intro x _; simp only [Function.comp_apply, Nat.succ_eq_add_one, Nat.succ_sub_succ]
+      rw [hmap, ih]
+      rw [show s + m + 1 = s + 1 + m by omega]
+      rfl
+
+/-- All lists of `m` natural numbers summing to `s`. -/
+def compsExact : Nat → Nat → List (List Nat)
+  | 0, 0 => [[]]
+  | 0, _ + 1 => []
+  | m + 1, s => (List.range (s + 1)).flatMap (fun a =>
+      (compsExact m (s - a)).map (fun rest => a :: rest))
+
+theorem mem_compsExact : ∀ (m s : Nat) (l : List Nat),
+    l.length = m → l.sum = s → l ∈ compsExact m s
+  | 0, _, [], _, hs => by subst hs; simp [compsExact]
+  | 0, _, _ :: _, hlen, _ => by simp at hlen
+  | _ + 1, _, [], hlen, _ => by simp at hlen
+  | m + 1, s, a :: rest, hlen, hs => by
+      simp only [List.length_cons, Nat.succ.injEq] at hlen
+      simp only [List.sum_cons] at hs
+      simp only [compsExact, List.mem_flatMap, List.mem_range, List.mem_map]
+      refine ⟨a, by omega, rest, mem_compsExact m (s - a) rest hlen (by omega), rfl⟩
+
+theorem compsExact_length_one (s : Nat) : (compsExact 1 s).length = 1 := by
+  simp only [compsExact, List.length_flatMap]
+  have hzero : ∀ k, k ≤ s →
+      ((List.range k).map (fun a => ((compsExact 0 (s - a)).map (fun rest => a :: rest)).length)).sum = 0 := by
+    intro k hk
+    induction k with
+    | zero => simp
+    | succ k ih =>
+        rw [List.range_succ, List.map_append, List.sum_append, ih (by omega)]
+        simp only [List.map_singleton, List.sum_singleton, List.length_map]
+        have hpos : s - k = (s - k - 1) + 1 := by omega
+        rw [hpos]
+        simp [compsExact]
+  rw [List.range_succ, List.map_append, List.sum_append, hzero s (Nat.le_refl s)]
+  simp [compsExact]
+
+theorem compsExact_length : ∀ (m s : Nat),
+    (compsExact (m + 1) s).length = binChoose (s + m) m
+  | 0, s => by rw [compsExact_length_one, Nat.add_zero, binChoose]
+  | m + 1, s => by
+      change ((List.range (s + 1)).flatMap (fun a =>
+        (compsExact (m + 1) (s - a)).map (fun rest => a :: rest))).length = binChoose (s + (m + 1)) (m + 1)
+      rw [List.length_flatMap]
+      have hmap : ((List.range (s + 1)).map (fun a =>
+          ((compsExact (m + 1) (s - a)).map (fun rest => a :: rest)).length)) =
+          (List.range (s + 1)).map (fun a => binChoose ((s - a) + m) m) := by
+        congr 1; funext a
+        rw [List.length_map, compsExact_length m (s - a)]
+      rw [hmap]
+      exact sum_binChoose_sub m s
+
+/-- Helper indexing into a pattern or token list without index proof terms. -/
+def tokAt {α : Type} : List α → Nat → Option α
+  | [], _ => none
+  | x :: _, 0 => some x
+  | _ :: xs, n + 1 => tokAt xs n
+
+theorem tokAt_append_left {α : Type} : ∀ (l₁ l₂ : List α) (i : Nat),
+    i < l₁.length → tokAt (l₁ ++ l₂) i = tokAt l₁ i
+  | [], _, _, h => absurd h (Nat.not_lt_zero _)
+  | _ :: _, _, 0, _ => rfl
+  | _ :: xs, l₂, i + 1, h => by
+      simp only [List.cons_append, tokAt]
+      exact tokAt_append_left xs l₂ i (by simp at h; omega)
+
+theorem tokAt_append_right {α : Type} : ∀ (l₁ l₂ : List α) (i : Nat),
+    tokAt (l₁ ++ l₂) (l₁.length + i) = tokAt l₂ i
+  | [], l₂, i => by simp
+  | _ :: xs, l₂, i => by
+      simp only [List.length_cons, Nat.succ_add, List.cons_append, tokAt]
+      exact tokAt_append_right xs l₂ i
+
+/-- At word position `pos` relative to `p`, the only possible terminal symbols under binary unit substitutions on `vars p`. -/
+def charChoices {α : Type} (p : Pattern α) (a₀ a₁ : α) (pos : Nat) : List α :=
+  match tokAt p pos with
+  | some (Token.const c) => [c]
+  | _ => [a₀, a₁]
+
+theorem charChoices_length_le {α : Type} (p : Pattern α) (a₀ a₁ : α) (pos : Nat) :
+    (charChoices p a₀ a₁ pos).length ≤ 2 := by
+  dsimp [charChoices]
+  cases tokAt p pos with
+  | none => simp
+  | some t => cases t <;> simp
+
+theorem tokAt_applyGround_unit_mem {α : Type} (a₀ a₁ : α) {σ : GroundSubst α}
+    (h1 : ∀ x, (σ x).length = 1) (hvals : ∀ x, σ x = [a₀] ∨ σ x = [a₁]) :
+    ∀ (p : Pattern α) (pos : Nat) (c : α),
+      tokAt (applyGround σ p) pos = some c → c ∈ charChoices p a₀ a₁ pos
+  | [], pos, c, h => by cases pos <;> simp [applyGround, tokAt] at h
+  | Token.const d :: ps, 0, c, h => by
+      simp [applyGround, tokAt] at h
+      subst h
+      simp [charChoices, tokAt]
+  | Token.const _ :: ps, pos + 1, c, h => by
+      simp only [applyGround, tokAt] at h
+      have ih := tokAt_applyGround_unit_mem a₀ a₁ h1 hvals ps pos c h
+      simpa [charChoices, tokAt] using ih
+  | Token.var x :: ps, pos, c, h => by
+      obtain ⟨ch, hch⟩ := eq_singleton_of_len_one (h1 x)
+      simp only [applyGround, hch, List.singleton_append] at h
+      cases pos with
+      | zero =>
+          simp only [tokAt, Option.some.injEq] at h
+          subst h
+          simp only [charChoices, tokAt]
+          cases hvals x with
+          | inl ha => rw [ha] at hch; simp at hch; simp [hch]
+          | inr ha => rw [ha] at hch; simp at hch; simp [hch]
+      | succ k =>
+          simp only [tokAt] at h
+          have ih := tokAt_applyGround_unit_mem a₀ a₁ h1 hvals ps k c h
+          simpa [charChoices, tokAt] using ih
+
+/-- All candidate strings of length `len` matching `charChoices` starting at `start`. -/
+def posStrings {α : Type} (p : Pattern α) (a₀ a₁ : α) (start : Nat) : Nat → List (List α)
+  | 0 => [[]]
+  | len + 1 =>
+      (charChoices p a₀ a₁ start).flatMap (fun c =>
+        (posStrings p a₀ a₁ (start + 1) len).map (fun rest => c :: rest))
+
+theorem sum_map_const_le {β : Type} (l : List β) (k : Nat) (f : β → Nat)
+    (hf : ∀ x ∈ l, f x ≤ k) : (l.map f).sum ≤ l.length * k := by
+  induction l with
+  | nil => simp
+  | cons a as ih =>
+      have ha := hf a (List.mem_cons_self ..)
+      have has := ih (fun x hx => hf x (List.mem_cons_of_mem _ hx))
+      simp only [List.map_cons, List.sum_cons, List.length_cons, Nat.succ_mul]
+      omega
+
+theorem posStrings_length_le {α : Type} (p : Pattern α) (a₀ a₁ : α) :
+    ∀ (len start : Nat), (posStrings p a₀ a₁ start len).length ≤ 2 ^ len
+  | 0, _ => by simp [posStrings]
+  | len + 1, start => by
+      simp only [posStrings, List.length_flatMap]
+      have hc := charChoices_length_le p a₀ a₁ start
+      have ih := posStrings_length_le p a₀ a₁ len (start + 1)
+      have hm := sum_map_const_le (charChoices p a₀ a₁ start) (2 ^ len)
+        (fun c => ((posStrings p a₀ a₁ (start + 1) len).map (fun rest => c :: rest)).length)
+        (fun _ _ => by rw [List.length_map]; exact ih)
+      calc ((charChoices p a₀ a₁ start).map _).sum
+          ≤ (charChoices p a₀ a₁ start).length * 2 ^ len := hm
+        _ ≤ 2 * 2 ^ len := Nat.mul_le_mul_right _ hc
+        _ = 2 ^ (len + 1) := by rw [Nat.pow_succ, Nat.mul_comm]
+
+theorem tokAt_drop_succ {α : Type} : ∀ (w : List α) (k : Nat) (c : α),
+    tokAt w k = some c → w.drop k = c :: w.drop (k + 1)
+  | [], _, _, h => by simp [tokAt] at h
+  | x :: xs, 0, c, h => by
+      simp only [tokAt, Option.some.injEq] at h
+      subst h
+      simp
+  | _ :: xs, k + 1, c, h => by
+      simp only [List.drop_succ_cons]
+      exact tokAt_drop_succ xs k c h
+
+theorem tokAt_isSome_of_lt {α : Type} : ∀ (w : List α) (k : Nat),
+    k < w.length → ∃ c, tokAt w k = some c
+  | [], _, h => absurd h (Nat.not_lt_zero _)
+  | x :: _, 0, _ => ⟨x, rfl⟩
+  | _ :: xs, k + 1, h => tokAt_isSome_of_lt xs k (by simp at h; omega)
+
+theorem slice_mem_posStrings {α : Type} (p : Pattern α) (a₀ a₁ : α) (w : List α)
+    (hw_char : ∀ k c, tokAt w k = some c → c ∈ charChoices p a₀ a₁ k) :
+    ∀ (len start : Nat), start + len ≤ w.length →
+      (w.drop start).take len ∈ posStrings p a₀ a₁ start len
+  | 0, start, _ => by simp [posStrings]
+  | len + 1, start, hlt => by
+      obtain ⟨c, hc_eq⟩ := tokAt_isSome_of_lt w start (by omega)
+      have hc_mem := hw_char start c hc_eq
+      have hdrop := tokAt_drop_succ w start c hc_eq
+      rw [hdrop, List.take_succ_cons]
+      simp only [posStrings, List.mem_flatMap, List.mem_map]
+      refine ⟨c, hc_mem, (w.drop (start + 1)).take len,
+        slice_mem_posStrings p a₀ a₁ w hw_char len (start + 1) (by omega), rfl⟩
+
+theorem choicesSubsts_length_pow_le {α : Type} (vs : List Nat) (ch : Nat → List (List α))
+    (a₀ : α) (b : Nat → Nat) (hch : ∀ v ∈ vs, (ch v).length ≤ 2 ^ b v) :
+    (choicesSubsts vs ch a₀).length ≤ 2 ^ (vs.map b).sum := by
+  induction vs with
+  | nil => simp [choicesSubsts]
+  | cons v rest ih =>
+      simp only [choicesSubsts, List.length_flatMap, List.map_cons, List.sum_cons, Nat.pow_add]
+      have hv := hch v (List.mem_cons_self ..)
+      have hr := ih (fun x hx => hch x (List.mem_cons_of_mem _ hx))
+      have hm := sum_map_const_le (ch v) (2 ^ (rest.map b).sum)
+        (fun val => ((choicesSubsts rest ch a₀).map (fun σ x => if x = v then val else σ x)).length)
+        (fun _ _ => by rw [List.length_map]; exact hr)
+      calc ((ch v).map _).sum
+          ≤ (ch v).length * 2 ^ (rest.map b).sum := hm
+        _ ≤ 2 ^ b v * 2 ^ (rest.map b).sum := Nat.mul_le_mul_right _ hv
+
+/-- Offset in `applyGround τ r` of the first occurrence of variable `x` under fixed lengths `lenFn`. -/
+def firstOffset {α : Type} (lenFn : Nat → Nat) : Pattern α → Nat → Nat → Nat
+  | [], acc, _ => acc
+  | Token.const _ :: ps, acc, x => firstOffset lenFn ps (acc + 1) x
+  | Token.var v :: ps, acc, x =>
+      if v = x then acc else firstOffset lenFn ps (acc + lenFn v) x
+
+theorem drop_take_firstOffset {α : Type} (τ : GroundSubst α) (lenFn : Nat → Nat) :
+    ∀ (r : Pattern α) (pre suf : List α) (x : Nat),
+      (∀ v, Token.var v ∈ r → (τ v).length = lenFn v) →
+      Token.var x ∈ r →
+      ((pre ++ applyGround τ r ++ suf).drop (firstOffset lenFn r pre.length x)).take (lenFn x) = τ x ∧
+      firstOffset lenFn r pre.length x + lenFn x ≤ (pre ++ applyGround τ r ++ suf).length
+  | [], _, _, _, _, hx => by cases hx
+  | Token.const c :: ps, pre, suf, x, hl, hx => by
+      have hx' : Token.var x ∈ ps := by
+        cases List.mem_cons.mp hx with | inl h => cases h | inr h => exact h
+      have hlen_p : (pre ++ [c]).length = pre.length + 1 := by simp
+      have happ : pre ++ applyGround τ (Token.const c :: ps) ++ suf =
+          (pre ++ [c]) ++ applyGround τ ps ++ suf := by
+        simp [applyGround, List.append_assoc]
+      simp only [firstOffset, happ]
+      rw [← hlen_p]
+      exact drop_take_firstOffset τ lenFn ps (pre ++ [c]) suf x
+        (fun v hv => hl v (List.mem_cons_of_mem _ hv)) hx'
+  | Token.var v :: ps, pre, suf, x, hl, hx => by
+      have hvlen : (τ v).length = lenFn v := hl v (List.mem_cons_self ..)
+      by_cases hvx : v = x
+      · subst hvx
+        simp only [firstOffset, ite_true, applyGround, List.append_assoc]
+        have hdrop : (pre ++ (τ v ++ (applyGround τ ps ++ suf))).drop pre.length =
+            τ v ++ (applyGround τ ps ++ suf) := drop_exact_len
+        have htake : (τ v ++ (applyGround τ ps ++ suf)).take (lenFn v) = τ v := by
+          rw [← hvlen]; exact take_exact_len
+        refine ⟨by rw [hdrop, htake], ?_⟩
+        simp only [List.length_append]
+        omega
+      · have hx' : Token.var x ∈ ps := by
+          cases List.mem_cons.mp hx with
+          | inl h => cases h; exact absurd rfl hvx
+          | inr h => exact h
+        have hlen_p : (pre ++ τ v).length = pre.length + lenFn v := by simp [hvlen]
+        have happ : pre ++ applyGround τ (Token.var v :: ps) ++ suf =
+            (pre ++ τ v) ++ applyGround τ ps ++ suf := by
+          simp [applyGround, List.append_assoc]
+        simp only [firstOffset, hvx, ite_false, happ]
+        rw [← hlen_p]
+        exact drop_take_firstOffset τ lenFn ps (pre ++ τ v) suf x
+          (fun w hw => hl w (List.mem_cons_of_mem _ hw)) hx'
+
+theorem map_ite_zero_of_not_mem (u k : Nat) :
+    ∀ (l : List Nat), u ∉ l → (l.map (fun v => if v = u then k else 0)).sum = 0
+  | [], _ => rfl
+  | b :: bs, hu => by
+      have hbu : b ≠ u := fun h => hu (h ▸ List.mem_cons_self ..)
+      have hbs : u ∉ bs := fun h => hu (List.mem_cons_of_mem _ h)
+      simp only [List.map_cons, List.sum_cons, hbu, ite_false, Nat.zero_add]
+      exact map_ite_zero_of_not_mem u k bs hbs
+
+theorem sum_ite_eq_of_mem_nodup (f : Nat → Nat) :
+    ∀ (vs : List Nat) (u : Nat), vs.Nodup → u ∈ vs →
+      (vs.map (fun v => if v = u then f u else 0)).sum = f u
+  | [], _, _, h => by cases h
+  | a :: as, u, hnd, hu => by
+      have hnd' := List.nodup_cons.mp hnd
+      simp only [List.map_cons, List.sum_cons]
+      cases List.mem_cons.mp hu with
+      | inl hau =>
+          subst hau
+          simp only [ite_true]
+          rw [map_ite_zero_of_not_mem u (f u) as hnd'.1, Nat.add_zero]
+      | inr hus =>
+          have hau : a ≠ u := fun h => hnd'.1 (h ▸ hus)
+          simp only [hau, ite_false, Nat.zero_add]
+          exact sum_ite_eq_of_mem_nodup f as u hnd'.2 hus
+
+theorem map_varOcc_nil {α : Type} (τ : GroundSubst α) :
+    ∀ (vs : List Nat), (vs.map (fun v => varOcc v ([] : Pattern α) * ((τ v).length - 1))).sum = 0
+  | [] => rfl
+  | x :: xs => by
+      have h0 : varOcc x ([] : Pattern α) = 0 := rfl
+      simp only [List.map_cons, List.sum_cons, h0, Nat.zero_mul, Nat.zero_add]
+      exact map_varOcc_nil τ xs
+
+theorem applyGround_excess_sum {α : Type} (τ : GroundSubst α) (hτ : NonErasing τ) :
+    ∀ (r : Pattern α) (vs : List Nat), vs.Nodup → (∀ v, Token.var v ∈ r → v ∈ vs) →
+      (applyGround τ r).length = r.length + (vs.map (fun v => varOcc v r * ((τ v).length - 1))).sum
+  | [], vs, _, _ => by
+      rw [map_varOcc_nil]; rfl
+  | Token.const c :: rs, vs, hnd, hmem => by
+      have ih := applyGround_excess_sum τ hτ rs vs hnd (fun v hv => hmem v (List.mem_cons_of_mem _ hv))
+      have hvar : vs.map (fun v => varOcc v (Token.const c :: rs) * ((τ v).length - 1)) =
+          vs.map (fun v => varOcc v rs * ((τ v).length - 1)) :=
+        List.map_congr_left (fun v _ => by simp [varOcc])
+      simp only [applyGround, List.length_cons, ih, hvar]
+      omega
+  | Token.var u :: rs, vs, hnd, hmem => by
+      have ih := applyGround_excess_sum τ hτ rs vs hnd (fun v hv => hmem v (List.mem_cons_of_mem _ hv))
+      have hu_in : u ∈ vs := hmem u (List.mem_cons_self ..)
+      have hτu : 1 ≤ (τ u).length := len_pos_of_ne_nil (hτ u)
+      have hsplit : (vs.map (fun v => varOcc v (Token.var u :: rs) * ((τ v).length - 1))).sum =
+          (vs.map (fun v => if v = u then (τ u).length - 1 else 0)).sum +
+          (vs.map (fun v => varOcc v rs * ((τ v).length - 1))).sum := by
+        clear ih hu_in hnd hmem hτu
+        induction vs with
+        | nil => rfl
+        | cons x xs ihx =>
+            simp only [List.map_cons, List.sum_cons]
+            rw [ihx]
+            by_cases hxu : x = u
+            · subst hxu
+              have hx1 : varOcc x (Token.var x :: rs) * ((τ x).length - 1) =
+                  ((τ x).length - 1) + varOcc x rs * ((τ x).length - 1) := by
+                simp only [varOcc, ite_true, Nat.add_mul, Nat.one_mul]
+              simp only [hx1, ite_true]
+              omega
+            · have hux : u ≠ x := fun h => hxu h.symm
+              have hx0 : varOcc x (Token.var u :: rs) = varOcc x rs := by simp [varOcc, hux]
+              simp only [hx0, hxu, ite_false]
+              omega
+      rw [hsplit, sum_ite_eq_of_mem_nodup (fun v => (τ v).length - 1) vs u hnd hu_in]
+      simp only [applyGround, List.length_append, List.length_cons, ih]
+      omega
+
+/-- Exact excess lookup over `pairs = vs.zip us`, plus `tr` for repeated variable `r`. -/
+def lookupEx (r tr : Nat) (occ : Nat → Nat) (pairs : List (Nat × Nat)) (v : Nat) : Nat :=
+  if v = r then tr
+  else match pairs.find? (fun p => p.1 == v) with
+    | some p => p.2 / occ v
+    | none => 0
+
+theorem sum_lookupEx_le (r tr : Nat) (occ : Nat → Nat) :
+    ∀ (vs us : List Nat), vs.Nodup → r ∉ vs → vs.length = us.length →
+      (vs.map (fun v => lookupEx r tr occ (vs.zip us) v)).sum ≤ us.sum
+  | [], [], _, _, _ => by simp
+  | [], _ :: _, _, _, h => by simp at h
+  | _ :: _, [], _, _, h => by simp at h
+  | a :: as, u :: bs, hnd, hr_not, hlen => by
+      have hnd' := List.nodup_cons.mp hnd
+      have har : a ≠ r := fun h => hr_not (h ▸ List.mem_cons_self ..)
+      have hras : r ∉ as := fun h => hr_not (List.mem_cons_of_mem _ h)
+      have hhead : lookupEx r tr occ ((a :: as).zip (u :: bs)) a ≤ u := by
+        simp only [lookupEx, har, ite_false, List.zip_cons_cons, List.find?_cons, beq_self_eq_true]
+        exact Nat.div_le_self u (occ a)
+      have htail : (as.map (fun v => lookupEx r tr occ ((a :: as).zip (u :: bs)) v)).sum =
+          (as.map (fun v => lookupEx r tr occ (as.zip bs) v)).sum := by
+        congr 1; apply List.map_congr_left
+        intro v hv
+        have hvr : v ≠ r := fun h => hras (h ▸ hv)
+        have hva : v ≠ a := fun h => hnd'.1 (h ▸ hv)
+        have hba : (a == v) = false := beq_false_of_ne hva.symm
+        simp only [lookupEx, hvr, ite_false, List.zip_cons_cons, List.find?_cons, hba]
+      have ih := sum_lookupEx_le r tr occ as bs hnd'.2 hras (by simp at hlen; omega)
+      simp only [List.map_cons, List.sum_cons, htail]
+      omega
+
+theorem lookupEx_zip_mem (r tr : Nat) (occ : Nat → Nat) (f : Nat → Nat) :
+    ∀ (vs : List Nat), (∀ v, v ∈ vs → 1 ≤ occ v) → vs.Nodup → r ∉ vs → ∀ v ∈ vs,
+      lookupEx r tr occ (vs.zip (vs.map (fun x => occ x * f x))) v = f v
+  | [], _, _, _, _, h => by cases h
+  | a :: as, hocc, hnd, hr_not, v, hv => by
+      have hnd' := List.nodup_cons.mp hnd
+      have hras : r ∉ as := fun h => hr_not (List.mem_cons_of_mem _ h)
+      by_cases hva : v = a
+      · subst hva
+        have har : v ≠ r := fun h => hr_not (h ▸ List.mem_cons_self ..)
+        have hpos : 0 < occ v := hocc v (List.mem_cons_self ..)
+        simp only [lookupEx, har, ite_false, List.map_cons, List.zip_cons_cons, List.find?_cons, beq_self_eq_true]
+        exact Nat.mul_div_cancel_left (f v) hpos
+      · have hvas : v ∈ as := by
+          cases List.mem_cons.mp hv with
+          | inl h => exact absurd h hva
+          | inr h => exact h
+        have hvr : v ≠ r := fun h => hras (h ▸ hvas)
+        have hba : (a == v) = false := beq_false_of_ne (fun e => hva e.symm)
+        have ih := lookupEx_zip_mem r tr occ f as (fun w hw => hocc w (List.mem_cons_of_mem _ hw))
+          hnd'.2 hras v hvas
+        simp only [lookupEx, hvr, ite_false, List.map_cons, List.zip_cons_cons, List.find?_cons, hba]
+        simpa [lookupEx, hvr] using ih
+
+theorem one_le_varOcc_of_mem {α : Type} : ∀ {x : Nat} {q : Pattern α},
+    Token.var x ∈ q → 1 ≤ varOcc x q
+  | _, [], h => by cases h
+  | x, Token.const _ :: ps, h => by
+      simp only [varOcc]
+      exact one_le_varOcc_of_mem (by cases List.mem_cons.mp h with | inl e => cases e | inr e => exact e)
+  | x, Token.var u :: ps, h => by
+      by_cases hux : u = x
+      · subst hux; simp [varOcc]
+      · simp only [varOcc, hux, ite_false, Nat.zero_add]
+        exact one_le_varOcc_of_mem (by cases List.mem_cons.mp h with | inl e => cases e; exact absurd rfl hux | inr e => exact e)
+
+theorem mem_erase_of_mem_ne {β : Type} [DecidableEq β] {x y : β} {l : List β}
+    (hx : x ∈ l) (hne : x ≠ y) : x ∈ l.erase y :=
+  (List.mem_erase_of_ne hne).mpr hx
+
+theorem geo_sum_pow_lt (M m : Nat) (hm : m ≤ M) :
+    ((List.range (m + 1)).map (fun tr => 2 ^ (M - tr))).sum + 2 ^ (M - m) = 2 ^ (M + 1) := by
+  induction m with
+  | zero =>
+      simp only [List.range_succ, List.range_zero, List.nil_append, List.map_singleton,
+        List.sum_singleton, Nat.sub_zero]
+      rw [Nat.pow_succ]; omega
+  | succ m ih =>
+      rw [List.range_succ, List.map_append, List.sum_append]
+      simp only [List.map_singleton, List.sum_singleton]
+      have ih' := ih (by omega)
+      have hstep : 2 ^ (M - (m + 1)) + 2 ^ (M - (m + 1)) = 2 ^ (M - m) := by
+        have heq : M - m = (M - (m + 1)) + 1 := by omega
+        rw [heq, Nat.pow_succ]; omega
+      omega
+
+theorem exists_repeated_var_of_not_regular {α : Type} {q : Pattern α} (hnot : ¬ IsRegular q) :
+    ∃ r, r ∈ vars q ∧ 2 ≤ varOcc r q := by
+  apply Classical.byContradiction
+  intro hno
+  apply hnot
+  intro v
+  by_cases hv : v ∈ vars q
+  · apply Classical.byContradiction
+    intro hlt
+    exact hno ⟨v, hv, by omega⟩
+  · have hnv : Token.var v ∉ q := fun h => hv (mem_vars_iff.mpr h)
+    rw [varOcc_zero_of_not_mem hnv]; omega
+
+theorem not_mem_erase_self_of_nodup {β : Type} [DecidableEq β] :
+    ∀ {l : List β} {r : β}, l.Nodup → r ∉ l.erase r
+  | [], _, _ => by simp
+  | a :: as, r, hnd => by
+      have hnd' := List.nodup_cons.mp hnd
+      simp only [List.erase_cons]
+      by_cases har : a = r
+      · subst har; simp [hnd'.1]
+      · have hba : (a == r) = false := beq_false_of_ne har
+        rw [hba]
+        intro hm
+        cases List.mem_cons.mp hm with
+        | inl h => exact har h.symm
+        | inr h => exact not_mem_erase_self_of_nodup hnd'.2 h
+
+/-- Universal weighted-composition counting bound for any non-regular `q` and `LangSub p q` (`d = |p| - |q| ≥ 1`). -/
+theorem boolWords_card_le_qCompBound {α : Type} [DecidableEq α] (a₀ a₁ : α) (h01 : a₀ ≠ a₁)
+    {p q : Pattern α} (hsub : LangSub p q) (_hnot : ¬ IsRegular q) (_hd : 1 ≤ p.length - q.length) :
+    ∀ r, r ∈ vars q → 2 ≤ varOcc r q →
+      (numVars q = 1 → 2 ^ numVars p ≤ 2 ^ (1 + (p.length - q.length) / 2)) ∧
+      (2 ≤ numVars q → 2 ^ numVars p ≤
+        ((List.range ((p.length - q.length) / 2 + 1)).map (fun tr =>
+          binChoose ((p.length - q.length) - 2 * tr + (numVars q - 2)) (numVars q - 2) *
+            2 ^ (numVars q + (p.length - q.length) - tr))).sum) := by
+  intro r hr_in hocc_r
+  let d := p.length - q.length
+  let vs := (vars q).erase r
+  let qs := r :: vs
+  have hr_not_vs : r ∉ vs := not_mem_erase_self_of_nodup (vars_nodup q)
+  have hvs_nd : vs.Nodup := nodup_erase_of_nodup (vars_nodup q)
+  have hqs_nd : qs.Nodup := List.nodup_cons.mpr ⟨hr_not_vs, hvs_nd⟩
+  have hqs_mem : ∀ v, Token.var v ∈ q → v ∈ qs := by
+    intro v hv
+    have hv' : v ∈ vars q := mem_vars_iff.mpr hv
+    by_cases hvr : v = r
+    · subst hvr; exact List.mem_cons_self ..
+    · exact List.mem_cons_of_mem _ (mem_erase_of_mem_ne hv' hvr)
+  have hvs_len : vs.length + 1 = numVars q := erase_length_of_mem hr_in
+  let vpWords := (allBoolSubsts (vars p) a₀ a₁).map (fun σ => applyGround σ p)
+  have hvp_nd : vpWords.Nodup := allBoolWords_nodup a₀ a₁ h01 p
+  have hvp_len : vpWords.length = 2 ^ numVars p := by
+    dsimp [vpWords, numVars]; rw [List.length_map, allBoolSubsts_length]
+  let wordsForVec : Nat → List Nat → List (List α) := fun tr us =>
+    let lenFn : Nat → Nat := fun v => lookupEx r tr (fun x => varOcc x q) (vs.zip us) v + 1
+    (choicesSubsts qs (fun v => posStrings p a₀ a₁ (firstOffset lenFn q 0 v) (lenFn v)) a₀).map
+      (fun σ => applyGround σ q)
+  have hwords_len : ∀ tr us, vs.length = us.length →
+      (wordsForVec tr us).length ≤ 2 ^ (numVars q + tr + us.sum) := by
+    intro tr us hlen_u
+    dsimp [wordsForVec]
+    rw [List.length_map]
+    let lenFn : Nat → Nat := fun v => lookupEx r tr (fun x => varOcc x q) (vs.zip us) v + 1
+    have hch : ∀ v ∈ qs, (posStrings p a₀ a₁ (firstOffset lenFn q 0 v) (lenFn v)).length ≤ 2 ^ lenFn v :=
+      fun v _ => posStrings_length_le p a₀ a₁ (lenFn v) (firstOffset lenFn q 0 v)
+    have hcs := choicesSubsts_length_pow_le qs
+      (fun v => posStrings p a₀ a₁ (firstOffset lenFn q 0 v) (lenFn v)) a₀ lenFn hch
+    have hlex : (qs.map lenFn).sum ≤ numVars q + tr + us.sum := by
+      have hlookup_r : lenFn r = tr + 1 := by simp [lenFn, lookupEx]
+      have hmap_qs : (qs.map lenFn).sum =
+          (tr + 1) + (vs.map (fun v => lookupEx r tr (fun x => varOcc x q) (vs.zip us) v + 1)).sum := by
+        simp only [qs, List.map_cons, List.sum_cons, hlookup_r]
+        rfl
+      have hsplit_vs : ∀ l : List Nat,
+          (l.map (fun v => lookupEx r tr (fun x => varOcc x q) (vs.zip us) v + 1)).sum =
+          (l.map (fun v => lookupEx r tr (fun x => varOcc x q) (vs.zip us) v)).sum + l.length := by
+        intro l; induction l with
+        | nil => simp
+        | cons _ _ ihl => simp only [List.map_cons, List.sum_cons, List.length_cons, ihl]; omega
+      have hle_vs := sum_lookupEx_le r tr (fun x => varOcc x q) vs us hvs_nd hr_not_vs hlen_u
+      rw [hmap_qs, hsplit_vs vs]
+      omega
+    exact Nat.le_trans hcs (Nat.pow_le_pow_right (by omega : 0 < 2) hlex)
+  have hmem_vec : ∀ w ∈ vpWords, ∃ tr, tr ≤ d / 2 ∧
+      ∃ us, us.length = vs.length ∧ varOcc r q * tr + us.sum = d ∧ w ∈ wordsForVec tr us := by
+    intro w hw
+    obtain ⟨σp, hσp, rfl⟩ := List.mem_map.mp hw
+    have hσp_ne := allBoolSubsts_nonErasing (vars p) a₀ a₁ σp hσp
+    have hσp1 := allBoolSubsts_unit (vars p) a₀ a₁ σp hσp
+    have hσp_v := allBoolSubsts_only_vals (vars p) a₀ a₁ σp hσp
+    obtain ⟨τ, hτ, hτeq⟩ := hsub (applyGround σp p) ⟨σp, hσp_ne, rfl⟩
+    have hw_len : (applyGround τ q).length = q.length + d := by
+      rw [hτeq, length_applyGround_unit hσp1 p]
+      have := length_le_of_langSub a₀ hsub
+      dsimp [d]; omega
+    have hex_sum := applyGround_excess_sum τ hτ q qs hqs_nd hqs_mem
+    let tr := (τ r).length - 1
+    let us := vs.map (fun x => varOcc x q * ((τ x).length - 1))
+    have hsum_qs : (qs.map (fun v => varOcc v q * ((τ v).length - 1))).sum =
+        varOcc r q * tr + us.sum := by
+      simp [qs, us, tr]
+    have htot : varOcc r q * tr + us.sum = d := by omega
+    have h2tr : 2 * tr ≤ d := by
+      have hm := Nat.mul_le_mul_right tr hocc_r
+      omega
+    have htr_div : tr ≤ d / 2 := (Nat.le_div_iff_mul_le (by omega : 0 < 2)).mpr (by omega)
+    refine ⟨tr, htr_div, us, by simp [us], htot, ?_⟩
+    let lenFn : Nat → Nat := fun v => lookupEx r tr (fun x => varOcc x q) (vs.zip us) v + 1
+    have hτ_lenFn : ∀ v ∈ qs, (τ v).length = lenFn v := by
+      intro v hv
+      have htv : 1 ≤ (τ v).length := len_pos_of_ne_nil (hτ v)
+      cases List.mem_cons.mp hv with
+      | inl hvr =>
+          subst hvr
+          simp only [lenFn, lookupEx, ite_true, tr]
+          omega
+      | inr hvs =>
+          have hocc_pos : ∀ x, x ∈ vs → 1 ≤ varOcc x q := by
+            intro x hx
+            have hx_vq : x ∈ vars q := List.mem_of_mem_erase hx
+            exact one_le_varOcc_of_mem (mem_vars_iff.mp hx_vq)
+          have hlk := lookupEx_zip_mem r tr (fun x => varOcc x q) (fun x => (τ x).length - 1)
+            vs hocc_pos hvs_nd hr_not_vs v hvs
+          simp only [lenFn]
+          rw [hlk]
+          omega
+    have hw_char : ∀ k c, tokAt (applyGround σp p) k = some c → c ∈ charChoices p a₀ a₁ k :=
+      fun k c hc => tokAt_applyGround_unit_mem a₀ a₁ hσp1 hσp_v p k c hc
+    have hch_mem : ∀ v ∈ qs, τ v ∈ posStrings p a₀ a₁ (firstOffset lenFn q 0 v) (lenFn v) := by
+      intro v hv
+      have hv_q : Token.var v ∈ q := by
+        cases List.mem_cons.mp hv with
+        | inl h => subst h; exact mem_vars_iff.mp hr_in
+        | inr h => exact mem_vars_iff.mp (List.mem_of_mem_erase h)
+      have hlen_r : ∀ wv, Token.var wv ∈ q → (τ wv).length = lenFn wv := fun wv hwv =>
+        hτ_lenFn wv (hqs_mem wv hwv)
+      obtain ⟨htake, hbound⟩ := drop_take_firstOffset τ lenFn q [] [] v hlen_r hv_q
+      simp only [List.nil_append, List.append_nil, List.length_nil] at htake hbound
+      have hbound_w : firstOffset lenFn q 0 v + lenFn v ≤ (applyGround σp p).length := by
+        rw [← hτeq]; exact hbound
+      have hmem_s := slice_mem_posStrings p a₀ a₁ (applyGround σp p) hw_char (lenFn v)
+        (firstOffset lenFn q 0 v) hbound_w
+      rw [← hτeq] at hmem_s
+      rw [htake] at hmem_s
+      exact hmem_s
+    obtain ⟨σ, hσ_mem, hσ_eq⟩ := mem_choicesSubsts_of_agree (a₀ := a₀) hch_mem
+    dsimp [wordsForVec]
+    refine List.mem_map.mpr ⟨σ, hσ_mem, ?_⟩
+    rw [← hτeq]
+    apply applyGround_congr
+    intro v hv_q
+    exact hσ_eq v (hqs_mem v hv_q)
+  constructor
+  · intro hnv1
+    have hvs0 : vs = [] := by
+      cases hvs : vs with
+      | nil => rfl
+      | cons _ _ => rw [hvs, List.length_cons] at hvs_len; omega
+    let cand1 := wordsForVec (d / varOcc r q) []
+    have hsub1 : ∀ w ∈ vpWords, w ∈ cand1 := by
+      intro w hw
+      obtain ⟨tr, _, us, hus_len, hus_sum, hw_mem⟩ := hmem_vec w hw
+      have hus0 : us = [] := by
+        cases us with | nil => rfl | cons _ _ => rw [hvs0] at hus_len; simp at hus_len
+      subst hus0
+      simp only [List.sum_nil, Nat.add_zero] at hus_sum
+      have heq_tr : tr = d / varOcc r q := by
+        rw [← hus_sum]
+        exact (Nat.mul_div_cancel_left tr (by omega : 0 < varOcc r q)).symm
+      dsimp [cand1]
+      rwa [← heq_tr]
+    have hle := nodup_length_le_of_subset hvp_nd hsub1
+    have htr_le : d / varOcc r q ≤ d / 2 := Nat.div_le_div_left hocc_r (by omega : 0 < 2)
+    have hwl := hwords_len (d / varOcc r q) [] (by simp [hvs0])
+    have hpow_le : 2 ^ (numVars q + d / varOcc r q + ([] : List Nat).sum) ≤ 2 ^ (1 + d / 2) := by
+      apply Nat.pow_le_pow_right (by omega : 0 < 2)
+      simp only [List.sum_nil, Nat.add_zero]
+      rw [hnv1]; omega
+    rw [hvp_len] at hle
+    exact Nat.le_trans hle (Nat.le_trans hwl hpow_le)
+  · intro hnv2
+    have hvs_pos : 1 ≤ vs.length := by omega
+    let m := numVars q - 2
+    have hm_eq : vs.length = m + 1 := by dsimp [m]; omega
+    let candForTr : Nat → List (List α) := fun tr =>
+      (compsExact (m + 1) (d - varOcc r q * tr)).flatMap (fun us => wordsForVec tr us)
+    let allCand := (List.range (d / 2 + 1)).flatMap candForTr
+    have hsub_all : ∀ w ∈ vpWords, w ∈ allCand := by
+      intro w hw
+      obtain ⟨tr, htr_le, us, hus_len, hus_sum, hw_mem⟩ := hmem_vec w hw
+      simp only [allCand, List.mem_flatMap, List.mem_range]
+      refine ⟨tr, by omega, ?_⟩
+      dsimp [candForTr]
+      exact List.mem_flatMap.mpr ⟨us, mem_compsExact (m + 1) (d - varOcc r q * tr) us (by omega) (by omega), hw_mem⟩
+    have hle := nodup_length_le_of_subset hvp_nd hsub_all
+    have hcand_tr_len : ∀ tr ∈ List.range (d / 2 + 1),
+        (candForTr tr).length ≤ binChoose (d - 2 * tr + (numVars q - 2)) (numVars q - 2) *
+          2 ^ (numVars q + d - tr) := by
+      intro tr htr_mem
+      have htr_le : tr ≤ d / 2 := by
+        have := List.mem_range.mp htr_mem; omega
+      have h2tr : 2 * tr ≤ d := by
+        have := (Nat.le_div_iff_mul_le (by omega : 0 < 2)).mp htr_le; omega
+      dsimp [candForTr]
+      rw [List.length_flatMap]
+      have hmem_comp : ∀ us ∈ compsExact (m + 1) (d - varOcc r q * tr),
+          (wordsForVec tr us).length ≤ 2 ^ (numVars q + d - tr) := by
+        intro us hus
+        have hus_props : us.length = m + 1 ∧ us.sum = d - varOcc r q * tr := by
+          clear htr_mem hsub_all hle hvp_nd
+          have gen : ∀ n s l, l ∈ compsExact n s → l.length = n ∧ l.sum = s := by
+            intro n; induction n with
+            | zero =>
+                intro s l hl; cases s with
+                | zero => simp [compsExact] at hl; subst hl; exact ⟨rfl, rfl⟩
+                | succ _ => simp [compsExact] at hl
+            | succ n ihn =>
+                intro s l hl
+                simp only [compsExact, List.mem_flatMap, List.mem_range, List.mem_map] at hl
+                obtain ⟨a, _, rest, hrest, rfl⟩ := hl
+                obtain ⟨hl1, hl2⟩ := ihn (s - a) rest hrest
+                exact ⟨by simp [hl1], by simp [hl2]; omega⟩
+          exact gen (m + 1) (d - varOcc r q * tr) us hus
+        have hmul_tr : 2 * tr ≤ varOcc r q * tr := Nat.mul_le_mul_right tr hocc_r
+        have hwl := hwords_len tr us (by omega)
+        have hpow_le : 2 ^ (numVars q + tr + us.sum) ≤ 2 ^ (numVars q + d - tr) :=
+          Nat.pow_le_pow_right (by omega : 0 < 2) (by omega)
+        exact Nat.le_trans hwl hpow_le
+      have hsum_le := sum_map_const_le (compsExact (m + 1) (d - varOcc r q * tr))
+        (2 ^ (numVars q + d - tr)) (fun us => (wordsForVec tr us).length) hmem_comp
+      rw [compsExact_length m (d - varOcc r q * tr)] at hsum_le
+      have hmono : binChoose (d - varOcc r q * tr + (numVars q - 2)) (numVars q - 2) ≤
+          binChoose (d - 2 * tr + (numVars q - 2)) (numVars q - 2) := by
+        apply binChoose_mono_left
+        have := Nat.mul_le_mul_right tr hocc_r
+        omega
+      exact Nat.le_trans hsum_le (Nat.mul_le_mul_right _ hmono)
+    have hall_len : allCand.length ≤
+        ((List.range (d / 2 + 1)).map (fun tr =>
+          binChoose (d - 2 * tr + (numVars q - 2)) (numVars q - 2) *
+            2 ^ (numVars q + d - tr))).sum := by
+      dsimp [allCand]
+      rw [List.length_flatMap]
+      have hlist_sum : ∀ (l : List Nat),
+          (∀ x ∈ l, (candForTr x).length ≤
+            binChoose (d - 2 * x + (numVars q - 2)) (numVars q - 2) * 2 ^ (numVars q + d - x)) →
+          (l.map (fun x => (candForTr x).length)).sum ≤
+            (l.map (fun tr => binChoose (d - 2 * tr + (numVars q - 2)) (numVars q - 2) *
+              2 ^ (numVars q + d - tr))).sum := by
+        intro l; induction l with
+        | nil => intro _; simp
+        | cons a as iha =>
+            intro hmem
+            have ha := hmem a (List.mem_cons_self ..)
+            have has := iha (fun x hx => hmem x (List.mem_cons_of_mem _ hx))
+            simp only [List.map_cons, List.sum_cons]
+            omega
+      exact hlist_sum (List.range (d / 2 + 1)) hcand_tr_len
+    rw [hvp_len] at hle
+    exact Nat.le_trans hle hall_len
+
+/-! ## Section 13: Unbounded `#singleVars(q) ≤ 2` at `d = 1` & Complete `#var(q) ≤ 3` Theorem -/
+
+/-- General `d = 1` impossibility when `#singleVars(q) ≤ 2`: holds for ALL `#var(p)` and ALL `#var(q)`. -/
+theorem conjecture1_of_singleVars_le_two_diff_one {α : Type} [DecidableEq α] (a₀ a₁ : α) (h01 : a₀ ≠ a₁)
+    {p q : Pattern α} (hstrict : LangStrict p q) (hd1 : p.length = q.length + 1)
+    (_hnot : ¬ IsRegular q) (hsing : (singleVars q).length ≤ 2) : phi q < phi p := by
+  by_cases hphi : phi q < phi p
+  · exact hphi
+  exfalso
+  have hvq_pos := numVars_pos_of_langStrict a₀ a₁ h01 hstrict
+  have hnv_p_le := numVars_le_length p
+  have hnv_q_le := numVars_le_length q
+  have hdiff : numVars q + 2 ≤ numVars p := by
+    unfold phi at hphi; omega
+  let vpWords := (allBoolSubsts (vars p) a₀ a₁).map (fun σ => applyGround σ p)
+  have hvp_nd : vpWords.Nodup := allBoolWords_nodup a₀ a₁ h01 p
+  have hvp_len : vpWords.length = 2 ^ numVars p := by
+    dsimp [vpWords, numVars]; rw [List.length_map, allBoolSubsts_length]
+  let wordsFor : Nat → List (List α) := fun u =>
+    let pat := expandVar1 u (maxVar q) q
+    (choicesSubsts (vars pat) (choicesForVar p pat a₀ a₁) a₀).map (fun σ => applyGround σ pat)
+  let allCandWords := (singleVars q).flatMap wordsFor
+  have hall_sub : ∀ w ∈ vpWords, w ∈ allCandWords := by
+    intro w hw
+    obtain ⟨σp, hσp, rfl⟩ := List.mem_map.mp hw
+    have hσp_ne := allBoolSubsts_nonErasing (vars p) a₀ a₁ σp hσp
+    obtain ⟨τ, hτ, hτeq⟩ := hstrict.1 (applyGround σp p) ⟨σp, hσp_ne, rfl⟩
+    have hlen_τ : (applyGround τ q).length = q.length + 1 := by
+      rw [hτeq, length_applyGround_unit (allBoolSubsts_unit (vars p) a₀ a₁ σp hσp) p, hd1]
+    obtain ⟨u, hu, hocc, σq, hσq1, hσq_eq⟩ := length_plus_one_from_expandVar1 a₀ hτ hlen_τ
+    have hu_sing : u ∈ singleVars q := mem_singleVars_iff.mpr ⟨hu, hocc⟩
+    have hpat_len : (expandVar1 u (maxVar q) q).length = p.length := by
+      rw [expandVar1_length, hocc, hd1]
+    have hmatch := hσq_eq.trans hτeq
+    obtain ⟨τ', hτ'_mem, hτ'_eq⟩ := pat_match_in_choicesSubsts a₀ a₁ hpat_len hσp hσq1 hmatch
+    exact List.mem_flatMap.mpr ⟨u, hu_sing, List.mem_map.mpr ⟨τ', hτ'_mem, hτ'_eq⟩⟩
+  have hwordsFor_len : ∀ u, (wordsFor u).length ≤ 2 ^ (numVars q + 1) := by
+    intro u
+    dsimp [wordsFor]; rw [List.length_map]
+    have h1 := choicesSubsts_length_le (vars (expandVar1 u (maxVar q) q))
+      (choicesForVar p (expandVar1 u (maxVar q) q) a₀ a₁) a₀
+      (choicesForVar_length_le p (expandVar1 u (maxVar q) q) a₀ a₁)
+    have h2 := expandVar1_vars_le u (maxVar q) q
+    unfold numVars at h2 ⊢
+    exact Nat.le_trans h1 (Nat.pow_le_pow_right (by omega : 0 < 2) h2)
+  have hall_len : allCandWords.length ≤ (singleVars q).length * 2 ^ (numVars q + 1) := by
+    dsimp [allCandWords]; rw [List.length_flatMap]
+    exact sum_map_const_le (singleVars q) (2 ^ (numVars q + 1)) (fun u => (wordsFor u).length)
+      (fun u _ => hwordsFor_len u)
+  have hle_vp := nodup_length_le_of_subset hvp_nd hall_sub
+  rw [hvp_len] at hle_vp
+  have hpow_ge : 2 ^ (numVars q + 2) ≤ 2 ^ numVars p :=
+    Nat.pow_le_pow_right (by omega : 0 < 2) hdiff
+  have hsing_ge2 : (singleVars q).length = 2 := by
+    apply Classical.byContradiction
+    intro hne2
+    have hs1 : (singleVars q).length ≤ 1 := by omega
+    have hmul := Nat.mul_le_mul_right (2 ^ (numVars q + 1)) hs1
+    simp only [Nat.one_mul] at hmul
+    have hpow_strict : 2 ^ (numVars q + 1) < 2 ^ (numVars q + 2) := by
+      rw [show numVars q + 2 = (numVars q + 1) + 1 by omega, Nat.pow_succ 2 (numVars q + 1)]
+      have : 0 < 2 ^ (numVars q + 1) := Nat.pow_pos (by omega); omega
+    omega
+  have hvp_eq : numVars p = numVars q + 2 := by
+    apply Classical.byContradiction
+    intro hne
+    have hvp_ge3 : numVars q + 3 ≤ numVars p := by omega
+    have hpow3 : 2 ^ (numVars q + 3) ≤ 2 ^ numVars p := Nat.pow_le_pow_right (by omega : 0 < 2) hvp_ge3
+    have h2mul : 2 * 2 ^ (numVars q + 1) = 2 ^ (numVars q + 2) := by
+      rw [show numVars q + 2 = (numVars q + 1) + 1 by omega, Nat.pow_succ 2 (numVars q + 1), Nat.mul_comm]
+    have hpow_strict : 2 ^ (numVars q + 2) < 2 ^ (numVars q + 3) := by
+      rw [show numVars q + 3 = (numVars q + 2) + 1 by omega, Nat.pow_succ 2 (numVars q + 2)]
+      have : 0 < 2 ^ (numVars q + 2) := Nat.pow_pos (by omega); omega
+    rw [hsing_ge2, h2mul] at hall_len
+    omega
+  match hsq : singleVars q with
+  | [u₁, u₂] =>
+      have hs1_len : (wordsFor u₁).length ≤ 2 ^ (numVars q + 1) := hwordsFor_len u₁
+      have hs2_len : (wordsFor u₂).length ≤ 2 ^ (numVars q + 1) := hwordsFor_len u₂
+      have hall_eq : allCandWords = wordsFor u₁ ++ wordsFor u₂ := by simp [allCandWords, hsq]
+      have hsub12 : ∀ w ∈ vpWords, w ∈ wordsFor u₁ ++ wordsFor u₂ := fun w hw => by
+        rw [← hall_eq]; exact hall_sub w hw
+      have hvp_sz : vpWords.length = 2 ^ (numVars q + 2) := by rw [hvp_len, hvp_eq]
+      have hsum_sz : (wordsFor u₁ ++ wordsFor u₂).length ≤ 2 ^ (numVars q + 2) := by
+        rw [List.length_append]
+        have h2mul : 2 * 2 ^ (numVars q + 1) = 2 ^ (numVars q + 2) := by
+          rw [show numVars q + 2 = (numVars q + 1) + 1 by omega, Nat.pow_succ 2 (numVars q + 1), Nat.mul_comm]
+        omega
+      have hlen_ge := nodup_length_le_of_subset hvp_nd hsub12
+      have hlen_eq : vpWords.length = (wordsFor u₁ ++ wordsFor u₂).length := by omega
+      have hpig := nodup_pigeonhole vpWords (wordsFor u₁ ++ wordsFor u₂) hvp_nd hlen_eq hsub12
+      have hall_in_vp : ∀ w ∈ wordsFor u₁ ++ wordsFor u₂, w ∈ vpWords := hpig.1
+      have hnd_12 : (wordsFor u₁ ++ wordsFor u₂).Nodup := hpig.2
+      have hs1_eq : (wordsFor u₁).length = 2 ^ (numVars q + 1) := by
+        have hlen_app := @List.length_append _ (wordsFor u₁) (wordsFor u₂)
+        have h2mul : 2 ^ (numVars q + 1) + 2 ^ (numVars q + 1) = 2 ^ (numVars q + 2) := by
+          rw [show numVars q + 2 = (numVars q + 1) + 1 by omega, Nat.pow_succ 2 (numVars q + 1)]; omega
+        omega
+      have hs2_eq : (wordsFor u₂).length = 2 ^ (numVars q + 1) := by
+        have hlen_app := @List.length_append _ (wordsFor u₁) (wordsFor u₂)
+        have h2mul : 2 ^ (numVars q + 1) + 2 ^ (numVars q + 1) = 2 ^ (numVars q + 2) := by
+          rw [show numVars q + 2 = (numVars q + 1) + 1 by omega, Nat.pow_succ 2 (numVars q + 1)]; omega
+        omega
+      have hconst_agree : ∀ (u : Nat), u ∈ singleVars q → (wordsFor u).length = 2 ^ (numVars q + 1) →
+          (∀ w ∈ wordsFor u, w ∈ vpWords) →
+          applyGround (fun _ => [a₀]) p ∈ wordsFor u := by
+        intro u hu_sing hulen hu_in_vp
+        let pat := expandVar1 u (maxVar q) q
+        have hu_occ : varOcc u q = 1 := (mem_singleVars_iff.mp hu_sing).2
+        have hpat_len : pat.length = p.length := by
+          dsimp [pat]; rw [expandVar1_length, hu_occ, hd1]
+        have hch_eq2 : ∀ v ∈ vars pat, choicesForVar p pat a₀ a₁ v = [[a₀], [a₁]] := by
+          intro v hv
+          apply Classical.byContradiction
+          intro hne
+          have hlen1 : (choicesForVar p pat a₀ a₁ v).length ≤ 1 := by
+            dsimp [choicesForVar] at hne ⊢
+            cases hfp : (List.zip pat p).find? (fun pr => match pr.1 with | Token.var w => w == v | _ => false) with
+            | none => rw [hfp] at hne; exact absurd rfl hne
+            | some pr =>
+                rw [hfp] at hne
+                obtain ⟨_, t₂⟩ := pr
+                cases t₂ <;> simp at hne ⊢
+          have hle_sub : (choicesSubsts (vars pat) (choicesForVar p pat a₀ a₁) a₀).length ≤
+              2 ^ ((vars pat).length - 1) := by
+            have hgen : ∀ vs : List Nat, vs.Nodup → v ∈ vs →
+                (choicesSubsts vs (choicesForVar p pat a₀ a₁) a₀).length ≤ 2 ^ (vs.length - 1) := by
+              intro vs hnd hv_in
+              induction vs with
+              | nil => cases hv_in
+              | cons a as ih =>
+                  have hnd' := List.nodup_cons.mp hnd
+                  simp only [choicesSubsts, List.length_flatMap]
+                  have hmap_len : ∀ l : List (List α),
+                      (l.map (fun val => ((choicesSubsts as (choicesForVar p pat a₀ a₁) a₀).map
+                        (fun σ x => if x = a then val else σ x)).length)).sum =
+                      l.length * (choicesSubsts as (choicesForVar p pat a₀ a₁) a₀).length := by
+                    intro l; induction l with
+                    | nil => simp
+                    | cons _ xs ihx =>
+                        simp only [List.length_map] at ihx
+                        simp only [List.map_cons, List.sum_cons, List.length_map, List.length_cons]
+                        rw [ihx, Nat.add_mul, Nat.one_mul]; omega
+                  rw [hmap_len]
+                  cases List.mem_cons.mp hv_in with
+                  | inl hva =>
+                      subst hva
+                      have hrest := choicesSubsts_length_le as (choicesForVar p pat a₀ a₁) a₀
+                        (choicesForVar_length_le p pat a₀ a₁)
+                      have hmul := Nat.mul_le_mul hlen1 hrest
+                      simp only [List.length_cons, Nat.add_sub_cancel, Nat.one_mul] at hmul ⊢
+                      exact hmul
+                  | inr hvas =>
+                      have hrest := ih hnd'.2 hvas
+                      have ha2 := choicesForVar_length_le p pat a₀ a₁ a
+                      have has_pos : 1 ≤ as.length := len_pos_of_ne_nil (fun h => by rw [h] at hvas; cases hvas)
+                      have hmul := Nat.mul_le_mul ha2 hrest
+                      simp only [List.length_cons, Nat.add_sub_cancel]
+                      have hpow : 2 * 2 ^ (as.length - 1) = 2 ^ as.length := by
+                        have heq_as : as.length = (as.length - 1) + 1 := by omega
+                        calc 2 * 2 ^ (as.length - 1) = 2 ^ (as.length - 1) * 2 := Nat.mul_comm _ _
+                          _ = 2 ^ ((as.length - 1) + 1) := (Nat.pow_succ _ _).symm
+                          _ = 2 ^ as.length := by rw [← heq_as]
+                      omega
+            exact hgen (vars pat) (vars_nodup pat) hv
+          have hpat_vars : (vars pat).length ≤ numVars q + 1 := by
+            have hnv := expandVar1_vars_le u (maxVar q) q
+            change (vars pat).length ≤ numVars q + 1 at hnv
+            exact hnv
+          have hpow_le : 2 ^ ((vars pat).length - 1) ≤ 2 ^ numVars q :=
+            Nat.pow_le_pow_right (by omega : 0 < 2) (by omega)
+          have hpow_lt : 2 ^ numVars q < 2 ^ (numVars q + 1) := by
+            rw [Nat.pow_succ]; have : 0 < 2 ^ numVars q := Nat.pow_pos (by omega); omega
+          have hlen_w : (wordsFor u).length ≤ (choicesSubsts (vars pat) (choicesForVar p pat a₀ a₁) a₀).length := by
+            dsimp [wordsFor]; rw [List.length_map]; exact Nat.le_refl _
+          omega
+        obtain ⟨σ₀, hσ₀_mem, hσ₀_eq⟩ := choicesSubsts_const_a0_mem a₀ a₁ (vars pat)
+          (choicesForVar p pat a₀ a₁) hch_eq2
+        have hw₀_in : applyGround (fun _ => [a₀]) pat ∈ wordsFor u := by
+          have heq_ag : applyGround σ₀ pat = applyGround (fun _ => [a₀]) pat :=
+            applyGround_congr (fun v _ => hσ₀_eq v)
+          rw [← heq_ag]
+          exact List.mem_map.mpr ⟨σ₀, hσ₀_mem, rfl⟩
+        have hpt : ∀ i (hi : i < p.length) c,
+            p[i]'hi = Token.const c → pat[i]'(hpat_len ▸ hi) = Token.const c := by
+          intro i hi c hpi
+          have hforce : ∀ σ ∈ choicesSubsts (vars pat) (choicesForVar p pat a₀ a₁) a₀,
+              ∀ (hσ1 : ∀ x, (σ x).length = 1),
+              (applyGround σ pat)[i]'(by rw [length_applyGround_unit hσ1 pat, hpat_len]; exact hi) = c := by
+            intro σ hσ hσ1
+            have hw_vp : applyGround σ pat ∈ vpWords := hu_in_vp _ (List.mem_map.mpr ⟨σ, hσ, rfl⟩)
+            obtain ⟨σp, hσp, hσp_eq⟩ := List.mem_map.mp hw_vp
+            have hσp1 := allBoolSubsts_unit (vars p) a₀ a₁ σp hσp
+            have hlen_pat_w := length_applyGround_unit hσ1 pat
+            have hlen_p_w := length_applyGround_unit hσp1 p
+            have hi_pat_w : i < (applyGround σ pat).length := by rw [hlen_pat_w, hpat_len]; exact hi
+            have hi_p_w : i < (applyGround σp p).length := by rw [hlen_p_w]; exact hi
+            have h1 : (applyGround σ pat)[i]'hi_pat_w = (applyGround σp p)[i]'hi_p_w := by simp only [hσp_eq]
+            rw [getElem_applyGround_unit hσp1 p i hi hi_p_w, hpi] at h1
+            exact h1
+          cases hpati : pat[i]'(hpat_len ▸ hi) with
+          | const d =>
+              have hσ₀1 : ∀ x, (σ₀ x).length = 1 := fun x => by rw [hσ₀_eq x]; rfl
+              have hi_w : i < (applyGround σ₀ pat).length := by rw [length_applyGround_unit hσ₀1 pat, hpat_len]; exact hi
+              have hf := hforce σ₀ hσ₀_mem hσ₀1
+              rw [getElem_applyGround_unit hσ₀1 pat i (hpat_len ▸ hi) hi_w, hpati] at hf
+              dsimp at hf; rw [hf]
+          | var v =>
+              exfalso
+              have hv_pat : v ∈ vars pat := by
+                rw [mem_vars_iff, ← hpati]; exact List.getElem_mem (hpat_len ▸ hi)
+              obtain ⟨τ₀, hτ₀_mem, hτ₀_v, hτ₀1⟩ := choicesSubsts_exists_val a₀ a₁ (vars pat)
+                (choicesForVar p pat a₀ a₁) hch_eq2 v hv_pat [a₀] (Or.inl rfl)
+              obtain ⟨τ₁, hτ₁_mem, hτ₁_v, hτ₁1⟩ := choicesSubsts_exists_val a₀ a₁ (vars pat)
+                (choicesForVar p pat a₀ a₁) hch_eq2 v hv_pat [a₁] (Or.inr rfl)
+              have hi_0 : i < (applyGround τ₀ pat).length := by rw [length_applyGround_unit hτ₀1 pat, hpat_len]; exact hi
+              have hi_1 : i < (applyGround τ₁ pat).length := by rw [length_applyGround_unit hτ₁1 pat, hpat_len]; exact hi
+              have hf0 := hforce τ₀ hτ₀_mem hτ₀1
+              have hf1 := hforce τ₁ hτ₁_mem hτ₁1
+              rw [getElem_applyGround_unit hτ₀1 pat i (hpat_len ▸ hi) hi_0, hpati] at hf0
+              rw [getElem_applyGround_unit hτ₁1 pat i (hpat_len ▸ hi) hi_1, hpati] at hf1
+              dsimp at hf0 hf1
+              simp [hτ₀_v] at hf0
+              simp [hτ₁_v] at hf1
+              exact h01 (hf0.trans hf1.symm)
+        have htc_pat : totalConsts pat ≤ totalConsts p := by
+          dsimp [pat]; rw [expandVar1_totalConsts]
+          exact totalConsts_le_of_langSub a₀ a₁ h01 hstrict.1
+        have hag_eq := const_agree_of_totalConsts_le a₀ pat p hpat_len hpt htc_pat
+        rw [← hag_eq]
+        exact hw₀_in
+      have hu1_sing : u₁ ∈ singleVars q := by rw [hsq]; simp
+      have hu2_sing : u₂ ∈ singleVars q := by rw [hsq]; simp
+      have hw1 := hconst_agree u₁ hu1_sing hs1_eq (fun w hw => hall_in_vp w (List.mem_append_left _ hw))
+      have hw2 := hconst_agree u₂ hu2_sing hs2_eq (fun w hw => hall_in_vp w (List.mem_append_right _ hw))
+      exact (List.nodup_append.mp hnd_12).2.2 _ hw1 _ hw2 rfl
+  | [] => simp [hsq] at hsing_ge2
+  | [_] => simp [hsq] at hsing_ge2
+  | _ :: _ :: _ :: _ => simp [hsq] at hsing_ge2
+
+theorem two_mul_add_one_lt_pow : ∀ d : Nat, 4 ≤ d → 2 * (d + 1) < 2 ^ d
+  | 0, h => by omega
+  | 1, h => by omega
+  | 2, h => by omega
+  | 3, h => by omega
+  | 4, _ => by decide
+  | d + 5, _ => by
+      have ih := two_mul_add_one_lt_pow (d + 4) (by omega)
+      rw [Nat.pow_succ]
+      omega
+
+theorem sum_map_mul_le {β : Type} (l : List β) (M : Nat) (c f : β → Nat)
+    (hc : ∀ x ∈ l, c x ≤ M) :
+    (l.map (fun x => c x * f x)).sum ≤ M * (l.map f).sum := by
+  induction l with
+  | nil => simp
+  | cons a as ih =>
+      have ha := hc a (List.mem_cons_self ..)
+      have has := ih (fun x hx => hc x (List.mem_cons_of_mem _ hx))
+      have hmul := Nat.mul_le_mul_right (f a) ha
+      simp only [List.map_cons, List.sum_cons, Nat.mul_add]
+      omega
+
+/-- Complete theorem for `#var(q) ≤ 3`: Conjecture 1 holds for ALL `p, q` with `#var(q) ≤ 3`
+    (unbounded `#var(p)`, unbounded lengths, any alphabet with `|α| ≥ 2`). -/
+theorem conjecture1_of_numVars_q_le_three {α : Type} [DecidableEq α] (a₀ a₁ : α) (h01 : a₀ ≠ a₁)
+    {p q : Pattern α} (_hp : p ≠ []) (_hq : q ≠ []) (hvq3 : numVars q ≤ 3)
+    (hstrict : LangStrict p q) : phi q < phi p := by
+  have hlen := length_le_of_langSub a₀ hstrict.1
+  by_cases hlen_eq : p.length = q.length
+  · exact (conjecture1_of_equal_length a₀ a₁ h01 hlen_eq hstrict).2
+  have hvq_pos := numVars_pos_of_langStrict a₀ a₁ h01 hstrict
+  by_cases hreg : IsRegular q
+  · exact conjecture1_of_regular a₀ a₁ h01 hreg hstrict
+  by_cases hphi : phi q < phi p
+  · exact hphi
+  exfalso
+  have hd_pos : 1 ≤ p.length - q.length := by omega
+  have hnv_p_le := numVars_le_length p
+  have hnv_q_le := numVars_le_length q
+  have hdiff_vp : numVars q + 2 * (p.length - q.length) ≤ numVars p := by
+    unfold phi at hphi; omega
+  have hsing_lt := singleVars_lt_numVars_of_not_regular hreg
+  by_cases hd1 : p.length - q.length = 1
+  · have := conjecture1_of_singleVars_le_two_diff_one a₀ a₁ h01 hstrict (by omega) hreg (by omega)
+    exact absurd this hphi
+  obtain ⟨r, hr_in, hocc_r⟩ := exists_repeated_var_of_not_regular hreg
+  have hcb := boolWords_card_le_qCompBound a₀ a₁ h01 hstrict.1 hreg hd_pos r hr_in hocc_r
+  have h2d_le : 2 ^ (numVars q + 2 * (p.length - q.length)) ≤ 2 ^ numVars p :=
+    Nat.pow_le_pow_right (by omega : 0 < 2) hdiff_vp
+  have hvq_cases : numVars q = 1 ∨ numVars q = 2 ∨ numVars q = 3 := by omega
+  rcases hvq_cases with h1 | h2 | h3
+  · have h1b := hcb.1 h1
+    rw [h1] at h2d_le
+    have : 1 + (p.length - q.length) / 2 < 1 + 2 * (p.length - q.length) := by omega
+    have hpow_lt := Nat.pow_lt_pow_right (by omega : 1 < 2) this
+    omega
+  · have h2b := hcb.2 (by omega)
+    rw [h2] at h2b h2d_le
+    simp only [Nat.sub_self, binChoose, Nat.one_mul] at h2b
+    have hgeo := geo_sum_pow_lt (2 + (p.length - q.length)) ((p.length - q.length) / 2) (by omega)
+    have hgeo_map : ((List.range ((p.length - q.length) / 2 + 1)).map (fun tr => 2 ^ (2 + (p.length - q.length) - tr))).sum <
+        2 ^ (2 + (p.length - q.length) + 1) := by
+      have : 0 < 2 ^ (2 + (p.length - q.length) - (p.length - q.length) / 2) := Nat.pow_pos (by omega)
+      omega
+    have hpow_le : 2 ^ (2 + (p.length - q.length) + 1) ≤ 2 ^ (2 + 2 * (p.length - q.length)) :=
+      Nat.pow_le_pow_right (by omega : 0 < 2) (by omega)
+    omega
+  · have h3b := hcb.2 (by omega)
+    rw [h3] at h3b h2d_le
+    simp only [show (3 : Nat) - 2 = 1 by decide] at h3b
+    by_cases hd2_eq : p.length - q.length = 2
+    · rw [hd2_eq] at h3b h2d_le
+      have heval_rhs : ((List.range (2 / 2 + 1)).map (fun tr =>
+          binChoose (2 - 2 * tr + 1) 1 * 2 ^ (3 + 2 - tr))).sum = 112 := by decide
+      have heval_lhs : 2 ^ (3 + 2 * 2) = 128 := by decide
+      omega
+    · by_cases hd3_eq : p.length - q.length = 3
+      · rw [hd3_eq] at h3b h2d_le
+        have heval_rhs : ((List.range (3 / 2 + 1)).map (fun tr =>
+            binChoose (3 - 2 * tr + 1) 1 * 2 ^ (3 + 3 - tr))).sum = 320 := by decide
+        have heval_lhs : 2 ^ (3 + 2 * 3) = 512 := by decide
+        omega
+      · have hd4 : 4 ≤ p.length - q.length := by omega
+        have hval1 : ∀ n, binChoose n 1 = n := by
+          intro n; induction n with | zero => rfl | succ n ihn => simp [binChoose, ihn]; omega
+        have hbin_le : ∀ tr ∈ List.range ((p.length - q.length) / 2 + 1),
+            binChoose ((p.length - q.length) - 2 * tr + 1) 1 ≤ (p.length - q.length) + 1 := by
+          intro tr _
+          have hle1 := binChoose_mono_left 1 (n₁ := (p.length - q.length) - 2 * tr + 1)
+            (n₂ := (p.length - q.length) + 1) (by omega)
+          rw [hval1 ((p.length - q.length) + 1)] at hle1
+          exact hle1
+        have hsum_le := sum_map_mul_le (List.range ((p.length - q.length) / 2 + 1))
+          ((p.length - q.length) + 1)
+          (fun tr => binChoose ((p.length - q.length) - 2 * tr + 1) 1)
+          (fun tr => 2 ^ (3 + (p.length - q.length) - tr)) hbin_le
+        have hgeo := geo_sum_pow_lt (3 + (p.length - q.length)) ((p.length - q.length) / 2) (by omega)
+        have hgeo_lt : ((List.range ((p.length - q.length) / 2 + 1)).map
+            (fun tr => 2 ^ (3 + (p.length - q.length) - tr))).sum < 2 ^ (3 + (p.length - q.length) + 1) := by
+          have : 0 < 2 ^ (3 + (p.length - q.length) - (p.length - q.length) / 2) := Nat.pow_pos (by omega)
+          omega
+        have hpow_mul : ((p.length - q.length) + 1) * 2 ^ (3 + (p.length - q.length) + 1) =
+            (2 * ((p.length - q.length) + 1)) * 2 ^ (3 + (p.length - q.length)) := by
+          rw [Nat.pow_succ 2 (3 + (p.length - q.length))]
+          rw [Nat.mul_comm (2 ^ (3 + (p.length - q.length))) 2, ← Nat.mul_assoc,
+              Nat.mul_comm ((p.length - q.length) + 1) 2]
+        have h2d := two_mul_add_one_lt_pow (p.length - q.length) hd4
+        have hmul_lt := Nat.mul_lt_mul_of_pos_right h2d (@Nat.pow_pos 2 (3 + (p.length - q.length)) (by omega))
+        rw [← Nat.pow_add] at hmul_lt
+        have hpow_eq : (p.length - q.length) + (3 + (p.length - q.length)) = 3 + 2 * (p.length - q.length) := by omega
+        rw [hpow_eq] at hmul_lt
+        have hmul_le2 := Nat.mul_lt_mul_of_pos_left hgeo_lt (by omega : 0 < (p.length - q.length) + 1)
+        have hstepA : 2 ^ numVars p ≤ ((p.length - q.length) + 1) *
+            ((List.range ((p.length - q.length) / 2 + 1)).map
+              (fun tr => 2 ^ (3 + (p.length - q.length) - tr))).sum :=
+          Nat.le_trans h3b hsum_le
+        have hstepC := Nat.lt_of_le_of_lt hstepA hmul_le2
+        rw [hpow_mul] at hstepC
+        have hstepD := Nat.lt_trans hstepC hmul_lt
+        exact absurd (Nat.lt_of_le_of_lt h2d_le hstepD) (Nat.lt_irrefl _)
+
+/-- Corollary: Conjecture 1 holds whenever `#var(p) ≤ 7` and `|q| + 2 ≤ |p|`. -/
+theorem conjecture1_of_numVars_p_le_seven_diff_ge_two {α : Type} [DecidableEq α] (a₀ a₁ : α) (h01 : a₀ ≠ a₁)
+    {p q : Pattern α} (hp : p ≠ []) (hq : q ≠ []) (hvp7 : numVars p ≤ 7)
+    (hd2 : q.length + 2 ≤ p.length) (hstrict : LangStrict p q) : phi q < phi p := by
+  by_cases hphi : phi q < phi p
+  · exact hphi
+  exfalso
+  have hnv_p_le := numVars_le_length p
+  have hnv_q_le := numVars_le_length q
+  have hvq3 : numVars q ≤ 3 := by
+    unfold phi at hphi; omega
+  exact hphi (conjecture1_of_numVars_q_le_three a₀ a₁ h01 hp hq hvq3 hstrict)
+
+/-! ## Section 14: Linear Length-Difference Bound (`4 · #var(q) ≤ |p| - |q|`) -/
+
+theorem binChoose_absorp : ∀ n : Nat,
+    ∀ k : Nat,
+      (k + 1) * binChoose (n + 1) (k + 1) = (n + 1) * binChoose n k ∧
+      (k ≤ n + 1 → (n + 1 - k) * binChoose (n + 1) k = (n + 1) * binChoose n k) := by
+  intro n
+  induction n with
+  | zero =>
+      intro k
+      constructor
+      · cases k with | zero => rfl | succ k => simp [binChoose]
+      · intro hk
+        cases k with
+        | zero => rfl
+        | succ k =>
+            have hk0 : k = 0 := by omega
+            subst hk0; simp [binChoose]
+  | succ n ih =>
+      intro k
+      have hk1 : (k + 1) * binChoose (n + 2) (k + 1) = (n + 2) * binChoose (n + 1) k := by
+        by_cases hkn : k ≤ n + 1
+        · have h2 := (ih k).2 hkn
+          have h1 := (ih k).1
+          calc (k + 1) * binChoose (n + 2) (k + 1)
+              = (k + 1) * (binChoose (n + 1) k + binChoose (n + 1) (k + 1)) := rfl
+            _ = (k + 1) * binChoose (n + 1) k + (k + 1) * binChoose (n + 1) (k + 1) := Nat.mul_add ..
+            _ = (k + 1) * binChoose (n + 1) k + (n + 1) * binChoose n k := by rw [h1]
+            _ = (k + 1) * binChoose (n + 1) k + (n + 1 - k) * binChoose (n + 1) k := by rw [← h2]
+            _ = (k + 1 + (n + 1 - k)) * binChoose (n + 1) k := (Nat.add_mul ..).symm
+            _ = (n + 2) * binChoose (n + 1) k := by rw [show k + 1 + (n + 1 - k) = n + 2 by omega]
+        · have h0a : binChoose (n + 1) k = 0 := binChoose_lt_eq_zero (n + 1) k (by omega)
+          have h0b : binChoose (n + 2) (k + 1) = 0 := binChoose_lt_eq_zero (n + 2) (k + 1) (by omega)
+          rw [h0a, h0b, Nat.mul_zero, Nat.mul_zero]
+      refine ⟨hk1, ?_⟩
+      intro hk
+      cases k with
+      | zero => simp [binChoose]
+      | succ j =>
+          have hj : j ≤ n + 1 := by omega
+          have h2a := (ih j).2 hj
+          by_cases hj1 : j + 1 ≤ n + 1
+          · have h2b := (ih (j + 1)).2 hj1
+            have heq_sub : n + 1 + 1 - (j + 1) = n + 1 - j := Nat.succ_sub_succ (n + 1) j
+            have hlhs_rec : binChoose (n + 1 + 1) (j + 1) =
+                binChoose (n + 1) j + binChoose (n + 1) (j + 1) := rfl
+            have hrec : binChoose (n + 1) (j + 1) = binChoose n j + binChoose n (j + 1) := rfl
+            have hsplit : (n + 1 - j) * binChoose (n + 1) (j + 1) =
+                (n + 1 - (j + 1)) * binChoose (n + 1) (j + 1) + binChoose (n + 1) (j + 1) := by
+              have : n + 1 - j = (n + 1 - (j + 1)) + 1 := by omega
+              rw [this, Nat.add_mul, Nat.one_mul]
+            rw [heq_sub, hlhs_rec, Nat.mul_add, h2a, hsplit, h2b]
+            have hmul_rec : (n + 1) * binChoose n j + (n + 1) * binChoose n (j + 1) =
+                (n + 1) * binChoose (n + 1) (j + 1) := by
+              rw [hrec, Nat.mul_add]
+            rw [← Nat.add_assoc, hmul_rec, Nat.add_mul (n + 1) 1 (binChoose (n + 1) (j + 1)), Nat.one_mul]
+          · have hjeq : j = n + 1 := by omega
+            subst hjeq
+            have h0 : binChoose (n + 1) (n + 2) = 0 := binChoose_lt_eq_zero (n + 1) (n + 2) (Nat.lt_succ_self _)
+            simp [h0]
+
+theorem two_mul_binChoose_lt_pow : ∀ r d : Nat, 4 * r + 2 ≤ d → 2 * binChoose (d + r) r < 2 ^ d := by
+  intro r
+  have hbase : ∀ r : Nat, 2 * binChoose (4 * r + 2 + r) r < 2 ^ (4 * r + 2) := by
+    intro r'
+    induction r' with
+    | zero => decide
+    | succ r' ih =>
+        by_cases hr0 : r' = 0
+        · subst hr0; decide
+        · have hr1 : 1 ≤ r' := by omega
+          have h1 := (binChoose_absorp (5 * r' + 6) r').1
+          have h2 := (binChoose_absorp (5 * r' + 5) r').2 (by omega)
+          have h3 := (binChoose_absorp (5 * r' + 4) r').2 (by omega)
+          have h4 := (binChoose_absorp (5 * r' + 3) r').2 (by omega)
+          have h5 := (binChoose_absorp (5 * r' + 2) r').2 (by omega)
+          simp only [show 4 * (r' + 1) + 2 + (r' + 1) = 5 * r' + 7 by omega,
+                     show 5 * r' + 6 - r' = 4 * r' + 6 by omega,
+                     show 5 * r' + 5 - r' = 4 * r' + 5 by omega,
+                     show 5 * r' + 4 - r' = 4 * r' + 4 by omega,
+                     show 5 * r' + 3 - r' = 4 * r' + 3 by omega,
+                     show 4 * r' + 2 + r' = 5 * r' + 2 by omega] at ih h1 h2 h3 h4 h5 ⊢
+          let a0 := r' + 1
+          let a1 := 4 * r' + 6
+          let a2 := 4 * r' + 5
+          let a3 := 4 * r' + 4
+          let a4 := 4 * r' + 3
+          let b0 := 5 * r' + 7
+          let b1 := 5 * r' + 6
+          let b2 := 5 * r' + 5
+          let b3 := 5 * r' + 4
+          let b4 := 5 * r' + 3
+          let den := a0 * a1 * a2 * a3 * a4
+          let num := b0 * b1 * b2 * b3 * b4
+          have hden_pos : 0 < den := by
+            dsimp [den, a0, a1, a2, a3, a4]
+            exact Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by omega)) (by omega)) (by omega)
+          have hnum_pos : 0 < num := by
+            dsimp [num, b0, b1, b2, b3, b4]
+            exact Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by omega)) (by omega)) (by omega)
+          have hlhs_eq : den * (2 * binChoose (5 * r' + 7) (r' + 1)) =
+              num * (2 * binChoose (5 * r' + 2) r') := by
+            have step1 : a0 * binChoose (5 * r' + 7) (r' + 1) = b0 * binChoose (5 * r' + 6) r' := h1
+            have step2 : a1 * binChoose (5 * r' + 6) r' = b1 * binChoose (5 * r' + 5) r' := h2
+            have step3 : a2 * binChoose (5 * r' + 5) r' = b2 * binChoose (5 * r' + 4) r' := h3
+            have step4 : a3 * binChoose (5 * r' + 4) r' = b3 * binChoose (5 * r' + 3) r' := h4
+            have step5 : a4 * binChoose (5 * r' + 3) r' = b4 * binChoose (5 * r' + 2) r' := h5
+            have chain : (a0 * a1 * a2 * a3 * a4) * binChoose (5 * r' + 7) (r' + 1) =
+                (b0 * b1 * b2 * b3 * b4) * binChoose (5 * r' + 2) r' := by
+              calc (a0 * a1 * a2 * a3 * a4) * binChoose (5 * r' + 7) (r' + 1)
+                  = (a1 * a2 * a3 * a4) * (a0 * binChoose (5 * r' + 7) (r' + 1)) := by ac_rfl
+                _ = (a1 * a2 * a3 * a4) * (b0 * binChoose (5 * r' + 6) r') := by rw [step1]
+                _ = b0 * (a2 * a3 * a4) * (a1 * binChoose (5 * r' + 6) r') := by ac_rfl
+                _ = b0 * (a2 * a3 * a4) * (b1 * binChoose (5 * r' + 5) r') := by rw [step2]
+                _ = (b0 * b1) * (a3 * a4) * (a2 * binChoose (5 * r' + 5) r') := by ac_rfl
+                _ = (b0 * b1) * (a3 * a4) * (b2 * binChoose (5 * r' + 4) r') := by rw [step3]
+                _ = (b0 * b1 * b2) * a4 * (a3 * binChoose (5 * r' + 4) r') := by ac_rfl
+                _ = (b0 * b1 * b2) * a4 * (b3 * binChoose (5 * r' + 3) r') := by rw [step4]
+                _ = (b0 * b1 * b2 * b3) * (a4 * binChoose (5 * r' + 3) r') := by ac_rfl
+                _ = (b0 * b1 * b2 * b3) * (b4 * binChoose (5 * r' + 2) r') := by rw [step5]
+                _ = (b0 * b1 * b2 * b3 * b4) * binChoose (5 * r' + 2) r' := by ac_rfl
+            calc den * (2 * binChoose (5 * r' + 7) (r' + 1))
+                = 2 * (den * binChoose (5 * r' + 7) (r' + 1)) := by ac_rfl
+              _ = 2 * (num * binChoose (5 * r' + 2) r') := by dsimp [den, num]; rw [chain]
+              _ = num * (2 * binChoose (5 * r' + 2) r') := by ac_rfl
+          have hf0 : b0 ≤ 6 * a0 := by dsimp [b0, a0]; omega
+          have hf1 : 4 * b1 ≤ 5 * a1 := by dsimp [b1, a1]; omega
+          have hf2 : 4 * b2 ≤ 5 * a2 := by dsimp [b2, a2]; omega
+          have hf3 : 4 * b3 ≤ 5 * a3 := by dsimp [b3, a3]; omega
+          have hf4 : 4 * b4 ≤ 5 * a4 := by dsimp [b4, a4]; omega
+          have hmul_f := Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul hf0 hf1) hf2) hf3) hf4
+          have hnum_le : 256 * num ≤ 3750 * den := by
+            have e1 : 256 * num = b0 * (4 * b1) * (4 * b2) * (4 * b3) * (4 * b4) := by
+              dsimp [num]
+              simp only [show (256 : Nat) = 4 * 4 * 4 * 4 by rfl]
+              ac_rfl
+            have e2 : 3750 * den = (6 * a0) * (5 * a1) * (5 * a2) * (5 * a3) * (5 * a4) := by
+              dsimp [den]
+              simp only [show (3750 : Nat) = 6 * 5 * 5 * 5 * 5 by rfl]
+              ac_rfl
+            rw [e1, e2]; exact hmul_f
+          have h16 : num ≤ 16 * den := by
+            have hle4096 : 256 * num ≤ 256 * (16 * den) := by
+              have hle1 : 3750 * den ≤ 4096 * den := Nat.mul_le_mul_right den (by decide)
+              have h4096 : 4096 * den = 256 * (16 * den) := by
+                have hc : 4096 = 256 * 16 := rfl
+                rw [hc, Nat.mul_assoc]
+              exact Nat.le_trans hnum_le (h4096 ▸ hle1)
+            exact Nat.le_of_mul_le_mul_left hle4096 (by decide : 0 < 256)
+          have hstep1 := Nat.mul_lt_mul_of_pos_left ih hnum_pos
+          have hstep2 := Nat.mul_le_mul_right (2 ^ (4 * r' + 2)) h16
+          have hpow4 : 16 * 2 ^ (4 * r' + 2) = 2 ^ (4 * (r' + 1) + 2) := by
+            have : 4 * (r' + 1) + 2 = (4 * r' + 2) + 4 := by omega
+            have h24 : 2 ^ 4 = 16 := rfl
+            rw [this, Nat.pow_add 2 (4 * r' + 2) 4, h24, Nat.mul_comm]
+          have hlt_den : den * (2 * binChoose (5 * r' + 7) (r' + 1)) < den * 2 ^ (4 * (r' + 1) + 2) := by
+            calc den * (2 * binChoose (5 * r' + 7) (r' + 1))
+                = num * (2 * binChoose (5 * r' + 2) r') := hlhs_eq
+              _ < num * 2 ^ (4 * r' + 2) := hstep1
+              _ ≤ (16 * den) * 2 ^ (4 * r' + 2) := hstep2
+              _ = den * (16 * 2 ^ (4 * r' + 2)) := by ac_rfl
+              _ = den * 2 ^ (4 * (r' + 1) + 2) := by rw [hpow4]
+          exact Nat.lt_of_mul_lt_mul_left hlt_den
+  intro d hd
+  have ⟨k, hk⟩ : ∃ k, d = 4 * r + 2 + k := ⟨d - (4 * r + 2), by omega⟩
+  subst hk
+  induction k with
+  | zero => simp only [Nat.add_zero]; exact hbase r
+  | succ k ihk =>
+      let d' := 4 * r + 2 + k
+      have habs := (binChoose_absorp (d' + r) r).2 (by omega)
+      have hsub : d' + r + 1 - r = d' + 1 := by omega
+      have hadj : d' + r + 1 = d' + 1 + r := by omega
+      rw [hsub, hadj] at habs
+      have ih' : 2 * binChoose (d' + r) r < 2 ^ d' := ihk (by omega)
+      have hrle : d' + r + 1 ≤ 2 * (d' + 1) := by dsimp [d']; omega
+      have hmul1 : (d' + 1) * (2 * binChoose (d' + 1 + r) r) = (d' + r + 1) * (2 * binChoose (d' + r) r) := by
+        calc (d' + 1) * (2 * binChoose (d' + 1 + r) r)
+            = 2 * ((d' + 1) * binChoose (d' + 1 + r) r) := by ac_rfl
+          _ = 2 * ((d' + r + 1) * binChoose (d' + r) r) := by rw [habs, ← hadj]
+          _ = (d' + r + 1) * (2 * binChoose (d' + r) r) := by ac_rfl
+      have hlt1 := Nat.mul_lt_mul_of_pos_left ih' (by omega : 0 < d' + r + 1)
+      have hle2 := Nat.mul_le_mul_right (2 ^ d') hrle
+      have hpow : (2 * (d' + 1)) * 2 ^ d' = (d' + 1) * 2 ^ (d' + 1) := by
+        rw [Nat.pow_succ 2 d']; ac_rfl
+      have hlt_tot : (d' + 1) * (2 * binChoose (d' + 1 + r) r) < (d' + 1) * 2 ^ (d' + 1) := by
+        calc (d' + 1) * (2 * binChoose (d' + 1 + r) r) = _ := hmul1
+          _ < (d' + r + 1) * 2 ^ d' := hlt1
+          _ ≤ (2 * (d' + 1)) * 2 ^ d' := hle2
+          _ = (d' + 1) * 2 ^ (d' + 1) := hpow
+      change 2 * binChoose (d' + 1 + r) r < 2 ^ (d' + 1)
+      exact Nat.lt_of_mul_lt_mul_left hlt_tot
+
+/-- Conjecture 1 holds unconditionally for ALL `(p, q)` with `4 * #var(q) ≤ |p| - |q|`
+    (unbounded `#var(p)`, unbounded `#var(q)`, any alphabet with `|α| ≥ 2`). -/
+theorem conjecture1_of_diff_ge_four_numVars_q {α : Type} [DecidableEq α] (a₀ a₁ : α) (h01 : a₀ ≠ a₁)
+    {p q : Pattern α} (_hp : p ≠ []) (_hq : q ≠ [])
+    (hd4 : 4 * numVars q ≤ p.length - q.length) (hstrict : LangStrict p q) :
+    phi q < phi p := by
+  have hlen := length_le_of_langSub a₀ hstrict.1
+  have hvq_pos := numVars_pos_of_langStrict a₀ a₁ h01 hstrict
+  by_cases hreg : IsRegular q
+  · exact conjecture1_of_regular a₀ a₁ h01 hreg hstrict
+  by_cases hphi : phi q < phi p
+  · exact hphi
+  exfalso
+  have hd_pos : 1 ≤ p.length - q.length := by omega
+  have hnv_p_le := numVars_le_length p
+  have hnv_q_le := numVars_le_length q
+  have hdiff_vp : numVars q + 2 * (p.length - q.length) ≤ numVars p := by
+    unfold phi at hphi; omega
+  have h2d_le : 2 ^ (numVars q + 2 * (p.length - q.length)) ≤ 2 ^ numVars p :=
+    Nat.pow_le_pow_right (by omega : 0 < 2) hdiff_vp
+  by_cases hvq1 : numVars q = 1
+  · exact absurd (conjecture1_of_numVars_q_le_three a₀ a₁ h01 _hp _hq (by omega) hstrict) hphi
+  have hvq2 : 2 ≤ numVars q := by omega
+  obtain ⟨r, hr_in, hocc_r⟩ := exists_repeated_var_of_not_regular hreg
+  have hcb := (boolWords_card_le_qCompBound a₀ a₁ h01 hstrict.1 hreg hd_pos r hr_in hocc_r).2 hvq2
+  let d := p.length - q.length
+  let k := numVars q
+  have hbin_le : ∀ tr ∈ List.range (d / 2 + 1),
+      binChoose (d - 2 * tr + (k - 2)) (k - 2) ≤ binChoose (d + (k - 2)) (k - 2) :=
+    fun tr _ => binChoose_mono_left (k - 2) (by omega)
+  have hsum_le := sum_map_mul_le (List.range (d / 2 + 1)) (binChoose (d + (k - 2)) (k - 2))
+    (fun tr => binChoose (d - 2 * tr + (k - 2)) (k - 2))
+    (fun tr => 2 ^ (k + d - tr)) hbin_le
+  have hgeo := geo_sum_pow_lt (k + d) (d / 2) (by omega)
+  have hgeo_lt : ((List.range (d / 2 + 1)).map (fun tr => 2 ^ (k + d - tr))).sum < 2 ^ (k + d + 1) := by
+    have : 0 < 2 ^ (k + d - d / 2) := Nat.pow_pos (by omega)
+    omega
+  have hbin_pos : 0 < binChoose (d + (k - 2)) (k - 2) := binChoose_pos (d + (k - 2)) (k - 2) (by omega)
+  have hmul_lt1 := Nat.mul_lt_mul_of_pos_left hgeo_lt hbin_pos
+  have hpow_bind : binChoose (d + (k - 2)) (k - 2) * 2 ^ (k + d + 1) =
+      (2 * binChoose (d + (k - 2)) (k - 2)) * 2 ^ (k + d) := by
+    rw [Nat.pow_succ 2 (k + d)]
+    have : binChoose (d + (k - 2)) (k - 2) * (2 ^ (k + d) * 2) =
+        (2 * binChoose (d + (k - 2)) (k - 2)) * 2 ^ (k + d) := by
+      rw [Nat.mul_comm (2 ^ (k + d)) 2, ← Nat.mul_assoc, Nat.mul_comm (binChoose _ _) 2]
+    exact this
+  have h2bin := two_mul_binChoose_lt_pow (k - 2) d (by dsimp [k, d]; omega)
+  have hmul_lt2 := Nat.mul_lt_mul_of_pos_right h2bin (@Nat.pow_pos 2 (k + d) (by omega))
+  rw [← Nat.pow_add] at hmul_lt2
+  have hpow_eq : d + (k + d) = k + 2 * d := by omega
+  rw [hpow_eq] at hmul_lt2
+  have hstep1 : 2 ^ numVars p ≤ binChoose (d + (k - 2)) (k - 2) *
+      ((List.range (d / 2 + 1)).map (fun tr => 2 ^ (k + d - tr))).sum :=
+    Nat.le_trans hcb hsum_le
+  have hstep2 := Nat.lt_of_le_of_lt hstep1 hmul_lt1
+  rw [hpow_bind] at hstep2
+  have hstep3 := Nat.lt_trans hstep2 hmul_lt2
+  exact absurd (Nat.lt_of_le_of_lt h2d_le hstep3) (Nat.lt_irrefl _)
+
+/-! ## Section 15: Unbounded Constant-Free All-Distinct `p` at `d = 1` -/
+
+def allDistSubst {α : Type} (p : Pattern α) (w : List α) (a₀ : α) : GroundSubst α :=
+  fun x => match (List.zip p w).find? (fun pr => match pr.1 with | Token.var u => u == x | _ => false) with
+    | some (_, c) => [c]
+    | none => [a₀]
+
+theorem applyGround_allDistSubst {α : Type} (a₀ : α) :
+    ∀ (p : Pattern α) (w : List α),
+      totalConsts p = 0 → numVars p = p.length → w.length = p.length →
+      applyGround (allDistSubst p w a₀) p = w
+  | [], [], _, _, _ => rfl
+  | [], _ :: _, _, _, hw => by simp at hw
+  | Token.const _ :: _, _, hc, _, _ => by simp [totalConsts] at hc
+  | Token.var _ :: _, [], _, _, hw => by simp at hw
+  | Token.var v :: ps, c :: cs, hc, hnv, hw => by
+      have hc_ps : totalConsts ps = 0 := by simpa [totalConsts] using hc
+      have hlen_ps : cs.length = ps.length := by simp at hw; omega
+      have hvars_le := numVars_le_length ps
+      have hv_not : v ∉ vars ps := by
+        intro hmem
+        have hnv_eq : vars (Token.var v :: ps) = vars ps := by simp [vars, hmem]
+        unfold numVars at hnv
+        rw [hnv_eq] at hnv
+        simp only [List.length_cons] at hnv
+        have := numVars_le_length ps
+        unfold numVars at this
+        omega
+      have hnv_ps : numVars ps = ps.length := by
+        have hdef : vars (Token.var v :: ps) = v :: vars ps := by simp [vars, hv_not]
+        unfold numVars at hnv ⊢
+        rw [hdef, List.length_cons] at hnv
+        simp only [List.length_cons] at hnv
+        omega
+      have ih := applyGround_allDistSubst a₀ ps cs hc_ps hnv_ps hlen_ps
+      have hhead : allDistSubst (Token.var v :: ps) (c :: cs) a₀ v = [c] := by
+        simp [allDistSubst, List.zip_cons_cons]
+      have htail : applyGround (allDistSubst (Token.var v :: ps) (c :: cs) a₀) ps =
+          applyGround (allDistSubst ps cs a₀) ps := by
+        apply applyGround_congr
+        intro x hx
+        have hxv : x ≠ v := fun heq => hv_not (heq ▸ mem_vars_iff.mpr hx)
+        have hbv : (v == x) = false := beq_false_of_ne hxv.symm
+        simp [allDistSubst, List.zip_cons_cons, hbv]
+      simp only [applyGround, hhead, List.singleton_append, htail, ih]
+
+theorem tokAt_vars_eq_of_varOcc_ge_two {α : Type} :
+    ∀ (q : Pattern α) (r : Nat), 2 ≤ varOcc r q →
+      ∃ a b, a < b ∧ b < q.length ∧ tokAt q a = some (Token.var r) ∧ tokAt q b = some (Token.var r)
+  | [], _, h => by simp [varOcc] at h
+  | t :: qs, r, h => by
+      cases t with
+      | const _ =>
+          simp only [varOcc] at h
+          obtain ⟨a, b, hab, hb, ha, hbt⟩ := tokAt_vars_eq_of_varOcc_ge_two qs r h
+          exact ⟨a + 1, b + 1, by omega, by simp; omega, ha, hbt⟩
+      | var v =>
+          by_cases hvr : v = r
+          · subst hvr
+            have h1 : 1 ≤ varOcc v qs := by simp [varOcc] at h; omega
+            have hmem : ∃ b, b < qs.length ∧ tokAt qs b = some (Token.var v) := by
+              clear h
+              induction qs with
+              | nil => simp [varOcc] at h1
+              | cons u us ihu =>
+                  cases u with
+                  | const _ =>
+                      obtain ⟨b, hb, hbt⟩ := ihu (by simpa [varOcc] using h1)
+                      exact ⟨b + 1, by simp; omega, hbt⟩
+                  | var w =>
+                      by_cases hwv : w = v
+                      · subst hwv; exact ⟨0, by simp, rfl⟩
+                      · obtain ⟨b, hb, hbt⟩ := ihu (by simpa [varOcc, hwv] using h1)
+                        exact ⟨b + 1, by simp; omega, hbt⟩
+            obtain ⟨b, hb, hbt⟩ := hmem
+            exact ⟨0, b + 1, by omega, by simp; omega, rfl, hbt⟩
+          · simp only [varOcc, hvr, ite_false, Nat.zero_add] at h
+            obtain ⟨a, b, hab, hb, ha, hbt⟩ := tokAt_vars_eq_of_varOcc_ge_two qs r h
+            exact ⟨a + 1, b + 1, by omega, by simp; omega, ha, hbt⟩
+
+theorem mem_of_tokAt {α : Type} : ∀ {l : List α} {k : Nat} {x : α},
+    tokAt l k = some x → x ∈ l
+  | [], _, _, h => by simp [tokAt] at h
+  | y :: _, 0, x, h => by simp [tokAt] at h; subst h; exact List.mem_cons_self ..
+  | _ :: ys, k + 1, x, h => List.mem_cons_of_mem _ (mem_of_tokAt h)
+
+theorem tokAt_applyGround_len_eq {α : Type} (τ : GroundSubst α) {v : Nat} :
+    ∀ (r : Pattern α) (k : Nat), (∀ x, Token.var x ∈ r → (τ x).length = 1) →
+      tokAt r k = some (Token.var v) → tokAt (applyGround τ r) k = tokAt (τ v) 0
+  | [], _, _, h => by simp [tokAt] at h
+  | Token.const _ :: ps, 0, _, h => by simp [tokAt] at h
+  | Token.const _ :: ps, k + 1, hl, h => by
+      simp only [applyGround, tokAt]
+      exact tokAt_applyGround_len_eq τ ps k (fun x hx => hl x (List.mem_cons_of_mem _ hx)) h
+  | Token.var u :: ps, k, hl, h => by
+      have hu1 : (τ u).length = 1 := hl u (List.mem_cons_self ..)
+      obtain ⟨c, hc⟩ := eq_singleton_of_len_one hu1
+      cases k with
+      | zero =>
+          simp only [tokAt, Option.some.injEq, Token.var.injEq] at h
+          subst h; simp [applyGround, hc, tokAt]
+      | succ k =>
+          simp only [applyGround, hc, List.singleton_append, tokAt]
+          exact tokAt_applyGround_len_eq τ ps k (fun x hx => hl x (List.mem_cons_of_mem _ hx)) h
+
+theorem tokAt_plus_one_at {α : Type} {τ : GroundSubst α} (hτ : NonErasing τ) (v : Nat) :
+    ∀ (r : Pattern α) (k : Nat),
+      (applyGround τ r).length = r.length + 1 → tokAt r k = some (Token.var v) → (τ v).length = 1 →
+      tokAt (applyGround τ r) k = tokAt (τ v) 0 ∨
+      (0 < k ∧ tokAt (applyGround τ r) (k + 1) = tokAt (τ v) 0)
+  | [], _, hlen, h, _ => by simp [tokAt] at h
+  | t :: ps, k, hlen, hk, hv1 => by
+      have hge_ps := length_le_applyGround hτ ps
+      cases t with
+      | const _ =>
+          cases k with
+          | zero => simp [tokAt] at hk
+          | succ k' =>
+              have hlen' : (applyGround τ ps).length = ps.length + 1 := by simp [applyGround] at hlen; omega
+              rcases tokAt_plus_one_at hτ v ps k' hlen' hk hv1 with e1 | ⟨_, e2⟩
+              · exact Or.inl e1
+              · exact Or.inr ⟨Nat.zero_lt_succ k', e2⟩
+      | var u =>
+          have hu1 := len_pos_of_ne_nil (hτ u)
+          have hlen_sum : (τ u).length + (applyGround τ ps).length = ps.length + 2 := by
+            simp [applyGround] at hlen; omega
+          by_cases hu2 : (τ u).length = 2
+          · have hps_eq : (applyGround τ ps).length = ps.length := by omega
+            have hunit := (applyGround_len_eq_iff hτ).mp hps_eq
+            cases k with
+            | zero =>
+                simp only [tokAt, Option.some.injEq, Token.var.injEq] at hk
+                subst hk; omega
+            | succ k' =>
+                have ea := tokAt_applyGround_len_eq τ ps k' hunit hk
+                have hshift : tokAt (τ u ++ applyGround τ ps) (k' + 2) = tokAt (applyGround τ ps) k' := by
+                  rw [show k' + 2 = (τ u).length + k' by omega]
+                  exact tokAt_append_right (τ u) (applyGround τ ps) k'
+                exact Or.inr ⟨Nat.zero_lt_succ k', by simp only [applyGround, hshift]; exact ea⟩
+          · have hu1' : (τ u).length = 1 := by omega
+            obtain ⟨c, hc⟩ := eq_singleton_of_len_one hu1'
+            have hlen' : (applyGround τ ps).length = ps.length + 1 := by omega
+            cases k with
+            | zero =>
+                simp only [tokAt, Option.some.injEq, Token.var.injEq] at hk
+                subst hk; exact Or.inl (by simp [applyGround, hc, tokAt])
+            | succ k' =>
+                rcases tokAt_plus_one_at hτ v ps k' hlen' hk hv1 with e1 | ⟨_, e2⟩
+                · exact Or.inl (by simp [applyGround, hc, tokAt, e1])
+                · exact Or.inr ⟨Nat.zero_lt_succ k', by simp [applyGround, hc, tokAt, e2]⟩
+
+theorem repeated_var_tokAt_eq_of_plus_one {α : Type} {τ : GroundSubst α} (hτ : NonErasing τ) :
+    ∀ (q : Pattern α) (r a b : Nat),
+      (applyGround τ q).length = q.length + 1 →
+      a < b → b < q.length → tokAt q a = some (Token.var r) → tokAt q b = some (Token.var r) →
+      (tokAt (applyGround τ q) a = tokAt (applyGround τ q) b) ∨
+      (a + 1 < b ∧ tokAt (applyGround τ q) a = tokAt (applyGround τ q) (b + 1)) ∨
+      (tokAt (applyGround τ q) (a + 1) = tokAt (applyGround τ q) (b + 1)) := by
+  intro q
+  induction q with
+  | nil => intro _ _ _ _ _ hb; simp at hb
+  | cons t qs ih =>
+      intro r a b hlen hab hb ha hbt
+      have hge_qs : qs.length ≤ (applyGround τ qs).length := length_le_applyGround hτ qs
+      cases t with
+      | const _ =>
+          cases a with
+          | zero => simp [tokAt] at ha
+          | succ a' =>
+              cases b with
+              | zero => omega
+              | succ b' =>
+                  have hlen' : (applyGround τ qs).length = qs.length + 1 := by
+                    simp [applyGround] at hlen; omega
+                  rcases ih r a' b' hlen' (by omega) (by simp at hb; omega) ha hbt with e1 | ⟨hgt, e2⟩ | e3
+                  · exact Or.inl e1
+                  · exact Or.inr (Or.inl ⟨by omega, e2⟩)
+                  · exact Or.inr (Or.inr e3)
+      | var u =>
+          have hu1 : 1 ≤ (τ u).length := len_pos_of_ne_nil (hτ u)
+          have hlen_sum : (τ u).length + (applyGround τ qs).length = qs.length + 2 := by
+            simp [applyGround] at hlen; omega
+          by_cases hu2 : (τ u).length = 2
+          · have hqs_eq : (applyGround τ qs).length = qs.length := by omega
+            have hunit : ∀ x, Token.var x ∈ qs → (τ x).length = 1 :=
+              (applyGround_len_eq_iff hτ).mp hqs_eq
+            cases a with
+            | zero =>
+                exfalso
+                simp only [tokAt, Option.some.injEq, Token.var.injEq] at ha
+                subst ha
+                cases b with
+                | zero => omega
+                | succ b' =>
+                    have hbt' : tokAt qs b' = some (Token.var u) := hbt
+                    have hmem := mem_of_tokAt hbt'
+                    exact absurd (hunit u hmem) (by omega)
+            | succ a' =>
+                cases b with
+                | zero => omega
+                | succ b' =>
+                    have ea := tokAt_applyGround_len_eq τ qs a' hunit ha
+                    have eb := tokAt_applyGround_len_eq τ qs b' hunit hbt
+                    have hshift : ∀ k, tokAt (τ u ++ applyGround τ qs) (k + 2) = tokAt (applyGround τ qs) k := by
+                      intro k
+                      rw [show k + 2 = (τ u).length + k by omega]
+                      exact tokAt_append_right (τ u) (applyGround τ qs) k
+                    exact Or.inr (Or.inr (by simp only [applyGround, hshift a', hshift b', ea, eb]))
+          · have hu1' : (τ u).length = 1 := by omega
+            obtain ⟨c, hc⟩ := eq_singleton_of_len_one hu1'
+            have hlen' : (applyGround τ qs).length = qs.length + 1 := by omega
+            cases a with
+            | zero =>
+                simp only [tokAt, Option.some.injEq, Token.var.injEq] at ha
+                subst ha
+                cases b with
+                | zero => omega
+                | succ b' =>
+                    rcases tokAt_plus_one_at hτ u qs b' hlen' hbt hu1' with e1 | ⟨hgt, e2⟩
+                    · exact Or.inl (by simp [applyGround, hc, tokAt, e1])
+                    · exact Or.inr (Or.inl ⟨by omega, by simp [applyGround, hc, tokAt, e2]⟩)
+            | succ a' =>
+                cases b with
+                | zero => omega
+                | succ b' =>
+                    simp only [applyGround, hc, List.singleton_append, tokAt]
+                    rcases ih r a' b' hlen' (by omega) (by simp at hb; omega) ha hbt with e1 | ⟨hgt, e2⟩ | e3
+                    · exact Or.inl e1
+                    · exact Or.inr (Or.inl ⟨by omega, e2⟩)
+                    · exact Or.inr (Or.inr e3)
+
+theorem tokAt_map_range {α : Type} (f : Nat → α) : ∀ (n i : Nat),
+    i < n → tokAt ((List.range n).map f) i = some (f i) := by
+  intro n; induction n with
+  | zero => intro _ h; omega
+  | succ n ih =>
+      intro i hi
+      rw [List.range_succ, List.map_append]
+      by_cases hin : i < n
+      · rw [tokAt_append_left _ _ i (by rw [List.length_map, List.length_range]; exact hin)]
+        exact ih i hin
+      · have hieq : i = n := by omega
+        subst hieq
+        have hlen : ((List.range i).map f).length = i := by simp
+        have happ := tokAt_append_right ((List.range i).map f) [f i] 0
+        rw [hlen, Nat.add_zero] at happ
+        simpa [List.map_singleton, tokAt] using happ
+
+theorem allDistSubst_nonErasing {α : Type} (p : Pattern α) (w : List α) (a₀ : α) :
+    NonErasing (allDistSubst p w a₀) := by
+  intro x
+  dsimp [allDistSubst]
+  cases (List.zip p w).find? (fun pr => match pr.1 with | Token.var u => u == x | _ => false) with
+  | none => intro h; cases h
+  | some _ => intro h; cases h
+
+/-- Conjecture 1 holds unconditionally whenever `|p| = |q| + 1` and `p` is constant-free with all-distinct
+    variables (unbounded `#var(p)` and `#var(q)` over any alphabet `|α| ≥ 2`). -/
+theorem conjecture1_of_all_distinct_p_diff_one {α : Type} [DecidableEq α] (a₀ a₁ : α) (h01 : a₀ ≠ a₁)
+    {p q : Pattern α} (hstrict : LangStrict p q) (hd1 : p.length = q.length + 1)
+    (hc0 : totalConsts p = 0) (hall : numVars p = p.length) : phi q < phi p := by
+  by_cases hreg : IsRegular q
+  · exact conjecture1_of_regular a₀ a₁ h01 hreg hstrict
+  exfalso
+  obtain ⟨r, _, hocc⟩ := exists_repeated_var_of_not_regular hreg
+  obtain ⟨a, b, hab, hb, ha, hbt⟩ := tokAt_vars_eq_of_varOcc_ge_two q r hocc
+  by_cases hadj : a + 1 = b
+  · let f : Nat → α := fun i => if i = b then a₁ else a₀
+    let w := (List.range p.length).map f
+    have hw_len : w.length = p.length := by simp [w]
+    have hw_p : Lang p w :=
+      ⟨allDistSubst p w a₀, allDistSubst_nonErasing p w a₀, applyGround_allDistSubst a₀ p w hc0 hall hw_len⟩
+    obtain ⟨τ, hτ, hτeq⟩ := hstrict.1 w hw_p
+    have hτ_len : (applyGround τ q).length = q.length + 1 := by rw [hτeq, hw_len, hd1]
+    rcases repeated_var_tokAt_eq_of_plus_one hτ q r a b hτ_len hab hb ha hbt with e1 | ⟨hgt, _⟩ | e3
+    · rw [hτeq] at e1
+      have ha_tok := tokAt_map_range f p.length a (by omega)
+      have hb_tok := tokAt_map_range f p.length b (by omega)
+      rw [ha_tok, hb_tok] at e1
+      dsimp [f] at e1
+      simp only [show a ≠ b by omega, ite_false, ite_true, Option.some.injEq] at e1
+      exact h01 e1
+    · omega
+    · rw [hτeq, hadj] at e3
+      have hb_tok := tokAt_map_range f p.length b (by omega)
+      have hb1_tok := tokAt_map_range f p.length (b + 1) (by omega)
+      rw [hb_tok, hb1_tok] at e3
+      dsimp [f] at e3
+      simp only [ite_true, show b + 1 ≠ b by omega, ite_false, Option.some.injEq] at e3
+      exact h01 e3.symm
+  · have hlt2 : a + 1 < b := by omega
+    let f : Nat → α := fun i => if i = a ∨ i = a + 1 then a₀ else a₁
+    let w := (List.range p.length).map f
+    have hw_len : w.length = p.length := by simp [w]
+    have hw_p : Lang p w :=
+      ⟨allDistSubst p w a₀, allDistSubst_nonErasing p w a₀, applyGround_allDistSubst a₀ p w hc0 hall hw_len⟩
+    obtain ⟨τ, hτ, hτeq⟩ := hstrict.1 w hw_p
+    have hτ_len : (applyGround τ q).length = q.length + 1 := by rw [hτeq, hw_len, hd1]
+    have ha_tok : tokAt w a = some a₀ := by
+      have h1 := tokAt_map_range f p.length a (by omega)
+      have hv : f a = a₀ := by dsimp [f]; simp
+      exact h1.trans (congrArg some hv)
+    have ha1_tok : tokAt w (a + 1) = some a₀ := by
+      have h1 := tokAt_map_range f p.length (a + 1) (by omega)
+      have hv : f (a + 1) = a₀ := by dsimp [f]; simp
+      exact h1.trans (congrArg some hv)
+    have hb_tok : tokAt w b = some a₁ := by
+      have h1 := tokAt_map_range f p.length b (by omega)
+      have hnb : ¬ (b = a ∨ b = a + 1) := by omega
+      dsimp [f] at h1; simp only [hnb, ite_false] at h1; exact h1
+    have hb1_tok : tokAt w (b + 1) = some a₁ := by
+      have h1 := tokAt_map_range f p.length (b + 1) (by omega)
+      have hnb : ¬ (b + 1 = a ∨ b + 1 = a + 1) := by omega
+      dsimp [f] at h1; simp only [hnb, ite_false] at h1; exact h1
+    rcases repeated_var_tokAt_eq_of_plus_one hτ q r a b hτ_len hab hb ha hbt with e1 | ⟨_, e2⟩ | e3
+    · rw [hτeq, ha_tok, hb_tok] at e1; cases e1; exact h01 rfl
+    · rw [hτeq, ha_tok, hb1_tok] at e2; cases e2; exact h01 rfl
+    · rw [hτeq, ha1_tok, hb1_tok] at e3; cases e3; exact h01 rfl
+
+
+
+
+
 
