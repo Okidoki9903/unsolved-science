@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30191",
+  "contribution_type": "solution",
+  "github_handle": "raidwaleed",
+  "models_or_engines": [
+    "Claude Sonnet 5.5",
+    "Lean 4.33.1",
+    "Mathlib v4.33.1"
+  ],
+  "summary": "Lean 4 formalization of the published answer of N. Aydin and A. Tyagi (arXiv:2609.21601, 2026) to the open problem of Aydin-Lu-Onta (2023): when does the one-generator quasi-cyclic code C = <(f_1 g, ..., f_l g)> over Z4 inherit the type 4^k1 2^k2 of the cyclic code C_g = <g>? WHOLE for Theorems 3.1, 3.2 and 4.1, with one named input assumed. Proved in Lean: the two sufficient conditions (some f_j coprime to x^m - 1 mod 2, or gcd(f_1,...,f_l, x^m - 1) = 1 in F_2[x]) and the necessary-and-sufficient Theorem 4.1: gcd(f_1,...,f_l, prod_{i in S} p_i) = 1 in F_2[x] iff C and C_g are isomorphic as Z4-modules, where x^m - 1 = p_1...p_r is the Hensel-lifted factorisation and S = {i : p_i does not divide g}. Assumed, not formalized: existence of that Hensel-lifted factorisation (hypothesis `Factorization`; an m = 3 instance is checked). Not formalized: Corollary 4.2 (freeness) and the computer search for new codes. No novelty is claimed: the results and credit belong to Aydin and Tyagi. Only propext, Classical.choice, Quot.sound are used.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "references": [
+    "https://arxiv.org/abs/2609.21601"
+  ],
+  "artifact_file": "artifacts/raidwaleed-aydin-tyagi-qc-z4-type/SOLUTION.md",
+  "proof_file": "artifacts/raidwaleed-aydin-tyagi-qc-z4-type/QCZ4Type.lean"
+}
