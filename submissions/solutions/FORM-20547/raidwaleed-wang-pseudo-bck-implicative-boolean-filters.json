@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20547",
+  "contribution_type": "solution",
+  "github_handle": "raidwaleed",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "Lean 4.33.1",
+    "Mathlib v4.33.1"
+  ],
+  "summary": "Lean 4 formalization of the published answer (yes) of Wang Wei (Filomat 32:5 (2018) 1679-1686, doi:10.2298/FIL1805679W) to the open problem, which the paper attributes to Zhang and Gong, whether in a pseudo BCK algebra or a bounded pseudo BCK algebra the notion of implicative pseudo-filter is equivalent to the notion of Boolean filter. The file defines pseudo BCK algebras (A, >=, ->, ~>, 1) by exactly the nine axioms of the paper's Definition 2.4, together with boundedness, pseudo-filters (Definition 3.1), Boolean and implicative filters (Definition 3.3), fuzzy subsets, level subsets, fuzzy pseudo-filters (Definition 3.5), and fuzzy implicative and fuzzy Boolean filters (Definition 3.7). It derives the order facts the proofs use from the axioms. It proves Theorem 4.3 (every fuzzy implicative pseudo-filter is a fuzzy Boolean filter), Theorem 4.4 (the converse) and Theorem 4.5 (for every pseudo BCK algebra, bounded or not, a subset is an implicative pseudo-filter iff it is a Boolean filter), following the paper's argument. Definition 3.3 is read as two separate implications, as the paper's Definition 3.7 and its proofs require; the joint-hypothesis reading is not claimed. A checked example, the three-element Lukasiewicz chain, shows that the notions are not vacuous. Section 5 of the paper (a Chinese remainder theorem for filters and an encoding scheme) and its Remark 4.6 are not formalized. No novelty is claimed: the result and its proof are due to Wang Wei.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "references": [
+    "https://doi.org/10.2298/FIL1805679W",
+    "https://www.pmf.ni.ac.rs/filomat-content/2018/32-5/32-5-19-6715.pdf"
+  ],
+  "artifact_file": "artifacts/raidwaleed-wang-pseudo-bck-implicative-boolean-filters/SOLUTION.md",
+  "proof_file": "artifacts/raidwaleed-wang-pseudo-bck-implicative-boolean-filters/WangPseudoBCKFilters.lean"
+}
