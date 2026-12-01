@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10073",
+  "contribution_type": "reduction",
+  "github_handle": "SkyMason",
+  "date": "2026-12-01",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Node.js / ECMAScript"
+  ],
+  "summary": "Count bottom-to-top layer orders for a prescribed mountain/valley word by memoizing the visited faces and two stacks of open creases. All 255 words through eight faces agree with a complete independent permutation scan; a face-insertion reference independently reproduces all six benchmark counts and eight published Catalan-family values. For a 17-face pattern, caching reduces nonterminal expansions from 130,384 to 29,799.",
+  "artifact_file": "artifacts/skymason-two-stack-fold-counts/README.md",
+  "reduction": {
+    "target": "Count flat stacks of labeled faces for one prescribed 1-by-n mountain/valley strip by counting completions in a finite two-stack state graph.",
+    "argument": "Process faces in bottom-to-top order. Creases at even and odd indices lie on opposite boundaries. Within either boundary two alternating interval endpoints would force a crossing. Reading each first endpoint as a push and each second endpoint as a pop of its own crease enforces exactly disjoint or nested arcs, the noncrossing condition. The crease sign and parity determine which adjacent face must appear first. Conversely any permutation satisfying these tests gives the planar flat layer order under the usual zero-thickness strip convention. After a prefix, feasible transitions depend only on the used-face mask and the two ordered stacks of unmatched creases. Summing completions over the available next faces therefore counts each complete layer order exactly once. The memoized and uncached traversals differ only by state reuse."
+  },
+  "references": [
+    "https://dmtcs.episciences.org/articles/16660",
+    "https://oeis.org/A000136"
+  ],
+  "payload": {
+    "exhaustive_words": 255,
+    "complete_permutations_through_faces": 8,
+    "catalan_families": 8,
+    "benchmark_patterns": 6,
+    "max_checked_faces": 17
+  }
+}
