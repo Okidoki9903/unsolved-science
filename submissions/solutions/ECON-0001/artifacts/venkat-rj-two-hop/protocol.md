@@ -1,0 +1,17 @@
+# Two-hop effects with sampled edges
+
+Development experiment, 1 December 2026. Fix independent clusters of eight units, 64 clusters per trial, 10,000 trials per regime, and seed 20261201. Each true cluster is an eight-cycle with an additional edge (0,4) or (1,5), selected at random. Treatment is independent Bernoulli one half for every unit. Exposure is local in the true graph out to distance two. The estimator receives cluster membership and a single independently thinned graph with known inclusion probabilities. Include complete observation, 75%, 50%, and one unequal-probability design. Each trial includes a fresh network audit.
+
+The estimand is the mean all-treated versus all-control outcome contrast. Use a direct effect varying with a baseline covariate, first- and second-hop spillover, and a treatment/neighbor interaction. Compare an oracle with full neighborhoods, naive observed neighborhoods, whole-cluster scores, unbiased inverse-sampling of two-hop neighborhoods, and a two-fold fitted combination of the latter two unbiased scores. For each record bias, RMSE, two-sided 95% Student interval coverage and mean interval width. The audit's target is 94% to 96% coverage per regime. Do not tune on these seeds. These trials use our design and are separate from any maintainer benchmark.
+
+## Second experiment
+
+All four 64-cluster development regimes missed the coverage floor for the inverse estimator (92.78% to 93.52%) despite small Monte Carlo bias. A sum of local exposure scores can be skew even with a complete network, which also undercovered. On new simulation seeds 790130 to 790133, use the same 64-cluster panel, graph shapes, target and sample sizes. Compare the original studentized interval with a cluster bootstrap-t interval for the inverse estimator, 599 bootstrap resamples per trial, taking the 2.5% and 97.5% quantiles. Record both widths and coverage. No fit of a variance multiplier or critical value to the sampled truth. Do not claim success on the official benchmark from this design.
+
+## Residualized estimator
+
+The bootstrap-t experiment improved on the basic Student interval but missed the 94% floor under 50% and 75% observation. A randomization estimator permits subtracting any fixed polynomial of the unit's own treatment and baseline features, then adding its known all-treated minus all-control contrast. This control should reduce random variation without changing the estimand. Fit an ordinary least-squares own-treatment and covariate regression once on 128 independent training clusters (seed 46122). Freeze the coefficients across all validation trials, including graph masks. Repeat the four bootstrap-t tests with 10,000 fresh draws per regime, seeds 671201 to 671204. Use the same cluster count and the same bootstrap size, quantiles and decision criterion.
+
+## Prespecified subgroup check
+
+In the same two graph topologies, estimate both baseline groups separately on fresh seeds 917201 to 917204, without refitting the frozen regression. Four units in every cluster belong to each group. The exact subgroup effects are 4.1 and 5.7. Use independent graph audits, 128 clusters per trial and 10,000 trials per regime. Report marginal 95% intervals for each group; they are not a simultaneous joint interval. Use 999 bootstrap replicates and shared resampling indices within a batch. This tests both heterogeneous effect targets at a larger cluster count. The earlier 64-cluster checks and misses remain part of the record.
