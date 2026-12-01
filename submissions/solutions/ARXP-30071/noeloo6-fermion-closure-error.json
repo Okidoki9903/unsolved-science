@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30071",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an independent Python checker"
+  ],
+  "summary": "On each finite fermion sector, an instantaneous k-RDM determines its derivative for every initial mixed state exactly at particle/hole saturation or when the two-body Hamiltonian acts as a one-body operator. The optimal error reduces to a quotient operator norm, also attained by a physical marginal update for a selected observable. A controlled hop gives the exact error at every time and every nonsaturated depth.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-fermion-closure-error/README.md",
+  "proof_file": "artifacts/noeloo6-fermion-closure-error/ControlledHop.lean",
+  "reduction": {
+    "target": "Distance from the Heisenberg observable to the space of visible Hermitian operators in operator norm",
+    "argument": "Duality identifies the worst indistinguishable states with the Jordan parts of a traceless trace-norm witness. The fixed-sector orbital decomposition determines when the distance vanishes for all derivatives. For controlled hopping the compression leaves a scalar Chebyshev disk problem."
+  },
+  "references": [
+    "https://arxiv.org/abs/1204.4395",
+    "https://arxiv.org/abs/1310.2278",
+    "https://arxiv.org/abs/1807.05299",
+    "https://arxiv.org/abs/1705.11188",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXP-30071/fermion-closure-error",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46564315147"
+  ]
+}
