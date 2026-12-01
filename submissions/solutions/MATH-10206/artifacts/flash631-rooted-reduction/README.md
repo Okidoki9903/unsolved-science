@@ -16,6 +16,10 @@ In either case the two other copies have an even total number of blanks outside 
 
 Odd order matters to the smaller-palette argument. For instance, after coloring an isolated root, Bob moves first in a remaining $K_{2,3}$. With two colors Alice replies on the opposite side using the other name and wins. Add a single blank isolated vertex and Bob can spend it first. Alice must open $K_{2,3}$, and Bob uses the second name on a second vertex of her side, blocking the opposite side.
 
+## Reducing the number of connected pieces
+
+After a first move on an odd graph, Bob is next and an even number of vertices remain. In any such position, Alice wins exactly when she can win in each independent piece, with one extra isolated vertex in each piece of odd size. This lets a rooted-counterexample search retain a single connected component after deleting the root. An odd-sized component needs one neutral move, which can be supplied by a leaf attached only to the colored root. The links below give the component proof, its game rules in Lean and a check on 372,326 partial positions. [Component theorem and checks](components/README.md)
+
 ## A necessary neighborhood when the smaller palette has three colors
 
 Suppose Alice can win with three colors after giving $r$ the name $d$. Write $N(r)$ for its neighbors and $a,b$ for the other names. In any full completion, an edge-containing component of the graph on $N(r)$ can only use $a,b$. It is connected and bipartite, so assigning one vertex fixes the two sides.
