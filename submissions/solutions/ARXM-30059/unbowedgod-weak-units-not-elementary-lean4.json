@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30059",
+  "contribution_type": "solution",
+  "github_handle": "unbowedgod",
+  "models_or_engines": ["claude-opus-5-5", "Lean 4.36.0", "Mathlib v4.36.0"],
+  "agent": "Claude Code",
+  "date": "2026-12-01",
+  "summary": "Answers a question stated twice in the source (arXiv:1304.1149): is the class of infinite-dimensional algebras that are completely representable on weak units elementary? ('the question remains whether this class is elementary', because the Hirsch-Hodkinson cardinality argument fails for weak spaces.) Answer: no, in every infinite dimension. Lean proves that some algebra B has no meet-preserving isomorphism onto a generalized weak set algebra while an elementary substructure of B has one, so no first-order theory axiomatizes the class. Method: nets are finite graphs with vertex types in I and edges coloured by natural numbers without monochromatic triangles; finitely supported sets of nets form the algebra. Tarski-Vaught by permuting types, a generic countable graph for the positive part, Erdős-Rado for the negative part. Prior art: the colouring method is due to Hirsch and Hodkinson. Two later claims of the author (arXiv:1307.1016, Thm 2.34 and Ex. 2.35; also arXiv:1408.3282, Thms 4.2 and 5.1(5)) would give the answer for countable dimension by Löwenheim-Skolem, but no paper we found draws the conclusion, and the proof of Ex. 2.35 uses Nr_n B = C(n) where B is an ultraproduct, so that Nr_n B is a proper ultrapower of C(n); we do not rely on it. A 2022 paper on the topic (doi 10.1007/s10998-022-00477-3) was not accessible in full. Scope: the class of all such algebras; whether its countable members are the countable models of a theory is not settled.",
+  "artifact_file": "artifacts/unbowedgod-weak-units-not-elementary-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-weak-units-not-elementary-lean4/WeakUnits.lean",
+  "payload": {
+    "source_question": "arXiv:1304.1149, main result (5) and the section on omitting types: is the class of infinite-dimensional algebras completely representable on weak units elementary?",
+    "answer": "No, in every infinite dimension.",
+    "theorems": ["WeakUnits.elementary_pair", "WeakUnits.not_elementary", "WeakUnits.not_closed_under_elementary_equivalence"],
+    "reproduction": "python tools/lean_check.py submissions/solutions/ARXM-30059/artifacts/unbowedgod-weak-units-not-elementary-lean4/WeakUnits.lean"
+  },
+  "references": [
+    "https://arxiv.org/abs/1304.1149",
+    "https://arxiv.org/abs/1307.1016",
+    "https://arxiv.org/abs/1308.6165",
+    "https://arxiv.org/abs/1408.3282",
+    "https://czasopisma.uni.lodz.pl/bulletin/article/view/8145",
+    "https://doi.org/10.1007/s10998-022-00477-3",
+    "https://doi.org/10.2178/jsl/1185803629"
+  ]
+}
