@@ -195,40 +195,319 @@ class LeanResult:
         self.errors.append(msg)
 
 
-def strip_comments_and_strings(src: str) -> str:
-    """Remove Lean comments (`--`, nested `/- -/`) and string/char literals, keeping newlines."""
+_CORE_INTERP_0 = frozenset({"s!", "f!", "println!", "dbg_trace"})
+_CORE_INTERP_1 = frozenset({"throwNamedError", "logNamedError", "logNamedWarning"})
+_CORE_INTERP_2 = frozenset({"throwNamedErrorAt", "logNamedErrorAt", "logNamedWarningAt"})
+_CORE_TRACE_PREFIXES = frozenset({"Macro.trace"})
+
+_LEAN_INTERP_0 = frozenset({
+    "m!", "throwError", "throwPRError", "reportIssue!", "reportDbgIssue!", "reportEMatchIssue!",
+})
+_LEAN_INTERP_1 = frozenset({"throwErrorAt"})
+_LEAN_TRACE_PREFIXES = frozenset({"trace", "trace_goal", "aesop_trace!"})
+_ALL_LEAN_INTERP_TOKENS = _LEAN_INTERP_0 | _LEAN_INTERP_1 | _LEAN_TRACE_PREFIXES
+
+
+def _lex_lean(src: str, *, lean_interp: bool = True) -> tuple[str, list[str]]:
+    """Strip Lean comments (`--`, nested `/- -/`) and string/raw-string/char literals, keeping newlines.
+
+    Tracks Lean 4 guillemet identifiers (`«...»`), raw string literals (`r"..."`, `r#"..."#`), and
+    interpolated strings (`s!`, `f!`, `m!`, `dbg_trace`, `println!`, `throwError*`, `logNamed*`,
+    `trace[...]`) so comment or quote characters inside identifier escapes or string literals cannot
+    desynchronize static scanning.
+    """
+    interp_0 = _CORE_INTERP_0 | (_LEAN_INTERP_0 if lean_interp else frozenset())
+    interp_1 = _CORE_INTERP_1 | (_LEAN_INTERP_1 if lean_interp else frozenset())
+    interp_2 = _CORE_INTERP_2
+    trace_prefixes = _CORE_TRACE_PREFIXES | (_LEAN_TRACE_PREFIXES if lean_interp else frozenset())
+
     out: list[str] = []
-    i, n, depth = 0, len(src), 0
+    lex_errors: list[str] = []
+    interp_stack: list[list[int]] = []  # [brace_depth, open_line]
+    i, n = 0, len(src)
+    last_tok = ""
+    ready_for_interp = False
+    interp_args_left = 0
+    arg_bracket_depth = 0
+    in_arg_atom = False
+    trace_bracket_depth = 0
+
+    def _reset_prefix_state() -> None:
+        nonlocal last_tok, ready_for_interp, interp_args_left, arg_bracket_depth, in_arg_atom, trace_bracket_depth
+        last_tok = ""
+        ready_for_interp = False
+        interp_args_left = 0
+        arg_bracket_depth = 0
+        in_arg_atom = False
+        trace_bracket_depth = 0
+
+    def _finish_arg_on_sep() -> None:
+        nonlocal ready_for_interp, interp_args_left, in_arg_atom
+        if interp_args_left > 0 and arg_bracket_depth == 0 and in_arg_atom:
+            in_arg_atom = False
+            interp_args_left -= 1
+            if interp_args_left == 0:
+                ready_for_interp = True
+
+    def _consume_non_kw_atom(tok: str, prev_ch: str) -> None:
+        nonlocal last_tok, ready_for_interp, interp_args_left, in_arg_atom, trace_bracket_depth
+        trace_bracket_depth = 0
+        if arg_bracket_depth > 0:
+            last_tok = tok
+            return
+        if interp_args_left > 0:
+            if in_arg_atom and prev_ch != ".":
+                interp_args_left -= 1
+                if interp_args_left == 0:
+                    in_arg_atom = False
+                    ready_for_interp = False
+                    last_tok = tok
+                    return
+            in_arg_atom = True
+            ready_for_interp = False
+        else:
+            ready_for_interp = False
+        last_tok = tok
+
+    def _scan_interp_chunk(pos: int, open_line: int) -> int:
+        j = pos
+        nl = 0
+        while j < n:
+            ch = src[j]
+            if ch == '"':
+                out.append('"' + ("\n" * nl) + '"')
+                return j + 1
+            if ch == "{":
+                out.append('"' + ("\n" * nl) + '" (')
+                interp_stack.append([1, open_line])
+                _reset_prefix_state()
+                return j + 1
+            if ch == "\n":
+                nl += 1
+                j += 1
+            elif ch == "\\" and j + 1 < n:
+                if src[j + 1] == "\n":
+                    nl += 1
+                j += 2
+            else:
+                j += 1
+        lex_errors.append(f"unterminated interpolated string literal starting at line {open_line}")
+        return n
+
     while i < n:
+        ch = src[i]
         two = src[i:i + 2]
-        if depth:
-            if two == "/-":
-                depth += 1; i += 2; continue
-            if two == "-/":
-                depth -= 1; i += 2; continue
-            out.append("\n" if src[i] == "\n" else " "); i += 1; continue
+
+        if ch.isspace():
+            _finish_arg_on_sep()
+            out.append(ch)
+            i += 1
+            continue
+
         if two == "/-":
-            depth = 1; i += 2; continue
+            _finish_arg_on_sep()
+            start_line = src.count("\n", 0, i) + 1
+            depth = 1
+            i += 2
+            while i < n and depth > 0:
+                t2 = src[i:i + 2]
+                if t2 == "/-":
+                    depth += 1
+                    out.append("  ")
+                    i += 2
+                elif t2 == "-/":
+                    depth -= 1
+                    i += 2
+                else:
+                    out.append("\n" if src[i] == "\n" else " ")
+                    i += 1
+            if depth > 0:
+                lex_errors.append(f"unterminated block comment `/-` starting at line {start_line}")
+            continue
+
         if two == "--":
+            _finish_arg_on_sep()
             j = src.find("\n", i)
             i = n if j < 0 else j
             continue
-        if src[i] == '"':
-            i += 1
-            while i < n and src[i] != '"':
-                i += 2 if src[i] == "\\" else 1
-            i += 1
-            out.append('""')
+
+        prev = src[i - 1] if i > 0 else " "
+
+        if ch == "\u00ab":  # «...» identifier escape (never a syntax keyword in Lean 4)
+            start_line = src.count("\n", 0, i) + 1
+            j = src.find("\u00bb", i + 1)
+            if j < 0:
+                lex_errors.append(f"unterminated `«...»` identifier starting at line {start_line}")
+                break
+            inner = src[i + 1:j]
+            if i > 0 and not prev.isspace() and prev not in ".`([{⟨⦃":
+                out.append(" ")
+            norm = "".join("\n" if c == "\n" else (c if (c.isalnum() or c in "_'") else "_") for c in inner) or "_"
+            out.append(norm)
+            after = src[j + 1] if j + 1 < n else " "
+            if not after.isspace() and after not in ".)]}⟩⦄,:":
+                out.append(" ")
+            _consume_non_kw_atom("«»", prev)
+            i = j + 1
             continue
-        if src[i] == "'" and i + 2 < n and (src[i + 2] == "'" or (src[i + 1] == "\\" and i + 3 < n and src[i + 3] == "'")):
-            # char literal like 'a' or '\n' (identifiers such as h' are untouched)
-            prev = src[i - 1] if i else " "
-            if not (prev.isalnum() or prev in "_'."):
-                i += 4 if src[i + 1] == "\\" else 3
-                out.append("' '")
+
+        at_tok_start = not (prev.isalnum() or prev in "_'!?.\u00bb")
+
+        if ch == "r" and at_tok_start:
+            k = i + 1
+            while k < n and src[k] == "#":
+                k += 1
+            if k < n and src[k] == '"':
+                start_line = src.count("\n", 0, i) + 1
+                close_delim = '"' + ("#" * (k - i - 1))
+                end_idx = src.find(close_delim, k + 1)
+                if end_idx < 0:
+                    lex_errors.append(f"unterminated raw string literal starting at line {start_line}")
+                    break
+                out.append('"' + ("\n" * src.count("\n", k + 1, end_idx)) + '"')
+                _consume_non_kw_atom('""', prev)
+                i = end_idx + len(close_delim)
                 continue
-        out.append(src[i]); i += 1
-    return "".join(out)
+
+        if ch == "'" and at_tok_start and i + 2 < n:
+            if src[i + 1] not in "\\'\n" and src[i + 2] == "'":
+                out.append("' '")
+                _consume_non_kw_atom("' '", prev)
+                i += 3
+                continue
+            if src[i + 1] == "\\":
+                end_q = src.find("'", i + 3, min(n, i + 8))
+                if end_q > 0 and "\n" not in src[i:end_q]:
+                    out.append("' '")
+                    _consume_non_kw_atom("' '", prev)
+                    i = end_q + 1
+                    continue
+
+        if ch == '"':
+            start_line = src.count("\n", 0, i) + 1
+            if interp_args_left == 1 and arg_bracket_depth == 0 and in_arg_atom:
+                interp_args_left = 0
+                in_arg_atom = False
+                ready_for_interp = True
+            if ready_for_interp:
+                _reset_prefix_state()
+                i = _scan_interp_chunk(i + 1, start_line)
+                last_tok = '""'
+                continue
+            j = i + 1
+            nl = 0
+            while j < n and src[j] != '"':
+                if src[j] == "\n":
+                    nl += 1
+                if src[j] == "\\" and j + 1 < n:
+                    if src[j + 1] == "\n":
+                        nl += 1
+                    j += 2
+                else:
+                    j += 1
+            if j >= n:
+                lex_errors.append(f"unterminated string literal starting at line {start_line}")
+                break
+            out.append('"' + ("\n" * nl) + '"')
+            _consume_non_kw_atom('""', prev)
+            i = j + 1
+            continue
+
+        if interp_stack and ch in "{}" and arg_bracket_depth == 0 and trace_bracket_depth == 0:
+            if ch == "{":
+                interp_stack[-1][0] += 1
+                out.append("{")
+                _reset_prefix_state()
+                i += 1
+                continue
+            interp_stack[-1][0] -= 1
+            if interp_stack[-1][0] > 0:
+                out.append("}")
+                _reset_prefix_state()
+                i += 1
+                continue
+            _, open_line = interp_stack.pop()
+            out.append(") ")
+            _reset_prefix_state()
+            i = _scan_interp_chunk(i + 1, open_line)
+            last_tok = '""'
+            continue
+
+        if ch.isalpha() or ch == "_":
+            j = i + 1
+            while j < n and (src[j].isalnum() or src[j] in "_'."):
+                j += 1
+            if j < n and src[j] in "!?":
+                j += 1
+            tok = src[i:j]
+            out.append(tok)
+            if arg_bracket_depth == 0 and trace_bracket_depth == 0:
+                if tok in interp_0:
+                    _reset_prefix_state()
+                    ready_for_interp = True
+                    last_tok = tok
+                elif tok in interp_1:
+                    _reset_prefix_state()
+                    interp_args_left = 1
+                    last_tok = tok
+                elif tok in interp_2:
+                    _reset_prefix_state()
+                    interp_args_left = 2
+                    last_tok = tok
+                elif tok in trace_prefixes and j < n and src[j] == "[":
+                    _reset_prefix_state()
+                    last_tok = tok
+                else:
+                    _consume_non_kw_atom(tok, prev)
+            else:
+                last_tok = tok
+            i = j
+            continue
+
+        out.append(ch)
+        if trace_bracket_depth > 0 or (last_tok in trace_prefixes and ch == "["):
+            if ch == "[":
+                trace_bracket_depth += 1
+                ready_for_interp = False
+            elif ch == "]":
+                trace_bracket_depth -= 1
+                if trace_bracket_depth == 0:
+                    ready_for_interp = True
+        elif interp_args_left > 0:
+            if ch in "([{⟨":
+                if arg_bracket_depth == 0 and in_arg_atom and prev.isspace():
+                    interp_args_left -= 1
+                    in_arg_atom = False
+                if interp_args_left > 0:
+                    arg_bracket_depth += 1
+                else:
+                    ready_for_interp = False
+            elif ch in ")]}⟩" and arg_bracket_depth > 0:
+                arg_bracket_depth -= 1
+                if arg_bracket_depth == 0:
+                    in_arg_atom = True
+            elif arg_bracket_depth == 0:
+                if in_arg_atom and ch in ".!?":
+                    pass  # postfix projection / bang / question stays on same term:max atom
+                elif not in_arg_atom:
+                    in_arg_atom = True
+                else:
+                    _reset_prefix_state()
+        else:
+            ready_for_interp = False
+
+        last_tok = ch
+        i += 1
+
+    if interp_stack:
+        lex_errors.append(f"unterminated interpolated string `{{...}}` starting at line {interp_stack[-1][1]}")
+    return "".join(out), lex_errors
+
+
+def strip_comments_and_strings(src: str) -> str:
+    """Remove Lean comments (`--`, nested `/- -/`) and string/char literals, keeping newlines."""
+    code, _ = _lex_lean(src)
+    return code
 
 
 def imports_of(code: str) -> list[str]:
@@ -253,16 +532,26 @@ def static_scan(path: pathlib.Path, res: LeanResult, audit_only: bool = False) -
     except UnicodeDecodeError:
         res.fail("file is not UTF-8 text")
         return None
-    code = strip_comments_and_strings(src)
+    code, lex_errors = _lex_lean(src, lean_interp=True)
+    scan_codes = [code]
+    if any(tok in src for tok in _ALL_LEAN_INTERP_TOKENS):
+        code_core, lex_errors_core = _lex_lean(src, lean_interp=False)
+        if code_core != code:
+            scan_codes.append(code_core)
+        if not lex_errors_core:
+            lex_errors = []
+    if not audit_only:
+        for le in lex_errors:
+            res.fail(f"lexical scan error ({le})")
     src_sha256 = hashlib.sha256(src.replace("\r\n", "\n").encode("utf-8")).hexdigest()
     for rx, label in ([] if audit_only else FORBIDDEN + VACUOUS):
         if "`macro`" in label and src_sha256 in GRANDFATHERED_MACRO_SHA256:
             continue
-        hits = [code.count("\n", 0, m.start()) + 1 for m in rx.finditer(code)]
+        hits = sorted({sc.count("\n", 0, m.start()) + 1 for sc in scan_codes for m in rx.finditer(sc)})
         if hits:
             res.fail(f"forbidden {label} at line(s) {', '.join(map(str, hits[:8]))}")
     if not audit_only:
-        hyp_hits = _vacuous_hypothesis_hits(code)
+        hyp_hits = sorted({ln for sc in scan_codes for ln in _vacuous_hypothesis_hits(sc)})
         if hyp_hits:
             res.fail("forbidden vacuous hypothesis (a binder of type `False`, `¬True` or `0 = 1` "
                      f"makes any statement provable) at line(s) {', '.join(map(str, hyp_hits[:8]))}")
