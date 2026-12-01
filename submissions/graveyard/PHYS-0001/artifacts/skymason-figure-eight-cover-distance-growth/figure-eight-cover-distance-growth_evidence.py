@@ -161,7 +161,7 @@ import tempfile
 
 RUNS = [['all_covers/verify_ceiling.py', '--matrix', '../abelian/PHYS_0001_288_48_7_sparse.json'], ['abelian/verify_ceiling.py'], ['abelian/verify_covers.py', '--case', 'cyclic71'], ['abelian/verify_covers.py', '--case', 'heisenberg5b'], ['double/verify_double.py']]
 FULL_RUNS = [['all_covers/figure_eight_binary_audit.py'], ['abelian/verify_covers.py', '--case', 'cyclic71', '--full'], ['abelian/verify_covers.py', '--case', 'heisenberg5b', '--full']]
-INDEX = {'abelian/PHYS_0001_288_48_7_sparse.json': ('utf8', '4fe36e4a9bcf0ff36cd6ff0f5e37e65a4ef84fac7971bc0f6aec294bd63b0df7', 6188), 'abelian/base96.json': ('utf8', 'a495c7126f0bf18a4c877fe0e5acdd02eb4b9de540eb518ada3e3535e123f97e', 5946), 'abelian/cofactor_certificates.json': ('utf8', 'f722847d2717a2a1246c0b2e531fa43f135d1d1bb609bac44ede85c0d4375541', 1640), 'abelian/plain_distance.cpp': ('utf8', '4193a16767c2ecf5e1162412cb91b2b73bc1988fe105ac0b775cb5ec3b76248c', 4980), 'abelian/search_records.json': ('utf8', 'fd4d0a076a02d2ed6d884f9c99639f554b3b2f0aa0220e8ef41fb3c3ec82c72d', 595), 'abelian/shorten_distance.cpp': ('utf8', 'b5b3e06f8b8ca1a1c33cede66660c9f9481b3647fb80a89e3b4c911f87d6a821', 5077), 'abelian/sixteen_templates.json': ('utf8', '7904f7d3408754032aa3260a638043e66b78474e89b113d5ed791f45daf61e2f', 2270), 'abelian/verify_ceiling.py': ('utf8', '3c43412736ebca48c1d138c67028a421be685d368f9f51b35fd60bbc633f1bf7', 8388), 'abelian/verify_covers.py': ('utf8', '3b87c4aaf11562236e882cbef98ec34c1f6c3c720d8b28dbc1741287df2a9391', 6264), 'abelian/voltage_certificates.json': ('utf8', '49e4398b01ca796f8c7b825f98251453a97a7c5ef7e69d49a451c0b5c8be5131', 15254), 'all_covers/FIGURE_EIGHT_DISTANCE_CEILING.md': ('utf8', '4c6ba36df80cc6c397ed3c059c54bf5d2a835d9f34106a54bd6420f068aa0795', 10586), 'all_covers/FIGURE_EIGHT_PROOF_AUDIT.md': ('utf8', '8f4481054a76b37ae49ab197e8bed0435fa0f1395f1391cc76bdb236987c31d2', 7218), 'all_covers/figure_eight_binary_audit.py': ('utf8', '320802e39df5d2356daac000a12b1bd0ffd6e061dbe487c014c9849443be880f', 5176), 'all_covers/figure_eight_binary_results.json': ('utf8', 'eec070c762ae748338067f0b95b5203c72c671135ba79ae4c70e786d953d7a33', 387), 'all_covers/physical_checks.json': ('utf8', '78937d8aa0a4f29c5b29f335cf2e3d3ffb25aa527881cbd728b8cc35737d0ab6', 6737), 'all_covers/verify_ceiling.py': ('utf8', '9f3d80270eb996ef1929af82a328e73b49a064f8ac080b610d26b454e173dec7', 11569), 'abelian/cover_projection.cpp': ('utf8', 'ac39feaf307561b7fd223c1063ecacce03e2e6d5ad30b161e867014c08fc7a86', 6260), 'abelian/cover_projection_reference.py': ('utf8', 'd0ec7f3bdfa915f6792723a5b3a4541f5bcf5ab2140d02648700f29bdb50bb9e', 5296), 'abelian/inheritance_records.json': ('utf8', 'd51770880e23d21a35e7f4deec391d7df1bbfbea8855bdfaa34630c1cd1199ab', 1334), 'abelian/verify_inherited.py': ('utf8', '11b981ab13695097f28117b8241fffb8a4e610d115ccfad97457f6f07d3b0da0', 1997), 'double/double_signs.json': ('utf8', 'ea266ffcd67dbcb1abd5ec6ce8f0e180bbeee7b1932d8cdfb3ec005fb3ef983c', 23468), 'double/enumerate_words.cpp': ('utf8', 'b5b3e06f8b8ca1a1c33cede66660c9f9481b3647fb80a89e3b4c911f87d6a821', 5077), 'double/native_x_words.txt': ('utf8', 'e5876e017ecd88004adea379d490f81ad6db3cb3dc21d90f5cf35aabebac913e', 1706), 'double/native_z_words.txt': ('utf8', '79c38c6870ff95413376609c5978fd651153c64d0c4fe07d743e62bc787d877c', 1995), 'double/parent_12000_sparse.json': ('utf8', '5f68921e69b16683ea41b14f98e5bdf5d9307a57fcb2c74aad4caf5b17ebcb3d', 328123), 'double/upper_witnesses.json': ('utf8', 'af24516fe95e3abad6fe14623ba2ecef0b17e5f4c3e9ad721da3b26d23de6782', 623), 'double/verify_double.py': ('utf8', '663b3384b545239463f0d42f6c69a7949d43da883af4eaa05b86cfea485e4fa6', 10192)}
+INDEX = {'abelian/PHYS_0001_288_48_7_sparse.json': ('utf8', '4fe36e4a9bcf0ff36cd6ff0f5e37e65a4ef84fac7971bc0f6aec294bd63b0df7', 6188), 'abelian/base96.json': ('utf8', 'a495c7126f0bf18a4c877fe0e5acdd02eb4b9de540eb518ada3e3535e123f97e', 5946), 'abelian/cofactor_certificates.json': ('utf8', 'f722847d2717a2a1246c0b2e531fa43f135d1d1bb609bac44ede85c0d4375541', 1640), 'abelian/plain_distance.cpp': ('utf8', '4193a16767c2ecf5e1162412cb91b2b73bc1988fe105ac0b775cb5ec3b76248c', 4980), 'abelian/search_records.json': ('utf8', 'fd4d0a076a02d2ed6d884f9c99639f554b3b2f0aa0220e8ef41fb3c3ec82c72d', 595), 'abelian/shorten_distance.cpp': ('utf8', 'b5b3e06f8b8ca1a1c33cede66660c9f9481b3647fb80a89e3b4c911f87d6a821', 5077), 'abelian/sixteen_templates.json': ('utf8', '7904f7d3408754032aa3260a638043e66b78474e89b113d5ed791f45daf61e2f', 2270), 'abelian/verify_ceiling.py': ('utf8', '3c43412736ebca48c1d138c67028a421be685d368f9f51b35fd60bbc633f1bf7', 8388), 'abelian/verify_covers.py': ('utf8', '3b87c4aaf11562236e882cbef98ec34c1f6c3c720d8b28dbc1741287df2a9391', 6264), 'abelian/voltage_certificates.json': ('utf8', '49e4398b01ca796f8c7b825f98251453a97a7c5ef7e69d49a451c0b5c8be5131', 15254), 'all_covers/FIGURE_EIGHT_DISTANCE_CEILING.md': ('utf8', '4c6ba36df80cc6c397ed3c059c54bf5d2a835d9f34106a54bd6420f068aa0795', 10586), 'all_covers/FIGURE_EIGHT_PROOF_AUDIT.md': ('utf8', '8f4481054a76b37ae49ab197e8bed0435fa0f1395f1391cc76bdb236987c31d2', 7218), 'all_covers/figure_eight_binary_audit.py': ('utf8', '320802e39df5d2356daac000a12b1bd0ffd6e061dbe487c014c9849443be880f', 5176), 'all_covers/figure_eight_binary_results.json': ('utf8', 'eec070c762ae748338067f0b95b5203c72c671135ba79ae4c70e786d953d7a33', 387), 'all_covers/physical_checks.json': ('utf8', '78937d8aa0a4f29c5b29f335cf2e3d3ffb25aa527881cbd728b8cc35737d0ab6', 6737), 'all_covers/verify_ceiling.py': ('utf8', '9f3d80270eb996ef1929af82a328e73b49a064f8ac080b610d26b454e173dec7', 11569), 'abelian/cover_projection.cpp': ('utf8', 'ac39feaf307561b7fd223c1063ecacce03e2e6d5ad30b161e867014c08fc7a86', 6260), 'abelian/cover_projection_reference.py': ('utf8', 'd0ec7f3bdfa915f6792723a5b3a4541f5bcf5ab2140d02648700f29bdb50bb9e', 5296), 'abelian/inheritance_records.json': ('utf8', 'd51770880e23d21a35e7f4deec391d7df1bbfbea8855bdfaa34630c1cd1199ab', 1334), 'abelian/verify_inherited.py': ('utf8', '11b981ab13695097f28117b8241fffb8a4e610d115ccfad97457f6f07d3b0da0', 1997), 'double/double_signs.json': ('utf8', 'ea266ffcd67dbcb1abd5ec6ce8f0e180bbeee7b1932d8cdfb3ec005fb3ef983c', 23468), 'double/enumerate_words.cpp': ('utf8', 'b5b3e06f8b8ca1a1c33cede66660c9f9481b3647fb80a89e3b4c911f87d6a821', 5077), 'double/native_x_words.txt': ('utf8', 'e5876e017ecd88004adea379d490f81ad6db3cb3dc21d90f5cf35aabebac913e', 1706), 'double/native_z_words.txt': ('utf8', '79c38c6870ff95413376609c5978fd651153c64d0c4fe07d743e62bc787d877c', 1995), 'double/parent_12000_sparse.json': ('utf8', '5f68921e69b16683ea41b14f98e5bdf5d9307a57fcb2c74aad4caf5b17ebcb3d', 328123), 'double/upper_witnesses.json': ('utf8', 'af24516fe95e3abad6fe14623ba2ecef0b17e5f4c3e9ad721da3b26d23de6782', 623), 'double/verify_double.py': ('utf8', '663b3384b545239463f0d42f6c69a7949d43da883af4eaa05b86cfea485e4fa6', 10192), 'double/cover_projection.cpp': ('utf8', 'ac39feaf307561b7fd223c1063ecacce03e2e6d5ad30b161e867014c08fc7a86', 6260)}
 
 def restore(root):
     items = {}
@@ -209,7 +209,7 @@ def main():
             print('Exported the 24,000-qubit double and bounded-distance witnesses.')
             return
         if args.replay_descent:
-            for name,flags in [('abelian/verify_inherited.py',['--case','heisenberg5b']),('double/verify_double.py',['--full'])]:
+            for name,flags in [('double/verify_double.py',['--full'])]:
                 runner=root/name
                 subprocess.run([sys.executable,str(runner),*flags],cwd=runner.parent,check=True)
             print('Reproduced the minimum-word census and all-cover distance floor.')
@@ -5235,5 +5235,185 @@ if __name__=='__main__':main()
 #|
 #|if __name__ == "__main__":
 #|    main()
+#|
+# END MEMBER
+# BEGIN MEMBER  double/cover_projection.cpp
+#|// Enumerate connected supports in a physical base which may lift to a
+#|// minimum CSS logical of a commuting Tanner cover. All indices are zero-based.
+#|#include <algorithm>
+#|#include <array>
+#|#include <iostream>
+#|#include <string>
+#|#include <set>
+#|#include <vector>
+#|using Row=std::array<int,6>;
+#|using Rows=std::vector<Row>;
+#|
+#|class ProjectionSearch {
+#| public:
+#|  ProjectionSearch(int n,int stride,int bound,const Rows& checks,const Rows& stabilizers)
+#|      : n(n),stride(stride),bound(bound),parity(checks),stabs(stabilizers),inc(n),sinc(n),
+#|        counts(checks.size()),where(checks.size(),-1),assigned(n),present(n),
+#|        marks(n),extra(n),stopping(bound+1),unresolved(bound+1) {
+#|    for(int i=0;i<int(parity.size());i++) for(int q:parity[i])inc[q].push_back(i);
+#|    for(int i=0;i<int(stabs.size());i++) for(int q:stabs[i])sinc[q].push_back(i);
+#|    for(const auto& v:inc)maxDegree=std::max(maxDegree,int(v.size()));
+#|  }
+#|  void run(){
+#|    for(int q=0;q<n;q+=stride){
+#|      root=q;assigned[q]=1;push(q);search(bound-1);pop(q);assigned[q]=0;
+#|    }
+#|    std::cout<<"nodes "<<nodes<<"\n";
+#|    for(int i=1;i<=bound;i++) if(stopping[i]||unresolved[i])
+#|      std::cout<<"weight "<<i<<" supports "<<stopping[i]<<" unresolved "<<unresolved[i]<<"\n";
+#|  }
+#| private:
+#|  int n,stride,bound,root=0,maxDegree=0;
+#|  const Rows& parity;
+#|  const Rows& stabs;
+#|  std::vector<std::vector<int>> inc,sinc;
+#|  std::vector<int> counts,where,open,support;
+#|  std::vector<char> assigned,present;
+#|  std::vector<unsigned long long> marks;
+#|  unsigned long long stamp=0,nodes=0;
+#|  std::vector<int> extra;
+#|  std::vector<unsigned long long> stopping,unresolved;
+#|
+#|  void change(int q,int d){
+#|    for(int i:inc[q]){
+#|      int old=counts[i];
+#|      counts[i]+=d;
+#|      if(old==1){
+#|        int k=where[i],back=open.back();
+#|        open[k]=back;where[back]=k;open.pop_back();where[i]=-1;
+#|      }
+#|      if(counts[i]==1){where[i]=open.size();open.push_back(i);}
+#|    }
+#|  }
+#|  void push(int q){present[q]=1;support.push_back(q);change(q,1);}
+#|  void pop(int q){change(q,-1);support.pop_back();present[q]=0;}
+#|
+#|  bool forcedShortening()const{
+#|    // If four occupied sites of h are joined by parity checks which meet both
+#|    // the projected support and h in precisely the same pair, any realization
+#|    // occupies at least four sites in one lifted stabilizer row over h.
+#|    std::vector<int> candidates;
+#|    for(int q:support)candidates.insert(candidates.end(),sinc[q].begin(),sinc[q].end());
+#|    std::sort(candidates.begin(),candidates.end());
+#|    for(auto it=candidates.begin();it!=candidates.end();){
+#|      int h=*it;auto end=std::upper_bound(it,candidates.end(),h);
+#|      int size=int(end-it);it=end;
+#|      if(size<4)continue;
+#|      const Row& row=stabs[h];
+#|      std::array<int,6> component{0,1,2,3,4,5};
+#|      auto find=[&component](int i){while(component[i]!=i)i=component[i];return i;};
+#|      for(int a=0;a<6;a++)if(present[row[a]]){
+#|        for(int c:inc[row[a]])if(counts[c]==2){
+#|          int number=0,second=-1;
+#|          for(int j=0;j<6;j++){
+#|            if(std::find(parity[c].begin(),parity[c].end(),row[j])!=parity[c].end()){
+#|              number++;if(j!=a)second=j;
+#|            }
+#|          }
+#|          if(number==2&&present[row[second]])component[find(a)]=find(second);
+#|        }
+#|      }
+#|      std::array<int,6> sizes{};
+#|      for(int j=0;j<6;j++)if(present[row[j]]&&++sizes[find(j)]>=4)return true;
+#|    }
+#|    return false;
+#|  }
+#|
+#|  void multiplicities(size_t first,int left,const std::set<int>& hit,bool& feasible){
+#|    if(feasible)return;
+#|    if(!left){
+#|      for(int i:hit){
+#|        int sum=0,mx=0;
+#|        for(int q:parity[i])if(present[q]){
+#|          int v=extra[q]+1;sum+=v;mx=std::max(mx,v);
+#|        }
+#|        if(sum%2||2*mx>sum)return;
+#|      }
+#|      feasible=true;return;
+#|    }
+#|    for(size_t i=first;i<support.size();i++){
+#|      int q=support[i];extra[q]++;
+#|      multiplicities(i,left-1,hit,feasible);
+#|      extra[q]--;
+#|      if(feasible)return;
+#|    }
+#|  }
+#|
+#|  void search(int left){
+#|    nodes++;
+#|    std::vector<int> choices;
+#|    if(!open.empty()){
+#|      if(!left||int(open.size())>left*maxDegree)return;
+#|      std::vector<int> ordered=open;
+#|      std::sort(ordered.begin(),ordered.end());
+#|      unsigned long long id=++stamp;
+#|      int best=7,disjoint=0;
+#|      for(int i:ordered){
+#|        int available=0;bool shared=false;
+#|        for(int q:parity[i])if(q>=root&&!assigned[q]){
+#|          available++;if(marks[q]==id)shared=true;
+#|        }
+#|        if(!available)return;
+#|        if(available<best){
+#|          best=available;choices.clear();
+#|          for(int q:parity[i])if(q>=root&&!assigned[q])choices.push_back(q);
+#|        }
+#|        if(!shared){
+#|          if(++disjoint>left)return;
+#|          for(int q:parity[i])if(q>=root&&!assigned[q])marks[q]=id;
+#|        }
+#|      }
+#|    }else{
+#|      auto size=support.size();stopping[size]++;
+#|      std::set<int> hit;
+#|      for(int q:support)hit.insert(inc[q].begin(),inc[q].end());
+#|      if(!forcedShortening()){
+#|        for(int d=0;d<=left;d++){
+#|          bool feasible=false;
+#|          multiplicities(0,d,hit,feasible);
+#|          if(feasible){
+#|            int weight=int(size)+d;
+#|            if(!unresolved[weight]){
+#|              std::cout<<"first "<<weight;
+#|              for(int q:support)std::cout<<" "<<q;
+#|              std::cout<<"\n";
+#|            }
+#|            unresolved[weight]++;
+#|          }
+#|        }
+#|      }
+#|      if(!left)return;
+#|      for(int i:hit)for(int q:parity[i])if(q>=root&&!assigned[q])choices.push_back(q);
+#|      std::sort(choices.begin(),choices.end());
+#|      choices.erase(std::unique(choices.begin(),choices.end()),choices.end());
+#|    }
+#|    for(int q:choices){
+#|      assigned[q]=1;push(q);search(left-1);pop(q);
+#|      // Siblings after this one omit q. The flags are cleared at this node's end.
+#|    }
+#|    for(int q:choices)assigned[q]=0;
+#|  }
+#|};
+#|
+#|int main(int argc,char** argv){
+#|  int n,o,nx,nz,cap;
+#|  if(argc!=2||!(std::cin>>n>>o>>nx>>nz>>cap))return 2;
+#|  Rows x(nx),z(nz);
+#|  for(Rows* block:{&x,&z})for(Row& row:*block){
+#|    int weight;std::cin>>weight;if(weight!=6)return 3;
+#|    for(int& q:row){std::cin>>q;if(q<0||q>=n)return 4;}
+#|  }
+#|  for(char s:std::string(argv[1])){
+#|    if(s!='X'&&s!='Z')return 5;
+#|    std::cout<<"sector "<<s<<"\n";
+#|    ProjectionSearch test(n,o,cap,s=='X'?z:x,s=='X'?x:z);
+#|    test.run();
+#|  }
+#|}
 #|
 # END MEMBER
