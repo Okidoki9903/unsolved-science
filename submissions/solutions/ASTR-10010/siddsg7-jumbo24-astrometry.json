@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ASTR-10010",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": ["GPT-6.2", "Python 3", "pypdf vector extraction", "NumPy independent check"],
+  "date": "2026-12-01",
+  "summary": "Reconstructs all six VLA positions behind the JuMBO 24 motion estimate, including the approximately 2016.69 point absent from the cited astrometry table. Tests the effect of frequency-dependent radio centroids and bounds the slope bias that unresolved variability can produce.",
+  "reduction": {
+    "target": "Determine which transverse-motion inferences for JuMBO 24 follow from the public radio measurements under explicit centroid assumptions.",
+    "argument": "Extract the position and uncertainty of each marker from primary vector figures and match five of six epochs to two published tables. Recover a common-centroid slope of +0.991 east and +0.663 north mas/yr. On the same five table rows, compare the joint 95% Orion-frame velocity ellipse with and without independent frequency intercepts, yielding speed extrema of 7.55 versus 15.39 km/s. Give a sharp projected slope-bias bound for epoch-variable unresolved component fractions and date the independent VLBA compact detection."
+  },
+  "artifact_file": "artifacts/siddsg7-jumbo24-astrometry/README.md",
+  "references": [
+    "https://doi.org/10.3847/2041-8213/ad18ac",
+    "https://doi.org/10.3847/1538-4357/adceaa",
+    "https://arxiv.org/src/2504.15519v1",
+    "https://doi.org/10.3847/1538-4357/834/2/139",
+    "https://doi.org/10.1093/mnras/stag1806",
+    "https://doi.org/10.1093/mnrasl/slaf072",
+    "https://doi.org/10.1051/0004-6361/202558551"
+  ]
+}
