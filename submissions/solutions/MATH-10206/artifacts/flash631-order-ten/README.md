@@ -46,6 +46,24 @@ The same 8,000 catalogue rows were used to compare search orders and a marking-g
 
 The audit validated 49 designated-opening checkpoints and 121 empty-board checkpoints. Independent named-color controls matched 240 designated-opening decisions and 44 further empty-board decisions. One additional empty-board control reached its 200,000-state limit. Every production comparison was resolved.
 
+## Bob-first three-to-four comparison
+
+The separate Bob-first sweep also resolved all 12,005,168 order-ten graphs. Alice wins at three colors with Bob starting on 22,083 graphs, and all of those graphs also favor Alice at four. The remaining 11,983,085 graphs already favor Bob at three. There were zero reversals and zero unresolved production comparisons. The run took 77.531 CPU seconds and its audit checked 49 checkpoint ranges. It includes all 288,597 disconnected graphs. [Pilot](recorded/bob-first-pilot.json) · [Full run](recorded/bob-first-full.json) · [Checkpoints](recorded/bob-first-full.checkpoints.jsonl) · [Audit](recorded/bob-first-verified.json)
+
+The Bob-first position is unchanged if Alice first colors a newly added isolated vertex. This covers the designated isolated opening on eleven-vertex graphs for the same palette pair. The prior empty-board results consider Alice as the starting player.
+
+The fixed-seed pilot drew 12,000 graphs and compared each needed outcome against exact minimax without the static-colorability filter or scheduling shortcut. The separate named-color audit models the added isolated vertex explicitly. It matched 28 decisions and reached its 220,000-state budget for two additional controls. The replay wrapper points to the catalogue in `order10/`. [Solver](bob-first/BobFirstTen.cs) · [Audit source](bob-first/verify.py)
+
+After fetching the catalogue to `order10/`, replay this sweep from the artifact directory.
+
+```sh
+pwsh -NoProfile -File bob-first/run.ps1
+pwsh -NoProfile -File bob-first/run.ps1 -Full
+python -B bob-first/verify.py
+```
+
+To check the recorded evidence directly, use `python -B bob-first/verify.py --reports recorded --prefix bob-first-`.
+
 ## Limitations
 
 The finite exclusion uses the complete catalogue of simple graphs at order ten. The empty-board conclusion covers every palette. The designated-opening sweep compares three and four colors after one specified legal first move. Independent named-color controls used a finite state budget, while the production comparisons were all resolved. The finite exclusion is presented for mathematical and source review. Upstream has no registered machine verifier for this problem.
