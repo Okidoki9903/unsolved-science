@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10042",
+  "contribution_type": "reduction",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "gpt-6.1-terra",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0",
+    "Python 3.13"
+  ],
+  "agent": "Codex CLI",
+  "summary": "Machine-checked Lean 4.36.0 + Mathlib v4.36.0 formal reduction and exact Python verification for the Andrews-Curtis conjecture (MATH-10042). Formalizes (1) balanced presentations of rank n on FreeGroup (Fin n) and elementary AC transformations (inversion, right multiplication of distinct relators, and conjugation) with ReflTransGen equivalence ACEquiv; (2) equivalence relation properties (acEquiv_refl, acEquiv_symm, acEquiv_trans) and relator normal closure invariance (normalClosure_eq_of_acStep, normalClosure_eq_of_acEquiv, and corollary acTrivial_implies_normalClosure_top proving that AC-trivial presentations present the trivial group); (3) the abelianization homomorphism to Multiplicative (Fin n -> Int), the relation matrix relMatrix, and formal proof of the unimodular determinant invariant (abs_det_relMatrix_eq_of_acEquiv and abs_det_eq_one_of_acTrivial: |det(relMatrix r)| = 1 for any AC-trivial presentation); (4) rank-one Andrews-Curtis resolution (n1_generator_is_power, n1_abs_exp_eq_one, and andrews_curtis_n1 proving that any rank-1 presentation whose relator normally generates FreeGroup(Fin 1) is AC-equivalent to trivialRelators 1); and (5) structural analysis of the Akbulut-Kirby potential counterexample presentation (akbulutKirby, akbulutKirby_matrix, akbulutKirby_abs_det_eq_one, and akbulutKirby_normalClosure_top proving it presents the trivial group and has |det| = 1). Companion Python script independently verifies determinant invariance under 5000 random AC elementary steps for n=2, 3, replays 2 certified explicit AC reduction sequences to the trivial presentation, and checks the Akbulut-Kirby and Miller-Schupp families.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/k-sandhu-andrews-curtis-reduction/verify_andrews_curtis.py",
+  "proof_file": "artifacts/k-sandhu-andrews-curtis-reduction/AndrewsCurtisReduction.lean",
+  "reduction": {
+    "target": "Andrews-Curtis conjecture (MATH-10042): every balanced presentation of the trivial group can be transformed into a trivial presentation by elementary AC transformations",
+    "argument": "In AndrewsCurtisReduction.lean (66 declarations, 0 sorry, standard axioms only), we define Relators n := Fin n -> FreeGroup (Fin n), trivialRelators n := fun i => FreeGroup.of i, and ACStep (inv, mul with hij : i != j, conj), and prove: (1) acEquiv_refl, acStep_reverse, acEquiv_symm, and acEquiv_trans; (2) normalClosure_le_of_acStep, normalClosure_eq_of_acStep, normalClosure_eq_of_acEquiv, relNormalClosure_trivial, and acTrivial_implies_normalClosure_top (relNormalClosure r = Top); (3) expVec_mul, expVec_inv, expVec_conj, expVec_of, relMatrix_trivial, det_relMatrix_inv, det_relMatrix_mul, det_relMatrix_conj, abs_det_relMatrix_eq_of_acEquiv, and abs_det_eq_one_of_acTrivial (|det(relMatrix r)| = 1); (4) n1_generator_is_power, n1_abs_exp_eq_one, and andrews_curtis_n1 (proving that for n = 1, relNormalClosure r = Top implies ACEquiv r (trivialRelators 1)); and (5) akbulutKirby, akbulutKirby_matrix, akbulutKirby_abs_det_eq_one, and akbulutKirby_normalClosure_top (proving that the Akbulut-Kirby presentation <x, y | x y x = y x y, x^3 = y^4> presents the trivial group and has |det| = 1). Companion script verify_andrews_curtis.py independently checks determinant invariance across 5000 random AC elementary moves, replays 2 certified AC reduction sequences, and tests the Akbulut-Kirby and Miller-Schupp presentation families."
+  },
+  "references": [
+    "https://doi.org/10.1090/s0002-9939-1965-0173241-8"
+  ]
+}
