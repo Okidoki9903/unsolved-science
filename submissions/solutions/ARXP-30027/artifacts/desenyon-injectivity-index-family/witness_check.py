@@ -1,6 +1,6 @@
 """Extract the rank-one element u v^T of S_{n-1}^perp (n = D^2-D+1) and verify INDEPENDENTLY by iterating the channel
 X -> A1 X A1^T + A2 X A2^T on v v^T exactly: rank T^{n-1}(vv^T) < D and rank T^n(vv^T) = D."""
-import sys, pathlib
+import math, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from fractions import Fraction as Fr
 import verify_family as V, exact_primitivity as E, verify_primitivity as P
@@ -26,7 +26,7 @@ def witness(D):
 for D in map(int, sys.argv[1:]):
     v = witness(D); A1, A2 = V.family(D)
     den = 1
-    for x in v: den = den * Fr(x).denominator // __import__("math").gcd(den, Fr(x).denominator)
+    for x in v: den = den * Fr(x).denominator // math.gcd(den, Fr(x).denominator)
     vi = [int(Fr(x) * den) for x in v]
     X = [[Fr(vi[i] * vi[j]) for j in range(D)] for i in range(D)]
     ranks = []
