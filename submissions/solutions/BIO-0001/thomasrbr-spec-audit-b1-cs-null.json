@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0001",
+  "contribution_type": "spec_audit",
+  "github_handle": "ThomasRbr",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "claude-fable-5-2"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit of the chemical-shift (CS) criterion of BIO-0001-B1. On a sequence-selected, predicted-disordered subset of the public PeptoneDB-CS set (BMRB-derived; 173 sequence clusters), a structure-free null that predicts zero secondary shift (sequence-only random-coil predictor, no conformers) meets the B1 C-alpha threshold (RMSE <= 0.45 ppm) in 63% [53, 73] of sequence clusters in a development half and 58% [48, 69] in a held-out half read once with frozen code. The pre-specified generator chain (BioEmu + UCBShift, highest positional correlation in the development half) meets it in 37% [27, 47] and 30% [21, 40]. We propose three amendments to the CS criterion; the rest of B1 is left unchanged.",
+  "date": "2026-12-01",
+  "proof_file": "artifacts/thomasrbr-spec-audit-b1-cs-null/verify_numbers.py",
+  "payload": {
+    "problem_id": "BIO-0001",
+    "title": "Zero-shot prediction of multi-state conformational ensembles for intrinsically disordered proteins",
+    "method": "Pre-registered, descriptive analysis (hypothesis H2, frozen before any chemical shift was read). Data: PeptoneBench public archive (Zenodo record 17306061): experimental shifts of PeptoneDB-CS and deposited ensembles of 12 generators with per-conformer shifts from two forward models (UCBShift without its transfer module, and SPARTA+). Cohort (a): 20-380 residues, pH 4-9, mean sequence-based disorder score (metapredict) >= 0.5. Cohort (b), closer to the B1 inclusion rule: >= 30 residues and >= 70% of residues with metapredict >= 0.5. Sequences were clustered (shared 12-mer or local alignment E < 1e-3) and clusters split into DEV and CONFIRM by the parity of a SHA-256 of the cluster identifier. CONFIRM was read once, with code and parameters frozen by hash. Secondary shift = measured shift minus POTENCI random-coil shift at the pH, temperature and ionic strength of the entry. Null: predicted secondary shift = 0 for every residue. Per protein, C-alpha and C-beta RMSE were computed after removing the per-protein mean error (main analysis) and without centring (B1 read literally); two terminal residues at each end and |secondary shift| > 8 ppm were excluded; a protein needs >= 10 usable C-alpha shifts. A protein passes if RMSE <= 0.45 ppm (C-alpha) or additionally <= 0.50 ppm (C-beta). Rates are averaged within clusters, then across clusters; 95% intervals by cluster bootstrap (10,000 draws). Positional correlation rho: per-protein Pearson correlation between measured and predicted secondary (C-alpha minus C-beta) shift profiles, Fisher-averaged by cluster.",
+    "result": "Spec audit, not an ensemble-prediction solution. (1) The structure-free null meets the B1 C-alpha threshold in 63% [53, 73] (DEV, 89 clusters) and 58% [48, 69] (CONFIRM, 84 clusters) of clusters, and both thresholds in 58% [48, 69] and 51% [41, 61]. Without centring: 57% [47, 67] and 54% [44, 64]. In cohort (b): 73% [63, 83] and 65% [53, 76]. Read as an aggregate instead, the median per-protein C-alpha RMSE is 0.35 and 0.30 ppm for the null (below the threshold) and 0.54 and 0.60 ppm for BioEmu + UCBShift (above); a pooled RMSE over all residues was not computed. (2) BioEmu + UCBShift, the chain with the highest rho on DEV (0.57 [0.51, 0.63]; CONFIRM 0.49 [0.42, 0.56]), meets the C-alpha threshold in 37% [27, 47] and 30% [21, 40]; paired difference null minus chain: +27 points [16, 37] and +28 points [19, 38]. The null has the lower C-alpha RMSE in 75% [66, 84] and 73% [64, 83] of clusters. IDPFold + UCBShift is the exception: it passes about as often as the null (paired difference +2 points [-6, 11] and +5 [0, 11]). rho is computed on (C-alpha minus C-beta) for proteins with >= 20 scored residues (84 and 77 clusters); on C-alpha alone it is 0.58 and 0.49. (3) The forward model changes the outcome for identical conformers: BioEmu 37%/30% with UCBShift versus 21% [13, 30] / 20% [12, 29] with SPARTA+; IDPFold 61%/53% versus 20%/19%; AlphaFold2 18%/18% versus 0%/0%. (4) A generator with no detectable positional signal (idpGAN, rho = 0.005 [-0.030, 0.040] and -0.005 [-0.042, 0.032]) meets the centred C-alpha threshold in 56% [46, 66] and 52% [41, 63]; without centring 32% [23, 42] and 35% [25, 45], close to BioEmu (29% and 27%). (5) By construction, the pass rate of the null follows the CS-derived disorder score G of the target (G is computed from the same shifts and the same random-coil reference, so this illustrates the mechanism and is not independent evidence): for the null, 8%/1% when the CS-derived disorder score G is below 0.5, 85%/82% for G in [0.7, 0.85), 100%/100% for G >= 0.85. (6) Relative to the null, the pooled mean-squared-error skill on secondary (C-alpha minus C-beta) shifts, after removing residue-type offsets, is negative as a point estimate for 10 of 12 generators on DEV and 11 of 12 on CONFIRM (UCBShift). On CONFIRM it is significantly negative for 6 of 12 after Holm correction, and no generator has a skill interval above zero. With the predicted amplitude shrunk by a factor fixed on DEV (0.56), BioEmu's skill is +0.34 [0.23, 0.41] on DEV and +0.31 [0.03, 0.44] on CONFIRM, as the identity in spec_issue (2) predicts.",
+    "key_numbers": {
+      "clusters_DEV_CONFIRM_cohort_a": [
+        89,
+        84
+      ],
+      "null_pass_CA_centered_DEV": [
+        0.635,
+        0.534,
+        0.73
+      ],
+      "null_pass_CA_centered_CONFIRM": [
+        0.58,
+        0.476,
+        0.685
+      ],
+      "null_pass_CA_and_CB_centered_DEV": [
+        0.584,
+        0.483,
+        0.685
+      ],
+      "null_pass_CA_and_CB_centered_CONFIRM": [
+        0.51,
+        0.405,
+        0.614
+      ],
+      "null_pass_CA_uncentered_DEV": [
+        0.567,
+        0.466,
+        0.669
+      ],
+      "null_pass_CA_uncentered_CONFIRM": [
+        0.538,
+        0.435,
+        0.643
+      ],
+      "null_pass_CA_cohort_b_DEV": [
+        0.728,
+        0.625,
+        0.831
+      ],
+      "null_pass_CA_cohort_b_CONFIRM": [
+        0.648,
+        0.534,
+        0.757
+      ],
+      "null_median_CA_rmse_ppm_DEV_CONFIRM": [
+        0.346,
+        0.295
+      ],
+      "bioemu_ucbshift_pass_CA_DEV": [
+        0.369,
+        0.273,
+        0.472
+      ],
+      "bioemu_ucbshift_pass_CA_CONFIRM": [
+        0.305,
+        0.209,
+        0.404
+      ],
+      "bioemu_ucbshift_median_CA_rmse_ppm_DEV_CONFIRM": [
+        0.535,
+        0.604
+      ],
+      "paired_null_minus_bioemu_pass_CA_DEV": [
+        0.267,
+        0.165,
+        0.369
+      ],
+      "paired_null_minus_bioemu_pass_CA_CONFIRM": [
+        0.282,
+        0.191,
+        0.38
+      ],
+      "null_lower_CA_rmse_than_bioemu_DEV": [
+        0.75,
+        0.659,
+        0.835
+      ],
+      "null_lower_CA_rmse_than_bioemu_CONFIRM": [
+        0.733,
+        0.636,
+        0.825
+      ],
+      "bioemu_sparta_pass_CA_DEV": [
+        0.21,
+        0.131,
+        0.295
+      ],
+      "bioemu_sparta_pass_CA_CONFIRM": [
+        0.201,
+        0.12,
+        0.289
+      ],
+      "idpfold_ucbshift_pass_CA_DEV": [
+        0.609,
+        0.506,
+        0.707
+      ],
+      "idpfold_ucbshift_pass_CA_CONFIRM": [
+        0.533,
+        0.425,
+        0.639
+      ],
+      "idpfold_sparta_pass_CA_DEV": [
+        0.201,
+        0.121,
+        0.287
+      ],
+      "idpfold_sparta_pass_CA_CONFIRM": [
+        0.191,
+        0.112,
+        0.277
+      ],
+      "idpgan_ucbshift_pass_CA_centered_DEV": [
+        0.563,
+        0.46,
+        0.665
+      ],
+      "idpgan_ucbshift_pass_CA_centered_CONFIRM": [
+        0.521,
+        0.411,
+        0.627
+      ],
+      "idpgan_ucbshift_pass_CA_uncentered_DEV": [
+        0.318,
+        0.227,
+        0.415
+      ],
+      "idpgan_ucbshift_pass_CA_uncentered_CONFIRM": [
+        0.349,
+        0.247,
+        0.451
+      ],
+      "rho_bioemu_ucbshift_DEV": [
+        0.572,
+        0.511,
+        0.63
+      ],
+      "rho_bioemu_ucbshift_CONFIRM": [
+        0.489,
+        0.421,
+        0.556
+      ],
+      "rho_idpgan_ucbshift_DEV": [
+        0.005,
+        -0.03,
+        0.04
+      ],
+      "rho_idpgan_ucbshift_CONFIRM": [
+        -0.005,
+        -0.042,
+        0.032
+      ],
+      "pooled_skill_vs_null_bioemu_ucbshift_DEV_CONFIRM": [
+        0.124,
+        -0.032
+      ],
+      "pooled_skill_vs_null_idpfold_ucbshift_DEV_CONFIRM": [
+        0.364,
+        0.243
+      ],
+      "generators_with_skill_interval_above_zero_DEV_CONFIRM": [
+        1,
+        0
+      ],
+      "corr_null_rms_error_vs_measured_G_DEV_CONFIRM": [
+        -0.896,
+        -0.918
+      ]
+    },
+    "how_to_reproduce": "All files are in artifacts/thomasrbr-spec-audit-b1-cs-null/. Download Zenodo record 17306061 (PeptoneDBs.tar.gz, Predictions.tar.gz; extract PeptoneDB-CS and Predictions/PeptoneDB-CS-expt) and potenci.py3 from github.com/protein-nmr/POTENCI at commit c9a6e83c8274bc6628858855f651c8bd43e3da7c. With Python 3.12 and requirements-wsl.lock installed, run `bash reproduce.sh <work_dir> <PeptoneDBs dir> <Predictions dir> <potenci.py3>`. It copies the frozen pipeline (h1_pipeline.py, SHA-256 5095f0dded90a39c6eeb8626f86a7ba581fed2f651e05d794290021a9e43d068, byte-identical to the frozen file), the sequence split (anonymised, order-preserving cluster identifiers) and inputs, runs DEV, freezes, runs CONFIRM once, and verify_numbers.py asserts every key_numbers entry (tolerance 0.0015). Clustering (simsearch.py, about 100 min on 30 cores) is included for re-derivation but not needed: the split is shipped.",
+    "limitations": "Retrospective analysis on public data, not a blind test. Targets are PeptoneDB-CS entries (BMRB-derived), not the experimental PED entries that B1 specifies; cohort (b) only approximates the B1 inclusion rule, with a sequence-based predictor instead of DisProt/MobiDB. The null has no conformers: it cannot be scored on the Rg, SAXS, contact-map or stereochemistry criteria of B1, so this audit concerns the CS criterion only. The B1 clause 'outperforming both Flexible-Meccano and CALVADOS 2 (paired Wilcoxon p < 0.01)' was not evaluated; neither baseline was run. Per-conformer shifts are those deposited in the archive and were not recomputed by us; SHIFTX2 was not tested. B1 does not state the random-coil reference, the referencing treatment, or whether thresholds apply per target or pooled; we used POTENCI, report centred and uncentred RMSE, and read the thresholds per target. A random-coil table variant (Wishart 1995) and a standard-conditions variant were planned and not computed. Of the three pre-registered predictions: the first (null passes the C-alpha threshold in >= 50% of clusters) was met as a point estimate in both halves, but the held-out interval [48, 69] does not exclude a rate below 50%; the second (null minus chain >= 15 points, interval excluding zero) was met in both halves; the third (null better in >= 75% of clusters) was met on DEV (75%) and missed on CONFIRM (73%). The idpGAN comparison depends on centring, and no paired idpGAN-versus-BioEmu test was computed. rho partly reflects stable secondary structure: restricted to targets with CS-derived disorder score above 0.7 it is 0.47 (DEV) and 0.38 (CONFIRM). One validity control of the rho analysis had an algebraic defect in its frozen wording; the defect was noticed after the development result and the control was replaced before the held-out read, with its threshold fixed before the replacement statistic was computed. The rho result is therefore \"confirmed under that documented deviation, non-conclusive under the original frozen wording\". The disorder score G used for stratification is itself derived from chemical shifts and is strongly correlated with the null's error, so the stratified rates are descriptive. POTENCI is itself an empirical predictor fitted on BMRB shifts of disordered proteins; 7 (DEV) and 10 (CONFIRM) entries of the rho cohort are in its training list (matched by BMRB identifier only), and the null's pass rate was not recomputed without them. For the generator chains, forward-model offsets by residue type count as error in the threshold analysis (they are removed only in the rho and skill analyses), so part of the chains' failure reflects the forward model, not the ensembles. Generators may have been trained on structures of the same proteins, which would favour the chains. The authors are also preparing an ensemble-prediction submission for this problem; none of the chains evaluated here meets the amended criterion."
+  },
+  "spec_issue": {
+    "loophole": "The CS criterion of BIO-0001-B1 sets absolute thresholds on secondary-shift RMSE (C-alpha <= 0.45 ppm, C-beta <= 0.50 ppm). Three issues follow from the measurements above. (1) Non-informative threshold: a predictor that uses no structure and no conformers meets the C-alpha threshold in 58% [48, 69] of held-out clusters of targets selected by sequence-predicted disorder (63% [53, 73] in the development half), and in 65% [53, 76] (73% [63, 83]) under an inclusion rule closer to B1. Meeting the threshold therefore does not show that an ensemble carries structural information. (2) Threshold and information are decoupled: for one target, after removing the per-target mean error, mean-squared-error skill against the zero-secondary-shift reference equals 2*rho*r - r^2 (Murphy 1988; without centring a squared-bias term is subtracted), where r is the ratio of predicted to observed amplitude. A prediction with the experimental amplitude (r = 1) beats the reference only if rho > 0.5, and the error is minimised at r = rho. The identity holds per target; we use it to explain the pattern, not to derive the pooled numbers. In our data the chain with the highest rho on DEV meets the threshold about half as often as the null, and a generator with rho indistinguishable from zero (idpGAN) meets the centred threshold more often than that chain in both halves (56% vs 37%, 52% vs 30%; no paired test) and about as often without centring (32% vs 29%, 35% vs 27%). This does not make the high-rho chain the better predictor: its C-alpha error exceeds the null's in 73-75% of clusters. It shows that the threshold cannot distinguish a prediction that is accurate because it is informative from one that is accurate because it is flat. The pattern is not uniform: IDPFold + UCBShift (rho 0.45 and 0.31) passes about as often as the null (61% vs 63%, 53% vs 58%). (3) Under-specification with large effect: B1 names the forward model only by example ('SPARTA+ or SHIFTX2') and does not fix the random-coil reference, the referencing treatment or the aggregation; for identical conformers the choice between two forward models changes the pass rate by 10 to 41 points in our data (BioEmu 16 and 10; IDPFold 41 and 34; rate differences on the same clusters, no paired interval computed). B1 does require outperforming Flexible-Meccano and CALVADOS 2, but both are structural baselines passed through the forward model; a sequence-only null is not among the named baselines.",
+    "proposed_fix": "Amend the nmr_chemical_shifts criterion of BIO-0001-B1; keep its thresholds and all other criteria. (1) Add a named Baseline 0, 'structure-free null': secondary shift = 0 against a pinned sequence-based random-coil predictor (for example POTENCI at a pinned commit) evaluated at the pH, temperature and ionic strength of each entry. Require the submission to have lower squared error than Baseline 0, paired by sequence cluster, with a 95% cluster-bootstrap interval excluding zero, in addition to the existing thresholds; state the minimum number of targets for this test. Disclosure: on our held-out half no deposited generator chain would meet this requirement as it stands (best: IDPFold + UCBShift, skill +0.24, interval including zero). BioEmu comes closest after removing residue-type offsets and shrinking the amplitude by a factor fixed on development data (+0.31 [0.03, 0.44], not significant after correction for multiple tests). We ask the maintainers to state whether such calibration, fixed without target data, is allowed. That a structure-free prediction meets the current criterion and not the amended one is the reason for the change; it is not a result about the generators. (2) Require the verifier to report, next to RMSE, the per-target positional correlation between measured and predicted secondary-shift profiles (Fisher-averaged by cluster, with interval), the amplitude ratio and the mean bias, so that a flattened ensemble is visible; require the correlation interval to exclude zero. (3) Pin what is currently open: one forward model with version and options (including whether homology or transfer modules are disabled), the random-coil reference, the excluded residues, the referencing treatment (score C-alpha minus C-beta, or remove a per-target offset), and whether thresholds apply per target or pooled; ask for a second forward model as a robustness report. (4) Add two negative controls to verifiers/bio-0001-idp-ensembles: Baseline 0 itself and a position-shuffled prediction must both fail the CS criterion. (5) Report CS results stratified by a sequence-based disorder score rather than a CS-derived one."
+  },
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science (BIO-0001-B1, PR #46)",
+    "https://zenodo.org/records/17306061",
+    "https://doi.org/10.1007/s10858-018-0166-5",
+    "https://doi.org/10.1175/1520-0493(1988)116<2417:SSBOTM>2.0.CO;2"
+  ]
+}
