@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20806",
+  "contribution_type": "spec_audit",
+  "github_handle": "yaboinana",
+  "models_or_engines": [
+    "Python 3.12 exact audit"
+  ],
+  "summary": "PHYS-20806 is a historical review with no machine-decidable target; this audit pins the missing contract fields, absent verifier, source hash, and relevant Lean-library inventory.",
+  "date": "2026-12-01",
+  "agent": "codex",
+  "artifact_file": "artifacts/yaboinana-bronstein-specification-audit/solution.json",
+  "proof_file": "artifacts/yaboinana-bronstein-specification-audit/audit_phys_20806.py",
+  "spec_issue": {
+    "loophole": "PHYS-20806 does not state a proposition that can be proved or an instance that can be exactly verified. Its catalog statement is metadata boilerplate (the attached exact scan finds a normalized-identical group of 286 records), while its verification text names only a proof style. No theorem statement, variable domains, input schema, output schema, or acceptance predicate is supplied. The declared path verifiers/pending/phys-20806 does not exist and PHYS-20806 is absent from VERIFIER_MAP. The cited 2005 article is a historical and physical analysis; on pp. 1050-1051 it says the measurability analysis is not absolutely rigorous and is physical rather than formal mathematics. Therefore a submitter must invent which claim, gauge, unit convention, approximations, and success criterion count. A schema-valid JSON object or a proof of an unrelated/weaker exact identity cannot be classified as correct or incorrect against this entry. This is distinct from the earlier PHYS-21473 catalog-duplication audit: even after deduplication, PHYS-20806 still lacks a decidable target.",
+    "proposed_fix": "Mark this record needs_spec and disable solution/milestone scoring until a domain-reviewed contract is merged. Either reclassify the DOI as a historical reference rather than an open problem, or replace the boilerplate with one or more bounded targets. Each target must provide: (1) a verbatim mathematical statement with definitions, quantifiers, variable domains, units, gauge/coordinate conventions, and strict versus non-strict inequalities; (2) explicit allowed assumptions and approximation regime; (3) an input/output schema and an acceptance predicate; (4) a versioned verifier registered in VERIFIER_MAP, or a named Lean declaration whose compiled conclusion is the acceptance condition; and (5) a scope note that a formalization of Bronstein's operational inequality is a milestone, not a solution of quantum gravity. A suitable first milestone is a domain-expert transcription of the pp. 1046-1047 density cap and measurement-uncertainty implication over positive reals, with fractional powers eliminated or defined exactly, followed by a Lean proof. Do not reactivate tier1_formal solution credit until that statement and its verifier have anti-vacuity tests."
+  },
+  "references": [
+    "https://doi.org/10.1070/PU2005v048n10ABEH005820",
+    "https://ufn.ru/ufn05/ufn05_10/ufn0510d.pdf",
+    "https://github.com/richardsondx/lean-cosmology/tree/8a3926368b5b83c3d862422f4b72f24d8db96da5",
+    "https://github.com/leanprover-community/physlib/tree/924dde1981d43eef02e759dc8b86788e4ce07fbf"
+  ]
+}
