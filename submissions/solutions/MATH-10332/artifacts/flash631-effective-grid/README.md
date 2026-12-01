@@ -18,7 +18,19 @@ Discard the exterior samples and distribute their missing masses back into the i
 
 $$L_n(K)\le\mu\le F_n\le L_n(K)+\delta_n(K),\qquad \delta_n(K)<1/n.$$
 
-The argument applies even when the original density is irregular. The integer-height result follows by rounding while preserving each color's mass. The proof also gives a quantitative comparison with the ordinary binary minimum $M(n)/n$. [Mathematical argument and conventions](theorem/README.md) · [Uniform bound and optimal kernel](kernel/README.md)
+The argument applies even when the original density is irregular. The integer-height result follows by rounding while preserving each color's mass. [Mathematical argument and conventions](theorem/README.md) · [Uniform bound and optimal kernel](kernel/README.md)
+
+## Binary words
+
+The original minimum $M(n)$ uses binary words with $n$ ones and $n$ zeros. Rounding a fractional optimizer to this class gives, for $b_n=\min\{1/2,\mu+1/n\}$,
+
+$$
+0\le\frac{M(n)}n-\mu\le
+\frac1n+\sqrt{\frac{2b_n(1-b_n)\log(4n-2)}n}
++\frac{\log(4n-2)}{3n}+\sqrt{\frac{b_n}n}.
+$$
+
+Each fixed nonzero lag count under independent rounding has the distribution of a sum of at most $n$ independent Bernoulli variables. A weighted path matching polynomial gives this distribution and bounds its variance. Concentration and balance repair then give the displayed bound, with asymptotic leading coefficient below $0.687$ for the term $\sqrt{\log n/n}$. Two deterministic algorithms round rational fractional profiles with exact arithmetic. [Binary rounding proof and algorithms](binary-rate/README.md)
 
 ## What was checked
 
@@ -26,6 +38,7 @@ The argument applies even when the original density is irregular. The integer-he
 - The least possible boundary loss for this sampling procedure is the smallest eigenvalue of an explicit matrix. Integer certificate vectors and interval arithmetic enclose that loss to width $10^{-12}$ at ten orders through $n=256$. A separate calculation checked all ten intervals. [Kernel certificates](kernel/README.md) · [Independent checks](audit/README.md)
 - Exact rational certificates enclose the lower optimization $L_n$ for a second kernel at orders two through eight. The lower endpoints hold for every feasible profile. The upper endpoints each have an explicit feasible profile. These small examples leave the best known bounds for $\mu$ unchanged. [Certificates and checked outputs](audit/README.md)
 - The standard-library example enumerates every balanced profile on a specified small rational grid and checks its count by inclusion-exclusion. At $n=2,q=4$ it tests all 85 profiles and gives $F_{2,4}=13/32$. [Enumeration program](rational_grid.py)
+- The binary checker enumerates the independent rounding law on 165 small fractional inputs, checks 3,116 signed lag moments, runs both deterministic methods, and checks balance repair in both directions on 242 imbalanced words. Run it with `python -S -B binary-rate/check_binary_rate.py`. [Binary replay record](binary-rate/verification.json)
 
 From this directory, `python -B rational_grid.py 2 4` checks the last example. Run `python -B kernel/verify_kernel.py` for the optimal-kernel intervals and `python -B audit/transfer_bounds.py` for the certified lower optimizations. The kernel intervals require `python-flint`; the rational optimization examples use the Python standard library. The other proof files give their replay commands.
 

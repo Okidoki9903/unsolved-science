@@ -121,7 +121,7 @@ $$\mu\le F_{n,q}\le\mu+\delta_n(K_{\rm s})+1/q<\mu+1/n+1/q.$$
 
 All objective values in this last minimization are integer multiples of $1/(nq^2)$. For example choosing $n=q\ge 2/\varepsilon$ makes the enclosure width at most $\varepsilon$. This is a convergence guarantee. The number of possible height vectors can make exact enumeration impractical.
 
-## A reverse estimate for ordinary binary words
+## An elementary reverse estimate for ordinary binary words
 
 Choose independent bits $X_i$ with means $a_i$ from an optimizer of $F_n$. At a nonzero shift the expected directed count is exactly $nH_a(k)$ by independence. The binary count at zero is identically zero. Flipping a bit changes any one directed count at nonzero shift by at most one, by the same outgoing-minus-incoming formula. Write $S=\sum_iX_i$, so $\mathbb E S=n$.
 
@@ -131,7 +131,7 @@ $$
 \mu\le\frac{M(n)}n<\mu+\frac1n+\sqrt{\frac{\log(8n)}n}+\sqrt{\frac{\log4}n}.
 $$
 
-For the first inequality the binary profile itself is an admissible step function. The logarithms are natural. The finite binary values at orders 34, 42 and 63 give no competitive bound for $\mu$ through this estimate. [McDiarmid, *On the method of bounded differences*](https://www.cambridge.org/core/books/abs/surveys-in-combinatorics-1989/on-the-method-of-bounded-differences/AABA597B562BDA7D89C6077E302694FB)
+For the first inequality the binary profile itself is an admissible step function. The logarithms are natural. Using the exact lag distribution sharpens the leading coefficient from 1 to below $0.687$ and supports deterministic rounding for rational heights. [Sharper binary bound and algorithms](../binary-rate/README.md) · [McDiarmid, *On the method of bounded differences*](https://www.cambridge.org/core/books/abs/surveys-in-combinatorics-1989/on-the-method-of-bounded-differences/AABA597B562BDA7D89C6077E302694FB)
 
 ## Numerical checks and related work
 
