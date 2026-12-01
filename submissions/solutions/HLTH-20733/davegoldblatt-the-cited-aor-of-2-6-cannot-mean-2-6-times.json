@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20733",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The letter reads an adjusted odds ratio of 2.6 for HFNC success by weight as a 2.6-fold likelihood, but when success is common the implied risk ratio is only about 1.2 to 1.4. Its request for Levene's test is worded so that it can be read as a baseline-similarity check, which that test cannot provide.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The letter cites an adjusted odds ratio of 2.6 (CI 1.3 to 5.2) for success in infants above 5 kg and words it as a probability multiplier. The supplied text gives no success proportion for the cited ward cohort. The only rate in the letter is for the index PICU cohort, where failure occurred in about one fourth of patients, so success there was common. For a common outcome, RR = OR / (1 + p0*(OR - 1)), which is far below the OR (the formula is exact for a crude OR and approximate for an adjusted one). A risk ratio of 2 or more would need success in the under-5 kg group to be at most 3/16 (18.75%). Separately, the letter asks whether Levene's homogeneity test was assessed before the independent t-test comparing the failure and non-failure groups, in a sentence that ties the check to making sure the two groups were similar at baseline. The sentence is ambiguous. If Levene's test is meant as the similarity check, it is misassigned: it compares variances, not group location or composition. If it is meant only as the t-test's equal-variance check, the request is sound but says nothing about baseline similarity.",
+    "proposed_fix": "Accept a weight-effect claim only if it is labelled as an odds ratio or is accompanied by the reference-group success proportion p0, so that RR = OR / (1 + p0*(OR - 1)) and the absolute difference can be computed. Reject '2.6 times more likely' wording unless p0 is reported and the implied RR is stated. Assess baseline comparability with standardized differences per covariate, and treat a variance-homogeneity test only as a choice between pooled and Welch t-tests. Report flow in L/kg/min alongside the absolute cap. The letter states its 1-2 L/kg/min starting range in a sentence about patients younger than 24 months; as arithmetic only, a 30 L/min ceiling would bind a 2 L/kg/min rate above 15 kg and a 1 L/kg/min rate above 30 kg, so the per-kg figure is informative only where the cap does not already determine the flow."
+  },
+  "artifact_file": "artifacts/davegoldblatt-the-cited-aor-of-2-6-cannot-mean-2-6-times/audit.md",
+  "references": [
+    "https://doi.org/10.2147/phmt.s344374",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8627321/"
+  ]
+}

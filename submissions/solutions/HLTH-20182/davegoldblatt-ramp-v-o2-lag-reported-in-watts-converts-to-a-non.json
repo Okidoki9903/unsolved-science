@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20182",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "Dividing the reported work-rate lags by their ramp slopes gives mean time lags that rise from 12 s to 30 s across the five protocols. A fixed-time correction taken from a slow ramp under-shifts the 30 W/min ramp by about 9 W, more than the 6 W error reported for the headline threshold agreement.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The abstract gives mean response time in watts (1, 2, 5, 10, 15 W) for slopes of 5, 10, 15, 25 and 30 W/min. A constant time delay would make the watt lag scale with slope, a 6-fold span, but the reported span is 15-fold. In the abstract, the only quantitative agreement with constant-work-rate exercise (bias -3 W, error 6 W) is reported for the 5 W/min ramp, where the correction is about 1 W, smaller than the bias itself. That agreement therefore does not test the correction where it is large. The abstract's other check, that the lactate threshold sits at about 150 W at every slope after the slope-specific shift, is a between-ramp consistency result reported as a non-significant difference in eleven participants. It supports the slope-specific correction, but it is not a comparison with a constant-work-rate criterion and does not bear on a fixed-time shift.",
+    "proposed_fix": "Accept a ramp-to-constant-work-rate mapping only if the lag is estimated per ramp slope (or per participant and slope) and reported in both seconds and watts. A single time constant carried across slopes is admissible only with slope-by-slope evidence that the residual lag stays within a pre-stated tolerance in watts; otherwise reject it. Require agreement with the constant-work-rate criterion to be reported separately for each slope as bias and absolute error in watts, not pooled or shown only for the slowest ramp."
+  },
+  "artifact_file": "artifacts/davegoldblatt-ramp-v-o2-lag-reported-in-watts-converts-to-a-non/audit.md",
+  "references": [
+    "https://doi.org/10.1152/japplphysiol.00508.2019",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6962604/"
+  ]
+}

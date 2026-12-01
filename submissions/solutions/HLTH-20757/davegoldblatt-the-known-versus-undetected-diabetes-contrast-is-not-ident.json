@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20757",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The abstract concludes that diagnosed diabetes raises depression incidence and undetected diabetes does not. The two odds ratios are statistically indistinguishable, and the undetected-diabetes interval contains the diagnosed-diabetes estimate. The stated 60% and 44% risk increases are odds ratios that overstate the risk ratio at a 10% baseline incidence.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "Age-sex adjusted ORs are 1.61 (1.04 to 2.50) for known diabetes and 1.21 (0.70 to 2.08) for undetected diabetes, each against the same non-diabetic reference. Reading one as an effect and the other as no effect is a comparison of significance labels, not of estimates. The undetected group has roughly 153 people and about 16 incident cases, reconstructed from the rounded percentages, so its interval cannot exclude a doubling. The conclusion also converts OR 1.61 and OR 1.44 into 60% and 44% increased risk. With reference incidence 10.0%, OR 1.61 corresponds to a risk ratio of about 1.52, and the crude ratio of cumulative incidences is 1.41. The fully adjusted OR of 1.44 has an interval that includes 1.",
+    "proposed_fix": "Accept a claim that diagnosed and undetected diabetes differ in depression incidence only if a direct contrast (ratio of ORs, or a single model with a three-level exposure and a test of known versus undetected) has an interval excluding 1. Otherwise classify the result as 'no evidence of difference between diabetes subgroups', and classify the undetected-diabetes result as inconclusive, not null, unless its upper bound falls below a pre-stated margin. Report percentage risk increases from risk ratios or risk differences, or label them as odds."
+  },
+  "artifact_file": "artifacts/davegoldblatt-the-known-versus-undetected-diabetes-contrast-is-not-ident/audit.md",
+  "references": [
+    "https://doi.org/10.1055/s-0031-1277271"
+  ]
+}

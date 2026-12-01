@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20140",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The three refractive-status percentages reconstruct exactly to integer counts summing to 201, but no integer count over 201 or 230 rounds to 27.3%. The 29 exclusions alone allow the enrolled-cohort prevalence to lie anywhere from about 23.9% to 36.5%.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "Refractive status: 37.3%, 34.3% and 28.4% of 201 correspond uniquely to 75, 69 and 57 subjects, which sum to 201, so these figures are correctly rounded on the analysed denominator. The headline prevalence does not behave the same way. 55/201 is about 27.36%, which rounds to 27.4%, and 54/201 is about 26.87%. On 230, 63/230 is about 27.39% and 62/230 about 26.96%. So 27.3% is either a truncation of 55/201 or was computed on a different, unstated denominator (for example 54/198, 53/194 or 56/205 all round to 27.3%). The card also treats the figure as a state-level prevalence, although 29 of 230 participants (12.6%) were dropped for incomplete data and the impairment threshold on habitual better-eye acuity is not stated in the abstract.",
+    "proposed_fix": "Accept the prevalence only with an explicit numerator and denominator that reproduce the stated percentage under a declared rounding rule, plus the acuity cut-off used. Any use as a baseline must carry the missing-data bounds on the enrolled cohort (55/230 to 84/230 if the count is 55) and an interval estimate. A comparison that falls inside those bounds should not be scored as a difference."
+  },
+  "artifact_file": "artifacts/davegoldblatt-reported-27-3-visual-impairment-prevalence-is-not-a-correc/audit.md",
+  "references": [
+    "https://doi.org/10.7860/jcdr/2020/42998.13441"
+  ]
+}

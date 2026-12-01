@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20400",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The ± values in the abstract match binomial standard errors only for patient denominators of 40 (non-obese) and 50 (obese). This resolves the abstract's inconsistent group ordering and shows that the 116 implants were not the unit of analysis.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The abstract lists the obese group first for cohort size and implant counts (50 and 40 patients; 65 and 51 implants) but reports percentages in the order control then main, and later as first and second group, with a confusing sentence describing both groups as control. The standard errors settle it: 30.0±7.25% matches p=0.30 with n=40 (12 patients) and 70.0±6.48% matches p=0.70 with n=50 (35 patients). Similarly 10.0±4.74% is 4/40 and 34.0±6.70% is 17/50. An implant denominator fails: 0.30 on 51 implants would give about ±6.42%. So peri-implant outcomes, which occur at implant level (116 implants in 90 patients), were analysed per patient without stating how multi-implant patients were classified. The exposure label also drifts between obesity, overweight and the title's metabolic disorders, with no stated BMI or metabolic criterion.",
+    "proposed_fix": "Accept any reuse of these figures only if (a) the counts 12/40, 35/50, 4/40 and 17/50 are stated with the group labels obese n=50 and non-obese n=40, (b) the unit of analysis is declared, with a stated rule for patients carrying more than one implant or a cluster-adjusted implant-level analysis on 65 and 51 implants, and (c) the exposure is defined by one explicit criterion and not used interchangeably as obesity, overweight and metabolic disorder. Implant-level rates must not be inferred from the patient-level percentages."
+  },
+  "artifact_file": "artifacts/davegoldblatt-reported-standard-errors-fix-the-analysis-unit-as-patients/audit.md",
+  "references": [
+    "https://doi.org/10.26724/2079-8334-2023-4-86-125-128"
+  ]
+}
