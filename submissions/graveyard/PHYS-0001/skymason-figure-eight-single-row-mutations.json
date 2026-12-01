@@ -7,13 +7,15 @@
     "Python 3 exact enumeration",
     "binary linear algebra"
   ],
-  "approach": "Change one measured six-site row of the specified 12-qubit CSS figure-eight seed, retain exact X and Z distance three, and grow the new presentation using a tower of arbitrary compatible binary covers.",
-  "reason": "Among 9,230 labeled single-row replacements, 310 commute and 150 give [[12,2,3]] with both sector distances three. Every one has three degree-two sites forming a triangle, a fourth site touching all three checks and full opposite-sector row rank on the eight-site complement. Full rank is inherited by every binary double. Short cycles are then logical, and longer cycles can be partitioned and converted to a three-uniform even-cover problem. This gives D=O(N^(1/3) log(2N)^(5/3)) in every binary tower of all 150 seeds. For 124 of them a uniquely matching complementary minor keeps full rank over arbitrary permutation covers. The remaining 26 general-cover cases are open under these tests. A distance-seven 192-qubit example confirms finite improvement is possible.",
+  "approach": "Change one of the ten measured weight-six rows of a labeled 12-qubit CSS figure-eight presentation. Enumerate every commuting substitution and allow arbitrary finite Tanner covers whose lifted X and Z checks commute. Also test how many independent bounded-weight check directions a replacement on the same qubits would need to achieve square-root distance.",
+  "reason": "Exactly 310 of 9,230 substitutions commute. A graph-supported cycle surplus yields linearly many independent logarithmic-weight logical classes in 276 of them. After these cases are counted, eight have a four-type carrier with an injective complementary minor. Each of the last 26 has two reciprocal carriers in opposite sectors. Choosing the smaller lifted triangle-cycle count bounds the number of independent syndrome constraints, even if the two spectra differ. Each of these 34 carries Omega(N^(2/3)) independent logical classes with weight at most O(N^(1/3) log(2N)) in one pure sector. The sharper logarithm uses Theorem 1.2 of arXiv:2607.14068v2. A published hypergraph bound independently gives a sub-square-root ceiling with log(2N)^(5/3). The attached proofs also route logicals around specified sites, implying a lower bound on the number of new independent bounded-weight check directions modulo the old stabilizer span. Exact enumeration, unequal cycle spectra, nonregular three- and five-sheet physical controls, and prior binary-tower evidence are reproducible. The general PHYS-0001 family and its circuit-noise threshold remain open.",
   "category": "theoretical_barrier",
   "date": "2026-12-01",
-  "summary": "Changing one generator does not restore square-root distance in binary towers of the 150 qualifying mutations. For 124 mutations the same conclusion applies to arbitrary compatible covers.",
+  "summary": "Every compatible cover of all 310 commuting substitutions has D = O(N^(1/3) log(2N)). For 276 substitutions the stronger ceiling is O(log(2N)). A bounded-weight repair that reaches square-root distance needs Omega(N^(3/4)/sqrt(log(2N))) independent new directions. The 276 graph cases require Omega(N) to attain superlogarithmic distance.",
   "references": [
+    "https://arxiv.org/abs/2607.14068v2",
     "https://arxiv.org/abs/2207.10850",
+    "https://doi.org/10.1007/s003730200002",
     "https://github.com/Okidoki9903/unsolved-science/pull/3666"
   ]
 }

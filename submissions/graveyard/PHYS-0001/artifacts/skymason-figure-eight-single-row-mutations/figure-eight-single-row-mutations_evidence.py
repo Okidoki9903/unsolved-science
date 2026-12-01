@@ -1,4 +1,147 @@
 # -*- coding: utf-8 -*-
+# # All 310 commuting weight-six substitutions of the PHYS-0001 figure-eight seed
+#
+# Run this file with Python 3.10 or newer. The default run independently rebuilds all finite certificates, checks physical routing and checks two nonregular covers directly. Pass --full to rerun the earlier exact C++ tower searches as well (requires a C++17 compiler). With --extract NEW_DIRECTORY it writes each digest-checked source, physical fixture and proof to a new directory.
+#
+# The full proof current for this contribution follows. The previous binary-tower proof and all its original evidence members are retained as historical records after the new proof. The unrestricted-cover findings below supersede the earlier statements about remaining cases. PHYS-0001 remains open.
+#
+#
+# # Every commuting weight-six single-row substitution of the figure-eight seed
+#
+# Of the 9,230 replacements of one measured weight-six row by a different weight-six row of the 12-qubit CSS presentation specified in `RECIPROCAL_CARRIERS.md`, exactly 310 commute. Every compatible finite cover of every one of those 310 has distance at most \(C N^{1/3}\log(2N)\). For 276 the stronger bound is \(C\log(2N)\), and their logical multiplicity and resistance to sparse local changes admit stronger statements below. Here \(N=12m\), and the cover may use arbitrary independent incidence matchings as long as the two lifted sectors commute.
+#
+# | Base parameters \((K,d_X,d_Z)\) | Positive graph surplus | Full complement after the graph test | Reciprocal carriers after the graph test |
+# |---|---:|---:|---:|
+# | \((2,3,3)\) | 116 | 8 | 26 |
+# | \((2,2,3)\) | 40 | 0 | 0 |
+# | \((2,3,2)\) | 40 | 0 | 0 |
+# | \((3,2,3)\) | 40 | 0 | 0 |
+# | \((3,3,2)\) | 40 | 0 | 0 |
+# | **Total** | **276** | **8** | **26** |
+#
+# The categories assign a seed to its first successful test, starting with the graph. Among the 150 seeds with both distances three, 124 independently pass the full-complement test, including the 116 graph cases. The 26 reciprocal cases give the remaining unrestricted-cover extension. The enumeration treats measured row slots and qubit labels as fixed. The two unmodified sector matrices also obey the reciprocal-carrier theorem.
+#
+# ## Graph witness and rank margin
+#
+# In the chosen syndrome sector, take a set \(L\) of data types, each meeting either one or two check types in that sector. Let \(t\) count the distinct syndrome row types touched by \(L\), and put \(g=|L|-t\). Every chosen witness has \(g>0\). In the opposite sector, the complementary columns outside \(L\) have a certified physical rank of at least \((5-g+1/p)m\), with \(p\in\{1,3,5\}\). The verifier checks a \((6-g)\)-row minor with one or \(p\) matchings. In the odd nonunit case a specified subminor of size \(5-g\) has exactly one matching. As in the reciprocal-carrier proof, its invertible core leaves a Schur complement that is the binary sum of \(p\) permutation matrices. Each of its columns is nonzero and each row has weight at most \(p\), implying rank at least \(m/p\). A unit minor has full lifted rank. Among the 276 selected witnesses the denominators 1, 3 and 5 occur 64, 98 and 114 times. Thus the subspace of opposite-sector stabilizers supported in \(L\) has dimension at most \((g-1/p)m\).
+#
+# Use checks in the \(t\) touched fibers as graph vertices, together with one virtual vertex. Every lifted data site in \(L\) is an edge between its two incident checks, or from its only incident check to the virtual vertex. The resulting graph has \(|L|m\) edges and \(tm+1\) vertices, including the virtual vertex even if isolated. A cycle has even syndrome on each physical row and hence is a pure zero-syndrome word. The additional evenness at the virtual vertex is allowed. The edge count exceeds the vertex count by \(gm-1\).
+#
+# Let \(U\) be an arbitrary set of at most \(m/40\) forbidden physical sites. Remove its edges from this graph. While the edge count exceeds the vertex count by at least \(m/40\), the average degree exceeds two by a constant independent of \(m\), since the number of vertices is at most \(5m+1\). Parallel edges already give a two-edge cycle. In a simple graph the irregular Moore bound supplies a cycle of length \(O(\log(2m))\). Select that cycle and delete just one of its edges. The recorded words are independent since each pivot edge is absent from every later word. Up to integer rounding this gives at least \(gm-m/20-O(1)\) independent physical words disjoint from \(U\). Quotienting by the stabilizers supported in \(L\) leaves at least \((1/p-1/20)m-O(1)\ge 3m/20-O(1)\) independent pure logical classes. Each has a physical representative of logarithmic weight. This uses Alon, Hoory and Linial, Theorem 1. [The Moore Bound for Irregular Graphs](https://doi.org/10.1007/s003730200002)
+#
+# ## Consequence for bounded-weight replacements
+#
+# For these 276 presentations, consider new stabilizers generated on the same qubits by checks of weight at most six. If the rank of the new directions modulo the old stabilizer space is at most \(m/240\), a basis of their measured representatives touches at most \(m/40\) physical sites. Apply the graph result with those forbidden sites. Its independent old logicals all commute with the new stabilizers, and the dimension of the part that can become a new stabilizer is at most \(m/240\), by the quotient injection in `BOUNDED_WEIGHT_REPAIRS.md`. A logarithmic-weight logical therefore survives for all sufficiently large \(m\). To attain superlogarithmic distance the replacement needs \(\Omega(m)\) independent new directions. The 34 other cases obey the general bound of \(\Omega(m^{3/4}/\sqrt{\log(2m)})\) independent bounded-weight new directions for square-root distance.
+#
+# Run `python3 verify_all_substitutions.py --full` to regenerate the 310 certificates in `all_substitution_certificates.json`. It requires Python 3.10 or newer and its companion `verify_reciprocal.py`. The exact finite census and the dimension and routing arguments concern these presentations and their compatible covers. The general PHYS-0001 construction and circuit-noise threshold remain open.
+#
+# # A distance ceiling for every compatible cover of 150 figure-eight presentations
+#
+# Let the five original X row masks be (237, 1859, 2886, 3480, 3760) and the five original Z masks be (63, 1859, 2886, 3480, 3760). Bit zero is qubit zero. Replace one measured row by a different row of weight six, keeping every other row and all 12 data labels fixed. Out of the 9,230 labeled substitutions, 310 commute and exactly 150 have base parameters [[12,2,3]]. All 150 and the unchanged seed satisfy the following theorem.
+#
+# **Theorem.** Replace each incidence in both check matrices by an arbitrary perfect matching of its two fibers of size \(m\). Assume the resulting binary CSS checks commute. For all sufficiently large \(m\), one of the two pure Pauli sectors contains at least \(c m^{2/3}\) linearly independent logical classes, each represented by an operator of weight at most \(C m^{1/3}\log(2m)\), for absolute positive constants \(c,C\). In particular the minimum distance is \(O(N^{1/3}\log(2N))\) for \(N=12m\). Connectedness, regularity of the cover and independence of the lifted rows are unnecessary. The obstructed sector can depend on the actual cover. The scope is the original seed and these specified 150 mutations.
+#
+# ## Local incidence conditions
+#
+# A carrier in a parity sector consists of three distinct measured row types \(u,v,w\) and four data types. Their entire incidences in that sector are the three pairs \(uv,uw,vw\) and the triple \(uvw\), respectively. Write \(T\) for the three pair types and \(Q\) for all four. When a collection of base types occurs in a statement about a cover, use all their lifted sites. A zero-syndrome word for X parity represents a pure Z operator, and the sector-reversed convention is identical.
+#
+# The finite verifier finds the following certificates. The full output records every selected qubit type and minor. A matching count always means the ordinary nonnegative integer count in the specified base square submatrix.
+#
+# | Number of labeled mutations | Finite witness |
+# |---:|---|
+# | 124 | Some carrier has a square five-row minor on the opposite matrix outside \(Q\) with one perfect matching. |
+# | 26 | There are carriers \(a,b\) in opposite parity sectors with both conditions of the next paragraph in both directions. |
+#
+# First, \(T_b\) avoids \(Q_a\), and the two rows in sector \(a\) outside its carrier triple have a two-column minor with one matching outside \(Q_a\cup T_b\). Second, the five rows in the opposite matrix have a five-column minor outside \(Q_a\) with exactly three matchings, containing a specified four-by-four subminor with one matching. Interchanging \(a,b\) gives the other two certificates. The unchanged seed also satisfies these reciprocal conditions.
+#
+# For example, in the mutation replacing X0 by 63, the matrices downstairs coincide. Choose X-parity triangle types \((0,2,6)\) with high type 1, and Z-parity triangle types \((3,5,7)\) with high type 4. The remaining two X rows can use columns \((4,8)\), and the remaining two Z rows can use \((1,10)\). The five-column opposite minors are \((3,4,5,8,10)\), bordered at row 0/column 3, and \((0,1,2,8,9)\), bordered at row 0/column 0, respectively. The argument below still works when a lifted complement loses full rank.
+#
+# ## The rank of regional stabilizers
+#
+# Place the matching of a base minor with a single matching on its diagonal. The off-diagonal incidence graph of matched pairs is acyclic. A topological ordering therefore puts the remaining nonzero blocks strictly on one side of the diagonal. The lifted square minor is invertible. Every diagonal block is a permutation matrix. Thus in the 124 full-complement cases there is no nonzero opposite-sector stabilizer supported in \(Q\).
+#
+# For each of the 26 other cases use its bordered minor. Its four-by-four lifted core is invertible. Eliminate the four core variables to obtain a single block \(R\) of size \(m\). This block is a binary sum of exactly three permutation matrices, allowing coincidences. To see the term count without a determinant of noncommuting blocks, first normalize the core diagonal to identities, so its strictly triangular off-diagonal part \(L\) has \(L^4=0\). The inverse core is \(I+L+L^2+L^3\). Terms of the Schur complement are in bijection with directed paths from the border through distinct matched pairs back to the border, including the direct border edge when present. Adding a path to the core matching gives a perfect matching of the full five-by-five minor. Conversely each full matching differs from the core only along such a path. An extra alternating cycle would contradict uniqueness of the core matching. Every term along a path is a product of invertible permutation transports, hence a permutation matrix.
+#
+# Each column of \(R\) is nonzero by odd parity and each row has weight at most three. A row-space basis must cover all \(m\) positions, so \(\operatorname{rank}R\ge \lceil m/3\rceil\). The rank of the five-row lift on the puncture is at least \(4m+\lceil m/3\rceil\). Consequently the vector space of opposite-sector stabilizers supported in \(Q\) has dimension at most \(\lfloor 2m/3\rfloor\). Dependence of measured rows could only decrease the dimension of this image.
+#
+# ## Comparing two cycle counts
+#
+# In each carrier the two pair types \(uv,uw\) form a forest of \(m\) stars with centers the \(u\) sheets. Contract the forest. The \(vw\) columns form a permutation graph on the centers. A length-\(j\) cycle lifts to a nonzero word of weight \(3j\) on \(T\). Different cycles have disjoint supports and give independent zero-syndrome words. Let \(c_a\) be the number of cycles for carrier \(a\). Let \(W_a\) be the binary matrix of its \(m\) high columns after collapsing all centers in each cycle to a single row. Each column starts with three occurrences, with repeated occurrences canceled mod two.
+#
+# The left nullity on the \(3m\) rows of the carrier parity matrix restricted to \(Q_a\) is exactly \(c_a-\operatorname{rank}W_a\). Indeed the forest columns have rank \(2m\). After contracting these, the permutation graph has rank \(m-c_a\). Its quotient keeps one parity bit for each cycle, leaving rank \(\operatorname{rank}W_a\) from the high type.
+#
+# Take a cutoff \(r\ge1\), let \(h=\lceil m/r\rceil\), and call cycles of length at most \(r\) short. In the reciprocal case use as \(a\) the entire carrier with fewer cycles, so \(c_a\le c_b\). Write \(c_{b,s}\) for the number of short cycles of \(b\), and let \(t_b\) be the dimension of their span modulo the stabilizers in their Pauli sector. Their span contains \(c_{b,s}-t_b\) independent stabilizers supported in \(T_b\).
+#
+# Every stabilizer supported on \(T_b\) comes from the row coefficients in sector \(a\). Its three carrier-row fibers must give zero on \(Q_a\), since \(Q_a\) avoids \(T_b\) and the other two row types do not meet \(Q_a\). Once those three coefficient arrays are fixed, the two remaining arrays are uniquely determined by the two-column minor outside \(Q_a\cup T_b\). The dimension of this coefficient space, and hence of its image, is at most \(c_a-\operatorname{rank}W_a\). Therefore
+# \[
+#  \operatorname{rank}W_a
+#  \le c_a-c_{b,s}+t_b
+#  \le (c_b-c_{b,s})+t_b
+#  \le h+t_b .
+# \]
+# Only the chosen ordering of the two counts was used. The two cycle lengths and even the numbers of cycles can differ.
+#
+# If \(t_b\ge h\), some \(h\) individual short cycles have independent logical classes and disjoint physical representatives of weight at most \(3r\). Otherwise \(\operatorname{rank}W_a\le2h\). For the 124 full-complement cases use their single certified carrier. If it has at least \(h\) short cycles, any \(h\) of them are independent modulo stabilizers by the full complement. Otherwise it has fewer than \(h\) short cycles.
+#
+# ## Compressing the high columns
+#
+# Keep every short cycle of the selected carrier as one bin. Split each long cycle into consecutive bins with at most \(r\) centers. There are at most \(m/r+\#\{\text{long cycles}\}\le2h\) long bins. In the reciprocal case keep a basis selected from the actual short-bin rows, and all long-bin rows. The short-bin matrix is a row submatrix of \(W_a\), so the basis size is at most \(2h\). In the full-complement case keep all its fewer than \(h\) short rows. In either case there are at most \(4h\) retained rows. Dropping dependent rows preserves the kernel of the binned syndrome matrix. Since the retained rows are individual original rows, each column has weight at most three.
+#
+# Append three fresh dummy vertices and pad each column to a triple using the first available dummy vertices. An even set of padded triples has zero syndrome on every retained row and hence every bin. Repeated triples give a two-column dependence. Otherwise the resulting hypergraph is simple.
+#
+# Use Bandeira, Kunisky, Nizić-Nikolac, Pesenti and Wang, Theorem 1.2 in version 2 of *The Hypergraph Moore Bound*, with uniformity three and parameter \(\rho=1\). On \(b\) vertices, \(C_0 b^{3/2}\) distinct triples suffice for a nonempty even set of at most \(C_1\log(2b)\) edges. Choose \(r=\lceil A m^{1/3}\rceil\) for a sufficiently large fixed \(A\). Since \(b\le4h+3\), the density threshold is at most \(m/6\) for all sufficiently large \(m\). [Version 2, theorem on page 1 and odd-uniform proof in section 3](https://arxiv.org/abs/2607.14068v2) · [Authors’ full text, PDF mirror](https://pdfs.assets.alphaxiv.org/2607.14068v2.pdf)
+#
+# For each such even set of \(t\) high sites, even parity holds inside each original bin. Pair odd centers inside each bin and join each pair by a path within the bin along the triangle permutation cycle. This adds at most \(3rt\) closing-edge sites. Now undo the star contractions by adding forest edges to clear the two leaf syndromes of each affected high or closing-edge site. At most \(2(t+3rt)\) forest sites suffice. The physical word has zero syndrome, its high sites are precisely the original \(t\), and its weight is at most \(3(1+3r)t\).
+#
+# Find one even set among the remaining high columns and delete a single pivot column in that set. Continue while more than \(\lfloor m/6\rfloor\) remain. Every recorded physical word contains its pivot, which is absent from all later words. The resulting at least \(m-\lfloor m/6\rfloor\) physical zero-syndrome words are independent. Their support is inside \(Q_a\), whose stabilizer dimension is at most \(\lfloor2m/3\rfloor\). Their logical images therefore have dimension at least \(m/6\). A subset of the actual words gives independent logical representatives, each of weight \(O(r\log(2m))\). The other branch supplied \(h=\Omega(m^{2/3})\) independent short-cycle representatives. This proves the theorem. The published Hsieh, Kothari and Mohanty theorem gives the independent fallback \(D=O(m^{1/3}[\log(2m)]^{5/3})\) with \(\Omega(m^{2/3}/[\log(2m)]^{2/3})\) such logical directions by setting \(r=\lceil A m^{1/3}[\log(2m)]^{2/3}\rceil\). [Theorems 1.2 and 3.1](https://arxiv.org/pdf/2207.10850)
+#
+# ## Reproducing the finite part
+#
+# Run `python3 verify_reciprocal.py --full` with Python 3.10 or newer. It rebuilds all substitutions, checks commutation, both base distances and ranks directly, and searches for the minors from the stated row masks. Its full output is `reciprocal_certificates.json`. The asymptotic step is the argument above. The finite enumeration certifies the base incidence conditions, independently of any sampling of lift matchings.
+#
+# # How many bounded-weight check directions a square-root repair needs
+#
+# Consider any of the 150 presentations in `RECIPROCAL_CARRIERS.md` or the original figure-eight presentation, and any compatible cover on \(N=12m\) qubits. The following result also allows the replacement to use non-CSS Pauli checks. All stabilizer spaces are taken modulo phase.
+#
+# **Theorem.** Let \(S\) be the lifted stabilizer space and \(S'\) any replacement stabilizer space on the same physical qubits generated by rows of weight at most six. Put \(p=\dim(S'/(S'\cap S))\). For sufficiently small fixed \(\delta>0\), if \(p\le\delta m\), then the replacement has a nontrivial logical operator of weight at most
+# \[
+#   C\left(m^{1/3}+\frac{p^2}{m}\right)\log(2m).
+# \]
+# Consequently a replacement code with distance at least \(d_0\sqrt{m}\), for any fixed \(d_0>0\), requires \(p=\Omega_{d_0}(m^{3/4}/\sqrt{\log(2m)})\). The count measures independent new Pauli directions modulo the old stabilizer space. Removing any number of old generators is allowed. The constants can also accommodate any other fixed upper bound on replacement row weight.
+#
+# ## Logical operators avoiding forbidden qubits
+#
+# There are constants \(\varepsilon,C>0\) with the following property. Choose an integer \(s\) with \(\lceil m^{2/3}\rceil\le s\le\varepsilon m\), and any forbidden set \(U\) of at most \(s/4\) physical data sites. In some pure sector at least \(s\) independent original logical classes have representatives disjoint from \(U\), each of weight at most \(C(s^2/m)\log(2m)\).
+#
+# Use \(r=\lceil m/s\rceil\), so \(m/r\le s\). In the reciprocal case pick the carrier with smaller cycle count as in the main theorem. If the dual short cycles have logical rank at least \(2s\), select \(2s\) physically disjoint short-cycle generators with independent logical classes. Each forbidden site hits at most one of them, leaving more than \(s\) of weight at most \(3r\). Otherwise the reciprocal rank bound gives \(\operatorname{rank}W_a\le 3s\). In the full-complement case take the same short-cycle branch if there are at least \(2s\) short cycles and otherwise keep the fewer than \(2s\) short-bin rows.
+#
+# Use the uncontracted triangle incidence graph when routing. Every physical low site is an edge between two check vertices, and its components are cycles of length \(3j\) on checks, where \(j\) is the cycle length in the contracted graph. Keep each short cycle as one bin and split every long cycle into connected intervals with at most \(3r\) check vertices. At most \(2s\) long bins suffice. In the reciprocal case the short-bin matrix is a submatrix of \(W_a\), as aggregation over whole physical check cycles agrees with aggregation over contracted cycles. Thus the full set of bin parity rows on high sites has rank at most \(5s\) in both cases.
+#
+# Delete the low edges that belong to \(U\) from within their bins. Taking connected components in each bin increases the total number of parts by at most \(|U|\). The old parity row on each bin is the sum of the rows on its parts. It follows that the rank of the required row set increases by at most \(|U|\), even when the original rows already had dependencies. Delete all forbidden high columns. Select a row basis consisting of actual refined-bin rows. This gives at most \(5s+|U|\) constraints, each column having weight at most three. Every remaining connected fragment has diameter at most \(3r\) and all its internal edges are permitted.
+#
+# Pad the columns to triples on three extra dummy vertices and add isolated vertices up to exactly \(b_0=6s+3\). Choose
+# \[
+#  \rho=\max\{1,\lceil K b_0^3/m^2\rceil\},
+#  \qquad K\ge(6c_3)^2 ,
+# \]
+# where \(c_3\) is the constant in Theorem 1.2 of Bandeira et al. Choose \(\varepsilon\) sufficiently small that \(\rho\le b_0\) for all sufficiently large \(m\). With \(k=3\), the theorem requires \(c_3 b_0^{3/2}/\sqrt{\rho}\le m/6\) distinct triples. A repeated triple gives a two-column dependency directly. Each application to the surviving columns finds an even set of \(O(\rho\log(2b_0))\) high sites. Pairing the odd high-site endpoints inside each fragment and connecting them by paths there gives a physical zero-syndrome word of weight \(O(r\rho\log(2m))\), wholly disjoint from \(U\). Since \(s\ge m^{2/3}\), \(r\rho=O(s^2/m)\). [Full parameterized theorem, version 2, page 1](https://arxiv.org/abs/2607.14068v2) · [Authors’ full text, PDF mirror](https://pdfs.assets.alphaxiv.org/2607.14068v2.pdf)
+#
+# Delete a distinct pivot high site after each even set is recorded. Starting with at least \(m-|U|\) available high sites, this produces at least \(m-|U|-\lfloor m/6\rfloor\) independent physical words. The unchanged regional bound from the main theorem shows that at most \(\lfloor 2m/3\rfloor\) dimensions are trivial in the old code. The dimension of their logical images is therefore at least \(m/6-|U|\), which exceeds \(s\) if \(\varepsilon\le1/100\). This proves the avoidance statement.
+#
+# ## Replacing the checks
+#
+# Select \(p\) of the actual generators of \(S'\) whose projections form a basis of \(S'/(S'\cap S)\). Their support union \(U\) has size at most \(6p\). Set \(s=\max\{\lceil m^{2/3}\rceil,24p\}\). For sufficiently large \(m\) and \(p\le\varepsilon m/24\) the avoidance statement applies. Every resulting old logical commutes with \(S'\cap S\), and its support avoids every one of the selected new generators. It therefore commutes with all of \(S'\).
+#
+# The span \(L\) of the selected physical logical representatives has \(L\cap S=0\), since their old logical classes are independent. The map \(L\cap S'\to S'/(S'\cap S)\) is injective. Hence at most \(p\) dimensions of \(L\) can become new stabilizers, while \(\dim L\ge s>p\). Some individual representative gives a new logical. Substituting \(s\) into its weight bound proves the theorem when \(p\le\varepsilon m/24\). For larger \(p\) the stated necessary lower bound follows directly from the size of \(p\). This argument treats adversarial generator replacements and uses no noise model.
+#
+#
+# ## Physical checks
+#
+# Run `python3 verify_avoidance.py` with Python 3.10 or newer. The built-in commuting 36-qubit example has two independent regional stabilizers on each selected orientation, attaining the regional dimension cap. The program checks every forbidden set of zero, one or two physical sites, all three cycle cutoffs, and both parity orientations. The 4,002 resulting cases gave 7,302 routed physical kernel-basis words. Every recorded word avoided the forbidden sites and had zero physical syndrome. More than one case can yield the same physical word.
+#
+# Optional `--cover` arguments accept type-major physical matrices with X and Z row lists. The recorded 96- and 192-qubit cases each use 129 deterministically chosen forbidden sets. In the 96-qubit example the two reciprocal triangle spectra are a single cycle of length eight and two cycles of length four. The rank comparison holds on that cover despite the different spectra. Across the three covers, the verifier checked 6,840 choices of orientation, cutoff and forbidden set, and 17,389 physical kernel-basis words with multiplicity. The finite checks exercise routing and rank identities. The asymptotic bounds follow from the preceding proof.
+#
+# ## Earlier binary-tower report (historical)
 # # Single-row changes to a 12-qubit CSS seed
 # 
 # Every labeled six-site replacement of one measured generator was tested. Of the 9,230 replacements, 310 commute with the other sector, and 150 retain both sector distances three. Every one of these 150 presentations has a cube-root upper bound (with a logarithmic factor) on the distance of every tower of commuting binary Tanner covers. For 124 of the 150 the same proof works with arbitrary sheet matchings. The remaining 26 have a binary-tower obstruction and no unrestricted-cover certificate in the three tests below.
@@ -101,9 +244,11 @@ import subprocess
 import sys
 import tempfile
 
-RUNS = [['independent_mutation_audit.py']]
+RUNS = [['independent_mutation_audit.py']] + [['replay_extended.py'], ['odd_examples.py']]
 FULL_RUNS = [['verify_mutations.py']]
 INDEX = {'MUTATION_PROOF_AUDIT.md': ('utf8', 'dcd4e3558a995531ddbcc8eaf2811784d144b49fc0a0ab8654e5e3fdaa009e68', 4422), 'SINGLE_ROW_MUTATIONS.md': ('utf8', '55f05d20982e49a01b4ba7829a4d4097fa0f3d6af372ada54f51b4961c689a80', 10856), 'chain_1_63.json': ('utf8', '410756e5b1435894905b8a328eb5f360bfa11d0745d5392edcec27e95fb5ae55', 1586), 'chain_1_791.json': ('utf8', 'b041b35c8c24199ce6b330ba4726e6d68811c28b980e4624a1b23df33681fd21', 1208), 'covers.py': ('utf8', '9ab7a802ca821b734962f22fb801a74718fa0f44f1b510aba175b279712f966f', 6979), 'distance.cpp': ('utf8', 'b5b3e06f8b8ca1a1c33cede66660c9f9481b3647fb80a89e3b4c911f87d6a821', 5077), 'independent_distance.cpp': ('utf8', '4193a16767c2ecf5e1162412cb91b2b73bc1988fe105ac0b775cb5ec3b76248c', 4980), 'independent_mutation_audit.py': ('utf8', '71596c2ed02a4a40dd65a242672a6bb5805ca62bbd03875cbae51ef69d044999', 3489), 'independent_mutation_results.json': ('utf8', '35c465b67a201d3854b220af7b4d1022e799f56933b4357a480c8e3eaf899d3b', 313), 'mutation_records.json': ('utf8', 'dab76616f45b6d463bec69b964065e72a2d0c2faba9a176285a284b9a90ef45d', 124864), 'mutation_results.json': ('utf8', '2027b48239c6320ca96404948b827deaba955caa4132f24fa2a60c68489ce88e', 5414), 'physical_192_mask_63.json': ('utf8', 'a13e71245278f9868f897d6ab03d897b119c7e0c0d278e751a335fd4c0d0b7ee', 3762), 'physical_96_mask_791.json': ('utf8', '95f860ff64ce06c2056de9592206272e0ed4751528a623ad5871e302f9597778', 1684), 'raw.py': ('utf8', 'aa4d2348be05a6166425b031b3b7ffb3afab8bdafa1fc4871ac79d6db8ae0863', 7598), 'verify_mutations.py': ('utf8', '5cc1587c2025d15fdb9af9f037698a38e81793f26ddaea3572ae1c0f990fce83', 6314)}
+
+INDEX.update({'ALL_SINGLE_ROW_SUBSTITUTIONS.md': ('utf8', 'c92e694a011cd4e7eed6f8f7cbf144320ccf8313b8c842f1abdeb679194bf45e', 5316), 'RECIPROCAL_CARRIERS.md': ('utf8', 'd60274941d81239f556436d81905a0894ee04b842d7877aeb9fe8ff3cc16c443', 11402), 'BOUNDED_WEIGHT_REPAIRS.md': ('utf8', '03a93bcf6118a61512882e08ec4e716b197bbd7aff48615ef6d2b7de4ed518b7', 7233), 'verify_all_substitutions.py': ('utf8', '64d766c72e0533552fa0deb07b037e1740d054d63d71e2a2839ea4a37a9876f1', 5268), 'verify_reciprocal.py': ('utf8', '67acb99679db8cd6beecd1341c9e27aa05b8f42966a08cba2f0d2ca4d5a47b90', 6695), 'verify_avoidance.py': ('utf8', 'ba9cd6ccfa51a4c486c6d4aedbf5c13e54e836bbedb25f65d8e78d7566ec2dd6', 10003), 'replay_extended.py': ('utf8', 'ca8673febdd5a040b6429f36d6d74f8f0156f2f162a89004f517c4e6ed9179f6', 1356), 'all_substitution_certificates.json': ('b85zlib', '06ee1f4445418b5823bbb66a6e5419e61a78feeeedddbbdc108a2bdb717913db', 225046), 'reciprocal_certificates.json': ('b85zlib', '0146dd8655bccea9bb0f5c5b352cddb88cfdc9f9151c9aaf5eab99acb38bc3f2', 76415), 'physical_avoidance.json': ('utf8', '11c5fa00f5cabd3ed76f13f101e5cf1d8a43d64e4adb6dba5a8a7198bcad34a3', 1690), 'odd_examples.py': ('utf8', 'f3fe0c3ab40eca8b01fc34f62805d8e23812fb55e0c5496780660e170e6e5e41', 4544), 'odd_examples.json': ('utf8', 'f4463a84133cd03a458e6dd3cd098a264908411ebe28a543e6e3641e1eb09656', 2843)})
 
 def restore(root):
     items = {}
@@ -124,7 +269,12 @@ def restore(root):
         unit = Path(name)
         assert len(unit.parts)>0 and not unit.is_absolute() and '..' not in unit.parts
         body = ''.join(lines)
-        raw = bytes.fromhex(body) if mode=='hex' else body.encode('utf-8')[:size]
+        if mode == 'b85zlib':
+            import base64
+            import zlib
+            raw = zlib.decompress(base64.b85decode(''.join(body.split()).encode('ascii')))
+        else:
+            raw = bytes.fromhex(body) if mode=='hex' else body.encode('utf-8')[:size]
         assert len(raw)==size and hashlib.sha256(raw).hexdigest()==digest, name
         path=root/unit
         path.parent.mkdir(exist_ok=True,parents=True)
@@ -133,7 +283,14 @@ def restore(root):
 def main():
     opts=argparse.ArgumentParser()
     opts.add_argument('--full',action='store_true')
+    opts.add_argument('--extract', type=Path, metavar='NEW_DIRECTORY',
+                      help='extract the confirmed source, proofs, certificates and physical fixtures')
     args=opts.parse_args()
+    if args.extract is not None:
+        args.extract.mkdir(parents=True, exist_ok=False)
+        restore(args.extract)
+        print('Extracted all digest-checked evidence members.')
+        return
     with tempfile.TemporaryDirectory() as td:
         root=Path(td)
         restore(root)
@@ -10769,4 +10926,1262 @@ if __name__=='__main__':main()
 #|    ap=argparse.ArgumentParser();ap.add_argument('--record',action='store_true')
 #|    report(ap.parse_args().record)
 #|
+# END MEMBER
+
+# BEGIN MEMBER  ALL_SINGLE_ROW_SUBSTITUTIONS.md
+#|# Every commuting weight-six single-row substitution of the figure-eight seed
+#|
+#|Of the 9,230 replacements of one measured weight-six row by a different weight-six row of the 12-qubit CSS presentation specified in `RECIPROCAL_CARRIERS.md`, exactly 310 commute. Every compatible finite cover of every one of those 310 has distance at most \(C N^{1/3}\log(2N)\). For 276 the stronger bound is \(C\log(2N)\), and their logical multiplicity and resistance to sparse local changes admit stronger statements below. Here \(N=12m\), and the cover may use arbitrary independent incidence matchings as long as the two lifted sectors commute.
+#|
+#|| Base parameters \((K,d_X,d_Z)\) | Positive graph surplus | Full complement after the graph test | Reciprocal carriers after the graph test |
+#||---|---:|---:|---:|
+#|| \((2,3,3)\) | 116 | 8 | 26 |
+#|| \((2,2,3)\) | 40 | 0 | 0 |
+#|| \((2,3,2)\) | 40 | 0 | 0 |
+#|| \((3,2,3)\) | 40 | 0 | 0 |
+#|| \((3,3,2)\) | 40 | 0 | 0 |
+#|| **Total** | **276** | **8** | **26** |
+#|
+#|The categories assign a seed to its first successful test, starting with the graph. Among the 150 seeds with both distances three, 124 independently pass the full-complement test, including the 116 graph cases. The 26 reciprocal cases give the remaining unrestricted-cover extension. The enumeration treats measured row slots and qubit labels as fixed. The two unmodified sector matrices also obey the reciprocal-carrier theorem.
+#|
+#|## Graph witness and rank margin
+#|
+#|In the chosen syndrome sector, take a set \(L\) of data types, each meeting either one or two check types in that sector. Let \(t\) count the distinct syndrome row types touched by \(L\), and put \(g=|L|-t\). Every chosen witness has \(g>0\). In the opposite sector, the complementary columns outside \(L\) have a certified physical rank of at least \((5-g+1/p)m\), with \(p\in\{1,3,5\}\). The verifier checks a \((6-g)\)-row minor with one or \(p\) matchings. In the odd nonunit case a specified subminor of size \(5-g\) has exactly one matching. As in the reciprocal-carrier proof, its invertible core leaves a Schur complement that is the binary sum of \(p\) permutation matrices. Each of its columns is nonzero and each row has weight at most \(p\), implying rank at least \(m/p\). A unit minor has full lifted rank. Among the 276 selected witnesses the denominators 1, 3 and 5 occur 64, 98 and 114 times. Thus the subspace of opposite-sector stabilizers supported in \(L\) has dimension at most \((g-1/p)m\).
+#|
+#|Use checks in the \(t\) touched fibers as graph vertices, together with one virtual vertex. Every lifted data site in \(L\) is an edge between its two incident checks, or from its only incident check to the virtual vertex. The resulting graph has \(|L|m\) edges and \(tm+1\) vertices, including the virtual vertex even if isolated. A cycle has even syndrome on each physical row and hence is a pure zero-syndrome word. The additional evenness at the virtual vertex is allowed. The edge count exceeds the vertex count by \(gm-1\).
+#|
+#|Let \(U\) be an arbitrary set of at most \(m/40\) forbidden physical sites. Remove its edges from this graph. While the edge count exceeds the vertex count by at least \(m/40\), the average degree exceeds two by a constant independent of \(m\), since the number of vertices is at most \(5m+1\). Parallel edges already give a two-edge cycle. In a simple graph the irregular Moore bound supplies a cycle of length \(O(\log(2m))\). Select that cycle and delete just one of its edges. The recorded words are independent since each pivot edge is absent from every later word. Up to integer rounding this gives at least \(gm-m/20-O(1)\) independent physical words disjoint from \(U\). Quotienting by the stabilizers supported in \(L\) leaves at least \((1/p-1/20)m-O(1)\ge 3m/20-O(1)\) independent pure logical classes. Each has a physical representative of logarithmic weight. This uses Alon, Hoory and Linial, Theorem 1. [The Moore Bound for Irregular Graphs](https://doi.org/10.1007/s003730200002)
+#|
+#|## Consequence for bounded-weight replacements
+#|
+#|For these 276 presentations, consider new stabilizers generated on the same qubits by checks of weight at most six. If the rank of the new directions modulo the old stabilizer space is at most \(m/240\), a basis of their measured representatives touches at most \(m/40\) physical sites. Apply the graph result with those forbidden sites. Its independent old logicals all commute with the new stabilizers, and the dimension of the part that can become a new stabilizer is at most \(m/240\), by the quotient injection in `BOUNDED_WEIGHT_REPAIRS.md`. A logarithmic-weight logical therefore survives for all sufficiently large \(m\). To attain superlogarithmic distance the replacement needs \(\Omega(m)\) independent new directions. The 34 other cases obey the general bound of \(\Omega(m^{3/4}/\sqrt{\log(2m)})\) independent bounded-weight new directions for square-root distance.
+#|
+#|Run `python3 verify_all_substitutions.py --full` to regenerate the 310 certificates in `all_substitution_certificates.json`. It requires Python 3.10 or newer and its companion `verify_reciprocal.py`. The exact finite census and the dimension and routing arguments concern these presentations and their compatible covers. The general PHYS-0001 construction and circuit-noise threshold remain open.
+# END MEMBER
+
+# BEGIN MEMBER  RECIPROCAL_CARRIERS.md
+#|# A distance ceiling for every compatible cover of 150 figure-eight presentations
+#|
+#|Let the five original X row masks be (237, 1859, 2886, 3480, 3760) and the five original Z masks be (63, 1859, 2886, 3480, 3760). Bit zero is qubit zero. Replace one measured row by a different row of weight six, keeping every other row and all 12 data labels fixed. Out of the 9,230 labeled substitutions, 310 commute and exactly 150 have base parameters [[12,2,3]]. All 150 and the unchanged seed satisfy the following theorem.
+#|
+#|**Theorem.** Replace each incidence in both check matrices by an arbitrary perfect matching of its two fibers of size \(m\). Assume the resulting binary CSS checks commute. For all sufficiently large \(m\), one of the two pure Pauli sectors contains at least \(c m^{2/3}\) linearly independent logical classes, each represented by an operator of weight at most \(C m^{1/3}\log(2m)\), for absolute positive constants \(c,C\). In particular the minimum distance is \(O(N^{1/3}\log(2N))\) for \(N=12m\). Connectedness, regularity of the cover and independence of the lifted rows are unnecessary. The obstructed sector can depend on the actual cover. The scope is the original seed and these specified 150 mutations.
+#|
+#|## Local incidence conditions
+#|
+#|A carrier in a parity sector consists of three distinct measured row types \(u,v,w\) and four data types. Their entire incidences in that sector are the three pairs \(uv,uw,vw\) and the triple \(uvw\), respectively. Write \(T\) for the three pair types and \(Q\) for all four. When a collection of base types occurs in a statement about a cover, use all their lifted sites. A zero-syndrome word for X parity represents a pure Z operator, and the sector-reversed convention is identical.
+#|
+#|The finite verifier finds the following certificates. The full output records every selected qubit type and minor. A matching count always means the ordinary nonnegative integer count in the specified base square submatrix.
+#|
+#|| Number of labeled mutations | Finite witness |
+#||---:|---|
+#|| 124 | Some carrier has a square five-row minor on the opposite matrix outside \(Q\) with one perfect matching. |
+#|| 26 | There are carriers \(a,b\) in opposite parity sectors with both conditions of the next paragraph in both directions. |
+#|
+#|First, \(T_b\) avoids \(Q_a\), and the two rows in sector \(a\) outside its carrier triple have a two-column minor with one matching outside \(Q_a\cup T_b\). Second, the five rows in the opposite matrix have a five-column minor outside \(Q_a\) with exactly three matchings, containing a specified four-by-four subminor with one matching. Interchanging \(a,b\) gives the other two certificates. The unchanged seed also satisfies these reciprocal conditions.
+#|
+#|For example, in the mutation replacing X0 by 63, the matrices downstairs coincide. Choose X-parity triangle types \((0,2,6)\) with high type 1, and Z-parity triangle types \((3,5,7)\) with high type 4. The remaining two X rows can use columns \((4,8)\), and the remaining two Z rows can use \((1,10)\). The five-column opposite minors are \((3,4,5,8,10)\), bordered at row 0/column 3, and \((0,1,2,8,9)\), bordered at row 0/column 0, respectively. The argument below still works when a lifted complement loses full rank.
+#|
+#|## The rank of regional stabilizers
+#|
+#|Place the matching of a base minor with a single matching on its diagonal. The off-diagonal incidence graph of matched pairs is acyclic. A topological ordering therefore puts the remaining nonzero blocks strictly on one side of the diagonal. The lifted square minor is invertible. Every diagonal block is a permutation matrix. Thus in the 124 full-complement cases there is no nonzero opposite-sector stabilizer supported in \(Q\).
+#|
+#|For each of the 26 other cases use its bordered minor. Its four-by-four lifted core is invertible. Eliminate the four core variables to obtain a single block \(R\) of size \(m\). This block is a binary sum of exactly three permutation matrices, allowing coincidences. To see the term count without a determinant of noncommuting blocks, first normalize the core diagonal to identities, so its strictly triangular off-diagonal part \(L\) has \(L^4=0\). The inverse core is \(I+L+L^2+L^3\). Terms of the Schur complement are in bijection with directed paths from the border through distinct matched pairs back to the border, including the direct border edge when present. Adding a path to the core matching gives a perfect matching of the full five-by-five minor. Conversely each full matching differs from the core only along such a path. An extra alternating cycle would contradict uniqueness of the core matching. Every term along a path is a product of invertible permutation transports, hence a permutation matrix.
+#|
+#|Each column of \(R\) is nonzero by odd parity and each row has weight at most three. A row-space basis must cover all \(m\) positions, so \(\operatorname{rank}R\ge \lceil m/3\rceil\). The rank of the five-row lift on the puncture is at least \(4m+\lceil m/3\rceil\). Consequently the vector space of opposite-sector stabilizers supported in \(Q\) has dimension at most \(\lfloor 2m/3\rfloor\). Dependence of measured rows could only decrease the dimension of this image.
+#|
+#|## Comparing two cycle counts
+#|
+#|In each carrier the two pair types \(uv,uw\) form a forest of \(m\) stars with centers the \(u\) sheets. Contract the forest. The \(vw\) columns form a permutation graph on the centers. A length-\(j\) cycle lifts to a nonzero word of weight \(3j\) on \(T\). Different cycles have disjoint supports and give independent zero-syndrome words. Let \(c_a\) be the number of cycles for carrier \(a\). Let \(W_a\) be the binary matrix of its \(m\) high columns after collapsing all centers in each cycle to a single row. Each column starts with three occurrences, with repeated occurrences canceled mod two.
+#|
+#|The left nullity on the \(3m\) rows of the carrier parity matrix restricted to \(Q_a\) is exactly \(c_a-\operatorname{rank}W_a\). Indeed the forest columns have rank \(2m\). After contracting these, the permutation graph has rank \(m-c_a\). Its quotient keeps one parity bit for each cycle, leaving rank \(\operatorname{rank}W_a\) from the high type.
+#|
+#|Take a cutoff \(r\ge1\), let \(h=\lceil m/r\rceil\), and call cycles of length at most \(r\) short. In the reciprocal case use as \(a\) the entire carrier with fewer cycles, so \(c_a\le c_b\). Write \(c_{b,s}\) for the number of short cycles of \(b\), and let \(t_b\) be the dimension of their span modulo the stabilizers in their Pauli sector. Their span contains \(c_{b,s}-t_b\) independent stabilizers supported in \(T_b\).
+#|
+#|Every stabilizer supported on \(T_b\) comes from the row coefficients in sector \(a\). Its three carrier-row fibers must give zero on \(Q_a\), since \(Q_a\) avoids \(T_b\) and the other two row types do not meet \(Q_a\). Once those three coefficient arrays are fixed, the two remaining arrays are uniquely determined by the two-column minor outside \(Q_a\cup T_b\). The dimension of this coefficient space, and hence of its image, is at most \(c_a-\operatorname{rank}W_a\). Therefore
+#|\[
+#| \operatorname{rank}W_a
+#| \le c_a-c_{b,s}+t_b
+#| \le (c_b-c_{b,s})+t_b
+#| \le h+t_b .
+#|\]
+#|Only the chosen ordering of the two counts was used. The two cycle lengths and even the numbers of cycles can differ.
+#|
+#|If \(t_b\ge h\), some \(h\) individual short cycles have independent logical classes and disjoint physical representatives of weight at most \(3r\). Otherwise \(\operatorname{rank}W_a\le2h\). For the 124 full-complement cases use their single certified carrier. If it has at least \(h\) short cycles, any \(h\) of them are independent modulo stabilizers by the full complement. Otherwise it has fewer than \(h\) short cycles.
+#|
+#|## Compressing the high columns
+#|
+#|Keep every short cycle of the selected carrier as one bin. Split each long cycle into consecutive bins with at most \(r\) centers. There are at most \(m/r+\#\{\text{long cycles}\}\le2h\) long bins. In the reciprocal case keep a basis selected from the actual short-bin rows, and all long-bin rows. The short-bin matrix is a row submatrix of \(W_a\), so the basis size is at most \(2h\). In the full-complement case keep all its fewer than \(h\) short rows. In either case there are at most \(4h\) retained rows. Dropping dependent rows preserves the kernel of the binned syndrome matrix. Since the retained rows are individual original rows, each column has weight at most three.
+#|
+#|Append three fresh dummy vertices and pad each column to a triple using the first available dummy vertices. An even set of padded triples has zero syndrome on every retained row and hence every bin. Repeated triples give a two-column dependence. Otherwise the resulting hypergraph is simple.
+#|
+#|Use Bandeira, Kunisky, Nizić-Nikolac, Pesenti and Wang, Theorem 1.2 in version 2 of *The Hypergraph Moore Bound*, with uniformity three and parameter \(\rho=1\). On \(b\) vertices, \(C_0 b^{3/2}\) distinct triples suffice for a nonempty even set of at most \(C_1\log(2b)\) edges. Choose \(r=\lceil A m^{1/3}\rceil\) for a sufficiently large fixed \(A\). Since \(b\le4h+3\), the density threshold is at most \(m/6\) for all sufficiently large \(m\). [Version 2, theorem on page 1 and odd-uniform proof in section 3](https://arxiv.org/abs/2607.14068v2) · [Authors’ full text, PDF mirror](https://pdfs.assets.alphaxiv.org/2607.14068v2.pdf)
+#|
+#|For each such even set of \(t\) high sites, even parity holds inside each original bin. Pair odd centers inside each bin and join each pair by a path within the bin along the triangle permutation cycle. This adds at most \(3rt\) closing-edge sites. Now undo the star contractions by adding forest edges to clear the two leaf syndromes of each affected high or closing-edge site. At most \(2(t+3rt)\) forest sites suffice. The physical word has zero syndrome, its high sites are precisely the original \(t\), and its weight is at most \(3(1+3r)t\).
+#|
+#|Find one even set among the remaining high columns and delete a single pivot column in that set. Continue while more than \(\lfloor m/6\rfloor\) remain. Every recorded physical word contains its pivot, which is absent from all later words. The resulting at least \(m-\lfloor m/6\rfloor\) physical zero-syndrome words are independent. Their support is inside \(Q_a\), whose stabilizer dimension is at most \(\lfloor2m/3\rfloor\). Their logical images therefore have dimension at least \(m/6\). A subset of the actual words gives independent logical representatives, each of weight \(O(r\log(2m))\). The other branch supplied \(h=\Omega(m^{2/3})\) independent short-cycle representatives. This proves the theorem. The published Hsieh, Kothari and Mohanty theorem gives the independent fallback \(D=O(m^{1/3}[\log(2m)]^{5/3})\) with \(\Omega(m^{2/3}/[\log(2m)]^{2/3})\) such logical directions by setting \(r=\lceil A m^{1/3}[\log(2m)]^{2/3}\rceil\). [Theorems 1.2 and 3.1](https://arxiv.org/pdf/2207.10850)
+#|
+#|## Reproducing the finite part
+#|
+#|Run `python3 verify_reciprocal.py --full` with Python 3.10 or newer. It rebuilds all substitutions, checks commutation, both base distances and ranks directly, and searches for the minors from the stated row masks. Its full output is `reciprocal_certificates.json`. The asymptotic step is the argument above. The finite enumeration certifies the base incidence conditions, independently of any sampling of lift matchings.
+# END MEMBER
+
+# BEGIN MEMBER  BOUNDED_WEIGHT_REPAIRS.md
+#|# How many bounded-weight check directions a square-root repair needs
+#|
+#|Consider any of the 150 presentations in `RECIPROCAL_CARRIERS.md` or the original figure-eight presentation, and any compatible cover on \(N=12m\) qubits. The following result also allows the replacement to use non-CSS Pauli checks. All stabilizer spaces are taken modulo phase.
+#|
+#|**Theorem.** Let \(S\) be the lifted stabilizer space and \(S'\) any replacement stabilizer space on the same physical qubits generated by rows of weight at most six. Put \(p=\dim(S'/(S'\cap S))\). For sufficiently small fixed \(\delta>0\), if \(p\le\delta m\), then the replacement has a nontrivial logical operator of weight at most
+#|\[
+#|  C\left(m^{1/3}+\frac{p^2}{m}\right)\log(2m).
+#|\]
+#|Consequently a replacement code with distance at least \(d_0\sqrt{m}\), for any fixed \(d_0>0\), requires \(p=\Omega_{d_0}(m^{3/4}/\sqrt{\log(2m)})\). The count measures independent new Pauli directions modulo the old stabilizer space. Removing any number of old generators is allowed. The constants can also accommodate any other fixed upper bound on replacement row weight.
+#|
+#|## Logical operators avoiding forbidden qubits
+#|
+#|There are constants \(\varepsilon,C>0\) with the following property. Choose an integer \(s\) with \(\lceil m^{2/3}\rceil\le s\le\varepsilon m\), and any forbidden set \(U\) of at most \(s/4\) physical data sites. In some pure sector at least \(s\) independent original logical classes have representatives disjoint from \(U\), each of weight at most \(C(s^2/m)\log(2m)\).
+#|
+#|Use \(r=\lceil m/s\rceil\), so \(m/r\le s\). In the reciprocal case pick the carrier with smaller cycle count as in the main theorem. If the dual short cycles have logical rank at least \(2s\), select \(2s\) physically disjoint short-cycle generators with independent logical classes. Each forbidden site hits at most one of them, leaving more than \(s\) of weight at most \(3r\). Otherwise the reciprocal rank bound gives \(\operatorname{rank}W_a\le 3s\). In the full-complement case take the same short-cycle branch if there are at least \(2s\) short cycles and otherwise keep the fewer than \(2s\) short-bin rows.
+#|
+#|Use the uncontracted triangle incidence graph when routing. Every physical low site is an edge between two check vertices, and its components are cycles of length \(3j\) on checks, where \(j\) is the cycle length in the contracted graph. Keep each short cycle as one bin and split every long cycle into connected intervals with at most \(3r\) check vertices. At most \(2s\) long bins suffice. In the reciprocal case the short-bin matrix is a submatrix of \(W_a\), as aggregation over whole physical check cycles agrees with aggregation over contracted cycles. Thus the full set of bin parity rows on high sites has rank at most \(5s\) in both cases.
+#|
+#|Delete the low edges that belong to \(U\) from within their bins. Taking connected components in each bin increases the total number of parts by at most \(|U|\). The old parity row on each bin is the sum of the rows on its parts. It follows that the rank of the required row set increases by at most \(|U|\), even when the original rows already had dependencies. Delete all forbidden high columns. Select a row basis consisting of actual refined-bin rows. This gives at most \(5s+|U|\) constraints, each column having weight at most three. Every remaining connected fragment has diameter at most \(3r\) and all its internal edges are permitted.
+#|
+#|Pad the columns to triples on three extra dummy vertices and add isolated vertices up to exactly \(b_0=6s+3\). Choose
+#|\[
+#| \rho=\max\{1,\lceil K b_0^3/m^2\rceil\},
+#| \qquad K\ge(6c_3)^2 ,
+#|\]
+#|where \(c_3\) is the constant in Theorem 1.2 of Bandeira et al. Choose \(\varepsilon\) sufficiently small that \(\rho\le b_0\) for all sufficiently large \(m\). With \(k=3\), the theorem requires \(c_3 b_0^{3/2}/\sqrt{\rho}\le m/6\) distinct triples. A repeated triple gives a two-column dependency directly. Each application to the surviving columns finds an even set of \(O(\rho\log(2b_0))\) high sites. Pairing the odd high-site endpoints inside each fragment and connecting them by paths there gives a physical zero-syndrome word of weight \(O(r\rho\log(2m))\), wholly disjoint from \(U\). Since \(s\ge m^{2/3}\), \(r\rho=O(s^2/m)\). [Full parameterized theorem, version 2, page 1](https://arxiv.org/abs/2607.14068v2) · [Authors’ full text, PDF mirror](https://pdfs.assets.alphaxiv.org/2607.14068v2.pdf)
+#|
+#|Delete a distinct pivot high site after each even set is recorded. Starting with at least \(m-|U|\) available high sites, this produces at least \(m-|U|-\lfloor m/6\rfloor\) independent physical words. The unchanged regional bound from the main theorem shows that at most \(\lfloor 2m/3\rfloor\) dimensions are trivial in the old code. The dimension of their logical images is therefore at least \(m/6-|U|\), which exceeds \(s\) if \(\varepsilon\le1/100\). This proves the avoidance statement.
+#|
+#|## Replacing the checks
+#|
+#|Select \(p\) of the actual generators of \(S'\) whose projections form a basis of \(S'/(S'\cap S)\). Their support union \(U\) has size at most \(6p\). Set \(s=\max\{\lceil m^{2/3}\rceil,24p\}\). For sufficiently large \(m\) and \(p\le\varepsilon m/24\) the avoidance statement applies. Every resulting old logical commutes with \(S'\cap S\), and its support avoids every one of the selected new generators. It therefore commutes with all of \(S'\).
+#|
+#|The span \(L\) of the selected physical logical representatives has \(L\cap S=0\), since their old logical classes are independent. The map \(L\cap S'\to S'/(S'\cap S)\) is injective. Hence at most \(p\) dimensions of \(L\) can become new stabilizers, while \(\dim L\ge s>p\). Some individual representative gives a new logical. Substituting \(s\) into its weight bound proves the theorem when \(p\le\varepsilon m/24\). For larger \(p\) the stated necessary lower bound follows directly from the size of \(p\). This argument treats adversarial generator replacements and uses no noise model.
+#|
+#|
+#|## Physical checks
+#|
+#|Run `python3 verify_avoidance.py` with Python 3.10 or newer. The built-in commuting 36-qubit example has two independent regional stabilizers on each selected orientation, attaining the regional dimension cap. The program checks every forbidden set of zero, one or two physical sites, all three cycle cutoffs, and both parity orientations. The 4,002 resulting cases gave 7,302 routed physical kernel-basis words. Every recorded word avoided the forbidden sites and had zero physical syndrome. More than one case can yield the same physical word.
+#|
+#|Optional `--cover` arguments accept type-major physical matrices with X and Z row lists. The recorded 96- and 192-qubit cases each use 129 deterministically chosen forbidden sets. In the 96-qubit example the two reciprocal triangle spectra are a single cycle of length eight and two cycles of length four. The rank comparison holds on that cover despite the different spectra. Across the three covers, the verifier checked 6,840 choices of orientation, cutoff and forbidden set, and 17,389 physical kernel-basis words with multiplicity. The finite checks exercise routing and rank identities. The asymptotic bounds follow from the preceding proof.
+# END MEMBER
+
+# BEGIN MEMBER  verify_all_substitutions.py
+#|"""Check low-incidence graph certificates for all commuting substitutions.
+#|
+#|Python 3.10+, standard library only. Reads no inputs. With --full also prints
+#|the 310 finite witnesses chosen by prioritizing low-incidence graphs.
+#|"""
+#|import argparse
+#|import json
+#|from collections import Counter
+#|from itertools import combinations
+#|
+#|from verify_reciprocal import (QUBITS, ROWS, X, Z, certify, distance_through_three,
+#|                               mask, matchings, span)
+#|
+#|
+#|def find_graph(checks, opposite):
+#|    row_neighbors = [tuple(i for i in ROWS if checks[i] >> q & 1) for q in QUBITS]
+#|    low = [q for q in QUBITS if 1 <= len(row_neighbors[q]) <= 2]
+#|    for size in range(len(low), 0, -1):
+#|        for sites in combinations(low, size):
+#|            touched = sorted({i for q in sites for i in row_neighbors[q]})
+#|            gap = len(sites) - len(touched)
+#|            if gap <= 0:
+#|                continue
+#|            base_rank_needed = len(ROWS) - gap
+#|            basic = {"graph_columns": sites, "touched_rows": touched}
+#|            if base_rank_needed < 0:
+#|                return {**basic, "rank_minor": None, "gap_denominator": 1}
+#|            outside = tuple(q for q in QUBITS if q not in sites)
+#|            d = base_rank_needed + 1
+#|            if d > min(len(ROWS), len(outside)):
+#|                continue
+#|            best = None
+#|            for rr in combinations(ROWS, d):
+#|                selected = tuple(opposite[i] for i in rr)
+#|                for cc in combinations(outside, d):
+#|                    count = matchings(selected, cc)
+#|                    if count == 1:
+#|                        return {**basic, "rank_minor": {"rows": rr, "columns": cc,
+#|                                "perfect_matchings": 1}, "gap_denominator": 1}
+#|                    if count % 2 == 0 or best and count >= best["gap_denominator"]:
+#|                        continue
+#|                    for pivot_row in rr:
+#|                        core_rows = tuple(opposite[i] for i in rr if i != pivot_row)
+#|                        for pivot_col in cc:
+#|                            core_cols = tuple(q for q in cc if q != pivot_col)
+#|                            if matchings(core_rows, core_cols) == 1:
+#|                                best = {**basic, "rank_minor": {"rows": rr, "columns": cc,
+#|                                        "perfect_matchings": count, "border_row": pivot_row,
+#|                                        "border_column": pivot_col}, "gap_denominator": count}
+#|                                break
+#|                        if best and best["gap_denominator"] == count:
+#|                            break
+#|            if best:
+#|                return best
+#|    return None
+#|
+#|
+#|def run(full):
+#|    all_methods = Counter()
+#|    by_parameters = Counter()
+#|    denominators = Counter()
+#|    non_graph_checks = Counter()
+#|    records = []
+#|    total = checked = 0
+#|    for side, (p, fixed) in enumerate(((X, Z), (Z, X))):
+#|        for i in ROWS:
+#|            for sites in combinations(QUBITS, 6):
+#|                w = mask(sites)
+#|                if w == p[i]:
+#|                    continue
+#|                total += 1
+#|                if any((w & row).bit_count() % 2 for row in fixed):
+#|                    continue
+#|                checked += 1
+#|                changed = p[:i] + (w,) + p[i+1:]
+#|                H, G = (changed, fixed) if side == 0 else (fixed, changed)
+#|                k = 12 - (len(span(H)).bit_length()-1) - (len(span(G)).bit_length()-1)
+#|                dx, dz = distance_through_three(G, H), distance_through_three(H, G)
+#|                cert = None
+#|                for tag, (par, opp) in zip(("X", "Z"), ((H, G), (G, H))):
+#|                    g = find_graph(par, opp)
+#|                    if g:
+#|                        cert = {"method": "graph_surplus", "parity_side": tag, **g}
+#|                        denominators[g["gap_denominator"]] += 1
+#|                        break
+#|                if cert is None:
+#|                    cert = certify(H, G)
+#|                    non_graph_checks["strong" if min(dx, dz) == 3 else "other"] += 1
+#|                all_methods[cert["method"]] += 1
+#|                by_parameters[(k, dx, dz, cert["method"])] += 1
+#|                if full:
+#|                    records.append({"side": ("X", "Z")[side], "position": i, "replacement": w,
+#|                                    "base_k_dx_dz": [k, dx, dz], **cert})
+#|    assert (total, checked) == (9230, 310)
+#|    assert all_methods == {"graph_surplus": 276, "full_complement": 8, "reciprocal": 26}
+#|    assert denominators == {1: 64, 3: 98, 5: 114}
+#|    assert non_graph_checks == {"strong": 34}
+#|    data = {"candidate_substitutions": total, "commuting_substitutions": checked,
+#|            "methods_prioritizing_graph": dict(all_methods),
+#|            "counts_by_base_parameters_and_method": {str(k): v for k,v in sorted(by_parameters.items())},
+#|            "graph_gap_denominators": dict(sorted(denominators.items())),
+#|            "non_graph_seed_distances": dict(non_graph_checks)}
+#|    if full:
+#|        data["certificates"] = records
+#|    return data
+#|
+#|
+#|if __name__ == "__main__":
+#|    parser = argparse.ArgumentParser(description=__doc__)
+#|    parser.add_argument("--full", action="store_true", help="include the 310 finite certificates")
+#|    args = parser.parse_args()
+#|    print(json.dumps(run(args.full), indent=2))
+# END MEMBER
+
+# BEGIN MEMBER  verify_reciprocal.py
+#|"""Check all weight-six one-row substitutions of the PHYS-0001 figure-eight seed.
+#|
+#|Python 3.10+ standard library. No input files. Use --full to print certificates.
+#|Qubit and check labels start at zero. Ordinary permanents count matchings, with
+#|no cancellation modulo two. All matrix and distance checks downstairs use F_2.
+#|"""
+#|import argparse
+#|import json
+#|from collections import Counter
+#|from functools import lru_cache
+#|from itertools import combinations, product
+#|
+#|X = (237, 1859, 2886, 3480, 3760)
+#|Z = (63, 1859, 2886, 3480, 3760)
+#|QUBITS = tuple(range(12))
+#|ROWS = tuple(range(5))
+#|
+#|
+#|def mask(labels):
+#|    return sum(1 << i for i in labels)
+#|
+#|
+#|def span(rows):
+#|    words = {0}
+#|    for row in rows:
+#|        words |= {w ^ row for w in words}
+#|    return words
+#|
+#|
+#|LOW_WORDS = [[mask(cols) for cols in combinations(QUBITS, size)] for size in (1, 2, 3)]
+#|
+#|
+#|def distance_through_three(checks, stabilizers):
+#|    trivial = span(stabilizers)
+#|    for weight, words in enumerate(LOW_WORDS, start=1):
+#|        if any(w not in trivial and all((w & c).bit_count() % 2 == 0 for c in checks)
+#|               for w in words):
+#|            return weight
+#|    return None
+#|
+#|
+#|@lru_cache(maxsize=None)
+#|def _matchings(rows, allowed):
+#|    if not rows:
+#|        return 1
+#|    moves = rows[0] & allowed
+#|    total = 0
+#|    while moves:
+#|        bit = moves & -moves
+#|        moves ^= bit
+#|        total += _matchings(rows[1:], allowed ^ bit)
+#|    return total
+#|
+#|
+#|def matchings(rows, columns):
+#|    assert len(rows) == len(columns)
+#|    return _matchings(tuple(rows), mask(columns))
+#|
+#|
+#|def find_carriers(rows):
+#|    signatures = [tuple(i for i in ROWS if rows[i] >> q & 1) for q in QUBITS]
+#|    for a, b, c in combinations(ROWS, 3):
+#|        wanted = ((a, b), (a, c), (b, c), (a, b, c))
+#|        choices = [[q for q in QUBITS if signatures[q] == signature] for signature in wanted]
+#|        for qubits in product(*choices):
+#|            yield {"rows": (a, b, c), "triangle_then_high": qubits}
+#|
+#|
+#|def outside(carrier):
+#|    return tuple(q for q in QUBITS if q not in carrier["triangle_then_high"])
+#|
+#|
+#|def find_full_minor(rows, carrier):
+#|    return next((cols for cols in combinations(outside(carrier), 5)
+#|                 if matchings(rows, cols) == 1), None)
+#|
+#|
+#|def find_rank_cap(rows, carrier):
+#|    # Search first for exactly three terms in the bordered matching expansion.
+#|    # All new certificates have this common bound of 2m/3 on stabilizer dimension.
+#|    for cols in combinations(outside(carrier), 5):
+#|        if matchings(rows, cols) != 3:
+#|            continue
+#|        for drop_row in ROWS:
+#|            small_rows = tuple(row for i, row in enumerate(rows) if i != drop_row)
+#|            for drop_col in cols:
+#|                small_cols = tuple(col for col in cols if col != drop_col)
+#|                if matchings(small_rows, small_cols) == 1:
+#|                    return {"columns": cols, "border_row": drop_row, "border_column": drop_col}
+#|    return None
+#|
+#|
+#|def find_two_row_minor(rows, carrier, other_carrier):
+#|    blocked = set(other_carrier["triangle_then_high"][:3])
+#|    if blocked.intersection(carrier["triangle_then_high"]):
+#|        return None
+#|    allowed_cols = [q for q in outside(carrier) if q not in blocked]
+#|    remaining = tuple(row for i, row in enumerate(rows) if i not in carrier["rows"])
+#|    return next((cols for cols in combinations(allowed_cols, 2)
+#|                 if matchings(remaining, cols) == 1), None)
+#|
+#|
+#|def with_details(carrier, cap, two):
+#|    return {**carrier, "punctured_five_column_minor": cap, "other_two_columns": two}
+#|
+#|
+#|def certify(H, G):
+#|    carriers = [list(find_carriers(p)) for p in (H, G)]
+#|    for side, (checks, other) in enumerate(((H, G), (G, H))):
+#|        for carrier in carriers[side]:
+#|            full = find_full_minor(other, carrier)
+#|            if full:
+#|                return {"method": "full_complement", "parity_side": ("X", "Z")[side],
+#|                        **carrier, "complement_columns": full}
+#|    for left, right in product(*carriers):
+#|        x_two = find_two_row_minor(H, left, right)
+#|        z_two = find_two_row_minor(G, right, left)
+#|        if x_two is None or z_two is None:
+#|            continue
+#|        x_cap, z_cap = find_rank_cap(G, left), find_rank_cap(H, right)
+#|        if x_cap and z_cap:
+#|            return {"method": "reciprocal", "X_parity": with_details(left, x_cap, x_two),
+#|                    "Z_parity": with_details(right, z_cap, z_two)}
+#|    raise AssertionError("No unrestricted-cover certificate found")
+#|
+#|
+#|def run():
+#|    counts = Counter()
+#|    methods = Counter()
+#|    certificates = []
+#|    candidates = examined = 0
+#|    for sector, (change, fixed) in enumerate(((X, Z), (Z, X))):
+#|        for position in ROWS:
+#|            for selected in combinations(QUBITS, 6):
+#|                replacement = mask(selected)
+#|                if replacement == change[position]:
+#|                    continue
+#|                candidates += 1
+#|                if any((replacement & row).bit_count() % 2 for row in fixed):
+#|                    continue
+#|                examined += 1
+#|                changed = change[:position] + (replacement,) + change[position + 1:]
+#|                H, G = (changed, fixed) if sector == 0 else (fixed, changed)
+#|                k = 12 - (len(span(H)).bit_length() - 1) - (len(span(G)).bit_length() - 1)
+#|                dx = distance_through_three(G, H)
+#|                dz = distance_through_three(H, G)
+#|                counts[k, dx, dz] += 1
+#|                if (k, dx, dz) != (2, 3, 3):
+#|                    continue
+#|                cert = certify(H, G)
+#|                methods[cert["method"]] += 1
+#|                certificates.append({"mutated_sector": ("X", "Z")[sector], "row": position,
+#|                                     "replacement_mask": replacement, **cert})
+#|    assert (candidates, examined) == (9230, 310)
+#|    assert counts == {(2, 3, 3): 150, (2, 2, 3): 40, (2, 3, 2): 40,
+#|                      (3, 2, 3): 40, (3, 3, 2): 40}
+#|    assert methods == {"full_complement": 124, "reciprocal": 26}
+#|    original_certificate = certify(X, Z)
+#|    assert original_certificate["method"] == "reciprocal"
+#|    return {"candidate_substitutions": candidates, "commuting_substitutions": examined,
+#|            "parameters_k_dx_dz": {str(p): n for p, n in sorted(counts.items())},
+#|            "unrestricted_cover_certificates": dict(methods),
+#|            "original_seed_certificate": original_certificate, "certificates": certificates}
+#|
+#|
+#|if __name__ == "__main__":
+#|    parser = argparse.ArgumentParser(description=__doc__)
+#|    parser.add_argument("--full", action="store_true", help="include all 150 finite certificates")
+#|    args = parser.parse_args()
+#|    result = run()
+#|    if not args.full:
+#|        del result["certificates"]
+#|    print(json.dumps(result, indent=2))
+# END MEMBER
+
+# BEGIN MEMBER  verify_avoidance.py
+#|"""Route triangle words around forbidden data sites and verify physical syndromes.
+#|
+#|The built-in commuting 36-qubit witness uses the X0->63 figure-eight mutation.
+#|All sets of 0, 1 and 2 forbidden physical qubits and all three possible cycle
+#|cutoffs are tested in both parity orientations. Optional type-major physical
+#|matrix JSON files are sampled deterministically for larger covers.
+#|"""
+#|import argparse
+#|import json
+#|import random
+#|from collections import Counter, deque
+#|from itertools import combinations
+#|from pathlib import Path
+#|
+#|from verify_reciprocal import certify, mask
+#|
+#|
+#|THREE_X = (140049, 50274, 71820, 4581228553, 1644429330, 2349334564, 8741191752,
+#|           17482383504, 34964767008, 35454456320, 10779370496, 21544060928,
+#|           18396254208, 36777828352, 13426114560)
+#|THREE_Z = (37449, 74898, 149796, 1224998924, 2449997841, 4899995682, 9160622352,
+#|           17381720160, 34645999752, 36576436736, 12905890816, 18295560192,
+#|           21745418240, 35974615040, 10880163840)
+#|
+#|
+#|def indices(word):
+#|    while word:
+#|        low = word & -word
+#|        yield low.bit_length() - 1
+#|        word ^= low
+#|
+#|
+#|def rank(vectors):
+#|    pivots = {}
+#|    for v in vectors:
+#|        while v:
+#|            p = v.bit_length() - 1
+#|            if p not in pivots:
+#|                pivots[p] = v
+#|                break
+#|            v ^= pivots[p]
+#|    return len(pivots)
+#|
+#|
+#|def kernel_relations(columns):
+#|    pivots = {}
+#|    relations = []
+#|    for i, column in enumerate(columns):
+#|        support = 1 << i
+#|        while column:
+#|            p = column.bit_length() - 1
+#|            if p not in pivots:
+#|                pivots[p] = column, support
+#|                break
+#|            previous, tags = pivots[p]
+#|            column ^= previous
+#|            support ^= tags
+#|        if not column:
+#|            relations.append(support)
+#|    assert rank(relations) == len(columns) - len(pivots)
+#|    return relations
+#|
+#|
+#|def descend(rows, m):
+#|    base = []
+#|    for start in range(0, len(rows), m):
+#|        sheet_rows = rows[start:start + m]
+#|        types = []
+#|        for q in range(12):
+#|            cut = (1 << m) - 1
+#|            local = [(word >> (q * m)) & cut for word in sheet_rows]
+#|            if any(local):
+#|                assert sorted(local) == [1 << i for i in range(m)]
+#|                types.append(q)
+#|        base.append(mask(types))
+#|        assert all(word.bit_count() == len(types) for word in sheet_rows)
+#|    return tuple(base)
+#|
+#|
+#|class Carrier:
+#|    def __init__(self, rows, opposite, certificate, m):
+#|        self.rows = rows
+#|        self.m = m
+#|        tri = certificate["triangle_then_high"][:3]
+#|        last = certificate["triangle_then_high"][3]
+#|        self.high = tuple(range(m * last, m * (last + 1)))
+#|        low_sites = [q * m + j for q in tri for j in range(m)]
+#|        self.neighbors = {q: tuple(i for i, row in enumerate(rows) if row >> q & 1)
+#|                          for q in low_sites + list(self.high)}
+#|        graph = {}
+#|        for q in low_sites:
+#|            a, b = self.neighbors[q]
+#|            graph.setdefault(a, []).append((b, q))
+#|            graph.setdefault(b, []).append((a, q))
+#|        assert all(len(nbr) == 2 for nbr in graph.values())
+#|        assert all(len(self.neighbors[q]) == 3 for q in self.high)
+#|        self.cycles = []
+#|        unvisited = set(graph)
+#|        while unvisited:
+#|            start = min(unvisited)
+#|            current, arrival = start, None
+#|            vertices, edges = [], []
+#|            while current in unvisited:
+#|                unvisited.remove(current)
+#|                vertices.append(current)
+#|                following, edge = next((v, q) for v, q in graph[current] if q != arrival)
+#|                edges.append(edge)
+#|                current, arrival = following, edge
+#|            assert current == start and len(vertices) % 3 == 0
+#|            self.cycles.append((vertices, edges))
+#|        self.graph = graph
+#|        self.triangle_words = [mask(e) for _, e in self.cycles]
+#|        assert all(not any((word & row).bit_count() % 2 for row in rows)
+#|                   for word in self.triangle_words)
+#|        self.lengths = [len(v) // 3 for v, _ in self.cycles]
+#|        self.high_checks = [mask(self.neighbors[q]) for q in self.high]
+#|        self.opposite = opposite
+#|        qmask = mask(low_sites + list(self.high))
+#|        self.regional_stabilizers = rank(opposite) - rank(row & ~qmask for row in opposite)
+#|        assert self.regional_stabilizers <= (2 * m) // 3
+#|        aggregate = [mask(i for i, (vs, _) in enumerate(self.cycles)
+#|                          if (mask(vs) & checks).bit_count() % 2) for checks in self.high_checks]
+#|        self.aggregate_rank = rank(aggregate)
+#|
+#|    def short_logical_rank(self, r):
+#|        short = [w for j, w in zip(self.lengths, self.triangle_words) if j <= r]
+#|        return rank(list(self.opposite) + short) - rank(self.opposite), len(short)
+#|
+#|    def run(self, r, forbidden, totals):
+#|        old_bins = []
+#|        for vertices, edges in self.cycles:
+#|            if len(vertices) <= 3 * r:
+#|                old_bins.append((vertices, set(edges)))
+#|            else:
+#|                for start in range(0, len(vertices), 3 * r):
+#|                    chunk = vertices[start:start + 3 * r]
+#|                    old_bins.append((chunk, set(edges[start:start + len(chunk) - 1])))
+#|        sites = [q for q in self.high if not forbidden >> q & 1]
+#|        neighbors = [self.neighbors[q] for q in sites]
+#|        start_columns = []
+#|        bin_masks = [mask(vertices) for vertices, _ in old_bins]
+#|        for group in neighbors:
+#|            column = mask(group)
+#|            start_columns.append(mask(k for k, b in enumerate(bin_masks)
+#|                                      if (b & column).bit_count() % 2))
+#|        starts = rank(start_columns)
+#|        path = {}
+#|        root = {}
+#|        for vertices, valid_edges in old_bins:
+#|            for start in vertices:
+#|                if start in root:
+#|                    continue
+#|                root[start] = start
+#|                path[start] = 0
+#|                queue = deque([start])
+#|                while queue:
+#|                    v = queue.popleft()
+#|                    for neighbor, edge in self.graph[v]:
+#|                        if edge not in valid_edges or forbidden >> edge & 1 or neighbor in root:
+#|                            continue
+#|                        root[neighbor] = start
+#|                        path[neighbor] = path[v] ^ (1 << edge)
+#|                        assert path[neighbor].bit_count() <= 3 * r
+#|                        queue.append(neighbor)
+#|        refined, physical = [], []
+#|        for site, group in zip(sites, neighbors):
+#|            column, word = 0, 1 << site
+#|            for vertex in group:
+#|                column ^= 1 << root[vertex]
+#|                word ^= path[vertex]
+#|            refined.append(column)
+#|            physical.append(word)
+#|        increase = rank(refined) - starts
+#|        assert 0 <= increase <= forbidden.bit_count()
+#|        assert all(column.bit_count() <= 3 for column in refined)
+#|        totals["maximum_rank_increase"] = max(totals["maximum_rank_increase"], increase)
+#|        relations = kernel_relations(refined)
+#|        words = []
+#|        for relation in relations:
+#|            word = 0
+#|            for i in indices(relation):
+#|                word ^= physical[i]
+#|            assert word and not word & forbidden
+#|            assert all((word & row).bit_count() % 2 == 0 for row in self.rows)
+#|            assert sum(1 << q for q in sites if word >> q & 1) == mask(sites[i] for i in indices(relation))
+#|            assert word.bit_count() <= (1 + 9 * r) * relation.bit_count()
+#|            words.append(word)
+#|        assert rank(words) == len(relations)
+#|        logical = rank(list(self.opposite) + words) - rank(self.opposite)
+#|        assert logical >= len(words) - self.regional_stabilizers
+#|        totals["orientations_cutoffs_and_forbidden_sets"] += 1
+#|        totals["independent_physical_word_checks"] += len(words)
+#|        totals["nonzero_logical_dimension_checks"] += bool(logical)
+#|
+#|
+#|def check_case(X, Z, exhaustive, salt):
+#|    m = len(X) // 5
+#|    assert m > 0 and len(X) == len(Z) == 5 * m
+#|    assert all(not (x & z).bit_count() % 2 for x in X for z in Z)
+#|    certificate = certify(descend(X, m), descend(Z, m))
+#|    assert certificate["method"] == "reciprocal"
+#|    pair = [Carrier(X, Z, certificate["X_parity"], m),
+#|            Carrier(Z, X, certificate["Z_parity"], m)]
+#|    totals = Counter()
+#|    n = 12 * m
+#|    if exhaustive:
+#|        forbidden = [mask(s) for count in range(3) for s in combinations(range(n), count)]
+#|        cutoffs = list(range(1, m + 1))
+#|    else:
+#|        randomizer = random.Random(salt)
+#|        forbidden = [0]
+#|        for _ in range(128):
+#|            size = randomizer.randrange(1, n // 4 + 1)
+#|            forbidden.append(mask(randomizer.sample(range(n), size)))
+#|        cutoffs = sorted({1, 2, min(3, m), min(4, m), min(8, m), m})
+#|    for a, b in (pair, pair[::-1]):
+#|        for r in cutoffs:
+#|            t, count = b.short_logical_rank(r)
+#|            assert a.aggregate_rank <= len(a.cycles) - count + t
+#|            for blocked in forbidden:
+#|                a.run(r, blocked, totals)
+#|    return {"n": n, "m": m, "cycles": [p.lengths for p in pair],
+#|            "regional_stabilizer_dimensions": [p.regional_stabilizers for p in pair],
+#|            "aggregate_ranks": [p.aggregate_rank for p in pair], "cutoffs": cutoffs,
+#|            "forbidden_sets": len(forbidden), "checks": dict(totals)}
+#|
+#|
+#|if __name__ == "__main__":
+#|    parser = argparse.ArgumentParser(description=__doc__)
+#|    parser.add_argument("--cover", type=Path, action="append", default=[],
+#|                        help="optional type-major physical matrix JSON with row lists X,Z")
+#|    args = parser.parse_args()
+#|    results = [check_case(THREE_X, THREE_Z, True, 0)]
+#|    for i, name in enumerate(args.cover):
+#|        item = json.loads(name.read_text())
+#|        matrices = [tuple(mask(row) for row in item[side]) for side in ("X", "Z")]
+#|        results.append(check_case(*matrices, False, 14305 + i))
+#|    print(json.dumps(results, indent=2))
+# END MEMBER
+
+# BEGIN MEMBER  replay_extended.py
+#|"""Rebuild the extended evidence and compare every stored certificate and physical check."""
+#|import json
+#|from pathlib import Path
+#|
+#|from verify_all_substitutions import run as graph_census
+#|from verify_avoidance import THREE_X, THREE_Z, check_case
+#|from verify_reciprocal import mask, run as reciprocal_census
+#|
+#|
+#|def expected(filename):
+#|    return json.loads((Path(__file__).resolve().parent / filename).read_text())
+#|
+#|
+#|def main():
+#|    assert json.loads(json.dumps(reciprocal_census())) == expected("reciprocal_certificates.json")
+#|    full = graph_census(True)
+#|    assert json.loads(json.dumps(full)) == expected("all_substitution_certificates.json")
+#|    physical = [check_case(THREE_X, THREE_Z, True, 0)]
+#|    for index, filename in enumerate(("physical_96_mask_791.json", "physical_192_mask_63.json")):
+#|        data = expected(filename)
+#|        x, z = [tuple(mask(row) for row in data[key]) for key in ("X", "Z")]
+#|        physical.append(check_case(x, z, False, 14305 + index))
+#|    assert physical == expected("physical_avoidance.json")
+#|    print("All 310 commuting substitutions matched their finite unrestricted-cover certificates.")
+#|    print("276 graph, 8 additional full-complement and 26 reciprocal certificates.")
+#|    print("All 6,840 physical avoidance cases and 17,389 routed kernel-basis word checks passed.")
+#|
+#|
+#|if __name__ == "__main__":
+#|    main()
+# END MEMBER
+
+# BEGIN MEMBER  all_substitution_certificates.json
+#|c-rlq+fF0L7KZQVDG)cwmbmCT^l3jy#Ma32fM>=E*vOcjokV%}ZNrS+2DiJa>(Fae{ZTFed)mhR^Vh0%`0DRZS6A0}^VR+Ge!gAI
+#|o?pH^Z<pJb?Q*?(zW(=BD^+px`jqwK<L;-cZy%nb#M?6-7u)aa`{&uyX1U%hx68lwPyV)<KYial>F?b$cF)-??v_uR_1*ko_cK}D
+#|y#4g`NxSQAo*rKISCsY7N4~y1Jj`}4{q(SST&%Xc$C}*(|NMAIFRShI?8~3CFZ1Wc>}kH4@7}^<^E})AHnX>PbA07r<;~UZe|2;9
+#|%gM|A@~_=<ba8WhmU?}n!L#<)diMrjpVxeR+Q*9tQGI;c@#A@Y&fx?4RT;f`b@9y~KDf6Bzs;X!_lwo~ak-jr*PG|#M<sS&R{F<9
+#|)m{WYf1~pCjqAgeR_oR5$4f01_p|%u^LD<vTXe4Vyxpu<-}Wjw{;RviX1n~lyxZw*|IGiqKJ)GQ`+u>#U+jK*{oD1;&mTRlpO<^J
+#|?S5Pwez;jYJ<RWZ%A!(-2VT|i`|SRIv-`gem*4*<Zw_Co&X+&F`h2*+K{{Qz9v=N|ue9a%&%^Kd_HNdHJfFPS)$y(F{}bJB<l*bj
+#|#~)vBH_Q3z+rwhE{k~YuzAwLhzjQ&_{iZs3sk2vqdRg6VUpBkD^mX~)#ZIyhFORF)?&hyIC%?(-AJ+b{_rK1`hqnJupMG1Oe%qXW
+#|D~isypSzD;e_3zt7n|Ac6YSpK?n7^HXfL9}ga34Xwe{`;+sw9qtY_!n`N<n?j-Sq_cbB@p9d&C@J{CRh)}CDB<ddw2ukPX27VqxX
+#|>9_LYt!;hW*<#e4J$auUi5+h3r_L1}9Y(2gti{L+7IV7x9pBKa5NBuJ>f1j!_jz<a;q&jK^M}yUSpDJMZPzb%-*<BQp#07&h`|^8
+#|aM{g#_4^rFT6(ADpPqqmPTccE+-;w}x_^C(&DX`<cJ?^m-hJPNJo}gGe7dK91mfcZhd+VlgCD(HqW2f}DCoKsA=XTff>y42<swJJ
+#|>-Q~W18P)#YAi0Ou`p1h@~Fm2z+Pdm3E8VqMIFLl-*1WgG<|z~#8hY>m3ldDJ^vTcx!>Z$6_0P+#_^9|cJy-)%x9l>O(=s^QNf4c
+#|LtK2QY~Vu<KBTAdp{8u%L-3(=d`Jt$N6>?E>wM%@hJx0;Daz(l!zbSfcSS2gimqBH8j4Oy(QQ@oNeOnti)>SZb;2n@A&ZtzP7nqQ
+#|gB_N%ZYC_c+<Mv8m1nou*>CH#;kHhM-PY;Yif&a6lZHvBWYTp7lZHtrWYSV8jT!*ATBH<ZgBk#80O`~KWF_E3>}rv+X)5>-d?+0s
+#|QbHBP6Wu*NVlLQ=CPr0{syA3KN9u7@rdvhMbSqs*bicx36LQ$bWbZ=IVSVOMXvo-0uB44=zaqB%Rt@YI_M6g1TdE3G8B}Ews>;Z+
+#|Xi$~Ox++s7R+VWh4U>jRr)1J~1CxeHCuGt}HwC)<VbTeiv{HrUlbgF-jOAYaFf4dfNmoDW3Kk2CP03<)p(Ia>z413{6;{Uqq+6Lv
+#|H*APo2NJ6QJM-LXI(&7oGk?4<urn#LGsUPoD+lhZM}uL7&J;s6)%IMwWkvyB|5d7~CX++$SVUZOCYDSrnOHKhWOBoyilI$ogC)}>
+#|v3K&v*M?m(%g9Tn84i_plJ9(Fu=OZtY7L>vdq%{hw^R7koe|JA-J?NHyCD&)Ay)Gmt5sBEwJN~TAi@c;%cg+U`RE#-!5Xo(t-spZ
+#|GFjV<kg5cWOg(WFHVGzu0WtGxI`Sq#DxN-ieya;X8-+2|$VPxsik6WTZNvyBXwg0402FN!Kg7)A#I|T7M6lwLm@FY^`}P+Py;=pK
+#|_Lmee!{<G^%}~+C1d*6gN9_9aw3uN(lJ04~$X(JAdlWAzx{7Vmzzm~DoM(@?Ac+|c*(2U$C~4EGe##~t3Nws^G!oJiC8Sv)n30i2
+#|MtWG%ff&q4Nh2jakx8@SQzIvhob>R-lmnm|Icemi3Ff3-7}v;2BPUHS-QmKxMot<zX@WUv7ZNsd(#S~@%t<?tuqRb?6)1xjTE|gy
+#|&t+OMvJ2xnNm2%nV>3*N7-R=YTu9VZa>D0pc=_ngM@=re?i_H@Nn#Ed>aJwycPT)feZmML5D3QRmbh>R_(GKjn+6hgGUc7P99?&5
+#|!IPb5&m#<+k4-AF87l|8IJA`kUTiB?nK8V$GNbzxp!<OC!;QpPjJmUhe-fi)3oo|nRp>07BEynckq^9B<_s^!l8Ge~OXfsNCVhCZ
+#|Rp$tnO#7A+p73Jn1TUU6BVtt~fTB&BOHvqYlulS=MS5G)K+(gBp6(dQBDSQBD7*wsdU&ugdr7A~*x0M+rfgZ7^zdL~_KGGlGZVX9
+#|Lmyd<KpKIxg`nvps}V;dj<(9)wF+T0!sv7?nm)1`Q8c1xtBs)pvU*aFuEIwh;dLB3TrSh<H*kSbr`|zBxHZ1uGSnyoAfu@SvOPnM
+#|+31e)P@@dMbxytgfs5`+hJI&8U&aZ`v}DKUgk|Z(NX7}vXedQPDNa}(=`lvoYMii4Yi;9m!m<R17aZQB9#i1(N^p3=;hm%!Qbn$Y
+#|fWvzQ4lhp*uLOq|9A4L;n1xBZaCi|(Ba$W<NxRT`5lJJGCTP+Q9AHG!h@=Td(k_T$MAC?)38p&$FYY~t0Py0Gj5ENC`E@Muffq}_
+#|i>-ABc=5OaW5A0;TN&WRwqjLG;l<v&t7_Y!muzu;VyL^yv2iYJPvmI;l5S6=9(8X^|0qVqmR>wK<yv=7Rl@MA$@QCv)7+u(1j;|Y
+#|7>b6X2`btFm#d~!blr3ET_8orkZ}OzmT8IA423&s%EktvQ9FxO@<R_)9-K8)UPn0rYbSNdLEY8B5)EH}I?$GgZKd>qwU9I<Z6#^?
+#|#M;TC0|LeA{;LqE=%~2JSi)KIvLAthEIG2|UbEyi*(`Y-FH6n};yaA#K~AwZ88a30G<r_a1mX)tL(yy$ZA9^<Lh~C&_cF_p2T(3C
+#|oSzE7+Qn&xw4F5V(+pJrAg`jQXaLdk0ivsfS-+4pBn^x(cb+R7jIc@qBW%}em+;vV-dpFQ>n;#RIHvCUI^r^1!i8DJs)`ASiCqmh
+#|qt-&wkTf4jH%*1;fGmBWU!oR5jJ@)^K$cTDK%j|ofWW(!4y)O@DGv}3J$8))1jaS*RD7Cue0q!n^*a8#W!0mYdn9&Ynjt1TpoyFx
+#|<VC%PqM_(PMYDolTa88}+~6VDP^eUDXljGLxeTpTqQiqNncARlE_X$nmcvC_<!~1?H6#s5Q<Ss=nmVJngIb4&<lf<7M*C$$T?G=|
+#|D8fwviLUbC2t(1?D;gN%;GqF9#<pVB8DorVGeCm^paFmeb{OMvof)bpgX&Pe*ZwiakygXO{<1d4I6LKG2-{1NpH$Z%6oXLQQ>RZ$
+#|(GG-SC>n|;sAw~cF%|ZvRd4}C-xwY1%ay&UlOQBR(vbA9q>Tv4fXxFoKdwTmfibq%9WchDG-ZS_rb1*qucH=wD1)T2@&LJGv4>(s
+#|&4r?&=;1t93)K8T{~9WpsAK{)Ki*=1F`lxLnLfr?r-m^e4&1U2)|BBeMc80X#ZC@7V2pE8H07QUMR<HdgEb7+@cC$!D{EK>U=2gk
+#|kTgL_n_-Np3{cp0kAl5vRt*<vRl|7^k|AkGdRWp%gk-?x0h{-`hXcm=g6@DZ9yg<uImWmJ#uymmsW8S(S{P#;0AoBUB6D~*kZ|$P
+#|fA@CuwGFUgz=oakgHynUbpY5f6b(hwQ#4zQu|aEY?u5)dJ3L%4#yKgPG9Z&<hX+{0={jlRtYIC1H4I5Z(gY=~bi*F{+7l>bsAxs7
+#|XQ_&<=mfyrP&5<`jB&&b95BZHV!b^p*1{8HRA#AFChlv@jrScQs|$*5BP-g0MCz{STT5=^xDp0`oR{veT~KfKv{R!kMHK$Z(qEhD
+#|{I!YfuM8-nkhE_}x4sokDF!x!h^jy)eT%jTv_<$<v=KuT9u1FX<I%QsQg}2xnzTpTvQZ}$^q|~2A9<Cbpfz@ehHTVyXTe02S+G=b
+#|gQRD{C_qB1@Q_e3>dsb9vtX9#)E0{-7R{6v%}Lp)w+_dQ<y5YkZ2BN}xyqWDih30iN3>I+4#d<;ivIfY@UZ)>9-kiGUdceyrb7Fu
+#|)XS0U`NWgB6kHtN__&iLn{&PBKJS_>Zxn$Z0zKk&^FX{&7*R+g;)T>iKolS#O0478jHro98Y*dALVPozCOjG*&Bmi`QJwH;cr<B`
+#|4h0Ggu4s$>`o*miRXwU3qm6p#Q`U9lM7K3m5)KQ8rR}iIlqV(lQFJ#?I!e)DWgJ?$da|)&9b2rnBudyX?3Z>D!j?pd$~lq{v=!|@
+#|qC~-JvVxT@#}SotRL*Hv&O>n=VMHN~$Qo4$BZ3jpHX<`tA(a%%Wk2Gc#8zfFp|q3Obp?xs#inGj)50@vX{1qT=r{y;Fs%Ppf&5qW
+#|O(QZIMy$@BK-b{x8QV+7JepcY7WAYvSX)JxL*j;_?G?>*o>92KV5wNNvd}gJEe$K@flmMlRXG<FfwB&Y9*jSr=zc|?z)0G(EP7g=
+#|tV1ivaQu<GpjEu)CRauKv}iM)EI?Qjg0O@cE=gX*CDo&FNqv7><3U)`Hwdf0$E7w2twNKqF5mfTIuh2<t@Y_KlM;UYG*I@0gt@Pp
+#|7b3ruS4|@xD#676`7jVCdE3tzH9V`c0ytEvQQ&(>W{4=T$u9~tD?uX+3?Bv>@lXjan&+dy28*Ui7+6Ql2F6}A1L07yXqr1`c{!8f
+#|!&lWPU)7uu;-_n-CczL7acey=#Ott`lSvV`emcy~ubJ5&IDQFV5wmS4_M&OVxTW0(+>=J}C~0a<lm4q?CMi4NQ+J^BqW_#{|G99Y
+#|^s*VLr~=hhh*_!sl1XeUwdM?`-g?Vp@WIK3N$8Fh4H!cVp7faV5Q8-iIQ14;?pAuby3@5%R?uDy8~D*<(!&OPsl9`NLM~2vVcn;@
+#|8?vVJVkUr#lV&;-06K4QCk36?n^<k>yl5`xV!xR-ms`_$sWi$}fzn)|bsV>gJh8^{K;T`BLSPhPB1PLmi3#>8pBH!1DOu@TtkF}l
+#|fylw=k4Jy}G)|fVRoQ2&Uxfa?u`PXEy7;WA#%PEp?2%}QP7jRi+{G86b<aYgEF1K!!NllwChU?~^*T$g_+mM-^G{@`=>F?_=>QnD
+#|>=%KSeaRMIEJyZGL(xg&izQopu^ib^2tm{6gVC{L4#CKxt$MSe=%n$*(igrsqo9LuY0EUYm^>dLogl;5zG3^uX8UH%w9P0uU}>eq
+#|2Df^3*OV=`S=eSJw9TRqQ?_aifTDBhAe4Y9pOX#)m~vr84-_n5$|536S(q$DfGPLfTc5efmgk~5+$@^?qM3HHs02)z>Y@pl@>K|!
+#|vH(muDok1Wf+<s3Gpq1f=<o|=@C{{J%b^)28CelzMc631RW<i5OV3<oHWd@fbCuGGl8mh~w#t0+%SwYd2I5$_5}=4&0yHB#Bl|Pq
+#|Ddb*CCUt%#lNuEh8Wj_3)HXnITvpA*L2(kq<AgTUe2B*q#AEC~ve<uscpThGK|J;*RuGR7$flM4u_YdZ>P1-5Sy8>D6BilB9MjsH
+#|@j2#L`l1&D{YBVHf&MZEBjcE3T2{*Em}3civ90caFCGhh1HKp=ouoE8z!&$YPJu5T2Lu4V7<(9=dl<zPUu<`@J9?1q6Zkw)f{HD^
+#|xGSc!W?Vzj2G_589Xl~a8}W-Lt*Tnlv_dJG^mwT70NV}~?J7@{VMWAABgY0Y?9-3#N`q#8t|n<s5LUns@(*N_zz-@XI59y<>+mGk
+#|q$FMThP9#L#L-<EaAJ<#Cv4!vDm6IqaDrf*?r5F(+J6-S#Q+tT4vfj*tE-;Xc8Ci%axxfTxJ!r%8eF*d*jyr9xUM}pOa?3Pnqe`v
+#|LM)kCOn<qxgvCr|F-Ev%6o63xW|L#E<u#)Ki~=z6teGtz80US$qiHMJ2qK(kK2C9LX&7n0(euFcQNO4Xqe^TgY5EjlREbd~wo7|*
+#|!U)?nKjsdSk%lfU(sJog9O2-SHt4H_q|IDfB<9k#*jh<M(p6MRlcs!1hP^zpX(~Q*y>_|Y1n>v_`m!*<*qSl}7E{p_$b}XXOq^V(
+#|e4&sDD!Ruob650*x>roPZ0t#Oppb)yn?NCZ6Ket}WF0)9pjO}VpKp!6IbsDYo@`T|Sn4$8RsmkT;<(#=#l%V_!&U)nUNMSLC_)i0
+#|LK*RjQG`MfiV^Lr&=`^Wd8aWVg%K%?NWEUmr^m1Y38OfK;?N+vfEC9W#UT`jekxjX#TXBt@QRr~>wMHWjwY#%jrN2wj=xnO%x^|f
+#|G#gTuN&vp8K`16D*7OO*+7qD|qy8B6r|qQH7~@F?qpgBkEc<;dH3Ck`i#2Q&dcsNj!_X9_NVPB4FlPNR>rbPAuYobP$EE;dJW5kW
+#|7-OVPkve6w@PnF*mXO}Y0o9W{Ak-3~&A{9WEg`{MLbMAt7ZwBdKiL1Um~j>Zj4^5(i6!J%VT`A%ZD6O#M$twXV^mF0HQ^&^5Ry?f
+#|NvvvOL`Vi~9<X`8l@)7@@uX80c2$;ydwHB(n1t?Fv4-v1$T8+^7L|&`N_w`eVZb;5<Deat0%P1SX#%}Gq%p=iHH`6a@R_?yDjIut
+#|5!ofJF~(Fln!{mj!h>c0bEnar6tLmYx&v(3n^<jO!@zlPS@tu<dGNv*PnSAPD}|MGQ@Rnx7)e<qW%)=Ngk&UT6HCe(5t0F$2W;MR
+#|x<NNc+#+$CQsNe1?oJqp5h+YzVnpioT0YSQz!)R%NhR<3X|M5rKK&o_z=2%
+# END MEMBER
+
+# BEGIN MEMBER  reciprocal_certificates.json
+#|c-rk<U2mf}6n*cnKzZ7g`haad_m_;i8lg-=TQvEo2$|X4(fs#y(lh}IB*fU)31>791ro=cYad_VV_*MzaGc3(x|(P6X^|$I?YB*l
+#|726_PuQrpvoR|yuasQF^aw+ewUOs(9u=h{AP4nq8Ez*3Gd{5^8B=i5|!(Z}=eD()_bmV{Wr@ZCuKYq9=<o%|b`%g0ecvm!iUzEQu
+#|@BQA_W4p@JO_67_BAq9*^^Y`9W@%nz&)H1A;pSASJe_54`Fb{8$a_3El={3~EacagZ;N!9u8LhXxOXgkoo6rEYPv`^>8|usxu;?!
+#|2CwV6ye|L1q3|z>L@6u&J$`yujrGr6rT#u#JI>+#cK_JvPk#98>&LB$e8=hPWsxSuYr0BavzOPlVt8YT!KV`6wyRmO&E=atXFpPj
+#|!eYBzCChBJ&Pz4kw}#!5YPB6{jM9ZyzVOQzQTc+o$BVD0`;%|$d@c<qv5~*wetz&?fnDo6Jo<fniM50yPl})Gq^XvrYDFLK|4=Gm
+#|^3>BrrI+^lnyB>M5<+2DiHat2E7+GWf>sm7Y8GNWEmW$=v2h$sbnJ$;4*mY+qq!teO?RDtlg^4gER!#j$C53}6_%a!Z84qg`+BmR
+#|ZobQh!O<>Vow>O?H?@{7*m)zkXWC7zK;CLc)>!(bZK$;s)w+7Ev)8(Ntu<A;e5GC;jjE&Lmm1dDrd6wGbVBD-8-2RUv{eSY&a|SH
+#|IK%U$4`5oiX07Ta?=)>Zgk{~UEX&$Pl@HUFS$;682xHd36?Grt#NPWhm29&4&S985ResB$7f|NdPbHoz-UxMhz-t`8qILow7=0$(
+#|aK!L8`wRx*_oEQ4pA7yu@PR&E<M$#^KOyyp0pO>Dp9|q(<Rv2?9xxBBpA3G%gsUHZ!;z&k@VB&!M)+gB=tq8p#!pB6z6<yX;SVFg
+#|PY1sct_SL`8Ppi{d#>PU{5t&}c2B}c(6e+1BM?R`7Dm`rmgQ$GtA#0=brDbnr~*_0s;EYCnP4}(-lDpQ23!HI7?djlTe%|8wcetW
+#|EIcMK`_?%7?w<a|0G|weGkWugH3vp7Hv@f2wHeGqDK-QB7Qw-DInbwK9uY)9pN{vr2!K8r`f&i>r(+%n&4i<_8KHT^=<^%bnS;v$
+#|!Y%^B2ndg31D>l%JmR;mGlMEX6`%@osxY%z)LNI0)4FtK_KE_1$fowqW+0mq@(y=npsz8A)s22ELZDBDK4*;^<*>32vm?xoM!2$$
+#|Lua;?s-ZKJ4wOc=Gy{Fg9nC-=I<tM#Q|Qc^(HDd|^WZ*o*q&e+3PZnapo-HY<nSHBw%%2?^);zS-BiJlY_X31pou5M6?;UH_rnnU
+#|Nc2hxf3tdLv7h3%`Y9p&6!<BF`YEBceo9E;rywab=|G93(4=mn5xE)g_tTp}K8D~&QfNx}TarTG%4&<q$ZCt4U*0POMY-C7wM>z)
+#|+TywySaAR6MhSYoAD)VX9OgE{Z)9gV;CGNko5oS}Zd`Q^FN@|1L~{|%9m#rY(Q+iRs+;I_FU~?VSL-<G;doKXL(V*i{`R^lF;r*x
+#|DezOEI-lnXsLrGVC1g)hHxWk>Q^Jp<h)Kx@qCYA8H?BIzP@SPVQ>o6;9jeYA{T_dKDv&*`gdZnoQ^F6`d0<EJsn^lj&6#p9MgI#G
+#|`sE$sRyF>9=qpM|w+_Eg-1rqYFy2w?CxM?g#wU@7ZVY;Z)pJxERKmN@L)VWh)TAUZwc<djwt*3Dq9XiiQWD@-^;49jBzWnH@T+ZL
+#|1ox}K-y$Uq4FB-C=*qa+l!vh=`jL{33hGzn9<?1|fL{@Qwb(r1S0o>`B(Qfx{Q&{>D=H)Kd(Oho=wtKNHh!+X@v|#-c_27ESa6tK
+#|7DD8mA;eI9)7&5nnE24a;iz>vS_M|dXrja2mJjHn!{<z^hb)Zfc%W(>rwGDHR01Cws_HOVSJre4lhOEwN#<glv~8SJJ8~3Etpt9v
+#|f(@p=yu13{^BWwxc-3N;DpA{U>Y@(Q4zSuKG{n=8+%!vWOyhPKps$9$5y2DaYe_%~^wlQwTm(R$41FV7KhW2*3liw7p>JfN#fZ`8
+#|h@jKOWjG?}gc0-$cOkKxh@dlr5%kt<5Qv~_jG%Kw&@E+ZM9>jIw=#mx5J5K|LGPpr#@!f1O*Nk}vt1PEYsvcx^wrQevR4=AQ*PCT
+#|gWfCYD?IeeJ@jERy0DvAw9lv(?IV<8K`6z{wti4GmKfRRreKK?Df(DqM2S9@80ke{Am1xtLWNHB1BNVibm$}7Zo_oQApB|vHzJ>f
+#|8vM<Rj1Zf-T0OPs6ylqfPec3E(-CCb6<8BDPOk88j4QlWuJFMX7I1|bxfzoh2f3jwgde$~NhdXm$Bbf5sRlo?6O)pUnNT|5cPO_k
+#|0)7X{p=~6e=H$=_5+F!`Ai)TO1l>nW3kaWDsoI0+Z!7xHJ$27fJsk3CE&Py@?$=AK)H}A)OY|<2odvu^3%tbU><ZutEK$J{6>tTP
+#|B(`Z%1J$1re(0XGlNuaJObNf4?Q<X>sQy-RKh7j3g&(RvDfvKlMnDk(#XAiWJnZiLe)u2dlot2
+# END MEMBER
+
+# BEGIN MEMBER  physical_avoidance.json
+#|[
+#|  {
+#|    "n": 36,
+#|    "m": 3,
+#|    "cycles": [
+#|      [
+#|        1,
+#|        1,
+#|        1
+#|      ],
+#|      [
+#|        1,
+#|        1,
+#|        1
+#|      ]
+#|    ],
+#|    "regional_stabilizer_dimensions": [
+#|      2,
+#|      2
+#|    ],
+#|    "aggregate_ranks": [
+#|      1,
+#|      1
+#|    ],
+#|    "cutoffs": [
+#|      1,
+#|      2,
+#|      3
+#|    ],
+#|    "forbidden_sets": 667,
+#|    "checks": {
+#|      "maximum_rank_increase": 1,
+#|      "orientations_cutoffs_and_forbidden_sets": 4002,
+#|      "independent_physical_word_checks": 7302,
+#|      "nonzero_logical_dimension_checks": 1134
+#|    }
+#|  },
+#|  {
+#|    "n": 96,
+#|    "m": 8,
+#|    "cycles": [
+#|      [
+#|        8
+#|      ],
+#|      [
+#|        4,
+#|        4
+#|      ]
+#|    ],
+#|    "regional_stabilizer_dimensions": [
+#|      0,
+#|      0
+#|    ],
+#|    "aggregate_ranks": [
+#|      1,
+#|      2
+#|    ],
+#|    "cutoffs": [
+#|      1,
+#|      2,
+#|      3,
+#|      4,
+#|      8
+#|    ],
+#|    "forbidden_sets": 129,
+#|    "checks": {
+#|      "maximum_rank_increase": 7,
+#|      "orientations_cutoffs_and_forbidden_sets": 1290,
+#|      "independent_physical_word_checks": 2587,
+#|      "nonzero_logical_dimension_checks": 832
+#|    }
+#|  },
+#|  {
+#|    "n": 192,
+#|    "m": 16,
+#|    "cycles": [
+#|      [
+#|        4,
+#|        4,
+#|        4,
+#|        4
+#|      ],
+#|      [
+#|        4,
+#|        4,
+#|        4,
+#|        4
+#|      ]
+#|    ],
+#|    "regional_stabilizer_dimensions": [
+#|      0,
+#|      0
+#|    ],
+#|    "aggregate_ranks": [
+#|      4,
+#|      4
+#|    ],
+#|    "cutoffs": [
+#|      1,
+#|      2,
+#|      3,
+#|      4,
+#|      8,
+#|      16
+#|    ],
+#|    "forbidden_sets": 129,
+#|    "checks": {
+#|      "maximum_rank_increase": 10,
+#|      "orientations_cutoffs_and_forbidden_sets": 1548,
+#|      "independent_physical_word_checks": 7500,
+#|      "nonzero_logical_dimension_checks": 1191
+#|    }
+#|  }
+#|]
+# END MEMBER
+
+# BEGIN MEMBER  odd_examples.py
+#|"""Audit the two small nonregular-cover examples using only their physical checks.
+#|
+#|Run with Python 3.10 or later from any directory. No solver or other dependency is needed.
+#|"""
+#|import itertools
+#|import json
+#|from collections import Counter
+#|from pathlib import Path
+#|
+#|def span_basis(rows):
+#|    pivots = {}
+#|    for v in rows:
+#|        while v:
+#|            p = v.bit_length() - 1
+#|            if p not in pivots:
+#|                pivots[p] = v
+#|                break
+#|            v ^= pivots[p]
+#|    return pivots
+#|
+#|def trivial(v, pivots):
+#|    while v:
+#|        p = v.bit_length() - 1
+#|        if p not in pivots:
+#|            return False
+#|        v ^= pivots[p]
+#|    return True
+#|
+#|def exhaustive(parity, stabilizers, n, expected, support):
+#|    """Enumerate every lower weight physical support directly; test the supplied witness."""
+#|    span = span_basis(stabilizers)
+#|    def syndrome(v):
+#|        return any((r & v).bit_count() % 2 for r in parity)
+#|    for weight in range(1, expected):
+#|        for selected in itertools.combinations(range(n), weight):
+#|            word = sum(1 << q for q in selected)
+#|            assert syndrome(word) or trivial(word, span)
+#|    assert len(set(support)) == len(support) == expected
+#|    witness = sum(1 << q for q in support)
+#|    assert not syndrome(witness) and not trivial(witness, span)
+#|
+#|def compose(left, right):
+#|    return tuple(left[q] for q in right)
+#|
+#|def inverse(perm):
+#|    return tuple(perm.index(t) for t in range(len(perm)))
+#|
+#|def run():
+#|    entries = json.loads(Path(__file__).with_name('odd_examples.json').read_text())
+#|    for v in entries:
+#|        m = v['sheets']
+#|        n = 12*m
+#|        x, z = v['physical_X'], v['physical_Z']
+#|        assert v['seed'] == ['X', 0, 63]
+#|        assert v['base_X'] == v['base_Z'] == [63, 1859, 2886, 3480, 3760]
+#|        base = v['base_X'] + v['base_Z']
+#|        all_rows = x + z
+#|        assert len(x) == len(z) == 5*m
+#|        assert all(r.bit_length() <= n and r.bit_count() == 6 for r in all_rows)
+#|        assert all((h & g).bit_count() % 2 == 0 for h in x for g in z)
+#|        assert n-len(span_basis(x))-len(span_basis(z)) == v['k']
+#|        ident = tuple(range(m))
+#|        adj = [[] for _ in range(22)]
+#|        maps = {}
+#|        for i, mask in enumerate(base):
+#|            for q in range(12):
+#|                raw = [(h >> (m*q)) & ((1 << m)-1) for h in all_rows[m*i:m*(i+1)]]
+#|                if not (mask >> q) & 1:
+#|                    assert not any(raw)
+#|                    continue
+#|                assert sorted(raw) == [1 << a for a in ident]
+#|                p = tuple(w.bit_length()-1 for w in raw)
+#|                maps[i, q] = p
+#|                adj[i].append((10+q, p))
+#|                adj[10+q].append((i, inverse(p)))
+#|        paths = {0: ident}
+#|        todo = [0]
+#|        for u in todo:
+#|            for w, step in adj[u]:
+#|                if w not in paths:
+#|                    paths[w] = compose(step, paths[u])
+#|                    todo.append(w)
+#|        assert len(paths) == 22
+#|        generators = {compose(inverse(paths[10+q]), compose(p, paths[i])) for (i,q),p in maps.items()}
+#|        group = {ident}
+#|        todo = [ident]
+#|        for u in todo:
+#|            for g in generators:
+#|                w = compose(g, u)
+#|                if w not in group:
+#|                    group.add(w)
+#|                    todo.append(w)
+#|        assert len(group) == v['monodromy_order'] == {3: 6, 5: 120}[m]
+#|        assert len({p[0] for p in group}) == m
+#|        four, six = [], []
+#|        for i in range(5):
+#|            for j in range(5):
+#|                support = [q for q in range(12) if (base[i] & base[j+5]) >> q & 1]
+#|                counts = Counter(compose(inverse(maps[j+5, q]), maps[i, q]) for q in support)
+#|                if any(count % 2 for count in counts.values()):
+#|                    if len(support) == 4:
+#|                        assert len(counts) == 4
+#|                        four.append([i, j])
+#|                    elif len(support) == 6:
+#|                        if m == 3:
+#|                            assert len(counts) == 6
+#|                        six.append([i, j])
+#|                    else:
+#|                        raise AssertionError('A two-overlap fails commutation')
+#|        assert four == v['switching_four']
+#|        if m == 3:
+#|            assert six == v['unpaired_six_faces'] == [[0,0]]
+#|        exhaustive(z, x, n, v['dx'], v['X_logical'])
+#|        exhaustive(x, z, n, v['dz'], v['Z_logical'])
+#|        print(f"{n} physical sites, k={v['k']}, dX={v['dx']}, dZ={v['dz']}, monodromy S{m}, switched four-overlaps {four}.")
+#|if __name__ == '__main__':
+#|    run()
+# END MEMBER
+
+# BEGIN MEMBER  odd_examples.json
+#|[
+#| {
+#|  "seed": [
+#|   "X",
+#|   0,
+#|   63
+#|  ],
+#|  "sheets": 3,
+#|  "base_X": [
+#|   63,
+#|   1859,
+#|   2886,
+#|   3480,
+#|   3760
+#|  ],
+#|  "base_Z": [
+#|   63,
+#|   1859,
+#|   2886,
+#|   3480,
+#|   3760
+#|  ],
+#|  "physical_X": [
+#|   37449,
+#|   74898,
+#|   149796,
+#|   1224998929,
+#|   2449997858,
+#|   4899995660,
+#|   8875409544,
+#|   17750819088,
+#|   34562113632,
+#|   36526105088,
+#|   12922668032,
+#|   18329114624,
+#|   37052551168,
+#|   13021356032,
+#|   18526289920
+#|  ],
+#|  "physical_Z": [
+#|   140049,
+#|   71778,
+#|   50316,
+#|   2701656073,
+#|   4463788050,
+#|   1409548324,
+#|   17515937864,
+#|   34914435216,
+#|   8757969184,
+#|   19365106176,
+#|   38730212352,
+#|   9682569216,
+#|   35569831936,
+#|   11010121728,
+#|   22020243456
+#|  ],
+#|  "k": 6,
+#|  "dx": 5,
+#|  "dz": 5,
+#|  "X_logical": [
+#|   0,
+#|   1,
+#|   4,
+#|   11,
+#|   24
+#|  ],
+#|  "Z_logical": [
+#|   0,
+#|   15,
+#|   20,
+#|   26,
+#|   30
+#|  ],
+#|  "monodromy_order": 6,
+#|  "switching_four": [],
+#|  "reciprocal": [
+#|   {
+#|    "c": 1,
+#|    "w": 1,
+#|    "regional_stabilizers": 0,
+#|    "dual_triangle_stabilizers": 0
+#|   },
+#|   {
+#|    "c": 1,
+#|    "w": 1,
+#|    "regional_stabilizers": 0,
+#|    "dual_triangle_stabilizers": 0
+#|   }
+#|  ],
+#|  "unpaired_six_faces": [
+#|   [
+#|    0,
+#|    0
+#|   ]
+#|  ]
+#| },
+#| {
+#|  "seed": [
+#|   "X",
+#|   0,
+#|   63
+#|  ],
+#|  "sheets": 5,
+#|  "base_X": [
+#|   63,
+#|   1859,
+#|   2886,
+#|   3480,
+#|   3760
+#|  ],
+#|  "base_Z": [
+#|   63,
+#|   1859,
+#|   2886,
+#|   3480,
+#|   3760
+#|  ],
+#|  "physical_X": [
+#|   34636833,
+#|   69273666,
+#|   138547332,
+#|   277094664,
+#|   554189328,
+#|   1162184864301090,
+#|   2324369728602177,
+#|   4648739457204356,
+#|   9297478914408712,
+#|   18594957828817424,
+#|   36312473166415904,
+#|   72199432111653952,
+#|   144154774789439616,
+#|   288810926881120512,
+#|   576539934320497152,
+#|   73187926359441408,
+#|   148621055447072768,
+#|   594476387765714944,
+#|   38289667820617728,
+#|   297255717353029632,
+#|   148654006469656576,
+#|   73324300221808640,
+#|   594545657134448640,
+#|   38562346964090880,
+#|   297801075669336064
+#|  ],
+#|  "physical_Z": [
+#|   34669633,
+#|   276858914,
+#|   138952836,
+#|   553918728,
+#|   69341712,
+#|   4540987317682209,
+#|   18085883945156674,
+#|   1271036515451012,
+#|   9587749984141576,
+#|   2542073030902288,
+#|   576532222706713632,
+#|   144152572544944192,
+#|   36319072383668352,
+#|   288810926881120512,
+#|   72202746752680448,
+#|   38282830216724480,
+#|   73184662178037760,
+#|   306262916607377408,
+#|   148623460636295168,
+#|   585476885107441664,
+#|   76701965547995136,
+#|   578783195808399360,
+#|   306807862191980544,
+#|   145276341351088128,
+#|   45318021559877632
+#|  ],
+#|  "k": 10,
+#|  "dx": 3,
+#|  "dz": 3,
+#|  "X_logical": [
+#|   3,
+#|   13,
+#|   33
+#|  ],
+#|  "Z_logical": [
+#|   3,
+#|   13,
+#|   33
+#|  ],
+#|  "monodromy_order": 120,
+#|  "switching_four": [
+#|   [
+#|    1,
+#|    2
+#|   ],
+#|   [
+#|    3,
+#|    4
+#|   ],
+#|   [
+#|    4,
+#|    3
+#|   ]
+#|  ],
+#|  "reciprocal": [
+#|   {
+#|    "c": 3,
+#|    "w": 3,
+#|    "regional_stabilizers": 0,
+#|    "dual_triangle_stabilizers": 0
+#|   },
+#|   {
+#|    "c": 3,
+#|    "w": 3,
+#|    "regional_stabilizers": 0,
+#|    "dual_triangle_stabilizers": 0
+#|   }
+#|  ]
+#| }
+#|]
 # END MEMBER
