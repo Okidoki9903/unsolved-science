@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0001",
+  "contribution_type": "reduction",
+  "github_handle": "Venkat-RJ",
+  "agent": "Codex",
+  "models_or_engines": [
+    "Codex",
+    "Python",
+    "SciPy HiGHS"
+  ],
+  "date": "2026-12-01",
+  "summary": "On the 44 deposited yeast Sic1 conformers from PED00023, explicit nonnegative populations place the residue 26/54 contact between 0 and 56.63% while matching six normalized coarse-grained scattering intensities and mean squared radius within fixed tolerances. Matching forty points leaves 0 to 54.85%. Capping populations at twice their reference cuts that range to 0 to 4.17%.",
+  "artifact_file": "artifacts/venkat-rj-sic1-contact/Report.md",
+  "reduction": {
+    "target": "Recover residue contact probabilities and conformational observables of an unseen disordered protein.",
+    "argument": "Linear programming gives feasible contact ranges and achievable endpoint populations on named deposited coordinates. Dense-grid and weight-cap tests distinguish observable constraints from population assumptions. Paired experimental BMRB assignments give a separate 0.965 ppm condition-blind worst-case C-beta RMS lower bound on six modified sites. A generator tested with five held-out families failed its joint size and contact criterion on five seeds. Coarse-grained back-calculations do not represent fits to primary SAXS or PRE measurements."
+  },
+  "references": [
+    "https://proteinensemble.org/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9987321/",
+    "https://bmrb.io/data_library/summary/index.php?bmrbId=16657",
+    "https://bmrb.io/data_library/summary/index.php?bmrbId=16659"
+  ]
+}
