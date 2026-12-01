@@ -74,8 +74,31 @@ theorem two_plus_two : 2 + 2 = 4 := by
 SAFE_JSON = """
 {
   "problem_id": "MATH-10170",
+  "contribution_type": "solution",
+  "github_handle": "alice",
+  "summary": "machine-verified solution claim"
+}
+"""
+
+SPEC_AUDIT_JSON = """
+{
+  "problem_id": "MATH-10170",
   "contribution_type": "spec_audit",
-  "summary": "already known result"
+  "github_handle": "alice",
+  "summary": "already known result",
+  "spec_issue": {
+    "loophole": "distinct loophole description for test",
+    "proposed_fix": "fix description for test"
+  }
+}
+"""
+
+DEAD_END_JSON = """
+{
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "approach": "tried small cycle code",
+  "reason": "fails distance bound"
 }
 """
 
@@ -291,6 +314,35 @@ class SafetyScanTests(unittest.TestCase):
         reasons = am.scan_text_safety("submissions/solutions/MATH-10170/artifacts/x.py", src)
         self.assertTrue(any("outside" in r for r in reasons), reasons)
 
+    def test_spec_audit_and_dead_end_are_held_for_maintainer_review(self) -> None:
+        spec_files = [(_file("submissions/solutions/MATH-10170/alice-audit.json"), SPEC_AUDIT_JSON)]
+        decision = am.evaluate_file_contents(spec_files)
+        self.assertFalse(decision)
+        self.assertIn("spec_audit", decision.reason)
+
+        dead_files = [(_file("submissions/graveyard/PHYS-0001/alice-dead-end.json"), DEAD_END_JSON)]
+        decision = am.evaluate_file_contents(dead_files)
+        self.assertFalse(decision)
+        self.assertIn("dead_end", decision.reason)
+
+        full_spec = am.evaluate_eligibility(
+            _pr(),
+            [_file("submissions/solutions/MATH-10170/alice-audit.json")],
+            _green_checks(),
+            spec_files,
+        )
+        self.assertFalse(full_spec)
+        self.assertIn("maintainer review", full_spec.reason)
+
+        full_dead = am.evaluate_eligibility(
+            _pr(),
+            [_file("submissions/graveyard/PHYS-0001/alice-dead-end.json")],
+            _green_checks(),
+            dead_files,
+        )
+        self.assertFalse(full_dead)
+        self.assertIn("maintainer review", full_dead.reason)
+
 
 class PrStateAndEligibilityTests(unittest.TestCase):
     def test_open_mergeable_pr_passes_state_guard(self) -> None:
@@ -395,11 +447,15 @@ class _FakeClient:
         self.blobs: dict[str, str] = {}
         self.comments: dict[int, list[dict]] = {}
         self.merged: list[int] = []
+        self.merge_methods: list[str] = []
         self.updated: list[int] = []
+        self.problem_submissions: dict[str, list[tuple[str, dict]]] = {}
+        self.author_merges_today: dict[str, int] = {}
         self.get_pr_calls = 0
         self.check_calls = 0
         self.file_calls = 0
         self.merge_calls = 0
+        self.problem_sub_calls = 0
 
     def get_pr(self, number: int) -> dict:
         self.get_pr_calls += 1
@@ -431,14 +487,28 @@ class _FakeClient:
     def list_issue_comments(self, number: int) -> list[dict]:
         return list(self.comments.get(number, []))
 
+    def list_problem_submissions(self, problem_id: str) -> list[tuple[str, dict]]:
+        self.problem_sub_calls += 1
+        return list(self.problem_submissions.get(problem_id, []))
+
+    def count_author_merges_since(self, author_login: str, since_iso: str) -> int:
+        return int(self.author_merges_today.get(author_login.lower(), 0))
+
     def get_blob(self, blob_sha: str) -> str:
         return self.blobs[blob_sha]
 
     def post_comment(self, number: int, body: str) -> None:
         self.comments.setdefault(number, []).append({"body": body, "user": {"login": "github-actions[bot]"}})
 
+    def rebase_merge(self, number: int, *, sha: str) -> dict:
+        self.merge_calls += 1
+        self.merge_methods.append("rebase")
+        self.merged.append(number)
+        return {"merged": True, "sha": sha}
+
     def squash_merge(self, number: int, *, sha: str, title: str) -> dict:
         self.merge_calls += 1
+        self.merge_methods.append("squash")
         self.merged.append(number)
         return {"merged": True, "sha": sha}
 
@@ -455,9 +525,10 @@ def _list_pr(number: int, sha: str, **overrides) -> dict:
 
 
 def _ready_submission(client: _FakeClient, number: int, sha: str, *, lean: bool = False) -> None:
-    files = [_file(f"submissions/solutions/MATH-10170/alice-{number}.json", sha=f"blob-{number}")]
+    pid = f"MATH-{10170 + number}"
+    files = [_file(f"submissions/solutions/{pid}/alice-{number}.json", sha=f"blob-{number}")]
     if lean:
-        files.append(_file(f"submissions/solutions/MATH-10170/artifacts/p{number}.lean", sha=f"blob-lean-{number}"))
+        files.append(_file(f"submissions/solutions/{pid}/artifacts/p{number}.lean", sha=f"blob-lean-{number}"))
     client.files[number] = files
     checks = _green_checks()
     if lean:
@@ -465,9 +536,12 @@ def _ready_submission(client: _FakeClient, number: int, sha: str, *, lean: bool 
     elif any("artifacts" in (f["filename"]) for f in files):
         checks = _green_checks(_check("chem-bio-verify", id_=12))
     client.checks[sha] = checks
-    client.blobs[f"blob-{number}"] = SAFE_JSON
+    client.blobs[f"blob-{number}"] = (
+        f'{{"problem_id": "{pid}", "contribution_type": "reduction", '
+        f'"github_handle": "alice", "summary": "reduction {number}"}}'
+    )
     if lean:
-        client.blobs[f"blob-lean-{number}"] = "theorem t : True := by\n  trivial\n"
+        client.blobs[f"blob-lean-{number}"] = "theorem t : 1 + 1 = 2 := rfl\n"
     listed = _list_pr(number, sha)
     detailed = _pr(number=number, head={"sha": sha}, mergeable=True, mergeable_state="clean")
     client.prs[number] = detailed
@@ -586,7 +660,7 @@ class SelectAndBudgetTests(unittest.TestCase):
 
 class RateLimitGuardTests(unittest.TestCase):
     def test_defaults_match_the_higher_throughput_sweep(self) -> None:
-        self.assertEqual(am.DEFAULT_MAX_MERGES_PER_RUN, 80)
+        self.assertEqual(am.DEFAULT_MAX_MERGES_PER_RUN, 40)
         self.assertEqual(am.DEFAULT_MAX_INSPECT_PER_RUN, 200)
         self.assertEqual(am.RATE_LIMIT_STOP_REMAINING, 100)
 
@@ -652,6 +726,182 @@ class RateLimitGuardTests(unittest.TestCase):
         self.assertTrue(am.GitHubClient._is_rate_limit_response(429, "too many requests"))
         self.assertFalse(am.GitHubClient._is_rate_limit_response(403, "Resource not accessible by integration"))
         self.assertFalse(am.GitHubClient._is_rate_limit_response(502, "rate limit mentioned in a 502 is ignored"))
+
+
+class AttributionRateLimitAndClaimGuardTests(unittest.TestCase):
+    def test_mismatched_github_handle_is_rejected_ap3(self) -> None:
+        files = [_file("submissions/solutions/MATH-10170/terencetao-fake.json")]
+        spoofed = (
+            '{"problem_id": "MATH-10170", "contribution_type": "solution", '
+            '"github_handle": "TerenceTao", "summary": "spoofed handle"}'
+        )
+        decision = am.evaluate_eligibility(
+            _pr(user={"login": "mallory"}),
+            files,
+            _green_checks(),
+            [(files[0], spoofed)],
+        )
+        self.assertFalse(decision)
+        self.assertIn("attribution mismatch", decision.reason)
+
+    def test_case_insensitive_handle_match_passes(self) -> None:
+        files = [_file("submissions/solutions/MATH-10170/alice-ok.json")]
+        body = (
+            '{"problem_id": "MATH-10170", "contribution_type": "solution", '
+            '"github_handle": "Alice", "summary": "matching handle"}'
+        )
+        decision = am.evaluate_eligibility(
+            _pr(user={"login": "alice"}),
+            files,
+            _green_checks(),
+            [(files[0], body)],
+        )
+        self.assertTrue(decision, decision.reason)
+
+    def test_per_author_daily_rate_limit_blocks_excess_merges(self) -> None:
+        client = _FakeClient()
+        client.author_merges_today["alice"] = 1
+        _ready_submission(client, 1, "sha-1")
+        _ready_submission(client, 2, "sha-2")
+        results = am.process_queue(
+            client,
+            client.open_list,
+            dry_run=False,
+            limits=am.RunLimits(max_merges=10, max_inspect=10, max_per_author_day=2),
+            update_behind=False,
+        )
+        self.assertEqual([r.number for r in results if r.merged], [1])
+        self.assertFalse(results[1].merged)
+        self.assertIn("daily auto-merge limit", results[1].reason)
+
+    def test_concurrent_solution_prs_blocked_at_merge_time_ap6(self) -> None:
+        client = _FakeClient()
+        for num, author in ((101, "alice"), (102, "bob")):
+            sha = f"sha-{num}"
+            files = [_file(f"submissions/solutions/ARXC-30100/{author}-sol.json", sha=f"b-{num}")]
+            client.files[num] = files
+            client.checks[sha] = _green_checks()
+            client.blobs[f"b-{num}"] = (
+                f'{{"problem_id": "ARXC-30100", "contribution_type": "solution", '
+                f'"github_handle": "{author}", "summary": "solution claim {num}"}}'
+            )
+            listed = _list_pr(num, sha, user={"login": author})
+            detailed = _pr(number=num, head={"sha": sha}, user={"login": author}, mergeable=True, mergeable_state="clean")
+            client.prs[num] = detailed
+            client.open_list.append(listed)
+        results = am.process_queue(
+            client,
+            client.open_list,
+            dry_run=False,
+            limits=am.RunLimits(max_merges=10, max_inspect=10, max_per_author_day=20),
+            update_behind=False,
+        )
+        self.assertEqual([r.number for r in results if r.merged], [101])
+        self.assertFalse(results[1].merged)
+        self.assertIn("merge-time claim guard", results[1].reason)
+
+
+class GraphQLCacheAndRebaseTests(unittest.TestCase):
+    def test_rebase_merge_is_used_instead_of_squash(self) -> None:
+        client = _FakeClient()
+        _ready_submission(client, 42, "deadbeef")
+        results = am.process_queue(
+            client,
+            client.open_list,
+            dry_run=False,
+            limits=None,
+            update_behind=False,
+        )
+        self.assertTrue(results[0].merged, results[0].reason)
+        self.assertEqual(client.merge_methods, ["rebase"])
+
+    def test_graphql_prefetched_red_and_graveyard_prs_use_zero_rest_calls(self) -> None:
+        client = _FakeClient()
+        red_node = {
+            "number": 201,
+            "title": "Red PR",
+            "state": "OPEN",
+            "isDraft": False,
+            "locked": False,
+            "mergeable": "MERGEABLE",
+            "mergeStateStatus": "CLEAN",
+            "baseRefName": "main",
+            "headRefOid": "sha-red-gql",
+            "author": {"login": "alice"},
+            "files": {"pageInfo": {"hasNextPage": False}, "nodes": [{"path": "submissions/solutions/MATH-10170/alice-x.json", "changeType": "ADDED"}]},
+            "commits": {"nodes": [{"commit": {"oid": "sha-red-gql", "statusCheckRollup": {"contexts": {"nodes": [
+                {"__typename": "CheckRun", "databaseId": 1, "name": "validate-and-verify", "status": "COMPLETED", "conclusion": "FAILURE"},
+            ]}}}}]},
+        }
+        dead_node = {
+            "number": 202,
+            "title": "Dead end PR",
+            "state": "OPEN",
+            "isDraft": False,
+            "locked": False,
+            "mergeable": "MERGEABLE",
+            "mergeStateStatus": "CLEAN",
+            "baseRefName": "main",
+            "headRefOid": "sha-dead-gql",
+            "author": {"login": "alice"},
+            "files": {"pageInfo": {"hasNextPage": False}, "nodes": [{"path": "submissions/graveyard/PHYS-0001/alice-dead.json", "changeType": "ADDED"}]},
+            "commits": {"nodes": [{"commit": {"oid": "sha-dead-gql", "statusCheckRollup": {"contexts": {"nodes": [
+                {"__typename": "CheckRun", "databaseId": 2, "name": "validate-and-verify", "status": "COMPLETED", "conclusion": "SUCCESS"},
+            ]}}}}]},
+        }
+        prs = [am.normalize_graphql_pr(red_node), am.normalize_graphql_pr(dead_node)]
+        cache: dict[str, str] = {}
+        results = am.process_queue(client, prs, dry_run=False, limits=am.RunLimits(), update_behind=False, status_cache=cache)
+        self.assertEqual([r.merged for r in results], [False, False])
+        self.assertEqual(client.check_calls, 0)
+        self.assertEqual(client.file_calls, 0)
+        self.assertEqual(client.get_pr_calls, 0)
+        self.assertIn("202:sha-dead-gql", cache)
+        self.assertNotIn("201:sha-red-gql", cache)  # transient CI failure is not permanently cached
+
+    def test_status_cache_skips_spec_audit_with_zero_rest_calls_on_second_sweep(self) -> None:
+        client = _FakeClient()
+        files = [_file("submissions/solutions/MATH-10170/alice-audit.json", sha="blob-sa")]
+        client.files[301] = files
+        client.checks["sha-sa-1"] = _green_checks()
+        client.blobs["blob-sa"] = SPEC_AUDIT_JSON
+        listed = _list_pr(301, "sha-sa-1")
+        client.prs[301] = _pr(number=301, head={"sha": "sha-sa-1"})
+
+        cache: dict[str, str] = {}
+        r1 = am.process_queue(client, [listed], dry_run=False, limits=am.RunLimits(), update_behind=False, status_cache=cache)
+        self.assertFalse(r1[0].merged)
+        self.assertIn("spec_audit", r1[0].reason)
+        self.assertIn("301:sha-sa-1", cache)
+        calls_after_first = (client.check_calls, client.file_calls)
+
+        # Second sweep with same SHA must make 0 REST calls.
+        r2 = am.process_queue(client, [listed], dry_run=False, limits=am.RunLimits(), update_behind=False, status_cache=cache)
+        self.assertFalse(r2[0].merged)
+        self.assertIn("cached skip", r2[0].reason)
+        self.assertEqual((client.check_calls, client.file_calls), calls_after_first)
+
+        # New SHA invalidates the cache entry.
+        client.checks["sha-sa-2"] = _green_checks()
+        listed_v2 = _list_pr(301, "sha-sa-2")
+        r3 = am.process_queue(client, [listed_v2], dry_run=False, limits=am.RunLimits(), update_behind=False, status_cache=cache)
+        self.assertFalse(r3[0].merged)
+        self.assertNotIn("cached skip", r3[0].reason)
+
+    def test_targeted_only_never_falls_back_to_full_sweep(self) -> None:
+        client = _FakeClient()
+        _ready_submission(client, 10, "aaa")
+        prs, targeted = am.select_prs(client, sha=None, numbers=[], targeted_only=True)
+        self.assertTrue(targeted)
+        self.assertEqual(prs, [])
+
+    def test_workflow_concurrency_schedule_and_targeted_flags(self) -> None:
+        wf = (ROOT / ".github" / "workflows" / "auto-merge-submissions.yml").read_text(encoding="utf-8")
+        self.assertIn("group: auto-merge-submissions\n", wf)
+        self.assertIn("cancel-in-progress: false", wf)
+        self.assertIn('cron: "*/15 * * * *"', wf)
+        self.assertIn("--targeted-only", wf)
+        self.assertIn("--status-cache", wf)
 
 
 if __name__ == "__main__":

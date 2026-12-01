@@ -55,6 +55,55 @@ OUTCOME_LABEL = {
     "inconclusive": "Inconclusive",
 }
 
+# Canonical evidence ladder ordered from strongest formal evidence to open,
+# plus external resolutions tracked outside platform scoring.
+EVIDENCE_LADDER = (
+    "machine_checked_solution",
+    "machine_checked_partial",
+    "formalized_known_result",
+    "milestone",
+    "claimed_unverified",
+    "open",
+    "resolved_elsewhere",
+)
+EVIDENCE_LABELS = {
+    "machine_checked_solution": "Machine-checked solution",
+    "machine_checked_partial": "Machine-checked partial",
+    "formalized_known_result": "Formalized known result",
+    "milestone": "Milestone",
+    "claimed_unverified": "Claimed (unverified)",
+    "open": "Open",
+    "resolved_elsewhere": "Resolved elsewhere",
+}
+
+
+def evidence_level_for(
+    data: dict[str, Any],
+    kind: str | None = None,
+    report: dict[str, Any] | None = None,
+) -> str:
+    """Return the canonical evidence-ladder level for a single submission."""
+    triage = data.get("triage") if isinstance(data.get("triage"), dict) else None
+    triage_status = str((triage or {}).get("status") or "").strip()
+    claim_type = str((report or {}).get("claim_type") or triage_status).strip()
+    checked = kind in ("lean4", "machine")
+
+    if triage_status == "formalized_known_result":
+        return "formalized_known_result"
+    if triage_status in ("supporting_lemmas", "partial_progress"):
+        return "machine_checked_partial" if checked else "claimed_unverified"
+    if claim_type == "dev_set_benchmark":
+        return "milestone"
+    if triage_status in ("claimed_unverified", "retracted"):
+        return "claimed_unverified"
+
+    ctype = data.get("contribution_type")
+    if ctype == "solution":
+        return "machine_checked_solution" if checked else "claimed_unverified"
+    if ctype == "milestone":
+        return "milestone"
+    return "open"
+
 
 def points_for(data: dict[str, Any]) -> int:
     """Points for one merged contribution. Independent replications of an existing claim
@@ -506,7 +555,72 @@ def _walk_strings(obj: Any, prefix: str = "") -> list[tuple[str, str]]:
     return []
 
 
-def _check_lean_proof(target: pathlib.Path, res: "Result", pid: str) -> None:
+_CATALOG_STOPWORDS = frozenset({
+    "the", "and", "for", "with", "that", "from", "this", "are", "into", "over", "open",
+    "problem", "problems", "conjecture", "theorem", "proof", "peer", "reviewed", "frontier",
+    "citations", "ready", "anti", "loophole", "formalization", "every", "some", "all",
+    "not", "can", "does", "has", "have", "any", "show", "prove", "find", "exists", "there",
+    "such", "where", "when", "which", "whose", "given", "using", "under", "between", "about",
+    "non", "via", "new", "two", "one", "three",
+})
+_LEAN_IDENT_SKIP = frozenset({
+    "theorem", "lemma", "def", "Prop", "Type", "Sort", "True", "False", "Nat", "Int", "Real",
+    "forall", "exists", "where", "import", "open", "namespace", "section", "variable", "by",
+})
+
+
+def required_catalog_objects(prob: dict[str, Any] | None) -> list[str]:
+    """Return explicit Lean catalog symbols required by a problem record, if pinned."""
+    if not isinstance(prob, dict):
+        return []
+    explicit = prob.get("catalog_objects")
+    if isinstance(explicit, list) and explicit:
+        return [str(sym).strip() for sym in explicit if str(sym).strip()]
+    formal = prob.get("formal_statement")
+    if isinstance(formal, str) and formal.strip():
+        syms: list[str] = []
+        for tok in re.findall(r"\b[A-Za-z_][A-Za-z0-9_.']{2,}\b", formal):
+            short = tok.split(".")[-1]
+            if short not in _LEAN_IDENT_SKIP and tok not in _LEAN_IDENT_SKIP and short not in syms:
+                syms.append(short)
+        return syms
+    return []
+
+
+def _check_catalog_objects(target: pathlib.Path, res: "Result", pid: str, prob: dict[str, Any] | None) -> None:
+    """Verify the Lean proof references pinned catalog objects (or warn if catalog lacks a formal statement)."""
+    import lean_check  # tools/lean_check.py
+
+    try:
+        code = lean_check.strip_comments_and_strings(target.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError):
+        return
+    required = required_catalog_objects(prob)
+    if required:
+        missing = [sym for sym in required if not re.search(rf"(?<![\w.']){re.escape(sym)}(?![\w'])", code)]
+        if missing:
+            res.fail(
+                f"Lean proof does not reference required catalog object(s) for {pid}: "
+                + ", ".join(missing[:8])
+            )
+        return
+    if isinstance(prob, dict):
+        text = " ".join([
+            str(prob.get("title") or ""),
+            str(prob.get("statement") or ""),
+            str(prob.get("subfield") or ""),
+            " ".join(str(t) for t in (prob.get("tags") or [])),
+        ]).lower()
+        tokens = {t for t in re.findall(r"[a-z]{4,}", text) if t not in _CATALOG_STOPWORDS}
+        low_code = code.lower()
+        if tokens and not any(t in low_code for t in tokens):
+            res.human_review.append(
+                f"Lean proof has no lexical overlap with {pid}'s catalog text (catalog lacks formal_statement): "
+                "reviewer must verify the theorem matches the problem"
+            )
+
+
+def _check_lean_proof(target: pathlib.Path, res: "Result", pid: str, prob: dict[str, Any] | None = None) -> None:
     """Lean 4 proof gate: static scan always; full compile + axiom audit when Lean is installed.
     The authoritative compile runs in .github/workflows/lean-verify.yml on the PR."""
     here = str(pathlib.Path(__file__).resolve().parent)
@@ -519,6 +633,9 @@ def _check_lean_proof(target: pathlib.Path, res: "Result", pid: str) -> None:
     for e in lr.errors:
         res.fail(f"Lean proof rejected: {e}")
     if not lr.ok:
+        return
+    _check_catalog_objects(target, res, pid, prob)
+    if not res.ok:
         return
     if lr.compiled:
         res.warnings.append(f"Lean proof compiled with exit 0, no sorry, standard axioms only ({lr.declarations} declarations)")
@@ -661,7 +778,7 @@ def check_submission(
                     res.fail(f"artifact_file is not valid JSON: {exc}")
             if target is not None and target.is_file() and target.stat().st_size <= MAX_FILE_BYTES:
                 if key == "proof_file" and target.suffix == ".lean":
-                    _check_lean_proof(target, res, pid)
+                    _check_lean_proof(target, res, pid, prob)
                 elif _sci_kind(target):
                     _check_sci_artifact(target, res, key)
                 elif key == "proof_file":
@@ -692,11 +809,23 @@ def check_submission(
                 if report.get("suspected_overfit") or report.get("claimed_distance_unverified"):
                     res.human_review.append("verifier raised a flag (see report)")
             elif ctype == "solution":
+                unchecked = report.get("spec_targets_not_checked")
+                if isinstance(unchecked, list) and unchecked:
+                    res.fail(
+                        "solution claim rejected: verifier does not check required specification target(s): "
+                        + ", ".join(str(x) for x in unchecked)
+                        + "; submit as a milestone instead"
+                    )
+                elif report.get("claim_type") == "dev_set_benchmark" or report.get("benchmark_mode") == "public_dev_set":
+                    res.fail(
+                        "solution claim rejected: verifier only checks a public dev-set benchmark "
+                        "(holdout pending); submit as a milestone instead"
+                    )
                 status = report.get("record_status")
                 if status is not None and status != "new_record":
                     res.fail(f"solution claims must beat the best known result (verifier says record_status='{status}'); "
                              "submit it as a milestone or keep improving")
-                elif status is None:
+                elif status is None and res.ok:
                     res.human_review.append("verifier checks validity only: maintainer must confirm it solves the open problem")
                 for flag in ("suspected_overfit", "claimed_distance_unverified"):
                     if report.get(flag):
