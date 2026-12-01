@@ -151,6 +151,13 @@ cycle, except cells lying on the boundary curve itself.
 HB converges but the one-step family does not certify it has nonempty interior around that point. This is a
 statement about a continuum, not only about grid points.
 
+**Boundary band, continuum version** (`tile_boundary.py`, `boxes_k001_ng100.json`,
+`python3 verify_boxes.py boxes_k001_ng100.json`). For each of the 36 cells of the 99 × 99 κ = 0.01 grid that only
+history-h certificates reach, the largest robust box was certified. **33 of the 36 are covered by exactly verified
+boxes**, with half-widths 1/4096 to 1/128 (h = 2, 3) and a total area of about 1.3·10⁻³. All 33 re-verify with 0
+failures. Each box is an open set of parameters on which heavy-ball provably converges linearly with one fixed
+history-h V. These open sets lie along the boundary region that the one-step family leaves blank.
+
 ## Conjecture suggested by the data (not proved)
 
 **Dichotomy conjecture.** For heavy-ball on F_{μ,L}, every parameter pair (γ, β) off the convergence/cycle boundary
