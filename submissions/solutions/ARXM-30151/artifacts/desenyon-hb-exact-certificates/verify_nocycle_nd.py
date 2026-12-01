@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Exact re-check of any-dimension no-cycle certificates. Usage: python3 verify_nocycle_nd.py file.json"""
-import json, pathlib, sys
+import gzip, json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from fractions import Fraction as Fr
 import hb_nocycle_nd as N
-d = json.load(open(sys.argv[1])); g, b, mu, L = (Fr(d[k]) for k in ("gamma", "beta", "mu", "L"))
+d = json.load((gzip.open if sys.argv[1].endswith(".gz") else open)(sys.argv[1], "rt")); g, b, mu, L = (Fr(d[k]) for k in ("gamma", "beta", "mu", "L"))
 ok = True; Ks = sorted(int(k) for k in d["certs"])
 ok &= Ks == list(range(2, max(Ks) + 1))
 for K in Ks:

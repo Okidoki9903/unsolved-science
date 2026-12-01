@@ -53,11 +53,11 @@ At **(γ, β) = (324/125, 11/25)**, κ = 0.01 (an unresolved boundary cell):
 
 - **No Lyapunov function of the paper's form exists, for any ρ ≤ 1.**
   `python3 verify_farkas.py farkas_324_125_11_25.json`
-- **No heavy-ball cycle of length K = 2, …, 24 exists, in any dimension.**
-  `python3 verify_nocycle_nd.py nocycle_nd_324_125_11_25.json` (K ≤ 48: see `nocycle_nd_324_125_11_25_K48.json` if present)
+- **No heavy-ball cycle of length K = 2, …, 48 exists, in any dimension.**
+  `python3 verify_nocycle_nd.py nocycle_nd_324_125_11_25_K48.json.gz` (≈35 min, pure Python; K ≤ 24 file for a 30 s check)
 
-The dual margins τ_K stay of order 10⁻⁴ for K = 19–24. They give no sign of a cycle appearing at a larger K, but
-they don't exclude one. So this is a concrete candidate for the first question of Open problem 2. A full answer
+The dual margins τ_K decrease slowly, from 3.2·10⁻⁴ at K = 25 to 1.2·10⁻⁴ at K = 48. That neither excludes nor suggests cycles at
+larger K. So this is a concrete candidate for the first question of Open problem 2. A full answer
 would need either a proof for all K (for example a uniform-in-K dual certificate) or a cycle at larger K. The
 second question, what HB *does* there, is untouched.
 
