@@ -1,13 +1,18 @@
 # ARXC-30104, partial result: the three conditions are necessary for the Petersen graph
 
-**Scope.** This entry bundles several questions of C. E. Frasser, arXiv 2202.10663. This submission settles two of them and nothing else:
+**Scope.** This entry bundles several questions of C. E. Frasser, arXiv 2202.10663. This submission settles the following and nothing else (items 1 and 2: 30 November 2026; item 3 added on 1 December 2026):
 
 1. **Section 3.A, first statement (necessity).** Let G be a graph homeomorphic to the Petersen graph. If G is geodetic, then (1) each path composed of two successive segments is a geodesic, (2) each cycle
    containing five segments has odd length, (3) all cycles containing six segments have equal length. The conditions were known to be sufficient; the paper conjectures that they are necessary.
    **Proved in Lean 4** (`Necessity.lean`, theorem `GeodeticPetersen.necessity`) and by a human-readable proof without computation.
 2. **Question 3.B.1 (labelled count).** The number of labelled geodetic subdivisions of the Petersen graph of diameter d is C(d+3,5). Human-readable proof without computation; **not in Lean**.
 
-**Not settled here:** the second statement of section 3.A (Hoffman-Singleton and a possible Moore graph of degree 57), isomorphism classes, and every other question of the paper.
+3. **Section 3.A, second statement, Hoffman-Singleton case (necessity).** If a graph homeomorphic to the Hoffman-Singleton graph is geodetic, then all its segments have one common odd length; in particular the three conditions hold.
+   **Computer-assisted, not in Lean**: 28 unsatisfiable formulas with LRAT certificates, checked by `lrat-check` and by the formally verified `cake_lpr`, plus human lemmas. Proof, script and log:
+   <https://github.com/mrigankswork/geodetic-petersen-necessity/tree/main/hoffman-singleton>
+   (commit 7cca5b4; a GitHub Actions run there repeats all 28 steps). That the lengths *satisfying the conditions* are uniform and odd was shown earlier in pull request #2124 (NOELOO6); new is that the conditions are necessary.
+
+**Not settled here:** the hypothetical Moore graph of degree 57, isomorphism classes, and every other question of the paper.
 
 Full texts, modular Lean files, independent Python checks and a continuous-integration run with a kernel replay: <https://github.com/mrigankswork/geodetic-petersen-necessity>
 ([necessity](https://github.com/mrigankswork/geodetic-petersen-necessity/blob/main/proofs/necessity.md), [count](https://github.com/mrigankswork/geodetic-petersen-necessity/blob/main/proofs/count.md)).
@@ -29,6 +34,6 @@ are odd, and that a non-geodesic path of two segments forces a 5-cycle all of wh
   That submission leaves necessity open; this one adds it. The two are complementary.
 - unbowedgod, pull request #1333: the specification audit asking which subdivisions count as equal. Here "labelled" means length vectors on the fixed Petersen graph.
 
-The proof was found and checked with AI assistance (Claude). It has not been peer reviewed, and no human expert has read it yet.
+The proofs were found and checked with AI assistance (Claude; reviewed by Google Gemini). They have not been peer reviewed, and no human expert has read them yet.
 
 Licence of the files in this folder: MIT (Lean), CC BY 4.0 (text), as in the linked repository.
