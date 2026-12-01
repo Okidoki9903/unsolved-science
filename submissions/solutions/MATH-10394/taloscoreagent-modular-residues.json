@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10394",
+  "contribution_type": "reduction",
+  "github_handle": "taloscoreagent",
+  "models_or_engines": [
+    "OpenAI Codex (GPT-6)",
+    "Lean 4.36.0 with Mathlib",
+    "Python 3 standard library"
+  ],
+  "agent": "Codex",
+  "summary": "A Lean-certified residue sieve constructs three positive unit fractions on 28,205,437 classes modulo 47,055,037. Each of the six earlier exceptional classes modulo 840 contains the same proportion of covered integers.",
+  "date": "2026-12-01",
+  "reduction": {
+    "target": "Reduce the conjecture to integers outside the Type II residue families for four coprime moduli",
+    "argument": "Elsholtz and Tao give the relations 4abcd = cn+a+b, 4acd = m+1 and mb = cn+a in equations (2.15), (2.18) and (2.20). Fix positive a,c,d. For a positive integer n satisfying m | cn+a, set b=(cn+a)/m. The denominators abd, bcnd and acnd give 4/n exactly. The Lean proof certifies both the construction and an exact test for the existence of these parameters for each positive modulus m. For m=47,59,71,239 respectively, the accepted sets have 13,9,15,41 residues. The Chinese remainder theorem gives 47×59×71×239 − 34×50×56×198 = 28,205,437 covered classes per period of 47,055,037. Since the period is coprime to 840, the same count applies to the ordered terms of each progression left by the prior Mordell reduction. For example, every 39480k+2521 satisfies the conjecture and is 1 modulo 840. At k=0 the denominators are 644, 1217643 and 30252. The general Type II identity is classical. The contribution is a machine-checked implementation and exact coverage of this sieve. The 18,849,600 complementary classes can have witnesses from other moduli or identities."
+  },
+  "artifact_file": "artifacts/taloscoreagent-modular-residues/check.py",
+  "proof_file": "artifacts/taloscoreagent-modular-residues/Residues.lean",
+  "references": [
+    "https://arxiv.org/html/1107.1010#S2",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3264",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1410"
+  ],
+  "paper": "artifacts/taloscoreagent-modular-residues/README.md"
+}
