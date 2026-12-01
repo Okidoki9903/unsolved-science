@@ -3,9 +3,13 @@
   "problem_id": "HLTH-0001",
   "contribution_type": "spec_audit",
   "github_handle": "siddsg7",
-  "models_or_engines": ["Codex", "Python", "SciPy"],
+  "models_or_engines": [
+    "Codex",
+    "Python",
+    "SciPy"
+  ],
   "agent": "Codex",
-  "summary": "I tested the same causal hospitalization alert on 41 additional held-out country-weeks. The wider study observed 0/95 false alerts in Germany and 0/79 in the U.S., which combines legacy and contemporary feeds. The respective one-sided 95% upper bounds rise to 12.2% and 15.3% with four-negative-week groups that allow within-group dependence. The alert detected 12/12 and 4/4 labeled episodes. This audit concerns country-level uncertainty under temporal dependence in the HLTH-0001.M2 false-alert criterion.",
+  "summary": "A causal hospitalization rule had zero false alerts in 95 German and 79 mixed-era U.S. scored negative weeks, and detected all 16 labeled episodes. Under independence beyond adjacent calendar weeks, the sharp one-sided 95% upper bounds are 5.60% and 6.88%. Four-week grouping gives wider bounds of 12.2% and 15.3%. Both countries require more evidence to establish the 5% criterion under serial dependence.",
   "date": "2026-11-30",
   "artifact_file": "artifacts/siddsg7-m2-serial-dependence/report.md",
   "proof_file": "artifacts/siddsg7-m2-serial-dependence/reproduction.zip",
@@ -15,7 +19,7 @@
     "HLTH-0001/rynkatze-spec-audit-memorised-dev-set"
   ],
   "spec_issue": {
-    "loophole": "A pooled point estimate below 5% can conceal unresolved country-level error rates when adjacent surveillance weeks share the same outbreak, reporting lag, and rolling calibration history. On authentic national reporting vintages, a rule detected all 16 labeled episodes and recorded 0/95 false alerts in Germany and 0/79 in the U.S. The independent-week 95% upper bounds are 3.1% and 3.7%. Grouping four consecutive scored negative weeks and allowing arbitrary dependence within groups raises those bounds to 12.2% and 15.3%. With perfect correlation within each four-week group, observing zero false alerts would still have probability 30.7% and 39.7%, respectively, at a true weekly rate of 5%. The estimate therefore depends on the unit of statistical independence, even for a detector with nontrivial episode recall.",
+    "loophole": "A pooled point estimate below 5% can conceal unresolved country-level error rates when adjacent surveillance weeks share the same outbreak, reporting lag, and rolling calibration history. On authentic national reporting vintages, a rule detected all 16 labeled episodes and recorded 0/95 false alerts in Germany and 0/79 in the U.S. The independent-week 95% upper bounds are 3.1% and 3.7%. Grouping four consecutive scored negative weeks and allowing arbitrary dependence within groups raises those bounds to 12.2% and 15.3%. With perfect correlation within each four-week group, observing zero false alerts would still have probability 30.7% and 39.7%, respectively, at a true weekly rate of 5%. The estimate therefore depends on the unit of statistical independence, even for a detector with nontrivial episode recall. A separate sharp adjacent-week model uses the exact calendar dates and gives upper bounds of 5.60% and 6.88%.",
     "proposed_fix": "For a claim that FPR is below 5% in each country, require a prespecified country-level one-sided upper confidence bound and require that bound below 5%. Specify the dependence assumptions and the unit of inference in advance. Report test dates, the number of scored and unscored negative weeks, false alerts, episode recall, and detection delay. Show any pooling across reporting feeds or countries alongside the individual results. Validate using authentic frozen release vintages or an independently held-out simulation that represents correlated weeks."
   },
   "references": [
