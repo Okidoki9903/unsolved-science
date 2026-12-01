@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10031",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["openai-codex", "Python exact rational arithmetic", "NumPy and SciPy cross-check", "Poppler"],
+  "date": "2026-12-01",
+  "summary": "Derives calibration-invariant configuration contrasts from 49 J-PARC gas fills. The reported 50 kPa central estimates differ by 16.6 s and retain at least 4.8 s under a permissive asymmetric shift box, while the pressure-only statistical fit is compatible with sampling noise. A separate two-resolution read of the preliminary 75 kPa point quantifies a midpoint diagnostic.",
+  "artifact_file": "artifacts/siddsg7-pressure-crossover/results.json",
+  "proof_file": "artifacts/siddsg7-pressure-crossover/README.md",
+  "reduction": {
+    "target": "Test whether a pressure correction shared by both J-PARC chopper configurations accounts for the reported cell differences",
+    "argument": "Any common additive pressure correction preserves the new-minus-old contrast at a fixed pressure, and any common multiplicative correction preserves the ratio. The minimum weighted residual at either pressure is its smallest allowed squared central difference divided by the statistical variance of the contrast. Exact rational bounds, fits, and a figure-derived intermediate pressure contrast specify observable checks for a correction. The configuration effects are sensitive to uncertainty assumptions and this diagnostic does not settle the neutron lifetime discrepancy."
+  },
+  "references": [
+    "https://arxiv.org/abs/2412.19519",
+    "https://link.springer.com/article/10.1140/epja/s10050-026-01929-x",
+    "https://indico.cern.ch/event/1440982/contributions/6591707/attachments/3136283/5565097/Mishima_CKM2025.pdf"
+  ]
+}
