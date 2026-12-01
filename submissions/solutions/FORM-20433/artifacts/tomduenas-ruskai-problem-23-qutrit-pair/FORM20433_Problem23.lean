@@ -1,3 +1,5 @@
+import Init.Data.Rat.Lemmas
+
 /-!
   FORM-20433 (Ruskai 2007, Open Problems in Quantum Information Theory, Problem 23):
   Independent formal verification of the qutrit mutually degradable channel pair
@@ -1611,6 +1613,2149 @@ theorem N_not_degradable (p : Sqrt23 R) :
   rw [hval] at hnn
   exact f_neg_ofN_succ_not_nonneg 0 hnn
 
+/-! ### Part 8: Linear Independence of Actual Kraus Vectors & Exact Choi Rank 3 -/
+
+private theorem cx_ofR_div_pos_ne_zero (a b : Nat) :
+    Cx.ofR ((ofN (a + 1) : R) / ofN (b + 1)) ≠ 0 := by
+  intro h
+  have hre : (ofN (a + 1) : R) / ofN (b + 1) = 0 := congrArg Cx.re h
+  have hmul : (ofN (a + 1) : R) = 0 := by
+    calc (ofN (a + 1) : R)
+        = (ofN (a + 1) : R) * (ofN (b + 1) * (1 / ofN (b + 1))) := by
+            rw [inv_ofN_mul_ofN b, f_mul_one]
+      _ = ((ofN (a + 1) : R) * (1 / ofN (b + 1))) * ofN (b + 1) := by
+            rw [f_mul_comm (ofN (b + 1)) (1 / ofN (b + 1)), f_mul_assoc]
+      _ = ((ofN (a + 1) : R) / ofN (b + 1)) * ofN (b + 1) := by
+            rw [← div_eq_mul_inv]
+      _ = 0 := by rw [hre, f_zero_mul]
+  exact f_ofN_succ_ne_zero a hmul
+
+/-- Every Choi vector `vec(M_j)` is nonzero (`‖vec(M_j)‖² ≠ 0`). -/
+theorem choiVecM_nonzero (p : Sqrt23 R) (j : Fin 3) :
+    vecDot (vecMat3 (M_kraus p j)) (vecMat3 (M_kraus p j)) ≠ 0 := by
+  induction j using fin3_cases
+  · rw [choiVecM_normSq_0]; exact cx_ofR_div_pos_ne_zero 22 11
+  · rw [choiVecM_normSq_1]; exact cx_ofR_div_pos_ne_zero 2 3
+  · rw [choiVecM_normSq_2]
+    rw [show (1 : R) = ofN 1 from (f_zero_add 1).symm]
+    exact cx_ofR_div_pos_ne_zero 0 2
+
+/-- Every Choi vector `vec(N_i)` is nonzero (`‖vec(N_i)‖² ≠ 0`). -/
+theorem choiVecN_nonzero (p : Sqrt23 R) (i : Fin 3) :
+    vecDot (vecMat3 (N_kraus p i)) (vecMat3 (N_kraus p i)) ≠ 0 := by
+  induction i using fin3_cases
+  · rw [choiVecN_normSq_0]; exact cx_ofR_div_pos_ne_zero 24 11
+  · rw [choiVecN_normSq_1]
+    rw [show (1 : R) = ofN 1 from (f_zero_add 1).symm]
+    exact cx_ofR_div_pos_ne_zero 0 3
+  · rw [choiVecN_normSq_2]; exact cx_ofR_div_pos_ne_zero 1 2
+
+/-- Explicit linear independence of the 3 Choi vectors `vec(M_0), vec(M_1), vec(M_2)`. -/
+theorem choiVecM_linear_independent (p : Sqrt23 R) :
+    ∀ c : Fin 3 → Cx R,
+      (∀ k : Fin 9, sumFinCx 3 (fun j => c j * vecMat3 (M_kraus p j) k) = 0) →
+      ∀ j : Fin 3, c j = 0 :=
+  ortho3_linear_independent (fun j => vecMat3 (M_kraus p j))
+    (choiVecM_orthogonal p) (choiVecM_nonzero p)
+
+/-- Explicit linear independence of the 3 Choi vectors `vec(N_0), vec(N_1), vec(N_2)`. -/
+theorem choiVecN_linear_independent (p : Sqrt23 R) :
+    ∀ c : Fin 3 → Cx R,
+      (∀ k : Fin 9, sumFinCx 3 (fun i => c i * vecMat3 (N_kraus p i) k) = 0) →
+      ∀ i : Fin 3, c i = 0 :=
+  ortho3_linear_independent (fun i => vecMat3 (N_kraus p i))
+    (choiVecN_orthogonal p) (choiVecN_nonzero p)
+
+/-- The canonical Choi–Jamiołkowski matrix `(Φ ⊗ I)(∑_{r,s} |r⟩⟨s| ⊗ |r⟩⟨s|)` indexed on
+    `Fin 9` via `a = 3 * i + r`, i.e., `C_{3i+r, 3j+s} = Φ(|r⟩⟨s|)_{i, j}`. -/
+def choiMatrix (Φ : Mat 3 3 R → Mat 3 3 R) : Mat 9 9 R :=
+  fun a b =>
+    Φ (matUnit ⟨a.val % 3, Nat.mod_lt _ (by decide)⟩
+               ⟨b.val % 3, Nat.mod_lt _ (by decide)⟩)
+      ⟨a.val / 3, by omega⟩ ⟨b.val / 3, by omega⟩
+
+/-- For any 3-Kraus qutrit channel `Φ = krausApply K`, its Choi–Jamiołkowski matrix
+    equals `choiFromKraus K = ∑ t, |vec(K_t)⟩⟨vec(K_t)|`. -/
+theorem choiFromKraus_eq_choiMatrix (K : Fin 3 → Mat 3 3 R) :
+    choiFromKraus K = choiMatrix (krausApply K) := by
+  funext a b
+  simp only [choiFromKraus, choiMatrix, krausApply, vecMat3, matMul, matDag]
+  congr 1; funext t
+  let r : Fin 3 := ⟨a.val % 3, Nat.mod_lt _ (by decide)⟩
+  let s : Fin 3 := ⟨b.val % 3, Nat.mod_lt _ (by decide)⟩
+  let i : Fin 3 := ⟨a.val / 3, by omega⟩
+  let j : Fin 3 := ⟨b.val / 3, by omega⟩
+  have houter : sumFinCx 3 (fun v => sumFinCx 3 (fun u => K t i u * matUnit r s u v) * Cx.conj (K t j v)) =
+      K t i r * Cx.conj (K t j s) := by
+    have hhs : sumFinCx 3 (fun u => K t i u * matUnit r s u s) = K t i r := by
+      have hss := sumFinCx_single (fun u => K t i u * matUnit r s u s) r (fun u hu => by
+        simp [matUnit, hu, Cx.mul_zero])
+      simpa [matUnit, Cx.mul_one] using hss
+    have hfn : (fun v => sumFinCx 3 (fun u => K t i u * matUnit r s u v) * Cx.conj (K t j v)) =
+        (fun v => if v = s then K t i r * Cx.conj (K t j s) else 0) := by
+      funext v
+      by_cases hv : v = s
+      · subst hv; simp [hhs]
+      · simp only [hv, ↓reduceIte]
+        have h0 : (fun u => K t i u * matUnit r s u v) = (fun _ => (0 : Cx R)) := by
+          funext u; simp [matUnit, hv, Cx.mul_zero]
+        rw [h0, sumFinCx_zero, Cx.zero_mul]
+    rw [hfn]
+    have hfin := sumFinCx_single (fun v => if v = s then K t i r * Cx.conj (K t j s) else 0) s
+      (fun v hv => by simp [hv])
+    simpa using hfin
+  exact houter.symm
+
+theorem choiFromKraus_M_eq_choiMatrix (p : Sqrt23 R) :
+    choiFromKraus (M_kraus p) = choiMatrix (channelM p) :=
+  choiFromKraus_eq_choiMatrix (M_kraus p)
+
+theorem choiFromKraus_N_eq_choiMatrix (p : Sqrt23 R) :
+    choiFromKraus (N_kraus p) = choiMatrix (channelN p) :=
+  choiFromKraus_eq_choiMatrix (N_kraus p)
+
+/-- Matrix-vector multiplication `Mat m n R → (Fin n → Cx R) → (Fin m → Cx R)`. -/
+def matMulVec {m n : Nat} (A : Mat m n R) (x : Fin n → Cx R) : Fin m → Cx R :=
+  fun a => sumFinCx n (fun b => A a b * x b)
+
+/-- Linear combination of 3 vectors in `Fin n → Cx R`. -/
+def vecSum3 {n : Nat} (c : Fin 3 → Cx R) (u : Fin 3 → Fin n → Cx R) : Fin n → Cx R :=
+  fun a => sumFinCx 3 (fun j => c j * u j a)
+
+/-- Linear independence of 3 vectors in `Fin n → Cx R`. -/
+def LinIndep3 {n : Nat} (u : Fin 3 → Fin n → Cx R) : Prop :=
+  ∀ c : Fin 3 → Cx R, vecSum3 c u = (fun _ => 0) → ∀ j : Fin 3, c j = 0
+
+/-- Linear independence of 4 vectors in `Fin n → Cx R`. -/
+def LinIndep4 {n : Nat} (w : Fin 4 → Fin n → Cx R) : Prop :=
+  ∀ c : Fin 4 → Cx R, (fun a => sumFinCx 4 (fun k => c k * w k a)) = (fun _ => 0) →
+    ∀ k : Fin 4, c k = 0
+
+/-- Exact rank 3: the column space of `A` admits a 3-element linearly independent
+    spanning basis AND no 4 vectors in the column space of `A` are linearly independent. -/
+def HasExactRank3 {m n : Nat} (A : Mat m n R) : Prop :=
+  (∃ u : Fin 3 → Fin m → Cx R,
+      LinIndep3 u ∧
+      (∀ x : Fin n → Cx R, ∃ c : Fin 3 → Cx R, matMulVec A x = vecSum3 c u) ∧
+      (∀ j : Fin 3, ∃ x : Fin n → Cx R, matMulVec A x = u j)) ∧
+  (¬ ∃ w : Fin 4 → Fin m → Cx R,
+      LinIndep4 w ∧ ∀ k : Fin 4, ∃ x : Fin n → Cx R, matMulVec A x = w k)
+
+private theorem cx_one_ne_zero : (1 : Cx R) ≠ 0 := by
+  intro h
+  have h1 := congrArg Cx.re h
+  change (1 : R) = 0 at h1
+  exact ((f_lt_iff_le_not_le (0 : R) 1).mp OrdField.zero_lt_one).2
+    (by rw [h1]; exact f_le_refl 0)
+
+private theorem cx_mul_inv_self {c : Cx R} (hc : c ≠ 0) :
+    c * Cx.ofR (1 / (c.re * c.re + c.im * c.im)) * Cx.conj c = 1 := by
+  have hnorm : c.re * c.re + c.im * c.im ≠ 0 := by
+    intro h0
+    have : c = 0 := by
+      by_cases hre : c.re = 0
+      · by_cases him : c.im = 0
+        · exact Cx.ext hre him
+        · have h1 : (c.im * c.im) * ((1 / c.im) * (1 / c.im)) = 1 := by
+            rw [f_mul_assoc, ← f_mul_assoc c.im (1 / c.im), f_mul_inv_cancel him, f_one_mul,
+                f_mul_inv_cancel him]
+          rw [hre, f_zero_mul, f_zero_add] at h0
+          rw [h0, f_zero_mul] at h1
+          have hlt := (f_lt_iff_le_not_le (0 : R) 1).mp OrdField.zero_lt_one
+          rw [← h1] at hlt
+          exact absurd (f_le_refl (0 : R)) hlt.2
+      · have hle : c.re * c.re ≤ 0 := by
+          have h1 := f_add_le_add_left (c.re * c.re) (f_sq_nonneg c.im)
+          rwa [f_add_zero, h0] at h1
+        have h1 : (c.re * c.re) * ((1 / c.re) * (1 / c.re)) = 1 := by
+          rw [f_mul_assoc, ← f_mul_assoc c.re (1 / c.re), f_mul_inv_cancel hre, f_one_mul,
+              f_mul_inv_cancel hre]
+        have hneg : 0 ≤ -(c.re * c.re) := by
+          have := f_add_le_add_left (-(c.re * c.re)) hle
+          rwa [f_neg_add, f_add_zero] at this
+        have hmul' := f_mul_nonneg hneg (f_sq_nonneg (1 / c.re))
+        rw [f_neg_mul, h1] at hmul'
+        have hnot := f_neg_ofN_succ_not_nonneg (R := R) 0
+        rw [show (ofN 1 : R) = 1 from f_zero_add 1] at hnot
+        exact absurd hmul' hnot
+    exact hc this
+  have hcc : Cx.conj c * c = Cx.ofR (c.re * c.re + c.im * c.im) := by
+    ext
+    · change c.re * c.re - (-c.im) * c.im = c.re * c.re + c.im * c.im
+      rw [f_neg_mul, f_sub_eq_add_neg, f_neg_neg]
+    · change c.re * c.im + (-c.im) * c.re = 0
+      rw [f_neg_mul, f_mul_comm c.im c.re, f_add_neg]
+  calc c * Cx.ofR (1 / (c.re * c.re + c.im * c.im)) * Cx.conj c
+      = (c * Cx.ofR (1 / (c.re * c.re + c.im * c.im))) * Cx.conj c := rfl
+    _ = Cx.conj c * (c * Cx.ofR (1 / (c.re * c.re + c.im * c.im))) :=
+          Cx.mul_comm _ (Cx.conj c)
+    _ = (Cx.conj c * c) * Cx.ofR (1 / (c.re * c.re + c.im * c.im)) :=
+          (Cx.mul_assoc _ _ _).symm
+    _ = Cx.ofR ((c.re * c.re + c.im * c.im) * (1 / (c.re * c.re + c.im * c.im))) := by
+          rw [hcc, Cx.ofR_mul]
+    _ = 1 := by rw [f_mul_inv_cancel hnorm]; rfl
+
+private theorem cx_exists_inv {c : Cx R} (hc : c ≠ 0) : ∃ d : Cx R, c * d = 1 :=
+  ⟨Cx.ofR (1 / (c.re * c.re + c.im * c.im)) * Cx.conj c,
+    by rw [← Cx.mul_assoc]; exact cx_mul_inv_self hc⟩
+
+private theorem cx_mul_ne_zero {a b : Cx R} (ha : a ≠ 0) (hb : b ≠ 0) : a * b ≠ 0 := by
+  intro h
+  rcases cx_exists_inv hb with ⟨bi, hbi⟩
+  exact ha (by calc a = a * 1 := (Cx.mul_one _).symm
+    _ = a * (b * bi) := by rw [hbi]
+    _ = (a * b) * bi := (Cx.mul_assoc _ _ _).symm
+    _ = 0 := by rw [h, Cx.zero_mul])
+
+private def skipFin {m : Nat} (r : Fin (m + 1)) (i : Fin m) : Fin (m + 1) :=
+  if i.val < r.val then ⟨i.val, by omega⟩ else ⟨i.val + 1, by omega⟩
+
+private theorem skipFin_ne {m : Nat} (r : Fin (m + 1)) (i : Fin m) : skipFin r i ≠ r := by
+  have hr := r.isLt
+  have hi := i.isLt
+  simp only [skipFin]
+  by_cases hlt : i.val < r.val
+  · simp only [hlt, ↓reduceIte]; intro h; have hv := congrArg Fin.val h; change i.val = r.val at hv; omega
+  · simp only [hlt, ↓reduceIte]; intro h; have hv := congrArg Fin.val h; change i.val + 1 = r.val at hv; omega
+
+private theorem skipFin_inj {m : Nat} (r : Fin (m + 1)) {i j : Fin m}
+    (h : skipFin r i = skipFin r j) : i = j := by
+  have hr := r.isLt
+  have hi := i.isLt
+  have hj := j.isLt
+  simp only [skipFin] at h
+  by_cases h1 : i.val < r.val <;> by_cases h2 : j.val < r.val
+  · simp only [h1, h2, ↓reduceIte] at h; have hv := congrArg Fin.val h; change i.val = j.val at hv; exact Fin.ext hv
+  · simp only [h1, h2, ↓reduceIte] at h; have hv := congrArg Fin.val h; change i.val = j.val + 1 at hv; omega
+  · simp only [h1, h2, ↓reduceIte] at h; have hv := congrArg Fin.val h; change i.val + 1 = j.val at hv; omega
+  · simp only [h1, h2, ↓reduceIte] at h; have hv := congrArg Fin.val h; change i.val + 1 = j.val + 1 at hv; exact Fin.ext (by omega)
+
+private theorem cx_neg_zero : -(0 : Cx R) = 0 := by
+  ext <;> exact f_neg_zero
+
+private theorem cx_neg_add (z : Cx R) : -z + z = 0 := by
+  rw [Cx.add_comm, Cx.add_neg]
+
+private theorem cx_neg_add_distrib (z w : Cx R) : -(z + w) = -z + -w := by
+  ext <;> exact f_neg_add_distrib _ _
+
+private theorem cx_sub_eq_add_neg (z w : Cx R) : z - w = z + -w := rfl
+
+private theorem sumFinCx_neg (n : Nat) (f : Fin n → Cx R) :
+    sumFinCx n (fun i => -f i) = -sumFinCx n f := by
+  induction n with
+  | zero => simp [sumFinCx, cx_neg_zero]
+  | succ k ih =>
+    simp only [sumFinCx, ih]
+    exact (cx_neg_add_distrib _ _).symm
+
+private theorem sumFinCx_extract {m : Nat} (r : Fin (m + 1)) (f : Fin (m + 1) → Cx R) :
+    sumFinCx (m + 1) f = f r + sumFinCx m (fun i => f (skipFin r i)) := by
+  induction m with
+  | zero =>
+    have hr0 : r = 0 := Fin.ext (by omega)
+    subst hr0
+    simp [sumFinCx, Cx.zero_add, Cx.add_zero]
+  | succ k ih =>
+    by_cases hlast : r = Fin.last (k + 1)
+    · subst hlast
+      rw [sumFinCx]
+      have hcast : (fun i : Fin (k + 1) => f (skipFin (Fin.last (k + 1)) i)) =
+          (fun i : Fin (k + 1) => f i.castSucc) := by
+        funext i
+        have hi : i.val < (Fin.last (k + 1)).val := i.isLt
+        simp [skipFin, hi]; rfl
+      rw [hcast, Cx.add_comm]
+    · have hklt : r.val < k + 1 := by
+        have := r.isLt
+        have hne : r.val ≠ k + 1 := fun hv => hlast (Fin.ext hv)
+        omega
+      let r' : Fin (k + 1) := ⟨r.val, hklt⟩
+      have hrc : r'.castSucc = r := Fin.ext rfl
+      have hih := ih r' (fun i => f i.castSucc)
+      have hskip_cast : (fun i : Fin k => f (skipFin r' i).castSucc) =
+          (fun i : Fin k => f (skipFin r i.castSucc)) := by
+        funext i
+        simp only [skipFin]
+        by_cases hlt : i.val < r'.val
+        · have hlt' : i.castSucc.val < r.val := hlt
+          simp only [hlt, hlt', ↓reduceIte]; rfl
+        · have hnot' : ¬ (i.castSucc.val < r.val) := hlt
+          simp only [hlt, hnot', ↓reduceIte]; rfl
+      have hskip_last : skipFin r (Fin.last k) = Fin.last (k + 1) := by
+        simp only [skipFin]
+        have hnot : ¬ ((Fin.last k).val < r.val) := by
+          change ¬ (k < r.val); omega
+        simp only [hnot, ↓reduceIte]
+        exact Fin.ext (by change k + 1 = (Fin.last (k + 1)).val; simp)
+      calc sumFinCx (k + 2) f
+          = sumFinCx (k + 1) (fun i => f i.castSucc) + f (Fin.last (k + 1)) := rfl
+        _ = (f r'.castSucc + sumFinCx k (fun i => f (skipFin r' i).castSucc)) +
+              f (Fin.last (k + 1)) := by rw [hih]
+        _ = f r + (sumFinCx k (fun i => f (skipFin r i.castSucc)) +
+              f (skipFin r (Fin.last k))) := by
+            rw [hrc, hskip_cast, hskip_last, Cx.add_assoc]
+        _ = f r + sumFinCx (k + 1) (fun i => f (skipFin r i)) := rfl
+
+/-- Every `(n + 1) × n` matrix over `Cx R` has a nontrivial right-kernel vector in `Fin (n + 1) → Cx R`. -/
+private theorem cx_null_tall :
+    ∀ (n : Nat) (M : Fin (n + 1) → Fin n → Cx R),
+      ∃ c : Fin (n + 1) → Cx R, (∃ i : Fin (n + 1), c i ≠ 0) ∧
+        ∀ j : Fin n, sumFinCx (n + 1) (fun i => c i * M i j) = 0 := by
+  intro n
+  induction n with
+  | zero =>
+    intro _
+    exact ⟨fun _ => 1, ⟨0, cx_one_ne_zero⟩, fun j => Fin.elim0 j⟩
+  | succ m ih =>
+    intro M
+    by_cases hall : ∀ i : Fin (m + 2), M i 0 = 0
+    · let M' : Fin (m + 1) → Fin m → Cx R := fun i j => M i.castSucc j.succ
+      rcases ih M' with ⟨d, ⟨i₀, hi₀⟩, hcols⟩
+      let c : Fin (m + 2) → Cx R := fun i =>
+        if h : i.val < m + 1 then d ⟨i.val, h⟩ else 0
+      refine ⟨c, ⟨i₀.castSucc, ?_⟩, ?_⟩
+      · have hlt : i₀.castSucc.val < m + 1 := i₀.isLt
+        simpa [c, hlt] using hi₀
+      · intro j
+        by_cases hj : j = 0
+        · subst hj
+          have h0 : (fun i => c i * M i 0) = fun _ => 0 := by
+            funext i; rw [hall i, Cx.mul_zero]
+          rw [h0, sumFinCx_zero]
+        · have hjpos : 0 < j.val := by
+            have h0 : j.val ≠ 0 := fun hv => hj (Fin.ext hv)
+            omega
+          let j' : Fin m := ⟨j.val - 1, by have := j.isLt; omega⟩
+          have hj_eq : j'.succ = j := Fin.ext (by change (j.val - 1) + 1 = j.val; omega)
+          rw [← hj_eq]
+          rw [sumFinCx]
+          have hlast : c (Fin.last (m + 1)) * M (Fin.last (m + 1)) j'.succ = 0 := by
+            simp [c, Cx.zero_mul]
+          have hcast : (fun i : Fin (m + 1) => c i.castSucc * M i.castSucc j'.succ) =
+              (fun i : Fin (m + 1) => d i * M' i j') := by
+            funext i
+            have hlt : i.castSucc.val < m + 1 := i.isLt
+            simp [c, M', hlt]
+          rw [hlast, Cx.add_zero]
+          have heqc : (sumFinCx (m + 1) fun i : Fin (m + 1) => c i.castSucc * M i.castSucc j'.succ) =
+              sumFinCx (m + 1) (fun i => d i * M' i j') := by rw [hcast]
+          rw [heqc]
+          exact hcols j'
+    · have hex : ∃ r : Fin (m + 2), M r 0 ≠ 0 := by
+        apply Classical.byContradiction
+        intro hno
+        exact hall (fun i => Classical.byContradiction (fun hne => hno ⟨i, hne⟩))
+      rcases hex with ⟨r, hMr⟩
+      let M' : Fin (m + 1) → Fin m → Cx R := fun i j =>
+        M r 0 * M (skipFin r i) j.succ - M (skipFin r i) 0 * M r j.succ
+      rcases ih M' with ⟨d, ⟨i₀, hi₀⟩, hcols⟩
+      let c : Fin (m + 2) → Cx R := fun t =>
+        if _ : t = r then -sumFinCx (m + 1) (fun i => d i * M (skipFin r i) 0)
+        else
+          let i : Fin (m + 1) :=
+            if _ : t.val < r.val then ⟨t.val, by omega⟩ else ⟨t.val - 1, by omega⟩
+          d i * M r 0
+      have hcr : c r = -sumFinCx (m + 1) (fun i => d i * M (skipFin r i) 0) := by simp [c]
+      have hcs : ∀ i : Fin (m + 1), c (skipFin r i) = d i * M r 0 := by
+        intro i
+        have hi := i.isLt
+        have hr := r.isLt
+        have hne : skipFin r i ≠ r := skipFin_ne r i
+        simp only [c, hne, ↓reduceDIte]
+        simp only [skipFin]
+        by_cases hlt : i.val < r.val
+        · have hlt' : i.val < r.val := hlt
+          simp only [hlt', ↓reduceIte, ↓reduceDIte]
+        · have hnot : ¬ (i.val + 1 < r.val) := by omega
+          simp only [hlt, hnot, ↓reduceIte, ↓reduceDIte]
+          exact congrArg (fun k => d k * M r 0) (Fin.ext (by change (i.val + 1) - 1 = i.val; omega))
+      refine ⟨c, ⟨skipFin r i₀, ?_⟩, ?_⟩
+      · rw [hcs i₀]; exact cx_mul_ne_zero hi₀ hMr
+      · intro j
+        rw [sumFinCx_extract r (fun t => c t * M t j)]
+        have hrest : (fun i : Fin (m + 1) => c (skipFin r i) * M (skipFin r i) j) =
+            (fun i => (d i * M r 0) * M (skipFin r i) j) := by
+          funext i; rw [hcs i]
+        rw [hrest, hcr]
+        by_cases hj : j = 0
+        · subst hj
+          have h1 : (fun i => (d i * M r 0) * M (skipFin r i) 0) =
+              (fun i => (d i * M (skipFin r i) 0) * M r 0) := by
+            funext i; rw [Cx.mul_assoc, Cx.mul_comm (M r 0) (M (skipFin r i) 0), ← Cx.mul_assoc]
+          rw [h1, sumFinCx_mul_right, Cx.neg_mul, cx_neg_add]
+        · have hjpos : 0 < j.val := by
+            have h0 : j.val ≠ 0 := fun hv => hj (Fin.ext hv)
+            omega
+          let j' : Fin m := ⟨j.val - 1, by have := j.isLt; omega⟩
+          have hj_eq : j'.succ = j := Fin.ext (by change (j.val - 1) + 1 = j.val; omega)
+          rw [← hj_eq]
+          have hterm : ∀ i : Fin (m + 1),
+              d i * M' i j' =
+                (d i * M r 0) * M (skipFin r i) j'.succ +
+                -( (d i * M (skipFin r i) 0) * M r j'.succ ) := fun i => by
+            simp only [M', cx_sub_eq_add_neg, Cx.left_distrib, Cx.mul_neg, Cx.mul_assoc]
+          have hsum_eq : sumFinCx (m + 1) (fun i => d i * M' i j') =
+              sumFinCx (m + 1) (fun i => (d i * M r 0) * M (skipFin r i) j'.succ) +
+              -(sumFinCx (m + 1) (fun i => (d i * M (skipFin r i) 0) * M r j'.succ)) := by
+            have hfn : (fun i => d i * M' i j') =
+                (fun i => (d i * M r 0) * M (skipFin r i) j'.succ +
+                  -( (d i * M (skipFin r i) 0) * M r j'.succ )) := funext hterm
+            rw [hfn, sumFinCx_add, sumFinCx_neg]
+          have hhead : -sumFinCx (m + 1) (fun i => d i * M (skipFin r i) 0) * M r j'.succ =
+              -(sumFinCx (m + 1) (fun i => (d i * M (skipFin r i) 0) * M r j'.succ)) := by
+            rw [Cx.neg_mul, sumFinCx_mul_right]
+          rw [hhead, Cx.add_comm, ← hsum_eq, hcols j']
+
+/-- No 4 vectors in the column span of 3 vectors can be linearly independent. -/
+private theorem span3_no_four_linIndep (u : Fin 3 → Fin 9 → Cx R)
+    (w : Fin 4 → Fin 9 → Cx R)
+    (hw : ∀ k : Fin 4, ∃ coeff : Fin 3 → Cx R, w k = vecSum3 coeff u) :
+    ¬ LinIndep4 w := by
+  intro hlin
+  -- Choose coefficients `A : Fin 4 → Fin 3 → Cx R` representing `w k` in basis `u`
+  have hchoice : ∃ A : Fin 4 → Fin 3 → Cx R, ∀ k : Fin 4, w k = vecSum3 (A k) u :=
+    ⟨fun k => Classical.choose (hw k), fun k => Classical.choose_spec (hw k)⟩
+  rcases hchoice with ⟨A, hA⟩
+  rcases cx_null_tall 3 A with ⟨c, ⟨k₀, hk₀⟩, hcA⟩
+  have hsum : (fun a => sumFinCx 4 (fun k => c k * w k a)) = (fun _ => 0) := by
+    funext a
+    have h1 : (fun k => c k * w k a) = (fun k => sumFinCx 3 (fun j => (c k * A k j) * u j a)) := by
+      funext k
+      rw [hA k]
+      simp only [vecSum3, ← sumFinCx_mul_left]
+      congr 1; funext j; exact (Cx.mul_assoc _ _ _).symm
+    rw [h1, sumFinCx_swap]
+    have h2 : (fun j => sumFinCx 4 (fun k => (c k * A k j) * u j a)) = (fun _ => 0) := by
+      funext j
+      rw [sumFinCx_mul_right, hcA j, Cx.zero_mul]
+    rw [h2, sumFinCx_zero]
+  exact hk₀ (hlin c hsum k₀)
+
+private theorem choiFromKraus_eigenvector (K : Fin 3 → Mat 3 3 R)
+    (hortho : ∀ i j : Fin 3, i ≠ j → vecDot (vecMat3 (K i)) (vecMat3 (K j)) = 0)
+    (j : Fin 3) :
+    matMulVec (choiFromKraus K) (vecMat3 (K j)) =
+      fun a => vecDot (vecMat3 (K j)) (vecMat3 (K j)) * vecMat3 (K j) a := by
+  let u : Fin 3 → Fin 9 → Cx R := fun t => vecMat3 (K t)
+  funext a
+  simp only [matMulVec, choiFromKraus]
+  have h1 : (fun b => sumFinCx 3 (fun t => u t a * Cx.conj (u t b)) * u j b) =
+      (fun b => sumFinCx 3 (fun t => u t a * (Cx.conj (u t b) * u j b))) := by
+    funext b
+    rw [← sumFinCx_mul_right]
+    congr 1; funext t; exact Cx.mul_assoc _ _ _
+  rw [h1, sumFinCx_swap]
+  have h2 : (fun t => sumFinCx 9 (fun b => u t a * (Cx.conj (u t b) * u j b))) =
+      (fun t => if t = j then vecDot (u j) (u j) * u j a else 0) := by
+    funext t
+    rw [sumFinCx_mul_left]
+    by_cases ht : t = j
+    · subst ht; simp only [↓reduceIte, vecDot, Cx.mul_comm]
+    · simp only [ht, ↓reduceIte]
+      have hd : vecDot (u t) (u j) = 0 := hortho t j ht
+      simp only [vecDot] at hd
+      rw [hd, Cx.mul_zero]
+  rw [h2]
+  have hs := sumFinCx_single (fun t => if t = j then vecDot (u j) (u j) * u j a else 0) j
+    (fun t ht => by simp [ht])
+  simpa using hs
+
+/-- General exact rank 3 theorem for `choiFromKraus K` whenever the 3 Kraus vectors
+    are pairwise orthogonal and nonzero. -/
+theorem choiFromKraus_rank_eq_three (K : Fin 3 → Mat 3 3 R)
+    (hortho : ∀ i j : Fin 3, i ≠ j → vecDot (vecMat3 (K i)) (vecMat3 (K j)) = 0)
+    (hnz : ∀ j : Fin 3, vecDot (vecMat3 (K j)) (vecMat3 (K j)) ≠ 0) :
+    HasExactRank3 (choiFromKraus K) := by
+  let u : Fin 3 → Fin 9 → Cx R := fun j => vecMat3 (K j)
+  have hli : LinIndep3 u := fun c hc j =>
+    ortho3_linear_independent u hortho hnz c (fun a => congrFun hc a) j
+  have heig : ∀ j : Fin 3, matMulVec (choiFromKraus K) (u j) =
+      fun a => vecDot (u j) (u j) * u j a :=
+    choiFromKraus_eigenvector K hortho
+  refine ⟨⟨u, hli, ?_, ?_⟩, ?_⟩
+  · intro x
+    refine ⟨fun j => vecDot (u j) x, ?_⟩
+    funext a
+    simp only [matMulVec, vecSum3, choiFromKraus]
+    have h1 : (fun b => sumFinCx 3 (fun t => u t a * Cx.conj (u t b)) * x b) =
+        (fun b => sumFinCx 3 (fun t => u t a * (Cx.conj (u t b) * x b))) := by
+      funext b; rw [← sumFinCx_mul_right]; congr 1; funext t; exact Cx.mul_assoc _ _ _
+    rw [h1, sumFinCx_swap]
+    congr 1; funext j
+    rw [sumFinCx_mul_left, Cx.mul_comm (u j a)]
+    rfl
+  · intro j
+    rcases cx_exists_inv (hnz j) with ⟨invn, hinvn⟩
+    refine ⟨fun b => invn * u j b, ?_⟩
+    funext a
+    simp only [matMulVec]
+    have hlin_vec : (fun b => choiFromKraus K a b * (invn * u j b)) =
+        (fun b => invn * (choiFromKraus K a b * u j b)) := by
+      funext b; rw [← Cx.mul_assoc, Cx.mul_comm (choiFromKraus K a b) invn, Cx.mul_assoc]
+    rw [hlin_vec, sumFinCx_mul_left]
+    have hmat := congrFun (heig j) a
+    change sumFinCx 9 (fun b => choiFromKraus K a b * u j b) = vecDot (u j) (u j) * u j a at hmat
+    rw [hmat, ← Cx.mul_assoc, Cx.mul_comm invn (vecDot (u j) (u j)), hinvn, Cx.one_mul]
+  · rintro ⟨w, hlin4, hrange⟩
+    exact span3_no_four_linIndep u w (fun k => by
+      rcases hrange k with ⟨x, hx⟩
+      refine ⟨fun j => vecDot (u j) x, ?_⟩
+      rw [← hx]
+      funext a
+      simp only [matMulVec, vecSum3, choiFromKraus]
+      have h1 : (fun b => sumFinCx 3 (fun t => u t a * Cx.conj (u t b)) * x b) =
+          (fun b => sumFinCx 3 (fun t => u t a * (Cx.conj (u t b) * x b))) := by
+        funext b; rw [← sumFinCx_mul_right]; congr 1; funext t; exact Cx.mul_assoc _ _ _
+      rw [h1, sumFinCx_swap]
+      congr 1; funext j
+      rw [sumFinCx_mul_left, Cx.mul_comm (u j a)]
+      rfl) hlin4
+
+/-- Exact Choi eigenvectors for `channelM p` (`λ₀ = 23/12, λ₁ = 3/4, λ₂ = 1/3`). -/
+theorem choiM_eigenvectors (p : Sqrt23 R) :
+    matMulVec (choiMatrix (channelM p)) (vecMat3 (M_kraus p 0)) =
+      (fun a => Cx.ofR (ofN 23 / ofN 12) * vecMat3 (M_kraus p 0) a) ∧
+    matMulVec (choiMatrix (channelM p)) (vecMat3 (M_kraus p 1)) =
+      (fun a => Cx.ofR (ofN 3 / ofN 4) * vecMat3 (M_kraus p 1) a) ∧
+    matMulVec (choiMatrix (channelM p)) (vecMat3 (M_kraus p 2)) =
+      (fun a => Cx.ofR (1 / ofN 3) * vecMat3 (M_kraus p 2) a) := by
+  rw [← choiFromKraus_M_eq_choiMatrix p]
+  refine ⟨?_, ?_, ?_⟩
+  · have h := choiFromKraus_eigenvector (M_kraus p) (choiVecM_orthogonal p) 0
+    rwa [choiVecM_normSq_0] at h
+  · have h := choiFromKraus_eigenvector (M_kraus p) (choiVecM_orthogonal p) 1
+    rwa [choiVecM_normSq_1] at h
+  · have h := choiFromKraus_eigenvector (M_kraus p) (choiVecM_orthogonal p) 2
+    rwa [choiVecM_normSq_2] at h
+
+/-- Exact Choi eigenvectors for `channelN p` (`μ₀ = 25/12, μ₁ = 1/4, μ₂ = 2/3`). -/
+theorem choiN_eigenvectors (p : Sqrt23 R) :
+    matMulVec (choiMatrix (channelN p)) (vecMat3 (N_kraus p 0)) =
+      (fun a => Cx.ofR (ofN 25 / ofN 12) * vecMat3 (N_kraus p 0) a) ∧
+    matMulVec (choiMatrix (channelN p)) (vecMat3 (N_kraus p 1)) =
+      (fun a => Cx.ofR (1 / ofN 4) * vecMat3 (N_kraus p 1) a) ∧
+    matMulVec (choiMatrix (channelN p)) (vecMat3 (N_kraus p 2)) =
+      (fun a => Cx.ofR (ofN 2 / ofN 3) * vecMat3 (N_kraus p 2) a) := by
+  rw [← choiFromKraus_N_eq_choiMatrix p]
+  refine ⟨?_, ?_, ?_⟩
+  · have h := choiFromKraus_eigenvector (N_kraus p) (choiVecN_orthogonal p) 0
+    rwa [choiVecN_normSq_0] at h
+  · have h := choiFromKraus_eigenvector (N_kraus p) (choiVecN_orthogonal p) 1
+    rwa [choiVecN_normSq_1] at h
+  · have h := choiFromKraus_eigenvector (N_kraus p) (choiVecN_orthogonal p) 2
+    rwa [choiVecN_normSq_2] at h
+
+/-- **Exact Choi Rank 3 for `M`**: `choiMatrix (channelM p)` has rank 3. -/
+theorem choiM_rank_eq_three (p : Sqrt23 R) : HasExactRank3 (choiMatrix (channelM p)) := by
+  rw [← choiFromKraus_M_eq_choiMatrix p]
+  exact choiFromKraus_rank_eq_three (M_kraus p) (choiVecM_orthogonal p) (choiVecM_nonzero p)
+
+/-- **Exact Choi Rank 3 for `N`**: `choiMatrix (channelN p)` has rank 3. -/
+theorem choiN_rank_eq_three (p : Sqrt23 R) : HasExactRank3 (choiMatrix (channelN p)) := by
+  rw [← choiFromKraus_N_eq_choiMatrix p]
+  exact choiFromKraus_rank_eq_three (N_kraus p) (choiVecN_orthogonal p) (choiVecN_nonzero p)
+
 end QutritConstruction
+
+/-! ## 9. Explicit Concrete Subfield Instantiation `Q(√2, √3) ⊂ ℝ` & Non-Vacuity -/
+
+section ConcreteRealSubfield
+
+/-- Concrete `OrdField` instance for `Rat` from Lean 4 core (`Init.Data.Rat.Lemmas`). -/
+instance ratOrdField : OrdField Rat where
+  zero := 0
+  one := 1
+  add := (· + ·)
+  neg := (· - ·)
+  negate := (- ·)
+  mul := (· * ·)
+  div := (· / ·)
+  le := (· ≤ ·)
+  lt := (· < ·)
+  add_assoc := Rat.add_assoc
+  add_comm := Rat.add_comm
+  zero_add := Rat.zero_add
+  add_neg := Rat.add_neg_cancel
+  mul_assoc := Rat.mul_assoc
+  mul_comm := Rat.mul_comm
+  one_mul := Rat.one_mul
+  left_distrib := Rat.mul_add
+  mul_inv_cancel := by
+    intro x hx
+    change x * ((1 : Rat) / x) = 1
+    rw [Rat.div_def, Rat.one_mul]
+    exact Rat.mul_inv_cancel x hx
+  div_def := by
+    intro x y
+    change x / y = x * ((1 : Rat) / y)
+    rw [Rat.div_def (1 : Rat) y, Rat.one_mul, Rat.div_def]
+  zero_lt_one := by decide
+  lt_iff_le_not_le := by
+    intro x y
+    constructor
+    · intro hlt
+      exact ⟨Rat.le_of_lt hlt, Rat.not_le.mpr hlt⟩
+    · rintro ⟨_, hnyx⟩
+      exact Rat.not_le.mp hnyx
+  le_refl := fun _ => Rat.le_refl
+  le_trans := Rat.le_trans
+  le_total := fun _ _ => Rat.le_total
+  add_le_add_left := fun {_ _} z h => Rat.add_le_add_left.mpr h
+  mul_nonneg := Rat.mul_nonneg
+  sub_def := Rat.sub_eq_add_neg
+
+/- Helper ordered-field properties derived cleanly from `OrdField F`. -/
+section OrdFieldExtras
+variable {F : Type} [OrdField F]
+
+theorem f_mul4_swap (a b c d : F) : (a * b) * (c * d) = (a * c) * (b * d) := by
+  calc (a * b) * (c * d)
+      = a * (b * (c * d)) := f_mul_assoc _ _ _
+    _ = a * ((b * c) * d) := by rw [← f_mul_assoc b c d]
+    _ = a * ((c * b) * d) := by rw [f_mul_comm b c]
+    _ = a * (c * (b * d)) := by rw [f_mul_assoc c b d]
+    _ = (a * c) * (b * d) := (f_mul_assoc _ _ _).symm
+
+theorem f_neg_mul_neg (x y : F) : (-x) * (-y) = x * y := by
+  rw [f_neg_mul, f_mul_neg, f_neg_neg]
+
+theorem f_neg_sq (x : F) : (-x) * (-x) = x * x := f_neg_mul_neg x x
+
+theorem f_neg_le_neg {x y : F} (h : x ≤ y) : -y ≤ -x := by
+  have h1 := f_add_le_add_left (-x + -y) h
+  have hl : (-x + -y) + x = -y := by
+    rw [f_add_comm (-x) (-y), f_add_assoc, f_neg_add, f_add_zero]
+  have hr : (-x + -y) + y = -x := by
+    rw [f_add_assoc, f_neg_add, f_add_zero]
+  rwa [hl, hr] at h1
+
+theorem f_le_antisymm {x y : F} (h1 : x ≤ y) (h2 : y ≤ x) : x = y := by
+  let d : F := y + -x
+  have hd1 : (0 : F) ≤ d := by
+    have h := f_add_le_add_left (-x) h1
+    rwa [f_add_comm (-x) x, f_add_neg, f_add_comm (-x) y] at h
+  have hd2 : (0 : F) ≤ -d := by
+    have h := f_add_le_add_left (-y) h2
+    rw [f_add_comm (-y) y, f_add_neg] at h
+    have hneg : -d = -y + x := by
+      simp only [d, f_neg_add_distrib, f_neg_neg]
+    rw [hneg]
+    exact h
+  have hd0 : d = 0 := by
+    apply Classical.byContradiction
+    intro hne
+    have hmul := f_mul_nonneg (f_mul_nonneg hd1 hd2) (f_sq_nonneg (1 / d))
+    have h1eq : (d * -d) * ((1 / d) * (1 / d)) = -(ofN 1 : F) := by
+      calc (d * -d) * ((1 / d) * (1 / d))
+          = -((d * d) * ((1 / d) * (1 / d))) := by rw [f_mul_neg, f_neg_mul]
+        _ = -((d * (1 / d)) * (d * (1 / d))) := by congr 1; exact f_mul4_swap d d (1 / d) (1 / d)
+        _ = -(1 : F) := by rw [f_mul_inv_cancel hne, f_one_mul]
+        _ = -(ofN 1 : F) := by congr 1; exact (f_zero_add 1).symm
+    rw [h1eq] at hmul
+    exact f_neg_ofN_succ_not_nonneg 0 hmul
+  calc x = x + 0 := (f_add_zero x).symm
+    _ = x + d := by rw [hd0]
+    _ = y := by simp only [d]; rw [f_add_comm y (-x), ← f_add_assoc, f_add_neg, f_zero_add]
+
+theorem f_mul_pos {x y : F} (hx : (0 : F) < x) (hy : (0 : F) < y) : (0 : F) < x * y := by
+  have hx' := (f_lt_iff_le_not_le _ _).mp hx
+  have hy' := (f_lt_iff_le_not_le _ _).mp hy
+  have hxne : x ≠ 0 := fun h => hx'.2 (by rw [h]; exact f_le_refl 0)
+  have hyne : y ≠ 0 := fun h => hy'.2 (by rw [h]; exact f_le_refl 0)
+  refine (f_lt_iff_le_not_le _ _).mpr ⟨f_mul_nonneg hx'.1 hy'.1, ?_⟩
+  intro hle
+  have h0 : x * y = 0 := f_le_antisymm hle (f_mul_nonneg hx'.1 hy'.1)
+  have h1 : (1 : F) = 0 := by
+    calc (1 : F) = (x * (1 / x)) * (y * (1 / y)) := by
+            rw [f_mul_inv_cancel hxne, f_mul_inv_cancel hyne, f_one_mul]
+      _ = (x * y) * ((1 / x) * (1 / y)) := by
+            rw [f_mul_assoc, ← f_mul_assoc (1 / x) y, f_mul_comm (1 / x) y,
+                f_mul_assoc y, f_mul_assoc]
+      _ = 0 := by rw [h0, f_zero_mul]
+  exact ((f_lt_iff_le_not_le (0 : F) 1).mp OrdField.zero_lt_one).2
+    (by rw [h1]; exact f_le_refl 0)
+
+theorem f_inv_pos {x : F} (hx : (0 : F) < x) : (0 : F) < 1 / x := by
+  have hx' := (f_lt_iff_le_not_le _ _).mp hx
+  have hxne : x ≠ 0 := fun h => hx'.2 (by rw [h]; exact f_le_refl 0)
+  by_cases hle : (0 : F) ≤ 1 / x
+  · refine (f_lt_iff_le_not_le _ _).mpr ⟨hle, ?_⟩
+    intro hle0
+    have h0 : (1 : F) / x = 0 := f_le_antisymm hle0 hle
+    have h1 : (1 : F) = 0 := by
+      calc (1 : F) = x * (1 / x) := (f_mul_inv_cancel hxne).symm
+        _ = 0 := by rw [h0, f_mul_zero]
+    exact ((f_lt_iff_le_not_le (0 : F) 1).mp OrdField.zero_lt_one).2
+      (by rw [h1]; exact f_le_refl 0)
+  · have hneg : 0 ≤ -(1 / x) := by
+      have h1 := (f_le_total (0 : F) (1 / x)).resolve_left hle
+      have h2 := f_neg_le_neg h1
+      rwa [f_neg_zero] at h2
+    have hmul := f_mul_nonneg hx'.1 hneg
+    rw [f_mul_neg, f_mul_inv_cancel hxne, show (1 : F) = ofN 1 from (f_zero_add 1).symm] at hmul
+    exact absurd hmul (f_neg_ofN_succ_not_nonneg 0)
+
+theorem f_le_of_sq_le_sq {x y : F} (hx : (0 : F) ≤ x) (hy : (0 : F) ≤ y)
+    (h : x * x ≤ y * y) : x ≤ y := by
+  apply Classical.byContradiction
+  intro hn
+  have hyx : y ≤ x := (f_le_total x y).resolve_left hn
+  have hd : (0 : F) < x - y := by
+    refine (f_lt_iff_le_not_le _ _).mpr ⟨?_, ?_⟩
+    · rw [f_sub_eq_add_neg]
+      have := f_add_le_add_left (-y) hyx
+      rwa [f_add_comm (-y) y, f_add_neg, f_add_comm (-y) x] at this
+    · intro hle
+      rw [f_sub_eq_add_neg] at hle
+      have h2 := f_add_le_add_left y hle
+      rw [f_add_zero, f_add_comm x (-y), ← f_add_assoc, f_add_neg, f_zero_add] at h2
+      exact hn h2
+  have hxpos : (0 : F) < x := by
+    refine (f_lt_iff_le_not_le _ _).mpr ⟨hx, ?_⟩
+    intro hle
+    have hx0 : x = 0 := f_le_antisymm hle hx
+    have hy0 : y = 0 := f_le_antisymm (f_le_trans hyx hle) hy
+    exact hn (by rw [hx0, hy0]; exact f_le_refl 0)
+  have h1 : (0 : F) < (x - y) * x := f_mul_pos hd hxpos
+  have h2 : (0 : F) ≤ (x - y) * y := f_mul_nonneg ((f_lt_iff_le_not_le _ _).mp hd).1 hy
+  have h3 : (0 : F) < (x - y) * x + (x - y) * y := by
+    have h1' := (f_lt_iff_le_not_le _ _).mp h1
+    refine (f_lt_iff_le_not_le _ _).mpr ⟨f_add_nonneg h1'.1 h2, ?_⟩
+    intro hle
+    have hneg : (x - y) * x ≤ 0 := by
+      have hup : (x - y) * x ≤ (x - y) * x + (x - y) * y := by
+        have := f_add_le_add_left ((x - y) * x) h2
+        rwa [f_add_zero] at this
+      exact f_le_trans hup hle
+    exact h1'.2 hneg
+  have hdiff : (x - y) * x + (x - y) * y = x * x - y * y := by
+    rw [← f_left_distrib, f_sub_eq_add_neg, f_right_distrib, f_left_distrib, f_left_distrib,
+        f_neg_mul, f_neg_mul, f_sub_eq_add_neg (x * x)]
+    calc (x * x + x * y) + (-(y * x) + -(y * y))
+        = x * x + (x * y + (-(x * y) + -(y * y))) := by rw [f_mul_comm y x, f_add_assoc]
+      _ = x * x + ((x * y + -(x * y)) + -(y * y)) := by
+            congr 1; exact (f_add_assoc (x * y) (-(x * y)) (-(y * y))).symm
+      _ = x * x + -(y * y) := by rw [f_add_neg, f_zero_add]
+  rw [hdiff, f_sub_eq_add_neg] at h3
+  have hlt := (f_lt_iff_le_not_le _ _).mp h3
+  have hle0 : x * x + -(y * y) ≤ 0 := by
+    have := f_add_le_add_left (-(y * y)) h
+    rwa [f_neg_add, f_add_comm (-(y * y))] at this
+  exact hlt.2 hle0
+
+theorem f_sq_cancel_pos {k a b : F} (hk : (0 : F) < k) (h : k * a ≤ k * b) : a ≤ b := by
+  have hinv := f_inv_pos hk
+  have hk0 : k ≠ 0 := fun h0 => ((f_lt_iff_le_not_le _ _).mp hk).2 (by rw [h0]; exact f_le_refl 0)
+  have hmul := f_mul_nonneg ((f_lt_iff_le_not_le _ _).mp hinv).1
+    (by
+      have := f_add_le_add_left (-(k * a)) h
+      rwa [f_neg_add, f_add_comm (-(k * a))] at this : (0 : F) ≤ k * b + -(k * a))
+  have hl : (1 / k) * (k * b + -(k * a)) = b + -a := by
+    rw [f_left_distrib, f_mul_neg, ← f_mul_assoc, ← f_mul_assoc,
+        f_mul_comm (1 / k) k, f_mul_inv_cancel hk0, f_one_mul, f_one_mul]
+  rw [hl] at hmul
+  have h2 := f_add_le_add_left a hmul
+  rwa [f_add_zero, f_add_comm b (-a), ← f_add_assoc, f_add_neg, f_zero_add] at h2
+
+end OrdFieldExtras
+
+/-- Quadratic ordered field extension `F(√k)` represented as pairs `(fst, snd) : F × F`
+    encoding `fst + snd * √k`. -/
+structure QuadExt (F : Type) (k : F) where
+  fst : F
+  snd : F
+
+namespace QuadExt
+section Ops
+variable {F : Type} [OrdField F] {k : F}
+
+theorem ext {x y : QuadExt F k} (h1 : x.fst = y.fst) (h2 : x.snd = y.snd) : x = y := by
+  cases x; cases y; cases h1; cases h2; rfl
+
+def qZero : QuadExt F k := ⟨0, 0⟩
+def qOne : QuadExt F k := ⟨1, 0⟩
+def qAdd (x y : QuadExt F k) : QuadExt F k := ⟨x.fst + y.fst, x.snd + y.snd⟩
+def qNeg (x : QuadExt F k) : QuadExt F k := ⟨-x.fst, -x.snd⟩
+def qSub (x y : QuadExt F k) : QuadExt F k := qAdd x (qNeg y)
+def qMul (k : F) (x y : QuadExt F k) : QuadExt F k :=
+  ⟨x.fst * y.fst + k * (x.snd * y.snd), x.fst * y.snd + x.snd * y.fst⟩
+def qDiv (k : F) (x y : QuadExt F k) : QuadExt F k :=
+  let d := y.fst * y.fst - k * (y.snd * y.snd)
+  qMul k x ⟨y.fst / d, -(y.snd / d)⟩
+
+/-- Exact non-negativity predicate `0 ≤ a + b √k` in `F(√k)` for `k > 0`. -/
+def qPos (k : F) (x : QuadExt F k) : Prop :=
+  (0 ≤ x.fst ∧ 0 ≤ x.snd) ∨
+  (0 ≤ x.fst ∧ x.snd ≤ 0 ∧ k * (x.snd * x.snd) ≤ x.fst * x.fst) ∨
+  (x.fst ≤ 0 ∧ 0 ≤ x.snd ∧ x.fst * x.fst ≤ k * (x.snd * x.snd))
+
+def qLe (k : F) (x y : QuadExt F k) : Prop := qPos k (qSub y x)
+def qLt (k : F) (x y : QuadExt F k) : Prop := qLe k x y ∧ ¬ qLe k y x
+
+private theorem qDenom_ne_zero (hnotsq : ∀ u : F, u * u ≠ k) {y : QuadExt F k} (hy : y ≠ qZero) :
+    y.fst * y.fst - k * (y.snd * y.snd) ≠ 0 := by
+  intro hd
+  have heq : y.fst * y.fst = k * (y.snd * y.snd) := by
+    rw [f_sub_eq_add_neg] at hd
+    calc y.fst * y.fst
+        = (y.fst * y.fst + -(k * (y.snd * y.snd))) + k * (y.snd * y.snd) := by
+            rw [f_add_assoc, f_neg_add, f_add_zero]
+      _ = k * (y.snd * y.snd) := by rw [hd, f_zero_add]
+  by_cases h2 : y.snd = 0
+  · rw [h2, f_zero_mul, f_mul_zero] at heq
+    by_cases h1 : y.fst = 0
+    · exact hy (ext h1 h2)
+    · have h1eq : (1 : F) = 0 := by
+        calc (1 : F) = (y.fst * (1 / y.fst)) * (y.fst * (1 / y.fst)) := by
+              rw [f_mul_inv_cancel h1, f_one_mul]
+          _ = (y.fst * y.fst) * ((1 / y.fst) * (1 / y.fst)) := by
+              rw [f_mul_assoc, ← f_mul_assoc (1 / y.fst) y.fst, f_mul_comm (1 / y.fst) y.fst,
+                  f_mul_assoc y.fst, f_mul_assoc]
+          _ = 0 := by rw [heq, f_zero_mul]
+      exact ((f_lt_iff_le_not_le (0 : F) 1).mp OrdField.zero_lt_one).2
+        (by rw [h1eq]; exact f_le_refl 0)
+  · have hsq : (y.fst / y.snd) * (y.fst / y.snd) = k := by
+      rw [div_eq_mul_inv]
+      calc (y.fst * (1 / y.snd)) * (y.fst * (1 / y.snd))
+          = (y.fst * y.fst) * ((1 / y.snd) * (1 / y.snd)) := f_mul4_swap _ _ _ _
+        _ = k * ((y.snd * (1 / y.snd)) * (y.snd * (1 / y.snd))) := by
+              rw [heq, f_mul_assoc]
+              congr 1
+              exact f_mul4_swap _ _ _ _
+        _ = k := by rw [f_mul_inv_cancel h2, f_one_mul, f_mul_one]
+    exact hnotsq (y.fst / y.snd) hsq
+
+private theorem qPos_neg_self (x : QuadExt F k) : qPos k x ∨ qPos k (qNeg x) := by
+  by_cases ha : (0 : F) ≤ x.fst <;> by_cases hb : (0 : F) ≤ x.snd
+  · exact Or.inl (Or.inl ⟨ha, hb⟩)
+  · have hb' : x.snd ≤ 0 := (f_le_total 0 x.snd).resolve_left hb
+    have hnb : (0 : F) ≤ -x.snd := by
+      have := f_neg_le_neg hb'; rwa [f_neg_zero] at this
+    rcases f_le_total (k * (x.snd * x.snd)) (x.fst * x.fst) with hle | hle
+    · exact Or.inl (Or.inr (Or.inl ⟨ha, hb', hle⟩))
+    · have hna : -x.fst ≤ 0 := by
+        have := f_neg_le_neg ha; rwa [f_neg_zero] at this
+      have hsq : (-x.fst) * (-x.fst) ≤ k * ((-x.snd) * (-x.snd)) := by
+        rwa [f_neg_sq x.fst, f_neg_sq x.snd]
+      exact Or.inr (Or.inr (Or.inr ⟨hna, hnb, hsq⟩))
+  · have ha' : x.fst ≤ 0 := (f_le_total 0 x.fst).resolve_left ha
+    have hna : (0 : F) ≤ -x.fst := by
+      have := f_neg_le_neg ha'; rwa [f_neg_zero] at this
+    rcases f_le_total (x.fst * x.fst) (k * (x.snd * x.snd)) with hle | hle
+    · exact Or.inl (Or.inr (Or.inr ⟨ha', hb, hle⟩))
+    · have hnb : -x.snd ≤ 0 := by
+        have := f_neg_le_neg hb; rwa [f_neg_zero] at this
+      have hsq : k * ((-x.snd) * (-x.snd)) ≤ (-x.fst) * (-x.fst) := by
+        rwa [f_neg_sq x.fst, f_neg_sq x.snd]
+      exact Or.inr (Or.inr (Or.inl ⟨hna, hnb, hsq⟩))
+  · have ha' : x.fst ≤ 0 := (f_le_total 0 x.fst).resolve_left ha
+    have hb' : x.snd ≤ 0 := (f_le_total 0 x.snd).resolve_left hb
+    have hna : (0 : F) ≤ -x.fst := by have := f_neg_le_neg ha'; rwa [f_neg_zero] at this
+    have hnb : (0 : F) ≤ -x.snd := by have := f_neg_le_neg hb'; rwa [f_neg_zero] at this
+    exact Or.inr (Or.inl ⟨hna, hnb⟩)
+
+private theorem f_add4_swap {F : Type} [OrdField F] (a b c d : F) :
+    (a + b) + (c + d) = (a + c) + (b + d) := by
+  calc (a + b) + (c + d)
+      = a + (b + (c + d)) := f_add_assoc _ _ _
+    _ = a + ((c + d) + b) := by rw [f_add_comm b]
+    _ = a + (c + (d + b)) := by rw [f_add_assoc]
+    _ = (a + c) + (d + b) := (f_add_assoc _ _ _).symm
+    _ = (a + c) + (b + d) := by rw [f_add_comm d b]
+
+private theorem f_add_sq_expand (x y : F) :
+    (x + y) * (x + y) = (x * x + y * y) + (x * y + x * y) := by
+  rw [f_right_distrib, f_left_distrib, f_left_distrib, f_mul_comm y x,
+      f_add_comm (x * y) (y * y), f_add4_swap]
+
+private theorem quad_diff_sq_identity (a b c d : F) :
+    (a * c + k * (b * d)) * (a * c + k * (b * d)) -
+      k * ((a * d + b * c) * (a * d + b * c)) =
+    (a * a - k * (b * b)) * (c * c - k * (d * d)) := by
+  have hL1 : (a * c + k * (b * d)) * (a * c + k * (b * d)) =
+      ((a * a) * (c * c) + k * (k * ((b * b) * (d * d)))) +
+      (k * ((a * b) * (c * d)) + k * ((a * b) * (c * d))) := by
+    rw [f_add_sq_expand]
+    have t1 : (a * c) * (a * c) = (a * a) * (c * c) := f_mul4_swap a c a c
+    have t2 : (k * (b * d)) * (k * (b * d)) = k * (k * ((b * b) * (d * d))) := by
+      rw [f_mul4_swap k (b * d) k (b * d), f_mul4_swap b d b d, f_mul_assoc k k]
+    have t3 : (a * c) * (k * (b * d)) = k * ((a * b) * (c * d)) := by
+      rw [f_mul_comm (a * c) (k * (b * d)), f_mul_assoc k, f_mul4_swap b d a c,
+          f_mul_comm b a, f_mul_comm d c]
+    rw [t1, t2, t3]
+  have hL2 : k * ((a * d + b * c) * (a * d + b * c)) =
+      (k * ((a * a) * (d * d)) + k * ((b * b) * (c * c))) +
+      (k * ((a * b) * (c * d)) + k * ((a * b) * (c * d))) := by
+    rw [f_add_sq_expand]
+    have t1 : (a * d) * (a * d) = (a * a) * (d * d) := f_mul4_swap a d a d
+    have t2 : (b * c) * (b * c) = (b * b) * (c * c) := f_mul4_swap b c b c
+    have t3 : (a * d) * (b * c) = (a * b) * (c * d) := by
+      rw [f_mul4_swap a d b c, f_mul_comm d c]
+    rw [t1, t2, t3, f_left_distrib, f_left_distrib, f_left_distrib]
+  have hR : (a * a - k * (b * b)) * (c * c - k * (d * d)) =
+      ((a * a) * (c * c) + k * (k * ((b * b) * (d * d)))) -
+      (k * ((a * a) * (d * d)) + k * ((b * b) * (c * c))) := by
+    rw [f_sub_eq_add_neg, f_sub_eq_add_neg, f_right_distrib, f_left_distrib, f_left_distrib,
+        f_mul_neg, f_neg_mul, f_neg_mul_neg]
+    have s1 : (a * a) * (k * (d * d)) = k * ((a * a) * (d * d)) := by
+      rw [← f_mul_assoc, f_mul_comm (a * a) k, f_mul_assoc]
+    have s2 : (k * (b * b)) * (c * c) = k * ((b * b) * (c * c)) := f_mul_assoc _ _ _
+    have s3 : (k * (b * b)) * (k * (d * d)) = k * (k * ((b * b) * (d * d))) := by
+      rw [f_mul4_swap k (b * b) k (d * d), f_mul_assoc k]
+    rw [s1, s2, s3, f_add_comm (-(k * ((b * b) * (c * c)))), f_add4_swap,
+        ← f_neg_add_distrib, ← f_sub_eq_add_neg]
+  rw [hL1, hL2, hR, f_sub_eq_add_neg, f_sub_eq_add_neg]
+  let X := (a * a) * (c * c) + k * (k * ((b * b) * (d * d)))
+  let Y := k * ((a * a) * (d * d)) + k * ((b * b) * (c * c))
+  let T := k * ((a * b) * (c * d)) + k * ((a * b) * (c * d))
+  calc (X + T) + -(Y + T)
+      = (X + T) + (-Y + -T) := by rw [f_neg_add_distrib]
+    _ = X + (T + (-Y + -T)) := f_add_assoc _ _ _
+    _ = X + ((-Y + -T) + T) := by rw [f_add_comm T]
+    _ = X + (-Y + (-T + T)) := by congr 1; exact f_add_assoc (-Y) (-T) T
+    _ = X + (-Y + 0) := by rw [f_neg_add]
+    _ = X + -Y := by rw [f_add_zero]
+
+private theorem qAdd_comm (x y : QuadExt F k) : qAdd x y = qAdd y x := by
+  apply ext <;> exact f_add_comm _ _
+
+private theorem qMul_comm (x y : QuadExt F k) : qMul k x y = qMul k y x := by
+  apply ext
+  · change x.fst * y.fst + k * (x.snd * y.snd) = y.fst * x.fst + k * (y.snd * x.snd)
+    rw [f_mul_comm x.fst y.fst, f_mul_comm x.snd y.snd]
+  · change x.fst * y.snd + x.snd * y.fst = y.fst * x.snd + y.snd * x.fst
+    rw [f_mul_comm x.fst y.snd, f_mul_comm x.snd y.fst, f_add_comm]
+
+private theorem f_nonneg_of_neg_nonpos {x : F} (h : x ≤ 0) : (0 : F) ≤ -x := by
+  have h1 := f_neg_le_neg h; rwa [f_neg_zero] at h1
+
+private theorem f_le_of_sub_nonneg {x y : F} (h : (0 : F) ≤ y - x) : x ≤ y := by
+  rw [f_sub_eq_add_neg] at h
+  have h2 := f_add_le_add_left x h
+  rwa [f_add_zero, f_add_comm y (-x), ← f_add_assoc, f_add_neg, f_zero_add] at h2
+
+private theorem f_sub_nonneg_of_le {x y : F} (h : x ≤ y) : (0 : F) ≤ y - x := by
+  rw [f_sub_eq_add_neg]
+  have h2 := f_add_le_add_left (-x) h
+  rwa [f_add_comm (-x) x, f_add_neg, f_add_comm (-x) y] at h2
+
+private theorem f_mul_le_left {c x y : F} (hc : 0 ≤ c) (hxy : x ≤ y) : c * x ≤ c * y := by
+  have := f_mul_nonneg hc (f_sub_nonneg_of_le hxy)
+  rw [f_sub_eq_add_neg, f_left_distrib, f_mul_neg] at this
+  exact f_le_of_sub_nonneg (by rw [f_sub_eq_add_neg]; exact this)
+
+private theorem f_mul_le_right {c x y : F} (hc : 0 ≤ c) (hxy : x ≤ y) : x * c ≤ y * c := by
+  rw [f_mul_comm x c, f_mul_comm y c]; exact f_mul_le_left hc hxy
+
+private theorem f_mul_le_mul_nonneg {a b c d : F} (ha : 0 ≤ a) (hc : 0 ≤ c)
+    (hab : a ≤ b) (hcd : c ≤ d) : a * c ≤ b * d :=
+  f_le_trans (f_mul_le_right hc hab) (f_mul_le_left (f_le_trans ha hab) hcd)
+
+private theorem f_sq_le_sq {x y : F} (hx : 0 ≤ x) (hxy : x ≤ y) : x * x ≤ y * y :=
+  f_mul_le_mul_nonneg hx hx hxy hxy
+
+private theorem f_add_le_add {a b c d : F} (h1 : a ≤ b) (h2 : c ≤ d) : a + c ≤ b + d := by
+  have ha := f_add_le_add_left c h1
+  have hb := f_add_le_add_left b h2
+  rw [f_add_comm c a, f_add_comm c b] at ha
+  exact f_le_trans ha hb
+
+private theorem f_lt_pos_of_nonneg_ne {x : F} (hx : (0 : F) ≤ x) (hne : x ≠ 0) : (0 : F) < x :=
+  (f_lt_iff_le_not_le _ _).mpr ⟨hx, fun h0 => hne (f_le_antisymm h0 hx)⟩
+
+private theorem f_cancel_left_pos_mul {c x y : F} (hc : (0 : F) < c) (h : c * x ≤ c * y) : x ≤ y :=
+  f_sq_cancel_pos hc h
+
+private theorem f_cancel_right_pos_mul {c x y : F} (hc : (0 : F) < c) (h : x * c ≤ y * c) : x ≤ y :=
+  f_cancel_left_pos_mul hc (by rwa [f_mul_comm c x, f_mul_comm c y])
+
+private theorem f_mul_eq_zero_or {x y : F} (h : x * y = 0) : x = 0 ∨ y = 0 := by
+  by_cases hx : x = 0
+  · exact Or.inl hx
+  · right
+    calc y = (1 / x * x) * y := by rw [f_mul_comm (1 / x) x, f_mul_inv_cancel hx, f_one_mul]
+      _ = (1 / x) * (x * y) := f_mul_assoc _ _ _
+      _ = 0 := by rw [h, f_mul_zero]
+
+private theorem f_sq_eq_zero_eq {x : F} (h : x * x = 0) : x = 0 :=
+  (f_mul_eq_zero_or h).elim id id
+
+private theorem qDenom_pos_ne_zero (hk : (0 : F) < k) (hnotsq : ∀ u : F, u * u ≠ k)
+    {a b : F} (h : a * a = k * (b * b)) : a = 0 ∧ b = 0 := by
+  by_cases hb : b = 0
+  · rw [hb, f_zero_mul, f_mul_zero] at h
+    exact ⟨f_sq_eq_zero_eq h, hb⟩
+  · exfalso
+    have hsq : (a * (1 / b)) * (a * (1 / b)) = k := by
+      rw [f_mul4_swap a (1 / b) a (1 / b), h, f_mul_assoc k,
+          f_mul4_swap b b (1 / b) (1 / b), f_mul_inv_cancel hb, f_one_mul, f_mul_one]
+    exact hnotsq (a * (1 / b)) hsq
+
+private theorem diff_sq_le_right {u v r s : F} (hk : (0 : F) < k)
+    (hu : 0 ≤ u) (hv : 0 ≤ v) (hr : 0 ≤ r) (hs : 0 ≤ s)
+    (huv : v ≤ u) (hrs : s ≤ r)
+    (h1 : k * (r * r) ≤ u * u) (h2 : v * v ≤ k * (s * s)) :
+    k * ((r - s) * (r - s)) ≤ (u - v) * (u - v) := by
+  by_cases hs0 : s = 0
+  · have hv0 : v = 0 := by
+      rw [hs0, f_zero_mul, f_mul_zero] at h2
+      exact f_sq_eq_zero_eq (f_le_antisymm h2 (f_sq_nonneg v))
+    rw [hs0, hv0, f_sub_eq_add_neg, f_neg_zero, f_add_zero, f_sub_eq_add_neg, f_neg_zero, f_add_zero]
+    exact h1
+  · have hspos := f_lt_pos_of_nonneg_ne hs hs0
+    have hrpos : (0 : F) < r := (f_lt_iff_le_not_le _ _).mpr ⟨hr, fun h0 =>
+      ((f_lt_iff_le_not_le _ _).mp hspos).2 (f_le_trans hrs h0)⟩
+    have hr0 : r ≠ 0 := fun h0 => ((f_lt_iff_le_not_le _ _).mp hrpos).2 (by rw [h0]; exact f_le_refl 0)
+    let x := u * (1 / r)
+    let y := v * (1 / s)
+    have hx : 0 ≤ x := f_mul_nonneg hu ((f_lt_iff_le_not_le _ _).mp (f_inv_pos hrpos)).1
+    have hy : 0 ≤ y := f_mul_nonneg hv ((f_lt_iff_le_not_le _ _).mp (f_inv_pos hspos)).1
+    have hkx : k ≤ x * x := by
+      have hid : (u * u - k * (r * r)) * ((1 / r) * (1 / r)) = x * x - k := by
+        rw [f_sub_eq_add_neg, f_right_distrib, f_neg_mul, ← f_sub_eq_add_neg]
+        congr 1
+        · exact f_mul4_swap u u (1 / r) (1 / r)
+        · rw [f_mul_assoc k, f_mul4_swap r r (1 / r) (1 / r), f_mul_inv_cancel hr0, f_one_mul, f_mul_one]
+      have hmul := f_mul_nonneg (f_sub_nonneg_of_le h1) (f_sq_nonneg (1 / r))
+      rw [hid] at hmul; exact f_le_of_sub_nonneg hmul
+    have hyk : y * y ≤ k := by
+      have hid : (k * (s * s) - v * v) * ((1 / s) * (1 / s)) = k - y * y := by
+        rw [f_sub_eq_add_neg, f_right_distrib, f_neg_mul, ← f_sub_eq_add_neg]
+        congr 1
+        · rw [f_mul_assoc k, f_mul4_swap s s (1 / s) (1 / s), f_mul_inv_cancel hs0, f_one_mul, f_mul_one]
+        · exact f_mul4_swap v v (1 / s) (1 / s)
+      have hmul := f_mul_nonneg (f_sub_nonneg_of_le h2) (f_sq_nonneg (1 / s))
+      rw [hid] at hmul; exact f_le_of_sub_nonneg hmul
+    have hyx : y ≤ x := f_le_of_sq_le_sq hy hx (f_le_trans hyk hkx)
+    have hu_eq : r * x = u := by rw [← f_mul_assoc, f_mul_comm r u, f_mul_assoc, f_mul_inv_cancel hr0, f_mul_one]
+    have hv_eq : s * y = v := by rw [← f_mul_assoc, f_mul_comm s v, f_mul_assoc, f_mul_inv_cancel hs0, f_mul_one]
+    have hdiff_id : u - v = (r - s) * x + s * (x - y) := by
+      rw [← hu_eq, ← hv_eq, f_sub_eq_add_neg, f_sub_eq_add_neg, f_sub_eq_add_neg,
+          f_right_distrib, f_left_distrib, f_neg_mul, f_mul_neg]
+      rw [f_add_assoc (r * x), ← f_add_assoc (-(s * x)), f_neg_add, f_zero_add]
+    have hbound : (r - s) * x ≤ u - v := by
+      rw [hdiff_id]
+      have := f_add_le_add_left ((r - s) * x) (f_mul_nonneg hs (f_sub_nonneg_of_le hyx))
+      rwa [f_add_zero] at this
+    have hsq1 := f_sq_le_sq (f_mul_nonneg (f_sub_nonneg_of_le hrs) hx) hbound
+    have hsq0 : k * ((r - s) * (r - s)) ≤ ((r - s) * x) * ((r - s) * x) := by
+      rw [f_mul4_swap (r - s) x (r - s) x, f_mul_comm ((r - s) * (r - s)) (x * x)]
+      exact f_mul_le_right (f_sq_nonneg (r - s)) hkx
+    exact f_le_trans hsq0 hsq1
+
+private theorem diff_sq_le_left {u v r s : F} (hk : (0 : F) < k)
+    (hu : 0 ≤ u) (hv : 0 ≤ v) (hr : 0 ≤ r) (hs : 0 ≤ s)
+    (hvu : u ≤ v) (hsr : r ≤ s)
+    (h1 : k * (r * r) ≤ u * u) (h2 : v * v ≤ k * (s * s)) :
+    (v - u) * (v - u) ≤ k * ((s - r) * (s - r)) := by
+  by_cases hr0 : r = 0
+  · have hvul : v - u ≤ v := by
+      rw [f_sub_eq_add_neg]
+      have := f_add_le_add_left v (f_neg_le_neg hu)
+      rwa [f_neg_zero, f_add_zero] at this
+    have hsq1 := f_sq_le_sq (f_sub_nonneg_of_le hvu) hvul
+    rw [hr0, f_sub_eq_add_neg s 0, f_neg_zero, f_add_zero]
+    exact f_le_trans hsq1 h2
+  · have hrpos := f_lt_pos_of_nonneg_ne hr hr0
+    have hspos : (0 : F) < s := (f_lt_iff_le_not_le _ _).mpr ⟨hs, fun h0 =>
+      ((f_lt_iff_le_not_le _ _).mp hrpos).2 (f_le_trans hsr h0)⟩
+    have hs0 : s ≠ 0 := fun h0 => ((f_lt_iff_le_not_le _ _).mp hspos).2 (by rw [h0]; exact f_le_refl 0)
+    let x := u * (1 / r)
+    let y := v * (1 / s)
+    have hx : 0 ≤ x := f_mul_nonneg hu ((f_lt_iff_le_not_le _ _).mp (f_inv_pos hrpos)).1
+    have hy : 0 ≤ y := f_mul_nonneg hv ((f_lt_iff_le_not_le _ _).mp (f_inv_pos hspos)).1
+    have hkx : k ≤ x * x := by
+      have hid : (u * u - k * (r * r)) * ((1 / r) * (1 / r)) = x * x - k := by
+        rw [f_sub_eq_add_neg, f_right_distrib, f_neg_mul, ← f_sub_eq_add_neg]
+        congr 1
+        · exact f_mul4_swap u u (1 / r) (1 / r)
+        · rw [f_mul_assoc k, f_mul4_swap r r (1 / r) (1 / r), f_mul_inv_cancel hr0, f_one_mul, f_mul_one]
+      have hmul := f_mul_nonneg (f_sub_nonneg_of_le h1) (f_sq_nonneg (1 / r))
+      rw [hid] at hmul; exact f_le_of_sub_nonneg hmul
+    have hyk : y * y ≤ k := by
+      have hid : (k * (s * s) - v * v) * ((1 / s) * (1 / s)) = k - y * y := by
+        rw [f_sub_eq_add_neg, f_right_distrib, f_neg_mul, ← f_sub_eq_add_neg]
+        congr 1
+        · rw [f_mul_assoc k, f_mul4_swap s s (1 / s) (1 / s), f_mul_inv_cancel hs0, f_one_mul, f_mul_one]
+        · exact f_mul4_swap v v (1 / s) (1 / s)
+      have hmul := f_mul_nonneg (f_sub_nonneg_of_le h2) (f_sq_nonneg (1 / s))
+      rw [hid] at hmul; exact f_le_of_sub_nonneg hmul
+    have hyx : y ≤ x := f_le_of_sq_le_sq hy hx (f_le_trans hyk hkx)
+    have hu_eq : r * x = u := by rw [← f_mul_assoc, f_mul_comm r u, f_mul_assoc, f_mul_inv_cancel hr0, f_mul_one]
+    have hv_eq : s * y = v := by rw [← f_mul_assoc, f_mul_comm s v, f_mul_assoc, f_mul_inv_cancel hs0, f_mul_one]
+    have hdiff_id : (s - r) * y - r * (x - y) = v - u := by
+      rw [← hu_eq, ← hv_eq, f_sub_eq_add_neg, f_sub_eq_add_neg, f_sub_eq_add_neg, f_sub_eq_add_neg,
+          f_right_distrib, f_left_distrib, f_neg_mul, f_mul_neg, f_neg_add_distrib, f_neg_neg]
+      calc (s * y + -(r * y)) + (-(r * x) + r * y)
+          = s * y + (-(r * y) + (-(r * x) + r * y)) := f_add_assoc _ _ _
+        _ = s * y + (-(r * y) + (r * y + -(r * x))) := by
+              congr 1; congr 1; exact f_add_comm (-(r * x)) (r * y)
+        _ = s * y + ((-(r * y) + r * y) + -(r * x)) := by
+              congr 1; exact (f_add_assoc (-(r * y)) (r * y) (-(r * x))).symm
+        _ = s * y + -(r * x) := by rw [f_neg_add, f_zero_add]
+    have hbound : v - u ≤ (s - r) * y := by
+      rw [← hdiff_id, f_sub_eq_add_neg]
+      have := f_add_le_add_left ((s - r) * y) (f_neg_le_neg (f_mul_nonneg hr (f_sub_nonneg_of_le hyx)))
+      rwa [f_neg_zero, f_add_zero] at this
+    have hsq1 := f_sq_le_sq (f_sub_nonneg_of_le hvu) hbound
+    have hsq0 : ((s - r) * y) * ((s - r) * y) ≤ k * ((s - r) * (s - r)) := by
+      rw [f_mul4_swap (s - r) y (s - r) y, f_mul_comm ((s - r) * (s - r)) (y * y)]
+      exact f_mul_le_right (f_sq_nonneg (s - r)) hyk
+    exact f_le_trans hsq1 hsq0
+
+private theorem qPos_add_one_two {a b c d : F} (hk : (0 : F) < k)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : d ≤ 0) (hsq : k * (d * d) ≤ c * c) :
+    qPos k ⟨a + c, b + d⟩ := by
+  have hac : 0 ≤ a + c := f_add_nonneg ha hc
+  rcases f_le_total 0 (b + d) with hbd | hbd
+  · exact Or.inl ⟨hac, hbd⟩
+  · refine Or.inr (Or.inl ⟨hac, hbd, ?_⟩)
+    have hnd := f_nonneg_of_neg_nonpos hd
+    have hnbd := f_nonneg_of_neg_nonpos hbd
+    have hle1 : -(b + d) ≤ -d := by
+      rw [f_neg_add_distrib]
+      have := f_add_le_add_left (-d) (f_neg_le_neg hb)
+      rwa [f_neg_zero, f_add_zero, f_add_comm (-d) (-b)] at this
+    have hsq_bd : (b + d) * (b + d) ≤ d * d := by
+      have h := f_sq_le_sq hnbd hle1
+      rwa [f_neg_mul, f_mul_neg, f_neg_neg, f_neg_mul, f_mul_neg, f_neg_neg] at h
+    have hsq_ac := f_sq_le_sq hc (by have := f_add_le_add_left c ha; rwa [f_add_zero, f_add_comm c a] at this)
+    have hk0 : 0 ≤ k := ((f_lt_iff_le_not_le _ _).mp hk).1
+    exact f_le_trans (f_mul_le_left hk0 hsq_bd) (f_le_trans hsq hsq_ac)
+
+private theorem qPos_add_one_three {a b c d : F} (hk : (0 : F) < k)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : c ≤ 0) (hd : 0 ≤ d) (hsq : c * c ≤ k * (d * d)) :
+    qPos k ⟨a + c, b + d⟩ := by
+  have hbd : 0 ≤ b + d := f_add_nonneg hb hd
+  rcases f_le_total 0 (a + c) with hac | hac
+  · exact Or.inl ⟨hac, hbd⟩
+  · refine Or.inr (Or.inr ⟨hac, hbd, ?_⟩)
+    have hnc := f_nonneg_of_neg_nonpos hc
+    have hnac := f_nonneg_of_neg_nonpos hac
+    have hle1 : -(a + c) ≤ -c := by
+      rw [f_neg_add_distrib]
+      have := f_add_le_add_left (-c) (f_neg_le_neg ha)
+      rwa [f_neg_zero, f_add_zero, f_add_comm (-c) (-a)] at this
+    have hsq_ac : (a + c) * (a + c) ≤ c * c := by
+      have h := f_sq_le_sq hnac hle1
+      rwa [f_neg_mul, f_mul_neg, f_neg_neg, f_neg_mul, f_mul_neg, f_neg_neg] at h
+    have hsq_bd := f_sq_le_sq hd (by have := f_add_le_add_left d hb; rwa [f_add_zero, f_add_comm d b] at this)
+    have hk0 : 0 ≤ k := ((f_lt_iff_le_not_le _ _).mp hk).1
+    exact f_le_trans hsq_ac (f_le_trans hsq (f_mul_le_left hk0 hsq_bd))
+
+private theorem qPos_add_two_three {a b c d : F} (hk : (0 : F) < k)
+    (ha : 0 ≤ a) (hb : b ≤ 0) (h1 : k * (b * b) ≤ a * a)
+    (hc : c ≤ 0) (hd : 0 ≤ d) (h2 : c * c ≤ k * (d * d)) :
+    qPos k ⟨a + c, b + d⟩ := by
+  have hnb := f_nonneg_of_neg_nonpos hb
+  have hnc := f_nonneg_of_neg_nonpos hc
+  have h1' : k * ((-b) * (-b)) ≤ a * a := by rwa [f_neg_sq]
+  have h2' : (-c) * (-c) ≤ k * (d * d) := by rwa [f_neg_sq]
+  rcases f_le_total 0 (a + c) with hac | hac <;> rcases f_le_total 0 (b + d) with hbd | hbd
+  · exact Or.inl ⟨hac, hbd⟩
+  · refine Or.inr (Or.inl ⟨hac, hbd, ?_⟩)
+    have hca : -c ≤ a := by
+      have := f_add_le_add_left (-c) hac
+      rwa [f_add_zero, f_add_comm (-c) (a + c), f_add_assoc, f_add_neg, f_add_zero] at this
+    have hdb : d ≤ -b := by
+      have := f_add_le_add_left (-b) hbd
+      rwa [f_add_zero, ← f_add_assoc, f_neg_add, f_zero_add] at this
+    have hres := diff_sq_le_right hk ha hnc hnb hd hca hdb h1' h2'
+    have hsub1 : (-b) - d = -(b + d) := by rw [f_sub_eq_add_neg, f_neg_add_distrib]
+    have hsub2 : a - (-c) = a + c := by rw [f_sub_eq_add_neg, f_neg_neg]
+    rwa [hsub1, hsub2, f_neg_sq] at hres
+  · refine Or.inr (Or.inr ⟨hac, hbd, ?_⟩)
+    have hac' : a ≤ -c := by
+      have := f_add_le_add_left (-c) hac
+      rwa [f_add_zero, f_add_comm (-c) (a + c), f_add_assoc, f_add_neg, f_add_zero] at this
+    have hbd' : -b ≤ d := by
+      have := f_add_le_add_left (-b) hbd
+      rwa [f_add_zero, ← f_add_assoc, f_neg_add, f_zero_add] at this
+    have hres := diff_sq_le_left hk ha hnc hnb hd hac' hbd' h1' h2'
+    have hsub1 : (-c) - a = -(a + c) := by rw [f_sub_eq_add_neg, f_add_comm, f_neg_add_distrib]
+    have hsub2 : d - (-b) = b + d := by rw [f_sub_eq_add_neg, f_neg_neg, f_add_comm]
+    rwa [hsub1, hsub2, f_neg_sq] at hres
+  · have hac' : a ≤ -c := by
+      have := f_add_le_add_left (-c) hac
+      rwa [f_add_zero, f_add_comm (-c) (a + c), f_add_assoc, f_add_neg, f_add_zero] at this
+    have hdb : d ≤ -b := by
+      have := f_add_le_add_left (-b) hbd
+      rwa [f_add_zero, ← f_add_assoc, f_neg_add, f_zero_add] at this
+    have hk0 : 0 ≤ k := ((f_lt_iff_le_not_le _ _).mp hk).1
+    have hsq_bb : (-b) * (-b) ≤ d * d :=
+      f_sq_cancel_pos hk (f_le_trans h1' (f_le_trans (f_sq_le_sq ha hac') h2'))
+    have hbd0 : 0 ≤ b + d := by
+      have := f_add_le_add_left b (f_le_of_sq_le_sq hnb hd hsq_bb)
+      rwa [f_add_neg] at this
+    have hca2 : (-c) * (-c) ≤ a * a :=
+      f_le_trans h2' (f_le_trans (f_mul_le_left hk0 (f_sq_le_sq hd hdb)) h1')
+    have hac0 : 0 ≤ a + c := by
+      have := f_add_le_add_left c (f_le_of_sq_le_sq hnc ha hca2)
+      rwa [f_add_neg, f_add_comm c a] at this
+    exact Or.inl ⟨hac0, hbd0⟩
+
+private theorem qPos_add (hk : (0 : F) < k)
+    {x y : QuadExt F k} (hx : qPos k x) (hy : qPos k y) : qPos k (qAdd x y) := by
+  change qPos k ⟨x.fst + y.fst, x.snd + y.snd⟩
+  have hk0 : 0 ≤ k := ((f_lt_iff_le_not_le _ _).mp hk).1
+  rcases hx with ⟨ha, hb⟩ | ⟨ha, hb, h1⟩ | ⟨ha, hb, h1⟩ <;>
+  rcases hy with ⟨hc, hd⟩ | ⟨hc, hd, h2⟩ | ⟨hc, hd, h2⟩
+  · exact Or.inl ⟨f_add_nonneg ha hc, f_add_nonneg hb hd⟩
+  · exact qPos_add_one_two (k := k) hk ha hb hc hd h2
+  · exact qPos_add_one_three hk ha hb hc hd h2
+  · rw [f_add_comm x.fst y.fst, f_add_comm x.snd y.snd]
+    exact qPos_add_one_two (k := k) hk hc hd ha hb h1
+  · refine Or.inr (Or.inl ⟨f_add_nonneg ha hc, f_le_trans (f_add_le_add hb hd) (by rw [f_add_zero]; exact f_le_refl 0), ?_⟩)
+    have hnb := f_nonneg_of_neg_nonpos hb
+    have hnd := f_nonneg_of_neg_nonpos hd
+    have h1' : k * ((-x.snd) * (-x.snd)) ≤ x.fst * x.fst := by rwa [f_neg_sq]
+    have h2' : k * ((-y.snd) * (-y.snd)) ≤ y.fst * y.fst := by rwa [f_neg_sq]
+    have hsq_cross : (k * ((-x.snd) * (-y.snd))) * (k * ((-x.snd) * (-y.snd))) ≤
+        (x.fst * y.fst) * (x.fst * y.fst) := by
+      have hid1 : (k * ((-x.snd) * (-y.snd))) * (k * ((-x.snd) * (-y.snd))) =
+          (k * ((-x.snd) * (-x.snd))) * (k * ((-y.snd) * (-y.snd))) := by
+        rw [f_mul4_swap k ((-x.snd) * (-y.snd)) k ((-x.snd) * (-y.snd)),
+            f_mul4_swap (-x.snd) (-y.snd) (-x.snd) (-y.snd), f_mul4_swap k k]
+      have hid2 : (x.fst * y.fst) * (x.fst * y.fst) = (x.fst * x.fst) * (y.fst * y.fst) :=
+        f_mul4_swap x.fst y.fst x.fst y.fst
+      rw [hid1, hid2]
+      exact f_mul_le_mul_nonneg (f_mul_nonneg hk0 (f_sq_nonneg _)) (f_mul_nonneg hk0 (f_sq_nonneg _)) h1' h2'
+    have hcross : k * (x.snd * y.snd) ≤ x.fst * y.fst := by
+      have h := f_le_of_sq_le_sq (f_mul_nonneg hk0 (f_mul_nonneg hnb hnd)) (f_mul_nonneg ha hc) hsq_cross
+      rwa [f_neg_mul_neg] at h
+    rw [f_add_sq_expand, f_add_sq_expand, f_left_distrib k, f_left_distrib k, f_left_distrib k]
+    exact f_add_le_add (f_add_le_add h1 h2) (f_add_le_add hcross hcross)
+  · exact qPos_add_two_three hk ha hb h1 hc hd h2
+  · rw [f_add_comm x.fst y.fst, f_add_comm x.snd y.snd]
+    exact qPos_add_one_three hk hc hd ha hb h1
+  · rw [f_add_comm x.fst y.fst, f_add_comm x.snd y.snd]
+    exact qPos_add_two_three hk hc hd h2 ha hb h1
+  · refine Or.inr (Or.inr ⟨f_le_trans (f_add_le_add ha hc) (by rw [f_add_zero]; exact f_le_refl 0), f_add_nonneg hb hd, ?_⟩)
+    have hna := f_nonneg_of_neg_nonpos ha
+    have hnc := f_nonneg_of_neg_nonpos hc
+    have h1' : (-x.fst) * (-x.fst) ≤ k * (x.snd * x.snd) := by rwa [f_neg_sq]
+    have h2' : (-y.fst) * (-y.fst) ≤ k * (y.snd * y.snd) := by rwa [f_neg_sq]
+    have hsq_cross : (x.fst * y.fst) * (x.fst * y.fst) ≤ (k * (x.snd * y.snd)) * (k * (x.snd * y.snd)) := by
+      have hid1 : (x.fst * y.fst) * (x.fst * y.fst) = ((-x.fst) * (-x.fst)) * ((-y.fst) * (-y.fst)) := by
+        rw [f_neg_sq, f_neg_sq]
+        exact f_mul4_swap _ _ _ _
+      have hid2 : (k * (x.snd * y.snd)) * (k * (x.snd * y.snd)) =
+          (k * (x.snd * x.snd)) * (k * (y.snd * y.snd)) := by
+        rw [f_mul4_swap k (x.snd * y.snd) k (x.snd * y.snd), f_mul4_swap x.snd y.snd x.snd y.snd,
+            f_mul4_swap k k]
+      rw [hid1, hid2]
+      exact f_mul_le_mul_nonneg (f_sq_nonneg _) (f_sq_nonneg _) h1' h2'
+    have hcross : x.fst * y.fst ≤ k * (x.snd * y.snd) := by
+      have h := f_le_of_sq_le_sq (f_mul_nonneg hna hnc) (f_mul_nonneg hk0 (f_mul_nonneg hb hd))
+        (by rw [f_neg_mul_neg]; exact hsq_cross)
+      rwa [f_neg_mul_neg] at h
+    rw [f_add_sq_expand, f_add_sq_expand, f_left_distrib k, f_left_distrib k, f_left_distrib k]
+    exact f_add_le_add (f_add_le_add h1 h2) (f_add_le_add hcross hcross)
+
+private theorem f_sub_neg_eq {x y : F} : y - x = -(x - y) := by
+  rw [f_sub_eq_add_neg, f_sub_eq_add_neg, f_neg_add_distrib, f_neg_neg, f_add_comm]
+
+private theorem f_nonpos_add_nonpos {x y : F} (hx : x ≤ 0) (hy : y ≤ 0) : x + y ≤ 0 :=
+  f_le_trans (f_add_le_add hx hy) (by rw [f_add_zero]; exact f_le_refl 0)
+
+private theorem f_nonpos_of_mul_nonneg_nonpos {x y : F} (hx : 0 ≤ x) (hy : y ≤ 0) : x * y ≤ 0 := by
+  have := f_neg_le_neg (f_mul_nonneg hx (f_nonneg_of_neg_nonpos hy))
+  rwa [f_mul_neg, f_neg_neg, f_neg_zero] at this
+
+private theorem qPos_mul_one_two (hk : (0 : F) < k) (hnotsq : ∀ u : F, u * u ≠ k)
+    {a b c d : F} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hc : 0 ≤ c) (hd : d ≤ 0) (h2 : k * (d * d) ≤ c * c) :
+    qPos k (qMul k ⟨a, b⟩ ⟨c, d⟩) := by
+  let u := a * c + k * (b * d)
+  let v := a * d + b * c
+  change qPos k ⟨u, v⟩
+  have hk0 : 0 ≤ k := ((f_lt_iff_le_not_le _ _).mp hk).1
+  have hnd := f_nonneg_of_neg_nonpos hd
+  have h2' : k * ((-d) * (-d)) ≤ c * c := by rwa [f_neg_sq]
+  have hid : u * u - k * (v * v) = (a * a - k * (b * b)) * (c * c - k * (d * d)) :=
+    quad_diff_sq_identity a b c d
+  have hcd0 : 0 ≤ c * c - k * (d * d) := f_sub_nonneg_of_le h2
+  rcases f_le_total 0 u with hu | hu <;> rcases f_le_total 0 v with hv | hv
+  · exact Or.inl ⟨hu, hv⟩
+  · refine Or.inr (Or.inl ⟨hu, hv, ?_⟩)
+    by_cases hv0 : v = 0
+    · rw [hv0, f_zero_mul, f_mul_zero]; exact f_sq_nonneg u
+    · have hc0 : c ≠ 0 := by
+        intro hc0'
+        rw [hc0', f_zero_mul] at h2
+        have hnd0 : d = 0 := by
+          have := f_le_antisymm h2 (f_mul_nonneg hk0 (f_sq_nonneg d))
+          exact f_sq_eq_zero_eq ((f_mul_eq_zero_or this).resolve_left
+            (fun hk0' => ((f_lt_iff_le_not_le _ _).mp hk).2 (by rw [hk0']; exact f_le_refl 0)))
+        exact hv0 (by simp [v, hc0', hnd0, f_mul_zero, f_add_zero])
+      have hd0 : d ≠ 0 := by
+        intro hd0'
+        have hle0 : 0 ≤ v := by simp [v, hd0', f_mul_zero, f_zero_add]; exact f_mul_nonneg hb hc
+        exact hv0 (f_le_antisymm hv hle0)
+      have hcpos := f_lt_pos_of_nonneg_ne hc hc0
+      have hndpos := f_lt_pos_of_nonneg_ne hnd fun h => hd0 (by
+        have := congrArg Neg.neg h; rwa [f_neg_neg, f_neg_zero] at this)
+      have h1_m : k * (b * (-d)) ≤ a * c := by
+        have := f_add_le_add_left (k * (b * (-d))) hu
+        rw [f_add_zero] at this
+        have hidu : k * (b * (-d)) + (a * c + k * (b * d)) = a * c := by
+          rw [f_mul_neg, f_mul_neg, f_add_comm (a * c), ← f_add_assoc, f_neg_add, f_zero_add]
+        rwa [hidu] at this
+      have h2_m : b * c ≤ a * (-d) := by
+        have := f_add_le_add_left (a * (-d)) hv
+        rw [f_add_zero] at this
+        have hidv : a * (-d) + (a * d + b * c) = b * c := by
+          rw [f_mul_neg, ← f_add_assoc, f_neg_add, f_zero_add]
+        rwa [hidv] at this
+      have hmul_ab := f_mul_le_mul_nonneg (f_mul_nonneg hk0 (f_mul_nonneg hb hnd)) (f_mul_nonneg hb hc) h1_m h2_m
+      have hlhs : (k * (b * (-d))) * (b * c) = (k * (b * b)) * (c * (-d)) := by
+        rw [f_mul_assoc k, f_mul4_swap b (-d) b c, f_mul_comm (-d) c, f_mul_assoc k]
+      have hrhs : (a * c) * (a * (-d)) = (a * a) * (c * (-d)) := f_mul4_swap a c a (-d)
+      rw [hlhs, hrhs] at hmul_ab
+      have hkab := f_cancel_right_pos_mul (f_mul_pos hcpos hndpos) hmul_ab
+      have hdiff_nn := f_mul_nonneg (f_sub_nonneg_of_le hkab) hcd0
+      rw [← hid] at hdiff_nn; exact f_le_of_sub_nonneg hdiff_nn
+  · refine Or.inr (Or.inr ⟨hu, hv, ?_⟩)
+    by_cases hu0 : u = 0
+    · rw [hu0, f_zero_mul]; exact f_mul_nonneg hk0 (f_sq_nonneg v)
+    · have hd0 : d ≠ 0 := by
+        intro hd0'
+        have hge0 : 0 ≤ u := by simp [u, hd0', f_zero_mul, f_mul_zero, f_add_zero]; exact f_mul_nonneg ha hc
+        exact hu0 (f_le_antisymm hu hge0)
+      have hndpos := f_lt_pos_of_nonneg_ne hnd fun h => hd0 (by
+        have := congrArg Neg.neg h; rwa [f_neg_neg, f_neg_zero] at this)
+      have h1_m : a * c ≤ k * (b * (-d)) := by
+        have := f_add_le_add_left (k * (b * (-d))) hu
+        rw [f_add_zero] at this
+        have hidu : k * (b * (-d)) + (a * c + k * (b * d)) = a * c := by
+          rw [f_mul_neg, f_mul_neg, f_add_comm (a * c), ← f_add_assoc, f_neg_add, f_zero_add]
+        rwa [hidu] at this
+      have hsq_m := f_sq_le_sq (f_mul_nonneg ha hc) h1_m
+      have hsq_l : (a * c) * (a * c) = (a * a) * (c * c) := f_mul4_swap a c a c
+      have hsq_r : (k * (b * (-d))) * (k * (b * (-d))) = (k * (b * b)) * (k * (d * d)) := by
+        rw [f_mul4_swap k (b * (-d)) k (b * (-d)), f_mul4_swap b (-d) b (-d),
+            f_neg_sq, f_mul4_swap k k (b * b) (d * d)]
+      rw [hsq_l, hsq_r] at hsq_m
+      have hak := f_le_trans (f_mul_le_left (f_sq_nonneg a) h2) hsq_m
+      have hkdpos : (0 : F) < k * (d * d) := by
+        rw [← f_neg_sq d]
+        exact f_mul_pos hk (f_mul_pos hndpos hndpos)
+      have hakb := f_cancel_right_pos_mul hkdpos hak
+      have hneg_prod : 0 ≤ (k * (b * b) - a * a) * (c * c - k * (d * d)) :=
+        f_mul_nonneg (f_sub_nonneg_of_le hakb) hcd0
+      have hneg_id : (k * (b * b) - a * a) * (c * c - k * (d * d)) = k * (v * v) - u * u := by
+        rw [f_sub_neg_eq (x := a * a), f_neg_mul, ← hid, ← f_sub_neg_eq]
+      rw [hneg_id] at hneg_prod
+      exact f_le_of_sub_nonneg hneg_prod
+  · -- `u ≤ 0` and `v ≤ 0`: forces `u = 0 ∧ v = 0`!
+    by_cases hd0 : d = 0
+    · have hge_v : 0 ≤ v := by
+        change 0 ≤ a * d + b * c
+        rw [hd0, f_mul_zero, f_zero_add]; exact f_mul_nonneg hb hc
+      have hge_u : 0 ≤ u := by
+        change 0 ≤ a * c + k * (b * d)
+        rw [hd0, f_mul_zero, f_mul_zero, f_add_zero]; exact f_mul_nonneg ha hc
+      exact Or.inl ⟨hge_u, hge_v⟩
+    · have hndpos : (0 : F) < -d := f_lt_pos_of_nonneg_ne hnd fun h => hd0 (by
+        have := congrArg Neg.neg h; rwa [f_neg_neg, f_neg_zero] at this)
+      have hkdpos : (0 : F) < k * (d * d) := by
+        rw [← f_neg_sq d]
+        exact f_mul_pos hk (f_mul_pos hndpos hndpos)
+      have hc2pos : (0 : F) < c * c := (f_lt_iff_le_not_le _ _).mpr
+        ⟨f_le_trans ((f_lt_iff_le_not_le _ _).mp hkdpos).1 h2,
+         fun h => ((f_lt_iff_le_not_le _ _).mp hkdpos).2 (f_le_trans h2 h)⟩
+      have hc0 : c ≠ 0 := by
+        intro hc0'
+        rw [hc0', f_zero_mul] at hc2pos
+        exact ((f_lt_iff_le_not_le _ _).mp hc2pos).2 (f_le_refl 0)
+      by_cases ha0 : a = 0
+      · have hb0 : b = 0 := by
+          have hv0' : b * c ≤ 0 := by
+            have hv' : a * d + b * c ≤ 0 := hv
+            rwa [ha0, f_zero_mul, f_zero_add] at hv'
+          exact (f_mul_eq_zero_or (f_le_antisymm hv0' (f_mul_nonneg hb hc))).resolve_right hc0
+        have hge_u : 0 ≤ u := by
+          change 0 ≤ a * c + k * (b * d)
+          rw [ha0, hb0, f_zero_mul, f_zero_mul, f_mul_zero, f_add_zero]; exact f_le_refl 0
+        have hge_v : 0 ≤ v := by
+          change 0 ≤ a * d + b * c
+          rw [ha0, hb0, f_zero_mul, f_zero_mul, f_add_zero]; exact f_le_refl 0
+        exact Or.inl ⟨hge_u, hge_v⟩
+      · exfalso
+        have hapos := f_lt_pos_of_nonneg_ne ha ha0
+        have h1_m : a * c ≤ k * (b * (-d)) := by
+          have := f_add_le_add_left (k * (b * (-d))) hu
+          rw [f_add_zero] at this
+          have hidu : k * (b * (-d)) + (a * c + k * (b * d)) = a * c := by
+            rw [f_mul_neg, f_mul_neg, f_add_comm (a * c), ← f_add_assoc, f_neg_add, f_zero_add]
+          rwa [hidu] at this
+        have h2_m : b * c ≤ a * (-d) := by
+          have := f_add_le_add_left (a * (-d)) hv
+          rw [f_add_zero] at this
+          have hidv : a * (-d) + (a * d + b * c) = b * c := by
+            rw [f_mul_neg, ← f_add_assoc, f_neg_add, f_zero_add]
+          rwa [hidv] at this
+        have hstep1 : (a * c) * c ≤ (k * (b * (-d))) * c := f_mul_le_right hc h1_m
+        have hstep2 : (k * (-d)) * (b * c) ≤ (k * (-d)) * (a * (-d)) :=
+          f_mul_le_left (f_mul_nonneg hk0 hnd) h2_m
+        have hmid : (k * (b * (-d))) * c = (k * (-d)) * (b * c) := by
+          calc (k * (b * (-d))) * c
+              = k * ((b * (-d)) * c) := f_mul_assoc _ _ _
+            _ = k * (b * ((-d) * c)) := by rw [f_mul_assoc b (-d) c]
+            _ = k * (b * (c * (-d))) := by rw [f_mul_comm (-d) c]
+            _ = k * ((b * c) * (-d)) := by rw [← f_mul_assoc b c (-d)]
+            _ = k * ((-d) * (b * c)) := by rw [f_mul_comm (b * c) (-d)]
+            _ = (k * (-d)) * (b * c) := (f_mul_assoc _ _ _).symm
+        have hrhs : (k * (-d)) * (a * (-d)) = a * (k * (d * d)) := by
+          calc (k * (-d)) * (a * (-d))
+              = (k * a) * ((-d) * (-d)) := f_mul4_swap k (-d) a (-d)
+            _ = (a * k) * (d * d) := by rw [f_mul_comm k a, f_neg_sq d]
+            _ = a * (k * (d * d)) := f_mul_assoc a k (d * d)
+        have hcomb : a * (c * c) ≤ a * (k * (d * d)) := by
+          rw [← f_mul_assoc a c c, ← hrhs]
+          exact f_le_trans hstep1 (by rw [hmid]; exact hstep2)
+        have hcck : c * c ≤ k * (d * d) := f_cancel_left_pos_mul hapos hcomb
+        exact hd0 (qDenom_pos_ne_zero hk hnotsq (f_le_antisymm hcck h2)).2
+
+private theorem qPos_mul_one_three (hk : (0 : F) < k) (hnotsq : ∀ u : F, u * u ≠ k)
+    {a b c d : F} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hc : c ≤ 0) (hd : 0 ≤ d) (h2 : c * c ≤ k * (d * d)) :
+    qPos k (qMul k ⟨a, b⟩ ⟨c, d⟩) := by
+  let u := a * c + k * (b * d)
+  let v := a * d + b * c
+  change qPos k ⟨u, v⟩
+  have hk0 : 0 ≤ k := ((f_lt_iff_le_not_le _ _).mp hk).1
+  have hnc := f_nonneg_of_neg_nonpos hc
+  have hid : u * u - k * (v * v) = (a * a - k * (b * b)) * (c * c - k * (d * d)) :=
+    quad_diff_sq_identity a b c d
+  have hdc0 : 0 ≤ k * (d * d) - c * c := f_sub_nonneg_of_le h2
+  rcases f_le_total 0 u with hu | hu <;> rcases f_le_total 0 v with hv | hv
+  · exact Or.inl ⟨hu, hv⟩
+  · refine Or.inr (Or.inl ⟨hu, hv, ?_⟩)
+    by_cases hv0 : v = 0
+    · rw [hv0, f_zero_mul, f_mul_zero]; exact f_sq_nonneg u
+    · have hd0 : d ≠ 0 := by
+        intro hd0'
+        rw [hd0', f_zero_mul, f_mul_zero] at h2
+        have hc0' : c = 0 := f_sq_eq_zero_eq (f_le_antisymm h2 (f_sq_nonneg c))
+        exact hv0 (by simp [v, hc0', hd0', f_mul_zero, f_add_zero])
+      have hc0 : c ≠ 0 := by
+        intro hc0'
+        have hle0 : 0 ≤ v := by simp [v, hc0', f_mul_zero, f_add_zero]; exact f_mul_nonneg ha hd
+        exact hv0 (f_le_antisymm hv hle0)
+      have hdpos := f_lt_pos_of_nonneg_ne hd hd0
+      have hncpos := f_lt_pos_of_nonneg_ne hnc fun h => hc0 (by
+        have := congrArg Neg.neg h; rwa [f_neg_neg, f_neg_zero] at this)
+      have h1_m : a * (-c) ≤ k * (b * d) := by
+        have := f_add_le_add_left (a * (-c)) hu
+        rw [f_add_zero] at this
+        have hidu : a * (-c) + (a * c + k * (b * d)) = k * (b * d) := by
+          rw [f_mul_neg, ← f_add_assoc, f_neg_add, f_zero_add]
+        rwa [hidu] at this
+      have h2_m : a * d ≤ b * (-c) := by
+        have := f_add_le_add_left (b * (-c)) hv
+        rw [f_add_zero] at this
+        have hidv : b * (-c) + (a * d + b * c) = a * d := by
+          rw [f_mul_neg, f_add_comm (a * d), ← f_add_assoc, f_neg_add, f_zero_add]
+        rwa [hidv] at this
+      have hmul := f_mul_le_mul_nonneg (f_mul_nonneg ha hnc) (f_mul_nonneg ha hd) h1_m h2_m
+      have hlhs : (a * (-c)) * (a * d) = (a * a) * ((-c) * d) := f_mul4_swap a (-c) a d
+      have hrhs : (k * (b * d)) * (b * (-c)) = (k * (b * b)) * ((-c) * d) := by
+        rw [f_mul_assoc k, f_mul4_swap b d b (-c), f_mul_comm d (-c), f_mul_assoc k]
+      rw [hlhs, hrhs] at hmul
+      have hakb := f_cancel_right_pos_mul (f_mul_pos hncpos hdpos) hmul
+      have hdiff_nn := f_mul_nonneg (f_sub_nonneg_of_le hakb) hdc0
+      have heq : (k * (b * b) - a * a) * (k * (d * d) - c * c) = u * u - k * (v * v) := by
+        rw [f_sub_neg_eq (x := a * a), f_sub_neg_eq (x := c * c), f_neg_mul_neg, ← hid]
+      rw [heq] at hdiff_nn
+      exact f_le_of_sub_nonneg hdiff_nn
+  · refine Or.inr (Or.inr ⟨hu, hv, ?_⟩)
+    by_cases hu0 : u = 0
+    · rw [hu0, f_zero_mul]; exact f_mul_nonneg hk0 (f_sq_nonneg v)
+    · have hc0 : c ≠ 0 := by
+        intro hc0'
+        have hge0 : 0 ≤ u := by
+          change 0 ≤ a * c + k * (b * d)
+          rw [hc0', f_mul_zero, f_zero_add]; exact f_mul_nonneg hk0 (f_mul_nonneg hb hd)
+        exact hu0 (f_le_antisymm hu hge0)
+      have hd0 : d ≠ 0 := by
+        intro hd0'
+        rw [hd0', f_zero_mul, f_mul_zero] at h2
+        exact hc0 (f_sq_eq_zero_eq (f_le_antisymm h2 (f_sq_nonneg c)))
+      have hdpos := f_lt_pos_of_nonneg_ne hd hd0
+      have h1_m : k * (b * d) ≤ a * (-c) := by
+        have := f_add_le_add_left (a * (-c)) hu
+        rw [f_add_zero] at this
+        have hidu : a * (-c) + (a * c + k * (b * d)) = k * (b * d) := by
+          rw [f_mul_neg, ← f_add_assoc, f_neg_add, f_zero_add]
+        rwa [hidu] at this
+      have hsq_m := f_sq_le_sq (f_mul_nonneg hk0 (f_mul_nonneg hb hd)) h1_m
+      have hsq_l : (k * (b * d)) * (k * (b * d)) = (k * (b * b)) * (k * (d * d)) := by
+        rw [f_mul4_swap k (b * d) k (b * d), f_mul4_swap b d b d, f_mul4_swap k k (b * b) (d * d)]
+      have hsq_r : (a * (-c)) * (a * (-c)) = (a * a) * (c * c) := by
+        rw [f_mul4_swap a (-c) a (-c), f_neg_sq]
+      rw [hsq_l, hsq_r] at hsq_m
+      have hka := f_le_trans hsq_m (f_mul_le_left (f_sq_nonneg a) h2)
+      have hkdpos : (0 : F) < k * (d * d) := f_mul_pos hk (f_mul_pos hdpos hdpos)
+      have hkab := f_cancel_right_pos_mul hkdpos hka
+      have hneg_prod : 0 ≤ (a * a - k * (b * b)) * (k * (d * d) - c * c) :=
+        f_mul_nonneg (f_sub_nonneg_of_le hkab) hdc0
+      have hneg_id : (a * a - k * (b * b)) * (k * (d * d) - c * c) = k * (v * v) - u * u := by
+        rw [f_sub_neg_eq (x := c * c), f_mul_neg, ← hid, ← f_sub_neg_eq]
+      rw [hneg_id] at hneg_prod
+      exact f_le_of_sub_nonneg hneg_prod
+  · by_cases hd0 : d = 0
+    · rw [hd0, f_zero_mul, f_mul_zero] at h2
+      have hc0' : c = 0 := f_sq_eq_zero_eq (f_le_antisymm h2 (f_sq_nonneg c))
+      have hge_u : 0 ≤ u := by
+        change 0 ≤ a * c + k * (b * d)
+        rw [hc0', hd0, f_mul_zero, f_mul_zero, f_mul_zero, f_add_zero]; exact f_le_refl 0
+      have hge_v : 0 ≤ v := by
+        change 0 ≤ a * d + b * c
+        rw [hc0', hd0, f_mul_zero, f_mul_zero, f_add_zero]; exact f_le_refl 0
+      exact Or.inl ⟨hge_u, hge_v⟩
+    · have hdpos := f_lt_pos_of_nonneg_ne hd hd0
+      by_cases hb0 : b = 0
+      · have ha0 : a = 0 := by
+          have hv0' : a * d ≤ 0 := by
+            have hv' : a * d + b * c ≤ 0 := hv
+            rwa [hb0, f_zero_mul, f_add_zero] at hv'
+          exact (f_mul_eq_zero_or (f_le_antisymm hv0' (f_mul_nonneg ha hd))).resolve_right hd0
+        have hge_u : 0 ≤ u := by
+          change 0 ≤ a * c + k * (b * d)
+          rw [ha0, hb0, f_zero_mul, f_zero_mul, f_mul_zero, f_add_zero]; exact f_le_refl 0
+        have hge_v : 0 ≤ v := by
+          change 0 ≤ a * d + b * c
+          rw [ha0, hb0, f_zero_mul, f_zero_mul, f_add_zero]; exact f_le_refl 0
+        exact Or.inl ⟨hge_u, hge_v⟩
+      · exfalso
+        have hbpos := f_lt_pos_of_nonneg_ne hb hb0
+        have h1_m : k * (b * d) ≤ a * (-c) := by
+          have := f_add_le_add_left (a * (-c)) hu
+          rw [f_add_zero] at this
+          have hidu : a * (-c) + (a * c + k * (b * d)) = k * (b * d) := by
+            rw [f_mul_neg, ← f_add_assoc, f_neg_add, f_zero_add]
+          rwa [hidu] at this
+        have h2_m : a * d ≤ b * (-c) := by
+          have := f_add_le_add_left (b * (-c)) hv
+          rw [f_add_zero] at this
+          have hidv : b * (-c) + (a * d + b * c) = a * d := by
+            rw [f_mul_neg, f_add_comm (a * d), ← f_add_assoc, f_neg_add, f_zero_add]
+          rwa [hidv] at this
+        have hstep1 : (k * (b * d)) * d ≤ (a * (-c)) * d := f_mul_le_right hd h1_m
+        have hstep2 : (-c) * (a * d) ≤ (-c) * (b * (-c)) := f_mul_le_left hnc h2_m
+        have hlhs : (k * (b * d)) * d = b * (k * (d * d)) := by
+          calc (k * (b * d)) * d
+              = k * ((b * d) * d) := f_mul_assoc _ _ _
+            _ = k * (b * (d * d)) := by rw [f_mul_assoc]
+            _ = (k * b) * (d * d) := (f_mul_assoc _ _ _).symm
+            _ = (b * k) * (d * d) := by rw [f_mul_comm k b]
+            _ = b * (k * (d * d)) := f_mul_assoc _ _ _
+        have hmid : (a * (-c)) * d = (-c) * (a * d) := by
+          rw [f_mul_assoc a (-c) d, f_mul_comm a ((-c) * d), f_mul_assoc (-c) d a, f_mul_comm d a]
+        have hrhs : (-c) * (b * (-c)) = b * (c * c) := by
+          rw [← f_mul_assoc, f_mul_comm (-c) b, f_mul_assoc, f_neg_sq]
+        have hcomb : b * (k * (d * d)) ≤ b * (c * c) := by
+          rw [← hlhs, ← hrhs]
+          exact f_le_trans hstep1 (by rw [hmid]; exact hstep2)
+        have hcck := f_cancel_left_pos_mul hbpos hcomb
+        exact hd0 (qDenom_pos_ne_zero hk hnotsq (f_le_antisymm h2 hcck)).2
+
+private theorem qPos_mul_two_three (hk : (0 : F) < k)
+    {a b c d : F} (ha : 0 ≤ a) (hb : b ≤ 0) (h1 : k * (b * b) ≤ a * a)
+    (hc : c ≤ 0) (hd : 0 ≤ d) (h2 : c * c ≤ k * (d * d)) :
+    qPos k (qMul k ⟨a, b⟩ ⟨c, d⟩) := by
+  let u := a * c + k * (b * d)
+  let v := a * d + b * c
+  change qPos k ⟨u, v⟩
+  have hk0 : 0 ≤ k := ((f_lt_iff_le_not_le _ _).mp hk).1
+  have hu : u ≤ 0 := by
+    have hac : a * c ≤ 0 := f_nonpos_of_mul_nonneg_nonpos ha hc
+    have hbd : b * d ≤ 0 := by rw [f_mul_comm]; exact f_nonpos_of_mul_nonneg_nonpos hd hb
+    exact f_nonpos_add_nonpos hac (f_nonpos_of_mul_nonneg_nonpos hk0 hbd)
+  have hv : 0 ≤ v := by
+    have hbc : 0 ≤ b * c := by
+      rw [← f_neg_mul_neg b c]
+      exact f_mul_nonneg (f_nonneg_of_neg_nonpos hb) (f_nonneg_of_neg_nonpos hc)
+    exact f_add_nonneg (f_mul_nonneg ha hd) hbc
+  refine Or.inr (Or.inr ⟨hu, hv, ?_⟩)
+  have hprod := f_mul_nonneg (f_sub_nonneg_of_le h1) (f_sub_nonneg_of_le h2)
+  have heq : (a * a - k * (b * b)) * (k * (d * d) - c * c) = k * (v * v) - u * u := by
+    rw [f_sub_neg_eq (x := c * c), f_mul_neg, ← quad_diff_sq_identity, ← f_sub_neg_eq]
+  rw [heq] at hprod
+  exact f_le_of_sub_nonneg hprod
+
+private theorem qPos_mul (hk : (0 : F) < k) (hnotsq : ∀ u : F, u * u ≠ k)
+    {x y : QuadExt F k} (hx : qPos k x) (hy : qPos k y) : qPos k (qMul k x y) := by
+  have hk0 : 0 ≤ k := ((f_lt_iff_le_not_le _ _).mp hk).1
+  rcases hx with ⟨ha, hb⟩ | ⟨ha, hb, h1⟩ | ⟨ha, hb, h1⟩ <;>
+  rcases hy with ⟨hc, hd⟩ | ⟨hc, hd, h2⟩ | ⟨hc, hd, h2⟩
+  · exact Or.inl ⟨f_add_nonneg (f_mul_nonneg ha hc) (f_mul_nonneg hk0 (f_mul_nonneg hb hd)),
+      f_add_nonneg (f_mul_nonneg ha hd) (f_mul_nonneg hb hc)⟩
+  · exact qPos_mul_one_two hk hnotsq ha hb hc hd h2
+  · exact qPos_mul_one_three hk hnotsq ha hb hc hd h2
+  · rw [qMul_comm]; exact qPos_mul_one_two hk hnotsq hc hd ha hb h1
+  · change qPos k ⟨x.fst * y.fst + k * (x.snd * y.snd), x.fst * y.snd + x.snd * y.fst⟩
+    have hbd : 0 ≤ x.snd * y.snd := by
+      rw [← f_neg_mul_neg x.snd y.snd]
+      exact f_mul_nonneg (f_nonneg_of_neg_nonpos hb) (f_nonneg_of_neg_nonpos hd)
+    have hu : 0 ≤ x.fst * y.fst + k * (x.snd * y.snd) :=
+      f_add_nonneg (f_mul_nonneg ha hc) (f_mul_nonneg hk0 hbd)
+    have hv : x.fst * y.snd + x.snd * y.fst ≤ 0 := by
+      have had := f_nonpos_of_mul_nonneg_nonpos ha hd
+      have hbc : x.snd * y.fst ≤ 0 := by rw [f_mul_comm]; exact f_nonpos_of_mul_nonneg_nonpos hc hb
+      exact f_nonpos_add_nonpos had hbc
+    refine Or.inr (Or.inl ⟨hu, hv, ?_⟩)
+    have hprod := f_mul_nonneg (f_sub_nonneg_of_le h1) (f_sub_nonneg_of_le h2)
+    rw [← quad_diff_sq_identity x.fst x.snd y.fst y.snd] at hprod
+    exact f_le_of_sub_nonneg hprod
+  · exact qPos_mul_two_three hk ha hb h1 hc hd h2
+  · rw [qMul_comm]; exact qPos_mul_one_three hk hnotsq hc hd ha hb h1
+  · rw [qMul_comm]; exact qPos_mul_two_three hk hc hd h2 ha hb h1
+  · change qPos k ⟨x.fst * y.fst + k * (x.snd * y.snd), x.fst * y.snd + x.snd * y.fst⟩
+    have hac : 0 ≤ x.fst * y.fst := by
+      rw [← f_neg_mul_neg x.fst y.fst]
+      exact f_mul_nonneg (f_nonneg_of_neg_nonpos ha) (f_nonneg_of_neg_nonpos hc)
+    have hu : 0 ≤ x.fst * y.fst + k * (x.snd * y.snd) :=
+      f_add_nonneg hac (f_mul_nonneg hk0 (f_mul_nonneg hb hd))
+    have hv : x.fst * y.snd + x.snd * y.fst ≤ 0 := by
+      have had : x.fst * y.snd ≤ 0 := by rw [f_mul_comm]; exact f_nonpos_of_mul_nonneg_nonpos hd ha
+      have hbc := f_nonpos_of_mul_nonneg_nonpos hb hc
+      exact f_nonpos_add_nonpos had hbc
+    refine Or.inr (Or.inl ⟨hu, hv, ?_⟩)
+    have hprod := f_mul_nonneg (f_sub_nonneg_of_le h1) (f_sub_nonneg_of_le h2)
+    have heq : (k * (x.snd * x.snd) - x.fst * x.fst) * (k * (y.snd * y.snd) - y.fst * y.fst) =
+        (x.fst * y.fst + k * (x.snd * y.snd)) * (x.fst * y.fst + k * (x.snd * y.snd)) -
+        k * ((x.fst * y.snd + x.snd * y.fst) * (x.fst * y.snd + x.snd * y.fst)) := by
+      rw [f_sub_neg_eq (x := x.fst * x.fst), f_sub_neg_eq (x := y.fst * y.fst),
+          f_neg_mul_neg, ← quad_diff_sq_identity]
+    rw [heq] at hprod
+    exact f_le_of_sub_nonneg hprod
+
+/-- Ordered field instance on `QuadExt F k` given `0 < k` and `k` is a non-square in `F`. -/
+def quadOrdField (k : F) (hk : (0 : F) < k) (hnotsq : ∀ u : F, u * u ≠ k) :
+    OrdField (QuadExt F k) where
+  zero := qZero
+  one := qOne
+  add := qAdd
+  neg := qSub
+  negate := qNeg
+  mul := qMul k
+  div := qDiv k
+  le := qLe k
+  lt := qLt k
+  add_assoc := fun x y z => ext (f_add_assoc _ _ _) (f_add_assoc _ _ _)
+  add_comm := qAdd_comm
+  zero_add := fun x => ext (f_zero_add _) (f_zero_add _)
+  add_neg := fun x => ext (f_add_neg _) (f_add_neg _)
+  mul_assoc := fun ⟨a, b⟩ ⟨c, d⟩ ⟨e, f⟩ => by
+    apply ext
+    · change (a * c + k * (b * d)) * e + k * ((a * d + b * c) * f) =
+          a * (c * e + k * (d * f)) + k * (b * (c * f + d * e))
+      rw [f_right_distrib, f_right_distrib, f_left_distrib k,
+          f_left_distrib a, f_left_distrib b, f_left_distrib k]
+      have t1 : (k * (b * d)) * e = k * (b * (d * e)) := by rw [f_mul_assoc k, f_mul_assoc b]
+      have t2 : k * ((a * d) * f) = a * (k * (d * f)) := by
+        rw [f_mul_assoc a d f, ← f_mul_assoc k a, f_mul_comm k a, f_mul_assoc a k]
+      have t3 : k * ((b * c) * f) = k * (b * (c * f)) := by rw [f_mul_assoc b c f]
+      rw [t1, t2, t3, f_mul_assoc a c e]
+      rw [f_add4_swap (a * (c * e)) (k * (b * (d * e))) (a * (k * (d * f))) (k * (b * (c * f)))]
+      congr 1
+      exact f_add_comm _ _
+    · change (a * c + k * (b * d)) * f + (a * d + b * c) * e =
+          a * (c * f + d * e) + b * (c * e + k * (d * f))
+      rw [f_right_distrib, f_right_distrib, f_left_distrib a, f_left_distrib b]
+      have t1 : (k * (b * d)) * f = b * (k * (d * f)) := by
+        rw [f_mul_assoc k, f_mul_assoc b d f, ← f_mul_assoc k b, f_mul_comm k b, f_mul_assoc b k]
+      rw [t1, f_mul_assoc a c f, f_mul_assoc a d e, f_mul_assoc b c e]
+      rw [f_add4_swap (a * (c * f)) (b * (k * (d * f))) (a * (d * e)) (b * (c * e))]
+      congr 1
+      exact f_add_comm _ _
+  mul_comm := qMul_comm
+  one_mul := fun x => by
+    apply ext
+    · change 1 * x.fst + k * (0 * x.snd) = x.fst
+      rw [f_one_mul, f_zero_mul, f_mul_zero, f_add_zero]
+    · change 1 * x.snd + 0 * x.fst = x.snd
+      rw [f_one_mul, f_zero_mul, f_add_zero]
+  left_distrib := fun ⟨a, b⟩ ⟨c, d⟩ ⟨e, f⟩ => by
+    apply ext
+    · change a * (c + e) + k * (b * (d + f)) =
+          (a * c + k * (b * d)) + (a * e + k * (b * f))
+      rw [f_left_distrib, f_left_distrib, f_left_distrib k, f_add4_swap]
+    · change a * (d + f) + b * (c + e) = (a * d + b * c) + (a * f + b * e)
+      rw [f_left_distrib, f_left_distrib, f_add4_swap]
+  mul_inv_cancel := fun {x} hx => by
+    let d := x.fst * x.fst - k * (x.snd * x.snd)
+    have hd : d ≠ 0 := qDenom_ne_zero hnotsq hx
+    have hinv_eq : qDiv k qOne x = ⟨x.fst / d, -(x.snd / d)⟩ := by
+      apply ext
+      · change 1 * (x.fst / d) + k * (0 * -(x.snd / d)) = x.fst / d
+        rw [f_one_mul, f_zero_mul, f_mul_zero, f_add_zero]
+      · change 1 * -(x.snd / d) + 0 * (x.fst / d) = -(x.snd / d)
+        rw [f_one_mul, f_zero_mul, f_add_zero]
+    rw [hinv_eq]
+    apply ext
+    · change x.fst * (x.fst / d) + k * (x.snd * -(x.snd / d)) = 1
+      rw [div_eq_mul_inv x.fst d, div_eq_mul_inv x.snd d]
+      calc x.fst * (x.fst * (1 / d)) + k * (x.snd * -(x.snd * (1 / d)))
+          = (x.fst * x.fst) * (1 / d) + -(k * (x.snd * x.snd)) * (1 / d) := by
+              rw [f_mul_neg, f_mul_neg, ← f_mul_assoc x.fst, ← f_mul_assoc x.snd,
+                  ← f_mul_assoc k (x.snd * x.snd), ← f_neg_mul]
+        _ = (x.fst * x.fst - k * (x.snd * x.snd)) * (1 / d) := by
+              rw [← f_right_distrib, ← f_sub_eq_add_neg]
+        _ = d * (1 / d) := rfl
+        _ = 1 := f_mul_inv_cancel hd
+    · change x.fst * -(x.snd / d) + x.snd * (x.fst / d) = 0
+      rw [f_mul_neg, div_eq_mul_inv x.snd d, div_eq_mul_inv x.fst d,
+          ← f_mul_assoc, ← f_mul_assoc, f_mul_comm x.snd x.fst, f_neg_add]
+  div_def := fun x y => by
+    let d := y.fst * y.fst - k * (y.snd * y.snd)
+    have hinv_eq : qDiv k qOne y = ⟨y.fst / d, -(y.snd / d)⟩ := by
+      apply ext
+      · change 1 * (y.fst / d) + k * (0 * -(y.snd / d)) = y.fst / d
+        rw [f_one_mul, f_zero_mul, f_mul_zero, f_add_zero]
+      · change 1 * -(y.snd / d) + 0 * (y.fst / d) = -(y.snd / d)
+        rw [f_one_mul, f_zero_mul, f_add_zero]
+    rw [hinv_eq]
+    rfl
+  zero_lt_one := by
+    refine ⟨Or.inl ⟨?_, ?_⟩, ?_⟩
+    · change (0 : F) ≤ (1 : F) + -(0 : F)
+      rw [f_neg_zero, f_add_zero]
+      exact ((f_lt_iff_le_not_le (0 : F) 1).mp OrdField.zero_lt_one).1
+    · change (0 : F) ≤ (0 : F) + -(0 : F)
+      rw [f_neg_zero, f_add_zero]
+      exact f_le_refl (0 : F)
+    · intro h
+      change qPos k ⟨(0 : F) + -(1 : F), (0 : F) + -(0 : F)⟩ at h
+      rw [f_zero_add, f_neg_zero, f_zero_add] at h
+      rcases h with ⟨hm1, _⟩ | ⟨hm1, _, _⟩ | ⟨_, _, hsq⟩
+      · have h1le0 : (1 : F) ≤ 0 := by
+          have := f_add_le_add_left (1 : F) hm1
+          rwa [f_add_zero, f_add_neg] at this
+        exact ((f_lt_iff_le_not_le (0 : F) 1).mp OrdField.zero_lt_one).2 h1le0
+      · have h1le0 : (1 : F) ≤ 0 := by
+          have := f_add_le_add_left (1 : F) hm1
+          rwa [f_add_zero, f_add_neg] at this
+        exact ((f_lt_iff_le_not_le (0 : F) 1).mp OrdField.zero_lt_one).2 h1le0
+      · rw [f_neg_sq, f_one_mul, f_zero_mul, f_mul_zero] at hsq
+        exact ((f_lt_iff_le_not_le (0 : F) 1).mp OrdField.zero_lt_one).2 hsq
+  lt_iff_le_not_le := fun _ _ => Iff.rfl
+  le_refl := fun x => by
+    change qPos k ⟨x.fst + -x.fst, x.snd + -x.snd⟩
+    rw [f_add_neg, f_add_neg]
+    exact Or.inl ⟨f_le_refl 0, f_le_refl 0⟩
+  le_trans := fun {x y z} hxy hyz => by
+    change qPos k (qSub z x)
+    have hsum : qSub z x = qAdd (qSub y x) (qSub z y) := by
+      apply ext
+      · change z.fst + -x.fst = (y.fst + -x.fst) + (z.fst + -y.fst)
+        calc z.fst + -x.fst
+            = 0 + (z.fst + -x.fst) := (f_zero_add _).symm
+          _ = (y.fst + -y.fst) + (z.fst + -x.fst) := by rw [f_add_neg]
+          _ = (y.fst + z.fst) + (-y.fst + -x.fst) := f_add4_swap _ _ _ _
+          _ = (y.fst + z.fst) + (-x.fst + -y.fst) := by rw [f_add_comm (-y.fst) (-x.fst)]
+          _ = (y.fst + -x.fst) + (z.fst + -y.fst) := f_add4_swap _ _ _ _
+      · change z.snd + -x.snd = (y.snd + -x.snd) + (z.snd + -y.snd)
+        calc z.snd + -x.snd
+            = 0 + (z.snd + -x.snd) := (f_zero_add _).symm
+          _ = (y.snd + -y.snd) + (z.snd + -x.snd) := by rw [f_add_neg]
+          _ = (y.snd + z.snd) + (-y.snd + -x.snd) := f_add4_swap _ _ _ _
+          _ = (y.snd + z.snd) + (-x.snd + -y.snd) := by rw [f_add_comm (-y.snd) (-x.snd)]
+          _ = (y.snd + -x.snd) + (z.snd + -y.snd) := f_add4_swap _ _ _ _
+    rw [hsum]
+    exact qPos_add hk hxy hyz
+  le_total := fun x y => by
+    have h := qPos_neg_self (k := k) (qSub y x)
+    have hneg : qNeg (qSub y x) = qSub x y := by
+      apply ext <;>
+      · change -(_ + -_) = _ + -_
+        rw [f_neg_add_distrib, f_neg_neg, f_add_comm]
+    rwa [hneg] at h
+  add_le_add_left := fun {x y} z h => by
+    change qPos k (qSub (qAdd z y) (qAdd z x))
+    have heq : qSub (qAdd z y) (qAdd z x) = qSub y x := by
+      apply ext
+      · change (z.fst + y.fst) + -(z.fst + x.fst) = y.fst + -x.fst
+        rw [f_neg_add_distrib, f_add4_swap, f_add_neg, f_zero_add]
+      · change (z.snd + y.snd) + -(z.snd + x.snd) = y.snd + -x.snd
+        rw [f_neg_add_distrib, f_add4_swap, f_add_neg, f_zero_add]
+    rwa [heq]
+  mul_nonneg := fun {x y} hx hy => by
+    have hsub0 : ∀ t : QuadExt F k, qSub t qZero = t := fun t => by
+      apply ext <;> · change _ + -(0 : F) = _; rw [f_neg_zero, f_add_zero]
+    change qPos k (qSub (qMul k x y) qZero)
+    rw [hsub0 (qMul k x y)]
+    change qPos k (qSub x qZero) at hx
+    change qPos k (qSub y qZero) at hy
+    rw [hsub0 x] at hx
+    rw [hsub0 y] at hy
+    exact qPos_mul hk hnotsq hx hy
+  sub_def := fun _ _ => rfl
+
+end Ops
+end QuadExt
+
+private theorem nat_mul2_sq (x : Nat) : (2 * x) * (2 * x) = 2 * (2 * (x * x)) := by
+  simp only [Nat.mul_assoc, Nat.mul_left_comm]
+
+private theorem nat_mul3_sq (x : Nat) : (3 * x) * (3 * x) = 3 * (3 * (x * x)) := by
+  simp only [Nat.mul_assoc, Nat.mul_left_comm]
+
+private theorem nat_even_of_sq_even {a : Nat} (h : (a * a) % 2 = 0) : a % 2 = 0 := by
+  rw [Nat.mul_mod] at h
+  rcases Nat.mod_two_eq_zero_or_one a with ha | ha
+  · exact ha
+  · rw [ha] at h; contradiction
+
+private theorem nat_div3_of_sq_div3 {a : Nat} (h : (a * a) % 3 = 0) : a % 3 = 0 := by
+  rw [Nat.mul_mod] at h
+  have hlt : a % 3 < 3 := Nat.mod_lt a (by decide)
+  rcases (by omega : a % 3 = 0 ∨ a % 3 = 1 ∨ a % 3 = 2) with ha | ha | ha
+  · exact ha
+  · rw [ha] at h; contradiction
+  · rw [ha] at h; contradiction
+
+private theorem nat_descent {k : Nat}
+    (hdesc : ∀ a d : Nat, d ≠ 0 → a * a = k * (d * d) →
+      ∃ a' d' : Nat, d' ≠ 0 ∧ d' < d ∧ a' ≤ a ∧ a' * a' = k * (d' * d')) :
+    ∀ n a d : Nat, a + d ≤ n → a * a = k * (d * d) → d = 0 := by
+  intro n
+  induction n with
+  | zero => intro a d h _; omega
+  | succ n ih =>
+    intro a d hle hsq
+    by_cases hd : d = 0
+    · exact hd
+    · exfalso
+      rcases hdesc a d hd hsq with ⟨a', d', hdne, hd', ha', hsq'⟩
+      exact hdne (ih a' d' (by omega) hsq')
+
+private theorem nat_no_sqrt2 (a d : Nat) (h : a * a = 2 * (d * d)) : d = 0 := by
+  refine nat_descent ?_ (a + d) a d (Nat.le_refl _) h
+  intro x y hy hsq
+  have hx2 : x % 2 = 0 := nat_even_of_sq_even (by omega)
+  let x' := x / 2
+  have hx_eq : x = 2 * x' := by omega
+  rw [hx_eq, nat_mul2_sq] at hsq
+  have hhalf : 2 * (x' * x') = y * y := Nat.mul_left_cancel (by decide : 0 < 2) hsq
+  have hy2 : y % 2 = 0 := nat_even_of_sq_even (by omega)
+  let y' := y / 2
+  have hy_eq : y = 2 * y' := by omega
+  rw [hy_eq, nat_mul2_sq] at hhalf
+  have hsq' : x' * x' = 2 * (y' * y') := Nat.mul_left_cancel (by decide : 0 < 2) hhalf
+  exact ⟨x', y', by omega, by omega, by omega, hsq'⟩
+
+private theorem nat_no_sqrt3 (a d : Nat) (h : a * a = 3 * (d * d)) : d = 0 := by
+  refine nat_descent ?_ (a + d) a d (Nat.le_refl _) h
+  intro x y hy hsq
+  have hx3 : x % 3 = 0 := nat_div3_of_sq_div3 (by omega)
+  let x' := x / 3
+  have hx_eq : x = 3 * x' := by omega
+  rw [hx_eq, nat_mul3_sq] at hsq
+  have hthird : 3 * (x' * x') = y * y := Nat.mul_left_cancel (by decide : 0 < 3) hsq
+  have hy3 : y % 3 = 0 := nat_div3_of_sq_div3 (by omega)
+  let y' := y / 3
+  have hy_eq : y = 3 * y' := by omega
+  rw [hy_eq, nat_mul3_sq] at hthird
+  have hsq' : x' * x' = 3 * (y' * y') := Nat.mul_left_cancel (by decide : 0 < 3) hthird
+  exact ⟨x', y', by omega, by omega, by omega, hsq'⟩
+
+private theorem nat_no_sqrt6 (a d : Nat) (h : a * a = 6 * (d * d)) : d = 0 := by
+  refine nat_descent ?_ (a + d) a d (Nat.le_refl _) h
+  intro x y hy hsq
+  have hx2 : x % 2 = 0 := nat_even_of_sq_even (by omega)
+  let x' := x / 2
+  have hx_eq : x = 2 * x' := by omega
+  have h6 : 6 * (y * y) = 2 * (3 * (y * y)) := by
+    show (2 * 3) * (y * y) = 2 * (3 * (y * y))
+    exact Nat.mul_assoc 2 3 (y * y)
+  rw [hx_eq, nat_mul2_sq, h6] at hsq
+  have hhalf : 2 * (x' * x') = 3 * (y * y) := Nat.mul_left_cancel (by decide : 0 < 2) hsq
+  have hy2 : y % 2 = 0 := by
+    apply nat_even_of_sq_even
+    have hmod : (3 * (y * y)) % 2 = 0 := by rw [← hhalf]; omega
+    rw [Nat.mul_mod] at hmod
+    exact Nat.mod_mod (y * y) 2 ▸ (by omega : (y * y) % 2 = 0)
+  let y' := y / 2
+  have hy_eq : y = 2 * y' := by omega
+  have h12 : 3 * ((2 * y') * (2 * y')) = 2 * (6 * (y' * y')) := by
+    calc 3 * ((2 * y') * (2 * y'))
+        = 3 * (2 * (2 * (y' * y'))) := by rw [nat_mul2_sq]
+      _ = 2 * (3 * (2 * (y' * y'))) := Nat.mul_left_comm 3 2 (2 * (y' * y'))
+      _ = 2 * (6 * (y' * y')) := by congr 1; exact (Nat.mul_assoc 3 2 (y' * y')).symm
+  rw [hy_eq, h12] at hhalf
+  have hsq' : x' * x' = 6 * (y' * y') := Nat.mul_left_cancel (by decide : 0 < 2) hhalf
+  exact ⟨x', y', by omega, by omega, by omega, hsq'⟩
+
+private theorem rat_sq_ne {m : Nat} {r : Rat}
+    (hr_num : r.num = (m : Int)) (hr_den : r.den = 1)
+    (hno : ∀ a d : Nat, a * a = m * (d * d) → d = 0)
+    (q : Rat) (hq : q * q = r) : False := by
+  have heq := Rat.eq_iff_mul_eq_mul.mp hq
+  have hr1 : ((r.den : Nat) : Int) = 1 := by rw [hr_den]; rfl
+  rw [hr1, hr_num, Int.mul_one] at heq
+  let g := (q.num * q.num).natAbs.gcd (q.den * q.den)
+  have hmul := Rat.mul_def q q
+  have hnorm := Rat.normalize_eq (num := q.num * q.num) (den := q.den * q.den)
+    (Nat.mul_ne_zero q.den_nz q.den_nz)
+  have hnorm_num : (q * q).num = (q.num * q.num) / (g : Int) := by
+    rw [hmul, hnorm]
+  have hnorm_den : (q * q).den = (q.den * q.den) / g := by
+    rw [hmul, hnorm]
+  rw [hnorm_num, hnorm_den] at heq
+  have hint : q.num * q.num = (m : Int) * ((q.den * q.den : Nat) : Int) := by
+    have hc := congrArg (· * (g : Int)) heq
+    rw [Int.ediv_mul_cancel (Int.ofNat_dvd_left.mpr (Nat.gcd_dvd_left _ _)),
+        Int.mul_assoc, ← Int.natCast_mul, Nat.div_mul_cancel (Nat.gcd_dvd_right _ _)] at hc
+    exact hc
+  have hnat : q.num.natAbs * q.num.natAbs = m * (q.den * q.den) := by
+    have hc := congrArg Int.natAbs hint
+    rw [Int.natAbs_mul, Int.natAbs_mul, Int.natAbs_natCast, Int.natAbs_natCast] at hc
+    exact hc
+  exact q.den_nz (hno q.num.natAbs q.den hnat)
+
+theorem rat_no_sqrt2 (u : Rat) : u * u ≠ (2 : Rat) :=
+  fun h => rat_sq_ne (m := 2) (r := 2) rfl rfl nat_no_sqrt2 u h
+
+theorem rat_no_sqrt3 (u : Rat) : u * u ≠ (3 : Rat) :=
+  fun h => rat_sq_ne (m := 3) (r := 3) rfl rfl nat_no_sqrt3 u h
+
+theorem rat_no_sqrt6 (u : Rat) : u * u ≠ (6 : Rat) :=
+  fun h => rat_sq_ne (m := 6) (r := 6) rfl rfl nat_no_sqrt6 u h
+
+private theorem ofN_rat_2 : (ofN 2 : Rat) = 2 := by
+  change ((0 : Rat) + 1) + 1 = 2
+  rw [Rat.zero_add, Rat.add_def]; decide
+
+private theorem ofN_rat_3 : (ofN 3 : Rat) = 3 := by
+  change (((0 : Rat) + 1) + 1) + 1 = 3
+  have h11 : (1 : Rat) + 1 = 2 := by rw [Rat.add_def]; decide
+  rw [Rat.zero_add, h11, Rat.add_def]; decide
+
+private theorem ofN_rat_6 : (ofN 6 : Rat) = 6 := by
+  rw [ofN_mul 2 3, ofN_rat_2, ofN_rat_3, Rat.mul_def]; decide
+
+theorem rat_no_sqrt_ofN2 (u : Rat) : u * u ≠ ofN 2 :=
+  fun h => rat_no_sqrt2 u (h.trans ofN_rat_2)
+
+/-- Explicit real quadratic field `ℚ(√2) ⊂ ℝ`. -/
+abbrev QSqrt2 : Type := QuadExt Rat (ofN 2 : Rat)
+
+/-- `OrdField` instance for `QSqrt2 ≅ ℚ(√2)`. -/
+instance instOrdFieldQSqrt2 : OrdField QSqrt2 :=
+  QuadExt.quadOrdField (ofN 2 : Rat) (f_ofN_succ_pos 1) rat_no_sqrt_ofN2
+
+private theorem qSqrt2_ofN1 : (ofN 1 : QSqrt2) = ⟨1, 0⟩ :=
+  QuadExt.ext (f_zero_add 1) (f_zero_add 0)
+
+private theorem qSqrt2_ofN2 : (ofN 2 : QSqrt2) = ⟨ofN 2, 0⟩ := by
+  change (ofN 1 : QSqrt2) + 1 = ⟨ofN 2, 0⟩
+  rw [qSqrt2_ofN1]
+  apply QuadExt.ext
+  · change (1 : Rat) + 1 = (0 + 1) + 1
+    rw [f_zero_add]
+  · change (0 : Rat) + 0 = 0
+    exact f_zero_add 0
+
+private theorem qSqrt2_ofN3 : (ofN 3 : QSqrt2) = ⟨ofN 3, 0⟩ := by
+  change (ofN 2 : QSqrt2) + 1 = ⟨ofN 3, 0⟩
+  rw [qSqrt2_ofN2]
+  apply QuadExt.ext
+  · rfl
+  · exact f_zero_add 0
+
+def qThreeInQSqrt2 : QSqrt2 := ⟨ofN 3, 0⟩
+
+theorem qThreeInQSqrt2_pos : (0 : QSqrt2) < qThreeInQSqrt2 := by
+  change (0 : QSqrt2) < ⟨ofN 3, 0⟩
+  rw [← qSqrt2_ofN3]
+  exact f_ofN_succ_pos 2
+
+theorem qsqrt2_no_sqrt3 (u : QSqrt2) : u * u ≠ qThreeInQSqrt2 := by
+  intro hu
+  have h1 : u.fst * u.fst + (ofN 2 : Rat) * (u.snd * u.snd) = ofN 3 :=
+    congrArg QuadExt.fst hu
+  have h2 : u.fst * u.snd + u.snd * u.fst = 0 :=
+    congrArg QuadExt.snd hu
+  have h2' : (2 : Rat) * (u.fst * u.snd) = 0 := by
+    have h2eq : (2 : Rat) = (1 : Rat) + 1 := by rw [Rat.add_def]; decide
+    have heq : (2 : Rat) * (u.fst * u.snd) = u.fst * u.snd + u.snd * u.fst := by
+      rw [h2eq, Rat.add_mul, Rat.one_mul, Rat.mul_comm u.snd u.fst]
+    rwa [heq]
+  have hprod0 : u.fst * u.snd = 0 :=
+    (QuadExt.f_mul_eq_zero_or h2').resolve_left (by decide : (2 : Rat) ≠ 0)
+  rcases QuadExt.f_mul_eq_zero_or hprod0 with ha | hb
+  · rw [ha, f_zero_mul, f_zero_add] at h1
+    have h6 : ((2 : Rat) * u.snd) * ((2 : Rat) * u.snd) = 6 := by
+      calc ((2 : Rat) * u.snd) * ((2 : Rat) * u.snd)
+          = (2 : Rat) * ((2 : Rat) * (u.snd * u.snd)) := by
+              rw [Rat.mul_assoc, ← Rat.mul_assoc u.snd 2 u.snd,
+                  Rat.mul_comm u.snd 2, Rat.mul_assoc (2 : Rat)]
+        _ = (2 : Rat) * ((ofN 2 : Rat) * (u.snd * u.snd)) := by
+              congr 1; congr 1; exact ofN_rat_2.symm
+        _ = (2 : Rat) * (ofN 3 : Rat) := by rw [h1]
+        _ = (2 : Rat) * 3 := by rw [ofN_rat_3]
+        _ = 6 := by rw [Rat.mul_def]; decide
+    exact rat_no_sqrt6 ((2 : Rat) * u.snd) h6
+  · rw [hb, f_zero_mul, f_mul_zero, f_add_zero] at h1
+    exact rat_no_sqrt3 u.fst (h1.trans ofN_rat_3)
+
+/-- Explicit iterated real quadratic extension `ℚ(√2, √3) ⊂ ℝ`. -/
+abbrev QSqrt2Sqrt3 : Type := QuadExt QSqrt2 qThreeInQSqrt2
+
+/-- Concrete `OrdField` instance for `QSqrt2Sqrt3 ≅ ℚ(√2, √3) ⊂ ℝ`. -/
+instance instOrdFieldQSqrt2Sqrt3 : OrdField QSqrt2Sqrt3 :=
+  QuadExt.quadOrdField qThreeInQSqrt2 qThreeInQSqrt2_pos qsqrt2_no_sqrt3
+
+/-- Positive square root `+√2` in `ℚ(√2, √3) ⊂ ℝ`. -/
+def qSqrt2 : QSqrt2Sqrt3 := ⟨⟨0, 1⟩, ⟨0, 0⟩⟩
+
+/-- Positive square root `+√3` in `ℚ(√2, √3) ⊂ ℝ`. -/
+def qSqrt3 : QSqrt2Sqrt3 := ⟨⟨0, 0⟩, ⟨1, 0⟩⟩
+
+private theorem qSqrt23_ofN1 : (ofN 1 : QSqrt2Sqrt3) = ⟨⟨1, 0⟩, ⟨0, 0⟩⟩ :=
+  QuadExt.ext (QuadExt.ext (f_zero_add 1) (f_zero_add 0)) (QuadExt.ext (f_zero_add 0) (f_zero_add 0))
+
+private theorem qSqrt23_ofN2 : (ofN 2 : QSqrt2Sqrt3) = ⟨⟨ofN 2, 0⟩, ⟨0, 0⟩⟩ := by
+  change (ofN 1 : QSqrt2Sqrt3) + 1 = ⟨⟨ofN 2, 0⟩, ⟨0, 0⟩⟩
+  rw [qSqrt23_ofN1]
+  apply QuadExt.ext
+  · apply QuadExt.ext
+    · change (1 : Rat) + 1 = (0 + 1) + 1; rw [f_zero_add]
+    · exact f_zero_add 0
+  · exact QuadExt.ext (f_zero_add 0) (f_zero_add 0)
+
+private theorem qSqrt23_ofN3 : (ofN 3 : QSqrt2Sqrt3) = ⟨⟨ofN 3, 0⟩, ⟨0, 0⟩⟩ := by
+  change (ofN 2 : QSqrt2Sqrt3) + 1 = ⟨⟨ofN 3, 0⟩, ⟨0, 0⟩⟩
+  rw [qSqrt23_ofN2]
+  apply QuadExt.ext
+  · apply QuadExt.ext
+    · rfl
+    · exact f_zero_add 0
+  · exact QuadExt.ext (f_zero_add 0) (f_zero_add 0)
+
+theorem qSqrt2_sq : qSqrt2 * qSqrt2 = ofN 2 := by
+  rw [qSqrt23_ofN2]
+  apply QuadExt.ext
+  · change (⟨0, 1⟩ : QSqrt2) * ⟨0, 1⟩ + qThreeInQSqrt2 * ((⟨0, 0⟩ : QSqrt2) * ⟨0, 0⟩) = ⟨ofN 2, 0⟩
+    have hzero : (⟨0, 0⟩ : QSqrt2) = 0 := rfl
+    rw [hzero, f_zero_mul, f_mul_zero, f_add_zero]
+    apply QuadExt.ext
+    · change (0 : Rat) * 0 + (ofN 2 : Rat) * (1 * 1) = ofN 2
+      rw [f_zero_mul, f_zero_add, f_one_mul, f_mul_one]
+    · change (0 : Rat) * 1 + 1 * 0 = 0
+      rw [f_zero_mul, f_mul_zero, f_add_zero]
+  · change (⟨0, 1⟩ : QSqrt2) * (0 : QSqrt2) + (0 : QSqrt2) * ⟨0, 1⟩ = (0 : QSqrt2)
+    rw [f_mul_zero, f_zero_mul, f_add_zero]
+
+theorem qSqrt3_sq : qSqrt3 * qSqrt3 = ofN 3 := by
+  rw [qSqrt23_ofN3]
+  apply QuadExt.ext
+  · change (0 : QSqrt2) * 0 + qThreeInQSqrt2 * ((⟨1, 0⟩ : QSqrt2) * ⟨1, 0⟩) = qThreeInQSqrt2
+    have hone : (⟨1, 0⟩ : QSqrt2) = 1 := rfl
+    rw [hone, f_zero_mul, f_zero_add, f_one_mul, f_mul_one]
+  · change (0 : QSqrt2) * ⟨1, 0⟩ + (⟨1, 0⟩ : QSqrt2) * 0 = (0 : QSqrt2)
+    rw [f_zero_mul, f_mul_zero, f_add_zero]
+
+theorem qSqrt2_pos : (0 : QSqrt2Sqrt3) < qSqrt2 := by
+  have hle : (0 : QSqrt2Sqrt3) ≤ qSqrt2 := by
+    change QuadExt.qPos qThreeInQSqrt2 (QuadExt.qSub qSqrt2 0)
+    have hsub0 : QuadExt.qSub qSqrt2 (0 : QSqrt2Sqrt3) = qSqrt2 := by
+      apply QuadExt.ext <;> · change _ + -(0 : QSqrt2) = _; rw [f_neg_zero, f_add_zero]
+    rw [hsub0]
+    refine Or.inl ⟨?_, f_le_refl (0 : QSqrt2)⟩
+    change QuadExt.qPos (ofN 2 : Rat) (QuadExt.qSub ⟨0, 1⟩ (0 : QSqrt2))
+    have hsub0' : QuadExt.qSub (⟨0, 1⟩ : QSqrt2) 0 = ⟨0, 1⟩ := by
+      apply QuadExt.ext <;> · change _ + -(0 : Rat) = _; rw [f_neg_zero, f_add_zero]
+    rw [hsub0']
+    exact Or.inl ⟨f_le_refl (0 : Rat), ((f_lt_iff_le_not_le (0 : Rat) 1).mp OrdField.zero_lt_one).1⟩
+  have hne : qSqrt2 ≠ 0 := by
+    intro h0
+    have h2 : (ofN 2 : QSqrt2Sqrt3) = 0 := by
+      rw [← qSqrt2_sq, h0, f_zero_mul]
+    exact f_ofN_succ_ne_zero 1 h2
+  exact QuadExt.f_lt_pos_of_nonneg_ne hle hne
+
+theorem qSqrt3_pos : (0 : QSqrt2Sqrt3) < qSqrt3 := by
+  have hle : (0 : QSqrt2Sqrt3) ≤ qSqrt3 := by
+    change QuadExt.qPos qThreeInQSqrt2 (QuadExt.qSub qSqrt3 0)
+    have hsub0 : QuadExt.qSub qSqrt3 (0 : QSqrt2Sqrt3) = qSqrt3 := by
+      apply QuadExt.ext <;> · change _ + -(0 : QSqrt2) = _; rw [f_neg_zero, f_add_zero]
+    rw [hsub0]
+    refine Or.inl ⟨f_le_refl (0 : QSqrt2), ?_⟩
+    change QuadExt.qPos (ofN 2 : Rat) (QuadExt.qSub ⟨1, 0⟩ (0 : QSqrt2))
+    have hsub0' : QuadExt.qSub (⟨1, 0⟩ : QSqrt2) 0 = ⟨1, 0⟩ := by
+      apply QuadExt.ext <;> · change _ + -(0 : Rat) = _; rw [f_neg_zero, f_add_zero]
+    rw [hsub0']
+    exact Or.inl ⟨((f_lt_iff_le_not_le (0 : Rat) 1).mp OrdField.zero_lt_one).1, f_le_refl (0 : Rat)⟩
+  have hne : qSqrt3 ≠ 0 := by
+    intro h0
+    have h3 : (ofN 3 : QSqrt2Sqrt3) = 0 := by
+      rw [← qSqrt3_sq, h0, f_zero_mul]
+    exact f_ofN_succ_ne_zero 2 h3
+  exact QuadExt.f_lt_pos_of_nonneg_ne hle hne
+
+/-- Explicit `Sqrt23 QSqrt2Sqrt3` witness realizing `(√2, √3)` inside `ℚ(√2, √3) ⊂ ℝ`. -/
+def qSqrt23 : Sqrt23 QSqrt2Sqrt3 where
+  r2 := qSqrt2
+  r3 := qSqrt3
+  hr2 := qSqrt2_sq
+  hr3 := qSqrt3_sq
+
+/-- **Explicit Concrete Subfield Theorem (`ℚ(√2, √3) ⊂ ℝ`)**:
+    Instantiates the entire Problem 23 theorem suite inside the explicit real subfield
+    `QSqrt2Sqrt3 ≅ ℚ(√2, √3) ⊂ ℝ`, proving non-vacuity of the abstract `[OrdField R]` and
+    `Sqrt23 R` hypotheses with positive roots `√2 > 0, √3 > 0`. -/
+theorem concrete_real_subfield_solution :
+    ((0 : QSqrt2Sqrt3) < qSqrt2 ∧ (0 : QSqrt2Sqrt3) < qSqrt3) ∧
+    (matMul (matDag (V_iso qSqrt23)) (V_iso qSqrt23) = matId 3) ∧
+    (∀ k (X : Mat (k * 3) (k * 3) QSqrt2Sqrt3), IsPSD X →
+      IsPSD (fun i j => sumFinCx 3 (fun t =>
+        matMul (matMul (tensorIdMat (by decide) k (M_kraus qSqrt23 t)) X)
+               (matDag (tensorIdMat (by decide) k (M_kraus qSqrt23 t))) i j))) ∧
+    (∀ k (X : Mat (k * 3) (k * 3) QSqrt2Sqrt3), IsPSD X →
+      IsPSD (fun i j => sumFinCx 3 (fun t =>
+        matMul (matMul (tensorIdMat (by decide) k (N_kraus qSqrt23 t)) X)
+               (matDag (tensorIdMat (by decide) k (N_kraus qSqrt23 t))) i j))) ∧
+    (∀ ρ, matTrace (channelM qSqrt23 ρ) = matTrace ρ) ∧
+    (∀ ρ, matTrace (channelN qSqrt23 ρ) = matTrace ρ) ∧
+    (∀ ρ, compChannel (M_kraus qSqrt23) ρ = channelN qSqrt23 ρ) ∧
+    (∀ ρ, compChannel (N_kraus qSqrt23) ρ = channelM qSqrt23 ρ) ∧
+    ((∀ ρ, idChannel (channelM qSqrt23 ρ) = compChannel (N_kraus qSqrt23) ρ) ∧
+     (∀ ρ, idChannel (channelN qSqrt23 ρ) = compChannel (M_kraus qSqrt23) ρ)) ∧
+    (∀ c : Fin 3 → Cx QSqrt2Sqrt3,
+      (∀ k : Fin 9, sumFinCx 3 (fun j => c j * vecMat3 (M_kraus qSqrt23 j) k) = 0) →
+      ∀ j : Fin 3, c j = 0) ∧
+    (∀ c : Fin 3 → Cx QSqrt2Sqrt3,
+      (∀ i : Fin 9, sumFinCx 3 (fun t => c t * vecMat3 (N_kraus qSqrt23 t) i) = 0) →
+      ∀ j : Fin 3, c j = 0) ∧
+    HasExactRank3 (choiMatrix (channelM qSqrt23)) ∧
+    HasExactRank3 (choiMatrix (channelN qSqrt23)) ∧
+    channelM qSqrt23 ≠ channelN qSqrt23 ∧
+    (¬ ∃ D : Mat 3 3 QSqrt2Sqrt3 → Mat 3 3 QSqrt2Sqrt3,
+      IsPositiveLinearMap D ∧ ∀ ρ, D (channelM qSqrt23 ρ) = channelN qSqrt23 ρ) ∧
+    (¬ ∃ D : Mat 3 3 QSqrt2Sqrt3 → Mat 3 3 QSqrt2Sqrt3,
+      IsPositiveLinearMap D ∧ ∀ ρ, D (channelN qSqrt23 ρ) = channelM qSqrt23 ρ) :=
+  ⟨⟨qSqrt2_pos, qSqrt3_pos⟩,
+   V_isometry qSqrt23,
+   fun k {_} hX => M_CP qSqrt23 k hX,
+   fun k {_} hX => N_CP qSqrt23 k hX,
+   M_TP qSqrt23,
+   N_TP qSqrt23,
+   comp_M_eq_N qSqrt23,
+   comp_N_eq_M qSqrt23,
+   mutual_degradable qSqrt23,
+   choiVecM_linear_independent qSqrt23,
+   choiVecN_linear_independent qSqrt23,
+   choiM_rank_eq_three qSqrt23,
+   choiN_rank_eq_three qSqrt23,
+   channels_distinct qSqrt23,
+   M_not_degradable qSqrt23,
+   N_not_degradable qSqrt23⟩
+
+end ConcreteRealSubfield
 
 end FORM20433_Problem23

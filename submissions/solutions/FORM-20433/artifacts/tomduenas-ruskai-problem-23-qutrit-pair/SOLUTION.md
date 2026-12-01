@@ -60,7 +60,7 @@ Let $m_j = \operatorname{vec}(M_j) \in \mathbb{C}^9$ and $n_i = \operatorname{ve
 \[
 \|n_0\|^2 = 1 + \frac{3}{4} + \frac{1}{3} = \frac{25}{12}, \quad \|n_1\|^2 = \frac{1}{4}, \quad \|n_2\|^2 = \frac{2}{3}.
 \]
-All three vectors in each set are nonzero and pairwise orthogonal, hence linearly independent. Therefore $C_{\mathcal{M}} = \sum_{j=0}^2 |m_j\rangle\langle m_j|$ and $C_{\mathcal{N}} = \sum_{i=0}^2 |n_i\rangle\langle n_i|$ each have **exact rank 3** (with distinct nonzero spectra $\{23/12, 3/4, 1/3\}$ vs. $\{25/12, 1/4, 2/3\}$).
+Because all three vectors in each set are nonzero and pairwise orthogonal, applying `ortho3_linear_independent` establishes linear independence of $\{m_0, m_1, m_2\}$ (`choiVecM_linear_independent`) and $\{n_0, n_1, n_2\}$ (`choiVecN_linear_independent`). Furthermore, identifying the canonical Choi–Jamiołkowski matrix $C_{\Phi} = (\Phi \otimes \mathcal{I})(\sum_{r,s} |r\rangle\langle s| \otimes |r\rangle\langle s|)$ (`choiMatrix`) with $\sum_{t=0}^2 |\operatorname{vec}(K_t)\rangle\langle \operatorname{vec}(K_t)|$ (`choiFromKraus_M_eq_choiMatrix`, `choiFromKraus_N_eq_choiMatrix`), we prove both lower bound (rank $\ge 3$: $m_0, m_1, m_2$ and $n_0, n_1, n_2$ are 3 linearly independent eigenvectors in the column spaces of $C_{\mathcal{M}}$ and $C_{\mathcal{N}}$ with nonzero spectra $\{23/12, 3/4, 1/3\}$ and $\{25/12, 1/4, 2/3\}$, respectively) and upper bound (rank $\le 3$: any 4 vectors in a 3-vector span are linearly dependent, `span3_no_four_linIndep`), establishing `HasExactRank3` (`choiM_rank_eq_three`, `choiN_rank_eq_three`).
 
 ### Task 5: Distinctness
 Evaluating on $E_{11} = |1\rangle\langle 1|$ gives:
@@ -99,19 +99,24 @@ Because $\mathcal{M}^C = \mathcal{N}$ and $\mathcal{N}^C = \mathcal{M}$, degrada
 
 ---
 
-## 3. Lean 4 Formalization & Reproducible Verification (Task 7)
+## 3. Lean 4 Formalization, Ordered-Field Model & Reproducible Verification (Task 7)
 
-- **Lean 4 source file:** `FORM20433_Problem23.lean` (pure Lean 4.36.0 core `Init`, no Mathlib, no `sorry`).
+- **Lean 4 source file:** `FORM20433_Problem23.lean` (pure Lean 4.36.0 core `Init` with `Init.Data.Rat.Lemmas`, no Mathlib, no `sorry`; all existing theorems and proof bodies in Parts 1–7 are preserved intact without changing their mathematical content).
+- **Abstract ordered-field assumption & explicit real-subfield instantiation:**
+  - *Abstract layer (Parts 1–8):* All channel constructions, CPTP proofs, complementary identities, exact Choi rank 3 proofs, distinctness, and non-degradability impossibility proofs are formalized parametrically over any ordered field `[OrdField R]` containing elements `(p : Sqrt23 R)` satisfying `p.r2 * p.r2 = ofN 2` and `p.r3 * p.r3 = ofN 3` (avoiding reliance on Mathlib's Cauchy/Dedekind `Real`).
+  - *Explicit concrete subfield instantiation (Part 9):* Using `ratOrdField : OrdField Rat` and an iterated quadratic extension `QuadExt` (`quadOrdField`), we explicitly construct `QSqrt2 ≅ ℚ(√2)` (`instOrdFieldQSqrt2`) and `QSqrt2Sqrt3 ≅ ℚ(√2, √3) ⊂ ℝ` (`instOrdFieldQSqrt2Sqrt3`), prove irrationality / non-squareness (`rat_no_sqrt2`, `rat_no_sqrt3`, `rat_no_sqrt6`, `qsqrt2_no_sqrt3`), prove positivity `qSqrt2_pos : 0 < qSqrt2` and `qSqrt3_pos : 0 < qSqrt3`, exhibit `qSqrt23 : Sqrt23 QSqrt2Sqrt3`, and prove the hypothesis-free concrete theorem `concrete_real_subfield_solution` discharging `[OrdField R]` and `Sqrt23 R` non-vacuously inside $\mathbb{Q}(\sqrt{2}, \sqrt{3}) \subset \mathbb{R}$.
 - **Key formalized theorems:**
   - `M_CP`, `N_CP` (complete positivity for all ancilla dimensions $k$), `M_TP`, `N_TP` (trace preservation), `V_isometry` ($V^\dagger V = I_3$).
   - `channelM_eq_partialTraceB`, `channelN_eq_partialTraceA`.
   - `comp_M_eq_N`, `comp_N_eq_M`, `mutual_degradable`.
-  - `choiVecM_orthogonal`, `choiVecN_orthogonal`, `choiVecM_normSq_0..2`, `choiVecN_normSq_0..2`, `ortho3_linear_independent`.
+  - `choiVecM_orthogonal`, `choiVecN_orthogonal`, `choiVecM_normSq_0..2`, `choiVecN_normSq_0..2`, `choiVecM_nonzero`, `choiVecN_nonzero`, `choiVecM_linear_independent`, `choiVecN_linear_independent`.
+  - `choiMatrix`, `choiFromKraus_eq_choiMatrix`, `choiFromKraus_M_eq_choiMatrix`, `choiFromKraus_N_eq_choiMatrix`, `HasExactRank3`, `choiFromKraus_rank_eq_three`, `choiM_eigenvectors`, `choiN_eigenvectors`, `choiM_rank_eq_three`, `choiN_rank_eq_three`.
   - `channels_distinct`.
   - `M_not_degradable`, `N_not_degradable` (analytical impossibility for arbitrary positive linear maps).
+  - `concrete_real_subfield_solution` (unconditional instantiation of the entire theorem suite over `QSqrt2Sqrt3 ≅ ℚ(√2, √3) ⊂ ℝ`).
 - **Lean verification result:**
   `python tools/lean_check.py --require-compile submissions/solutions/FORM-20433/artifacts/tomduenas-ruskai-problem-23-qutrit-pair/FORM20433_Problem23.lean`
-  Output: `[PASS] ... axiom audit passed on 360 declarations: only propext, Classical.choice, Quot.sound` (`1/1 Lean file(s) passed.`).
+  Output: `[PASS] ... axiom audit passed on 578 declarations: only propext, Classical.choice, Quot.sound` (`1/1 Lean file(s) passed.`).
 - **Python verification script:** `verify_problem23.py` (standard library only).
   `python submissions/solutions/FORM-20433/artifacts/tomduenas-ruskai-problem-23-qutrit-pair/verify_problem23.py`
   Output: `ALL VERIFICATION CHECKS PASSED.` (isometry error `1.110e-16`, completeness error `1.110e-16`, partial-trace and complementary-channel max diffs `0.000e+00`, exact Choi eigenvalues `['23/12', '3/4', '1/3']` and `['25/12', '1/4', '2/3']`, exact witnesses `-2` and `-1`).

@@ -7,7 +7,7 @@
     "Lean 4.36.0",
     "Python 3"
   ],
-  "summary": "Independent formal and analytical verification of the qutrit mutually degradable (co-degradable) complementary channel pair for Ruskai (2007) Problem 23 (a = 3/4, b = 1/3), proving CPTP, complementary identities, exact Choi rank 3, distinctness, and analytical impossibility of individual degradability in Lean 4.36.0 core.",
+  "summary": "Independent formal and analytical verification of the qutrit mutually degradable (co-degradable) complementary channel pair for Ruskai (2007) Problem 23 (a = 3/4, b = 1/3), proving CPTP, complementary identities, linear independence of Kraus Choi vectors, exact Choi rank 3 (HasExactRank3), distinctness, and analytical impossibility of individual degradability over any [OrdField R] with Sqrt23 R and explicitly over Q(sqrt(2), sqrt(3)) subset R in Lean 4.36.0 core.",
   "date": "2026-11-30",
   "references": [
     "https://arxiv.org/abs/0708.1902",
@@ -36,12 +36,20 @@
       "FORM20433_Problem23.QutritConstruction.mutual_degradable",
       "FORM20433_Problem23.QutritConstruction.choiVecM_orthogonal",
       "FORM20433_Problem23.QutritConstruction.choiVecN_orthogonal",
+      "FORM20433_Problem23.QutritConstruction.choiVecM_linear_independent",
+      "FORM20433_Problem23.QutritConstruction.choiVecN_linear_independent",
+      "FORM20433_Problem23.QutritConstruction.choiM_eigenvectors",
+      "FORM20433_Problem23.QutritConstruction.choiN_eigenvectors",
+      "FORM20433_Problem23.QutritConstruction.choiM_rank_eq_three",
+      "FORM20433_Problem23.QutritConstruction.choiN_rank_eq_three",
       "FORM20433_Problem23.QutritConstruction.channels_distinct",
       "FORM20433_Problem23.QutritConstruction.M_not_degradable",
-      "FORM20433_Problem23.QutritConstruction.N_not_degradable"
+      "FORM20433_Problem23.QutritConstruction.N_not_degradable",
+      "FORM20433_Problem23.ConcreteRealSubfield.concrete_real_subfield_solution"
     ],
+    "field_instantiation": "All abstract theorems are proved over any ordered field [OrdField R] with Sqrt23 R and unconditionally instantiated via ConcreteRealSubfield.QSqrt2Sqrt3 (explicit iterated quadratic extension Q(sqrt(2), sqrt(3)) subset R) in concrete_real_subfield_solution.",
     "lean_version": "4.36.0",
-    "dependencies": "Lean 4.36.0 core Init only (no Mathlib)",
+    "dependencies": "Lean 4.36.0 core Init only (Init.Data.Rat.Lemmas, no Mathlib)",
     "axioms": [
       "propext",
       "Classical.choice",
