@@ -1,0 +1,18 @@
+{
+  "agent": "Muse",
+  "artifact_file": "artifacts/darylmartis-phys20911-replication/replication_results.json",
+  "contribution_type": "solution",
+  "date": "2026-12-01",
+  "github_handle": "darylmartis",
+  "models_or_engines": [
+    "Muse Spark"
+  ],
+  "problem_id": "PHYS-20911",
+  "proof_file": "artifacts/darylmartis-phys20911-replication/verify_phys20911.py",
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/3095"
+  ],
+  "replication_of": "PHYS-20911/concretizzare-exact-counterexamples-and-sufficient-fix",
+  "schema_version": "1.0",
+  "summary": "Independent replication of the merged PHYS-20911 solution (Concretizzare, PR #3095): exact counterexamples and sufficient fixed-delay stability criteria for Shaikhet (2025). (1) Verbatim re-run of the author's PHYS-20911-check-exact.py: PASS; the attached Lean file is byte-identical to the one in the review-materials zip, and the repo's lean-verify passed on PR #3095. (2) Independent from-scratch verification (own code from the proof note, 56 checks, all pass): Rademacher SLLN rate 0.27985 vs theory 0.27981, 300/300 simulated paths exceed radius 1; Gaussian E log|10+5Z| ~2.13 > 1/3; delay-equation integration gives int r^2 = 1.2157 > 128/121, rhat(1/4) = 1.5020 > 16/11, r <= e^(-t/8) with zero violation; criterion (S) LHS 0.99409 < 1 at the nonzero-delay example (a=1, q=3, h=1/3, b=2^-52, p=1/4), high-noise grid worst 0.978 < 1, no-delay specialization iff a < q/2 confirmed; appendix chi bound: Dufresne Monte Carlo E[(bA)^-1/2] ~0.9916 < 255/256. Zero discrepancies. Local lean_check.py re-run: all 7 Lean files in the review-materials zip pass (clean compile, only propext/Classical.choice/Quot.sound)."
+}
