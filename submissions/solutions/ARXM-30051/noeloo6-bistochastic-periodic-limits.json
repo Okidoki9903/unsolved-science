@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30051",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an exact rational checker"
+  ],
+  "summary": "Resolve the asymptotic trajectory question in Problem 13 quantitatively. The Markov cyclic classes of the barycentric derivative give the exact phase vectors for every interior input, with a computable geometric error bound. A finite support circuit and its face derivatives give all boundary limits. Classify interior periodic points and show the sharp maximal interior period is Landau’s function.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-bistochastic-periodic-limits/README.md",
+  "proof_file": "artifacts/noeloo6-bistochastic-periodic-limits/RadialRigidity.lean",
+  "reduction": {
+    "target": "a finite support circuit and the cyclic classes of finite Markov matrices",
+    "argument": "The nonlinear map transports the initial cyclic class masses exactly. Orthogonal residuals contract geometrically on every support circuit. The exact limiting phases are therefore obtained by a finite support walk and the cyclic decomposition of the face derivative product."
+  },
+  "references": [
+    "https://arxiv.org/abs/0902.4207",
+    "https://doi.org/10.1515/math-2016-0045",
+    "https://arxiv.org/abs/0802.1100",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXM-30051/bistochastic-periodic-limits",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46557009233",
+    "https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/ARXM-30051/noeloo6-robust-bistability.json"
+  ]
+}
