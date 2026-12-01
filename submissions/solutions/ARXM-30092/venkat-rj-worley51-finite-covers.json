@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30092",
+  "contribution_type": "reduction",
+  "github_handle": "Venkat-RJ",
+  "models_or_engines": [
+    "Codex",
+    "Lean 4.36.0"
+  ],
+  "summary": "Solves Problem 51 in the November 9 working edition of the tableaux notebook: characterizes finite upper and lower covers throughout the finite-difference lattice of a reference ideal by bounded predecessor and successor counts in the underlying poset.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/venkat-rj-worley51/Proof.md",
+  "proof_file": "artifacts/venkat-rj-worley51/FiniteCovers.lean",
+  "reduction": {
+    "target": "Two bounded layers of the poset relative to a fixed reference ideal (Worley, Problem 51)",
+    "argument": "For a point outside the reference ideal R, count its strict predecessors outside R. For a point in R, count its strict successors in R. The lattice of ideals at finite symmetric difference from R has finitely many upward and downward covers at every member exactly when, for every natural number n, only finitely many points on each side have count at most n. The written proof identifies these layers with the possible membership changes in a ball of radius n+1 about R in the cover graph. The Lean proof independently proves both directions through finite fibres of strict predecessor sets and order duality."
+  },
+  "references": [
+    "https://theworld.com/~worley/Math/problem-notebook.pdf#nameddest=problem-51",
+    "https://arxiv.org/abs/2603.05841v3",
+    "https://arxiv.org/abs/2509.25446v3"
+  ]
+}
