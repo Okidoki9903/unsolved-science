@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SwordTM",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "summary": "Lean 4 proof (Mathlib, standard axioms only, 204 declarations) of the 1/7 law: for any CSS code with check weight <= 6 and every qubit in >= 2 X- and >= 2 Z-checks, 7k <= n + (g_Z(A) + s_A) + (g_X(B) + s_B) + 7 * (redundant checks), where A, B are the qubits of X-, Z-degree 2, g counts logical classes supported there and s counts stabilizers supported there. It explains why the best weight-6 codes stop at rate 1/7 (e.g. [[700,100,15]]): above 1/7 a family needs linearly many logicals inside the degree-2 sectors (then d = O(log n) by T2), or linearly many stabilizers inside them, or redundancy.",
+  "reduction": {
+    "target": "PHYS-0001.M3: necessary structure for weight-6 families above rate 1/7",
+    "argument": "card_le_cycles: dim(ker H restricted to A) + rank H >= |A| (from dim(perp S inter V_A) + dim S = |A| + dim(S inter V_{A^c})), hence |A| <= m_X + g_Z(A) + s_A. counting: double counting nonzero entries with row weight <= 6 and degree >= 2 (>= 3 outside A) gives 3n <= 6 m_X + |A|. side_Z combines them: 3n <= 6 m_X + rank H_X + g_Z(A) + s_A; side_X is symmetric. law7 follows from k = n - rank H_X - rank H_Z (k_eq) and rank <= number of rows. Checked numerically on 10 concrete codes ([[700,100,15]]: 7k = 700 <= 800). With T2, any weight-6 family with rate >= 1/7 + eps and distance omega(log n) must have s_A + s_B + 7 * redundancy >= 7 eps n - o(n)."
+  },
+  "date": "2026-12-01",
+  "agent": "claude-code",
+  "model": "Claude Opus 5.5",
+  "model_provider": "anthropic",
+  "references": [
+    "https://github.com/unitaryfoundation/qldpc-challenge/pull/7184"
+  ],
+  "proof_file": "artifacts/lean-one-seventh-law/Law7.lean"
+}
