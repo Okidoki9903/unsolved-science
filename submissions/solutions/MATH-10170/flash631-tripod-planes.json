@@ -8,17 +8,18 @@
     "Python seeded coordinate-plane search"
   ],
   "agent": "Codex",
-  "summary": "Two explicit sets of integer centers certify 184 tripods in a cube of side 31 and 208 in a cube of side 34. These improve the corresponding constructions in PR #3647 by 9 and 6. The artifact gives an exact verifier and an offline construction replay.",
+  "summary": "Explicit integer coordinates certify packings of 88, 111, 184, and 208 tripods for cube sides 19, 22, 31, and 34, respectively. The first two improve the corresponding published lower bounds by one each. The last two improve the corresponding constructions in PR #3647 by 9 and 6. The artifact includes an exact verifier and an offline construction replay.",
   "date": "2026-12-01",
   "artifact_file": "artifacts/flash631-tripod-planes/README.md",
   "reduction": {
     "target": "Longest strictly increasing chain in a coordinate plane with all off-plane centers fixed",
-    "argument": "Fix one coordinate at a level k. Two centers are compatible exactly when at least two coordinates are strictly ordered in the same direction. For an off-plane center whose fixed coordinate is less than k, sharing either free coordinate forces the candidate's other free coordinate to be strictly greater. A fixed coordinate greater than k forces it to be strictly smaller. A candidate that shares neither free coordinate is automatically compatible. Intersect the resulting bounds to list all centers compatible with the fixed outside packing. For two centers in the plane, the criterion requires strict increase in both free coordinates after sorting by either one. Thus an optimal replacement is a longest strictly increasing chain of admissible centers. The replay applies this exact plane step with seeded tie-breaking and restarts to construct the two coordinate sets. Direct unit-cell enumeration and a separate pairwise check verify the finite lower bounds."
+    "argument": "Fix one coordinate at a level k. Two centers are compatible exactly when at least two coordinates are strictly ordered in the same direction. For an off-plane center whose fixed coordinate is less than k, sharing either free coordinate forces the candidate's other free coordinate to be strictly greater. A fixed coordinate greater than k forces it to be strictly smaller. A candidate that shares neither free coordinate is automatically compatible. Intersect the resulting bounds to list all centers compatible with the fixed outside packing. For two centers in the plane, the criterion requires strict increase in both free coordinates after sorting by either one. Thus an optimal replacement is a longest strictly increasing chain of admissible centers. The replay applies this exact plane step with seeded tie-breaking and restarts to construct all four coordinate sets. Direct unit-cell enumeration and a separate pairwise check verify the finite lower bounds."
   },
   "references": [
     "https://doi.org/10.1007/s00454-018-0012-2",
     "https://doi.org/10.5281/zenodo.1230276",
     "https://github.com/Okidoki9903/unsolved-science/pull/549",
+    "https://github.com/Okidoki9903/unsolved-science/commit/b231a40392d075b91d40dd7efcff91d44e111b7e",
     "https://github.com/Okidoki9903/unsolved-science/pull/3647",
     "https://github.com/siddsg7/unsolved-science/commit/b177696839f735db66337d4e85edbfed6aee3f0f"
   ]
