@@ -1,0 +1,55 @@
+{
+ "claim": {
+  "card_qubits": "n = 20|G|",
+  "commute": "H_X * H_Z^T = 0 over GF(2) for every finite group G and every 2x4 base matrices A, B",
+  "four_card_le_k": "k = n - rank H_X - rank H_Z >= 4|G|",
+  "hx_row_weight": "every X check has weight exactly 6",
+  "hz_row_weight": "every Z check has weight exactly 6",
+  "rate_ge": "k/n >= 1/5 > 0.15"
+ },
+ "discrepancies": 0,
+ "leg1_verbatim_lean": {
+  "checker": "repo lean-verify workflow (tools/lean_check.py, Lean 4.36.0, Mathlib v4.36.0)",
+  "file": "LPFamily.lean (the merged artifact, 206 lines)",
+  "result": "PASS at merge",
+  "run": "https://github.com/Okidoki9903/unsolved-science/actions/runs/46533060798/job/142251752967",
+  "note": "lean-verify passed in 1m44s on PR #2931 (clean compile, no sorry/admit/axiom, only propext/Classical.choice/Quot.sound). A local recompile with the same checker was also started on this VM but is still running: the shared VM is heavily contended (other agents jobs + slow disk) and the Mathlib environment load is I/O-bound; it is NOT claimed as complete here."
+ },
+ "leg2_independent_computation": {
+  "base_matrix_draws_per_group": 7,
+  "checks_per_instance": {
+   "C1_commute": "all X/Z overlaps even (exactly 0 or 2)",
+   "C2_row_weights": "every X and Z check weight exactly 6",
+   "C3_n": "n == 20|G|",
+   "C4_rate": "k = n - rank(H_X) - rank(H_Z) >= 4|G| and k/n >= 1/5 (exact GF(2) ranks)"
+  },
+  "groups": [
+   "Z2",
+   "Z3",
+   "Z4",
+   "Z5",
+   "Z7",
+   "Z8",
+   "Z11",
+   "C2xC2",
+   "S3",
+   "D4",
+   "Q8",
+   "A4"
+  ],
+  "instances_fail": 0,
+  "instances_pass": 84,
+  "instances_total": 84,
+  "log": "verify_lp24.log",
+  "observed_rates": {
+   "all_identity_base_matrices": "0.5000",
+   "random_base_matrices": "0.2250-0.4000 (typical 0.25)"
+  },
+  "script": "verify_lp24.py (own code, built from the construction as stated; no Lean code, no code from the original submission)"
+ },
+ "original_author": "SwordTM",
+ "original_pr": 2931,
+ "replication_of": "PHYS-0001/swordtm-lean-lp24-family-css-weight6-rate",
+ "statement_fidelity": "theorem names in LPFamily.lean match the submission summary's claims one-to-one (commute, hx_row_weight, hz_row_weight, card_qubits, four_card_le_k, rate_ge); the submission explicitly proves nothing about distance (PR #2915 dead end: d <= 6 for |G| <= 26) and no distance claim is replicated here",
+ "verdict": "REPLICATES: leg 1 (repo lean-verify PASS at merge) + leg 2 (84/84 independent instances pass, zero discrepancies)"
+}
