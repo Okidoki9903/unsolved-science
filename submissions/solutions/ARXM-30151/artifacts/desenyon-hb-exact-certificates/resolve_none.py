@@ -1,3 +1,4 @@
+import gzip
 import json, sys, warnings
 from fractions import Fraction as Fr
 from multiprocessing import Pool
@@ -28,9 +29,9 @@ def go(x):
     return {**x, "nd_best_margin": best, "nd_Kmax": KND}
 if __name__ == "__main__":
     warnings.filterwarnings("ignore")
-    m = json.load(open(MAPF))
+    m = json.load((gzip.open if MAPF.endswith(".gz") else open)(MAPF, "rt"))
     with Pool(9) as p: m2 = p.map(go, m, chunksize=16)
-    json.dump(m2, open(MAPF, "w"))
+    json.dump(m2, (gzip.open if MAPF.endswith(".gz") else open)(MAPF, "wt"))
     for x in m2:
         if x.get("kind") == "nd-gram": print("nd cycle", x["gamma"], x["beta"], "K", x["K"], "rank", x["rank"])
     print("still none:", [(x["gamma"], x["beta"], round(x["nd_best_margin"], 6)) for x in m2 if x["class"] == "none"])

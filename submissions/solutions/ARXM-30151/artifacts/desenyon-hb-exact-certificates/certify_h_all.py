@@ -1,3 +1,4 @@
+import gzip
 import json, sys, warnings
 from fractions import Fraction as Fr
 from multiprocessing import Pool
@@ -15,8 +16,8 @@ def go(x):
             return {"gamma": x["gamma"], "beta": x["beta"], "class": "lyap_h", "h": h, "cert": c}
     return x
 if __name__ == "__main__":
-    m = json.load(open(MAPF)); idx = [i for i, x in enumerate(m) if x["class"] == "none"]
+    m = json.load((gzip.open if MAPF.endswith(".gz") else open)(MAPF, "rt")); idx = [i for i, x in enumerate(m) if x["class"] == "none"]
     with Pool(9) as p: res = p.map(go, [m[i] for i in idx], chunksize=1)
     for i, r in zip(idx, res): m[i] = r
-    json.dump(m, open(MAPF, "w"))
+    json.dump(m, (gzip.open if MAPF.endswith(".gz") else open)(MAPF, "wt"))
     for r in res: print(r["gamma"], r["beta"], r["class"], r.get("h"))

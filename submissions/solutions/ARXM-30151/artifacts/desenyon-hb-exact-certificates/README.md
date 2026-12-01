@@ -62,7 +62,7 @@ Controls:
 | Cycle, exact | **679**: 672 1D rotation-type, 4 1D exhaustive-ordering, 3 any-dimension (Gram rank 3, K = 11–13) |
 | Unresolved | **9** |
 
-`python3 verify_map.py map50.json 1/100` re-verifies all 2,392 certificates. Result: 0 failures.
+`python3 verify_map.py map50.json.gz 1/100` re-verifies all 2,392 certificates. Result: 0 failures.
 
 The Lyapunov and cycle regions meet along a sharp curve. The 9 unresolved cells all lie on that curve, roughly one
 per row. At this resolution, the blank area of the paper's Fig. 2 is resolved except along the boundary itself.
@@ -76,7 +76,7 @@ At **(γ, β) = (324/125, 11/25)**, κ = 0.01 (an unresolved boundary cell):
 - **No Lyapunov function of the paper's form exists, for any ρ ≤ 1.**
   `python3 verify_farkas.py farkas_324_125_11_25.json`
 - **No heavy-ball cycle of length K = 2, …, 24 exists, in any dimension.**
-  `python3 verify_nocycle_nd.py nocycle_nd_324_125_11_25.json` (K ≤ 48: see `nocycle_nd_324_125_11_25_K48.json` if present)
+  `python3 verify_nocycle_nd.py nocycle_nd_324_125_11_25.json.gz` (K ≤ 48: see `nocycle_nd_324_125_11_25_K48.json.gz`)
 
 The dual margins τ_K stay of order 10⁻⁴ for K = 19–24. They give no sign of a cycle appearing at a larger K, but
 they don't exclude one. So this is a concrete candidate for the first question of Open problem 2. A full answer
@@ -93,7 +93,7 @@ The same pipeline (`run_map.py 1/10 50 map50_k01.json`, then `resolve_none.py 24
 | Cycle (exact) | **640** (635 1D rotation, 4 1D exhaustive, 1 Gram) |
 | Unresolved | **10**, all on the Lyapunov/cycle boundary |
 
-All 2,391 certificates re-verify (`python3 verify_map.py map50_k01.json 1/10`). Exact Farkas certificates show that
+All 2,391 certificates re-verify (`python3 verify_map.py map50_k01.json.gz 1/10`). Exact Farkas certificates show that
 no Lyapunov function of the paper's form exists at 8 of the 10 unresolved points.
 
 At **(γ, β) = (1628/625, 12/25), κ = 0.1**:
@@ -117,7 +117,7 @@ So the "neither (within the stated families)" phenomenon of Result 2 is not spec
 Every certified cell converges linearly, with ρ = 9999/10000 for V. In particular this covers the two "neither (paper's
 family)" points of Results 2 and 3:
 - (324/125, 11/25) at κ = 0.01: `lyap_h2_324_125_11_25.json`, `python3 verify_lyap_h.py lyap_h2_324_125_11_25.json`.
-- (1628/625, 12/25) at κ = 0.1: certificate inside `map50_k01.json`.
+- (1628/625, 12/25) at κ = 0.1: certificate inside `map50_k01.json.gz`.
 
 *Numerical consistency check* (PEP, `hb_pep.py`): at (324/125, 11/25) the worst-case f(x_N) − f* from x_{−1} = x_0 is
 1.06, 1.03, 0.90, 0.64, 0.47, 0.32, 0.22 for N = 5, 10, 20, 40, 60, 80, 100. That is about 0.98 per step, consistent
@@ -125,7 +125,7 @@ with linear convergence.
 
 ### Finer grid: κ = 0.01 at 99 × 99 (9,801 points)
 
-`./full_pipeline_ng.sh 1/100 k001_ng100 100` gives 6,970 one-step Lyapunov points, 36 history-h Lyapunov points
+The pipeline (`run_map.py 1/100 100 F`, `resolve_none.py 24 1/100 F`, `certify_h_all.py 1/100 F`, `certify_h_rest.py 1/100 F`, with F = `map50_k001_ng100.json`) gives 6,970 one-step Lyapunov points, 36 history-h Lyapunov points
 (h = 2..6), and 2,793 exact cycles. **9,799 of 9,801 points are exactly classified** (`python3 verify_map.py
 map50_k001_ng100.json.gz 1/100`, 0 failures). The two unresolved cells are numerically on the boundary:
 - (196/625, 24/25), the same cell as on the coarse grid;
@@ -179,7 +179,7 @@ vertices, it is a cycle on the whole cell: heavy-ball does not converge anywhere
 The certificates use h = 1 or 2 and ρ = 9999/10000. Their multipliers are stored with small denominators: they are
 rounded, and the linear equalities are then restored exactly by re-solving a few pivot unknowns (`compact_cert`).
 
-*Run.* `run_cells.py` covers the 49 × 49 grid cells of `map50.json` with an adaptive quadtree up to depth 3, and
+*Run.* `run_cells.py` covers the 49 × 49 grid cells of `map50.json.gz` with an adaptive quadtree up to depth 3, and
 `refine_cells.py` adds 2 more levels on the unresolved cells. The covered square is
 [1/100, 99/100]² in (t, β), which is 96.04% of the triangle.
 
@@ -238,9 +238,9 @@ exists and no cycle of any length exists.
 
 ```
 python3 test_interp.py                          # interpolation inequality regression
-python3 verify_map.py map50.json 1/100          # all map certificates (pure Python)
+python3 verify_map.py map50.json.gz 1/100          # all map certificates (pure Python)
 python3 verify_farkas.py farkas_324_125_11_25.json
-python3 verify_nocycle_nd.py nocycle_nd_324_125_11_25.json
+python3 verify_nocycle_nd.py nocycle_nd_324_125_11_25.json.gz
 python3 verify_cells.py cells_k001_ng50.json.gz  # region classification (~3 min)
 pip install numpy scipy cvxpy                   # only for the searches:
 python3 run_map.py 1/100 50 map50.json && python3 resolve_none.py 24
@@ -248,7 +248,7 @@ python3 run_map.py 1/100 50 map50.json && python3 resolve_none.py 24
 
 ## Limitations
 
-- Five κ values (0.005, 0.01, 0.05, 0.1, 0.2) and one grid resolution are covered (`full_pipeline.sh MU TAG` reproduces any κ).
+- Five κ values (0.005, 0.01, 0.05, 0.1, 0.2) and one grid resolution are covered (any κ: `run_map.py MU 50 F`, then `resolve_none.py 24 MU F`, `certify_h_all.py MU F`, `certify_h_rest.py MU F`, and `verify_map.py F MU`).
 - The "no Lyapunov" statement is for the paper's one-step family (longer histories do succeed there, see Result 4), certified by the standard interpolation-based S-procedure.
   It is not a statement about all Lyapunov functions.
 - "No cycle" is proved only up to the stated length K.
