@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "github_handle": "SkyMason",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "problem_id": "PHYS-20413",
+  "artifact_file": "artifacts/skymason-country-station-split/README.md",
+  "contribution_type": "spec_audit",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python standard library",
+    "SciPy"
+  ],
+  "summary": "For 69 U.S. gauges in two archives, a one-day-ahead benchmark ranked next-day discharge using yesterday's flow. Allowing the same station as the nearest donor produced a median Spearman correlation of 0.970. Excluding the shared national identifier produced 0.849 on the same dates. Four national registers also resolved the direction of 19 coordinate discrepancies. A prior release discussion had already identified the four Australian records examined in detail. Eleven additional Czech station pairs were confirmed against official flood profiles and national yearbook rows. Three still crossed the earlier identifier-group split.",
+  "spec_issue": {
+    "loophole": "In an evaluation advertised for unseen gauges, a second archive can supply the target station's own earlier discharge. Of 1,588 exact-identifier matches in a wider metadata audit, 502 crossed a fixed record-level split. In the separate U.S. baseline, 69 of 69 unrestricted nearest donors were the target station under a second dataset name. The baseline allowed both arms to use a donor's previous-day observation. Removing aliases lowered the rank score in 68 of 69 cases. A Czech registry crosswalk identified eleven additional physical gauges with different identifier systems. Three of those eleven still crossed the exact-ID grouped split.",
+    "proposed_fix": "For unseen-gauge evaluation, group all aliases before splitting or selecting donors. Publish a national-ID crosswalk, coordinates, exclusions, donor distances and per-station accuracy on identical dates. Treat the station location and the modelled outlet as distinct fields. For the known-station forecasting task, state that yesterday's flow at the target is an input. This experiment measures the practical difference between two donor rules on known U.S. aliases. Where national systems use separate profile and database identifiers, add verified agency crosswalks before splitting."
+  },
+  "payload": {
+    "by_dataset": {
+      "camels": {
+        "held_together_crosses": 0,
+        "matched_pairs": 69,
+        "over_5km": 0,
+        "record_split_crosses": 17,
+        "reported_pairs": 69
+      },
+      "camelsaus": {
+        "held_together_crosses": 0,
+        "matched_pairs": 191,
+        "over_5km": 3,
+        "record_split_crosses": 69,
+        "reported_pairs": 191
+      },
+      "camelsbr": {
+        "held_together_crosses": 0,
+        "matched_pairs": 202,
+        "over_5km": 5,
+        "record_split_crosses": 58,
+        "reported_pairs": 202
+      },
+      "camelscl": {
+        "held_together_crosses": 0,
+        "matched_pairs": 0,
+        "over_5km": 0,
+        "record_split_crosses": 0,
+        "reported_pairs": 0
+      },
+      "camelsgb": {
+        "held_together_crosses": 0,
+        "matched_pairs": 0,
+        "over_5km": 0,
+        "record_split_crosses": 0,
+        "reported_pairs": 0
+      },
+      "hysets": {
+        "held_together_crosses": 0,
+        "matched_pairs": 944,
+        "over_5km": 11,
+        "record_split_crosses": 301,
+        "reported_pairs": 944
+      },
+      "lamah": {
+        "held_together_crosses": 0,
+        "matched_pairs": 182,
+        "over_5km": 0,
+        "record_split_crosses": 57,
+        "reported_pairs": 183
+      }
+    },
+    "core_records": 15960,
+    "grdc_id_mismatches": {
+      "national_table_ids_without_same_id_in_time_series": [
+        "GRDC_4147350",
+        "GRDC_4214615"
+      ],
+      "time_series_without_same_id_in_national_table": [
+        "GRDC_4114615",
+        "GRDC_4147060"
+      ]
+    },
+    "grdc_records": 5356,
+    "group_split_crossing_matched_groups": 0,
+    "group_split_crossing_pairs": 0,
+    "group_split_sizes": {
+      "test": 4372,
+      "train": 16944
+    },
+    "largest_coordinate_gap_km": 561.895667,
+    "matched_country_id_groups": 1515,
+    "matched_pairs": 1588,
+    "over_5km_pairs": 19,
+    "record_split_crossing_matched_groups": 496,
+    "record_split_crossing_pairs": 502,
+    "record_split_sizes": {
+      "test": 4316,
+      "train": 17000
+    },
+    "reported_pairs": 1589,
+    "within_5km_record_split_crossing_pairs": 496,
+    "paired_forecast": {
+      "targets_selected": 69,
+      "targets_scored": 69,
+      "exclusions": {},
+      "joint_gauge_days": 251003,
+      "joint_days_per_scored_gauge_min": 3198,
+      "joint_days_per_scored_gauge_max": 3652,
+      "nearest_matches_national_id": 69,
+      "median_nearest_correlation": 0.9696523177004939,
+      "median_distinct_correlation": 0.8491696418886328,
+      "median_paired_difference": 0.10848231424012156,
+      "same_station_higher": 68,
+      "ties": 0,
+      "distinct_station_higher": 1,
+      "minimum_paired_difference": -0.02743682347685239,
+      "maximum_paired_difference": 0.3454686973718961,
+      "median_nearest_distance_km": 0.242484,
+      "median_distinct_distance_km": 37.685225
+    },
+    "registry_check": {
+      "flagged_station_pairs": 19,
+      "national_snapshots": 21,
+      "flagged_pairs_by_country": {
+        "AU": 3,
+        "BR": 5,
+        "CA": 8,
+        "US": 3
+      },
+      "max_core_to_registry_km": 0.29709449795647386,
+      "min_extension_to_registry_km": 5.449513321547629,
+      "max_extension_to_registry_km": 561.8956674847861,
+      "outlet_rows": 5356,
+      "outlet_coordinates_missing": 0,
+      "latitude_out_of_range": 4,
+      "longitude_out_of_range": 0,
+      "reversed_outlet_to_registry_km_range": [
+        0.02475924451889733,
+        0.34754964528049026
+      ]
+    },
+    "czech_registry_crosswalk": {
+      "lamah_czech_rows": 61,
+      "grdc_czech_rows": 29,
+      "new_czech_pairs": 11,
+      "maximum_core_to_extension_km": 0.394154,
+      "maximum_core_to_agency_km": 0.190323,
+      "maximum_extension_to_agency_km": 0.465928,
+      "new_pairs_separated_by_previous_group_split": 3,
+      "previous_lamah_exact_pairs": 182,
+      "previous_total_exact_pairs": 1588,
+      "lamah_pairs_in_combined_crosswalk": 193,
+      "all_pairs_in_combined_crosswalk": 1599
+    }
+  },
+  "references": [
+    "https://doi.org/10.1080/02626667.2019.1683182",
+    "https://doi.org/10.5194/essd-17-4613-2025",
+    "https://doi.org/10.5281/zenodo.14673536",
+    "https://doi.org/10.5281/zenodo.15349031",
+    "https://zenodo.org/records/15529996",
+    "https://github.com/kratzert/Caravan/issues/26",
+    "https://www.bom.gov.au/waterdata/",
+    "https://api.weather.gc.ca/collections/hydrometric-stations",
+    "https://api.waterdata.usgs.gov/docs/ogcapi/",
+    "https://www.ana.gov.br/telemetria1ws/ServiceANA.asmx?op=HidroInventario",
+    "https://opendata.chmi.cz/hydrology/product/data/hydrological_yearbook/hydroyearbook2024_annex.pdf",
+    "https://hydro.chmi.cz/hppsevlist/download?lng=eng&seq=307204",
+    "https://essd.copernicus.org/preprints/essd-2024-427/essd-2024-427-AC1-supplement.pdf",
+    "https://doi.org/10.5281/zenodo.15529786"
+  ]
+}
