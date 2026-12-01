@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20555",
+  "contribution_type": "solution",
+  "github_handle": "raidwaleed",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "Lean 4.33.1",
+    "Mathlib v4.33.1"
+  ],
+  "summary": "Lean 4 formalization of the published answers of Wang Wei, Wan Hui, Du Kai and Xu Yang (J. Intell. Fuzzy Systems 29(6) (2015) 2387-2395, doi:10.3233/IFS-151938) to two open problems on pseudo-BCK algebras: do implicative pseudo-filters and Boolean filters coincide (Zhang-Gong), and is a pseudo-BCK algebra an implicative BCK-algebra iff every pseudo-filter is implicative (or Boolean) (Gong-Zhang). The file defines, as in the paper: pseudo-BCK algebras by axioms (1)-(6) with >= as a primitive relation, bounded algebras, condition (pP), BCK-algebras, implicative BCK-algebras, 1-type and 2-type implicative pseudo-BCK algebras, pseudo-filters, implicative pseudo-filters and Boolean filters. It proves, as published, Theorem 4.6: in a bounded pseudo-BCK algebra every implicative pseudo-filter is Boolean, and in a pseudo-BCK algebra (pP) every Boolean filter is implicative. It also proves Theorem 4.10, Corollary 4.11 and Theorem 4.12: a pseudo-BCK algebra (pP) is an implicative BCK-algebra iff every pseudo-filter is a Boolean filter, and these are then implicative. The cited Theorems 2.14 and 2.16 are proved as well. The Lean proofs are direct crisp arguments, not the paper's fuzzy-filter route. They do not use the hypotheses 'bounded' and '(pP)', so the file also records the general statements as lemmas. These go beyond what the paper states (it says the problems are partly solved). No novelty is claimed: the general form of Theorem 4.6 was later published by Wang Wei (Filomat 32:5 (2018), Theorem 4.5); for Theorems 4.10-4.12 the later literature was not checked. A 5-element bounded (pP) pseudo-BCK algebra with distinct arrows, checked by decide, shows that the encoded axioms do not force the two arrows to coincide. The paper's fuzzy results are not formalized. Only propext and Quot.sound are used.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "references": [
+    "https://doi.org/10.3233/IFS-151938"
+  ],
+  "artifact_file": "artifacts/raidwaleed-pseudo-bck-implicative-boolean-filters/SOLUTION.md",
+  "proof_file": "artifacts/raidwaleed-pseudo-bck-implicative-boolean-filters/PseudoBCKFilters.lean"
+}
