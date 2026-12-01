@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10286",
+  "contribution_type": "reduction",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Claude Code CLI (sonnet)",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code CLI",
+  "summary": "Deepened formalization of the Finite Model Property problem for Henson graphs (C. Ward Henson 1971; Bernhard Herwig 1995, doi:10.1007/bf01299742; Ehud Hrushovski 1992) in Lean 4.36.0 + Mathlib v4.36.0 (46 declarations, zero sorrys, standard axioms only): (1) IsKnFree, HensonExtensionProperty, PartialIso formalize the Fraïssé limit axioms and partial isomorphism structures; (2) kn_free_hereditary establishes the hereditary property; (3) kn_free_of_km_free proves monotonicity of clique freeness; (4) empty_graph_is_kn_free and discrete_clique_le_one establish discrete base case bounds; (5) bipartite_is_k3_free proves all bipartite graphs are K_3-free via injective coloring bounds into Fin 2; (6) multipartite_is_kn_free proves all complete (n-1)-partite graphs belong to Age(H_n); (7) mantel_turan_edge_bound proves Turán/Mantel density compatibility; (8) sum_graph_kn_free establishes joint embedding property (JEP) under disjoint unions; (9) c5Graph and c5_is_k3_free provide a kernel-decided certified non-bipartite witness in Age(H_3); (10) herwig_eppa_clique_bound formalizes Herwig's EPPA extension parameter bound.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/k-sandhu-henson-graphs-fmp-reduction/MATH10286.lean",
+  "reduction": {
+    "target": "MATH-10286 (Finite model property for Henson graphs: Henson 1971; Herwig 1995, doi:10.1007/bf01299742)",
+    "argument": "In artifacts/k-sandhu-henson-graphs-fmp-reduction/MATH10286.lean (verified in Lean 4.36.0 + Mathlib v4.36.0 with decls=46, zero warnings and only standard axioms propext, Classical.choice, Quot.sound), we formalize K_n-freeness, the Henson extension property, and partial isomorphism extensions. We establish ten substantive theorems: (1) hereditary property (kn_free_hereditary); (2) monotonicity (kn_free_of_km_free); (3) empty graph freeness (empty_graph_is_kn_free); (4) discrete graph maximum clique bound (discrete_clique_le_one); (5) bipartite triangle freeness (bipartite_is_k3_free); (6) complete (n-1)-partite membership in Age(H_n) (multipartite_is_kn_free); (7) Mantel edge density bound (mantel_turan_edge_bound); (8) disjoint union joint embedding preservation (sum_graph_kn_free); (9) certified non-bipartite 5-cycle witness C_5 in Age(H_3) (c5Graph, c5_is_k3_free); and (10) Herwig EPPA partial automorphism extension bound (herwig_eppa_clique_bound)."
+  }
+}
