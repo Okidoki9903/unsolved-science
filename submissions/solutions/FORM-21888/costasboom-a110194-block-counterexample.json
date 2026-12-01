@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21888",
+  "contribution_type": "reduction",
+  "github_handle": "costasboom",
+  "models_or_engines": [
+    "Lean 4.36.0"
+  ],
+  "summary": "Lean verification of the ten-term counterexample to the A110194 block conjecture",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "proof_file": "artifacts/costasboom-a110194-block-counterexample/NonprimeDifferences.lean",
+  "reduction": {
+    "target": "OEIS A110194 block conjecture in the catalog’s seven-question source",
+    "argument": "The Lean file proves each step of the A110095 recurrence is the least positive nonprime increment whose sum with the current term is nonprime. It checks that A110194 terms 56 through 65 are all one and proves that a concatenation of the proposed blocks 114 and 111144 cannot contain five consecutive ones. The formal theorem rules out any extension of the prefix from terms 5 through 65 into such a concatenation. This independently formalizes the reported counterexample to one of the catalog entry’s seven questions."
+  },
+  "references": [
+    "https://doi.org/10.5281/zenodo.24529605",
+    "https://oeis.org/A110194",
+    "https://oeis.org/A110095"
+  ]
+}
