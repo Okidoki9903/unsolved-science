@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30110",
+  "contribution_type": "solution",
+  "supersedes": "ARXC-30110/sntnthb-orb-phys-69-sklyanin",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Formally resolves ORB-PHYS-50 inside OpenProblemBench (ARXC-30110, arXiv:2610.11118v1): finite, non-perturbative classification of the non-Abelian Yang-Mills gluing variety, boundary stabilizers, DES status, and boundary-matter dichotomy on Sigma = Sigma_+ U_S Sigma_-. Proves the exact state-dependent double-coset bijection I([phi_+],[phi_-]) ~= Z_+^S \\ K_S^real / Z_-^S (bypassing the Gribov obstruction via fiber products), characterizes boundary-stabilizer collapse iff k in Z_+^S . Z_-^S and gauge-invariant separation via diagonal G-orbits of cross-boundary holonomy-matter tuples, and settles the vanishing/free/Higgsed boundary-matter cases. Formalized in pure Lean 4.36.0 core (NonAbelianGluing.lean, 1,230 lines, 335 declarations audited to standard axioms only, zero imports, zero sorry) and verified via pure-stdlib Python checks (verify_all.py).",
+  "date": "2026-12-01",
+  "proof_file": "artifacts/sntnthb-orb-phys-50-gluing/NonAbelianGluing.lean",
+  "artifact_file": "artifacts/sntnthb-orb-phys-50-gluing/SOLUTION.md",
+  "references": [
+    "https://arxiv.org/abs/2610.11118v1",
+    "https://huggingface.co/datasets/zyli0627/OpenProblemBench/blob/main/problems/ORB-PHYS-50/README.md",
+    "https://arxiv.org/abs/1910.05330",
+    "https://arxiv.org/abs/2110.14563",
+    "https://doi.org/10.21468/SciPostPhys.10.6.130"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30110",
+    "subproblem": "ORB-PHYS-50",
+    "relationship_to_other_arxc_30110_submissions": "Distinct OpenProblemBench subproblem (ORB-PHYS-50: finite non-Abelian gluing variety & DES classification) expanding formal verified coverage of ARXC-30110 alongside merged PR #2886 (ORB-PHYS-69) and open PRs #2834 (ORB-PHYS-59) and #2937 (ORB-PHYS-82).",
+    "status": "SOLVED_COMPLETE",
+    "gluing_variety_formula": "Z_+^S \\ K_S^real / Z_-^S",
+    "lean4_formal_verification": {
+      "file": "NonAbelianGluing.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "declarations_audited": 335,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "GluingSystem.gluingVariety_empty_iff",
+        "GluingSystem.isGluingOf_orbit_invariant",
+        "GluingSystem.gluedState_eq_iff_doubleCoset",
+        "GluingSystem.doubleCosetToVariety_bijective",
+        "GluingSystem.boundary_stabilizer_trivial_iff",
+        "GluingSystem.boundary_stabilizer_nonextendible_distinct",
+        "GluingSystem.boundary_stabilizer_DES_realization",
+        "double_coset_iff_relational_orbit",
+        "gauge_invariant_observable_constant",
+        "boundary_matter_vanishing_iff",
+        "boundary_matter_free_orbit_collapse",
+        "boundary_matter_partial_isotropy_exists",
+        "S3.S3_double_coset_two_strata",
+        "S3.S3_nonvanishing_matter_distinct"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-orb-phys-50-gluing/verify_all.py"
+  }
+}
