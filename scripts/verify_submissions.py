@@ -186,6 +186,25 @@ def apply_claim_guard(results: list[sl.Result], base: str | None = None) -> None
             accepted.append((r.path, r.data))
 
 
+def check_no_web_data_in_submission_pr(changed: list[str]) -> list[sl.Result]:
+    """Fail submission PRs that also modify generated or catalog files under web/data/."""
+    touches_submissions = any(f.startswith("submissions/") for f in changed)
+    if not touches_submissions:
+        return []
+    bad = sorted(f for f in changed if f.startswith("web/data/"))
+    out: list[sl.Result] = []
+    for path in bad:
+        res = sl.Result(path=path)
+        res.data = {"contribution_type": "disallowed_web_data_edit"}
+        res.fail(
+            f"submission PRs must not modify '{path}' (files under web/data/ are generated "
+            "at deploy time or maintained separately). Revert changes under web/data/ and "
+            "commit only files inside submissions/."
+        )
+        out.append(res)
+    return out
+
+
 def write_summary(results: list[sl.Result], notes: list[str]) -> None:
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not path:
@@ -241,12 +260,13 @@ def main() -> int:
 
     resolver = BaseRefVerifiers(args.base if not args.files else None)
     layout_results = sl.check_artifact_layout(layout_paths)
-    flagged = {r.path for r in layout_results}
+    web_data_results = check_no_web_data_in_submission_pr(changed) if args.base and not args.files else []
+    flagged = {r.path for r in layout_results} | {r.path for r in web_data_results}
 
     def _as_rel(p: pathlib.Path) -> str:
         return sl.rel(p) if p.exists() else p.as_posix()
 
-    results = layout_results + [
+    results = layout_results + web_data_results + [
         sl.check_submission(p, resolver) for p in targets if _as_rel(p) not in flagged
     ]
     find_duplicates(results, {r.path for r in results})
