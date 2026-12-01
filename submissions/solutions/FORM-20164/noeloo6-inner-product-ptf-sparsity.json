@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20164",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Refutes both open problems in PTF Sparsity for Inner Product Mod 2 (Section 3, p. 14 of Filmus et al. 2014 / O'Donnell 2012 Problem 23): (1) refutes Srikanth Srinivasan's 2010 3^n conjecture for all n >= 3 via an explicit 26-monomial integer PTF for IP_6 giving mon_pm(IP_{2n}) <= 26^{floor(n/3)} * 3^{n mod 3} < 3^n (plus exact 2^n {0,1}-basis identity and mon_pm(IP_2)=3 over R); (2) refutes Rocco Servedio's PTF sparsity multiplicativity conjecture via an exact F_2-orthogonality proof mon_pm(AND_k) = k + 1 over R, an explicit 15-monomial PTF for AND_3 xor AND_3 (< 4*4=16) with iterated exponential separation 15^r < 16^r, and an 11-monomial PTF for AND_3 xor AND_2^pad (< 4*3=12). Verified in Lean 4.36 (219 decls, leanchecker + standard axioms only) and check.py.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/noeloo6-inner-product-ptf-sparsity/README.md",
+  "proof_file": "artifacts/noeloo6-inner-product-ptf-sparsity/PTFSparsity.lean",
+  "paper": "artifacts/noeloo6-inner-product-ptf-sparsity/README.md",
+  "references": [
+    "https://simons.berkeley.edu/sites/default/files/openprobsmerged.pdf",
+    "https://arxiv.org/abs/1204.6447",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-20164/inner-product-ptf-sparsity"
+  ]
+}
