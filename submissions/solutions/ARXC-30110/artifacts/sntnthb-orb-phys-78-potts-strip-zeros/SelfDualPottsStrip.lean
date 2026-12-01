@@ -52,6 +52,22 @@ arXiv:2610.11118v1).
      complex-conjugate degeneracy on `v ≤ -2` (`4 ≤ Q ≤ ∞`).
    - `gershgorin_inclusion`: exact Gershgorin disk localization over any ordered ring's
      complex extension `C(R)`.
+
+5. **Signed Half-Step Periodicity at `Q = 4` (`v = -2`) (ALL `Ly ≥ 1`):**
+   - `halfStep_neg_two_pow_eq_signed_id`: `(H_{Ly}(-2))^(2*Ly + 1) s = (-1)^(#arcs(s)) * s`
+     for all `Ly ≥ 1` and all link states in every sector.
+
+6. **Positive-Real (`v > 0`, `Q > 0`) Intertwining, Sector-1 Primitivity, & All-`Ly` Spectral Domination:**
+   - `transferMatR_pow_closeDefects_lt_of_higher_sector`: exact order-preserving
+     intertwining with `closeDefects` and strict `(2*Ly + 1)`-step domination of every
+     higher defect sector (`defectCount ≥ 2`) below sector 1 (`defectCount = 1`).
+   - `transfer_sector1_primitive`: strict entrywise positivity
+     `0 < ((T^{(1)}(v))^((2*Ly+1)^2 + 2))_{t,s}` for all sector-1 link states `s, t`.
+   - `positive_real_higher_sector_strictly_dominated`: every higher-sector eigenvalue `μ`
+     satisfies `|μ|^2 < lam1^2` strictly below the positive sector-1 Perron root `lam1`.
+   - `positive_real_sector1_unique_dominant_and_simple`: on sector 1, `|μ|^2 ≤ lam1^2`,
+     equality forces `μ = (lam1, 0)` (unique simple dominant real eigenvalue, collinearity
+     with the positive Perron vector `x`), and `positive_real_sector1_real_eigenspace_simple`.
 -/
 
 namespace SelfDualPottsStrip
@@ -4715,6 +4731,5274 @@ theorem gershgorin_inclusion {n : Nat}
 
 end AmplitudesAndGershgorin
 
+-- ============================================================================
+-- Section 7: Exact Odd-Power Signed Half-Step Periodicity H(-2)^(2*Ly+1) = (-1)^a * I
+-- ============================================================================
+
+section SignedHalfStepPeriodicity
+
+private theorem countP_congr_bool {α : Type} (p q : α → Bool) (l : List α)
+    (h : ∀ x ∈ l, p x = q x) : l.countP p = l.countP q := by
+  induction l with
+  | nil => rfl
+  | cons a tl ih =>
+    simp only [List.countP_cons, h a List.mem_cons_self, ih (fun x hx => h x (List.mem_cons_of_mem a hx))]
+
+private theorem countP_inc_one {α : Type} [DecidableEq α] (l : List α) (hnd : l.Nodup)
+    (a : α) (ha : a ∈ l) (p q : α → Bool)
+    (hpa : p a = false) (hqa : q a = true) (hsame : ∀ x ∈ l, x ≠ a → q x = p x) :
+    l.countP q = l.countP p + 1 := by
+  induction l with
+  | nil => cases ha
+  | cons b tl ih =>
+    rw [List.nodup_cons] at hnd
+    simp only [List.countP_cons]
+    by_cases hba : b = a
+    · subst hba
+      have htl : tl.countP q = tl.countP p :=
+        countP_congr_bool q p tl (fun x hx => hsame x (List.mem_cons_of_mem b hx) (fun h => hnd.1 (h ▸ hx)))
+      simp [hpa, hqa, htl]
+    · have hatl : a ∈ tl := by cases ha with | head => exact absurd rfl hba | tail _ hr => exact hr
+      have htl := ih hnd.2 hatl (fun x hx hne => hsame x (List.mem_cons_of_mem b hx) hne)
+      rw [hsame b List.mem_cons_self hba, htl]
+      cases p b <;> simp
+
+private theorem countP_swap_pair {α : Type} [DecidableEq α] (l : List α) (hnd : l.Nodup)
+    (a b : α) (ha : a ∈ l) (hb : b ∈ l) (hab : a ≠ b) (p q : α → Bool)
+    (hpa : p a = false) (hqa : q a = true) (hpb : p b = true) (hqb : q b = false)
+    (hsame : ∀ x ∈ l, x ≠ a → x ≠ b → q x = p x) :
+    l.countP q = l.countP p := by
+  let mid : α → Bool := fun x => if x = b then true else q x
+  have h1 : l.countP mid = l.countP p + 1 := by
+    apply countP_inc_one l hnd a ha p mid hpa (by simp [mid, hab, hqa])
+    intro x hx hxa
+    by_cases hxb : x = b
+    · subst hxb; simp [mid, hpb]
+    · simp [mid, hxb, hsame x hx hxa hxb]
+  have h2 : l.countP mid = l.countP q + 1 := by
+    apply countP_inc_one l hnd b hb q mid hqb (by simp [mid])
+    intro x _ hxb
+    simp [mid, hxb]
+  omega
+
+def pairedCount {N : Nat} (s : LinkState N) : Nat :=
+  (List.finRange N).countP (fun k => decide (s.partner k ≠ none))
+
+def defectCount {N : Nat} (s : LinkState N) : Nat :=
+  (List.finRange N).countP (fun k => decide (s.partner k = none))
+
+theorem defectCount_add_pairedCount {N : Nat} (s : LinkState N) :
+    defectCount s + pairedCount s = N := by
+  have hgen : ∀ l : List (Fin N),
+      l.countP (fun k => decide (s.partner k = none)) +
+      l.countP (fun k => decide (s.partner k ≠ none)) = l.length := by
+    intro l
+    induction l with
+    | nil => rfl
+    | cons a tl ih =>
+      rw [List.countP_cons, List.countP_cons, List.length_cons]
+      cases hp : s.partner a with
+      | none =>
+        have h1 : decide ((none : Option (Fin N)) = none) = true := rfl
+        have h2 : decide ((none : Option (Fin N)) ≠ none) = false := rfl
+        rw [h1, h2]; simp only [Bool.false_eq_true, ite_true, ite_false]; omega
+      | some val =>
+        have h1 : decide ((some val : Option (Fin N)) = none) = false := rfl
+        have h2 : decide ((some val : Option (Fin N)) ≠ none) = true := rfl
+        rw [h1, h2]; simp only [Bool.false_eq_true, ite_true, ite_false]; omega
+  rw [defectCount, pairedCount, hgen (List.finRange N), List.length_finRange]
+
+theorem two_mul_arcCount_eq_pairedCount {N : Nat} (s : LinkState N) :
+    2 * arcCount s = pairedCount s := by
+  let τ : Fin N → Fin N := fun k => match s.partner k with | some j => j | none => k
+  have hτ : ∀ k, τ (τ k) = k := fun k => by
+    dsimp [τ]
+    cases hp : s.partner k with
+    | none => rw [hp]
+    | some j => rw [s.symm k j hp]
+  let f : Fin N → Nat := fun k =>
+    match s.partner k with | some j => if decide (k.val < j.val) then 1 else 0 | none => 0
+  have hc : ∀ (p : Fin N → Bool) (l : List (Fin N)),
+      l.countP p = foldlSum (fun k => if p k then 1 else 0) l := by
+    intro p l
+    induction l with
+    | nil => rfl
+    | cons a tl ih => rw [List.countP_cons, foldlSum_cons, ih]; cases p a <;> simp <;> omega
+  have harc : arcCount s = foldlSum f (List.finRange N) := by
+    unfold arcCount
+    rw [hc]
+    congr 1
+    funext k
+    cases hp : s.partner k with
+    | none => simp [f, hp]
+    | some j => dsimp only [f]; rw [hp]
+  have hpair : pairedCount s = foldlSum (fun k => if decide (s.partner k ≠ none) then 1 else 0) (List.finRange N) := by
+    unfold pairedCount; exact hc _ _
+  rw [harc, hpair]
+  have hinv := foldlSum_involution_eq f τ hτ
+  have hadd : foldlSum f (List.finRange N) + foldlSum (fun k => f (τ k)) (List.finRange N) =
+      foldlSum (fun k => f k + f (τ k)) (List.finRange N) := by
+    generalize List.finRange N = l
+    induction l with
+    | nil => rfl
+    | cons a tl ih => rw [foldlSum_cons, foldlSum_cons, foldlSum_cons, ← ih]; omega
+  have h2 : 2 * foldlSum f (List.finRange N) = foldlSum (fun k => f k + f (τ k)) (List.finRange N) := by
+    omega
+  rw [h2]
+  congr 1
+  funext k
+  cases hp : s.partner k with
+  | none =>
+    have htk : τ k = k := by dsimp [τ]; rw [hp]
+    simp [f, hp, htk]
+  | some j =>
+    have htk : τ k = j := by dsimp [τ]; rw [hp]
+    have hsym := s.symm k j hp
+    have hne : k.val ≠ j.val := fun heq => s.irrefl k (Fin.ext heq ▸ hp)
+    dsimp [f]
+    rw [hp, htk, hsym]
+    rcases Nat.lt_trichotomy k.val j.val with hlt | heq | hgt
+    · have hnot : ¬ (j.val < k.val) := by omega
+      simp [hlt, hnot]
+    · exact absurd heq hne
+    · have hnot : ¬ (k.val < j.val) := by omega
+      simp [hgt, hnot]
+
+theorem defectCount_add_two_arcCount {N : Nat} (s : LinkState N) :
+    defectCount s + 2 * arcCount s = N := by
+  rw [two_mul_arcCount_eq_pairedCount]; exact defectCount_add_pairedCount s
+
+theorem arcCount_eq_sub_defectCount {Ly d : Nat} (s : LinkState (2 * Ly + 1))
+    (hd : defectCount s = 2 * d - 1) (hd1 : d ≥ 1) :
+    arcCount s = Ly + 1 - d := by
+  have h := defectCount_add_two_arcCount s
+  omega
+
+theorem defectCount_odd {Ly : Nat} (s : LinkState (2 * Ly + 1)) :
+    defectCount s % 2 = 1 := by
+  have h := defectCount_add_two_arcCount s
+  omega
+
+theorem pairedCount_rewireLeftDefect {N : Nat} (s : LinkState N) (i b : Fin N) (hi : i.val + 1 < N)
+    (hdef : s.partner i = none) (hpair : s.partner ⟨i.val + 1, hi⟩ = some b) :
+    pairedCount (rewireLeftDefect s i b hi hdef hpair) = pairedCount s := by
+  let i1 : Fin N := ⟨i.val + 1, hi⟩
+  have hi1_eq : (⟨i.val + 1, hi⟩ : Fin N) = i1 := rfl
+  have hbi : b ≠ i := fun h => by
+    have hs := s.symm _ _ hpair
+    rw [h, hdef] at hs; cases hs
+  have hbi1 : b ≠ i1 := fun h => s.irrefl i1 (hpair.trans (congrArg some h))
+  apply countP_swap_pair (List.finRange N) (List.nodup_finRange N) i b
+    (List.mem_finRange i) (List.mem_finRange b) hbi.symm
+  · simp [hdef]
+  · simp [rewireLeftDefect]
+  · simp [s.symm _ _ hpair]
+  · have hb_none : (rewireLeftDefect s i b hi hdef hpair).partner b = none := by
+      dsimp only [rewireLeftDefect]; rw [hi1_eq, ite_eq_right hbi, ite_eq_right hbi1, ite_eq_left rfl]
+    simp [hb_none]
+  · intro k _ hki hkb
+    by_cases hki1 : k = i1
+    · subst hki1
+      have hne1 : (i1 : Fin N) ≠ i := fun h => by
+        have hv := congrArg Fin.val h; dsimp [i1] at hv; omega
+      have hp' : (rewireLeftDefect s i b hi hdef hpair).partner i1 = some i := by
+        dsimp only [rewireLeftDefect]; rw [hi1_eq, ite_eq_right hne1, ite_eq_left rfl]
+      have hpair' : s.partner i1 = some b := hpair
+      simp [hp', hpair']
+    · have hp' : (rewireLeftDefect s i b hi hdef hpair).partner k = s.partner k := by
+        dsimp only [rewireLeftDefect]; rw [hi1_eq, ite_eq_right hki, ite_eq_right hki1, ite_eq_right hkb]
+      rw [hp']
+
+theorem pairedCount_rewireRightDefect {N : Nat} (s : LinkState N) (i a : Fin N) (hi : i.val + 1 < N)
+    (hpair : s.partner i = some a) (hdef : s.partner ⟨i.val + 1, hi⟩ = none) :
+    pairedCount (rewireRightDefect s i a hi hpair hdef) = pairedCount s := by
+  let i1 : Fin N := ⟨i.val + 1, hi⟩
+  have hi1_eq : (⟨i.val + 1, hi⟩ : Fin N) = i1 := rfl
+  have hne_i : i1 ≠ i := fun h => by
+    have hv := congrArg Fin.val h; dsimp [i1] at hv; omega
+  have hai : a ≠ i := fun h => s.irrefl i (hpair.trans (congrArg some h))
+  have hai1 : a ≠ i1 := fun h => by
+    have hs := s.symm _ _ hpair
+    rw [h, hdef] at hs; cases hs
+  apply countP_swap_pair (List.finRange N) (List.nodup_finRange N) i1 a
+    (List.mem_finRange i1) (List.mem_finRange a) hai1.symm
+  · simp [i1, hdef]
+  · have hi1_some : (rewireRightDefect s i a hi hpair hdef).partner i1 = some i := by
+      dsimp only [rewireRightDefect]; rw [hi1_eq, ite_eq_right hne_i, ite_eq_left rfl]
+    simp [hi1_some]
+  · simp [s.symm _ _ hpair]
+  · have ha_none : (rewireRightDefect s i a hi hpair hdef).partner a = none := by
+      dsimp only [rewireRightDefect]; rw [hi1_eq, ite_eq_right hai, ite_eq_right hai1, ite_eq_left rfl]
+    simp [ha_none]
+  · intro k _ hk1 hka
+    by_cases hk0 : k = i
+    · have hp' : (rewireRightDefect s i a hi hpair hdef).partner i = some i1 := by
+        dsimp only [rewireRightDefect]; rw [hi1_eq, ite_eq_left rfl]
+      simp [hk0, hp', hpair]
+    · have hp' : (rewireRightDefect s i a hi hpair hdef).partner k = s.partner k := by
+        dsimp only [rewireRightDefect]; rw [hi1_eq, ite_eq_right hk0, ite_eq_right hk1, ite_eq_right hka]
+      rw [hp']
+
+theorem pairedCount_rewireTwoArcs {N : Nat} (s : LinkState N) (i a b : Fin N) (hi : i.val + 1 < N)
+    (ha : s.partner i = some a) (hb : s.partner ⟨i.val + 1, hi⟩ = some b) (hne : a ≠ ⟨i.val + 1, hi⟩) :
+    pairedCount (rewireTwoArcs s i a b hi ha hb hne) = pairedCount s := by
+  apply countP_congr_bool
+  intro k _
+  by_cases h1 : k = i
+  · subst h1; simp [rewireTwoArcs, ha]
+  · by_cases h2 : k = ⟨i.val + 1, hi⟩
+    · subst h2; simp [rewireTwoArcs, h1, hb]
+    · by_cases h3 : k = a
+      · subst h3; simp [rewireTwoArcs, h1, h2, s.symm _ _ ha]
+      · by_cases h4 : k = b
+        · subst h4; simp [rewireTwoArcs, h1, h2, h3, s.symm _ _ hb]
+        · simp [rewireTwoArcs, h1, h2, h3, h4]
+
+theorem pairedCount_revState {N : Nat} (s : LinkState N) :
+    pairedCount (revState s) = pairedCount s := by
+  have hc : ∀ (p : Fin N → Bool),
+      (List.finRange N).countP p = foldlSum (fun k => if p k then 1 else 0) (List.finRange N) := by
+    intro p
+    generalize List.finRange N = l
+    induction l with
+    | nil => rfl
+    | cons a tl ih => rw [List.countP_cons, foldlSum_cons, ih]; cases p a <;> simp <;> omega
+  unfold pairedCount
+  rw [hc, hc]
+  have heq : (fun k => if decide ((revState s).partner k ≠ none) then 1 else 0) =
+      (fun k => (fun j => if decide (s.partner j ≠ none) then 1 else 0) (revFin k)) := by
+    funext k
+    unfold revState
+    cases hp : s.partner (revFin k) <;> simp [hp]
+  rw [heq]
+  exact foldlSum_involution_eq (fun j => if decide (s.partner j ≠ none) = true then 1 else 0) revFin revFin_revFin
+
+theorem arcCount_rewireLeftDefect {N : Nat} (s : LinkState N) (i b : Fin N) (hi : i.val + 1 < N)
+    (hdef : s.partner i = none) (hpair : s.partner ⟨i.val + 1, hi⟩ = some b) :
+    arcCount (rewireLeftDefect s i b hi hdef hpair) = arcCount s := by
+  have h1 := two_mul_arcCount_eq_pairedCount (rewireLeftDefect s i b hi hdef hpair)
+  have h2 := two_mul_arcCount_eq_pairedCount s
+  rw [pairedCount_rewireLeftDefect] at h1
+  omega
+
+theorem arcCount_rewireRightDefect {N : Nat} (s : LinkState N) (i a : Fin N) (hi : i.val + 1 < N)
+    (hpair : s.partner ⟨i.val, Nat.lt_of_succ_lt hi⟩ = some a) (hdef : s.partner ⟨i.val + 1, hi⟩ = none) :
+    arcCount (rewireRightDefect s i a hi hpair hdef) = arcCount s := by
+  have h1 := two_mul_arcCount_eq_pairedCount (rewireRightDefect s i a hi hpair hdef)
+  have h2 := two_mul_arcCount_eq_pairedCount s
+  rw [pairedCount_rewireRightDefect] at h1
+  omega
+
+theorem arcCount_rewireTwoArcs {N : Nat} (s : LinkState N) (i a b : Fin N) (hi : i.val + 1 < N)
+    (ha : s.partner i = some a) (hb : s.partner ⟨i.val + 1, hi⟩ = some b) (hne : a ≠ ⟨i.val + 1, hi⟩) :
+    arcCount (rewireTwoArcs s i a b hi ha hb hne) = arcCount s := by
+  have h1 := two_mul_arcCount_eq_pairedCount (rewireTwoArcs s i a b hi ha hb hne)
+  have h2 := two_mul_arcCount_eq_pairedCount s
+  rw [pairedCount_rewireTwoArcs] at h1
+  omega
+
+theorem arcCount_revState {N : Nat} (s : LinkState N) :
+    arcCount (revState s) = arcCount s := by
+  have h1 := two_mul_arcCount_eq_pairedCount (revState s)
+  have h2 := two_mul_arcCount_eq_pairedCount s
+  rw [pairedCount_revState] at h1
+  omega
+
+def HasArcCount {N : Nat} (a : Nat) (u : LC N) : Prop :=
+  ∀ p ∈ u, arcCount p.2 = a
+
+theorem hasArcCount_append {N : Nat} {a : Nat} {u v : LC N}
+    (hu : HasArcCount a u) (hv : HasArcCount a v) : HasArcCount a (u ++ v) := fun p hp => by
+  rw [List.mem_append] at hp
+  cases hp with
+  | inl h => exact hu p h
+  | inr h => exact hv p h
+
+theorem hasArcCount_scaleLC {N : Nat} {a : Nat} (k : Int) {u : LC N}
+    (hu : HasArcCount a u) : HasArcCount a (scaleLC k u) := by
+  induction u with
+  | nil => intro p hp; cases hp
+  | cons hd tl ih =>
+    intro p hp
+    rcases hd with ⟨c, s⟩
+    simp only [scaleLC, List.mem_cons] at hp
+    cases hp with
+    | inl h => rw [h]; exact hu (c, s) List.mem_cons_self
+    | inr h => exact ih (fun q hq => hu q (List.mem_cons_of_mem (c, s) hq)) p h
+
+theorem hasArcCount_bindLC {N : Nat} {a : Nat} {op : LinkState N → LC N} {u : LC N}
+    (hop : ∀ s, arcCount s = a → HasArcCount a (op s)) (hu : HasArcCount a u) :
+    HasArcCount a (bindLC op u) := by
+  induction u with
+  | nil => intro p hp; cases hp
+  | cons hd tl ih =>
+    rcases hd with ⟨c, s⟩
+    simp only [bindLC]
+    exact hasArcCount_append
+      (hasArcCount_scaleLC c (hop s (hu (c, s) List.mem_cons_self)))
+      (ih (fun q hq => hu q (List.mem_cons_of_mem (c, s) hq)))
+
+theorem hasArcCount_tlGen {N : Nat} (i : Nat) (hi : i + 1 < N) (v : Int) (s : LinkState N) :
+    HasArcCount (arcCount s) (tlGen i hi v s) := by
+  cases h1 : s.partner ⟨i, Nat.lt_of_succ_lt hi⟩ with
+  | none =>
+    cases h2 : s.partner ⟨i + 1, hi⟩ with
+    | none => rw [tlGen_none_none i hi v s h1 h2]; intro p hp; cases hp
+    | some b =>
+      rw [tlGen_none_some i hi v s b h1 h2]
+      intro p hp; simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      rw [hp]; exact arcCount_rewireLeftDefect s ⟨i, Nat.lt_of_succ_lt hi⟩ b hi h1 h2
+  | some a =>
+    cases h2 : s.partner ⟨i + 1, hi⟩ with
+    | none =>
+      rw [tlGen_some_none i hi v s a h1 h2]
+      intro p hp; simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      rw [hp]; exact arcCount_rewireRightDefect s ⟨i, Nat.lt_of_succ_lt hi⟩ a hi h1 h2
+    | some b =>
+      by_cases heq : a = ⟨i + 1, hi⟩
+      · rw [tlGen_some_some_eq i hi v s a b h1 h2 heq]
+        intro p hp; simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+        rw [hp]
+      · rw [tlGen_some_some_ne i hi v s a b h1 h2 heq]
+        intro p hp; simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+        rw [hp]; exact arcCount_rewireTwoArcs s ⟨i, Nat.lt_of_succ_lt hi⟩ a b hi h1 h2 heq
+
+theorem hasArcCount_onePlusTL {N : Nat} (i : Nat) (hi : i + 1 < N) (v : Int) (s : LinkState N) :
+    HasArcCount (arcCount s) (onePlusTL i hi v s) := by
+  unfold onePlusTL
+  intro p hp
+  simp only [List.mem_cons] at hp
+  cases hp with
+  | inl h => rw [h]
+  | inr h => exact hasArcCount_tlGen i hi v s p h
+
+theorem hasArcCount_tlEvenProd {Ly : Nat} (v : Int) {a : Nat} {u : LC (2 * Ly + 1)}
+    (hu : HasArcCount a u) : HasArcCount a (tlEvenProd Ly v u) := by
+  unfold tlEvenProd
+  have haux : ∀ m (hm : m ≤ Ly), HasArcCount a (tlEvenProdAux Ly v m hm u) := by
+    intro m
+    induction m with
+    | zero => intro _; exact hu
+    | succ m ih =>
+      intro hm
+      simp only [tlEvenProdAux]
+      exact hasArcCount_bindLC (fun s hs => hs ▸ hasArcCount_onePlusTL _ _ v s) (ih (Nat.le_of_succ_le hm))
+  exact haux Ly (Nat.le_refl Ly)
+
+theorem hasArcCount_revLC {N : Nat} {a : Nat} {u : LC N} (hu : HasArcCount a u) :
+    HasArcCount a (revLC u) := by
+  unfold revLC
+  exact hasArcCount_bindLC (fun s hs => by
+    intro p hp; simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+    rw [hp]; dsimp only; rw [arcCount_revState]; exact hs) hu
+
+theorem hasArcCount_halfStep {Ly : Nat} (v : Int) {a : Nat} {u : LC (2 * Ly + 1)}
+    (hu : HasArcCount a u) : HasArcCount a (halfStep Ly v u) :=
+  hasArcCount_tlEvenProd v (hasArcCount_revLC hu)
+
+theorem phiLC_revLC_of_hasArcCount {N : Nat} {a : Nat} {u : LC N}
+    (hu : HasArcCount a u) (x : Fin N → Bool) :
+    phiLC (revLC u) x = (if a % 2 = 0 then 1 else -1) * phiLC u (fun k => x (revFin k)) := by
+  induction u with
+  | nil => simp [revLC, bindLC, phiLC, evalLC]
+  | cons hd tl ih =>
+    rcases hd with ⟨c, s⟩
+    have hs : arcCount s = a := hu (c, s) List.mem_cons_self
+    have htl := ih (fun q hq => hu q (List.mem_cons_of_mem (c, s) hq))
+    unfold revLC phiLC at htl ⊢
+    simp only [bindLC, evalLC_append, evalLC_scaleLC, evalLC] at htl ⊢
+    rw [Int.one_mul, Int.add_zero, phi_revState, hs, htl,
+        Int.mul_add, ← Int.mul_assoc c, Int.mul_comm c, Int.mul_assoc]
+
+theorem phiLC_halfStep_of_hasArcCount {Ly : Nat} {a : Nat} {u : LC (2 * Ly + 1)}
+    (hu : HasArcCount a u) (x : Fin (2 * Ly + 1) → Bool) :
+    phiLC (halfStep Ly (-2) u) x =
+      (if a % 2 = 0 then 1 else -1) * phiLC u (fun k => x (halfCyclePerm Ly k)) := by
+  unfold halfStep
+  rw [phiLC_tlEvenProd, phiLC_revLC_of_hasArcCount hu]
+  rfl
+
+theorem phiLC_halfStep_pow_of_hasArcCount {Ly : Nat} (n a : Nat) {u : LC (2 * Ly + 1)}
+    (hu : HasArcCount a u) (x : Fin (2 * Ly + 1) → Bool) :
+    phiLC (iter (halfStep Ly (-2)) n u) x =
+      (if (a * n) % 2 = 0 then 1 else -1) * phiLC u (fun k => x (iter (halfCyclePerm Ly) n k)) := by
+  induction n generalizing u with
+  | zero =>
+    simp only [iter, Nat.mul_zero, Nat.zero_mod, ite_true, Int.one_mul]
+  | succ n ih =>
+    change phiLC (iter (halfStep Ly (-2)) n (halfStep Ly (-2) u)) x = _
+    rw [ih (hasArcCount_halfStep (-2) hu), phiLC_halfStep_of_hasArcCount hu]
+    have hmod : ((a * (n + 1)) % 2 = 0) ↔ ((a * n) % 2 = 0 ↔ a % 2 = 0) := by
+      have hmul := Nat.mul_mod a (n + 1) 2
+      have hmuln := Nat.mul_mod a n 2
+      rcases Nat.mod_two_eq_zero_or_one a with ha | ha <;>
+        rcases Nat.mod_two_eq_zero_or_one n with hn | hn <;>
+        simp [ha, hn] at hmul hmuln ⊢ <;> omega
+    have hiter : (fun k => x (iter (halfCyclePerm Ly) n (halfCyclePerm Ly k))) =
+        (fun k => x (iter (halfCyclePerm Ly) (n + 1) k)) := rfl
+    rw [hiter]
+    by_cases ha : a % 2 = 0 <;> by_cases han : (a * n) % 2 = 0
+    · have h1 : (a * (n + 1)) % 2 = 0 := hmod.mpr (iff_of_true han ha)
+      simp [ha, han, h1]
+    · have h1 : (a * (n + 1)) % 2 ≠ 0 := fun hh => han ((hmod.mp hh).mpr ha)
+      simp [ha, han, h1]
+    · have h1 : (a * (n + 1)) % 2 ≠ 0 := fun hh => ha ((hmod.mp hh).mp han)
+      simp [ha, han, h1]
+    · have h1 : (a * (n + 1)) % 2 = 0 := hmod.mpr (iff_of_false han ha)
+      simp [ha, han, h1]
+
+/-- **Universal Odd-Power Signed Half-Step Periodicity Theorem at `v = -2` (`Q = 4`) (ALL `Ly ≥ 1`, ALL sectors):**
+Every basis link state `s` on `2*Ly + 1` sites satisfies `(H(-2))^(2*Ly + 1) s = (-1)^(arcCount s) * s`,
+strictly refining `(H(-2))^(2*(2*Ly+1)) = I` (`T(-2)^(2*Ly+1) = I`) across all even and odd sectors `d`. -/
+theorem halfStep_neg_two_pow_eq_signed_id (Ly : Nat) (s : LinkState (2 * Ly + 1)) :
+    EqLC (iter (halfStep Ly (-2)) (2 * Ly + 1) [(1, s)])
+         [(if arcCount s % 2 = 0 then 1 else -1, s)] := by
+  let sgn : Int := if arcCount s % 2 = 0 then 1 else -1
+  let diff := iter (halfStep Ly (-2)) (2 * Ly + 1) [(1, s)] ++ scaleLC (-sgn) [(1, s)]
+  have hzero : ∀ x, phiLC diff x = 0 := by
+    intro x
+    unfold diff phiLC
+    rw [evalLC_append, evalLC_scaleLC]
+    have hu : HasArcCount (arcCount s) [(1, s)] := fun p hp => by
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      rw [hp]
+    change phiLC (iter (halfStep Ly (-2)) (2 * Ly + 1) [(1, s)]) x + (-sgn) * phiLC [(1, s)] x = 0
+    rw [phiLC_halfStep_pow_of_hasArcCount (2 * Ly + 1) (arcCount s) hu]
+    have hcyc : (fun k => x (iter (halfCyclePerm Ly) (2 * Ly + 1) k)) = x := by
+      funext k; rw [halfCycle_pow_eq_id Ly k]
+    have hpar : (arcCount s * (2 * Ly + 1)) % 2 = 0 ↔ arcCount s % 2 = 0 := by
+      have hm := Nat.mul_mod (arcCount s) (2 * Ly + 1) 2
+      have hodd : (2 * Ly + 1) % 2 = 1 := by omega
+      rw [hodd, Nat.mul_one, Nat.mod_mod] at hm
+      omega
+    rw [hcyc]
+    by_cases ha : arcCount s % 2 = 0
+    · have ha' : (arcCount s * (2 * Ly + 1)) % 2 = 0 := hpar.mpr ha
+      simp [sgn, ha, ha']; omega
+    · have ha' : (arcCount s * (2 * Ly + 1)) % 2 ≠ 0 := fun hh => ha (hpar.mp hh)
+      simp [sgn, ha, ha']; omega
+  intro t
+  have hdt := phi_injective diff hzero t
+  unfold diff coeffLC at hdt
+  rw [evalLC_append, evalLC_scaleLC] at hdt
+  change coeffLC (iter (halfStep Ly (-2)) (2 * Ly + 1) [(1, s)]) t + (-sgn) * coeffLC [(1, s)] t = 0 at hdt
+  have hcr : coeffLC [(sgn, s)] t = sgn * coeffLC [(1, s)] t := by
+    unfold coeffLC; simp only [evalLC, Int.add_zero, Int.one_mul]
+  have hneg : (-sgn) * coeffLC [(1, s)] t = -(sgn * coeffLC [(1, s)] t) := Int.neg_mul sgn _
+  rw [hneg] at hdt
+  rw [hcr]; omega
+
+end SignedHalfStepPeriodicity
+
+-- ============================================================================
+-- Section 8: Positive-Real (v > 0, Q > 0) All-Sector Domination, Primitivity,
+--            and Unique Simple Dominant Eigenvalue (ALL Ly ≥ 1)
+-- ============================================================================
+
+section PositiveRealDomination
+variable {R : Type} [OrdCommRing R]
+
+local notation "𝟎" => OrdCommRing.zero (R := R)
+local notation "𝟏" => OrdCommRing.one (R := R)
+local infixl:65 " ⊞ " => OrdCommRing.add
+local prefix:75 "⊖" => OrdCommRing.neg
+local infixl:70 " ⊗ " => OrdCommRing.mul
+local infix:50 " ≼ " => OrdCommRing.le
+local infix:50 " ≺ " => OrdCommRing.lt
+local infixl:65 " ⊝ " => rsub
+
+-- Part 8A: Ordered-ring linear combinations LCR R N
+
+abbrev LCR (R : Type) (N : Nat) := List (R × LinkState N)
+
+def evalLCR {N : Nat} (f : LinkState N → R) : LCR R N → R
+  | [] => 𝟎
+  | (c, s) :: rest => (c ⊗ f s) ⊞ evalLCR f rest
+
+def scaleLCR {N : Nat} (k : R) : LCR R N → LCR R N
+  | [] => []
+  | (c, s) :: rest => (k ⊗ c, s) :: scaleLCR k rest
+
+def bindLCR {N : Nat} (op : LinkState N → LCR R N) : LCR R N → LCR R N
+  | [] => []
+  | (c, s) :: rest => scaleLCR c (op s) ++ bindLCR op rest
+
+def coeffLCR {N : Nat} (u : LCR R N) (t : LinkState N) : R :=
+  evalLCR (fun s => if s = t then 𝟏 else 𝟎) u
+
+def NonnegLCR {N : Nat} (u : LCR R N) : Prop :=
+  ∀ p ∈ u, 𝟎 ≼ p.1
+
+theorem evalLCR_append {N : Nat} (f : LinkState N → R) (u v : LCR R N) :
+    evalLCR f (u ++ v) = evalLCR f u ⊞ evalLCR f v := by
+  induction u with
+  | nil => simp [evalLCR, OrdCommRing.zero_add]
+  | cons hd tl ih =>
+    rcases hd with ⟨c, s⟩
+    simp only [List.cons_append, evalLCR, ih, OrdCommRing.add_assoc]
+
+theorem evalLCR_scaleLCR {N : Nat} (f : LinkState N → R) (k : R) (u : LCR R N) :
+    evalLCR f (scaleLCR k u) = k ⊗ evalLCR f u := by
+  induction u with
+  | nil => simp [scaleLCR, evalLCR, rmul_zero]
+  | cons hd tl ih =>
+    rcases hd with ⟨c, s⟩
+    simp only [scaleLCR, evalLCR, ih, OrdCommRing.left_distrib, OrdCommRing.mul_assoc]
+
+theorem evalLCR_bindLCR {N : Nat} (f : LinkState N → R) (op : LinkState N → LCR R N) (u : LCR R N) :
+    evalLCR f (bindLCR op u) = evalLCR (fun s => evalLCR f (op s)) u := by
+  induction u with
+  | nil => simp [bindLCR, evalLCR]
+  | cons hd tl ih =>
+    rcases hd with ⟨c, s⟩
+    simp only [bindLCR, evalLCR_append, evalLCR_scaleLCR, evalLCR, ih]
+
+theorem evalLCR_congr {N : Nat} {f g : LinkState N → R} (u : LCR R N)
+    (h : ∀ p ∈ u, f p.2 = g p.2) : evalLCR f u = evalLCR g u := by
+  induction u with
+  | nil => rfl
+  | cons hd tl ih =>
+    rcases hd with ⟨c, s⟩
+    simp only [evalLCR, h (c, s) List.mem_cons_self,
+      ih (fun q hq => h q (List.mem_cons_of_mem (c, s) hq))]
+
+theorem nonnegLCR_append {N : Nat} {u v : LCR R N} (hu : NonnegLCR u) (hv : NonnegLCR v) :
+    NonnegLCR (u ++ v) := fun p hp => by
+  rw [List.mem_append] at hp
+  cases hp with
+  | inl h => exact hu p h
+  | inr h => exact hv p h
+
+theorem nonnegLCR_scaleLCR {N : Nat} {k : R} (hk : 𝟎 ≼ k) {u : LCR R N} (hu : NonnegLCR u) :
+    NonnegLCR (scaleLCR k u) := by
+  induction u with
+  | nil => intro p hp; cases hp
+  | cons hd tl ih =>
+    rcases hd with ⟨c, s⟩
+    intro p hp
+    simp only [scaleLCR, List.mem_cons] at hp
+    cases hp with
+    | inl h => rw [h]; exact OrdCommRing.mul_nonneg k c hk (hu (c, s) List.mem_cons_self)
+    | inr h => exact ih (fun q hq => hu q (List.mem_cons_of_mem (c, s) hq)) p h
+
+theorem nonnegLCR_bindLCR {N : Nat} {op : LinkState N → LCR R N} {u : LCR R N}
+    (hop : ∀ s, NonnegLCR (op s)) (hu : NonnegLCR u) :
+    NonnegLCR (bindLCR op u) := by
+  induction u with
+  | nil => intro p hp; cases hp
+  | cons hd tl ih =>
+    rcases hd with ⟨c, s⟩
+    simp only [bindLCR]
+    exact nonnegLCR_append (nonnegLCR_scaleLCR (hu (c, s) List.mem_cons_self) (hop s))
+      (ih (fun q hq => hu q (List.mem_cons_of_mem (c, s) hq)))
+
+theorem evalLCR_nonneg {N : Nat} {f : LinkState N → R} {u : LCR R N}
+    (hf : ∀ p ∈ u, 𝟎 ≼ f p.2) (hu : NonnegLCR u) : 𝟎 ≼ evalLCR f u := by
+  induction u with
+  | nil => exact OrdCommRing.le_refl 𝟎
+  | cons hd tl ih =>
+    rcases hd with ⟨c, s⟩
+    simp only [evalLCR]
+    exact radd_nonneg
+      (OrdCommRing.mul_nonneg c (f s) (hu (c, s) List.mem_cons_self) (hf (c, s) List.mem_cons_self))
+      (ih (fun q hq => hf q (List.mem_cons_of_mem (c, s) hq)) (fun q hq => hu q (List.mem_cons_of_mem (c, s) hq)))
+
+theorem coeffLCR_nonneg {N : Nat} {u : LCR R N} (hu : NonnegLCR u) (t : LinkState N) :
+    𝟎 ≼ coeffLCR u t := by
+  apply evalLCR_nonneg _ hu
+  intro p _
+  by_cases h : p.2 = t
+  · simp [h, rle_of_lt OrdCommRing.zero_lt_one]
+  · simp [h, OrdCommRing.le_refl]
+
+theorem evalLCR_le_of_le {N : Nat} {f g : LinkState N → R} {u : LCR R N}
+    (hu : NonnegLCR u) (hle : ∀ p ∈ u, f p.2 ≼ g p.2) :
+    evalLCR f u ≼ evalLCR g u := by
+  induction u with
+  | nil => exact OrdCommRing.le_refl 𝟎
+  | cons hd tl ih =>
+    rcases hd with ⟨c, s⟩
+    simp only [evalLCR]
+    have h1 := rmul_le_mul_of_nonneg_left (hle (c, s) List.mem_cons_self) (hu (c, s) List.mem_cons_self)
+    have h2 := ih (fun q hq => hu q (List.mem_cons_of_mem (c, s) hq))
+      (fun q hq => hle q (List.mem_cons_of_mem (c, s) hq))
+    exact OrdCommRing.le_trans _ _ _ (radd_le_add_right (evalLCR f tl) h1)
+      (OrdCommRing.add_le_add_left (evalLCR f tl) (evalLCR g tl) (c ⊗ g s) h2)
+
+theorem evalLCR_lt_of_exists_pos {N : Nat} {f g : LinkState N → R} {u : LCR R N}
+    (hu : NonnegLCR u) (hle : ∀ p ∈ u, f p.2 ≼ g p.2)
+    (hlt : ∃ p ∈ u, 𝟎 ≺ p.1 ∧ f p.2 ≺ g p.2) :
+    evalLCR f u ≺ evalLCR g u := by
+  induction u with
+  | nil => rcases hlt with ⟨_, h, _⟩; cases h
+  | cons hd tl ih =>
+    rcases hd with ⟨c, s⟩
+    simp only [evalLCR]
+    rcases hlt with ⟨q, hq, hq1, hq2⟩
+    cases hq with
+    | head =>
+      have h1 := rmul_lt_mul_of_pos_left hq2 hq1
+      have h2 := evalLCR_le_of_le (fun p hp => hu p (List.mem_cons_of_mem (c, s) hp))
+        (fun p hp => hle p (List.mem_cons_of_mem (c, s) hp))
+      exact rlt_of_lt_of_le (radd_lt_add_right (evalLCR f tl) h1)
+        (OrdCommRing.add_le_add_left (evalLCR f tl) (evalLCR g tl) (c ⊗ g s) h2)
+    | tail _ hqtl =>
+      have h1 := rmul_le_mul_of_nonneg_left (hle (c, s) List.mem_cons_self) (hu (c, s) List.mem_cons_self)
+      have h2 := ih (fun p hp => hu p (List.mem_cons_of_mem (c, s) hp))
+        (fun p hp => hle p (List.mem_cons_of_mem (c, s) hp)) ⟨q, hqtl, hq1, hq2⟩
+      exact rlt_of_le_of_lt (radd_le_add_right (evalLCR f tl) h1)
+        (radd_lt_add_left (c ⊗ g s) h2)
+
+theorem coeffLCR_pos_of_mem {N : Nat} {u : LCR R N} (hu : NonnegLCR u)
+    {c : R} {t : LinkState N} (hmem : (c, t) ∈ u) (hc : 𝟎 ≺ c) :
+    𝟎 ≺ coeffLCR u t := by
+  unfold coeffLCR
+  have heq0 : ∀ z : LCR R N, evalLCR (fun _ => (𝟎 : R)) z = 𝟎 := by
+    intro z; induction z with
+    | nil => rfl
+    | cons hd tl ih => rcases hd with ⟨a, _⟩; simp [evalLCR, rmul_zero, OrdCommRing.zero_add, ih]
+  calc (𝟎 : R) = evalLCR (fun _ => 𝟎) u := (heq0 u).symm
+    _ ≺ evalLCR (fun s => if s = t then 𝟏 else 𝟎) u := by
+      apply evalLCR_lt_of_exists_pos hu
+      · intro p _; by_cases h : p.2 = t <;> simp [h, rle_of_lt OrdCommRing.zero_lt_one, OrdCommRing.le_refl]
+      · exact ⟨(c, t), hmem, hc, by simp [OrdCommRing.zero_lt_one]⟩
+
+theorem coeffLCR_mem_of_pos {N : Nat} {u : LCR R N} {t : LinkState N} (h : 𝟎 ≺ coeffLCR u t) :
+    ∃ c, (c, t) ∈ u := by
+  induction u with
+  | nil => simp [coeffLCR, evalLCR] at h; exact absurd h (rlt_irrefl 𝟎)
+  | cons hd tl ih =>
+    rcases hd with ⟨c, s⟩
+    by_cases hst : s = t
+    · subst hst; exact ⟨c, List.mem_cons_self⟩
+    · simp only [coeffLCR, evalLCR, ite_eq_right hst, rmul_zero, OrdCommRing.zero_add] at h
+      rcases ih h with ⟨d, hd_mem⟩
+      exact ⟨d, List.mem_cons_of_mem (c, s) hd_mem⟩
+
+def tlGenR {N : Nat} (i : Nat) (hi : i + 1 < N) (v : R) (s : LinkState N) : LCR R N :=
+  let fi : Fin N := ⟨i, Nat.lt_of_succ_lt hi⟩
+  let fi1 : Fin N := ⟨i + 1, hi⟩
+  match h1 : s.partner fi, h2 : s.partner fi1 with
+  | none, none => []
+  | none, some b => [(𝟏, rewireLeftDefect s fi b hi h1 h2)]
+  | some a, none => [(𝟏, rewireRightDefect s fi a hi h1 h2)]
+  | some a, some b =>
+    if heq : a = fi1 then [(v, s)]
+    else [(𝟏, rewireTwoArcs s fi a b hi h1 h2 heq)]
+
+theorem tlGenR_none_none {N : Nat} (i : Nat) (hi : i + 1 < N) (v : R) (s : LinkState N)
+    (h1 : s.partner ⟨i, Nat.lt_of_succ_lt hi⟩ = none) (h2 : s.partner ⟨i + 1, hi⟩ = none) :
+    tlGenR i hi v s = [] := by
+  unfold tlGenR; dsimp only; split
+  · rfl
+  · rename_i _ heq2; rw [h2] at heq2; cases heq2
+  · rename_i heq1 _; rw [h1] at heq1; cases heq1
+  · rename_i heq1 _; rw [h1] at heq1; cases heq1
+
+theorem tlGenR_none_some {N : Nat} (i : Nat) (hi : i + 1 < N) (v : R) (s : LinkState N) (b : Fin N)
+    (h1 : s.partner ⟨i, Nat.lt_of_succ_lt hi⟩ = none) (h2 : s.partner ⟨i + 1, hi⟩ = some b) :
+    tlGenR i hi v s = [(𝟏, rewireLeftDefect s ⟨i, Nat.lt_of_succ_lt hi⟩ b hi h1 h2)] := by
+  unfold tlGenR; dsimp only; split
+  · rename_i _ heq2; rw [h2] at heq2; cases heq2
+  · rename_i _ heq2; cases Option.some.inj (heq2.symm.trans h2); rfl
+  · rename_i heq1 _; rw [h1] at heq1; cases heq1
+  · rename_i heq1 _; rw [h1] at heq1; cases heq1
+
+theorem tlGenR_some_none {N : Nat} (i : Nat) (hi : i + 1 < N) (v : R) (s : LinkState N) (a : Fin N)
+    (h1 : s.partner ⟨i, Nat.lt_of_succ_lt hi⟩ = some a) (h2 : s.partner ⟨i + 1, hi⟩ = none) :
+    tlGenR i hi v s = [(𝟏, rewireRightDefect s ⟨i, Nat.lt_of_succ_lt hi⟩ a hi h1 h2)] := by
+  unfold tlGenR; dsimp only; split
+  · rename_i heq1 _; rw [h1] at heq1; cases heq1
+  · rename_i heq1 _; rw [h1] at heq1; cases heq1
+  · rename_i heq1 _; cases Option.some.inj (heq1.symm.trans h1); rfl
+  · rename_i _ heq2; rw [h2] at heq2; cases heq2
+
+theorem tlGenR_some_some_eq {N : Nat} (i : Nat) (hi : i + 1 < N) (v : R) (s : LinkState N) (a b : Fin N)
+    (h1 : s.partner ⟨i, Nat.lt_of_succ_lt hi⟩ = some a)
+    (h2 : s.partner ⟨i + 1, hi⟩ = some b)
+    (heq : a = ⟨i + 1, hi⟩) :
+    tlGenR i hi v s = [(v, s)] := by
+  unfold tlGenR; dsimp only; split
+  · rename_i heq1 _; rw [h1] at heq1; cases heq1
+  · rename_i heq1 _; rw [h1] at heq1; cases heq1
+  · rename_i _ heq2; rw [h2] at heq2; cases heq2
+  · rename_i heq1 _
+    have ha : _ = a := Option.some.inj (heq1.symm.trans h1)
+    rw [dite_eq_left (ha.trans heq)]
+
+theorem tlGenR_some_some_ne {N : Nat} (i : Nat) (hi : i + 1 < N) (v : R) (s : LinkState N) (a b : Fin N)
+    (h1 : s.partner ⟨i, Nat.lt_of_succ_lt hi⟩ = some a)
+    (h2 : s.partner ⟨i + 1, hi⟩ = some b)
+    (hne : a ≠ ⟨i + 1, hi⟩) :
+    tlGenR i hi v s = [(𝟏, rewireTwoArcs s ⟨i, Nat.lt_of_succ_lt hi⟩ a b hi h1 h2 hne)] := by
+  unfold tlGenR; dsimp only; split
+  · rename_i heq1 _; rw [h1] at heq1; cases heq1
+  · rename_i heq1 _; rw [h1] at heq1; cases heq1
+  · rename_i _ heq2; rw [h2] at heq2; cases heq2
+  · rename_i heq1 heq2
+    cases Option.some.inj (heq1.symm.trans h1)
+    cases Option.some.inj (heq2.symm.trans h2)
+    rw [dite_eq_right hne]
+
+def onePlusTLR {N : Nat} (i : Nat) (hi : i + 1 < N) (v : R) (s : LinkState N) : LCR R N :=
+  (𝟏, s) :: tlGenR i hi v s
+
+def tlEvenProdAuxR (Ly : Nat) (v : R) : (m : Nat) → m ≤ Ly → LCR R (2 * Ly + 1) → LCR R (2 * Ly + 1)
+  | 0, _, u => u
+  | m + 1, hm, u =>
+    have hprev : m ≤ Ly := Nat.le_of_succ_le hm
+    have hi : (2 * m + 1) + 1 < 2 * Ly + 1 := by omega
+    bindLCR (onePlusTLR (2 * m + 1) hi v) (tlEvenProdAuxR Ly v m hprev u)
+
+def tlEvenProdR (Ly : Nat) (v : R) (u : LCR R (2 * Ly + 1)) : LCR R (2 * Ly + 1) :=
+  tlEvenProdAuxR Ly v Ly (Nat.le_refl Ly) u
+
+def tlOddProdAuxR (Ly : Nat) (v : R) : (m : Nat) → m ≤ Ly → LCR R (2 * Ly + 1) → LCR R (2 * Ly + 1)
+  | 0, _, u => u
+  | m + 1, hm, u =>
+    have hprev : m ≤ Ly := Nat.le_of_succ_le hm
+    have hi : 2 * (Ly - 1 - m) + 1 < 2 * Ly + 1 := by omega
+    bindLCR (onePlusTLR (2 * (Ly - 1 - m)) hi v) (tlOddProdAuxR Ly v m hprev u)
+
+def tlOddProdR (Ly : Nat) (v : R) (u : LCR R (2 * Ly + 1)) : LCR R (2 * Ly + 1) :=
+  tlOddProdAuxR Ly v Ly (Nat.le_refl Ly) u
+
+def transferMatR (Ly : Nat) (v : R) (u : LCR R (2 * Ly + 1)) : LCR R (2 * Ly + 1) :=
+  tlEvenProdR Ly v (tlOddProdR Ly v u)
+
+def TMatEntry (Ly : Nat) (v : R) (t s : LinkState (2 * Ly + 1)) : R :=
+  coeffLCR (transferMatR Ly v [(𝟏, s)]) t
+
+def TMatPowEntry (Ly : Nat) (v : R) (m : Nat) (t s : LinkState (2 * Ly + 1)) : R :=
+  coeffLCR (iter (transferMatR Ly v) m [(𝟏, s)]) t
+
+theorem iter_succ_right {α : Type} (f : α → α) (n : Nat) (x : α) :
+    iter f (n + 1) x = f (iter f n x) := by
+  induction n generalizing x with
+  | zero => rfl
+  | succ n ih => exact ih (f x)
+
+theorem nonnegLCR_tlGenR {N : Nat} (i : Nat) (hi : i + 1 < N) {v : R} (hv : 𝟎 ≼ v) (s : LinkState N) :
+    NonnegLCR (tlGenR i hi v s) := by
+  have h1 : 𝟎 ≼ (𝟏 : R) := rle_of_lt OrdCommRing.zero_lt_one
+  cases hp1 : s.partner ⟨i, Nat.lt_of_succ_lt hi⟩ with
+  | none =>
+    cases hp2 : s.partner ⟨i + 1, hi⟩ with
+    | none => rw [tlGenR_none_none i hi v s hp1 hp2]; intro _ h; cases h
+    | some b =>
+      rw [tlGenR_none_some i hi v s b hp1 hp2]
+      intro p hp; simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      rw [hp]; exact h1
+  | some a =>
+    cases hp2 : s.partner ⟨i + 1, hi⟩ with
+    | none =>
+      rw [tlGenR_some_none i hi v s a hp1 hp2]
+      intro p hp; simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      rw [hp]; exact h1
+    | some b =>
+      by_cases heq : a = ⟨i + 1, hi⟩
+      · rw [tlGenR_some_some_eq i hi v s a b hp1 hp2 heq]
+        intro p hp; simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+        rw [hp]; exact hv
+      · rw [tlGenR_some_some_ne i hi v s a b hp1 hp2 heq]
+        intro p hp; simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+        rw [hp]; exact h1
+
+theorem nonnegLCR_onePlusTLR {N : Nat} (i : Nat) (hi : i + 1 < N) {v : R} (hv : 𝟎 ≼ v) (s : LinkState N) :
+    NonnegLCR (onePlusTLR i hi v s) := by
+  intro p hp
+  simp only [onePlusTLR, List.mem_cons] at hp
+  cases hp with
+  | inl h => rw [h]; exact rle_of_lt OrdCommRing.zero_lt_one
+  | inr h => exact nonnegLCR_tlGenR i hi hv s p h
+
+theorem nonnegLCR_tlEvenProdR {Ly : Nat} {v : R} (hv : 𝟎 ≼ v) {u : LCR R (2 * Ly + 1)}
+    (hu : NonnegLCR u) : NonnegLCR (tlEvenProdR Ly v u) := by
+  unfold tlEvenProdR
+  have haux : ∀ m (hm : m ≤ Ly), NonnegLCR (tlEvenProdAuxR Ly v m hm u) := by
+    intro m
+    induction m with
+    | zero => intro _; exact hu
+    | succ m ih =>
+      intro hm; simp only [tlEvenProdAuxR]
+      exact nonnegLCR_bindLCR (nonnegLCR_onePlusTLR _ _ hv) (ih (Nat.le_of_succ_le hm))
+  exact haux Ly (Nat.le_refl Ly)
+
+theorem nonnegLCR_tlOddProdR {Ly : Nat} {v : R} (hv : 𝟎 ≼ v) {u : LCR R (2 * Ly + 1)}
+    (hu : NonnegLCR u) : NonnegLCR (tlOddProdR Ly v u) := by
+  unfold tlOddProdR
+  have haux : ∀ m (hm : m ≤ Ly), NonnegLCR (tlOddProdAuxR Ly v m hm u) := by
+    intro m
+    induction m with
+    | zero => intro _; exact hu
+    | succ m ih =>
+      intro hm; simp only [tlOddProdAuxR]
+      exact nonnegLCR_bindLCR (nonnegLCR_onePlusTLR _ _ hv) (ih (Nat.le_of_succ_le hm))
+  exact haux Ly (Nat.le_refl Ly)
+
+theorem nonnegLCR_transferMatR {Ly : Nat} {v : R} (hv : 𝟎 ≼ v) {u : LCR R (2 * Ly + 1)}
+    (hu : NonnegLCR u) : NonnegLCR (transferMatR Ly v u) :=
+  nonnegLCR_tlEvenProdR hv (nonnegLCR_tlOddProdR hv hu)
+
+theorem nonnegLCR_transferMatR_pow {Ly : Nat} {v : R} (hv : 𝟎 ≼ v) (m : Nat) {u : LCR R (2 * Ly + 1)}
+    (hu : NonnegLCR u) : NonnegLCR (iter (transferMatR Ly v) m u) := by
+  induction m generalizing u with
+  | zero => exact hu
+  | succ m ih => exact ih (nonnegLCR_transferMatR hv hu)
+
+theorem defectCount_rewireLeftDefect {N : Nat} (s : LinkState N) (i b : Fin N) (hi : i.val + 1 < N)
+    (hdef : s.partner i = none) (hpair : s.partner ⟨i.val + 1, hi⟩ = some b) :
+    defectCount (rewireLeftDefect s i b hi hdef hpair) = defectCount s := by
+  have h1 := defectCount_add_pairedCount (rewireLeftDefect s i b hi hdef hpair)
+  have h2 := defectCount_add_pairedCount s
+  rw [pairedCount_rewireLeftDefect] at h1
+  omega
+
+theorem defectCount_rewireRightDefect {N : Nat} (s : LinkState N) (i a : Fin N) (hi : i.val + 1 < N)
+    (hpair : s.partner i = some a) (hdef : s.partner ⟨i.val + 1, hi⟩ = none) :
+    defectCount (rewireRightDefect s i a hi hpair hdef) = defectCount s := by
+  have h1 := defectCount_add_pairedCount (rewireRightDefect s i a hi hpair hdef)
+  have h2 := defectCount_add_pairedCount s
+  rw [pairedCount_rewireRightDefect] at h1
+  omega
+
+theorem defectCount_rewireTwoArcs {N : Nat} (s : LinkState N) (i a b : Fin N) (hi : i.val + 1 < N)
+    (ha : s.partner i = some a) (hb : s.partner ⟨i.val + 1, hi⟩ = some b) (hne : a ≠ ⟨i.val + 1, hi⟩) :
+    defectCount (rewireTwoArcs s i a b hi ha hb hne) = defectCount s := by
+  have h1 := defectCount_add_pairedCount (rewireTwoArcs s i a b hi ha hb hne)
+  have h2 := defectCount_add_pairedCount s
+  rw [pairedCount_rewireTwoArcs] at h1
+  omega
+
+theorem defectCount_tlGenR {N : Nat} (i : Nat) (hi : i + 1 < N) (v : R) (s : LinkState N) :
+    ∀ p ∈ tlGenR i hi v s, defectCount p.2 = defectCount s := by
+  cases hp1 : s.partner ⟨i, Nat.lt_of_succ_lt hi⟩ with
+  | none =>
+    cases hp2 : s.partner ⟨i + 1, hi⟩ with
+    | none => rw [tlGenR_none_none i hi v s hp1 hp2]; intro _ h; cases h
+    | some b =>
+      rw [tlGenR_none_some i hi v s b hp1 hp2]
+      intro p hp; simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      rw [hp]; exact defectCount_rewireLeftDefect s ⟨i, Nat.lt_of_succ_lt hi⟩ b hi hp1 hp2
+  | some a =>
+    cases hp2 : s.partner ⟨i + 1, hi⟩ with
+    | none =>
+      rw [tlGenR_some_none i hi v s a hp1 hp2]
+      intro p hp; simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      rw [hp]; exact defectCount_rewireRightDefect s ⟨i, Nat.lt_of_succ_lt hi⟩ a hi hp1 hp2
+    | some b =>
+      by_cases heq : a = ⟨i + 1, hi⟩
+      · rw [tlGenR_some_some_eq i hi v s a b hp1 hp2 heq]
+        intro p hp; simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rw [hp]
+      · rw [tlGenR_some_some_ne i hi v s a b hp1 hp2 heq]
+        intro p hp; simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+        rw [hp]; exact defectCount_rewireTwoArcs s ⟨i, Nat.lt_of_succ_lt hi⟩ a b hi hp1 hp2 heq
+
+theorem defectCount_onePlusTLR {N : Nat} (i : Nat) (hi : i + 1 < N) (v : R) (s : LinkState N) :
+    ∀ p ∈ onePlusTLR i hi v s, defectCount p.2 = defectCount s := by
+  intro p hp
+  simp only [onePlusTLR, List.mem_cons] at hp
+  cases hp with
+  | inl h => rw [h]
+  | inr h => exact defectCount_tlGenR i hi v s p h
+
+theorem defectCount_bindLCR {N : Nat} {d : Nat} {op : LinkState N → LCR R N} {u : LCR R N}
+    (hop : ∀ s, defectCount s = d → ∀ p ∈ op s, defectCount p.2 = d)
+    (hu : ∀ p ∈ u, defectCount p.2 = d) :
+    ∀ p ∈ bindLCR op u, defectCount p.2 = d := by
+  induction u with
+  | nil => intro _ h; cases h
+  | cons hd tl ih =>
+    rcases hd with ⟨c, s⟩
+    intro p hp
+    simp only [bindLCR, List.mem_append] at hp
+    cases hp with
+    | inl h =>
+      have hs : ∀ q ∈ scaleLCR c (op s), defectCount q.2 = d := by
+        have hops := hop s (hu (c, s) List.mem_cons_self)
+        clear h ih hu
+        generalize op s = l at hops
+        induction l with
+        | nil => intro _ h0; cases h0
+        | cons hd2 tl2 ih2 =>
+          rcases hd2 with ⟨c2, s2⟩
+          intro q hq; simp only [scaleLCR, List.mem_cons] at hq
+          cases hq with
+          | inl hm => rw [hm]; exact hops (c2, s2) List.mem_cons_self
+          | inr hm => exact ih2 (fun q2 hq2 => hops q2 (List.mem_cons_of_mem (c2, s2) hq2)) q hm
+      exact hs p h
+    | inr h => exact ih (fun q hq => hu q (List.mem_cons_of_mem (c, s) hq)) p h
+
+theorem defectCount_transferMatR {Ly : Nat} (v : R) {d : Nat} {u : LCR R (2 * Ly + 1)}
+    (hu : ∀ p ∈ u, defectCount p.2 = d) :
+    ∀ p ∈ transferMatR Ly v u, defectCount p.2 = d := by
+  have hodd : ∀ m (hm : m ≤ Ly), ∀ p ∈ tlOddProdAuxR Ly v m hm u, defectCount p.2 = d := by
+    intro m; induction m with
+    | zero => intro _; exact hu
+    | succ m ih =>
+      intro hm; simp only [tlOddProdAuxR]
+      exact defectCount_bindLCR (fun s hs p hp => (defectCount_onePlusTLR _ _ v s p hp).trans hs)
+        (ih (Nat.le_of_succ_le hm))
+  have hev : ∀ (w : LCR R (2 * Ly + 1)), (∀ p ∈ w, defectCount p.2 = d) →
+      ∀ m (hm : m ≤ Ly), ∀ p ∈ tlEvenProdAuxR Ly v m hm w, defectCount p.2 = d := by
+    intro w hw m; induction m with
+    | zero => intro _; exact hw
+    | succ m ih =>
+      intro hm; simp only [tlEvenProdAuxR]
+      exact defectCount_bindLCR (fun s hs p hp => (defectCount_onePlusTLR _ _ v s p hp).trans hs)
+        (ih (Nat.le_of_succ_le hm))
+  exact hev _ (hodd Ly (Nat.le_refl Ly)) Ly (Nat.le_refl Ly)
+
+theorem defectCount_transferMatR_pow {Ly : Nat} (v : R) (m : Nat) {d : Nat} {u : LCR R (2 * Ly + 1)}
+    (hu : ∀ p ∈ u, defectCount p.2 = d) :
+    ∀ p ∈ iter (transferMatR Ly v) m u, defectCount p.2 = d := by
+  induction m generalizing u with
+  | zero => exact hu
+  | succ m ih => exact ih (defectCount_transferMatR v hu)
+
+theorem evalLCR_onePlusTLR_self_le {N : Nat} (i : Nat) (hi : i + 1 < N) {v : R} (hv : 𝟎 ≼ v)
+    (f : LinkState N → R) (hf : ∀ t, 𝟎 ≼ f t) (s : LinkState N) :
+    f s ≼ evalLCR f (onePlusTLR i hi v s) := by
+  unfold onePlusTLR evalLCR
+  rw [OrdCommRing.one_mul]
+  have hnn : 𝟎 ≼ evalLCR f (tlGenR i hi v s) :=
+    evalLCR_nonneg (fun p _ => hf p.2) (nonnegLCR_tlGenR i hi hv s)
+  have h1 := OrdCommRing.add_le_add_left 𝟎 (evalLCR f (tlGenR i hi v s)) (f s) hnn
+  rwa [radd_zero] at h1
+
+theorem evalLCR_transferMatR_self_le {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (f : LinkState (2 * Ly + 1) → R) (hf : ∀ t, 𝟎 ≼ f t) (s : LinkState (2 * Ly + 1)) :
+    f s ≼ evalLCR f (transferMatR Ly v [(𝟏, s)]) := by
+  have hev : ∀ m (hm : m ≤ Ly) (w : LCR R (2 * Ly + 1)), NonnegLCR w →
+      evalLCR f w ≼ evalLCR f (tlEvenProdAuxR Ly v m hm w) := by
+    intro m; induction m with
+    | zero => intro _ _ _; exact OrdCommRing.le_refl _
+    | succ m ih =>
+      intro hm w hw
+      simp only [tlEvenProdAuxR]
+      rw [evalLCR_bindLCR]
+      have hnn : NonnegLCR (tlEvenProdAuxR Ly v m (Nat.le_of_succ_le hm) w) := by
+        have hstep : ∀ k (hk : k ≤ Ly), NonnegLCR (tlEvenProdAuxR Ly v k hk w) := by
+          intro k; induction k with
+          | zero => intro _; exact hw
+          | succ k ihk =>
+            intro hk; simp only [tlEvenProdAuxR]
+            exact nonnegLCR_bindLCR (nonnegLCR_onePlusTLR _ _ hv) (ihk (Nat.le_of_succ_le hk))
+        exact hstep m (Nat.le_of_succ_le hm)
+      exact OrdCommRing.le_trans _ _ _ (ih (Nat.le_of_succ_le hm) w hw)
+        (evalLCR_le_of_le hnn (fun p _ => evalLCR_onePlusTLR_self_le _ _ hv f hf p.2))
+  have hodd : ∀ m (hm : m ≤ Ly) (w : LCR R (2 * Ly + 1)), NonnegLCR w →
+      evalLCR f w ≼ evalLCR f (tlOddProdAuxR Ly v m hm w) := by
+    intro m; induction m with
+    | zero => intro _ _ _; exact OrdCommRing.le_refl _
+    | succ m ih =>
+      intro hm w hw
+      simp only [tlOddProdAuxR]
+      rw [evalLCR_bindLCR]
+      have hnn : NonnegLCR (tlOddProdAuxR Ly v m (Nat.le_of_succ_le hm) w) := by
+        have hstep : ∀ k (hk : k ≤ Ly), NonnegLCR (tlOddProdAuxR Ly v k hk w) := by
+          intro k; induction k with
+          | zero => intro _; exact hw
+          | succ k ihk =>
+            intro hk; simp only [tlOddProdAuxR]
+            exact nonnegLCR_bindLCR (nonnegLCR_onePlusTLR _ _ hv) (ihk (Nat.le_of_succ_le hk))
+        exact hstep m (Nat.le_of_succ_le hm)
+      exact OrdCommRing.le_trans _ _ _ (ih (Nat.le_of_succ_le hm) w hw)
+        (evalLCR_le_of_le hnn (fun p _ => evalLCR_onePlusTLR_self_le _ _ hv f hf p.2))
+  have h1s : NonnegLCR ([(𝟏, s)] : LCR R (2 * Ly + 1)) := fun p hp => by
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rw [hp]; exact rle_of_lt OrdCommRing.zero_lt_one
+  have ho := hodd Ly (Nat.le_refl Ly) [(𝟏, s)] h1s
+  have hnn_o := nonnegLCR_tlOddProdR hv h1s
+  have he := hev Ly (Nat.le_refl Ly) (tlOddProdR Ly v [(𝟏, s)]) hnn_o
+  have hs0 : evalLCR f ([(𝟏, s)] : LCR R (2 * Ly + 1)) = f s := by simp [evalLCR, OrdCommRing.one_mul, radd_zero]
+  rw [hs0] at ho
+  exact OrdCommRing.le_trans _ _ _ ho he
+
+theorem evalLCR_eq_rsumList {N : Nat} (f : LinkState N → R) (basis : List (LinkState N))
+    (hnd : basis.Nodup) (u : LCR R N) (hcov : ∀ p ∈ u, p.2 ∈ basis) :
+    evalLCR f u = rsumList (basis.map (fun t => coeffLCR u t ⊗ f t)) := by
+  have hshift : ∀ (ll : List R) (init : R), ll.foldl OrdCommRing.add init = init ⊞ rsumList ll := by
+    intro ll; induction ll with
+    | nil => intro init; unfold rsumList; simp [radd_zero]
+    | cons a tl ih =>
+      intro init; unfold rsumList
+      simp only [List.foldl_cons, OrdCommRing.zero_add]
+      rw [ih (init ⊞ a), ih a, OrdCommRing.add_assoc]
+  induction basis generalizing u with
+  | nil =>
+    cases u with
+    | nil => simp [evalLCR, rsumList]
+    | cons hd _ => exact absurd (hcov hd List.mem_cons_self) (by simp)
+  | cons k ks ihk =>
+    rw [List.nodup_cons] at hnd
+    let u_eq := u.filter (fun p => decide (p.2 = k))
+    let u_ne := u.filter (fun p => !decide (p.2 = k))
+    have hsplit_eval : ∀ (F : LinkState N → R) (z : LCR R N),
+        evalLCR F z = evalLCR F (z.filter (fun p => decide (p.2 = k))) ⊞
+                     evalLCR F (z.filter (fun p => !decide (p.2 = k))) := by
+      intro F z
+      induction z with
+      | nil => simp [evalLCR, OrdCommRing.zero_add]
+      | cons hd tl ihz =>
+        rcases hd with ⟨c, s⟩
+        by_cases hsk : s = k
+        · have ht1 : decide (s = k) = true := decide_eq_true hsk
+          have hf2 : (!decide (s = k)) = false := by rw [ht1]; rfl
+          rw [List.filter_cons, ht1, List.filter_cons, hf2]
+          simp only [ite_true, Bool.false_eq_true, ite_false, evalLCR, ihz, OrdCommRing.add_assoc]
+        · have hf1 : decide (s = k) = false := decide_eq_false hsk
+          have ht2 : (!decide (s = k)) = true := by rw [hf1]; rfl
+          rw [List.filter_cons, hf1, List.filter_cons, ht2]
+          simp only [ite_true, Bool.false_eq_true, ite_false, evalLCR, ihz]
+          calc (c ⊗ F s) ⊞ (evalLCR F (tl.filter fun p => decide (p.2 = k)) ⊞ evalLCR F (tl.filter fun p => !decide (p.2 = k)))
+              = ((c ⊗ F s) ⊞ evalLCR F (tl.filter fun p => decide (p.2 = k))) ⊞ evalLCR F (tl.filter fun p => !decide (p.2 = k)) :=
+                  (OrdCommRing.add_assoc _ _ _).symm
+            _ = (evalLCR F (tl.filter fun p => decide (p.2 = k)) ⊞ (c ⊗ F s)) ⊞ evalLCR F (tl.filter fun p => !decide (p.2 = k)) := by
+                  rw [OrdCommRing.add_comm (c ⊗ F s)]
+            _ = evalLCR F (tl.filter fun p => decide (p.2 = k)) ⊞ ((c ⊗ F s) ⊞ evalLCR F (tl.filter fun p => !decide (p.2 = k))) :=
+                  OrdCommRing.add_assoc _ _ _
+    have heq_part : evalLCR f u_eq = coeffLCR u k ⊗ f k := by
+      have h1 : ∀ (z : LCR R N), evalLCR f (z.filter (fun p => decide (p.2 = k))) = coeffLCR z k ⊗ f k := by
+        intro z
+        induction z with
+        | nil => simp [evalLCR, coeffLCR, rzero_mul]
+        | cons hd tl ihz =>
+          rcases hd with ⟨c, s⟩
+          by_cases hsk : s = k
+          · have ht1 : decide (s = k) = true := decide_eq_true hsk
+            rw [List.filter_cons, ht1]
+            simp only [ite_true, evalLCR, coeffLCR, ihz, ite_eq_left hsk, rmul_one, rright_distrib]
+            rw [hsk]
+          · have hf1 : decide (s = k) = false := decide_eq_false hsk
+            rw [List.filter_cons, hf1]
+            simp only [Bool.false_eq_true, ite_false, coeffLCR, evalLCR, ite_eq_right hsk, rmul_zero, OrdCommRing.zero_add] at ihz ⊢
+            exact ihz
+      exact h1 u
+    have hcov_ne : ∀ p ∈ u_ne, p.2 ∈ ks := by
+      intro p hp
+      rw [List.mem_filter] at hp
+      cases hcov p hp.1 with
+      | head => simp at hp
+      | tail _ hks => exact hks
+    have hfilter_coeff : ∀ (s : LinkState N), s ≠ k → ∀ (z : LCR R N),
+        evalLCR (fun r => if r = s then 𝟏 else 𝟎) (z.filter (fun p => !decide (p.2 = k))) =
+          evalLCR (fun r => if r = s then 𝟏 else 𝟎) z := by
+      intro s hns z
+      induction z with
+      | nil => rfl
+      | cons hd tl ihz =>
+        rcases hd with ⟨c, t⟩
+        by_cases htk : t = k
+        · have hf2 : (!decide (t = k)) = false := by simp [htk]
+          rw [List.filter_cons, hf2]
+          have hne_ts : t ≠ s := fun h => hns (h ▸ htk)
+          simp only [Bool.false_eq_true, ite_false, evalLCR, ite_eq_right hne_ts, rmul_zero, OrdCommRing.zero_add]
+          exact ihz
+        · have ht2 : (!decide (t = k)) = true := by simp [htk]
+          rw [List.filter_cons, ht2]
+          simp only [ite_true, evalLCR, ihz]
+    have hcoeff_ne : ∀ s ∈ ks, coeffLCR u_ne s = coeffLCR u s := fun s hs =>
+      hfilter_coeff s (fun heq => hnd.1 (heq ▸ hs)) u
+    rw [hsplit_eval f u, heq_part, ihk hnd.2 u_ne hcov_ne]
+    simp only [List.map_cons, rsumList, List.foldl_cons, OrdCommRing.zero_add]
+    rw [hshift _ (coeffLCR u k ⊗ f k)]
+    congr 1
+    unfold rsumList
+    congr 1
+    clear ihk
+    exact List.map_congr_left (fun s hs => by rw [hcoeff_ne s hs])
+
+-- Part 8B: Defect-Pairing Intertwining Map `closeDefects`
+
+def defectsList {N : Nat} (s : LinkState N) : List (Fin N) :=
+  (List.finRange N).filter (fun k => decide (s.partner k = none))
+
+theorem mem_defectsList {N : Nat} (s : LinkState N) (k : Fin N) :
+    k ∈ defectsList s ↔ s.partner k = none := by
+  simp [defectsList, List.mem_filter, List.mem_finRange]
+
+theorem defectsList_strictly_increasing {N : Nat} (s : LinkState N) :
+    (defectsList s).Pairwise (fun a b => a.val < b.val) := by
+  have hfin : (List.finRange N).Pairwise (fun a b : Fin N => a.val < b.val) := by
+    rw [List.pairwise_iff_getElem]
+    intro i j hi hj hij
+    simp only [List.getElem_finRange]
+    exact hij
+  have hfilter : ∀ {α : Type} (r : α → α → Prop) (p : α → Bool) (l : List α),
+      l.Pairwise r → (l.filter p).Pairwise r := by
+    intro α r p l hp
+    induction l with
+    | nil => simp
+    | cons a tl ih =>
+      rw [List.pairwise_cons] at hp
+      simp only [List.filter_cons]
+      cases hpa : p a
+      · simp only [Bool.false_eq_true, ite_false]; exact ih hp.2
+      · simp only [ite_true, List.pairwise_cons]
+        exact ⟨fun x hx => hp.1 x (List.mem_filter.mp hx).1, ih hp.2⟩
+  exact hfilter _ _ _ hfin
+
+theorem length_defectsList {N : Nat} (s : LinkState N) :
+    (defectsList s).length = defectCount s := by
+  unfold defectsList defectCount
+  induction List.finRange N with
+  | nil => rfl
+  | cons a tl ih =>
+    simp only [List.filter_cons, List.countP_cons]
+    cases decide (s.partner a = none) <;> simp [List.length_cons, ih]
+
+def pairAdjacentList {N : Nat} : List (Fin N) → Fin N → Option (Fin N)
+  | [], _ => none
+  | [_], _ => none
+  | a :: b :: rest, k =>
+    if k = a then some b
+    else if k = b then some a
+    else pairAdjacentList rest k
+
+theorem pairAdjacentList_some_mem {N : Nat} : ∀ (l : List (Fin N)) (x y : Fin N),
+    pairAdjacentList l x = some y → x ∈ l ∧ y ∈ l
+  | [], _, _, h => by simp [pairAdjacentList] at h
+  | [_], _, _, h => by simp [pairAdjacentList] at h
+  | a :: b :: rest, x, y, h => by
+    dsimp only [pairAdjacentList] at h
+    by_cases hx1 : x = a
+    · subst hx1; rw [ite_eq_left rfl] at h; cases h; exact ⟨List.mem_cons_self, List.mem_cons_of_mem _ List.mem_cons_self⟩
+    · by_cases hx2 : x = b
+      · subst hx2; rw [ite_eq_right hx1, ite_eq_left rfl] at h; cases h; exact ⟨List.mem_cons_of_mem _ List.mem_cons_self, List.mem_cons_self⟩
+      · rw [ite_eq_right hx1, ite_eq_right hx2] at h
+        rcases pairAdjacentList_some_mem rest x y h with ⟨hx, hy⟩
+        exact ⟨List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hx), List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hy)⟩
+
+theorem pairAdjacentList_lt {N : Nat} : ∀ (l : List (Fin N)),
+    l.Pairwise (fun a b => a.val < b.val) →
+    (∀ x y, pairAdjacentList l x = some y → x ≠ y ∧ pairAdjacentList l y = some x) ∧
+    (∀ a b c d, pairAdjacentList l a = some b → pairAdjacentList l c = some d → a.val < c.val → c.val < b.val → False) ∧
+    (∀ a b c, c ∈ l → pairAdjacentList l a = some b → a.val < c.val → c.val < b.val → False)
+  | [], _ => by simp [pairAdjacentList]
+  | [_], _ => by simp [pairAdjacentList]
+  | a :: b :: rest, hl => by
+    rw [List.pairwise_cons] at hl
+    have hab : a.val < b.val := hl.1 b List.mem_cons_self
+    have hrest_gt_b : ∀ x ∈ rest, b.val < x.val := (List.pairwise_cons.mp hl.2).1
+    have hrest_gt_a : ∀ x ∈ rest, a.val < x.val := fun x hx => Nat.lt_trans hab (hrest_gt_b x hx)
+    have hrest_pw : rest.Pairwise (fun u v => u.val < v.val) := (List.pairwise_cons.mp hl.2).2
+    have ih' := pairAdjacentList_lt rest hrest_pw
+    have ha_nmem : a ∉ rest := fun h => Nat.lt_irrefl _ (hrest_gt_a a h)
+    have hb_nmem : b ∉ rest := fun h => Nat.lt_irrefl _ (hrest_gt_b b h)
+    have hne_ab : a ≠ b := fun h => Nat.lt_irrefl _ (h ▸ hab)
+    refine ⟨?_, ?_, ?_⟩
+    · intro x y hxy
+      dsimp only [pairAdjacentList] at hxy ⊢
+      by_cases hx1 : x = a
+      · subst hx1; rw [ite_eq_left rfl] at hxy; cases hxy
+        exact ⟨hne_ab, by rw [ite_eq_right hne_ab.symm, ite_eq_left rfl]⟩
+      · by_cases hx2 : x = b
+        · subst hx2; rw [ite_eq_right hx1, ite_eq_left rfl] at hxy; cases hxy
+          exact ⟨hne_ab.symm, by rw [ite_eq_left rfl]⟩
+        · rw [ite_eq_right hx1, ite_eq_right hx2] at hxy
+          have hy_mem := (pairAdjacentList_some_mem rest x y hxy).2
+          have hy1 : y ≠ a := fun h => ha_nmem (h ▸ hy_mem)
+          have hy2 : y ≠ b := fun h => hb_nmem (h ▸ hy_mem)
+          rw [ite_eq_right hy1, ite_eq_right hy2]
+          exact ih'.1 x y hxy
+    · intro u v c d huv hcd huc hcb
+      dsimp only [pairAdjacentList] at huv hcd
+      by_cases hu1 : u = a
+      · rw [ite_eq_left hu1] at huv; cases huv
+        by_cases hc1 : c = a
+        · rw [hu1, hc1] at huc; omega
+        · by_cases hc2 : c = b
+          · rw [hc2] at hcb; omega
+          · rw [ite_eq_right hc1, ite_eq_right hc2] at hcd
+            have hcm := (pairAdjacentList_some_mem rest c d hcd).1
+            have hbc := hrest_gt_b c hcm
+            omega
+      · by_cases hu2 : u = b
+        · rw [ite_eq_right hu1, ite_eq_left hu2] at huv; cases huv; rw [hu2] at huc; omega
+        · rw [ite_eq_right hu1, ite_eq_right hu2] at huv
+          have hum := (pairAdjacentList_some_mem rest u v huv).1
+          have hbu := hrest_gt_b u hum
+          by_cases hc1 : c = a
+          · rw [hc1] at huc; omega
+          · by_cases hc2 : c = b
+            · rw [hc2] at huc; omega
+            · rw [ite_eq_right hc1, ite_eq_right hc2] at hcd
+              exact ih'.2.1 u v c d huv hcd huc hcb
+    · intro u v c hc huv huc hcv
+      dsimp only [pairAdjacentList] at huv
+      by_cases hu1 : u = a
+      · subst hu1; rw [ite_eq_left rfl] at huv; cases huv
+        simp only [List.mem_cons] at hc
+        rcases hc with rfl | rfl | hc'
+        · omega
+        · omega
+        · have := hrest_gt_b c hc'; omega
+      · by_cases hu2 : u = b
+        · subst hu2; rw [ite_eq_right hu1, ite_eq_left rfl] at huv; cases huv; omega
+        · rw [ite_eq_right hu1, ite_eq_right hu2] at huv
+          have hum := (pairAdjacentList_some_mem rest u v huv).1
+          have hbu := hrest_gt_b u hum
+          simp only [List.mem_cons] at hc
+          rcases hc with rfl | rfl | hc'
+          · omega
+          · omega
+          · exact ih'.2.2 u v c hc' huv huc hcv
+
+def closeDefects {N : Nat} (s : LinkState N) : LinkState N where
+  partner := fun k => match s.partner k with
+    | some j => some j
+    | none => pairAdjacentList (defectsList s).tail k
+  irrefl := fun i h => by
+    cases hp : s.partner i with
+    | some j => rw [hp] at h; exact s.irrefl i (h ▸ hp)
+    | none =>
+      rw [hp] at h
+      have hpw : ((defectsList s).tail).Pairwise (fun a b => a.val < b.val) := by
+        have h0 := defectsList_strictly_increasing s
+        cases hdl : defectsList s with
+        | nil => simp
+        | cons _ tl => rw [hdl] at h0; exact (List.pairwise_cons.mp h0).2
+      exact ((pairAdjacentList_lt _ hpw).1 i i h).1 rfl
+  symm := fun i j hij => by
+    have hpw : ((defectsList s).tail).Pairwise (fun a b => a.val < b.val) := by
+      have h0 := defectsList_strictly_increasing s
+      cases hdl : defectsList s with
+      | nil => simp
+      | cons _ tl => rw [hdl] at h0; exact (List.pairwise_cons.mp h0).2
+    cases hpi : s.partner i with
+    | some j' =>
+      rw [hpi] at hij; cases hij
+      rw [s.symm i j hpi]
+    | none =>
+      rw [hpi] at hij
+      have hj_mem : j ∈ (defectsList s).tail := (pairAdjacentList_some_mem _ i j hij).2
+      have hj_dl : j ∈ defectsList s := by
+        cases hdl : defectsList s with
+        | nil => rw [hdl] at hj_mem; cases hj_mem
+        | cons hd tl => rw [hdl] at hj_mem; exact List.mem_cons_of_mem hd hj_mem
+      have hj_none : s.partner j = none := (mem_defectsList s j).mp hj_dl
+      rw [hj_none]
+      exact ((pairAdjacentList_lt _ hpw).1 i j hij).2
+  noncross := fun a b c d hab hcd hac hcb => by
+    have hpw : ((defectsList s).tail).Pairwise (fun u v => u.val < v.val) := by
+      have h0 := defectsList_strictly_increasing s
+      cases hdl : defectsList s with
+      | nil => simp
+      | cons _ tl => rw [hdl] at h0; exact (List.pairwise_cons.mp h0).2
+    have hdl_pw := pairAdjacentList_lt _ hpw
+    have ht_sub : ∀ x, x ∈ (defectsList s).tail → s.partner x = none := fun x hx => by
+      refine (mem_defectsList s x).mp ?_
+      cases hdl : defectsList s with
+      | nil => rw [hdl] at hx; cases hx
+      | cons hd _ => rw [hdl] at hx; exact List.mem_cons_of_mem hd hx
+    cases hpa : s.partner a with
+    | some b' =>
+      rw [hpa] at hab; cases hab
+      cases hpc : s.partner c with
+      | some d' =>
+        rw [hpc] at hcd; cases hcd
+        exact s.noncross a b c d hpa hpc hac hcb
+      | none =>
+        have hc_un := s.unshaded a b c hpa hac hcb
+        exact absurd hpc hc_un
+    | none =>
+      rw [hpa] at hab
+      have ha_tail : a ∈ (defectsList s).tail := (pairAdjacentList_some_mem _ a b hab).1
+      have hb_tail : b ∈ (defectsList s).tail := (pairAdjacentList_some_mem _ a b hab).2
+      have hb_none : s.partner b = none := ht_sub b hb_tail
+      cases hpc : s.partner c with
+      | none =>
+        rw [hpc] at hcd
+        exact absurd (hdl_pw.2.1 a b c d hab hcd hac hcb) False.elim
+      | some d' =>
+        rw [hpc] at hcd; cases hcd
+        have hnd_dc : ∀ (_ : d.val < a.val) (_ : a.val < c.val), False :=
+          fun hlt1 hlt2 => absurd hpa (s.unshaded d c a (s.symm c d hpc) hlt1 hlt2)
+        have hnb_cd : ∀ (_ : c.val < b.val) (_ : b.val < d.val), False :=
+          fun hlt1 hlt2 => absurd hb_none (s.unshaded c d b hpc hlt1 hlt2)
+        have hda : d.val ≠ a.val := fun h => by
+          have hs := s.symm c d hpc; rw [Fin.ext h, hpa] at hs; cases hs
+        have hdb : d.val ≠ b.val := fun h => by
+          have hs := s.symm c d hpc; rw [Fin.ext h, hb_none] at hs; cases hs
+        rcases Nat.lt_trichotomy a.val d.val with had | had | had
+        · refine ⟨had, ?_⟩
+          rcases Nat.lt_trichotomy d.val b.val with hdb' | hdb' | hdb'
+          · exact hdb'
+          · exact absurd hdb' hdb
+          · exact False.elim (hnb_cd hcb hdb')
+        · exact absurd had.symm hda
+        · exact False.elim (hnd_dc had hac)
+  unshaded := fun a b c hab hac hcb => by
+    have hpw : ((defectsList s).tail).Pairwise (fun u v => u.val < v.val) := by
+      have h0 := defectsList_strictly_increasing s
+      cases hdl : defectsList s with
+      | nil => simp
+      | cons _ tl => rw [hdl] at h0; exact (List.pairwise_cons.mp h0).2
+    have hdl_pw := pairAdjacentList_lt _ hpw
+    intro hc_bad
+    cases hpc : s.partner c with
+    | some _ => rw [hpc] at hc_bad; cases hc_bad
+    | none =>
+      rw [hpc] at hc_bad
+      cases hpa : s.partner a with
+      | some b' =>
+        rw [hpa] at hab; cases hab
+        exact absurd hpc (s.unshaded a b c hpa hac hcb)
+      | none =>
+        rw [hpa] at hab
+        have hc_dl : c ∈ defectsList s := (mem_defectsList s c).mpr hpc
+        have ha_tail : a ∈ (defectsList s).tail := (pairAdjacentList_some_mem _ a b hab).1
+        have ha_lt_c : a.val < c.val := hac
+        have hc_tail : c ∈ (defectsList s).tail := by
+          have h0 := defectsList_strictly_increasing s
+          cases hdl : defectsList s with
+          | nil => rw [hdl] at hc_dl; cases hc_dl
+          | cons d0 tl =>
+            rw [hdl] at h0 ha_tail hc_dl
+            cases hc_dl with
+            | head =>
+              have hlt := (List.pairwise_cons.mp h0).1 a ha_tail
+              omega
+            | tail _ hctl => exact hctl
+        exact hdl_pw.2.2 a b c hc_tail hab hac hcb
+
+theorem pairAdjacentList_length_odd {N : Nat} : ∀ (l : List (Fin N)), l.length % 2 = 0 →
+    ∀ (k : Fin N), k ∈ l → l.Nodup → ∃ y, pairAdjacentList l k = some y
+  | [], _, _, hk, _ => by cases hk
+  | [_], hl, _, _, _ => by simp at hl
+  | a :: b :: rest, hl, k, hk, hnd => by
+    rw [List.nodup_cons] at hnd
+    have hnd_b := List.nodup_cons.mp hnd.2
+    have hlen : rest.length % 2 = 0 := by simp [List.length_cons] at hl; omega
+    dsimp only [pairAdjacentList]
+    by_cases hk1 : k = a
+    · rw [ite_eq_left hk1]; exact ⟨b, rfl⟩
+    · by_cases hk2 : k = b
+      · rw [ite_eq_right hk1, ite_eq_left hk2]; exact ⟨a, rfl⟩
+      · rw [ite_eq_right hk1, ite_eq_right hk2]
+        have hk_rest : k ∈ rest := by
+          simp only [List.mem_cons] at hk
+          rcases hk with rfl | rfl | hkr
+          · exact absurd rfl hk1
+          · exact absurd rfl hk2
+          · exact hkr
+        exact pairAdjacentList_length_odd rest hlen k hk_rest hnd_b.2
+
+theorem defectsList_head_none_tail_some {Ly : Nat} (s : LinkState (2 * Ly + 1)) :
+    ∃ d₀ tl, defectsList s = d₀ :: tl ∧ tl.length % 2 = 0 ∧
+      (closeDefects s).partner d₀ = none ∧
+      (∀ k, k ≠ d₀ → (closeDefects s).partner k ≠ none) := by
+  have hodd : defectCount s % 2 = 1 := defectCount_odd s
+  have hlen : (defectsList s).length % 2 = 1 := by rw [length_defectsList]; exact hodd
+  cases hdl : defectsList s with
+  | nil => rw [hdl] at hlen; simp at hlen
+  | cons d₀ tl =>
+    rw [hdl, List.length_cons] at hlen
+    have htl_even : tl.length % 2 = 0 := by omega
+    have hpw := defectsList_strictly_increasing s
+    rw [hdl, List.pairwise_cons] at hpw
+    have hd0_nmem : d₀ ∉ tl := fun h => Nat.lt_irrefl _ (hpw.1 d₀ h)
+    have hnd_tl : tl.Nodup := by
+      have hpw_tl := hpw.2
+      clear hodd hlen htl_even hd0_nmem hdl hpw
+      induction tl with
+      | nil => exact List.Pairwise.nil
+      | cons a rest ih =>
+        rw [List.pairwise_cons] at hpw_tl
+        rw [List.nodup_cons]
+        exact ⟨fun h => Nat.lt_irrefl _ (hpw_tl.1 a h), ih hpw_tl.2⟩
+    have hd0_none_s : s.partner d₀ = none := (mem_defectsList s d₀).mp (by rw [hdl]; exact List.mem_cons_self)
+    refine ⟨d₀, tl, rfl, htl_even, ?_, ?_⟩
+    · dsimp only [closeDefects]; rw [hd0_none_s, hdl]; dsimp only [List.tail]
+      cases hpair : pairAdjacentList tl d₀ with
+      | none => rfl
+      | some y => exact absurd (pairAdjacentList_some_mem tl d₀ y hpair).1 hd0_nmem
+    · intro k hkd0
+      cases hpk : s.partner k with
+      | some j => dsimp only [closeDefects]; rw [hpk]; intro h; cases h
+      | none =>
+        have hk_dl : k ∈ defectsList s := (mem_defectsList s k).mpr hpk
+        rw [hdl, List.mem_cons] at hk_dl
+        have hk_tl : k ∈ tl := by rcases hk_dl with rfl | hk'; exact absurd rfl hkd0; exact hk'
+        rcases pairAdjacentList_length_odd tl htl_even k hk_tl hnd_tl with ⟨y, hy⟩
+        dsimp only [closeDefects]; rw [hpk, hdl]; dsimp only [List.tail]; rw [hy]
+        intro h; cases h
+
+theorem defectCount_closeDefects {Ly : Nat} (s : LinkState (2 * Ly + 1)) :
+    defectCount (closeDefects s) = 1 := by
+  rcases defectsList_head_none_tail_some s with ⟨d₀, _, _, _, hd0, hrest⟩
+  have hmem : ∀ k : Fin (2 * Ly + 1), decide ((closeDefects s).partner k = none) = decide (k = d₀) := by
+    intro k
+    by_cases hk : k = d₀
+    · subst hk; simp [hd0]
+    · simp [hk, hrest k hk]
+  unfold defectCount
+  rw [countP_congr_bool _ (fun k => decide (k = d₀)) _ (fun k _ => hmem k)]
+  have h1 : ∀ l : List (Fin (2 * Ly + 1)), l.Nodup → d₀ ∈ l → l.countP (fun k => decide (k = d₀)) = 1 := by
+    intro l hnd hd
+    induction l with
+    | nil => cases hd
+    | cons a rest ih =>
+      rw [List.nodup_cons] at hnd
+      simp only [List.countP_cons]
+      by_cases ha : a = d₀
+      · subst ha
+        have h0 : rest.countP (fun k => decide (k = a)) = 0 := by
+          rw [List.countP_eq_zero]
+          intro x hx hd_eq
+          exact hnd.1 ((decide_eq_true_iff.mp hd_eq) ▸ hx)
+        rw [ite_eq_left (decide_eq_true rfl), h0]
+      · have hrest_mem : d₀ ∈ rest := by cases hd with | head => exact absurd rfl ha | tail _ h => exact h
+        have hf : decide (a = d₀) = false := decide_eq_false ha
+        rw [ite_eq_right (by simp [hf])]; exact ih hnd.2 hrest_mem
+  exact h1 (List.finRange (2 * Ly + 1)) (List.nodup_finRange _) (List.mem_finRange d₀)
+
+theorem defectsList_rewireLeftDefect {N : Nat} (s : LinkState N) (i b : Fin N) (hi : i.val + 1 < N)
+    (hdef : s.partner i = none) (hpair : s.partner ⟨i.val + 1, hi⟩ = some b) :
+    defectsList (rewireLeftDefect s i b hi hdef hpair) =
+      (defectsList s).map (fun k => if k = i then b else k) := by
+  let i1 : Fin N := ⟨i.val + 1, hi⟩
+  have hpair' : s.partner i1 = some b := hpair
+  have hbi : b ≠ i := fun h => by
+    have hs := s.symm _ _ hpair'; rw [h, hdef] at hs; cases hs
+  have hbi1 : b ≠ i1 := fun h => s.irrefl i1 (h.symm ▸ hpair')
+  have hlt : i1.val < b.val := defect_left_forces_right s i b hi hdef hpair
+  have hmem_s' : ∀ k, (rewireLeftDefect s i b hi hdef hpair).partner k = none ↔
+      (k ≠ i ∧ (k = b ∨ s.partner k = none)) := by
+    intro k
+    dsimp only [rewireLeftDefect]
+    by_cases h1 : k = i
+    · rw [ite_eq_left h1]; simp [h1]
+    · by_cases h2 : k = i1
+      · rw [ite_eq_right h1, ite_eq_left h2, h2]
+        have hi1b : i1 ≠ b := hbi1.symm
+        have hi1p : s.partner i1 ≠ none := by rw [hpair']; intro h; cases h
+        simp [hi1b, hi1p]
+      · by_cases h3 : k = b
+        · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_left h3, h3]
+          simp [hbi]
+        · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h3]; simp [h1, h3]
+  have hno_between : ∀ k, i.val < k.val → k.val < b.val → s.partner k ≠ none := by
+    intro k hki hkb
+    by_cases hki1 : k = i1
+    · subst hki1; rw [hpair']; intro h; cases h
+    · have hk_gt : i1.val < k.val := by
+        have hne : k.val ≠ i1.val := fun h => hki1 (Fin.ext h)
+        dsimp [i1] at hne ⊢; omega
+      exact s.unshaded i1 b k hpair' hk_gt hkb
+  -- Since both lists are strictly increasing and have identical elements, they are equal!
+  have hpw_s' := defectsList_strictly_increasing (rewireLeftDefect s i b hi hdef hpair)
+  have hpw_map : ((defectsList s).map (fun k => if k = i then b else k)).Pairwise (fun u v => u.val < v.val) := by
+    have h0 := defectsList_strictly_increasing s
+    clear hmem_s' hpw_s'
+    generalize hls : defectsList s = ls
+    have hmem_ls : ∀ x, x ∈ ls → s.partner x = none := fun x hx => (mem_defectsList s x).mp (hls ▸ hx)
+    rw [hls] at h0
+    clear hls
+    induction ls with
+    | nil => simp
+    | cons a tl ih =>
+      rw [List.pairwise_cons] at h0
+      simp only [List.map_cons, List.pairwise_cons, List.mem_map]
+      constructor
+      · intro y hy
+        rcases hy with ⟨x, hx, rfl⟩
+        have hax : a.val < x.val := h0.1 x hx
+        by_cases ha : a = i
+        · subst ha
+          by_cases hx1 : x = a
+          · subst hx1; omega
+          · rw [ite_eq_left rfl, ite_eq_right hx1]
+            have hxn := hmem_ls x (List.mem_cons_of_mem a hx)
+            rcases Nat.lt_trichotomy b.val x.val with hbx | heq | hxb
+            · exact hbx
+            · have hs := s.symm i1 b hpair'; rw [Fin.ext heq, hxn] at hs; cases hs
+            · exact absurd hxn (hno_between x hax hxb)
+        · by_cases hx1 : x = i
+          · subst hx1
+            rw [ite_eq_right ha, ite_eq_left rfl]
+            have hi_lt_b : x.val < b.val := Nat.lt_trans (Nat.lt_succ_self x.val) hlt
+            exact Nat.lt_trans hax hi_lt_b
+          · rw [ite_eq_right ha, ite_eq_right hx1]; exact hax
+      · exact ih h0.2 (fun x hx => hmem_ls x (List.mem_cons_of_mem a hx))
+  have hiff : ∀ x, x ∈ defectsList (rewireLeftDefect s i b hi hdef hpair) ↔
+      x ∈ (defectsList s).map (fun k => if k = i then b else k) := by
+    intro x
+    rw [mem_defectsList, hmem_s', List.mem_map]
+    constructor
+    · rintro ⟨hxi, rfl | hx⟩
+      · exact ⟨i, (mem_defectsList s i).mpr hdef, by simp⟩
+      · refine ⟨x, (mem_defectsList s x).mpr hx, ?_⟩
+        rw [ite_eq_right hxi]
+    · rintro ⟨k, hk, rfl⟩
+      have hks : s.partner k = none := (mem_defectsList s k).mp hk
+      by_cases hki : k = i
+      · subst hki; rw [ite_eq_left rfl]; exact ⟨hbi, Or.inl rfl⟩
+      · rw [ite_eq_right hki]; exact ⟨hki, Or.inr hks⟩
+  have hsame_sorted : ∀ {α : Type} (r : α → α → Prop) (hr : ∀ a b, r a b → r b a → False)
+      (hconn : ∀ a b : α, a = b ∨ r a b ∨ r b a)
+      (l₁ l₂ : List α), l₁.Pairwise r → l₂.Pairwise r → (∀ x, x ∈ l₁ ↔ x ∈ l₂) → l₁ = l₂ := by
+    intro α r hr hconn l₁
+    induction l₁ with
+    | nil =>
+      intro l₂ _ _ h; cases l₂ with
+      | nil => rfl
+      | cons b _ => exact absurd ((h b).mpr List.mem_cons_self) (by simp)
+    | cons a₁ tl₁ ih =>
+      intro l₂ hp1 hp2 h
+      cases l₂ with
+      | nil => exact absurd ((h a₁).mp List.mem_cons_self) (by simp)
+      | cons a₂ tl₂ =>
+        rw [List.pairwise_cons] at hp1 hp2
+        have ha : a₁ = a₂ := by
+          rcases hconn a₁ a₂ with rfl | h12 | h21
+          · rfl
+          · have hm : a₁ ∈ a₂ :: tl₂ := (h a₁).mp List.mem_cons_self
+            cases hm with
+            | head => rfl
+            | tail _ ht => exact absurd (hp2.1 a₁ ht) (fun hh => hr a₂ a₁ hh h12)
+          · have hm : a₂ ∈ a₁ :: tl₁ := (h a₂).mpr List.mem_cons_self
+            cases hm with
+            | head => rfl
+            | tail _ ht => exact absurd (hp1.1 a₂ ht) (fun hh => hr a₁ a₂ hh h21)
+        subst ha
+        congr 1
+        apply ih tl₂ hp1.2 hp2.2
+        intro x
+        constructor
+        · intro hx
+          have hne : x ≠ a₁ := fun h => hr _ _ (h ▸ hp1.1 x hx) (h ▸ hp1.1 x hx)
+          cases (h x).mp (List.mem_cons_of_mem a₁ hx) with
+          | head => exact absurd rfl hne
+          | tail _ ht => exact ht
+        · intro hx
+          have hne : x ≠ a₁ := fun h => hr _ _ (h ▸ hp2.1 x hx) (h ▸ hp2.1 x hx)
+          cases (h x).mpr (List.mem_cons_of_mem a₁ hx) with
+          | head => exact absurd rfl hne
+          | tail _ ht => exact ht
+  exact hsame_sorted (fun a b : Fin N => a.val < b.val) (fun a b h1 h2 => by omega)
+    (fun a b => by rcases Nat.lt_trichotomy a.val b.val with h | h | h; exact Or.inr (Or.inl h); exact Or.inl (Fin.ext h); exact Or.inr (Or.inr h))
+    _ _ hpw_s' hpw_map hiff
+
+theorem defectsList_rewireRightDefect {N : Nat} (s : LinkState N) (i a : Fin N) (hi : i.val + 1 < N)
+    (hpair : s.partner i = some a) (hdef : s.partner ⟨i.val + 1, hi⟩ = none) :
+    defectsList (rewireRightDefect s i a hi hpair hdef) =
+      (defectsList s).map (fun k => if k = ⟨i.val + 1, hi⟩ then a else k) := by
+  let i1 : Fin N := ⟨i.val + 1, hi⟩
+  have hdef' : s.partner i1 = none := hdef
+  have hai : a ≠ i := fun h => s.irrefl i (h.symm ▸ hpair)
+  have hai1 : a ≠ i1 := fun h => by
+    have hs := s.symm _ _ hpair; rw [h, hdef'] at hs; cases hs
+  have hlt : a.val < i.val := defect_right_forces_left s i a hi hpair hdef
+  have hmem_s' : ∀ k, (rewireRightDefect s i a hi hpair hdef).partner k = none ↔
+      (k ≠ i1 ∧ (k = a ∨ s.partner k = none)) := by
+    intro k
+    dsimp only [rewireRightDefect]
+    by_cases h1 : k = i
+    · rw [ite_eq_left h1]
+      have hki1 : k ≠ i1 := fun h => by have := congrArg Fin.val (h1.symm.trans h); dsimp [i1] at this; omega
+      have hka : k ≠ a := by rw [h1]; exact hai.symm
+      have hkp : s.partner k ≠ none := by rw [h1, hpair]; intro h; cases h
+      simp [hki1, hka, hkp]
+    · by_cases h2 : k = i1
+      · rw [ite_eq_right h1, ite_eq_left h2]; simp [h2]
+      · by_cases h3 : k = a
+        · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_left h3]; simp [hai1, h3]
+        · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h3]; simp [h2, h3]
+  have hno_between : ∀ k, a.val < k.val → k.val < i1.val → s.partner k ≠ none := by
+    intro k hak hki1
+    by_cases hki : k = i
+    · subst hki; rw [hpair]; intro h; cases h
+    · have : k.val < i.val := by have : k.val ≠ i.val := fun h => hki (Fin.ext h); dsimp [i1] at hki1; omega
+      exact s.unshaded a i k (s.symm _ _ hpair) hak this
+  have hpw_s' := defectsList_strictly_increasing (rewireRightDefect s i a hi hpair hdef)
+  have hpw_map : ((defectsList s).map (fun k => if k = i1 then a else k)).Pairwise (fun u v => u.val < v.val) := by
+    have h0 := defectsList_strictly_increasing s
+    clear hmem_s' hpw_s'
+    generalize hls : defectsList s = ls
+    have hmem_ls : ∀ x, x ∈ ls → s.partner x = none := fun x hx => (mem_defectsList s x).mp (hls ▸ hx)
+    rw [hls] at h0
+    clear hls
+    induction ls with
+    | nil => simp
+    | cons hd tl ih =>
+      rw [List.pairwise_cons] at h0
+      simp only [List.map_cons, List.pairwise_cons, List.mem_map]
+      constructor
+      · intro y hy
+        rcases hy with ⟨x, hx, rfl⟩
+        have hax : hd.val < x.val := h0.1 x hx
+        by_cases hhd : hd = i1
+        · subst hhd
+          by_cases hx1 : x = i1
+          · subst hx1; omega
+          · rw [ite_eq_left rfl, ite_eq_right hx1]
+            exact Nat.lt_trans (Nat.lt_trans hlt (Nat.lt_succ_self i.val)) hax
+        · by_cases hx1 : x = i1
+          · subst hx1
+            rw [ite_eq_right hhd, ite_eq_left rfl]
+            have hdn := hmem_ls hd List.mem_cons_self
+            rcases Nat.lt_trichotomy hd.val a.val with hda | heq | had
+            · exact hda
+            · have hs := s.symm i a hpair; rw [← Fin.ext heq, hdn] at hs; cases hs
+            · exact absurd hdn (hno_between hd had hax)
+          · rw [ite_eq_right hhd, ite_eq_right hx1]; exact hax
+      · exact ih h0.2 (fun x hx => hmem_ls x (List.mem_cons_of_mem hd hx))
+  have hiff : ∀ x, x ∈ defectsList (rewireRightDefect s i a hi hpair hdef) ↔
+      x ∈ (defectsList s).map (fun k => if k = i1 then a else k) := by
+    intro x
+    rw [mem_defectsList, hmem_s', List.mem_map]
+    constructor
+    · rintro ⟨hxi, rfl | hx⟩
+      · exact ⟨i1, (mem_defectsList s i1).mpr hdef', by simp⟩
+      · refine ⟨x, (mem_defectsList s x).mpr hx, ?_⟩; rw [ite_eq_right hxi]
+    · rintro ⟨k, hk, rfl⟩
+      have hks : s.partner k = none := (mem_defectsList s k).mp hk
+      by_cases hki : k = i1
+      · subst hki; rw [ite_eq_left rfl]; exact ⟨hai1, Or.inl rfl⟩
+      · rw [ite_eq_right hki]; exact ⟨hki, Or.inr hks⟩
+  have hsame_sorted : ∀ {α : Type} (r : α → α → Prop) (hr : ∀ a b, r a b → r b a → False)
+      (hconn : ∀ a b : α, a = b ∨ r a b ∨ r b a)
+      (l₁ l₂ : List α), l₁.Pairwise r → l₂.Pairwise r → (∀ x, x ∈ l₁ ↔ x ∈ l₂) → l₁ = l₂ := by
+    intro α r hr hconn l₁
+    induction l₁ with
+    | nil =>
+      intro l₂ _ _ h; cases l₂ with
+      | nil => rfl
+      | cons b _ => exact absurd ((h b).mpr List.mem_cons_self) (by simp)
+    | cons a₁ tl₁ ih =>
+      intro l₂ hp1 hp2 h
+      cases l₂ with
+      | nil => exact absurd ((h a₁).mp List.mem_cons_self) (by simp)
+      | cons a₂ tl₂ =>
+        rw [List.pairwise_cons] at hp1 hp2
+        have ha : a₁ = a₂ := by
+          rcases hconn a₁ a₂ with rfl | h12 | h21
+          · rfl
+          · have hm : a₁ ∈ a₂ :: tl₂ := (h a₁).mp List.mem_cons_self
+            cases hm with | head => rfl | tail _ ht => exact absurd (hp2.1 a₁ ht) (fun hh => hr a₂ a₁ hh h12)
+          · have hm : a₂ ∈ a₁ :: tl₁ := (h a₂).mpr List.mem_cons_self
+            cases hm with | head => rfl | tail _ ht => exact absurd (hp1.1 a₂ ht) (fun hh => hr a₁ a₂ hh h21)
+        subst ha; congr 1
+        apply ih tl₂ hp1.2 hp2.2
+        intro x; constructor
+        · intro hx
+          have hne : x ≠ a₁ := fun h => hr _ _ (h ▸ hp1.1 x hx) (h ▸ hp1.1 x hx)
+          cases (h x).mp (List.mem_cons_of_mem a₁ hx) with | head => exact absurd rfl hne | tail _ ht => exact ht
+        · intro hx
+          have hne : x ≠ a₁ := fun h => hr _ _ (h ▸ hp2.1 x hx) (h ▸ hp2.1 x hx)
+          cases (h x).mpr (List.mem_cons_of_mem a₁ hx) with | head => exact absurd rfl hne | tail _ ht => exact ht
+  exact hsame_sorted (fun u v : Fin N => u.val < v.val) (fun u v h1 h2 => by omega)
+    (fun u v => by rcases Nat.lt_trichotomy u.val v.val with h | h | h; exact Or.inr (Or.inl h); exact Or.inl (Fin.ext h); exact Or.inr (Or.inr h))
+    _ _ hpw_s' hpw_map hiff
+
+theorem defectsList_rewireTwoArcs {N : Nat} (s : LinkState N) (i a b : Fin N) (hi : i.val + 1 < N)
+    (ha : s.partner i = some a) (hb : s.partner ⟨i.val + 1, hi⟩ = some b) (hne : a ≠ ⟨i.val + 1, hi⟩) :
+    defectsList (rewireTwoArcs s i a b hi ha hb hne) = defectsList s := by
+  unfold defectsList
+  congr 1
+  funext k
+  by_cases h1 : k = i
+  · subst h1; simp [rewireTwoArcs, ha]
+  · by_cases h2 : k = ⟨i.val + 1, hi⟩
+    · subst h2; simp [rewireTwoArcs, h1, hb]
+    · by_cases h3 : k = a
+      · subst h3; simp [rewireTwoArcs, h1, h2, s.symm _ _ ha]
+      · by_cases h4 : k = b
+        · subst h4; simp [rewireTwoArcs, h1, h2, h3, s.symm _ _ hb]
+        · simp [rewireTwoArcs, h1, h2, h3, h4]
+
+private theorem pairAdjacentList_map_replace {N : Nat} : ∀ (l : List (Fin N)) (u b : Fin N),
+    b ∉ l → l.Nodup →
+    (∀ k ∈ l, pairAdjacentList (l.map (fun x => if x = u then b else x)) (if k = u then b else k) =
+        (pairAdjacentList l k).map (fun x => if x = u then b else x)) ∧
+    (∀ k, k ∉ l → k ≠ b → pairAdjacentList (l.map (fun x => if x = u then b else x)) k = none)
+  | [], _, _, _, _ => ⟨fun _ hk => (nomatch hk), fun _ _ _ => rfl⟩
+  | [a], _, _, _, _ => by
+    constructor
+    · intro k hk; simp only [List.mem_cons, List.not_mem_nil, or_false] at hk; subst hk; rfl
+    · intro _ _ _; rfl
+  | a₁ :: a₂ :: rest, u, b, hb, hnd => by
+    let rep := fun x : Fin N => if x = u then b else x
+    change (∀ k ∈ a₁ :: a₂ :: rest, pairAdjacentList ((a₁ :: a₂ :: rest).map rep) (rep k) =
+        (pairAdjacentList (a₁ :: a₂ :: rest) k).map rep) ∧
+      (∀ k, k ∉ a₁ :: a₂ :: rest → k ≠ b → pairAdjacentList ((a₁ :: a₂ :: rest).map rep) k = none)
+    rw [List.nodup_cons] at hnd
+    have hnd2 := List.nodup_cons.mp hnd.2
+    have hbrest : b ∉ rest := fun h => hb (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ h))
+    have ih' := pairAdjacentList_map_replace rest u b hbrest hnd2.2
+    have hrep_inj : ∀ x y, x ∈ a₁ :: a₂ :: rest → y ∈ a₁ :: a₂ :: rest → rep x = rep y → x = y := by
+      intro x y hx hy hxy
+      dsimp [rep] at hxy
+      by_cases hxu : x = u <;> by_cases hyu : y = u
+      · exact hxu.trans hyu.symm
+      · rw [ite_eq_left hxu, ite_eq_right hyu] at hxy; exact absurd (hxy ▸ hy) hb
+      · rw [ite_eq_right hxu, ite_eq_left hyu] at hxy; exact absurd (hxy.symm ▸ hx) hb
+      · rw [ite_eq_right hxu, ite_eq_right hyu] at hxy; exact hxy
+    have ha12 : a₁ ≠ a₂ := fun h => hnd.1 (h ▸ List.mem_cons_self)
+    have hrep12 : rep a₁ ≠ rep a₂ := fun h => ha12 (hrep_inj a₁ a₂ List.mem_cons_self (List.mem_cons_of_mem _ List.mem_cons_self) h)
+    constructor
+    · intro k hk
+      simp only [List.map_cons, pairAdjacentList]
+      by_cases hk1 : k = a₁
+      · rw [hk1, ite_eq_left rfl, ite_eq_left rfl]; rfl
+      · by_cases hk2 : k = a₂
+        · rw [hk2, ite_eq_right ha12.symm, ite_eq_left rfl, ite_eq_right hrep12.symm, ite_eq_left rfl]; rfl
+        · have hkr : k ∈ rest := by
+            simp only [List.mem_cons] at hk
+            rcases hk with rfl | rfl | hkr
+            · exact absurd rfl hk1
+            · exact absurd rfl hk2
+            · exact hkr
+          have hr1 : rep k ≠ rep a₁ := fun h => hk1 (hrep_inj k a₁ hk List.mem_cons_self h)
+          have hr2 : rep k ≠ rep a₂ := fun h => hk2 (hrep_inj k a₂ hk (List.mem_cons_of_mem _ List.mem_cons_self) h)
+          rw [ite_eq_right hr1, ite_eq_right hr2, ite_eq_right hk1, ite_eq_right hk2]
+          exact ih'.1 k hkr
+    · intro k hkn hkb
+      have hk1 : k ≠ a₁ := fun h => hkn (h ▸ List.mem_cons_self)
+      have hk2 : k ≠ a₂ := fun h => hkn (h ▸ List.mem_cons_of_mem _ List.mem_cons_self)
+      have hkr : k ∉ rest := fun h => hkn (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ h))
+      have hrep_k1 : k ≠ rep a₁ := fun h => by
+        dsimp [rep] at h
+        by_cases hu1 : a₁ = u
+        · rw [ite_eq_left hu1] at h; exact hkb h
+        · rw [ite_eq_right hu1] at h; exact hk1 h
+      have hrep_k2 : k ≠ rep a₂ := fun h => by
+        dsimp [rep] at h
+        by_cases hu2 : a₂ = u
+        · rw [ite_eq_left hu2] at h; exact hkb h
+        · rw [ite_eq_right hu2] at h; exact hk2 h
+      simp only [List.map_cons, pairAdjacentList]
+      rw [ite_eq_right hrep_k1, ite_eq_right hrep_k2]
+      exact ih'.2 k hkr hkb
+
+private theorem nodup_defectsList_tail {N : Nat} (s : LinkState N) :
+    (defectsList s).tail.Nodup := by
+  have hpw : (defectsList s).tail.Pairwise (fun a b => a.val < b.val) := by
+    have h0 := defectsList_strictly_increasing s
+    cases hdl : defectsList s with
+    | nil => simp
+    | cons _ tl => rw [hdl] at h0; exact (List.pairwise_cons.mp h0).2
+  generalize (defectsList s).tail = l at hpw
+  induction l with
+  | nil => exact List.Pairwise.nil
+  | cons a tl ih =>
+    rw [List.pairwise_cons] at hpw
+    rw [List.nodup_cons]
+    exact ⟨fun h => Nat.lt_irrefl _ (hpw.1 a h), ih hpw.2⟩
+
+theorem tlGenR_closeDefects_le {Ly : Nat} (i : Nat) (hi : i + 1 < 2 * Ly + 1) {v : R} (hv : 𝟎 ≼ v)
+    (x : LinkState (2 * Ly + 1) → R) (hx : ∀ t, 𝟎 ≼ x t) (s : LinkState (2 * Ly + 1)) :
+    evalLCR (fun t => x (closeDefects t)) (tlGenR i hi v s) ≼
+      evalLCR x (tlGenR i hi v (closeDefects s)) := by
+  let fi : Fin (2 * Ly + 1) := ⟨i, Nat.lt_of_succ_lt hi⟩
+  let fi1 : Fin (2 * Ly + 1) := ⟨i + 1, hi⟩
+  let y := fun t => x (closeDefects t)
+  cases hp1 : s.partner fi with
+  | none =>
+    cases hp2 : s.partner fi1 with
+    | none =>
+      rw [tlGenR_none_none i hi v s hp1 hp2]
+      simp only [evalLCR]
+      exact evalLCR_nonneg (fun p _ => hx p.2) (nonnegLCR_tlGenR i hi hv (closeDefects s))
+    | some b =>
+      let s' := rewireLeftDefect s fi b hi hp1 hp2
+      have hb_none : s.partner b ≠ none := by rw [s.symm _ _ hp2]; intro h; cases h
+      have hbi : b ≠ fi := fun h => by have hs := s.symm _ _ hp2; rw [h, hp1] at hs; cases hs
+      have hbi1 : b ≠ fi1 := fun h => s.irrefl fi1 (h.symm ▸ hp2)
+      have hcs_b : (closeDefects s).partner fi1 = some b := by
+        dsimp only [closeDefects]; rw [hp2]
+      have hdl' := defectsList_rewireLeftDefect s fi b hi hp1 hp2
+      rcases defectsList_head_none_tail_some s with ⟨d₀, tl, hdl, _, hd0_cs, _⟩
+      have htail' : (defectsList s').tail = tl.map (fun k => if k = fi then b else k) := by
+        rw [hdl', hdl]
+        by_cases hfi0 : d₀ = fi
+        · subst hfi0; simp
+        · simp [ite_eq_right hfi0]
+      have hcs_s' : ∀ k, (closeDefects s').partner k =
+          if k = fi then some fi1
+          else if k = fi1 then some fi
+          else if k = b then (pairAdjacentList tl fi).map (fun z => if z = fi then b else z)
+          else match (closeDefects s).partner k with
+               | some j => some (if j = fi then b else j)
+               | none => none := by
+        -- Let's evaluate cleanly via `pairAdjacentList_map_replace`!
+        intro k
+        have hb_ntl : b ∉ tl := fun hb => hb_none ((mem_defectsList s b).mp (by rw [hdl]; exact List.mem_cons_of_mem d₀ hb))
+        have hnd_tl : tl.Nodup := by
+          have := nodup_defectsList_tail s; rw [hdl] at this; exact this
+        have hrep := pairAdjacentList_map_replace tl fi b hb_ntl hnd_tl
+        by_cases hk1 : k = fi
+        · have hs'k : s'.partner k = some fi1 := by
+            dsimp only [s', rewireLeftDefect]; rw [ite_eq_left hk1]
+          dsimp only [closeDefects]; rw [hs'k, ite_eq_left hk1]
+        · by_cases hk2 : k = fi1
+          · have hs'k : s'.partner k = some fi := by
+              dsimp only [s', rewireLeftDefect]; rw [ite_eq_right hk1, ite_eq_left hk2]
+            dsimp only [closeDefects]; rw [hs'k, ite_eq_right hk1, ite_eq_left hk2]
+          · by_cases hk3 : k = b
+            · have hs'k : s'.partner k = none := by
+                dsimp only [s', rewireLeftDefect]; rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_left hk3]
+              dsimp only [closeDefects]; rw [hs'k, htail', ite_eq_right hk1, ite_eq_right hk2, ite_eq_left hk3]
+              rw [hk3]
+              by_cases hfi_tl : fi ∈ tl
+              · have := hrep.1 fi hfi_tl; rw [ite_eq_left rfl] at this; exact this
+              · have hfi_not : pairAdjacentList tl fi = none := by
+                  cases hp_tl : pairAdjacentList tl fi with
+                  | none => rfl
+                  | some z => exact absurd (pairAdjacentList_some_mem tl fi z hp_tl).1 hfi_tl
+                rw [hfi_not]; simp only [Option.map_none]
+                cases hp_b : pairAdjacentList (tl.map (fun z => if z = fi then b else z)) b with
+                | none => rfl
+                | some z =>
+                  have hbm := (pairAdjacentList_some_mem _ b z hp_b).1
+                  rcases List.mem_map.mp hbm with ⟨y, hy_tl, hy_eq⟩
+                  by_cases hyfi : y = fi
+                  · exact absurd (hyfi ▸ hy_tl) hfi_tl
+                  · rw [ite_eq_right hyfi] at hy_eq
+                    exact absurd (hy_eq ▸ hy_tl) hb_ntl
+            · have hs'k : s'.partner k = s.partner k := by
+                dsimp only [s', rewireLeftDefect]; rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3]
+              dsimp only [closeDefects]; rw [hs'k, htail', ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3]
+              cases hsk : s.partner k with
+              | some j =>
+                dsimp only
+                have hjfi : j ≠ fi := fun h => by have := s.symm k j hsk; rw [h, hp1] at this; cases this
+                rw [ite_eq_right hjfi]
+              | none =>
+                dsimp only
+                rw [hdl]; dsimp only [List.tail]
+                have hk_dl := (mem_defectsList s k).mpr hsk
+                rw [hdl, List.mem_cons] at hk_dl
+                cases hk_dl with
+                | inl hkd =>
+                  have hkn1 : k ∉ tl := fun h => by
+                    have hpw := defectsList_strictly_increasing s; rw [hdl, List.pairwise_cons] at hpw
+                    rw [← hkd] at hpw; exact Nat.lt_irrefl _ (hpw.1 k h)
+                  have hpa0 : pairAdjacentList tl k = none := by
+                    cases hp0 : pairAdjacentList tl k with
+                    | none => rfl | some z => exact absurd (pairAdjacentList_some_mem tl k z hp0).1 hkn1
+                  rw [hpa0, hrep.2 k hkn1 hk3]
+                | inr hk_tl =>
+                  have hrepk := hrep.1 k hk_tl
+                  rw [ite_eq_right hk1] at hrepk
+                  rw [hrepk]
+                  cases pairAdjacentList tl k <;> rfl
+      rw [tlGenR_none_some i hi v s b hp1 hp2]
+      dsimp only [evalLCR]; rw [OrdCommRing.one_mul, radd_zero]
+      cases hcs_fi : (closeDefects s).partner fi with
+      | none =>
+        rw [tlGenR_none_some i hi v (closeDefects s) b hcs_fi hcs_b]
+        dsimp only [evalLCR]; rw [OrdCommRing.one_mul, radd_zero]
+        have heq_st : closeDefects s' = rewireLeftDefect (closeDefects s) fi b hi hcs_fi hcs_b := by
+          apply LinkState.ext; funext k
+          rw [hcs_s' k]
+          dsimp only [rewireLeftDefect]
+          by_cases hk1 : k = fi
+          · rw [ite_eq_left hk1, ite_eq_left hk1]
+          · by_cases hk2 : k = fi1
+            · rw [ite_eq_right hk1, ite_eq_left hk2, ite_eq_right hk1, ite_eq_left hk2]
+            · by_cases hk3 : k = b
+              · rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_left hk3,
+                    ite_eq_right hk1, ite_eq_right hk2, ite_eq_left hk3]
+                have hfi_n : pairAdjacentList tl fi = none := by
+                  dsimp only [closeDefects] at hcs_fi; rw [hp1, hdl] at hcs_fi; exact hcs_fi
+                rw [hfi_n]; rfl
+              · rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3,
+                    ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3]
+                cases hcp : (closeDefects s).partner k with
+                | none => rfl
+                | some j =>
+                  dsimp only
+                  have hjfi : j ≠ fi := fun h => by
+                    have hs := (closeDefects s).symm k j hcp; rw [h, hcs_fi] at hs; cases hs
+                  rw [ite_eq_right hjfi]
+        rw [heq_st]; exact OrdCommRing.le_refl _
+      | some c =>
+        have hci1 : c ≠ fi1 := fun h => by
+          have hs := (closeDefects s).symm fi c hcs_fi; rw [h, hcs_b] at hs
+          exact hbi (Option.some.inj hs)
+        have hcb : c ≠ b := fun h => by
+          have hs := (closeDefects s).symm fi c hcs_fi
+          rw [h, (closeDefects s).symm fi1 b hcs_b] at hs
+          exact absurd (Option.some.inj hs).symm (fun hh => by
+            have := congrArg Fin.val hh; dsimp [fi, fi1] at this; omega)
+        rw [tlGenR_some_some_ne i hi v (closeDefects s) c b hcs_fi hcs_b hci1]
+        dsimp only [evalLCR]; rw [OrdCommRing.one_mul, radd_zero]
+        have hpa_fi : pairAdjacentList tl fi = some c := by
+          dsimp only [closeDefects] at hcs_fi; rw [hp1, hdl] at hcs_fi; exact hcs_fi
+        have heq_st : closeDefects s' = rewireTwoArcs (closeDefects s) fi c b hi hcs_fi hcs_b hci1 := by
+          apply LinkState.ext; funext k
+          rw [hcs_s' k]
+          dsimp only [rewireTwoArcs]
+          by_cases hk1 : k = fi
+          · rw [ite_eq_left hk1, ite_eq_left hk1]
+          · by_cases hk2 : k = fi1
+            · rw [ite_eq_right hk1, ite_eq_left hk2, ite_eq_right hk1, ite_eq_left hk2]
+            · by_cases hk3 : k = c
+              · have hk3b : k ≠ b := fun h => hcb (hk3.symm.trans h)
+                rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3b,
+                    ite_eq_right hk1, ite_eq_right hk2, ite_eq_left hk3]
+                have hcs_k : (closeDefects s).partner k = some fi := by
+                  rw [hk3]; exact (closeDefects s).symm _ _ hcs_fi
+                rw [hcs_k]; dsimp only; rw [ite_eq_left rfl]
+              · by_cases hk4 : k = b
+                · have hcf : c ≠ fi := fun h => (closeDefects s).irrefl fi (h ▸ hcs_fi)
+                  rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_left hk4,
+                      ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3, ite_eq_left hk4, hpa_fi]
+                  dsimp only [Option.map]; rw [ite_eq_right hcf]
+                · rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk4,
+                      ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3, ite_eq_right hk4]
+                  cases hcp : (closeDefects s).partner k with
+                  | none => rfl
+                  | some j =>
+                    dsimp only
+                    have hjfi : j ≠ fi := fun h => by
+                      have hs := (closeDefects s).symm k j hcp; rw [h, hcs_fi] at hs
+                      exact hk3 (Option.some.inj hs).symm
+                    rw [ite_eq_right hjfi]
+        rw [heq_st]; exact OrdCommRing.le_refl _
+  | some a =>
+    cases hp2 : s.partner fi1 with
+    | none =>
+      let s' := rewireRightDefect s fi a hi hp1 hp2
+      have ha_none : s.partner a ≠ none := by rw [s.symm _ _ hp1]; intro h; cases h
+      have hai : a ≠ fi := fun h => s.irrefl fi (h.symm ▸ hp1)
+      have hai1 : a ≠ fi1 := fun h => by have hs := s.symm _ _ hp1; rw [h, hp2] at hs; cases hs
+      have hcs_a : (closeDefects s).partner fi = some a := by
+        dsimp only [closeDefects]; rw [hp1]
+      have hdl' := defectsList_rewireRightDefect s fi a hi hp1 hp2
+      rcases defectsList_head_none_tail_some s with ⟨d₀, tl, hdl, _, _, _⟩
+      have htail' : (defectsList s').tail = tl.map (fun k => if k = fi1 then a else k) := by
+        rw [hdl', hdl]; rfl
+      have hcs_s' : ∀ k, (closeDefects s').partner k =
+          if k = fi then some fi1
+          else if k = fi1 then some fi
+          else if k = a then (pairAdjacentList tl fi1).map (fun z => if z = fi1 then a else z)
+          else match (closeDefects s).partner k with
+               | some j => some (if j = fi1 then a else j)
+               | none => none := by
+        intro k
+        have ha_ntl : a ∉ tl := fun ha => ha_none ((mem_defectsList s a).mp (by rw [hdl]; exact List.mem_cons_of_mem d₀ ha))
+        have hnd_tl : tl.Nodup := by
+          have := nodup_defectsList_tail s; rw [hdl] at this; exact this
+        have hrep := pairAdjacentList_map_replace tl fi1 a ha_ntl hnd_tl
+        by_cases hk1 : k = fi
+        · have hs'k : s'.partner k = some fi1 := by dsimp only [s', rewireRightDefect]; rw [ite_eq_left hk1]
+          dsimp only [closeDefects]; rw [hs'k, ite_eq_left hk1]
+        · by_cases hk2 : k = fi1
+          · have hs'k : s'.partner k = some fi := by dsimp only [s', rewireRightDefect]; rw [ite_eq_right hk1, ite_eq_left hk2]
+            dsimp only [closeDefects]; rw [hs'k, ite_eq_right hk1, ite_eq_left hk2]
+          · by_cases hk3 : k = a
+            · have hs'k : s'.partner k = none := by
+                dsimp only [s', rewireRightDefect]; rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_left hk3]
+              dsimp only [closeDefects]; rw [hs'k, htail', ite_eq_right hk1, ite_eq_right hk2, ite_eq_left hk3]
+              rw [hk3]
+              by_cases hfi1_tl : fi1 ∈ tl
+              · have := hrep.1 fi1 hfi1_tl; rw [ite_eq_left rfl] at this; exact this
+              · have hfi1_not : pairAdjacentList tl fi1 = none := by
+                  cases hp_tl : pairAdjacentList tl fi1 with
+                  | none => rfl | some z => exact absurd (pairAdjacentList_some_mem tl fi1 z hp_tl).1 hfi1_tl
+                rw [hfi1_not]; simp only [Option.map_none]
+                cases hp_a : pairAdjacentList (tl.map (fun z => if z = fi1 then a else z)) a with
+                | none => rfl
+                | some z =>
+                  have ham := (pairAdjacentList_some_mem _ a z hp_a).1
+                  rcases List.mem_map.mp ham with ⟨y, hy_tl, hy_eq⟩
+                  by_cases hyfi : y = fi1
+                  · exact absurd (hyfi ▸ hy_tl) hfi1_tl
+                  · rw [ite_eq_right hyfi] at hy_eq
+                    exact absurd (hy_eq ▸ hy_tl) ha_ntl
+            · have hs'k : s'.partner k = s.partner k := by
+                dsimp only [s', rewireRightDefect]; rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3]
+              dsimp only [closeDefects]; rw [hs'k, htail', ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3]
+              cases hsk : s.partner k with
+              | some j =>
+                dsimp only
+                have hjfi1 : j ≠ fi1 := fun h => by have := s.symm k j hsk; rw [h, hp2] at this; cases this
+                rw [ite_eq_right hjfi1]
+              | none =>
+                dsimp only; rw [hdl]; dsimp only [List.tail]
+                have hk_dl := (mem_defectsList s k).mpr hsk
+                rw [hdl, List.mem_cons] at hk_dl
+                cases hk_dl with
+                | inl hkd =>
+                  have hkn1 : k ∉ tl := fun h => by
+                    have hpw := defectsList_strictly_increasing s; rw [hdl, List.pairwise_cons] at hpw
+                    rw [← hkd] at hpw; exact Nat.lt_irrefl _ (hpw.1 k h)
+                  have hpa0 : pairAdjacentList tl k = none := by
+                    cases hp0 : pairAdjacentList tl k with
+                    | none => rfl | some z => exact absurd (pairAdjacentList_some_mem tl k z hp0).1 hkn1
+                  rw [hpa0, hrep.2 k hkn1 hk3]
+                | inr hk_tl =>
+                  have hrepk := hrep.1 k hk_tl
+                  rw [ite_eq_right hk2] at hrepk
+                  rw [hrepk]
+                  cases pairAdjacentList tl k <;> rfl
+      rw [tlGenR_some_none i hi v s a hp1 hp2]
+      dsimp only [evalLCR]; rw [OrdCommRing.one_mul, radd_zero]
+      cases hcs_fi1 : (closeDefects s).partner fi1 with
+      | none =>
+        rw [tlGenR_some_none i hi v (closeDefects s) a hcs_a hcs_fi1]
+        dsimp only [evalLCR]; rw [OrdCommRing.one_mul, radd_zero]
+        have heq_st : closeDefects s' = rewireRightDefect (closeDefects s) fi a hi hcs_a hcs_fi1 := by
+          apply LinkState.ext; funext k
+          rw [hcs_s' k]
+          dsimp only [rewireRightDefect]
+          by_cases hk1 : k = fi
+          · rw [ite_eq_left hk1, ite_eq_left hk1]
+          · by_cases hk2 : k = fi1
+            · rw [ite_eq_right hk1, ite_eq_left hk2, ite_eq_right hk1, ite_eq_left hk2]
+            · by_cases hk3 : k = a
+              · rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_left hk3,
+                    ite_eq_right hk1, ite_eq_right hk2, ite_eq_left hk3]
+                have hfi1_n : pairAdjacentList tl fi1 = none := by
+                  dsimp only [closeDefects] at hcs_fi1; rw [hp2, hdl] at hcs_fi1; exact hcs_fi1
+                rw [hfi1_n]; rfl
+              · rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3,
+                    ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3]
+                cases hcp : (closeDefects s).partner k with
+                | none => rfl
+                | some j =>
+                  dsimp only
+                  have hjfi1 : j ≠ fi1 := fun h => by
+                    have hs := (closeDefects s).symm k j hcp; rw [h, hcs_fi1] at hs; cases hs
+                  rw [ite_eq_right hjfi1]
+        rw [heq_st]; exact OrdCommRing.le_refl _
+      | some c =>
+        have hai1_cs : a ≠ fi1 := hai1
+        rw [tlGenR_some_some_ne i hi v (closeDefects s) a c hcs_a hcs_fi1 hai1_cs]
+        dsimp only [evalLCR]; rw [OrdCommRing.one_mul, radd_zero]
+        have hpa_fi1 : pairAdjacentList tl fi1 = some c := by
+          dsimp only [closeDefects] at hcs_fi1; rw [hp2, hdl] at hcs_fi1; exact hcs_fi1
+        have hac : a ≠ c := fun h => by
+          have hs := (closeDefects s).symm fi1 c hcs_fi1
+          rw [← h, (closeDefects s).symm fi a hcs_a] at hs
+          exact absurd (Option.some.inj hs).symm (fun hh => by
+            have := congrArg Fin.val hh; dsimp [fi, fi1] at this; omega)
+        have heq_st : closeDefects s' = rewireTwoArcs (closeDefects s) fi a c hi hcs_a hcs_fi1 hai1_cs := by
+          apply LinkState.ext; funext k
+          rw [hcs_s' k]
+          dsimp only [rewireTwoArcs]
+          by_cases hk1 : k = fi
+          · rw [ite_eq_left hk1, ite_eq_left hk1]
+          · by_cases hk2 : k = fi1
+            · rw [ite_eq_right hk1, ite_eq_left hk2, ite_eq_right hk1, ite_eq_left hk2]
+            · by_cases hk3 : k = a
+              · have hcf1 : c ≠ fi1 := fun h => (closeDefects s).irrefl fi1 (h ▸ hcs_fi1)
+                rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_left hk3,
+                    ite_eq_right hk1, ite_eq_right hk2, ite_eq_left hk3, hpa_fi1]
+                dsimp only [Option.map]; rw [ite_eq_right hcf1]
+              · by_cases hk4 : k = c
+                · rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3,
+                      ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3, ite_eq_left hk4]
+                  have hcs_k : (closeDefects s).partner k = some fi1 := by
+                    rw [hk4]; exact (closeDefects s).symm _ _ hcs_fi1
+                  rw [hcs_k]; dsimp only; rw [ite_eq_left rfl]
+                · rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3,
+                      ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3, ite_eq_right hk4]
+                  cases hcp : (closeDefects s).partner k with
+                  | none => rfl
+                  | some j =>
+                    dsimp only
+                    have hjfi1 : j ≠ fi1 := fun h => by
+                      have hs := (closeDefects s).symm k j hcp; rw [h, hcs_fi1] at hs; exact hk4 (Option.some.inj hs).symm
+                    rw [ite_eq_right hjfi1]
+        rw [heq_st]; exact OrdCommRing.le_refl _
+    | some b =>
+      have hcs1 : (closeDefects s).partner fi = some a := by dsimp only [closeDefects]; rw [hp1]
+      have hcs2 : (closeDefects s).partner fi1 = some b := by dsimp only [closeDefects]; rw [hp2]
+      by_cases heq : a = fi1
+      · rw [tlGenR_some_some_eq i hi v s a b hp1 hp2 heq, tlGenR_some_some_eq i hi v (closeDefects s) a b hcs1 hcs2 heq]
+        exact OrdCommRing.le_refl _
+      · rw [tlGenR_some_some_ne i hi v s a b hp1 hp2 heq, tlGenR_some_some_ne i hi v (closeDefects s) a b hcs1 hcs2 heq]
+        dsimp only [evalLCR]; rw [OrdCommRing.one_mul, OrdCommRing.one_mul, radd_zero, radd_zero]
+        have heq_st : closeDefects (rewireTwoArcs s fi a b hi hp1 hp2 heq) =
+            rewireTwoArcs (closeDefects s) fi a b hi hcs1 hcs2 heq := by
+          apply LinkState.ext; funext k
+          have hdl_eq := defectsList_rewireTwoArcs s fi a b hi hp1 hp2 heq
+          dsimp only [closeDefects]
+          rw [hdl_eq]
+          dsimp only [rewireTwoArcs]
+          by_cases hk1 : k = fi
+          · subst hk1; rw [ite_eq_left rfl, ite_eq_left rfl]
+          · by_cases hk2 : k = fi1
+            · subst hk2; rw [ite_eq_right hk1, ite_eq_left rfl, ite_eq_right hk1, ite_eq_left rfl]
+            · by_cases hk3 : k = a
+              · subst hk3; rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_left rfl, ite_eq_right hk1, ite_eq_right hk2, ite_eq_left rfl]
+              · by_cases hk4 : k = b
+                · subst hk4; rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3, ite_eq_left rfl,
+                    ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3, ite_eq_left rfl]
+                · rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3, ite_eq_right hk4,
+                      ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3, ite_eq_right hk4]
+        rw [heq_st]; exact OrdCommRing.le_refl _
+
+theorem tlGenR_closeDefects_lt_of_adj {Ly : Nat} (i : Nat) (hi : i + 1 < 2 * Ly + 1) {v : R} (hv : 𝟎 ≺ v)
+    (x : LinkState (2 * Ly + 1) → R) (hx : ∀ t, 𝟎 ≺ x t) (s : LinkState (2 * Ly + 1))
+    (hp1 : s.partner ⟨i, Nat.lt_of_succ_lt hi⟩ = none) (hp2 : s.partner ⟨i + 1, hi⟩ = none) :
+    evalLCR (fun t => x (closeDefects t)) (tlGenR i hi v s) ≺
+      evalLCR x (tlGenR i hi v (closeDefects s)) := by
+  let fi : Fin (2 * Ly + 1) := ⟨i, Nat.lt_of_succ_lt hi⟩
+  let fi1 : Fin (2 * Ly + 1) := ⟨i + 1, hi⟩
+  rw [tlGenR_none_none i hi v s hp1 hp2]
+  dsimp only [evalLCR]
+  rcases defectsList_head_none_tail_some s with ⟨d₀, _, _, _, _, hrest⟩
+  have hne_i : fi ≠ fi1 := fun h => by have := congrArg Fin.val h; dsimp [fi, fi1] at this; omega
+  have hpos_eval : ∀ (u : LCR R (2 * Ly + 1)), NonnegLCR u → (∃ p ∈ u, 𝟎 ≺ p.1) → 𝟎 ≺ evalLCR x u := by
+    intro u hu ⟨p, hpm, hp0⟩
+    have h0 : (𝟎 : R) = evalLCR (fun _ => 𝟎) u := by
+      clear hu hpm hp0 p; induction u with
+      | nil => rfl | cons hd tl ih => rcases hd with ⟨c, _⟩; simp [evalLCR, rmul_zero, ← ih, OrdCommRing.zero_add]
+    rw [h0]
+    exact evalLCR_lt_of_exists_pos hu (fun q _ => rle_of_lt (hx q.2)) ⟨p, hpm, hp0, hx p.2⟩
+  cases hcs1 : (closeDefects s).partner fi with
+  | none =>
+    have hne1 : fi1 ≠ fi := hne_i.symm
+    have hfi_d0 : fi = d₀ := Classical.byContradiction fun hne => hrest fi hne hcs1
+    have hfi1_some : (closeDefects s).partner fi1 ≠ none := hrest fi1 (hfi_d0 ▸ hne1)
+    cases hcs2 : (closeDefects s).partner fi1 with
+    | none => exact absurd hcs2 hfi1_some
+    | some b =>
+      rw [tlGenR_none_some i hi v (closeDefects s) b hcs1 hcs2]
+      dsimp only [evalLCR]; rw [OrdCommRing.one_mul, radd_zero]; exact hx _
+  | some a =>
+    cases hcs2 : (closeDefects s).partner fi1 with
+    | none =>
+      rw [tlGenR_some_none i hi v (closeDefects s) a hcs1 hcs2]
+      dsimp only [evalLCR]; rw [OrdCommRing.one_mul, radd_zero]; exact hx _
+    | some b =>
+      by_cases heq : a = fi1
+      · rw [tlGenR_some_some_eq i hi v (closeDefects s) a b hcs1 hcs2 heq]
+        dsimp only [evalLCR]; rw [radd_zero]; exact OrdCommRing.mul_pos v (x (closeDefects s)) hv (hx _)
+      · rw [tlGenR_some_some_ne i hi v (closeDefects s) a b hcs1 hcs2 heq]
+        dsimp only [evalLCR]; rw [OrdCommRing.one_mul, radd_zero]; exact hx _
+
+theorem onePlusTLR_closeDefects_le {Ly : Nat} (i : Nat) (hi : i + 1 < 2 * Ly + 1) {v : R} (hv : 𝟎 ≼ v)
+    (x : LinkState (2 * Ly + 1) → R) (hx : ∀ t, 𝟎 ≼ x t) (s : LinkState (2 * Ly + 1)) :
+    evalLCR (fun t => x (closeDefects t)) (onePlusTLR i hi v s) ≼
+      evalLCR x (onePlusTLR i hi v (closeDefects s)) := by
+  unfold onePlusTLR evalLCR
+  rw [OrdCommRing.one_mul]
+  exact OrdCommRing.add_le_add_left _ _ _ (tlGenR_closeDefects_le i hi hv x hx s)
+
+private theorem evalLCR_tlEvenProdAuxR_bind {Ly : Nat} (v : R) :
+    ∀ m (hm : m ≤ Ly) (f : LinkState (2 * Ly + 1) → R) (w : LCR R (2 * Ly + 1)),
+      evalLCR f (tlEvenProdAuxR Ly v m hm w) =
+        evalLCR (fun t => evalLCR f (tlEvenProdAuxR Ly v m hm [(𝟏, t)])) w := by
+  intro m; induction m with
+  | zero =>
+    intro _ f w
+    simp only [tlEvenProdAuxR]
+    apply evalLCR_congr
+    intro p _; simp [evalLCR, OrdCommRing.one_mul, radd_zero]
+  | succ m ih =>
+    intro hm f w
+    simp only [tlEvenProdAuxR]
+    rw [evalLCR_bindLCR, ih (Nat.le_of_succ_le hm)]
+    apply evalLCR_congr
+    intro p _; rw [evalLCR_bindLCR]
+
+private theorem evalLCR_tlOddProdAuxR_bind {Ly : Nat} (v : R) :
+    ∀ m (hm : m ≤ Ly) (f : LinkState (2 * Ly + 1) → R) (w : LCR R (2 * Ly + 1)),
+      evalLCR f (tlOddProdAuxR Ly v m hm w) =
+        evalLCR (fun t => evalLCR f (tlOddProdAuxR Ly v m hm [(𝟏, t)])) w := by
+  intro m; induction m with
+  | zero =>
+    intro _ f w
+    simp only [tlOddProdAuxR]
+    apply evalLCR_congr
+    intro p _; simp [evalLCR, OrdCommRing.one_mul, radd_zero]
+  | succ m ih =>
+    intro hm f w
+    simp only [tlOddProdAuxR]
+    rw [evalLCR_bindLCR, ih (Nat.le_of_succ_le hm)]
+    apply evalLCR_congr
+    intro p _; rw [evalLCR_bindLCR]
+
+private theorem nonnegLCR_tlEvenProdAuxR {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (m : Nat) (hm : m ≤ Ly) {w : LCR R (2 * Ly + 1)} (hw : NonnegLCR w) :
+    NonnegLCR (tlEvenProdAuxR Ly v m hm w) := by
+  induction m with
+  | zero => exact hw
+  | succ m ih =>
+    simp only [tlEvenProdAuxR]
+    exact nonnegLCR_bindLCR (nonnegLCR_onePlusTLR _ _ hv) (ih (Nat.le_of_succ_le hm))
+
+private theorem nonnegLCR_tlOddProdAuxR {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (m : Nat) (hm : m ≤ Ly) {w : LCR R (2 * Ly + 1)} (hw : NonnegLCR w) :
+    NonnegLCR (tlOddProdAuxR Ly v m hm w) := by
+  induction m with
+  | zero => exact hw
+  | succ m ih =>
+    simp only [tlOddProdAuxR]
+    exact nonnegLCR_bindLCR (nonnegLCR_onePlusTLR _ _ hv) (ih (Nat.le_of_succ_le hm))
+
+private theorem coeffLCR_tlEvenProdAuxR_mono {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (m : Nat) (hm : m ≤ Ly) (w : LCR R (2 * Ly + 1)) (hw : NonnegLCR w) (t : LinkState (2 * Ly + 1)) :
+    coeffLCR w t ≼ coeffLCR (tlEvenProdAuxR Ly v m hm w) t := by
+  have hf : ∀ s : LinkState (2 * Ly + 1), 𝟎 ≼ (if s = t then (𝟏 : R) else 𝟎) := fun s => by
+    by_cases h : s = t <;> simp [h, rle_of_lt OrdCommRing.zero_lt_one, OrdCommRing.le_refl]
+  induction m with
+  | zero => exact OrdCommRing.le_refl _
+  | succ m ih =>
+    simp only [tlEvenProdAuxR]
+    unfold coeffLCR at ih ⊢
+    rw [evalLCR_bindLCR]
+    have hnn := nonnegLCR_tlEvenProdAuxR hv m (Nat.le_of_succ_le hm) hw
+    exact OrdCommRing.le_trans _ _ _ (ih (Nat.le_of_succ_le hm))
+      (evalLCR_le_of_le hnn (fun p _ => evalLCR_onePlusTLR_self_le _ _ hv (fun s => if s = t then 𝟏 else 𝟎) hf p.2))
+
+private theorem coeffLCR_tlOddProdAuxR_mono {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (m : Nat) (hm : m ≤ Ly) (w : LCR R (2 * Ly + 1)) (hw : NonnegLCR w) (t : LinkState (2 * Ly + 1)) :
+    coeffLCR w t ≼ coeffLCR (tlOddProdAuxR Ly v m hm w) t := by
+  have hf : ∀ s : LinkState (2 * Ly + 1), 𝟎 ≼ (if s = t then (𝟏 : R) else 𝟎) := fun s => by
+    by_cases h : s = t <;> simp [h, rle_of_lt OrdCommRing.zero_lt_one, OrdCommRing.le_refl]
+  induction m with
+  | zero => exact OrdCommRing.le_refl _
+  | succ m ih =>
+    simp only [tlOddProdAuxR]
+    unfold coeffLCR at ih ⊢
+    rw [evalLCR_bindLCR]
+    have hnn := nonnegLCR_tlOddProdAuxR hv m (Nat.le_of_succ_le hm) hw
+    exact OrdCommRing.le_trans _ _ _ (ih (Nat.le_of_succ_le hm))
+      (evalLCR_le_of_le hnn (fun p _ => evalLCR_onePlusTLR_self_le _ _ hv (fun s => if s = t then 𝟏 else 𝟎) hf p.2))
+
+private theorem coeffLCR_tlEvenProdAuxR_self_pos {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (m : Nat) (hm : m ≤ Ly) (s : LinkState (2 * Ly + 1)) :
+    𝟎 ≺ coeffLCR (tlEvenProdAuxR Ly v m hm [(𝟏, s)]) s := by
+  have h1s : NonnegLCR ([(𝟏, s)] : LCR R (2 * Ly + 1)) := fun p hp => by
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rw [hp]; exact rle_of_lt OrdCommRing.zero_lt_one
+  have hbase : 𝟎 ≺ coeffLCR ([(𝟏, s)] : LCR R (2 * Ly + 1)) s := by
+    simp [coeffLCR, evalLCR, OrdCommRing.one_mul, radd_zero, OrdCommRing.zero_lt_one]
+  exact rlt_of_lt_of_le hbase (coeffLCR_tlEvenProdAuxR_mono hv m hm [(𝟏, s)] h1s s)
+
+private theorem coeffLCR_tlOddProdAuxR_self_pos {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (m : Nat) (hm : m ≤ Ly) (s : LinkState (2 * Ly + 1)) :
+    𝟎 ≺ coeffLCR (tlOddProdAuxR Ly v m hm [(𝟏, s)]) s := by
+  have h1s : NonnegLCR ([(𝟏, s)] : LCR R (2 * Ly + 1)) := fun p hp => by
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rw [hp]; exact rle_of_lt OrdCommRing.zero_lt_one
+  have hbase : 𝟎 ≺ coeffLCR ([(𝟏, s)] : LCR R (2 * Ly + 1)) s := by
+    simp [coeffLCR, evalLCR, OrdCommRing.one_mul, radd_zero, OrdCommRing.zero_lt_one]
+  exact rlt_of_lt_of_le hbase (coeffLCR_tlOddProdAuxR_mono hv m hm [(𝟏, s)] h1s s)
+
+private theorem tlEvenProdAuxR_closeDefects_le {Ly : Nat} {v : R} (hv : 𝟎 ≼ v) :
+    ∀ m (hm : m ≤ Ly) (x : LinkState (2 * Ly + 1) → R), (∀ t, 𝟎 ≼ x t) →
+      ∀ w : LCR R (2 * Ly + 1), NonnegLCR w →
+        evalLCR (fun t => x (closeDefects t)) (tlEvenProdAuxR Ly v m hm w) ≼
+          evalLCR (fun t => evalLCR x (tlEvenProdAuxR Ly v m hm [(𝟏, closeDefects t)])) w := by
+  intro m; induction m with
+  | zero =>
+    intro _ x _ w _
+    simp only [tlEvenProdAuxR, evalLCR, OrdCommRing.one_mul, radd_zero]
+    exact OrdCommRing.le_refl _
+  | succ m ih =>
+    intro hm x hx w hw
+    simp only [tlEvenProdAuxR]
+    rw [evalLCR_bindLCR]
+    have hnn := nonnegLCR_tlEvenProdAuxR hv m (Nat.le_of_succ_le hm) hw
+    let g := fun t => evalLCR x (onePlusTLR (2 * m + 1) (by omega) v t)
+    have hg : ∀ t, 𝟎 ≼ g t := fun t =>
+      evalLCR_nonneg (fun p _ => hx p.2) (nonnegLCR_onePlusTLR _ _ hv t)
+    have h1 : evalLCR (fun t => evalLCR (fun u => x (closeDefects u)) (onePlusTLR (2 * m + 1) (by omega) v t))
+          (tlEvenProdAuxR Ly v m (Nat.le_of_succ_le hm) w) ≼
+        evalLCR (fun t => g (closeDefects t)) (tlEvenProdAuxR Ly v m (Nat.le_of_succ_le hm) w) := by
+      apply evalLCR_le_of_le hnn
+      intro p _
+      exact onePlusTLR_closeDefects_le (2 * m + 1) (by omega) hv x hx p.2
+    have h2 := ih (Nat.le_of_succ_le hm) g hg w hw
+    have heq_rhs : (fun t => evalLCR g (tlEvenProdAuxR Ly v m (Nat.le_of_succ_le hm) [(𝟏, closeDefects t)])) =
+        (fun t => evalLCR x (bindLCR (onePlusTLR (2 * m + 1) (by omega) v)
+          (tlEvenProdAuxR Ly v m (Nat.le_of_succ_le hm) [(𝟏, closeDefects t)]))) := by
+      funext t; rw [evalLCR_bindLCR]
+    rw [← heq_rhs]
+    exact OrdCommRing.le_trans _ _ _ h1 h2
+
+private theorem tlOddProdAuxR_closeDefects_le {Ly : Nat} {v : R} (hv : 𝟎 ≼ v) :
+    ∀ m (hm : m ≤ Ly) (x : LinkState (2 * Ly + 1) → R), (∀ t, 𝟎 ≼ x t) →
+      ∀ w : LCR R (2 * Ly + 1), NonnegLCR w →
+        evalLCR (fun t => x (closeDefects t)) (tlOddProdAuxR Ly v m hm w) ≼
+          evalLCR (fun t => evalLCR x (tlOddProdAuxR Ly v m hm [(𝟏, closeDefects t)])) w := by
+  intro m; induction m with
+  | zero =>
+    intro _ x _ w _
+    simp only [tlOddProdAuxR, evalLCR, OrdCommRing.one_mul, radd_zero]
+    exact OrdCommRing.le_refl _
+  | succ m ih =>
+    intro hm x hx w hw
+    simp only [tlOddProdAuxR]
+    rw [evalLCR_bindLCR]
+    have hnn := nonnegLCR_tlOddProdAuxR hv m (Nat.le_of_succ_le hm) hw
+    let g := fun t => evalLCR x (onePlusTLR (2 * (Ly - 1 - m)) (by omega) v t)
+    have hg : ∀ t, 𝟎 ≼ g t := fun t =>
+      evalLCR_nonneg (fun p _ => hx p.2) (nonnegLCR_onePlusTLR _ _ hv t)
+    have h1 : evalLCR (fun t => evalLCR (fun u => x (closeDefects u)) (onePlusTLR (2 * (Ly - 1 - m)) (by omega) v t))
+          (tlOddProdAuxR Ly v m (Nat.le_of_succ_le hm) w) ≼
+        evalLCR (fun t => g (closeDefects t)) (tlOddProdAuxR Ly v m (Nat.le_of_succ_le hm) w) := by
+      apply evalLCR_le_of_le hnn
+      intro p _
+      exact onePlusTLR_closeDefects_le (2 * (Ly - 1 - m)) (by omega) hv x hx p.2
+    have h2 := ih (Nat.le_of_succ_le hm) g hg w hw
+    have heq_rhs : (fun t => evalLCR g (tlOddProdAuxR Ly v m (Nat.le_of_succ_le hm) [(𝟏, closeDefects t)])) =
+        (fun t => evalLCR x (bindLCR (onePlusTLR (2 * (Ly - 1 - m)) (by omega) v)
+          (tlOddProdAuxR Ly v m (Nat.le_of_succ_le hm) [(𝟏, closeDefects t)]))) := by
+      funext t; rw [evalLCR_bindLCR]
+    rw [← heq_rhs]
+    exact OrdCommRing.le_trans _ _ _ h1 h2
+
+theorem evalLCR_transferMatR_bind {Ly : Nat} (v : R) (f : LinkState (2 * Ly + 1) → R)
+    (w : LCR R (2 * Ly + 1)) :
+    evalLCR f (transferMatR Ly v w) =
+      evalLCR (fun t => evalLCR f (transferMatR Ly v [(𝟏, t)])) w := by
+  unfold transferMatR tlEvenProdR tlOddProdR
+  rw [evalLCR_tlEvenProdAuxR_bind, evalLCR_tlOddProdAuxR_bind]
+  apply evalLCR_congr
+  intro p _; rw [evalLCR_tlEvenProdAuxR_bind]
+
+theorem evalLCR_transferMatR_pow_bind {Ly : Nat} (v : R) :
+    ∀ m (f : LinkState (2 * Ly + 1) → R) (w : LCR R (2 * Ly + 1)),
+      evalLCR f (iter (transferMatR Ly v) m w) =
+        evalLCR (fun t => evalLCR f (iter (transferMatR Ly v) m [(𝟏, t)])) w := by
+  intro m; induction m with
+  | zero =>
+    intro f w; simp only [iter]
+    apply evalLCR_congr; intro p _; simp [evalLCR, OrdCommRing.one_mul, radd_zero]
+  | succ m ih =>
+    intro f w
+    rw [iter_succ_right, evalLCR_transferMatR_bind, ih]
+    apply evalLCR_congr; intro p _
+    rw [iter_succ_right, evalLCR_transferMatR_bind]
+
+theorem transferMatR_closeDefects_le {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (x : LinkState (2 * Ly + 1) → R) (hx : ∀ t, 𝟎 ≼ x t) (s : LinkState (2 * Ly + 1)) :
+    evalLCR (fun t => x (closeDefects t)) (transferMatR Ly v [(𝟏, s)]) ≼
+      evalLCR x (transferMatR Ly v [(𝟏, closeDefects s)]) := by
+  unfold transferMatR tlEvenProdR tlOddProdR
+  have h1s : NonnegLCR ([(𝟏, s)] : LCR R (2 * Ly + 1)) := fun p hp => by
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rw [hp]; exact rle_of_lt OrdCommRing.zero_lt_one
+  have hnn_odd := nonnegLCR_tlOddProdR hv h1s
+  have hL := tlEvenProdAuxR_closeDefects_le hv Ly (Nat.le_refl Ly) x hx (tlOddProdAuxR Ly v Ly (Nat.le_refl Ly) [(𝟏, s)]) hnn_odd
+  let g := fun t => evalLCR x (tlEvenProdAuxR Ly v Ly (Nat.le_refl Ly) [(𝟏, t)])
+  have hg : ∀ t, 𝟎 ≼ g t := fun t => evalLCR_nonneg (fun p _ => hx p.2) (nonnegLCR_tlEvenProdR hv (fun p hp => by
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rw [hp]; exact rle_of_lt OrdCommRing.zero_lt_one))
+  have hR := tlOddProdAuxR_closeDefects_le hv Ly (Nat.le_refl Ly) g hg [(𝟏, s)] h1s
+  simp only [evalLCR, OrdCommRing.one_mul, radd_zero] at hR
+  rw [← evalLCR_tlEvenProdAuxR_bind] at hR
+  exact OrdCommRing.le_trans _ _ _ hL hR
+
+theorem transferMatR_pow_closeDefects_le {Ly : Nat} {v : R} (hv : 𝟎 ≼ v) :
+    ∀ m (x : LinkState (2 * Ly + 1) → R), (∀ t, 𝟎 ≼ x t) → ∀ s,
+      evalLCR (fun t => x (closeDefects t)) (iter (transferMatR Ly v) m [(𝟏, s)]) ≼
+        evalLCR x (iter (transferMatR Ly v) m [(𝟏, closeDefects s)]) := by
+  intro m; induction m with
+  | zero =>
+    intro x _ s; simp [iter, evalLCR, OrdCommRing.one_mul, radd_zero, OrdCommRing.le_refl]
+  | succ m ih =>
+    intro x hx s
+    rw [iter_succ_right, evalLCR_transferMatR_bind, iter_succ_right, evalLCR_transferMatR_bind]
+    let g := fun t => evalLCR x (transferMatR Ly v [(𝟏, t)])
+    have hg : ∀ t, 𝟎 ≼ g t := fun t =>
+      evalLCR_nonneg (fun p _ => hx p.2) (nonnegLCR_transferMatR hv (fun p hp => by
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rw [hp]; exact rle_of_lt OrdCommRing.zero_lt_one))
+    have hnn : NonnegLCR (iter (transferMatR Ly v) m [(𝟏, s)]) := nonnegLCR_transferMatR_pow hv m (fun p hp => by
+      cases hp with | head => exact rle_of_lt OrdCommRing.zero_lt_one | tail _ h => cases h)
+    have h1 : evalLCR (fun t => evalLCR (fun u => x (closeDefects u)) (transferMatR Ly v [(𝟏, t)]))
+          (iter (transferMatR Ly v) m [(𝟏, s)]) ≼
+        evalLCR (fun t => g (closeDefects t)) (iter (transferMatR Ly v) m [(𝟏, s)]) := by
+      apply evalLCR_le_of_le hnn
+      intro p _
+      exact transferMatR_closeDefects_le hv x hx p.2
+    have h2 := ih g hg s
+    exact OrdCommRing.le_trans _ _ _ h1 h2
+
+private theorem coeffLCR_exists_pos_mem {N : Nat} {u : LCR R N} (hu : NonnegLCR u)
+    {t : LinkState N} (ht : 𝟎 ≺ coeffLCR u t) : ∃ c, (c, t) ∈ u ∧ 𝟎 ≺ c := by
+  induction u with
+  | nil => simp [coeffLCR, evalLCR] at ht; exact absurd ht (rlt_irrefl 𝟎)
+  | cons hd tl ih =>
+    rcases hd with ⟨c, s⟩
+    have hc : 𝟎 ≼ c := hu (c, s) List.mem_cons_self
+    have htl : NonnegLCR tl := fun p hp => hu p (List.mem_cons_of_mem (c, s) hp)
+    by_cases hst : s = t
+    · subst hst
+      by_cases hc0 : c = 𝟎
+      · subst hc0
+        simp only [coeffLCR, evalLCR, ite_true, rzero_mul, OrdCommRing.zero_add] at ht
+        rcases ih htl ht with ⟨d, hmem, hd0⟩
+        exact ⟨d, List.mem_cons_of_mem _ hmem, hd0⟩
+      · have hcpos : 𝟎 ≺ c := by
+          rw [OrdCommRing.lt_iff_le_not_le]
+          exact ⟨hc, fun h => hc0 (OrdCommRing.le_antisymm c 𝟎 h hc)⟩
+        exact ⟨c, List.mem_cons_self, hcpos⟩
+    · simp only [coeffLCR, evalLCR, ite_eq_right hst, rmul_zero, OrdCommRing.zero_add] at ht
+      rcases ih htl ht with ⟨d, hmem, hd0⟩
+      exact ⟨d, List.mem_cons_of_mem _ hmem, hd0⟩
+
+private theorem onePlusTLR_closeDefects_lt_of_adj {Ly : Nat} (i : Nat) (hi : i + 1 < 2 * Ly + 1)
+    {v : R} (hv : 𝟎 ≺ v) (x : LinkState (2 * Ly + 1) → R) (hx : ∀ t, 𝟎 ≺ x t)
+    (s : LinkState (2 * Ly + 1))
+    (hp1 : s.partner ⟨i, Nat.lt_of_succ_lt hi⟩ = none)
+    (hp2 : s.partner ⟨i + 1, hi⟩ = none) :
+    evalLCR (fun t => x (closeDefects t)) (onePlusTLR i hi v s) ≺
+      evalLCR x (onePlusTLR i hi v (closeDefects s)) := by
+  unfold onePlusTLR evalLCR
+  rw [OrdCommRing.one_mul]
+  exact radd_lt_add_left _ (tlGenR_closeDefects_lt_of_adj i hi hv x hx s hp1 hp2)
+
+theorem transferMatR_closeDefects_lt_of_adj {Ly : Nat} {v : R} (hv : 𝟎 ≺ v)
+    (x : LinkState (2 * Ly + 1) → R) (hx : ∀ t, 𝟎 ≺ x t) (s : LinkState (2 * Ly + 1))
+    (i : Nat) (hi : i + 1 < 2 * Ly + 1)
+    (hp1 : s.partner ⟨i, Nat.lt_of_succ_lt hi⟩ = none)
+    (hp2 : s.partner ⟨i + 1, hi⟩ = none) :
+    evalLCR (fun t => x (closeDefects t)) (transferMatR Ly v [(𝟏, s)]) ≺
+      evalLCR x (transferMatR Ly v [(𝟏, closeDefects s)]) := by
+  have hv_le : 𝟎 ≼ v := rle_of_lt hv
+  have h1s : NonnegLCR ([(𝟏, s)] : LCR R (2 * Ly + 1)) := fun p hp => by
+    cases hp with | head => exact rle_of_lt OrdCommRing.zero_lt_one | tail _ h => cases h
+  by_cases hev_i : i % 2 = 0
+  · let k := i / 2
+    have hik : i = 2 * k := by omega
+    have hk_lt : k < Ly := by omega
+    have hodd_lt : ∀ m (hm : m ≤ Ly), Ly - m ≤ k →
+        ∀ (g : LinkState (2 * Ly + 1) → R), (∀ t, 𝟎 ≺ g t) →
+          evalLCR (fun t => g (closeDefects t)) (tlOddProdAuxR Ly v m hm [(𝟏, s)]) ≺
+            evalLCR g (tlOddProdAuxR Ly v m hm [(𝟏, closeDefects s)]) := by
+      intro m; induction m with
+      | zero => intro _ hle; omega
+      | succ m ih =>
+        intro hm hle g hg
+        simp only [tlOddProdAuxR]
+        rw [evalLCR_bindLCR, evalLCR_bindLCR]
+        let g' := fun t => evalLCR g (onePlusTLR (2 * (Ly - 1 - m)) (by omega) v t)
+        have hg' : ∀ t, 𝟎 ≺ g' t := fun t =>
+          rlt_of_lt_of_le (hg t) (evalLCR_onePlusTLR_self_le _ _ hv_le g (fun r => rle_of_lt (hg r)) t)
+        have hnn_m := nonnegLCR_tlOddProdAuxR hv_le m (Nat.le_of_succ_le hm) h1s
+        by_cases heq_m : Ly - 1 - m = k
+        · have hc_pos := coeffLCR_tlOddProdAuxR_self_pos hv_le m (Nat.le_of_succ_le hm) s
+          rcases coeffLCR_exists_pos_mem hnn_m hc_pos with ⟨c, hcmem, hc0⟩
+          have hstep_lt : evalLCR (fun u => g (closeDefects u)) (onePlusTLR (2 * (Ly - 1 - m)) (by omega) v s) ≺
+              evalLCR g (onePlusTLR (2 * (Ly - 1 - m)) (by omega) v (closeDefects s)) := by
+            have hj : 2 * (Ly - 1 - m) = i := by omega
+            have hcongr : ∀ {a b : Nat} (ha : a + 1 < 2 * Ly + 1) (hb : b + 1 < 2 * Ly + 1), a = b →
+                ∀ t, onePlusTLR (R := R) a ha v t = onePlusTLR b hb v t := fun ha hb hab t => by subst hab; rfl
+            rw [hcongr _ hi hj s, hcongr _ hi hj (closeDefects s)]
+            exact onePlusTLR_closeDefects_lt_of_adj i hi hv g hg s hp1 hp2
+          have hlt1 : evalLCR (fun t => evalLCR (fun u => g (closeDefects u)) (onePlusTLR (2 * (Ly - 1 - m)) (by omega) v t))
+                (tlOddProdAuxR Ly v m (Nat.le_of_succ_le hm) [(𝟏, s)]) ≺
+              evalLCR (fun t => g' (closeDefects t)) (tlOddProdAuxR Ly v m (Nat.le_of_succ_le hm) [(𝟏, s)]) := by
+            apply evalLCR_lt_of_exists_pos hnn_m
+            · intro p _
+              exact onePlusTLR_closeDefects_le _ _ hv_le g (fun r => rle_of_lt (hg r)) p.2
+            · exact ⟨(c, s), hcmem, hc0, hstep_lt⟩
+          have h2' := tlOddProdAuxR_closeDefects_le hv_le m (Nat.le_of_succ_le hm) g' (fun r => rle_of_lt (hg' r)) [(𝟏, s)] h1s
+          simp only [evalLCR, OrdCommRing.one_mul, radd_zero] at h2'
+          exact rlt_of_lt_of_le hlt1 h2'
+        · have hlt_m : Ly - m ≤ k := by omega
+          have h1 : evalLCR (fun t => evalLCR (fun u => g (closeDefects u)) (onePlusTLR (2 * (Ly - 1 - m)) (by omega) v t))
+                (tlOddProdAuxR Ly v m (Nat.le_of_succ_le hm) [(𝟏, s)]) ≼
+              evalLCR (fun t => g' (closeDefects t)) (tlOddProdAuxR Ly v m (Nat.le_of_succ_le hm) [(𝟏, s)]) := by
+            apply evalLCR_le_of_le hnn_m
+            intro p _
+            exact onePlusTLR_closeDefects_le _ _ hv_le g (fun r => rle_of_lt (hg r)) p.2
+          have h2 := ih (Nat.le_of_succ_le hm) hlt_m g' hg'
+          exact rlt_of_le_of_lt h1 h2
+    unfold transferMatR tlEvenProdR tlOddProdR
+    have hnn_odd := nonnegLCR_tlOddProdR hv_le h1s
+    have hL := tlEvenProdAuxR_closeDefects_le hv_le Ly (Nat.le_refl Ly) x (fun t => rle_of_lt (hx t))
+      (tlOddProdAuxR Ly v Ly (Nat.le_refl Ly) [(𝟏, s)]) hnn_odd
+    let g := fun t => evalLCR x (tlEvenProdAuxR Ly v Ly (Nat.le_refl Ly) [(𝟏, t)])
+    have hg : ∀ t, 𝟎 ≺ g t := fun t => by
+      have hc := coeffLCR_tlEvenProdAuxR_self_pos hv_le Ly (Nat.le_refl Ly) t
+      have h1t : NonnegLCR ([(𝟏, t)] : LCR R (2 * Ly + 1)) := fun p hp => by
+        cases hp with | head => exact rle_of_lt OrdCommRing.zero_lt_one | tail _ h => cases h
+      have hnn := nonnegLCR_tlEvenProdR hv_le h1t
+      rcases coeffLCR_exists_pos_mem hnn hc with ⟨c, hmem, hc0⟩
+      have h0 : ∀ z : LCR R (2 * Ly + 1), evalLCR (fun _ => (𝟎 : R)) z = 𝟎 := by
+        intro z; induction z with | nil => rfl | cons hd rest ih => rcases hd with ⟨a, _⟩; simp [evalLCR, rmul_zero, OrdCommRing.zero_add, ih]
+      dsimp [g]
+      calc (𝟎 : R) = evalLCR (fun _ => 𝟎) (tlEvenProdAuxR Ly v Ly (Nat.le_refl Ly) [(𝟏, t)]) := (h0 _).symm
+        _ ≺ evalLCR x (tlEvenProdAuxR Ly v Ly (Nat.le_refl Ly) [(𝟏, t)]) :=
+            evalLCR_lt_of_exists_pos hnn (fun p _ => rle_of_lt (hx p.2)) ⟨(c, t), hmem, hc0, hx t⟩
+    have hR := hodd_lt Ly (Nat.le_refl Ly) (by omega) g hg
+    exact rlt_of_le_of_lt hL (by rw [evalLCR_tlEvenProdAuxR_bind]; exact hR)
+  · let k := (i - 1) / 2
+    have hik : i = 2 * k + 1 := by omega
+    have hk_lt : k < Ly := by omega
+    let w0 := tlOddProdR Ly v [(𝟏, s)]
+    have hnn_w0 : NonnegLCR w0 := nonnegLCR_tlOddProdR hv_le h1s
+    have hc_w0 : 𝟎 ≺ coeffLCR w0 s := coeffLCR_tlOddProdAuxR_self_pos hv_le Ly (Nat.le_refl Ly) s
+    have hev_lt : ∀ m (hm : m ≤ Ly), k < m →
+        ∀ (g : LinkState (2 * Ly + 1) → R), (∀ t, 𝟎 ≺ g t) →
+          evalLCR (fun t => g (closeDefects t)) (tlEvenProdAuxR Ly v m hm w0) ≺
+            evalLCR (fun t => evalLCR g (tlEvenProdAuxR Ly v m hm [(𝟏, closeDefects t)])) w0 := by
+      intro m; induction m with
+      | zero => intro _ hlt; omega
+      | succ m ih =>
+        intro hm hkm g hg
+        simp only [tlEvenProdAuxR]
+        rw [evalLCR_bindLCR]
+        let g' := fun t => evalLCR g (onePlusTLR (2 * m + 1) (by omega) v t)
+        have hg' : ∀ t, 𝟎 ≺ g' t := fun t =>
+          rlt_of_lt_of_le (hg t) (evalLCR_onePlusTLR_self_le _ _ hv_le g (fun r => rle_of_lt (hg r)) t)
+        have hnn_m := nonnegLCR_tlEvenProdAuxR hv_le m (Nat.le_of_succ_le hm) hnn_w0
+        by_cases heq_m : m = k
+        · have hstep_lt : evalLCR (fun u => g (closeDefects u)) (onePlusTLR (2 * m + 1) (by omega) v s) ≺
+              evalLCR g (onePlusTLR (2 * m + 1) (by omega) v (closeDefects s)) := by
+            have hj : 2 * m + 1 = i := by omega
+            have hcongr : ∀ {a b : Nat} (ha : a + 1 < 2 * Ly + 1) (hb : b + 1 < 2 * Ly + 1), a = b →
+                ∀ t, onePlusTLR (R := R) a ha v t = onePlusTLR b hb v t := fun ha hb hab t => by subst hab; rfl
+            rw [hcongr _ hi hj s, hcongr _ hi hj (closeDefects s)]
+            exact onePlusTLR_closeDefects_lt_of_adj i hi hv g hg s hp1 hp2
+          have hc_pos : 𝟎 ≺ coeffLCR (tlEvenProdAuxR Ly v m (Nat.le_of_succ_le hm) w0) s :=
+            rlt_of_lt_of_le hc_w0 (coeffLCR_tlEvenProdAuxR_mono hv_le m (Nat.le_of_succ_le hm) w0 hnn_w0 s)
+          rcases coeffLCR_exists_pos_mem hnn_m hc_pos with ⟨c, hcmem, hc0⟩
+          have hlt1 : evalLCR (fun t => evalLCR (fun u => g (closeDefects u)) (onePlusTLR (2 * m + 1) (by omega) v t))
+                (tlEvenProdAuxR Ly v m (Nat.le_of_succ_le hm) w0) ≺
+              evalLCR (fun t => g' (closeDefects t)) (tlEvenProdAuxR Ly v m (Nat.le_of_succ_le hm) w0) := by
+            apply evalLCR_lt_of_exists_pos hnn_m
+            · intro p _
+              exact onePlusTLR_closeDefects_le _ _ hv_le g (fun r => rle_of_lt (hg r)) p.2
+            · exact ⟨(c, s), hcmem, hc0, hstep_lt⟩
+          have h2 := tlEvenProdAuxR_closeDefects_le hv_le m (Nat.le_of_succ_le hm) g' (fun r => rle_of_lt (hg' r)) w0 hnn_w0
+          have heq_rhs : (fun t => evalLCR g' (tlEvenProdAuxR Ly v m (Nat.le_of_succ_le hm) [(𝟏, closeDefects t)])) =
+              (fun t => evalLCR g (bindLCR (onePlusTLR (2 * m + 1) (by omega) v)
+                (tlEvenProdAuxR Ly v m (Nat.le_of_succ_le hm) [(𝟏, closeDefects t)]))) := by
+            funext t; rw [evalLCR_bindLCR]
+          rw [← heq_rhs]
+          exact rlt_of_lt_of_le hlt1 h2
+        · have hkm' : k < m := by omega
+          have h1 : evalLCR (fun t => evalLCR (fun u => g (closeDefects u)) (onePlusTLR (2 * m + 1) (by omega) v t))
+                (tlEvenProdAuxR Ly v m (Nat.le_of_succ_le hm) w0) ≼
+              evalLCR (fun t => g' (closeDefects t)) (tlEvenProdAuxR Ly v m (Nat.le_of_succ_le hm) w0) := by
+            apply evalLCR_le_of_le hnn_m
+            intro p _
+            exact onePlusTLR_closeDefects_le _ _ hv_le g (fun r => rle_of_lt (hg r)) p.2
+          have h2 := ih (Nat.le_of_succ_le hm) hkm' g' hg'
+          have heq_rhs : (fun t => evalLCR g' (tlEvenProdAuxR Ly v m (Nat.le_of_succ_le hm) [(𝟏, closeDefects t)])) =
+              (fun t => evalLCR g (bindLCR (onePlusTLR (2 * m + 1) (by omega) v)
+                (tlEvenProdAuxR Ly v m (Nat.le_of_succ_le hm) [(𝟏, closeDefects t)]))) := by
+            funext t; rw [evalLCR_bindLCR]
+          rw [← heq_rhs]
+          exact rlt_of_le_of_lt h1 h2
+    unfold transferMatR tlEvenProdR
+    have hL := hev_lt Ly (Nat.le_refl Ly) hk_lt x hx
+    let g := fun t => evalLCR x (tlEvenProdAuxR Ly v Ly (Nat.le_refl Ly) [(𝟏, t)])
+    have hg : ∀ t, 𝟎 ≼ g t := fun t => evalLCR_nonneg (fun p _ => rle_of_lt (hx p.2))
+      (nonnegLCR_tlEvenProdR hv_le (fun p hp => by
+        cases hp with | head => exact rle_of_lt OrdCommRing.zero_lt_one | tail _ h => cases h))
+    have hR := tlOddProdAuxR_closeDefects_le hv_le Ly (Nat.le_refl Ly) g hg [(𝟏, s)] h1s
+    simp only [evalLCR, OrdCommRing.one_mul, radd_zero] at hR
+    rw [← evalLCR_tlEvenProdAuxR_bind] at hR
+    exact rlt_of_lt_of_le hL hR
+
+private theorem coeffLCR_onePlusTLR_ge {Ly : Nat} (i : Nat) (hi : i + 1 < 2 * Ly + 1)
+    {v : R} (hv : 𝟎 ≼ v) (s t : LinkState (2 * Ly + 1)) (hmem : (𝟏, t) ∈ tlGenR (R := R) i hi v s) :
+    𝟎 ≺ coeffLCR (onePlusTLR i hi v s) t :=
+  coeffLCR_pos_of_mem (nonnegLCR_onePlusTLR i hi hv s) (List.mem_cons_of_mem _ hmem) OrdCommRing.zero_lt_one
+
+private theorem evalLCR_lt_of_pos_mem_of_le {N : Nat} {u : LCR R N} (hu : NonnegLCR u)
+    {c : R} {s : LinkState N} (hmem : (c, s) ∈ u) (hc : 𝟎 ≺ c)
+    {f g : LinkState N → R} (hle : ∀ t, f t ≼ g t) (hlt : f s ≺ g s) :
+    evalLCR f u ≺ evalLCR g u :=
+  evalLCR_lt_of_exists_pos hu (fun p _ => hle p.2) ⟨(c, s), hmem, hc, hlt⟩
+
+private theorem coeffLCR_bindLCR_pos_of_pos_of_pos {N : Nat} {op : LinkState N → LCR R N}
+    (hop : ∀ u, NonnegLCR (op u)) {w : LCR R N} (hw : NonnegLCR w)
+    {u t : LinkState N} (hu : 𝟎 ≺ coeffLCR w u) (ht : 𝟎 ≺ coeffLCR (op u) t) :
+    𝟎 ≺ coeffLCR (bindLCR op w) t := by
+  have hf : ∀ r : LinkState N, 𝟎 ≼ (if r = t then (𝟏 : R) else 𝟎) := fun r => by
+    by_cases h : r = t <;> simp [h, rle_of_lt OrdCommRing.zero_lt_one, OrdCommRing.le_refl]
+  rcases coeffLCR_exists_pos_mem hw hu with ⟨c, hcmem, hc0⟩
+  unfold coeffLCR
+  rw [evalLCR_bindLCR]
+  have h0 : ∀ z : LCR R N, evalLCR (fun _ => (𝟎 : R)) z = 𝟎 := by
+    intro z; induction z with
+    | nil => rfl | cons hd tl ih => rcases hd with ⟨a, _⟩; simp [evalLCR, rmul_zero, OrdCommRing.zero_add, ih]
+  calc (𝟎 : R) = evalLCR (fun _ => 𝟎) w := (h0 w).symm
+    _ ≺ evalLCR (fun s => evalLCR (fun r => if r = t then 𝟏 else 𝟎) (op s)) w :=
+        evalLCR_lt_of_exists_pos hw (fun p _ => evalLCR_nonneg (fun q _ => hf q.2) (hop p.2))
+          ⟨(c, u), hcmem, hc0, ht⟩
+
+private theorem coeffLCR_tlOddProdAuxR_step_pos {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (i : Nat) (hi : i + 1 < 2 * Ly + 1) (hev : i % 2 = 0)
+    (s t : LinkState (2 * Ly + 1)) (hmem : (𝟏, t) ∈ tlGenR (R := R) i hi v s) :
+    ∀ m (hm : m ≤ Ly), Ly - m ≤ i / 2 →
+      𝟎 ≺ coeffLCR (tlOddProdAuxR Ly v m hm [(𝟏, s)]) t := by
+  have h1s : NonnegLCR ([(𝟏, s)] : LCR R (2 * Ly + 1)) := fun p hp => by
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rw [hp]; exact rle_of_lt OrdCommRing.zero_lt_one
+  intro m; induction m with
+  | zero => intro _ hle; omega
+  | succ m ih =>
+    intro hm hle
+    simp only [tlOddProdAuxR]
+    have hnn_m := nonnegLCR_tlOddProdAuxR hv m (Nat.le_of_succ_le hm) h1s
+    have hf_t : ∀ r : LinkState (2 * Ly + 1), 𝟎 ≼ (if r = t then (𝟏 : R) else 𝟎) := fun r => by
+      by_cases h : r = t <;> simp [h, rle_of_lt OrdCommRing.zero_lt_one, OrdCommRing.le_refl]
+    by_cases heqm : Ly - 1 - m = i / 2
+    · have hj : 2 * (Ly - 1 - m) = i := by omega
+      have hcongr : ∀ {a b : Nat} (ha : a + 1 < 2 * Ly + 1) (hb : b + 1 < 2 * Ly + 1), a = b →
+          onePlusTLR (R := R) a ha v s = onePlusTLR b hb v s := fun ha hb hab => by subst hab; rfl
+      have hstep : 𝟎 ≺ coeffLCR (onePlusTLR (2 * (Ly - 1 - m)) (by omega) v s) t := by
+        rw [hcongr _ hi hj]; exact coeffLCR_onePlusTLR_ge i hi hv s t hmem
+      exact coeffLCR_bindLCR_pos_of_pos_of_pos (nonnegLCR_onePlusTLR _ _ hv) hnn_m
+        (coeffLCR_tlOddProdAuxR_self_pos hv m (Nat.le_of_succ_le hm) s) hstep
+    · have hle' : Ly - m ≤ i / 2 := by omega
+      have hih := ih (Nat.le_of_succ_le hm) hle'
+      unfold coeffLCR at hih ⊢
+      rw [evalLCR_bindLCR]
+      exact rlt_of_lt_of_le hih (evalLCR_le_of_le hnn_m
+        (fun p _ => evalLCR_onePlusTLR_self_le _ _ hv (fun r => if r = t then 𝟏 else 𝟎) hf_t p.2))
+
+private theorem coeffLCR_tlEvenProdAuxR_step_pos {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (i : Nat) (hi : i + 1 < 2 * Ly + 1) (hodd : i % 2 = 1)
+    (s t : LinkState (2 * Ly + 1)) (hmem : (𝟏, t) ∈ tlGenR (R := R) i hi v s)
+    {w : LCR R (2 * Ly + 1)} (hw : NonnegLCR w) (hs_pos : 𝟎 ≺ coeffLCR w s) :
+    ∀ m (hm : m ≤ Ly), (i - 1) / 2 < m →
+      𝟎 ≺ coeffLCR (tlEvenProdAuxR Ly v m hm w) t := by
+  intro m; induction m with
+  | zero => intro _ hlt; omega
+  | succ m ih =>
+    intro hm hlt
+    simp only [tlEvenProdAuxR]
+    have hnn_m := nonnegLCR_tlEvenProdAuxR hv m (Nat.le_of_succ_le hm) hw
+    have hf_t : ∀ r : LinkState (2 * Ly + 1), 𝟎 ≼ (if r = t then (𝟏 : R) else 𝟎) := fun r => by
+      by_cases h : r = t <;> simp [h, rle_of_lt OrdCommRing.zero_lt_one, OrdCommRing.le_refl]
+    by_cases heqm : m = (i - 1) / 2
+    · have hj : 2 * m + 1 = i := by omega
+      have hcongr : ∀ {a b : Nat} (ha : a + 1 < 2 * Ly + 1) (hb : b + 1 < 2 * Ly + 1), a = b →
+          onePlusTLR (R := R) a ha v s = onePlusTLR b hb v s := fun ha hb hab => by subst hab; rfl
+      have hstep : 𝟎 ≺ coeffLCR (onePlusTLR (2 * m + 1) (by omega) v s) t := by
+        rw [hcongr _ hi hj]; exact coeffLCR_onePlusTLR_ge i hi hv s t hmem
+      exact coeffLCR_bindLCR_pos_of_pos_of_pos (nonnegLCR_onePlusTLR _ _ hv) hnn_m
+        (rlt_of_lt_of_le hs_pos (coeffLCR_tlEvenProdAuxR_mono hv m (Nat.le_of_succ_le hm) w hw s)) hstep
+    · have hlt' : (i - 1) / 2 < m := by omega
+      have hih := ih (Nat.le_of_succ_le hm) hlt'
+      unfold coeffLCR at hih ⊢
+      rw [evalLCR_bindLCR]
+      exact rlt_of_lt_of_le hih (evalLCR_le_of_le hnn_m
+        (fun p _ => evalLCR_onePlusTLR_self_le _ _ hv (fun r => if r = t then 𝟏 else 𝟎) hf_t p.2))
+
+theorem coeffLCR_transferMatR_of_tlGen {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (i : Nat) (hi : i + 1 < 2 * Ly + 1) (s t : LinkState (2 * Ly + 1))
+    (hmem : (𝟏, t) ∈ tlGenR (R := R) i hi v s) :
+    𝟎 ≺ coeffLCR (transferMatR Ly v [(𝟏, s)]) t := by
+  have h1s : NonnegLCR ([(𝟏, s)] : LCR R (2 * Ly + 1)) := fun p hp => by
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rw [hp]; exact rle_of_lt OrdCommRing.zero_lt_one
+  unfold transferMatR tlEvenProdR tlOddProdR
+  by_cases hev : i % 2 = 0
+  · have hodd := coeffLCR_tlOddProdAuxR_step_pos hv i hi hev s t hmem Ly (Nat.le_refl Ly) (by omega)
+    have hnn_odd := nonnegLCR_tlOddProdR hv h1s
+    exact rlt_of_lt_of_le hodd (coeffLCR_tlEvenProdAuxR_mono hv Ly (Nat.le_refl Ly) _ hnn_odd t)
+  · have hodd_eq1 : i % 2 = 1 := by omega
+    have hnn_odd := nonnegLCR_tlOddProdR hv h1s
+    have hself := coeffLCR_tlOddProdAuxR_self_pos hv Ly (Nat.le_refl Ly) s
+    exact coeffLCR_tlEvenProdAuxR_step_pos hv i hi hodd_eq1 s t hmem hnn_odd hself Ly (Nat.le_refl Ly) (by omega)
+
+private theorem transferMatR_pow_closeDefects_lt_succ {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (m : Nat) (s : LinkState (2 * Ly + 1))
+    (ih_s : ∀ (x : LinkState (2 * Ly + 1) → R), (∀ t, 𝟎 ≺ x t) →
+      evalLCR (fun t => x (closeDefects t)) (iter (transferMatR Ly v) m [(𝟏, s)]) ≺
+        evalLCR x (iter (transferMatR Ly v) m [(𝟏, closeDefects s)])) :
+    ∀ (x : LinkState (2 * Ly + 1) → R), (∀ t, 𝟎 ≺ x t) →
+      evalLCR (fun t => x (closeDefects t)) (iter (transferMatR Ly v) (m + 1) [(𝟏, s)]) ≺
+        evalLCR x (iter (transferMatR Ly v) (m + 1) [(𝟏, closeDefects s)]) := by
+  intro x hx
+  rw [iter_succ_right, evalLCR_transferMatR_bind, iter_succ_right, evalLCR_transferMatR_bind]
+  have hnn : NonnegLCR (iter (transferMatR Ly v) m [(𝟏, s)]) :=
+    nonnegLCR_transferMatR_pow hv m (fun p hp => by
+      cases hp with | head => exact rle_of_lt OrdCommRing.zero_lt_one | tail _ h => cases h)
+  have h1 : evalLCR (fun t => evalLCR (fun u => x (closeDefects u)) (transferMatR Ly v [(𝟏, t)]))
+        (iter (transferMatR Ly v) m [(𝟏, s)]) ≼
+      evalLCR (fun t => (evalLCR x (transferMatR Ly v [(𝟏, closeDefects t)])))
+        (iter (transferMatR Ly v) m [(𝟏, s)]) := by
+    apply evalLCR_le_of_le hnn
+    intro p _
+    exact transferMatR_closeDefects_le hv x (fun t => rle_of_lt (hx t)) p.2
+  let g := fun t => evalLCR x (transferMatR Ly v [(𝟏, t)])
+  have hg : ∀ t, 𝟎 ≺ g t := fun t => rlt_of_lt_of_le (hx t)
+    (evalLCR_transferMatR_self_le hv x (fun u => rle_of_lt (hx u)) t)
+  exact rlt_of_le_of_lt h1 (ih_s g hg)
+
+private theorem transferMatR_pow_closeDefects_lt_of_gap {Ly : Nat} {v : R} (hv : 𝟎 ≺ v) :
+    ∀ (k : Nat) (s : LinkState (2 * Ly + 1)) (d₀ d₁ : Fin (2 * Ly + 1)),
+      d₀.val < d₁.val → s.partner d₀ = none → s.partner d₁ = none →
+      (∀ j : Fin (2 * Ly + 1), d₀.val < j.val → j.val < d₁.val → s.partner j ≠ none) →
+      d₁.val - d₀.val ≤ k + 1 →
+      ∀ (x : LinkState (2 * Ly + 1) → R), (∀ t, 𝟎 ≺ x t) →
+        evalLCR (fun t => x (closeDefects t)) (iter (transferMatR Ly v) (k + 1) [(𝟏, s)]) ≺
+          evalLCR x (iter (transferMatR Ly v) (k + 1) [(𝟏, closeDefects s)]) := by
+  have hv_le : 𝟎 ≼ v := rle_of_lt hv
+  intro k; induction k with
+  | zero =>
+    intro s d₀ d₁ hlt hd0 hd1 _ hgap x hx
+    have hd1_lt := d₁.isLt
+    have hi : d₀.val + 1 < 2 * Ly + 1 := by omega
+    have h1_val : d₁.val = d₀.val + 1 := by omega
+    have h1 : d₁ = ⟨d₀.val + 1, hi⟩ := Fin.ext h1_val
+    have hp2 : s.partner ⟨d₀.val + 1, hi⟩ = none := by rw [← h1]; exact hd1
+    simpa [iter] using transferMatR_closeDefects_lt_of_adj hv x hx s d₀.val hi hd0 hp2
+  | succ k ih =>
+    intro s d₀ d₁ hlt hd0 hd1 hno hgap x hx
+    by_cases hgap1 : d₁.val - d₀.val ≤ k + 1
+    · exact transferMatR_pow_closeDefects_lt_succ hv_le (k + 1) s
+        (ih s d₀ d₁ hlt hd0 hd1 hno hgap1) x hx
+    · have hd1_lt := d₁.isLt
+      have hgt2 : d₀.val + 1 < d₁.val := by omega
+      have hi : d₀.val + 1 < 2 * Ly + 1 := by omega
+      let i1 : Fin (2 * Ly + 1) := ⟨d₀.val + 1, hi⟩
+      have hi1_ne : s.partner i1 ≠ none := hno i1 (by dsimp [i1]; omega) (by dsimp [i1]; exact hgt2)
+      cases hp2 : s.partner i1 with
+      | none => exact absurd hp2 hi1_ne
+      | some b =>
+        have hlt_ib : i1.val < b.val := defect_left_forces_right s d₀ b hi hd0 hp2
+        have hlt_bd1 : b.val < d₁.val := by
+          have hbne : b ≠ d₁ := fun h => by
+            have hs := s.symm i1 b hp2; rw [h, hd1] at hs; cases hs
+          rcases Nat.lt_trichotomy b.val d₁.val with h1 | h2 | h3
+          · exact h1
+          · exact absurd (Fin.ext h2) hbne
+          · exact absurd hd1 (s.unshaded i1 b d₁ hp2 (by dsimp [i1]; exact hgt2) h3)
+        let s' := rewireLeftDefect s d₀ b hi hd0 hp2
+        have hmem_s' : (𝟏, s') ∈ tlGenR (R := R) d₀.val hi v s := by
+          rw [tlGenR_none_some d₀.val hi v s b hd0 hp2]; exact List.mem_cons_self
+        have hc_s' : 𝟎 ≺ coeffLCR (transferMatR Ly v [(𝟏, s)]) s' :=
+          coeffLCR_transferMatR_of_tlGen hv_le d₀.val hi s s' hmem_s'
+        have hnn_1 : NonnegLCR (transferMatR Ly v [(𝟏, s)]) :=
+          nonnegLCR_transferMatR hv_le (fun p hp => by
+            cases hp with | head => exact rle_of_lt OrdCommRing.zero_lt_one | tail _ h => cases h)
+        rcases coeffLCR_exists_pos_mem hnn_1 hc_s' with ⟨c, hcmem, hc0⟩
+        have hs'_b : s'.partner b = none := by
+          have hbi0 : b ≠ d₀ := fun h => by
+            have hs := s.symm i1 b hp2; rw [h, hd0] at hs; cases hs
+          have hbi1 : b ≠ i1 := fun h => s.irrefl i1 (h.symm ▸ hp2)
+          dsimp only [s', rewireLeftDefect]
+          rw [ite_eq_right hbi0, ite_eq_right hbi1, ite_eq_left rfl]
+        have hs'_d1 : s'.partner d₁ = none := by
+          have hd1_ne0 : d₁ ≠ d₀ := Fin.ne_of_gt hlt
+          have hd1_nei1 : d₁ ≠ i1 := fun h => by have := congrArg Fin.val h; dsimp [i1] at this; omega
+          have hd1_neb : d₁ ≠ b := fun h => by have := congrArg Fin.val h; omega
+          dsimp only [s', rewireLeftDefect]
+          rw [ite_eq_right hd1_ne0, ite_eq_right hd1_nei1, ite_eq_right hd1_neb]
+          exact hd1
+        have hno' : ∀ j : Fin (2 * Ly + 1), b.val < j.val → j.val < d₁.val → s'.partner j ≠ none := by
+          intro j hbj hjd1
+          have hi1_val : i1.val = d₀.val + 1 := rfl
+          have hi1_lt_b : d₀.val + 1 < b.val := hi1_val ▸ hlt_ib
+          have hne0 : j ≠ d₀ := fun h => by have := congrArg Fin.val h; omega
+          have hne1 : j ≠ i1 := fun h => by have := congrArg Fin.val h; omega
+          have hneb : j ≠ b := fun h => by have := congrArg Fin.val h; omega
+          dsimp only [s', rewireLeftDefect]
+          rw [ite_eq_right hne0, ite_eq_right hne1, ite_eq_right hneb]
+          exact hno j (by omega) hjd1
+        have hgap' : d₁.val - b.val ≤ k + 1 := by dsimp [i1] at hlt_ib; omega
+        have hih_s' := ih s' b d₁ hlt_bd1 hs'_b hs'_d1 hno' hgap' x hx
+        have hstep1 : evalLCR (fun r => evalLCR (fun t => x (closeDefects t))
+            (iter (transferMatR Ly v) (k + 1) [(𝟏, r)])) (transferMatR Ly v [(𝟏, s)]) ≺
+            evalLCR (fun r => evalLCR x (iter (transferMatR Ly v) (k + 1) [(𝟏, closeDefects r)]))
+              (transferMatR Ly v [(𝟏, s)]) :=
+          evalLCR_lt_of_exists_pos hnn_1
+            (fun p _ => transferMatR_pow_closeDefects_le hv_le (k + 1) x (fun t => rle_of_lt (hx t)) p.2)
+            ⟨(c, s'), hcmem, hc0, hih_s'⟩
+        let gx := fun t => evalLCR x (iter (transferMatR Ly v) (k + 1) [(𝟏, t)])
+        have hgx : ∀ t, 𝟎 ≼ gx t := fun t =>
+          evalLCR_nonneg (fun p _ => rle_of_lt (hx p.2))
+            (nonnegLCR_transferMatR_pow hv_le (k + 1) (fun p hp => by
+              cases hp with | head => exact rle_of_lt OrdCommRing.zero_lt_one | tail _ h => cases h))
+        have hstep2 := transferMatR_closeDefects_le hv_le gx hgx s
+        have hlt_chain := rlt_of_lt_of_le hstep1 hstep2
+        have hlhs : evalLCR (fun t => x (closeDefects t)) (iter (transferMatR Ly v) (k + 1 + 1) [(𝟏, s)]) =
+            evalLCR (fun r => evalLCR (fun t => x (closeDefects t))
+              (iter (transferMatR Ly v) (k + 1) [(𝟏, r)])) (transferMatR Ly v [(𝟏, s)]) := by
+          change evalLCR (fun t => x (closeDefects t))
+            (iter (transferMatR Ly v) (k + 1) (transferMatR Ly v [(𝟏, s)])) = _
+          exact evalLCR_transferMatR_pow_bind v (k + 1) (fun t => x (closeDefects t)) (transferMatR Ly v [(𝟏, s)])
+        have hrhs : evalLCR gx (transferMatR Ly v [(𝟏, closeDefects s)]) =
+            evalLCR x (iter (transferMatR Ly v) (k + 1 + 1) [(𝟏, closeDefects s)]) := by
+          change evalLCR (fun r => evalLCR x (iter (transferMatR Ly v) (k + 1) [(𝟏, r)]))
+              (transferMatR Ly v [(𝟏, closeDefects s)]) =
+            evalLCR x (iter (transferMatR Ly v) (k + 1) (transferMatR Ly v [(𝟏, closeDefects s)]))
+          exact (evalLCR_transferMatR_pow_bind v (k + 1) x (transferMatR Ly v [(𝟏, closeDefects s)])).symm
+        rw [hlhs, ← hrhs]
+        exact hlt_chain
+
+theorem transferMatR_pow_closeDefects_lt_of_higher_sector {Ly : Nat} {v : R} (hv : 𝟎 ≺ v)
+    (s : LinkState (2 * Ly + 1)) (hs : 2 ≤ defectCount s)
+    (x : LinkState (2 * Ly + 1) → R) (hx : ∀ t, 𝟎 ≺ x t) :
+    evalLCR (fun t => x (closeDefects t)) (iter (transferMatR Ly v) (2 * Ly + 1) [(𝟏, s)]) ≺
+      evalLCR x (iter (transferMatR Ly v) (2 * Ly + 1) [(𝟏, closeDefects s)]) := by
+  have hlen : 2 ≤ (defectsList s).length := by rw [length_defectsList]; exact hs
+  have hpw := defectsList_strictly_increasing s
+  cases hdl : defectsList s with
+  | nil => rw [hdl] at hlen; simp at hlen
+  | cons d₀ rest =>
+    cases rest with
+    | nil => rw [hdl] at hlen; simp at hlen
+    | cons d₁ tail =>
+      rw [hdl] at hpw
+      have hpw0 := List.pairwise_cons.mp hpw
+      have hd0_lt_d1 : d₀.val < d₁.val := hpw0.1 d₁ List.mem_cons_self
+      have hd0_none : s.partner d₀ = none := (mem_defectsList s d₀).mp (by rw [hdl]; exact List.mem_cons_self)
+      have hd1_none : s.partner d₁ = none := (mem_defectsList s d₁).mp (by
+        rw [hdl]; exact List.mem_cons_of_mem _ List.mem_cons_self)
+      have hno : ∀ j : Fin (2 * Ly + 1), d₀.val < j.val → j.val < d₁.val → s.partner j ≠ none := by
+        intro j h0j hj1 hjn
+        have hj_mem : j ∈ defectsList s := (mem_defectsList s j).mpr hjn
+        rw [hdl, List.mem_cons] at hj_mem
+        cases hj_mem with
+        | inl h => rw [h] at h0j; exact Nat.lt_irrefl _ h0j
+        | inr hj_r =>
+          cases hj_r with
+          | head => omega
+          | tail _ hj_t =>
+            have hd1_lt_j := (List.pairwise_cons.mp hpw0.2).1 j hj_t
+            omega
+      have hd1_lt := d₁.isLt
+      have hgap : d₁.val - d₀.val ≤ 2 * Ly + 1 := by omega
+      exact transferMatR_pow_closeDefects_lt_of_gap hv (2 * Ly) s d₀ d₁ hd0_lt_d1 hd0_none hd1_none hno hgap x hx
+
+-- Part 8C: Sector-1 Primitivity (ALL Ly ≥ 1)
+
+def flatState (Ly : Nat) : LinkState (2 * Ly + 1) where
+  partner := fun k =>
+    if h0 : k.val = 0 then none
+    else if h1 : k.val % 2 = 1 then some ⟨k.val + 1, by have := k.isLt; omega⟩
+    else some ⟨k.val - 1, by have := k.isLt; omega⟩
+  irrefl := fun i h => by
+    by_cases h0 : i.val = 0
+    · simp [h0] at h
+    · by_cases h1 : i.val % 2 = 1
+      · simp [h0, h1] at h; have hvi := congrArg Fin.val h; dsimp only at hvi; omega
+      · simp [h0, h1] at h; have hvi := congrArg Fin.val h; dsimp only at hvi; omega
+  symm := fun i j hij => by
+    have hilt := i.isLt
+    by_cases h0 : i.val = 0
+    · simp [h0] at hij
+    · by_cases h1 : i.val % 2 = 1
+      · simp [h0, h1] at hij
+        have hj : j.val = i.val + 1 := (congrArg Fin.val hij).symm
+        have hjnz : j.val ≠ 0 := by omega
+        have hjev : j.val % 2 ≠ 1 := by omega
+        simp [hjnz, hjev]; exact Fin.ext (by dsimp; omega)
+      · simp [h0, h1] at hij
+        have hj : j.val = i.val - 1 := (congrArg Fin.val hij).symm
+        have hjnz : j.val ≠ 0 := by omega
+        have hjodd : j.val % 2 = 1 := by omega
+        simp [hjnz, hjodd]; exact Fin.ext (by dsimp; omega)
+  noncross := fun a b c d hab _ hac hcb => by
+    exfalso
+    have halt := a.isLt
+    by_cases h0 : a.val = 0
+    · simp [h0] at hab
+    · by_cases h1 : a.val % 2 = 1
+      · simp [h0, h1] at hab
+        have hb : b.val = a.val + 1 := (congrArg Fin.val hab).symm
+        omega
+      · simp [h0, h1] at hab
+        have hb : b.val = a.val - 1 := (congrArg Fin.val hab).symm
+        omega
+  unshaded := fun a b c hab hac hcb => by
+    exfalso
+    have halt := a.isLt
+    by_cases h0 : a.val = 0
+    · simp [h0] at hab
+    · by_cases h1 : a.val % 2 = 1
+      · simp [h0, h1] at hab
+        have hb : b.val = a.val + 1 := (congrArg Fin.val hab).symm
+        omega
+      · simp [h0, h1] at hab
+        have hb : b.val = a.val - 1 := (congrArg Fin.val hab).symm
+        omega
+
+private theorem flatState_partner_zero (Ly : Nat) (k : Fin (2 * Ly + 1)) (hk : k.val = 0) :
+    (flatState Ly).partner k = none := by
+  dsimp [flatState]; simp [hk]
+
+private theorem flatState_partner_odd (Ly : Nat) (k : Fin (2 * Ly + 1))
+    (h0 : k.val ≠ 0) (h1 : k.val % 2 = 1) :
+    (flatState Ly).partner k = some ⟨k.val + 1, by have := k.isLt; omega⟩ := by
+  dsimp [flatState]; simp [h0, h1]
+
+private theorem flatState_partner_even (Ly : Nat) (k : Fin (2 * Ly + 1))
+    (h0 : k.val ≠ 0) (h1 : k.val % 2 ≠ 1) :
+    (flatState Ly).partner k = some ⟨k.val - 1, by have := k.isLt; omega⟩ := by
+  dsimp [flatState]; simp [h0, h1]
+
+theorem defectCount_flatState (Ly : Nat) : defectCount (flatState Ly) = 1 := by
+  let z0 : Fin (2 * Ly + 1) := ⟨0, Nat.zero_lt_succ _⟩
+  have hmem : ∀ k : Fin (2 * Ly + 1),
+      decide ((flatState Ly).partner k = none) = decide (k = z0) := by
+    intro k
+    by_cases hk0 : k.val = 0
+    · have hk : k = z0 := Fin.ext hk0
+      rw [hk]; simp [flatState, z0]
+    · have hk : k ≠ z0 := fun h => hk0 (congrArg Fin.val h)
+      have hne : (flatState Ly).partner k ≠ none := by
+        dsimp [flatState]; rw [ite_eq_right hk0]
+        by_cases hk1 : k.val % 2 = 1
+        · rw [dite_eq_left hk1]; intro h; cases h
+        · rw [dite_eq_right hk1]; intro h; cases h
+      rw [decide_eq_false hne, decide_eq_false hk]
+  unfold defectCount
+  rw [countP_congr_bool _ (fun k => decide (k = z0)) _ (fun k _ => hmem k)]
+  have h1 : ∀ l : List (Fin (2 * Ly + 1)), l.Nodup → z0 ∈ l →
+      l.countP (fun k => decide (k = z0)) = 1 := by
+    intro l hnd hd
+    induction l with
+    | nil => cases hd
+    | cons a rest ih =>
+      rw [List.nodup_cons] at hnd
+      simp only [List.countP_cons]
+      by_cases ha : a = z0
+      · rw [ha]
+        have h0 : rest.countP (fun k => decide (k = z0)) = 0 := by
+          rw [List.countP_eq_zero]
+          intro x hx hd_eq
+          have hxz := decide_eq_true_iff.mp hd_eq
+          rw [hxz, ← ha] at hx
+          exact hnd.1 hx
+        rw [ite_eq_left (decide_eq_true rfl), h0]
+      · have hrest_mem : z0 ∈ rest := by cases hd with | head => exact absurd rfl ha | tail _ h => exact h
+        rw [ite_eq_right (by rw [decide_eq_false ha]; exact Bool.false_ne_true)]
+        exact ih hnd.2 hrest_mem
+  exact h1 (List.finRange (2 * Ly + 1)) (List.nodup_finRange _) (List.mem_finRange z0)
+
+private theorem TMatEntry_self_pos {Ly : Nat} {v : R} (hv : 𝟎 ≼ v) (s : LinkState (2 * Ly + 1)) :
+    𝟎 ≺ TMatEntry Ly v s s := by
+  unfold TMatEntry transferMatR tlEvenProdR tlOddProdR
+  have h1s : NonnegLCR ([(𝟏, s)] : LCR R (2 * Ly + 1)) := fun p hp => by
+    cases hp with | head => exact rle_of_lt OrdCommRing.zero_lt_one | tail _ h => cases h
+  exact rlt_of_lt_of_le (coeffLCR_tlOddProdAuxR_self_pos hv Ly (Nat.le_refl Ly) s)
+    (coeffLCR_tlEvenProdAuxR_mono hv Ly (Nat.le_refl Ly) _ (nonnegLCR_tlOddProdR hv h1s) s)
+
+private theorem TMatPowEntry_succ_of_pos {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (m : Nat) (s u t : LinkState (2 * Ly + 1))
+    (hu : 𝟎 ≺ TMatPowEntry Ly v m u s) (ht : 𝟎 ≺ TMatEntry Ly v t u) :
+    𝟎 ≺ TMatPowEntry Ly v (m + 1) t s := by
+  unfold TMatPowEntry coeffLCR
+  rw [iter_succ_right, evalLCR_transferMatR_bind]
+  have hnn : NonnegLCR (iter (transferMatR Ly v) m [(𝟏, s)]) :=
+    nonnegLCR_transferMatR_pow hv m (fun p hp => by
+      cases hp with | head => exact rle_of_lt OrdCommRing.zero_lt_one | tail _ h => cases h)
+  rcases coeffLCR_exists_pos_mem hnn hu with ⟨c, hcmem, hc0⟩
+  have hf : ∀ r : LinkState (2 * Ly + 1), 𝟎 ≼ (if r = t then (𝟏 : R) else 𝟎) := fun r => by
+    by_cases h : r = t <;> simp [h, rle_of_lt OrdCommRing.zero_lt_one, OrdCommRing.le_refl]
+  have h0 : ∀ z : LCR R (2 * Ly + 1), evalLCR (fun _ => (𝟎 : R)) z = 𝟎 := by
+    intro z; induction z with
+    | nil => rfl | cons hd tl ih => rcases hd with ⟨a, _⟩; simp [evalLCR, rmul_zero, OrdCommRing.zero_add, ih]
+  calc (𝟎 : R) = evalLCR (fun _ => 𝟎) (iter (transferMatR Ly v) m [(𝟏, s)]) := (h0 _).symm
+    _ ≺ evalLCR (fun r => evalLCR (fun q => if q = t then 𝟏 else 𝟎) (transferMatR Ly v [(𝟏, r)]))
+          (iter (transferMatR Ly v) m [(𝟏, s)]) :=
+        evalLCR_lt_of_exists_pos hnn
+          (fun p _ => evalLCR_nonneg (fun q _ => hf q.2)
+            (nonnegLCR_transferMatR hv (fun q hq => by
+              cases hq with | head => exact rle_of_lt OrdCommRing.zero_lt_one | tail _ h => cases h)))
+          ⟨(c, u), hcmem, hc0, ht⟩
+
+private theorem TMatPowEntry_mono_le {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (s t : LinkState (2 * Ly + 1)) :
+    ∀ m₁ m₂, m₁ ≤ m₂ → 𝟎 ≺ TMatPowEntry Ly v m₁ t s → 𝟎 ≺ TMatPowEntry Ly v m₂ t s := by
+  intro m₁ m₂ hle h1
+  have hstep : ∀ d, 𝟎 ≺ TMatPowEntry Ly v (m₁ + d) t s := by
+    intro d; induction d with
+    | zero => exact h1
+    | succ d ih => exact TMatPowEntry_succ_of_pos hv (m₁ + d) s t t ih (TMatEntry_self_pos hv t)
+  have heq : m₁ + (m₂ - m₁) = m₂ := Nat.add_sub_of_le hle
+  rw [← heq]; exact hstep (m₂ - m₁)
+
+private theorem defect_unique_of_eq_one {N : Nat} (s : LinkState N) (hd : defectCount s = 1)
+    {p q : Fin N} (hp : s.partner p = none) (hq : s.partner q = none) : p = q := by
+  have hlen : (defectsList s).length = 1 := by rw [length_defectsList]; exact hd
+  cases hdl : defectsList s with
+  | nil => rw [hdl] at hlen; simp at hlen
+  | cons d₀ rest =>
+    cases rest with
+    | nil =>
+      have hp_mem : p ∈ [d₀] := hdl ▸ (mem_defectsList s p).mpr hp
+      have hq_mem : q ∈ [d₀] := hdl ▸ (mem_defectsList s q).mpr hq
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp_mem hq_mem
+      exact hp_mem.trans hq_mem.symm
+    | cons _ _ => rw [hdl] at hlen; simp at hlen
+
+private theorem coeffLCR_bindLCR_onePlusTLR_pos_step {Ly : Nat} (i : Nat) (hi : i + 1 < 2 * Ly + 1)
+    {v : R} (hv : 𝟎 ≼ v) {w : LCR R (2 * Ly + 1)} (hw : NonnegLCR w)
+    {u u' : LinkState (2 * Ly + 1)} {c : R} (hu : 𝟎 ≺ coeffLCR w u)
+    (hmem : (c, u') ∈ onePlusTLR (R := R) i hi v u) (hc : 𝟎 ≺ c) :
+    𝟎 ≺ coeffLCR (bindLCR (onePlusTLR i hi v) w) u' :=
+  coeffLCR_bindLCR_pos_of_pos_of_pos (nonnegLCR_onePlusTLR i hi hv) hw hu
+    (coeffLCR_pos_of_mem (nonnegLCR_onePlusTLR i hi hv u) hmem hc)
+
+theorem sector1_reaches_flatState {Ly : Nat} {v : R} (hv : 𝟎 ≺ v)
+    (s : LinkState (2 * Ly + 1)) (hs : defectCount s = 1) :
+    𝟎 ≺ TMatEntry Ly v (flatState Ly) s := by
+  have hv_le : 𝟎 ≼ v := rle_of_lt hv
+  have h1s : NonnegLCR ([(𝟏, s)] : LCR R (2 * Ly + 1)) := fun p hp => by
+    cases hp with | head => exact rle_of_lt OrdCommRing.zero_lt_one | tail _ h => cases h
+  let w0 := tlOddProdR Ly v [(𝟏, s)]
+  have hnn_w0 : NonnegLCR w0 := nonnegLCR_tlOddProdR hv_le h1s
+  have hc_w0 : 𝟎 ≺ coeffLCR w0 s := coeffLCR_tlOddProdAuxR_self_pos hv_le Ly (Nat.le_refl Ly) s
+  have hbuild : ∀ m (hm : m ≤ Ly), ∃ u : LinkState (2 * Ly + 1),
+      defectCount u = 1 ∧
+      (∀ j : Nat, ∀ hj : j < m, u.partner ⟨2 * j + 1, by omega⟩ = some ⟨2 * j + 2, by omega⟩) ∧
+      𝟎 ≺ coeffLCR (tlEvenProdAuxR Ly v m hm w0) u := by
+    intro m; induction m with
+    | zero =>
+      intro _; exact ⟨s, hs, fun j hj => by omega, hc_w0⟩
+    | succ m ih =>
+      intro hm
+      rcases ih (Nat.le_of_succ_le hm) with ⟨u, hu_def, hu_pairs, hu_pos⟩
+      have hi : (2 * m + 1) + 1 < 2 * Ly + 1 := by omega
+      let fi : Fin (2 * Ly + 1) := ⟨2 * m + 1, Nat.lt_of_succ_lt hi⟩
+      let fi1 : Fin (2 * Ly + 1) := ⟨2 * m + 2, hi⟩
+      have hnn_m := nonnegLCR_tlEvenProdAuxR hv_le m (Nat.le_of_succ_le hm) hnn_w0
+      have hne_i : fi ≠ fi1 := fun h => by have := congrArg Fin.val h; dsimp [fi, fi1] at this; omega
+      cases hp1 : u.partner fi with
+      | none =>
+        cases hp2 : u.partner fi1 with
+        | none => exact absurd (defect_unique_of_eq_one u hu_def hp1 hp2) hne_i
+        | some b =>
+          let u' := rewireLeftDefect u fi b hi hp1 hp2
+          refine ⟨u', by rw [defectCount_rewireLeftDefect, hu_def], ?_, ?_⟩
+          · intro j hj
+            by_cases hjm : j = m
+            · subst hjm; dsimp only [u', rewireLeftDefect]; rw [ite_eq_left rfl]
+            · have hj_lt : j < m := by omega
+              have hjl1 : 2 * j + 1 < 2 * Ly + 1 := by omega
+              have hjl2 : 2 * j + 2 < 2 * Ly + 1 := by omega
+              have hj1_ne_fi : (⟨2 * j + 1, hjl1⟩ : Fin (2 * Ly + 1)) ≠ fi := fun h => by
+                have := congrArg Fin.val h; dsimp [fi] at this; omega
+              have hj1_ne_fi1 : (⟨2 * j + 1, hjl1⟩ : Fin (2 * Ly + 1)) ≠ fi1 := fun h => by
+                have := congrArg Fin.val h; dsimp [fi1] at this; omega
+              have hj1_ne_b : (⟨2 * j + 1, hjl1⟩ : Fin (2 * Ly + 1)) ≠ b := fun h => by
+                have hp_prev := hu_pairs j hj_lt
+                rw [h, u.symm fi1 b hp2] at hp_prev
+                have := congrArg Fin.val (Option.some.inj hp_prev); dsimp [fi1] at this; omega
+              dsimp only [u', rewireLeftDefect]
+              rw [ite_eq_right hj1_ne_fi, ite_eq_right hj1_ne_fi1, ite_eq_right hj1_ne_b]
+              exact hu_pairs j hj_lt
+          · simp only [tlEvenProdAuxR]
+            refine coeffLCR_bindLCR_onePlusTLR_pos_step (2 * m + 1) hi hv_le hnn_m hu_pos ?_ OrdCommRing.zero_lt_one
+            apply List.mem_cons_of_mem
+            rw [tlGenR_none_some (2 * m + 1) hi v u b hp1 hp2]
+            exact List.mem_cons_self
+      | some a =>
+        cases hp2 : u.partner fi1 with
+        | none =>
+          let u' := rewireRightDefect u fi a hi hp1 hp2
+          refine ⟨u', by rw [defectCount_rewireRightDefect, hu_def], ?_, ?_⟩
+          · intro j hj
+            by_cases hjm : j = m
+            · subst hjm; dsimp only [u', rewireRightDefect]; rw [ite_eq_left rfl]
+            · have hj_lt : j < m := by omega
+              have hjl1 : 2 * j + 1 < 2 * Ly + 1 := by omega
+              have hj1_ne_fi : (⟨2 * j + 1, hjl1⟩ : Fin (2 * Ly + 1)) ≠ fi := fun h => by
+                have := congrArg Fin.val h; dsimp [fi] at this; omega
+              have hj1_ne_fi1 : (⟨2 * j + 1, hjl1⟩ : Fin (2 * Ly + 1)) ≠ fi1 := fun h => by
+                have := congrArg Fin.val h; dsimp [fi1] at this; omega
+              have hj1_ne_a : (⟨2 * j + 1, hjl1⟩ : Fin (2 * Ly + 1)) ≠ a := fun h => by
+                have hp_prev := hu_pairs j hj_lt
+                rw [h, u.symm fi a hp1] at hp_prev
+                have := congrArg Fin.val (Option.some.inj hp_prev); dsimp [fi] at this; omega
+              dsimp only [u', rewireRightDefect]
+              rw [ite_eq_right hj1_ne_fi, ite_eq_right hj1_ne_fi1, ite_eq_right hj1_ne_a]
+              exact hu_pairs j hj_lt
+          · simp only [tlEvenProdAuxR]
+            refine coeffLCR_bindLCR_onePlusTLR_pos_step (2 * m + 1) hi hv_le hnn_m hu_pos ?_ OrdCommRing.zero_lt_one
+            apply List.mem_cons_of_mem
+            rw [tlGenR_some_none (2 * m + 1) hi v u a hp1 hp2]
+            exact List.mem_cons_self
+        | some b =>
+          by_cases heq : a = fi1
+          · refine ⟨u, hu_def, ?_, ?_⟩
+            · intro j hj
+              by_cases hjm : j = m
+              · subst hjm; rw [heq] at hp1; exact hp1
+              · exact hu_pairs j (by omega)
+            · simp only [tlEvenProdAuxR]
+              refine coeffLCR_bindLCR_onePlusTLR_pos_step (2 * m + 1) hi hv_le hnn_m hu_pos ?_ hv
+              apply List.mem_cons_of_mem
+              rw [tlGenR_some_some_eq (2 * m + 1) hi v u a b hp1 hp2 heq]
+              exact List.mem_cons_self
+          · let u' := rewireTwoArcs u fi a b hi hp1 hp2 heq
+            refine ⟨u', by rw [defectCount_rewireTwoArcs, hu_def], ?_, ?_⟩
+            · intro j hj
+              by_cases hjm : j = m
+              · subst hjm; dsimp only [u', rewireTwoArcs]; rw [ite_eq_left rfl]
+              · have hj_lt : j < m := by omega
+                have hjl1 : 2 * j + 1 < 2 * Ly + 1 := by omega
+                have hj1_ne_fi : (⟨2 * j + 1, hjl1⟩ : Fin (2 * Ly + 1)) ≠ fi := fun h => by
+                  have := congrArg Fin.val h; dsimp [fi] at this; omega
+                have hj1_ne_fi1 : (⟨2 * j + 1, hjl1⟩ : Fin (2 * Ly + 1)) ≠ fi1 := fun h => by
+                  have := congrArg Fin.val h; dsimp [fi1] at this; omega
+                have hj1_ne_a : (⟨2 * j + 1, hjl1⟩ : Fin (2 * Ly + 1)) ≠ a := fun h => by
+                  have hp_prev := hu_pairs j hj_lt
+                  rw [h, u.symm fi a hp1] at hp_prev
+                  have := congrArg Fin.val (Option.some.inj hp_prev); dsimp [fi] at this; omega
+                have hj1_ne_b : (⟨2 * j + 1, hjl1⟩ : Fin (2 * Ly + 1)) ≠ b := fun h => by
+                  have hp_prev := hu_pairs j hj_lt
+                  rw [h, u.symm fi1 b hp2] at hp_prev
+                  have := congrArg Fin.val (Option.some.inj hp_prev); dsimp [fi1] at this; omega
+                dsimp only [u', rewireTwoArcs]
+                rw [ite_eq_right hj1_ne_fi, ite_eq_right hj1_ne_fi1, ite_eq_right hj1_ne_a, ite_eq_right hj1_ne_b]
+                exact hu_pairs j hj_lt
+            · simp only [tlEvenProdAuxR]
+              refine coeffLCR_bindLCR_onePlusTLR_pos_step (2 * m + 1) hi hv_le hnn_m hu_pos ?_ OrdCommRing.zero_lt_one
+              apply List.mem_cons_of_mem
+              rw [tlGenR_some_some_ne (2 * m + 1) hi v u a b hp1 hp2 heq]
+              exact List.mem_cons_self
+  rcases hbuild Ly (Nat.le_refl Ly) with ⟨u, hu_def, hu_pairs, hu_pos⟩
+  have hu_eq : u = flatState Ly := by
+    apply LinkState.ext; funext k
+    have hnz_some : ∀ r : Fin (2 * Ly + 1), r.val ≠ 0 →
+        u.partner r = (flatState Ly).partner r := fun r hr0 => by
+      have hrlt := r.isLt
+      by_cases hodd : r.val % 2 = 1
+      · have hj : r.val / 2 < Ly := by omega
+        have h2j1 : 2 * (r.val / 2) + 1 < 2 * Ly + 1 := by omega
+        have hr_eq : r = ⟨2 * (r.val / 2) + 1, h2j1⟩ := Fin.ext (by dsimp; omega)
+        rw [hr_eq, hu_pairs (r.val / 2) hj]
+        have h2nz : (⟨2 * (r.val / 2) + 1, h2j1⟩ : Fin (2 * Ly + 1)).val ≠ 0 := by dsimp; omega
+        have h2mod : (⟨2 * (r.val / 2) + 1, h2j1⟩ : Fin (2 * Ly + 1)).val % 2 = 1 := by dsimp; omega
+        rw [flatState_partner_odd Ly _ h2nz h2mod]
+      · have heven : r.val ≥ 2 := by omega
+        have hj : (r.val - 2) / 2 < Ly := by omega
+        have hpair_odd := hu_pairs ((r.val - 2) / 2) hj
+        have h2j2 : 2 * ((r.val - 2) / 2) + 2 < 2 * Ly + 1 := by omega
+        have hr_eq : r = ⟨2 * ((r.val - 2) / 2) + 2, h2j2⟩ := Fin.ext (by dsimp; omega)
+        have hsym := u.symm _ _ hpair_odd
+        rw [← hr_eq] at hsym
+        rw [hsym, flatState_partner_even Ly r hr0 hodd]
+        exact congrArg some (Fin.ext (by dsimp; omega))
+    by_cases hk0 : k.val = 0
+    · have hk : k = ⟨0, Nat.zero_lt_succ _⟩ := Fin.ext hk0
+      rw [hk, flatState_partner_zero Ly ⟨0, Nat.zero_lt_succ _⟩ rfl]
+      cases h0 : u.partner ⟨0, Nat.zero_lt_succ _⟩ with
+      | none => rfl
+      | some w =>
+        exfalso
+        have hw0 : w.val ≠ 0 := fun hwz => by
+          have := u.irrefl ⟨0, Nat.zero_lt_succ _⟩
+          have hw0_fin : w = ⟨0, Nat.zero_lt_succ _⟩ := Fin.ext hwz
+          rw [hw0_fin] at h0; exact this h0
+        have hw_match := hnz_some w hw0
+        have hw_sym := u.symm _ _ h0
+        rw [hw_sym] at hw_match
+        dsimp [flatState] at hw_match
+        by_cases hwodd : w.val % 2 = 1
+        · simp [hw0, hwodd] at hw_match
+        · simp [hw0, hwodd] at hw_match
+          omega
+    · exact hnz_some k hk0
+  rw [← hu_eq]
+  exact hu_pos
+
+def natSum : List Nat → Nat
+  | [] => 0
+  | x :: xs => x + natSum xs
+
+private theorem natSum_map_le {α : Type} (l : List α) (f g : α → Nat) (h : ∀ a ∈ l, f a ≤ g a) :
+    natSum (l.map f) ≤ natSum (l.map g) := by
+  induction l with
+  | nil => simp [natSum]
+  | cons a tl ih =>
+    simp only [List.map_cons, natSum]
+    have ha := h a List.mem_cons_self
+    have htl := ih (fun x hx => h x (List.mem_cons_of_mem a hx))
+    omega
+
+private theorem natSum_map_lt_of_exists {α : Type} (l : List α) (f g : α → Nat)
+    (h : ∀ a ∈ l, f a ≤ g a) (hex : ∃ a ∈ l, f a < g a) :
+    natSum (l.map f) < natSum (l.map g) := by
+  induction l with
+  | nil => rcases hex with ⟨_, h, _⟩; cases h
+  | cons a tl ih =>
+    simp only [List.map_cons, natSum]
+    rcases hex with ⟨q, hq, hq_lt⟩
+    cases hq with
+    | head =>
+      have htl := natSum_map_le tl f g (fun x hx => h x (List.mem_cons_of_mem a hx))
+      omega
+    | tail _ hqtl =>
+      have ha := h a List.mem_cons_self
+      have htl := ih (fun x hx => h x (List.mem_cons_of_mem a hx)) ⟨q, hqtl, hq_lt⟩
+      omega
+
+private theorem natSum_map_add {α : Type} (l : List α) (f g : α → Nat) :
+    natSum (l.map (fun x => f x + g x)) = natSum (l.map f) + natSum (l.map g) := by
+  induction l with
+  | nil => rfl
+  | cons a tl ih => simp only [List.map_cons, natSum, ih]; omega
+
+private theorem natSum_map_le_const {α : Type} (l : List α) (f : α → Nat) (B : Nat) (h : ∀ a ∈ l, f a ≤ B) :
+    natSum (l.map f) ≤ l.length * B := by
+  induction l with
+  | nil => simp [natSum]
+  | cons a tl ih =>
+    simp only [List.map_cons, natSum, List.length_cons, Nat.succ_mul]
+    have ha := h a List.mem_cons_self
+    have htl := ih (fun x hx => h x (List.mem_cons_of_mem a hx))
+    omega
+
+def arcSpanTerm {N : Nat} (s : LinkState N) (k : Fin N) : Nat :=
+  match s.partner k with
+  | some j => if k.val < j.val then j.val - k.val - 1 else 0
+  | none => 0
+
+def defectPosTerm {N : Nat} (s : LinkState N) (k : Fin N) : Nat :=
+  match s.partner k with
+  | none => k.val
+  | some _ => 0
+
+def arcSpanSum {N : Nat} (s : LinkState N) : Nat :=
+  natSum ((List.finRange N).map (arcSpanTerm s))
+
+def defectPosSum {N : Nat} (s : LinkState N) : Nat :=
+  natSum ((List.finRange N).map (defectPosTerm s))
+
+private theorem arcSpanSum_add_defectPosSum_le (Ly : Nat) (s : LinkState (2 * Ly + 1)) :
+    arcSpanSum s + defectPosSum s ≤ (2 * Ly + 1) * (2 * Ly + 1) := by
+  unfold arcSpanSum defectPosSum
+  rw [← natSum_map_add]
+  have hlen : (2 * Ly + 1) * (2 * Ly + 1) = (List.finRange (2 * Ly + 1)).length * (2 * Ly + 1) := by
+    rw [List.length_finRange]
+  rw [hlen]
+  apply natSum_map_le_const
+  intro k _
+  have hk := k.isLt
+  dsimp only [arcSpanTerm, defectPosTerm]
+  cases hp : s.partner k with
+  | none => simp
+  | some j =>
+    have hj := j.isLt
+    by_cases hkj : k.val < j.val
+    · simp [hkj]; omega
+    · simp [hkj]
+
+private theorem natSum_map_split_one {α : Type} [DecidableEq α] (f : α → Nat) (x₀ : α) :
+    ∀ l : List α, l.Nodup → x₀ ∈ l →
+      natSum (l.map f) = f x₀ + natSum (l.map (fun k => if k = x₀ then 0 else f k))
+  | [], _, hx => by cases hx
+  | a :: tl, hnd, hx => by
+    rw [List.nodup_cons] at hnd
+    simp only [List.map_cons, natSum]
+    by_cases ha : a = x₀
+    · subst ha
+      have htl_eq : tl.map (fun k => if k = a then 0 else f k) = tl.map f :=
+        List.map_congr_left fun k hk => by
+          have hka : k ≠ a := fun h => hnd.1 (h ▸ hk)
+          rw [ite_eq_right hka]
+      rw [ite_eq_left rfl, htl_eq]; omega
+    · have hxtl : x₀ ∈ tl := by cases hx with | head => exact absurd rfl ha | tail _ h => exact h
+      have ih := natSum_map_split_one f x₀ tl hnd.2 hxtl
+      rw [ite_eq_right ha, ih]; omega
+
+private theorem natSum_map_split_two {α : Type} [DecidableEq α] (f : α → Nat) (x₀ x₁ : α)
+    (hne : x₀ ≠ x₁) (l : List α) (hnd : l.Nodup) (hx0 : x₀ ∈ l) (hx1 : x₁ ∈ l) :
+    natSum (l.map f) = f x₀ + f x₁ +
+      natSum (l.map (fun k => if k = x₀ then 0 else if k = x₁ then 0 else f k)) := by
+  have h1 := natSum_map_split_one f x₀ l hnd hx0
+  have h2 := natSum_map_split_one (fun k => if k = x₀ then 0 else f k) x₁ l hnd hx1
+  rw [ite_eq_right hne.symm] at h2
+  have hcongr : l.map (fun k => if k = x₁ then 0 else if k = x₀ then 0 else f k) =
+      l.map (fun k => if k = x₀ then 0 else if k = x₁ then 0 else f k) := by
+    refine List.map_congr_left fun k _ => ?_
+    by_cases hk0 : k = x₀ <;> by_cases hk1 : k = x₁ <;> simp [hk0, hk1]
+  rw [h2, hcongr] at h1
+  omega
+
+private theorem arcSpanSum_eq_zero_iff {N : Nat} (s : LinkState N) :
+    arcSpanSum s = 0 ↔ ∀ a b : Fin N, s.partner a = some b → a.val < b.val → b.val = a.val + 1 := by
+  unfold arcSpanSum
+  have hz : ∀ (l : List (Fin N)) (f : Fin N → Nat), natSum (l.map f) = 0 ↔ ∀ x ∈ l, f x = 0 := by
+    intro l f; induction l with
+    | nil => simp [natSum]
+    | cons a tl ih => simp [natSum, ih]
+  rw [hz]
+  constructor
+  · intro h a b hab hlt
+    have ha0 := h a (List.mem_finRange a)
+    dsimp only [arcSpanTerm] at ha0
+    rw [hab] at ha0; dsimp only at ha0; rw [ite_eq_left hlt] at ha0; omega
+  · intro h x _
+    dsimp only [arcSpanTerm]
+    cases hp : s.partner x with
+    | none => rfl
+    | some j =>
+      dsimp only
+      by_cases hxj : x.val < j.val
+      · rw [ite_eq_left hxj]; have := h x j hp hxj; omega
+      · rw [ite_eq_right hxj]
+
+private theorem exists_min_nonunit_arc {N : Nat} (s : LinkState N)
+    (hne : ∃ a b : Fin N, s.partner a = some b ∧ a.val + 1 < b.val) :
+    ∃ a₀ b₀ : Fin N, s.partner a₀ = some b₀ ∧ a₀.val + 1 < b₀.val ∧
+      ∀ a b : Fin N, s.partner a = some b → a.val + 1 < b.val → b₀.val - a₀.val ≤ b.val - a.val := by
+  have hwell : ∀ m : Nat, ∀ a b : Fin N, s.partner a = some b → a.val + 1 < b.val → b.val - a.val = m →
+      ∃ a₀ b₀ : Fin N, s.partner a₀ = some b₀ ∧ a₀.val + 1 < b₀.val ∧
+        ∀ a' b' : Fin N, s.partner a' = some b' → a'.val + 1 < b'.val → b₀.val - a₀.val ≤ b'.val - a'.val := by
+    intro m
+    induction m using Nat.strongRecOn with
+    | ind m ih =>
+      intro a b hab hlt hm
+      by_cases hmin : ∀ a' b' : Fin N, s.partner a' = some b' → a'.val + 1 < b'.val → b.val - a.val ≤ b'.val - a'.val
+      · exact ⟨a, b, hab, hlt, hmin⟩
+      · have hex : ∃ a' : Fin N, ∃ b' : Fin N, s.partner a' = some b' ∧ a'.val + 1 < b'.val ∧ b'.val - a'.val < b.val - a.val := by
+          apply Classical.byContradiction
+          intro hno
+          apply hmin
+          intro a' b' ha' hlt'
+          exact Classical.byContradiction fun hgt => hno ⟨a', b', ha', hlt', by omega⟩
+        rcases hex with ⟨a', b', ha', hlt', hsmall⟩
+        exact ih (b'.val - a'.val) (hm ▸ hsmall) a' b' ha' hlt' rfl
+  rcases hne with ⟨a, b, hab, hlt⟩
+  exact hwell (b.val - a.val) a b hab hlt rfl
+
+private theorem flatState_step_defect_shift {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (t : LinkState (2 * Ly + 1)) (ht_def : defectCount t = 1)
+    (hall_unit : ∀ a b : Fin (2 * Ly + 1), t.partner a = some b → a.val < b.val → b.val = a.val + 1)
+    (d : Fin (2 * Ly + 1)) (hd_none : t.partner d = none) (hd_pos : 0 < d.val) :
+    ∃ u : LinkState (2 * Ly + 1),
+      defectCount u = 1 ∧ arcSpanSum u + defectPosSum u < arcSpanSum t + defectPosSum t ∧
+      𝟎 ≺ TMatEntry Ly v t u := by
+  have hd_lt := d.isLt
+  let p : Fin (2 * Ly + 1) := ⟨d.val - 1, by omega⟩
+  have hp_ne_d : p ≠ d := fun h => by have := congrArg Fin.val h; dsimp [p] at this; omega
+  cases hpp : t.partner p with
+  | none => exact absurd (defect_unique_of_eq_one t ht_def hpp hd_none) hp_ne_d
+  | some q =>
+    have hlt_pq : q.val < p.val := by
+      rcases Nat.lt_trichotomy p.val q.val with h1 | h2 | h3
+      · have hunit := hall_unit p q hpp h1
+        have hqd : q = d := Fin.ext (by dsimp [p] at hunit; omega)
+        have hsym := t.symm p q hpp
+        rw [hqd, hd_none] at hsym; cases hsym
+      · exact absurd (Fin.ext h2) (fun h => t.irrefl p (h ▸ hpp))
+      · exact h3
+    have hq_unit := hall_unit q p (t.symm p q hpp) hlt_pq
+    have hd2 : 2 ≤ d.val := by dsimp [p] at hlt_pq hq_unit; omega
+    let fi : Fin (2 * Ly + 1) := ⟨d.val - 2, by omega⟩
+    have hi : fi.val + 1 < 2 * Ly + 1 := by dsimp [fi]; omega
+    let fi1 : Fin (2 * Ly + 1) := ⟨fi.val + 1, hi⟩
+    have hfi1_p : fi1 = p := Fin.ext (by dsimp [fi1, p, fi]; omega)
+    have hq_fi : q = fi := Fin.ext (by dsimp [fi, p] at hq_unit ⊢; omega)
+    have htp_fi : t.partner fi = some fi1 := by rw [← hq_fi, hfi1_p]; exact t.symm p q hpp
+    have htp_fi1 : t.partner fi1 = some fi := t.symm fi fi1 htp_fi
+    have hfi_ne_fi1 : fi ≠ fi1 := fun h => by have := congrArg Fin.val h; dsimp [fi, fi1] at this; omega
+    have hfi_ne_d : fi ≠ d := fun h => by have := congrArg Fin.val h; dsimp [fi] at this; omega
+    have hfi1_ne_d : fi1 ≠ d := fun h => by have := congrArg Fin.val h; dsimp [fi1, fi] at this; omega
+    let u_partner : Fin (2 * Ly + 1) → Option (Fin (2 * Ly + 1)) := fun k =>
+      if k = fi then none
+      else if k = fi1 then some d
+      else if k = d then some fi1
+      else t.partner k
+    have hconsec1 : fi1.val = fi.val + 1 := rfl
+    have hconsec2 : d.val = fi1.val + 1 := by dsimp [fi1, fi]; omega
+    let u : LinkState (2 * Ly + 1) := {
+      partner := u_partner
+      irrefl := fun x h => by
+        dsimp only [u_partner] at h
+        by_cases h1 : x = fi
+        · rw [ite_eq_left h1] at h; cases h
+        · by_cases h2 : x = fi1
+          · rw [ite_eq_right h1, ite_eq_left h2, h2] at h; exact hfi1_ne_d (Option.some.inj h).symm
+          · by_cases h3 : x = d
+            · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_left h3, h3] at h; exact hfi1_ne_d (Option.some.inj h)
+            · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h3] at h; exact t.irrefl x h
+      symm := fun x y h => by
+        dsimp only [u_partner] at h ⊢
+        by_cases h1 : x = fi
+        · rw [ite_eq_left h1] at h; cases h
+        · by_cases h2 : x = fi1
+          · rw [ite_eq_right h1, ite_eq_left h2] at h; cases h
+            rw [ite_eq_right hfi_ne_d.symm, ite_eq_right hfi1_ne_d.symm, ite_eq_left rfl, h2]
+          · by_cases h3 : x = d
+            · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_left h3] at h; cases h
+              rw [ite_eq_right hfi_ne_fi1.symm, ite_eq_left rfl, h3]
+            · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h3] at h
+              have hy1 : y ≠ fi := fun hy => by
+                have := t.symm x y h; rw [hy, htp_fi] at this; exact h2 (Option.some.inj this).symm
+              have hy2 : y ≠ fi1 := fun hy => by
+                have := t.symm x y h; rw [hy, htp_fi1] at this; exact h1 (Option.some.inj this).symm
+              have hy3 : y ≠ d := fun hy => by
+                have := t.symm x y h; rw [hy, hd_none] at this; cases this
+              rw [ite_eq_right hy1, ite_eq_right hy2, ite_eq_right hy3]
+              exact t.symm x y h
+      noncross := fun x y c d' hxy _ hxc hcy => by
+        exfalso
+        dsimp only [u_partner] at hxy
+        by_cases h1 : x = fi
+        · rw [ite_eq_left h1] at hxy; cases hxy
+        · by_cases h2 : x = fi1
+          · rw [ite_eq_right h1, ite_eq_left h2] at hxy; cases hxy; omega
+          · by_cases h3 : x = d
+            · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_left h3] at hxy; cases hxy; omega
+            · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h3] at hxy
+              rcases Nat.lt_trichotomy x.val y.val with hlt | heq | hgt
+              · have := hall_unit x y hxy hlt; omega
+              · exact t.irrefl x (Fin.ext heq ▸ hxy)
+              · omega
+      unshaded := fun x y c hxy hxc hcy => by
+        exfalso
+        dsimp only [u_partner] at hxy
+        by_cases h1 : x = fi
+        · rw [ite_eq_left h1] at hxy; cases hxy
+        · by_cases h2 : x = fi1
+          · rw [ite_eq_right h1, ite_eq_left h2] at hxy; cases hxy; omega
+          · by_cases h3 : x = d
+            · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_left h3] at hxy; cases hxy; omega
+            · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h3] at hxy
+              rcases Nat.lt_trichotomy x.val y.val with hlt | heq | hgt
+              · have := hall_unit x y hxy hlt; omega
+              · exact t.irrefl x (Fin.ext heq ▸ hxy)
+              · omega
+    }
+    have hu_none : ∀ k : Fin (2 * Ly + 1), decide (u.partner k = none) = decide (k = fi) := fun k => by
+      have huk_iff : u.partner k = none ↔ k = fi := by
+        dsimp only [u, u_partner]
+        by_cases h1 : k = fi
+        · rw [ite_eq_left h1]; exact ⟨fun _ => h1, fun _ => rfl⟩
+        · rw [ite_eq_right h1]
+          by_cases h2 : k = fi1
+          · rw [ite_eq_left h2]; exact ⟨fun hn => (by cases hn), fun hk => absurd hk h1⟩
+          · rw [ite_eq_right h2]
+            by_cases h3 : k = d
+            · rw [ite_eq_left h3]; exact ⟨fun hn => (by cases hn), fun hk => absurd hk h1⟩
+            · rw [ite_eq_right h3]
+              exact ⟨fun hkn => absurd (defect_unique_of_eq_one t ht_def hkn hd_none) h3, fun hk => absurd hk h1⟩
+      by_cases hk : k = fi
+      · rw [decide_eq_true (huk_iff.mpr hk), decide_eq_true hk]
+      · rw [decide_eq_false (mt huk_iff.mp hk), decide_eq_false hk]
+    have hu_def : defectCount u = 1 := by
+      unfold defectCount
+      rw [countP_congr_bool _ (fun k => decide (k = fi)) _ (fun k _ => hu_none k)]
+      have h1 : ∀ l : List (Fin (2 * Ly + 1)), l.Nodup → fi ∈ l → l.countP (fun k => decide (k = fi)) = 1 := by
+        intro l hnd hd; induction l with
+        | nil => cases hd
+        | cons a rest ih =>
+          rw [List.nodup_cons] at hnd; simp only [List.countP_cons]
+          by_cases ha : a = fi
+          · rw [ha]
+            have h0 : rest.countP (fun k => decide (k = fi)) = 0 := by
+              rw [List.countP_eq_zero]; intro x hx heq
+              have hxf := decide_eq_true_iff.mp heq
+              rw [hxf, ← ha] at hx
+              exact hnd.1 hx
+            rw [ite_eq_left (decide_eq_true rfl), h0]
+          · have hr : fi ∈ rest := by cases hd with | head => exact absurd rfl ha | tail _ h => exact h
+            rw [ite_eq_right (by rw [decide_eq_false ha]; exact Bool.false_ne_true)]; exact ih hnd.2 hr
+      exact h1 (List.finRange (2 * Ly + 1)) (List.nodup_finRange _) (List.mem_finRange _)
+    have hu_span : arcSpanSum u = 0 := by
+      rw [arcSpanSum_eq_zero_iff]
+      intro a b hab hlt
+      dsimp only [u, u_partner] at hab
+      by_cases h1 : a = fi
+      · rw [ite_eq_left h1] at hab; cases hab
+      · by_cases h2 : a = fi1
+        · rw [ite_eq_right h1, ite_eq_left h2] at hab; cases hab; omega
+        · by_cases h3 : a = d
+          · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_left h3] at hab; cases hab; omega
+          · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h3] at hab; exact hall_unit a b hab hlt
+    have ht_span : arcSpanSum t = 0 := (arcSpanSum_eq_zero_iff t).mpr hall_unit
+    have hu_dpos : defectPosSum u + 2 = defectPosSum t := by
+      unfold defectPosSum
+      let Fu : Fin (2 * Ly + 1) → Nat := defectPosTerm u
+      let Ft : Fin (2 * Ly + 1) → Nat := defectPosTerm t
+      have hsu := natSum_map_split_one Fu fi (List.finRange (2 * Ly + 1)) (List.nodup_finRange _) (List.mem_finRange _)
+      have hst := natSum_map_split_one Ft d (List.finRange (2 * Ly + 1)) (List.nodup_finRange _) (List.mem_finRange _)
+      have hFu0 : ∀ k, (if k = fi then 0 else Fu k) = 0 := fun k => by
+        by_cases h : k = fi
+        · rw [ite_eq_left h]
+        · rw [ite_eq_right h]; dsimp only [Fu, defectPosTerm]
+          have : u.partner k ≠ none := fun hn => h (by
+            have hd' := hu_none k; rw [hn] at hd'; exact decide_eq_true_iff.mp (by simpa using hd'))
+          cases hp : u.partner k with | none => exact absurd hp this | some _ => rfl
+      have hFt0 : ∀ k, (if k = d then 0 else Ft k) = 0 := fun k => by
+        by_cases h : k = d
+        · rw [ite_eq_left h]
+        · rw [ite_eq_right h]; dsimp only [Ft, defectPosTerm]
+          cases hp : t.partner k with
+          | none => exact absurd (defect_unique_of_eq_one t ht_def hp hd_none) h
+          | some _ => rfl
+      have hz : ∀ (f : Fin (2 * Ly + 1) → Nat), (∀ k, f k = 0) →
+          natSum ((List.finRange (2 * Ly + 1)).map f) = 0 := fun f hf => by
+        generalize List.finRange (2 * Ly + 1) = l
+        induction l with | nil => rfl | cons _ tl ih => simp [natSum, hf _, ih]
+      have hFufi : Fu fi = fi.val := by
+        have : u.partner fi = none := by dsimp only [u, u_partner]; rw [ite_eq_left rfl]
+        dsimp only [Fu, defectPosTerm]; rw [this]
+      have hFtd : Ft d = d.val := by dsimp only [Ft, defectPosTerm]; rw [hd_none]
+      have hgoal : natSum ((List.finRange (2 * Ly + 1)).map Fu) + 2 =
+          natSum ((List.finRange (2 * Ly + 1)).map Ft) := by
+        rw [hsu, hst, hz _ hFu0, hz _ hFt0, hFufi, hFtd]; dsimp [fi]; omega
+      exact hgoal
+    have hu_step : (𝟏, t) ∈ tlGenR (R := R) fi.val hi v u := by
+      have hu_fi : u.partner fi = none := by dsimp only [u, u_partner]; rw [ite_eq_left rfl]
+      have hu_fi1 : u.partner fi1 = some d := by
+        dsimp only [u, u_partner]; rw [ite_eq_right hfi_ne_fi1.symm, ite_eq_left rfl]
+      rw [tlGenR_none_some fi.val hi v u d hu_fi hu_fi1]
+      have ht_eq : t = rewireLeftDefect u fi d hi hu_fi hu_fi1 := by
+        apply LinkState.ext; funext k
+        dsimp only [rewireLeftDefect, u, u_partner]
+        by_cases h1 : k = fi
+        · rw [ite_eq_left h1, h1, htp_fi]
+        · by_cases h2 : k = fi1
+          · rw [ite_eq_right h1, ite_eq_left h2, h2, htp_fi1]
+          · by_cases h3 : k = d
+            · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_left h3, h3, hd_none]
+            · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h3,
+                  ite_eq_right h1, ite_eq_right h2, ite_eq_right h3]
+      rw [← ht_eq]; exact List.mem_cons_self
+    refine ⟨u, hu_def, ?_, coeffLCR_transferMatR_of_tlGen hv fi.val hi u t hu_step⟩
+    omega
+
+private theorem flatState_step_un_nest {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (t : LinkState (2 * Ly + 1)) (ht_def : defectCount t = 1)
+    (hne : ∃ a b : Fin (2 * Ly + 1), t.partner a = some b ∧ a.val + 1 < b.val) :
+    ∃ u : LinkState (2 * Ly + 1),
+      defectCount u = 1 ∧ arcSpanSum u + defectPosSum u < arcSpanSum t + defectPosSum t ∧
+      𝟎 ≺ TMatEntry Ly v t u := by
+  rcases exists_min_nonunit_arc t hne with ⟨a₀, b₀, ha0_b0, hspan_gt, hmin⟩
+  have hb0_lt := b₀.isLt
+  let fi : Fin (2 * Ly + 1) := ⟨a₀.val + 1, by omega⟩
+  have hi : fi.val + 1 < 2 * Ly + 1 := by dsimp [fi]; omega
+  have ha0_lt_fi : a₀.val < fi.val := by dsimp [fi]; omega
+  have hfi_lt_b0 : fi.val < b₀.val := by dsimp [fi]; omega
+  have hfi_ne_none : t.partner fi ≠ none := t.unshaded a₀ b₀ fi ha0_b0 ha0_lt_fi hfi_lt_b0
+  cases hfi_pair : t.partner fi with
+  | none => exact absurd hfi_pair hfi_ne_none
+  | some fi1_actual =>
+    have hnc := t.noncross a₀ b₀ fi fi1_actual ha0_b0 hfi_pair ha0_lt_fi hfi_lt_b0
+    have hfi_lt_fi1 : fi.val < fi1_actual.val := by
+      rcases Nat.lt_trichotomy fi.val fi1_actual.val with h1 | h2 | h3
+      · exact h1
+      · exact absurd (Fin.ext h2.symm) (fun h => t.irrefl fi (h ▸ hfi_pair))
+      · dsimp [fi] at h3; omega
+    have hfi1_eq : fi1_actual = ⟨fi.val + 1, hi⟩ := by
+      by_cases hgt1 : fi.val + 1 < fi1_actual.val
+      · have hle_span := hmin fi fi1_actual hfi_pair hgt1
+        dsimp [fi] at hle_span; omega
+      · have := hfi_lt_fi1; exact Fin.ext (by dsimp; omega)
+    let fi1 : Fin (2 * Ly + 1) := ⟨fi.val + 1, hi⟩
+    have htp_fi : t.partner fi = some fi1 := by dsimp only [fi1]; rw [← hfi1_eq]; exact hfi_pair
+    have htp_fi1 : t.partner fi1 = some fi := t.symm fi fi1 htp_fi
+    have htp_b0 : t.partner b₀ = some a₀ := t.symm a₀ b₀ ha0_b0
+    have ha0_lt_fi1 : a₀.val < fi1.val := by dsimp [fi1, fi]; omega
+    have hfi1_lt_b0 : fi1.val < b₀.val := by
+      have h1 := congrArg Fin.val hfi1_eq
+      have h2 := hnc.2
+      dsimp [fi1] at h1 ⊢
+      omega
+    have hne_a0_fi : a₀ ≠ fi := Fin.ne_of_lt ha0_lt_fi
+    have hne_a0_fi1 : a₀ ≠ fi1 := Fin.ne_of_lt ha0_lt_fi1
+    have hne_a0_b0 : a₀ ≠ b₀ := Fin.ne_of_lt (Nat.lt_trans ha0_lt_fi hfi_lt_b0)
+    have hne_fi_fi1 : fi ≠ fi1 := Fin.ne_of_lt (by dsimp [fi1]; omega)
+    have hne_fi_b0 : fi ≠ b₀ := Fin.ne_of_lt hfi_lt_b0
+    have hne_fi1_b0 : fi1 ≠ b₀ := Fin.ne_of_lt hfi1_lt_b0
+    let u_partner : Fin (2 * Ly + 1) → Option (Fin (2 * Ly + 1)) := fun k =>
+      if k = a₀ then some fi
+      else if k = fi then some a₀
+      else if k = fi1 then some b₀
+      else if k = b₀ then some fi1
+      else t.partner k
+    have hout_pres : ∀ x y : Fin (2 * Ly + 1), x ≠ a₀ → x ≠ fi → x ≠ fi1 → x ≠ b₀ →
+        t.partner x = some y → y ≠ a₀ ∧ y ≠ fi ∧ y ≠ fi1 ∧ y ≠ b₀ := by
+      intro x y hx1 hx2 hx3 hx4 hxy
+      have hsy := t.symm x y hxy
+      refine ⟨fun h => hx4 ?_, fun h => hx3 ?_, fun h => hx2 ?_, fun h => hx1 ?_⟩
+      · rw [h, ha0_b0] at hsy; exact (Option.some.inj hsy).symm
+      · rw [h, htp_fi] at hsy; exact (Option.some.inj hsy).symm
+      · rw [h, htp_fi1] at hsy; exact (Option.some.inj hsy).symm
+      · rw [h, htp_b0] at hsy; exact (Option.some.inj hsy).symm
+    have hu_none_iff : ∀ k : Fin (2 * Ly + 1), u_partner k = none ↔ t.partner k = none := by
+      intro k; dsimp only [u_partner]
+      by_cases h1 : k = a₀
+      · rw [ite_eq_left h1, h1, ha0_b0]; simp
+      · by_cases h2 : k = fi
+        · rw [ite_eq_right h1, ite_eq_left h2, h2, htp_fi]; simp
+        · by_cases h3 : k = fi1
+          · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_left h3, h3, htp_fi1]; simp
+          · by_cases h4 : k = b₀
+            · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, ite_eq_left h4, h4, htp_b0]; simp
+            · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, ite_eq_right h4]
+    let u : LinkState (2 * Ly + 1) := {
+      partner := u_partner
+      irrefl := fun x h => by
+        dsimp only [u_partner] at h
+        by_cases h1 : x = a₀
+        · rw [ite_eq_left h1, h1] at h; exact hne_a0_fi.symm (Option.some.inj h)
+        · by_cases h2 : x = fi
+          · rw [ite_eq_right h1, ite_eq_left h2, h2] at h; exact hne_a0_fi (Option.some.inj h)
+          · by_cases h3 : x = fi1
+            · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_left h3, h3] at h; exact hne_fi1_b0.symm (Option.some.inj h)
+            · by_cases h4 : x = b₀
+              · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, ite_eq_left h4, h4] at h
+                exact hne_fi1_b0 (Option.some.inj h)
+              · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, ite_eq_right h4] at h
+                exact t.irrefl x h
+      symm := fun x y h => by
+        dsimp only [u_partner] at h ⊢
+        by_cases h1 : x = a₀
+        · rw [ite_eq_left h1] at h; cases h
+          rw [ite_eq_right hne_a0_fi.symm, ite_eq_left rfl, h1]
+        · by_cases h2 : x = fi
+          · rw [ite_eq_right h1, ite_eq_left h2] at h; cases h
+            rw [ite_eq_left rfl, h2]
+          · by_cases h3 : x = fi1
+            · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_left h3] at h; cases h
+              rw [ite_eq_right hne_a0_b0.symm, ite_eq_right hne_fi_b0.symm, ite_eq_right hne_fi1_b0.symm,
+                  ite_eq_left rfl, h3]
+            · by_cases h4 : x = b₀
+              · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, ite_eq_left h4] at h; cases h
+                rw [ite_eq_right hne_a0_fi1.symm, ite_eq_right hne_fi_fi1.symm, ite_eq_left rfl, h4]
+              · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, ite_eq_right h4] at h
+                have ⟨hy1, hy2, hy3, hy4⟩ := hout_pres x y h1 h2 h3 h4 h
+                rw [ite_eq_right hy1, ite_eq_right hy2, ite_eq_right hy3, ite_eq_right hy4]
+                exact t.symm x y h
+      noncross := fun x y c d' hxy hcd hxc hcy => by
+        dsimp only [u_partner] at hxy
+        by_cases hx1 : x = a₀
+        · rw [ite_eq_left hx1] at hxy; cases hxy
+          have hxc' : a₀.val < c.val := (congrArg Fin.val hx1) ▸ hxc
+          dsimp [fi] at hxc' hcy; omega
+        · by_cases hx2 : x = fi
+          · rw [ite_eq_right hx1, ite_eq_left hx2] at hxy; cases hxy
+            have hxc' : fi.val < c.val := (congrArg Fin.val hx2) ▸ hxc
+            dsimp [fi] at hxc' hcy; omega
+          · by_cases hx3 : x = fi1
+            · rw [ite_eq_right hx1, ite_eq_right hx2, ite_eq_left hx3] at hxy; cases hxy
+              have hxc' : fi1.val < c.val := (congrArg Fin.val hx3) ▸ hxc
+              have hcn4 : c ≠ b₀ := fun h => by rw [h] at hcy; exact Nat.lt_irrefl _ hcy
+              have hcn3 : c ≠ fi1 := fun h => by rw [h] at hxc'; exact Nat.lt_irrefl _ hxc'
+              have hc_gt_a0 : a₀.val < c.val := Nat.lt_trans ha0_lt_fi1 hxc'
+              have hcn2 : c ≠ fi := fun h => by
+                have := congrArg Fin.val h; dsimp [fi, fi1] at this hxc'; omega
+              have hcn1 : c ≠ a₀ := fun h => by rw [h] at hc_gt_a0; exact Nat.lt_irrefl _ hc_gt_a0
+              dsimp only [u_partner] at hcd
+              rw [ite_eq_right hcn1, ite_eq_right hcn2, ite_eq_right hcn3, ite_eq_right hcn4] at hcd
+              have ht_nc := t.noncross a₀ b₀ c d' ha0_b0 hcd hc_gt_a0 hcy
+              have ⟨hd1, hd2, hd3, hd4⟩ := hout_pres c d' hcn1 hcn2 hcn3 hcn4 hcd
+              have hdn2 : d'.val ≠ fi.val := fun h => hd2 (Fin.ext h)
+              have hdn3 : d'.val ≠ fi1.val := fun h => hd3 (Fin.ext h)
+              have hfi1_v : fi1.val = a₀.val + 2 := rfl
+              have hfi_v : fi.val = a₀.val + 1 := rfl
+              have hda0 := ht_nc.1
+              exact ⟨by omega, ht_nc.2⟩
+            · by_cases hx4 : x = b₀
+              · rw [ite_eq_right hx1, ite_eq_right hx2, ite_eq_right hx3, ite_eq_left hx4] at hxy
+                cases hxy; omega
+              · rw [ite_eq_right hx1, ite_eq_right hx2, ite_eq_right hx3, ite_eq_right hx4] at hxy
+                dsimp only [u_partner] at hcd
+                by_cases hc1 : c = a₀
+                · rw [ite_eq_left hc1] at hcd; cases hcd
+                  have hca : x.val < a₀.val := hc1 ▸ hxc
+                  have hay : a₀.val < y.val := hc1 ▸ hcy
+                  have hb_in := (t.noncross x y a₀ b₀ hxy ha0_b0 hca hay).2
+                  have hfi_v : fi.val = a₀.val + 1 := rfl
+                  exact ⟨by omega, Nat.lt_trans hfi_lt_b0 hb_in⟩
+                · by_cases hc2 : c = fi
+                  · rw [ite_eq_right hc1, ite_eq_left hc2] at hcd; cases hcd
+                    have hxc' : x.val < fi.val := hc2 ▸ hxc
+                    have hcy' : fi.val < y.val := hc2 ▸ hcy
+                    have ha0_in : x.val < a₀.val := by
+                      have hx_ne : x.val ≠ a₀.val := fun h => hx1 (Fin.ext h)
+                      have hfi_v : fi.val = a₀.val + 1 := rfl
+                      omega
+                    exact ⟨ha0_in, Nat.lt_trans ha0_lt_fi hcy'⟩
+                  · by_cases hc3 : c = fi1
+                    · rw [ite_eq_right hc1, ite_eq_right hc2, ite_eq_left hc3] at hcd; cases hcd
+                      have hxc' : x.val < fi1.val := hc3 ▸ hxc
+                      have hcy' : fi1.val < y.val := hc3 ▸ hcy
+                      have hfi_in := t.noncross x y fi1 fi hxy htp_fi1 hxc' hcy'
+                      have hxf : x.val < fi.val := hfi_in.1
+                      have ha0_in : x.val < a₀.val := by
+                        have hx_ne : x.val ≠ a₀.val := fun h => hx1 (Fin.ext h)
+                        have hfi_v : fi.val = a₀.val + 1 := rfl
+                        omega
+                      have hay : a₀.val < y.val := Nat.lt_trans ha0_lt_fi1 hcy'
+                      have hb_in := (t.noncross x y a₀ b₀ hxy ha0_b0 ha0_in hay).2
+                      exact ⟨Nat.lt_trans hxc' hfi1_lt_b0, hb_in⟩
+                    · by_cases hc4 : c = b₀
+                      · rw [ite_eq_right hc1, ite_eq_right hc2, ite_eq_right hc3, ite_eq_left hc4] at hcd; cases hcd
+                        have hxc' : x.val < b₀.val := hc4 ▸ hxc
+                        have hcy' : b₀.val < y.val := hc4 ▸ hcy
+                        have ha0_in := t.noncross x y b₀ a₀ hxy htp_b0 hxc' hcy'
+                        exact ⟨Nat.lt_trans ha0_in.1 ha0_lt_fi1, Nat.lt_trans hfi1_lt_b0 hcy'⟩
+                      · rw [ite_eq_right hc1, ite_eq_right hc2, ite_eq_right hc3, ite_eq_right hc4] at hcd
+                        exact t.noncross x y c d' hxy hcd hxc hcy
+      unshaded := fun x y c hxy hxc hcy => by
+        refine mt (hu_none_iff c).mp ?_
+        dsimp only [u_partner] at hxy
+        by_cases hx1 : x = a₀
+        · rw [ite_eq_left hx1] at hxy; cases hxy; dsimp [fi] at hxc hcy; omega
+        · by_cases hx2 : x = fi
+          · rw [ite_eq_right hx1, ite_eq_left hx2] at hxy; cases hxy
+            have hxc' : fi.val < c.val := hx2 ▸ hxc
+            dsimp [fi] at hxc' hcy; omega
+          · by_cases hx3 : x = fi1
+            · rw [ite_eq_right hx1, ite_eq_right hx2, ite_eq_left hx3] at hxy; cases hxy
+              have hxc' : fi1.val < c.val := hx3 ▸ hxc
+              exact t.unshaded a₀ b₀ c ha0_b0 (Nat.lt_trans ha0_lt_fi1 hxc') hcy
+            · by_cases hx4 : x = b₀
+              · rw [ite_eq_right hx1, ite_eq_right hx2, ite_eq_right hx3, ite_eq_left hx4] at hxy; cases hxy; omega
+              · rw [ite_eq_right hx1, ite_eq_right hx2, ite_eq_right hx3, ite_eq_right hx4] at hxy
+                exact t.unshaded x y c hxy hxc hcy
+    }
+    have hu_def : defectCount u = 1 := by
+      have hcongr : ∀ k : Fin (2 * Ly + 1), decide (u.partner k = none) = decide (t.partner k = none) := fun k => by
+        by_cases h1 : u.partner k = none
+        · have h2 := (hu_none_iff k).mp h1; simp [h1, h2]
+        · have h2 : t.partner k ≠ none := fun hn => h1 ((hu_none_iff k).mpr hn)
+          simp [h1, h2]
+      unfold defectCount
+      rw [countP_congr_bool _ (fun k => decide (t.partner k = none)) _ (fun k _ => hcongr k)]
+      exact ht_def
+    have hu_dpos : defectPosSum u = defectPosSum t := by
+      unfold defectPosSum
+      refine congrArg natSum (List.map_congr_left fun k _ => ?_)
+      dsimp only [defectPosTerm]
+      by_cases h1 : u.partner k = none
+      · have h2 := (hu_none_iff k).mp h1; rw [h1, h2]
+      · cases hpk : u.partner k with
+        | none => exact absurd hpk h1
+        | some _ =>
+          cases htk : t.partner k with
+          | none => exact absurd ((hu_none_iff k).mpr htk) h1
+          | some _ => rfl
+    have hu_span : arcSpanSum u + 2 = arcSpanSum t := by
+      unfold arcSpanSum
+      let F : Fin (2 * Ly + 1) → Nat := arcSpanTerm u
+      let G : Fin (2 * Ly + 1) → Nat := arcSpanTerm t
+      have hF_a0 : F a₀ = 0 := by
+        have : u.partner a₀ = some fi := by dsimp only [u, u_partner]; rw [ite_eq_left rfl]
+        dsimp only [F, arcSpanTerm]; rw [this]; dsimp only; rw [ite_eq_left ha0_lt_fi]; dsimp [fi]; omega
+      have hG_a0 : G a₀ = b₀.val - a₀.val - 1 := by
+        dsimp only [G, arcSpanTerm]; rw [ha0_b0]; dsimp only; rw [ite_eq_left (Nat.lt_trans ha0_lt_fi hfi_lt_b0)]
+      have hF_fi : F fi = 0 := by
+        have : u.partner fi = some a₀ := by
+          dsimp only [u, u_partner]; rw [ite_eq_right hne_a0_fi.symm, ite_eq_left rfl]
+        dsimp only [F, arcSpanTerm]; rw [this]; dsimp only; rw [ite_eq_right (Nat.not_lt_of_gt ha0_lt_fi)]
+      have hG_fi : G fi = 0 := by
+        dsimp only [G, arcSpanTerm]; rw [htp_fi]; dsimp only; rw [ite_eq_left (by dsimp [fi1]; omega)]; dsimp [fi1]; omega
+      have hF_fi1 : F fi1 = b₀.val - fi1.val - 1 := by
+        have : u.partner fi1 = some b₀ := by
+          dsimp only [u, u_partner]; rw [ite_eq_right hne_a0_fi1.symm, ite_eq_right hne_fi_fi1.symm, ite_eq_left rfl]
+        dsimp only [F, arcSpanTerm]; rw [this]; dsimp only; rw [ite_eq_left hfi1_lt_b0]
+      have hG_fi1 : G fi1 = 0 := by
+        dsimp only [G, arcSpanTerm]; rw [htp_fi1]; dsimp only; rw [ite_eq_right (Nat.not_lt_of_gt (by dsimp [fi1]; omega))]
+      have hF_b0 : F b₀ = 0 := by
+        have : u.partner b₀ = some fi1 := by
+          dsimp only [u, u_partner]
+          rw [ite_eq_right hne_a0_b0.symm, ite_eq_right hne_fi_b0.symm, ite_eq_right hne_fi1_b0.symm, ite_eq_left rfl]
+        dsimp only [F, arcSpanTerm]; rw [this]; dsimp only; rw [ite_eq_right (Nat.not_lt_of_gt hfi1_lt_b0)]
+      have hG_b0 : G b₀ = 0 := by
+        dsimp only [G, arcSpanTerm]; rw [htp_b0]; dsimp only; rw [ite_eq_right (Nat.not_lt_of_gt (Nat.lt_trans ha0_lt_fi hfi_lt_b0))]
+      have hrest_eq : (List.finRange (2 * Ly + 1)).map (fun k => if k = a₀ then 0 else if k = fi1 then 0 else F k) =
+          (List.finRange (2 * Ly + 1)).map (fun k => if k = a₀ then 0 else if k = fi1 then 0 else G k) := by
+        refine List.map_congr_left fun k _ => ?_
+        by_cases hk1 : k = a₀
+        · rw [ite_eq_left hk1, ite_eq_left hk1]
+        · rw [ite_eq_right hk1, ite_eq_right hk1]
+          by_cases hk3 : k = fi1
+          · rw [ite_eq_left hk3, ite_eq_left hk3]
+          · rw [ite_eq_right hk3, ite_eq_right hk3]
+            by_cases hk2 : k = fi
+            · rw [hk2]; exact hF_fi.trans hG_fi.symm
+            · by_cases hk4 : k = b₀
+              · rw [hk4]; exact hF_b0.trans hG_b0.symm
+              · dsimp only [F, G, arcSpanTerm, u, u_partner]
+                rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_right hk3, ite_eq_right hk4]
+      have hsum_F := natSum_map_split_two F a₀ fi1 hne_a0_fi1 (List.finRange (2 * Ly + 1))
+        (List.nodup_finRange _) (List.mem_finRange _) (List.mem_finRange _)
+      have hsum_G := natSum_map_split_two G a₀ fi1 hne_a0_fi1 (List.finRange (2 * Ly + 1))
+        (List.nodup_finRange _) (List.mem_finRange _) (List.mem_finRange _)
+      have hgoal : natSum ((List.finRange (2 * Ly + 1)).map F) + 2 =
+          natSum ((List.finRange (2 * Ly + 1)).map G) := by
+        rw [hsum_F, hsum_G, hF_a0, hF_fi1, hG_a0, hG_fi1, hrest_eq]
+        have hval_fi1 : fi1.val = a₀.val + 2 := rfl
+        omega
+      exact hgoal
+    have hu_step : (𝟏, t) ∈ tlGenR (R := R) fi.val hi v u := by
+      have hu_fi : u.partner fi = some a₀ := by
+        dsimp only [u, u_partner]; rw [ite_eq_right hne_a0_fi.symm, ite_eq_left rfl]
+      have hu_fi1 : u.partner fi1 = some b₀ := by
+        dsimp only [u, u_partner]; rw [ite_eq_right hne_a0_fi1.symm, ite_eq_right hne_fi_fi1.symm, ite_eq_left rfl]
+      rw [tlGenR_some_some_ne fi.val hi v u a₀ b₀ hu_fi hu_fi1 hne_a0_fi1]
+      have ht_eq : t = rewireTwoArcs u fi a₀ b₀ hi hu_fi hu_fi1 hne_a0_fi1 := by
+        apply LinkState.ext; funext k
+        dsimp only [rewireTwoArcs, u, u_partner]
+        by_cases h1 : k = fi
+        · rw [ite_eq_left h1, h1, htp_fi]
+        · by_cases h2 : k = fi1
+          · rw [ite_eq_right h1, ite_eq_left h2, h2, htp_fi1]
+          · by_cases h3 : k = a₀
+            · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_left h3, h3, ha0_b0]
+            · by_cases h4 : k = b₀
+              · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, ite_eq_left h4, h4, htp_b0]
+              · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, ite_eq_right h4,
+                    ite_eq_right h3, ite_eq_right h1, ite_eq_right h2, ite_eq_right h4]
+      rw [← ht_eq]; exact List.mem_cons_self
+    refine ⟨u, hu_def, ?_, coeffLCR_transferMatR_of_tlGen hv fi.val hi u t hu_step⟩
+    omega
+
+theorem flatState_reaches_sector1 {Ly : Nat} {v : R} (hv : 𝟎 ≺ v) :
+    ∀ (t : LinkState (2 * Ly + 1)), defectCount t = 1 →
+      ∃ k ≤ arcSpanSum t + defectPosSum t, 𝟎 ≺ TMatPowEntry Ly v k t (flatState Ly) := by
+  have hv_le : 𝟎 ≼ v := rle_of_lt hv
+  have hwell : ∀ K : Nat, ∀ t : LinkState (2 * Ly + 1),
+      arcSpanSum t + defectPosSum t = K → defectCount t = 1 →
+      ∃ k ≤ K, 𝟎 ≺ TMatPowEntry Ly v k t (flatState Ly) := by
+    intro K
+    induction K using Nat.strongRecOn with
+    | ind K ih =>
+      intro t hK ht_def
+      by_cases hzero_span : arcSpanSum t = 0
+      · have hall_unit := (arcSpanSum_eq_zero_iff t).mp hzero_span
+        have hex_def : ∃ d : Fin (2 * Ly + 1), t.partner d = none := by
+          have hlen : (defectsList t).length = 1 := by rw [length_defectsList]; exact ht_def
+          cases hdl : defectsList t with
+          | nil => rw [hdl] at hlen; simp at hlen
+          | cons d _ => exact ⟨d, (mem_defectsList t d).mp (by rw [hdl]; exact List.mem_cons_self)⟩
+        rcases hex_def with ⟨d, hd_none⟩
+        by_cases hd0 : d.val = 0
+        · have ht_flat : t = flatState Ly := by
+            apply LinkState.ext; funext r
+            by_cases hr0 : r.val = 0
+            · have hr : r = d := Fin.ext (hr0.trans hd0.symm)
+              rw [hr, hd_none, flatState_partner_zero Ly d hd0]
+            · have hstep : ∀ (n : Nat) (hn : n < 2 * Ly + 1),
+                  (n = 0 → t.partner ⟨n, hn⟩ = none) ∧
+                  (∀ (hnz : n ≠ 0) (hodd : n % 2 = 1), t.partner ⟨n, hn⟩ = some ⟨n + 1, by omega⟩) ∧
+                  (∀ (hnz : n ≠ 0) (hev : n % 2 = 0), t.partner ⟨n, hn⟩ = some ⟨n - 1, by omega⟩) := by
+                intro n; induction n using Nat.strongRecOn with
+                | ind n ihn =>
+                  intro hn
+                  refine ⟨fun hn0 => ?_, ?_, ?_⟩
+                  · have hqd : (⟨n, hn⟩ : Fin (2 * Ly + 1)) = d := Fin.ext (hn0.trans hd0.symm)
+                    rw [hqd, hd_none]
+                  · intro hnz hmod1
+                    let q : Fin (2 * Ly + 1) := ⟨n, hn⟩
+                    have hq_nz : q.val ≠ 0 := hnz
+                    cases hqp : t.partner q with
+                    | none => exact absurd (defect_unique_of_eq_one t ht_def hqp hd_none) (fun h => hq_nz (by rw [h, hd0]))
+                    | some w =>
+                      have hlt_q : q.val ≠ w.val := fun h => t.irrefl q (Fin.ext h ▸ hqp)
+                      rcases Nat.lt_trichotomy q.val w.val with hlt1 | heq | hgt1
+                      · have h1 := hall_unit q w hqp hlt1
+                        exact congrArg some (Fin.ext (by dsimp [q] at h1 ⊢; exact h1))
+                      · exact absurd heq hlt_q
+                      · have hw_sym := t.symm q w hqp
+                        have h1 := hall_unit w q hw_sym hgt1
+                        have hw_val : w.val = n - 1 := by dsimp [q] at h1; omega
+                        have hihw := ihn w.val (by dsimp [q] at hgt1; exact hgt1) w.isLt
+                        by_cases hw0 : w.val = 0
+                        · have hwn := hihw.1 hw0
+                          have hw_eq : w = ⟨w.val, w.isLt⟩ := Fin.ext rfl
+                          rw [hw_eq, hwn] at hw_sym; cases hw_sym
+                        · have hw_ev : w.val % 2 = 0 := by omega
+                          have hwe := hihw.2.2 hw0 hw_ev
+                          have hw_eq : w = ⟨w.val, w.isLt⟩ := Fin.ext rfl
+                          rw [hw_eq, hwe] at hw_sym
+                          have hval_eq := congrArg Fin.val (Option.some.inj hw_sym)
+                          dsimp [q] at hval_eq; omega
+                  · intro hnz hmod0
+                    have hm_val : n - 1 < n := by omega
+                    have hm_lt : n - 1 < 2 * Ly + 1 := by omega
+                    have hprev := ihn (n - 1) hm_val hm_lt
+                    have hprev_odd := hprev.2.1 (by omega) (by omega)
+                    have hsym := t.symm ⟨n - 1, hm_lt⟩ _ hprev_odd
+                    have hq_eq : (⟨n, hn⟩ : Fin (2 * Ly + 1)) = ⟨(n - 1) + 1, by omega⟩ := Fin.ext (by dsimp; omega)
+                    rw [hq_eq, hsym]
+              have hq := hstep r.val r.isLt
+              have hreq : r = ⟨r.val, r.isLt⟩ := Fin.ext rfl
+              by_cases hmod : r.val % 2 = 1
+              · rw [flatState_partner_odd Ly r hr0 hmod]
+                exact (congrArg t.partner hreq).trans (hq.2.1 hr0 hmod)
+              · have hev : r.val % 2 = 0 := by omega
+                rw [flatState_partner_even Ly r hr0 hmod]
+                exact (congrArg t.partner hreq).trans (hq.2.2 hr0 hev)
+          refine ⟨0, Nat.zero_le _, ?_⟩
+          rw [ht_flat]; simp [TMatPowEntry, iter, coeffLCR, evalLCR, OrdCommRing.one_mul, radd_zero, OrdCommRing.zero_lt_one]
+        · have hd_pos : 0 < d.val := by omega
+          rcases flatState_step_defect_shift hv_le t ht_def hall_unit d hd_none hd_pos with ⟨u, hu_def, hu_lt, hu_step⟩
+          rcases ih (arcSpanSum u + defectPosSum u) (hK ▸ hu_lt) u rfl hu_def with ⟨k, hk_le, hk_pos⟩
+          exact ⟨k + 1, by omega, TMatPowEntry_succ_of_pos hv_le k (flatState Ly) u t hk_pos hu_step⟩
+      · have hne_arcs : ∃ a b : Fin (2 * Ly + 1), t.partner a = some b ∧ a.val + 1 < b.val := by
+          have hnot : ¬ ∀ a b : Fin (2 * Ly + 1), t.partner a = some b → a.val < b.val → b.val = a.val + 1 :=
+            fun h => hzero_span ((arcSpanSum_eq_zero_iff t).mpr h)
+          apply Classical.byContradiction
+          intro hno
+          apply hnot
+          intro a b hab hlt
+          exact Classical.byContradiction fun hne => hno ⟨a, b, hab, by omega⟩
+        rcases flatState_step_un_nest hv_le t ht_def hne_arcs with ⟨u, hu_def, hu_lt, hu_step⟩
+        rcases ih (arcSpanSum u + defectPosSum u) (hK ▸ hu_lt) u rfl hu_def with ⟨k, hk_le, hk_pos⟩
+        exact ⟨k + 1, by omega, TMatPowEntry_succ_of_pos hv_le k (flatState Ly) u t hk_pos hu_step⟩
+  exact fun t ht => hwell (arcSpanSum t + defectPosSum t) t rfl ht
+
+private theorem TMatPowEntry_add {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (m₁ m₂ : Nat) (s u t : LinkState (2 * Ly + 1))
+    (h1 : 𝟎 ≺ TMatPowEntry Ly v m₁ u s) (h2 : 𝟎 ≺ TMatPowEntry Ly v m₂ t u) :
+    𝟎 ≺ TMatPowEntry Ly v (m₂ + m₁) t s := by
+  unfold TMatPowEntry coeffLCR at h2 ⊢
+  rw [iter_add, evalLCR_transferMatR_pow_bind]
+  have hnn : NonnegLCR (iter (transferMatR Ly v) m₁ [(𝟏, s)]) :=
+    nonnegLCR_transferMatR_pow hv m₁ (fun p hp => by
+      cases hp with | head => exact rle_of_lt OrdCommRing.zero_lt_one | tail _ h => cases h)
+  rcases coeffLCR_exists_pos_mem hnn h1 with ⟨c, hcmem, hc0⟩
+  have hf : ∀ r : LinkState (2 * Ly + 1), 𝟎 ≼ (if r = t then (𝟏 : R) else 𝟎) := fun r => by
+    by_cases h : r = t <;> simp [h, rle_of_lt OrdCommRing.zero_lt_one, OrdCommRing.le_refl]
+  have h0 : ∀ z : LCR R (2 * Ly + 1), evalLCR (fun _ => (𝟎 : R)) z = 𝟎 := by
+    intro z; induction z with
+    | nil => rfl | cons hd tl ih => rcases hd with ⟨a, _⟩; simp [evalLCR, rmul_zero, OrdCommRing.zero_add, ih]
+  calc (𝟎 : R) = evalLCR (fun _ => 𝟎) (iter (transferMatR Ly v) m₁ [(𝟏, s)]) := (h0 _).symm
+    _ ≺ evalLCR (fun r => evalLCR (fun q => if q = t then 𝟏 else 𝟎)
+          (iter (transferMatR Ly v) m₂ [(𝟏, r)])) (iter (transferMatR Ly v) m₁ [(𝟏, s)]) :=
+        evalLCR_lt_of_exists_pos hnn
+          (fun p _ => evalLCR_nonneg (fun q _ => hf q.2)
+            (nonnegLCR_transferMatR_pow hv m₂ (fun q hq => by
+              cases hq with | head => exact rle_of_lt OrdCommRing.zero_lt_one | tail _ h => cases h)))
+          ⟨(c, u), hcmem, hc0, h2⟩
+
+theorem transfer_sector1_primitive {Ly : Nat} {v : R} (hv : 𝟎 ≺ v)
+    (s t : LinkState (2 * Ly + 1)) (hs : defectCount s = 1) (ht : defectCount t = 1) :
+    𝟎 ≺ TMatPowEntry Ly v ((2 * Ly + 1) * (2 * Ly + 1) + 2) t s := by
+  have hv_le : 𝟎 ≼ v := rle_of_lt hv
+  have h1 : 𝟎 ≺ TMatPowEntry Ly v 1 (flatState Ly) s := sector1_reaches_flatState hv s hs
+  rcases flatState_reaches_sector1 hv t ht with ⟨k, hk_le, hk_pos⟩
+  have hbound : k + 1 ≤ (2 * Ly + 1) * (2 * Ly + 1) + 2 := by
+    have := arcSpanSum_add_defectPosSum_le Ly t; omega
+  exact TMatPowEntry_mono_le hv_le s t (k + 1) ((2 * Ly + 1) * (2 * Ly + 1) + 2) hbound
+    (TMatPowEntry_add hv_le 1 k s (flatState Ly) t h1 hk_pos)
+
+-- Part 8D: Positive-Real Spectral Theorems over C(R) (ALL Ly ≥ 1)
+
+private theorem rmul_lt_mul_of_pos_right {a b c : R} (h : a ≺ b) (hc : 𝟎 ≺ c) : a ⊗ c ≺ b ⊗ c := by
+  rw [OrdCommRing.mul_comm a c, OrdCommRing.mul_comm b c]
+  exact rmul_lt_mul_of_pos_left h hc
+
+private theorem radd_self_inj {a b : R} (h : a ⊞ a = b ⊞ b) : a = b := by
+  rcases OrdCommRing.le_total a b with hab | hba
+  · by_cases heq : a = b
+    · exact heq
+    · have hlt : a ≺ b := (OrdCommRing.lt_iff_le_not_le a b).mpr ⟨hab, fun h2 => heq (OrdCommRing.le_antisymm _ _ hab h2)⟩
+      have h2 := rlt_trans (radd_lt_add_right a hlt) (radd_lt_add_left b hlt)
+      rw [h] at h2
+      exact absurd h2 (rlt_irrefl _)
+  · by_cases heq : b = a
+    · exact heq.symm
+    · have hlt : b ≺ a := (OrdCommRing.lt_iff_le_not_le b a).mpr ⟨hba, fun h2 => heq (OrdCommRing.le_antisymm _ _ hba h2)⟩
+      have h2 := rlt_trans (radd_lt_add_right b hlt) (radd_lt_add_left a hlt)
+      rw [← h] at h2
+      exact absurd h2 (rlt_irrefl _)
+
+private theorem rmul_pos_cancel_le {a b c : R} (hc : 𝟎 ≺ c) (h : c ⊗ a ≼ c ⊗ b) : a ≼ b := by
+  rcases OrdCommRing.le_total a b with ok | bad
+  · exact ok
+  · by_cases heq : a = b
+    · rw [heq]; exact OrdCommRing.le_refl _
+    · have hlt : b ≺ a := (OrdCommRing.lt_iff_le_not_le b a).mpr ⟨bad, fun h2 => heq (OrdCommRing.le_antisymm _ _ h2 bad)⟩
+      exact absurd (rlt_of_le_of_lt h (rmul_lt_mul_of_pos_left hlt hc)) (rlt_irrefl _)
+
+private theorem rmul_pos_cancel_lt {a b c : R} (hc : 𝟎 ≺ c) (h : c ⊗ a ≺ c ⊗ b) : a ≺ b := by
+  rcases OrdCommRing.le_total b a with hba | hab
+  · exact absurd (rlt_of_lt_of_le h (rmul_le_mul_of_nonneg_left hba (rle_of_lt hc))) (rlt_irrefl _)
+  · rw [OrdCommRing.lt_iff_le_not_le]
+    refine ⟨hab, fun hba => absurd (rlt_of_lt_of_le h (rmul_le_mul_of_nonneg_left hba (rle_of_lt hc))) (rlt_irrefl _)⟩
+
+private theorem rmul_pos_cancel_eq {a b c : R} (hc : 𝟎 ≺ c) (h : c ⊗ a = c ⊗ b) : a = b :=
+  OrdCommRing.le_antisymm _ _
+    (rmul_pos_cancel_le hc (by rw [h]; exact OrdCommRing.le_refl _))
+    (rmul_pos_cancel_le hc (by rw [h]; exact OrdCommRing.le_refl _))
+
+private theorem rle_of_sq_le_sq {a b : R} (_ha : 𝟎 ≼ a) (hb : 𝟎 ≼ b) (h : a ⊗ a ≼ b ⊗ b) : a ≼ b := by
+  rcases OrdCommRing.le_total a b with ok | bad
+  · exact ok
+  · by_cases heq : a = b
+    · rw [heq]; exact OrdCommRing.le_refl _
+    · have hlt : b ≺ a := (OrdCommRing.lt_iff_le_not_le b a).mpr ⟨bad, fun h2 => heq (OrdCommRing.le_antisymm _ _ h2 bad)⟩
+      have ha_pos : 𝟎 ≺ a := rlt_of_le_of_lt hb hlt
+      have h1 : b ⊗ b ≼ a ⊗ b := rmul_le_mul_of_nonneg_right (rle_of_lt hlt) hb
+      have h2 : a ⊗ b ≺ a ⊗ a := rmul_lt_mul_of_pos_left hlt ha_pos
+      exact absurd (rlt_of_le_of_lt h (rlt_of_le_of_lt h1 h2)) (rlt_irrefl _)
+
+private theorem rpow_mono_le {a b : R} (ha : 𝟎 ≼ a) (hab : a ≼ b) : ∀ n, rpow a n ≼ rpow b n
+  | 0 => OrdCommRing.le_refl 𝟏
+  | n + 1 => by
+    have hb : 𝟎 ≼ b := OrdCommRing.le_trans _ _ _ ha hab
+    have ih := rpow_mono_le ha hab n
+    unfold rpow
+    have h1 := rmul_le_mul_of_nonneg_right ih ha
+    have h2 := rmul_le_mul_of_nonneg_left hab (rpow_nonneg hb n)
+    exact OrdCommRing.le_trans _ _ _ h1 h2
+
+private theorem rpow_lt_imp_lt {a b : R} (_ha : 𝟎 ≼ a) (hb : 𝟎 ≼ b)
+    {m : Nat} (h : rpow a m ≺ rpow b m) : a ≺ b := by
+  rcases OrdCommRing.le_total a b with hab | hba
+  · rw [OrdCommRing.lt_iff_le_not_le]
+    refine ⟨hab, fun hba => absurd (rlt_of_lt_of_le h (rpow_mono_le hb hba m)) (rlt_irrefl _)⟩
+  · exact absurd (rlt_of_lt_of_le h (rpow_mono_le hb hba m)) (rlt_irrefl _)
+
+private theorem rsumList_shift (ll : List R) (init : R) :
+    ll.foldl OrdCommRing.add init = init ⊞ rsumList ll := by
+  induction ll generalizing init with
+  | nil => unfold rsumList; simp [radd_zero]
+  | cons a tl ih =>
+    unfold rsumList
+    simp only [List.foldl_cons, OrdCommRing.zero_add]
+    rw [ih (init ⊞ a), ih a, OrdCommRing.add_assoc]
+
+private theorem rsumList_cons (a : R) (tl : List R) :
+    rsumList (a :: tl) = a ⊞ rsumList tl := by
+  unfold rsumList
+  simp only [List.foldl_cons, OrdCommRing.zero_add]
+  exact rsumList_shift tl a
+
+private theorem rsumList_nonneg {α : Type} (f : α → R) (l : List α) (h : ∀ a ∈ l, 𝟎 ≼ f a) :
+    𝟎 ≼ rsumList (l.map f) := by
+  induction l with
+  | nil => unfold rsumList; exact OrdCommRing.le_refl 𝟎
+  | cons a tl ih =>
+    simp only [List.map_cons, rsumList_cons]
+    exact radd_nonneg (h a List.mem_cons_self) (ih fun x hx => h x (List.mem_cons_of_mem _ hx))
+
+private theorem rsumList_le_of_le {α : Type} (f g : α → R) (l : List α) (h : ∀ a ∈ l, f a ≼ g a) :
+    rsumList (l.map f) ≼ rsumList (l.map g) := by
+  induction l with
+  | nil => exact OrdCommRing.le_refl 𝟎
+  | cons a tl ih =>
+    simp only [List.map_cons, rsumList_cons]
+    have h1 := radd_le_add_right (rsumList (tl.map f)) (h a List.mem_cons_self)
+    have h2 := OrdCommRing.add_le_add_left _ _ (g a) (ih fun x hx => h x (List.mem_cons_of_mem _ hx))
+    exact OrdCommRing.le_trans _ _ _ h1 h2
+
+private theorem rsumList_lt_of_exists_lt {α : Type} (f g : α → R) (l : List α)
+    (hle : ∀ a ∈ l, f a ≼ g a) (hex : ∃ a ∈ l, f a ≺ g a) :
+    rsumList (l.map f) ≺ rsumList (l.map g) := by
+  induction l with
+  | nil => rcases hex with ⟨_, hmem, _⟩; cases hmem
+  | cons a tl ih =>
+    simp only [List.map_cons, rsumList_cons]
+    rcases hex with ⟨x, hxmem, hxlt⟩
+    cases hxmem with
+    | head =>
+      have h1 := radd_lt_add_right (rsumList (tl.map f)) hxlt
+      have h2 := OrdCommRing.add_le_add_left _ _ (g a)
+        (rsumList_le_of_le f g tl fun y hy => hle y (List.mem_cons_of_mem _ hy))
+      exact rlt_of_lt_of_le h1 h2
+    | tail _ hxtl =>
+      have h1 := radd_le_add_right (rsumList (tl.map f)) (hle a List.mem_cons_self)
+      have h2 := radd_lt_add_left (g a) (ih (fun y hy => hle y (List.mem_cons_of_mem _ hy)) ⟨x, hxtl, hxlt⟩)
+      exact rlt_of_le_of_lt h1 h2
+
+private theorem rsumList_scale_left {α : Type} (c : R) (f : α → R) (l : List α) :
+    rsumList (l.map (fun a => c ⊗ f a)) = c ⊗ rsumList (l.map f) := by
+  induction l with
+  | nil => unfold rsumList; simp [rmul_zero]
+  | cons a tl ih =>
+    simp only [List.map_cons, rsumList_cons, ih, OrdCommRing.left_distrib]
+
+private theorem rsumList_scale_right {α : Type} (c : R) (f : α → R) (l : List α) :
+    rsumList (l.map (fun a => f a ⊗ c)) = rsumList (l.map f) ⊗ c := by
+  induction l with
+  | nil => unfold rsumList; simp [rzero_mul]
+  | cons a tl ih =>
+    simp only [List.map_cons, rsumList_cons, ih, rright_distrib]
+
+private theorem rsumList_add {α : Type} (f g : α → R) (l : List α) :
+    rsumList (l.map (fun a => f a ⊞ g a)) = rsumList (l.map f) ⊞ rsumList (l.map g) := by
+  induction l with
+  | nil => unfold rsumList; simp [radd_zero]
+  | cons a tl ih =>
+    simp only [List.map_cons, rsumList_cons, ih]
+    let A := f a; let B := g a; let C := rsumList (tl.map f); let D := rsumList (tl.map g)
+    calc (A ⊞ B) ⊞ (C ⊞ D)
+        = A ⊞ (B ⊞ (C ⊞ D)) := OrdCommRing.add_assoc _ _ _
+      _ = A ⊞ ((B ⊞ C) ⊞ D) := by rw [← OrdCommRing.add_assoc B C D]
+      _ = A ⊞ ((C ⊞ B) ⊞ D) := by rw [OrdCommRing.add_comm B C]
+      _ = A ⊞ (C ⊞ (B ⊞ D)) := by rw [OrdCommRing.add_assoc C B D]
+      _ = (A ⊞ C) ⊞ (B ⊞ D) := (OrdCommRing.add_assoc _ _ _).symm
+
+private theorem rsumList_zero_of_all_zero {α : Type} (f : α → R) (l : List α) (h : ∀ a ∈ l, f a = 𝟎) :
+    rsumList (l.map f) = 𝟎 := by
+  induction l with
+  | nil => rfl
+  | cons a tl ih =>
+    simp only [List.map_cons, rsumList_cons, h a List.mem_cons_self, OrdCommRing.zero_add]
+    exact ih (fun x hx => h x (List.mem_cons_of_mem _ hx))
+
+private theorem rsumList_eq_zero_of_all_nonneg {α : Type} (f : α → R) (l : List α)
+    (hnn : ∀ a ∈ l, 𝟎 ≼ f a) (hz : rsumList (l.map f) = 𝟎) : ∀ a ∈ l, f a = 𝟎 := by
+  induction l with
+  | nil => intro _ hm; cases hm
+  | cons a tl ih =>
+    simp only [List.map_cons, rsumList_cons] at hz
+    have ha0 := hnn a List.mem_cons_self
+    have htl0 := rsumList_nonneg f tl (fun x hx => hnn x (List.mem_cons_of_mem _ hx))
+    have ha_le : f a ≼ 𝟎 := by
+      have h1 := OrdCommRing.add_le_add_left _ _ (f a) htl0
+      rw [radd_zero, hz] at h1
+      exact h1
+    have ha_eq : f a = 𝟎 := OrdCommRing.le_antisymm _ _ ha_le ha0
+    rw [ha_eq, OrdCommRing.zero_add] at hz
+    intro x hx
+    cases hx with
+    | head => exact ha_eq
+    | tail _ hxtl => exact ih (fun y hy => hnn y (List.mem_cons_of_mem _ hy)) hz x hxtl
+
+private theorem exists_ratio_max {α : Type} (l : List α) (hne : l ≠ []) (a b : α → R)
+    (ha : ∀ t ∈ l, 𝟎 ≼ a t) (hb : ∀ t ∈ l, 𝟎 ≺ b t) :
+    ∃ s₀ ∈ l, ∀ t ∈ l, a t ⊗ b s₀ ≼ a s₀ ⊗ b t := by
+  induction l with
+  | nil => exact absurd rfl hne
+  | cons hd tl ih =>
+    cases tl with
+    | nil =>
+      refine ⟨hd, List.mem_cons_self, fun t ht => ?_⟩
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
+      rw [ht]; exact OrdCommRing.le_refl _
+    | cons x rest =>
+      have htl_ne : x :: rest ≠ [] := List.cons_ne_nil _ _
+      rcases ih htl_ne (fun t ht => ha t (List.mem_cons_of_mem _ ht))
+          (fun t ht => hb t (List.mem_cons_of_mem _ ht)) with ⟨s₁, hs1_mem, hs1_max⟩
+      rcases OrdCommRing.le_total (a hd ⊗ b s₁) (a s₁ ⊗ b hd) with hle | hge
+      · refine ⟨s₁, List.mem_cons_of_mem _ hs1_mem, fun t ht => ?_⟩
+        cases ht with
+        | head => exact hle
+        | tail _ htl => exact hs1_max t htl
+      · refine ⟨hd, List.mem_cons_self, fun t ht => ?_⟩
+        cases ht with
+        | head => exact OrdCommRing.le_refl _
+        | tail _ htl =>
+          have hbs1 : 𝟎 ≺ b s₁ := hb s₁ (List.mem_cons_of_mem _ hs1_mem)
+          have hbhd : 𝟎 ≺ b hd := hb hd List.mem_cons_self
+          have h1 := rmul_le_mul_of_nonneg_right (hs1_max t htl) (rle_of_lt hbhd)
+          have h2 := rmul_le_mul_of_nonneg_right hge (rle_of_lt (hb t (List.mem_cons_of_mem _ htl)))
+          have hswap1 : (a t ⊗ b hd) ⊗ b s₁ = (a t ⊗ b s₁) ⊗ b hd := by
+            rw [OrdCommRing.mul_assoc, OrdCommRing.mul_comm (b hd) (b s₁), ← OrdCommRing.mul_assoc]
+          have hswap2 : (a s₁ ⊗ b t) ⊗ b hd = (a s₁ ⊗ b hd) ⊗ b t := by
+            rw [OrdCommRing.mul_assoc, OrdCommRing.mul_comm (b t) (b hd), ← OrdCommRing.mul_assoc]
+          have hswap3 : (a hd ⊗ b s₁) ⊗ b t = (a hd ⊗ b t) ⊗ b s₁ := by
+            rw [OrdCommRing.mul_assoc, OrdCommRing.mul_comm (b s₁) (b t), ← OrdCommRing.mul_assoc]
+          have hmul : (a t ⊗ b hd) ⊗ b s₁ ≼ (a hd ⊗ b t) ⊗ b s₁ := by
+            rw [hswap1, ← hswap3]
+            exact OrdCommRing.le_trans _ _ _ h1 (by rw [hswap2]; exact h2)
+          rw [OrdCommRing.mul_comm _ (b s₁), OrdCommRing.mul_comm _ (b s₁)] at hmul
+          exact rmul_pos_cancel_le hbs1 hmul
+
+def csmul (c : R) (z : Cpx R) : Cpx R := ⟨c ⊗ z.re, c ⊗ z.im⟩
+
+private theorem cmul_comm (a b : Cpx R) : cmul a b = cmul b a := by
+  rcases a with ⟨ax, ay⟩; rcases b with ⟨bx, by'⟩
+  unfold cmul
+  congr 1
+  · rw [OrdCommRing.mul_comm ax bx, OrdCommRing.mul_comm ay by']
+  · rw [OrdCommRing.mul_comm ax by', OrdCommRing.mul_comm ay bx, OrdCommRing.add_comm]
+
+private theorem cmul_assoc (a b c : Cpx R) : cmul (cmul a b) c = cmul a (cmul b c) := by
+  rcases a with ⟨ax, ay⟩; rcases b with ⟨bx, by'⟩; rcases c with ⟨cx, cy⟩
+  unfold cmul rsub
+  congr 1
+  · dsimp only
+    have hLHS : ((ax ⊗ bx ⊞ ⊖(ay ⊗ by')) ⊗ cx) ⊞ ⊖(((ax ⊗ by' ⊞ ay ⊗ bx) ⊗ cy)) =
+        (ax ⊗ (bx ⊗ cx) ⊞ ⊖(ay ⊗ (by' ⊗ cx))) ⊞ ((⊖(ax ⊗ (by' ⊗ cy))) ⊞ ⊖(ay ⊗ (bx ⊗ cy))) := by
+      rw [rright_distrib, rneg_mul, rright_distrib, rneg_add,
+          OrdCommRing.mul_assoc, OrdCommRing.mul_assoc, OrdCommRing.mul_assoc, OrdCommRing.mul_assoc]
+    have hRHS : (ax ⊗ ((bx ⊗ cx) ⊞ ⊖(by' ⊗ cy))) ⊞ ⊖(ay ⊗ ((bx ⊗ cy) ⊞ (by' ⊗ cx))) =
+        (ax ⊗ (bx ⊗ cx) ⊞ ⊖(ax ⊗ (by' ⊗ cy))) ⊞ ((⊖(ay ⊗ (bx ⊗ cy))) ⊞ ⊖(ay ⊗ (by' ⊗ cx))) := by
+      rw [OrdCommRing.left_distrib, rmul_neg, OrdCommRing.left_distrib, rneg_add]
+    rw [hLHS, hRHS]
+    let p1 := ax ⊗ (bx ⊗ cx); let p2 := ay ⊗ (by' ⊗ cx); let p3 := ax ⊗ (by' ⊗ cy); let p4 := ay ⊗ (bx ⊗ cy)
+    calc (p1 ⊞ (⊖p2)) ⊞ ((⊖p3) ⊞ (⊖p4))
+        = p1 ⊞ ((⊖p2) ⊞ ((⊖p3) ⊞ (⊖p4))) := OrdCommRing.add_assoc _ _ _
+      _ = p1 ⊞ (((⊖p2) ⊞ (⊖p3)) ⊞ (⊖p4)) := by rw [← OrdCommRing.add_assoc (⊖p2)]
+      _ = p1 ⊞ (((⊖p3) ⊞ (⊖p2)) ⊞ (⊖p4)) := by rw [OrdCommRing.add_comm (⊖p2) (⊖p3)]
+      _ = p1 ⊞ ((⊖p3) ⊞ ((⊖p2) ⊞ (⊖p4))) := by rw [OrdCommRing.add_assoc (⊖p3)]
+      _ = p1 ⊞ ((⊖p3) ⊞ ((⊖p4) ⊞ (⊖p2))) := by rw [OrdCommRing.add_comm (⊖p2) (⊖p4)]
+      _ = (p1 ⊞ (⊖p3)) ⊞ ((⊖p4) ⊞ (⊖p2)) := (OrdCommRing.add_assoc _ _ _).symm
+  · dsimp only
+    have hLHS : ((ax ⊗ bx ⊞ ⊖(ay ⊗ by')) ⊗ cy) ⊞ ((ax ⊗ by' ⊞ ay ⊗ bx) ⊗ cx) =
+        (ax ⊗ (bx ⊗ cy) ⊞ ⊖(ay ⊗ (by' ⊗ cy))) ⊞ (ax ⊗ (by' ⊗ cx) ⊞ ay ⊗ (bx ⊗ cx)) := by
+      rw [rright_distrib, rneg_mul, rright_distrib,
+          OrdCommRing.mul_assoc, OrdCommRing.mul_assoc, OrdCommRing.mul_assoc, OrdCommRing.mul_assoc]
+    have hRHS : (ax ⊗ ((bx ⊗ cy) ⊞ (by' ⊗ cx))) ⊞ (ay ⊗ ((bx ⊗ cx) ⊞ ⊖(by' ⊗ cy))) =
+        (ax ⊗ (bx ⊗ cy) ⊞ ax ⊗ (by' ⊗ cx)) ⊞ (ay ⊗ (bx ⊗ cx) ⊞ ⊖(ay ⊗ (by' ⊗ cy))) := by
+      rw [OrdCommRing.left_distrib, OrdCommRing.left_distrib, rmul_neg]
+    rw [hLHS, hRHS]
+    let q1 := ax ⊗ (bx ⊗ cy); let q2 := ay ⊗ (by' ⊗ cy); let q3 := ax ⊗ (by' ⊗ cx); let q4 := ay ⊗ (bx ⊗ cx)
+    calc (q1 ⊞ (⊖q2)) ⊞ (q3 ⊞ q4)
+        = q1 ⊞ ((⊖q2) ⊞ (q3 ⊞ q4)) := OrdCommRing.add_assoc _ _ _
+      _ = q1 ⊞ (((⊖q2) ⊞ q3) ⊞ q4) := by rw [← OrdCommRing.add_assoc (⊖q2)]
+      _ = q1 ⊞ ((q3 ⊞ (⊖q2)) ⊞ q4) := by rw [OrdCommRing.add_comm (⊖q2) q3]
+      _ = q1 ⊞ (q3 ⊞ ((⊖q2) ⊞ q4)) := by rw [OrdCommRing.add_assoc q3]
+      _ = q1 ⊞ (q3 ⊞ (q4 ⊞ (⊖q2))) := by rw [OrdCommRing.add_comm (⊖q2) q4]
+      _ = (q1 ⊞ q3) ⊞ (q4 ⊞ (⊖q2)) := (OrdCommRing.add_assoc _ _ _).symm
+
+private theorem cmul_cadd (a b c : Cpx R) : cmul a (cadd b c) = cadd (cmul a b) (cmul a c) := by
+  rcases a with ⟨ax, ay⟩; rcases b with ⟨bx, by'⟩; rcases c with ⟨cx, cy⟩
+  unfold cmul cadd rsub
+  congr 1
+  · rw [OrdCommRing.left_distrib, OrdCommRing.left_distrib, rneg_add]
+    let p1 := ax ⊗ bx; let p2 := ax ⊗ cx; let p3 := ay ⊗ by'; let p4 := ay ⊗ cy
+    calc (p1 ⊞ p2) ⊞ ((⊖p3) ⊞ (⊖p4))
+        = p1 ⊞ (p2 ⊞ ((⊖p3) ⊞ (⊖p4))) := OrdCommRing.add_assoc _ _ _
+      _ = p1 ⊞ ((⊖p3) ⊞ (p2 ⊞ (⊖p4))) := by
+            congr 1; rw [← OrdCommRing.add_assoc p2, OrdCommRing.add_comm p2 (⊖p3), OrdCommRing.add_assoc]
+      _ = (p1 ⊞ (⊖p3)) ⊞ (p2 ⊞ (⊖p4)) := (OrdCommRing.add_assoc _ _ _).symm
+  · rw [OrdCommRing.left_distrib, OrdCommRing.left_distrib]
+    let q1 := ax ⊗ by'; let q2 := ax ⊗ cy; let q3 := ay ⊗ bx; let q4 := ay ⊗ cx
+    calc (q1 ⊞ q2) ⊞ (q3 ⊞ q4)
+        = q1 ⊞ (q2 ⊞ (q3 ⊞ q4)) := OrdCommRing.add_assoc _ _ _
+      _ = q1 ⊞ (q3 ⊞ (q2 ⊞ q4)) := by
+            congr 1; rw [← OrdCommRing.add_assoc q2, OrdCommRing.add_comm q2 q3, OrdCommRing.add_assoc]
+      _ = (q1 ⊞ q3) ⊞ (q2 ⊞ q4) := (OrdCommRing.add_assoc _ _ _).symm
+
+private theorem csmul_eq_cmul (c : R) (z : Cpx R) : csmul c z = cmul ⟨c, 𝟎⟩ z := by
+  rcases z with ⟨x, y⟩; unfold csmul cmul rsub
+  simp [rzero_mul, rneg_zero, radd_zero]
+
+private theorem csmul_cadd (c : R) (z w : Cpx R) :
+    csmul c (cadd z w) = cadd (csmul c z) (csmul c w) := by
+  rw [csmul_eq_cmul, csmul_eq_cmul, csmul_eq_cmul, cmul_cadd]
+
+private theorem csmul_assoc (a b : R) (z : Cpx R) : csmul (a ⊗ b) z = csmul a (csmul b z) := by
+  rcases z with ⟨x, y⟩; unfold csmul; simp [OrdCommRing.mul_assoc]
+
+private theorem cmul_csmul_right (z : Cpx R) (c : R) (w : Cpx R) :
+    cmul z (csmul c w) = csmul c (cmul z w) := by
+  rw [csmul_eq_cmul, csmul_eq_cmul, ← cmul_assoc, cmul_comm z ⟨c, 𝟎⟩, cmul_assoc]
+
+private theorem csmul_zero_right (c : R) : csmul c (czero : Cpx R) = czero := by
+  unfold csmul czero; simp [rmul_zero]
+
+private theorem csmul_zero_left (z : Cpx R) : csmul (𝟎 : R) z = czero := by
+  unfold csmul czero; simp [rzero_mul]
+
+private theorem csmul_cancel_left_of_pos {c : R} (hc : 𝟎 ≺ c) {z w : Cpx R}
+    (h : csmul c z = csmul c w) : z = w := by
+  rcases z with ⟨zx, zy⟩; rcases w with ⟨wx, wy⟩
+  unfold csmul at h
+  have hre : c ⊗ zx = c ⊗ wx := congrArg Cpx.re h
+  have him : c ⊗ zy = c ⊗ wy := congrArg Cpx.im h
+  rw [rmul_pos_cancel_eq hc hre, rmul_pos_cancel_eq hc him]
+
+private theorem cpxBound_csmul {c : R} (hc : 𝟎 ≼ c) {z : Cpx R} {r : R} (hz : CpxBound z r) :
+    CpxBound (csmul c z) (c ⊗ r) := by
+  rw [csmul_eq_cmul]
+  have hc_bnd : CpxBound (⟨c, 𝟎⟩ : Cpx R) c :=
+    ⟨hc, by unfold cnormSq; simp [rmul_zero, radd_zero, OrdCommRing.le_refl]⟩
+  exact cpxBound_mul hc_bnd hz
+
+private theorem csumList_shift (ll : List (Cpx R)) (init : Cpx R) :
+    ll.foldl cadd init = cadd init (csumList ll) := by
+  induction ll generalizing init with
+  | nil => unfold csumList; simp [cadd_zero]
+  | cons a tl ih =>
+    unfold csumList
+    simp only [List.foldl_cons, czero_add]
+    rw [ih (cadd init a), ih a, cadd_assoc]
+
+private theorem csumList_cons (a : Cpx R) (tl : List (Cpx R)) :
+    csumList (a :: tl) = cadd a (csumList tl) := by
+  unfold csumList
+  simp only [List.foldl_cons, czero_add]
+  exact csumList_shift tl a
+
+private theorem csumList_zero_of_all_zero {α : Type} (f : α → Cpx R) (l : List α)
+    (h : ∀ a ∈ l, f a = czero) : csumList (l.map f) = czero := by
+  induction l with
+  | nil => rfl
+  | cons a tl ih =>
+    simp only [List.map_cons, csumList_cons, h a List.mem_cons_self, czero_add]
+    exact ih (fun x hx => h x (List.mem_cons_of_mem _ hx))
+
+private theorem csumList_cadd {α : Type} (f g : α → Cpx R) (l : List α) :
+    csumList (l.map (fun a => cadd (f a) (g a))) = cadd (csumList (l.map f)) (csumList (l.map g)) := by
+  induction l with
+  | nil => unfold csumList; simp [cadd_zero]
+  | cons a tl ih =>
+    simp only [List.map_cons, csumList_cons, ih]
+    let A := f a; let B := g a; let C := csumList (tl.map f); let D := csumList (tl.map g)
+    calc cadd (cadd A B) (cadd C D)
+        = cadd A (cadd B (cadd C D)) := cadd_assoc _ _ _
+      _ = cadd A (cadd (cadd B C) D) := by rw [← cadd_assoc B C D]
+      _ = cadd A (cadd (cadd C B) D) := by rw [cadd_comm B C]
+      _ = cadd A (cadd C (cadd B D)) := by rw [cadd_assoc C B D]
+      _ = cadd (cadd A C) (cadd B D) := (cadd_assoc _ _ _).symm
+
+private theorem csumList_swap {α β : Type} (f : α → β → Cpx R) (l₁ : List α) (l₂ : List β) :
+    csumList (l₁.map (fun a => csumList (l₂.map (fun b => f a b)))) =
+      csumList (l₂.map (fun b => csumList (l₁.map (fun a => f a b)))) := by
+  induction l₁ with
+  | nil =>
+    simp only [List.map_nil, csumList]
+    symm; exact csumList_zero_of_all_zero _ l₂ (fun _ _ => rfl)
+  | cons a tl ih =>
+    simp only [List.map_cons, csumList_cons, ih, csumList_cadd]
+
+private theorem csmul_csumList {α : Type} (c : R) (f : α → Cpx R) (l : List α) :
+    csmul c (csumList (l.map f)) = csumList (l.map (fun a => csmul c (f a))) := by
+  induction l with
+  | nil => exact csmul_zero_right c
+  | cons a tl ih => simp only [List.map_cons, csumList_cons, csmul_cadd, ih]
+
+private theorem cmul_csumList {α : Type} (z : Cpx R) (f : α → Cpx R) (l : List α) :
+    cmul z (csumList (l.map f)) = csumList (l.map (fun a => cmul z (f a))) := by
+  induction l with
+  | nil => exact cmul_zero z
+  | cons a tl ih => simp only [List.map_cons, csumList_cons, cmul_cadd, ih]
+
+private theorem csumList_csmul_const {α : Type} (g : α → R) (z : Cpx R) (l : List α) :
+    csumList (l.map (fun a => csmul (g a) z)) = csmul (rsumList (l.map g)) z := by
+  induction l with
+  | nil => symm; exact csmul_zero_left z
+  | cons a tl ih =>
+    simp only [List.map_cons, csumList_cons, rsumList_cons, ih]
+    rcases z with ⟨zx, zy⟩
+    unfold csmul cadd
+    simp [rright_distrib]
+
+private theorem cnormSq_cadd (z₁ z₂ : Cpx R) :
+    cnormSq (cadd z₁ z₂) =
+      (cnormSq z₁ ⊞ cnormSq z₂) ⊞ (((z₁.re ⊗ z₂.re) ⊞ (z₁.im ⊗ z₂.im)) ⊞ ((z₁.re ⊗ z₂.re) ⊞ (z₁.im ⊗ z₂.im))) := by
+  rcases z₁ with ⟨x₁, y₁⟩; rcases z₂ with ⟨x₂, y₂⟩
+  unfold cnormSq cadd
+  simp only []
+  have hsq : ∀ a b : R, (a ⊞ b) ⊗ (a ⊞ b) = ((a ⊗ a) ⊞ (b ⊗ b)) ⊞ ((a ⊗ b) ⊞ (a ⊗ b)) := fun a b => by
+    rw [OrdCommRing.left_distrib, rright_distrib, rright_distrib, OrdCommRing.mul_comm b a]
+    calc ((a ⊗ a) ⊞ (a ⊗ b)) ⊞ ((a ⊗ b) ⊞ (b ⊗ b))
+        = (a ⊗ a) ⊞ ((a ⊗ b) ⊞ ((a ⊗ b) ⊞ (b ⊗ b))) := OrdCommRing.add_assoc _ _ _
+      _ = (a ⊗ a) ⊞ (((a ⊗ b) ⊞ (a ⊗ b)) ⊞ (b ⊗ b)) := by rw [OrdCommRing.add_assoc (a ⊗ b)]
+      _ = (a ⊗ a) ⊞ ((b ⊗ b) ⊞ ((a ⊗ b) ⊞ (a ⊗ b))) := by rw [OrdCommRing.add_comm ((a ⊗ b) ⊞ (a ⊗ b))]
+      _ = ((a ⊗ a) ⊞ (b ⊗ b)) ⊞ ((a ⊗ b) ⊞ (a ⊗ b)) := (OrdCommRing.add_assoc _ _ _).symm
+  rw [hsq x₁ x₂, hsq y₁ y₂]
+  let xx := (x₁ ⊗ x₁) ⊞ (x₂ ⊗ x₂); let yy := (y₁ ⊗ y₁) ⊞ (y₂ ⊗ y₂)
+  let dx := x₁ ⊗ x₂; let dy := y₁ ⊗ y₂
+  have hlhs : (xx ⊞ (dx ⊞ dx)) ⊞ (yy ⊞ (dy ⊞ dy)) = (xx ⊞ yy) ⊞ ((dx ⊞ dy) ⊞ (dx ⊞ dy)) := by
+    calc (xx ⊞ (dx ⊞ dx)) ⊞ (yy ⊞ (dy ⊞ dy))
+        = xx ⊞ ((dx ⊞ dx) ⊞ (yy ⊞ (dy ⊞ dy))) := OrdCommRing.add_assoc _ _ _
+      _ = xx ⊞ (yy ⊞ ((dx ⊞ dx) ⊞ (dy ⊞ dy))) := by
+            congr 1; rw [← OrdCommRing.add_assoc (dx ⊞ dx), OrdCommRing.add_comm (dx ⊞ dx) yy, OrdCommRing.add_assoc]
+      _ = (xx ⊞ yy) ⊞ ((dx ⊞ dx) ⊞ (dy ⊞ dy)) := (OrdCommRing.add_assoc _ _ _).symm
+      _ = (xx ⊞ yy) ⊞ ((dx ⊞ dy) ⊞ (dx ⊞ dy)) := by
+            congr 1
+            calc (dx ⊞ dx) ⊞ (dy ⊞ dy)
+                = dx ⊞ (dx ⊞ (dy ⊞ dy)) := OrdCommRing.add_assoc _ _ _
+              _ = dx ⊞ ((dx ⊞ dy) ⊞ dy) := by rw [← OrdCommRing.add_assoc dx dy dy]
+              _ = dx ⊞ ((dy ⊞ dx) ⊞ dy) := by rw [OrdCommRing.add_comm dx dy]
+              _ = dx ⊞ (dy ⊞ (dx ⊞ dy)) := by rw [OrdCommRing.add_assoc dy dx dy]
+              _ = (dx ⊞ dy) ⊞ (dx ⊞ dy) := (OrdCommRing.add_assoc _ _ _).symm
+  rw [hlhs]
+  congr 1
+  let X1 := x₁ ⊗ x₁; let X2 := x₂ ⊗ x₂; let Y1 := y₁ ⊗ y₁; let Y2 := y₂ ⊗ y₂
+  calc (X1 ⊞ X2) ⊞ (Y1 ⊞ Y2)
+      = X1 ⊞ (X2 ⊞ (Y1 ⊞ Y2)) := OrdCommRing.add_assoc _ _ _
+    _ = X1 ⊞ (Y1 ⊞ (X2 ⊞ Y2)) := by
+          congr 1; rw [← OrdCommRing.add_assoc X2, OrdCommRing.add_comm X2 Y1, OrdCommRing.add_assoc]
+    _ = (X1 ⊞ Y1) ⊞ (X2 ⊞ Y2) := (OrdCommRing.add_assoc _ _ _).symm
+
+private theorem cpx_dot_le_of_bounds {z₁ z₂ : Cpx R} {r₁ r₂ : R}
+    (hz1 : CpxBound z₁ r₁) (hz2 : CpxBound z₂ r₂) :
+    ((z₁.re ⊗ z₂.re) ⊞ (z₁.im ⊗ z₂.im)) ≼ r₁ ⊗ r₂ := by
+  rcases z₁ with ⟨x₁, y₁⟩; rcases z₂ with ⟨x₂, y₂⟩
+  let dot := (x₁ ⊗ x₂) ⊞ (y₁ ⊗ y₂)
+  let cross := (x₁ ⊗ y₂) ⊝ (y₁ ⊗ x₂)
+  have hcs_id : (dot ⊗ dot) ⊞ (cross ⊗ cross) = cnormSq ⟨x₁, y₁⟩ ⊗ cnormSq ⟨x₂, y₂⟩ := by
+    have heq := (cnormSq_mul ⟨x₁, y₁⟩ ⟨x₂, ⊖y₂⟩).symm
+    have hnorm2 : cnormSq ⟨x₂, ⊖y₂⟩ = cnormSq ⟨x₂, y₂⟩ := by unfold cnormSq; simp only [rneg_mul_neg]
+    rw [hnorm2] at heq; rw [heq]; dsimp only [dot, cross, cnormSq, cmul, rsub]; simp only [rmul_neg, rneg_neg]
+    congr 1
+    have hneg : ⊖(x₁ ⊗ y₂ ⊞ ⊖(y₁ ⊗ x₂)) = (⊖(x₁ ⊗ y₂)) ⊞ (y₁ ⊗ x₂) := by
+      rw [rneg_add, rneg_neg]
+    rw [← rneg_mul_neg (x₁ ⊗ y₂ ⊞ ⊖(y₁ ⊗ x₂)) (x₁ ⊗ y₂ ⊞ ⊖(y₁ ⊗ x₂)), hneg]
+  have hdot_sq_le : dot ⊗ dot ≼ (r₁ ⊗ r₂) ⊗ (r₁ ⊗ r₂) := by
+    have h1 : dot ⊗ dot ≼ (dot ⊗ dot) ⊞ (cross ⊗ cross) := by
+      have h := OrdCommRing.add_le_add_left 𝟎 (cross ⊗ cross) (dot ⊗ dot) (rsq_nonneg cross)
+      rwa [radd_zero] at h
+    have h2 : cnormSq ⟨x₁, y₁⟩ ⊗ cnormSq ⟨x₂, y₂⟩ ≼ (r₁ ⊗ r₁) ⊗ (r₂ ⊗ r₂) := by
+      have ha := rmul_le_mul_of_nonneg_right hz1.2 (cnormSq_nonneg ⟨x₂, y₂⟩)
+      have hb := rmul_le_mul_of_nonneg_left hz2.2 (OrdCommRing.mul_nonneg r₁ r₁ hz1.1 hz1.1)
+      exact OrdCommRing.le_trans _ _ _ ha hb
+    have hsq : (r₁ ⊗ r₂) ⊗ (r₁ ⊗ r₂) = (r₁ ⊗ r₁) ⊗ (r₂ ⊗ r₂) := by
+      calc (r₁ ⊗ r₂) ⊗ (r₁ ⊗ r₂) = r₁ ⊗ (r₂ ⊗ (r₁ ⊗ r₂)) := OrdCommRing.mul_assoc _ _ _
+        _ = r₁ ⊗ ((r₂ ⊗ r₁) ⊗ r₂) := by rw [OrdCommRing.mul_assoc r₂ r₁ r₂]
+        _ = r₁ ⊗ ((r₁ ⊗ r₂) ⊗ r₂) := by rw [OrdCommRing.mul_comm r₂ r₁]
+        _ = r₁ ⊗ (r₁ ⊗ (r₂ ⊗ r₂)) := by rw [OrdCommRing.mul_assoc r₁ r₂ r₂]
+        _ = (r₁ ⊗ r₁) ⊗ (r₂ ⊗ r₂) := (OrdCommRing.mul_assoc _ _ _).symm
+    rw [hsq]
+    exact OrdCommRing.le_trans _ _ _ h1 (hcs_id ▸ h2)
+  have hrzw : 𝟎 ≼ r₁ ⊗ r₂ := OrdCommRing.mul_nonneg r₁ r₂ hz1.1 hz2.1
+  rcases OrdCommRing.le_total dot (r₁ ⊗ r₂) with ok | bad
+  · exact ok
+  · have ha : 𝟎 ≼ dot := OrdCommRing.le_trans _ _ _ hrzw bad
+    exact rle_of_sq_le_sq ha hrzw hdot_sq_le
+
+private theorem cpx_triangle_eq_collinear {z₁ z₂ : Cpx R} {r₁ r₂ : R}
+    (_hr1 : 𝟎 ≼ r₁) (_hr2 : 𝟎 ≼ r₂)
+    (hn1 : cnormSq z₁ = r₁ ⊗ r₁) (hn2 : cnormSq z₂ = r₂ ⊗ r₂)
+    (hsum : cnormSq (cadd z₁ z₂) = (r₁ ⊞ r₂) ⊗ (r₁ ⊞ r₂)) :
+    csmul r₂ z₁ = csmul r₁ z₂ := by
+  have hsq_sum : (r₁ ⊞ r₂) ⊗ (r₁ ⊞ r₂) = ((r₁ ⊗ r₁) ⊞ (r₂ ⊗ r₂)) ⊞ ((r₁ ⊗ r₂) ⊞ (r₁ ⊗ r₂)) := by
+    rw [OrdCommRing.left_distrib, rright_distrib, rright_distrib, OrdCommRing.mul_comm r₂ r₁]
+    calc ((r₁ ⊗ r₁) ⊞ (r₁ ⊗ r₂)) ⊞ ((r₁ ⊗ r₂) ⊞ (r₂ ⊗ r₂))
+        = (r₁ ⊗ r₁) ⊞ ((r₁ ⊗ r₂) ⊞ ((r₁ ⊗ r₂) ⊞ (r₂ ⊗ r₂))) := OrdCommRing.add_assoc _ _ _
+      _ = (r₁ ⊗ r₁) ⊞ (((r₁ ⊗ r₂) ⊞ (r₁ ⊗ r₂)) ⊞ (r₂ ⊗ r₂)) := by rw [OrdCommRing.add_assoc (r₁ ⊗ r₂)]
+      _ = (r₁ ⊗ r₁) ⊞ ((r₂ ⊗ r₂) ⊞ ((r₁ ⊗ r₂) ⊞ (r₁ ⊗ r₂))) := by rw [OrdCommRing.add_comm ((r₁ ⊗ r₂) ⊞ (r₁ ⊗ r₂))]
+      _ = ((r₁ ⊗ r₁) ⊞ (r₂ ⊗ r₂)) ⊞ ((r₁ ⊗ r₂) ⊞ (r₁ ⊗ r₂)) := (OrdCommRing.add_assoc _ _ _).symm
+  rw [cnormSq_cadd, hn1, hn2, hsq_sum] at hsum
+  have hdot2 := radd_left_cancel hsum
+  have hdot : (z₁.re ⊗ z₂.re) ⊞ (z₁.im ⊗ z₂.im) = r₁ ⊗ r₂ := radd_self_inj hdot2
+  let d : Cpx R := csub (csmul r₂ z₁) (csmul r₁ z₂)
+  have hd_zero : cnormSq d = 𝟎 := by
+    rcases z₁ with ⟨x₁, y₁⟩; rcases z₂ with ⟨x₂, y₂⟩
+    dsimp only [cnormSq] at hn1 hn2 hdot
+    have hneg_sq : ∀ a b : R, (a ⊝ b) ⊗ (a ⊝ b) = ((a ⊗ a) ⊞ (b ⊗ b)) ⊞ (⊖((a ⊗ b) ⊞ (a ⊗ b))) := fun a b => by
+      unfold rsub
+      rw [OrdCommRing.left_distrib, rright_distrib, rright_distrib,
+          rmul_neg, rneg_mul, rneg_mul_neg, OrdCommRing.mul_comm b a, rneg_add]
+      calc ((a ⊗ a) ⊞ (⊖(a ⊗ b))) ⊞ ((⊖(a ⊗ b)) ⊞ (b ⊗ b))
+          = (a ⊗ a) ⊞ ((⊖(a ⊗ b)) ⊞ ((⊖(a ⊗ b)) ⊞ (b ⊗ b))) := OrdCommRing.add_assoc _ _ _
+        _ = (a ⊗ a) ⊞ (((⊖(a ⊗ b)) ⊞ (⊖(a ⊗ b))) ⊞ (b ⊗ b)) := by rw [OrdCommRing.add_assoc (⊖(a ⊗ b))]
+        _ = (a ⊗ a) ⊞ ((b ⊗ b) ⊞ ((⊖(a ⊗ b)) ⊞ (⊖(a ⊗ b)))) := by rw [OrdCommRing.add_comm ((⊖(a ⊗ b)) ⊞ (⊖(a ⊗ b)))]
+        _ = ((a ⊗ a) ⊞ (b ⊗ b)) ⊞ ((⊖(a ⊗ b)) ⊞ (⊖(a ⊗ b))) := (OrdCommRing.add_assoc _ _ _).symm
+    dsimp only [d, csub, csmul, cnormSq]
+    rw [hneg_sq (r₂ ⊗ x₁) (r₁ ⊗ x₂), hneg_sq (r₂ ⊗ y₁) (r₁ ⊗ y₂)]
+    have hs1 : ∀ u v : R, (u ⊗ v) ⊗ (u ⊗ v) = (u ⊗ u) ⊗ (v ⊗ v) := fun u v => by
+      calc (u ⊗ v) ⊗ (u ⊗ v) = u ⊗ (v ⊗ (u ⊗ v)) := OrdCommRing.mul_assoc _ _ _
+        _ = u ⊗ ((v ⊗ u) ⊗ v) := by rw [OrdCommRing.mul_assoc v u v]
+        _ = u ⊗ ((u ⊗ v) ⊗ v) := by rw [OrdCommRing.mul_comm v u]
+        _ = u ⊗ (u ⊗ (v ⊗ v)) := by rw [OrdCommRing.mul_assoc u v v]
+        _ = (u ⊗ u) ⊗ (v ⊗ v) := (OrdCommRing.mul_assoc _ _ _).symm
+    have hcrx : (r₂ ⊗ x₁) ⊗ (r₁ ⊗ x₂) = (r₁ ⊗ r₂) ⊗ (x₁ ⊗ x₂) := by
+      calc (r₂ ⊗ x₁) ⊗ (r₁ ⊗ x₂) = r₂ ⊗ (x₁ ⊗ (r₁ ⊗ x₂)) := OrdCommRing.mul_assoc _ _ _
+        _ = r₂ ⊗ (r₁ ⊗ (x₁ ⊗ x₂)) := by
+            congr 1; rw [← OrdCommRing.mul_assoc x₁ r₁ x₂, OrdCommRing.mul_comm x₁ r₁, OrdCommRing.mul_assoc]
+        _ = (r₂ ⊗ r₁) ⊗ (x₁ ⊗ x₂) := (OrdCommRing.mul_assoc _ _ _).symm
+        _ = (r₁ ⊗ r₂) ⊗ (x₁ ⊗ x₂) := by rw [OrdCommRing.mul_comm r₂ r₁]
+    have hcry : (r₂ ⊗ y₁) ⊗ (r₁ ⊗ y₂) = (r₁ ⊗ r₂) ⊗ (y₁ ⊗ y₂) := by
+      calc (r₂ ⊗ y₁) ⊗ (r₁ ⊗ y₂) = r₂ ⊗ (y₁ ⊗ (r₁ ⊗ y₂)) := OrdCommRing.mul_assoc _ _ _
+        _ = r₂ ⊗ (r₁ ⊗ (y₁ ⊗ y₂)) := by
+            congr 1; rw [← OrdCommRing.mul_assoc y₁ r₁ y₂, OrdCommRing.mul_comm y₁ r₁, OrdCommRing.mul_assoc]
+        _ = (r₂ ⊗ r₁) ⊗ (y₁ ⊗ y₂) := (OrdCommRing.mul_assoc _ _ _).symm
+        _ = (r₁ ⊗ r₂) ⊗ (y₁ ⊗ y₂) := by rw [OrdCommRing.mul_comm r₂ r₁]
+    rw [hs1 r₂ x₁, hs1 r₁ x₂, hs1 r₂ y₁, hs1 r₁ y₂, hcrx, hcry]
+    let A1 := (r₂ ⊗ r₂) ⊗ (x₁ ⊗ x₁); let B1 := (r₁ ⊗ r₁) ⊗ (x₂ ⊗ x₂)
+    let A2 := (r₂ ⊗ r₂) ⊗ (y₁ ⊗ y₁); let B2 := (r₁ ⊗ r₁) ⊗ (y₂ ⊗ y₂)
+    let C1 := (r₁ ⊗ r₂) ⊗ (x₁ ⊗ x₂); let C2 := (r₁ ⊗ r₂) ⊗ (y₁ ⊗ y₂)
+    have hregroup : ((A1 ⊞ B1) ⊞ (⊖(C1 ⊞ C1))) ⊞ ((A2 ⊞ B2) ⊞ (⊖(C2 ⊞ C2))) =
+        (((A1 ⊞ A2) ⊞ (B1 ⊞ B2)) ⊞ (⊖((C1 ⊞ C2) ⊞ (C1 ⊞ C2)))) := by
+      rw [rneg_add, rneg_add, rneg_add]
+      have hreord : ((A1 ⊞ B1) ⊞ ((⊖C1) ⊞ (⊖C1))) ⊞ ((A2 ⊞ B2) ⊞ ((⊖C2) ⊞ (⊖C2))) =
+          ((A1 ⊞ A2) ⊞ (B1 ⊞ B2)) ⊞ (((⊖C1) ⊞ (⊖C2)) ⊞ ((⊖C1) ⊞ (⊖C2))) := by
+        have hp1 : ((A1 ⊞ B1) ⊞ ((⊖C1) ⊞ (⊖C1))) ⊞ ((A2 ⊞ B2) ⊞ ((⊖C2) ⊞ (⊖C2))) =
+            ((A1 ⊞ B1) ⊞ (A2 ⊞ B2)) ⊞ (((⊖C1) ⊞ (⊖C1)) ⊞ ((⊖C2) ⊞ (⊖C2))) := by
+          calc ((A1 ⊞ B1) ⊞ ((⊖C1) ⊞ (⊖C1))) ⊞ ((A2 ⊞ B2) ⊞ ((⊖C2) ⊞ (⊖C2)))
+              = (A1 ⊞ B1) ⊞ (((⊖C1) ⊞ (⊖C1)) ⊞ ((A2 ⊞ B2) ⊞ ((⊖C2) ⊞ (⊖C2)))) := OrdCommRing.add_assoc _ _ _
+            _ = (A1 ⊞ B1) ⊞ ((A2 ⊞ B2) ⊞ (((⊖C1) ⊞ (⊖C1)) ⊞ ((⊖C2) ⊞ (⊖C2)))) := by
+                  congr 1; rw [← OrdCommRing.add_assoc ((⊖C1) ⊞ (⊖C1)),
+                    OrdCommRing.add_comm ((⊖C1) ⊞ (⊖C1)) (A2 ⊞ B2), OrdCommRing.add_assoc]
+            _ = ((A1 ⊞ B1) ⊞ (A2 ⊞ B2)) ⊞ (((⊖C1) ⊞ (⊖C1)) ⊞ ((⊖C2) ⊞ (⊖C2))) := (OrdCommRing.add_assoc _ _ _).symm
+        rw [hp1]
+        congr 1
+        · calc (A1 ⊞ B1) ⊞ (A2 ⊞ B2) = A1 ⊞ (B1 ⊞ (A2 ⊞ B2)) := OrdCommRing.add_assoc _ _ _
+            _ = A1 ⊞ (A2 ⊞ (B1 ⊞ B2)) := by
+                  congr 1; rw [← OrdCommRing.add_assoc B1, OrdCommRing.add_comm B1 A2, OrdCommRing.add_assoc]
+            _ = (A1 ⊞ A2) ⊞ (B1 ⊞ B2) := (OrdCommRing.add_assoc _ _ _).symm
+        · calc ((⊖C1) ⊞ (⊖C1)) ⊞ ((⊖C2) ⊞ (⊖C2))
+              = (⊖C1) ⊞ ((⊖C1) ⊞ ((⊖C2) ⊞ (⊖C2))) := OrdCommRing.add_assoc _ _ _
+            _ = (⊖C1) ⊞ (((⊖C1) ⊞ (⊖C2)) ⊞ (⊖C2)) := by rw [← OrdCommRing.add_assoc (⊖C1) (⊖C2) (⊖C2)]
+            _ = (⊖C1) ⊞ (((⊖C2) ⊞ (⊖C1)) ⊞ (⊖C2)) := by rw [OrdCommRing.add_comm (⊖C1) (⊖C2)]
+            _ = (⊖C1) ⊞ ((⊖C2) ⊞ ((⊖C1) ⊞ (⊖C2))) := by rw [OrdCommRing.add_assoc (⊖C2) (⊖C1) (⊖C2)]
+            _ = ((⊖C1) ⊞ (⊖C2)) ⊞ ((⊖C1) ⊞ (⊖C2)) := (OrdCommRing.add_assoc _ _ _).symm
+      rw [hreord]; congr 1; rw [rneg_add]
+    rw [hregroup]
+    have hAA : A1 ⊞ A2 = (r₂ ⊗ r₂) ⊗ (r₁ ⊗ r₁) := by
+      dsimp only [A1, A2]; rw [← OrdCommRing.left_distrib, hn1]
+    have hBB : B1 ⊞ B2 = (r₁ ⊗ r₁) ⊗ (r₂ ⊗ r₂) := by
+      dsimp only [B1, B2]; rw [← OrdCommRing.left_distrib, hn2]
+    have hCC : C1 ⊞ C2 = (r₁ ⊗ r₂) ⊗ (r₁ ⊗ r₂) := by
+      dsimp only [C1, C2]; rw [← OrdCommRing.left_distrib, hdot]
+    have hsq12 : (r₁ ⊗ r₂) ⊗ (r₁ ⊗ r₂) = (r₁ ⊗ r₁) ⊗ (r₂ ⊗ r₂) := by
+      calc (r₁ ⊗ r₂) ⊗ (r₁ ⊗ r₂) = r₁ ⊗ (r₂ ⊗ (r₁ ⊗ r₂)) := OrdCommRing.mul_assoc _ _ _
+        _ = r₁ ⊗ ((r₂ ⊗ r₁) ⊗ r₂) := by rw [OrdCommRing.mul_assoc r₂ r₁ r₂]
+        _ = r₁ ⊗ ((r₁ ⊗ r₂) ⊗ r₂) := by rw [OrdCommRing.mul_comm r₂ r₁]
+        _ = r₁ ⊗ (r₁ ⊗ (r₂ ⊗ r₂)) := by rw [OrdCommRing.mul_assoc r₁ r₂ r₂]
+        _ = (r₁ ⊗ r₁) ⊗ (r₂ ⊗ r₂) := (OrdCommRing.mul_assoc _ _ _).symm
+    rw [hAA, hBB, hCC, OrdCommRing.mul_comm (r₂ ⊗ r₂) (r₁ ⊗ r₁), hsq12]
+    exact radd_right_neg _
+  have hd_czero := (cnormSq_eq_zero_iff d).mp hd_zero
+  dsimp only [d, csub, czero] at hd_czero
+  have hre : (csmul r₂ z₁).re ⊝ (csmul r₁ z₂).re = 𝟎 := congrArg Cpx.re hd_czero
+  have him : (csmul r₂ z₁).im ⊝ (csmul r₁ z₂).im = 𝟎 := congrArg Cpx.im hd_czero
+  have h1 : (csmul r₂ z₁).re = (csmul r₁ z₂).re := by
+    have := radd_left_cancel (a := (csmul r₂ z₁).re) (b := (csmul r₁ z₂).re) (c := ⊖(csmul r₁ z₂).re)
+      (by rw [OrdCommRing.add_comm (⊖(csmul r₁ z₂).re), OrdCommRing.add_left_neg]; exact hre)
+    exact this
+  have h2 : (csmul r₂ z₁).im = (csmul r₁ z₂).im := by
+    have := radd_left_cancel (a := (csmul r₂ z₁).im) (b := (csmul r₁ z₂).im) (c := ⊖(csmul r₁ z₂).im)
+      (by rw [OrdCommRing.add_comm (⊖(csmul r₁ z₂).im), OrdCommRing.add_left_neg]; exact him)
+    exact this
+  cases hL : csmul r₂ z₁; cases hR : csmul r₁ z₂
+  rw [hL, hR] at h1 h2
+  dsimp at h1 h2
+  rw [h1, h2]
+
+private theorem cpx_sum_triangle_eq_all_collinear {α : Type} (l : List α)
+    (f : α → Cpx R) (g : α → R)
+    (hg : ∀ a ∈ l, 𝟎 ≼ g a ∧ cnormSq (f a) = g a ⊗ g a)
+    (heq : cnormSq (csumList (l.map f)) = (rsumList (l.map g)) ⊗ (rsumList (l.map g))) :
+    ∀ a ∈ l, ∀ b ∈ l, csmul (g b) (f a) = csmul (g a) (f b) := by
+  induction l with
+  | nil => intro _ ha; cases ha
+  | cons hd tl ih =>
+    let r₁ := g hd
+    let z₁ := f hd
+    let S := rsumList (tl.map g)
+    let Z := csumList (tl.map f)
+    have hhd := hg hd List.mem_cons_self
+    have htl_bnd : CpxBound Z S :=
+      cpxBound_sum f g tl (fun x hx => by
+        have h := hg x (List.mem_cons_of_mem _ hx)
+        exact ⟨h.1, by rw [h.2]; exact OrdCommRing.le_refl _⟩)
+    have hz1_bnd : CpxBound z₁ r₁ := ⟨hhd.1, by rw [hhd.2]; exact OrdCommRing.le_refl _⟩
+    have heq' : cnormSq (cadd z₁ Z) = (r₁ ⊞ S) ⊗ (r₁ ⊞ S) := by
+      simpa only [List.map_cons, csumList_cons, rsumList_cons] using heq
+    have hsq_sum : (r₁ ⊞ S) ⊗ (r₁ ⊞ S) = ((r₁ ⊗ r₁) ⊞ (S ⊗ S)) ⊞ ((r₁ ⊗ S) ⊞ (r₁ ⊗ S)) := by
+      rw [OrdCommRing.left_distrib, rright_distrib, rright_distrib, OrdCommRing.mul_comm S r₁]
+      calc ((r₁ ⊗ r₁) ⊞ (r₁ ⊗ S)) ⊞ ((r₁ ⊗ S) ⊞ (S ⊗ S))
+          = (r₁ ⊗ r₁) ⊞ ((r₁ ⊗ S) ⊞ ((r₁ ⊗ S) ⊞ (S ⊗ S))) := OrdCommRing.add_assoc _ _ _
+        _ = (r₁ ⊗ r₁) ⊞ (((r₁ ⊗ S) ⊞ (r₁ ⊗ S)) ⊞ (S ⊗ S)) := by rw [OrdCommRing.add_assoc (r₁ ⊗ S)]
+        _ = (r₁ ⊗ r₁) ⊞ ((S ⊗ S) ⊞ ((r₁ ⊗ S) ⊞ (r₁ ⊗ S))) := by rw [OrdCommRing.add_comm ((r₁ ⊗ S) ⊞ (r₁ ⊗ S))]
+        _ = ((r₁ ⊗ r₁) ⊞ (S ⊗ S)) ⊞ ((r₁ ⊗ S) ⊞ (r₁ ⊗ S)) := (OrdCommRing.add_assoc _ _ _).symm
+    have hZ_norm : cnormSq Z = S ⊗ S := by
+      by_cases hneq : cnormSq Z = S ⊗ S
+      · exact hneq
+      · have hlt_Z : cnormSq Z ≺ S ⊗ S := (OrdCommRing.lt_iff_le_not_le _ _).mpr
+          ⟨htl_bnd.2, fun h2 => hneq (OrdCommRing.le_antisymm _ _ htl_bnd.2 h2)⟩
+        have hdot := cpx_dot_le_of_bounds hz1_bnd htl_bnd
+        have hsum_lt : cnormSq (cadd z₁ Z) ≺ (r₁ ⊞ S) ⊗ (r₁ ⊞ S) := by
+          rw [cnormSq_cadd, hhd.2, hsq_sum]
+          have h1 := radd_lt_add_left (r₁ ⊗ r₁) hlt_Z
+          have h2 : (((z₁.re ⊗ Z.re) ⊞ (z₁.im ⊗ Z.im)) ⊞ ((z₁.re ⊗ Z.re) ⊞ (z₁.im ⊗ Z.im))) ≼
+              ((r₁ ⊗ S) ⊞ (r₁ ⊗ S)) :=
+            OrdCommRing.le_trans _ _ _ (radd_le_add_right _ hdot) (OrdCommRing.add_le_add_left _ _ _ hdot)
+          exact rlt_of_lt_of_le (radd_lt_add_right _ h1) (OrdCommRing.add_le_add_left _ _ _ h2)
+        rw [heq'] at hsum_lt
+        exact absurd hsum_lt (rlt_irrefl _)
+    have hcol_hd_Z : csmul S z₁ = csmul r₁ Z :=
+      cpx_triangle_eq_collinear hhd.1 htl_bnd.1 hhd.2 hZ_norm heq'
+    have hih := ih (fun x hx => hg x (List.mem_cons_of_mem _ hx)) hZ_norm
+    have hpair_hd : ∀ b ∈ tl, csmul (g b) z₁ = csmul r₁ (f b) := by
+      intro b hb
+      have hsum_b : csumList (tl.map (fun c => csmul (g b) (f c))) =
+          csumList (tl.map (fun c => csmul (g c) (f b))) := by
+        refine congrArg csumList (List.map_congr_left fun c hc => ?_)
+        exact hih c hc b hb
+      have hZb : csmul (g b) Z = csmul S (f b) := by
+        calc csmul (g b) Z = csumList (tl.map (fun c => csmul (g b) (f c))) := csmul_csumList (g b) f tl
+          _ = csumList (tl.map (fun c => csmul (g c) (f b))) := hsum_b
+          _ = csmul S (f b) := csumList_csmul_const g (f b) tl
+      by_cases hS0 : S = 𝟎
+      · have hgb0 : g b = 𝟎 :=
+          rsumList_eq_zero_of_all_nonneg g tl (fun c hc => (hg c (List.mem_cons_of_mem _ hc)).1) hS0 b hb
+        have hfb_norm : cnormSq (f b) = 𝟎 := by
+          rw [(hg b (List.mem_cons_of_mem _ hb)).2, hgb0, rmul_zero]
+        have hfb0 : f b = czero := (cnormSq_eq_zero_iff (f b)).mp hfb_norm
+        rw [hgb0, hfb0, csmul_zero_left, csmul_zero_right]
+      · have hSpos : 𝟎 ≺ S := (OrdCommRing.lt_iff_le_not_le _ _).mpr
+          ⟨htl_bnd.1, fun h2 => hS0 (OrdCommRing.le_antisymm _ _ h2 htl_bnd.1)⟩
+        have hscaled : csmul S (csmul (g b) z₁) = csmul S (csmul r₁ (f b)) := by
+          calc csmul S (csmul (g b) z₁)
+              = csmul (S ⊗ g b) z₁ := (csmul_assoc S (g b) z₁).symm
+            _ = csmul (g b ⊗ S) z₁ := by rw [OrdCommRing.mul_comm S (g b)]
+            _ = csmul (g b) (csmul S z₁) := csmul_assoc (g b) S z₁
+            _ = csmul (g b) (csmul r₁ Z) := by rw [hcol_hd_Z]
+            _ = csmul (g b ⊗ r₁) Z := (csmul_assoc (g b) r₁ Z).symm
+            _ = csmul (r₁ ⊗ g b) Z := by rw [OrdCommRing.mul_comm (g b) r₁]
+            _ = csmul r₁ (csmul (g b) Z) := csmul_assoc r₁ (g b) Z
+            _ = csmul r₁ (csmul S (f b)) := by rw [hZb]
+            _ = csmul (r₁ ⊗ S) (f b) := (csmul_assoc r₁ S (f b)).symm
+            _ = csmul (S ⊗ r₁) (f b) := by rw [OrdCommRing.mul_comm r₁ S]
+            _ = csmul S (csmul r₁ (f b)) := csmul_assoc S r₁ (f b)
+        exact csmul_cancel_left_of_pos hSpos hscaled
+    intro a ha b hb
+    cases ha with
+    | head =>
+      cases hb with
+      | head => rfl
+      | tail _ hbtl => exact hpair_hd b hbtl
+    | tail _ hatl =>
+      cases hb with
+      | head => exact (hpair_hd a hatl).symm
+      | tail _ hbtl => exact hih a hatl b hbtl
+
+private theorem TMatEntry_nonneg {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (t s : LinkState (2 * Ly + 1)) : 𝟎 ≼ TMatEntry Ly v t s :=
+  coeffLCR_nonneg (nonnegLCR_transferMatR hv (fun p hp => by
+    cases hp with | head => exact rle_of_lt OrdCommRing.zero_lt_one | tail _ h => cases h)) t
+
+private theorem TMatPowEntry_nonneg {Ly : Nat} {v : R} (hv : 𝟎 ≼ v)
+    (m : Nat) (t s : LinkState (2 * Ly + 1)) : 𝟎 ≼ TMatPowEntry Ly v m t s :=
+  coeffLCR_nonneg (nonnegLCR_transferMatR_pow hv m (fun p hp => by
+    cases hp with | head => exact rle_of_lt OrdCommRing.zero_lt_one | tail _ h => cases h)) t
+
+private theorem evalLCR_transferMatR_pow_sector_eq_rsumList {Ly : Nat} (v : R) (d m : Nat)
+    (basis : List (LinkState (2 * Ly + 1))) (hnd : basis.Nodup)
+    (hcov : ∀ q, q ∈ basis ↔ defectCount q = d)
+    (f : LinkState (2 * Ly + 1) → R) (s : LinkState (2 * Ly + 1)) (hs : defectCount s = d) :
+    evalLCR f (iter (transferMatR Ly v) m [(𝟏, s)]) =
+      rsumList (basis.map (fun t => TMatPowEntry Ly v m t s ⊗ f t)) := by
+  apply evalLCR_eq_rsumList f basis hnd
+  intro p hp
+  rw [hcov]
+  exact defectCount_transferMatR_pow v m (fun q hq => by
+    cases hq with | head => exact hs | tail _ h => cases h) p hp
+
+private theorem evalLCR_transferMatR_pow_left_eig {Ly : Nat} (v : R) (lam1 : R)
+    (x : LinkState (2 * Ly + 1) → R)
+    (heig : ∀ r, defectCount r = 1 → evalLCR x (transferMatR Ly v [(𝟏, r)]) = lam1 ⊗ x r) :
+    ∀ (m : Nat) (r : LinkState (2 * Ly + 1)), defectCount r = 1 →
+      evalLCR x (iter (transferMatR Ly v) m [(𝟏, r)]) = rpow lam1 m ⊗ x r := by
+  intro m
+  induction m with
+  | zero =>
+    intro r _
+    simp [iter, evalLCR, rpow, OrdCommRing.one_mul, radd_zero]
+  | succ m ih =>
+    intro r hr
+    rw [iter_succ_right, evalLCR_transferMatR_bind]
+    have hcongr : evalLCR (fun t => evalLCR x (transferMatR Ly v [(𝟏, t)])) (iter (transferMatR Ly v) m [(𝟏, r)]) =
+        evalLCR (fun t => lam1 ⊗ x t) (iter (transferMatR Ly v) m [(𝟏, r)]) := by
+      apply evalLCR_congr
+      intro p hp
+      have hp_def : defectCount p.2 = 1 := defectCount_transferMatR_pow v m (fun q hq => by
+        cases hq with | head => exact hr | tail _ h => cases h) p hp
+      exact heig p.2 hp_def
+    have hscale : evalLCR (fun t => lam1 ⊗ x t) (iter (transferMatR Ly v) m [(𝟏, r)]) =
+        lam1 ⊗ evalLCR x (iter (transferMatR Ly v) m [(𝟏, r)]) := by
+      generalize iter (transferMatR Ly v) m [(𝟏, r)] = u
+      induction u with
+      | nil => simp [evalLCR, rmul_zero]
+      | cons hd tl iht =>
+        rcases hd with ⟨c, s'⟩
+        simp only [evalLCR, iht, OrdCommRing.left_distrib]
+        congr 1
+        rw [← OrdCommRing.mul_assoc, OrdCommRing.mul_comm c lam1, OrdCommRing.mul_assoc]
+    rw [hcongr, hscale, ih r hr, ← OrdCommRing.mul_assoc, OrdCommRing.mul_comm lam1 (rpow lam1 m)]
+    rfl
+
+private theorem TMatPowEntry_sector_succ {Ly : Nat} (v : R) (d m : Nat)
+    (basis : List (LinkState (2 * Ly + 1))) (hnd : basis.Nodup)
+    (hcov : ∀ q, q ∈ basis ↔ defectCount q = d)
+    (s t : LinkState (2 * Ly + 1)) (hs : defectCount s = d) :
+    TMatPowEntry Ly v (m + 1) t s =
+      rsumList (basis.map (fun u => TMatPowEntry Ly v m u s ⊗ TMatEntry Ly v t u)) := by
+  unfold TMatPowEntry coeffLCR
+  rw [iter_succ_right, evalLCR_transferMatR_bind]
+  exact evalLCR_transferMatR_pow_sector_eq_rsumList v d m basis hnd hcov
+    (fun u => TMatEntry Ly v t u) s hs
+
+private theorem sector_eig_pow {Ly : Nat} (v : R) (d : Nat)
+    (basis : List (LinkState (2 * Ly + 1))) (hnd : basis.Nodup)
+    (hcov : ∀ q, q ∈ basis ↔ defectCount q = d)
+    (μ : Cpx R) (w : LinkState (2 * Ly + 1) → Cpx R)
+    (heig : ∀ s ∈ basis, cmul μ (w s) = csumList (basis.map (fun t => csmul (TMatEntry Ly v t s) (w t)))) :
+    ∀ m, ∀ s ∈ basis, cmul (cpow μ m) (w s) =
+      csumList (basis.map (fun t => csmul (TMatPowEntry Ly v m t s) (w t))) := by
+  intro m
+  induction m with
+  | zero =>
+    intro s hs
+    have hw_zero : ∀ t ∈ basis, csmul (TMatPowEntry Ly v 0 t s) (w t) =
+        (if t = s then w s else czero) := fun t _ => by
+      by_cases hts : t = s
+      · subst hts
+        have h1 : TMatPowEntry Ly v 0 t t = 𝟏 := by
+          simp [TMatPowEntry, iter, coeffLCR, evalLCR, OrdCommRing.one_mul, radd_zero]
+        rw [ite_eq_left rfl, h1]
+        rcases w t with ⟨wx, wy⟩; unfold csmul; simp [OrdCommRing.one_mul]
+      · have h0 : TMatPowEntry Ly v 0 t s = 𝟎 := by
+          simp [TMatPowEntry, iter, coeffLCR, evalLCR]
+          rw [ite_eq_right (fun h => hts h.symm), rmul_zero, radd_zero]
+        rw [ite_eq_right hts, h0]; exact csmul_zero_left _
+    have hsplit : ∀ l : List (LinkState (2 * Ly + 1)), l.Nodup → s ∈ l →
+        csumList (l.map (fun t => if t = s then w s else czero)) = w s := by
+      intro l hndl hsl
+      induction l with
+      | nil => cases hsl
+      | cons a tl ihl =>
+        rw [List.nodup_cons] at hndl
+        simp only [List.map_cons, csumList_cons]
+        by_cases has : a = s
+        · subst has
+          have htl0 : csumList (tl.map (fun t => if t = a then w a else czero)) = czero :=
+            csumList_zero_of_all_zero _ tl (fun q hq => by
+              have hqa : q ≠ a := fun h => hndl.1 (h ▸ hq)
+              rw [ite_eq_right hqa])
+          rw [ite_eq_left rfl, htl0, cadd_zero]
+        · have hstl : s ∈ tl := by cases hsl with | head => exact absurd rfl has | tail _ h => exact h
+          rw [ite_eq_right has, ihl hndl.2 hstl, czero_add]
+    have hcongr : csumList (basis.map (fun t => csmul (TMatPowEntry Ly v 0 t s) (w t))) =
+        csumList (basis.map (fun t => if t = s then w s else czero)) :=
+      congrArg csumList (List.map_congr_left hw_zero)
+    rw [hcongr, hsplit basis hnd hs, cpow, cone_mul]
+  | succ m ih =>
+    intro s hs
+    rw [cpow, cmul_comm (cpow μ m) μ, cmul_assoc, ih s hs, cmul_csumList]
+    have h1 : csumList (basis.map (fun u => cmul μ (csmul (TMatPowEntry Ly v m u s) (w u)))) =
+        csumList (basis.map (fun u => csmul (TMatPowEntry Ly v m u s) (cmul μ (w u)))) :=
+      congrArg csumList (List.map_congr_left fun u _ => cmul_csmul_right μ (TMatPowEntry Ly v m u s) (w u))
+    have h2 : csumList (basis.map (fun u => csmul (TMatPowEntry Ly v m u s) (cmul μ (w u)))) =
+        csumList (basis.map (fun u => csumList (basis.map (fun t =>
+          csmul (TMatPowEntry Ly v m u s ⊗ TMatEntry Ly v t u) (w t))))) := by
+      refine congrArg csumList (List.map_congr_left fun u hu => ?_)
+      rw [heig u hu, csmul_csumList]
+      exact congrArg csumList (List.map_congr_left fun t _ => (csmul_assoc _ _ _).symm)
+    rw [h1, h2, csumList_swap]
+    refine congrArg csumList (List.map_congr_left fun t _ => ?_)
+    rw [csumList_csmul_const (fun u => TMatPowEntry Ly v m u s ⊗ TMatEntry Ly v t u) (w t) basis]
+    rw [← TMatPowEntry_sector_succ v d m basis hnd hcov s t ((hcov s).mp hs)]
+
+theorem positive_real_higher_sector_strictly_dominated {Ly : Nat} {v : R} (hv : 𝟎 ≺ v)
+    (lam1 : R) (hlam1 : 𝟎 ≺ lam1)
+    (x : LinkState (2 * Ly + 1) → R) (hx_pos : ∀ t, 𝟎 ≺ x t)
+    (hx_eig : ∀ r, defectCount r = 1 → evalLCR x (transferMatR Ly v [(𝟏, r)]) = lam1 ⊗ x r)
+    (d : Nat) (hd : 2 ≤ d)
+    (basis : List (LinkState (2 * Ly + 1))) (hnd : basis.Nodup)
+    (hcov : ∀ q, q ∈ basis ↔ defectCount q = d)
+    (μ : Cpx R) (absMu : R) (habsMu0 : 𝟎 ≼ absMu) (habsMu_sq : cnormSq μ = absMu ⊗ absMu)
+    (w : LinkState (2 * Ly + 1) → Cpx R) (absW : LinkState (2 * Ly + 1) → R)
+    (habsW : ∀ s ∈ basis, 𝟎 ≼ absW s ∧ cnormSq (w s) = absW s ⊗ absW s)
+    (hnontriv : ∃ s₁ ∈ basis, 𝟎 ≺ absW s₁)
+    (heig : ∀ s ∈ basis, cmul μ (w s) = csumList (basis.map (fun t => csmul (TMatEntry Ly v t s) (w t)))) :
+    absMu ≺ lam1 ∧ cnormSq μ ≺ lam1 ⊗ lam1 := by
+  have hv_le : 𝟎 ≼ v := rle_of_lt hv
+  let y : LinkState (2 * Ly + 1) → R := fun t => x (closeDefects t)
+  have hy_pos : ∀ t, 𝟎 ≺ y t := fun t => hx_pos (closeDefects t)
+  have hne : basis ≠ [] := by
+    rcases hnontriv with ⟨s₁, hs₁, _⟩
+    intro hnil; rw [hnil] at hs₁; cases hs₁
+  rcases exists_ratio_max basis hne absW y (fun s hs => (habsW s hs).1) (fun s _ => hy_pos s) with
+    ⟨s₀, hs₀_mem, hs₀_max⟩
+  have hs₀_def : defectCount s₀ = d := (hcov s₀).mp hs₀_mem
+  have habsW_s0_pos : 𝟎 ≺ absW s₀ := by
+    rcases hnontriv with ⟨s₁, hs₁_mem, hs₁_pos⟩
+    have hprod_pos : 𝟎 ≺ absW s₁ ⊗ y s₀ := OrdCommRing.mul_pos _ _ hs₁_pos (hy_pos s₀)
+    have hle := rlt_of_lt_of_le hprod_pos (hs₀_max s₁ hs₁_mem)
+    rcases OrdCommRing.le_total (absW s₀) 𝟎 with hbad | hok
+    · have hnp : absW s₀ ⊗ y s₁ ≼ 𝟎 := by
+        have h1 := rmul_le_mul_of_nonneg_right hbad (rle_of_lt (hy_pos s₁))
+        rwa [rzero_mul] at h1
+      exact absurd (rlt_of_lt_of_le hle hnp) (rlt_irrefl _)
+    · rw [OrdCommRing.lt_iff_le_not_le]
+      refine ⟨hok, fun hzero => ?_⟩
+      have h0 : absW s₀ ⊗ y s₁ = 𝟎 := by
+        rw [OrdCommRing.le_antisymm _ _ hzero hok, rzero_mul]
+      rw [h0] at hle; exact absurd hle (rlt_irrefl _)
+  let m := 2 * Ly + 1
+  have hpow_eig := sector_eig_pow v d basis hnd hcov μ w heig m s₀ hs₀_mem
+  have hsum_bnd : CpxBound (cmul (cpow μ m) (w s₀))
+      (rsumList (basis.map (fun t => TMatPowEntry Ly v m t s₀ ⊗ absW t))) := by
+    rw [hpow_eig]
+    apply cpxBound_sum
+    intro t ht
+    exact cpxBound_csmul (TMatPowEntry_nonneg hv_le m t s₀)
+      ⟨(habsW t ht).1, by rw [(habsW t ht).2]; exact OrdCommRing.le_refl _⟩
+  have hnorm_lhs : cnormSq (cmul (cpow μ m) (w s₀)) = (rpow absMu m ⊗ absW s₀) ⊗ (rpow absMu m ⊗ absW s₀) := by
+    rw [cnormSq_mul, cnormSq_pow, habsMu_sq, (habsW s₀ hs₀_mem).2]
+    have hpow_sq : ∀ (a : R) (k : Nat), rpow (a ⊗ a) k = rpow a k ⊗ rpow a k := fun a k => by
+      induction k with
+      | zero => simp [rpow, OrdCommRing.one_mul]
+      | succ k ihk =>
+        unfold rpow; rw [ihk]
+        calc (rpow a k ⊗ rpow a k) ⊗ (a ⊗ a)
+            = rpow a k ⊗ (rpow a k ⊗ (a ⊗ a)) := OrdCommRing.mul_assoc _ _ _
+          _ = rpow a k ⊗ ((rpow a k ⊗ a) ⊗ a) := by rw [OrdCommRing.mul_assoc _ a a]
+          _ = rpow a k ⊗ ((a ⊗ rpow a k) ⊗ a) := by rw [OrdCommRing.mul_comm (rpow a k) a]
+          _ = rpow a k ⊗ (a ⊗ (rpow a k ⊗ a)) := by rw [OrdCommRing.mul_assoc a (rpow a k) a]
+          _ = (rpow a k ⊗ a) ⊗ (rpow a k ⊗ a) := (OrdCommRing.mul_assoc _ _ _).symm
+    rw [hpow_sq absMu m]
+    calc (rpow absMu m ⊗ rpow absMu m) ⊗ (absW s₀ ⊗ absW s₀)
+        = rpow absMu m ⊗ (rpow absMu m ⊗ (absW s₀ ⊗ absW s₀)) := OrdCommRing.mul_assoc _ _ _
+      _ = rpow absMu m ⊗ ((rpow absMu m ⊗ absW s₀) ⊗ absW s₀) := by rw [OrdCommRing.mul_assoc _ (absW s₀) (absW s₀)]
+      _ = rpow absMu m ⊗ ((absW s₀ ⊗ rpow absMu m) ⊗ absW s₀) := by rw [OrdCommRing.mul_comm (rpow absMu m) (absW s₀)]
+      _ = rpow absMu m ⊗ (absW s₀ ⊗ (rpow absMu m ⊗ absW s₀)) := by rw [OrdCommRing.mul_assoc (absW s₀)]
+      _ = (rpow absMu m ⊗ absW s₀) ⊗ (rpow absMu m ⊗ absW s₀) := (OrdCommRing.mul_assoc _ _ _).symm
+  have hle_sum : rpow absMu m ⊗ absW s₀ ≼
+      rsumList (basis.map (fun t => TMatPowEntry Ly v m t s₀ ⊗ absW t)) := by
+    have hnn_lhs := OrdCommRing.mul_nonneg _ _ (rpow_nonneg habsMu0 m) (rle_of_lt habsW_s0_pos)
+    exact rle_of_sq_le_sq hnn_lhs hsum_bnd.1 (hnorm_lhs ▸ hsum_bnd.2)
+  have hchain : (rpow absMu m ⊗ absW s₀) ⊗ y s₀ ≺ absW s₀ ⊗ (rpow lam1 m ⊗ y s₀) := by
+    have h1 : (rpow absMu m ⊗ absW s₀) ⊗ y s₀ ≼
+        rsumList (basis.map (fun t => (TMatPowEntry Ly v m t s₀ ⊗ absW t) ⊗ y s₀)) := by
+      rw [rsumList_scale_right (y s₀)]
+      exact rmul_le_mul_of_nonneg_right hle_sum (rle_of_lt (hy_pos s₀))
+    have h2 : rsumList (basis.map (fun t => (TMatPowEntry Ly v m t s₀ ⊗ absW t) ⊗ y s₀)) ≼
+        rsumList (basis.map (fun t => absW s₀ ⊗ (TMatPowEntry Ly v m t s₀ ⊗ y t))) := by
+      apply rsumList_le_of_le
+      intro t ht
+      calc (TMatPowEntry Ly v m t s₀ ⊗ absW t) ⊗ y s₀
+          = TMatPowEntry Ly v m t s₀ ⊗ (absW t ⊗ y s₀) := OrdCommRing.mul_assoc _ _ _
+        _ ≼ TMatPowEntry Ly v m t s₀ ⊗ (absW s₀ ⊗ y t) :=
+            rmul_le_mul_of_nonneg_left (hs₀_max t ht) (TMatPowEntry_nonneg hv_le m t s₀)
+        _ = absW s₀ ⊗ (TMatPowEntry Ly v m t s₀ ⊗ y t) := by
+            rw [← OrdCommRing.mul_assoc, OrdCommRing.mul_comm _ (absW s₀), OrdCommRing.mul_assoc]
+    have h3 : rsumList (basis.map (fun t => absW s₀ ⊗ (TMatPowEntry Ly v m t s₀ ⊗ y t))) =
+        absW s₀ ⊗ evalLCR y (iter (transferMatR Ly v) m [(𝟏, s₀)]) := by
+      rw [rsumList_scale_left (absW s₀)]
+      congr 1
+      exact (evalLCR_transferMatR_pow_sector_eq_rsumList v d m basis hnd hcov y s₀ hs₀_def).symm
+    have hlt_inter : evalLCR y (iter (transferMatR Ly v) m [(𝟏, s₀)]) ≺ rpow lam1 m ⊗ y s₀ := by
+      have hs0_ge2 : 2 ≤ defectCount s₀ := hs₀_def ▸ hd
+      have hstrict := transferMatR_pow_closeDefects_lt_of_higher_sector hv s₀ hs0_ge2 x hx_pos
+      have heig_close := evalLCR_transferMatR_pow_left_eig v lam1 x hx_eig m (closeDefects s₀)
+        (defectCount_closeDefects s₀)
+      rw [heig_close] at hstrict
+      exact hstrict
+    have h4 : absW s₀ ⊗ evalLCR y (iter (transferMatR Ly v) m [(𝟏, s₀)]) ≺ absW s₀ ⊗ (rpow lam1 m ⊗ y s₀) :=
+      rmul_lt_mul_of_pos_left hlt_inter habsW_s0_pos
+    rw [h3] at h2
+    exact rlt_of_le_of_lt (OrdCommRing.le_trans _ _ _ h1 h2) h4
+  have hreord_lhs : (rpow absMu m ⊗ absW s₀) ⊗ y s₀ = (absW s₀ ⊗ y s₀) ⊗ rpow absMu m := by
+    calc (rpow absMu m ⊗ absW s₀) ⊗ y s₀
+        = rpow absMu m ⊗ (absW s₀ ⊗ y s₀) := OrdCommRing.mul_assoc _ _ _
+      _ = (absW s₀ ⊗ y s₀) ⊗ rpow absMu m := OrdCommRing.mul_comm _ _
+  have hreord_rhs : absW s₀ ⊗ (rpow lam1 m ⊗ y s₀) = (absW s₀ ⊗ y s₀) ⊗ rpow lam1 m := by
+    calc absW s₀ ⊗ (rpow lam1 m ⊗ y s₀)
+        = absW s₀ ⊗ (y s₀ ⊗ rpow lam1 m) := by rw [OrdCommRing.mul_comm (rpow lam1 m)]
+      _ = (absW s₀ ⊗ y s₀) ⊗ rpow lam1 m := (OrdCommRing.mul_assoc _ _ _).symm
+  rw [hreord_lhs, hreord_rhs] at hchain
+  have hpow_lt : rpow absMu m ≺ rpow lam1 m :=
+    rmul_pos_cancel_lt (OrdCommRing.mul_pos _ _ habsW_s0_pos (hy_pos s₀)) hchain
+  have hlt : absMu ≺ lam1 := rpow_lt_imp_lt habsMu0 (rle_of_lt hlam1) hpow_lt
+  have hsq_lt : absMu ⊗ absMu ≺ lam1 ⊗ lam1 :=
+    rlt_of_le_of_lt (rmul_le_mul_of_nonneg_right (rle_of_lt hlt) habsMu0) (rmul_lt_mul_of_pos_left hlt hlam1)
+  exact ⟨hlt, habsMu_sq ▸ hsq_lt⟩
+
+theorem positive_real_sector1_unique_dominant_and_simple {Ly : Nat} {v : R} (hv : 𝟎 ≺ v)
+    (lam1 : R) (hlam1 : 𝟎 ≺ lam1)
+    (x : LinkState (2 * Ly + 1) → R) (hx_pos : ∀ t, 𝟎 ≺ x t)
+    (hx_eig : ∀ r, defectCount r = 1 → evalLCR x (transferMatR Ly v [(𝟏, r)]) = lam1 ⊗ x r)
+    (basis : List (LinkState (2 * Ly + 1))) (hnd : basis.Nodup)
+    (hcov : ∀ q, q ∈ basis ↔ defectCount q = 1)
+    (μ : Cpx R) (absMu : R) (habsMu0 : 𝟎 ≼ absMu) (habsMu_sq : cnormSq μ = absMu ⊗ absMu)
+    (w : LinkState (2 * Ly + 1) → Cpx R) (absW : LinkState (2 * Ly + 1) → R)
+    (habsW : ∀ s ∈ basis, 𝟎 ≼ absW s ∧ cnormSq (w s) = absW s ⊗ absW s)
+    (hnontriv : ∃ s₁ ∈ basis, 𝟎 ≺ absW s₁)
+    (heig : ∀ s ∈ basis, cmul μ (w s) = csumList (basis.map (fun t => csmul (TMatEntry Ly v t s) (w t)))) :
+    (absMu ≼ lam1 ∧ cnormSq μ ≼ lam1 ⊗ lam1) ∧
+    (cnormSq μ = lam1 ⊗ lam1 →
+      μ = ⟨lam1, 𝟎⟩ ∧
+      (∀ t ∈ basis, 𝟎 ≺ absW t) ∧
+      (∀ a ∈ basis, ∀ b ∈ basis, csmul (x a) (w b) = csmul (x b) (w a))) := by
+  have hv_le : 𝟎 ≼ v := rle_of_lt hv
+  have hne : basis ≠ [] := by
+    rcases hnontriv with ⟨s₁, hs₁, _⟩
+    intro hnil; rw [hnil] at hs₁; cases hs₁
+  rcases exists_ratio_max basis hne absW x (fun s hs => (habsW s hs).1) (fun s _ => hx_pos s) with
+    ⟨s₀, hs₀_mem, hs₀_max⟩
+  have hs₀_def : defectCount s₀ = 1 := (hcov s₀).mp hs₀_mem
+  have habsW_s0_pos : 𝟎 ≺ absW s₀ := by
+    rcases hnontriv with ⟨s₁, hs₁_mem, hs₁_pos⟩
+    have hprod_pos : 𝟎 ≺ absW s₁ ⊗ x s₀ := OrdCommRing.mul_pos _ _ hs₁_pos (hx_pos s₀)
+    have hle := rlt_of_lt_of_le hprod_pos (hs₀_max s₁ hs₁_mem)
+    rcases OrdCommRing.le_total (absW s₀) 𝟎 with hbad | hok
+    · have hnp : absW s₀ ⊗ x s₁ ≼ 𝟎 := by
+        have h1 := rmul_le_mul_of_nonneg_right hbad (rle_of_lt (hx_pos s₁))
+        rwa [rzero_mul] at h1
+      exact absurd (rlt_of_lt_of_le hle hnp) (rlt_irrefl _)
+    · rw [OrdCommRing.lt_iff_le_not_le]
+      refine ⟨hok, fun hzero => ?_⟩
+      have h0 : absW s₀ ⊗ x s₁ = 𝟎 := by
+        rw [OrdCommRing.le_antisymm _ _ hzero hok, rzero_mul]
+      rw [h0] at hle; exact absurd hle (rlt_irrefl _)
+  have hnorm_sq_pow : ∀ (a : R) (k : Nat), rpow (a ⊗ a) k = rpow a k ⊗ rpow a k := fun a k => by
+    induction k with
+    | zero => simp [rpow, OrdCommRing.one_mul]
+    | succ k ihk =>
+      unfold rpow; rw [ihk]
+      calc (rpow a k ⊗ rpow a k) ⊗ (a ⊗ a)
+          = rpow a k ⊗ (rpow a k ⊗ (a ⊗ a)) := OrdCommRing.mul_assoc _ _ _
+        _ = rpow a k ⊗ ((rpow a k ⊗ a) ⊗ a) := by rw [OrdCommRing.mul_assoc _ a a]
+        _ = rpow a k ⊗ ((a ⊗ rpow a k) ⊗ a) := by rw [OrdCommRing.mul_comm (rpow a k) a]
+        _ = rpow a k ⊗ (a ⊗ (rpow a k ⊗ a)) := by rw [OrdCommRing.mul_assoc a (rpow a k) a]
+        _ = (rpow a k ⊗ a) ⊗ (rpow a k ⊗ a) := (OrdCommRing.mul_assoc _ _ _).symm
+  have hle_step1 : absMu ≼ lam1 := by
+    have hsum1 : CpxBound (cmul μ (w s₀))
+        (rsumList (basis.map (fun t => TMatEntry Ly v t s₀ ⊗ absW t))) := by
+      rw [heig s₀ hs₀_mem]
+      apply cpxBound_sum
+      intro t ht
+      exact cpxBound_csmul (TMatEntry_nonneg hv_le t s₀)
+        ⟨(habsW t ht).1, by rw [(habsW t ht).2]; exact OrdCommRing.le_refl _⟩
+    have hnorm1 : cnormSq (cmul μ (w s₀)) = (absMu ⊗ absW s₀) ⊗ (absMu ⊗ absW s₀) := by
+      rw [cnormSq_mul, habsMu_sq, (habsW s₀ hs₀_mem).2]
+      calc (absMu ⊗ absMu) ⊗ (absW s₀ ⊗ absW s₀)
+          = absMu ⊗ (absMu ⊗ (absW s₀ ⊗ absW s₀)) := OrdCommRing.mul_assoc _ _ _
+        _ = absMu ⊗ ((absMu ⊗ absW s₀) ⊗ absW s₀) := by rw [OrdCommRing.mul_assoc _ (absW s₀) (absW s₀)]
+        _ = absMu ⊗ ((absW s₀ ⊗ absMu) ⊗ absW s₀) := by rw [OrdCommRing.mul_comm absMu (absW s₀)]
+        _ = absMu ⊗ (absW s₀ ⊗ (absMu ⊗ absW s₀)) := by rw [OrdCommRing.mul_assoc (absW s₀)]
+        _ = (absMu ⊗ absW s₀) ⊗ (absMu ⊗ absW s₀) := (OrdCommRing.mul_assoc _ _ _).symm
+    have hle1 : absMu ⊗ absW s₀ ≼ rsumList (basis.map (fun t => TMatEntry Ly v t s₀ ⊗ absW t)) :=
+      rle_of_sq_le_sq (OrdCommRing.mul_nonneg _ _ habsMu0 (rle_of_lt habsW_s0_pos)) hsum1.1 (hnorm1 ▸ hsum1.2)
+    have hchain1 : (absW s₀ ⊗ x s₀) ⊗ absMu ≼ (absW s₀ ⊗ x s₀) ⊗ lam1 := by
+      have hA : (absW s₀ ⊗ x s₀) ⊗ absMu = (absMu ⊗ absW s₀) ⊗ x s₀ := by
+        rw [OrdCommRing.mul_comm (absW s₀ ⊗ x s₀) absMu, ← OrdCommRing.mul_assoc, OrdCommRing.mul_comm absMu (absW s₀),
+            OrdCommRing.mul_comm (absW s₀) absMu]
+      have hB : (absMu ⊗ absW s₀) ⊗ x s₀ ≼
+          rsumList (basis.map (fun t => (TMatEntry Ly v t s₀ ⊗ absW t) ⊗ x s₀)) := by
+        rw [rsumList_scale_right (x s₀)]
+        exact rmul_le_mul_of_nonneg_right hle1 (rle_of_lt (hx_pos s₀))
+      have hC : rsumList (basis.map (fun t => (TMatEntry Ly v t s₀ ⊗ absW t) ⊗ x s₀)) ≼
+          rsumList (basis.map (fun t => absW s₀ ⊗ (TMatEntry Ly v t s₀ ⊗ x t))) := by
+        apply rsumList_le_of_le
+        intro t ht
+        calc (TMatEntry Ly v t s₀ ⊗ absW t) ⊗ x s₀
+            = TMatEntry Ly v t s₀ ⊗ (absW t ⊗ x s₀) := OrdCommRing.mul_assoc _ _ _
+          _ ≼ TMatEntry Ly v t s₀ ⊗ (absW s₀ ⊗ x t) :=
+              rmul_le_mul_of_nonneg_left (hs₀_max t ht) (TMatEntry_nonneg hv_le t s₀)
+          _ = absW s₀ ⊗ (TMatEntry Ly v t s₀ ⊗ x t) := by
+              rw [← OrdCommRing.mul_assoc, OrdCommRing.mul_comm _ (absW s₀), OrdCommRing.mul_assoc]
+      have hD : rsumList (basis.map (fun t => absW s₀ ⊗ (TMatEntry Ly v t s₀ ⊗ x t))) =
+          (absW s₀ ⊗ x s₀) ⊗ lam1 := by
+        rw [rsumList_scale_left (absW s₀)]
+        have hev1 := evalLCR_transferMatR_pow_sector_eq_rsumList v 1 1 basis hnd hcov x s₀ hs₀_def
+        have hiter1 : iter (transferMatR Ly v) 1 [(𝟏, s₀)] = transferMatR Ly v [(𝟏, s₀)] := rfl
+        have hT1 : ∀ t, TMatPowEntry Ly v 1 t s₀ = TMatEntry Ly v t s₀ := fun _ => rfl
+        simp only [hiter1, hT1] at hev1
+        rw [← hev1, hx_eig s₀ hs₀_def]
+        calc absW s₀ ⊗ (lam1 ⊗ x s₀)
+            = absW s₀ ⊗ (x s₀ ⊗ lam1) := by rw [OrdCommRing.mul_comm lam1 (x s₀)]
+          _ = (absW s₀ ⊗ x s₀) ⊗ lam1 := (OrdCommRing.mul_assoc _ _ _).symm
+      rw [hA, ← hD]
+      exact OrdCommRing.le_trans _ _ _ hB hC
+    exact rmul_pos_cancel_le (OrdCommRing.mul_pos _ _ habsW_s0_pos (hx_pos s₀)) hchain1
+  have hsq_le : cnormSq μ ≼ lam1 ⊗ lam1 := by
+    rw [habsMu_sq]
+    exact OrdCommRing.le_trans _ _ _
+      (rmul_le_mul_of_nonneg_right hle_step1 habsMu0)
+      (rmul_le_mul_of_nonneg_left hle_step1 (rle_of_lt hlam1))
+  refine ⟨⟨hle_step1, hsq_le⟩, fun hnorm_eq => ?_⟩
+  have habsMu_eq : absMu = lam1 :=
+    OrdCommRing.le_antisymm _ _ hle_step1
+      (rle_of_sq_le_sq (rle_of_lt hlam1) habsMu0 (by rw [← habsMu_sq, hnorm_eq]; exact OrdCommRing.le_refl _))
+  let M := (2 * Ly + 1) * (2 * Ly + 1) + 2
+  have hM_eig := sector_eig_pow v 1 basis hnd hcov μ w heig M s₀ hs₀_mem
+  have hM_bnd : CpxBound (cmul (cpow μ M) (w s₀))
+      (rsumList (basis.map (fun t => TMatPowEntry Ly v M t s₀ ⊗ absW t))) := by
+    rw [hM_eig]
+    apply cpxBound_sum
+    intro t ht
+    exact cpxBound_csmul (TMatPowEntry_nonneg hv_le M t s₀)
+      ⟨(habsW t ht).1, by rw [(habsW t ht).2]; exact OrdCommRing.le_refl _⟩
+  have hM_lhs_norm : cnormSq (cmul (cpow μ M) (w s₀)) =
+      (rpow absMu M ⊗ absW s₀) ⊗ (rpow absMu M ⊗ absW s₀) := by
+    rw [cnormSq_mul, cnormSq_pow, habsMu_sq, (habsW s₀ hs₀_mem).2, hnorm_sq_pow]
+    calc (rpow absMu M ⊗ rpow absMu M) ⊗ (absW s₀ ⊗ absW s₀)
+        = rpow absMu M ⊗ (rpow absMu M ⊗ (absW s₀ ⊗ absW s₀)) := OrdCommRing.mul_assoc _ _ _
+      _ = rpow absMu M ⊗ ((rpow absMu M ⊗ absW s₀) ⊗ absW s₀) := by rw [OrdCommRing.mul_assoc _ (absW s₀) (absW s₀)]
+      _ = rpow absMu M ⊗ ((absW s₀ ⊗ rpow absMu M) ⊗ absW s₀) := by rw [OrdCommRing.mul_comm (rpow absMu M) (absW s₀)]
+      _ = rpow absMu M ⊗ (absW s₀ ⊗ (rpow absMu M ⊗ absW s₀)) := by rw [OrdCommRing.mul_assoc (absW s₀)]
+      _ = (rpow absMu M ⊗ absW s₀) ⊗ (rpow absMu M ⊗ absW s₀) := (OrdCommRing.mul_assoc _ _ _).symm
+  have hM_le1 : rpow absMu M ⊗ absW s₀ ≼
+      rsumList (basis.map (fun t => TMatPowEntry Ly v M t s₀ ⊗ absW t)) :=
+    rle_of_sq_le_sq (OrdCommRing.mul_nonneg _ _ (rpow_nonneg habsMu0 M) (rle_of_lt habsW_s0_pos))
+      hM_bnd.1 (hM_lhs_norm ▸ hM_bnd.2)
+  have hM_le2 : rsumList (basis.map (fun t => (TMatPowEntry Ly v M t s₀ ⊗ absW t) ⊗ x s₀)) ≼
+      rsumList (basis.map (fun t => absW s₀ ⊗ (TMatPowEntry Ly v M t s₀ ⊗ x t))) := by
+    apply rsumList_le_of_le
+    intro t ht
+    calc (TMatPowEntry Ly v M t s₀ ⊗ absW t) ⊗ x s₀
+        = TMatPowEntry Ly v M t s₀ ⊗ (absW t ⊗ x s₀) := OrdCommRing.mul_assoc _ _ _
+      _ ≼ TMatPowEntry Ly v M t s₀ ⊗ (absW s₀ ⊗ x t) :=
+          rmul_le_mul_of_nonneg_left (hs₀_max t ht) (TMatPowEntry_nonneg hv_le M t s₀)
+      _ = absW s₀ ⊗ (TMatPowEntry Ly v M t s₀ ⊗ x t) := by
+          rw [← OrdCommRing.mul_assoc, OrdCommRing.mul_comm _ (absW s₀), OrdCommRing.mul_assoc]
+  have hM_rhs_eq : rsumList (basis.map (fun t => absW s₀ ⊗ (TMatPowEntry Ly v M t s₀ ⊗ x t))) =
+      (rpow absMu M ⊗ absW s₀) ⊗ x s₀ := by
+    rw [rsumList_scale_left (absW s₀),
+        ← evalLCR_transferMatR_pow_sector_eq_rsumList v 1 M basis hnd hcov x s₀ hs₀_def,
+        evalLCR_transferMatR_pow_left_eig v lam1 x hx_eig M s₀ hs₀_def, habsMu_eq]
+    calc absW s₀ ⊗ (rpow lam1 M ⊗ x s₀)
+        = (absW s₀ ⊗ rpow lam1 M) ⊗ x s₀ := (OrdCommRing.mul_assoc _ _ _).symm
+      _ = (rpow lam1 M ⊗ absW s₀) ⊗ x s₀ := by rw [OrdCommRing.mul_comm (absW s₀)]
+  have hM_le1x : (rpow absMu M ⊗ absW s₀) ⊗ x s₀ ≼
+      rsumList (basis.map (fun t => (TMatPowEntry Ly v M t s₀ ⊗ absW t) ⊗ x s₀)) := by
+    rw [rsumList_scale_right (x s₀)]
+    exact rmul_le_mul_of_nonneg_right hM_le1 (rle_of_lt (hx_pos s₀))
+  have hM_eq2 : rsumList (basis.map (fun t => (TMatPowEntry Ly v M t s₀ ⊗ absW t) ⊗ x s₀)) =
+      rsumList (basis.map (fun t => absW s₀ ⊗ (TMatPowEntry Ly v M t s₀ ⊗ x t))) :=
+    OrdCommRing.le_antisymm _ _ hM_le2 (by rw [hM_rhs_eq]; exact hM_le1x)
+  have hM_eq1 : rpow absMu M ⊗ absW s₀ =
+      rsumList (basis.map (fun t => TMatPowEntry Ly v M t s₀ ⊗ absW t)) := by
+    have hx_eq : rsumList (basis.map (fun t => TMatPowEntry Ly v M t s₀ ⊗ absW t)) ⊗ x s₀ =
+        (rpow absMu M ⊗ absW s₀) ⊗ x s₀ := by
+      rw [← rsumList_scale_right (x s₀), hM_eq2, hM_rhs_eq]
+    rw [OrdCommRing.mul_comm _ (x s₀), OrdCommRing.mul_comm _ (x s₀)] at hx_eq
+    exact (rmul_pos_cancel_eq (hx_pos s₀) hx_eq).symm
+  have hratio_eq : ∀ t ∈ basis, absW t ⊗ x s₀ = absW s₀ ⊗ x t := by
+    let D : LinkState (2 * Ly + 1) → R := fun t =>
+      TMatPowEntry Ly v M t s₀ ⊗ ((absW s₀ ⊗ x t) ⊝ (absW t ⊗ x s₀))
+    have hD_nn : ∀ t ∈ basis, 𝟎 ≼ D t := fun t ht =>
+      OrdCommRing.mul_nonneg _ _ (TMatPowEntry_nonneg hv_le M t s₀) (rsub_nonneg_of_le (hs₀_max t ht))
+    have hD_sum : rsumList (basis.map D) = 𝟎 := by
+      have hsplit : ∀ t : LinkState (2 * Ly + 1),
+          ((TMatPowEntry Ly v M t s₀ ⊗ absW t) ⊗ x s₀) ⊞ D t =
+            absW s₀ ⊗ (TMatPowEntry Ly v M t s₀ ⊗ x t) := fun t => by
+        dsimp only [D]
+        rw [OrdCommRing.mul_assoc (TMatPowEntry Ly v M t s₀) (absW t) (x s₀)]
+        rw [← OrdCommRing.left_distrib]
+        unfold rsub
+        rw [← OrdCommRing.add_assoc, OrdCommRing.add_comm (absW t ⊗ x s₀) (absW s₀ ⊗ x t),
+            OrdCommRing.add_assoc, OrdCommRing.add_comm (absW t ⊗ x s₀) (⊖(absW t ⊗ x s₀)),
+            OrdCommRing.add_left_neg, radd_zero]
+        calc TMatPowEntry Ly v M t s₀ ⊗ (absW s₀ ⊗ x t)
+            = (TMatPowEntry Ly v M t s₀ ⊗ absW s₀) ⊗ x t := (OrdCommRing.mul_assoc _ _ _).symm
+          _ = (absW s₀ ⊗ TMatPowEntry Ly v M t s₀) ⊗ x t := by
+                rw [OrdCommRing.mul_comm (TMatPowEntry Ly v M t s₀) (absW s₀)]
+          _ = absW s₀ ⊗ (TMatPowEntry Ly v M t s₀ ⊗ x t) := OrdCommRing.mul_assoc _ _ _
+      have h1 : rsumList (basis.map (fun t => (TMatPowEntry Ly v M t s₀ ⊗ absW t) ⊗ x s₀)) ⊞
+          rsumList (basis.map D) =
+          rsumList (basis.map (fun t => absW s₀ ⊗ (TMatPowEntry Ly v M t s₀ ⊗ x t))) := by
+        rw [← rsumList_add]
+        exact congrArg rsumList (List.map_congr_left fun t _ => hsplit t)
+      rw [hM_eq2] at h1
+      have hadd := radd_left_cancel (a := rsumList (basis.map D)) (b := 𝟎)
+        (c := rsumList (basis.map (fun t => absW s₀ ⊗ (TMatPowEntry Ly v M t s₀ ⊗ x t))))
+        (by rw [radd_zero]; exact h1)
+      exact hadd
+    intro t ht
+    have hDt0 := rsumList_eq_zero_of_all_nonneg D basis hD_nn hD_sum t ht
+    dsimp only [D] at hDt0
+    have hTpos : 𝟎 ≺ TMatPowEntry Ly v M t s₀ :=
+      transfer_sector1_primitive hv s₀ t hs₀_def ((hcov t).mp ht)
+    have hsub0 : (absW s₀ ⊗ x t) ⊝ (absW t ⊗ x s₀) = 𝟎 := by
+      rw [← rmul_zero (TMatPowEntry Ly v M t s₀)] at hDt0
+      exact rmul_pos_cancel_eq hTpos hDt0
+    have hcancel := radd_left_cancel (a := absW t ⊗ x s₀) (b := absW s₀ ⊗ x t) (c := ⊖(absW t ⊗ x s₀))
+      (by rw [OrdCommRing.add_left_neg, OrdCommRing.add_comm (⊖(absW t ⊗ x s₀))]; exact hsub0.symm)
+    exact hcancel
+  have hall_pos : ∀ t ∈ basis, 𝟎 ≺ absW t := fun t ht => by
+    have hprod_pos : 𝟎 ≺ absW s₀ ⊗ x t := OrdCommRing.mul_pos _ _ habsW_s0_pos (hx_pos t)
+    rw [← hratio_eq t ht] at hprod_pos
+    rcases OrdCommRing.le_total (absW t) 𝟎 with hbad | hok
+    · have hnp : absW t ⊗ x s₀ ≼ 𝟎 := by
+        have h1 := rmul_le_mul_of_nonneg_right hbad (rle_of_lt (hx_pos s₀))
+        rwa [rzero_mul] at h1
+      exact absurd (rlt_of_lt_of_le hprod_pos hnp) (rlt_irrefl _)
+    · rw [OrdCommRing.lt_iff_le_not_le]
+      refine ⟨hok, fun hzero => ?_⟩
+      have h0 : absW t ⊗ x s₀ = 𝟎 := by rw [OrdCommRing.le_antisymm _ _ hzero hok, rzero_mul]
+      rw [h0] at hprod_pos; exact absurd hprod_pos (rlt_irrefl _)
+  have hsum_norm_eq : cnormSq (csumList (basis.map (fun t => csmul (TMatPowEntry Ly v M t s₀) (w t)))) =
+      (rsumList (basis.map (fun t => TMatPowEntry Ly v M t s₀ ⊗ absW t))) ⊗
+      (rsumList (basis.map (fun t => TMatPowEntry Ly v M t s₀ ⊗ absW t))) := by
+    rw [← hM_eig, hM_lhs_norm, hM_eq1]
+  have hcol_M := cpx_sum_triangle_eq_all_collinear basis
+    (fun t => csmul (TMatPowEntry Ly v M t s₀) (w t))
+    (fun t => TMatPowEntry Ly v M t s₀ ⊗ absW t)
+    (fun t ht => ⟨OrdCommRing.mul_nonneg _ _ (TMatPowEntry_nonneg hv_le M t s₀) (habsW t ht).1, by
+      rw [csmul_eq_cmul, cnormSq_mul, (habsW t ht).2]
+      have hn0 : cnormSq ⟨TMatPowEntry Ly v M t s₀, 𝟎⟩ = TMatPowEntry Ly v M t s₀ ⊗ TMatPowEntry Ly v M t s₀ := by
+        unfold cnormSq; simp [rmul_zero, radd_zero]
+      rw [hn0]
+      let A := TMatPowEntry Ly v M t s₀; let B := absW t
+      calc (A ⊗ A) ⊗ (B ⊗ B) = A ⊗ (A ⊗ (B ⊗ B)) := OrdCommRing.mul_assoc _ _ _
+        _ = A ⊗ ((A ⊗ B) ⊗ B) := by rw [OrdCommRing.mul_assoc A B B]
+        _ = A ⊗ ((B ⊗ A) ⊗ B) := by rw [OrdCommRing.mul_comm A B]
+        _ = A ⊗ (B ⊗ (A ⊗ B)) := by rw [OrdCommRing.mul_assoc B A B]
+        _ = (A ⊗ B) ⊗ (A ⊗ B) := (OrdCommRing.mul_assoc _ _ _).symm⟩)
+    hsum_norm_eq
+  have hcol_w : ∀ a ∈ basis, ∀ b ∈ basis, csmul (absW b) (w a) = csmul (absW a) (w b) := by
+    intro a ha b hb
+    have hcm := hcol_M a ha b hb
+    have hTa : 𝟎 ≺ TMatPowEntry Ly v M a s₀ :=
+      transfer_sector1_primitive hv s₀ a hs₀_def ((hcov a).mp ha)
+    have hTb : 𝟎 ≺ TMatPowEntry Ly v M b s₀ :=
+      transfer_sector1_primitive hv s₀ b hs₀_def ((hcov b).mp hb)
+    have hL : csmul (TMatPowEntry Ly v M b s₀ ⊗ absW b) (csmul (TMatPowEntry Ly v M a s₀) (w a)) =
+        csmul (TMatPowEntry Ly v M a s₀ ⊗ TMatPowEntry Ly v M b s₀) (csmul (absW b) (w a)) := by
+      rw [← csmul_assoc, ← csmul_assoc]
+      congr 1
+      calc (TMatPowEntry Ly v M b s₀ ⊗ absW b) ⊗ TMatPowEntry Ly v M a s₀
+          = TMatPowEntry Ly v M b s₀ ⊗ (absW b ⊗ TMatPowEntry Ly v M a s₀) := OrdCommRing.mul_assoc _ _ _
+        _ = TMatPowEntry Ly v M b s₀ ⊗ (TMatPowEntry Ly v M a s₀ ⊗ absW b) := by
+              rw [OrdCommRing.mul_comm (absW b) (TMatPowEntry Ly v M a s₀)]
+        _ = (TMatPowEntry Ly v M b s₀ ⊗ TMatPowEntry Ly v M a s₀) ⊗ absW b := (OrdCommRing.mul_assoc _ _ _).symm
+        _ = (TMatPowEntry Ly v M a s₀ ⊗ TMatPowEntry Ly v M b s₀) ⊗ absW b := by
+              rw [OrdCommRing.mul_comm (TMatPowEntry Ly v M b s₀) (TMatPowEntry Ly v M a s₀)]
+        _ = TMatPowEntry Ly v M a s₀ ⊗ TMatPowEntry Ly v M b s₀ ⊗ absW b := rfl
+    have hR : csmul (TMatPowEntry Ly v M a s₀ ⊗ absW a) (csmul (TMatPowEntry Ly v M b s₀) (w b)) =
+        csmul (TMatPowEntry Ly v M a s₀ ⊗ TMatPowEntry Ly v M b s₀) (csmul (absW a) (w b)) := by
+      rw [← csmul_assoc, ← csmul_assoc, OrdCommRing.mul_assoc (TMatPowEntry Ly v M a s₀)]
+      congr 1
+      rw [OrdCommRing.mul_assoc, OrdCommRing.mul_comm (absW a) (TMatPowEntry Ly v M b s₀), ← OrdCommRing.mul_assoc]
+    rw [hL, hR] at hcm
+    exact csmul_cancel_left_of_pos (OrdCommRing.mul_pos _ _ hTa hTb) hcm
+  have hcol_x_s0 : ∀ t ∈ basis, csmul (x s₀) (w t) = csmul (x t) (w s₀) := by
+    intro t ht
+    have hcw := hcol_w t ht s₀ hs₀_mem
+    have hscaled : csmul (absW s₀) (csmul (x s₀) (w t)) = csmul (absW s₀) (csmul (x t) (w s₀)) := by
+      calc csmul (absW s₀) (csmul (x s₀) (w t))
+          = csmul (x s₀) (csmul (absW s₀) (w t)) := by
+              rw [← csmul_assoc, ← csmul_assoc, OrdCommRing.mul_comm (absW s₀) (x s₀)]
+        _ = csmul (x s₀) (csmul (absW t) (w s₀)) := by rw [hcw]
+        _ = csmul (absW t ⊗ x s₀) (w s₀) := by
+              rw [← csmul_assoc, OrdCommRing.mul_comm (x s₀) (absW t)]
+        _ = csmul (absW s₀ ⊗ x t) (w s₀) := by rw [hratio_eq t ht]
+        _ = csmul (absW s₀) (csmul (x t) (w s₀)) := csmul_assoc (absW s₀) (x t) (w s₀)
+    exact csmul_cancel_left_of_pos habsW_s0_pos hscaled
+  have hcol_x : ∀ a ∈ basis, ∀ b ∈ basis, csmul (x a) (w b) = csmul (x b) (w a) := by
+    intro a ha b hb
+    have hscaled : csmul (x s₀) (csmul (x a) (w b)) = csmul (x s₀) (csmul (x b) (w a)) := by
+      calc csmul (x s₀) (csmul (x a) (w b))
+          = csmul (x a) (csmul (x s₀) (w b)) := by
+              rw [← csmul_assoc, ← csmul_assoc, OrdCommRing.mul_comm (x s₀) (x a)]
+        _ = csmul (x a) (csmul (x b) (w s₀)) := by rw [hcol_x_s0 b hb]
+        _ = csmul (x b) (csmul (x a) (w s₀)) := by
+              rw [← csmul_assoc, ← csmul_assoc, OrdCommRing.mul_comm (x a) (x b)]
+        _ = csmul (x b) (csmul (x s₀) (w a)) := by rw [← hcol_x_s0 a ha]
+        _ = csmul (x s₀) (csmul (x b) (w a)) := by
+              rw [← csmul_assoc, ← csmul_assoc, OrdCommRing.mul_comm (x b) (x s₀)]
+    exact csmul_cancel_left_of_pos (hx_pos s₀) hscaled
+  have hmu_eq : μ = ⟨lam1, 𝟎⟩ := by
+    have hstep1_scaled : csmul (x s₀) (cmul μ (w s₀)) = csmul (x s₀) (cmul ⟨lam1, 𝟎⟩ (w s₀)) := by
+      calc csmul (x s₀) (cmul μ (w s₀))
+          = csmul (x s₀) (csumList (basis.map (fun t => csmul (TMatEntry Ly v t s₀) (w t)))) := by
+              rw [heig s₀ hs₀_mem]
+        _ = csumList (basis.map (fun t => csmul (TMatEntry Ly v t s₀) (csmul (x s₀) (w t)))) := by
+              rw [csmul_csumList]
+              refine congrArg csumList (List.map_congr_left fun t _ => ?_)
+              rw [← csmul_assoc, ← csmul_assoc, OrdCommRing.mul_comm (x s₀)]
+        _ = csumList (basis.map (fun t => csmul (TMatEntry Ly v t s₀ ⊗ x t) (w s₀))) := by
+              refine congrArg csumList (List.map_congr_left fun t ht => ?_)
+              rw [hcol_x_s0 t ht, ← csmul_assoc]
+        _ = csmul (rsumList (basis.map (fun t => TMatEntry Ly v t s₀ ⊗ x t))) (w s₀) :=
+              csumList_csmul_const _ (w s₀) basis
+        _ = csmul (lam1 ⊗ x s₀) (w s₀) := by
+              have hev1 := evalLCR_transferMatR_pow_sector_eq_rsumList v 1 1 basis hnd hcov x s₀ hs₀_def
+              have hiter1 : iter (transferMatR Ly v) 1 [(𝟏, s₀)] = transferMatR Ly v [(𝟏, s₀)] := rfl
+              have hT1 : ∀ t, TMatPowEntry Ly v 1 t s₀ = TMatEntry Ly v t s₀ := fun _ => rfl
+              simp only [hiter1, hT1] at hev1
+              rw [← hev1, hx_eig s₀ hs₀_def]
+        _ = csmul (x s₀) (csmul lam1 (w s₀)) := by
+              rw [OrdCommRing.mul_comm lam1 (x s₀), csmul_assoc]
+        _ = csmul (x s₀) (cmul ⟨lam1, 𝟎⟩ (w s₀)) := by rw [← csmul_eq_cmul]
+    have hcm : cmul μ (w s₀) = cmul ⟨lam1, 𝟎⟩ (w s₀) := csmul_cancel_left_of_pos (hx_pos s₀) hstep1_scaled
+    have hdiff : cmul (csub μ ⟨lam1, 𝟎⟩) (w s₀) = czero := by
+      cases hmu : μ with
+      | mk mr mi =>
+        cases hws0 : w s₀ with
+        | mk wr wi =>
+          have hre := congrArg Cpx.re hcm
+          have him := congrArg Cpx.im hcm
+          rw [hmu, hws0] at hre him
+          dsimp only [cmul, csub, czero, rsub] at hre him ⊢
+          have h1 : ((mr ⊞ (⊖lam1)) ⊗ wr) ⊞ (⊖((mi ⊞ (⊖𝟎)) ⊗ wi)) = 𝟎 := by
+            rw [rneg_zero, radd_zero, rright_distrib, rneg_mul]
+            have hsub0 : ((mr ⊗ wr) ⊞ (⊖(mi ⊗ wi))) ⊞ (⊖((lam1 ⊗ wr) ⊞ (⊖(𝟎 ⊗ wi)))) = 𝟎 := by
+              rw [hre, radd_right_neg]
+            rw [rneg_add, rneg_neg, rzero_mul, radd_zero] at hsub0
+            calc ((mr ⊗ wr) ⊞ (⊖(lam1 ⊗ wr))) ⊞ (⊖(mi ⊗ wi))
+                = (mr ⊗ wr) ⊞ ((⊖(lam1 ⊗ wr)) ⊞ (⊖(mi ⊗ wi))) := OrdCommRing.add_assoc _ _ _
+              _ = (mr ⊗ wr) ⊞ ((⊖(mi ⊗ wi)) ⊞ (⊖(lam1 ⊗ wr))) := by
+                    congr 1; exact OrdCommRing.add_comm _ _
+              _ = ((mr ⊗ wr) ⊞ (⊖(mi ⊗ wi))) ⊞ (⊖(lam1 ⊗ wr)) := (OrdCommRing.add_assoc _ _ _).symm
+              _ = 𝟎 := hsub0
+          have h2 : ((mr ⊞ (⊖lam1)) ⊗ wi) ⊞ ((mi ⊞ (⊖𝟎)) ⊗ wr) = 𝟎 := by
+            rw [rneg_zero, radd_zero, rright_distrib, rneg_mul]
+            have hsub0 : ((mr ⊗ wi) ⊞ (mi ⊗ wr)) ⊞ (⊖((lam1 ⊗ wi) ⊞ (𝟎 ⊗ wr))) = 𝟎 := by
+              rw [him, radd_right_neg]
+            rw [rzero_mul, radd_zero] at hsub0
+            calc ((mr ⊗ wi) ⊞ (⊖(lam1 ⊗ wi))) ⊞ (mi ⊗ wr)
+                = (mr ⊗ wi) ⊞ ((⊖(lam1 ⊗ wi)) ⊞ (mi ⊗ wr)) := OrdCommRing.add_assoc _ _ _
+              _ = (mr ⊗ wi) ⊞ ((mi ⊗ wr) ⊞ (⊖(lam1 ⊗ wi))) := by
+                    congr 1; exact OrdCommRing.add_comm _ _
+              _ = ((mr ⊗ wi) ⊞ (mi ⊗ wr)) ⊞ (⊖(lam1 ⊗ wi)) := (OrdCommRing.add_assoc _ _ _).symm
+              _ = 𝟎 := hsub0
+          rw [h1, h2]
+    have hnorm0 : cnormSq (csub μ ⟨lam1, 𝟎⟩) ⊗ (absW s₀ ⊗ absW s₀) = 𝟎 := by
+      rw [← (habsW s₀ hs₀_mem).2, ← cnormSq_mul, hdiff]
+      unfold cnormSq czero; rw [rmul_zero, radd_zero]
+    have hcs0 : cnormSq (csub μ ⟨lam1, 𝟎⟩) = 𝟎 := by
+      have hnorm0' : (absW s₀ ⊗ absW s₀) ⊗ cnormSq (csub μ ⟨lam1, 𝟎⟩) = (absW s₀ ⊗ absW s₀) ⊗ 𝟎 := by
+        rw [OrdCommRing.mul_comm, hnorm0, rmul_zero]
+      exact rmul_pos_cancel_eq (OrdCommRing.mul_pos _ _ habsW_s0_pos habsW_s0_pos) hnorm0'
+    have hsub_zero := (cnormSq_eq_zero_iff (csub μ ⟨lam1, 𝟎⟩)).mp hcs0
+    rcases μ with ⟨mr, mi⟩
+    dsimp only [csub, czero, rsub] at hsub_zero
+    have hre : mr ⊞ (⊖lam1) = 𝟎 := congrArg Cpx.re hsub_zero
+    have him : mi ⊞ (⊖𝟎) = 𝟎 := congrArg Cpx.im hsub_zero
+    rw [rneg_zero, radd_zero] at him
+    have hmr : mr = lam1 := radd_left_cancel (a := mr) (b := lam1) (c := ⊖lam1)
+      (by rw [OrdCommRing.add_comm (⊖lam1), OrdCommRing.add_left_neg]; exact hre)
+    rw [hmr, him]
+  exact ⟨hmu_eq, hall_pos, hcol_x⟩
+
+theorem positive_real_sector1_real_eigenspace_simple {Ly : Nat} {v : R} (hv : 𝟎 ≺ v)
+    (lam1 : R) (hlam1 : 𝟎 ≺ lam1)
+    (x : LinkState (2 * Ly + 1) → R) (hx_pos : ∀ t, 𝟎 ≺ x t)
+    (hx_eig : ∀ r, defectCount r = 1 → evalLCR x (transferMatR Ly v [(𝟏, r)]) = lam1 ⊗ x r)
+    (basis : List (LinkState (2 * Ly + 1))) (hnd : basis.Nodup)
+    (hcov : ∀ q, q ∈ basis ↔ defectCount q = 1)
+    (w : LinkState (2 * Ly + 1) → R)
+    (heig : ∀ s ∈ basis, lam1 ⊗ w s = rsumList (basis.map (fun t => TMatEntry Ly v t s ⊗ w t))) :
+    ∀ a ∈ basis, ∀ b ∈ basis, x a ⊗ w b = x b ⊗ w a := by
+  let absW : LinkState (2 * Ly + 1) → R := fun s =>
+    letI := Classical.propDecidable (𝟎 ≼ w s)
+    if 𝟎 ≼ w s then w s else ⊖(w s)
+  have habsW : ∀ s ∈ basis, 𝟎 ≼ absW s ∧ cnormSq ⟨w s, 𝟎⟩ = absW s ⊗ absW s := fun s _ => by
+    letI := Classical.propDecidable (𝟎 ≼ w s)
+    dsimp only [absW]
+    by_cases h : 𝟎 ≼ w s
+    · rw [ite_eq_left h]
+      exact ⟨h, by unfold cnormSq; rw [rmul_zero, radd_zero]⟩
+    · rw [ite_eq_right h]
+      rcases OrdCommRing.le_total (w s) 𝟎 with hneg | hpos
+      · exact ⟨rneg_nonneg_of_nonpos hneg, by unfold cnormSq; rw [rmul_zero, radd_zero, rneg_mul_neg]⟩
+      · exact absurd hpos h
+  by_cases hnontriv : ∃ s₁ ∈ basis, 𝟎 ≺ absW s₁
+  · have hcsum_real : ∀ (l : List (LinkState (2 * Ly + 1))) (f : LinkState (2 * Ly + 1) → R),
+        csumList (l.map (fun a => (⟨f a, 𝟎⟩ : Cpx R))) = ⟨rsumList (l.map f), 𝟎⟩ := fun l f => by
+      induction l with
+      | nil => rfl
+      | cons hd tl ih =>
+        simp only [List.map_cons, csumList_cons, rsumList_cons, ih]
+        unfold cadd; rw [OrdCommRing.zero_add]
+    have hcsmul_real : ∀ c r : R, csmul c ⟨r, 𝟎⟩ = ⟨c ⊗ r, 𝟎⟩ := fun c r => by
+      unfold csmul; rw [rmul_zero]
+    have hceig : ∀ s ∈ basis, cmul ⟨lam1, 𝟎⟩ ⟨w s, 𝟎⟩ =
+        csumList (basis.map (fun t => csmul (TMatEntry Ly v t s) ⟨w t, 𝟎⟩)) := by
+      intro s hs
+      have hmap : basis.map (fun t => csmul (TMatEntry Ly v t s) ⟨w t, 𝟎⟩) =
+          basis.map (fun t => (⟨TMatEntry Ly v t s ⊗ w t, 𝟎⟩ : Cpx R)) :=
+        List.map_congr_left fun t _ => hcsmul_real _ _
+      rw [hmap, hcsum_real basis (fun t => TMatEntry Ly v t s ⊗ w t)]
+      dsimp only [cmul, rsub]
+      rw [rmul_zero, rzero_mul, rmul_zero, rneg_zero, radd_zero, radd_zero, heig s hs]
+    have hres := (positive_real_sector1_unique_dominant_and_simple hv lam1 hlam1 x hx_pos hx_eig
+      basis hnd hcov ⟨lam1, 𝟎⟩ lam1 (rle_of_lt hlam1)
+      (by unfold cnormSq; rw [rmul_zero, radd_zero])
+      (fun t => ⟨w t, 𝟎⟩) absW habsW hnontriv hceig).2
+      (by unfold cnormSq; rw [rmul_zero, radd_zero])
+    intro a ha b hb
+    have hcol := congrArg Cpx.re (hres.2.2 a ha b hb)
+    unfold csmul at hcol
+    exact hcol
+  · intro a ha b hb
+    have hzero_w : ∀ q ∈ basis, w q = 𝟎 := fun q hq => by
+      have hq0 := (habsW q hq).1
+      have habs_zero : absW q = 𝟎 := by
+        by_cases hne : absW q = 𝟎
+        · exact hne
+        · have hpos : 𝟎 ≺ absW q := (OrdCommRing.lt_iff_le_not_le _ _).mpr
+            ⟨hq0, fun hle => hne (OrdCommRing.le_antisymm _ _ hle hq0)⟩
+          exact absurd ⟨q, hq, hpos⟩ hnontriv
+      have hsq : cnormSq ⟨w q, 𝟎⟩ = 𝟎 := by
+        rw [(habsW q hq).2, habs_zero, rmul_zero]
+      exact congrArg Cpx.re ((cnormSq_eq_zero_iff ⟨w q, 𝟎⟩).mp hsq)
+    rw [hzero_w a ha, hzero_w b hb, rmul_zero, rmul_zero]
+
+end PositiveRealDomination
+
 end SelfDualPottsStrip
+
 
 

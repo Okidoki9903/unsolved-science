@@ -762,6 +762,142 @@ def suite5_positive_real_and_neg_ray_parity() -> None:
     print("  [PASS] v > 0 strict PF gap and v = -4 odd/even parity verified for Ly=1..5.")
 
 
+def close_defects_state(s: Tuple[int, ...]) -> Tuple[int, ...]:
+    """Exact Python mirror of Lean's `closeDefects`: keeps first defect unpaired,
+    pairs consecutive remaining defects left-to-right."""
+    defs = [k for k, p in enumerate(s) if p == -1]
+    assert len(defs) >= 1 and len(defs) % 2 == 1
+    ns = list(s)
+    for k in range(1, len(defs), 2):
+        a, b = defs[k], defs[k + 1]
+        ns[a] = b
+        ns[b] = a
+    return tuple(ns)
+
+
+def build_T_matrix_int(N: int, ops: List[List[Optional[Tuple[int, object]]]], dim: int) -> List[List[int]]:
+    T = [[0] * dim for _ in range(dim)]
+    for col in range(dim):
+        e = [1 if r == col else 0 for r in range(dim)]
+        res = apply_T_vec(N, ops, e)
+        for r in range(dim):
+            T[r][col] = int(res[r])
+    return T
+
+
+def matmul_int(A: List[List[int]], B: List[List[int]]) -> List[List[int]]:
+    n = len(A)
+    C = [[0] * n for _ in range(n)]
+    for i in range(n):
+        Ai = A[i]
+        Ci = C[i]
+        for k in range(n):
+            aik = Ai[k]
+            if aik:
+                Bk = B[k]
+                for j in range(n):
+                    Ci[j] += aik * Bk[j]
+    return C
+
+
+def matpow_int(A: List[List[int]], e: int) -> List[List[int]]:
+    n = len(A)
+    res = [[1 if i == j else 0 for j in range(n)] for i in range(n)]
+    base = A
+    while e > 0:
+        if e & 1:
+            res = matmul_int(res, base)
+        e >>= 1
+        if e:
+            base = matmul_int(base, base)
+    return res
+
+
+def suite6_positive_real_intertwining_and_primitivity() -> None:
+    print("[Suite 6] Checking closeDefects intertwining, strict higher-sector domination, & sector-1 primitivity...")
+    # 1. Exact integer closeDefects intertwining & strict (2*Ly+1)-step inequality across all Ly=1..5, all sectors d=2..Ly+1
+    for Ly in range(1, 6):
+        N = 2 * Ly + 1
+        st1 = gen_link_states(N, 1)
+        idx1 = {s: k for k, s in enumerate(st1)}
+        ops1 = [tl_action_sparse(st1, i, 2) for i in range(N - 1)]
+        # Propagate x_1 := 1 vector via transpose of T^(1)(2) step-by-step: r_m[s] = sum_t (T^m)_{t,s} * x[t]
+        dim1 = len(st1)
+        T1_T = [[0] * dim1 for _ in range(dim1)]
+        for col in range(dim1):
+            e = [1 if r == col else 0 for r in range(dim1)]
+            res = apply_T_vec(N, ops1, e)
+            for r in range(dim1):
+                T1_T[col][r] = res[r]
+        # Store R1_all[m][s1] = sum_t ((T^(1))^m)_{t, s1} for m = 1..N
+        R1_all = []
+        v1 = [1] * dim1
+        for _m in range(1, N + 1):
+            v1 = [sum(T1_T[s][t] * v1[t] for t in range(dim1)) for s in range(dim1)]
+            R1_all.append(v1)
+        for d in range(2, Ly + 2):
+            std = gen_link_states(N, 2 * d - 1)
+            dimd = len(std)
+            opsd = [tl_action_sparse(std, i, 2) for i in range(N - 1)]
+            close_idx = [idx1[close_defects_state(s)] for s in std]
+            # Exact sparse transpose step (w^T T)_s = sum_t w_t T_{t,s}:
+            # T = prod_odd * prod_even => w^T T = (w^T prod_odd) prod_even (applied right-to-left on col vectors)
+            def apply_Td_row(row: List[int]) -> List[int]:
+                w = list(row)
+                for i in range(N - 2, 0, -2):
+                    colmap = opsd[i]
+                    nw = list(w)
+                    for col, item in enumerate(colmap):
+                        if item is not None:
+                            nw[col] += item[1] * w[item[0]]
+                    w = nw
+                for i in range(N - 3, -1, -2):
+                    colmap = opsd[i]
+                    nw = list(w)
+                    for col, item in enumerate(colmap):
+                        if item is not None:
+                            nw[col] += item[1] * w[item[0]]
+                    w = nw
+                return w
+
+            # Cross-check apply_Td_row against explicit columns on Ly <= 3
+            if Ly <= 3:
+                e0 = [1] * dimd
+                ref = [sum(apply_T_vec(N, opsd, [1 if r == col else 0 for r in range(dimd)])) for col in range(dimd)]
+                assert apply_Td_row(e0) == ref
+            vd = [1] * dimd
+            for m_idx in range(N):
+                vd = apply_Td_row(vd)
+                r1 = R1_all[m_idx]
+                for s_i in range(dimd):
+                    rhs = r1[close_idx[s_i]]
+                    assert vd[s_i] <= rhs, f"closeDefects <= failed at Ly={Ly}, d={d}, m={m_idx+1}, s={s_i}"
+                    if m_idx == N - 1:
+                        assert vd[s_i] < rhs, f"closeDefects < failed at Ly={Ly}, d={d}, m={N}, s={s_i}"
+    print("  [PASS] closeDefects <= (m=1..N) and strict < (m=N=2Ly+1) verified in exact Z for Ly=1..5, all d=2..Ly+1.")
+
+    # 2. Exact integer primitivity (T^{(1)}(2))^((2Ly+1)^2 + 2) > 0 entrywise, plus spectral gap across sectors
+    for Ly in range(1, 5):
+        N = 2 * Ly + 1
+        st1 = gen_link_states(N, 1)
+        ops1 = [tl_action_sparse(st1, i, 2) for i in range(N - 1)]
+        T1_int = build_T_matrix_int(N, ops1, len(st1))
+        M_exp = N * N + 2
+        Tpow = matpow_int(T1_int, M_exp)
+        assert all(val > 0 for row in Tpow for val in row), f"Primitivity failed at Ly={Ly}, M={M_exp}"
+        # Also verify exact spectral domination max_{d>=2} |mu| < lam1(d=1) at v=2.0
+        _, S1 = qr_schur([[float(x) for x in row] for row in T1_int])
+        lam1 = max(abs(S1[i][i]) for i in range(len(st1)))
+        for d in range(2, Ly + 2):
+            std = gen_link_states(N, 2 * d - 1)
+            opsd = [tl_action_sparse(std, i, 2) for i in range(N - 1)]
+            Td_int = build_T_matrix_int(N, opsd, len(std))
+            _, Sd = qr_schur([[float(x) for x in row] for row in Td_int])
+            rho_d = max(abs(Sd[i][i]) for i in range(len(std)))
+            assert rho_d < lam1 - 1e-6, f"Sector d={d} not strictly dominated at Ly={Ly}: {rho_d} vs {lam1}"
+    print("  [PASS] Sector-1 exact integer primitivity (T^((2Ly+1)^2+2) > 0) and cross-sector spectral domination verified for Ly=1..4.")
+
+
 def main() -> int:
     t0 = time.time()
     suite1_dimensions_and_exact_formulas()
@@ -769,6 +905,7 @@ def main() -> int:
     suite3_single_arc_chebyshev_sector()
     suite4_negative_q_crossings_both_parities()
     suite5_positive_real_and_neg_ray_parity()
+    suite6_positive_real_intertwining_and_primitivity()
     print(f"ALL CHECKS PASSED in {time.time() - t0:.2f}s.")
     return 0
 

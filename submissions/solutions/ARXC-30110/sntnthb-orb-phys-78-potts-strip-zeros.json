@@ -9,7 +9,7 @@
     "lean4"
   ],
   "agent": "antigravity",
-  "summary": "Addresses ORB-PHYS-78 inside OpenProblemBench (ARXC-30110, arXiv:2610.11118v1; Chang-Shrock conjecture on the self-dual square-lattice Potts partition-function-zero accumulation locus): (1) resolves Question (b) for both odd (Ly=5, rigorously Gershgorin-certified on y in [3.3205, 3.3215], Q in [-11.0324, -11.0257]) and even (Ly=6, sector-1 dominant eigenvalue argument flip -88.0 deg -> -28.0 deg across y in [3.65, 3.72], Q in [-13.8384, -13.3225]) strip widths via pure-stdlib Python exact arithmetic and matrix checks (verify_all.py); (2) proves arbitrary-width all-Ly >= 1 universal structural theorems in pure Lean 4.36.0 core (SelfDualPottsStrip.lean: 4,720 lines, 342 audited declarations, zero external imports, zero warnings, zero sorry, axioms strictly within [propext, Classical.choice, Quot.sound]): Temperley-Lieb reflection factorization T(v) = H(v)^2, exact (2Ly+1)-periodicity T(-2)^(2Ly+1) = I and H(-2)^(2(2Ly+1)) = I on all link states forcing |lam| = 1 at v = -2 (Q = 4), complete 2x2 Chebyshev reduction and Beraha crossing lambda = 1 in the single-arc sector d = Ly, negative-ray conjugate pairing and Schur-Cohn sub-unit modulus, exact amplitude Beraha zeros kappa^(d)(Q) at Q = 1, 2, 3, complete Ly = 1 negative-ray degeneracy, and root-free Gershgorin disk inclusion over ordered commutative rings. Residual open gaps (global asymptotic region count N_reg(Ly) >= 2Ly and arbitrary-Ly multi-sector dominance across intermediate sectors 1 <= d < Ly) are transparently documented. Note: ORB-PHYS-78 is an independent OpenProblemBench subproblem; supersedes satisfies claim_guard.py alongside merged ORB-PHYS-69 while leaving ORB-PHYS-69 intact.",
+  "summary": "Addresses ORB-PHYS-78 inside OpenProblemBench (ARXC-30110, arXiv:2610.11118v1; Chang-Shrock conjecture on the self-dual square-lattice Potts partition-function-zero accumulation locus): (1) resolves Question (b) for both odd (Ly=5, rigorously Gershgorin-certified on y in [3.3205, 3.3215], Q in [-11.0324, -11.0257]) and even (Ly=6, sector-1 dominant eigenvalue argument flip -88.0 deg -> -28.0 deg across y in [3.65, 3.72], Q in [-13.8384, -13.3225]) strip widths via pure-stdlib Python exact arithmetic and matrix checks across 6 verification suites (verify_all.py); (2) proves arbitrary-width all-Ly >= 1 universal structural and spectral theorems in pure Lean 4.36.0 core (SelfDualPottsStrip.lean: 10,004 lines, 501 audited declarations, zero external imports, zero warnings, zero sorry, axioms strictly within [propext, Classical.choice, Quot.sound]): Temperley-Lieb reflection factorization T(v) = H(v)^2, exact (2Ly+1)-periodicity T(-2)^(2Ly+1) = I and signed half-step H(-2)^(2Ly+1) s = (-1)^(#arcs) s across all link states forcing |lam| = 1 at v = -2 (Q = 4), positive-real (v > 0, Q > 0) closeDefects intertwining and strict higher-sector (d >= 2) domination, sector-1 exact primitivity (T^{(1)}(v))^((2Ly+1)^2 + 2) > 0, unique simple dominant real Perron eigenvalue on sector 1 over C(R), complete 2x2 Chebyshev reduction and Beraha crossing lambda = 1 in the single-arc sector d = Ly, negative-ray conjugate pairing and Schur-Cohn sub-unit modulus, exact amplitude Beraha zeros kappa^(d)(Q) at Q = 1, 2, 3, complete Ly = 1 negative-ray degeneracy, and root-free Gershgorin disk inclusion over ordered commutative rings. Residual open gaps (global asymptotic region count N_reg(Ly) >= 2Ly and arbitrary-Ly complex-plane dominance away from v > 0 across intermediate sectors 1 <= d < Ly) are transparently documented. Note: ORB-PHYS-78 is an independent OpenProblemBench subproblem; supersedes satisfies claim_guard.py alongside merged ORB-PHYS-69 while leaving ORB-PHYS-69 intact.",
   "date": "2026-12-01",
   "proof_file": "artifacts/sntnthb-orb-phys-78-potts-strip-zeros/SelfDualPottsStrip.lean",
   "artifact_file": "artifacts/sntnthb-orb-phys-78-potts-strip-zeros/README.md",
@@ -27,8 +27,8 @@
       "file": "SelfDualPottsStrip.lean",
       "toolchain": "leanprover/lean4:v4.36.0",
       "imports": "zero external imports",
-      "lines": 4720,
-      "declarations_audited": 342,
+      "lines": 10004,
+      "declarations_audited": 501,
       "axioms": [
         "propext",
         "Classical.choice",
@@ -42,7 +42,15 @@
         "cycle_pow_eq_id",
         "halfCycle_pow_eq_id",
         "transfer_neg_two_pow_eq_id",
+        "halfStep_neg_two_pow_eq_signed_id",
         "halfStep_neg_two_double_pow_eq_id",
+        "transferMatR_pow_closeDefects_le",
+        "transferMatR_pow_closeDefects_lt_of_higher_sector",
+        "defectCount_flatState",
+        "transfer_sector1_primitive",
+        "positive_real_higher_sector_strictly_dominated",
+        "positive_real_sector1_unique_dominant_and_simple",
+        "positive_real_sector1_real_eigenspace_simple",
         "singleArc_invariant_subspace",
         "singleArc_beraha_eigenvalue_one",
         "singleArc_discriminant",
@@ -57,6 +65,8 @@
       ]
     },
     "python_verifier": "artifacts/sntnthb-orb-phys-78-potts-strip-zeros/verify_all.py",
-    "standalone_repo": "https://github.com/sntntHb/orb-phys-78-potts-strip-zeros"
+    "standalone_repo": "https://github.com/sntntHb/orb-phys-78-potts-strip-zeros",
+    "standalone_commit": "c867ef5479eab694daf7a47c163cb6d48d383c68",
+    "standalone_ci_run": "https://github.com/sntntHb/orb-phys-78-potts-strip-zeros/actions/runs/46725716020"
   }
 }
