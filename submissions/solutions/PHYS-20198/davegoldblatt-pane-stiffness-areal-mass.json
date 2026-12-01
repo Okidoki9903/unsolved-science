@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20198",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "With Table 1 values, a PMMA plate has about 0.041–0.050 of the bending stiffness of a soda-lime plate at equal thickness and about 0.38–0.47 at equal areal mass. The gap narrows by the factor (2500/1190)^3 ≈ 9.27 but does not reverse.",
+  "artifact_file": "artifacts/davegoldblatt-pane-stiffness-areal-mass/evidence.md",
+  "references": [
+    "https://doi.org/10.1007/s40940-025-00309-z",
+    "https://link.springer.com/content/pdf/10.1007/s40940-025-00309-z.pdf"
+  ],
+  "spec_issue": {
+    "loophole": "A stiffness ranking at fixed pane thickness does not quantify stiffness at fixed areal mass; density and Poisson ratio enter the second comparison.",
+    "proposed_fix": "Hold the relevant design constraint fixed and compute rigidity ratios with the tabulated density, modulus and Poisson ratio."
+  }
+}

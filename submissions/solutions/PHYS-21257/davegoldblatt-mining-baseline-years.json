@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21257",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "Table 4 lists a 30% Scope 1 and 2 reduction by 2030 for both Agnico Eagle Mines (2021 baseline) and Barrick Gold (2018 baseline). Spread evenly from the baseline year, this corresponds to about 3.9 versus 2.9 %/yr compound, or 3.3 versus 2.5 percentage points of baseline per year linear.",
+  "artifact_file": "artifacts/davegoldblatt-mining-baseline-years/evidence.md",
+  "references": [
+    "https://doi.org/10.1007/s13563-025-00554-2",
+    "https://link.springer.com/content/pdf/10.1007/s13563-025-00554-2.pdf"
+  ],
+  "spec_issue": {
+    "loophole": "Equal 2030 percentage reductions can imply different year-by-year rates because the companies used different baseline years.",
+    "proposed_fix": "Retain corporate scope, baseline year and target year, then compare the constant-compound equivalents independently of actual achieved reductions."
+  }
+}

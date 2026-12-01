@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21333",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra"
+  ],
+  "date": "2026-11-30",
+  "summary": "Two models in Samuel and colleagues' InSight study give radii of 1,650 and 1,820 km for the metallic core. Under spherical geometry the smaller core occupies about 25.5% less volume; its modeled density is about 5.5% higher.",
+  "artifact_file": "artifacts/davegoldblatt-mars-core-volume-sensitivity/evidence.md",
+  "references": [
+    "https://doi.org/10.1038/s41467-026-72080-w",
+    "https://www.nature.com/articles/s41586-023-06601-8"
+  ],
+  "spec_issue": {
+    "loophole": "A seismic liquid-boundary radius can include molten silicate above metal. Comparing such radii as if both located the metal boundary changes inferred composition and mass.",
+    "proposed_fix": "Report whether the model includes a basal molten silicate layer and which material boundary defines the core radius. Compare like quantities before integrating volume and density."
+  }
+}

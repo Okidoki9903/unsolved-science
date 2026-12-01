@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21512",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "Predicted minus observed protostar counts are +3.7, +1.4, +1.1 and +0.5 for Orion A, California, Taurus and Orion B (1.12%, 2.59%, 2.16%, 0.56%), totalling +6.7 on 524, or 1.28%. Orion A has the largest absolute residual and California the largest relative one.",
+  "artifact_file": "artifacts/davegoldblatt-protostellar-cloud-residuals/evidence.md",
+  "references": [
+    "https://doi.org/10.1088/0004-637x/778/2/133",
+    "https://arxiv.org/pdf/1309.7055"
+  ],
+  "spec_issue": {
+    "loophole": "A pooled protostar residual does not reveal whether predictions overshoot every cloud or whether the largest absolute error is also the largest relative error.",
+    "proposed_fix": "Report signed and relative residuals per named cloud as well as the sum; keep the four cloud denominators separate."
+  }
+}

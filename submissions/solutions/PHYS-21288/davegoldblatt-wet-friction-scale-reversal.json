@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21288",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "For DNA-1A in Table 2, tan(phi_mu) rises from 0.384 dry to 0.577 wet at 1 N contact force, while tan of the low-stress bulk angle falls from 1.107 to 1.032. The measurements give an opposite-signed pair conditional on the 1 N test load, not a demonstrated scale effect.",
+  "artifact_file": "artifacts/davegoldblatt-wet-friction-scale-reversal/evidence.md",
+  "references": [
+    "https://doi.org/10.2478/sgem-2022-0014",
+    "https://sciendo.com/pdf/10.2478/sgem-2022-0014"
+  ],
+  "spec_issue": {
+    "loophole": "A wet–dry contrast in interparticle friction can have the opposite sign to the low-stress bulk response in the same granular material.",
+    "proposed_fix": "Match material and stress regime and distinguish the contact-level and bulk angles, reporting the tangent conversion where coefficients are compared."
+  }
+}

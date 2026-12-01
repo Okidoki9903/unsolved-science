@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21409",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "In Table 2, BAT99 52 (WC4) and SMC AB 10 (WN3) share log Q(H I) = 49.5 but have log Q(He II) of 40.4 and 48.1. The He II to H I photon-rate ratios are about 8e-10 and 0.04, a contrast of 10^7.7, roughly 5e7.",
+  "artifact_file": "artifacts/davegoldblatt-ionizing-hardness/evidence.md",
+  "references": [
+    "https://doi.org/10.1017/s1743921325103670",
+    "https://arxiv.org/pdf/2601.00373"
+  ],
+  "spec_issue": {
+    "loophole": "Matching hydrogen-ionizing rates does not identify the helium-ionizing rates or spectral hardness of massive stars.",
+    "proposed_fix": "Use the total photon-rate columns for both species, retain their logarithmic units, and compute the hardness ratio for each named source."
+  }
+}

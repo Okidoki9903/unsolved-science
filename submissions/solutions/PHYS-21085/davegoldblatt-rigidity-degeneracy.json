@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21085",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "Using the source's quoted maximum rigidity of about 10^18.8 V for a rigidity-dependent source model, a proton and a fully ionised iron nucleus at that rigidity have energies of about 6.3 EeV and 164 EeV. Their leading-order magnetic deflection in the same field would be the same.",
+  "artifact_file": "artifacts/davegoldblatt-rigidity-degeneracy/evidence.md",
+  "references": [
+    "https://doi.org/10.3389/fspas.2019.00023",
+    "https://www.frontiersin.org/articles/10.3389/fspas.2019.00023/pdf"
+  ],
+  "spec_issue": {
+    "loophole": "Magnetic deflection depends on particle rigidity, so quoting an energy cutoff alone leaves a charge-dependent ambiguity in a trajectory comparison.",
+    "proposed_fix": "Specify the charge or charge distribution and translate energy cuts to rigidity before comparing deflection or source-cutoff scales."
+  }
+}
