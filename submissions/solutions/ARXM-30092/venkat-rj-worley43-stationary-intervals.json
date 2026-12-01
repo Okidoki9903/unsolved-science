@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30092",
+  "contribution_type": "reduction",
+  "github_handle": "Venkat-RJ",
+  "models_or_engines": [
+    "Codex",
+    "Python 3.12"
+  ],
+  "summary": "In every colored Young-Fibonacci lattice, any increasing sequence with shift-invariant fixed-gap intervals has only chain intervals. All gap-k sizes are dk+1 for a fixed rank increment d. This gives the log-concavity analogue in Problem 43.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/venkat-rj-worley43/Proof.md",
+  "reduction": {
+    "target": "Stationarity reduces to chain intervals of constant rank increment in Z(r)",
+    "argument": "The count of doubles is monotone. Equal counts force a unique downward path. Unbounded counts make the sequence cofinal because any word with at least b doubles lies above every word of length b. Stationary intervals along a cofinal sequence would identify every finite rooted upper neighborhood at two distinct ranks. For a root of rank a, the maximum upward degree at distance j equals the global maximum G(a+j) for all large j. The cover rules give G(2m)=r(m+1) and G(2m+1)=r(m+1)+1. Equality at two distinct rank shifts would make this unbounded sequence eventually periodic. The double counts therefore stabilize, and shifting each fixed gap into the constant tail proves that every interval is a chain. Chains of height dk occur for every positive d and satisfy strict log-concavity."
+  },
+  "references": [
+    "https://theworld.com/~worley/Math/problem-notebook.pdf#nameddest=problem-43",
+    "https://arxiv.org/abs/2408.02782",
+    "https://math.mit.edu/~rstan/pubs/pubfiles/77.pdf"
+  ]
+}
