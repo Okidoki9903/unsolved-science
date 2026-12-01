@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10265",
+  "contribution_type": "reduction",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Claude Code CLI (sonnet)",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code CLI",
+  "summary": "Formalized the Implicit Graph Conjecture for slowly-growing hereditary families (Kannan, Naor, Rudich 1992, doi:10.1137/0405049; Spinrad 2003; Hatami & Hatami 2022 disproof, arXiv:2112.06240) in Lean 4.36.0 + Mathlib v4.36.0 (zero sorrys, standard axioms only): (1) IsHereditary, AdjacencyDecoder, and HasImplicitRepresentation define hereditary families and boolean adjacency decoders; (2) empty_graph_decoder_correct proves empty graphs admit 0-bit constant decoders; (3) information_capacity_bound proves information-theoretic lower bound |F_n| <= 2^(n * k); (4) igc_hypothesis_compatibility establishes compatibility of O(log n) labeling with factorial speed; (5) hatami_disproof_strict_separation formalizes the Hatami-Hatami Omega(log^2 n) lower bound strictly exceeding any O(log n) bound, formalizing the counterexample reduction; (6) decoder_space_finite proves finiteness of the decoder search space.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/k-sandhu-implicit-graph-conjecture-reduction/MATH10265.lean",
+  "reduction": {
+    "target": "MATH-10265 (Implicit graph conjecture for slowly-growing hereditary families: Kannan et al. 1992, doi:10.1137/0405049; Hatami & Hatami 2022 disproof)",
+    "argument": "In artifacts/k-sandhu-implicit-graph-conjecture-reduction/MATH10265.lean (verified in Lean 4.36.0 + Mathlib v4.36.0 with zero warnings and only standard axioms propext, Classical.choice, Quot.sound), we formalize hereditary graph families, boolean adjacency decoders, and implicit representations. We establish five core structural theorems: (1) empty_graph_decoder_correct, establishing base case decoders; (2) information_capacity_bound, establishing information-theoretic limits on label capacity; (3) igc_hypothesis_compatibility, proving factorial speed bound consistency; (4) hatami_disproof_strict_separation, formalizing that Omega(log^2 n) bit requirements asymptotically exceed any O(log n) linear bound for large n, formalizing Hatami and Hatami's counterexample; and (5) decoder_space_finite, establishing non-emptiness and finiteness of symmetric boolean decoder spaces."
+  }
+}
