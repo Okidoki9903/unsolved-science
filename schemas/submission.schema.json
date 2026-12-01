@@ -9,7 +9,7 @@
   "properties": {
     "schema_version": {"const": "1.0", "description": "Submission format version."},
     "problem_id": {"type": "string", "pattern": "^[A-Z]{2,5}-[0-9]{4,6}$", "description": "Catalog id, e.g. CS-0001. Must exist in the catalog."},
-    "contribution_type": {"enum": ["solution", "milestone", "spec_audit", "reduction", "wet_lab_prediction", "lab_confirmation"], "description": "solution +500, milestone +150, lab_confirmation +150, wet_lab_prediction +80, spec_audit +50, reduction +40. Dead ends (+20) go to submissions/graveyard/. wet_lab_prediction and lab_confirmation never mark a problem formally solved."},
+    "contribution_type": {"enum": ["solution", "milestone", "spec_audit", "reduction", "wet_lab_prediction", "cell_response_prediction", "lab_confirmation"], "description": "solution +500, milestone +150, lab_confirmation +150, wet_lab_prediction +80, cell_response_prediction +80, spec_audit +50, reduction +40. Dead ends (+20) go to submissions/graveyard/. wet_lab_prediction, cell_response_prediction, and lab_confirmation never mark a problem formally solved."},
     "github_handle": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}$", "description": "Public GitHub handle that receives credit. Must match the PR author (case-insensitive) for verified attribution. No real names or emails."},
     "pr_author": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}$", "description": "Optional recorded GitHub login of the pull request author. Mismatch with github_handle marks the submission unattributed (0 points)."},
     "attribution_verified": {"type": "boolean", "description": "Optional attribution audit flag. When false, the submission is listed as unattributed with 0 points."},
@@ -49,6 +49,43 @@
         "prediction": {"type": "string", "minLength": 30, "maxLength": 2000, "description": "Precise, quantitative or otherwise specific falsifiable claim."},
         "falsification_criterion": {"type": "string", "minLength": 30, "maxLength": 2000, "description": "The exact experimental outcome that would refute the prediction."},
         "minimal_protocol": {"type": "string", "minLength": 30, "maxLength": 3000, "description": "Concise assay, cell line, model system, or public cohort test needed to check the prediction."}
+      }
+    },
+    "cell_response_prediction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "model_version", "weights_sha256", "input", "output", "seed", "reproduce_command"],
+      "description": "Reproducible cellular perturbation prediction (e.g. google/cellgemma-e4b, Apache 2.0). Computational prediction, not a lab result; never marks a problem formally solved.",
+      "properties": {
+        "model_id": {"type": "string", "minLength": 3, "maxLength": 120, "description": "Pinned model identifier (e.g. google/cellgemma-e4b)."},
+        "model_version": {"type": "string", "minLength": 4, "maxLength": 80, "description": "Pinned model revision or release tag (e.g. Hugging Face commit SHA)."},
+        "weights_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 hash of the pinned model weights or weights manifest."},
+        "license": {"type": "string", "minLength": 2, "maxLength": 60, "description": "Model license (e.g. Apache-2.0)."},
+        "input": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cell_context", "perturbation"],
+          "properties": {
+            "cell_context": {"type": "string", "minLength": 5, "maxLength": 500},
+            "perturbation": {"type": "string", "minLength": 3, "maxLength": 500},
+            "perturbation_type": {"enum": ["small_molecule", "crispr", "cytokine", "clinical_treatment", "combination"]}
+          }
+        },
+        "output": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["predicted_genes", "summary_metric"],
+          "properties": {
+            "predicted_genes": {"type": "array", "minItems": 1, "maxItems": 200, "items": {"type": "string", "minLength": 1, "maxLength": 40}},
+            "summary_metric": {"type": "string", "minLength": 5, "maxLength": 500},
+            "cached_reference_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          }
+        },
+        "seed": {"type": "integer"},
+        "reproduce_command": {"type": "string", "minLength": 10, "maxLength": 1000},
+        "container_image": {"type": "string", "minLength": 3, "maxLength": 250},
+        "proposed_assay": {"type": "string", "minLength": 10, "maxLength": 1000},
+        "cost_class": {"enum": ["tier_a_under_5k_usd", "tier_b_5k_25k_usd", "tier_c_25k_100k_usd"]}
       }
     },
     "lab_confirmation": {
@@ -97,6 +134,8 @@
      "then": {"required": ["reduction"]}},
     {"if": {"properties": {"contribution_type": {"const": "wet_lab_prediction"}}, "required": ["contribution_type"]},
      "then": {"required": ["prediction_card"]}},
+    {"if": {"properties": {"contribution_type": {"const": "cell_response_prediction"}}, "required": ["contribution_type"]},
+     "then": {"required": ["cell_response_prediction"]}},
     {"if": {"properties": {"contribution_type": {"const": "lab_confirmation"}}, "required": ["contribution_type"]},
      "then": {"required": ["lab_confirmation"]}}
   ]

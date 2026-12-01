@@ -50,6 +50,8 @@ GRAVEYARD_PATH = WEB_DATA / "graveyard.json"
 LEADERBOARD_PATH = WEB_DATA / "leaderboard.json"
 VERIFIED_PATH = WEB_DATA / "verified.json"
 EMPIRICAL_PATH = WEB_DATA / "empirical_track.json"
+WETLAB_READY_PATH = WEB_DATA / "wetlab_ready.json"
+WETLAB_EXPORT_PATH = WEB_DATA / "wetlab_export.json"
 BENCHMARK_PATH = WEB_DATA / "benchmark.json"
 STATEMENT_REVIEWS_PATH = WEB_DATA / "statement_reviews.json"
 MAINTAINERS_PATH = WEB_DATA / "maintainers.json"
@@ -63,7 +65,7 @@ REFERENCE_BASELINES = [
     ("PHYS-0001", "verifiers/phys-0001-qldpc/example_steane_7_1_3.json", "Steane [[7,1,3]] exact GF(2) CSS check with exact distance"),
     ("HLTH-0001", "verifiers/hlth-0001-nowcasting/example_baseline_submission.json", "Nowcasting reference baseline (public dev set, WIS <= 25)"),
 ]
-TYPE_LABEL = {"solution": "Solution", "milestone": "Milestone", "spec_audit": "Spec audit", "reduction": "Reduction", "dead_end": "Dead end", "wet_lab_prediction": "Testable prediction", "lab_confirmation": "Lab confirmation"}
+TYPE_LABEL = {"solution": "Solution", "milestone": "Milestone", "spec_audit": "Spec audit", "reduction": "Reduction", "dead_end": "Dead end", "wet_lab_prediction": "Testable prediction", "cell_response_prediction": "Cell response prediction (computational, not a lab result)", "lab_confirmation": "Lab confirmation"}
 
 
 # --------------------------------------------------------------------------- signing
@@ -183,6 +185,7 @@ def reference_entries(signer: Signer, curated_graveyard: list[dict[str, Any]], a
 
 BADGES = [("solution", "Solver"), ("milestone", "Milestone Hunter"),
           ("lab_confirmation", "Lab Confirmer"), ("wet_lab_prediction", "Prediction Author"),
+          ("cell_response_prediction", "Cell-Response Modeler"),
           ("reduction", "Reducer"), ("spec_audit", "Spec Auditor"), ("dead_end", "Graveyard Cartographer")]
 
 
@@ -673,7 +676,7 @@ def _submission_id(path: str) -> str:
     return f"{p.parent.name}/{p.stem}"
 
 
-def empirical_track(valid: list[sl.Result]) -> dict[str, Any]:
+def empirical_track(valid: list[sl.Result], *, include_curated_ready: bool = False) -> dict[str, Any]:
     """Build the empirical / wet-lab track without touching formal verified/solved status.
 
     Progression: open -> computational_candidates -> wet_lab_ready
@@ -710,6 +713,23 @@ def empirical_track(valid: list[sl.Result]) -> dict[str, Any]:
         if STATUS_RANK.get(status, 0) > STATUS_RANK.get(row["empirical_status"], 0):
             row["empirical_status"] = status
 
+    if include_curated_ready and WETLAB_READY_PATH.is_file():
+        ready_cfg = load_json(WETLAB_READY_PATH, {})
+        for item in ready_cfg.get("ready_problems") or []:
+            pid = str(item.get("problem_id") or "").strip()
+            if not pid or pid not in catalog:
+                continue
+            row = ensure_problem(pid)
+            if row is not None:
+                row["wet_lab_ready_reason"] = {
+                    "target": item.get("target") or "",
+                    "assay_type": item.get("assay_type") or "",
+                    "cost_class": item.get("cost_class") or "",
+                    "reason": item.get("reason") or "",
+                    "cellgemma_fit": bool(item.get("cellgemma_fit")),
+                }
+                bump(pid, "wet_lab_ready")
+
     for r in valid:
         data = r.data
         ctype = r.contribution_type
@@ -717,7 +737,40 @@ def empirical_track(valid: list[sl.Result]) -> dict[str, Any]:
         if not pid:
             continue
         card = data.get("prediction_card") if isinstance(data.get("prediction_card"), dict) else None
-        if ctype == "wet_lab_prediction" or (card and (ctype == "wet_lab_prediction" or sl.is_empirical_problem(catalog.get(pid)))):
+        if ctype == "cell_response_prediction" and isinstance(data.get("cell_response_prediction"), dict):
+            crp = data["cell_response_prediction"]
+            inp = crp.get("input") or {}
+            out_obj = crp.get("output") or {}
+            sid = _submission_id(r.path)
+            entry = {
+                "id": sid,
+                "problem_id": pid,
+                "contribution_type": "cell_response_prediction",
+                "handle": data["github_handle"],
+                "agent": data.get("agent") or "",
+                "date": data.get("date") or "",
+                "summary": (data.get("summary") or "").strip(),
+                "disclaimer": "Computational prediction, not a lab result.",
+                "model_id": crp.get("model_id") or "",
+                "model_version": crp.get("model_version") or "",
+                "weights_sha256": crp.get("weights_sha256") or "",
+                "seed": crp.get("seed"),
+                "reproduce_command": crp.get("reproduce_command") or "",
+                "prediction": f"{inp.get('perturbation', '')} in {inp.get('cell_context', '')}: {out_obj.get('summary_metric', '')}".strip(),
+                "falsification_criterion": "Experimental perturbation in the named human cell context fails to reproduce the predicted gene-expression response.",
+                "minimal_protocol": crp.get("proposed_assay") or "Wet-lab perturbation assay with RNA-seq / flow-cytometry readout vs. vehicle.",
+                "cost_class": crp.get("cost_class") or "",
+                "submission_path": r.path,
+                "submission_url": BLOB_BASE + r.path,
+                "confirmations": [],
+            }
+            predictions.append(entry)
+            pred_by_id[sid] = entry
+            row = ensure_problem(pid)
+            if row is not None:
+                row["prediction_ids"].append(sid)
+            bump(pid, "wet_lab_ready")
+        elif ctype == "wet_lab_prediction" or (card and (ctype == "wet_lab_prediction" or sl.is_empirical_problem(catalog.get(pid)))):
             if card and all(card.get(k) for k in ("prediction", "falsification_criterion", "minimal_protocol")):
                 sid = _submission_id(r.path)
                 entry = {
@@ -829,6 +882,89 @@ def empirical_track(valid: list[sl.Result]) -> dict[str, Any]:
     }
 
 
+def wetlab_export(valid: list[sl.Result], empirical: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Build partner-ready wet-lab funding export (`web/data/wetlab_export.json`).
+
+    Combines curated `wet_lab_ready` problems (target, proposed assay, required budget class)
+    with merged computational/wet-lab predictions and experimental lab confirmations.
+    """
+    ready_cfg = load_json(WETLAB_READY_PATH, {})
+    budget_labels = ready_cfg.get("budget_classes") or {}
+    emp = empirical if empirical is not None else empirical_track(valid, include_curated_ready=True)
+    preds_by_pid: dict[str, list[dict[str, Any]]] = {}
+    for pred in emp.get("predictions") or []:
+        preds_by_pid.setdefault(pred["problem_id"], []).append(pred)
+    confs_by_pid: dict[str, list[dict[str, Any]]] = {}
+    for conf in emp.get("confirmations") or []:
+        confs_by_pid.setdefault(conf["problem_id"], []).append(conf)
+
+    opportunities: list[dict[str, Any]] = []
+    for row in emp.get("problems") or []:
+        pid = row["problem_id"]
+        reason_obj = row.get("wet_lab_ready_reason") or {}
+        preds = preds_by_pid.get(pid, [])
+        confs = confs_by_pid.get(pid, [])
+        cost_key = reason_obj.get("cost_class") or next((p.get("cost_class") for p in preds if p.get("cost_class")), "tier_b_5k_25k_usd")
+        proposed_assay = reason_obj.get("assay_type") or next((p.get("minimal_protocol") for p in preds if p.get("minimal_protocol")), "")
+        opportunities.append({
+            "problem_id": pid,
+            "title": row.get("title") or pid,
+            "domain": row.get("domain") or "",
+            "field": row.get("field") or "",
+            "subfield": row.get("subfield") or "",
+            "problem_url": f"https://unsolvedscience.org/problems/#{pid}",
+            "empirical_status": row.get("empirical_status") or "wet_lab_ready",
+            "target": reason_obj.get("target") or row.get("title") or pid,
+            "proposed_assay": proposed_assay,
+            "required_budget_class": cost_key,
+            "required_budget_label": budget_labels.get(cost_key, cost_key),
+            "reason": reason_obj.get("reason") or "Submitted wet-lab prediction ready for experimental replication.",
+            "cellgemma_fit": bool(reason_obj.get("cellgemma_fit")),
+            "predictions": [
+                {
+                    "id": p.get("id"),
+                    "contribution_type": p.get("contribution_type", "wet_lab_prediction"),
+                    "handle": p.get("handle"),
+                    "date": p.get("date"),
+                    "prediction": p.get("prediction"),
+                    "model_id": p.get("model_id"),
+                    "disclaimer": "Computational prediction, not a lab result.",
+                    "submission_url": p.get("submission_url"),
+                }
+                for p in preds
+            ],
+            "confirmations": [
+                {
+                    "id": c.get("id"),
+                    "outcome": c.get("outcome"),
+                    "lab_or_authors": c.get("lab_or_authors"),
+                    "credit": c.get("credit"),
+                    "evidence_doi": c.get("evidence_doi"),
+                    "evidence_url": c.get("evidence_url"),
+                }
+                for c in confs
+            ],
+        })
+
+    return {
+        "updated_at": emp.get("updated_at") or SEED_DATE,
+        "disclaimer": (
+            "Computational predictions (including CellGemma cellular response predictions) "
+            "are computational predictions, not lab results. Experimental confirmation requires "
+            "a wet-lab study with a DOI or public evidence URL."
+        ),
+        "cellgemma_reference": ready_cfg.get("cellgemma_reference") or {},
+        "budget_classes": budget_labels,
+        "counts": {
+            "ready_problems": len(opportunities),
+            "cellgemma_fit_problems": sum(1 for o in opportunities if o["cellgemma_fit"]),
+            "predictions": len(emp.get("predictions") or []),
+            "confirmations": len(emp.get("confirmations") or []),
+        },
+        "opportunities": opportunities,
+    }
+
+
 def progress_summary(valid: list[sl.Result], graveyard: list[dict[str, Any]]) -> dict[str, Any]:
     """Honest global progress: no reference baselines, no catalogue padding.
 
@@ -851,7 +987,7 @@ def progress_summary(valid: list[sl.Result], graveyard: list[dict[str, Any]]) ->
     } - solved
     claimed_unverified = {r.data["problem_id"] for r in unverified_sol_subs} - solved - solved_ext
     milestone_p = {r.data["problem_id"] for r in valid if r.contribution_type == "milestone"} - solved
-    other_p = {r.data["problem_id"] for r in valid if r.contribution_type in ("reduction", "spec_audit", "wet_lab_prediction", "lab_confirmation")}
+    other_p = {r.data["problem_id"] for r in valid if r.contribution_type in ("reduction", "spec_audit", "wet_lab_prediction", "cell_response_prediction", "lab_confirmation")}
     dead_p = {g["problem_id"] for g in graveyard if g.get("problem_id") in sl.catalog()}
     in_progress = (milestone_p | claimed_unverified | other_p | dead_p) - solved - solved_ext
     missing_stmt_all = {pid for pid, p in sl.catalog().items() if p.get("statement_status") == "missing"}
@@ -981,8 +1117,10 @@ def main() -> int:
     lb_changed = write_if_changed(LEADERBOARD_PATH, payload)
     verified = verified_showcase(valid)
     vf_changed = write_if_changed(VERIFIED_PATH, verified)
-    empirical = empirical_track(valid)
+    empirical = empirical_track(valid, include_curated_ready=True)
     em_changed = write_if_changed(EMPIRICAL_PATH, empirical)
+    wl_export = wetlab_export(valid, empirical)
+    wl_changed = write_if_changed(WETLAB_EXPORT_PATH, wl_export)
     benchmark = model_benchmark(valid)
     bm_changed = write_if_changed(BENCHMARK_PATH, benchmark)
     print(f"Leaderboard: {len(people)} contributor(s) + {len(refs)} reference entries "

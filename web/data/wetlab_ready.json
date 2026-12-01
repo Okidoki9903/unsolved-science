@@ -1,0 +1,104 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-12-01",
+  "disclaimer": "Computational predictions are not lab results. Formal Lean 4 and machine-verified solved status is never changed by computational or wet-lab predictions.",
+  "cellgemma_reference": {
+    "model_id": "google/cellgemma-e4b",
+    "base_model": "google/gemma-4-E4B-it",
+    "pinned_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+    "license": "Apache-2.0",
+    "license_url": "https://ai.google.dev/gemma/apache_2",
+    "huggingface_url": "https://huggingface.co/google/cellgemma-e4b",
+    "model_card_url": "https://gemma.ai/models/cellgemma/model-card/",
+    "launch_blog_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+    "github_org_url": "https://github.com/google-gemma",
+    "hardware_note": "Gemma 4 E4B base (~4.5B effective parameters); runs locally on a single workstation GPU."
+  },
+  "budget_classes": {
+    "tier_a_under_5k_usd": "Tier A (< $5k USD) — biochemical / cell-free / SPR / qPCR assay",
+    "tier_b_5k_25k_usd": "Tier B ($5k–$25k USD) — primary cell culture / GPCR panel / patch-clamp / immunofluorescence",
+    "tier_c_25k_100k_usd": "Tier C ($25k–$100k USD) — scRNA-seq perturbation / CAR T co-culture / iPSC disease model"
+  },
+  "ready_problems": [
+    {
+      "problem_id": "ARXB-30011",
+      "target": "Drug-tolerant and surface-antigen-escaped tumor cell states (epigenetic / small-molecule sensitizers)",
+      "assay_type": "Single-cell RNA-seq + surface-antigen flow cytometry / cytotoxic T-cell co-culture",
+      "cost_class": "tier_c_25k_100k_usd",
+      "cellgemma_fit": true,
+      "reason": "Directly matches CellGemma's validated cellular perturbation regime (predicting small-molecule / CRISPR / cytokine responses in resistant cancer cells to restore target antigen expression)."
+    },
+    {
+      "problem_id": "HLTH-20770",
+      "target": "Human oligodendrocyte precursor cell (OPC) differentiation block in chronic MS lesions",
+      "assay_type": "Primary human OPC differentiation culture with MBP+ immunofluorescence at day 14 vs. vehicle",
+      "cost_class": "tier_b_5k_25k_usd",
+      "cellgemma_fit": true,
+      "reason": "Well-defined cellular state transition amenable to small-molecule and cytokine perturbation screens with a quantitative binary readout (MBP+ fraction)."
+    },
+    {
+      "problem_id": "HLTH-20771",
+      "target": "Microglial and astrocytic neuroinflammatory drivers of PIRA",
+      "assay_type": "Human iPSC-derived microglia cytokine perturbation + scRNA-seq / multiplex ELISA panel",
+      "cost_class": "tier_c_25k_100k_usd",
+      "cellgemma_fit": true,
+      "reason": "Perturbational transcriptomics can rank candidate pathway modulators and measurable secreted biomarkers before prospective validation."
+    },
+    {
+      "problem_id": "BIO-10025",
+      "target": "Human orphan GPCRs and nuclear receptors lacking known endogenous ligands",
+      "assay_type": "CellGemma transcriptional response screen + cellular cAMP / beta-arrestin GPCR activation panel",
+      "cost_class": "tier_b_5k_25k_usd",
+      "cellgemma_fit": true,
+      "reason": "Candidate endogenous metabolites and peptides can be prioritized in silico and tested directly in standard commercial GPCR cellular reporter assays."
+    },
+    {
+      "problem_id": "PHARM-0001",
+      "target": "Antibiotic-resistant metallo- and serine-beta-lactamases (NDM-1 / KPC-2) with hERG safety window",
+      "assay_type": "Biochemical enzyme IC50 panel + bacterial MIC rescue + automated patch-clamp hERG assay",
+      "cost_class": "tier_b_5k_25k_usd",
+      "cellgemma_fit": false,
+      "reason": "Standardized CRO enzyme + MIC + hERG assays allow rapid experimental falsification of in-silico inhibitor candidates."
+    },
+    {
+      "problem_id": "BIO-0003",
+      "target": "Cryptic allosteric pockets on therapeutically relevant proteins (e.g. PTP1B vs. TCPTP selectivity)",
+      "assay_type": "Enzymatic allosteric inhibition assay + HDX-MS or cellular target-engagement CETSA",
+      "cost_class": "tier_b_5k_25k_usd",
+      "cellgemma_fit": true,
+      "reason": "Allosteric leads can be cross-checked for downstream cellular signaling shifts with CellGemma and validated via standard biochemical/CETSA assays."
+    },
+    {
+      "problem_id": "BIO-0002",
+      "target": "Protein-ligand binding kinetics (k_on / k_off) and residence time",
+      "assay_type": "Surface Plasmon Resonance (SPR) / Bio-Layer Interferometry (BLI) kinetic titration",
+      "cost_class": "tier_a_under_5k_usd",
+      "cellgemma_fit": false,
+      "reason": "Low-cost, high-precision kinetic assay directly tests predicted residence times against experimental k_on and k_off values."
+    },
+    {
+      "problem_id": "BIO-0005",
+      "target": "De novo designed artificial enzymes targeting natural catalytic efficiency (k_cat / K_M)",
+      "assay_type": "Cell-free protein synthesis + Michaelis-Menten spectrophotometric kinetics",
+      "cost_class": "tier_a_under_5k_usd",
+      "cellgemma_fit": false,
+      "reason": "Gene synthesis plus cell-free kinetic assays offer an affordable, fast turnaround wet-lab validation loop."
+    },
+    {
+      "problem_id": "BIO-0006",
+      "target": "Amyloid fibril polymorphism and misfolding cascades in human neuronal models",
+      "assay_type": "ThT aggregation kinetics + human iPSC neuron cellular seeding and stress-response scRNA-seq",
+      "cost_class": "tier_c_25k_100k_usd",
+      "cellgemma_fit": true,
+      "reason": "Combines biophysical fibril assays with CellGemma cellular stress-response predictions in human neuronal contexts."
+    },
+    {
+      "problem_id": "PROT-40035",
+      "target": "Synonymous codon substitutions perturbing cotranslational folding in human cells",
+      "assay_type": "Dual-fluorescent folding reporter + RT-qPCR / cellular unfolded-protein-response readout",
+      "cost_class": "tier_a_under_5k_usd",
+      "cellgemma_fit": true,
+      "reason": "Compact, low-cost cellular assay testing predicted transcriptional and folding-stress signatures of synonymous variants."
+    }
+  ]
+}

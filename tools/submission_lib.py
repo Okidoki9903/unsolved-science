@@ -34,12 +34,13 @@ POINTS = {
     "milestone": 150,
     "lab_confirmation": 150,
     "wet_lab_prediction": 80,
+    "cell_response_prediction": 80,
     "spec_audit": 50,
     "reduction": 40,
     "dead_end": 20,
     "replication": 40,
 }
-EMPIRICAL_TYPES = frozenset({"wet_lab_prediction", "lab_confirmation"})
+EMPIRICAL_TYPES = frozenset({"wet_lab_prediction", "cell_response_prediction", "lab_confirmation"})
 EMPIRICAL_STATUSES = (
     "open",
     "computational_candidates",
@@ -836,6 +837,28 @@ def check_submission(
             "and the minimal protocol is runnable. This is not a formal solution: computational or "
             "in-silico results never mark an empirical problem solved."
         )
+    elif ctype == "cell_response_prediction":
+        crp = data.get("cell_response_prediction") or {}
+        seed = crp.get("seed")
+        if not isinstance(seed, int) or isinstance(seed, bool) or seed < 0:
+            res.fail("cell_response_prediction.seed must be a non-negative integer")
+        out_obj = crp.get("output") if isinstance(crp.get("output"), dict) else {}
+        expected_ref_hash = str(out_obj.get("cached_reference_sha256") or "").strip().lower()
+        if expected_ref_hash and "artifact_file" in data:
+            ref_target = _resolve_inside(path.parent, data["artifact_file"])
+            if ref_target is not None and ref_target.is_file():
+                actual_hash = sha256_hex(ref_target.read_bytes())
+                if actual_hash != expected_ref_hash:
+                    res.fail(
+                        f"cell_response_prediction.output.cached_reference_sha256 mismatch: "
+                        f"expected {expected_ref_hash}, got {actual_hash} for {data['artifact_file']}"
+                    )
+        if res.ok:
+            res.human_review.append(
+                f"Computational prediction, not a lab result ({crp.get('model_id')}@{str(crp.get('model_version') or '')[:12]}): "
+                "schema, pinned weights hash, seed, and cached reference hash checked; "
+                "never marks an empirical problem formally solved until confirmed in a wet lab."
+            )
     elif ctype == "lab_confirmation":
         res.human_review.append(
             "Lab confirmation is schema-valid; a maintainer confirms the evidence (DOI or public URL) "

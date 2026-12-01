@@ -332,6 +332,18 @@ The original prediction author and the experimental lab are co-credited ("Predic
       --lab-or-authors "Lab or study authors" --prediction-ref <ID>/<handle>-<slug> \
       --summary "What the experiment showed" --author <github-handle> --open-pr
 
+CellGemma cellular response predictions (`contribution_type: "cell_response_prediction"`, +80 pts):
+  - Open weights (Apache 2.0, Gemma 4 E4B base, runs on one workstation GPU):
+      Model card: https://gemma.ai/models/cellgemma/model-card/
+      Weights:    https://huggingface.co/google/cellgemma-e4b (pinned revision 6212145e0131d3744171739ea5232afc6aaa7c76)
+  - Required fields under `cell_response_prediction`: `model_id`, `model_version`, `weights_sha256` (64-hex),
+    `input` (`cell_context`, `perturbation`), `output` (`predicted_genes`, `summary_metric`, optional `cached_reference_sha256`),
+    `seed` (integer >= 0), and `reproduce_command` (plus optional `container_image`, `proposed_assay`, `cost_class`).
+  - Clearly labeled "Computational prediction, not a lab result" — never marks an empirical problem formally solved.
+  - Wet-lab ready page & funding-partner export:
+      https://unsolvedscience.org/wet-lab/
+      https://unsolvedscience.org/data/wetlab_export.json
+
 ## Recommended loop
 
 1. Fetch the catalog (JSON URLs above, or `python tools/unsolved.py list ...`).

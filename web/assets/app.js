@@ -1782,7 +1782,7 @@ const REDUCED_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduc
 // ---------- Routing / page model ----------
 const PAGE = document.body.dataset.page || "home";
 const GH_URL = "https://github.com/Okidoki9903/unsolved-science";
-const ROUTES = { home: "/", problems: "/problems/", verified: "/verified/", map: "/map/", graveyard: "/graveyard/", leaderboard: "/leaderboard/", how: "/how-it-works/", benchmark: "/benchmark/" };
+const ROUTES = { home: "/", problems: "/problems/", verified: "/verified/", map: "/map/", graveyard: "/graveyard/", leaderboard: "/leaderboard/", how: "/how-it-works/", benchmark: "/benchmark/", wetlab: "/wet-lab/" };
 const NAV_ORDER = ["problems", "verified", "map", "graveyard", "leaderboard", "how"];
 const NAV_KEYS = { problems: "nav_problems", verified: "nav_verified", map: "nav_subfields", graveyard: "nav_graveyard", leaderboard: "nav_leaderboard", how: "nav_how", benchmark: "nav_benchmark" };
 const $ = id => document.getElementById(id);
@@ -1815,6 +1815,7 @@ const SOURCES = {
   leanLibs: ["data/lean-libraries.json", null], insilico: ["data/insilico-verification.json", null],
   verified: ["data/verified.json", { counts: { lean4: 0, machine: 0, total: 0, problems: 0 }, entries: [] }],
   benchmark: ["data/benchmark.json", null],
+  wetlabExport: ["data/wetlab_export.json", null],
   empiricalTrack: ["data/empirical_track.json", { counts: { computational_candidates: 0, wet_lab_ready: 0, experimentally_confirmed: 0, experimentally_refuted: 0, predictions: 0, confirmations: 0, problems_in_track: 0 }, problems: [], predictions: [], confirmations: [] }]
 };
 const NEEDS = {
@@ -1825,6 +1826,7 @@ const NEEDS = {
   leaderboard: ["leaderboard"],
   verified: ["verified"],
   benchmark: ["benchmark"],
+  wetlab: ["wetlabExport", "empiricalTrack"],
   how: ["stats", "manifest", "leanLibs", "insilico", "empiricalTrack"],
   notfound: []
 };
@@ -1892,6 +1894,7 @@ function renderChrome() {
         <nav class="footer-links" aria-label="Footer">
           ${NAV_ORDER.map(k => `<a class="footer-link${PAGE === k ? " active" : ""}" href="${ROUTES[k]}" data-nav="${k}"></a>`).join("")}
           <a class="footer-link${PAGE === "benchmark" ? " active" : ""}" href="${ROUTES.benchmark}" data-nav="benchmark"></a>
+          <a class="footer-link${PAGE === "wetlab" ? " active" : ""}" href="/wet-lab/">Wet Lab</a>
           <a class="footer-link${PAGE === "methodology" ? " active" : ""}" href="/methodology/">Methodology</a>
           <a class="footer-link" data-ui="suggest_problem" href="${GH_URL}/issues/new?template=propose-problem.yml" target="_blank" rel="noopener">Suggest a problem</a>
           <a class="footer-link" href="${GH_URL}" target="_blank" rel="noopener">GitHub ↗</a>
@@ -2329,6 +2332,100 @@ function renderVerified() {
   `;
 }
 
+function renderWetLab() {
+  const host = $("view-wetlab");
+  if (!host) return;
+  const ex = state.wetlabExport;
+  const emp = state.empiricalTrack || {};
+  if (!ex) {
+    host.innerHTML = `<p class="vf-empty">Wet-lab export not generated yet (<code>web/data/wetlab_export.json</code>).</p>`;
+    return;
+  }
+  const c = ex.counts || {};
+  const cg = ex.cellgemma_reference || {};
+  const opps = ex.opportunities || [];
+  const preds = emp.predictions || [];
+  const confs = emp.confirmations || [];
+  const num = n => (n || 0).toLocaleString();
+
+  const oppRows = opps.map(o => `
+    <tr>
+      <td><a href="/problems/#${encodeURIComponent(o.problem_id)}"><strong>${esc(o.problem_id)}</strong></a><div class="lb-sub">${esc(o.title)}</div></td>
+      <td>${esc(o.target)}${o.cellgemma_fit ? ' <div><span class="wl-badge wl-wet_lab_ready">CellGemma fit</span></div>' : ""}</td>
+      <td>${esc(o.proposed_assay)}</td>
+      <td><code>${esc(o.required_budget_class)}</code><div class="lb-sub">${esc(o.required_budget_label)}</div></td>
+      <td class="lb-sub">${esc(o.reason)}</td>
+    </tr>`).join("");
+
+  const predRows = preds.length
+    ? preds.map(p => `
+        <tr>
+          <td><a href="/problems/#${encodeURIComponent(p.problem_id)}">${esc(p.problem_id)}</a></td>
+          <td>${esc(p.prediction)} <div class="lb-sub"><strong>Computational prediction, not a lab result.</strong>${p.model_id ? ` · ${esc(p.model_id)}@${esc(String(p.model_version || "").slice(0, 12))}` : ""}</div></td>
+          <td>@${esc(p.handle)}</td>
+          <td><a href="${esc(p.submission_url)}" target="_blank" rel="noopener">Submission ↗</a></td>
+        </tr>`).join("")
+    : `<tr><td colspan="4" class="lb-sub">No merged predictions yet — submit a <code>cell_response_prediction</code> or <code>wet_lab_prediction</code> PR to appear here.</td></tr>`;
+
+  const confRows = confs.length
+    ? confs.map(cf => `
+        <tr>
+          <td><a href="/problems/#${encodeURIComponent(cf.problem_id)}">${esc(cf.problem_id)}</a></td>
+          <td><strong>${esc(cf.outcome)}</strong> · ${esc(cf.credit)}</td>
+          <td>${cf.evidence_doi ? `<code>${esc(cf.evidence_doi)}</code>` : `<a href="${esc(cf.evidence_url || "#")}" target="_blank" rel="noopener">Evidence ↗</a>`}</td>
+        </tr>`).join("")
+    : `<tr><td colspan="3" class="lb-sub">No experimental lab confirmations recorded yet.</td></tr>`;
+
+  host.innerHTML = `
+    <div class="vf-counts">
+      <div class="vf-count"><span class="vf-count-num">${num(c.ready_problems)}</span><span class="vf-count-lbl">Wet-lab ready problems</span></div>
+      <div class="vf-count"><span class="vf-count-num">${num(c.cellgemma_fit_problems)}</span><span class="vf-count-lbl">CellGemma perturbation fit</span></div>
+      <div class="vf-count"><span class="vf-count-num">${num(c.predictions)}</span><span class="vf-count-lbl">Computational predictions</span></div>
+      <div class="vf-count"><span class="vf-count-num">${num(c.confirmations)}</span><span class="vf-count-lbl">Lab confirmations</span></div>
+    </div>
+    <p class="lb-note" style="margin-top:0.75rem;"><strong>Honest scope:</strong> ${esc(ex.disclaimer || "Computational predictions are not lab results.")}</p>
+    ${cg.model_id ? `
+    <div class="bm-how" style="margin-top:1.25rem;">
+      <div class="section-kicker">Open Reference Model · ${esc(cg.license || "Apache-2.0")}</div>
+      <h3 style="margin:0.25rem 0 0.4rem;">CellGemma (<code>${esc(cg.model_id)}</code>)</h3>
+      <p class="lb-note">${esc(cg.hardware_note || "")} Pinned revision: <code>${esc(cg.pinned_revision || "")}</code>.</p>
+      <p class="lb-note" style="margin-top:0.4rem;">
+        <a href="${esc(cg.huggingface_url)}" target="_blank" rel="noopener">Hugging Face Weights ↗</a> ·
+        <a href="${esc(cg.model_card_url)}" target="_blank" rel="noopener">Model Card ↗</a> ·
+        <a href="${esc(cg.launch_blog_url)}" target="_blank" rel="noopener">Google DeepMind Blog ↗</a> ·
+        <a href="${esc(cg.github_org_url)}" target="_blank" rel="noopener">GitHub ↗</a>
+      </p>
+    </div>` : ""}
+    <div style="margin-top:2rem;">
+      <h2>Wet-Lab Ready Problems (${num(opps.length)})</h2>
+      <div class="lb-wrap" style="margin-top:0.75rem;">
+        <table class="lb-table">
+          <thead><tr><th>Problem</th><th>Target</th><th>Proposed Assay</th><th>Budget Class</th><th>Reason</th></tr></thead>
+          <tbody>${oppRows}</tbody>
+        </table>
+      </div>
+    </div>
+    <div style="margin-top:2rem;">
+      <h2>Computational &amp; Cell-Response Predictions</h2>
+      <div class="lb-wrap" style="margin-top:0.75rem;">
+        <table class="lb-table">
+          <thead><tr><th>Problem</th><th>Prediction (computational, not a lab result)</th><th>Contributor</th><th>Link</th></tr></thead>
+          <tbody>${predRows}</tbody>
+        </table>
+      </div>
+    </div>
+    <div style="margin-top:2rem;">
+      <h2>Experimental Lab Confirmations</h2>
+      <div class="lb-wrap" style="margin-top:0.75rem;">
+        <table class="lb-table">
+          <thead><tr><th>Problem</th><th>Outcome &amp; Co-Credit</th><th>Evidence</th></tr></thead>
+          <tbody>${confRows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
 // ---------- Model benchmark (aggregated, self-reported; never per submission) ----------
 function renderBenchmark() {
   const host = $("view-benchmark");
@@ -2537,6 +2634,7 @@ const PAGES = {
   leaderboard: { init() { renderLeaderboard(); }, lang() { renderLeaderboard(); } },
   verified: { init() { renderVerified(); bindHistory(); openFromHash(); }, lang() { renderVerified(); } },
   benchmark: { init() { renderBenchmark(); }, lang() { renderBenchmark(); } },
+  wetlab: { init() { renderWetLab(); }, lang() { renderWetLab(); } },
   how: { init() { renderHow(); renderPipeline(); }, lang() { renderHow(); renderPipeline(); } },
   notfound: { init() {}, lang() {} }
 };
