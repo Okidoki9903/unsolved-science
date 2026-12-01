@@ -82,5 +82,5 @@ combinatorial content (cap bound, sharpness, counting) exactly.
 
 PR #3306 is the round-4 replication (ARXC-30003); this is round 5.
 Contribution type "solution" with
-`replication_of: "ARXM-30198/noeloo6-sharp-sphere-projection-dimension-and-crystal-bounds"`,
+`replication_of: "ARXM-30198/noeloo6-sharp-sphere-projection-dimension-and-crystal-bo"`,
 following the #2254 / #3187 / #3195 pattern. +40 if merged.
