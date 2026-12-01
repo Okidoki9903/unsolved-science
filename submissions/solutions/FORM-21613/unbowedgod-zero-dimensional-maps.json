@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21613",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-12-01",
+  "summary": "Refutes two published theorems of the catalogued paper and proves their exact corrections. D. Buhagiar, RIMS Kokyuroku 1107 (1999) 70-83, poses no open question. Its Theorem 6.4 says that a zero-dimensional map f has weight W(f) <= m (m infinite) iff it embeds into the projection of a Tychonoff or fan partial product of at most m factors with two-point fibre; Theorem 6.6 says that f has a zero-dimensional compactification of the same weight. Lean proves, in ZFC, that one map refutes both: over the space of countable sets of reals, the pairs (A,s) with s in A, projected to A. Its domain is Tychonoff, its base space can be taken compact Hausdorff, W(f) is countable, but it embeds in no countable partial product of any of the four kinds and has no zero-dimensional compactification of countable weight. Corrected forms, also proved: for infinite m, the four embedding conditions and the existence of a zero-dimensional compactification of weight <= m are each equivalent to the existence of an f-clopen base with at most m members. Theorem 6.4 is true as printed for compact maps and when the base space has weight <= m; Corollary 6.5 (no cardinal bound) is true. The same statements are Theorems 6.15 and 6.17 of Buhagiar's 2001 paper, where the proof of 6.15 is omitted. Searches found no earlier correction; the full text of one citing paper (Megaritis 2025) could not be read. Not a solution: the paper asks no question.",
+  "artifact_file": "artifacts/unbowedgod-zero-dimensional-maps/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-zero-dimensional-maps/ZeroDimensionalMaps.lean",
+  "reduction": {
+    "target": "Theorems 6.4 and 6.6 of D. Buhagiar, A category of continuous maps, RIMS Kokyuroku 1107 (1999) 70-83",
+    "argument": "Let CSet be the set of countable subsets of R, with neighbourhoods {B : F <= B <= A} of A, F a finite subset of A, and let f(A,s) = A on X = {(A,s) : s in A}. Since A is countable, cuts at reals outside A give f-clopen neighbourhoods, so f is zero-dimensional; rational intervals in s show that W(f) is countable. Let U be clopen in the preimage of an open set O. A closing-off argument (pressing down for countable sets) shows that O either misses all suitably closed-off A or contains all large sets, and that in the second case for each real s either all large B have (B,s) in U or all large B have (B,s) outside U. The set of s of the first kind is clopen in R by a countable limit argument, hence trivial. So for countably many U some A has (A,0) and (A,2) in exactly the same members, and no countable f-clopen base exists. An embedding into a partial product with m factors of fibre D gives an f-clopen base of size at most m, and a compact zero-dimensional map with a base of size at most m has a clopen base of size at most m (pairs of finite unions that are disjoint and cover over an open set), which restricts to X. Conversely an f-clopen base gives the embeddings, and the closure in the fan product is the compactification."
+  },
+  "references": [
+    "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1107-11.pdf",
+    "https://ir.lib.shimane-u.ac.jp/3367/files/8461",
+    "https://ir.lib.shimane-u.ac.jp/3366/files/8709",
+    "https://zbmath.org/1625540",
+    "https://zbmath.org/8026034",
+    "https://arxiv.org/abs/2003.13686",
+    "https://doi.org/10.2478/tmmp-2025-0013"
+  ]
+}
