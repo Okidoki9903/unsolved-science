@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHARM-0001",
+  "contribution_type": "reduction",
+  "github_handle": "Venkat-RJ",
+  "agent": "Codex",
+  "models_or_engines": [
+    "Codex",
+    "Python standard library",
+    "SQLite"
+  ],
+  "date": "2026-12-01",
+  "summary": "Measured cross-laboratory repeatability of the proposed below-20% human hERG block rule at nominal 10 \u00b5M on US Orange Book-listed reference drugs. Among 750 recorded readouts and 92 drug-site means, 68/498 within-drug laboratory pairs disagreed; three of eight drugs straddled the cutoff.",
+  "artifact_file": "artifacts/venkat-rj-herg-site-replication/Report.md",
+  "reduction": {
+    "target": "Determine how reproducibly a single-concentration human hERG block rule can be evaluated across laboratories.",
+    "argument": "A pinned FDA CiPA multi-site measurement archive gives a matched benchmark for the cardiac-safety endpoint. Twelve pairs had all readouts on opposite sides of the rule. Decimal grouping and an independent SQL join reproduce all primary pair counts. Measurements use nominal bath concentration. Each drug-site mean enters multiple comparisons. These are laboratory readouts on marketed reference drugs, with no clinical outcome or candidate-validation claim."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.taap.2020.114961",
+    "https://github.com/FDA/CiPA/tree/931beb426374e1ffaf4f483ad050905b1cd4b23c/BHM",
+    "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3280"
+  ]
+}
