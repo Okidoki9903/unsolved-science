@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Python 3 exact enumeration",
+    "binary linear algebra"
+  ],
+  "approach": "Choose any independent weight-at-most-six generating basis of the non-CSS eight-qubit Gottesman code and take arbitrary label-preserving Tanner covers to grow the quantum distance at high rate.",
+  "reason": "Every compatible finite cover of all 48,384 such independent presentations has distance exactly three. Among 28 weight-six stabilizers, each eligible five-row basis has between two and eight nontrivial weight-three logicals whose locally anticommuting incidences form a forest. A forest assigns consistent sheets starting from a root, and the lifted word still projects to its parent logical. The 24 single-qubit Pauli syndromes are distinct and nonzero. Equal projection on two sheets cannot cancel the physical syndrome because each incidence is a bijection. The same certificate covers 431,872 additional spanning lists with redundant checks. A six-row presentation admitting a connected [[16,5,4]] double shows why the assumption on the measured generators is essential.",
+  "category": "theoretical_barrier",
+  "date": "2026-12-01",
+  "summary": "Independent six-local presentations of the eight-qubit Gottesman code have exact distance three in every compatible finite permutation cover.",
+  "references": [
+    "https://arxiv.org/abs/quant-ph/9604038",
+    "https://errorcorrectionzoo.org/c/stab_8_3_3"
+  ]
+}
