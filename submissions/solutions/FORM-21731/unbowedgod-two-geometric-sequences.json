@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "github_handle": "unbowedgod",
+  "date": "2026-11-30",
+  "problem_id": "FORM-21731",
+  "contribution_type": "reduction",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "summary": "Remark 2 of Murase and Ohta (RIMS Kokyuroku 1107, 1999) leaves two questions open. (1) Is there, for every two complex z1 != z2 of modulus > 1, a metrizable group topology on (C,+), coarser than the Euclidean one, in which z1^n and z2^n both converge to 0? Lean proves without hypotheses that the answer is no: for every z1 with |z1| > 1 the set of z2 for which not even a Hausdorff such topology exists is comeager in |z2| > 1, and the same holds over R. (2) In particular, Hattori's question for 2^n and 3^n on R: Lean proves the answer is yes conditional on the published finiteness theorem for S-unit equations, which is an explicit hypothesis and is not formalized here. Filed as a reduction because (2) is conditional. Skresanov (2020) already used the same S-unit theorem to make 2^n and 3^n converge together in a Hausdorff group topology on Z; the step to a metrizable topology on R is small. No earlier answer to (1) was found.",
+  "reduction": {
+    "target": "Remark 2 of Murase and Ohta: two geometric sequences converging to 0 in one group topology",
+    "argument": "Negative part: if z2^l - z1^k tends to 1 along exponents tending to infinity, both limits 0 and 1 occur in any coarser group topology, so it is not Hausdorff. Such z2 are comeager by Baire: for w with |w| >= 1 choose k so that u = (z1^k+1)/w^l stays bounded and bounded away from 0 as l grows; then z = w exp(log(u)/l) satisfies z^l = z1^k+1 and tends to w. Positive part for integers a, b of absolute value at least 2: weight the terms +-a^n, +-b^n so slowly that, by the S-unit theorem, sums of small total weight are 0 or large, and apply the Murase-Ohta Lemma 1 (formalized). Pairs of integers with a common factor are handled unconditionally, so the property is satisfiable."
+  },
+  "artifact_file": "artifacts/unbowedgod-two-geometric-sequences/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-two-geometric-sequences/GeometricSequences.lean",
+  "references": [
+    "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1107-2.pdf",
+    "https://arxiv.org/abs/1911.11963",
+    "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1248-11.pdf",
+    "http://dml.cz/dmlcz/132233"
+  ]
+}
