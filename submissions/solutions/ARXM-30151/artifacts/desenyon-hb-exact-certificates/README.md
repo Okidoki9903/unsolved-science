@@ -123,6 +123,17 @@ family)" points of Results 2 and 3:
 1.06, 1.03, 0.90, 0.64, 0.47, 0.32, 0.22 for N = 5, 10, 20, 40, 60, 80, 100. That is about 0.98 per step, consistent
 with linear convergence.
 
+### Finer grid: κ = 0.01 at 99 × 99 (9,801 points)
+
+`./full_pipeline_ng.sh 1/100 k001_ng100 100` gives 6,970 one-step Lyapunov points, 36 history-h Lyapunov points
+(h = 2..6), and 2,793 exact cycles. **9,799 of 9,801 points are exactly classified** (`python3 verify_map.py
+map50_k001_ng100.json.gz 1/100`, 0 failures). The two unresolved cells are numerically on the boundary:
+- (196/625, 24/25), the same cell as on the coarse grid;
+- (1127/500, 61/100), whose best any-dimension cycle margin is −3.7·10⁻⁷.
+
+At four times the resolution, every blank cell of the paper's family again resolves to linear convergence or a
+cycle, except cells lying on the boundary curve itself.
+
 ## Reproduce
 
 ```

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Re-verify every certificate in a map file with exact rational arithmetic only (no numpy/scipy/cvxpy).
 Lyapunov certificates, 1D cycles, and any-dimension Gram cycles. Usage: python3 verify_map.py map50.json MU"""
-import json, pathlib, sys
+import gzip, json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from collections import Counter
 from fractions import Fraction as Fr
 import hb_cycles as C, hb_cycles_nd as ND, hb_lyapunov as H, hb_lyap_h as Hh
-res = json.load(open(sys.argv[1])); mu = Fr(sys.argv[2]); bad = 0; cnt = Counter()
+res = json.load((gzip.open if sys.argv[1].endswith(".gz") else open)(sys.argv[1], "rt")); mu = Fr(sys.argv[2]); bad = 0; cnt = Counter()
 for x in res:
     g, b = Fr(x["gamma"]), Fr(x["beta"])
     if x["class"] == "lyap":
