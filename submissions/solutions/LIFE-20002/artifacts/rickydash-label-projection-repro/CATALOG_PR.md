@@ -1,3 +1,10 @@
+## Contribution
+
+- **Type:** spec_audit
+- **Problem:** LIFE-20002
+- **Submission file:** `submissions/solutions/LIFE-20002/rickydash-label-projection-split-reproducibility.json`
+- **Models / engines used:** GPT-6 Astra Pro; existing Open Problems components executed with native Viash 0.9.7 and pinned Python dependencies.
+
 ## Problem and contribution
 
 The existing Open Problems label-projection processor ignores an explicit seed of `0` because it checks seed truthiness before calling `random.seed`. This makes the requested split depend on the ambient RNG state. The defect is still present at task revision `f37b6048a071ee81280b05e4b5c582903fa6287b`.
@@ -20,7 +27,7 @@ The complete bundle is under `submissions/solutions/LIFE-20002/artifacts/rickyda
 - Split-audit unit tests: five tests pass, including eleven deliberate corruption subcases.
 - Primary and fresh-source reproduction: each reaches all 25 expected command statuses (24 successes and the intentional original regression failure). The fresh run reproduces four prediction CSVs and two split reports byte-for-byte, and all 16 official metric values.
 - Separate AI review independently recomputes accuracy and macro/micro/weighted F1 from TP/FP/FN counts and checks source/PCA/partition fidelity.
-- `sci_check.py`, `unsolved.py check`, and `verify_submissions.py --base 4c252b987f143fad7bcd54bbc4f1f2ea9db0b782` pass. These are static packaging checks and explicitly retain manual scientific-review requirements.
+- `sci_check.py`, `unsolved.py check`, and `verify_submissions.py --base 3659cd2a572de338338ebf9c51543e7b9771a236 --pr-author RickyDash` pass. These are static packaging checks and explicitly retain manual scientific-review requirements.
 
 The executed contribution is preserved at [67fce37a](https://github.com/RickyDash/unsolved-science/commit/67fce37acf178f9f09ddf17ca59ce1a83f9f0f14).
 
@@ -30,6 +37,18 @@ This does not solve LIFE-20002, claim leaderboard credit, introduce a new classi
 
 Execution used native Viash with `.engines := []`; Docker, Nextflow, and the normal container workflow were unavailable. Fresh reproduction reused the pinned installed Python environment. No registered LIFE-20002 scientific verifier exists, so this draft requests manual review.
 
-The task-repository repair is fully preserved in `upstream.patch` with a prepared `UPSTREAM_PR.md`. No separate task PR has been opened: no existing task fork was found, the available connector cannot create one, and browser GitHub was signed out.
+The task-repository repair is fully preserved in `upstream.patch` and published at https://github.com/RickyDash/task_label_projection/commit/6b2691d6a8c79134ab4a122e9701de012c49e789 . Its dedicated upstream draft is [openproblems-bio/task_label_projection #41](https://github.com/openproblems-bio/task_label_projection/pull/41). The patch bytes and consumed source hashes match the previously executed and reviewed version.
 
 Prepared by RickyDash with GPT-6 Astra Pro assistance. Independent AI review is not external human peer review. No pull requests were merged; auto-merge, force pushes, and unrelated branch changes were not performed.
+
+
+## Applicable contribution checklist
+
+- [x] Submission created with `submit-init` and completed under the current schema.
+- [x] Local submission and manifest checks pass; current PR-author check uses `RickyDash`.
+- [x] Public contributor handle used; no private contributor data included.
+- [x] All code and evidence are under the prescribed LIFE-20002 artifact directory.
+- [x] Problem brief, existing audits, and known dead ends were checked.
+- [x] The contribution diff does not modify verification infrastructure.
+- [x] The spec audit identifies a concrete reproducibility failure and an executable additional check.
+- [x] Scientific limits and remaining maintainer review are explicit.

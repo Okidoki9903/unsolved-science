@@ -1,10 +1,8 @@
-# Prepared upstream draft PR
+# Upstream task draft
 
-Destination: `openproblems-bio/task_label_projection`, base `main`.
-Title: `fix: honor seed zero when selecting label-projection batches`
-Status: prepared patch; an upstream PR has not yet been opened. The available
-GitHub connector lacks fork creation, and the browser has no signed-in GitHub
-session. `RickyDash/task_label_projection` did not exist at the access check.
+URL: https://github.com/openproblems-bio/task_label_projection/pull/41
+Published commit: `6b2691d6a8c79134ab4a122e9701de012c49e789`
+Status: open, draft, unmerged. The earlier access blocker is resolved.
 
 ## Describe your changes
 
@@ -31,8 +29,10 @@ is changed.
 
 Executed with Viash 0.9.7, executable runner, explicit native-engine override
 `-c '.engines := []' --runner executable`, and pinned Python dependencies.
-Docker and Nextflow were unavailable; the standard container CI remains pending.
-Full raw reproduction evidence accompanies the LIFE-20002 catalog contribution.
+Docker and Nextflow were unavailable locally. At publication, the [upstream Test workflow](https://github.com/openproblems-bio/task_label_projection/actions/runs/46636725303) requires approval from a maintainer and has started no jobs; hosted/container CI remains pending.
+Full raw reproduction evidence is preserved in [the LIFE-20002 contribution](https://github.com/Okidoki9903/unsolved-science/pull/3416), including [command logs](https://github.com/RickyDash/unsolved-science/blob/e578a8efa7be9b9503c8ddcddf2b23d59523ac33/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/results/commands.json) and the [before/after regression evidence](https://github.com/RickyDash/unsolved-science/blob/e578a8efa7be9b9503c8ddcddf2b23d59523ac33/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/evidence/processor-test-evidence.json).
+
+The published patch is byte-identical to that executed and reviewed version. Restoration checks verified all consumed-source hashes, the regression hash, Python AST parsing, and `git diff --check`; runtime tests were not rerun in the restored environment. Prepared by RickyDash with GPT-6 Astra Pro assistance; the separate AI review is not external human peer review.
 
 ## Checklist before requesting a review
 

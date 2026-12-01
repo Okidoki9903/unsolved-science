@@ -1,88 +1,98 @@
 # Durable progress checkpoint
 
-## Completed work — 2026-12-01
+## Current state — 2026-12-01, Asia/Singapore
 
-Scientific execution, independent AI subagent review, publication to the existing
-fork, and a review draft are complete. No scientific job remains running.
+Both upstream contributions are published as open, unmerged drafts:
 
-- Review draft: https://github.com/RickyDash/unsolved-science/pull/1
-  (open, draft, unmerged; contributor fork, not upstream).
-- Published executed-results commit: `67fce37acf178f9f09ddf17ca59ce1a83f9f0f14`.
-  Its Git tree was verified identical to tested local commit
-  `8a895657dcd883b71e764b8a994892218a89e43a`.
-- Remote branch: `codex/life20002-split-repro-20261201-04ec67`.
-- Upstream catalog PR creation was attempted and returned GitHub HTTP 403,
-  `Resource not accessible by integration`. No upstream catalog PR was created.
-  The exact intended description is preserved in `CATALOG_PR.md`.
-- Separate task-repository fork/PR remains blocked as described below.
-- No hosted workflow runs or commit-status checks were reported for the
-  executed-results commit when checked. No hosted CI success is claimed.
+- LIFE-20002: https://github.com/Okidoki9903/unsolved-science/pull/3416
+- Focused task repair: https://github.com/openproblems-bio/task_label_projection/pull/41
+- Fork-only review https://github.com/RickyDash/unsolved-science/pull/1 was closed
+  without merging after the upstream drafts were verified. Its branch is preserved.
 
-The earlier protocol-lock snapshot is retained below as history, not current
-unfinished work.
+The publication blockers at `e578a8efa7be9b9503c8ddcddf2b23d59523ac33` are
+superseded. The connector is authenticated as RickyDash and supports fork writes.
+Catalog upstream PR creation/editing still returns HTTP 403 through that connector;
+the signed-in local Chrome session successfully completed those actions. The task
+fork was created in that browser, and its upstream PR through the connector.
+No new credentials or repository permissions were added.
 
-- Published protocol commit, before baseline scores:
-  `6ed517041919fb19b67f6532a863a7a3dc74a967` on fork branch
-  `codex/life20002-split-repro-20261201-04ec67`.
-- Local initial protocol commit `65b425c321622529507af11b2054a30cbedfcfe7` is
-  preserved. HTTPS Git push lacked CLI credentials; the authenticated connector
-  published the identical tree instead. Local publication branch
-  `codex/life20002-split-repro-published-20261201-04ec67` tracks that remote lineage.
-- Reviewed local task commit: `624dc5217caf7691b1823b8aa735da78272ca778`, branch
-  `codex/seed-zero-repro-20261201-04ec67`, base `f37b6048a071ee81280b05e4b5c582903fa6287b`.
-  Complete change preserved in `upstream.patch`.
-- Task common: `d2678f23bc1ac2ec0a87574b6622bbbc00828e6f`; Python core helper:
-  `1a25802f0a764a3edc7ec17947ac24c6d5c2a12d`; native Viash 0.9.7, Python 3.12.14,
-  Java 21.0.13.1, Git 2.56.1. Exact dependencies are in `requirements.txt`.
-- Seed-zero defect confirmed. Original regression fails deterministically;
-  corrected component passes both registered test scripts. Nonzero and omitted
-  cases remain compatible. Details and source/log hashes:
-  `evidence/processor-test-evidence.json`.
-- Primary execution: all 25 commands reached expected statuses (24 successes,
-  one intentional original regression failure). Both seeds, unchanged methods
-  and official metrics ran. Exact commands, exits and resource figures are in
-  `results/commands.json`; raw outputs/logs are in `results/`.
-- Fresh automatic reproduction also completed all 25 commands. Four prediction
-  CSVs and two split reports were byte-identical; all 16 metric values reproduced.
-  The pinned installed Python environment was reused. Evidence:
-  `fresh_results/` and `evidence/fresh-reproduction.json`.
+## Repository identities
+
+| Item | Exact identity |
+|---|---|
+| Catalog fork branch | `RickyDash/unsolved-science:codex/life20002-split-repro-20261201-04ec67` |
+| Integrated and checked catalog upstream | `3659cd2a572de338338ebf9c51543e7b9771a236` |
+| Catalog checkpoint before this documentation update | `fca89329be23a48c79f4e047402162c80a3771b2` |
+| Executed-results commit | `67fce37acf178f9f09ddf17ca59ce1a83f9f0f14` |
+| Pre-score protocol commit | `6ed517041919fb19b67f6532a863a7a3dc74a967` |
+| Task fork branch | `RickyDash/task_label_projection:codex/seed-zero-repro-20261201-04ec67` |
+| Published task repair | `6b2691d6a8c79134ab4a122e9701de012c49e789` |
+| Task base | `f37b6048a071ee81280b05e4b5c582903fa6287b` |
+| Task common | `d2678f23bc1ac2ec0a87574b6622bbbc00828e6f` |
+| Python core helper | `1a25802f0a764a3edc7ec17947ac24c6d5c2a12d` |
+
+For each checkout, `origin` is our fork and `upstream` is the original repository.
+Catalog fork main was fast-forwarded from `4c252b98` to the recorded
+`3659cd2a` snapshot after confirming zero unique fork commits. The unrelated
+quantum and matrix branches were preserved.
+
+The task repair has four files, 150 insertions and two deletions. Its tree is
+`8b0f62e817ff047d24cb09051f40fcd4a575aceb`. Restored local commit
+`f87a05012aff9e56fbd0aeb0b56a46e3311d9375` and the published task commit have
+identical trees. The full diff is byte-identical to `upstream.patch`, SHA-256
+`d205260e823dd0e8f1640d02534ea1ca9ca6df478313b2b734d8d1800c914231`.
+
+## Completed execution and verification
+
+- Seed-zero defect confirmed by deterministic original-processor failure.
+  Repaired native Viash execution passes both registered test scripts.
+  Nonzero and omitted-seed behavior remains compatible.
+- Two locked seeds, the official 600-cell resource, unchanged Logistic Regression
+  and KNN, and official accuracy/macro/micro/weighted F1 were executed.
+- Each of two campaigns reached all 25 expected statuses: 24 successes and the
+  intentional original regression failure. Fresh reproduction used fresh sources
+  and downloads but reused the pinned installed Python environment.
+- Four prediction CSVs and two split reports were byte-identical across campaigns;
+  all sixteen metric values reproduced.
 - Five split-audit tests passed, including eleven corruption subcases.
-  Independent AI subagent review recomputed scores from TP/FP/FN counts and
-  checked source/PCA/partition fidelity: `evidence/independent-review.md`.
-- An initial measurement attempt stopped before any experiment command because
-  GNU time was absent. The runner was repaired to use Linux `os.wait4`; the
-  complete run is `runtime/real-execution-v2`, not `runtime/real-execution`.
-- `submit-init` initially returned exit 1 because the manifest was pending.
-  Submission schema-only validation subsequently passed. Final `sci_check.py`,
-  `unsolved.py check`, and `verify_submissions.py` checks passed; all retain
-  manual scientific-review requirements. Evidence: `evidence/submission-validation.json`.
-- Upstream advanced during execution. The existing fork main was fast-forwarded
-  from `eeea7bc22b9913dcdafa941639f91c50e2f9999b` to
-  `4c252b987f143fad7bcd54bbc4f1f2ea9db0b782` after confirming no unique fork commits.
-  That revision was merged into the isolated contribution branch. Relevant
-  instructions, schemas, tools, and LIFE-20002 files had not changed.
-  Both unrelated branches retained the heads recorded in the user handoff.
+- Separate AI review independently recomputed metrics and checked source/PCA/split
+  fidelity. It is not external human peer review.
+- Commands, exits, raw outputs, warnings and resources remain in `results/`,
+  `fresh_results/` and `evidence/`. Scientific outputs were unchanged on follow-up.
 
-### Remaining limits and next action
+The transient checkout was cleared between turns and restored from published Git.
+Hash checks bind the restored patch, eleven consumed-source files and the regression
+to the prior execution. `git apply --check`, `git diff --check` and Python AST
+checks passed. Runtime experiments were not rerun on follow-up. Docker/Podman,
+installed Viash and the previous virtual environment are absent in the restored
+environment; Python 3.12.14 and Java 21.0.13.1 are available.
 
-Docker/Nextflow and normal upstream container CI were not run. The small resource
-supports software correctness only; supplied PCA is retained. Seed-zero Logistic
-Regression's default convergence warning is disclosed without retuning. The
-official 2025 paper supplement was read; full main text remained inaccessible.
+## Current validation and remaining gate
 
-No `RickyDash/task_label_projection` fork was found. The connector lacks fork
-creation, local Browser timed out, and the cloud browser showed GitHub signed
-out. Therefore no task fork or upstream task PR is claimed. `UPSTREAM_PR.md`
-contains the prepared draft. No pull request was merged; no auto-merge, force
-push, deletion of other work, permission change or secret change occurred.
+Local `sci_check.py`, `unsolved.py check` and the updated
+`verify_submissions.py --base 3659cd2a572de338338ebf9c51543e7b9771a236 --pr-author RickyDash`
+passed. The author guard matches our handle. Static checks do not execute the
+experiment and still require scientific review. See
+`evidence/submission-validation-current.json`.
 
-For the catalog contribution, once upstream PR access is available, open
-https://github.com/Okidoki9903/unsolved-science/compare/main...RickyDash:codex/life20002-split-repro-20261201-04ec67?expand=1
-and submit the preserved `CATALOG_PR.md` description as a draft. Recheck upstream
-and duplicate work first. The contributor-fork PR is reviewable now; it is not an
-upstream submission.
+Both hosted catalog checks passed on `fca89329be23a48c79f4e047402162c80a3771b2`:
+Verify submissions & catalog run 46636579364, and Chemistry & biology in-silico
+verification run 46636579272. Those results apply to that exact commit; a later
+documentation commit has its own CI.
 
-Resume the executed experiment exactly with:
+Task Test run 46636725303 reports `action_required`, with zero jobs run.
+The task PR explicitly says it requires approval from a maintainer. The normal
+container tests have not executed. The next external step is maintainer approval
+and review of task PR #41; no approval setting was bypassed.
+
+The small resource establishes software behavior, not biological generalization.
+Supplied PCA and all query classes are retained. The seed-zero Logistic Regression
+convergence warning remains disclosed without retuning. No solve, leaderboard,
+accuracy-gain, new-study-transfer or biological-replication claim is made.
+
+## Exact experiment resumption
+
+Prerequisites: Linux, Python 3.12, Git, curl and Java compatible with Viash 0.9.7.
 
 ```bash
 git clone --branch codex/life20002-split-repro-20261201-04ec67 https://github.com/RickyDash/unsolved-science.git life20002-review
@@ -96,55 +106,12 @@ python3.12 -m venv "$REPRO_DIR/venv"
 "$REPRO_DIR/venv/bin/python" -m unittest -v test_audit_split.py
 ```
 
-Linux, Git, curl, and Java compatible with Viash 0.9.7 are required. The runner
-prepares pinned sources and downloads only the official small input. Once fork
-creation is available, recheck upstream and duplicates, create/reuse the task
-fork, apply `upstream.patch` to the pinned base, run normal Docker-backed
-`viash test`, push a separate branch, and open the focused draft. Do not merge.
-Re-run static checks after any artifact edit because `repro.json` binds hashes.
+For publication follow-up, fetch both named branches and inspect the upstream PRs
+before changing anything. The current catalog PR head identifies the latest
+documentation checkpoint. Re-run static checks after artifact edits because
+`repro.json` binds hashes.
 
-This work stops at the reported handoff; a checkpoint or draft PR does not mean
-unattended computation continues.
-
-## Historical state at protocol lock
-
-- Authenticated GitHub account: `RickyDash`; push access to the existing catalog
-  fork verified. Fork and upstream `main` are both
-  `eeea7bc22b9913dcdafa941639f91c50e2f9999b`, zero ahead/behind.
-- Catalog branch: `codex/life20002-split-repro-20261201-04ec67`.
-- Task branch: `codex/seed-zero-repro-20261201-04ec67`, based on
-  `f37b6048a071ee81280b05e4b5c582903fa6287b`.
-- Unrelated quantum and matrix branches preserved; no reset or force push.
-- All 36 task PRs inspected, including open #32; no duplicate seed repair found.
-- Existing LIFE-20002 audit identified and read; no active relevant PR or lease
-  found through authenticated checks. CLI `claims --id LIFE-20002` and
-  `claims --json` failed with unauthenticated GitHub rate-limit errors.
-- LIFE-20002 has no registered scientific verifier or milestone. The placeholder
-  `verifiers/pending/life-20002` directory does not exist.
-- Seed-zero source hypothesis remains present; focused repair and regression
-  coverage are being tested. Runtime finding not yet established here.
-- Official 2.83 MB input downloaded and SHA-256 recorded in PROTOCOL.md.
-- Python 3.12.14, approximately 10 GB RAM, 9 reported CPUs; no Docker/Nextflow.
-  Viash 0.9.7 installed locally; native executable build succeeded.
-- No baseline predictions or final metrics have been run/inspected at this lock.
-
-## Commands actually completed
-
-`git clone` both repositories; `git fetch` both catalog remotes;
-`git rev-list --left-right --count upstream/main...origin/main` returned `0 0`;
-`git submodule update --init --recursive`; task and core source inspections;
-catalog `--help`, `brief LIFE-20002`, and both claims commands above;
-Viash `--version`, `run --help`, `test --help`, `config view --help`;
-Viash native processor build using `.engines := []`;
-official dataset download and `sha256sum`.
-
-## Historical next action at protocol lock
-
-At the earlier checkpoint, the next action was:
-
-Finish deterministic before/after regression execution, inspect input provenance,
-then run exactly the locked real-resource protocol. Continue in this catalog
-branch and the task branch above. The final checkpoint will contain the complete
-reproduction command, result paths and external contribution links.
-
-This file records completed work; it does not promise unattended background work.
+No local scientific process remains running. The task workflow is awaiting an
+external maintainer action, not executing in the background. No PR merge,
+auto-merge, force push, unrelated branch change, secret change or paid compute
+was performed.

@@ -1,41 +1,68 @@
 {
-  "snapshot_date_utc": "2026-12-01",
+  "snapshot_date": "2026-12-01",
+  "timezone": "Asia/Singapore",
   "account": "RickyDash",
-  "repository": "RickyDash/unsolved-science",
-  "branch": "codex/life20002-split-repro-20261201-04ec67",
-  "executed_results_commit": "67fce37acf178f9f09ddf17ca59ce1a83f9f0f14",
-  "verified_identical_local_commit": "8a895657dcd883b71e764b8a994892218a89e43a",
-  "verified_tree": "f370192393a69bcb560002d6a624945256256ab9",
-  "review_draft": {
-    "url": "https://github.com/RickyDash/unsolved-science/pull/1",
+  "catalog": {
+    "upstream_pr": "https://github.com/Okidoki9903/unsolved-science/pull/3416",
     "state": "open",
     "draft": true,
     "merged": false,
-    "destination": "contributor fork"
+    "branch": "codex/life20002-split-repro-20261201-04ec67",
+    "checked_head": "fca89329be23a48c79f4e047402162c80a3771b2",
+    "base": "3659cd2a572de338338ebf9c51543e7b9771a236",
+    "creation_route": "signed-in local Chrome",
+    "connector_write_attempt": {
+      "http_status": 403,
+      "message": "Resource not accessible by integration"
+    },
+    "hosted_workflows": [
+      {
+        "id": 46636579364,
+        "name": "Verify submissions & catalog",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46636579272,
+        "name": "Chemistry & biology in-silico verification",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "note": "Hosted results apply to checked_head, before the documentation update containing this record."
   },
-  "upstream_catalog_pr": {
-    "created": false,
-    "attempted": true,
-    "http_status": 403,
-    "message": "Resource not accessible by integration",
-    "prepared_body": "CATALOG_PR.md"
+  "task": {
+    "fork": "RickyDash/task_label_projection",
+    "upstream_pr": "https://github.com/openproblems-bio/task_label_projection/pull/41",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "branch": "codex/seed-zero-repro-20261201-04ec67",
+    "head": "6b2691d6a8c79134ab4a122e9701de012c49e789",
+    "base": "f37b6048a071ee81280b05e4b5c582903fa6287b",
+    "tree": "8b0f62e817ff047d24cb09051f40fcd4a575aceb",
+    "fork_creation_route": "signed-in local Chrome",
+    "pr_creation_route": "GitHub connector",
+    "patch_sha256": "d205260e823dd0e8f1640d02534ea1ca9ca6df478313b2b734d8d1800c914231",
+    "changed_files": 4,
+    "additions": 150,
+    "deletions": 2,
+    "workflow": {
+      "id": 46636725303,
+      "status": "completed",
+      "conclusion": "action_required",
+      "jobs": 0,
+      "browser_observed_reason": "This workflow requires approval from a maintainer."
+    }
   },
-  "upstream_task_pr": {
-    "created": false,
-    "task_fork_found": false,
-    "blocker": "No fork-creation tool; CLI Git authentication unavailable; browser GitHub signed out.",
-    "prepared_patch": "upstream.patch",
-    "prepared_body": "UPSTREAM_PR.md"
+  "superseded_fork_pr": {
+    "url": "https://github.com/RickyDash/unsolved-science/pull/1",
+    "state": "closed",
+    "merged": false,
+    "branch_preserved": true
   },
-  "checks_at_executed_results_commit": {
-    "hosted_workflow_runs": [],
-    "commit_statuses": [],
-    "note": "Empty hosted results are not a CI pass."
-  },
-  "running_scientific_jobs": [],
-  "unrelated_branch_heads": {
-    "codex/qldpc-input-validation": "2b9ec272c88a0871bc0fea1e8abfeb692c8e17c9",
-    "codex/matmul-circuit-cse": "5b45f6c7ea19304b1b3fbd0b2bd710e2607dd650"
-  },
+  "science_unchanged": true,
+  "runtime_experiments_rerun_during_publication_followup": false,
+  "running_local_scientific_jobs": [],
   "no_pr_merge_auto_merge_force_push_or_permission_changes": true
 }
