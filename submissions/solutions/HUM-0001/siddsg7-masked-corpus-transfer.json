@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HUM-0001",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": [
+    "GPT-6",
+    "Python"
+  ],
+  "agent": "Codex",
+  "summary": "Masked sign recovery transfers poorly across several corpus splits even when within-corpus recovery is high.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/siddsg7-masked-corpus-transfer/overview.md",
+  "paper": "artifacts/siddsg7-masked-corpus-transfer/HUM-0001-masked-transfer.md",
+  "reduction": {
+    "target": "Masked sign recovery transfers poorly across several corpus splits even when within-corpus recovery is high",
+    "argument": "Within-corpus Linear B and Ugaritic recovery is strong under the chosen masking. Cross-site and cross-category tests find failures and cases where the training objective prefers a wrong alignment. This extends the earlier source-leakage audit with transfer tests."
+  },
+  "references": [
+    "https://damos.hf.uio.no/about/database/",
+    "https://github.com/DT-UCPH/cuc/tree/482a0089d2dbb5d4eafa56976b0806246b83e81d",
+    "https://aclanthology.org/2024.cl-2.7/",
+    "https://github.com/ryanpavlicek/pyaegean/releases/download/damos-corpus-v2/damos-corpus.json",
+    "https://github.com/DT-UCPH/cuc.git",
+    "https://github.com/ryanpavlicek/pyaegean/releases/tag/damos-corpus-v2"
+  ]
+}
