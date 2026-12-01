@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20277",
+  "contribution_type": "solution",
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "date": "2026-12-01",
+  "summary": "Completes the existence problem behind the source paper (Goddard et al. 2004, question 5): for which (k, Δ) is there a k-γt-critical graph of order Δ + k with minimum degree at least 2? Answer, proved in Lean for all k and Δ: exactly when k = 4, Δ ≥ 2, Δ not in {3,5,7}, or k ≥ 3 is odd, Δ ≥ k-1 and (k,Δ) is none of (3,3), (3,5), (3,7), (5,5), (7,7). New cases: (5,9) and (7,11), both yes. Sohn, Kim, Kwon and Lee (2011) left Δ = 5,7,9 for k = 5 and 7,9,11 for k = 7 open; the abstract of Wang and Wang (2016) repeats that list and covers Δ = 5,7 and 7,9 only. (5,9) does not come from gluing smaller known graphs; an explicit graph with 14 vertices and 31 edges is given. Method: a structure theorem (the vertices outside the closed neighbourhood of a vertex of degree Δ induce P3 or a perfect matching), nonexistence by decision trees checked in the kernel by a verified checker, existence by explicit graphs and two extension steps. Also proved: the corona of K_k shows that δ ≥ 2 cannot be dropped. Prior art: every other (k,Δ) was settled by Mojdeh-Jafari Rad, Chen-Sohn, Sohn et al. and Wang-Wang; I could read only the first two pages of the last one. Scope: this decides existence; it does not describe all extremal graphs, which is the literal wording of question 5.",
+  "artifact_file": "artifacts/unbowedgod-total-domination-critical-existence-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-total-domination-critical-existence-lean4/TotalDominationCritical.lean",
+  "references": [
+    "https://doi.org/10.1016/j.exmath.2006.10.001",
+    "https://doi.org/10.1016/j.disc.2004.05.010",
+    "https://arxiv.org/abs/1001.0797",
+    "https://doi.org/10.1016/j.dam.2010.09.004",
+    "https://doi.org/10.1007/s00373-015-1554-1"
+  ],
+  "payload": {
+    "source_question": "Goddard, Haynes, Henning, van der Merwe (2004), question 5, in the existence form studied by the source paper and its successors: for which (k, Δ) does a k-γt-critical graph of order Δ + k with δ ≥ 2 exist?",
+    "answer": "Iff (k = 4, Δ ≥ 2, Δ not in {3,5,7}) or (k ≥ 3 odd, Δ ≥ k-1, (k,Δ) not in {(3,3),(3,5),(3,7),(5,5),(7,7)}).",
+    "new_cases": [
+      [
+        5,
+        9
+      ],
+      [
+        7,
+        11
+      ]
+    ],
+    "witness_5_9_edges": [
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        4,
+        13
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        6,
+        13
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        8,
+        13
+      ],
+      [
+        10,
+        11
+      ]
+    ],
+    "theorems": [
+      "TDC.existence_problem",
+      "TDC.last_open_cases",
+      "TDC.five",
+      "TDC.seven",
+      "TDC.good59",
+      "TDC.Ext.dichotomy",
+      "TDC.corona_critical"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20277/artifacts/unbowedgod-total-domination-critical-existence-lean4/TotalDominationCritical.lean"
+  }
+}
