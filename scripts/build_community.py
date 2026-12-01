@@ -41,6 +41,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "scripts"))
 import submission_lib as sl  # noqa: E402
+import queue_rules as qr  # noqa: E402
 from unsolved import VERIFIER_MAP  # noqa: E402
 import doi_registry as dois  # noqa: E402
 import compute_tiers as ct  # noqa: E402
@@ -449,6 +450,7 @@ def is_machine_checked_solution(r: sl.Result) -> bool:
 def contributor_entries(valid: list[sl.Result], signer: Signer) -> list[dict[str, Any]]:
     maintainer_accounts, _ = load_maintainers()
     tiers_cfg = ct.load_tier_config()
+    qrules = qr.load_queue_rules()
     reviews_map = _load_statement_reviews()
     reg_revs = ct.load_registered_reviewers()
     known_dois = ct.load_known_dois()
@@ -473,11 +475,13 @@ def contributor_entries(valid: list[sl.Result], signer: Signer) -> list[dict[str
         points = 0
         tier_counts: Counter[str] = Counter()
         highest_tier_rank = -1
+        audit_scorer = qr.SpecAuditScorer(qrules)
         for r, attributed_r in pairs:
             text = r.data.get("summary") or r.data.get("approach", "")
             checked_sol = is_machine_checked_solution(r)
             kind = classify_verified(ROOT / r.path, r.data, r.verifier_report)
-            prob_title = (cat.get(r.data["problem_id"]) or {}).get("title") or r.data["problem_id"]
+            prob = cat.get(r.data["problem_id"]) or {}
+            prob_title = prob.get("title") or r.data["problem_id"]
             tier_info = ct.compute_submission_tier(
                 ROOT / r.path,
                 r.data,
@@ -500,6 +504,9 @@ def contributor_entries(valid: list[sl.Result], signer: Signer) -> list[dict[str
                     tier_counts[tier_info["tier"]] += 1
                     if tier_info["rank"] > highest_tier_rank:
                         highest_tier_rank = tier_info["rank"]
+                elif r.contribution_type == "spec_audit" and base_pts > 0:
+                    audit_detail = audit_scorer.score_spec_audit(r.data, base_pts, prob=prob)
+                    earned = audit_detail["points"]
                 else:
                     earned = base_pts
                 label = "Independent replication" if r.data.get("replication_of") else TYPE_LABEL[r.contribution_type]
@@ -961,6 +968,8 @@ def main() -> int:
             "wet_lab_prediction": sl.POINTS["wet_lab_prediction"],
             "lab_confirmation": sl.POINTS["lab_confirmation"],
             "tier_multipliers": {tid: cfg["multiplier"] for tid, cfg in ct.load_tier_config().items()},
+            "spec_audit_decay": qr.load_queue_rules().get("spec_audit_decay"),
+            "daily_audit_points_cap": qr.load_queue_rules().get("daily_audit_points_cap"),
         },
         "certificates": {
             "content_addressing": "SHA-256 of canonical JSON (submission, verifier script and certificate body)",

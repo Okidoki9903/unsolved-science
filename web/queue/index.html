@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PR Queue &amp; Fairness Rules · Unsolved Science</title>
+  <meta name="description" content="Live priority lanes, per-author open PR counts vs. cap, and plain-language anti-farming and queue fairness rules for Unsolved Science." />
+  <link rel="canonical" href="https://unsolvedscience.org/queue/" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="stylesheet" href="/assets/tokens.css" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body data-page="queue" class="page-queue">
+  <header id="site-nav" class="nav"></header>
+  <main class="container page-main" id="main">
+    <header class="page-head reveal">
+      <div class="section-kicker">Queue Transparency</div>
+      <h1 class="page-title">PR Priority Lanes &amp; Queue Rules</h1>
+      <p class="page-sub">Verified proofs and refutations always move first. Every threshold below comes from <code>.github/queue-rules.json</code> and is rebuilt at deploy from <code>web/data/queue.json</code>.</p>
+    </header>
+
+    <section id="view-queue" class="page-view" aria-live="polite">
+      <p class="vf-empty">Loading queue snapshot…</p>
+    </section>
+
+    <section class="page-view" style="max-width:56rem;margin-top:2.5rem;display:flex;flex-direction:column;gap:1.25rem;">
+      <h2>Queue &amp; Scoring Rules in Plain Words</h2>
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th>Rule</th>
+            <th>Limit</th>
+            <th>What happens</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Open-PR cap per author</strong></td>
+            <td><code>15</code> open submission PRs</td>
+            <td>New submission PRs beyond 15 get the label <code>queue:over-cap</code> and wait until the author drops below 15. PRs are never auto-closed.</td>
+          </tr>
+          <tr>
+            <td><strong>Bundle size cap</strong></td>
+            <td><code>10</code> submissions / PR</td>
+            <td>Applies to <code>spec_audit</code>, <code>reduction</code>, and <code>dead_end</code>. Larger bundles fail the <code>queue-rules</code> CI check with split instructions.</td>
+          </tr>
+          <tr>
+            <td><strong>Diminishing points for repeat audits</strong></td>
+            <td><code>1–5</code>: 100% · <code>6–25</code>: 20% · <code>26+</code>: 0%</td>
+            <td>Each <code>spec_audit</code> is fingerprinted by target entry type + finding category (e.g. <code>template-entry-unfalsifiable</code>). Applied retroactively in leaderboard scoring without editing merged files.</td>
+          </tr>
+          <tr>
+            <td><strong>Daily audit point cap</strong></td>
+            <td><code>2,000</code> pts / author / UTC day</td>
+            <td>Applies only to <code>spec_audit</code>. Lean 4 proofs, machine-verified solutions, and refutations stay completely uncapped.</td>
+          </tr>
+          <tr>
+            <td><strong>Priority lanes</strong></td>
+            <td>4 ordered lanes</td>
+            <td>1) Verified solutions &amp; refutations, 2) Milestones &amp; reductions, 3) Dead ends, 4) Spec audits. Passing spec audits get labeled <code>queue:audit-ready</code> for maintainer batch review.</td>
+          </tr>
+          <tr>
+            <td><strong>API rate-limit safety</strong></td>
+            <td>Stop below <code>300</code> remaining</td>
+            <td>Sweeps read PRs + files + check rollups in one GraphQL call, stop cleanly below 300 remaining quota, and resume from a cached cursor on the next run.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

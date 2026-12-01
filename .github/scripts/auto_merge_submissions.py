@@ -29,6 +29,9 @@ _TOOLS_DIR = str(pathlib.Path(__file__).resolve().parents[2] / "tools")
 if _TOOLS_DIR not in sys.path:
     sys.path.insert(0, _TOOLS_DIR)
 import claim_guard  # noqa: E402
+import queue_rules as qr  # noqa: E402
+
+QUEUE_RULES = qr.load_queue_rules()
 
 API_ROOT = "https://api.github.com"
 DEFAULT_REPO = os.environ.get("GITHUB_REPOSITORY", "Okidoki9903/unsolved-science")
@@ -78,11 +81,22 @@ MERGEABILITY_RETRY_SECONDS = 2
 DEFAULT_MAX_MERGES_PER_RUN = 40
 DEFAULT_MAX_INSPECT_PER_RUN = 200
 DEFAULT_MAX_MERGES_PER_AUTHOR_DAY = 200
+DEFAULT_WORKFLOW_RUN_FALLBACK_MAX = int(QUEUE_RULES.get("workflow_run_fallback_sweep_max", 10))
+OPEN_PR_CAP_PER_AUTHOR = int(QUEUE_RULES.get("open_pr_cap_per_author", 15))
+OVER_CAP_LABEL = str(QUEUE_RULES.get("over_cap_label", "queue:over-cap"))
+AUDIT_READY_LABEL = str(QUEUE_RULES.get("audit_ready_label", "queue:audit-ready"))
+CRON_STALE_MINUTES = int(QUEUE_RULES.get("cron_stale_minutes", 25))
 GRAPHQL_PAGE_SIZE = 50
 MAX_CACHE_ENTRIES = 4000
+CACHE_CURSOR_KEY = "__cursor__"
+CACHE_LAST_SCHEDULE_KEY = "__last_schedule_utc__"
 
 OPEN_PRS_GRAPHQL_QUERY = """
 query($owner: String!, $name: String!, $first: Int!, $after: String) {
+  rateLimit {
+    remaining
+    resetAt
+  }
   repository(owner: $owner, name: $name) {
     pullRequests(
       states: OPEN
@@ -97,11 +111,15 @@ query($owner: String!, $name: String!, $first: Int!, $after: String) {
         state
         isDraft
         locked
+        createdAt
         mergeable
         mergeStateStatus
         baseRefName
         headRefOid
         author { login }
+        labels(first: 20) {
+          nodes { name }
+        }
         files(first: 25) {
           pageInfo { hasNextPage }
           nodes { path changeType }
@@ -149,7 +167,7 @@ CACHEABLE_SKIP_SUBSTRINGS = (
     "(non-comment)",
 )
 # Stop a sweep while we still have headroom; never ride the limiter down to a 403.
-RATE_LIMIT_STOP_REMAINING = 100
+RATE_LIMIT_STOP_REMAINING = int(QUEUE_RULES.get("rate_limit_stop_remaining", 300))
 # List payloads and freshly opened PRs omit mergeable / use "unknown".
 UNCOMPUTED_MERGE_STATES = frozenset({"", "unknown", "checking"})
 OUT_OF_DATE_HINTS = (
@@ -236,9 +254,32 @@ def save_status_cache(path: str | pathlib.Path | None, cache: dict[str, str]) ->
     if not path:
         return
     p = pathlib.Path(path)
-    trimmed = dict(list(cache.items())[-MAX_CACHE_ENTRIES:])
+    meta = {k: v for k, v in cache.items() if k.startswith("__")}
+    entries = [(k, v) for k, v in cache.items() if not k.startswith("__")]
+    trimmed = dict(entries[-MAX_CACHE_ENTRIES:])
+    trimmed.update(meta)
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(trimmed, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def cron_is_stale(
+    status_cache: dict[str, str] | None,
+    *,
+    now: dt.datetime | None = None,
+    stale_minutes: int = CRON_STALE_MINUTES,
+) -> bool:
+    """True when no scheduled sweep timestamp is recorded or it is older than stale_minutes."""
+    if not status_cache:
+        return True
+    raw = (status_cache.get(CACHE_LAST_SCHEDULE_KEY) or "").strip()
+    if not raw:
+        return True
+    try:
+        last = dt.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return True
+    current = now or dt.datetime.now(dt.timezone.utc)
+    return (current - last) >= dt.timedelta(minutes=stale_minutes)
 
 
 def normalize_graphql_pr(node: dict[str, Any]) -> dict[str, Any]:
@@ -252,12 +293,17 @@ def normalize_graphql_pr(node: dict[str, Any]) -> dict[str, Any]:
     else:
         mergeable = None
 
+    label_nodes = ((node.get("labels") or {}).get("nodes")) or []
+    labels = [{"name": str(lb.get("name"))} for lb in label_nodes if isinstance(lb, dict) and lb.get("name")]
+
     pr: dict[str, Any] = {
         "number": int(node["number"]),
         "title": node.get("title") or "",
         "state": (node.get("state") or "open").lower(),
         "draft": bool(node.get("isDraft")),
         "locked": bool(node.get("locked")),
+        "created_at": node.get("createdAt") or "",
+        "labels": labels,
         "mergeable": mergeable,
         "mergeable_state": (node.get("mergeStateStatus") or "").lower(),
         "base": {"ref": node.get("baseRefName") or ""},
@@ -871,7 +917,8 @@ class GitHubClient:
         return self._paginate(f"/repos/{self.repo}/pulls?state=open&sort=updated&direction=desc")
 
     def graphql(self, query: str, variables: dict[str, Any]) -> dict[str, Any]:
-        """Execute a GitHub GraphQL query (separate 5,000 pts/hr budget from REST)."""
+        """Execute a GitHub GraphQL query with rate-limit guard (< min_remaining stops cleanly)."""
+        self.ensure_rate_limit_budget()
         url = f"{self.api_root}/graphql"
         data = json.dumps({"query": query, "variables": variables}).encode("utf-8")
         headers = {
@@ -883,24 +930,43 @@ class GitHubClient:
         req = urllib.request.Request(url, data=data, headers=headers, method="POST")
         try:
             with urllib.request.urlopen(req, timeout=45) as resp:
+                self._record_rate_limit(resp)
                 raw = json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             payload = exc.read().decode("utf-8", errors="replace")
+            self._record_rate_limit(exc)
             if self._is_rate_limit_response(exc.code, payload):
-                raise RateLimitBudgetExhausted(0, None) from exc
+                remaining = self.rate_remaining if self.rate_remaining is not None else 0
+                raise RateLimitBudgetExhausted(remaining, self.rate_reset) from exc
             raise GitHubError(exc.code, exc.reason, payload) from exc
         except urllib.error.URLError as exc:
             raise GitHubError(0, f"graphql request failed: {exc}") from exc
         if raw.get("errors"):
             raise GitHubError(200, f"graphql errors: {raw['errors'][:2]}")
-        return raw.get("data") or {}
+        body = raw.get("data") or {}
+        rl = body.get("rateLimit")
+        if isinstance(rl, dict) and isinstance(rl.get("remaining"), int):
+            gql_rem = int(rl["remaining"])
+            self.rate_remaining = gql_rem if self.rate_remaining is None else min(self.rate_remaining, gql_rem)
+        return body
 
-    def list_open_prs_graphql(self, *, max_prs: int = DEFAULT_MAX_INSPECT_PER_RUN) -> list[dict[str, Any]]:
-        """Fetch up to `max_prs` open PRs with metadata, files, and check runs in 1 GraphQL call per 50 PRs."""
+    def list_open_prs_graphql(
+        self,
+        *,
+        max_prs: int = DEFAULT_MAX_INSPECT_PER_RUN,
+        start_cursor: str | None = None,
+        status_cache: dict[str, str] | None = None,
+    ) -> list[dict[str, Any]]:
+        """Fetch up to `max_prs` open PRs with metadata, labels, files, and check runs via GraphQL."""
         owner, name = self.repo.split("/", 1)
         prs: list[dict[str, Any]] = []
-        cursor: str | None = None
+        cursor: str | None = start_cursor
+        if cursor is None and status_cache is not None:
+            cursor = (status_cache.get(CACHE_CURSOR_KEY) or "").strip() or None
+        initial_cursor = cursor
+
         while len(prs) < max_prs:
+            self.ensure_rate_limit_budget()
             batch = min(GRAPHQL_PAGE_SIZE, max_prs - len(prs))
             data = self.graphql(
                 OPEN_PRS_GRAPHQL_QUERY,
@@ -908,13 +974,28 @@ class GitHubClient:
             )
             conn = ((data.get("repository") or {}).get("pullRequests")) or {}
             nodes = conn.get("nodes") or []
+            if not nodes and initial_cursor is not None and not prs:
+                initial_cursor = None
+                cursor = None
+                if status_cache is not None:
+                    status_cache.pop(CACHE_CURSOR_KEY, None)
+                continue
             for node in nodes:
                 if isinstance(node, dict):
                     prs.append(normalize_graphql_pr(node))
             page_info = conn.get("pageInfo") or {}
-            if not page_info.get("hasNextPage") or not page_info.get("endCursor") or not nodes:
+            has_next = bool(page_info.get("hasNextPage"))
+            end_cursor = str(page_info.get("endCursor") or "").strip()
+            if status_cache is not None:
+                if has_next and end_cursor:
+                    status_cache[CACHE_CURSOR_KEY] = end_cursor
+                else:
+                    status_cache.pop(CACHE_CURSOR_KEY, None)
+            if not has_next or not end_cursor or not nodes:
                 break
-            cursor = str(page_info["endCursor"])
+            cursor = end_cursor
+            if rate_limit_budget_exhausted(self.rate_remaining, self.min_remaining):
+                break
         return prs
 
     def prs_for_sha(self, sha: str) -> list[dict[str, Any]]:
@@ -994,6 +1075,18 @@ class GitHubClient:
 
     def post_comment(self, number: int, body: str) -> None:
         self._request("POST", f"/repos/{self.repo}/issues/{number}/comments", body={"body": body})
+
+    def add_label(self, number: int, label: str) -> None:
+        self._request("POST", f"/repos/{self.repo}/issues/{number}/labels", body={"labels": [label]})
+
+    def remove_label(self, number: int, label: str) -> None:
+        encoded = urllib.parse.quote(label, safe="")
+        try:
+            self._request("DELETE", f"/repos/{self.repo}/issues/{number}/labels/{encoded}")
+        except GitHubError as exc:
+            if exc.status == 404:
+                return
+            raise
 
     def rebase_merge(self, number: int, *, sha: str) -> dict[str, Any]:
         return self._request(
@@ -1224,9 +1317,15 @@ def process_pr(
     contents = load_file_contents(client, files)
     if isinstance(contents, Decision):
         return _skip(contents.reason)
-    safety = evaluate_file_contents(contents)
-    if not safety:
-        return _skip(safety.reason)
+
+    # Check text safety and attribution before contribution-type gate so passing spec_audit
+    # PRs can be cleanly labeled `queue:audit-ready` for maintainer batch review.
+    text_reasons: list[str] = []
+    for item, content in contents:
+        path = item.get("filename") or item.get("path") or "<unknown>"
+        text_reasons.extend(scan_text_safety(path, content))
+    if text_reasons:
+        return _skip("; ".join(text_reasons))
 
     submissions = parse_submission_blobs(contents)
     if isinstance(submissions, Decision):
@@ -1234,6 +1333,22 @@ def process_pr(
     attr = evaluate_attribution(pr, submissions)
     if not attr:
         return _skip(attr.reason)
+
+    ctype_decision = evaluate_contribution_types(contents)
+    if not ctype_decision:
+        if "spec_audit" in ctype_decision.reason:
+            existing_labels = qr.pr_labels(pr)
+            if (
+                not dry_run
+                and AUDIT_READY_LABEL.lower() not in existing_labels
+                and hasattr(client, "add_label")
+            ):
+                try:
+                    client.add_label(number, AUDIT_READY_LABEL)
+                except GitHubError as exc:
+                    print(f"PR #{number}: failed to add {AUDIT_READY_LABEL}: {exc}", flush=True)
+            return _skip(f"{ctype_decision.reason}; labeled {AUDIT_READY_LABEL}")
+        return _skip(ctype_decision.reason)
 
     author_login = ((pr.get("user") or {}).get("login") or "").strip()
     if max_per_author_day is not None and max_per_author_day > 0 and author_login:
@@ -1341,39 +1456,59 @@ def select_prs(
     head: str | None = None,
     targeted_only: bool = False,
     max_inspect: int = DEFAULT_MAX_INSPECT_PER_RUN,
+    status_cache: dict[str, str] | None = None,
+    fallback_sweep_max: int = 0,
 ) -> tuple[list[dict[str, Any]], bool]:
     """Return (prs, targeted).
 
-    targeted=True for --pr / --sha / --targeted-only (workflow_run): inspect only those PRs.
-    commits/{sha}/pulls returns [] for fork PRs, so when `head`
-    (`owner:branch` from the workflow_run payload) is given, look the PR up
-    by head as well, keeping only PRs whose head is still `sha`.
-    If a head SHA has no open PR (or --targeted-only is set without --sha/--pr),
-    return an empty list — NEVER fall back to a full sweep.
-    Full sweeps use batched GraphQL pagination (50 PRs/page with files + checks)
-    when available, falling back to REST list_open_prs() otherwise.
+    targeted=True for --pr / --sha / --targeted-only (workflow_run): inspect those PRs.
+    If `fallback_sweep_max > 0` and the scheduled cron is stale (`cron_is_stale`),
+    also sweeps a bounded batch (max `fallback_sweep_max`) via one GraphQL cursor call
+    so workflow_run completions keep draining the queue when GitHub throttles schedule crons.
+    Full sweeps use batched GraphQL pagination with persisted cursor resume.
     """
     if numbers:
         return [client.get_pr(n) for n in numbers], True
+
+    found_targeted: list[dict[str, Any]] = []
     if sha:
-        found = [pr for pr in client.prs_for_sha(sha) if pr.get("state") in (None, "open")]
-        if not found and head:
-            found = [
+        found_targeted = [pr for pr in client.prs_for_sha(sha) if pr.get("state") in (None, "open")]
+        if not found_targeted and head:
+            found_targeted = [
                 pr
                 for pr in client.open_prs_for_head(head)
                 if pr.get("state") in (None, "open") and (pr.get("head") or {}).get("sha") == sha
             ]
-        if found:
-            # commits/{sha}/pulls may omit mergeable; process_pr refreshes later.
-            return found, True
-        print(f"No open PR found for sha {sha}; not falling back to a full sweep", flush=True)
-        return [], True
-    if targeted_only:
-        print("--targeted-only set without --sha or --pr; skipping sweep", flush=True)
-        return [], True
+        if not found_targeted and fallback_sweep_max <= 0:
+            print(f"No open PR found for sha {sha}; not falling back to a full sweep", flush=True)
+            return [], True
+
+    if sha or targeted_only:
+        if fallback_sweep_max > 0 and cron_is_stale(status_cache) and hasattr(client, "list_open_prs_graphql"):
+            seen = {int(p["number"]) for p in found_targeted if p.get("number") is not None}
+            try:
+                batch = client.list_open_prs_graphql(
+                    max_prs=fallback_sweep_max,
+                    status_cache=status_cache,
+                )
+            except RateLimitBudgetExhausted:
+                return found_targeted, True
+            except GitHubError as exc:
+                print(f"GraphQL fallback sweep unavailable ({exc}); keeping targeted PR(s)", flush=True)
+                return found_targeted, True
+            for pr in batch:
+                num = int(pr.get("number") or 0)
+                if num and num not in seen:
+                    seen.add(num)
+                    found_targeted.append(pr)
+            return found_targeted, False
+        if not found_targeted and targeted_only:
+            print("--targeted-only set without --sha or --pr; skipping sweep", flush=True)
+        return found_targeted, True
+
     if hasattr(client, "list_open_prs_graphql"):
         try:
-            return client.list_open_prs_graphql(max_prs=max_inspect), False
+            return client.list_open_prs_graphql(max_prs=max_inspect, status_cache=status_cache), False
         except GitHubError as exc:
             print(f"GraphQL sweep unavailable ({exc}); falling back to REST list_open_prs", flush=True)
     return client.list_open_prs(), False
@@ -1404,13 +1539,27 @@ def process_queue(
     limits: RunLimits | None,
     update_behind: bool,
     status_cache: dict[str, str] | None = None,
+    queue_rules: dict[str, Any] | None = None,
+    open_pr_cap: int | None = None,
 ) -> list[MergeResult]:
-    """Walk PRs, prefiltering on status cache + prefetched GraphQL checks before any REST calls.
+    """Walk PRs in priority-lane order, enforcing open-PR cap and rate-limit safety.
 
-    `limits` caps how many PRs we inspect (check-run lookup) and how many we
-    merge, so a 1,000+ backlog cannot exhaust the GITHUB_TOKEN rate limit.
-    Targeted workflow_run jobs pass limits=None.
+    Lanes (highest priority first):
+      1. verified_results (Lean 4 / machine-verified solutions & refutations)
+      2. milestones_reductions
+      3. dead_ends
+      4. spec_audits (labeled queue:audit-ready once checks pass; never auto-merged)
+
+    Authors above `open_pr_cap` (default 15) have excess PRs labeled `queue:over-cap`
+    and skipped without closing until they drop below the cap.
     """
+    qrules = queue_rules or QUEUE_RULES
+    cap = OPEN_PR_CAP_PER_AUTHOR if open_pr_cap is None else int(open_pr_cap)
+    over_cap_label = str(qrules.get("over_cap_label", OVER_CAP_LABEL))
+
+    author_open_counts, over_cap_prs = qr.compute_over_cap_prs(prs, cap=cap, rules=qrules)
+    ordered_prs = qr.sort_prs_by_lane(prs, rules=qrules)
+
     results: list[MergeResult] = []
     merged = 0
     inspected = 0
@@ -1421,9 +1570,9 @@ def process_queue(
         limits.max_per_author_day if limits is not None else env_int("MAX_MERGES_PER_AUTHOR_DAY", DEFAULT_MAX_MERGES_PER_AUTHOR_DAY)
     )
     today_utc_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT00:00:00Z")
-    for pr in prs:
+    for idx, pr in enumerate(ordered_prs):
         if limits and merged >= limits.max_merges:
-            leftover = len(prs) - prs.index(pr)
+            leftover = len(ordered_prs) - idx
             print(
                 f"reached max-merges={limits.max_merges}; "
                 f"{leftover} PR(s) left for the next sweep",
@@ -1431,7 +1580,7 @@ def process_queue(
             )
             break
         if limits and inspected >= limits.max_inspect:
-            leftover = len(prs) - prs.index(pr)
+            leftover = len(ordered_prs) - idx
             print(
                 f"reached max-inspect={limits.max_inspect}; "
                 f"{leftover} PR(s) left for the next sweep",
@@ -1445,6 +1594,47 @@ def process_queue(
         if cheap:
             results.append(MergeResult(number, False, cheap, sha))
             continue
+
+        # Rule 1: Open-PR cap per author (max 15); label queue:over-cap and skip without closing.
+        author_login = ((pr.get("user") or {}).get("login") or "").strip()
+        existing_labels = qr.pr_labels(pr)
+        is_labeled_over_cap = over_cap_label.lower() in existing_labels
+        if number in over_cap_prs:
+            if not dry_run and not is_labeled_over_cap and hasattr(client, "add_label"):
+                try:
+                    client.add_label(number, over_cap_label)
+                except RateLimitBudgetExhausted as exc:
+                    results.append(MergeResult(number, False, str(exc), sha))
+                    break
+                except GitHubError as exc:
+                    print(f"PR #{number}: failed to add {over_cap_label}: {exc}", flush=True)
+            cnt = author_open_counts.get(author_login.lower(), cap + 1)
+            results.append(
+                MergeResult(
+                    number,
+                    False,
+                    f"author @{author_login} exceeds open submission PR cap ({cnt}/{cap}); labeled {over_cap_label}",
+                    sha,
+                )
+            )
+            continue
+        if is_labeled_over_cap:
+            if limits is None and len(ordered_prs) <= 1:
+                # Targeted single-PR run without full author count: respect existing queue:over-cap label.
+                results.append(
+                    MergeResult(
+                        number,
+                        False,
+                        f"PR carries {over_cap_label} label (ignored until author is under open-PR cap)",
+                        sha,
+                    )
+                )
+                continue
+            if not dry_run and hasattr(client, "remove_label"):
+                try:
+                    client.remove_label(number, over_cap_label)
+                except GitHubError:
+                    pass
 
         cache_key = f"{number}:{sha}" if sha else ""
         if status_cache is not None and cache_key and cache_key in status_cache:
@@ -1502,8 +1692,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--pr", action="append", type=int, default=[], help="specific PR number (repeatable)")
     parser.add_argument("--targeted-only", action="store_true", help="never run a full sweep; only inspect --sha / --pr")
+    parser.add_argument(
+        "--fallback-sweep-max",
+        type=int,
+        default=0,
+        help="on workflow_run when schedule is stale, sweep up to N open PRs via one GraphQL cursor batch",
+    )
+    parser.add_argument("--event-name", default=os.environ.get("EVENT_NAME") or "", help="GitHub Actions event name")
     parser.add_argument("--status-cache", default=os.environ.get("AUTOMERGE_STATUS_CACHE") or "",
-                        help="JSON file caching permanent skip decisions keyed by pr_number:head_sha")
+                        help="JSON file caching permanent skip decisions and GraphQL sweep cursor")
     parser.add_argument("--dry-run", action="store_true", help="evaluate only; do not merge or comment")
     parser.add_argument("--token", default="", help="override token (default: GITHUB_TOKEN env)")
     parser.add_argument(
@@ -1533,6 +1730,8 @@ def main(argv: list[str] | None = None) -> int:
 
     max_inspect = args.max_inspect or env_int("MAX_INSPECT_PER_RUN", DEFAULT_MAX_INSPECT_PER_RUN)
     status_cache = load_status_cache(args.status_cache)
+    if args.event_name == "schedule":
+        status_cache[CACHE_LAST_SCHEDULE_KEY] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     client = GitHubClient(token, args.repo)
     try:
         prs, targeted = select_prs(
@@ -1542,8 +1741,11 @@ def main(argv: list[str] | None = None) -> int:
             head=args.head or None,
             targeted_only=args.targeted_only,
             max_inspect=max_inspect,
+            status_cache=status_cache,
+            fallback_sweep_max=max(0, int(args.fallback_sweep_max or 0)),
         )
     except RateLimitBudgetExhausted as exc:
+        save_status_cache(args.status_cache, status_cache)
         print(f"rate-limit guard: {exc}", flush=True)
         print("done: merged=0 skipped=0", flush=True)
         return 0
@@ -1553,14 +1755,20 @@ def main(argv: list[str] | None = None) -> int:
 
     limits = None
     if not targeted:
+        eff_merges = args.max_merges or env_int("MAX_MERGES_PER_RUN", DEFAULT_MAX_MERGES_PER_RUN)
+        eff_inspect = max_inspect
+        if args.fallback_sweep_max and args.fallback_sweep_max > 0:
+            eff_merges = min(eff_merges, int(args.fallback_sweep_max))
+            eff_inspect = min(eff_inspect, int(args.fallback_sweep_max) + 1)
         limits = RunLimits(
-            max_merges=args.max_merges or env_int("MAX_MERGES_PER_RUN", DEFAULT_MAX_MERGES_PER_RUN),
-            max_inspect=max_inspect,
+            max_merges=eff_merges,
+            max_inspect=eff_inspect,
             max_per_author_day=args.max_per_author_day or env_int("MAX_MERGES_PER_AUTHOR_DAY", DEFAULT_MAX_MERGES_PER_AUTHOR_DAY),
         )
         print(
             f"sweeping {len(prs)} open PR(s) with max-merges={limits.max_merges} "
-            f"max-inspect={limits.max_inspect} cached-skips={len(status_cache)}",
+            f"max-inspect={limits.max_inspect} cached-skips={len(status_cache)} "
+            f"cursor={'set' if CACHE_CURSOR_KEY in status_cache else 'start'}",
             flush=True,
         )
 

@@ -1782,7 +1782,7 @@ const REDUCED_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduc
 // ---------- Routing / page model ----------
 const PAGE = document.body.dataset.page || "home";
 const GH_URL = "https://github.com/Okidoki9903/unsolved-science";
-const ROUTES = { home: "/", problems: "/problems/", verified: "/verified/", map: "/map/", graveyard: "/graveyard/", leaderboard: "/leaderboard/", how: "/how-it-works/", benchmark: "/benchmark/" };
+const ROUTES = { home: "/", problems: "/problems/", verified: "/verified/", map: "/map/", graveyard: "/graveyard/", leaderboard: "/leaderboard/", how: "/how-it-works/", benchmark: "/benchmark/", queue: "/queue/" };
 const NAV_ORDER = ["problems", "verified", "map", "graveyard", "leaderboard", "how"];
 const NAV_KEYS = { problems: "nav_problems", verified: "nav_verified", map: "nav_subfields", graveyard: "nav_graveyard", leaderboard: "nav_leaderboard", how: "nav_how", benchmark: "nav_benchmark" };
 const $ = id => document.getElementById(id);
@@ -1815,6 +1815,7 @@ const SOURCES = {
   leanLibs: ["data/lean-libraries.json", null], insilico: ["data/insilico-verification.json", null],
   verified: ["data/verified.json", { counts: { lean4: 0, machine: 0, total: 0, problems: 0 }, entries: [] }],
   benchmark: ["data/benchmark.json", null],
+  queue: ["data/queue.json", null],
   empiricalTrack: ["data/empirical_track.json", { counts: { computational_candidates: 0, wet_lab_ready: 0, experimentally_confirmed: 0, experimentally_refuted: 0, predictions: 0, confirmations: 0, problems_in_track: 0 }, problems: [], predictions: [], confirmations: [] }]
 };
 const NEEDS = {
@@ -1825,6 +1826,7 @@ const NEEDS = {
   leaderboard: ["leaderboard"],
   verified: ["verified"],
   benchmark: ["benchmark"],
+  queue: ["queue"],
   how: ["stats", "manifest", "leanLibs", "insilico", "empiricalTrack"],
   notfound: []
 };
@@ -1892,6 +1894,7 @@ function renderChrome() {
         <nav class="footer-links" aria-label="Footer">
           ${NAV_ORDER.map(k => `<a class="footer-link${PAGE === k ? " active" : ""}" href="${ROUTES[k]}" data-nav="${k}"></a>`).join("")}
           <a class="footer-link${PAGE === "benchmark" ? " active" : ""}" href="${ROUTES.benchmark}" data-nav="benchmark"></a>
+          <a class="footer-link${PAGE === "queue" ? " active" : ""}" href="/queue/">PR Queue</a>
           <a class="footer-link${PAGE === "methodology" ? " active" : ""}" href="/methodology/">Methodology</a>
           <a class="footer-link" data-ui="suggest_problem" href="${GH_URL}/issues/new?template=propose-problem.yml" target="_blank" rel="noopener">Suggest a problem</a>
           <a class="footer-link" href="${GH_URL}" target="_blank" rel="noopener">GitHub ↗</a>
@@ -2329,6 +2332,81 @@ function renderVerified() {
   `;
 }
 
+function renderQueue() {
+  const host = $("view-queue");
+  if (!host) return;
+  const q = state.queue;
+  if (!q) {
+    host.innerHTML = `<p class="vf-empty">Queue snapshot not built yet — generated on deploy in <code>web/data/queue.json</code>.</p>`;
+    return;
+  }
+  const totals = q.totals || {};
+  const rules = q.rules || {};
+  const lanes = q.lanes || [];
+  const authors = q.authors || [];
+  const cap = rules.open_pr_cap_per_author || 15;
+  const num = n => (n || 0).toLocaleString();
+  const updated = q.updated_at ? `Updated ${esc(q.updated_at)}` : "";
+
+  const laneBlocks = lanes.map((ln, idx) => {
+    const prs = ln.prs || [];
+    const rows = prs.length
+      ? prs.map(p => `
+          <tr>
+            <td><a href="${esc(p.url)}" target="_blank" rel="noopener">#${esc(p.number)}</a></td>
+            <td>${esc(p.title)}${p.draft ? ' <span class="badge">draft</span>' : ""}${p.over_cap ? ' <span class="badge">queue:over-cap</span>' : ""}${p.audit_ready ? ' <span class="badge">queue:audit-ready</span>' : ""}</td>
+            <td>@${esc(p.author)}</td>
+            <td class="num">${esc(p.checks_state || "UNKNOWN")}</td>
+          </tr>`).join("")
+      : `<tr><td colspan="4" class="lb-sub">No open submission PRs in this lane.</td></tr>`;
+    return `
+      <div class="bm-how" style="margin-top:1.25rem;">
+        <div class="section-kicker">Lane ${idx + 1} · ${num(ln.count)} open (${num(ln.green_count)} green${ln.over_cap_count ? `, ${num(ln.over_cap_count)} over-cap` : ""})</div>
+        <h3 style="margin:0.25rem 0 0.35rem;">${esc(ln.label)}</h3>
+        <p class="lb-note" style="margin-bottom:0.75rem;">${esc(ln.description)}</p>
+        <div class="lb-wrap">
+          <table class="lb-table">
+            <thead><tr><th>PR</th><th>Title</th><th>Author</th><th class="num">Checks</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>`;
+  }).join("");
+
+  const authorRows = authors.length
+    ? authors.map(a => `
+        <tr>
+          <td>@${esc(a.author)}</td>
+          <td class="num"><strong>${num(a.open_count)}</strong> / ${num(a.cap || cap)}</td>
+          <td>${a.over_cap ? `<span class="badge">queue:over-cap (+${num(a.over_cap_count)})</span>` : "Within cap"}</td>
+          <td class="lb-sub">${esc(Object.entries(a.by_lane || {}).map(([k, v]) => `${k}: ${v}`).join(" · ") || "—")}</td>
+        </tr>`).join("")
+    : `<tr><td colspan="4" class="lb-sub">No open submission PRs sampled.</td></tr>`;
+
+  host.innerHTML = `
+    <div class="vf-counts">
+      <div class="vf-count"><span class="vf-count-num">${num(totals.open_submission_prs)}</span><span class="vf-count-lbl">Open submission PRs</span></div>
+      <div class="vf-count"><span class="vf-count-num">${num(totals.over_cap_prs)}</span><span class="vf-count-lbl">Over-cap PRs (&gt;${num(cap)})</span></div>
+      <div class="vf-count"><span class="vf-count-num">${num(totals.audit_ready_prs)}</span><span class="vf-count-lbl">Audit-ready PRs</span></div>
+      <div class="vf-count"><span class="vf-count-num">${num(totals.authors_count)}</span><span class="vf-count-lbl">Active authors</span></div>
+    </div>
+    ${updated ? `<p class="lb-note">${updated} · sampled ${num(q.sampled_open_prs)} of ${num(q.total_open_prs_repo)} open repo PR(s).</p>` : ""}
+    <div style="margin-top:1.75rem;">
+      <h2>Authors vs. Open-PR Cap (${num(cap)})</h2>
+      <div class="lb-wrap" style="margin-top:0.75rem;">
+        <table class="lb-table">
+          <thead><tr><th>Author</th><th class="num">Open PRs / Cap</th><th>Status</th><th>By lane</th></tr></thead>
+          <tbody>${authorRows}</tbody>
+        </table>
+      </div>
+    </div>
+    <div style="margin-top:2rem;">
+      <h2>Open PRs by Priority Lane</h2>
+      ${laneBlocks}
+    </div>
+  `;
+}
+
 // ---------- Model benchmark (aggregated, self-reported; never per submission) ----------
 function renderBenchmark() {
   const host = $("view-benchmark");
@@ -2537,6 +2615,7 @@ const PAGES = {
   leaderboard: { init() { renderLeaderboard(); }, lang() { renderLeaderboard(); } },
   verified: { init() { renderVerified(); bindHistory(); openFromHash(); }, lang() { renderVerified(); } },
   benchmark: { init() { renderBenchmark(); }, lang() { renderBenchmark(); } },
+  queue: { init() { renderQueue(); }, lang() { renderQueue(); } },
   how: { init() { renderHow(); renderPipeline(); }, lang() { renderHow(); renderPipeline(); } },
   notfound: { init() {}, lang() {} }
 };

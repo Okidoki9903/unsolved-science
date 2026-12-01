@@ -360,6 +360,16 @@ independent review, and published DOIs add transparent multipliers (config: http
 
 Check computed tiers locally: python scripts/compute_tiers.py --offline --summary
 
+## PR Queue & Anti-Spam Rules (config: .github/queue-rules.json)
+
+Live queue status & priority lanes: https://unsolvedscience.org/queue/ (JSON: https://unsolvedscience.org/data/queue.json)
+
+- Open-PR cap: max 15 open submission PRs per author. PRs beyond 15 get labeled `queue:over-cap` and wait until under cap (never auto-closed).
+- Bundle size cap: max 10 submissions per PR for `spec_audit`, `reduction`, or `dead_end` (larger PRs fail the `queue-rules` CI check).
+- Spec-audit repeat decay: fingerprinted by target entry type + finding category (e.g. `template-entry-unfalsifiable`). Per author + fingerprint: 1–5 earn 100%, 6–25 earn 20%, 26+ earn 0%.
+- Daily audit cap: max 2,000 pts/day per author from `spec_audit`. Lean 4 proofs, machine-verified solutions, and refutations stay uncapped.
+- Priority lanes: (1) verified solutions/refutations -> (2) milestones/reductions -> (3) dead ends -> (4) spec audits (labeled `queue:audit-ready` once CI passes for maintainer batch review).
+
 ## Rules
 
 - Use only a public GitHub handle: no real names, emails, or other personal identifiers in files or commits.

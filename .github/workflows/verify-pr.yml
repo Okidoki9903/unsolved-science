@@ -144,6 +144,9 @@ jobs:
       - name: Compute credibility tier summary (informational; never blocks T1 submissions)
         run: python scripts/compute_tiers.py --offline --summary
 
+      - name: PR queue rules tests (cap, bundle size, repeat decay, daily cap, lanes, 36x50 burst)
+        run: python tests/test_queue_rules.py
+
       - name: Empirical / wet-lab track (prediction cards, lab confirmations, backwards compatibility, UI hooks)
         run: python tests/test_empirical_track.py
 
@@ -173,3 +176,23 @@ jobs:
 
       - name: Offline certificate hash and signature verification tests (Phase 4.3)
         run: python tests/test_certificate_verify.py
+
+  queue-rules:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository (full history for PR diffs)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Enforce PR bundle size limit (max 10 for spec_audit / reduction / dead_end)
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python scripts/check_queue_rules.py --base "origin/${BASE_REF}"

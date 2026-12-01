@@ -662,7 +662,7 @@ class RateLimitGuardTests(unittest.TestCase):
     def test_defaults_match_the_higher_throughput_sweep(self) -> None:
         self.assertEqual(am.DEFAULT_MAX_MERGES_PER_RUN, 40)
         self.assertEqual(am.DEFAULT_MAX_INSPECT_PER_RUN, 200)
-        self.assertEqual(am.RATE_LIMIT_STOP_REMAINING, 100)
+        self.assertEqual(am.RATE_LIMIT_STOP_REMAINING, 300)
 
     def test_parse_rate_limit_headers_case_insensitive(self) -> None:
         remaining, reset = am.parse_rate_limit_headers(
@@ -683,19 +683,19 @@ class RateLimitGuardTests(unittest.TestCase):
         )
 
     def test_budget_exhausted_only_when_remaining_is_known_and_below_threshold(self) -> None:
-        self.assertTrue(am.rate_limit_budget_exhausted(99))
+        self.assertTrue(am.rate_limit_budget_exhausted(299))
         self.assertTrue(am.rate_limit_budget_exhausted(0))
-        self.assertFalse(am.rate_limit_budget_exhausted(100))
+        self.assertFalse(am.rate_limit_budget_exhausted(300))
         self.assertFalse(am.rate_limit_budget_exhausted(5000))
         self.assertFalse(am.rate_limit_budget_exhausted(None))
 
     def test_client_stops_before_the_next_request_when_remaining_is_low(self) -> None:
         client = am.GitHubClient("token", "Okidoki9903/unsolved-science")
-        client.rate_remaining = 99
+        client.rate_remaining = 299
         with self.assertRaises(am.RateLimitBudgetExhausted) as ctx:
             client.ensure_rate_limit_budget()
-        self.assertEqual(ctx.exception.remaining, 99)
-        client.rate_remaining = 100
+        self.assertEqual(ctx.exception.remaining, 299)
+        client.rate_remaining = 300
         client.ensure_rate_limit_budget()  # exactly at the threshold is still allowed
         client.rate_remaining = None
         client.ensure_rate_limit_budget()  # unknown remaining: first request is allowed
@@ -897,10 +897,11 @@ class GraphQLCacheAndRebaseTests(unittest.TestCase):
 
     def test_workflow_concurrency_schedule_and_targeted_flags(self) -> None:
         wf = (ROOT / ".github" / "workflows" / "auto-merge-submissions.yml").read_text(encoding="utf-8")
-        self.assertIn("group: auto-merge-submissions\n", wf)
+        self.assertIn("group: auto-merge\n", wf)
         self.assertIn("cancel-in-progress: false", wf)
         self.assertIn('cron: "*/15 * * * *"', wf)
         self.assertIn("--targeted-only", wf)
+        self.assertIn("--fallback-sweep-max 10", wf)
         self.assertIn("--status-cache", wf)
 
 

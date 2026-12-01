@@ -1,0 +1,73 @@
+{
+  "updated_at": "2026-12-01T19:23:00Z",
+  "sampled_open_prs": 0,
+  "total_open_prs_repo": 0,
+  "rules": {
+    "open_pr_cap_per_author": 15,
+    "over_cap_label": "queue:over-cap",
+    "audit_ready_label": "queue:audit-ready",
+    "bundle_max_submissions": 10,
+    "bundle_capped_types": [
+      "spec_audit",
+      "reduction",
+      "dead_end"
+    ],
+    "spec_audit_decay": {
+      "full_count": 5,
+      "reduced_multiplier": 0.2,
+      "zero_after": 25
+    },
+    "daily_audit_points_cap": 2000,
+    "rate_limit_stop_remaining": 300
+  },
+  "totals": {
+    "open_submission_prs": 0,
+    "over_cap_prs": 0,
+    "audit_ready_prs": 0,
+    "authors_count": 0,
+    "authors_over_cap": 0
+  },
+  "lanes": [
+    {
+      "id": "verified_results",
+      "priority": 0,
+      "label": "Verified Solutions & Refutations",
+      "description": "Lean 4 proofs, registered-verifier solutions, and machine-verified refutations. Highest priority and uncapped.",
+      "count": 0,
+      "green_count": 0,
+      "over_cap_count": 0,
+      "prs": []
+    },
+    {
+      "id": "milestones_reductions",
+      "priority": 1,
+      "label": "Milestones & Reductions",
+      "description": "Verified milestones, reductions, wet-lab predictions, and lab confirmations.",
+      "count": 0,
+      "green_count": 0,
+      "over_cap_count": 0,
+      "prs": []
+    },
+    {
+      "id": "dead_ends",
+      "priority": 2,
+      "label": "Dead Ends",
+      "description": "Documented failed paths in submissions/graveyard/. Requires maintainer review.",
+      "count": 0,
+      "green_count": 0,
+      "over_cap_count": 0,
+      "prs": []
+    },
+    {
+      "id": "spec_audits",
+      "priority": 3,
+      "label": "Spec Audits",
+      "description": "Anti-loophole specification audits. Requires maintainer review; labeled queue:audit-ready once checks pass.",
+      "count": 0,
+      "green_count": 0,
+      "over_cap_count": 0,
+      "prs": []
+    }
+  ],
+  "authors": []
+}

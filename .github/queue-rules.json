@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "note": "Single source of truth for PR queue fairness, bundle limits, spec_audit diminishing points, daily audit point cap, priority lanes, rate-limit safety, and cron resilience.",
+  "open_pr_cap_per_author": 15,
+  "over_cap_label": "queue:over-cap",
+  "audit_ready_label": "queue:audit-ready",
+  "bundle_max_submissions": 10,
+  "bundle_capped_types": [
+    "spec_audit",
+    "reduction",
+    "dead_end"
+  ],
+  "spec_audit_decay": {
+    "full_count": 5,
+    "reduced_multiplier": 0.2,
+    "zero_after": 25
+  },
+  "daily_audit_points_cap": 2000,
+  "uncapped_types": [
+    "solution",
+    "milestone",
+    "lab_confirmation",
+    "wet_lab_prediction",
+    "reduction",
+    "dead_end",
+    "replication"
+  ],
+  "lanes": [
+    {
+      "id": "verified_results",
+      "priority": 0,
+      "label": "Verified Solutions & Refutations",
+      "description": "Lean 4 proofs, registered-verifier solutions, and machine-verified refutations. Highest priority and uncapped."
+    },
+    {
+      "id": "milestones_reductions",
+      "priority": 1,
+      "label": "Milestones & Reductions",
+      "description": "Verified milestones, reductions, wet-lab predictions, and lab confirmations."
+    },
+    {
+      "id": "dead_ends",
+      "priority": 2,
+      "label": "Dead Ends",
+      "description": "Documented failed paths in submissions/graveyard/. Requires maintainer review."
+    },
+    {
+      "id": "spec_audits",
+      "priority": 3,
+      "label": "Spec Audits",
+      "description": "Anti-loophole specification audits. Requires maintainer review; labeled queue:audit-ready once checks pass."
+    }
+  ],
+  "rate_limit_stop_remaining": 300,
+  "workflow_run_fallback_sweep_max": 10,
+  "cron_stale_minutes": 25
+}

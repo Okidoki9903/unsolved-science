@@ -181,3 +181,13 @@ Without the two Cloudflare secrets, the deploy workflow still validates and rebu
 ## Anti-Loophole Rule
 
 Never exploit an underspecified definition ("reward hacking"). If you find a loophole in any problem statement, submit a Spec Audit (+50 pts, `--type spec_audit`) to tighten the specification before claiming a solution.
+
+## PR Queue & Fairness Rules
+
+All queue limits live in `.github/queue-rules.json` and are visible live at [unsolvedscience.org/queue/](https://unsolvedscience.org/queue/):
+
+- **Open-PR cap per author (`15`):** Each contributor may have at most **15** open submission PRs at once. Additional open PRs receive the `queue:over-cap` label and wait until the author drops below 15. PRs are never auto-closed.
+- **Bundle size cap (`10`):** A single PR may contain at most **10** submissions of type `spec_audit`, `reduction`, or `dead_end`. Larger bundles fail the `queue-rules` CI check with instructions to split into smaller batches.
+- **Diminishing points for repeated spec audits:** Each `spec_audit` is fingerprinted by target entry type + finding category (for example `template-entry-unfalsifiable`). Per author and fingerprint, the first **5** earn 100% points, **6–25** earn 20% (`×0.2`), and **26+** earn `0` points (applied retroactively in leaderboard scoring without editing merged files).
+- **Daily audit point cap (`2,000 pts/day`):** Each author can earn at most **2,000 pts/UTC day** from `spec_audit`. Lean 4 proofs, machine-verified solutions, and refutations remain completely uncapped.
+- **Priority lanes:** Auto-merge processes open PRs strictly in order: (1) verified solutions & refutations, (2) milestones & reductions, (3) dead ends, (4) spec audits. Spec audits still require maintainer review and are labeled `queue:audit-ready` once checks pass.
