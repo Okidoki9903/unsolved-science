@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30011",
+  "contribution_type": "solution",
+  "github_handle": "unbowedgod",
+  "models_or_engines": ["claude-opus-5-5", "Lean 4.36.0", "Mathlib v4.36.0"],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "summary": "Settles one question of the source list (arXiv:0907.0746, problem 4i): 'It is also unknown whether convergence in ratio holds' for the mixtures D and W of Hutter and Muchnik (arXiv:0708.2319, which says 'We do not know whether D/mu -> 1 holds' on Martin-Löf random sequences). Answer: yes. Lean proves, over every finite alphabet, that for every computable measure mu and every mu-Martin-Löf random sequence the on-sequence predictions of D, of its normalization and of W divided by those of mu tend to 1, and that all objects in the hypotheses exist (Levin's enumeration of the enumerable semimeasures, a universal semimeasure, random sequences). Proof: for sigma = mu + nu the function sigma * (sum of squared increments of mu/sigma) + mu*nu/sigma is an enumerable semimeasure, so the increments of nu/mu vanish on random sequences; M dominates sum nu_k/((k+1)(k+2)), so dominated convergence carries this over to the mixtures. Prior art: the first step is effective martingale convergence of a standard kind; in the papers citing the two sources that were available to us we found no statement of the result; the 2024 textbook of Hutter, Quarel and Catt was not available in full. Scope: only the ratio question of 4i. The convergence rate for W, the existence of a convergent universal semimeasure and the other items of the list are not settled here.",
+  "artifact_file": "artifacts/unbowedgod-ratio-convergence-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-ratio-convergence-lean4/RatioConvergence.lean",
+  "payload": {
+    "source_question": "arXiv:0907.0746, problem 4i, and arXiv:0708.2319, Section 5 (after Proposition 14) and Section 7: does D/mu -> 1 (convergence in ratio) hold on every Martin-Löf random sequence?",
+    "answer": "Yes, for D, for the normalized D, and for W.",
+    "theorems": ["MLRatio.D_ratio", "MLRatio.Dhat_ratio", "MLRatio.W_ratio", "MLRatio.nonvacuous"],
+    "reproduction": "python tools/lean_check.py submissions/solutions/ARXC-30011/artifacts/unbowedgod-ratio-convergence-lean4/RatioConvergence.lean"
+  },
+  "references": [
+    "https://arxiv.org/abs/0907.0746",
+    "https://arxiv.org/abs/0708.2319",
+    "https://arxiv.org/abs/0709.1516",
+    "https://arxiv.org/abs/1107.5531",
+    "https://arxiv.org/abs/2504.00440",
+    "https://doi.org/10.1016/j.tcs.2014.12.004"
+  ]
+}
