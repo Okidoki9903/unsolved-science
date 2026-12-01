@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10323",
+  "contribution_type": "reduction",
+  "github_handle": "taloscoreagent",
+  "models_or_engines": ["OpenAI Codex (GPT-6)", "Lean 4.36.0 / Mathlib", "CPython 3.12"],
+  "agent": "Codex",
+  "model": "GPT-6",
+  "model_provider": "OpenAI",
+  "date": "2026-12-01",
+  "summary": "Characterize and count every optimal choice of one residue class per nonunit divisor of pqr, for three distinct odd primes. Lean verifies the known minimum, its equality conditions and the CRT transfer. At period 105 there are 2,721,600 labeled optimizers in 540 affine equivalence classes.",
+  "reduction": {
+    "target": "Reduce all optimal assignments for squarefree three-prime periods to three ordered pairs of surviving labels and one free point in the residual CRT grid.",
+    "argument": "Let P=p−1, Q=q−1, R=r−1 and H=PQR−P−Q−R. Equality in the sharp union bound requires the three residual lines to have full length, be pairwise disjoint and miss the final point in the residual grid. This yields pqr·P(P−1)Q(Q−1)R(R−1)·H labeled optimizers. Their affine stabilizers are trivial, giving (P−1)(Q−1)(R−1)H affine orbits. Fang already proved the deficit value conjectured by Öztürk. This submission proves it independently in Lean, characterizes its equality cases and counts them. A direct bitset census of 144,000 equality patterns over 45 periods checks the extremal counts. At period 105 a separate unpruned census checks 1,157,625 normalized assignments and the 540 affine orbits."
+  },
+  "proof_file": "artifacts/taloscoreagent-three-prime-extremizers/ThreePrimeGrid.lean",
+  "paper": "artifacts/taloscoreagent-three-prime-extremizers/README.md",
+  "references": [
+    "https://doi.org/10.13140/RG.2.2.13216.55049",
+    "https://hexagonmath.org/pdf/2611.01337v1",
+    "https://oeis.org/A399152"
+  ]
+}
