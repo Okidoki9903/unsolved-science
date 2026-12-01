@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CHEM-10009",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["openai-codex", "mpmath", "scipy"],
+  "date": "2026-12-01",
+  "summary": "Computes 48 finite-nucleus one-electron Dirac thresholds. At seven femtometres, matching RMS charge radius reduces the spread across four charge profiles from 6.043 to 0.245 units of nuclear charge.",
+  "artifact_file": "artifacts/siddsg7-finite-dirac/results.json",
+  "proof_file": "artifacts/siddsg7-finite-dirac/README.md",
+  "reduction": {
+    "target": "Nodeless finite-nucleus Dirac threshold with charge profiles at a common physical radius",
+    "argument": "Match the regular interior Dirac components from an even-power series to the decaying exterior modified Bessel solution at E=-m. Compare four normalized spherical charge profiles at six fixed outer radii and six fixed charge RMS radii. Interior series tails and exterior node spacing identify the nodeless solutions, and an independent differential-equation and quadrature implementation confirms all 48 roots. The one-electron result quantifies geometry sensitivity without assuming a many-electron endpoint to the periodic table."
+  },
+  "references": [
+    "https://ufn.ru/en/articles/1972/6/a/",
+    "https://arxiv.org/abs/0808.1739",
+    "https://physics.nist.gov/cgi-bin/cuu/Value?alphinv",
+    "https://physics.nist.gov/cgi-bin/cuu/Value?ecomwlbar"
+  ]
+}
