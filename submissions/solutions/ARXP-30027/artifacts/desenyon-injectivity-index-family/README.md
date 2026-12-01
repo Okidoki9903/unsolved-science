@@ -1,4 +1,4 @@
-# Injectivity index of normal MPS: an explicit family with i(A) = D² − D + 1 (ARXP-30027, Question 3)
+# Quantum Wielandt: an explicit family with injectivity index D² − D + 1 and primitivity index ≥ D² − 2D + 5 (ARXP-30027, Questions 2 and 3)
 
 Source: Cirac, Garre-Rubio and Pérez-García, *Mathematical open problems in Projected Entangled Pair States*
 (arXiv:1903.09439). **Question 3:** "Which is the optimal upper bound for the injectivity index of a normal MPS
@@ -63,6 +63,42 @@ small D. It is supported only by these searches and the exhaustive D = 3 result.
 So within 0/1 tensors with d = 2, D² − D + 1 is the best value at D = 3 (all pairs) and at D = 4 (rank-one A2). This
 is evidence that the true optimum is at least D² − D + 1 and possibly close to it, compared with the O(D² log D) upper bound.
 
+## Question 2: primitivity index above the classical Wielandt bound
+
+**Question 2** of arXiv:1903.09439 asks: "Which is the optimal upper bound for the primitivity index of a primitive
+quantum channel T acting on M_{D×D}?" Here p(T) is the least n such that T^n maps every nonzero PSD matrix to a
+positive definite one.
+
+**Known bounds.**
+- *Upper:* 2(D−1)². Rahaman (arXiv:1807.06872) proves it for trace-preserving Schwarz maps; Ekblad
+  (arXiv:2504.21638) extends it to all primitive 2-positive maps.
+- *Lower:* the classical Wielandt value (D−1)² + 1 = D² − 2D + 2, attained by stochastic matrices. The literature
+  cites it only to show that O(D²) is the right order.
+- None of arXiv:0909.5347, 1807.06872, 1809.04387, 2301.08241 or 2504.21638 exhibits a channel with p(T) above the
+  classical value. Ekblad and Rahaman both say that sharpness is open.
+
+**Result.** Let T = E_A, X ↦ A1 X A1ᵀ + A2 X A2ᵀ, for the family above.
+- *Primitivity:* T is primitive because the MPS is normal.
+- *Rescaling to a channel:* rescaling by the Perron eigenvector of T* gives a CPTP channel. This is a similarity,
+  so it preserves every rank and hence p.
+- *Witness:* take v = e_0 − e_2 − e_3 (v = e_0 − e_2 for D = 3). Exact iteration of T on vvᵀ shows that
+  T^{n−1}(vvᵀ) is singular for
+
+| D | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|
+| p(T) ≥ | **7** | **13** | 20 | 29 | 40 | 53 | 68 | 85 |
+| classical (D−1)²+1 | 5 | 10 | 17 | 26 | 37 | 50 | 65 | 82 |
+
+So p(T) ≥ **D² − 2D + 5** for D = 4, …, 10, exactly. Since p(T) ≤ i(A), the values **p = 7 (D = 3) and p = 13
+(D = 4) are exact**.
+
+**Consequence.** For every D = 3, …, 10, the optimal quantum Wielandt bound is strictly larger than the classical
+one. Already at D = 3, a qutrit channel needs 7 steps where any primitive 3×3 stochastic matrix needs at most 5.
+
+*Check:* `python3 verify_primitivity.py 3 4 5 6 7 8 9 10` (pure Python, exact). It iterates the channel itself,
+which is independent of the word-span computation used for i(A). By comparison, Example 1 of Sanz et al. reaches
+only the classical value over the same witness search.
+
 ## Files
 
 | File | Purpose |
@@ -72,6 +108,7 @@ is evidence that the true optimum is at least D² − D + 1 and possibly close t
 | `injidx_d4.py` | D = 4 search (A2 a matrix unit) |
 | `family.py`, `family_exact.py` | the family and its exact verification |
 | `climb.py`, `climb_signed.py` | heuristic hill-climbing searches |
+| `verify_primitivity.py` | exact primitivity lower bounds by iterating the channel |
 | `verify_family.py` | standalone exact check (pure Python, no numpy) for chosen D |
 
 ## Limitations
