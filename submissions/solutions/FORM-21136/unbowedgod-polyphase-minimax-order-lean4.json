@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21136",
+  "contribution_type": "solution",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Settles the polyphase case of McEliece's problem (as stated in arXiv:2601.16599: for fixed K, what is the order in L of the smallest maximum aperiodic correlation of K sequences of length L?). Lean proves, for every K ≥ 2 and every L ≥ 1, √L/2 ≤ C_mm(K,L) ≤ 110 K² √L over roots of unity and over all unimodular sequences, so the order is exactly √L along all lengths. The families are explicit, a^(q)_t = exp(2πi(L+1)t²/(2qL)), q = 1,…,K, with sidelobes at most √(KL). Prior art: K = 2 for all L (Mow 1993); for K > 2, arXiv:2601.16599 (January 2026) proves O(√L) only for special lengths (K even with L in a residue class and without small prime factors; L prime). New: every K and every L, using segments of Chu-type chirps of periods qL. Scope: binary sequences and other fixed finite alphabets are not covered and that order remains open; K² is not claimed optimal. The keynote has no public text and McEliece's 1980 article was not accessible, so the statement is taken from arXiv:2601.16599 and the abstract of Mow (ISIT 1994).",
+  "artifact_file": "artifacts/unbowedgod-polyphase-minimax-order-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-polyphase-minimax-order-lean4/MinimaxAperiodic.lean",
+  "references": [
+    "https://openalex.org/W3139001622",
+    "https://arxiv.org/abs/2601.16599",
+    "https://doi.org/10.1109/ISIT.1994.394895",
+    "https://doi.org/10.1016/S0019-9958(80)90827-X"
+  ],
+  "payload": {
+    "source_question": "McEliece (1980), as restated in arXiv:2601.16599, Sect. I: 'Given any fixed K, what is the order of δ_max(S) in terms of L?'",
+    "answer": "For polyphase (and for arbitrary unimodular) sequences the minimum of δ_max(S) has order exactly √L, for every K >= 2 and along all lengths L. The binary case is not covered.",
+    "theorems": [
+      "MinimaxAperiodic.explicit_family",
+      "MinimaxAperiodic.minimax_order",
+      "MinimaxAperiodic.minimax_isTheta_polyphase",
+      "MinimaxAperiodic.minimax_isTheta_unimodular"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-21136/artifacts/unbowedgod-polyphase-minimax-order-lean4/MinimaxAperiodic.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
