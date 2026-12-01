@@ -70,10 +70,60 @@ def check_finite_bound(colors, n):
     print(f"At radius {r}, covered fraction < 1/{(values[2*n]-1)//bound}.")
 
 
+
+def weight(word):
+    return sum(2 if x == 0 else 1 for x in word)
+
+
+def double_rank(word):
+    k = weight(word)
+    return (1,) * (k % 2) + (0,) * (k // 2) + word
+
+
+def check_map(colors, top):
+    layers = ranks(colors, top)
+    for layer in layers:
+        for v in layer:
+            image = double_rank(v)
+            assert weight(image) == 2 * weight(v)
+            if not v:
+                continue
+            two_down = {x for mid in down(image, colors) for x in down(mid, colors)}
+            assert all(double_rank(u) in two_down for u in down(v, colors))
+
+    count = 0
+    for target_rank in range(2, top+1, 2):
+        threshold = (2*target_rank+2)//3
+        for target in layers[target_rank]:
+            split, k = len(target), 0
+            while k < threshold:
+                split -= 1
+                k += weight(target[split:split+1])
+            prefix, suffix = target[:split], target[split:]
+            start = double_rank(suffix)
+            path = [start]
+            if k % 2:
+                path.append(path[-1][1:])
+            for _ in range(k//2 - len(prefix)):
+                path.append((1,) + path[-1][1:])
+                path.append(path[-1][1:])
+            for j in reversed(range(len(prefix))):
+                if prefix[j]:
+                    path.append(path[-1][:j] + (prefix[j],) + path[-1][j+1:])
+            assert path[-1] == target
+            assert all(lower in set(down(upper, colors)) for upper, lower in zip(path, path[1:]))
+            assert len(path)-1 == 2*k - target_rank <= 2*threshold + 2 - target_rank
+            count += 1
+    print(f"{colors} colors: checked every cover up to input rank {top} and "
+          f"constructed legal descending paths for {count} even-rank targets.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
     for parameters in [(1, 10, 3), (2, 8, 2), (3, 6, 2)]:
         check_balls(*parameters)
+    for colors, top in ((1, 14), (2, 10), (3, 8)):
+        check_map(colors, top)
     for colors in (1, 2, 3):
         check_finite_bound(colors, 100)
