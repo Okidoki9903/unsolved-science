@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20312",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The abstract's percentages switch denominators without saying so, and 81 (85%) is inconsistent with both the 111 surgical patients (73%) and the full cohort (50%). The printed percentage is reproduced by 81 of 95 or by 94 of 111, so one of the three printed numbers is misprinted or refers to an undeclared subgroup. Separately, 24 of 36 rebleeding episodes occurred before arrival, so an in-hospital protocol could have addressed at most one third of the observed episodes, and no comparator is reported.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "111/117 DSA patients is 95%, but the text prints 68%. That matches 111/163, the cohort denominator used for the two arrival-time percentages. It would also match 79 or 80 of 117 if the count 111 was carried over from the surgery clause, where the same number appears again. Applying either convention to surgery gives 81/111 = 73% or 81/163 = 50%, not 85%. Holding the numerator at 81, the only integer denominator that rounds to 85% is 95. Holding the denominator at 111, the only integer numerator is 94. The abstract does not allow a choice between a transcription slip and an unstated subgroup. In addition, the outcome figures cover only Grade IV (18/26) and Grade V (13/54), taking all patients in each grade as the denominator. The 32 cardiopulmonary-arrest patients are counted among the poor-grade arrivals but have no reported outcome.",
+    "proposed_fix": "Before the card is used as a timing or outcome benchmark, require every percentage to carry an explicit numerator and denominator. Treat the within-6-hours surgery proportion as unresolved (73% of 111, or 85% of an undeclared 95) until the source denominator is confirmed. Score rebleeding-prevention claims on post-arrival episodes per patient at risk, against a stated comparator. Report poor-grade outcome with the arrest patients either included or explicitly excluded."
+  },
+  "artifact_file": "artifacts/davegoldblatt-the-81-of-them-85-within-6-hours-surgery-figure-is/audit.md",
+  "references": [
+    "https://doi.org/10.2335/scs.35.300"
+  ]
+}
