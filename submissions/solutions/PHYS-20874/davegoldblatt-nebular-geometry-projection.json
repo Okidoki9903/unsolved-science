@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20874",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "Two synthetic pole-on prolate models with elongations 1 and 3 and inversely scaled uniform emissivity give the same optically thin brightness profile while differing threefold in depth and volume. The inference is restricted to this constructed family.",
+  "artifact_file": "artifacts/davegoldblatt-nebular-geometry-projection/evidence.md",
+  "references": [
+    "https://doi.org/10.3390/galaxies14020030",
+    "https://arxiv.org/pdf/2604.22999"
+  ],
+  "spec_issue": {
+    "loophole": "An optically thin surface-brightness image integrates emissivity along the line of sight and does not uniquely fix the emitting depth.",
+    "proposed_fix": "Test morphology reconstructions against elongated and spherical sources with identical projected brightness, then report any independent depth constraints."
+  }
+}

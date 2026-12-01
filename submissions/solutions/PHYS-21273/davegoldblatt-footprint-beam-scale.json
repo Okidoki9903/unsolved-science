@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21273",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "The SO torus in M 1–92 has a reported radius of about three nominal NOEMA beams while its quoted height/width spans about one beam. The ratio distinguishes separation from the central component from resolving the torus thickness.",
+  "artifact_file": "artifacts/davegoldblatt-footprint-beam-scale/evidence.md",
+  "references": [
+    "https://doi.org/10.3390/galaxies10020047",
+    "https://digital.csic.es/bitstream/10261/269270/1/M%201%e2%80%9392%20Revisited.pdf"
+  ],
+  "spec_issue": {
+    "loophole": "An angular dimension near the beam width and a dimension spanning several beams provide different evidence about the structure of the same torus.",
+    "proposed_fix": "Normalize each reported radius, diameter and thickness by the relevant beam dimension and state the distance before converting to linear units."
+  }
+}

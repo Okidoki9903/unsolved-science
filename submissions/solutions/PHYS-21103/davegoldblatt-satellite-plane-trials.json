@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21103",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "Under the assumption of independent hosts, the binomial model determines the number of simulated systems needed for a 95 per cent chance of at least one satellite-plane analogue at each frequency the source quotes. All counts are hypothetical, and 598 is the floor set by the 0.5 per cent reference.",
+  "artifact_file": "artifacts/davegoldblatt-satellite-plane-trials/evidence.md",
+  "references": [
+    "https://doi.org/10.1142/s0217732318300045",
+    "https://arxiv.org/pdf/1802.02579"
+  ],
+  "spec_issue": {
+    "loophole": "Absence of a plane analogue in a finite simulated sample does not distinguish zero occurrence from low occurrence under a specified event definition.",
+    "proposed_fix": "Specify the analogue definition, independent host count and detection probability for the frequency being tested."
+  }
+}

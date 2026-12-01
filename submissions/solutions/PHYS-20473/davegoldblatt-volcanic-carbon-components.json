@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20473",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra"
+  ],
+  "date": "2026-11-30",
+  "summary": "Comparing the paper's cumulative measured 44 Tg CO₂/yr to its projected global crater range of 53–88 gives a ratio of 50–83%. The comparison concerns a flux ratio, whereas the approximately 100 monitored volcanoes describe count coverage.",
+  "artifact_file": "artifacts/davegoldblatt-volcanic-carbon-components/evidence.md",
+  "references": [
+    "https://doi.org/10.1029/2019gc008690"
+  ],
+  "spec_issue": {
+    "loophole": "Adding the measured 44 to the global crater estimate counts an underlying evidence component twice. Dividing volcano counts yields a different coverage measure from dividing fluxes.",
+    "proposed_fix": "Keep the measured sample sum, extrapolated crater total and separately estimated diffuse flux in named fields; use consistent pathway boundaries for any coverage percentage."
+  }
+}

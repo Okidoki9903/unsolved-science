@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20422",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "Converts synthetic 20-, 50- and 100-particle cuts in MICE-GC to halo masses of about 0.59, 1.47 and 2.93 times 10^12 h^-1 Msun, which bracket the abstract's M* of about 10^12. It does not claim the paper applied these cuts.",
+  "artifact_file": "artifacts/davegoldblatt-halo-particle-cut/evidence.md",
+  "references": [
+    "https://doi.org/10.1093/mnras/stv1708",
+    "https://academic.oup.com/mnras/article/448/4/2987/956414",
+    "https://arxiv.org/pdf/1312.2013"
+  ],
+  "spec_issue": {
+    "loophole": "A fixed minimum halo-particle count does not select a fixed physical mass across simulation runs with different particle masses.",
+    "proposed_fix": "Report the particle mass, minimum particle count and the resulting mass cut for each catalogue before comparing the populations."
+  }
+}

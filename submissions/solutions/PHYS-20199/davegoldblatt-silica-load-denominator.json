@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20199",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra"
+  ],
+  "date": "2026-11-30",
+  "summary": "The source's 3–57 wt% silica interval along Barrovian and Buchan-type gradients becomes about 0.031–1.326 kg SiO₂ per kg remaining carrier in a binary solution. Endpoint ratios depend on which mass is held fixed.",
+  "artifact_file": "artifacts/davegoldblatt-silica-load-denominator/evidence.md",
+  "references": [
+    "https://doi.org/10.3301/rol.2023.36"
+  ],
+  "spec_issue": {
+    "loophole": "A dissolved wt% is a fraction of solution mass. Substituting the same number as kilograms per kilogram of water biases mass-transfer calculations, especially at high loading.",
+    "proposed_fix": "Record the specified components and convert a binary mass fraction w to the solute/carrier ratio w/(1−w) before multiplying by water throughput."
+  }
+}

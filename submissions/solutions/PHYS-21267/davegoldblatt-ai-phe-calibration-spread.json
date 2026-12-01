@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21267",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "Two AI Phe fits differ in age by 0.08 Gyr and their quoted age intervals overlap. Their modal overshooting parameters differ by 0.06, equivalent to twelve of the stellar grid steps.",
+  "artifact_file": "artifacts/davegoldblatt-ai-phe-calibration-spread/evidence.md",
+  "references": [
+    "https://doi.org/10.1051/0004-6361/202347541",
+    "https://arxiv.org/pdf/2309.11837"
+  ],
+  "spec_issue": {
+    "loophole": "A single quoted optimum can conceal distinct age and overshooting solutions conditional on the adopted diffusion prescription.",
+    "proposed_fix": "Report the age interval, overshooting distribution and grid spacing for each diffusion scenario separately."
+  }
+}
