@@ -1,4 +1,4 @@
-# Quantum Wielandt: an explicit family with injectivity index D² − D + 1 and primitivity index ≥ D² − 2D + 5 (ARXP-30027, Questions 2 and 3)
+# Quantum Wielandt: an explicit family with injectivity index D² − D + 1 and channel primitivity index D² − D + 1 (ARXP-30027, Questions 2 and 3)
 
 Source: Cirac, Garre-Rubio and Pérez-García, *Mathematical open problems in Projected Entangled Pair States*
 (arXiv:1903.09439). **Question 3:** "Which is the optimal upper bound for the injectivity index of a normal MPS
@@ -81,22 +81,27 @@ positive definite one.
 - *Primitivity:* T is primitive because the MPS is normal.
 - *Rescaling to a channel:* rescaling by the Perron eigenvector of T* gives a CPTP channel. This is a similarity,
   so it preserves every rank and hence p.
-- *Witness:* take v = e_0 − e_2 − e_3 (v = e_0 − e_2 for D = 3). Exact iteration of T on vvᵀ shows that
-  T^{n−1}(vvᵀ) is singular for
+- *Lower bound:* take the witness **v = e_0 − e_2 + Σ_{k≥3} (−1)^k e_k**. Exact iteration of T on vvᵀ shows that
+  T^{D²−D}(vvᵀ) is singular, so p(T) ≥ D² − D + 1.
+- *Upper bound:* p(T) ≤ i(A) = D² − D + 1. If the words of length n span M_D, they map any v onto C^D.
 
-| D | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|
-| p(T) ≥ | **7** | **13** | 20 | 29 | 40 | 53 | 68 | 85 |
-| classical (D−1)²+1 | 5 | 10 | 17 | 26 | 37 | 50 | 65 | 82 |
+So **p(T) = D² − D + 1 exactly, for D = 3, …, 12**:
 
-So p(T) ≥ **D² − 2D + 5** for D = 4, …, 10, exactly. Since p(T) ≤ i(A), the values **p = 7 (D = 3) and p = 13
-(D = 4) are exact**.
+| D | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| p(T) | **7** | **13** | **21** | **31** | **43** | **57** | **73** | **91** | **111** | **133** |
+| classical (D−1)²+1 | 5 | 10 | 17 | 26 | 37 | 50 | 65 | 82 | 101 | 122 |
 
-**Consequence.** For every D = 3, …, 10, the optimal quantum Wielandt bound is strictly larger than the classical
-one. Already at D = 3, a qutrit channel needs 7 steps where any primitive 3×3 stochastic matrix needs at most 5.
+**Consequence.** For every D = 3, …, 12, the optimal quantum Wielandt bound for channels with two Kraus operators
+is at least D² − D + 1. That exceeds the classical (D−1)² + 1 by D − 1. A qutrit channel already needs 7 steps,
+where any primitive 3×3 stochastic matrix needs at most 5.
 
-*Check:* `python3 verify_primitivity.py 3 4 5 6 7 8 9 10` (pure Python, exact). It iterates the channel itself,
-which is independent of the word-span computation used for i(A). By comparison, Example 1 of Sanz et al. reaches
+**How the witness was found.** `exact_primitivity.py` uses the exact criterion "T^n(vvᵀ) is singular for some v ⟺ S_n^⊥
+contains a rank-one matrix". At n = D² − D, S_n^⊥ is 1-dimensional and spanned by the rank-one matrix uvᵀ; the
+witness is its row vector. Earlier sparse witnesses gave only D² − 2D + 5.
+
+*Check:* `python3 verify_primitivity.py 3 4 5 6 7 8 9 10 11 12` (pure Python, exact, about 2 s). It iterates the channel
+itself, which is independent of the word-span computation used for i(A). By comparison, Example 1 of Sanz et al. reaches
 only the classical value over the same witness search.
 
 ## Files
@@ -108,7 +113,8 @@ only the classical value over the same witness search.
 | `injidx_d4.py` | D = 4 search (A2 a matrix unit) |
 | `family.py`, `family_exact.py` | the family and its exact verification |
 | `climb.py`, `climb_signed.py` | heuristic hill-climbing searches |
-| `verify_primitivity.py` | exact primitivity lower bounds by iterating the channel |
+| `verify_primitivity.py` | exact primitivity index (witness lower bound by channel iteration, plus p ≤ i) |
+| `exact_primitivity.py`, `witness_check.py` | rank-one-in-complement criterion; witness extraction |
 | `verify_family.py` | standalone exact check (pure Python, no numpy) for chosen D |
 
 ## Limitations
