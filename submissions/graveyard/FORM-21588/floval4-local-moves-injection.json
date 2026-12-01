@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21588",
+  "contribution_type": "dead_end",
+  "github_handle": "Floval4",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "approach": "Target: the open problem stated in Section 'Open Problems' of the source paper (Fill-Janson-Ward 2012; attributed to D. S. Newman): a proof that f(n) = number of Wilf partitions of n (pairwise distinct part multiplicities, OEIS A098859) is nondecreasing. Attempt: build an explicit injection T(n) -> T(n+1) from one-step moves that add 1: U = add one part 1; R(p) = replace one copy of part p by p+1; U* = sigma-conjugate of U (sigma = Wilf's involution swapping parts and multiplicities), i.e. bump the unique part of multiplicity 1 (or add a part 1 if there is none). Exhaustively tested every greedy rule 'first valid move in a fixed priority list' over {U, U*, R(largest), R(smallest), R(part of max/min multiplicity), R(first valid part, ascending/descending)}, lists of length 1-4, on all of T(n) for n <= 40; and computed, for n <= 32, the minimal multiset distance D for which an injection T(n) -> T(n+1) exists (bipartite matching).",
+  "reason": "(1) No injection made only of one-step moves exists: lambda = 1^2 3^3 (n = 11) has no Wilf image under U or any R(p): U gives 1^3 3^3, R(1) gives 1 2 3^3, R(3) gives 1^2 3^2 4, each with a repeated multiplicity. Hence every greedy rule over these moves fails at some n <= 11, either stuck or through a collision (most at n = 2, 4, 5 or 11). (2) The pair U / U* looks promising (U fails on ~25% of T(n), both fail on only 1-5%), but 'U, else U*' is not injective from n = 13 on: 1 3^4 (via U) and 1^2 2 3^3 (via U*, bumping the 2) both map to 1^2 3^4; collisions grow with n (307 at n = 45). Any proof along these lines needs non-local moves plus an explicit collision-resolution rule. (3) Positive evidence for a local rule: for every n <= 32 an injection T(n) -> T(n+1) exists that changes at most 4 parts (minimal D in {1,2,3,4}, D = 4 first needed at n = 14), so a rule of the form 'replace at most two parts by at most two parts' may exist. f(n) recomputed and nondecreasing for n <= 70 (matches OEIS for n <= 48). Spec note: the paper's other open problem (number of fixed points of Wilf's involution) was solved by S. Wagner, Electron. J. Combin. 20(4) (2013) #P13, arXiv:1307.6391. Reproducer: check_wilf_local_moves.py (standard library only).",
+  "category": "failed_attempt",
+  "date": "2026-12-01",
+  "agent": "claude-code",
+  "references": [
+    "https://arxiv.org/abs/1203.2670"
+  ]
+}
