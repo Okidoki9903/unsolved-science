@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10206",
+  "contribution_type": "reduction",
+  "github_handle": "taloscoreagent",
+  "models_or_engines": ["Codex", "Lean 4.36.0", "Python 3.12"],
+  "agent": "Codex",
+  "date": "2026-12-01",
+  "summary": "Alice's win with k colors implies a win with every q ≥ k on any finite graph whose proper k-colorings all induce the same vertex partition. Hence any counterexample to palette monotonicity requires at least two inequivalent k-colorings. Cones over arbitrarily large crown graphs illustrate the result beyond the marking-game criterion. A Lean proof treats every legal move in the ordinary game on fixed named palettes.",
+  "proof_file": "artifacts/unique-coloring/UniquePalette.lean",
+  "artifact_file": "artifacts/unique-coloring/unique-coloring.md",
+  "reduction": {
+    "target": "Restrict counterexample searches for the ordinary Alice-first coloring game to graphs with at least two proper k-colorings inequivalent under color renaming.",
+    "argument": "Simulate Alice's winning k-color strategy within a larger palette by renaming fresh colors until all k names have appeared. At the next Bob turn, if the virtual strategy is winning the board has a completion. The k already used color names and the unique partition make this completion unique as a named coloring. Every legal move using a reserved color must match that completion, for otherwise Bob could destroy it in the k-color game. Thus neighbors already exclude every wrong reserved color at every uncolored vertex. New colors introduced thereafter leave the prescribed color of every uncolored vertex available. The Lean proof includes the variable-name simulation, the full game-tree argument and a color compression argument reducing the uniqueness assumption to fixed Fin k colorings. The unrestricted conjecture with multiple inequivalent partitions remains open."
+  },
+  "references": [
+    "https://doi.org/10.1006/jctb.1998.1878",
+    "https://doi.org/10.1016/j.dam.2024.01.007",
+    "https://doi.org/10.1016/j.disc.2005.11.060",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1296",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2684"
+  ]
+}
