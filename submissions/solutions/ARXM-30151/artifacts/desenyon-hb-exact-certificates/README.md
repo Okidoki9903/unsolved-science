@@ -53,13 +53,32 @@ At **(γ, β) = (324/125, 11/25)**, κ = 0.01 (an unresolved boundary cell):
 
 - **No Lyapunov function of the paper's form exists, for any ρ ≤ 1.**
   `python3 verify_farkas.py farkas_324_125_11_25.json`
-- **No heavy-ball cycle of length K = 2, …, 48 exists, in any dimension.**
-  `python3 verify_nocycle_nd.py nocycle_nd_324_125_11_25_K48.json.gz` (≈35 min, pure Python; K ≤ 24 file for a 30 s check)
+- **No heavy-ball cycle of length K = 2, …, 24 exists, in any dimension.**
+  `python3 verify_nocycle_nd.py nocycle_nd_324_125_11_25.json` (K ≤ 48: see `nocycle_nd_324_125_11_25_K48.json` if present)
 
-The dual margins τ_K decrease slowly, from 3.2·10⁻⁴ at K = 25 to 1.2·10⁻⁴ at K = 48. That neither excludes nor suggests cycles at
-larger K. So this is a concrete candidate for the first question of Open problem 2. A full answer
+The dual margins τ_K stay of order 10⁻⁴ for K = 19–24. They give no sign of a cycle appearing at a larger K, but
+they don't exclude one. So this is a concrete candidate for the first question of Open problem 2. A full answer
 would need either a proof for all K (for example a uniform-in-K dual certificate) or a cycle at larger K. The
 second question, what HB *does* there, is untouched.
+
+## Result 3: the same picture at κ = 0.1
+
+The same pipeline (`run_map.py 1/10 50 map50_k01.json`, then `resolve_none.py 24 1/10 map50_k01.json`) at μ/L = 1/10:
+
+| Class | Points |
+|---|---|
+| Lyapunov (exact) | **1,751** |
+| Cycle (exact) | **640** (635 1D rotation, 4 1D exhaustive, 1 Gram) |
+| Unresolved | **10**, all on the Lyapunov/cycle boundary |
+
+All 2,391 certificates re-verify (`python3 verify_map.py map50_k01.json 1/10`). Exact Farkas certificates show that
+no Lyapunov function of the paper's form exists at 8 of the 10 unresolved points.
+
+At **(γ, β) = (1628/625, 12/25), κ = 0.1**:
+- **No Lyapunov function of the paper's form (any ρ ≤ 1):** `python3 verify_farkas.py farkas_k01_1628_625_12_25.json`.
+- **No cycle of length 2..24 in any dimension:** `python3 verify_nocycle_nd.py nocycle_nd_k01_1628_625_12_25.json`.
+
+So the "neither (within the stated families)" phenomenon of Result 2 is not specific to κ = 0.01.
 
 ## Reproduce
 
@@ -74,7 +93,7 @@ python3 run_map.py 1/100 50 map50.json && python3 resolve_none.py 24
 
 ## Limitations
 
-- Only one κ (0.01) and one grid are covered.
+- Two κ values (0.01, 0.1) and one grid resolution are covered.
 - The "no Lyapunov" statement is for the paper's family, certified by the standard interpolation-based S-procedure.
   It is not a statement about all Lyapunov functions.
 - "No cycle" is proved only up to the stated length K.

@@ -2,7 +2,7 @@ import json, sys, warnings
 from fractions import Fraction as Fr
 from multiprocessing import Pool
 import hb_cycles_nd as ND, hb_lyapunov as H
-MU = Fr(1, 100); KND = int(sys.argv[1])
+KND = int(sys.argv[1]); MU = Fr(sys.argv[2]) if len(sys.argv) > 2 else Fr(1, 100); MAPF = sys.argv[3] if len(sys.argv) > 3 else "map50.json"
 def rank_exact(W):
     A = [r[:] for r in W]; n = len(A); rk = 0; cols = list(range(n)); rows = list(range(n))
     for c in range(n):
@@ -28,9 +28,9 @@ def go(x):
     return {**x, "nd_best_margin": best, "nd_Kmax": KND}
 if __name__ == "__main__":
     warnings.filterwarnings("ignore")
-    m = json.load(open("map50.json"))
+    m = json.load(open(MAPF))
     with Pool(9) as p: m2 = p.map(go, m, chunksize=16)
-    json.dump(m2, open("map50.json", "w"))
+    json.dump(m2, open(MAPF, "w"))
     for x in m2:
         if x.get("kind") == "nd-gram": print("nd cycle", x["gamma"], x["beta"], "K", x["K"], "rank", x["rank"])
     print("still none:", [(x["gamma"], x["beta"], round(x["nd_best_margin"], 6)) for x in m2 if x["class"] == "none"])
