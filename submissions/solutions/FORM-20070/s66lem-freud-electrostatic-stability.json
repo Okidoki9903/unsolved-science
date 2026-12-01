@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20070",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Resolves FORM-20070 (Marcellan, Martinez-Finkelshtein, and Martinez-Gonzalez, J. Comput. Appl. Math. 207 (2007), Section 4; arXiv:math/0512293v1) completely for odd n, for n = 2, and under the literal global-minimum and global-Nash readings for all even n = 2m >= 2, while refuting Theorem 3.4 of Garrido-Arvesu-Marcellan (ETNA 19, 2005) and establishing non-asymptotic local stability bounds, exact asymptotic Morse index 2, and local-Nash persistence for all even n = 2m >= 4. Theorem 1 proves a 5-line reproducing-kernel telescoping identity yielding exact closed forms C_{2m}(lambda) = -C_{2m-1}(lambda) = lambda K_{2m-2}/(1 + lambda K_{2m-2}) in [0, 1) and c(2m; lambda) = (1 + lambda K_{2m-2})^{-1} - (1 + lambda K_{2m})^{-1}, disproving GAM (2005) Theorem 3.4. Theorem 2 proves 0 < r_1 < x_1 < y_1 < ... < x_m for all lambda > 0, showing E -> -infty along every single-coordinate slice so neither global minimality nor literal global Nash equilibrium holds for any even n >= 2 and lambda > 0. Theorem 3 decomposes the Hessian as H = H_+ (+) H_- with Cauchy-integral dominance H_- - H_+ = 2 int_0^infty t v(t) v(t)^T dt > 0 and h_{k,k} = (H_+)_{k,k} + 1/(4 x_k^2). Theorem 4 gives exact unique quartic thresholds 0 < lambda_0(2) < lambda_Nash(2) < lambda_1(2) for n = 2. Theorem 5 supplies the first rigorous proof of small-lambda local stability for all even n = 2m, explicit bounds Lambda_low <= lambda_0^- <= lambda_0^+ < Lambda_up, universal limit r_1^2/x_1^2 -> 1/3, exact asymptotic Morse index 2, and unconditional persistence of strict local Nash (h_{k,k} > 0) and dilation stability (H_- > 0) on (lambda_0^+, lambda_0^+ + eps). Scope note: analytic equality lambda_0^-(2m) = lambda_0^+(2m) for even n >= 4 remains open. Includes standalone stdlib-only verifier.",
+  "date": "2026-12-01",
+  "references": [
+    "https://arxiv.org/abs/math/0512293v1",
+    "https://doi.org/10.1016/j.cam.2006.10.020"
+  ],
+  "artifact_file": "artifacts/s66lem-freud-electrostatic-stability/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-freud-electrostatic-stability/verify.py"
+}
