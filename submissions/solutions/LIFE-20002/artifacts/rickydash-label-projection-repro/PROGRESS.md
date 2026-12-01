@@ -2,10 +2,24 @@
 
 ## Completed work — 2026-12-01
 
-Scientific execution and independent AI subagent review are complete. No scientific
-job remains running. Catalog publication is being finalized; the separate task
-fork/PR is blocked as described below. The earlier protocol-lock snapshot is
-retained below as history, not current unfinished work.
+Scientific execution, independent AI subagent review, publication to the existing
+fork, and a review draft are complete. No scientific job remains running.
+
+- Review draft: https://github.com/RickyDash/unsolved-science/pull/1
+  (open, draft, unmerged; contributor fork, not upstream).
+- Published executed-results commit: `67fce37acf178f9f09ddf17ca59ce1a83f9f0f14`.
+  Its Git tree was verified identical to tested local commit
+  `8a895657dcd883b71e764b8a994892218a89e43a`.
+- Remote branch: `codex/life20002-split-repro-20261201-04ec67`.
+- Upstream catalog PR creation was attempted and returned GitHub HTTP 403,
+  `Resource not accessible by integration`. No upstream catalog PR was created.
+  The exact intended description is preserved in `CATALOG_PR.md`.
+- Separate task-repository fork/PR remains blocked as described below.
+- No hosted workflow runs or commit-status checks were reported for the
+  executed-results commit when checked. No hosted CI success is claimed.
+
+The earlier protocol-lock snapshot is retained below as history, not current
+unfinished work.
 
 - Published protocol commit, before baseline scores:
   `6ed517041919fb19b67f6532a863a7a3dc74a967` on fork branch
@@ -59,10 +73,31 @@ official 2025 paper supplement was read; full main text remained inaccessible.
 No `RickyDash/task_label_projection` fork was found. The connector lacks fork
 creation, local Browser timed out, and the cloud browser showed GitHub signed
 out. Therefore no task fork or upstream task PR is claimed. `UPSTREAM_PR.md`
-contains the prepared draft. No merge, auto-merge, force push, deletion of other
-work, permission change or secret change occurred.
+contains the prepared draft. No pull request was merged; no auto-merge, force
+push, deletion of other work, permission change or secret change occurred.
 
-Resume by following the fresh reproduction commands in `README.md`. Once fork
+For the catalog contribution, once upstream PR access is available, open
+https://github.com/Okidoki9903/unsolved-science/compare/main...RickyDash:codex/life20002-split-repro-20261201-04ec67?expand=1
+and submit the preserved `CATALOG_PR.md` description as a draft. Recheck upstream
+and duplicate work first. The contributor-fork PR is reviewable now; it is not an
+upstream submission.
+
+Resume the executed experiment exactly with:
+
+```bash
+git clone --branch codex/life20002-split-repro-20261201-04ec67 https://github.com/RickyDash/unsolved-science.git life20002-review
+cd life20002-review
+git checkout 67fce37acf178f9f09ddf17ca59ce1a83f9f0f14
+cd submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro
+REPRO_DIR=$(mktemp -d /tmp/life20002-repro.XXXXXX)
+python3.12 -m venv "$REPRO_DIR/venv"
+"$REPRO_DIR/venv/bin/python" -m pip install -r requirements.txt
+"$REPRO_DIR/venv/bin/python" reproduce.py --work-dir "$REPRO_DIR/work"
+"$REPRO_DIR/venv/bin/python" -m unittest -v test_audit_split.py
+```
+
+Linux, Git, curl, and Java compatible with Viash 0.9.7 are required. The runner
+prepares pinned sources and downloads only the official small input. Once fork
 creation is available, recheck upstream and duplicates, create/reuse the task
 fork, apply `upstream.patch` to the pinned base, run normal Docker-backed
 `viash test`, push a separate branch, and open the focused draft. Do not merge.
@@ -103,7 +138,9 @@ Viash `--version`, `run --help`, `test --help`, `config view --help`;
 Viash native processor build using `.engines := []`;
 official dataset download and `sha256sum`.
 
-## Next action and resume
+## Historical next action at protocol lock
+
+At the earlier checkpoint, the next action was:
 
 Finish deterministic before/after regression execution, inspect input provenance,
 then run exactly the locked real-resource protocol. Continue in this catalog

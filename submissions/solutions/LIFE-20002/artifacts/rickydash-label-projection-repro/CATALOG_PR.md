@@ -1,0 +1,35 @@
+## Problem and contribution
+
+The existing Open Problems label-projection processor ignores an explicit seed of `0` because it checks seed truthiness before calling `random.seed`. This makes the requested split depend on the ambient RNG state. The defect is still present at task revision `f37b6048a071ee81280b05e4b5c582903fa6287b`.
+
+This is a focused **specification audit and reproducibility contribution** for LIFE-20002. It builds on the Open Problems ecosystem and credits its authors. The earlier catalog audit [#484](https://github.com/Okidoki9903/unsolved-science/pull/484) is acknowledged; this submission adds a distinct, executed label-projection finding.
+
+## Included work
+
+- A minimal upstream patch using `seed is not None`, configuration clarification, and deterministic regression coverage. Nonzero seeds and omitted-seed semantics remain compatible.
+- A bounded split-audit utility recording input/configuration hashes, selected batches, ordered cell IDs, partition integrity, feature/label fidelity, all observed class supports, and unseen query labels.
+- A pinned reproduction runner, exact dependencies, source revisions, provenance/license evidence, raw predictions and official metric outputs, command logs, resource measurements, and an independent AI subagent review.
+- Two completed runs on the official 600-cell immune-cell-atlas test resource, using the unchanged Logistic Regression and KNN components and supplied PCA. Seeds `0` and `123` and the comparison were committed [before inspecting scores](https://github.com/RickyDash/unsolved-science/commit/6ed517041919fb19b67f6532a863a7a3dc74a967). All query cells and labels were retained.
+
+The complete bundle is under `submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/`. Start with its `README.md`, `results/metrics.csv`, and `evidence/independent-review.md`.
+
+## Evidence and validation actually run
+
+- Original processor: deterministic new regression failure, with compatibility evidence for nonzero and omitted seeds.
+- Repaired processor: both registered test scripts pass through Viash 0.9.7's generated native executable.
+- Split-audit unit tests: five tests pass, including eleven deliberate corruption subcases.
+- Primary and fresh-source reproduction: each reaches all 25 expected command statuses (24 successes and the intentional original regression failure). The fresh run reproduces four prediction CSVs and two split reports byte-for-byte, and all 16 official metric values.
+- Separate AI review independently recomputes accuracy and macro/micro/weighted F1 from TP/FP/FN counts and checks source/PCA/partition fidelity.
+- `sci_check.py`, `unsolved.py check`, and `verify_submissions.py --base 4c252b987f143fad7bcd54bbc4f1f2ea9db0b782` pass. These are static packaging checks and explicitly retain manual scientific-review requirements.
+
+The executed contribution is preserved at [67fce37a](https://github.com/RickyDash/unsolved-science/commit/67fce37acf178f9f09ddf17ca59ce1a83f9f0f14).
+
+## Scope and limits
+
+This does not solve LIFE-20002, claim leaderboard credit, introduce a new classifier, or claim improved accuracy or biological generalization. The official task remains batch holdout; no new-study-transfer claim is made. Prepared PCA is preserved, and unseen query labels are reported rather than discarded. The default seed-zero Logistic Regression convergence warning is retained and disclosed without tuning after seeing results.
+
+Execution used native Viash with `.engines := []`; Docker, Nextflow, and the normal container workflow were unavailable. Fresh reproduction reused the pinned installed Python environment. No registered LIFE-20002 scientific verifier exists, so this draft requests manual review.
+
+The task-repository repair is fully preserved in `upstream.patch` with a prepared `UPSTREAM_PR.md`. No separate task PR has been opened: no existing task fork was found, the available connector cannot create one, and browser GitHub was signed out.
+
+Prepared by RickyDash with GPT-6 Astra Pro assistance. Independent AI review is not external human peer review. No pull requests were merged; auto-merge, force pushes, and unrelated branch changes were not performed.
