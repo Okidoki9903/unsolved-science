@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21549",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Conjecture 1.15 (Lucchesi, Carvalho, Kothari, Murty): every cubic solid brick is odd-intercyclic; the cubic hypothesis cannot be dropped.",
+  "spec_issue": {
+    "loophole": "The catalog entry states no mathematical problem. The paper states a precise conjecture, Conjecture 1.15 on PDF page 17, alongside its broader unsolved problem of characterizing nonplanar solid bricks.",
+    "proposed_fix": "Prove or refute Conjecture 1.15 (p. 17): every cubic brick with no nontrivial separating cut is odd-intercyclic, in the sense defined in Section 1 of the paper (the definition is outside the supplied excerpt). A cut C = ∂(X) is separating when both C-contractions are matching covered. A refutation must give one explicit cubic brick, show it fails odd-intercyclicity, and show solidity: by Proposition 1.5 (p. 8), each nontrivial cut C needs an edge e that lies in no perfect matching meeting C in exactly one edge. The graph of Figure 5(c) is a solid brick that is not odd-intercyclic, yet it does not refute the conjecture: the authors say they found no cubic example, so it is evidently not cubic. A cubic graph obtained by splicing two smaller matching covered graphs is also rejected, because its splicing cut is a nontrivial separating cut (p. 8) and it is therefore not solid."
+  },
+  "artifact_file": "artifacts/davegoldblatt-cubic-solid-brick-odd-intercyclic/source_check.py",
+  "references": [
+    "https://doi.org/10.1137/17m1138704",
+    "https://arxiv.org/pdf/1705.09428"
+  ]
+}

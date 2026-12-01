@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21588",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Open: prove the count f(n) of partitions of n with pairwise distinct nonzero multiplicities is nondecreasing; only the leading asymptotics of ln f(n) are proved.",
+  "spec_issue": {
+    "loophole": "The catalog does not separate the proved Theorem 3.1 (ln f(n) ~ (6^(1/3)/3) n^(1/3) ln n) from the questions left open in Section 5. The concrete open item there is monotonicity of f(n), attributed to David S. Newman.",
+    "proposed_fix": "Let f(n) be the number of partitions of n in which the nonzero multiplicities of the parts are pairwise distinct (Wilf partitions, Theorem 3.1). Per Section 5, prove that f(n) <= f(n+1) for every positive integer n, or exhibit an n with f(n) > f(n+1). Success is a proof valid for all n (for instance an injection from Wilf partitions of n into those of n+1) or one explicit verified counterexample. The obvious injection that adds one part of size 1 fails. The partition 2+2+1 of 5 has multiplicities 2 and 1 and is a Wilf partition, but 2+2+1+1 has multiplicities 2 and 2 and is not. Theorem 3.1 does not help either, since asymptotics of ln f(n) do not control consecutive values."
+  },
+  "artifact_file": "artifacts/davegoldblatt-wilf-partitions-distinct-multiplicities-monotone-count/source_check.py",
+  "references": [
+    "https://doi.org/10.37236/2128",
+    "https://arxiv.org/pdf/1203.2670"
+  ]
+}

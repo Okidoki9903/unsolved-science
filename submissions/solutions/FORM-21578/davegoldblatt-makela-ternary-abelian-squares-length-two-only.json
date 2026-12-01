@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21578",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Mäkelä's conjecture: some infinite ternary word has no abelian square longer than two letters; it is open, supported only by a finite length-3160 word.",
+  "spec_issue": {
+    "loophole": "The catalog gives a generic open-frontier label for a survey that mixes solved results with six separate conjectures (0.1 to 0.6). The card should be pinned to one of them; Conjecture 0.3 on page 6 is a precise existence statement.",
+    "proposed_fix": "Target Conjecture 0.3 (Mäkelä). An abelian square is a factor uv whose halves have equal Parikh vectors, P(u) = P(v). Decide whether there is an infinite word over a three-letter alphabet {a,b,c} whose only abelian square factors have length two, so that only aa, bb and cc can occur. Success is either an explicit infinite word (for example a morphic word) with a proof that every abelian square factor has length two, or a proof that no such infinite word exists. Rampersad's ternary word of length 3160, whose only abelian squares are aa, bb and cc, does not settle the conjecture because it is finite. A word that avoids only ordinary squares also fails: abba is not an ordinary square but is an abelian square of length four, since P(ab) = P(ba)."
+  },
+  "artifact_file": "artifacts/davegoldblatt-makela-ternary-abelian-squares-length-two-only/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.1802.04481",
+    "https://arxiv.org/pdf/1802.04481"
+  ]
+}
