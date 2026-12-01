@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22102",
+  "contribution_type": "solution",
+  "github_handle": "StartupBros",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "claude-fable-5-2",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Lean 4 proof (theorem FORM22102.question_5_8 in artifacts/startupbros-ch1-zero-entropy-q58-lean2/Q58.lean) of the negative answer to Question 5.8 of arXiv:1410.1673 (El Abdalaoui, Kulaga-Przymus, Lemanczyk, de la Rue): no z in {-1,0,1}^N* has h_top(z) = 0, fails (Ch) and satisfies (Ch1), where p_n(z) is the number of blocks of length n that appear in z and h_top(z) = lim_n (1/n) log_2 p_n(z). It supersedes our merged prose claim FORM-22102/startupbros-ch1-zero-entropy-no (#1259) with a machine check of the claim as corrected in our PR #2895, and claims no mathematical improvement. The file also proves, for every z in {-1,0,1}^N* with d = limsup_N (1/N) #{1 <= n <= N : z(n) != 0} the upper density of its support: the limit defining h_top(z) exists (FORM22102.entropy_exists); if z satisfies (Ch1), then p_l(z) >= (d/2) 2^(dl/2) for every l >= 1 (FORM22102.blockCount_ge) and h_top(z) >= d/2, which is (d/2) log 2 with logarithms to base 2 (FORM22102.entropy_ge); and if z satisfies (Ch1) and h_top(z) = 0, then z satisfies (Ch) (FORM22102.ch_of_zero_entropy).",
+  "date": "2026-12-01",
+  "references": [
+    "https://arxiv.org/abs/1410.1673"
+  ],
+  "proof_file": "artifacts/startupbros-ch1-zero-entropy-q58-lean2/Q58.lean",
+  "supersedes": "FORM-22102/startupbros-ch1-zero-entropy-no"
+}
