@@ -614,7 +614,18 @@ function empiricalCounts() {
 function empiricalRecord(pid) { return empiricalProblems().find(r => r.problem_id === pid) || null; }
 function empiricalPredictions(pid) { return ((state.empiricalTrack && state.empiricalTrack.predictions) || []).filter(e => e.problem_id === pid); }
 function statementMissingBadge(p) {
-  if (!p || p.statement_status !== "missing") return "";
+  if (!p) return "";
+  if (p.statement_status === "not_actionable") {
+    const label = state.lang === "fr" ? "Non exploitable" : "Not actionable";
+    const tip = "No self-contained problem statement could be extracted from the source. Hidden by default; reachable via the Statement status filter.";
+    return `<span class="stub-badge" title="${esc(tip)}">${esc(label)}</span>`;
+  }
+  if (p.statement_status === "extracted_unreviewed") {
+    const label = state.lang === "fr" ? "Extrait (non revu)" : "Extracted (unreviewed)";
+    const tip = "Statement extracted automatically from the primary source with quote and URL; awaiting human review.";
+    return `<span class="stub-badge" title="${esc(tip)}">${esc(label)}</span>`;
+  }
+  if (p.statement_status !== "missing") return "";
   const label = state.lang === "fr" ? "Énoncé manquant" : "Statement missing";
   const tip = state.lang === "fr"
     ? "Entrée gabarit sans énoncé autonome. Exclue du décompte des problèmes ouverts prêts."
@@ -2065,8 +2076,12 @@ function render() {
   const q = $("search").value.trim().toLowerCase();
   const tier = $("tier-filter").value;
   const src = $("source-filter").value;
+  const stmtMode = ($("statement-filter") && $("statement-filter").value) || "actionable";
   const pool = state.domain ? (state.byDomain[state.domain] || state.flagship.filter(p => p.domain === state.domain)) : state.allLoaded;
   const items = pool.filter(p => {
+    if (stmtMode === "actionable" && p.statement_status === "not_actionable") return false;
+    if (stmtMode === "not_actionable" && p.statement_status !== "not_actionable") return false;
+    if (stmtMode === "extracted_unreviewed" && p.statement_status !== "extracted_unreviewed") return false;
     if (state.domain && p.domain !== state.domain) return false;
     if (state.impact && (p.impact_rank || "frontier") !== state.impact) return false;
     if (state.highRwi && !realWorldImpact(p).high) return false;
@@ -2515,8 +2530,9 @@ const PAGES = {
       document.querySelectorAll(".lens-btn").forEach(btn => btn.addEventListener("click", () => {
         state.lens = btn.dataset.lens; localStorage.setItem("unsolved_lens", state.lens); applyLensUI(); render();
       }));
-      ["search", "tier-filter", "source-filter"].forEach(id => {
+      ["search", "tier-filter", "source-filter", "statement-filter"].forEach(id => {
         const el = $(id);
+        if (!el) return;
         el.addEventListener("input", () => { state.limit = 30; render(); });
         if (id !== "search") el.addEventListener("change", () => { state.limit = 30; render(); });
       });

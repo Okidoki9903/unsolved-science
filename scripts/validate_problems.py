@@ -21,7 +21,7 @@ SUBFIELDS_PATH = WEB_DIR / "data" / "subfields.json"
 MANIFEST_PATH = WEB_DIR / "data" / "catalog_manifest.json"
 
 VALID_TIERS = {"tier1_formal", "tier2_simulation", "tier3_hybrid_lab"}
-VALID_STATEMENT_STATUSES = {"present", "missing"}
+VALID_STATEMENT_STATUSES = {"present", "missing", "extracted_unreviewed", "not_actionable"}
 VALID_STATUSES = {"open", "solved", "resolved_elsewhere"}
 VALID_ADAPTERS = {
     "lean4",
@@ -90,9 +90,12 @@ def main() -> int:
             stmt_status = p.get("statement_status")
             if stmt_status is not None and stmt_status not in VALID_STATEMENT_STATUSES:
                 errors.append(f"[{pid}] statement_status invalide : {stmt_status}")
-            if is_template_statement(str(p.get("statement") or "")) and stmt_status != "missing":
-                errors.append(f"[{pid}] Énoncé gabarit sans statement_status='missing'")
-            if stmt_status == "missing":
+            if is_template_statement(str(p.get("statement") or "")) and stmt_status not in ("missing", "not_actionable"):
+                errors.append(f"[{pid}] Énoncé gabarit sans statement_status='missing' ou 'not_actionable'")
+            if stmt_status == "extracted_unreviewed":
+                if not str(p.get("statement_source_quote") or "").strip() or not str(p.get("statement_source_url") or "").strip():
+                    errors.append(f"[{pid}] statement_status='extracted_unreviewed' exige statement_source_quote et statement_source_url")
+            if stmt_status in ("missing", "not_actionable"):
                 missing_statements += 1
 
             status = p.get("status")

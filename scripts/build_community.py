@@ -34,6 +34,7 @@ import json
 import os
 import pathlib
 import sys
+import re
 from collections import Counter
 from typing import Any
 
@@ -435,6 +436,46 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
     }
 
 
+_A01_TEMPLATE_ONLY_RE = re.compile(
+    r"\b(?:unfalsifiable|template\s+entry|boilerplate|placeholder|no\s+testable\s+claim|"
+    r"statement_status|statement(?:\s+is)?\s+missing|missing\s+statement|not\s+self[- ]contained|"
+    r"no\s+verifier|missing\s+verifier|verifiers/pending/)\b",
+    re.IGNORECASE,
+)
+_A01_SUBSTANTIVE_RE = re.compile(
+    r"\b(?:already\s+(?:solved|proved|proven|disproved|resolved|answered|settled)|"
+    r"counterexample|theorem\s+\d|lemma\s+\d|proposition\s+\d|arxiv:\d{4}\.\d{4,5}|"
+    r"doi\.org/10\.|10\.\d{4,9}/|duplicate\s+of\s+[A-Z]{2,5}-\d+)\b",
+    re.IGNORECASE,
+)
+
+
+def is_duplicate_of_a01(data: dict[str, Any], prob: dict[str, Any] | None) -> bool:
+    """True when a spec_audit's sole claim is flagging a template entry as unfalsifiable (audit finding A-01).
+
+    Auto-labeled `duplicate-of-A01` and awarded 0 points in leaderboard computation
+    without modifying merged submission files. Audits that also provide a Lean proof,
+    artifact code, external resolution citation, or concrete counterexample keep credit.
+    """
+    if data.get("contribution_type") != "spec_audit" or not isinstance(prob, dict):
+        return False
+    stmt_status = prob.get("statement_status")
+    stmt_text = str(prob.get("statement") or "")
+    is_template = stmt_status in ("missing", "not_actionable") or (
+        stmt_text.startswith("Peer-reviewed open frontier")
+        and "Ready for anti-loophole formalization" in stmt_text
+    )
+    if not is_template:
+        return False
+    if data.get("proof_file") or data.get("artifact_file"):
+        return False
+    si = data.get("spec_issue") if isinstance(data.get("spec_issue"), dict) else {}
+    text = " ".join([str(si.get("loophole") or ""), str(data.get("summary") or "")])
+    if _A01_SUBSTANTIVE_RE.search(text):
+        return False
+    return bool(_A01_TEMPLATE_ONLY_RE.search(text))
+
+
 def is_machine_checked_solution(r: sl.Result) -> bool:
     """True iff `r` is a solution backed by a passing machine check (Lean 4 proof or registered verifier).
 
@@ -477,7 +518,8 @@ def contributor_entries(valid: list[sl.Result], signer: Signer) -> list[dict[str
             text = r.data.get("summary") or r.data.get("approach", "")
             checked_sol = is_machine_checked_solution(r)
             kind = classify_verified(ROOT / r.path, r.data, r.verifier_report)
-            prob_title = (cat.get(r.data["problem_id"]) or {}).get("title") or r.data["problem_id"]
+            prob = cat.get(r.data["problem_id"]) or {}
+            prob_title = prob.get("title") or r.data["problem_id"]
             tier_info = ct.compute_submission_tier(
                 ROOT / r.path,
                 r.data,
@@ -489,10 +531,14 @@ def contributor_entries(valid: list[sl.Result], signer: Signer) -> list[dict[str
                 known_dois=known_dois,
                 offline=True,
             )
+            a01_dup = is_duplicate_of_a01(r.data, prob)
             if r.contribution_type == "solution" and not checked_sol:
                 earned = 0
                 label = "Claimed (unverified)"
                 tier_counts["T0"] += 1
+            elif a01_dup:
+                earned = 0
+                label = "duplicate-of-A01"
             else:
                 base_pts = sl.points_for(r.data) if attributed_r else 0
                 if kind in ("lean4", "machine"):
