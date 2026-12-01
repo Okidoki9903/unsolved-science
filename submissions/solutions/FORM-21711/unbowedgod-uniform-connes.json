@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21711",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": ["claude-opus-5-5", "Lean 4.36.0"],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "summary": "Answers Question 3.3 of the catalogued survey, affirmatively and in full: a dual Banach algebra is uniformly approximately Connes amenable if and only if it is Connes amenable. The survey lists this as one of 'two major open questions'. The proof amplifies a normal dual bimodule to its l-infinity sum, extracts a uniform constant, and sums a geometric series of inner derivations. Lean states it with Mathlib's weak* topologies for every dual Banach algebra over an RCLike field, with no unit or approximate identity assumed, and proves that the epsilon formulation is the survey's net formulation. Claimed as a reduction because the survey has several other numbered questions (3.1, 3.2, 3.4, 4.1-4.3, 5.3, 6.1), which are not addressed.",
+  "artifact_file": "artifacts/unbowedgod-uniform-connes/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-uniform-connes/UniformConnes.lean",
+  "reduction": {
+    "target": "Question 3.3 of Mahmoodi Kebriya, J. Linear Topol. Algebra 2 (2013) 1-7: is uniform approximate Connes amenability equivalent to Connes amenability?",
+    "argument": "Let E = W* be a normal dual bimodule. The l^1 sum of copies of W is a predual of the l^infinity sum of copies of E, which is again normal because the predual of A is norm closed. If weak*-continuous derivations D_n with norm at most 1 had no uniform constant, (D_n) would be a weak*-continuous derivation into that sum, and one uniform approximation within 1/2 would give bounded implementing elements for all n at once, a contradiction. So there is K with: every contractive weak*-continuous derivation is within 1/2 of some ad_x with norm of x at most K. Iterating on the remainder gives D = ad_x with x the sum of a geometrically convergent series. The Banach-algebra analogue (uniformly approximately amenable implies amenable) is due to Ghahramani-Loy-Zhang and Pirkovskii; the Connes version is the survey's Question 3.3."
+  },
+  "references": [
+    "http://web.archive.org/web/20220527131042/http://jlta.iauctb.ac.ir/article_514234_4c8d9fa9aaccb6576d0fc86566973078.pdf",
+    "https://arxiv.org/abs/0908.3566",
+    "https://arxiv.org/abs/1207.4511",
+    "https://doi.org/10.4064/sm220-1-3"
+  ]
+}
