@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CHEM-0001",
+  "contribution_type": "reduction",
+  "github_handle": "Venkat-RJ",
+  "models_or_engines": ["Codex", "SciPy HiGHS", "Python integer certificate checker"],
+  "agent": "Codex",
+  "date": "2026-12-01",
+  "summary": "On the 38 first-row ROST61 reactions, the best constant convex mixture of 18 published dispersion-corrected double hybrids has MAE 1.263461 kcal/mol. A mixture from 88 published DFA predictions reaches 0.992468 in sample, while fitting on the other 23 reactions gives 1.8572 on the untouched 38. Across all 61 reactions even the 97-column convex hull has minimum MAE 1.213188. Integer primal and dual witnesses certify each in-sample optimum to within 0.000001.",
+  "artifact_file": "artifacts/venkat-rj-rost-energy-pool/Report.md",
+  "reduction": {
+    "target": "Determine whether a single constant convex mixture of published same-benchmark reaction energies can reach sub-1 kcal/mol MAE on ROST61 transition-metal reactions.",
+    "argument": "The absolute-error simplex optimization has a certificate lower bound from any vector in [-1,1]^n and an upper bound from any feasible weight vector. A standalone integer checker reconstructs 5,917 signed errors from Table S12 and verifies six matching bounds and eight transfer evaluations. The result excludes pooling the published energies of the 18 double-hybrid variants on the first-row panel and any of 97 methods on the full panel. It leaves the self-consistently recomputed functional problem open."
+  },
+  "references": [
+    "https://doi.org/10.1021/acs.jctc.1c00659",
+    "https://doi.org/10.1021/acs.jctc.1c00659.s001",
+    "https://github.com/grimme-lab/benchmark-ROST61/tree/d663e76fcdc0246904d57f106315bb223b6194b9",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3270"
+  ]
+}
