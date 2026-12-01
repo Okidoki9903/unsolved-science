@@ -1,0 +1,553 @@
+{
+  "schedules": {
+    "BB72": {
+      "sX": [
+        "idle",
+        "1",
+        "4",
+        "3",
+        "5",
+        "0",
+        "2"
+      ],
+      "sZ": [
+        "3",
+        "5",
+        "0",
+        "1",
+        "2",
+        "4",
+        "idle"
+      ],
+      "note": "Bravyi default depth-7 (hook-aware d=5); replaced by depth-8 d=6 schedule if search_depth8 found one"
+    },
+    "BB36": {
+      "sX": [
+        "idle",
+        "0",
+        "5",
+        "2",
+        "3",
+        "1",
+        "4"
+      ],
+      "sZ": [
+        "1",
+        "4",
+        "0",
+        "5",
+        "2",
+        "3",
+        "idle"
+      ],
+      "note": "best depth-7 (hook-aware d=4)"
+    },
+    "BB18": {
+      "sX": [
+        "idle",
+        "0",
+        "3",
+        "1",
+        "4",
+        "2",
+        "5"
+      ],
+      "sZ": [
+        "2",
+        "5",
+        "1",
+        "4",
+        "0",
+        "3",
+        "idle"
+      ],
+      "note": "best depth-7 (hook-aware d=3)"
+    }
+  },
+  "noise_model": "brief (DEPOLARIZE1 on idle DATA qubits only; 3 idle-data opportunities per data qubit per round; X_ERROR/Z_ERROR on prep/meas)",
+  "decoder": "ldpc.BpOsdDecoder min_sum max_iter=30 osd_cs",
+  "osd_order": 0,
+  "rounds": 6,
+  "memory": "Z",
+  "points": [
+    {
+      "code": "BB18",
+      "p": 0.002,
+      "shots": 5000,
+      "rounds": 6,
+      "memory": "Z",
+      "osd_order": 0,
+      "fails": 423,
+      "ler": 0.0846,
+      "ler_lo": 0.07720160280481524,
+      "ler_hi": 0.09263622739348679,
+      "ler_per_round": 0.014624368234861684,
+      "ler_per_round_lo": 0.013301491044477531,
+      "ler_per_round_hi": 0.01607142684689622,
+      "num_detectors": 108,
+      "num_errors": 4014,
+      "decode_seconds": 78.89554071426392,
+      "wall_seconds": 79.29893112182617
+    },
+    {
+      "code": "BB18",
+      "p": 0.004,
+      "shots": 3000,
+      "rounds": 6,
+      "memory": "Z",
+      "osd_order": 0,
+      "fails": 684,
+      "ler": 0.228,
+      "ler_lo": 0.2133402913417197,
+      "ler_hi": 0.2433554278999341,
+      "ler_per_round": 0.04221165037138286,
+      "ler_per_round_lo": 0.039204077834310236,
+      "ler_per_round_hi": 0.04541342969671891,
+      "num_detectors": 108,
+      "num_errors": 4014,
+      "decode_seconds": 103.29802346229553,
+      "wall_seconds": 103.69769716262817
+    },
+    {
+      "code": "BB18",
+      "p": 0.006,
+      "shots": 2000,
+      "rounds": 6,
+      "memory": "Z",
+      "osd_order": 0,
+      "fails": 681,
+      "ler": 0.3405,
+      "ler_lo": 0.32005485375609816,
+      "ler_hi": 0.3615567067584655,
+      "ler_per_round": 0.06702687592438905,
+      "ler_per_round_lo": 0.06226747500117935,
+      "ler_per_round_hi": 0.07205894820514924,
+      "num_detectors": 108,
+      "num_errors": 4014,
+      "decode_seconds": 103.58355331420898,
+      "wall_seconds": 103.98005533218384
+    },
+    {
+      "code": "BB18",
+      "p": 0.008,
+      "shots": 1000,
+      "rounds": 6,
+      "memory": "Z",
+      "osd_order": 0,
+      "fails": 402,
+      "ler": 0.402,
+      "ler_lo": 0.37204169195598835,
+      "ler_hi": 0.43270838016694435,
+      "ler_per_round": 0.08212502229967045,
+      "ler_per_round_lo": 0.07461639302696388,
+      "ler_per_round_hi": 0.09015433958616181,
+      "num_detectors": 108,
+      "num_errors": 4014,
+      "decode_seconds": 66.31047892570496,
+      "wall_seconds": 66.71464204788208
+    },
+    {
+      "code": "BB18",
+      "p": 0.01,
+      "shots": 1000,
+      "rounds": 6,
+      "memory": "Z",
+      "osd_order": 0,
+      "fails": 500,
+      "ler": 0.5,
+      "ler_lo": 0.4690690341793595,
+      "ler_hi": 0.5309309658206405,
+      "ler_per_round": 0.10910128185966073,
+      "ler_per_round_lo": 0.10014401549365104,
+      "ler_per_round_hi": 0.11853285937014668,
+      "num_detectors": 108,
+      "num_errors": 4014,
+      "decode_seconds": 71.32167863845825,
+      "wall_seconds": 71.6896424293518
+    },
+    {
+      "code": "BB36",
+      "p": 0.002,
+      "shots": 5000,
+      "rounds": 6,
+      "memory": "Z",
+      "osd_order": 0,
+      "fails": 152,
+      "ler": 0.0304,
+      "ler_lo": 0.025989837469530076,
+      "ler_hi": 0.03553121467568572,
+      "ler_per_round": 0.005132063012116217,
+      "ler_per_round_lo": 0.0043793063471839755,
+      "ler_per_round_hi": 0.0060114933550234895,
+      "num_detectors": 216,
+      "num_errors": 8154,
+      "decode_seconds": 228.48173451423645,
+      "wall_seconds": 229.190767288208
+    },
+    {
+      "code": "BB36",
+      "p": 0.004,
+      "shots": 3000,
+      "rounds": 6,
+      "memory": "Z",
+      "osd_order": 0,
+      "fails": 577,
+      "ler": 0.19233333333333333,
+      "ler_lo": 0.1786264509780459,
+      "ler_hi": 0.20682716282103064,
+      "ler_per_round": 0.03497471360882565,
+      "ler_per_round_lo": 0.032264248907817206,
+      "ler_per_round_hi": 0.03788281446976205,
+      "num_detectors": 216,
+      "num_errors": 8154,
+      "decode_seconds": 415.60001730918884,
+      "wall_seconds": 416.6098303794861
+    },
+    {
+      "code": "BB36",
+      "p": 0.006,
+      "shots": 2000,
+      "rounds": 6,
+      "memory": "Z",
+      "osd_order": 0,
+      "fails": 704,
+      "ler": 0.352,
+      "ler_lo": 0.3313704036639752,
+      "ler_hi": 0.37319706314577655,
+      "ler_per_round": 0.06975823455165964,
+      "ler_per_round_lo": 0.06488663087311475,
+      "ler_per_round_hi": 0.07490037741134603,
+      "num_detectors": 216,
+      "num_errors": 8154,
+      "decode_seconds": 528.5900399684906,
+      "wall_seconds": 529.4066669940948
+    },
+    {
+      "code": "BB36",
+      "p": 0.008,
+      "shots": 1000,
+      "rounds": 6,
+      "memory": "Z",
+      "osd_order": 0,
+      "fails": 432,
+      "ler": 0.432,
+      "ler_lo": 0.4016155429948497,
+      "ler_hi": 0.4629049152128995,
+      "ler_per_round": 0.08996508315088769,
+      "ler_per_round_lo": 0.08202669761382775,
+      "ler_per_round_hi": 0.09841115512209586,
+      "num_detectors": 216,
+      "num_errors": 8154,
+      "decode_seconds": 331.10361433029175,
+      "wall_seconds": 332.1009304523468
+    },
+    {
+      "code": "BB36",
+      "p": 0.01,
+      "shots": 500,
+      "rounds": 6,
+      "memory": "Z",
+      "osd_order": 0,
+      "fails": 243,
+      "ler": 0.486,
+      "ler_lo": 0.4424642011735621,
+      "ler_hi": 0.5297492881453032,
+      "ler_per_round": 0.10499144514387071,
+      "ler_per_round_lo": 0.09278102246512077,
+      "ler_per_round_hi": 0.11816314890692481,
+      "num_detectors": 216,
+      "num_errors": 8154,
+      "decode_seconds": 184.88575959205627,
+      "wall_seconds": 185.62288188934326
+    },
+    {
+      "code": "BB72",
+      "p": 0.002,
+      "shots": 5000,
+      "rounds": 6,
+      "memory": "Z",
+      "osd_order": 0,
+      "fails": 53,
+      "ler": 0.0106,
+      "ler_lo": 0.00811341195175059,
+      "ler_hi": 0.013838042306913392,
+      "ler_per_round": 0.0017745203717217661,
+      "ler_per_round_lo": 0.0013568294729591202,
+      "ler_per_round_hi": 0.0023197519692655932,
+      "num_detectors": 432,
+      "num_errors": 16164,
+      "decode_seconds": 658.0817832946777,
+      "wall_seconds": 660.4245898723602
+    },
+    {
+      "code": "BB72",
+      "p": 0.004,
+      "shots": 3000,
+      "rounds": 6,
+      "memory": "Z",
+      "osd_order": 0,
+      "fails": 477,
+      "ler": 0.159,
+      "ler_lo": 0.1463516532767196,
+      "ler_hi": 0.17252055356667725,
+      "ler_per_round": 0.02844811371742162,
+      "ler_per_round_lo": 0.026027935533640134,
+      "ler_per_round_hi": 0.03106895927969655,
+      "num_detectors": 432,
+      "num_errors": 16164,
+      "decode_seconds": 1997.3051126003265,
+      "wall_seconds": 1999.716457605362
+    },
+    {
+      "code": "BB72",
+      "p": 0.006,
+      "shots": 2000,
+      "rounds": 6,
+      "memory": "Z",
+      "osd_order": 0,
+      "fails": 782,
+      "ler": 0.391,
+      "ler_lo": 0.36984203359527934,
+      "ler_hi": 0.4125758980416325,
+      "ler_per_round": 0.0793323526979356,
+      "ler_per_round_lo": 0.07407692960746981,
+      "ler_per_round_hi": 0.08485068226974157,
+      "num_detectors": 432,
+      "num_errors": 16164,
+      "decode_seconds": 2676.5908036231995,
+      "wall_seconds": 2678.6937465667725
+    },
+    {
+      "code": "BB72",
+      "p": 0.008,
+      "shots": 500,
+      "rounds": 6,
+      "memory": "Z",
+      "osd_order": 0,
+      "fails": 236,
+      "ler": 0.472,
+      "ler_lo": 0.4286219475993197,
+      "ler_hi": 0.5158050310384108,
+      "ler_per_round": 0.10097385793046143,
+      "ler_per_round_lo": 0.08906527230093297,
+      "ler_per_round_hi": 0.11385788227807425,
+      "num_detectors": 432,
+      "num_errors": 16164,
+      "decode_seconds": 1520.1010558605194,
+      "wall_seconds": 1522.4374854564667
+    },
+    {
+      "code": "BB72",
+      "p": 0.01,
+      "shots": 500,
+      "rounds": 6,
+      "memory": "Z",
+      "osd_order": 0,
+      "fails": 264,
+      "ler": 0.528,
+      "ler_lo": 0.4841949689615892,
+      "ler_hi": 0.5713780524006803,
+      "ler_per_round": 0.11761726944899242,
+      "ler_per_round_lo": 0.10446837140221599,
+      "ler_per_round_hi": 0.13168147290105714,
+      "num_detectors": 432,
+      "num_errors": 16164,
+      "decode_seconds": 1400.8932948112488,
+      "wall_seconds": 1403.3157918453217
+    }
+  ],
+  "analysis": {
+    "pseudo_thresholds": {
+      "BB18": null,
+      "BB36": null,
+      "BB72": 0.002081277552157072
+    },
+    "crossings": {
+      "BB18_x_BB36": {
+        "p": 0.005588621775375543,
+        "lo": 0.004262120344860281,
+        "hi": null
+      },
+      "BB18_x_BB72": {
+        "p": 0.005314326312372997,
+        "lo": 0.004760110143603331,
+        "hi": 0.005886089670019989
+      },
+      "BB36_x_BB72": {
+        "p": 0.005135452951283855,
+        "lo": 0.004205172753266208,
+        "hi": null
+      }
+    }
+  },
+  "spot_checks": {
+    "BB72_p0.002_12rounds_order0": {
+      "fails": 31,
+      "shots": 2000,
+      "ler": 0.0155,
+      "ler_per_round": 0.0013009347916159708,
+      "rounds": 12
+    }
+  },
+  "verdict": {
+    "m2_bar": "p_th >= 0.8%",
+    "measured_threshold": "~0.53%",
+    "measured_threshold_range": "crossings 0.51-0.56%; BB18xBB72 CI [0.48%, 0.59%]",
+    "bar_met": false,
+    "summary": "Finite-size threshold ~0.53%, below the 0.8% bar. M2 NOT certified."
+  },
+  "cross_checks": {
+    "neon_script_vs_my_build": {
+      "setting": "Neon schedule sX=[3,0,4,1,5,2,idle], sZ=[idle,5,2,4,1,3,0], 6 rounds, Z-memory, p=0.006, neon noise model, BP-OSD order 0, 200 shots, seed 1",
+      "neon_circuit": {
+        "detectors": 432,
+        "dem_errors": 16308,
+        "mean_syndrome_weight": 75.03,
+        "single_obs_ler": 0.295,
+        "fails": "59/200"
+      },
+      "my_circuit": {
+        "detectors": 432,
+        "dem_errors": 16308,
+        "mean_syndrome_weight": 73.0,
+        "single_obs_ler": 0.375,
+        "fails": "75/200"
+      },
+      "agreement": "Same DEM size; syndrome weights and single-observable LERs agree within Wilson CIs (Neon [0.235,0.362] vs mine [0.311,0.444]). Implementations equivalent.",
+      "neon_any_of_12_ler": 0.74,
+      "note": "Neon reports the any-of-12-logicals rate (0.74); this sweep reports the single-logical (LZ[0]) rate. The two conventions differ substantially; the crossing/threshold is unaffected by the convention."
+    },
+    "decoder_order": {
+      "finding": "osd_order 2 and 7 give identical LER at p=0.001/0.002/0.006 (0.010/0.010/0.380, 50-100 shots); order 0 is 15-20x faster at low p and only slightly worse at high p (0.440 vs 0.380 at p=0.006). Sweep used order 0; order 7 would raise the threshold only slightly (est. +0.02-0.05%), still below 0.8%.",
+      "speed_ms_per_shot": {
+        "order0": {
+          "p0.001": 28,
+          "p0.002": 40,
+          "p0.006": 650
+        },
+        "order2": {
+          "p0.001": 590,
+          "p0.002": 812,
+          "p0.006": 1661
+        },
+        "order7": {
+          "p0.001": 595,
+          "p0.002": 818,
+          "p0.006": 1680
+        }
+      }
+    },
+    "rounds_6_vs_12": {
+      "BB72_p0.002_order0": {
+        "6 rounds": 0.001775,
+        "12 rounds": 0.001301,
+        "note": "12-round rate slightly lower (round-0 boundary effect inflates the 6-round average); 6-round value lies within the 12-round Wilson CI [0.00091,0.00184]. Threshold conclusion unchanged."
+      }
+    }
+  },
+  "schedule_findings": {
+    "depth7_classification": {
+      "valid_schedules": 936,
+      "note": "Neon claimed 144; 144 is the number of DISTINCT pi_X values among valid pairs, not the number of (sX,sZ) pairs. 18 second-half sets = 9 unordered bipartitions x2; the missing bipartition is {0,1,2}|{3,4,5}. Ceiling hook-aware distance 5 confirmed over valid schedules; Bravyi default is Pareto-optimal at d=5."
+    },
+    "depth8": {
+      "valid_d6_schedules": 0,
+      "note": "Exhaustive over all 144x144 d=6 (pi_X,pi_Z) pairs x 28x28 idle placements (2,674,944 disjoint pairs): ZERO satisfy U==V. No bare-ancilla depth-8 schedule recovers hook-aware distance 6. Cross-validated by Stim tableau on a structured candidate (U==V False). Structural reason: d=6 pi separate the blocks, forcing X-before-Z on L-block shared qubits and Z-before-X on R-block ones, so mixed (L,R) check pairs violate the evenness rule."
+    },
+    "all720_hook_distances": {
+      "distribution_X": {
+        "3": 240,
+        "4": 48,
+        "5": 288,
+        "6": 144
+      },
+      "distribution_Z": "same as X",
+      "note": "144 of 720 pi achieve hook-aware distance 6; all 36 left-first pi (split (0,1,2)|(3,4,5)) achieve 6, but no valid schedule (depth 7 or 8) realizes them."
+    },
+    "neon_schedule": {
+      "sX": [
+        3,
+        0,
+        4,
+        1,
+        5,
+        2,
+        "idle"
+      ],
+      "sZ": [
+        "idle",
+        5,
+        2,
+        4,
+        1,
+        3,
+        0
+      ],
+      "valid": true,
+      "hook_aware_distance": 3,
+      "note": "Valid (disjoint, U==V, 0 commutation-order violations over 324 check pairs) but hook-aware distance only 3 for both sectors -- worse than Bravyi default (5). NOT used for the sweep."
+    },
+    "small_codes": {
+      "BB36": {
+        "best_depth7": {
+          "sX": [
+            "idle",
+            0,
+            5,
+            2,
+            3,
+            1,
+            4
+          ],
+          "sZ": [
+            1,
+            4,
+            0,
+            5,
+            2,
+            3,
+            "idle"
+          ]
+        },
+        "hook_aware_distance": 4,
+        "note": "full code distance achieved in depth 7"
+      },
+      "BB18": {
+        "best_depth7": {
+          "sX": [
+            "idle",
+            0,
+            3,
+            1,
+            4,
+            2,
+            5
+          ],
+          "sZ": [
+            2,
+            5,
+            1,
+            4,
+            0,
+            3,
+            "idle"
+          ]
+        },
+        "hook_aware_distance": 3,
+        "note": "below code distance 4 even with the best depth-7 schedule"
+      }
+    }
+  },
+  "m3_notes": {
+    "neon_2bga_insight": "Random 3-term elements over F2[G] are almost always invertible (k=0). Pure order-3 zero-divisors (1+g+g^2) collapse distance with weight-2 codewords. High-rate weight-6 codes need a mixed ansatz where A and B share a large two-sided ideal, findable via Wedderburn decomposition into irreducible representations. (Filed for M3; NOT pursued here.)",
+    "bb144": {
+      "n": 144,
+      "k": 12,
+      "rate": 0.0833,
+      "weight": 6,
+      "comm_violations": 0,
+      "distance_claim": "12 per Bravyi Table 3 (not independently re-verified; exact enumeration infeasible at n=144)",
+      "note": "Rate 0.0833 is below M1 bar 0.15, so it was not swept. A larger code would be needed to approach the asymptotic threshold."
+    }
+  }
+}

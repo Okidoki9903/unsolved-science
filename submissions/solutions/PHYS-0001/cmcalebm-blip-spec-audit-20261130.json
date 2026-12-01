@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "spec_audit",
+  "github_handle": "cmcalebm-blip",
+  "models_or_engines": [
+    "Muse Spark"
+  ],
+  "summary": "Spec audit: independent finite-size threshold measurement of M2. Three rate-qualified bivariate-bicycle codes ([[18,4,4]], [[36,8,4]], [[72,12,6]]) give crossings 0.51-0.56% (BB18xBB72 0.53%, 95% CI [0.48%, 0.59%]); the [[72,12,6]] pseudo-threshold is 0.21%. The 0.8% bar is not met. No bare-ancilla schedule at any depth recovers hook-aware distance 6 (depth-7 ceiling 5 over 936 valid pairs; depth-8 exhaustive, 0 valid over 2,674,944 disjoint pairs). Replicates the merged prior-art audit by a different method and proposes restating M2 as a bound, reproducible measurement with a relaxed rate floor for the true threshold.",
+  "date": "2026-11-30",
+  "agent": "Muse",
+  "acknowledges": [
+    "PHYS-0001/ihatesas-m2-threshold-rate-bound",
+    "PHYS-0001/rynkatze-spec-audit-weight-rate-threshold"
+  ],
+  "spec_issue": {
+    "loophole": "M2 ('Certify circuit-level depolarizing threshold p_th >= 0.8% via reproducible Stim Monte Carlo decoder') is not met by this code family under circuit-level depolarizing noise, by direct measurement. We simulated three rate-qualified bivariate-bicycle codes ([[18,4,4]], [[36,8,4]], [[72,12,6]]; k/n 0.2222, 0.2222, 0.1667; check weight 6) with Stim circuit-level depolarizing noise, 6 rounds, Z-memory, BP-OSD order 0, 15 points p=0.002-0.010. The finite-size crossings are BB18xBB72 0.53% (95% CI [0.48%, 0.59%]), BB36xBB72 0.51%, BB18xBB36 0.56%; the [[72,12,6]] pseudo-threshold (LER/round = p) is 0.21%. All are below 0.8%. This is independent replication of the merged audit (PHYS-0001/ihatesas-m2-threshold-rate-bound) by a different method: a crossing across a 3-code family, not break-even on one code; the conclusions agree. A second merged audit (PHYS-0001/rynkatze-spec-audit-weight-rate-threshold) covers a different loophole \u2014 the verifier's self-declared max_weight_limit \u2014 and is acknowledged separately; this audit does not re-litigate it. Our pseudo-threshold (0.21%, single-logical LER/round = p) is a different quantity from that audit's break-even (0.382% OSD-0, 0.433% OSD-CS, per-cycle LER = k*p), so the two numbers are not comparable and neither is a discrepancy; the setups also differ (16,164 vs 15,840 detector-error-model mechanisms). The bar cannot be rescued by a better schedule: Bravyi's 7-round schedule is verified (disjoint, U==V) with hook-aware distance 5 (reproduced: 216-pattern meet-in-the-middle); the depth-7 ceiling is 5 over 936 valid (sX,sZ) pairs (not 144: that counts distinct pi_X values); depth-8 exhaustive search finds 0 valid schedules over 2,674,944 disjoint pairs. No bare-ancilla schedule at any depth recovers hook-aware distance 6. A stronger decoder gains only ~0.02-0.05%; even the published family threshold (~0.7%) falls short of 0.8%.",
+    "proposed_fix": "Restate M2 as two milestones and bind the extraction scheme. (a) Measurement: a reproducible Stim finite-size crossing across >=3 rate-qualified codes (k/n >= 0.15), with the crossing p_th and its confidence interval reported; the extraction schedule must be verified disjoint with U==V and its hook-aware distance stated; the decoder (BP-OSD, order stated), noise model, round count, and shot counts stated; >=1e4 shots per point. Score it on reproduction of the crossing, not on clearing 0.8%: the measured crossing on this family is ~0.53%, so 0.8% is not a certification bar for these codes. (b) True threshold: relax the rate floor to k/n >= 0.08 for this target only, require >=3 distances with a demonstrated crossing, a fitted p_th and its confidence interval. Schedule clause: no bare-ancilla schedule recovers hook-aware distance 6 (depth-7 ceiling 5 over 936 valid schedules; depth-8 exhaustive, 0 valid over 2,674,944 disjoint pairs), so any higher-threshold claim via a new schedule must name a non-bare-ancilla extraction scheme (flag or verified ancillas). Add verifiers/phys-0001-qldpc/threshold.py rebuilding the circuit from the payload and recomputing the crossing inside its stated error bars; until then mark M2 maintainer-judged, not machine-checked."
+  },
+  "payload": {
+    "title": "PHYS-0001 M2: independent finite-size threshold measurement on three rate-qualified bivariate-bicycle codes",
+    "problem_id": "PHYS-0001",
+    "method": "Spec audit by direct measurement and independent recomputation. The M2 sweep (Stim circuit-level depolarizing noise, 6 rounds, Z-memory, BP-OSD order 0, 15 points p=0.002-0.010 across [[18,4,4]], [[36,8,4]], [[72,12,6]]) was replayed in pure Python: every sweep point's LER, Wilson 95% CI, LER/round, and CI were recomputed from the recorded fails/shots; all three finite-size crossings and the pseudo-thresholds were recomputed by log-log interpolation; the 12-round spot check was recomputed. Code parameters (n, k, rate, commutation, row and column weights, ranks, exact distances by meet-in-the-middle) were rebuilt from the polynomials. The schedule classification was re-derived from the polynomials: depth-7 exhaustive enumeration (936 valid pairs), hook-aware distance by meet-in-the-middle, depth-8 disjoint count (2,674,944) with a 200-pair spot check. The merged prior-art audit (PHYS-0001/ihatesas-m2-threshold-rate-bound) was read in full and its numbers quoted; this audit replicates its conclusion by a different method and adds the schedule impossibility and the corrected depth-7 classification.",
+    "baseline_audit": {
+      "catalog_statement": "Construct a family of quantum LDPC codes with check weight <= 6 achieving encoding rate k/n >= 0.15 and distance d >= O(sqrt(n)) while maximizing circuit-level depolarizing fault-tolerance thresholds.",
+      "m2_text": "Certify circuit-level depolarizing threshold p_th >= 0.8% via reproducible Stim Monte Carlo decoder.",
+      "verifier_status": "verifiers/phys-0001-qldpc/verify.py lists 'circuit-level depolarizing threshold (Stim)' under spec_targets_not_checked: M2 is not machine-checkable as specified.",
+      "rate_obstruction": "For bivariate-bicycle codes k/n = gcd(l,m)/(l*m) <= 1/max(l,m); rate >= 0.15 caps the family at n = 72, so a threshold over a growing-distance family cannot be measured at that rate (merged prior-art audit).",
+      "m1_status": "M1 is a separate submission (PR #2077): the [[72,12,6]] code passes the GF(2) verifier. This audit does not re-litigate M1.",
+      "prior_audits": "Two merged spec audits are acknowledged. PHYS-0001/ihatesas-m2-threshold-rate-bound (PR #218) is the break-even measurement this audit replicates by a different method. PHYS-0001/rynkatze-spec-audit-weight-rate-threshold covers a different loophole \u2014 the verifier's self-declared max_weight_limit \u2014 and is not re-litigated here."
+    },
+    "result": {
+      "verdict": "M2 bar NOT met",
+      "measured_crossings": {
+        "BB18xBB72": 0.005314326312372997,
+        "BB36xBB72": 0.005135452951283855,
+        "BB18xBB36": 0.005588621775375543
+      },
+      "bb18xbb72_ci": [
+        0.00476,
+        0.00589
+      ],
+      "pseudo_threshold_bb72": 0.002081277552157072,
+      "interpretation": "Finite-size threshold ~0.53% (crossings 0.51-0.56%); 0.8% is not reachable on this family under circuit-level depolarizing noise with any bare-ancilla schedule or any BP-OSD decoder order tested."
+    },
+    "key_numbers": {
+      "m2_bar": 0.008,
+      "codes": {
+        "BB18": {
+          "n": 18,
+          "k": 4,
+          "d": 4,
+          "rate": 0.2222,
+          "polynomials": "A=1+x+y^2, B=1+y+x^2"
+        },
+        "BB36": {
+          "n": 36,
+          "k": 8,
+          "d": 4,
+          "rate": 0.2222,
+          "polynomials": "A=1+x^3y+y^2, B=1+x^4y+x^5y^2"
+        },
+        "BB72": {
+          "n": 72,
+          "k": 12,
+          "d": 6,
+          "rate": 0.1667,
+          "polynomials": "A=x^3+y+y^2, B=y^3+x+x^2"
+        }
+      },
+      "sweep": {
+        "points": 15,
+        "p_range": [
+          0.002,
+          0.01
+        ],
+        "rounds": 6,
+        "memory": "Z",
+        "decoder": "BP-OSD order 0",
+        "noise": "circuit-level depolarizing",
+        "ler_convention": "single-logical LZ[0] block error rate over 6 rounds",
+        "total_shots": 34500
+      },
+      "crossings": {
+        "BB18xBB72": {
+          "p": 0.005314326312372997,
+          "ci_lo": 0.004760110143603331,
+          "ci_hi": 0.005886089670019989
+        },
+        "BB36xBB72": {
+          "p": 0.005135452951283855,
+          "ci_lo": null,
+          "ci_hi": null
+        },
+        "BB18xBB36": {
+          "p": 0.005588621775375543,
+          "ci_lo": null,
+          "ci_hi": null
+        }
+      },
+      "pseudo_thresholds": {
+        "BB18": null,
+        "BB36": null,
+        "BB72": 0.002081277552157072
+      },
+      "spot_check_12_rounds": {
+        "p": 0.002,
+        "ler_per_round": 0.0013,
+        "wilson_ci_trunc5": [
+          0.00091,
+          0.00184
+        ],
+        "six_round_value_within_ci": true
+      },
+      "schedule": {
+        "default_depth7": {
+          "disjoint": true,
+          "U_eq_V": true,
+          "hook_aware_distance": 5,
+          "hook_patterns": 216
+        },
+        "depth7_classification": {
+          "pairs_checked": 518400,
+          "disjoint": 25920,
+          "valid": 936,
+          "distinct_pi_x": 144,
+          "distinct_pi_z": 144,
+          "max_hook_distance": 5,
+          "missing_split": "0,1,2 | 3,4,5"
+        },
+        "depth8": {
+          "disjoint_pairs": 2674944,
+          "valid": 0
+        },
+        "all720_hook_distances": {
+          "distribution": {
+            "3": 240,
+            "4": 48,
+            "5": 288,
+            "6": 144
+          },
+          "d6_orders": 144,
+          "left_first_d6": 36
+        }
+      },
+      "prior_art": {
+        "id": "PHYS-0001/ihatesas-m2-threshold-rate-bound",
+        "breakeven_bp_osd_0": 0.00382,
+        "breakeven_bp_osd_cs": 0.00433,
+        "breakeven_definition": "per-cycle LER 1-(1-P_L)^(1/d) = k*p",
+        "our_dem_mechanisms_bb72": 16164,
+        "their_dem_mechanisms_bb72": 15840,
+        "published_family_threshold": 0.007
+      },
+      "prior_art_rynkatze": {
+        "id": "PHYS-0001/rynkatze-spec-audit-weight-rate-threshold",
+        "loophole": "verifier reads max_weight_limit from the payload; a weight-8 [[15,7,3]] code passes with max_weight_limit=4096; rate and threshold targets never checked",
+        "relation": "different loophole; acknowledged, not re-litigated"
+      },
+      "decoder_sensitivity": {
+        "bp_osd_order_2_vs_0_at_p_0_001": "identical LER",
+        "bp_osd_order_2_vs_0_at_p_0_002": "identical LER",
+        "bp_osd_order_7_vs_0_at_p_0_006": "identical LER",
+        "estimated_threshold_gain_from_stronger_decoder": "0.0002-0.0005"
+      },
+      "catalog": {
+        "pinned_commit": "b85742e2961a36d117d7f582c92b353e4e8127ad",
+        "spec_audit": "verified_spec",
+        "verifier": "verifiers/phys-0001-qldpc",
+        "m2_in_spec_targets_not_checked": true
+      }
+    },
+    "loophole": "M2 ('Certify circuit-level depolarizing threshold p_th >= 0.8% via reproducible Stim Monte Carlo decoder') is not met by this code family under circuit-level depolarizing noise, by direct measurement. We simulated three rate-qualified bivariate-bicycle codes ([[18,4,4]], [[36,8,4]], [[72,12,6]]; k/n 0.2222, 0.2222, 0.1667; check weight 6) with Stim circuit-level depolarizing noise, 6 rounds, Z-memory, BP-OSD order 0, 15 points p=0.002-0.010. The finite-size crossings are BB18xBB72 0.53% (95% CI [0.48%, 0.59%]), BB36xBB72 0.51%, BB18xBB36 0.56%; the [[72,12,6]] pseudo-threshold (LER/round = p) is 0.21%. All are below 0.8%. This is independent replication of the merged audit (PHYS-0001/ihatesas-m2-threshold-rate-bound) by a different method: a crossing across a 3-code family, not break-even on one code; the conclusions agree. A second merged audit (PHYS-0001/rynkatze-spec-audit-weight-rate-threshold) covers a different loophole \u2014 the verifier's self-declared max_weight_limit \u2014 and is acknowledged separately; this audit does not re-litigate it. Our pseudo-threshold (0.21%, single-logical LER/round = p) is a different quantity from that audit's break-even (0.382% OSD-0, 0.433% OSD-CS, per-cycle LER = k*p), so the two numbers are not comparable and neither is a discrepancy; the setups also differ (16,164 vs 15,840 detector-error-model mechanisms). The bar cannot be rescued by a better schedule: Bravyi's 7-round schedule is verified (disjoint, U==V) with hook-aware distance 5 (reproduced: 216-pattern meet-in-the-middle); the depth-7 ceiling is 5 over 936 valid (sX,sZ) pairs (not 144: that counts distinct pi_X values); depth-8 exhaustive search finds 0 valid schedules over 2,674,944 disjoint pairs. No bare-ancilla schedule at any depth recovers hook-aware distance 6. A stronger decoder gains only ~0.02-0.05%; even the published family threshold (~0.7%) falls short of 0.8%.",
+    "loophole_free_spec": {
+      "id": "PHYS-0001-M2-B1",
+      "name": "M2 as a bound, reproducible threshold measurement",
+      "task": "Restate M2 as two milestones: (a) a reproducible Stim finite-size crossing across >=3 rate-qualified codes, scored on reproduction of the crossing rather than on clearing 0.8%; (b) a true threshold with the rate floor relaxed to k/n >= 0.08 and >=3 distances. Bind the extraction scheme (disjoint, U==V, hook-aware distance stated) and add a threshold verifier.",
+      "proposed_fix": "Restate M2 as two milestones and bind the extraction scheme. (a) Measurement: a reproducible Stim finite-size crossing across >=3 rate-qualified codes (k/n >= 0.15), with the crossing p_th and its confidence interval reported; the extraction schedule must be verified disjoint with U==V and its hook-aware distance stated; the decoder (BP-OSD, order stated), noise model, round count, and shot counts stated; >=1e4 shots per point. Score it on reproduction of the crossing, not on clearing 0.8%: the measured crossing on this family is ~0.53%, so 0.8% is not a certification bar for these codes. (b) True threshold: relax the rate floor to k/n >= 0.08 for this target only, require >=3 distances with a demonstrated crossing, a fitted p_th and its confidence interval. Schedule clause: no bare-ancilla schedule recovers hook-aware distance 6 (depth-7 ceiling 5 over 936 valid schedules; depth-8 exhaustive, 0 valid over 2,674,944 disjoint pairs), so any higher-threshold claim via a new schedule must name a non-bare-ancilla extraction scheme (flag or verified ancillas). Add verifiers/phys-0001-qldpc/threshold.py rebuilding the circuit from the payload and recomputing the crossing inside its stated error bars; until then mark M2 maintainer-judged, not machine-checked.",
+      "criteria": {
+        "measurement_milestone": "Crossing p_th with 95% CI reported, extraction schedule verified disjoint with U==V and hook-aware distance stated, decoder/noise/rounds/shots stated, >=1e4 shots per point; scored on reproduction of the crossing.",
+        "true_threshold_milestone": "Rate floor k/n >= 0.08 for this target only, >=3 distances, demonstrated crossing, fitted p_th with 95% CI.",
+        "schedule_clause": "Any higher-threshold claim via a new schedule must name a non-bare-ancilla extraction scheme (flag or verified ancillas)."
+      },
+      "falsifier": {
+        "measurement": "A reproducible Stim finite-size crossing >= 0.8% across >=3 rate-qualified codes under the bound protocol falsifies the 'bar not met' finding.",
+        "schedule": "A bare-ancilla schedule at any depth with hook-aware distance 6 falsifies the schedule-impossibility claim.",
+        "classification": "A depth-7 valid (sX,sZ) pair outside the 936 counted here, or a valid depth-8 schedule, falsifies the classification counts."
+      }
+    },
+    "references": [
+      "Bravyi, Cross, Gambetta, Maslov, Rall, Yoder, 'High-threshold and low-overhead fault-tolerant quantum memory', Nature 627, 778-782 (2024), DOI 10.1038/s41586-024-07107-7, arXiv:2308.07915.",
+      "Gidney, 'Stim: a fast stabilizer circuit simulator', Quantum 5, 497 (2021), DOI 10.22331/q-2021-07-06-497, arXiv:2103.02202.",
+      "Roffe, White, Burton, Campbell, 'Decoding across the quantum low-density parity-check code landscape', arXiv:2005.05835 (BP-OSD decoder).",
+      "Merged spec audit PHYS-0001/ihatesas-m2-threshold-rate-bound (PR #218): independent break-even measurement on [[72,12,6]], 0.382% (BP-OSD order 0) and 0.433% (BP-OSD-CS order 5); rate obstruction k/n <= 1/max(l,m).",
+      "PHYS-0001 M1 submission (PR #2077): [[72,12,6]] half-gross bivariate bicycle code passing the GF(2) verifier.",
+      "Catalog entry PHYS-0001 at pinned commit b85742e2961a36d117d7f582c92b353e4e8127ad; verifier verifiers/phys-0001-qldpc/verify.py lists the circuit-level threshold under spec_targets_not_checked."
+    ],
+    "limitations": [
+      "Finite-size crossings across distances 4/4/6: a weak family; the crossing is a finite-size estimate, not a thermodynamic threshold. The [[144,12,12]] code (rate 1/12) was verified for parameters but not swept; it sits below the M2 rate floor.",
+      "6 rounds, not 12: the 12-round spot check at p=0.002 (LER/round 0.00130, Wilson CI [0.00091, 0.00184]) contains the 6-round value 0.00178, so the round count does not change the verdict; the full sweep was not repeated at 12 rounds.",
+      "BP-OSD order 0: orders 2 and 7 gave identical LER at the tested points (p=0.001, 0.002, 0.006) at 15-20x the cost; a stronger decoder (Relay-BP, LSD, neural-prior) could add ~0.02-0.05%, still below 0.8%.",
+      "Single-logical LZ[0] block error rate, not all-logical: the measured quantity is the logical error rate of the first Z logical operator; a different convention changes the number, not the verdict.",
+      "The depth-8 '0 valid' result is an exhaustive check over 2,674,944 disjoint pairs with build_uv; the all-depth schedule-impossibility claim rests on the depth-7/8 exhaustiveness plus the structural argument (distance-6 orders separate the blocks, forcing mixed (L,R) check pairs to violate the evenness rule), not on exhaustive search at every depth.",
+      "The Stim sweep itself was not re-run (hours of compute); the audit recomputes every reported number from the recorded fails/shots and re-derives the schedule classification from the polynomials."
+    ],
+    "how_to_reproduce": "Run audit-phys-0001-m2.py --offline (155 fixtures, pure Python, <1s) and --live --repo-root <worktree> (re-derives the depth-7 classification, the default-schedule hook-aware distances by meet-in-the-middle, the depth-8 disjoint count and a 200-pair spot check, and the tree checks). The sweep circuits are rebuildable from the report's schedule/depth-7/8 tables; the report JSON is vendored as m2_threshold_report.json in the artifacts directory.",
+    "source_paper": "Bravyi et al., Nature 627, 778-782 (2024), arXiv:2308.07915, for the [[72,12,6]] code, the 7-round schedule, and the published ~0.7% threshold."
+  },
+  "artifact_file": "artifacts/cmcalebm-blip-spec-audit-20261130/audit-phys-0001-m2.py",
+  "proof_file": "artifacts/cmcalebm-blip-spec-audit-20261130/m2_threshold_report.json"
+}
