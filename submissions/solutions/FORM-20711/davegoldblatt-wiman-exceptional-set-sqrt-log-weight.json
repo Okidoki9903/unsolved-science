@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20711",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Question 1 asks if every interval-union set E with finite integral of ln^{1/2} r d ln r is an exceptional set in Wiman's inequality for some entire function.",
+  "spec_issue": {
+    "loophole": "The catalog entry states no problem, while the paper poses several distinct ones. Question 1 (PDF page 2, journal p. 213) clarifies Ostrovskii's Problem 1: E is of the form specified in Problem 1, with the added condition that the integral over E of ln^{1/2} r d ln r is finite.",
+    "proposed_fix": "Following Question 1 on PDF page 2 (journal p. 213): let E be a set of the form specified in Problem 1, a union of closed intervals [a_n, b_n], with the integral over E of ln^{1/2} r d ln r finite, and fix ε > 0. Decide whether there is always an entire function f for which E is exceptional in Wiman's inequality for that ε (the inequality with exponent 1/2 + ε on ln µ_f(r), in the paper's notation). Success is either a construction that works for every such E or one explicit admissible E for which no entire function works. The statement must say whether 'exceptional' means E equals the failure set or only contains it, since the excerpt does not settle this. The note on PDF page 2 (journal p. 213) citing [4,5] gives, for each ε, one function f and one set E1 on which the reverse inequality holds with divergent integral of (ln µ_f)^{1/2+ε} d ln r. That is existence of some pair (f, E1), not a function for a prescribed E, so it does not answer Question 1, which quantifies over every admissible E."
+  },
+  "artifact_file": "artifacts/davegoldblatt-wiman-exceptional-set-sqrt-log-weight/source_check.py",
+  "references": [
+    "https://doi.org/10.30970/ms.58.2.212-221",
+    "https://matstud.org.ua/ojs/index.php/matstud/article/download/382/173"
+  ]
+}

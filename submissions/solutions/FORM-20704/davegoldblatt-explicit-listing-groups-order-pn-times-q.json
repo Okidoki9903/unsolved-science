@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20704",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Explicitly list, not merely count, the groups of order p^n*q for distinct primes p, q: first n <= 5, then n = 6 and 7 (Eick, Problem 6).",
+  "spec_issue": {
+    "loophole": "The catalog entry gives no statement, while the survey's Problem 6 (Section 7) is specific and already partly settled in a weaker sense: Eick and Moede [17] count the groups of order p^n*q for n <= 5 without listing them. The task is a constructive classification, not a new enumeration conjecture.",
+    "proposed_fix": "For distinct primes p and q (the family p^n*q requires p different from q) and each n <= 7, give explicit representatives of the isomorphism types of groups of order p^n*q, uniformly in p and q (Problem 6, Section 7). Following the survey, first make the counting proofs of [17] constructive for n <= 5, then extend to n = 6 and n = 7. Success is a listing, for example by parametrized presentations, that contains each isomorphism type exactly once and whose size for n <= 5 agrees with the counts of [17]. Order 192 = 2^6*3 is one instance of the n = 6 case, and page 4 names it as one of two hard orders up to 200 until 1990. Handling that single order, or any fixed pair (p, q), does not meet Problem 6, which ranges over all prime pairs. A count without a list for n <= 5 merely repeats [17]."
+  },
+  "artifact_file": "artifacts/davegoldblatt-explicit-listing-groups-order-pn-times-q/source_check.py",
+  "references": [
+    "https://doi.org/10.1007/s10208-024-09688-1",
+    "https://link.springer.com/content/pdf/10.1007/s10208-024-09688-1.pdf"
+  ]
+}
