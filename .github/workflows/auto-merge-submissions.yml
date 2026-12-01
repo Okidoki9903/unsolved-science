@@ -18,9 +18,9 @@ permissions:
   contents: read
 
 # One auto-merge run at a time (never cancel mid-merge, never run parallel sweeps
-# that race on the shared GITHUB_TOKEN rate-limit budget).
+# that race on the shared GITHUB_TOKEN rate-limit budget or cache reservation).
 concurrency:
-  group: auto-merge-submissions
+  group: auto-merge
   cancel-in-progress: false
 
 jobs:
@@ -53,11 +53,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Restore skip-status cache (avoids re-fetching blobs for spec_audit / dead_end PRs)
+      - name: Restore skip-status and cursor cache (unique key per run + attempt avoids reserve race)
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ${{ runner.temp }}/automerge-status-cache.json
-          key: automerge-status-cache-${{ github.run_id }}
+          key: automerge-status-cache-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             automerge-status-cache-
 
@@ -74,9 +74,9 @@ jobs:
           MAX_INSPECT_PER_RUN: "200"
           MAX_MERGES_PER_AUTHOR_DAY: "200"
         run: |
-          extra=(--status-cache "$AUTOMERGE_STATUS_CACHE")
+          extra=(--status-cache "$AUTOMERGE_STATUS_CACHE" --event-name "$EVENT_NAME")
           if [ "$EVENT_NAME" = "workflow_run" ]; then
-            extra+=(--targeted-only)
+            extra+=(--targeted-only --batch-sweep-max 10)
             if [ -n "$WORKFLOW_HEAD_SHA" ]; then
               extra+=(--sha "$WORKFLOW_HEAD_SHA")
             fi
