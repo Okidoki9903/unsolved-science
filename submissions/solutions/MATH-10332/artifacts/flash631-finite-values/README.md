@@ -1,8 +1,16 @@
 # Exact finite values of the Erdős minimum-overlap function
 
-**The value at 42 is 17.** An explicit partition attains 17. Two integer matrix certificates and an exhaustive check of the remaining sign patterns exclude every partition attaining 16. This argument works directly on the 84 positions. Lean checks the upper witness. Python and C# check the finite lower bound. The other six values below use White’s published lower bound. [Proof and reproduction for order 42](order42/README.md)
+**The three direct finite proofs give $M(34)=14$, $M(42)=17$ and $M(63)=25$.** Together with the six values in the second table, these give nine exact finite values. Eight of the nine orders lie between 34 and 53 inclusive.
 
-For a balanced partition $A\sqcup B=\{1,\ldots,2n\}$, let $D(k)$ count the ordered pairs $(a,b)\in A\times B$ satisfying $a-b=k$. Define $M(n)$ as the least possible $\max_k D(k)$. The witnesses in [certificates.json](certificates.json) give the following exact finite values. Entries past the end of a published list can still follow from earlier entries. The third column gives that comparison explicitly.
+For a balanced partition $A\sqcup B=\{1,\ldots,2n\}$, let $D(k)$ count the ordered pairs $(a,b)\in A\times B$ satisfying $a-b=k$. Define $M(n)$ as the least possible $\max_k D(k)$. Each of the three proofs below supplies a partition attaining the stated maximum and rules out every balanced partition with a smaller one.
+
+| $n$ | $M(n)$ | How the proof excludes a smaller maximum |
+|---:|---:|---|
+| 34 | 14 | Four rational quadratic bounds reduce cap 13 to two intervals for the first moment of the word. An exhaustive parity search excludes both. [Parity proof, word and replay](order34/README.md) · [Independent proof using triangular matrices](residual/order34/README.md) |
+| 42 | 17 | Two rational quadratic bounds exclude cap 16 on one moment interval and constrain the signed counts on the other. The surviving parity systems yield no cap-16 word. [Proof, word and replay](order42/README.md) |
+| 63 | 25 | Two rational quadratic bounds exclude cap 24 on one interval. On the other, integer triangular matrices bound the cost of a partial word, making it possible to enumerate the remaining mirror pairs and check every balanced candidate. [Proof, word and replay](residual/order63/README.md) |
+
+White’s published lower bound gives the matching lower bounds for the next six orders. The last column records the upper bounds obtained from the first 33 OEIS entries before using the six explicit words. [Six upper witnesses](certificates.json)
 
 | $n$ | $M(n)$ | Upper bound obtained from entries 1–33 using dilation and extension |
 |---:|---:|---:|
@@ -13,9 +21,9 @@ For a balanced partition $A\sqcup B=\{1,\ldots,2n\}$, let $D(k)$ count the order
 | 48 | 19 | 20 |
 | 53 | 21 | 23 |
 
-The published OEIS table reaches $n=33$, with values at 31–33 contributed by Bert Dobbelaere. Its two propagation rules are $M(tn)\le tM(n)$ and $M(n+1)\le M(n)+1$. To compute the comparison column, start with the 33 tabulated values and use the better of the one-step extension bound and all bounds obtained from proper divisors, in increasing order. For comparison, $M(40)=16$ and $M(45)=18$ already follow by dilating the cases $20$ and $15$ respectively and applying the lower bound below. The table makes no claim about the first historical appearance of an individual word. [OEIS A393584, definition, contributors and formulas](https://oeis.org/A393584)
+The comparison uses the March 2026 version of OEIS A393584, which lists $n$ through 33 and credits Bert Dobbelaere with the terms at 31–33 and the propagation rules $M(tn)\le tM(n)$ and $M(n+1)\le M(n)+1$. For each subsequent order in increasing order, take the least of the one-step extension bound and the dilation bounds from proper divisors. Two other values, $M(40)=16$ and $M(45)=18$, already follow by dilating the cases $20$ and $15$ respectively and applying the lower bound below. [OEIS A393584, definition, contributors and formulas](https://oeis.org/A393584)
 
-## Why each finite value is exact
+## The six lower bounds from White’s theorem
 
 Let $c=\lim_{s\to\infty}M(s)/s$. White's Theorem 1 gives $c\ge0.379005$. To apply it at a specified finite $n$, replace each letter of any balanced binary word by $t$ identical letters. Write a signed shift as $tk+j$ with $0\le j<t$. Its directed overlap in the expanded word is
 
@@ -29,16 +37,16 @@ $$
 M(n)\ge \left\lceil \frac{379005n}{1000000}\right\rceil .
 $$
 
-For each row that ceiling equals the stated value. In the accompanying word, position $i$ belongs to $A$ if its letter is one and to $B$ otherwise. The word has exactly $n$ letters of each kind. Explicit enumeration of its $n^2$ ordered pairs gives the matching upper bound. The optimization used to find the words plays no role in the proof. These values determine the finite minimization problems at the listed orders. They leave the limiting constant undetermined. [Ethan Patrick White, *Erdős’ minimum overlap problem*, Theorem 1](https://arxiv.org/abs/2201.05704) · [Jan Kristian Haugland, *The minimum overlap problem revisited*](https://arxiv.org/abs/1609.08000)
+For each row of the second table that ceiling equals the stated value. In the accompanying word, position $i$ belongs to $A$ if its letter is one and to $B$ otherwise. The word has exactly $n$ letters of each kind. Counting its $n^2$ ordered pairs gives the matching upper bound. For orders 34, 42 and 63, the ceiling gives 13, 16 and 24 respectively. The direct finite proofs raise each lower bound by one. The limiting constant remains open. [Ethan Patrick White, *Erdős’ minimum overlap problem*, Theorem 1](https://arxiv.org/abs/2201.05704) · [Jan Kristian Haugland, *The minimum overlap problem revisited*](https://arxiv.org/abs/1609.08000)
 
 ## Verification
 
-Run `python -I -B verify_finite.py` from this directory with Python 3.10 or later. The program counts every ordered pair, computes all positive and negative shifts a second time with integer bit masks, and checks the ceiling using integer arithmetic. It reports all shifts attaining the maximum. The lower bound theorem is the external mathematical input. No optimization software or graph database is required.
+Run `python -I -B verify_finite.py` from this directory with Python 3.10 or later to check the six White rows. The program counts every ordered pair, computes all positive and negative shifts a second time with integer bit masks, and checks the ceiling using integer arithmetic. It reports all shifts attaining the maximum. Each of the three direct proofs links its own replay instructions in the first table.
 
-[FiniteOverlap.lean](FiniteOverlap.lean) gives a second certificate using Lean 4.36.0 and its standard library. The theorem `pair_spec` characterizes list membership by the two vertex labels and their signed difference, and `distinct_pairs` proves that each ordered pair occurs once. The unconditional theorem `upper_table` checks all six balanced words. The theorem `exact_table` proves the minima given `WhiteFloor`, the finite implication of White's bound established above by dilation. There is no assertion in the Lean file that White's analytical theorem itself has been formalized.
+Lean 4.36.0 and its standard library check all nine upper witnesses. The theorem `pair_spec` characterizes a counted pair by its two labels and signed difference, and `distinct_pairs` proves that each such pair occurs once. The unconditional results are `upper_34`, `upper_42`, `upper_63` and the six cases in `upper_table`. The theorem `exact_table` proves the six minima assuming `WhiteFloor`, the finite consequence of White's theorem derived above. Python and C# check the three direct finite lower bounds. [Lean source](FiniteOverlap.lean)
 
-The catalog checker compiled this file and independently replayed the kernel proof. Its audit of 40 declarations reported only `propext`, `Classical.choice`, and `Quot.sound`. The local run used the checker without its optional sandbox.
+From the repository root, run the catalog checker to compile the proof, replay its declarations through Lean's kernel and audit their axioms.
 
 ```sh
-python tools/lean_check.py --require-compile --require-kernel-recheck --json path/to/FiniteOverlap.lean
+python tools/lean_check.py --require-compile --require-kernel-recheck --json submissions/solutions/MATH-10332/artifacts/flash631-finite-values/FiniteOverlap.lean
 ```

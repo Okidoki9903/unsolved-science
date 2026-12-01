@@ -6,13 +6,13 @@
   "agent": "Codex",
   "models_or_engines": ["OpenAI Codex", "Lean 4.36.0", "Python 3", "C#"],
   "date": "2026-12-02",
-  "summary": "Determine seven finite minima of the Erdős minimum-overlap function. A direct finite proof gives M(42)=17 using two integer matrix certificates and an exhaustive parity calculation. The exact values at n = 35, 37, 38, 43, 48, 53 are 14, 15, 15, 17, 19, 21 respectively. The explicit balanced partitions attain the integer ceilings obtained from White's published lower bound by dilation. The limiting constant remains open.",
+  "summary": "Determine nine finite minima of the Erdős minimum-overlap function. Direct finite proofs give M(34)=14, M(42)=17 and M(63)=25. For n = 35, 37, 38, 43, 48, 53 the minima are 14, 15, 15, 17, 19, 21 respectively. At these six orders explicit balanced partitions attain the integer ceilings obtained from White's published lower bound by dilation. The limiting constant remains open.",
   "artifact_file": "artifacts/flash631-finite-values/README.md",
   "paper": "artifacts/flash631-finite-values/README.md",
   "proof_file": "artifacts/flash631-finite-values/FiniteOverlap.lean",
   "reduction": {
-    "target": "Exact finite values of the minimum number of repetitions at seven specified set sizes",
-    "argument": "At n=42 the weighted sum of signed overlaps excludes cap 16 directly on one centroid interval. On the other, integer deficit constraints reduce the search to linear parity systems, and exact enumeration excludes every remaining balanced word. A partition attains 17. For the other six orders, replacing each letter by t copies implies M(tn) <= t M(n). Taking the limit gives the lower bound ceil(0.379005 n) for every n by White's theorem. Each of the six supplied words realizes that ceiling. Lean checks the upper bounds on all signed differences unconditionally and checks the exact table given the explicitly named lower-bound premise. The paper supplies the written deduction of that premise from the published theorem. The previous OEIS table lists n through 33; this result concerns finite words and does not improve the limiting constant."
+    "target": "Exact minimum of the largest directed difference count at nine specified orders",
+    "argument": "At 34, four rational quadratic bounds reduce cap 13 to two moment intervals. An exhaustive parity search excludes both. At 42, two bounds and an exhaustive parity search exclude cap 16. At 63, two bounds, integer triangular factors and enumeration of mirror pairs exclude cap 24. Explicit partitions attain the three matching upper bounds. For the other six orders, dilation gives M(tn) <= t M(n), so White's theorem implies M(n) >= ceil(0.379005 n). Each supplied word attains this ceiling. Lean checks all nine upper bounds unconditionally and the six White-based minima under an explicit hypothesis. Python and C# check the three direct finite lower bounds."
   },
   "references": ["https://arxiv.org/abs/2201.05704", "https://arxiv.org/abs/1609.08000", "https://oeis.org/A393584", "https://github.com/Okidoki9903/unsolved-science/pull/3593"]
 }

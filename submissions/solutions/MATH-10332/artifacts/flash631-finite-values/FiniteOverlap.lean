@@ -105,10 +105,20 @@ theorem upper_table : feasible 35 14 ∧ feasible 37 15 ∧ feasible 38 15 ∧
     upper _ _ 0xffdca7822c04048642d537ff ?_ ?_, upper _ _ 0x3ff7c69a8621100116097156fff ?_ ?_⟩
   all_goals first | (unfold balanced; decide) | decide
 
-/-- Direct signed-shift certificate for the seventh upper bound. The finite
-lower-bound certificate for this order is checked separately. -/
+/-- At these three orders the lower bounds are verified by the separate
+finite matrix and enumeration certificates. -/
+theorem upper_34 : feasible 34 14 := by
+  apply upper 34 14 0xfe3b34a00052cdc7f
+  · unfold balanced; decide
+  · decide
+
 theorem upper_42 : feasible 42 17 := by
   apply upper 42 17 0xfff25688c00824872b3ff
+  · unfold balanced; decide
+  · decide
+
+theorem upper_63 : feasible 63 25 := by
+  apply upper 63 25 0x3ffbb6dc09aa400044820d88aca5ffff
   · unfold balanced; decide
   · decide
 
