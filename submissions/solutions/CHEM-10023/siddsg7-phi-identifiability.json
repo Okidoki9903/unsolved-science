@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CHEM-10023",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["openai-codex", "Python exact rational arithmetic"],
+  "date": "2026-12-01",
+  "summary": "Audits the reported multicenter phi diagnostics for uranium hydride and gives exact eight-site countermodels with the same occupied density, 5f weight, and same-symmetry gap under positive, zero, and negative direct metal–metal hopping. The published fragment interaction is uranium-dimer versus H8, and thorocene spectra concern a different metal–ligand interaction.",
+  "artifact_file": "artifacts/siddsg7-phi-identifiability/results.json",
+  "proof_file": "artifacts/siddsg7-phi-identifiability/README.md",
+  "reduction": {
+    "target": "Identify which phi-channel observations constrain a direct metal–metal interaction",
+    "argument": "Use two axial metal orbitals and six physical ligand sites with an alternating ring combination. Keeping the same even-symmetry two-dimensional block while moving the odd metal level yields ground-density-identical models with direct contributions of three different signs. Exact spectral checks at six published weights distinguish this from orbital co-occupation or an interaction between the whole metal dimer and ligands. The finite-axis spinor classification independently shows aliasing between orbital channels."
+  },
+  "references": [
+    "https://doi.org/10.1021/jacsau.6c00314",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13507998/",
+    "https://doi.org/10.1039/C3SC52030G"
+  ]
+}
