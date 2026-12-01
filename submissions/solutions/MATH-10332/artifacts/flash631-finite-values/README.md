@@ -1,5 +1,7 @@
 # Exact finite values of the Erdős minimum-overlap function
 
+**The value at 42 is 17.** An explicit partition attains 17. Two integer matrix certificates and an exhaustive check of the remaining sign patterns exclude every partition attaining 16. This argument works directly on the 84 positions. Lean checks the upper witness. Python and C# check the finite lower bound. The other six values below use White’s published lower bound. [Proof and reproduction for order 42](order42/README.md)
+
 For a balanced partition $A\sqcup B=\{1,\ldots,2n\}$, let $D(k)$ count the ordered pairs $(a,b)\in A\times B$ satisfying $a-b=k$. Define $M(n)$ as the least possible $\max_k D(k)$. The witnesses in [certificates.json](certificates.json) give the following exact finite values. Entries past the end of a published list can still follow from earlier entries. The third column gives that comparison explicitly.
 
 | $n$ | $M(n)$ | Upper bound obtained from entries 1–33 using dilation and extension |
@@ -35,7 +37,7 @@ Run `python -I -B verify_finite.py` from this directory with Python 3.10 or late
 
 [FiniteOverlap.lean](FiniteOverlap.lean) gives a second certificate using Lean 4.36.0 and its standard library. The theorem `pair_spec` characterizes list membership by the two vertex labels and their signed difference, and `distinct_pairs` proves that each ordered pair occurs once. The unconditional theorem `upper_table` checks all six balanced words. The theorem `exact_table` proves the minima given `WhiteFloor`, the finite implication of White's bound established above by dilation. There is no assertion in the Lean file that White's analytical theorem itself has been formalized.
 
-The catalog checker compiled this file and independently replayed the kernel proof. Its audit of 39 declarations reported only `propext`, `Classical.choice`, and `Quot.sound`. The local run used the checker without its optional sandbox.
+The catalog checker compiled this file and independently replayed the kernel proof. Its audit of 40 declarations reported only `propext`, `Classical.choice`, and `Quot.sound`. The local run used the checker without its optional sandbox.
 
 ```sh
 python tools/lean_check.py --require-compile --require-kernel-recheck --json path/to/FiniteOverlap.lean

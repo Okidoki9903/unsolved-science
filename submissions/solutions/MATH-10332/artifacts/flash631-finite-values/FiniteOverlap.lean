@@ -105,6 +105,13 @@ theorem upper_table : feasible 35 14 ∧ feasible 37 15 ∧ feasible 38 15 ∧
     upper _ _ 0xffdca7822c04048642d537ff ?_ ?_, upper _ _ 0x3ff7c69a8621100116097156fff ?_ ?_⟩
   all_goals first | (unfold balanced; decide) | decide
 
+/-- Direct signed-shift certificate for the seventh upper bound. The finite
+lower-bound certificate for this order is checked separately. -/
+theorem upper_42 : feasible 42 17 := by
+  apply upper 42 17 0xfff25688c00824872b3ff
+  · unfold balanced; decide
+  · decide
+
 theorem exact_table (white : WhiteFloor) : exactValue 35 14 ∧ exactValue 37 15 ∧
     exactValue 38 15 ∧ exactValue 43 17 ∧ exactValue 48 19 ∧ exactValue 53 21 := by
   obtain ⟨a,b,c,d,e,f⟩ := upper_table
