@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20707",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The heuristic framework grades moral problem awareness starting from a stage model of how positions are justified, and the abstract describes pronounced awareness by three content markers (power-critical reflection, inclusion of residents' perspectives and freedom rights, questioning of institutional practices). Neither fixes which stance a staff member takes on a freedom-restricting measure. A constructed pair of statements ranks one way on reasoning form and marker count and the opposite way on stance, so the suggested link between stronger awareness and less paternalism is not identified from the abstract. In addition, 14 interviews across five facilities cannot separate facility from role.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "A stage model derived from Kohlberg scores how a position is justified, not which position is taken. The abstract's four patterns (cost-benefit, authority-based, relationship-focused, principle-guided) are form categories, and its three markers of pronounced awareness (power-critical reflection, inclusion of residents' perspectives and freedom rights, critical questioning of institutional practices) are content markers. Neither determines whether a statement endorses or rejects a given freedom-restricting measure, yet the abstract's closing inference concerns paternalistic attitudes, which is a matter of stance. A single ordinal awareness score does not carry that third dimension. Separately, 14 interviews over five facilities and several functional areas and hierarchy levels leave most facility-by-role-by-level cells empty, so 'strong variation between staff' cannot be attributed to individuals rather than to facilities or roles. The card's fixed-seed benchmark criterion has no object in an interview study.",
+    "proposed_fix": "Replace the benchmark criterion with a coding protocol. Each statement is coded independently on (1) justification form, (2) presence of each named content marker, and (3) stance toward the freedom-restricting measure discussed, by two coders with a published codebook and reported agreement. A claim that awareness relates to paternalism is admissible only if stance was coded separately from the awareness dimensions and the cross-tabulation is shown. Claims about differences between staff groups must report the facility-by-role sampling table and may not be generalised from empty or single-interview cells."
+  },
+  "artifact_file": "artifacts/davegoldblatt-kohlberg-style-reasoning-form-and-stance-toward-restraint/audit.md",
+  "references": [
+    "https://doi.org/10.1007/s00481-026-00924-6"
+  ]
+}

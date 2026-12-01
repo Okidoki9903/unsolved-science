@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20317",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "On the printed values, and assuming the unflagged terms have p > 0.05, the four reported associations (p = 0.029, 0.022, 0.017, 0.009) all survive Benjamini-Hochberg control at 5% if the model has six tested terms, and none survive if it has seven; none survive Bonferroni or Holm at six. The abstract does not state the number of coefficients, so the card's 'determinants' are not yet a fixed, checkable set.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The abstract reports a multivariable linear regression in 61 patients adjusting for age, sex, marriage, education and socio-economic status, with Grade 2 disability also flagged. It gives four nominal p-values between 0.009 and 0.029 but not the number of coefficients tested or how the categorical predictors (disability grade, education, socio-economic class) were coded. The smallest p-value (0.009) sits just above the six-test Bonferroni threshold (0.00833), and the largest (0.029) sits between the rank-4 Benjamini-Hochberg thresholds for six tests (0.0333) and seven tests (0.0286). The set of confirmed determinants therefore flips on an unreported modelling detail.",
+    "proposed_fix": "Accept a variable as a determinant only if the submission (a) lists every coefficient in the fitted model with its coding and unrounded p-value, (b) pre-declares the error criterion (family-wise or false-discovery, at a stated level) and the family size m, and (c) shows the variable passes at that m. If m is not recoverable from the source, label the four associations 'nominal, multiplicity-unresolved' and do not use them as benchmark ground truth."
+  },
+  "artifact_file": "artifacts/davegoldblatt-the-four-stigma-determinants-pass-or-fail-false-discovery/audit.md",
+  "references": [
+    "https://doi.org/10.4103/mjbl.mjbl_24_22"
+  ]
+}

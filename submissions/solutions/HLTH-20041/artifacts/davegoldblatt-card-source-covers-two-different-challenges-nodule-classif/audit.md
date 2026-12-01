@@ -1,0 +1,13 @@
+# Card source covers two different challenges (nodule classification and low-dose CT) and two input domains; 'beating the baseline' is undefined across them
+
+Constructed counterexample A: a fixed-seed nodule malignancy classifier that outperforms a public classifier on a public nodule set. The card title names the Low Dose CT Grand Challenge, so a verifier can reasonably treat this as off-topic. But the criterion text ('beating the public baseline') names no task, and the supplied abstract reviews the outcomes of the 2015 nodule challenge in the same session, so the exclusion rests on the title alone and not on a stated rule. Declaring the target challenge makes the out-of-scope decision explicit and reproducible.
+
+Constructed counterexample B: two low-dose entries, one an image-domain denoiser applied to already reconstructed images, the other an iterative reconstruction working from projection data. A container that ships only images cannot run the second. A container that ships projections lets the entrant's reconstruction choices change the output independently of the noise-reduction idea being judged. The same method can therefore pass or fail depending on which baseline domain the verifier happened to choose. Rank adds a further instability: a method with a fixed score is in the top three of a three-entrant pool and may not be in a larger one.
+
+Locator: abstract of the session overview, covering the review of the 2015 nodule challenge, the overview of denoising and iterative reconstruction approaches, the projection-data library learning objective and the announcement of top performers. Scope: the abstract gives no scores, metrics or participant counts, so nothing numerical is derived. It also does not say which input domains challenge entrants actually used, so counterexample B shows what the card fails to rule out and is not a description of the real challenge. This is a classification and scoping rule, with both counterexamples constructed.
+
+## Proposed acceptance rule
+
+The benchmark spec must declare three things. (1) Which challenge is the target. Low-dose CT entries are in scope; nodule-classification entries are out of scope for this card or need a separate card. (2) An input-domain stratum for each submission, either projection data or reconstructed images, with a baseline defined inside each stratum and no cross-stratum ranking unless the reconstruction settings are fixed and disclosed. (3) An absolute pass threshold against a named, frozen reference, not a rank among whichever entrants happen to be present. Reject any claim whose only evidence is rank position.
+
+[Publication](https://doi.org/10.1118/1.4957556)

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20548",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The abstract treats surrogate gains as support for intracoronary superiority and reports no observed bleeding difference, although it states most studies were underpowered to assess clinical outcomes. The abstract gives no bleeding counts or sample sizes. A constructed 150-per-arm example shows that a null bleeding comparison from an underpowered trial can be compatible both with identical risk and with a doubling of risk.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "Two evidentiary standards are applied in one abstract. Efficacy is inferred from surrogate end points, with clinical benefit supported by a single randomized trial plus non-randomized studies. Safety is inferred from the absence of an observed bleeding difference. Bleeding is a low-frequency clinical event, so the stated underpowering applies to it at least as much as to efficacy outcomes. The search window also closed in June 2011, so the card's open question may since have been addressed by larger randomized evidence that the source cannot reflect.",
+    "proposed_fix": "Accept a 'no excess bleeding' claim for the intracoronary route only if a pooled randomized estimate has a confidence-interval upper bound below a pre-declared margin on the risk-difference or risk-ratio scale. Otherwise record it as 'not shown to differ; equivalence untested'. Accept a superiority claim only on a clinical end point from randomized comparisons, with surrogate-only support labelled as such. Require a search extending beyond June 2011 before the card is treated as open."
+  },
+  "artifact_file": "artifacts/davegoldblatt-no-difference-in-bleeding-rests-on-the-same-trials-the-rev/audit.md",
+  "references": [
+    "https://doi.org/10.1185/03007995.2011.621417",
+    "https://pubmed.ncbi.nlm.nih.gov/21942506/"
+  ]
+}

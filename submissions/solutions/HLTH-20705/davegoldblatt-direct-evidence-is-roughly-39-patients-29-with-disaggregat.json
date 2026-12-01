@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20705",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "Counting one patient per case report and assuming no overlap between sources, the direct-evidence categories sum to 39 patients; the abstract attributes disaggregated CRS/neurotoxicity data only to the 29-patient cohort. Even zero severe events in that cohort would leave a one-sided 95% upper bound of about 9.8%, and with no comparator arm an increase in any-grade CRS of around 15 points would also be invisible.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The abstract's safety statement rests on three case reports, a 7-patient subgroup and a 29-patient cohort, with a 12-patient series explicitly non-disaggregable and all series non-comparative. 'Without a consistent toxicity signal' can be read as evidence of tolerability, but the denominators set a floor on what could have been detected. The case reports are selected on outcome and should not enter a denominator at all. The card's fixed-seed benchmark criterion does not apply to an evidence perspective of this kind.",
+    "proposed_fix": "Any safety claim for radiotherapy combined with a CD20×CD3 bispecific must state the eligible denominator (cohort patients with disaggregated toxicity data only, excluding case reports and mixed series), the event count by grade, and the exact binomial upper bound. Classify a claim as 'tolerability supported' only if that bound falls below a pre-declared margin and a concurrent or matched bispecific-only comparator is given. Otherwise classify it as 'feasibility observed, safety unquantified'."
+  },
+  "artifact_file": "artifacts/davegoldblatt-direct-evidence-is-roughly-39-patients-29-with-disaggregat/audit.md",
+  "references": [
+    "https://doi.org/10.3390/cancers18172895",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13565725/"
+  ]
+}
