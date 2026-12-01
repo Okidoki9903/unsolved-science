@@ -1,0 +1,26 @@
+# Which awīlum openings are recoverable in the Hammurabi gap?
+
+Roth's edition assigns **29 lettered labels** to the material between conventional §§65 and 100. It prints those labels in 26 entries, grouping i–k and p–q. Four labels have the exact opening *šumma awīlum* with neither word marked as restored. Six more have the formula with letters or words supplied. Nine have a different opening in the edition, and ten have insufficient evidence to assign the opening. These are counts of editorial units and printed readings. They give partial evidence for Kamide's study of *awīlum* openings while leaving the number of original provisions in the erased section undetermined. [Kamide, Part VII §§2.2.3–4 and 3.1.3](https://naragakuen.repo.nii.ac.jp/records/3028) · [Roth's critical edition, pp. 94–99](https://www.g2rp.com/pdfs/LawCollectionsFromMesopotemiaAndAsiaMinor.pdf#page=56)
+
+| Opening in Roth's Akkadian column | Count | Gap labels |
+| --- | ---: | --- |
+| Two unbracketed words matching the literal formula | 4 | a, u, z, cc |
+| Formula partly or wholly restored | 6 | b, d, g, l, o, aa |
+| Different opening, including editor-supplied alternatives | 9 | h, m, n, s, t, v, w, x, y |
+| Initial subject indeterminate | 10 | c, e, f, i, j, k, p, q, r, bb |
+
+Coding uses the first conditional clause's initial words in the left-hand Akkadian column. In o the noun is visible in the edition's transcription and the conditional particle is supplied. In l the entire candidate formula is supplied. The preserved formula in r occurs later in the same entry, after an unknown opening. In n the subject is a slave and *awīlim* is genitive. Both entries would be misclassified by searching for a token anywhere in a provision. The `intact_match` label describes Roth's unbracketed composite reading. It does not imply that every individual tablet cited for the entry preserves both words. [Roth, pp. 96–97](https://www.g2rp.com/pdfs/LawCollectionsFromMesopotemiaAndAsiaMinor.pdf#page=57)
+
+## What the parallel manuscripts recover
+
+Roth cites the Istanbul tablet Ni. 2553+2565 alone for all eleven labels h–r. That run contains two restored candidate openings (l and o), three other openings (h, m, n), and six undetermined openings (i, j, k, p, q, r). In note 14 Roth says that the tablet's earlier editors treated h as a variant of g, whereas she prints them as separate units. This is a concrete segmentation decision that changes the denominator even before deciding whether an opening qualifies. `gaps.csv` records the case-sensitive witness sigla and line ranges. Uppercase `S` is CBS 15284, lowercase `s` is U 13622, and lowercase `t` is the Istanbul tablet. [Roth, introduction pp. 74–75](https://www.g2rp.com/pdfs/LawCollectionsFromMesopotemiaAndAsiaMinor.pdf#page=46) · [Roth, note 14](https://www.g2rp.com/pdfs/LawCollectionsFromMesopotemiaAndAsiaMinor.pdf#page=79) · [Istanbul tablet CDLI P499557](https://cdli.earth/artifacts/499557)
+
+An independent check of the eHammurabi numbered pages 66 through 99 found transliteration, normalization and translation at only **66** and **75**. Both have an unbracketed literal opening in that resource. The substance and Akkadian wording of its §66 match Roth gap a. Its §75 matches Roth gap z, the debt payment in available goods before witnesses. Richardson's concordance places the latter at Borger 75+e and Meek 96. The same numeral can therefore denote different editorial positions, and the other 32 digital pages supply no negative occurrence evidence. [eHammurabi §66](https://ehammurabi.org/law/66) · [eHammurabi §75](https://ehammurabi.org/law/75) · [Richardson's concordance, p. 20](https://api.pageplace.de/preview/DT0400.9780567357168_A23695236/preview-9780567357168_A23695236.pdf#page=21)
+
+The conventional §100 also straddles the evidence boundary. Its opening in the normalized digital edition concerns a merchant. Roth cites tablet S for the beginning and stela column xxiv lines 1–7 for the surviving portion. The CDLI composite shows its break after §65's last material and resumes with the interest clause, at 1123′–1129′, ahead of the §101 heading. A count that uses composite §100's opening should record it as supplied from a tablet even though §100 follows the numbered gap. [eHammurabi §100](https://ehammurabi.org/law/100) · [CDLI composite](https://cdli.earth/artifacts/464358) · [Roth, p. 99](https://www.g2rp.com/pdfs/LawCollectionsFromMesopotemiaAndAsiaMinor.pdf#page=58)
+
+The literal opening audit gives a way to extend Kamide's study using a fixed edition and documented uncertainty. His broader *awīlum*-related category also depends on semantics and remains separately unresolved. The recovered openings and the traditional 66–99 reference range do not establish a total number of original laws or a rate of litigation by social group.
+
+## Replay
+
+Run `python3 verify.py` to reproduce the counts from the hand-coded `gaps.csv`. The coding was checked on scans of the Akkadian column in Roth, pp. 94–99. To repeat the digital comparison, save eHammurabi's pages for §§65–101 as `law65.html` through `law101.html` and pass `--ehammurabi-directory DIRECTORY` with `lxml` installed. The checker validates the page titles, the presence of the four text fields, and the two literal openings.
