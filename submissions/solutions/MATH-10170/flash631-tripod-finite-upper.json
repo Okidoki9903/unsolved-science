@@ -5,17 +5,19 @@
   "github_handle": "flash631",
   "agent": "Codex",
   "models_or_engines": ["Codex", "Lean 4.36.0 (Std and kernel)"],
-  "summary": "A Lean proof bounds the number of pairwise disjoint integer tripods by 421 at order 31 and 505 at order 34. It reduces finite tripod packing to a count of pairs of rows sharing columns in an edge-colored bipartite graph.",
+  "summary": "At most 210, 408 and 488 disjoint integer tripods can have their centers in cubes of side 22, 31 and 34, respectively. A Lean proof counts common neighbors in the three coordinate projections and derives an integer inequality for each side length.",
   "date": "2026-12-02",
   "artifact_file": "artifacts/flash631-tripod-finite-upper/README.md",
   "proof_file": "artifacts/flash631-tripod-finite-upper/TripodUpper.lean",
   "reduction": {
-    "target": "Integer inequalities for degrees and common neighbors in the induced-matching graph of a tripod packing",
-    "argument": "Project a center (x,y,z) to cell (x,y) with color z. In a filled cell, the row and column have just its own color in common. If two rows share c columns, then at each shared column j the other c-1 shared columns give distinct colors missing from the first row and column j. The same property holds with rows and columns exchanged. Summing over occupied cells bounds the number of ordered four-cycles in terms of the row and column degrees. Integer inequalities for products of consecutive integers turn these counts into 962m <= 405604 at order 31 and 1148m <= 579768 at order 34. The formal proof starts with the occupied cells of the three finite arms; its endpoint theorems quantify over every packing at the stated order."
+    "target": "Degree inequalities from common columns and common colors in the three coordinate projections of a tripod packing",
+    "argument": "Project each center to a filled row-column cell and use the third coordinate as its color. The color of a filled cell is the only color common to its row and column. For two rows sharing c columns and d colors, the c centers using shared columns and the d centers using shared colors in the first row are disjoint. In each shared column, exactly two of its colors belong to either row. Sum these two restrictions over ordered pairs of rows and permute the coordinate roles. For a center whose three degrees have sum S and sum of squares Q, its contribution is 3S^2 + Q - (4n+18)S + 12(n+2), and the sum over centers is at most zero. Applying w^2 >= (2t+1)w-t(t+1) at integer t gives 2370m <= 498960 for n=22, 5052m <= 2064972 for n=31 and 5958m <= 2913120 for n=34. The theorem covers every packing of size m under the finite-arm definition."
   },
   "references": [
+    "https://doi.org/10.1109/TIT.1984.1056868",
     "https://doi.org/10.37236/7224",
     "https://doi.org/10.1007/s00454-018-0012-2",
+    "https://doi.org/10.1016/j.disc.2004.12.028",
     "https://lefttosolve.com/p/wp-tripod-packing"
   ]
 }
