@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21864",
+  "contribution_type": "solution",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-12-01",
+  "summary": "Settles the two questions of Benzmüller's 'Proofs Without Nominals' (arXiv:2609.36279v5, Section 8.8 'What stays open') that were still unanswered. The three questions of the Notes in the title are settled in the paper itself and not claimed; of the four items left in 8.8, the side condition (†) and the one-conjunct reading in variant 3 were settled by Lindheim (Zenodo 23795772, claims K8 and K5) and are not claimed. (1) G_ex in variant 3' under the combination Ax1GenBoxTwo holds hybrid-free: Lean proves G_ex, Th3, Th4, Th5, modal collapse and AllExist in every L-general model (the paper's Definition 2, with the language L deeply embedded) of Ax2a, Ax2b, Ax3, plain Ax4 and Ax1GenBoxTwo, with no frame condition; the new step uses only the witness 'no actual God-like being exists' and no conjunction axiom. (2) A separating model for variant 3 exists: the one-world Fraenkel-Mostowski model over N satisfies Ax1, Ax2a, Ax2b, Ax3, Ax4, Ax1Gen but refutes a choice sentence of L that holds in every standard model (the embedding proves it with its host's choice operator and no nominal). Conversely worlds and nominals never separate in variant 3: every L-general model of it is two-valued, satisfies the separating sentence of Example 21, and has the same sentences as a one-world model. By-products: Th3 in variant 3 from Ax2a, Ax2b, Ax3, Ax4 alone; an independent proof that (†) is not needed. Not formalised: the link from L-general validity to provability (the paper's Proposition 20, Lindheim's completeness theorem) is cited, and the paper's detector was not run. Searches on 2026-11-30 found no later answer.",
+  "artifact_file": "artifacts/unbowedgod-nominal-free-variant3/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-nominal-free-variant3/ProofsWithoutNominals.lean",
+  "references": [
+    "https://arxiv.org/abs/2609.36279",
+    "https://doi.org/10.5281/zenodo.23795772",
+    "https://doi.org/10.5281/zenodo.23795768",
+    "https://doi.org/10.5281/zenodo.23795779"
+  ],
+  "payload": {
+    "source_question": "arXiv:2609.36279v5, Sections 6.4.4 and 8.8: whether G_ex follows hybrid-free in variant 3' under the combination Ax1GenBoxTwo; whether a separating model exists for variant 3.",
+    "answer": "Yes to both. The separation in variant 3 comes from the host logic's choice principle; worlds and nominals cannot separate there.",
+    "theorems": [
+      "PWN.LModel.variant3plain_boxTwo",
+      "PWN.FM_variant3plain_boxTwo",
+      "PWN.variant3_separating_model",
+      "PWN.LModel.variant3_two_valued",
+      "PWN.LModel.variant3_everyWorldInAtom",
+      "PWN.LModel.variant3_oneWorld",
+      "PWN.LModel.variant3_Th3",
+      "PWN.LModel.variant3_Th4_GEx"
+    ],
+    "not_claimed": [
+      "the three questions of the Notes (settled in the paper)",
+      "side condition (†) in variant 3 (Lindheim, Zenodo 23795772, K8)",
+      "variant 3 under Ax1GenOne (Lindheim, Zenodo 23795772, K5)"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-21864/artifacts/unbowedgod-nominal-free-variant3/ProofsWithoutNominals.lean"
+  }
+}
