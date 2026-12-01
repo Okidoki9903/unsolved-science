@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21194",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Lemma 1: a rooted tree whose non-leaf nodes each have at least two sons and which has ℓ leaves has at most 2ℓ−1 nodes; a proved counting tool.",
+  "spec_issue": {
+    "loophole": "The catalog labels the survey an open frontier, but the only legible content in the excerpt is the proved Lemma 1 (page 5). The survey's open problems are not in the excerpt, so the card should be a reproduction task.",
+    "proposed_fix": "Reproduce Lemma 1 (page 5): let T be a finite rooted tree in which every non-leaf node has at least two sons, with ℓ leaves and node set V; prove |V| ≤ 2ℓ−1. The source argument orients edges away from the root and compares the in-degree sum |V|−1 with the out-degree sum, which is at least 2(|V|−ℓ). Success is a complete proof of the inequality under exactly this branching hypothesis. A path on three nodes rooted at one end has ℓ = 1 and |V| = 3 > 2ℓ−1 = 1. It is excluded only because its non-leaf nodes have a single son, so a formulation that drops the two-sons hypothesis is false."
+  },
+  "artifact_file": "artifacts/davegoldblatt-branching-tree-leaf-node-bound/source_check.py",
+  "references": [
+    "https://doi.org/10.18514/mmn.2013.798",
+    "http://mat76.mat.uni-miskolc.hu/mnotes/download_article/798.pdf"
+  ]
+}

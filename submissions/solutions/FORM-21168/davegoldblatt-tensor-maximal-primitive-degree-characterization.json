@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21168",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Characterize nonnegative primitive tensors of order m and dimension n whose primitive degree attains the tight maximum (n−1)^2+1 (Question 4.1).",
+  "spec_issue": {
+    "loophole": "The catalog entry names no problem. The bound γ(A) ≤ (n−1)^2+1 and its tightness appear on PDF page 3 as Theorem 1.10, reported from the authors' earlier paper [13, Theorem 1.2], so the bound is not open. Among the questions this paper poses, Question 4.1 (PDF page 10) asks which tensors attain it.",
+    "proposed_fix": "Following Question 4.1 (page 10): for a nonnegative primitive tensor A of order m and dimension n, where γ(A) is the least r with M(A^r) > 0 in the notation of page 3, give a necessary and sufficient condition for γ(A) = (n−1)^2+1. Success is a proved two-way characterization of the whole extremal class for all admissible m and n. Re-proving the bound or exhibiting one extremal tensor does not count. The answer 'exactly the tensors ≅ A0' is rejected. PDF page 10 records a tensor A_{n^2−3n+2}, marked there as not ≅ A0 (the relation symbol is garbled in the excerpt), with γ(A_{n^2−3n+2}) = γ(A0) = (n−1)^2+1 by Proposition 2.9 and Theorem 3.3, so a valid characterization must cover both."
+  },
+  "artifact_file": "artifacts/davegoldblatt-tensor-maximal-primitive-degree-characterization/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.1408.3457",
+    "https://arxiv.org/pdf/1408.3457"
+  ]
+}

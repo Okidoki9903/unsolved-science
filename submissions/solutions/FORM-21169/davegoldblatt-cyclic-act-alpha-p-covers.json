@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21169",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "For every cardinal α some monoid S has a cyclic right S-act with exactly α (P)-covers; this is proved Theorem 2.11, not an open problem.",
+  "spec_issue": {
+    "loophole": "The catalog presents the paper as an open frontier, but the excerpt shows it answers the Mahmoudi–Renshaw problems with proved results. Theorem 2.11 (page 4) settles how many (P)-covers a cyclic act can have.",
+    "proposed_fix": "Reproduce Theorem 2.11 (page 4): given a cardinal α, exhibit a monoid S and a cyclic right S-act A (that is, S/ρ for a right congruence ρ on S) whose number of (P)-covers is exactly α, not merely at least α. The excerpt states the theorem but not its proof. The criteria it supplies immediately before the statement are Lemma 2.9 (for a right reversible submonoid P of S, the relation sρs′ ⇔ ps = qs′ for some p, q ∈ P is a right congruence and S/ρ satisfies condition (P)) and Lemma 2.10 (the map S/σ → S/ρ, sσ ↦ sρ, is a coessential epimorphism if and only if σ ⊆ ρ and uS ∩ [1]σ ≠ ∅ for all u ∈ [1]ρ). The convention for when two (P)-covers count as the same must be taken from the paper, since the excerpt does not state it. The count depends on the act and on the size of the generating set. For S = X* with X a set of more than 3 elements (as printed in Corollary 2.5), the one-element act {Θ} has no (P)-cover, so the value α = 0 occurs there. By contrast, the proof of Theorem 2.3 shows via Lemma 2.2 that S/ρ has a (P)-cover when [1]ρ = {1} or when every element of [1]ρ is a power of a single generator. The generator hypothesis therefore cannot be dropped: over the free monoid on one generator the one-element act has [1]ρ = S commutative, hence right reversible, and Lemma 2.2 yields a (P)-cover."
+  },
+  "artifact_file": "artifacts/davegoldblatt-cyclic-act-alpha-p-covers/source_check.py",
+  "references": [
+    "https://doi.org/10.4134/bkms.2014.51.4.1015",
+    "https://koreascience.or.kr/article/JAKO201423366169369.pdf"
+  ]
+}

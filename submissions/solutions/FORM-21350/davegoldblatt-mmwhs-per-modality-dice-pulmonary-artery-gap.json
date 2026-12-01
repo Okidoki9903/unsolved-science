@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21350",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "MM-WHS benchmark: best team mean Dice 0.908 (CT, GUT) and 0.874 (MRI, UB2*); PA in CT and myocardium, AO and PA in MRI are reported as harder to segment.",
+  "spec_issue": {
+    "loophole": "The catalog entry names no task or metric. The Discussion (Section 5, PDF p. 10) reports measured Dice scores per modality in Section 5.1 and, further down the same page, singles out specific substructures as poorly segmented. This is an empirical benchmark result rather than an open theorem.",
+    "proposed_fix": "Following the Discussion (Section 5, PDF p. 10), evaluate a whole-heart segmentation method on the challenge CT and MRI data separately, reporting mean Dice with its ± spread and Dice per substructure. Reference points from Section 5.1 are the mean over evaluated methods, 0.872 ± 0.087 (CT) and 0.824 ± 0.102 (MRI), and the best average from one team, 0.908 ± 0.086 (CT, team GUT) and 0.874 ± 0.039 (MRI, team UB2*; the asterisk is not explained in the excerpt). Success is exceeding the best-team average in a stated modality under the same test protocol, with PA (CT) and myocardium, AO and PA (MRI) scores shown explicitly. A CT result with mean Dice above 0.908 but a PA Dice still much poorer than its other substructures leaves in place the weakness the authors identify. It also says nothing about MRI, where the separate bar is 0.874 and the substructures named as more difficult are myocardium, AO and PA."
+  },
+  "artifact_file": "artifacts/davegoldblatt-mmwhs-per-modality-dice-pulmonary-artery-gap/source_check.py",
+  "references": [
+    "https://doi.org/10.1016/j.media.2019.101537",
+    "https://arxiv.org/pdf/1902.07880"
+  ]
+}
