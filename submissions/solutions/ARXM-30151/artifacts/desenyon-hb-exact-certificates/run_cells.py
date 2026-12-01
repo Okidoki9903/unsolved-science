@@ -9,7 +9,9 @@ from multiprocessing import Pool
 import hb_cells as HC
 if __name__ == "__main__":
     MAP, MU, NG, DEPTH, OUT = sys.argv[1], Fr(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
-else:  # imported by refine_cells.py: MU from the input file
+elif len(sys.argv) > 5:  # multiprocessing worker of run_cells.py itself (spawn re-imports this module)
+    MU = Fr(sys.argv[2])
+else:  # imported by refine_cells.py: MU from its input file
     MU = Fr(json.load(gzip.open(sys.argv[1], "rt"))["mu"])
 
 def try_rect(rect, hint, X0):
