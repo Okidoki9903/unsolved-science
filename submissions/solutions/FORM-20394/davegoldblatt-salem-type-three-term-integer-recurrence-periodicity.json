@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20394",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "For real gamma with |gamma| < 2, is every integer sequence with 0 <= a_n + gamma*a_(n+1) + a_(n+2) < 1 eventually periodic? Known only in special cases.",
+  "spec_issue": {
+    "loophole": "The catalog entry is the title of a survey with at least nine numbered problems about beta-expansions and shift radix systems, and names none of them. Problem 9 (page 5) is self-contained and elementary to state.",
+    "proposed_fix": "Following Problem 9 (page 5), let gamma be a real number with |gamma| < 2 and consider integer sequences (a_n) satisfying 0 <= a_n + gamma*a_(n+1) + a_(n+2) < 1 for all n. Prove that every such sequence is eventually periodic, for every gamma in the stated range. The source poses this as a statement to prove; it would be refuted by a single gamma with |gamma| < 2 together with one integer sequence satisfying the inequality that is not eventually periodic. Success is a proof covering all |gamma| < 2, or such a counterexample. A proof for gamma in {0, 1, -1} does not count, since the source calls these the trivial cases. A proof for individual quadratic values of gamma does not settle the problem either: the source already records affirmative answers for certain quadratic gamma, and the statement is universal over all |gamma| < 2 and over all integer sequences satisfying the inequality."
+  },
+  "artifact_file": "artifacts/davegoldblatt-salem-type-three-term-integer-recurrence-periodicity/source_check.py",
+  "references": [
+    "https://doi.org/10.5802/acirm.2",
+    "https://acirm.centre-mersenne.org/item/10.5802/acirm.2.pdf"
+  ]
+}

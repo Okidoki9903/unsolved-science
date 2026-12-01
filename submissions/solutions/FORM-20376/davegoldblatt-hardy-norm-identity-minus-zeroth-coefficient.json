@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20376",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Open problem 5.2, n = 0 case: find the exact norm of f -> f - f^(0) on the Hardy space H^p for p in [1,infinity) other than 2. The authors report it does not seem to be known; it is strictly below the L^p value C_p for p near 1.",
+  "spec_issue": {
+    "loophole": "The catalog entry is only the paper title with a generic 'open frontier' label, and the paper contains several distinct problems. Open problem 5.2 has a sharply delimited n = 0 case: the norm of I - K_0 on H^p, which the authors say is not known for p in [1,infinity) minus {2}.",
+    "proposed_fix": "Following the n = 0 case of Open problem 5.2 (page 14), let K_0 f = f^(0), the zeroth Fourier coefficient, so (I - K_0)f = f - f^(0) on the classical Hardy space H^p of the unit circle. Determine the exact operator norm of I - K_0 on H^p as a function of p, for every p in [1,infinity) except p = 2. Success is an exact value with matching upper and lower bounds; a one-sided estimate is only partial progress. A claimed answer 'the H^p norm equals the L^p norm C_p for every p' fails near p = 1: page 14 records that C_p tends to 2 as p tends to 1, while the H^p norm stays below 1.7047 for sufficiently small p ≥ 1. The excerpt does not say whether the two norms differ for other p."
+  },
+  "artifact_file": "artifacts/davegoldblatt-hardy-norm-identity-minus-zeroth-coefficient/source_check.py",
+  "references": [
+    "https://doi.org/10.1016/j.indag.2023.10.004",
+    "https://arxiv.org/pdf/2308.04072"
+  ]
+}
