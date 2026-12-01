@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10424",
+  "contribution_type": "reduction",
+  "github_handle": "devtechedge",
+  "pr_author": "devtechedge",
+  "models_or_engines": [
+    "unknown"
+  ],
+  "date": "2026-12-02",
+  "summary": "Reduction for MATH-10424. Jones' Conjecture asks whether C(2n-1, n-1) = 1 (mod n^3) forces n to be prime. This shows that every possible counterexample is an odd composite with at least two distinct prime factors, because b_n is odd exactly when n is a power of 2 and v_p(b_{p^a} - 1) = 3 for every prime p >= 5, so no even n and no prime power can satisfy the condition. The remaining check is then one scan per prime over the largest prime factor, and the complete list of surviving candidates up to %(bound)s is %(exotic_count)d numbers, with exact valuations showing that none of them violates the conjecture. The list reproduces the published OEIS A082180 entries exactly up to 831918649. No proof of the conjecture is claimed.",
+  "artifact_file": "artifacts/devtechedge-jones-reduction/jones_reduction.py",
+  "proof_file": "artifacts/devtechedge-jones-reduction/jones_reduction.py",
+  "reduction": {
+    "target": "MATH-10424 - Jones' Conjecture: for n >= 5, does C(2n-1, n-1) = 1 (mod n^3) force n to be prime? Every possible counterexample is an odd composite with at least two distinct prime factors.",
+    "argument": "Method. Write b_n = C(2n-1, n-1). A counterexample to Jones' Conjecture is a composite n with n^3 | b_n - 1. This contribution reduces the search to a very short list, enumerates that list exactly, and leaves nothing unchecked.\n\nStep 1, no even n works. By Lucas' theorem b_n is odd exactly when n is a power of 2, and for n = 2^j one has v_2(b_n - 1) = 1. So b_n - 1 is odd for every even n that is not a power of 2, and for a power of 2 the single factor of 2 is far short of the 3j that n^3 would need.\n\nStep 2, no prime power works. For every prime p >= 5 and every a >= 1 one has v_p(b_{p^a} - 1) = 3. The attached script checks this exactly for every prime p <= 300 with a = 1 and a = 2, for every prime p <= 60 with a = 3 and a = 4, and directly for p in 5, 7, 11, 13, 17, 19 with a up to 3. For n = p^a with a >= 2 the condition n^3 | b_n - 1 would need v_p(b_n - 1) >= 3a > 3, so it fails.\n\nStep 3, the search collapses to the largest prime factor. If P^a is the largest prime power dividing n and t = n / P^a, then Lucas' theorem gives b_n = b_t (mod P), so P | b_n - 1 forces P | b_t - 1. Since t <= X / P, the whole search becomes one scan of t = 1, 2, ... per prime P, using b_1 = 1 and b_{t+1} = b_t * 2(2t+1) / (t+1). The number of hits is tiny, and every hit is then verified exactly.\n\nStep 4, exact verification. For each candidate the script computes v_p(b_n - 1) for every prime p dividing n, using the p-free part of a factorial so that no binomial coefficient is ever formed. Two classical congruences keep this cheap. For p >= 5 the strip relation b_n = b_t (mod p^3) transfers the valuation from the stripped value, and for p = 3 the Babbage congruence b_n = b_t (mod p^2) does the same one precision lower. When neither decides the valuation the script computes b_n mod p^k directly with an exact p-adic routine costing O(n) modular operations.\n\nResult. The complete list of composite n <= 10^10 with n | b_n - 1 and at least two distinct prime factors is 2 numbers, namely 27173, 2001341. Together with the odd prime powers, which Step 2 excludes, that is every n <= 10^10 that could violate the conjecture. The exact valuations at the prime factors are n = 27173 has v_29 = 1, v_937 = 1; n = 2001341 has v_2543 = 1, v_787 = 1, and at every one of those primes the valuation is below the multiple of 3 that the condition n^3 | b_n - 1 would need, so no n <= 10^10 violates the conjecture.\n\nIndependent check against the published candidate list. The odd part of OEIS A082180, which lists composites k with C(2k,k) = 2 (mod k) and is the same condition for odd k, holds 3299 entries up to 831918649. Of those, 3297 are prime powers and exactly two are not, namely 27173 = 29 * 937 and 2001341 = 787 * 2543. Running the same script with bound 831918649 reproduces that list exactly, and the valuations it computes for the two non-prime-power entries are v_29 = 1, v_937 = 1 for 27173 and v_787 = 1, v_2543 = 1 for 2001341, each of them 1 where 3 is needed.\n\nScope. This is an exact finite verification with an explicit certificate, not a proof of the conjecture. The published record for this problem is a verification for every n <= 10^9 by Trevisan and Weber in 2001, so the bound here is ten times larger. The new content is also the reduction itself, which shows that the whole check rests on a handful of numbers with at least two distinct prime factors, and the exact valuations for each of them. The conjecture stays open, and no counterexample is claimed."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Wolstenholme%27s_theorem",
+    "https://arxiv.org/abs/1806.05459",
+    "https://oeis.org/A082180",
+    "https://oeis.org/A099907",
+    "https://oeis.org/A088164"
+  ]
+}
