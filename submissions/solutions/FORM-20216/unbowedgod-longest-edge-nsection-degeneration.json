@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20216",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Scope: Problem 1 (of 7) in Section 4 of Korotov, Plaza, Suarez, 'Longest-edge n-section algorithms: Properties and open problems': prove regularity of longest-edge bisection for tetrahedra, 'Also, prove this result (or demonstrate some degeneracy effects) in dimensions higher than two, and also for values n > 2.' Proved in Lean 4: for every n >= 2 and every dimension d >= 3 there is a nondegenerate d-simplex such that the classical and the conforming algorithm, started from any finite set of nondegenerate simplices containing it and with any choice of longest edges, give a family (diameters tend to 0) that is not regular in the sense of Definition 4. For n >= 3 a nonempty open set of such simplices is given. On Problem 2: the number of similarity classes is infinite for such simplices. Prior art: most cases were settled before. n >= 4 in all dimensions is in the source (Remark 8). arXiv:2608.23139, 2609.08846, 2609.29153 and 2611.37122 (Aug-Nov 2026) state proofs for n = 2 in every d >= 3 and for every n >= 2 in d = 3. The two-cut recurrence (2609.29153), the 32-step tie-free word and the face-lifting idea (2609.08846) are theirs and are credited. Not found in the literature: trisection (n = 3) in dimension d >= 4, which 2609.29153 leaves for future work; an open set of degenerating simplices for trisection in any d >= 3; the uniform statement for both algorithms and arbitrary tie-breaking; any machine-checked proof. Filed as a reduction: Problems 3-7 are untouched, and nothing is claimed about every or almost every simplex for n = 2, 3.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-longest-edge-nsection-degeneration/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-longest-edge-nsection-degeneration/LongestEdgeNSection.lean",
+  "references": [
+    "https://doi.org/10.1016/j.cam.2015.03.046",
+    "https://www.sciencedirect.com/science/article/pii/S0377042715001995",
+    "https://arxiv.org/abs/2609.29153",
+    "https://arxiv.org/abs/2609.08846",
+    "https://arxiv.org/abs/2608.23139",
+    "https://arxiv.org/abs/2611.37122",
+    "https://arxiv.org/abs/2512.07315"
+  ],
+  "reduction": {
+    "target": "Problem 1, Section 4 of Korotov, Plaza, Suarez (2016): regularity or degeneracy of longest-edge n-section for d >= 3 and n >= 2",
+    "argument": "Follow one simplex through a four-vertex face. A cut outside the face leaves the face unchanged in one child, and since all new edges are shorter by a fixed factor, the diameters tend to 0 and the face is cut again, at one of its own longest edges. For n >= 3 the face is A, B, C, D with A near B. Two cuts divide A - B by n and act on C, D (seen from the midpoint of AB) by (c, w) -> (-w/n, c - (1 - 1/n) w) up to an error of order |A - B|, whichever of AD, BD is cut first. The map is a similarity of ratio n^(-1/2) for n <= 5 and has dominant eigenvalue -q with q > 1/n for n >= 6. An adapted norm plus a multiple of |A - B| contracts at the same rate as the face, so closeness to the ideal shape persists (hence the open set) and |A - B| / diam tends to 0. Hadamard's inequality then gives meas_d / diam^d -> 0. For n = 2 the 32-step word of arXiv:2609.08846 is verified exactly for all parameters in (0, 1]. Not covered: Problems 3-7, every or almost every simplex for n = 2, 3, and angle conditions."
+  }
+}
