@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21051",
+  "contribution_type": "solution",
+  "github_handle": "raidwaleed",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "Lean 4.33.1",
+    "Mathlib v4.33.1"
+  ],
+  "summary": "Lean 4 formalization of the published answer of Vargas Koch and Vogl (Discrete Math. 347 (2024) 113958), Theorem 17: there is an outerplanar graph G on 9 vertices (their Fig. 4, a triangulated 9-gon) with tau_1(G) + omega(G) > 9 = |V(G)|, where tau_1(G) is the maximum over orientations of the minimum feedback arc set size and omega(G) is the minimum over orientations of the acyclic disconnection. This refutes Theorem 15 of Figueroa, Hernandez-Cruz and Olsen (Discrete Math. 340 (2017) 1514-1521), which claimed equality for every outerplanar graph. The file defines orientations, feedback arc sets, externally acyclic colourings, both parameters for digraphs and for graphs, and outerplanarity (a non-crossing circle drawing) for any simple graph. It proves, for the explicit graph, tau_1(G) >= 5 (every feedback arc set of the whirlpool orientation meets five arc-disjoint directed triangles) and omega(G) >= 5 (the paper's 5-colouring is externally acyclic for every orientation, because its non-monochromatic edges form a path). Hence 9 < tau_1(G) + omega(G). The file also shows the per-orientation identity (DC) fails, and refutes the universal statement of Theorem 15. The upper bounds (both values are exactly 5) are only checked by an exhaustive C program, not in Lean. The paper's Theorem 7 (its characterization answering Problem 2) is not formalized. The result is published; no novelty is claimed.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "references": [
+    "https://doi.org/10.1016/j.disc.2024.113958",
+    "https://doi.org/10.1016/j.disc.2017.02.012"
+  ],
+  "artifact_file": "artifacts/raidwaleed-outerplanar-acyclic-disconnection-counterexample/SOLUTION.md",
+  "proof_file": "artifacts/raidwaleed-outerplanar-acyclic-disconnection-counterexample/AcyclicDisconnectionOuterplanar.lean"
+}
