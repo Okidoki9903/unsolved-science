@@ -65,6 +65,13 @@ two primes (`search_d4_nilA1_anyA2.py`). The maximum injectivity index is **13 =
 Q for a maximizer. So, within 0/1 matrices at D = 4, an A2 of rank ≥ 2 does not beat the rank-one optimum of
 Theorem 3 when A1 is nilpotent.
 
+**6. General A1, rank-one A2 (hill-climbing, not exhaustive).** A1 has entries in {−1, 0, 1} and need not be
+nilpotent; A2 = xyᵀ with x, y ∈ {−1, 0, 1}^D (`climb_rank1.py`, 9 workers × 120 s). Every worker plateaued at exactly
+D² − D + 1 for D = 3, 4 and 5. Theorem 3's semigroup argument does not extend directly to non-nilpotent A1: powers
+A1ⁿ and wrap-around terms also contribute. For example, the Sanz et al. shift-plus-matrix-unit example has semigroup
+⟨D−1, 2D−1⟩, whose conductor is far above D², yet its index is D² − D. So "rank-one A2 ⇒ i(A) ≤ D² − D + 1" remains a
+conjecture, supported by this search.
+
 This suggests a sharper **conjecture for d = 2: the optimal injectivity index is exactly D² − D + 1**, at least for
 small D. It is supported only by these searches and the exhaustive D = 3 result.
 
@@ -122,6 +129,7 @@ only the classical value over the same witness search.
 | `injidx_d4.py` | D = 4 search (A2 a matrix unit) |
 | `family.py`, `family_exact.py` | the family and its exact verification |
 | `search_d4_nilA1_anyA2.py` | exhaustive D = 4 search, nilpotent A1 with any A2 |
+| `climb_rank1.py` | hill-climb: general A1, rank-one A2 |
 | `climb.py`, `climb_signed.py` | heuristic hill-climbing searches |
 | `verify_primitivity.py` | exact primitivity index (witness lower bound by channel iteration, plus p ≤ i) |
 | `exact_primitivity.py`, `witness_check.py` | rank-one-in-complement criterion; witness extraction |
