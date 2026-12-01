@@ -84,3 +84,25 @@ So **a set of r ≥ D − 1 consecutive integers lies in L iff its least element
 - For D = 3 the same A1 with A2 = e_0 e_1ᵀ gives i = p = 7 by exact computation (`verify_family.py`,
   `verify_primitivity.py`).
 - `check_proof.py` machine-checks Lemmas 1–3 and the formula dim S_n = |P_n| against the exact spans, for D = 4..10.
+
+## Theorem 3 (optimality within the class "nilpotent + rank one"). If A1 is nilpotent, A2 = x yᵀ has rank one and the MPS (A1, A2) is normal, then i(A) ≤ D² − D + 1 (hence p(E_A) ≤ D² − D + 1). So the family above is optimal in this class.
+
+*Proof.*
+- **Setup.** Let r be the nilpotency index of A1. Put u_a = A1^a x and w_b = (A1ᵀ)^b y (zero for a, b ≥ r), and
+  G = {m + 1 : yᵀ A1^m x ≠ 0, 0 ≤ m < r} ⊆ [1, D].
+- **Words factor.** Exactly as in Lemma 2, for n ≥ r every word is c · u_a w_bᵀ, and
+  S_n = span{u_a w_bᵀ : n − 1 − a − b ∈ ⟨G⟩}.
+- **Normality forces structure.** If {u_a} does not span C^D, every u_a w_bᵀ maps into a proper subspace, so
+  S_n ≠ M_D for all n ≥ r. For n < r, dim S_n ≤ D + 1 < D². Normality therefore forces {u_a}_{a<r} to span
+  C^D, so r = D, and likewise {w_b}. If g = gcd(G) > 1, then n − 1 − a − b ∈ ⟨G⟩ fails for some (a, b) at every
+  n, so S_n ≠ M_D. Hence gcd(G) = 1 and the D² matrices u_a w_bᵀ form a basis.
+- **Schur's bound.** For a set of positive integers with gcd 1, minimum a_1 and maximum a_k, the Frobenius number
+  is at most (a_1 − 1)(a_k − 1) − 1. Here a_k ≤ D, and a_1 ≤ D − 1 because gcd(G) = 1 rules out G = {D}. So every
+  integer ≥ (D − 2)(D − 1) lies in ⟨G⟩.
+- **Conclusion.** At n = D² − D + 1 ≥ D, all 2D − 1 integers n − 1 − s (0 ≤ s ≤ 2D − 2) are ≥ (D − 1)(D − 2),
+  hence in ⟨G⟩. So S_n = M_D. ∎
+
+*Remark.* Equality holds for our family, which has G = {D − 1, D}: two consecutive maximal generators, the extremal
+case of Schur's bound. Beating D² − D + 1 with d = 2 therefore needs A1 non-nilpotent or A2 of rank ≥ 2. The
+searches in the README, which allow arbitrary 0/1 or {−1, 0, 1} entries, found nothing above D² − D + 1 in those
+wider classes either.

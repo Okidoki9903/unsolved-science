@@ -118,12 +118,15 @@ only the classical value over the same witness search.
 | `climb.py`, `climb_signed.py` | heuristic hill-climbing searches |
 | `verify_primitivity.py` | exact primitivity index (witness lower bound by channel iteration, plus p ≤ i) |
 | `exact_primitivity.py`, `witness_check.py` | rank-one-in-complement criterion; witness extraction |
+| `check_theorem3.py` | exhaustive check of the class-optimality theorem |
 | `PROOF.md`, `check_proof.py` | proof for all D ≥ 4 and machine check of its lemmas |
 | `verify_family.py` | standalone exact check (pure Python, no numpy) for chosen D |
 
 ## Limitations
 
 - d = 2 only. For this family the values are proved for all D ≥ 4 (D = 3 by computation).
-- Whether D² − D + 1 is the optimum is open (search evidence only).
+- **Optimality.** Within the class "A1 nilpotent, A2 rank one", D² − D + 1 is proved optimal (PROOF.md, Theorem 3,
+  via Schur's bound on Frobenius numbers; checked exhaustively for D = 3, 4 by `check_theorem3.py`). Whether it
+  is optimal for all d = 2 tensors is open (search evidence only).
 - The search results are the maxima *within the searched classes*, not the global optimum.
 - The literature comparison is limited to the five papers listed above.
