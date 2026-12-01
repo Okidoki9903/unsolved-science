@@ -4,6 +4,8 @@ In the ordinary vertex-coloring game, Alice and Bob alternate assigning a legal 
 
 Fix a literal partial coloring reached after a legal opening. The graph, assigned colors, and player to move are the same in both games. For every `k ≥ 3`, Alice can win from such a position with `k` colors while Bob wins with `k+1`. For `k = 1, 2`, a win for Alice from any partial position carries over to every larger palette. This gives a sharp threshold for monotonicity after a legal prefix. The empty-board question remains open. [Hollom, Question 1.1](https://arxiv.org/html/2308.03528v2)
 
+The losing interval can be arbitrarily long on one graph with the same opening. For each positive integer `s`, a graph with `s²+7s+9` vertices gives Alice a win at three colors and Bob a win at every palette size from four through `3+s`. For example, the 39-vertex graph gives Bob wins at four, five and six colors after the same two moves. The argument also covers a three-move opening with Bob next. The construction and interval argument are written proofs. A separate checker exercises the strategies through `s=3`. [Construction, proof and finite checks](palette-window.md)
+
 ## A 10-vertex example
 
 Use anchors `a,b,d` forming a triangle. The other seven vertices are an isolate `A`, a vertex `Z`, and a complete bipartite graph with sides `{B,U,V}` and `{W,Y}`. Join all five bipartite vertices to `d`. Join `Z` to `a,b,U,V,W,Y`.

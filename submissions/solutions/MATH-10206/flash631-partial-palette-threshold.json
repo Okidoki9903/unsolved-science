@@ -5,13 +5,13 @@
   "github_handle": "flash631",
   "agent": "Codex",
   "models_or_engines": ["OpenAI Codex", "Lean 4.36.0", "Python 3"],
-  "summary": "Determine the exact palette threshold for reversal after a shared legal opening in the ordinary coloring game. Every partial-position Alice win with one or two colors persists with additional colors. For each k >= 3 and either next player, some reachable partial board is an Alice win with k colors and a Bob win with k+1. The original empty-board question stays open.",
+  "summary": "Determine the threshold for a reversal after a shared legal opening. One- and two-color Alice wins persist in every larger palette. For any s >= 1, one graph on s^2+7s+9 vertices has a two-move opening after which Alice wins at three colors and Bob wins at every palette size from 4 through 3+s. A three-move opening on the same graph gives both conclusions with Bob next. The empty-board question remains open.",
   "date": "2026-12-02",
   "artifact_file": "artifacts/flash631-partial-palette/README.md",
   "proof_file": "artifacts/flash631-partial-palette/PartialFloor.lean",
   "reduction": {
     "target": "Obstruction to proving empty-board monotonicity by transferring the winning outcome at every common reachable position",
-    "argument": "A ten-vertex graph has a shared three-move opening after which Bob is next and can defeat Alice only with the larger of the two palettes, 3 and 4. A nineteen-vertex graph has a common two-move opening with Alice next and the same reversal. Precolored universal vertices extend these examples to every k >= 3. At k=2 a smaller-palette win fixes the bipartition in each seeded connected component. A component-specific simulation preserves a legal reserved name. This closes the stronger partial-position question and shows why a proof of the empty-board statement must use additional information about how the opening is chosen."
+    "argument": "A ten-vertex graph gives a three-versus-four reversal under exact minimax. For an arbitrarily long interval, use s+1 bipartite pieces and s independent triggers of each of s+1 types. After t trigger moves at palette size 3+t, an untouched piece has five ordinary vertices with at most two shared colors. Bob pairs exterior moves so that Alice must open that piece, and he blocks an opposite vertex. At three colors Alice completes each bipartite piece by pairing moves. Precolored universal vertices shift the lower palette. At one and two colors a component-wise simulation transfers Alice's win from arbitrary proper boards. Thus a proof of the empty-board statement must allow the choice of opening to matter."
   },
   "references": [
     "https://doi.org/10.1006/jctb.1998.1878",
