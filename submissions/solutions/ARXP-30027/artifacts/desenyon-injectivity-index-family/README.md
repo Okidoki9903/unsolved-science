@@ -142,6 +142,6 @@ only the classical value over the same witness search.
 - d = 2 only. For this family the values are proved for all D ≥ 4 (D = 3 by computation).
 - **Optimality.** Within the class "A1 nilpotent, A2 rank one", D² − D + 1 is proved optimal (PROOF.md, Theorem 3,
   via Schur's bound on Frobenius numbers; checked exhaustively for D = 3, 4 by `check_theorem3.py`). Whether it
-  is optimal for all d = 2 tensors is open (search evidence only).
+  is optimal for all d = 2 tensors is open (search evidence only). **New (Theorem 4, PROOF.md):** for rank-one A2 the bound i(A) ≤ D² − D + 1 now holds for ARBITRARY A1 (not only nilpotent) whenever the small generators {b+1 : yᵀA1^b x ≠ 0, b < D} have gcd 1. The remaining case (that gcd ≥ 2) is conjectured, supported by exhaustive data at D = 3, 4.
 - The search results are the maxima *within the searched classes*, not the global optimum.
 - The literature comparison is limited to the five papers listed above.
