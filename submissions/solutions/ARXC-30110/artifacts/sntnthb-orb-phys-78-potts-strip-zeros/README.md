@@ -1,0 +1,41 @@
+# ORB-PHYS-78 (ARXC-30110): Self-Dual Potts Strip Partition-Function-Zero Accumulation Locus (Chang–Shrock Conjecture)
+
+This repository contains the pure **Lean 4 (`v4.36.0`)** formalization ([`SelfDualPottsStrip.lean`](SelfDualPottsStrip.lean)) and pure-stdlib **Python verification suite** ([`verify_all.py`](verify_all.py)) addressing **OpenProblemBench ORB-PHYS-78** (within `ARXC-30110`, *Arbitrary-width structure of the Potts partition-function-zero accumulation locus on self-dual square-lattice strips*).
+
+## Summary of Results
+
+1. **Resolution of Question (b) for both odd (`L_y = 5`) and even (`L_y = 6`) widths (`Q < 0`):**
+   - **Odd `L_y = 5` (rigorously Gershgorin-certified):** On `y ∈ [3.3205, 3.3215]` (`Q = -y^2 ∈ [-11.0324, -11.0257]`), a disjoint simple eigenvalue crossing occurs where the top-2 sector-1 eigenvalue moduli (`|λ| ≥ 1049.10`) strictly dominate both the `d = 1` tail (`964.17`) and all higher sectors `d = 2..6` (`987.25`), certified via a Gershgorin inclusion check.
+   - **Even `L_y = 6`:** On `y ∈ [3.65, 3.72]` (`Q ∈ [-13.8384, -13.3225]`), a dominant simple sector-1 eigenvalue exhibits a continuous argument flip (`-88.0° → -28.0°`) while strictly dominating all higher sectors `d = 2..7` (eigenpair residuals `< 1e-10`).
+
+2. **All-`L_y` Structural Theorems Formalized in Pure Lean 4.36.0 (`SelfDualPottsStrip.lean`):**
+   - `4,720` lines, `342` audited declarations, **zero external imports** (no Mathlib), **zero warnings**, **zero `sorry`**, **zero `native_decide`**, axioms strictly within `[propext, Classical.choice, Quot.sound]`.
+   - **Transfer-matrix factorization & unit-modulus parity (`v = -2`, all `L_y ≥ 1`, all sectors):**
+     - `transfer_eq_halfStep_sq`: Exact Temperley–Lieb half-step factorization `T(v) = H(v)^2`.
+     - `phi_intertwines_one_plus_U` & `phi_injective`: Exact vertex-representation intertwining `Φ((I + U_i(-2)) s)(x) = Φ(s)(x ∘ swap(i, i+1))` and injectivity on the link-state module `W_N`.
+     - `cycle_pow_eq_id`, `halfCycle_pow_eq_id`, `transfer_neg_two_pow_eq_id`, `halfStep_neg_two_double_pow_eq_id`, `eigenvalue_neg_two_unit_modulus`: Exact `(2L_y + 1)`-periodicity `T(-2)^(2L_y+1) = I` and `H(-2)^(2(2L_y+1)) = I` on all link states, forcing all eigenvalues at `v = -2` (`Q = 4`) onto the unit circle `|λ| = 1`.
+   - **Exact Single-Arc Sector `d = L_y` 2×2 Chebyshev Blocks (all `L_y ≥ 1`):**
+     - `singleArc_invariant_subspace`: Explicit Chebyshev invariance reducing the `d = L_y` transfer matrix to `2×2` blocks `M(v, c)`.
+     - `singleArc_beraha_eigenvalue_one`: Exact Beraha crossing `λ = 1` at `v = -c` (`blockCharPoly (-c) c 1 = 0`).
+     - `singleArc_discriminant`, `singleArc_neg_ray_nonpos_disc`, `singleArc_neg_ray_modulus`, `singleArc_sub_unit_on_interval`: Negative-ray conjugate pairing with `|λ|^2 = (1+v)^2` on `v ≤ -2` and strict Schur–Cohn sub-unit modulus `|λ| < 1` on `(-2, -c)`.
+   - **Exact Amplitudes `κ^(d)(Q)`, Complete `L_y = 1` Degeneracy, & Gershgorin Disks:**
+     - `kappa_eq_q_mul_kappaBar`, `kappaBar_even_root_two`, `kappaBar_mult3_roots`: Exact `Q`-divisibility and Beraha root vanishing at `Q = 2` (even `d`) and `Q = 1, 3` (`3 ∣ d`).
+     - `ly1_neg_ray_degenerate`: Complete `L_y = 1` negative-ray (`4 ≤ Q ≤ ∞`) conjugate degeneracy.
+     - `gershgorin_inclusion`: Abstract Gershgorin disk theorem over `C(R)` for any ordered commutative ring `R`, instantiated via Cauchy–Schwarz (`cpxBound_add`) without square roots.
+
+3. **Transparent Scope & Open Gaps:**
+   - This repository resolves Question (b) cleanly for `L_y = 5, 6` and establishes exact arbitrary-`L_y` theorems for `T = H^2`, `v = -2` periodicity/unit-modulus, the `d = L_y` sector, amplitude zeros, `L_y = 1`, and Gershgorin inclusion.
+   - The full global Chang–Shrock asymptotic region-count conjecture `N_reg(L_y) ≥ 2L_y` and arbitrary-`L_y` multi-sector eigenvalue dominance across all intermediate sectors `1 ≤ d < L_y` remain open.
+
+## Reproduction
+
+### Lean 4.36.0 Verification
+```bash
+elan run leanprover/lean4:v4.36.0 lean SelfDualPottsStrip.lean
+```
+
+### Pure-Stdlib Python Verification
+```bash
+python3 -u verify_all.py
+```
+Expected summary: 5 suites pass (`ALL CHECKS PASSED`), covering cell-module dimensions & `L_y = 2` Chang–Shrock formulas, integer `T(-2)^(2L_y+1) = I` and parity of `H(-2)^(2L_y+1)` for `L_y = 1..5`, `d = L_y` 2×2 Chebyshev blocks for `L_y = 1..6`, certified `Q < 0` crossings for `L_y = 5` (Gershgorin-certified) and `L_y = 6`, and `v > 0` Perron–Frobenius gaps / `v = -4` parity for `L_y = 1..5`.

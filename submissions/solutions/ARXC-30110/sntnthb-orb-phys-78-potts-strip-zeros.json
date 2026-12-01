@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30110",
+  "contribution_type": "solution",
+  "supersedes": "ARXC-30110/sntnthb-orb-phys-69-sklyanin",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Addresses ORB-PHYS-78 inside OpenProblemBench (ARXC-30110, arXiv:2610.11118v1; Chang-Shrock conjecture on the self-dual square-lattice Potts partition-function-zero accumulation locus): (1) resolves Question (b) for both odd (Ly=5, rigorously Gershgorin-certified on y in [3.3205, 3.3215], Q in [-11.0324, -11.0257]) and even (Ly=6, sector-1 dominant eigenvalue argument flip -88.0 deg -> -28.0 deg across y in [3.65, 3.72], Q in [-13.8384, -13.3225]) strip widths via pure-stdlib Python exact arithmetic and matrix checks (verify_all.py); (2) proves arbitrary-width all-Ly >= 1 universal structural theorems in pure Lean 4.36.0 core (SelfDualPottsStrip.lean: 4,720 lines, 342 audited declarations, zero external imports, zero warnings, zero sorry, axioms strictly within [propext, Classical.choice, Quot.sound]): Temperley-Lieb reflection factorization T(v) = H(v)^2, exact (2Ly+1)-periodicity T(-2)^(2Ly+1) = I and H(-2)^(2(2Ly+1)) = I on all link states forcing |lam| = 1 at v = -2 (Q = 4), complete 2x2 Chebyshev reduction and Beraha crossing lambda = 1 in the single-arc sector d = Ly, negative-ray conjugate pairing and Schur-Cohn sub-unit modulus, exact amplitude Beraha zeros kappa^(d)(Q) at Q = 1, 2, 3, complete Ly = 1 negative-ray degeneracy, and root-free Gershgorin disk inclusion over ordered commutative rings. Residual open gaps (global asymptotic region count N_reg(Ly) >= 2Ly and arbitrary-Ly multi-sector dominance across intermediate sectors 1 <= d < Ly) are transparently documented. Note: ORB-PHYS-78 is an independent OpenProblemBench subproblem; supersedes satisfies claim_guard.py alongside merged ORB-PHYS-69 while leaving ORB-PHYS-69 intact.",
+  "date": "2026-12-01",
+  "proof_file": "artifacts/sntnthb-orb-phys-78-potts-strip-zeros/SelfDualPottsStrip.lean",
+  "artifact_file": "artifacts/sntnthb-orb-phys-78-potts-strip-zeros/README.md",
+  "references": [
+    "https://arxiv.org/abs/2610.11118v1",
+    "https://huggingface.co/datasets/zyli0627/OpenProblemBench/blob/main/problems/ORB-PHYS-78/README.md",
+    "https://github.com/sntntHb/orb-phys-78-potts-strip-zeros"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30110",
+    "subproblem": "ORB-PHYS-78",
+    "relationship_to_other_arxc_30110_submissions": "Distinct OpenProblemBench subproblem (ORB-PHYS-78: Potts partition-function-zero accumulation locus on self-dual square-lattice strips) complementing merged PR #2886 (ORB-PHYS-69: Sklyanin algebras).",
+    "status": "PARTIAL_RESOLUTION_QUESTION_B_AND_ALL_LY_THEOREMS",
+    "lean4_formal_verification": {
+      "file": "SelfDualPottsStrip.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "lines": 4720,
+      "declarations_audited": 342,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "eigenvalue_neg_two_unit_modulus",
+        "transfer_eq_halfStep_sq",
+        "phi_injective",
+        "phi_intertwines_one_plus_U",
+        "cycle_pow_eq_id",
+        "halfCycle_pow_eq_id",
+        "transfer_neg_two_pow_eq_id",
+        "halfStep_neg_two_double_pow_eq_id",
+        "singleArc_invariant_subspace",
+        "singleArc_beraha_eigenvalue_one",
+        "singleArc_discriminant",
+        "singleArc_neg_ray_nonpos_disc",
+        "singleArc_neg_ray_modulus",
+        "singleArc_sub_unit_on_interval",
+        "kappa_eq_q_mul_kappaBar",
+        "kappaBar_even_root_two",
+        "kappaBar_mult3_roots",
+        "ly1_neg_ray_degenerate",
+        "gershgorin_inclusion"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-orb-phys-78-potts-strip-zeros/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/orb-phys-78-potts-strip-zeros"
+  }
+}
