@@ -1,4 +1,4 @@
-"""Replay both continuum shape bounds and the comparison, using exact arithmetic."""
+"""Replay the continuum shape, moment and reconstruction results, using exact arithmetic."""
 
 from fractions import Fraction as F
 import json
@@ -37,7 +37,15 @@ def replay():
     shared_upper=F(profiles['monotone']['peak'])
     require(max(L1,LR)<=shared_upper<=F('0.381990998347979759'),'shared upper bound failed')
     require(L1-U>F('0.00012798') and LR-U>F('0.00073614'),'strict separation or stability failed')
-    return {'oneTurn':{'certificates':one_leaves,'cover':one_cover,'controls':one_controls},
+    moment_bounds,=run('structure/moment_bound.py')
+    moment_controls,=run('structure/check_moments.py')
+    inverse_controls,=run('structure/inverse.py')
+    stability_controls,=run('structure/stability_controls.py')
+    require(moment_controls['balancedProfiles']==222 and inverse_controls['profileInversions']==2114,
+            'incomplete structural controls')
+    return {'structure':{'fourthMoment':moment_bounds,'momentControls':moment_controls,
+                         'inverseControls':inverse_controls,'stabilityConstants':stability_controls},
+            'oneTurn':{'certificates':one_leaves,'cover':one_cover,'controls':one_controls},
             'radial':{'lower':radial_lower,'controls':radial_controls},'sharedShapeUpper':profiles['monotone'],
             'comparison':{'haugland':profiles['haugland51'],'oneTurnGap':str(L1-U),'radialGap':str(LR-U)}}
 
