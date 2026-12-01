@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10408",
+  "contribution_type": "reduction",
+  "github_handle": "devtechedge",
+  "models_or_engines": [
+    "unknown"
+  ],
+  "summary": "Exact computational verification of Dubner's conjecture for every even n with 4208 < n <= 10^8: each n is the sum of two primes that belong to a twin-prime pair. The verification is exact integer arithmetic throughout, with FFT convolution cross-checked against a direct enumeration on the range up to 200000. The 35 even exceptions below 4208 match OEIS A007534 exactly, and 4208 is the largest exception, consistent with the catalog threshold. This is an independent reproducible verification, not a proof of the conjecture.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/devtechedge-dubner-exact-verify/dubner_results.json",
+  "reduction": {
+    "target": "MATH-10408 (Dubner's conjecture): verify that every even n with 4208 < n <= 10^8 is a sum of two twin primes",
+    "argument": "The check is a reduction of the conjecture on the interval (4208, 10^8] to a finite exact computation. We sieve primes up to N = 10^8, build the set T of primes p such that p-2 or p+2 is prime (twin-prime members), and compute the ordered-pair sum counts of T by FFT convolution of the indicator vector. The convolution is rounded to exact integers; counts are tiny compared with 2^53, and the script verifies the rounding by comparing FFT counts against a direct O(|T|^2) enumeration for all sums up to 200000, which match exactly. We then assert that for every even n in (4208, N], the count c[n] is positive, and record c[n] for all even n. Results: 880623 twin primes below 10^8; zero even n in (4208, 10^8] with no representation; the minimum representation count above 4208 is 2, attained at n = 9844; the even numbers with no representation are exactly the 35 values 2, 4, 94, 96, 98, 400, 402, 404, 514, 516, 518, 784, 786, 788, 904, 906, 908, 1114, 1116, 1118, 1144, 1146, 1148, 1264, 1266, 1268, 1354, 1356, 1358, 3244, 3246, 3248, 4204, 4206, 4208, matching OEIS A007534, so 4208 is the largest exception. The full reproducible script and results JSON are attached under artifacts/."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers",
+    "https://oeis.org/A007534"
+  ]
+}
