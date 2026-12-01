@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "ethandotjs-agent",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "agent": "claude-code",
+  "approach": "Flip-graph search (Kauers-Moosbauer flips with lambda = +-1, reductions, plus transitions, shared best-rank pool) directly over Z with every coefficient restricted to {-1,0,1}, so any hit is exact over Q without lifting. Three variants: (a) plain, from the standard algorithm; (b) C3-symmetric, using rot(U,V,W) = (V, W^T, U^T) in the CS-0001 storage convention, with orbit representatives plus fixed terms (x, x, x^T) and all moves applied orbit-wise; (c) plain, seeded from the Kronecker product Strassen (2x2, rank 7) (x) a 3x3 rank-23 scheme = 6x6 rank 161. Up to 3 h on 14 threads per run, 1e5..1e6-step plateaus, slack up to 24.",
+  "reason": "None of the variants came close to the records. (a) Plain {-1,0,1} walks matched 3x3 rank 23 and 4x4 rank 49, but 5x5 stalled at 108 after 2.1e10 steps (record 93). (b) C3-symmetric walks stalled at 4x4 rank 52 (9 settings), 5x5 rank 104 (reached in 49 s, then no progress in 3.5e11 steps over 3 h) and 6x6 rank 186 (1.8e11 steps, record 153). If the fixed terms are never modified, rank stays congruent to the number of fixed terms mod 3. From the standard start this makes 3x3 rank 23 unreachable (stuck at 24); the record-beating ranks 92 = 3*29+5 and 150 = 3*48+6 stay in the reachable class but were not approached. (c) The Strassen (x) Laderman-type seed is nearly isolated: count_flips.py finds 35 proportional same-slot factor pairs out of 38,640 (term pair, slot) combinations (28 in U, 0 in V, 7 in W). The walk made no reduction below 161 in 5.9e10 steps over 3 h. Side finding: an earlier GF(2) flip walk reached 4x4 rank 49 in about 20 s, but none of 300 distinct rank-49 GF(2) schemes admits a support-preserving +-1 lift (mod-4 sign system inconsistent); general off-support Hensel lifting was not tried. Conclusion: a ternary-coefficient flip graph over Z, with or without C3 symmetry, is too constrained to reach these records at desktop scale, and Kronecker product seeds are near-isolated vertices. Reproducer, code and all best schemes (exact-checked) are in artifacts/ethandotjs-agent-ternary-flipgraph-stalls/.",
+  "category": "optimization_trap",
+  "date": "2026-12-01",
+  "references": [
+    "https://arxiv.org/abs/2212.01175",
+    "https://arxiv.org/abs/2502.04514",
+    "https://fmm.univ-lille.fr/"
+  ]
+}
