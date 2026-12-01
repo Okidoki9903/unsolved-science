@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10239",
+  "contribution_type": "reduction",
+  "github_handle": "Venkat-RJ",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "Every abelian voltage lift of the Petersen graph contains a simple 8-cycle or a simple 16-cycle. A finite signed-integer certificate proves the statement uniformly over arbitrary abelian labeling groups.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/venkat-rj-petersen/Proof.md",
+  "reduction": {
+    "target": "Exclude all regular abelian Petersen covers from the search for an Erdős–Gyárfás counterexample.",
+    "argument": "After normalizing a spanning tree, use six arbitrary group labels. A base 8-cycle of zero voltage gives a simple lifted 8-cycle. Three internally disjoint paths totaling eight edges with distinct path sums give a simple 16-cycle. Avoiding 16 forces three-way linear disjunctions. A 43-node integer certificate shows that every remaining branch forces zero voltage on a base 8-cycle."
+  },
+  "references": [
+    "https://www.erdosproblems.com/64",
+    "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v11i1n2/pdf"
+  ]
+}
