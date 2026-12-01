@@ -1,4 +1,4 @@
-# ARXC-30104, partial result: the three conditions are necessary for the Petersen graph
+# ARXC-30104, partial result: the three conditions of section 3.A are necessary (Petersen graph, and every Moore graph of diameter 2 and degree at least 7)
 
 **Scope.** This entry bundles several questions of C. E. Frasser, arXiv 2202.10663. This submission settles the following and nothing else (items 1 and 2: 30 November 2026; item 3 added on 1 December 2026):
 
@@ -7,12 +7,15 @@
    **Proved in Lean 4** (`Necessity.lean`, theorem `GeodeticPetersen.necessity`) and by a human-readable proof without computation.
 2. **Question 3.B.1 (labelled count).** The number of labelled geodetic subdivisions of the Petersen graph of diameter d is C(d+3,5). Human-readable proof without computation; **not in Lean**.
 
-3. **Section 3.A, second statement, Hoffman-Singleton case (necessity).** If a graph homeomorphic to the Hoffman-Singleton graph is geodetic, then all its segments have one common odd length; in particular the three conditions hold.
-   **Computer-assisted, not in Lean**: 28 unsatisfiable formulas with LRAT certificates, checked by `lrat-check` and by the formally verified `cake_lpr`, plus human lemmas. Proof, script and log:
-   <https://github.com/mrigankswork/geodetic-petersen-necessity/tree/main/hoffman-singleton>
-   (commit 7cca5b4; a GitHub Actions run there repeats all 28 steps). That the lengths *satisfying the conditions* are uniform and odd was shown earlier in pull request #2124 (NOELOO6); new is that the conditions are necessary.
+3. **Section 3.A, second statement (necessity), every Moore graph of diameter 2 and degree k >= 7.** If a graph homeomorphic to such a graph (Hoffman-Singleton; degree 57 if it exists) is geodetic, then all its segments have one common odd length; in particular the
+   three conditions hold. **Two-page human proof without computation, and Lean 4** (`GeodeticMoore.uniform`, `GeodeticMoore.necessity`, axioms `propext`, `Classical.choice`, `Quot.sound`; built and replayed by GitHub Actions):
+   <https://github.com/mrigankswork/geodetic-petersen-necessity/tree/main/moore-diameter-two>
+   For Hoffman-Singleton there is also an independent computer-assisted proof (28 LRAT certificates, `lrat-check` and `cake_lpr`): <https://github.com/mrigankswork/geodetic-petersen-necessity/tree/main/hoffman-singleton>.
+   That the Hoffman-Singleton lengths *satisfying the conditions* are uniform and odd was shown earlier in pull request #2124 (NOELOO6); new is that the conditions are necessary. No code for this item is added to this repository.
 
-**Not settled here:** the hypothetical Moore graph of degree 57, isomorphism classes, and every other question of the paper.
+With K4 (Theorem 2 of Frasser and Vostrov, after Stemple; not re-proved) and the known non-existence of other Moore graphs of degree at least 3 except K_n, n >= 5 (Hoffman and Singleton; Damerell; Bannai and Ito; cited), items 1 and 3 settle the necessity conjecture of section 3.A as stated there (k >= 3).
+
+**Not settled here:** whether a Moore graph of degree 57 exists (item 3 is conditional there), isomorphism classes, and every other question of the paper.
 
 Full texts, modular Lean files, independent Python checks and a continuous-integration run with a kernel replay: <https://github.com/mrigankswork/geodetic-petersen-necessity>
 ([necessity](https://github.com/mrigankswork/geodetic-petersen-necessity/blob/main/proofs/necessity.md), [count](https://github.com/mrigankswork/geodetic-petersen-necessity/blob/main/proofs/count.md)).
