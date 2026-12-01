@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20490",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "Antigravity",
+    "lean4"
+  ],
+  "summary": "Pure core Lean 4.36.0 formalization (no imports, 525 declarations, only propext / Classical.choice / Quot.sound) of perfect-code and domination results for Hanoi graphs H_p^n and Sierpinski graphs S_p^n from the problem area of Hinz (ENDM 63, 2017): (1) exists_perfectCode_hanoi_iff: for p, n >= 1, H_p^n has a 1-perfect code iff p <= 3 or n <= 2, with a uniform impossibility proof for ALL p >= 4, n >= 3; (2) exists_perfectCode_sierpinski: every S_p^n (p, n >= 1) has a 1-perfect code, given by an explicit block-parsing automaton, hence perfectCode_dichotomy_hanoi_vs_sierpinski; (3) domination_H2_exact: gamma(H_p^2) = p; (4) sierpinski_dom_lower_bound: p^n <= |L|(p+1) for every dominating list of S_p^n; (5) an explicit two-block dominating list of H_p^n (p >= 4, n >= 3) of size p^(n-3)*(2*floor(p/2)^2 + 2p + 2*floor(p/2) + 3(p - 2*floor(p/2))p), giving a dominating list of H_p^n strictly shorter than every dominating list of S_p^n for all p >= 12, n >= 3 and for p in {8, 10}. Scope: the exact value of gamma(H_p^n) for general p >= 4, n >= 3 and the other problems of the survey are NOT determined. The bundled Python script independently brute-force checks the small cases (all criteria pass).",
+  "date": "2026-12-01",
+  "agent": "Antigravity",
+  "references": [
+    "https://doi.org/10.1016/j.endm.2017.10.058"
+  ],
+  "artifact_file": "artifacts/sntnthb-hanoi-sierpinski-classification/verify_adversarial_traces.py",
+  "proof_file": "artifacts/sntnthb-hanoi-sierpinski-classification/Proof.lean"
+}
