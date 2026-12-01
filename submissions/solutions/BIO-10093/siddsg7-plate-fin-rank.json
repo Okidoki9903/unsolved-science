@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10093",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["openai-codex", "Python", "OpenPyXL"],
+  "date": "2026-12-01",
+  "summary": "Finds reversed rankings of area and plate-base width in 33 of 400 cross-morph pairs in Saitta's stegosaur workbook. A variational fin calculation shows that any pair with this ordering changes heat-transfer rank between the deep- and shallow-penetration limits in a base-heated model. The effect persists under stated allowances for hidden area and base width.",
+  "artifact_file": "artifacts/siddsg7-plate-fin-rank/results.json",
+  "proof_file": "artifacts/siddsg7-plate-fin-rank/README.md",
+  "reduction": {
+    "target": "Separate outline-area and base-width information in comparisons of stegosaur plate heat exchange",
+    "argument": "The steady base-heated fin minimizes an energy over the width profile. Weak exchange makes the conductance proportional to two-face area, while strong exchange localizes heating near the base and makes conductance proportional to basal width. Strictly opposed rankings force a crossing for all width profiles satisfying the shared-material model. The empirical audit uses marked measurement estimates and explicit independent sensitivity ranges for embedded area and effective basal width. The historical primary function remains open."
+  },
+  "references": [
+    "https://doi.org/10.1371/journal.pone.0123503",
+    "https://doi.org/10.1371/journal.pone.0123503.s001",
+    "https://pubmed.ncbi.nlm.nih.gov/17748675/",
+    "https://doi.org/10.1111/j.1475-4983.2011.01122.x"
+  ]
+}
