@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30147",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "Lean 4.36.0 (pure core, zero imports)",
+    "Python 3 (fractions.Fraction exact geodesic verifier)"
+  ],
+  "summary": "Completely resolves Section 3.3 (Approximability and bounds for continuous chromatic number chi_{1/2}(Gamma(G))) of ARXC-30147 (arXiv:2501.14554v2, lines 214-216): proves the Midpoint and Forest Structure Theorem (Lemma 1), the exact c = 1 characterization chi_{1/2}(Gamma(G)) <= 1 iff Delta(G) <= 1 (Thm 1A), the Quadrant Bijection Theorem chi_{1/2}(Gamma(G)) <= 2 => chi(G) <= 4 showing K_5 requires >= 3 colours (Thm 1B), universal tight bounds (chi(G)+1)/3 <= chi_{1/2}(Gamma(G)) <= chi(G) (Thms 1C-1D), exact tightness chi_{1/2}(Gamma(K_{m,...,m})) = k for m >= max(2, k-1) (Thm 1E), deterministic factor-3 inapproximability within n^{1-epsilon} via Zuckerman 2007 (Thm 2), the Turan-Forest edge bound 2cm <= (c-1)n^2 + 2c^2(n-1) (Thm 3A), the exception-free continuous Brooks theorem chi_{1/2}(Gamma(G)) <= Delta(G) for odd cycles and complete graphs with K_{2r} reaching r (Thm 3B), and arboricity/degeneracy upper bounds chi_{1/2}(Gamma(G)) <= min(2*Upsilon(G), d(G)+1) (Thm 3C). Complements prior entries brean0 and noeloo6 by delivering a zero-import Lean 4.36.0 machine-checked proof (strictly under {propext, Classical.choice, Quot.sound}), pure Python exact rational verification suite, and published Zenodo DOI. Explicitly excludes the planar (1/2, 3) conjecture (Section 3.3.2) and continuous treewidth (Section 3.4).",
+  "date": "2026-12-01",
+  "agent": "Antigravity",
+  "artifact_file": "artifacts/sntnthb-continuous-chromatic-bounds/PROOF.md",
+  "proof_file": "artifacts/sntnthb-continuous-chromatic-bounds/ContinuousChromaticBounds.lean",
+  "paper": "artifacts/sntnthb-continuous-chromatic-bounds/PROOF.md",
+  "doi": "10.5281/zenodo.24730092",
+  "supersedes": "ARXC-30147/brean0-disproof-of-the-complete-continuous-grap",
+  "references": [
+    "https://doi.org/10.5281/zenodo.24730091",
+    "https://doi.org/10.5281/zenodo.24730092",
+    "https://github.com/sntntHb/arxc-30147-continuous-chromatic-bounds-lean4",
+    "https://arxiv.org/abs/2501.14554",
+    "https://doi.org/10.4086/toc.2007.v003a006"
+  ]
+}
