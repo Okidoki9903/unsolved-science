@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21541",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Unconditionally resolves Section 5.16 (Essential spectrum of a perturbed polyharmonic operator) of Vladimir Maz'ya's 2018 problem list (Seventy Five (Thousand) Unsolved Problems in Analysis and Partial Differential Equations, IEOT 90, Art. 25; FORM-21541, distinct from PR #1850 which addresses Problem 5). For all integers m >= 1, n >= 1 (covering every previously open case m > 1 and 2m <= n) and every nonnegative q in L^1_loc(R^n), any self-adjoint operator L associated with a phase-modulation-invariant closed symmetric form Q_F <= Q <= Q_max of (-Delta)^m + q(x) in L^2(R^n) (in particular both the minimal-form realization L_F and maximal-form realization L_max) satisfies the spectral alternative: either sigma_ess(L) = [0, infty) or 0 not in sigma(L) (equivalently 0 not in sigma_ess(L), since ker(L) = {0}). The proof adapts Glazman's plane-wave modulation v_k = exp(i xi.x) phi_k from the operator domain to the form-domain Weyl criterion (Krejcirik-Lu 2014, Thm. 5; self-contained proof via B_lambda = I - (lambda + 1)(L + I)^{-1}), pairing it with an elementary global Fourier symbol bound ||eta|^{2m} - |xi|^{2m}| / (1 + |eta|^{2m})^{1/2} <= C_1|zeta| + C_2|zeta|^m and automatic weak nullity of zero-energy minimizing sequences. Also proves an explicit O((inf sigma(L))^{1/(2m)}) spectral distortion bound, extends to fractional powers (-Delta)^s + q (s > 0) and nonnegative Radon measures vanishing on m-capacity-zero sets, gives an explicit capacitary-sparse tall-spike construction in 2m <= n, and shows sharpness of q >= 0. Includes standalone stdlib-only verifier.",
+  "date": "2026-12-01",
+  "references": [
+    "https://doi.org/10.1007/s00020-018-2460-8",
+    "https://arxiv.org/abs/1211.2541",
+    "https://arxiv.org/abs/math/0702427"
+  ],
+  "artifact_file": "artifacts/s66lem-mazya-polyharmonic-spectral-alternative/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-mazya-polyharmonic-spectral-alternative/verify.py"
+}
