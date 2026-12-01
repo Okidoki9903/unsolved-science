@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20499",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Serre's Problem #4: is there a non-trivial smooth compressible Euler solution on all of time with finite mass and energy in odd dimension?",
+  "spec_issue": {
+    "loophole": "The catalog entry names only the paper title and no mathematical statement. The paper poses five separate problems; Problem #4 (Section 4) is a sharp yes/no existence question that the catalog text does not capture.",
+    "proposed_fix": "Following Problem #4 in Section 4, decide whether the compressible Euler system (isentropic or non-isentropic gas) in odd space dimension d has a non-trivial classical solution defined for every real time t, forward and backward, with finite total mass and energy. Success is either a construction whose smoothness and finite mass and energy are verified on the whole time line, or a non-existence proof in a stated regularity class such as the H^s, s > 1 + d/2, setting used in that section. The forward-global classical solutions recalled in Section 4 (small initial density, initial entropy close to a constant, initial velocity close to x -> Ax with the spectrum of A disjoint from (-inf, 0]; Grassin's version assumes only that the Jacobian of the initial velocity has no non-positive eigenvalue, uniformly in x) do not answer the question, because the excerpt asserts them only for the forward Cauchy problem, t >= 0, while an entire solution must be smooth for all negative times as well. Solutions in even space dimension, or without finite mass and energy, are outside Problem #4."
+  },
+  "artifact_file": "artifacts/davegoldblatt-serre-eternal-euler-odd-dimension/source_check.py",
+  "references": [
+    "https://doi.org/10.4310/maa.2013.v20.n2.a6",
+    "https://www.intlpress.com/site/pub/files/_fulltext/journals/maa/2013/0020/0002/MAA-2013-0020-0002-a006.pdf"
+  ]
+}
