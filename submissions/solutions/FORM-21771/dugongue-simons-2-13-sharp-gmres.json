@@ -1,0 +1,22 @@
+{
+    "schema_version":  "1.0",
+    "problem_id":  "FORM-21771",
+    "contribution_type":  "reduction",
+    "github_handle":  "Dugongue",
+    "models_or_engines":  [
+                              "Codex",
+                              "Lean"
+                          ],
+    "summary":  "Constructs a nonsymmetric preconditioned model with m spectral clusters and reduces its sharp worst-case m-step GMRES halving threshold to a reference-matrix annihilation estimate and a dual norm bound on the final spatial slice.",
+    "date":  "2026-12-01",
+    "artifact_file":  "artifacts/dugongue-simons-2-13-sharp-gmres/03-simons-gmres.md",
+    "reduction":  {
+                      "target":  "Simons Workshop Problem 2.13 for the coupled upwind model in the write-up",
+                      "argument":  "An annihilating polynomial for the zero-width reference matrix gives a small polynomial of the preconditioned matrix. A dual vector on an invariant spatial slice certifies the matching lower bound. Removing the coupling preserves the spectrum and gives a one-step halving estimate."
+                  },
+    "references":  [
+                       "https://arxiv.org/html/2602.05394v3#S2.Thmproblem13",
+                       "https://github.com/Dugongue/MathProofs/blob/3a6bdbfd34b4dfbd5a454362ace9d0be35626c8f/UnsolvedScienceProofTargets/03-simons-gmres.md",
+                       "https://github.com/Dugongue/MathProofs/blob/3a6bdbfd34b4dfbd5a454362ace9d0be35626c8f/UnsolvedScienceProofTargets/SimonsGMRES.lean"
+                   ]
+}
