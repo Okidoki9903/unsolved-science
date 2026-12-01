@@ -106,3 +106,15 @@ So **a set of r ≥ D − 1 consecutive integers lies in L iff its least element
 case of Schur's bound. Beating D² − D + 1 with d = 2 therefore needs A1 non-nilpotent or A2 of rank ≥ 2. The
 searches in the README, which allow arbitrary 0/1 or {−1, 0, 1} entries, found nothing above D² − D + 1 in those
 wider classes either.
+
+## Remark (Question 4, PEPS). A normal PEPS with injectivity index D² − D + 1
+
+Take the PEPS tensor that acts as our MPS tensor A on the horizontal bonds (dimension D) and is trivial on the
+vertical bonds (dimension 1). The maximum bond dimension is therefore D. For an n × n region R, the boundary space
+consists of the left and right horizontal bonds of each row, and Γ_R = ⊗_{rows} Γ_row^{(n)}, where Γ_row^{(n)} is the
+n-site MPS map of A. A tensor product of linear maps is injective iff every factor is. So Γ_R is injective iff
+n ≥ i(A) = D² − D + 1 (Theorem 1), and this PEPS is normal with injectivity index exactly D² − D + 1.
+
+This is a lower bound for Question 4 only under the convention "bond dimension = maximum bond dimension". If all
+bonds are required to have dimension exactly D, padding the vertical bonds destroys injectivity, and the remark
+does not apply.
