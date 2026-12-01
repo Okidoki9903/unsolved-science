@@ -295,10 +295,12 @@ def best_box(gc, bc, mu, L, h, rho, normcap=100):
     return best, num["s"]
 
 
-def verify_box_corners(cert, gc, bc, wg, wb, mu, L, h):
+def verify_box_corners(cert, gc, bc, wg, wb, mu, L, h, corners=None):
     """Sharper box test. R(u,v) = R_aff(u,v) + R_hi(u,v) with R_aff affine. Let delta = sum_{i+j>=2} ||C_ij||_F wg^i wb^j.
     If -R_aff(corner) - delta*I is PSD at all 4 corners (exact), then by convexity -R_aff(u,v) - delta*I is PSD on the box,
-    and since ||R_hi(u,v)||_2 <= delta there, -R(u,v) is PSD on the whole box."""
+    and since ||R_hi(u,v)||_2 <= delta there, -R(u,v) is PSD on the whole box.
+    corners: optional list of vertices (gamma, beta) of a convex polygon contained in the box |u| <= wg, |v| <= wb;
+    the affine part is then checked at those vertices instead, and the conclusion holds on that polygon."""
     gc, bc, wg, wb, mu, L = map(Fr, (gc, bc, wg, wb, mu, L))
     if not (bc - wb > 0 or bc + wb < 0):
         return False, {"beta != 0 on box": False}
@@ -316,8 +318,11 @@ def verify_box_corners(cert, gc, bc, wg, wb, mu, L, h):
         delta = sum((frob_upper([Q[p][q].get(m, Fr(0)) for p in idx for q in idx]) * wg ** m[0] * wb ** m[1]
                      for m in mons if m[0] + m[1] >= 2), Fr(0))
         ok_c = True
-        for su, sv in itertools.product((-1, 1), repeat=2):
-            u, v = su * wg, sv * wb
+        uvs = ([(su * wg, sv * wb) for su, sv in itertools.product((-1, 1), repeat=2)] if corners is None
+               else [(Fr(g) - gc, Fr(b) - bc) for g, b in corners])
+        if corners is not None and not all(abs(u) <= wg and abs(v) <= wb for u, v in uvs):
+            return False, {"polygon inside bounding box": False}
+        for u, v in uvs:
             M = [[-(Q[p][q].get((0, 0), Fr(0)) + Q[p][q].get((1, 0), Fr(0)) * u + Q[p][q].get((0, 1), Fr(0)) * v)
                   - (delta if p == q else 0) for q in idx] for p in idx]
             ok_c &= H.psd_exact(M)
@@ -345,11 +350,12 @@ def best_box_corners(gc, bc, mu, L, h, rho, normcap=100):
     return best, num["s"]
 
 
-def robust_cert(gc, bc, w, mu, L, h, rho, normcap=100):
+def robust_cert(gc, bc, w, mu, L, h, rho, normcap=100, corners=None):
     """SDP whose certificate must work at the 4 corners of the box (gc +- w, bc +- w) simultaneously."""
     import cvxpy as cp
     import numpy as np
-    corners = [(Fr(gc) + su * Fr(w), Fr(bc) + sv * Fr(w)) for su in (-1, 1) for sv in (-1, 1)]
+    if corners is None:
+        corners = [(Fr(gc) + su * Fr(w), Fr(bc) + sv * Fr(w)) for su in (-1, 1) for sv in (-1, 1)]
     h_ = h
     ns = 2 * (h_ + 1)
     P = cp.Variable((ns, ns), symmetric=True); l = cp.Variable(h_ + 1)

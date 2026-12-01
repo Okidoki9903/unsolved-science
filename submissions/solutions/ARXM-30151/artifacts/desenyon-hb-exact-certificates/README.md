@@ -158,6 +158,62 @@ boxes**, with half-widths 1/4096 to 1/128 (h = 2, 3) and a total area of about 1
 failures. Each box is an open set of parameters on which heavy-ball provably converges linearly with one fixed
 history-h V. These open sets lie along the boundary region that the one-step family leaves blank.
 
+## Result 7: exact region classification of the parameter triangle (κ = 0.01)
+
+The results above certify grid **points**. `hb_cells.py` certifies whole **cells**.
+
+*Coordinates.* Write γ = 2t(1 + β). Then the stability triangle of HB on quadratics,
+{0 < β < 1, 0 < γ < 2(1 + β)}, becomes the unit square in (t, β). Its (γ, β)-area is 3.
+- A rectangle [t₀, t₁] × [b₀, b₁] maps to a convex trapezoid with the 4 vertices (2t(1 + b), b).
+- The trapezoid's (γ, β)-area is exactly (t₁ − t₀)(b₁ − b₀)(2 + b₀ + b₁).
+
+*Cycle cells.* For a fixed 1D cycle X, the forced gradients are g = M(β)X/γ. Multiplying the 1D interpolation
+constraints μd ≤ Δg ≤ Ld by γ makes them **linear in (γ, β)**, and the sorted order of the x's does not depend on
+the parameters. So the set of (γ, β) at which X is a cycle is a convex polygon. If X is a cycle at the 4 trapezoid
+vertices, it is a cycle on the whole cell: heavy-ball does not converge anywhere in the cell.
+
+*Convergence cells.* One history-h Lyapunov certificate is valid on the whole trapezoid, by the test of Result 6:
+- the affine part is checked by exact LDLᵀ at the 4 trapezoid vertices (convexity);
+- the degree-≥2 part is bounded by exact Frobenius norms over a box that contains the trapezoid.
+
+The certificates use h = 1 or 2 and ρ = 9999/10000. Their multipliers are stored with small denominators: they are
+rounded, and the linear equalities are then restored exactly by re-solving a few pivot unknowns (`compact_cert`).
+
+*Run.* `run_cells.py` covers the 49 × 49 grid cells of `map50.json` with an adaptive quadtree up to depth 3, and
+`refine_cells.py` adds 2 more levels on the unresolved cells. The covered square is
+[1/100, 99/100]² in (t, β), which is 96.04% of the triangle.
+
+**Theorem (exact, `cells_k001_ng50.json.gz`, `python3 verify_cells.py cells_k001_ng50.json.gz`).**
+For μ/L = 1/100, the covered square is tiled by 19,205 pairwise disjoint certified cells plus an open remainder.
+As exact fractions of the triangle's (γ, β)-area:
+
+| | fraction of triangle | exact (γ, β)-area |
+|---|---|---|
+| heavy-ball converges linearly (one fixed history-h V per cell, 16,113 cells) | **63.39%** | 7789405569/4096000000 |
+| heavy-ball has a cycle, so it does not converge (one fixed 1D cycle per cell, 3,092 cells) | **32.12%** | 123340009/128000000 |
+| unresolved | 0.53% | 65109343/4096000000 |
+| outside the covered square (the edges t → 0, t → 1, β → 0, β → 1) | 3.96% | |
+
+The verifier checks the following, all in pure Python with exact rationals:
+- every cell certificate;
+- that the cells are pairwise disjoint and lie inside the covered square;
+- every area.
+
+It rejects a swapped cycle, a zeroed multiplier and a duplicated (overlapping) cell. Re-verification takes about
+3 minutes.
+
+The unresolved 0.53% has two parts:
+- the band along the convergence/cycle boundary curve, where each side's margin goes to 0;
+- a thin strip at small step size (t ≤ 0.03, β ≥ 0.84), where convergence is slow and the higher-order bound
+  nearly cancels the SDP margin.
+
+Refining from depth 3 to depth 5 reduced the unresolved area from 1.39% to 0.53% of the triangle.
+
+So, on 95.5% of the stability triangle at κ = 0.01, every parameter pair is certified to either converge linearly
+or cycle, and this holds on open regions, not only at sampled points. No region where neither happens has been
+found. This is the region-level version of the dichotomy conjecture below. It is not a proof of that conjecture:
+the boundary band and the edges are not covered.
+
 ## Conjecture suggested by the data (not proved)
 
 **Dichotomy conjecture.** For heavy-ball on F_{μ,L}, every parameter pair (γ, β) off the convergence/cycle boundary
@@ -185,6 +241,7 @@ python3 test_interp.py                          # interpolation inequality regre
 python3 verify_map.py map50.json 1/100          # all map certificates (pure Python)
 python3 verify_farkas.py farkas_324_125_11_25.json
 python3 verify_nocycle_nd.py nocycle_nd_324_125_11_25.json
+python3 verify_cells.py cells_k001_ng50.json.gz  # region classification (~3 min)
 pip install numpy scipy cvxpy                   # only for the searches:
 python3 run_map.py 1/100 50 map50.json && python3 resolve_none.py 24
 ```
