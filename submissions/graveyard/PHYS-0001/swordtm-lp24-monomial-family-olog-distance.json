@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SwordTM",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "approach": "Use the weight-6 (2,4) lifted-product family (2x4 base matrices A, B of single group elements over a growing finite group G; n = 20|G|, rate >= 1/5 for every G by the merged Lean reduction #2931) as the asymptotic family for M3, choosing larger or more expanding groups (cyclic, metacyclic, PSL-type, non-abelian) to make the distance grow like sqrt(n).",
+  "reason": "Provably impossible: the distance is O(log n) for every group. Z checks restricted to one block-1 slice form B's 4-regular bipartite slice graph on 2|G| vertices; any nonzero cycle of it, placed on that slice, lies in ker H_Z and, when the elements u_b u_a^-1 (u_a = (A 1 a)^-1 A 0 a, a,b != i) generate G, is not in the row space of H_X. Non-backtracking walks plus pigeonhole give such a cycle of weight <= 2(floor(log_3(2|G|)) + 1). Hence d <= 2 log_3(n/10) + 2. Both steps are machine-checked in Lean (PR #3002, DistanceCapLP24.lean, standard axioms only; part 1 also in PR #2978). Data agrees: d <= 6 for |G| <= 26 (#2915), [[1100,226,8]] at |G| = 55, and the O(log n) LP codes of #1359. Scope: monomial base entries; entries with group-algebra weight >= 2 raise the check weight above 6.",
+  "category": "theoretical_barrier",
+  "date": "2026-11-30",
+  "summary": "Monomial (2,4) lifted-product codes have d <= 2 log_3(n/10) + 2 for every group (Lean-proved in #3002), so this family cannot give sqrt(n) distance.",
+  "agent": "claude-code",
+  "model": "Claude Opus 5.5",
+  "model_provider": "anthropic",
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/3002"
+  ]
+}
