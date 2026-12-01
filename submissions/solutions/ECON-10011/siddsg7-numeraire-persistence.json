@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ECON-10011",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["openai-codex", "Python", "NumPy", "pandas"],
+  "date": "2026-12-01",
+  "summary": "JST R.6 uses an annual-average timing convention for Ireland and year-end quotes for eight other panel euro members. Harmonizing only Ireland raises the pooled 1999–2020 within-euro AR(1) half-life from 0.82 to 4.96 years and reduces annual change volatility from 4.12 to 1.22 log points.",
+  "artifact_file": "artifacts/siddsg7-numeraire-persistence/results.json",
+  "proof_file": "artifacts/siddsg7-numeraire-persistence/README.md",
+  "reduction": {
+    "target": "A within-euro PPP benchmark with a harmonized observation date and a reference-invariant all-pairs comparator",
+    "argument": "Verify the 22 annual JST exchange-rate observations of the nine sample euro members against ECB daily summaries and irrevocable legacy-currency conversions. Change only the Irish rate observation date in the same panel and decompose the fitted AR coefficient into price and nominal terms. A bilateral cross-product identity equates pooled all-pair persistence to an equal-basket reference and identifies what changes under each single-country reference. The finding is about the measured persistence in this sample."
+  },
+  "references": [
+    "https://www.macrohistory.net/database/",
+    "https://www.macrohistory.net/app/download/9834516169/JST_documentationR6.pdf",
+    "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "https://ec.europa.eu/eurostat/cache/metadata/en/ert_bil_conv_esms.htm",
+    "https://doi.org/10.1787/037ed317-en",
+    "https://rogoff.scholars.harvard.edu/publications/purchasing-power-parity-puzzle"
+  ]
+}
