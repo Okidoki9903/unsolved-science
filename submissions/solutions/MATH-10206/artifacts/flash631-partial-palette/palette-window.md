@@ -31,3 +31,5 @@ After Bob's $t$-th move, $2+2t$ vertices have been colored in either starting co
 ## Finite checks
 
 Run `python -B verify_polynomial.py --json`. The standalone checker constructs the graph independently at $s=1,2,3$, checks both prefixes, and verifies every requested higher-palette strategy. Its upper cases group Alice's actions by role, type and named color, with an overapproximation of legal actions where omitted exterior assignments could forbid a move. It checks all represented strategy transitions and literal local replies. These counts describe strategy verification. A separate optimized minimax run on the common 17-vertex graph agreed at both palettes for both prefixes. Hostile controls exercised trigger supply, new names, and a uniform list loss that immediately blocks the blank anchor $b$.
+
+The general proof is also available in [Interval.lean](Interval.lean). Its vertex enumeration, legal histories, and ordinary alternating-game theorem are named `vertexCount`, `histories`, and `ordinaryInterval` in the `PaletteGap` namespace. The theorem quantifies over all interval widths.

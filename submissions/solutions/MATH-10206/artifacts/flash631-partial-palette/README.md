@@ -56,11 +56,12 @@ Borowiecki and Sidorowicz treated the two-color implication from the empty board
 
 ## Reproduce the checks
 
-`PartialFloor.lean` proves the one- and two-color implications for arbitrary finite simple graphs. `ThreeToFour.lean` checks the shared prefix and computes both winners for the ten-vertex graph from the adjacency list and legal named moves. Both files import only Lean's standard library. From the repository root, run each file through the pinned kernel checker.
+`PartialFloor.lean` proves the one- and two-color implications for arbitrary finite simple graphs. `ThreeToFour.lean` checks the shared prefix and computes both winners for the ten-vertex graph from the adjacency list and legal named moves. The general interval theorem is formalized in [Interval.lean](Interval.lean). Its theorem PaletteGap.ordinaryInterval checks both players' outcomes for every width, from the two legal named openings on the same graph. The file also verifies the vertex count. All three files import only Lean's standard library. From the repository root, run each file through the pinned kernel checker.
 
 ```sh
 python tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10206/artifacts/flash631-partial-palette/PartialFloor.lean
 python tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10206/artifacts/flash631-partial-palette/ThreeToFour.lean
+python tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10206/artifacts/flash631-partial-palette/Interval.lean
 ```
 
 Run the following from the package directory with standard Python 3. The verifier reconstructs both edge sets and checks the literal precoloring histories from empty boards. It uses only the standard library.
