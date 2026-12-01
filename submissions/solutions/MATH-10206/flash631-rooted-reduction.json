@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10206",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": ["OpenAI Codex", "Lean 4.36.0", "Python 3", ".NET"],
+  "summary": "On odd-order graphs, a reversal after one prescribed first vertex exists if and only if an ordinary empty-board reversal exists. Three copies sharing the prescribed vertex give the constructive implication. At three colors a winning opening forces a restricted neighborhood. This excludes prescribed three-to-four reversals at roots with at most two nonneighbors on 11 and 13 vertices.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/flash631-rooted-reduction/README.md",
+  "paper": "artifacts/flash631-rooted-reduction/README.md",
+  "proof_file": "artifacts/flash631-rooted-reduction/Bouquet.lean",
+  "reduction": {
+    "target": "An odd-order graph with a single prescribed opening vertex that reverses between two palettes",
+    "argument": "Identify the roots of three copies of an odd-order graph. Alice can play her designated root and answer Bob in his copy with the smaller palette. With the larger palette Bob can ensure that the root is colored and start his rooted strategy in an untouched copy. Even outside parity lets him answer each outside move. Conversely, taking Alice's winning opening at the smaller palette gives a prescribed vertex. The graph construction is kernel checked. A separate neighborhood restriction and finite enumeration exclude high-degree roots for three versus four colors on orders 11 and 13. The general existence question remains open."
+  },
+  "references": ["https://arxiv.org/abs/2308.03528", "https://github.com/Okidoki9903/unsolved-science/pull/2684", "https://github.com/Okidoki9903/unsolved-science/pull/3685"]
+}
