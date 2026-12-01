@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10254",
+  "contribution_type": "spec_audit",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Codex CLI (gpt-6-luna)",
+    "Python 3.13"
+  ],
+  "agent": "Codex CLI",
+  "summary": "Spec audit of MATH-10254 (Zarankiewicz problem): the catalog statement gives an informal prose question ('how many edges can there be in a bipartite graph on a given number of vertices with no complete bipartite subgraphs of a given size?'), is severely misclassified under Optimization & Operations Research ('mathematics__optimization-operations-research') instead of Combinatorics & Extremal Graph Theory, and completely omits the formal mathematical formulation of the Zarankiewicz number z(m, n; s, t), the landmark Kővári–Sós–Turán (KST 1954) upper bound z(m, n; s, t) <= (s - 1)^{1/t} (n - t + 1) m^{1 - 1/t} + (t - 1)m, and known sharp constructions via finite projective planes (for t=2, 3). Backed by a reproducible Python script verifying the exact value z(3, 3; 2, 2) = 6 exhaustively across all 512 bipartite graphs and confirming sharpness of the KST bound.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "Four critical flaws leave MATH-10254 underspecified and miscategorized: (1) Misclassified taxonomy: catalog lists the problem under 'Formal Sciences > Mathematics > Optimization & Operations Research' (subfield 'mathematics__optimization-operations-research') rather than Combinatorics & Extremal Graph Theory. (2) Informal query without parameters or notation: fails to define the Zarankiewicz function z(m, n; s, t) (the maximum number of edges in a bipartite graph G = (A \\sqcup B, E) with |A| = m, |B| = n containing no complete bipartite subgraph K_{s, t} with s vertices in A and t vertices in B). (3) Omission of landmark KST theorem: fails to state the classical theorem of Tamás Kővári, Vera Sós, and Pál Turán (1954) establishing the universal upper bound z(m, n; s, t) <= (s - 1)^{1/t} (n - t + 1) m^{1 - 1/t} + (t - 1)m, which yields O(n^{2 - 1/t}) for m = n. (4) Missing sharpness boundary: fails to explain that while KST is known to be asymptotically sharp for t = 2 (via incidence graphs of finite projective planes PG(2, q)) and t = 3 (Brown 1966), determining the exact asymptotics of z(n, n; t, t) for general t >= 4 remains a premier open challenge in extremal combinatorics. Our companion Python script validates the exact value z(3, 3; 2, 2) = 6 against exhaustive enumeration and checks KST sharpness.",
+    "proposed_fix": "Reclassify MATH-10254 under 'Formal Sciences > Mathematics > Combinatorics & Discrete Mathematics' (Extremal Combinatorics), formulate the Zarankiewicz extremal function z(m, n; s, t) explicitly, state the Kővári–Sós–Turán bound, specify the asymptotic order for square bipartite graphs z(n, n; t, t) = Theta(n^{2 - 1/t}) for t in {2, 3}, and cite Kazimierz Zarankiewicz (Colloq. Math. 3:11–13, 1954) and T. Kővári, V. Sós, P. Turán (Colloq. Math. 3:50–57, 1954)."
+  },
+  "artifact_file": "artifacts/k-sandhu-spec-audit-zarankiewicz-problem/verify_zarankiewicz_problem.py",
+  "references": [
+    "https://eudml.org/doc/210214"
+  ]
+}
