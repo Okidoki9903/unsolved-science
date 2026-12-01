@@ -59,6 +59,12 @@ exactly D² − D + 1 and none went above it:
 | D = 3 | entries in {−1, 0, 1}, 150 s | 7 |
 | D = 4 | entries in {−1, 0, 1}, 150 s | 13 |
 
+**5. Exhaustive check beyond Theorem 3, D = 4.** A1 ranges over all 64 strictly upper-triangular 0/1 matrices
+(nilpotent) and A2 over **all** 65,536 0/1 matrices (any rank), about 4.2M pairs, screened exactly over GF(p) with
+two primes (`search_d4_nilA1_anyA2.py`). The maximum injectivity index is **13 = D² − D + 1**, confirmed exactly over
+Q for a maximizer. So, within 0/1 matrices at D = 4, an A2 of rank ≥ 2 does not beat the rank-one optimum of
+Theorem 3 when A1 is nilpotent.
+
 This suggests a sharper **conjecture for d = 2: the optimal injectivity index is exactly D² − D + 1**, at least for
 small D. It is supported only by these searches and the exhaustive D = 3 result.
 
@@ -115,6 +121,7 @@ only the classical value over the same witness search.
 | `injidx_modp.py` | exact GF(p) screening; exhaustive D = 3 search |
 | `injidx_d4.py` | D = 4 search (A2 a matrix unit) |
 | `family.py`, `family_exact.py` | the family and its exact verification |
+| `search_d4_nilA1_anyA2.py` | exhaustive D = 4 search, nilpotent A1 with any A2 |
 | `climb.py`, `climb_signed.py` | heuristic hill-climbing searches |
 | `verify_primitivity.py` | exact primitivity index (witness lower bound by channel iteration, plus p ≤ i) |
 | `exact_primitivity.py`, `witness_check.py` | rank-one-in-complement criterion; witness extraction |
