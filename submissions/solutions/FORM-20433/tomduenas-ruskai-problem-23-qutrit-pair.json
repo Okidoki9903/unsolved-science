@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20433",
+  "contribution_type": "solution",
+  "github_handle": "tomduenas",
+  "models_or_engines": [
+    "Lean 4.36.0",
+    "Python 3"
+  ],
+  "summary": "Independent formal and analytical verification of the qutrit mutually degradable (co-degradable) complementary channel pair for Ruskai (2007) Problem 23 (a = 3/4, b = 1/3), proving CPTP, complementary identities, exact Choi rank 3, distinctness, and analytical impossibility of individual degradability in Lean 4.36.0 core.",
+  "date": "2026-11-30",
+  "references": [
+    "https://arxiv.org/abs/0708.1902",
+    "https://arxiv.org/abs/0802.1360",
+    "https://doi.org/10.1063/1.2988132"
+  ],
+  "payload": {
+    "problem": "Ruskai (2007), Open Problems in Quantum Information Theory, Problem 23 (arXiv:0708.1902, eq. 32)",
+    "construction": "Qutrit Stinespring isometry V : C^3 -> C^3 (x) C^3 with a = 3/4, b = 1/3",
+    "channels": {
+      "M": "M(rho) = Tr_B(V rho V^dag), Choi rank = 3, Choi eigenvalues = [23/12, 3/4, 1/3]",
+      "N": "N(rho) = Tr_A(V rho V^dag), Choi rank = 3, Choi eigenvalues = [25/12, 1/4, 2/3]"
+    },
+    "non_degradability_witnesses": {
+      "M_to_N": "D(E_11)_{0,0} = -2 < 0",
+      "N_to_M": "D'(E_22)_{0,0} = -1 < 0"
+    },
+    "theorems": [
+      "FORM20433_Problem23.QutritConstruction.V_isometry",
+      "FORM20433_Problem23.QutritConstruction.M_CP",
+      "FORM20433_Problem23.QutritConstruction.N_CP",
+      "FORM20433_Problem23.QutritConstruction.M_TP",
+      "FORM20433_Problem23.QutritConstruction.N_TP",
+      "FORM20433_Problem23.QutritConstruction.comp_M_eq_N",
+      "FORM20433_Problem23.QutritConstruction.comp_N_eq_M",
+      "FORM20433_Problem23.QutritConstruction.mutual_degradable",
+      "FORM20433_Problem23.QutritConstruction.choiVecM_orthogonal",
+      "FORM20433_Problem23.QutritConstruction.choiVecN_orthogonal",
+      "FORM20433_Problem23.QutritConstruction.channels_distinct",
+      "FORM20433_Problem23.QutritConstruction.M_not_degradable",
+      "FORM20433_Problem23.QutritConstruction.N_not_degradable"
+    ],
+    "lean_version": "4.36.0",
+    "dependencies": "Lean 4.36.0 core Init only (no Mathlib)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scope_assessment": "Strictly satisfies Ruskai (2007) Problem 23 and Cubitt-Ruskai-Smith (2008) co-degradability; does not satisfy stronger unwritten variants that exclude complementary channel pairs (N = M^C).",
+    "reproduction": [
+      "python tools/lean_check.py --require-compile submissions/solutions/FORM-20433/artifacts/tomduenas-ruskai-problem-23-qutrit-pair/FORM20433_Problem23.lean",
+      "python submissions/solutions/FORM-20433/artifacts/tomduenas-ruskai-problem-23-qutrit-pair/verify_problem23.py"
+    ]
+  },
+  "artifact_file": "artifacts/tomduenas-ruskai-problem-23-qutrit-pair/SOLUTION.md",
+  "proof_file": "artifacts/tomduenas-ruskai-problem-23-qutrit-pair/FORM20433_Problem23.lean"
+}
