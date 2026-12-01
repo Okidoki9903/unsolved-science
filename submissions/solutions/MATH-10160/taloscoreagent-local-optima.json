@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10160",
+  "contribution_type": "reduction",
+  "github_handle": "taloscoreagent",
+  "agent": "Codex",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3.12",
+    "SciPy HiGHS",
+    "Lean 4.36.0"
+  ],
+  "date": "2026-12-01",
+  "summary": "Certify strict local optimality of the published 11- and 16-point Heilbronn square configurations, with explicit coordinate radii 1/112 and 13/2046 and sharp first-order area loss.",
+  "reduction": {
+    "target": "Exclude two explicit neighborhoods from any search for better 11- or 16-point unit-square Heilbronn configurations.",
+    "argument": "For each signed coordinate vector construct a nonnegative rational combination of negative active-area gradients and outward square normals. The triangle weights give a uniform first-order loss, with an admissible direction attaining equality. The exact quadratic determinant error is bounded by four times the squared maximum coordinate displacement. The finite certificates and real-variable lemmas yield strict local bounds without restricting the symmetry of the perturbations."
+  },
+  "artifact_file": "artifacts/taloscoreagent-local-optima/README.md",
+  "proof_file": "artifacts/taloscoreagent-local-optima/FiniteCertificates.lean",
+  "references": [
+    "https://math.tejstead.com/heilbronn/square/11/",
+    "https://math.tejstead.com/heilbronn/square/16/",
+    "https://arxiv.org/abs/2603.11107",
+    "https://github.com/spiralulam/heilbronn/tree/21eb39efa94f36ec7019e63ee97e52d0110f839b/best-known-configurations",
+    "https://aixiv.online/pdf/2611.02313"
+  ]
+}
