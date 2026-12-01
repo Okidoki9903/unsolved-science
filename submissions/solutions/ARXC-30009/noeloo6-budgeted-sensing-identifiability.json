@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30009",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an independent Python checker"
+  ],
+  "summary": "For adaptive exploration of noisy affine binary sensors, characterize identifiability at every per-specimen horizon, the latent affine gauge at unlimited horizon and the exact optimal finite-sample error at a sharp horizon threshold. An executable unlabelled active-sensing benchmark learns unknown channel identities, sign and bit positions, and transfers the frozen policy to three new tasks under a nine-read cap.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-budgeted-sensing-identifiability/README.md",
+  "proof_file": "artifacts/noeloo6-budgeted-sensing-identifiability/ExperimentLaw.lean",
+  "reduction": {
+    "target": "Equality of signed noisy zero-sum subset moments through the acquisition horizon",
+    "argument": "Walsh inversion gives all fixed-word output cylinders, which also give the probabilities of adaptive leaves. At the first informative horizon the sign experiment is equivalent to one noisy parity bit per specimen. Unlabelled anchor correlations select the actionable instrument settings."
+  },
+  "references": [
+    "https://arxiv.org/abs/2406.03845",
+    "https://arxiv.org/abs/2305.04190",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10670042/",
+    "https://github.com/Okidoki9903/unsolved-science/pull/698",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXC-30009/budgeted-sensing-identifiability",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46576081675"
+  ]
+}
