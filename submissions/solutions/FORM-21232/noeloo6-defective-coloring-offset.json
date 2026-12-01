@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21232",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an independent Python checker"
+  ],
+  "summary": "For every fixed defect k the sharp triangle-free Nordhaus–Gaddum sum eventually equals ceil((n+A_k)/(k+1)) with one computable offset. A bounded induced core padded with isolated vertices attains the whole tail. For odd girth at least (k+1)(k+2), k≥2, the star gives the exact maximum at every order, including for defect two and odd girth at least 13.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-defective-coloring-offset/README.md",
+  "proof_file": "artifacts/noeloo6-defective-coloring-offset/PackingOffset.lean",
+  "reduction": {
+    "target": "A maximum of the defective chromatic offset over triangle-free cores of explicitly bounded order depending only on the defect",
+    "argument": "The complement color number is exactly a ceiling after subtracting the optimum packing bonus of oversized classes. A graph improving on the star has bounded chromatic number and bounded path packing. Limit the attachment multiplicities outside a path cover while preserving every feasible coloring, then pad with isolated vertices."
+  },
+  "references": [
+    "https://www.m-hikari.com/imf-2010/37-40-2010/simanihurukIMF37-40-2010.pdf",
+    "https://doi.org/10.1016/j.disc.2010.08.013",
+    "https://github.com/Okidoki9903/unsolved-science/pull/982",
+    "https://ajc.maths.uq.edu.au/pdf/16/ocr-ajc-v16-p259.pdf",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21232/defective-coloring-offset",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46584419059"
+  ]
+}
