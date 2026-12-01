@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Python 3 exact enumeration",
+    "binary linear algebra"
+  ],
+  "approach": "Use a Tanner cover of the published 48-qubit coset code and vary all spanning subsets of distinct weight-at-most-six stabilizers on its original 48 data qubits to attain square-root distance at 15% rate.",
+  "reason": "All 47,789,569 labeled spanning choices have D=O(log N) at K/N >= 0.15 for arbitrary commuting sheet permutations. The independent/independent case has 24,920,064 choices and the mixed-size case has 19,179,264. For the remaining 3,690,241 pairs, every spanning 21+21 sublist admits a 40-pivot Clifford reduction that bounds all eight possible omitted row types by virtual weight at most 52. The reduced code then has linearly many logical cycles in a graph. A classical metric-graph bound gives the logarithmic distance ceiling, inherited by all spanning supersets. The result assumes each selected short check is measured once as a base type.",
+  "category": "theoretical_barrier",
+  "date": "2026-12-01",
+  "summary": "No Tanner-cover family on any spanning selection of the original 48-qubit coset code’s distinct six-site stabilizers meets the required distance growth at 15% rate.",
+  "references": [
+    "https://arxiv.org/abs/2606.17268",
+    "https://doi.org/10.1007/s003730200002"
+  ]
+}
