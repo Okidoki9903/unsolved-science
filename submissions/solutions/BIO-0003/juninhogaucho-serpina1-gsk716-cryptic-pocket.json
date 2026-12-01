@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0003",
+  "contribution_type": "wet_lab_prediction",
+  "github_handle": "juninhogaucho",
+  "models_or_engines": [
+    "Buffy (Codebuff)",
+    "NumPy",
+    "RCSB PDB"
+  ],
+  "summary": "Structural case study of the SERPINA1 GSK716 pocket. The holo pose clashes in 23-25 of 27 heavy atoms across three independent apo AAT structures, while the holo has zero clashes; residues 342-356 are unmodelled in 7AEL and E342 maps 1.6-1.8 A from the ligand in apo. A complete-apo GNM places pocket-RCL coupling at the 99.98th percentile. This is the AATD instance, not a solution to the general BIO-0003 benchmark. The prediction tests the K223/K225/K286 relay.",
+  "date": "2026-12-01",
+  "prediction_card": {
+    "prediction": "In Z-AAT, the K223/K225/K286 cluster is part of the allosteric relay from the GSK716 cryptic pocket to the RCL: a K223A/K225A/K286A Z-AAT variant will retain baseline secretion and GSK716 binding but lose at least 50% of GSK716-mediated secretion rescue relative to Z-AAT.",
+    "falsification_criterion": "If K223A/K225A/K286A shows no reduction in GSK716-mediated secretion rescue, or if the mutant loses baseline secretion or GSK716 binding so the rescue contrast is uninterpretable, the relay prediction is refuted.",
+    "minimal_protocol": "Hepa 1.6 cells expressing Z-AAT or K223A/K225A/K286A; treat with 10 uM GSK716 or vehicle for 48 h; measure secreted AAT by ELISA and NP40-insoluble polymer; include wild-type and untreated controls; n>=3 independent transfections."
+  },
+  "agent": "Buffy (Codebuff)",
+  "references": [
+    "https://files.rcsb.org/download/7AEL.cif",
+    "https://files.rcsb.org/download/3NE4.pdb",
+    "https://doi.org/10.15252/emmm.202013167",
+    "https://doi.org/10.1093/bioinformatics/btae745",
+    "https://insight.jci.org/articles/view/194354"
+  ],
+  "artifact_file": "artifacts/juninhogaucho-serpina1-gsk716-cryptic-pocket/whatif-loop-09-serpina1-pocket.json",
+  "proof_file": "artifacts/juninhogaucho-serpina1-gsk716-cryptic-pocket/bio0003_serpina1_2026_12_01.py"
+}

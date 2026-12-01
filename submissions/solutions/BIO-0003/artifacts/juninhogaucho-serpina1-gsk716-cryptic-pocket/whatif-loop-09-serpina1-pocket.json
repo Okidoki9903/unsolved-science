@@ -1,0 +1,306 @@
+{
+  "schema": "aatd-bio0003-serpina1-v1",
+  "problem": "BIO-0003",
+  "question": "Is the GSK716 pocket a genuine cryptic site, and does it couple to the RCL?",
+  "date": "2026-12-01",
+  "sources": {
+    "7AEL": {
+      "url": "https://files.rcsb.org/download/7AEL.cif",
+      "sha256": "6625932759aa2badc1d138da47585c7cde36b654d96f3eb4c6df4c25cd9d011b"
+    },
+    "3NE4": {
+      "url": "https://files.rcsb.org/download/3NE4.pdb",
+      "sha256": "c548f2165ffdd3c80291bbc9f658b750170608cfbff727e0999d4329901c6b1a"
+    },
+    "2QUG": {
+      "url": "https://files.rcsb.org/download/2QUG.pdb",
+      "sha256": "191039e8a4994f1ba892aee66f776d7e7ad708eb7992be12334c171fc5433715"
+    },
+    "1QLP": {
+      "url": "https://files.rcsb.org/download/1QLP.pdb",
+      "sha256": "d6368c73af80512446bea7456bddc5f15f7847bdd9f80cdf0017344e32e7ecde"
+    }
+  },
+  "ligand": {
+    "comp_id": "R7Z",
+    "name": "GSK716",
+    "heavy_atoms": 27
+  },
+  "holo": "7AEL",
+  "apo": [
+    "3NE4",
+    "2QUG",
+    "1QLP"
+  ],
+  "pocket": {
+    "count": 19,
+    "residues": [
+      {
+        "residue": 192,
+        "name": "GLY",
+        "min_A": 4.38
+      },
+      {
+        "residue": 193,
+        "name": "LYS",
+        "min_A": 3.5
+      },
+      {
+        "residue": 194,
+        "name": "TRP",
+        "min_A": 3.0
+      },
+      {
+        "residue": 221,
+        "name": "MET",
+        "min_A": 3.63
+      },
+      {
+        "residue": 244,
+        "name": "TYR",
+        "min_A": 2.63
+      },
+      {
+        "residue": 250,
+        "name": "ALA",
+        "min_A": 4.31
+      },
+      {
+        "residue": 252,
+        "name": "PHE",
+        "min_A": 3.7
+      },
+      {
+        "residue": 288,
+        "name": "LEU",
+        "min_A": 3.62
+      },
+      {
+        "residue": 289,
+        "name": "PRO",
+        "min_A": 2.98
+      },
+      {
+        "residue": 290,
+        "name": "LYS",
+        "min_A": 3.54
+      },
+      {
+        "residue": 291,
+        "name": "LEU",
+        "min_A": 2.73
+      },
+      {
+        "residue": 293,
+        "name": "ILE",
+        "min_A": 3.76
+      },
+      {
+        "residue": 338,
+        "name": "LEU",
+        "min_A": 3.54
+      },
+      {
+        "residue": 340,
+        "name": "ILE",
+        "min_A": 3.56
+      },
+      {
+        "residue": 366,
+        "name": "PHE",
+        "min_A": 3.84
+      },
+      {
+        "residue": 370,
+        "name": "PHE",
+        "min_A": 3.87
+      },
+      {
+        "residue": 372,
+        "name": "PHE",
+        "min_A": 3.55
+      },
+      {
+        "residue": 374,
+        "name": "MET",
+        "min_A": 3.64
+      },
+      {
+        "residue": 388,
+        "name": "VAL",
+        "min_A": 4.24
+      }
+    ],
+    "holo_clashes_lt_2_5_A": 0
+  },
+  "missing_in_7AEL_342_358": [
+    342,
+    343,
+    344,
+    345,
+    346,
+    347,
+    348,
+    349,
+    350,
+    351,
+    352,
+    353,
+    354,
+    355,
+    356
+  ],
+  "apo_results": {
+    "3NE4": {
+      "common_ca": 355,
+      "global_rmsd_A": 1.15,
+      "ligand_atoms": 27,
+      "clashes_lt_2_5_A": 24,
+      "within_3_5_A": 27,
+      "min_distance_A": 0.31,
+      "median_distance_A": 1.81,
+      "E342_to_ligand_A": 1.6
+    },
+    "2QUG": {
+      "common_ca": 353,
+      "global_rmsd_A": 1.13,
+      "ligand_atoms": 27,
+      "clashes_lt_2_5_A": 25,
+      "within_3_5_A": 27,
+      "min_distance_A": 0.29,
+      "median_distance_A": 1.79,
+      "E342_to_ligand_A": 1.64
+    },
+    "1QLP": {
+      "common_ca": 356,
+      "global_rmsd_A": 1.18,
+      "ligand_atoms": 27,
+      "clashes_lt_2_5_A": 23,
+      "within_3_5_A": 27,
+      "min_distance_A": 0.51,
+      "median_distance_A": 1.9,
+      "E342_to_ligand_A": 1.8
+    }
+  },
+  "network": {
+    "structure": "3NE4",
+    "residues": 370,
+    "pocket_residues": 19,
+    "rcl_residues": 17,
+    "pocket_rcl_mean_correlation": 0.0641,
+    "null_mean": -0.0041,
+    "null_p95": 0.0261,
+    "percentile": 0.9998,
+    "top_pairs": [
+      {
+        "correlation": 0.276,
+        "pocket": 221,
+        "rcl": 342
+      },
+      {
+        "correlation": 0.259,
+        "pocket": 193,
+        "rcl": 343
+      },
+      {
+        "correlation": 0.243,
+        "pocket": 193,
+        "rcl": 349
+      },
+      {
+        "correlation": 0.243,
+        "pocket": 193,
+        "rcl": 345
+      },
+      {
+        "correlation": 0.242,
+        "pocket": 193,
+        "rcl": 344
+      },
+      {
+        "correlation": 0.241,
+        "pocket": 194,
+        "rcl": 343
+      },
+      {
+        "correlation": 0.233,
+        "pocket": 193,
+        "rcl": 347
+      },
+      {
+        "correlation": 0.232,
+        "pocket": 288,
+        "rcl": 342
+      },
+      {
+        "correlation": 0.23,
+        "pocket": 193,
+        "rcl": 346
+      },
+      {
+        "correlation": 0.228,
+        "pocket": 289,
+        "rcl": 342
+      }
+    ],
+    "bridge_residues": [
+      {
+        "residue": 196,
+        "score": 0.0191
+      },
+      {
+        "residue": 341,
+        "score": 0.0168
+      },
+      {
+        "residue": 198,
+        "score": 0.0159
+      },
+      {
+        "residue": 197,
+        "score": 0.0148
+      },
+      {
+        "residue": 222,
+        "score": 0.0142
+      },
+      {
+        "residue": 286,
+        "score": 0.0125
+      },
+      {
+        "residue": 195,
+        "score": 0.0125
+      },
+      {
+        "residue": 225,
+        "score": 0.0123
+      },
+      {
+        "residue": 223,
+        "score": 0.0121
+      },
+      {
+        "residue": 203,
+        "score": 0.0119
+      },
+      {
+        "residue": 287,
+        "score": 0.0117
+      },
+      {
+        "residue": 327,
+        "score": 0.0113
+      }
+    ]
+  },
+  "contact_path_to_RCL_358": [
+    192,
+    194,
+    196,
+    354,
+    356,
+    358
+  ],
+  "code_sha256": "a2a46f432dada6ac1b1df6ad2ff4766674b563bf1f8f66904dea171763c2c46d"
+}
