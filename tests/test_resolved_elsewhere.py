@@ -35,9 +35,9 @@ class ResolvedElsewhereTests(unittest.TestCase):
 
     def test_progress_counts_resolved_elsewhere_outside_open(self) -> None:
         summary = bc.progress_summary([], [])
-        # 2 external Lean resolutions (MATH-10361, MATH-10362) + 134 resolved_elsewhere = 136
-        self.assertEqual(summary["solved_externally"], 136)
-        self.assertEqual(summary["evidence_ladder"]["resolved_elsewhere"], 136)
+        # 2 external Lean resolutions (MATH-10361, MATH-10362) + 135 resolved_elsewhere = 137
+        self.assertEqual(summary["solved_externally"], 137)
+        self.assertEqual(summary["evidence_ladder"]["resolved_elsewhere"], 137)
         self.assertEqual(
             sum(summary["evidence_ladder"].values()),
             summary["total_problems"],
