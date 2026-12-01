@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30110",
+  "supersedes": "ARXC-30110/sntnthb-orb-phys-69-sklyanin",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Completely resolves ORB-PHYS-56 inside OpenProblemBench (ARXC-30110, arXiv:2610.11118v1) beyond 1D chains and the Gaussian fixed point by solving the d >= 2 short-range Berlin-Kac spherical model in the fixed-magnetization (canonical) ensemble across finite hypercubic tori and 3D films (PBC, ABC, DBC, NN). Delivers: (1) orthogonal zero-mode separation reducing the canonical sphere constraint to S^{N-2}(sqrt(N(1-m^2))), exact coupling rescaling K_eff = K(1-m^2) for PBC/NN, and a universal Schur-complement Bromwich contour Z_CE(N,M,K) with closed-form resolvent G0(z), K=0, |M|->N^-, and N=2,3,4 benchmarks; (2) both fixed-m and fixed-M Helmholtz forces (F_H^(M) - F_H^(m) = m(h_CE - h_bulk)), all three finite-torus (ln N)/N non-scaling regimes (+1/2, +2/d, -(g_min/2 - 1)), exact 3D scaling functions (PBC -2*zeta(3)/(5*pi), ABC Cl_2(pi/3)/3 - zeta(3)/(6*pi)), and exact sign reversal of F_H^(M) at x_m* = 1.6753624296; and (3) exact Legendre relation, f_ex^CE >= f_ex^GCE, and complete Casimir vs Helmholtz classification. Note: ORB-PHYS-56 is independent of ORB-PHYS-69 (supersedes is set only for the shared ARXC-30110 index). Verified in pure Lean 4.36.0 core (272 decls, standard axioms only) and pure-stdlib Python checks (verify_all.py).",
+  "date": "2026-12-02",
+  "proof_file": "artifacts/sntnthb-orb-phys-56-spherical-helmholtz/SphericalHelmholtz.lean",
+  "artifact_file": "artifacts/sntnthb-orb-phys-56-spherical-helmholtz/README.md",
+  "references": [
+    "https://arxiv.org/abs/2610.11118v1",
+    "https://huggingface.org/datasets/zyli0627/OpenProblemBench/blob/main/problems/ORB-PHYS-56/README.md",
+    "https://arxiv.org/abs/2603.16030"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30110",
+    "subproblem": "ORB-PHYS-56",
+    "relationship_to_other_arxc_30110_submissions": "Distinct OpenProblemBench subproblem (ORB-PHYS-56: canonical partition function and Helmholtz vs Casimir forces in d >= 2 spherical models); independent of ORB-PHYS-69.",
+    "status": "SOLVED_COMPLETE",
+    "lean4_formal_verification": {
+      "file": "SphericalHelmholtz.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "declarations_audited": 272,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "zero_mode_dev_sum",
+        "cleared_spherical_pythagoras",
+        "cleared_spherical_radius_reduction",
+        "cauchy_schwarz_bound",
+        "saturation_all_equal",
+        "quadratic_form_decomposition",
+        "orthogonal_coupling_rescale",
+        "schur_complement_exponent",
+        "discrete_helmholtz_M_vs_m_diff",
+        "smooth_helmholtz_M_vs_m_diff",
+        "scaling_3d_pbc_force_diff",
+        "scaling_3d_pbc_fixedm_attractive",
+        "scaling_3d_pbc_fixedM_repulsive",
+        "canonical_ge_grand_canonical_excess",
+        "canonical_strict_separation",
+        "ratQ_cauchy_schwarz"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-orb-phys-56-spherical-helmholtz/verify_all.py"
+  }
+}
