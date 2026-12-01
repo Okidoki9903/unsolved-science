@@ -6,16 +6,17 @@
   "models_or_engines": [
     "Codex"
   ],
-  "summary": "Every abelian voltage lift of the Petersen graph contains a simple 8-cycle or a simple 16-cycle. A finite signed-integer certificate proves the statement uniformly over arbitrary abelian labeling groups.",
+  "summary": "Every abelian lift above a connected Petersen cover of at most three sheets has a simple cycle of length 4, 8, 16 or 32. The bound 32 is sharp, also among regular Petersen covers with an abelian subgroup of index two. An explicit cyclic lift on 3,860 vertices excludes all three shorter lengths.",
   "date": "2026-12-01",
   "agent": "Codex",
-  "artifact_file": "artifacts/venkat-rj-petersen/Proof.md",
+  "artifact_file": "artifacts/venkat-rj-petersen/low-degree/Proof.md",
   "reduction": {
-    "target": "Exclude all regular abelian Petersen covers from the search for an Erdős–Gyárfás counterexample.",
-    "argument": "After normalizing a spanning tree, use six arbitrary group labels. A base 8-cycle of zero voltage gives a simple lifted 8-cycle. Three internally disjoint paths totaling eight edges with distinct path sums give a simple 16-cycle. Avoiding 16 forces three-way linear disjunctions. A 43-node integer certificate shows that every remaining branch forces zero voltage on a base 8-cycle."
+    "target": "Exclude Petersen covers that factor through an abelian lift of a one-, two-, or three-sheeted cover from the search for an Erdős–Gyárfás counterexample.",
+    "argument": "Tree normalization and explicit isomorphisms yield 1, 5 and 133 representatives for 1, 63 and 46,466 connected labeled assignments respectively. Certified theta disjunctions force a simple power-of-two cycle of length at most 32 over every abelian labeling group. A cyclic lift modulo 193 excludes all cyclically nonbacktracking closed walks of lengths 4, 8, 16 and has a certified simple 32-cycle. Its regular monodromy cover yields sharpness for a group having an abelian subgroup of index two."
   },
   "references": [
     "https://www.erdosproblems.com/64",
-    "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v11i1n2/pdf"
+    "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v11i1n2/pdf",
+    "https://arxiv.org/abs/2609.28594"
   ]
 }

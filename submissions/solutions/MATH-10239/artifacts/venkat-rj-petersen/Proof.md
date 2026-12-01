@@ -19,3 +19,7 @@ All 29 leaves close by an 8-cycle. The tree has 43 nodes and depth four. Exhaust
 For the six-element permutation group, every connected regular Petersen lift also has an 8-cycle or a 16-cycle. This is a separate finite enumeration. Choose the nine spanning-tree voltages to be the identity by changing fiber coordinates. The six oriented chords then have exactly 46,656 assignments. A lift is connected exactly when its chord voltages generate S3. Simultaneous conjugation relabels each fiber, so a witness for one assignment applies to its conjugates. Left multiplication acts transitively on each fiber, so depth-first enumeration from the identity above each base vertex suffices.
 
 Of the 46,656 normalized assignments, 918 yield disconnected lifts. The checker finds a simple 8-cycle for 44,826 connected assignments. The other 912 have no 8-cycle and have a simple 16-cycle. These counts describe labeled assignments. Several can represent the same graph. Run `python3 s3.py` to regenerate the counts and check the witness edges and distinct vertices in each of the 7,623 connected conjugacy classes.
+
+## Extension to larger classes of Petersen covers
+
+A [sharp 32-cycle bound](low-degree/Proof.md) treats all abelian lifts above one-, two-, and three-sheeted Petersen covers. It includes regular groups with an abelian subgroup of index up to three.
