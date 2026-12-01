@@ -41,3 +41,21 @@ cmp regenerated.json certificate.json
 ```
 
 The displayed upper bound follows solely from the contractions independently recomputed by check.py. Failure to discover another basis in a search would not prove it. [Source matrices](https://github.com/jgdumas/plinopt/tree/a539243938203fd1d2104a820930e8902df4aad7/data)
+
+## A parameter-uniform obstruction in the Li–Wang–Hu family
+
+A separate experiment targets the entire Li–Wang–Hu family D(t), whose nonzero parameter can change the decomposition’s orbit. In the authors’ one-based numbering, the following 16 **disjoint** pairs have trace tr(AᵢBᵢCᵢAⱼBⱼCⱼ) equal to 1/2 or −1/2 as a rational function of t.
+
+    (1,32) (2,48) (3,40) (5,22) (6,35) (7,34) (8,28) (10,17)
+    (11,25) (13,4) (14,44) (16,9) (21,38) (24,19) (26,12) (27,15)
+
+Every nonzero rational specialization therefore requires changing at least 16 complete terms before obtaining an integral decomposition, even with a common rational change of basis. A repair that changes just 12 terms leaves at least four of these obstructing pairs intact. This also applies to the recently studied 12-term same-rank replacement, since only the retained terms enter the proof. The exact conditional maximum of 12 in the preceding sections is established for the pinned canonical scheme only. [Li, Wang and Hu](https://arxiv.org/abs/2607.15069) · [Agarwal’s local replacements](https://arxiv.org/abs/2609.13596)
+
+The family checker reads the authors’ original notebook as data, confirms its digest, and computes the 16 trace identities symbolically with SymPy. It also checks that multiplying any factor entry by t gives a polynomial of degree at most two. Each coefficient of t³ times the residual of the full tensor identity thus has degree at most six. Seven distinct nonzero evaluations verify all 4,096 coefficient identities for the whole family by interpolation.
+
+```sh
+curl -fsSL 'https://raw.githubusercontent.com/Xinli-zjut/Substitution/d64bd592da4942fd68ef4456c07ee3fd744217c5/Section-5.2.1-DPS-numerical-tests-V%284%2C4%2C4%7C48%29/LRP_t.ipynb' -o LRP_t.ipynb
+python3 family.py LRP_t.ipynb
+```
+
+The reported result was also cross-checked using the symbolic matrices deposited with the [local-rank paper](https://doi.org/10.5281/zenodo.22684265).
