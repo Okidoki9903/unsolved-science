@@ -30,8 +30,10 @@ A2 = |e_{D-1}><e_1|                       (a single matrix unit)
 - For D = 3, …, 9, dim S_n increases by exactly 1 per step, except for exactly D − 2 jumps of 2. Since dim S_1 = 2,
   that gives n = (D² − 2) − (D − 2) + 1 = D² − D + 1.
 - For D = 3 the same A1 with A2 = |e_0⟩⟨e_1| gives i(A) = 7 = D² − D + 1.
-- This beats the D² − D example of Sanz et al. by one for every D ≥ 3. **Conjecture:** i(A) = D² − D + 1 for every
-  D ≥ 4 for this family. That is verified for D ≤ 12, not proved.
+- This beats the D² − D example of Sanz et al. by one for every D ≥ 3. **Theorem (proved for every D ≥ 4, `PROOF.md`):** i(A) = D² − D + 1.
+  Words containing A2 factor through rank one, so dim S_n counts the pairs (a, b) with n − 1 − a − b in the
+  numerical semigroup ⟨D−1, D⟩, and full span needs a window of 2D − 1 consecutive elements. Exact computation
+  confirms it for D = 3..12.
 
 **2. Exhaustive search, D = 3.** Over all 2¹⁸ = 262,144 pairs of 0/1 matrices, the largest injectivity index is
 **7 = D² − D + 1**, attained by 204 pairs (`injidx_modp.py 3`).
@@ -85,14 +87,15 @@ positive definite one.
   T^{D²−D}(vvᵀ) is singular, so p(T) ≥ D² − D + 1.
 - *Upper bound:* p(T) ≤ i(A) = D² − D + 1. If the words of length n span M_D, they map any v onto C^D.
 
-So **p(T) = D² − D + 1 exactly, for D = 3, …, 12**:
+So **p(T) = D² − D + 1 exactly**, proved for every D ≥ 4 (`PROOF.md`, Theorem 2: the dual witness needs a window of
+D consecutive elements of ⟨D−1, D⟩) and computed exactly for D = 3, …, 12:
 
 | D | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | p(T) | **7** | **13** | **21** | **31** | **43** | **57** | **73** | **91** | **111** | **133** |
 | classical (D−1)²+1 | 5 | 10 | 17 | 26 | 37 | 50 | 65 | 82 | 101 | 122 |
 
-**Consequence.** For every D = 3, …, 12, the optimal quantum Wielandt bound for channels with two Kraus operators
+**Consequence.** For every D ≥ 3, the optimal quantum Wielandt bound for channels with two Kraus operators
 is at least D² − D + 1. That exceeds the classical (D−1)² + 1 by D − 1. A qutrit channel already needs 7 steps,
 where any primitive 3×3 stochastic matrix needs at most 5.
 
@@ -115,11 +118,12 @@ only the classical value over the same witness search.
 | `climb.py`, `climb_signed.py` | heuristic hill-climbing searches |
 | `verify_primitivity.py` | exact primitivity index (witness lower bound by channel iteration, plus p ≤ i) |
 | `exact_primitivity.py`, `witness_check.py` | rank-one-in-complement criterion; witness extraction |
+| `PROOF.md`, `check_proof.py` | proof for all D ≥ 4 and machine check of its lemmas |
 | `verify_family.py` | standalone exact check (pure Python, no numpy) for chosen D |
 
 ## Limitations
 
-- d = 2 only.
-- The general-D formula is a conjecture, verified for D ≤ 12.
+- d = 2 only. For this family the values are proved for all D ≥ 4 (D = 3 by computation).
+- Whether D² − D + 1 is the optimum is open (search evidence only).
 - The search results are the maxima *within the searched classes*, not the global optimum.
 - The literature comparison is limited to the five papers listed above.
