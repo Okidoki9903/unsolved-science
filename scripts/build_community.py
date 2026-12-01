@@ -808,6 +808,8 @@ def empirical_track(valid: list[sl.Result]) -> dict[str, Any]:
     for row in problems:
         status_counts[row["empirical_status"]] = status_counts.get(row["empirical_status"], 0) + 1
     dates = [e["date"] for e in predictions + confirmations if e.get("date")]
+    if not dates:
+        dates = [r.data["date"] for r in valid if r.data.get("date")]
     return {
         "updated_at": max(dates) if dates else SEED_DATE,
         "note": (

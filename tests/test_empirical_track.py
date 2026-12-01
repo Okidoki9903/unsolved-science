@@ -508,7 +508,7 @@ class CliAndUiHookTests(unittest.TestCase):
         slug = "ci-wetlab-pr-probe"
         sub_path = problem_dir / f"{slug}.json"
         self.assertFalse(sub_path.exists(), "temporary wet-lab fixture path must be free")
-        committed = json.loads((ROOT / "web" / "data" / "empirical_track.json").read_text(encoding="utf-8"))
+        before = self._regenerate_empirical_feed()
         try:
             problem_dir.mkdir(parents=True, exist_ok=True)
             payload = {
@@ -522,10 +522,11 @@ class CliAndUiHookTests(unittest.TestCase):
                 "prediction_card": _card(),
             }
             sub_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-            # Must pass even though web/data/empirical_track.json was not edited.
+            # Must pass even though web/data/empirical_track.json was not edited (and even when
+            # the PR itself already adds one or more new wet_lab_prediction files).
             self.test_committed_feed_is_valid_and_excludes_formal_solved_semantics()
             generated = self._regenerate_empirical_feed()
-            self.assertEqual(generated["counts"]["predictions"], committed["counts"]["predictions"] + 1)
+            self.assertEqual(generated["counts"]["predictions"], before["counts"]["predictions"] + 1)
             self.assertNotIn("solved", generated["counts"])
             self.assertTrue(
                 any(p["id"] == f"{pid}/{slug}" for p in generated["predictions"]),
