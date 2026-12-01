@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22015",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-12-01",
+  "summary": "Reduces the large-n range of Erdős' Matching Conjecture, including the theorem of the source (Frankl 2013: |F| <= C(n,k) - C(n-s,k) for n >= (2s+1)k - s when F has no s+1 pairwise disjoint members), to its left end point. Lean proves: if the bound holds for (n,k+1,s) and (n,k,s) and (s+1)(k+1) <= n+1, it holds for (n+1,k+1,s). Hence for any nondecreasing threshold N(k) with (s+1)k <= N(k)+1 the bound for all n >= N(k) follows from the single value n = N(k) for each k, and Frankl's theorem is equivalent to its case n = (2s+1)k - s. The argument is classical (shifting and splitting by the last element), so this is a formalized known reduction and no part of the conjecture is claimed. The full text of the source was not accessible to us; its abstract was. Nothing is proved for the clique range (n close to (s+1)k).",
+  "proof_file": "artifacts/unbowedgod-matching-boundary-reduction-lean4/MatchingReduction.lean",
+  "reduction": {
+    "target": "The bound at one value n = N(k) for each k; for Frankl's theorem the case n = (2s+1)k - s",
+    "argument": "Write Star(n,k,s) for: every family F of k-subsets of {0,...,n-1} without s+1 pairwise disjoint members satisfies |F| + C(n-s,k) <= C(n,k). (1) Shifting. Replacing the last element by a smaller i, whenever this gives a new set, keeps the number and size of the sets and creates no s+1 pairwise disjoint members (MatchLE.shift); each effective shift lowers the number of sets containing the last element, so every family on n+1 points can be replaced by one that is stable under all shifts of the last element (exists_stable). (2) Splitting. For a stable family of (k+1)-sets on n+1 points, the sets avoiding the last point satisfy the hypothesis for (n,k+1,s). The link of the last point satisfies it for (n,k,s): s+1 pairwise disjoint link sets use (s+1)k points, and (s+1)(k+1) <= n+1 leaves s further points, so one link set keeps the last point and the others are completed by these s points through shifts, giving s+1 pairwise disjoint members. Adding the two bounds with Pascal's rule gives Star(n+1,k+1,s) (star_succ). (3) Induction on k and n, starting from Star(n,1,s) for n >= s (star_one), gives star_of_boundary: if N is nondecreasing and (s+1)k <= N(k)+1, then Star(N(k),k,s) for all k >= 2 implies Star(n,k,s) for all k >= 1 and n >= N(k). With N(k) = (2s+1)k - s this is frankl_iff_boundary. For the conjecture itself one may take N(k) to be any nondecreasing upper bound for the point where C(n,k) - C(n-s,k) overtakes C((s+1)k-1,k). Check: python tools/lean_check.py submissions/solutions/FORM-22015/artifacts/unbowedgod-matching-boundary-reduction-lean4/MatchingReduction.lean"
+  },
+  "references": [
+    "https://doi.org/10.1016/j.jcta.2013.01.008",
+    "https://arxiv.org/abs/1806.08855"
+  ]
+}
