@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30177",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an independent Python checker"
+  ],
+  "summary": "For arbitrary full-rank coarse stencils, characterize the least ratio of positive weights needed to fit a specified row by a finite linear program and exact directional score imbalance. For Gaussian probes determine the optimal ratio, an attaining two-level rule and the best row reproducing any prescribed modes. A Dirichlet Poisson model gives a necessary and sufficient O(h) reproduction-defect threshold and exact convergence factor 1/4 at exact reproduction.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-local-bootstrap-weights/README.md",
+  "proof_file": "artifacts/noeloo6-local-bootstrap-weights/WeightBalance.lean",
+  "reduction": {
+    "target": "Origin membership in the local score zonotope, with a closed Gaussian correlation formula",
+    "argument": "The normal equations are a vector balance among signed stencil residuals. Separation gives the exact smallest weight contrast. Gaussian regression reduces all population balance constraints to one product-sign threshold. Paired sine modes yield the necessary mesh tolerance."
+  },
+  "references": [
+    "https://arxiv.org/abs/1406.1819",
+    "https://arxiv.org/abs/1611.01917",
+    "https://journals.msp.org/mscand/article/view/2688",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXM-30177/local-bootstrap-weights",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46567224991"
+  ]
+}
