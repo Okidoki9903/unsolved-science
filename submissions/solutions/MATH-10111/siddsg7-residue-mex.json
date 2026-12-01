@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10111",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["openai-codex", "python"],
+  "date": "2026-12-01",
+  "summary": "Characterizes a proposed Grundy period by first attainable option nimbers in each residue. The algebraic self-option check shortens the exact numerical comparison to heap 2a+p-2 for onset a and period p.",
+  "artifact_file": "artifacts/siddsg7-residue-mex/results.json",
+  "proof_file": "artifacts/siddsg7-residue-mex/README.md",
+  "reduction": {
+    "target": "First attainable unequal-split XOR options by residue of a proposed period",
+    "argument": "A finite table gives the first appearance of each XOR option for each sum residue, with identical tail residues requiring an extra period to make the children unequal. Beyond 2a-2 the option sets only grow along each residue. Thus ordinary early checks, the presence of every smaller option at the first heap in each residue, and the permanent absence of the proposed mex characterize the continuation exactly. Comparing true values through 2a+p-2 supplies the first two conditions. Direct enumeration independently checks the residue formula and earliest failures for 4,800 synthetic blocks and 10,000 actual onset-period pairs."
+  },
+  "references": [
+    "https://doi.org/10.1017/S0305004100031509",
+    "https://wwwhomes.uni-bielefeld.de/achim/grundy.html",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3539"
+  ]
+}
