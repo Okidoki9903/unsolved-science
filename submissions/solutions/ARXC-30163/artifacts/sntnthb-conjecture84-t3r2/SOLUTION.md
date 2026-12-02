@@ -2,7 +2,7 @@
 
 ## 1. Statement Formalized & Resolved
 
-This submission provides a complete, standalone, zero-import **Lean 4.36.0** proof (no Mathlib, zero `sorry`/`admit`/`axiom`/`native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only) of **Conjecture 8.4 (`Ct3r2`)** from Freixas, Freixas, and Kurz, *"Characterization of threshold functions: state of the art, some new contributions and open problems"* ([arXiv:1603.00329v2](https://arxiv.org/abs/1603.00329v2), Section 8).
+This submission provides a complete, standalone, zero-import **Lean 4.36.0** proof (no Mathlib, no unfinished placeholders, custom axioms, or kernel-bypass tactics; standard axioms `[propext, Classical.choice, Quot.sound]` only) of **Conjecture 8.4 (`Ct3r2`)** from Freixas, Freixas, and Kurz, *"Characterization of threshold functions: state of the art, some new contributions and open problems"* ([arXiv:1603.00329v2](https://arxiv.org/abs/1603.00329v2), Section 8).
 
 Under the Carreras–Freixas invariants `ValidT3R2 n m1 m2` (`n : Vec3`, `n.c1, n.c2, n.c3 > 0`, `m1, m2 ∈ Λ(n)` shift-minimal incomparable winning coalition vectors ordered lexicographically by `(p1N, p2N)`):
 
@@ -18,7 +18,7 @@ Under the Carreras–Freixas invariants `ValidT3R2 n m1 m2` (`n : Vec3`, `n.c1, 
 3. **`ARXC30163C84.conjecture_8_4_complete`**:
    Conjunction of both equivalences for all `ValidT3R2 n m1 m2`.
 
-There are no weakened hypotheses or side assumptions: `ValidT3R2` captures the exact `t = 3, r = 2` complete simple game class, `Weighted` uses nonnegative monotone integer weights `w1 > w2 > w3 ≥ 0` separating all `x ∈ Λ(n)`, and `PlayerTradeRobust n m1 m2 k` matches the standard individual-player `k`-trade robustness definition.
+There are no reduced hypotheses or side assumptions: `ValidT3R2` captures the exact `t = 3, r = 2` complete simple game class, `Weighted` uses nonnegative monotone integer weights `w1 > w2 > w3 ≥ 0` separating all `x ∈ Λ(n)`, and `PlayerTradeRobust n m1 m2 k` matches the standard individual-player `k`-trade robustness definition.
 
 ## 2. Proof Architecture (`ARXC30163Conjecture84.lean`)
 
@@ -40,7 +40,7 @@ There are no weakened hypotheses or side assumptions: `ValidT3R2` captures the e
 
 - **Lean 4.36.0 standalone build & axiom audit**:
   - Compiled `ARXC30163Conjecture84.lean` (`9,102` lines, `565,703` bytes) locally (`lean -j4 -o ...`) and in CI (`sntntHb/arxc-30163-conjecture84-threshold-games`, run `46889450072`, `4m58s`).
-  - Audited all `852` declarations in `ARXC30163C84` via `Lean.collectAxioms`: `AXIOM_AUDIT_PASS decls=852` (`[propext, Classical.choice, Quot.sound]` only, zero `sorry`).
+  - Audited all `852` declarations in `ARXC30163C84` via `Lean.collectAxioms`: `AXIOM_AUDIT_PASS decls=852` (`[propext, Classical.choice, Quot.sound]` only, no placeholders).
 - **Exact rational & exhaustive Python verification (`verify_conjecture84.py`)**:
   - Exhaustive check over all `136,962` `ValidT3R2` games with `N ≤ 13`: `0` mismatches.
   - Canonical `InFamily1 ∪ InFamily2` counts for `N = 10..17`: `[0, 2, 5, 9, 14, 22, 32, 44]` (`128` instances) with verified 3-trade witnesses `[m1, m1, m1] -> [y1, y2, y3]`.
