@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "contribution_type": "solution",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "Compute a most probable unordered shape at each requested leaf count and certify that the exponential rate of its probability lies between 0.48584 and 0.48610.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "references": [
+    "https://arxiv.org/html/2609.24973v1#S2",
+    "https://arxiv.org/html/2303.02529v3#S4.SS6",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2311"
+  ],
+  "payload": {
+    "question": "Most probable unordered shape of a critical beta-splitting tree",
+    "law": "M_n=eta^(n+o(n))",
+    "eta_interval": [
+      "0.48584",
+      "0.48610"
+    ],
+    "exact_finite_witnesses_through": 64,
+    "independent_full_law_through": 14,
+    "rate_certificate_prefix": 6000,
+    "formal_scope": "Lean verifies induction for the upper bound. The ranked dynamic program, lower doubling argument and correct connection to the model are documented separately.",
+    "limitation": "Returns an optimizer at every finite input size. No closed structural formula or unique optimizer is asserted."
+  },
+  "artifact_file": "artifacts/rickydash-most-likely-unordered/proof.md",
+  "proof_file": "artifacts/rickydash-most-likely-unordered/Maximum.lean"
+}
