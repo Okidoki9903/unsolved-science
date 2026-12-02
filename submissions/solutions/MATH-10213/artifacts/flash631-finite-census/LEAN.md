@@ -9,7 +9,7 @@
 - `checkAt_sound` proves that each accepted record has `n` triangles with valid IDs and that its labels are injective on all `2n+1` vertex IDs. For `n ≡ 2,3 mod 4`, the labels are at most `3n+1` and exclude `3n`. In the other classes they are at most `3n`.
 - `distance_is_absolute` relates the computed natural-number difference to the absolute value of an integer subtraction. `ValidWitness.edgeMultiplicity` proves that every positive allowed value occurs exactly once on the graph's edges and every other value occurs zero times.
 
-The proofs cover individual records. The native driver also checks the header, record boundaries, the supplied record count and end of input. The full replay uses Lean's native compiler and runtime. Python reads and validates gzip and records the stream hashes. The independent Python census and the written counting argument establish that the supplied graphs are connected triangular cacti, pairwise nonisomorphic and exhaustive at each reported order.
+The proofs cover individual records. The native driver also checks the header, record boundaries, the supplied record count and end of input. The archive replays use Lean's native compiler and runtime. Separate fixed-partition streams for orders 15–17 also passed the native Lean checker; Python checked the prescribed partitions and matched their ordered graph hashes to the audited inventories. Lean does not prove the fixed-partition or census claims. Python reads and validates gzip and records the stream hashes. The independent Python census and the written counting argument establish that the supplied graphs are connected triangular cacti, pairwise nonisomorphic and exhaustive at each reported order.
 
 ## Recorded results
 
@@ -19,7 +19,9 @@ The proofs cover individual records. The native driver also checks the header, r
 | 15 | 321,572 | 8.065 s |
 | 16 | 1,063,146 | 29.449 s |
 
-Each full replay matched the expected uncompressed SHA-256 and passed four positive controls, twelve native rejection controls and one adapter rejection control. The times cover decompression, checking and hashing, excluding the controls and compilation. See the replay receipts and the Lean axiom report.
+Each archive replay matched the expected uncompressed SHA-256 and passed four positive controls, twelve native rejection controls and one adapter rejection control. The times cover decompression, checking and hashing, excluding the controls and compilation. See the replay receipts and the Lean axiom report.
+
+The fixed-partition stream for order 17 passed the native checker for 3,552,563 records; see [its receipt](evidence/fixed17.json) and [FIXED.md](FIXED.md). The original order-17 stream was audited separately in Python, and the graph hashes match. The original and fixed streams contain different labelings, so their record hashes differ.
 
 ## Replay
 

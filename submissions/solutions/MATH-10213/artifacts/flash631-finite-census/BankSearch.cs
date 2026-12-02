@@ -154,6 +154,14 @@ static class BankSearch
         return false;
     }
     static int[] Read(string row){return Array.ConvertAll(row.Split(new[]{' '},StringSplitOptions.RemoveEmptyEntries),Int32.Parse);}
+    static List<Bank> ReadBanks(string path) {
+        var result=new List<Bank>();
+        using(var f=new StreamReader(path)) {
+            int count=int.Parse(f.ReadLine());
+            for(int i=0;i<count;i++)result.Add(new Bank(Read(f.ReadLine())));
+        }
+        return result;
+    }
     static void Batch(string[] args) {
         if(args.Length>7) {
             N=int.Parse(args[7]);
@@ -161,11 +169,8 @@ static class BankSearch
             bool hooked=N%4>=2;V=2*N+1;Top=3*N+(hooked?1:0);Hole=hooked?3*N:-1;All=(1<<N)-1;
         }
         cap=int.Parse(args[4]);perStart=int.Parse(args[5]);int seed=int.Parse(args[6]);
-        var banks=new List<Bank>();
-        using(var f=new StreamReader(args[1])) {
-            int count=int.Parse(f.ReadLine());
-            for(int i=0;i<count;i++)banks.Add(new Bank(Read(f.ReadLine())));
-        }
+        var banks=ReadBanks(args[1]);
+        var backup=args.Length>8?ReadBanks(args[8]):null;
         int idx=0,solved=0;long nodes=0;var watch=Stopwatch.StartNew();
         graph=Enumerable.Range(0,N).Select(i=>new int[3]).ToArray();
         if(args[0]=="pipe") {
@@ -183,6 +188,14 @@ static class BankSearch
                         if(!ok) {
                             pass=2;cap=150000;perStart=400;
                             ok=Solve(banks,unchecked(61319+1297*idx));
+                        }
+                        if(!ok) {
+                            pass=3;cap=1200000;perStart=1600;
+                            ok=Solve(banks,unchecked(99223+2017*idx));
+                        }
+                        if(!ok&&backup!=null) {
+                            pass=4;cap=150000;perStart=400;
+                            ok=Solve(backup,unchecked(6673+2609*idx));
                         }
                         output.Write(ok?pass:(byte)0);
                         for(int j=0;j<V;j++)output.Write((byte)(ok?mark[j]:255));
