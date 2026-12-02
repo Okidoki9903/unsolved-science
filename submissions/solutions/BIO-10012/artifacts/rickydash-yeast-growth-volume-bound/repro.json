@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10012",
+  "title": "A sharp bound on growth-rate-only prediction of fission yeast division volume",
+  "entrypoint": {
+    "script": "analyze.py",
+    "command": "python analyze.py source replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 20261202,
+  "deterministic_notes": "Culture means and pair comparisons use exact rational arithmetic. Independent log-space linear programming checks the numerical optimum. The within-culture cell split has a fixed seed.",
+  "datasets": [
+    {
+      "name": "pombesize cells.csv",
+      "url": "https://raw.githubusercontent.com/istvankleijn/pombesize/edf112521f9f06bb002e60a861483ec4bf431746/data-raw/cells.csv",
+      "sha256": "c3322e726cab021eb08614d29aa7678186ad82f6d75a6085bdee898b7d90ef14",
+      "license": "Creative Commons Attribution 4.0",
+      "version": "edf112521f9f06bb002e60a861483ec4bf431746"
+    },
+    {
+      "name": "pombesize cultures.csv",
+      "url": "https://raw.githubusercontent.com/istvankleijn/pombesize/edf112521f9f06bb002e60a861483ec4bf431746/data-raw/cultures.csv",
+      "sha256": "41b2214a5ce41ced62f20a8ee80236fe6098588b20973e29626780bd2d360f7c",
+      "license": "Creative Commons Attribution 4.0",
+      "version": "edf112521f9f06bb002e60a861483ec4bf431746"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "4edebadec3a2e8fa21dec7dac4c2aaaa898539e8dfc39443da2a0ababd7d821a"
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "2dd354a07ec70538260ea5f445c620f80ca26c1ee44f3b3371b6ba7892d59be6"
+    },
+    {
+      "path": "division-volume.png",
+      "sha256": "a452d69dc8adeaff46ca36f25ccf4bac3c725d82cbb91da86db004eb91831ae7"
+    },
+    {
+      "path": "plot.py",
+      "sha256": "34ada0ad41817bf988401f354eeef4ea958eb93ea6d586e5e99289d026e841a1"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "887903c245ec612d9e92d8384a1543cf32b84b46fd90e7287136b14c251d753b"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "0509f8b94227530bf56d50472d76bd9a145cd75a2465978c851fa8b86e3dc6c7"
+    },
+    {
+      "path": "results/culture_means.csv",
+      "sha256": "dac2f93aacdb92ea8b574d7b1230de2ffac5902ddafa57d399203815dcf091fc"
+    },
+    {
+      "path": "results/results.json",
+      "sha256": "072ba1b5e2a2f1280b81827e20bc677bec17b4e5257d66b656ffd536be4b44e8"
+    },
+    {
+      "path": "source/cells.csv",
+      "sha256": "c3322e726cab021eb08614d29aa7678186ad82f6d75a6085bdee898b7d90ef14"
+    },
+    {
+      "path": "source/cultures.csv",
+      "sha256": "41b2214a5ce41ced62f20a8ee80236fe6098588b20973e29626780bd2d360f7c"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Number of septating cells",
+      "value": 1242,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Smallest possible worst-case multiplicative factor",
+      "value": 1.6598933698011011,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Smallest possible worst-case absolute error in cubic micrometres",
+      "value": 58.99537164524927,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Held-out-cell factor lower bound for the selected pair",
+      "value": 1.6148835027517088,
+      "output_file": "results/results.json"
+    }
+  ]
+}
