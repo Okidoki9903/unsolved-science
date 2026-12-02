@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21747",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Answers Question 5.6. Every infinite-dimensional closed real subspace of class A_D contains a closed infinite-dimensional subspace that is not sequentially cancelable at 1.",
+  "proof_file": "artifacts/aghilliotti-endpoint-nsc/NSC.lean",
+  "references": [
+    "https://doi.org/10.1090/S0002-9947-2013-05747-9",
+    "https://www.researchgate.net/publication/265496236_Some_results_and_open_questions_on_spaceability_in_function_spaces",
+    "https://arxiv.org/abs/1402.6247",
+    "https://arxiv.org/abs/1912.08690",
+    "https://hexagonmath.org/2611.01020v1"
+  ],
+  "payload": {
+    "source_question": "Enflo, Gurariy and Seoane-Sepúlveda (2014), Question 5.6, p. 623. Find a non-sequentially-cancelable subspace at 1 inside every infinite-dimensional closed subspace of class A_D; sequential cancelability is Definition 2.10 on p. 615.",
+    "written_proof": "artifacts/aghilliotti-endpoint-nsc/SOLUTION.md",
+    "formal_scope": "NSC.source_question_5_6 starts from the already proved local equicontinuity supplied by Theorem 5.5(2), and formally constructs a closed infinite-dimensional Y ≤ X satisfying the negation of literal SequentiallyCancelable Y 1. Lean verifies the norm estimate, Neumann inverse and endpoint-zero projection. The manuscript supplies the cited connection between class A_D and local equicontinuity and the extra projection from X to its endpoint-zero hyperplane.",
+    "prior_work": "The source's Theorem 2.11 constructs a standalone example in C[0,1]. Fonf–Zanco 2014 Theorem 3.1 already implies the negative answer to separate Question 5.7. The contribution supplies bounded interpolation within every prescribed A_D subspace and uses it to settle Question 5.6."
+  }
+}
