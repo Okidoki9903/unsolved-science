@@ -6,14 +6,14 @@
   "models_or_engines": [
     "GPT-6 Astra Pro"
   ],
-  "summary": "Reproduced and repaired a seed-zero defect in the existing Open Problems label-projection data processor: an explicit seed of 0 bypassed Python RNG seeding, so the selected test batches depended on incoming RNG state. The one-line guard repair preserves tested nonzero and omitted-seed behavior. A locked, checksum-pinned experiment executes the actual Viash 0.9.7 executable components with a native-engine override, the official 600-cell test resource, unchanged Logistic Regression and KNN methods, and the official accuracy/F1 metrics. The bundle includes deterministic regression evidence, independently repeated split memberships, a reusable split-integrity audit, complete class support, raw small outputs and reproduction commands. This is a bounded software-correctness and split-provenance contribution, not a biological generalization, leaderboard improvement or solution of LIFE-20002.",
+  "summary": "Executed and repaired two split-correctness failures in the existing Open Problems label-projection task: explicit seed zero bypasses RNG seeding, and unused batch categories or invalid holdout counts can produce empty training/query outputs. The original locked seed audit and raw results are preserved. A separately predeclared follow-up selects observed groups, rejects missing batch assignments and empty-partition requests, preserves valid categorical order, and supports plain strings with explicit lexical ordering. Two complete follow-up campaigns each execute 14 processor cases plus unchanged Logistic Regression/KNN and official accuracy/F1 components; valid memberships and predictions remain identical. Independent AI review reconstructs splits and metrics from raw outputs and tests coexistence with the seed repair. This is a bounded software-correctness/specification audit, not a biological-generalization, leaderboard, accuracy-improvement or LIFE-20002 solution claim.",
   "date": "2026-12-01",
   "agent": "Codex",
   "artifact_file": "artifacts/rickydash-label-projection-repro/repro.json",
   "proof_file": "artifacts/rickydash-label-projection-repro/reproduce.py",
   "spec_issue": {
-    "loophole": "The label-projection processor at f37b6048a071ee81280b05e4b5c582903fa6287b accepts an optional integer --seed, but `if par[\"seed\"]:` skips seeding for the valid integer 0. A controlled categorical fixture demonstrates that seed 0 can select batches from the incoming RNG state instead of random.Random(0).sample. Therefore a reported seed of 0 does not identify the intended evaluation split, undermining reproducible method comparisons. Recording only a seed also omits input identity and category order, which affect the selected cells. This audit is distinct from the acknowledged audit of umbrella scope, batch-integration collapse and perturbation-mean metrics: it demonstrates an executable defect in the existing label-projection task and supplies precise split identity checks, without adopting new biological thresholds or changing its batch-held-out protocol.",
-    "proposed_fix": "Replace the truthiness guard with `if par[\"seed\"] is not None:`. Test seed 0, a nonzero seed and omitted-seed behavior against controlled incoming RNG states; verify seeded membership in independent executable processes and retain compatibility for nonzero seeds and intentional absence of reseeding. For reproducible comparisons, pin input/source/configuration hashes, Python/dependency versions, ordered batch categories, selected batches and ordered cell/feature membership hashes; verify complete disjoint train/query partitions, batch disjointness for the declared batch-holdout protocol, query/solution alignment and absence of known label fields from method-facing query data. Fix split/method/metric choices before results, preserve every query cell, and report complete class support and unseen query labels after prediction. The attached implementation and results instantiate these checks on one official small resource. They do not alter the task API, infer independent-study generalization, impose donor separation beyond the declared protocol, or establish training-only PCA/HVG preprocessing."
+    "loophole": "The label-projection processor at f37b6048a071ee81280b05e4b5c582903fa6287b accepts an optional integer --seed, but `if par[\"seed\"]:` skips seeding for the valid integer 0. A controlled categorical fixture demonstrates that seed 0 can select batches from the incoming RNG state instead of random.Random(0).sample. Therefore a reported seed of 0 does not identify the intended evaluation split, undermining reproducible method comparisons. Recording only a seed also omits input identity and category order, which affect the selected cells. This audit is distinct from the acknowledged audit of umbrella scope, batch-integration collapse and perturbation-mean metrics: it demonstrates an executable defect in the existing label-projection task and supplies precise split identity checks, without adopting new biological thresholds or changing its batch-held-out protocol. The 2026-12-02 follow-up also demonstrates successful empty-partition writes when unused categorical batch levels are sampled or zero/all test batches are requested. Missing batch assignments silently enter training; plain-string batches violate the implementation assumption despite the declared string field. The follow-up is included in this existing split audit rather than a second closely related catalog claim.",
+    "proposed_fix": "Replace the truthiness guard with `if par[\"seed\"] is not None:`. Test seed 0, a nonzero seed and omitted-seed behavior against controlled incoming RNG states; verify seeded membership in independent executable processes and retain compatibility for nonzero seeds and intentional absence of reseeding. For reproducible comparisons, pin input/source/configuration hashes, Python/dependency versions, ordered batch categories, selected batches and ordered cell/feature membership hashes; verify complete disjoint train/query partitions, batch disjointness for the declared batch-holdout protocol, query/solution alignment and absence of known label fields from method-facing query data. Fix split/method/metric choices before results, preserve every query cell, and report complete class support and unseen query labels after prediction. The attached implementation and results instantiate these checks on one official small resource. They do not alter the task API, infer independent-study generalization, impose donor separation beyond the declared protocol, or establish training-only PCA/HVG preprocessing. Additionally, derive eligible batches only from observed nonmissing values, preserve categorical order, state the lexicographic order for plain strings, and require at least one observed training batch and one test batch. Regression and paired real-resource variants demonstrate rejection before output writes, invariance to unused levels, and unchanged valid-input predictions/scores. The follow-up has its own protocol, runner, raw outputs and independent offline verifier."
   },
   "acknowledges": [
     "LIFE-20002/jakeybakeypants-spec-audit-single-cell-benchmark"
@@ -26,7 +26,12 @@
     "https://github.com/Okidoki9903/unsolved-science/pull/484",
     "https://openproblems-data.s3.amazonaws.com/resources_test/common/cxg_immune_cell_atlas/dataset.h5ad",
     "https://github.com/RickyDash/unsolved-science/commit/6ed517041919fb19b67f6532a863a7a3dc74a967",
-    "https://openproblems.bio/benchmarks/label_projection/"
+    "https://openproblems.bio/benchmarks/label_projection/",
+    "https://github.com/openproblems-bio/task_label_projection/pull/41",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3823",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3825",
+    "https://github.com/RickyDash/unsolved-science/commit/64cbd008de2396a915e584404b5fdec47b356273",
+    "https://github.com/RickyDash/task_label_projection/commit/229ab9a6776a88162cc7a96ea3fdc6f68ab1a13a"
   ],
   "payload": {
     "scope": "Software correctness, split integrity and bounded reproducibility; no scientific solution or new method is claimed.",
@@ -43,7 +48,7 @@
       "before": "if par[\"seed\"]:",
       "after": "if par[\"seed\"] is not None:",
       "patch_file": "artifacts/rickydash-label-projection-repro/upstream.patch",
-      "upstream_status": "Focused patch prepared locally; no upstream task PR has been opened."
+      "upstream_status": "Published as open draft task_label_projection PR #41, commit 6b2691d6a8c79134ab4a122e9701de012c49e789; hosted workflow awaits maintainer approval."
     },
     "execution": {
       "viash_version": "0.9.7",
@@ -173,6 +178,27 @@
       "No confidence interval treats correlated cells as independent biological replicates.",
       "The native Viash execution is not a successful Docker or Nextflow container-workflow run.",
       "No scientific verifier is registered for LIFE-20002. Schema and repro-manifest validation establish packaging integrity only; expert review remains required."
-    ]
+    ],
+    "batch_integrity_followup": {
+      "date": "2026-12-02",
+      "catalog_base": "3924a870f2e90afc335a10e943d37cfaca94fcdc",
+      "protocol_commit": "64cbd008de2396a915e584404b5fdec47b356273",
+      "task_commit": "229ab9a6776a88162cc7a96ea3fdc6f68ab1a13a",
+      "task_branch": "https://github.com/RickyDash/task_label_projection/tree/codex/observed-batch-splits-20261202-0457",
+      "artifact_directory": "artifacts/rickydash-label-projection-repro/batch_integrity",
+      "manifest": "artifacts/rickydash-label-projection-repro/batch_integrity/repro.json",
+      "official_processor_cases_per_campaign": 14,
+      "complete_campaigns": 2,
+      "commands_per_campaign": 34,
+      "expected_nonzero_exits_per_campaign": 5,
+      "regression_cases": 12,
+      "independent_extra_native_probes": 14,
+      "combined_seed_and_batch_test_scripts_passed": 3,
+      "independently_recomputed_metric_values_per_campaign": 16,
+      "independent_byte_identical_files_between_campaigns": 46,
+      "raw_input_matrices_in_git": false,
+      "execution": "Viash 0.9.7 native executable; Python 3.12.16; pinned dependencies; no Docker/Nextflow",
+      "limits": "Constructed unused/missing metadata variants; official resource unmodified validity preserved; one small resource; same Python environment reused; AI review is not human scientific review."
+    }
   }
 }

@@ -1,5 +1,7 @@
 # Reproducible batch holdouts for label projection
 
+**2026-12-02 follow-up:** [Observed-batch split validity](batch_integrity/README.md) demonstrates and repairs empty partitions caused by unused batch levels or invalid holdout counts, with two completed campaigns and independent raw-output verification. It extends this existing audit; the original protocol and execution outputs below remain unchanged.
+
 This LIFE-20002 contribution demonstrates and repairs an explicit-zero seed bug
 in Open Problems' existing label-projection processor. It also provides a small,
 executable evidence bundle that records the exact split and independently checks

@@ -1,3 +1,26 @@
+# Current follow-up — 2026-12-02, Asia/Singapore
+
+The original seed-zero contribution is preserved. The new
+[batch-integrity follow-up](batch_integrity/PROGRESS.md) has completed two native
+campaigns and independent review. Its protocol is published at
+`64cbd008de2396a915e584404b5fdec47b356273`; the focused task patch is published
+at `229ab9a6776a88162cc7a96ea3fdc6f68ab1a13a` on
+`RickyDash/task_label_projection:codex/observed-batch-splits-20261202-0457`.
+
+At this checkpoint, the new upstream task draft and the update to existing
+catalog draft #3416 are being prepared. Both scientific campaigns and all
+reviewer processes are finished. No scientific job remains running from this
+continuation. The task's existing #41/#42 hosted tests still await maintainer
+approval. The fork main was safely fast-forwarded to current upstream
+`3924a870f2e90afc335a10e943d37cfaca94fcdc`; unrelated branches were preserved.
+
+See the follow-up README for the 14 paired processor cases, unchanged classifier
+scores, all raw outputs, review and exact reproduction commands. Both new and
+combined manifests passed static validation; this does not execute the science.
+The history below describes the earlier publication and remains as a dated record.
+
+---
+
 # Durable progress checkpoint
 
 ## Current state — 2026-12-01, Asia/Singapore
