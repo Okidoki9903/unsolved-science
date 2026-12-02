@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21208",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "summary": "Spec audit of FORM-21208 (Armario, EACA 2012). The entry states no problem, and its only source is a one-page abstract whose whole text is: 'In this paper we tackle two open computational problems involving Hadamard matrices.' The questions stated in the author's companion paper (arXiv:1311.2427) are of three kinds: settled (does the permanent of a Sylvester matrix vanish; does Lemma 3.1 hold for all p > 4), vague, or still open and exact (inequality (1), Problem 2). A Lean file shows how easily the settled row question could be filed as a solution: the statement fails for every p >= 7, by one explicit set of 64 rows of H_128, and the conclusion of Proposition 4.1 fails for p = 7. That answer is in the Boolean-function literature (Carlet-Mesnager 2004/05 for p >= 10; p = 7, 8, 9 since 2024), so no open problem is claimed solved. The audit proposes inequality (1) as the specification.",
+  "proof_file": "artifacts/unbowedgod-hadamard-unnamed-problems-and-row-lemma/SylvesterRows.lean",
+  "spec_issue": {
+    "loophole": "The statement is generic boilerplate and the cited source contains no problem. The archived abstract is one page with one sentence: 'In this paper we tackle two open computational problems involving Hadamard matrices.' Nothing says which problems. The companion paper by the same author, On permanents of Sylvester Hadamard matrices (arXiv:1311.2427), contains four candidates, and a submitter may pick any. (a) Problem 1 (Wang 1974): can the permanent of a Hadamard matrix of order n > 2 vanish? For Sylvester matrices, the only case that paper treats, this was settled by Chabaud (arXiv:1802.08001, 2018). (b) Problem 2: is inequality (1), per((H_{2^n} x I)(I x H_{2^m})) >= per(H_{2^n} x I) per(I x H_{2^m}), true for all n, m >= 2? We found no answer. (c) Section 4 (1): study the spectrum of the function Phi. This is not a yes/no question. (d) Section 4 (2): 'Study if for each p > 4 Lemma 3.1 is true', that is, whether for 1 <= k <= p-1 any 2^k rows of H_{2^p} have a vanishing column sum. This reads like an open problem and has a cheap answer. Lean proves that it is false for every p >= 7, already for k = 6 (not_lemma31, answer): an explicit set of 64 rows of H_128 has no vanishing column sum, and padding carries it to every larger p. It also proves that the conclusion of Proposition 4.1 of the paper fails for p = 7 (no_codeword_of_weight_32, generator_rank). But (d) is not open: for k = p-1 the rows are the support of a balanced Boolean function and the lemma asks for a second zero of its Walsh transform. Carlet and Mesnager (eprint 2004/256; construction for p >= 10) and later papers (p = 7, 8, 9) contain balanced functions with exactly one Walsh zero, and none is reported to exist for p <= 6. Under the present entry the attached file could be filed as a solution of 'two open problems in Hadamard matrices'.",
+    "proposed_fix": "Name the problem. Suggested specification: Problem 2 of arXiv:1311.2427 in integer form. With P_k = per(H_{2^k}), H_{2^k} the Sylvester matrix, decide whether P_{n+m} >= P_n^(2^m) * P_m^(2^n) for all n, m >= 2; accept a proof for all n, m, or one pair (n, m) with the exact integers P_n, P_m, P_{n+m} that violates it. State what does not count: the pairs (2,2) and (2,3) (exact values P_2 = 8, P_3 = 384, P_4 = 50692096, P_5 = 6829323892021002240; both hold, check.py in the attached folder recomputes them with two methods), non-vanishing for Sylvester matrices (Chabaud), and any statement about Lemma 3.1 with p >= 7 (attached file and the one-Walsh-zero literature). A useful intermediate target is the exact value of P_6, which decides (2,4) and (3,3). If the row question is wanted, restrict it to what we could not find in the literature: for k = 4 and k = 5, for which p >= k + 2 do all sets of 2^k rows of H_{2^p} have a vanishing column sum? Link arXiv:1311.2427 as the source in place of the OpenAlex record, whose PDF link returned HTTP 403 in November 2026 (an archived copy of the abstract exists), and say that Wang's problem for general Hadamard matrices of order >= 32 is a separate problem."
+  },
+  "references": [
+    "https://openalex.org/W2277730255",
+    "http://web.archive.org/web/2016id_/http://www3.uah.es/eaca2012/textos/ponentes/armario.pdf",
+    "https://arxiv.org/abs/1311.2427",
+    "https://arxiv.org/abs/1802.08001",
+    "https://eprint.iacr.org/2004/256",
+    "https://eprint.iacr.org/2026/037",
+    "https://ieeexplore.ieee.org/document/10619662/"
+  ]
+}
