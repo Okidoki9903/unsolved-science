@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10030",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": ["OpenAI Codex", "NumPy weighted least squares", "block-deletion cross-check"],
+  "agent": "Codex",
+  "summary": "Reduce a developmental timing claim to two observable questions. Can earlier landmarks improve prediction at a held-out temperature, and does matching those landmarks to the same embryo matter? Using original time-lapse data, a fly forecast improved from 56.3 to 26.8 minutes mean absolute error. Reassigning earlier times within the same batch still gave 28.6 minutes. The individual-specific advantage was uncertain, as was the extra value of earlier timing in the frog cohort.",
+  "date": "2026-12-02",
+  "reduction": {
+    "target": "Out-of-temperature prediction of a later stage and individual-specific value of the earlier pace",
+    "argument": "Fit a temperature-only model and a model adding earlier developmental duration on the same training batches. Withhold every observation at the target temperature, and predict a nonoverlapping later interval. Comparing aligned error with the exact expected error for a permutation of earlier durations within each held-out imaging batch preserves temperature and each batch's marginal early and late durations, while breaking their individual linkage. If the advantage vanishes under that comparison, the data support a predictive batch signal but provide weaker evidence for individual-specific pace. The fly and frog workbooks supply 177 complete embryos from 31 batches. The reduction operationalizes observable timing information; a molecular clock mechanism still requires separate evidence."
+  },
+  "proof_file": "artifacts/rickydash-embryo-timing/repro.json",
+  "references": [
+    "https://doi.org/10.15252/msb.20209895",
+    "https://github.com/wuhrlab/ArrheniusAndAnimalDevelopment/tree/d8ee63bed190d7ab510dd626807b307a82422366",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3496"
+  ]
+}

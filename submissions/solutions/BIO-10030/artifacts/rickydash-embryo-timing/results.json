@@ -1,0 +1,105 @@
+{
+  "fly": {
+    "embryos": 55,
+    "batches": 11,
+    "distinct_temperatures": 11,
+    "temperature_range_C": [
+      14.3,
+      30.1
+    ],
+    "batches_with_multiple_embryos": 11,
+    "batch_balanced_MAE_min": {
+      "constant": 216.20914344670197,
+      "proportional": 37.754234449819684,
+      "temperature": 56.291582846253135,
+      "temperature_and_pace": 26.769437207709995,
+      "within_batch_permuted": 28.551226207526256
+    },
+    "interior_only_MAE_min": {
+      "constant": 176.37778926690723,
+      "proportional": 28.50068115675443,
+      "temperature": 32.46834257225991,
+      "temperature_and_pace": 17.120770332271277,
+      "within_batch_permuted": 19.29851244315782
+    },
+    "paired": {
+      "pace_minus_temperature": {
+        "mean_MAE_change_min": -29.522145638543137,
+        "conditional_temp_bootstrap_95": [
+          -57.59504118373748,
+          -8.341332395887624
+        ],
+        "batches_improved": 10
+      },
+      "pace_minus_within_batch_permuted": {
+        "mean_MAE_change_min": -1.7817889998162626,
+        "conditional_temp_bootstrap_95": [
+          -4.390486190004426,
+          0.3426079586106833
+        ],
+        "batches_improved": 5
+      }
+    },
+    "workbook_counts": {
+      "all_sheets": 13,
+      "all_timestamp_rows": 85,
+      "out_of_range_sheets": 2,
+      "timestamp_rows_in_range": 74,
+      "accumulated_cross_checks": 55,
+      "missing_landmark": 19,
+      "complete_embryos": 55
+    }
+  },
+  "frog": {
+    "embryos": 122,
+    "batches": 20,
+    "distinct_temperatures": 19,
+    "temperature_range_C": [
+      12.2,
+      28.9
+    ],
+    "batches_with_multiple_embryos": 20,
+    "batch_balanced_MAE_min": {
+      "constant": 399.40573483929813,
+      "proportional": 74.82796001472104,
+      "temperature": 87.15311502845793,
+      "temperature_and_pace": 81.5745287526721,
+      "within_batch_permuted": 82.09533443860204
+    },
+    "interior_only_MAE_min": {
+      "constant": 369.34723602971275,
+      "proportional": 67.77645386771854,
+      "temperature": 85.16116357700449,
+      "temperature_and_pace": 75.91451601245386,
+      "within_batch_permuted": 76.49318899682046
+    },
+    "paired": {
+      "pace_minus_temperature": {
+        "mean_MAE_change_min": -5.578586275785845,
+        "conditional_temp_bootstrap_95": [
+          -25.644631161135166,
+          13.973504796943555
+        ],
+        "batches_improved": 11
+      },
+      "pace_minus_within_batch_permuted": {
+        "mean_MAE_change_min": -0.5208056859299435,
+        "conditional_temp_bootstrap_95": [
+          -2.4825279288162063,
+          1.28224470994411
+        ],
+        "batches_improved": 5
+      }
+    },
+    "workbook_counts": {
+      "all_sheets": 25,
+      "all_timestamp_rows": 154,
+      "out_of_range_sheets": 3,
+      "timestamp_rows_in_range": 143,
+      "accumulated_cross_checks": 122,
+      "missing_landmark": 21,
+      "in_range_sheets_without_complete_embryos": 2,
+      "complete_embryos": 122
+    }
+  }
+}
