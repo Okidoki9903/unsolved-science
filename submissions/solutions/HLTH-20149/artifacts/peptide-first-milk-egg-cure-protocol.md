@@ -439,6 +439,30 @@ MixMHC2pred 2.1-beta1 said best 18.6 / 27.1; NetMHCIIpan 4.3k is even more negat
 - The three re-uploaded rev-9 files (library CSV, mask status JSON, exclusion-intervals CSV) were verified byte-identical (same SHA-256) to the copies already filed in revision 9 — no new content from them. The paste's claim that the FASTA was attached was wrong for the third time; no FASTA file arrived. This file was generated locally from the verified reference, not from a partner upload.
 - `Gal_d_4_mask_status.json` is unchanged: mask_complete false, release_allowed false. The FASTA supplies the reference sequence; it does NOT complete the mask (5 Wang intervals still unverified, 1 dominant).
 
+## Dual-allergen endpoint audit — 2 December 2026 (revision 22)
+
+**Prediction, falsification criterion, and minimal protocol unchanged.**
+
+### What was audited
+
+- Wood et al. 2024, *N Engl J Med* (PMID 38407394; PMC11193494) — OUtMATCH stage 1, pediatric: 177 children and adolescents, 118 omalizumab / 59 placebo. Key secondary endpoints: consumption of a single dose of at least 1,000 mg of food protein without dose-limiting symptoms, on treatment at week 16. Milk: 27/41 (66%) omalizumab vs 2/21 (10%) placebo. Egg: 34/51 (67%) vs 0/20 (0%). The denominators differ by food; joint eligibility and joint outcomes are not reported in those margins.
+- The paper's own multi-food figures (69% consumed 1,044 mg cumulative of two foods, 47% of three foods) are any-food counts, not the milk-plus-egg joint rate — they do not pin the milk+egg joint rate either.
+
+### Exact result — sharp logical bounds from the margins alone
+
+- Conditioned on d dual-eligible participants, the dual-success count ranges from max(0, max(0, 27−(41−d)) + max(0, 34−(51−d)) − d) to min(d, 27, 34). Inclusion–exclusion only; no independence assumption. At d = 20 the compatible range is 0–20 dual successes (0–100%); at d = 41 it is 10–27 (24.4–65.9%). No exact dual-eligible count can be recovered from the published margins alone. In the placebo arm the egg numerator is zero, so any nonempty dual cohort has zero observed joint threshold successes from these margins.
+- These are logical bounds, NOT a confidence interval, an estimate, or a cure probability. They say nothing about adult dual-allergy efficacy, ordinary servings, or off-treatment remission. This audit does not invalidate omalizumab efficacy and does not claim a cure.
+- Verification (re-run 2 December 2026): `python bounds.py` regenerates `bounds_results.csv` byte-identically; `test_bounds.py` passes 3/3, including an exhaustive sharpness check over 489 distinct margin configurations (populations of size 1–4, all nine per-person eligibility/outcome combinations, no gaps).
+
+### Remedy (PROPOSED reporting extension, not retroactive)
+
+- Do not change this PR's prespecified six-month endpoint retroactively. At future follow-up, report joint baseline eligibility, joint ordinary-serving challenge outcomes, treatment/maintenance status, attrition, and follow-up at the participant level (or privacy-preserving cross-tabulations), with outcomes at 12, 24, and 60 months. Report the all-randomized observed joint success over the enrolled denominator as a conservative composite, and missing-outcome bounds separately. Never equate IgE changes with clinical tolerance.
+
+### Artifacts and what was NOT filed
+
+- Artifacts: `dual_remission_endpoint_audit/bounds.py`, `test_bounds.py`, `bounds_results.csv`, `README.md`. The draft standalone PR body for this audit was NOT filed as a separate PR; the audit is folded in here as supporting artifacts to #4007.
+- The companion memory-reprogramming benchmark was reviewed and NOT filed: verified code and a real dataset (PRJEB102286), but no biological result, at most 3 biological units with unresolved animal/pooling IDs, and its own stop conditions say HOLD.
+
 ## What must precede an efficacy trial
 
 Lock the identity, composition, route, schedule and manufacturing specifications of one candidate. Establish evidence of recognition across the intended population, assess immediate effector-cell activation, and complete independent safety review and staged clinical safety evaluation of the combined product. Until these prerequisites are met, this is a research design. Eligibility, challenge procedures, rescue access, individual stopping rules and trial-wide pause rules require ethics approval and specialist oversight. Participants who need ongoing anti-IgE therapy for clinical care should not be asked to discontinue it to qualify.
@@ -497,3 +521,4 @@ Track per-food basophil responses, functional IgE and antigen-specific T- and B-
 - https://pubmed.ncbi.nlm.nih.gov/40447195/
 - https://pmc.ncbi.nlm.nih.gov/articles/PMC12290251/
 - https://clinicaltrials.gov/study/NCT06631677
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC11193494/
