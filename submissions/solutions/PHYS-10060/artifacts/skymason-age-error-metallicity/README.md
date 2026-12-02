@@ -1,0 +1,7 @@
+# Stellar age error and metallicity spread
+
+Install `numpy==1.26.4 requests==2.32.3` and run `python replay.py` (CPython 3.11). An optional file argument reads the tab-separated VizieR response offline. The source is Pinsonneault et al., APOKASC-3 Table 4. The results archive gives every bin, stage, threshold and sample size. The source projection is sorted by numeric KIC and hashed after trimming fields, joining with tabs, and appending one newline per row. Source projection SHA-256: 3f2bc38d56a45494526875671e73cce8bcef097fb31c93311ab7c5b87b0abec1. Research run: https://github.com/SkyMason/unsolved-science/actions/runs/46593258343 .
+
+Use just the published unambiguous recommended classes RGB or RC, the matching age and asymmetric age errors, measured [Fe/H], and ages strictly between 0 and 14 Gyr. Divide the larger absolute error tail by the age. The eligible baseline has measured errors but no fractional cutoff. Compare 30%, 20% and 10% cuts in fixed [0,2), …, [12,14) Gyr intervals. IQR uses linearly interpolated sample quartiles. The 20-survivor rule governs the ranking only; all counts remain visible. The 8–10, 10–12 and 12–14 Gyr bins retain 18, 0 and 1 stars at 10%.
+
+The 6–8 Gyr sample also shifts in median iron abundance from −0.0263 to +0.1734 dex. These are selection-sensitive statistics on the observed Kepler fields. No underlying Galactic trend or correction for stellar selection effects has been inferred. This work uses the VizieR catalogue access service and the published APOGEE–Kepler asteroseismic collaboration data.
