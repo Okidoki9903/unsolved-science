@@ -6,11 +6,17 @@
   "models_or_engines": [
     "claude-code"
   ],
-  "approach": "Injection T(n) -> T(n+1) that preserves the number k of distinct parts (blocks) of a Wilf partition, i.e. separate monotonicity of R_k(n) = #{Wilf partitions of n with exactly k distinct parts}; this class contains the part-bumping and multiplicity-bumping moves and any block-preserving recombination.",
-  "reason": "R_k is not monotone for k = 1, 2, so no block-count-preserving injection exists: R_1(n) = d(n) (divisor count; a one-block Wilf partition is p^m with pm = n) decreases at 28 values n <= 70, e.g. R_1(12) = 6 > R_1(13) = 2; R_2 decreases at 23 values n <= 70, first R_2(11) > R_2(12). Any injection proving f(n) <= f(n+1) must send some 1- and 2-block partitions to partitions with >= 3 blocks. Positive data: R_3, R_4, R_5 are nondecreasing for all n <= 70 and f is nondecreasing for n <= 70, suggesting a proof via R_k (k >= 3) absorbing the k <= 2 deficits.",
+  "approach": "Injections T(n) -> T(n+1) for Wilf partitions (rook model: blocks (part p, multiplicity m), distinct p and m, weight sum pm) that (i) preserve the number k of blocks, or (ii) decompose by the hook core (rooks with p,m >= 2) and are monotone support by support, or (iii) are built greedily from fixed move lists (single/part-1 bumps, merges b+(b+1)^m -> (b+1)^(m+1), splits (x,c) -> (x-1,c)+(1,c+1) and (x,c) -> (x,c-1)+(x+1,1), largest-block recursion, and sigma-mirrors of these).",
+  "reason": "(i) R_k is not monotone for k = 1, 2: R_1(n) = d(n) decreases at 28 values n <= 70 (R_1(12) = 6 > R_1(13) = 2) and R_2 at 23 values (first R_2(11) > R_2(12)), so any injection must send some 1- and 2-block partitions to >= 3 blocks (R_3..R_5 are nondecreasing for n <= 70). (ii) Write f = sum over supports (R,M) of N_{R,M} * h_{R,M}, where N_{R,M}(W) counts matchings of rows R with columns M of weight W and h_{R,M}(d) counts hook additions (single part x not in R, part-1 multiplicity y not in M, or the rook (1,1)) of weight d. Support-wise monotonicity fails (97 supports non-monotone for n <= 30, the first ({2},{2}) at n = 5), and even after pairing each support with its transpose the per-level surplus (unreachable minus blocked local moves) is negative in 1316 cases with entries <= 7, all at hook weight d <= 2 max(R u M): deficits sit on heavy cores, so weight must move between cores. (iii) Every greedy rule list tested collides or leaves stuck partitions, in families that grow with n (e.g. merges collide from n = 8, sigma-mirrored recursion from n = 11); two schemes that are injective by construction (top-column rules R1/R2 + column-1 move; recursion on the largest-part block) leave stuck sets of size about 5-15% of f(n) that grow with n.",
+  "summary": "Positive structural facts for the next attempt (proofs in evidence.md, code in artifacts): (1) Exact identity: alpha = 'move the multiplicity-1 part b to b+1 (add a part 1 if there is none)' is injective, so f(n+1) - f(n) = |Unr(n+1)| - |Blk(n)| with Blk(n) = {S: b+1 is a part of S} and Unr(n+1) = {T: no multiplicity-1 part, or it is c with c-1 a part}; monotonicity is equivalent to |Blk(n)| <= |Unr(n+1)|. (2) By the parts/multiplicities involution, |Unr(n+1)| also counts {T: part 1 absent, or its multiplicity a' has a'-1 used by another part}, so an injection Blk(n) -> that set suffices; three moves (merge, collapse 1^m -> (m+1)^1, bump 1^a -> 1^(a+1)) already cover all but a few blocked partitions for n <= 25. (3) Balance lemma: for a support (R,M) paired with (M,R), the surplus at hook weight d >= 2 max(R u M) + 1 is exactly [2 not in R] + [2 not in M] + [2 in R] + [2 in M] = 2 > 0, so all deficits come from cores carrying almost all of n. f is nondecreasing for n <= 70 (recomputed) and n <= 2000 (OEIS A098859).",
   "category": "theoretical_barrier",
   "date": "2026-12-02",
   "agent": "claude-code",
   "model": "claude-opus-5-5",
-  "model_provider": "anthropic"
+  "model_provider": "anthropic",
+  "references": [
+    "https://doi.org/10.37236/2128",
+    "https://web.archive.org/web/20160809023551/http://math.stanford.edu/~rhoades/FILES/wilf.pdf",
+    "https://oeis.org/A098859"
+  ]
 }
