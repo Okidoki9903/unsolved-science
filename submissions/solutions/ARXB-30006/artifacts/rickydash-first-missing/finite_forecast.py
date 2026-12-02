@@ -59,11 +59,21 @@ def exp_negative(x):
 
 
 def coverage_forecast(j, time):
+    return poisson_product(mass_classes(j), time)
+
+
+def poisson_product(classes, time):
+    """Enclose a product over all labels using exact masses and multiplicities."""
     lower = upper = Q(1)
-    for p, count in mass_classes(j).items():
+    for p, count in classes.items():
         low_factor = 1 - exp_negative(time[0]*p)[1]
         high_factor = 1 - exp_negative(time[1]*p)[0]
-        lower, upper = outward(lower*low_factor**count, upper*high_factor**count)
+        while count:
+            if count % 2:
+                lower, upper = outward(lower*low_factor, upper*high_factor)
+            count //= 2
+            if count:
+                low_factor, high_factor = outward(low_factor**2, high_factor**2)
     return lower, upper
 
 

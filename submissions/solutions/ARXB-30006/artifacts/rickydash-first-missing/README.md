@@ -7,6 +7,8 @@ Which branching pattern is the first to be absent when patterns are inspected in
 | Retained | The missing patterns at the transition are orientations of the caterpillar. Their count has a Poisson limit, yielding an elementary formula for both probabilities. | [Ordered theorem and exact checks](./proof.md) |
 | Forgotten | A product over the unordered shape probabilities gives the coverage probability. Successive median coverage times separate by at least a harmonic factor. | [Unordered theorem, error order and exact checks](./unordered.md) |
 
-At 1,000 leaves the ordered forecast has total variation error between 0.009006891 and 0.009006892. The unordered forecast at the same size has error between 0.361952398 and 0.361952399. Two finite-tree recurrences also certify the errors at 256 and 512 leaves. [Finite-tree results and replay](./finite.md)
+The full distribution has a more accurate approximation. Its tail at each size is the probability of covering that size in a Poisson sample of shapes. Taking successive differences gives every atom. The total variation error is at most $n^{-1+o(1)}$ for either child-order convention. [Full distribution, proof and calculator](./all-sizes.md)
+
+At 1,000 leaves the ordered two-point forecast has total variation error between 0.009006891 and 0.009006892. The unordered two-point forecast at the same size has error between 0.361952398 and 0.361952399. For the full distributions the corresponding errors are about 0.008251 and 0.002770. Two finite-tree recurrences also certify the errors at 256 and 512 leaves. [Two-point results](./finite.md) · [Full-distribution certificates](./all-sizes-results.json)
 
 The asymptotic results have written proofs. Lean checks finite combinatorial statements, and the standard-library Python programs independently check the reported numerical enclosures.
