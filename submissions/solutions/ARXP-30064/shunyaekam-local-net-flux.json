@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30064",
+  "contribution_type": "spec_audit",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "GPT-6.2 Sol",
+    "Python exact arithmetic"
+  ],
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "summary": "Separate QTAIM pointwise zero flux from its integrated condition using a positive, normalizable one-electron trial density.",
+  "artifact_file": "artifacts/shunyaekam-local-net-flux/method.md",
+  "spec_issue": {
+    "loophole": "Section 2.1 distinguishes pointwise interatomic zero flux from a net flux integral. Without a definition-level gate, a solver can satisfy the integrated condition and claim to have recovered the local basin criterion. This defect persists for smooth strictly positive, normalized one-electron-representable densities. On the unit sphere, the normal derivative for ρ=e^(−r²)(1+r⁴+x/2)/Z is −e^(−1)x/(2Z). Its integral vanishes by reflection, but its north and south polar values along the x axis differ and are nonzero.",
+    "proposed_fix": "For the source question about the origin of the topological atom, record the net-to-local converse as false at the density-criterion level and state which additional assumptions are to be used to recover Bader basins. Require a pointwise condition or an equivalent dynamical invariant with attractor-basin conditions. State the admissible density class and whether the argument requires stationary Coulomb eigenstates. The explicit density is a negative control for the bare implication and does not settle the stationary molecular question."
+  },
+  "references": [
+    "https://arxiv.org/pdf/1706.02288v4#page=6",
+    "https://doi.org/10.1002/qua.25637",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1705"
+  ]
+}
