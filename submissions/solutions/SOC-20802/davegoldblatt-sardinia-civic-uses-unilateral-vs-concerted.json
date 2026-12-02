@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20802",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "A 2019 article on three Italian Constitutional Court decisions declaring some Sardinian civic-use interventions unconstitutional, and on concerted solutions through Article 54 implementing rules.",
+  "spec_issue": {
+    "loophole": "The catalog does not state the contrast the abstract draws. The Constitutional Court declared some interventions of the Sardinian legislator unconstitutional; these were aimed at main problems in managing land subject to civic use. According to the abstract, the Court's restrictive jurisprudence and the need to find solutions in agreement with the State lead to concerted solutions, in particular the implementing rules provided by Article 54 of the Sardinian Statute.",
+    "proposed_fix": "For each civic-use management problem that the struck-down regional interventions addressed, record two things: the route used (an intervention by the Sardinian legislator alone, which this record calls 'unilateral') and the Court's result. Then ask whether the concerted route the abstract points to (Article 54 implementing rules agreed with the State) could address the same problem. Check the article itself for any ruling or experience with that route; the abstract reports none. Illustrative pair: a land-management measure adopted only by the Sardinian legislator, the kind of intervention the abstract says the Court declared unconstitutional in some cases, versus a comparable measure pursued as an Article 54 implementing rule agreed with the State, the concerted route the abstract points to. The pair is constructed, and the abstract does not say any specific measure was moved from one route to the other."
+  },
+  "artifact_file": "artifacts/davegoldblatt-sardinia-civic-uses-unilateral-vs-concerted/source_check.py",
+  "references": [
+    "https://doi.org/10.1443/96197",
+    "https://iris.unica.it/handle/11584/286150"
+  ]
+}

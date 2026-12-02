@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20821",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "An abstract traces Kelsen's view of law-application shifting from mere logical conclusion to judicial creation across his 1911, 1925 and 1934 works.",
+  "spec_issue": {
+    "loophole": "Only the author abstract is available. It surveys Kelsen's Hauptprobleme der Staatsrechtslehre (1911), Allgemeine Staatslehre (1925) and Reine Rechtslehre (1934). It says law-application (Rechtsanwendung) transforms from an initial view of it as a mere logical conclusion into a creation embodied by the judicial moment. The constitutive character of law-application is described as substantiated step by step in his work. The abstract does not say which work marks which stage, so the dating of the shift across the three works is open. It also says the reconstruction ends in a procedural outlook of law, with the perspective of the Pure Theory's self-transcendence, while 'Who watches the watchmen?' remains unresolved within the boundaries of a normative theory.",
+    "proposed_fix": "Collect the passages in the three named works that describe how a court reaches a decision under a general norm. Classify each one as deductive (the decision follows logically from the norm) or constitutive (the decision adds something the norm does not fix). If the abstract's step-by-step account maps onto the publication order, the constitutive share should rise from 1911 to 1925 to 1934. A mostly constitutive early text, or deductive passages persisting into 1934, would locate the shift differently than that mapping assumes. Consider a general norm that admits two readings, where a court picks one. A passage calling the judgment a conclusion drawn from the norm is classed as deductive. A passage saying the court's choice itself produces the individual norm is classed as constitutive. Passages that only describe the hierarchy of norms (gradation) without characterizing the court's choice are excluded."
+  },
+  "artifact_file": "artifacts/davegoldblatt-kelsen-application-deduction-to-creation/source_check.py",
+  "references": [
+    "https://doi.org/10.2139/ssrn.2389697",
+    "https://api.crossref.org/works/10.2139/ssrn.2389697"
+  ]
+}
