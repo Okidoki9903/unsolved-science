@@ -204,3 +204,114 @@ theorem extension {V E J : Type} (r m : Nat) (hook : Bool)
       omega
 
 end TriangleCactus
+
+namespace CactusLinear
+
+theorem widthOfFour (a b c d h : Int)
+    (ac : a+h ≤ c) (ad : a+h ≤ d) (bc : b+h ≤ c) (bd : b+h ≤ d) :
+    max a b+h ≤ min c d := by
+  by_cases ab : a ≤ b <;> by_cases cd : c ≤ d <;>
+    simp only [Int.max_def, Int.min_def, ab, cd, ↓reduceIte] <;> omega
+
+/-- With a fixed nonzero A mark, vary the C mark. -/
+theorem aWindow (D x : Int) (hD : 1 ≤ D) (hx : D+1 ≤ x ∧ x ≤ 4*D) :
+    max 1 (x-3*D)+(D-1) ≤ min (2*D) (x-1) := by
+  apply widthOfFour <;> omega
+
+/-- With a fixed B mark, vary the C mark. -/
+theorem bWindow (D v : Int) (hD : 1 ≤ D) (hv : 1 ≤ v ∧ v ≤ 3*D) :
+    max 1 (D+1-v)+(D-1) ≤ min (2*D) (4*D-v) := by
+  apply widthOfFour <;> omega
+
+/-- With a fixed C mark, vary B. This also covers a negative mark created at the hub. -/
+theorem cWindow (D t : Int) (hD : 1 ≤ D) (ht : -D ≤ t ∧ t ≤ 2*D) :
+    max 1 (D+1-t)+(D-1) ≤ min (3*D) (4*D-t) := by
+  apply widthOfFour <;> omega
+
+theorem rootWindow (D : Int) : 1+(D-1) = D := by
+  omega
+
+/-- Each prior child mark or triangle sum rules out at most one parameter
+    in its affine expression. -/
+theorem oneForbidden (m c x y : Int) (hm : m = -1 ∨ m = 1 ∨ m = 2)
+    (h : m*x+c = m*y+c) : x = y := by
+  rcases hm with rfl | rfl | rfl <;> omega
+
+theorem existsOutside (n : Nat) (bad : List (Fin n)) (h : bad.length < n) :
+    ∃ j, j ∉ bad := by
+  by_cases success : ∃ j, j ∉ bad
+  · exact success
+  · exfalso
+    have sub : List.finRange n ⊆ bad := by
+      intro j _
+      by_cases hj : j ∈ bad
+      · exact hj
+      · exact False.elim (success ⟨j,hj⟩)
+    have len := (List.nodup_finRange n).length_le_of_subset sub
+    simp only [List.length_finRange] at len
+    omega
+
+/-- A D-choice window with D=3e has room after i<e triangle insertions.
+    The two child lists count previously assigned non-hub vertices. -/
+theorem nextChoice (e i : Nat) (hi : i < e)
+    (child₁ child₂ sums : List (Fin (3*e)))
+    (hc : child₁.length+child₂.length ≤ 2*i) (hs : sums.length ≤ i) :
+    ∃ j, j ∉ child₁ ∧ j ∉ child₂ ∧ j ∉ sums := by
+  have len : ((child₁++child₂)++sums).length < 3*e := by
+    simp only [List.length_append]
+    omega
+  obtain ⟨j,hj⟩ := existsOutside _ _ len
+  simp only [List.mem_append, not_or] at hj
+  exact ⟨j,hj.1.1,hj.1.2,hj.2⟩
+
+/-- Signs, slot bounds and the preserved three lengths of the changed core triangle.
+    N is the final labeling parameter. -/
+theorem coreTriangle (D r x v N : Int) (hD : 1 ≤ D) (hr : 7*D < r) (hN : 0 ≤ N)
+    (hx : x = 0 ∨ (D+1 ≤ x ∧ x ≤ 4*D)) (hv : 1 ≤ v ∧ v ≤ 3*D) :
+    let B := 4*r+2
+    let s := x+v
+    let t := x-v
+    let j := 3*r-2*s
+    let Q := B-s
+    let P := r+2+s
+    1 ≤ s+1 ∧ s+1 ≤ r ∧
+      0 < j ∧ r+2 ≤ P ∧ P ≤ 2*r+1 ∧ 3*r+3 ≤ Q ∧ Q ≤ B ∧
+      r < 3*r-2*v ∧ 0 ≤ 2*x ∧ 2*x < 3*r-2*v ∧ 3*r-2*v < N+B+t ∧
+      Q-P = j ∧
+      (3*r-2*v)-2*x = j ∧
+      (N+B+t)-2*x = N+Q ∧
+      (N+B+t)-(3*r-2*v) = N+P := by
+  dsimp only
+  omega
+
+theorem rootReleasedSlot (r v : Int) :
+    (4*r+2)+(-v) = (4*r+2)-v := by
+  omega
+
+theorem helperTriangle (D p t N : Int) (hp : 2*D ≤ p) (h₄ : p % 4 = 0)
+    (hN : 0 ≤ N)
+    (ht : 1 ≤ t ∧ t ≤ 2*D) :
+    let r := 3*p+1
+    let B := 4*r+2
+    let k := 3*p+3-2*t
+    let q := B+3*p+3-t
+    1 ≤ t ∧ t ≤ p+1 ∧ 1 ≤ k ∧ k ≤ r ∧ k%2 = 1 ∧
+      B < B+t ∧ B+t < q ∧ q ≤ B+4*p+2 ∧ k < N+q ∧
+      q-(B+t) = k ∧ (N+q)-k = N+B+t := by
+  dsimp only
+  omega
+
+def initialOrder (e : Nat) : Nat := 4*((7*e+3)/4)
+
+theorem threshold (e : Nat) :
+    7*e ≤ initialOrder e ∧ initialOrder e ≤ 7*e+3 ∧ initialOrder e % 4 = 0 ∧
+    3*(9*initialOrder e+4)+1 ≤ 189*e+94 := by
+  unfold initialOrder
+  omega
+
+theorem thresholdByOffHub (e d : Nat) (he : e ≤ 2*d) :
+    3*(9*initialOrder e+4)+1 ≤ 378*d+94 := by
+  have h := (threshold e).2.2.2
+  omega
+
+end CactusLinear

@@ -65,7 +65,7 @@
     "checkerCommand": "python -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10213/artifacts/flash631-bounded-pendants/Extend.lean",
     "compiled": true,
     "kernelRechecked": true,
-    "declarations": 99,
+    "declarations": 138,
     "axioms": [
       "propext",
       "Classical.choice",
@@ -80,12 +80,33 @@
     "maximumBlocks": 13
   },
   "stagedFilesSha256": {
-    "README.md": "0e2eb57d4cc80046712c055dea3f4f2f77981c71a15fdb2d7bd1c59b5624ef21",
+    "README.md": "889c1ec583b7bd0e1e1bd45e37de01a405576972ded5a4f4dc685a849c454e34",
     "verify.py": "8d68b937adcc396a2071e6b03882e409bb53c0525b4123660b6915ab0090b871",
     "four.json": "32054d628b2252eda8b0dc6f29ed50dfcf995e8da1dfe0a9e2920938011394bb",
     "five.json": "b646b7f2ebf1bbdbcc627b0e6364e9c946653bae56568ecfa6071e28fd505796",
     "suffix-controls.json": "1fac04d807de2613c53b641a2c7f22b07f02899215032d7fcfd27ec4cffaea99",
-    "Extend.lean": "a91c9318f6c26f5ee5c102fcc9c9a6ad4ddd9c4392c8645d358dee43fd159d0b"
+    "Extend.lean": "9e1a37d4ba5291951dc19a79c930a8fa132f89dc5cff3af618edb827a827bbaa",
+    "linear/README.md": "e34faf36524a26c7b1b4f888ebad184ddb0a44000a39d4b0d3323f837c92a2cb",
+    "linear/linear.py": "3593e11f85a9cf661dafab24438ea24f54358e96da3a5cda63afff74ceb7b813",
+    "linear/verification.json": "4a41e09ba5d111137c103fb780d0e9dfcb0f79510729ce60295558ac86ee0eba"
   },
-  "submissionMetadataSha256": "27e3abb0f44af21738c9d2105dfd63acf2ee6f600d03b96270b137a46e294928"
+  "submissionMetadataSha256": "4a37199cf1a30da79e865c524cc0d2aebb88a97c54bada72a283ed790f0e14ad",
+  "leanBeforeLinearIntegration": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "checkerCommand": "python -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10213/artifacts/flash631-bounded-pendants/Extend.lean",
+    "compiled": true,
+    "kernelRechecked": true,
+    "declarations": 99,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "a91c9318f6c26f5ee5c102fcc9c9a6ad4ddd9c4392c8645d358dee43fd159d0b"
+  },
+  "linearChecks": {
+    "command": "python -S -B linear/linear.py",
+    "record": "linear/verification.json",
+    "literalChecks": 1622
+  }
 }

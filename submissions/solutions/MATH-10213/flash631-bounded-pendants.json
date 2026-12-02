@@ -6,17 +6,19 @@
   "agent": "Codex",
   "models_or_engines": ["OpenAI Codex", "Python 3.12", "Lean 4.36.0"],
   "date": "2026-12-02",
-  "summary": "Verify Rosa's conjecture at every order for a triangular cactus with a hub incident to all but four or all but five blocks. The 38 and 119 rooted types have compatible affine labelings that extend using Langford pairings. A shared checker verifies 2,611 exceptional-order labelings. The full conjecture remains open.",
+  "summary": "Prove that a triangular cactus with N blocks and d blocks away from a chosen hub has Rosa's labeling with the hub labeled zero whenever N is at least 378d+94. A direct construction gives a linear-size affine seed for every rooted core. For four or five off-hub blocks the reduction also covers all feasible orders using 157 affine seeds and 2,611 checked exceptional-order labelings. The full conjecture remains open.",
   "artifact_file": "artifacts/flash631-bounded-pendants/README.md",
   "proof_file": "artifacts/flash631-bounded-pendants/Extend.lean",
   "reduction": {
-    "target": "Together with the known at-most-three-pendant result, restrict possible counterexamples to triangular cacti with at least six blocks away from every vertex.",
-    "argument": "Root the block-vertex incidence tree at the hub and remove the plain hub vanes. A weighted multiset recurrence enumerates every remaining rooted shape. Each shape has a checked affine seed on r blocks whose edge differences at final order N are 1 through r and N+1 through N+2r. For N at least 3r+1, Simpson's perfect or hooked Langford pairing supplies the remaining differences by adding plain hub vanes. The hooked hole becomes the missing difference 3N. The exceptional feasible orders below this threshold have explicit labelings. Lean checks the extension under the seed and pairing hypotheses. Python checks the affine seeds, the finite exceptional orders, and completeness of the rooted table."
+    "target": "Restrict possible counterexamples by a linear bound on the block count in terms of the number of off-hub blocks, and cover all feasible orders for four or five off-hub blocks.",
+    "argument": "Remove the plain hub triangles from the rooted incidence tree. Assign core vertices marks in three color classes, using intervals with at least 3e choices at each of the e triangle insertions. Distinct triangle sums select distinct pairs from an extremal Langford block. Local replacements preserve every edge difference and use distinct released vertex slots. Together with a second extremal block and an ordinary Skolem block this yields an affine seed of order 9p+4 with p=4*ceil(7e/4). Simpson's pairing theorem then supplies labels at all final orders at least 27p+13, bounded by 378d+94. Smaller explicit seeds and checked exceptional labelings cover every feasible order for four or five off-hub blocks. Lean checks the arithmetic and finite choice argument, and Python checks the corresponding literal labels in finite controls and the full four- and five-block inventories."
   },
   "references": [
     "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
     "https://doi.org/10.1016/0012-365X(83)90008-0",
     "https://files01.core.ac.uk/download/491343147.pdf#page=66",
+    "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
+    "https://bica.the-ica.org/Volumes/84/Reprints/BICA2018-24-Main-Reprint.pdf#page=10",
     "https://github.com/Okidoki9903/unsolved-science/pull/2160"
   ]
 }

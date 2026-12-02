@@ -1,4 +1,10 @@
-# Graceful labelings with four or five triangles away from a hub
+# Rosa labelings with a prescribed hub
+
+Let $G$ be a triangular cactus with $N$ blocks and choose any vertex $o$ as its hub. If $d$ blocks do not contain $o$ and $N\ge378d+94$, then $G$ has the labeling predicted by Rosa, with $o$ labeled zero. Equivalently, start with any unlabelled rooted triangular cactus and add plain triangles at its chosen hub until the total order reaches the bound. Every larger total order works as well.
+
+The proof assigns three colors to the rooted core and uses the color marks to construct its labeling. If the core has $e$ triangles after removing plain hub triangles, the construction uses an ordinary affine seed of order $S=9p+4$ with $p=4\lceil7e/4\rceil$. This gives the sharper sufficient order $N\ge27p+13$ for that core. Since $e\le2d$, the general bound is linear in $d$. [Linear bound and construction](linear/README.md)
+
+## Four or five triangles away from a hub
 
 Let $G$ be a connected graph whose blocks are triangles, and let $N$ be its number of blocks. Suppose there is a vertex $v$ in exactly $N-4$ or $N-5$ blocks. Then $G$ is graceful for $N\equiv0,1\pmod4$ and near graceful for $N\equiv2,3\pmod4$, at every feasible order $N$.
 
@@ -54,12 +60,12 @@ The checker regenerates the class inventory, rejects invalid parents and duplica
 
 ## Lean proof
 
-The theorem `affineSeed` checks that evaluating valid symbolic seed labels preserves vertex injectivity and gives exactly the required prefix edge differences. The theorem `extension` checks the endpoints, vertex-label range, and exact edge differences after adjoining triangles from any supplied perfect or hooked pairing with the stated properties. The mathematical argument above uses Simpson's existence theorem, and the Python checker verifies the finite certificates and their coverage. [Lean source](Extend.lean)
+The theorem `affineSeed` checks that evaluating valid symbolic seed labels preserves vertex injectivity and gives exactly the required prefix edge differences. The theorem `extension` checks the endpoints, vertex-label range, and exact edge differences after adjoining triangles from any supplied perfect or hooked pairing with the stated properties. The `CactusLinear` lemmas verify the mark intervals, finite choice, replacement edge identities, separation of labels, and threshold arithmetic. The written proof uses the rooted incidence tree and Simpson's existence theorem. [Lean source](Extend.lean) · [Linear replay](linear/verification.json)
 
 ## Earlier work
 
 The 2025 paper proves the case of up to three pendant triangles and handles a restricted four-pendant class in Theorem 4.2. That theorem assumes sufficiently large order and a pendant attached to a vane containing no other pendants. The construction here uses the same Langford extension method. Its prefix and exceptional-order certificates cover every arrangement of four or five off-hub triangles. [Alkasasbeh, Dyer and Shalaby, Corollary 3.4 and Theorems 4.1–4.2](https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf)
 
-Alkasasbeh's 2021 thesis already describes extending a labeled graph by attaching plain triangular vanes at a vertex labeled zero. [Alkasasbeh, Theorem 2.4.3](https://files01.core.ac.uk/download/491343147.pdf#page=66)
+Dyer et al. extend labeled pendant configurations with Langford pairings, and Alkasasbeh's thesis considers extending a labeled graph at a vertex labeled zero. The linear construction builds a starting affine labeling for every rooted core. It uses the extremal pairing pattern given by Bubear and Hall. The executable replay uses Köhler's ordinary Skolem pairing as presented by Dyer et al. [Dyer et al., Corollary 4.1](https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf#page=17) · [Alkasasbeh, Theorem 2.4.3](https://files01.core.ac.uk/download/491343147.pdf#page=66) · [Bubear and Hall, Theorem 3.6](https://bica.the-ica.org/Volumes/84/Reprints/BICA2018-24-Main-Reprint.pdf#page=10) · [Dyer et al., Table 8](https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf#page=16)
 
 The separate submission by borisalmonacid reports a finite census of all 45,005 triangular cacti through 13 blocks. It covers more shapes at those orders. The certificates here are independently generated and address an all-order family. [PR #2160](https://github.com/Okidoki9903/unsolved-science/pull/2160)
