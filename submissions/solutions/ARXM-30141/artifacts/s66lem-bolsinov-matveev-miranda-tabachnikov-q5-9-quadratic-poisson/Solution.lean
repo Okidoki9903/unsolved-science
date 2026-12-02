@@ -204,7 +204,7 @@ end Bracket
 /-! ### Leading terms -/
 
 theorem coeff_X_mul_pderiv (i : σ) (p : MvPolynomial σ k) (α : σ →₀ ℕ) :
-    coeff α (X i * pderiv i p) = (α i : k) * coeff α p := by
+    MvPolynomial.coeff α (X i * pderiv i p) = (α i : k) * MvPolynomial.coeff α p := by
   classical
   induction p using MvPolynomial.induction_on' with
   | monomial u a =>
@@ -225,8 +225,8 @@ theorem degree_X_mul_pderiv_le (m : MonomialOrder σ) (i : σ) (p : MvPolynomial
 
 theorem coeff_degree_add_logBracket [Fintype σ] (m : MonomialOrder σ) (c : Matrix σ σ k)
     (f g : MvPolynomial σ k) :
-    coeff (m.degree f + m.degree g) (logBracket c f g) =
-      bil c (m.degree f) (m.degree g) * (coeff (m.degree f) f * coeff (m.degree g) g) := by
+    MvPolynomial.coeff (m.degree f + m.degree g) (logBracket c f g) =
+      bil c (m.degree f) (m.degree g) * (MvPolynomial.coeff (m.degree f) f * MvPolynomial.coeff (m.degree g) g) := by
   rw [logBracket_eq_euler, bil, Finset.sum_mul, coeff_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Finset.sum_mul, coeff_sum]
@@ -304,7 +304,7 @@ theorem degree_minors_of_logBracket_eq_zero [Fintype σ] [LinearOrder σ] [CharZ
   · simp [hq0, MonomialOrder.degree_zero]
   have hcoef := coeff_degree_add_logBracket m c p q
   rw [hpq, coeff_zero] at hcoef
-  have hlc : coeff (m.degree p) p * coeff (m.degree q) q ≠ 0 :=
+  have hlc : MvPolynomial.coeff (m.degree p) p * MvPolynomial.coeff (m.degree q) q ≠ 0 :=
     mul_ne_zero (m.coeff_degree_ne_zero_iff.mpr hp) (m.coeff_degree_ne_zero_iff.mpr hq0)
   have hb : bil c (m.degree p) (m.degree q) = 0 :=
     (mul_eq_zero.mp hcoef.symm).resolve_right hlc
@@ -463,7 +463,7 @@ theorem not_algebraicIndependent_of_logBracket_eq_zero [Fintype σ] [LinearOrder
     by_contra hne
     have hγ := hcol h (hspan_comm h hh)
     have hb := hbound h hh
-    have h0 : coeff (ray (m.degree h i₀)) h = 0 :=
+    have h0 : MvPolynomial.coeff (ray (m.degree h i₀)) h = 0 :=
       congrFun (LinearMap.mem_ker.mp hker) ⟨m.degree h i₀, Nat.lt_succ_of_le hb⟩
     rw [hray _ hγ] at h0
     exact (m.coeff_degree_ne_zero_iff.mpr hne) h0
