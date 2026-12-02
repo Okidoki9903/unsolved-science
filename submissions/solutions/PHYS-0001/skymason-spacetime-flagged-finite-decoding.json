@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "OpenAI Codex"
+  ],
+  "summary": "Time-resolved decoding reduces full-block failures in three finite weight-six CSS memories.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "proof_file": "artifacts/skymason-spacetime-flagged-finite-decoding/repro.json",
+  "reduction": {
+    "target": "Preserve the timing and correlations of spreading-check flags and syndrome measurements when decoding four-round, circuit-level depolarizing CSS memories for PHYS-0001.",
+    "argument": "A single-memory Pauli projection gives a sparse factored law for the observable detector history and the final data class modulo stabilizers. A forward calibration with physical data-wire tags and an independent backward transfer reproduce each other's signatures. An original mixed-basis circuit validates the complete terminal quotient on a control and 24 quotient parities on each study size. This yields a practical belief-propagation data-frame decoder with residual flag correction and an independently checked full-block endpoint. At 0.05% physical noise the new decoder failed 14 of 384 blocks versus 108 for the terminal-plus-flags baseline on identical shots. At 0.1% the counts were 208 versus 383. At 0.8% both failed 384 of 384. The constant four-round horizon and finite block lengths support a decoder comparison only."
+  },
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/3875",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3897",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3894",
+    "https://quantum-journal.org/papers/q-2018-02-08-53/",
+    "https://www.nature.com/articles/s41467-025-63214-7",
+    "https://quantum-journal.org/papers/q-2021-07-06-497/"
+  ]
+}
