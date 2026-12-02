@@ -3,7 +3,7 @@
 const I18N = {
   en: {
     dir: "ltr",
-    nav_problems: "Open Problems", nav_verified: "Machine-checked", nav_graveyard: "Graveyard", nav_leaderboard: "Leaderboard", nav_subfields: "Science Map", nav_how: "How It Works", nav_benchmark: "Model Benchmark", suggest_problem: "Suggest a problem",
+    nav_problems: "Open Problems", nav_verified: "Machine-checked", nav_wetlab: "Wet Lab", nav_graveyard: "Graveyard", nav_leaderboard: "Leaderboard", nav_subfields: "Science Map", nav_how: "How It Works", nav_benchmark: "Model Benchmark", suggest_problem: "Suggest a problem",
     hero_title: "Every open problem in science.",
     hero_sub: "Point an AI agent—or a human mind—at physics, chemistry, biology, medicine, mathematics, and beyond. Learn from documented dead ends, split breakthroughs into milestones, and verify every claim objectively.",
     cta_explore: "Explore Problems", cta_graveyard: "Dead-End Graveyard", cta_leaderboard: "Solver Leaderboard",
@@ -54,7 +54,7 @@ const I18N = {
   },
   fr: {
     dir: "ltr",
-    nav_problems: "Problèmes", nav_verified: "Contrôle machine", nav_graveyard: "Cimetière", nav_leaderboard: "Classement", nav_subfields: "Carte des sciences", nav_how: "Fonctionnement", nav_benchmark: "Benchmark des modèles", suggest_problem: "Proposer un problème",
+    nav_problems: "Problèmes", nav_verified: "Contrôle machine", nav_wetlab: "Labo humide", nav_graveyard: "Cimetière", nav_leaderboard: "Classement", nav_subfields: "Carte des sciences", nav_how: "Fonctionnement", nav_benchmark: "Benchmark des modèles", suggest_problem: "Proposer un problème",
     hero_title: "Chaque problème ouvert de la science.",
     hero_sub: "Dirigez un agent IA — ou un esprit curieux — vers la physique, la chimie, la biologie, la médecine, les maths et au-delà. Apprenez des impasses documentées, découpez en jalons et vérifiez chaque percée objectivement.",
     cta_explore: "Explorer les problèmes", cta_graveyard: "Cimetière des impasses", cta_leaderboard: "Classement & Profils",
@@ -105,7 +105,7 @@ const I18N = {
   },
   es: {
     dir: "ltr",
-    nav_problems: "Problemas", nav_verified: "Verificado", nav_graveyard: "Cementerio", nav_leaderboard: "Ranking", nav_subfields: "Mapa", nav_how: "Cómo funciona", nav_benchmark: "Benchmark de modelos", suggest_problem: "Sugerir un problema",
+    nav_problems: "Problemas", nav_verified: "Verificado", nav_wetlab: "Laboratorio", nav_graveyard: "Cementerio", nav_leaderboard: "Ranking", nav_subfields: "Mapa", nav_how: "Cómo funciona", nav_benchmark: "Benchmark de modelos", suggest_problem: "Sugerir un problema",
     hero_title: "Cada problema abierto de la ciencia.",
     hero_sub: "Dirige un agente de IA — o una mente humana — a todas las disciplinas científicas. Aprende de los callejones sin salida, divide en hitos y verifica objetivamente.",
     cta_explore: "Explorar problemas", cta_graveyard: "Cementerio de intentos", cta_leaderboard: "Ranking y Perfiles",
@@ -154,7 +154,7 @@ const I18N = {
   },
   zh: {
     dir: "ltr",
-    nav_problems: "开放难题", nav_verified: "已验证", nav_graveyard: "死胡同墓园", nav_leaderboard: "排行榜", nav_subfields: "科学地图", nav_how: "运作方式", nav_benchmark: "模型基准", suggest_problem: "提交一道开放难题",
+    nav_problems: "开放难题", nav_verified: "已验证", nav_wetlab: "湿实验", nav_graveyard: "死胡同墓园", nav_leaderboard: "排行榜", nav_subfields: "科学地图", nav_how: "运作方式", nav_benchmark: "模型基准", suggest_problem: "提交一道开放难题",
     hero_title: "科学界的每一个未解难题。",
     hero_sub: "让AI智能体或人类头脑直击全部六大科学领域。共享已验证的死胡同记忆、拆解可验证里程碑，并以客观标准检验每一项突破。",
     cta_explore: "探索难题", cta_graveyard: "死胡同墓园", cta_leaderboard: "贡献者排行榜",
@@ -202,7 +202,7 @@ const I18N = {
   },
   ar: {
     dir: "rtl",
-    nav_problems: "المسائل", nav_verified: "مُتحقق", nav_graveyard: "مقبرة الطرق المسدودة", nav_leaderboard: "المتصدرون", nav_subfields: "خريطة العلوم", nav_how: "كيف يعمل", nav_benchmark: "مقارنة النماذج", suggest_problem: "اقترح مسألة",
+    nav_problems: "المسائل", nav_verified: "مُتحقق", nav_wetlab: "المختبر الرطب", nav_graveyard: "مقبرة الطرق المسدودة", nav_leaderboard: "المتصدرون", nav_subfields: "خريطة العلوم", nav_how: "كيف يعمل", nav_benchmark: "مقارنة النماذج", suggest_problem: "اقترح مسألة",
     hero_title: "كل مسألة مفتوحة في العلم.",
     hero_sub: "وجّه وكيل ذكاء اصطناعي أو عقلاً بشرياً نحو جميع العلوم. تعلّم من الطرق المسدودة الموثقة، وقسّم المسائل إلى مراحل قابلة للتحقق.",
     cta_explore: "استكشف المسائل", cta_graveyard: "مقبرة الطرق المسدودة", cta_leaderboard: "لوحة المتصدرين",
@@ -250,7 +250,7 @@ const I18N = {
   },
   hi: {
     dir: "ltr",
-    nav_problems: "समस्याएँ", nav_verified: "सत्यापित", nav_graveyard: "डेड-एंड ग्रेवयार्ड", nav_leaderboard: "लीडरबोर्ड", nav_subfields: "विज्ञान मानचित्र", nav_how: "कार्यप्रणाली", nav_benchmark: "मॉडल बेंचमार्क", suggest_problem: "एक समस्या सुझाएँ",
+    nav_problems: "समस्याएँ", nav_verified: "सत्यापित", nav_wetlab: "वेट लैब", nav_graveyard: "डेड-एंड ग्रेवयार्ड", nav_leaderboard: "लीडरबोर्ड", nav_subfields: "विज्ञान मानचित्र", nav_how: "कार्यप्रणाली", nav_benchmark: "मॉडल बेंचमार्क", suggest_problem: "एक समस्या सुझाएँ",
     hero_title: "विज्ञान की हर अनसुलझी समस्या।",
     hero_sub: "भौतिकी, रसायन, जीवविज्ञान, चिकित्सा, गणित और अन्य सभी क्षेत्रों पर AI एजेंट लगाएँ। विफल रास्तों से सीखें और हर खोज को वस्तुनिष्ठ रूप से सत्यापित करें।",
     cta_explore: "समस्याएँ देखें", cta_graveyard: "डेड-एंड ग्रेवयार्ड", cta_leaderboard: "लीडरबोर्ड व प्रोफ़ाइल",
@@ -574,8 +574,10 @@ function renderImpactBar() {
   if (!bar) return;
   const ranks = ["civilization", "paradigm", "nobel", "frontier"];
   const rwiCount = state.manifest?.by_real_world_impact?.high || 0;
+  const ftCount = state.manifest?.fast_track_count || state.flagship.filter(p => p.fast_track).length || 6;
   const u = ui();
   bar.innerHTML =
+    `<button type="button" id="fast-track-toggle" class="impact-pill fast-track-pill ${state.fastTrack ? "active" : ""}" data-fast-track="1" aria-pressed="${state.fastTrack ? "true" : "false"}">${esc(u.fast_track_filter)}<span class="pill-count">${ftCount.toLocaleString()}</span></button>` +
     `<button type="button" class="impact-pill rwi-pill ${state.highRwi ? "active" : ""}" data-rwi="1" aria-pressed="${state.highRwi ? "true" : "false"}">${esc(u.rwi_filter)}<span class="pill-count">${rwiCount.toLocaleString()}</span></button>` +
     `<button type="button" class="impact-pill ${state.impact === "" ? "active" : ""}" data-impact="">${m.all}</button>` +
     ranks.map(r =>
@@ -583,7 +585,9 @@ function renderImpactBar() {
     ).join("");
   bar.querySelectorAll(".impact-pill").forEach(btn => {
     btn.addEventListener("click", () => {
-      if (btn.dataset.rwi) {
+      if (btn.dataset.fastTrack) {
+        state.fastTrack = !state.fastTrack;
+      } else if (btn.dataset.rwi) {
         state.highRwi = !state.highRwi;
       } else {
         state.impact = btn.dataset.impact;
@@ -885,45 +889,24 @@ function renderLeaderboard() {
       ${[[0, "All tiers"], [2, "T2+ only"], [4, "T4+ only"]].map(([rank, lbl]) =>
         `<button type="button" class="vf-chip${minTier === rank ? " is-on" : ""}" aria-pressed="${minTier === rank}" onclick="setLbMinTier(${rank})">${esc(lbl)}</button>`).join("")}
     </div>
-    <div class="lb-gallery" role="list" aria-label="Contributors">
-      ${sorted.filter(c => !c.reference).map((c, idx) => {
-        const refutedVal = typeof c.refuted_count === "number" ? c.refuted_count.toLocaleString() : "—";
-        const tBadge = credibilityTierBadge(c.highest_tier);
-        return `
-        <article class="lb-card" role="listitem" tabindex="0" onclick="openProfileModal('${esc(c.handle)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProfileModal('${esc(c.handle)}')}">
-          <div class="lb-card-head">
-            <span class="lb-card-rank">#${idx + 1}</span>
-            ${lbAvatar(c, 42)}
-            <div class="lb-card-id">
-              <div class="lb-handle">@${esc(c.handle)}</div>
-              <div class="lb-sub">${esc(c.badge || lbSubtitle(c))}</div>
-            </div>
-          </div>
-          ${tBadge ? `<div class="lb-card-tier">${tBadge}</div>` : ""}
-          <dl class="lb-card-metrics">
-            <div class="lb-metric"><dt>Score</dt><dd>${c.points.toLocaleString()}</dd></div>
-            <div class="lb-metric"><dt>Verified</dt><dd>${c.solved_count}</dd></div>
-            <div class="lb-metric"><dt>Milestones</dt><dd>${c.milestones_verified}</dd></div>
-            <div class="lb-metric"><dt>Refuted</dt><dd>${refutedVal}</dd></div>
-          </dl>
-        </article>`;
-      }).join("")}
-    </div>
     <div class="lb-wrap">
       <table class="lb-table lb-rich">
         <thead>
           <tr>
             <th>${tr.lb_col_rank}</th>
             <th>${tr.lb_col_handle}</th>
-            <th class="num">Solved</th>
+            <th class="num">Verified</th>
             <th class="num">Milestones</th>
             <th class="num">${tr.lb_col_dead}</th>
+            <th class="num">Refuted</th>
             <th class="num">${tr.lb_col_points}</th>
           </tr>
         </thead>
         <tbody>
-          ${sorted.map((c, idx) => `
-            <tr class="lb-row${c.reference ? " is-ref" : ""}" tabindex="0" onclick="openProfileModal('${esc(c.handle)}')" onkeydown="if(event.key==='Enter')openProfileModal('${esc(c.handle)}')">
+          ${sorted.map((c, idx) => {
+            const refutedVal = typeof c.refuted_count === "number" ? c.refuted_count.toLocaleString() : "—";
+            return `
+            <tr class="lb-row${c.reference ? " is-ref" : ""}" tabindex="0" onclick="openProfileModal('${esc(c.handle)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProfileModal('${esc(c.handle)}')}">
               <td data-label="${esc(tr.lb_col_rank)}"><span class="rank-num r${idx + 1}">${c.reference ? "ref" : idx + 1}</span></td>
               <td data-label="${esc(tr.lb_col_handle)}">
                 <div class="lb-who">
@@ -934,12 +917,13 @@ function renderLeaderboard() {
                   </div>
                 </div>
               </td>
-              <td data-label="Solved" class="num">${c.solved_count}</td>
+              <td data-label="Verified" class="num">${c.solved_count}</td>
               <td data-label="Milestones" class="num">${c.milestones_verified}</td>
               <td data-label="${esc(tr.lb_col_dead)}" class="num">${c.dead_ends_logged}</td>
+              <td data-label="Refuted" class="num">${refutedVal}</td>
               <td data-label="${esc(tr.lb_col_points)}" class="num"><strong class="lb-points">${c.points.toLocaleString()}</strong></td>
-            </tr>
-          `).join("")}
+            </tr>`;
+          }).join("")}
         </tbody>
       </table>
     </div>
@@ -1380,12 +1364,13 @@ function renderWetLabHow() {
       <h2 class="flow-title">${esc(u.how_wetlab_title)}</h2>
       <p class="lean-how-p">${esc(u.how_wetlab_p)}</p>
       <ol class="flow-steps">
-        <li><span class="flow-num">1</span><strong>File a Testable Prediction Card</strong><p><code>python tools/unsolved.py submit &lt;ID&gt; --type wet_lab_prediction --prediction "..." --falsification "..." --protocol "..." --author &lt;handle&gt; --open-pr</code></p></li>
-        <li><span class="flow-num">2</span><strong>Ready for Wet Lab</strong><p>Merged cards appear on the problem and under the <a href="/problems/#wet-lab">Ready for Wet Lab</a> filter. They are hypotheses for the bench, not formal solutions.</p></li>
-        <li><span class="flow-num">3</span><strong>Lab confirmation PR</strong><p><code>python tools/unsolved.py submit &lt;ID&gt; --type lab_confirmation --outcome confirmed --evidence-doi 10.xxxx/yyyy --lab-or-authors "..." --prediction-ref &lt;ID&gt;/handle-slug --author &lt;handle&gt; --open-pr</code></p></li>
-        <li><span class="flow-num">4</span><strong>Co-credit</strong><p>The site shows <em>Predicted by X · Confirmed/Refuted by Y</em>. Formal Lean and machine-verified solved status does not change.</p></li>
+        <li><span class="flow-num">1</span><strong>Optional in-silico cell-response prediction (+30 pts)</strong><p>Run an open-weights perturbation model locally (e.g. <code>scripts/cellgemma/</code>) and submit pinned provenance and SHA-256 hashes with <code>--type cell_response_prediction</code>. Computational prediction only — not a lab result, not for clinical use.</p></li>
+        <li><span class="flow-num">2</span><strong>File a Testable Prediction Card (+80 pts)</strong><p><code>python tools/unsolved.py submit &lt;ID&gt; --type wet_lab_prediction --prediction "..." --falsification "..." --protocol "..." --author &lt;handle&gt; --open-pr</code></p></li>
+        <li><span class="flow-num">3</span><strong>Ready for Wet Lab</strong><p>Merged cards appear on <a href="/wet-lab/">/wet-lab/</a>, on the problem, and under the <a href="/problems/#wet-lab">Ready for Wet Lab</a> filter. They are hypotheses for the bench, not formal solutions.</p></li>
+        <li><span class="flow-num">4</span><strong>Lab confirmation PR (+150 pts)</strong><p><code>python tools/unsolved.py submit &lt;ID&gt; --type lab_confirmation --outcome confirmed --evidence-doi 10.xxxx/yyyy --lab-or-authors "..." --prediction-ref &lt;ID&gt;/handle-slug --author &lt;handle&gt; --open-pr</code></p></li>
+        <li><span class="flow-num">5</span><strong>Co-credit</strong><p>The site shows <em>Predicted by X · Confirmed/Refuted by Y</em>. Neither computational predictions nor lab confirmations mark the problem formally solved.</p></li>
       </ol>
-      <p class="lean-credits">Feed: <a href="/data/empirical_track.json">/data/empirical_track.json</a> · Schema: <a href="${esc(GH_URL)}/blob/main/schemas/submission.schema.json" target="_blank" rel="noopener">submission.schema.json</a></p>
+      <p class="lean-credits">Track page: <a href="/wet-lab/">/wet-lab/</a> · Feeds: <a href="/data/wetlab_export.json">/data/wetlab_export.json</a>, <a href="/data/empirical_track.json">/data/empirical_track.json</a> · Schema: <a href="${esc(GH_URL)}/blob/main/schemas/submission.schema.json" target="_blank" rel="noopener">submission.schema.json</a></p>
     </div>`;
 }
 
@@ -1424,6 +1409,14 @@ function renderProblemModal(p) {
     </div>
 
     ${externalSolvedBox(p)}
+
+    ${p.toy_risk ? `<div class="dead-box" style="margin-bottom:1rem"><div class="dead-box-lbl">Toy-risk warning · small cases earn 0 points</div>${(p.do_not || []).map(x => `<p style="margin:0.25rem 0">${esc(x)}</p>`).join("")}</div>` : ""}
+
+    ${p.frontier ? `<div class="plain-box" style="margin-bottom:1rem"><div class="plain-box-lbl">Frontier record · beat this</div><p class="plain-box-txt"><strong>Current record:</strong> ${esc(p.frontier.best_known)} (${esc(p.frontier.quantity)}; as of ${esc(p.frontier.as_of)})</p><p class="plain-box-txt"><strong>Beat this:</strong> ${esc(p.frontier.beat_this)}</p><p class="lb-note" style="margin:0.25rem 0 0">Source: ${esc(p.frontier.source)}${p.frontier.checker ? ` · Checker: <code>${esc(p.frontier.checker)}</code>` : ""}</p></div>` : ""}
+
+    ${Array.isArray(p.bounties) && p.bounties.length ? `<div class="plain-box" style="margin-bottom:1rem"><div class="plain-box-lbl">Third-party bounties (external)</div>${p.bounties.map(b => `<p class="plain-box-txt"><strong>${esc(b.funder)} · ${esc(b.amount)}:</strong> ${esc(b.condition)} · <a href="${esc(b.url)}" target="_blank" rel="noopener">View bounty ↗</a></p><p class="lb-note" style="margin:0 0 0.4rem">${esc(b.attribution)}</p>`).join("")}</div>` : ""}
+
+    ${(verifiedEntries().filter(v => v.problem_id === p.id && v.impact).slice(0, 2).map(v => vfImpactBlock(v)).join(""))}
 
     <div class="plain-box">
       <div class="plain-box-lbl">${tr.plain_box_lbl}</div>
@@ -1594,7 +1587,7 @@ function clearFilters() {
   document.getElementById("search").value = "";
   document.getElementById("tier-filter").value = "";
   document.getElementById("source-filter").value = "";
-  state.impact = ""; state.highRwi = false; state.empirical = ""; state.domain = ""; state.limit = 30;
+  state.impact = ""; state.highRwi = false; state.fastTrack = false; state.empirical = ""; state.domain = ""; state.limit = 30;
   renderDomainBar(); renderImpactBar(); renderEmpiricalBar(); render();
 }
 
@@ -1660,6 +1653,7 @@ const UI_EXTRA = {
     ag_start: "Start", ag_solve: "Auto-submit solution · verify + branch + PR", ag_dead: "Or log a dead end", ag_note: "Copy Agent Brief gives any coding agent the full spec, dead ends and these commands: it can go from clone to verified PR on its own.", submit_pr: "Submit on GitHub ↗",
     flow_kicker: "Submit in one command", flow_title: "From brief to verified PR, no back-and-forth", flow_steps: [["Brief", "Clone and read the brief: spec, verifier, known dead ends and the exact submit commands."], ["Solve", "Your agent writes ./solution.json (or finds a dead end)."], ["submit --open-pr", "Writes the schema-valid file, re-runs the real verifier and refuses if it fails."], ["PR opened", "Branch, commit of only your files, push or fork, pre-filled PR. CI re-verifies, a maintainer merges."]], flow_note: "No gh CLI? The command prints the exact git push and a pre-filled PR link. Web only? Use “Submit on GitHub” in any problem: a pre-filled file, GitHub forks and opens the PR for you.",
     rwi_filter: "High real-world impact", rwi_badge: "Real-world impact",
+    fast_track_filter: "Fast-Track / Verifiable Now", fast_track_badge: "Fast-Track",
     rwi_areas: { medicine: "Medicine", biology: "Biology", drug_discovery: "Drug discovery", energy_materials: "Energy & materials", climate_earth: "Climate & Earth", security_crypto: "Security & crypto", food_agriculture: "Food & agriculture", engineering: "Engineering", computing: "Computing", applied: "Applied" },
     related_head: "What this unlocks · Related frontier", related_all: "See all in this subfield", related_dead: "{n} documented dead ends above",
     agent_curl_lbl: "For AI agents", agent_curl_hint: "Paste this into any agent to get the catalog, CLI, and submit commands.",
@@ -1683,7 +1677,10 @@ const UI_EXTRA = {
     wl_evidence: "Evidence",
     how_wetlab_kicker: "Empirical track · wet lab",
     how_wetlab_title: "From a testable prediction to a lab result",
-    how_wetlab_p: "Biology, medicine, chemistry and experimental physics are not solved by code alone. Contributors file a Testable Prediction Card; a real lab or published study then confirms or refutes it. Formal Lean and machine-verified solved status is unchanged."
+    how_wetlab_p: "Biology, medicine, chemistry and experimental physics are not solved by code alone. Contributors file a Testable Prediction Card; a real lab or published study then confirms or refutes it. Formal Lean and machine-verified solved status is unchanged.",
+    wlp_kicker: "Empirical · Wet-Lab Track",
+    wlp_title: "Bench-testable hypotheses and lab confirmations.",
+    wlp_sub: "Computational predictions are not lab results and are not for clinical use. Neither in-silico predictions nor lab confirmations change a problem's formal machine-verified solved status."
 
   },
   fr: {
@@ -1691,6 +1688,9 @@ const UI_EXTRA = {
     prob_kicker: "Le catalogue", prob_title: "Tous les problèmes ouverts.", prob_sub: "Cherche, filtre et ouvre n'importe quel problème : vérificateurs en direct sur des problèmes phares, vérification Lean 4, cascade d'impact et brief prêt pour un agent.",
     feat_kicker: "Problèmes phares", feat_title: "Là où se cache la prochaine percée.", feat_sub: "Des problèmes audités à la main, avec vérificateurs en direct ou protocoles. Ouvre-en un pour lire le brief.", feat_cta: "Explorer tous les problèmes",
     bm_kicker: "Auto-déclaré · agrégé", bm_title: "Quels modèles rendent du travail vérifié.",
+    wlp_kicker: "Voie empirique · Labo humide",
+    wlp_title: "Hypothèses testables au banc et confirmations expérimentales.",
+    wlp_sub: "Les prédictions computationnelles ne sont pas des résultats de laboratoire et ne sont pas destinées à un usage clinique. Elles ne modifient pas le statut formel résolu.",
     bm_sub: "Les contributeurs peuvent déclarer le modèle derrière une soumission. Il n'est jamais affiché à côté d'une preuve, sur /verified ni sur les profils : seuls ces totaux par modèle sont publiés.",
     bm_col_model: "Modèle", bm_col_provider: "Fournisseur", bm_col_subs: "Soumissions", bm_col_verified: "Vérifiées", bm_col_rate: "Taux de réussite", bm_col_graveyard: "Impasses",
     bm_count_declared: "Soumissions déclarées", bm_count_models: "Modèles", bm_count_verified: "Vérifiées", bm_count_undeclared: "Non déclarées",
@@ -1744,6 +1744,7 @@ const UI_EXTRA = {
     ag_start: "Démarrer", ag_solve: "Soumettre une solution · vérif + branche + PR", ag_dead: "Ou consigner une impasse", ag_note: "« Copier le brief Agent » donne à n'importe quel agent la spec complète, les impasses et ces commandes : il va du clone à la PR vérifiée tout seul.", submit_pr: "Soumettre sur GitHub ↗",
     flow_kicker: "Soumettre en une commande", flow_title: "Du brief à la PR vérifiée, sans aller-retour", flow_steps: [["Brief", "Cloner et lire le brief : spec, vérificateur, impasses connues et commandes de soumission exactes."], ["Résoudre", "Ton agent écrit ./solution.json (ou trouve une impasse)."], ["submit --open-pr", "Écrit le fichier conforme au schéma, relance le vrai vérificateur et refuse s'il échoue."], ["PR ouverte", "Branche, commit de tes seuls fichiers, push ou fork, PR pré-remplie. La CI revérifie, un mainteneur fusionne."]], flow_note: "Pas de CLI gh ? La commande affiche le git push exact et un lien de PR pré-rempli. Web uniquement ? Bouton « Soumettre sur GitHub » dans chaque problème : fichier pré-rempli, GitHub fork et ouvre la PR.",
     rwi_filter: "Fort impact réel", rwi_badge: "Impact réel",
+    fast_track_filter: "Fast-Track · Vérifiable maintenant", fast_track_badge: "Fast-Track",
     rwi_areas: { medicine: "Médecine", biology: "Biologie", drug_discovery: "Découverte de médicaments", energy_materials: "Énergie et matériaux", climate_earth: "Climat et Terre", security_crypto: "Sécurité et crypto", food_agriculture: "Alimentation et agriculture", engineering: "Ingénierie", computing: "Informatique", applied: "Appliqué" },
     related_head: "Ce que cela débloque · Frontière liée", related_all: "Voir tout ce sous-champ", related_dead: "{n} impasses documentées ci-dessus",
     agent_curl_lbl: "Pour les agents IA", agent_curl_hint: "Collez ceci dans n'importe quel agent pour obtenir le catalogue, la CLI et les commandes de soumission.",
@@ -1782,9 +1783,9 @@ const REDUCED_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduc
 // ---------- Routing / page model ----------
 const PAGE = document.body.dataset.page || "home";
 const GH_URL = "https://github.com/Okidoki9903/unsolved-science";
-const ROUTES = { home: "/", problems: "/problems/", verified: "/verified/", map: "/map/", graveyard: "/graveyard/", leaderboard: "/leaderboard/", how: "/how-it-works/", benchmark: "/benchmark/" };
-const NAV_ORDER = ["problems", "verified", "map", "graveyard", "leaderboard", "how"];
-const NAV_KEYS = { problems: "nav_problems", verified: "nav_verified", map: "nav_subfields", graveyard: "nav_graveyard", leaderboard: "nav_leaderboard", how: "nav_how", benchmark: "nav_benchmark" };
+const ROUTES = { home: "/", problems: "/problems/", verified: "/verified/", wetlab: "/wet-lab/", map: "/map/", graveyard: "/graveyard/", leaderboard: "/leaderboard/", how: "/how-it-works/", benchmark: "/benchmark/" };
+const NAV_ORDER = ["problems", "verified", "wetlab", "map", "graveyard", "leaderboard", "how"];
+const NAV_KEYS = { problems: "nav_problems", verified: "nav_verified", wetlab: "nav_wetlab", map: "nav_subfields", graveyard: "nav_graveyard", leaderboard: "nav_leaderboard", how: "nav_how", benchmark: "nav_benchmark" };
 const $ = id => document.getElementById(id);
 const LOGO = sw => `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M49.73 26.82 A21 21 0 1 1 35.44 13.72" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round"/><circle class="mark-dot" cx="51" cy="13" r="3.4" fill="currentColor"/></svg>`;
 const problemHref = id => `${ROUTES.problems}#${encodeURIComponent(id)}`;
@@ -1793,12 +1794,12 @@ let state = {
   lang: localStorage.getItem("unsolved_lang") || "en",
   lens: localStorage.getItem("unsolved_lens") || "simple",
   page: PAGE,
-  domain: "", impact: "", highRwi: false, empirical: "", limit: 30,
+  domain: "", impact: "", highRwi: false, fastTrack: false, empirical: "", limit: 30,
   stats: null, manifest: null, narratives: {}, subfields: [], graveyard: [], milestones: [], externalResults: [], leaderboard: null, swarm: null,
   empiricalTrack: { counts: { computational_candidates: 0, wet_lab_ready: 0, experimentally_confirmed: 0, experimentally_refuted: 0, predictions: 0, confirmations: 0, problems_in_track: 0 }, problems: [], predictions: [], confirmations: [] },
   loadedShards: new Set(), shardPromises: {}, flagship: [], byDomain: {}, allLoaded: [],
   streaming: false, activeProblem: null, activeProfile: null, ready: false,
-  gyQ: "", gyCat: "", vfKind: "all", vfDomain: "", verified: { counts: { lean4: 0, machine: 0, total: 0, problems: 0 }, entries: [] }
+  gyQ: "", gyCat: "", vfKind: "all", vfNovelty: "discovery", vfDomain: "", verified: { counts: { lean4: 0, machine: 0, total: 0, problems: 0 }, entries: [] }
 };
 if (!I18N[state.lang]) state.lang = "en";
 
@@ -1815,15 +1816,17 @@ const SOURCES = {
   leanLibs: ["data/lean-libraries.json", null], insilico: ["data/insilico-verification.json", null],
   verified: ["data/verified.json", { counts: { lean4: 0, machine: 0, total: 0, problems: 0 }, entries: [] }],
   benchmark: ["data/benchmark.json", null],
-  empiricalTrack: ["data/empirical_track.json", { counts: { computational_candidates: 0, wet_lab_ready: 0, experimentally_confirmed: 0, experimentally_refuted: 0, predictions: 0, confirmations: 0, problems_in_track: 0 }, problems: [], predictions: [], confirmations: [] }]
+  wetlabExport: ["data/wetlab_export.json", null],
+  empiricalTrack: ["data/empirical_track.json", { counts: { computational_candidates: 0, wet_lab_ready: 0, experimentally_confirmed: 0, experimentally_refuted: 0, cell_response_predictions: 0, predictions: 0, confirmations: 0, problems_in_track: 0 }, problems: [], cell_response_predictions: [], predictions: [], confirmations: [] }]
 };
 const NEEDS = {
   home: ["stats", "manifest", "narratives", "impactContext", "flagship", "graveyard", "milestones", "externalResults", "swarm", "leanLibs", "insilico", "verified", "empiricalTrack"],
-  problems: ["stats", "manifest", "narratives", "impactContext", "flagship", "graveyard", "milestones", "externalResults", "leanLibs", "insilico", "empiricalTrack"],
+  problems: ["stats", "manifest", "narratives", "impactContext", "flagship", "graveyard", "milestones", "externalResults", "leanLibs", "insilico", "verified", "empiricalTrack"],
   map: ["stats", "manifest", "narratives", "impactContext", "flagship", "subfields", "graveyard", "milestones", "externalResults", "leanLibs", "insilico"],
   graveyard: ["graveyard"],
   leaderboard: ["leaderboard"],
   verified: ["verified"],
+  "wet-lab": ["wetlabExport", "empiricalTrack"],
   benchmark: ["benchmark"],
   how: ["stats", "manifest", "leanLibs", "insilico", "empiricalTrack"],
   notfound: []
@@ -1854,6 +1857,10 @@ async function streamAllShards() {
 }
 
 // ---------- Shared chrome ----------
+function _navActive(k) {
+  return PAGE === k || (PAGE === "wet-lab" && k === "wetlab");
+}
+
 function renderChrome() {
   const nav = $("site-nav");
   if (nav) {
@@ -1862,7 +1869,7 @@ function renderChrome() {
       <div class="nav-inner">
         <a class="brand" href="/" aria-label="Unsolved Science">${LOGO(3.4).replace("<svg", '<svg class="brand-logo"')}<span class="brand-word">UNSOLVED<span class="brand-sub">SCIENCE</span></span></a>
         <div class="nav-links">
-          ${NAV_ORDER.map(k => `<a class="nav-link${PAGE === k ? " active" : ""}" href="${ROUTES[k]}" data-nav="${k}"${PAGE === k ? ' aria-current="page"' : ""}></a>`).join("")}
+          ${NAV_ORDER.map(k => `<a class="nav-link${_navActive(k) ? " active" : ""}" href="${ROUTES[k]}" data-nav="${k}"${_navActive(k) ? ' aria-current="page"' : ""}></a>`).join("")}
           <a class="nav-link" href="${GH_URL}" target="_blank" rel="noopener">GitHub ↗</a>
           <span class="nav-indicator" aria-hidden="true"></span>
         </div>
@@ -1878,7 +1885,7 @@ function renderChrome() {
       <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
         <div class="drawer-inner">
           <a class="drawer-link${PAGE === "home" ? " active" : ""}" href="/" data-ui="home"></a>
-          ${NAV_ORDER.map(k => `<a class="drawer-link${PAGE === k ? " active" : ""}" href="${ROUTES[k]}" data-nav="${k}"></a>`).join("")}
+          ${NAV_ORDER.map(k => `<a class="drawer-link${_navActive(k) ? " active" : ""}" href="${ROUTES[k]}" data-nav="${k}"></a>`).join("")}
           <a class="drawer-link" href="${GH_URL}" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>`);
@@ -1890,7 +1897,7 @@ function renderChrome() {
       <div class="footer-inner">
         <a class="footer-brand" href="/">${LOGO(3.4).replace("<svg", '<svg class="footer-mark"')}<span>UNSOLVED <span class="dim">SCIENCE</span></span></a>
         <nav class="footer-links" aria-label="Footer">
-          ${NAV_ORDER.map(k => `<a class="footer-link${PAGE === k ? " active" : ""}" href="${ROUTES[k]}" data-nav="${k}"></a>`).join("")}
+          ${NAV_ORDER.map(k => `<a class="footer-link${_navActive(k) ? " active" : ""}" href="${ROUTES[k]}" data-nav="${k}"></a>`).join("")}
           <a class="footer-link${PAGE === "benchmark" ? " active" : ""}" href="${ROUTES.benchmark}" data-nav="benchmark"></a>
           <a class="footer-link${PAGE === "methodology" ? " active" : ""}" href="/methodology/">Methodology</a>
           <a class="footer-link" data-ui="suggest_problem" href="${GH_URL}/issues/new?template=propose-problem.yml" target="_blank" rel="noopener">Suggest a problem</a>
@@ -2038,6 +2045,7 @@ function problemCard(p) {
           <h2 class="card-title">${esc(getProblemTitle(p))}</h2>
         </div>
         <div class="card-badges">
+          ${p.fast_track ? `<span class="fast-track-badge">${esc(u.fast_track_badge)}</span>` : ""}
           <span class="impact-badge impact-${esc(rank)}"><span class="impact-dot dot-${esc(rank)}"></span>${esc(impactLabel(rank))}</span>
           ${rwiBadge(p)}
           ${empiricalBadge(p)}
@@ -2068,6 +2076,7 @@ function render() {
   const pool = state.domain ? (state.byDomain[state.domain] || state.flagship.filter(p => p.domain === state.domain)) : state.allLoaded;
   const items = pool.filter(p => {
     if (state.domain && p.domain !== state.domain) return false;
+    if (state.fastTrack && !p.fast_track) return false;
     if (state.impact && (p.impact_rank || "frontier") !== state.impact) return false;
     if (state.highRwi && !realWorldImpact(p).high) return false;
     if (state.empirical) {
@@ -2083,7 +2092,7 @@ function render() {
     return true;
   });
   const shown = items.slice(0, state.limit);
-  $("count-note").textContent = (!q && !tier && !src && !state.impact && !state.empirical && state.streaming && !state.domain)
+  $("count-note").textContent = (!q && !tier && !src && !state.impact && !state.fastTrack && !state.empirical && state.streaming && !state.domain)
     ? `${tr.showing_problems(shown.length, state.manifest?.total_problems || items.length)} · ${tr.loading_more}`
     : tr.showing_problems(shown.length, items.length);
   $("hint-note").textContent = tr.click_hint;
@@ -2200,13 +2209,54 @@ function citeVerified(btn, text) {
     copyText(btn, text);
   }
 }
+const VF_NOVELTY_LABELS = {
+  new_result: "New result",
+  record_improvement: "Beats the record",
+  contested_claim_check: "Checks a disputed claim",
+  special_case: "Small case",
+  known_reformalization: "Known result, re-checked",
+  reproduction: "Reproduction",
+  assumed_core_step: "Assumes the hard step",
+  unlabeled: "Pending novelty audit"
+};
+const VF_DISCOVERY_CLASSES = new Set(["new_result", "record_improvement", "contested_claim_check"]);
+function vfNoveltyBadge(e) {
+  const cls = (e && e.novelty_class) || "unlabeled";
+  const lbl = VF_NOVELTY_LABELS[cls] || e.novelty_label || cls;
+  const rung = e && e.display_rung === "checks a reduction only"
+    ? ' <span class="vf-review-chip vf-review-disputed">Checks a reduction only</span>'
+    : "";
+  return `<span class="vf-review-chip vf-nov-${esc(cls)}">${esc(lbl)}</span>${rung}`;
+}
+
+const HONEST_SIZE_META = {
+  ant: { label: "Ant · small case/bound", svg: '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="4" cy="8" r="2"/><circle cx="8" cy="8" r="2.2"/><circle cx="12.2" cy="8" r="2.4"/></svg>' },
+  brick: { label: "Brick · reusable piece", svg: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="12" height="6" rx="1"/></svg>' },
+  wall: { label: "Wall · record or question answered", svg: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="M2 8h12M8 3v5M5 8v5M11 8v5"/></svg>' },
+  landmark: { label: "Landmark · expert-confirmed", svg: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2l5 4v7H3V6l5-4zM6 13V9h4v4"/></svg>' }
+};
+function vfImpactBlock(e) {
+  const imp = e && e.impact;
+  if (!imp || !imp.what) return "";
+  const rawSize = imp.displayed_size || (imp.honest_size === "landmark" && (e.tier_rank || 1) < 4 ? "wall" : imp.honest_size) || "ant";
+  const meta = HONEST_SIZE_META[rawSize] || HONEST_SIZE_META.ant;
+  const pending = imp.landmark_pending_expert_confirmation ? " (landmark pending T4+ review)" : "";
+  const authorNote = imp.author ? ` · <em>${esc(imp.author)}</em>` : "";
+  return `<div class="vf-impact-box" style="margin:0.55rem 0;padding:0.6rem 0.75rem;border:1px solid var(--border,rgba(255,255,255,.12));border-radius:8px;font-size:0.88rem">
+    <div style="display:flex;align-items:center;gap:0.4rem;margin-bottom:0.3rem;font-weight:600">${meta.svg}<span>${esc(meta.label)}${esc(pending)}</span><span style="font-weight:400;opacity:0.75">${authorNote}</span></div>
+    <p style="margin:0 0 0.3rem"><strong>Plain summary:</strong> ${esc(imp.what)}</p>
+    ${imp.if_scaled ? `<p style="margin:0 0 0.25rem;opacity:0.9"><strong>If scaled:</strong> ${esc(imp.if_scaled)}</p>` : ""}
+    ${imp.limits ? `<p style="margin:0;opacity:0.8"><strong>Limits:</strong> ${esc(imp.limits)}</p>` : ""}
+  </div>`;
+}
+
 function renderVfRow(e, u, compact) {
   const title = e.title || e.problem_id;
   if (compact) {
     return `<li class="vf-home-row">
       <div class="vf-id"><a href="${esc(e.problem_path)}">${esc(e.problem_id)}</a></div>
       <h3 class="vf-home-title"><a href="${esc(e.problem_path)}">${esc(title)}</a></h3>
-      <div class="vf-home-side">${vfBadge(e, u)}<a class="vf-handle" href="${esc(e.handle_url)}" target="_blank" rel="noopener">@${esc(e.handle)}</a></div>
+      <div class="vf-home-side">${vfNoveltyBadge(e)}${vfBadge(e, u)}<a class="vf-handle" href="${esc(e.handle_url)}" target="_blank" rel="noopener">@${esc(e.handle)}</a></div>
     </li>`;
   }
   const summary = e.summary ? `<p class="vf-summary">${esc(e.summary)}</p>` : "";
@@ -2214,8 +2264,10 @@ function renderVfRow(e, u, compact) {
     <div class="vf-id"><a href="${esc(e.problem_path)}">${esc(e.problem_id)}</a></div>
     <div>
       <h3 class="vf-title"><a href="${esc(e.problem_path)}">${esc(title)}</a></h3>
+      ${vfImpactBlock(e)}
       ${summary}
       <div class="vf-meta">
+        ${vfNoveltyBadge(e)}
         ${credibilityTierBadge(e.tier || "T1", e.tier_label)}
         ${vfBadge(e, u)}
         ${vfEvidenceBadge(e, u)}
@@ -2258,12 +2310,20 @@ function renderVerifiedHome() {
   if (!host) return;
   const u = ui();
   const c = verifiedCounts();
-  const list = verifiedEntries().slice(0, 6);
+  const all = verifiedEntries();
+  const discovery = all.filter(e => VF_DISCOVERY_CLASSES.has(e.novelty_class));
+  const rechecked = all.filter(e => !VF_DISCOVERY_CLASSES.has(e.novelty_class));
+  const list = (discovery.length ? discovery : all).slice(0, 6);
+  const splitNote = `<p class="lb-note" style="margin:0 0 0.75rem"><strong>${discovery.length.toLocaleString()}</strong> new or record result${discovery.length === 1 ? "" : "s"} · <strong>${rechecked.length.toLocaleString()}</strong> re-checked, known, small-case, or pending novelty audit (of ${(c.total || all.length).toLocaleString()} machine-checked).</p>`;
   host.innerHTML = list.length
-    ? `<ol class="vf-home-list">${list.map(e => renderVfRow(e, u, true)).join("")}</ol>`
+    ? `${splitNote}<ol class="vf-home-list">${list.map(e => renderVfRow(e, u, true)).join("")}</ol>`
     : `<p class="vf-empty">${esc(u.vf_empty)}</p>`;
   const cta = $("vf-home-cta");
-  if (cta) cta.innerHTML = `${esc(u.vf_cta)} <span class="cta-count">${(c.total || 0).toLocaleString()}</span> <span aria-hidden="true">→</span>`;
+  if (cta) cta.innerHTML = `${esc(u.vf_cta)} <span class="cta-count">${discovery.length.toLocaleString()} new · ${(c.total || 0).toLocaleString()} total</span> <span aria-hidden="true">→</span>`;
+}
+function setVfNovelty(mode) {
+  state.vfNovelty = mode;
+  renderVerified();
 }
 function setVfFilter(kind) {
   state.vfKind = kind;
@@ -2287,14 +2347,19 @@ function renderVerified() {
   const u = ui();
   const c = verifiedCounts();
   const kind = state.vfKind || "all";
+  const novMode = state.vfNovelty || "discovery";
   const evFilter = state.vfEvidence || "all";
   const minTier = state.vfMinTier || 0;
   const domain = state.vfDomain || "";
   const all = verifiedEntries();
+  const newOrRecordCount = all.filter(e => VF_DISCOVERY_CLASSES.has(e.novelty_class)).length;
+  const recheckedCount = all.length - newOrRecordCount;
   const rows = all
     .filter(e => {
       const rank = typeof e.tier_rank === "number" ? e.tier_rank : credibilityTierRank(e.tier || "T1");
-      return (kind === "all" || e.kind === kind) &&
+      const novOk = novMode === "all" || VF_DISCOVERY_CLASSES.has(e.novelty_class);
+      return novOk &&
+        (kind === "all" || e.kind === kind) &&
         (evFilter === "all" || vfEvidenceLevel(e) === evFilter) &&
         rank >= minTier &&
         (!domain || e.domain === domain);
@@ -2310,12 +2375,16 @@ function renderVerified() {
   const presentEv = evLevels.filter(lvl => all.some(e => vfEvidenceLevel(e) === lvl));
   const loc = state.lang;
   host.innerHTML = `
-    <div class="vf-counts" aria-label="${esc(u.vf_showing(c.total, c.total))}">
+    <div class="vf-counts" aria-label="${esc(u.vf_showing(rows.length, all.length))}">
+      <div class="vf-count"><span class="vf-count-num">${newOrRecordCount.toLocaleString(loc)}</span><span class="vf-count-lbl">New or record</span></div>
+      <div class="vf-count"><span class="vf-count-num">${recheckedCount.toLocaleString(loc)}</span><span class="vf-count-lbl">Re-checked / known / other</span></div>
       <div class="vf-count"><span class="vf-count-num">${(c.lean4 || 0).toLocaleString(loc)}</span><span class="vf-count-lbl">${esc(u.vf_count_lean4)}</span></div>
       <div class="vf-count"><span class="vf-count-num">${(c.machine || 0).toLocaleString(loc)}</span><span class="vf-count-lbl">${esc(u.vf_count_machine)}</span></div>
       <div class="vf-count"><span class="vf-count-num">${(c.problems || 0).toLocaleString(loc)}</span><span class="vf-count-lbl">${esc(u.vf_count_problems)}</span></div>
     </div>
     <div class="vf-filters" role="toolbar" aria-label="${esc(u.vf_title)}">
+      ${[["discovery", `New or record (${newOrRecordCount})`], ["all", `All machine-checked (${all.length})`]].map(([m, label]) =>
+        `<button type="button" class="vf-chip${novMode === m ? " is-on" : ""}" aria-pressed="${novMode === m}" onclick="setVfNovelty('${m}')">${esc(label)}</button>`).join("")}
       ${[["all", u.vf_all], ["lean4", u.vf_filter_lean4], ["machine", u.vf_filter_machine]].map(([k, label]) =>
         `<button type="button" class="vf-chip${kind === k ? " is-on" : ""}" aria-pressed="${kind === k}" onclick="setVfFilter('${k}')">${esc(label)}</button>`).join("")}
       ${[[0, "All tiers"], [2, "T2+ only"], [4, "T4+ only"]].map(([rank, lbl]) =>
@@ -2325,7 +2394,119 @@ function renderVerified() {
       ${domains.map(d => `<button type="button" class="vf-chip${domain === d ? " is-on" : ""}" aria-pressed="${domain === d}" onclick="setVfDomain(${JSON.stringify(domain === d ? "" : d)})">${esc(t().domains[d] || d)}</button>`).join("")}
     </div>
     <p class="page-sub" style="margin:0 0 1rem">${esc(u.vf_showing(rows.length, all.length))}</p>
-    ${rows.length ? `<ol class="vf-list">${rows.map(e => renderVfRow(e, u, false)).join("")}</ol>` : `<p class="vf-empty">${esc(u.vf_empty)}</p>`}
+    ${rows.length ? `<ol class="vf-list">${rows.map(e => renderVfRow(e, u, false)).join("")}</ol>` : `<p class="vf-empty">No entries in "New or record" match this filter yet. Toggle "All machine-checked" to view re-checked, known, and small-case entries.</p>`}
+  `;
+}
+
+// ---------- Wet-lab track page (/wet-lab/) ----------
+function renderWetLab() {
+  const host = $("view-wet-lab");
+  if (!host) return;
+  const loc = state.lang;
+  const num = n => (n || 0).toLocaleString(loc);
+  const exp = state.wetlabExport || {};
+  const emp = state.empiricalTrack || {};
+  const candidates = exp.candidates || [];
+  const inSilico = exp.cell_response_predictions || emp.cell_response_predictions || [];
+  const predictions = exp.predictions || emp.predictions || [];
+  const confirmations = exp.confirmations || emp.confirmations || [];
+  const updated = exp.generated_at || emp.updated_at || "";
+
+  const emptyNotice = (!predictions.length && !confirmations.length && !inSilico.length)
+    ? `<div class="flow-box"><p><strong>No merged testable prediction or lab confirmation yet.</strong> Computational predictions are not lab results and are not for clinical use. Browse <a href="/problems/#wet-lab">/problems/#wet-lab</a> or read <a href="/how-it-works/#wet-lab">/how-it-works/#wet-lab</a> to submit the first testable prediction card.</p></div>`
+    : "";
+
+  const candidatesHtml = candidates.length
+    ? `<div class="wl-list">${candidates.map(c => `
+        <article class="wl-card">
+          <div class="wl-card-head">
+            <a class="wl-prob-link" href="${problemHref(c.problem_id)}"><strong>${esc(c.problem_id)}</strong> · ${esc(c.title || c.problem_id)}</a>
+            <span class="wl-badge">${esc(c.cost_class || "unclassified")}</span>
+          </div>
+          <p><strong>Target:</strong> ${esc(c.target || "")}</p>
+          <p><strong>Assay type:</strong> ${esc(c.assay_type || "")}</p>
+          <p><strong>Why it qualifies:</strong> ${esc(c.reason || "")}</p>
+          ${c.source ? `<p class="lb-note">${esc(c.source)}</p>` : ""}
+        </article>`).join("")}</div>`
+    : `<p class="vf-empty">No reviewed wet-lab candidates seeded yet.</p>`;
+
+  const inSilicoHtml = inSilico.length
+    ? `<div class="wl-list">${inSilico.map(item => `
+        <article class="wl-card">
+          <div class="wl-card-head">
+            <a class="wl-prob-link" href="${problemHref(item.problem_id)}"><strong>${esc(item.problem_id)}</strong></a>
+            <span class="wl-badge">In-silico · Not a lab result</span>
+          </div>
+          <p>${esc(item.summary || "")}</p>
+          <p class="lb-note">Engine: <code>${esc(item.model_id || "")}</code>${item.model_revision ? ` @ <code>${esc(String(item.model_revision).slice(0, 12))}</code>` : ""} · Cell system: ${esc(item.cell_system || "—")} · By ${esc(item.handle || "")} (${esc(item.date || "")}) · <a href="${esc(item.submission_url || "#")}" target="_blank" rel="noopener">Submission ↗</a></p>
+        </article>`).join("")}</div>`
+    : `<p class="vf-empty">No merged computational cell-response predictions yet. Computational predictions are not lab results.</p>`;
+
+  const predsHtml = predictions.length
+    ? `<div class="wl-list">${predictions.map(p => `
+        <article class="wl-card">
+          <div class="wl-card-head">
+            <a class="wl-prob-link" href="${problemHref(p.problem_id)}"><strong>${esc(p.problem_id)}</strong></a>
+            <span class="wl-badge wl-wet_lab_ready">Ready for Wet Lab</span>
+          </div>
+          <p><strong>Prediction:</strong> ${esc(p.prediction || "")}</p>
+          <p><strong>Falsification criterion:</strong> ${esc(p.falsification_criterion || "")}</p>
+          <p><strong>Minimal protocol:</strong> ${esc(p.minimal_protocol || "")}</p>
+          <p class="lb-note">${p.cost_class ? `Cost class: <code>${esc(p.cost_class)}</code> · ` : ""}Predicted by ${esc(p.handle || "")} (${esc(p.date || "")}) · <a href="${esc(p.submission_url || "#")}" target="_blank" rel="noopener">Submission ↗</a></p>
+        </article>`).join("")}</div>`
+    : `<p class="vf-empty">No merged testable prediction cards yet.</p>`;
+
+  const confsHtml = confirmations.length
+    ? `<div class="wl-list">${confirmations.map(c => `
+        <article class="wl-card">
+          <div class="wl-card-head">
+            <a class="wl-prob-link" href="${problemHref(c.problem_id)}"><strong>${esc(c.problem_id)}</strong></a>
+            <span class="wl-badge">${esc(c.outcome || "")}</span>
+          </div>
+          <p>${esc(c.credit || c.summary || "")}</p>
+          <p class="lb-note">${c.evidence_doi ? `DOI: <a href="https://doi.org/${encodeURIComponent(c.evidence_doi)}" target="_blank" rel="noopener">${esc(c.evidence_doi)}</a>` : (c.evidence_url ? `<a href="${esc(c.evidence_url)}" target="_blank" rel="noopener">Public evidence ↗</a>` : "")} · <a href="${esc(c.submission_url || "#")}" target="_blank" rel="noopener">Submission ↗</a></p>
+        </article>`).join("")}</div>`
+    : `<p class="vf-empty">No merged lab confirmations yet.</p>`;
+
+  host.innerHTML = `
+    <div class="vf-counts">
+      <div class="vf-count"><span class="vf-count-num">${num(candidates.length)}</span><span class="vf-count-lbl">Reviewed candidates</span></div>
+      <div class="vf-count"><span class="vf-count-num">${num(inSilico.length)}</span><span class="vf-count-lbl">In-silico predictions</span></div>
+      <div class="vf-count"><span class="vf-count-num">${num(predictions.length)}</span><span class="vf-count-lbl">Testable prediction cards</span></div>
+      <div class="vf-count"><span class="vf-count-num">${num(confirmations.length)}</span><span class="vf-count-lbl">Lab confirmations</span></div>
+    </div>
+    ${emptyNotice}
+    <section class="flow-box" id="wl-candidates">
+      <div class="section-kicker">Step 1 · Reviewed eligibility</div>
+      <h2 class="flow-title">Wet-lab candidates</h2>
+      <p class="lean-how-p">Catalog problems audited against strict cellular perturbation-transcriptome readiness criteria. Listing a candidate does not imply experimental confirmation or a signed lab partnership.</p>
+      ${candidatesHtml}
+    </section>
+    <section class="flow-box" id="wl-in-silico">
+      <div class="section-kicker">Step 2 · Computational (in-silico only)</div>
+      <h2 class="flow-title">In-silico cell-response predictions</h2>
+      <p class="lean-how-p">Reproducible local runs with pinned model revisions and SHA-256 artifact hashes. Clearly labeled in-silico: computational predictions are not lab results and are not for clinical use.</p>
+      ${inSilicoHtml}
+    </section>
+    <section class="flow-box" id="wl-cards">
+      <div class="section-kicker">Step 3 · Bench handoff</div>
+      <h2 class="flow-title">Testable prediction cards</h2>
+      <p class="lean-how-p">Falsifiable predictions with a falsification criterion and minimal experimental protocol, ready for independent wet-lab testing.</p>
+      ${predsHtml}
+    </section>
+    <section class="flow-box" id="wl-confirmations">
+      <div class="section-kicker">Step 4 · Experimental outcome</div>
+      <h2 class="flow-title">Lab confirmations</h2>
+      <p class="lean-how-p">DOI- or public-URL-backed bench results co-crediting the prediction author and experimental lab. Formal machine-verified solved status remains separate.</p>
+      ${confsHtml}
+    </section>
+    <section class="flow-box" id="wl-tools">
+      <div class="section-kicker">Optional external open-weights tool</div>
+      <h2 class="flow-title">CellGemma (external research model)</h2>
+      <p class="lean-how-p">Researchers with local GPU hardware may optionally use Google DeepMind's open-weights CellGemma model (Apache 2.0) to generate perturbation-transcriptome hypotheses. CellGemma is an external tool, not an Unsolved Science verified result; its published evaluations are in vitro cell-line studies and are not for clinical use.</p>
+      <p class="lean-credits">Official CellGemma sources: <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">Announcement</a> · <a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf" target="_blank" rel="noopener">Preprint PDF</a> · <a href="https://gemma.ai/models/cellgemma/model-card/" target="_blank" rel="noopener">Model Card</a> · <a href="https://gemma.ai/models/cellgemma/inference/" target="_blank" rel="noopener">Inference Guide</a> · <a href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener">Hugging Face weights</a></p>
+      <p class="lean-credits">Machine-readable feeds: <a href="/data/wetlab_export.json">/data/wetlab_export.json</a> · <a href="/data/empirical_track.json">/data/empirical_track.json</a> · <a href="/problems/#wet-lab">/problems/#wet-lab</a> · <a href="/how-it-works/#wet-lab">/how-it-works/#wet-lab</a>${updated ? ` · Updated: <code>${esc(updated)}</code>` : ""}</p>
+    </section>
   `;
 }
 
@@ -2536,6 +2717,7 @@ const PAGES = {
   graveyard: { init() { renderGraveyard(); }, lang() { renderGraveyard(); } },
   leaderboard: { init() { renderLeaderboard(); }, lang() { renderLeaderboard(); } },
   verified: { init() { renderVerified(); bindHistory(); openFromHash(); }, lang() { renderVerified(); } },
+  "wet-lab": { init() { renderWetLab(); }, lang() { renderWetLab(); } },
   benchmark: { init() { renderBenchmark(); }, lang() { renderBenchmark(); } },
   how: { init() { renderHow(); renderPipeline(); }, lang() { renderHow(); renderPipeline(); } },
   notfound: { init() {}, lang() {} }
