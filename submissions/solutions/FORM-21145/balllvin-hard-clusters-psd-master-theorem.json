@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21145",
+  "contribution_type": "solution",
+  "github_handle": "Balllvin",
+  "models_or_engines": [
+    "Gemini 4 Neon",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Lean 4.36.0 formalization (139 declarations, zero sorry, standard axioms only) resolving both main open problems of Geiger & Amjad (2016, arXiv:1608.04872) via a unified Master Theorem: (1) 2-Cluster Convexity proving that for every symmetric, entrywise-nonnegative PSD joint probability matrix P, t -> I((W + t*Delta)^T P (W + t*Delta)) is convex along every 2-cluster transfer direction Delta = delta*(e_a - e_b)^T (uniformly for all M >= 2 via Titu's Lemma, log(r) >= 2(r-1)/(r+1), and an exact rational completing-the-square identity); (2) Master Theorem proving deterministic (hard) pairwise clusters globally maximize mutual information for every symmetric PSD probability matrix P via support-count strong induction; (3) Corollary A resolving Open Problem A (Section 6.4, Gramian / Cosine Similarity model P proportional to A*A^T); (4) Corollary B resolving Open Problem B (Section 6.3 / Example 1, Euclidean Boltzmann distance model P_ij proportional to exp(-sigma*||a_i - a_j||_2)) via Gaussian power series + Glasser subordination integral; (5) Bonus exact 3x2 strictly positive integer witness proving co-clustering relaxation strictly exceeds pairwise clustering even for Gramian matrices (certified with zero log approximations via 2^120 < 5^5 * 7^14 * 17^17 < 3^54 * 5^15).",
+  "date": "2026-11-30",
+  "agent": "Antigravity",
+  "references": [
+    "https://arxiv.org/abs/1608.04872"
+  ],
+  "artifact_file": "artifacts/balllvin-hard-clusters-psd-master-theorem/SOLUTION_SPEC.md",
+  "proof_file": "artifacts/balllvin-hard-clusters-psd-master-theorem/FORM21145_HardClustersMI.lean"
+}
