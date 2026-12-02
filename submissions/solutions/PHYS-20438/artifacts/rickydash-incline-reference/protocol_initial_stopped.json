@@ -1,0 +1,32 @@
+{
+  "problem_id": "PHYS-20438",
+  "status": "Frozen before joint-angle extraction or outcome calculation; schema/README inspection only",
+  "study": "Retrospective engineering reference prediction in Reznick et al. 2021 original normal-gait data",
+  "source_article_doi": "10.1038/s41597-021-01057-9",
+  "source_dataset_doi": "10.6084/m9.figshare.14558184.v1",
+  "participants": "All ten source participants AB01-AB10, subject to complete-cell availability",
+  "conditions": {
+    "ambulation_mode": "Walk, steady-state",
+    "nominal_speed_labels_m_per_second": [0.8, 1.0, 1.2],
+    "speed_caveat": "Source protocol normalizes nominal speeds to leg length; labels do not establish identical actual belt speeds across people",
+    "inclines_degrees": [-10, -5, 0, 5, 10]
+  },
+  "signals": ["KneeAngles, sagittal component 1, degrees", "AnkleAngles, sagittal component 1, degrees"],
+  "phase": "Source's 150-point heel-strike-to-heel-strike normalization; no outcome-dependent phase realignment",
+  "stride_selection": "First 10 chronological finite strides per leg in every cell (20 total). Order by source StrideDetails initial-frame column, tie-break original array index. If any cell has fewer than 10 per leg, reduce per-leg cap globally to the smallest count. If cap falls below 5, stop rather than change the question.",
+  "models": {
+    "level_speed_matched": "Other nine participants, same nominal speed, 0-degree incline; 20 strides/person; participant means equally weighted",
+    "condition_matched": "Other nine participants, same nominal speed and target incline; 20 strides/person; holds out participant only",
+    "incline_linear": "Other nine participants; same nominal speed; two closest other inclines; 10 strides/person/neighbor (5 per leg), total 20. Linear interpolation or extrapolation of participant-balanced mean waveforms. Holds out participant AND target incline.",
+    "opposite_slope_control": "Other nine participants; same speed and opposite target incline; 20 strides/person. Same template size and budget, deliberately wrong context. Secondary negative control."
+  },
+  "equal_budget_rule": "All references use 20 measured stride curves per training participant, nine training participants, no fitted phase shifts. If global cap is reduced, use an even per-leg cap so each linear neighbor receives half the per-condition budget.",
+  "primary_test": "incline_linear versus level_speed_matched at unseen interior inclines -5 and +5 degrees, each of three speed labels; both joints",
+  "secondary_tests": ["Same comparison at -10 and +10 degrees: extrapolation, not interpolation", "condition_matched versus level_speed_matched", "opposite_slope_control", "Participant-condition mean-waveform RMSE, separating within-cell stride variation"],
+  "primary_endpoint": "For each participant and joint, square errors pooled equally over six target speed/incline cells, fixed selected strides, and 150 phase points; square root in degrees. Report arithmetic mean of ten participant RMSEs and paired reduction, also pooled waveform RMSE.",
+  "inference": "Participants are the independent units, not phases, legs, strides, or conditions. Exact two-sided sign-flip test over 2^10 participant differences, Holm correction across two primary joints. Seed 20261202 with 20000 participant bootstrap draws for descriptive paired-reduction intervals. Selected ten-person dataset limits population inference.",
+  "materiality": "Analyst-defined engineering screen: at least 1.0 degree mean participant-RMSE reduction and improvement for at least 8 of 10 participants. This is not a clinical threshold.",
+  "missing_values": "Finite-value criterion only, identical joint/stride inclusion across methods; no exclusion by model error or motion amplitude.",
+  "limits": ["Normal gait references only", "No prosthesis/exoskeleton intervention", "No clinical efficacy, rehabilitation recovery, safety, or real-time control claim", "No transitional performance claim: incomplete task-change strides were removed in the released normalized data", "Retrospective phase requires heel-strike boundaries", "No first-discovery claim for context-dependent gait or interpolation"],
+  "numerical_audit": "Independent direct-loop template reconstruction and squared-error identity; participant and condition exclusion assertions; source-sample roundtrip, byte-range checksums, and nominal-speed/units accounting"
+}
