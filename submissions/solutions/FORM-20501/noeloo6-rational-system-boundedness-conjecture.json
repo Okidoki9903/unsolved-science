@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20501",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Proves Conjecture 8 (Eq. 12) of Ladas, Lugo, & Palladino (2012, Sarajevo J. Math. 8(21):311-321) for all alpha, beta, gamma >= 0: every positive solution of z_{n+3} = (alpha + beta z_{n+2} + gamma z_{n+1})/z_n is bounded iff beta = gamma (sufficiency via period-6 and third-order Lyness invariant; necessity via open-box trapping regions for beta < gamma and persistence lower bound + log-coordinate Lebesgue measure preservation + time-reversal + Poincare recurrence for gamma < beta), plus bonus proofs of Conjecture 2 (k=1) and diagonal Conjecture 3 (l=k).",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-rational-system-boundedness-conjecture/README.md",
+  "proof_file": "artifacts/noeloo6-rational-system-boundedness-conjecture/RationalBoundednessConjecture8.lean",
+  "paper": "artifacts/noeloo6-rational-system-boundedness-conjecture/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-20501/rational-system-boundedness-conjecture"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Proves Conjecture 8 of Ladas, Lugo & Palladino (2012) for all nonnegative parameters: every positive orbit of z_{n+3} = (alpha + beta*z_{n+2} + gamma*z_{n+1})/z_n is bounded iff beta = gamma, plus proofs of Conjecture 2 (k=1) and diagonal Conjecture 3.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "Ladas-Lugo-Palladino 2012 Sarajevo J. Math. 8(21):311-321",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Proves that every positive orbit of a third-order rational recurrence stays bounded if and only if its two linear weights are equal, settling Conjecture 8 completely.",
+    "why_it_matters": "Completes the boundedness classification for a classic family of nonlinear difference equations studied in discrete dynamics.",
+    "honest_size": "wall",
+    "honest_size_reason": "Gives a complete iff proof of Conjecture 8 of Ladas, Lugo & Palladino (2012) with zero missing parameter regimes.",
+    "if_scaled": "If adapted to higher-order rational recurrences, the measure-preserving trapping and recurrence method could settle further boundedness conjectures.",
+    "limits": "Proves Conjecture 8 in full plus Conjecture 2 (k=1) and diagonal Conjecture 3; higher k cases remain open and external review is pending."
+  }
+}
