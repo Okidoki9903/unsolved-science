@@ -4,8 +4,8 @@ Problem: FORM-21771 / Problem 4.7 of Amsel et al. (arXiv:2602.05394, Feb 2026),
 "Clarifying relations between volume sampling and optimal subset selection"
 (scribe: Mark Fornace).
 
-Verifies (zero assertions, exact arithmetic where applicable, stdlib only):
-  1. Exact Q(sqrt(5)) verification of Theorem 4(d): the golden-ratio frame
+Verifies (checks raise RuntimeError on failure; exact arithmetic where applicable; stdlib only):
+  1. Exact Q(sqrt(5)) verification of Theorem 4(4): the golden-ratio frame
      U* in V_{4,2} satisfies sum w(I) = 1, w({1,2}) = 0, and
      ||U*_I^{-1}||_F^2 = 3 + sqrt(5) on all 5 nonsingular 2-subsets.
   2. Exact Q(sqrt(5)) verification of Theorem 3(b) sharpness at (n, k) = (6, 3):
@@ -259,7 +259,7 @@ def constructive_schur_horn_equal_diag(eigs):
 
 
 # ---------------------------------------------------------------------------
-# Check 1: Exact Q(sqrt(5)) verification of Theorem 4(d) (n=4, k=2)
+# Check 1: Exact Q(sqrt(5)) verification of Theorem 4(4) (n=4, k=2)
 # ---------------------------------------------------------------------------
 def verify_golden_ratio_4_2():
     a = QSqrt5(Fraction(3, 2), Fraction(-1, 2))  # (3 - sqrt(5))/2 = phi^{-2}

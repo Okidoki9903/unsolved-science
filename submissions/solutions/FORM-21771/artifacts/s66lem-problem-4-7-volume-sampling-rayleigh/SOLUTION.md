@@ -452,3 +452,11 @@ All exact algebraic identities, sharpness constructions, and numerical stress te
 5. V. Guruswami and A. K. Sinop, *Optimal column-based low-rank matrix reconstruction*, SODA 2012, 1207–1214.
 6. A. Horn, *Doubly stochastic matrices and the diagonal of a rotation matrix*, Amer. J. Math. 76(3) (1954), 620–630.
 7. F. Zampaglione, *Smallest cases of Problems 6.3–6.5 and 4.7 of arXiv:2602.05394*, Zenodo (2026), DOI: `10.5281/zenodo.24409674` (Note 3, Aug/Nov 2026).
+
+## Statement, Method, Formal Verification, Limitations, and Reproduction
+
+- **Statement:** Resolution of Problem 4.7 (`FORM-21771`) on volume sampling vs. deterministic Nystrom trace error: exact diagonal volume-sampling identity `y_k = (k+1)e_{k+1}/e_k`, Lemma 2 comparison inequality, Lemma 1(2), `k=1` analysis (`x_1 = y_1`), Theorem 3(a) Johnson-graph Rayleigh bound, Theorem 4(2) spiked-limit ratio arithmetic, and exact `F(4,2) = 3 + sqrt(5)`.
+- **Method:** Elementary symmetric polynomial identities, positive-definite inverse-diagonal bounds, Johnson-graph Rayleigh quotient inequalities, and exact algebraic bounds establishing both lower and upper bounds for `F(4,2) = 3 + sqrt(5)`.
+- **Formal Verification:** Machine-checked in Lean 4 + Mathlib (`Solution.lean`: 50 public theorems / 64 public declarations, 0 errors/warnings/info, standard axioms `[propext, Classical.choice, Quot.sound]` only) alongside standalone stdlib-only Python verifier `verify.py`.
+- **Limitations:** Lean 4 formalizes all definitions, `yk_eq`, `lemma2`, Lemma 1(2), `k=1` identities + `xk_one_le_yk_one` + conditional `xk_one_eq_yk_one_of_witness`, `johnson_two_rayleigh`, `spiked_ratio_bound`, and unconditional `F(4,2) = 3 + sqrt(5)` (`stiefelConst_four_two`, `spiked_ratio_four_two`); Lemma 1(1), Schur-Horn, general-`k` Cauchy-Binet, `GL_2` normalization, Johnson-graph averaging, and the spiked-limit analysis are established in the paper write-up.
+- **Reproduction:** Run `python -O -W error verify.py` (prints `ALL CHECKS PASSED`) and compile `Solution.lean` with Lean 4 + Mathlib.
