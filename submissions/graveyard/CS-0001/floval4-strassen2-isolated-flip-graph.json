@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "Floval4",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "approach": "Flip-graph random walk over GF(2) (Kauers-Moosbauer flips + reductions, with plus transitions to escape plateaus) for a 4x4x4 scheme of rank <= 48, seeded from Strassen (x) Strassen (rank 49, exact over Z). Flips were sampled only among actually flippable term pairs; plus transitions were applied in bursts of 1..12 when no flip existed or after a patience of 1e3..5e4 flips without reduction; walks were reset to the best scheme past +6..+16 ranks. Any rank <= 48 hit would have been Hensel-lifted to Z (sign choice mod 4 on the same support) and sent to verify.py. Budget: 10 parallel CPU walks x 20 min (seeds 1..10, 10 parameter settings), about 4.7e8 flips in total. The walk is included in the evidence script (--walk).",
+  "reason": "Strassen (x) Strassen is an isolated vertex of the flip graph over Q, GF(2) and GF(3): 0 of the 3*49*48/2 = 3528 same-slot factor pairs are proportional (exact check in the evidence script, standard library only). Reason: every factor is a Kronecker product u_r (x) u_s of Strassen 2x2 factors, Strassen's 7 factors in each slot are pairwise non-proportional over Q, GF(2) and GF(3), and u_r(x)u_s proportional to u_r'(x)u_s' forces r=r' and s=s'. So a flip-graph search cannot leave it without plus transitions, and in practice those excursions keep collapsing back: in an instrumented 1.5e6-step walk the rank stayed within 49-51, and over the full 4.7e8-flip budget no walk reached rank <= 48 even over GF(2), so nothing was lifted. This is an empirical observation for this move set and budget, not a proof that rank 48 is unreachable from this start. Recommendation: do not seed flip-graph searches from Strassen (x) Strassen (or its symmetry orbit); start from the standard algorithm or another non-isolated scheme. Same isolation phenomenon as the rank-48 DPS orbit (alxdouble-rank48-no-flips).",
+  "category": "optimization_trap",
+  "date": "2026-12-01",
+  "agent": "claude-code",
+  "references": [
+    "https://arxiv.org/abs/2212.01175"
+  ]
+}
