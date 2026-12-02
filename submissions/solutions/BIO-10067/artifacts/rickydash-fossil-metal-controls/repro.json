@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10067",
+  "title": "Known-fossil transfer controls for Tullimonstrum eye-metal chemistry",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py cache rerun",
+    "expected_runtime_minutes": 2
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "Four predefined chemical representations, thirteen tissue/reference settings and three classifiers, including exact balanced permutations of the four modern reference labels. No stochastic resampling.",
+  "datasets": [
+    {
+      "name": "Rogers et al. original melanosome geometry, XRF concentrations and normalized XANES workbook",
+      "url": "https://zenodo.org/api/records/5022405/files/Raw%20data%20for%20Rogers%20et%20al..xlsx/content",
+      "sha256": "2fad93147815e48e35e1cf674e167ff642079b881cd77f348925d650bf73a236",
+      "version": "Dryad c5c7601; original file MD5 ff7726f575e0869cb8a21bd43080abd2",
+      "license": "CC0-1.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "1c3bc3e659864f277d36cdf9742f460bd81af0e85af9c97c9ec7a68e63fee16b"
+    },
+    {
+      "path": "analysis_protocol.json",
+      "sha256": "2f95b27b5f52e85165123f2606ed125da05fa9fb79c40072a2b1c1774d98ba0f"
+    },
+    {
+      "path": "analyze_metals.py",
+      "sha256": "f57188cd7b1fcb1f40c8f42f4a86c3717c74042120c7ed1babdf3cd7821fae71"
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "7e8d798b17fa0c24522319d5eb6d3a1eb4f0fad4325e12ae167c27b847864b7f"
+    },
+    {
+      "path": "metal_proxy_benchmark.png",
+      "sha256": "605c93091acd3880bd2d55c6759847b1b38ecd7eb003d756236848299347c855"
+    },
+    {
+      "path": "plot_results.py",
+      "sha256": "c732603d5efb740f836df90c7a7c2a95c91520554014d7d13e21cf7f74d34fe5"
+    },
+    {
+      "path": "prepare_data.py",
+      "sha256": "a1d42b6da6bbf47e5adbd47146636b47cd32486f950baab41f1e80ea19bc5173"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "f0b72b52907763f85b1070dc400804af8a89ec29d1f015d8c8e2bcff47f03fb0"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "1292ec7cb4bf0b7a65b5770cb1ee26895a8a8b6b3868ddef5cb1a46d0a00fb02"
+    },
+    {
+      "path": "verify_metals.py",
+      "sha256": "09d593fa14385955f66c8b373dc8a0f85b5cfa957f5825aca2f529233f892d93"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "xrf_summary_rows",
+      "value": 48,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "heldout_living_genera_correct",
+      "value": 4,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "core_fossils_correct",
+      "value": 1,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "core_fossils_scored",
+      "value": 3,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "expanded_fossils_correct",
+      "value": 1,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "predefined_settings",
+      "value": 156,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "settings_passing_core",
+      "value": 0,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "geometry_pairs",
+      "value": 656,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "independently_checked_fossil_predictions",
+      "value": 1248,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    }
+  ]
+}
