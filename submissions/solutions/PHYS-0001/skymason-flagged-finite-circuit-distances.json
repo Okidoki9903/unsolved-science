@@ -19,5 +19,38 @@
     "https://github.com/Okidoki9903/unsolved-science/pull/3893",
     "https://quantum-journal.org/papers/q-2018-02-08-53/",
     "https://doi.org/10.1103/PRXQuantum.1.010302"
-  ]
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The cited flag protocol supplies the local gadget, and PRs #3875 and #3893 supply static codes. This submission gives lower bounds and explicit four-round circuit witnesses for these three finite memories.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3875",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3893",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://quantum-journal.org/papers/q-2018-02-08-53/",
+        "relation": "related"
+      }
+    ],
+    "searched": [
+      "Unsolved Science PHYS-0001 PRs and their evidence",
+      "Quantum journal"
+    ]
+  },
+  "impact": {
+    "what": "Four rounds of syndrome extraction with two flags per active check give circuit distances ten, eleven and twelve on the three specified CSS memories.",
+    "why_it_matters": "The circuit certificates test whether faults can spread through a weight-six measurement enough to reduce the distance of these static codes.",
+    "honest_size": "brick",
+    "honest_size_reason": "These are three finite circuits using an existing flag gadget.",
+    "if_scaled": "The local checks and witness construction could test other CSS memories with the same measurement gadget.",
+    "limits": "The lower bounds cover all logical operators. Upper witnesses were checked in both bases, with one selected observable per basis on each larger code. Four-round circuit distance does not determine a decoded family threshold."
+  }
 }
