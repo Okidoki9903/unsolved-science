@@ -13,13 +13,14 @@ import shutil
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import lean_check  # noqa: E402
 import lean_libraries as leanlib  # noqa: E402
 import submission_lib as sl  # noqa: E402
-from unsolved import load_all_problems  # noqa: E402
+from unsolved import cmd_verify_lean, load_all_problems  # noqa: E402
 
 PIL_REPOS = ["lean-geometry-pde", "lean-quantum-mechanics", "lean-kerr-wave-decay", "lean-kerr-metric", "lean-kerr-stability",
              "lean-mass-gap", "lean-classical-mechanics", "lean-thermodynamics-statmech", "lean-fluid-dynamics", "lean-cosmology",
@@ -291,6 +292,20 @@ class SandboxAndKernelRecheck(unittest.TestCase):
                 os.environ.pop("GITHUB_TOKEN", None)
             else:
                 os.environ["GITHUB_TOKEN"] = old
+
+
+class LocalVerify(unittest.TestCase):
+    def test_standalone_lean_file_uses_requested_problem_reference(self) -> None:
+        path = ROOT / "formal" / "examples" / "CoreExample.lean"
+        pid = "MATH-10329"
+        reference = ROOT / "formal" / "challenges" / f"{pid}.lean"
+        with (
+            patch.object(lean_check, "lean_bin", return_value="lake"),
+            patch.object(lean_check, "compile_and_audit") as compile_proof,
+            patch("builtins.print"),
+        ):
+            self.assertEqual(cmd_verify_lean(pid, str(path)), 0)
+        self.assertEqual(compile_proof.call_args.kwargs["reference"], reference.read_text(encoding="utf-8"))
 
 
 class SubmissionPipeline(unittest.TestCase):
