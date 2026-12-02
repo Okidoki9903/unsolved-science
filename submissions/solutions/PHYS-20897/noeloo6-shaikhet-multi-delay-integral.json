@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20897",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Rigorous negative resolution of Shaikhet (2012, AML 25(3), 636-637) Problem 1 for every m >= 2: proves the exact nonzero (p+q+1)-st derivative jump 4*(-1)^(q+1)*q^(p+q+1)*B_1^q*B_2^p of G_m across every dense rational resonance tau_1=(p/q)*tau_2 (gcd(p,q)=1) via exact finite bivariate geometric truncation, real Fourier inversion, Pascal partial fractions, and hyperplane avoidance, establishing that G_m is nowhere locally C^infty on any open subset of the stability domain (ruling out any elementary, real-analytic, or finite piecewise-smooth closed form), complemented by the exact biquadratic 4x4 delay-Lyapunov BVP elementary reduction on tau_2=2*tau_1 (Problem 2 explicitly noted as remaining open). Verified in Lean 4.36 (333 decls, leanchecker + standard axioms only) and check.py.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-shaikhet-multi-delay-integral/README.md",
+  "proof_file": "artifacts/noeloo6-shaikhet-multi-delay-integral/ShaikhetIntegral.lean",
+  "paper": "artifacts/noeloo6-shaikhet-multi-delay-integral/README.md",
+  "references": [
+    "https://doi.org/10.1016/j.aml.2011.10.002",
+    "https://doi.org/10.3390/math10030474",
+    "https://doi.org/10.1016/j.sysconle.2006.02.001",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/PHYS-20897/shaikhet-multi-delay-integral"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Settles Problem 1 of Shaikhet (2012) negatively for all m >= 2 by proving an explicit nonzero (p+q+1)-st derivative jump at every rational delay ratio tau_1=(p/q)*tau_2, ruling out any elementary, real-analytic, or finite piecewise-smooth closed form.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "DOI:10.1016/j.aml.2011.10.002",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Shows that Shaikhet's multi-delay stability integral has derivative jumps at every rational delay ratio, so no simple or smooth closed formula can exist for it.",
+    "why_it_matters": "Saves control and applied-math researchers from searching for an impossible elementary formula and gives an exact reduced form at the 2:1 delay ratio.",
+    "honest_size": "wall",
+    "honest_size_reason": "Gives a complete negative answer to Shaikhet (2012) Problem 1 for every m >= 2 with full Lean 4 verification.",
+    "if_scaled": "If extended to general delay ratios and Problem 2, these exact jump formulas could guide reliable numerical and piecewise solvers for delay systems.",
+    "limits": "Settles Problem 1 in full, while Shaikhet's Problem 2 remains open; independent external peer review is pending."
+  }
+}
