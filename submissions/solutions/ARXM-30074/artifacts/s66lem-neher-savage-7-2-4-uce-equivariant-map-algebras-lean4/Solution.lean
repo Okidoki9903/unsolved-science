@@ -1391,9 +1391,9 @@ theorem colForm_apply (ℓ : AII k →ₗ[k] k) (X Y : Matrix Ix Ix (AII k)) :
 def ellII (n : ℕ) : AII k →ₗ[k] k := (lcoeff k (Finsupp.single 2 n)).comp rhoII.toLinearMap
 
 theorem colForm_ellII (n : ℕ) (X Y : Matrix Ix Ix (AII k)) :
-    colForm (ellII n) X Y = coeff (Finsupp.single 2 n)
+    colForm (ellII n) X Y = lcoeff k (Finsupp.single 2 n)
       (∑ r, (avec 0 X r * avec 1 Y r - avec 1 X r * avec 0 Y r)) := by
-  simp [colForm_apply, poissonForm_apply, ellII, avec, coeff_sum]
+  simp [colForm_apply, poissonForm_apply, ellII, avec, map_sum]
 
 /-- **The exterior-square cocycles** `ψₙ(X, Y) = ⟨u, v⟩ [zⁿ](f̄ ∧ ḡ)` on `g₂ ⊗ A₁`
 (`Λ²_{A₀}(A₁/A₂²) ≅ k[z] (x ∧ y)`). -/
@@ -1449,8 +1449,8 @@ theorem psiII_isLie2Cocycle [CharZero k] (ω : k) (n : ℕ) : IsLie2Cocycle (psi
     exact Finset.sum_congr rfl fun r _ => (poissonForm_isCyclicCocycle 0 1 _).1 _ _
   · simp only [psiII_apply, LieSubalgebra.coe_bracket, Ring.lie_def, colForm_ellII,
       avec_lie X.2 Y.2, avec_lie Y.2 Z.2, avec_lie Z.2 X.2]
-    rw [← coeff_add, ← coeff_add, core_cyclic (cmat_skew X.2) (cmat_skew Y.2) (cmat_skew Z.2),
-      coeff_zero]
+    rw [← map_add, ← map_add, core_cyclic (cmat_skew X.2) (cmat_skew Y.2) (cmat_skew Z.2),
+      map_zero]
 
 /-! ### Test elements in `g_{ω²} ⊗ A_ω` -/
 
