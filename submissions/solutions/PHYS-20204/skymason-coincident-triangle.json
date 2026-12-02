@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20204",
+  "contribution_type": "spec_audit",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3"
+  ],
+  "summary": "In Karpenkov’s Example 1.4, two coincident vertices of a labelled triangle on the line leave one free edge stress under Definition 1.1. The printed example reports two. The remaining stress is carried by the collapsed edge.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/skymason-coincident-triangle/check_stress.py",
+  "spec_issue": {
+    "loophole": "A test using the fiber dimensions printed in Example 1.4 would accept 2 at a two-vertex coincidence. The defining equilibrium equations instead force both stresses to the distinct third vertex to vanish independently. Only the stress on the zero-length edge is free. The earlier audit of collinear frameworks treats distinct vertices and finite flexibility.",
+    "proposed_fix": "Use the kernel of the labelled equilibrium matrix under Definition 1.1 as the reference. For K3 on the line, test representatives of all three coincidence patterns: (0,1,2) has nullity 1, (0,0,1) has nullity 1, and (0,0,0) has nullity 3. For a single coincident pair check the support of the kernel on the collapsed edge. Keep separate targets for stress sign patterns and higher-dimensional stratifications."
+  },
+  "acknowledges": [
+    "PHYS-20204/davegoldblatt-tensegrity-collinear-triangle-fiber-jump"
+  ],
+  "references": [
+    "https://doi.org/10.1007/s40598-018-0080-7",
+    "https://armj.math.stonybrook.edu/pdf-Springer-final/018-0080.pdf#page=3",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1886",
+    "https://github.com/SkyMason/unsolved-science/releases/tag/research-batch-03"
+  ]
+}
