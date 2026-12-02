@@ -21,6 +21,7 @@ def main():
         "density/okee2.py", "density/density2.py",
         "joints/two_joint_zero.py", "joints/three_joint_zero.py",
         "joints/two_joint.py", "joints/four_joint.py",
+        "joints/two-near-three/construct.py",
     )
     for checker in checkers:
         result = subprocess.check_output([sys.executable, "-I", "-B", checker],
