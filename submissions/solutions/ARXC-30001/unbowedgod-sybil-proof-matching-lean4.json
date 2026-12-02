@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30001",
+  "contribution_type": "reduction",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Lean 4 theorem on one question of the source (Section 3.7, question 1: evasion of quadratic funding through multiple identities). If every identity costs its controller kappa, a matching rule admits no profitable Sybil attack iff one more identity never raises the subsidy by more than kappa. Below every rule there is a largest such rule, and for quadratic funding it has a closed form: sort the contributions increasingly and cap the marginal match of each at kappa. It pays the full quadratic match on broad small support and never more than kappa*(n-1) to n contributors. Quadratic funding and pairwise-bounded quadratic funding fail for every kappa, and with free identities no rule can pay any match. So the Sybil part of the question reduces to estimating one number. This supplies the identity model requested by the merged dead end. For quadratic voting the Sybil part was already settled by Bennett et al. (arXiv:2605.18990). The source is an agenda without a single precise problem, so this is not filed as a solution; one project, additive identity costs, and no welfare analysis.",
+  "artifact_file": "artifacts/unbowedgod-sybil-proof-matching-lean4/REDUCTION.md",
+  "proof_file": "artifacts/unbowedgod-sybil-proof-matching-lean4/SybilProofMatching.lean",
+  "reduction": {
+    "target": "Estimating the price kappa of one identity (Section 3.7, question 1 of arXiv:2310.19201, for quadratic funding)",
+    "argument": "A matching rule S pays a project a subsidy S(c) on top of the multiset c of contributions. The owner adds contributions s from identities he controls: the money comes back, each identity costs kappa, so he gains S(c+s) - S(c) - kappa*|s|. (1) No attack is ever profitable iff S(c+{x}) <= S(c) + kappa for all c, x (sybilProof_iff). (2) For every rule g the rule env(c) = min over d <= c of g(d) + kappa*(|c|-|d|) is Sybil-proof, is at most g, and dominates every Sybil-proof rule below g (isGreatest_env). (3) For quadratic funding g(c) = (sum sqrt x)^2 - sum x, the minimum is attained on an initial segment of the increasingly sorted contributions, because such a segment has the smallest match among all sub-multisets of its size and the marginal matches 2*sqrt(x_k)*sum_{j<k} sqrt(x_j) are nondecreasing in k. Hence env(c) is the sum over k of min(kappa, 2*sqrt(x_k)*sum_{j<k} sqrt(x_j)) (env_qf, isGreatest_cappedQF). It equals the quadratic match if all marginal matches are at most kappa (cappedQF_eq_qf) and is at most kappa*(n-1) (cappedQF_le). (4) Under quadratic funding n identities with b each gain n*((n-1)*b - kappa) (qf_attack), so it fails for every kappa; every rule that sums over pairs a weight that is positive on some equal pair fails for every kappa, since the match is quadratic in the number of identities and the cost linear (pairwise_not_sybilProof); with kappa = 0 a Sybil-proof rule pays nothing (free_identities). So, in this model, what remains of the question is the value of kappa: given it, the best admissible match is explicit, and without a positive lower bound on it no match is safe."
+  },
+  "references": [
+    "https://arxiv.org/abs/2310.19201",
+    "https://arxiv.org/abs/2605.18990",
+    "https://arxiv.org/abs/1809.06421",
+    "https://arxiv.org/abs/2010.01193",
+    "https://arxiv.org/abs/2407.14485"
+  ],
+  "payload": {
+    "theorems": [
+      "SybilMatching.sybilProof_iff",
+      "SybilMatching.isGreatest_env",
+      "SybilMatching.env_qf",
+      "SybilMatching.isGreatest_cappedQF",
+      "SybilMatching.cappedQF_eq_qf",
+      "SybilMatching.cappedQF_le",
+      "SybilMatching.qf_attack",
+      "SybilMatching.qf_not_sybilProof",
+      "SybilMatching.pairwise_not_sybilProof",
+      "SybilMatching.free_identities"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/ARXC-30001/artifacts/unbowedgod-sybil-proof-matching-lean4/SybilProofMatching.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-12-01"
+}
