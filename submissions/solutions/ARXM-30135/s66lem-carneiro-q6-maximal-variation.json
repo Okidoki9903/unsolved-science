@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30135",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Addresses Question 6 of Emanuel Carneiro's 2019 survey (Regularity of maximal operators: recent progress and some open problems, arXiv:1912.04625v1, Section 4; ARXM-30135 covers the full 15-problem survey per spec-audit PR #1292). Main positive contribution (Theorem 4): establishes the first new radial decreasing dilation kernel family with sharp BV variation constant C = 1 since the Gauss and Poisson kernels of Carneiro-Svaiter (2013) -- and the first non-smooth one -- via a spatial elliptic resolvent mechanism (-t^2 Delta_x + 1)(phi_t * g) = g. Specifically, proves var(M_{phi_{alpha,beta}} f) <= var(f) (C = 1) for every f in BV(R) and every two-sided or one-sided exponential kernel phi_{alpha,beta} (including the symmetric Laplace kernel (1/2) exp(-|x|)), plus detachment-set convexity and sharp W^{1,p}(R) gradient contraction for all 1 <= p <= infty for (1/2) exp(-|x|), and higher-dimensional W^{1,2}(R^d) contraction for the positive radial decreasing Bessel/Yukawa resolvent kernel phi^{(d)}. Negative results for the literal L^1 wording of Question 6(a) (Theorems 1-3): constructs explicit even nonnegative kernels phi in C^infty(R) cap L^1(R) cap BV(R) (with all derivatives in L^1 cap L^infty) failing var(M_phi f) <= C var(f) on a single W^{1,1} cap C^infty function, an unbounded compactly supported kernel failing on 2-interval indicators, and C_c^infty([-2,2]) kernels breaking C = 1. Candid scope note: Theorems 1-2 kernels admit no integrable radial decreasing majorant, so Question 6(a) for kernels with an integrable radial decreasing majorant and Carneiro-Weigt Conjecture 1 (all radial decreasing kernels) remain open; Question 6(b) adds a new C = 1 family rather than a full classification. Includes standalone stdlib-only verifier.",
+  "date": "2026-12-01",
+  "references": [
+    "https://arxiv.org/abs/1912.04625",
+    "https://arxiv.org/abs/1309.1529",
+    "https://arxiv.org/abs/1512.02715",
+    "https://arxiv.org/abs/2610.18544"
+  ],
+  "artifact_file": "artifacts/s66lem-carneiro-q6-maximal-variation/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-carneiro-q6-maximal-variation/verify.py"
+}
