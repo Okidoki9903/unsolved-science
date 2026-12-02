@@ -215,7 +215,7 @@ def describe(results):
 
 def csv_file(path, columns, data):
     with path.open("w", newline="") as stream:
-        wr = csv.writer(stream)
+        wr = csv.writer(stream, lineterminator="\n")
         wr.writerow(columns)
         wr.writerows(data)
 
