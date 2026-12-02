@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20392",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "The report labels a region-area 'SYNERGY' (Case 4) when Horizon 2020 and regional development fund location quotients both exceed 1. The authors say this points to the possible exploitation of synergies, but the indicator measures co-concentration, not linked use.",
+  "spec_issue": {
+    "loophole": "Case 4 is a threshold classification: the location quotient is above 1 in both Horizon 2020 and the European Regional Development Fund. The authors label it 'SYNERGY' in Table 1 but describe it in the text as pointing to the 'possible exploitation of synergies'. Two separate relative specialisations can coincide by chance. A location quotient above 1 also says nothing about absolute amounts, or about whether the same actors or projects connect the two funding streams. The excerpted pages do not give the location-quotient formula, so this record relies only on the threshold rule in Table 1.",
+    "proposed_fix": "First, compare the observed number of Case 4 region-by-area cells with the number expected if the two concentrations were allocated independently, for example by permuting one programme's location quotients across the 281 NUTS-2 regions (Nomenclature of Territorial Units for Statistics, level 2) within each area. Second, at project level, test whether regional development fund beneficiaries in Case 4 cells also hold Horizon 2020 grants in the same area, or follow on from them, more often than beneficiaries in Case 2 or Case 3 cells. In the authors' Upper Austria table, advanced materials (regional fund 1.177, Horizon 2020 1.599) is classed as synergy, while industrial biotechnology (1.055, 0.244) is Case 3. If the advanced materials funds went to unrelated beneficiaries with no sequencing, it would still be Case 4 under the indicator but not synergy under the proposed test."
+  },
+  "artifact_file": "artifacts/davegoldblatt-co-concentration-vs-synergy/source_check.py",
+  "references": [
+    "https://openalex.org/W7112923090",
+    "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC123485/jrc123485_synergy.pdf"
+  ]
+}
