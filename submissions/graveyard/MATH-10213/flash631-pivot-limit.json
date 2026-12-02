@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10213",
+  "contribution_type": "dead_end",
+  "github_handle": "flash631",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python"
+  ],
+  "agent": "Codex",
+  "summary": "The displayed conventional Skolem pivot cannot serve as a universal labeling method for triangular cacti.",
+  "approach": "Test whether all triangular cacti can be covered by ordinary or hooked Skolem pairings using the triples and replacements displayed by Dyer, Payne, Shalaby and Wicks (2012), in particular Definition 2.8 and Lemma 3.1. At order n, the conventional replacement translates the triple (0,n+a_i,n+b_i) by i, where b_i-a_i=i. The argument covers all pairings with this fixed operation.",
+  "reason": "The translated triple has a private vertex, while each untranslated triple contains zero. Thus every triangle with three cut vertices must contain zero. An explicit seven-block cactus has two disjoint triangles with three cut vertices each. Padding gives obstructions of order 4d with d off-hub triangles for every d >= 5. A rooted-tree comparison shows that the fraction of all triangular cacti covered by the operation decays exponentially. The same method realizes the triangular snake exactly for orders 1 through 5. The proof also records an exact count for every vane count and number of off-hub triangles, including the sharp stabilization threshold, using Leroux's block-tree method. The barrier concerns the specified triples and replacements. The general Rosa conjecture and the broader Skolem-type labeling question are separate. Proof and exact replay are in artifacts/flash631-pivot-limit/README.md.",
+  "category": "theoretical_barrier",
+  "date": "2026-12-02",
+  "reference_url": "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf#page=19",
+  "references": [
+    "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf#page=20",
+    "https://arxiv.org/html/math/0401001v1#S3.SS2",
+    "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+    "https://files01.core.ac.uk/download/491343147.pdf#page=143",
+    "https://combinatorialpress.com/ars/vol28/"
+  ]
+}
