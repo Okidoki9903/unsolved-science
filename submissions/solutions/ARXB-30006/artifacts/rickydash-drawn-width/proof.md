@@ -1,5 +1,7 @@
 # The drawn width profile of a critical beta-splitting cladogram
 
+The finite-size analysis proves that every normalized mean width increases to its limit. Expected length per leaf does so strictly. The squared-logarithmic bound on total mean bias is optimal along a sequence of tree sizes, and the limiting length per leaf lies in $[4.863157,4.890051]$. [Finite-size proof and reproducible enclosure](./finite-means.md)
+
 Let $T_n$ be the discrete critical beta-splitting tree on $n$ leaves. Place each vertex at the height of its descendant subtree, with leaves at zero. Let $W_n(h)$ count vertical edges crossing the open interval $(h,h+1)$, for integers $h\ge0$, and let $\ell(T_n)=\sum_h W_n(h)$. These observables use only the rooted shape. The ordered split law at $k$ leaves is $q(k,i)=k/[2H_{k-1}i(k-i)]$, where $H_j=\sum_{u=1}^j1/u$. [Aldous and Janson, §6.1.1, Open Problems 14–15](https://arxiv.org/html/2303.02529v3#S6.SS1)
 
 **Prior result.** Shmalo proved $\mathbb E\ell(T_n)/n\to\lambda$, with $4.800<\lambda<5.372$. His introduction asks whether the *random* length per leaf concentrates and leaves the width profile open. We use his mean theorem and his height-series expression for $\lambda$. [Shmalo, Theorem 1.1 and Remark 4.1](https://zenodo.org/records/23329419)

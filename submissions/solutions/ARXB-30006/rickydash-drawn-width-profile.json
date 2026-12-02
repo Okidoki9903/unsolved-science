@@ -6,7 +6,7 @@
   "models_or_engines": [
     "Codex"
   ],
-  "summary": "For the discrete critical beta-splitting cladogram, derive the limiting drawn width from fringe counts and prove Gaussian convergence of the entire centered profile in the space of absolutely summable sequences. The total drawn length has a nondegenerate Gaussian limit after centering and square-root scaling, and its variance per leaf converges.",
+  "summary": "For the discrete critical beta-splitting cladogram, derive the full limiting drawn width and its Gaussian fluctuations. The total drawn length has a nondegenerate Gaussian limit. Its expected value per leaf increases strictly to a constant in [4.863157, 4.890051]. The unnormalized mean bias is at most of squared-logarithmic order, and it attains that order along a sequence.",
   "date": "2026-12-02",
   "agent": "Codex",
   "artifact_file": "artifacts/rickydash-drawn-width/checks.json",
@@ -25,21 +25,22 @@
       "DataCite, OpenAlex and arXiv",
       "Mathlib, Formal Conjectures and repository prior-art checker"
     ],
-    "claim_delta": "Starting from Shmalo's mean law, we prove concentration and a Gaussian fluctuation law for the full drawn-width profile and total length, with an absolutely convergent covariance formula and a strictly positive limiting variance per leaf."
+    "claim_delta": "Starting from Shmalo's mean law, we prove Gaussian fluctuations for the full width and length, monotone approach of all normalized mean widths, optimal uniform order of the finite length bias, and a tighter certified interval for the limiting mean."
   },
   "impact": {
     "what": "The widths of a random model tree fluctuate together around an explicit profile. All heights can be included at once. The total length also has Gaussian fluctuations, with variance proportional to the leaf count.",
     "why_it_matters": "This answers the fluctuation question posed after the published mean theorem and identifies how variation at different heights combines in the drawing considered by the source survey.",
     "honest_size": "brick",
     "honest_size_reason": "These results resolve specified distributional questions for one model and drawing convention.",
-    "if_scaled": "Sharper estimates could give a numerical interval for the limiting variance or an error bound for finite tree sizes.",
-    "limits": "The result applies to the discrete critical model and the survey's drawing convention. The exact profile-tail exponent and a rate of Gaussian approximation remain open. Lean verifies finite tree identities. The limit theorems have written proofs."
+    "if_scaled": "Sharper estimates could give a numerical interval for the limiting variance or a pointwise equivalent for the finite-size bias.",
+    "limits": "The bias lower bound holds along a sequence. Its pointwise equivalent, the exact profile-tail exponent and a rate of Gaussian approximation remain open. Lean verifies finite tree identities. The limit theorems have written proofs."
   },
   "references": [
     "https://arxiv.org/html/2303.02529v3#S6.SS1",
     "https://zenodo.org/records/23329419",
     "https://arxiv.org/abs/2505.24821",
     "https://arxiv.org/abs/2609.14329",
-    "https://arxiv.org/html/2611.00347v1#S2"
+    "https://arxiv.org/html/2611.00347v1#S2",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3952"
   ]
 }

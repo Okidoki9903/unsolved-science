@@ -12,7 +12,7 @@ $$
  \qquad \frac{\operatorname{Var}\ell_n}{n}\ \longrightarrow\
  \sigma^2=\sum_{h,s\ge0}\Sigma_{hs}\ \ge\frac{3}{710\zeta(2)}>0 .
 $$
-The covariance series converges absolutely. In particular $\mathbb E\ell_n=n\lambda+O(\log^3(n+2))$. The argument also covers every fixed bounded linear combination of the levels, including infinitely many nonzero weights. An exact numerical value for $\sigma^2$ and a rate of Gaussian approximation are outside this theorem.
+The covariance series converges absolutely. The bound below gives $\mathbb E\ell_n=n\lambda+O(\log^3(n+2))$. The subsequent finite-size proof improves this error to $O(\log^2(n+2))$ and shows its sign and optimal uniform order. The Gaussian theorem also covers every fixed bounded linear combination of the levels, including infinitely many nonzero weights. An exact numerical value for $\sigma^2$ and a rate of Gaussian approximation are outside this theorem. [Finite-size bias](./finite-means.md)
 
 ## 1. A uniform bound for the mean of a bounded toll
 
