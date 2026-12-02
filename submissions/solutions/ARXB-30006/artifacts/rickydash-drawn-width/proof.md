@@ -15,6 +15,8 @@ $$
 
 In particular $\ell(T_n)/n\to\lambda$ in mean absolute error and in probability. The high-level width obeys $-\log w_h\sim\sqrt{h/C_{\rm ht}}$, with a certified coefficient between 1.01247627 and 1.01247628. A clade counted above level $h$ has $\log K/\sqrt h\to1/\sqrt{C_{\rm ht}}$ in conditional probability. [High-level width proof](./width-tail.md) For every fixed $d\ge1$, the first $d$ positive-height widths, centered at $nw_h$ and divided by $\sqrt n$, converge jointly to a Gaussian vector with positive definite covariance. We give its covariance in terms of the splitting law and a positive lower bound on the variance per leaf of the total length. A subsequent variance estimate extends these results to a Gaussian limit in $\ell^1$ for all centered heights at once and a nondegenerate central limit theorem for the total length. [Full fluctuation proof](./fluctuations.md)
 
+For one finite tree, the relative error across all levels up to any fixed fraction below the leading tree height tends to zero almost surely in the growth coupling. The high-level variance per leaf has the same decay exponent as the limiting width. [Growing-level proof and exact moment checks](./moving-width.md)
+
 ## 1. Cutting the drawing at a fixed height
 
 For a finite tree $T$ put $N_>(T,h)=\#\{v\text{ internal}:D(T_v)>h\}$ and let $S_h(T)$ count the other internal vertices. The tall vertices, when present, form a rooted binary skeleton whose external boundary consists of its crossing edges. A skeleton with $r$ internal vertices has $r+1$ boundary edges, including the case of a single tall root. With no tall vertex there are no crossings. Consequently
@@ -103,6 +105,7 @@ python check_width.py > replay.json
 cmp replay.json checks.json
 python check_fluctuations.py | cmp - fluctuation-checks.json
 python check_tail.py | cmp - tail-checks.json
+python check_moving_width.py | cmp - moving-width-checks.json
 ~~~
 
 The enumeration covers all 6,918 ordered trees with one through ten leaves. It measures crossings edge by edge and compares the height distribution against a separate recursion on sizes. For a size-four boundary and the first two positive heights, it checks the conditional means, variances and covariance for every boundary skeleton through ten leaves. All checks use rational arithmetic. The analytic convergence arguments above are written proofs. Lean checks the all-tree edge-cut and complement identities from §1. From the repository root, with Lean 4.36.0 on PATH, run the following.

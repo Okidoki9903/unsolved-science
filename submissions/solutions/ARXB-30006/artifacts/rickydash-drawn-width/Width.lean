@@ -103,4 +103,49 @@ theorem band_count_le_height (k : Nat) (t : Tree) (ht : leaves t ≤ 2*k) :
       rw [band_empty k b smallB]
       by_cases rootLarge : k < leaves a + leaves b <;> simp [rootLarge, ht] <;> omega
 
+
+/-- Add one leaf by subdividing an edge (including the edge above the root). -/
+inductive AddLeaf : Tree → Tree → Prop where
+  | besideLeft (t : Tree) : AddLeaf t (.fork .tip t)
+  | besideRight (t : Tree) : AddLeaf t (.fork t .tip)
+  | inLeft {a a' : Tree} (b : Tree) (p : AddLeaf a a') :
+      AddLeaf (.fork a b) (.fork a' b)
+  | inRight {b b' : Tree} (a : Tree) (p : AddLeaf b b') :
+      AddLeaf (.fork a b) (.fork a b')
+
+private theorem above_mono (h : Nat) {a b : Nat} (hab : a ≤ b) :
+    above h a ≤ above h b := by
+  unfold above
+  split <;> split <;> omega
+
+private theorem fork_mono (h : Nat) {a a' b b' : Tree}
+    (ha : height a ≤ height a') (hb : height b ≤ height b')
+    (ta : tall h a ≤ tall h a') (tb : tall h b ≤ tall h b') :
+    height (.fork a b) ≤ height (.fork a' b') ∧
+    tall h (.fork a b) ≤ tall h (.fork a' b') := by
+  have hg : height (.fork a b) ≤ height (.fork a' b') := by
+    simp only [height]
+    omega
+  have mark := above_mono h hg
+  exact ⟨hg, Nat.add_le_add (Nat.add_le_add ta tb) mark⟩
+
+theorem addLeaf_height_tall (h : Nat) {t u : Tree} (p : AddLeaf t u) :
+    height t ≤ height u ∧ tall h t ≤ tall h u := by
+  induction p with
+  | besideLeft t =>
+      simp only [height, tall]
+      constructor <;> omega
+  | besideRight t =>
+      simp only [height, tall]
+      constructor <;> omega
+  | inLeft b _ ih => exact fork_mono h ih.1 (Nat.le_refl _) ih.2 (Nat.le_refl _)
+  | inRight a _ ih => exact fork_mono h (Nat.le_refl _) ih.1 (Nat.le_refl _) ih.2
+
+/-- Under the sampling-consistent insertion coupling the entire profile grows. -/
+theorem addLeaf_width (h : Nat) {t u : Tree} (p : AddLeaf t u) :
+    width h t ≤ width h u := by
+  have both := addLeaf_height_tall h p
+  rw [width_identity, width_identity]
+  exact Nat.add_le_add both.2 (above_mono h both.1)
+
 end DrawnWidth
