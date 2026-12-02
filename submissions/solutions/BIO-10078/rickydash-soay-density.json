@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10078",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "In 12 later Soay sheep censuses, a Ricker density-feedback model fitted through 2005 underpredicted every count and had 74.24% higher log-count forecast RMSE than a constant-growth reference. A three-year block interval gave 48.06% to 295.70% greater error.",
+  "reduction": {
+    "target": "Test whether a negative early growth–density relationship improves one-year-ahead count forecasts in one fixed-area sheep population.",
+    "argument": "Fit drift, Ricker and Gompertz relationships on the first 20 adjacent-year transitions and compare frozen predictions on 12 later transitions. Resample losses in contiguous calendar blocks. Independently simulate density-free log random walks to examine how often the short-record regressions yield negative coefficients."
+  },
+  "proof_file": "artifacts/rickydash-soay-density/repro.json",
+  "references": [
+    "https://doi.org/10.1111/oik.10551",
+    "https://doi.org/10.5061/dryad.ttdz08m72",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3085",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3496"
+  ]
+}
