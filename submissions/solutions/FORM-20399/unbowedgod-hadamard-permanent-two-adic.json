@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20399",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Scope: only Question 9 (Wang 1974, Minc's Problem 5) of Zhan's 28-problem survey, 'Can the permanent of a Hadamard matrix of order n vanish for n > 2?', for which the survey records the answer no for 2 < n < 32. Partial answer, fully proved in Lean 4 from Mathlib's Matrix.IsHadamard and Matrix.permanent: for EVERY Hadamard matrix of order n the same power of two divides per H and n! (Wanless's 2005 observation), hence per H is nonzero, for (A) every n > 2 satisfying an explicit divisibility condition; (B) all 2 < n < 64, and all n < 128 except 64, 68, 72; (C) all n = 2^K a - c with c in {4,8,12,16,20} and a = 1 or log2 n < (2^K - c + 3)/4; (D) all n < 2^24 with n = 108, 112, 116, 120, 124 mod 128. No enumeration or classification of Hadamard matrices is used. Includes a proof that Paley matrices are Hadamard (non-vacuity at orders 32, 60, 8312) and that IsHadamard is the classical definition. Prior art, stated openly: Y. Lavi's 2026 web page on Minc's Problem 5 announces, without proof text, the same statement for 32 <= n <= 508 and for n with at most six binary zeros, so no priority is claimed for (B) or for a = 1 in (C); orders n >= 512 with seven or more binary zeros covered by (A), (C), (D), for example n = 8312, are outside that announcement. Filed as a reduction: Question 9 stays open for other orders (first n = 64 here), and the other 27 problems are untouched.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-hadamard-permanent-two-adic/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-hadamard-permanent-two-adic/HadamardPermanent.lean",
+  "reduction": {
+    "target": "Question 9 of Zhan's survey (Wang 1974; Minc's Problem 5) for orders satisfying an explicit 2-adic condition, including all 2 < n < 64",
+    "argument": "Normalise H = J - 2B. Then per H = sum over row sets R of (-2)^|R| (n-|R|)! P(R), with P(R) the number of injections of R into columns along ones of B. P obeys P(R+i) = sum_T (-1)^|T| |T|! N(T+i) P(R minus T), N(T) = number of columns with ones in all rows of T. Orthogonality fixes N on sets of one and two rows, so these parts are divided out by a subset convolution, P = Q * p, where Q obeys the same recurrence with |T| >= 2; hence 2^ceil(|R|/4) divides Q(R). This gives per H = sum_s (-2)^s q_s W_s with explicit weights W_s. The term s = 0 has exactly the 2-power of n!; the terms s = 1, 2 vanish; s = 3, 4, 5 are single blocks computed exactly from the column sums; for s >= 6 the 2-power exceeds that of n! under the explicit condition Good(n): 2^(s + ceil(s/4) + cc(s)) does not divide n(n-1)...(n-s), cc(s) = 2, 1, 0 for 4 | s, 2 | s only, s odd. For n = 32, 36, 40, 96, 100, 104 one more factor 2 at s = 6, 7, 9 comes from counting disjoint 3- and 4-subsets of two or three columns for every size of the triple intersection. What stays open: all orders not satisfying the condition, first n = 64, 68, 72."
+  },
+  "references": [
+    "https://www.scribd.com/document/228531118/matrix-theory",
+    "https://users.monash.edu.au/~iwanless/papers/wangconjLAMA.pdf",
+    "https://arxiv.org/abs/1802.08001",
+    "https://arxiv.org/abs/1311.2427",
+    "https://yair-lavi.com/mincs-list/problem-5/"
+  ]
+}
