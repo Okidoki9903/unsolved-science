@@ -18,9 +18,11 @@ concurrency:
 
 jobs:
   propose:
+    # GitHub can only apply the form's label if it already exists.
     if: >-
       github.event.issue.state == 'open' &&
-      contains(join(github.event.issue.labels.*.name, ','), 'new-problem')
+      (contains(github.event.issue.labels.*.name, 'new-problem') ||
+       startsWith(github.event.issue.title, '[New problem]:'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
