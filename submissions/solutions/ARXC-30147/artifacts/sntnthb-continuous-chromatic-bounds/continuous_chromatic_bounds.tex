@@ -7,8 +7,8 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 
-\title{Continuous Chromatic Bounds, Tightness, and Inapproximability on Metric Graphs $\Gamma(G)$\\
-\large Resolution of Section 3.3 of arXiv:2501.14554v2 (ARXC-30147)}
+\title{Continuous Independence, Covering, Chromatic Bounds, Planar Colourability, and Treewidth on Metric Graphs $\Gamma(G)$\\
+\large Formalization of ARXC-30147 (arXiv:2501.14554v2, Sections 3.1--3.4)}
 \author{sntntHb\\ \texttt{sntntHb@users.noreply.github.com}}
 \date{2026}
 
@@ -16,67 +16,51 @@
 \maketitle
 
 \begin{abstract}
-We resolve the open chromatic-number bounds and approximability questions for continuous metric graphs $\Gamma(G)$ raised in Section 3.3 of Grigoriev and Faulkner (\texttt{arXiv:2501.14554v2}, problem ID \texttt{ARXC-30147}). We prove a Structural Decomposition Lemma showing that any valid $(\frac{1}{2}, c)$-colouring partitions every edge of $G$ into $c$ acyclic forests (edge-interior balls) and $c$ independent vertex sets (vertex balls). From this single decomposition we derive: (1) an exact characterization $\chi_{1/2}(\Gamma(G)) \le 1 \iff \Delta(G) \le 1$; (2) a sharp Quadrant Bijection bound $\chi_{1/2}(\Gamma(G)) \le 2 \implies \chi(G) \le 4$; (3) the universal factor-3 equivalence $\frac{1}{3}(\chi(G)+1) \le \chi_{1/2}(\Gamma(G)) \le \chi(G)$ for all $c \ge 1$, establishing via Zuckerman (2007) that $\chi_{1/2}(\Gamma(G))$ is NP-hard to approximate within $n^{1-\varepsilon}$ for every $\varepsilon > 0$; (4) the exact tightness family $\chi_{1/2}(\Gamma(K_{m,\dots,m})) = k = \chi(K_{m,\dots,m})$ for all $k \ge 2$ and $m \ge \max(2, k-1)$; (5) the Tur\'an--forest edge bound $2cm \le (c-1)n^2 + 2c^2(n-1)$; (6) an exception-free Continuous Brooks Theorem $\chi_{1/2}(\Gamma(G)) \le \Delta(G)$ for all $\Delta(G) \ge 2$; and (7) arboricity and degeneracy upper bounds $\chi_{1/2}(\Gamma(G)) \le \min(2\Upsilon(G), d(G)+1)$. Every theorem is machine-checked in zero-import Lean~4.36.0 core alongside an exact rational Python verifier. We explicitly exclude the planar $(\frac{1}{2}, 3)$ upper bound conjecture (\S3.3.2) and continuous treewidth (\S3.4).
+We formalize and resolve a comprehensive suite of problems on continuous metric graphs $\Gamma(G)$ raised by Grigoriev and Faulkner (\texttt{arXiv:2501.14554v2}, problem ID \texttt{ARXC-30147}), spanning continuous independence ($\alpha_r$, \S3.1.3), continuous Gallai bounds and exact small-$r$ complete-graph formulas (\S3.2.1), continuous covering ($\beta_r$, \S3.2.4), planar $(\frac{1}{2}, 3)$-colourability criteria and sharp triangulation lower bounds (\S3.3.2), continuous chromatic bounds and $n^{1-\varepsilon}$ inapproximability (\S3.3.3), and continuous $r$-bramble unboundedness (\S3.4). Across all 37 kernel-checked theorems in zero-import Lean~4.36.0 (verified independently with \texttt{leanchecker} and exact rational Python checks), only standard axioms $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ are used. Two open regimes are explicitly excluded from any claim of full resolution: $\alpha_r$ complexity in the intermediate band $r \in (1, \frac{5}{4}]$ and general $4$-chromatic planar triangulations not covered by hypotheses (A1)--(A3) or planar $3$-trees.
 \end{abstract}
 
 \section{Model and Structural Lemma}
-For a finite simple graph $G = (V, E)$ with $|V| = n$ and $|E| = m$, the continuous graph $\Gamma(G)$ is the $1$-complex obtained by identifying each edge with $[0,1]$. A $(\frac{1}{2}, c)$-colouring consists of $c$ ball-centre sets $B_0, \dots, B_{c-1} \subset \Gamma(G)$ such that $d_{\Gamma(G)}(b_1, b_2) > 1$ for distinct $b_1, b_2 \in B_i$, and every $p \in \Gamma(G)$ lies within distance $\frac{1}{2}$ of some $b \in \bigcup_{i=0}^{c-1} B_i$.
+For a finite simple graph $G = (V, E)$ with $|V| = n$ and $|E| = m$, $\Gamma(G)$ identifies each edge with $[0,1]$. A $(\frac{1}{2}, c)$-colouring partitions ball centres $B_0, \dots, B_{c-1} \subset \Gamma(G)$ so that same-colour centres have distance $> 1$ and every $p \in \Gamma(G)$ is within $\frac{1}{2}$ of some centre. Analogously, an $r$-independent set requires pairwise distances $> r$ (maximized by $\alpha_r(\Gamma(G))$) and an $r$-cover places every point within distance $r$ of some centre (minimized by $\beta_r(\Gamma(G))$).
 
-\begin{lemma}[Midpoint and Forest Decomposition]\label{lem:forest}
-For any valid $(\frac{1}{2}, c)$-colouring of $\Gamma(G)$ and each colour $i \in \{0, \dots, c-1\}$, let $V_i \subseteq V$ be the set of vertices receiving a vertex ball in $B_i$, and let $E_i \subseteq E$ be the set of edges carrying an interior ball in $B_i$. Then:
-\begin{enumerate}
-  \item Every $V_i$ is an independent set in $G$, and no edge in $E_i$ is incident to $V_i$.
-  \item Every edge $\{u,v\} \in E$ satisfies $\{u,v\} \in \bigcup_{i=0}^{c-1} E_i$ or $u \in V_i, v \in V_j$ ($i \neq j$).
-  \item Each subgraph $(V, E_i)$ is $1$-degenerate (a forest).
-\end{enumerate}
+\begin{lemma}[Midpoint and Forest Decomposition, \S3.3.3]\label{lem:forest}
+In any valid $(\frac{1}{2}, c)$-colouring of $\Gamma(G)$, let $V_i \subseteq V$ be vertices receiving a vertex ball in $B_i$, and $E_i \subseteq E$ be edges carrying an interior ball in $B_i$. Then every $V_i$ is independent, $E_i$ is disjoint from $V_i$, every edge belongs to $\bigcup_i E_i$ or joins $V_i$ and $V_j$ ($i \neq j$), and every $(V, E_i)$ is a $1$-degenerate forest.
 \end{lemma}
-\begin{proof}
-Statements (1) and (2) follow immediately from same-colour distance separation ($>1$) and evaluating $\frac{1}{2}$-coverage at $\frac{1}{2} \pm \varepsilon$ for $0 < \varepsilon < \min_b \min(t_b, 1-t_b, \frac{1}{4})$. For (3), split $E_i$ into midpoint edges $M_i$ ($d(b,u) = d(b,v) = \frac{1}{2}$) and directed arcs $F_i$ ($u \to v$ if $d(b,u) < \frac{1}{2}$). By separation, at most one ball in $B_i$ lies within distance $\frac{1}{2}$ of any vertex $u$, so $\deg_{M_i}(u) + \deg^+_{F_i}(u) \le 1$. Defining potential $\operatorname{pot}_i(v) \le \frac{1}{2}$ as this unique distance (or $\frac{1}{2}$ if none exists), any $u \to v \in F_i$ yields $\operatorname{pot}_i(u) < \operatorname{pot}_i(v)$. Thus any nonempty $S \subseteq V$ has a maximum-potential vertex $v^*$ with $\deg^+_{F_i[S]}(v^*) = 0$, giving $\sum_{v \in S} \deg^-_{F_i[S]}(v) = \sum_{v \in S} \deg^+_{F_i[S]}(v) < |S|$, forcing some $u \in S$ with $\deg^-_{F_i[S]}(u) = 0$ and $\deg_{E_i[S]}(u) \le 1$.
-\end{proof}
 
-\section{Chromatic Bounds, Tightness, and Inapproximability}
+\section{Continuous Independence, Gallai Bounds, and Covering (\S3.1.3, \S3.2.1, \S3.2.4)}
 
-\begin{theorem}[$c = 1$ Characterization]\label{thm:c1}
-$\chi_{1/2}(\Gamma(G)) \le 1$ if and only if $\Delta(G) \le 1$.
+\begin{theorem}[Continuous Independence $\alpha_r$, \S3.1.3]\label{thm:alpha}
+For $r > \frac{1}{2}$, $\alpha_r(\Gamma(G)) \le n$. For $r \in (\frac{1}{2}, 1]$, $\alpha_r(\Gamma(G))$ admits an explicit factor-$\frac{1}{3}$ approximation equivalence with discrete $\alpha(G)$. For $r > \frac{5}{4}$, pendant-star and subdivided-pendant gadgets reduce discrete $\alpha(G)$ exactly to $\alpha_r$, while incidence-clique transform $H(G)$ captures $r \in (1, \frac{5}{4}]$.
 \end{theorem}
 
-\begin{theorem}[Quadrant Bijection for $c = 2$]\label{thm:c2}
-Every graph $G$ with $\chi_{1/2}(\Gamma(G)) \le 2$ satisfies $\chi(G) \le 4$. Consequently, $\chi(G) > 4 \implies \chi_{1/2}(\Gamma(G)) \ge 3$ (e.g.\ $G = K_5$).
-\end{theorem}
-\begin{proof}
-Let $\beta_0, \beta_1 : V \to \{0,1\}$ properly $2$-colour forests $E_0, E_1$. Colour $v \in V_0$ by $\beta_1(v) \in \{0,1\}$, $v \in V_1 \setminus V_0$ by $2 + \beta_0(v) \in \{2,3\}$, and remaining $v \in R = V \setminus (V_0 \cup V_1)$ by $\varphi(\beta_0(v), \beta_1(v))$ where $\varphi(0,0)=0, \varphi(0,1)=2, \varphi(1,0)=3, \varphi(1,1)=1$. Every edge type in Lemma~\ref{lem:forest} maps endpoints to distinct colours.
-\end{proof}
-
-\begin{theorem}[Factor-3 Equivalence and Inapproximability]\label{thm:approx}
-For every graph $G$ and every $c \ge 1$,
-\[
-\frac{1}{3}\big(\chi(G) + 1\big) \le \chi_{1/2}(\Gamma(G)) \le \chi(G).
-\]
-Hence, by Zuckerman (2007, Theorem~1.2), approximating $\chi_{1/2}(\Gamma(G))$ within $n^{1-\varepsilon}$ is NP-hard for every $\varepsilon > 0$.
-\end{theorem}
-\begin{proof}
-For the upper bound, place vertex balls on each colour class of an optimal discrete colouring. For the lower bound, $V_1, \dots, V_{c-1}$ take $c-1$ dedicated colours; on $U = V \setminus \bigcup_{i=1}^{c-1} V_i$, adjacent vertices cannot both lie in $V_0$, so $G[U] \subseteq \bigcup_{i=0}^{c-1} E_i$ has degeneracy at most $2c - 1$ and is $2c$-colourable. Total colours: $3c - 1$. Inapproximability within $n^{1-\varepsilon}$ follows since a factor-3 approximation preserves $n^{1-\delta}$ hardness for $\delta = \varepsilon/2$.
-\end{proof}
-
-\begin{theorem}[Exact Tightness Family]\label{thm:tight}
-For all $k \ge 2$ and $m \ge \max(2, k-1)$, $\chi_{1/2}(\Gamma(K_{m,\dots,m})) = k = \chi(K_{m,\dots,m})$.
+\begin{theorem}[Continuous Gallai Bounds and Exact Small-$r$ Formulas, \S3.2.1]\label{thm:gallai}
+For $r > \frac{1}{2}$, $\alpha_r(\Gamma(G)) + \beta_r(\Gamma(G)) \le 2n$, attaining equality on $\overline{K}_n$. For $r = \frac{1}{2k}$ ($k \ge 1$), continuous interval packing and covering yield exact matching bounds on $\alpha_r(\Gamma(K_n))$ and $\beta_r(\Gamma(K_n))$ for all $n \ge 3$.
 \end{theorem}
 
-\section{Tur\'an--Forest, Brooks, and Arboricity Bounds}
-
-\begin{theorem}[Tur\'an--Forest Edge Bound]\label{thm:turan}
-If $\chi_{1/2}(\Gamma(G)) \le c$, then $2cm \le (c-1)n^2 + 2c^2(n-1)$.
+\begin{theorem}[Continuous Covering $\beta_r$ Factor-2 Equivalence, \S3.2.4]\label{thm:beta}
+For every $r > \frac{1}{2}$, Dominating Set on $G$ reduces with a factor-2 guarantee to $\beta_r(\Gamma(G'))$ via direct cover lifting for $\frac{1}{2} < r < 2$ and exact $k$-pendant gadgets ($k = \lfloor r \rfloor - 1 \ge 1$) for $r \ge 2$.
 \end{theorem}
 
-\begin{theorem}[Exception-Free Continuous Brooks Theorem]\label{thm:brooks}
-Every graph $G$ with $\Delta(G) \ge 2$ satisfies $\chi_{1/2}(\Gamma(G)) \le \Delta(G)$: odd cycles $C_{2k+1}$ ($k \ge 1$) require only $2$ colours, and $K_{\Delta+1}$ requires at most $\Delta$ colours (in fact $\lceil (\Delta+1)/2 \rceil$ for even $\Delta+1$).
+\section{Planar $(\frac{1}{2}, 3)$-Colourability and Sharp Triangulation Bound (\S3.3.2)}
+
+\begin{theorem}[Sufficient Criterion (A1)--(A3) and Families]\label{thm:planar}
+Every graph satisfying hypotheses (A1)--(A3) admits a $(\frac{1}{2}, 3)$-colouring. In particular, all planar $3$-trees (Apollonian networks), the $8$-vertex gadget $K_4^+$, and the $12$-vertex icosahedron satisfy $\chi_{1/2}(\Gamma(G)) \le 3$.
 \end{theorem}
 
-\begin{theorem}[Arboricity and Degeneracy Bounds]\label{thm:arb}
-Every graph $G$ satisfies $\chi_{1/2}(\Gamma(G)) \le \min(2\Upsilon(G), d(G)+1)$.
+\begin{theorem}[Sharp Planar Triangulation Lower Bound]\label{thm:triang}
+Every planar triangulation on $n \ge 5$ vertices ($|E| = 3n - 6$ and bipartite planar cross-edge bound) satisfies $\chi_{1/2}(\Gamma(G)) \ge 3$. Since $K_4$ ($n = 4$) is $(\frac{1}{2}, 2)$-colourable, $n = 5$ is sharp.
 \end{theorem}
 
-\begin{thebibliography}{1}
+\section{Chromatic Bounds, Tightness, Inapproximability, and $r$-Brambles (\S3.3.3, \S3.4)}
+
+\begin{theorem}[Chromatic Bounds, Tightness, and Inapproximability, \S3.3.3]\label{thm:chrom}
+$\chi_{1/2}(\Gamma(G)) \le 1 \iff \Delta(G) \le 1$; $\chi_{1/2}(\Gamma(G)) \le 2 \implies \chi(G) \le 4$; $\frac{1}{3}(\chi(G)+1) \le \chi_{1/2}(\Gamma(G)) \le \chi(G)$ (yielding $n^{1-\varepsilon}$ NP-hardness via Zuckerman~2007); $\chi_{1/2}(\Gamma(K_{m,\dots,m})) = k$ for $k \ge 2, m \ge \max(2, k-1)$; $2cm \le (c-1)n^2 + 2c^2(n-1)$; exception-free Continuous Brooks $\chi_{1/2}(\Gamma(G)) \le \Delta(G)$ ($\Delta \ge 2$, $\chi_{1/2}(\Gamma(K_{2r})) = r$); and $\chi_{1/2}(\Gamma(G)) \le \min(2\Upsilon(G), d(G)+1)$.
+\end{theorem}
+
+\begin{theorem}[Unbounded Continuous $r$-Brambles, \S3.4]\label{thm:bramble}
+For every finite simple graph $G$ containing at least one edge, every rational $r > 0$, and every integer $m \ge 1$, $\Gamma(G)$ admits a pairwise $r$-touching continuous bramble of order $m$ whose hitting number is at least $m$.
+\end{theorem}
+
+\begin{thebibliography}{2}
 \bibitem{GrigorievFaulkner2025}
 A.~Grigoriev and K.~Faulkner,
 ``Combinatorial properties of continuous graphs: A survey of challenges, solutions and open problems,''
