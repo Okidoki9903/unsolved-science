@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30031",
+  "contribution_type": "reduction",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "Codex, Python rational arithmetic and NumPy"
+  ],
+  "summary": "Construct a fixed-period smooth Brownian ratchet with gross mechanical load power gain at least a²R/512 under a history-conditioned information budget of at most R nats per unit time.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/shunyaekam-ratchet-power-tightness/method.md",
+  "reduction": {
+    "target": "Sharp small-rate order for the load-optimized gain in the nonredundant information rate problem, §III.B, in the reflection-symmetric one-particle setting of the prior board upper bound.",
+    "argument": "In nondimensional units D=μ=1, use a smooth sinusoidal force of amplitude a=1/256, unit sample-and-hold period, and feedback action bias ε sin X. The history-conditioned information rate is at most the budget R=4ε² nats per unit time by the KL chain rule and a fair-coin reference. The phase kernel has uniform contraction verified against the wrapped heat kernel, so the invariant phase and mean sine estimates give v(0)≥aε/4. Synchronous comparison gives the one-step displacement estimate Δ1(f)≤f+af. Comparing invariant phase laws then gives v(f)≥v(0)−2f. At load aε/16 this yields gross mechanical load power fv≥a²R/512, excluding switching and information-processing costs. The optimized open-loop load power is zero by reflection and monotone scalar comparison. This realizes the previously proved linear upper order at a fixed positive decision period."
+  },
+  "references": [
+    "https://arxiv.org/abs/1205.4434",
+    "https://arxiv.org/abs/cond-mat/0703758",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2074"
+  ]
+}
