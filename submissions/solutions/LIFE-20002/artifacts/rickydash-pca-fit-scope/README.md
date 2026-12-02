@@ -48,6 +48,15 @@ features to +1.70 points with the HVGs, while fixed-class macro-F1 remained
 slightly negative. The feature panel therefore qualifies the fitting-scope
 effect; existing official results remain intact.
 
+A further registered [component-count sensitivity](component-count-sensitivity/README.md)
+evaluated 10, 20, 30, 40 and 50 PCs without selecting a dimension after seeing
+outcomes. Ten of 16 dataset-by-panel-by-method-by-metric direction series are
+invariant. The human Logistic Regression feature-panel accuracy disagreement
+occurs only at 50 PCs in this grid: both panels are negative at 10/40 and
+positive at 20/30. Seventy of 120 Logistic Regression arm fits carry the
+unchanged default convergence warning, so small dimension-specific differences
+remain descriptive. All prior official results remain unchanged.
+
 ## Human immune-atlas experiment
 
 On the Open Problems immune-atlas test resource, changing which cells fitted

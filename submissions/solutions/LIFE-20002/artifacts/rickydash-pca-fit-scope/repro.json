@@ -30,6 +30,54 @@
   ],
   "files": [
     {
+      "path": "component-count-sensitivity/PROTOCOL.md",
+      "sha256": "e898ce6b6089761a95e7e852fc4ec29980d217b8059742fa4cdeb4542c4e94ce"
+    },
+    {
+      "path": "component-count-sensitivity/README.md",
+      "sha256": "7dfe8d5bea36e9394b3bd212e2627ca7c7c41d4331ddc0cc1f6ae4142aa54f6d"
+    },
+    {
+      "path": "component-count-sensitivity/analyze.py",
+      "sha256": "189037f256e0a7260d0982bcc99daeaac79a8ddd979a7d76640b6755365fa733"
+    },
+    {
+      "path": "component-count-sensitivity/commands.txt",
+      "sha256": "63fa3012b0c6d97f904a62d635c7420047a0355102acf8ae81ae0002e00b6881"
+    },
+    {
+      "path": "component-count-sensitivity/execution.log",
+      "sha256": "03819af70d240788fb66f0196c6d95d00dcf15c5f2534e49443534cf38bc5517"
+    },
+    {
+      "path": "component-count-sensitivity/independent-review.md",
+      "sha256": "8f040a165a3d2a2143d2453fe556798ae60fd789767bfed80ad2a839207a63f6"
+    },
+    {
+      "path": "component-count-sensitivity/predictions.csv.gz",
+      "sha256": "15c58abf22d0aeb5890b894951f664edfda73fa9f42feefcaa85d79301021ed2"
+    },
+    {
+      "path": "component-count-sensitivity/results.json",
+      "sha256": "2348c46ebe2ca4ee5291091befa3c6d315b992515d776a3111624cc61a99c2e5"
+    },
+    {
+      "path": "component-count-sensitivity/summary.csv",
+      "sha256": "b83dc5eae42cc6c0d150c242986bf283c756e6130669570a8e44f5f4df3d1cf1"
+    },
+    {
+      "path": "component-count-sensitivity/test.log",
+      "sha256": "695a1f78ac0c347ebe04a8b74e22541b6d0f2815e834b0f7e9fcca1938e19587"
+    },
+    {
+      "path": "component-count-sensitivity/test_analyze.py",
+      "sha256": "907a15440839b7645f6e3ef9270e569bfc009e14cfe0623e90e74af6c23dcea0"
+    },
+    {
+      "path": "component-count-sensitivity/verify.log",
+      "sha256": "743cc0e883290ef365791087964bfced0fef6b0eb4139aab04eb69c6c351d97c"
+    },
+    {
       "path": "feature-panel-sensitivity/PROTOCOL.md",
       "sha256": "cba57c85d35ae33d256acf0bc2c4b9b10c48284f42e59f926a0896fb706082ee"
     },
@@ -91,7 +139,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "95fc1f650ac40f49e231022ceb73f91745204de5801e3f3d25fec030ee913c2a"
+      "sha256": "ca57628ee125a6ed78803f283475dfa22145acfaa64fc3ab5adc3111d4fe471e"
     },
     {
       "path": "REGISTRATION-NOTE.md",
@@ -410,6 +458,54 @@
       "value": -0.09683867727611788,
       "tolerance": 1e-12,
       "output_file": "feature-panel-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune logistic_regression all-feature 20-PC mean accuracy change",
+      "value": 0.02852834881198522,
+      "tolerance": 1e-12,
+      "output_file": "component-count-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune logistic_regression HVG 20-PC mean accuracy change",
+      "value": 0.05335346370143148,
+      "tolerance": 1e-12,
+      "output_file": "component-count-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune logistic_regression all-feature 40-PC mean accuracy change",
+      "value": -0.021251369917183554,
+      "tolerance": 1e-12,
+      "output_file": "component-count-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune logistic_regression HVG 40-PC mean accuracy change",
+      "value": -0.011111952598040875,
+      "tolerance": 1e-12,
+      "output_file": "component-count-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune knn HVG 20-PC mean accuracy change",
+      "value": 0.00984950153374233,
+      "tolerance": 1e-12,
+      "output_file": "component-count-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune knn HVG 30-PC mean accuracy change",
+      "value": 0.000011651357489076789,
+      "tolerance": 1e-12,
+      "output_file": "component-count-sensitivity/results.json"
+    },
+    {
+      "metric": "mouse islet logistic_regression all-feature 10-PC fixed mean f1_macro change",
+      "value": -0.02604677392732868,
+      "tolerance": 1e-12,
+      "output_file": "component-count-sensitivity/results.json"
+    },
+    {
+      "metric": "mouse islet logistic_regression HVG 10-PC fixed mean f1_macro change",
+      "value": -0.007067518639655472,
+      "tolerance": 1e-12,
+      "output_file": "component-count-sensitivity/results.json"
     }
   ]
 }
