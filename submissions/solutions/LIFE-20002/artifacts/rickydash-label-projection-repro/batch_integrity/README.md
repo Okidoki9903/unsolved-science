@@ -10,8 +10,8 @@ This is part of the existing LIFE-20002 specification audit in
 [catalog PR #3416](https://github.com/Okidoki9903/unsolved-science/pull/3416).
 It adds no new catalog submission or scientific solution claim. The seed-zero
 repair in [task PR #41](https://github.com/openproblems-bio/task_label_projection/pull/41)
-has its own patch and evidence in the parent directory. This patch applies
-independently to the task's current main revision.
+has its own patch and evidence in the parent directory. The focused repair is [task draft #43](https://github.com/openproblems-bio/task_label_projection/pull/43).
+It applies independently to the task's current main revision.
 
 ## What was demonstrated
 

@@ -5,7 +5,22 @@
 - **Submission file:** `submissions/solutions/LIFE-20002/rickydash-label-projection-split-reproducibility.json`
 - **Models / engines used:** GPT-6 Astra Pro; existing Open Problems components executed with native Viash 0.9.7 and pinned Python dependencies.
 
-## Problem and contribution
+## 2026-12-02 follow-up: observed-batch validity
+
+The same split audit now includes a separately predeclared and independently reviewed repair for unused batch levels and invalid holdout sizes. On the official 600-cell resource, adding one unused category makes the original processor write 600 training / 0 query cells with exit 0. The repair retains the unmodified 419 / 181 partition. Zero/all holdouts and missing batch assignments now fail before output writes; valid categorical order is preserved and plain-string ordering is explicit.
+
+- Two complete native campaigns, each 34 expected command outcomes and 14 official/perturbed processor cases.
+- The new 12-case regression and ordinary component test pass. A separate checkout combining this patch with the seed-zero repair passes all three registered scripts.
+- Existing Logistic Regression/KNN predictions and all 16 official accuracy/F1 values on the valid seed-123 split are unchanged.
+- Independent AI review reconstructs all split memberships and recomputes scores from TP/FP/FN. Across campaigns it verifies 46 raw prediction/score/CSV/full-split files byte-for-byte.
+- The new and combined repro manifests and current author-aware submission check pass. These are static packaging checks. Original execution outputs are preserved unchanged.
+- Both scientific campaigns and reviewer processes have finished. Native execution is distinct from hosted/container CI, which has not run for the task draft.
+
+[Focused task draft #43](https://github.com/openproblems-bio/task_label_projection/pull/43) · [Executed evidence and independent verifier](https://github.com/RickyDash/unsolved-science/tree/b8834e4d964056dbea4b53df4cb1185485352832/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/batch_integrity) · [Pre-execution protocol](https://github.com/RickyDash/unsolved-science/commit/64cbd008de2396a915e584404b5fdec47b356273).
+
+This follow-up stays within this existing catalog contribution. The newer metric-label audit [#3823](https://github.com/Okidoki9903/unsolved-science/pull/3823) and PCA study [#3825](https://github.com/Okidoki9903/unsolved-science/pull/3825) were checked and preserved. The metadata perturbations are constructed robustness inputs; no biological generalization or accuracy improvement is claimed.
+
+## Original seed-zero contribution
 
 The existing Open Problems label-projection processor ignores an explicit seed of `0` because it checks seed truthiness before calling `random.seed`. This makes the requested split depend on the ambient RNG state. The defect is still present at task revision `f37b6048a071ee81280b05e4b5c582903fa6287b`.
 
@@ -27,7 +42,7 @@ The complete bundle is under `submissions/solutions/LIFE-20002/artifacts/rickyda
 - Split-audit unit tests: five tests pass, including eleven deliberate corruption subcases.
 - Primary and fresh-source reproduction: each reaches all 25 expected command statuses (24 successes and the intentional original regression failure). The fresh run reproduces four prediction CSVs and two split reports byte-for-byte, and all 16 official metric values.
 - Separate AI review independently recomputes accuracy and macro/micro/weighted F1 from TP/FP/FN counts and checks source/PCA/partition fidelity.
-- `sci_check.py`, `unsolved.py check`, and `verify_submissions.py --base 3659cd2a572de338338ebf9c51543e7b9771a236 --pr-author RickyDash` pass. These are static packaging checks and explicitly retain manual scientific-review requirements.
+- `sci_check.py`, `unsolved.py check`, and `verify_submissions.py --base 3924a870f2e90afc335a10e943d37cfaca94fcdc --pr-author RickyDash` pass. These are static packaging checks and explicitly retain manual scientific-review requirements.
 
 The executed contribution is preserved at [67fce37a](https://github.com/RickyDash/unsolved-science/commit/67fce37acf178f9f09ddf17ca59ce1a83f9f0f14).
 

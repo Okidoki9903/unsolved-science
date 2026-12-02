@@ -7,11 +7,14 @@ campaigns and independent review. Its protocol is published at
 at `229ab9a6776a88162cc7a96ea3fdc6f68ab1a13a` on
 `RickyDash/task_label_projection:codex/observed-batch-splits-20261202-0457`.
 
-At this checkpoint, the new upstream task draft and the update to existing
-catalog draft #3416 are being prepared. Both scientific campaigns and all
+The focused task repair is published as open draft #43:
+https://github.com/openproblems-bio/task_label_projection/pull/43 . Existing
+catalog draft #3416 includes this follow-up; no additional catalog claim was
+created. Executed evidence is immutable at
+`b8834e4d964056dbea4b53df4cb1185485352832`; final documentation follows it. Both scientific campaigns and all
 reviewer processes are finished. No scientific job remains running from this
-continuation. The task's existing #41/#42 hosted tests still await maintainer
-approval. The fork main was safely fast-forwarded to current upstream
+continuation. The task's #41/#42/#43 hosted tests still await maintainer
+approval; #43 run46820201063 has started zero jobs. The fork main was safely fast-forwarded to current upstream
 `3924a870f2e90afc335a10e943d37cfaca94fcdc`; unrelated branches were preserved.
 
 See the follow-up README for the 14 paired processor cases, unchanged classifier
