@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30110",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Formally resolves ORB-PHYS-59 inside OpenProblemBench (ARXC-30110, arXiv:2610.11118v1): refutes and completely classifies Part 1 (q=2 Claeys-Lamacraft maximum-velocity quantum circuit conjecture) and resolves Part 2.3 (non-exhaustiveness of Gutkin et al. dual-unitary gates for all q >= 3), with general-q Kraus reduction and explicit q^2-parameter non-DU, non-DU2 Weyl-diagonal MVC families verified in pure Lean 4.36.0 core (MVCClassification.lean, 256 declarations, zero sorry, standard axioms only) and pure-stdlib Python adversarial checks (verify_mvc_adversarial.py).",
+  "date": "2026-12-01",
+  "proof_file": "artifacts/sntnthb-orb-phys-59-mvc/MVCClassification.lean",
+  "artifact_file": "artifacts/sntnthb-orb-phys-59-mvc/SOLUTION.md",
+  "references": [
+    "https://arxiv.org/abs/2610.11118v1",
+    "https://huggingface.co/datasets/zyli0627/OpenProblemBench/blob/main/problems/ORB-PHYS-59/README.md",
+    "https://arxiv.org/abs/2002.07827"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30110",
+    "subproblem": "ORB-PHYS-59",
+    "relationship_to_prior_dead_end": "PR #419 logged a dead end noting that the OpenProblemBench meta-paper has no single monolithic claim. This submission solves a specific individual open research problem from OpenProblemBench (ORB-PHYS-59: Maximum-Velocity Quantum Circuits) with full machine-checked Lean 4 formalization.",
+    "part1_q2_status": "REFUTED_AND_CLASSIFIED",
+    "part2_3_gutkin_q_gt_2_status": "NEGATIVE_FOR_ALL_Q_GE_3",
+    "part2_1_2_2_general_q_status": "PARTIAL_PROGRESS_NEW_FAMILIES",
+    "counterexample_q2_cyc": {
+      "cos_J": "3/5",
+      "sin_J": "4/5",
+      "min_alpha_max_beta_C_inf": "49/1201",
+      "kicked_xy_min_alpha_max_beta_C_inf": "1"
+    },
+    "lean4_formal_verification": {
+      "file": "MVCClassification.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "declarations_audited": 256,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "adversarial_python_verifier": "artifacts/sntnthb-orb-phys-59-mvc/verify_mvc_adversarial.py"
+  }
+}
