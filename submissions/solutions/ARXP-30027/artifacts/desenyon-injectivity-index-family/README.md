@@ -142,6 +142,8 @@ only the classical value over the same witness search.
 | `caseB/d4_complete.py`, `caseB/d4_complete.log` | Theorem 9: stratified exact proof for D = 4, m = 3, 4 (sympy; about 20 min) |
 | `caseB/d4_normalform_check.py` | Theorem 9: random cross-checks of the D = 4 normal forms and generic-stratum bounds (pure Python) |
 | `caseB/mD_explore.py` | m = D scans: index depends only on χ mod constant; maximizers (numpy) |
+| `prim3/qutrit_optimal.py` | Theorem 10: exact computer part of the proof that every primitive qutrit CP map has p ≤ 7 (sympy, seconds) |
+| `prim3/primidx.py`, `prim3/climb_p.py` | exact qutrit primitivity index; hill-climb search for p = 8 (none found) |
 
 ## Limitations
 
@@ -160,5 +162,9 @@ only the classical value over the same witness search.
     A1 = companion of t^D + ⋯ + t, A2 = e_0e_{D−1}ᵀ (Theorem 5, proved for all D, checked for D = 2..8).
   - Open: larger m (≳ √D) when D ≥ 5, starting with D = 5, m ∈ {3, 4, 5}. For m = D the index depends only on the characteristic
     polynomial modulo its constant term (Lemma 5).
+- **Qutrit channels, all Kraus ranks (PROOF.md, Theorem 10).** Every primitive CP map on M_3 has primitivity index
+  ≤ 7, and 7 is attained. So the optimal primitivity-index (strict positivity) Wielandt bound at D = 3 is exactly
+  7 = D² − D + 1. Proof by hand plus a seconds-long exact Groebner check (`prim3/qutrit_optimal.py`). This does not
+  settle the D = 3 *injectivity* index for arbitrary normal MPS, and says nothing about D ≥ 4.
 - The search results are the maxima *within the searched classes*, not the global optimum.
 - The literature comparison is limited to the five papers listed above.

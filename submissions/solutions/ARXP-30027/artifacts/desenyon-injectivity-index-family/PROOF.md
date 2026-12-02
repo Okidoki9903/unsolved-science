@@ -306,6 +306,86 @@ cases are m = 4 and m = 3. Use Lemma 5's normal form A1 = comp(c_0, c_1, c_2, c_
   - 3000 random integer case-B instances with D = 4 have maximum index 12 (m = 3) and 13 (m = 4);
   - the generic-stratum bounds 11 and 12 hold whenever the relevant s_b are nonzero. ∎
 
+## Theorem 10 (the optimal primitivity index for qutrits is 7). Let T(X) = Σ_i K_i X K_i^† be a primitive CP map on M_3, with any number of Kraus operators. Then p(T) ≤ 7. Equality holds for A1 = e_1e_0ᵀ + e_2e_0ᵀ + e_1e_2ᵀ, A2 = e_0e_1ᵀ (the D = 3 entry of the table in README.md). So the optimal quantum Wielandt bound for the primitivity index at D = 3 is exactly 7 = D² − D + 1.
+
+For comparison, the classical Wielandt value is 5. The best general upper bound we know of gives 8 = 2(D−1)² at D = 3.
+This theorem is about the primitivity index (strict positivity of T^n). It does not settle the injectivity index
+i(A) = min{n : S_n = M_3} for arbitrary normal MPS with D = 3.
+
+*Proof.* Let 𝒜 = span{K_i} ⊆ M_3, and write 𝒜^n x = span{K_{i1}⋯K_{in} x}.
+
+- **Reformulation.** T^n(xx^†) has range 𝒜^n x, so p(T) is the least n with 𝒜^n x = C³ for every x ≠ 0. It depends
+  only on 𝒜; write p(𝒜).
+- **Basic facts.** If 𝒜 is primitive, then 𝒜C³ = C³, 𝒜^k x ≠ 0 for every k, and dim 𝒜 ≥ 2 (one Kraus operator maps
+  rank one to rank one).
+- **Duality.** 𝒜ᵀ = {Kᵀ} is primitive iff 𝒜 is (T* is primitive iff T is, and entrywise conjugation changes nothing).
+
+*Step 1 (chains).* A chain of length m is a sequence U_0, …, U_{m−1} of nonzero proper subspaces of C³ with
+𝒜U_k ⊆ U_{k+1}.
+
+- **Chains measure p.** For primitive 𝒜, p(𝒜) > n iff there is a chain of length n + 1.
+  - (⇒) Take x with 𝒜^n x ≠ C³ and U_k = 𝒜^k x.
+  - (⇐) Take x ∈ U_0; then 𝒜^n x ⊆ U_n.
+  - So we must exclude chains of length 8.
+- **Distinct elements.** In a chain of a primitive 𝒜 the U_k are pairwise distinct. A repetition would give a periodic
+  chain of every length, so some 𝒜^n x would never be C³.
+- **Duality reverses chains.** U_0, …, U_{m−1} is a chain for 𝒜 iff U_{m−1}^⊥, …, U_0^⊥ is a chain for 𝒜ᵀ (⊥ for the
+  bilinear form xᵀy).
+- **Types.** Call U_k a *point* (dim 1) or a *line* (dim 2).
+
+*Step 2 (a line followed by a point forces short chains).* Suppose a chain of the primitive 𝒜 has U_k = V (a line) and
+U_{k+1} = [q] (a point), so 𝒜V ⊆ [q].
+
+- **Normal form.**
+  - If q ∈ V, then 𝒜q ⊆ [q], which is impossible for primitive 𝒜. So q ∉ V.
+  - In a basis with V = span(e_1, e_2) and q = e_3, every K ∈ 𝒜 has the form K = [[0,0,a],[0,0,b],[c,d,e]].
+  - The vectors (c, d) span C²; otherwise some nonzero v ∈ V has 𝒜v = 0.
+  - The vectors (a, b) span C²; otherwise a covector (ξ_1, ξ_2, 0) kills 𝒜C³.
+- **Which points and lines can be followed.**
+  - Points: if x ∉ V, the first two coordinates of 𝒜x are x_3·(a, b), which span C², so dim 𝒜x ≥ 2. If x ∈ V,
+    then 𝒜x = [e_3]. So a point is followed by a point only if it lies in V, and then the next point is e_3.
+  - Lines followed by points: if 𝒜L is one-dimensional, then L ⊆ V, so L = V.
+  - Lines followed by lines: let L ≠ V be a line. It contains a vector x ∉ V, and also some v ∈ V. The space 𝒜x has
+    dimension ≥ 2 and projects onto C² in the first two coordinates, so it meets [e_3] trivially. Hence
+    𝒜L ⊇ 𝒜x + [e_3] = C³.
+  - So every line that is not the last element of a chain equals V.
+- **Counting.** Every non-last point has a successor in {e_3, V, U_last}. These successors are distinct chain
+  elements, so there are at most 3 non-last points. There is at most 1 non-last line (V). So the chain has length ≤ 5.
+
+*Step 3 (shape of a long chain).* By Step 2, a chain of length 8 has no line-to-point step. So it is
+p_0, …, p_{a−1}, L_0, …, L_{b−1} with a + b = 8. By duality we may assume a ≥ 4, so 𝒜p_i ⊆ [p_{i+1}] for
+i = 0, 1, 2.
+
+*Step 4 (normal form).*
+
+- **The first three points are independent.** The points p_0, p_1, p_2 are distinct. If they were collinear, the span
+  M of p_0 and p_1 would satisfy 𝒜M ⊆ M, which contradicts primitivity.
+- **The space 𝒦(q).** In the basis e_i := p_{i−1} (i = 1, 2, 3), we get 𝒜 ⊆ 𝒦(q) = {K(a)}, where
+  K(a)e_1 = a_0e_2, K(a)e_2 = a_1e_3, K(a)e_3 = a_2q, and q is the coordinate vector of p_3.
+- **Normalizing q.**
+  - q is not a multiple of a basis vector, because the points are distinct.
+  - Rescaling the basis vectors preserves the form and turns q into a 0/1 vector.
+  - If q_1 = 0, then span(e_2, e_3) is invariant, which contradicts primitivity.
+  - So q ∈ {(1,1,0), (1,0,1), (1,1,1)}, and 𝒜 = {K(a) : a ∈ Λ} with dim Λ ∈ {2, 3}.
+
+*Step 5 (exact check).* The chain gives 𝒜^k q ⊆ U_{3+k}, so 𝒜^4 q ⊆ U_7 ≠ C³.
+
+`prim3/qutrit_optimal.py` proves the opposite: for these three q and every Λ with dim Λ ≥ 2 and 𝒜 primitive,
+𝒜^4 q = C³.
+
+- **dim Λ = 3:** a nonzero 3 × 3 minor.
+- **dim Λ = 2:** Λ = {l·a = 0}. In the charts l = (x, y, 1), (x, 1, 0) and (1, 0, 0), the script computes all 3 × 3
+  minors of [K_w q] (16 words of length 4). Their Groebner basis shows that the rank drops only at the points
+  l = (0,0,1), (0,1,0) and (1,0,0), plus l = (1,0,1) when q = (1,1,1).
+- **The bad points are not primitive:**
+  - the first three have a common kernel vector (e_3, e_2 or e_1);
+  - the last one has the common eigenvector e_1 + e_3 (an invariant line).
+
+This contradiction proves p ≤ 7. The value 7 for the example is recomputed exactly by the same script. ∎
+
+- `prim3/climb_p.py` is search evidence only: hill-climbing over integer Kraus operators in {−1, 0, 1} with d = 2
+  and d = 3 (9 workers each) never exceeded 7.
+
 ## Status of case B (gcd ≥ 2)
 
 - **Proved:**
