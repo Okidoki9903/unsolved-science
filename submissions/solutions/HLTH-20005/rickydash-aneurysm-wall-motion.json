@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20005",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "On the exterior of one published pressurized aneurysm simulation, 16.09% of area-weighted squared displacement was tangential. Even oracle normal displacements incur 0.257 mm RMS vector error. A separate analytic construction preserves both surface outlines and the pointwise area change while allowing unbounded principal stretch away from finitely many tracked landmarks.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/rickydash-aneurysm-wall-motion/repro.json",
+  "proof_file": "artifacts/rickydash-aneurysm-wall-motion/SurfaceMotion.lean",
+  "reduction": {
+    "target": "Determine what wall-normal or nearest-surface estimates can establish about material displacement and local stretch, and quantify the gap on an independently archived mechanical reference.",
+    "argument": "Project each true material displacement onto the undeformed unit normal on 4,446 quadratic exterior faces. Orthogonality gives the exact minimum vector error across all scalar normal estimates. Validate using all 49,530 original VTU vectors, alternate interpolation and exhaustive nearest-triangle checks. Compose a material map with a compactly supported area-preserving target-surface twist to preserve geometric observations while changing principal stretch."
+  },
+  "references": [
+    "https://doi.org/10.5281/zenodo.15477710",
+    "https://doi.org/10.1016/j.dib.2025.111797",
+    "https://doi.org/10.1016/j.jbiomech.2024.112484",
+    "https://doi.org/10.1016/j.jmbbm.2017.08.019"
+  ]
+}
