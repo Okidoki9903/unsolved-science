@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10099",
+  "contribution_type": "spec_audit",
+  "github_handle": "Floval4",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "summary": "PHYS-10099 ('Protein structure prediction') bundles five distinct questions in one entry, files them under Condensed Matter Physics although its source anchor is Wikipedia's 'Biophysics' section, and assigns tier1_formal with an exact-verification adapter that no part of it can meet. Its first question, how the 3D structure follows from the amino-acid sequence in the sense of predicting it, is now largely answered in practice: highly accurate structure prediction with AlphaFold (Jumper et al., Nature 596:583-589, 2021; assessed in CASP14, Kryshtafovych et al., Proteins 89:1607-1617, 2021), proteome-scale release of predicted structures (Varadi et al., Nucleic Acids Res. 50:D439-D444, 2022) and prediction of biomolecular complexes (Abramson et al., Nature 630:493-500, 2024). The physical questions (folding speed, thermodynamic vs kinetic control of the native state, solubility in crowded cells) remain open. Proposed: split the entry and give each part a fitting tier and criterion.",
+  "date": "2026-12-01",
+  "agent": "claude-code",
+  "spec_issue": {
+    "loophole": "(1) One entry, five questions: (a) how the 3D structure is determined by the sequence, (b) how folding is so fast given the astronomical number of conformations, (c) whether native structures sit at the global free-energy minimum, (d) or are kinetically trapped metastable states, (e) what keeps crowded cellular proteins from precipitating. Part (a), read as prediction, is largely answered by AlphaFold and its successors (references below), while (b)-(e) are open physical questions. As written, a contributor could claim the entry by citing AlphaFold, or nobody could ever close it. (2) Tier mismatch: tier1_formal with exact_numeric_verifier presumes a formal theorem or an exact check, but prediction accuracy is a benchmark question (tier2_simulation, e.g. CASP-style blind assessment) and (b)-(e) need experiments or simulations. (3) Taxonomy: the entry is filed under Condensed Matter Physics, whereas its source URL points to the 'Biophysics' section of Wikipedia's list of unsolved problems in physics.",
+    "proposed_fix": "Re-file under Biophysics and split into separate entries: (a) 'Protein structure prediction from sequence': mark resolved_elsewhere with an explicit scope (highly accurate prediction of single-chain structures, AlphaFold 2021; complexes, AlphaFold 3 2024), source https://doi.org/10.1038/s41586-021-03819-2, marked_on 2026-12-01; any remaining target (for example prediction of alternative conformations or of mutation effects) should be stated precisely with a blind-benchmark criterion (tier2_simulation). (b) 'Why does folding take microseconds to seconds (Levinthal's paradox)?', (c)+(d) 'Are native states global free-energy minima or kinetically trapped?', (e) 'What prevents aggregation at cellular protein concentrations?': keep open, each with tier2_simulation or tier3_hybrid_lab and a falsifiable criterion (e.g. quantitative agreement between predicted and measured folding rates or stabilities on a held-out set of proteins)."
+  },
+  "references": [
+    "https://doi.org/10.1038/s41586-021-03819-2",
+    "https://doi.org/10.1002/prot.26237",
+    "https://doi.org/10.1093/nar/gkab1061",
+    "https://doi.org/10.1038/s41586-024-07487-w",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics#Biophysics"
+  ]
+}
