@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10079",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "Two direct thermal datasets give sharp errors for any nondecreasing leaf-area response with arbitrary plant or city–habit offsets. The unavoidable maximum errors are 0.95°C for thermal excess within Costa Rican plants and 3.85°C for peak temperature among Chinese urban species.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "proof_file": "artifacts/rickydash-measured-thermal-load/repro.json",
+  "reduction": {
+    "target": "For the thermal explanation of the upper limit on leaf size, determine whether area reliably orders measured heat load within individual plants and within city and leaf-habit groups.",
+    "argument": "Among 54 within-plant pairs, larger leaves were hotter in 22, cooler in 31 and tied in one. Species within the same Chinese city and leaf habit gave 34 hotter, 44 cooler and two ties. A measured reversal and a feasible prediction attain the same minimax error in each dataset. Independent spreadsheet reading, SQL and 27 linear programs check all main bounds and cluster-deletion analyses. Species–city mean area and peak temperature have separate sampling units."
+  },
+  "references": [
+    "https://doi.org/10.1111/btp.13332",
+    "https://doi.org/10.5061/dryad.7pvmcvf25",
+    "https://doi.org/10.1111/1365-2435.14562",
+    "https://doi.org/10.5061/dryad.7pvmcvf23"
+  ]
+}

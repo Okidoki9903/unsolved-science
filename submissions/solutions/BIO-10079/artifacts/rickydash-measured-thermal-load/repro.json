@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10079",
+  "title": "Direct thermal measurements bound what leaf area alone can predict",
+  "entrypoint": {
+    "script": "analyze.py",
+    "command": "python data.py source && python analyze.py source replay && python verify.py source replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "Exact rational difference constraints, deterministic block pairs, and an independent Calamine/HiGHS/SQL replay. Each input file is the named SHA-256-verified member of its pinned Dryad version ZIP.",
+  "datasets": [
+    {
+      "name": "costa \u2014 Leaf-air_temperature_BIOTROPICA_2024_SSP.xlsx",
+      "url": "https://datadryad.org/api/v2/versions/288817/download",
+      "sha256": "5f02bd26b00eb947e1b5daae745c5df3289a161c56c7ea6a564e134ffda689db",
+      "version": "Dryad 10.5061/dryad.7pvmcvf25 v4, named member of version ZIP",
+      "license": "Creative Commons Zero 1.0"
+    },
+    {
+      "name": "costa \u2014 README.md",
+      "url": "https://datadryad.org/api/v2/versions/288817/download",
+      "sha256": "fc9f7fa7e4cbc1a90f408a82362e48d092a83577be47bbfd6b9a2948670e665a",
+      "version": "Dryad 10.5061/dryad.7pvmcvf25 v4, named member of version ZIP",
+      "license": "Creative Commons Zero 1.0"
+    },
+    {
+      "name": "cities \u2014 Data.xls",
+      "url": "https://datadryad.org/api/v2/versions/286574/download",
+      "sha256": "c61fed4af5debe26acf91cf9c579697e41427869f62ae74478424390bcad2c8f",
+      "version": "Dryad 10.5061/dryad.7pvmcvf23 v3, named member of version ZIP",
+      "license": "Creative Commons Zero 1.0"
+    },
+    {
+      "name": "cities \u2014 README.md",
+      "url": "https://datadryad.org/api/v2/versions/286574/download",
+      "sha256": "00ef7e0dbf205ff8551546fe9f2b13832afcd6ac62903f1c4bf7c963acd01533",
+      "version": "Dryad 10.5061/dryad.7pvmcvf23 v3, named member of version ZIP",
+      "license": "Creative Commons Zero 1.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "0803c1b9095ab49e306607c1ee8b4dc45e0b9688016009f757e7b4b0edaa2e1b"
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "e15cd11f77d066f7ce8b4e30c17c8737f6c6c593674252a788547728a1aadfb1"
+    },
+    {
+      "path": "bounds.py",
+      "sha256": "d56807d0080f44545332623e9e186b8f69ef9c8fc481a29e80dd274fc39434dc"
+    },
+    {
+      "path": "cities-metadata.json",
+      "sha256": "84d7cf9e1560edb4d809fcaa630b9997953350951a6c35573f6948ca2f53bf66"
+    },
+    {
+      "path": "costa-metadata.json",
+      "sha256": "4e3021ddad7cd0913817f864fd61a94e0c4db302e8ecbbd9f1f6fff36dd5cde6"
+    },
+    {
+      "path": "data.py",
+      "sha256": "c5771778ecdd0b95a52c42fffd83aa293346d6187fca19e2ddd32c66404a9f23"
+    },
+    {
+      "path": "method.md",
+      "sha256": "db807e2dea02016d22533a2587fc5b7b41e1b68c3efc7116ac6589c68779d2ed"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "4c3151a28a9f565152bceeb1b3675bbc3ee24a3a85b8955292b4dc7ba6a53cd7"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "3f2ecc5c2be85c05befe206ff73e626a0481472fb37a9c47d064539f2a8b6d40"
+    },
+    {
+      "path": "results/cluster-deletions.csv",
+      "sha256": "4a78128a0f3b2072116e07777bacea9b3700159dfffdf85b5c533708b2ffd32f"
+    },
+    {
+      "path": "results/sharp-certificates.json",
+      "sha256": "aea0e6daf1779bda2a994c732a5d27d17f81ad740b969c4af983c8dda1173e46"
+    },
+    {
+      "path": "results/summary.json",
+      "sha256": "dbf642de4e2e3613c08f18f9468899058beb33ea9b9fffbb0f3cc7b825432284"
+    },
+    {
+      "path": "results/verification.json",
+      "sha256": "8b7a4b60c38406fa500beb4bd2bdc26d464caa3d97880ea1f9b32a6dc3749c52"
+    },
+    {
+      "path": "results/within-block-pairs.csv",
+      "sha256": "8b08796429e3e7b7178ab1d3a09833b9efb3567f4092318dde79a93a45e239b1"
+    },
+    {
+      "path": "source/cities-Data.xls",
+      "sha256": "c61fed4af5debe26acf91cf9c579697e41427869f62ae74478424390bcad2c8f"
+    },
+    {
+      "path": "source/cities-README.md",
+      "sha256": "00ef7e0dbf205ff8551546fe9f2b13832afcd6ac62903f1c4bf7c963acd01533"
+    },
+    {
+      "path": "source/costa-Leaf-air_temperature_BIOTROPICA_2024_SSP.xlsx",
+      "sha256": "5f02bd26b00eb947e1b5daae745c5df3289a161c56c7ea6a564e134ffda689db"
+    },
+    {
+      "path": "source/costa-README.md",
+      "sha256": "fc9f7fa7e4cbc1a90f408a82362e48d092a83577be47bbfd6b9a2948670e665a"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "cee907af22c4f1d0449db59c975ea8f9b7107fa1e4eb851074361708d273a74e"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Costa Rican within-plant sharp worst error in degrees C",
+      "value": 0.95,
+      "output_file": "results/summary.json"
+    },
+    {
+      "metric": "Chinese species-city peak temperature sharp worst error in degrees C",
+      "value": 3.85,
+      "output_file": "results/summary.json"
+    },
+    {
+      "metric": "Chinese thermal threshold margin sharp error in degrees C",
+      "value": 5.859403,
+      "output_file": "results/summary.json"
+    },
+    {
+      "metric": "Independent linear-program checks",
+      "value": 27,
+      "output_file": "results/verification.json"
+    }
+  ]
+}
