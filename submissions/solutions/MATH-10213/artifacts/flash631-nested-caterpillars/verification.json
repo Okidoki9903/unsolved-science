@@ -2,7 +2,7 @@
   "baseCommit": "9d2a5c4e874b39db9b03ed65fd520c98561177db",
   "logicalProcessors": 1,
   "evidenceSource": "Git-index file bytes",
-  "relativeLinksChecked": 54,
+  "relativeLinksChecked": 61,
   "python": {
     "version": "3.12.14",
     "command": "python -I -B check.py",
@@ -2246,11 +2246,12 @@
     "NEAR2.md": "738c7d45eda840946ce762c50a2d7af10f2ce876d6b1fed27abe3fa572fe5fce",
     "NestedBounds.lean": "9baced370ce98e741ee9a11d968699e2ddec040fb137345cab41686afe84e353",
     "ONE.md": "7c5d8eeb385e71c65e1ab6b1224ec43874e6dd3dd71c1d1b4362c20115001bd7",
-    "README.md": "d3c15231c6cda6d7932dbb78baa84d9aca690e9b41bb84bbf0de15d77e82139e",
+    "README.md": "b92c372edebce23e1816ee7a0aed52cb02c18cac940830a37979d57503401049",
     "ZERO-THREE.md": "e9b5b368a1c1ee3f1adadb8718209121e2dad83adf8157715f322c8a277dc747",
-    "check.py": "97bd566805896c55352c6518645caeebb01fab815725a23acdd2e4df7c410c72",
+    "check.py": "f04e1f1d82d46a9ef977daac31d8854cc7fa5d1008d51be0fff4efb9067eb29e",
     "check_one.py": "1f398ac2bf33e6e5778a21fef27a49589498a8721bd63ad93532edd247f4d45e",
     "check_zero_three.py": "94e69db2cb1201a0d327f93f8969583c29212d1a62d9e71512b0d5b900c07f28",
+    "flash631-nested-caterpillars.json": "d7c847a5541d044280acca50999ab216f71ca7b13665d7e7d05f4f5719fbef2c",
     "joints/ORDINARY.md": "687ccc78139e42a3ab281600cd6412655cce823855a48fea52b66c350db9aebc",
     "joints/THREE.md": "b54585e239b5355fc1ce789878eb1ca4543d048116bd054775ac803896384f5f",
     "joints/TWO.md": "2c096a27d893dc946947a0de60ea7a60994b7c925fc6d1f02705bc91a41205d9",
@@ -2267,8 +2268,13 @@
     "prescribed/prescribed_one.py": "653623489c42d5203f760803fdc23df9cc1aaedce1b056e0ef175e8f93e8aa32",
     "prescribed/prescribed_small.json": "a7552a0037d5fb5065a6495fd43c5611d1da41f5707b8c03e3f5f162e49dfb29",
     "prescribed/prescribed_small.py": "d994808894aa3e5c1d51f0f8acf700c207832cbfeb0a950cf8c1965f71a71e39",
+    "private/HOOKED.md": "7788d0f20537cb15168d3ae28a96b86014374dbdb1678ece9e6f08d4bf120240",
     "private/ONE.md": "e7fd1808c336183ce0e52b24da6d454b31c8f46eab8a51ba5756f885a907c13f",
     "private/ZERO.md": "ab966d696d444117554637794caaa3ade17cf2a70791956386f95a68859408b7",
+    "private/hooked-proof.py": "b948bc1ee8b40ca8116735506ac5283a9020fb40f5179c28bf2cc908c0f900e8",
+    "private/hooked-recipes.py": "1d339f26a3dbe00fab532f8ba6c9bc6f73d3953cda38d7abb81541dbcd277e27",
+    "private/hooked-schedule.json": "4f74530bad3374469f8a612804e9d49c18aadf43be411aa688a05dcfcabf67da",
+    "private/hooked-verify.py": "a7b7b2487cf79725e9eca81c343395c95ed7b1ad1c01e3a5272cac3f350161a1",
     "private/odd-proof.py": "b7226ed886a9f02b4928f28362adaa7dfe37a010b8679203a7938daffd0c9371",
     "private/odd-schedule.json": "c82c9d367dcc67e63662d84a911c6c6f749308c8549a7a94c8af1d344b459d69",
     "private/odd-verify.py": "e8b202ea8dc8dd5e9e90d35d659b024813403bbb8a32b28240aeca478da35251",
@@ -2279,13 +2285,61 @@
     "pure/TWO.md": "6c0f9a39d7c8544384b4c5d86a070965bf5c9f011ccc78e521c4b811f18a2ff7",
     "pure/ZERO.md": "5788859ff34341c5d12e9608eb96a867242e2f870cc6c6a15449da198cf6d384",
     "pure/check.py": "db064c8404e0d6170667d427731641dbbc0f9761be5950f3bcd4081e692cd56a",
-    "small.json": "e7e13e40439203e81ddc63ff0583d06f62e865c6b48d283f66b3414ee8e1d6f9",
-    "flash631-nested-caterpillars.json": "78a0a95bbbfcf9600fa2fafccba5de8af167ec988c4e62bdc9f11da3aa165928"
+    "small.json": "e7e13e40439203e81ddc63ff0583d06f62e865c6b48d283f66b3414ee8e1d6f9"
   },
   "jointIntegerArithmetic": {
     "command": "python -I -B joints/prove_tail3.py",
     "elapsedSeconds": 8.11,
     "z3Version": "4.13.3",
     "result": "All 15 unbounded terminal cases UNSAT for a bad label, edge triple or joint."
+  },
+  "privateHookedReplays": {
+    "baseCommit": "1caeb3beb0ff9493d018d9aac6d6140cb16e4dc7",
+    "evidenceSource": "Git-index file bytes",
+    "runs": {
+      "hooked arithmetic": {
+        "command": "python -I -B private/hooked-proof.py",
+        "elapsedSeconds": 111.496,
+        "result": {
+          "unsat": 1861,
+          "version": "4.13.3",
+          "sections": 301,
+          "progressions": 24,
+          "parameterStart": 120
+        }
+      },
+      "hooked scheduled literal": {
+        "command": "python -I -B private/hooked-verify.py",
+        "elapsedSeconds": 45.662,
+        "result": {
+          "trials": [
+            0,
+            1,
+            3
+          ],
+          "verifiedByResidue": {
+            "2": 4716,
+            "3": 16416
+          }
+        }
+      },
+      "hooked finite literal": {
+        "command": "python -I -B private/hooked-verify.py --finite-through 479",
+        "elapsedSeconds": 45.639,
+        "result": {
+          "finiteThrough": 479,
+          "unresolved": {},
+          "verifiedByResidue": {
+            "2": 14400,
+            "3": 14400
+          }
+        }
+      }
+    },
+    "officialValidator": {
+      "command": "python -B tools/unsolved.py check submissions/solutions/MATH-10213/flash631-nested-caterpillars.json",
+      "result": "PASS",
+      "existingLeanDeclarations": 23
+    }
   }
 }
