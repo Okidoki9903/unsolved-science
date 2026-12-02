@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21718",
+  "contribution_type": "solution",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Answers the open problem on slide 25 of Csirmaz's talk: is there an infinite field F and a distribution on linear functions p(x) = ax+b such that in Shamir's (2,infinity)-threshold scheme the secret p(x_s) is independent of every share p(x_i), and can all shares have the same distribution? Yes to both. For every field F of size continuum (for example the reals) and every countably infinite subfield K, Lean constructs a standard Borel structure and an atomless probability measure on F such that the values of a polynomial with i.i.d. coefficients at any n distinct points of K are independent and identically distributed. This gives perfect (k,infinity)-threshold schemes for every k, with exact reconstruction. The measure is Haar measure on the Pontryagin dual of (K,+), moved to F by a K-linear isomorphism. Scope: participants sit at points of K, and over the reals the sigma-algebra is not the usual Borel one. The talk's other open problems (share size, ideal structures, graph spectrum, triangle lattice, infinite and cofinite systems) are not addressed.",
+  "artifact_file": "artifacts/unbowedgod-shamir-over-infinite-fields-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-shamir-over-infinite-fields-lean4/InfiniteShamir.lean",
+  "references": [
+    "https://users.renyi.hu/~csirmaz/talk08.pdf",
+    "https://openalex.org/W2296497478",
+    "https://arxiv.org/abs/1310.7418",
+    "https://arxiv.org/abs/1310.7423",
+    "https://doi.org/10.1007/BF02620136"
+  ],
+  "payload": {
+    "source_question": "Csirmaz (CECC 2008), slide 25: do there exist an infinite field F and a distribution on the linear functions so that s and sigma_j are independent? Can we also have all sigma_i have the same distribution?",
+    "answer": "Yes to both, for every field of size continuum, with participants at the points of any countably infinite subfield.",
+    "theorems": [
+      "InfiniteShamir.exists_perfect_shamir",
+      "InfiniteShamir.shamir_two_infinity",
+      "InfiniteShamir.real_answer",
+      "InfiniteShamir.real_all_thresholds",
+      "InfiniteShamir.secret_indep",
+      "InfiniteShamir.reconstruct"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-21718/artifacts/unbowedgod-shamir-over-infinite-fields-lean4/InfiniteShamir.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
