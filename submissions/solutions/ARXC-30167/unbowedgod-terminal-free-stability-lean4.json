@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30167",
+  "contribution_type": "reduction",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Complete Lean 4 proof of the repaired Theorem 2 of the source (event-triggered NMPC, nominal stability without terminal constraint), which is only sketched there and false as printed (companion audit). Continuous time, Caratheodory solutions, arbitrary activation times with delta <= s(k+1)-s(k) < T, hence all delays and triggering thresholds. If some admissible pair on [0,T] from the initial state ends with V_f < gamma, then for every beta >= max(1, cost/(gamma - V_f(end))) every nominal closed loop converges to the origin and every plan satisfies the terminal constraint without imposing it. So closed-loop stability reduces to one open-loop check at the initial state, with an explicit weight. Added assumptions: positive definite stage cost and dynamics bounded on X x U. The argument is the known one (Limon et al. 2006; Varutti et al. 2009) in continuous time; new are the corrected hypothesis and the machine-checked proof. Disturbances, uncompensated delays and the energy questions of the outlook are not treated. The paper poses no precise open problem, so this is not filed as a solution.",
+  "artifact_file": "artifacts/unbowedgod-terminal-free-stability-lean4/REDUCTION.md",
+  "proof_file": "artifacts/unbowedgod-terminal-free-stability-lean4/TerminalFreeStability.lean",
+  "reduction": {
+    "target": "One open-loop question at the initial state: is there an admissible pair on [0, T] that ends where V_f < gamma?",
+    "argument": "Let the stage cost be nonnegative and positive definite, V_f >= 0, f bounded on X x U, and let the terminal conditions (3a)-(3c) of the source hold on {V_f <= gamma}; they imply V_f(x(tau)) + (stage cost on [0,tau]) <= V_f(x(0)) along the local control (LocalControl.localDecrease). Let (y,w) be an admissible pair on [0,T] from x0 with V_f(y(T)) < gamma and beta >= max(1, cost(y,w)/(gamma - V_f(y(T)))). Then the first optimal value is at most cost(y,w) + beta*V_f(y(T)) <= beta*gamma. Whenever an optimal value is at most beta*gamma, nonnegativity of the stage cost gives V_f <= gamma at the end of the plan, so the tail of the plan followed by the local control is admissible for the next problem, and since beta >= 1 the next value is at most the present one minus the stage cost spent (value_decrease). By induction all values are at most beta*gamma, every plan satisfies the terminal constraint, and the values decrease (invariant). They are nonnegative, so the cost spent per plan tends to 0. Plans last at least delta and are Lipschitz with the bound of f, so if the state is at distance 2*eps from the origin at some time of a plan, it stays at distance eps for a fixed time inside that plan and the plan costs at least a fixed positive amount (run_lower). Hence x(t) tends to 0 (tendsto_zero, theorem2_repaired). Delays and event triggers only enter through the activation times, which are arbitrary with delta <= s(k+1)-s(k) < T. So nominal stability of the scheme without terminal constraint reduces to the existence of one admissible pair of length T ending in {V_f < gamma}; reachability in finite time alone is not enough (companion audit)."
+  },
+  "references": [
+    "https://arxiv.org/abs/2409.18589"
+  ],
+  "payload": {
+    "theorems": [
+      "ETNMPC.theorem2_repaired",
+      "ETNMPC.theorem2_repaired_printed",
+      "ETNMPC.LocalControl.localDecrease",
+      "ETNMPC.value_decrease",
+      "ETNMPC.invariant",
+      "ETNMPC.tendsto_zero"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/ARXC-30167/artifacts/unbowedgod-terminal-free-stability-lean4/TerminalFreeStability.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-12-01"
+}
