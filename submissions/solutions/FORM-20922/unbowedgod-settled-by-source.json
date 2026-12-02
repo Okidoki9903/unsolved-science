@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "problem_id": "FORM-20922",
+  "summary": "The source paper (Sekar, Das, Balachandran, Elumalai, J. Comb. Optim. 52:12, 2026) is listed as an open frontier because of its title. Its abstract states that it resolves every open problem it names: the Euler Sombor problems on clique number and chromatic number, and the elliptic Sombor problem on chemical trees with n vertices and s segments. The full text is paywalled and was not read, so whether those proofs are correct, and whether the paper ends with new questions, was not checked.",
+  "references": [
+    "https://doi.org/10.1007/s10878-026-01456-x",
+    "https://dl.acm.org/doi/10.1007/s10878-026-01456-x",
+    "https://match.pmf.kg.ac.rs/electronic_versions/Match94/n3/match94n3_725-738.pdf"
+  ],
+  "spec_issue": {
+    "loophole": "The entry has no question of its own, and the three questions named in the source's abstract are stated there as solved. Verbatim: 'In this paper, we resolve several open problems'; after the minimum Euler Sombor index for a given clique number and the graphs attaining the maximum for a fixed chromatic number: 'These findings resolve the open problems posed by Kızılırmak (2025a)'; and, on the chemical trees with the maximum elliptic Sombor index among all chemical trees with n vertices and s segments: 'In this work, we completely resolve this open problem'. The Kızılırmak paper (MATCH 94, 725-738, Conclusions) poses its problem only as an intention to establish bounds 'in terms of various graph parameters (such as clique number, chromatic number, number of pendant vertices, etc.)'. A solver who picks any of the three named questions would be re-proving the source, and a Lean proof of one of them would pass as a solution to an open problem.",
+    "proposed_fix": "Mark FORM-20922 as settled by its own source (pending a check of the full text), or replace the statement by one explicit question that the paper leaves open, quoted with its section number. If the number of pendant vertices is meant (the parameter that Kızılırmak names and the abstract does not), state the index, the graph class and whether a minimum or a maximum is asked for, after checking later work."
+  }
+}
