@@ -730,7 +730,7 @@ theorem dim2_reachA_iff_sl2 (M : Matrix (Fin 2) (Fin 2) ℕ) :
     exact h _ M rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro P hn hd
     have hmul := (determinant_two P).mp hd
     have h00 : 0 < P 0 0 := by
