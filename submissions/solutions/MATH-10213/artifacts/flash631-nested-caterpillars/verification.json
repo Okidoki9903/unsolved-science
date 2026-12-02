@@ -2,7 +2,7 @@
   "baseCommit": "9d2a5c4e874b39db9b03ed65fd520c98561177db",
   "logicalProcessors": 1,
   "evidenceSource": "Git-index file bytes",
-  "relativeLinksChecked": 76,
+  "relativeLinksChecked": 98,
   "python": {
     "version": "3.12.14",
     "command": "python -I -B check.py",
@@ -2246,7 +2246,7 @@
     "NEAR2.md": "738c7d45eda840946ce762c50a2d7af10f2ce876d6b1fed27abe3fa572fe5fce",
     "NestedBounds.lean": "9baced370ce98e741ee9a11d968699e2ddec040fb137345cab41686afe84e353",
     "ONE.md": "7c5d8eeb385e71c65e1ab6b1224ec43874e6dd3dd71c1d1b4362c20115001bd7",
-    "README.md": "54835f906deb2fadcfae4752a5e64ae2ef2057a2bd8e126531dc9a8764ea07fe",
+    "README.md": "c3ef40a32ea44a1ea97e67d59b66fa772145fd04bb7993375a274e88defc0204",
     "ZERO-THREE.md": "e9b5b368a1c1ee3f1adadb8718209121e2dad83adf8157715f322c8a277dc747",
     "branching/ALL.md": "2f3c368c92d7fb033235b92d8a49241b98148175cb7808eeaee6dc9c968caab2",
     "branching/TWO-SITES.md": "7d28f3ea8aa3c8d99ae1e596701afb7796fcc8e6023ef3e095c44295ad483ae6",
@@ -2256,10 +2256,21 @@
     "branching/literal.py": "be590bf159cf9b2014c4e8906bc22c3fa524f2cf06ea1f385a35f61515e5e45f",
     "branching/prove_two_sites.py": "139f8efcd425e802ea60a791e248d80829375ff0dd794d22e318fd72c1ccb9da",
     "branching/recipes.py": "d88d0dcd67cc7aba0b5e6e1b70a7e48fd7e72dd578943ebfcb20d51e301aaf1b",
-    "check.py": "fe5958cc559de5b0b443bbc61722e0c009ba57c96e62f98c26d829ee8140666d",
+    "check.py": "73ded4f6a456da7adfd4880ea205dba2cbd9c69484f5bf5c4a55ad80f970e555",
     "check_one.py": "1f398ac2bf33e6e5778a21fef27a49589498a8721bd63ad93532edd247f4d45e",
     "check_zero_three.py": "40585affd83c184b938722088bcd9227359d2f3ef804fb760c15f9ae3a8c852c",
-    "flash631-nested-caterpillars.json": "4bfc9098ff25034ccbaeafb9ab23a7ce6cbcd7940dfa3de1ca5d42c96a4e21d7",
+    "density/COMBINED-TWO.md": "fdb5b6d4931752d09e366cc5aecf772b71a0665e73179ba4d4457f8ea57315e7",
+    "density/HILTON-DENSITY.md": "6fdf22bd346a2cf971bb6e89debebc4577c363c5bc0999e6a5a928fc2800afd5",
+    "density/HILTON-WORDS.md": "c60b8b2e926596b22b6224c6b2371b02b1948351a84ad0fc8446ea86c70571f2",
+    "density/O-THREE-DENSITY.md": "d38e032153a17ab27662ce1ed4e4583fa00d5d3bc222216156927d56431c134a",
+    "density/OKEEFE-TWO.md": "103efca9356afbf94ce2d07a2b86ea65f7c0773642cd4d05c5f7e53b9e900165",
+    "density/README.md": "c2bd5af2e7b4e5541577f6e57cdf269ce5a747d460454402b521f0f70ec58c55",
+    "density/density2.py": "19f359facc428d5f7df85df7b1f89c0b789eb227eef592102d1b3d509e0592ee",
+    "density/okee2.py": "4a0d6a8e20bdde45caf795e501b0e4eb7d26182e4d15a06c59090729a064f3bb",
+    "density/ookeefe_density.py": "8b931450b0f55656f4707f648a15f5da0e0f941a9a00891224280f49a22dfe56",
+    "density/path_density.py": "d84703426381e0fc87513c4cdde423b29cdd163034d669a0b4cd667e9c5acf4d",
+    "density/words2.py": "158c243b757e819d4e76520792f0a571163916621538c8ffba6e2bd4e7bd1322",
+    "flash631-nested-caterpillars.json": "4ffcbe4f295ccbabc9134de4de66f5308ba958cf6837cf5bb77fbe8b478c4a3d",
     "joints/ORDINARY.md": "687ccc78139e42a3ab281600cd6412655cce823855a48fea52b66c350db9aebc",
     "joints/THREE.md": "b54585e239b5355fc1ce789878eb1ca4543d048116bd054775ac803896384f5f",
     "joints/TWO.md": "2c096a27d893dc946947a0de60ea7a60994b7c925fc6d1f02705bc91a41205d9",
@@ -2406,6 +2417,86 @@
       }
     },
     "independentFiniteSlotBoundChecks": 15121,
+    "officialValidator": {
+      "command": "python -B tools/unsolved.py check submissions/solutions/MATH-10213/flash631-nested-caterpillars.json",
+      "result": "PASS",
+      "existingLeanDeclarations": 23
+    }
+  },
+  "densityReplays": {
+    "baseCommit": "1d30e47c5b80fa75122bc0dcd9b4e725736af5ea",
+    "evidenceSource": "Git-index file bytes",
+    "runs": {
+      "path_density.py": {
+        "command": "python -I -B density/path_density.py",
+        "elapsedSeconds": 14.472,
+        "stdout": [
+          "residue 0 literal witnesses 1928 out of 2000",
+          "residue 1 literal witnesses 2000 out of 2000",
+          "residue 3 literal witnesses 7 out of 2000",
+          "hooked three, exact one-direction fraction 20 0.0013751972316806264",
+          "hooked three, exact one-direction fraction 100 0.0020897466347045424",
+          "hooked three, exact one-direction fraction 300 0.0023822548952602087",
+          "264 prescribed distributions including all added triangles at one joint"
+        ]
+      },
+      "ookeefe_density.py": {
+        "command": "python -I -B density/ookeefe_density.py",
+        "elapsedSeconds": 5.798,
+        "stdout": [
+          "20 {'final left collision': 130, 'labeled': 177, 'forced early collision': 160, 'coincident exceptional labels': 33}",
+          "50 {'labeled': 182, 'final left collision': 114, 'forced early collision': 178, 'coincident exceptional labels': 26}",
+          "100 {'coincident exceptional labels': 13, 'labeled': 193, 'forced early collision': 197, 'final left collision': 97}",
+          "200 {'labeled': 202, 'final left collision': 112, 'forced early collision': 179, 'coincident exceptional labels': 7}"
+        ]
+      },
+      "words2.py": {
+        "command": "python -I -B density/words2.py",
+        "elapsedSeconds": 6.684,
+        "stdout": [
+          "1092 literal certificates, 108 exact obstructions to this nested orientation.",
+          "First obstruction: (30, 'RRLRRLRRLRLLRLLRLRLRRLLRLLRLRLRRLLRRLRLLRRLRLLRRLLRRLLRRLLRRLLRLRRLRRLRRLRRLLRLLRRLRRLRLRRLRLLRLRLRRLRLRLLRLLRRLRLRRLRLLR', (39, 64, 304, 64))",
+          "Unrestricted draws: 158 regular in both directions, 139 forward successes, 7 blocked both ways."
+        ]
+      },
+      "okee2.py": {
+        "command": "python -I -B density/okee2.py",
+        "elapsedSeconds": 11.578,
+        "stdout": [
+          "3685 complete hooked graphs; 715 one-sided walk obstructions correctly predicted."
+        ]
+      },
+      "density2.py": {
+        "command": "python -I -B density/density2.py",
+        "elapsedSeconds": 1.003,
+        "stdout": [
+          "m=100: 557/12000 simultaneous Hilton obstructions, 1/12000 joint four-test obstructions",
+          "m=1000: 673/12000 simultaneous Hilton obstructions, 2/12000 joint four-test obstructions",
+          "m=10000: 844/12000 simultaneous Hilton obstructions, 2/12000 joint four-test obstructions",
+          "Analytic limiting success probability: 0.9324251724478453"
+        ]
+      },
+      "optimizedModeNegativeControls": 2
+    },
+    "proofReview": {
+      "hookedThree": "Last-R joint normal correlation sqrt(8/11), conditional two-hit factor 4/9; last-L independent early and late obstructions.",
+      "hookedTwo": "Four disjoint integer-crossing windows conditioned on their totals, with three exterior signs and isolated center.",
+      "ordinaryJointMultiplicities": "Two-orientation repeat counts imply the claimed 3k < 4m-20 guarantee."
+    },
+    "finiteIndependentCrossChecks": {
+      "okeefeBitCounterVsWalk": 1280,
+      "hiltonBitCounterVsLiteral": 398
+    },
+    "exactHiltonThreeCounts": {
+      "m3": [
+        2,
+        8192
+      ],
+      "m4": [
+        54,
+        131072
+      ]
+    },
     "officialValidator": {
       "command": "python -B tools/unsolved.py check submissions/solutions/MATH-10213/flash631-nested-caterpillars.json",
       "result": "PASS",

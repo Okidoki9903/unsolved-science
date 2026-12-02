@@ -17,6 +17,19 @@ An attachment at a joint of a pure snake creates one vertex in three triangles. 
 | At a joint | Every joint | All final orders with a joint to decorate. [Ordinary orders](joints/ORDINARY.md) · [Order $4m+2$](joints/TWO.md) · [Order $4m+3$](joints/THREE.md) |
 | At a private vertex | Every block, including both ends | All final orders $n\ge2$. [Order $4m$](private/ZERO.md) · [Order $4m+1$](private/ONE.md) · [Hooked orders](private/HOOKED.md) |
 
+## Cut-path shapes without a degree bound
+
+Let $F_n$ be the fraction of **unlabelled** $n$-triangle cacti whose cut vertices induce a path that admit the graceful or almost-graceful labeling for their order. The endpoint words give a counting measure on compositions of $n-1$. Passing to compositions up to reversal changes the large-order estimates by an exponentially small amount. [Measure and ordinary-order proofs](density/README.md)
+
+| Order | Fraction covered as the order grows |
+|---|---:|
+| $4m$ | $\liminf F_{4m}\ge35/36$ |
+| $4m+1$ | $F_{4m+1}=1-O(e^{-cm})$ for some $c>0$ |
+| $4m+2$ | $\liminf F_{4m+2}\ge161/162$. [Two hooked pairings](density/COMBINED-TWO.md) |
+| $4s-1$ | $\liminf F_{4s-1}\ge1/3+\arcsin(\sqrt{8/11})/(9\pi)>0.369$. [O'Keefe construction](density/O-THREE-DENSITY.md) |
+
+At final order $4m+1$, every distribution of $k$ extra triangles at the joints of a pure snake works when $3k<4m-20$. Several added triangles may share the same joint. For instance, at order 401 this covers every distribution of up to 126 extra triangles. [Deterministic proof](density/README.md#a-deterministic-guarantee-for-arbitrarily-distributed-pendants)
+
 ## Many branching triangles at degree four
 
 At every order $n\ge1680$, there are at least $2^{n/168-6}$ pairwise nonisomorphic triangular cacti of maximum degree four, each with more than $n/168-6$ triangles containing three cut vertices. They are graceful for $n\equiv0,1\pmod4$ and almost graceful for $n\equiv2,3\pmod4$. Each branch comes from attaching a triangle at the private vertex of a different internal snake block. The construction allows independent choices of one site in each of a sequence of two-site slots. Removing the leaves of the tree of triangle blocks recovers the internal snake path, whose degrees before leaf removal identify the chosen sites up to reversal. [Four-residue construction and count](branching/ALL.md)
@@ -52,4 +65,4 @@ Each triangle here comes directly from one Skolem pair at the target order. The 
 
 ## Replay
 
-Run `python -I -B check.py` from this directory for the standard-library replays. They check the pure and decorated constructions, the prescribed run and attachment positions, the exact edge labels and Skolem pair inventories. Run `python -I -B private/hooked-verify.py --finite-through 479` for the 28,800 small hooked private-vertex placements. Four unbounded integer replays use z3-solver 4.13.3. Run `python -I -B private/odd-proof.py` for the 250 private-vertex queries at order $4m+1$, `python -I -B private/hooked-proof.py` for the 1,861 hooked private-vertex queries, `python -I -B joints/prove_tail3.py` for the 15 terminal cases of the joint construction at order $4m+3$, and `python -I -B branching/prove_two_sites.py` for the 254 two-site queries. The Lean file verifies representative label separation inequalities, including one for prescribed runs and one for an altered hooked tail. [Checker](check.py) · [Verification record](verification.json) · [Lean arithmetic](NestedBounds.lean)
+Run `python -I -B check.py` from this directory for the standard-library replays. They check the pure and decorated constructions, the prescribed run and attachment positions, the exact edge labels and Skolem pair inventories, and finite controls for the density proofs. Run `python -I -B private/hooked-verify.py --finite-through 479` for the 28,800 small hooked private-vertex placements. Four unbounded integer replays use z3-solver 4.13.3. Run `python -I -B private/odd-proof.py` for the 250 private-vertex queries at order $4m+1$, `python -I -B private/hooked-proof.py` for the 1,861 hooked private-vertex queries, `python -I -B joints/prove_tail3.py` for the 15 terminal cases of the joint construction at order $4m+3$, and `python -I -B branching/prove_two_sites.py` for the 254 two-site queries. The Lean file verifies representative label separation inequalities, including one for prescribed runs and one for an altered hooked tail. [Checker](check.py) · [Verification record](verification.json) · [Lean arithmetic](NestedBounds.lean)
