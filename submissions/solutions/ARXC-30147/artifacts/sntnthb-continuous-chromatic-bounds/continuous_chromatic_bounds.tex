@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{Continuous Independence, Covering, Chromatic Bounds, Planar Colourability, and Treewidth on Metric Graphs $\Gamma(G)$\\
+\large Formalization of ARXC-30147 (arXiv:2501.14554v2, Sections 3.1--3.4)}
+\author{sntntHb\\ \texttt{sntntHb@users.noreply.github.com}}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize and resolve a comprehensive suite of problems on continuous metric graphs $\Gamma(G)$ raised by Grigoriev and Faulkner (\texttt{arXiv:2501.14554v2}, problem ID \texttt{ARXC-30147}), spanning continuous independence ($\alpha_r$, \S3.1.3), continuous Gallai bounds and exact small-$r$ complete-graph formulas (\S3.2.1), continuous covering ($\beta_r$, \S3.2.4), planar $(\frac{1}{2}, 3)$-colourability criteria and sharp triangulation lower bounds (\S3.3.2), continuous chromatic bounds and $n^{1-\varepsilon}$ inapproximability (\S3.3.3), and continuous $r$-bramble unboundedness (\S3.4). Across all 37 kernel-checked theorems in zero-import Lean~4.36.0 (verified independently with \texttt{leanchecker} and exact rational Python checks), only standard axioms $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ are used. Two open regimes are explicitly excluded from any claim of full resolution: $\alpha_r$ complexity in the intermediate band $r \in (1, \frac{5}{4}]$ and general $4$-chromatic planar triangulations not covered by hypotheses (A1)--(A3) or planar $3$-trees.
+\end{abstract}
+
+\section{Model and Structural Lemma}
+For a finite simple graph $G = (V, E)$ with $|V| = n$ and $|E| = m$, $\Gamma(G)$ identifies each edge with $[0,1]$. A $(\frac{1}{2}, c)$-colouring partitions ball centres $B_0, \dots, B_{c-1} \subset \Gamma(G)$ so that same-colour centres have distance $> 1$ and every $p \in \Gamma(G)$ is within $\frac{1}{2}$ of some centre. Analogously, an $r$-independent set requires pairwise distances $> r$ (maximized by $\alpha_r(\Gamma(G))$) and an $r$-cover places every point within distance $r$ of some centre (minimized by $\beta_r(\Gamma(G))$).
+
+\begin{lemma}[Midpoint and Forest Decomposition, \S3.3.3]\label{lem:forest}
+In any valid $(\frac{1}{2}, c)$-colouring of $\Gamma(G)$, let $V_i \subseteq V$ be vertices receiving a vertex ball in $B_i$, and $E_i \subseteq E$ be edges carrying an interior ball in $B_i$. Then every $V_i$ is independent, $E_i$ is disjoint from $V_i$, every edge belongs to $\bigcup_i E_i$ or joins $V_i$ and $V_j$ ($i \neq j$), and every $(V, E_i)$ is a $1$-degenerate forest.
+\end{lemma}
+
+\section{Continuous Independence, Gallai Bounds, and Covering (\S3.1.3, \S3.2.1, \S3.2.4)}
+
+\begin{theorem}[Continuous Independence $\alpha_r$, \S3.1.3]\label{thm:alpha}
+For $r > \frac{1}{2}$, $\alpha_r(\Gamma(G)) \le n$. For $r \in (\frac{1}{2}, 1]$, $\alpha_r(\Gamma(G))$ admits an explicit factor-$\frac{1}{3}$ approximation equivalence with discrete $\alpha(G)$. For $r > \frac{5}{4}$, pendant-star and subdivided-pendant gadgets reduce discrete $\alpha(G)$ exactly to $\alpha_r$, while incidence-clique transform $H(G)$ captures $r \in (1, \frac{5}{4}]$.
+\end{theorem}
+
+\begin{theorem}[Continuous Gallai Bounds and Exact Small-$r$ Formulas, \S3.2.1]\label{thm:gallai}
+For $r > \frac{1}{2}$, $\alpha_r(\Gamma(G)) + \beta_r(\Gamma(G)) \le 2n$, attaining equality on $\overline{K}_n$. For $r = \frac{1}{2k}$ ($k \ge 1$), continuous interval packing and covering yield exact matching bounds on $\alpha_r(\Gamma(K_n))$ and $\beta_r(\Gamma(K_n))$ for all $n \ge 3$.
+\end{theorem}
+
+\begin{theorem}[Continuous Covering $\beta_r$ Factor-2 Equivalence, \S3.2.4]\label{thm:beta}
+For every $r > \frac{1}{2}$, Dominating Set on $G$ reduces with a factor-2 guarantee to $\beta_r(\Gamma(G'))$ via direct cover lifting for $\frac{1}{2} < r < 2$ and exact $k$-pendant gadgets ($k = \lfloor r \rfloor - 1 \ge 1$) for $r \ge 2$.
+\end{theorem}
+
+\section{Planar $(\frac{1}{2}, 3)$-Colourability and Sharp Triangulation Bound (\S3.3.2)}
+
+\begin{theorem}[Sufficient Criterion (A1)--(A3) and Families]\label{thm:planar}
+Every graph satisfying hypotheses (A1)--(A3) admits a $(\frac{1}{2}, 3)$-colouring. In particular, all planar $3$-trees (Apollonian networks), the $8$-vertex gadget $K_4^+$, and the $12$-vertex icosahedron satisfy $\chi_{1/2}(\Gamma(G)) \le 3$.
+\end{theorem}
+
+\begin{theorem}[Sharp Planar Triangulation Lower Bound]\label{thm:triang}
+Every planar triangulation on $n \ge 5$ vertices ($|E| = 3n - 6$ and bipartite planar cross-edge bound) satisfies $\chi_{1/2}(\Gamma(G)) \ge 3$. Since $K_4$ ($n = 4$) is $(\frac{1}{2}, 2)$-colourable, $n = 5$ is sharp.
+\end{theorem}
+
+\section{Chromatic Bounds, Tightness, Inapproximability, and $r$-Brambles (\S3.3.3, \S3.4)}
+
+\begin{theorem}[Chromatic Bounds, Tightness, and Inapproximability, \S3.3.3]\label{thm:chrom}
+$\chi_{1/2}(\Gamma(G)) \le 1 \iff \Delta(G) \le 1$; $\chi_{1/2}(\Gamma(G)) \le 2 \implies \chi(G) \le 4$; $\frac{1}{3}(\chi(G)+1) \le \chi_{1/2}(\Gamma(G)) \le \chi(G)$ (yielding $n^{1-\varepsilon}$ NP-hardness via Zuckerman~2007); $\chi_{1/2}(\Gamma(K_{m,\dots,m})) = k$ for $k \ge 2, m \ge \max(2, k-1)$; $2cm \le (c-1)n^2 + 2c^2(n-1)$; exception-free Continuous Brooks $\chi_{1/2}(\Gamma(G)) \le \Delta(G)$ ($\Delta \ge 2$, $\chi_{1/2}(\Gamma(K_{2r})) = r$); and $\chi_{1/2}(\Gamma(G)) \le \min(2\Upsilon(G), d(G)+1)$.
+\end{theorem}
+
+\begin{theorem}[Unbounded Continuous $r$-Brambles, \S3.4]\label{thm:bramble}
+For every finite simple graph $G$ containing at least one edge, every rational $r > 0$, and every integer $m \ge 1$, $\Gamma(G)$ admits a pairwise $r$-touching continuous bramble of order $m$ whose hitting number is at least $m$.
+\end{theorem}
+
+\begin{thebibliography}{2}
+\bibitem{GrigorievFaulkner2025}
+A.~Grigoriev and K.~Faulkner,
+``Combinatorial properties of continuous graphs: A survey of challenges, solutions and open problems,''
+arXiv:2501.14554v2 (2025).
+\bibitem{Zuckerman2007}
+D.~Zuckerman,
+``Linear Degree Extractors and the Inapproximability of Max Clique and Chromatic Number,''
+\emph{Theory of Computing} \textbf{3} (2007), 103--128.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30147",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "Lean 4.36.0 (pure core, zero imports, leanchecker verified)",
+    "Python 3 (fractions.Fraction 9-suite exact verifier)"
+  ],
+  "summary": "Expands the zero-import Lean 4.36.0 formalization of ARXC-30147 (arXiv:2501.14554v2) to 37 kernel-checked theorems across Sections 3.1.3, 3.2.1, 3.2.4, 3.3.2, 3.3.3, and 3.4: (1) Sec 3.1.3 continuous independence alpha_r <= n (r > 1/2), 1/3-approx equivalence for r in (1/2, 1], and exact incidence-clique/pendant reductions for r > 5/4; (2) Sec 3.2.1 continuous Gallai bound alpha_r + beta_r <= 2n (equality on edgeless graphs) and exact r = 1/(2k) K_n values (n >= 3); (3) Sec 3.2.4 beta_r factor-2 Dominating Set reduction via k-pendant gadgets for all r > 1/2; (4) Sec 3.3.2 planar (1/2, 3)-colourability criterion (A1)-(A3), constructive proofs for all planar 3-trees, K_4^+, and icosahedron, plus the sharp Euler bipartite triangulation lower bound requiring >= 3 colours for n >= 5 (K_4 is (1/2, 2)-colourable); (5) Sec 3.3.3 all 13 chromatic bounds, K_{m,...,m} tightness, n^{1-epsilon} hardness, continuous Brooks, and arboricity/degeneracy bounds; (6) Sec 3.4 arbitrary-order continuous r-brambles on any graph with an edge. Explicitly excludes general alpha_r complexity in r in (1, 5/4] and arbitrary 4-chromatic planar triangulations outside (A1)-(A3) or planar 3-trees.",
+  "date": "2026-12-02",
+  "agent": "Antigravity",
+  "artifact_file": "artifacts/sntnthb-continuous-chromatic-bounds/PROOF.md",
+  "proof_file": "artifacts/sntnthb-continuous-chromatic-bounds/ContinuousChromaticBounds.lean",
+  "paper": "artifacts/sntnthb-continuous-chromatic-bounds/PROOF.md",
+  "doi": "10.5281/zenodo.24741659",
+  "supersedes": "ARXC-30147/brean0-disproof-of-the-complete-continuous-grap",
+  "references": [
+    "https://doi.org/10.5281/zenodo.24730091",
+    "https://doi.org/10.5281/zenodo.24741659",
+    "https://doi.org/10.5281/zenodo.24730092",
+    "https://github.com/sntntHb/arxc-30147-continuous-chromatic-bounds-lean4",
+    "https://arxiv.org/abs/2501.14554",
+    "https://doi.org/10.4086/toc.2007.v003a006"
+  ]
+}
