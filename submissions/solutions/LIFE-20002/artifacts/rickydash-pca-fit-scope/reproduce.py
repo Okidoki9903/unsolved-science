@@ -24,11 +24,22 @@ from threadpoolctl import threadpool_limits
 TASK = "f37b6048a071ee81280b05e4b5c582903fa6287b"
 CORE = "1a25802f0a764a3edc7ec17947ac24c6d5c2a12d"
 COMMON = "d2678f23bc1ac2ec0a87574b6622bbbc00828e6f"
-DATA_URL = "https://openproblems-data.s3.amazonaws.com/resources_test/common/cxg_immune_cell_atlas/dataset.h5ad"
-DATA_SHA = "ebd4d9fb921da72b505e219161f7c418fae9131123411cca635696b538106b5c"
+DATA_ROOT = "https://openproblems-data.s3.amazonaws.com/resources_test/common/"
 VIASH_URL = "https://github.com/viash-io/viash/releases/download/0.9.7/viash"
 VIASH_SHA = "63f282fa1d49bc6a52fe2e25e265bce8b4223f0d8f521d38094942deb5a1ccc4"
-BATCHES = ("A29", "A31", "A35")
+DATASETS = {
+    "immune": {
+        "resource": "cxg_immune_cell_atlas", "cache_name": "dataset.h5ad",
+        "sha256": "ebd4d9fb921da72b505e219161f7c418fae9131123411cca635696b538106b5c",
+        "batches": ("A29", "A31", "A35"),
+    },
+    "mouse-islet": {
+        "resource": "cxg_mouse_pancreas_atlas", "cache_name": "mouse-pancreas.h5ad",
+        "sha256": "a7d5b80c9c6c523935266a88eb0ade94a78cf0e4749f77edeb4fdc4883fb3c0e",
+        "batches": tuple("mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__" + x
+                         for x in ("MUC13974", "MUC13975", "MUC13976")),
+    },
+}
 ARMS = ("supplied", "all_cells", "training_cells")
 METHODS = ("logistic_regression", "knn")
 
@@ -85,6 +96,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="Fresh work directory")
     parser.add_argument("--cache", type=Path, help="Optional cache for the two checksummed downloads")
+    parser.add_argument("--dataset", choices=DATASETS, default="immune", help="Prepared resource to evaluate")
     args = parser.parse_args()
     work = args.output.resolve()
     work.mkdir(parents=True, exist_ok=False)
@@ -92,8 +104,10 @@ def main():
     logs.mkdir()
     cache = (args.cache or work / "downloads").resolve()
     cache.mkdir(parents=True, exist_ok=True)
-    dataset, viash = cache / "dataset.h5ad", cache / "viash"
-    download(dataset, DATA_URL, DATA_SHA)
+    spec = DATASETS[args.dataset]
+    batches = spec["batches"]
+    dataset, viash = cache / spec["cache_name"], cache / "viash"
+    download(dataset, DATA_ROOT + spec["resource"] + "/dataset.h5ad", spec["sha256"])
     download(viash, VIASH_URL, VIASH_SHA)
     viash.chmod(0o755)
     task = checkout(work, "task", "task_label_projection", TASK)
@@ -123,7 +137,7 @@ def main():
             raise RuntimeError(f"{name} failed. See {log}")
         return rec
 
-    resources = task / "resources_test/common/cxg_immune_cell_atlas"
+    resources = task / "resources_test/common" / spec["resource"]
     resources.mkdir(parents=True)
     shutil.copyfile(dataset, resources / "dataset.h5ad")
     components = {"process_dataset": "data_processors", "accuracy": "metrics", "f1": "metrics",
@@ -136,16 +150,18 @@ def main():
         binaries[component] = dest / component
 
     data = ad.read_h5ad(dataset)
+    assert data.uns["dataset_id"] == spec["resource"] + "_subsample"
+    assert data.uns["normalization_id"] == "log_cp10k"
     assert data.shape == (600, 1500) and data.obsm["X_pca"].shape == (600, 50)
     assert data.obs_names.is_unique and data.var_names.is_unique
     categories = list(data.obs["batch"].cat.categories)
-    assert set(categories) == set(BATCHES)
+    assert set(categories) == set(batches)
     normalized = data.layers["normalized"]
     x = np.asarray(normalized.toarray() if sparse.issparse(normalized) else normalized, dtype=np.float64)
     assert np.isfinite(x).all()
     _, global_coords = fit_and_project(x, np.ones(data.n_obs, dtype=bool))
     checks, runs = {}, {}
-    for batch in BATCHES:
+    for batch in batches:
         split = work / batch
         split.mkdir()
         seed = next(s for s in itertools.count(1) if random.Random(s).sample(categories, 1) == [batch])
@@ -191,7 +207,7 @@ def main():
     # Ground-truth access for reporting and scoring starts after all 18 predictions.
     records, paired, cell_rows = [], [], []
     total_ids = set()
-    for batch in BATCHES:
+    for batch in batches:
         split = work / batch
         solution = ad.read_h5ad(split / "solution.h5ad")
         ref = data.obs["batch"].to_numpy() != batch
@@ -237,7 +253,7 @@ def main():
             cell_rows.append({"batch": batch, "cell_id": cell, "truth": truth[i],
                               **{f"{arm}_{m}": guesses[arm, m][i] for arm, m in guesses}})
     assert total_ids == set(data.obs_names)
-    means = {m: {k: math.fsum(row[k] for row in paired if row["method"] == m) / len(BATCHES)
+    means = {m: {k: math.fsum(row[k] for row in paired if row["method"] == m) / len(batches)
                  for k in ("accuracy", "f1_macro")} for m in METHODS}
     dump(work / "folds.json", checks)
     dump(work / "results.json", {"arms": records, "paired_differences": paired, "unweighted_means": means})

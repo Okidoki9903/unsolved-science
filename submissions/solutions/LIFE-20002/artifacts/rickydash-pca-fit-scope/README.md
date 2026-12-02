@@ -1,4 +1,26 @@
-# Which cells fitted PCA changes single-cell label predictions
+# PCA fitting scope and single-cell label predictions
+
+Fitting PCA on reference cells alone reduced mean KNN accuracy in two prepared
+atlases. Logistic Regression accuracy fell in the human immune atlas and rose
+in an independently sourced mouse islet atlas. Every classifier learned from
+reference labels only. The comparison changes whether unlabelled query
+expression is available when fitting PCA.
+
+| Prepared resource | Method | Labels changed across 600 query cells | Mean accuracy change | Mean macro F1 change |
+|---|---|---:|---:|---:|
+| Human immune | Logistic Regression | 222 | −2.92 pp | −0.0876 |
+| Human immune | KNN | 214 | −4.62 pp | −0.0728 |
+| Mouse islet | Logistic Regression | 21 | +0.87 pp | +0.0577 |
+| Mouse islet | KNN | 39 | −3.98 pp | −0.0891 |
+
+Each estimate gives equal weight to the three batches within its own resource.
+The mouse comparison was [registered separately before its scores were examined](https://github.com/RickyDash/unsolved-science/commit/174196c60dddf99518453b33395f15c5eac57ed6).
+Both complete native mouse runs reproduced the same predictions and official
+scores. An independently implemented PCA and count-based scoring reproduced
+all 7,200 cell predictions and 144 scores across the two studies.
+[Mouse results, provenance and checks](replication/README.md).
+
+## Human immune-atlas experiment
 
 On the Open Problems immune-atlas test resource, changing which cells fitted
 principal component analysis (PCA) changed the assigned cell type for 222 of
@@ -74,15 +96,28 @@ comparisons concern newly recomputed PCA fits.
 
 ## Reproduction and evidence
 
-Use Linux, Python 3.12, Java, Git and curl. From this directory:
+Use Linux, Python 3.12, Java, Git and curl. Run both datasets from this directory.
 
 ```bash
 python3.12 -m venv /tmp/pca-scope-venv
 /tmp/pca-scope-venv/bin/pip install -r requirements.txt
 /tmp/pca-scope-venv/bin/python reproduce.py /tmp/pca-scope-run
+/tmp/pca-scope-venv/bin/python reproduce.py /tmp/pca-islet-run --dataset mouse-islet
 ```
 
-The output directory must be new. The runner verifies input and Viash checksums,
+For a short independent check using the downloaded datasets and the published
+outputs, run the following from this artifact directory. This verifier reads
+the HDF5 input directly, obtains the PCA loadings from a centered Gram matrix,
+and checks reconstructed predictions and exact confusion-count scores against
+the archived H5ADs. Once the inputs and dependencies are present, the check
+runs offline.
+
+```bash
+/tmp/pca-scope-venv/bin/python verify_predictions.py /tmp/pca-scope-run/downloads/dataset.h5ad .
+/tmp/pca-scope-venv/bin/python verify_predictions.py /tmp/pca-islet-run/downloads/mouse-pancreas.h5ad replication
+```
+
+Each output directory must be new. The runner verifies input and Viash checksums,
 checks out pinned task/core/common sources, builds five native Viash executables
 and preserves its intermediate H5AD files. `results.json` contains every raw
 metric and method timing, `folds.json` contains all class counts and sensitivity
@@ -92,11 +127,16 @@ CSV contains the ground truth and all six predictions for each cell.
 62 command logs. The readable CSV can be extracted with
 `gzip -dc predictions.csv.gz > predictions.csv`.
 
+The original immune-only runner is preserved at commit
+`ba3a2f5a465b9a515258851fab2e86ab7cd60081`. Its independent review refers to
+that source hash. The replication review checks the generalized runner against
+the original immune evidence as well as both mouse executions.
+
 The contribution proposes that label-projection reports record the PCA fitting
 population and the provenance of the feature panel. Prepared embeddings with
-unknown provenance can be identified as such. A larger study using independent
+unknown provenance can be identified as such. A larger panel of independent
 datasets is necessary to estimate how broadly the observed differences apply.
-There are three batches from one study and no cell-level confidence intervals.
+Each prepared dataset has three batches. The estimates weight batches equally.
 The official reference-based task allows its supplied embedding.
 
 **Credit.** Open Problems in Single-Cell Analysis supplies the benchmark, its

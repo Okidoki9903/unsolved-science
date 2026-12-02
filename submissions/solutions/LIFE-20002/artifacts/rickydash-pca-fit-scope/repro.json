@@ -4,8 +4,8 @@
   "title": "Paired sensitivity of cell label projection to the PCA fitting population",
   "entrypoint": {
     "script": "reproduce.py",
-    "command": "python reproduce.py /tmp/pca-scope-run",
-    "expected_runtime_minutes": 4
+    "command": "python reproduce.py /tmp/pca-immune && python reproduce.py /tmp/pca-islet --dataset mouse-islet",
+    "expected_runtime_minutes": 8
   },
   "environment": {
     "python": "3.12.16",
@@ -13,12 +13,18 @@
     "hardware": "Linux x86_64 CPU. Full CPU SVD and one BLAS thread; Viash 0.9.7 native executable runner."
   },
   "random_seed": 0,
-  "deterministic_notes": "PYTHONHASHSEED=0 in native commands. Each distinct held-out batch selected once via nonzero seeds 1, 7, 5. PCA uses deterministic full SVD. Timings and peak RSS vary.",
+  "deterministic_notes": "Full SVD, one CPU math thread, PYTHONHASHSEED=0 for native executables. Each resource has three distinct held-out batches, selected once with positive seeds (1, 7 and 5 in prespecified order). Timing and peak RSS vary.",
   "datasets": [
     {
       "name": "Open Problems immune-atlas test resource",
       "url": "https://openproblems-data.s3.amazonaws.com/resources_test/common/cxg_immune_cell_atlas/dataset.h5ad",
       "sha256": "ebd4d9fb921da72b505e219161f7c418fae9131123411cca635696b538106b5c",
+      "license": "CC BY 4.0 (underlying CELLxGENE data)"
+    },
+    {
+      "name": "Open Problems mouse pancreatic islet atlas test resource",
+      "url": "https://openproblems-data.s3.amazonaws.com/resources_test/common/cxg_mouse_pancreas_atlas/dataset.h5ad",
+      "sha256": "a7d5b80c9c6c523935266a88eb0ade94a78cf0e4749f77edeb4fdc4883fb3c0e",
       "license": "CC BY 4.0 (underlying CELLxGENE data)"
     }
   ],
@@ -37,7 +43,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "4f105b36a68663cae2b1bbbe45e59c5bd69f05411c4c4f254412a75627ff5e70"
+      "sha256": "ef8cfb389975bdc7b7381236c028c97479f942dcd425a5fafee02d3943fbe9c8"
     },
     {
       "path": "REGISTRATION-NOTE.md",
@@ -64,8 +70,40 @@
       "sha256": "837c3a487f3e3ce26a679ae56090b5362abf86c595fc15b007921ad0109a1f54"
     },
     {
+      "path": "replication/PROTOCOL.md",
+      "sha256": "24d15f00b261d00be9b431b2e8813e67b0dba5239633fa478e980c7a5fc44ffa"
+    },
+    {
+      "path": "replication/README.md",
+      "sha256": "f3aa12078d6e23c36bfa7f336cfdc200db2cf8e30eb4443cf9267c65d2a670ae"
+    },
+    {
+      "path": "replication/commands.json",
+      "sha256": "cddfb1860ffe5b7f9d17dfbfd3739a20eb7c278eebb90efe8621003365bfeba8"
+    },
+    {
+      "path": "replication/folds.json",
+      "sha256": "3336ffb328731991d9c755e21f1912b17eb3ceebde60a7836ea10acaf0a878c2"
+    },
+    {
+      "path": "replication/independent-review.md",
+      "sha256": "5fc9ffb9f04304ea551492069a3d6df7997c01daf70036b7e23be114edcbb103"
+    },
+    {
+      "path": "replication/predictions.csv.gz",
+      "sha256": "2f7ea799df54818d11b4338db424b7435e6b0608d23d2650edea8641469b899c"
+    },
+    {
+      "path": "replication/raw-evidence.tar.gz",
+      "sha256": "dcc6f265b7f4423d240201199536a5df52f0494d7e7edd89ef9d7dfebe231cde"
+    },
+    {
+      "path": "replication/results.json",
+      "sha256": "c1727febf02ed11a6dca3d9849f5a0644f2acf3f24b6a5f5b07c60fdcfb069e9"
+    },
+    {
       "path": "reproduce.py",
-      "sha256": "f3adc2074571d12cd8f7ab8bbfd6b029e95cd242bab0e986b6f25ecc1f9db6a9"
+      "sha256": "007ffe8bd1ab1885630c5595b9cb95cdb60e836e5eb8bb4a93ec8aec8097d2e3"
     },
     {
       "path": "requirements.txt",
@@ -74,32 +112,60 @@
     {
       "path": "results.json",
       "sha256": "98fd5d465f7ec135a491bcac75831f1434b9603137f09d4b27b396a357449eb7"
+    },
+    {
+      "path": "verify_predictions.py",
+      "sha256": "e11271e8e340bc7d2e9f74251aa654c500014e7ce9c58d030ebbcd1a9dfc1dfb"
     }
   ],
   "claimed_results": [
     {
-      "metric": "knn equal-batch mean paired accuracy change",
+      "metric": "human immune knn equal-batch mean paired accuracy change",
       "value": -0.046248916070682065,
       "tolerance": 1e-12,
       "output_file": "results.json"
     },
     {
-      "metric": "knn equal-batch mean paired f1_macro change",
+      "metric": "human immune knn equal-batch mean paired f1_macro change",
       "value": -0.072799724038225,
       "tolerance": 1e-12,
       "output_file": "results.json"
     },
     {
-      "metric": "logistic_regression equal-batch mean paired accuracy change",
+      "metric": "human immune logistic_regression equal-batch mean paired accuracy change",
       "value": -0.029169041072094355,
       "tolerance": 1e-12,
       "output_file": "results.json"
     },
     {
-      "metric": "logistic_regression equal-batch mean paired f1_macro change",
+      "metric": "human immune logistic_regression equal-batch mean paired f1_macro change",
       "value": -0.08756260847532749,
       "tolerance": 1e-12,
       "output_file": "results.json"
+    },
+    {
+      "metric": "mouse islet knn equal-batch mean paired accuracy change",
+      "value": -0.03983536075962261,
+      "tolerance": 1e-12,
+      "output_file": "replication/results.json"
+    },
+    {
+      "metric": "mouse islet knn equal-batch mean paired f1_macro change",
+      "value": -0.08911038641251849,
+      "tolerance": 1e-12,
+      "output_file": "replication/results.json"
+    },
+    {
+      "metric": "mouse islet logistic_regression equal-batch mean paired accuracy change",
+      "value": 0.008702496425242198,
+      "tolerance": 1e-12,
+      "output_file": "replication/results.json"
+    },
+    {
+      "metric": "mouse islet logistic_regression equal-batch mean paired f1_macro change",
+      "value": 0.05771455519364745,
+      "tolerance": 1e-12,
+      "output_file": "replication/results.json"
     }
   ]
 }
