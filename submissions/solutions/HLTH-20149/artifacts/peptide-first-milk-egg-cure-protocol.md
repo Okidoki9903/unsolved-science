@@ -102,6 +102,24 @@ Totals (ESTIMATES): direct subtotal, full pilot $69,800–$134,200; comparator a
 
 **Rate bases confirmed.** HistoGenetics $250/sample — SEC filing EX-10.24, BriaCell/HistoGenetics HLA Typing Service Agreement, June 2019: "The cost of HLA-A, -B, -C, -DRB1, -DRB345, -DQA1, -DQB1, -DPA1 and DPB1 8x high resolution typing by NGS is $250/sample". Fred Hutch flow-core academic rates: Benchtop $115.95/h, Sorter $128.66/h, Technical Support $94.67/h, Professional Support $157.97/h. OHSU 2026–27 external rate sheet: A5 Symphony academic $195.70/h, Cytek $158.32/h, Flow Core Assistant $152.60/h.
 
+## Cluster cross-check — 2 December 2026
+
+The mask correction left four Gal d 2 clusters with passing strong-binding windows (289–303, 302–316, 270–284, 214–228). Each cluster's best-scoring pass+strong window (from `combined_all_rev2.csv`) was cross-checked on NetMHCIIpan 4.3 (DTU web service, job `6B106E18000BE03C79939E5F`), scored on the same 10 alleles as the screen (7 DR + DQ2.5/DQ8/DQ6.2). The 289–303 cluster was not re-checked — it contains B2, already killed in the first cross-check run (job `6B105D05000BBEC3C677ED5E`).
+
+| Cluster | Representative 15-mer | MixMHC2pred best | NetMHCIIpan verdict |
+|---|---|---|---|
+| 214–228 (C1) | `IGLFRVASMASEKMK` | 1.57 (DQ8), IgE gap 13 | **Demoted** (boundary case): sole strong call contradicted (DQ8 1.57 → 14.02). NetMHCIIpan finds DQ2.5 at 1.46 (NB = 1), the same allele MixMHC2pred ranked second-best (3.47). What survives is a marginal DQ2.5-only signal, strong on one predictor and weak on the other. Not promotable; its 13-residue IgE clearance is now moot. |
+| 270–284 (C2) | `SNVMEERKIKVYLPR` | 1.23 (DRB1\*13:01), IgE gap 9 | **Killed**: single strong call contradicted (DRB1\*13:01 1.23 → 9.86); no allele ≤5.0 on any of the 10 alleles — the same pattern as B2. |
+| 302–316 (C3) | `ITDVFSSSANLSGIS` | 1.15 (DRB1\*04:01), IgE gap 9 | **Confirmed**: single strong call confirms at strong-binder level (DRB1\*04:01 1.15 → 0.83). 1/1 confirmed at ≤2.0 and at SB. No added breadth (NB = 1; DRB1\*07:01 sits just above the weak cut at 5.98). Single-allele DRB1\*04:01 binder, IgE gap 9. |
+
+Agreement: this run 1/3 MixMHC2pred strong calls confirmed at NetMHCIIpan ≤2.0 (1/3 at SB). Combined across both cross-check runs: 7/14 confirmed at ≤2.0 (6/14 at SB).
+
+**Bottom line:** the effective Gal d 2 shortlist after both runs is one window — C3 (302–316), a single-allele DRB1\*04:01 binder, which is NOT a Tier A/B candidate by the screen's own rules (Tier B required ≥2 strong alleles). The effective shortlist remains zero by the screen's own rules. The clinical prediction can stand; the egg candidate set is now effectively a single narrow DRB1\*04:01 binder plus the Gal d 4 / Bos d 6 replacement hunt.
+
+**Loose end:** the 308–322 window in the same cluster (best 1.45, n_strong 2, IgE gap 3) was not submitted and remains untested.
+
+**Raw screen data now attached in this artifacts directory:** `combined_all_rev2.csv` and `combined_rev2.json` (the pass/fail record after the mask correction); `netmhciipan_parsed.csv` and `netmhciipan_clusters_parsed.csv` (per-peptide %Rank_EL tables for both cross-check runs); `netmhciipan_out.xls` and `netmhciipan_clusters_out.xls` (raw NetMHCIIpan outputs); `netmhciipan-crosscheck.md` (cross-check writeup, both runs, with side-by-side tables); `run-log.md` (screen method log); `HLTH20149_BAT_Lab_Costing_Plan.pdf` (2 pages, the itemized BAT costing plan).
+
 ## What must precede an efficacy trial
 
 Lock the identity, composition, route, schedule and manufacturing specifications of one candidate. Establish evidence of recognition across the intended population, assess immediate effector-cell activation, and complete independent safety review and staged clinical safety evaluation of the combined product. Until these prerequisites are met, this is a research design. Eligibility, challenge procedures, rescue access, individual stopping rules and trial-wide pause rules require ethics approval and specialist oversight. Participants who need ongoing anti-IgE therapy for clinical care should not be asked to discontinue it to qualify.
