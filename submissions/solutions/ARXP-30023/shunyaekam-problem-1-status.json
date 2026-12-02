@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30023",
+  "contribution_type": "spec_audit",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "Update the catalogue status of Aaronson’s Problem 1 using the classical oracle separation proved by Bostanci, Haferkamp, Nirkhe, and Zhandry.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "spec_issue": {
+    "loophole": "The catalog reproduces the 2021 abstract and still presents relativized QMA versus QCMA as open. Section 2, Problem 1, asks for a conventional oracle relative to which QMA differs from QCMA. Theorem 1.1 of arXiv:2511.09551v2 establishes two Boolean oracles S and U and a language in relativized QMA outside relativized QCMA. A selector bit combines the two into a single Boolean oracle with constant query overhead. The stale wording could invite a rediscovery of this prior theorem as a purported new solution.",
+    "proposed_fix": "Suggested status note for Problem 1: Resolved in the classical-oracle setting. There exists a Boolean oracle A such that QMA^A is strictly larger than QCMA^A (Bostanci, Haferkamp, Nirkhe, and Zhandry, Theorem 1.1, arXiv:2511.09551v2). PR #1737 addresses the catalog specification generally. Merged PR #3290 addresses the separate welded-tree Problem 10. Its proposed fix also lists Problem 1 as open, which this source check corrects."
+  },
+  "references": [
+    "https://arxiv.org/pdf/2109.06917#page=2",
+    "https://arxiv.org/html/2511.09551v2#S1.Thmtheorem1",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1737",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3290"
+  ],
+  "acknowledges": [
+    "ARXP-30023/desenyon-spec-audit-problem10-lower-bound"
+  ]
+}
