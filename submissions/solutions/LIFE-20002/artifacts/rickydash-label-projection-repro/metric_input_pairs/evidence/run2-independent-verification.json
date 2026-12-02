@@ -1,0 +1,798 @@
+{
+  "accepted_old_robustness_outputs": [
+    {
+      "case": "duplicate_both",
+      "component": "accuracy",
+      "values": {
+        "accuracy": 0.47265625
+      },
+      "variant": "original"
+    },
+    {
+      "case": "duplicate_both",
+      "component": "f1",
+      "values": {
+        "f1_macro": 0.3282285417758491,
+        "f1_micro": 0.47265625,
+        "f1_weighted": 0.44867298807667827
+      },
+      "variant": "original"
+    },
+    {
+      "case": "empty_both",
+      "component": "accuracy",
+      "values": {
+        "accuracy": null
+      },
+      "variant": "original"
+    },
+    {
+      "case": "empty_both",
+      "component": "f1",
+      "values": {
+        "f1_macro": null,
+        "f1_micro": 0.0,
+        "f1_weighted": null
+      },
+      "variant": "original"
+    },
+    {
+      "case": "wrong_dataset",
+      "component": "accuracy",
+      "values": {
+        "accuracy": 0.47265625
+      },
+      "variant": "original"
+    },
+    {
+      "case": "wrong_dataset",
+      "component": "f1",
+      "values": {
+        "f1_macro": 0.3282285417758491,
+        "f1_micro": 0.47265625,
+        "f1_weighted": 0.44867298807667827
+      },
+      "variant": "original"
+    },
+    {
+      "case": "wrong_normalization",
+      "component": "accuracy",
+      "values": {
+        "accuracy": 0.47265625
+      },
+      "variant": "original"
+    },
+    {
+      "case": "wrong_normalization",
+      "component": "f1",
+      "values": {
+        "f1_macro": 0.3282285417758491,
+        "f1_micro": 0.47265625,
+        "f1_weighted": 0.44867298807667827
+      },
+      "variant": "original"
+    },
+    {
+      "case": "missing_dataset",
+      "component": "accuracy",
+      "values": {
+        "accuracy": 0.47265625
+      },
+      "variant": "original"
+    },
+    {
+      "case": "missing_dataset",
+      "component": "f1",
+      "values": {
+        "f1_macro": 0.3282285417758491,
+        "f1_micro": 0.47265625,
+        "f1_weighted": 0.44867298807667827
+      },
+      "variant": "original"
+    },
+    {
+      "case": "missing_normalization",
+      "component": "accuracy",
+      "values": {
+        "accuracy": 0.47265625
+      },
+      "variant": "original"
+    },
+    {
+      "case": "missing_normalization",
+      "component": "f1",
+      "values": {
+        "f1_macro": 0.3282285417758491,
+        "f1_micro": 0.47265625,
+        "f1_weighted": 0.44867298807667827
+      },
+      "variant": "original"
+    }
+  ],
+  "candidate_invalid_rejections_without_score": 20,
+  "component_commands": 62,
+  "component_successes": 32,
+  "confusion_counts": {
+    "knn": {
+      "correct": 99,
+      "counts": {
+        "CD16-negative, CD56-bright natural killer cell, human": {
+          "fn": 3,
+          "fp": 2,
+          "support": 3,
+          "tp": 0
+        },
+        "CD16-positive, CD56-dim natural killer cell, human": {
+          "fn": 2,
+          "fp": 6,
+          "support": 5,
+          "tp": 3
+        },
+        "CD4-positive helper T cell": {
+          "fn": 2,
+          "fp": 3,
+          "support": 3,
+          "tp": 1
+        },
+        "CD8-positive, alpha-beta memory T cell": {
+          "fn": 2,
+          "fp": 0,
+          "support": 2,
+          "tp": 0
+        },
+        "CD8-positive, alpha-beta memory T cell, CD45RO-positive": {
+          "fn": 12,
+          "fp": 2,
+          "support": 13,
+          "tp": 1
+        },
+        "T follicular helper cell": {
+          "fn": 8,
+          "fp": 5,
+          "support": 8,
+          "tp": 0
+        },
+        "alpha-beta T cell": {
+          "fn": 0,
+          "fp": 13,
+          "support": 2,
+          "tp": 2
+        },
+        "alveolar macrophage": {
+          "fn": 3,
+          "fp": 13,
+          "support": 9,
+          "tp": 6
+        },
+        "animal cell": {
+          "fn": 0,
+          "fp": 3,
+          "support": 0,
+          "tp": 0
+        },
+        "classical monocyte": {
+          "fn": 1,
+          "fp": 17,
+          "support": 10,
+          "tp": 9
+        },
+        "conventional dendritic cell": {
+          "fn": 1,
+          "fp": 0,
+          "support": 2,
+          "tp": 1
+        },
+        "dendritic cell, human": {
+          "fn": 1,
+          "fp": 0,
+          "support": 1,
+          "tp": 0
+        },
+        "effector memory CD4-positive, alpha-beta T cell": {
+          "fn": 8,
+          "fp": 6,
+          "support": 12,
+          "tp": 4
+        },
+        "effector memory CD8-positive, alpha-beta T cell, terminally differentiated": {
+          "fn": 7,
+          "fp": 3,
+          "support": 7,
+          "tp": 0
+        },
+        "gamma-delta T cell": {
+          "fn": 5,
+          "fp": 0,
+          "support": 5,
+          "tp": 0
+        },
+        "germinal center B cell": {
+          "fn": 2,
+          "fp": 0,
+          "support": 2,
+          "tp": 0
+        },
+        "group 3 innate lymphoid cell": {
+          "fn": 1,
+          "fp": 0,
+          "support": 1,
+          "tp": 0
+        },
+        "lymphocyte": {
+          "fn": 4,
+          "fp": 0,
+          "support": 4,
+          "tp": 0
+        },
+        "macrophage": {
+          "fn": 27,
+          "fp": 0,
+          "support": 34,
+          "tp": 7
+        },
+        "mast cell": {
+          "fn": 1,
+          "fp": 0,
+          "support": 1,
+          "tp": 0
+        },
+        "memory B cell": {
+          "fn": 6,
+          "fp": 16,
+          "support": 23,
+          "tp": 17
+        },
+        "mucosal invariant T cell": {
+          "fn": 4,
+          "fp": 3,
+          "support": 4,
+          "tp": 0
+        },
+        "naive B cell": {
+          "fn": 15,
+          "fp": 1,
+          "support": 18,
+          "tp": 3
+        },
+        "naive thymus-derived CD4-positive, alpha-beta T cell": {
+          "fn": 2,
+          "fp": 61,
+          "support": 39,
+          "tp": 37
+        },
+        "naive thymus-derived CD8-positive, alpha-beta T cell": {
+          "fn": 18,
+          "fp": 1,
+          "support": 20,
+          "tp": 2
+        },
+        "non-classical monocyte": {
+          "fn": 1,
+          "fp": 0,
+          "support": 3,
+          "tp": 2
+        },
+        "plasma cell": {
+          "fn": 5,
+          "fp": 1,
+          "support": 9,
+          "tp": 4
+        },
+        "plasmablast": {
+          "fn": 0,
+          "fp": 1,
+          "support": 0,
+          "tp": 0
+        },
+        "progenitor cell": {
+          "fn": 1,
+          "fp": 0,
+          "support": 1,
+          "tp": 0
+        },
+        "regulatory T cell": {
+          "fn": 15,
+          "fp": 0,
+          "support": 15,
+          "tp": 0
+        }
+      },
+      "n": 256
+    },
+    "logistic_regression": {
+      "correct": 121,
+      "counts": {
+        "CD16-negative, CD56-bright natural killer cell, human": {
+          "fn": 1,
+          "fp": 5,
+          "support": 3,
+          "tp": 2
+        },
+        "CD16-positive, CD56-dim natural killer cell, human": {
+          "fn": 3,
+          "fp": 3,
+          "support": 5,
+          "tp": 2
+        },
+        "CD4-positive helper T cell": {
+          "fn": 3,
+          "fp": 3,
+          "support": 3,
+          "tp": 0
+        },
+        "CD8-positive, alpha-beta memory T cell": {
+          "fn": 1,
+          "fp": 2,
+          "support": 2,
+          "tp": 1
+        },
+        "CD8-positive, alpha-beta memory T cell, CD45RO-positive": {
+          "fn": 10,
+          "fp": 5,
+          "support": 13,
+          "tp": 3
+        },
+        "T follicular helper cell": {
+          "fn": 6,
+          "fp": 0,
+          "support": 8,
+          "tp": 2
+        },
+        "alpha-beta T cell": {
+          "fn": 2,
+          "fp": 6,
+          "support": 2,
+          "tp": 0
+        },
+        "alveolar macrophage": {
+          "fn": 5,
+          "fp": 10,
+          "support": 9,
+          "tp": 4
+        },
+        "animal cell": {
+          "fn": 0,
+          "fp": 5,
+          "support": 0,
+          "tp": 0
+        },
+        "classical monocyte": {
+          "fn": 2,
+          "fp": 25,
+          "support": 10,
+          "tp": 8
+        },
+        "conventional dendritic cell": {
+          "fn": 1,
+          "fp": 0,
+          "support": 2,
+          "tp": 1
+        },
+        "dendritic cell, human": {
+          "fn": 1,
+          "fp": 0,
+          "support": 1,
+          "tp": 0
+        },
+        "effector memory CD4-positive, alpha-beta T cell": {
+          "fn": 6,
+          "fp": 5,
+          "support": 12,
+          "tp": 6
+        },
+        "effector memory CD8-positive, alpha-beta T cell, terminally differentiated": {
+          "fn": 4,
+          "fp": 4,
+          "support": 7,
+          "tp": 3
+        },
+        "gamma-delta T cell": {
+          "fn": 5,
+          "fp": 0,
+          "support": 5,
+          "tp": 0
+        },
+        "germinal center B cell": {
+          "fn": 1,
+          "fp": 0,
+          "support": 2,
+          "tp": 1
+        },
+        "group 3 innate lymphoid cell": {
+          "fn": 1,
+          "fp": 0,
+          "support": 1,
+          "tp": 0
+        },
+        "lymphocyte": {
+          "fn": 4,
+          "fp": 0,
+          "support": 4,
+          "tp": 0
+        },
+        "macrophage": {
+          "fn": 29,
+          "fp": 0,
+          "support": 34,
+          "tp": 5
+        },
+        "mast cell": {
+          "fn": 1,
+          "fp": 0,
+          "support": 1,
+          "tp": 0
+        },
+        "memory B cell": {
+          "fn": 3,
+          "fp": 9,
+          "support": 23,
+          "tp": 20
+        },
+        "mucosal invariant T cell": {
+          "fn": 3,
+          "fp": 4,
+          "support": 4,
+          "tp": 1
+        },
+        "naive B cell": {
+          "fn": 10,
+          "fp": 1,
+          "support": 18,
+          "tp": 8
+        },
+        "naive thymus-derived CD4-positive, alpha-beta T cell": {
+          "fn": 7,
+          "fp": 24,
+          "support": 39,
+          "tp": 32
+        },
+        "naive thymus-derived CD8-positive, alpha-beta T cell": {
+          "fn": 10,
+          "fp": 22,
+          "support": 20,
+          "tp": 10
+        },
+        "non-classical monocyte": {
+          "fn": 0,
+          "fp": 0,
+          "support": 3,
+          "tp": 3
+        },
+        "plasma cell": {
+          "fn": 1,
+          "fp": 0,
+          "support": 9,
+          "tp": 8
+        },
+        "plasmablast": {
+          "fn": 0,
+          "fp": 1,
+          "support": 0,
+          "tp": 0
+        },
+        "progenitor cell": {
+          "fn": 1,
+          "fp": 0,
+          "support": 1,
+          "tp": 0
+        },
+        "regulatory T cell": {
+          "fn": 14,
+          "fp": 1,
+          "support": 15,
+          "tp": 1
+        }
+      },
+      "n": 256
+    }
+  },
+  "expected_nonzero_component_commands": 30,
+  "held_out_batch_categories": [
+    "A29"
+  ],
+  "independent_verification_passed": true,
+  "label_support": {
+    "CD16-negative, CD56-bright natural killer cell, human": {
+      "query": 3,
+      "train": 6
+    },
+    "CD16-positive, CD56-dim natural killer cell, human": {
+      "query": 5,
+      "train": 10
+    },
+    "CD4-positive helper T cell": {
+      "query": 3,
+      "train": 7
+    },
+    "CD8-positive, alpha-beta memory T cell": {
+      "query": 2,
+      "train": 7
+    },
+    "CD8-positive, alpha-beta memory T cell, CD45RO-positive": {
+      "query": 13,
+      "train": 12
+    },
+    "T follicular helper cell": {
+      "query": 8,
+      "train": 23
+    },
+    "alpha-beta T cell": {
+      "query": 2,
+      "train": 12
+    },
+    "alveolar macrophage": {
+      "query": 9,
+      "train": 7
+    },
+    "animal cell": {
+      "query": 0,
+      "train": 7
+    },
+    "classical monocyte": {
+      "query": 10,
+      "train": 19
+    },
+    "conventional dendritic cell": {
+      "query": 2,
+      "train": 3
+    },
+    "dendritic cell, human": {
+      "query": 1,
+      "train": 2
+    },
+    "effector memory CD4-positive, alpha-beta T cell": {
+      "query": 12,
+      "train": 18
+    },
+    "effector memory CD8-positive, alpha-beta T cell, terminally differentiated": {
+      "query": 7,
+      "train": 13
+    },
+    "erythroid lineage cell": {
+      "query": 0,
+      "train": 2
+    },
+    "gamma-delta T cell": {
+      "query": 5,
+      "train": 3
+    },
+    "germinal center B cell": {
+      "query": 2,
+      "train": 3
+    },
+    "group 3 innate lymphoid cell": {
+      "query": 1,
+      "train": 1
+    },
+    "lymphocyte": {
+      "query": 4,
+      "train": 6
+    },
+    "macrophage": {
+      "query": 34,
+      "train": 6
+    },
+    "mast cell": {
+      "query": 1,
+      "train": 1
+    },
+    "memory B cell": {
+      "query": 23,
+      "train": 50
+    },
+    "mucosal invariant T cell": {
+      "query": 4,
+      "train": 16
+    },
+    "naive B cell": {
+      "query": 18,
+      "train": 14
+    },
+    "naive thymus-derived CD4-positive, alpha-beta T cell": {
+      "query": 39,
+      "train": 54
+    },
+    "naive thymus-derived CD8-positive, alpha-beta T cell": {
+      "query": 20,
+      "train": 11
+    },
+    "non-classical monocyte": {
+      "query": 3,
+      "train": 6
+    },
+    "plasma cell": {
+      "query": 9,
+      "train": 7
+    },
+    "plasmablast": {
+      "query": 0,
+      "train": 3
+    },
+    "progenitor cell": {
+      "query": 1,
+      "train": 0
+    },
+    "regulatory T cell": {
+      "query": 15,
+      "train": 15
+    }
+  },
+  "limits": [
+    "Native Viash executable workflow, no Docker/Nextflow run",
+    "Single official small resource, supplied PCA, one batch-category holdout",
+    "Separate AI review, not human peer review",
+    "Fit/predict isolation established by source and command/input inspection, not a sandbox access trace"
+  ],
+  "old_accepted_invalid_scorer_invocations": 12,
+  "pairs_reconstructed": 12,
+  "prediction_arguments_exclude_solution": true,
+  "prediction_commands_before_scorers": true,
+  "raw_metric_values_checked": 40,
+  "raw_nonfinite_values": [
+    {
+      "case": "empty_both",
+      "metric": "accuracy",
+      "value": "NaN",
+      "variant": "original"
+    },
+    {
+      "case": "empty_both",
+      "metric": "f1_macro",
+      "value": "NaN",
+      "variant": "original"
+    },
+    {
+      "case": "empty_both",
+      "metric": "f1_weighted",
+      "value": "NaN",
+      "variant": "original"
+    }
+  ],
+  "review_method": "Raw-file reconstruction and manual confusion counts; no runner or sklearn.metrics import",
+  "scorer_invocations": 48,
+  "setup_commands": 11,
+  "source_hashes_verified": {
+    "candidate": {
+      "_viash.yaml": "44db4eb3c39c42266f186d5ed02416a47cbe5562146a609f54c8e97c946fecf8",
+      "common/component_tests/check_config.py": "8346cc6bbc61c55fc771e279ff13d2d3c618121295522ad483dd8afc2845c377",
+      "common/component_tests/run_and_check_output.py": "28f9944f2c061600f583fdc36db847018acb7e03bdc92f1851b850101fb9c403",
+      "common/helper_functions/subset_h5ad_by_format.py": "05734bbe94feb11f354196ee54977a94d4775bd07499ea7080d3b2e02dde8932",
+      "src/api/base_method.yaml": "7c35f2909b233370daeb1e98279e5548fc22a201d55821414554000917cd6487",
+      "src/api/comp_control_method.yaml": "f52a1d0ba63ee98140ae386c07a9d13edf75ae0e3bc8641ffcdedf7ec7ef5bb9",
+      "src/api/comp_method.yaml": "505e1e2d16469525f1a037c5d150adf51ea9e9d8933f9067ae20f233dd89b460",
+      "src/api/comp_metric.yaml": "7dc1a285b37327e0169e22391d775c4fe6d057105bd9315ad4709fa5093db0a7",
+      "src/api/comp_process_dataset.yaml": "7e9719fd8dfe86944a1c028e5ce5cfa1d1d2bd9970a8ab7942e05f60d2878efb",
+      "src/api/file_common_dataset.yaml": "029fe364784de09eeb1eecc7ab8b090ed71d08ef79ecc1d10551f33381287ba4",
+      "src/api/file_prediction.yaml": "87b5ede623c39ac347d1aba42408f7f4a883cd48868b1a1c631b1b650a112cc2",
+      "src/api/file_score.yaml": "daee093836d2b685f89abc1659fd44d383860ca9c0bee76e49eb56c7466ff809",
+      "src/api/file_solution.yaml": "bf81bd9daa2dd80a7b75beb9ca2e081f3b3d088f31f195a345613d11393a659f",
+      "src/api/file_test.yaml": "f0487cf52175ebe2809de1427098d12a1908aa19cbe6e33cc26db4e25220a305",
+      "src/api/file_train.yaml": "f3fdc894b8682956578c170251c63fc5d88b7500405ec64f52bc940047da269d",
+      "src/data_processors/process_dataset/config.vsh.yaml": "e1354cc42001491db3b929f7f3b4665e0670cc29bfc994e0ec8b39e02829d5e8",
+      "src/data_processors/process_dataset/script.py": "d96f7cb952848885a17cb98c280a09d029e8da15c8cf4157a493cdafdf480f8b",
+      "src/methods/knn/config.vsh.yaml": "6c2467f2c7212700d39344d6ab810f93d05f6e993e49651337345b4946c0bb2b",
+      "src/methods/knn/script.py": "82be8ded8c82e85213676ea273419c7892403651e9cf05f5ebe02d01dc596690",
+      "src/methods/logistic_regression/config.vsh.yaml": "315bbb02c06c0e6ca638cb3da671c65d6dc1a2b99cf0ba29f10755340642df35",
+      "src/methods/logistic_regression/script.py": "12df616e523c7a51d3a4ddca42b38f2114fbb149ee719ece6f5118e64f936da5",
+      "src/metrics/accuracy/config.vsh.yaml": "6ede79c20960d6ab20c7fbdd03249434802ed8963aa2858d17e175fd2f153aa6",
+      "src/metrics/accuracy/script.py": "7bfaea43556038d1fcb750c9e972082d6db23786a7d31bedebe39e5c8c6b6aca",
+      "src/metrics/f1/config.vsh.yaml": "14858f45607bc235ba1b1b2f8ccb99fd930b62459339f694626159167bbacb33",
+      "src/metrics/f1/script.py": "46bdbd2574c7a8452bd974f47f56278c381218ebf4f57fda1ad372d6a0064880",
+      "src/metrics/test_input_pairs.py": "133199df7e178dd7e75581426a5cc14ba35e481c25b54dc9779e0350c45da340"
+    },
+    "original": {
+      "_viash.yaml": "44db4eb3c39c42266f186d5ed02416a47cbe5562146a609f54c8e97c946fecf8",
+      "common/component_tests/check_config.py": "8346cc6bbc61c55fc771e279ff13d2d3c618121295522ad483dd8afc2845c377",
+      "common/component_tests/run_and_check_output.py": "28f9944f2c061600f583fdc36db847018acb7e03bdc92f1851b850101fb9c403",
+      "common/helper_functions/subset_h5ad_by_format.py": "05734bbe94feb11f354196ee54977a94d4775bd07499ea7080d3b2e02dde8932",
+      "src/api/base_method.yaml": "7c35f2909b233370daeb1e98279e5548fc22a201d55821414554000917cd6487",
+      "src/api/comp_control_method.yaml": "f52a1d0ba63ee98140ae386c07a9d13edf75ae0e3bc8641ffcdedf7ec7ef5bb9",
+      "src/api/comp_method.yaml": "505e1e2d16469525f1a037c5d150adf51ea9e9d8933f9067ae20f233dd89b460",
+      "src/api/comp_metric.yaml": "9e5eb1a4cf1bdb73fa2576435041a6ab1705c9f7bebf195633b0776d6d326dc1",
+      "src/api/comp_process_dataset.yaml": "7e9719fd8dfe86944a1c028e5ce5cfa1d1d2bd9970a8ab7942e05f60d2878efb",
+      "src/api/file_common_dataset.yaml": "029fe364784de09eeb1eecc7ab8b090ed71d08ef79ecc1d10551f33381287ba4",
+      "src/api/file_prediction.yaml": "87b5ede623c39ac347d1aba42408f7f4a883cd48868b1a1c631b1b650a112cc2",
+      "src/api/file_score.yaml": "daee093836d2b685f89abc1659fd44d383860ca9c0bee76e49eb56c7466ff809",
+      "src/api/file_solution.yaml": "bf81bd9daa2dd80a7b75beb9ca2e081f3b3d088f31f195a345613d11393a659f",
+      "src/api/file_test.yaml": "f0487cf52175ebe2809de1427098d12a1908aa19cbe6e33cc26db4e25220a305",
+      "src/api/file_train.yaml": "f3fdc894b8682956578c170251c63fc5d88b7500405ec64f52bc940047da269d",
+      "src/data_processors/process_dataset/config.vsh.yaml": "e1354cc42001491db3b929f7f3b4665e0670cc29bfc994e0ec8b39e02829d5e8",
+      "src/data_processors/process_dataset/script.py": "d96f7cb952848885a17cb98c280a09d029e8da15c8cf4157a493cdafdf480f8b",
+      "src/methods/knn/config.vsh.yaml": "6c2467f2c7212700d39344d6ab810f93d05f6e993e49651337345b4946c0bb2b",
+      "src/methods/knn/script.py": "82be8ded8c82e85213676ea273419c7892403651e9cf05f5ebe02d01dc596690",
+      "src/methods/logistic_regression/config.vsh.yaml": "315bbb02c06c0e6ca638cb3da671c65d6dc1a2b99cf0ba29f10755340642df35",
+      "src/methods/logistic_regression/script.py": "12df616e523c7a51d3a4ddca42b38f2114fbb149ee719ece6f5118e64f936da5",
+      "src/metrics/accuracy/config.vsh.yaml": "6ede79c20960d6ab20c7fbdd03249434802ed8963aa2858d17e175fd2f153aa6",
+      "src/metrics/accuracy/script.py": "b2eb320a6166f90a477392625656dba1353b695cbe17e191b58524c684555aa2",
+      "src/metrics/f1/config.vsh.yaml": "14858f45607bc235ba1b1b2f8ccb99fd930b62459339f694626159167bbacb33",
+      "src/metrics/f1/script.py": "5dda1ae24413aa1df8770c093dba53ad4d3ba3466430cfce087379b0a21f8230"
+    }
+  },
+  "stable_file_hashes": {
+    "dataset.h5ad": "ebd4d9fb921da72b505e219161f7c418fae9131123411cca635696b538106b5c",
+    "pairs/duplicate_both/prediction.h5ad": "431efca14313e83184f0fbf96b8abbb2a2668e9321446909e6d11a2beda7c19d",
+    "pairs/duplicate_both/solution.h5ad": "ce1726fcafae2e0c78fcc53d84a5013d0bbaf69262843116d65187be53c443ba",
+    "pairs/duplicate_prediction/prediction.h5ad": "431efca14313e83184f0fbf96b8abbb2a2668e9321446909e6d11a2beda7c19d",
+    "pairs/duplicate_prediction/solution.h5ad": "a90977f48379e4925fd7d7a317a9fe6b3b36044b6275337d9a76a42cc730c540",
+    "pairs/empty_both/prediction.h5ad": "cb37c513897e7b813d7e17b88f584fb91fceb21a5eb38fd0e284ffade816e57e",
+    "pairs/empty_both/solution.h5ad": "083642565f3f46dd2f257f459b4ed7c9fd608b2f45addfaf3d8830cda40d37b4",
+    "pairs/empty_prediction/prediction.h5ad": "cb37c513897e7b813d7e17b88f584fb91fceb21a5eb38fd0e284ffade816e57e",
+    "pairs/empty_prediction/solution.h5ad": "a90977f48379e4925fd7d7a317a9fe6b3b36044b6275337d9a76a42cc730c540",
+    "pairs/missing_dataset/prediction.h5ad": "3f5eef51125333513a69805e36f3adfbfe9857d077e8d242c2e125c2e0fa7ae3",
+    "pairs/missing_dataset/solution.h5ad": "a90977f48379e4925fd7d7a317a9fe6b3b36044b6275337d9a76a42cc730c540",
+    "pairs/missing_normalization/prediction.h5ad": "1c02348d52c453c729a9022429b07f10824ce4fb91c16a7dab95ad57c0ca3a82",
+    "pairs/missing_normalization/solution.h5ad": "a90977f48379e4925fd7d7a317a9fe6b3b36044b6275337d9a76a42cc730c540",
+    "pairs/missing_prediction_cell/prediction.h5ad": "a56d91d031d2c34468a3edf4078dc2ed4028c8ae4091c51ca6086b3e5337ab05",
+    "pairs/missing_prediction_cell/solution.h5ad": "a90977f48379e4925fd7d7a317a9fe6b3b36044b6275337d9a76a42cc730c540",
+    "pairs/reordered_prediction/prediction.h5ad": "b5c90ad8bf1a7381e1df2a8ee1cac2b4361c2c11d7e35dacf42ccae29e7f1da8",
+    "pairs/reordered_prediction/solution.h5ad": "a90977f48379e4925fd7d7a317a9fe6b3b36044b6275337d9a76a42cc730c540",
+    "pairs/wrong_dataset/prediction.h5ad": "2e37f12a2f97fcca0b8aabc9bbe57ae210dee54fdfdfd1c575add4e40286b078",
+    "pairs/wrong_dataset/solution.h5ad": "a90977f48379e4925fd7d7a317a9fe6b3b36044b6275337d9a76a42cc730c540",
+    "pairs/wrong_normalization/prediction.h5ad": "00be1286bea78d6436d1d3da00bc09628f5b4ef77e1a97e815c7896b22f6baab",
+    "pairs/wrong_normalization/solution.h5ad": "a90977f48379e4925fd7d7a317a9fe6b3b36044b6275337d9a76a42cc730c540",
+    "results/candidate_knn_accuracy.h5ad": "3afa981d57a8c5b7ce5ad0692df63ef8e6c2cd9387065899d4880dfa19fc0f8b",
+    "results/candidate_knn_f1.h5ad": "dffcf4d2b0add5525e6c506f41d66b8e0b4eb704c553d3cd4f1a5c7c78f5bb5e",
+    "results/candidate_logistic_regression_accuracy.h5ad": "bcdfb3402c0fc11ed9c3fe6e054d73dc0e2f41d80f56c09fc72bdaa51a0cfa53",
+    "results/candidate_logistic_regression_f1.h5ad": "51ae6651b67c3dc9905d03999e1f224cc00448f3107c6778759b464bc6f29a44",
+    "results/knn_prediction.h5ad": "59c6979d2fadda92a8cd1dbc61b1597fdc4a2b5c2ea086ef362aa75db1d3ffad",
+    "results/knn_predictions.csv": "7554d2d8303e8caa1d6fd5a26c73e69818d0877bf2385cc8f2f8455b0e9fd788",
+    "results/logistic_regression_prediction.h5ad": "d2c6753bab60649f8711ce0beac7c666cfb4bb84cee370df3b9e94c3fda006e4",
+    "results/logistic_regression_predictions.csv": "57ba9a607560ab63cd2539a906475cc76c2ceb4e708fe46b48397d86c89e7bad",
+    "results/metrics.csv": "4967f70b424d339f05bba3531e7fc0949eb97ab3d84aee1c1b185c3f8028eb76",
+    "results/metrics.json": "16c9c18910020227752a8491f03d053cb057b759256ce2c7ec5d5cb3396eb086",
+    "results/original_duplicate_both_accuracy.h5ad": "bcdfb3402c0fc11ed9c3fe6e054d73dc0e2f41d80f56c09fc72bdaa51a0cfa53",
+    "results/original_duplicate_both_f1.h5ad": "51ae6651b67c3dc9905d03999e1f224cc00448f3107c6778759b464bc6f29a44",
+    "results/original_empty_both_accuracy.h5ad": "5fe857e343196d9dda2c051911aa90e7ac8db8ad77e08fe56449bf4df8b747bf",
+    "results/original_empty_both_f1.h5ad": "2ebcd8034c12ac4e9ee81862962dd3d0eb8e14ae274ce648c1b8456d1610118c",
+    "results/original_knn_accuracy.h5ad": "3afa981d57a8c5b7ce5ad0692df63ef8e6c2cd9387065899d4880dfa19fc0f8b",
+    "results/original_knn_f1.h5ad": "dffcf4d2b0add5525e6c506f41d66b8e0b4eb704c553d3cd4f1a5c7c78f5bb5e",
+    "results/original_logistic_regression_accuracy.h5ad": "bcdfb3402c0fc11ed9c3fe6e054d73dc0e2f41d80f56c09fc72bdaa51a0cfa53",
+    "results/original_logistic_regression_f1.h5ad": "51ae6651b67c3dc9905d03999e1f224cc00448f3107c6778759b464bc6f29a44",
+    "results/original_missing_dataset_accuracy.h5ad": "bcdfb3402c0fc11ed9c3fe6e054d73dc0e2f41d80f56c09fc72bdaa51a0cfa53",
+    "results/original_missing_dataset_f1.h5ad": "51ae6651b67c3dc9905d03999e1f224cc00448f3107c6778759b464bc6f29a44",
+    "results/original_missing_normalization_accuracy.h5ad": "bcdfb3402c0fc11ed9c3fe6e054d73dc0e2f41d80f56c09fc72bdaa51a0cfa53",
+    "results/original_missing_normalization_f1.h5ad": "51ae6651b67c3dc9905d03999e1f224cc00448f3107c6778759b464bc6f29a44",
+    "results/original_wrong_dataset_accuracy.h5ad": "bcdfb3402c0fc11ed9c3fe6e054d73dc0e2f41d80f56c09fc72bdaa51a0cfa53",
+    "results/original_wrong_dataset_f1.h5ad": "51ae6651b67c3dc9905d03999e1f224cc00448f3107c6778759b464bc6f29a44",
+    "results/original_wrong_normalization_accuracy.h5ad": "bcdfb3402c0fc11ed9c3fe6e054d73dc0e2f41d80f56c09fc72bdaa51a0cfa53",
+    "results/original_wrong_normalization_f1.h5ad": "51ae6651b67c3dc9905d03999e1f224cc00448f3107c6778759b464bc6f29a44",
+    "split/solution.h5ad": "b80ff1f17a7f0ed404b55b4d3fdbc2a9f959d1c3f201ca966d9d34e823b73333",
+    "split/test.h5ad": "b81d46e1771e331e9f7ed664e7d4e81d17fb9b3032ae0756892db16c5835fd61",
+    "split/train.h5ad": "ceef87270a21f3320430292ebc1e77f4437cab4c21e7e9271a3029ea79295a95"
+  },
+  "unseen_query_labels": [
+    "progenitor cell"
+  ],
+  "valid_metric_values_checked": 16,
+  "valid_scores": {
+    "candidate": {
+      "knn": {
+        "accuracy": 0.38671875,
+        "f1_macro": 0.21134251452066,
+        "f1_micro": 0.38671875,
+        "f1_weighted": 0.3211704880993108
+      },
+      "logistic_regression": {
+        "accuracy": 0.47265625,
+        "f1_macro": 0.3282285417758491,
+        "f1_micro": 0.47265625,
+        "f1_weighted": 0.44867298807667827
+      }
+    },
+    "original": {
+      "knn": {
+        "accuracy": 0.38671875,
+        "f1_macro": 0.21134251452066,
+        "f1_micro": 0.38671875,
+        "f1_weighted": 0.3211704880993108
+      },
+      "logistic_regression": {
+        "accuracy": 0.47265625,
+        "f1_macro": 0.3282285417758491,
+        "f1_micro": 0.47265625,
+        "f1_weighted": 0.44867298807667827
+      }
+    }
+  },
+  "work_dir": "/workspace/scratch/04ec67b05786/metric-pairs-run2"
+}

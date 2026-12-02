@@ -1,0 +1,95 @@
+{
+  "candidate_base": "5fb6317815280789a7cac1946001d1af4cf72e8a",
+  "final_attempt": {
+    "accuracy_exit": 0,
+    "combined_patch_sha256": "5b894a14a096017396be4e5d6981959837f4ca245a4332d61aed266c160bd64d",
+    "commands": [
+      "viash test src/metrics/accuracy/config.vsh.yaml -c \".engines := []\" --runner executable",
+      "viash test src/metrics/f1/config.vsh.yaml -c \".engines := []\" --runner executable"
+    ],
+    "core_revision": "1a25802f0a764a3edc7ec17947ac24c6d5c2a12d",
+    "execution": "Native executable runner; no Docker/Nextflow run",
+    "f1_exit": 0,
+    "log_sha256": {
+      "coexistence-accuracy-complete-env.log": "507318349fce994045145e66318df9fc367c7cee7904560dbe0c7e31bd7b394c",
+      "coexistence-f1-complete-env.log": "e1f4d63c1d69b6c2834e83eb13b63be9ec1295b7f55f01b85872880b1377f278"
+    },
+    "logs": [
+      "coexistence-accuracy-complete-env.log",
+      "coexistence-f1-complete-env.log"
+    ],
+    "patch_base": "df4e5d7ec438567489c34ec39c654e7ff535fee7",
+    "python_environment": "/workspace/scratch/04ec67b05786/metric-env",
+    "scripts_passed_each": 4,
+    "scripts_total_each": 4,
+    "viash_version": "0.9.7"
+  },
+  "final_candidate_base": "df4e5d7ec438567489c34ec39c654e7ff535fee7",
+  "final_environment": {
+    "packages": {
+      "PyYAML": "6.0.2",
+      "anndata": "0.11.4",
+      "array-api-compat": "1.16.0",
+      "attrs": "26.1.0",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "cloudpickle": "3.1.3",
+      "h5py": "3.13.0",
+      "idna": "3.20",
+      "iniconfig": "2.3.1",
+      "joblib": "1.6.0",
+      "jsonschema": "4.23.0",
+      "jsonschema-specifications": "2025.9.1",
+      "natsort": "8.4.0",
+      "networkx": "3.4.2",
+      "numpy": "2.2.6",
+      "packaging": "26.4",
+      "pandas": "2.2.3",
+      "pip": "26.2.2",
+      "pluggy": "1.7.0",
+      "pytest": "8.3.5",
+      "python-dateutil": "4.0.0",
+      "pytz": "2026.6",
+      "referencing": "0.37.0",
+      "requests": "2.34.2",
+      "rpds-py": "2026.9.1",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.15.3",
+      "threadpoolctl": "3.8.0",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    },
+    "python": "Python 3.12.16"
+  },
+  "final_source_hashes": {
+    "src/api/comp_metric.yaml": "7dc1a285b37327e0169e22391d775c4fe6d057105bd9315ad4709fa5093db0a7",
+    "src/metrics/accuracy/config.vsh.yaml": "331ff0633e553bdcd19ac3798192188f730181405ef84e92c4e9626cee7f5072",
+    "src/metrics/accuracy/script.py": "6a9665ee30612e332356dee8af5074256362bb31b4c4b4c6dfffae49d2d751f7",
+    "src/metrics/f1/config.vsh.yaml": "d3d9bdf76cdf2d34f1347c8160e444de986eaa70476a4966fcc58572ab0a42ba",
+    "src/metrics/f1/script.py": "046cd08f1a4e58923f8d07c3eef535d86b719a7422e0f8f2c0c527652c1ce993",
+    "src/metrics/test_input_pairs.py": "133199df7e178dd7e75581426a5cc14ba35e481c25b54dc9779e0350c45da340",
+    "src/metrics/test_label_encoding.py": "fe20939c8922ae25f43a45daa7701abcf5acbfeca5f6c7509a4c86953467dc2b"
+  },
+  "first_attempt": {
+    "accuracy_exit": 1,
+    "f1_exit": 1,
+    "failure": "Existing core check_config.py imports requests; requests absent in original batch-env. Processing and both new regressions passed.",
+    "logs": [
+      "coexistence-accuracy.log",
+      "coexistence-f1.log"
+    ],
+    "scripts_passed_each": 3,
+    "scripts_total_each": 4
+  },
+  "label_encoding_from": "e9c4d353b8d625bf6404a772ebfb0c39cbb5e093",
+  "source_hashes": {
+    "src/api/comp_metric.yaml": "7dc1a285b37327e0169e22391d775c4fe6d057105bd9315ad4709fa5093db0a7",
+    "src/metrics/accuracy/config.vsh.yaml": "331ff0633e553bdcd19ac3798192188f730181405ef84e92c4e9626cee7f5072",
+    "src/metrics/accuracy/script.py": "6a9665ee30612e332356dee8af5074256362bb31b4c4b4c6dfffae49d2d751f7",
+    "src/metrics/f1/config.vsh.yaml": "d3d9bdf76cdf2d34f1347c8160e444de986eaa70476a4966fcc58572ab0a42ba",
+    "src/metrics/f1/script.py": "046cd08f1a4e58923f8d07c3eef535d86b719a7422e0f8f2c0c527652c1ce993",
+    "src/metrics/test_input_pairs.py": "a0f84cf142ad2958d03afd09cddaaf64227b42a849e081e29fa4a243aea43e9f",
+    "src/metrics/test_label_encoding.py": "fe20939c8922ae25f43a45daa7701abcf5acbfeca5f6c7509a4c86953467dc2b"
+  }
+}

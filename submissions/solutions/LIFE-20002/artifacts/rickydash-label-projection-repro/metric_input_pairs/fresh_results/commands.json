@@ -1,0 +1,1142 @@
+[
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/viash",
+      "build",
+      "src/data_processors/process_dataset/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/processor"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run3/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_original_processor.log",
+    "max_rss_kib": 166700,
+    "name": "build_original_processor",
+    "wall_seconds": 1.7638741439986916
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/viash",
+      "build",
+      "src/methods/logistic_regression/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/logistic_regression"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run3/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_original_logistic_regression.log",
+    "max_rss_kib": 168780,
+    "name": "build_original_logistic_regression",
+    "wall_seconds": 1.524430432000372
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/viash",
+      "build",
+      "src/methods/knn/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/knn"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run3/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_original_knn.log",
+    "max_rss_kib": 160804,
+    "name": "build_original_knn",
+    "wall_seconds": 1.3997397729999648
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/viash",
+      "build",
+      "src/metrics/accuracy/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/accuracy"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run3/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_original_accuracy.log",
+    "max_rss_kib": 171400,
+    "name": "build_original_accuracy",
+    "wall_seconds": 1.5198322150008607
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/viash",
+      "build",
+      "src/metrics/f1/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/f1"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run3/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_original_f1.log",
+    "max_rss_kib": 168412,
+    "name": "build_original_f1",
+    "wall_seconds": 1.6789118130000134
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/viash",
+      "build",
+      "src/metrics/accuracy/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/accuracy"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run3/candidate",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_candidate_accuracy.log",
+    "max_rss_kib": 169816,
+    "name": "build_candidate_accuracy",
+    "wall_seconds": 1.710919446000844
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/viash",
+      "build",
+      "src/metrics/f1/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/f1"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run3/candidate",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_candidate_f1.log",
+    "max_rss_kib": 171208,
+    "name": "build_candidate_f1",
+    "wall_seconds": 1.6013947790015663
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/processor/process_dataset",
+      "--input",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/dataset.h5ad",
+      "--seed",
+      "123",
+      "--num_test_batches",
+      "1",
+      "--obs_batch",
+      "batch",
+      "--obs_label",
+      "cell_type",
+      "--output_train",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/split/train.h5ad",
+      "--output_test",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/split/test.h5ad",
+      "--output_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/split/solution.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/process_seed_123.log",
+    "max_rss_kib": 136744,
+    "name": "process_seed_123",
+    "wall_seconds": 0.9209426779998466
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/logistic_regression/logistic_regression",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/split/test.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/logistic_regression_prediction.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_logistic_regression.log",
+    "max_rss_kib": 177708,
+    "name": "predict_logistic_regression",
+    "wall_seconds": 1.3786293320008554
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/knn/knn",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/split/test.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/knn_prediction.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_knn.log",
+    "max_rss_kib": 181688,
+    "name": "predict_knn",
+    "wall_seconds": 1.46469138700013
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/viash",
+      "test",
+      "src/metrics/accuracy/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run3/original-test-config",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/original_accuracy_regression_expected_failure.log",
+    "max_rss_kib": 166344,
+    "name": "original_accuracy_regression_expected_failure",
+    "wall_seconds": 20.347417434000818
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/viash",
+      "test",
+      "src/metrics/accuracy/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run3/candidate",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/candidate_accuracy_tests.log",
+    "max_rss_kib": 170820,
+    "name": "candidate_accuracy_tests",
+    "wall_seconds": 37.08265368700086
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/viash",
+      "test",
+      "src/metrics/f1/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run3/original-test-config",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/original_f1_regression_expected_failure.log",
+    "max_rss_kib": 170860,
+    "name": "original_f1_regression_expected_failure",
+    "wall_seconds": 49.729058397999324
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/viash",
+      "test",
+      "src/metrics/f1/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run3/candidate",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/candidate_f1_tests.log",
+    "max_rss_kib": 169892,
+    "name": "candidate_f1_tests",
+    "wall_seconds": 66.90846887400039
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/logistic_regression_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_logistic_regression_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_original_logistic_regression_accuracy.log",
+    "max_rss_kib": 161320,
+    "name": "score_original_logistic_regression_accuracy",
+    "wall_seconds": 1.3123616249995393
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/logistic_regression_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_logistic_regression_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_original_logistic_regression_f1.log",
+    "max_rss_kib": 167064,
+    "name": "score_original_logistic_regression_f1",
+    "wall_seconds": 1.4553379349999886
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/knn_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_knn_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_original_knn_accuracy.log",
+    "max_rss_kib": 160884,
+    "name": "score_original_knn_accuracy",
+    "wall_seconds": 1.2775360100004036
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/knn_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_knn_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_original_knn_f1.log",
+    "max_rss_kib": 167600,
+    "name": "score_original_knn_f1",
+    "wall_seconds": 1.2008105939985398
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/duplicate_both/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/duplicate_both/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_duplicate_both_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_original_duplicate_both_accuracy.log",
+    "max_rss_kib": 160960,
+    "name": "score_original_duplicate_both_accuracy",
+    "wall_seconds": 1.4504940749993693
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/duplicate_both/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/duplicate_both/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_duplicate_both_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_original_duplicate_both_f1.log",
+    "max_rss_kib": 167392,
+    "name": "score_original_duplicate_both_f1",
+    "wall_seconds": 1.0613942300005874
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/duplicate_prediction/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/duplicate_prediction/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_duplicate_prediction_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_original_duplicate_prediction_accuracy.log",
+    "max_rss_kib": 160892,
+    "name": "score_original_duplicate_prediction_accuracy",
+    "wall_seconds": 1.1172078730014618
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/duplicate_prediction/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/duplicate_prediction/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_duplicate_prediction_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_original_duplicate_prediction_f1.log",
+    "max_rss_kib": 166140,
+    "name": "score_original_duplicate_prediction_f1",
+    "wall_seconds": 1.0652367279999453
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/reordered_prediction/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/reordered_prediction/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_reordered_prediction_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_original_reordered_prediction_accuracy.log",
+    "max_rss_kib": 160532,
+    "name": "score_original_reordered_prediction_accuracy",
+    "wall_seconds": 1.2919856640000944
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/reordered_prediction/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/reordered_prediction/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_reordered_prediction_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_original_reordered_prediction_f1.log",
+    "max_rss_kib": 166392,
+    "name": "score_original_reordered_prediction_f1",
+    "wall_seconds": 1.132808906999344
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_prediction_cell/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_prediction_cell/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_missing_prediction_cell_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_original_missing_prediction_cell_accuracy.log",
+    "max_rss_kib": 161028,
+    "name": "score_original_missing_prediction_cell_accuracy",
+    "wall_seconds": 1.1264510549990518
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_prediction_cell/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_prediction_cell/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_missing_prediction_cell_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_original_missing_prediction_cell_f1.log",
+    "max_rss_kib": 165984,
+    "name": "score_original_missing_prediction_cell_f1",
+    "wall_seconds": 1.2998752549992787
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/empty_both/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/empty_both/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_empty_both_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_original_empty_both_accuracy.log",
+    "max_rss_kib": 159428,
+    "name": "score_original_empty_both_accuracy",
+    "wall_seconds": 1.2138990839994221
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/empty_both/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/empty_both/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_empty_both_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_original_empty_both_f1.log",
+    "max_rss_kib": 165900,
+    "name": "score_original_empty_both_f1",
+    "wall_seconds": 1.3396075739983644
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/empty_prediction/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/empty_prediction/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_empty_prediction_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_original_empty_prediction_accuracy.log",
+    "max_rss_kib": 160584,
+    "name": "score_original_empty_prediction_accuracy",
+    "wall_seconds": 1.3967000060001737
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/empty_prediction/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/empty_prediction/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_empty_prediction_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_original_empty_prediction_f1.log",
+    "max_rss_kib": 166180,
+    "name": "score_original_empty_prediction_f1",
+    "wall_seconds": 1.1927540060005413
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/wrong_dataset/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/wrong_dataset/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_wrong_dataset_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_original_wrong_dataset_accuracy.log",
+    "max_rss_kib": 160648,
+    "name": "score_original_wrong_dataset_accuracy",
+    "wall_seconds": 1.2579634570010967
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/wrong_dataset/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/wrong_dataset/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_wrong_dataset_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_original_wrong_dataset_f1.log",
+    "max_rss_kib": 167652,
+    "name": "score_original_wrong_dataset_f1",
+    "wall_seconds": 1.2954348959992785
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/wrong_normalization/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/wrong_normalization/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_wrong_normalization_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_original_wrong_normalization_accuracy.log",
+    "max_rss_kib": 161140,
+    "name": "score_original_wrong_normalization_accuracy",
+    "wall_seconds": 1.4673238320010569
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/wrong_normalization/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/wrong_normalization/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_wrong_normalization_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_original_wrong_normalization_f1.log",
+    "max_rss_kib": 167120,
+    "name": "score_original_wrong_normalization_f1",
+    "wall_seconds": 1.2755083559986815
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_dataset/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_dataset/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_missing_dataset_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_original_missing_dataset_accuracy.log",
+    "max_rss_kib": 161144,
+    "name": "score_original_missing_dataset_accuracy",
+    "wall_seconds": 1.2371377239996946
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_dataset/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_dataset/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_missing_dataset_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_original_missing_dataset_f1.log",
+    "max_rss_kib": 167572,
+    "name": "score_original_missing_dataset_f1",
+    "wall_seconds": 1.2369532470002014
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_normalization/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_normalization/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_missing_normalization_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_original_missing_normalization_accuracy.log",
+    "max_rss_kib": 161144,
+    "name": "score_original_missing_normalization_accuracy",
+    "wall_seconds": 1.1931384870003967
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_normalization/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_normalization/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/original_missing_normalization_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_original_missing_normalization_f1.log",
+    "max_rss_kib": 167000,
+    "name": "score_original_missing_normalization_f1",
+    "wall_seconds": 1.23935891399924
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/logistic_regression_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_logistic_regression_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_candidate_logistic_regression_accuracy.log",
+    "max_rss_kib": 161060,
+    "name": "score_candidate_logistic_regression_accuracy",
+    "wall_seconds": 1.2746774120005284
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/logistic_regression_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_logistic_regression_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_candidate_logistic_regression_f1.log",
+    "max_rss_kib": 167168,
+    "name": "score_candidate_logistic_regression_f1",
+    "wall_seconds": 1.1941075009999622
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/knn_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_knn_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_candidate_knn_accuracy.log",
+    "max_rss_kib": 160672,
+    "name": "score_candidate_knn_accuracy",
+    "wall_seconds": 1.220118053999613
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/knn_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_knn_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_candidate_knn_f1.log",
+    "max_rss_kib": 167724,
+    "name": "score_candidate_knn_f1",
+    "wall_seconds": 1.4849693349988229
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/duplicate_both/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/duplicate_both/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_duplicate_both_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_duplicate_both_accuracy.log",
+    "max_rss_kib": 160964,
+    "name": "score_candidate_duplicate_both_accuracy",
+    "wall_seconds": 1.3269045289998758
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/duplicate_both/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/duplicate_both/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_duplicate_both_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_duplicate_both_f1.log",
+    "max_rss_kib": 166248,
+    "name": "score_candidate_duplicate_both_f1",
+    "wall_seconds": 1.2893358490000537
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/duplicate_prediction/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/duplicate_prediction/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_duplicate_prediction_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_duplicate_prediction_accuracy.log",
+    "max_rss_kib": 160776,
+    "name": "score_candidate_duplicate_prediction_accuracy",
+    "wall_seconds": 1.2008432829989033
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/duplicate_prediction/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/duplicate_prediction/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_duplicate_prediction_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_duplicate_prediction_f1.log",
+    "max_rss_kib": 166756,
+    "name": "score_candidate_duplicate_prediction_f1",
+    "wall_seconds": 1.169433344000936
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/reordered_prediction/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/reordered_prediction/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_reordered_prediction_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_reordered_prediction_accuracy.log",
+    "max_rss_kib": 160716,
+    "name": "score_candidate_reordered_prediction_accuracy",
+    "wall_seconds": 1.1709218659998442
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/reordered_prediction/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/reordered_prediction/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_reordered_prediction_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_reordered_prediction_f1.log",
+    "max_rss_kib": 166412,
+    "name": "score_candidate_reordered_prediction_f1",
+    "wall_seconds": 1.1707613810012845
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_prediction_cell/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_prediction_cell/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_missing_prediction_cell_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_missing_prediction_cell_accuracy.log",
+    "max_rss_kib": 161164,
+    "name": "score_candidate_missing_prediction_cell_accuracy",
+    "wall_seconds": 1.2974079870000423
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_prediction_cell/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_prediction_cell/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_missing_prediction_cell_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_missing_prediction_cell_f1.log",
+    "max_rss_kib": 165876,
+    "name": "score_candidate_missing_prediction_cell_f1",
+    "wall_seconds": 1.2511871950009663
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/empty_both/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/empty_both/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_empty_both_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_empty_both_accuracy.log",
+    "max_rss_kib": 159272,
+    "name": "score_candidate_empty_both_accuracy",
+    "wall_seconds": 1.27343511700019
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/empty_both/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/empty_both/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_empty_both_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_empty_both_f1.log",
+    "max_rss_kib": 164772,
+    "name": "score_candidate_empty_both_f1",
+    "wall_seconds": 1.3683022599998367
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/empty_prediction/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/empty_prediction/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_empty_prediction_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_empty_prediction_accuracy.log",
+    "max_rss_kib": 160812,
+    "name": "score_candidate_empty_prediction_accuracy",
+    "wall_seconds": 1.2336128370006918
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/empty_prediction/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/empty_prediction/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_empty_prediction_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_empty_prediction_f1.log",
+    "max_rss_kib": 166312,
+    "name": "score_candidate_empty_prediction_f1",
+    "wall_seconds": 1.2735015369999019
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/wrong_dataset/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/wrong_dataset/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_wrong_dataset_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_wrong_dataset_accuracy.log",
+    "max_rss_kib": 160960,
+    "name": "score_candidate_wrong_dataset_accuracy",
+    "wall_seconds": 1.2435651320010948
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/wrong_dataset/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/wrong_dataset/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_wrong_dataset_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_wrong_dataset_f1.log",
+    "max_rss_kib": 166412,
+    "name": "score_candidate_wrong_dataset_f1",
+    "wall_seconds": 1.2136907780004549
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/wrong_normalization/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/wrong_normalization/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_wrong_normalization_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_wrong_normalization_accuracy.log",
+    "max_rss_kib": 160396,
+    "name": "score_candidate_wrong_normalization_accuracy",
+    "wall_seconds": 1.2125760250000894
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/wrong_normalization/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/wrong_normalization/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_wrong_normalization_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_wrong_normalization_f1.log",
+    "max_rss_kib": 166428,
+    "name": "score_candidate_wrong_normalization_f1",
+    "wall_seconds": 1.2041550030007784
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_dataset/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_dataset/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_missing_dataset_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_missing_dataset_accuracy.log",
+    "max_rss_kib": 160728,
+    "name": "score_candidate_missing_dataset_accuracy",
+    "wall_seconds": 1.206819707998875
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_dataset/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_dataset/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_missing_dataset_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_missing_dataset_f1.log",
+    "max_rss_kib": 165712,
+    "name": "score_candidate_missing_dataset_f1",
+    "wall_seconds": 1.2514670359996671
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_normalization/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_normalization/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_missing_normalization_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_missing_normalization_accuracy.log",
+    "max_rss_kib": 160676,
+    "name": "score_candidate_missing_normalization_accuracy",
+    "wall_seconds": 1.1632823680010915
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/executables/candidate/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_normalization/prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/pairs/missing_normalization/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run3/results/candidate_missing_normalization_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/score_candidate_missing_normalization_f1.log",
+    "max_rss_kib": 165524,
+    "name": "score_candidate_missing_normalization_f1",
+    "wall_seconds": 1.3171905399995012
+  }
+]

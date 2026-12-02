@@ -1,3 +1,12 @@
+# Latest continuation: metric input-pair validity
+
+Two scientific campaigns and independent review are complete; see
+[the current checkpoint](metric_input_pairs/PROGRESS.md). Published task commit
+fca2c2599c3754a64e7362594e2ad881e6ada024 and protocol 309b5ab80c8df510f8ce74d4a1f226317fa459a4
+anchor the work. Publication and exact-head CI checks are the remaining steps.
+
+---
+
 # Current follow-up — 2026-12-02, Asia/Singapore
 
 The original seed-zero contribution is preserved. The new

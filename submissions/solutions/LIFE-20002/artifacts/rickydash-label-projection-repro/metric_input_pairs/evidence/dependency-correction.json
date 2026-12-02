@@ -1,0 +1,20 @@
+{
+  "status": "failed; stopped",
+  "cause": "Metric common check_config imports requests, absent from the inherited processor-test environment. Candidate input-pair and run/output tests passed, but config check failed.",
+  "component_commands_attempted": 12,
+  "unexpected_exits": [
+    "candidate_accuracy_tests"
+  ],
+  "primary_48_case_scorer_sweep_started": false,
+  "scientific_code_changed": false,
+  "correction": "New isolated metric-env retains all26scientific package pins and adds requests and four pinned transitive dependencies. Both complete campaigns will use this environment.",
+  "new_http_dependency_pins": {
+    "requests": "2.34.2",
+    "urllib3": "2.8.0",
+    "certifi": "2026.11.20",
+    "charset-normalizer": "3.5.3",
+    "idna": "3.20"
+  },
+  "bootstrap_command": "python -m venv metric-env; metric-env/bin/python -m pip install -r prior26pins requirements.txt requests; freeze resolved five HTTP packages before confirmation runs",
+  "pip_check": "No broken requirements found."
+}
