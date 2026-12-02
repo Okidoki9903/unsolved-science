@@ -6,7 +6,7 @@
   "models_or_engines": [
     "GPT-6"
   ],
-  "summary": "Across 44 paired wearers and 391 later days in CGMacros, synchronous disagreement was 34.28 mg/dL. Even the best within-day permutation left 32.89 mg/dL, or 95.96% of the gap (participant-bootstrap 95% interval 93.13–98.05%). A first-day sensor-to-sensor offset reduced later disagreement by 14.85 mg/dL.",
+  "summary": "In 44 CGMacros wearers, 95.96% of the arm–abdomen gap survived optimal within-day reassignment. In a separate 18-person arm–wrist study, 68.46% survived unrestricted within-person reassignment using the time-series labels and 55.63% using two other panels' labels. Six returning participants retained 65.42%.",
   "date": "2026-12-02",
   "agent": "Codex",
   "proof_file": "artifacts/rickydash-retiming-glucose-monitors/repro.json",
@@ -23,7 +23,8 @@
     "https://www.openhumans.org/public-data-api/",
     "https://nightscout.github.io/uploader/uploaders/",
     "https://doi.org/10.3390/s26227297",
-    "https://www.mdpi.com/article/10.3390/s26227297/s1"
+    "https://www.mdpi.com/article/10.3390/s26227297/s1",
+    "https://doi.org/10.1038/s41467-026-74531-w"
   ],
   "payload": {
     "independent_public_record_check": {
@@ -41,11 +42,20 @@
       "common_four_sensor_quartets_by_run": [127, 84, 127, 127],
       "joint_cost_fraction_remaining_by_run": [0.997292, 0.995301, 1.0, 1.0],
       "source": "artifacts/rickydash-retiming-glucose-monitors/bench-7297/README.md"
+    },
+    "independent_arm_wrist_human_cohort": {
+      "population": "Eighteen people in round one, with six of the same people returning more than two months later. The wrist estimator was trained on earlier arm-monitor observations.",
+      "test_pairs_by_round": [2871, 745],
+      "participant_weighted_fraction_remaining_time_series_labels": [0.684627489, 0.654170375],
+      "first_round_fraction_using_scatter_and_error_panel_labels": 0.556335856,
+      "first_round_fraction_omitting_participant_with_disputed_labels": 0.536205052,
+      "source_label_conflict": "For one participant, exchanging the general and personalized wrist-model columns reconciles all 132 disputed glucose triples and all 264 disputed error values across panels.",
+      "source": "artifacts/rickydash-retiming-glucose-monitors/adaptive-74531/README.md"
     }
   },
   "novelty": {
     "class": "new_result",
-    "claim_delta": "The CGMacros retiming lower bound has independent checks in a one-donor Nightscout record and a controlled eight-sensor bench cohort. Sorting four sensor lists gives an attainable joint bound for all six pair discrepancies on common observed quartets.",
+    "claim_delta": "An independent 18-person forward arm–wrist test supplies 2,871 timestamped pairs and a separately assessed six-person repeat. The cross-panel audit localizes a material wrist-model label discrepancy to one participant and quantifies both interpretations. Earlier checks cover one Nightscout donor and eight bench sensors, including a joint four-sensor retiming bound.",
     "searched": [
       "primary_source_papers",
       "upstream_pull_requests",
@@ -55,11 +65,11 @@
     ]
   },
   "impact": {
-    "what": "The human analyses and a separate controlled bench cohort quantify how much disagreement survives every one-to-one reassignment of the same readings. The bench analysis also measures agreement among four simultaneously exposed sensors.",
+    "what": "Two human cohorts, a single-donor record and a controlled bench cohort quantify how much disagreement survives one-to-one reassignment of the same paired glucose values.",
     "why_it_matters": "The bounds separate the role of time matching from differences in the observed glucose distributions.",
     "honest_size": "brick",
-    "honest_size_reason": "The inference uses a sharp, reproducible bound, one independent human case and two groups of bench sensors. The repeated bench days share hardware.",
-    "if_scaled": "A separate paired human cohort with sensor identifiers and native timestamps would support a population comparison.",
-    "limits": "The human external overlap is one donor with unverified hardware independence. The bench result concerns eight sensors of one model and lot, tested in two groups. Neither supports an independent human cohort fraction or clinical accuracy."
+    "honest_size_reason": "The independent human cohort uses a different device and training design. The assignment result is sharp on the observed support. An independently written solver reproduces all costs and both interpretations of the source labels.",
+    "if_scaled": "Additional harmonized cohorts wearing independently calibrated monitors, with separately timestamped native streams, could separate device choice and common-time alignment from between-cohort differences.",
+    "limits": "Arm and wrist share one released time coordinate. Earlier arm readings trained the wrist model. One participant has conflicting labels. Six returned for repeat testing. The bench has one lot. Nightscout has one donor with unverified hardware. The human pairs lack a separate clinical reference."
   }
 }

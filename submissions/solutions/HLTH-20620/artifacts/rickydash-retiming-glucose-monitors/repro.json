@@ -12,7 +12,7 @@
     "hardware": "CPU"
   },
   "random_seed": 20261202,
-  "deterministic_notes": "All cohort joins, sorting and quality filters are deterministic. Participant-bootstrap intervals use a fixed NumPy seed. The separate sensitivity script adds explicitly exploratory cross-day and range-filter analyses. The independent public-record check uses its own pinned environment. From openhumans/ run python audit.py and python verify_sql.py as documented in that directory. Its dataset hash fingerprints the public compressed archive set. The controlled bench comparison uses the pinned environment in bench-7297/. From that directory run python analyze_bench.py and python verify_bench.py. Its exact decimal sums use a fixed 120-second primary time tolerance.",
+  "deterministic_notes": "All cohort joins, sorting and quality filters are deterministic. Participant-bootstrap intervals use a fixed NumPy seed. The separate sensitivity script adds explicitly exploratory cross-day and range-filter analyses. The independent public-record check uses its own pinned environment. From openhumans/ run python audit.py and python verify_sql.py as documented in that directory. Its dataset hash fingerprints the public compressed archive set. The controlled bench comparison uses the pinned environment in bench-7297/. From that directory run python analyze_bench.py and python verify_bench.py. Its exact decimal sums use a fixed 120-second primary time tolerance. The independent human arm–wrist cohort uses the pinned environment, source URL and exact commands in adaptive-74531/README.md. The second parser checks every minimum with empirical cumulative counts and a general assignment solver.",
   "datasets": [
     {
       "name": "CGMacros source archive (Gutierrez-Osuna, Kerr, Mortazavi and Das)",
@@ -34,12 +34,47 @@
       "sha256": "0d819f0d57c67381803a3f8237f74b1a082d7c43803d2f9ce562cc2b907cdac4",
       "version": "Published 19 November 2026",
       "license": "Creative Commons Attribution 4.0"
+    },
+    {
+      "name": "Yao et al., Adaptive personalization for wearable non-invasive continuous glucose sensors, figure source data",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-74531-w/MediaObjects/41467_2026_74531_MOESM4_ESM.xlsx",
+      "sha256": "74983a276866d59c88297fb2464b5b960355300641ea58fd17a3daafd43dd9c6",
+      "version": "Source Data for Nature Communications publication of 28 September 2026, Figures 5a–d and 6a/f/g",
+      "license": "Article license CC BY-NC-ND 4.0. Public workbook linked. Only aggregates redistributed."
     }
   ],
   "files": [
     {
       "path": "README.md",
-      "sha256": "2bbed9f2ee27581750eb662fb3de5e972e156c75ade358225d40fceb358bc002"
+      "sha256": "658b7c13e9bc9eb1fa0fe12a563fcd10f8d4081dfcdcce9cdfb244ca8b2f7af7"
+    },
+    {
+      "path": "adaptive-74531/README.md",
+      "sha256": "f76b0f6f015618c8f04acbd0ed76dce444b376b3262e5ed49d64f4348c90fb51"
+    },
+    {
+      "path": "adaptive-74531/analyze.py",
+      "sha256": "70499a8ab1b65d9fee19589f0b5abfff0c3ad052c7848dd49558016e58ffa8c2"
+    },
+    {
+      "path": "adaptive-74531/protocol.md",
+      "sha256": "c683649e70212a4cfc0e3430a1917aa9ad081d4e6f3173f935e4f9655e581205"
+    },
+    {
+      "path": "adaptive-74531/requirements.txt",
+      "sha256": "40689ce4f964696bcbb61154a558938246879facab928446ca4d0895b4a6ef0a"
+    },
+    {
+      "path": "adaptive-74531/results.json",
+      "sha256": "7e2b2685fae6f92c47373f71a966fb31ffd487ad8951e2495638a2f8ad805176"
+    },
+    {
+      "path": "adaptive-74531/verification.json",
+      "sha256": "04f6e796ba07a4737ded836ba111144e929750faac83a6e016bbe8925050edbf"
+    },
+    {
+      "path": "adaptive-74531/verify.py",
+      "sha256": "22d50a3d990a3088a70c5ab9e548ed8a0192f661b8454330b831fe02cd043943"
     },
     {
       "path": "agreement.png",
@@ -190,6 +225,26 @@
       "metric": "Proportion of pooled pairwise cost remaining in the first bench group on its repeat day, rounded to six decimals",
       "value": 0.995908,
       "output_file": "bench-7297/results.json"
+    },
+    {
+      "metric": "Independent arm–wrist first-round paired test readings",
+      "value": 2871,
+      "output_file": "adaptive-74531/results.json"
+    },
+    {
+      "metric": "First-round personalized fraction remaining under time-series labels",
+      "value": 0.684627489,
+      "output_file": "adaptive-74531/results.json"
+    },
+    {
+      "metric": "First-round personalized fraction remaining under scatter and error labels",
+      "value": 0.556335856,
+      "output_file": "adaptive-74531/results.json"
+    },
+    {
+      "metric": "Repeat-round personalized fraction remaining",
+      "value": 0.654170375,
+      "output_file": "adaptive-74531/results.json"
     }
   ]
 }
