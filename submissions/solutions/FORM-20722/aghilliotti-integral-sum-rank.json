@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20722",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib 4.36.0",
+    "Python 3"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Answers Ye and Wang, p. 4 Problems 1 and 2. A graph admits distinct integral sum labels exactly when some edge-witness choice makes each collision and nonedge form increase the rational edge-row rank.",
+  "proof_file": "artifacts/aghilliotti-integral-sum-rank/IntegralSum.lean",
+  "artifact_file": "artifacts/aghilliotti-integral-sum-rank/verify.py",
+  "payload": {
+    "theorem": "For a finite simple graph, choose one sum-witness vertex per edge and form the matrix with rows x_u+x_v−x_w for those choices. The graph admits an integral sum labelling if and only if some matrix gives a strict rank increase when any one collision row or any distinct nonedge sum row is appended.",
+    "scope": "Lean verifies the complete row-span criterion over all finite loopless graphs, including the passage from rational to integral labels. Gaussian elimination across finitely many choices gives an exact recognition procedure. The written companion improves the separate minimum-isolate label-size bound and is supplementary.",
+    "prior_work": "Kratochvíl et al. (2017), Theorem 3.2, use finite hyperplane avoidance for positive exclusive labelling. The 2001 Kratochvíl–Miller–Nguyen positive-sum label bound is credited, together with its linear-constraint and Cramer method. The criterion here addresses signed integral sum graphs with all witnesses already among graph vertices."
+  },
+  "references": [
+    "https://doi.org/10.18642/ijamml_7100122153",
+    "https://home.zcu.cz/~ryjacek/publications/files/093a.pdf#page=13",
+    "https://doi.org/10.1007/s00224-023-10130-2",
+    "https://scale.iti.kit.edu/_media/resources/theses/bachelor_thesis_matthew_akram.pdf#page=48"
+  ]
+}
