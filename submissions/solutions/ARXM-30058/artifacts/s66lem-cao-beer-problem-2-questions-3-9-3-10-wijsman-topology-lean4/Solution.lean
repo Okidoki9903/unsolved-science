@@ -2446,7 +2446,14 @@ fixed-metric Problem 3.1 cannot use single-metric strong Choquet by Cao's Exampl
 theorem beer_problem_2 {X : Type u} [t : TopologicalSpace X] [MetrizableSpace X] :
     IsCompletelyMetrizableSpace X ↔ ∀ m : MetricSpace X, IsCompatibleMetric t m →
       @IsStronglyChoquet (@NonemptyClosed X t) (wijsmanTopology t m) :=
-  (question_3_10 (X := X)).out 2 1
+  ⟨fun h m hm => @IsStronglyAlphaFavorable.isStronglyChoquet _ (wijsmanTopology t m)
+      (have := h; question_3_9 m hm),
+    fun h => by
+      obtain ⟨m, hm⟩ := exists_compatible_metric (X := X)
+      unfold IsCompatibleMetric at hm
+      subst hm
+      let _ : MetricSpace X := m
+      exact completelyMetrizable_of_wijsman_core h⟩
 
 /-- Core of Theorem 3, for a fixed compatible metric. -/
 theorem baireSpace_of_wijsman_core {X : Type u} [mX : MetricSpace X]
