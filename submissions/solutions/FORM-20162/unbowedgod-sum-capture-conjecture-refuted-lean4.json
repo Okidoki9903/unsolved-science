@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20162",
+  "contribution_type": "solution",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Refutes the first half of the Mennink–Preneel sum-capture conjecture, the open question in Sect. 5 of the source survey (exact form: Conjecture 5.3.2 of Mennink's thesis), recorded as open by Steinberger in arXiv:1309.5582. For q = 2^⌊(n−1)/2⌋ < 2^(n/2), every constant d and all large n, every set Z of q vectors in Z_2^n has β > d·q·log2 q. Hence Pr(β > d·q·log q) is 1 for random q-subsets and at least 1/2 for independent draws. Lean proves the full statement: any such Z has at least Ck points in a k-dimensional subspace (q = 2^k, any C, large k). Scope: the q^(3/2) half, polylog bounds, fixed α < 1/2 and the survey's other open problems are not addressed.",
+  "artifact_file": "artifacts/unbowedgod-sum-capture-conjecture-refuted-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-sum-capture-conjecture-refuted-lean4/SumCapture.lean",
+  "references": [
+    "https://doi.org/10.1007/s10623-015-0096-0",
+    "https://www.cs.ru.nl/~bmennink/pubs/15dcc.pdf",
+    "https://www.cs.ru.nl/~bmennink/pubs/13thesis.pdf",
+    "https://arxiv.org/abs/1309.5582"
+  ],
+  "payload": {
+    "source_question": "Andreeva, Mennink, Preneel (2015), Sect. 5, Sum-Capture Problem; exact statement: Mennink thesis (2013), Conjecture 5.3.2, first claim.",
+    "answer": "False. Witness sequence q(0) = 0, q(n) = 2^floor((n-1)/2) for n >= 1; the failure is deterministic over Z.",
+    "theorems": [
+      "SumCapture.not_conjectureSubset",
+      "SumCapture.not_conjectureIID",
+      "SumCapture.every_set_badQ",
+      "SumCapture.dense_subspace",
+      "SumCapture.steinberger_endpoint"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20162/artifacts/unbowedgod-sum-capture-conjecture-refuted-lean4/SumCapture.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
