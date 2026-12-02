@@ -424,8 +424,11 @@ theorem tower_limit_regular {S : ℕ → IntermediateField F M} (hS : Monotone S
     exact (tensor_inclusion_trans _ _ E a).trans ha
   have hb' : φ b' = y := by
     exact (tensor_inclusion_trans _ _ E b).trans hb
-  have hinj : Function.Injective φ :=
-    TensorProduct.map_injective_of_flat_flat
+  have hinj : Function.Injective φ := by
+    haveI : Module.Flat F E := Module.Flat.of_free
+    haveI : Module.Flat F (S n) := Module.Flat.of_free
+    haveI : Module.Flat F (iSup S : IntermediateField F M) := Module.Flat.of_free
+    exact TensorProduct.map_injective_of_flat_flat
       (IntermediateField.inclusion (le_iSup S n)).toLinearMap LinearMap.id
       (IntermediateField.inclusion (le_iSup S n)).injective Function.injective_id
   have hzero : a' * b' = 0 := hinj (by rw [map_mul, map_zero, ha', hb', hxy])
