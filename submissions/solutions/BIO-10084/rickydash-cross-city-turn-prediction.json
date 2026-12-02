@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10084",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "Across 99,784 eligible windows in 24 free flights, earlier companion motion improves two-second-gap direction predictions beyond focal history and flock geometry. All Oxford flights are held out from Budapest training and vice versa.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "proof_file": "artifacts/rickydash-cross-city-turn-prediction/repro.json",
+  "reduction": {
+    "target": "For the rapid-coordination part of BIO-10084, quantify how much companion motion adds to predictions of later pigeon turns on a different site and flock.",
+    "argument": "Mean angular error fell from 26.92 to 24.92 degrees in 15 Oxford flights and from 19.86 to 18.79 in nine Budapest flights, improving 23/24. Four-second gains persisted. A within-bird time shift removed the primary gain on average. Separate QR and angular implementations reproduce all 240 scores. Source preprocessing precludes a real-time sensory latency inference, and common drivers remain plausible."
+  },
+  "references": [
+    "https://doi.org/10.1038/nature08891",
+    "https://doi.org/10.1073/pnas.1305552110",
+    "https://doi.org/10.1371/journal.pone.0140558",
+    "https://coordinatedflock.elte.hu/"
+  ]
+}
