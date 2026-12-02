@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20108",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "A zero count constrains the fraction of outsider submissions that would survive content review. In a constructed example with 3,000 submissions, zero survivors rules out a true prevalence of one valuable submission per thousand at the 5% level if review sensitivity is 100%. At 50% sensitivity, the same count leaves that prevalence compatible with the test.",
+  "reduction": {
+    "target": "What zero survivors can establish about valuable outsider submissions",
+    "argument": "Assume n independent draws from a representative population of outsider submissions, a true valuable-work prevalence p, and a review process that advances valuable work with probability s and never advances other work. Then the expected survivor count is nps and the probability of zero survivors is (1−ps)^n. After observing zero, the one-sided 95% upper bound on ps is 1−0.05^(1/n), approximately 3/n. In two constructed scenarios, fix n = 3,000 and test whether p is at least 1/1,000 at the 5% level. At p = 1/1,000 and s = 1/2, the probability of zero survivors is 0.9995^3000 ≈ 0.223, so the test leaves that prevalence in play. At the same prevalence and s = 1, the probability is 0.999^3000 ≈ 0.0497, so the test rejects that prevalence and higher values under the model. The exact minimum sample sizes for those two sensitivity assumptions are 5,990 and 2,995, respectively."
+  },
+  "artifact_file": "artifacts/davegoldblatt-zero-survivor-falsifier-sample-size/README.md",
+  "references": [
+    "https://doi.org/10.5281/zenodo.20195363",
+    "https://zenodo.org/records/20195364/files/!manuscript.pdf"
+  ],
+  "payload": {
+    "scope": "The prevalence threshold, confidence level, and sensitivities are illustrative assumptions. Applying the calculation requires evidence about sample representativeness and review sensitivity on outsider work. Establishing what the credential gate excluded also requires evidence about its decisions."
+  }
+}

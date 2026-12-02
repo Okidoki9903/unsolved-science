@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20525",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "With zero hits in 500,000 and 100 million independent draws, the one-sided 95% upper confidence bounds on the respective simulation hit probabilities are about 6 × 10⁻⁶ and 3 × 10⁻⁸. At either reported cutoff, a zero-hit run has about a 37% probability.",
+  "reduction": {
+    "target": "Zero-hit Monte Carlo runs give 95% confidence bounds about three times the reported cutoffs",
+    "argument": "For n independent draws under a fixed hit rule with hit probability q, the expected hit count is nq and the probability of zero hits is (1 − q)^n. Each reported cutoff equals 1/n, so at either cutoff one hit is expected and the probability of zero hits is approximately e⁻¹ = 0.368. Solving (1 − q)^n = 0.05 gives the exact one-sided 95% upper confidence bound, 1 − 0.05^(1/n). It is approximately 5.991 × 10⁻⁶ for 500,000 draws and 2.996 × 10⁻⁸ for 100 million draws. A Monte Carlo rank-test p-value is a different quantity. If the observed statistic and simulated statistics are exchangeable under the null and none of the simulations is at least as extreme, that p-value is 1/(n + 1)."
+  },
+  "artifact_file": "artifacts/davegoldblatt-cgt-zero-hit-monte-carlo-bounds/README.md",
+  "references": [
+    "https://doi.org/10.5281/zenodo.20528227",
+    "https://zenodo.org/records/20528228/files/Paper_32_Survey_Open_Questions.pdf"
+  ],
+  "payload": {
+    "scope": "The bounds apply to the hit probability under each reported simulation procedure, assuming independent draws and a fixed hit rule. The excerpts leave open whether the simulations reproduced the full formula search or met the conditions for a rank test."
+  }
+}

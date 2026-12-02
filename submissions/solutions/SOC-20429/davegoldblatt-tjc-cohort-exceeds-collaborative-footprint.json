@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20429",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "The authors report honors professionals from 14 institutions and describe a planned Justice Challenge cohort drawing students from 22 institutions. At least eight of the planned sending institutions, or about 36.4%, fall outside the set of 14 institutions described in the paper.",
+  "reduction": {
+    "target": "The planned Justice Challenge cohort includes at least eight institutions beyond the 14 described in the Collaborative",
+    "argument": "At most 14 of the 22 planned sending institutions can overlap with the set of 14 institutions described in the abstract. At least 22 − 14 = 8 therefore fall outside that set, a minimum share of 8/22 = 4/11, or about 36.4%."
+  },
+  "artifact_file": "artifacts/davegoldblatt-tjc-cohort-exceeds-collaborative-footprint/README.md",
+  "references": [
+    "https://doi.org/10.31378/jehc.187",
+    "https://www.jehc.eu/index.php/jehc/article/download/187/153"
+  ],
+  "payload": {
+    "scope": "The bound applies to institutions in the announced cohort plan relative to the 14 institutions described in the paper. Actual enrollment and the exact overlap require roster data. The pilot's seven-institution figure combines student and judge representation, so it cannot establish the number of institutions represented by pilot students."
+  }
+}
