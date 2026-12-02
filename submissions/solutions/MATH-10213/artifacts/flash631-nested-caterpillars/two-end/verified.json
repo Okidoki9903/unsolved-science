@@ -1,0 +1,123 @@
+{
+  "z3Version": "4.13.3",
+  "checks": [
+    {
+      "check": "First two integer proofs and literals",
+      "command": "python -I -B first_two_proofs.py",
+      "wallSeconds": 5.282,
+      "result": "UNSAT 1 0 0\nUNSAT 1 0 1\nUNSAT 1 1 0\nUNSAT 1 1 1\nUNSAT 2 0 1\nUNSAT 2 1 0\nliteral controls by (residue, unit turn) {(1, 0): 5646, (1, 1): 1, (2, 0): 2953}"
+    },
+    {
+      "check": "Order 4m proof",
+      "command": "python -I -B zero_fast.py",
+      "wallSeconds": 3.566,
+      "result": "0 0 unsat \n0 1 unsat \n1 0 unsat \n1 1 unsat"
+    },
+    {
+      "check": "Large hooked orders",
+      "command": "python -I -B hooked_three_fast.py",
+      "wallSeconds": 3.984,
+      "result": "0 2 unsat \n1 0 unsat \n1 1 unsat \n1 2 unsat"
+    },
+    {
+      "check": "Opposite run parities",
+      "command": "python -I -B direct_three.py --min 16",
+      "wallSeconds": 3.538,
+      "result": "0 1 unsat \n1 0 unsat"
+    },
+    {
+      "check": "Equal run parities",
+      "command": "python -I -B direct_three.py --equal --min 16",
+      "wallSeconds": 4.374,
+      "result": "0 0 unsat \n1 1 unsat"
+    },
+    {
+      "check": "Small orders",
+      "command": "python -I -B -O small_check.py",
+      "wallSeconds": 1.021,
+      "result": "{\"smallLiteral\": 7, \"finiteCases\": 2135, \"maximumOrder\": 32, \"orders\": {\"5\": 1, \"6\": 2, \"7\": 4, \"8\": 6, \"9\": 9, \"10\": 12, \"11\": 16, \"12\": 20, \"13\": 25, \"14\": 30, \"15\": 36, \"16\": 42, \"17\": 49, \"18\": 56, \"19\": 64, \"20\": 72, \"21\": 81, \"22\": 90, \"23\": 100, \"24\": 110, \"25\": 121, \"26\": 132, \"27\": 144, \"28\": 156, \"29\": 169, \"30\": 182, \"31\": 196, \"32\": 210}}"
+    },
+    {
+      "check": "Ordinary literal replay",
+      "command": "python -I -B -O zero_literal.py",
+      "wallSeconds": 3.092,
+      "result": "{'reversed Skolem': 4348, 'original Skolem with switches': 1194, 'terminal repeat': 17, 'Davies': 1} unresolved first 20 []"
+    },
+    {
+      "check": "Hooked startup and endpoint check",
+      "command": "python -I -B -O generic_literal.py",
+      "wallSeconds": 41.76,
+      "result": "28 exact formula inventories and 42 endpoint/rail/special-mark models agree\nthird-residue literal geometries 3936 {'shifted O': 3759, 'shifted neighbor': 70, 'shifted Bang': 85, 'direct O': 22}"
+    },
+    {
+      "check": "Arbitrary order 4m+1 integer proof",
+      "command": "python -I -B arbitrary_one_symbolic.py",
+      "wallSeconds": 33.274,
+      "result": "0 0 unsat \n0 1 unsat \n1 0 unsat \n1 1 unsat"
+    },
+    {
+      "check": "Arbitrary order 4m+1 literal replay",
+      "command": "python -I -B -O arbitrary_one_literal.py",
+      "wallSeconds": 37.501,
+      "result": "prefix cases 64 literal graphs 5228 {0: 5175, 1: 33, 'small named pairing': 19, 'small extra pairing': 1}"
+    },
+    {
+      "check": "Arbitrary order 4m+2 integer proof",
+      "command": "python -I -B arbitrary_two_symbolic.py",
+      "wallSeconds": 11.869,
+      "result": "32 unrestricted parity and center regions UNSAT"
+    },
+    {
+      "check": "Arbitrary order 4m+2 literal replay",
+      "command": "python -I -B -O arbitrary_two_literal.py",
+      "wallSeconds": 20.021,
+      "result": "small [1, 38, 215, 700, 1725]\nliteral/symbolic {'labeled': 312, 'rejected': 72}"
+    },
+    {
+      "check": "Final hooked rules",
+      "command": "python -I -B -O third_literal.py",
+      "wallSeconds": 11.252,
+      "result": "9684 {'shifted Bang': 1189, 'shifted O': 8354, 'direct O with H high': 74, 'direct O with H low': 67} first repaired [16, 4, 30]"
+    }
+  ],
+  "Sha256": {
+    "ARBITRARY-ONE.md": "4874c5008d770cff6c7b330b51e8cec6b5dcfc167d3589052f3e5c10a96b4a05",
+    "ARBITRARY-TWO.md": "4e0accdb09fa42493ab56cfee76cd8626b6a1c57e99dfd8863f18f6b2ec61a10",
+    "OTHER-RANGES.md": "daf8192f1d36448c6940243a9f9bd5f05e65bfdecfc848dec5207e6480303ec3",
+    "README.md": "de48d7e5138de4cad725f9ce0a827c3df89d9e5b0763e63aefbf5933d8b0eb9a",
+    "THREE-ROTATION.md": "a2c7ae1a8a9e1be1e865526fdbc16da3680f8b6883d2a1004925271c398d706f",
+    "ZERO-ROTATION.md": "88b86b550d29a480877e119593e69089d60dcee10a5c1c0dfda67096ec1ea694",
+    "arbitrary-nine.json": "9249403f7add46720c92fa2e42fab30fc0159abb55e1860e30a28aa370f8f691",
+    "arbitrary_one_literal.py": "b2033ec610c97bcf6c5fa887818c951661dd3358b0c37cf7da23ea533e3b919e",
+    "arbitrary_one_symbolic.py": "31cbaa13b86bcf74661836f43995d0371464c5c3cb1eed68d7f8ee9110c8c6cb",
+    "arbitrary_two_literal.py": "79cef154b3746ad024a2cfd93a9398522fb5228042661f3bf4d3352e901865d4",
+    "arbitrary_two_symbolic.py": "e44e8cc2938c8627f81653d35e6b013589f6a6c18705e4600c034b3d2a7d4b3f",
+    "direct_three.py": "03dad156621e7e2162253af97ca89f1b2be7e0242a31fb721cef23209c9e0f98",
+    "first_two_proofs.py": "60082396b1189595a349f213e23ca4ac232ca518b29a7cd31fd6a300f6ffb716",
+    "general_symbolic.py": "be4541a1dbdcbf76c542feb7c9554454d295d45992fe6b0821b9330561b86ffb",
+    "generic_literal.py": "42eb450c34bcb3727928cbed5ebed145e98cfed9b564913221c6bbb71a23ae43",
+    "hlow-witness.json": "a60b003d862af1a0e4f33dc30f97591fb73fb247a4f01c57e3c4236046ec0de7",
+    "hooked_three_fast.py": "f5fe878691f743c02aabcb421885d8a5e2bac437c7fa4774fbb35bd71dd47315",
+    "hooked_two_symbolic.py": "4db83a5f30f93eb728bc03991e6409d20dafa4a77244d6d66780692c7404b769",
+    "ordinary_symbolic.py": "96aa8cfac6a6022bbedfd3735d77ce9a85417a774f25106739131bbd79de0e6a",
+    "portfolio.py": "67008fd969d421d03c50c70e6dec3991829b63ced5c72591cc61420a3da81b90",
+    "profiles.py": "195f3987c2f6769943a38e126e2582968e61a150a35335a2161ce1d13801995d",
+    "repeat_exact.py": "bb64f854d804d8fc62d1f17f38c0704785689259eb03fb14caf1104281f50687",
+    "small.json": "eee23f66fb9cc898236c062cdbc5e1de60ff1f78f9c6896c92ac25e4601536bd",
+    "small_check.py": "ca17f5214c605da098f20124612a64517529ed17d7993758affa0ba75a8768e1",
+    "third_literal.py": "2ec316875cd763657b1c066fe942acf07ee8972981a3cb12e3fc2d38a123d760",
+    "verify_all.py": "608164f81ec67ebf30f5990466a24614dbcb07c53680521861118a435f9ca6b4",
+    "zero_fast.py": "eaa96cc55f21a01e4cbe162a5e3affa17cc5f177ebf0f4a48368a059e2048b18",
+    "zero_literal.py": "b9b0374aab963860426477edc464d230061df73fb1b23180078855444a72aaa2",
+    "../density/path_density.py": "d84703426381e0fc87513c4cdde423b29cdd163034d669a0b4cd667e9c5acf4d",
+    "../density/density_one_two.py": "c7e3e0f34183cd9e85558fd87fead00d65b91e222b9b29d915ba9e77d5174318",
+    "../density/okee2.py": "4a0d6a8e20bdde45caf795e501b0e4eb7d26182e4d15a06c59090729a064f3bb",
+    "../density/density_one_three.py": "bdec26623c4938722c5a57db6bcc33388ab110bb649d7d2676f2940a6ebbee4d",
+    "../prescribed/prescribed_one.py": "653623489c42d5203f760803fdc23df9cc1aaedce1b056e0ef175e8f93e8aa32",
+    "../alternating/alternating_davies.py": "c6f258c42ee985ff89181702de5761dcf2254cb4efbb795b126c48b9b7be41aa",
+    "../alternating/alternating_repeat.py": "abce5f17cd515b7ae265f23e3619594b8ba6da6c27b58ecc29e6bf378a00fa9f",
+    "../alternating/alternating_zero.py": "fce43160a5e2880e23e5c685e193959a9e31b415b8cdf08d8c2cf37e47ceab06",
+    "../alternating/alternating_joints.py": "160d0c256247e7304a54492661bd4808d1823bec12a4fae06c7135fe7def3bc8",
+    "../joints/two_joint_zero.py": "7c75f397648fd4c1c461b73003bfb8af8a55c492ff08c66c35e882a4f2e932ad"
+  }
+}

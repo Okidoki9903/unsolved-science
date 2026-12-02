@@ -12,6 +12,8 @@ At every order $4m$ all cut-path shapes of maximum degree six work. The result a
 
 At order $4s-1$ the same two pairings cover every distribution of $k$ joint pendants when $3k<4s-34$, and every cut-path shape of maximum degree six, at every such order. [Finite degree-six check](degree-six/README.md) [Deterministic bounds](LINEAR-AND-DEGREE.md)
 
+The fraction can also be bounded when the entire multiset of cut-vertex degrees is prescribed. The bound depends on the largest run length and on how many runs have length at least two. Near a common run length, every permutation is covered at sufficiently large orders. [Prescribed-degree bounds](prescribed-degrees/README.md)
+
 ## The underlying counting measure
 
 Read the cut vertices in path order and write their degrees as $2(1+\ell_i)$. Every composition of $n-1$ into positive parts $\ell_i$ occurs. Join consecutive vertices by one triangle and complete their prescribed incidences with bare triangles. A joint with two adjacent cut vertices receives $\ell_i-1$ bare triangles, an end joint receives $\ell_i$, and a sole joint receives $1+\ell_i$. No triangle contains three cut vertices because these would induce a cycle. These facts also show that two of these cacti are isomorphic exactly when their compositions agree up to reversal.
