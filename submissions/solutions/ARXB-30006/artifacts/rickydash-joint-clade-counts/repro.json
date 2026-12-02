@@ -4,7 +4,7 @@
   "title": "Joint clade-size count laws and limiting covariances for critical beta-splitting phylogenies",
   "entrypoint": {
     "script": "finite.py",
-    "command": "python finite.py replay && python certify.py replay && python growing_counts.py replay/growing-counts.json && python verify_growing_counts.py replay/growing-counts.json > replay/growing-verification.json"
+    "command": "python finite.py replay && python certify.py replay && python growing_counts.py replay/growing-counts.json && python verify_growing_counts.py replay/growing-counts.json > replay/growing-verification.json && python size_spectrum.py replay/size-spectrum.json && python verify_size_spectrum.py replay/size-spectrum.json > replay/size-spectrum-verification.json"
   },
   "environment": {
     "python": "3.11.3",
@@ -12,7 +12,7 @@
     "hardware": "CPU"
   },
   "random_seed": 0,
-  "deterministic_notes": "No stochastic sampling. Finite joint distributions use exact rational arithmetic. The series uses FLINT/Arb certified real balls at 128 bits with an analytic remainder. Lean and Mathlib v4.36.0 check selected lemmas. The growing-coordinate calculations use FLINT/Arb with 160 and 256 bits, an independent moment recursion, and exact rational joint probability tables.",
+  "deterministic_notes": "No stochastic sampling. Finite joint distributions use exact rational arithmetic. The series uses FLINT/Arb certified real balls at 128 bits with an analytic remainder. Lean and Mathlib v4.36.0 check selected lemmas. The growing-coordinate calculations use FLINT/Arb with 160 and 256 bits, an independent moment recursion, and exact rational joint probability tables. The size-diversity calculation uses 176-bit Arb probability polynomials, 1024-bit marked-subset inversion and independent rational tree enumeration.",
   "datasets": [
     {
       "name": "Published mathematical specification only; the reproduction requires no empirical datasets",
@@ -29,7 +29,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "66d0e0e93c1d7368ed6c0b2dc74aca343a2ede8a34d5519d981f0e7388c220f4"
+      "sha256": "d5d6ed16ba8658b4dd749425a70e877511b77b97e267d0a539f0400338f20331"
+    },
+    {
+      "path": "SizeSpectrum.lean",
+      "sha256": "341a988948ae49ce7d5d58570ba44c92666bcaa53a023e12b15ec803947bcbcb"
     },
     {
       "path": "certify.py",
@@ -49,7 +53,7 @@
     },
     {
       "path": "proof.md",
-      "sha256": "1c2f8426a7e545fcf07fda8bb3210a0a3806b1c3f356c76ce12a7126a2027c32"
+      "sha256": "78f9bf4c226fb23bd570a09140b107fe2ef05da06e56eff8a59c7367adc09a01"
     },
     {
       "path": "requirements.txt",
@@ -76,8 +80,28 @@
       "sha256": "60cf27cd4de8c58b8791c14b50d5a742ff6c63b97d59c08f40d5550bae12c1d1"
     },
     {
+      "path": "results/size-spectrum-verification.json",
+      "sha256": "72ab56a8b4020038fb2c058b5898ff016267c06d48973ba27bf6b80845dc8e06"
+    },
+    {
+      "path": "results/size-spectrum.json",
+      "sha256": "eaba9f09482b522e4d64ec4ae2ccda1774c8a7f967c11f7638beee4833cd227a"
+    },
+    {
+      "path": "size-spectrum.md",
+      "sha256": "d211482616ae44f86a92ac0e819e2c05014511f91954e46ae2d317d25419779f"
+    },
+    {
+      "path": "size_spectrum.py",
+      "sha256": "c777dd2040aac99f2b30739df5ca1aa737ca5e31b2efc9d6860d48de11247967"
+    },
+    {
       "path": "verify_growing_counts.py",
       "sha256": "0a6c4ce5ae10dddee80d90c7c97bdfb9fb5278f45f0bc6c39c6444634c3977f9"
+    },
+    {
+      "path": "verify_size_spectrum.py",
+      "sha256": "a21625c8960e01c98366b9ca5d7baf7a64d7b51f8938a93e3a51e5ff353a3941"
     }
   ],
   "claimed_results": [
@@ -110,6 +134,16 @@
       "metric": "Exact small joint-profile projections checked",
       "value": 84,
       "output_file": "results/growing-verification.json"
+    },
+    {
+      "metric": "Independently certified finite multiplicity histogram cells",
+      "value": 240,
+      "output_file": "results/size-spectrum-verification.json"
+    },
+    {
+      "metric": "Enumerated unordered shapes in the three small diversity checks",
+      "value": 1009,
+      "output_file": "results/size-spectrum-verification.json"
     }
   ]
 }

@@ -102,3 +102,5 @@ The program encloses all smaller errors and verifies $-1<e_s(k)<3.1$. When $j>65
 The Lean file checks the geometric-survival bound, finite harmonic summation by parts, and the characterization of deterministic split scores. The martingale limit theorem and the assembly of the infinite-dimensional argument are proved in the text above. Exact enumeration separately verifies (1) and (2) through 13 leaves. [Finite checks](results/exact-checks.json)
 
 A companion calculation treats distinct clade sizes that grow with the tree. It gives their joint laws on the scale of their own means and variances. [Growing-size count theorem and proof](./growing-counts.md)
+
+The number of different sizes present in one tree grows as $\sqrt{3n\log n/\pi}$. Half of the represented sizes occur once in the limit. A global frequency law also determines the transition for powers of these multiplicities. [Size diversity, finite spectra and proof](./size-spectrum.md)

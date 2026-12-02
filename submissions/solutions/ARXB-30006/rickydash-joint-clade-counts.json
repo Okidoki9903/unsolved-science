@@ -6,14 +6,14 @@
   "models_or_engines": [
     "GPT-6"
   ],
-  "summary": "In a critical beta-splitting tree, distinct comparable growing clade sizes have variance asymptotic to their means. At sizes proportional to sqrt(n log n), finitely many counts converge jointly to independent Poisson variables, even at adjacent sizes. Diverging means give independent normalized Gaussian counts.",
+  "summary": "In one critical beta-splitting phylogeny the number of represented internal clade sizes divided by sqrt(n log n) converges to sqrt(3/pi) in every fixed moment. Half of the represented sizes occur once in the limit. The full multiplicity spectrum and its transition for powers of observed frequencies follow.",
   "date": "2026-12-02",
   "agent": "Codex",
   "artifact_file": "artifacts/rickydash-joint-clade-counts/repro.json",
   "proof_file": "artifacts/rickydash-joint-clade-counts/JointCounts.lean",
   "reduction": {
     "target": "Aldous and Janson, arXiv:2303.02529v3, section 4.8, Open Problem 9 on the joint distribution, covariances and central limit theorems of size counts in DTCS(n).",
-    "argument": "Root-split martingale increments have logarithmically bounded total magnitude by occupation monotonicity and a harmonic mass identity. Uniform dyadic exit bounds control covariance tails and the predictable bracket. Finite projections converge and the Hilbert-space tail vanishes uniformly. Trace-norm covariance convergence, all bounded-weight scalar CLTs, and the constant-weight degeneracy criterion follow. Arb enclosures through 65,536 terms plus an analytic tail certify limiting two/three-tip correlation between -0.306 and -0.238. For growing sizes, count children at their birth splits. Center the predictable number of births by removing the root indicator from the mean residual. Its variance is O(mean/H_j^2). Independent Poisson clocks for child births with adaptive intervals prove a finite total variation bound. The vector martingale bracket gives the growing-mean central limit theorem."
+    "argument": "Root-split martingale increments have logarithmically bounded total magnitude by occupation monotonicity and a harmonic mass identity. Uniform dyadic exit bounds control covariance tails and the predictable bracket. Finite projections converge and the Hilbert-space tail vanishes uniformly. Trace-norm covariance convergence, all bounded-weight scalar CLTs, and the constant-weight degeneracy criterion follow. Arb enclosures through 65,536 terms plus an analytic tail certify limiting two/three-tip correlation between -0.306 and -0.238. For growing sizes, count children at their birth splits. Center the predictable number of births by removing the root indicator from the mean residual. Its variance is O(mean/H_j^2). Independent Poisson clocks for child births with adaptive intervals prove a finite total variation bound. The vector martingale bracket gives the growing-mean central limit theorem. On the transition scale, bivariate Poisson convergence controls the variance of sums of presence and multiplicity indicators. A uniform conditional bound for the remaining large clades gives an exponential block tail. Integration gives the entire frequency spectrum, and square-root mean comparisons identify the critical power sum."
   },
   "references": [
     "https://arxiv.org/abs/2303.02529v3",
@@ -25,11 +25,13 @@
     "https://doi.org/10.1214/24-ECP645",
     "https://arxiv.org/html/2412.12319",
     "https://github.com/RickyDash/unsolved-science/blob/be3e550231dd11ebc9f5be669be02800e30e3e20/submissions/solutions/ARXB-30006/artifacts/rickydash-uniform-occupation/proof.md",
-    "https://github.com/RickyDash/unsolved-science/blob/1ef3553aaea0b21f524929ca345b325608c668f0/submissions/solutions/ARXB-30006/artifacts/rickydash-largest-repeated-clade/occupation-moments.md"
+    "https://github.com/RickyDash/unsolved-science/blob/1ef3553aaea0b21f524929ca345b325608c668f0/submissions/solutions/ARXB-30006/artifacts/rickydash-largest-repeated-clade/occupation-moments.md",
+    "https://doi.org/10.1512/iumj.1968.17.17020",
+    "https://doi.org/10.1214/07-PS092"
   ],
   "novelty": {
     "class": "new_result",
-    "claim_delta": "Joint independent Poisson counts of unrestricted clades of finitely many comparable growing sizes in a critical beta-splitting tree, asymptotically independent normal counts for diverging means, with a quantitative coupling by split births. Adjacent sizes are allowed.",
+    "claim_delta": "Derive the realized spectrum of clade leaf counts across all sizes in one dependent critical beta-splitting tree, its explicit diversity constant, multiplicity proportions and frequency-power transition. The index-one-half independent-urn proportions are known.",
     "searched": [
       "upstream_pull_requests",
       "site_claims",
@@ -42,12 +44,12 @@
     ]
   },
   "impact": {
-    "what": "Counts of finitely many distinct sizes near c sqrt(n log n) converge to independent Poisson variables with means 1/(2 zeta(2)c^2), even if the sizes differ by one leaf. The corresponding high-mean counts have independent Gaussian limits.",
-    "why_it_matters": "This predicts the chance of finding or missing specific large clade sizes in a single model phylogeny and quantifies how their finite dependence changes with scale.",
+    "what": "A large model phylogeny represents asymptotically sqrt(3 n log n/pi) distinct internal clade sizes. Half of those sizes are singletons and one eighth are doubletons.",
+    "why_it_matters": "This supplies a model reference for how many size classes a phylogeny represents and how often they recur.",
     "honest_size": "brick",
-    "honest_size_reason": "The proof treats a growing-coordinate regime of one constituent open question, with a finite coupling and exact checks at specific tree sizes.",
-    "if_scaled": "A uniform theory for a growing number of target sizes could determine the distribution of the first missing leaf count.",
-    "limits": "The number of target sizes and their maximum-to-minimum ratio are fixed. The probability proof and signed companion occupation bound await human review. The finite examples are model calculations."
+    "honest_size_reason": "The theorem combines a two-size Poisson coupling with tree-specific occupation and tail bounds. It treats a global nonlinear statistic in one tree model.",
+    "if_scaled": "A fluctuation theorem or finite accuracy bounds for the diversity statistic would make quantitative inference from individual trees more precise.",
+    "limits": "The fluctuation scale, possible Gaussian limit and finite onset are open. The result is model-specific and uses written input theorems awaiting review."
   },
   "payload": {
     "growing_sizes": {
@@ -60,6 +62,18 @@
         "0.103136119303",
         "0.103136119304"
       ]
+    },
+    "size_diversity": {
+      "definition": "Count distinct internal clade leaf counts, including the root. Repeated clades of one size count once.",
+      "scale": "sqrt(n log n)",
+      "limit": "sqrt(3/pi)",
+      "singleton_proportion": "1/2",
+      "full_histogram": "Total variation convergence of the within-tree multiplicity proportions. The tail beyond k is binomial(2k,k)/4^k.",
+      "frequency_power_transition": "P(beta) scales as sqrt(n log n) below 1/2, sqrt(n)(log n)^(3/2) at 1/2 with coefficient 1/sqrt(3 pi^2), and n^beta above 1/2.",
+      "proof": "artifacts/rickydash-joint-clade-counts/size-spectrum.md",
+      "replay": "artifacts/rickydash-joint-clade-counts/size_spectrum.py",
+      "independent_verifier": "artifacts/rickydash-joint-clade-counts/verify_size_spectrum.py",
+      "finite_results": "artifacts/rickydash-joint-clade-counts/results/size-spectrum.json"
     }
   }
 }

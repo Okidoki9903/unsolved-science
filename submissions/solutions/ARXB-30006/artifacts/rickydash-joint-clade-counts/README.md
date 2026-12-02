@@ -39,3 +39,5 @@ python certify.py replay
 ```
 
 With the catalog’s pinned Lean environment, compile JointCounts.lean using the repository’s Lean checker. [Exact enumeration receipt](results/exact-checks.json) · [Lean lemmas](JointCounts.lean)
+
+For counts at growing sizes and the number of distinct sizes present, the companion proofs include replay commands, finite distributions and their independent checks. [Growing-size counts](growing-counts.md) · [Size diversity and multiplicities](size-spectrum.md)
