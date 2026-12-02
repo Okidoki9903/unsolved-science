@@ -22,5 +22,39 @@
     "https://github.com/Okidoki9903/unsolved-science/pull/2160",
     "https://github.com/Okidoki9903/unsolved-science/pull/3754",
     "https://github.com/Okidoki9903/unsolved-science/pull/3756"
-  ]
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "For at most four cut vertices the reduction covers all triangle counts and all fan sizes, including four-cut cores in which the cut vertices branch or occupy one triangle.",
+    "searched": [
+      "Published triangular cactus and Skolem labeling papers",
+      "Catalog submissions and open pull requests",
+      "Online prior-art checker"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3794",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Every triangular cactus with at most four cut vertices has the labeling predicted by Rosa, for any number of triangles.",
+    "why_it_matters": "The restriction bounds the number of joints while allowing each joint to carry arbitrarily many triangles.",
+    "honest_size": "brick",
+    "honest_size_reason": "The proof covers three four-joint cores, their unbounded loads and the full remaining range below the uniform threshold.",
+    "if_scaled": "A construction for more branching cores could extend the argument to additional cut-vertex counts.",
+    "limits": "The cut-path cases overlap PR #3794. The general conjecture is open. Lean checks selected ingredients, with the finite range verified separately."
+  }
 }
