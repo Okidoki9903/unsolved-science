@@ -18,5 +18,51 @@
     "https://doi.org/10.1016/j.dam.2024.01.007",
     "https://github.com/Okidoki9903/unsolved-science/pull/3612",
     "https://github.com/Okidoki9903/unsolved-science/pull/1296"
-  ]
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The matching test gives a necessary condition for an empty-board reversal and yields a monotonicity criterion when deleting one vertex leaves a unique color partition. It builds on the unique-partition transfer method in PR #3612, which is credited in the proof.",
+    "searched": [
+      "Hollom 2024 paper",
+      "2026-12-02 web search",
+      "GitHub MATH-10206 PRs",
+      "prior_art.py online: partial; 429 and 404",
+      "local prior-art index absent"
+    ],
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2308.03528",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3612",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/1296",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3685",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3696",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Gives a matching test for a possible color-game counterexample.",
+    "why_it_matters": "The test identifies a condition a counterexample must meet and gives a safe class of graphs.",
+    "honest_size": "brick",
+    "honest_size_reason": "The criterion uses an earlier transfer method but leaves the general question open.",
+    "if_scaled": "It may help rule out further graph classes or focus exact searches.",
+    "limits": "A matching is a possible blocking sequence, not a forced winning strategy. The general empty-board question remains open."
+  }
 }
