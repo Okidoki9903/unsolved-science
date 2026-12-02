@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "problem_id": "PROT-40041",
-  "title": "Replicate coverage of physical spike-in targets in two archived yeast-lysate benchmarks",
+  "title": "Spike-in target coverage and empirical twofold call performance in archived yeast proteomes",
   "entrypoint": {
     "script": "audit.py",
-    "command": "python audit.py --data-dir cache --out run && python verify.py cache run",
-    "expected_runtime_minutes": 1
+    "command": "python audit.py --data-dir cache --out run && python verify.py cache run && python calibration.py --data-dir cache --out run && python verify_calibration.py cache run",
+    "expected_runtime_minutes": 2
   },
   "environment": {
     "python": "3.12.14",
@@ -13,7 +13,7 @@
     "hardware": "CPU, curl for HTTPS data transfer"
   },
   "random_seed": 0,
-  "deterministic_notes": "Exact set counts on positive observations in each technical run. No simulation or random draws.",
+  "deterministic_notes": "Exact set counts, complete-run protein sums and prespecified moderated t and BH rules. No imputation or random draws.",
   "datasets": [
     {
       "name": "PXD001819.csv",
@@ -49,12 +49,35 @@
       "sha256": "7506967975b251f78117613e685a261f43e4d5b7b4cce23cceb945ab085442d1",
       "version": "afbd06c38de71cefab9b1cbde2e5b2bfeb192b04",
       "license": "CC0-1.0 (quantms-research repository)"
+    },
+    {
+      "name": "prior_statistic.py",
+      "url": "https://raw.githubusercontent.com/Okidoki9903/unsolved-science/3924a870f2e90afc335a10e943d37cfaca94fcdc/submissions/solutions/PROT-40041/artifacts/jakeybakeypants-baseline-audit-prot40041.py",
+      "version": "Merged PR 385, upstream Git object 3924a870f2e90afc335a10e943d37cfaca94fcdc",
+      "sha256": "6e7f4d98ae833f949eb35d01c910dca589bb4541331f6e304c8f6fe1dbf367e1",
+      "license": "Upstream repository MIT license. Original implementation credited in report and submission."
     }
   ],
   "files": [
     {
       "path": "audit.py",
       "sha256": "0d95fc14352138a39d9d1f00a6b587b69d6801190663f37a21cb9dd49e8e172a"
+    },
+    {
+      "path": "calibration.py",
+      "sha256": "ce262a9c4dd1d61ef37027f701686baba6b7a7e46e15344bc9ec87506c35235d"
+    },
+    {
+      "path": "calibration.tsv",
+      "sha256": "8d2b5d17d11762b7391bab0d5d4114d9ba1beaeb643401b1cd30585cfc73dd96"
+    },
+    {
+      "path": "calibration_protocol.md",
+      "sha256": "bbb1bc4c6d83eef6a17cd2efea736ebc7ead79a695116203d9f62e8a29c0ef9d"
+    },
+    {
+      "path": "calibration_targets.tsv",
+      "sha256": "90b2220b19237f9c65628218069a747bf5bd3fb647ce72c333bf3d75c6f2b92e"
     },
     {
       "path": "coverage.tsv",
@@ -82,11 +105,11 @@
     },
     {
       "path": "report.md",
-      "sha256": "022e1931352f0885d05767b3369cd89d034469a7c3b82a52ab3272d86b0ddf7d"
+      "sha256": "8b3498f359845627a9b1d222776e71cbee725c125672c88e161cb7bc401f9c35"
     },
     {
       "path": "requirements.txt",
-      "sha256": "6b9d3af92e9bdb2317e9ac845c8349f4b6a44b7d05e628ea717938589b583fc2"
+      "sha256": "bcc937272e4fe8dab6ef5557d8f5cb24a0f9f571bcaaa767e73ff0f9a32d4ad7"
     },
     {
       "path": "support.tsv",
@@ -95,6 +118,10 @@
     {
       "path": "verify.py",
       "sha256": "19e8dc363ba651e5db22759f4107ffcafbe4f180fa8eb9d8cd93db856b97385c"
+    },
+    {
+      "path": "verify_calibration.py",
+      "sha256": "cb256acabdf52a723161265bad228f4c566e541facfea1f13653feefee83e1fa"
     }
   ],
   "claimed_results": [
@@ -127,6 +154,36 @@
       "value": 48,
       "tolerance": 0,
       "output_file": "overlap_25_50.tsv"
+    },
+    {
+      "metric": "PXD001819 primary contrast spike calls",
+      "value": 45,
+      "tolerance": 0,
+      "output_file": "calibration.tsv"
+    },
+    {
+      "metric": "PXD001819 primary contrast background calls",
+      "value": 17,
+      "tolerance": 0,
+      "output_file": "calibration.tsv"
+    },
+    {
+      "metric": "PXD002099 primary contrast spike calls",
+      "value": 0,
+      "tolerance": 0,
+      "output_file": "calibration.tsv"
+    },
+    {
+      "metric": "PXD002099 primary contrast background calls",
+      "value": 31,
+      "tolerance": 0,
+      "output_file": "calibration.tsv"
+    },
+    {
+      "metric": "Primary-scale contrasts meeting both thresholds",
+      "value": 0,
+      "tolerance": 0,
+      "output_file": "calibration.tsv"
     }
   ]
 }
