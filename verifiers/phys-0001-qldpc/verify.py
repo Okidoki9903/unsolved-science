@@ -2,8 +2,14 @@
 """
 Tier 1 verifier (exact over GF(2)) - PHYS-0001: CSS / qLDPC quantum error-correcting codes.
 
-Checks exactly:
-1. H_X and H_Z are binary matrices with the same number of columns n (physical qubits).
+Input validation applies to decoded numeric values. JSON floating-point parsing
+and precision through submission loading/serialization are unchanged; preserving
+the original decimal tokens throughout that pipeline is a separate concern.
+
+Checks exactly after input decoding:
+1. H_X and H_Z are arrays of array rows containing decoded numeric 0 or 1, with the same
+   number of columns n (physical qubits). Booleans, strings and non-binary entries
+   are rejected, not coerced or reduced modulo two.
 2. Stabilizers commute: H_X * H_Z^T == 0 (mod 2).
 3. Exact GF(2) ranks -> logical qubits k = n - rank(H_X) - rank(H_Z) (must be >= 1).
 4. Maximum generator weight (LDPC) <= max_weight_limit, qubit degree and rate k/n.
@@ -24,6 +30,8 @@ Checks exactly:
      only while the number of enumerated supports stays under MITM_MAX_SUPPORTS; otherwise
      the verifier reports distance_status = "upper_bound_only". Larger-code distance claims need a
      maintainer-checked proof or an external certified solver.
+   Optional "max_weight_limit" and "claimed_distance" must be integer-valued numbers
+   (e.g. 3 or 3.0); decoded fractional, non-finite, boolean and string values are rejected.
    If the payload includes "claimed_distance", it must not exceed the exact distance
    (or the upper bound). For large codes the claim is flagged claimed_distance_unverified.
 
@@ -166,13 +174,29 @@ def gf2_rank(matrix: list[list[int]]) -> int:
     return len(echelon(rows_to_ints(matrix)))
 
 
+def _binary_matrix(matrix: Any, label: str) -> list[list[int]]:
+    if not isinstance(matrix, list) or not matrix or any(not isinstance(row, list) for row in matrix):
+        raise ValueError(f"{label} must be a non-empty array of array rows")
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or v not in (0, 1)
+           for row in matrix for v in row):
+        raise ValueError(f"{label} entries must be numeric 0 or 1 (not booleans or strings)")
+    return [[int(v) for v in row] for row in matrix]
+
+
+def _integer_option(value: Any, label: str) -> int:
+    if (isinstance(value, bool) or not isinstance(value, (int, float))
+            or (isinstance(value, float) and not value.is_integer())):
+        raise ValueError(f"{label} must be a finite integer-valued number (not a boolean or string)")
+    return int(value)
+
+
 def verify_css_code(payload: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
     try:
-        HX = [[int(v) % 2 for v in row] for row in payload["H_X"]]
-        HZ = [[int(v) % 2 for v in row] for row in payload["H_Z"]]
-        max_weight_limit = int(payload.get("max_weight_limit", SPEC_MAX_CHECK_WEIGHT))
+        HX = _binary_matrix(payload["H_X"], "H_X")
+        HZ = _binary_matrix(payload["H_Z"], "H_Z")
+        max_weight_limit = _integer_option(payload.get("max_weight_limit", SPEC_MAX_CHECK_WEIGHT), "max_weight_limit")
         claimed = payload.get("claimed_distance")
-        claimed = None if claimed is None else int(claimed)
+        claimed = None if claimed is None else _integer_option(claimed, "claimed_distance")
     except (KeyError, TypeError, ValueError) as exc:
         return False, {"problem_id": "PHYS-0001", "error": f"malformed payload: {exc}", "verified": False}
 
