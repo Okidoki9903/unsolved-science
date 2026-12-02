@@ -34,7 +34,7 @@ class Interval:
         return self.hi-self.lo+1
 
 
-def projection(family,d,right,central=False):
+def projection(family,d,right,central=False,finite_bridge=False):
     m,k,p=Int("m"),Int("k"),Int("p")
     is_o=int(family=="O")
     N=4*m+1-d
@@ -45,7 +45,7 @@ def projection(family,d,right,central=False):
     anchors=[0,1,k,k-2,p,p+1,j,j+1,m,c,c+1,N-k,4*m+2-k,4*m+2-k-d,N]
     prefix={str(i):Int(f"prefix{n}") for n,i in enumerate(anchors)}
     P=lambda i:prefix[str(i)]
-    constraints=[m>=30,3*k<=2*m-1,2*m-1<3*k+3,0<=turn,turn<=1,P(0)==0]
+    constraints=[m>=(18 if finite_bridge else 30),3*k<=2*m-1,2*m-1<3*k+3,0<=turn,turn<=1,P(0)==0]
     for a,b in combinations(anchors,2):
         constraints.append(If(a<=b,And(0<=P(b)-P(a),P(b)-P(a)<=b-a),
                               And(0<=P(a)-P(b),P(a)-P(b)<=a-b)))
@@ -121,6 +121,9 @@ def projection(family,d,right,central=False):
     # Any selected H high after k has low loss at most six. It is still
     # before the unit, so the early factor-of-two comparison is exact.
     H_high_order=hi+2*mx(0,lo-(u+2*m-2))
+    if finite_bridge:
+        # A selected high can pass the unit at the two smallest bridge orders.
+        H_high_order += If(lo-(u+2*m-2)<m-2-k,0,2)
     H_ordinary=And(u>=2,u+6*m+5<8*m+7+f,mx(K,H_high_order)<R)
 
     if family=="H" and right:
@@ -177,6 +180,7 @@ def projection(family,d,right,central=False):
         enough=(Or(normal.size()>=need,And(normal.size()==1,residue!=0)) if d==1
                 else Or(normal.size()>=need,And(normal.size()==4,residue!=0)))
         ready=And(O_ordinary,enough)
+    vals["ordinary"]=O_ordinary if is_o else H_ordinary
     vals["donors"]=normal.size()
     vals["first_donor"],vals["last_donor"]=normal.lo,normal.hi
     if family=="O" and right:

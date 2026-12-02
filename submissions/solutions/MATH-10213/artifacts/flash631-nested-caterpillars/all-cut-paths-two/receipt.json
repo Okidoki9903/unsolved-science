@@ -1,5 +1,5 @@
 {
-  "scope": "Cut paths at n=4m+2 for m=0..12 and m>=39. The remaining unrestricted interval is m=13..38.",
+  "scope": "Cut paths at n=4m+2 for m=0..12, m in {18,21,24,25} or m>=27. Every repeated middle is covered at every hooked order. Remaining unrestricted isolated cases are m=13,14,15,16,17,19,20,22,23,26.",
   "hash rule": "SHA-256 of repository LF text bytes; compressed inputs are hashed as stored.",
   "replay": "python -I -B -O check.py all",
   "dependencies": "Python 3.12, z3-solver 4.13.3, .NET Framework C# compiler on Windows or Mono mcs/mono on Linux.",
@@ -39,7 +39,7 @@
     "rejected corrupt controls": 1
   },
   "sha256": {
-    "check.py": "1266186e3328e72cb1123e68d0337574a705578b056e2dd3aed2bba5cd393f99",
+    "check.py": "73e53700d826f122399e1d5c22ef4e2fc09732f61e93a1cf087f17acd751ace8",
     "direct-fixtures.json.gz": "f6ce58eab7686c2f5abad2e0e14f86242dc224685f7761aa1195d7451fa5b298",
     "direct.py": "edd74e26b4a5c2b4e6e37fece0f9a73cfb0b719d04ae0fb85e33fd3e7abc0d26",
     "finite-counts.json": "7e45b0ddff52cec453852607253bb9955276ffc28b2f9b2e7d0e8a6600f745e9",
@@ -53,7 +53,7 @@
     "ISOLATED.md": "689ecb799279ad9d252edf04bbad4c216114f9c4d56ff49d9b3c03a9470027cf",
     "PORTFOLIO.md": "6ea8f5232356ea3f0219a5b47920d34c4e24057ca162b02065ec927acb6e26c2",
     "PortfolioAudit.cs": "e05617872e1a9c009f5901539fe65498f4572dde7aecf8b3b57141b9c87755c4",
-    "README.md": "80f34b5dd8da9833887b842261cf4c1877d4d46c6619d9bed80b2fc63721467c",
+    "README.md": "1193cc4dc737e999946c2024d850140fbc65d38ba93f6892c5af381c8f4c244e",
     "REPEATED.md": "16501fe9b0d322ed4433114eb0dbef7e0fc4236ed30d49ae208d0275c8af4ac5",
     "repeated.py": "72984ca66059aac3e83e6f9e554db11455d49ff5bce5ac7f5ee5b6359105088a",
     "repeated_controls.py": "0bdebb2952abf2109747cfe5c20f1a72e26f4da9d906a1c6b3b4dd9d93af466e",
@@ -67,10 +67,17 @@
     "../density/path_density.py": "d84703426381e0fc87513c4cdde423b29cdd163034d669a0b4cd667e9c5acf4d",
     "../density/relocated_two.py": "095b034e80c4d8990e1f83716aec879f4faa43992c3baec7e0349ce761c995c4",
     "../density/degree-six-two/pairings.py": "dbce181bbeec5e5b5da7a89f3aedf9de30787786882b7b1daccad72eb2aeef7c",
-    "Front39.cs": "0a4f83535a2086f5e130c06e10c368fe7e21a9a032758b91a98c2a9870160e24",
-    "proof39.py": "0d1fea0de3d0fe625e849538f3e5a9ea90160e395b34e772298052bd00c95658",
+    "Front39.cs": "588c58bd1bea0ab3e69ae41478a7a92eebd8f12afc3ec1d3b9b129c4611454e7",
+    "proof39.py": "887a002b4cbca37878d5daef0651bc3f2cf3570da1b4365058416b5f35dd6d37",
     "THIRTY-NINE.md": "ed7f516234410ce4dcd7981c15e8da1dca3da801592a5cbda2af2670fdf801cc",
-    "HALF-LOW-K.md": "058bcdac40b8e20682a09ff15b792ef0c2838482351b83add399d19a444373a7"
+    "HALF-LOW-K.md": "058bcdac40b8e20682a09ff15b792ef0c2838482351b83add399d19a444373a7",
+    "direct/central_runs.py": "e4945b6d9dee7bf1bb9f95b96038635b2ec6000d676506f73edffcf9a09f35bf",
+    "direct/controls.py": "24852298c97a306c77f2d1d7562465bc3e3d6a3f262429117f2dbba7fc3c6b1f",
+    "direct/ISOLATED.md": "56ba430e827188de73e3edb679ce29b94044e13b82e47e265c1649029da32aee",
+    "direct/isolated.py": "b3ad6cd342efb76b68fba04957a8aa250fece12d4dc2616149307c71fee82121",
+    "direct/REPEATED.md": "43a1721ce92f67c1125c315645ec7c540c77facccb38574fd49eaa910f041c65",
+    "direct/FIVE-ORDERS.md": "13a12ef2e9d049f77b4cce2ed227a99a163cce3f3cbab98eb438f5fabaddcb0f",
+    "direct/supplement.py": "ee0ad3d979c5638684de37614511d7406d66b96636a6230edc7eacd295224048"
   },
   "earlier large order": {
     "minimum m": 72,
@@ -100,5 +107,67 @@
     "literal graph stream SHA-256": "c07dcfd4fc6f6f4e8af617e57d133368038e4df49d9cd352a895d9587ba5ce74",
     "reference native wall seconds": 511.912,
     "scope": "The one-processor reference replay reproduced the nine residual words. The bundled native driver uses the same guards, row table and matching routine. The index-sourced package reconstructed and verified the residual graph stream separately."
+  },
+  "bridge": {
+    "command": "python -I -B -O check.py bridge",
+    "fixed unrestricted m": [
+      27,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "unrestricted from m": 29,
+    "repeated middle": "all hooked orders",
+    "direct run-size cases at m=13..20": [
+      48,
+      55,
+      63,
+      71,
+      80,
+      89,
+      99,
+      109
+    ],
+    "row comparisons": 54376,
+    "late hits": 455,
+    "complete literal donor placements": 628
+  },
+  "additional fixed orders": {
+    "m": [
+      18,
+      21,
+      24,
+      25,
+      28
+    ],
+    "unresolved half types": [
+      2,
+      2,
+      2,
+      7,
+      7
+    ],
+    "compatible pairs dispatched": [
+      0,
+      0,
+      0,
+      4,
+      4
+    ],
+    "paired central unit checks": [
+      25,
+      28
+    ],
+    "raw crossing localization": [
+      18
+    ],
+    "replay": "python -I -B -O check.py supplement"
   }
 }

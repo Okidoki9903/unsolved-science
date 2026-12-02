@@ -1,6 +1,6 @@
 # Direct labeling of opposite-center cut paths from 3,999 triangles
 
-Let \(n=4s-1\), \(s\ge1000\). Every triangular cactus whose cut vertices induce a path and whose two middle endpoint moves differ has a hooked Skolem labeling. Together with the [equal-center theorem](EQUAL-17.md), this covers every cut path of these orders. The argument uses a single redistribution of triangles from the direct O’Keefe pairing. The [adaptive argument](ADAPTIVE.md) lowers its sufficient cutoff to 539 triangles. It requires no general theorem on adding fans at many vertices.
+Let \(n=4s-1\), \(s\ge1000\). Every triangular cactus whose cut vertices induce a path and whose two middle endpoint moves differ has a hooked Skolem labeling. Together with the [equal-center theorem](EQUAL-17.md), this covers every cut path of these orders. The argument uses a single redistribution of triangles from the direct O’Keefe pairing. The [adaptive argument](ADAPTIVE.md) first lowers its sufficient cutoff to 539 triangles. The [two-pivot bridge](bridge/PIVOTS.md) then lowers it to 151 triangles. It requires no general theorem on adding fans at many vertices.
 
 ## The four pieces
 

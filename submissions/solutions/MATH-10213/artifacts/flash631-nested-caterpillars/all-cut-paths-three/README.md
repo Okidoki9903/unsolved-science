@@ -5,10 +5,10 @@ Let \(n\) count the triangles in a triangular cactus whose cut vertices induce a
 | Scope | Proof |
 |---|---|
 | The two middle rail moves agree, every \(s\ge1\) | [Equal-center theorem](EQUAL.md) |
-| Both middle patterns for \(1\le s\le13\), through 51 triangles | [Finite coverage](FINITE.md) |
-| Both middle patterns for \(n\ge539\), \(n\equiv3\pmod4\) | [Adaptive large-order construction](ADAPTIVE.md) and [equal-center theorem](EQUAL.md) |
+| Both middle patterns for \(1\le s\le16\), through 63 triangles | [Finite coverage](FINITE.md) and [order-16 boundary matching](bridge/BOUNDARY.md) |
+| Both middle patterns for \(n\ge151\), \(n\equiv3\pmod4\) | [Two-pivot construction and finite bridge](bridge/PIVOTS.md) and [equal-center theorem](EQUAL.md) |
 
-The large-order proof handles opposite middle moves by a [four-piece reduction](FOUR-PIECES.md), exact integer checks of the [extreme half-count cases](EXTREME.md), and a [direct relocation of O’Keefe rows](DIRECT.md). The [adaptive count calculation](ADAPTIVE.md) turns the initial sufficient cutoff into 539 triangles. The unrestricted opposite-center range from 55 through 535 triangles, in steps of four, lies outside this packet’s finite and unbounded ranges. There is no vertex-degree bound in any row of the table.
+The large-order proof handles opposite middle moves by a [four-piece reduction](FOUR-PIECES.md), exact integer checks of the [extreme half-count cases](EXTREME.md), and a [direct relocation of O’Keefe rows](DIRECT.md). The [adaptive count calculation](ADAPTIVE.md) first gives 539 triangles. The [two-pivot bridge](bridge/README.md) lowers the cutoff to 151. Opposite-center orders from 67 through 147 triangles, in steps of four, remain open here. There is no vertex-degree bound in any row of the table.
 
 A cut path is encoded by a word of \(n-1\) letters telling which of two rails moves in each transition between consecutive triangles. Its run lengths give the number of triangles at each joint less one. Equal middle moves mean that the three middle triangles all meet at the same joint. For opposite moves the central triangle links consecutive different joints. [Pair layouts and edge spectrum](LAYOUTS.md)
 
@@ -25,7 +25,7 @@ python -I -B -O direct.py
 python -I -B -O adaptive.py
 ~~~
 
-The longer exact enumerations are independent of those commands.
+The [two-pivot replay guide](bridge/README.md) covers the new cutoffs. The earlier whole-word and half-word enumerations have these commands.
 
 ~~~text
 python -I -B -O native.py small
@@ -33,6 +33,6 @@ python -I -B -O native.py equal9
 python -I -B -O native.py opposite
 ~~~
 
-The small and opposite commands can take optional explicit values of \(s\), for example "native.py opposite 9 10 11". The exact replay counts, runtime, and source digests are in [receipt.json](receipt.json). The saved word repairs are finite certificates; the interval and direct donor arguments carry the unbounded parts.
+The small and opposite commands can take optional explicit values of \(s\), for example "native.py opposite 9 10 11". The [subtree receipt](receipt.json) and [bridge receipt](bridge/receipt.json) give the exact replay counts, runtime and source digests. The saved word repairs are finite certificates; the interval and direct donor arguments carry the unbounded parts.
 
 [SkolemSpectrum.lean](SkolemSpectrum.lean) proves the edge-spectrum conversion from complete ordinary or hooked pair banks. It is checked by compiling and rechecking the exported Lean object via the repository's tools/lean_check.py. Run the checker with --require-compile and --require-kernel-recheck and the path to the Lean file. The rail geometry and case reductions have their separate proofs and exact replays.

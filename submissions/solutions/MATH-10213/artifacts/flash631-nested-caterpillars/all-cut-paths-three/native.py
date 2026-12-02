@@ -20,6 +20,8 @@ HALF={
     (11,0):(23068672,6305957,5214002,3),
     (12,0):(100663296,25793789,21591427,0),
     (13,0):(3561728,84917611,69077199,0),
+    (14,0):(7138933,173145995,136659503,0),
+    (15,0):(13673711,465271196,356445542,0),
 }
 
 
@@ -127,7 +129,13 @@ def run_native(sizes,same,banks,repairs):
         for s in sizes:
             stamp=perf_counter()
             path=folder/"pairs.txt"
-            tables=list(schedules(s,banks[str(s)],extra_turns=(s==13)))
+            if str(s) in banks:
+                pairs=banks[str(s)]
+            else:
+                from runpy import run_path
+                source=run_path(str(HERE.parent/"two-end"/"portfolio.py"))["pair_tables"](4*s-1)
+                pairs={name:[(w,g) for w,g,_ in rows] for name,rows in source.items()}
+            tables=list(schedules(s,pairs,extra_turns=(s>=13)))
             with path.open("w",encoding="ascii",newline="\n") as output:
                 for table in tables:
                     output.write(" ".join(str(a) for row in table for a in row)+"\n")
@@ -137,11 +145,11 @@ def run_native(sizes,same,banks,repairs):
             else:
                 c=2*s-1
                 counts=[(a,b) for a in range(c+1) for b in range(c+1)
-                        if s!=13 or abs(a-b)<=2]
+                        if s<13 or abs(a-b)<=2]
                 args.extend((str(s),str(path),";".join(f"{a},{b}" for a,b in counts)))
                 if same:
                     args.append("same")
-                if s==13:
+                if s>=13:
                     args.append("prune")
             lines=subprocess.check_output(args,text=True).strip().splitlines()
             if same is None:
@@ -179,7 +187,7 @@ def main():
     if args.mode=="certificates":
         if args.sizes:cli.error("certificates mode takes no sizes")
         return
-    allowed={"small":tuple(range(1,9)),"equal9":(9,),"opposite":tuple(range(9,14))}
+    allowed={"small":tuple(range(1,9)),"equal9":(9,),"opposite":tuple(range(9,16))}
     sizes=tuple(args.sizes) or allowed[args.mode]
     if set(sizes)-set(allowed[args.mode]):
         cli.error("sizes outside this verified mode")

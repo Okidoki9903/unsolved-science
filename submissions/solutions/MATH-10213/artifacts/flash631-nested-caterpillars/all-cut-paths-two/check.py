@@ -76,12 +76,12 @@ def finite(folder,orders):
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("part",nargs="?",choices=("quick","all","proof","finite","audit","hashes"),default="quick")
+    cli.add_argument("part",nargs="?",choices=("quick","all","proof","finite","bridge","supplement","audit","hashes"),default="quick")
     cli.add_argument("--orders",type=int,nargs="+",choices=range(13),metavar="M",help="replay only these finite orders")
     args=cli.parse_args()
     part=args.part
     if args.orders and part!="finite":cli.error("--orders applies only to finite")
-    if part in ("quick","all","hashes"):
+    if part in ("quick","all","bridge","supplement","hashes"):
         receipt=json.loads((HERE/"receipt.json").read_bytes())
         for key,digest in receipt["sha256"].items():
             raw=(HERE/key).read_bytes()
@@ -95,6 +95,13 @@ def main():
             subprocess.run(program(folder,"MaskProof",["PortfolioAudit.cs"]),check=True)
             subprocess.run([sys.executable,"-I","-B","-O",str(HERE/"proof39.py")],check=True)
             subprocess.run(program(folder,"Front39",["Front39.cs"]),check=True)
+        if part in ("all","bridge"):
+            subprocess.run([*program(folder,"FrontBridge",["Front39.cs"]),"bridge"],check=True)
+            for name in ("isolated.py","controls.py","central_runs.py"):
+                subprocess.run([sys.executable,"-I","-B","-O",str(HERE/"direct"/name)],check=True)
+        if part in ("all","supplement"):
+            subprocess.run([*program(folder,"FrontExtra",["Front39.cs"]),"supplement"],check=True)
+            subprocess.run([sys.executable,"-I","-B","-O",str(HERE/"direct"/"supplement.py")],check=True)
         if part in ("all","finite"):finite(folder,args.orders or range(13))
         if part in ("quick","all","audit"):
             for name in ("direct.py","repeated_controls.py","finite_controls.py"):

@@ -1,4 +1,6 @@
-# Every cut path at orders \(4s-1\) from 539 triangles
+# The adaptive construction at orders \(4s-1\) from 539 triangles
+
+The [two-pivot construction and finite bridge](bridge/PIVOTS.md) improve the cutoff to 151 triangles.
 
 The [direct donor proof](DIRECT.md) can use the actual error counts in the four pieces. The largest sufficient value of \(s\) is then 135. Every opposite-center case above this cutoff is covered either by these donors, the two source layouts, or the [extreme-case check](EXTREME.md). The [equal-center theorem](EQUAL-17.md) covers the other central pattern.
 
