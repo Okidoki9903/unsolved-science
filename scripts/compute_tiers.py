@@ -412,7 +412,9 @@ def compute_submission_tier(
         }
 
     # T0: unverified solution claim (or retracted) -> 0 points
-    triage_status = str(((data.get("triage") or {}) if isinstance(data.get("triage"), dict) else {}).get("status") or "")
+    triage_status = str(((data.get("triage") or {}) if isinstance(data.get("triage"), dict) else {}).get("status") or "").strip()
+    if triage_status in ("claimed_unverified", "retracted"):
+        return _pack("T0", {"machine_verified": False}, [f"triage status is {triage_status}"])
     if not is_machine_checked:
         if ctype == "solution":
             return _pack("T0", {"machine_verified": False}, ["not backed by a passing machine check"])
