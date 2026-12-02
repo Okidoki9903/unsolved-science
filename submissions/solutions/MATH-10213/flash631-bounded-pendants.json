@@ -10,12 +10,12 @@
     "Lean 4.36.0"
   ],
   "date": "2026-12-02",
-  "summary": "At every positive total number of triangles, a windmill with any number of pendant triangles on distinct vanes has Rosa's labeling. One partition of the edge differences into triples works for every allowed pendant count at that order. For one pendant on every vane, Lean checks the all-order construction from a published ruler theorem. We also give sufficient bounds for arbitrary attachments at up to three prescribed hubs, all feasible orders with four or five off-hub blocks, two infinite tree-lift families with consecutive original labels, and extensions preserving supplied labels at prescribed old vertices when enough triangles are added at zero.",
+  "summary": "A windmill with any mixture of bare vanes, vanes with one pendant triangle, and vanes with one pendant on each tip has Rosa's labeling at every positive order. One partition of the edge differences works for all such shapes at the same order. Together with the four-off-hub result, this proves Rosa's labeling for every triangular cactus of diameter at most four with at most one vertex of degree greater than four. Lean checks the one-pendant-per-vane subfamily from a published ruler existence theorem. The entry also gives bounds for attachments at up to three marked hubs, all feasible orders with four or five off-hub triangles, tree lifts with consecutive labels, and extensions preserving supplied labels.",
   "artifact_file": "artifacts/flash631-bounded-pendants/README.md",
   "proof_file": "artifacts/flash631-bounded-pendants/windmill-lean/Submission.lean",
   "reduction": {
-    "target": "Label windmills with arbitrary numbers of pendants on distinct vanes at every order, and prove bounds and label-preserving constructions for attachments at prescribed vertices.",
-    "argument": "Three color classes and extremal Langford rows give an affine seed on an arbitrary rooted core. Place the second mark in its high band. Fill the remaining differences with pairings and reflect entire components of a graph of potential label collisions. For a third mark, use a reflection if its label is high. If its label is low, translate selected suffix triangles and reflect the pairs that would collide. Short runs of selected rows control the extra moves when the two smaller fans are close in size. Lean checks the parameter and label arithmetic. Smaller affine seeds and checked exceptional labelings cover every feasible order with four or five off-hub blocks. For cacti made by putting a new apex on each edge of a graceful tree, choosing Skolem pairs reduces to a distinct-offset condition. A four-mark difference construction preserves that condition when rooted copies are joined. Five literal seed trees give two infinite order families with exactly one pendant on every hub vane. Adjacent extremal pairing segments exchange endpoints to realize prescribed positive sites while retaining all old labels. A sum bound gives a necessary order increase, with a sharper ordinary-input bound when every new triangle is pendant at an old vertex. Four-mark difference rulers, six-arm templates and finite caps give a Rosa labeling at every order when each hub vane has exactly one pendant. Reflected tables and an odd-order cap put a maximum number of pendants on distinct vanes. Moving selected triangles to the hub preserves their difference triples. The possible numbers retained in each regular group cover zero through six, and the resulting intervals cover every feasible count."
+    "target": "Reduce the mixed-tip windmill problem to a published ruler theorem and finite group certificates, and the stated diameter-four class to windmills and at most four off-hub triangles.",
+    "argument": "A system of L four-mark rulers provides L groups of 12 triangles. Exact coefficient checks certify one partition for every local attachment profile and twelve choices of cap close all order residues. Whole vanes of weights 1, 2 and 3 split into these groups. Rooted witnesses cover all 9,725 profiles through order 67. The incidence tree locates the center for the diameter-four corollary. When the exceptional high-degree vertex is off-center, at most four triangles miss it. Earlier parts of the entry provide a separate independent-pendant construction, a Lean proof for the fully decorated one-tip subfamily, linear bounds for attachments at up to three prescribed hubs, and complete finite and uniform arguments with four or five triangles away from a hub. Tree lifts preserve consecutive tree labels on two infinite sequences. The label-preserving extension uses spare root triangles."
   },
   "references": [
     "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
@@ -28,11 +28,12 @@
     "https://arxiv.org/abs/2510.20446",
     "https://github.com/Okidoki9903/unsolved-science/pull/3955",
     "https://arxiv.org/pdf/2006.16396#page=26",
-    "https://doi.org/10.1016/j.jcta.2026.106199"
+    "https://doi.org/10.1016/j.jcta.2026.106199",
+    "https://doi.org/10.1080/00927872.2025.2451726"
   ],
   "novelty": {
     "class": "special_case",
-    "claim_delta": "Published work covers up to three pendants in general positions and a restricted four-pendant case. Here every order and every feasible count of pendants on distinct vanes share one partition of the edge differences. Lean proves the fully decorated subfamily assuming the published four-mark ruler theorem. The other constructions give linear prescribed-hub bounds, label preservation at positive sites, and two tree-lift sequences with consecutive original labels.",
+    "claim_delta": "Published work handles arbitrary arrangements of up to three pendants and some four-pendant cases. Here all mixtures with at most one pendant on each tip work at every order with one common difference partition. Combining this with our earlier four-off-hub theorem covers diameter at most four with at most one degree above four. The ruler theorem is published. The prior one-tip construction and its Lean proof are included within this entry.",
     "searched": [
       "Published triangular cactus and windmill papers",
       "GitHub catalog and open pull requests",
@@ -68,11 +69,11 @@
     ]
   },
   "impact": {
-    "what": "At every size, one partition gives Rosa labelings for every possible number of pendants on distinct vanes. Additional constructions handle attachments at prescribed hubs.",
-    "why_it_matters": "The same differences can be kept on individual triangles as the number of pendant triangles varies across its full range.",
+    "what": "Proves Rosa labelings for all mixed-tip windmills at every order and for cacti of diameter at most four with at most one high-degree vertex.",
+    "why_it_matters": "Both the number of ordinary vanes and the number with two occupied tips can grow freely. The same differences on each triangle work across all mixes at each order.",
     "honest_size": "brick",
     "honest_size_reason": "The conclusions are infinite graph families with constructive proofs and checked finite witnesses.",
-    "if_scaled": "A general tree-lifting theorem could treat many more triangular cacti whose triangles have a private vertex.",
-    "limits": "The full conjecture remains open. Lean checks the fully decorated case assuming the ruler theorem. The variable-pendant and label-preservation results have written proofs and finite replays."
+    "if_scaled": "Allowing multiple pendants at the same tip would include diameter-four cacti with several high-degree vertices.",
+    "limits": "Arbitrary triangular cacti remain open. The common partition applies to the mixed windmills. The general mixed proof is written and computational. Lean checks the fully decorated one-tip case assuming the ruler theorem."
   }
 }
