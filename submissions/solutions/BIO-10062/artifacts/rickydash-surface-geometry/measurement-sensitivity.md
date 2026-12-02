@@ -1,0 +1,3 @@
+# Width error sensitivity
+
+After observing the shallower-than-area slope, evaluate a specific alternative interpretation. Under additive independent classical error in log width, independent of log count and the within-stratum true width, the observed slope equals the true slope multiplied by width reliability. For an underlying slope of two, calculate the required within-stratum reliability and error standard deviation using the observed pooled within-stratum width variance. The archive contains no repeat-width ratings with which to estimate that error. This is a sensitivity calculation, and the assumed noise model may be wrong.
