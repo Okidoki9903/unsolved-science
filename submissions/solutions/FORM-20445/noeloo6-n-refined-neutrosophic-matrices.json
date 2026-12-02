@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20445",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Complete Lean 4 resolution of all four open questions of Abobala (2021, hal-03222504) on refined and n-refined neutrosophic matrices: proves canonical ring isomorphism R_n(I) ≃+* R^{n+1} directly from I_i*I_j = I_{min(i,j)}, classifies all R_n(I)-linear maps as unique full n-refined AH-linear transformations with exact matrix representation bijection (n=2 and all n), gives exact regular and weak eigenvalue/eigenvector algorithms with sharp m^{n+1} bound, proves the necessary and sufficient diagonalization criterion and real symmetric spectral theorem, and formally refutes Theorems 27 and 55(a).",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-n-refined-neutrosophic-matrices/README.md",
+  "proof_file": "artifacts/noeloo6-n-refined-neutrosophic-matrices/NRefinedNeutrosophicMatrices.lean",
+  "paper": "artifacts/noeloo6-n-refined-neutrosophic-matrices/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-20445/n-refined-neutrosophic-matrices"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "mathlib",
+      "arxiv",
+      "openalex",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Completely resolves all four open questions in Abobala (2021, hal-03222504) for arbitrary n-refined neutrosophic rings R_n(I) via the explicit ring isomorphism R_n(I) ≃+* R^{n+1}: characterizes full n-refined AH-linear maps and matrix representations (n=2 and all n), gives the exact regular and weak eigenvalue/eigenvector algorithms with sharp bound m^{n+1}, proves the necessary and sufficient diagonalization criterion, and refutes false Theorems 27 and 55(a).",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "Abobala (2021), HAL hal-03222504",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "Smarandache & Abobala (2020), Int. J. Neutrosophic Sci. 6:83-90",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Characterizes n-refined neutrosophic linear maps, matrix representations, regular and weak eigenpairs, and exact diagonalization criteria for all n, while disproving two flawed theorems in Abobala (2021).",
+    "why_it_matters": "Algebraists and researchers working on neutrosophic linear algebra get an exact reduction to classical matrix algebra over R^{n+1}, removing basis and determinant invertibility errors from the survey literature.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves all four open questions for every n >= 0 and every commutative ring or field, plus formally refutes and corrects Theorems 27 and 55(a).",
+    "if_scaled": "If extended to alternative non-idempotent indeterminacy laws such as cyclic refined neutrosophic rings, this coordinate-splitting method could help classify broader classes of neutrosophic matrix algebras.",
+    "limits": "Applies to the Smarandache-Abobala idempotent-minimum law I_i * I_j = I_{min(i,j)} from Abobala (2021) and does not cover alternative cyclic multiplication rules."
+  }
+}
