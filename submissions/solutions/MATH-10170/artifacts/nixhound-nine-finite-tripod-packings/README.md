@@ -20,6 +20,8 @@ From this directory, run `python3 verify.py`. The checker reads the nine coordin
 
 The second test constructs the occupied unit cells. For each center (x,y,z), it includes (x+k,y,z), (x,y+k,z), and (x,y,z+k) for integers 0 ≤ k < n. The three arms share their center and occupy 3n−2 distinct cells. A center lies inside the specified cube and its arms may extend outside it. Each set of arms must be disjoint from all previously accepted sets. At side 35 the tests check 23,871 pairs of centers and 22,557 distinct occupied cells. The coordinate lists by themselves suffice to verify all nine lower bounds.
 
+The accompanying Lean 4 certificate proves nine `Valid n k centers` theorems. Each one asserts list length k, all coordinates less than n, and pairwise comparability in at least two strictly ordered coordinates. Type `Nat` enforces nonnegative coordinates. The generic `allPairs_sound` theorem proves the boolean recursion implies the mathematical pairwise relation. Run `python3 generate_lean.py --check` to check the Lean coordinate source against the JSON byte for byte. From the repository root, run `python3 tools/lean_check.py --require-compile --require-kernel-recheck <artifact-directory>/TripodBounds.lean` for Lean compilation, kernel replay and axiom auditing.
+
 ## Reconstruct the coordinates
 
 Run `python3 replay.py` with GCC and libstdc++ on Linux. It validates the hashes of the five parents in `parents.json`, builds both C++17 programs in a temporary directory, reconstructs all nine packings, and compares each complete coordinate set. The search uses seeded shuffles, whose order can depend on the C++ standard library. The direct checker is independent of shuffle order and the search programs.
