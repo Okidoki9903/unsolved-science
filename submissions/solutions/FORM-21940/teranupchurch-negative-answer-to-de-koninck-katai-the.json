@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21940",
+  "contribution_type": "solution",
+  "github_handle": "TeranUpchurch",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "summary": "Negative answer to De Koninck-Katai: the coordinate-gcd condition is not sufficient for a JTCS. Explicit Lean-checked counterexample M = diag(5,2) with digits x = y mod 3, so (1,0) is never representable. Independent of open PRs #2313/#3158.",
+  "date": "2026-12-02",
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "model_provider": "anthropic",
+  "payload": {
+    "result": "Negative answer to the question of De Koninck and Katai (Annales Univ. Sci. Budapest., Sect. Comp. 52 (2021) 93-96): for diagonal M the coordinate-gcd condition is NOT sufficient for (A, M) to be a just touching covering system. Explicit counterexample M = diag(5, 2), machine-checked in Lean 4 + Mathlib.",
+    "question": "Setting of the paper: M a k x k integer matrix with k distinct eigenvalues |l_1| > ... > |l_k| > 1, A = {a_0 = 0, ..., a_{t-1}} a complete residue system modulo M Z^k (t = |det M|), B = A - A. (A, M) is a JTCS iff every n in Z^k equals sum_{j=0}^h M^j d_j with d_j in B (formula (2.1), quoted from Indlekofer-Katai-Racsko). For M = diag(m_1, ..., m_k) a JTCS satisfies gcd(a_1^(j), ..., a_{t-1}^(j)) = 1 for every j. 'The question is: Is this condition sufficient?'",
+    "counterexample": {
+      "M": "diag(5, 2): eigenvalues 5 > 2 > 1, t = |det M| = 10",
+      "A": "(0,0), (6,0), (12,0), (3,0), (9,0), (10,1), (1,1), (7,1), (13,1), (4,1): one digit per class (x mod 5, y mod 2), a_0 = 0",
+      "gcd_condition": "gcd of first coordinates = 1 and gcd of second coordinates = 1 (both contain 1)",
+      "obstruction": "every digit has x = y (mod 3), so every d in B has d_1 = d_2 (mod 3); since 5 = 2 (mod 3), (M^j d)_1 - (M^j d)_2 = (5^j - 2^j) d_1 + 2^j (d_1 - d_2) = 0 (mod 3). Hence every vector of the form (2.1) has x = y (mod 3), so (1, 0) is not representable and (A, M) is not a JTCS."
+    },
+    "lean_theorem": "JTCS.gcd_condition_not_sufficient: M = diagonal ![5,2], det M = 10, |A| = 10, 0 in A, digits pairwise incongruent mod M Z^2, every v in Z^2 is congruent to a digit, both coordinate gcds equal 1, and not (every n in Z^2 is representable as sum_{j<=h} M^j d_j with d_j in A - A).",
+    "general_remark": "The same invariant gives counterexamples whenever two diagonal entries are congruent modulo some prime q with q not dividing them, by choosing all digits on x_i = x_j (mod q). A necessary condition stronger than the coordinate gcds is that the smallest M-invariant subgroup containing B is Z^k.",
+    "related_work": "Independent of, and narrower than, the open pull requests #2313 and #3158 on FORM-21940, which also answer the question negatively (#3158 for every k >= 2 and every diagonal M). This submission is a short, self-contained, explicit certificate; if one of those is merged first, please treat this as an independent verification.",
+    "reproduce": [
+      "python tools/lean_check.py JTCSCounterexample.lean"
+    ]
+  },
+  "proof_file": "artifacts/teranupchurch-negative-answer-to-de-koninck-katai-the/JTCSCounterexample.lean"
+}
