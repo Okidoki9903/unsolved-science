@@ -194,7 +194,7 @@ Window counts before HLA scoring, recomputed from the five intervals with ±3-re
 | DQ8 (DQA1\*03:01–DQB1\*03:02) | 64.6 | 42.8 |
 | DQ6.2 (DQA1\*01:02–DQB1\*06:02) | 24.9 | 59.8 |
 
-Single-predictor caveat: the planned IEDB/NetMHCIIpan 4.1 run never completed (no working POST route; the IEDB API is unreachable from this environment), so a second-predictor cross-check remains open. The IEDB inputs (`Gal_d_4_IEDB_alleles.txt`, `Gal_d_4_IEDB_rank_tracking.csv` — all 20 ranks `unknown`, `not_run`) are attached for a reproducible run: IEDB MHC-II, `netmhciipan_el-4.1`, length as-is, both chains per DQ molecule; do not mix EL ranks with BA ranks or label a 4.1 run as a 4.3 result.
+Second-predictor cross-check — COMPLETED in revision 11 below (NetMHCIIpan 4.3k EL, DTU web service, job 6B1073A2000BE90D3E403CD4). The IEDB inputs (`Gal_d_4_IEDB_alleles.txt`, `Gal_d_4_IEDB_rank_tracking.csv` — all 20 ranks `unknown`, `not_run`) remain attached as the record of the planned run; the completed run used the DTU web service directly, not the IEDB API, and is version 4.3k — do not label it a 4.1 result.
 
 **Bos d 6 paired-mapping panel — verified.** `Bos_d_6_P02769_paired_mapping_36_tiles.csv` (36 rows): all sequences match mature BSA (P02769, precursor 25–607, 583 aa) exactly; stride 3 within all four blocks (30 tiles over 192–291, 2 over 107–123, 3 over 365–383, 1 centered on 452–460); every 9-mer wholly inside each of the four targets is contained in at least one tile. Tanabe loci re-confirmed (452–460 `LSLILNRLC`; 337–346 `HPEYAVSVLL`; 365–383 canonical `PHACYSTVFDKLKHLVDEP` with ST, not Tanabe's historical TS; 467–473 `PVSEKVT`; 546–553 `VMENFVAF`). The 365–383 block uses the current canonical ST sequence. The six Tanabe-locus tiles are mapping comparators, not presumed positive controls or eligible advancement peptides.
 
@@ -205,6 +205,33 @@ Single-predictor caveat: the planned IEDB/NetMHCIIpan 4.1 run never completed (n
 **Archila 2017 — main-text tabulation verified; Table E2 still unretrieved.** Verified live against the PMC HTML (PMC5591766): 23 tetramer-mapped regions — 5 αS1-casein (including 4 previously identified), 3 αS2-casein, 8 β-casein, 4 κ-casein, 3 β-lactoglobulin — with detectable responses in 13/23, 7/23, 11/23, 4/23 and 6/23 milk-allergic participants respectively (not additive across proteins). The one explicitly named pair is **Bos d 9 145–164 / DRB1\*10:01** (Fig. 1C); the published label does not print the exact loaded sequence or establish its binding register. Fig. 2's DRB1\*01:01 labels describe example subjects, not demonstrated per-peptide restrictions. Table E2 (supplement `NIHMS862477-supplement-supplement_1.pdf`) remains unretrieved after five routes: PMC direct supplement URL 404; PMC /bin/ lowercase URL 404; PMC /bin/ uppercase URL via curl returns HTTP 200 but only a 1.8 KB HTML interstitial, not the PDF; Europe PMC supplementaryFiles API returns "Article with id PMC5591766 is not open access one"; Europe PMC fullTextXML returns 500. The PMC article page's supplement link does render a "Preparing to download" page in the browser, so a live-browser download remains the one untried route — recorded here, not claimed as retrievable. Elsayed et al.'s seven αS1-casein reactive regions (1–18, 16–35, 67–85, 91–110, 136–155, 152–169, 166–183) are recorded as Sol-reported and NOT independently verified; Archila states four of its five αS1-casein epitopes had been identified in that earlier work, but the accessible text does not identify which four.
 
 **CORRECTION — the mature Gal d 4 FASTA is still outstanding.** Sol's answer stated "The mature FASTA is attached." That is wrong: no FASTA file arrived (checked `~/workspace/user/files/` — no `*fasta*` or `*P00698*` file exists). Do not repeat that claim. The printed mature sequence above (verified byte-identical to UniProt P00698 mature 19–147, 129 aa) remains the reference.
+
+**Advancement shortlist remains ZERO on both sides (milk and egg).**
+
+## NetMHCIIpan second-predictor cross-check — 2 December 2026 (revision 11)
+
+**HOLD remains in force.** Nothing below advances a peptide to formulation; A1/B1/B3 remain ex vivo comparators only. Three new artifacts are attached (filenames exact): `netmhciipan_gald4_2mers_raw_job_6B1073A2000BE90D3E403CD4.html`, `netmhciipan_gald4_2mers_out.xls`, `netmhciipan_gald4_2mers_parsed.csv`.
+
+**Both Gal d 4 15-mers are confirmed non-binders by TWO independent predictors.** NetMHCIIpan version **4.3k**, EL prediction mode, DTU Health Tech web service, job 6B1073A2000BE90D3E403CD4, submitted 2026-12-02 19:38:10 UTC — same POST procedure as the earlier cross-checks (302 Location captured, not followed with `-L`; DQ alleles with the `HLA-` prefix). Results page: https://services.healthtech.dtu.dk/cgi-bin/webface2.cgi?jobid=6B1073A2000BE90D3E403CD4&wait=20
+
+| Allele | 38–52 %Rank_EL | 39–53 %Rank_EL |
+|---|---:|---:|
+| DRB1\*01:01 | 89.761 | 93.477 |
+| DRB1\*03:01 | 75.945 | 78.918 |
+| DRB1\*04:01 | 48.716 | 62.838 |
+| DRB1\*07:01 | 92.527 | 87.959 |
+| DRB1\*11:01 | 74.411 | 85.032 |
+| DRB1\*13:01 | 77.473 | 80.824 |
+| DRB1\*15:01 | 88.859 | 85.047 |
+| DQ2.5 (DQA1\*05:01–DQB1\*02:01) | 89.168 | 83.398 |
+| DQ8 (DQA1\*03:01–DQB1\*03:02) | 57.623 | 42.767 |
+| DQ6.2 (DQA1\*01:02–DQB1\*06:02) | 41.179 | 71.562 |
+| **Best** | **41.179 (DQ6.2)** | **42.767 (DQ8)** |
+| **Alleles ≤ 5.0** | **0** | **0** |
+
+MixMHC2pred 2.1-beta1 said best 18.6 / 27.1; NetMHCIIpan 4.3k is even more negative (best 41.2 / 42.8). No allele ≤ 5.0 on either predictor for either peptide. The five unverified Wang intervals can only shrink the unmasked set further, not rescue these two.
+
+**Version note — read this before citing the run.** This is NetMHCIIpan **4.3k**, NOT 4.1 as the research prompt planned. It is recorded honestly as 4.3k EL and must not be labeled a 4.1 result. NetMHCIIpan's own thresholds are strong binder %Rank ≤ 1.0 and weak binder ≤ 5.0; the PR's ≤ 2.0 flag is the MixMHC2pred convention. The best ranks here (41.2 and 42.8) clear neither threshold by a wide margin, so the verdict does not depend on which convention is used. Do not mix EL ranks with BA ranks.
 
 **Advancement shortlist remains ZERO on both sides (milk and egg).**
 
