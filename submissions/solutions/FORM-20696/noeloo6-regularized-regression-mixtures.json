@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20696",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Answers the open problem of Yeleyko & Yarova (2025, Mat. Stud. 63(2):221-224) on extending mixtures of multiple regression equations to ridge, lasso, and elastic net: exact KKT characterization and quadratic excess bound for the unified elastic-net objective, global uniqueness for lambda2 > 0, ridge closed form with exact commutativity on a shared design, orthogonal-design soft-thresholding and zero-threshold criterion, Zou-Hastie grouping bound lifted to mixtures, explicit non-commutativity witnesses (lasso, elastic net, mixed-scale ridge), mixture error variance in [1/k, 1] (correcting Prop. 1), Hoerl-Kennard ridge-beats-OLS MSE window, and an exact audit of the paper's 3-regime example.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-regularized-regression-mixtures/README.md",
+  "proof_file": "artifacts/noeloo6-regularized-regression-mixtures/RegularizedRegressionMixtures.lean",
+  "paper": "artifacts/noeloo6-regularized-regression-mixtures/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-20696/regularized-regression-mixtures"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "mathlib",
+      "arxiv",
+      "openalex",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Yeleyko and Yarova (2025) only treat least-squares mixtures and leave ridge, lasso and elastic-net mixtures open. We prove KKT optimality and uniqueness for lambda2 > 0, exact ridge commutativity on a shared design, explicit non-commutativity witnesses for lasso, elastic net and mixed-scale ridge, a mixture grouping bound, a ridge-beats-OLS MSE window, and audit the paper's example.",
+    "prior_art": [
+      {
+        "source": "openalex",
+        "ref": "https://doi.org/10.30970/ms.63.2.221-224",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "Zou and Hastie 2005, JRSS-B 67(2), elastic net grouping effect",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "A checked math theory of how ridge, lasso and elastic-net fits behave when you blend per-regime regression models into one mixture, plus a check of the paper's worked example.",
+    "why_it_matters": "People who fit one model per regime and then average them now know exactly when averaging commutes with the fit, when it does not, and when a ridge blend has lower error than plain least squares.",
+    "honest_size": "brick",
+    "honest_size_reason": "Settles the stated open question at the level of exact finite-dimensional theory; it is not new statistics asymptotics.",
+    "if_scaled": "If extended to random designs, the same KKT and grouping tools could help give error rates for regularized regime mixtures in applied work.",
+    "limits": "Closed forms and the MSE window are for orthogonal designs; no asymptotic or random-design results, and mixing weights are taken as known."
+  }
+}
