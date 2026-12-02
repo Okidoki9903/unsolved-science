@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "problem_id": "ARXB-30006",
-  "contribution_type": "solution",
+  "contribution_type": "reduction",
   "github_handle": "RickyDash",
   "models_or_engines": [
     "Codex"
@@ -23,5 +23,31 @@
     "finite_certificate": "python certify.py (no external packages); compare stdout to certificate.json."
   },
   "artifact_file": "artifacts/rickydash-shape-collision-rate/proof.md",
-  "proof_file": "artifacts/rickydash-shape-collision-rate/Collision.lean"
+  "proof_file": "artifacts/rickydash-shape-collision-rate/Collision.lean",
+  "reduction": {
+    "target": "Reduce an all-size bound for shape collision probabilities to a finite rational certificate and explicit upper and lower inductions.",
+    "argument": "The split recurrence and its fourth-moment term give comparison inequalities. A finite prefix and all-size barriers enclose the exponential rate. A separate weighted-convolution argument forces the prefactor within the stated power-log class."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "PR #2311 established an exponential rate and a numerical fit. This gives an analytic upper bound, a matching lower interval to five decimal places, and a conditional prefactor identity.",
+    "searched": [
+      "upstream_pull_requests",
+      "site_claims",
+      "site_verified",
+      "site_graveyard",
+      "primary_source_papers",
+      "mathlib",
+      "formal_conjectures",
+      "arxiv"
+    ]
+  },
+  "impact": {
+    "what": "For two independent evolutionary trees of the same size, the per-leaf rate of an exact unordered shape match lies between 0.43175 and 0.43176.",
+    "why_it_matters": "A measured rate of chance shape matches gives a baseline when looking for repeated branching patterns in this random tree model.",
+    "honest_size": "brick",
+    "honest_size_reason": "A rigorous two-sided estimate answers one quantitative part of a published survey question.",
+    "if_scaled": "Additional control of the recurrence could yield an unconditional asymptotic formula for match probabilities.",
+    "limits": "The exact exponential base and the existence of the proposed leading prefactor remain open. Lean checks the upper induction under explicit hypotheses, with finite verification and a written proof for the rest."
+  }
 }
