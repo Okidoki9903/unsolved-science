@@ -1,0 +1,305 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10058",
+  "title": "Observed fossil-age anchors: reference influence and bounded early-tail anatomy/provenance audit",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py cache rerun",
+    "expected_runtime_minutes": 2
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU; curl required for verified HTTPS downloads"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "No random sampling. Original ages and all 14,571 records are preserved. All 4,801 family-reference deletions, 198 family summaries, six fixed early-tail scenarios and 37 scalar benchmark values are checked independently. Annotation choices are retrospective and literature-informed.",
+  "datasets": [
+    {
+      "name": "Silvestro et al. original code/data archive, Zenodo versioned record 4290423",
+      "url": "https://zenodo.org/api/records/4290423/files/BBB_code_and_data.zip/content",
+      "sha256": "137baf9b33e4338b50831548e14116f1a59f6996418088228b36c082b7f4a28c",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "Publisher Supplementary Table 3, original occurrence table cross-check",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41559-020-01387-8/MediaObjects/41559_2020_1387_MOESM3_ESM.xlsx",
+      "sha256": "215f3832cbee0dd03e40d82d786ab2da5af6d7f844c43111382966489aa9af58",
+      "license": "Publisher supplement used for verification. Matching Zenodo data are CC BY 4.0."
+    }
+  ],
+  "files": [
+    {
+      "path": "LICENSE.md",
+      "sha256": "75d850b3655f6818cdb531d684d52c521c2429e51416b03e4e2fd1bc1d1d6f6f"
+    },
+    {
+      "path": "README.md",
+      "sha256": "518b57e1e17df8f5f70ef258cafa1f3383de9cf84409128f43d37fcb943cab1e"
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "f2d0710c87b350284e07122aadb8c2f47a7fe3a0e93e886798bebe186a760275"
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "26bb9065cf5bc2bf8f70d3f47d256766be3328ef1c32bfabad01c179e5282912"
+    },
+    {
+      "path": "early_annotations.csv",
+      "sha256": "af53444029e6b5b62f3009b93395e15848136d66cd6ba3b31dd3c8439fbc0fd9"
+    },
+    {
+      "path": "extract.py",
+      "sha256": "0ce2dd1aabfec6ba4964904187ce412ef899836cce0934d9021c580920f5c47d"
+    },
+    {
+      "path": "prior_contributions.json",
+      "sha256": "c4bf017d740805bf313fb48aea1690b630ef011290a6a14d1decfd76b4e44baf"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "654226592280e8f94b57a43ead4062c46a3575cdd5645b8af613869558a9cea7"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "bd13aace85afd5193eb7d84eeb58c2a083f1b6226fe238d1f2149812a89f32a2"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "7e465dce18eabac3748eb3e6adbaf08619030a9a7248eecba4419e19c11e4aaf"
+    },
+    {
+      "path": "sources.json",
+      "sha256": "50c017705a54bfb1e7258437ed001c8e8398540c65129445caec868d104e0fa9"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "786b208d7031c7355a65d98815ed1ac53ce28d9a0351a4bc1925e0997b7f3471"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "occurrence_rows",
+      "value": 14571,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "families",
+      "value": 198,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "reference_labels",
+      "value": 702,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "repeated_family_taxon_age_reference_rows",
+      "value": 2972,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "literal_missing_source_ids",
+      "value": 256,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "family_reference_deletions",
+      "value": 4801,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "one_reference_families_losing_all_records",
+      "value": 21,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "multiple_reference_families",
+      "value": 177,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "multiple_reference_families_with_older_endpoint_loss",
+      "value": 141,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "multiple_reference_families_without_older_endpoint_loss",
+      "value": 36,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "families_with_single_reference_for_oldest_possible_endpoint",
+      "value": 162,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "median_worst_single_reference_endpoint_loss_ma",
+      "value": 7.399999999999999,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "median_worst_loss_among_affected_families_ma",
+      "value": 11.400000000000006,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "Papaveraceae_worst_endpoint_loss_ma",
+      "value": 121.4,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "Lardizabalaceae_worst_endpoint_loss_ma",
+      "value": 91.9,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "early_tail_rows",
+      "value": 10,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "early_tail_families",
+      "value": 7,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "early_tail_reference_labels",
+      "value": 7,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "early_tail_reproductive_rows",
+      "value": 5,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "early_tail_named_locality_groups",
+      "value": 7,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "early_tail_stratigraphic_formation_or_group_labels",
+      "value": 4,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "early_tail_median_reported_age_width_ma",
+      "value": 12.25,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "all_archive_enclosure_min_ma",
+      "value": 113.0,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "all_archive_enclosure_max_ma",
+      "value": 125.0,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "without_Potomacapnos_family_anchor_enclosure_min_ma",
+      "value": 106.75,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "without_Potomacapnos_family_anchor_enclosure_max_ma",
+      "value": 120.0,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "without_Potomacapnos_and_Kajanthus_family_anchors_enclosure_min_ma",
+      "value": 106.75,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "without_Potomacapnos_and_Kajanthus_family_anchors_enclosure_max_ma",
+      "value": 119.0,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "early_reproductive_rows",
+      "value": 5,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "early_reproductive_enclosure_min_ma",
+      "value": 106.0,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "early_reproductive_enclosure_max_ma",
+      "value": 120.0,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "early_reproductive_without_Figueira_da_Foz_rows",
+      "value": 3,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "early_reproductive_without_Figueira_da_Foz_enclosure_min_ma",
+      "value": 104.0,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "early_reproductive_without_Figueira_da_Foz_enclosure_max_ma",
+      "value": 113.0,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "early_reproductive_without_Potomac_Group_rows",
+      "value": 2,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "early_reproductive_without_Potomac_Group_enclosure_min_ma",
+      "value": 106.0,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "early_reproductive_without_Potomac_Group_enclosure_max_ma",
+      "value": 120.0,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    }
+  ]
+}
