@@ -647,6 +647,10 @@ def apply_review_verdict(
             ov = {"submission_path": target.as_posix()}
             rows.append(ov)
 
+    if ov is not None and v in ("not_new", "wrong"):
+        ov.update(source="Expert review", reviewer=f"GitHub @{rev}", date=today)
+        ov["review_note"] = note
+
     if v == "confirms":
         if reviewers_data is not None:
             revs = reviewers_data.setdefault("reviewers", [])
@@ -686,9 +690,7 @@ def apply_review_verdict(
         if ov is not None:
             ov["class"] = "known_reformalization"
             ov["review_status"] = "not_new"
-            ov["reason"] = f"Independent reviewer @{rev}: already known ({reference}). {note}".strip()
-            ov["reviewed_by"] = rev
-            ov["reviewed_date"] = today
+            ov["reason"] = f"Independent reviewer @{rev}: already known ({reference}). {note}".strip()[:600]
         return {
             "action": "relabel_known",
             "novelty_class": "known_reformalization",
@@ -701,9 +703,7 @@ def apply_review_verdict(
             ov["triage"] = "retracted"
             ov["class"] = "reproduction"
             ov["review_status"] = "issues_found"
-            ov["reason"] = f"Retracted after expert review by @{rev}: {note}".strip()
-            ov["reviewed_by"] = rev
-            ov["reviewed_date"] = today
+            ov["reason"] = f"Retracted after expert review by @{rev}: {note}".strip()[:600]
         retractions_entry = (
             f"- **{today} · `{pid}` (`{submission_path}`):** Retracted following expert review by `@{rev}` — {note}"
         )
