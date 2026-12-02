@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "Identify the joint random limit of discrete subtree power sums at every finite list of real powers above one, including the mixed covariance and a continuum representation for the cophenetic limit.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/rickydash-subtree-power-fluctuations/proof.md",
+  "reduction": {
+    "target": "Reduce asymptotic joint fluctuations of discrete superlinear clade sums to integrated frequency moments on one exchangeable homogeneous fragmentation.",
+    "argument": "The finite restriction replaces a discrete split sum by its continuous compensator with vanishing mean-square error. A two-tag exponential bound controls the large-time tail for every real power above one. Martingale covariation gives the mixed covariance."
+  },
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathlib",
+      "formal_conjectures",
+      "github_pull_requests",
+      "site_claims_verified_graveyard",
+      "zenodo"
+    ],
+    "claim_delta": "Song obtained the means and the quadratic marginal law. This identifies that marginal on the continuum tree, as requested in his Section 12, and supplies a joint mean-square limit and cross-power covariance for real exponents above one."
+  },
+  "impact": {
+    "what": "For powers above one, weighted sums of clade sizes fluctuate together according to integrals on the same continuous tree. The proof gives their covariance, including the value 4/25 for the quadratic and cubic sums.",
+    "why_it_matters": "Different powers emphasize different clade sizes. Their covariance quantifies how summaries of the same random evolutionary tree vary together.",
+    "honest_size": "brick",
+    "honest_size_reason": "This identifies one limiting law requested in a prior paper and extends it to mixed powers in one tree model.",
+    "if_scaled": "A corresponding boundary result could connect these statistics with fluctuations in the average depth of leaves.",
+    "limits": "This covers fixed finite lists of real powers greater than one. The convergence proof is written mathematics. The scripts check finite laws, integer constants and noninteger integrals."
+  },
+  "references": [
+    "https://arxiv.org/abs/2303.02529",
+    "https://arxiv.org/abs/2412.09655",
+    "https://doi.org/10.5281/zenodo.23201157",
+    "https://arxiv.org/abs/1101.3965",
+    "https://github.com/RickyDash/unsolved-science/tree/research/arxb-30006-weighted-reward-asymptotics"
+  ]
+}
