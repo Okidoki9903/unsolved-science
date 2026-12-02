@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20647",
+  "contribution_type": "solution",
+  "github_handle": "TeranUpchurch",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "summary": "E-super vertex magic trees: proved in Lean that they have odd order, k = (5p-3)/2 and at most (p+1)/2 leaves; the bound is sharp (explicit comb labelling) but not sufficient (7-vertex spider); exact classification for p <= 13.",
+  "date": "2026-12-02",
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "model_provider": "anthropic",
+  "payload": {
+    "result": "Partial solution of the open problem 'characterize all E-super vertex magic trees of odd order' (Marimuthu-Suganya-Kalaivani-Balakrishnan, Appl. Appl. Math. 10 (2015)). Proved in Lean 4 + Mathlib: (1) a tree (indeed any loopless graph with q = p-1 edges) with an E-super vertex magic total labelling has odd order p, magic constant k = (5p-3)/2, and at most (p+1)/2 leaves; (2) the leaf bound is sharp: an explicit labelling of the 'comb' trees attains it for every odd p (Lean-checked for p = 3..13, formula checked for p <= 601); (3) the bound is not sufficient: the spider S(2,2,1,1) on 7 vertices with 4 = (7+1)/2 leaves has no E-super vertex magic labelling. Plus an exact exhaustive classification of all trees of odd order p <= 13.",
+    "problem_extracted": {
+      "source": "G. Marimuthu, B. Suganya, S. Kalaivani, M. Balakrishnan, E-super vertex magic labelling of graphs and some open problems, Applications and Applied Mathematics 10(1) (2015) 536-543",
+      "definition": "For a graph with p vertices and q edges, a vertex magic total labelling is a bijection f: V u E -> {1,...,p+q} with f(u) + sum of f(e) over edges e incident with u equal to a constant k for every vertex u; it is E-super if f(E) = {1,...,q}.",
+      "open_problem_addressed": "Characterize all E-super vertex magic trees of odd order (one of the open problems listed in the paper, as reported by later citing work; the publisher PDF could not be retrieved, so the exact wording is taken from secondary sources).",
+      "equivalent_form_for_trees": "For a tree q = p - 1, the magic constant is forced to be (5p-3)/2, and an E-super vertex magic labelling exists iff the edges can be labelled 1..p-1 so that the vertex weights (sums of incident edge labels) are exactly the p integers (p-1)/2, ..., (3p-3)/2."
+    },
+    "theorems_lean": {
+      "magic_constant": "If q + 1 = p and (fE, fV) is an E-super VM labelling with constant k then 2k = 5p - 3.",
+      "order_odd": "Hence p is odd: no tree of even order is E-super vertex magic.",
+      "leaf_bound": "2 * #(vertices of degree 1) <= p + 1. Proof idea: the weight of a leaf is its edge label, which lies in [(p-1)/2, p-1] because the leaf's vertex label k - weight lies in [p, 2p-1]; distinct leaves have distinct vertex labels, hence distinct weights.",
+      "comb_certificates": "The comb (spine v_0..v_{m-1}, leaf u_i on each v_i, extra leaf x on v_0; p = 2m+1, m+1 leaves) with the labelling below is E-super VM, verified by kernel computation for m = 1..6.",
+      "spider_not_esvm": "The spider with legs of lengths 2,2,1,1 has no E-super VM labelling (leaf edges are forced to carry 3,4,5,6, the two inner edges 1,2, and then both middle vertices get weight 7)."
+    },
+    "comb_labelling_all_odd_p": "Spine edge v_{i-1}v_i -> i (1 <= i <= m-1); v_0u_0 -> m; v_0x -> m+1; v_iu_i -> 2m+1-i (1 <= i <= m-2); v_{m-1}u_{m-1} -> m+2. Leaf weights are m..2m and the spine weights are 2m+2, 2m+2+i (1 <= i <= m-2) and 2m+1, i.e. exactly m..3m; vertex labels are k - weight with k = 5m+1. Verified by esvm_repro.py for m = 1..300.",
+    "classification_p_le_13": {
+      "counts": "number of trees of odd order p / number that are E-super vertex magic: p=3: 1/1, p=5: 3/2, p=7: 11/5, p=9: 47/19, p=11: 235/72, p=13: 1301/402",
+      "by_leaves_p13": "leaves L: [trees, E-super VM] = 2: [1,1], 3: [12,12], 4: [78,77], 5: [219,181], 6: [350,116], 7: [325,15], 8..12: none",
+      "by_leaves_p11": "2: [1,1], 3: [8,8], 4: [36,28], 5: [64,28], 6: [66,7], 7..10: none",
+      "observations": "Every tree of odd order <= 13 with at most 3 leaves (paths and 3-leg spiders) is E-super vertex magic; the leaf bound fails to be sufficient already below the maximum (e.g. p = 9, 4 leaves: 10 of 14 trees); the degree sequence does not determine the answer (e.g. p = 7, degree sequence 3,3,2,1,1,1,1 occurs with and without a labelling).",
+      "conjecture": "Every tree of odd order with at most 3 leaves is E-super vertex magic (verified for p <= 13)."
+    },
+    "not_claimed": "A complete characterization of E-super vertex magic trees of odd order is not obtained; this submission gives a necessary condition (proved), its sharpness (constructive), its non-sufficiency (proved) and exact data up to p = 13.",
+    "reproduce": [
+      "python tools/lean_check.py ESuperVMTrees.lean",
+      "python esvm_repro.py 13 300   (standard library only; ~2 minutes)"
+    ]
+  },
+  "artifact_file": "artifacts/teranupchurch-e-super-vertex-magic-trees-proved-in-lea/esvm_repro.py",
+  "proof_file": "artifacts/teranupchurch-e-super-vertex-magic-trees-proved-in-lea/ESuperVMTrees.lean"
+}
