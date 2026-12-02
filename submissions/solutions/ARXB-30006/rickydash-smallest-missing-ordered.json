@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": ["GPT-6"],
+  "summary": "Determine a two-point distribution, with vanishing total variation error, for the smallest missing ordered fringe shape in the critical beta-splitting tree. Its transition is controlled by 2^(k-2) equally rare caterpillar orientations. A uniform gap for competing ordered shapes makes the coupon transition sharp. Every nondegenerate transition probability can occur along a subsequence.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "references": [
+    "https://arxiv.org/html/2303.02529v3#S4.SS6",
+    "https://arxiv.org/html/2609.24973v1",
+    "https://arxiv.org/html/2505.24821v3#S4",
+    "https://arxiv.org/abs/2412.12319",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3952",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3951",
+    "https://luc.devroye.org/Cai%2BDevroye--Finge%2BNonFringeSubtreesGaltonWatson-2017.pdf"
+  ],
+  "payload": {
+    "question": "Aldous and Janson, Open Problem 7: size of the smallest absent ordered fringe shape.",
+    "normalization": "Let h_k=2^(k-2), d_2=3/pi^2 and d_(k+1)/d_k=(k-1)/(2k H_(k-1)). k is the first size at least 3 for which n*d_k <= 2 log h_k; x=n*d_k-log h_k.",
+    "transition": "The mass at k+1 equals exp(-exp(-x))+o(1), the complementary mass is at k up to o(1), and the total mass elsewhere tends to zero. Every finite x is attainable as a limit.",
+    "missing_types": "At finite transition offsets, the number of absent k-shapes tends to Poisson(exp(-x)), and all absent shapes are oriented caterpillars with probability tending to one.",
+    "finite_checks": {"ordered_shapes": 23713, "exact_split_comparisons": 2970, "factorial_moments": 602, "exact_coverage_comparisons": 72}
+  },
+  "proof_file": "artifacts/rickydash-first-missing-ordered/Missing.lean",
+  "artifact_file": "artifacts/rickydash-first-missing-ordered/proof.md",
+  "reduction": {
+    "target": "Refine the known leading scale of the first absent fringe shape to its complete asymptotic distribution for critical ordered trees.",
+    "argument": "Separate the least-likely oriented caterpillars from trees branching above five leaves by a probability ratio of at least 25/12. The rest occupy only a constant multiple of the number of caterpillars and have a ratio of at least 3/2 if not caterpillars. Factorial moments and the size-count estimates then give the coverage transition. Adjacent intensities have an explicit ratio tending to zero. Coverage at one size implies coverage at every smaller size."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Extends the known first-order smallest-missing size to two adjacent integers with explicit transition masses and identifies all missing types in its critical window for ordered trees.",
+    "searched": ["primary_source_papers", "upstream_pull_requests", "site_claims", "site_verified", "site_graveyard", "mathlib", "formal_conjectures", "arxiv"]
+  },
+  "impact": {
+    "what": "An O(k)-step harmonic recurrence determines both candidate sizes and their asymptotic probabilities.",
+    "why_it_matters": "It identifies the precise obstruction to observing every possible ordered branching pattern in a single critical beta-splitting tree.",
+    "honest_size": "brick",
+    "honest_size_reason": "The first-order scale and rarest individual shapes were known. The probability gaps for their competitors yield the transition law and its realized subsequences.",
+    "if_scaled": "A separate description of near-minimal unordered shapes could give a comparable coverage theorem when orientations are forgotten.",
+    "limits": "Ordered unlabelled shapes and the critical split law only. No quantitative error bound for a given finite n. Lean checks the deterministic fringe and probability-gap lemmas. The asymptotic probability argument has a written proof for review."
+  }
+}
