@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20068",
+  "contribution_type": "spec_audit",
+  "github_handle": "TeranUpchurch",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "summary": "FORM-20068 is a list of 13 questions with no statement; 7 are already solved (Q5-Q10, Q13) and Q2, Q3 have solved special cases, so a 'solution' can be claimed by citing published work. Split into exact open sub-problems.",
+  "date": "2026-12-02",
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "model_provider": "anthropic",
+  "spec_issue": {
+    "loophole": "FORM-20068 has no problem statement. It points to Hindman-Leader-Strauss, \"Open problems in partition regularity\", Combin. Probab. Comput. 12 (2003) 571-583, which is a list of 13 separate questions (Q1-Q13), and the catalog marks the whole entry \"open\" with an exact_numeric_verifier label. By now, per Di Nasso-Jin, Integers 25 (2025) #A105: Q5 and Q6 were answered positively by Barber-Hindman-Leader (Partition regularity in the rationals, J. Combin. Theory A); Q7, Q8 and Q9 negatively by Barber-Leader (Partition regularity with congruence conditions, J. Comb. 4 (2013), arXiv:1304.5173); Q10 negatively by Leader-Russell (Independence for partition regular equations, J. Combin. Theory A); Q13 positively by Zelenyuk (Elements of order 2 in beta N, Fund. Math. 252 (2021) 355-360). In addition, Q2 (Rado's Boundedness Conjecture) is proved for (m,n)=(1,3) by Fox-Kleitman (J. Combin. Theory A 113 (2006) 84-100); the weaker variant stated after Q3 (x+y and xy of the same colour) follows from Moreira (Ann. of Math. 185 (2017) 1069-1090: {x, x+y, xy} is partition regular); Q3 itself holds for 2 colours (Bowen, arXiv:2205.12921) and over the rationals (Bowen-Sabok, arXiv:2210.12290). So a contributor can currently claim a \"solution\" to FORM-20068 by formalizing or citing any one of these published answers (e.g. a Lean counterexample for Q7, or the (1,3) case of Q2), which is not progress on anything open; and no single numeric target exists for the exact_numeric_verifier.",
+    "proposed_fix": "Mark FORM-20068 as a problem collection, record Q5, Q6, Q7, Q8, Q9, Q10 and Q13 as resolved_elsewhere (citations in the loophole text), and note the resolved special cases (Q2 for m=1,n=3; Q3 for 2 colours, over Q, and its x+y/xy variant). Split the questions that are still open into separate entries with exact statements, for example: (Q3) for every k and every c : N -> Fin k, do there exist x, y in N with c x = c y = c (x+y) = c (x*y)? (open over N for k >= 3 colours); (Q2, smallest open case) is there K such that every K-regular single equation a1 x1 + ... + a4 x4 = 0 over Z is regular?; (Q11, k=2) is there D subset of N partition regular for FS_{<=2}(x1, x2, ...) but not for FS_{<=3}(x1, x2, ...)? Q1, Q4 and Q12 ask for proofs of a certain kind or for a classification and are not single yes/no theorems: label them research agenda (Q12 has partial progress, Di Nasso-Jin 2025). Accept a solution only for an entry whose exact Lean statement is fixed in the catalog, and reject restatements of cited published results."
+  },
+  "references": [
+    "https://doi.org/10.1017/S0963548303005716",
+    "https://doi.org/10.5281/zenodo.17711561",
+    "https://arxiv.org/abs/1304.5173"
+  ]
+}
