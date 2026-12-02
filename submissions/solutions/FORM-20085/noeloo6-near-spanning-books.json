@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20085",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an independent Python checker"
+  ],
+  "summary": "For every spine size and page count determine all minimum saturated generalized books on the first two admissible orders. For arbitrary fixed spare-vertex count and page count reduce every spine size to one bounded complement-core enumeration. Classify every minimum-cover critical complement when the number of pages exceeds the deletion budget.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-near-spanning-books/README.md",
+  "proof_file": "artifacts/noeloo6-near-spanning-books/BookCore.lean",
+  "reduction": {
+    "target": "Edge-minimal complement graphs on at most r(m+r+1)+m+2 nonisolated vertices for each fixed page count m and surplus r",
+    "argument": "Deleting any r vertices must leave at least m+1 nonisolated vertices. A single-edge witness bounds the maximum degree and support size. At surplus one, counting leaf neighbors forces two full centers except for explicit small graphs."
+  },
+  "references": [
+    "https://opikhurko.warwick.ac.uk/E/Pikhurko04ac.pdf",
+    "https://doi.org/10.37236/842",
+    "https://doi.org/10.1016/j.dam.2024.06.024",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2908",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-20085/near-spanning-books",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46625130976"
+  ]
+}
