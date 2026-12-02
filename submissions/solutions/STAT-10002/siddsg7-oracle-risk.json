@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "STAT-10002",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": ["GPT-6", "Python standard library exact fractions"],
+  "date": "2026-11-30",
+  "summary": "Determines the sharp Graybill–Deal risk inflation over known-variance weighting for every equal sample size, with worst cases at unequal variances for n=4–6 and at equal variances for n>=7.",
+  "reduction": {
+    "target": "Exact variance-ratio risk benchmark for the two-sample Graybill–Deal estimator.",
+    "argument": "Normalize squared-error risk by the optimal fixed-weight risk with known variances. For equal sample sizes the excess is a one-variable beta moment series whose coefficient signs give its unique maximizing coordinate, or a boundary supremum. The maximum risk ratios are unbounded for n=2, 2 for n=3, 4/3 for n=4, about 1.21809782606825132061 for n=5, 2368/2025 for n=6, and 1+1/n thereafter. The proof also gives one-sided limits with unequal sample sizes and establishes finite unnormalized risk for every positive variance pair and n_i>=2. Full admissibility is outside this benchmark."
+  },
+  "acknowledges": ["STAT-10002/jakeybakeypants-spec-audit-graybill-deal-admissibility"],
+  "artifact_file": "artifacts/siddsg7-oracle-risk/README.md",
+  "proof_file": "artifacts/siddsg7-oracle-risk/verify.py",
+  "references": [
+    "https://doi.org/10.2307/2527652",
+    "https://arxiv.org/abs/2112.14257",
+    "https://projecteuclid.org/euclid.aos/1176344904",
+    "https://doi.org/10.1177/0008068319820305"
+  ]
+}
