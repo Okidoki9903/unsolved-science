@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20986",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Python exact fractions"
+  ],
+  "date": "2026-11-30",
+  "summary": "Proves Xu–Zhang–Chen’s sixth-power reciprocal zeta-tail floor formula for every positive index. The uncorrected polynomial first stabilizes at 782.",
+  "proof_file": "artifacts/aghilliotti-sixth-power-zeta-tail/ZetaSix.lean",
+  "payload": {
+    "source_scope": "Xu, Zhang and Chen, Journal of Mathematical Inequalities 20 (2026), 1–16, Remark 4.2, equation (4.19), p. 14, the s=6 formula printed without proof. Hwang–Song and Knyszewski established the eventual formula and are credited.",
+    "result": "The floor of the inverse real sixth-power tail is 0, 57 at the first two positive indices and otherwise the floor of the printed degree-five polynomial plus 1625/(192n). Dropping that correction is valid from n=782 onward and fails at n=781.",
+    "method": "Two rational functions sandwich each positive sixth-power summand by successive differences. Telescoping gives a tail enclosure. Positive-coefficient polynomial identities prove floor stability for n>=813; exact rational comparisons handle the 812 smaller indices.",
+    "verification_scope": "Lean proves the all-index source formula directly for the convergent real series and verifies the sharp correction threshold as two exact theorems. Independent Python rational arithmetic replays all 812 small-index comparisons and equivalence of the earlier Hwang–Song eventual expression on the 48 residue classes."
+  },
+  "references": [
+    "https://files.ele-math.com/articles/jmi-20-01.pdf#page=14",
+    "https://future-in-tech.net/17.2/R-KyunghwanSong.pdf#page=3",
+    "https://web.math.princeton.edu/~fk4805/revised_manuscript.pdf"
+  ],
+  "artifact_file": "artifacts/aghilliotti-sixth-power-zeta-tail/check.py"
+}
