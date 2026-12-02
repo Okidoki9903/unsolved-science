@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10036",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy",
+    "SQLite"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "In an independent modern dataset, 1,224 people had qualifying repeat temperatures from the same clinician, method and season. The paired slope was −0.596°C per decade. One clinician contributed 99.09% of the squared-time weight, and six-clinician resampling gave a broad interval of −2.575 to +2.760. All primary pairs used tympanic thermometers. The study separates repeated-person change from identification of a historical cohort effect.",
+  "reduction": {
+    "target": "Quantify the temperature change observable under matched repeated examinations and identify which historical explanations those records can distinguish.",
+    "argument": "From the original 16,830 complete-case visits in Gurven et al., choose one pair per person, at least 365 days apart, with identical clinician, method and wet/dry season. The measured mean change is −0.154°C across a median interval of 2.05 years. An exhaustive SQL join reproduces the primary and sensitivity fits independently. Only six clinicians contributed qualifying pairs, one supplying 1,161 of the 1,224 people. Exact enumeration of the six-group bootstrap quantifies the uncertainty across observers. The oral and tympanic coverage had zero overlapping calendar months. Matching rules out a between-method switch within the chosen pairs, while aging and examination time advance together within people. Historical US birth-decade estimates come from their original publication and use a different estimand. A common cause remains unidentified."
+  },
+  "proof_file": "artifacts/rickydash-matched-examinations/repro.json",
+  "references": [
+    "https://doi.org/10.7554/eLife.49555",
+    "https://doi.org/10.1126/sciadv.abc6599",
+    "https://osf.io/3q4nw/",
+    "https://osf.io/download/am4vn/",
+    "https://www.nber.org/research/data/union-army-data-set",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3673"
+  ]
+}

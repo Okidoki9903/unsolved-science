@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10036",
+  "title": "Repeating temperature measurements under matched examination conditions",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py cache/temperature_data.csv rerun",
+    "expected_runtime_minutes": 1
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 10036,
+  "deterministic_notes": "One longest eligible pair per participant. Two independent pair selection and regression implementations. All 46,656 clinician resamples for the primary analysis are enumerated.",
+  "datasets": [
+    {
+      "name": "Gurven, Kraft et al., original temperature_data.csv (complete-case analytic sample)",
+      "url": "https://osf.io/download/uakf5/",
+      "sha256": "711fcbb5d5726fdf80d69fc3f96e42d9321da0cdb26240e027684ca56ceb71ef",
+      "license": "Author-posted reproduction data. OSF lists no license. Only aggregate results are redistributed."
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "f5be7df26738dcee85e6002b117e5d948dfe9b48d03e5d3e27fe004402486efa"
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "c0f6516fb17ba7faff765593c0dce12533ce514c39d19333b2adf5b71d7b4e12"
+    },
+    {
+      "path": "check.py",
+      "sha256": "b0efd072237c2b23b40ab8dbe4621051eb4f3c9d83594cd4418c5bbe2878ca45"
+    },
+    {
+      "path": "figure.py",
+      "sha256": "4d22a0f33911513f92413739cde3b3d1abe989cb894ffb0d822b89fbc57d6da9"
+    },
+    {
+      "path": "pair_visits.py",
+      "sha256": "e9f69d99c98758ef4b4ba332321cdd95a899a851e8f9559f0095572043b34845"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "9cb4dd4c4e44902e837d3417eb78f88f47dc46dce24c290f847a9059c0180faa"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "1ba98a4c52a583506f4786c0096053ea0e27522eee30791e6faef3113d04649b"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "3f6876f5bc8855f33b5bb8384cb8eee03c820c43b8b485cb09a7e7594402fef4"
+    },
+    {
+      "path": "results/matched-temperatures.png",
+      "sha256": "f2f8a33546be3182aaedf1330daa55efe2cbc943fd906779d77e5480601cd908"
+    },
+    {
+      "path": "results/results.json",
+      "sha256": "a1f992b4550be85d430c780ebcbbf56c31742e4380baaffd65f9133dfc80243f"
+    },
+    {
+      "path": "results/verification.json",
+      "sha256": "92d180f93abd6ebb5411c0ea67542699e66a833db3ec8f7f231ca33c10c9e24e"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "archive_visits",
+      "value": 16830,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "primary_people",
+      "value": 1224,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "primary_clinicians",
+      "value": 6,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "primary_slope_c_per_decade",
+      "value": -0.596283047890084,
+      "tolerance": 1e-09,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "largest_clinician_weight_share",
+      "value": 0.9908732711794438,
+      "tolerance": 1e-09,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "exact_clinician_resamples",
+      "value": 46656,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "exact_clinician_lower",
+      "value": -2.5749031368624142,
+      "tolerance": 1e-09,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "exact_clinician_upper",
+      "value": 2.7597082623531075,
+      "tolerance": 1e-09,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "calendar_months_covering_both_methods",
+      "value": 0,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    }
+  ]
+}
