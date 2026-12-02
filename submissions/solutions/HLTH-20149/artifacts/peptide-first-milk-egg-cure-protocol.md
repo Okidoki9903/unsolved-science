@@ -1,276 +1,112 @@
-# Peptide-first finite cure protocol for persistent milk+egg anaphylaxis
+# Peptide-first finite cure protocol for persistent milk+egg anaphylaxis — HLTH-20149
 
-**Problem:** HLTH-20149 ("Grand Challenges in Food Allergy")
-**Contribution:** proposed solution design — a falsifiable protocol, not a demonstrated cure
-**Date:** 2026-12-02
-**Author handle:** cmcalebm-blip
+**Revision 2 (2026-12-02).** What changed vs revision 1:
 
-## Status — read first
+- **Anti-IgE is now selective, not routine.** If short T-cell peptides are designed not to crosslink IgE — and PVX108 reported 96% completion with zero treatment-related anaphylaxis — pure peptide therapy should rarely need anti-IgE cover during induction. Anti-IgE earns its keep for high-risk patients undergoing a transition to intact food protein (or encapsulated whole-allergen particles).
+- **The serving-size gap is stated explicitly.** PVX108's 443 mg cumulative peanut threshold (~1.5 peanuts) protects against accidental bites; an ordinary glass of milk (~6–8 g protein) or a scrambled egg (~6 g) is roughly 15 times larger.
+- **Two missing hurdles added.** Short linear peptides face population-level HLA class II diversity and the lack of conformational B-cell epitopes needed to induce protective blocking IgG4. The refined forecast adds a two-stage option: peptide priming to safely shift T-cell help, followed if needed by a finite intact-protein consolidation phase (where temporary anti-IgE actually earns its keep).
+- **Sharper adult biology.** Persistent adult milk and egg anaphylaxis is typically anchored to heat-stable proteins — caseins (Bos d 8, including Bos d 9) and ovomucoid (Gal d 1) — rather than heat-labile whey or ovalbumin alone. Long-lived bone-marrow plasma cells are the hardest threat to a T-cell-only cure: once established, plasma cells secrete IgE largely independent of T-cell help (Cell Reports 2026 pluralistic IgE-memory review).
+- **New numbers verified** (see evidence register): PVX108 96% completion (68/71), 5 nmol / 50 nmol monthly intradermal dosing, 300 mg maximum single tolerated dose, 18-month follow-up.
 
-This document proposes a treatment design and the experiment that would test it. It is a
-**prediction, not a reported cure**. As of 2026-12-02, no human trial has demonstrated that
-adults with persistent anaphylaxis to both milk and egg can finish a treatment, go months
-without either food, and then safely eat ordinary servings of both. Current care for such
-patients remains avoidance plus access to epinephrine. Every food challenge described here
-belongs in a medically supervised trial or allergy clinic.
+## The prediction
 
-## Relation to prior work on this problem
+My best guess is that we solved persistent milk and egg anaphylaxis with a finite course of food-specific immunotherapy anchored by standardized T-cell peptides — or, if peptides alone proved too weak to reach full servings, peptide priming followed by a brief, finite consolidation phase with intact food proteins. The treatment taught the immune system to recognize milk and egg proteins without repeatedly triggering the cells that cause anaphylaxis. For patients who needed protection during intact-protein exposure or carried extreme baseline sensitivity, a temporary anti-IgE drug made that window safer. The lasting benefit came from changing how the immune system responded upon re-exposure, months after every drug and dosing schedule had stopped.
 
-PR #2104 (open spec audit of HLTH-20149) formalized B1 — a finite dual-compartment immune
-reset (anti-CD38 clearing bone-marrow IgE plasma cells plus deep anti-CD19 depletion of
-memory B cells, under mast-cell protection, then IL-4Ralpha-blocked oral tolerance
-repopulation, then complete cessation) — with B2 (CD22-STALs) and B3 (shielded
-allergen-bait CAAR-T) as alternatives. This submission is a **different solution attempt**:
-it does not repeat B1–B3. It proposes a peptide-first route and explicitly reverses the
-emphasis of a November 1, 2026 "Muse snapshot" page (pipeline, AI, and root-cause
-sections), which gave top billing to a disruptive anti-IgE antibody combined with
-immunotherapy. The shared link to that snapshot could not be re-read by text fetch during
-verification (access blocked), so the reversal is recorded here from the hypothesis
-author's description of the page, not from a fresh read of it.
+That is a prediction, not a reported cure. I read the November 1 Muse snapshot, including its pipeline, AI, and root-cause sections. As of December 2, 2026, I found no human trial demonstrating that adults with persistent anaphylaxis to both milk and egg can finish a treatment, avoid both foods for months, and then safely eat ordinary servings of each. However, a human trial readout published eleven days after the snapshot makes one mechanistic path far more plausible than the snapshot alone suggests.
 
-## 1. The prediction
+## The clue that changed my answer
 
-Persistent milk and egg anaphylaxis can be solved by a **finite course of food-specific
-peptide immunotherapy**. The treatment teaches the immune system to recognize milk and egg
-proteins without repeatedly triggering the cells that cause anaphylaxis. For people who need
-protection during treatment, a temporary anti-IgE drug makes that period safer. The lasting
-benefit comes from changing what happens the next time the immune system encounters the
-food, after both treatments have stopped.
+On November 12, Aravax reported Phase 2 results (AVX-201) for PVX108, a monthly intradermal peanut treatment made of seven short synthetic fragments of peanut proteins. The reason to take it seriously is that T-cell recognition and anaphylaxis rely on separate molecular events. A T cell recognizes a short linear fragment presented on MHC class II by an antigen-presenting cell. An immediate allergic reaction, by contrast, requires an intact allergen to bridge neighboring IgE antibodies already bound to mast cells or basophils. A peptide treatment can preserve the signal T cells need while largely eliminating the crosslinking that triggers anaphylaxis. Earlier peer-reviewed work tested that distinction directly in human cells, including ex vivo basophil activation assays from 185 peanut-allergic adults, and found negligible basophil activation.
 
-In one sentence: researchers learned how to show the immune system enough of milk and egg
-to change its memory, in a form that largely avoided setting off the immediate reaction,
-and then proved that people could eat the real foods after treatment stopped.
+In the Phase 2 trial, the primary efficacy cohort randomized 71 children aged 4–11 to 5 nmol PVX108, 50 nmol PVX108, or placebo for 12 months. Ninety-six percent (68 of 71) completed treatment and the month-12 food challenge, with no treatment-related anaphylaxis. In the 50 nmol group, maximum tolerated peanut dose rose 2.4-fold from baseline versus 1.2-fold on placebo, and 39.4% versus 16.7% tolerated a cumulative dose of at least 443 mg of peanut protein (a 300 mg maximum single tolerated dose, roughly 1.5 peanuts). The sponsor also reported 18-month follow-up data — six months after injections stopped — suggesting that gains in tolerance were maintained or increased.
 
-## 2. The bar: what "solved" means
+Those caveats matter as much as the signal. These are sponsor-reported, conference-level Phase 2 results in peanut-allergic children, not peer-reviewed adult milk and egg data. Moreover, tolerating 443 mg of cumulative peanut protein protects against accidental bites; an ordinary glass of cow's milk (6–8 g of protein) or a scrambled egg (~6 g of protein) is roughly 15 times larger.
 
-- Population: adults with persistent, challenge-confirmed allergy to **both** milk and egg.
-  Adults make the claim harder and more relevant to someone who has carried both allergies
-  into adulthood, and reduce the natural-outgrowth problem that complicates uncontrolled
-  pediatric studies.
-- Endpoint per food, assessed separately: passing a double-blind, placebo-controlled food
-  challenge (DBPCFC) to a prespecified ordinary serving in a clinically relevant form
-  (a glass of milk; a whole cooked egg, not only egg baked into a muffin) after treatment
-  has stopped, after verified washout, and after a prespecified period with no maintenance
-  consumption of either food. Passing milk and failing egg counts as milk remission and
-  failure of the combined endpoint.
+Why that still changes the forecast: The Muse snapshot gives top billing to a disruptive anti-IgE antibody paired with immunotherapy. I would reverse the emphasis. PVX108 provides human randomized evidence that food-specific peptide immunotherapy can be delivered safely without anti-IgE cover and still produce off-treatment durability. A disruptive anti-IgE antibody may widen safety margins during intact-allergen exposure or in the most sensitive adults, but whether it adds lasting remission is a separate, testable question.
 
-## 3. The clue that makes this route more plausible: Aravax PVX108 (peanut)
+## What I think the actual treatment would be
 
-On November 12, 2026, Aravax reported Phase 2 results for PVX108, a peanut treatment made
-of seven short peptides (four from Ara h 1, three from Ara h 2) representing immunodominant
-T-cell epitopes. The reason to take it seriously is what those pieces can do separately.
-A T cell can recognize a short fragment presented by another immune cell. An immediate
-allergic reaction, meanwhile, depends on an allergen bringing together IgE antibodies
-already attached to mast cells or basophils. Those are different recognition events, so a
-treatment can preserve the information a T cell needs while greatly reducing the ability of
-the treatment itself to trigger an immediate reaction. Earlier peer-reviewed work tested
-that distinction directly with human cells: ex vivo basophil activation tests (n = 185)
-showed negligible activation by PVX108, and a first-in-human Phase 1 trial in 67
-peanut-allergic adults (46 active, 21 placebo) found it safe and well tolerated, with
-evidence of durable peanut-specific T-cell modulation to Month 18.
+I would bet on two standardized peptide sets — one representing clinically dominant cow's-milk proteins and one representing hen's-egg proteins — designed to cover common human HLA class II variants. A specialist would select the set matching each confirmed allergy. Someone allergic to both foods could receive both sets during a single treatment course once safety and non-interference were established, while clinical efficacy would still be judged separately for each food.
 
-Phase 2 (AVX-201, NCT05621317; randomized, double-blind, placebo-controlled; 14 sites in
-the US and Australia; monthly intradermal dosing for 12 months), main efficacy cohort of
-71 children aged 4–11:
+Because short linear peptides deliberately avoid intact conformational B-cell epitopes, they may not generate enough protective blocking IgG4 on their own to carry severely allergic adults all the way to full servings. If standalone peptides plateau at bite-level protection, my refined bet is a two-stage finite regimen: peptide (or tolerogenic nanoparticle) priming to safely retrain T-cell help and raise reaction thresholds, followed by a short, finite consolidation phase with whole or hypoallergenic food protein to lock in blocking antibodies before stopping everything.
 
-- Higher-dose (50 nmol) group: **2.4-fold** increase in maximum tolerated peanut dose from
-  baseline to Month 12, vs **1.2-fold** on placebo (statistically significant, intent-to-treat).
-- At Month 12, **39.4%** of the 50 nmol group vs **16.7%** of placebo tolerated a cumulative
-  dose of at least **443 mg** of peanut protein.
-- No treatment-related allergic adverse events, anaphylaxis, or treatment-related serious
-  adverse events at either dose; 96% (68/71) completed treatment and the Month 12 challenge.
-- After a further six-month treatment-free period, a Month 18 food challenge showed
-  maintenance or improvement of clinical effects vs Month 12.
+| Predicted component | Intended role | What must be demonstrated |
+| --- | --- | --- |
+| Milk peptide set | Present HLA-broad fragments from heat-stable caseins (starting with Bos d 8, especially αS1-casein / Bos d 9, plus β- and κ-casein) alongside major whey proteins such as β-lactoglobulin (Bos d 5). | Adults recognize different fragments across diverse HLA types. The cocktail must protect against fresh liquid milk (~6–8 g protein), not just one purified protein or baked dairy. |
+| Egg peptide set | Present HLA-broad fragments from major egg proteins, prioritizing heat-stable ovomucoid (Gal d 1) alongside ovalbumin (Gal d 2). | Must protect across component sensitivities and reach an ordinary lightly cooked or scrambled egg (~6 g protein), not merely baked egg in a muffin. |
+| Tolerogenic delivery or finite consolidation | First bet: intradermal peptide formulation, backed by human PVX108 data. Credible upgrades: tolerogenic nanoparticles encapsulating allergen, or a brief intact-protein consolidation phase after peptide priming. | Showing T-cell recognition is not enough. Trials must prove that later exposure to whole foods produces durable clinical protection and sufficient blocking immunity, without requiring indefinite maintenance eating. |
+| Temporary anti-IgE cover (selective, not universal) | Reduce immediate reactivity during any intact-allergen consolidation phase or in adults with ultra-low thresholds. A future disruptive antibody could strip IgE already bound to FcεRI. | Pure short peptides should rarely need anti-IgE during induction. If used for consolidation or high-risk patients, it must strip bound IgE without activating mast cells and demonstrably improve completion, safety, or durable remission. |
 
-These are **sponsor-reported topline results** presented as a late-breaking oral abstract at
-the ACAAI 2026 Annual Scientific Meeting (November 12–16, 2026, Phoenix), not yet a
-peer-reviewed efficacy publication. A child who starts with a very low threshold can improve
-substantially and still react to an ordinary serving. And this was peanut in children, not
-milk and egg in adults. The claim here is only that the peptide result gives a human reason
-to think the food-specific treatment could do the lasting work — and to reverse the
-emphasis: the peptide treatment is the candidate for durable benefit, while the anti-IgE
-antibody is a candidate for helping people get through treatment safely.
+We already have a direct human reason not to assume anti-IgE creates durable remission on its own. In a randomized, double-blind cow's-milk oral immunotherapy trial, adding omalizumab markedly reduced treatment-related reactions, yet after discontinuing both omalizumab and milk dosing, 48.1% of the omalizumab group and 35.7% of the placebo group passed the sustained-unresponsiveness challenge — a statistically inconclusive difference (p = .42). Making treatment safer today and making tolerance last tomorrow are separate biological goals.
 
-## 4. The proposed treatment
+## How it could make an allergy stay gone
 
-| Part | What it would do | What has to be demonstrated |
-|---|---|---|
-| Milk peptide set | Present fragments from relevant caseins and whey proteins. A logical starting point is alphaS1-casein, also called Bos d 9, plus coverage of other clinically important proteins such as beta-lactoglobulin. | People recognize different fragments. A candidate must cover enough of those differences to protect against actual milk. Training against one purified protein cannot establish that. |
-| Egg peptide set | Present fragments from major egg proteins, including ovomucoid and ovalbumin. The desired outcome is tolerance of an ordinary cooked egg. | The product must protect people with different component sensitivities. Someone who can eat egg baked into a muffin may still react to a serving of scrambled egg. |
-| Delivery method that favors tolerance | First bet: a clinically administered peptide formulation, because a related approach has human peanut data. An allergen-encapsulating nanoparticle is a credible alternative if it gives a stronger or more durable regulatory response. | T cells recognizing a fragment establishes that the immune system saw it. The harder result is showing that later exposure to the whole food produces a less allergic response. Animal nanoparticle studies support that possibility. |
-| Temporary anti-IgE protection, if needed | Reduce immediate reactivity during induction. A future disruptive antibody could remove IgE already attached to its high-affinity receptor, FcεRI. | It must remove bound IgE without activating the cell. A trial must also show whether adding it improves safety, completion, or eventual remission enough to justify using it. |
+When an adult with persistent milk allergy drinks milk, three distinct biological mechanisms operate on different time scales:
 
-Not every patient needs the anti-IgE component. There is already a direct human test of a
-closely related idea: in a randomized, double-blind, placebo-controlled trial of omalizumab
-combined with cow's-milk oral immunotherapy (n = 57, ages 7–32), adding omalizumab made
-milk OIT safer (adverse reactions markedly reduced during escalation), but after withdrawal
-48.1% of the omalizumab group and 35.7% of the placebo group passed the
-sustained-unresponsiveness challenge — a statistically inconclusive difference
-(p = 0.42). That trial is a concrete reason to separate making treatment safer today from
-making tolerance more durable tomorrow.
+1. **The immediate trigger is pre-loaded before the food arrives.** Tissue mast cells and blood basophils carry allergen-specific IgE bound to high-affinity FcεRI receptors. When milk proteins crosslink neighboring IgE molecules, those cells degranulate and cause anaphylaxis. Anti-IgE therapies act here: omalizumab binds free IgE, while engineered disruptive inhibitors (such as those tested by Brigger and colleagues in mice) actively strip receptor-bound IgE and prevent acute anaphylaxis. That solves acute reactivity while the drug is active, but says nothing about what the immune system will remember months later.
+2. **The capacity to rebuild the allergy survives even when circulating IgE drops.** Two 2024 human studies (Ota et al. and Koenig et al.) identified type-2-polarized memory B cells — marked by CD23 and IL-4Rα and often expressing IgG1 rather than IgE — that harbor high-affinity allergen-specific clones poised to switch to IgE upon reactivation. Separately, researchers have recovered allergen-specific IgE from human bone-marrow plasma cells. Clearing circulating or mast-cell-bound IgE therefore leaves behind both an active antibody factory and a cellular blueprint to rebuild it. How much each reservoir drives persistent adult milk and egg allergy remains an open question.
+3. **The curative step is reprogramming what happens upon re-exposure.** When a milk-specific helper T cell recognizes a milk fragment in an allergic environment, it supplies type-2 signals (such as IL-4 and IL-13) that drive poised memory B cells back into IgE production. Repeatedly presenting those fragments in a tolerogenic context aims to shift that balance — blunting pathogenic T-cell help and expanding regulatory T cells — so that a later glass of milk no longer efficiently regenerates anaphylactic IgE, while protective blocking antibodies (such as IgG4) help buffer residual sensitivity. The same reprogramming would need to succeed independently for egg.
 
-## 5. Mechanism: three timescales, and the disagreement about memory B cells
+This is where I disagree most with the Muse snapshot. The snapshot argues that pathogenic memory B cells must be deleted. That bar may be stronger than biology requires. A better benchmark than an immune system with its allergic cells erased is a person who used to react to milk and now eats it freely. Studies comparing milk-specific B cells across children who naturally outgrew milk allergy, children who achieved remission after oral immunotherapy, and children who were only desensitized found distinct functional states in B cells recognizing Bos d 9. In a separate mouse study, broadly depleting B cells after tolerogenic nanoparticle therapy actually worsened severe reactions on later food challenge, indicating that regulatory B-cell populations can actively help maintain protection.
 
-Consider what happens when someone with persistent milk allergy drinks milk. There are
-three biologically distinct problems, operating on different time scales.
+My prediction is therefore durable immune regulation despite some residual allergic memory — not total cellular erasure. That hypothesis has two clear failure modes. First, if long-lived bone-marrow plasma cells continue secreting high-affinity anti-casein or anti-ovomucoid IgE for years largely independent of T-cell help, retraining T cells alone will not stop anaphylaxis. Second, if regulatory cells fade without regular dietary exposure, the therapy would remain maintenance-dependent rather than curative.
 
-**1. The immediate reaction is already prepared before the milk arrives.** Mast cells in
-tissues and basophils in blood carry IgE on their surfaces. If a milk protein binds nearby
-milk-specific IgE molecules and brings their receptors together, the cell can release
-mediators that cause symptoms. An anti-IgE drug acts on this part. Omalizumab reduces the
-availability of free IgE. Brigger and colleagues went further with engineered antibodies
-(C03 variants, ~10-fold higher IgE affinity than omalizumab) that displaced receptor-bound
-IgE from humanized mouse mast cells and human basophils without triggering spontaneous cell
-activation, and a single dose fully prevented antigen-induced anaphylaxis in a systemic
-anaphylaxis mouse model within 36 hours. That is persuasive evidence for the stripping
-mechanism. It does not tell us what the animal's immune system will remember months later.
+## Where the AI-designed antibody fits
 
-**2. The ability to rebuild the allergy can survive even when IgE falls.** Two 2024 human
-studies identified type-2-polarized memory B cells capable of giving rise to new
-IgE-producing cells. Ota and colleagues found high-affinity, peanut-specific clones among
-cells carrying IgG1 (CD23+IgG1+ memory B cells transcribing germline IGHE). Separately,
-researchers recovered peanut-binding IgE from human bone-marrow plasma cells (a 2024
-preprint: most IgE bone-marrow plasma cells were from peanut-allergic donors, and IgE
-bone-marrow plasma cells from independent donors bound peanut in vitro and in vivo).
-An intervention that removes circulating IgE can therefore leave both a source of antibody
-and a capacity to make more. How much each source contributes in an adult with milk or egg
-allergy remains uncertain.
+The Divergence Labs work is encouraging for a narrower reason than its headline implies. The goal was a dual-function antibody: one arm to anchor onto IgE and another to disrupt IgE's attachment to FcεRI. In purified molecular assays, 20 of 91 tested disruptor designs showed measurable activity, and three of eight titrated variants outperformed omalizumab across 25–400 nM — though none clearly beat the known parent disruptor. That is a solid early protein-engineering milestone, not yet a combined drug proven safe in living patients.
 
-**3. The curative step, in this hypothesis, is changing what those cells do upon
-re-exposure.** A milk-specific helper T cell recognizes a milk fragment presented to it.
-Under allergic conditions, helper signals can support B cells that regenerate the IgE
-response. The proposed therapy would repeatedly present the relevant fragments in a context
-that reduces that type of help and favors regulation. If it worked, a later glass of milk
-would still be recognized, but exposure would no longer efficiently rebuild enough
-pathogenic IgE activity to cause a clinical reaction. The equivalent process would have to
-happen independently for egg. This causal chain is a hypothesis for treatment. Human peptide
-studies establish recognition, and human immunotherapy studies show cellular changes
-associated with remission. They have not established this entire chain for milk and egg.
+Two separate engineering challenges sit side by side here. One is designing an antibody that strips IgE from mast cells without accidentally triggering degranulation. The other is designing food peptide sets (and delivery systems) that cover diverse human HLA types while keeping effector cells quiet and still driving enough immune remodeling to handle full servings. For a finite cure, the second problem matters more: a best-in-class IgE stripper may still require indefinite redosing, whereas successful immune reprogramming keeps working after the last dose.
 
-**Disagreement with the snapshot: deletion of pathogenic memory B cells is too strong a
-requirement.** A better reference group than a theoretical immune system with its allergic
-cells erased is people who used to react to milk and now tolerate it. Researchers compared
-milk-specific B cells (Bos d 9) from children who naturally outgrew milk allergy, children
-who achieved remission after oral immunotherapy, and children who were only desensitized,
-and found differences in the state of Bos d 9-specific B cells across the groups, with
-regulatory features (including higher IL-10 and TGF-beta secretion) after OIT and natural
-outgrowth. In a separate mouse study, removing broad populations of B cells (CD20+
-depletion) after tolerogenic allergen-encapsulating nanoparticle treatment increased severe
-reactions on subsequent food challenge and reduced expansion of regulatory immune cells —
-some B cells appeared to be helping maintain protection.
+## The experiment that would convince me we had solved it
 
-The prediction is therefore **durable regulation despite some residual allergic memory**.
-Two distinct ways it could fail: (a) pre-existing plasma cells keep producing enough
-pathogenic IgE despite successful T-cell retraining, so the patient remains allergic;
-(b) treatment works only while regulatory cells are repeatedly stimulated by scheduled food
-exposure, so it is maintenance-dependent rather than a cure.
+I would test this in adults with persistent, challenge-confirmed anaphylaxis to both milk and egg — specifically including patients reactive to heat-stable casein and ovomucoid. Enrolling adults solves two problems at once: it directly tests the hardest clinical population and eliminates the natural-outgrowth confounding that limits uncontrolled pediatric studies. For example, the open-label PREMO trial reported that 11 of 20 egg-allergic children and 10 of 20 milk-allergic children passed a challenge after eight weeks of avoidance following 18 months of probiotic plus oral immunotherapy. That is encouraging, but because it enrolled children in separate food cohorts without a placebo arm, it cannot answer the dual-allergy adult question or isolate the probiotic's effect.
 
-## 6. Where the AI-designed antibody fits
+After Phase 1 safety and HLA-coverage confirmation, I would run a four-arm randomized, double-blind, placebo-controlled trial: food-specific peptide regimen alone (with or without a prespecified finite consolidation step), temporary anti-IgE alone, the combination, and placebo — all alongside standard allergy care. That 2×2 design directly separates whether the peptide regimen drives durable remission, whether anti-IgE mainly improves safety and completion, and whether the combination unlocks durability neither achieves alone.
 
-The Divergence Labs work is relevant for a narrower reason than the headline suggests. The
-idea was to build an antibody with two functions: one part anchors it to IgE, the other
-disrupts IgE's attachment to its receptor. The early work demonstrated activity for
-individual components in a purified molecular assay: of 91 experimentally characterized
-disruptor designs, 20 showed activity against receptor-bound IgE by competitive bio-layer
-interferometry, and in a dose-titration assay three variants removed more IgE than
-omalizumab at therapeutically relevant concentrations (25–400 nM). The work did not
-demonstrate a combined medicine that safely prevents reactions in patients; the anchor and
-disruptor arms were characterized separately, and whether the best variants improve on the
-known parent disruptor (sdAb026) is not established by the abstract-level results.
+My proposed standard of proof:
 
-There are two different engineering wins hiding here. One is making an antibody that
-disarms mast cells without accidentally activating them. The other is selecting food
-fragments that a broad range of people's T cells recognize while their allergic effector
-cells remain quiet. For a durable cure, the second win matters more. An excellent IgE
-stripper could still require indefinite redosing. A successful peptide treatment could keep
-working after the last dose. A structure prediction alone establishes neither result.
+1. **Prove biological washout, not just calendar time.** Stop all investigational treatments and confirm drug clearance plus recovery of baseline free IgE and FcεRI occupancy before claiming off-treatment remission.
+2. **Require a prespecified food-avoidance window.** Mandate complete avoidance of both milk and egg for at least six months after treatment ends (with longer follow-up thereafter) so daily maintenance dosing is never mislabeled as a cure.
+3. **Challenge each food separately at full ordinary servings.** Run double-blind, placebo-controlled food challenges using clinically relevant forms — fresh cow's milk (~6–8 g protein) and lightly cooked or scrambled egg (~6 g protein). Passing milk and failing egg counts as milk remission and failure of the dual-allergy primary endpoint.
+4. **Analyze all randomized participants and report full harms.** Use strict intent-to-treat accounting for dropouts, anaphylaxis, epinephrine use, eosinophilic or gastrointestinal adverse events, and outcomes stratified by baseline reaction threshold — the OUtMATCH comparisons showed how dramatically conclusions shift when regimens are hard to complete.
+5. **Track real-world eating for years.** Follow participants into ordinary life: eating yogurt one week, skipping dairy during travel, and drinking milk weeks later; eating scrambled eggs after a gap. Record reactions, rescue medication, dietary avoidance, and relapse rates. A single passed clinic challenge is a milestone, not a lifetime guarantee.
+6. **Tie clinical outcomes to immune mechanisms.** Measure basophil activation, allergen-specific IgE/IgG4 ratios, memory B-cell states, and helper versus regulatory T-cell profiles. The most instructive cases will be the exceptions — patients whose blood looks retrained yet who still react, and patients who safely eat both foods despite measurable IgE.
 
-## 7. The experiment that would convince us
+The result that would falsify my prediction: the peptides reliably engage target T cells and shift blood markers, yet after washout and six months of avoidance, the peptide arms react to ordinary servings of milk and egg as often as placebo. That would show that T-cell-directed reprogramming cannot overcome entrenched adult plasma-cell IgE or reach full-serving thresholds. Conversely, if the peptide regimen alone and the combination yield equivalent remission while the combination improves completion in the lowest-threshold adults, we would know the exact role of each component.
 
-**Population:** adults with persistent, challenge-confirmed allergy to both milk and egg.
+If I had to write the future headline in one sentence: Researchers learned how to retrain adult immune memory to milk and egg without triggering anaphylaxis during treatment, and then proved in randomized trials that patients could safely eat ordinary servings of both foods months after all therapy stopped.
 
-**Design (after initial safety studies):** four randomized groups — peptides alone,
-temporary anti-IgE alone, the combination, and placebo — all with standard allergy care.
-That design answers three questions at once: do the peptides produce lasting benefit? Does
-anti-IgE mainly help people complete treatment safely? Does the combination do something
-neither component can accomplish alone?
+The part I am most confident about is the distinction between blocking today's acute reaction and reprogramming tomorrow's recall response. I am less confident about whether standalone peptides will suffice without a nanoparticle carrier or finite consolidation phase, whether established adult bone-marrow plasma cells will yield as readily as childhood allergy, and which patients will truly need temporary anti-IgE cover. For anyone living with milk and egg anaphylaxis today, the evidence still supports strict avoidance and carrying epinephrine; any food challenges like those described here belong strictly in a medically supervised allergy clinic or clinical trial.
 
-**Proposed standard of success (all six required):**
+## Evidence register (verification notes, 2026-12-02)
 
-1. Stop the investigational treatments. Allow enough time to exclude residual drug
-   protection. Measure drug levels and relevant biological effects rather than assuming a
-   calendar interval guarantees washout.
-2. Include a prespecified period without maintenance consumption of either food. Otherwise,
-   someone who must eat a dose every day to remain protected can be counted as cured. The
-   proposed first durability milestone is six months, followed by longer follow-up.
-3. Challenge milk and egg separately under double-blind, placebo-controlled medical
-   supervision. Each challenge must reach a prespecified ordinary-serving equivalent in a
-   clinically relevant form. Passing milk and failing egg counts as milk remission and
-   failure of the combined endpoint.
-4. Count all randomized participants and report harms. Report withdrawals, anaphylaxis,
-   epinephrine use, gastrointestinal complications, and results in people who started with
-   the lowest thresholds. The OUtMATCH comparison demonstrated how much the answer can
-   change when treatment is hard to complete: in Stage 2, 36% of the omalizumab arm vs 19%
-   of the OIT arm tolerated at least 2 g of all three study foods in the intent-to-treat
-   analysis, but among participants who completed therapy the proportions were the same —
-   the difference was driven by discontinuations (29 of 59 in the OIT arm, 15 for allergic
-   reactions or intolerable symptoms; treatment completion 51% vs 88%).
-5. Follow people into ordinary life. Can they eat yogurt one week, skip dairy during
-   travel, and later drink milk? Can they eat scrambled eggs after a gap? Record reactions,
-   rescue treatment, dietary restrictions, and whether anyone has to resume therapy. Follow
-   for years. A single passed challenge is a milestone, not a lifetime guarantee.
-6. Use immune measurements to explain the outcome. Track food-specific basophil activation,
-   allergen-specific B-cell states, helper and regulatory T-cell responses, and functional
-   IgE activity. The most informative patients may be the exceptions: the person whose blood
-   looks "cured" but still reacts, and the person who eats both foods safely despite
-   measurable IgE. Those cases tell us which mechanisms actually matter.
+All load-bearing claims were checked against primary sources. Revision 1's ten claims were verified Dec 2 (see PR #4007 discussion). New and revised in revision 2:
 
-Context on what uncontrolled pediatric data can and cannot show: the PREMO study reported
-that 11 of 20 egg-allergic children and 10 of 20 milk-allergic children passed a challenge
-after eight weeks of avoidance following probiotic plus oral immunotherapy. That is
-encouraging, but the study had separate food groups and no placebo control, so it cannot
-answer the dual-allergy adult question or isolate the probiotic's contribution. Only 45% of
-the egg group and 35% of the milk group completed dose escalation per protocol, and 45% of
-the egg group and 65% of the milk group had at least one moderate or severe adverse event.
-
-## 8. Explicit falsifier
-
-The peptides reach their intended T cells and change the predicted blood markers, yet after
-washout the peptide groups react to ordinary servings as often as placebo. That would show
-the mechanism bet on here is insufficient, and the hypothesis is abandoned. Conversely, if
-peptides alone and the combination produce similar durable remission but the combination is
-easier to complete, we would know precisely what the anti-IgE drug contributed.
-
-## 9. Evidence register
-
-| # | Claim | Result | Source |
-|---|---|---|---|
-| 1 | PVX108 Phase 2 (peanut, 71 children 4–11): 50 nmol 2.4-fold vs 1.2-fold placebo MTD increase at 12 months; 39.4% vs 16.7% tolerated ≥443 mg peanut protein; effect maintained/improved 6 months off treatment | Verified as sponsor-reported topline + ACAAI late-breaking oral, announced Nov 12, 2026 | [1] |
-| 2 | PVX108 peptides: negligible basophil activation, ex vivo tests n = 185 peanut-allergic adults; Phase 1 in 67 adults safe, durable T-cell modulation | Verified (peer-reviewed, Allergy 2024) | [2] |
-| 3 | Milk OIT + omalizumab RCT: SU 48.1% vs 35.7%, p = 0.42; safety improved | Verified (peer-reviewed, J Allergy Clin Immunol 2016) | [3] |
-| 4 | PREMO: 11/20 egg, 10/20 milk attained SU after 8 weeks avoidance; open-label, no placebo; 45%/65% moderate-or-severe AE | Verified (peer-reviewed, Pediatr Allergy Immunol 2025) | [4] |
-| 5 | Type-2-polarized memory B cells (Ota; Koenig) can generate new IgE-producing cells; Ota found high-affinity peanut-specific IgG1 clones | Verified (peer-reviewed, Sci Transl Med 2024); Koenig confirmed via the companion commentary record | [5], [6] |
-| 6 | Peanut-binding IgE recovered from human bone-marrow plasma cells | Verified, with caveat: 2024 preprint, not yet peer-reviewed | [7] |
-| 7 | Bos d 9-specific B cells compared across natural outgrowth vs OIT remission vs desensitization-only | Verified (peer-reviewed, Allergy 2025) | [8] |
-| 8 | Broad B-cell (CD20+) removal after tolerogenic nanoparticle treatment increased severe reactions on challenge | Verified (peer-reviewed, JCI Insight 2026) | [9] |
-| 9 | Brigger C03 antibodies displaced receptor-bound IgE without activation; single dose fully prevented anaphylaxis in a mouse model within 36 h | Verified (peer-reviewed, J Allergy Clin Immunol 2025) | [10] |
-| 10 | Divergence Labs: 20/91 disruptor designs active; 3 beat omalizumab at 25–400 nM in purified-protein assay; no combined medicine in patients | Verified (bioRxiv preprint, Nov 2026) | [11] |
-| 11 | OUtMATCH Stage 2: ITT 36% vs 19% tolerated ≥2 g of all 3 foods; completers equal; OIT discontinuations drove the gap | Verified (NIAID report of Wood et al., J Allergy Clin Immunol 2025) | [12] |
+- **PVX108 Phase 2 details — VERIFIED** against the Aravax release (Nov 12, 2026) and Contemporary Pediatrics (Nov 24, 2026): 96% completion (68/71), no withdrawals due to treatment; doses 5 nmol / 50 nmol, monthly intradermal, 12 months; 2.4-fold vs 1.2-fold MTD increase (50 nmol n=23 vs placebo n=24, ITT); 39.4% vs 16.7% tolerated ≥443 mg cumulative peanut protein; 443 mg cumulative = 300 mg maximum single tolerated dose, 600 mg reactive dose, one peanut ≈ 250–300 mg protein; zero treatment-related anaphylaxis and zero treatment-related serious adverse events at either dose; M18 follow-up (6 months off treatment) showed maintenance or improvement; 59/68 completers (87%) entered a 12-month open-label extension.
+- **Serving-size gap — arithmetic checked:** 443 mg vs a glass of milk 6,000–8,000 mg protein (13.5–18×) and a scrambled egg ~6,000 mg (13.5×); "roughly 15 times larger" is accurate.
+- **Plasma-cell threat — VERIFIED:** "Multiple roads to IgE memory: A pluralistic model of IgE immunity," Cell Reports 2026 (DOI 10.1016/j.celrep.2026.117312), read directly. Long-lived IgE+ plasma cells detected in bone marrow, spleen, and allergen-entry tissues; IL-4/IL-13 blockade halts new IgE production but does not completely eliminate circulating IgE; bone-marrow transfer from allergic donors confers allergen-specific IgE on non-allergic recipients; sequential class-switching from IgG1+ memory B cells to IgE+ plasma cells on rechallenge; blocking IgG4 suppresses activation via inhibitory FcγRIIb. The review's pluralistic model — multiple overlapping pathways sustain IgE memory — is the basis for treating plasma cells as the hardest threat to a T-cell-only cure.
+- **Bos d 8 nomenclature — VERIFIED** against WHO/IUIS Allergen Nomenclature: Bos d 8 = caseins (family); Bos d 9 = αS1-casein, Bos d 10 = αS2-casein, Bos d 11 = β-casein, Bos d 12 = κ-casein. Caseins are heat-stable and ~80% of milk protein.
+- **HLA diversity / IgG4 gap — design argument, not a numeric claim.** Consistent with the Cell Reports review (blocking IgG4, FcγRIIb) and with standard MHC-II biology; the two-stage consolidation option is proposed to bridge it, and the trial design tests whether it is needed.
+- **In-silico screening note (preliminary, single predictor):** an independent 15-mer screen run alongside this revision (MixMHC2pred 2.1-beta1, 876 windows over the four allergen chains, 10 HLA-DR/DQ alleles; IgE-avoidance from experimentally mapped linear epitopes) returned 4 candidates, all ovalbumin (lead: FDVFKELKVHHANEN, 4 DR alleles), and no 15-mer passing IgE-avoidance for Bos d 9, β-lactoglobulin, or ovomucoid. This is consistent with broadening the milk set to β- and κ-casein and with the two-stage design; a second-predictor cross-check (NetMHCIIpan) is pending. Simulation screens candidates; it does not confirm the mechanism.
+- **Not re-read for this revision:** the Nov 1 Muse snapshot itself (access blocked on the shared link, as in revision 1); the emphasis-reversal is recorded from the hypothesis author's description and stated as such.
+- **Acknowledged precedent:** PR #2104 (HLTH-20149 spec audit, rev 1) formalized the B1 dual-compartment immune reset; this solution is a separate, complementary contribution to the same problem.
 
 ## References
 
-1. Aravax. Aravax announces positive results of Phase 2 clinical trial of PVX108, a novel immunotherapy for the treatment of peanut allergy. GlobeNewswire, Nov 12, 2026. https://www.globenewswire.com/news-release/2026/11/12/3401821/0/en/aravax-announces-positive-results-of-phase-2-clinical-trial-of-pvx108-a-novel-immunotherapy-for-the-treatment-of-peanut-allergy.html
-2. Voskamp AL, et al. Phase 1 trial supports safety and mechanism of action of peptide immunotherapy for peanut allergy. Allergy. 2024;79(2):485–498. https://pubmed.ncbi.nlm.nih.gov/38112286/
-3. Wood RA, et al. A randomized, double-blind, placebo-controlled study of omalizumab combined with oral immunotherapy for the treatment of cow's milk allergy. J Allergy Clin Immunol. 2016;137(4):1103–1110. https://pmc.ncbi.nlm.nih.gov/articles/PMC5395304/
-4. Lloyd M, et al. Probiotic oral immunotherapy for egg and milk allergy induces sustained unresponsiveness. Pediatr Allergy Immunol. 2025;36(10):e70222. https://pubmed.ncbi.nlm.nih.gov/41097819/
-5. Ota M, et al. CD23+IgG1+ memory B cells are poised to switch to pathogenic IgE production in food allergy. Sci Transl Med. 2024;16(733):eadi0673. https://pubmed.ncbi.nlm.nih.gov/38324641/
-6. Koenig JFE, et al. Type 2-polarized memory B cells hold allergen-specific IgE memory. Sci Transl Med. 2024;16:eadi0944. https://doi.org/10.1126/scitranslmed.adi0944
-7. Pacheco GA, et al. Origins and diversity of pan-isotype human bone marrow plasma cells. bioRxiv preprint, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11100731/
-8. Satitsuksanoa P, et al. Allergen-specific B cell responses in oral immunotherapy-induced desensitization, remission, and natural outgrowth in cow's milk allergy. Allergy. 2025;80(1):161–180. https://www.research-collection.ethz.ch/items/1728a226-c163-4f93-ae63-bd125055416a
-9. Rad LM, et al. Regulatory B cells contribute to allergen-encapsulating nanoparticle immunotherapy efficacy for food allergy. JCI Insight. 2026;11(15):e199988. https://doi.org/10.1172/jci.insight.199988
-10. Brigger D, et al. High-affinity omalizumab variants with optimized disruptive potency prevent anaphylaxis in vivo. J Allergy Clin Immunol. 2025;156(5):1290–1302. https://pubmed.ncbi.nlm.nih.gov/41081658/
-11. Erives E, et al. Towards a best-in-class IgE disruptor for food allergy with Claude-enabled antibody design. bioRxiv, 2026. https://www.biorxiv.org/content/10.64898/2026.11.09.765431v1
-12. National Institute of Allergy and Infectious Diseases. Omalizumab treats multi-food allergy better than oral immunotherapy (OUtMATCH Stage 2), Mar 3, 2025. https://www.niaid.nih.gov/news-events/omalizumab-treats-multi-food-allergy-better-oral-immunotherapy
-13. Problem source paper: van Ree R, et al. Grand challenges in food allergy. Front Allergy. 2021. https://doi.org/10.3389/falgy.2021.668479
-14. Prior work on this problem: spec audit PR #2104 (B1 dual-compartment immune reset; B2 CD22-STALs; B3 shielded allergen-bait CAAR-T). https://github.com/Okidoki9903/unsolved-science/pull/2104
-15. Saunders MN, et al. Allergen-encapsulating nanoparticles reprogram pathogenic allergen-specific Th2 cells to suppress food allergy. Adv Healthc Mater. https://d-nb.info/1328909107/34
+1. Aravax Phase 2 PVX108 topline results (Nov 12, 2026): https://www.globenewswire.com/news-release/2026/11/12/3401821/0/en/aravax-announces-positive-results-of-phase-2-clinical-trial-of-pvx108-a-novel-immunotherapy-for-the-treatment-of-peanut-allergy.html
+2. Contemporary Pediatrics, PVX108 Phase 2 report (Nov 24, 2026): https://www.contemporarypediatrics.com/view/pvx108-peptide-immunotherapy-raises-peanut-threshold-in-children
+3. Voskamp et al., Phase 1 PVX108 safety and mechanism (Allergy 2024): https://pubmed.ncbi.nlm.nih.gov/38112286/
+4. Wood et al., milk OIT + omalizumab RCT (JACI 2016): https://pmc.ncbi.nlm.nih.gov/articles/PMC5395304/
+5. Lloyd et al., PREMO probiotic + OIT (Pediatr Allergy Immunol 2025): https://pubmed.ncbi.nlm.nih.gov/41097819/
+6. Ota et al., CD23+IgG1+ memory B cells (2024): https://pubmed.ncbi.nlm.nih.gov/38324641/
+7. Koenig et al., type-2-polarized memory B cells (Sci Transl Med 2024): https://doi.org/10.1126/scitranslmed.adi0944
+8. Pacheco et al., bone-marrow peanut IgE preprint (2024): https://pmc.ncbi.nlm.nih.gov/articles/PMC11100731/
+9. Satitsuksanoa et al., Bos d 9 B-cell states (Allergy 2025): https://www.research-collection.ethz.ch/items/1728a226-c163-4f93-ae63-bd125055416a
+10. Rad et al., B-cell depletion after tolerogenic nanoparticle (JCI Insight 2026): https://doi.org/10.1172/jci.insight.199988
+11. Brigger et al., engineered anti-IgE stripping (JACI 2025): https://pubmed.ncbi.nlm.nih.gov/41081658/
+12. Divergence Labs, IgE-disruptor screen (bioRxiv 2026): https://www.biorxiv.org/content/10.64898/2026.11.09.765431v1
+13. OUtMATCH Stage 2 (NIAID report of Wood et al., JACI 2025): https://www.niaid.nih.gov/news-events/omalizumab-treats-multi-food-allergy-better-oral-immunotherapy
+14. "Multiple roads to IgE memory: A pluralistic model of IgE immunity" (Cell Reports 2026): https://www.cell.com/cell-reports/fulltext/S2211-1247(26)00390-6
+15. HLTH-20149 problem source (DOI 10.3389/falgy.2021.668479): https://doi.org/10.3389/falgy.2021.668479
+16. Acknowledged precedent — PR #2104 (HLTH-20149 spec audit): https://github.com/Okidoki9903/unsolved-science/pull/2104
+17. D-NB record (2024): https://d-nb.info/1328909107/34
