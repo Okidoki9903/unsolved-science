@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20307",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Drawing on Hayes-Greene and Love (2018), the paper's critical macro lens holds that society's greatest challenges result from systems working as they were intended to work, and for whom they were intended to work, rather than from broken social, educational or criminal justice systems.",
+  "spec_issue": {
+    "loophole": "On page 3 the authors state that examining the root causes of each Grand Challenge reveals that they are interconnected and the result of oppressive ideologies like racism, embedded in both policy and practice. Citing Hayes-Greene and Love (2018), their critical macro lens rejects the broken-systems account in favour of systems working as intended and for whom they were intended to work. The lens is offered as a perspective for macro practice, not as a rule for classifying harms. The excerpted pages, including the Flint Water Crisis illustration on page 7, do not state what evidence would distinguish a breakdown from a system working as intended for a given harm.",
+    "proposed_fix": "This is a constructed test, not a method from the paper. Take one harm and compare its distribution across groups in two sets of cases: those where the system's written procedures were followed, and those where they were departed from. Faithful procedure is only a proxy for 'as intended': it captures harms built into rules, not intent itself. If the group disparity largely disappears under faithful operation, the harm looks like a breakdown. If it persists or grows under faithful operation, that is consistent with the authors' working-as-intended reading. Under the case-to-cause framework described on page 5, harms that recur across individual cases handled by the book would then become the cause-level target for changing structural conditions. Take two constructed cases with the same harm. In the first, the harm occurs only where staff skipped a required step, so the test reads it as a breakdown. In the second, it occurs even where every required step was followed, so the test reads it as consistent with the working-as-intended lens. These are illustrations, not data from the paper."
+  },
+  "artifact_file": "artifacts/davegoldblatt-broken-systems-vs-working-as-intended/source_check.py",
+  "references": [
+    "https://doi.org/10.1177/1044389420972488",
+    "https://api.mdsoar.org/server/api/core/bitstreams/fc9f1f96-c420-43a5-80ab-fbed0184f275/content"
+  ]
+}

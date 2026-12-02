@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20559",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Python 3 standard library"
+  ],
+  "summary": "The published 3.16% lifetime estimate follows sample-size weighting across all 24 rows. These are descriptive summaries of rounded published study estimates. Sample-size weighting does not deduplicate cohorts, incorporate survey design weights between studies, or supply a meta-analytic confidence interval.",
+  "date": "2026-11-30",
+  "reduction": {
+    "target": "The published 3.16% lifetime estimate follows sample-size weighting across all 24 rows",
+    "argument": "Transcribe all 24 rows, including all three studies with sample size 3,258. Reconstruct the sample-size weighted and equal-study means. Only the former rounds to 3.16%. Remove the two highest rates (Vicente 11.10%, Wittchen 1998 8.50%) and recompute both summaries. Identify the single study whose omission most alters the sample-weighted estimate."
+  },
+  "artifact_file": "artifacts/davegoldblatt-lifetime-prevalence-weights/README.md",
+  "proof_file": "artifacts/davegoldblatt-lifetime-prevalence-weights/verify.py",
+  "references": [
+    "https://old.jpsychopathol.it/wp-content/uploads/2015/08/Catena1.pdf",
+    "https://openalex.org/W2263324110"
+  ],
+  "payload": {
+    "replay": "python3 verify.py",
+    "result": "All studies: size-weighted / equal-study percent: 3.1581 3.9879\nRemoving: Vicente2006 Wittchen1998 ; weighted / equal percent: 2.8982 3.4595\nLargest absolute individual omission change (pp): Grant2006 1.1097"
+  }
+}
