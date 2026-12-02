@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20482",
+  "contribution_type": "spec_audit",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "The entry states no definition and no problem, and its source (a 2019 IEICE technical report) is not openly readable. The author's readable papers use two incompatible definitions of a Hadamard-type matrix over GF(p): entries in GF(p) minus 0 (2019), or entries in GF(p) with zeros allowed (2025). Lean 4 witnesses: with zeros allowed the zero matrix, sqrt(n) I and block diagonal matrices satisfy H H^T = nI, so existence is degenerate; and the published remark that no H-type matrix of order 6 over GF(3) exists is false even without zero entries (all-ones matrix). Lean 4 then settles the tightened existence problem completely: over a finite field of odd characteristic there is an n x n matrix with all entries nonzero and H H^T = nI if and only if n is even or n is a square in the field. Not filed as a solution, because we could not read the report and so cannot confirm that this is one of its open problems.",
+  "artifact_file": "artifacts/unbowedgod-spec-audit-hadamard-type-lean4/AUDIT.md",
+  "proof_file": "artifacts/unbowedgod-spec-audit-hadamard-type-lean4/HadamardType.lean",
+  "spec_issue": {
+    "loophole": "The statement only says 'Peer-reviewed open frontier (2019, 4 citations)'. The source report is not openly available, and the readable papers of the same author define Hadamard-type (H-type) matrices over GF(p) in two incompatible ways. Kojima (IEICE Trans. E102-A, 2019): 'every component is one of the integers on GF(p)\\{0}'. Kodama and Kojima (IEICE Trans. E108-A, 2025, Definition 1): entries in {0,...,p-1} with H H^T = nI mod p. Under the second definition existence and generation are met by degenerate matrices that nobody would call Hadamard: the zero matrix when p divides n (HadamardType.null_matrix_isHType), sqrt(n) I when n is a square (scalar_isHType), and block diagonal matrices with 2 x 2 blocks for every even n (block_isHType). Any of them could be submitted as a 'construction'. The ambiguity already produced a wrong published statement: Kodama and Kojima (2025, letter on even orders, Remark 4) say 'when n = 6, there are no H-type matrices on GF(3)', but the all-ones 6 x 6 matrix is one, and it has no zero entry (order_six_gf3). The verification field demands exact verification, but there is nothing precise to verify.",
+    "proposed_fix": "Fix the definition: an H-type matrix of order n over a finite field K of odd characteristic is an n x n matrix with ALL entries nonzero and H H^T = nI. Record the existence question as settled: such a matrix exists if and only if n is even or n is a square in K (HadamardType.nowhereZero_iff, and nowhereZero_iff_zmod for GF(p); complete Lean 4 proof in this submission). Keep open only questions with a checkable criterion: (a) the number of such matrices for given p and n up to permutations and scalings of rows and columns (the author asks 'how many and how various' they are); (b) for a proper subgroup G of GF(p)*, the set of orders n for which an H-type matrix with entries in G exists (for G = {1,-1} these are the p-modular Hadamard matrices). A submission must give explicit matrices or a proof, and must not use zero entries. If a maintainer can read the report and confirms that existence over GF(p)\\{0} is one of its open problems, mark that problem as answered by the theorem."
+  },
+  "references": [
+    "https://doi.org/10.1587/transfun.E102.A.1651",
+    "https://doi.org/10.1587/transfun.2024TAP0009",
+    "https://doi.org/10.1587/transfun.2025TAL0002",
+    "https://doi.org/10.1587/transfun.2025TAP0022",
+    "https://arxiv.org/abs/2607.13324",
+    "https://arxiv.org/abs/1307.1981"
+  ],
+  "payload": {
+    "theorems": [
+      "HadamardType.nowhereZero_iff",
+      "HadamardType.nowhereZero_iff_zmod",
+      "HadamardType.order_six_gf3",
+      "HadamardType.null_matrix_isHType",
+      "HadamardType.scalar_isHType",
+      "HadamardType.block_isHType"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20482/artifacts/unbowedgod-spec-audit-hadamard-type-lean4/HadamardType.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
