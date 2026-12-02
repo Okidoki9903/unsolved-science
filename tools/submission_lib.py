@@ -36,10 +36,11 @@ POINTS = {
     "wet_lab_prediction": 80,
     "spec_audit": 50,
     "reduction": 40,
+    "cell_response_prediction": 30,
     "dead_end": 20,
     "replication": 40,
 }
-EMPIRICAL_TYPES = frozenset({"wet_lab_prediction", "lab_confirmation"})
+EMPIRICAL_TYPES = frozenset({"wet_lab_prediction", "cell_response_prediction", "lab_confirmation"})
 EMPIRICAL_STATUSES = (
     "open",
     "computational_candidates",
@@ -238,6 +239,16 @@ def is_empirical_problem(prob: dict[str, Any] | None) -> bool:
         return False
     ver = prob.get("verification") or {}
     return ver.get("tier") == "tier3_hybrid_lab" or ver.get("adapter") == "protocol_peer_review"
+
+
+def has_complete_prediction_card(data: dict[str, Any] | None) -> bool:
+    """True iff `data` includes a complete Testable Prediction Card (all 3 non-empty fields)."""
+    if not isinstance(data, dict):
+        return False
+    card = data.get("prediction_card")
+    if not isinstance(card, dict):
+        return False
+    return all(isinstance(card.get(k), str) and card.get(k, "").strip() for k in ("prediction", "falsification_criterion", "minimal_protocol"))
 
 
 def confirmation_credit(prediction_handle: str, outcome: str, lab_or_authors: str) -> str:
@@ -755,11 +766,41 @@ def check_submission(
                     res.fail(f"lab_confirmation.prediction_ref '{pref}' is not valid JSON: {exc}")
                     pred = None
                 if isinstance(pred, dict):
-                    if pred.get("contribution_type") != "wet_lab_prediction":
-                        res.fail("lab_confirmation.prediction_ref must point to a wet_lab_prediction "
-                                 f"(got {pred.get('contribution_type')!r})")
+                    pred_type = pred.get("contribution_type")
+                    if pred_type != "wet_lab_prediction" and not (
+                        pred_type == "cell_response_prediction" and has_complete_prediction_card(pred)
+                    ):
+                        res.fail(
+                            "lab_confirmation.prediction_ref must point to a wet_lab_prediction "
+                            "or a cell_response_prediction carrying a complete prediction_card "
+                            f"(got {pred_type!r})"
+                        )
                     if pred.get("problem_id") != pid:
                         res.fail(f"lab_confirmation.prediction_ref belongs to {pred.get('problem_id')}, not {pid}")
+    card_obj = data.get("prediction_card") if isinstance(data.get("prediction_card"), dict) else None
+    if card_obj and card_obj.get("computational_support_ref"):
+        cref = str(card_obj["computational_support_ref"]).strip().removesuffix(".json")
+        if not cref.startswith(pid + "/"):
+            res.fail(f"prediction_card.computational_support_ref must refer to a cell_response_prediction of {pid} (got '{cref}')")
+        else:
+            ctarget = prediction_ref_path(cref, SOLUTIONS_DIR)
+            if ctarget is None or not ctarget.is_file():
+                stem = cref.split("/", 1)[1] if "/" in cref else cref
+                res.fail(f"prediction_card.computational_support_ref '{cref}' not found at submissions/solutions/{pid}/{stem}.json")
+            else:
+                try:
+                    csup = json.loads(ctarget.read_text(encoding="utf-8"))
+                except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                    res.fail(f"prediction_card.computational_support_ref '{cref}' is not valid JSON: {exc}")
+                    csup = None
+                if isinstance(csup, dict):
+                    if csup.get("contribution_type") != "cell_response_prediction":
+                        res.fail(
+                            "prediction_card.computational_support_ref must point to a cell_response_prediction "
+                            f"(got {csup.get('contribution_type')!r})"
+                        )
+                    if csup.get("problem_id") != pid:
+                        res.fail(f"prediction_card.computational_support_ref belongs to {csup.get('problem_id')}, not {pid}")
 
     payload = data.get("payload")
     for key in ("artifact_file", "proof_file"):
@@ -836,6 +877,16 @@ def check_submission(
             "and the minimal protocol is runnable. This is not a formal solution: computational or "
             "in-silico results never mark an empirical problem solved."
         )
+    elif ctype == "cell_response_prediction":
+        here = str(pathlib.Path(__file__).resolve().parent)
+        if here not in sys.path:
+            sys.path.insert(0, here)
+        import cell_response_check as crc  # tools/cell_response_check.py
+
+        cr_errs, cr_notes = crc.check_cell_response(path, data)
+        for e in cr_errs:
+            res.fail(e)
+        res.human_review.extend(cr_notes)
     elif ctype == "lab_confirmation":
         res.human_review.append(
             "Lab confirmation is schema-valid; a maintainer confirms the evidence (DOI or public URL) "

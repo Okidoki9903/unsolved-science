@@ -66,7 +66,8 @@ class ShowcaseFeedTests(unittest.TestCase):
             self.assertEqual(e["problem_path"], f"/problems/#{e['problem_id']}")
             self.assertTrue((ROOT / e["submission_path"]).is_file(), e["submission_path"])
             self.assertTrue(e["submission_url"].endswith(e["submission_path"]))
-            self.assertTrue(e["handle_url"].startswith("https://github.com/"))
+            if e.get("handle_url") is not None:
+                self.assertTrue(e["handle_url"].startswith("https://github.com/"))
             self.assertTrue(e["handle"])
             self.assertTrue(e["title"])
             if e.get("proof_path"):
@@ -168,7 +169,11 @@ class ShowcaseFeedTests(unittest.TestCase):
         return {
             k: v
             for k, v in entry.items()
-            if k not in {"doi", "doi_url", "claim_type", "claim_label", "evidence_level", "statement_review"}
+            if k not in {
+                "doi", "doi_url", "claim_type", "claim_label",
+                "evidence_level", "statement_review",
+                "tier", "tier_rank", "tier_label", "tier_multiplier",
+            }
         }
 
     def _assert_committed_subset_of(self, committed: dict, generated: dict) -> None:

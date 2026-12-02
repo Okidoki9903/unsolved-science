@@ -32,6 +32,9 @@ jobs:
       - name: Validate sharded problem catalog against SciNet v1.11.0
         run: python scripts/validate_problems.py
 
+      - name: Catalog statement_status tagging and progress accounting (audit #11)
+        run: python tests/test_catalog_statement_status.py
+
       - name: Verify contributor submissions changed in this PR (schema + catalog + real verifier run)
         if: github.event_name == 'pull_request'
         env:
@@ -76,6 +79,9 @@ jobs:
       - name: External Lean results annotations (catalog ids, statuses, sources)
         run: python tests/test_external_results.py
 
+      - name: Resolved-elsewhere catalog triage and claim guard (audit #12)
+        run: python tests/test_resolved_elsewhere.py
+
       - name: First-verified-wins claim guard tests (duplicate milestones, replications, spec audits)
         run: python tests/test_claim_guard.py
 
@@ -94,11 +100,28 @@ jobs:
       - name: Community problem-proposal pipeline (parse, source, dedupe, schema, IDs)
         run: python tests/test_propose_problem.py
 
+      - name: Wikipedia and OpenAlex importer quality guards (audit #13)
+        run: python tests/test_importers.py
+
       - name: Agent brief, llms.txt, and impact-classification checks
         run: python tests/test_agent_and_impact.py
 
       - name: Honest site copy regression checks (audit #10)
         run: python tests/test_honest_copy.py
+
+      - name: Live activity feed shows problem submissions only
+        run: python tests/test_live_feed.py
+
+      - name: Deploy-time live.json generation and no-commit live-counter workflow tests
+        run: python tests/test_live_counter.py
+
+      - name: Maintainer anonymity and contributor separation guard
+        env:
+          ANONYMITY_FORBIDDEN_STRINGS: ${{ vars.ANONYMITY_FORBIDDEN_STRINGS }}
+        run: python tests/test_anonymity.py
+
+      - name: Governance files, licenses, citation metadata, and /methodology/ page
+        run: python tests/test_governance.py
 
       - name: Verified breakthroughs showcase (Lean 4 + registered verifiers only; no broken paths)
         run: python tests/test_verified_showcase.py
@@ -112,8 +135,34 @@ jobs:
       - name: Flag-only /verified review queue and Sample A triage schema (audit #9)
         run: python tests/test_review_queue.py
 
+      - name: Independent statement reviews and reviewer registry (Phase 4.2)
+        run: python tests/test_statement_reviews.py
+
+      - name: Multi-tier credibility ranking tests (T0-T5, ORCID, DOI, overclaims)
+        run: python tests/test_tiers.py
+
+      - name: Compute credibility tier summary (informational; never blocks T1 submissions)
+        run: python scripts/compute_tiers.py --offline --summary
+
       - name: Empirical / wet-lab track (prediction cards, lab confirmations, backwards compatibility, UI hooks)
         run: python tests/test_empirical_track.py
+
+      - name: Cell-response prediction schema, provenance, hash, and honesty checks (no GPU / no weight download)
+        run: python tests/test_cell_response_prediction.py
+
+      - name: CellGemma local reproducibility kit (prompt format, CLI flags, graceful missing-weights exit)
+        run: python tests/test_cellgemma_kit.py
+
+      - name: Wet-lab candidate readiness criteria and reviewed seed table
+        run: |
+          python tools/wetlab_readiness.py --check
+          python tests/test_wetlab_readiness.py
+
+      - name: Wet-lab page and deploy-generated wetlab_export.json tests
+        run: python tests/test_wetlab_page.py
+
+      - name: Lab-partner handoff and lab_confirmation upgrade path tests
+        run: python tests/test_lab_handoff.py
 
       - name: Optional self-reported model field and aggregated /benchmark/ (validation, threshold, never shown per proof or profile)
         run: python tests/test_model_benchmark.py
@@ -138,3 +187,6 @@ jobs:
 
       - name: Rebuild leaderboard & graveyard from submissions (dry run, unsigned SHA-256 certificates)
         run: python scripts/build_community.py --strict
+
+      - name: Offline certificate hash and signature verification tests (Phase 4.3)
+        run: python tests/test_certificate_verify.py

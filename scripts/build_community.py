@@ -35,6 +35,7 @@ import os
 import pathlib
 import sys
 from collections import Counter
+from datetime import datetime, timezone
 from typing import Any
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -43,14 +44,19 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import submission_lib as sl  # noqa: E402
 from unsolved import VERIFIER_MAP  # noqa: E402
 import doi_registry as dois  # noqa: E402
+import compute_tiers as ct  # noqa: E402
 
 WEB_DATA = ROOT / "web" / "data"
 GRAVEYARD_PATH = WEB_DATA / "graveyard.json"
 LEADERBOARD_PATH = WEB_DATA / "leaderboard.json"
 VERIFIED_PATH = WEB_DATA / "verified.json"
 EMPIRICAL_PATH = WEB_DATA / "empirical_track.json"
+WETLAB_EXPORT_PATH = WEB_DATA / "wetlab_export.json"
+WETLAB_SEED_PATH = ROOT / "seed" / "wetlab_candidates.json"
 BENCHMARK_PATH = WEB_DATA / "benchmark.json"
+LICENSE_DATA_URL = "https://github.com/Okidoki9903/unsolved-science/blob/main/LICENSE-DATA"
 STATEMENT_REVIEWS_PATH = WEB_DATA / "statement_reviews.json"
+MAINTAINERS_PATH = WEB_DATA / "maintainers.json"
 BENCHMARK_MIN_SUBMISSIONS = 3  # models with fewer declared submissions are grouped as "other"
 FLAGSHIP_PATH = WEB_DATA / "shards" / "flagship.json"
 BLOB_BASE = "https://github.com/Okidoki9903/unsolved-science/blob/main/"
@@ -61,7 +67,7 @@ REFERENCE_BASELINES = [
     ("PHYS-0001", "verifiers/phys-0001-qldpc/example_steane_7_1_3.json", "Steane [[7,1,3]] exact GF(2) CSS check with exact distance"),
     ("HLTH-0001", "verifiers/hlth-0001-nowcasting/example_baseline_submission.json", "Nowcasting reference baseline (public dev set, WIS <= 25)"),
 ]
-TYPE_LABEL = {"solution": "Solution", "milestone": "Milestone", "spec_audit": "Spec audit", "reduction": "Reduction", "dead_end": "Dead end", "wet_lab_prediction": "Testable prediction", "lab_confirmation": "Lab confirmation"}
+TYPE_LABEL = {"solution": "Solution", "milestone": "Milestone", "spec_audit": "Spec audit", "reduction": "Reduction", "dead_end": "Dead end", "wet_lab_prediction": "Testable prediction", "cell_response_prediction": "Cell-response prediction (computational, not a lab result)", "lab_confirmation": "Lab confirmation"}
 
 
 # --------------------------------------------------------------------------- signing
@@ -181,11 +187,29 @@ def reference_entries(signer: Signer, curated_graveyard: list[dict[str, Any]], a
 
 BADGES = [("solution", "Solver"), ("milestone", "Milestone Hunter"),
           ("lab_confirmation", "Lab Confirmer"), ("wet_lab_prediction", "Prediction Author"),
+          ("cell_response_prediction", "Cell-Response Modeler"),
           ("reduction", "Reducer"), ("spec_audit", "Spec Auditor"), ("dead_end", "Graveyard Cartographer")]
 
 
 
 UNATTRIBUTED_HANDLE = "unattributed"
+DEFAULT_MAINTAINER_LABEL = "the maintainers"
+
+
+def load_maintainers(path: pathlib.Path | None = None) -> tuple[frozenset[str], str]:
+    """Return (lowercase excluded account set, neutral display label) from web/data/maintainers.json."""
+    target = path or MAINTAINERS_PATH
+    if not target.is_file():
+        return frozenset(), DEFAULT_MAINTAINER_LABEL
+    try:
+        raw = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return frozenset(), DEFAULT_MAINTAINER_LABEL
+    accounts = raw.get("accounts") if isinstance(raw, dict) else None
+    label = str((raw or {}).get("display_label") or DEFAULT_MAINTAINER_LABEL).strip() if isinstance(raw, dict) else DEFAULT_MAINTAINER_LABEL
+    if not isinstance(accounts, list):
+        return frozenset(), label
+    return frozenset(str(a).strip().lower() for a in accounts if str(a).strip()), label
 
 
 def effective_attribution(data: dict[str, Any]) -> tuple[str, bool]:
@@ -234,42 +258,60 @@ def classify_verified(path: pathlib.Path, data: dict[str, Any], report: dict[str
     return None
 
 
-def _load_statement_reviews() -> dict[str, str]:
-    """Optional mapping of submission_path -> statement review status.
-
-    Compatible with web/data/statement_reviews.json (independent | disputed |
-    self_documented | unreviewed). Returns an empty dict if the file is absent.
-    """
-    if not STATEMENT_REVIEWS_PATH.is_file():
+def _load_statement_reviews(path: pathlib.Path | None = None) -> dict[str, list[dict[str, Any]]]:
+    """Load optional independent statement reviews grouped by normalized submission_path."""
+    target = path or STATEMENT_REVIEWS_PATH
+    if not target.is_file():
         return {}
     try:
-        raw = json.loads(STATEMENT_REVIEWS_PATH.read_text(encoding="utf-8"))
+        raw = json.loads(target.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return {}
     records = raw.get("reviews") if isinstance(raw, dict) else raw
     if not isinstance(records, list):
         return {}
-    out: dict[str, str] = {}
+    out: dict[str, list[dict[str, Any]]] = {}
     for rec in records:
         if not isinstance(rec, dict):
             continue
         sub_path = str(rec.get("submission_path") or "").strip().replace("\\", "/")
-        verdict = str(rec.get("status") or rec.get("verdict") or "").strip().lower()
         if not sub_path:
             continue
-        if verdict in ("independent", "confirmed", "verified", "faithful"):
-            out[sub_path] = "independent"
-        elif verdict in ("disputed", "overstated", "mismatched", "vacuous"):
-            out[sub_path] = "disputed"
-        elif verdict in ("self_documented", "unreviewed"):
-            out[sub_path] = verdict
+        out.setdefault(sub_path, []).append(rec)
     return out
+
+
+def resolve_statement_review(
+    sub_rel: str,
+    submitter_handle: str,
+    reviews_by_path: dict[str, list[dict[str, Any]]],
+    data: dict[str, Any],
+) -> str:
+    """Resolve independent statement review status while ignoring self-reviews."""
+    submitter = str(submitter_handle or "").strip().lower()
+    saw_independent = False
+    for rec in reviews_by_path.get(sub_rel, []):
+        reviewer = str(rec.get("reviewer") or "").strip().lower()
+        if not reviewer or (submitter and reviewer == submitter):
+            continue  # Conflict-of-interest rule: self-reviews are ignored.
+        verdict = str(rec.get("status") or rec.get("verdict") or "").strip().lower()
+        if verdict in ("disputed", "not_faithful", "trivialized", "overstated", "mismatched", "vacuous"):
+            return "disputed"
+        if verdict in ("independent", "confirmed", "verified", "faithful", "faithful_partial"):
+            saw_independent = True
+    if saw_independent:
+        return "independent"
+    return "self_documented" if data.get("statement_fidelity") else "unreviewed"
 
 
 def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
     """Deterministic list of machine-checked results for the public showcase."""
     catalog = sl.catalog()
     statement_reviews = _load_statement_reviews()
+    maintainer_accounts, maintainer_label = load_maintainers()
+    tiers_cfg = ct.load_tier_config()
+    reg_revs = ct.load_registered_reviewers()
+    known_dois = ct.load_known_dois()
     rows: list[tuple[pathlib.Path, dict[str, Any], dict[str, Any] | None]] = []
     if valid is not None:
         for r in valid:
@@ -307,6 +349,9 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
             sub_rel = str(path)
         rec = (report or {}).get("record_status") if report else None
         attr_handle, attributed = effective_attribution(data)
+        is_maintainer = attr_handle.lower() in maintainer_accounts
+        public_handle = maintainer_label if is_maintainer else attr_handle
+        public_handle_url = None if is_maintainer else (f"https://github.com/{attr_handle}" if attributed else None)
         entry: dict[str, Any] = {
             "problem_id": pid,
             "title": prob.get("title") or pid,
@@ -315,7 +360,7 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
             "subfield": prob.get("subfield") or "",
             "contribution_type": data["contribution_type"],
             "kind": kind,
-            "handle": attr_handle,
+            "handle": public_handle,
             "date": data.get("date") or "",
             "summary": (data.get("summary") or "").strip(),
             "submission_path": sub_rel,
@@ -323,7 +368,7 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
             "proof_path": art_rel,
             "proof_url": (BLOB_BASE + art_rel) if art_rel else None,
             "problem_path": f"/problems/#{pid}",
-            "handle_url": f"https://github.com/{attr_handle}" if attributed else None,
+            "handle_url": public_handle_url,
         }
         if data.get("replication_of"):
             entry["replication_of"] = data["replication_of"]
@@ -342,10 +387,22 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
         elif triage and triage.get("label"):
             entry["claim_label"] = triage["label"]
         entry["evidence_level"] = sl.evidence_level_for(data, kind=kind, report=report)
-        review_status = statement_reviews.get(sub_rel)
-        if not review_status:
-            review_status = "self_documented" if data.get("statement_fidelity") else "unreviewed"
-        entry["statement_review"] = review_status
+        entry["statement_review"] = resolve_statement_review(sub_rel, attr_handle, statement_reviews, data)
+        tier_info = ct.compute_submission_tier(
+            path,
+            data,
+            kind=kind,
+            problem_title=prob.get("title") or pid,
+            tiers_cfg=tiers_cfg,
+            reviews_by_path=statement_reviews,
+            registered_reviewers=reg_revs,
+            known_dois=known_dois,
+            offline=True,
+        )
+        entry["tier"] = tier_info["tier"]
+        entry["tier_rank"] = tier_info["rank"]
+        entry["tier_label"] = tier_info["label"]
+        entry["tier_multiplier"] = tier_info["multiplier"]
         entries.append(entry)
 
     dois.attach_dois_to_entries(entries, dois.load_doi_registry(ROOT))
@@ -363,6 +420,7 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
         "milestone",
     )
     ev_counts = {lvl: sum(1 for e in entries if e["evidence_level"] == lvl) for lvl in showcase_levels}
+    tier_counts = {f"T{i}": sum(1 for e in entries if e.get("tier") == f"T{i}") for i in range(6)}
     return {
         "updated_at": max(dates) if dates else SEED_DATE,
         "note": (
@@ -371,6 +429,7 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
         ),
         "evidence_ladder": list(sl.EVIDENCE_LADDER),
         "evidence_counts": ev_counts,
+        "tier_counts": tier_counts,
         "counts": {
             "lean4": lean_n,
             "machine": machine_n,
@@ -393,9 +452,17 @@ def is_machine_checked_solution(r: sl.Result) -> bool:
 
 
 def contributor_entries(valid: list[sl.Result], signer: Signer) -> list[dict[str, Any]]:
+    maintainer_accounts, _ = load_maintainers()
+    tiers_cfg = ct.load_tier_config()
+    reviews_map = _load_statement_reviews()
+    reg_revs = ct.load_registered_reviewers()
+    known_dois = ct.load_known_dois()
+    cat = sl.catalog()
     by_handle: dict[str, list[tuple[sl.Result, bool]]] = {}
     for r in valid:
         attr_handle, attributed = effective_attribution(r.data)
+        if attr_handle.lower() in maintainer_accounts:
+            continue  # Exclude maintainer and bot accounts from the public leaderboard.
         by_handle.setdefault(attr_handle.lower(), []).append((r, attributed))
     out = []
     for key in sorted(by_handle):
@@ -409,14 +476,37 @@ def contributor_entries(valid: list[sl.Result], signer: Signer) -> list[dict[str
         models = Counter(m for r in rs for m in r.data["models_or_engines"])
         records = []
         points = 0
+        tier_counts: Counter[str] = Counter()
+        highest_tier_rank = -1
         for r, attributed_r in pairs:
             text = r.data.get("summary") or r.data.get("approach", "")
             checked_sol = is_machine_checked_solution(r)
+            kind = classify_verified(ROOT / r.path, r.data, r.verifier_report)
+            prob_title = (cat.get(r.data["problem_id"]) or {}).get("title") or r.data["problem_id"]
+            tier_info = ct.compute_submission_tier(
+                ROOT / r.path,
+                r.data,
+                kind=kind,
+                problem_title=prob_title,
+                tiers_cfg=tiers_cfg,
+                reviews_by_path=reviews_map,
+                registered_reviewers=reg_revs,
+                known_dois=known_dois,
+                offline=True,
+            )
             if r.contribution_type == "solution" and not checked_sol:
                 earned = 0
                 label = "Claimed (unverified)"
+                tier_counts["T0"] += 1
             else:
-                earned = sl.points_for(r.data) if attributed_r else 0
+                base_pts = sl.points_for(r.data) if attributed_r else 0
+                if kind in ("lean4", "machine"):
+                    earned = round(base_pts * tier_info["multiplier"])
+                    tier_counts[tier_info["tier"]] += 1
+                    if tier_info["rank"] > highest_tier_rank:
+                        highest_tier_rank = tier_info["rank"]
+                else:
+                    earned = base_pts
                 label = "Independent replication" if r.data.get("replication_of") else TYPE_LABEL[r.contribution_type]
             points += earned
             body = {
@@ -432,6 +522,8 @@ def contributor_entries(valid: list[sl.Result], signer: Signer) -> list[dict[str
                 "adapter": (r.verifier_report or {}).get("adapter", "lean4" if checked_sol else "maintainer_review"),
                 "contribution_type": r.contribution_type,
                 "machine_verified": r.verifier_report is not None or checked_sol,
+                "tier": tier_info["tier"] if (kind in ("lean4", "machine") or r.contribution_type == "solution") else None,
+                "tier_multiplier": tier_info["multiplier"] if kind in ("lean4", "machine") else 1.0,
                 "certificate": signer.certificate(body),
             })
         if is_unattributed:
@@ -441,6 +533,7 @@ def contributor_entries(valid: list[sl.Result], signer: Signer) -> list[dict[str
         badge = "Unattributed" if is_unattributed else next((label for t, label in BADGES if badge_types.get(t)), "Contributor")
         problems = sorted({r.data["problem_id"] for r in rs})
         agents = Counter(r.data["agent"] for r in rs if r.data.get("agent"))
+        highest_tier = f"T{highest_tier_rank}" if highest_tier_rank >= 0 else ("T0" if tier_counts.get("T0") else None)
         out.append({
             "handle": handle, "display_name": handle, "reference": False, "badge": badge,
             "avatar_url": None if is_unattributed else f"https://github.com/{handle}.png?size=80",
@@ -448,14 +541,18 @@ def contributor_entries(valid: list[sl.Result], signer: Signer) -> list[dict[str
             "last_active": rs[-1].data["date"],
             "bio": f"{len(rs)} merged contribution(s) across {len(problems)} problem(s): {', '.join(problems[:6])}.",
             "favorite_models": [m for m, _ in sorted(models.items(), key=lambda kv: (-kv[1], kv[0]))][:6],
-            "domains": sorted({sl.catalog()[p]["domain"] for p in problems}),
+            "domains": sorted({cat[p]["domain"] for p in problems}),
             "verified_baselines": records, "points": points,
+            "highest_tier": highest_tier,
+            "highest_tier_rank": highest_tier_rank,
+            "tier_counts": {f"T{i}": tier_counts.get(f"T{i}", 0) for i in range(6)},
             "solved_count": verified_sols, "claimed_unverified_count": unverified_sols,
             "milestones_verified": types["milestone"],
             "baseline_checks": sum(1 for r in rs if r.verifier_report is not None),
             "spec_audits": types["spec_audit"], "dead_ends_logged": types["dead_end"],
             "reductions_created": types["reduction"],
             "wet_lab_predictions": types["wet_lab_prediction"],
+            "cell_response_predictions": types["cell_response_prediction"],
             "lab_confirmations": types["lab_confirmation"],
         })
     return out
@@ -582,6 +679,14 @@ def _submission_id(path: str) -> str:
     return f"{p.parent.name}/{p.stem}"
 
 
+def _utc_now_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _utc_today_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
 def empirical_track(valid: list[sl.Result]) -> dict[str, Any]:
     """Build the empirical / wet-lab track without touching formal verified/solved status.
 
@@ -591,6 +696,7 @@ def empirical_track(valid: list[sl.Result]) -> dict[str, Any]:
     """
     catalog = sl.catalog()
     predictions: list[dict[str, Any]] = []
+    computational_predictions: list[dict[str, Any]] = []
     confirmations: list[dict[str, Any]] = []
     pred_by_id: dict[str, dict[str, Any]] = {}
     by_problem: dict[str, dict[str, Any]] = {}
@@ -607,6 +713,7 @@ def empirical_track(valid: list[sl.Result]) -> dict[str, Any]:
             "subfield": prob.get("subfield") or "",
             "empirical_status": "open",
             "prediction_ids": [],
+            "computational_prediction_ids": [],
             "confirmation_ids": [],
         }
         by_problem[pid] = row
@@ -626,12 +733,73 @@ def empirical_track(valid: list[sl.Result]) -> dict[str, Any]:
         if not pid:
             continue
         card = data.get("prediction_card") if isinstance(data.get("prediction_card"), dict) else None
-        if ctype == "wet_lab_prediction" or (card and (ctype == "wet_lab_prediction" or sl.is_empirical_problem(catalog.get(pid)))):
-            if card and all(card.get(k) for k in ("prediction", "falsification_criterion", "minimal_protocol")):
+        has_complete_card = bool(card and all(card.get(k) for k in ("prediction", "falsification_criterion", "minimal_protocol")))
+        crp = data.get("cell_response_prediction") if isinstance(data.get("cell_response_prediction"), dict) else None
+        cr_legacy = data.get("cell_response") if isinstance(data.get("cell_response"), dict) else None
+        if ctype == "cell_response_prediction" and (crp is not None or cr_legacy is not None):
+            sid = _submission_id(r.path)
+            if crp is not None:
+                pert = crp.get("perturbation") or {}
+                cell = crp.get("cell") or {}
+                sampling = crp.get("sampling") or {}
+                comp_entry = {
+                    "id": sid,
+                    "problem_id": pid,
+                    "contribution_type": "cell_response_prediction",
+                    "handle": data["github_handle"],
+                    "agent": data.get("agent") or "",
+                    "date": data.get("date") or "",
+                    "summary": (data.get("summary") or "").strip(),
+                    "honesty_label": crp.get("honesty_label") or "Computational prediction, not a lab result, and not for clinical use.",
+                    "model_id": crp.get("model_id") or "",
+                    "revision": crp.get("revision") or "",
+                    "decoder_name": crp.get("decoder_name") or "",
+                    "cell_line_or_type": cell.get("line_or_type") or "",
+                    "perturbation_kind": pert.get("kind") or "",
+                    "perturbation": pert,
+                    "seed": sampling.get("seed"),
+                    "command": crp.get("command") or "",
+                    "outputs": crp.get("outputs") or {},
+                    "has_prediction_card": has_complete_card,
+                    "submission_path": r.path,
+                    "submission_url": BLOB_BASE + r.path,
+                }
+            else:
+                cr = cr_legacy or {}
+                comp_entry = {
+                    "id": sid,
+                    "problem_id": pid,
+                    "contribution_type": "cell_response_prediction",
+                    "handle": data["github_handle"],
+                    "agent": data.get("agent") or "",
+                    "date": data.get("date") or "",
+                    "summary": (data.get("summary") or "").strip(),
+                    "honesty_label": "Computational prediction, not a lab result, and not for clinical use.",
+                    "model_id": cr.get("model_id") or "",
+                    "revision": cr.get("model_revision") or cr.get("revision") or "",
+                    "decoder_name": cr.get("decoder_name") or "",
+                    "cell_line_or_type": cr.get("cell_system") or "",
+                    "perturbation_kind": cr.get("perturbation_type") or "",
+                    "perturbation": cr.get("perturbation") or "",
+                    "seed": cr.get("seed"),
+                    "command": cr.get("command") or "",
+                    "outputs": cr.get("artifact_hashes") if isinstance(cr.get("artifact_hashes"), dict) else {},
+                    "has_prediction_card": has_complete_card,
+                    "submission_path": r.path,
+                    "submission_url": BLOB_BASE + r.path,
+                }
+            computational_predictions.append(comp_entry)
+            row = ensure_problem(pid)
+            if row is not None:
+                row["computational_prediction_ids"].append(sid)
+            bump(pid, "computational_candidates")
+        if ctype == "wet_lab_prediction" or (has_complete_card and (ctype in ("wet_lab_prediction", "cell_response_prediction") or sl.is_empirical_problem(catalog.get(pid)))):
+            if has_complete_card:
                 sid = _submission_id(r.path)
                 entry = {
                     "id": sid,
                     "problem_id": pid,
+                    "contribution_type": ctype,
                     "handle": data["github_handle"],
                     "agent": data.get("agent") or "",
                     "date": data.get("date") or "",
@@ -643,6 +811,30 @@ def empirical_track(valid: list[sl.Result]) -> dict[str, Any]:
                     "submission_url": BLOB_BASE + r.path,
                     "confirmations": [],
                 }
+                if card.get("computational_support_ref"):
+                    entry["computational_support_ref"] = card["computational_support_ref"]
+                if crp is not None:
+                    pert = crp.get("perturbation") or {}
+                    cell = crp.get("cell") or {}
+                    entry["cell_response"] = {
+                        "model_id": crp.get("model_id") or "",
+                        "model_revision": crp.get("revision") or "",
+                        "cell_system": cell.get("line_or_type") or "",
+                        "perturbation_type": pert.get("kind") or "",
+                        "perturbation": pert,
+                        "artifact_hashes": crp.get("outputs") or {},
+                        "command": crp.get("command") or "",
+                    }
+                elif cr_legacy is not None:
+                    entry["cell_response"] = {
+                        "model_id": cr_legacy.get("model_id") or "",
+                        "model_revision": cr_legacy.get("model_revision") or "",
+                        "cell_system": cr_legacy.get("cell_system") or "",
+                        "perturbation_type": cr_legacy.get("perturbation_type") or "",
+                        "perturbation": cr_legacy.get("perturbation") or "",
+                        "artifact_hashes": cr_legacy.get("artifact_hashes") if isinstance(cr_legacy.get("artifact_hashes"), dict) else {},
+                        "command": cr_legacy.get("command") or "",
+                    }
                 predictions.append(entry)
                 pred_by_id[sid] = entry
                 row = ensure_problem(pid)
@@ -705,8 +897,10 @@ def empirical_track(valid: list[sl.Result]) -> dict[str, Any]:
     problems = [p for p in problems if p["empirical_status"] != "open"]
     for row in problems:
         row["prediction_ids"].sort()
+        row["computational_prediction_ids"].sort()
         row["confirmation_ids"].sort()
     predictions.sort(key=lambda e: (e["problem_id"], e["handle"].lower(), e["id"]))
+    computational_predictions.sort(key=lambda e: (e["problem_id"], e["handle"].lower(), e["id"]))
     confirmations.sort(key=lambda e: (e["problem_id"], e["handle"].lower(), e["id"]))
     status_counts = {
         "computational_candidates": 0,
@@ -716,25 +910,160 @@ def empirical_track(valid: list[sl.Result]) -> dict[str, Any]:
     }
     for row in problems:
         status_counts[row["empirical_status"]] = status_counts.get(row["empirical_status"], 0) + 1
-    dates = [e["date"] for e in predictions + confirmations if e.get("date")]
     return {
-        "updated_at": max(dates) if dates else SEED_DATE,
+        "updated_at": _utc_today_iso(),
         "note": (
             "Empirical / wet-lab verification track. Formal Lean 4 and machine-verified "
             "'solved' status is unchanged: a testable prediction, in-silico candidate, or "
-            "computational result never marks an empirical problem solved. Experimental "
-            "confirmation or refutation is recorded only via a lab_confirmation with a DOI "
+            "computational result never marks an empirical problem solved. Cell-response "
+            "predictions are computational predictions, not lab results, and not for clinical use. "
+            "Experimental confirmation or refutation is recorded only via a lab_confirmation with a DOI "
             "or public evidence URL, and co-credits the original prediction author."
         ),
         "counts": {
             **status_counts,
             "predictions": len(predictions),
+            "computational_predictions": len(computational_predictions),
             "confirmations": len(confirmations),
             "problems_in_track": len(problems),
         },
         "problems": problems,
         "predictions": predictions,
+        "computational_predictions": computational_predictions,
         "confirmations": confirmations,
+    }
+
+
+def _load_wetlab_seed(seed_path: pathlib.Path = WETLAB_SEED_PATH) -> list[dict[str, Any]]:
+    if not seed_path.is_file():
+        return []
+    try:
+        raw = json.loads(seed_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return []
+    rows = raw.get("candidates") if isinstance(raw, dict) else None
+    return [r for r in rows if isinstance(r, dict) and r.get("problem_id")] if isinstance(rows, list) else []
+
+
+def wetlab_export(
+    valid: list[sl.Result],
+    empirical: dict[str, Any] | None = None,
+    seed_path: pathlib.Path = WETLAB_SEED_PATH,
+) -> dict[str, Any]:
+    """Build deploy-generated web/data/wetlab_export.json for /wet-lab/ and external lab partners.
+
+    Generated at deploy time only; never hand-edited or committed in submission PRs.
+    """
+    emp = empirical if empirical is not None else empirical_track(valid)
+    cat = sl.catalog()
+    seed_rows = _load_wetlab_seed(seed_path)
+    seed_by_pid = {r["problem_id"]: r for r in seed_rows}
+
+    emp_status_by_pid = {p["problem_id"]: p["empirical_status"] for p in emp.get("problems", [])}
+    comp_list = emp.get("computational_predictions") or []
+    cr_by_pid: dict[str, list[dict[str, Any]]] = {}
+    for cr in comp_list:
+        cr_by_pid.setdefault(cr["problem_id"], []).append({
+            "id": cr["id"],
+            "handle": cr["handle"],
+            "date": cr["date"],
+            "model_id": cr.get("model_id") or "",
+            "model_revision": cr.get("revision") or cr.get("model_revision") or "",
+            "cell_system": cr.get("cell_line_or_type") or cr.get("cell_system") or "",
+            "perturbation_type": cr.get("perturbation_kind") or cr.get("perturbation_type") or "",
+            "perturbation": cr.get("perturbation") or "",
+            "artifact_hashes": cr.get("outputs") or cr.get("artifact_hashes") or {},
+            "command": cr.get("command") or "",
+            "has_prediction_card": bool(cr.get("has_prediction_card")),
+            "submission_url": cr["submission_url"],
+        })
+
+    preds_by_pid: dict[str, list[dict[str, Any]]] = {}
+    for p in emp.get("predictions", []):
+        preds_by_pid.setdefault(p["problem_id"], []).append(p)
+
+    confs_by_pid: dict[str, list[dict[str, Any]]] = {}
+    for c in emp.get("confirmations", []):
+        confs_by_pid.setdefault(c["problem_id"], []).append(c)
+
+    candidates: list[dict[str, Any]] = []
+    for row in sorted(seed_rows, key=lambda r: r["problem_id"]):
+        pid = row["problem_id"]
+        prob = cat.get(pid) or {}
+        stmt = str(prob.get("statement") or "").strip()
+        excerpt = (stmt[:280].rstrip() + "...") if len(stmt) > 280 else stmt
+        candidates.append({
+            "problem_id": pid,
+            "title": prob.get("title") or pid,
+            "domain": prob.get("domain") or "",
+            "field": prob.get("field") or "",
+            "statement_excerpt": excerpt,
+            "target": row.get("target") or "",
+            "assay_type": row.get("assay_type") or "",
+            "cost_class": row.get("cost_class") or "",
+            "cost_justification": row.get("cost_justification") or "",
+            "reason": row.get("reason") or "",
+            "source": row.get("source") or "",
+            "empirical_status": emp_status_by_pid.get(pid, "open"),
+            "problem_url": f"https://unsolvedscience.org/problems/#{pid}",
+            "cell_response_predictions": cr_by_pid.get(pid, []),
+            "predictions": preds_by_pid.get(pid, []),
+            "confirmations": confs_by_pid.get(pid, []),
+        })
+
+    export_predictions: list[dict[str, Any]] = []
+    for p in emp.get("predictions", []):
+        pid = p["problem_id"]
+        srow = seed_by_pid.get(pid) or {}
+        cr = p.get("cell_response") if isinstance(p.get("cell_response"), dict) else {}
+        export_predictions.append({
+            **p,
+            "empirical_status": emp_status_by_pid.get(pid, "wet_lab_ready"),
+            "target": srow.get("target") or "",
+            "assay_type": srow.get("assay_type") or "",
+            "cost_class": srow.get("cost_class") or "",
+            "cell_system": cr.get("cell_system") or "",
+            "perturbation_type": cr.get("perturbation_type") or "",
+            "perturbation": cr.get("perturbation") or "",
+            "linked_in_silico": cr_by_pid.get(pid, []),
+            "license_data": LICENSE_DATA_URL,
+            "note": "Computational prediction, not a lab result; not for clinical use.",
+        })
+
+    export_confirmations: list[dict[str, Any]] = []
+    for c in emp.get("confirmations", []):
+        pid = c["problem_id"]
+        srow = seed_by_pid.get(pid) or {}
+        export_confirmations.append({
+            **c,
+            "assay_type": srow.get("assay_type") or "",
+            "cost_class": srow.get("cost_class") or "",
+            "license_data": LICENSE_DATA_URL,
+        })
+
+    emp_counts = emp.get("counts", {})
+    return {
+        "generated_at": _utc_now_iso(),
+        "license_data": LICENSE_DATA_URL,
+        "note": (
+            "Computational predictions are not lab results; not for clinical use. "
+            "Neither computational predictions nor lab confirmations change a problem's "
+            "formal machine-verified solved status."
+        ),
+        "counts": {
+            "candidates": len(candidates),
+            "cell_response_predictions": len(comp_list),
+            "predictions": len(export_predictions),
+            "confirmations": len(export_confirmations),
+            "computational_candidates": emp_counts.get("computational_candidates", 0),
+            "wet_lab_ready": emp_counts.get("wet_lab_ready", 0),
+            "experimentally_confirmed": emp_counts.get("experimentally_confirmed", 0),
+            "experimentally_refuted": emp_counts.get("experimentally_refuted", 0),
+        },
+        "candidates": candidates,
+        "cell_response_predictions": comp_list,
+        "predictions": export_predictions,
+        "confirmations": export_confirmations,
     }
 
 
@@ -752,14 +1081,20 @@ def progress_summary(valid: list[sl.Result], graveyard: list[dict[str, Any]]) ->
     total = len(sl.catalog())
     solved = {r.data["problem_id"] for r in valid if is_machine_checked_solution(r)}
     unverified_sol_subs = [r for r in valid if r.contribution_type == "solution" and not is_machine_checked_solution(r)]
-    solved_ext = {pid for pid, p in sl.catalog().items()
-                  if p.get("status") == "solved" and (p.get("resolution") or {}).get("type") == "external"} - solved
+    solved_ext = {
+        pid
+        for pid, p in sl.catalog().items()
+        if (p.get("status") == "solved" and (p.get("resolution") or {}).get("type") == "external")
+        or p.get("status") == "resolved_elsewhere"
+    } - solved
     claimed_unverified = {r.data["problem_id"] for r in unverified_sol_subs} - solved - solved_ext
     milestone_p = {r.data["problem_id"] for r in valid if r.contribution_type == "milestone"} - solved
-    other_p = {r.data["problem_id"] for r in valid if r.contribution_type in ("reduction", "spec_audit", "wet_lab_prediction", "lab_confirmation")}
+    other_p = {r.data["problem_id"] for r in valid if r.contribution_type in ("reduction", "spec_audit", "wet_lab_prediction", "cell_response_prediction", "lab_confirmation")}
     dead_p = {g["problem_id"] for g in graveyard if g.get("problem_id") in sl.catalog()}
     in_progress = (milestone_p | claimed_unverified | other_p | dead_p) - solved - solved_ext
-    open_n = total - len(solved) - len(solved_ext) - len(in_progress)
+    missing_stmt_all = {pid for pid, p in sl.catalog().items() if p.get("statement_status") == "missing"}
+    statement_missing = missing_stmt_all - solved - solved_ext - in_progress
+    open_n = total - len(solved) - len(solved_ext) - len(in_progress) - len(statement_missing)
     pct = lambda n: round(100 * n / total, 2) if total else 0.0  # noqa: E731
 
     # Canonical per-problem evidence ladder (each problem assigned to its highest level).
@@ -793,6 +1128,8 @@ def progress_summary(valid: list[sl.Result], graveyard: list[dict[str, Any]]) ->
         "claimed_unverified_submissions": len(unverified_sol_subs),
         "solved_externally": len(solved_ext),
         "in_progress": len(in_progress), "in_progress_pct": pct(len(in_progress)),
+        "statement_missing": len(statement_missing), "statement_missing_total": len(missing_stmt_all),
+        "statement_missing_pct": pct(len(statement_missing)),
         "open": open_n, "open_pct": pct(open_n),
         "evidence_ladder": evidence_ladder,
         "verified_solutions": sum(1 for r in valid if is_machine_checked_solution(r)),
@@ -801,13 +1138,15 @@ def progress_summary(valid: list[sl.Result], graveyard: list[dict[str, Any]]) ->
         "problems_with_dead_ends": len(dead_p - solved),
         "dead_ends_documented": len(graveyard),
         "wet_lab_predictions": sum(1 for r in valid if r.contribution_type == "wet_lab_prediction"),
+        "cell_response_predictions": sum(1 for r in valid if r.contribution_type == "cell_response_prediction"),
         "lab_confirmations": sum(1 for r in valid if r.contribution_type == "lab_confirmation"),
         "definitions": {
             "solved": "A merged solution backed by a passing machine check (compiled Lean 4 proof or passing registered verifier). Unverified .md/.py/.cpp claims are excluded and tracked separately under claimed_unverified. Reference baselines never count. Wet-lab predictions and experimental lab confirmations never count as formally solved.",
             "claimed_unverified": "Unsolved problems with a merged solution submission that has no passing machine check (.md, .py, .cpp or no proof file). Earns 0 points until verified.",
             "in_progress": "Unsolved problems with a verified milestone, an unverified solution claim, a merged reduction, spec audit, testable wet-lab prediction or lab confirmation, or at least one documented dead end.",
             "solved_externally": "Catalogue problems resolved outside Unsolved (resolution.type = external). Shown with credit to the external authors; never counted as platform solves or leaderboard points.",
-            "open": "No verified progress yet.",
+            "statement_missing": "Catalogue stubs imported without a self-contained problem statement (statement_status = missing). Excluded from the open count until a statement is written.",
+            "open": "Problems with a written statement and no verified progress yet.",
         },
     }
 
@@ -859,7 +1198,9 @@ def main() -> int:
             "milestone_reduction": sl.POINTS["reduction"],
             "independent_replication": sl.POINTS["replication"],
             "wet_lab_prediction": sl.POINTS["wet_lab_prediction"],
+            "cell_response_prediction": sl.POINTS["cell_response_prediction"],
             "lab_confirmation": sl.POINTS["lab_confirmation"],
+            "tier_multipliers": {tid: cfg["multiplier"] for tid, cfg in ct.load_tier_config().items()},
         },
         "certificates": {
             "content_addressing": "SHA-256 of canonical JSON (submission, verifier script and certificate body)",
@@ -882,6 +1223,8 @@ def main() -> int:
     vf_changed = write_if_changed(VERIFIED_PATH, verified)
     empirical = empirical_track(valid)
     em_changed = write_if_changed(EMPIRICAL_PATH, empirical)
+    wetlab = wetlab_export(valid, empirical=empirical)
+    wl_changed = write_if_changed(WETLAB_EXPORT_PATH, wetlab)
     benchmark = model_benchmark(valid)
     bm_changed = write_if_changed(BENCHMARK_PATH, benchmark)
     print(f"Leaderboard: {len(people)} contributor(s) + {len(refs)} reference entries "
@@ -894,6 +1237,11 @@ def main() -> int:
           f"{empirical['counts']['predictions']} prediction(s), "
           f"{empirical['counts']['confirmations']} confirmation(s) "
           f"({'updated' if em_changed else 'unchanged'}); "
+          f"wet-lab export: {wetlab['counts']['candidates']} candidate(s), "
+          f"{wetlab['counts']['cell_response_predictions']} in-silico prediction(s), "
+          f"{wetlab['counts']['predictions']} card(s), "
+          f"{wetlab['counts']['confirmations']} confirmation(s) "
+          f"({'updated' if wl_changed else 'unchanged'}); "
           f"model benchmark: {benchmark['counts']['declared_submissions']} declared submission(s), "
           f"{benchmark['counts']['models']} model(s) ({'updated' if bm_changed else 'unchanged'}); "
           f"certificates {'Ed25519-signed' if signer.enabled else 'unsigned (SHA-256 only)'}; "
