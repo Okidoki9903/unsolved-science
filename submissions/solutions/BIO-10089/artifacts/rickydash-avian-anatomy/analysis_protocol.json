@@ -1,0 +1,60 @@
+{
+  "problem_id": "BIO-10089",
+  "design_date": "2026-12-02",
+  "status": "Fixed before new metric-comparison and regression/held-out effects, after inspecting primary sources, file schemas, taxon matches and published summary tables; retrospective, not preregistration",
+  "scope": "A narrow real-data anatomy/lifestyle association and prediction benchmark. No claim to identify glycogen-body function, metabolite use, actual balance performance, or a causal mechanism. Existing PR3497/3133 specification audit acknowledged.",
+  "sources": {
+    "anatomy": "Stanchak et al. 2020, 10.1093/iob/obaa024; original open supplement via NLM current cloud, MD5 3ba1a565f905d6d2e4223c3b991595c7",
+    "mass": "AVONET v7, 10.6084/m9.figshare.16586228.v7, BirdLife species-mean body mass and order labels; file34480856",
+    "phylogeny": "Original supplement pruned44-species NEXUS tree; fixed point tree, not a newly inferred molecular phylogeny"
+  },
+  "data_units": {
+    "anatomy": "67 specimens of44 species;39species singleton,5species have5or6specimens. Calculate metrics per specimen, then arithmetic species means to match original R analysis. All conspecific specimens stay together.",
+    "areas": "Source cross-sectional pixel/area values have no common physical scale documented in the CSV and are used only in within-specimen dimensionless ratios, never as body-size covariates.",
+    "mass": "AVONET species means in grams, not masses of the CT specimens. Exact normalized species-name matches only; record inferred mass flags and source cells."
+  },
+  "metric_reconstruction": {
+    "prominence": "Drop trailing missing areas, take11sections centered on first maximal raw area. Divide each by a3-point moving mean with truncated2-point endpoint windows. LSTC prominence is sample SD (ddof1) of these11ratios.",
+    "expansion": "Maximum3-point moving mean of that central11-section sequence divided by mean of first and last area of the entire original profile, matching supplied MATLAB.",
+    "audit": "Compare every reconstructed value with authored LSOmetrics.csv. Do not silently replace discrepant entries: diagnose and report all differences, and run the authored-value dataset as a sensitivity if substantive discrepancies exist.",
+    "outcomes": "Natural logarithms of arithmetic species-mean prominence and expansion, retained as two separate measured anatomical endpoints."
+  },
+  "primary_contrast": {
+    "question": "Does author-assigned perching lifestyle add out-of-order prediction of bony LSO morphology beyond a body-mass/ancestry baseline, and does the result differ between canal prominence and glycogen-body-housing expansion?",
+    "models": {
+      "constant": "Intercept only",
+      "mass_linear": "Intercept + log mass",
+      "mass_quadratic": "Intercept + standardized log mass + its square; primary baseline",
+      "mass_quadratic_perch": "Primary baseline + published binary Perching; primary added predictor",
+      "mass_quadratic_terrestrial": "Primary baseline + published binary Terrestrial; comparator for generic ground locomotion",
+      "mass_quadratic_both": "Primary baseline + Perching + Terrestrial; specificity sensitivity"
+    },
+    "folds": "Leave one entire AVONET BirdLife order out; fit all transformations and coefficients using training species only. No outcome or coefficient recalibration on held-out species.",
+    "covariance": "Fixed Brownian shared-branch covariance from the supplied tree, normalized by mean tip height; primary lambda1, sensitivities lambda0(independent OLS) andlambda0.5. Do not estimate or select lambda using test errors.",
+    "phylogenetic_prediction": "For GLS, predict Xtest beta plus Ctest,train Ctrain,train^-1 training residuals. This is a fixed-tree conditional comparative prediction, not physiological mechanism.",
+    "score": "Per-outcome RMSE and MAE on log scale; primary joint RMSE of both held-out log outcomes standardized separately by each training fold outcome SD. Report gain relative to quadratic allometry baseline; no favourable-outcome selection."
+  },
+  "uncertainty": {
+    "coefficient_intervals": "Conditional GLS t intervals using fixed tree/covariance and residual degrees of freedom; not causal intervals or tree uncertainty.",
+    "CV_uncertainty": "5000 seeded bootstrap draws of complete held-out orders from frozen out-of-fold predictions; equal species weighting inside selected order clusters. Report as conditional test-cluster intervals, excluding training-fit, tree and species-label uncertainty.",
+    "seed": 20261202,
+    "dependence": "Orders are a coarse clustering, not a guarantee of evolutionary independence. Full GLS assumptions and lambda sensitivity are shown."
+  },
+  "fixed_sensitivities": [
+    "Exclude the two fluid-preserved lab-colony species Taeniopygia guttata and Zonotrichia leucophrys",
+    "Exclude any focal species whose AVONET mass is inferred, if present",
+    "Use author-provided metrics if they differ materially from direct source-code recomputation",
+    "Compare lambda0,0.5,1 and both anatomical outcomes rather than selecting one"
+  ],
+  "additional_controls": [
+    "Count independent species/order units and orders that contain both perching categories",
+    "Report within-species variability for the5replicated species without counting them as extra species",
+    "Current2025morphometrics are not publicly available according to that paper; no request or restricted-data access is made"
+  ],
+  "limitations": [
+    "Bony canals and their housing spaces do not measure glycogen amount, glycogen-cell activity, sensory signaling or actual balance outcomes",
+    "Locomotor labels are author-assigned lifestyle categories and may be subjective or phylogenetically structured",
+    "One point tree and44species limit generalization; species mass comes from another source and sampling population",
+    "Prediction gains or associations cannot establish the glycogen body causal function; no organ intervention, new molecular work or external writes are performed"
+  ]
+}
