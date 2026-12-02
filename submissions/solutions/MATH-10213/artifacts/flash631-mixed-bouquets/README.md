@@ -56,6 +56,12 @@ A separate local routing construction gives at least `70^(m−1)` nonisomorphic 
 
 Counting overlapping pairs of local choices improves the asymptotic lower bound to `liminf log₂ F(N)/N ≥ log₂(1459)/13 ≈ 0.8085203`. The denominator is the number `N` of output triangles. The finite integer certificate proves the multiplier 1459. For any smaller exponent, the asymptotic estimate holds at every sufficiently large order. The earlier estimate gives an explicit threshold of `N ≥ 2^40`. [Certificate, proof and replay](routes/ENTROPY.md)
 
+Two separate constructions retain both the literal vertex-label set and the signed differences at each indexed triangle. The [ten-row construction](ten-row/TEN-ROW.md) gives, for every `N ≥ 28`, at least `2^max(0,ceil((N−94)/12))/((2N+1)(2N))` pairwise nonisomorphic cacti of maximum degree six. Thus its exponent is `N/12−O(log N)`. It uses the four pure-snake constructions of [PR #3794](https://github.com/Okidoki9903/unsolved-science/pull/3794), pinned and bundled for replay. This degree bound belongs to the ten-row construction, not the higher-rate routing result above.
+
+The [32-row menu](menu-32/REVIEW.md) improves the degree-six rate. Its exhaustive finite search yields 68,370 nonisomorphic local trees with ordered ports from 68,469 admissible private-mark assignments. Adjacent windows need no buffer. With `k` windows and `32k ≥ N−208`, ordered end marks recover every local choice, so at least `68370^k/((2N+1)(2N))` unmarked shapes share the same literal labels and every indexed signed difference. This gives a lower limit of `log₂(68370)/32 ≈ 0.5019086` bits per triangle for the degree-six family, in every order residue. The four pinned pure-snake constructions and the written placement and decoding proof are dependencies; the finite replay does not prove the unbounded claim on its own.
+
+The [flow construction](flows/FLOWS.md) gives an exact count within a different family: for `m ≡ 0,1 (mod 4)`, integral flows of value four on the complete directed acyclic graph classify its unlabelled shapes, at orders `49m+8` and `49m+10`, with maximum degree 114 and 118 respectively. The classical lattice-point enumeration and recurrence are due to Chan, Robbins and Yuen; the artifact constructs and decodes the cactus family. The count does not enumerate all cacti with those labels and differences.
+
 ## 5. Checks and scope
 
 From this artifact directory, run the following with Python 3 and Lean 4.36.0:
@@ -68,6 +74,8 @@ python -I -B -O routes/replay.py
 python -I -B routes/pair_count.py
 python -I -B routes/overlap.py
 python -I -B routes/literal_pairs.py
+python -I -B flows/replay.py
+python -I -B ten-row/check.py
 python check_example.py example1568.json
 python check_example.py example210.json
 python check_example.py example986.json
@@ -92,3 +100,4 @@ The three `routes` entropy checks require NumPy and print their receipts without
 - R. M. Figueroa-Centeno, R. Ichishima and F. A. Muntaner-Batle, [Labeling the vertex amalgamation of graphs](https://doi.org/10.7151/dmgt.1190), treats earlier one-vertex constructions, including cycle amalgamations. The hypotheses and the branch families here are different.
 - [PR #3783](https://github.com/Okidoki9903/unsolved-science/pull/3783) studies fan inflation and large labeled cactus families. Its operation enlarges fans attached to individual triangles; the present statement allows a different full rooted seed at each digit layer. We do not claim the prior large-family result or difference-matrix method as new.
 - [PR #3946](https://github.com/Okidoki9903/unsolved-science/pull/3946) reports the finite order-16 witness inventory used by the numerical example. The inventory, its existence claim and its unlabelled-shape count are not new contributions of this note.
+- C. S. Chan, D. P. Robbins and D. S. Yuen, [On the volume of a certain polytope](https://arxiv.org/abs/math/9810154), Section 2, give the lattice-point recurrence used in the flow count. [PR #3794](https://github.com/Okidoki9903/unsolved-science/pull/3794) supplies the four pure-snake constructions used by the degree-six proof.
