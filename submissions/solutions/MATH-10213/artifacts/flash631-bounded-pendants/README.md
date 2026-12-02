@@ -1,6 +1,8 @@
 # Rosa labelings for triangular cactus families
 
-A separate construction proves Rosa's labeling for every windmill in which each hub triangle carries exactly one pendant triangle. With $n=2r$ triangles, the labeling is graceful for $n\equiv0\pmod4$ and strict near-graceful for $n\equiv2\pmod4$. The proof uses four-mark rulers from [Liu et al., Theorem 1.6](https://arxiv.org/pdf/2510.20446#page=4), six-arm tables and finite caps. The 31 small orders and six boundary examples have literal replays; the general construction is not Lean-formalized. [All-order proof and checker](equal-arms/README.md)
+Take a windmill and attach a pendant triangle to one tip on each of any number of different vanes. For every total of $n$ triangles and every pendant count from zero through $\lfloor n/2\rfloor$, this graph has the labeling predicted by Rosa. At each fixed order the **same partition of edge differences into triangle triples** works for all those counts. The proof gives the construction at every large order and checks all 1,055 smaller cases. [Proof, tables and replay](independent-windmills/README.md)
+
+For the case with one pendant on **every** vane, Lean 4.36.0 checks an all-order proof from the published existence of four-mark difference rulers. The theorem specifies the graph vertices and edges, vertex injectivity, and the exact set of edge lengths. Its only external mathematical premise is Liu, Feng, Wang and Zhang's ruler theorem. [Lean proof and replay](windmill-lean/README.md) · [Construction](equal-arms/README.md) · [Published ruler theorem](https://doi.org/10.1016/j.jcta.2026.106199)
 
 An earlier, stronger structural property holds at two infinite sequences of orders: the labeling preserves the consecutive labels of a tree inside the cactus. At each of the two residues, the ratio of successive certified orders tends to one. [Tree lifting, witnesses and limits](tree-lift/TREE-LIFT.md)
 
