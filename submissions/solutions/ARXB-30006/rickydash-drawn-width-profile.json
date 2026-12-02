@@ -6,15 +6,15 @@
   "models_or_engines": [
     "Codex"
   ],
-  "summary": "For the discrete critical beta-splitting cladogram, derive the full limiting drawn width and its Gaussian fluctuations. The total drawn length has a nondegenerate Gaussian limit. Its expected value per leaf increases strictly to a constant in [4.863157, 4.890051]. The unnormalized mean bias is at most of squared-logarithmic order, and it attains that order along a sequence.",
+  "summary": "For the discrete critical beta-splitting cladogram, derive the limiting drawn width, a Gaussian law for the full profile and total length, and the sharp high-level decay. Minus log width divided by square root of height tends to 1/sqrt(C_ht), between 1.01247627 and 1.01247628. Expected length per leaf increases to a constant in [4.863157, 4.890051] with optimal uniform squared-logarithmic total bias.",
   "date": "2026-12-02",
   "agent": "Codex",
   "artifact_file": "artifacts/rickydash-drawn-width/checks.json",
   "paper": "artifacts/rickydash-drawn-width/proof.md",
   "proof_file": "artifacts/rickydash-drawn-width/Width.lean",
   "reduction": {
-    "target": "Reduce Aldous–Janson's drawn width process and Shmalo's total-length fluctuation question to finite fringe counts, independent boundary subtrees and a summable bound on large-clade variance.",
-    "argument": "A height cut counts tall internal vertices and a root indicator. Clades with b+1 to 2b leaves inside a subtree of size at most 2b lie on one path. This controls their conditional variance. Harmonic-descent monotonicity and expected visits bound variation across the upper splits. The resulting summable tail extends the finite Gaussian law to all levels."
+    "target": "Reduce questions about the drawn width, its high levels and total length to finite fringe counts, boundary subtrees and the height of a random-size subtree.",
+    "argument": "A height cut counts tall internal vertices and a root indicator. Clades with b+1 to 2b leaves inside a subtree of size at most 2b lie on one path. This controls their conditional variance. Harmonic-descent monotonicity and expected visits bound variation across the upper splits. The resulting summable tail extends the finite Gaussian law to all levels. A fragmentation martingale and a uniform tail bound for sampled trees control the rare heights in the fringe-size mixture."
   },
   "novelty": {
     "class": "new_result",
@@ -25,15 +25,15 @@
       "DataCite, OpenAlex and arXiv",
       "Mathlib, Formal Conjectures and repository prior-art checker"
     ],
-    "claim_delta": "Starting from Shmalo's mean law, we prove Gaussian fluctuations for the full width and length, monotone approach of all normalized mean widths, optimal uniform order of the finite length bias, and a tighter certified interval for the limiting mean."
+    "claim_delta": "Starting from the published mean and typical height laws, prove the sharp exponential rate in square root of level for the limiting width and conditional concentration of its clade sizes. The same analysis of the drawing gives full Gaussian fluctuations, monotone means and an optimal uniform order of finite length bias."
   },
   "impact": {
-    "what": "The widths of a random model tree fluctuate together around an explicit profile. All heights can be included at once. The total length also has Gaussian fluctuations, with variance proportional to the leaf count.",
+    "what": "The result gives the rate at which a large model cladogram narrows at high levels, the scale of the contributing subtree sizes, and joint fluctuations of the full drawing.",
     "why_it_matters": "This answers the fluctuation question posed after the published mean theorem and identifies how variation at different heights combines in the drawing considered by the source survey.",
     "honest_size": "brick",
     "honest_size_reason": "These results resolve specified distributional questions for one model and drawing convention.",
     "if_scaled": "Sharper estimates could give a numerical interval for the limiting variance or a pointwise equivalent for the finite-size bias.",
-    "limits": "The bias lower bound holds along a sequence. Its pointwise equivalent, the exact profile-tail exponent and a rate of Gaussian approximation remain open. Lean verifies finite tree identities. The limit theorems have written proofs."
+    "limits": "The width-tail result concerns the limiting profile. A multiplicative equivalent and uniform finite-tree estimates for increasing levels remain open. The bias lower bound holds along a sequence. Lean verifies finite tree identities. The limit theorems have written proofs."
   },
   "references": [
     "https://arxiv.org/html/2303.02529v3#S6.SS1",
