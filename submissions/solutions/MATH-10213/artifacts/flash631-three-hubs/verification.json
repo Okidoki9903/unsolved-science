@@ -163,6 +163,21 @@
       "output": [
         "Complete trials by method {'cover': 12, 'high': 12, 'literal': 71} orders 808 through 4189"
       ]
+    },
+    "four-finite/controls.py": {
+      "elapsedSeconds": 1.125,
+      "output": [
+        "Rejected four changed literal certificates",
+        "19404 complete simple-row splits checked, 8475 have a normal start meeting a fixed end"
+      ]
+    },
+    "four-finite/verify.py": {
+      "elapsedSeconds": 589.984,
+      "output": [
+        "witnesses 71 named boxes 222",
+        "17484 literal Hall certificates, 48552 named polyhedra",
+        "covered 5..937; checked groups 292741"
+      ]
     }
   },
   "generatedLeanSource": {
@@ -171,7 +186,7 @@
     "byteForByteMatch": true
   },
   "sha256": {
-    "README.md": "d0475f2855f99461c229ecff1e8a8346a9c40e9530fdf4019ccc4b2891cbe7a7",
+    "README.md": "56fec869dd79f4eecb77183f7db1c79e1d4ce7f37093189d2d258693dd207ffa",
     "central-finite/README.md": "299ff05cda562920367c67d790bb52e52ff268e17e61e430933922e240ea33d6",
     "central-finite/central.json": "2831e879e92ab5e74af3a3732914a396b7ed6dd0454e1ea1e73b1d68bb36b540",
     "central-finite/check.py": "7dd327cc79af71af12d8e71f2b718e6f0375e161f4e56312e7a076ad2975258f",
@@ -196,7 +211,7 @@
     "path-finite/README.md": "fade7e9322d542a7f82056b67e71dbc3de271764a9f540399aac4e2860960f7f",
     "path-finite/check.py": "254b9af71b9c4a38b4bc6035d8741f81ff9c2b480e83609d14b82c7e4d64b3a0",
     "path-finite/path.json": "8ee9aad22451353490de87411352d8244692c1cd6825390495b2eda869fa6902",
-    "flash631-three-hubs.json": "42e991f4b55da69ba03a661b3b780f9f04f611328f8b4db610a09acd29edca91",
+    "flash631-three-hubs.json": "6084749675e20ea28e096fb26b35375ecbed936e74af045135b6dc8561b0823e",
     "four-cut/README.md": "3d01b52a0c9150f2a42f2d2fb0ba42af709be0fa6fb8cb96448ab9645d8b6fa8",
     "four-cut/TwoAnchor.lean": "3b0436723a782bc461a7967404c5ee44a84b02407a6b1210a6da6bcd72d4c66f",
     "four-cut/finite.json": "fa9736626b5e663b432df3cdbd213f1f1bb9317dfdf50fbe68916b2c275f55de",
@@ -211,7 +226,19 @@
     "four-independent/absorb.py": "90aa3c82f8f2f38da942b6e6af50d42b3c3dc6ee51f4f50ee0622f33eb1cf9c0",
     "four-independent/absorb_replay.py": "9e3ddefc62e1b834335040adaffc4655f59261dba00d97830fdfa42cbe25e43f",
     "four-independent/ALL_PROFILES.md": "092cdf46ae07760f8ebcf3f836552271d37896c5b4efe6f72fd627cf8a07923b",
-    "four-independent/small-absorptions.json": "2ed19aaa772d408fb0b2fbd8dd06942638213df6e6084fde9de4351a820b537c"
+    "four-independent/small-absorptions.json": "2ed19aaa772d408fb0b2fbd8dd06942638213df6e6084fde9de4351a820b537c",
+    "four-finite/checksums.json": "258ba5fa5d064ff150138ba1cd66bf9f1e9a83c0a3d47863a07e6a4544ff9609",
+    "four-finite/controls.py": "a0bd30ca67634eec83a309028bff5614181451776cf3c1607d6975983d7e5d60",
+    "four-finite/fixed_validate.py": "f413e77624e9f0d4cab113fc7a9db7630b2e0129bcd1e2cab4ea46f5d464ad2d",
+    "four-finite/FourRegions.cs": "487e0acac6a9590d3c57cd7511b6ecfce7a71201b3f4f849efa8799b6bf3dfd0",
+    "four-finite/front-data.json.gz": "9905d685a0743c0d295513640a5d191bd19881e0cbf1d252de9d4c7da4ccfb50",
+    "four-finite/literal.json.gz": "7d32fb44eeeae04c56e2236f6c6f057a1be5ec4c1375efc301a6a9ffce1d10d7",
+    "four-finite/literal.py": "40955bfbe236e2e0cad4ad2bf3ffe5d17c4accbd76d85888bf04513b45710ec7",
+    "four-finite/pack_check.py": "5ba71d0372f2aca3a2e9ec65cec26bb85d23b9004f0b3468b21ddbd7841f4f77",
+    "four-finite/prepare.py": "da7892c29bd26a5372b13ef9f4e55e82356200341f7714ec7aa7855abcc91f8d",
+    "four-finite/README.md": "953b6fe2a3dbd6ef56254dee4833715a6b66762c673722d06bd7042f70390fbe",
+    "four-finite/tiny_check.py": "794f6fa195dba93f546af4c9d09e80a36b76481ce39438abd2a693aa8baefd66",
+    "four-finite/verify.py": "556b5e892ba71066f69e5f57322d0a42bbc9316f83b384ad272c9661e5220225"
   },
   "leanChecker": {
     "toolchain": "leanprover/lean4:v4.36.0",
@@ -257,5 +284,22 @@
     "removed ordered high seed",
     "invalid first target order",
     "corrupted core anchor"
-  ]
+  ],
+  "fourCutFiniteReplay": {
+    "ordersInclusive": [
+      5,
+      937
+    ],
+    "usesStagedIndexBytes": true,
+    "normalizedTypes": 28,
+    "RosaResiduesModulo12": 12,
+    "literalLayouts": 4506,
+    "literalHallCertificates": 17484,
+    "distinctNamedHallPolyhedra": 48552,
+    "localLogicalCpus": 1,
+    "CSharp": "Windows .NET Framework compiler, /optimize+",
+    "smallHoleIntervalGuard": "2*s > delta",
+    "remainingProfiles": 0,
+    "LeanScope": "The earlier formal statements cover equal-central arithmetic and the reflection rule. The finite census uses exact integers in Python and C#."
+  }
 }

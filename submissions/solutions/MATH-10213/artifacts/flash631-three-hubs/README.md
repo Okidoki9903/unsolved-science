@@ -1,10 +1,10 @@
-# Rosa labelings for triangular cacti with up to three cut vertices and four-cut families
+# Rosa labelings for triangular cacti with at most four cut vertices
 
 A triangular cactus is a connected graph whose blocks are all triangles. Here a bare triangle attached at a hub has two new vertices. The order $n$ is the number of triangles, and the graph has $3n$ edges. A graceful labeling is an injection into $[0,3n]$ whose absolute edge differences are $[1,3n]$. A near-graceful labeling is an injection into $[0,3n+1]$ whose differences are $[1,3n-1]\cup\{3n+1\}$. Rosa's conjecture asks for the first spectrum at $n\equiv0,1\pmod4$ and the second at $n\equiv2,3\pmod4$.
 
-**Theorem.** Every triangular cactus with at most three cut vertices has the labeling prescribed by Rosa.
+**Theorem.** Every triangular cactus with at most four cut vertices has the labeling prescribed by Rosa, at every order.
 
-**Four-cut theorem.** Every triangular cactus with exactly four cut vertices and at least 938 triangles has the labeling prescribed by Rosa, for arbitrary bare-triangle counts at all four vertices. The proof checks 17,808 choices of smallest load, hub ordering and order residue. [Uniform proof](four-independent/ALL_PROFILES.md)
+For exactly four cut vertices the large-order argument covers arbitrary fan sizes from 938 triangles onward. It checks 17,808 choices of smallest load, hub ordering and order residue. A finite integer proof covers orders 5 through 937 on the same three minimal cores. Its input includes 17,484 literal certificates. Each one allows a range of fan counts, verified by applying Hall's marriage theorem to the triangle placements. [Large-order proof](four-independent/ALL_PROFILES.md) · [Finite proof and replay](four-finite/README.md)
 
 For exactly four cut vertices, the same conclusion holds at every order when at most two vertices carry more bare triangles than they need to remain cut vertices. Either of those two vertices may carry arbitrarily many extra triangles, independently of the other. The theorem covers all three shapes of the minimal four-cut core. [Four-cut proof and certificates](four-cut/README.md)
 
@@ -45,9 +45,10 @@ python -I -O -B four-independent/four_check.py
 python -I -O -B four-independent/four_literal.py
 python -I -O -B four-independent/absorb.py
 python -I -O -B four-independent/absorb_replay.py
+python -I -O -B four-finite/verify.py
 ~~~
 
-The Python checks use only the standard library. The central literal inventory has 3,404 labelings at 30 orders, and the independent construction controls check another 2,827 and 2,112 lists in the two central regimes. The path inventory has 15,570 literal labelings at 54 orders. Exact component arithmetic covers 64,055 profiles at the other 43 orders below 101, while the uniform formulas apply from 101 onward. The large-order checks also include 606 component inventories and 66 literal path examples. [Replay record](verification.json)
+The Python checks use only the standard library. The four-cut finite replay also compiles a C# integer census. The central literal inventory has 3,404 labelings at 30 orders, and the independent construction controls check another 2,827 and 2,112 lists in the two central regimes. The path inventory has 15,570 literal labelings at 54 orders. Exact component arithmetic covers 64,055 profiles at the other 43 orders below 101, while the uniform formulas apply from 101 onward. The large-order checks also include 606 component inventories and 66 literal path examples. [Replay record](verification.json)
 
 For the four-cut theorem, a designated vertex receives label zero and another receives a high label. Moving free triangles between these two vertices gives the two prescribed loads. Lean checks the label range, injectivity under the move rule and the three reflected edge lengths. The mathematical proof shows why the moves can be chosen in every required count. The Python verifier checks 32 symbolic cores, 1,336 cases below the uniform construction and another 302 examples built by that construction. [Four-cut proof](four-cut/README.md) · [Lean lemmas](four-cut/TwoAnchor.lean)
 
