@@ -233,7 +233,7 @@ def uHomeo (c : ℂ) :
       continuous_snd.comp continuous_snd
     have hy : Continuous fun w : {x : ℂ // x ≠ 0} × ℂ × ℂ =>
         (c - w.2.1 ^ 2 - w.2.2 ^ 3 - w.1.1 * (1 + w.2.2)) / w.1.1 ^ 2 :=
-      Continuous.div (by fun_prop) (hx.pow 2) fun w => pow_ne_zero 2 w.1.2
+      Continuous.div (((continuous_const.sub (hz.pow 2)).sub (ht.pow 3)).sub (hx.mul (continuous_const.add ht))) (hx.pow 2) fun w => pow_ne_zero 2 w.1.2
     exact Continuous.subtype_mk (hx.matrixVecCons (hy.matrixVecCons
       (hz.matrixVecCons (ht.matrixVecCons continuous_const)))) _
 
