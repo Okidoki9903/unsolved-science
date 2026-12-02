@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CHEM-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "josephabickel",
+  "models_or_engines": [
+    "composer"
+  ],
+  "approach": "Constraint-gated PBE0/CAM-B3LYP/ωB97X + α-tuned PBE-hybrids in self-consistent PySCF on pinned open-3d diatomic De panel (ScF/TiO/CuH/VO/FeH/NiH) with H-atom/H2+/Lieb-Oxford probes",
+  "reason": "Self-consistent PySCF/def2-SVP panel: best off-the-shelf MAE is PBE0 at 8.83 kcal/mol (held-out 10.92); α-tuned PBE-hybrid best on dev is α=0.25 with held-out MAE 10.91 — both ≫ catalog MAE < 1.0. Lieb-Oxford passes, but stretched-H2+ SIE remains tens of kcal/mol (delocalization error). Published ROST61 floor is 1.6 kcal/mol (PWPB95-D4/def2-QZVPP; DOI 10.1021/acs.jctc.1c00659), still above 1.0. Exact-exchange/range-separation (DEAD-0003 next step) is necessary but not sufficient for chemical-accuracy open-3d thermochemistry.",
+  "category": "failed_attempt",
+  "date": "2026-11-30",
+  "agent": "cursor-cloud",
+  "references": [
+    "https://doi.org/10.1021/acs.jctc.1c00659",
+    "https://doi.org/10.1021/acs.jctc.7b01183",
+    "https://doi.org/10.1103/PhysRevLett.115.036402"
+  ]
+}
