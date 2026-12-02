@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20163",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "agent": "Codex",
+  "models_or_engines": ["GPT-6.2 Sol (medium)", "Lean 4.36.0", "Mathlib 4.36.0"],
+  "date": "2026-11-30",
+  "summary": "Ebanks’s Problem 3.7 and Conjecture 3.8 follow from a classification of additive maps linked by unequal opposite powers over every characteristic-zero field, together with the published sign and equal-power cases.",
+  "proof_file": "artifacts/aghilliotti-opposite-power-additive-maps/SOLUTION.md",
+  "payload": {
+    "source_scope": "Bruce Ebanks, Characterizing ring derivations of all orders via functional equations, Section 3, equation (23), formula (24), Problem 3.7 and Conjecture 3.8.",
+    "result": "A rational two-shift interpolation proves the two normalized additive maps proportional. Iterating their common normalized power relation yields a distinct-positive-power relation, whose second coefficient forces the Leibniz rule. This proves the claimed linear-plus-derivation classification for all unequal opposite powers in Problem 3.7.",
+    "prior_work": "The primary source credits Halter–Koch’s divisibility case, which applies to equal powers after inversion. Ebanks Propositions 3.3–3.5 give the other signs and the exponent-one cases. Kannappan–Kurepa used real roots for the real-field problem. Ebanks’s later Linked pairs paper treats a previously covered exponent-one case.",
+    "verification_scope": "Unconditional Lean theorem Ebanks.problem_3_7_unequal proves both directions of the exact classification in the original integer parameters over any characteristic-zero field in the unequal opposite-power case. The manuscript covers the equal-power and remaining sign cases using the cited prior results.",
+    "reproduce": "From the repository root run python3 tools/lean_check.py --require-compile submissions/solutions/FORM-20163/artifacts/aghilliotti-opposite-power-additive-maps/Derivations.lean."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00010-014-0256-8",
+    "https://www.researchgate.net/publication/271677847_Characterizing_ring_derivations_of_all_orders_via_functional_equations_results_and_open_problems",
+    "https://doi.org/10.1007/s000100050129",
+    "https://doi.org/10.1007/s00010-017-0514-7"
+  ]
+}
