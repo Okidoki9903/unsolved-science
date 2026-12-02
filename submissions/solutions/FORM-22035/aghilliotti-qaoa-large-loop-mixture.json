@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22035",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib 4.36.0",
+    "Python 3",
+    "Python-FLINT 0.9.0 / Arb"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Refutes the arbitrary-regular large-loop conjecture at depth two even on connected graphs. An explicit finite connected bipartite 9-regular graph has optimized QAOA approximation ratio strictly below the tree optimum.",
+  "proof_file": "artifacts/aghilliotti-qaoa-large-loop-mixture/SOLUTION.md",
+  "artifact_file": "artifacts/aghilliotti-qaoa-large-loop-mixture/verify_connected.py",
+  "payload": {
+    "theorem": "A cyclic chain of 10^6 complete bipartite K9,9 blocks and a cyclic chain of 10^22 high-girth affine blocks are joined by one degree-preserving two-switch. The connected graph’s globally optimized common-angle depth-two ratio is strictly below the tree optimum.",
+    "scope": "Binkowski Conjecture 1 for arbitrary regular graphs strengthens the setting of Wurtz and Lykov’s cubic question. This graph is connected, bipartite, simple and 9-regular. The distinct 3-regular question is outside this construction. Exact Arb verifies the relevant connected objective box bounds. Lean verifies the strict all-angle gap including the rewiring budget.",
+    "prior_work": "Binkowski Theorem 8 supplies the certified tree superlevel covering. Corollary 11 gives an optimized ratio above tree optimum on K9,9 alone. The connected chain local objective, its certified box interpolation and the regular connected assembly give the new refutation. The prior’s Arb certificate was independently replayed from the pinned code."
+  },
+  "references": [
+    "https://doi.org/10.1103/PhysRevA.104.052419",
+    "https://arxiv.org/abs/2609.27703v2",
+    "https://arxiv.org/abs/2101.05513",
+    "https://github.com/MarkAureli/wl-counterexample/tree/5f74aa9bbf605c6f1b569d9896f6c92a2420fd41"
+  ]
+}

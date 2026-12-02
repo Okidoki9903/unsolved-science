@@ -1,0 +1,43 @@
+# A connected 9-regular large-loop counterexample at depth two
+
+There is a finite connected simple bipartite 9-regular graph whose globally optimized depth-two QAOA expected cut fraction is strictly below the depth-two optimum on the 9-regular tree. Bipartiteness makes the maximum cut equal to the edge count, so the cut fraction is also the approximation ratio.
+
+Write f for the tree edge cut expectation, with arguments (beta1, gamma1, beta2, gamma2), and s for its maximum. The four-layer angle symmetries used in Binkowski's Arb certificate also apply to every MaxCut graph. Beta shifts by pi/2 insert the global bit flip, gamma shifts by 2pi act trivially and simultaneous negation complex-conjugates the state. Therefore the prior's single reduced angle box suffices for both objectives. The pinned Arb certificate for Theorem 8 and its repeated replay discard all P leaves from the superlevel set at its exact b = 0x1.473bb99c3c5eap-1. For the slightly higher rational cutoff B = 0.6391275408952287, all angles with f >= B lie in S leaves. The 13024 S leaves fit in four boxes recovered by the accompanying checker. The known exact dyadic tree-angle evaluation also gives s > 0.63912754089522875. We evaluate the connected chain independently below. [Prior and certificate implementation](https://github.com/MarkAureli/wl-counterexample/tree/5f74aa9bbf605c6f1b569d9896f6c92a2420fd41) · [Theorem 8](https://arxiv.org/abs/2609.27703v2)
+
+## The connected bad component
+
+Place N >= 6 copies of the complete bipartite graph K9,9 in a directed cycle. Choose an edge a_j b_j in each copy, remove it and add a_j b_(j+1) with indices modulo N. The result is simple, connected, bipartite and 9-regular. Its edges have four types, with multiplicities 64, 8, 8 and 1 per block: internal nonportal pairs, the two types of internal edges incident to one portal, and the new cross edge.
+
+The radius-two expectation of an observed edge depends on the same two or three neighboring blocks for every N >= 6. For depth two, work backwards through the measured cut projector. The last mixer acts only on the two target endpoints, the last cost operator only on their 17 incident edges, the first mixer only on the 18 vertices in their closed neighborhood, and the first cost operator on all edges meeting that active set. All other gates commute with the operator at the relevant step and cancel. The first cost cut ranges over at most 82, 89, 89 and 145 edges in the four types, respectively. In the checker it is convenient to use the first cost cone graph for both layers. The extra second-layer gates cancel as above.
+
+For exact evaluation, separate the two observed vertices as singleton groups and group each remaining vertex with those having its same open neighborhood in its cone. No two vertices in one group are adjacent, and all adjacency between distinct groups is complete or empty. The normalized Dicke vector of each group consists of the equal-amplitude superposition of all bit strings of a given weight. The cost is diagonal in the tensor product of these bases. The mixer block entry from weight k to weight j is the directly counted sum over bit strings with common weight h. This uses the coefficient
+`sqrt(binomial(n,k)/binomial(n,j)) binomial(k,h) binomial(n-k,j-h)`
+times `(-i sin beta)^(k+j-2h) (cos beta)^(n-k-j+2h)`. The cut projector is one exactly when the two observed singletons have different bits.
+
+For a fixed coordinate, let D be the norm of its generator in the reduced circuit. Cost operators can be centered by subtracting half the number of their edges times the identity, so use respectively D = (18, E/2, 2, 17/2) where E is the number of first-cost cone edges. Shifting the cut projector by half the identity gives norm 1/2. The second derivative of its expectation has absolute value at most 2D², from the double commutator inequality. On a 4-dimensional interval box, the tensor product of linear interpolation from the endpoint pairs is a convex combination of the sixteen corner values. In each coordinate the interpolation error is bounded by 2D² (width)²/8. The four coordinate interpolation operators preserve the supremum norm bound, so summing their error bounds gives an error of at most the sum of D² times half-width squared. Average these errors over the four edge types with the indicated multiplicities.
+
+The exact Arb point evaluation and interpolation bound give the linked component mean g < 0.638747 throughout each box containing S leaves. In particular, g <= f - 1/10000 whenever f >= B, since B - 0.639 > 1/10000.
+
+The checker can also fold the four boxes into one. For every odd-regular graph a cost angle shift by pi inserts the product of Z on all qubits. This commutes with the cost gates and the cut projector, and conjugates the mixer to its inverse. Shifting gamma2 by pi therefore flips beta2. Shifting gamma1 by pi flips both beta angles. Combining the latter identity with time reversal takes any parameter point to (beta1, pi-gamma1, beta2, -gamma2) without changing the expectation. Applying these identities as appropriate to the four boxes puts each in the first box enlarged outward by 10^-12, as checked by Arb with its own enclosure of pi.
+
+## The tree component and one switch
+
+The 9-regular affine incidence anchor from the original counterexample has 242 vertices, 1089 edges and no 4-cycles. Precisely, over F_11 join point (x,y) to line (a,b) iff y = a x + b and a-x is in {0,...,8}. The two vertex parts are canonically disjoint. A connectedness replay of this fixed graph is included. A connected 9-regular bipartite graph has no bridge: if precisely one edge leaves a component partitioned into A and B, summing the degrees on each side gives 9(|A|-|B|) = 1 or -1, impossible.
+
+Build a single high-girth component from K >= 5 anchor copies by their same cyclic connector, removing one internal edge in each and joining opposite-side port endpoints in adjacent copies. It stays 9-regular, simple, connected and bipartite. Each cycle using any cross edge must travel through all K blocks, so none is a 4-cycle. Cycles wholly in one block are in an anchor. Its every depth-two observed edge therefore has mean f, by the published depth-two tree formula for neighborhoods with no cycles of length three, four or five.
+
+Make one two-switch between an internal edge of the bad component and an internal edge of the high-girth component. Both removed edges are nonbridges. Switching endpoint partners across the components creates a connected simple 9-regular bipartite graph. A term can change only if a changed cost gate meets the closed neighborhood of its target edge endpoints, or the target edge itself is switched. In either case a target endpoint lies in the closed neighborhood of one of the four switched vertices, computed in the graph before or after the switch. In each of the two graphs there are at most 4 * 10 * 9 = 360 such edges. All other terms agree and each term lies in [0,1]. Thus the switch contributes at most 720 to the absolute difference of total cut expectations. We use the looser bound 1000.
+
+Set N = 10^6 bad blocks and K = 10^22 high-girth anchor blocks, so the graph has T = 81N + 1089K edges. Before the switch its total objective is 81N g + 1089K f. If f >= B, the switched objective is at most
+`T f - 81N/10000 + 1000 = T f - 7100 <= T s - 7100`.
+If f < B, the switched fraction is less than
+`B + (81N + 1000)/T < 0.63912754089522875 < s`.
+All angle ranges thus have a uniform upper bound strictly below s. This proves the connected refinement.
+
+## Reproduction
+
+The attached `verify_connected.py` reads the tree certificate from the pinned Binkowski checkout above. Run `python certify_theorem.py` in that checkout to generate `certificate.jsonl.gz`. The certificate authority for the P leaves is the full prior replay. The connected checker validates its partition and exact cutoff, and parses its S leaves. The uncompressed certificate from the independent replay has SHA-256 `ca54e9741991fb2cde83a96a5a776cb3ab12a36a7b2bd33e7a541baa1b8a7534`.
+
+From the artifact directory run `python verify_connected.py /path/to/certificate.jsonl.gz` with Python-FLINT 0.9.0 and NumPy 2.3.5. The integer cone geometry checks and Arb calculation are separate from the prior's K9,9 circuit. Using `--direct` evaluates all four boxes separately. The reduced run reproduced a bound below `0.638746140367270`. The companion `ConnectedArithmetic.lean` verifies the exact final gap from the local circuit bound and the switching budget. The earlier `verify.py` checks the strict tree lower bound using rational trigonometric enclosures.
+
+The earlier disconnected construction is in [DISCONNECTED.md](DISCONNECTED.md).
