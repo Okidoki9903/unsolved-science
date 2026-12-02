@@ -18,6 +18,38 @@
     "https://doi.org/10.13026/3z8q-x658",
     "https://doi.org/10.1038/s41597-025-05851-7",
     "https://doi.org/10.1093/clinchem/hvac192",
-    "https://doi.org/10.1177/19322968241267768"
-  ]
+    "https://doi.org/10.1177/19322968241267768",
+    "https://www.openhumans.org/api/public/datatype/2/datafiles/",
+    "https://www.openhumans.org/public-data-api/",
+    "https://nightscout.github.io/uploader/uploaders/"
+  ],
+  "payload": {
+    "independent_public_record_check": {
+      "population": "Seven public Open Humans members provided numeric Nightscout entries. One had a short overlapping pair of explicitly different manufacturer-labelled streams. Physical sensor identity is unverified.",
+      "two_minute_pairs": 19,
+      "time_matched_mean_absolute_mg_dl": "240/19",
+      "minimum_mean_after_reassignment_mg_dl": "240/19",
+      "common_utc_days": 1,
+      "source": "artifacts/rickydash-retiming-glucose-monitors/openhumans/README.md"
+    }
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "The original analysis isolates a sharp retiming lower bound in CGMacros. A separate public Nightscout record checks the same bound on 19 uniquely time-matched pairs with distinct manufacturer labels.",
+    "searched": [
+      "primary_source_papers",
+      "upstream_pull_requests",
+      "site_claims",
+      "site_verified",
+      "site_graveyard"
+    ]
+  },
+  "impact": {
+    "what": "The original cohort and the independent one-donor check quantify how much disagreement survives every one-to-one reassignment of the same readings.",
+    "why_it_matters": "The bounds separate the role of time matching from differences in the observed glucose distributions.",
+    "honest_size": "brick",
+    "honest_size_reason": "The inference uses a sharp, reproducible bound and external individual evidence. The second source supports a single case.",
+    "if_scaled": "A separate paired human cohort with sensor identifiers and native timestamps would support a population comparison.",
+    "limits": "The analyses compare recorded streams. The short external overlap cannot establish hardware independence, clinical accuracy or a cohort-level fraction."
+  }
 }

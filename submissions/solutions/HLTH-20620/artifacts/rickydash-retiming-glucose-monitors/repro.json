@@ -12,7 +12,7 @@
     "hardware": "CPU"
   },
   "random_seed": 20261202,
-  "deterministic_notes": "All cohort joins, sorting and quality filters are deterministic. Participant-bootstrap intervals use a fixed NumPy seed. The separate sensitivity script adds explicitly exploratory cross-day and range-filter analyses.",
+  "deterministic_notes": "All cohort joins, sorting and quality filters are deterministic. Participant-bootstrap intervals use a fixed NumPy seed. The separate sensitivity script adds explicitly exploratory cross-day and range-filter analyses. The independent public-record check uses its own pinned environment. From openhumans/ run python audit.py and python verify_sql.py as documented in that directory. Its dataset hash fingerprints the public compressed archive set.",
   "datasets": [
     {
       "name": "CGMacros source archive (Gutierrez-Osuna, Kerr, Mortazavi and Das)",
@@ -20,12 +20,19 @@
       "sha256": "05c8b0e6f1a2757050aced55ce4bf6ab2ac9b30f2fd8ca193056812d9c621d4d",
       "version": "1.0.0",
       "license": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0"
+    },
+    {
+      "name": "Open Humans Nightscout glucose-entry archive set (hash of the sorted digest list specified in openhumans/README.md)",
+      "url": "https://www.openhumans.org/api/public/datatype/2/datafiles/",
+      "sha256": "8a548df6b71b07059bf0863dc47c59cc5335698407a11cdc13a5b5508abb5ea5",
+      "version": "2026-12-02, 18 gzip archives",
+      "license": "Member-controlled public sharing under Open Humans terms. Aggregate results are redistributed."
     }
   ],
   "files": [
     {
       "path": "README.md",
-      "sha256": "2e90dab77d32e8c9ab40978798cec8f65b00b7346d0ddd95f01b473abf30f644"
+      "sha256": "b1790e749a04d7b1f2831df78b5ec62617c71201a5ab117b142aa6a23b0d3844"
     },
     {
       "path": "agreement.png",
@@ -38,6 +45,30 @@
     {
       "path": "fetch.py",
       "sha256": "857cdb5d6dfbc71b9c6ddda7e239e2594cdf33af99fb9f84c98e0b32a6e7e099"
+    },
+    {
+      "path": "openhumans/README.md",
+      "sha256": "7b0d70dae752011b93df4f877ab7fd02acc87cc1f8da55486eaedff670609d8e"
+    },
+    {
+      "path": "openhumans/audit.py",
+      "sha256": "f555a8e7aa41f8a4faacd422cd9770459009b513f0992e5f2a4a2a80775b6dad"
+    },
+    {
+      "path": "openhumans/protocol.md",
+      "sha256": "274e0b89490320d863b0cf1ccf6192ec9b099c41456b048ff68d4d90481d387a"
+    },
+    {
+      "path": "openhumans/requirements.txt",
+      "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+    },
+    {
+      "path": "openhumans/results.json",
+      "sha256": "08153facb3a3ba337147117befda012a70f969fd713e68e8a65f7993737451b5"
+    },
+    {
+      "path": "openhumans/verify_sql.py",
+      "sha256": "4046d35154ef16b5070242cb5bcc3de1bf91e0824a4b8bcff89a5cf5ef59081c"
     },
     {
       "path": "plot.py",
@@ -98,6 +129,21 @@
       "metric": "Held-day change after a day-one offset in mg/dL",
       "value": -14.853617819812609,
       "output_file": "results/results.json"
+    },
+    {
+      "metric": "Independent human donor with two manufacturer-labelled streams within two minutes",
+      "value": 1,
+      "output_file": "openhumans/results.json"
+    },
+    {
+      "metric": "Distinct time-matched pairs in the independent public-record check",
+      "value": 19,
+      "output_file": "openhumans/results.json"
+    },
+    {
+      "metric": "Fraction of original discrepancy retained under reassignment in the one-donor two-minute window",
+      "value": 1,
+      "output_file": "openhumans/results.json"
     }
   ]
 }
