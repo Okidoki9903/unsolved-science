@@ -6,13 +6,13 @@
   "models_or_engines": [
     "Codex"
   ],
-  "summary": "Identify the joint random limit of discrete subtree power sums at every finite list of real powers above one, including the mixed covariance and a continuum representation for the cophenetic limit.",
+  "summary": "Identify the joint continuum limits for subtree power sums and for the Sackin, Colless and cophenetic indices. The first two centered indices have the same leading fluctuation on each sampled tree.",
   "date": "2026-12-02",
   "agent": "Codex",
   "artifact_file": "artifacts/rickydash-subtree-power-fluctuations/proof.md",
   "reduction": {
-    "target": "Reduce asymptotic joint fluctuations of discrete superlinear clade sums to integrated frequency moments on one exchangeable homogeneous fragmentation.",
-    "argument": "The finite restriction replaces a discrete split sum by its continuous compensator with vanishing mean-square error. A two-tag exponential bound controls the large-time tail for every real power above one. Martingale covariation gives the mixed covariance."
+    "target": "Represent discrete clade powers and centered tree-balance indices by occupation integrals and a common entropy martingale in the critical fragmentation.",
+    "argument": "For superlinear powers, a two-tag bound controls the split-sum compensator. At the boundary, the finite mean expansions reduce both centered indices to the same compensated entropy jumps in mean square. Their joint law and cross covariances follow on this one coupling."
   },
   "novelty": {
     "class": "new_result",
@@ -25,21 +25,22 @@
       "site_claims_verified_graveyard",
       "zenodo"
     ],
-    "claim_delta": "Song obtained the means and the quadratic marginal law. This identifies that marginal on the continuum tree, as requested in his Section 12, and supplies a joint mean-square limit and cross-power covariance for real exponents above one."
+    "claim_delta": "Song gives marginal laws and asks for their joint limit and continuum identification. The proof identifies the common entropy fluctuation for two indices, its joint law with the cophenetic index, and mixed covariances for arbitrary fixed real powers above one."
   },
   "impact": {
-    "what": "For powers above one, weighted sums of clade sizes fluctuate together according to integrals on the same continuous tree. The proof gives their covariance, including the value 4/25 for the quadratic and cubic sums.",
-    "why_it_matters": "Different powers emphasize different clade sizes. Their covariance quantifies how summaries of the same random evolutionary tree vary together.",
+    "what": "Two balance measures on the same random evolutionary tree have identical leading fluctuations. Their covariance with a third measure of shared ancestry is 1 divided by pi squared after normalization.",
+    "why_it_matters": "This identifies how commonly reported summaries of the same random evolutionary tree vary together and explains when two summaries carry the same leading fluctuation.",
     "honest_size": "brick",
-    "honest_size_reason": "This identifies one limiting law requested in a prior paper and extends it to mixed powers in one tree model.",
-    "if_scaled": "A corresponding boundary result could connect these statistics with fluctuations in the average depth of leaves.",
-    "limits": "This covers fixed finite lists of real powers greater than one. The convergence proof is written mathematics. The scripts check finite laws, integer constants and noninteger integrals."
+    "honest_size_reason": "The proof answers the critical-parameter continuum and joint-index questions in a recent paper and identifies mixed covariances for one evolutionary tree model.",
+    "if_scaled": "Extending the coupling to other split parameters could identify how the relationships among the indices change.",
+    "limits": "The result concerns the critical beta-splitting law, finite sets of superlinear powers, and the stated boundary indices. The convergence proof is written mathematics. Programs check finite laws, integrals and constants."
   },
   "references": [
     "https://arxiv.org/abs/2303.02529",
     "https://arxiv.org/abs/2412.09655",
     "https://doi.org/10.5281/zenodo.23201157",
     "https://arxiv.org/abs/1101.3965",
-    "https://github.com/RickyDash/unsolved-science/tree/research/arxb-30006-weighted-reward-asymptotics"
+    "https://github.com/RickyDash/unsolved-science/tree/research/arxb-30006-weighted-reward-asymptotics",
+    "https://doi.org/10.1112/S0024610705006423"
   ]
 }
