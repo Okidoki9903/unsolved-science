@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10354",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "models_or_engines": [
+    "GPT-6",
+    "Python"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Two irreducible self-adjoint tridiagonal operators match all first 1,000 zeta ordinates to absolute error at most 5e-9 and have incompatible spectral tails, both missing the first held-out ordinate by more than 580.58.",
+  "proof_file": "artifacts/siddsg7-jacobi-prefix-control.py",
+  "artifact_file": "artifacts/siddsg7-jacobi-prefix-control-results.json",
+  "spec_issue": {
+    "loophole": "M1 only names a numerical match to 1,000 zeros at a stated precision. These two irreducible self-adjoint Jacobi matrices explicitly encode the 1,000 printed numbers on the diagonal and use the same positive off-diagonal coupling. A bounded perturbation argument gives an absolute error of at most 5e-9 for all fitted ordinates even though both operators miss the next ordinate by at least 580.583473671 and have unrelated asymptotic eigenvalue counts. Thus even requiring a local and irreducible self-adjoint operator does not fix the fitted-prefix issue.",
+    "proposed_fix": "Require a frozen generator for coefficients and disclose all calibration data and degrees of freedom. Prohibit direct use of evaluation ordinates as operator coefficients. Score separately on disjoint held-out height ranges and report structural evidence beyond the prefix and leading counting law."
+  },
+  "references": [
+    "https://www-users.cse.umn.edu/~odlyzko/zeta_tables/",
+    "https://arxiv.org/abs/2107.06506"
+  ]
+}
