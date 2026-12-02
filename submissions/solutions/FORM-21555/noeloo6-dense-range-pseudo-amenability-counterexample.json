@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21555",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Refutes Question 8 of Yong Zhang (2010, Banach Center Publ. 91:441-454, arXiv:1207.4511) for all six pseudo-amenability and pseudo-contractibility classes simultaneously via a continuous injective dense-range homomorphism from A = l^1(N, C) into B = cl(span{q_n}) subset B(l^2(N, C)) whose Cesaro averages converge to a nonzero total annihilator b in B (so B has no approximate identity and fails all six pseudo classes, approximate contractibility, and (weak*-)approximate amenability), paired with three sharp positive companion theorems.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-dense-range-pseudo-amenability-counterexample/README.md",
+  "proof_file": "artifacts/noeloo6-dense-range-pseudo-amenability-counterexample/DenseRangePseudoAmenability.lean",
+  "paper": "artifacts/noeloo6-dense-range-pseudo-amenability-counterexample/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21555/dense-range-pseudo-amenability-counterexample"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Refutes Zhang (2010, arXiv:1207.4511) Question 8 simultaneously across all six pseudo-amenability and pseudo-contractibility classes using an explicit continuous injective dense-range homomorphism from l^1(N) into a subalgebra of B(l^2(N)) with a nonzero total annihilator.",
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "arXiv:1207.4511",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Builds a single explicit counterexample showing that dense-range continuous algebra maps do not preserve any of six pseudo-amenability properties.",
+    "why_it_matters": "Answers an open functional-analysis question from 2010 and shows exactly which extra assumptions are needed for positive transfer theorems.",
+    "honest_size": "wall",
+    "honest_size_reason": "Refutes Zhang (2010) Question 8 across all six variants simultaneously and proves three sharp positive companions in Lean 4.",
+    "if_scaled": "If adapted to operator spaces or group algebras, this annihilator construction could test other homological inheritance questions.",
+    "limits": "Answers Question 8 of Zhang (2010) and companion cases; independent external peer review is pending."
+  }
+}
