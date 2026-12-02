@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20705",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Python exact fractions"
+  ],
+  "date": "2026-11-30",
+  "summary": "An exact principal-block description of the separating dual cones and their homogeneous moment interpretation.",
+  "proof_file": "artifacts/aghilliotti-toric-dual-block-test/SOLUTION.md",
+  "payload": {
+    "source_scope": "Goel–Hess–Kuhlmann, Separating Cones defined by Toric Varieties, arXiv:2411.06468v1, section 3.2, Open Problems 2 and 3. The existing #1840 spec audit addresses the separate primal membership problem (Open Problem 1).",
+    "result": "The dual cone consists of all homogeneous multisequences whose full Hankel matrix is PSD and whose retained p-by-p principal block is a sum of at most p(p+1)/2 rank-one outer products of real toric core vectors. The minimal full atom count is the maximum of the minimal core count and the Hankel rank.",
+    "method": "Compact rank-one cone duality and the Gram adjoint reduce the problem to a toric cylinder. A singular-safe Schur complement eliminates its free coordinates from the nonlinear constraints. Toric ideal equations give an exact semialgebraic test for real algebraic data.",
+    "verification_scope": "The written proof identifies the dual and toric core and proves the sharp rank count. Lean proves the principal-block cylinder equivalence, including singular cross-block factorization and residual decomposition. Exact rational Python verifies a positive definite Hankel matrix rejected by a core inequality in the first ternary sextic intermediate cone."
+  },
+  "references": [
+    "https://arxiv.org/pdf/2411.06468v1#page=11",
+    "https://kops.uni-konstanz.de/server/api/core/bitstreams/f5b8a9af-254c-4c30-b520-5d8fedce9571/content",
+    "https://www.helsinki.fi/assets/drupal/2023-07/IWOTA_2023_draft_program_v13.pdf",
+    "https://arxiv.org/pdf/1409.4781",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1840"
+  ],
+  "artifact_file": "artifacts/aghilliotti-toric-dual-block-test/Cylinder.lean"
+}
