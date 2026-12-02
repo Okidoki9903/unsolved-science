@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "For the discrete critical beta-splitting cladogram, express the limiting drawn width in terms of finite fringe counts. Prove mean absolute convergence of the full width profile and random length per leaf, Gaussian fluctuations at fixed positive heights, and a positive linear variance lower bound for total length.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/rickydash-drawn-width/checks.json",
+  "paper": "artifacts/rickydash-drawn-width/proof.md",
+  "proof_file": "artifacts/rickydash-drawn-width/Width.lean",
+  "reduction": {
+    "target": "Aldous–Janson Open Problem 15 and the random-length concentration question left by Shmalo, reduced to fringe counts, the published mean law, and independent subtrees below a finite size boundary.",
+    "argument": "An edge count at height h equals the number of taller internal vertices plus the tall-root indicator. Its complement uses finitely many fringe shapes. Summability from the published length mean controls all levels at once. A bounded, conditionally independent decomposition proves the fixed-level Gaussian law."
+  },
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "upstream PRs, claims, verified results and Graveyard",
+      "Aldous–Janson survey and Shmalo on Zenodo",
+      "Brandenberger–Chin–Mossel, Ma and Svihla",
+      "DataCite, OpenAlex and arXiv",
+      "Mathlib, Formal Conjectures and repository prior-art checker"
+    ],
+    "claim_delta": "Shmalo proves a limit for expected length. We prove convergence of the random length and its whole width profile, identify nondegenerate joint Gaussian fluctuations at any fixed set of positive heights, and give a linear variance lower bound."
+  },
+  "impact": {
+    "what": "A randomly drawn model tree has a predictable width at each height and a predictable total length per leaf. At any fixed collection of positive heights, the residual fluctuations are jointly Gaussian.",
+    "why_it_matters": "This answers the random-length concentration question posed after the published mean theorem and gives an explicit profile and computable covariance for the cladogram drawing in the source survey.",
+    "honest_size": "brick",
+    "honest_size_reason": "These results resolve specified distributional questions for one model and drawing convention.",
+    "if_scaled": "Sharper control across increasing heights could determine the fluctuation law for the total drawn length.",
+    "limits": "The joint Gaussian law concerns fixed heights. The exact tail exponent and total-length fluctuation law remain open. Lean verifies the finite cut identities. The analytic limit theorems have written proofs."
+  },
+  "references": [
+    "https://arxiv.org/html/2303.02529v3#S6.SS1",
+    "https://zenodo.org/records/23329419",
+    "https://arxiv.org/abs/2505.24821",
+    "https://arxiv.org/abs/2609.14329",
+    "https://arxiv.org/html/2611.00347v1#S2"
+  ]
+}
