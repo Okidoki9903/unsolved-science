@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "contribution_type": "solution",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "Bound the exponential rate of equal unordered tree shapes between 0.43175 and 0.43176. The recurrence also forces a factor 2 n log n if a power-log equivalent exists.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "references": [
+    "https://arxiv.org/html/2303.02529v3#S4.SS6",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2311"
+  ],
+  "payload": {
+    "question": "Section 4.6, probability of identical unordered shapes in two independent DTCS(n) trees",
+    "status": "partial result on a subquestion",
+    "rate_lower": "0.43175",
+    "rate_upper": "0.43176",
+    "conditional_prefactor": "If S_n is asymptotic to C n^p (log n)^q rho^n then (p,q,C) = (1,1,2). Existence of this equivalent is open.",
+    "formal_scope": "The rational upper-induction theorem conditional on the root-split bound and finite certificate hypotheses.",
+    "finite_certificate": "python certify.py (no external packages); compare stdout to certificate.json."
+  },
+  "artifact_file": "artifacts/rickydash-shape-collision-rate/proof.md",
+  "proof_file": "artifacts/rickydash-shape-collision-rate/Collision.lean"
+}
