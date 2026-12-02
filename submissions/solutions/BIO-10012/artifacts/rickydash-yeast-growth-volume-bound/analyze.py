@@ -159,7 +159,7 @@ def main():
         "independent_linear_programs": len(results) * len(FIELDS), "within_culture_split": split,
     }, indent=2) + "\n")
     with (args.output_dir / "culture_means.csv").open("w", newline="") as stream:
-        writer = csv.writer(stream)
+        writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["culture_id", "modulation", "rate_per_hour", "n_cells", *["mean_" + f for f in FIELDS],
                          "attaining_nondecreasing_volume"])
         for k in sorted(all_ids, key=lambda k: rates[k]):
