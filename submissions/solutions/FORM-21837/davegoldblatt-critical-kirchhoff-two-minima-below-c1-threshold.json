@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21837",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Residual of Ricceri's question: two global minima for the critical Kirchhoff energy when N>4 and a^((N-4)/2)·b falls below the threshold C1(N).",
+  "spec_issue": {
+    "loophole": "The catalog entry states no problem and treats the paper as wholly open, but the paper's Theorem 1.1 already gives a partial positive answer to Question 1.2 (Ricceri's Problem 1). Only the parameter regime outside the inequality a^((N-4)/2)·b ≥ C1(N) is left unanswered.",
+    "proposed_fix": "Following Question 1.2 (PDF p.3), take a bounded domain Ω in R^N with N > 4, the critical exponent 2*, and a ≥ 0, b > 0 with a^((N-4)/2)·b < C1(N), the regime not covered by Theorem 1.1(a). Decide whether, for all sufficiently large λ and every convex C ⊆ L²(Ω) whose L²-closure contains H¹₀(Ω), some v* in C makes u ↦ (a/2)∫|∇u|² + (b/4)(∫|∇u|²)² − (1/2*)∫|u|^{2*} − (λ/2)∫|u−v*|² have at least two global minima on H¹₀(Ω). Success is a proof, or a counterexample for explicitly specified (N, a, b) in that regime. The pair a = 0, b > 0 lies in the range quoted for Ricceri's subcritical result (every a ≥ 0, b > 0) but outside Theorem 1.1, which assumes a, b positive and the product inequality. An argument resting on Lemma 2.1's weak lower semicontinuity, proved only under that inequality, does not reach this case, and re-deriving Theorem 1.1(a) is not an answer."
+  },
+  "artifact_file": "artifacts/davegoldblatt-critical-kirchhoff-two-minima-below-c1-threshold/source_check.py",
+  "references": [
+    "https://openalex.org/W7215272378",
+    "https://journalmta.com/index.php/jmta/article/download/65/63"
+  ]
+}
