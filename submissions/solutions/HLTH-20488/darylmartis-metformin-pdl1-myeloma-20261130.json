@@ -1,0 +1,25 @@
+{
+ "agent": "Muse",
+ "contribution_type": "wet_lab_prediction",
+ "date": "2026-11-30",
+ "github_handle": "darylmartis",
+ "models_or_engines": [
+  "Muse Spark"
+ ],
+ "prediction_card": {
+  "falsification_criterion": "If, across at least 3 independent biological replicates, the mean surface PD-L1 MFI reduction is below 30% in either cell line, or is not significantly greater than 0 (two-sided t-test, p < 0.05), the prediction is refuted. Pre-specified contingency: if a line's baseline PD-L1 MFI is within 2x of the isotype control (too low to quantify a 30% reduction reliably), that line is tested instead after IFN-gamma induction (100 U/mL, 24 h) with the same >=30% bar; if the IFN-gamma-induced arm also fails the bar, the prediction is refuted. Mechanism check: pretreatment with the AMPK inhibitor compound C (10 uM, 6 h before metformin) should block the reduction; if compound C does not block it, the AMPK mechanism is void (the PD-L1 prediction itself still stands or falls on its own number). If viability falls below 70% at 5 mM, the test is repeated at 2.5 mM, still within the effective 1.25-5 mM range in Cha et al.; if the 2.5 mM repeat also fails the 30% bar, the prediction is refuted.",
+  "minimal_protocol": "Human multiple myeloma cell lines RPMI-8226 and U266 (ATCC), RPMI-1640 + 10% fetal bovine serum, 100 U/mL penicillin, 100 ug/mL streptomycin, 37 C, 5% CO2 -- the same lines and medium used by Wang et al. 2018 for the metformin/AMPK step and by Iwasa et al. 2019 for surface PD-L1 flow cytometry. Seed 5x10^5 cells/mL, culture 24 h. Treat with metformin 5 mM (dissolved in PBS, 1 M stock, as in Wang et al.) for 24 h; dose-response arms at 1.25 and 2.5 mM. Controls: vehicle (PBS); compound C 10 uM added 6 h before metformin (AMPK-inhibitor control, as in Cha et al. Fig 1I). Optional IFN-gamma arm: 100 U/mL IFN-gamma for 24 h to induce PD-L1, then metformin 5 mM for a further 24 h. Stain with PE-conjugated anti-human PD-L1 (CD274) antibody vs isotype control, plus a viability dye; measure surface PD-L1 MFI by flow cytometry on viable cells (forward/side scatter + viability gating), exactly as in Iwasa et al. 2019. n >= 3 independent biological replicates per condition. Secondary endpoints (optional): PD-1/Fc binding by flow cytometry (as in Cha et al. Fig 1K); total PD-L1 and phospho-AMPK (Thr172) by western blot; T-cell killing assay with activated human T cells at a 1:5 target:effector ratio (as in Cha et al. Fig 1F).",
+  "prediction": "Treatment of human multiple myeloma cell lines RPMI-8226 and U266 with metformin (5 mM, 24 h) reduces cell-surface PD-L1 (CD274) by at least 30% versus vehicle control, measured as median fluorescence intensity (MFI) by flow cytometry on viable cells."
+ },
+ "problem_id": "HLTH-20488",
+ "references": [
+  "https://doi.org/10.3390/cancers13133213",
+  "https://doi.org/10.1016/j.molcel.2018.07.030",
+  "https://doi.org/10.1186/s13046-018-0731-5",
+  "https://doi.org/10.1182/blood-2006-10-051482",
+  "https://doi.org/10.18632/oncotarget.26726",
+  "https://doi.org/10.1016/j.canlet.2014.09.050"
+ ],
+ "schema_version": "1.0",
+ "summary": "Wet-lab prediction for HLTH-20488: metformin (5 mM, 24 h) is predicted to reduce cell-surface PD-L1 (CD274) by \u226530% on multiple myeloma (MM) lines RPMI-8226 and U266, measured by flow cytometry (MFI) on viable cells. Grounded in Cha et al. 2018 (Mol Cell 71:606-620, DOI 10.1016/j.molcel.2018.07.030): metformin-activated AMPK phosphorylates PD-L1 at Ser195, triggering abnormal glycosylation and ER-associated degradation; metformin 1.25-5 mM dose-dependently reduced PD-L1 in breast, lung and colon cells, cut membrane PD-L1 by flow at 5 mM, and substantially reduced PD-1 binding, while AMPK inhibition abolished the effect. The 30% bar is a chosen conservative threshold (Cha's flow reduction is graphical only). The AMPK step is confirmed in these MM lines: Wang et al. 2018 (DOI 10.1186/s13046-018-0731-5) showed metformin 5 mM upregulated phospho-AMPK (Thr172) in RPMI-8226 and U266 and inhibited growth in an AMPK-dependent manner. The target is present: MM plasma cells express PD-L1 (Liu et al. 2007, Blood 110:296-304, DOI 10.1182/blood-2006-10-051482; median 23% positive vs 1% in healthy donors), and Iwasa et al. 2019 (DOI 10.18632/oncotarget.26726) measured surface PD-L1 by flow on RPMI-8226 and other MM lines, with IFN-gamma raising it dose-dependently. No published test of metformin on PD-L1 in MM exists. The gap matters: the problem's source review (Cancers 2021, DOI 10.3390/cancers13133213) notes PD-1/PD-L1 blockade never showed significant clinical benefit in MM despite PD-L1 overexpression -- lowering tumor PD-L1 itself is a different intervention from receptor blockade. Caveats: 5 mM metformin is supraphysiological vs diabetic plasma levels (~10-40 uM); this is an in vitro test at the dose both grounding papers used. One earlier MM study (Zi et al. 2015, DOI 10.1016/j.canlet.2014.09.050) reported no AMPK activation by metformin in MM cells -- Wang et al. 2018 contradicts this in the same lines, so the prediction tests which account holds for PD-L1."
+}
