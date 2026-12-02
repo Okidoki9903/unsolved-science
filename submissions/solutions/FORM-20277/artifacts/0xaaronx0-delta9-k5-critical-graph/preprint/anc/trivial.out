@@ -1,0 +1,9 @@
+WXYW G_12 (3-critical, Delta=9)                  k=3 n=12 Delta= 9 delta=5 connected=True gamma_t=3 : PASS
+WXYW G_14 (3-critical, Delta=11)                 k=3 n=14 Delta=11 delta=6 connected=True gamma_t=3 : PASS
+-- leaves allowed, connectivity not required (the literal GHHM definition):
+cor(K5)                      -> (k,Delta)=(5,5)  k=5 n=10 Delta= 5 delta=1 connected=True gamma_t=5 : PASS
+cor(K7)                      -> (k,Delta)=(7,7)  k=7 n=14 Delta= 7 delta=1 connected=True gamma_t=7 : PASS
+WXYW G_12 + K2               -> (k,Delta)=(5,9)  k=5 n=14 Delta= 9 delta=1 connected=False gamma_t=5 : PASS
+WXYW G_14 + 2K2              -> (k,Delta)=(7,11) k=7 n=18 Delta=11 delta=1 connected=False gamma_t=7 : PASS
+C5 + K2  (contradicts Sohn Thm 2(1) w/o delta>=2) k=5 n= 7 Delta= 2 delta=1 connected=False gamma_t=5 : PASS
+ALL TRIVIAL-CASE CHECKS PASSED
