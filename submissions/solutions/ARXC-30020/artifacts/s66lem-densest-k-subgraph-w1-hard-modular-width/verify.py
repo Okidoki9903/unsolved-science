@@ -1,10 +1,9 @@
 r"""
-Standalone exact verifier for Strike #U40 (ARXC-30020, Section 6.3):
-W[1]-hardness and near-tight ETH lower bound for Densest k-Subgraph
-(and Sparsest k-Subgraph) parameterized by modular-width.
+Exact checks for the reduction from d-regular Partitioned Subgraph Isomorphism to
+Densest k-Subgraph on graphs of modular-width at most (d + 2) q + 4
+(arXiv:2310.11812, Section 6.3, Open Question 1).
 
-Stdlib-only Python 3; uses require(cond, msg) instead of bare assert;
-verified under `python -O -W error`.
+Stdlib only. Run: python -O -W error verify.py
 """
 
 import itertools
@@ -651,6 +650,95 @@ def verify_xp_dp_suite():
     return "XP modular-decomposition DP verified against brute force on P4 and C5 prime-quotient graphs"
 
 
+# ============================================================================
+# 5. Conventions of the Lean formalization
+# ============================================================================
+
+def chord_tail(K, kappa, p, lst, t):
+    """Lean `chordTail`: slopes after peak p for the remaining peak list."""
+    while lst:
+        a = lst[0]
+        if t < a:
+            return K - kappa * (p + a) // 2
+        p, lst = a, lst[1:]
+    return 0
+
+
+def chord_slope(K, kappa, lst, t):
+    """Lean `chordSlope` (0-indexed slope d_{t+1})."""
+    if not lst:
+        return 0
+    a = lst[0]
+    if t < a:
+        return K + 1 - kappa * a // 2
+    return chord_tail(K, kappa, a, lst[1:], t)
+
+
+def thr_adj(L, slopes, x, y):
+    """Lean `thrAdj` on labels: x < L clique, label L + t is v_{t+1}."""
+    if x == y:
+        return False
+    d = lambda t: slopes[t] if 0 <= t < len(slopes) else 0
+    return (x < L and y < L) or (x < L <= y and x < d(y - L)) or (y < L <= x and y < d(x - L))
+
+
+def peel_ok(L, slopes):
+    """Every nonempty vertex set has a vertex adjacent to all or none of the others."""
+    n = L + len(slopes)
+    for r in range(1, n + 1):
+        for X in itertools.combinations(range(n), r):
+            ok = False
+            for x in X:
+                others = [y for y in X if y != x]
+                adj = [thr_adj(L, slopes, x, y) for y in others]
+                if all(adj) or not any(adj):
+                    ok = True
+                    break
+            if not ok:
+                return False
+    return True
+
+
+def verify_lean_conventions():
+    # (a) chordSlope reproduces the slope sequence of Lemma 5 on every reduction module.
+    k3_edges = [(0, 1), (0, 2), (1, 2)]
+    host = {(0, 1): [(0, 1), (1, 0)], (0, 2): [(0, 0), (1, 1)], (1, 2): [(1, 0), (0, 1)]}
+    inst = build_psi_reduction(k3_edges, 3, 2, host)
+    A = 4 * inst["p"] ** 2
+    for key, (L, sl) in inst["modules"].items():
+        if key[0] == "X":
+            S, K, kap = inst["S_X"][key[1]], inst["d"] * A + 2, inst["d"]
+        elif key[0] == "Y":
+            S, K, kap = inst["S_Y"][key[1]], 3 * A + 2, 1
+        else:
+            continue
+        lean = [chord_slope(K, kap, S, t) for t in range(S[-1] + 3)]
+        require(lean[: len(sl)] == sl, f"chordSlope mismatch on {key}")
+        require(all(v == 0 for v in lean[len(sl):]), f"chordSlope tail not zero on {key}")
+    # (b) T* = ceil(2T*/2) agrees with the exact half because 2T* is even.
+    for name, edges, q, n, hst in [("K3", k3_edges, 3, 2, host)]:
+        inst = build_psi_reduction(edges, q, n, hst)
+        D = 2 * inst["T_star"]
+        require((D + 1) // 2 == D // 2 == inst["T_star"], f"T* rounding mismatch on {name}")
+    # (c) threshold graphs are peelable (the cograph criterion used in Lean).
+    for L, slopes in [(3, [3, 2, 0]), (2, [2, 1, 1, 0]), (4, [4, 1]), (0, [0, 0, 0])]:
+        require(peel_ok(L, slopes), f"threshold graph not peelable: {L}, {slopes}")
+    # (d) complement identity 2 e(Gc[S]) + 2 e(G[S]) = |S|(|S| - 1).
+    rng = random.Random(7)
+    for _ in range(30):
+        nv = rng.randint(2, 7)
+        E = {(a, b) for a in range(nv) for b in range(a + 1, nv) if rng.random() < 0.5}
+        S = [v for v in range(nv) if rng.random() < 0.7]
+        e = sum(1 for a in S for b in S if a < b and (a, b) in E)
+        ec = sum(1 for a in S for b in S if a < b and (a, b) not in E)
+        require(2 * ec + 2 * e == len(S) * (len(S) - 1), "complement identity failed")
+    # (e) handshake 2m = d q for the regular patterns used above.
+    prism3 = [(0, 1), (1, 2), (0, 2), (3, 4), (4, 5), (3, 5), (0, 3), (1, 4), (2, 5)]
+    for edges, q, d in [(k3_edges, 3, 2), (prism3, 6, 3)]:
+        require(2 * len(edges) == d * q, "handshake identity failed")
+    return "Lean slope recursion, T* rounding, threshold peeling, complement identity verified"
+
+
 def main():
     print("1.", verify_sidon_suite())
     print("2.", verify_threshold_suite())
@@ -731,7 +819,8 @@ def main():
         print("   ", verify_psi_instance(*args))
 
     print("4.", verify_xp_dp_suite())
-    print("ALL VERIFICATION CHECKS PASSED!")
+    print("5.", verify_lean_conventions())
+    print("ALL CHECKS PASSED")
 
 
 if __name__ == "__main__":

@@ -322,3 +322,11 @@ The standalone stdlib-only verifier [`verify.py`]() checks:
 4. Exact XP modular-decomposition DP algorithm verified against brute force on non-cograph prime-quotient graphs ($P_4$ and $C_5$ substitutions).
 
 ---
+
+## Statement, Method, Formal Verification, Limitations, and Reproduction
+
+- **Statement:** Negative resolution of Section 6.3 Open Question 1 (`ARXC-30020`): Densest k-Subgraph is W[1]-hard parameterized by modular-width via an explicit parameterized reduction from Partitioned Subgraph Isomorphism (PSI).
+- **Method:** Constructive modular-width parse-tree reduction using Sidon edge weights, threshold-graph modules, exact densest-s chord interpolation, and anchor-clique swaps, yielding exact completeness/soundness (`psi_iff_dks`) and modular-width bound (d+2)q+4.
+- **Formal Verification:** Machine-checked in Lean 4 + Mathlib (`Solution.lean`: 128 public theorems / 211 public declarations, 0 errors/warnings/info, standard axioms `[propext, Classical.choice, Quot.sound]` only) alongside standalone stdlib-only Python verifier `verify.py`.
+- **Limitations:** Lean 4 formalizes the parse-tree model, Lemmas 1-6, exact sum-of-squares identity, `psi_iff_dks`, width bound, `psi_reduction`, exact vertex count, and complement edge identity; complexity-theoretic consequences (W[1]-hardness/ETH via Marx, DP runtime, polynomial size bound, complement modular-width invariance) are established in the paper write-up.
+- **Reproduction:** Run `python -O -W error verify.py` (prints `ALL CHECKS PASSED`) and compile `Solution.lean` with Lean 4 + Mathlib.
