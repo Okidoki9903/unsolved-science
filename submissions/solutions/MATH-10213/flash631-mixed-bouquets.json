@@ -10,17 +10,17 @@
     "Python 3"
   ],
   "date": "2026-12-02",
-  "summary": "At every order N at least 2^40, at least 2^(3N/104) different triangular cacti have one common set of vertex labels and one common partition of triangle differences. At least 3N/(416 log2 N) different branch shapes can appear once each at their unique incidence-tree centroid.",
+  "summary": "At every order N at least 2^40, at least 2^(3N/104) different triangular cacti have one common set of vertex labels and one common partition of triangle differences. At least 3N/(416 log2 N) different branch shapes can appear once each at their unique incidence-tree centroid. A separate routing construction gives liminf log2 F(N)/N >= log2(1459)/13 for the largest such family F(N), using graceful labelings at orders 0,1 modulo four and strict almost-graceful labelings at orders 2,3.",
   "artifact_file": "artifacts/flash631-mixed-bouquets/README.md",
   "proof_file": "artifacts/flash631-mixed-bouquets/Heterogeneous.lean",
   "paper": "artifacts/flash631-mixed-bouquets/README.md",
   "reduction": {
     "target": "Construct special families of graceful and strict near-graceful triangular cacti from labeled rooted inputs.",
-    "argument": "Disjoint integer digit layers and row-difference bijections let each layer use a different graceful seed with the same edge count. Scaling places their edge differences into disjoint bands while a rooted cap supplies the remaining differences. Perfect four-mark difference families provide 12-copy layers and a singleton provides one further seed. A separate hooked digit system gives a strict near-graceful variant. These are conditional constructions: their inputs require suitable labelings, colorings and digit sets. Lean proves both graph-labeling theorems and the four-mark array property, including the four finite ruler systems used here. The cactus topology, general design existence results, and count of nonisomorphic outputs use written arguments and the separately audited finite seed inventory. Matching the twelve permutations locally at each new triangle preserves one common partition across different seed shapes. For every N at least 2^40, a fan-switch seed family and two fixed root caps give at least 2^(N/416) nonisomorphic N-triangle cacti with that shared partition. Each has at least N/(1664 log2 N) distinct full branch types at its unique incidence-tree centroid. The all-order statement is a written proof. For the switched seeds, assigning colors by the original snake cells preserves the color and signed differences at every indexed edge. This lets all copies choose their seed independently while preserving the full vertex-label set. The number of cacti with pairwise distinct large branches at each such order is at least 2^(3N/104)."
+    "argument": "Disjoint integer digit layers and row-difference bijections let each layer use a different graceful seed with the same edge count. Scaling places their edge differences into disjoint bands while a rooted cap supplies the remaining differences. Perfect four-mark difference families provide 12-copy layers and a singleton provides one further seed. A separate hooked digit system gives a strict near-graceful variant. These are conditional constructions: their inputs require suitable labelings, colorings and digit sets. Lean proves both graph-labeling theorems and the four-mark array property, including the four finite ruler systems used here. The cactus topology, general design existence results, and count of nonisomorphic outputs use written arguments and the separately audited finite seed inventory. Matching the twelve permutations locally at each new triangle preserves one common partition across different seed shapes. For every N at least 2^40, a fan-switch seed family and two fixed root caps give at least 2^(N/416) nonisomorphic N-triangle cacti with that shared partition. Each has at least N/(1664 log2 N) distinct full branch types at its unique incidence-tree centroid. The all-order statement is a written proof. For the switched seeds, assigning colors by the original snake cells preserves the color and signed differences at every indexed edge. This lets all copies choose their seed independently while preserving the full vertex-label set. The number of cacti with pairwise distinct large branches at each such order is at least 2^(3N/104). Local routing gives 70^(m-1) seed shapes at order 13m+4; independent outer substitutions yield the asymptotic exponent log2(70)/13 for sufficiently large orders. This count uses a written proof and finite enumeration of the routing menu. A finite weighted transition certificate counts overlapping local pairs and improves that asymptotic exponent to log2(1459)/13, with the number of output triangles as denominator. The lower limit runs over all positive orders, choosing ordinary or strict hooked labels according to the order modulo four."
   },
   "novelty": {
     "class": "special_case",
-    "claim_delta": "The layers combine unrelated rooted seeds under a shared triangle partition. With suitable switched seeds each copy can change independently while preserving the complete vertex labels and indexed signed differences. Distinct branch counts attain the order N/log N at every large order.",
+    "claim_delta": "The layers combine unrelated rooted seeds under a shared triangle partition. With suitable switched seeds each copy can change independently while preserving the complete vertex labels and indexed signed differences. Distinct branch counts attain the order N/log N at every large order. The local routing extension gives a larger asymptotic lower bound using an integer complete-permutation menu; priority of the full construction remains open to review. Overlapping local signatures strengthen the asymptotic lower bound by an integer state certificate.",
     "searched": [
       "GitHub unsolved-science pull requests",
       "arXiv",
@@ -51,6 +51,16 @@
         "source": "other",
         "ref": "https://doi.org/10.1016/j.jcta.2004.01.003",
         "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://www.sciencedirect.com/science/article/pii/0012365X88900015",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://www.sciencedirect.com/science/article/pii/0012365X88900027",
+        "relation": "related"
       }
     ]
   },
@@ -60,7 +70,7 @@
     "honest_size": "ant",
     "honest_size_reason": "It covers constructed families and depends on earlier difference-family and seed results.",
     "if_scaled": "More suitable input labelings and digit families could produce additional special cases.",
-    "limits": "The graph-labeling theorems and the finite ruler inputs have Lean proofs. The common-partition and every-order results use written proofs. The finite lower bound at order 1,568 also uses the order-16 census. The general Rosa conjecture remains open."
+    "limits": "Lean checks the labeling theorems and finite rulers. The counts and common partitions use written proofs; the order-1,568 result also uses the order-16 census. The improved asymptotic exponent has no explicit threshold. Rosa’s general conjecture remains open."
   },
   "references": [
     "https://arxiv.org/abs/2510.20446",
@@ -72,6 +82,8 @@
     "https://doi.org/10.1007/s00010-019-00649-6",
     "https://github.com/Okidoki9903/unsolved-science/pull/3783",
     "https://github.com/Okidoki9903/unsolved-science/pull/3946",
-    "https://doi.org/10.7151/dmgt.1190"
+    "https://doi.org/10.7151/dmgt.1190",
+    "https://www.sciencedirect.com/science/article/pii/0012365X88900015",
+    "https://www.sciencedirect.com/science/article/pii/0012365X88900027"
   ]
 }

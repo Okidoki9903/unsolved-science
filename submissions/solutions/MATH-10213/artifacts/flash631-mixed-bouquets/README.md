@@ -52,6 +52,10 @@ For every integer N at least 2^40, one partition is realized by at least 2^(N/41
 
 The switched-snake seeds support a stronger choice. Each copy can take its own seed, even within one ruler. For every N ≥ 2^40, at least 2^(3N/104) different cacti have the same set of vertex labels and the same triangle-difference partition. Each can have at least 3N/(416 log₂ N) different large branches at its centroid, each appearing once. Two complete examples at orders 6,329 and 6,331 have 49 different large branches. The checker compares their vertex labels and every directed triangle difference with a graph using the same seed 49 times. [Proof, assumptions and replay](COLUMNS.md)
 
+A separate local routing construction gives at least `70^(m−1)` nonisomorphic ordinary cacti at order `13m+4` from a suitable `m`-triangle snake. Their vertex-label set and the directed differences at each indexed triangle agree. It also gives strict hooked examples at order `13m+6`. Let `F(N)` be the largest size of a family of pairwise nonisomorphic `N`-triangle cacti sharing one vertex-label set and one triangle-difference partition. Use graceful labelings at orders 0 and 1 modulo four and strict almost-graceful labelings at orders 2 and 3. Independent substitution gives `liminf log₂ F(N)/N ≥ log₂(70)/13 ≈ 0.4714833`. The partition is the set of triples of absolute edge differences; equality of indexed directed triples is a stronger property of the displayed construction. The lower limit runs over all positive orders. [Construction, proof and finite replays](routes/ROUTES.md)
+
+Counting overlapping pairs of local choices improves the asymptotic lower bound to `liminf log₂ F(N)/N ≥ log₂(1459)/13 ≈ 0.8085203`. The denominator is the number `N` of output triangles. The finite integer certificate proves the multiplier 1459. For any smaller exponent, the asymptotic estimate holds at every sufficiently large order. The earlier estimate gives an explicit threshold of `N ≥ 2^40`. [Certificate, proof and replay](routes/ENTROPY.md)
+
 ## 5. Checks and scope
 
 From this artifact directory, run the following with Python 3 and Lean 4.36.0:
@@ -60,6 +64,10 @@ From this artifact directory, run the following with Python 3 and Lean 4.36.0:
 python examples.py
 python patterns.py
 python columns.py
+python -I -B -O routes/replay.py
+python -I -B routes/pair_count.py
+python -I -B routes/overlap.py
+python -I -B routes/literal_pairs.py
 python check_example.py example1568.json
 python check_example.py example210.json
 python check_example.py example986.json
@@ -68,12 +76,13 @@ lean -j 1 -DwarningAsError=true HookedLift.lean
 lean -j 1 -DwarningAsError=true RulerLayers.lean
 ```
 
-The examples command rebuilds the three examples from the bundled ten seed tables and compares the literal output files. To reproduce the additional inventory scan when the complete order-16 witness archive is available, use `python examples.py <order16-archive> --out <new-output-directory>`. This full scan is separate from the small bundled example check; the archive is not bundled here. Recorded prior results are in `example-replay.json` and `independent*.json`.
+The three `routes` entropy checks require NumPy and print their receipts without changing the recorded files. The examples command rebuilds the three examples from the bundled ten seed tables and compares the literal output files. To reproduce the additional inventory scan when the complete order-16 witness archive is available, use `python examples.py <order16-archive> --out <new-output-directory>`. This full scan is separate from the small bundled example check; the archive is not bundled here. Recorded prior results are in `example-replay.json` and `independent*.json`.
 
 [LEAN.md](LEAN.md) describes the hypotheses of the ordinary theorem. The hooked theorem uses the swapped endpoint digits, and the ruler proof covers the array construction and the four finite input tables. The general existence of the design inputs, cactus topology and family-size argument use the cited results and written proofs. Mathematical priority remains open to review.
 
 ## References and relationship to prior work
 
+- D. G. Rogers, [An arithmetic of complete permutations with constraints, I](https://www.sciencedirect.com/science/article/pii/0012365X88900015) and [II](https://www.sciencedirect.com/science/article/pii/0012365X88900027), studies related integer complete permutations. The local digit conditions here are instances of this established area.
 - H. Liu, T. Feng, X. Wang and M. Zhang, [Perfect difference families, perfect systems of difference sets and their applications](https://arxiv.org/pdf/2510.20446), especially Lemma 1.2, Theorem 1.6 and Section 6. The perfect difference-family existence result and homogeneous matrix constructions are theirs.
 - X. Sun, H. Yu and D. Wu, [Constructions and applications of perfect difference matrices and perfect difference families](https://arxiv.org/pdf/2110.10367), including a related matrix multiplication construction.
 - J. Jiang, D. Wu and P. Fan, [General constructions for `(v,4,1)` optical orthogonal codes via perfect difference families](https://doi.org/10.1587/transfun.E95.A.1921), source of the four `t=4` rulers.
