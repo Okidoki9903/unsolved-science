@@ -148,4 +148,37 @@ theorem addLeaf_width (h : Nat) {t u : Tree} (p : AddLeaf t u) :
   rw [width_identity, width_identity]
   exact Nat.add_le_add both.2 (above_mono h both.1)
 
+
+/-- Sum of descendant leaf counts over the internal clades. -/
+def internalMass : Tree → Nat
+  | .tip => 0
+  | .fork a b => internalMass a + internalMass b + leaves (.fork a b)
+
+def largeCount (k : Nat) : Tree → Nat
+  | .tip => 0
+  | .fork a b => largeCount k a + largeCount k b +
+      (if k < leaves (.fork a b) then 1 else 0)
+
+theorem large_count_mass (k : Nat) (t : Tree) :
+    k * largeCount k t ≤ internalMass t := by
+  induction t with
+  | tip => simp [largeCount, internalMass]
+  | fork a b ia ib =>
+      simp only [largeCount, internalMass, Nat.mul_add]
+      split <;> simp only [Nat.mul_one, Nat.mul_zero] <;> omega
+
+theorem internal_mass_le (t : Tree) : internalMass t ≤ leaves t * height t := by
+  induction t with
+  | tip => simp [internalMass, height, leaves]
+  | fork a b ia ib =>
+      have ma := Nat.mul_le_mul_left (leaves a) (Nat.le_max_left (height a) (height b))
+      have mb := Nat.mul_le_mul_left (leaves b) (Nat.le_max_right (height a) (height b))
+      simp only [internalMass, height, leaves, Nat.mul_add, Nat.add_mul, Nat.mul_one]
+      omega
+
+/-- A block with j leaves and height d contains at most jd/k clades larger than k. -/
+theorem count_large_clades (k : Nat) (t : Tree) :
+    k * largeCount k t ≤ leaves t * height t :=
+  Nat.le_trans (large_count_mass k t) (internal_mass_le t)
+
 end DrawnWidth

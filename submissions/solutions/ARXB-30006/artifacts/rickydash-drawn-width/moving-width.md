@@ -114,4 +114,4 @@ The last identity uses $YI=Y$. The test compares these moments to a separate enu
 python check_moving_width.py | cmp - moving-width-checks.json
 ~~~
 
-These recursions and the insertion lemma give reproducible checks for parts of the written proof. The variance rate gives the leading exponential order in $\sqrt h$. The relative fluctuation law and the distribution of the width at the critical level still require further analysis.
+These recursions and the insertion lemma give reproducible checks for parts of the written proof. The variance rate gives the leading exponential order in $\sqrt h$. A subsequent central limit theorem identifies the fluctuations at a growing subcritical level. The distribution at the critical level remains open. [Moving-level normal law](./moving-clt.md)
