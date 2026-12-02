@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20687",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The report's own histology review reclassifies case 2 as lymphocyte-rich classical Hodgkin lymphoma, so at most 1 of the 2 cases is an NLPHL relapse after involved-node radiotherapy; for case 1 the supplied text describes expert confirmation of the relapse biopsy only, not a re-read of the index specimen. The stated relapse times match, at month resolution, the interval from radiotherapy start to the first follow-up PET, so they are upper bounds on onset set by the scan schedule.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The conclusion counts two early relapses after INRT for localized NLPHL. The case text says the index specimen of case 2 was re-read as a misdiagnosed classical Hodgkin lymphoma, so that patient belongs to the cHL reference class. The paper states that INRT in cHL is described only with combined-modality treatment, so in case 2 field size is confounded with systemic therapy omitted because of the misdiagnosis. On timing, case 1's 5 months is August 2011 (radiotherapy start) to the January 2012 first PET, while confirmation came on the July 2012 PET (11 months). Case 2's 9 months is January 2012 to the October 2012 first PET. Both patients were ascertained by referral for relapse, with no denominator of INRT-treated patients, so no failure rate or IFRT counterfactual is identifiable.",
+    "proposed_fix": "Count a case as an NLPHL treatment failure only if the relapse specimen carries expert-reviewed NLPHL histology and the index specimen has not been reclassified on review; log reclassified cases separately under the revised diagnosis, and mark as provisional any case whose index specimen was never expert re-read (case 1 here, on the supplied text). Record time to relapse as an interval (last negative assessment, first positive imaging, confirmation date) with the time origin stated (radiotherapy start or end) and the date resolution stated. Reject any failure-rate or 'IFRT would have prevented it' claim that lacks a denominator of treated patients from the same ascertainment frame."
+  },
+  "artifact_file": "artifacts/davegoldblatt-only-one-of-the-two-nlphl-failures-after-inrt-is-an/audit.md",
+  "references": [
+    "https://doi.org/10.1155/2014/427613",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3977569/"
+  ]
+}

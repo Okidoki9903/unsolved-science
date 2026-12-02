@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20081",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The source's oxygen figures give a film-to-skin ratio of 23/5 to 26/5; \"approximately four times higher\" fits that range as an excess over skin (3.6–4.2) better than as a ratio (4.6–5.2). Under a constructed series-barrier model the film retains 82–84% of bare-skin transmissibility, so the skin comparison says little about open wounds.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The card has no named comparator or metric. The source's only quantitative oxygen claim compares film transmissibility (2.3–2.6) with skin (0.5) in a unit printed as ml/(m2/min), which parses literally as ml·min/m² and carries no film thickness or pressure difference. The verbal multiplier is ambiguous: the ratio is 4.6–5.2 (rounds to 5), while the excess over skin is 3.6–4.2 (rounds to 4). The inference that oxygen is therefore available for healing depends on which barrier is rate-limiting, and that differs between intact periwound skin and an open wound bed.",
+    "proposed_fix": "Accept an oxygen-permeability claim for this card only if it states (a) the ratio film/comparator as a number with its definition (ratio vs. excess), (b) units as volume per area per time with thickness and driving pressure, and (c) the comparator scenario: film over intact skin (report series-combined transmissibility) or film as sole barrier over an open wound (report against a named dressing baseline, not skin). A bare \"N times skin\" figure is not accepted as evidence of oxygen delivery."
+  },
+  "artifact_file": "artifacts/davegoldblatt-film-to-skin-oxygen-ratio-is-4-6-5-2-and/audit.md",
+  "references": [
+    "https://doi.org/10.1093/rb/rbw015",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4817326/"
+  ]
+}

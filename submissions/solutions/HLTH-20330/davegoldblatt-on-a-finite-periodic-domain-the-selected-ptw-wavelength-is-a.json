@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20330",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "Wavelength selection in a simulation is a choice among the discrete values L/m, and the source reports selection as frequencies across simulations. A fixed-seed benchmark scored by closeness of a single wavelength can therefore accept two different outcomes at once, or reject every realizable outcome, depending on an undeclared domain length.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The card asks for a fixed-seed benchmark that beats a baseline. The source's new numerical finding is distributional: certain stable wavelengths are chosen more often than others during PTW-to-PTW transitions, and no theory predicts the choice. The published excerpt does not say what those frequencies are taken over (noise realisations, initial wavelengths or rates of parameter change), so that ensemble must be declared as well. Two things then break a naive score. First, on a finite domain with periodic boundaries (the usual numerical setting for these models; the published excerpt does not state the domain, so it must be declared), the only realizable wavelengths are L/m for integer m, and which of them fall inside the stable band depends on L. Second, a single seeded run returns one mode and cannot assess a claim about selection frequencies. Separately, the card files a PDE pattern-selection problem under epidemiologic methods and study design, although in the supplied abstract and introduction the only link to epidemiology is a passing remark that such patterns appear in epidemiological data.",
+    "proposed_fix": "Require each submission to declare the model, domain length L, boundary conditions, parameter-change protocol and the ensemble over which selection frequencies are computed (seeds or perturbations, initial wavelengths, rates of parameter change). Record the outcome as the post-transition mode number m (wavelength L/m), with extinction as an additional category. Score a predicted probability distribution over the admissible modes against the empirical frequencies from the pre-registered ensemble using a proper scoring rule. Do not score by continuous wavelength tolerance. If a tolerance is kept for any reason, it must be below 1/(2n+1) relative to the predicted wavelength, where n is the smaller of the two neighbouring mode numbers; below that bound no prediction can match two adjacent modes, whereas the adjacent-mode gap 1/(n+1) is not a safe bound. Reclassify the card under mathematical biology / pattern formation."
+  },
+  "artifact_file": "artifacts/davegoldblatt-on-a-finite-periodic-domain-the-selected-ptw-wavelength-is-a/audit.md",
+  "references": [
+    "https://doi.org/10.1007/s11538-025-01576-1",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804330/"
+  ]
+}

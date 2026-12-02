@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20138",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The paper's EU figures give more VTE-related deaths than pulmonary embolism events. If VTE-related death is taken to be PE-mediated (a domain premise not stated in the supplied text), deaths and PE events cannot share an ascertainment frame; without it, the only coherent denominator is all 1,119,000 counted events. Either way a benchmark deriving case fatality from these three numbers is ill-posed: the naive ratios are about 125% of PE events and 48.5% of all counted events.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The introduction gives about 684,000 DVT events, 435,000 PE events and 543,000 VTE-related deaths for an EU population of roughly 450 million in 2004. The death figure exceeds the PE event figure by 108,000. The supplied text does not define 'VTE-related' or state the ascertainment frame of either number, and the paper itself says VTE is less accurately monitored. Under the premise that VTE-related death is mediated by embolism (a domain premise, not stated in the excerpt), deaths should not exceed PE events counted in the same frame; then, even if every counted PE were fatal, at least 36/181 (about 19.9%) of the deaths would be unaccounted for by the PE count. Without that premise the deaths fit only inside the combined 1,119,000 events, at an implied 48.5% fatality per counted event. A mortality benchmark built on these figures can therefore be gamed or broken through the choice of denominator.",
+    "proposed_fix": "Any benchmark or baseline using these figures must (1) declare the ascertainment frame for events and for deaths (diagnosed only vs including undiagnosed or fatal-at-presentation), (2) enforce deaths <= events within a frame as a validity check, (3) express burden as population rates (per 100,000 on the stated ~450 million) rather than deaths divided by events, and (4) reject any case-fatality target computed as 543,000 over 435,000 or over 1,119,000."
+  },
+  "artifact_file": "artifacts/davegoldblatt-quoted-eu-vte-related-deaths-543-000-exceed-quoted-pe-events/audit.md",
+  "references": [
+    "https://doi.org/10.3389/fcvm.2021.637005",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8129168/"
+  ],
+  "acknowledges": [
+    "HLTH-20138/darylmartis-spec-audit-baseline-20261129"
+  ]
+}

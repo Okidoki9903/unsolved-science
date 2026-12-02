@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20066",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "Two of the paper's role examples share the coarse record 'CSO pressure; study halted' but carry opposite labels. In the paper's text they differ by a downstream outcome (nationwide drug provision in one case) and by the authors' appraisal of the research, and the paper does not say which decides the label. A single-label role scheme coded from action and immediate outcome alone is therefore not identifiable.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "In the role examples, the Treatment Action Campaign's pressure that halted a government nevirapine research pilot illustrates positive impact on research agendas. Act UP Paris's campaign to halt the tenofovir trials illustrates disruption that may jeopardize science. At the level of actor, action and immediate outcome the two records are the same: CSO pressure, then study stopped. In the paper's text they differ in two ways: a downstream outcome (the nevirapine case ends with the drug provided nationwide, the tenofovir case with research described as complicated) and the authors' appraisal of the underlying research ('ethically questionable' vs 'potentially promising'). The examples do not say which of these decides the label. The five-type CSO list is also not obviously a partition: an organization named as a global network is given as an example of a voluntary health organization, while 'Networks' is a separate type. A benchmark that scores single-label role assignment from action and immediate outcome alone, or single-label type assignment, has label ambiguity built in.",
+    "proposed_fix": "Code CSO-research interactions in three separate fields: (1) the observable action and immediate outcome (for example 'campaign; study halted'), (2) the observable downstream outcome for the affected population (for example 'intervention provided nationwide' or 'no trial result obtained'), and (3) an evaluative judgment of the research's ethical and scientific standing, taken from an independent source named in advance. Accept a role label only when all three fields are recorded and the labeling rule states which fields it uses. Score organization type as multi-label. Reject evaluations where the positive-vs-disruptive label is assigned by the same party whose research was affected."
+  },
+  "artifact_file": "artifacts/davegoldblatt-cso-pressure-that-halts-a-study-is-labeled-positive-in-one/audit.md",
+  "references": [
+    "https://doi.org/10.1371/journal.pmed.0040272",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC1989739/"
+  ]
+}

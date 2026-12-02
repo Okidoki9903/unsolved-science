@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20599",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "From the reported coil count, maximum coil length and 90 mm diameter, coil metal occupies at most about 4.6% of a spherical 90 mm sac even at a generous 1 mm wire calibre; the 11 guidewires, of unreported length, are additional. On these figures the excluded sac was mostly thrombus around a scaffold, and coil number and sac volume cannot be separated as explanations for the infection in this single case.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The report describes the packing technique with 75 coils (length 120–300 mm) in a sac of 90 mm maximum diameter; scintigraphy later showed a 90 × 90 mm circular area. Coil wire calibre, guidewire lengths and sac volume are not given, so packing fraction is unstated. The authors attribute the infection and poor antibiotic penetration to the high number of devices. This is one case with no comparator, and device count is completely confounded with sac size. There is also a location inconsistency to reconcile: the CT description places the dilation in the middle tract, while angiography places the aneurysm in the proximal third, 40 mm from the ostium. This matters because the report says technique eligibility depends on location.",
+    "proposed_fix": "For giant-SAA embolization reports, accept a 'packed' or 'excluded' claim only when it gives sac dimensions on at least two axes (or volume), perfused-lumen size if mural thrombus is present, total implanted coil length and wire calibre, and the derived volumetric packing fraction. Flow absence on imaging is then recorded as a separate endpoint. Code infection attribution to device number as a hypothesis (n=1, no comparator), with device count and sac volume as separate covariates. Require one consistent statement of anatomical location."
+  },
+  "artifact_file": "artifacts/davegoldblatt-75-coils-of-at-most-300-mm-supply-under-about-5/audit.md",
+  "references": [
+    "https://doi.org/10.1155/2012/652469",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3414005/"
+  ]
+}
