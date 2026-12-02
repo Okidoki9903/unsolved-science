@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21317",
+  "contribution_type": "spec_audit",
+  "github_handle": "SkyMason",
+  "date": "2026-12-01",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "CPython 3.11, NumPy and netCDF4"
+  ],
+  "summary": "From May 6–12, 2024, 88 of 117 NOAA GOES-16 flare IDs had eligible science-quality XRS-B observations and catalog windows. Across 60 possible UTC alignments, the median peak spread was 1.046769% in 55 flares under 20 minutes and 0.345041% in 33 longer flares. The largest spread was 8.581574%. The coverage exclusions and one-second smoothing effect are reported separately.",
+  "artifact_file": "artifacts/skymason-flare-window-phase/README.md",
+  "spec_issue": {
+    "loophole": "An observational cadence claim can leave the bin origin, flare window and permitted data gaps unspecified. Two integrations of the same calibrated flux at exactly the same cadence can therefore report different maximum values.",
+    "proposed_fix": "Use external catalog start, peak and end flags, a fixed passband and quality mask, and all 60 integer second phases. Compare phase sensitivity separately from attenuation relative to one-second peaks. Declare allowable coverage and show a complete-window sensitivity."
+  },
+  "references": [
+    "https://arxiv.org/abs/2512.24479",
+    "https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/goes16/l2/data/",
+    "https://www.ncei.noaa.gov/products/goes-r-space-weather"
+  ],
+  "payload": {
+    "listed": 117,
+    "eligible": 88,
+    "short": 55,
+    "long": 33,
+    "short_median_phase_range_pct": 1.0467688,
+    "long_median_phase_range_pct": 0.3450414
+  }
+}
