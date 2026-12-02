@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20206",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "In two constructed trials, the treatment arm is flat. A control decline of 0.20 SD yields a treatment-by-time contrast of 0.20 SD with a 95% confidence interval of 0.06 to 0.34 SD. A flat control arm yields a contrast of zero with an interval of −0.14 to 0.14 SD. The first comparison supports relative stabilization, while the second excludes a benefit of 0.20 SD at the stated confidence level.",
+  "reduction": {
+    "target": "The same treatment-arm null can support or fail to support a buffering interpretation",
+    "argument": "Consider two hypothetical randomized trials with 392 participants per independent arm, a pre- and post-treatment SD of 1, and a pre–post correlation of 0.50 in both arms. The change-score variance is 2(1−0.50) = 1, so the standard error of the difference in mean changes is √(2/392) = 1/14. The approximate 95% confidence interval has a half-width of 1.96/14 = 0.14 SD. In the first trial, treatment change is 0 and control change is −0.20 SD. The control change has an approximate interval of −0.30 to −0.10 SD, and the difference in changes is 0.20 SD with an interval of 0.06 to 0.34 SD. This supports relative stabilization. In the second trial, both changes are 0. The difference in changes has an interval of −0.14 to 0.14 SD, which gives no support for relative stabilization and excludes a benefit of 0.20 SD. For prospective planning, the normal approximation gives 2(1.96+0.84)² × 2(1−ρ)/0.20² participants per arm for 80% power at a two-sided 5% significance level. This is 392 at ρ = 0.50 and about 157 at ρ = 0.80."
+  },
+  "artifact_file": "artifacts/davegoldblatt-buffering-reinterpretation-needs-control-decline-power/README.md",
+  "references": [
+    "https://doi.org/10.3389/fpsyg.2022.833057",
+    "https://www.frontiersin.org/articles/10.3389/fpsyg.2022.833057/pdf"
+  ],
+  "payload": {
+    "scope": "The comparison addresses the specific interpretation that treatment preserved well-being while well-being declined under the control condition. A randomized contrast can support relative stabilization. Attributing the decline to organizational changes requires separate evidence. The sample sizes are prospective calculations under the stated assumptions."
+  }
+}
