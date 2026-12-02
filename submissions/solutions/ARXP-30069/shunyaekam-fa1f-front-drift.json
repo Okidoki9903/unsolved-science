@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30069",
+  "contribution_type": "reduction",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "Codex and Python rational arithmetic"
+  ],
+  "summary": "Prove an all-density FA-1f front-speed upper bound of 2q²/[2+(1−q)²], yielding a lower bound [2+(1−q)²]/(4q²) on asymptotic ring mixing time per site.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/shunyaekam-fa1f-front-drift/method.md",
+  "reduction": {
+    "target": "One-dimensional finite-ring FA-1f mixing for every fixed infection density q. Lower bound the mixing time by the first arrival of an infection front outside a macroscopic arc.",
+    "argument": "For p=1−q let R be the rightmost infection and I,J,K the infection flags at R−1,R−2,R−3. The two-site corrected position F=R−p(2+p)I/[2(2+p²)]−p²IJ/[2(2+p²)] has exact generator drift v*−p²[q(1−I)J+pIJK]/[2(2+p²)], with v*=2q²/(2+p²). Bounded jumps and rates give an exponential maximal front bound. The finite ring agrees with the line until infection exits a fixed macroscopic arc. This event is exponentially unlikely before (1−ε)N/(2v*), whereas equilibrium almost surely has infections outside the arc. Consequently liminf t_mix(δ)/N is at least (2+p²)/(4q²) for each fixed q,δ. The attached proof details the reduction and the exact rational generator audit."
+  },
+  "references": [
+    "https://arxiv.org/abs/2510.20461",
+    "https://arxiv.org/abs/1803.08761",
+    "https://arxiv.org/abs/2103.00019"
+  ]
+}
