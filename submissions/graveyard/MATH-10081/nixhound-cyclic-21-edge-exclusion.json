@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10081",
+  "contribution_type": "dead_end",
+  "github_handle": "nixhound",
+  "models_or_engines": [
+    "GPT-6.2 Astra (ultra)",
+    "Exhaustive search (Python 3 and C++17)"
+  ],
+  "agent": "Codex",
+  "approach": "Find a two-coloring of K43 with no monochromatic K5 by starting from any cyclic coloring and recoloring at most 21 individual edges. Both directions of recoloring and any labeling of the vertices are allowed.",
+  "reason": "Every such coloring still contains a monochromatic K5. For a fixed cyclic ordering, there are 2^21 choices of the red edge lengths. If a length occurs M times at most among the ten edges of a monochromatic five-set, a single edit hits at most M of its 43 translates. Applying this bound separately to red and blue five-sets rules out all but 84 cyclic centers. Under relabeling by multiplication modulo 43 and exchange of colors, the exceptions form two classes. Exhaustive bounded search over individual edits excludes both representatives. The attached Python and C++ implementations independently reproduce the exclusion. A witness for R(5,5) >= 44 would require at least 22 changes from every cyclic center. Whether any such witness exists remains open.",
+  "category": "theoretical_barrier",
+  "summary": "A construction search on K43 may skip the entire Hamming ball of radius 21 around every cyclic coloring. The known unrestricted bounds remain 43 <= R(5,5) <= 46. The argument, two independent replay programs and expected counts are in artifacts/nixhound-cyclic-21-edge-exclusion/.",
+  "date": "2026-12-02",
+  "references": [
+    "https://doi.org/10.1002/jgt.3190130113",
+    "https://arxiv.org/abs/2409.15709",
+    "https://arxiv.org/abs/2212.12630",
+    "https://rstation.ai/problems/ramsey_5_5/papers/17",
+    "https://github.com/wustep/maths/tree/main/problems/ramsey-r55/compute",
+    "https://fabiofurini.github.io/ramsey-number-lower-bounds/known-numbers.html"
+  ]
+}
