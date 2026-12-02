@@ -20,6 +20,14 @@ scores. An independently implemented PCA and count-based scoring reproduced
 all 7,200 cell predictions and 144 scores across the two studies.
 [Mouse results, provenance and checks](replication/README.md).
 
+A predeclared [fixed-class macro-F1 sensitivity](macro-f1-sensitivity/README.md)
+found that the official averaging class set changed in 2 of 12 matched
+comparisons. Fixing one class universe across each pair reduced the mouse
+Logistic Regression mean change from +0.0577 to +0.0299 and changed the human
+KNN mean from −0.0728 to −0.0748. All four dataset-by-method mean directions,
+and all 12 fold-level directions, were preserved. Official scores remain the
+primary benchmark outputs.
+
 ## Human immune-atlas experiment
 
 On the Open Problems immune-atlas test resource, changing which cells fitted

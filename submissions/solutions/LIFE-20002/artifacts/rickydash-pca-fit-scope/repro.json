@@ -43,7 +43,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "ef8cfb389975bdc7b7381236c028c97479f942dcd425a5fafee02d3943fbe9c8"
+      "sha256": "020a3489297e3dd1a9218aadc36925f48b3348e6e2c910c70d3b9098efdae82c"
     },
     {
       "path": "REGISTRATION-NOTE.md",
@@ -60,6 +60,46 @@
     {
       "path": "independent-review.md",
       "sha256": "fed7fae002214216417d0f0eaa260b1ee33db6adf896eb8142adc88a6748be41"
+    },
+    {
+      "path": "macro-f1-sensitivity/PROTOCOL.md",
+      "sha256": "9c82137b62546ca328bbb9b464b799dd916a00096442f80d5e9c7ba147d53c60"
+    },
+    {
+      "path": "macro-f1-sensitivity/README.md",
+      "sha256": "d8c08488eb45af76ec45ea2a6c80a76e6b0f5523d55d0c039b9fe4c8913dd14f"
+    },
+    {
+      "path": "macro-f1-sensitivity/analyze.py",
+      "sha256": "71b31dea5f1c019d9b0e3b9c90e976bf4b30c0aa445af5d80365fa6d2b3a07bc"
+    },
+    {
+      "path": "macro-f1-sensitivity/execution.log",
+      "sha256": "6015c212581dcd39b8f0ec3ed70c9acf02807fabcb726b9a2a5719549eb3138c"
+    },
+    {
+      "path": "macro-f1-sensitivity/independent-review.md",
+      "sha256": "785e4aa0f59f217773826178666feb30cf9fa8cf4ee7e20f126b7b5699f23704"
+    },
+    {
+      "path": "macro-f1-sensitivity/pairs.csv",
+      "sha256": "6f02272fe8c9dac3c23845a533d1b1ae84c7497e591617e9cc379565e9db1ab8"
+    },
+    {
+      "path": "macro-f1-sensitivity/per-class.csv",
+      "sha256": "a28743d04a64026d035f6d0a9f73eed7c6ede36320e8b9b0493d60d672ff8edc"
+    },
+    {
+      "path": "macro-f1-sensitivity/results.json",
+      "sha256": "e8f28fdc4c7cb377203ee2d1ea86cdfdc5c0aeb6305961e4500ce8e8b1c9f442"
+    },
+    {
+      "path": "macro-f1-sensitivity/test.log",
+      "sha256": "0e0177d95805cd7e9ccb1859b562b7fe1d8ffaed73559d85239e8afb6ed7a331"
+    },
+    {
+      "path": "macro-f1-sensitivity/test_analyze.py",
+      "sha256": "0203c1b4806b36aca7062180e063c33cc3f06a72de73fc0cdcf7e64ef4e74a1c"
     },
     {
       "path": "predictions.csv.gz",
@@ -166,6 +206,30 @@
       "value": 0.05771455519364745,
       "tolerance": 1e-12,
       "output_file": "replication/results.json"
+    },
+    {
+      "metric": "human immune knn pairwise-fixed equal-batch mean f1_macro change",
+      "value": -0.07478814912890151,
+      "tolerance": 1e-12,
+      "output_file": "macro-f1-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune logistic_regression pairwise-fixed equal-batch mean f1_macro change",
+      "value": -0.0875626084753275,
+      "tolerance": 1e-12,
+      "output_file": "macro-f1-sensitivity/results.json"
+    },
+    {
+      "metric": "mouse islet knn pairwise-fixed equal-batch mean f1_macro change",
+      "value": -0.08911038641251846,
+      "tolerance": 1e-12,
+      "output_file": "macro-f1-sensitivity/results.json"
+    },
+    {
+      "metric": "mouse islet logistic_regression pairwise-fixed equal-batch mean f1_macro change",
+      "value": 0.029895992406399945,
+      "tolerance": 1e-12,
+      "output_file": "macro-f1-sensitivity/results.json"
     }
   ]
 }
