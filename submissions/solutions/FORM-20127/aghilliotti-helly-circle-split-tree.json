@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20127",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36",
+    "Python exact"
+  ],
+  "summary": "Answers Durán–Grippo–Safe Problem 8. Split composition preserves Helly circle graphs exactly when the two marker neighborhoods have no opposing adjacent and nonadjacent pairs.",
+  "payload": {
+    "scope": "Section 5 Problem 8 asks for a decomposition preserving Helly circle graphs. The submission supplies both directions for nontrivial split compositions, and thus decomposition and compatible recomposition with arbitrary prime factors.",
+    "formal_verification": "Lean proves the complete arbitrary-vertex diamond criterion in split_iff. The written proof uses Bouchet's circle-split theorem and the Daligault–Gonçalves–Rao characterization as published bridges to Helly circle graphs. Canonical-tree Theorem 2 is supplemental and has a separate exact finite replay.",
+    "prior_work": "Bahrani–Lumbroso Lemma 18 is an earlier diamond criterion for clique-star split trees in totally decomposable graphs. This answer treats arbitrary prime labels. Survey Problem 9 is separate.",
+    "reproduction": "From the repository root, use python3 tools/lean_check.py --require-compile on SplitComposition.lean. From the artifact directory, run python3 verify.py for the separate canonical-tree replay.",
+    "formal_certificate_file": "artifacts/aghilliotti-helly-circle-split-tree/SplitComposition.lean"
+  },
+  "artifact_file": "artifacts/aghilliotti-helly-circle-split-tree/proof.md",
+  "proof_file": "artifacts/aghilliotti-helly-circle-split-tree/proof.md",
+  "references": [
+    "https://doi.org/10.1016/j.dam.2012.12.021",
+    "https://doi.org/10.1007/bf02579301",
+    "https://doi.org/10.1016/j.disc.2009.09.022",
+    "https://doi.org/10.1137/0603021",
+    "https://arxiv.org/abs/0810.1823",
+    "https://doi.org/10.37236/6431"
+  ]
+}
