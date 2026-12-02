@@ -4,7 +4,7 @@
   "title": "Joint clade-size count laws and limiting covariances for critical beta-splitting phylogenies",
   "entrypoint": {
     "script": "finite.py",
-    "command": "python finite.py replay && python certify.py replay"
+    "command": "python finite.py replay && python certify.py replay && python growing_counts.py replay/growing-counts.json && python verify_growing_counts.py replay/growing-counts.json > replay/growing-verification.json"
   },
   "environment": {
     "python": "3.11.3",
@@ -12,7 +12,7 @@
     "hardware": "CPU"
   },
   "random_seed": 0,
-  "deterministic_notes": "No stochastic sampling. Finite joint distributions use exact rational arithmetic. The series uses FLINT/Arb certified real balls at 128 bits with an analytic remainder. Lean and Mathlib v4.36.0 check selected lemmas.",
+  "deterministic_notes": "No stochastic sampling. Finite joint distributions use exact rational arithmetic. The series uses FLINT/Arb certified real balls at 128 bits with an analytic remainder. Lean and Mathlib v4.36.0 check selected lemmas. The growing-coordinate calculations use FLINT/Arb with 160 and 256 bits, an independent moment recursion, and exact rational joint probability tables.",
   "datasets": [
     {
       "name": "Published mathematical specification only; the reproduction requires no empirical datasets",
@@ -29,7 +29,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "69c1791de721a1c500ab69b38e04413fe39e0280b1b36338ea90c1791909df41"
+      "sha256": "66d0e0e93c1d7368ed6c0b2dc74aca343a2ede8a34d5519d981f0e7388c220f4"
     },
     {
       "path": "certify.py",
@@ -40,8 +40,16 @@
       "sha256": "2ea33128e6ac833c78f439ea6a79aefb5ee9e3d6cd3d64b790b30be7f25c6b55"
     },
     {
+      "path": "growing-counts.md",
+      "sha256": "14c1c6aa91ae5fab5ba3ffc5ae4ef35455340d192b559356fd9b8aa1eed08ec2"
+    },
+    {
+      "path": "growing_counts.py",
+      "sha256": "db5abf1438ae84e7f52a2b68f6c2b44bbcb1c8d5affa4a7d847daf894bfb81ad"
+    },
+    {
       "path": "proof.md",
-      "sha256": "9918a94205618baec1bec7c00344c1252c681ab620300e977d251d7c17624870"
+      "sha256": "1c2f8426a7e545fcf07fda8bb3210a0a3806b1c3f356c76ce12a7126a2027c32"
     },
     {
       "path": "requirements.txt",
@@ -58,6 +66,18 @@
     {
       "path": "results/finite-example.csv",
       "sha256": "4146a8b9913f524d57f847a45b9e552a67476e03d9c5c2aa3168f3f2244c642f"
+    },
+    {
+      "path": "results/growing-counts.json",
+      "sha256": "4ca071ec8af266dece6ac501342dcec05d5df00ce8655cb1d1d92d229e05d2ff"
+    },
+    {
+      "path": "results/growing-verification.json",
+      "sha256": "60cf27cd4de8c58b8791c14b50d5a742ff6c63b97d59c08f40d5550bae12c1d1"
+    },
+    {
+      "path": "verify_growing_counts.py",
+      "sha256": "0a6c4ce5ae10dddee80d90c7c97bdfb9fb5278f45f0bc6c39c6444634c3977f9"
     }
   ],
   "claimed_results": [
@@ -80,6 +100,16 @@
       "metric": "Two/three-tip count correlation in a 4098-leaf model tree",
       "value": -0.2756404518415984,
       "output_file": "results/exact-checks.json"
+    },
+    {
+      "metric": "Independently checked growing-size finite cases",
+      "value": 6,
+      "output_file": "results/growing-verification.json"
+    },
+    {
+      "metric": "Exact small joint-profile projections checked",
+      "value": 84,
+      "output_file": "results/growing-verification.json"
     }
   ]
 }

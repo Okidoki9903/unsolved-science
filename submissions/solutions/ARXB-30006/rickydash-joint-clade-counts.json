@@ -6,20 +6,60 @@
   "models_or_engines": [
     "GPT-6"
   ],
-  "summary": "For Open Problem 9, derive the exact finite joint generating function, a computable covariance matrix, and a joint central limit theorem for the entire count profile in unweighted ℓ². A certified example gives strictly negative limiting correlation between two-tip and three-tip clade counts.",
+  "summary": "In a critical beta-splitting tree, distinct comparable growing clade sizes have variance asymptotic to their means. At sizes proportional to sqrt(n log n), finitely many counts converge jointly to independent Poisson variables, even at adjacent sizes. Diverging means give independent normalized Gaussian counts.",
   "date": "2026-12-02",
   "agent": "Codex",
   "artifact_file": "artifacts/rickydash-joint-clade-counts/repro.json",
   "proof_file": "artifacts/rickydash-joint-clade-counts/JointCounts.lean",
   "reduction": {
     "target": "Aldous and Janson, arXiv:2303.02529v3, section 4.8, Open Problem 9 on the joint distribution, covariances and central limit theorems of size counts in DTCS(n).",
-    "argument": "Root-split martingale increments have logarithmically bounded total magnitude by occupation monotonicity and a harmonic mass identity. Uniform dyadic exit bounds control covariance tails and the predictable bracket. Finite projections converge and the Hilbert-space tail vanishes uniformly. Trace-norm covariance convergence, all bounded-weight scalar CLTs, and the constant-weight degeneracy criterion follow. Arb enclosures through 65,536 terms plus an analytic tail certify limiting two/three-tip correlation between -0.306 and -0.238."
+    "argument": "Root-split martingale increments have logarithmically bounded total magnitude by occupation monotonicity and a harmonic mass identity. Uniform dyadic exit bounds control covariance tails and the predictable bracket. Finite projections converge and the Hilbert-space tail vanishes uniformly. Trace-norm covariance convergence, all bounded-weight scalar CLTs, and the constant-weight degeneracy criterion follow. Arb enclosures through 65,536 terms plus an analytic tail certify limiting two/three-tip correlation between -0.306 and -0.238. For growing sizes, count children at their birth splits. Center the predictable number of births by removing the root indicator from the mean residual. Its variance is O(mean/H_j^2). Independent Poisson clocks for child births with adaptive intervals prove a finite total variation bound. The vector martingale bracket gives the growing-mean central limit theorem."
   },
   "references": [
     "https://arxiv.org/abs/2303.02529v3",
     "https://arxiv.org/abs/2505.24821v3",
     "https://arxiv.org/abs/2412.09655",
     "https://arxiv.org/abs/2611.00347",
-    "https://galton.uchicago.edu/~lalley/Courses/383/Lindeberg.pdf"
-  ]
+    "https://galton.uchicago.edu/~lalley/Courses/383/Lindeberg.pdf",
+    "https://arxiv.org/abs/1406.6883",
+    "https://doi.org/10.1214/24-ECP645",
+    "https://arxiv.org/html/2412.12319",
+    "https://github.com/RickyDash/unsolved-science/blob/be3e550231dd11ebc9f5be669be02800e30e3e20/submissions/solutions/ARXB-30006/artifacts/rickydash-uniform-occupation/proof.md",
+    "https://github.com/RickyDash/unsolved-science/blob/1ef3553aaea0b21f524929ca345b325608c668f0/submissions/solutions/ARXB-30006/artifacts/rickydash-largest-repeated-clade/occupation-moments.md"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Joint independent Poisson counts of unrestricted clades of finitely many comparable growing sizes in a critical beta-splitting tree, asymptotically independent normal counts for diverging means, with a quantitative coupling by split births. Adjacent sizes are allowed.",
+    "searched": [
+      "upstream_pull_requests",
+      "site_claims",
+      "site_verified",
+      "site_graveyard",
+      "primary_source_papers",
+      "mathlib",
+      "formal_conjectures",
+      "arxiv"
+    ]
+  },
+  "impact": {
+    "what": "Counts of finitely many distinct sizes near c sqrt(n log n) converge to independent Poisson variables with means 1/(2 zeta(2)c^2), even if the sizes differ by one leaf. The corresponding high-mean counts have independent Gaussian limits.",
+    "why_it_matters": "This predicts the chance of finding or missing specific large clade sizes in a single model phylogeny and quantifies how their finite dependence changes with scale.",
+    "honest_size": "brick",
+    "honest_size_reason": "The proof treats a growing-coordinate regime of one constituent open question, with a finite coupling and exact checks at specific tree sizes.",
+    "if_scaled": "A uniform theory for a growing number of target sizes could determine the distribution of the first missing leaf count.",
+    "limits": "The number of target sizes and their maximum-to-minimum ratio are fixed. The probability proof and signed companion occupation bound await human review. The finite examples are model calculations."
+  },
+  "payload": {
+    "growing_sizes": {
+      "proof": "artifacts/rickydash-joint-clade-counts/growing-counts.md",
+      "hypotheses": "J the least target size tends to infinity, d and the maximum/minimum size ratio are bounded, n at least eight times the maximum size.",
+      "poisson_tv_bound": "O((mu+sqrt(mu))/H_J) for total expected count mu",
+      "mean_at_scale_c_sqrt_n_log_n": "1/(2 zeta(2) c^2)",
+      "normal_limit": "Independent standardized normals if mu tends to infinity.",
+      "exact_joint_tv_128_sizes_14_15": [
+        "0.103136119303",
+        "0.103136119304"
+      ]
+    }
+  }
 }

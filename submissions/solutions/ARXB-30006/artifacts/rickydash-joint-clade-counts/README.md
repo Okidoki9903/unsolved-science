@@ -13,6 +13,8 @@ We give a joint Gaussian limit for the entire sequence of clade-size counts, wit
 
 Endpoints are rounded outward. The finite tree size matches the molecular mammal sampling used in an accompanying empirical study. Every value on this page concerns random trees drawn from the stated model. [Finite covariance matrix for sizes 2–8](results/finite-example.csv) · [Certified intervals](results/certified-covariances.json)
 
+When the counted leaf sizes grow on the scale $\sqrt{n\log n}$ in a tree with $n$ leaves, their counts have independent Poisson limits, even for adjacent sizes. Larger expected counts give independent Gaussian fluctuations after scaling each count by the square root of its mean. At 128 leaves the exact joint law for sizes 14 and 15 is about 0.10314 in total variation from its independent Poisson approximation. [Growing-size theorem, finite comparisons and replay](./growing-counts.md)
+
 ## What the proof establishes
 
 1. A recursion gives the full finite probability distribution. A separate finite sum gives each covariance directly.
