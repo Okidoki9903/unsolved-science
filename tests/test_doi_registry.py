@@ -390,6 +390,42 @@ class SyncMissingTests(unittest.TestCase):
         self.assertEqual(len(fake.published_ids), 2)
         self.assertTrue(registry["entries"]["CS-0001"]["doi"].startswith("10.5281/zenodo."))
 
+    def test_sandbox_sync_keeps_test_dois_out_of_production_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            reused = _copy_phys_tree(root, "CS-0001")
+            minted = _copy_phys_tree(root, "CS-0002")
+            _write_feed(root, [reused, minted])
+            feed_path = root / dois.VERIFIED_REL
+            registry_path = dois.save_doi_registry(root, dois.default_registry())
+            original_feed = feed_path.read_bytes()
+            original_registry = registry_path.read_bytes()
+            fake = SyncFakeHTTP(
+                existing={"CS-0001": {"doi": "10.5072/zenodo.999", "id": 999}},
+                doi_prefix="10.5072/zenodo.",
+            )
+            out = Path(tmp) / "out"
+            with mock.patch.dict(os.environ, {"ZENODO_TOKEN": "test-token"}):
+                with mock.patch.object(zp, "commit_registry_update", return_value=True) as push:
+                    code = zp.main(
+                        [
+                            "--sync-missing", "--sandbox", "--publish", "--commit-registry",
+                            "--commit", FIXED_SHA, "--root", str(root), "--output-dir", str(out),
+                        ],
+                        http_request=fake,
+                    )
+            self.assertEqual(code, 0)
+            result = json.loads((out / "zenodo-result.json").read_text(encoding="utf-8"))
+            self.assertEqual(
+                [(action["action"], action["doi"]) for action in result["actions"]],
+                [("reused", "10.5072/zenodo.999"), ("published", "10.5072/zenodo.1000")],
+            )
+            self.assertEqual(registry_path.read_bytes(), original_registry)
+            self.assertEqual(feed_path.read_bytes(), original_feed)
+            self.assertFalse(result["registry_updated"])
+            self.assertFalse(result["committed"])
+            push.assert_not_called()
+
     def test_draft_sync_does_not_write_the_registry(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "repo"
