@@ -68,4 +68,39 @@ theorem cut_complement (h : Nat) (t : Tree) (ht : h < height t) :
   simp [above, ht] at a
   omega
 
+/-- Count internal clades with between k+1 and 2k leaves, inclusive. -/
+def bandCount (k : Nat) : Tree → Nat
+  | .tip => 0
+  | .fork a b => bandCount k a + bandCount k b +
+      (if k < leaves (.fork a b) ∧ leaves (.fork a b) ≤ 2*k then 1 else 0)
+
+theorem band_empty (k : Nat) (t : Tree) (ht : leaves t ≤ k) :
+    bandCount k t = 0 := by
+  induction t with
+  | tip => rfl
+  | fork a b ia ib =>
+    simp only [leaves] at ht
+    have ha : leaves a ≤ k := by omega
+    have hb : leaves b ≤ k := by omega
+    simp [bandCount, leaves, ia ha, ib hb, Nat.not_lt_of_ge ht]
+
+/-- Within a block of at most 2k leaves, the counted clades lie along one path. -/
+theorem band_count_le_height (k : Nat) (t : Tree) (ht : leaves t ≤ 2*k) :
+    bandCount k t ≤ height t := by
+  induction t with
+  | tip => simp [bandCount, height]
+  | fork a b ia ib =>
+    simp only [leaves] at ht
+    have ha := ia (show leaves a ≤ 2*k by omega)
+    have hb := ib (show leaves b ≤ 2*k by omega)
+    have ma := Nat.le_max_left (height a) (height b)
+    have mb := Nat.le_max_right (height a) (height b)
+    simp only [bandCount, height, leaves]
+    by_cases small : leaves a ≤ k
+    · rw [band_empty k a small]
+      by_cases rootLarge : k < leaves a + leaves b <;> simp [rootLarge, ht] <;> omega
+    · have smallB : leaves b ≤ k := by omega
+      rw [band_empty k b smallB]
+      by_cases rootLarge : k < leaves a + leaves b <;> simp [rootLarge, ht] <;> omega
+
 end DrawnWidth

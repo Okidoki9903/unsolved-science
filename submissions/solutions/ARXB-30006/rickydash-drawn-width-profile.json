@@ -6,15 +6,15 @@
   "models_or_engines": [
     "Codex"
   ],
-  "summary": "For the discrete critical beta-splitting cladogram, express the limiting drawn width in terms of finite fringe counts. Prove mean absolute convergence of the full width profile and random length per leaf, Gaussian fluctuations at fixed positive heights, and a positive linear variance lower bound for total length.",
+  "summary": "For the discrete critical beta-splitting cladogram, derive the limiting drawn width from fringe counts and prove Gaussian convergence of the entire centered profile in the space of absolutely summable sequences. The total drawn length has a nondegenerate Gaussian limit after centering and square-root scaling, and its variance per leaf converges.",
   "date": "2026-12-02",
   "agent": "Codex",
   "artifact_file": "artifacts/rickydash-drawn-width/checks.json",
   "paper": "artifacts/rickydash-drawn-width/proof.md",
   "proof_file": "artifacts/rickydash-drawn-width/Width.lean",
   "reduction": {
-    "target": "Aldous–Janson Open Problem 15 and the random-length concentration question left by Shmalo, reduced to fringe counts, the published mean law, and independent subtrees below a finite size boundary.",
-    "argument": "An edge count at height h equals the number of taller internal vertices plus the tall-root indicator. Its complement uses finitely many fringe shapes. Summability from the published length mean controls all levels at once. A bounded, conditionally independent decomposition proves the fixed-level Gaussian law."
+    "target": "Reduce Aldous–Janson's drawn width process and Shmalo's total-length fluctuation question to finite fringe counts, independent boundary subtrees and a summable bound on large-clade variance.",
+    "argument": "A height cut counts tall internal vertices and a root indicator. Clades with b+1 to 2b leaves inside a subtree of size at most 2b lie on one path. This controls their conditional variance. Harmonic-descent monotonicity and expected visits bound variation across the upper splits. The resulting summable tail extends the finite Gaussian law to all levels."
   },
   "novelty": {
     "class": "new_result",
@@ -25,15 +25,15 @@
       "DataCite, OpenAlex and arXiv",
       "Mathlib, Formal Conjectures and repository prior-art checker"
     ],
-    "claim_delta": "Shmalo proves a limit for expected length. We prove convergence of the random length and its whole width profile, identify nondegenerate joint Gaussian fluctuations at any fixed set of positive heights, and give a linear variance lower bound."
+    "claim_delta": "Starting from Shmalo's mean law, we prove concentration and a Gaussian fluctuation law for the full drawn-width profile and total length, with an absolutely convergent covariance formula and a strictly positive limiting variance per leaf."
   },
   "impact": {
-    "what": "A randomly drawn model tree has a predictable width at each height and a predictable total length per leaf. At any fixed collection of positive heights, the residual fluctuations are jointly Gaussian.",
-    "why_it_matters": "This answers the random-length concentration question posed after the published mean theorem and gives an explicit profile and computable covariance for the cladogram drawing in the source survey.",
+    "what": "The widths of a random model tree fluctuate together around an explicit profile. All heights can be included at once. The total length also has Gaussian fluctuations, with variance proportional to the leaf count.",
+    "why_it_matters": "This answers the fluctuation question posed after the published mean theorem and identifies how variation at different heights combines in the drawing considered by the source survey.",
     "honest_size": "brick",
     "honest_size_reason": "These results resolve specified distributional questions for one model and drawing convention.",
-    "if_scaled": "Sharper control across increasing heights could determine the fluctuation law for the total drawn length.",
-    "limits": "The joint Gaussian law concerns fixed heights. The exact tail exponent and total-length fluctuation law remain open. Lean verifies the finite cut identities. The analytic limit theorems have written proofs."
+    "if_scaled": "Sharper estimates could give a numerical interval for the limiting variance or an error bound for finite tree sizes.",
+    "limits": "The result applies to the discrete critical model and the survey's drawing convention. The exact profile-tail exponent and a rate of Gaussian approximation remain open. Lean verifies finite tree identities. The limit theorems have written proofs."
   },
   "references": [
     "https://arxiv.org/html/2303.02529v3#S6.SS1",
