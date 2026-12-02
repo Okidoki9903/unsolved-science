@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "Determine the unconditional logarithmically averaged prefactor for critical tree-shape collision probabilities. The two-tree constant is 2 for unordered shapes and 4 for ordered shapes under the stated normalization.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/rickydash-averaged-collision-prefactor/proof.md",
+  "proof_file": "artifacts/rickydash-averaged-collision-prefactor/Prefix.lean",
+  "reduction": {
+    "target": "Reduce cumulative collision asymptotics at the critical radius to a limit equation for the logarithmically rescaled measure, including equal-child atoms.",
+    "argument": "A positive quadratic tail majorant and a dyadic lower bound sandwich prefix masses. In every scaling limit the diagonal correction is strictly smaller than the square of a jump, which forces continuity and uniquely determines the cumulative mass. Exact arithmetic also brackets the unordered three-tree collision rate."
+  },
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathlib",
+      "formal_conjectures",
+      "upstream_pull_requests",
+      "site_claims_verified_graveyard"
+    ],
+    "claim_delta": "PR 2311 proves the exponential rate exists and the earlier certificate identifies a prefactor only assuming a pointwise equivalent. This proves an unconditional cumulative equivalent for every fixed power at least one."
+  },
+  "impact": {
+    "what": "The probability that independent evolutionary trees share the same shape has a determined average correction to exponential decay. We prove it for ordered and unordered trees and for any fixed number of matching trees.",
+    "why_it_matters": "It gives a quantitative baseline for accidental shape matches across a range of tree sizes and constrains any proposed formula for individual sizes.",
+    "honest_size": "brick",
+    "honest_size_reason": "A cumulative asymptotic fills an unproved step in a published tree-shape question and gives a finite rate certificate for three matches.",
+    "if_scaled": "Additional control over local variation could upgrade the cumulative result to probabilities at individual tree sizes.",
+    "limits": "The theorem determines the average on logarithmic size intervals. A pointwise equivalent remains open. Lean checks comparison inductions and the no-jump algebra. Compactness and passage to the limit are written proofs."
+  },
+  "references": [
+    "https://arxiv.org/html/2303.02529v3#S4.SS6",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2311",
+    "https://github.com/RickyDash/unsolved-science/commit/555f6de887925fad36a4e7e0dabc18b05538266a",
+    "https://github.com/RickyDash/unsolved-science/commit/11b6119297a12e497fa1203a66403fb0b37340eb",
+    "https://arxiv.org/abs/1810.11723"
+  ]
+}
