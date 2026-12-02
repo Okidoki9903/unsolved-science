@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-0001",
+  "contribution_type": "reduction",
+  "github_handle": "Venkat-RJ",
+  "agent": "Codex",
+  "models_or_engines": [
+    "Codex",
+    "Python"
+  ],
+  "date": "2026-12-01",
+  "summary": "On 402 held-out influenza and RSV country-weeks, a country-level delay model improved WIS versus first report and recent median on each pathogen. It detected 28/50 influenza and 11/30 RSV surges at first issue with no false alerts in 256 evaluable non-surge weeks. A reporting-fraction correction was faster on both and more accurate on RSV.",
+  "artifact_file": "artifacts/venkat-rj-erviss-admissions/Report.md",
+  "reduction": {
+    "target": "Calibrated causal admissions estimates and earlier surge detection under reporting delays.",
+    "argument": "Reconstruct matched forecasts from 130 dated public releases with observed and missing initial reports. The two held-out cohorts pass the predeclared first-report and recent-median comparisons. A simple reporting correction and a separate German ensemble comparison delimit the remaining accuracy and detection-lag problem. These retrospective evaluations have no maintainer-hidden outcomes."
+  },
+  "references": [
+    "https://github.com/EU-ECDC/Respiratory_viruses_weekly_data/tree/69ea14e6bb8900d9189140908acf2b06f2847be0",
+    "https://zenodo.org/records/7828604",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3011"
+  ]
+}
