@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "source": "A01T.mat first imagery run, first trial",
+  "matlab_trial_index": 251,
+  "python_zero_based_trial_index": 250,
+  "control_sample_interval": [
+    250,
+    750
+  ],
+  "cue_sample_index": 750,
+  "imagery_sample_interval": [
+    1125,
+    1625
+  ],
+  "interval_convention": "half open",
+  "checks": [
+    "post-cue/future samples cannot change pre-cue features",
+    "EOG-channel perturbation cannot change EEG features",
+    "samples after imagery-window end cannot change imagery features",
+    "trace-normalized features invariant to global unit scaling",
+    "weighted triangular log-covariance distance equals full Frobenius distance"
+  ],
+  "limits": "Confirms bounded window implementation; does not establish absence of physiologic artifacts or anticipatory/order information."
+}
