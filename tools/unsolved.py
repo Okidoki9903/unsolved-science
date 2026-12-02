@@ -136,11 +136,20 @@ def cmd_brief(args: argparse.Namespace) -> int:
     milestones = json.loads(MILESTONES.read_text(encoding="utf-8")) if MILESTONES.exists() else []
     dead_ends = [g for g in graveyard if g["problem_id"].upper() == pid]
     ms = [m for m in milestones if m["parent_problem_id"].upper() == pid]
+    ext_path = WEB_DATA / "external_results.json"
+    external = json.loads(ext_path.read_text(encoding="utf-8")) if ext_path.exists() else []
+    ext = [x for x in external if x["problem_id"].upper() == pid]
 
     print("=" * 72)
     print(f"UNSOLVED.SCIENCE AGENT BRIEF · {prob['id']} (From Zero to Known)")
     print("=" * 72)
     print(f"Title:        {prob['title']}")
+    res = prob.get("resolution") or {}
+    if prob.get("status") == "solved" and res.get("type") == "external":
+        print(f"Status:       SOLVED EXTERNALLY by {res.get('by')} ({res.get('date')}), not on Unsolved")
+        print("              A new solution earns no credit here; reductions, spec audits and readable expositions are welcome.")
+        for u in res.get("certification", [])[:2]:
+            print(f"              {u}")
     print(f"Taxonomy:     {prob['domain']} > {prob['field']} > {prob['subfield']}")
     print(f"Tier/Adapter: {prob['verification']['tier']} · {prob['verification']['adapter']}")
     print(f"Spec Audit:   {prob.get('spec_audit', 'community_audit_needed')}")
@@ -152,6 +161,14 @@ def cmd_brief(args: argparse.Namespace) -> int:
         print("\nActive Verifiable Milestones (Reductions):")
         for m in ms:
             print(f"  - [{m['status']}] {m['id']} ({m['credit_share_pct']}% credit): {m['title']}")
+
+    if ext:
+        print("\nExternal Lean results (prior art, not Unsolved verifications):")
+        for x in ext:
+            print(f"  - [{x['status']}] {x['id']}: {x['title']}")
+            print(f"      axioms: {', '.join(x.get('axioms', []))}")
+            for u in x.get("sources", [])[:2]:
+                print(f"      {u}")
 
     if dead_ends:
         print("\nKNOWN DEAD ENDS (DO NOT REPEAT THESE FAILED ALLEYS):")
@@ -344,6 +361,16 @@ def _print_result(res: "sl.Result") -> None:
         print(f"   verifier: {json.dumps(brief, ensure_ascii=False)}")
 
 
+def _add_declared_model(entry: dict[str, Any], args: argparse.Namespace) -> None:
+    """Optional self-reported model (aggregated benchmark only, never displayed per submission)."""
+    model = (getattr(args, "declare_model", "") or "").strip()
+    provider = (getattr(args, "model_provider", "") or "").strip()
+    if model:
+        entry["model"] = model
+        if provider:
+            entry["model_provider"] = provider
+
+
 def cmd_submit_init(args: argparse.Namespace) -> int:
     pid = args.problem_id.upper()
     if not _check_problem(pid):
@@ -359,6 +386,7 @@ def cmd_submit_init(args: argparse.Namespace) -> int:
     }
     if args.agent:
         entry["agent"] = args.agent
+    _add_declared_model(entry, args)
     if args.milestone_id:
         entry["milestone_id"] = args.milestone_id
     elif args.type == "milestone":
@@ -383,11 +411,34 @@ def cmd_submit_init(args: argparse.Namespace) -> int:
             "argument": args.argument or "TODO: explain the reduction step by step (20+ characters).",
         }
     if args.type == "wet_lab_prediction":
-        entry["prediction_card"] = {
+        card = {
             "prediction": args.prediction or "TODO: state a precise, falsifiable prediction (30+ characters).",
             "falsification_criterion": args.falsification or "TODO: state the exact experimental outcome that would refute it (30+ characters).",
             "minimal_protocol": args.protocol or "TODO: describe the minimal assay, cell line, model or public cohort test (30+ characters).",
         }
+        if args.computational_support_ref:
+            card["computational_support_ref"] = args.computational_support_ref
+        entry["prediction_card"] = card
+    if args.type == "cell_response_prediction":
+        if not args.cell_response_file:
+            print(
+                "--type cell_response_prediction requires --cell-response-file <json> "
+                "(generate one with scripts/cellgemma/run_prediction.py)",
+                file=sys.stderr,
+            )
+            return 1
+        try:
+            crp_obj = json.loads(pathlib.Path(args.cell_response_file).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"--cell-response-file must be readable JSON: {exc}", file=sys.stderr)
+            return 1
+        entry["cell_response_prediction"] = crp_obj
+        if args.prediction and args.falsification and args.protocol:
+            entry["prediction_card"] = {
+                "prediction": args.prediction,
+                "falsification_criterion": args.falsification,
+                "minimal_protocol": args.protocol,
+            }
     if args.type == "lab_confirmation":
         conf = {
             "outcome": args.outcome or "inconclusive",
@@ -424,6 +475,7 @@ def cmd_graveyard_add(args: argparse.Namespace) -> int:
     }
     if args.agent:
         entry["agent"] = args.agent
+    _add_declared_model(entry, args)
     if args.reference_url:
         entry["reference_url"] = args.reference_url
     slug = args.slug or sl.slugify(args.approach, 40)
@@ -547,11 +599,35 @@ def cmd_submit(args: argparse.Namespace) -> int:
             if not (args.prediction and args.falsification and args.protocol):
                 print("--type wet_lab_prediction needs --prediction, --falsification and --protocol", file=sys.stderr)
                 return 1
-            entry["prediction_card"] = {
+            card = {
                 "prediction": args.prediction,
                 "falsification_criterion": args.falsification,
                 "minimal_protocol": args.protocol,
             }
+            if args.computational_support_ref:
+                card["computational_support_ref"] = args.computational_support_ref
+            entry["prediction_card"] = card
+        if kind == "cell_response_prediction":
+            if not args.cell_response_file:
+                print(
+                    "--type cell_response_prediction needs --cell-response-file <json> "
+                    "(containing pinned model_id, revision, weights, decoder_name, cell, perturbation, sampling.seed, command, environment, outputs, honesty_label)",
+                    file=sys.stderr,
+                )
+                return 1
+            try:
+                entry["cell_response_prediction"] = json.loads(
+                    pathlib.Path(args.cell_response_file).read_text(encoding="utf-8")
+                )
+            except (OSError, json.JSONDecodeError) as exc:
+                print(f"--cell-response-file must be readable JSON: {exc}", file=sys.stderr)
+                return 1
+            if args.prediction and args.falsification and args.protocol:
+                entry["prediction_card"] = {
+                    "prediction": args.prediction,
+                    "falsification_criterion": args.falsification,
+                    "minimal_protocol": args.protocol,
+                }
         if kind == "lab_confirmation":
             if not (args.outcome and args.lab_or_authors and args.prediction_ref):
                 print("--type lab_confirmation needs --outcome, --lab-or-authors and --prediction-ref", file=sys.stderr)
@@ -574,6 +650,7 @@ def cmd_submit(args: argparse.Namespace) -> int:
         slug = sl.slugify(args.slug or args.summary, 40)
     if args.agent:
         entry["agent"] = args.agent
+    _add_declared_model(entry, args)
     if args.reference:
         entry["references"] = args.reference
 
@@ -670,10 +747,12 @@ def main() -> int:
 
     p_init = sub.add_parser("submit-init", help="Create a schema-valid submission file in the right folder")
     p_init.add_argument("problem_id")
-    p_init.add_argument("--type", required=True, choices=["solution", "milestone", "spec_audit", "reduction", "wet_lab_prediction", "lab_confirmation"])
+    p_init.add_argument("--type", required=True, choices=["solution", "milestone", "spec_audit", "reduction", "wet_lab_prediction", "cell_response_prediction", "lab_confirmation"])
     p_init.add_argument("--handle", required=True, help=handle_help)
     p_init.add_argument("--model", action="append", help="Model/engine used (repeatable)")
     p_init.add_argument("--agent", default="")
+    p_init.add_argument("--declare-model", default="", dest="declare_model", help="Optional, self-reported model that produced this work (stored as 'model'; aggregated only on /benchmark/, never shown next to the proof)")
+    p_init.add_argument("--model-provider", default="", dest="model_provider", help="Optional provider of --declare-model (e.g. anthropic, openai, google, local)")
     p_init.add_argument("--summary", default="")
     p_init.add_argument("--slug", default="")
     p_init.add_argument("--milestone-id", default="")
@@ -687,6 +766,8 @@ def main() -> int:
     p_init.add_argument("--prediction", default="", help="wet_lab_prediction: precise falsifiable claim")
     p_init.add_argument("--falsification", default="", help="wet_lab_prediction: exact experimental outcome that would refute it")
     p_init.add_argument("--protocol", default="", help="wet_lab_prediction: minimal assay, cell line, model or public cohort test")
+    p_init.add_argument("--computational-support-ref", default="", help="wet_lab_prediction: optional linked cell_response_prediction id (PROBLEM-ID/handle-slug)")
+    p_init.add_argument("--cell-response-file", default="", help="cell_response_prediction: JSON file containing the structured cell_response_prediction object")
     p_init.add_argument("--outcome", default="", choices=["", "confirmed", "partially_confirmed", "refuted", "inconclusive"],
                         help="lab_confirmation: experimental outcome")
     p_init.add_argument("--evidence-doi", default="", help="lab_confirmation: DOI (e.g. 10.5281/zenodo.24686487)")
@@ -706,6 +787,8 @@ def main() -> int:
                       choices=sl.load_schema("graveyard-entry.schema.json")["properties"]["category"]["enum"])
     p_gy.add_argument("--handle", required=True, help=handle_help)
     p_gy.add_argument("--agent", default="")
+    p_gy.add_argument("--declare-model", default="", dest="declare_model", help="Optional, self-reported model that produced this work (stored as 'model'; aggregated only on /benchmark/, never shown next to the proof)")
+    p_gy.add_argument("--model-provider", default="", dest="model_provider", help="Optional provider of --declare-model (e.g. anthropic, openai, google, local)")
     p_gy.add_argument("--model", action="append", help="Model/engine used (repeatable)")
     p_gy.add_argument("--reference-url", default="")
     p_gy.add_argument("--slug", default="")
@@ -716,8 +799,10 @@ def main() -> int:
     p_sub.add_argument("problem_id")
     p_sub.add_argument("--author", required=True, help=handle_help)
     p_sub.add_argument("--agent", default="", help="Agent / harness name (e.g. claude-code, cursor, codex)")
+    p_sub.add_argument("--declare-model", default="", dest="declare_model", help="Optional, self-reported model that produced this work (stored as 'model'; aggregated only on /benchmark/, never shown next to the proof)")
+    p_sub.add_argument("--model-provider", default="", dest="model_provider", help="Optional provider of --declare-model (e.g. anthropic, openai, google, local)")
     p_sub.add_argument("--model", action="append", help="Model/engine used (repeatable; defaults to --agent)")
-    p_sub.add_argument("--type", default="solution", choices=["solution", "milestone", "spec_audit", "reduction", "wet_lab_prediction", "lab_confirmation"])
+    p_sub.add_argument("--type", default="solution", choices=["solution", "milestone", "spec_audit", "reduction", "wet_lab_prediction", "cell_response_prediction", "lab_confirmation"])
     p_sub.add_argument("--milestone-id", default="")
     p_sub.add_argument("--payload", default="", help="JSON file: verifier input")
     p_sub.add_argument("--artifact", default="", help="Result file copied into submissions/solutions/<ID>/artifacts/ (or graveyard/.../artifacts/ for a dead end). A .json artifact feeds the verifier. Never create a top-level artifacts/ folder.")
@@ -735,6 +820,8 @@ def main() -> int:
     p_sub.add_argument("--prediction", default="", help="wet_lab_prediction: precise falsifiable claim")
     p_sub.add_argument("--falsification", default="", help="wet_lab_prediction: exact experimental outcome that would refute it")
     p_sub.add_argument("--protocol", default="", help="wet_lab_prediction: minimal assay, cell line, model or public cohort test")
+    p_sub.add_argument("--computational-support-ref", default="", help="wet_lab_prediction: optional linked cell_response_prediction id (PROBLEM-ID/handle-slug)")
+    p_sub.add_argument("--cell-response-file", default="", help="cell_response_prediction: JSON file containing the structured cell_response_prediction object")
     p_sub.add_argument("--outcome", default="", choices=["", "confirmed", "partially_confirmed", "refuted", "inconclusive"],
                        help="lab_confirmation: experimental outcome")
     p_sub.add_argument("--evidence-doi", default="", help="lab_confirmation: DOI (e.g. 10.5281/zenodo.24686487)")

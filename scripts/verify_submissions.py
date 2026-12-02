@@ -103,14 +103,80 @@ def find_duplicates(results: list[sl.Result], targets: set[str]) -> None:
                 seen.setdefault(r.payload_sha256, r.path)
 
 
-def apply_claim_guard(results: list[sl.Result]) -> None:
+def _base_submission(base: str | None, path: str) -> dict | None:
+    """Parsed submission JSON of `path` on the base ref, or None when new in this PR."""
+    if not base:
+        return None
+    try:
+        blob = git("show", f"{base}:{path}")
+    except subprocess.CalledProcessError:
+        return None
+    try:
+        data = json.loads(blob)
+    except json.JSONDecodeError:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _base_handle(base: str | None, path: str) -> str | None:
+    """github_handle of `path` on the base ref, or None when the file is new in this PR."""
+    data = _base_submission(base, path)
+    return str(data.get("github_handle") or "").strip() if data is not None else None
+
+
+def apply_attribution_guard(results: list[sl.Result], pr_author: str | None, base: str | None = None) -> None:
+    """Require github_handle == pr_author (case-insensitive) on pull requests.
+
+    Files that already exist on the base ref keep their original credit: a maintainer
+    correcting someone else's merged submission passes as long as github_handle is unchanged.
+    """
+    author = (pr_author or "").strip()
+    if not author:
+        return
+    for r in results:
+        if not r.data or "github_handle" not in r.data:
+            continue
+        handle = str(r.data.get("github_handle") or "").strip()
+        original = _base_handle(base, r.path)
+        if original is not None and original.lower() == handle.lower():
+            continue
+        if handle.lower() != author.lower():
+            r.fail(
+                f"attribution mismatch: github_handle '{handle}' does not match PR author '@{author}' "
+                "(submissions must use the PR author's own GitHub handle)"
+            )
+
+
+def apply_claim_guard(results: list[sl.Result], base: str | None = None) -> None:
     """First-verified-wins guard (PR / explicit mode): compare each new file with the
     submissions already on main. Merged history is never re-judged."""
-    targets = {r.path for r in results}
-    existing = claim_guard.load_existing((sl.rel(p), p) for p in sl.all_submission_files() if sl.rel(p) not in targets)
+    rejudged: set[str] = set()
+    for r in results:
+        if not r.data or "/solutions/" not in f"/{r.path}":
+            continue
+        orig = _base_submission(base, r.path)
+        if (
+            orig is not None
+            and orig.get("contribution_type") == r.data.get("contribution_type")
+            and orig.get("problem_id") == r.data.get("problem_id")
+            and orig.get("milestone_id") == r.data.get("milestone_id")
+        ):
+            # Maintainer metadata edit (e.g. adding triage) on an already-merged submission.
+            continue
+        rejudged.add(r.path)
+    existing = claim_guard.load_existing((sl.rel(p), p) for p in sl.all_submission_files() if sl.rel(p) not in rejudged)
+    cat = sl.catalog()
     accepted: list[tuple[str, dict]] = []
     for r in sorted(results, key=lambda x: x.path):
-        if not r.data or "/solutions/" not in f"/{r.path}":
+        if r.path not in rejudged:
+            continue
+        pid = r.data.get("problem_id")
+        prob = cat.get(pid) or {}
+        if r.contribution_type in ("solution", "milestone") and prob.get("status") == "resolved_elsewhere":
+            r.fail(
+                f"{pid} is marked resolved_elsewhere (already solved in the external literature); "
+                "new solution/milestone claims are closed. Submit a spec_audit or exposition instead."
+            )
             continue
         errors, review = claim_guard.check(r.path, r.data, existing + accepted)
         for e in errors:
@@ -118,6 +184,22 @@ def apply_claim_guard(results: list[sl.Result]) -> None:
         r.human_review += review
         if not errors:
             accepted.append((r.path, r.data))
+
+
+def check_no_web_data_in_submission_pr(changed: list[str]) -> list[sl.Result]:
+    """Fail submission PRs that also modify generated files under web/data/."""
+    if not any(f.startswith("submissions/") for f in changed):
+        return []
+    out: list[sl.Result] = []
+    for path in sorted(f for f in changed if f.startswith("web/data/")):
+        res = sl.Result(path=path)
+        res.data = {"contribution_type": "disallowed_web_data_edit"}
+        res.fail(
+            f"submission PRs must not modify '{path}' (web/data/ feeds are generated at deploy time). "
+            "Revert web/data/ changes and commit only files inside submissions/."
+        )
+        out.append(res)
+    return out
 
 
 def write_summary(results: list[sl.Result], notes: list[str]) -> None:
@@ -144,6 +226,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("files", nargs="*")
     ap.add_argument("--base", help="git ref to diff against (pull request mode)")
+    ap.add_argument("--pr-author", default=os.environ.get("PR_AUTHOR", ""),
+                    help="GitHub login of the PR author; enforces github_handle == pr_author (case-insensitive)")
     ap.add_argument("--json", help="write a machine-readable report here")
     args = ap.parse_args()
 
@@ -173,17 +257,20 @@ def main() -> int:
 
     resolver = BaseRefVerifiers(args.base if not args.files else None)
     layout_results = sl.check_artifact_layout(layout_paths)
-    flagged = {r.path for r in layout_results}
+    web_data_results = check_no_web_data_in_submission_pr(changed) if args.base and not args.files else []
+    flagged = {r.path for r in layout_results} | {r.path for r in web_data_results}
 
     def _as_rel(p: pathlib.Path) -> str:
         return sl.rel(p) if p.exists() else p.as_posix()
 
-    results = layout_results + [
+    results = layout_results + web_data_results + [
         sl.check_submission(p, resolver) for p in targets if _as_rel(p) not in flagged
     ]
     find_duplicates(results, {r.path for r in results})
     if args.base or args.files:
-        apply_claim_guard(results)
+        base_ref = args.base if not args.files else None
+        apply_attribution_guard(results, args.pr_author, base_ref)
+        apply_claim_guard(results, base_ref)
     notes += resolver.notes
 
     mode = f"diff vs {args.base}" if args.base and not args.files else ("explicit files" if args.files else "all submissions")

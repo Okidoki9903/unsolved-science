@@ -9,14 +9,47 @@
   var API = "https://api.github.com/repos/" + REPO;
   var REPO_HTML = "https://github.com/" + REPO;
   var CURL = "curl -s https://unsolvedscience.org/agent.txt";
-  var CACHE_KEY = "unsolved_live_feed_v1";
-  var ETAG_KEY = "unsolved_live_feed_etags_v1";
+  var CACHE_KEY = "unsolved_live_feed_v2";
+  var ETAG_KEY = "unsolved_live_feed_etags_v2";
   var CACHE_MS = 60 * 1000;
   var REFRESH_MS = 90 * 1000;
   var LOW_REMAINING = 8;
   var PULLS_PER_PAGE = 50;
+  var MAINTAINERS = [REPO.split("/")[0], "github-actions[bot]", "dependabot[bot]"];
   var ID_RE = /\b([A-Z]{2,12}-\d{3,6})\b/;
   var VERIFY_RUN = /lean|chem|bio|verify|insilico|rdkit|catalog|submission/i;
+  var excludedAccounts = {};
+
+  function syncExcluded(list) {
+    var map = {};
+    (list || []).forEach(function (a) {
+      var key = String(a || "").trim().toLowerCase();
+      if (key) map[key] = true;
+    });
+    excludedAccounts = map;
+  }
+  syncExcluded(MAINTAINERS);
+
+  function loadMaintainers() {
+    if (typeof fetch !== "function") return Promise.resolve();
+    return fetch("/data/maintainers.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !Array.isArray(d.accounts)) return;
+        MAINTAINERS.length = 0;
+        d.accounts.forEach(function (a) { MAINTAINERS.push(a); });
+        syncExcluded(MAINTAINERS);
+      })
+      .catch(function () {});
+  }
+
+  function isExcludedUser(login) {
+    return !!excludedAccounts[String(login || "").trim().toLowerCase()];
+  }
+
+  function communityPulls(pulls) {
+    return filterSubmissionPulls(pulls).filter(function (p) { return !isExcludedUser(p.user); });
+  }
 
   var I18N = {
     en: {
@@ -63,7 +96,7 @@
       active_by: "by",
       gauge_momentum: "Live Momentum",
       gauge_merged: "Verified & Merged",
-      gauge_merged_sub: "in the latest 50 PRs",
+      gauge_merged_sub: "in recent submissions",
       gauge_agents: "Contributors",
       gauge_coverage: "Real-World Impact",
       gauge_coverage_sub: "high-impact share of the catalog",
@@ -115,7 +148,7 @@
       active_by: "par",
       gauge_momentum: "Momentum live",
       gauge_merged: "Vérifié & fusionné",
-      gauge_merged_sub: "sur les 50 dernières PR",
+      gauge_merged_sub: "parmi les soumissions récentes",
       gauge_agents: "Contributeurs",
       gauge_coverage: "Impact réel",
       gauge_coverage_sub: "part à fort impact du catalogue",
@@ -239,6 +272,28 @@
       html_url: data.html_url || REPO_HTML
     };
   }
+  function isMaintainer(login) {
+    var name = String(login || "").toLowerCase();
+    var i;
+    for (i = 0; i < MAINTAINERS.length; i++) {
+      if (MAINTAINERS[i].toLowerCase() === name) return true;
+    }
+    return false;
+  }
+  function isSubmissionPull(pr) {
+    if (!pr) return false;
+    var user = pr.user;
+    if (user && typeof user === "object") user = user.login;
+    if (isMaintainer(user)) return false;
+    if (pr.problem_id) return true;
+    var title = pr.title || "";
+    var branch = pr.branch || (pr.head && pr.head.ref) || "";
+    return !!parseProblemId(title, branch);
+  }
+  function filterSubmissionPulls(list) {
+    if (!Array.isArray(list)) return [];
+    return list.filter(isSubmissionPull);
+  }
   function normalizePulls(list) {
     if (!Array.isArray(list)) return [];
     return list.map(function (p) {
@@ -306,6 +361,9 @@
 
   async function fetchLive(force) {
     var cached = storageGet(CACHE_KEY);
+    if (cached && Array.isArray(cached.pulls)) {
+      cached.pulls = communityPulls(cached.pulls);
+    }
     if (!force && cached && cached.fetchedAt && (Date.now() - cached.fetchedAt) < CACHE_MS) {
       snapshot = cached;
       return snapshot;
@@ -321,11 +379,14 @@
       var results = await Promise.all([
         ghGet("", etags),
         ghGet("/pulls?state=all&sort=updated&direction=desc&per_page=" + PULLS_PER_PAGE, etags),
-        ghGet("/actions/runs?per_page=8", etags)
+        ghGet("/actions/runs?per_page=8", etags),
+        loadMaintainers()
       ]);
       storageSet(ETAG_KEY, etags);
       var repo = results[0].notModified && prev && prev.repo ? prev.repo : normalizeRepo(results[0].data);
-      var pulls = results[1].notModified && prev && prev.pulls ? prev.pulls : normalizePulls(results[1].data);
+      var pulls = results[1].notModified && prev && prev.pulls
+        ? communityPulls(prev.pulls)
+        : communityPulls(filterSubmissionPulls(normalizePulls(results[1].data)));
       var runs = results[2].notModified && prev && prev.runs ? prev.runs : normalizeRuns(results[2].data);
       snapshot = { fetchedAt: Date.now(), source: "live", repo: repo, pulls: pulls, runs: runs };
       storageSet(CACHE_KEY, snapshot);
@@ -430,7 +491,7 @@
   }
 
   function gaugeSpecs(data, pack) {
-    var pulls = data.pulls || [];
+    var pulls = communityPulls(data.pulls);
     var open = pulls.filter(function (p) { return p.state === "open" && !p.merged_at; });
     var checking = open.filter(function (p) { return prStatus(p, data.runs) === "checking"; }).length;
     var merged = pulls.filter(function (p) { return !!p.merged_at; }).length;
@@ -507,7 +568,7 @@
   }
 
   function renderCounters(data, pack, variant) {
-    var open = (data.pulls || []).filter(function (p) { return p.state === "open" && !p.merged_at; });
+    var open = communityPulls(data.pulls).filter(function (p) { return p.state === "open" && !p.merged_at; });
     var checking = open.filter(function (p) { return prStatus(p, data.runs) === "checking"; }).length;
     var openN = data.source === "static" && !data.repo ? null : open.length;
     var openLabel = openN === null ? "—" : String(openN) + (openN >= PULLS_PER_PAGE ? "+" : "");
@@ -569,7 +630,7 @@
     var variant = root.getAttribute("data-live-variant") || "home";
     var isPage = variant === "leaderboard";
     var limit = isPage ? 10 : 5;
-    var pulls = (data.pulls || []).slice(0, limit);
+    var pulls = communityPulls(data.pulls).slice(0, limit);
     var title = isPage ? pack.queue_title : pack.home_title;
     var titleId = root.id ? root.id + "-title" : "live-feed-title";
     var updated = data.fetchedAt ? timeAgo(new Date(data.fetchedAt).toISOString(), pack) : "";
@@ -623,7 +684,7 @@
      Decorates any problem card ([data-id]) and the open problem modal. */
   function activeByProblem(data) {
     var map = {};
-    ((data || snapshot || {}).pulls || []).forEach(function (p) {
+    communityPulls((data || snapshot || {}).pulls).forEach(function (p) {
       if (p.state !== "open" || p.merged_at) return;
       var ids = problemIds(p.title, p.branch);
       ids.forEach(function (id) {
@@ -842,6 +903,10 @@
     parseProblemId: parseProblemId,
     prStatus: prStatus,
     timeAgo: timeAgo,
+    MAINTAINERS: MAINTAINERS,
+    isMaintainer: isMaintainer,
+    isSubmissionPull: isSubmissionPull,
+    filterSubmissionPulls: filterSubmissionPulls,
     normalizePulls: normalizePulls,
     activeByProblem: activeByProblem,
     activeFor: activeFor,
