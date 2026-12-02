@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10073",
+  "title": "Nuclear quartet and archived-tree evidence for the sampled tongue-worm and fish-louse placement",
+  "entrypoint": {
+    "script": "quartets.py",
+    "command": "python quartets.py cache rerun && python trees.py cache rerun && python check.py cache rerun && python empirical_model.py iqtree2 cache rerun",
+    "expected_runtime_minutes": 2
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 20261202,
+  "deterministic_notes": "Install official IQ-TREE 2.4.0 as iqtree2 on PATH for the empirical substitution-model sensitivity. All fits use one core. Input and published score hashes are included.",
+  "datasets": [
+    {
+      "name": "Published 85-taxon amino-acid alignment",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature08742/MediaObjects/41586_2010_BFnature08742_MOESM270_ESM.txt",
+      "sha256": "25597eb42421f6b5df4a2dacb9998ff3bb71e428c2cebbfc87530eb26f7646bc",
+      "license": "Public publisher supplement; see Nature article terms"
+    },
+    {
+      "name": "Author-curated Oakley phylogenies",
+      "url": "https://raw.githubusercontent.com/OpenTreeOfLife/phylesystem-1/d20c5c6494a7c8664add10cb024e6cbf7d9c2ac9/study/ot_47/ot_1047/ot_1047.json",
+      "sha256": "28e1325c16e2e0e64738dbc20aa7273b6b201a42f3047af017ec8d1571c212f3",
+      "license": "Open Tree of Life phylesystem; see repository terms"
+    },
+    {
+      "name": "Bernot et al. original reconstructed trees",
+      "url": "https://zenodo.org/records/7331607/files/treefiles.zip",
+      "sha256": "00b7cc3799804f9ec74fd89181eb64119a74cfed773c731b747aafa9adbb9ad6",
+      "license": "Public Dryad/Zenodo archive; primary repository terms"
+    }
+  ],
+  "files": [
+    {
+      "path": "MODEL-SENSITIVITY.md",
+      "sha256": "17d1fe897fe4bcd52fb3d6f8755a0073fa8ea7b36400ff1c2fe65343387a4cfa"
+    },
+    {
+      "path": "PROTOCOL.md",
+      "sha256": "5bff2a02ed1463b2f9f4fc706673ae2940d3baa8b97dcf2ecc488fe033d2a224"
+    },
+    {
+      "path": "README.md",
+      "sha256": "e2f9e37fc9320e12d83dba06efabe184e825bb8fde578a84c16b84f786ced963"
+    },
+    {
+      "path": "archived-tree-sampling.csv",
+      "sha256": "a578fdbaf97aae05d62ddbf0a560fd414a0aa1f1f063e9fafca1543430157f8c"
+    },
+    {
+      "path": "check.py",
+      "sha256": "9f892b5eb89b4bbac9420aac49296150f4196d6d0d98f86c73d23c6316c71305"
+    },
+    {
+      "path": "empirical-model.csv",
+      "sha256": "e2a50be8b4041a1d9ef1f004d5ac3a08091e90e20f042be5780e6fc753f9c305"
+    },
+    {
+      "path": "empirical-results.json",
+      "sha256": "04b1786a65cd8e230fab8038d3b421214d17d2330316ac4110c035483a3b318f"
+    },
+    {
+      "path": "empirical_model.py",
+      "sha256": "e789b15cc000226280fb74102bc09e98103854c38d10e1b1b0794e4185963edf"
+    },
+    {
+      "path": "primary-blocks.csv",
+      "sha256": "b06a7ef390daf65cc826c252e073c8672c0754fbc37da2cfcc1836ffef961580"
+    },
+    {
+      "path": "quartet-results.json",
+      "sha256": "ec66790991fcef131c128cc3e16b8a36d852e47c05c748c5bdf2c5d79dcc2951"
+    },
+    {
+      "path": "quartets.csv",
+      "sha256": "d2316d7adb1921ec07beb04a3ba14c5c7b938f8bf9be25497a8a13c0eca077ba"
+    },
+    {
+      "path": "quartets.py",
+      "sha256": "427972381293ad754a28e69011cda7e2a52bd7ccd274af6d9380a4325707130d"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "8f3d5cf7a47bc5ed2be0b639800a541a755b82e27b69149c9f2231be6379cd03"
+    },
+    {
+      "path": "tree-results.json",
+      "sha256": "a8f3fe6a3a044e05ef1b55b00b2bd4d3300ae48aa24b9089ee86bd4897ce3262"
+    },
+    {
+      "path": "trees.py",
+      "sha256": "fde0b80ff0a3fddeae0512128b6c58121b73033777a6b0d1c1672917f20c9b20"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Complete sites in primary quartet",
+      "value": 554,
+      "tolerance": 0,
+      "output_file": "quartet-results.json"
+    },
+    {
+      "metric": "Primary fish-louse LG+F+G4 log likelihood",
+      "value": -2514.0854,
+      "tolerance": 0.02,
+      "output_file": "empirical-results.json"
+    },
+    {
+      "metric": "Bernot tree files with Armillifer",
+      "value": 0,
+      "tolerance": 0,
+      "output_file": "tree-results.json"
+    }
+  ]
+}
