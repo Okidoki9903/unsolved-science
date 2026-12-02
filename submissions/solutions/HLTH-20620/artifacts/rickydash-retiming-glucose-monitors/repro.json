@@ -12,7 +12,7 @@
     "hardware": "CPU"
   },
   "random_seed": 20261202,
-  "deterministic_notes": "CGMacros uses deterministic joins, sorting and filters, and a fixed participant-bootstrap seed. sensitivity.py gives exploratory cross-day and range analyses. openhumans/audit.py and verify_sql.py replay the public-record census. bench-7297 gives exact decimals at native times. adaptive-74531 checks both arm–wrist model-label interpretations with independent workbook parsing, cumulative counts and an assignment solver. damiano-2013 independently recovers the Boston marks, checks bounded assignments by primal and dual costs, and certifies the least time windows. tucker-bilateral verifies the complete Minnesota source blobs, compares two archived layouts, checks all chronological matches and assignment costs, and measures 15-minute mobility.",
+  "deterministic_notes": "CGMacros uses deterministic joins, sorting and filters, and a fixed participant-bootstrap seed. sensitivity.py gives exploratory cross-day and range analyses. openhumans/audit.py and verify_sql.py replay the public-record census. bench-7297 gives exact decimals at native times. adaptive-74531 checks both arm–wrist model-label interpretations with independent workbook parsing, cumulative counts and an assignment solver. damiano-2013 independently recovers the Boston marks, checks bounded assignments by primal and dual costs, and certifies the least time windows. tucker-bilateral verifies the complete Minnesota source blobs, compares two archived layouts, checks all chronological matches and assignment costs, and measures 15-minute mobility. charm-ring checks all seven sessions by independent OOXML decoding, dense and sparse assignments, cumulative counts and a continuous source-cell sensitivity.",
   "datasets": [
     {
       "name": "CGMacros source archive (Gutierrez-Osuna, Kerr, Mortazavi and Das)",
@@ -55,12 +55,19 @@
       "version": "bc8a3e3e3b17942b2f0cca175070608ddf9fa0e1. SHA-256 on 13 concatenated blobs in patient-number order.",
       "license": "Public author repository, no data license identified. Aggregate results only.",
       "sha256": "3a31543abc3a688475b0976a748a6aada0fec107f85937aca1c06e78d8906583"
+    },
+    {
+      "name": "Saha et al., CHARM ring and commercial CGM, published clock-time series in Figures 5 and 6a",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-75980-z/MediaObjects/41467_2026_75980_MOESM7_ESM.xlsx",
+      "sha256": "c3fb19aed296d3515055f18efe2aff54d2d3f3eb7fa0a0636bb248e5bb9f55e0",
+      "version": "Source Data MOESM7, Nature Communications, DOI 10.1038/s41467-026-75980-z",
+      "license": "Paper CC BY 4.0. Only code and aggregates redistributed."
     }
   ],
   "files": [
     {
       "path": "README.md",
-      "sha256": "b92263e85cf0fb6a0e45eae534f0e0f216027bcdc1eb987603c779260a0ae45a"
+      "sha256": "07292fe948857226d93c6ca30e583ba338d679f7e3e6ad9cdd6e912a28547957"
     },
     {
       "path": "adaptive-74531/README.md",
@@ -121,6 +128,26 @@
     {
       "path": "bench-7297/verify_bench.py",
       "sha256": "7bc79a2788fa238a1d3d66f37f8a49d3de4feb7385b3ae4342d545f8e367a52c"
+    },
+    {
+      "path": "charm-ring/README.md",
+      "sha256": "546a8a7bd0fbed1a6519e67fff3f0db14e548e179fc0e33e66d2651aaba1fb78"
+    },
+    {
+      "path": "charm-ring/analyze.py",
+      "sha256": "c671eda8c429b5327886d088234d975f45936a5fca71a920cdf87b23691ed63e"
+    },
+    {
+      "path": "charm-ring/requirements.txt",
+      "sha256": "40689ce4f964696bcbb61154a558938246879facab928446ca4d0895b4a6ef0a"
+    },
+    {
+      "path": "charm-ring/results.json",
+      "sha256": "5dd31ed2d5e6b1403dbb8086f0b754480e52254c28eaeb0e6ba21e996e807965"
+    },
+    {
+      "path": "charm-ring/verify.py",
+      "sha256": "77b23feff4f36ac3fcba38bb6bf49ef2b9d85bdd4be7d866e200c6051fefd652"
     },
     {
       "path": "damiano-2013/README.md",
@@ -417,6 +444,26 @@
       "metric": "Minnesota days with an alternative assignment at 15 minutes",
       "value": 112,
       "output_file": "tucker-bilateral/mobility.json"
+    },
+    {
+      "metric": "CHARM ring and CGM common-clock pairs",
+      "value": 234,
+      "output_file": "charm-ring/results.json"
+    },
+    {
+      "metric": "CHARM equal-participant 15-minute fraction remaining",
+      "value": 0.992081847,
+      "output_file": "charm-ring/results.json"
+    },
+    {
+      "metric": "CHARM equal-participant unrestricted fraction remaining",
+      "value": 0.565993263,
+      "output_file": "charm-ring/results.json"
+    },
+    {
+      "metric": "CHARM unrestricted fraction omitting Fig 5 R16",
+      "value": 0.556835493,
+      "output_file": "charm-ring/results.json"
     }
   ]
 }

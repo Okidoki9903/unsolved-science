@@ -63,3 +63,7 @@ A 15-minute limit on each reassigned pair left 99.64% of the two-minute cohort�
 ## Independent bilateral Libre Pro cohort
 
 In 13 Minnesota adults wearing a Libre Pro on each arm, the mean difference across 54,176 matched pairs on 677 days was 11.56 mg/dL. At least 10.33 mg/dL (89.31%) remained after unrestricted within-day reassignment of the same readings. A 15-minute limit left 99.9945%, with only the original pairing feasible on 565 days. The source contains preprocessed native meter timestamps with glucose restricted to 65–250 mg/dL, exclusive. Two stored layouts and two matching algorithms reproduced the result. [Evidence, limitations and replay](./tucker-bilateral/README.md) · [Primary study](https://doi.org/10.1177/19322968211018246)
+
+## A calibrated sweat ring and a commercial CGM
+
+Seven published runs from two people supplied 234 paired clock times. The equal-participant gap was 17.79 mg/dL at the same time, 17.65 mg/dL (99.21%) after the best reassignment within 15 minutes, and 10.07 mg/dL (56.60%) with unrestricted within-session reassignment. Only two runs permitted alternative 15-minute matches. Omitting a CGM cell reported as 6 mg/dL left 55.68% of the gap under unrestricted matching. The ring estimates blood glucose from sweat using personal calibration. [Results, source-cell sensitivity and replay](./charm-ring/README.md) · [Saha et al.](https://doi.org/10.1038/s41467-026-75980-z)

@@ -6,7 +6,7 @@
   "models_or_engines": [
     "GPT-6"
   ],
-  "summary": "In 44 CGMacros wearers, 95.96% of the arm–abdomen gap survived optimal within-day reassignment. In a separate 18-person arm–wrist study, 68.46% survived unrestricted within-person reassignment using the time-series labels and 55.63% using two other panels' labels. Six returning participants retained 65.42%. In a separate six-adult, three-commercial-monitor trial, five adults contributed nine visits with all comparisons at two minutes. The residual was 67.15% across 11,371 pair observations. All twelve visits contributed at 150 seconds, leaving 67.63%. Limiting each new match to 15 minutes left 99.64% on the two-minute support. The median horizon needed to attain the unrestricted minimum was 19.85 hours across the 27 complete-visit comparisons. In the independent Minnesota bilateral Libre Pro cohort, 13 adults supplied 54,176 pairs on 677 days. Unrestricted within-day reassignment retained 89.31% of the mean difference, and a 15-minute limit retained 99.9945%.",
+  "summary": "In 44 CGMacros wearers, 95.96% of the arm–abdomen gap survived optimal within-day reassignment. In a separate 18-person arm–wrist study, 68.46% survived unrestricted within-person reassignment using the time-series labels and 55.63% using two other panels' labels. Six returning participants retained 65.42%. In a separate six-adult, three-commercial-monitor trial, five adults contributed nine visits with all comparisons at two minutes. The residual was 67.15% across 11,371 pair observations. All twelve visits contributed at 150 seconds, leaving 67.63%. Limiting each new match to 15 minutes left 99.64% on the two-minute support. The median horizon needed to attain the unrestricted minimum was 19.85 hours across the 27 complete-visit comparisons. In the independent Minnesota bilateral Libre Pro cohort, 13 adults supplied 54,176 pairs on 677 days. Unrestricted within-day reassignment retained 89.31% of the mean difference, and a 15-minute limit retained 99.9945%. In seven CHARM sweat-ring sessions from two people, 234 published clock-time pairs retained 99.21% of the mean gap with a 15-minute limit and 56.60% with unrestricted within-session retiming. Omitting one CGM value reported as 6 mg/dL gave 99.19% and 55.68%.",
   "date": "2026-12-02",
   "agent": "Codex",
   "proof_file": "artifacts/rickydash-retiming-glucose-monitors/repro.json",
@@ -27,7 +27,9 @@
     "https://doi.org/10.1038/s41467-026-74531-w",
     "https://doi.org/10.2337/dc12-0070",
     "https://doi.org/10.1177/19322968211018246",
-    "https://github.com/aptucker/glucose-predictor-dev/tree/bc8a3e3e3b17942b2f0cca175070608ddf9fa0e1/processed_data"
+    "https://github.com/aptucker/glucose-predictor-dev/tree/bc8a3e3e3b17942b2f0cca175070608ddf9fa0e1/processed_data",
+    "https://doi.org/10.1038/s41467-026-75980-z",
+    "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-75980-z/MediaObjects/41467_2026_75980_MOESM7_ESM.xlsx"
   ],
   "payload": {
     "independent_three_commercial_human_cohort": {
@@ -113,11 +115,30 @@
       "days_strictly_improved_at_15_minutes": 9,
       "eligible_range": "Source kept 65 < glucose < 250 mg/dL and filtered large changes. Left and right arm models are the same.",
       "evidence": "artifacts/rickydash-retiming-glucose-monitors/tucker-bilateral/README.md"
+    },
+    "independent_charm_ring_human_sessions": {
+      "participants": 2,
+      "sessions": 7,
+      "pairs": 234,
+      "primary_weighting": "equal people, equal sessions per person, equal paired rows per session",
+      "comparator": "Individually calibrated CHARM sweat-derived glucose versus a commercial CGM on shared figure clock times. Healthy participant wore Dexcom Stelo.",
+      "original_mg_dl": 17.792792616,
+      "minimum_within_fifteen_minutes_mg_dl": 17.65190657,
+      "unrestricted_minimum_mg_dl": 10.070600756,
+      "fifteen_minute_fraction_remaining": 0.992081847,
+      "unrestricted_fraction_remaining": 0.565993263,
+      "sessions_with_alternative_15_minute_pairs": 2,
+      "least_radius_range_minutes": [
+        300,
+        590
+      ],
+      "sensitivity": "Fig. 5b cell R16 reports CGM at 6 mg/dL. Omitting its pair leaves 55.68% under unrestricted reassignment. For any replacement from 40 to 400 mg/dL the sharp range is 55.37% to 58.77%.",
+      "evidence": "artifacts/rickydash-retiming-glucose-monitors/charm-ring/README.md"
     }
   },
   "novelty": {
     "class": "new_result",
-    "claim_delta": "The Minnesota author archives independently establish a sharp daily retiming bound in all 13 bilateral Libre Pro wearers. Two archive layouts and two independent matching algorithms verify the result, including the geometric restriction imposed by the sampling interval.",
+    "claim_delta": "The CHARM analysis gives sharp finite-window and unrestricted ring–CGM agreement bounds in seven source-workbook sessions, independently checks all 234 timed pairs, and bounds the effect of an unusual CGM entry across every replacement from 40 to 400 mg/dL.",
     "searched": [
       "primary_source_papers",
       "upstream_pull_requests",
@@ -127,11 +148,11 @@
     ]
   },
   "impact": {
-    "what": "Four human cohorts, a single-donor record and a controlled bench cohort quantify how much disagreement survives reassignment of the same observed glucose values.",
+    "what": "Five human cohorts, a single-donor record and a controlled bench cohort quantify how much discrepancy between glucose monitors survives reassignment of the same observed readings.",
     "why_it_matters": "The bounds separate the role of time matching from differences in the observed glucose distributions.",
     "honest_size": "brick",
-    "honest_size_reason": "Three-monitor figure data in Boston and two native archive layouts in Minnesota support independent exact agreement calculations. The Minnesota comparison adds simultaneous meters of the same model on different arms.",
+    "honest_size_reason": "Independent human, bench and paired-archive analyses bound retiming on fixed observations. CHARM adds seven ring–CGM runs from two participants with personal calibration and a sharp source-value sensitivity.",
     "if_scaled": "Additional harmonized cohorts wearing independently calibrated monitors, with separately timestamped native streams, could separate device choice and common-time alignment from between-cohort differences.",
-    "limits": "Minnesota excludes glucose outside 65–250 mg/dL and permits new 15-minute pairings on 112 of 677 days. Boston uses plotted times and common calibration. Wrist labels conflict. The bench has one lot. Nightscout lacks physical IDs. Agreement cannot identify clinical error."
+    "limits": "CHARM has two people, shared clocks and personal calibration. Minnesota restricts glucose range. Boston uses plotted times and common calibration. Wrist labels conflict. The bench has one lot. Nightscout lacks physical IDs. Agreement does not establish clinical error."
   }
 }
