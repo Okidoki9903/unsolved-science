@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21540",
+  "contribution_type": "reduction",
+  "github_handle": "desenyon",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-12-01",
+  "summary": "Sokal's Question 3.4(a) (arXiv:cond-mat/0004231): is C_opt(3) = 3, i.e. do all chromatic roots of graphs of maximum degree 3 lie in |q| <= 3? Exact, exhaustive, computer-verified partial answer: for every graph of maximum degree <= 3 whose blocks have at most 15 vertices (in particular every such graph on <= 15 vertices), all chromatic roots satisfy |q| < 29/10, unless a block is K4, in which case q = 3 is the only root with |q| >= 29/10. So C_opt(3) = 3 holds on this class, with a real gap (the next-largest modulus, from K_{3,3}, is 2.8948). This is evidence, NOT a proof of C_opt(3) = 3 for all graphs.",
+  "proof_file": "artifacts/desenyon-subcubic-chromatic-roots/exhaustive.py",
+  "reduction": {
+    "target": "FORM-21540, Question 3.4(a) (C_opt(3) = 3), restricted to graphs whose blocks have <= 15 vertices",
+    "argument": "P_G is the product of its blocks' chromatic polynomials divided by a power of q. So the zeros of G are {0} together with the union of its blocks' zeros. Every block of a graph of maximum degree <= 3 is K2 or a 2-connected graph of maximum degree <= 3, so it suffices to check all 2-connected graphs of maximum degree <= 3, enumerated by nauty (geng -C -D3 n): 1, 3, 4, 10, 18, 49, 115, 349, 1011, 3421, 11679, 43418, 165993 graphs for n = 3..15, 226,071 in total. For each graph, chrompoly.py computes the chromatic polynomial exactly (deletion-contraction over the integers), and schur.py decides exactly, with Cohn's Schur-stability recursion on p(Rz) over the rationals, whether every zero lies in |q| < R. Result: every graph passes for R = 3 and for R = 29/10, except K4 (zeros 0, 1, 2, 3). test_chromatic.py checks the polynomials against brute-force colouring counts and runs positive and negative Schur-Cohn controls: K4 is not inside |q| < 3; K_{3,3} is inside |q| < 29/10 but not inside |q| < 289/100. Random hill-climbing over graphs with up to 16 vertices found nothing above K_{3,3}. Consistent with Royle's conjecture (K_{r,r} extremal for r-regular graphs, sole exception K4 at r = 3)."
+  },
+  "references": [
+    "https://arxiv.org/abs/cond-mat/0004231",
+    "https://symomega.wordpress.com/2011/09/12/chromatic-roots-i/"
+  ]
+}
