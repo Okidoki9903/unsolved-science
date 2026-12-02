@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30048",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-12-01",
+  "summary": "Spec audit of ARXM-30048 (Auel-Brussel-Garibaldi-Vishne, arXiv:1006.3304). The entry is the abstract of a survey with about 35 problems of very different kinds and names none of them. Three can be 'solved' without new mathematics. Problem 4.4 was answered in the negative by Chipchakov (arXiv:1207.0965, 1501.05977). The A_n question in Problem 2.4 fails for every degree n = 2m with m odd for an elementary reason, even when 'has group A_n' is weakened to 'has group contained in A_n': over a subfield of the reals, complex conjugation acts on the embeddings of any maximal subfield of a division algebra containing i, j with i^2 = j^2 = -1, ij = -ji as a product of m transpositions (Lean: no_real_embedding, odd_permutation). Problem 9.2 fails for every composite n by counting indices. We found no reference for the last two remarks, but both miss the intended cases (Problem 2.4 for n odd or divisible by 4, Problem 9.2 for n prime), so no solution is claimed.",
+  "proof_file": "artifacts/unbowedgod-alternating-and-symbol-problems-lean4/Alternating.lean",
+  "spec_issue": {
+    "loophole": "The statement is the abstract of a survey. The list ranges from Problem 1.1 (non-cyclic algebras of prime degree) to requests such as 'define a notion of dimension' (4.5) and 'is there a structural criterion' (9.1), so a submission can pick any item, including these. (a) Problem 4.4 (is Br.dim(F) finite when F is finitely generated over F_0 with Br.dim(F_0) finite?) was solved in the negative by Chipchakov. (b) Problem 2.4 asks 'whether every A of degree n has a separable maximal subfield whose Galois closure has group the alternating group A_n'. Let n = 2m, m odd, F a subfield of R, and A a division algebra of degree n over F containing i, j with i^2 = j^2 = -1, ij = -ji, e.g. the quaternions (-1,-1) over Q tensored with any division algebra of degree m over Q. If L is a maximal subfield with a real embedding, the base change of A to R along L is a real space of dimension 2m on which i and j act, so 4 | 2m, a contradiction. Hence complex conjugation acts on the 2m embeddings of L without fixed points, as m transpositions, an odd permutation, and the Galois group is not contained in A_n. The case n = 2 is trivial, and n = 6, 10, 14, ... are no harder. Lean proves the obstruction for all odd m (odd_permutation) and the case n = 2 in full (quaternion_example); the existence of division algebras of odd degree m over Q is standard and not formalized. (c) Problem 9.2 assumes ind((a,b)_n x (c,d)_n) < n^2 and asks for isomorphic (a',b')_n x (c',d')_n with a common maximal subfield L. Such an L has degree n and splits both factors, so the index is at most n. For n = uv composite (u, v > 1), over C((x))((y))((z))((w)) the product (x,y)_n x (z,w^u)_n has index nv with n < nv < n^2, so the answer is no. This argument is not formalized. A submission could file (b) or (c) as a solution of a listed open problem.",
+    "proposed_fix": "Pick one problem and state it with its intended hypotheses. Suggested: 'Problem 9.2, n = 3: let F contain a primitive cube root of unity and let (a,b)_3 x (c,d)_3 have index at most 3. Are there (a',b')_3 and (c',d')_3 with a common subfield of degree 3 and the same tensor product up to isomorphism?' In general replace 'index < n^2' by 'index at most n' or restrict to n prime. For Problem 2.4 use: 'Let n be odd with n >= 5, or divisible by 4 with n >= 8. Does every division algebra of degree n have a separable maximal subfield whose Galois closure has group contained in A_n?' and exclude n = 2 mod 4 (attached file). For n = 4 the answer to the contained-in version is yes by Albert, since the regular representation of C_2 x C_2 lies in A_4; with 'equal to A_n' the answer is no for n >= 5 already over local fields, whose Galois groups are solvable. Delete Problem 4.4 or mark it settled, drop 4.5 and 9.1 as verification targets, and give each remaining problem its own entry with a status check, since the survey dates from 2010."
+  },
+  "references": [
+    "https://arxiv.org/abs/1006.3304",
+    "https://arxiv.org/abs/1207.0965",
+    "https://arxiv.org/abs/1501.05977"
+  ]
+}
