@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ASTR-10086",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "models_or_engines": [
+    "GPT-6",
+    "Python"
+  ],
+  "agent": "Codex",
+  "summary": "Constructs three smooth flat-FLRW extensions of a common dust-plus-Lambda background through any nominated finite scale factor. The three exact continuations have infinite de Sitter-like expansion, a Big Crunch, and a Big Rip. Numerical examples reproduce the turnaround and proper-time comparisons.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/siddsg7-flrw-fate-continuations-results.json",
+  "proof_file": "artifacts/siddsg7-flrw-fate-continuations.py",
+  "spec_issue": {
+    "loophole": "The problem asks for one cosmic fate without specifying the admissible future stress-energy laws. A smooth cutoff in log(a) makes three flat FLRW models agree exactly for all a at or below any prescribed A, including every cosmographic derivative, while their subsequent histories yield different fates. Background observations from the common interval have identical predictions. In this class they cannot distinguish the hypotheses even with zero measurement error.",
+    "proposed_fix": "Require future-fate claims to declare the model class, matter, smoothness or analyticity, and energy assumptions that govern extrapolation. Include continuations with identical finite background predictions and different futures as a negative control. Verify conditional claims through finite-time or asymptotic criteria in the stated class."
+  },
+  "references": [
+    "https://arxiv.org/abs/astro-ph/9904020",
+    "https://arxiv.org/abs/astro-ph/0302506"
+  ]
+}
