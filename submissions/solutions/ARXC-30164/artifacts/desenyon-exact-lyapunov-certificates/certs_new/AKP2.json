@@ -1,0 +1,108 @@
+{
+ "id": "AKP2",
+ "name": "Ahmadi-Krstic-Parrilo 2D (sanity: synthesized, not given)",
+ "variables": [
+  "x0",
+  "x1"
+ ],
+ "f": [
+  "-x0 + x0*x1",
+  "-x1"
+ ],
+ "V": {
+  "poly": "1/100*x1^2",
+  "logs": [
+   {
+    "c": "1/100",
+    "s": "x0^2"
+   }
+  ]
+ },
+ "certificates": {
+  "P_nonneg": {
+   "basis": [
+    [
+     0,
+     1
+    ]
+   ],
+   "gram": [
+    [
+     "1/100"
+    ]
+   ]
+  },
+  "s_nonneg": [
+   {
+    "basis": [
+     [
+      1,
+      0
+     ]
+    ],
+    "gram": [
+     [
+      "1"
+     ]
+    ]
+   }
+  ],
+  "V_lower": {
+   "basis": [
+    [
+     1,
+     0
+    ]
+   ],
+   "gram": [
+    [
+     "99/100"
+    ]
+   ],
+   "eps": "1/100",
+   "powers": [
+    1,
+    1
+   ]
+  },
+  "decrease": {
+   "basis": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "gram": [
+    [
+     "1/100",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1/100",
+     "-1/100"
+    ],
+    [
+     "0",
+     "-1/100",
+     "1/50"
+    ]
+   ],
+   "delta": "1/100",
+   "powers": [
+    1,
+    1
+   ]
+  }
+ },
+ "claim": "global_asymptotic_stability"
+}

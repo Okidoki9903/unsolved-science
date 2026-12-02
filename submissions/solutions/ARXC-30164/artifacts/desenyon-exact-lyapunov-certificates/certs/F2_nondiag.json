@@ -1,0 +1,83 @@
+{
+ "id": "F2_nondiag",
+ "name": "Alfarano-Charton-Hayat 2024, App. F.2 (no diagonal Lyapunov function)",
+ "variables": [
+  "x0",
+  "x1"
+ ],
+ "f": [
+  "2*x1^2",
+  "-10*x1"
+ ],
+ "V": {
+  "poly": "10*x0^2 + 2*x0*x1^2 + 3*x1^4 + 6*x1^2"
+ },
+ "certificates": {
+  "V_lower": {
+   "basis": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "gram": [
+    [
+     "59/10",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "99/10",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "3"
+    ]
+   ],
+   "eps": "1/10",
+   "powers": [
+    1,
+    1
+   ]
+  },
+  "decrease": {
+   "basis": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "gram": [
+    [
+     "120",
+     "0"
+    ],
+    [
+     "0",
+     "116"
+    ]
+   ],
+   "delta": "0",
+   "powers": [
+    1,
+    1
+   ]
+  }
+ },
+ "claim": "lyapunov_stability"
+}
