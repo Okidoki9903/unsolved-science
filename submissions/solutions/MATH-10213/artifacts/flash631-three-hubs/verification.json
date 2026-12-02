@@ -125,6 +125,12 @@
       "output": [
         "{\"orders\": {\"4\": 1, \"5\": 2, \"6\": 4, \"7\": 6, \"8\": 9, \"9\": 12, \"10\": 16, \"11\": 20, \"12\": 25, \"13\": 30, \"14\": 36, \"15\": 42, \"16\": 49, \"17\": 56, \"18\": 64, \"19\": 72, \"20\": 81, \"21\": 90, \"22\": 100, \"23\": 110, \"24\": 121, \"25\": 132, \"26\": 144, \"27\": 156, \"28\": 169, \"29\": 182, \"30\": 196, \"31\": 210, \"32\": 225, \"33\": 240, \"34\": 256, \"35\": 272, \"36\": 289, \"37\": 306, \"38\": 324, \"39\": 342, \"40\": 361, \"41\": 380, \"42\": 400, \"43\": 420, \"44\": 441, \"45\": 462, \"46\": 484, \"48\": 529, \"49\": 552, \"51\": 600, \"53\": 650, \"54\": 676, \"55\": 702, \"56\": 729, \"58\": 784, \"63\": 930, \"65\": 992, \"68\": 1089}, \"total\": 15570}"
       ]
+    },
+    "four-cut/verify.py": {
+      "elapsedSeconds": 0.297,
+      "output": [
+        "32 symbolic seeds; 272 small-order groups, 1336 finite graphs; 302 direct extension checks"
+      ]
     }
   },
   "generatedLeanSource": {
@@ -133,7 +139,7 @@
     "byteForByteMatch": true
   },
   "sha256": {
-    "README.md": "4dc0f103c65c045a29816a71a162964bf639b4404305f55f1f56b2d91f77e5b8",
+    "README.md": "283dc6d67540195988105888ce046327d75ae80ed029be865aaa06b7e9b6e41a",
     "central-finite/README.md": "299ff05cda562920367c67d790bb52e52ff268e17e61e430933922e240ea33d6",
     "central-finite/central.json": "2831e879e92ab5e74af3a3732914a396b7ed6dd0454e1ea1e73b1d68bb36b540",
     "central-finite/check.py": "7dd327cc79af71af12d8e71f2b718e6f0375e161f4e56312e7a076ad2975258f",
@@ -158,7 +164,12 @@
     "path-finite/README.md": "fade7e9322d542a7f82056b67e71dbc3de271764a9f540399aac4e2860960f7f",
     "path-finite/check.py": "254b9af71b9c4a38b4bc6035d8741f81ff9c2b480e83609d14b82c7e4d64b3a0",
     "path-finite/path.json": "8ee9aad22451353490de87411352d8244692c1cd6825390495b2eda869fa6902",
-    "flash631-three-hubs.json": "dccad791cc079eb9d346f7a12280e7837a348b9b011cf7269a1cb8e45becc48b"
+    "flash631-three-hubs.json": "1207fbb2994f890ae93a547eec9b72a681496475a0ba574d2f119a7a19ebf60b",
+    "four-cut/README.md": "3d01b52a0c9150f2a42f2d2fb0ba42af709be0fa6fb8cb96448ab9645d8b6fa8",
+    "four-cut/TwoAnchor.lean": "3b0436723a782bc461a7967404c5ee44a84b02407a6b1210a6da6bcd72d4c66f",
+    "four-cut/finite.json": "fa9736626b5e663b432df3cdbd213f1f1bb9317dfdf50fbe68916b2c275f55de",
+    "four-cut/seeds.json": "2eb048be5258889b7a2b3a9fb5a9c82f63ab3ca2a81686bc631f03fc05db60a1",
+    "four-cut/verify.py": "8f26e1af06c653c4647e47676b1017e3818c487998d7925c97c8860bf763c150"
   },
   "leanChecker": {
     "toolchain": "leanprover/lean4:v4.36.0",
@@ -179,5 +190,24 @@
     "type": "reduction",
     "schemaAndAttributionPassed": true,
     "humanReviewRequired": true
-  }
+  },
+  "fourCutLeanChecker": {
+    "command": "python -B tools/lean_check.py --require-compile --require-kernel-recheck --json submissions/solutions/MATH-10213/artifacts/flash631-three-hubs/four-cut/TwoAnchor.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "compiled": true,
+    "kernelRechecked": true,
+    "declarations": 11,
+    "allowedAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "localLogicalCpus": 1
+  },
+  "fourCutControlsRejected": [
+    "changed high anchor",
+    "duplicate outer vertex",
+    "missing protected seed",
+    "missing finite load"
+  ]
 }

@@ -1,10 +1,12 @@
-# Rosa labelings for triangular cacti with at most three cut vertices
+# Rosa labelings for triangular cacti with up to three cut vertices and a four-cut family
 
 A triangular cactus is a connected graph whose blocks are all triangles. Here a bare triangle attached at a hub has two new vertices. The order $n$ is the number of triangles, and the graph has $3n$ edges. A graceful labeling is an injection into $[0,3n]$ whose absolute edge differences are $[1,3n]$. A near-graceful labeling is an injection into $[0,3n+1]$ whose differences are $[1,3n-1]\cup\{3n+1\}$. Rosa's conjecture asks for the first spectrum at $n\equiv0,1\pmod4$ and the second at $n\equiv2,3\pmod4$.
 
 **Theorem.** Every triangular cactus with at most three cut vertices has the labeling prescribed by Rosa.
 
-## Why these two shapes suffice
+**Four-cut theorem.** For exactly four cut vertices, the same conclusion holds at every order when at most two vertices carry more bare triangles than they need to remain cut vertices. Either of those two vertices may carry arbitrarily many extra triangles, independently of the other. The theorem covers all three shapes of the minimal four-cut core. [Four-cut proof and certificates](four-cut/README.md)
+
+## Why two shapes suffice for three cut vertices
 
 The block–cut tree has one node for each triangular block and one for each cut vertex. A block node is joined to the cut vertices it contains. With exactly three cut vertices, take the smallest subtree containing their three nodes. If a block in this subtree has degree three, its triangle contains all three cut vertices. Otherwise every block in the subtree has degree two, since it is on a path between cut vertices. Suppressing these degree-two block nodes gives a tree on three vertices, so there are two linking triangles forming a path. Every other triangle contains exactly one of the cut vertices and has two private vertices. A cactus with one or two cut vertices is a central-triangle case where some loads are zero. A single triangle takes the labels $0,1,3$. The graph with one vertex, if admitted as the zero-order case, takes label zero.
 
@@ -33,9 +35,12 @@ python -I -O -B central-finite/check.py
 python -I -O -B path/check.py
 python -I -O -B path/finite_coverage.py
 python -I -O -B path-finite/check.py
+python -I -O -B four-cut/verify.py
 ~~~
 
 The Python checks use only the standard library. The central literal inventory has 3,404 labelings at 30 orders, and the independent construction controls check another 2,827 and 2,112 lists in the two central regimes. The path inventory has 15,570 literal labelings at 54 orders. Exact component arithmetic covers 64,055 profiles at the other 43 orders below 101, while the uniform formulas apply from 101 onward. The large-order checks also include 606 component inventories and 66 literal path examples. [Replay record](verification.json)
+
+For the four-cut theorem, a designated vertex receives label zero and another receives a high label. Moving free triangles between these two vertices gives the two prescribed loads. Lean checks the label range, injectivity under the move rule and the three reflected edge lengths. The mathematical proof shows why the moves can be chosen in every required count. The Python verifier checks 32 symbolic cores, 1,336 cases below the uniform construction and another 302 examples built by that construction. [Four-cut proof](four-cut/README.md) · [Lean lemmas](four-cut/TwoAnchor.lean)
 
 ## Prior work
 
