@@ -21,5 +21,51 @@
     "https://bica.the-ica.org/Volumes/84/Reprints/BICA2018-24-Main-Reprint.pdf#page=10",
     "https://github.com/Okidoki9903/unsolved-science/pull/3754",
     "https://github.com/Okidoki9903/unsolved-science/pull/3765"
-  ]
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "For any fixed number k of cut vertices, the construction reduces possible exceptions to a finite range, with a 36,000,000 e k^2 sufficient bound for prescribed fans. PR #3754 has smaller bounds for up to three marks; #3765 covers up to four cut vertices at every order.",
+    "searched": [
+      "2025 AJC source paper",
+      "2026-12-02 web search",
+      "GitHub MATH-10213 PRs",
+      "prior_art.py online: partial; 429 and 404",
+      "local prior-art index absent"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1016/j.ejc.2015.11.004",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3754",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3765",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3794",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Limits possible failures to a finite range when the number of cut vertices is fixed.",
+    "why_it_matters": "This turns each fixed-cut-count case into a finite, though potentially very large, set of checks.",
+    "honest_size": "brick",
+    "honest_size_reason": "The bound applies to any fixed cut count; related submissions cover smaller or differently shaped classes.",
+    "if_scaled": "Smaller bounds or new constructions could make more fixed-count cases practical to check.",
+    "limits": "The bound does not settle all fixed-cut-count cases or the general conjecture. Lean checks selected arithmetic, while the graph proof is written."
+  }
 }
