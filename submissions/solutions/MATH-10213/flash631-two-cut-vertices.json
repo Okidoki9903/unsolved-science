@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10213",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": ["OpenAI Codex", "Python 3.12", "Lean 4.36.0"],
+  "date": "2026-12-02",
+  "summary": "Every triangular cactus with at most two cut vertices has the graceful or near-graceful labelling predicted by Rosa. This includes arbitrary numbers of triangles at both hubs, even equal and unbounded loads. The proof starts with any ordinary or hooked Skolem windmill and reflects a union of components of a sparse graph of potential label collisions. The general conjecture remains open.",
+  "artifact_file": "artifacts/flash631-two-cut-vertices/README.md",
+  "proof_file": "artifacts/flash631-two-cut-vertices/Reflection.lean",
+  "reduction": {
+    "target": "Prove Rosa's conjecture for every pair of hub loads in the family of triangular cacti with at most two cut vertices.",
+    "argument": "Keep a triangle at the original hub and use one of its outer labels as the new hub. Reflection preserves each moved triangle's differences. A moved and a stationary endpoint can coincide only if their Skolem positions sum to a specified even integer. The resulting graph on free triangles has fewer edges than half its vertex count. A subset-sum lemma for its connected components allows any required number of triangles to move together without collisions. Lean checks the subset-sum and reflection arguments. Python independently checks the resulting literal labelled triangles for all Skolem pairings through order nine."
+  },
+  "references": [
+    "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+    "https://doi.org/10.7146/math.scand.a-10490",
+    "https://doi.org/10.7146/math.scand.a-10624",
+    "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3754"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The reflection construction handles every pair of hub loads. Later PR #3765 covers all graphs with at most four cut vertices, including this entire case; no separate credit is requested for the overlapping theorem.",
+    "searched": [
+      "2025 AJC source paper",
+      "2026-12-02 web search",
+      "GitHub MATH-10213 PRs",
+      "prior_art.py online: partial; 429 and 404",
+      "local prior-art index absent"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3754",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3765",
+        "relation": "same_result"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3794",
+        "relation": "stronger"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Gives labels for triangle cacti with at most two cut vertices.",
+    "why_it_matters": "The reflection method handles any split of triangles between the two hubs.",
+    "honest_size": "ant",
+    "honest_size_reason": "This restricted theorem is contained in the later four-cut-vertex result in PR #3765; no separate credit is requested.",
+    "if_scaled": "Related reflection methods may help study other restricted graph families.",
+    "limits": "The general conjecture remains open. Lean checks selected lemmas, not the complete graph proof; the larger later result is a separate submission."
+  }
+}
