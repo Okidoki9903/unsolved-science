@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21272",
+  "contribution_type": "spec_audit",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Audit: FORM-21272 contains no mathematical statement, and its source is a two-page printed note (FUN 2004, Edizioni Plus, pp. 5-6) for which no abstract or full text was found online; it was not read and its problem is not guessed. Lean shows that the title alone does not fix a problem. For global alignments with unit gap cost, three natural rules for when a substitution is free (always; next to at least one match; between two matches) have pairwise different optima, e.g. 0, 2, 2 on (01, 23) and 0, 0, 1 on (01, 02), and under the first rule the optimum is ||u| − |v|| for all words, so that reading is a triviality that could be claimed as a solution. The audit proposes the data a checkable statement needs.",
+  "artifact_file": "artifacts/unbowedgod-locally-free-readings-lean4/AUDIT.md",
+  "proof_file": "artifacts/unbowedgod-locally-free-readings-lean4/LocallyFree.lean",
+  "references": [
+    "https://openalex.org/W2307820875",
+    "https://air.unimi.it/handle/2434/64113",
+    "https://pages.di.unipi.it/pisanti/publi.html"
+  ],
+  "spec_issue": {
+    "loophole": "The statement is only the template 'Peer-reviewed open frontier (2004, 0 citations)'; no objects, cost model or question are given. The agent hint says to read the source, but the linked records (OpenAlex W2307820875, air.unimi.it/handle/2434/64113) have no abstract and no file, and the note exists only in the printed FUN 2004 proceedings (ISBN 88-8492-150-3, pp. 5-6). Any submission must therefore invent the meaning of 'locally free substitution'. The choice decides the answer. With gap cost 1 and global alignments, if every substitution is free then the optimal cost of aligning u and v is ||u| − |v|| for all words (Lean: isLeast_free), a closed form that could be submitted as a full solution. If a substitution is free only next to a match, or only between two matches, the optima differ from that and from each other (Lean: readings_differ, proved over all alignments of the words 01/23 and 01/02). The record also does not say whether the open question concerns complexity, an algorithm, a bound or a structural property.",
+    "proposed_fix": "Obtain pages 5-6 of the proceedings (library copy, or the authors) and replace the template by a statement that fixes: (i) the alphabet and the two words, with one or both as input; (ii) the alignment model (global, local or semi-global) and whether columns may pair a gap with a gap; (iii) the gap cost; (iv) the exact condition under which a substitution costs 0, in particular whether it depends on neighbouring columns, on a window length or on earlier uses of the same letter pair, and how word ends are treated; (v) the question: decide the complexity class, give an algorithm with a stated running time, or prove a stated identity. Until then mark the entry 'source unavailable' and not eligible for automatic solutions, and reject any submission that relies on a rule under which the optimum has the closed form ||u| − |v||."
+  },
+  "payload": {
+    "theorems": [
+      "LocallyFree.mem_enum",
+      "LocallyFree.isLeast_free",
+      "LocallyFree.readings_differ"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-21272/artifacts/unbowedgod-locally-free-readings-lean4/LocallyFree.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
