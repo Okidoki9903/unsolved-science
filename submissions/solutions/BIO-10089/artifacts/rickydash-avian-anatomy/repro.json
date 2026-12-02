@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10089",
+  "title": "Avian lumbosacral CT anatomy with mass, phylogeny and whole-order validation",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py cache rerun",
+    "expected_runtime_minutes": 3
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 20261202,
+  "deterministic_notes": "Original source bytes, author-provided tree, lifestyle coding, held-out order blocks and 5,000 order-resampling draws are fixed.",
+  "datasets": [
+    {
+      "name": "Stanchak et al., 2020, original lumbosacral CT area data, metrics and phylogeny",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7751001.1/obaa024_supplementary_data.zip",
+      "sha256": "5a0a5f80cf6a30daf9518e4483776df4cd8ca054b45a67e8cff593dc957750ef",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "Tobias et al., AVONET v7 species traits",
+      "url": "https://api.figshare.com/v2/file/download/34480856",
+      "sha256": "eb645e83dddb40f1654a3e8d721998dbca76eff540231b7b809267c1e96f8d3e",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "a7b91b66986e500132dac4b417490c9f75f8d7cfe5d826289e81729e26f02148"
+    },
+    {
+      "path": "analysis_protocol.json",
+      "sha256": "72bdf4d02bd6f09806f44c4251c7f56dae81aad52d3294ff03cbe50b2639a59f"
+    },
+    {
+      "path": "analyze_lso.py",
+      "sha256": "13932cb3d14ec3cf2b8223ddaf5facaec60d6bd8984c8f110713bc4fee1ca6ec"
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "550df920b7866919ba761f9e601574b26a811c350bd2ee6e921b4bbf9972d927"
+    },
+    {
+      "path": "figure.png",
+      "sha256": "fb10c42f7092075401bf27f241606c407ac4c2ee55dbcfc1a5549930a8d04176"
+    },
+    {
+      "path": "plot_lso.py",
+      "sha256": "47348bec1cb729ad99a7142c12be9f8db0a7fd1e6b81b472c4f686b2acb9bb8e"
+    },
+    {
+      "path": "prepare_inputs.py",
+      "sha256": "7413717da1bf910de13299c50497c541ae868d6079d4710771f83e74e980e1f1"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "56dbb8d5bd2a56b9b34308a3b613645521cad0ba05ea1775007b7ab84a386482"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "2757731bae505934024bd9649b28204a35b0e233fb52a7ef10755fbe931489eb"
+    },
+    {
+      "path": "source_provenance.json",
+      "sha256": "8e19e16bf231189cb4f3dabc1a472917b5989ff49df5ad38d364ccc578ca1425"
+    },
+    {
+      "path": "verify_lso.py",
+      "sha256": "d52e06b4f9e875112739864f24dc03f8fece2d74c2494e84f347a5e2a9092b4d"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "specimens",
+      "value": 67,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "species",
+      "value": 44,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "orders",
+      "value": 25,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "orders_with_both_labels",
+      "value": 1,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "baseline_log_prominence_rmse",
+      "value": 0.32039265800732225,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "with_perching_log_prominence_rmse",
+      "value": 0.28521052455879253,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "baseline_log_expansion_rmse",
+      "value": 0.2874433688376286,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "with_perching_log_expansion_rmse",
+      "value": 0.28724917368047637,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "baseline_joint_standardized_rmse",
+      "value": 1.0603194752917615,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "with_perching_joint_standardized_rmse",
+      "value": 1.0048843699798182,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "conditional_joint_RMSE_gain_lower",
+      "value": -0.052517438668025565,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "conditional_joint_RMSE_gain_upper",
+      "value": 0.14505869560527682,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    }
+  ]
+}
