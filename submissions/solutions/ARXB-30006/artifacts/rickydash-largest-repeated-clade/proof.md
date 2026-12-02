@@ -16,6 +16,8 @@ The second part of Aldous and Janson's Open Problem 7 asks how large a clade can
 
 ## Counting matches at a single size
 
+A later result gives the full distribution of the maximum up to vanishing total variation error for all tree sizes in the asymptotic sequence. The approximating distribution and its two choices of finite intensities can be evaluated from the split law. [All-threshold maximum theorem and reproduction](./maximum-law.md)
+
 For a law with finite atom probabilities $p_t$, set $s_2=\sum_t p_t^2$ and $s_3=\sum_t p_t^3$. Draw $k$ independent samples and let $Y$ count pairs with the same value. The indicator for a pair has expectation $s_2$. Distinct pairs with no common sample are independent. Two distinct pairs sharing a sample have joint expectation $s_3$. Each triple of samples gives six ordered choices of overlapping pairs in the variance sum. Hence
 
 $$

@@ -18,6 +18,8 @@ The earlier result in this PR determines the leading size and a Poisson law at a
 
 ## Counting the clades removed by a single cut
 
+The subsequent all-size collision estimate removes the threshold restrictions for the maximum. The neighboring-size theorem below remains the input for coupling its upper counts. [Full distribution in total variation](./maximum-law.md)
+
 The recursive tree splits a size-$l$ vertex into ordered sides of sizes $i,l-i$ with probability $q(l,i)=l/[2H_{l-1}i(l-i)]$, where $H_r=\sum_{i=1}^r 1/i$ and $H_0=0$. Children evolve independently. Expose splits only at nodes larger than $b$. Retain the stopped nodes of sizes in $I$, writing $K_j$ for their counts. Given the exposed tree, the retained interiors are independent draws from their respective size laws, including across sizes. Write $O_j=N_j-K_j$. Every omitted size-$j$ node has a direct parent of size $j<l\le b$. The expected number of size-$j$ children of a size-$l$ parent is $2q(l,j)$, also when both children have size $j$. Exposing up to size $l$ before sampling these splits gives the exact identity
 
 $$\mathbb E O_j=\sum_{l=j+1}^b M_l\,2q(l,j).\tag{1}$$

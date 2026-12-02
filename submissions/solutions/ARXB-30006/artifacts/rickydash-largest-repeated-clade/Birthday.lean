@@ -86,3 +86,35 @@ theorem strict_atom_product :
     1000^64 * 1833^32 * 2592^16 * 3318^8 * 4027^4 * 4728^2 * 5425 * 43^64 := by decide
 
 end RepeatedClade
+
+namespace RepeatedMaximum
+
+/-- Highest occupied positive size through n. An empty set has maximum zero. -/
+def highest (marked : Nat → Bool) : Nat → Nat
+  | 0 => 0
+  | n+1 => if marked (n+1) then n+1 else highest marked n
+
+theorem extend_equal (p q : Nat → Bool) (cut length : Nat)
+    (start : highest p cut = highest q cut)
+    (agree : ∀ j, cut < j → j ≤ cut+length → p j = q j) :
+    highest p (cut+length) = highest q (cut+length) := by
+  induction length with
+  | zero => simpa using start
+  | succ n ih =>
+    have previous := ih (fun j lo hi => agree j lo (by omega))
+    have next := agree (cut+n+1) (by omega) (by omega)
+    change (if p (cut+n+1) then cut+n+1 else highest p (cut+n)) =
+      (if q (cut+n+1) then cut+n+1 else highest q (cut+n))
+    rw [next, previous]
+
+/-- Agreement strictly above an occupied common size forces equal maxima. -/
+theorem common_crossing (p q : Nat → Bool) (cut length : Nat)
+    (hp : p cut = true) (hq : q cut = true)
+    (agree : ∀ j, cut < j → j ≤ cut+length → p j = q j) :
+    highest p (cut+length) = highest q (cut+length) := by
+  apply extend_equal p q cut length _ agree
+  cases cut with
+  | zero => rfl
+  | succ n => simp [highest, hp, hq]
+
+end RepeatedMaximum

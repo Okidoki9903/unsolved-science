@@ -6,7 +6,7 @@
   "models_or_engines": [
     "Codex"
   ],
-  "summary": "Determine the leading size of the largest repeated clade and give its threshold probability through a joint Poisson law for repeats at neighboring sizes in the critical beta-splitting tree.",
+  "summary": "Approximate the entire distribution of the largest repeated clade in a critical beta-splitting tree by the maximum of independent Poisson counts with computable intensities. Total variation error vanishes over all leaf counts and all maximum-size events. The maximum also lies below an explicit correction to the known first-order center with probability tending to one.",
   "date": "2026-12-02",
   "agent": "Codex",
   "references": [
@@ -15,7 +15,8 @@
     "https://github.com/Okidoki9903/unsolved-science/pull/2311",
     "https://github.com/RickyDash/unsolved-science/commit/332fa8d7900680dacb1cb3373d87d884ae407d88",
     "https://doi.org/10.1214/aop/1176991491",
-    "https://github.com/RickyDash/unsolved-science/commit/6afa2ff6d30c5aa8e112c61033d98c3b381a2219"
+    "https://github.com/RickyDash/unsolved-science/commit/6afa2ff6d30c5aa8e112c61033d98c3b381a2219",
+    "https://github.com/RickyDash/unsolved-science/blob/0eabe491d6de804db7c316f0b37c55b09cdbec5e/submissions/solutions/ARXB-30006/artifacts/rickydash-shape-collision-rate/finite-size.md"
   ],
   "payload": {
     "question": "Open Problem 7(ii), maximum size of a repeated fringe shape in a single DTCS(n)",
@@ -37,16 +38,17 @@
       "2.38121",
       "2.38128"
     ],
-    "scope": "The threshold law is expressed through finite split recursions. A closed centering for arbitrary tree sizes is open. The asymptotic results have written proofs. The Lean certificate covers finite arithmetic and the atom gap.",
+    "scope": "Both ordering conventions, along all growing n. The Poisson intensities use finite split recursions. An explicit closed lower-order centering and a limiting fluctuation profile are open. The high-level probability arguments are written proofs.",
     "fixed_size_law": "If E[N_n(m)] sqrt(S_m) -> u in (0,infinity) for increasing m=n^o(1), the matching-pair count tends in total variation to Poisson(u^2/2). Every such u is realizable.",
     "joint_law": "For m growing, b=m+d=n^o(1), log(d+1)=o(log m) and bounded sum of intensities, the joint equal-pair count vector on [m,b] approaches independent Poisson variables in total variation. The mean at j is E[N_j]^2 S_j/2.",
-    "maximum_tail": "For |m-2 log(n)/log(1/rho)|=O((log m)^A), fixed A>=1 and bounded tail intensity Lambda, P(R_n<m)=exp(-Lambda)+o(1). Every positive limiting intensity occurs along a sequence with A=1."
+    "maximum_tail": "Uniformly over integer thresholds m, P(R_n<m)=exp(-sum_{j>=m} v_j)+o(1). More strongly, the actual maximum and the independent Poisson maximum are asymptotically equivalent in total variation. Either v_j=(E N_j)^2 S_j/2 or v_j=E[choose(N_j,2)] S_j works.",
+    "displacement": "With b=2 log(n)/L, L=log(1/rho), the L^p error is o(b^epsilon) for every finite p>=1 and epsilon>0. R_n - [b-(2/L)log b+(4/L)log log b] tends to minus infinity in probability."
   },
   "artifact_file": "artifacts/rickydash-largest-repeated-clade/proof.md",
   "proof_file": "artifacts/rickydash-largest-repeated-clade/Birthday.lean",
   "novelty": {
     "class": "new_result",
-    "claim_delta": "From the earlier leading coefficient and one-size Poisson law, the stopping-line argument controls ancestor-induced dependence, proves a product law across a growing window and gives the probability that the maximum is below a critical threshold.",
+    "claim_delta": "The earlier maximum result required bounded tail intensity and a fixed polylogarithmic window. The new crossing argument and every-size collision bound yield total variation approximation to the entire maximum, along all tree sizes and with either exact finite pair means or squared mean counts.",
     "searched": [
       "upstream_pull_requests",
       "site_claims",
@@ -59,15 +61,15 @@
     ]
   },
   "impact": {
-    "what": "The leading coefficient is about 1.548 for ordered trees and 2.381 for unordered trees. A computable intensity now gives the chance of observing no repeated clade above a specified critical threshold.",
+    "what": "The probability of any set of maximum repeated-clade sizes can be computed from one finite law with vanishing asymptotic error. At ten leaves the exact-pair-mean approximation has total variation error 0.0160 ordered and 0.0122 unordered.",
     "why_it_matters": "These constants quantify how much repeated branching structure can arise by chance in one critical beta-splitting tree.",
     "honest_size": "brick",
-    "honest_size_reason": "The work gives a model-specific first-order coefficient and a distributional statement for a published open problem.",
-    "if_scaled": "Pointwise collision asymptotics would turn the computable tail intensity into a closed centering for typical tree sizes.",
-    "limits": "The maximum law requires bounded intensity and the stated polylogarithmic neighborhood of the leading size. Its approximation error is asymptotic. Independent scientific review is pending."
+    "honest_size_reason": "This gives an unconditional computable distributional approximation for the maximum in a constituent survey problem. Its accuracy at a particular large size requires a finite error analysis.",
+    "if_scaled": "Pointwise collision equivalents could yield an elementary second-order centering and reveal a periodic fluctuation profile.",
+    "limits": "The intensities and their distribution change with n. The result gives asymptotic total variation convergence and an explicit one-sided location bound. An exact closed centering and a quantitative error bound for arbitrary finite n remain open."
   },
   "reduction": {
     "target": "Express the largest repeated clade and its threshold probabilities through independent-tree collision probabilities and mean clade counts.",
-    "argument": "The cut at the upper size leaves independent shapes. A direct-parent count bounds all omitted matching pairs. A dependency-graph Poisson bound and a critical-radius tail bound then give the law of the maximum."
+    "argument": "The cut at the upper size leaves independent shapes. A direct-parent count bounds all omitted matching pairs. A dependency-graph Poisson bound and a critical-radius tail bound then give the law of the maximum. The new pointwise collision bound selects a subpolynomial-width band containing the transition. Coupling above the last tail-intensity crossing controls all maximum events, including when the intensity at one size diverges."
   }
 }
