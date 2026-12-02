@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20211",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "summary": "Refutes a statement of Mo and Shen, Chinese Science Bulletin 46 (2001), section 2, p. 1060: for a compact Finsler manifold, the Rayleigh quotient eps(f) = int F*(df)^2 / int f^2 \"has a discrete set of critical values (eigenvalues) lambda_1 < lambda_2 < ...\". Lean 4 constructs an explicit family of smooth, strongly convex, non-reversible Randers metrics on the 2-torus, with Busemann-Hausdorff volume form dx dy, for which 1 is a critical value and every interval (1, 1+delta) contains another critical value. So the set of critical values is not discrete and cannot be listed as a strictly increasing sequence. The critical points are C^1 functions of one variable with mean value zero, critical in every C^1 direction on the torus. Filed as a reduction: the paper states this as a fact without proof and poses no numbered open question; reversible metrics, real-analytic metrics and Dirichlet problems are not covered; the passage from C^1 to H^{1,2} variations is a density argument that is not formalized; and under the weaker reading \"there is an increasing sequence of critical values\" nothing is refuted.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/unbowedgod-randers-torus-nondiscrete-spectrum/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-randers-torus-nondiscrete-spectrum/NondiscreteSpectrum.lean",
+  "reduction": {
+    "target": "Mo-Shen 2001, section 2, p. 1060: \"eps has a discrete set of critical values (eigenvalues) lambda_1 < lambda_2 < ...\"",
+    "argument": "Take F(x,y;v) = sqrt(((a+1)/2)^2 v1^2 + (a+1)^4/(16 a^3) v2^2) + ((a-1)/2) v1 on the torus, with a(x)^2 = Phi'^2 + (1/2)(Schwarzian of Phi) and Phi(x) = x + e k(x), where k(x) = exp(-1/sin x) sin(1/sin x) for sin x > 0 and 0 otherwise. The unit ball is an ellipse of area pi, so the Busemann-Hausdorff density is 1, and F*(xi,0) is xi/a for xi >= 0 and -xi for xi <= 0. For f = f(x) the Euler-Lagrange equation is p' = -lambda f with f' = a^2 p where p >= 0 and f' = p where p <= 0. On the part p <= 0 it is linear with constant coefficients. On the part p >= 0 it is explicitly solvable at lambda = 1 by sin(Phi(x)-Phi(s))/sqrt(Phi'(x)). A solution that starts rising at s closes up after one period for one value lambda = Lambda(s), except that the slope of p may jump; the jump vanishes at interior local maxima of Lambda. Near s = 0 the sign of Lambda(s) - 1 is the sign of k(s), which oscillates, so there are local maxima with Lambda > 1 accumulating at s = 0, where Lambda = 1. Lean proves every step: smoothness of k, existence and dependence of the Pruefer angle, the extremum argument, the gluing, the dual norm, the Busemann-Hausdorff density, strong convexity, and the vanishing of the derivative of eps in every C^1 direction on the torus. Closest literature: Kristaly, Shen, Yuan and Zhao (arXiv:1907.01182) treat reversible metrics and note that min-max eigenvalues need not exhaust the critical values; Binding and Rynne found extra eigenvalues in periodic half-linear and p-Laplacian problems. No earlier proof or disproof of the quoted sentence was found."
+  },
+  "references": [
+    "https://doi.org/10.1007/BF02900677",
+    "https://arxiv.org/abs/1907.01182",
+    "https://arxiv.org/abs/2604.01138",
+    "https://doi.org/10.1016/j.jde.2004.05.014",
+    "https://library.slmath.org/books/Book50/files/08Sh.pdf",
+    "https://www.maths.tcd.ie/EMIS/journals/BJGA/v20n2/B20-xi-997.pdf"
+  ]
+}
