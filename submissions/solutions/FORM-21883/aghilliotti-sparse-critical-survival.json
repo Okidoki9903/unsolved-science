@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21883",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib 4.36.0"
+  ],
+  "date": "2026-11-30",
+  "summary": "Lean proves that the survival asymptotic of printed Conjecture 1 fails under (4). A written argument gives a critical law whose survival beats every fixed inverse power along one subsequence.",
+  "proof_file": "artifacts/aghilliotti-sparse-critical-survival/Sparse.lean",
+  "payload": {
+    "source_scope": "Chen, Derrida, Hu, Lifshits and Shi, A max-type recursive model: some properties and open questions, §1, equation (4) and Conjecture 1, arXiv:1705.04787v2 pp. 3–4. The conclusion would require n² P(X_n>0) → 4 at m=2.",
+    "result": "A nonconstant law on zero and sparse high positive integers satisfies the exact critical weighted moment equality with finite moments in (4). Along a single sequence n_j, n_j^j(E[2^{X_{n_j}}]−1) ≤ 2^(1−j), so n_j^r P(X_{n_j}>0) → 0 for every fixed r. The same construction contradicts the printed moment and generating-function asymptotics under (4).",
+    "prior_work": "The original authors warned that extra integrability might be necessary. Pain and Chen–Hu–Shi formulated strengthened versions with a finite weighted third moment, and Chen–Hu–Shi give light-tail power-rate estimates. Chen–Shi's stable-system product theorem already obstructs the claimed universal generating-function constant at 2. These results are explicitly distinguished from the sparse survival construction.",
+    "verification_scope": "Sparse.lean unconditionally excludes the conjectured limit 4. It formalizes the PMF recurrence, weighted subcritical survival summability, the nonconstant critical mixture and the diagonal with explicit survival error. SOLUTION.md gives the stronger superpolynomial weighted bound and discusses later formulations with additional initial moments.",
+    "reproduce": "From the repository root run python3 tools/lean_check.py --require-compile submissions/solutions/FORM-21883/artifacts/aghilliotti-sparse-critical-survival/Sparse.lean. See the manuscript for the specific Chen–Hu–Shi hypothesis mapping and the stronger weighted result."
+  },
+  "references": [
+    "https://arxiv.org/pdf/1705.04787v2#page=4",
+    "https://doi.org/10.1007/978-981-15-0302-3_6",
+    "https://www.math.univ-toulouse.fr/~mpain/pdf/Beamer_19-06-25_DR.pdf",
+    "https://arxiv.org/pdf/2108.05610",
+    "https://arxiv.org/pdf/2306.12717v1",
+    "https://arxiv.org/pdf/2006.06140"
+  ]
+}
