@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20398",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Addresses Yoshio Okamoto's Bicriteria Minimum-Cost Spanning Tree open problem (Dagstuhl Seminar Proceedings 08431, 2008, DOI 10.4230/DagSemProc.08431.3, p. 7; tracked under umbrella catalog ID FORM-20398, where PR #1809 addresses a different edge-coloring sub-problem). Explicitly credits F. Majchrzak (Zenodo 10.5281/zenodo.24504455 / 24523144, Nov 2026), whose sharp universal bound tau(G) < (27/8)^{|E|/2} ~= 1.83712^{|E|} for multigraphs already implicitly implies an O*(1.8372^{|E|}) polynomial-space algorithm via spanning-tree enumeration (Gabow-Myers / Kapoor-Ramesh). Our main result (Theorem 1) gives a deterministic exact algorithm (exponential space) solving Bicriteria Minimum-Cost Spanning Tree (decision, witness tree, and exact constrained optimization for arbitrary real costs on any connected multigraph) in time O*(1.7765^{|E|}), breaking strictly below the sharp spanning-tree enumeration barrier sqrt(27/8) ~= 1.83712 (and below McKay's 5-regular rate 1.80984). Combines unified minimum-degree vertex branching (delta(G) <= 6) with deferred leaf and parallel-bundle choice stacks, balanced Horowitz-Sahni 2D dominance sweeps at high-degree leaves (delta(G') >= 7), and split-potential (W_1, W_2) logarithmic-tail Kirchhoff-Hadamard Measure-and-Conquer (T_1 <= 1.7437^{|E|}, T_2 <= 1.7765^{|E|}). Includes 50-digit Decimal and end-to-end stdlib-only verifier.",
+  "date": "2026-12-01",
+  "references": [
+    "https://doi.org/10.4230/DagSemProc.08431.3",
+    "https://doi.org/10.5281/zenodo.24504455",
+    "https://doi.org/10.5281/zenodo.24523144"
+  ],
+  "artifact_file": "artifacts/s66lem-okamoto-bicriteria-mst/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-okamoto-bicriteria-mst/Solution.lean",
+  "orcid": "0009-0007-1952-2772"
+}
