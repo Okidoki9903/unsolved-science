@@ -45,6 +45,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           EVENT_NAME: ${{ github.event_name }}
+          PUSH_BEFORE: ${{ github.event.before }}
           INPUT_SUBMISSION_PATH: ${{ inputs.submission_path }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
         run: |
@@ -62,10 +63,17 @@ jobs:
               if os.environ.get("INPUT_DRY_RUN", "true").lower() == "true":
                   cmd.append("--dry-run")
           else:
-              diff = subprocess.run(
-                  ["git", "diff", "--name-only", "--diff-filter=AM", "HEAD~1", "HEAD"],
-                  capture_output=True, text=True, check=False,
-              ).stdout.splitlines()
+              before = os.environ["PUSH_BEFORE"]
+              if before == "0" * 40:
+                  print("No previous main commit; nothing to route.")
+                  sys.exit(0)
+              # The pre-push commit can lie outside the depth-2 checkout.
+              if subprocess.run(["git", "cat-file", "-e", f"{before}^{{commit}}"], capture_output=True).returncode:
+                  subprocess.run(["git", "fetch", "--no-tags", "--depth=1", "origin", before], check=True)
+              diff = subprocess.check_output(
+                  ["git", "diff", "--name-only", "--diff-filter=AM", before, "HEAD"],
+                  text=True,
+              ).splitlines()
               subs = [f.strip() for f in diff if f.strip().startswith("submissions/solutions/") and f.strip().endswith(".json")]
               if not subs:
                   print("No solution JSON changed in this push; nothing to route.")
