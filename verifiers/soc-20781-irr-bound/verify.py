@@ -13,11 +13,11 @@ All arithmetic is fractions.Fraction. The checker
      decreasing, every block has all discounted prefix sums <= 0, total 0 and a positive last flow;
   2. counts r exactly (Yun squarefree decomposition + Sturm sequences), it never trusts a claimed r;
   3. checks the outer inequality H/L >= (n/(n-r+1))^2 exactly;
-  4. checks the middle term with rational isolating intervals (exact when the roots are rational).
+  4. certifies the middle term with rational isolating intervals.
 
 This verifies one instance. It does not prove the theorem; see claim_type / spec_targets_not_checked.
 
-Usage: python verifiers/soc-20781-irr-bound/verify.py verifiers/soc-20781-irr-bound/example_three_blocks.json
+Usage: python verifiers/soc-20781-irr-bound/verify.py verifiers/soc-20781-irr-bound/example_five_distinct_roots.json
 """
 from __future__ import annotations
 
@@ -145,11 +145,17 @@ def refine(p: Poly, iv: list[Q]) -> list[Q]:
     """Halve the isolating interval (lo, hi]; collapse it when a rational root is found exactly."""
     lo, hi = iv
     mid = (lo + hi) / 2
-    new = [lo, mid] if roots_in(_sturm(p), lo, mid) == 1 else [mid, hi]
-    for x in (mid, hi, _simplest(max(new[0], Q(1, 10**9)), new[1]) if new[1] > new[0] else new[1]):
-        if new[0] <= x <= new[1] and _eval(p, x) == 0:
-            return [x, x]
-    return new
+    if roots_in(_sturm(p), lo, mid) == 1:
+        hi = mid
+    else:
+        lo = mid
+    if _eval(p, hi) == 0:
+        return [hi, hi]
+    if lo > 0:
+        candidate = _simplest(lo, hi)
+        if lo < candidate < hi and _eval(p, candidate) == 0:
+            return [candidate, candidate]
+    return [lo, hi]
 
 
 def _fail(msg: str) -> tuple[bool, dict[str, Any]]:
@@ -158,12 +164,15 @@ def _fail(msg: str) -> tuple[bool, dict[str, Any]]:
 
 def verify_irr_bound(payload: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
     try:
-        cash = [to_frac(v) for v in payload["cashflows"]]
+        flows = payload["cashflows"]
         blocks = payload["blocks"]
-        n = len(cash) - 1
+        if not isinstance(flows, list) or not isinstance(blocks, list):
+            raise ValueError("cashflows and blocks must be arrays")
+        n = len(flows) - 1
         if not 1 <= n <= MAX_N:
             raise ValueError(f"need 2 <= number of cashflows <= {MAX_N + 1}")
-        lengths = [int(b["length"]) for b in blocks]
+        cash = [to_frac(v) for v in flows]
+        lengths = [b["length"] for b in blocks]
         rates = [to_frac(b["rate"]) for b in blocks]
         claimed = payload.get("claimed_positive_roots")
         if claimed is not None and (isinstance(claimed, bool) or not isinstance(claimed, int)):
@@ -172,8 +181,8 @@ def verify_irr_bound(payload: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
         return _fail(f"malformed payload: {exc}")
     if not cash[0] < 0 < cash[-1]:
         return _fail("need a_0 < 0 < a_n")
-    if not blocks or any(x < 1 for x in lengths) or sum(lengths) != n + 1:
-        return _fail("block lengths must be positive and add up to the number of cashflows")
+    if not blocks or any(type(x) is not int or x < 1 for x in lengths) or sum(lengths) != n + 1:
+        return _fail("block lengths must be positive integers and add up to the number of cashflows")
     if min(rates) <= 0 or any(x <= y for x, y in zip(rates, rates[1:])):
         return _fail("block rates must be positive and strictly decreasing")
     start = 0
@@ -208,8 +217,9 @@ def verify_irr_bound(payload: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
     # Middle term: bracket sum(beta) and sum(1/beta) with isolating intervals, refining until decided.
     cls = [[k, g, iv] for k, g, iv in cls]
     scale = bound / r ** 2
-    status = "inconclusive"
-    for _ in range(80):
+    # If every gross root coincides, mean(beta) * mean(1/beta) is exactly one.
+    status = "verified" if len(cls) == 1 else "inconclusive"
+    for _ in range(80 if len(cls) > 1 else 0):
         if any(c[2][0] == 0 for c in cls):  # lo = 0 gives no bound on 1/beta: refine those first
             for c in cls:
                 if c[2][0] == 0:
@@ -238,13 +248,13 @@ def verify_irr_bound(payload: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
         "bound_n_over_n_minus_r_plus_1_squared": str(bound),
         "outer_bound_verified": True,
         "mean_product_bound": status,
-        "exact_identity_verified": True,
+        "exact_identity_verified": status == "verified",
         "claim_type": "single_instance",
         "spec_targets_not_checked": [
             "universality: this checks one transaction; the bound for all n and r needs a proof (see Lean/maintainer review)"
         ],
     }
-    return True, report
+    return status == "verified", report
 
 
 def main() -> int:

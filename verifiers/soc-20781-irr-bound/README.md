@@ -8,7 +8,7 @@ Section 6 bound on one transaction. For cashflows `a_0 < 0 < a_n` with Cuthbert 
     H/L >= (n/(n-r+1))^2 * mean(beta) * mean(1/beta) >= (n/(n-r+1))^2
 
 ```bash
-python verifiers/soc-20781-irr-bound/verify.py verifiers/soc-20781-irr-bound/example_five_distinct_roots.json
+python tools/unsolved.py verify SOC-20781 verifiers/soc-20781-irr-bound/example_five_distinct_roots.json
 ```
 
 ## Payload
@@ -20,8 +20,9 @@ python verifiers/soc-20781-irr-bound/verify.py verifiers/soc-20781-irr-bound/exa
  "claimed_positive_roots": 5}
 ```
 
-Numbers are integers or strings (`"1/2"`); floats are rejected. `claimed_positive_roots` is optional and only
-compared with the exact count. `blocks` are consecutive; each needs a positive gross `rate`, strictly decreasing.
+Cashflows and rates accept integers or rational strings such as `"1/2"`. Each consecutive block
+has a positive integer length and a positive gross rate. Rates decrease strictly across blocks.
+The verifier compares the optional `claimed_positive_roots` field with the exact count.
 
 ## What is checked (all `fractions.Fraction`)
 
@@ -29,11 +30,11 @@ compared with the exact count. `blocks` are consecutive; each needs a positive g
    `<= 0`, total `0` and a positive last flow.
 2. `r` is computed, never trusted: Yun squarefree decomposition, then Sturm sequences on `(0, inf)`.
 3. The outer inequality `H/L >= (n/(n-r+1))^2`, exactly.
-4. The middle term with rational isolating intervals refined by bisection (exact when roots are rational).
-   `mean_product_bound` is `verified`, or `inconclusive` if 80 halvings do not decide an equality case with an
-   irrational root. A violation of the inequality fails the run.
+4. The middle term with rational isolating intervals. The report gives `mean_product_bound` as
+   `verified` when the intervals certify the inequality and `inconclusive` when the refinement
+   limit is reached without deciding it.
 
-Exit codes: 0 pass, 1 invalid or violated.
+Exit 0 certifies both bounds. Exit 1 indicates invalid input, a violated bound, or an inconclusive check.
 
 ## What is not checked
 

@@ -11,6 +11,7 @@ import subprocess
 import sys
 import unittest
 from fractions import Fraction as Q
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VDIR = ROOT / "verifiers" / "soc-20781-irr-bound"
@@ -72,6 +73,42 @@ class IrrBoundTests(unittest.TestCase):
             self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
             self.assertEqual(json.loads(out.stdout)["positive_roots_with_multiplicity"], 5)
 
+    def test_registered_cli(self) -> None:
+        example = VDIR / "example_five_equal_roots.json"
+        out = subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "unsolved.py"), "verify", "SOC-20781",
+             str(example)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertIn("Generic verifier soc-20781-irr-bound for SOC-20781:", out.stdout)
+        self.assertIn('"mean_product_bound": "verified"', out.stdout)
+
+    def test_refinement_excludes_left_endpoint(self) -> None:
+        # The interval (1, 3] contains 3/2. The root at 1 belongs to the preceding interval.
+        poly = [Q(2), Q(-5), Q(3)]
+        lo, hi = irr.refine(poly, [Q(1), Q(3)])
+        self.assertLessEqual(lo, Q(3, 2))
+        self.assertGreaterEqual(hi, Q(3, 2))
+
+    def test_unresolved_mean_product_does_not_pass(self) -> None:
+        cash, blocks, _ = FIXTURES["five distinct roots and a complex pair"]
+        with patch.object(irr, "refine", side_effect=lambda poly, interval: interval):
+            ok, report = irr.verify_irr_bound(payload(cash, blocks))
+        self.assertFalse(ok)
+        self.assertTrue(report["outer_bound_verified"])
+        self.assertFalse(report["exact_identity_verified"])
+        self.assertEqual(report["mean_product_bound"], "inconclusive")
+
+    def test_small_single_root(self) -> None:
+        rate = Q(1, 10**100)
+        lo, hi = irr.refine([Q(1), -rate], [Q(0), Q(1, 10**12)])
+        self.assertLessEqual(lo, rate)
+        self.assertGreaterEqual(hi, rate)
+        ok, report = irr.verify_irr_bound(payload([-1, rate], [(2, rate)]))
+        self.assertTrue(ok, report)
+        self.assertEqual(report["mean_product_bound"], "verified")
+
     def test_random_partitions_satisfy_the_bound(self) -> None:
         rng, seen = random.Random(20781), 0
         for _ in range(300):
@@ -91,9 +128,12 @@ class IrrBoundTests(unittest.TestCase):
             "block rate not the discount rate": payload(cash, [(2, 5), (2, 1), (2, Q(1, 4))]),
             "rates not decreasing": payload(cash, [(2, 1), (2, 5), (2, Q(1, 5))]),
             "lengths do not add up": payload(cash, [(2, 5), (2, 1), (1, Q(1, 5))]),
+            "fractional length": payload(cash, [(2.5, 5), (2, 1), (2, Q(1, 5))]),
             "a_0 not negative": payload([1] + cash[1:], blocks),
             "prefix positive": payload([-1, 5, -10, 10, -5, 1], [(6, 1)]),
             "float rate": {**payload(cash, blocks), "blocks": [{"length": 6, "rate": 1.0}]},
+            "cashflows object": {"cashflows": {"-1": 0, "2": 0},
+                                 "blocks": [{"length": 2, "rate": "2"}]},
             "missing blocks": {"cashflows": ["-1", "2"]},
         }
         for label, p in bad.items():

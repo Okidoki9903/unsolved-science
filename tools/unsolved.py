@@ -81,6 +81,7 @@ VERIFIER_MAP = {
 # the Moonlab simulator (https://github.com/tsotchke/moonlab) is an optional accelerator, never required.
 GENERIC_VERIFIERS = {
     "quantum-moonlab": ROOT / "verifiers" / "quantum-moonlab" / "verify.py",
+    "soc-20781-irr-bound": ROOT / "verifiers" / "soc-20781-irr-bound" / "verify.py",
 }
 
 
