@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import pathlib
 import re
+import shlex
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -48,6 +50,29 @@ class ExpertReviewPipelineTests(unittest.TestCase):
             overlay_entry=overlays.get(PILOT_PATH),
             online_prior_art=False,
         )
+
+    def test_machine_packet_command_checks_submission_payload(self) -> None:
+        catalog = sl.catalog()
+        cases = (
+            ("CS-0001", "darylmartis-laderman-3x3-rank23-20261129", '"rank": 23'),
+            ("CS-0001", "0jz-winograd-2x2-7m-15a", '"rank": 7'),
+            ("HLTH-0001", "jakeybakeypants-hlth-0001-m2-causal-nowcast", '"mean_wis":'),
+        )
+        for pid, slug, expected_metric in cases:
+            with self.subTest(slug=slug):
+                rel_path = f"submissions/solutions/{pid}/{slug}.json"
+                data = json.loads((ROOT / rel_path).read_text(encoding="utf-8"))
+                packet = brp.build_packet(
+                    {"submission_path": rel_path, "verification_kind": "machine"},
+                    data,
+                    catalog[pid],
+                )
+                argv = shlex.split(packet["reproduce_command"])
+                result = subprocess.run(
+                    [sys.executable, *argv[1:]], cwd=ROOT, capture_output=True, text=True,
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn(expected_metric, result.stdout)
 
     def test_pilot_packet_and_drafts_generation_and_zero_vs_one_index(self) -> None:
         pkt = self._pilot_packet()
