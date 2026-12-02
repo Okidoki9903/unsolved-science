@@ -296,6 +296,24 @@ MixMHC2pred 2.1-beta1 said best 18.6 / 27.1; NetMHCIIpan 4.3k is even more negat
 
 **Advancement shortlist remains ZERO on both sides. Qualified APL candidates: 0.**
 
+## TFold/seqnn per-register affinity results for the 26 Archila pairs — 2 December 2026 (revision 16)
+
+**HOLD remains in force.** Dot ran the released TFold/seqnn model on all 26 resolvable Archila pairs (three files attached). Smaug verified the files' internal consistency as below; Smaug did NOT re-execute TFold (no TFold/AlphaFold environment here), so the reproduction bundle is recorded as supplied, with its pinned dependencies and scripts — not as independently re-run.
+
+**Run (Dot-reported, provenance from the bundle):** TFold release commit aed5d58a43c8dbbb41693c4d932e58e5f43ec04b; official data archive MD5 b8697dd71e6bac2cda7d3855e54a36a8 matched; default released class-II seqnn ensemble (run 11, all 150 checkpoints); exact released HLA-DRA*01:01 and restricting DRB1 sequences; intact 20-mers, all 12 contiguous forward 9-mer registers scored; two scoring passes with different padding seeds returned identical values for all 312 entries. logKd is log10(Kd in nM); fold difference = 10^(second_logKd − best_logKd).
+
+**Files (Smaug-verified counts):** `HLTH-20149_seqnn_summary.csv` — 26 rows, top two cores per pair. `HLTH-20149_seqnn_all_registers.csv` — 312 rows = 26 pairs × 12 registers; every pair has exactly 12 registers. `HLTH-20149_seqnn_reproduction.zip` — RUN_NOTES.txt, archila_input.json, run_seqnn.py, verify_csv.py, run_metadata.json, plus copies of both CSVs.
+
+**The twofold question, resolved in affinity terms (Smaug-verified from the logKd values, 0 mismatches):** exactly four pairs have a runner-up register within 2× of the best predicted Kd — epitope 15 / DRB1*04:01, 1.09× (best Kd 36.1 µM); epitope 16 / DRB1*04:01, 1.12× (12.7 µM); epitope 19 / DRB1*07:01, 1.04× (11.8 µM); epitope 20 / DRB1*04:01, 1.83× (13.8 µM). All four best Kds are micromolar (weak): a close ratio is NOT evidence of strong binding, and a 2× affinity ratio is not a 2× percentile ratio. The EL percentile test remains unknown — these are model affinity estimates, not EL ranks, binding measurements, or probabilities of native register occupancy.
+
+**Cross-checks (Smaug-verified):** summary vs full array — 0 core mismatches (the summary's best/second cores are ranks 1/2 in the full array for every pair). seqnn's best core matches NetMHCIIpan's reported core on all five weak binders from revision 14 (ep 5 / DRB1*03:01 IVPNSAEER; ep 7 / DRB1*01:01 and DRB1*10:01 FYQLDAYPS; ep 8 / DRB1*10:01 YVPLGTQYT; ep 17 / DRB1*07:01 FTESQSLTL). For ep 16 / DRB1*04:01, NetMHCIIpan's core VKEAMAPKH is seqnn's second register at 1.12× (seqnn best VMGVSKVKE).
+
+**Epitope 20 coordinate note (Smaug-verified):** best core IRCEKDERF = mature 9–17, runner-up CEKDERFFS = mature 11–19, for BOTH alleles (DRB1*04:01 and DRB1*15:01). The leading signal-peptide alanine was included in the input and accounted for in the coordinates (submitted residue 1 = signal A, residue 2 = mature residue 1).
+
+**Conclusion:** the register arm is now closed as far as available predictors go — the twofold question is answered in affinity terms (four close pairs, all weak), and no predictor can supply the EL-percentile version. Further settlement needs experimental evidence: register-restricted competitors with binding measurements, register-specific tetramers, or structural evidence.
+
+**Advancement shortlist remains ZERO on both sides. Qualified APL candidates: 0.**
+
 ## What must precede an efficacy trial
 
 Lock the identity, composition, route, schedule and manufacturing specifications of one candidate. Establish evidence of recognition across the intended population, assess immediate effector-cell activation, and complete independent safety review and staged clinical safety evaluation of the combined product. Until these prerequisites are met, this is a research design. Eligibility, challenge procedures, rescue access, individual stopping rules and trial-wide pause rules require ethics approval and specialist oversight. Participants who need ongoing anti-IgE therapy for clinical care should not be asked to discontinue it to qualify.
