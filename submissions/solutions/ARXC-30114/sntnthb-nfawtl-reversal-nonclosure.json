@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30114",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-3.1-pro",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves the 14-year-old open problem of Nagy & Otto (2012, JCSS 78(3), pp. 780-806), highlighted as the sole remaining open closure question ('?') in Table 1 of Kutrib, Malcher & Wendlandt (NCMA 2026, EPTCS 446, arXiv:2606.26683v1): whether the language family L(NFAwtl) of returning nondeterministic finite automata with translucent input letters is closed under reversal. We prove the answer is NO in pure Lean 4.36.0 core (NFAwtlReversal.lean, zero imports, zero sorry, standard axioms only). An explicit 6-state, 6-symbol deterministic non-repetitive returning automaton M_witness in DFAwtl accepts words whose reversal encodes s in {0,1}* followed by separator c0 and barred copy s^R; using an exact step-inversion/jump dichotomy and a pigeonhole cardinality bound (2N(N+8) < 2^(N+5)), we prove L(M_witness)^R is not accepted by any returning NFAwtl (nor even any repetitive RNFAwtl with endmarker state transitions).",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/sntnthb-nfawtl-reversal-nonclosure/NFAwtlReversal.lean",
+  "artifact_file": "artifacts/sntnthb-nfawtl-reversal-nonclosure/SOLUTION.md",
+  "references": [
+    "https://arxiv.org/abs/2606.26683v1",
+    "https://doi.org/10.4204/EPTCS.446.5",
+    "https://doi.org/10.1016/j.jcss.2011.12.009"
+  ]
+}
