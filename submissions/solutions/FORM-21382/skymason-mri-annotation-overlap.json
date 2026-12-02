@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21382",
+  "contribution_type": "spec_audit",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3"
+  ],
+  "summary": "The three printed margins admit 57 joint annotation tables. Table 1 also mixes MRI cases and pathology-image counts. A benchmark for paired annotations needs a case-level link and a defined counting unit.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/skymason-mri-annotation-overlap/check_margins.py",
+  "spec_issue": {
+    "loophole": "Treating 2,240 lesion delineations and 56 matching histopathology cases out of 3,369 inventory entries as a joint label count silently assumes complete overlap. The margins allow both zero and 56 jointly labelled entries and every integer between. A separate unit problem is visible in Table 1: TCGA-PRAD lists 10 MRI cases and 14 pathology images, so 14 images in that row cannot establish 14 distinct MRI cases with paired reference labels.",
+    "proposed_fix": "For an inventory-only task, grade the complete interval compatible with the three margins. For an actual paired-data benchmark, define a lesion outline and a matched histopathology section, document the linking field and dataset version, count distinct eligible cases after cross-dataset deduplication, and report unmatched images. Keep validation of clinical performance as a separate outcome."
+  },
+  "references": [
+    "https://doi.org/10.1186/s41747-022-00288-8",
+    "https://www.procancer-i.eu/wp-content/uploads/2025/05/41747_2022_Article_288.pdf#page=4",
+    "https://github.com/SkyMason/unsolved-science/releases/tag/research-batch-03"
+  ]
+}
