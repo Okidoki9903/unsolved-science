@@ -24,6 +24,8 @@ A computable Poisson law based on the smallest qualifying matches has total vari
 
 For the two earlier all-pair approximations, the uniform error scale is now known. Both are within $O((\log\log n)^{-2})$, and each has error of this order along infinitely many host sizes. [Nested-pair proof](./nested-pairs.md)
 
+At $10^{12}$ leaves the ordered and unordered medians are 37 and 56. At $10^{30}$ leaves they are 100 and 152. These finite model quantiles use only child-shape calculations through threshold 174. [Limiting occupation law and 20 quantile certificates](./occupation-poisson.md)
+
 ## Counting matches at a single size
 
 A later result gives the full distribution of the maximum up to vanishing total variation error for all tree sizes in the asymptotic sequence. The approximating distribution and its two choices of finite intensities can be evaluated from the split law. [All-threshold maximum theorem and reproduction](./maximum-law.md)

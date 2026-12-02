@@ -8,6 +8,8 @@ The bound covers every event in the maximum, including nonconsecutive sets of si
 
 Aldous and Janson ask how large a clade can occur twice in one tree. Brandenberger, Chin and Mossel proved logarithmic order and estimates for the counts and probabilities of individual shapes. The two earlier Poisson approximations used all matching pairs at each unrestricted size. Here each threshold uses only the smallest clades reaching it. The resulting counts are nested, and their independent-Poisson approximation has an algebraic whole-distribution error rate. Related work by Kortchemski and Vetter treats rare local patterns and clustering in conditioned Bienaymé trees. Our statistic matches two random shapes at distant locations in a critical beta-splitting tree. [Original problem, §4.6](https://arxiv.org/html/2303.02529v3#S4.SS6) · [Extremal shapes and clade counts](https://arxiv.org/html/2609.24973v1#S3) · [Earlier maximum law](./maximum-law.md) · [Kortchemski and Vetter](https://arxiv.org/abs/2607.22291)
 
+The limiting occupation formula removes all host-size recursions and retains the polynomial rate. [Formula and large finite quantiles](./occupation-poisson.md)
+
 ## A probability law from the threshold counts
 
 Fix an integer $m\ge2$. A clade is minimal at $m$ when it has at least $m$ leaves and both children have fewer than $m$. Such clades form an antichain. Let $W_m$ count unordered pairs of distinct minimal clades with the same shape, and let $\mu_m=\mathbb E W_m$. In either shape convention the exact threshold identity is $\{R_n\ge m\}=\{W_m>0\}$. [Proof of the threshold identity](./finite-maximum.md)

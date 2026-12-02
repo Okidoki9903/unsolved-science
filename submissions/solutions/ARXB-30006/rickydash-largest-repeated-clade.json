@@ -6,7 +6,7 @@
   "models_or_engines": [
     "Codex"
   ],
-  "summary": "For the largest repeated clade in critical beta-splitting trees, both unrestricted-pair Poisson maxima have total variation error O(1/(log log n)^2) with a matching lower bound on a subsequence. Counting only threshold-minimal matches gives O(n^(-7/10)). Both results cover ordered and unordered trees.",
+  "summary": "In a critical beta-splitting tree the largest repeated clade has ordered and unordered medians 37 and 56 at 10^12 leaves, and 100 and 152 at 10^30 leaves. Twenty finite quantiles are certified. A computable law using only child shapes below each threshold has total variation error O(n^(-7/10)).",
   "date": "2026-12-02",
   "agent": "Codex",
   "references": [
@@ -21,7 +21,9 @@
     "https://doi.org/10.1090/S0002-9939-1967-0211424-0",
     "https://arxiv.org/abs/1103.1805",
     "https://arxiv.org/abs/2607.22291",
-    "https://github.com/RickyDash/unsolved-science/blob/edbce270638270c83abc921a633d77ca8c87e9a2/submissions/solutions/ARXB-30006/artifacts/rickydash-most-likely-unordered/proof.md"
+    "https://github.com/RickyDash/unsolved-science/blob/edbce270638270c83abc921a633d77ca8c87e9a2/submissions/solutions/ARXB-30006/artifacts/rickydash-most-likely-unordered/proof.md",
+    "https://doi.org/10.1214/24-ECP645",
+    "https://arxiv.org/html/2505.24821v3#S1"
   ],
   "payload": {
     "question": "Open Problem 7(ii), maximum size of a repeated fringe shape in a single DTCS(n)",
@@ -161,13 +163,55 @@
       "proof": "artifacts/rickydash-largest-repeated-clade/nested-pairs.md",
       "finite_pathwise_identities": 34028,
       "enumerated_trees": 8749
+    },
+    "limiting_occupation_maximum": {
+      "formula": "P(X<m)=exp(-n^2 A_m) on feasible interior thresholds, where A_m=sum phi_j^2 a_(j,2)/2 and phi_j is the limiting expected clade count per host leaf.",
+      "full_tv_error": "O(n^(-7/10)), ordered and unordered",
+      "true_quantile_levels": [
+        "1/2",
+        "9/10",
+        "19/20",
+        "99/100",
+        "999/1000"
+      ],
+      "ordered_10_to_12": [
+        37,
+        39,
+        39,
+        41,
+        42
+      ],
+      "unordered_10_to_12": [
+        56,
+        58,
+        59,
+        61,
+        64
+      ],
+      "ordered_10_to_30": [
+        100,
+        101,
+        102,
+        103,
+        105
+      ],
+      "unordered_10_to_30": [
+        152,
+        154,
+        155,
+        157,
+        160
+      ],
+      "certified_true_quantiles": 20,
+      "largest_threshold_evaluated": 174,
+      "proof": "artifacts/rickydash-largest-repeated-clade/occupation-poisson.md"
     }
   },
   "artifact_file": "artifacts/rickydash-largest-repeated-clade/proof.md",
   "proof_file": "artifacts/rickydash-largest-repeated-clade/Birthday.lean",
   "novelty": {
     "class": "new_result",
-    "claim_delta": "Split matching parent pairs by largest child size to identify the exact thinning from the unrestricted Poisson process. Prove an inverse-square-log-log TV upper rate and a matching lower bound on an explicit family of host sizes.",
+    "claim_delta": "Replace all host-specific factorial pair counts by limiting occupations. The resulting maximum keeps the polynomial total variation rate. Bound finite count and thinned-pair moments explicitly to certify twenty true-model quantiles at two very large hosts.",
     "searched": [
       "upstream_pull_requests",
       "site_claims",
@@ -180,15 +224,15 @@
     ]
   },
   "impact": {
-    "what": "Nested matches explain the slowest possible uniform scale of the two old approximations. Their error is O(1/(log log n)^2), and this order is attained along a subsequence. Counting only terminal matches permits polynomial accuracy.",
+    "what": "The medians are 37 ordered and 56 unordered at 10^12 leaves, and 100 and 152 at 10^30 leaves. Two independent programs verify all 20 selected true quantiles for these hosts using threshold calculations only.",
     "why_it_matters": "These constants quantify how much repeated branching structure can arise by chance in one critical beta-splitting tree.",
     "honest_size": "brick",
     "honest_size_reason": "This supplies an unconditional finite distributional reduction and two independent calculations of its accuracy at specified hosts for one constituent question in the survey.",
     "if_scaled": "Pointwise collision equivalents could yield an elementary second-order centering and reveal a periodic fluctuation profile.",
-    "limits": "The lower bound is subsequential. The leading constant, a uniform numerical onset and the second-order centering remain open. Lean covers finite pair identities. The stochastic proofs are for human review under this tree model."
+    "limits": "The ten million-leaf forecast quantiles lack true-model certificates from these bounds. Asymptotic constants and a closed second-order centering remain open. The stochastic arguments await human mathematical review."
   },
   "reduction": {
     "target": "Express the largest repeated clade and its threshold probabilities through independent-tree collision probabilities and mean clade counts.",
-    "argument": "The cut at the upper size leaves independent shapes. A direct-parent count bounds all omitted matching pairs. A dependency-graph Poisson bound and a critical-radius tail bound then give the law of the maximum. The new pointwise collision bound selects a subpolynomial-width band containing the transition. Coupling above the last tail-intensity crossing controls all maximum events, including when the intensity at one size diverges. For an exact finite law, descend within any two equal clades to matching threshold-minimal descendants. Conditional on their disjoint terminal positions, the collision-free probability is a product of elementary symmetric polynomials. For large finite hosts, the expected number of minimal matches and an upper bound for its second binomial moment follow from single-size factorial counts, three- and four-node matches and a covariance bound for disjoint placements. A conditional Poisson zero-event bound and a variance-controlled mixture estimate resolve the last large-host median. For both independent Poisson maxima, a geometric collision bound controls the omitted intensities. Optimizing guaranteed mass differences over unions of intervals and charging the reference mass of the two outer tails gives bounds for the entire law. The count of minimal matching pairs is pathwise decreasing under an injective choice of descendants. Its mean supplies a Poisson maximum. Localizing the finite conditional error bound and using the maximal shape probability gives a polynomial total variation rate. Counting each equal parent pair by largest child size identifies the nonnegative intensity removed from the unrestricted process. A Poisson coupling proves a quantitative upper rate and single threshold events along a tuned host sequence give the matching lower rate."
+    "argument": "The cut at the upper size leaves independent shapes. A direct-parent count bounds all omitted matching pairs. A dependency-graph Poisson bound and a critical-radius tail bound then give the law of the maximum. The new pointwise collision bound selects a subpolynomial-width band containing the transition. Coupling above the last tail-intensity crossing controls all maximum events, including when the intensity at one size diverges. For an exact finite law, descend within any two equal clades to matching threshold-minimal descendants. Conditional on their disjoint terminal positions, the collision-free probability is a product of elementary symmetric polynomials. For large finite hosts, the expected number of minimal matches and an upper bound for its second binomial moment follow from single-size factorial counts, three- and four-node matches and a covariance bound for disjoint placements. A conditional Poisson zero-event bound and a variance-controlled mixture estimate resolve the last large-host median. For both independent Poisson maxima, a geometric collision bound controls the omitted intensities. Optimizing guaranteed mass differences over unions of intervals and charging the reference mass of the two outer tails gives bounds for the entire law. The count of minimal matching pairs is pathwise decreasing under an injective choice of descendants. Its mean supplies a Poisson maximum. Localizing the finite conditional error bound and using the maximal shape probability gives a polynomial total variation rate. Counting each equal parent pair by largest child size identifies the nonnegative intensity removed from the unrestricted process. A Poisson coupling proves a quantitative upper rate and single threshold events along a tuned host sequence give the matching lower rate. Uniform bounds on the mean residual and the variance allow host-specific factorial counts to be replaced by limiting occupation rates. A conditional fourth-moment estimate yields true quantile certificates without enumerating the host."
   }
 }
