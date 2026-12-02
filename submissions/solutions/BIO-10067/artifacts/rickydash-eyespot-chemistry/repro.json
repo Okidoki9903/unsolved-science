@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10067",
+  "title": "What does the Tully monster\u2019s eye chemistry distinguish?",
+  "entrypoint": {
+    "script": "analyze.py",
+    "command": "python fetch.py data && OPENBLAS_NUM_THREADS=1 python analyze.py data replay && python check_certificates.py data/original.xlsx replay/exact-element-certificates.json && python plot.py data/original.xlsx replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "No sampling. Exact rational verification for the nominal elemental bounds. The floating-point spectrum fits integrate piecewise linear data on a fixed energy domain. PDF tick and path measurements are pinned to exact editions.",
+  "datasets": [
+    {
+      "name": "original.xlsx",
+      "url": "https://zenodo.org/api/records/5022405/files/Raw%20data%20for%20Rogers%20et%20al..xlsx/content",
+      "sha256": "2fad93147815e48e35e1cf674e167ff642079b881cd77f348925d650bf73a236",
+      "version": "Dryad 2019-10-10",
+      "license": "CC0"
+    },
+    {
+      "name": "paper.pdf",
+      "url": "https://mariamcnamara.wordpress.com/wp-content/uploads/2021/07/467ca-rogers_et_al_2019_proc_b_tullimonstrum.pdf",
+      "sha256": "1d0da5b4d0239adfd157fad8ceee30b8071b55f8f47e1228be12cd109940b44d",
+      "version": "Rogers et al. 2019, Figure 4c, author deposit",
+      "license": "Copyright the authors, published by the Royal Society. Publicly accessible PDF."
+    },
+    {
+      "name": "osti.pdf",
+      "url": "https://www.osti.gov/servlets/purl/1604749",
+      "sha256": "e021eb4f48fd6c238da91a394ac8530fd7a3052429023e3274fa31af5459e601",
+      "version": "Rogers et al. 2019, Figure 4c, OSTI 1604749",
+      "license": "Copyright the authors, published by the Royal Society. Publicly accessible PDF."
+    }
+  ],
+  "files": [
+    {
+      "path": "MixtureBounds.lean",
+      "sha256": "38426d6bf906534f0f0a17868f4d931cefcb2f5a7acf79a81a31ce5cfeb642af"
+    },
+    {
+      "path": "README.md",
+      "sha256": "438837e7de51f8c39ec634cb589aee0128ade1022a14176b3f60f1f3da8b00e6"
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "11ab34a63243b389336a2fb862bbf772a6d728f51f7bf1717cd2eceefddcc05d"
+    },
+    {
+      "path": "check_certificates.py",
+      "sha256": "07c97c7634a4dd0005963fc772d47f254b547b48bb06b144ee7bb2fa91004cc3"
+    },
+    {
+      "path": "element_mixtures.py",
+      "sha256": "cd6c6a9473614abb31d9abecb7acf2c5755bbb9616e7862ce793a488b5f66026"
+    },
+    {
+      "path": "fetch.py",
+      "sha256": "c18571fa5d5613065093d68a27e65fdfbcc4eee872c7cbf35e19231aa5b2f163"
+    },
+    {
+      "path": "figure4.py",
+      "sha256": "9592af71d054363499e8f5a29f342906691eeb17b720e6c22f9f9f602eea9914"
+    },
+    {
+      "path": "plot.py",
+      "sha256": "848bb72abe22d52f517e676f8681593adc5e468eb96c55b1b2b9fc3cfeb05668"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "7039e0956b0ff254ae853cb17fc99458f7f7fb515ffa2336cb617c46c1ce0299"
+    },
+    {
+      "path": "results/element-mixture-fits.csv",
+      "sha256": "277ff86ec7ca3a7b843ae9976e1f31ab0371d9c4bcb21ccf1aa43c6ec8388e28"
+    },
+    {
+      "path": "results/exact-element-certificates.json",
+      "sha256": "065edcb5adf847d9201279b7449b13cfd155c5fdac59de1051f3a6f9685619c1"
+    },
+    {
+      "path": "results/figure-registration.json",
+      "sha256": "a29aed57fe2e15737916b857f3abcfcf1c1278e81c3d13628b51ce2a09a65755"
+    },
+    {
+      "path": "results/fossil-eye-chemistry.png",
+      "sha256": "34e229999923429019a0607902d290bf89bdbd1a71e923da1237cdfc99fbd941"
+    },
+    {
+      "path": "results/held-out-spectra.csv",
+      "sha256": "5df91d974b37cb752a7e3f4b8563752713afdbb7710b0775912cc3fa7a524425"
+    },
+    {
+      "path": "results/regional-element-measurements.csv",
+      "sha256": "a753291a105dd789a106e5d07560d8898dba5bc2f2dc84290dc213e58ce6de27"
+    },
+    {
+      "path": "results/spectral-comparisons.json",
+      "sha256": "e5835311fc713bc6b2c553fdf030188ef8a13e3038853eab8a727a692164a910"
+    },
+    {
+      "path": "source-files.json",
+      "sha256": "a87e6c0eaf62160faeed27ac4356bc6e960b2196401a8befdcc1f6d83bd01324"
+    },
+    {
+      "path": "sources.py",
+      "sha256": "296310fb00bf729b29810c346d0d83f82ef0c4f096524c578e240041db5884c1"
+    },
+    {
+      "path": "spectra.py",
+      "sha256": "aa4a0ec91b127ee00350a8b8d61059039a0d4859c83d7164201784f8c68c9cd0"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Arrow tip energy in author PDF",
+      "value": 8983.720706044403,
+      "output_file": "results/figure-registration.json"
+    },
+    {
+      "metric": "Arrow tip energy in OSTI PDF",
+      "value": 8983.7027042867,
+      "output_file": "results/figure-registration.json"
+    },
+    {
+      "metric": "Reconstructed fossil primary peak energy",
+      "value": 8994.3882,
+      "output_file": "results/figure-registration.json"
+    },
+    {
+      "metric": "Full near-edge vertebrate RMS distance",
+      "value": 0.07698096136906865,
+      "output_file": "results/spectral-comparisons.json"
+    },
+    {
+      "metric": "Full near-edge cephalopod RMS distance",
+      "value": 0.18360245678359777,
+      "output_file": "results/spectral-comparisons.json"
+    },
+    {
+      "metric": "Sharp nominal elemental bounds validated by matched primal and dual fractions",
+      "value": 36,
+      "output_file": "results/exact-element-certificates.json"
+    }
+  ]
+}
