@@ -31,7 +31,7 @@ class Capture:
             raise ValueError("incomplete emission")
 
 
-def score(rows, e, parents, sites=()):
+def score(rows, e, parents, sites=(), vertex_sites=()):
     n = len(rows)
     k = len(parents)
     hooked = int(e in (-1, 2))
@@ -68,7 +68,11 @@ def score(rows, e, parents, sites=()):
 
     # In emission order, the two transitions are the last two rows of the snake.
     first, last = rows[n-k-2:n-k]
-    snake = [first, *rows[:n-k-2], last]
+    scaffold = [first, *rows[:n-k-2], last]
+    m = (n-e)//4
+    g_start = 1+2*m+int(e!=-1)+int(e==-1 and m%3==1)
+    pendants = {g_start+j for j in vertex_sites}
+    snake = [row for pos,row in enumerate(scaffold) if pos not in pendants]
     owners = defaultdict(list)
     for i, row in enumerate(snake):
         for v in row:
@@ -85,18 +89,30 @@ def score(rows, e, parents, sites=()):
     roots = [first[1], last[1]]
     if owners[roots[0]]!=[0] or owners[roots[1]]!=[len(snake)-1]:
         raise ValueError("a decoration is not at a private end vertex")
-    m = (n-e)//4
-    g_start = 1+2*m+int(e!=-1)+int(e==-1 and m%3==1)
+    seen = set(owners)
     for j in sites:
         position = g_start+j
-        row = snake[position]
-        private = [v for v in row if owners[v]==[position]]
-        if len(private)!=1:
-            raise ValueError("internal site has no unique private vertex")
-        roots.extend(private)
+        row = scaffold[position]
+        spine_pos = position-sum(p<position for p in pendants)
+        if position in pendants:
+            joint, = set(snake[spine_pos-1]).intersection(snake[spine_pos])
+            if joint not in row or set(row).intersection(seen)!={joint}:
+                raise ValueError("pendant is on a different shared vertex")
+            children = set(row)-{joint}
+            seen.update(children)
+            # The continuation may use either of the two private children.
+            attached = [child for child in children if any(
+                block[0]==child for block in rows[n-k:])]
+            if len(attached)>1:
+                raise ValueError("both children of the pendant carry a continuation")
+            roots.append(attached[0] if attached else min(children))
+        else:
+            private = [v for v in row if owners[v]==[spine_pos]]
+            if len(private)!=1:
+                raise ValueError("internal site has no unique private vertex")
+            roots.extend(private)
 
     named = roots[:]
-    seen = set(owners)
     for parent, (joint, low_or_upper, upper_or_low) in zip(parents, rows[n-k:], strict=True):
         if joint != named[parent] or low_or_upper in seen or upper_or_low in seen:
             raise ValueError("wrong attachment or reused decoration child")

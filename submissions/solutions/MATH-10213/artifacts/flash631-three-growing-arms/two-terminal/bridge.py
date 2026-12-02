@@ -2,6 +2,7 @@
 from pathlib import Path
 from runpy import run_path
 from collections import Counter
+from bisect import bisect_left
 
 
 shared = run_path(str(Path(__file__).resolve().parents[1]/"terminal"/"check.py"))
@@ -82,12 +83,15 @@ def choose_grafts(m, e, parents, roots, width, gamma, rho, reserve, forbidden, c
     return distances,out,modes
 
 
-def build(m, e, parents, choose=None, *, sites=()):
+def build(m, e, parents, choose=None, *, sites=(), vertex_sites=()):
     """End roots are 0 and 1. Interior roots follow in the specified site order."""
     k = len(parents)
     host_count = 2+len(sites)
     if (e not in (-1,0,1,2) or k < 1 or m < max(432,72*(k+2)+24*len(sites))
-        or len(sites)>k or tuple(sites)!=tuple(sorted(set(sites)))
+        or tuple(sites)!=tuple(sorted(set(sites)))
+        or tuple(vertex_sites)!=tuple(sorted(set(vertex_sites)))
+        or not set(vertex_sites)<=set(sites) or any(j%2 for j in vertex_sites)
+        or vertex_sites and any(v-u<2 for u,v in zip(sites,sites[1:]))
         or any(not (m+3)//4<=j<=m//2 for j in sites)
         or any(not 0 <= p < host_count+2*i for i,p in enumerate(parents))):
         raise ValueError("input outside two-root family")
@@ -103,14 +107,19 @@ def build(m, e, parents, choose=None, *, sites=()):
         ell,left0,W0,gamma,rho = 2*m-3,m+1+b,6*m+1,3,8*m+1
     else:
         ell,left0,W0,gamma,rho = 2*m-3+e,m,6*m+2+2*e,3,8*m+3*e+2
-    U = left0+(ell+1)//2-1
+    flipped = len(vertex_sites)%2
+    U = left0+(ell+1-flipped)//2-1
     end_tip = U+gamma
     h1 = 2*((7 if sites else 5)*m//16)
+    if flipped:
+        h1 = 7*m//8
+        h1 -= (h1-1)%2
     if e == -1:
         h1 = 3*m//4
-        h1 -= (h1-2*(b+1))%6
+        residue = next(j for j in range(6) if j%2==flipped and (j+b+1+flipped)%3==0)
+        h1 -= (h1-residue)%6
     h2 = (15 if sites else 13)*m//16
-    h2 -= (h2-1)%2
+    h2 -= (h2-1+flipped)%2
     special1,special2 = base+h1,base+h2
     p1,q1 = pair(m,e,special1)
     p2,q2 = pair(m,e,special2)
@@ -133,7 +142,7 @@ def build(m, e, parents, choose=None, *, sites=()):
         if reserve:
             unavailable.update(v+h for v in forbidden for h in (-1,0))
         chi = b if e==-1 else beta+2 if e==2 else 2*e-1
-        additions = [5*m+chi-3*j//2 for j in sites]
+        additions = [5*m+chi-3*j//2-(j%2)*(bisect_left(vertex_sites,j)%2) for j in sites]
         if any(u in unavailable for u in additions):
             raise ValueError("end-marker separation invariant failed")
         roots.extend(additions)
@@ -153,7 +162,8 @@ def build(m, e, parents, choose=None, *, sites=()):
             continue
         p,q = pair(m,e,index)
         width,gap = n+q,q-p
-        move_right = bool(i%2) != (e == -1)
+        local_flip = bisect_left(vertex_sites,index-base)%2
+        move_right = (bool(i%2) != (e == -1)) != bool(local_flip)
         if i:
             if b and i == F:
                 pz,qz = pair(m,e,n-1)
@@ -177,6 +187,10 @@ def build(m, e, parents, choose=None, *, sites=()):
             tip = lo
             if tip != roots[site_ids[index]]:
                 raise ValueError("incorrect interior site formula")
+        elif flipped and b and index-base==(2*m+1)//3:
+            tip = lo
+            if tip!=4*m:
+                raise ValueError("O'Keefe unit repair")
         elif index == base+ell:
             tip = lo
             if tip != end_tip or left != U:

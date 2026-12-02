@@ -8,6 +8,7 @@ At ordinary orders the distinct edge differences are 1 through 3n. At hooked ord
 
 * **Fixed branching patterns.** Record which branching points are triangles and which are shared vertices, suppress the intervening chains, and fix the resulting tree. If it has \(E\ge2\) segments, the lower limiting fraction of its unlabelled subdivisions with the required labeling is at least \(E/288^{E-1}\) in each order residue. A further count includes subdivisions with two long segments separated by any number of degree-three branching triangles. It gives a positive fraction even when the longest segment is at most five eighths of the total added length. [Several long segments](two-terminal/VOLUME.md) The qualifying family can have all segments growing proportionally to the order. [Counting argument and definition of the denominator](two-terminal/README.md#dominant-segments-on-a-fixed-skeleton)
 * **Both ends and selected interior sites.** Put arbitrary rooted pieces at the ends and at any subset of an interval of interior triangles, including consecutive sites. For K added triangles at s active interior sites the sufficient bound is m ≥ max{432, 72(K+2)+24s}. The same difference partition works for every allowed location and every attached shape at that order. The proof counts inequivalent labelings on each fixed graph as well as different unlabelled graphs. [Simultaneous attachment theorem](two-terminal/MIXED.md)
+* **Branches at shared vertices.** Two consecutive triangles on the connecting path can share a vertex with an offshoot triangle. Its free tip can carry any rooted triangular cactus. Such junctions can occur together with branches at private triangle vertices under the spacing and parity conditions in the proof. For three chains meeting at one vertex, the resulting lower limiting fraction is 37/27648 in each residue. [Shared-vertex proof and subdivision count](two-terminal/VERTEX.md) · [Independent graph checks](two-terminal/junction-replay.json)
 * **Three growing arms.** Suppose three chains meet the three different vertices of a central triangle. A more economical choice of rows gives explicit labelings for a family whose fraction among all such shapes tends to 1/36, in each order residue. A subfamily with all three arms growing proportionally already has limiting fraction 11/1152, using the same denominator. For example, the ordinary construction at order 2,400 gives arms of 1,401, 972 and 26 triangles. [Ordinary orders](ordinary/README.md) · [Orders two modulo four](two/README.md) · [Orders three modulo four](third/README.md)
 
 ## Construction
@@ -25,6 +26,7 @@ Each Python checker uses the standard library and runs on one processor. From th
 ```text
 python -I -B -O two-terminal/audit.py
 python -I -B -O two-terminal/mixed_audit.py
+python -I -B -O two-terminal/junction_audit.py
 python -I -B -O two-terminal/count_audit.py
 python -I -B -O terminal/check.py
 python -I -B -O rooted/check.py
