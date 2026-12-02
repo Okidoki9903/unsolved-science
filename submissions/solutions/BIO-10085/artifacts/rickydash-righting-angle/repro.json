@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10085",
+  "title": "Held-out predictions for monarch vertical righting postures",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py cache rerun",
+    "expected_runtime_minutes": 2
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 10085,
+  "deterministic_notes": "Leave one butterfly out of the northern reference; use 100,000 whole-animal bootstrap draws with fixed seeds and verify the primary intervals using separate circular arithmetic.",
+  "datasets": [
+    {
+      "name": "Shively-Moore, Matter and Guerra, original magnetic orientation workbook",
+      "url": "https://scholar.uc.edu/downloads/44558g16s?locale=en",
+      "sha256": "ad035502429ff44f4f52957c0b2ea904b695adae295d8531b72740d88b6b547c",
+      "license": "Open Data Commons Attribution License (ODC-By)"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "6b3a686e43638ebc53bb5939e2005002e6bdd5af4f8ea61d723d264f03a6a72c"
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "0dfc59f17492a1c10b35e36c9b26640f7b097390b89e8a7e043ee0d118bd07aa"
+    },
+    {
+      "path": "code/analyze.py",
+      "sha256": "9512fe469a56d5beccb50948010042499f9f1f87f561e6fcd52ebea2aa9e90a5"
+    },
+    {
+      "path": "code/download_and_extract.py",
+      "sha256": "2af3c031cbb4e27f337c2bac2fc22b7cd089b4a2b56c3a036004bc0cad095835"
+    },
+    {
+      "path": "code/verify.py",
+      "sha256": "7a0e9a9c85b4c116a8a6675cd0c42088ce464c47dd72e76bea2412fba73e2783"
+    },
+    {
+      "path": "orientation_comparison.png",
+      "sha256": "47c7afdb6e36ff56f81344f384dc5be0379d5c1e74e8dbb7bc91aa6bdec31ebe"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "c3204f14be91e1da0bb90c7fa78423578437c132ed85df70dc135dea621797bd"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "7b849b999351360dd1807edbc9e51e013b9bdc785abc3f9bf0542d8b823c15c4"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "c7c8b3029032a95355d73370bf43e70795efabd28f869aaa276ecd988e8c3597"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "initial_observations",
+      "value": 27,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "complete_records",
+      "value": 23,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "followups",
+      "value": 14,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "persistence_mae_deg",
+      "value": 28.53972249158412,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "reflection_mae_deg",
+      "value": 39.53655059104258,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "upright_mae_deg",
+      "value": 29.0,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "reflection_minus_persistence",
+      "value": 10.996828099458448,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "upright_minus_persistence",
+      "value": 0.4602775084158755,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "complete_reflection_minus_persistence",
+      "value": 8.87297248739495,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "cold_difference",
+      "value": 0.3405878523608871,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    }
+  ]
+}

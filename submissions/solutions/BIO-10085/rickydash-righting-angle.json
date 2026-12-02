@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10085",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "Across 27 monarchs, a held-out animal’s vertical posture was closer to the other animals’ northern-field reference than to its reflection across upright (28.54° vs 39.54° mean circular error). Upright alone reached 29.00°. In the 23 complete records, the reflection contrast was uncertain. The results delimit what this laboratory posture assay can distinguish about migration.",
+  "reduction": {
+    "target": "Evaluate the behavioral signatures of persistent versus opposite lateral orientation after a simulated overshoot and determine how much the upright righting response explains.",
+    "argument": "Use leave-one-butterfly-out circular predictions and a fixed upright reference. Quantify paired uncertainty by whole-animal resampling, removing each held-out identity from its reference, and repeat in all complete records. Reflection leaves the source V-test about upright unchanged. The source’s fixed condition order, unequal follow-up and vertical posture measurement limit inferences about orientation during free migration."
+  },
+  "proof_file": "artifacts/rickydash-righting-angle/repro.json",
+  "references": [
+    "https://doi.org/10.1371/journal.pone.0328737",
+    "https://doi.org/10.7945/1qbt-dm02",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2824"
+  ]
+}
