@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20438",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy",
+    "h5py"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "In ten held-out walkers, interpolating reference motion across adjacent inclines reduced ankle RMSE from 5.437° to 4.262° and knee RMSE from 8.688° to 6.402° on withheld ±5° grades. Improvement occurred in nine and eight participants, respectively. Holm-adjusted sign-flip probabilities were 0.0586. Extrapolated knee error at ±10° rose to 8.126° compared with 6.784° when the target incline was available in other walkers.",
+  "reduction": {
+    "target": "Measure how accurately a leg-motion reference transfers to both an unseen walker and an unseen grade, an input to lower-limb assistive-device research.",
+    "argument": "Withhold every stride of one person and the target grade from the linear reference training data. At the middle speed available for both legs of all ten walkers, compare against a level reference, a same-grade reference, an opposite-grade control and sparse references. Primary interpolation improves mean held-out errors; sparse adjacent-grade references retain the gain using fewer total source strides at the cost of sampling more grades. Extrapolation shows a knee error gap to a same-grade reference. Whole-participant comparisons and the original 300,000 source values are checked independently. The endpoint is offline kinematic reference error in healthy walking. Device control, recovery and clinical outcomes remain open."
+  },
+  "proof_file": "artifacts/rickydash-incline-reference/repro.json",
+  "references": [
+    "https://doi.org/10.1038/s41597-021-01057-9",
+    "https://doi.org/10.6084/m9.figshare.14558184.v1",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3546"
+  ]
+}
