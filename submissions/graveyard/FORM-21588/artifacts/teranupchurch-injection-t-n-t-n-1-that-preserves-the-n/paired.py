@@ -7,7 +7,6 @@ from rooks import valid
 def hook_states(R,M,d):
     # all hook additions of weight d compatible with a core with rows R (>=2) and cols M (>=2)
     out=[]
-    if d==0: out.append(())
     if d==1: out.append(((1,1),))
     for x in [0]+list(range(2,d+1)):
         y=d-x
