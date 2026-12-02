@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30001",
+  "contribution_type": "spec_audit",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "The entry is a cut-off abstract of a multi-discipline research agenda with no conjecture and no acceptance criterion. Its most definite problem, the 'full set of four voting security properties' of Section 2.4, is ill-posed, with Lean 4 witnesses. (1) Literal coercion-resistance ('unable to prove to anyone how they voted') is impossible for token-weighted votes with a holder of more than half the tokens: every correct, publicly verifiable scheme proves that holder's vote, because the outcome reveals it. (2) The stated consequence ('as a result, coercion, which encompasses voter bribery, should be infeasible') is false: the ideal scheme that publishes only the outcome of a majority vote proves nobody's vote, yet a promise conditioned on the public outcome makes 'yes' weakly dominant for every opponent and the proposal passes. A submission could thus present a one-line impossibility, or a scheme that meets the definition and misses the goal. No problem of the paper is claimed solved.",
+  "artifact_file": "artifacts/unbowedgod-coercion-resistance-audit-lean4/AUDIT.md",
+  "proof_file": "artifacts/unbowedgod-coercion-resistance-audit-lean4/CoercionAudit.lean",
+  "spec_issue": {
+    "loophole": "The statement is a truncated abstract; arXiv:2310.19201v2 is an agenda of open-ended questions from computer science, economics, ethics, law, organizational and political science, while the verification field demands a formal proof or exact verification. The item closest to a formal problem is 'a practical realization of the full set of four voting security properties' (Section 2.4), where coercion-resistance reads: 'Voters should be unable to prove to anyone how they voted. As a result, coercion, which encompasses voter bribery [...], should be infeasible.' (1) Read literally it cannot be realized for token-weighted votes: if a holder has more than half of the tokens, every execution of every scheme from whose public transcript the correct outcome can be read proves how that holder voted (CoercionAudit.majority_holder_exposed), whatever the cryptography; a holder with a veto is exposed by every passed proposal (veto_exposed). The neighbouring privacy property exempts the outcome, this one does not. (2) It does not imply what it is for: for majority voting with at least three voters the scheme that publishes only the outcome proves nobody's vote (ideal_unprovable), and still a promise paid iff the public outcome is 'yes' makes 'yes' weakly dominant for every opponent, strictly better when pivotal, and the proposal passes (unprovable_but_bribable; bribe_dominant for every monotone rule). A smart contract can read the outcome and pay, without any proof of a vote. So the literal problem admits a one-line negative 'solution' as well as 'solutions' that leave bribery untouched.",
+    "proposed_fix": "Archive the entry as an agenda or split it into separate entries, each with its own criterion. For Section 2.4: define privacy and coercion-resistance relative to the ideal functionality (the adversary learns and can verify no more than the announced outcome implies), state the trust and setup assumptions (registration, untappable channel, enclaves, how keys are bound to persons), require a distribution of weights in which no holder is decisive or veto-holding, or only claim the property for the others, and ask for a scheme with a proof in that model. State bribery as a separate game-theoretic requirement: name the events on which a briber can condition payments (ballots, tallies, outcome), the budget, and the solution concept, and ask for a bound on the cost of changing the outcome. Say explicitly that impossibility results caused by the outcome itself do not count. For Section 3.7, question 1: fix an identity model (a price per identity); the quadratic-voting part is then settled by arXiv:2605.18990 and the quadratic-funding part is treated in the companion reduction in this folder."
+  },
+  "references": [
+    "https://arxiv.org/abs/2310.19201",
+    "https://arxiv.org/abs/2605.18990"
+  ],
+  "payload": {
+    "theorems": [
+      "CoercionAudit.proves_of_outcome",
+      "CoercionAudit.majority_holder_exposed",
+      "CoercionAudit.veto_exposed",
+      "CoercionAudit.ideal_unprovable",
+      "CoercionAudit.bribe_dominant",
+      "CoercionAudit.unprovable_but_bribable"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/ARXC-30001/artifacts/unbowedgod-coercion-resistance-audit-lean4/CoercionAudit.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-12-01"
+}
