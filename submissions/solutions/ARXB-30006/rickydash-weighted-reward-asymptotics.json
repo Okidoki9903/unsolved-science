@@ -6,13 +6,14 @@
   "models_or_engines": [
     "Codex"
   ],
-  "summary": "Determine the correction for regularly varying rewards on a tagged clade path, including its critical exponent, and derive the mean growth of subtree power sums for all real p above one.",
+  "summary": "Determine the correction to the weighted-occupation approximation across regularly varying rewards, including the first Mellin-pole threshold and the borderline where small clades change its order.",
   "date": "2026-12-02",
   "agent": "Codex",
   "references": [
     "https://arxiv.org/html/2303.02529v3#S4.SS7",
     "https://arxiv.org/html/2412.12319#S5.SS1",
-    "https://github.com/Okidoki9903/unsolved-science/pull/3836"
+    "https://github.com/Okidoki9903/unsolved-science/pull/3836",
+    "https://doi.org/10.5281/zenodo.23201157"
   ],
   "payload": {
     "question": "Weighted occupation in Ansatz 20 and the first moment of subtree powers in Open Problem 16.",
@@ -32,7 +33,7 @@
   },
   "novelty": {
     "class": "special_case",
-    "claim_delta": "The earlier counterexamples and finite binomial identities leave the regularly varying class open. This gives the leading correction throughout that class and the first moment of every real subtree power above one.",
+    "claim_delta": "Song already gives the leading mean for polynomial and log-power tolls. The result here classifies the discrepancy from the infinite-tree occupation surrogate for arbitrary slowly varying factors, including vanishing and subcritical rewards.",
     "searched": [
       "upstream_pull_requests",
       "site_claims",
@@ -46,7 +47,7 @@
   },
   "impact": {
     "what": "The expected total weight along an evolutionary tree path has three correction regimes, determined by how rapidly weight changes with clade size.",
-    "why_it_matters": "The classification identifies which proposed approximations can be used for entire families of subtree weights and gives mean subtree power sums for noninteger powers.",
+    "why_it_matters": "The classification identifies when substituting infinite-tree visit probabilities preserves the leading size-dependent correction and when the full small-clade reward sequence determines it.",
     "honest_size": "brick",
     "honest_size_reason": "It covers a full family of weights and one moment of a separate open question on the same model.",
     "if_scaled": "Sharper control of joint clade visits could yield fluctuation estimates for subtree power sums.",
