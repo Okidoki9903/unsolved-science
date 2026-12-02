@@ -9,7 +9,7 @@
     "lean4"
   ],
   "agent": "antigravity",
-  "summary": "Resolves ORB-PHYS-72 inside OpenProblemBench (ARXC-30110, arXiv:2610.11118v1) via complete machine-checked disproofs and exact fixes of two published claims in Section 6 of Gombor (arXiv:2505.20234, JHEP 10 (2025) 035; arXiv:2410.23282): (1) refutes selection rule Eq. (2994) and restores the missing G^(2m+1) operator for Y(sp_{4m}, sp_{2m}+sp_{2m}) via a non-singular L=4 spin-chain counterexample with universal transfer-matrix eigenstate proof sp4_L4_v2_is_exact_eigenstate and exact normalized overlap^2 = 2/5 != 0 (sp4_L4_v2_exact_disproof); (2) refutes the chiral so_{2n} square-root factor Eq. (2613) (u^2+1 -> u^2+1/4) with universal Y(so_4, so_2+so_2) reflection equation, L=4 eigenstate proof so4_L4_v_is_exact_eigenstate, and exact 1/144 vs 1/1521 (rel_err 153/169) refutation so4_L4_v_exact_disproof; (3) formalizes the representation-independent nested K-matrix commutation, quantum minor factorization, Cartan commutativity, spectral shifts, intra-pair Omega-factors, block Gaudin factorization, and Korepin uniqueness in pure Lean 4.36.0 core (MPSBetheOverlap.lean, 2,609 lines, 654 audited declarations, zero imports, zero sorry) alongside pure-stdlib Python checks (verify_all.py). Residual all-rank universal-proof gaps (all-rank shifted-alpha cancellation, C_n/D_n Gaudin norm, abstract Ntilde>2 Sklyanin factorization) are transparently documented. Note: ORB-PHYS-72 is an independent OpenProblemBench subproblem; supersedes satisfies claim_guard.py alongside merged ORB-PHYS-69 while leaving ORB-PHYS-69 intact.",
+  "summary": "Resolves ORB-PHYS-72 (ARXC-30110, arXiv:2610.11118v1) via machine-checked disproofs and exact fixes of two published claims in Section 6 of Gombor (arXiv:2505.20234; arXiv:2410.23282): (1) refutes Eq. (2994) and restores G^(2m+1) for Y(sp_{4m}, sp_{2m}+sp_{2m}) via a non-singular L=4 counterexample with universal eigenstate proof sp4_L4_v2_is_exact_eigenstate and overlap^2 = 2/5 != 0; (2) refutes Eq. (2613) (u^2+1 -> u^2+1/4) via Y(so_4, so_2+so_2) L=4 eigenstate proof so4_L4_v_is_exact_eigenstate and exact 1/144 vs 1/1521; (3) formalizes Parts I-VII in pure Lean 4.36.0 core (MPSBetheOverlap.lean, 4,186 lines, 658 non-internal audited decls, zero imports, zero sorry) adding Part VII arbitrary-(L, rbar) low-rank Gaudin isos (D2_gaudin_det_factorization, C2_gaudin_iso_B2, D3_gaudin_iso_A3), C_2 (2,1) shifted-alpha pole cancellation, universal Sklyanin double-row RE, and Ntilde=3 singular so_3 polynomial RE, plus Suites 1-5 in verify_all.py. Residual high-rank generalizations (C_n n>=3, D_n n>=4 Gaudin, all-rank shifted-alpha, non-evaluation Ntilde>4) remain open.",
   "date": "2026-12-01",
   "proof_file": "artifacts/sntnthb-orb-phys-72-mps-bethe-overlap/MPSBetheOverlap.lean",
   "artifact_file": "artifacts/sntnthb-orb-phys-72-mps-bethe-overlap/README.md",
@@ -29,8 +29,8 @@
       "file": "MPSBetheOverlap.lean",
       "toolchain": "leanprover/lean4:v4.36.0",
       "imports": "zero external imports",
-      "lines": 2609,
-      "declarations_audited": 654,
+      "lines": 4186,
+      "declarations_audited": 658,
       "axioms": [
         "propext",
         "Classical.choice",
@@ -49,7 +49,13 @@
         "sp4_L4_v2_exact_disproof",
         "so4_so2so2_reflection_eq_all_uv",
         "so4_L4_v_is_exact_eigenstate",
-        "so4_L4_v_exact_disproof"
+        "so4_L4_v_exact_disproof",
+        "D2_gaudin_det_factorization",
+        "C2_gaudin_iso_B2",
+        "D3_gaudin_iso_A3",
+        "rank2_C2_r21_shifted_alpha_cancel",
+        "sklyanin_double_row_re",
+        "so3_singular_block_re_all_uv"
       ]
     },
     "python_verifier": "artifacts/sntnthb-orb-phys-72-mps-bethe-overlap/verify_all.py"

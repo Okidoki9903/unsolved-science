@@ -2,7 +2,7 @@
 
 ## Summary & Verdict
 
-Complete **machine-checked disproofs and exact fixes** of two explicit published claims in Section 6 of Gombor (`arXiv:2505.20234`, JHEP 10 (2025) 035; also `arXiv:2410.23282`, PRL 2025), together with a pure Lean 4 formalization of the representation-independent nested $K$-matrix, quantum-minor, Cartan commutativity, spectral-shift, intra-pair $\Omega$-factor, block Gaudin factorization, Korepin uniqueness, and universal $L=4$ spin-chain transfer-matrix eigenstate certificates (**2,609 lines, 654 audited declarations, zero imports, zero `sorry`, only `[propext, Classical.choice, Quot.sound]`**).
+Complete **machine-checked disproofs and exact fixes** of two explicit published claims in Section 6 of Gombor (`arXiv:2505.20234`, JHEP 10 (2025) 035; also `arXiv:2410.23282`, PRL 2025), together with a pure Lean 4 formalization of the representation-independent nested $K$-matrix, quantum-minor, Cartan commutativity, spectral-shift, intra-pair $\Omega$-factor, block Gaudin factorization, Korepin uniqueness, and universal $L=4$ spin-chain transfer-matrix eigenstate certificates (**4,186 lines, 658 non-internal audited declarations, zero imports, zero `sorry`, only `[propext, Classical.choice, Quot.sound]`**).
 
 Three residual open problems for an unconditional **all-rank** ($n \to \infty$) proof of the corrected universal overlap formula (all-rank shifted-$\alpha$ cancellation, all-rank Gaudin norm proofs for $C_n/D_n$, and Sklyanin factorization for abstract non-evaluation $\tilde{N} > 2$ singular blocks) are transparently documented below.
 
@@ -22,14 +22,16 @@ Three residual open problems for an unconditional **all-rank** ($n \to \infty$) 
 
 ## Artifacts & Verification
 
-- `MPSBetheOverlap.lean`: Pure Lean 4 (`v4.36.0`) formalization — **2,609 lines**, **654 audited declarations**, zero external imports, zero `sorry`/`admit`/`axiom`/`native_decide`, only `[propext, Classical.choice, Quot.sound]`.
+- `MPSBetheOverlap.lean`: Pure Lean 4 (`v4.36.0`) formalization — **4,186 lines**, **658 non-internal audited declarations**, zero external imports, zero `sorry`/`admit`/`axiom`/`native_decide`, only `[propext, Classical.choice, Quot.sound]`.
   ```bash
   python tools/lean_check.py --require-compile submissions/solutions/ARXC-30110/artifacts/sntnthb-orb-phys-72-mps-bethe-overlap/MPSBetheOverlap.lean
   ```
-- `verify_all.py`: Independent pure-stdlib Python verifier (Suites 1–4: exact `Fraction` YBE/RE/unitarity/crossing, nested $K$-matrices, fused $R^\circ/R^\bullet$ reductions, overlaps across all 4 families, and adversarial self-tests) — **exit 0**.
+- `verify_all.py`: Independent pure-stdlib Python verifier (Suites 1–5 (plus Part VII low-rank Gaudin isomorphism, multi-root shifted-$\alpha$, Sklyanin double-row dressing, and $\tilde{N}=3$ singular $\mathfrak{so}_3$ RE checks): exact `Fraction` YBE/RE/unitarity/crossing, nested $K$-matrices, fused $R^\circ/R^\bullet$ reductions, overlaps across all 4 families, and adversarial self-tests) — **exit 0**.
 
-## Honest Residual Gaps (All-Rank Universal Theorem)
+## Part VII Gap Advancements & Honest Residual Gaps
 
-1. All-rank cancellation of shifted-$\alpha_s$ terms in the off-shell boundary overlap sum formula for general coupled $\mathfrak{so}_N/\mathfrak{sp}_{2n}$ at arbitrary rank $n$.
-2. Published all-rank Gaudin norm proofs ($\mathbb{C}\mathbb{B} = \Omega_{\mathfrak{g}}\det G$) for $C_n = \mathfrak{sp}_{2n}$ and $D_n = \mathfrak{so}_{2n}$ (presently established in general only for $B_n = \mathfrak{so}_{2n+1}$ in `arXiv:2503.01578`).
-3. Sklyanin factorization $\mathbf{K}^{(M+1)} = \mathbf{L}^t \mathbf{L}$ for abstract non-evaluation singular-block modules with $\tilde{N} > 2$.
+- **Part VII Advancements (`MPSBetheOverlap.lean`, 146 new definitions/theorems):** Proves arbitrary-$(L, \bar{r})$ low-rank Gaudin norm isomorphisms (`C1_gaudin_eq_A1`, `D2_gaudin_det_factorization`, `C2_gaudin_iso_B2`, `D3_gaudin_iso_A3`), rank-1 / $C_2$ `(2,1)` shifted-$\alpha$ cancellations (`rank1_two_root_coincident_pole_cancel`, `rank2_C2_r21_shifted_alpha_cancel`), universal noncommutative Sklyanin double-row RE (`sklyanin_double_row_re`, `sklyanin_double_row_re_singular_identity`), and the exact all-$(U, V, b)$ polynomial RE for the $\tilde{N}=3$ singular $\mathfrak{so}_3$ block (`so3_singular_block_re_all_uv`).
+- **Remaining Open High-Rank Generalizations:**
+  1. All-rank cancellation of shifted-$\alpha_s$ terms in the off-shell boundary overlap sum formula for general coupled $\mathfrak{so}_N/\mathfrak{sp}_{2n}$ at arbitrary rank $n \ge 3$.
+  2. Arbitrary-rank Gaudin norm proofs ($\mathbb{C}\mathbb{B} = \Omega_{\mathfrak{g}}\det G$) for $C_n$ ($n \ge 3$) and $D_n$ ($n \ge 4$).
+  3. Realizing arbitrary abstract non-evaluation singular-block modules with $\tilde{N} > 4$ in factorized $\mathbf{L}^t \mathbf{L}$ form.
