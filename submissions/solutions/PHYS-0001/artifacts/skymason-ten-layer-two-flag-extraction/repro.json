@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "title": "A ten-layer, two-flag syndrome extraction for five-block CSS codes",
+  "entrypoint": {
+    "script": "replay.py",
+    "command": "python3 replay.py --workers 2"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "requirements": "requirements.txt",
+    "hardware": "CPU and C++20 compiler. Several GiB of RAM are required for concurrent large-block sampling."
+  },
+  "random_seed": 22100000,
+  "deterministic_notes": "The fixed design assigns two independent seeds to each physical cell and pins the shots per Stim sampling call. The primary endpoint scores all encoded bits and all physical shots. Raw detector and terminal hashes and per-shot scores are included. CPU instructions, dependency versions and batch sizes can affect sampled streams. Stored counts and exact statistical tables can be checked with standard Python. The independent duration experiment has its own fixed seeds and controls.",
+  "datasets": [
+    {
+      "name": "Previously published native period-ten matrices for the finite five-block CSS memory",
+      "url": "https://raw.githubusercontent.com/SkyMason/unsolved-science/06269ed3a856f11a3179771b86b4fc417fbd3f5e/submissions/solutions/PHYS-0001/artifacts/skymason-five-block-cayley-distance-ten/solution.json.gz",
+      "version": "06269ed3a856f11a3179771b86b4fc417fbd3f5e",
+      "sha256": "264ca9f7829fd626ea1019dba48f3b4a83f6ddc8557dff5bdce1e6db14487af5",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "CALENDAR.md",
+      "sha256": "e76f9983ecbacd8a448ff8b2a8c336da03256d642e9369a62366729ad6fd0ecc"
+    },
+    {
+      "path": "PHYS_0001_memory_duration.zip",
+      "sha256": "4858bf62f89949d055a8a8f926c2d1e1a3ef4eb4bf9a18c9d9b3a2430c35f138"
+    },
+    {
+      "path": "STUDY.md",
+      "sha256": "f8714318e73614c4e244634c98acb93363b57a2c9bf164926a32d1f4a693ca54"
+    },
+    {
+      "path": "TRANSFER.md",
+      "sha256": "cf0f29f523ae1fc53f18ed2d1e8467f2c931de78ff0722ba84ef0c2ba4095772"
+    },
+    {
+      "path": "block_readout.py",
+      "sha256": "926d570bd0cc427b661ac34d8430531c1effda0919e674ee2b66160008fbf2c3"
+    },
+    {
+      "path": "calendar.json",
+      "sha256": "5e4753c53f2775b9c2b8b76f99791e2a64d3ab87d62fde410b49805e409f73a8"
+    },
+    {
+      "path": "calendar_check.py",
+      "sha256": "d5c32c510e0c57ab0ea2dc11e3404a7dcbeb786a0ad7b277c8730c23defb8a0f"
+    },
+    {
+      "path": "calendar_results.json",
+      "sha256": "f79a2c2377f0b944e131e459e75c14b1787ef18801c5f268fbaa2171e6101348"
+    },
+    {
+      "path": "circuit_witnesses.json",
+      "sha256": "76f605e34cbf8c213f16f843600a4a2277361d68374e6cd72f6e2dce6618686d"
+    },
+    {
+      "path": "concurrent_distance.md",
+      "sha256": "970bddf7d438c76b26b967ce18c5c52e0a9f3cc4ba750efc8ff6df90b37fc1a4"
+    },
+    {
+      "path": "concurrent_fault_receipt.json",
+      "sha256": "8359c5383d3a39f5803baeed92333a5fcd9d6b7f9d9ee04501476414f43f8d31"
+    },
+    {
+      "path": "concurrent_flag_costs.py",
+      "sha256": "037388c38ae913f6be0cc676b8c9883757ebd33ac5d2cc191eddd9a0f5197dcd"
+    },
+    {
+      "path": "controls.py",
+      "sha256": "e7546498c257281427225bbdb18ea60d5ee2ae72f3c1f3d2e30c4e3d26aedfe1"
+    },
+    {
+      "path": "count_calendar.cpp",
+      "sha256": "4f3d20d09712ce2e3b573a64f551500ea40aef86396b8227df484ab2bc5feec4"
+    },
+    {
+      "path": "decoder.py",
+      "sha256": "eb46952f9a6122812f33fb93dd47f576fa5dea0c144a37374029c6b52a015bea"
+    },
+    {
+      "path": "design.json",
+      "sha256": "d16200b4116540b9126d4184b82e6881f6391debf117a1e628c8056bea2ae36f"
+    },
+    {
+      "path": "family.py",
+      "sha256": "255ac6fe042d35a3ac57c185a151a9653274227380e2d4cb25f9c821a0627fdd"
+    },
+    {
+      "path": "flag_memory.py",
+      "sha256": "4249ac37b820b0691d58d3b6b7704c61b4c7bec0f6054e894aa96aec267619b2"
+    },
+    {
+      "path": "interleaved_paths.py",
+      "sha256": "7e5940e294424202c60cb80ae8173d215894c16e277cd5be4aa705a2b52c2027"
+    },
+    {
+      "path": "literal_transfer.py",
+      "sha256": "af4017010b58b9f628c99698da35ca386a15a6d0a81672c27d39f0f2b19e3244"
+    },
+    {
+      "path": "main_stats.py",
+      "sha256": "65a281db12878437bd978f7b2518c01d8723b8721450b877b62094470e28cc8a"
+    },
+    {
+      "path": "measured.json",
+      "sha256": "c55499389ac8a574321e946b3307075c9663df13dc814959b16eacaa833c545d"
+    },
+    {
+      "path": "mixed_audit.py",
+      "sha256": "4f57bf1956e539420013160fd233d62ed59477f60754404d2c46954469f4930f"
+    },
+    {
+      "path": "model_audit_receipt.json",
+      "sha256": "9b2878fb6e2a70b247d3373f8c4e93a578d61f2e2639da95f0a0adf5fea6274a"
+    },
+    {
+      "path": "parallel_circuit.py",
+      "sha256": "d4f3d228f3d453088d01dd4fc1a09b40f6d20072a9cbe0cc61ccf36bee9c150d"
+    },
+    {
+      "path": "physical_dem.py",
+      "sha256": "ec81e711ed1748f4b86dbbd105dc84e427e62e85f4f9e8864615a316e3066a8b"
+    },
+    {
+      "path": "replay.py",
+      "sha256": "45b2c41ee568628d506b7c7d35c2c1436ebf88acef0e2e73fe9880ae0a1ed099"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "7b0518d2cd3a0b9a47d716f085afb9441a496709dedd3263c01d18b9a7f39fb2"
+    },
+    {
+      "path": "run_grid.py",
+      "sha256": "b32898c98dd2961a7e2161743bd689898d0f07a56e15ddfcc5b3c2ef88d49e38"
+    },
+    {
+      "path": "solution.json.gz",
+      "sha256": "a7803f7a50be8268710936a15d7af717ba5460355f59dd10b26619da8301b0e1"
+    },
+    {
+      "path": "static_controls.json",
+      "sha256": "90a541fae0113e7f98848d1afb89929e3cced5db934673f3dae1a29ebe9c2e66"
+    },
+    {
+      "path": "static_witnesses.json",
+      "sha256": "96d336539d8320230dc44af489406808a293eadc9911749f5bf3e9ea46e5fb7b"
+    },
+    {
+      "path": "summary.json",
+      "sha256": "5b181343751440d8c5b5ea376c2400ff94e966179b2157d62a60e6a18cacd035"
+    },
+    {
+      "path": "ten_layer_transfer.json",
+      "sha256": "52c340534c4349ff42cb103fd5be2263461206097962ab997976541aeb81bc6a"
+    },
+    {
+      "path": "ten_layers.py",
+      "sha256": "d06cce39b2fb27d0a0fe8e171bec70b672279974551afcf26257354bbbef9b67"
+    },
+    {
+      "path": "verify_matched_sizes.py",
+      "sha256": "31ec4d065a7ab9d318c2fc5e752ace09a010e92780346c25841e3cc093ebc8d9"
+    },
+    {
+      "path": "width.md",
+      "sha256": "b01df0d6f898299b6217344b0b652b3cf39a5446c216a1bb19d9134a397a9fe3"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Concurrent CNOT layers per complete joint extraction round",
+      "value": 10,
+      "output_file": "circuit_witnesses.json"
+    },
+    {
+      "metric": "Live wires required by concurrent extraction at 2750 data qubits",
+      "value": 9350,
+      "output_file": "circuit_witnesses.json"
+    },
+    {
+      "metric": "Matched serial CNOT layers per complete joint extraction round",
+      "value": 20,
+      "output_file": "circuit_witnesses.json"
+    },
+    {
+      "metric": "Valid labelled ten-layer termwise calendars in the enumerated row-uniform class",
+      "value": 1114624,
+      "output_file": "calendar_results.json"
+    },
+    {
+      "metric": "Independent main physical shots in 24 primary four-round comparisons",
+      "value": 4992,
+      "output_file": "summary.json"
+    },
+    {
+      "metric": "Matched serial four-round full-block failures at p=0.001 over 768 physical shots",
+      "value": 395,
+      "output_file": "summary.json"
+    },
+    {
+      "metric": "Concurrent four-round full-block failures at p=0.001 over 768 physical shots",
+      "value": 40,
+      "output_file": "summary.json"
+    },
+    {
+      "metric": "Concurrent four-round full-block failures at p=0.002 over 768 physical shots",
+      "value": 590,
+      "output_file": "summary.json"
+    },
+    {
+      "metric": "Concurrent four-round full-block failures at p=0.008 over 384 physical shots",
+      "value": 384,
+      "output_file": "summary.json"
+    }
+  ]
+}
