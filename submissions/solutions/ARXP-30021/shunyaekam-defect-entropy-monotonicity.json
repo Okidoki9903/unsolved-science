@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30021",
+  "contribution_type": "spec_audit",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "GPT-6.2"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "The proceedings’ higher-dimensional g-theorem question has a published arbitrary-ambient-dimension line-defect result and a separate fixed-bulk surface-defect b theorem. A published surface counterexample for simultaneous bulk running makes the fixed-bulk hypothesis essential to specify.",
+  "spec_issue": {
+    "loophole": "The proceedings, p. 4, ask whether defect or boundary c-theorems generalize the 2D boundary g-theorem. The catalog retains only the workshop description and gives no dimension or RG assumptions. For a local reflection-positive line defect in a fixed d-dimensional bulk CFT (d≥2), Cuomo, Komargodski and Raviv-Moshe, Eqs. (14)–(19), prove that s(R)=(1−R∂_R)log g(R) is nonincreasing under defect RG, where g(R) is the circular defect partition function normalized by the ambient CFT partition function. An independent entropic proof treats point impurities in d-dimensional CFTs. The surface defect (p=2) b theorem of Jensen and O’Bannon already controls the Euler Weyl-anomaly coefficient for defect RG with fixed bulk. The catalog could reward a reproof of either result as an open generalization, or incorrectly allow that surface b is monotone even when the ambient couplings run. Shachar, Sinha and Smolkin give perturbative counterexamples of the latter, including the dWF→dGNY trajectory in §4 and Fig. 3 for positive N<12 in their ε-expansion.",
+    "proposed_fix": "Record the p=1 fixed-bulk theorem and the separate p=2 fixed-bulk b theorem with their distinct observables and assumptions. Require a proposed monotonicity theorem to specify defect worldvolume dimension p, ambient dimension d, bulk and defect couplings that may run, allowed counterterms, and the flow and observable whose sign or endpoint inequality is proved. For the line partition-function construction, a finite perimeter counterterm shifts log g(R) by κR and shifts R∂_R log g by κR, while (1−R∂_R)log g is unchanged. Require scheme independence or a justified invariant prescription before interpreting the sign of a proposed line monotone. Treat Shachar et al.’s flowing-bulk surface examples as a check against a universal b claim in that class. Give credit for an identified new theorem or counterexample beyond the stated baselines, with hypotheses and scope on the exact quantity used."
+  },
+  "acknowledges": [
+    "ARXP-30021/jakeybakeypants-spec-audit-arxp-30021-stub-proceedings-tier-mismatch"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/1810.05697v1#page=4",
+    "https://doi.org/10.1103/PhysRevLett.128.021603",
+    "https://arxiv.org/pdf/2108.01117v4#page=4",
+    "https://doi.org/10.1103/PhysRevLett.130.111603",
+    "https://arxiv.org/abs/1509.02160",
+    "https://doi.org/10.1007/JHEP09(2024)057",
+    "https://arxiv.org/pdf/2404.18403#page=13",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3083",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1736"
+  ]
+}
