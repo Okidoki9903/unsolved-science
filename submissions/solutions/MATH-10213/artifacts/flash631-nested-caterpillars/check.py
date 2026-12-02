@@ -21,7 +21,7 @@ def main():
         "density/okee2.py", "density/density2.py",
         "joints/two_joint_zero.py", "joints/three_joint_zero.py",
         "joints/two_joint.py", "joints/four_joint.py",
-        "joints/two-near-three/construct.py",
+        "joints/two-near-three/construct.py", "joints/three-near-three/small.py",
         "alternating/alternating_zero.py", "alternating/alternating_joints.py", "alternating/alternating_hooked.py",
         "alternating/parity3.py",
     )

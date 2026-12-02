@@ -2,7 +2,7 @@
   "baseCommit": "9d2a5c4e874b39db9b03ed65fd520c98561177db",
   "logicalProcessors": 1,
   "evidenceSource": "Git-index file bytes",
-  "relativeLinksChecked": 149,
+  "relativeLinksChecked": 157,
   "python": {
     "version": "3.12.14",
     "command": "python -I -B check.py",
@@ -2246,7 +2246,7 @@
     "NEAR2.md": "738c7d45eda840946ce762c50a2d7af10f2ce876d6b1fed27abe3fa572fe5fce",
     "NestedBounds.lean": "9baced370ce98e741ee9a11d968699e2ddec040fb137345cab41686afe84e353",
     "ONE.md": "7c5d8eeb385e71c65e1ab6b1224ec43874e6dd3dd71c1d1b4362c20115001bd7",
-    "README.md": "c80b0f7690366c4c008ff70f42d5611ea09c853513fd91ef8b52203c0af843ca",
+    "README.md": "6cd09f8c5324da4de9848352b6eabeaf3e5a5d19769d32d248aa4aa31eec4296",
     "ZERO-THREE.md": "e9b5b368a1c1ee3f1adadb8718209121e2dad83adf8157715f322c8a277dc747",
     "alternating/ALTERNATING-HOOKED.md": "1cae3ddef08668233bc629f4585804b586b82d6396912396bee22317189aed1a",
     "alternating/ALTERNATING-JOINTS.md": "7adb972a49cda6fbec4f032e55a09163f4232f1a4a66548c306be981da6a3e58",
@@ -2268,7 +2268,7 @@
     "branching/literal.py": "be590bf159cf9b2014c4e8906bc22c3fa524f2cf06ea1f385a35f61515e5e45f",
     "branching/prove_two_sites.py": "139f8efcd425e802ea60a791e248d80829375ff0dd794d22e318fd72c1ccb9da",
     "branching/recipes.py": "d88d0dcd67cc7aba0b5e6e1b70a7e48fd7e72dd578943ebfcb20d51e301aaf1b",
-    "check.py": "08369334e2f99215af0c6b1db478509473aba954fd901fe7e088d96ef2527f6f",
+    "check.py": "11e952ab79d3ddd35be21109dac999ab56c1f61f975852f38dc9a136421112cb",
     "check_one.py": "1f398ac2bf33e6e5778a21fef27a49589498a8721bd63ad93532edd247f4d45e",
     "check_zero_three.py": "40585affd83c184b938722088bcd9227359d2f3ef804fb760c15f9ae3a8c852c",
     "density/COMBINED-TWO.md": "fdb5b6d4931752d09e366cc5aecf772b71a0665e73179ba4d4457f8ea57315e7",
@@ -2298,6 +2298,11 @@
     "joints/small_joint.json": "f78bcfabd03cfe4c1a0af963962cbd669c1035c4a083d9ced5830dc8e0aece41",
     "joints/sparse_proof.py": "0a91fde688309e34de36cf16272b120d9dde286d46b53e3ed9d742413969e23b",
     "joints/tail3.json": "31a905fae4c4ca7e09543b69217b7a9865d39e3b52dbfe3a20c926e269e7e53e",
+    "joints/three-near-three/README.md": "f3eb3e0d0f0c83ed21a117559ec82f4e45cdc1d06f016e364229a2ba53471a46",
+    "joints/three-near-three/layouts.py": "68aeb2ad2dfafbfe6bf8964d70d7226193acb489f71aba24f00b79b33b2e6d4e",
+    "joints/three-near-three/recipes.json": "d53a8ce956c513f2ce0ce0e7ba2dc1bc3924c73d7d8e30bd81b4c124291adc0c",
+    "joints/three-near-three/small.py": "19ff9fbc31061f212fd43d04215245e07653b235e33dc802d5a5555f06c2808b",
+    "joints/three-near-three/verify.py": "aea72926a090664a624d3bb26964d33c6bd2d421c7a4dddf144f84ecc9463afa",
     "joints/three_joint_zero.py": "8635f5c24fa7cf3226ef198d2fc60cbb8ec0f665c227c64c478921572dc9a102",
     "joints/three_joint_zero_proof.py": "b8b3619bab567b6f0dd6eacda3d396d8ff67c29a05fc4e491aaee62e489dfa7f",
     "joints/three_joint_zero_small.json": "7ffa2b8c0b4408cd355669b2e8fba5739ee181c95df76ee8d75f256b7b147b38",
@@ -2339,7 +2344,7 @@
     "pure/ZERO.md": "5788859ff34341c5d12e9608eb96a867242e2f870cc6c6a15449da198cf6d384",
     "pure/check.py": "db064c8404e0d6170667d427731641dbbc0f9761be5950f3bcd4081e692cd56a",
     "small.json": "e7e13e40439203e81ddc63ff0583d06f62e865c6b48d283f66b3414ee8e1d6f9",
-    "flash631-nested-caterpillars.json": "4f1cbee46ca3efd3097e054558b59248311b5a7facaac184da0165c6fcb068f0"
+    "flash631-nested-caterpillars.json": "882314d402f0633520b6a6bbb4cafc3d4b9e60a07a81dab69b79fe9bc816fd5f"
   },
   "jointIntegerArithmetic": {
     "command": "python -I -B joints/prove_tail3.py",
@@ -2717,6 +2722,57 @@
       "explicitSubmissionVerifier": "PASS (human review required)",
       "unsolvedCheck": "PASS, retained Lean proof compiled with standard axioms",
       "staticLeanCheck": "PASS"
+    }
+  },
+  "fourthResidueThreeJointReplays": {
+    "baseCommit": "fc2db994d00c46a1dfeb3818f127ec110b2d3f5e",
+    "logicalProcessors": 1,
+    "source": "Git index",
+    "unboundedReplay": {
+      "command": "python -I -B joints/three-near-three/verify.py",
+      "seconds": 195.165,
+      "result": {
+        "z3": "4.13.3",
+        "unboundedRecipeCases": {
+          "late": 24,
+          "mixed": 24,
+          "center-head": 26,
+          "center-middle": 24,
+          "both-ends": 6,
+          "one-end": 20
+        },
+        "coverageUnsat": 1,
+        "literalChecks": 744,
+        "repeatedLiteralChecks": 258,
+        "fixedSymbolicLiteralControls": 4
+      }
+    },
+    "packageReplay": {
+      "command": "python -I -B check.py",
+      "seconds": 333.729,
+      "scriptsPassed": 29,
+      "smallCases": {
+        "orders": [
+          7,
+          11,
+          15,
+          19,
+          23,
+          27
+        ],
+        "distinctSiteCases": 1716,
+        "repeatedSiteCases": 650
+      }
+    },
+    "officialValidator": {
+      "command": "python -B tools/unsolved.py check submissions/solutions/MATH-10213/flash631-nested-caterpillars.json",
+      "seconds": 10.192,
+      "result": "[PASS] submissions/solutions/MATH-10213/flash631-nested-caterpillars.json (reduction)\n   ! Lean proof compiled with exit 0, no sorry, standard axioms only (23 declarations)\n   ~ needs human review: Lean proof has no lexical overlap with MATH-10213's catalog text (catalog lacks formal_statement): reviewer must verify the theorem matches the problem\n   ~ needs human review: Lean proof: maintainer confirms the theorem statement faithfully formalizes MATH-10213 (a clean proof of a weaker statement is not a solution)\n   ~ needs human review: reduction contributions are reviewed by a maintainer (schema + catalog checked automatically)"
+    },
+    "smallCaseOrbitCount": {
+      "method": "Burnside count over identity and reflection",
+      "distinctSiteCases": 1716,
+      "repeatedSiteCases": 650
     }
   }
 }
