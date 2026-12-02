@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21131",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Answers items 1, 2 and 3 of the five open problems in Section 4 of the source (Huang, J. Math. Anal. Appl. 452 (2017) 1291-1297), each by an explicit construction checked in Lean. (1) 'Is there an example to distinguish TLL and TLT subsets?' Yes: in the locally compact commutative monoid S = {(F,n) : F a set of at most n naturals} with (F,n)(G,m) = (F union G, n+m), which is topologically left amenable (TLA), the closed set T = {F inside {0..n}} is topological left lumpy but not topological left thick. Day asked for such an example in 1982, and Huang's 2019 thesis still lists the question as open. (2) 'If S has property (alpha), is TLA equivalent as U-TLA?' No: a second countable, locally compact, commutative, cancellative topological semigroup with property (alpha) is TLA but not U-TLA, and has L_n(S) = {0}. It is built from a compact set C with C-C everything and all n-fold sums of C negligible (Haight 1973 type; the finite lemma is reproved in Lean and not claimed as new). (3) 'If there exists nonzero mu in M(S) such that s -> delta_s*mu is continuous, is L_n(S) nontrivial?' No: a commutative locally compact monoid with L_n(S) = {0} and a nonzero signed measure whose translates are norm continuous. Item 4 (open-ended) and item 5 are not claimed, hence a reduction and not a solution.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-tll-tlt-utla/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-tll-tlt-utla/Amenability.lean",
+  "reduction": {
+    "target": "Items 1, 2 and 3 of Section 4 ('Some open problems') of Huang, J. Math. Anal. Appl. 452 (2017)",
+    "argument": "The catalog entry names only a paper. The two problems in its title are answered in that paper, which then lists five new open problems. Lean theorems question1, question2 and question3 answer items 1, 2 and 3 exactly as stated, with the definitions of the paper (P(S) as regular Borel probability measures, convolution, total variation norm, TLL, TLT, (LSP) and (LSU) nets, property (alpha), L_n(S)). Item 1: (F,n) in T iff F is inside {0..n}; translating by (empty set, R) moves almost all of any given measure into T because every F is finite, while on the compact set K = {(F,1)} no measure works uniformly because s = ({N+2},1) moves everything of size at most N out of T. Item 2: S = {(n,x) : x in nC} with C a product of finite difference covers A_i of finite abelian groups Q_i whose sums of at most i terms fill at most 1/8 of Q_i; A_i - A_i = Q_i gives (alpha), commutativity gives TLA, and a measure nearly invariant under C would have a nearly uniform marginal on Q_i while 7/8 of it lives on a set of density 1/8. Item 3: two copies of ([0,infinity), max) with an isolated identity, and the difference of the point masses at the two copies of 0. Items 4 and 5 remain, so the list is not settled in full."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.jmaa.2017.03.070",
+    "https://doi.org/10.7939/r3-07rt-ev93",
+    "https://doi.org/10.2140/pjm.1982.101.71",
+    "https://doi.org/10.1112/s0025579300003685",
+    "https://arxiv.org/abs/1601.04146",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3142"
+  ]
+}
