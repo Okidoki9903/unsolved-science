@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20135",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Answers Open Problems 2 and 6 of the source (two of its ten open problems, so this is a reduction). Open Problem 2 asks for a result based on the Segment Lemma that applies when p0 and p1 have different degrees. Lean 4 proves that the Segment Lemma holds verbatim without any hypothesis on the degrees: for Hurwitz polynomials with leading coefficients of the same sign, the segment is Hurwitz if and only if no w > 0 satisfies the three conditions of the lemma. Open Problem 6 asks whether some stable segment satisfies Rantzer's conditions but not the matrix inequalities (11) or (17). Lean proves that s^3+s^2+5s+1 and s^3+s^2+4s+2 span such a segment: all four of Rantzer's conditions hold, and (11) and (17) both fail, also with the end points exchanged. The matrices are checked against the vectors printed in Example 8 of the source. The proofs are elementary. The equal-degree lemma and the boundary crossing method are known; no source with the different-degree statement was found, and the 2026 survey by the same first authors still states the lemma for equal degrees only. Open Problem 1 is not claimed: Bialas (Opuscula Math. 2005, Theorem 2) already quotes a criterion of that kind for equal degrees. The other problems are not addressed.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-hurwitz-segments/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-hurwitz-segments/HurwitzSegments.lean",
+  "reduction": {
+    "target": "Open Problems 2 and 6 of doi:10.1155/2018/2075903",
+    "argument": "Open Problem 2. Let deg p0 >= deg p1 and p_t = t p0 + (1-t) p1. For 0 < t <= 1 the coefficient of s^(deg p0) does not vanish, so the degree is constant there; the degree can only drop at t = 0, where the polynomial is p1, Hurwitz by hypothesis. If p_t(iw) = 0 with 0 < t <= 1 then w = 0 is excluded because p0(0) and p1(0) have the same sign, and for w != 0 the real and imaginary parts give t p0^e + (1-t) p1^e = 0 and t p0^o + (1-t) p1^o = 0, hence the three conditions at |w|. So without a crossing no p_t has a root on the axis. The set of t in (0,1] with p_t Hurwitz is open because a Hurwitz polynomial of degree N satisfies |p(z)| >= k (1+|z|)^N on Re z >= 0, and closed because |p_t(z)| >= |lc| (Re z)^N passes to the limit; both bounds come from the product over the roots. (0,1] is connected and contains 1. Conversely, a crossing at w gives values p0(iw), p1(iw) that are nonzero and negatively proportional, and an explicit t in [0,1] with p_t(iw) = 0. Open Problem 6. Here p1 - p0 = 1 - s, and d arg(1 - iw)/dw = -1/(1+w^2) < 0, so conditions (i) to (iv) hold (each end point has three roots in the open left half plane). The segment is s^3 + s^2 + (4+t)s + (2-t), Hurwitz since 4+t > 2-t > 0. The second entry of E(3,3)c is -5+1-4 = -8 and the third entry of D(3,3)c is 4-10 = -6; with the end points exchanged the second entries of E(3,3)c and D(3,3)c are -8 and -2."
+  },
+  "references": [
+    "https://doi.org/10.1155/2018/2075903",
+    "https://repositorio.ipicyt.edu.mx/handle/11627/4747",
+    "https://doi.org/10.1007/s40590-026-00911-3",
+    "https://doi.org/10.7494/opmath.2005.25.2.165",
+    "https://doi.org/10.1016/j.laa.2011.07.042"
+  ]
+}
