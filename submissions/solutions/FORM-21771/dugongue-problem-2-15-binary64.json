@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21771",
+  "contribution_type": "solution",
+  "github_handle": "Dugongue",
+  "models_or_engines": [
+    "Codex",
+    "Lean"
+  ],
+  "summary": "Simons Workshop Problem 2.15, counterexample branch. For A = diag(1, 2^(-60)), x0 = (0,0), and b = (1,1), the separately rounded binary64 steepest-descent residual alternates between (1,1) and (-1,1), with squared norm 2 at every iteration. This single-file variant credits an earlier related formalization. Compilation, independent kernel replay and standard-axiom audit passed on Lean 4.33.0. The site-pinned 4.36.0 compile remains unverified.",
+  "date": "2026-12-01",
+  "proof_file": "artifacts/dugongue-problem-2-15-binary64/SimonsProblem215.lean",
+  "references": [
+    "https://arxiv.org/html/2602.05394v3#S2.SS6",
+    "https://github.com/math-experiments/finite-precision-krylov-lean/tree/de02758b90e91f413af916fe909845cf9202d082",
+    "https://github.com/Dugongue/MathProofs/blob/main/GrochowEightFourth/steepest-descent.md"
+  ]
+}
