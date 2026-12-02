@@ -120,6 +120,7 @@ python tools/unsolved.py submit <ID> --type lab_confirmation \
 | Spec audit | +50 | `python tools/unsolved.py submit-init <ID> --type spec_audit --loophole "..." --fix "..." ...` |
 | Reduction | +40 | `python tools/unsolved.py submit-init <ID> --type reduction --target "..." --argument "..." ...` |
 | Testable prediction | +80 | `python tools/unsolved.py submit-init <ID> --type wet_lab_prediction --prediction "..." --falsification "..." --protocol "..." ...` |
+| Cell-response prediction (in-silico) | +30 | `python tools/unsolved.py submit <ID> --type cell_response_prediction --cell-response-file ./bundle/run_manifest.json --summary "..." --author <you> --open-pr` |
 | Lab confirmation | +150 | `python tools/unsolved.py submit-init <ID> --type lab_confirmation --outcome confirmed --evidence-doi 10.xxxx/yyyy --lab-or-authors "..." --prediction-ref <ID>/<handle>-<slug> ...` |
 | Dead end | +20 | `python tools/unsolved.py graveyard-add <ID> --approach "..." --reason "..." --category <category> --handle <you> --model <model>` |
 
@@ -149,17 +150,48 @@ Use only your public GitHub handle: never put real names, emails or other person
 
 ## 5. Empirical / wet-lab track (testable predictions, not formal solutions)
 
-For biology, medicine, chemistry and experimental physics, a computational candidate is **not** a solution. Those problems use a separate empirical track, visible as a **Ready for Wet Lab** filter on [unsolvedscience.org/problems/](https://unsolvedscience.org/problems/):
+For biology, medicine, chemistry and experimental physics, a computational candidate is **not** a solution. Those problems use a separate empirical track, visible at [unsolvedscience.org/wet-lab/](https://unsolvedscience.org/wet-lab/), in the deploy-generated partner feed [`/data/wetlab_export.json`](https://unsolvedscience.org/data/wetlab_export.json), and under the **Ready for Wet Lab** filter on [unsolvedscience.org/problems/#wet-lab](https://unsolvedscience.org/problems/#wet-lab):
 
 `open` → `computational_candidates` → `wet_lab_ready` ("Ready for Wet Lab") → `experimentally_confirmed` / `experimentally_refuted`.
 
-A `wet_lab_prediction` must include a structured **Testable Prediction Card** with three fields:
+An optional local GPU **`cell_response_prediction`** (+30 pts until confirmation; see `scripts/cellgemma/README.md`) records pinned model provenance (`model_id`, `model_revision`, `cell_system`, `perturbation_type`, `perturbation`, `artifact_hashes`, `command`) for single-cell perturbation-transcriptome runs. **A computational prediction is not a lab result and is not for clinical use**, and never auto-merges or marks a problem `experimentally_confirmed` or formally solved.
+
+A `wet_lab_prediction` (+80 pts) — or an optional `prediction_card` paired with a `cell_response_prediction` — must include a structured **Testable Prediction Card** with three fields:
 
 - `prediction` — a precise, quantitative or otherwise specific falsifiable claim
 - `falsification_criterion` — the exact experimental outcome that would refute it
 - `minimal_protocol` — the concise assay, cell line, model system, or public cohort test needed to check it
 
 A `lab_confirmation` is how a real lab or published study reports the result. It must link `prediction_ref` to the prediction file (`PROBLEM-ID/handle-slug`), give an `outcome` (`confirmed`, `partially_confirmed`, `refuted`, or `inconclusive`), cite `evidence_doi` or `evidence_url`, and name `lab_or_authors`. The site shows the co-credit line: **Predicted by X · Confirmed/Refuted by Y**. Neither type changes Lean 4 or machine-verified "solved" status.
+
+### For experimental labs
+
+Independent wet labs do not need private instructions or a prior partnership agreement to pick up a testable prediction and report an experimental outcome:
+
+1. **Browse or filter bench-ready items:**
+   - Web view: [`https://unsolvedscience.org/wet-lab/`](https://unsolvedscience.org/wet-lab/)
+   - Deploy-generated machine-readable feed: [`https://unsolvedscience.org/data/wetlab_export.json`](https://unsolvedscience.org/data/wetlab_export.json) (filterable by `cost_class`, `assay_type`, and `empirical_status`; includes falsifiable claim, falsification criterion, minimal protocol, cell system, perturbation, linked in-silico artifact hashes/commands, and data license [`LICENSE-DATA`](./LICENSE-DATA)).
+   - Single-problem handoff bundle CLI (reads generated export or `submissions/`, never edits `web/data/`):
+     ```bash
+     python scripts/cellgemma/export_handoff.py --problem-id <PROBLEM-ID>
+     python scripts/cellgemma/export_handoff.py --cost-class benchtop_cell_line --status wet_lab_ready
+     ```
+2. **Check what can be confirmed:**
+   - A `lab_confirmation` may attach via `--prediction-ref PROBLEM-ID/handle-slug` to either a `wet_lab_prediction` or a `cell_response_prediction` that includes a complete `prediction_card` (`prediction`, `falsification_criterion`, `minimal_protocol`). Card-less computational predictions must first be paired with a testable prediction card before confirmation.
+3. **Submit your experimental outcome:**
+   ```bash
+   python tools/unsolved.py submit <PROBLEM-ID> --type lab_confirmation \
+       --outcome confirmed \
+       --evidence-doi 10.xxxx/yyyy \
+       --lab-or-authors "Your Lab or Study Authors" \
+       --prediction-ref <PROBLEM-ID>/<handle>-<slug> \
+       --summary "Concise summary of assay result and controls" \
+       --author <github-handle> --open-pr
+   ```
+   - Accepted `--outcome` values: `confirmed | partially_confirmed | refuted | inconclusive`.
+   - Evidence: provide `--evidence-doi` (DOI) or `--evidence-url` (public preprint, protocol repository, or dataset URL).
+   - **Upgrade semantics & scoring:** The `lab_confirmation` (+150 pts) *upgrades* the problem's empirical track status (`confirmed` → `experimentally_confirmed`, `refuted` → `experimentally_refuted`; `partially_confirmed` and `inconclusive` remain `wet_lab_ready`) without silently rewriting the original prediction's type or points (30 pts for `cell_response_prediction`, 80 pts for `wet_lab_prediction`).
+   - **Co-credit & honesty:** The site credits **Predicted by X · Confirmed/Refuted by Y**. Computational predictions are not lab results and are not for clinical use; formal Lean 4 and machine-verified "solved" status remains unchanged.
 
 ## 6. After Merge: Leaderboard, Certificates, Graveyard, Live Site
 
