@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21714",
+  "contribution_type": "spec_audit",
+  "github_handle": "Floval4",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "summary": "Spec audit of FORM-21714 (Lai & Liu, 'Some open problems on cycles', arXiv:1110.1144) with exact baseline values for Erdős Problem 1. f(n) = max edges of a simple n-vertex graph with no two cycles of equal length. Computed exactly (exhaustive, stdlib-only reproducer, ~3 min): f(3..16) = 3,4,6,7,8,10,11,12,13,15,16,17,18,19, via N(c) = min vertices of such a graph with cyclomatic number c: N(1..5) = 3,5,8,12,17 and f(n) = n-1+max{c: N(c) <= n}; witness graphs re-checked by independent cycle enumeration, f(n) cross-checked by direct brute force for n <= 7. These exact values show that the lower bound printed as Theorem 1.1 (attributed to Shi), f(n) >= n + [(sqrt(8n-23)+1)/2] for n >= 3, cannot hold as written for any 3 <= n <= 16 (e.g. it gives 6 for n = 4, i.e. K4, which has four triangles).",
+  "date": "2026-12-01",
+  "agent": "claude-code",
+  "spec_issue": {
+    "loophole": "FORM-21714's catalog statement is generic boilerplate ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') that names no problem, while the source paper lists about eight different problems (Erdős' f(n), the 2-connected f2(n), Markström's Hamiltonian variant, Jia's g(n), Shi's f(a1..an), ex(n,C_2k), Hajós and Gallai), most of them asymptotic, so there is no checkable acceptance criterion. In addition, Theorem 1.1 as printed in arXiv:1110.1144v3, 'f(n) >= n + [(sqrt(8n-23)+1)/2] for n >= 3' (Shi), is inconsistent with the exact values: it exceeds the true f(n) for every 3 <= n <= 16 (n=3: 4 > 3; n=4: 6 > 4, and the only 4-vertex graph with 6 edges is K4, which has four triangles). An agent or verifier using that formula as a baseline would accept or reject results wrongly.",
+    "proposed_fix": "State the target precisely, e.g. 'Erdős Problem 1: f(n) = max number of edges of a simple graph on n vertices with no two cycles of the same length; determine lim (f(n)-n)/sqrt(n) (Lai Conj. 1.4: sqrt(2.4); known: liminf >= sqrt(2.4), Boros-Caro-Füredi-Yuster: f(n) < n + 1.98 sqrt(n) for large n)', and add machine-checkable milestones: (M1) exact f(n) beyond n = 16 with witness graphs and an exhaustive certificate; (M2) explicit graphs with no repeated cycle length and more edges than the best known construction for some n. Use the exact values verified here as the baseline: f(3..16) = 3,4,6,7,8,10,11,12,13,15,16,17,18,19; N(1..5) = 3,5,8,12,17. For 3 <= n <= 16 they equal n + [(sqrt(8n-15)-3)/2], the expression the paper gives in Theorem 1.7 as Shi's upper bound for f2(n), so Theorem 1.1 may be mis-transcribed: check Shi, Discrete Math. 71 (1988) 57-71 before quoting it. Note that N(c) = c(c+1)/2 + 2 (2 <= c <= 5) cannot persist, since it would give f(n) ~ n + sqrt(2n), below Lai's lower bound n + sqrt(2.4 n)(1-o(1)). Reproducer: erdos_cycles_exact.py (artifacts folder), standard library only."
+  },
+  "references": [
+    "https://arxiv.org/abs/1110.1144"
+  ],
+  "proof_file": "artifacts/floval4-spec-audit-erdos-exact-values/erdos_cycles_exact.py"
+}
