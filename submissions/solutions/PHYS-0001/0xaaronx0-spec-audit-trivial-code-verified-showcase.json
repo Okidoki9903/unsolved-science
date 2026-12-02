@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "spec_audit",
+  "github_handle": "0xAaronx0",
+  "models_or_engines": [
+    "unknown"
+  ],
+  "summary": "A distance-2 [[6,4,2]] code gets meets_spec_targets: true, and a PHYS-0001 solution claim with it would be auto-merged and listed as a verified breakthrough.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "artifact_file": "artifacts/0xaaronx0-trivial-642-code.json",
+  "spec_issue": {
+    "loophole": "verify.py reports verified: true and meets_spec_targets: true for the attached [[6,4,2]] code: one weight-6 X check and one weight-6 Z check on 6 qubits, k = 4, rate 0.667, exact distance 2. A distance-2 code detects one error but corrects none, so it says nothing about fault tolerance. Disjoint copies give the same at every n (rate 2/3, d = 2), so a growing family does not fix it. The flag only tests weight <= 6 and k/n >= 0.15; the sqrt(n) distance target is listed under spec_targets_not_checked, but the boolean is what readers and scripts see. Reading the pipeline (not exploited, nothing submitted as a solution): (1) a PHYS-0001 solution claim with this payload passes: verify.py exits 0, and tools/submission_lib.py only adds a human_review note because the verifier sets no record_status; (2) scripts/verify_submissions.py returns 0 when nothing failed, so human_review does not turn CI red; (3) .github/scripts/auto_merge_submissions.py merges on new submissions/ paths plus green checks, without looking at contribution_type or human_review; (4) scripts/build_community.py classify_verified admits every merged solution or milestone of a VERIFIER_MAP problem as kind machine. So a trivial code filed as a PHYS-0001 solution would be auto-merged and listed under Verified breakthroughs. The same chain applies to HLTH-0001, whose truth is public in verify.py and whose solution claims are only flagged for human review.",
+    "proposed_fix": "(a) verify.py: set meets_spec_targets only when distance_status is exact and distance >= ceil(sqrt(n)) (in addition to weight <= 6 and k/n >= 0.15); otherwise report a status such as valid_code_only. (b) tools/submission_lib.py: fail solution claims whose verifier sets no record_status and no satisfied target flag, or downgrade them to milestones, instead of only adding a human_review note. (c) auto-merge: do not merge solution or milestone PRs that carry human_review notes (for example have verify-pr add a needs-review label that auto_merge_submissions.py checks). (d) build_community.py classify_verified: admit a machine entry only if the stored verifier report shows record_status == new_record or an explicitly satisfied target flag."
+  }
+}
