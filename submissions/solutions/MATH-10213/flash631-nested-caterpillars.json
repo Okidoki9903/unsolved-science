@@ -4,14 +4,14 @@
   "contribution_type": "reduction",
   "github_handle": "flash631",
   "agent": "Codex",
-  "models_or_engines": ["OpenAI Codex", "Python 3.12", "Lean 4.36.0"],
+  "models_or_engines": ["OpenAI Codex", "Python 3.12", "Lean 4.36.0", "Z3 4.13.3"],
   "date": "2026-12-02",
-  "summary": "Every pure triangular snake admits a graceful or almost-graceful labeling directly from a Skolem or hooked Skolem pairing, answering the method question of Alkasasbeh, Dyer and Shalaby. A separate nested construction gives exponentially many decorated snakes of maximum degree six at every order.",
+  "summary": "Direct Skolem constructions label pure triangular snakes at every order, all degree-six cacti with a path of cut vertices at order 4m+1, and a prescribed single pendant at any vertex at ordinary orders. Hooked constructions cover every joint at order 4m+2. The degree-six abundance result holds at every order.",
   "artifact_file": "artifacts/flash631-nested-caterpillars/README.md",
   "proof_file": "artifacts/flash631-nested-caterpillars/NestedBounds.lean",
   "reduction": {
-    "target": "Construct pure triangular snake labelings directly from Skolem-type sequences at every order, and obtain exponentially many bounded-degree decorated snakes.",
-    "argument": "A pairing prescribes one short and two long differences per triangle. Alternating endpoint moves and specific end attachments place the triangles in the pure block path. Separate choices of endpoint runs recover distinct decorated graphs from the degrees along their cut-vertex paths. At order n=4m+r there are at least 2^max(0,floor((m-1)/2)-1) decorated types of maximum degree six and with at least ceil((n-1)/2) cuts."
+    "target": "Answer the Skolem method question for pure snakes, and label prescribed low-degree decorated triangular cacti.",
+    "argument": "Each pairing prescribes one short and two long differences per triangle. Nesting controls the joints, and a withheld triple attaches to a prescribed private vertex. At order 4m+1 every sequence of endpoint runs of length one or two is possible. Labeling the private pendant at order 4m+1 uses a finite affine schedule checked in exact integer arithmetic. The construction retains exponentially many degree-six examples at every order."
   },
   "references": [
     "https://doi.org/10.7146/math.scand.a-10490",

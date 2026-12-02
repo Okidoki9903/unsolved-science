@@ -92,4 +92,19 @@ theorem pure_three_flipped_right (s i : Int)
       8 * s - 1 + i + i / 2 < 10 * s - 2 := by
   omega
 
+/-- For the prescribed degree-six order-4m+1 profiles, the early
+right private lies strictly below the last right endpoint. -/
+theorem prescribed_one_right_separation (m a b d : Int)
+    (hOrder : 50 ≤ m) (hLeftMoves : m - 3 ≤ 3 * a)
+    (hRightMoves : 3 * b ≤ 4 * m) (hPlacement : 2 * d + a ≤ 2 * m + 2) :
+    8 * m + 4 + d - a < 10 * m + 2 - b := by
+  omega
+
+/-- The altered late endpoints at order 4m+2 stay in their separated bands
+after duplicating one endpoint move for the prescribed joint. -/
+theorem joint_two_tail_separation (m e : Int)
+    (hOrder : 7 ≤ m) (hParityShift : 0 ≤ e ∧ e ≤ 1) :
+    2 * m + e + 1 < 2 * m + 3 ∧ 9 * m + 5 + e < 10 * m := by
+  omega
+
 end NestedCactus

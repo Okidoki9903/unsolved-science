@@ -11,7 +11,12 @@ DIRECTORY = Path(__file__).resolve().parent
 
 def main():
     results = {}
-    for checker in ("pure/check.py", "check_zero_three.py", "check_one.py", "near2.py"):
+    checkers = (
+        "pure/check.py", "check_zero_three.py", "check_one.py", "near2.py",
+        "prescribed/prescribed_one.py", "prescribed/prescribed_small.py",
+        "joints/one_pendant.py", "joints/near2.py", "private/ordinary.py", "private/odd-verify.py",
+    )
+    for checker in checkers:
         result = subprocess.check_output([sys.executable, "-I", "-B", checker],
                                          cwd=DIRECTORY, encoding="utf-8").strip()
         results[checker] = json.loads(result) if result.startswith("{") else result
