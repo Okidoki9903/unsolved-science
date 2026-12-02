@@ -611,9 +611,11 @@ def apply_review_verdict(
 
     Enforces COI: self-reviews or coi=True are rejected.
     - confirms     -> adds reviewer + faithful review in statement_reviews (T4) + Zenodo dry-run hint
-    - not_new      -> overlay sets novelty_class='known_reformalization' (0 points)
+    - not_new      -> overlay sets class='known_reformalization' (0 points)
     - wrong        -> overlay sets triage='retracted' + returns RETRACTIONS.md entry
     - minor_issues -> overlay sets review_status='issues_found'
+
+    overlay_data is the JSON object from novelty_overrides.json.
     """
     rev = reviewer_handle.strip().lstrip("@")
     sub = submitter_handle.strip().lstrip("@")
@@ -625,9 +627,25 @@ def apply_review_verdict(
     v = verdict.strip().lower()
     if v not in ("confirms", "minor_issues", "wrong", "not_new"):
         raise ValueError(f"Unsupported verdict: {verdict!r}")
+    reference = (reference_url or "").strip()
+    if v == "not_new" and not reference:
+        raise ValueError("not_new verdict requires reference_url pointing to the prior work")
 
     today = date or dt.date.today().isoformat()
     pid = problem_id.upper()
+
+    ov = None
+    if overlay_data is not None:
+        rows = overlay_data.setdefault("overrides", [])
+        target = pathlib.PurePosixPath(submission_path)
+        for row in reversed(rows):
+            row_path = row.get("submission_path") if isinstance(row, dict) else None
+            if isinstance(row_path, str) and row_path and pathlib.PurePosixPath(row_path) == target:
+                ov = row
+                break
+        else:
+            ov = {"submission_path": target.as_posix()}
+            rows.append(ov)
 
     if v == "confirms":
         if reviewers_data is not None:
@@ -655,8 +673,7 @@ def apply_review_verdict(
             if orcid:
                 row["orcid"] = orcid
             rows.append(row)
-        if overlay_data is not None:
-            ov = overlay_data.setdefault("overrides", {}).setdefault(submission_path, {})
+        if ov is not None:
             ov["review_status"] = "confirmed"
         return {
             "action": "t4_upgrade",
@@ -666,13 +683,10 @@ def apply_review_verdict(
         }
 
     if v == "not_new":
-        if not (reference_url and reference_url.strip()):
-            raise ValueError("not_new verdict requires reference_url pointing to the prior work")
-        if overlay_data is not None:
-            ov = overlay_data.setdefault("overrides", {}).setdefault(submission_path, {})
-            ov["novelty_class"] = "known_reformalization"
+        if ov is not None:
+            ov["class"] = "known_reformalization"
             ov["review_status"] = "not_new"
-            ov["reason"] = f"Independent reviewer @{rev}: already known ({reference_url.strip()}). {note}".strip()
+            ov["reason"] = f"Independent reviewer @{rev}: already known ({reference}). {note}".strip()
             ov["reviewed_by"] = rev
             ov["reviewed_date"] = today
         return {
@@ -683,10 +697,9 @@ def apply_review_verdict(
         }
 
     if v == "wrong":
-        if overlay_data is not None:
-            ov = overlay_data.setdefault("overrides", {}).setdefault(submission_path, {})
+        if ov is not None:
             ov["triage"] = "retracted"
-            ov["novelty_class"] = "reproduction"
+            ov["class"] = "reproduction"
             ov["review_status"] = "issues_found"
             ov["reason"] = f"Retracted after expert review by @{rev}: {note}".strip()
             ov["reviewed_by"] = rev
@@ -703,8 +716,7 @@ def apply_review_verdict(
         }
 
     # minor_issues
-    if overlay_data is not None:
-        ov = overlay_data.setdefault("overrides", {}).setdefault(submission_path, {})
+    if ov is not None:
         ov["review_status"] = "issues_found"
         ov["review_note"] = f"@{rev}: {note}".strip()
     return {
