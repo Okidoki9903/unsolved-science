@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30110",
+  "supersedes": "ARXC-30110/sntnthb-orb-phys-69-sklyanin",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Proves Conjecture 5.1 of Hagendorf & Lienardy (arXiv:1911.03348) inside OpenProblemBench (ARXC-30110, ORB-PHYS-67) for all strip lengths L >= 1, arbitrary inhomogeneities u_1,...,u_L in C, and generic elliptic nome 0 < p < 1 at eta = pi/3, t = pi/6. Rescaling R and K+- to Cao-Yang-Shi-Wang (CYSW) normalization removes all theta_2, theta_4 poles by Jacobi duplication, making T_L^cysw(u; p) entire in u, holomorphic in tau = p^{1/2}, and det(T_L^cysw - Lambda_L^cysw I) holomorphic in p on |p| < 1. The 3*eta = pi ideal identity yields closed Lambda_0^cysw, all-L Delta_L quadratic relations, and the homogeneous (c=0) CYSW T-Q relation for all L >= 1. Starting from the p=0 six-vertex base (arXiv:2008.03220 Prop. 4.6), any commuting Puiseux eigenvalue branch approaches Lambda_L^6V with quotient g in Theta_{2L-2}^even(p) vanishing at tau=0, while the linearized L x L CYSW Jacobian J_L^6V is proved nonsingular for every L >= 1 via hierarchical asymptotics u_r = i(L-r)R and strict anti-diagonal dominance (antidiagonal_sum_strict_max). By the Holomorphic Implicit Function Theorem and identity theorem, det(T_L^cysw - Lambda_L^cysw I) = 0 on all |p| < 1 and C^{L+1}. Note: ORB-PHYS-67 is independent of ORB-PHYS-69 (supersedes is set solely for the shared ARXC-30110 index). Verified in pure Lean 4.36.0 core (306 decls) and pure-stdlib Python (verify_all.py, L=1..6).",
+  "date": "2026-12-02",
+  "proof_file": "artifacts/sntnthb-orb-phys-67-susy-8v-strip/SUSY8VertexStrip.lean",
+  "artifact_file": "artifacts/sntnthb-orb-phys-67-susy-8v-strip/README.md",
+  "references": [
+    "https://arxiv.org/abs/2610.11118v1",
+    "https://huggingface.co/datasets/zyli0627/OpenProblemBench/blob/main/problems/ORB-PHYS-67/README.md",
+    "https://arxiv.org/abs/1911.03348",
+    "https://arxiv.org/abs/2008.03220",
+    "https://arxiv.org/abs/1307.2023"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30110",
+    "subproblem": "ORB-PHYS-67",
+    "relationship_to_other_arxc_30110_submissions": "Distinct OpenProblemBench subproblem (ORB-PHYS-67: Conjecture 5.1 of arXiv:1911.03348 for the open inhomogeneous supersymmetric eight-vertex strip); independent of ORB-PHYS-69.",
+    "status": "SOLVED_COMPLETE",
+    "lean4_formal_verification": {
+      "file": "SUSY8VertexStrip.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "declarations_audited": 306,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "K_reflection_sum",
+        "K_reflection_prod",
+        "singlet_fusion_step",
+        "singlet_fusion_susy",
+        "T1_scattering_eigenstate",
+        "L2_scattering_factorization",
+        "bqKZ_implies_eigenstate_L2",
+        "F0_vanishing_theta_ideal",
+        "cysw_TQ_bulk_step",
+        "cysw_Delta_bulk_step",
+        "K_cysw_pole_cancellation",
+        "abel_sum_identity",
+        "distinct_prefix_sum_le",
+        "antidiagonal_sum_strict_max"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-orb-phys-67-susy-8v-strip/verify_all.py"
+  }
+}
