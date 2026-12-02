@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CHEM-10035",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3.12 (stdlib)"
+  ],
+  "date": "2026-11-30",
+  "summary": "Exact matching of gas and dose across the UCI 270 archive reveals reversals on raw and normalized resistance features. Acetaldehyde at 100 and 150 ppmv reverses its central-50% ordering between batches 2 and 3 and forces 20% maximum relative error for any fixed univariate monotone decoder of that channel.",
+  "artifact_file": "artifacts/siddsg7-ordered-dose-drift/analysis.md",
+  "references": [
+    "https://doi.org/10.24432/C5MK6M",
+    "https://doi.org/10.1016/j.dib.2015.01.003",
+    "https://doi.org/10.1016/j.snb.2012.01.074",
+    "https://doi.org/10.1016/j.chemolab.2013.10.012"
+  ],
+  "acknowledges": [
+    "CHEM-10035/jakeybakeypants-spec-audit-calibration-free-sensors"
+  ],
+  "spec_issue": {
+    "loophole": "A calibration evaluation that mixes acquisition batches can hide reversals of dose order at the same gas and concentration levels. Baseline-normalized resistance can still exhibit such reversals. In UCI 270, the acetaldehyde comparison imposes a sharp 20% relative-error lower bound for fixed monotone decoding of the tested feature. It uses no observations from batch 7, which the acquisition report flags for some concentration anomalies.",
+    "proposed_fix": "Include a chronological held-out transfer check. Require identical gas and dose support across compared batches, report group sizes and quantile overlap as well as prediction errors, and show whether the finding survives exclusion of archive batches flagged for concentration anomalies."
+  }
+}
