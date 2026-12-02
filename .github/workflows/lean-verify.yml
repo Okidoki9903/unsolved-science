@@ -55,10 +55,10 @@ jobs:
         id: plan
         env:
           EVENT_NAME: ${{ github.event_name }}
-          BASE_REF: ${{ github.base_ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           if [ "$EVENT_NAME" = "pull_request" ]; then
-            python tools/lean_check.py --changed "origin/${BASE_REF}" --plan "$GITHUB_OUTPUT"
+            python tools/lean_check.py --changed "$BASE_SHA" --plan "$GITHUB_OUTPUT"
           else
             python tools/lean_check.py --all --plan "$GITHUB_OUTPUT"
           fi
@@ -95,8 +95,8 @@ jobs:
       - name: Verify changed Lean proofs and check pinned statements
         if: github.event_name == 'pull_request'
         env:
-          BASE_REF: ${{ github.base_ref }}
-        run: python tools/lean_check.py --require-compile --sandbox --require-kernel-recheck --changed "origin/${BASE_REF}"
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python tools/lean_check.py --require-compile --sandbox --require-kernel-recheck --changed "$BASE_SHA"
 
       - name: Verify every Lean proof in the repository
         if: github.event_name != 'pull_request'

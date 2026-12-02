@@ -16,6 +16,15 @@ import lean_check  # noqa: E402
 
 
 class Comparator(unittest.TestCase):
+    def test_workflow_pins_the_pr_base_for_plan_and_verification(self):
+        workflow = (ROOT / ".github" / "workflows" / "lean-verify.yml").read_text(encoding="utf-8")
+        pr_steps = [step for step in workflow.split("\n      - name: ")[1:] if "--changed" in step]
+        self.assertEqual(len(pr_steps), 2)
+        for step in pr_steps:
+            with self.subTest(step=step.splitlines()[0]):
+                self.assertIn("BASE_SHA: ${{ github.event.pull_request.base.sha }}", step)
+                self.assertIn('--changed "$BASE_SHA"', step)
+
     def test_pinned_statement(self):
         sandbox = os.environ.get("UNSOLVED_LEAN_TEST_SANDBOX") == "1"
         if lean_check.lean_bin() is None and not sandbox:
