@@ -1,0 +1,21 @@
+HLTH-20149: DTU NetMHCIIpan binding-core audit
+Run date: 2026-12-02 UTC. DTU job ID: 6B1078AE000BEFDFC8650237.
+Result: https://services.healthtech.dtu.dk/cgi-bin/webface2.cgi?jobid=6B1078AE000BEFDFC8650237
+The raw report is attached in case the job URL expires.
+
+Run and failures
+26/26 resolved pairs returned results in one PEPTIDEMHC batch, using the 20-mers exactly as supplied. No submitted pair failed. The submitted POST returned HTTP 302; the job ID was read from Location and the result was fetched separately. The output confirms NetMHCIIpan 4.3k, EL mode; context encoding, binding-affinity output, filtering, and non-DP inversion were off. DTU calls 5/26 weak binders and 0/26 strong at its default cutoffs. EL rank estimates presentation likelihood, not measured affinity; a high percentile is not a refutation of the tetramer result.
+
+Five unresolvable pairs (not submitted)
+#2 DRB4; #2 DRB5; #8 DRB4; #11 DQ6; #21 DRB5. The exact tetramer reagent DRB4/DRB5 allele or the DQ alpha/beta allele pair is needed. No subtype was substituted.
+
+Second core within twofold: unknown for all 26
+The service reports one ensemble-selected core and one %Rank_EL for the entire peptide, not separately calibrated ranks for candidate registers. Core_Rel is the fraction of relevant ensemble networks that voted for the reported register; it is not an EL rank or a second-core identity. In this run 18 of 26 had Core_Rel below 1.000; the lowest were #4 DRB1*09:01: FFVAPFPEV (Core_Rel 0.340; peptide EL rank 49.34%), #16 DRB1*04:01: VKEAMAPKH (Core_Rel 0.490; peptide EL rank 46.86%). The other registers and their ranks remain unknown, even for rows with unanimous votes. Settling the twofold test requires a validated, register-resolved scoring and percentile calibration on the same intact 20-mer. A separately submitted 9-mer changes the input and cannot establish this test.
+
+Coordinates
+All peptide coordinates were checked against the mature chains for the corresponding bovine UniProt entries. Reported core coordinates are one-based and inclusive. For #20 the leading A is the final signal-peptide residue. The 20-mer was submitted unchanged, but offset 9 in the raw report maps to mature 9–17, IRCEKDERF, for both alleles. The CSV uses 1–19 for the mature portion of #20, not for the entire submitted 20-mer.
+
+Sources
+DTU output documentation and version history: https://services.healthtech.dtu.dk/services/NetMHCIIpan-4.3/
+Archila et al., 2017, Table E2: https://pmc.ncbi.nlm.nih.gov/articles/PMC5591766/
+UniProt (Bos d 5, 9, 10, 11, 12): P02754, P02662, P02663, P02666, P02668.
