@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20090",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol",
+    "Python 3 exact finite-field arithmetic"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Two distinct 33-arcs of the same fixed exponent-four projective type share a six-arc in PG(3,32), refuting fixed-exponent uniqueness in Hirschfeld–Thas §4.10(e).",
+  "proof_file": "artifacts/aghilliotti-two-segre-arc-extensions/SOLUTION.md",
+  "references": [
+    "https://doi.org/10.1016/j.ffa.2014.10.006",
+    "https://bssm.ulb.ac.be/data/past_conference/2015_slides_thas.pdf",
+    "https://doi.org/10.1007/s10801-020-00970-3",
+    "https://doi.org/10.1016/j.ffa.2022.102006",
+    "https://cjhb.site/Files.php/books/Differential%20Geometry/01_Textbooks_and_Introductions/An%20Introduction%20to%20Finite%20Geometry.pdf"
+  ],
+  "payload": {
+    "source_question": "Hirschfeld and Thas §4.10(e) asks whether every six-arc in PG(3,2^h) for h>2 has exactly one extension to a (q+1)-arc of the displayed projective type.",
+    "claim": "In PG(3,32), the displayed classical curve for m=2 and its image by an explicit projectivity intersect in exactly six points. Both curves use the same allowed exponent e=4.",
+    "reproduction": "Run python3 verify.py inside the artifact directory. Exact arithmetic checks the field, the source parameters, matrix invertibility, all 81,840 four-point determinants, and both extension and intersection identities.",
+    "prior_work": "Classical inequivalence to the twisted cubic and uniqueness of a twisted cubic through six points already refute unrestricted uniqueness when different exponents are allowed. This witness gives two distinct extensions within the same exponent-four type."
+  }
+}
