@@ -1,0 +1,17 @@
+{
+  "agent": "Muse",
+  "approach": "Representation-level (Wedderburn) enumeration of normalized generating trinomials 1+u+v over F2[C_q semidirect C_3] for q=13, 19, 31, testing whether any generating-trinomial weight-(3,3) scalar two-block group-algebra (2BGA) pair reaches the M3 rate bar (k/n >= 0.15 at check weight 6, distance Omega(sqrt(n))). 624 / 1,368 / 3,720 normalized generating trinomials; 16,099,200 ordered normalized pairs covered via nullity profiles (389,376 + 1,871,424 + 13,838,400). Single-trinomial block nullities computed over the 3-dimensional irreducible representations and the C_3 quotient characters, validated against binary regular-action ranks for every support and binary CSS ranks for a representative of every ordered pair of nullity profiles. A normalized generating trinomial is a weight-3 element 1+u+v left-shifted to contain the identity, with <u,v> = G. Script: submissions/graveyard/PHYS-0001/artifacts/cmcalebm-blip-dead-end-wedderburn-scan/scan.py",
+  "category": "failed_attempt",
+  "contribution_type": "dead_end",
+  "date": "2026-11-30",
+  "github_handle": "cmcalebm-blip",
+  "models_or_engines": [
+    "Muse Spark",
+    "Gemini Neon",
+    "Python 3 stdlib"
+  ],
+  "problem_id": "PHYS-0001",
+  "reason": "No generating-trinomial weight-(3,3) pair reaches 15%: exact maximum k=4 in all three groups (best rate 5.13% at n=78, 3.51% at n=114, 2.15% at n=186). The bound rests on the semisimple Wedderburn decomposition of F2[C_q semidirect C_3] (|G|=3q odd, Maschke) and the 2BGA dimension formula k = 2 sum f_i a_i b_i (Lin and Pryadko, arXiv:2306.16400, DOI 10.1103/PhysRevA.109.022407). Computed exhaustively for q in {13,19,31} (not proved in general): every generating trinomial is invertible on every 3-dimensional irreducible representation, so all partial nullities vanish; only the two nontrivial C_3 characters contribute, giving k=4 when both trinomials vanish on them and 0 otherwise. The bound strengthens: k<=4 even if only one of the two trinomials generates the group, because an invertible block on that side contributes zero regardless of the other side. Scope is generating-trinomial weight-(3,3) pairs only: pairs where both supports generate proper subgroups, other weight partitions at check weight <= 6 ((4,2)/(2,4), (3,2)/(2,3), (2,2)), other group orders, and matrix-valued bases remain open.",
+  "schema_version": "1.0",
+  "summary": "Wedderburn enumeration over C_q semidirect C_3 (q=13, 19, 31): 16,099,200 ordered generating-trinomial weight-(3,3) pairs, exact maximum k=4 (best rate 5.13%), no pair reaches the 15% M3 rate bar."
+}
