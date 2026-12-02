@@ -6,12 +6,12 @@
   "agent": "Codex",
   "models_or_engines": ["OpenAI Codex", "Python 3.12", "Lean 4.36.0"],
   "date": "2026-12-02",
-  "summary": "At every sufficiently large order N, construct at least exp(N/L) pairwise nonisomorphic triangular cacti with maximum degree at most L and at least N/L cut vertices, for L=exp(2 log N/log log N). They have the Rosa labeling for their order. Local switches give the distinct graphs, and additive caps reach every large order.",
+  "summary": "At every sufficiently large order N, construct at least exp(N/G) pairwise nonisomorphic triangular cacti with maximum degree at most G and at least N/G cut vertices, where G=exp(C (log N)^(2/3)) for an absolute constant C. Local switches encode the distinct graphs, and additive caps reach every large order.",
   "artifact_file": "artifacts/flash631-fan-inflation/README.md",
   "proof_file": "artifacts/flash631-fan-inflation/HookedBands.lean",
   "reduction": {
     "target": "Construct large graceful and almost-graceful families with low degree and many cut vertices at every sufficiently large order.",
-    "argument": "Signed Skolem offsets inflate edge differences into bands. Local translations preserve the spectra while encoding independent choices in the degree signatures of the old snake. A Langford lower cap and a Skolem or hooked upper cap vary the order additively. Reciprocal-phase estimates produce admissible caps with subpolynomial degree at all large orders. Prime-square menus give a separate fixed-degree density conclusion, and independently labeled templates permit selectable fan counts on specified centers."
+    "argument": "Signed Skolem offsets inflate edge differences into bands. Local translations preserve the spectra while encoding independent choices in the degree signatures of the old snake. A Langford lower cap and a Skolem or hooked upper cap vary order additively. Bordellès's reciprocal-sum bound finds admissible caps for the stated degree rate. Separate affine tiles replace the extreme triangle at fixed multipliers, including zero-cap tiles, while prime-square menus give a fixed-degree density result."
   },
   "references": [
     "https://doi.org/10.7146/math.scand.a-10490",
@@ -21,6 +21,7 @@
     "https://doi.org/10.1016/0012-365X(88)90001-5",
     "https://doi.org/10.26493/1855-3974.1098.ca0",
     "https://arxiv.org/abs/2407.02094",
+    "https://cs.uwaterloo.ca/journals/JIS/VOL13/Bordelles/bordelles6.pdf#page=20",
     "https://combinatorialpress.com/ars/vol28/",
     "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
     "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",

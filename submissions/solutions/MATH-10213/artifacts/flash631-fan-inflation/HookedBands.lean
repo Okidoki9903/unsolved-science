@@ -70,4 +70,20 @@ theorem top_hole (s last c : Int) (hs : 1 ≤ s)
   unfold HookedBand HookedOffset
   omega
 
+/-- The three-cell spectrum bounds the number of additional local blocks. -/
+theorem tile_cap_bound (s h x y z : Int)
+    (hs : y+3*z=s) (hn : x+y+z=2*s+1+h)
+    (hx : x≤2*s+1) : h+2*z≤s := by
+  omega
+
+/-- The lower and upper AC offset sums in the shifted palette cannot agree. -/
+theorem shifted_tile_impossible (s h x : Int) (hs : 1≤s)
+    (hh : 0≤h ∧ h≤s) (hx : s+h+1≤x)
+    (hSums : x*(3*x-6*h-1)≤2) : False := by
+  have hfactor : 2≤3*x-6*h-1 := by omega
+  have hprod : 2*x≤(3*x-6*h-1)*x :=
+    Int.mul_le_mul_of_nonneg_right hfactor (by omega)
+  rw [Int.mul_comm (3*x-6*h-1) x] at hprod
+  omega
+
 end FanInflation

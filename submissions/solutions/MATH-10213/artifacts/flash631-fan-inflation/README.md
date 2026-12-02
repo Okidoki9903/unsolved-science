@@ -1,6 +1,6 @@
 # Many decorated triangular cacti at every large order
 
-Let $N$ count triangle blocks and put $L(N)=\exp(2\log N/\log\log N)$. At every sufficiently large integer order $N$, there are at least $\exp(N/L(N))$ pairwise nonisomorphic triangular cacti with maximum degree at most $L(N)$ and at least $N/L(N)$ cut vertices. Each has a graceful labeling when $N\equiv0,1\pmod4$ and an almost-graceful labeling when $N\equiv2,3\pmod4$. The degree bound is subpolynomial in $N$, and the number of graphs is at least $\exp(N^{1-o(1)})$. [Explicit degree and count rate](RATE.md)
+Let $N$ count triangle blocks. There is an absolute constant $C>0$ such that, with $G(N)=\exp(C(\log N)^{2/3})$, every sufficiently large integer order $N$ supports at least $\exp(N/G(N))$ pairwise nonisomorphic triangular cacti with maximum degree at most $G(N)$ and at least $N/G(N)$ cut vertices. Each has a graceful labeling when $N\equiv0,1\pmod4$ and an almost-graceful labeling when $N\equiv2,3\pmod4$. The reciprocal-sum proof leaves $C$ and the starting order unspecified. [Degree and count rates](RATE.md)
 
 A second estimate starts at the explicit threshold $N=18{,}496$. At every order from there on, it supplies at least $3^{\sqrt N/204}$ such graphs with maximum degree at most $310\sqrt N$ and at least $\sqrt N/136$ cut vertices. [Additive cap and both every-order arguments](ADDITIVE.md)
 
@@ -18,6 +18,10 @@ For every $n\ge4$ with $n\equiv0,1\pmod4$, this construction gives at least $3^{
 For each old block with a nonzero parent, independently move either of two groups of three new triangles. A move changes the attachment sites and preserves all vertex labels and edge differences. The old cut-vertex path is recoverable from the high-degree vertices, and its reflection is the only possible ambiguity in the count. Every output retains at least $n-1$ cut vertices. [Local switches and counting proof](LOCAL-TRADES.md)
 
 A separate use of the same product makes fan counts selectable on a given gracefully labeled cactus. At each of at least $\lceil(r+2)/5\rceil$ identified nonzero vertices, one may choose any count in $\{0,6,\ldots,6k\}$ independently, where $r$ is a positive multiple of four with $9r+4\le n$. The root receives the rest of the new triangles. [Selectable fan counts](PROGRAMMABLE.md)
+
+## Replacing the extreme triangle at fixed multipliers
+
+Any gracefully labeled $n$-triangle cactus has a triangle containing the edge of difference $3n$. Replacing its inflation by one finite tile changes the output order to $tn+h$. For each $s=3,4,5,6$ and $t=2s+1$, the verified tiles realize all $h\in[0,s]$ with $h\equiv s\pmod2$. This includes zero-cap orders $9n$ and $13n$. The old cut vertices remain, and the unchanged blocks retain their scaled incidences. The three-cell palette itself forces $h\le s$. A shifted variant that tries to start from an almost-graceful input while keeping the old interior bands has an exact offset-sum obstruction. [Extreme-triangle tiles and limits](EXTREME-TILE.md)
 
 ## Base inflation and the cap
 
@@ -92,8 +96,9 @@ python -I -B check_trades.py
 python -I -B check_program.py
 python -I -B check_additive_orders.py
 python -I -B check_additive_density.py
+python -I -B check_extreme_tile.py
 ~~~
 
-The product replay checks 56 complete labelings and detects three invalid compositions. The switch replay covers 1,440 cases across ten factors, including a repeated-parent branch and recovery of the old spine from the graph. The selectable-fan replay checks 79 full labelings across both template windows, and separately checks 243 profiles for the snake isomorphism count. The additive-cap replay checks complete labelings and order arithmetic. The density replay uses exact rational products and finite CRT controls. The infinite order and rate estimates come from the written proofs. [Verification record](verification.json)
+The product replay checks 56 complete labelings and detects three invalid compositions. The switch replay covers 1,440 cases across ten factors, including a repeated-parent branch and recovery of the old spine from the graph. The selectable-fan replay checks 79 full labelings across both template windows, and separately checks 243 profiles for the snake isomorphism count. The additive-cap replay checks complete labelings and order arithmetic. The density replay uses exact rational products and finite CRT controls. The tile replay checks all 14 affine witnesses and 120 full compositions. The infinite order and rate estimates come from the written proofs. [Verification record](verification.json)
 
-The Lean file proves sign symmetry, the two boundary exchanges, disjointness and the exact interval union for adjacent hooked bands. It also checks the first-cell cap intersection, the top vertex hole and the separation of labels with distinct offset residues. The graph construction and Skolem pairing existence are supplied by the written proof and its cited theorems. [Lean arithmetic](HookedBands.lean)
+The Lean file proves sign symmetry, the two boundary exchanges, disjointness and the exact interval union for adjacent hooked bands. It also checks the first-cell cap intersection, the top vertex hole, separation of distinct offset residues, and the final integer inequalities for the tile bounds. The written proofs give the graph constructions and the analytic order estimates. [Lean arithmetic](HookedBands.lean)

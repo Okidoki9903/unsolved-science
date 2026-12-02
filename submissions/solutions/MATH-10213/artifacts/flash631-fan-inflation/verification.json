@@ -1,12 +1,14 @@
 {
-  "baseCommit": "a66ee2c4d945696ada339673668dad681c23bb72",
+  "baseCommit": "e43d6fb654c8ed411230d2b5986ef58b11ed05c3",
   "logicalProcessors": 1,
+  "evidenceSource": "Git-index file bytes",
+  "relativeLinksChecked": 22,
   "python": {
     "version": "3.12.14",
     "commandsFromArtifactDirectory": {
       "check.py": {
         "command": "python -I -B check.py",
-        "elapsedSeconds": 0.144476,
+        "elapsedSeconds": 0.138439,
         "result": {
           "windmillCompositions": 48,
           "gracefulWindmillCompositions": 24,
@@ -109,7 +111,7 @@
       },
       "check_trades.py": {
         "command": "python -I -B check_trades.py",
-        "elapsedSeconds": 1.540863,
+        "elapsedSeconds": 1.689306,
         "result": {
           "factors": [
             {
@@ -309,7 +311,7 @@
       },
       "check_program.py": {
         "command": "python -I -B check_program.py",
-        "elapsedSeconds": 0.738824,
+        "elapsedSeconds": 0.754622,
         "result": {
           "literal": [
             {
@@ -377,14 +379,14 @@
       },
       "check_additive_orders.py": {
         "command": "python -I -B check_additive_orders.py",
-        "elapsedSeconds": 3.00472,
+        "elapsedSeconds": 2.993803,
         "result": [
           "231769 arithmetic checks; 270 literal graphs; orders [204, 206, 253, 255, 737, 912, 2330, 2883, 21204, 21206, 26293, 26295]"
         ]
       },
       "check_additive_density.py": {
         "command": "python -I -B check_additive_density.py",
-        "elapsedSeconds": 0.576138,
+        "elapsedSeconds": 0.725542,
         "result": [
           "p <= 47, 11 moduli: covered 0.071538649706, 0.066060550181, mean 0.068799599944",
           "p <= 100, 21 moduli: covered 0.126019777803, 0.120371915281, mean 0.123195846542",
@@ -396,19 +398,40 @@
           "residue 3: 20160/20449 escaped",
           "6669 orders <= 100000 by both methods (p <= 47)"
         ]
+      },
+      "check_extreme_tile.py": {
+        "command": "python -I -B check_extreme_tile.py",
+        "elapsedSeconds": 0.141636,
+        "result": {
+          "symbolicPositiveTiles": 14,
+          "fixedCenterHalfWidths": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "fullCompositions": 120,
+          "s2h0Independent": {
+            "states": 266,
+            "exactCovers": 168,
+            "connectedTiles": 0
+          },
+          "analyticStarControls": 7,
+          "shiftedInequalityControls": 1088
+        }
       }
     }
   },
   "lean": {
     "toolchain": "leanprover/lean4:v4.36.0",
     "command": "python -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10213/artifacts/flash631-fan-inflation/HookedBands.lean",
-    "elapsedSeconds": 8.693848,
+    "elapsedSeconds": 8.143871,
     "compiled": true,
     "kernelRechecked": true,
-    "declarations": 21,
+    "declarations": 27,
     "notes": [
       "inert-export kernel recheck passed (leanchecker)",
-      "axiom audit passed on 21 declarations: only propext, Classical.choice, Quot.sound"
+      "axiom audit passed on 27 declarations: only propext, Classical.choice, Quot.sound"
     ]
   },
   "sha256": {
@@ -417,14 +440,17 @@
     "check.py": "6e5ccb86b34b2795e2157bcebc26d2e5c96b2373342505235b4249aaf90e5873",
     "check_additive_density.py": "34e382e83da15a6d553c93e17c862d1624513a3b978f6816d66a586753dc3391",
     "check_additive_orders.py": "b652ff685a5879227827ab66a3617570be84ae142cffa8565a5c6bf391d3d822",
+    "check_extreme_tile.py": "21418078c0796e6bad972c567bbd65a2681449e43a1eda8b5c7ce82ba20d9fdf",
     "check_program.py": "d08d97d8fd1bc25908a8b7e02a76ca8765e31b8744dfba5b5848e1ef1315831d",
     "check_trades.py": "f3d20adb8005764fd2e78c3af1805f349e0190d947d9fb0d87062a6b5d282e15",
-    "HookedBands.lean": "d1e60cb7799594344962009c38c5c6b0014cec9bd32a0300c4b102664c315ac0",
+    "EXTREME-TILE.md": "99f286678cb1345972f53aa0e107f0d57facdd92b048a63046831dc0325c61eb",
+    "extreme_tiles.json": "f20b1ec781796cca58adf2276554ffdaab90fe58416ade286193b23f8f663d1f",
+    "flash631-fan-inflation.json": "ca04190cc58a64a8543e306ca1838e81bc1c4bfc848f082e8481cb55d3f80343",
+    "HookedBands.lean": "04e0576fe028327e980cee59ba75a545c715a3c5c8874c35e93651d1f3fed703",
     "LOCAL-TRADES.md": "fa805867b2c96a3c7d492566d79d24de88ab89514cc06a6ddc85a7bd093faadb",
     "PROGRAMMABLE.md": "b6584f2da3b816b86a60f2488f7001c18f0bfdb4aa80f14ad9bcd60ecf68cfed",
-    "RATE.md": "4a3dd81a7067ab94ff2933e1def9c904531499626cd758e251c251f61d679044",
-    "README.md": "681efdbfd5c59d47ff2a974366f3f8dc33238901a21fb0594c363707068e01c2",
-    "flash631-fan-inflation.json": "283a827a981ec8387176f6b5f35298769de1bc446f9a862463a68304b158ca1b"
+    "RATE.md": "a3b563c973d5d6faf2c5f7669a9d7d61359040d19652c04cec02cf767cb31558",
+    "README.md": "3f69b9cd91bc48880f2d2b965c17ee08a4746c4e8e0e15de2e5fac82c5b9570b"
   },
   "hookedPairingProvenance": {
     "order": 39,
