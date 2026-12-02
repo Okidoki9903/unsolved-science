@@ -141,7 +141,7 @@ class BundleTests(unittest.TestCase):
         with self.assertRaises(zp.ZenodoPublishError) as ctx:
             zp.select_entries(payload, "PHYS-DOES-NOT-EXIST", False)
         self.assertIn("PHYS-DOES-NOT-EXIST", str(ctx.exception))
-        self.assertIn("verified.json", str(ctx.exception))
+        self.assertIn("verified showcase", str(ctx.exception))
 
     def test_all_verified_release_bundle(self) -> None:
         payload = zp.load_verified(ROOT)
@@ -211,6 +211,19 @@ class MetadataTests(unittest.TestCase):
 
 
 class DryRunAndTokenTests(unittest.TestCase):
+    def test_dry_run_finds_problem_missing_from_committed_feed(self) -> None:
+        problem_id = "FORM-21939"
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(
+            zp, "load_verified", return_value={"entries": []}
+        ):
+            code = zp.main(
+                ["--problem-id", problem_id, "--dry-run", "--root", str(ROOT), "--output-dir", tmp],
+            )
+            self.assertEqual(code, 0)
+            result = json.loads((Path(tmp) / "zenodo-result.json").read_text(encoding="utf-8"))
+            self.assertEqual({entry["problem_id"] for entry in result["entries"]}, {problem_id})
+            self.assertTrue(Path(result["zip_path"]).is_file())
+
     def test_dry_run_phys_0005_makes_no_network_calls(self) -> None:
         def boom(*_args, **_kwargs):
             raise AssertionError("dry-run must not perform any HTTP requests")
