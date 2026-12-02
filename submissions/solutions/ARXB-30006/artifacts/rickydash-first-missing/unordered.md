@@ -59,7 +59,7 @@ Fix \(0<p<1\). Let \(t_k\) be the unique solution \(F_k(t_k)=p\) and take \(n=\l
 
 ## Computational scope
 
-The unordered split recursion constructs the shape probabilities without leaf labels. Equal-child splits have an additional factor of two only when the two child shapes differ. The calculator groups exactly equal rational probabilities and records their multiplicities before evaluating the product numerically. A product over all distinct shapes can grow large, even though its size is subpolynomial in the host leaf count at the asymptotic transition. The proof gives no elementary limiting expression for these products after normalizing by a single rare shape. It also gives no explicit finite-tree confidence interval. The asymptotic two-point theorem is a written argument for mathematical review.
+The unordered split recursion constructs the shape probabilities without leaf labels. Equal-child splits have an additional factor of two only when the two child shapes differ. The calculator groups exactly equal rational probabilities and records their multiplicities before evaluating the product numerically. A product over all distinct shapes can grow large, even though its size is subpolynomial in the host leaf count at the asymptotic transition. The proof gives no elementary limiting expression for these products after normalizing by a single rare shape. Direct finite-tree recurrences enclose the actual probability error at 256, 512 and 1,000 leaves. The asymptotic two-point theorem is a written argument for mathematical review. [Finite-tree verification](./finite.md)
 
 ## Exact checks and calculator
 

@@ -72,7 +72,7 @@ For fixed real \(x\) and the integer \(n\) specified after (1), \(n d_k=\log h_k
 
 ## Scope and reproduction
 
-This refines Open Problem 7 for the first missing **ordered** shape under the critical split law. In the unordered convention all oriented caterpillars collapse to a single shape and the least likely shape itself changes. The separate unordered proof gives its transition by a product over shape probabilities. A numerical error bound at a specified finite \(n\) remains open. [Unordered law](./unordered.md) The largest repeated clade concerns a different statistic. [Earlier repeated-clade result](https://github.com/Okidoki9903/unsolved-science/pull/3951)
+This refines Open Problem 7 for the first missing **ordered** shape under the critical split law. In the unordered convention all oriented caterpillars collapse to a single shape and the least likely shape itself changes. The separate unordered proof gives its transition by a product over shape probabilities. Direct tree recurrences now enclose the finite error for both conventions at 256, 512 and 1,000 leaves. The largest repeated clade concerns a different statistic. [Unordered law](./unordered.md) · [Finite error certificates](./finite.md) · [Earlier repeated-clade result](https://github.com/Okidoki9903/unsolved-science/pull/3951)
 
 Run the exact checks and calculate the index and transition probabilities with the following commands from this directory. The prediction is asymptotic. The finite comparisons use exact rational tree probabilities.
 

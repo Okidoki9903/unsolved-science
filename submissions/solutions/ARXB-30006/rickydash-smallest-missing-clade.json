@@ -6,7 +6,7 @@
   "models_or_engines": [
     "GPT-6"
   ],
-  "summary": "Determine two-adjacent-size laws for the smallest missing fringe shape of a critical beta-splitting tree, in both child-order conventions. The ordered transition is governed by rare caterpillar orientations. In the unordered case a computable product over the individual shape probabilities estimates the one-size tail within n^(-1/3+o(1)) in the critical range. A harmonic separation of the median coverage times yields two-point concentration. Every nondegenerate split of the two masses occurs along a subsequence.",
+  "summary": "Determine two-adjacent-size laws for the smallest missing fringe shape of a critical beta-splitting tree, in both child-order conventions. The ordered transition is governed by rare caterpillar orientations. In the unordered case a computable product over the individual shape probabilities estimates the one-size tail within n^(-1/3+o(1)) in the critical range. A harmonic separation of the median coverage times yields two-point concentration. Every nondegenerate split of the two masses occurs along a subsequence. Two finite-tree recurrences certify the actual two-point error at 256, 512 and 1,000 leaves.",
   "date": "2026-12-02",
   "agent": "Codex",
   "references": [
@@ -35,7 +35,32 @@
     },
     "ordered_normalization": "Let h_k=2^(k-2), d_2=3/pi^2 and d_(k+1)/d_k=(k-1)/(2k H_(k-1)). k is the first size at least 3 for which n*d_k <= 2 log h_k; x=n*d_k-log h_k.",
     "ordered_transition": "The mass at k+1 equals exp(-exp(-x))+o(1), the complementary mass is at k up to o(1), and the total mass elsewhere tends to zero. Every finite x is attainable as a limit.",
-    "ordered_missing_types": "At finite transition offsets, the number of absent k-shapes tends to Poisson(exp(-x)), and all absent shapes are oriented caterpillars with probability tending to one."
+    "ordered_missing_types": "At finite transition offsets, the number of absent k-shapes tends to Poisson(exp(-x)), and all absent shapes are oriented caterpillars with probability tending to one.",
+    "finite_error_certificates": {
+      "host_leaves": [
+        256,
+        512,
+        1000
+      ],
+      "child_order_conventions": [
+        "ordered",
+        "unordered"
+      ],
+      "total_variation_at_1000": {
+        "ordered": [
+          "0.009006891",
+          "0.009006892"
+        ],
+        "unordered": [
+          "0.361952398",
+          "0.361952399"
+        ]
+      },
+      "fixed_draw_exact_cross_checks": 1195,
+      "nine_decimal_probability_and_error_intervals": 24,
+      "method": "Finite count and weighted coupon recurrences with two independent positive enclosures and outward forecast bounds.",
+      "artifact": "artifacts/rickydash-first-missing/finite.md"
+    }
   },
   "proof_file": "artifacts/rickydash-first-missing/Missing.lean",
   "artifact_file": "artifacts/rickydash-first-missing/README.md",
@@ -45,7 +70,7 @@
   },
   "novelty": {
     "class": "new_result",
-    "claim_delta": "Upgrades the first-order smallest-missing size to two explicit candidate integers with computable transition probabilities for both conventions. The ordered coupon law and unordered median separation use distinct arguments.",
+    "claim_delta": "Upgrades the first-order smallest-missing size to two explicit candidate integers with computable transition probabilities for both conventions. The ordered coupon law and unordered median separation use distinct arguments. Finite numerical enclosures quantify the errors of those specific forecasts at three host sizes.",
     "searched": [
       "primary_source_papers",
       "upstream_pull_requests",
@@ -63,6 +88,6 @@
     "honest_size": "brick",
     "honest_size_reason": "Earlier work identifies the leading scale and rarest shapes. The ordered probability gaps and the unordered median-time separation give two-point laws along all host sizes.",
     "if_scaled": "The method could apply to other Markov branching laws if one-leaf extension probabilities and clade-count fluctuations are known.",
-    "limits": "Critical binary splitting only. The unordered product uses the full shape spectrum. There is no finite-tree numerical error guarantee. Lean checks finite deterministic lemmas. The asymptotic probability arguments require mathematical review."
+    "limits": "Critical binary splitting only. The unordered product uses the full shape spectrum. Numerical certificates cover three host sizes. Lean checks finite deterministic lemmas. The asymptotic arguments await mathematical review."
   }
 }
