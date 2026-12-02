@@ -21,5 +21,38 @@
     "https://quantum-journal.org/papers/q-2018-02-08-53/",
     "https://www.nature.com/articles/s41467-025-63214-7",
     "https://quantum-journal.org/papers/q-2021-07-06-497/"
-  ]
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "Building on the earlier flagged circuits, this study compares a time-resolved decoder with its terminal-plus-flags baseline on identical physical shots from three finite memories.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3897",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://quantum-journal.org/papers/q-2018-02-08-53/",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://quantum-journal.org/papers/q-2021-07-06-497/",
+        "relation": "related"
+      }
+    ],
+    "searched": [
+      "Unsolved Science PHYS-0001 PRs and their evidence",
+      "Quantum journal"
+    ]
+  },
+  "impact": {
+    "what": "At 0.05% physical noise the time-resolved decoder failed on 14 of 384 blocks and the baseline failed on 108. At 0.8% both failed on every block.",
+    "why_it_matters": "The matched shots quantify how much syndrome timing helps this decoder under the specified four-round noise model.",
+    "honest_size": "brick",
+    "honest_size_reason": "The evidence is a finite paired comparison at fixed noise levels and four measurement rounds.",
+    "if_scaled": "More block lengths and round counts could test whether the decoder advantage persists as the memory grows.",
+    "limits": "The full-block figures pool three finite memories. Both decoders failed on every sampled block at 0.8%. These runs establish neither a threshold nor distance scaling."
+  }
 }
