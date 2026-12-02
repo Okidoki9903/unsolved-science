@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20620",
+  "title": "Sharp bounds on disagreement between paired glucose sensors under time reassignment",
+  "entrypoint": {
+    "script": "analyze.py",
+    "command": "python fetch.py data.zip && python analyze.py data.zip replay && python verify.py data.zip replay && python sensitivity.py data.zip replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 20261202,
+  "deterministic_notes": "All cohort joins, sorting and quality filters are deterministic. Participant-bootstrap intervals use a fixed NumPy seed. The separate sensitivity script adds explicitly exploratory cross-day and range-filter analyses.",
+  "datasets": [
+    {
+      "name": "CGMacros source archive (Gutierrez-Osuna, Kerr, Mortazavi and Das)",
+      "url": "https://physionet.org/files/cgmacros/1.0.0/CGMacros_dateshifted365.zip",
+      "sha256": "05c8b0e6f1a2757050aced55ce4bf6ab2ac9b30f2fd8ca193056812d9c621d4d",
+      "version": "1.0.0",
+      "license": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "2e90dab77d32e8c9ab40978798cec8f65b00b7346d0ddd95f01b473abf30f644"
+    },
+    {
+      "path": "agreement.png",
+      "sha256": "66800c1e125f42b05c20fdef91f1582324ef448b11a4a1824051834432d72d09"
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "9536306ec51d15ab3df31953c5287899332de910157f79ab698c3f33abe7c124"
+    },
+    {
+      "path": "fetch.py",
+      "sha256": "857cdb5d6dfbc71b9c6ddda7e239e2594cdf33af99fb9f84c98e0b32a6e7e099"
+    },
+    {
+      "path": "plot.py",
+      "sha256": "9cc548aaaceaf83cf54cec28f1ca93dd1bfc6c613e8f0f905e6eabed6a010385"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "4cf1cdecd74f97d0c7a0fcbde7e88e0550b9e6ed42f68cd97017440c73a729e3"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "7f23be70c09a55aa5d8fae7a4ae2a74cd6d50e19e23ace52f2a6437ac078ce5a"
+    },
+    {
+      "path": "results/results.json",
+      "sha256": "36fb06ae6be3f68995b5794bb30f59f0f065c0db54c825e44f1d7563cd1e16a7"
+    },
+    {
+      "path": "results/sensitivity.json",
+      "sha256": "55949abfe0e5363c605d437c67bb1a1d6765e37b75b692c2854c7a6c78338c6c"
+    },
+    {
+      "path": "sensitivity.py",
+      "sha256": "85283764329f533d7ab127f67748193759cd584679908f8aba8e61e5ac13f7e9"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "adb76ab55b20290010e1810ee537801fcdd1da7f1914b2c399ce6f9252937b95"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Participants with a first day and three or more later days",
+      "value": 44,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Distinct later paired minutes",
+      "value": 561158,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Synchronous mean absolute difference in mg/dL",
+      "value": 34.27637455426705,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Sharp within-day reassignment floor in mg/dL",
+      "value": 32.8903748230348,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Ratio of retiming floor to synchronous gap",
+      "value": 0.9595639927134677,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Held-day change after a day-one offset in mg/dL",
+      "value": -14.853617819812609,
+      "output_file": "results/results.json"
+    }
+  ]
+}

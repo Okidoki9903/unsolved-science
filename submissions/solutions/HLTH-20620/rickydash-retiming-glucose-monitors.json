@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20620",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "Across 44 paired wearers and 391 later days in CGMacros, synchronous disagreement was 34.28 mg/dL. Even the best within-day permutation left 32.89 mg/dL, or 95.96% of the gap (participant-bootstrap 95% interval 93.13–98.05%). A first-day sensor-to-sensor offset reduced later disagreement by 14.85 mg/dL.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "proof_file": "artifacts/rickydash-retiming-glucose-monitors/repro.json",
+  "reduction": {
+    "target": "Separate the sharp contribution of observation-preserving time reassignment from persistent disagreement between two concurrent CGM series.",
+    "argument": "Sorted pairing is the optimal one-to-one assignment under absolute loss by uncrossing. For a binary threshold the optimal mismatches equal the absolute difference in marginal positive counts. Apply the bounds independently per person and day, retain the first eligible day only for training a fixed offset, and evaluate the remaining days. An independent empirical-CDF calculation reproduces all primary metrics."
+  },
+  "references": [
+    "https://doi.org/10.13026/3z8q-x658",
+    "https://doi.org/10.1038/s41597-025-05851-7",
+    "https://doi.org/10.1093/clinchem/hvac192",
+    "https://doi.org/10.1177/19322968241267768"
+  ]
+}
