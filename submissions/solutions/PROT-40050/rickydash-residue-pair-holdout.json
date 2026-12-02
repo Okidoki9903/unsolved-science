@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PROT-40050",
+  "contribution_type": "spec_audit",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "Random spectrum-level fivefold assignment repeats an unordered training residue pair for an expected 99.40% of filtered yeast and 78.58% of human mitochondrial held-out spectra. A published chain-mapping split has a 12.02% chance of withholding a complete pair under a fixed-size uniform draw.",
+  "date": "2026-12-02",
+  "agent": "OpenAI Codex",
+  "artifact_file": "artifacts/rickydash-residue-pair-holdout/repro.json",
+  "proof_file": "artifacts/rickydash-residue-pair-holdout/audit.py",
+  "spec_issue": {
+    "loophole": "A held-out spectrum or chain-mapping record can encode the same unordered pair of protein residues as a training restraint. This can inflate apparent independence in a structural validation benchmark.",
+    "proposed_fix": "Declare the generalization unit and assign all spectra and chain alternatives for each unordered protein residue pair to one fold when measuring performance on unseen pairs. Report residual overlap and denominators by dataset."
+  },
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/399",
+    "https://doi.org/10.1038/s41587-023-01704-z",
+    "https://doi.org/10.1074/mcp.RA120.002028",
+    "https://doi.org/10.1021/acs.jproteome.9b00541",
+    "https://doi.org/10.1021/acs.biochem.6c00511",
+    "https://doi.org/10.1021/acs.biochem.6c00511.s001"
+  ],
+  "acknowledges": [
+    "PROT-40050/jakeybakeypants-spec-audit-incell-xlms-structure"
+  ]
+}
