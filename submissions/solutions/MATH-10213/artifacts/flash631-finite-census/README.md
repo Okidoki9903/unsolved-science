@@ -1,5 +1,17 @@
 # Finite triangular cactus certificates: orders 14–17
 
+## What an arbitrary input table can label
+
+The census uses one selected table for every shape of each checked order. An additional theorem reverses those quantifiers on a restricted family. With K leaf triangles on either or both tips of prescribed windmill vanes, every table works at n ≥ 86K. Allowing arbitrary rooted pieces on one tip of each decorated vane, n ≥ 10,000(K+1) suffices for K off-hub triangles. The proofs preserve each input row's three edge lengths. [Every-table construction](every-table/EVERY-TABLE.md) · [Arbitrary rooted pieces](every-table/ROOTED-FOREST.md)
+
+The standalone checker enumerates all 686 tables through order eight, and compares its allowed placements with direct calculations on physical labels. The separate rooted-forest replay records both the successful examples and four smaller cases where the chosen search ran out of choices. Lean proves local row identities, candidate recovery, a finite pruning lemma and numerical bounds. The written proofs establish the full graph statements. [Computation and controls](every-table/CHECKS.md) · [Lean scope](every-table/LEAN-CHECK.md) · [Rooted-forest replay](every-table/forest-replay.json)
+
+At each n ≥ 1024(K+1), a single explicit table accepts all shapes with K triangles away from a marked hub, including arbitrary branching at both tips of a vane. For a fixed budget b, at most 1480(b+1)+3 prescribed pairs suffice at n ≥ 4800(b+1). Every valid completion of those pairs works for every shape with K ≤ b. The [earlier one-hub proof](https://github.com/Okidoki9903/unsolved-science/pull/3754) selects pairs for the graph it is given and reaches a smaller order. [Both-tip construction](every-table/UNIFORM.md) · [Sparse prescription](every-table/SPARSE.md)
+
+For a given budget b, a single seed of order M can also be used in larger tables. When M is 4 modulo 12, M ≥ 1024(b+1) and n ≥ 9M+13, at least 2^t distinct tables each label every shape under that budget, with t = 4 floor((n−1−3M)/36). The count distinguishes sets of pairs even after their rows are reordered. The proof uses classical Langford existence and a threefold expansion. [Translated-seed proof and checks](every-table/TEMPLATE.md)
+
+## Complete finite orders
+
 For every unlabelled triangular cactus with 14, 15, 16 or 17 triangles, the recorded computation found a literal Rosa labeling. The inventories contain 98,473, 321,572, 1,063,146 and 3,552,563 shapes, respectively: 5,035,754 in total. The general conjecture remains open. The original order-14–16 records and a separate fixed-partition stream for orders 15–17 passed a compiled Lean checker. Lean proves the labels of individual accepted records; the topology, completeness and fixed-partition checks lie outside that proof. The written counting argument and separate Python checks support the graph census. [Lean proofs and replay](LEAN.md)
 
 For a cactus with `n` triangles there are `2n+1` vertices and `3n` edges. At orders 14 and 15 the labels are distinct and lie in `{0, ..., 3n-1, 3n+1}`. The edge differences are exactly `{1, ..., 3n-1, 3n+1}`. This convention excludes vertex label `3n`; it is stricter than the usual near-graceful vertex convention. At orders 16 and 17, labels are distinct and lie in `{0, ..., 3n}`, with edge differences exactly `{1, ..., 3n}`: an ordinary graceful labeling.
