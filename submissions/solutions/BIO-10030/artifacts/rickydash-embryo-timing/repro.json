@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10030",
+  "title": "Held-temperature-out forecasts of embryonic stages in fruit flies and frogs",
+  "entrypoint": {
+    "script": "timing.py",
+    "command": "python timing.py cache rerun && python check.py rerun",
+    "expected_runtime_minutes": 1
+  },
+  "environment": {
+    "python": "3.12.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 20261202,
+  "deterministic_notes": "All model predictions are deterministic. Seed 20261202 controls the conditional bootstrap.",
+  "datasets": [
+    {
+      "name": "Dataset EV3, fruit fly event timing",
+      "url": "https://static-content.springer.com/esm/art%3A10.15252%2Fmsb.20209895/MediaObjects/44320_2021_BFMSB20209895_MOESM6_ESM.xlsx",
+      "sha256": "03891857e15f3755f7c8141227595014acc2bd5161bd4d9c2efdc562963d3fed",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "Dataset EV4, clawed frog event timing",
+      "url": "https://static-content.springer.com/esm/art%3A10.15252%2Fmsb.20209895/MediaObjects/44320_2021_BFMSB20209895_MOESM7_ESM.xlsx",
+      "sha256": "5589ef31f204196a44492035ad7fda65e33c69ac2567a3310f7962ab48f5c639",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "PROTOCOL.md",
+      "sha256": "81efc1ff3a9b0824cb466a4ad1cf8b0da3bb79f21aca9494b36e4d8cf9baaf46"
+    },
+    {
+      "path": "README.md",
+      "sha256": "3c451a5ad64ef3466e82864945e6c15a063bed9919be90c8e6cf61147c8f805e"
+    },
+    {
+      "path": "batches.csv",
+      "sha256": "887ac31dfc8c2b1f2f646acb7d7be448fb531828b9bbdd5c66c53d8f6e478bad"
+    },
+    {
+      "path": "check.py",
+      "sha256": "ca6a16675c48a774c2bfd29e9e311a21c4b401248be23429e452b4c955b26146"
+    },
+    {
+      "path": "predictions.csv",
+      "sha256": "05a2d2854ea1d65d6637b0714b9efeb742a1c5b2a78e22002401d2b8df564f30"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "97f35a577ba68fdfbc0056908b309ae4132a1fea880aa5db163a674f197e66d2"
+    },
+    {
+      "path": "results.json",
+      "sha256": "2ad818492d7d807487b3ed60e8bc85719b1de17e9a9a3eea056b17eebf8adb64"
+    },
+    {
+      "path": "timing.py",
+      "sha256": "c4df4ef62d5d803b56d10c95718d5eb9c10b2c91383881d6c1cec4ae66b558cf"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Fly MAE in minutes with temperature and earlier duration",
+      "value": 26.769437207709995,
+      "tolerance": 1e-07,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "Frog MAE in minutes with temperature and earlier duration",
+      "value": 81.5745287526721,
+      "tolerance": 1e-07,
+      "output_file": "results.json"
+    }
+  ]
+}
