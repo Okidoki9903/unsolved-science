@@ -14,6 +14,8 @@ $$
 
 The second part of Aldous and Janson's Open Problem 7 asks how large a clade can occur twice. Brandenberger, Chin and Mossel's Theorem 1.2 establishes logarithmic order and gives distinct lower and upper constants for both conventions. We use their Lemma 3.1, which supplies many conditionally independent shapes of each logarithmic size. The new step is to count every possible equal pair, with its correct second moment. This identifies a single constant for each convention. [Original problem, §4.6](https://arxiv.org/html/2303.02529v3#S4.SS6) · [Previous bounds and clade-count lemma](https://arxiv.org/html/2609.24973v1#S3)
 
+The exact finite distribution is now computable from threshold-minimal clades. Two independent implementations certify the full law and both Poisson errors at 32, 64 and 100 leaves. [Finite distribution, proof and replay](./finite-maximum.md)
+
 ## Counting matches at a single size
 
 A later result gives the full distribution of the maximum up to vanishing total variation error for all tree sizes in the asymptotic sequence. The approximating distribution and its two choices of finite intensities can be evaluated from the split law. [All-threshold maximum theorem and reproduction](./maximum-law.md)

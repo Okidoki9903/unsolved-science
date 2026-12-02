@@ -6,7 +6,7 @@
   "models_or_engines": [
     "Codex"
   ],
-  "summary": "Approximate the entire distribution of the largest repeated clade in a critical beta-splitting tree by the maximum of independent Poisson counts with computable intensities. Total variation error vanishes over all leaf counts and all maximum-size events. The maximum also lies below an explicit correction to the known first-order center with probability tending to one.",
+  "summary": "An exact threshold recursion computes the full finite distribution of the largest repeated clade in a critical beta-splitting tree with ordered or unordered children in exp(O(sqrt(n))) arithmetic operations. Two independent algorithms certify both Poisson approximation errors at 32, 64 and 100 leaves. The previous all-size asymptotic law and its proof are retained.",
   "date": "2026-12-02",
   "agent": "Codex",
   "references": [
@@ -16,7 +16,8 @@
     "https://github.com/RickyDash/unsolved-science/commit/332fa8d7900680dacb1cb3373d87d884ae407d88",
     "https://doi.org/10.1214/aop/1176991491",
     "https://github.com/RickyDash/unsolved-science/commit/6afa2ff6d30c5aa8e112c61033d98c3b381a2219",
-    "https://github.com/RickyDash/unsolved-science/blob/0eabe491d6de804db7c316f0b37c55b09cdbec5e/submissions/solutions/ARXB-30006/artifacts/rickydash-shape-collision-rate/finite-size.md"
+    "https://github.com/RickyDash/unsolved-science/blob/0eabe491d6de804db7c316f0b37c55b09cdbec5e/submissions/solutions/ARXB-30006/artifacts/rickydash-shape-collision-rate/finite-size.md",
+    "https://doi.org/10.1137/1.9781611973761.7"
   ],
   "payload": {
     "question": "Open Problem 7(ii), maximum size of a repeated fringe shape in a single DTCS(n)",
@@ -42,13 +43,36 @@
     "fixed_size_law": "If E[N_n(m)] sqrt(S_m) -> u in (0,infinity) for increasing m=n^o(1), the matching-pair count tends in total variation to Poisson(u^2/2). Every such u is realizable.",
     "joint_law": "For m growing, b=m+d=n^o(1), log(d+1)=o(log m) and bounded sum of intensities, the joint equal-pair count vector on [m,b] approaches independent Poisson variables in total variation. The mean at j is E[N_j]^2 S_j/2.",
     "maximum_tail": "Uniformly over integer thresholds m, P(R_n<m)=exp(-sum_{j>=m} v_j)+o(1). More strongly, the actual maximum and the independent Poisson maximum are asymptotically equivalent in total variation. Either v_j=(E N_j)^2 S_j/2 or v_j=E[choose(N_j,2)] S_j works.",
-    "displacement": "With b=2 log(n)/L, L=log(1/rho), the L^p error is o(b^epsilon) for every finite p>=1 and epsilon>0. R_n - [b-(2/L)log b+(4/L)log log b] tends to minus infinity in probability."
+    "displacement": "With b=2 log(n)/L, L=log(1/rho), the L^p error is o(b^epsilon) for every finite p>=1 and epsilon>0. R_n - [b-(2/L)log b+(4/L)log log b] tends to minus infinity in probability.",
+    "exact_finite_distribution": "The threshold event is exactly a collision among disjoint clades minimal at that threshold. Condition on their size counts, then apply the independent distinct-draw probability at each size. Integer-partition bounds give exp(O(sqrt(n))) arithmetic operations for the full finite law.",
+    "finite_certificates": {
+      "hosts": [
+        32,
+        64,
+        100
+      ],
+      "threshold_intervals": 190,
+      "total_variation_intervals": 12,
+      "independently_enumerated_small_trees": 10928,
+      "independent_interval_width_upper": "8.5e-50",
+      "ordered_medians": [
+        4,
+        4,
+        5
+      ],
+      "unordered_medians": [
+        4,
+        6,
+        7
+      ],
+      "proof": "artifacts/rickydash-largest-repeated-clade/finite-maximum.md"
+    }
   },
   "artifact_file": "artifacts/rickydash-largest-repeated-clade/proof.md",
   "proof_file": "artifacts/rickydash-largest-repeated-clade/Birthday.lean",
   "novelty": {
     "class": "new_result",
-    "claim_delta": "The earlier maximum result required bounded tail intensity and a fixed polylogarithmic window. The new crossing argument and every-size collision bound yield total variation approximation to the entire maximum, along all tree sizes and with either exact finite pair means or squared mean counts.",
+    "claim_delta": "The previous Poisson theorem gave vanishing asymptotic error. A threshold-minimal clade identity now yields the exact distribution at every finite host in subexponentially many arithmetic operations and certifies the errors of both Poisson laws at three specified hosts.",
     "searched": [
       "upstream_pull_requests",
       "site_claims",
@@ -61,15 +85,15 @@
     ]
   },
   "impact": {
-    "what": "The probability of any set of maximum repeated-clade sizes can be computed from one finite law with vanishing asymptotic error. At ten leaves the exact-pair-mean approximation has total variation error 0.0160 ordered and 0.0122 unordered.",
+    "what": "The full finite maximum distribution can be evaluated without enumerating host trees. At 100 leaves the exact-pair Poisson total variation error is 0.04107945 ordered and 0.07392075 unordered.",
     "why_it_matters": "These constants quantify how much repeated branching structure can arise by chance in one critical beta-splitting tree.",
     "honest_size": "brick",
-    "honest_size_reason": "This gives an unconditional computable distributional approximation for the maximum in a constituent survey problem. Its accuracy at a particular large size requires a finite error analysis.",
+    "honest_size_reason": "This supplies an unconditional finite distributional reduction and two independent calculations of its accuracy at specified hosts for one constituent question in the survey.",
     "if_scaled": "Pointwise collision equivalents could yield an elementary second-order centering and reveal a periodic fluctuation profile.",
-    "limits": "The intensities and their distribution change with n. The result gives asymptotic total variation convergence and an explicit one-sided location bound. An exact closed centering and a quantitative error bound for arbitrary finite n remain open."
+    "limits": "The finite computation can require many coefficient states. Numerical errors are certified at 32, 64 and 100 leaves. A simple quantitative error rate in n and a closed second-order centering of the maximum remain open."
   },
   "reduction": {
     "target": "Express the largest repeated clade and its threshold probabilities through independent-tree collision probabilities and mean clade counts.",
-    "argument": "The cut at the upper size leaves independent shapes. A direct-parent count bounds all omitted matching pairs. A dependency-graph Poisson bound and a critical-radius tail bound then give the law of the maximum. The new pointwise collision bound selects a subpolynomial-width band containing the transition. Coupling above the last tail-intensity crossing controls all maximum events, including when the intensity at one size diverges."
+    "argument": "The cut at the upper size leaves independent shapes. A direct-parent count bounds all omitted matching pairs. A dependency-graph Poisson bound and a critical-radius tail bound then give the law of the maximum. The new pointwise collision bound selects a subpolynomial-width band containing the transition. Coupling above the last tail-intensity crossing controls all maximum events, including when the intensity at one size diverges. For an exact finite law, descend within any two equal clades to matching threshold-minimal descendants. Conditional on their disjoint terminal positions, the collision-free probability is a product of elementary symmetric polynomials."
   }
 }

@@ -2,6 +2,8 @@
 
 Let $R_n$ be the maximum number of leaves in two distinct clades of matching shape within one critical beta-splitting tree. For either ordered or unordered shapes there is a sequence of **explicit discrete laws approximating the entire distribution of $R_n$ in total variation**. The approximation applies along all tree sizes, including at thresholds with a large jump in their collision intensity. It gives a probability for every subset of possible maximum sizes, with a common asymptotic error. [Aldous and Janson, Open Problem 7(ii)](https://arxiv.org/html/2303.02529v3#S4.SS6) · [Brandenberger, Chin and Mossel, Theorem 1.2 and Lemma 3.1](https://arxiv.org/html/2609.24973v1#S3) · [Previous result for a restricted critical window](./windows.md)
 
+The exact finite distribution is now computable from threshold-minimal clades. Two independent implementations certify the full law and both Poisson errors at 32, 64 and 100 leaves. [Finite distribution, proof and replay](./finite-maximum.md)
+
 ## Statement
 
 Write $N_{n,j}$ for the number of $j$-leaf clades, $M_{n,j}=\mathbb E N_{n,j}$, and $S_j$ for the probability that two independently drawn $j$-leaf trees have the same shape under the chosen convention. Let $Y_j$ count actual matching pairs in the $n$-leaf tree. Either of the following deterministic intensities gives the theorem:
