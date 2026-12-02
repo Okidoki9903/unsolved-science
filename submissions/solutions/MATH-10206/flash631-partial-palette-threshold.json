@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10206",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": ["OpenAI Codex", "Lean 4.36.0", "Python 3"],
+  "summary": "Determine the threshold for a reversal after a shared legal opening. One- and two-color Alice wins persist in every larger palette. For any s >= 1, one graph on s^2+7s+9 vertices has a two-move opening after which Alice wins at three colors and Bob wins at every palette size from 4 through 3+s. A three-move opening on the same graph gives both conclusions with Bob next. The empty-board question remains open.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/flash631-partial-palette/README.md",
+  "paper": "artifacts/flash631-partial-palette/README.md",
+  "proof_file": "artifacts/flash631-partial-palette/Interval.lean",
+  "reduction": {
+    "target": "Obstruction to proving empty-board monotonicity by transferring the winning outcome at every common reachable position",
+    "argument": "A ten-vertex graph gives a three-versus-four reversal under exact minimax. For an arbitrarily long interval, use s+1 bipartite pieces and s independent triggers of each of s+1 types. After t trigger moves at palette size 3+t, an untouched piece has five ordinary vertices with at most two shared colors. Bob pairs exterior moves so that Alice must open that piece, and he blocks an opposite vertex. At three colors Alice completes each bipartite piece by pairing moves. Precolored universal vertices shift the lower palette. At one and two colors a component-wise simulation transfers Alice's win from arbitrary proper boards. Thus a proof of the empty-board statement must allow the choice of opening to matter."
+  },
+  "references": [
+    "https://doi.org/10.1006/jctb.1998.1878",
+    "https://doi.org/10.1016/j.dam.2024.01.007",
+    "https://doi.org/10.1016/j.disc.2005.11.060",
+    "https://doi.org/10.37236/944",
+    "https://doi.org/10.1016/j.dam.2020.03.012",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2684",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3612"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The construction addresses palette reversal after a shared legal prefix, with arbitrary losing intervals, and proves transfer from arbitrary partial boards at one or two colors. Hollom treats an ordered variant; the ordinary empty-board question remains open.",
+    "searched": [
+      "Hollom 2024 paper",
+      "Borowiecki and Sidorowicz",
+      "2026-12-02 web search",
+      "prior_art.py online: partial; 429 and 404",
+      "local prior-art index absent",
+      "GitHub MATH-10206 PRs"
+    ],
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2308.03528",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1016/j.disc.2005.11.060",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/1907.12276",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3612",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3692",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3696",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Shows how adding colors can change a game after a legal opening.",
+    "why_it_matters": "It limits arguments that try to transfer a winning strategy at every partial board.",
+    "honest_size": "brick",
+    "honest_size_reason": "The construction covers a restricted starting position, not the empty-board question.",
+    "if_scaled": "It may guide strategy arguments that account for the opening moves.",
+    "limits": "The examples begin after prescribed legal moves and do not resolve empty-board monotonicity."
+  }
+}
