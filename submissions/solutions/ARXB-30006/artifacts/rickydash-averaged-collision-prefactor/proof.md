@@ -13,6 +13,8 @@ Aldous and Janson pose the two-tree question in §4.6. Upstream PR #2311 supplie
 
 A further theorem proves the same averaged prefactors on every fixed leaf-count residue class. It establishes uniform cancellation for complex phases on arcs separated from 1. The positive cumulative estimate above supplies the normalization for that argument. [Arithmetic equidistribution proof](./fourier.md)
 
+The ordinary generating function of the matching probabilities has exactly one singular point on its circle of convergence. This holds for both child-order conventions and every fixed real moment order at least one. The proof also shows that even the most probable individual shape contributes an exponentially vanishing fraction of each finite moment. [Dominant singularity and maximum-shape proof](./continuation.md)
+
 ## 1. The collision recurrence
 
 A size-$n$ clade has an ordered split of sizes $i,n-i$ with probability $q(n,i)=n/[2H_{n-1}i(n-i)]$, where $H_j=\sum_{k=1}^j1/k$. The two descendants are independent. For either convention and $s\ge1$, gluing at a prescribed split gives $S_s(i+j)\ge q(i+j,i)^s S_s(i)S_s(j)$. Forgetting orientations can only increase a sum of $s$th powers when equal atoms are combined. Thus $-\log S_s(n)$ is subadditive up to the nondecreasing error $s\log(2nH_{n-1})$. This error is summable with weights $n^{-2}$, so the de Bruijn–Erdős nearly subadditive lemma gives the displayed rate limit. Also $4^{-(s-1)n}\le S_s(n)\le1$ by the bound $4^n$ on the number of plane shapes and convexity. In particular $\rho_s>0$. [Nearly subadditive sequences](https://arxiv.org/abs/1810.11723)

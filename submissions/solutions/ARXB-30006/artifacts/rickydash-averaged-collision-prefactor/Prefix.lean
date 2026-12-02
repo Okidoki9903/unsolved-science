@@ -109,3 +109,37 @@ theorem early_mass_gap {mass early fraction low high weight : R}
 
 end
 end CollisionFourier
+
+namespace CollisionContinuation
+open Lean.Grind
+
+section
+variable {R : Type u} [CommRing R] [LE R] [LT R]
+  [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [OrderedRing R]
+
+/-- One induction step for the prefix barrier on the maximum shape. -/
+theorem max_barrier_step {height bound next : R}
+    (hh : 0 < height) (hb : 0 ≤ bound) (small : bound ≤ height)
+    (split : height*next ≤ bound*bound) : next ≤ bound := by
+  have hm := OrderedRing.mul_le_mul_of_nonneg_right small hb
+  by_cases h : bound < next
+  · have hs := OrderedRing.mul_lt_mul_of_pos_left h hh
+    grind
+  · grind
+
+/-- For the radial quadratic bound, the value 2*b is strictly forbidden. -/
+theorem forbidden_crossing {b c : R} (hb : 0 < b) (small : 4*c*b < 1) :
+    b+c*(2*b)*(2*b) < 2*b := by
+  have hs := OrderedRing.mul_lt_mul_of_pos_right small hb
+  grind
+
+/-- A nonnegative distance between two fixed points must vanish. -/
+theorem contraction_unique {distance factor : R} (hd : 0 ≤ distance) (hf : factor < 1)
+    (bound : distance ≤ factor*distance) : distance = 0 := by
+  by_cases hp : 0 < distance
+  · have hs := OrderedRing.mul_lt_mul_of_pos_right hf hp
+    grind
+  · grind
+
+end
+end CollisionContinuation

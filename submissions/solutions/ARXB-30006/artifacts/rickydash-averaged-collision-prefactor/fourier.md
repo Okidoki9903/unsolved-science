@@ -81,6 +81,8 @@ The proof allows any fixed modulus. It gives no quantitative rate as the frequen
 
 ## Reproduce the finite checks
 
+The uniform estimate on closed arcs feeds a radial integral equation. This gives analytic continuation across every unit phase except 1. [Proof and exact checks](./continuation.md)
+
 The standard-library script enumerates 4,851 ordered child-tree pairs over four finite size cutoffs. It computes the parent masses both with and without orientations, including identical children. Direct enumeration agrees with 1,344 cyclic convolution checks for moduli 2, 3, 4, 5 and 7 and 384 complex-square and deficit checks at six rational unit phases. Ninety-six cases have nonzero phase correction from identical children. Scaling the coefficients by any geometric factor preserves the finite quadratic identity, so these tests require no numerical estimate of $\rho_s$. They check the identities used in the proof at finite size. [Checker](./fourier_check.py) · [Exact output](./fourier-checks.json)
 
 From this directory run the commands below.

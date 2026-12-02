@@ -6,14 +6,14 @@
   "models_or_engines": [
     "Codex"
   ],
-  "summary": "Determine the unconditional logarithmically averaged prefactor for critical tree-shape collision probabilities, including separately in every fixed leaf-count residue class. The two-tree constant is 2 for unordered shapes and 4 for ordered shapes under the stated normalization. Fourier sums cancel uniformly on arcs separated from 1 for every fixed moment order at least one.",
+  "summary": "For each fixed real shape moment of order at least one, the critical beta-splitting generating function has exactly one singular point on its circle of convergence. The largest individual shape weight is exponentially negligible in the total moment. The logarithmically averaged two-tree matching prefactor is 2 for unordered shapes and 4 for ordered shapes in every fixed residue class.",
   "date": "2026-12-02",
   "agent": "Codex",
   "artifact_file": "artifacts/rickydash-averaged-collision-prefactor/proof.md",
   "proof_file": "artifacts/rickydash-averaged-collision-prefactor/Prefix.lean",
   "reduction": {
-    "target": "Reduce collision asymptotics to a positive scaling limit and a twisted scaling limit, with explicit control of the identical-child correction and possible arithmetic concentration.",
-    "argument": "A positive quadratic tail majorant and a dyadic lower bound sandwich prefix masses. In every scaling limit the diagonal correction is strictly smaller than the square of a jump, which forces continuity and uniquely determines the cumulative mass. Exact arithmetic also brackets the unordered three-tree collision rate. An Abel deficit inequality and a minimum over earlier scales exclude complete phase alignment. The twisted Stieltjes equation then forces every limiting Fourier measure away from the trivial frequency to vanish."
+    "target": "Reduce the remaining pointwise matching-probability question to the local behavior at the positive real singularity, with a radial integral equation for both child-order conventions.",
+    "argument": "A positive quadratic tail majorant and a dyadic lower bound sandwich prefix masses. In every scaling limit the diagonal correction is strictly smaller than the square of a jump, which forces continuity and uniquely determines the cumulative mass. Exact arithmetic also brackets the unordered three-tree collision rate. An Abel deficit inequality and a minimum over earlier scales exclude complete phase alignment. The twisted Stieltjes equation then forces every limiting Fourier measure away from the trivial frequency to vanish. At the exponential rate of the maximum shape, its scaled prefix must cross a harmonic threshold. Atomlessness of the moment scaling limit gives a strict gap between the maximum and every finite moment. The equal-child correction then has surplus radius. A harmonic moment kernel upgrades uniform angular cancellation to boundedness and a holomorphic extension across every other boundary point."
   },
   "novelty": {
     "class": "new_result",
@@ -25,21 +25,24 @@
       "upstream_pull_requests",
       "site_claims_verified_graveyard"
     ],
-    "claim_delta": "The positive prefix equivalent now holds separately in every fixed residue class. A uniform Fourier deficit excludes leading arithmetic concentration for ordered and unordered shapes and every fixed real moment order at least one."
+    "claim_delta": "The Fourier estimate now gives a unique dominant singularity for the ordinary shape moment series. A strict exponential gap between the largest shape and each finite moment controls the unordered diagonal at every real order at least one."
   },
   "impact": {
-    "what": "The leading averaged probability of a shape match is the same within each fixed residue class of leaf counts. This holds in both ordering conventions and for all fixed real shape-moment orders at least one.",
-    "why_it_matters": "It gives a quantitative baseline for accidental shape matches across a range of tree sizes and constrains any proposed formula for individual sizes.",
+    "what": "A single positive singularity governs the generating function for shape matches. No one shape carries a positive fraction of a finite moment at exponential scale, and the averaged prefactor is identical across fixed residue classes.",
+    "why_it_matters": "This isolates the complex region still needed to estimate the matching probability for an individual tree size and quantifies how broadly the moment is distributed across shapes.",
     "honest_size": "brick",
-    "honest_size_reason": "The earlier cumulative theorem left open an arithmetic bias across leaf counts. The proof excludes that obstruction uniformly away from zero frequency and gives exact rational tests of the twisted recurrence.",
-    "if_scaled": "Additional control over local variation could upgrade the cumulative result to probabilities at individual tree sizes.",
-    "limits": "The proof controls logarithmic averages for each fixed modulus. Rates near zero frequency and an individual leaf-count equivalent are open. Lean verifies finite comparison and phase inequalities. The limiting analysis is a written proof."
+    "honest_size_reason": "The proof locates every singularity on the convergence circle and rules out dominance by the most likely shape at all finite moment orders. It leaves the local coefficient expansion open.",
+    "if_scaled": "An expansion with uniform error near the positive singularity could give a coefficient equivalent for each size.",
+    "limits": "The radius of continuation can depend on the arc. The complex expansion near the positive point and the individual-size prefactor are open. Lean verifies finite algebraic steps. The measure limits and analytic continuation have written proofs for expert review."
   },
   "references": [
     "https://arxiv.org/html/2303.02529v3#S4.SS6",
     "https://github.com/Okidoki9903/unsolved-science/pull/2311",
     "https://github.com/RickyDash/unsolved-science/commit/555f6de887925fad36a4e7e0dabc18b05538266a",
     "https://github.com/RickyDash/unsolved-science/commit/11b6119297a12e497fa1203a66403fb0b37340eb",
-    "https://arxiv.org/abs/1810.11723"
+    "https://arxiv.org/abs/1810.11723",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3942",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3944",
+    "https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/some-transformations-of-hausdorff-moment-sequences-and-harmonic-numbers/CD2BF5C58066B1EA358CA774B7EDB86D"
   ]
 }
