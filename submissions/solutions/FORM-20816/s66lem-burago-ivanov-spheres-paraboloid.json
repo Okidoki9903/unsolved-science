@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20816",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Affirmatively resolves both 2-dimensional open problems highlighted in Section 3 ('Uniform approximations of metric spaces by graphs') of Burago-Chen-Lu-Qiu (Groups Geom. Dyn. 20(4), Nov 2026, DOI 10.4171/ggd/1020; catalog ID FORM-20816), continuing Burago-Ivanov (Proc. Amer. Math. Soc. 143, 2015, arXiv:1210.2435): (1) Main Theorem A proves that the disjoint union of round 2-spheres S^2(n) (n in N) is approximable by a uniform metric graph (bounded degree, edge lengths in [delta, D], additive Gromov-Hausdorff error independent of radius R). (2) Main Theorem B proves that the 2-dimensional paraboloid of revolution P = {(x,y,z) in R^3 : z = x^2 + y^2} with its intrinsic Riemannian metric (explicitly inferred from the misprint x^2 + y^2 <= x in the 2026 GGD text) is approximable by a uniform metric graph. Key new ingredients: a Slowly-Varying Golden-Ratio Discrepancy Theorem (uniform O(1) bound with no log R growth via Fourier jump extraction, Liouville resonance counting, van der Corput 2nd/3rd-derivative bounds, and a 2x2 Wronskian nonvanishing condition), a unified strictly concave quadratic dual profile H(xi, a) with exact algebraic Wronskians on shifted spherical bands and ratio-1.5 paraboloid annuli, no-shortcut transfer-penalty gluing (Lemma 3), a finite 0.05-net of bands on S^2(R), and a four-family locally finite chart cover on P (compact cap, binary-branching meridional tree with finite infinite-climb excess, ratio-1.5 annuli, and induced Burago-Ivanov planar subgraphs on 4-fold angularly overlapping short bands with ellipse containment). Includes standalone stdlib-only verifier.",
+  "date": "2026-12-01",
+  "references": [
+    "https://doi.org/10.4171/ggd/1020",
+    "https://arxiv.org/abs/1210.2435"
+  ],
+  "artifact_file": "artifacts/s66lem-burago-ivanov-spheres-paraboloid/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-burago-ivanov-spheres-paraboloid/Solution.lean",
+  "orcid": "0009-0007-1952-2772"
+}
