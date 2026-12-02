@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "darylmartis",
+  "models_or_engines": [
+    "Muse Spark"
+  ],
+  "agent": "Muse",
+  "summary": "New certified bivariate-bicycle code [[56,6,8]]: l=4, m=7, A=1+y+x*y^3, B=1+x*y+x^3*y^3, found by exhaustive search of the general mixed 3-term BB family at (l,m) 4..12 with rate >= 0.08 (round 6; the rate >= 0.15 screen in rounds 1-5 topped out at d=6). Repo verifier passes: commutation 0, k=6, rate 6/56=0.1071, check weight 6, qubit degree 3, distance upper bound 8. An independently written exhaustive meet-in-the-middle certificate (stdlib only, in the proof script) finds no logical operator of weight <= 7 in either sector and exhibits explicit weight-8 logicals in both sectors, so d = 8 exactly; the C MITM engine and the repo verifier's sampling agree. Honest scope: single finite-size code; rate 0.1071 is BELOW the PHYS-0001.M1 bar of 0.15, so this does NOT supersede M1 on rate - it is a new distance-8 BB code at lower rate, the smallest-n BB code with d>=8 (previous smallest [[90,8,10]]) and the highest-rate d>=8 BB code known (0.1071 vs 0.0889 for [[90,8,10]]). M2 (circuit threshold) and M3 (asymptotic family) remain open. Runs in ~93 s: python artifacts/darylmartis-bb56-6-8/certify_round6_best.py.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/darylmartis-bb56-6-8/darylmartis-bb56-6-8.json",
+  "proof_file": "artifacts/darylmartis-bb56-6-8/certify_round6_best.py",
+  "references": [
+    "https://doi.org/10.1038/s41586-024-07107-7",
+    "https://arxiv.org/abs/2308.07915"
+  ],
+  "reduction": {
+    "target": "PHYS-0001",
+    "argument": "Constructs a concrete finite-size weight-6 bivariate-bicycle CSS qLDPC code [[56,6,8]] with l=4, m=7, A=1+y+x*y^3, B=1+x*y+x^3*y^3, by exhaustive search of the general mixed 3-term BB family at (l,m) 4..12 with rate >= 0.08. Guarantees check weight 6, qubit degree 3, rate k/n = 6/56 = 0.1071, and exact certified distance d=8 by ruling out all non-stabilizer logicals of weight <= 7 (exhaustive meet-in-the-middle in certify_round6_best.py, cross-checked by the C MITM engine and the repo verifier). Rate 0.1071 is below the M1 bar of 0.15; this is a distance-first result, not a rate improvement over [[72,12,6]]."
+  }
+}
