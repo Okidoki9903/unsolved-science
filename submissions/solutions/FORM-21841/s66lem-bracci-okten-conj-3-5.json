@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21841",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Disproves Conjecture 3.5 (both with and without boundary analytic discs) and analyzes Conjecture 3.11 of F. Bracci and A. Y. Okten ('Some open questions and conjectures about visibility and iteration in bounded convex domains in C^N', Complex Anal. Synerg. 11, 23, 2025, DOI 10.1007/s40627-025-00172-2, arXiv:2507.19967; tracked under umbrella catalog ID FORM-21841, noting that spec-audit PR #1858 proposes Question 3.10 as the canonical item, which is left unaddressed here). (1) Theorem A gives an elementary disproof of Conjecture 3.5 on D x D_unit (right half-disc times unit disc) with unique real-analytic non-visible geodesic segments joining non-essentially-visible endpoints p = (i/2, 0), q = (-i/2, 1) whose chord lies in the boundary while the complex line meets the domain. (2) Theorem B gives a strong disproof of Conjecture 3.5 on an explicit bounded convex domain Omega in C^2 with NO non-trivial boundary analytic discs (using super-flat confocal-ellipse walls exp(-exp(1/u)) and an embedded rectangle product creating a factor-of-2 Kobayashi distance gap e^k/2 + O(sqrt(k)) vs e^k - O(1)), showing boundary regularity away from p is required in Okten's C^{1+eps} theorem. (3) Theorem C notes the literal Euclidean topology on [0, inf) in Conjecture 3.11 is a misprint (every unit-speed geodesic is diam(Omega)-Lipschitz on any bounded domain), proves equivalence of d_tanh-equicontinuity to uniform Cauchy (UC_inf), proves visibility implies (UC_inf), and shows (UC_inf) fails on an explicit C^infty-smooth bounded convex non-visible domain without analytic discs. Includes standalone stdlib-only verifier.",
+  "date": "2026-12-01",
+  "references": [
+    "https://arxiv.org/abs/2507.19967",
+    "https://doi.org/10.1007/s40627-025-00172-2",
+    "https://arxiv.org/abs/2312.04506"
+  ],
+  "artifact_file": "artifacts/s66lem-bracci-okten-conj-3-5/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-bracci-okten-conj-3-5/Solution.lean",
+  "orcid": "0009-0007-1952-2772"
+}
