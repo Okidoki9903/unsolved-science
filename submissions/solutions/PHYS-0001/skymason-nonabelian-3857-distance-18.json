@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "OpenAI Codex"
+  ],
+  "summary": "A connected [[3857,609,18]] nonabelian CSS code at rate 3/19 with weight-six checks.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "proof_file": "artifacts/skymason-nonabelian-3857-distance-18/repro.json",
+  "reduction": {
+    "target": "Finite regular covers of the paired 8-by-19 CSS template, with check weight six and encoding rate at least 3/19.",
+    "argument": "Assign a finite group element to each incidence in the paired support template. For every X/Z base-row pair, even multiplicity of each relative edge label is equivalent to commutation in the regular lift. There are 19 data blocks and 16 check blocks, so k/n is at least 3/19 for every commuting instance. For a fixed lift, left translations permute each check block and act transitively on every data fiber. The absence of a minimum logical below a chosen weight reduces to 19 anchored support searches per sector. For C29 semidirect C7, action multiplier 7, two exhaustive programs exclude weights through 17. An anticommuting weight-18 Z and weight-20 X pair, and a further X exclusion through 19, establish [[3857,609,18]]. This finite construction leaves asymptotic distance and circuit-level thresholds open."
+  },
+  "novelty": {
+    "class": "special_case",
+    "searched": [
+      "upstream PHYS-0001 pull requests and attached certificates",
+      "arxiv",
+      "QEC Challenge finite code database"
+    ]
+  },
+  "impact": {
+    "what": "An explicit connected code encodes 609 qubits with distance 18, using weight-six parity checks.",
+    "why_it_matters": "Researchers can reproduce the exact finite distance for a high-rate sparse construction and use the released matrices in decoder studies.",
+    "honest_size": "brick",
+    "honest_size_reason": "One independently checked finite instance in a published template.",
+    "if_scaled": "Additional group actions could supply more finite candidates for testing distance and circuit thresholds.",
+    "limits": "Only this finite instance has been certified. Family distance scaling and the circuit-level noise threshold remain open."
+  },
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/2114",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3666",
+    "https://arxiv.org/abs/2607.14091"
+  ]
+}
