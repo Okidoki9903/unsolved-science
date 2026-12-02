@@ -20,5 +20,38 @@
     "https://github.com/Okidoki9903/unsolved-science/pull/3897",
     "https://quantum-journal.org/papers/q-2018-02-08-53/",
     "https://arxiv.org/abs/2608.19917"
-  ]
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "PR #3925 establishes a ten-layer private-flag schedule. This submission gives exact qubit budgets at four allowed spans and a minimum constant round-start interval for the specified recyclable-flag model.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3925",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3897",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://quantum-journal.org/papers/q-2018-02-08-53/",
+        "relation": "related"
+      }
+    ],
+    "searched": [
+      "Unsolved Science PHYS-0001 PRs and their evidence",
+      "Quantum journal"
+    ]
+  },
+  "impact": {
+    "what": "For 2,750 data qubits, the minimum total qubit counts at allowed CNOT spans of 10, 16, 18 and 20 are 9,350, 8,250, 7,150 and 6,050. With six ancilla banks a span-21 schedule starts rounds every 19 clocks.",
+    "why_it_matters": "The schedules and matching bounds let hardware studies account for the time occupied by reusable flag qubits, their readouts and their resets.",
+    "honest_size": "brick",
+    "honest_size_reason": "The numbers are exact for one private-flag resource model with one-clock resets and destructive readout.",
+    "if_scaled": "Repeating the occupancy calculation under different reset latencies or permitted schedules could quantify other hardware tradeoffs.",
+    "limits": "The width and timing claims assume this flag gadget and private allocation model. The delay bound for optimal decoding applies to the specified calendars and noise. A decoded circuit threshold remains open."
+  }
 }
