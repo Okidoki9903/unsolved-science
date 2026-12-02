@@ -352,3 +352,57 @@ theorem prunedThreshold (e d n : Int) (he : e ≤ 2*d+2)
     (hn : 1134*d+1420 ≤ n) : 567*e+286 ≤ n := by omega
 
 end CactusTwo
+
+namespace CactusThree
+
+/-- A single residue class modulo 36 gives a usable hole length. -/
+theorem chooseHole (R n : Int) :
+    ∃ s : Int, 4*R+12 ≤ s ∧ s ≤ 4*R+47 ∧ s%4 = 0 ∧ (n-4-5*s)%9 = 0 := by
+  refine ⟨4*R+12+4*((5*(n-4)-R-3)%9), ?_⟩
+  constructor
+  · omega
+  constructor
+  · omega
+  constructor <;> omega
+
+theorem integralParameters (R n s : Int) (hs : (n-4-5*s)%9 = 0) :
+    (n-1-2*s)%3 = 0 ∧ (n-4-5*s-9*R)%9 = 0 := by
+  constructor <;> omega
+
+theorem headParameters (n R s r K D j : Int)
+    (hn : 119*R+1094 ≤ n) (hR : 0 ≤ R) (hRn : R%4 = n%4)
+    (hs : s ≤ 4*R+47) (hs4 : s%4 = 0) (hr : 3*r = n-1-2*s)
+    (hK : K = r+s-R) (hD : D = R+s+1) (hj : 9*j = n-4-5*s-9*R) :
+    K = 3*j+2*D-1 ∧ 2*s+4 ≤ r ∧ 2*D-1 ≤ j ∧ j%4 = 0 := by
+  constructor
+  · omega
+  constructor
+  · omega
+  constructor <;> omega
+
+theorem suffixSlack (S R s n r K e c : Int)
+    (hR : 3*S+1 ≤ R) (hs : 4*R+12 ≤ s)
+    (hr : 3*r = n-1-2*s) (hK : K = r+s-R) (he : 1 ≤ e)
+    (hc : 3*c ≤ n-e) : S+4 ≤ K-c := by omega
+
+theorem lowLaneCapacity (D j K W c h : Int)
+    (hW : 1 ≤ W) (hD : 2*W+1 ≤ D) (hj : 2*D-1 ≤ j)
+    (hK : K = 3*j+2*D-1) (hc : c+h ≤ 8*W+1) :
+    6*W ≤ D+j ∧ c+h < K := by
+  constructor <;> omega
+
+theorem translateRange (n R H x W : Int)
+    (hH : H = 3*n-2*R) (hx : 1 ≤ x ∧ x ≤ 2*(n-R)-W)
+    (hW : 1 ≤ W) : n < n+x+W ∧ n+x+W ≤ H := by omega
+
+theorem translateAvoidsReflection (n R U x y W : Int)
+    (hR : 0 ≤ R) (hU : U < R) (hx : n < x) (hy : 1 ≤ y) (hW : 1 ≤ W) :
+    n+x+W ≠ (3*n-2*R+U)-(n+y) := by omega
+
+theorem thresholds (e d S R n : Int)
+    (he : e ≤ 2*d+4) (hS : S ≤ 63*e+31) (hR : R ≤ 3*S+4)
+    (hn : 44982*d+102601 ≤ n) :
+    22491*e+12637 ≤ n ∧ 119*R+1094 ≤ n := by
+  constructor <;> omega
+
+end CactusThree

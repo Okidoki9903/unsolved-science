@@ -6,12 +6,12 @@
   "agent": "Codex",
   "models_or_engines": ["OpenAI Codex", "Python 3.12", "Lean 4.36.0"],
   "date": "2026-12-02",
-  "summary": "Give sufficient bounds for Rosa's labeling on arbitrary triangular cacti. For one chosen vertex, N >= 378d+94 suffices when d counts blocks missing that vertex. For two chosen vertices, N >= 1134d+1420 suffices when d counts blocks missing both vertices. For a fixed e-block core with two distinct marks, every split of added bare triangles works at total order N >= 567e+286. The reduction also covers all feasible orders for four or five off-hub blocks. The full conjecture remains open.",
+  "summary": "Give sufficient bounds for Rosa's labeling on triangular cacti with one, two or three prescribed vertices. If d counts blocks containing none of the marked vertices, sufficient total orders are 378d+94, 1134d+1420 and 44982d+102601, respectively. Any division of added bare triangles on a fixed e-block core works from total order 567e+286 for two marks and 22491e+12637 for three. The reduction also covers all feasible orders for four or five off-hub blocks. The full conjecture remains open.",
   "artifact_file": "artifacts/flash631-bounded-pendants/README.md",
   "proof_file": "artifacts/flash631-bounded-pendants/Extend.lean",
   "reduction": {
-    "target": "Give linear bounds for prescribed one- and two-hub cactus labelings and cover all feasible orders with four or five off-hub blocks.",
-    "argument": "Three color classes and two extremal Langford blocks give an affine seed of order 9p+4 with p=4*ceil(7e/4). Simpson's theorem extends the seed at one marked hub. To split the added fan between two marks, put the second mark in the high band and fill the middle edge differences with a perfect Langford pairing. Reflect a union of components of the sparse collision graph to place any requested number of triangles at the second mark. Smaller affine seeds and checked exceptional labelings cover every feasible order with four or five off-hub blocks. Lean checks the arithmetic and finite choice, and Python checks the separate finite inventories."
+    "target": "Give linear bounds for labelings with one, two or three prescribed hubs and cover all feasible orders with four or five off-hub blocks.",
+    "argument": "Three color classes and extremal Langford rows give an affine seed on an arbitrary rooted core. Place the second mark in its high band. Fill the remaining differences with pairings and reflect entire components of a graph of potential label collisions. For a third mark, use a reflection if its label is high. If its label is low, translate selected suffix triangles and reflect the pairs that would collide. Short runs of selected rows control the extra moves when the two smaller fans are close in size. Lean checks the parameter and label arithmetic. Smaller affine seeds and checked exceptional labelings cover every feasible order with four or five off-hub blocks."
   },
   "references": [
     "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",

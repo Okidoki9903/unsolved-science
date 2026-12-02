@@ -1,6 +1,6 @@
 {
   "command": "python -S -B verify.py",
-  "replaySeconds": 0.263421,
+  "replaySeconds": 0.301215,
   "replay": {
     "four": {
       "rootedTypes": 38,
@@ -65,13 +65,13 @@
     "checkerCommand": "python -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10213/artifacts/flash631-bounded-pendants/Extend.lean",
     "compiled": true,
     "kernelRechecked": true,
-    "declarations": 154,
+    "declarations": 179,
     "axioms": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "elapsedSeconds": 14.890853,
+    "elapsedSeconds": 17.216928,
     "stagedBlob": true
   },
   "priorCatalogCensus": {
@@ -82,20 +82,26 @@
     "maximumBlocks": 13
   },
   "stagedFilesSha256": {
-    "README.md": "f78133711ca0a35a4e4a4ae0f6f5f2e5b745ece524fbac4d78655244906fe342",
+    "README.md": "1a33cb0e8f27145f9a6379d37e645ef9d71559a43a4e400588f3627b6d7bd2ed",
     "verify.py": "8d68b937adcc396a2071e6b03882e409bb53c0525b4123660b6915ab0090b871",
     "four.json": "32054d628b2252eda8b0dc6f29ed50dfcf995e8da1dfe0a9e2920938011394bb",
     "five.json": "b646b7f2ebf1bbdbcc627b0e6364e9c946653bae56568ecfa6071e28fd505796",
     "suffix-controls.json": "1fac04d807de2613c53b641a2c7f22b07f02899215032d7fcfd27ec4cffaea99",
-    "Extend.lean": "b13384af8d815324698b7ea25cc15449639dcc6452c206dd90f566a0415c0094",
+    "Extend.lean": "022c92a9bdc11100613736a73f3b6ab4a3cc4049530bf066986fa4660617f57b",
     "linear/README.md": "e34faf36524a26c7b1b4f888ebad184ddb0a44000a39d4b0d3323f837c92a2cb",
     "linear/linear.py": "3593e11f85a9cf661dafab24438ea24f54358e96da3a5cda63afff74ceb7b813",
-    "linear/verification.json": "ad50ee8dfe1a781eb66473fa56e5b62285090e038708068b48e61781ed20acfa",
+    "linear/verification.json": "f547623630f2ebfa94abe3cd4755a40a042ee5953697ffb9136255561a642dec",
     "two-hubs/README.md": "39ccba4414291cc91a66bbc884367cebd8a9692069523f99de7ccd3e1049c83b",
     "two-hubs/check_two.py": "9765bf617cbbdafac2e2cf4dfb390ced8840fb0f537f45664d9cd9a04f853064",
-    "two-hubs/verification.json": "8f806004f5f0065b7ffca3eae8a6cf578cefcb3bc794d70b4fdef9e91e65550a"
+    "two-hubs/verification.json": "8f806004f5f0065b7ffca3eae8a6cf578cefcb3bc794d70b4fdef9e91e65550a",
+    "three-hubs/README.md": "12354a4d98120411fd59f9e0d12c8593a92c9ad8f4c62bc06974d41745e4348e",
+    "three-hubs/check_high.py": "ff1e5f041601f2bf66fa397a7e1bfc74aab22d69a0ad510903cffacacf1578dd",
+    "three-hubs/check_local.py": "ceb946457a88cb1505357c3c8a812dbf2801e2802d4685478b1169ff83db87bc",
+    "three-hubs/check_mixed.py": "09cfb04674f203ef7b877241096015905312940d146780badbb82ac7adadc2d5",
+    "three-hubs/mixed-witnesses.json": "999014cd8f2f5c1ffa777b350cf7b61e03ca4a1858f3cdf0b358c4b8a228d94e",
+    "three-hubs/verification.json": "e2102823382745e3ca29664ab7d4b80cd910c04f1538b534658139716e90f9b4"
   },
-  "submissionMetadataSha256": "9facfbf50d6635f730a8421514898eace6f852ef066acbcc9599a7c797dae09c",
+  "submissionMetadataSha256": "955a8abd2659f770b6ba19475d8758ebd0c7b6ac4aa3923e88d9b573fe5dc5d5",
   "leanBeforeLinearIntegration": {
     "toolchain": "leanprover/lean4:v4.36.0",
     "checkerCommand": "python -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10213/artifacts/flash631-bounded-pendants/Extend.lean",
@@ -133,5 +139,27 @@
     "replaySeconds": 0.408227,
     "markedCoreHistories": 944,
     "literalLabelings": 296
+  },
+  "leanBeforeThreeMarkedIntegration": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "checkerCommand": "python -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10213/artifacts/flash631-bounded-pendants/Extend.lean",
+    "compiled": true,
+    "kernelRechecked": true,
+    "declarations": 154,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "elapsedSeconds": 14.890853,
+    "stagedBlob": true,
+    "sha256": "b13384af8d815324698b7ea25cc15449639dcc6452c206dd90f566a0415c0094"
+  },
+  "threeMarkedChecks": {
+    "record": "three-hubs/verification.json",
+    "bothHighGraphs": 60,
+    "mixedGraphs": 44,
+    "pruningControls": 9376,
+    "rejectedForcedOwners": 4
   }
 }

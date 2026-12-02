@@ -1,4 +1,4 @@
-# Rosa labelings with one or two prescribed hubs
+# Rosa labelings with up to three prescribed hubs
 
 Let $G$ be a triangular cactus with $N$ blocks and choose any vertex $o$ as its hub. If $d$ blocks do not contain $o$ and $N\ge378d+94$, then $G$ has the labeling predicted by Rosa, with $o$ labeled zero. Equivalently, start with any unlabelled rooted triangular cactus and add plain triangles at its chosen hub until the total order reaches the bound. Every larger total order works as well.
 
@@ -9,6 +9,12 @@ The proof assigns three colors to the rooted core and uses the color marks to co
 For any two distinct marked vertices $u,v$, let $d$ count the triangles that contain neither. Then $N\ge1134d+1420$ suffices for Rosa's labeling. More generally, start with any fixed triangular cactus of $e\ge1$ triangles and any two distinct vertices in it. Attach bare triangles at those vertices in any split that brings the total order to $N\ge567e+286$. The construction labels the vertex receiving the larger added fan zero. The two marked vertices may be arbitrarily far apart.
 
 The proof places the second marked vertex in the high band of the affine seed. A Langford pairing fills the middle differences. Reflections preserve the differences of the middle triangles, and a sparse graph records which of them must move together to avoid repeated labels. Its connected components allow every required split. The written proof also shows why at most $2d+2$ triangles need to remain after removing the two bare fans. [Two-marked-vertex proof and replay](two-hubs/README.md)
+
+## Three prescribed vertices
+
+Mark any three distinct vertices. If $d$ counts triangles containing none of them, $N\ge44982d+102601$ suffices for Rosa's labeling. In the fixed-core form, any division of the added triangles among three marked vertices of an $e$-triangle core works at total order $N\ge22491e+12637$. The mark receiving the largest added fan can have label zero.
+
+The affine seed places the second mark in the high band. If the third mark is also high, reflect triangles to both marks. If it is low, translate selected triangles to it and reflect the pairs that would otherwise cause a collision. The proof bounds how many additional pairs must move even when the two smaller fans have nearly equal sizes. [Three-marked-vertex proof and replay](three-hubs/README.md)
 
 ## Four or five triangles away from a hub
 
@@ -70,9 +76,11 @@ The independent two-vertex replay runs from this directory and uses the same lin
 python -I -B two-hubs/check_two.py linear/linear.py
 ~~~
 
+The three-vertex replay verifies the residue choices and slot selections, plus 60 full both-high and 44 full mixed-high/low labelings. The mixed controls exercise all four order residues. [Three-vertex check commands](three-hubs/README.md#replay) · [Exact record](three-hubs/verification.json)
+
 ## Lean proof
 
-The theorem `affineSeed` checks that evaluating valid symbolic seed labels preserves vertex injectivity and gives exactly the required prefix edge differences. The theorem `extension` checks the endpoints, vertex-label range, and exact edge differences after adjoining triangles from any supplied perfect or hooked pairing with the stated properties. The `CactusLinear` lemmas verify the mark intervals, finite choice, replacement edge identities, separation of labels, and threshold arithmetic. The `CactusTwo` lemmas check the two-vertex label ranges, collision equation, edge bound, fan sizes, congruences and thresholds. The written proofs use the incidence tree, the component argument and Simpson's existence theorem. [Lean source](Extend.lean) · [Linear replay](linear/verification.json)
+The theorem `affineSeed` checks that evaluating valid symbolic seed labels preserves vertex injectivity and gives exactly the required prefix edge differences. The theorem `extension` checks the endpoints, vertex-label range, and exact edge differences after adjoining triangles from any supplied perfect or hooked pairing with the stated properties. The `CactusLinear` lemmas verify the mark intervals, finite choice, replacement edge identities, separation of labels, and threshold arithmetic. The `CactusTwo` lemmas check the two-vertex label ranges, collision equation, edge bound, fan sizes, congruences and thresholds. The `CactusThree` lemmas check the common residue witness, head and suffix parameters, translation bounds and the three-vertex thresholds. The written proofs give the incidence-tree, component and slot-selection arguments and use Simpson's existence theorem. [Lean source](Extend.lean) · [Linear replay](linear/verification.json)
 
 ## Earlier work
 
