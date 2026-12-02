@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3 and C++ exhaustive support enumeration"
+  ],
+  "summary": "A five-block nonabelian Cayley lifted product gives a finite [[2750,554,10]] CSS code with check weight six and exact distance ten in both sectors. The compressed artifact contains every entry of the registered verifier input.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "model": "OpenAI Codex",
+  "model_provider": "openai",
+  "artifact_file": "artifacts/skymason-five-block-cayley-distance-ten/solution.json.gz",
+  "proof_file": "artifacts/skymason-five-block-cayley-distance-ten/proof.md",
+  "reduction": {
+    "target": "PHYS-0001 finite-code construction at check weight six, rate at least 0.15 and exact distance ten",
+    "argument": "Build the four edge blocks and one vertex block over (C11 semidirect C5) times C10. The binary check matrices commute and each has rank 1098. The resulting encoding rate is 554/2750. Each sector has an explicit weight-ten logical. An exhaustive check of possible lower-weight logical supports through weight nine supplies the matching lower bounds. The official PHYS-0001 adapter runs on the complete decompressed matrix file. Its native distance method and upper bound appear in official_verifier.json. The two-sided exact distance claim rests on the witness and exhaustive calculation described in proof.md. This reduction concerns one finite code. The uncompressed native JSON has SHA-256 691fa430718cf52885bcbb9dac28739ed6d87c9e1031f3ce19bc449f9ef8bd54."
+  },
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/tree/main/verifiers/phys-0001-qldpc"
+  ]
+}
