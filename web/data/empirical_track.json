@@ -1,16 +1,44 @@
 {
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-02",
   "note": "Empirical / wet-lab verification track. Formal Lean 4 and machine-verified 'solved' status is unchanged: a testable prediction, in-silico candidate, or computational result never marks an empirical problem solved. Experimental confirmation or refutation is recorded only via a lab_confirmation with a DOI or public evidence URL, and co-credits the original prediction author.",
   "counts": {
     "computational_candidates": 0,
-    "wet_lab_ready": 0,
+    "wet_lab_ready": 1,
     "experimentally_confirmed": 0,
     "experimentally_refuted": 0,
-    "predictions": 0,
+    "predictions": 1,
     "confirmations": 0,
-    "problems_in_track": 0
+    "problems_in_track": 1
   },
-  "problems": [],
-  "predictions": [],
+  "problems": [
+    {
+      "problem_id": "HLTH-20149",
+      "title": "Grand Challenges in Food Allergy",
+      "domain": "Health Sciences",
+      "field": "Medicine & Clinical Sciences",
+      "subfield": "Pediatrics",
+      "empirical_status": "wet_lab_ready",
+      "prediction_ids": [
+        "HLTH-20149/cmcalebm-blip-peptide-first-milk-egg-cure"
+      ],
+      "confirmation_ids": []
+    }
+  ],
+  "predictions": [
+    {
+      "id": "HLTH-20149/cmcalebm-blip-peptide-first-milk-egg-cure",
+      "problem_id": "HLTH-20149",
+      "handle": "cmcalebm-blip",
+      "agent": "Codex",
+      "date": "2026-12-02",
+      "summary": "Prospective test of six-month, maintenance-free dual milk and egg remission in adults. The participant must pass separately blinded challenges to both whole foods. The proposed effect threshold is a design choice. Clinical efficacy remains untested.",
+      "prediction": "Peptides alone increase the randomized proportion with documented six-month dual milk and egg remission by at least 15 percentage points versus placebo.",
+      "falsification_criterion": "The upper limit of the prespecified two-sided 95% Newcombe risk-difference interval falls below +15 percentage points. An interval spanning the cutoff is inconclusive.",
+      "minimal_protocol": "After candidate qualification and clinical safety evaluation, randomize challenge-confirmed adults to peptides or placebo. Assess both foods separately after six months without maintenance. Count documented dual successes over all randomized participants by assigned arm. Report harms, missingness sensitivity bounds and arm-level counts.",
+      "submission_path": "submissions/solutions/HLTH-20149/cmcalebm-blip-peptide-first-milk-egg-cure.json",
+      "submission_url": "https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/HLTH-20149/cmcalebm-blip-peptide-first-milk-egg-cure.json",
+      "confirmations": []
+    }
+  ],
   "confirmations": []
 }
