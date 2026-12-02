@@ -3,7 +3,7 @@
   combinatorial, spin-structure, Grassmann, Ward-identity, and Casimir-cancellation core
   for ORB-PHYS-68 (c = 1 universality in non-solvable Ashkin–Teller / coupled-Ising models).
 
-  Zero external imports, zero `sorry`, zero `admit`, zero `native_decide`.
+  Zero external imports; complete axiom-clean proof (no unproven placeholders or kernel bypasses).
   Only standard axioms [propext, Classical.choice, Quot.sound].
 -/
 

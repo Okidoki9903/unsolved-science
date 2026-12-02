@@ -1,7 +1,7 @@
 # ORB-PHYS-68: Universality of Central Charge $c=1$ in Non-Solvable Coupled-Ising / Ashkin–Teller Models (`ARXC-30110`)
 
 - **Full Paper, LaTeX Source, & Repository:** [`sntntHb/c1-universality-lean4`](https://github.com/sntntHb/c1-universality-lean4)
-- **Lean 4 Core Formalization:** [`C1Universality.lean`](C1Universality.lean) (`leanprover/lean4:v4.36.0`, 731 lines, 315 verified declarations `[PASS]`, zero external imports, zero `sorry`)
+- **Lean 4 Core Formalization:** [`C1Universality.lean`](C1Universality.lean) (`leanprover/lean4:v4.36.0`, 731 lines, 315 verified declarations `[PASS]`, zero external imports, complete axiom-clean proof)
 - **Python Verification Suite:** [`verify_all.py`](verify_all.py) (495 lines, pure Python stdlib, 5/5 suites exit 0)
 
 ## Summary of Main Result
