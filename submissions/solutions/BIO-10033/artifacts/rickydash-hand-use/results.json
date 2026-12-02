@@ -1,0 +1,538 @@
+{
+  "source_children": 90,
+  "infant_visits": 799,
+  "toddler_visits": 618,
+  "completeness": {
+    "infant": {
+      "7": 1,
+      "8": 9,
+      "9": 80
+    },
+    "toddler": {
+      "5": 1,
+      "6": 10,
+      "7": 79
+    }
+  },
+  "primary": {
+    "children": 90,
+    "early_mean": 0.16226499118165782,
+    "later_mean": 0.3651280423280424,
+    "correlation": 0.4197439153126138,
+    "folds": [
+      {
+        "wave": 1,
+        "children": 35,
+        "training_slope": 0.8013818356082727,
+        "training_intercept": 0.21913130634567485,
+        "rmse": {
+          "training_mean": 0.49723873173141503,
+          "carry_forward": 0.5255874065829316,
+          "linear": 0.4736498055140591
+        }
+      },
+      {
+        "wave": 2,
+        "children": 34,
+        "training_slope": 0.8072691898189834,
+        "training_intercept": 0.17753431520241353,
+        "rmse": {
+          "training_mean": 0.46433060188437053,
+          "carry_forward": 0.496444416774188,
+          "linear": 0.4209216238852338
+        }
+      },
+      {
+        "wave": 3,
+        "children": 21,
+        "training_slope": 0.7028850976449816,
+        "training_intercept": 0.31122979428640485,
+        "rmse": {
+          "training_mean": 0.5525800672818477,
+          "carry_forward": 0.3916243716935033,
+          "linear": 0.46472756019428185
+        }
+      }
+    ],
+    "pooled": {
+      "training_mean": {
+        "rmse": 0.4988471229229008,
+        "mae": 0.42417863748397916
+      },
+      "carry_forward": {
+        "rmse": 0.48612729118701153,
+        "mae": 0.4227744268077601
+      },
+      "linear": {
+        "rmse": 0.4522953939622452,
+        "mae": 0.37179150379673404
+      }
+    },
+    "gain": 0.04655172896065557,
+    "equal_wave_gain": 0.051616803768019505,
+    "direction_counts": {
+      "right": 69,
+      "left": 21,
+      "ties": 0
+    },
+    "direction": {
+      "always_right": {
+        "accuracy": 0.7666666666666667,
+        "balanced_accuracy": 0.5,
+        "right_recall": 1.0,
+        "left_recall": 0.0
+      },
+      "carry_forward": {
+        "accuracy": 0.7111111111111111,
+        "balanced_accuracy": 0.5962732919254659,
+        "right_recall": 0.8115942028985508,
+        "left_recall": 0.38095238095238093
+      },
+      "linear": {
+        "accuracy": 0.7555555555555555,
+        "balanced_accuracy": 0.5093167701863354,
+        "right_recall": 0.9710144927536232,
+        "left_recall": 0.047619047619047616
+      }
+    },
+    "bootstrap95": {
+      "gain": [
+        0.007519742902734933,
+        0.09322706041214744
+      ],
+      "linear_rmse": [
+        0.39302360020953686,
+        0.5240061204076487
+      ],
+      "baseline_rmse": [
+        0.4333450360544754,
+        0.569454715853895
+      ]
+    },
+    "permutation": {
+      "repetitions": 10000,
+      "at_least_observed": 0,
+      "p_upper_plus_one": 9.999000099990002e-05
+    }
+  },
+  "infant_windows": {
+    "6-8": {
+      "children": 90,
+      "early_mean": 0.0896111111111111,
+      "later_mean": 0.3651280423280424,
+      "correlation": 0.2809316516399892,
+      "folds": [
+        {
+          "wave": 1,
+          "children": 35,
+          "training_slope": 0.5246048131837302,
+          "training_intercept": 0.2740864521808626,
+          "rmse": {
+            "training_mean": 0.49723873173141503,
+            "carry_forward": 0.6477247650308022,
+            "linear": 0.5045604082480116
+          }
+        },
+        {
+          "wave": 2,
+          "children": 34,
+          "training_slope": 0.2865899051397425,
+          "training_intercept": 0.28280081549850195,
+          "rmse": {
+            "training_mean": 0.46433060188437053,
+            "carry_forward": 0.5496103728625549,
+            "linear": 0.42759329709230526
+          }
+        },
+        {
+          "wave": 3,
+          "children": 21,
+          "training_slope": 0.4360406862020384,
+          "training_intercept": 0.403178489470771,
+          "rmse": {
+            "training_mean": 0.5525800672818477,
+            "carry_forward": 0.45600870317547015,
+            "linear": 0.5468015905953685
+          }
+        }
+      ],
+      "pooled": {
+        "training_mean": {
+          "rmse": 0.4988471229229008,
+          "mae": 0.42417863748397916
+        },
+        "carry_forward": {
+          "rmse": 0.5707832219812867,
+          "mae": 0.4827793650793651
+        },
+        "linear": {
+          "rmse": 0.48768841038846217,
+          "mae": 0.40464198170708676
+        }
+      },
+      "gain": 0.01115871253443862,
+      "equal_wave_gain": 0.011731368320649305,
+      "direction_counts": {
+        "right": 69,
+        "left": 21,
+        "ties": 0
+      },
+      "direction": {
+        "always_right": {
+          "accuracy": 0.7666666666666667,
+          "balanced_accuracy": 0.5,
+          "right_recall": 1.0,
+          "left_recall": 0.0
+        },
+        "carry_forward": {
+          "accuracy": 0.6,
+          "balanced_accuracy": 0.5734989648033126,
+          "right_recall": 0.6231884057971014,
+          "left_recall": 0.5238095238095238
+        },
+        "linear": {
+          "accuracy": 0.7555555555555555,
+          "balanced_accuracy": 0.4927536231884058,
+          "right_recall": 0.9855072463768116,
+          "left_recall": 0.0
+        }
+      }
+    },
+    "9-11": {
+      "children": 90,
+      "early_mean": 0.17092592592592593,
+      "later_mean": 0.3651280423280424,
+      "correlation": 0.280672735165299,
+      "folds": [
+        {
+          "wave": 1,
+          "children": 35,
+          "training_slope": 0.5427266865988297,
+          "training_intercept": 0.26728542873993805,
+          "rmse": {
+            "training_mean": 0.49723873173141503,
+            "carry_forward": 0.58984255694423,
+            "linear": 0.5103906816050898
+          }
+        },
+        {
+          "wave": 2,
+          "children": 34,
+          "training_slope": 0.41199452502869627,
+          "training_intercept": 0.23338485762663147,
+          "rmse": {
+            "training_mean": 0.46433060188437053,
+            "carry_forward": 0.548294182537296,
+            "linear": 0.4484703199591107
+          }
+        },
+        {
+          "wave": 3,
+          "children": 21,
+          "training_slope": 0.23243596058761054,
+          "training_intercept": 0.3889290072827834,
+          "rmse": {
+            "training_mean": 0.5525800672818477,
+            "carry_forward": 0.4336273938086334,
+            "linear": 0.5040035070398565
+          }
+        }
+      ],
+      "pooled": {
+        "training_mean": {
+          "rmse": 0.4988471229229008,
+          "mae": 0.42417863748397916
+        },
+        "carry_forward": {
+          "rmse": 0.5410584983757774,
+          "mae": 0.448762962962963
+        },
+        "linear": {
+          "rmse": 0.48637130604288414,
+          "mae": 0.40238975147876044
+        }
+      },
+      "gain": 0.012475816880016644,
+      "equal_wave_gain": 0.01709496409785875,
+      "direction_counts": {
+        "right": 69,
+        "left": 21,
+        "ties": 0
+      },
+      "direction": {
+        "always_right": {
+          "accuracy": 0.7666666666666667,
+          "balanced_accuracy": 0.5,
+          "right_recall": 1.0,
+          "left_recall": 0.0
+        },
+        "carry_forward": {
+          "accuracy": 0.6444444444444445,
+          "balanced_accuracy": 0.5859213250517599,
+          "right_recall": 0.6956521739130435,
+          "left_recall": 0.47619047619047616
+        },
+        "linear": {
+          "accuracy": 0.7666666666666667,
+          "balanced_accuracy": 0.5,
+          "right_recall": 1.0,
+          "left_recall": 0.0
+        }
+      }
+    },
+    "12-14": {
+      "children": 89,
+      "early_mean": 0.22599250936329593,
+      "later_mean": 0.36743285179240237,
+      "correlation": 0.3946814132830662,
+      "folds": [
+        {
+          "wave": 1,
+          "children": 35,
+          "training_slope": 0.5003264728418709,
+          "training_intercept": 0.2434695855116322,
+          "rmse": {
+            "training_mean": 0.4967889979781263,
+            "carry_forward": 0.4958403863084626,
+            "linear": 0.46074636445588124
+          }
+        },
+        {
+          "wave": 2,
+          "children": 34,
+          "training_slope": 0.5864249399358988,
+          "training_intercept": 0.17506410833963895,
+          "rmse": {
+            "training_mean": 0.46342977373369804,
+            "carry_forward": 0.5197516041585091,
+            "linear": 0.44990185533095434
+          }
+        },
+        {
+          "wave": 3,
+          "children": 20,
+          "training_slope": 0.4703203365207407,
+          "training_intercept": 0.31813850298460483,
+          "rmse": {
+            "training_mean": 0.5628579312184989,
+            "carry_forward": 0.4634762148165537,
+            "linear": 0.4757759383876698
+          }
+        }
+      ],
+      "pooled": {
+        "training_mean": {
+          "rmse": 0.50029474558406,
+          "mae": 0.42496567469814495
+        },
+        "carry_forward": {
+          "rmse": 0.49815436846653116,
+          "mae": 0.4062236490101659
+        },
+        "linear": {
+          "rmse": 0.460084315723787,
+          "mae": 0.374878388580436
+        }
+      },
+      "gain": 0.040210429860272956,
+      "equal_wave_gain": 0.0455508482519393,
+      "direction_counts": {
+        "right": 68,
+        "left": 21,
+        "ties": 0
+      },
+      "direction": {
+        "always_right": {
+          "accuracy": 0.7640449438202247,
+          "balanced_accuracy": 0.5,
+          "right_recall": 1.0,
+          "left_recall": 0.0
+        },
+        "carry_forward": {
+          "accuracy": 0.6966292134831461,
+          "balanced_accuracy": 0.571078431372549,
+          "right_recall": 0.8088235294117647,
+          "left_recall": 0.3333333333333333
+        },
+        "linear": {
+          "accuracy": 0.7640449438202247,
+          "balanced_accuracy": 0.5493697478991597,
+          "right_recall": 0.9558823529411765,
+          "left_recall": 0.14285714285714285
+        }
+      }
+    }
+  },
+  "common_late_prediction": {
+    "children": 88,
+    "months12_14": {
+      "children": 88,
+      "early_mean": 0.2266287878787879,
+      "later_mean": 0.3725,
+      "correlation": 0.3622910588955627,
+      "folds": [
+        {
+          "wave": 1,
+          "children": 35,
+          "training_slope": 0.46934260475813433,
+          "training_intercept": 0.2516780962609977,
+          "rmse": {
+            "training_mean": 0.5251361573962415,
+            "carry_forward": 0.5336859697291229,
+            "linear": 0.4954850816951659
+          }
+        },
+        {
+          "wave": 2,
+          "children": 34,
+          "training_slope": 0.5074345336404192,
+          "training_intercept": 0.21186651636670273,
+          "rmse": {
+            "training_mean": 0.46324383177098655,
+            "carry_forward": 0.5071253728525617,
+            "linear": 0.4386083413661188
+          }
+        },
+        {
+          "wave": 3,
+          "children": 19,
+          "training_slope": 0.4879177833695813,
+          "training_intercept": 0.308312160275957,
+          "rmse": {
+            "training_mean": 0.5488617167928367,
+            "carry_forward": 0.5168229814472716,
+            "linear": 0.48250592154009064
+          }
+        }
+      ],
+      "pooled": {
+        "training_mean": {
+          "rmse": 0.5075771185599806,
+          "mae": 0.42131543997075854
+        },
+        "carry_forward": {
+          "rmse": 0.5199183478045744,
+          "mae": 0.42507575757575755
+        },
+        "linear": {
+          "rmse": 0.47142128018790114,
+          "mae": 0.3785726668818764
+        }
+      },
+      "gain": 0.03615583837207942,
+      "equal_wave_gain": 0.04021412045289646,
+      "direction_counts": {
+        "right": 67,
+        "left": 20,
+        "ties": 1
+      },
+      "direction": {
+        "always_right": {
+          "accuracy": 0.7701149425287356,
+          "balanced_accuracy": 0.5,
+          "right_recall": 1.0,
+          "left_recall": 0.0
+        },
+        "carry_forward": {
+          "accuracy": 0.6896551724137931,
+          "balanced_accuracy": 0.5529850746268656,
+          "right_recall": 0.8059701492537313,
+          "left_recall": 0.3
+        },
+        "linear": {
+          "accuracy": 0.7816091954022989,
+          "balanced_accuracy": 0.5425373134328358,
+          "right_recall": 0.9850746268656716,
+          "left_recall": 0.1
+        }
+      }
+    },
+    "months18_20": {
+      "children": 88,
+      "early_mean": 0.37496212121212125,
+      "later_mean": 0.3725,
+      "correlation": 0.8620015312651657,
+      "folds": [
+        {
+          "wave": 1,
+          "children": 35,
+          "training_slope": 0.7834128380410063,
+          "training_intercept": 0.06515149021755284,
+          "rmse": {
+            "training_mean": 0.5251361573962415,
+            "carry_forward": 0.24152458877747207,
+            "linear": 0.2508205694596226
+          }
+        },
+        {
+          "wave": 2,
+          "children": 34,
+          "training_slope": 0.8525421040306287,
+          "training_intercept": 0.07699144724213908,
+          "rmse": {
+            "training_mean": 0.46324383177098655,
+            "carry_forward": 0.2501236622257654,
+            "linear": 0.24099680468859835
+          }
+        },
+        {
+          "wave": 3,
+          "children": 19,
+          "training_slope": 0.8834180666978794,
+          "training_intercept": 0.029324658320774244,
+          "rmse": {
+            "training_mean": 0.5488617167928367,
+            "carry_forward": 0.3254993913990771,
+            "linear": 0.30157625987157827
+          }
+        }
+      ],
+      "pooled": {
+        "training_mean": {
+          "rmse": 0.5075771185599806,
+          "mae": 0.42131543997075854
+        },
+        "carry_forward": {
+          "rmse": 0.2650438309473215,
+          "mae": 0.2069318181818182
+        },
+        "linear": {
+          "rmse": 0.25903232813488397,
+          "mae": 0.20777116529400352
+        }
+      },
+      "gain": 0.24854479042509658,
+      "equal_wave_gain": 0.24794935731342185,
+      "direction_counts": {
+        "right": 67,
+        "left": 20,
+        "ties": 1
+      },
+      "direction": {
+        "always_right": {
+          "accuracy": 0.7701149425287356,
+          "balanced_accuracy": 0.5,
+          "right_recall": 1.0,
+          "left_recall": 0.0
+        },
+        "carry_forward": {
+          "accuracy": 0.9195402298850575,
+          "balanced_accuracy": 0.8951492537313432,
+          "right_recall": 0.9402985074626866,
+          "left_recall": 0.85
+        },
+        "linear": {
+          "accuracy": 0.9080459770114943,
+          "balanced_accuracy": 0.8701492537313433,
+          "right_recall": 0.9402985074626866,
+          "left_recall": 0.8
+        }
+      }
+    },
+    "rmse_difference": 0.21238895205301717,
+    "difference_bootstrap95": [
+      0.13356371065876096,
+      0.2984304103372184
+    ]
+  }
+}
