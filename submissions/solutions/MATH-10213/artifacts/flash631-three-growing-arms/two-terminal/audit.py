@@ -31,9 +31,9 @@ class Capture:
             raise ValueError("incomplete emission")
 
 
-def score(rows, e, parents, sites=(), vertex_sites=()):
+def check_spectrum(rows, e):
+    """Verify the physical vertex, edge, and slot inventories."""
     n = len(rows)
-    k = len(parents)
     hooked = int(e in (-1, 2))
     high = 3*n+hooked
     vertices = set()
@@ -65,7 +65,12 @@ def score(rows, e, parents, sites=(), vertex_sites=()):
         expected_slots.remove(2*n)
     if edges != expected_edges or slots != expected_slots:
         raise ValueError("wrong edge or slot inventory")
+    return vertices
 
+
+def score(rows, e, parents, sites=(), vertex_sites=()):
+    n,k = len(rows),len(parents)
+    vertices = check_spectrum(rows,e)
     # In emission order, the two transitions are the last two rows of the snake.
     first, last = rows[n-k-2:n-k]
     scaffold = [first, *rows[:n-k-2], last]
