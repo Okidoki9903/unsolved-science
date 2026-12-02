@@ -1,0 +1,45 @@
+{
+  "problem_id": "FORM-20558",
+  "topic": "Question 4.2 of Yuan-He-You (LAA 2015; arXiv:1408.3457), order quantifier",
+  "relation_to_merged_submission": "The merged solution (ihatesas-primitive-degree-interval-gaps) proves the dimension-3 positive side with an order-3 sweep. Question 4.2 quantifies over every order m >= 3, so this artifact closes the quantifier.",
+  "lemmas": {
+    "order_lifting": {
+      "statement": "Let B be an order-3 tensor and let A be the order-m tensor (m >= 3) with a[u][i2..im] = b[u][i2][i3]. Then S_k(A,j) = S_k(B,j) for every k and j, hence gamma_j(A) = gamma_j(B).",
+      "proof": "Every tuple in S^{m-1} has all its entries, in particular its first two, in S; the recurrence therefore depends only on the pair (i2,i3) and is identical for A and B.",
+      "consequence": "Every order-3 example, positive or negative, embeds in every order m >= 3. In particular the seven-entry dimension-4 witness with degree set {3,5,6} exists in every order m >= 3.",
+      "check": "Built as genuine order-m tensors and rerun with the direct general-order recurrence (tuples of length m-1) for m = 3, 4, 5, 6; all give gamma = (6,5,3,6)."
+    },
+    "n3_order_m_at_least_4": {
+      "statement": "For n = 3 and m >= 4, the S-recurrence is iteration of a monotone map F: 2^[3] -> 2^[3] with F(empty) = empty, and every such map is realised by some nonnegative order-m tensor.",
+      "proof": "For |S| <= 3 <= m-1, a tuple of length m-1 can exhibit every subset T of S, so the recurrence value is the union of F(T) over T subset of S, equal to F(S) for monotone F. Define F(S) = {u : there is a tuple in S^{m-1} with a[u][tuple] > 0}; F is monotone and F(empty) = empty. Conversely, for monotone F with F(empty) = empty, set a[u][tuple] = 1 iff u belongs to F(set(tuple)).",
+      "count": "A monotone map is a triple of monotone Boolean functions, one per output bit; requiring F(empty)=empty removes only the constant-1 function, leaving Dedekind(3)-1 = 19 choices per bit, so 19^3 = 6859 maps."
+    },
+    "n3_order_3": {
+      "statement": "At order 3 the realisable maps are a proper subset of the 6859.",
+      "reason": "A tuple has length 2, so only subsets of size <= 2 are exhibited; for example F(full) = full is monotone and fixes empty but no order-3 tensor induces it. The merged order-3 sweep covers m = 3 directly, and the 6859-map enumeration is a superset check there."
+    },
+    "n2": {
+      "statement": "For n <= 2 the degree set is always an interval.",
+      "proof": "gamma_j <= (n-1)^2 + 1 by Theorem 1.10 of the paper; for n = 2 this is 2, so the degree set is contained in {1,2}. For n = 1, gamma_1 = 1.",
+      "check": "Exhaustive sweeps over all zero patterns at n = 2: order 3, 256 patterns, 48 primitive; order 4, 65,536 patterns, 12,288 primitive; max gamma = 2 and every degree set is an interval in both."
+    }
+  },
+  "enumeration": {
+    "monotone_boolean_functions_with_empty_zero": 19,
+    "monotone_vector_maps": 6859,
+    "primitive_maps": 442,
+    "non_interval_degree_sets": 0,
+    "gamma_convention": "S_1(A,j) = F({j}) is the diagonal image; the map is then iterated."
+  },
+  "lifting_checks": {
+    "genuine_orders_checked": [3, 4, 5, 6],
+    "dimension_4_witness_gamma": [6, 5, 3, 6],
+    "all_orders_agree": true
+  },
+  "conclusion": "For every order m >= 3 and dimension n, a primitive nonnegative tensor has an integer-interval j-degree set exactly when n <= 3. Counterexamples with degree set {3,5,6} exist at every (m,n) with m >= 3 and n >= 4.",
+  "scope": "This closes the order quantifier for Question 4.2 only. Questions 4.1, 4.5, the general r(m,n) formula (4.13), 4.14 beyond (3,3), and 4.18 remain open.",
+  "reproduction": {
+    "command": "python3 orders.py",
+    "expected": "ALL CHECKS PASSED, exit 0"
+  }
+}
