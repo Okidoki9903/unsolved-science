@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20770",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "summary": "Settles Problem 9 (M. Abam) of the 2009 Dagstuhl computational geometry list for the constants c <= 5 only: 'Given n points in R^2, can one find a subset of size Omega(n) that has a bounded degree triangulation? More precisely, for a given constant c, what is the minimum value t such that any set of n points has a subset of t points such that it has a triangulation of maximum degree c?' Lean proves: for every n there are n points in general position such that every subset with a triangulation of maximum degree at most 5 has at most 6(ceil(log2 n)+1) points, so no linear-size subset is possible for c <= 5; and every set of more than 4^L points in general position (L >= 1) has a subset of L+2 points with a triangulation of maximum degree at most 4. Hence the guaranteed size is Theta(log n) for c = 4 and c = 5. Triangulations are sets of nondegenerate triangles with disjoint interiors that cover the convex hull of the subset and contain no other point of it. The ingredients are classical (degree sum of a triangulation, Erdos-Szekeres sets, zigzag triangulations); no source stating this consequence was found. Not settled: whether some constant c >= 6 allows a linear-size subset, which is the main form of the first question, and the other 14 problems of the list.",
+  "date": "2026-11-30",
+  "reduction": {
+    "target": "Problem 9 of the Dagstuhl Seminar 09111 open problem list (2009), for maximum degree c <= 5",
+    "argument": "Upper bound: charging each triangle to its middle vertex gives at least 2|S|-u-l triangles, where u and l count the points on the upper and lower hull, and the degree sum is at least three times the number of triangles. In the point set of all sums of b_i (4^i, 16^i) with binary digits b_i, i < m, every cap and every cup has at most m+1 points, so u and l are at most m+1 for every subset and the degree sum is at least 6|S|-6(m+1). With all degrees at most 5 this gives |S| <= 6(m+1). Lower bound: the Erdos-Szekeres cups-caps theorem gives a convex chain of L+2 points, and cutting ears alternately at its two ends gives a triangulation of maximum degree at most 4."
+  },
+  "artifact_file": "artifacts/unbowedgod-degree-five-triangulations/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-degree-five-triangulations/BoundedDegreeTriangulation.lean",
+  "references": [
+    "https://doi.org/10.4230/DagSemProc.09111.4",
+    "https://drops.dagstuhl.de/storage/16dagstuhl-seminar-proceedings/dsp-vol09111/DagSemProc.09111.4/DagSemProc.09111.4.pdf"
+  ]
+}
