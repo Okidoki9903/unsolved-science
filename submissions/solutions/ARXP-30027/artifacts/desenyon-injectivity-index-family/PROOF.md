@@ -127,8 +127,8 @@ wider classes either.
   n − 1 − j ∈ G and V_j ⊆ T_n. By induction on j with the filtration lemma, F_{2D−2} ⊆ T_n ⊆ S_n, and
   F_{2D−2} = M_D. ∎
 
-*What is left (case B).* gcd(G_small) = m ≥ 2. Theorems 5 and 6 and Proposition 8 below settle this case for
-D ≤ 3, for m = 2 when D ≥ 4, and in general when m is small compared with D (roughly m ≲ √D). Section "Status of
+*What is left (case B).* gcd(G_small) = m ≥ 2. Theorems 5, 6 and 9 and Proposition 8 below settle this case for
+D ≤ 4, for m = 2 in every dimension, and in general when m is small compared with D (roughly m ≲ √D). Section "Status of
 case B" below lists exactly what remains open.
 
 *Checks.* `check_theorem4.py` re-checks the filtration lemma exactly over Q on random non-nilpotent instances. It also
@@ -273,18 +273,53 @@ Let f(z) := Σ_{b≥0} s_b z^{b+1} = z yᵀ(I − zA1)^{-1}x, where s_b = yᵀA1
 `caseB/check_thm5_prop8.py` tests the m = 2 bound on random normal instances with D = 5, 6, 7. The observed maxima
 are 10, 18 and 16, against bounds 17, 29 and 33.
 
+## Theorem 9 (the rank-one bound holds unconditionally for D = 4). Every normal MPS with D = 4, d = 2 and rank-one A2 has i(A) ≤ 13 = D² − D + 1.
+
+*Proof.* m = 1 is Theorem 4 and m = 2 is Proposition 8 (K = 2, so c' = 0 and i ≤ 4D − 3 = 13). The two remaining
+cases are m = 4 and m = 3. Use Lemma 5's normal form A1 = comp(c_0, c_1, c_2, c_3), x = e_0.
+- **m = 4** (y = e_3, so s_0 = s_1 = s_2 = 0 and s_3 = 1; c_0 is free by Lemma 5).
+  - s_4 = −c_3, s_5 = c_3² − c_2 and s_6 = −c_3³ + 2c_2c_3 − c_1.
+  - If all three are nonzero, G ⊇ {4, 5, 6, 7}. Then every integer ≥ 4 lies in G, J ⊇ [0, 6] at n = 11, and
+    i ≤ 11 by the argument of Theorem 4.
+  - Otherwise, after scaling A1 (weights c_k ↦ α^{4−k}c_k), the instance lies in one of three one-parameter families:
+    (a) c_3 = 0, c_2 = 1, c_1 = p; (b) c_3 = 1, c_2 = 1 (s_5 = 0), c_1 = p; (c) c_3 = 1, c_1 = 2p − 1, c_2 = p (s_6 = 0).
+  - The isolated points are c_3 = c_2 = 0 with c_1 ∈ {0, 1}. For c_1 = 0, χ = t⁴ and supp f ⊆ 4ℤ, which is not
+    normal (Lemma 6).
+- **m = 3** (y = e_2, so s_0 = s_1 = s_3 = 0 and s_2 = 1).
+  - Adding τA2 maps (c_0, c_1, c_2, c_3) ↦ (c_0 − τc_3, c_1 − τ, c_2, c_3) and keeps y = e_2 in the new companion
+    basis, so c_1 = 0.
+  - Then s_4 = −c_2 and s_6 = c_2² − c_2c_3² − c_0. If both are nonzero, G ⊇ ⟨3, 5, 7⟩ ⊇ [5, ∞) and i ≤ 12.
+  - Otherwise, after scaling: (i) c_2 = 0, c_3 = 1, c_0 = p; (ii) c_3 = 1, c_2 = p, c_0 = p² − p.
+  - The isolated points are c_3 = 0 with (c_2, c_0) ∈ {(0, 1), (1, 1), (0, 0)}. The last has χ = t⁴, not normal.
+- **Exact verification (`caseB/d4_complete.py`).** The method is the same as in Theorem 6. W(p) is a fixed set of
+  378 words of length 13 (those with at most three letters A2). det(W(p)C) is interpolated exactly from integer
+  evaluations, degree ≤ 208, for three integer matrices C.
+  **Results (`caseB/d4_complete.log`):**
+  - Families (b) and (c): the determinants have gcd 1, so S_13 = M_4 for every complex p.
+  - Family (a): gcd p⁸. At p = 0, χ ≡ t⁴ + t² is even, so supp f ⊆ 2ℤ and the instance is not normal (Lemma 6).
+  - Families (i) and (ii): gcd p¹² and p²¹. At p = 0 the Hankel determinant vanishes, so y is not cyclic and the
+    instance is not normal.
+  - Isolated points: full span at n = 12, 12 and 10.
+  - Controls (χ = t⁴ for m = 4, and c = 0 for m = 3): never full up to n = 20.
+- `caseB/d4_normalform_check.py` is a cross-check:
+  - the τ-shift invariance holds on 200 random instances;
+  - 3000 random integer case-B instances with D = 4 have maximum index 12 (m = 3) and 13 (m = 4);
+  - the generic-stratum bounds 11 and 12 hold whenever the relevant s_b are nonzero. ∎
+
 ## Status of case B (gcd ≥ 2)
 
 - **Proved:**
-  - all of case B for D ≤ 3 (Theorem 6);
-  - m = 2 for every D ≥ 4 (Proposition 8);
-  - every m with (m−1)(mD−1) + mc' + 2D − m ≤ D² − D + 1 (Proposition 8). For D ≤ 25 the uncovered values are
-    m ≥ 3 (D ≤ 9), m ≥ 4 (10 ≤ D ≤ 16) and m ≥ 5 (17 ≤ D ≤ 25).
+  - all of case B for D ≤ 4 (Theorems 6 and 9). Together with Theorem 4, **the rank-one bound
+    i(A) ≤ D² − D + 1 holds unconditionally for every D ≤ 4**;
+  - m = 2 for every D (Proposition 8 for D ≥ 4);
+  - every m with (m−1)(mD−1) + mc' + 2D − m ≤ D² − D + 1 (Proposition 8). For 5 ≤ D ≤ 25 the uncovered values
+    are m ≥ 3 (D ≤ 9), m ≥ 4 (10 ≤ D ≤ 16) and m ≥ 5 (17 ≤ D ≤ 25).
 - **Sharpness:** case B attains D² − D + 1 for every D (Theorem 5), so no better bound is possible there.
-- **Open:** case B with larger m, starting with D = 4 and m ∈ {3, 4}. For m = D the question is a clean
-  (D−1)-parameter problem: χ modulo its constant term (Lemma 5). Exhaustive data for D = 3, 4, 5, with coefficients
-  in [−4, 4]², [−3, 3]³ and [−2, 2]⁴, never exceed D² − D + 1. The maximum is attained only by the Theorem 5
-  polynomial, up to scaling.
+- **Open:** case B with larger m when D ≥ 5, starting with D = 5 and m ∈ {3, 4, 5}. The stratification method of
+  Theorem 9 applies in principle: the semigroup argument settles every stratum where enough s_b are nonzero. For
+  D = 5 the leftover strata are two-parameter families, which need bivariate elimination. For m = D the question is a
+  (D−1)-parameter problem in χ modulo its constant term (Lemma 5). Exhaustive data for D = 3, 4, 5, with coefficients
+  in [−4, 4]², [−3, 3]³ and [−2, 2]⁴, never exceed D² − D + 1.
 
 ## Remark (Question 4, PEPS). A normal PEPS with injectivity index D² − D + 1
 

@@ -139,6 +139,8 @@ only the classical value over the same witness search.
 | `caseB/d3_complete.py` | Theorem 6: exact proof of the rank-one bound for every case-B instance with D = 3 (sympy) |
 | `caseB/d3_reduction_check.py` | Theorem 6: random cross-check of the normal-form reduction (pure Python, exact) |
 | `caseB/check_thm5_prop8.py` | Theorem 5 family for D = 2..8 and Proposition 8 (m = 2) on random instances (pure Python) |
+| `caseB/d4_complete.py`, `caseB/d4_complete.log` | Theorem 9: stratified exact proof for D = 4, m = 3, 4 (sympy; about 20 min) |
+| `caseB/d4_normalform_check.py` | Theorem 9: random cross-checks of the D = 4 normal forms and generic-stratum bounds (pure Python) |
 | `caseB/mD_explore.py` | m = D scans: index depends only on χ mod constant; maximizers (numpy) |
 
 ## Limitations
@@ -147,15 +149,16 @@ only the classical value over the same witness search.
 - **Optimality.** Within the class "A1 nilpotent, A2 rank one", D² − D + 1 is proved optimal (PROOF.md, Theorem 3,
   via Schur's bound on Frobenius numbers; checked exhaustively for D = 3, 4 by `check_theorem3.py`). Whether it is
   optimal for all d = 2 tensors is open (search evidence only).
-- **Rank-one A2, general A1 (PROOF.md, Theorems 4–6, Proposition 8).** Write m = gcd{b+1 : yᵀA1^b x ≠ 0, b < D}.
+- **Rank-one A2, general A1 (PROOF.md, Theorems 4–6 and 9, Proposition 8).** Write m = gcd{b+1 : yᵀA1^b x ≠ 0, b < D}.
   - m = 1: i(A) ≤ D² − D + 1 for every D (Theorem 4).
-  - All m, D ≤ 3: the same bound, by an exact computer-assisted proof over all complex A1 (Theorem 6,
-    `caseB/d3_complete.py`). Together with Theorem 4, the rank-one bound is now **proved unconditionally for D ≤ 3**.
+  - All m, D ≤ 4: the same bound, by exact computer-assisted proofs over all complex A1 (Theorem 6,
+    `caseB/d3_complete.py`; Theorem 9, `caseB/d4_complete.py`). Together with Theorem 4, the rank-one bound is now
+    **proved unconditionally for D ≤ 4**.
   - m = 2, every D ≥ 4: i(A) ≤ 4D − 3 + 2(⌊D/2⌋−1)², about D²/2 (Proposition 8).
   - In general, the bound is proved once D is roughly m² or larger (Proposition 8).
   - Sharpness: a second, non-nilpotent family attains exactly D² − D + 1 for every D, inside the case m = D:
     A1 = companion of t^D + ⋯ + t, A2 = e_0e_{D−1}ᵀ (Theorem 5, proved for all D, checked for D = 2..8).
-  - Open: larger m (≳ √D), starting with D = 4, m ∈ {3, 4}. For m = D the index depends only on the characteristic
+  - Open: larger m (≳ √D) when D ≥ 5, starting with D = 5, m ∈ {3, 4, 5}. For m = D the index depends only on the characteristic
     polynomial modulo its constant term (Lemma 5).
 - The search results are the maxima *within the searched classes*, not the global optimum.
 - The literature comparison is limited to the five papers listed above.
