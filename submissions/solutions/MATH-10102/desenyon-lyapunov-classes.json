@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10102",
+  "contribution_type": "reduction",
+  "github_handle": "desenyon",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-12-01",
+  "summary": "An explicit class of polynomial ODEs (AKP cascades x_i' = x_i(x_{i+1}-1), x_{n-1}' = -x_{n-1}, and variants) where Lyapunov's second method is necessary and sufficient, with an exact closed-form V = |Phi(x)|^2 from global linearization (dV/dt = -2V). Exact certificates in pure Python cover the 2- and 3-variable cases. The restricted classical forms are proved insufficient: no polynomial Lyapunov function exists (growth dichotomy versus exponential transients), and no single-level log-polynomial one exists for the 3-chain (doubly exponential transient). The general question for arbitrary ODEs is NOT settled.",
+  "proof_file": "artifacts/desenyon-lyapunov-classes/exp_lyapunov_cert.py",
+  "reduction": {
+    "target": "MATH-10102 restricted to globally linearizable polynomial cascades (AKP chain family)",
+    "argument": "For the n-chain, G_i(x) = int_0^inf x_{i+1}(s;x) ds satisfies dG_i/dt = -x_{i+1}, so y_i = x_i e^{G_i} solves dy/dt = -y. The map is triangular with positive multipliers, hence a global homeomorphism, and V = |y|^2 is smooth, positive definite and radially unbounded with dV/dt = -2V. So the second method is necessary and sufficient on this class, constructively. For n <= 3 the coordinates are elementary, and exp_lyapunov_cert.py checks them exactly: exact identities in Q[x, e^{...}], removable singularities, triangularity and D(y) = -y. Certificates for 5 systems are in certs_exp/; test_exp_lyapunov_cert.py rejects 7 tampered ones and cross-checks with RK4 to 8e-12. Insufficiency of restricted forms: (a) a radially unbounded polynomial V >= kappa|x|^alpha - C, but AKP2 and AKP_quad have transients |x(1)| >= e^{cK} or e^{cK^2} from (1, K) while V(x(0)) = poly(K), so no polynomial Lyapunov function exists; (b) a radially unbounded V = P + sum c_i ln(1+s_i) satisfies V >= kappa ln|x| - C, but the 3-chain from (1,1,K) has ln x0(2) >= e^{0.632K-2} - 2 while V(1,1,K) = poly(K), so no single-level log-polynomial V exists (chain3_growth.py). More generally, any GAS ODE globally C^1-conjugate to y' = -y has the exact Lyapunov function |Phi(x)|^2. Companion PRs on ARXC-30164: #2426, #2427, #2448."
+  },
+  "references": [
+    "https://arxiv.org/abs/2410.08304"
+  ]
+}
