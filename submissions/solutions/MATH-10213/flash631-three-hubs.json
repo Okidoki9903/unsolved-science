@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10213",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": ["OpenAI Codex", "Python 3.12", "Lean 4.36.0"],
+  "date": "2026-12-02",
+  "summary": "Every triangular cactus with at most three cut vertices has the graceful or near-graceful labeling prescribed by Rosa. The proof covers both the central triangle and the path of three hubs with arbitrary loads at every order. It combines Skolem and Langford constructions, exact component counts, and literal finite certificates. The general conjecture remains open.",
+  "artifact_file": "artifacts/flash631-three-hubs/README.md",
+  "proof_file": "artifacts/flash631-three-hubs/equal/Arithmetic.lean",
+  "reduction": {
+    "target": "Prove Rosa's conjecture for all triangular cacti with at most three cut vertices.",
+    "argument": "The block-cut tree reduces the problem to a central triangle or two linking triangles on a path, with bare triangles attached at the hubs. Reserve terminal Skolem pairs for the links and reflect unions of components of a graph of potential label collisions. The constructions handle every sufficiently large order. Exact component arithmetic and literal finite certificates cover all remaining orders. Lean checks the all-parameter arithmetic for the equal central constructions."
+  },
+  "references": [
+    "https://doi.org/10.7146/math.scand.a-10490",
+    "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf#page=8",
+    "https://www.sciencedirect.com/science/article/pii/0012365X83900080",
+    "https://bica.the-ica.org/Volumes/84/Reprints/BICA2018-24-Main-Reprint.pdf#page=10",
+    "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf#page=22",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2160",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3754",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3756"
+  ]
+}
