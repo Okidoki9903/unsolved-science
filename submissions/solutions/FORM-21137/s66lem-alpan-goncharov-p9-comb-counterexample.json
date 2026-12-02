@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21137",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Claude Opus 5.5",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Unconditionally answers both yes/no questions of Problem 9 of Gokalp Alpan and Alexander Goncharov (arXiv:1612.00862v1, Section 3, p. 7; Dolomites Res. Notes Approx. 10, 2017, pp. 13-17) in the negative for general regular non-polar compact sets K subset R (with F_n = f_n o ... o f_1 following the survey's composed-polynomial notation). Theorem 1 proves a general component-accumulation obstruction: for any real compact polynomial generalized Julia set K = J_{(f_n)} (deg f_n >= 2), the component-accumulation locus Acc(K) must be either empty or infinite (via complete invariance, Sura-Bura/proper-map preimage finiteness, Riemann-Hurwitz + Pigeonhole forcing ramification index e >= 3, and local branched-covering escape from R). Theorem 2 proves the same obstruction for decreasing composed admissible preimages K = cap F_n^{-1}([-1,1]) under complex preimages, and shows that even under the weaker real-preimage reading, |Acc(K)| = 1 forces deg f_1 = 2 and reflection symmetry 2x_* - K = K. Theorem 3 constructs an explicit continuum of affinely inequivalent regular non-polar compact sets K = [x_*, beta] U union_{k>=1} [a_k, b_k] via Marchenko-Ostrovskii / Eremenko-Yuditskii comb domains with slit abscissae pi * (2^k - 1)/2^{k+1} and heights h_k -> 0, satisfying mu_K([alpha, c]) in Q on every gap, |Acc(K)| = 1, and strict asymmetry, refuting both yes/no questions (noting candidly that the restricted totally disconnected / Cantor-set case remains open). Includes independent cross-model verification and stdlib-only verify.py.",
+  "date": "2026-11-30",
+  "references": [
+    "https://arxiv.org/abs/1612.00862v1"
+  ],
+  "artifact_file": "artifacts/s66lem-alpan-goncharov-p9-comb-counterexample/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-alpan-goncharov-p9-comb-counterexample/Solution.lean",
+  "orcid": "0009-0007-1952-2772"
+}
