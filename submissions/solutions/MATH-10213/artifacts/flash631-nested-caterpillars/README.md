@@ -53,7 +53,7 @@ Number the joints of a pure snake along its length. Choose any subset of the odd
 
 ## Cut-path shapes without a degree bound
 
-Let $F_n$ be the fraction of **unlabelled** $n$-triangle cacti whose cut vertices induce a path that admit the graceful or almost-graceful labeling for their order. The endpoint words give a counting measure on compositions of $n-1$. Together the four residue theorems give $F_n=1$ for every $n\ge539$. The earlier quantitative estimates below also apply in the stated smaller ranges. [Measure and ordinary-order proofs](density/README.md)
+Let $F_n$ be the fraction of **unlabelled** $n$-triangle cut-path cacti that have a graceful or almost-graceful labeling, as required by their order. The endpoint words give a counting measure on compositions of $n-1$. Together the four residue theorems give $F_n=1$ for every $n\ge539$. The earlier quantitative estimates below also apply in the stated smaller ranges. [Measure and ordinary-order proofs](density/README.md)
 
 | Order | Fraction covered as the order grows |
 |---|---:|

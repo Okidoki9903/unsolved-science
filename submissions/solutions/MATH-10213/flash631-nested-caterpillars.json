@@ -12,6 +12,24 @@
     "C# (.NET Framework or Mono)"
   ],
   "date": "2026-12-02",
+  "novelty": {
+    "class": "special_case",
+    "searched": ["Australasian Journal of Combinatorics", "Alkasasbeh's thesis", "Unsolved Science submissions and open PRs"],
+    "claim_delta": "Moulton proved existence for pure triangular snakes. The cited 2025 paper asks for a Skolem construction. This packet provides one and covers arbitrary cut-path degrees at all ordinary orders and all orders from 539.",
+    "prior_art": [
+      {"source": "other", "ref": "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf", "relation": "related"},
+      {"source": "other", "ref": "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf", "relation": "related"},
+      {"source": "other", "ref": "https://github.com/Okidoki9903/unsolved-science/pull/2160", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Every triangular cactus whose cut vertices form a path has the required labeling once it has at least 539 triangles. At ordinary orders the construction works for every size.",
+    "why_it_matters": "Rosa's question allows arbitrary branching. This settles the large cases for one whole class while allowing any number of triangles to meet at each joint.",
+    "honest_size": "brick",
+    "honest_size_reason": "The explicit construction also answers a published question about pure snakes and gives a method for larger path families. The general conjecture is open.",
+    "if_scaled": "Constructions that also preserve intersections around branching triangles could extend the result to more tree shapes.",
+    "limits": "Some smaller hooked orders remain open for unrestricted cut paths. General branching remains open. Lean checks selected lemmas. The full argument also uses written proofs and finite computational certificates."
+  },
   "summary": "Every triangular cactus whose cut vertices induce a path is graceful at orders 0 or 1 modulo 4, with no degree bound. At hooked orders 4m+2 all cut paths are almost graceful for 0<=m<=11 or m>=72. At hooked orders 4s-1 the same holds for s<=13 or s>=135, and for all s when the two middle moves agree. Together the four residues cover every cut path of order at least 539. Every cut path of maximum degree at most six has the required labeling at every order. At order 4s-1 this holds through degree eight, and also for any maximum degree Delta with s>=6*Delta+1. Twelve moves of each kind in each quarter suffice at 4s-1. The missed fraction of unlabelled cut paths is at most 8*2^(-(s-1))*sum(binomial(s-1,j), j=0..11), and decreases exponentially across all orders. Two independently prescribed fan sizes at any two joints of a pure triangular snake work at every order. Unrestricted loads on one joint parity work at either hooked residue, including the ends. The construction also labels pure snakes, a pendant at any vertex, and two or three pendants at any multiset of joints. For prescribed cut degrees the missed fraction is at most A(exp(-a(n-1)/D)+exp(-aT)), where D is the largest run length and T counts runs of length at least two. Every sufficiently large near-uniform cut path works. At 4s-1 every joint distribution of k pendants works if 3k<4s-34. For n>=1680 at least 2^(n/168-6) nonisomorphic degree-four examples have more than n/168-6 branching triangles. Two new triangles can share any old private vertex at every feasible ordinary order. Further constructions allow two distinct private attachments in an early interval and many simultaneous branches.",
   "artifact_file": "artifacts/flash631-nested-caterpillars/README.md",
   "proof_file": "artifacts/flash631-nested-caterpillars/NestedBounds.lean",
