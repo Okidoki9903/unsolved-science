@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10077",
+  "title": "Held-out female and male coastal willow open-flower windows in one field garden",
+  "entrypoint": {
+    "script": "analyze.py",
+    "command": "python analyze.py --download --input-dir /tmp/willow-input --out-dir /tmp/willow-results"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "All eligible target pairs are withheld in turn. No random split or fitting choices depend on prediction error.",
+  "datasets": [
+    {
+      "name": "willowPhenWide.csv",
+      "url": "https://api.osf.io/v2/files/62c5bcc293439421d0a0c634/",
+      "sha256": "970b6085a287a64792d3d3bd5359f9e26ab4b252addd4750b4fab914d2220783",
+      "license": "No license specified in OSF project metadata. Download from the original project.",
+      "version": "OSF file version 1 dated 2022-07-06T16:48:02.693585"
+    },
+    {
+      "name": "willow_genotype_R.csv",
+      "url": "https://api.osf.io/v2/files/62c5bcd10ebbbf276410fa90/",
+      "sha256": "a0c8e6329484b81a4cca846052ccedd194946606c0e0058f3d36cd51bbc3b065",
+      "license": "No license specified in OSF project metadata. Download from the original project.",
+      "version": "OSF file version 1 dated 2022-07-06T16:48:17.552919"
+    },
+    {
+      "name": "Willow_size_data_short.csv",
+      "url": "https://api.osf.io/v2/files/62c5bce222666527c3cbfe82/",
+      "sha256": "2fc51c92122e5de4193498d107c23a8987d1e505e22d47ec1a06c78b85f8dae7",
+      "license": "No license specified in OSF project metadata. Download from the original project.",
+      "version": "OSF file version 1 dated 2022-07-06T16:48:34.227224"
+    },
+    {
+      "name": "willow_for_analysis_with_size_2021_corrected.csv",
+      "url": "https://api.osf.io/v2/files/62c5bd1d0ebbbf276410fad7/",
+      "sha256": "4a0c20c1e5a3c4e5952e322632446f90cb0e7175398d679c7f42ef931e193f36",
+      "license": "No license specified in OSF project metadata. Download from the original project.",
+      "version": "OSF file version 1 dated 2022-07-06T16:49:33.761834"
+    },
+    {
+      "name": "Willow Phenology Analysis_2021.R",
+      "url": "https://api.osf.io/v2/files/638649871daa6b1e227592cd/",
+      "sha256": "9316639fbc7fe6d70e80a337f6f2a1ee8a85e58f2e13deab4cc72118e646fb3f",
+      "license": "No license specified in OSF project metadata. Download from the original project.",
+      "version": "OSF file version 1 dated 2022-11-29T18:03:51.660770"
+    }
+  ],
+  "files": [
+    {
+      "path": "analyze.py",
+      "sha256": "92bbf06a777c12aa7430db1b89c44b2c75ba6e9e00ded11448a73439875a027a"
+    },
+    {
+      "path": "check.py",
+      "sha256": "e60170c40dfe38eb16fe49c6a13111ee11805e8d66da165ae2736ef3f0c2a03d"
+    },
+    {
+      "path": "design.txt",
+      "sha256": "a6965493587de8b3e461930f77d31a02d228fc8c9c72b31553a50a163f1ced64"
+    },
+    {
+      "path": "genotype_scores.csv",
+      "sha256": "c115b5791ec73aee4448f1639595a1f45bb0bf27bfd36d28203564f6b2f58782"
+    },
+    {
+      "path": "metrics.json",
+      "sha256": "1bb43a08d6a42bb522fb6ad79149f5f5b139b1c3cf18aa332c7b5bcbb92df61f"
+    },
+    {
+      "path": "pair_scores.csv",
+      "sha256": "29a17f0f9ea71f7839966415976f76570e94b115dde27b59e18a5f358cd09b9d"
+    },
+    {
+      "path": "prior-art.json",
+      "sha256": "2e2ae38a51791ffb042d0f5e1066e895057d5d2398dcbe02df7c16d24a91bcaa"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "7bd6b8946940b79948c548c8048e545684b91c8edc9444d8dfc0c8f76a97c0a7"
+    },
+    {
+      "path": "sources.json",
+      "sha256": "a4ece98d6c5e9482d3f9ae4ac2b568d2ce07fd8bf04a7d6b19f9dbdb20d2f583"
+    },
+    {
+      "path": "sources.py",
+      "sha256": "25c9110caae4e663f08f2b06b996d71c2705700759b0ab3fe1fa5ac350c8a8cd"
+    },
+    {
+      "path": "study.md",
+      "sha256": "2c8a1a0cfb8daa19e38082f112359895b4d3d37f38903ed798590d1e33a33a89"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "genotype_brier for primary equal-genotype-combination evaluation",
+      "value": 0.10989160337856482,
+      "tolerance": 1e-09,
+      "output_file": "metrics.json"
+    },
+    {
+      "metric": "sex_brier for primary equal-genotype-combination evaluation",
+      "value": 0.14832341539608235,
+      "tolerance": 1e-09,
+      "output_file": "metrics.json"
+    },
+    {
+      "metric": "genotype_days_mae for primary equal-genotype-combination evaluation",
+      "value": 9.103140589569161,
+      "tolerance": 1e-09,
+      "output_file": "metrics.json"
+    },
+    {
+      "metric": "sex_days_mae for primary equal-genotype-combination evaluation",
+      "value": 11.642732469743965,
+      "tolerance": 1e-09,
+      "output_file": "metrics.json"
+    }
+  ]
+}
