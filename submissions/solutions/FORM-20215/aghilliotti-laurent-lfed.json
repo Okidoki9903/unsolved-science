@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20215",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": ["GPT-6.2 Sol (medium)", "Lean 4.36"],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Disproves both clauses of the characteristic-zero LFED conjecture. On 2-by-2 rational Laurent matrices, the Euler derivation and identity minus dilation share a constant-term kernel that fails the Mathieu property.",
+  "payload": {
+    "source_question": "Zhao, Commun. Contemp. Math. 20 (2018), article 1750056, Conjecture 1.5. Is the image of every locally finite ordinary derivation or locally finite E-derivation of a characteristic-zero K-algebra a two-sided Mathieu subspace?",
+    "scope": "Full negative answers for both locally finite map classes in Conjecture 1.5, using noncommutative K-algebra A=M₂(Q[z,z⁻¹]). The same obstruction disproves the published Conjectures 4.1 and 4.4 by taking V=0 in the neutral component.",
+    "construction": "D acts on degree j by j, and E acts by 1−2^j. Both are locally finite and have image the full matrix-valued constant-coefficient kernel. All positive powers of F=[[z²,z],[0,z⁻²]] lie in that kernel, while the constant matrix of z⁻¹ F^(2m+1) is E12 for all m≥0.",
+    "verification": "Lean ordinary_lfed_disproof and epsilon_lfed_disproof verify the actual algebraic map laws, full local-finiteness hypotheses, and failure of the two-sided Mathieu condition. matrix_laurent_constant_term verifies the shared coefficientwise kernel obstruction.",
+    "prior_scope": "Liu's 2026 tracial Laurent counterexample gives a route via doubling the exponents and shifting the off-diagonal monomial by conjugation. Liu's trace can miss a nonzero constant matrix, while here that complete matrix vanishes. Upstream PR #1803 is a source specification audit of Conjecture 1.5."
+  },
+  "artifact_file": "artifacts/aghilliotti-laurent-lfed/proof.md",
+  "proof_file": "artifacts/aghilliotti-laurent-lfed/LaurentImage.lean",
+  "references": [
+    "https://doi.org/10.1142/S0219199717500560",
+    "https://www.academia.edu/86926465/Some_open_problems_on_locally_finite_or_locally_nilpotent_derivations_and_E_derivations",
+    "https://arxiv.org/pdf/1701.05992v2",
+    "https://zenodo.org/records/21710997",
+    "https://arxiv.org/abs/1708.05813",
+    "https://hexagonmath.org/2611.00838v1",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1803"
+  ]
+}
