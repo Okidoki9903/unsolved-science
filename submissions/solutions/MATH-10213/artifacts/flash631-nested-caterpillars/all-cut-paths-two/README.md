@@ -1,6 +1,6 @@
 # Unrestricted cut paths with 4m+2 triangles
 
-Every triangular cactus whose cut vertices induce a path has an almost-graceful Skolem labeling at hooked order `n=4m+2` if `0≤m≤12`, `m=18`, or `m≥21`. At every other hooked order the labeling also exists whenever the middle endpoint move agrees with either neighbor. The remaining unrestricted cases have an isolated middle at `m∈{13,14,15,16,17,19,20}`. The labeling omits vertex label `3n` and has edge differences `1,...,3n−1,3n+1`. There is no degree bound.
+Every triangular cactus whose cut vertices induce a path has an almost-graceful Skolem labeling at every order `n=4m+2`, with no degree bound. The labels omit `3n` and the edge differences are `1,...,3n−1,3n+1`. The last seven isolated-middle cases are covered by an exact integer calculation and literal graph checks. [Seven remaining orders](direct/SEVEN.md)
 
 ## Proof
 

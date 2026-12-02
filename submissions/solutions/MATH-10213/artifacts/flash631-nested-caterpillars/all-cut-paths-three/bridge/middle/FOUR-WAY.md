@@ -1,0 +1,23 @@
+# Four-piece matching with two kinds of half records
+
+The physical half filter can be written exactly as a union of products. Fix the two halves’ start bits, prospective opposing boundary bits and both half L counts. Split a physical half at its prescribed outer-piece length. For every one of the two O’Keefe, two Bang and two neighboring tests, a residual half must exhibit its failure. A failure of a test depends on fixed boundary data or on an offending index in its outer or inner part. The just-computed six-bit masks for the two parts therefore have to cover the six tests in union. The earlier sparse half verifier forms all compatible pairs of these masks. For each fixed descriptor of the partner, the actual outer part and actual inner part each have a unique mask. The boundary tuple of the actual partner is also unique. This is why the resulting products partition, rather than multiply-count, the pairs that survive the old filter.
+
+For fixed count records write the word as \(A\,\mathrm{rc}(D)\,C\,\mathrm{rc}(B)\). Suppose a physical product in one orientation is \(X\times Y\), where \(A\in X\) and \(\mathrm{rc}(D)\in Y\). The reciprocal product is \(Z\times W\), where \(B\in Z\) and \(\mathrm{rc}(C)\in W\). Let \(K_1\) and \(K_2\) be the complete alternating-piece signed banks. Their earlier donor theorem provides a complete labeling if \((A,C)\notin K_1\) or \((B,D)\notin K_2\). For this product pair the remaining words are exactly the Cartesian product of the two lists
+\[
+ \{(A,C)\in K_1:A\in X,\ \mathrm{rc}(C)\in W\}
+ \quad\hbox{and}\quad
+ \{(B,D)\in K_2:B\in Z,\ \mathrm{rc}(D)\in Y\}.
+\]
+After this rearrangement the paired inner-run criterion may cover entire entries. Pass every surviving combination to a whole-word labeling check. The argument changes the order in which finite restrictions are applied. It does not assume independence of the original four pieces.
+
+The control makes a separate full-half pass through a sample Cartesian product. For every concrete pair it rebuilds both complete prefix walks, tests all original O’Keefe, Bang and neighbor predicates directly with the actual opposing bits, and compares its verdict against membership in the product lists above. Duplicate joint membership is recorded as an error even when it would leave the aggregate count unchanged.
+
+## Bounds when a signed list is large
+
+In one orientation the record can keep the complete physical product in place of its intersection with a signed list. This increases the set sent to the next step. A signed threshold still uses the actual outer letters, the actual opposing inner letters, and the run lengths of its partner. In the code a partial signed list is never accepted as a complete one. When bounded list generation stops early, every entry in the physical product is kept.
+
+The native calculation first tabulates the possible signed donor choices for the exception counts, the terminal position, the first three known late letters, and the number of inner left moves after the donor location. It then scans the actual outer prefix walk to remove choices which hit a forbidden level and scans the actual inner piece to obtain its next three letters in their original order. It returns the same vector of minimum run lengths as the Python calculation in the first supplement. A wildcard side uses this calculation for every retained pair in its physical projection. Nonempty complete lists use the original Python calculation directly.
+
+The grouped implementation compares a representative's two integer vectors. Each vector has a fixed length in its orientation. All finite digits in these orders are below 63, and 63 encodes the unattainable threshold. Thus two packed keys are equal exactly when both vectors are equal. The checker rejects a dimension or a digit that does not fit. After possible donor groups have been counted, the graph matcher takes the two actual half words, not their representatives. The equality of the total with the number of visited and donor-certified combinations is checked separately from the zero-miss test.
+
+The witness control makes the matcher return full triangles for sampled words. A separate Python verifier reads only those triples and their prescribed word. It checks the vertex range, excluded label, triangle intersections, distinct joints, and the full list of absolute edge differences. The control cycles among unmodified tables, terminal donation and one-row turns. The deliberate duplicate-vertex examples must be rejected.

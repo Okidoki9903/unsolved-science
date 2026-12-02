@@ -1,5 +1,7 @@
 # Skolem labelings for triangular cacti with a path of cut vertices
 
+Every triangular cactus whose cut vertices form a path has a Skolem labeling at every order, with any number of triangles at each joint. It is graceful when the number of triangles is zero or one modulo four, and almost graceful at the other orders. The finite checks and unbounded constructions for the two hooked residues are linked below.
+
 Every pure triangular snake has a labeling constructed directly from an ordinary or hooked Skolem pairing. Here a pure snake has $n$ triangles in a block path. Each adjacent pair of triangles shares one vertex, and successive junctions are distinct. The construction gives graceful labelings for $n\equiv0,1\pmod4$ and almost-graceful labelings for $n\equiv2,3\pmod4$. In the latter case the vertex labels omit $3n$ and the edge differences are $[1,3n-1]\cup\{3n+1\}$.
 
 This answers the method question on p. 263 of Alkasasbeh, Dyer and Shalaby’s 2025 paper, interpreted with the necessary residue split. Moulton established existence for pure snakes in 1989. The construction here assigns one Skolem pair directly to every triangle and arranges those triangles into the block path. [Alkasasbeh, Dyer and Shalaby, 2025, p. 263](https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf#page=22) · [Moulton, 1989](https://combinatorialpress.com/ars/vol28/)
@@ -10,9 +12,9 @@ A pure snake can also carry **any number of additional triangles at any one pres
 
 ## Cut paths and prescribed fans
 
-**All cut-path shapes at order $4s-1$ have an almost-graceful labeling for $1≤s≤17$ and $s≥32$.** Shapes with equal middle moves have one for every $s$. The constructions cover all sizes in this residue through 67 triangles and from 127 onward. At the remaining sizes, only shapes with opposite middle moves need further work. [Proof and replay](all-cut-paths-three/README.md)
+**At order $4s-1$ every cut path has an almost-graceful labeling.** A finite bridge for $18≤s≤31$ completes the opposite-center case. [Proof by range](all-cut-paths-three/README.md) · [Intermediate orders and replay](all-cut-paths-three/bridge/middle/README.md)
 
-**All cut-path shapes at order $4m+2$ have an almost-graceful labeling for $0≤m≤12$, $m=18$, and $m≥21$.** Every size in this residue also works when the central move agrees with a neighbor. Among the isolated-middle cases, the open parameters in this argument are $m=13,14,15,16,17,19,20$. [Proof and replay](all-cut-paths-two/README.md)
+**At order $4m+2$ every cut path also has an almost-graceful labeling.** A right-joint construction completes the seven isolated-middle orders with an exact coverage check. [Proof by range](all-cut-paths-two/README.md) · [Seven finite orders](all-cut-paths-two/direct/SEVEN.md)
 
 **Every triangular cactus whose cut vertices induce a path is graceful at every order congruent to 0 or 1 modulo 4, with no degree bound.** At $4m$ the proof uses the reversed Skolem and Davies pairings. Its choice of construction depends on whether the central move agrees with a neighbor. At $4m+1$ the two middle moves determine the repair in Bang’s pairing. The one-triangle graph has a direct labeling. Rosa’s conjecture for general triangular cacti remains open. [Complete $4m$ theorem](all-cut-paths-zero/README.md) · [Independent $4m$ checks](all-cut-paths-zero/independent/README.md) · [Complete $4m+1$ theorem](all-cut-paths-one/README.md)
 
@@ -53,7 +55,7 @@ Number the joints of a pure snake along its length. Choose any subset of the odd
 
 ## Cut-path shapes without a degree bound
 
-Let $F_n$ be the fraction of **unlabelled** $n$-triangle cut-path cacti that have a graceful or almost-graceful labeling, as required by their order. The endpoint words give a counting measure on compositions of $n-1$. Together the four residue theorems give $F_n=1$ for every $n\ge124$. The earlier quantitative estimates below also apply in the stated smaller ranges. [Measure and ordinary-order proofs](density/README.md)
+Let $F_n$ be the fraction of **unlabelled** $n$-triangle cut-path cacti that have a graceful or almost-graceful labeling, as required by their order. The endpoint words give a counting measure on compositions of $n-1$. Together the four residue theorems give $F_n=1$ for every positive $n$. The earlier quantitative estimates below also apply in the stated smaller ranges. [Measure and ordinary-order proofs](density/README.md)
 
 | Order | Fraction covered as the order grows |
 |---|---:|
