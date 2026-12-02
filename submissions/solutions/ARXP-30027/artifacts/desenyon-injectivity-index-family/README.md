@@ -142,6 +142,10 @@ only the classical value over the same witness search.
 | `caseB/d4_complete.py`, `caseB/d4_complete.log` | Theorem 9: stratified exact proof for D = 4, m = 3, 4 (sympy; about 20 min) |
 | `caseB/d4_normalform_check.py` | Theorem 9: random cross-checks of the D = 4 normal forms and generic-stratum bounds (pure Python) |
 | `caseB/mD_explore.py` | m = D scans: index depends only on χ mod constant; maximizers (numpy) |
+| `caseB/rank1_auto.py`, `caseB/auto_d{5,6,7}.log` | Theorem 12: fully automatic exact proof of the rank-one bound in case B for D = 5, 6, 7 (sympy; seconds to ~4 min) |
+| `caseB/rank1_crosscheck.py`, `caseB/crosscheck_d{5,6,7}.log` | Theorem 12: random cross-checks of the general normal form, the span shift and the bound (pure Python) |
+| `caseB/d5_complete.py`, `caseB/d5_strata.py` (+ logs) | Theorem 12, D = 5: hand-listed strata and exact checks (independent of `rank1_auto.py`) |
+| `caseB/d5_crosscheck.py`, `caseB/d5_crosscheck.log` | Theorem 12, D = 5: cross-checks of the f = z^m q/χ̃ formula and normal form (pure Python) |
 | `prim3/qutrit_optimal.py` | Theorem 10: exact computer part of the proof that every primitive qutrit CP map has p ≤ 7 (sympy, seconds) |
 | `prim3/primidx.py`, `prim3/climb_p.py` | exact qutrit primitivity index; hill-climb search for p = 8 (none found) |
 | `general/tight_points.py`, `general/s1_search.py`, `general/s1_runs.py` | Lemma 11 (general D): tight point runs ≤ 2D−2 (brute force), and evidence for the class 𝒜 ⊆ K·Diag |
@@ -152,17 +156,17 @@ only the classical value over the same witness search.
 - **Optimality.** Within the class "A1 nilpotent, A2 rank one", D² − D + 1 is proved optimal (PROOF.md, Theorem 3,
   via Schur's bound on Frobenius numbers; checked exhaustively for D = 3, 4 by `check_theorem3.py`). Whether it is
   optimal for all d = 2 tensors is open (search evidence only).
-- **Rank-one A2, general A1 (PROOF.md, Theorems 4–6 and 9, Proposition 8).** Write m = gcd{b+1 : yᵀA1^b x ≠ 0, b < D}.
+- **Rank-one A2, general A1 (PROOF.md, Theorems 4–6, 9 and 12, Proposition 8).** Write m = gcd{b+1 : yᵀA1^b x ≠ 0, b < D}.
   - m = 1: i(A) ≤ D² − D + 1 for every D (Theorem 4).
-  - All m, D ≤ 4: the same bound, by exact computer-assisted proofs over all complex A1 (Theorem 6,
-    `caseB/d3_complete.py`; Theorem 9, `caseB/d4_complete.py`). Together with Theorem 4, the rank-one bound is now
-    **proved unconditionally for D ≤ 4**.
+  - All m, D ≤ 7: the same bound, by exact computer-assisted proofs over all complex A1 and y (Theorem 6,
+    `caseB/d3_complete.py`; Theorem 9, `caseB/d4_complete.py`; Theorem 12, `caseB/rank1_auto.py` for D = 5, 6, 7).
+    Together with Theorem 4, the rank-one bound is now **proved unconditionally for D ≤ 7**, and it is sharp there.
   - m = 2, every D ≥ 4: i(A) ≤ 4D − 3 + 2(⌊D/2⌋−1)², about D²/2 (Proposition 8).
   - In general, the bound is proved once D is roughly m² or larger (Proposition 8).
   - Sharpness: a second, non-nilpotent family attains exactly D² − D + 1 for every D, inside the case m = D:
     A1 = companion of t^D + ⋯ + t, A2 = e_0e_{D−1}ᵀ (Theorem 5, proved for all D, checked for D = 2..8).
-  - Open: larger m (≳ √D) when D ≥ 5, starting with D = 5, m ∈ {3, 4, 5}. For m = D the index depends only on the characteristic
-    polynomial modulo its constant term (Lemma 5).
+  - Open: m ≥ 3 for D = 8, 9 and larger m (≳ √D) for D ≥ 10. `rank1_auto.py D` applies to any D, but its cost grows
+    quickly. For m = D the index depends only on the characteristic polynomial modulo its constant term (Lemma 5).
 - **Qutrit channels, all Kraus ranks (PROOF.md, Theorem 10).** Every primitive CP map on M_3 has primitivity index
   ≤ 7, and 7 is attained. So the optimal primitivity-index (strict positivity) Wielandt bound at D = 3 is exactly
   7 = D² − D + 1. Proof by hand plus a seconds-long exact Groebner check (`prim3/qutrit_optimal.py`). This does not

@@ -127,8 +127,8 @@ wider classes either.
   n − 1 − j ∈ G and V_j ⊆ T_n. By induction on j with the filtration lemma, F_{2D−2} ⊆ T_n ⊆ S_n, and
   F_{2D−2} = M_D. ∎
 
-*What is left (case B).* gcd(G_small) = m ≥ 2. Theorems 5, 6 and 9 and Proposition 8 below settle this case for
-D ≤ 4, for m = 2 in every dimension, and in general when m is small compared with D (roughly m ≲ √D). Section "Status of
+*What is left (case B).* gcd(G_small) = m ≥ 2. Theorems 5, 6, 9 and 12 and Proposition 8 below settle this case for
+D ≤ 7, for m = 2 in every dimension, and in general when m is small compared with D (roughly m ≲ √D). Section "Status of
 case B" below lists exactly what remains open.
 
 *Checks.* `check_theorem4.py` re-checks the filtration lemma exactly over Q on random non-nilpotent instances. It also
@@ -433,20 +433,70 @@ direct sum. Let x_0, x_1 = Kx_0, … be a run with x_0, …, x_{s−1} tight, an
 2. a bound for middle-dimension runs;
 3. maps with no invertible element in the Kraus span.
 
+## Theorem 12 (the rank-one bound holds unconditionally for D = 5, 6, 7). Every normal MPS with D ∈ {5, 6, 7}, d = 2 and rank-one A2 has i(A) ≤ D² − D + 1 (21, 31 and 43).
+
+*Proof.* m = 1 is Theorem 4, and the m covered by Proposition 8 (m = 2 for these D) are done. The cases left are
+3 ≤ m ≤ D.
+- **Normal form.**
+  - Lemma 5 puts A1 = comp(c) and x = e_0, and in that basis y = (s_0, …, s_{D−1}).
+  - Write f = N/χ̃, with χ̃(z) = 1 + c_{D−1}z + ⋯ + c_0z^D. Then N = χ̃f has degree ≤ D, and any such N with
+    N(0) = 0 comes from exactly one y.
+  - In case B, f ≡ P(z^m) mod z^{D+1} with P(w) = p_1w + ⋯ + p_Kw^K, where K = ⌊D/m⌋ and p_k = s_{km−1}. So
+    **N = (χ̃ · P(z^m)) truncated at degree D**. For K = 1 this is N = z^m(1 + c_{D−1}z + ⋯ + c_m z^{D−m}).
+  - Let k_0 be the first k with p_k ≠ 0. Scaling f ↦ f/p_{k_0} gives p_{k_0} = 1. Then k_0 = 1, except possibly
+    when K ≥ 3; we treat every k_0 ≤ K anyway.
+  - The span shift f ↦ f/(1 − τf) keeps N and replaces χ̃ by χ̃ − τN, so we may take c_{D−k_0 m} = 0.
+    (This is where a naive normal form "y = e_{m−1}" is wrong once 2m ≤ D: there the shift also moves the
+    coefficients of N.)
+  - Weighted scaling z ↦ αz (weights D − k for c_k and (k − k_0)m for p_k) reduces to charts "first nonzero
+    parameter = 1". The remaining point, χ = t^D with P = w^{k_0}, is graded.
+- **Where the semigroup argument works.**
+  - As in Theorem 4, i ≤ D² − D + 1 once [D² − 3D + 2, D² − D] ⊆ G.
+  - The failure locus is a finite union of varieties {s_{g−1} = 0 : g ∈ S}, one for each minimal hitting set S of
+    the partitions.
+- **Decomposition (`caseB/rank1_auto.py D`).**
+  - The decomposition is exhaustive and exact. Lex Groebner bases are split along the factors of any reducible
+    generator, since V(I) = ∪ V(I + f_i) when ∏ f_i^{e_i} ∈ I.
+  - Prime components come in two kinds:
+    - graphs (each generator is v − g(later variables)), which give rational families;
+    - zero-dimensional systems, solved triangularly; algebraic points are computed over Q[r]/(h).
+- **Certificates.**
+  - Every positive-dimensional component is graded identically in its parameters, by the progression test of
+    Proposition 8, so it is not normal (Lemma 6).
+  - Every point is either graded, or the full span S_n is computed exactly and reaches M_D by n = D² − D + 1.
+  - The non-graded points are:
+    - D = 5: t⁵ + 1 (m = 4); t⁵ + t², t⁵ + t, t⁵ + t³ + φt with φ² − 3φ + 1 = 0, and Theorem 5's polynomial (m = 5);
+      first full at n = 20; 16, 20, 16, 21;
+    - D = 6: t⁶ + t⁵ + t⁴ + t³ + t² and t⁶ + 1 (m = 5), first full at n = 27 and 30; t⁶ + t and Theorem 5's
+      polynomial (m = 6), first full at n = 30 and 31;
+    - D = 7: listed in `caseB/auto_d7.log`; the largest value is 43, attained only by Theorem 5's polynomial.
+  - Logs: `caseB/auto_d5.log`, `caseB/auto_d6.log`, `caseB/auto_d7.log`. Run times are seconds to about four
+    minutes. The hand-written D = 5 check `caseB/d5_complete.py` agrees.
+- **Cross-checks (`caseB/rank1_crosscheck.py D trials`).**
+  - s_b = yᵀA1^b e_0 matches the series of N/χ̃.
+  - The general span shift preserves the index. This test caught, and now confirms the fix of, the naive normal
+    form for 2m ≤ D.
+  - Random normal case-B integer instances stay ≤ D² − D + 1.
+  - Logs: `caseB/crosscheck_d{5,6,7}.log`. ∎
+
+So the rank-one bound i(A) ≤ D² − D + 1 holds unconditionally for every D ≤ 7, and it is sharp there (Theorems 1
+and 5).
+
 ## Status of case B (gcd ≥ 2)
 
 - **Proved:**
-  - all of case B for D ≤ 4 (Theorems 6 and 9). Together with Theorem 4, **the rank-one bound
-    i(A) ≤ D² − D + 1 holds unconditionally for every D ≤ 4**;
+  - all of case B for D ≤ 7 (Theorems 6, 9 and 12). Together with Theorem 4, **the rank-one bound
+    i(A) ≤ D² − D + 1 holds unconditionally for every D ≤ 7**;
   - m = 2 for every D (Proposition 8 for D ≥ 4);
   - every m with (m−1)(mD−1) + mc' + 2D − m ≤ D² − D + 1 (Proposition 8). For 5 ≤ D ≤ 25 the uncovered values
     are m ≥ 3 (D ≤ 9), m ≥ 4 (10 ≤ D ≤ 16) and m ≥ 5 (17 ≤ D ≤ 25).
 - **Sharpness:** case B attains D² − D + 1 for every D (Theorem 5), so no better bound is possible there.
-- **Open:** case B with larger m when D ≥ 5, starting with D = 5 and m ∈ {3, 4, 5}. The stratification method of
-  Theorem 9 applies in principle: the semigroup argument settles every stratum where enough s_b are nonzero. For
-  D = 5 the leftover strata are two-parameter families, which need bivariate elimination. For m = D the question is a
-  (D−1)-parameter problem in χ modulo its constant term (Lemma 5). Exhaustive data for D = 3, 4, 5, with coefficients
-  in [−4, 4]², [−3, 3]³ and [−2, 2]⁴, never exceed D² − D + 1.
+- **Open:** case B with m ≥ 3 for D ∈ {8, 9} (and the larger m listed above for D ≥ 10). Theorem 12's method is
+  automatic: `caseB/rank1_auto.py D` computes the failure locus of the semigroup argument for any (m, D) as minimal
+  hitting sets plus Groebner bases. For D = 5, 6, 7 that locus turned out to be finitely many points plus graded
+  families, with no family needing a rank computation. The cost grows quickly with D. For m = D the question is a (D−1)-parameter problem in χ modulo its
+  constant term (Lemma 5). Exhaustive data for D = 3, 4, 5, with coefficients in [−4, 4]², [−3, 3]³ and [−2, 2]⁴, never
+  exceed D² − D + 1.
 
 ## Remark (Question 4, PEPS). A normal PEPS with injectivity index D² − D + 1
 
