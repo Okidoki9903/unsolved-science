@@ -2,6 +2,8 @@
 
 In a 100-leaf critical beta-splitting tree, the median size of the largest repeated clade is **5 leaves with ordered children and 7 with unordered children**. The Poisson approximation using exact expected pair counts has total variation error 0.04107945 and 0.07392075, respectively. This finite calculation follows from an exact recursion for all host sizes. It takes $\exp(O(\sqrt n))$ arithmetic operations for the entire distribution and avoids enumerating the host trees. [Finite probability tables](./finite-maximum.json) · [Previous asymptotic maximum law](./maximum-law.md)
 
+A four-moment extension certifies quantiles at 1,000 and 10,000 leaves. [Large finite hosts](./finite-tail.md)
+
 ## Model and question
 
 A clade consists of a vertex and all of its descendants. A binary tree with $n$ leaves splits into children of sizes $i,n-i$ with probability $q_n(i)=n/[2H_{n-1}i(n-i)]$ for $1\le i<n$. Given the split sizes, the two child trees are independent with the corresponding laws. We erase leaf labels and edge lengths. In the plane convention the two children keep their order. In the unordered convention a swap at any vertex preserves shape. Let $R_n$ be the largest leaf count of any shape appearing at two distinct vertices. For $n\ge2$ there are always repeated leaves and $1\le R_n\le\lfloor n/2\rfloor$. Put $R_1=0$. [Aldous and Janson, Problem 7(ii)](https://arxiv.org/html/2303.02529v3#S4.SS6) · [Brandenberger, Chin and Mossel](https://arxiv.org/abs/2609.24973)

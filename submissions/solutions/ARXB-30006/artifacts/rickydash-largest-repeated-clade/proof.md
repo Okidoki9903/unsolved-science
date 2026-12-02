@@ -16,6 +16,8 @@ The second part of Aldous and Janson's Open Problem 7 asks how large a clade can
 
 The exact finite distribution is now computable from threshold-minimal clades. Two independent implementations certify the full law and both Poisson errors at 32, 64 and 100 leaves. [Finite distribution, proof and replay](./finite-maximum.md)
 
+The finite tail bounds certify the medians at 1,000 leaves and high percentiles at 10,000. [Quantile certificates and replay](./finite-tail.md)
+
 ## Counting matches at a single size
 
 A later result gives the full distribution of the maximum up to vanishing total variation error for all tree sizes in the asymptotic sequence. The approximating distribution and its two choices of finite intensities can be evaluated from the split law. [All-threshold maximum theorem and reproduction](./maximum-law.md)

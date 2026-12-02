@@ -6,7 +6,7 @@
   "models_or_engines": [
     "Codex"
   ],
-  "summary": "An exact threshold recursion computes the full finite distribution of the largest repeated clade in a critical beta-splitting tree with ordered or unordered children in exp(O(sqrt(n))) arithmetic operations. Two independent algorithms certify both Poisson approximation errors at 32, 64 and 100 leaves. The previous all-size asymptotic law and its proof are retained.",
+  "summary": "Compute the exact finite distribution of the largest repeated clade in a critical beta-splitting tree with ordered or unordered children in exp(O(sqrt(n))) arithmetic operations. Polynomial-cost collision bounds additionally certify quantiles at 1,000 and 10,000 leaves. At 1,000 leaves the medians are 8 ordered and 11 unordered. The 99th percentiles at 10,000 leaves are 14 and 20.",
   "date": "2026-12-02",
   "agent": "Codex",
   "references": [
@@ -17,7 +17,8 @@
     "https://doi.org/10.1214/aop/1176991491",
     "https://github.com/RickyDash/unsolved-science/commit/6afa2ff6d30c5aa8e112c61033d98c3b381a2219",
     "https://github.com/RickyDash/unsolved-science/blob/0eabe491d6de804db7c316f0b37c55b09cdbec5e/submissions/solutions/ARXB-30006/artifacts/rickydash-shape-collision-rate/finite-size.md",
-    "https://doi.org/10.1137/1.9781611973761.7"
+    "https://doi.org/10.1137/1.9781611973761.7",
+    "https://doi.org/10.1090/S0002-9939-1967-0211424-0"
   ],
   "payload": {
     "question": "Open Problem 7(ii), maximum size of a repeated fringe shape in a single DTCS(n)",
@@ -66,13 +67,49 @@
         7
       ],
       "proof": "artifacts/rickydash-largest-repeated-clade/finite-maximum.md"
+    },
+    "large_finite_tail": {
+      "hosts": [
+        100,
+        1000,
+        10000
+      ],
+      "threshold_brackets": 73,
+      "independent_moment_endpoint_checks": 3597228,
+      "singletons_out_of_30": 27,
+      "ordered_1000_quantiles": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "unordered_1000_quantiles": [
+        11,
+        13,
+        14,
+        15,
+        18
+      ],
+      "levels": [
+        0.5,
+        0.9,
+        0.95,
+        0.99,
+        0.999
+      ],
+      "unordered_10000_median_bounds": [
+        15,
+        16
+      ],
+      "proof": "artifacts/rickydash-largest-repeated-clade/finite-tail.md"
     }
   },
   "artifact_file": "artifacts/rickydash-largest-repeated-clade/proof.md",
   "proof_file": "artifacts/rickydash-largest-repeated-clade/Birthday.lean",
   "novelty": {
     "class": "new_result",
-    "claim_delta": "The previous Poisson theorem gave vanishing asymptotic error. A threshold-minimal clade identity now yields the exact distribution at every finite host in subexponentially many arithmetic operations and certifies the errors of both Poisson laws at three specified hosts.",
+    "claim_delta": "After deriving the exact finite count-vector distribution, we bound threshold-minimal matching-pair events with four single-size clade-count factorial moments. This certifies quantiles at hosts 10 and 100 times larger than the previous full calculation.",
     "searched": [
       "upstream_pull_requests",
       "site_claims",
@@ -85,15 +122,15 @@
     ]
   },
   "impact": {
-    "what": "The full finite maximum distribution can be evaluated without enumerating host trees. At 100 leaves the exact-pair Poisson total variation error is 0.04107945 ordered and 0.07392075 unordered.",
+    "what": "At 1,000 leaves the exact model medians are 8 ordered and 11 unordered. At 10,000 leaves the 99th percentiles are 14 ordered and 20 unordered. The two endpoint computations verify 73 brackets across three host sizes.",
     "why_it_matters": "These constants quantify how much repeated branching structure can arise by chance in one critical beta-splitting tree.",
     "honest_size": "brick",
     "honest_size_reason": "This supplies an unconditional finite distributional reduction and two independent calculations of its accuracy at specified hosts for one constituent question in the survey.",
     "if_scaled": "Pointwise collision equivalents could yield an elementary second-order centering and reveal a periodic fluctuation profile.",
-    "limits": "The finite computation can require many coefficient states. Numerical errors are certified at 32, 64 and 100 leaves. A simple quantitative error rate in n and a closed second-order centering of the maximum remain open."
+    "limits": "Full distributions were enclosed at 32, 64 and 100 leaves. The four-moment calculation gives tail bounds at larger hosts, with the 10,000-leaf unordered median bounded between 15 and 16. The model is idealized and a closed second-order centering remains open."
   },
   "reduction": {
     "target": "Express the largest repeated clade and its threshold probabilities through independent-tree collision probabilities and mean clade counts.",
-    "argument": "The cut at the upper size leaves independent shapes. A direct-parent count bounds all omitted matching pairs. A dependency-graph Poisson bound and a critical-radius tail bound then give the law of the maximum. The new pointwise collision bound selects a subpolynomial-width band containing the transition. Coupling above the last tail-intensity crossing controls all maximum events, including when the intensity at one size diverges. For an exact finite law, descend within any two equal clades to matching threshold-minimal descendants. Conditional on their disjoint terminal positions, the collision-free probability is a product of elementary symmetric polynomials."
+    "argument": "The cut at the upper size leaves independent shapes. A direct-parent count bounds all omitted matching pairs. A dependency-graph Poisson bound and a critical-radius tail bound then give the law of the maximum. The new pointwise collision bound selects a subpolynomial-width band containing the transition. Coupling above the last tail-intensity crossing controls all maximum events, including when the intensity at one size diverges. For an exact finite law, descend within any two equal clades to matching threshold-minimal descendants. Conditional on their disjoint terminal positions, the collision-free probability is a product of elementary symmetric polynomials. For large finite hosts, the expected number of minimal matches and an upper bound for its second binomial moment follow from single-size factorial counts, three- and four-node matches and a covariance bound for disjoint placements."
   }
 }
