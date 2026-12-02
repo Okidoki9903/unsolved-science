@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "Using three opposite-sector detector readings reduces full-register failures in two weight-six CSS memories at 0.15% circuit noise.",
+  "reduction": {
+    "target": "Test whether correlations with the opposite CSS sector improve full-register decoding on two high-rate finite memories under a fixed four-round depolarizing circuit.",
+    "argument": "For each fault class, compute its conditional probability from up to three opposite-sector detector bits using the full Stim detector error model. Feed these probabilities to the original marginal belief-propagation decoder. On 1,280 paired trials at 0.15% physical noise, full-register failures fell from 416 to 231. The improvement was present in both bases on both the 1,375-qubit and 1,650-qubit codes. A locked independent replication on the 1,375-qubit code yielded 172 and 101 failures on 512 further trials. All 128 target-noise trials at 0.8% failed with each decoder. Both matrices pass the registered GF(2) and weight checks. These finite data leave the threshold and asymptotic distance open."
+  },
+  "proof_file": "artifacts/skymason-three-opposite-sector-detectors/repro.json",
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/3916",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3925",
+    "https://doi.org/10.22331/q-2021-07-06-497",
+    "https://doi.org/10.1103/z1ng-wg3k",
+    "https://arxiv.org/abs/2510.14060"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The finite codes, circuit, and marginal decoder are existing controls. The new contribution conditions each fault-class prior on a selected triple of measured opposite-sector bits and tests the gain on fresh physical circuits, with paired full-register scoring, wrong-shot controls by fixed cyclic permutation, and a separate frozen-source replication.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3925",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3916",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1103/z1ng-wg3k",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2510.14060",
+        "relation": "related"
+      }
+    ],
+    "searched": [
+      "Unsolved Science PHYS-0001 submissions",
+      "arXiv",
+      "APS and Quantum"
+    ]
+  },
+  "impact": {
+    "what": "Reading up to three opposite-sector detectors per fault reduced the number of failed full-register trials at 0.15% noise on two finite codes that each encode more than 20% of their physical qubits.",
+    "why_it_matters": "The decoder extracts additional information from syndrome measurements already made by the circuit.",
+    "honest_size": "brick",
+    "honest_size_reason": "The gains were present on both tested codes and memory bases and reproduced on a separately seeded experiment. All target-noise trials failed.",
+    "limits": "Four readout rounds, two finite sizes, and model-based depolarizing noise. The chosen decoder conditions local priors and does not compute the joint posterior for the full code. The study does not establish a threshold or a distance-scaling family.",
+    "if_scaled": "A decoder exploiting measured correlations could improve memory reliability without changing the extraction circuit."
+  }
+}

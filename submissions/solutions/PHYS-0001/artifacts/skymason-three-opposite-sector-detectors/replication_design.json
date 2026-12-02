@@ -1,0 +1,25 @@
+{
+  "rationale": "Independent replication locked after both period-five primary comparisons and before examining any replication seed. No model, schedule, BP setting or study endpoint retuned.",
+  "period": 5,
+  "n": 1375,
+  "k": 279,
+  "p": 0.0015,
+  "rounds": 4,
+  "bases": [
+    "X",
+    "Z"
+  ],
+  "shots_per_bank": 128,
+  "offsets": [
+    901000000,
+    971000000
+  ],
+  "seed_rule": "offset + 1000*period + 100*int(basis==Z) + 1",
+  "endpoint": "same-shot any complete-register error. Three aligned heralds versus unconditioned marginal BP. Exact two-sided McNemar within each basis, Holm over these two replication tests. Additional one-herald and wrong-shot arms use the fixed primary implementation. Report both bases and all banks.",
+  "locked_files_sha256": {
+    "herald.py": "d8c03ec2e91afb9a030653bfe3f41e2e93a5e412c0bfa95d314ad276d0feaf38",
+    "three.py": "6333a74f1a2c1f5c0bd2aa8a44a6bc6dfdc26508e9438953154d3f817b505c4b",
+    "design.json": "f6d14af74910e636903dff9077643e64ea66a5e8b7a1fa797a1acde7d3a47993",
+    "three_design.json": "ce4d18384574cabe03952d77144a59187ece4124afe5ff43ea636968311067bf"
+  }
+}
