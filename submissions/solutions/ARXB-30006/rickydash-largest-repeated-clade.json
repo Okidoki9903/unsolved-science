@@ -6,7 +6,7 @@
   "models_or_engines": [
     "Codex"
   ],
-  "summary": "For the largest repeated clade in a critical beta-splitting tree, the two all-pair Poisson approximations have total variation error of order 1/(log log n)^2 at every large n. Its normalized upper limit is 0.243271270 ordered and 0.523426800 unordered. The error oscillates with tree size.",
+  "summary": "The largest repeated clade has bounded fluctuations in every fixed moment around a computable integer center. Five consecutive sizes cover at least 95% of the ordered law at every sufficiently large host, and seven cover the unordered law. Certified adjacent collision ratios also bound the total variation error of a phase-dependent discrete Gumbel law.",
   "date": "2026-12-02",
   "agent": "Codex",
   "references": [
@@ -250,13 +250,60 @@
       "finite_true_distances_checked": 24,
       "proof": "artifacts/rickydash-largest-repeated-clade/sibling-expansion.md",
       "finite_weighted_shift_lemma": "artifacts/rickydash-largest-repeated-clade/SiblingExpansion.lean"
+    },
+    "bounded_fluctuations": {
+      "first_ratio_size": 1024,
+      "center": "Last m with n^2 A_m >= 1 for the limiting occupation tail A_m.",
+      "adjacent_ratio": "r <= (S_{j+1}/(j+1)^2)/(S_j/j^2) <= t(1-2/j) for every j >= 1024.",
+      "cases": {
+        "ordered": {
+          "r": "6861/25000",
+          "t": "11/40",
+          "coverage_95_offsets": [
+            -1,
+            3
+          ],
+          "coverage_99_offsets": [
+            -2,
+            4
+          ],
+          "all_pair_tv_normalized_liminf": [
+            "0.1983173062",
+            "0.1983753305"
+          ],
+          "cdf_limsup_upper": "0.0006622",
+          "tv_limsup_upper": "0.0018828"
+        },
+        "unordered": {
+          "r": "21569/50000",
+          "t": "1729/4000",
+          "coverage_95_offsets": [
+            -2,
+            4
+          ],
+          "coverage_99_offsets": [
+            -3,
+            6
+          ],
+          "all_pair_tv_normalized_liminf": [
+            "0.4795702527",
+            "0.4796572706"
+          ],
+          "cdf_limsup_upper": "0.0008686",
+          "tv_limsup_upper": "0.0035934"
+        }
+      },
+      "proof": "artifacts/rickydash-largest-repeated-clade/adjacent-ratios.md",
+      "certificate": "artifacts/rickydash-largest-repeated-clade/adjacent-ratios.json",
+      "verifier": "artifacts/rickydash-largest-repeated-clade/verify_adjacent_ratios.py",
+      "finite_charge_lemmas": "artifacts/rickydash-largest-repeated-clade/AdjacentRatios.lean"
     }
   },
   "artifact_file": "artifacts/rickydash-largest-repeated-clade/proof.md",
   "proof_file": "artifacts/rickydash-largest-repeated-clade/Birthday.lean",
   "novelty": {
     "class": "new_result",
-    "claim_delta": "Compute the host-specific oscillation and exact upper-limit constants of the all-pair Poisson error. A recurrence for consecutive collision ratios makes the lower envelope positive at all large hosts. Each term in the sibling-size expansion removes one additional inverse logarithm.",
+    "claim_delta": "Certify both sides of each adjacent shape-collision ratio from 1,024 leaves onward. This yields constant-width windows, tight centered moments, numerical error envelopes and a phase-dependent discrete Gumbel approximation for the largest repeated shape at every sufficiently large host.",
     "searched": [
       "upstream_pull_requests",
       "site_claims",
@@ -269,15 +316,15 @@
     ]
   },
   "impact": {
-    "what": "The exact upper limits of the old errors multiplied by (log log n)^2 are approximately 0.243271270 and 0.523426800. The error also has a positive lower envelope. One sibling correction improved the 100-leaf limiting-occupation approximation in each convention.",
+    "what": "The eventual 95% windows contain five ordered or seven unordered counts. The limiting upper bounds on Gumbel total variation are 0.0018828 and 0.0035934, respectively.",
     "why_it_matters": "These constants quantify how much repeated branching structure can arise by chance in one critical beta-splitting tree.",
     "honest_size": "brick",
     "honest_size_reason": "This supplies an unconditional finite distributional reduction and two independent calculations of its accuracy at specified hosts for one constituent question in the survey.",
     "if_scaled": "Pointwise collision equivalents could yield an elementary second-order centering and reveal a periodic fluctuation profile.",
-    "limits": "The exact numerical lower envelope depends on a consecutive tail ratio whose limit is unknown. There is no explicit onset or uniform numerical remainder. The global probability and approximation proofs await human review."
+    "limits": "The center and phase require finite collision weights. The ratio bounds allow a nonzero asymptotic Gumbel error. The exact ratio limit and a finite onset for coverage remain open. The model probability proof awaits expert review."
   },
   "reduction": {
     "target": "Express the largest repeated clade and its threshold probabilities through independent-tree collision probabilities and mean clade counts.",
-    "argument": "The cut at the upper size leaves independent shapes. A direct-parent count bounds all omitted matching pairs. A dependency-graph Poisson bound and a critical-radius tail bound then give the law of the maximum. The new pointwise collision bound selects a subpolynomial-width band containing the transition. Coupling above the last tail-intensity crossing controls all maximum events, including when the intensity at one size diverges. For an exact finite law, descend within any two equal clades to matching threshold-minimal descendants. Conditional on their disjoint terminal positions, the collision-free probability is a product of elementary symmetric polynomials. For large finite hosts, the expected number of minimal matches and an upper bound for its second binomial moment follow from single-size factorial counts, three- and four-node matches and a covariance bound for disjoint placements. A conditional Poisson zero-event bound and a variance-controlled mixture estimate resolve the last large-host median. For both independent Poisson maxima, a geometric collision bound controls the omitted intensities. Optimizing guaranteed mass differences over unions of intervals and charging the reference mass of the two outer tails gives bounds for the entire law. The count of minimal matching pairs is pathwise decreasing under an injective choice of descendants. Its mean supplies a Poisson maximum. Localizing the finite conditional error bound and using the maximal shape probability gives a polynomial total variation rate. Counting each equal parent pair by largest child size identifies the nonnegative intensity removed from the unrestricted process. A Poisson coupling proves a quantitative upper rate and single threshold events along a tuned host sequence give the matching lower rate. Uniform bounds on the mean residual and the variance allow host-specific factorial counts to be replaced by limiting occupation rates. A conditional fourth-moment estimate yields true quantile certificates without enumerating the host. Summing squared size-dependent residuals over the vertices bounds both the expected and pathwise squared split increments. A fourth-moment inequality for the split martingale supplies finite moment inputs at a million leaves. Cancelling the limiting occupations in the matching-parent split law gives a sibling moment expansion. Uniform rescaling of the Poisson rates reduces total variation to a maximum over two adjacent threshold intensities. A consecutive collision-ratio recursion prevents gaps of unbounded multiplicative size."
+    "argument": "The cut at the upper size leaves independent shapes. A direct-parent count bounds all omitted matching pairs. A dependency-graph Poisson bound and a critical-radius tail bound then give the law of the maximum. The new pointwise collision bound selects a subpolynomial-width band containing the transition. Coupling above the last tail-intensity crossing controls all maximum events, including when the intensity at one size diverges. For an exact finite law, descend within any two equal clades to matching threshold-minimal descendants. Conditional on their disjoint terminal positions, the collision-free probability is a product of elementary symmetric polynomials. For large finite hosts, the expected number of minimal matches and an upper bound for its second binomial moment follow from single-size factorial counts, three- and four-node matches and a covariance bound for disjoint placements. A conditional Poisson zero-event bound and a variance-controlled mixture estimate resolve the last large-host median. For both independent Poisson maxima, a geometric collision bound controls the omitted intensities. Optimizing guaranteed mass differences over unions of intervals and charging the reference mass of the two outer tails gives bounds for the entire law. The count of minimal matching pairs is pathwise decreasing under an injective choice of descendants. Its mean supplies a Poisson maximum. Localizing the finite conditional error bound and using the maximal shape probability gives a polynomial total variation rate. Counting each equal parent pair by largest child size identifies the nonnegative intensity removed from the unrestricted process. A Poisson coupling proves a quantitative upper rate and single threshold events along a tuned host sequence give the matching lower rate. Uniform bounds on the mean residual and the variance allow host-specific factorial counts to be replaced by limiting occupation rates. A conditional fourth-moment estimate yields true quantile certificates without enumerating the host. Summing squared size-dependent residuals over the vertices bounds both the expected and pathwise squared split increments. A fourth-moment inequality for the split martingale supplies finite moment inputs at a million leaves. Cancelling the limiting occupations in the matching-parent split law gives a sibling moment expansion. Uniform rescaling of the Poisson rates reduces total variation to a maximum over two adjacent threshold intensities. A consecutive collision-ratio recursion prevents gaps of unbounded multiplicative size. Two certified sums of small-child deficits propagate a two-sided adjacent-ratio bound beyond the finite prefix. Geometric occupation-tail bounds give uniform fluctuation windows and a phase-dependent discrete Gumbel approximation."
   }
 }

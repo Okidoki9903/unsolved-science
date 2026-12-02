@@ -28,6 +28,8 @@ At $10^{12}$ leaves the ordered and unordered medians are 37 and 56. At $10^{30}
 
 At one million leaves the medians are 17 ordered and 25 unordered. Size-dependent variance and fourth-moment bounds certify all ten selected percentiles for this host. [Proof, certificates and replay](./occupation-moments.md)
 
+Around the computable last threshold with limiting mean at least one, the maximum has bounded fluctuations in every fixed moment. At every sufficiently large host, five consecutive leaf counts cover at least 95% of the ordered distribution and seven cover at least 95% of the unordered distribution. The new adjacent-ratio certificates also give a numerical lower envelope for the earlier all-pair errors. [Constant-width windows, discrete Gumbel comparison and replay](./adjacent-ratios.md)
+
 ## Counting matches at a single size
 
 A later result gives the full distribution of the maximum up to vanishing total variation error for all tree sizes in the asymptotic sequence. The approximating distribution and its two choices of finite intensities can be evaluated from the split law. [All-threshold maximum theorem and reproduction](./maximum-law.md)
