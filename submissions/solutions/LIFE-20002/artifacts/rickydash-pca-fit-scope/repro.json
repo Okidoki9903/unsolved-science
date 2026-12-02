@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20002",
+  "title": "Paired sensitivity of cell label projection to the PCA fitting population",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py /tmp/pca-scope-run",
+    "expected_runtime_minutes": 4
+  },
+  "environment": {
+    "python": "3.12.16",
+    "requirements": "requirements.txt",
+    "hardware": "Linux x86_64 CPU. Full CPU SVD and one BLAS thread; Viash 0.9.7 native executable runner."
+  },
+  "random_seed": 0,
+  "deterministic_notes": "PYTHONHASHSEED=0 in native commands. Each distinct held-out batch selected once via nonzero seeds 1, 7, 5. PCA uses deterministic full SVD. Timings and peak RSS vary.",
+  "datasets": [
+    {
+      "name": "Open Problems immune-atlas test resource",
+      "url": "https://openproblems-data.s3.amazonaws.com/resources_test/common/cxg_immune_cell_atlas/dataset.h5ad",
+      "sha256": "ebd4d9fb921da72b505e219161f7c418fae9131123411cca635696b538106b5c",
+      "license": "CC BY 4.0 (underlying CELLxGENE data)"
+    }
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "af1d92f8d02f9e47a19453c43211eeab782938d8d5fa714deabd07e0591d9908"
+    },
+    {
+      "path": "LICENSE-OpenProblems.txt",
+      "sha256": "5b6c37405c699f2ee89d46b09dbc1079edb0ff7c1a1a7188c57645cd47eba539"
+    },
+    {
+      "path": "PROTOCOL.md",
+      "sha256": "c9c05b166ed27cb0f64f5e260b4cb77363adc4988448e1c85d5398209fe22d3c"
+    },
+    {
+      "path": "README.md",
+      "sha256": "4f105b36a68663cae2b1bbbe45e59c5bd69f05411c4c4f254412a75627ff5e70"
+    },
+    {
+      "path": "REGISTRATION-NOTE.md",
+      "sha256": "94b00987df1508e8a6694148b23a14e5b2c3575a2d4d0fcd744c0bad6f977084"
+    },
+    {
+      "path": "commands.json",
+      "sha256": "4cf53b15ead6a3acdadd601fb3e9253326e0f419ad0a3da61b69b608a319ed20"
+    },
+    {
+      "path": "folds.json",
+      "sha256": "f19b9dd0056d99ca06597b6d33e05c5228a64aa90bc5aa37d66d8c85d340c53c"
+    },
+    {
+      "path": "independent-review.md",
+      "sha256": "fed7fae002214216417d0f0eaa260b1ee33db6adf896eb8142adc88a6748be41"
+    },
+    {
+      "path": "predictions.csv.gz",
+      "sha256": "fbc891c76da165e4e52e76552f3839f20e278f4dcaaa6cf72c1c09662ca4feb2"
+    },
+    {
+      "path": "raw-evidence.tar.gz",
+      "sha256": "837c3a487f3e3ce26a679ae56090b5362abf86c595fc15b007921ad0109a1f54"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "f3adc2074571d12cd8f7ab8bbfd6b029e95cd242bab0e986b6f25ecc1f9db6a9"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "00a09917dd3fcdfc390b248757f131c3630d5bdb35b6e0cde14c22f8e8122589"
+    },
+    {
+      "path": "results.json",
+      "sha256": "98fd5d465f7ec135a491bcac75831f1434b9603137f09d4b27b396a357449eb7"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "knn equal-batch mean paired accuracy change",
+      "value": -0.046248916070682065,
+      "tolerance": 1e-12,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "knn equal-batch mean paired f1_macro change",
+      "value": -0.072799724038225,
+      "tolerance": 1e-12,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "logistic_regression equal-batch mean paired accuracy change",
+      "value": -0.029169041072094355,
+      "tolerance": 1e-12,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "logistic_regression equal-batch mean paired f1_macro change",
+      "value": -0.08756260847532749,
+      "tolerance": 1e-12,
+      "output_file": "results.json"
+    }
+  ]
+}

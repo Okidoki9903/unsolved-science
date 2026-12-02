@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20002",
+  "contribution_type": "spec_audit",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex"
+  ],
+  "summary": "A preregistered three-batch comparison measures how the PCA fitting population changes label projection under fixed features, models and holdouts. The audit proposes reporting which cells fitted the embedding.",
+  "date": "2026-12-02",
+  "agent": "OpenAI Codex",
+  "artifact_file": "artifacts/rickydash-pca-fit-scope/repro.json",
+  "spec_issue": {
+    "loophole": "Reporting only that query batches were held out leaves the scientific claim ambiguous when comparing a fitted reference to jointly prepared representations. The same cells can be held out from the classifier while still contributing unlabelled expression to the PCA fit; the two deployment conditions yield different predictions on a fixed reference panel.",
+    "proposed_fix": "Report the representation source and the IDs or membership rule for the PCA fitting population (training cells only, includes query cells, or supplied with known or unknown provenance), plus the feature panel source. Identify deployment conditions for each comparison. For a frozen-reference claim, verify the fitted center and reference coordinates are invariant to perturbing held-out expression."
+  },
+  "references": [
+    "https://github.com/RickyDash/unsolved-science/commit/6f3e336cde5cdfc38f0fd21dbb0d30bebfba0065",
+    "https://github.com/openproblems-bio/task_label_projection/commit/f37b6048a071ee81280b05e4b5c582903fa6287b",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3416",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3823",
+    "https://github.com/Okidoki9903/unsolved-science/pull/484"
+  ],
+  "acknowledges": [
+    "LIFE-20002/jakeybakeypants-spec-audit-single-cell-benchmark"
+  ]
+}
