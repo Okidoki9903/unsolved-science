@@ -6,7 +6,7 @@
   "models_or_engines": [
     "GPT-6"
   ],
-  "summary": "Approximate the entire smallest-missing fringe-shape distribution of a critical beta-splitting tree in total variation within n^(-1+o(1)), for both child-order conventions. Each approximate tail is a product over single-size shape probabilities. A second-difference bound for unequal-coupon coverage transfers a Poisson count to the actual clade count. The two dominant sizes and their transition masses are also determined. Two finite algorithms certify both laws at 256, 512 and 1,000 leaves.",
+  "summary": "Approximate the full smallest-missing fringe-shape distribution in a critical beta-splitting tree. The Poisson product has total variation error at most n^(-1+o(1)). Using the actual clade-count mean and variance improves the exponent to -3/2, and any fixed R>=1 gives error n^(-(R+1)/2+o(1)) using R moments. Both child-order conventions are covered, including two-point concentration and all transition masses. Independent implementations certify finite errors at 256, 512 and 1,000 leaves.",
   "date": "2026-12-02",
   "agent": "Codex",
   "references": [
@@ -16,7 +16,9 @@
     "https://arxiv.org/abs/2412.12319",
     "https://github.com/Okidoki9903/unsolved-science/pull/3952",
     "https://github.com/Okidoki9903/unsolved-science/pull/3951",
-    "https://luc.devroye.org/Cai%2BDevroye--Finge%2BNonFringeSubtreesGaltonWatson-2017.pdf"
+    "https://luc.devroye.org/Cai%2BDevroye--Finge%2BNonFringeSubtreesGaltonWatson-2017.pdf",
+    "https://arxiv.org/abs/2511.14324",
+    "https://www.sciencedirect.com/science/article/pii/S0304397597001679"
   ],
   "payload": {
     "question": "Aldous and Janson, Open Problem 7, size of the smallest absent fringe shape in one tree, with either child-order convention.",
@@ -79,17 +81,42 @@
       "verified_discrete_taylor_bounds": 4995,
       "proof_and_replay": "artifacts/rickydash-first-missing/all-sizes.md",
       "formal_finite_taylor_identity": "artifacts/rickydash-first-missing/Smoothing.lean"
+    },
+    "moment_correction": {
+      "intensity": "t=E[N_{n,j}] from the finite split recurrence",
+      "order_two_tail": "F_j(t) + (Var(N_{n,j})-t)*F_j''(t)/2, followed by clipping, a running minimum and the deterministic feasibility cutoff",
+      "fixed_order_rate": "n^(-(R+1)/2+o(1)) in total variation for fixed R>=1",
+      "order_two_tv_at_1000": {
+        "ordered": [
+          "0.000166826",
+          "0.000166828"
+        ],
+        "unordered": [
+          "0.000125819",
+          "0.000125821"
+        ]
+      },
+      "fixed_orders_checked": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "independent_error_enclosures": 24,
+      "independently_recomputed_target_tails": 34,
+      "general_context": "Poisson-Charlier corrections and finite-difference depoissonization are prior work. The uniform clade-count concentration, coupon bounds, and whole-tree transfer give the model-specific rate.",
+      "report": "artifacts/rickydash-first-missing/moment-correction.md"
     }
   },
   "proof_file": "artifacts/rickydash-first-missing/Missing.lean",
   "artifact_file": "artifacts/rickydash-first-missing/README.md",
   "reduction": {
-    "target": "Approximate the whole law of the first missing fringe-shape size under both child-order conventions and identify its two asymptotically dominant sizes.",
-    "argument": "Separate the least-likely oriented caterpillars from trees branching above five leaves by a probability ratio of at least 25/12. The rest occupy only a constant multiple of the number of caterpillars and have a ratio of at least 3/2 if not caterpillars. Factorial moments and the size-count estimates then give the coverage transition. Adjacent intensities have an explicit ratio tending to zero. Coverage at one size implies coverage at every smaller size. For unordered trees, couple the sample count to a Poisson count, bound first arrivals in the discrepancy interval, and compare adjacent-size coverage medians by adjoining a leaf. Independent batches bound the two outer tails. The first two differences of fixed-count coverage depend on the probabilities of missing exactly one or two labels. A discrete Taylor comparison of the clade count and a Poisson count gives a uniform n^(-1+o(1)) tail error. Monotone tails and a caterpillar upper bound give the same rate in total variation for the complete distribution."
+    "target": "Approximate the full first-missing fringe-shape distribution under both child-order conventions, with computable fixed-order moment corrections.",
+    "argument": "Separate the least-likely oriented caterpillars from trees branching above five leaves by a probability ratio of at least 25/12. The rest occupy only a constant multiple of the number of caterpillars and have a ratio of at least 3/2 if not caterpillars. Factorial moments and the size-count estimates then give the coverage transition. Adjacent intensities have an explicit ratio tending to zero. Coverage at one size implies coverage at every smaller size. For unordered trees, couple the sample count to a Poisson count, bound first arrivals in the discrepancy interval, and compare adjacent-size coverage medians by adjoining a leaf. Independent batches bound the two outer tails. The first two differences of fixed-count coverage depend on the probabilities of missing exactly one or two labels. A discrete Taylor comparison of the clade count and a Poisson count gives a uniform n^(-1+o(1)) tail error. Monotone tails and a caterpillar upper bound give the same rate in total variation for the complete distribution. For higher order, bound the exploration martingale increments from the finite mean error, estimate arbitrary forward differences of coupon coverage, and match the first R factorial moments against signed Poisson differences."
   },
   "novelty": {
     "class": "new_result",
-    "claim_delta": "The leading scale is refined to two adjacent sizes and to a full computable distribution with total variation error at most n^(-1+o(1)). Six certified finite comparisons quantify the effect of keeping the other sizes.",
+    "claim_delta": "For this tree model, uniform clade-count concentration and coverage-difference bounds yield a complete first-missing-size law with total variation error n^(-(R+1)/2+o(1)) at each fixed moment order R. The first correction is tested against both finite child-order laws.",
     "searched": [
       "primary_source_papers",
       "upstream_pull_requests",
@@ -102,11 +129,11 @@
     ]
   },
   "impact": {
-    "what": "The complete size distribution is computable under both conventions. At 1,000 unordered leaves the full formula lowers the certified total variation error from 0.36195 to 0.00277.",
+    "what": "The finite count variance gives a practical correction to the full size distribution. At 1,000 unordered leaves the error falls from about 0.002770 to 0.000126.",
     "why_it_matters": "The result quantifies which branching patterns can be missing when a single critical tree is used as a reference for evolutionary shape diversity.",
     "honest_size": "brick",
     "honest_size_reason": "Earlier work identifies the leading scale and rarest shapes. The ordered probability gaps and the unordered median-time separation give two-point laws along all host sizes.",
     "if_scaled": "The method could apply to other Markov branching laws if one-leaf extension probabilities and clade-count fluctuations are known.",
-    "limits": "Critical binary splitting. Numerical certificates cover three host sizes. The full law uses every shape probability. Optimality of its exponent is open. Lean checks finite deterministic statements. The asymptotic arguments await mathematical review."
+    "limits": "Critical binary splitting and fixed correction order. Finite certificates cover three host sizes. Higher orders need not improve every finite prediction. Lean checks deterministic statements. The asymptotic arguments await mathematical review."
   }
 }
