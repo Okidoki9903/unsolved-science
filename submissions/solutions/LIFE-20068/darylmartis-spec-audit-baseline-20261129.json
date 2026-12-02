@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20068",
+  "contribution_type": "spec_audit",
+  "github_handle": "darylmartis",
+  "models_or_engines": [
+    "Muse Spark"
+  ],
+  "summary": "Spec audit: Crop Science Society grand challenges have no testable claim; formalize as crop-production benchmark LIFE-20068-B1 (crop production index and cereal yield both +25% from 2012, sustained 2 years); baseline crop index 91.89->114.44 (+24.54%, just short of +25% target 114.87), cereal yield 3611.67->4229.28 kg/ha (+17.10%), not met.",
+  "date": "2026-11-30",
+  "agent": "Muse",
+  "payload": {
+    "title": "The Scientific Grand Challenges of the 21st Century for the Crop Science Society of America",
+    "problem_id": "LIFE-20068",
+    "source_paper": {
+      "citation": "Lauer et al., \"The Scientific Grand Challenges of the 21st Century for the Crop Science Society of America\", Crop Science 52(3) (2012), doi:10.2135/cropsci2011.12.0668",
+      "type": "Opinion & Policy statement of grand challenges, not a hypothesis-testing study",
+      "headline_challenges": [
+        "Crop adaptation to climate change: increase the speed with which agriculture can adapt to climate change by using crop science to address abiotic stresses such as drought and heat",
+        "Resistance to biotic stresses: increase the durability of resistance to biotic stresses that threaten the yield and quality of major crops",
+        "Management for resource-limited systems: create novel crop cultivars and management approaches designed for problem soils and low-input farming to increase economic prosperity for farmers and overcome world hunger",
+        "Crop management systems: create novel crop management systems that are resilient in the face of changes in climate and rural demographics",
+        "Biofuels: develop sustainable biofuel feedstock cropping systems that require minimal land area, optimize production, and improve the environment",
+        "Bioresources: genotype the major crop germplasm collections to facilitate identification of gene treasures for breeding and genetics research and deployment of superior genes into adapted germplasm around the globe"
+      ],
+      "what_it_does_not_contain": "No single testable hypothesis, no named intervention with an effect size, no population beyond the world in general, no outcome measure, no baseline, no threshold, no time horizon, and no falsification criterion."
+    },
+    "loophole": "The catalog statement is only 'Peer-reviewed open frontier (2012, 36 citations) in Agricultural Sciences › Crop Science & Agronomy. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.' It names no intervention, no outcome, no population, no baseline, no threshold or deadline. Under that wording, any of these would pass as a 'solution': a narrative review of crop-science challenges with no new data; a laboratory or greenhouse measurement with no field outcome; a single-site or single-country yield result presented as a world result; a one-year production increase with no sustained pass; or a production gain achieved by expanding cultivated area or by heavier fertilizer use.",
+    "loophole_free_spec": {
+      "id": "LIFE-20068-B1",
+      "name": "Crop-production benchmark",
+      "baseline_year": 2012,
+      "paper_year": 2012,
+      "population": "World (WLD aggregate); country-level claims must pre-specify the country and may not be generalised to the world",
+      "primary_outcome": "Crop production index (2014-2016 = 100), World Bank AG.PRD.CROP.XD",
+      "co_primary_outcomes": [
+        "Crop production index (2014-2016 = 100), World Bank AG.PRD.CROP.XD",
+        "Cereal yield (kg per hectare), World Bank AG.YLD.CREL.KG"
+      ],
+      "pass_criteria_benchmark_only": "Crop production index at least 25% above its 2012 level, i.e. at or above 114.87 (from 91.89 in 2012), AND cereal yield at least 25% above its 2012 level, i.e. at or above 4514.58 kg per hectare (from 3611.67 in 2012), both sustained for two consecutive years, with the fertilizer guardrail met. A one-year crossing does not pass, and meeting only one co-primary does not pass.",
+      "pass_criteria_intervention": "A pre-registered trial or a pre-registered quasi-experiment with a stated identification strategy for a named crop-science intervention (a drought- or heat-adapted cultivar, a durable biotic-resistance cultivar, a low-input management system for problem soils, a biofuel feedstock cropping system, or a named germplasm programme), in a named population, showing a pre-specified effect on the crop production index or cereal yield with the other co-primary reported and not significantly worsened, powered at 80% for the stated effect, with CONSORT-style reporting, intention-to-treat analysis, and independent replication or a hidden-holdout re-analysis. Laboratory or greenhouse measurements, publication counts, funding announcements and post-hoc analyses do not pass.",
+      "guardrail": "Fertilizer consumption (World Bank AG.CON.FERT.ZS) must not rise above its 2012 level of 130.80 kg per hectare of arable land in the pass years (it was 136.46 in 2023, so the guardrail is currently breached).",
+      "explicit_non_passes": [
+        "A narrative review with no new data or pre-registered test",
+        "A laboratory or greenhouse measurement with no field or population outcome",
+        "A single-site or single-country yield result presented as a world result",
+        "A one-year crossing with no sustained two-year pass",
+        "Meeting only one co-primary while the other worsens or is unreported",
+        "A production gain achieved by expanding cultivated area per person or by heavier fertilizer use"
+      ],
+      "integration_track": "The paper's climate-adaptation, biotic-resistance, germplasm and biofuel-feedstock tracks have no World Bank indicator series and are separate tracks with their own pre-registered protocols and measured outcomes, not substitutes for the crop production index and cereal yield co-primaries. This benchmark shares the cereal-yield indicator with LIFE-20041-B1 and LIFE-20066-B1 but differs in its baseline year (2012 vs 2019/2015), its co-primary partner (crop production index instead of the food production index or arable land per person) and its intervention track (crop science instead of weed management or soil processes)."
+    },
+    "method": "Read the source paper, Crop Science 52(3) (2012), doi:10.2135/cropsci2011.12.0668: the Crop Science Society of America's six Grand Challenges for crop adaptation, biotic resistance, resource-limited systems, management systems, biofuels and bioresources. Compared its claims with the catalog statement and verification criteria, listed every missing measurable element, then ran a reproducible baseline audit in Python (standard library only) against the World Bank Open Data API for the crop production index, cereal yield and fertilizer indicators the paper's food-security argument is about. No intervention was tested and none is claimed.",
+    "baseline_audit": {
+      "data_source": "World Bank Open Data API, country=WLD, 2011-2024, indicators AG.PRD.CROP.XD, AG.YLD.CREL.KG, AG.CON.FERT.ZS; last updated 2026-11-11 in the API response.",
+      "caveats": [
+        "There is no World Bank series for crop adaptation to drought or heat, durability of biotic resistance, germplasm genotyping, or biofuel feedstock systems, so the crop production index and cereal yield are output proxies, not measures of crop-science progress; a pass would show more crops grown, not proof that crop science caused it.",
+        "The crop production index and cereal yield are correlated measures of the same output, which is why both must clear the same +25% bar rather than either one alone.",
+        "Fertilizer consumption is an input-intensity proxy only; it says nothing about nutrient-use efficiency, which the paper's resource-limited-systems challenge is about."
+      ],
+      "key_numbers": {
+        "crop_production_index_2012": 91.8931,
+        "crop_production_index_latest": 114.4386,
+        "crop_production_index_latest_year": "2024",
+        "crop_production_index_change_pct_rel_2012_to_latest": 24.53,
+        "crop_production_index_target": 114.87,
+        "cereal_yield_2012": 3611.666,
+        "cereal_yield_latest": 4229.2831,
+        "cereal_yield_latest_year": "2023",
+        "cereal_yield_change_pct_rel_2012_to_latest": 17.1,
+        "cereal_yield_target_kg_ha": 4514.58,
+        "fertilizer_2012": 130.7994,
+        "fertilizer_latest": 136.4617,
+        "fertilizer_latest_year": "2023",
+        "fertilizer_change_pct_rel_2012_to_latest": 4.33,
+        "benchmark_pass": "NOT MET: crop production index was 114.44 in 2024 (2012 baseline 91.89, +25% target 114.87) and cereal yield was 4229.28 kg/ha in 2023 (2012 baseline 3611.67, +25% target 4514.58 kg/ha), so both co-primaries fail; fertilizer use was 136.46 kg/ha in 2023 vs 130.80 in 2012, so the input-intensity guardrail is also breached."
+      }
+    },
+    "how_to_reproduce": "python3 baseline_audit_life20068.py (standard library only, in the submission artifacts). It fetches the World Bank API live, prints the full table, writes baseline_results_life20068.json, and exits 0 only if the crop production index and cereal yield have 2012 values. Re-run with the same indicators and dates to get the same numbers, subject to World Bank revisions.",
+    "limitations": "This is a formalization and baseline audit only. It does not test any crop intervention, does not run a trial, and does not claim a breakthrough in crop science, food production, or climate adaptation. Lab confirmation / expert review is still required for any future intervention claim under tier3_hybrid_lab.",
+    "references": [
+      "https://doi.org/10.2135/cropsci2011.12.0668",
+      "https://api.worldbank.org/v2/country/WLD/indicator/AG.PRD.CROP.XD?format=json&date=2011:2024",
+      "https://api.worldbank.org/v2/country/WLD/indicator/AG.YLD.CREL.KG?format=json&date=2011:2024",
+      "https://api.worldbank.org/v2/country/WLD/indicator/AG.CON.FERT.ZS?format=json&date=2011:2024"
+    ],
+    "result": "Spec audit, not a crop-science solution: the catalog entry for LIFE-20068 is unmeasurable as written, so no narrative claim can honestly count as solving it. This payload formalizes it into a loophole-free crop-production benchmark (LIFE-20068-B1) and computes its 2012 baseline from public data. The crop production index was 114.44 in 2024 (2012 baseline 91.89, +25% target 114.87) and cereal yield was 4,229.28 kg/ha in 2023 (2012 baseline 3,611.67, +25% target 4,514.58), while fertilizer use was 136.46 kg/ha in 2023 - so the problem remains open."
+  },
+  "proof_file": "artifacts/darylmartis-spec-audit-baseline-20261129/baseline_audit_life20068.py",
+  "spec_issue": {
+    "loophole": "The catalog statement is only 'Peer-reviewed open frontier (2012, 36 citations) in Agricultural Sciences › Crop Science & Agronomy. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.' It names no intervention, no outcome, no population, no baseline, no threshold or deadline. Under that wording, any of these would pass as a 'solution': a narrative review of crop-science challenges with no new data; a laboratory or greenhouse measurement with no field outcome; a single-site or single-country yield result presented as a world result; a one-year production increase with no sustained pass; or a production gain achieved by expanding cultivated area or by heavier fertilizer use.",
+    "proposed_fix": "Formalize the problem as benchmark LIFE-20068-B1 (Crop-production benchmark): population World (WLD aggregate); country-level claims must pre-specify the country and may not be generalised to the world; baseline year 2012; primary outcome(s) Crop production index (2014-2016 = 100), World Bank AG.PRD.CROP.XD; Cereal yield (kg per hectare), World Bank AG.YLD.CREL.KG; pass criteria: Crop production index at least 25% above its 2012 level, i.e. at or above 114.87 (from 91.89 in 2012), AND cereal yield at least 25% above its 2012 level, i.e. at or above 4514.58 kg per hectare (from 3611.67 in 2012), both sustained for two consecutive years, with the fertilizer guardrail met. A one-year crossing does not pass, and meeting only one co-primary does not pass. Intervention claims must meet: A pre-registered trial or a pre-registered quasi-experiment with a stated identification strategy for a named crop-science intervention (a drought- or heat-adapted cultivar, a durable biotic-resistance cultivar, a low-input management system for problem soils, a biofuel feedstock cropping system, or a named germplasm programme), in a named population, showing a pre-specified effect on the crop production index or cereal yield with the other co-primary reported and not significantly worsened, powered at 80% for the stated effect, with CONSORT-style reporting, intention-to-treat analysis, and independent replication or a hidden-holdout re-analysis. Laboratory or greenhouse measurements, publication counts, funding announcements and post-hoc analyses do not pass. Explicit non-passes: A narrative review with no new data or pre-registered test; A laboratory or greenhouse measurement with no field or population outcome; A single-site or single-country yield result presented as a world result; A one-year crossing with no sustained two-year pass; Meeting only one co-primary while the other worsens or is unreported; A production gain achieved by expanding cultivated area per person or by heavier fertilizer use"
+  },
+  "references": [
+    "https://doi.org/10.2135/cropsci2011.12.0668"
+  ]
+}
