@@ -87,10 +87,17 @@ partial class Small
         return count;
     }
 
-    static int CentralCapacity(int mask,int oldTotal,int turn)
+    static bool LateReserve(int mark,int u,int extent)
+    {
+        int diff=u+10*m+2-mark;
+        return diff>=3 && diff%3==0 && diff/3<=extent;
+    }
+
+    static int CentralCapacity(int mask,int oldTotal,int turn,bool lowK=false)
     {
         int f=2*Bit(mask,0), unitMove=m-2-turn, b=Bit(mask,unitMove);
-        int u=prefix[c]+f+b, K=u+8*m+1;
+        int u=prefix[c]+f+b, K=u+(lowK?4*m+1:8*m+1);
+        int extent=lowK?Math.Min(m,oldTotal-c+prefix[c]):0;
         int finalR=8*m+3+2*c+1-oldTotal+f+b;
         if (K>=finalR || u+6*m+5>=8*m+7+f) return 0;
         var fixedHighs=new HashSet<int>();
@@ -101,17 +108,18 @@ partial class Small
             int left=prefix[i]+f+after*b, gap=4*m-1-2*i;
             int low=left+gap, high=left+12*m+5-i-after-gap;
             if (low>u+2*m-3) {
-                if (high>=finalR || high==K) return 0;
+                if (high>=finalR || high==K || LateReserve(high,u,extent)) return 0;
                 fixedHighs.Add(high);
             } else alternatives[low]=high;
         }
         var choices=new Dictionary<int,int>();
         for (int z=m+3;z<c;++z) {
             int donorLow=u+4*m+2-2*z, donorHigh=u+8*m+5-z;
-            if (donorHigh>=finalR || fixedHighs.Contains(donorHigh)) continue;
+            if (donorHigh>=finalR || fixedHighs.Contains(donorHigh) || LateReserve(donorHigh,u,extent)) continue;
             int alternate;
             if (!alternatives.TryGetValue(donorLow,out alternate)) alternate=-1;
-            if (alternate>=finalR || alternate==K || alternate==donorHigh) continue;
+            if (alternate>=finalR || alternate==K || alternate==donorHigh ||
+                    LateReserve(alternate,u,extent)) continue;
             choices[donorHigh]=alternate;
         }
         var neighbors=new Dictionary<int,HashSet<int>>();
@@ -153,6 +161,9 @@ partial class Small
                 int physical=mask^all;
                 FillPrefix(physical);
                 capacity=Math.Max(CentralCapacity(physical,total,0),CentralCapacity(physical,total,1));
+                if (m>=12 && capacity<m-3)
+                    capacity=Math.Max(capacity,Math.Max(CentralCapacity(physical,total,0,true),
+                                                        CentralCapacity(physical,total,1,true)));
             }
             int type=(run<<8)|capacity;
             List<int> list;
