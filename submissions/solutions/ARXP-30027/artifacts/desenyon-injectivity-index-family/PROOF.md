@@ -386,6 +386,53 @@ This contradiction proves p ≤ 7. The value 7 for the example is recomputed exa
 - `prim3/climb_p.py` is search evidence only: hill-climbing over integer Kraus operators in {−1, 0, 1} with d = 2
   and d = 3 (9 workers each) never exceeded 7.
 
+## Lemma 11 (general D: tight point runs). Let 𝒜 ⊆ M_D be primitive and contain an invertible K. Then in every chain (Theorem 10, Step 1) the dimensions are nondecreasing, and the run of points at the start of a chain has length at most 2D − 1. Dually, a run of hyperplanes has length at most 2D − 1. Both bounds are sharp.
+
+This is a step toward the general case of Question 2; it does not by itself prove p ≤ D² − D + 1.
+
+- **Monotone dimensions.** dim U_{k+1} ≥ dim 𝒜U_k ≥ dim KU_k = dim U_k.
+  - Equality holds iff U_k is *tight*: 𝒜U_k = KU_k, equivalently 𝒩U_k ⊆ U_k with 𝒩 = K⁻¹𝒜 ∋ I.
+  - Hence p(𝒜) ≤ D + (tight steps) − 1. The conjecture p ≤ D² − D + 1 in this case is equivalent to: every chain
+    has at most (D−1)² + 1 tight steps, the classical Wielandt number.
+- **Sharpness.** The extremal family has runs of lengths 2D−1, D−1, …, D−1 in dimensions 1, 2, …, D−1. This was
+  computed for D = 4..7, with total D² − D + 1.
+
+*Proof of the run bound.* The tight points are the joint eigenvectors of 𝒩, and their joint eigenspaces E_σ form a
+direct sum. Let x_0, x_1 = Kx_0, … be a run with x_0, …, x_{s−1} tight, and suppose s ≥ 2D − 1.
+
+- **Windows.** If x_{t+1} ∈ span(x_a, …, x_t) with x_a, …, x_t tight, the span is 𝒜-invariant. So any D
+  consecutive tight points form a basis.
+  - Hence ⊕E_σ = C^D, and every window of D consecutive tight points meets each E_σ in exactly dim E_σ points.
+  - So the class labels are D-periodic: σ_t = τ(t mod D) for t ≤ 2D − 2.
+- **Coordinates.** In the basis x_0, …, x_{D−1}, K is a companion matrix: Kx_{D−1} = x_D = Σ c_i x_i. Also
+  𝒜 ⊆ K𝒟_τ, where 𝒟_τ = diagonal matrices constant on the classes.
+- **Refinement.** Let T_k(i) = (τ(i), …, τ(i+k)) (indices mod D) and A_T = span{x_j : T_k(j) = T}. By induction on
+  k, x_{i+D} ∈ A_{T_k(i)} for 0 ≤ i ≤ D − 2 − k.
+  - K maps the part of A_{T_k(i)} whose successors have k-type S into A_S. These A_S are independent and K is
+    invertible, so K(A_{T_k(i)}) ∩ A_S is the image of exactly that part.
+  - Apply this to x_{i+D} ↦ x_{i+1+D} ∈ A_{T_k(i+1)}.
+- **Conclusion.**
+  - At k = D − 2, i = 0: x_D lies in the span of those x_j for which rotation by j fixes the cyclic word τ on D − 1
+    consecutive places. By counting letters, such a rotation fixes all D places.
+  - Hence supp(c) ⊆ eℤ, where e ≥ 2 is the minimal period of τ (one class would give dim 𝒜 = 1).
+  - Then P x_i = ζ^i x_i (ζ a primitive e-th root of unity) satisfies KP = ζ⁻¹PK and commutes with 𝒟_τ. So 𝒜 is
+    ℤ_e-graded and not primitive. ∎
+
+**Checks** (`general/tight_points.py`, exact integer orbits, primitivity by dim S_n → D² mod p):
+
+- Over all class partitions and companion columns c ∈ {−2..2}^D, the maximum number of tight points is exactly
+  2D − 2 for D = 3, 4, 5, 6.
+- `general/s1_search.py` and `general/s1_runs.py` test the class 𝒜 ⊆ K·Diag that a run of D + 1 points forces.
+  - 𝒜^n x_0 always fills C^D by n = D² − D + 1, and that value is attained (random search, D = 4, 5, with
+    dim Λ = 2, 3).
+  - Middle-dimension runs never exceeded D − 1.
+
+**Remaining for the general case** (open):
+
+1. the class 𝒜 ⊆ K·Diag (it contains Theorem 3's class);
+2. a bound for middle-dimension runs;
+3. maps with no invertible element in the Kraus span.
+
 ## Status of case B (gcd ≥ 2)
 
 - **Proved:**

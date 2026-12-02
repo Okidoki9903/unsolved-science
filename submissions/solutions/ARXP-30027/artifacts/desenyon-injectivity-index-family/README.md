@@ -144,6 +144,7 @@ only the classical value over the same witness search.
 | `caseB/mD_explore.py` | m = D scans: index depends only on χ mod constant; maximizers (numpy) |
 | `prim3/qutrit_optimal.py` | Theorem 10: exact computer part of the proof that every primitive qutrit CP map has p ≤ 7 (sympy, seconds) |
 | `prim3/primidx.py`, `prim3/climb_p.py` | exact qutrit primitivity index; hill-climb search for p = 8 (none found) |
+| `general/tight_points.py`, `general/s1_search.py`, `general/s1_runs.py` | Lemma 11 (general D): tight point runs ≤ 2D−2 (brute force), and evidence for the class 𝒜 ⊆ K·Diag |
 
 ## Limitations
 
