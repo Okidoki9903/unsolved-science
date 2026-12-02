@@ -4,6 +4,8 @@ Let $R_n$ be the maximum number of leaves in two distinct clades of matching sha
 
 The exact finite distribution is now computable from threshold-minimal clades. Two independent implementations certify the full law and both Poisson errors at 32, 64 and 100 leaves. [Finite distribution, proof and replay](./finite-maximum.md)
 
+At 1,000 and 10,000 leaves, finite threshold certificates and a bound for omitted intensities give numerical error intervals for both laws defined below. [Finite total variation bounds](./finite-tv.md)
+
 ## Statement
 
 Write $N_{n,j}$ for the number of $j$-leaf clades, $M_{n,j}=\mathbb E N_{n,j}$, and $S_j$ for the probability that two independently drawn $j$-leaf trees have the same shape under the chosen convention. Let $Y_j$ count actual matching pairs in the $n$-leaf tree. Either of the following deterministic intensities gives the theorem:

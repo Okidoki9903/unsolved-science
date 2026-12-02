@@ -18,6 +18,8 @@ The exact finite distribution is now computable from threshold-minimal clades. T
 
 Finite bounds certify the median and four high percentiles for both child conventions at 1,000 and 10,000 leaves. At 10,000 leaves the medians are 11 ordered and 16 unordered. [Four-moment bounds](./finite-tail.md) · [Conditional refinement and median certificate](./finite-mixture.md)
 
+At 1,000 and 10,000 leaves, the finite threshold intervals also bound the error of either independent Poisson approximation for every event. [Whole-distribution bounds](./finite-tv.md)
+
 ## Counting matches at a single size
 
 A later result gives the full distribution of the maximum up to vanishing total variation error for all tree sizes in the asymptotic sequence. The approximating distribution and its two choices of finite intensities can be evaluated from the split law. [All-threshold maximum theorem and reproduction](./maximum-law.md)

@@ -14,6 +14,8 @@ It follows that the median is **16**. This resolves the interval 15–16 left by
 | 10,000 | Ordered | 11 | 12 | 13 | 14 | 16 |
 | 10,000 | Unordered | 16 | 18 | 18 | 20 | 23 |
 
+The same threshold intervals give bounds on total variation for the two independent Poisson maxima at these hosts. [Full-law certificate](./finite-tv.md)
+
 ## A finite conditional Poisson inequality
 
 Fix a threshold $m\ge2$. The root split rule, definition of child order and threshold stopping argument are the same as in the exact finite law. Matching shapes somewhere at or above $m$ are equivalent to a match among the disjoint clades minimal at $m$. At size $j$, write $a_j$ for the chance that the $j$-leaf root has both children smaller than $m$. Write $a_{jr}$ for the sum of the $r$th powers of the unconditional probabilities over such shapes, so $a_j=a_{j1}$. Set $s_{jr}=a_{jr}/a_j^r$, the collision power sum under the law conditional on being minimal. All sums below use $m\le j\le\min(2m-2,\lfloor n/2\rfloor)$. Put $b_{jr}=\mathbb E\binom{N_{n,j}}r$ for the unrestricted size count. [Model and source question](https://arxiv.org/html/2303.02529v3#S4.SS6) · [Exact threshold reduction](./finite-maximum.md) · [Extremal clades in this model](https://arxiv.org/abs/2609.24973)

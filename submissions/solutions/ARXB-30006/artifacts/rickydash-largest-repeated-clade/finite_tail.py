@@ -36,15 +36,17 @@ def convolution(a, b, length):
     return [int.from_bytes(data[i*width:(i+1)*width], 'little') for i in range(length)]
 
 
-def build_moments(limit, j, grid, upper):
-    """Enclose E[binom(N_{s,j}, r)] / s at all host sizes, through order four."""
+def build_moments(limit, j, grid, upper, max_order=4):
+    """Enclose E[binom(N_{s,j}, r)] / s at all host sizes, up to the requested order."""
     inv = [0] + [(ceil_div(grid, k) if upper else grid // k) for k in range(1, limit+1)]
     # The denominator is bounded in the opposite direction.
     harmonic = [0]
     for k in range(1, limit+1):
         harmonic.append(harmonic[-1] + (grid // k if upper else ceil_div(grid, k)))
+    if not 1 <= max_order <= 4:
+        raise ValueError('moment order must lie between 1 and 4')
     arrays = [None]
-    for r in range(1, 5):
+    for r in range(1, max_order + 1):
         rhs = [0] * (limit+1)
         for a in range(1, r//2+1):
             c = convolution(arrays[a], arrays[r-a], limit+1)

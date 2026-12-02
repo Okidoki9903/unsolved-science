@@ -43,7 +43,7 @@ def decimal_product(a, b, limit):
 
 def check_witness(j, limit, lo, hi, scale):
     """Check each endpoint as a sub- or supersolution, in full polynomial products."""
-    assert len(lo) == len(hi) == 5
+    assert len(lo) == len(hi) and 2 <= len(lo) <= 5
     lower_inv = [0] + [REF//i for i in range(1,limit+1)]
     upper_inv = [0] + [div_up(REF,i) for i in range(1,limit+1)]
     def partials(values):
@@ -55,7 +55,7 @@ def check_witness(j, limit, lo, hi, scale):
     residuals = 0
     for below, arrays in [(True,lo),(False,hi)]:
         inv, h = (lower_inv,upper_h) if below else (upper_inv,lower_h)
-        for r in range(1,5):
+        for r in range(1,len(lo)):
             x = arrays[r]
             assert len(x) == limit+1 and all(v >= 0 for v in x)
             assert not any(x[:r*j])
@@ -74,7 +74,7 @@ def check_witness(j, limit, lo, hi, scale):
                     right = 2*linear[s]*scale + REF*mixed[s]
                     assert (left <= right) if below else (left >= right), (j,s,r,below)
                 residuals += 1
-    for r in range(1,5):
+    for r in range(1,len(lo)):
         assert all(a <= b for a,b in zip(lo[r],hi[r],strict=True))
     return residuals
 
