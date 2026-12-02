@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20528",
+  "contribution_type": "spec_audit",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "summary": "The source is a survey of code-based and isogeny-based schemes and their cryptanalysis. The catalog entry names no theorem, conjecture, scheme, parameter set or security notion, and the exact-numeric route cannot certify an asymptotic hardness claim. The audit proposes splitting it into separately stated targets. Based on the published abstract; the paywalled full text was not read.",
+  "spec_issue": {
+    "loophole": "The abstract describes 'a survey of modern post-quantum cryptographic schemes based on codes and isogenies' with emphasis on cryptanalysis: information set decoding and support splitting for codes, and the Castryck–Decru attack on SIDH/SIKE for isogenies. The entry turns this into one open problem routed to tier1_formal / exact_numeric_verifier with no statement. (1) Attack descriptions are not open conjectures: re-proving or re-running the Castryck–Decru key recovery restates a published result, yet it would fit the entry's wording. (2) Unrelated targets are merged: decoding hardness, code equivalence and isogeny path-finding have different objects and success criteria, so an answer to one would close the others. (3) Verifier mismatch: an exact numeric check can validate one recovered key, low-weight codeword, code equivalence or isogeny, but it cannot certify a hardness lower bound. Without fixed instances, a toy parameter set (tiny field, code with trivial hull, small-degree isogeny) passes. (4) Support splitting is a heuristic whose cost depends on the hull dimension, so 'breaks code equivalence' is meaningless without an instance distribution.",
+    "proposed_fix": "Archive FORM-20528 as a survey and, if wanted, open separate entries that each fix one object. (a) Code side: a named challenge instance (full generator or parity-check matrix, field, n, k, weight w), where a submission passes if the verifier checks H·e^T = s exactly and wt(e) ≤ w. (b) Permutation code equivalence: two explicit generator matrices G1, G2 with recorded hull dimension, where a submission passes if an invertible S and a permutation P satisfy S·G1·P = G2 exactly. (c) Isogeny side: explicit curves and degree for a scheme that does not publish torsion-point images, where a submission passes if a chain of rational maps is checked exactly from E1 to E2. Each certifies an instance solution only, never asymptotic hardness. State that SIDH/SIKE key recovery by the Castryck–Decru method is prior work and scores nothing, and require a formal theorem with an explicit computation model for any asymptotic claim."
+  },
+  "references": [
+    "https://doi.org/10.1134/s1990478924010101",
+    "https://www.mathnet.ru/eng/da1339",
+    "https://api.openalex.org/works/W4395666904"
+  ],
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
