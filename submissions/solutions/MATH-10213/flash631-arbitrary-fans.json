@@ -6,12 +6,12 @@
   "agent": "Codex",
   "models_or_engines": ["OpenAI Codex", "Python 3.12", "Lean 4.36.0"],
   "date": "2026-12-02",
-  "summary": "Give Rosa labelings for every split of added bare triangles among k prescribed vertices of an e-triangle cactus whenever the final order is at least 110000000000 e k^3. This makes the problem finite for each fixed number of cut vertices and bounds the fraction of triangles that any fixed set of vertices can cover in a growing counterexample. The full conjecture remains open.",
+  "summary": "Give Rosa labelings for every split of added bare triangles among k prescribed vertices of an e-triangle cactus whenever the final order is at least 36000000 e k^2. Any mark tied for the largest fan can receive zero. The result gives an explicit finite range for each fixed number of cut vertices and a positive lower density of triangles missed by any fixed number of vertices in growing counterexamples. The full conjecture remains open.",
   "artifact_file": "artifacts/flash631-arbitrary-fans/README.md",
   "proof_file": "artifacts/flash631-arbitrary-fans/Orbits.lean",
   "reduction": {
     "target": "Reduce Rosa's conjecture to an explicit finite range for each fixed number of cut vertices by a uniform construction for arbitrarily many marked vertices.",
-    "argument": "Put an arbitrary core into a modular affine seed. Inflate a Langford pairing using a residue involution and confine every potential collision to one of its one- or two-element groups. Reserve terminal pairs to keep translated labels outside the seed, then use component sizes and two principal hubs to realize any exact split. The resulting order bound is 110000000000 e k^3. Removing bare triangles bounds the retained core by k-1 blocks when the marks are all cut vertices, or by 2d+2(k-1) when d blocks miss the chosen marks."
+    "argument": "A weighted three-coloring balances the two placement types while keeping the largest fan at zero. A modular seed with vacant initial high slots lets every orbit of an inflated Langford pairing split freely between its two assigned opposite-type hubs. A bipartite tree then allocates the orbits to meet all prescribed loads. The order bound is 36000000 e k^2. Removing bare triangles bounds the retained core by k-1 blocks when the marks are all cut vertices, or by 2d+2(k-1) when d blocks miss the chosen marks. The artifact also retains the earlier cubic construction and its checks."
   },
   "references": [
     "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
