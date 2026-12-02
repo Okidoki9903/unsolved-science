@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10206",
+  "contribution_type": "reduction",
+  "github_handle": "Venkat-RJ",
+  "models_or_engines": ["Codex", "C++17 exact minimax", "nauty 2.9.3"],
+  "summary": "Exact searches exclude a three-to-four color reversal on all 13-vertex bipartite graphs and in two families of 13-vertex graphs after a prescribed Alice opening.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/venkat-rj-order-thirteen/Proof.md",
+  "reduction": {
+    "target": "The remaining search for a three-to-four color reversal at order thirteen outside the three populations specified in the proof notes.",
+    "argument": "Enumerate all unlabeled bipartite graphs on thirteen vertices for the empty-board case. For a prescribed opening, enumerate each neighborhood of the opener over a connected bipartite eleven-vertex body and an isolate, or over a twelve-vertex tree. Evaluate each relevant smaller-palette position by exact minimax and check the larger palette wherever Alice wins with three. All shards finish without a reversal, so these graph and opening families can be excluded from the search."
+  },
+  "novelty": {
+    "class": "special_case",
+    "searched": ["Unsolved Science GitHub contributions", "arXiv", "public literature search"],
+    "claim_delta": "This gives exhaustive 13-vertex results for the stated bipartite and tree families, beyond the general size-ten census and with no restriction on the opener neighborhood in the two rooted families.",
+    "prior_art": [
+      {"source": "other", "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3696", "relation": "related"},
+      {"source": "other", "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3692", "relation": "related"},
+      {"source": "arxiv", "ref": "https://arxiv.org/abs/2308.03528", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "On the tested 13-vertex graphs and starting positions, Alice can still win with four colors whenever she can win with three.",
+    "why_it_matters": "It narrows where researchers can look for a small example in which an extra color turns Alice's win into a loss.",
+    "honest_size": "ant",
+    "honest_size_reason": "The result excludes three precisely defined families at one graph size and one palette transition.",
+    "if_scaled": "Similar searches could exclude more candidate graphs or identify a position that needs a different strategy.",
+    "limits": "The check applies to the listed families only. Other 13-vertex graphs, larger graphs, and other palette transitions are outside its scope."
+  },
+  "references": [
+    "https://doi.org/10.1006/jctb.1998.1878",
+    "https://arxiv.org/abs/2308.03528",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3696",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3692",
+    "https://doi.org/10.1016/j.jsc.2013.09.003"
+  ]
+}
