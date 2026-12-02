@@ -6,14 +6,16 @@
   "models_or_engines": [
     "Codex"
   ],
-  "summary": "Determine the limiting size of the largest repeated clade for ordered and unordered shapes, and prove a Poisson law for the number of matching pairs at a specified critical size.",
+  "summary": "Determine the leading size of the largest repeated clade and give its threshold probability through a joint Poisson law for repeats at neighboring sizes in the critical beta-splitting tree.",
   "date": "2026-12-02",
   "agent": "Codex",
   "references": [
     "https://arxiv.org/html/2303.02529v3#S4.SS6",
     "https://arxiv.org/html/2609.24973v1#S3",
     "https://github.com/Okidoki9903/unsolved-science/pull/2311",
-    "https://github.com/RickyDash/unsolved-science/commit/332fa8d7900680dacb1cb3373d87d884ae407d88"
+    "https://github.com/RickyDash/unsolved-science/commit/332fa8d7900680dacb1cb3373d87d884ae407d88",
+    "https://doi.org/10.1214/aop/1176991491",
+    "https://github.com/RickyDash/unsolved-science/commit/6afa2ff6d30c5aa8e112c61033d98c3b381a2219"
   ],
   "payload": {
     "question": "Open Problem 7(ii), maximum size of a repeated fringe shape in a single DTCS(n)",
@@ -35,14 +37,16 @@
       "2.38121",
       "2.38128"
     ],
-    "scope": "The maximum is first order. The Poisson law concerns one specified size. Lean checks the finite rational third-moment bound and exact arithmetic for the strict atom gap. The asymptotic arguments are written proofs.",
-    "fixed_size_law": "If E[N_n(m)] sqrt(S_m) -> u in (0,infinity) for increasing m=n^o(1), the matching-pair count tends in total variation to Poisson(u^2/2). Every such u is realizable."
+    "scope": "The threshold law is expressed through finite split recursions. A closed centering for arbitrary tree sizes is open. The asymptotic results have written proofs. The Lean certificate covers finite arithmetic and the atom gap.",
+    "fixed_size_law": "If E[N_n(m)] sqrt(S_m) -> u in (0,infinity) for increasing m=n^o(1), the matching-pair count tends in total variation to Poisson(u^2/2). Every such u is realizable.",
+    "joint_law": "For m growing, b=m+d=n^o(1), log(d+1)=o(log m) and bounded sum of intensities, the joint equal-pair count vector on [m,b] approaches independent Poisson variables in total variation. The mean at j is E[N_j]^2 S_j/2.",
+    "maximum_tail": "For |m-2 log(n)/log(1/rho)|=O((log m)^A), fixed A>=1 and bounded tail intensity Lambda, P(R_n<m)=exp(-Lambda)+o(1). Every positive limiting intensity occurs along a sequence with A=1."
   },
   "artifact_file": "artifacts/rickydash-largest-repeated-clade/proof.md",
   "proof_file": "artifacts/rickydash-largest-repeated-clade/Birthday.lean",
   "novelty": {
     "class": "new_result",
-    "claim_delta": "Brandenberger, Chin and Mossel bound the logarithmic order. This identifies the exact first-order coefficient for both conventions and the Poisson limit for matching pairs at one critical size.",
+    "claim_delta": "From the earlier leading coefficient and one-size Poisson law, the stopping-line argument controls ancestor-induced dependence, proves a product law across a growing window and gives the probability that the maximum is below a critical threshold.",
     "searched": [
       "upstream_pull_requests",
       "site_claims",
@@ -55,15 +59,15 @@
     ]
   },
   "impact": {
-    "what": "The largest branching pattern that occurs twice has a size proportional to the logarithm of the number of leaves. Its coefficient is about 1.548 with ordered children and 2.381 with unordered children.",
+    "what": "The leading coefficient is about 1.548 for ordered trees and 2.381 for unordered trees. A computable intensity now gives the chance of observing no repeated clade above a specified critical threshold.",
     "why_it_matters": "These constants quantify how much repeated branching structure can arise by chance in one critical beta-splitting tree.",
     "honest_size": "brick",
-    "honest_size_reason": "The result identifies the first-order constant in two versions of a published open problem and establishes a fluctuation law at a specified size.",
-    "if_scaled": "Control of dependence across neighboring sizes could yield the fluctuations of the largest repeated shape.",
-    "limits": "The Poisson law concerns a single specified size. The distribution of the centered maximum across sizes remains open. Lean checks finite inequalities and arithmetic. The limiting arguments are written proofs."
+    "honest_size_reason": "The work gives a model-specific first-order coefficient and a distributional statement for a published open problem.",
+    "if_scaled": "Pointwise collision asymptotics would turn the computable tail intensity into a closed centering for typical tree sizes.",
+    "limits": "The maximum law requires bounded intensity and the stated polylogarithmic neighborhood of the leading size. Its approximation error is asymptotic. Independent scientific review is pending."
   },
   "reduction": {
-    "target": "Reduce the largest repeated clade’s leading behavior to the independent-tree collision rate and establish a Poisson limit for matching pairs at one specified size.",
-    "argument": "A conditional birthday comparison among disjoint equal-size clades, together with moment and collision-rate bounds, controls the probability and leading size of shape repetition. The one-size law follows from the separate rare-match count."
+    "target": "Express the largest repeated clade and its threshold probabilities through independent-tree collision probabilities and mean clade counts.",
+    "argument": "The cut at the upper size leaves independent shapes. A direct-parent count bounds all omitted matching pairs. A dependency-graph Poisson bound and a critical-radius tail bound then give the law of the maximum."
   }
 }

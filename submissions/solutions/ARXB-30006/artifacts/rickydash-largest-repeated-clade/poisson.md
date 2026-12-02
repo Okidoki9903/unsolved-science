@@ -44,4 +44,4 @@ cmp replay-poisson.json poisson-checks.json
 
 Alongside the exact product certificate, the script checks 26 factorial moments by two independent enumerations and the count change under all 17,576 individual leaf deletions of all ordered trees through nine leaves. The Lean command in the companion proof checks the finite certificate as well.
 
-Two matching larger shapes contain matching descendant shapes. The laws at different clade sizes in one tree can therefore be dependent. The fixed-size result does not determine the law of the largest repeat after centering.
+Two matching larger shapes contain matching descendant shapes. The laws at different clade sizes in one tree can therefore be dependent. The extension in this PR removes nested clades at a common cut, bounds the repeats it can lose, and derives a maximum threshold law under its stated conditions. [Joint law and exact checks](./windows.md)
