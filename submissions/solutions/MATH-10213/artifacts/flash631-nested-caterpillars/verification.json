@@ -2,7 +2,7 @@
   "baseCommit": "9d2a5c4e874b39db9b03ed65fd520c98561177db",
   "logicalProcessors": 1,
   "evidenceSource": "Git-index file bytes",
-  "relativeLinksChecked": 157,
+  "relativeLinksChecked": 185,
   "python": {
     "version": "3.12.14",
     "command": "python -I -B check.py",
@@ -2246,20 +2246,32 @@
     "NEAR2.md": "738c7d45eda840946ce762c50a2d7af10f2ce876d6b1fed27abe3fa572fe5fce",
     "NestedBounds.lean": "9baced370ce98e741ee9a11d968699e2ddec040fb137345cab41686afe84e353",
     "ONE.md": "7c5d8eeb385e71c65e1ab6b1224ec43874e6dd3dd71c1d1b4362c20115001bd7",
-    "README.md": "6cd09f8c5324da4de9848352b6eabeaf3e5a5d19769d32d248aa4aa31eec4296",
+    "README.md": "c39ce355121bcde7917fc816f2adc51767f3a9b820480677e6cb4f5c1117bfd6",
     "ZERO-THREE.md": "e9b5b368a1c1ee3f1adadb8718209121e2dad83adf8157715f322c8a277dc747",
+    "alternating/ALTERNATING-DAVIES.md": "845dd190d656c789b4c5b7f1dcbc1277497172a48e0750bb8fcc9da9b48be713",
     "alternating/ALTERNATING-HOOKED.md": "1cae3ddef08668233bc629f4585804b586b82d6396912396bee22317189aed1a",
     "alternating/ALTERNATING-JOINTS.md": "7adb972a49cda6fbec4f032e55a09163f4232f1a4a66548c306be981da6a3e58",
+    "alternating/ALTERNATING-REPEAT.md": "3c5c1dae44e30e2c0d2f22156b0c6da8bfc0a999793a4794b1aa9e22fa8d6304",
     "alternating/ALTERNATING-ZERO.md": "2338b4cb8372009392a37e695dfe78cb22a6ce8298de0fbcb4ab7cf6e9dfbfa1",
+    "alternating/END-LOAD-THREE.md": "e1010e6fed71303767f5f261d4ead4ddebda280ceb72ed806919a243f1d988fd",
     "alternating/INTERNAL-PARITY-THREE.md": "ec6249cf2d9b8f3f092df3195fa699a20ad357ef5054182525cf9c35f4cce58b",
+    "alternating/SINGLE-JOINT-THREE.md": "3bf9eff454bd490f4f54065a626891204d06fbf1f04aa0edfb6f58e92ad3ea50",
+    "alternating/alternating_davies.py": "c6f258c42ee985ff89181702de5761dcf2254cb4efbb795b126c48b9b7be41aa",
     "alternating/alternating_hooked.py": "81ad6c1df94a9db685da48ea523a46dc45e4b118a75b5e1a732c20680adc8430",
     "alternating/alternating_hooked_small.json": "f4e78a9d1a9374674339559d031c64f5ceaaf4fbad8af08d3777ebeb0e26afaa",
     "alternating/alternating_joints.py": "160d0c256247e7304a54492661bd4808d1823bec12a4fae06c7135fe7def3bc8",
     "alternating/alternating_joints_small.json": "1d487dd010520cba9290560b02993684e24751302cf13221d068afd673122dcf",
+    "alternating/alternating_repeat.py": "abce5f17cd515b7ae265f23e3619594b8ba6da6c27b58ecc29e6bf378a00fa9f",
     "alternating/alternating_zero.py": "fce43160a5e2880e23e5c685e193959a9e31b415b8cdf08d8c2cf37e47ceab06",
     "alternating/alternating_zero_small.json": "c389b0b4eee7f3c325d759b83d47c47dfac268027e8d95a910f838d44f44d46f",
+    "alternating/edge_caps_proof.py": "d08adfc4df31b1cb40117fcdf98cb203c54658458ada332ad9c6023d8b6b2895",
+    "alternating/end_load3.py": "df4f9fb65fecc607904e1ef30687c9008f71e57cb22b23ca55cd9c3a08cc8d58",
+    "alternating/end_load3_proof.py": "eec55e86f6d6bf7ba3096a09f7d321ff8ac8043cde3d1165a11b66d0bfcf19bb",
+    "alternating/inside_caps_proof.py": "89718719d81046318c032a25510e32fc38bf6b4a8741d0a2467f44f3d29e07da",
     "alternating/parity3.py": "70acd636e0117f44b52b79576733318387c61ea7315a6a9572f27946886ee0e0",
     "alternating/parity3_exception.py": "1ff17fcc8431f604767483f6bcecee588fbf984c44dbea275b9f9cda89f0af9d",
+    "alternating/single_joint3.py": "a56b17782d4a34a4beb7e33738ef6efdb3525aac0a07023a5253baa6595e8ecd",
+    "alternating/single_joint3_small.json": "dc7ada8f64ecbd3fb4029acf245691e4407c181d138ea63586a236250717111e",
     "branching/ALL.md": "2f3c368c92d7fb033235b92d8a49241b98148175cb7808eeaee6dc9c968caab2",
     "branching/TWO-SITES.md": "7d28f3ea8aa3c8d99ae1e596701afb7796fcc8e6023ef3e095c44295ad483ae6",
     "branching/ZERO.md": "7f934616f55a5ad87d492641299974db9e540c8dcd2ec16bce41cb2e49910bcd",
@@ -2276,12 +2288,15 @@
     "density/HILTON-WORDS.md": "c60b8b2e926596b22b6224c6b2371b02b1948351a84ad0fc8446ea86c70571f2",
     "density/O-THREE-DENSITY.md": "d38e032153a17ab27662ce1ed4e4583fa00d5d3bc222216156927d56431c134a",
     "density/OKEEFE-TWO.md": "103efca9356afbf94ce2d07a2b86ea65f7c0773642cd4d05c5f7e53b9e900165",
-    "density/README.md": "c2bd5af2e7b4e5541577f6e57cdf269ce5a747d460454402b521f0f70ec58c55",
+    "density/ORDINARY-DENSITY-ONE.md": "4b424d7c762076115384f9c72e362c89817dac0c7c38615e783c4c72d5ab3bb6",
+    "density/README.md": "0cd2f4a6af20449aa867d816bb69604580cdb785e47c044b305f059729d148d1",
     "density/density2.py": "19f359facc428d5f7df85df7b1f89c0b789eb227eef592102d1b3d509e0592ee",
     "density/okee2.py": "4a0d6a8e20bdde45caf795e501b0e4eb7d26182e4d15a06c59090729a064f3bb",
     "density/ookeefe_density.py": "8b931450b0f55656f4707f648a15f5da0e0f941a9a00891224280f49a22dfe56",
+    "density/ordinary_density_one.py": "6fdf6cb76c231a122d64246ac11e048e089b131ee254f44e015faa73920d59f4",
     "density/path_density.py": "d84703426381e0fc87513c4cdde423b29cdd163034d669a0b4cd667e9c5acf4d",
     "density/words2.py": "4b9fc9c8aaf5ca14f4ee80b95f6e50747183d3345a3f39c7d4f57806a93300fa",
+    "flash631-nested-caterpillars.json": "ff8c6a01ce1216e8a54f49ef8cc21f3b03d11381624e34151dab089e6eefc578",
     "joints/ORDINARY.md": "687ccc78139e42a3ab281600cd6412655cce823855a48fea52b66c350db9aebc",
     "joints/SPARSE-TWO.md": "5c8f3cf181a7ce648c9f68a40b5ce879d5ea53260e2b1caaa584d3a1a46e828d",
     "joints/THREE-JOINT-ORDINARY.md": "dc81da92134f336e59eefbeb7b4c704b1be7ba6d38284b9c19d603a6332c6913",
@@ -2343,8 +2358,7 @@
     "pure/TWO.md": "6c0f9a39d7c8544384b4c5d86a070965bf5c9f011ccc78e521c4b811f18a2ff7",
     "pure/ZERO.md": "5788859ff34341c5d12e9608eb96a867242e2f870cc6c6a15449da198cf6d384",
     "pure/check.py": "db064c8404e0d6170667d427731641dbbc0f9761be5950f3bcd4081e692cd56a",
-    "small.json": "e7e13e40439203e81ddc63ff0583d06f62e865c6b48d283f66b3414ee8e1d6f9",
-    "flash631-nested-caterpillars.json": "882314d402f0633520b6a6bbb4cafc3d4b9e60a07a81dab69b79fe9bc816fd5f"
+    "small.json": "e7e13e40439203e81ddc63ff0583d06f62e865c6b48d283f66b3414ee8e1d6f9"
   },
   "jointIntegerArithmetic": {
     "command": "python -I -B joints/prove_tail3.py",
@@ -2773,6 +2787,58 @@
       "method": "Burnside count over identity and reflection",
       "distinctSiteCases": 1716,
       "repeatedSiteCases": 650
+    }
+  },
+  "singleJointAndOrdinaryDensityReplays": {
+    "baseCommit": "4768cf43df80f4d276e926fc8be59ebf895815df",
+    "evidenceSource": "Git-index archive for the eight research replays and file hashes. Official validator ran on the identical checkout.",
+    "logicalProcessors": 1,
+    "runs": [
+      {
+        "command": "python -I -B alternating/alternating_repeat.py",
+        "seconds": 4.509,
+        "result": "exhaustive {0: 1501, 1: 1095, 2: 613, 3: 330} covered under few-joint bound 2599\r\nlarger {0: 224, 1: 309, 3: 19, 2: 4, 'early collision': 4} typical-tail controls 4\r\nbalanced controls {1: 85, 0: 31}"
+      },
+      {
+        "command": "python -I -B alternating/alternating_davies.py",
+        "seconds": 2.063,
+        "result": "exhaustive {0: 3271, 1: 77, 2: 173, 'two collisions': 18}\r\nlarge {0: 383, 2: 18, 1: 71, 'two collisions': 32}"
+      },
+      {
+        "command": "python -I -B density/ordinary_density_one.py",
+        "seconds": 7.511,
+        "result": "small {(False, True): 1310, (True, True): 654, (False, False): 725, (True, False): 1663} large {(True, True): 128, (True, False): 200, (False, True): 145, (False, False): 39} balanced controls 128\r\ndirect finite distributions agree"
+      },
+      {
+        "command": "python -I -B alternating/end_load3.py",
+        "seconds": 7.543,
+        "result": "7938 distinct endpoint (order, load) pairs, all vertex and edge labels, complete hooked pairs, exact runs"
+      },
+      {
+        "command": "python -I -B alternating/end_load3_proof.py",
+        "seconds": 0.817,
+        "result": "right 21 UNSAT\r\nleft 21 UNSAT\r\nconnector 21 UNSAT\r\nmajority 21 UNSAT\r\n84 universal label-separation queries UNSAT"
+      },
+      {
+        "command": "python -I -B alternating/edge_caps_proof.py",
+        "seconds": 0.495,
+        "result": "odd 10 UNSAT\r\neven 12 UNSAT"
+      },
+      {
+        "command": "python -I -B alternating/single_joint3.py",
+        "seconds": 6.083,
+        "result": "14540 single-joint order, position and load triples checked up to reversal"
+      },
+      {
+        "command": "python -I -B alternating/inside_caps_proof.py",
+        "seconds": 2.91,
+        "result": "0 0 unsat\r\n0 1 unsat\r\n1 0 unsat\r\n1 1 unsat"
+      }
+    ],
+    "officialValidator": {
+      "command": "python -B tools/unsolved.py check submissions/solutions/MATH-10213/flash631-nested-caterpillars.json",
+      "seconds": 271.508,
+      "result": "[PASS] submissions/solutions/MATH-10213/flash631-nested-caterpillars.json (reduction)\r\n   ! Lean proof compiled with exit 0, no sorry, standard axioms only (23 declarations)\r\n   ~ needs human review: Lean proof has no lexical overlap with MATH-10213's catalog text (catalog lacks formal_statement): reviewer must verify the theorem matches the problem\r\n   ~ needs human review: Lean proof: maintainer confirms the theorem statement faithfully formalizes MATH-10213 (a clean proof of a weaker statement is not a solution)\r\n   ~ needs human review: reduction contributions are reviewed by a maintainer (schema + catalog checked automatically)"
     }
   }
 }
