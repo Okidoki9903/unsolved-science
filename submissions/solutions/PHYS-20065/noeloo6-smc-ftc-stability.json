@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20065",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Resolves all three open problems in Zenteno-Torres, Cieslak, Davila & Henry (2021, Automation 2(1):1-30): (1) Problem (ii) Eq. (93) anti-windup STA/GSTA (literal sign-error blow-up, 3-solution algebraic-loop ill-posedness vs. small-gain uniqueness, common Moreno-Osorio quadratic Lyapunov function with exact det Q(mu)=mu*(2*mu_bar-mu) proving uniform finite-time convergence for time-varying gamma(t) in [gamma_min,1], and mixed finite-time/exponential decay for anti-windup GSTA); (2) Problem (i) discontinuous faults (continuous-law sliding loss, dwell-time recovery, hybrid discontinuous-injection reaching); (3) Problem (iii) separation principle (explicit finite-time escape before observer convergence and constructive linear-growth Gronwall restoration).",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-smc-ftc-stability/README.md",
+  "proof_file": "artifacts/noeloo6-smc-ftc-stability/SlidingModeFTC.lean",
+  "paper": "artifacts/noeloo6-smc-ftc-stability/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/PHYS-20065/smc-ftc-stability"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "mathlib",
+      "arxiv",
+      "openalex",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Proves a common time-independent Moreno-Osorio quadratic Lyapunov function with exact determinant identity det Q(mu) = mu*(2*mu_bar - mu) resolving finite-time stability of time-varying anti-windup STA and GSTA (Eqs. 56-57, 93), exposes a literal sign blow-up and three-solution algebraic-loop ill-posedness in Eq. (93), proves step-fault sliding loss plus dwell-time/hybrid recovery, and settles the observer-SMC separation principle via an explicit finite-time escape counterexample and a linear-growth Gronwall restoration theorem.",
+    "prior_art": [
+      {
+        "source": "openalex",
+        "ref": "10.3390/automation2010001",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "Moreno & Osorio (2012), IEEE Trans. Autom. Control 57(4):1035-1040",
+        "relation": "weaker"
+      },
+      {
+        "source": "other",
+        "ref": "Seeber & Horn (2019), IEEE Control Syst. Lett. 3(3):715-720",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Proves finite-time stability of anti-windup super-twisting controllers with time-varying weights, finds a sign error and multi-root bug in Eq. (93), shows continuous laws lose sliding on step faults, and gives both a blow-up example and a linear-growth separation bound.",
+    "why_it_matters": "Control engineers designing fault-tolerant systems for aircraft, ships, and robots gain explicit gain rules, a common Lyapunov proof for time-varying anti-windup weights, and clear safety bounds against saturation windup and observer transients.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves all three open problems posed in Zenteno-Torres et al. (2021) for the canonical scalar channel with machine-checked Lean 4 proofs and exact counterexamples.",
+    "if_scaled": "If extended to coupled non-diagonal multivariable MIMO systems and Filippov differential inclusions, these Lyapunov and Gronwall bounds could help certify active sliding-mode fault-tolerant controllers in safety-critical aerospace and robotic hardware.",
+    "limits": "Formalizes classical non-crossing trajectory intervals rather than set-valued Filippov inclusions, requires a positive weight floor gamma_min > 0 and bounded perturbation rate L < gamma_min*k2, and treats the decoupled scalar channel rather than coupled MIMO invariant zeros."
+  }
+}
