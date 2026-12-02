@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30154",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Resolves both positive-density Lieb-Thirring open questions (Questions A and B) posed in Rupert L. Frank's survey (arXiv:2007.09326, Section 'Lieb-Thirring inequalities at positive density', lines 1093-1109; catalog ID ARXM-30154). (1) Theorem 1 proves a matrix-valued 1D positive-density Lieb-Thirring inequality at gamma = 3/2 with arbitrary constant diagonal background M_0 (mixing open channels m_j < mu and closed channels m_j >= mu) with exact semiclassical constant 3/16, via pointwise positive-part truncation, smooth adiabatic cutoff, Bremmer/Liouville-Green reflection vanishing R_L -> 0 (Lemma 4.1), Laptev-Weidl (2000), and a Dyson-series + Besov-Duhamel trace-norm transfer (Lemma 4.2), plus the exact scalar positive-density Buslaev-Faddeev identity. (2) Theorem 2 (affirmative resolution of Question A) proves L'_{gamma,d} = L^{cl}_{gamma,d} for ALL dimensions d >= 1 and ALL gamma >= 3/2 on L^infty_c(R^d) by alternating positive-density Aizenman-Lieb lifting with dimensional induction d-1 -> d at gamma = 3/2 (transverse Galerkin projection P_K, Theorem 1, Rayleigh-Ritz interlacing, and Lemma 4.2). (3) Theorem 3 (affirmative resolution of Question B & exact 1D threshold) proves the 1D inequality holds WITHOUT any logarithmic correction for all gamma > 1 (using a rigorous coupling-constant equivalence to FLLS 2013, uniform Holder bound on the integrated log kernel, convex splitting, and an exact unwrapped Prufer-average spectral shift bound -xi_W(k^2) <= (1/(pi k)) int |W|), and derives the exact Lindhard ratio chi_{gamma,1}(2*sqrt(mu))/chi_{gamma,1}(0) = 1/(2(gamma-1)), establishing gamma = 3/2 as the exact 1D semiclassicality threshold. Includes standalone stdlib-only verifier.",
+  "date": "2026-12-01",
+  "references": [
+    "https://arxiv.org/abs/2007.09326",
+    "https://arxiv.org/abs/1108.4246",
+    "https://arxiv.org/abs/1402.0763"
+  ],
+  "artifact_file": "artifacts/s66lem-frank-positive-density-lt/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-frank-positive-density-lt/Solution.lean",
+  "orcid": "0009-0007-1952-2772"
+}
