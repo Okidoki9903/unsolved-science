@@ -125,7 +125,7 @@ def main():
             for a in sorted(targets):
                 runs = sorted(hits.get((l, a), set()))
                 details.append(dict(study=study, level=l, accession=a, updated=int(a in forms['updated']),
-                               previous=int(a in forms['previous']), n_runs=len(runs), runs=','.join(runs)))
+                               previous=int(a in forms['previous']), n_runs=len(runs), runs=','.join(runs) or '-'))
             strict_names = {a for a in forms['updated'] if hits.get((l, a))}
             counts.append(dict(study=study, level=l, notebook_groups=len(notebook[l]),
                                updated_targets=len(strict_names), difference=len(notebook[l])-len(strict_names)))
@@ -143,8 +143,8 @@ def main():
     for recipe, k in itertools.product(forms, [1,2,3]):
         first, second = (matched[s, recipe, k] for s in STUDIES)
         overlap.append(dict(recipe=recipe, min_runs=k, shared=len(first & second),
-            only_PXD001819=','.join(sorted(first - second)), only_PXD002099=','.join(sorted(second - first)),
-            neither=','.join(sorted(forms[recipe] - first - second))))
+            only_PXD001819=','.join(sorted(first - second)) or '-', only_PXD002099=','.join(sorted(second - first)) or '-',
+            neither=','.join(sorted(forms[recipe] - first - second)) or '-'))
     args.out.mkdir(parents=True, exist_ok=True)
     for name, rows, keys in [
         ('inputs', inputs_used, 'study feature_rows decoy_rows nonpositive_or_nonfinite runs notebook_token notebook_union updated_union previous_union'),
