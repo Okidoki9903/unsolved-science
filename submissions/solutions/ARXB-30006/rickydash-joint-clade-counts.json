@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "For Open Problem 9, derive the exact finite joint generating function, a computable covariance matrix, and a joint central limit theorem for the entire count profile in unweighted ℓ². A certified example gives strictly negative limiting correlation between two-tip and three-tip clade counts.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/rickydash-joint-clade-counts/repro.json",
+  "proof_file": "artifacts/rickydash-joint-clade-counts/JointCounts.lean",
+  "reduction": {
+    "target": "Aldous and Janson, arXiv:2303.02529v3, section 4.8, Open Problem 9 on the joint distribution, covariances and central limit theorems of size counts in DTCS(n).",
+    "argument": "Root-split martingale increments have logarithmically bounded total magnitude by occupation monotonicity and a harmonic mass identity. Uniform dyadic exit bounds control covariance tails and the predictable bracket. Finite projections converge and the Hilbert-space tail vanishes uniformly. Trace-norm covariance convergence, all bounded-weight scalar CLTs, and the constant-weight degeneracy criterion follow. Arb enclosures through 65,536 terms plus an analytic tail certify limiting two/three-tip correlation between -0.306 and -0.238."
+  },
+  "references": [
+    "https://arxiv.org/abs/2303.02529v3",
+    "https://arxiv.org/abs/2505.24821v3",
+    "https://arxiv.org/abs/2412.09655",
+    "https://arxiv.org/abs/2611.00347",
+    "https://galton.uchicago.edu/~lalley/Courses/383/Lindeberg.pdf"
+  ]
+}

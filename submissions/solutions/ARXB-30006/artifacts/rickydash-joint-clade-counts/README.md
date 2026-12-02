@@ -1,0 +1,39 @@
+# How do counts of different clade sizes fluctuate together?
+
+In a critical beta-splitting evolutionary tree, an unusually large number of two-species clades tends to coincide with fewer three-species clades. At 4,098 leaves their model correlation is **−0.276**. In the large-tree limit we rigorously enclose the correlation between **−0.306 and −0.238**. Treating these two counts as independent would discard a genuine feature of the model.
+
+We give a joint Gaussian limit for the entire sequence of clade-size counts, with an explicit covariance formula that works at finite tree sizes and in the limit. Aldous and Janson posed this joint-distribution question as Open Problem 9. Earlier work proved Gaussian limits for individual counts. [Original problem](https://arxiv.org/abs/2303.02529v3) · [Individual-count theorem](https://arxiv.org/abs/2505.24821v3)
+
+| Quantity | At 4,098 leaves | Certified large-tree interval |
+|---|---:|---:|
+| Variance of two-tip count divided by tree size | 0.051617 | (0.051615, 0.053139) |
+| Variance of three-tip count divided by tree size | 0.051269 | (0.051267, 0.052790) |
+| Covariance of those counts divided by tree size | −0.014180 | (−0.015703, −0.012656) |
+| Correlation of those counts | −0.275640 | (−0.306, −0.238) |
+
+Endpoints are rounded outward. The finite tree size matches the molecular mammal sampling used in an accompanying empirical study. Every value on this page concerns random trees drawn from the stated model. [Finite covariance matrix for sizes 2–8](results/finite-example.csv) · [Certified intervals](results/certified-covariances.json)
+
+## What the proof establishes
+
+1. A recursion gives the full finite probability distribution. A separate finite sum gives each covariance directly.
+2. When clade counts are centered at their limiting mean per leaf and divided by the square root of tree size, the infinite vector converges to a Gaussian random element in the unweighted space of square-summable sequences. The full covariance matrices converge in trace norm. The proof controls the counts of all large sizes together.
+3. Every fixed bounded weighting of clade sizes has a scalar Gaussian limit. Its variance is positive unless all sizes have the same weight. Equal weights count the exactly n−1 internal nodes.
+
+At each split we calculate the change in the expected final count profile. These changes form a martingale. The chance that a tagged leaf exits its current range of sizes yields a summable bound on the uncertainty left in the large-size tail. The proof credits the published occupation and monotonicity results it uses. [Derivation and scope](proof.md)
+
+## Verification
+
+- Exact rational joint-profile distributions through 13 leaves reproduce 364 finite covariance entries. An independent calculation uses the probability that a tagged leaf visits each ancestral size.
+- Arb ball arithmetic encloses 65,536 terms of the limiting covariance sum at 128-bit precision. A proved bound controls every omitted term. This certifies the negative sign and the displayed intervals.
+- Lean 4.36 and Mathlib 4.36 check finite summation by parts, a survival-probability bound, and the characterization of deterministic split scores. The full Gaussian convergence argument is given in the written proof.
+- A second run reproduced all three result files byte for byte.
+
+Install the pinned Python packages and run from this directory.
+
+```sh
+python -m pip install -r requirements.txt
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python finite.py replay
+python certify.py replay
+```
+
+With the catalog’s pinned Lean environment, compile JointCounts.lean using the repository’s Lean checker. [Exact enumeration receipt](results/exact-checks.json) · [Lean lemmas](JointCounts.lean)

@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "title": "Joint clade-size count laws and limiting covariances for critical beta-splitting phylogenies",
+  "entrypoint": {
+    "script": "finite.py",
+    "command": "python finite.py replay && python certify.py replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "No stochastic sampling. Finite joint distributions use exact rational arithmetic. The series uses FLINT/Arb certified real balls at 128 bits with an analytic remainder. Lean and Mathlib v4.36.0 check selected lemmas.",
+  "datasets": [
+    {
+      "name": "Published mathematical specification only; the reproduction requires no empirical datasets",
+      "url": "https://arxiv.org/pdf/2303.02529v3",
+      "sha256": "a93a520bc7e7f1579802bfb87ac8888712aadd5906c0980ca15d2efd4fa7735d",
+      "version": "arXiv:2303.02529v3, 2025-04-18",
+      "license": "Creative Commons Attribution 4.0 per the arXiv version"
+    }
+  ],
+  "files": [
+    {
+      "path": "JointCounts.lean",
+      "sha256": "0b475c8942be43e96eb4c39fb30039819dfb3a83d45d82bef51325384f293d1a"
+    },
+    {
+      "path": "README.md",
+      "sha256": "69c1791de721a1c500ab69b38e04413fe39e0280b1b36338ea90c1791909df41"
+    },
+    {
+      "path": "certify.py",
+      "sha256": "6ad10c23824a2772233ae19eaf21ba496491ba39a5fe650381e3938d21ce807f"
+    },
+    {
+      "path": "finite.py",
+      "sha256": "2ea33128e6ac833c78f439ea6a79aefb5ee9e3d6cd3d64b790b30be7f25c6b55"
+    },
+    {
+      "path": "proof.md",
+      "sha256": "9918a94205618baec1bec7c00344c1252c681ab620300e977d251d7c17624870"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "b068c8d8ff79d7edd351cd30be7338b14f9730f125d844e5a0e515ee03be3240"
+    },
+    {
+      "path": "results/certified-covariances.json",
+      "sha256": "2316920a7b617b126ee83ff83598c7490c0100c8924555e014a5552f21879c3b"
+    },
+    {
+      "path": "results/exact-checks.json",
+      "sha256": "d71c8efec5c2de2f09032bb2f8b47b3cbf82dad09b53620c8793f86705c5d951"
+    },
+    {
+      "path": "results/finite-example.csv",
+      "sha256": "4146a8b9913f524d57f847a45b9e552a67476e03d9c5c2aa3168f3f2244c642f"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Largest exhaustively enumerated joint-profile tree",
+      "value": 13,
+      "output_file": "results/exact-checks.json"
+    },
+    {
+      "metric": "Exact rational covariance identities compared",
+      "value": 364,
+      "output_file": "results/exact-checks.json"
+    },
+    {
+      "metric": "Certified covariance series cutoff",
+      "value": 65536,
+      "output_file": "results/certified-covariances.json"
+    },
+    {
+      "metric": "Two/three-tip count correlation in a 4098-leaf model tree",
+      "value": -0.2756404518415984,
+      "output_file": "results/exact-checks.json"
+    }
+  ]
+}
