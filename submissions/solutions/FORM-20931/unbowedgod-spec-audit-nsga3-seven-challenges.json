@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20931",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": ["claude-opus-5-5", "Lean 4.36.0"],
+  "agent": "Claude Code",
+  "summary": "Source-verified audit of Ali, IJSE 3(2):1-13 (2026). The paper makes 'no claim to original experimental results' and states no theorem, conjecture or numerical target; its Section 7 lists seven engineering challenges, none decidable by exact_numeric_verifier. Lean witnesses show that three statements a verifier might adopt are false or ambiguous, and that non-domination alone does not certify a Pareto-front report.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-spec-audit-nsga3-seven-challenges/Witnesses.lean",
+  "proof_file": "artifacts/unbowedgod-spec-audit-nsga3-seven-challenges/Witnesses.lean",
+  "spec_issue": {
+    "loophole": "The full 13-page PDF (SHA-256 314cfc4a7ac71e1cda4ebd1d39479888ce3805ac24a8a98ad34113d3ef3926f3) contains no theorem, lemma, conjecture, dataset or benchmark; a text search for theorem, lemma, proposition and conjecture returns nothing. Section 7 lists: 7.1 dynamic rescheduling, 7.2 duration uncertainty, 7.3 energy-model accuracy, 7.4 carbon as a fourth objective, 7.5 multi-tenant fairness, 7.6 explainability, 7.7 benchmarking infrastructure. The paper itself calls 7.1 'an open empirical question' and 7.7 'a social-scientific challenge as much as a technical one'. So any exact computation about Pareto fronts could be filed as a 'solution'. Concrete traps, with Lean witnesses: (W1) Section 1's 'No single schedule simultaneously minimizes all three' is false in the Section 3 model: with one task and a VM that is faster, cheaper and more efficient, the front is a single ideal point. (W2) Section 3.3's 'each reference point acts as an attractor for at least one population member' does not follow from nearest-reference association: four mutually non-dominated points can leave a reference direction empty, so structural coverage cannot be assumed. (W3) Section 7.2's 'worst-case or expected' robustness goals can select opposite schedules. (W4) Section 7.1's 'faster than cold-start' has no answer without an instance distribution and a metric, since either start can win. (W5) A report that omits trade-offs can consist entirely of non-dominated points, so a checker that tests only non-domination accepts an incomplete front.",
+    "proposed_fix": "Withdraw tier1_formal / exact_numeric_verifier for the paper as a whole, keep it as background, and admit only separately stated problems. (A) Empirical (7.1): fix a versioned workflow instance set with its generator seed, arrival trace, objective definitions, a reference point and a wall-clock or evaluation budget; compare warm-started and cold-started NSGA-III with identical code, at least 30 paired seeds, hypervolume and IGD+ against a published reference front, and report the paired difference with a confidence interval. Reject runs that tune one arm only, change the budget between arms, or report a single seed. (B) Robustness (7.2): require the objective (expectation, worst case or CVaR at a stated level) to be fixed before results, with the scenario distribution published. (C) Formal: state one proposition over the Section 3 model (DAG, VM set, makespan, cost, energy), for example a finite sampling bound with explicit constants for the front computed from N scenarios versus the true expected front, and require a Lean proof with no hypothesis that the front is nonempty in the interior or that niches are nonempty. (D) Front certificates must prove completeness as well as non-domination: every feasible objective vector is weakly dominated by a reported one, by exhaustive enumeration or a checked lower-bound certificate. (E) 7.3-7.7 need declared data sources (metered power, marginal carbon intensity), fairness metrics and user studies, and belong to empirical tiers."
+  },
+  "references": [
+    "https://doi.org/10.62304/ijse.v3i02.256",
+    "https://globalmainstreamjournal.com/index.php/IJSE/article/view/256/222",
+    "https://api.crossref.org/works/10.62304/ijse.v3i02.256",
+    "https://doi.org/10.1109/TEVC.2013.2281535"
+  ]
+}
