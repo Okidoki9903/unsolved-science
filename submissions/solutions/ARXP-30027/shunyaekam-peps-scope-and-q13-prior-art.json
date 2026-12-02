@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30027",
+  "contribution_type": "spec_audit",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "GPT-6.2 Sol"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "Clarify the PEPS survey scope for Questions 7–8 and record the published VC-dimension bound for the binary MPS classifier in Question 13.",
+  "spec_issue": {
+    "loophole": "The catalog requires an exact proof but supplies no geometry for Questions 7–8. A submitter could cite Theorem 1.1 of OpenAI's September 2026 PEPS manuscript and claim that it answers the torus question in §2.2 of arXiv:1903.09439v2. The manuscript assumes an open square, onsite/nearest-neighbor terms and a full-system gap above a unique ground vector. Simply deleting the torus seam does not preserve uniqueness: on an L×L qubit torus (L≥3), let P_v=|1⟩⟨1| at v and use the translation-invariant horizontal bond term h_(v,v+e_x)=P_(v+e_x)+P_v P_(v+e_x). On the torus H=Σ_v P_v+Σ_v P_v P_(v+e_x); the all-zero vector is the unique ground state and every single excitation has energy one, which is the gap. Remove only the horizontal wrapping terms. Each qubit in the first column can then be chosen freely whenever the other columns are zero, giving at least 2^L ground states. The open-grid theorem's hypotheses fail for this restriction.\n\nThe catalog entry reproduces the survey abstract and gives a generic formal/exact-verification criterion. When the survey is split into numbered tasks, this leaves a specific false-open possibility: Question 13 (§4, p. 19) asks for a capacity bound in terms of bond dimension, and its binary MPS classifier case already has a published answer. Khavari and Rabusseau (NeurIPS 2021), Corollary 6 and its following paragraph, explicitly identify Question 13 and bound the VC dimension of the Stoudenmire–Schwab tensor-train classifier by O(d p r² log p), with p sites/features, local feature dimension at most d, and maximum bond dimension r.",
+    "proposed_fix": "Give Questions 7–8 a separate, graph-explicit criterion: for a fixed translation-invariant, bounded finite-range interaction on the L×L torus with fixed local dimension and a unique ground vector Ω_L separated by a size-independent gap, establish the existence of a normalized PEPS on that torus with D≤C L^c and global phase-adjusted Hilbert-norm error at most L^(-α) for some fixed α>0, or give a counterexample to such a guarantee. The approximant may vary by site, as in the source. An argument via an open square must prove that the reduction preserves the required hypotheses and transfers the stated global error and bond bound. Record OpenAI Theorem 1.1 as a related unrefereed result: on an open L×L square, for arbitrary onsite and nearest-neighbor terms bounded by J, local dimension q, unique ground vector and full gap Δ>0, a normalized same-grid PEPS attains error ≤L^(-1) and maximum edge bond at most C L^c, with C and c depending only on q,J,Δ. The theorem is existential. Keep the torus formulation distinct from this result and from Q9's uniform local-observable criterion.\n\nIn the replacement catalog, attach the NeurIPS result to Question 13 and mark the published binary MPS VC-bound case as established prior work. Pin the classifier as x ↦ sign(⟨W, Φ(x)⟩), where Φ(x) is the tensor product of fixed local feature maps and W has tensor-train ranks at most r. Equation (5), Theorem 2 and Corollary 6 give the bound: parameter count O(d p r²) and factor O(log p) for p ≥ 2. If retaining another variant, specify its hypothesis class, tying assumptions, capacity measure, and target bound, then verify that variant is genuinely open. Carry forward the other survey questions under their own evidence and acceptance criteria."
+  },
+  "references": [
+    "https://arxiv.org/html/1903.09439v2#S2.SS2",
+    "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Polynomial-PEPS-approximation-of-gapped-square-grid-ground-states-September-24-2026/paper.pdf",
+    "https://arxiv.org/abs/2611.17936",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1797",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2914",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3044",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3769",
+    "https://arxiv.org/pdf/1903.09439v2#page=19",
+    "https://proceedings.neurips.cc/paper_files/paper/2021/file/5a9d8bf5b7a4b35f3110dde8673bdda2-Paper.pdf#page=8"
+  ]
+}
