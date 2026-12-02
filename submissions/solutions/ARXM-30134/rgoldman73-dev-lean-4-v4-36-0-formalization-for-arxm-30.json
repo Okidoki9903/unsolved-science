@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30134",
+  "contribution_type": "solution",
+  "github_handle": "rgoldman73-dev",
+  "models_or_engines": [
+    "gemini-4-neon-high",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "antigravity",
+  "summary": "End-to-end Lean 4.36.0 + Mathlib v4.36.0 formalization (935 lines, 158 declarations, zero sorry, standard axioms only) covering three open problems from ARXM-30134 (arXiv:2411.10046): (1) Barát's crumby-coloring relaxation on every finite simple cubic graph (barat_crumby_relaxation)—formally proving the full extremal partition theorem (Δ(G[B]) <= 1, δ(G[R]) >= 1, leaf-domination of all red vertices with deg_R >= 2, degree-2 spine Δ(G[R_{>=2}]) <= 2, and isolated blue support for degree-3 spine switch candidates), superseding the partial 18-declaration Lean check of ARXM-30134/unbowedgod-barat-problem11-cubic-red-paths-28 which left the extremal-coloring argument informal; (2) Tuza-Caro Type-B/Type-A exact structural equivalence (typeB_iff_exists_indep_typeA) and positive-even-degree obstruction (not_hasTypeAOn_of_all_pos_even); and (3) Horák-Rosa general Apex Reduction Theorem (xp_class1_of_apex_colorings) for Extended Petersen graphs for all k >= 1 and n = 4k+1.",
+  "date": "2026-11-30",
+  "supersedes": "ARXM-30134/unbowedgod-barat-problem11-cubic-red-paths-28",
+  "references": [
+    "https://arxiv.org/abs/2411.10046"
+  ],
+  "artifact_file": "artifacts/rgoldman73-dev-lean-4-v4-36-0-formalization-for-arxm-30/SOLUTION.md",
+  "proof_file": "artifacts/rgoldman73-dev-lean-4-v4-36-0-formalization-for-arxm-30/CyclesAndColourings32.lean"
+}
