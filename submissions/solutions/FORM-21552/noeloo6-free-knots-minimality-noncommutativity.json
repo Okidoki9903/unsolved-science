@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21552",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Resolves Problems 51, 47(c), and 47(a) of Fenn, Ilyutko, Kauffman, and Manturov (2014, arXiv:1409.2823, Section 8.1) on free knots from raw half-edge involutions of framed 4-graphs in Lean 4.36: proves 1-step diamond confluence and normal-form uniqueness of R2-reduction, the Universal Oddness Theorem, full R1/R2/R3 invariance and multiplicativity of Manturov's parity bracket, exact crossing-degree additivity under connected sum, non-unique minimal diagrams for both closed free knots (8 crossings) and an infinite family of long free knots of exact crossing number 8+6r, oriented and unoriented non-commutativity of connected sum plus a rank-2 free submonoid embedding, and non-invertibility of every bracket-detected long free knot.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-free-knots-minimality-noncommutativity/README.md",
+  "proof_file": "artifacts/noeloo6-free-knots-minimality-noncommutativity/FreeKnots.lean",
+  "paper": "artifacts/noeloo6-free-knots-minimality-noncommutativity/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21552/free-knots-minimality-noncommutativity"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Provides self-contained Lean 4 machine-checked proofs resolving Problems 51, 47(c), and 47(a) from Fenn-Ilyutko-Kauffman-Manturov (arXiv:1409.2823): non-uniqueness of minimal diagrams for an infinite family of crossing numbers 8+6r, a rank-2 free submonoid embedding showing oriented and unoriented non-commutativity of connected sum, and exact parity-bracket degree additivity ruling out inverses for all bracket-detected long free knots.",
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "arXiv:1409.2823 (Fenn, Ilyutko, Kauffman, Manturov 2014)",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "arXiv:0909.5230 (Manturov 2010, Parity in Knot Theory)",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Proves in Lean 4 that free knots can have multiple distinct minimal diagrams at infinitely many crossing counts, that long free knot sum is not commutative, and that bracket-detected long knots have no inverse.",
+    "why_it_matters": "Clarifies the basic algebra and minimality structure of free knots, a core combinatorial model underlying virtual knot theory and flat Gauss diagrams, and supplies a reusable machine-checked parity-bracket toolkit in Lean 4.",
+    "honest_size": "wall",
+    "honest_size_reason": "Builds full combinatorial Reidemeister theory, R2 confluence, Universal Oddness, and parity-bracket multiplicativity in Lean 4 to resolve Problems 51, 47(c), and 47(a).",
+    "if_scaled": "If extended to non-orientable surfaces, multi-component free links, and higher parity invariants, this formal framework could help analyze open questions on prime factorization, invertibility of bracket-trivial knots, and cobordism invariants in virtual knot theory.",
+    "limits": "For Problem 47(a), the no-inverse theorem covers all bracket-detected long free knots; invertibility of hypothetical nontrivial long free knots whose parity bracket equals the unknot remains open, as do other sub-problems in arXiv:1409.2823."
+  }
+}
