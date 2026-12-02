@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "Address Open Problem 11 of Aldous and Janson with 402 reconstructions of three major groups, 90,642 molecularly sampled taxa on the primary trees, 13 finite-tree model predictions, and a leave-one-group-out six-tip prediction test.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "proof_file": "artifacts/rickydash-empirical-fringe-shapes/repro.json",
+  "reduction": {
+    "target": "Open Problem 11, the empirical fringe-shape comparison in arXiv:2303.02529v3, section 4.9.7 and Figure 9.",
+    "argument": "Per-shape leaf coverage is the fraction of tips in a complete descendant subtree with the specified unordered shape. Across 13 shapes critical versus Yule mean absolute errors in percentage points were 1.268 versus 1.086 for birds, 1.208 versus 1.204 for mammals, and 0.637 versus 2.776 for seed plants. A beta fitted on the animal groups lost 0.05085 bits per clade against fixed critical splitting on plants. Independent Biopython recounts cover every topology, and exact-rational recursion checks cover 546 finite moments pairs."
+  },
+  "references": [
+    "https://arxiv.org/abs/2303.02529v3",
+    "https://doi.org/10.1038/nature11631",
+    "https://doi.org/10.1371/journal.pbio.3000494",
+    "https://doi.org/10.1002/ajb2.1019"
+  ]
+}
