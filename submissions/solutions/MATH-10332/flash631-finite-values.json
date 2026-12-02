@@ -14,5 +14,47 @@
     "target": "Exact minimum of the largest directed difference count at nine specified orders",
     "argument": "At 34, four rational quadratic bounds reduce cap 13 to two moment intervals. An exhaustive parity search excludes both. At 42, two bounds and an exhaustive parity search exclude cap 16. At 63, two bounds, integer triangular factors and enumeration of mirror pairs exclude cap 24. Explicit partitions attain the three matching upper bounds. For the other six orders, dilation gives M(tn) <= t M(n), so White's theorem implies M(n) >= ceil(0.379005 n). Each supplied word attains this ceiling. Lean checks all nine upper bounds unconditionally and the six White-based minima under an explicit hypothesis. Python and C# check the three direct finite lower bounds."
   },
-  "references": ["https://arxiv.org/abs/2201.05704", "https://arxiv.org/abs/1609.08000", "https://oeis.org/A393584", "https://github.com/Okidoki9903/unsolved-science/pull/3593"]
+  "references": ["https://arxiv.org/abs/2201.05704", "https://arxiv.org/abs/1609.08000", "https://oeis.org/A393584", "https://github.com/Okidoki9903/unsolved-science/pull/3593"],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "Three direct finite arguments address orders 34, 42 and 63; six more combine explicit witnesses with White’s lower bound. The OEIS table credits earlier values and propagation rules, and #3750 supplies a related unrestricted lower bound.",
+    "searched": [
+      "White 2022 paper",
+      "OEIS A393584",
+      "2026-12-02 web search",
+      "prior_art.py online: partial; 429 and 404",
+      "local prior-art index absent",
+      "GitHub MATH-10332 PRs"
+    ],
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2201.05704",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://oeis.org/A393584",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3593",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3750",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Gives exact minimum-overlap values at nine finite orders.",
+    "why_it_matters": "The examples and exclusions provide finite checks on the wider problem.",
+    "honest_size": "ant",
+    "honest_size_reason": "The results concern nine selected orders; six use an existing general lower bound.",
+    "if_scaled": "Similar certificates may help settle further finite orders.",
+    "limits": "The limiting constant remains open. Lean checks witnesses and conditional results; direct finite lower proofs use separate programs and written arguments."
+  }
 }
