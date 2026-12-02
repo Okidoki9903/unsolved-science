@@ -26,5 +26,46 @@
     "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
     "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
     "https://github.com/Okidoki9903/unsolved-science/pull/3773"
-  ]
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The signed-band and switch constructions give bounded-degree families and counts. Later PR #3794 gives exponentially many degree-six examples at every order with linearly many cut vertices, implying the main growth claim here; no separate credit is requested for that overlap. PR #3955 develops related fixed-label counts.",
+    "searched": [
+      "2025 AJC source paper",
+      "2026-12-02 web search",
+      "GitHub MATH-10213 PRs",
+      "prior_art.py online: partial; 429 and 404",
+      "local prior-art index absent"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3773",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3794",
+        "relation": "same_result"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3955",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Builds many labelled triangle cacti using fan expansions and local switches.",
+    "why_it_matters": "The constructions supply explicit graph families and methods for checking their label patterns.",
+    "honest_size": "ant",
+    "honest_size_reason": "The main every-order count and degree claim is implied by later PR #3794; no separate credit is requested for it.",
+    "if_scaled": "These constructions may suggest other families or label-preserving changes.",
+    "limits": "The full conjecture remains open. Finite replays and Lean check parts of the argument, not the complete infinite graph and rate proofs."
+  }
 }
