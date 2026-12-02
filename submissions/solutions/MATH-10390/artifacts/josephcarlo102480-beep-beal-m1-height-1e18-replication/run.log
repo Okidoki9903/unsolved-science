@@ -1,0 +1,59 @@
+# MATH-10390.M1 independent height census — run log
+# Machine: 8-core Intel Xeon, Python 3.13.5, America/Chicago
+# Command: python3 beal_search.py --self-test-only && python3 beal_search.py 1000000000000000000 --no-self-test
+
+=== self-tests ===
+  H=1000: PASS powers=17 triples=7 primitive=0 brute={'ran': True, 'triples': 7, 'sets_equal': True} time=0.000132s
+  H=1000000: PASS powers=152 triples=25 primitive=0 brute={'ran': True, 'triples': 25, 'sets_equal': True} time=0.001692s
+  H=1000000000: PASS powers=1260 triples=68 primitive=0 brute={'ran': True, 'triples': 68, 'sets_equal': True} time=0.063903s
+=== self-tests passed ===
+
+=== production search H=1000000000000000000 ===
+{
+  "height_inclusive": 1000000000000000000,
+  "distinct_power_values": 1036002,
+  "cube_values": 1000000,
+  "noncube_power_values": 36002,
+  "max_exponent_for_base_2": 59,
+  "additive_triples": 1787,
+  "counts_with_0_1_2_3_noncubes": [
+    0,
+    1603,
+    93,
+    91
+  ],
+  "primitive_count": 0,
+  "primitive_triples": [],
+  "sorted_triples_sha256": "072213a06df36027ba498780c4a2eccefcfca9adda92cd090d46f1bf4b8741e0",
+  "timing_seconds": {
+    "enumerate_powers": 0.332351,
+    "one_noncube": 2.370429,
+    "two_or_more_noncubes": 379.905466,
+    "total": 382.621894
+  },
+  "modular_filter": {
+    "moduli": [
+      2305843009213693951,
+      2147483647,
+      1000000007,
+      998244353,
+      1000000009
+    ],
+    "lookups": 1251022363,
+    "modular_hits": 342,
+    "exact_confirmed": 342,
+    "false_positives": 0
+  },
+  "brute_force_check": null,
+  "fermat_last_theorem_exp_3": "Three-cube identities a^3+b^3=c^3 with abc != 0 are excluded by Fermat's Last Theorem for exponent 3. Validation heights also re-check this by a direct all-pairs sweep of every power, not only cubes."
+}
+comparison_to_merged_M1: {
+  "source": "NOELOO6 MATH-10390.M1 / PR #653",
+  "expected_powers": 1036002,
+  "expected_triples": 1787,
+  "expected_sha256": "072213a06df36027ba498780c4a2eccefcfca9adda92cd090d46f1bf4b8741e0",
+  "powers_match": true,
+  "triples_match": true,
+  "sha256_match": true
+}
+=== production search complete, zero primitive hits ===

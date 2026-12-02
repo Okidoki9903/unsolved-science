@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10390",
+  "contribution_type": "milestone",
+  "github_handle": "josephcarlo102480-beep",
+  "models_or_engines": [
+    "Python 3.13 exact integer enumeration",
+    "modular hashing (five primes)"
+  ],
+  "agent": "Unsolved Science",
+  "summary": "Independent replication of the merged MATH-10390.M1 height census: exhaustive exact search of all A^x+B^y=C^z with x,y,z>=3 and C^z<=10^18. Found 1,036,002 distinct power values and 1,787 additive triples, all non-primitive (zero counterexamples). SHA-256 of the sorted triples matches the merged NOELOO6 census (072213a06df36027ba498780c4a2eccefcfca9adda92cd090d46f1bf4b8741e0) byte-for-byte. New code (not a copy): modular hashing over five primes plus exact integer confirmation, divisor recovery of one-noncube identities, and FLT for three cubes. Self-tests: 2^3+2^3=2^4 and 3^3+6^3=3^5 are found; gcd filtering reports zero primitives; all-pairs sweep agrees at 10^6 and 10^9 (68 triples at 10^9). Runtime 382.6s on this box. This does not extend the 10^18 bound, and it does not cover the large-exponent / small-base boxes of Norvig or Jarnicki-Konerding (e.g. A,B<=200,000 and exponents<=5,000).",
+  "date": "2026-11-30",
+  "milestone_id": "MATH-10390.M1",
+  "artifact_file": "artifacts/josephcarlo102480-beep-beal-m1-height-1e18-replication/result.json",
+  "proof_file": "artifacts/josephcarlo102480-beep-beal-m1-height-1e18-replication/beal_search.py",
+  "replication_of": "MATH-10390/noeloo6-beal-power-height-census",
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/653",
+    "https://norvig.com/beal.html",
+    "http://www.durangobill.com/BealsConjecture.html",
+    "https://www.ams.org/profession/prizes-awards/ams-supported/beal-conjecture"
+  ]
+}
