@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20394",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": ["GPT-6.2 Sol (medium)", "Python 3 exact rational and finite-field arithmetic"],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Disproves Akiyama's Dynamical Norm Conjecture, Problem 13. A non-simple Parry number with minimal preperiod 3 and period 15 has absolute algebraic norm 236 and the conjectured digit difference 472.",
+  "payload": {
+    "source_question": "Akiyama, Finiteness and periodicity of beta expansions, Problem 13, printed p. 8. Does the absolute algebraic norm of a Parry number equal the absolute digit difference between the ends of its minimal preperiod and subsequent period?",
+    "construction": "An explicit degree-18 Parry polynomial has an isolated real root in (473,474). Its actual greedy expansion has prefix (473,224,472) followed by the primitive period (0,0,472,472,0,0,470,0,0,472,472,467,329,0,0). The degree-14 minimal factor has constant 236 and the remaining quartic has constant 2.",
+    "verification": "The bundled Python verifier checks the integer factorization, rational root bracket and every greedy floor branch, exact recurrence, primitive period and preperiod mismatch, and irreducibility of the minimal factor modulo 5. The manuscript proves the bridge from these exact checks to the source conjecture.",
+    "prior_scope": "Verger-Gaugry's 2008 Theorem 3.7 bounds possible nonunit complementary factors conditionally. Its four examples have unit complementary factors. Upstream PR #1803 is a separate source audit for Problem 9."
+  },
+  "artifact_file": "artifacts/aghilliotti-dynamical-norm/proof.md",
+  "proof_file": "artifacts/aghilliotti-dynamical-norm/verify.py",
+  "references": [
+    "https://www.numdam.org/item/10.5802/acirm.2.pdf#page=7",
+    "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1091-28.pdf#page=5",
+    "https://www.kurims.kyoto-u.ac.jp/~kenkyubu/bessatsu/open/B46/pdf/B46_012.pdf#page=2",
+    "https://arxiv.org/pdf/0811.4288",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1803"
+  ]
+}
