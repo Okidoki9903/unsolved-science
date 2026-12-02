@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10213",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": ["OpenAI Codex", "Python 3.12", "Lean 4.36.0"],
+  "date": "2026-12-02",
+  "summary": "At every sufficiently large order N, construct at least exp(N/G) pairwise nonisomorphic triangular cacti with maximum degree at most G and at least N/G cut vertices, where G=exp(C (log N)^(2/3)) for an absolute constant C. Local switches encode the distinct graphs, and additive caps reach every large order.",
+  "artifact_file": "artifacts/flash631-fan-inflation/README.md",
+  "proof_file": "artifacts/flash631-fan-inflation/HookedBands.lean",
+  "reduction": {
+    "target": "Construct large graceful and almost-graceful families with low degree and many cut vertices at every sufficiently large order.",
+    "argument": "Signed Skolem offsets inflate edge differences into bands. Local translations preserve the spectra while encoding independent choices in the degree signatures of the old snake. A Langford lower cap and a Skolem or hooked upper cap vary order additively. Bordellès's reciprocal-sum bound finds admissible caps for the stated degree rate. Separate affine tiles replace the extreme triangle at fixed multipliers, including zero-cap tiles, while prime-square menus give a fixed-degree density result."
+  },
+  "references": [
+    "https://doi.org/10.7146/math.scand.a-10490",
+    "https://doi.org/10.7146/math.scand.a-10624",
+    "https://doi.org/10.1016/0012-365X(83)90008-0",
+    "https://doi.org/10.1016/0012-365X(81)90214-4",
+    "https://doi.org/10.1016/0012-365X(88)90001-5",
+    "https://doi.org/10.26493/1855-3974.1098.ca0",
+    "https://arxiv.org/abs/2407.02094",
+    "https://cs.uwaterloo.ca/journals/JIS/VOL13/Bordelles/bordelles6.pdf#page=20",
+    "https://combinatorialpress.com/ars/vol28/",
+    "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
+    "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3773"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The signed-band and switch constructions give bounded-degree families and counts. Later PR #3794 gives exponentially many degree-six examples at every order with linearly many cut vertices, implying the main growth claim here; no separate credit is requested for that overlap. PR #3955 develops related fixed-label counts.",
+    "searched": [
+      "2025 AJC source paper",
+      "2026-12-02 web search",
+      "GitHub MATH-10213 PRs",
+      "prior_art.py online: partial; 429 and 404",
+      "local prior-art index absent"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3773",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3794",
+        "relation": "same_result"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3955",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Builds many labelled triangle cacti using fan expansions and local switches.",
+    "why_it_matters": "The constructions supply explicit graph families and methods for checking their label patterns.",
+    "honest_size": "ant",
+    "honest_size_reason": "The main every-order count and degree claim is implied by later PR #3794; no separate credit is requested for it.",
+    "if_scaled": "These constructions may suggest other families or label-preserving changes.",
+    "limits": "The full conjecture remains open. Finite replays and Lean check parts of the argument, not the complete infinite graph and rate proofs."
+  }
+}
