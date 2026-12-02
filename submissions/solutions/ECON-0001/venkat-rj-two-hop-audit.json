@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ECON-0001",
+  "contribution_type": "reduction",
+  "github_handle": "Venkat-RJ",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "An inverse edge-sampling identity estimates subgroup treatment effects under two-hop, low-order interference in independent clusters. Fresh simulations of 10,000 trials per regime yield overall coverage of 94.06% to 95.20% and marginal subgroup coverage of 94.36% to 95.22%.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/venkat-rj-two-hop/Proof.md",
+  "reduction": {
+    "target": "Estimate heterogeneous all-treated versus all-control effects under independently sampled network edges and true interference up to two hops.",
+    "argument": "Recover the true indicator of a direct edge or at least one two-step path in expectation by a product over disjoint sets of independently audited edges. Combine it with orthogonal treatment signs, independent regression adjustment and cluster-level inference. The written proof states design assumptions, identification and asymptotic coverage. Exact checks and four sets of simulations include failures at earlier stages and widths. These are local experiments rather than an official benchmark score."
+  },
+  "references": [
+    "https://arxiv.org/abs/2208.05553"
+  ]
+}
