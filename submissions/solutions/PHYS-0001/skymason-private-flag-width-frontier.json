@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "OpenAI Codex"
+  ],
+  "summary": "Exact qubit and timing tradeoffs for recycled private flags in five-block CSS memories.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "proof_file": "artifacts/skymason-private-flag-width-frontier/repro.json",
+  "reduction": {
+    "target": "Find the minimum width and fixed round initiation intervals for five-block CSS memories with private flags, one-clock resets and destructive readouts.",
+    "argument": "Every admissible local word contains a translated minimum meter-and-flag occupancy profile. Weighted sums on finitely many clocks give universal lower bounds allowing independent delays for every check. Explicit calendars and physical wire allocations attain the bounds. For 2750 data qubits the hardware minima are 9350, 8250, 7150 and 6050 at CNOT-span budgets 10, 16, 18 and 20. With six ancillary banks, a span-21 circuit starts a new round every 19 clocks, the smallest constant integer interval permitted by the area bound. For span at most 20 the minimum interval is 20. Physical resets and complete logical readout preserve both directional distances. In the three common-order nonpipelined calendars, increasing the lag adds independent data-idle Pauli signatures. Convolution cannot improve optimal full-block decoding success. The result concerns the stated local fault criterion and noise model."
+  },
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/3925",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3875",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3897",
+    "https://quantum-journal.org/papers/q-2018-02-08-53/",
+    "https://arxiv.org/abs/2608.19917"
+  ]
+}
