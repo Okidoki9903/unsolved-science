@@ -6,17 +6,17 @@
   "agent": "Codex",
   "models_or_engines": ["OpenAI Codex", "Python 3.12", "Lean 4.36.0"],
   "date": "2026-12-02",
-  "summary": "Start with any K-triangle cactus and specify a vertex. Attach the end of a pure triangular snake at that vertex. For every final n=4m+e with e in {-1,0,1,2} and m>=4096(K+2), the resulting graph has the graceful or almost-graceful labeling required by Rosa. This gives a positive lower limiting fraction of labelable subdivisions of every fixed typed incidence skeleton, even with all segments proportional to n. A separate explicit parameter range covers a family of limiting fraction 1/36 among all three-arm shapes in each residue.",
+  "summary": "Join two prescribed rooted triangular cacti by a pure triangular snake whose end triangles meet the two roots at private vertices. If the pieces contain K>=1 triangles in total and n=4m+e with e in {-1,0,1,2} and m>=144(K+2), the graph has the graceful or almost-graceful labeling required by Rosa. One piece may be a single vertex. For every fixed typed incidence skeleton with E>=2 segments the lower limiting fraction of labelable unlabelled subdivisions is at least E/576^(E-1), in each order residue. A separate internal attachment result uses m>=4096(K+2), and an explicit three-arm family has limiting fraction 1/36 in each residue.",
   "artifact_file": "artifacts/flash631-three-growing-arms/README.md",
   "proof_file": "artifacts/flash631-three-growing-arms/ThreeArms.lean",
   "reduction": {
-    "target": "Terminal-snake extensions of arbitrary rooted triangular cacti and the resulting lower bound on labelable subdivisions of each fixed branching pattern.",
-    "argument": "Use one Skolem or hooked Skolem row per triangle. Withhold one middle row to reach a free interval at the chain end. Place most rows along a snake with alternating endpoints. Even-distance tail omissions preserve the endpoint bounds whatever their order. Place the arbitrary rooted blocks one at a time, preserving existing vertex identities. Each step selects an unused distance in a residue class modulo six. Previous labels rule out fewer distances than are available. Choosing the direction toward the middle of the interval keeps every new label in range at arbitrary depth. Where a unit row remains, protect a route to a terminal block. The written proofs check each of the four banks, all vertex intersections and the complete edge spectrum. A long terminal segment then gives the counting result by independently choosing all other segment lengths."
+    "target": "Two prescribed rooted triangular cacti joined by a long snake and labelable subdivisions of each fixed typed incidence skeleton.",
+    "argument": "Use one Skolem or hooked Skolem row per triangle. Nest most rows along a snake with alternating endpoints. Two withheld rows use the exterior vertex at the start and a private tip at the end. Both omissions add width only to right moves. Other omitted rows have distinct even distances from the final retained row. Place the rooted blocks one at a time with these distances in one eligible residue class modulo six, preserving every old vertex identity. Previous labels and used rows leave an available distance at every step. The sign keeps both new labels in a free interval, and a protected route handles the unit row when required. The written proofs check the four complete bank spectra and all intersections. A dominant segment of a fixed typed skeleton leaves two small rooted pieces. Counting the admissible lengths and passing to unlabelled shapes gives the stated lower fraction."
   },
   "novelty": {
     "class": "special_case",
     "searched": ["Australasian Journal of Combinatorics", "Alkasasbeh's thesis", "Unsolved Science submissions and open PRs"],
-    "claim_delta": "The cited work treats pure snakes, windmills or finite orders. This constructs labelings for arbitrary rooted cacti extended by a prescribed end-attached snake, with a linear sufficient size bound and a density consequence for each fixed incidence skeleton.",
+    "claim_delta": "The cited work treats pure snakes, windmills or finite orders. The construction joins two prescribed arbitrarily branching rooted cacti by a long snake with an explicit linear bound. Allowing either piece to be a single vertex also gives a terminal extension.",
     "prior_art": [
       {"source":"other","ref":"https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf","relation":"related"},
       {"source":"other","ref":"https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf","relation":"related"},
@@ -25,12 +25,12 @@
     ]
   },
   "impact": {
-    "what": "Any rooted triangular cactus can receive a sufficiently long chain of triangles at its chosen vertex and the whole graph then has the required labeling.",
-    "why_it_matters": "The initial graph can branch arbitrarily and need not come with a labeling. The construction covers a positive fraction of the ways of lengthening every fixed pattern of branches.",
+    "what": "Two arbitrary rooted triangular cacti with K triangles in total can be joined by a pure snake and labeled at every final order from the bound m>=144(K+2). One rooted piece may be a single vertex.",
+    "why_it_matters": "The rooted pieces can branch arbitrarily and can be given without labelings. For each fixed typed skeleton with E segments, the same result covers a lower limiting fraction of at least E/576^(E-1) of its unlabelled subdivisions in each order residue.",
     "honest_size": "brick",
     "honest_size_reason": "It gives a reusable construction for arbitrary branching cores, with an explicit bound. Rosa's full conjecture stays open.",
-    "if_scaled": "A smaller sufficient length or a construction allowing comparable competing branches could cover more of the remaining graphs.",
-    "limits": "The sufficient chain length is large. The positive fraction depends on the fixed pattern. Lean checks local placement lemmas. Global incidence, inventories and counts use written proofs and separate replay scripts."
+    "if_scaled": "A construction allowing several segments of comparable lengths could cover more of the subdivisions that lie outside the dominant-segment ranges.",
+    "limits": "The sufficient snake length can be large. The lower fraction applies to subdivisions of a fixed typed skeleton. Lean checks local placement lemmas. The written proofs and replay scripts verify the global inventories, incidence and counting argument."
   },
   "references": [
     "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",

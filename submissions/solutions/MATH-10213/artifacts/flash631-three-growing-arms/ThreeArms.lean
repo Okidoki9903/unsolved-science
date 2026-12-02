@@ -115,4 +115,92 @@ theorem graft_injective (up upper : Bool) (u g d e : Int)
     d = e := by
   cases up <;> cases upper <;> simp_all [near, far] <;> omega
 
+/-- Integer left inverses recover the distance that could cause a collision.
+On coordinates off the correct parity the candidate can simply be discarded. -/
+def undoNear (up : Bool) (u g x : Int) : Int :=
+  if up then (x-u-g)/2 else (u-g-x)/2
+
+def undoFar (up upper : Bool) (u g x : Int) : Int :=
+  if up then (if upper then x-u-g else x-u)
+  else (if upper then u-x else u-g-x)
+
+private theorem undo_near (up : Bool) (u g d : Int) :
+    undoNear up u g (near up u g d) = d := by
+  cases up <;> simp [undoNear, near] <;> omega
+
+private theorem undo_far (up upper : Bool) (u g d : Int) :
+    undoFar up upper u g (far up upper u g d) = d := by
+  cases up <;> cases upper <;> simp [undoFar, far] <;> omega
+
+/-- One residue class of the permitted distances, with spacing six. -/
+def choices (start : Int) (count : Nat) : List Int :=
+  (List.range count).map (fun (t : Nat) => start+6*(t : Int))
+
+private theorem choices_nodup (start : Int) (count : Nat) : (choices start count).Nodup := by
+  unfold choices List.Nodup
+  apply List.Pairwise.map _ _ List.nodup_range
+  intro a b hab heq
+  apply hab
+  omega
+
+/-- A constructive placement exists for any lists of forbidden coordinates.
+The near list is the low-label list when the anchor is low and the upper-label
+list when the anchor is high. The far list supplies the other exclusions. -/
+theorem fresh_distance (up upper : Bool) (u g start : Int) (count : Nat)
+    (used bannedNear bannedFar : List Int)
+    (budget : used.length+bannedNear.length+bannedFar.length < count) :
+    ∃ d ∈ choices start count, d ∉ used ∧ near up u g d ∉ bannedNear ∧
+      far up upper u g d ∉ bannedFar := by
+  let blocked := used ++ bannedNear.map (undoNear up u g) ++
+                         bannedFar.map (undoFar up upper u g)
+  have outside : ∃ d ∈ choices start count, d ∉ blocked := by
+    apply Classical.byContradiction
+    intro none
+    have sub : choices start count ⊆ blocked := by
+      intro d hd
+      apply Classical.byContradiction
+      intro h
+      exact none ⟨d,hd,h⟩
+    have bound := (choices_nodup start count).length_le_of_subset sub
+    simp [choices,blocked] at bound
+    omega
+  obtain ⟨d,hd,hclean⟩ := outside
+  refine ⟨d,hd,?_,?_,?_⟩
+  · intro h
+    exact hclean (by simp [blocked,h])
+  · intro h
+    have h' := List.mem_map_of_mem (f := undoNear up u g) h
+    rw [undo_near] at h'
+    exact hclean (by simp [blocked,h'])
+  · intro h
+    have h' := List.mem_map_of_mem (f := undoFar up upper u g) h
+    rw [undo_far] at h'
+    exact hclean (by simp [blocked,h'])
+
+/-- At step i of the two-root construction there are i used distances, at
+most three exclusions per low mark, one per upper mark and two unit-row
+reserves. This is sufficient at every step before all K blocks are placed. -/
+theorem two_root_choice (up upper : Bool) (u g start : Int) (i k : Nat)
+    (hi : i < k) (used nearBlocks farBlocks : List Int)
+    (hu : used.length ≤ i)
+    (hb : nearBlocks.length+farBlocks.length ≤ 3*(i+2)+i+2) :
+    ∃ d ∈ choices start (5*(k+2)), d ∉ used ∧ near up u g d ∉ nearBlocks ∧
+      far up upper u g d ∉ farBlocks := by
+  apply fresh_distance
+  omega
+
+/-- The surviving choice is an actual even tail distance in the required
+residue class, within the bank's uniform bound for K rooted blocks. -/
+theorem eligible_two_root_row (up upper : Bool) (u g start : Int) (i k : Nat)
+    (hs : start = 2 ∨ start = 4 ∨ start = 6) (hi : i < k)
+    (used nearBlocks farBlocks : List Int) (hu : used.length ≤ i)
+    (hb : nearBlocks.length+farBlocks.length ≤ 3*(i+2)+i+2) :
+    ∃ d : Int, 2 ≤ d ∧ d ≤ 30*((k : Int)+2) ∧ d%2 = 0 ∧ d%3 = start%3 ∧
+      d ∉ used ∧ near up u g d ∉ nearBlocks ∧ far up upper u g d ∉ farBlocks := by
+  obtain ⟨d,hd,unused,hn,hf⟩ :=
+    two_root_choice up upper u g start i k hi used nearBlocks farBlocks hu hb
+  obtain ⟨j,hj,hkey⟩ := List.mem_map.mp hd
+  have hjlt := List.mem_range.mp hj
+  refine ⟨d,?_,?_,?_,?_,unused,hn,hf⟩ <;> omega
+
 end ThreeArm
