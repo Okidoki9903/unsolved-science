@@ -19,5 +19,46 @@
     "https://doi.org/10.7146/math.scand.a-10624",
     "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
     "https://github.com/Okidoki9903/unsolved-science/pull/3754"
-  ]
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The reflection construction handles every pair of hub loads. Later PR #3765 covers all graphs with at most four cut vertices, including this entire case; no separate credit is requested for the overlapping theorem.",
+    "searched": [
+      "2025 AJC source paper",
+      "2026-12-02 web search",
+      "GitHub MATH-10213 PRs",
+      "prior_art.py online: partial; 429 and 404",
+      "local prior-art index absent"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3754",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3765",
+        "relation": "same_result"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3794",
+        "relation": "stronger"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Gives labels for triangle cacti with at most two cut vertices.",
+    "why_it_matters": "The reflection method handles any split of triangles between the two hubs.",
+    "honest_size": "ant",
+    "honest_size_reason": "This restricted theorem is contained in the later four-cut-vertex result in PR #3765; no separate credit is requested.",
+    "if_scaled": "Related reflection methods may help study other restricted graph families.",
+    "limits": "The general conjecture remains open. Lean checks selected lemmas, not the complete graph proof; the larger later result is a separate submission."
+  }
 }
