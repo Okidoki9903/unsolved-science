@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30016",
+  "contribution_type": "spec_audit",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "GPT-6.2"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "Jacobs's Problem 20 asks whether environmental feedforward is useful in mesoscopic quantum systems. Singh et al. demonstrate an example with cesium spectator qubits obtaining a common-noise record independently of the rubidium data qubits. The audit records the experiment and separates the demonstrated existence question from comparisons with feedback under matched resources.",
+  "spec_issue": {
+    "loophole": "The catalog gives an abstract and a generic exact-proof criterion. If Problem 20 is extracted as an open existence question, the 2023 spectator experiment could be reported as a new answer. Jacobs, arXiv:1304.0819v3 §§IV and VI, classifies feedforward by access to information on the realized noise independently of the controlled system, rather than by the label on a control operation. In Singh et al. (Science 380, 1265–1269, Fig. 3), cesium spectators sense the same injected magnetic field as rubidium data qubits. Only the spectators are measured to obtain the correction record. The experimental comparison toggles mid-circuit feedforward during the dynamical-decoupling sequence. At 36.2 Hz and 10.7 mG RMS the fitted data-qubit signal ⟨σ_x⟩ is 0.53(1) with feedforward versus 0.02(2) without it. Thus the existence branch has an affirmative experimental example in Jacobs's sense. The control comparison in that figure toggles spectator feedforward and does not compare with an optimized data-system feedback controller. Lingenfelter and Clerk's independent 2023 theory details a continuous photonic spectator and shows why latency, imperfect spatial correlation and measurement imprecision matter for such comparisons.",
+    "proposed_fix": "Mark Problem 20's existence question demonstrated for correlated classical dephasing in a dual-species neutral-atom array, citing Singh et al., Fig. 3 and its public data. Keep any proposed comparison as a separate, resource-specified target. Specify the controlled system, noise process and cross-correlation, time window, sensor readout and latency, permitted data-system measurements, and a common coherence or fidelity metric. Check that the feedforward correction record depends on the realized noise through a sensor independent of the data system, and that a comparison with feedback actually includes a feedback controller which only observes the data system. Match the applicable control constraints. Classify an experiment that toggles the use of the sensor record with the rest of the sequence fixed as a feedforward-on/off comparison. Claims of wider applicability must identify a noise regime or controller comparison beyond the published example."
+  },
+  "acknowledges": [
+    "ARXP-30016/phase-shift-lab-spec-audit-arxp-30016"
+  ],
+  "references": [
+    "https://arxiv.org/html/1304.0819v3#S4",
+    "https://arxiv.org/html/1304.0819v3#S6",
+    "https://doi.org/10.1126/science.ade5337",
+    "https://arxiv.org/pdf/2208.11716v2#page=4",
+    "https://doi.org/10.5281/zenodo.7612718",
+    "https://doi.org/10.1038/s41534-023-00748-y",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1304",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1967"
+  ]
+}
