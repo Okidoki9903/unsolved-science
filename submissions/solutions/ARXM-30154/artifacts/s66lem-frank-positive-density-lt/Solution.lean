@@ -670,8 +670,6 @@ theorem chi_two_div_chiZero {γ : ℝ} (hγ : 1 < γ) : chi γ 2 / chiZero γ = 
   field_simp
   ring
 
-/-- Closed form `χ_{γ,1}(0) = L^cl_{γ,1} (γ + 1/2)(γ - 1/2)`, the second derivative of the
-semiclassical density at `v = 0` times `L^cl_{γ,1}`. -/
 /-- Field identity behind `chiZero_closed`, with the Gamma values and powers as atoms. -/
 theorem chiZero_closed_alg (γ G H q s a b : ℝ) (hH : H ≠ 0) (hq : q ≠ 0) (hs : s ≠ 0)
     (ha : a ≠ 0) (hb : b ≠ 0) :
@@ -679,6 +677,8 @@ theorem chiZero_closed_alg (γ G H q s a b : ℝ) (hH : H ≠ 0) (hq : q ≠ 0) 
       γ * (γ - 1) * G / (2 * s * (a * b * H)) * a * b := by
   field_simp
 
+/-- Closed form `χ_{γ,1}(0) = L^cl_{γ,1} (γ + 1/2)(γ - 1/2)`, the second derivative of the
+semiclassical density at `v = 0` times `L^cl_{γ,1}`. -/
 theorem chiZero_closed {γ : ℝ} (hγ : 1 < γ) :
     chiZero γ = Lcl γ 1 * (γ + 1 / 2) * (γ - 1 / 2) := by
   have g2 := (Real.Gamma_pos_of_pos (show 0 < γ - 1 / 2 by linarith)).ne'
@@ -706,7 +706,8 @@ theorem chiZero_closed {γ : ℝ} (hγ : 1 < γ) :
   have hs : √π ≠ 0 := (Real.sqrt_pos.2 Real.pi_pos).ne'
   generalize √π = s at hpi hs ⊢
   rw [hpi]
-  exact chiZero_closed_alg γ (Real.Gamma (γ - 1)) (Real.Gamma (γ - 1 / 2)) _ s g2 hP hs hg1 hg2
+  exact chiZero_closed_alg γ (Real.Gamma (γ - 1)) (Real.Gamma (γ - 1 / 2)) _ s _ _ g2 hP hs
+    hg1 hg2
 
 theorem chiZero_pos {γ : ℝ} (hγ : 1 < γ) : 0 < chiZero γ := by
   rw [chiZero_closed hγ]
