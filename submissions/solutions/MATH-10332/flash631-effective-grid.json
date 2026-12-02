@@ -14,5 +14,47 @@
     "target": "Approximate the continuum minimum-overlap constant by globally optimizing ordinary finite step profiles with an explicit worst-case error.",
     "argument": "Zero-pad both colors on a circle of circumference four, smooth with a positive kernel of degree below 2n, and sample at 4n midpoints. Exact product quadrature gives a finite lower relaxation. Discard exterior mass and refill the interior to recover exact ordinary complementary step profiles. At each shift the increase is bounded by an explicit integral of the boundary loss. A sine-window kernel makes that quantity strictly less than 1/n for every n. Balanced rounding gives a finite rational search with a stated error. For binary rounding, the lag matching polynomial yields a variance bound, and a balance repair gives the finite error estimate. Two rational algorithms implement deterministic rounding. Lean verifies the finite restoration for all grid shifts. The other steps have written proofs."
   },
-  "references": ["https://doi.org/10.1006/jnth.1996.0064", "https://arxiv.org/abs/1609.08000", "https://arxiv.org/abs/2201.05704", "https://www.benzanghi.com/blog/erdos-minimum-overlap-technical", "https://arxiv.org/abs/0903.3639", "https://doi.org/10.1007/BF01877590", "https://doi.org/10.1080/01621459.1962.10482149"]
+  "references": ["https://doi.org/10.1006/jnth.1996.0064", "https://arxiv.org/abs/1609.08000", "https://arxiv.org/abs/2201.05704", "https://www.benzanghi.com/blog/erdos-minimum-overlap-technical", "https://arxiv.org/abs/0903.3639", "https://doi.org/10.1007/BF01877590", "https://doi.org/10.1080/01621459.1962.10482149"],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The claimed equal-cell approximation theorem gives 0 <= F_n - mu < 1/n; it uses smoothing and boundary restoration. Haugland gives the continuum formulation and Zanghi discusses the reverse approximation question; no historical priority is asserted.",
+    "searched": [
+      "Haugland 2016 paper",
+      "Zanghi section 8",
+      "2026-12-02 web search",
+      "prior_art.py online: partial; 429 and 404",
+      "local prior-art index absent",
+      "GitHub MATH-10332 PRs"
+    ],
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/1609.08000",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://www.benzanghi.com/blog/erdos-minimum-overlap-technical",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3735",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3750",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Bounds how far a grid optimum can lie above the limiting value.",
+    "why_it_matters": "A certified global grid optimum would give a two-sided estimate with an explicit error.",
+    "honest_size": "brick",
+    "honest_size_reason": "The result provides an approximation guarantee, not the exact limit.",
+    "if_scaled": "Smaller errors or practical global grid bounds could sharpen estimates.",
+    "limits": "Finding a global grid optimum can be impractical. Lean covers the finite restoration step; analytic transfer is a written proof."
+  }
 }
