@@ -562,17 +562,33 @@ def verify_criterion_4_open_boundary_honesty() -> dict[str, Any]:
         "conjecture1_of_diff_ge_two_numVars_q_of_alpha_ge_three (2 * #var(q) <= |p| - |q|, |Sigma| >= 3)",
         "conjecture1_of_numVars_q_le_five_of_alpha_ge_four (#var(q) <= 5, |Sigma| >= 4)",
         "conjecture1_of_diff_ge_numVars_q_of_alpha_ge_four (#var(q) <= |p| - |q| at |p| - |q| >= 2, |Sigma| >= 4)",
+        "alphaWords_card_le_twoBlockBound (exact block-compressed two-block word-count bound over |Sigma| >= 2)",
+        "conjecture1_of_singleBlocks_le_alpha_diff_one (T1: #singleBlockHeads(q) <= |Sigma| at |p| - |q| = 1)",
+        "conjecture1_of_no_singleVars_repVars_le_diff (T2: singleVars q = [] with #var(q) <= |p| - |q|, |Sigma| >= 2)",
+        "conjecture1_of_singleBlocks_le_one_repVars_le_diff (T3a: #singleBlockHeads(q) <= 1 and #repVars(q) <= |p| - |q|, |Sigma| >= 2)",
+        "conjecture1_of_singleBlocks_le_one_repVars_le_five (T3b: #singleBlockHeads(q) <= 1 and #repVars(q) <= 5 for all (p, q), |Sigma| >= 2)",
+        "conjecture1_of_singleBlocks_le_two_one_repVar (T4: #singleBlockHeads(q) <= 2 and #repVars(q) <= 1 for all (p, q), |Sigma| >= 2)",
+        "conjecture1_of_diff_ge_four_blocks_two_repVars (T5: binary 4*(b-1) + 2*r <= d at d >= 2)",
+        "conjecture1_of_diff_ge_two_blocks_add_repVars_of_alpha_ge_three (T6a: ternary 2*(b-1) + r <= d at d >= 2)",
+        "conjecture1_of_singleBlocks_le_three_repVars_le_eight_of_alpha_ge_three (T6b: ternary b <= 3, r <= 8 for all (p, q))",
+        "conjecture1_of_two_blocks_add_repVars_le_two_diff_of_alpha_ge_four (T7a: quaternary 2*(b-1) + r <= 2*d at d >= 2)",
+        "conjecture1_of_singleBlocks_le_four_repVars_le_23_of_alpha_ge_four (T7b: quaternary b <= 4, r <= 23 for all (p, q))",
+        "conjecture1_of_blocks_add_repVars_le_six_diff_ge_two_of_alpha_ge_four (T7c: quaternary b + r <= 6 at d >= 2)",
+        "conjecture1_of_one_repVar_constFree_diff_one (T8: constant-free q at d = 1 with #repVars(q) = 1, unbounded #var(p) and #singleVars(q))",
+        "conjecture1_of_blocks_add_repVars_le_six_constFree_of_alpha_ge_four (T8b: quaternary constant-free q with b + r <= 6 for all (p, q))",
     ]
     open_boundary = (
         "Conjecture 1 (equivalently Question 2) for general non-regular patterns q over small "
-        "alphabets (|Sigma| < #var(p)) outside the v3.0.0 covered regimes remains open: "
-        "(i) binary |Sigma| = 2 with #singleVars(q) = 0 and #var(q) >= 8, #singleVars(q) = 1 and "
-        "#var(q) >= 7, #singleVars(q) in {1, 2} with #var(q) > |p| - |q|, or #singleVars(q) >= 3 "
-        "with 2 <= |p| - |q| < 4 * #var(q); (ii) ternary |Sigma| = 3 with #var(q) >= 5 and "
-        "1 <= |p| - |q| < 2 * #var(q); (iii) |Sigma| >= 4 with #var(q) >= 6 and "
-        "1 <= |p| - |q| < #var(q) (and #singleVars(q) > |Sigma| at |p| - |q| = 1)."
+        "alphabets (|Sigma| < #var(p)) outside the v4.0.0 covered regimes remains open: "
+        "(i) binary |Sigma| = 2 with #singleBlockHeads(q) = 1 and #repVars(q) >= 6 (with d < #repVars(q)), "
+        "#singleBlockHeads(q) = 2 and #repVars(q) >= 2, or #singleBlockHeads(q) >= 3 and #repVars(q) >= 1 "
+        "when 4*(b-1) + 2*r > d (outside d = 1 under T1 or constant-free q with r = 1 under T8); "
+        "(ii) ternary |Sigma| = 3 with #singleBlockHeads(q) >= 4 or #repVars(q) >= 9 when 2*(b-1) + r > d "
+        "(outside T1/T8 at d = 1); "
+        "(iii) |Sigma| >= 4 outside b <= 4 & r <= 23, b + r <= 6 & d >= 2, b + r <= 6 & totalConsts(q) = 0, "
+        "2*(b-1) + r <= 2*d, and d = 1 & (b <= |Sigma| or (r = 1 & totalConsts(q) = 0))."
     )
-    assert len(proved_classes) == 25
+    assert len(proved_classes) == 39
     return {
         "passed": True,
         "open_boundary_explicitly_marked": True,
@@ -673,6 +689,76 @@ def verify_criterion_5_extended_frontier_bounds() -> dict[str, Any]:
             assert A * math.comb(d + 3, 3) <= (A - 1) * (A ** d)
             v3_checks += 1
 
+    # 5e. v4.0.0 block-compressed two-block & constant-free 2-coloring checks (T1-T8b).
+    def single_block_heads(q: Pattern) -> list[int]:
+        counts: dict[int, int] = {}
+        for k, v in q:
+            if k == "v":
+                counts[v] = counts.get(v, 0) + 1
+        heads: list[int] = []
+        in_block = False
+        for k, v in q:
+            if k == "v" and counts[v] == 1:
+                if not in_block:
+                    heads.append(v)
+                    in_block = True
+            else:
+                in_block = False
+        return heads
+
+    def two_block_sum(A: int, b: int, r: int, d: int) -> int:
+        if b == 0:
+            return sum(math.comb(i + 1 + (r - 1), r - 1) * (A ** (i + 1)) for i in range(d // 2))
+        return sum(
+            math.comb(tr + (r - 1), r - 1) * math.comb(d - 2 * tr + (b - 1), b - 1) * (A ** (d - tr))
+            for tr in range(d // 2 + 1)
+        )
+
+    v4_checks = 0
+    # T1 singleBlockHeads compression witness: 4 singleVars collapsing to 2 blocks over {0, 1}.
+    q_t1 = (var(0), var(1), var(2), var(0), var(3), var(4))
+    assert len(single_block_heads(q_t1)) == 2
+    v4_checks += 1
+    # Binary T3b (b=1, r <= 5, d in 2..4), T4 (b=2, r=1, d in 2..5), and T5 (4*(b-1)+2*r <= d).
+    for r in range(1, 6):
+        for d in (2, 3, 4):
+            assert two_block_sum(2, 1, r, d) < 2 ** (2 * d), (2, 1, r, d)
+            v4_checks += 1
+    for d in (2, 3, 4, 5):
+        assert two_block_sum(2, 2, 1, d) < 2 ** (2 * d), (2, 2, 1, d)
+        v4_checks += 1
+    for b in range(1, 6):
+        k = b - 1
+        for r in range(1, 6):
+            for d in range(max(2, 4 * k + 2 * r), 4 * k + 2 * r + 6):
+                assert math.comb(d + k, k) * (2 ** r) <= 2 ** d, (b, r, d)
+                v4_checks += 1
+    # Ternary T6b (b <= 3, r <= 8).
+    for b in (1, 2, 3):
+        for r in range(1, 9):
+            for d in range(2, 12):
+                assert two_block_sum(3, b, r, d) < 3 ** (2 * d), (3, b, r, d)
+                v4_checks += 1
+    # Quaternary T7b (b <= 4, r <= 23) and T7c (b=5, r=1, d in {2,3,4}).
+    for b in (1, 2, 3, 4):
+        for r in range(1, 24):
+            for d in range(2, 15):
+                assert two_block_sum(4, b, r, d) < 4 ** (2 * d), (4, b, r, d)
+                v4_checks += 1
+    for d in (2, 3, 4):
+        assert two_block_sum(4, 5, 1, d) < 4 ** (2 * d), (4, 5, 1, d)
+        v4_checks += 1
+    # T8 constant-free q 2-coloring check (d = 1, r = 1, totalConsts(q) = 0, phi(q) >= phi(p) forces non-inclusion).
+    t8_witnesses = [
+        (tuple(var(i) for i in range(6)), (var(1), var(0), var(0), var(2), var(3))),
+        (tuple(var(i) for i in range(7)), (var(1), var(0), var(2), var(0), var(3), var(4))),
+    ]
+    for p, q in t8_witnesses:
+        assert total_consts(q) == 0 and len(p) == len(q) + 1 and phi(q) >= phi(p)
+        sep = find_separating_word(p, q, max_len=len(p))
+        assert sep is not None and matches_pattern(p, sep) is not None and matches_pattern(q, sep) is None
+        v4_checks += 1
+
     return {
         "passed": True,
         "numvars_q_le_3_pairs_checked": numvars_q_le_3_checked,
@@ -681,6 +767,7 @@ def verify_criterion_5_extended_frontier_bounds() -> dict[str, Any]:
         "all_distinct_d1_separations_verified": len(all_distinct_verified),
         "all_distinct_d1_cases": all_distinct_verified,
         "v3_frontier_checks": v3_checks,
+        "v4_frontier_checks": v4_checks,
     }
 
 
