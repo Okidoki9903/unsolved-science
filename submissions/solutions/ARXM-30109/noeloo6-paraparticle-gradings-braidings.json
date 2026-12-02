@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30109",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Resolves Module 1 (Objectives 1-3 for generator-homogeneous abelian gradings and primitive braided coproducts) and the Module 2 graded multinomial and single-mode order-p Fock norm identities of Kanakoglou (2012, arXiv:1210.2348v1) across all six quotient paraparticle algebras (P_B, P_F, P_BF, P_FB, SCR, SAR) in Lean 4: proves the exact iff bicharacter compatibility classification via faithful Fock representations, 2-rank surjection obstruction (4 | |G|, no cyclic group for P_BF/SAR), uniqueness on the Yang-Jing Z_2 x Z_2 grading, Scheunert universal R-matrix classification on k[Z_2 x Z_2] (including a 4-term non-triangular witness for P_FB/SCR), Radford-Majid bosonization Hopf structures, graded anticommuting/nilpotent multinomial theorems, order-p Pauli exclusion, and Table 1 Row 6 sign-typo audit.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-paraparticle-gradings-braidings/README.md",
+  "proof_file": "artifacts/noeloo6-paraparticle-gradings-braidings/ParaparticleGradingsBraidings.lean",
+  "paper": "artifacts/noeloo6-paraparticle-gradings-braidings/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXM-30109/paraparticle-gradings-braidings"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Proves the exact iff classification of generator-homogeneous abelian gradings and primitive braided Hopf structures on all six quotient paraparticle algebras (P_B, P_F, P_BF, P_FB, SCR, SAR), establishes the 2-rank surjection obstruction and uniqueness on the Yang-Jing grading, classifies all 16 Scheunert R-matrices on k[Z_2 x Z_2] (with a 4-term non-triangular witness for P_FB/SCR), constructs the Radford-Majid bosonization for all six regimes, and proves the §4.2 anticommuting/nilpotent multinomial and order-p Fock norm identities in Lean 4.",
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "arXiv:1210.2348v1 (Kanakoglou 2012, Symmetry 4(4), 564-588)",
+        "relation": "weaker"
+      },
+      {
+        "source": "arxiv",
+        "ref": "arXiv:0912.1070 (Kanakoglou-Daskaloyannis 2009)",
+        "relation": "related"
+      },
+      {
+        "source": "openalex",
+        "ref": "Toppan 2021, J. Phys. A 54, 115203 (Z_2 x Z_2-graded parastatistics)",
+        "relation": "related"
+      },
+      {
+        "source": "mathlib",
+        "ref": "Mathlib v4.36.0 (no paraparticle algebra or braided Green ansatz modules)",
+        "relation": "none_found"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Gives an exact test for when six mixed paraparticle algebras permit abelian group gradings, braided coproducts, universal R-matrices, and ordinary bosonized Hopf algebras, plus closed-form anticommuting multinomial and Fock norm formulas, all checked in Lean 4.",
+    "why_it_matters": "Answers Kanakoglou's open questions on which groups and braidings work for mixed paraparticles, rules out all cyclic groups for P_BF and SAR, finds a non-triangular R-matrix for P_FB, and fixes a sign error in Table 1 of the source paper.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves all three algebraic objectives of Module 1 for generator-homogeneous abelian gradings and the Module 2 anticommuting/nilpotent multinomial and Fock norm identities with a machine-checked Lean 4 proof.",
+    "if_scaled": "If extended beyond generator-homogeneous abelian gradings and single-mode norms, these methods could help classify non-abelian braidings, decompose general multimode Fock spaces, and study spectra of paraparticle Jaynes-Cummings models.",
+    "limits": "Assumes abelian grading groups, generator-homogeneous gradings, and primitive braided generators; does not treat non-abelian gradings, general multimode (m, n) Fock space decompositions, or the Section 5 physical Hamiltonians."
+  }
+}
