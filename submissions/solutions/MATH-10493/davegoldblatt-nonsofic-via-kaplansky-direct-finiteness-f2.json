@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10493",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Oct 2026 OpenAI preprint gives a finitely presented torsion-free G with F2[G] not directly finite; non-soficity is a corollary via Elek–Szabó.",
+  "spec_issue": {
+    "loophole": "The card states existence of a non-sofic countable group as the result. The dated preprint's Theorem 1.1 is a counterexample to Kaplansky's direct finiteness conjecture over F2. Non-soficity is not proved directly: it is inferred from Elek–Szabó [ES04, Corollary 4.7], which says sofic groups have stably finite group algebras.",
+    "proposed_fix": "Attribute to the OpenAI preprint dated October 4, 2026, Theorem 1.1. The theorem claims a finitely presented torsion-free group G with a finite two-dimensional classifying complex, and elements a, b, c in F2[G] with ab = 1, ac = 0 and c ≠ 0, so ba ≠ 1. Success for the card means checking those three identities in F2[G] for the stated presentation, then applying Elek–Szabó Corollary 4.7 to conclude G is not sofic. Since G is finitely presented, the card's 'discrete, countable' requirement is subsumed. No free-by-amenable group can be the witness: Ara, O'Meara and Perera proved stable finiteness for group algebras of such groups over division rings, so F2[G] would be directly finite. Likewise, a candidate presented only in characteristic zero is rejected, since group algebras in characteristic zero are directly finite for every group. Attribute this result to the cited preprint and record independent proof review separately."
+  },
+  "artifact_file": "artifacts/davegoldblatt-nonsofic-via-kaplansky-direct-finiteness-f2/source_check.py",
+  "references": [
+    "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/A-Torsion-Free-Group-Algebra-That-Is-Not-Directly-Finite-October-4-2026/direct-finiteness.pdf",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Group_theory"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10479",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "A Sept 23, 2026 preprint claims Hilbert–Smith for second-countable locally compact groups acting faithfully on connected, boundaryless n-manifolds.",
+  "spec_issue": {
+    "loophole": "The card's statement omits hypotheses that Theorem 1.1 uses: the group is second countable and Hausdorff, the action is jointly continuous, and the manifold is connected, second countable, and has no boundary. The core step is Theorem 1.2, which excludes faithful actions of the p-adic integers Z_p.",
+    "proposed_fix": "Attributed to the preprint (Theorem 1.1): let n ≥ 1 and let G be a locally compact, second-countable Hausdorff group acting faithfully and jointly continuously on a connected Hausdorff second-countable topological n-manifold without boundary; show G is a Lie group. Compactness, orientability, and triangulability are not required. Success goes through Theorem 1.2: every jointly continuous Z_p-action on such a manifold has nonzero kernel. Manifolds with boundary and non-second-countable settings are not treated in the excerpt. Faithful is not the same as free. The paper states that faithfulness requires only that no nonidentity element fixes every point; point stabilizers need not be trivial, and fixed points and arbitrary stabilizers are allowed. A submission that rules out Z_p actions only when they are free, or only when every point stabilizer is trivial, therefore does not establish Theorem 1.2 or the card's statement. Theorem 1.2 asserts nonzero kernel for every jointly continuous Z_p action on a connected boundaryless n-manifold. Attribute this result to the cited preprint and record independent proof review separately."
+  },
+  "artifact_file": "artifacts/davegoldblatt-hilbert-smith-connected-second-countable/source_check.py",
+  "references": [
+    "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-Hilbert-Smith-conjecture-in-every-finite-dimension-September-23-2026/paper.pdf",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Topology"
+  ]
+}

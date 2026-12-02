@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10474",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "A preprint's Theorem 1.1 claims a finitely generated torsion-free group whose reduced K₀ assembly map has an infinite-order kernel class.",
+  "spec_issue": {
+    "loophole": "The card says only 'the assembly map is an isomorphism', without naming a group class or coefficients. The OpenAI preprint dated September 23, 2026 targets the coefficient-free reduced map µ_r : K_*(BG) → K_*(C*_r G) for torsion-free G. Its Theorem 1.1 claims an injective homomorphism i : Z² → G_inj and a class c ∈ H²(BG_inj; Z) with ⟨(Bi)^*c, [T²]⟩ = 1 and i_*(β) = 0 in K₀(C*_r G_inj).",
+    "proposed_fix": "Restate the card for the coefficient-free reduced assembly map, with G a torsion-free discrete group. Status: rational injectivity claimed false (preprint Theorem 1.1, Sept 23, 2026, unrefereed). The claimed witness is h = (Bi)_*[D_{T²}], the image of the torus Dirac class. It has infinite order in K₀(BG_inj), and its reduced assembly image is zero. Left untreated: surjectivity, and injectivity for more restricted classes such as finitely presented torsion-free groups. Using this result to refute the conjecture for finitely presented torsion-free groups is unsupported, because the paper states that finite presentation is not part of its conclusion. A claim that the map fails to be surjective for G_inj is also not established by this source. Attribute this result to the cited preprint and record independent proof review separately."
+  },
+  "artifact_file": "artifacts/davegoldblatt-baum-connes-torsion-free-injectivity-counterexample/source_check.py",
+  "references": [
+    "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/A-Torsion-Free-Counterexample-to-Reduced-Baum-Connes-Injectivity-September-23-2026/paper.pdf",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Topology"
+  ]
+}
