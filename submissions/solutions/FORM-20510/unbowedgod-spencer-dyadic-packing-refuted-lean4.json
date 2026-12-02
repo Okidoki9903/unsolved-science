@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20510",
+  "contribution_type": "solution",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Settles Problem 3 (J. Spencer) of the source list: is lim f_d(n)^(1/2^n) = infinity, where f_d(n) counts packings of the d-dimensional unit cube by 2^n dyadic boxes of volume 2^-n? Also Problem 1.3 of Janson, Randall and Spencer (2002), open for d >= 3. The answer is no in every dimension: f_d(n) <= 4^((2^d-1)*2^n), and for d >= 1 the limit exists, is finite and lies in [sqrt(d), 4^(2^d-1)]. Lean proves this for the closed boxes of R^d, including the equivalence of the packing and covering definitions. Corollary, also in Lean: the critical probability of dyadic tilings is positive in every dimension, answering open problem (ii) of Angel, Holroyd, Kozma, Wastlund and Winkler (d >= 4). Scope: no exact formula for f_d(n); the constants are not sharp; the other nine problems of the list are not addressed.",
+  "artifact_file": "artifacts/unbowedgod-spencer-dyadic-packing-refuted-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-spencer-dyadic-packing-refuted-lean4/DyadicPackings.lean",
+  "references": [
+    "https://doi.org/10.1016/j.tcs.2003.09.012",
+    "https://erikdemaine.org/papers/DagstuhlGames2002Open/paper.pdf",
+    "https://doi.org/10.1002/rsa.10051",
+    "https://www2.math.uu.se/~svantejs/papers/sj142.pdf",
+    "https://arxiv.org/abs/1107.2636"
+  ],
+  "payload": {
+    "source_question": "Appendix B, Problem 3 (J. Spencer): is it true that lim_{n->infinity} f_d(n)^(1/2^n) = infinity? Same as Janson, Randall, Spencer (2002), Problem 1.3.",
+    "answer": "No, for every d. f_d(n) <= 4^((2^d-1)*2^n) for all d and n, so the 2^n-th roots are bounded; for d >= 1 they increase to a finite limit between sqrt(d) and 4^(2^d-1).",
+    "theorems": [
+      "DyadicTilings.spencer_question_negative",
+      "DyadicTilings.numTilings_le",
+      "DyadicTilings.exists_limit",
+      "DyadicTilings.isTiling_iff_ncard",
+      "DyadicTilings.finite_tilings",
+      "DyadicTilings.good_dim",
+      "DyadicTilings.tilingProb_tendsto_zero",
+      "DyadicTilings.criticalProb_pos"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20510/artifacts/unbowedgod-spencer-dyadic-packing-refuted-lean4/DyadicPackings.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
