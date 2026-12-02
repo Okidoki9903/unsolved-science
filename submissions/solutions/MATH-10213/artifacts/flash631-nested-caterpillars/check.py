@@ -12,7 +12,7 @@ DIRECTORY = Path(__file__).resolve().parent
 def main():
     results = {}
     checkers = (
-        "pure/check.py", "check_zero_three.py", "check_one.py", "near2.py",
+        "pure/check.py", "all-cut-paths-two/direct.py", "check_zero_three.py", "check_one.py", "near2.py",
         "prescribed/prescribed_one.py", "prescribed/prescribed_small.py",
         "joints/one_pendant.py", "joints/near2.py", "joints/near3.py",
         "private/ordinary.py", "private/odd-verify.py", "private/hooked-verify.py", "private/repeated/finite.py",

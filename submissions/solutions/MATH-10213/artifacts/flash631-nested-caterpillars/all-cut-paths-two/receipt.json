@@ -1,0 +1,63 @@
+{
+  "scope": "Cut paths at n=4m+2 for m=0..11 and m>=72; remaining unrestricted interval m=12..71.",
+  "hash rule": "SHA-256 of repository LF text bytes; compressed inputs are hashed as stored.",
+  "replay": "python -I -B -O check.py all",
+  "dependencies": "Python 3.12, z3-solver 4.13.3, .NET Framework C# compiler on Windows or Mono mcs/mono on Linux.",
+  "large order": {
+    "minimum m": 72,
+    "unbounded integer exclusions": 6,
+    "extended half masks": [
+      720896,
+      2670592,
+      1400832
+    ],
+    "unresolved half states": [
+      0,
+      2,
+      5
+    ],
+    "compatible residual pairs": [
+      0,
+      0,
+      9
+    ]
+  },
+  "finite counts": "finite-counts.json",
+  "independent checks": {
+    "isolated donor graphs": 1280,
+    "original Hilton fallbacks": 2,
+    "forced F/G switches": 316,
+    "consequent early switches": 160,
+    "rejected corrupt controls": 1
+  },
+  "sha256": {
+    "check.py": "184e1a53bf1398b52b53cb8e7b3af07c319bb7702dccfc7f6299de1c604222c5",
+    "direct-fixtures.json.gz": "f6ce58eab7686c2f5abad2e0e14f86242dc224685f7761aa1195d7451fa5b298",
+    "direct.py": "edd74e26b4a5c2b4e6e37fece0f9a73cfb0b719d04ae0fb85e33fd3e7abc0d26",
+    "finite-counts.json": "ee7e4f34641a0d28bede4947551ae601e8d046477c041169a8035a2576f2c1a1",
+    "finite_controls.py": "37559f3075c681b202d7f534a7058e317c588ca70ff4e0d27c95832943864254",
+    "HALF-ADVANCED.md": "c6955ef4a28bee40a9cd1d14e76764721045dd036cf19a1e9563b846c5662b4d",
+    "HALF-BRIDGE.md": "677bd19a7d28cf689886e0f998a364fc686e54d56b8d11ac2516b929ac943aa6",
+    "HalfAdvanced.cs": "3dd28b9520aaaf6599fa3cdcbe38e5fc6dae44780c8c8356f13c2ff68a441dc1",
+    "HalfBridge.cs": "7c3bbd9020c81c19631ed7cbb5f4feb9719fa17df7f69a022f53a2080cd43753",
+    "INTEGER-BRIDGE.md": "4449b0c778cf57292ae07858e7b610e0e25706f85103741155943d451f1fb1f9",
+    "intervals.py": "8dd76d92ec054cd53404aeb2728e1dea7387bbeeec50dae4b6ee62642ab3bd52",
+    "ISOLATED.md": "689ecb799279ad9d252edf04bbad4c216114f9c4d56ff49d9b3c03a9470027cf",
+    "PORTFOLIO.md": "6ea8f5232356ea3f0219a5b47920d34c4e24057ca162b02065ec927acb6e26c2",
+    "PortfolioAudit.cs": "e05617872e1a9c009f5901539fe65498f4572dde7aecf8b3b57141b9c87755c4",
+    "README.md": "fa551130db55acb46d30b9743931883cf75c164d5598912f72797d6ab18bfbda",
+    "REPEATED.md": "16501fe9b0d322ed4433114eb0dbef7e0fc4236ed30d49ae208d0275c8af4ac5",
+    "repeated.py": "72984ca66059aac3e83e6f9e554db11455d49ff5bce5ac7f5ee5b6359105088a",
+    "repeated_controls.py": "0bdebb2952abf2109747cfe5c20f1a72e26f4da9d906a1c6b3b4dd9d93af466e",
+    "RESTRICTED-PORTFOLIO.md": "f5459ab8180133fc84bab5419cf2272aebe5a9365592b1dae165f98db2fe47d5",
+    "small_grafts.py": "5b1b33f775efe64f1734558c5a38d9aa52e3472399cbe2508c0fc114bbbc31d6",
+    "SmallWide.cs": "7788ed08b07d80c8e22969d7bb3aab254397a427201ee05ca59ddff18195ed2b",
+    "startup-witnesses.json.gz": "b0527dd948b4108e304ad8ebf07042891b141a6c937125794313712c619f4821",
+    "transport_bounds.py": "404081def60cf16244860183cee5cb238809b5efc020be63742bed35a6fc5fd4",
+    "../density/density_one_two.py": "c7e3e0f34183cd9e85558fd87fead00d65b91e222b9b29d915ba9e77d5174318",
+    "../density/okee2.py": "4a0d6a8e20bdde45caf795e501b0e4eb7d26182e4d15a06c59090729a064f3bb",
+    "../density/path_density.py": "d84703426381e0fc87513c4cdde423b29cdd163034d669a0b4cd667e9c5acf4d",
+    "../density/relocated_two.py": "095b034e80c4d8990e1f83716aec879f4faa43992c3baec7e0349ce761c995c4",
+    "../density/degree-six-two/pairings.py": "dbce181bbeec5e5b5da7a89f3aedf9de30787786882b7b1daccad72eb2aeef7c"
+  }
+}

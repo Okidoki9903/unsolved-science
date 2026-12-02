@@ -10,6 +10,8 @@ A pure snake can also carry **any number of additional triangles at any one pres
 
 ## Cut paths and prescribed fans
 
+**For hooked orders $4m+2$, every cut-path shape has an almost-graceful labeling when $0\le m\le11$ or $m\ge72$, at any maximum degree.** The first range ends at 46 triangles. The second starts at 290. Orders 50 through 286 in steps of four remain outside the unrestricted theorem. The proof uses exact finite matching, a finite calculation on two windows of letters, and six unbounded integer inequalities. [Proof and replay](all-cut-paths-two/README.md)
+
 **Every triangular cactus whose cut vertices induce a path is graceful at every order congruent to 0 or 1 modulo 4, with no degree bound.** At $4m$ the proof uses the reversed Skolem and Davies pairings. Its choice of construction depends on whether the central move agrees with a neighbor. At $4m+1$ the two middle moves determine the repair in Bang’s pairing. The one-triangle graph has a direct labeling. Rosa’s conjecture for general triangular cacti remains open. [Complete $4m$ theorem](all-cut-paths-zero/README.md) · [Independent $4m$ checks](all-cut-paths-zero/independent/README.md) · [Complete $4m+1$ theorem](all-cut-paths-one/README.md)
 
 | What is prescribed | Orders and scope | Proof and replay |
