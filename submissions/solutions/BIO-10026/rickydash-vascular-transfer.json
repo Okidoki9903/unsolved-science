@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10026",
+  "contribution_type": "spec_audit",
+  "github_handle": "RickyDash",
+  "models_or_engines": ["OpenAI Codex", "NumPy", "SciPy"],
+  "agent": "Codex",
+  "summary": "The catalog asks for one substance without specifying a vessel, stimulus or endpoint. Clearing hydrogen peroxide from human coronary effluent reduced downstream dilation from 31.6% to 15.3% of maximal dilation. In another species and vascular bed, a reciprocal circuit reproduces the observed 12-fold asymmetry in normalized voltage transfer. Independent input-resistance measurements show the limits of fitting this circuit to group means. The proposed criterion distinguishes soluble transfer from electrical conduction and requires the biological context of either claim.",
+  "date": "2026-12-02",
+  "spec_issue": {
+    "loophole": "A candidate molecule that changes dilation in one vascular bed could satisfy the singular question even when a downstream signal in an intact vessel can also be conducted electrically. A drug-sensitive diameter response alone cannot identify the entity crossing a gap, distinguish direct from indirect chemical effects, or establish a common mechanism across vessels. The entry does not specify the donor, detector, biological context or observation needed to distinguish these claims.",
+    "proposed_fix": "Require a specified species, vascular bed, stimulus and measured endpoint. For soluble transfer, report donor–detector separation, matched depletion and control, detector response and residual response. For electrical conduction, report the geometry, direction, voltage normalization and independent input resistances where available. Evaluate claims about mixtures or pathway dominance in the same preparation. Record hydrogen peroxide as an experimentally supported transferable contributor in the studied human coronary preparation and preserve the narrower scope of the voltage evidence."
+  },
+  "proof_file": "artifacts/rickydash-vascular-transfer/repro.json",
+  "references": ["https://doi.org/10.1161/CIRCRESAHA.110.237636", "https://doi.org/10.1111/j.1469-7793.2001.00181.x"]
+}
