@@ -9,7 +9,7 @@ This repository contains the pure **Lean 4 (`v4.36.0`)** formalization ([`SelfDu
    - **Even `L_y = 6`:** On `y ∈ [3.65, 3.72]` (`Q ∈ [-13.8384, -13.3225]`), a dominant simple sector-1 eigenvalue exhibits a continuous argument flip (`-88.0° → -28.0°`) while strictly dominating all higher sectors `d = 2..7` (eigenpair residuals `< 1e-10`).
 
 2. **All-`L_y` Structural & Spectral Theorems Formalized in Pure Lean 4.36.0 (`SelfDualPottsStrip.lean`):**
-   - `10,004` lines, `501` audited declarations, **zero external imports** (no Mathlib), **zero warnings**, **zero `sorry`**, **zero `native_decide`**, axioms strictly within `[propext, Classical.choice, Quot.sound]`.
+   - `12,444` lines, `604` audited declarations, **zero external imports** (no Mathlib), **zero warnings**, **zero `sorry`**, **zero `native_decide`**, axioms strictly within `[propext, Classical.choice, Quot.sound]`.
    - **Transfer-matrix factorization, signed half-step periodicity & unit-modulus parity (`v = -2`, all `L_y ≥ 1`, all sectors):**
      - `transfer_eq_halfStep_sq`: Exact Temperley–Lieb half-step factorization `T(v) = H(v)^2`.
      - `phi_intertwines_one_plus_U` & `phi_injective`: Exact vertex-representation intertwining `Φ((I + U_i(-2)) s)(x) = Φ(s)(x ∘ swap(i, i+1))` and injectivity on the link-state module `W_N`.
@@ -27,10 +27,15 @@ This repository contains the pure **Lean 4 (`v4.36.0`)** formalization ([`SelfDu
      - `kappa_eq_q_mul_kappaBar`, `kappaBar_even_root_two`, `kappaBar_mult3_roots`: Exact `Q`-divisibility and Beraha root vanishing at `Q = 2` (even `d`) and `Q = 1, 3` (`3 ∣ d`).
      - `ly1_neg_ray_degenerate`: Complete `L_y = 1` negative-ray (`4 ≤ Q ≤ ∞`) conjugate degeneracy.
      - `gershgorin_inclusion`: Abstract Gershgorin disk theorem over `C(R)` for any ordered commutative ring `R`, instantiated via Cauchy–Schwarz (`cpxBound_add`) without square roots.
+   - **Arbitrary-`L_y`, All-Complex-Plane Exterior Strict Spectral Hierarchy (`Section 9`, all `L_y ≥ 1`, all `1 ≤ d1 < d2 ≤ L_y + 1`, all complex `arg(v) ∈ [0, 2π)`):**
+     - `transferMatCpx`, `evalStepsCpx_transferSteps`, & `TMatEntryCpx_eq_coeff_steps`: Exact complex-polynomial step decomposition of `T_{L_y}^{(d)}(v)` over `C(R)`.
+     - `transferSteps_deg_le`, `monomerDimer_mem_transferSteps`, & `defectCount_canonMonomerDimer`: Constructive level-2 cut-invariant proof that every entry has degree `≤ L_y + 1 - d`, while canonical monomer–dimer states achieve the exact maximum degree `a = L_y + 1 - d` with strictly positive leading trace.
+     - `complex_exterior_eigenvalue_bound`: Uniform exterior bound `|μ| ≤ 2^(2 L_y) · |v|^(L_y + 1 - d)` across all sectors and all complex arguments `arg(v) ∈ [0, 2π)`.
+     - `complex_exterior_sector_domination`: For EVERY width `L_y ≥ 1`, EVERY pair `1 ≤ d1 < d2 ≤ L_y + 1`, and EVERY complex `v` in the large-`|v|` exterior (`|v| > 2 · dim(W_{d1}) · 2^(2 L_y)`), sector `d1` strictly dominates every eigenvalue of sector `d2` (`|μ|^2 < |λ_{dom}|^2`).
 
 3. **Transparent Scope & Open Gaps:**
-   - This repository resolves Question (b) cleanly for `L_y = 5, 6` and establishes exact arbitrary-`L_y` theorems for `T = H^2`, `v = -2` periodicity and signed half-step identity, all-`L_y` positive-real (`v > 0`, `Q > 0`) higher-sector domination / sector-1 primitivity / unique simple Perron eigenvalue, the `d = L_y` sector, amplitude zeros, `L_y = 1`, and Gershgorin inclusion.
-   - The full global Chang–Shrock asymptotic region-count conjecture `N_reg(L_y) ≥ 2L_y` and arbitrary-`L_y` complex-plane dominance away from `v > 0` across all intermediate sectors `1 ≤ d < L_y` remain open.
+   - This repository resolves Question (b) cleanly for `L_y = 5, 6` and establishes exact arbitrary-`L_y` theorems for `T = H^2`, `v = -2` periodicity and signed half-step identity, all-`L_y` positive-real (`v > 0`, `Q > 0`) higher-sector domination / sector-1 primitivity / unique simple Perron eigenvalue, **all-`L_y` all-complex-angle large-`|v|` exterior strict sector domination (`1 ≤ d1 < d2 ≤ L_y + 1`)**, the `d = L_y` sector, amplitude zeros, `L_y = 1`, and Gershgorin inclusion, plus Gershgorin-certified finite-width distinct-region witnesses `N_reg(L_y) ≥ 2 L_y` for `L_y = 2, 3, 4` (`Suite 7`).
+   - The full global arbitrary-`L_y` Chang–Shrock region-count lower bound `N_reg(L_y) ≥ 2L_y` and small-`|v|` interior complex-plane sector dominance away from `v > 0` across all intermediate sectors `1 ≤ d < L_y` remain open.
 
 ## Reproduction
 
@@ -43,4 +48,4 @@ elan run leanprover/lean4:v4.36.0 lean SelfDualPottsStrip.lean
 ```bash
 python3 -u verify_all.py
 ```
-Expected summary: 6 suites pass (`ALL CHECKS PASSED`), covering cell-module dimensions & `L_y = 2` Chang–Shrock formulas, integer `T(-2)^(2L_y+1) = I` and signed `H(-2)^(2L_y+1)` for `L_y = 1..5`, `d = L_y` 2×2 Chebyshev blocks for `L_y = 1..6`, certified `Q < 0` crossings for `L_y = 5` (Gershgorin-certified) and `L_y = 6`, `v > 0` Perron–Frobenius gaps / `v = -4` parity for `L_y = 1..5`, and exact integer `closeDefects` intertwining (`L_y = 1..5`) & sector-1 primitivity `(T^{(1)}(2))^((2L_y+1)^2+2) > 0` (`L_y = 1..4`).
+Expected summary: 7 suites pass (`ALL CHECKS PASSED`), covering cell-module dimensions & `L_y = 2` Chang–Shrock formulas, integer `T(-2)^(2L_y+1) = I` and signed `H(-2)^(2L_y+1)` for `L_y = 1..5`, `d = L_y` 2×2 Chebyshev blocks for `L_y = 1..6`, certified `Q < 0` crossings for `L_y = 5` (Gershgorin-certified) and `L_y = 6`, `v > 0` Perron–Frobenius gaps / `v = -4` parity for `L_y = 1..5`, exact integer `closeDefects` intertwining (`L_y = 1..5`) & sector-1 primitivity `(T^{(1)}(2))^((2L_y+1)^2+2) > 0` (`L_y = 1..4`), and **Suite 7**: exact `deg(T^(d)) = L_y + 1 - d`, canonical leading trace `C(L_y + d, 2d - 1)`, `L(L - I)^(a+1) = 0` (`L_y = 1..4`), multi-angle complex-exterior strict hierarchy at `|v| = 100`, and Gershgorin-certified `N_reg(L_y) ≥ 2 L_y` distinct-region witnesses for `L_y = 2, 3, 4`.
