@@ -5,6 +5,14 @@
 - **Submission file:** `submissions/solutions/LIFE-20002/rickydash-label-projection-split-reproducibility.json`
 - **Models / engines used:** GPT-6 Astra Pro; existing Open Problems components executed with native Viash 0.9.7 and pinned Python dependencies.
 
+## Catalog CI routing failure requiring maintainer disposition
+
+On delivery head 7a8d9b0d, submission verification, artifact checks and the informational prior-art check passed. The new [System-1 workflow failed](https://github.com/Okidoki9903/unsolved-science/actions/runs/46867070181/job/143411131505) after routing LIFE-20002 to math_lean: "No .lean proof file found in submission directory."
+
+The [upstream registry](https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/verifiers/registry.py#L21-L53) omits LIFE and defaults unmatched prefixes to mathematics. The dispatcher does not filter contribution types. No documented field is missing from this spec_audit; current contribution instructions retain maintainer review. A read-only import reproduced the routing. The current biology plugin is also not a label-projection verifier.
+
+`random_control/evidence/CATALOG_CI_DIAGNOSTIC.md` preserves the source, observed failure and independent audit. The protection snapshot lists the successful validate-and-verify context as required; the new failed job is not listed there, but remains an actual failure. No grading infrastructure, acceptance condition, permission or contribution category was changed. Both scientific campaigns remain complete and independently verified. This draft does not claim all CI passed.
+
 ## 2026-12-02 follow-up: reproducible random-label controls
 
 The existing random-label control uses a separate global NumPy stream and has no seed option. The focused [task draft #45](https://github.com/openproblems-bio/task_label_projection/pull/45) adds an optional uint32-range seed, including zero, with an isolated legacy RandomState. Omission preserves incoming global-stream behavior; training frequencies, sampling, output schema and cell ordering stay unchanged. This is an opt-in extension, not a claim that stochastic controls are inherently erroneous or that one seed guarantees whole-workflow determinism.

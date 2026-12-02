@@ -239,6 +239,10 @@ was 167,144 and 169,804 KiB respectively. Random draws averaged 0.714 s
 (0.642–0.818 s), with recorded child peak RSS 127,828 KiB. These observations
 are not a controlled speed benchmark or total process-tree memory measurement.
 
+## Catalog CI status
+
+At catalog head `7a8d9b0d`, three workflows passed and the new universal dispatcher failed by routing LIFE to `math_lean`. The required submission check passed; not all CI is green. [The preserved diagnostic](evidence/CATALOG_CI_DIAGNOSTIC.md) records the failed job, source and actual registry reproduction. No verifier or acceptance condition was changed. Later exact-head statuses appear in the catalog draft.
+
 ## Reproduce
 
 Requirements: Linux, Git, curl, Java 21, Python 3.12, outbound access to the source

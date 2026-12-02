@@ -1,3 +1,32 @@
+# Publication checkpoint: completed science, failed upstream routing check
+
+Observed 2 December 2026. Both scientific campaigns, numerical reviews and
+uploads have finished. Task draft #45 is open at 461f0250; hosted Test 46866436565
+is action_required with zero jobs. Catalog head 7a8d9b0d completed three successful
+workflows and one failed new universal-dispatch workflow. The latter selects
+math_lean for LIFE-20002 and asks for a Lean proof; it did not run a compatible
+single-cell scientific verifier. The required validate-and-verify context passed.
+
+The CI diagnostic and independent audit are preserved in
+[random_control/evidence/CATALOG_CI_DIAGNOSTIC.md](random_control/evidence/CATALOG_CI_DIAGNOSTIC.md).
+Fork main was safely fast-forwarded 3924a870 to current upstream 54eb6fad after
+verifying 0 unique fork commits and 14 upstream commits. No grading rules,
+contribution type, repository permissions or unrelated branches were changed.
+
+The complete scientific evidence stays immutable at d334e0b719c2098caa285d8bb0b5acafd6359c64.
+This documentation follows audited delivery 7a8d9b0d; later exact-head CI results
+are recorded in existing catalog draft #3416. Do not infer all-green CI or reuse
+an earlier head's status. Both relevant PRs remain draft/unmerged. The next
+meaningful action is maintainer review of the task patch and catalog dispatch.
+
+To resume, inspect the current head and checks at
+https://github.com/Okidoki9903/unsolved-science/pull/3416 and
+https://github.com/openproblems-bio/task_label_projection/pull/45 before changing
+anything. README.md contains exact experiment commands; no rerun is needed to
+recover the completed result. The following checkpoints remain dated history.
+
+---
+
 # Latest continuation: reproducible random-label controls
 
 Completed evidence is published at
