@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21810",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Disproves Conjecture 4.1 and proves Definition 4.2 ill-defined in Terauds (2013, J. Stat. Phys. 152:954-968, arXiv:1303.3260v2) in every dimension d >= 1 (including 1D C^infty periodic pure-point-diffractive and purely atomic Delone-set Dirac-comb counterexamples), and proves a quantitative Besicovitch B^1 / uniform L^infty positive continuity repair theorem.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-autocorrelation-weak-star-disproof/README.md",
+  "proof_file": "artifacts/noeloo6-autocorrelation-weak-star-disproof/AutocorrelationWeakStarDisproof.lean",
+  "paper": "artifacts/noeloo6-autocorrelation-weak-star-disproof/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21810/autocorrelation-weak-star-disproof"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Disproves Conjecture 4.1 and shows Definition 4.2 is ill-defined in Terauds (2013, arXiv:1303.3260v2) in every dimension d >= 1 via smooth periodic and Delone Dirac-comb counterexamples, and proves a quantitative Besicovitch B^1 continuity repair theorem.",
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "arXiv:1303.3260v2",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Disproves a 2013 diffraction conjecture in every dimension by showing autocorrelation is not weak-* continuous, and proves a repaired continuity theorem in Besicovitch B^1 norm.",
+    "why_it_matters": "Prevents mathematical-diffraction researchers from relying on an unsound continuity claim and supplies a sound norm where continuity does hold.",
+    "honest_size": "wall",
+    "honest_size_reason": "Disproves Conjecture 4.1 in all dimensions d >= 1 and proves a matching positive repair theorem in Lean 4.",
+    "if_scaled": "If applied to quasicrystal models, the Besicovitch continuity bound could support rigorous stability analysis of diffraction spectra.",
+    "limits": "Addresses Conjecture 4.1 and Definition 4.2 of Terauds (2013); independent external peer review is pending."
+  }
+}
