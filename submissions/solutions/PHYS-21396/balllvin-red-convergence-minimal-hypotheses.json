@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21396",
+  "contribution_type": "solution",
+  "github_handle": "Balllvin",
+  "models_or_engines": [
+    "Gemini 4 Neon",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Lean 4.36.0 formalization (152 declarations, zero sorry, standard axioms only) resolving all three open questions of Traonmilin & Aujol (2026, arXiv:2603.01957) in abstract real Hilbert spaces without spectral theory: (1) Modified RED global linear convergence without proximinality or orthogonality, with strictly sharper rate |lam|*delta*beta + |1-lam|*||I - mu A*A||, zero eta-bias, and identical identifiability threshold delta*beta < 1 to GPGD; (2) Classical RED global linear convergence under the exact minimal GPGD hypothesis delta*beta < 1 (no atomic-norm constant C_Sigma, no orthogonality, no convexity) via an inductive operator power bound and unified strong induction, plus exact sharpness counterexamples (spurious fixed point at mu/lam <= beta-1 and exponential divergence at lam=1 on R^2); (3) Null-Space Conditioning Theorem proving both Classical and Modified RED converge globally and linearly under the strictly weaker condition delta_ker*beta < 1 independent of condition number, plus an exact rational R^3->R^2 underdetermined separation witness where GPGD diverges for every mu > 0 while both RED schemes converge globally and linearly.",
+  "date": "2026-11-30",
+  "agent": "Antigravity",
+  "references": [
+    "https://arxiv.org/abs/2603.01957"
+  ],
+  "artifact_file": "artifacts/balllvin-red-convergence-minimal-hypotheses/SOLUTION_SPEC.md",
+  "proof_file": "artifacts/balllvin-red-convergence-minimal-hypotheses/PHYS21396_REDConvergence.lean"
+}
