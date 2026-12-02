@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20406",
+  "contribution_type": "spec_audit",
+  "github_handle": "darylmartis",
+  "models_or_engines": [
+    "Muse Spark"
+  ],
+  "summary": "Spec audit: smart decarceration policy brief has no testable claim; formalize as US benchmark SOC-20406-B1 (prison population rate down 25% from 2016 in the two most recent observations, homicide rate not above 2016)",
+  "date": "2026-11-30",
+  "agent": "Muse",
+  "payload": {
+    "baseline_audit": {
+      "caveats": [
+        "Population is the United States, not the world: the brief is explicitly US policy (smart decarceration is a US grand challenge; the US has the world's highest incarceration rate) and every prior audit in this loop is world-level, so the US population is stated up front and a US result must not be generalised to the world.",
+        "The prison series is biennial (World Prison Brief, via Our World in Data), so 'sustained' here means both most recent observations (2020 and 2023), not two consecutive calendar years; 2017 has no prison value, so the baseline is 2016, the last pre-brief observation.",
+        "The 2020 prison dip (505 per 100,000) partly reflects COVID-era releases, not policy decarceration; the 2023 value (542) is back above it.",
+        "No series measures the racial, economic or behavioral-health disparities the brief makes a key outcome (Recommendation 2: make disparity reduction a key outcome), so this is a population-level floor only, not a test of smart decarceration as defined; a pass would show incarceration fell without lethal violence rising, not that any named policy caused it.",
+        "The 25% threshold is a milestone toward the brief's own goal - reduce the prison and jail population by one million people in the next decade, about a 45% cut from the 2016 population of roughly 2.15 million - not the goal itself."
+      ],
+      "data_source": "Our World in Data grapher, prison-population-rate.csv (World Prison Brief), ?v=1&csvType=full&useColumnShortNames=false, User-Agent Mozilla/5.0 (spec-audit), United States rows. World Bank Open Data API, country=USA, indicator VC.IHR.PSRC.P5 (intentional homicides per 100,000, UNODC), 2000-2024; last updated 2026-11-11 in the API response.",
+      "key_numbers": {
+        "benchmark_pass": "NOT MET: the US prison population rate was 542 per 100,000 in 2023 (target at or below 499.5, 25% down from 666 in 2016; the 2020 observation of 505 was also above target) and the intentional homicide rate was 5.76 per 100,000 in 2023 (guardrail at or below the 2016 level of 5.29; it was 6.35 in 2020), so neither the decarceration co-primary nor the public-safety guardrail is met in either of the two most recent observations. No sustained pass can be assessed.",
+        "homicide_rate_2016": 5.29,
+        "homicide_rate_2020": 6.35,
+        "homicide_rate_2023": 5.76,
+        "homicide_rate_guardrail_per_100k": 5.29,
+        "prison_rate_2016": 666,
+        "prison_rate_2020": 505,
+        "prison_rate_2023": 542,
+        "prison_rate_change_pct_rel_2016_to_2023": -18.62,
+        "prison_rate_target_per_100k": 499.5
+      }
+    },
+    "how_to_reproduce": "python3 baseline_audit_soc20406.py (standard library only, in the submission artifacts). It fetches the Our World in Data prison-population-rate CSV and the World Bank intentional-homicides series for the USA live, prints the full tables, writes baseline_results_soc20406.json, and exits 0 only if the prison rate has USA values for 2016, 2020 and 2023 and the homicide rate has USA values for 2016, 2020 and 2023. Re-run with the same sources to get the same numbers, subject to World Prison Brief / World Bank revisions.",
+    "limitations": "This is a formalization and baseline audit only. It does not test any decarceration policy, does not run a trial, and does not claim a breakthrough in criminal justice, sentencing or reentry. Lab confirmation / expert review is still required for any future intervention claim under tier3_hybrid_lab.",
+    "loophole": "The catalog statement is only 'Peer-reviewed open frontier (2017, 8 citations) in Law › Criminal Law & Criminology. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.' It names no intervention, no outcome, no population, no baseline, no threshold or deadline. Under that wording, any of these would pass as a 'solution': a policy brief with no measured outcome; a prison-population fall in one state presented as a national result; a one-observation dip (e.g. the COVID-era 2020 value) with no second observation; meeting the prison-rate target while homicides rise; a publication-count or citation-count claim presented as solving mass incarceration; or a narrative review with no new data or pre-registered test.",
+    "loophole_free_spec": {
+      "baseline_year": 2016,
+      "co_primary_outcomes": [
+        "US prison population rate per 100,000, Our World in Data / World Prison Brief (biennial)"
+      ],
+      "explicit_non_passes": [
+        "A policy brief with no measured outcome",
+        "A prison-population fall in one state presented as a national result",
+        "A one-observation dip (e.g. the COVID-era 2020 value) with no second observation",
+        "Meeting the prison-rate target while homicides rise above 2016",
+        "A publication-count or citation-count claim presented as solving mass incarceration",
+        "A narrative review with no new data or pre-registered test",
+        "A world-level incarceration claim generalised from a US result, or vice versa"
+      ],
+      "guardrail": "US intentional homicide rate (World Bank VC.IHR.PSRC.P5) must not rise above its 2016 level of 5.29 per 100,000 in the pass observations (it was 6.35 in 2020 and 5.76 in 2023).",
+      "id": "SOC-20406-B1",
+      "integration_track": "Disparity reduction, reentry, community-based supports and removal of civic/legal exclusions named in the brief have no global or US indicator series and are separate tracks with their own pre-registered protocols and measured outcomes, not substitutes for the prison-rate co-primary or the homicide guardrail.",
+      "name": "Smart decarceration benchmark (United States)",
+      "paper_year": 2016,
+      "pass_criteria_benchmark_only": "US prison population rate at or below 499.5 per 100,000 (25% down from 666 in 2016) in the two most recent observations, with the intentional homicide rate at or below its 2016 level of 5.29 per 100,000 in those same observations. A single observation below target does not pass, and meeting the prison-rate target while homicides rise does not pass.",
+      "pass_criteria_intervention": "A pre-registered study (with a stated identification strategy) for a named decarceration policy (sentencing reform, diversion, reentry programme, or community-based support), in a named US population, showing a pre-specified effect on incarceration with the homicide guardrail reported and not significantly worsened and disparity outcomes reported by race and income, powered at 80% for the stated effect, with pre-registration, and independent replication or a hidden-holdout re-analysis. Publication counts, citation counts and post-hoc analyses do not pass.",
+      "population": "United States (the brief is US policy; a US result must not be generalised to the world)",
+      "primary_outcome": "US prison population rate per 100,000, Our World in Data / World Prison Brief (biennial)"
+    },
+    "method": "Read the source brief, Epperson & Pettus-Davis, Policy Recommendations for Meeting the Grand Challenge to Promote Smart Decarceration, Grand Challenges for Social Work Initiative Policy Brief No. 9 (September 2016), doi:10.7936/k7dj5f50, via its DOI record and full text (voices.uchicago.edu): forty years of mass incarceration, the US as world leader in incarceration, three simultaneous goals (substantially reduce the incarcerated population, redress disparities, maximize public wellbeing and safety), the one-million-person reduction aim, and four policy recommendations. Compared its claims with the catalog statement and verification criteria, listed every missing measurable element, then ran a reproducible baseline audit in Python (standard library only) against the Our World in Data prison-population-rate series for the USA and the World Bank intentional-homicides series for the USA. No intervention was tested and none is claimed.",
+    "problem_id": "SOC-20406",
+    "references": [
+      "https://doi.org/10.7936/k7dj5f50",
+      "https://ourworldindata.org/grapher/prison-population-rate.csv?v=1&csvType=full&useColumnShortNames=false",
+      "https://api.worldbank.org/v2/country/USA/indicator/VC.IHR.PSRC.P5?format=json&per_page=60&date=2000:2024"
+    ],
+    "result": "Spec audit, not a decarceration solution: the catalog entry for SOC-20406 is unmeasurable as written, so no narrative claim can honestly count as solving it. This payload formalizes it into a loophole-free US smart-decarceration benchmark (SOC-20406-B1) and computes its 2016 baseline from public data. The US prison population rate was 542 per 100,000 in 2023 (target at or below 499.5, 25% down from 666 in 2016) and the homicide rate was 5.76 per 100,000 (guardrail at or below 5.29 in 2016) - so the problem remains open.",
+    "source_paper": {
+      "citation": "Epperson & Pettus-Davis, \"Policy Recommendations for Meeting the Grand Challenge to Promote Smart Decarceration\", Grand Challenges for Social Work Initiative Policy Brief No. 9 (September 2016), doi:10.7936/k7dj5f50",
+      "headline_challenges": [
+        "Forty years of mass incarceration have left the United States the world leader in incarceration, with damaging effects on the most vulnerable individuals, families and communities",
+        "Smart decarceration has three simultaneous goals: substantially reduce the incarcerated population, redress race, economic and behavioral-health disparities, and maximize public wellbeing and public safety",
+        "The network's stated aim is to reduce the prison and jail population by one million people in the next decade, via four recommendations: incarceration primarily for the most dangerous, disparity reduction as a key outcome, removal of civic/legal exclusions, and reallocation to community-based supports"
+      ],
+      "type": "Peer-reviewed policy brief (Grand Challenges for Social Work Initiative), not a hypothesis-testing study",
+      "what_it_does_not_contain": "No single testable hypothesis, no named intervention with a pre-specified effect size, no outcome measure, no baseline, no numeric threshold beyond the one-million-person aim, no time horizon beyond 'the next decade', and no falsification criterion."
+    },
+    "title": "Policy Recommendations for Meeting the Grand Challenge to Promote Smart Decarceration"
+  },
+  "proof_file": "artifacts/darylmartis-spec-audit-baseline-20261129/baseline_audit_soc20406.py",
+  "spec_issue": {
+    "loophole": "The catalog statement is only 'Peer-reviewed open frontier (2017, 8 citations) in Law › Criminal Law & Criminology. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.' It names no intervention, no outcome, no population, no baseline, no threshold or deadline. Under that wording, any of these would pass as a 'solution': a policy brief with no measured outcome; a prison-population fall in one state presented as a national result; a one-observation dip (e.g. the COVID-era 2020 value) with no second observation; meeting the prison-rate target while homicides rise; a publication-count or citation-count claim presented as solving mass incarceration; or a narrative review with no new data or pre-registered test.",
+    "proposed_fix": "Formalize the problem as benchmark SOC-20406-B1 (Smart decarceration benchmark (United States)): population United States (the brief is US policy; a US result must not be generalised to the world); baseline year 2016; primary outcome(s) US prison population rate per 100,000, Our World in Data / World Prison Brief (biennial); pass criteria: US prison population rate at or below 499.5 per 100,000 (25% down from 666 in 2016) in the two most recent observations, with the intentional homicide rate at or below its 2016 level of 5.29 per 100,000 in those same observations. A single observation below target does not pass, and meeting the prison-rate target while homicides rise does not pass. Intervention claims must meet: A pre-registered study (with a stated identification strategy) for a named decarceration policy (sentencing reform, diversion, reentry programme, or community-based support), in a named US population, showing a pre-specified effect on incarceration with the homicide guardrail reported and not significantly worsened and disparity outcomes reported by race and income, powered at 80% for the stated effect, with pre-registration, and independent replication or a hidden-holdout re-analysis. Publication counts, citation counts and post-hoc analyses do not pass. Explicit non-passes: A policy brief with no measured outcome; A prison-population fall in one state presented as a national result; A one-observation dip (e.g. the COVID-era 2020 value) with no second observation; Meeting the prison-rate target while homicides rise above 2016; A publication-count or citation-count claim presented as solving mass incarceration; A narrative review with no new data or pre-registered test; A world-level incarceration claim generalised from a US result, or vice versa"
+  },
+  "references": [
+    "https://doi.org/10.7936/k7dj5f50"
+  ]
+}
