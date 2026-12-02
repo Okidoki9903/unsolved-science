@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "title": "Two counterexamples to weighted occupation substitution in a phylogenetic tree model",
+  "entrypoint": {
+    "script": "check.py",
+    "command": "python check.py replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "Exact rational recursions and exhaustive ordered tree enumeration are deterministic. The larger floating point root-split recursion is a numerical illustration. A separate core Lean 4.36.0 proof verifies the expected-decrement recurrence.",
+  "datasets": [
+    {
+      "name": "Published mathematical specification only; the reproduction requires no empirical datasets",
+      "url": "https://arxiv.org/pdf/2303.02529v3",
+      "sha256": "a93a520bc7e7f1579802bfb87ac8888712aadd5906c0980ca15d2efd4fa7735d",
+      "version": "arXiv:2303.02529v3, 2025-04-18",
+      "license": "Creative Commons Attribution 4.0 per the arXiv version"
+    }
+  ],
+  "files": [
+    {
+      "path": "Occupation.lean",
+      "sha256": "f27a359cb2369bb7389d7ab5fd06f1ba074f0d4aab052a5236eb6aa4705efa3e"
+    },
+    {
+      "path": "README.md",
+      "sha256": "263efcef52c4e393c4cfefb1c0c5e988bffab420d79fdf6f23debe37bda07c83"
+    },
+    {
+      "path": "check.py",
+      "sha256": "05feb29794d6dc2e49129a7823de14378a6d9bf8875aa303e846a8556e93ab31"
+    },
+    {
+      "path": "proof.md",
+      "sha256": "73211cadafd6b4257a7c034ea1949e2dc9b02a65a47b3e0ceab14a496fb00f1d"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "7242524339a9388141e1383e79b66ac2fd4b82276448eae06b8fa428192ccd1f"
+    },
+    {
+      "path": "results/exact_sizes.csv",
+      "sha256": "b54db8774c7fe06d07dda25fd952934a41c3652cfa27ef80466b9431b24fc3b3"
+    },
+    {
+      "path": "results/finite_sizes.csv",
+      "sha256": "003ad3af4c9abec2ea200dba89cf3c3f7c10bb0fe13f7dd0bcd2fd34a30a4437"
+    },
+    {
+      "path": "results/results.json",
+      "sha256": "b96542fee08451505315238ba9d32bfb5579d1fbefe6855f1b560aa5de825a85"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "exact_binomial_reward_cases",
+      "value": 505,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "ordered_shapes_checked",
+      "value": 6917,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "quadratic_leading_coefficient",
+      "value": 1,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "quadratic_second_coefficient",
+      "value": -2.0677184019466934,
+      "output_file": "results/results.json"
+    }
+  ]
+}
