@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21492",
+  "contribution_type": "spec_audit",
+  "github_handle": "SkyMason",
+  "date": "2026-12-01",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Official PLCMOS v2 ONNX model",
+    "Python 3.11, SciPy and ONNX Runtime"
+  ],
+  "summary": "With 10% of 20 ms packets removed on the same 32 public speech clips, the mean PLCMOS v2 difference for repeating the previous packet versus zero fill changes from +0.211133 for isolated loss to -0.142082 for four-packet bursts. The within-clip ranking reverses on 17 of 32 clips. Every mask, score, input digest and method is archived.",
+  "artifact_file": "artifacts/skymason-matched-packet-bursts/README.md",
+  "spec_issue": {
+    "loophole": "A single overall packet-loss fraction can hide how temporal clustering changes the ranking of recovery methods. Comparing different recordings or different amounts of missing audio cannot isolate this feature.",
+    "proposed_fix": "Pair the two loss geometries on each clean reference clip. Within each block remove exactly four packets, with either four isolated losses or one contiguous burst. Retain per-clip scores, loss indices and paired method differences. Identify PLCMOS as a model-based metric."
+  },
+  "references": [
+    "https://doi.org/10.1109/OJSP.2025.3526552",
+    "https://github.com/microsoft/PLC-Challenge/tree/5b7a2ac2a2cde86f9ad1957985f33fe4a5803a3d/PLCMOS",
+    "https://github.com/microsoft/PLC-Challenge"
+  ],
+  "payload": {
+    "clips": 32,
+    "loss_fraction": 0.1,
+    "isolated_mean_delta": 0.211133,
+    "burst_mean_delta": -0.142082,
+    "within_clip_ranking_reversals": 17
+  }
+}
