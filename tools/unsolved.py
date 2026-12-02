@@ -410,7 +410,7 @@ def cmd_verify_lean(pid: str, file: str) -> int:
         print(f"Problem not found: {pid}", file=sys.stderr)
         return 1
     print(f"Lean 4 check for {pid}: {file}")
-    res = lean_check.check_file(pathlib.Path(file).resolve())
+    res = lean_check.check_file(pathlib.Path(file).resolve(), problem_id=pid)
     lean_check.print_result(res)
     libs = leanlib.matches(prob)
     if libs:

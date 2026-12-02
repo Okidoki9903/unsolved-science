@@ -506,6 +506,7 @@ def check_file(
     require_kernel_recheck: bool = False,
     *,
     base: str | None = None,
+    problem_id: str | None = None,
 ) -> LeanResult:
     try:
         shown = pathlib.Path(os.path.abspath(path)).relative_to(ROOT).as_posix()
@@ -513,7 +514,7 @@ def check_file(
         shown = str(path)
     res = LeanResult(path=shown)
     ref = reference_path(shown)
-    is_reference = ref is not None and ref.as_posix() == shown
+    is_reference = problem_id is None and ref is not None and ref.as_posix() == shown
     if ref is not None and (ROOT / shown).resolve() != ROOT / shown:
         res.fail("Lean proofs and reference statements must use regular paths without symlinks")
         return res
@@ -529,6 +530,8 @@ def check_file(
                          "(install elan: https://lean-lang.org/install)")
         res.compiled = None
         return res
+    if problem_id is not None:
+        ref = pathlib.PurePosixPath("formal", "challenges", f"{problem_id}.lean")
     try:
         reference = read_reference(ref, base) if ref is not None and not is_reference else None
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
