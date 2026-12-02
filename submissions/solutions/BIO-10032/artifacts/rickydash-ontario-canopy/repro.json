@@ -1,0 +1,135 @@
+{
+  "datasets": [
+    {
+      "name": "1kmZ172930554902019L",
+      "url": "https://download.fri.mnrf.gov.on.ca/api/api/Download/geohub_compressed_chm/utm17/1kmZ172930554902019L_Canopy.tif",
+      "sha256": "1879e0b26a375a6aad61f5f9d0e3fef4476ca20f48cf6718c62de645b5109210",
+      "version": "2019 leaf-on",
+      "license": "Open Government Licence – Ontario"
+    },
+    {
+      "name": "1kmZ172930555002019L",
+      "url": "https://download.fri.mnrf.gov.on.ca/api/api/Download/geohub_compressed_chm/utm17/1kmZ172930555002019L_Canopy.tif",
+      "sha256": "b5935c5d07112639b66190bd58bb4ace738271da1a4f5374c5b682d44589b4be",
+      "version": "2019 leaf-on",
+      "license": "Open Government Licence – Ontario"
+    },
+    {
+      "name": "1kmZ172940554902019L",
+      "url": "https://download.fri.mnrf.gov.on.ca/api/api/Download/geohub_compressed_chm/utm17/1kmZ172940554902019L_Canopy.tif",
+      "sha256": "a11e49cedecc2a8b6555c9d4281f0c4a1a3484c0cf7210d1310cac2074d51b5b",
+      "version": "2019 leaf-on",
+      "license": "Open Government Licence – Ontario"
+    },
+    {
+      "name": "1kmZ172940555002019L",
+      "url": "https://download.fri.mnrf.gov.on.ca/api/api/Download/geohub_compressed_chm/utm17/1kmZ172940555002019L_Canopy.tif",
+      "sha256": "4a5f940f946698f8c2e4700a14f009e5873480a2e19c86468462f8c06f0a1146",
+      "version": "2019 leaf-on",
+      "license": "Open Government Licence – Ontario"
+    },
+    {
+      "name": "1kmZ174500540202018L",
+      "url": "https://download.fri.mnrf.gov.on.ca/api/api/Download/geohub_compressed_chm/utm17/1kmZ174500540202018L_Canopy.tif",
+      "sha256": "c3b7e49d4cfd45ec01d88e404aff9bbbf036b4e5e8edd924ea4108441478de0a",
+      "version": "2018 leaf-on",
+      "license": "Open Government Licence – Ontario"
+    },
+    {
+      "name": "1kmZ174500540302018L",
+      "url": "https://download.fri.mnrf.gov.on.ca/api/api/Download/geohub_compressed_chm/utm17/1kmZ174500540302018L_Canopy.tif",
+      "sha256": "0e464bede3a5483e685ced1e0602d689ebb95c3250932ea18717279c7b0f4b96",
+      "version": "2018 leaf-on",
+      "license": "Open Government Licence – Ontario"
+    },
+    {
+      "name": "1kmZ174510540202018L",
+      "url": "https://download.fri.mnrf.gov.on.ca/api/api/Download/geohub_compressed_chm/utm17/1kmZ174510540202018L_Canopy.tif",
+      "sha256": "576be0926524bf9b59fea41af51f1c184780d768a6ddc23818a88d4ea15c5537",
+      "version": "2018 leaf-on",
+      "license": "Open Government Licence – Ontario"
+    },
+    {
+      "name": "Ontario NAD83 to CSRSv3 grid",
+      "url": "https://cdn.proj.org/ca_nrc_ON83CSv1.tif",
+      "sha256": "ef4f1e670797f3983b5b298eb73c72a0d05a89bf582e1f3bfc0b59b30bf81e73",
+      "version": "ON83CSv1, MTO 3a_0",
+      "license": "Open Government Licence – Canada"
+    },
+    {
+      "name": "Brauneder field station maps, boundaries and substrate tables",
+      "url": "https://ruor.uottawa.ca/server/api/core/bitstreams/085ff186-077e-47af-8068-27f6d0f10d6d/content",
+      "sha256": "e1193ba02d34e9c67e9d937bf0d585b6f201e153e10cae8f2f14a31fe6ce9c02",
+      "version": "2012 MSc thesis, 79-PDF-page repository copy",
+      "license": "Publicly accessible thesis, copyright retained by author; see repository record."
+    }
+  ],
+  "schema_version": "1.0",
+  "problem_id": "BIO-10032",
+  "title": "Independent lidar at eight historically registered forest-ring crossings",
+  "entrypoint": {
+    "script": "canopy.py",
+    "command": "python3 canopy.py ./cache --fetch --out /tmp/ring-contrasts.csv"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "requirements": "requirements.txt",
+    "hardware": "CPU, GDAL built with Zstandard GeoTIFF and PROJ support"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "No random sampling. Run from the manifest directory. Stable native pixel geometry and inclusive lower, exclusive upper bounds.",
+  "claimed_results": [
+    {
+      "metric": "Bean mean rim-minus-flanks median height, m",
+      "value": 0.2992,
+      "tolerance": 0.0001,
+      "output_file": "contrasts.csv"
+    },
+    {
+      "metric": "Thorn North mean rim-minus-flanks median height, m",
+      "value": -0.4203,
+      "tolerance": 0.0001,
+      "output_file": "contrasts.csv"
+    },
+    {
+      "metric": "Strict two-flank minima at the eight nominal crossings",
+      "value": 1,
+      "tolerance": 0,
+      "output_file": "contrasts.csv"
+    }
+  ],
+  "files": [
+    {
+      "path": "canopy.py",
+      "sha256": "6bdff674e6c85a0665797d4319edd88958ce8c1d2bd9cfe2b3fdaeb75e81c629"
+    },
+    {
+      "path": "verify_geometry.py",
+      "sha256": "47c5580dc8b065c51ccf6b54f0d56d22ac93a34a891600e77feae8e16f5cb2de"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "9bf15e4b88a349784fec03d59e3d732ff8d63ae6841016f87746d87f0df6d917"
+    },
+    {
+      "path": "anchors.csv",
+      "sha256": "424a5ee8ff412ec09c03730b3b0949c181e4a50e74add56896f6f540162a003a"
+    },
+    {
+      "path": "crossings.csv",
+      "sha256": "007d033354452e8272a8a5d055ee968b078db909c1506a222f05f4ef39c2f634"
+    },
+    {
+      "path": "contrasts.csv",
+      "sha256": "a0d2bc126bf0a19f19c159ce31f985f7c1dc316c97a9178b5b4a809d6f561ac3"
+    },
+    {
+      "path": "study.md",
+      "sha256": "b3fd9ee5378846166b43ddc0547a22b5b9b77971969263be5c4427420faed450"
+    },
+    {
+      "path": "prior-art.json",
+      "sha256": "d66b8782b039da9ac9c281beb6b1894e3882de32986ce3bab56a78da912fc6e1"
+    }
+  ]
+}

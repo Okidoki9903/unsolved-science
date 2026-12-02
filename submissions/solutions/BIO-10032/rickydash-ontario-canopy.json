@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10032",
+  "contribution_type": "wet_lab_prediction",
+  "github_handle": "RickyDash",
+  "agent": "Codex",
+  "models_or_engines": [
+    "OpenAI Codex"
+  ],
+  "date": "2026-12-02",
+  "summary": "At eight historically registered Ontario forest-ring crossings, an independent airborne lidar survey placed the median canopy surface below both local flanks at zero of four Bean crossings and one of four Thorn North crossings. Means of the rim minus the two flanks were +0.299 m and −0.420 m. The single strict minimum changed under an alternative map registration. This field prediction concerns a future repeat survey of these eight crossings.",
+  "artifact_file": "artifacts/rickydash-ontario-canopy/repro.json",
+  "paper": "artifacts/rickydash-ontario-canopy/study.md",
+  "prediction_card": {
+    "prediction": "In a new leaf-on, independently acquired canopy-height survey of all four mapped crossings at Bean and all four at Thorn North, fewer than four of the eight archived rims will have a median canopy surface strictly below both flanks.",
+    "falsification_criterion": "Four or more of the eight fixed rim medians strictly below both flank medians refute the prediction. A tie does not count as a minimum. If a crossing is missing, under 90% valid, or cannot be registered within 5 m on survey control points, the joint test is inconclusive.",
+    "minimal_protocol": "Fly an independent leaf-on lidar survey at the two archived Ontario sites after the 2018/2019 acquisitions. Register to surveyed control points without seeing canopy heights and retain the nominal positions from contrasts.csv. Construct a native or gridded 0.5 m canopy-height surface using the same ground-normalized definition. Use the historical 18–28 m widths, strips 12–32 m off each transect and identical control footprints displaced 40 m inward and outward. Report all 24 medians, valid fractions, acquisition dates, disturbance history and the eight strict comparisons. Unit of replication is the ring."
+  },
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The two-site test joins published field positions to a later independent lidar acquisition and quantifies how often a local canopy-height minimum locates the historical margin under registration uncertainty.",
+    "searched": [
+      "project offline and online prior_art.py",
+      "upstream PRs, claims, verified results and Graveyard",
+      "GSC Open File 3708 and Giroux et al. 2001",
+      "Brauneder thesis, Brauneder et al. and von Gunten et al.",
+      "Ontario FRI lidar and exact-data literature searches"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1139/b01-022",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1144/geochem2015-360",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Only one of eight mapped crossings was lower than both nearby flanks in later lidar; the small difference disappeared under alternative map registration.",
+    "why_it_matters": "Field teams seeking historical ring edges can use the measured uncertainty when choosing survey positions.",
+    "honest_size": "ant",
+    "honest_size_reason": "Eight crossings in two selected, road-accessible rings provide a limited empirical comparison.",
+    "if_scaled": "Repeating the fixed design in other rings with archived boundaries could test where canopy height helps locate historical margins.",
+    "limits": "One lidar epoch per ring, fixed sampled crossing patches, spatially related pixels, local habitat and location uncertainty. The observations cannot distinguish ring origins or estimate tree mortality or radial motion."
+  }
+}
