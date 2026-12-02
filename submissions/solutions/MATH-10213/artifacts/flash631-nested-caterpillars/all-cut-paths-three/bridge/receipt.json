@@ -1,0 +1,124 @@
+{
+  "scope": "Opposite center s=16 and every s>=38. The prior components cover equal centers and lower orders.",
+  "commands": "python -I -B -O verify.py MODE",
+  "running environment": "One local process at a time. Windows .NET Framework C#, Python 3.12.14 and Z3 4.13.3.",
+  "packaged replays": {
+    "inventory": {
+      "seconds": 4.108,
+      "result": {
+        "proof inventory": {
+          "boundary16": 123,
+          "finite": 83,
+          "prefix": 77,
+          "symbolic": 683
+        }
+      }
+    },
+    "examples": {
+      "seconds": 7.559,
+      "result": {
+        "literal donors": {
+          "('left', 'graph')": 1452,
+          "('right', 'graph')": 16,
+          "('terminal above', False)": 1466,
+          "('terminal above', True)": 2,
+          "('zero regular', False)": 1077,
+          "('zero regular', True)": 391
+        }
+      }
+    },
+    "control": {
+      "seconds": 1.479,
+      "result": "s=16 literal matches=16592 misses=33388 agreement=49980"
+    },
+    "prefix": {
+      "seconds": 6.523,
+      "result": {
+        "empty signed prefix tests": 77
+      }
+    },
+    "finite": {
+      "seconds": 73.869,
+      "result": {
+        "full labels and terminal repairs": {
+          "38": [
+            648905,
+            0
+          ],
+          "39": [
+            2824057,
+            33856
+          ],
+          "40": [
+            10763,
+            4
+          ],
+          "41": [
+            11664,
+            16
+          ],
+          "42": [
+            0,
+            0
+          ],
+          "43": [
+            608400,
+            2704
+          ]
+        }
+      }
+    },
+    "boundary": {
+      "seconds": 228.285,
+      "result": {
+        "order 16": {
+          "completed records": 123,
+          "donors": 1059,
+          "pairs": 1024163348,
+          "residual": 4295,
+          "turned": 3236
+        }
+      }
+    },
+    "symbolic": {
+      "seconds": 1379.991,
+      "result": {
+        "UNSAT queries": 683
+      }
+    }
+  },
+  "earlier native census source": {
+    "original s=14": {
+      "half visits": 7138933,
+      "compatible pairs": 173145995,
+      "graphs": 136659503,
+      "misses": 0,
+      "seconds": 547.432
+    },
+    "original s=15": {
+      "half visits": 13673711,
+      "compatible pairs": 465271196,
+      "graphs": 356445542,
+      "misses": 0,
+      "seconds": 1490.565
+    },
+    "packaged replay": {
+      "14": "Original census completed. The integrated full replay was not rerun for this receipt.",
+      "15": "Original census completed. The integrated full replay was not rerun for this receipt."
+    }
+  },
+  "SHA-256 (LF text)": {
+    "banks.py": "0755da929cec5e76145532c7ba1861fb2e2c5bf024924a1f341a8ab612a3dafb",
+    "BOUNDARY.md": "e4b9f93c067506a893842716d84b19f6ffc6879adc494c94afdfa77f916b751b",
+    "certificate.json": "4e7d7f74a87b2945ecb2fe46b9836de4c21b7cfc5b3a8466b454f2a8afd333e2",
+    "donors.py": "9cced9adbe4591f970672dfda054d26ddcec5b0ddd656b6126a5833825d67319",
+    "ExtraHalf.cs": "4da616ff7ee3715c7b4436f9a6abe493ca1e6864e6a17de157e3f7c9c2c30bca",
+    "Finite.cs": "efff13f69a1e7c8662566a310eaba7a4c9581af70341df76d58e675e8eb9a908",
+    "pivot_examples.py": "6a0b017adc208b179f4c664623236a27c909e1d4acb31fe1d4fb8c5fa84a003d",
+    "PIVOTS.md": "c384ed60a129e27cf6c605d3bda44e3961c2cffba97aff95971dc32f88b7f0ca",
+    "prefixes.py": "75ced6c6ff972d2be8f824b647a696bf2c955eb705ed2d6dfbb269255fc70a7c",
+    "queries.py": "6cb60a64cfcf3807f9200cd2b9dc29965609a6aed72c9614c7d31af3ce8e4202",
+    "README.md": "db4714e888b94990b4924ddb5baa30d67d39c4d062c7270522a5c47b985aa57c",
+    "verify.py": "cb22ce8c46e50cf10c8ff489f44c744324d436650bd8be1aacbca6a9809e56ec"
+  }
+}
