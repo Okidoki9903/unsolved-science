@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10092",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy",
+    "pandas"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "A model trained on 48 sun/dark-room egg pairs predicted temperature contrasts in 44 different chicken eggs with RMSE 0.574°C, versus 1.433°C for mass alone and 0.719°C for colour class alone. Its advantage over colour class remained uncertain. Separate paired measurements in 24 eggs gave a brown–white contrast 2.942°C larger at the shell surface than in the interior.",
+  "reduction": {
+    "target": "Test whether an eggshell-associated thermal phenotype transfers between initial-temperature conditions and determine what a surface colour contrast implies for internal temperature.",
+    "argument": "Pair sunlight and dark-room temperature differences within 48 distinct chicken eggs. Freeze coefficients, then predict the 25-minute white-reference contrast in 44 different eggs started at ambient temperature. Continuous brightness and mass outperform mass alone. Their additional benefit over colour class has a 95% conditional interval of −0.098 to +0.345°C. Extrapolation to quail was poor. In a separate 24-egg sample, comparing surface and internal brown–white differences at matched exposure times gives 3.692 versus 0.750°C. These measurements establish a bounded predictive and measurement result. Net fitness, a brightness-specific mechanism and evolutionary origin remain open."
+  },
+  "proof_file": "artifacts/rickydash-eggshell-heating/repro.json",
+  "references": [
+    "https://doi.org/10.1038/s41559-019-1003-2",
+    "https://doi.org/10.6084/m9.figshare.9745109.v1",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2868",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3854",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2642"
+  ]
+}
