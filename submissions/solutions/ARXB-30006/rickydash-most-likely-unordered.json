@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "problem_id": "ARXB-30006",
-  "contribution_type": "solution",
+  "contribution_type": "reduction",
   "github_handle": "RickyDash",
   "models_or_engines": [
     "Codex"
@@ -28,5 +28,31 @@
     "limitation": "Returns an optimizer at every finite input size. No closed structural formula or unique optimizer is asserted."
   },
   "artifact_file": "artifacts/rickydash-most-likely-unordered/proof.md",
-  "proof_file": "artifacts/rickydash-most-likely-unordered/Maximum.lean"
+  "proof_file": "artifacts/rickydash-most-likely-unordered/Maximum.lean",
+  "reduction": {
+    "target": "Reduce the most likely unordered tree at an arbitrary leaf count to a finite ranked dynamic program on the smaller sizes and certify its all-size exponential rate.",
+    "argument": "At equal child sizes a distinct pair receives twice the ordered multiplicity of an identical pair. Keeping a proven number of distinct highest-probability witnesses at each size preserves at least one optimizer. Doubling and rational induction bound the limiting maximum."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "The primary paper bounds most probable ordered shapes and leaves the unordered optimizer undescribed. A finite ranked recurrence returns an unordered maximizer and proves two-sided bounds for its exponential rate.",
+    "searched": [
+      "upstream_pull_requests",
+      "site_claims",
+      "site_verified",
+      "site_graveyard",
+      "primary_source_papers",
+      "mathlib",
+      "formal_conjectures",
+      "arxiv"
+    ]
+  },
+  "impact": {
+    "what": "An exact algorithm finds a most probable evolutionary tree shape when child order is ignored. The per-leaf rate of its probability lies between 0.48584 and 0.48610.",
+    "why_it_matters": "The frequency of the single most common pattern controls how strongly a random sample of branching structures can concentrate.",
+    "honest_size": "brick",
+    "honest_size_reason": "The algorithm applies at arbitrary feasible leaf counts. A separate proof bounds its limiting rate for all sizes.",
+    "if_scaled": "A structural description of the maximizing trees could lead to a simpler closed formula for their probabilities.",
+    "limits": "The result gives a computational characterization and bounds. An explicit structural formula and uniqueness remain open. Lean checks the induction used for the upper bound."
+  }
 }
