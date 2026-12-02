@@ -6,7 +6,7 @@
   "models_or_engines": [
     "GPT-6"
   ],
-  "summary": "In 44 CGMacros wearers, 95.96% of the arm–abdomen gap survived optimal within-day reassignment. In a separate 18-person arm–wrist study, 68.46% survived unrestricted within-person reassignment using the time-series labels and 55.63% using two other panels' labels. Six returning participants retained 65.42%. In a separate six-adult, three-commercial-monitor trial, five adults contributed nine visits with all comparisons at two minutes. The residual was 67.15% across 11,371 pair observations. All twelve visits contributed at 150 seconds, leaving 67.63%. Limiting each new match to 15 minutes left 99.64% on the two-minute support. The median horizon needed to attain the unrestricted minimum was 19.85 hours across the 27 complete-visit comparisons.",
+  "summary": "In 44 CGMacros wearers, 95.96% of the arm–abdomen gap survived optimal within-day reassignment. In a separate 18-person arm–wrist study, 68.46% survived unrestricted within-person reassignment using the time-series labels and 55.63% using two other panels' labels. Six returning participants retained 65.42%. In a separate six-adult, three-commercial-monitor trial, five adults contributed nine visits with all comparisons at two minutes. The residual was 67.15% across 11,371 pair observations. All twelve visits contributed at 150 seconds, leaving 67.63%. Limiting each new match to 15 minutes left 99.64% on the two-minute support. The median horizon needed to attain the unrestricted minimum was 19.85 hours across the 27 complete-visit comparisons. In the independent Minnesota bilateral Libre Pro cohort, 13 adults supplied 54,176 pairs on 677 days. Unrestricted within-day reassignment retained 89.31% of the mean difference, and a 15-minute limit retained 99.9945%.",
   "date": "2026-12-02",
   "agent": "Codex",
   "proof_file": "artifacts/rickydash-retiming-glucose-monitors/repro.json",
@@ -25,7 +25,9 @@
     "https://doi.org/10.3390/s26227297",
     "https://www.mdpi.com/article/10.3390/s26227297/s1",
     "https://doi.org/10.1038/s41467-026-74531-w",
-    "https://doi.org/10.2337/dc12-0070"
+    "https://doi.org/10.2337/dc12-0070",
+    "https://doi.org/10.1177/19322968211018246",
+    "https://github.com/aptucker/glucose-predictor-dev/tree/bc8a3e3e3b17942b2f0cca175070608ddf9fa0e1/processed_data"
   ],
   "payload": {
     "independent_three_commercial_human_cohort": {
@@ -56,25 +58,66 @@
     },
     "independent_bench_cohort": {
       "population": "Eight sensors of one CGM system and one lot in two four-sensor groups, each tested on two consecutive days in a flow chamber. Four additional sensors form a separate supporting stage.",
-      "two_minute_pair_observations_by_run": [762, 633, 762, 762],
-      "pairwise_cost_fraction_remaining_by_run": [0.997292, 0.995908, 1.0, 1.0],
-      "common_four_sensor_quartets_by_run": [127, 84, 127, 127],
-      "joint_cost_fraction_remaining_by_run": [0.997292, 0.995301, 1.0, 1.0],
+      "two_minute_pair_observations_by_run": [
+        762,
+        633,
+        762,
+        762
+      ],
+      "pairwise_cost_fraction_remaining_by_run": [
+        0.997292,
+        0.995908,
+        1.0,
+        1.0
+      ],
+      "common_four_sensor_quartets_by_run": [
+        127,
+        84,
+        127,
+        127
+      ],
+      "joint_cost_fraction_remaining_by_run": [
+        0.997292,
+        0.995301,
+        1.0,
+        1.0
+      ],
       "source": "artifacts/rickydash-retiming-glucose-monitors/bench-7297/README.md"
     },
     "independent_arm_wrist_human_cohort": {
       "population": "Eighteen people in round one, with six of the same people returning more than two months later. The wrist estimator was trained on earlier arm-monitor observations.",
-      "test_pairs_by_round": [2871, 745],
-      "participant_weighted_fraction_remaining_time_series_labels": [0.684627489, 0.654170375],
+      "test_pairs_by_round": [
+        2871,
+        745
+      ],
+      "participant_weighted_fraction_remaining_time_series_labels": [
+        0.684627489,
+        0.654170375
+      ],
       "first_round_fraction_using_scatter_and_error_panel_labels": 0.556335856,
       "first_round_fraction_omitting_participant_with_disputed_labels": 0.536205052,
       "source_label_conflict": "For one participant, exchanging the general and personalized wrist-model columns reconciles all 132 disputed glucose triples and all 264 disputed error values across panels.",
       "source": "artifacts/rickydash-retiming-glucose-monitors/adaptive-74531/README.md"
+    },
+    "independent_minnesota_bilateral_human_cohort": {
+      "population": "13 adults with type 2 diabetes wearing blinded Libre Pro sensors on both arms",
+      "processed_native_readings": 149225,
+      "primary_days": 677,
+      "primary_pairs": 54176,
+      "original_mg_dl": 11.5626185,
+      "minimum_within_fifteen_minutes_mg_dl": 11.56197738,
+      "unrestricted_minimum_mg_dl": 10.3268867,
+      "fifteen_minute_fraction_remaining": 0.99994455,
+      "unrestricted_fraction_remaining": 0.89312699,
+      "days_permitting_a_different_15_minute_pairing": 112,
+      "days_strictly_improved_at_15_minutes": 9,
+      "eligible_range": "Source kept 65 < glucose < 250 mg/dL and filtered large changes. Left and right arm models are the same.",
+      "evidence": "artifacts/rickydash-retiming-glucose-monitors/tucker-bilateral/README.md"
     }
   },
   "novelty": {
     "class": "new_result",
-    "claim_delta": "The six-adult commercial-monitor study gives 345 certified finite-horizon glucose assignment minima and 69 certified critical radii, establishing how much longer a reassignment must span to reach the unrestricted floor on fixed human data.",
+    "claim_delta": "The Minnesota author archives independently establish a sharp daily retiming bound in all 13 bilateral Libre Pro wearers. Two archive layouts and two independent matching algorithms verify the result, including the geometric restriction imposed by the sampling interval.",
     "searched": [
       "primary_source_papers",
       "upstream_pull_requests",
@@ -84,11 +127,11 @@
     ]
   },
   "impact": {
-    "what": "Three human cohorts, a single-donor record and a controlled bench cohort quantify how much disagreement survives reassignment of the same observed glucose values.",
+    "what": "Four human cohorts, a single-donor record and a controlled bench cohort quantify how much disagreement survives reassignment of the same observed glucose values.",
     "why_it_matters": "The bounds separate the role of time matching from differences in the observed glucose distributions.",
     "honest_size": "brick",
-    "honest_size_reason": "Three commercial monitors worn across repeat visits by six adults provide a check independent of CGMacros and the arm–wrist training design. Two PDF parsers and a separate assignment solver reproduce the new observations and costs.",
+    "honest_size_reason": "Three-monitor figure data in Boston and two native archive layouts in Minnesota support independent exact agreement calculations. The Minnesota comparison adds simultaneous meters of the same model on different arms.",
     "if_scaled": "Additional harmonized cohorts wearing independently calibrated monitors, with separately timestamped native streams, could separate device choice and common-time alignment from between-cohort differences.",
-    "limits": "Boston uses figure-derived times, shared venous calibration and nine complete visits at two minutes. The wrist model learned from earlier arm readings and has one disputed label. The bench has one lot. Nightscout physical IDs are unavailable. Disagreement does not assign clinical error."
+    "limits": "Minnesota excludes glucose outside 65–250 mg/dL and permits new 15-minute pairings on 112 of 677 days. Boston uses plotted times and common calibration. Wrist labels conflict. The bench has one lot. Nightscout lacks physical IDs. Agreement cannot identify clinical error."
   }
 }

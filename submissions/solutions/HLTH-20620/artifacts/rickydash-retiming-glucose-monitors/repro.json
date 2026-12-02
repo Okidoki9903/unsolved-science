@@ -12,7 +12,7 @@
     "hardware": "CPU"
   },
   "random_seed": 20261202,
-  "deterministic_notes": "CGMacros joins, sorting and filters are deterministic. The participant bootstrap uses a fixed NumPy seed. sensitivity.py adds exploratory cross-day and range-filter analyses. openhumans/audit.py and verify_sql.py replay the public-record check. The data hash fingerprints its sorted compressed files. bench-7297/analyze_bench.py and verify_bench.py use exact decimals and a primary 120-second tolerance. adaptive-74531/README.md gives the arm–wrist workbook, both model-label interpretations, a second extractor, an empirical-CDF integral and a general assignment solver. damiano-2013/README.md gives the Boston three-monitor PDF and commands for two independent plot extractions, a separate time-matching dynamic program and glucose assignment checks. Each addition has pinned requirements. The displacement extension certifies finite time windows with exact integer dual bounds and Hall witnesses.",
+  "deterministic_notes": "CGMacros uses deterministic joins, sorting and filters, and a fixed participant-bootstrap seed. sensitivity.py gives exploratory cross-day and range analyses. openhumans/audit.py and verify_sql.py replay the public-record census. bench-7297 gives exact decimals at native times. adaptive-74531 checks both arm–wrist model-label interpretations with independent workbook parsing, cumulative counts and an assignment solver. damiano-2013 independently recovers the Boston marks, checks bounded assignments by primal and dual costs, and certifies the least time windows. tucker-bilateral verifies the complete Minnesota source blobs, compares two archived layouts, checks all chronological matches and assignment costs, and measures 15-minute mobility.",
   "datasets": [
     {
       "name": "CGMacros source archive (Gutierrez-Osuna, Kerr, Mortazavi and Das)",
@@ -48,12 +48,19 @@
       "sha256": "062a1c4138212e51304e4bf706c27c6e0e426b85d5f00818b1a97e7ca641c9fa",
       "version": "Diabetes Care 36 (2013) 251–259, combined author PDF pages 11–22",
       "license": "Article CC BY-NC-ND 3.0. Public PDF linked. Only aggregates and original code distributed."
+    },
+    {
+      "name": "Tucker et al., Minnesota bilateral blinded Libre Pro cohort, processed_data",
+      "url": "https://github.com/aptucker/glucose-predictor-dev/tree/bc8a3e3e3b17942b2f0cca175070608ddf9fa0e1/processed_data",
+      "version": "bc8a3e3e3b17942b2f0cca175070608ddf9fa0e1. SHA-256 on 13 concatenated blobs in patient-number order.",
+      "license": "Public author repository, no data license identified. Aggregate results only.",
+      "sha256": "3a31543abc3a688475b0976a748a6aada0fec107f85937aca1c06e78d8906583"
     }
   ],
   "files": [
     {
       "path": "README.md",
-      "sha256": "dc8974d9780f9cf63af9fdf8a0226b03185f33cce56d1c13b1effb7f9788c2c2"
+      "sha256": "b92263e85cf0fb6a0e45eae534f0e0f216027bcdc1eb987603c779260a0ae45a"
     },
     {
       "path": "adaptive-74531/README.md",
@@ -145,7 +152,7 @@
     },
     {
       "path": "damiano-2013/displacement.py",
-      "sha256": "ea0e93f6cf8c0058a90a1601ea0bff8107d7d4c985e93c0fedded2a527ee0fed"
+      "sha256": "1a7117dfa43e12e68957cb83952c0636e50d9ce8c56c6243df1b7d14df0ba085"
     },
     {
       "path": "damiano-2013/protocol.md",
@@ -174,6 +181,10 @@
     {
       "path": "fetch.py",
       "sha256": "857cdb5d6dfbc71b9c6ddda7e239e2594cdf33af99fb9f84c98e0b32a6e7e099"
+    },
+    {
+      "path": "fixed_window.py",
+      "sha256": "f1758353c587156b0933aa69ce358f92626175ab7ad7eb629f762729b05a9dcd"
     },
     {
       "path": "openhumans/README.md",
@@ -222,6 +233,54 @@
     {
       "path": "sensitivity.py",
       "sha256": "85283764329f533d7ab127f67748193759cd584679908f8aba8e61e5ac13f7e9"
+    },
+    {
+      "path": "tucker-bilateral/README.md",
+      "sha256": "c59404215ac5adedcbc5334fad69be9062b848af15f56529db33bee89b6f1ac3"
+    },
+    {
+      "path": "tucker-bilateral/analyze.py",
+      "sha256": "4653a49ad136e05f382a34b8520ac1089d5597dd253b5e40ce9ad7dc8678a9b9"
+    },
+    {
+      "path": "tucker-bilateral/decode.py",
+      "sha256": "30a012e3aeb70e05ffec554d632c94548f50855340977a5b2335a2ba650949c3"
+    },
+    {
+      "path": "tucker-bilateral/fetch.py",
+      "sha256": "8a6f215242fe2540c16e105b9fe865280412f05c4e3545da0b6bb7da437a5bce"
+    },
+    {
+      "path": "tucker-bilateral/mobility.json",
+      "sha256": "8952ee68ca6e59882210e448e78ba1b4a497562232f4575e387c28cb78131cd0"
+    },
+    {
+      "path": "tucker-bilateral/mobility.py",
+      "sha256": "9b86f65b2bf1c4b2646c1387fd5f8569b3f5e6e9f1e7cf96b9b61a34da48d202"
+    },
+    {
+      "path": "tucker-bilateral/protocol.md",
+      "sha256": "c4b0bd65547a91af0f62c6c598eb339053b345ae8b8433c4c06b2de0c2a2d7cf"
+    },
+    {
+      "path": "tucker-bilateral/recheck.py",
+      "sha256": "b583c49e654d216af770a8217ecc5e4471ff8bee7bf1c90ce1f963728921aad4"
+    },
+    {
+      "path": "tucker-bilateral/requirements.txt",
+      "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+    },
+    {
+      "path": "tucker-bilateral/results.json",
+      "sha256": "cf70a2f1ab2b214ee1a482cef820b6db74de5de1e884531246ba0ad64c190de6"
+    },
+    {
+      "path": "tucker-bilateral/source.json",
+      "sha256": "89346cdacbc9e30172a9bd900cee3239aecc77a51b7981034c91567d218c76c7"
+    },
+    {
+      "path": "tucker-bilateral/verification.json",
+      "sha256": "5247655160dd8d6cada35e673866fcc3591a0fef1209e72c638b4418750dc923"
     },
     {
       "path": "verify.py",
@@ -338,6 +397,26 @@
       "metric": "Median smallest time horizon in minutes attaining unrestricted minimum in 27 visit-pairs",
       "value": 1191.151079,
       "output_file": "damiano-2013/displacement-results.json"
+    },
+    {
+      "metric": "Minnesota matched primary pairs",
+      "value": 54176,
+      "output_file": "tucker-bilateral/results.json"
+    },
+    {
+      "metric": "Minnesota fraction remaining under unrestricted same-day reassignment",
+      "value": 0.89312699,
+      "output_file": "tucker-bilateral/results.json"
+    },
+    {
+      "metric": "Minnesota fraction remaining with at most 15 minutes separation",
+      "value": 0.99994455,
+      "output_file": "tucker-bilateral/results.json"
+    },
+    {
+      "metric": "Minnesota days with an alternative assignment at 15 minutes",
+      "value": 112,
+      "output_file": "tucker-bilateral/mobility.json"
     }
   ]
 }
