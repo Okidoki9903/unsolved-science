@@ -19,5 +19,37 @@
     "https://github.com/Okidoki9903/unsolved-science/pull/3875",
     "https://github.com/Okidoki9903/unsolved-science/pull/1359",
     "https://github.com/Okidoki9903/unsolved-science/pull/2114"
-  ]
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The five-block code in PR #3875 has distance ten. This submission supplies two other five-block group instances with exact distances eleven and twelve. PR #2114 reports distance fifteen with a different construction.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3875",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/1359",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/2114",
+        "relation": "related"
+      }
+    ],
+    "searched": [
+      "Unsolved Science PHYS-0001 PRs and their evidence"
+    ]
+  },
+  "impact": {
+    "what": "Two weight-six codes encode 2,760 of 13,780 qubits and 4,426 of 22,110 qubits. Both Pauli sectors have distance eleven and twelve, respectively.",
+    "why_it_matters": "The explicit upper witnesses and independent lower-bound searches let researchers test how changing the finite group affects distance in the five-block construction.",
+    "honest_size": "brick",
+    "honest_size_reason": "The certificates cover two finite instances with encoding rates above twenty percent.",
+    "if_scaled": "The same support and parity searches could certify further instances where the full matrices exceed the registered size limit.",
+    "limits": "Both lengths exceed the registered adapter limit of 4,096 physical qubits. Their exact distances depend on the supplied independent checks. Asymptotic growth and a circuit threshold remain open."
+  }
 }
