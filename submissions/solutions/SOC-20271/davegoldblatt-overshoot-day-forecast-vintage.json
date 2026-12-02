@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20271",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Python 3 standard library"
+  ],
+  "summary": "The 2019 footprint announcement gives two months of advance for the twenty-year comparison. The two historical baseline dates are calendar-month constructions from rounded prose, not independently observed exact dates. The index conversion approximates accounting years and a rounded published headline; later recalculated historical series use other data vintages.",
+  "date": "2026-11-30",
+  "reduction": {
+    "target": "The 2019 footprint announcement gives two months of advance for the twenty-year comparison",
+    "argument": "Working backwards from July 29, the two readings imply roughly September 29 and October 29 for the historical comparison. In non-leap years the two shifts are 62 and 92 days. Inverting the day-of-year index as 365/day implies 1.342 Earths at a hypothetical September baseline and 1.209 at an October baseline, compared to 1.738 at day 210. The implied growth differs by about 14.3 percentage points. This checks why an extra month matters even with the same endpoint."
+  },
+  "artifact_file": "artifacts/davegoldblatt-overshoot-day-forecast-vintage/README.md",
+  "proof_file": "artifacts/davegoldblatt-overshoot-day-forecast-vintage/verify.py",
+  "references": [
+    "https://ruj.uj.edu.pl/server/api/core/bitstreams/d4c4c8f4-6a4a-4026-a0ba-883092e0f481/content",
+    "https://www.overshootday.org/content/uploads/2019/07/PressRelease_July23_FINAL.pdf",
+    "https://doi.org/10.7172/1644-9584.84.1"
+  ],
+  "payload": {
+    "replay": "python3 verify.py",
+    "result": "Day indices and endpoint distances 210 272 302 62 92\n210 1.738 Earths under 365/day\n272 1.342 Earths under 365/day\n302 1.209 Earths under 365/day\nImplied increase difference (percentage points) 14.29"
+  }
+}

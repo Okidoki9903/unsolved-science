@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20137",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Separates a per-year and a cumulative reading of when, in a 2002 budget-policy essay, debt servicing comes to 'exceed the attained effect' of a deficit-financed expansion. That crossover is the author's stated reason for liquidating the debt as fast as possible.",
+  "spec_issue": {
+    "loophole": "The author writes that a larger state deficit, coordinated with monetary, credit and currency policy, has in practice in many countries led to higher economic revival, but ordinarily not beyond the limit of medium-term influence. Such a policy must carry a mandatory correction in the financial years that follow, with compensating measures for the most rapid possible liquidation of the incurred debt, because after a defined period the servicing expenses begin to exceed the attained effect. The text does not say whether this compares annual servicing with the annual effect or cumulative servicing with the cumulative effect. The two readings put the point at which unliquidated debt becomes a net cost at very different dates.",
+    "proposed_fix": "Take one deficit-financed expansion and estimate its year-by-year output effect against a counterfactual path without the deficit, alongside the realized interest cost on the incurred debt. Report both crossover years: the first year in which annual interest exceeds the annual attributable output gain (flow reading), and the first year in which cumulative interest exceeds cumulative attributable output (stock reading). Treat each as the latest date by which, on the author's rationale, liquidation should be complete. The text itself fixes only that correction begins in the financial years that follow. Illustrative synthetic case, not data. A deficit of 100 carries interest of 5 per year and is never repaid. It raises output by 60, 30 and 10 in its first three years and by nothing afterward. Under the flow reading, servicing exceeds the effect from year 4. Under the stock reading, cumulative servicing equals the cumulative effect of 100 in year 20 and exceeds it only from year 21. Debt left unliquidated after year 4 is therefore already a net cost on one reading and still a net gain on the other."
+  },
+  "artifact_file": "artifacts/davegoldblatt-stimulus-debt-correction-trigger/source_check.py",
+  "references": [
+    "https://openalex.org/W1537452631",
+    "https://etj.iki.bas.bg/storage/app/uploads/public/62b/319/53c/62b31953c1e30551800202.pdf"
+  ]
+}
