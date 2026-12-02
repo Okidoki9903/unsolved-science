@@ -20,5 +20,27 @@
   },
   "references": [
     "https://github.com/Okidoki9903/unsolved-science/tree/main/verifiers/phys-0001-qldpc"
-  ]
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "PR #1359 reports a five-block [[2200,444,10]] code. This submission gives a different group construction with [[2750,554,10]] and certificates for both Pauli sectors.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/1359",
+        "relation": "related"
+      }
+    ],
+    "searched": [
+      "Unsolved Science PHYS-0001 PRs and their evidence"
+    ]
+  },
+  "impact": {
+    "what": "One weight-six code encodes 554 qubits in 2,750 physical qubits. Logical operators and a search through weight nine give distance ten in both sectors.",
+    "why_it_matters": "The full matrices and exhaustive search let researchers check how distance ten arises in this particular group construction.",
+    "honest_size": "brick",
+    "honest_size_reason": "One finite instance shares its distance with the smaller code in PR #1359.",
+    "if_scaled": "The same search could test other groups for short logical operators.",
+    "limits": "The result covers one code. The registered adapter checks its matrices. The supplied exhaustive search establishes the distance. Family distance growth and the circuit-level noise threshold remain open."
+  }
 }
