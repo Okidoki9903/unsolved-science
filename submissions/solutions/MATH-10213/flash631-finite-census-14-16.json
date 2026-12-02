@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10213",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3",
+    "C#",
+    "Lean 4.36.0"
+  ],
+  "agent": "Codex",
+  "summary": "Finite certificates supply labelings for all 98,473, 321,572 and 1,063,146 unlabelled triangular cacti with 14, 15 and 16 triangles, respectively. A separate checker audits every literal witness and complete shape inventory. The general conjecture remains open.",
+  "date": "2026-12-02",
+  "reduction": {
+    "target": "Rosa's conjecture for triangular cacti with 14, 15 and 16 triangle blocks",
+    "argument": "At orders 14 and 15 each record gives triangles and distinct vertex labels excluding 3n, with edge differences exactly {1,...,3n-1,3n+1}. At order 16 the vertex labels lie in {0,...,48} and the edge differences are exactly {1,...,48}. The checker verifies the triangle-vertex incidence graph is a tree, computes a canonical type-preserving diameter-centered tree code, rejects repeated shapes and checks each edge difference. Rooted multiset enumeration and tree dissymmetry give 98,473, 321,572 and 1,063,146 unlabelled shapes at orders 14, 15 and 16. The same number of distinct valid records exhausts each class. Lean proves that accepting one decoded record implies the required vertex and edge labels, and the compiled Lean checker accepted every record. The tree classification and completeness count rely on the separate Python implementation and written proof. The earlier open PR #2160 reports checks through order 13 under the usual near-graceful vertex convention. Taken with that result and subject to review, any counterexample has at least 17 blocks."
+  },
+  "artifact_file": "artifacts/flash631-finite-census/FiniteCactus.lean",
+  "paper": "artifacts/flash631-finite-census/README.md",
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/2160",
+    "https://github.com/borisalmonacid/unsolved-science/commit/c1b1110c7138807ecf854a61034f34d81fa0cb66",
+    "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v11i1r32/pdf/0#page=20",
+    "https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The order-14, 15 and 16 certificates extend the through-13 finite computation reported in PR #2160; orders 14 and 15 use a stricter forbidden vertex label.",
+    "searched": [
+      "GitHub unsolved-science pull requests",
+      "Electronic Journal of Combinatorics survey",
+      "web search",
+      "prior_art.py online (partial API failures)"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/2160",
+        "relation": "weaker"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3765",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "A finite check supplies labels for every 14-, 15- and 16-triangle cactus shape.",
+    "why_it_matters": "The witness archive lets others check this finite case and compare the graph inventory with independent counts.",
+    "honest_size": "ant",
+    "honest_size_reason": "It covers three fixed orders and depends on a computation and a counting argument.",
+    "if_scaled": "The checking method could help assess larger finite cases if complete witness archives are produced.",
+    "limits": "Orders above 16 and the general conjecture remain open. The Lean proof covers individual labeling records. Completeness uses the written enumeration argument and the Python census."
+  }
+}

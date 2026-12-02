@@ -1,0 +1,60 @@
+# Finite triangular cactus certificates: orders 14–16
+
+For every unlabelled triangular cactus with 14, 15 or 16 triangles, the recorded computation found a literal Rosa labeling. The complete inventory contains 98,473, 321,572 and 1,063,146 shapes, respectively. The general conjecture remains open. A compiled Lean checker accepted all 1,483,191 records. Its proof covers the labels of each graph. The written counting argument and separate Python checks establish which graphs the records exhaust. [Lean proofs and replay](LEAN.md)
+
+For a cactus with `n` triangles there are `2n+1` vertices and `3n` edges. At orders 14 and 15 the labels are distinct and lie in `{0, ..., 3n-1, 3n+1}`. The edge differences are exactly `{1, ..., 3n-1, 3n+1}`. This convention excludes vertex label `3n`; it is stricter than the usual near-graceful vertex convention. At order 16, labels are distinct and lie in `{0, ..., 48}`, with edge differences exactly `{1, ..., 48}`: an ordinary graceful labeling.
+
+## What the checker verifies
+
+Each certificate record lists the triangles and one label for every vertex. The checker builds the triangle–vertex incidence graph and verifies that it is a tree. Each triangle node has degree three; consequently the record is a connected triangular cactus. It checks the label range, the forbidden label where applicable, and every edge difference.
+
+To reject duplicates, the checker finds a diameter of the incidence tree and encodes the rooted tree at its unique center. It uses different delimiters for triangle and vertex nodes and sorts child codes. Equality of these complete codes is equivalent to type-preserving tree isomorphism. The triangles and incidences determine the cactus, so equal codes represent the same unlabelled graph.
+
+For completeness, a separate exact count uses rooted multisets and tree dissymmetry. Let `R(x)` count vertex-rooted cacti by triangle count, including the single vertex, and let `B(x) = x (R(x)^2 + R(x^2))/2`. A branch is a triangle with an unordered pair of rooted cacti attached to it; a rooted cactus is a multiset of branches. Thus `R(x) = product_{j>=1} (1-x^j)^(-[x^j]B(x))`. Marking a triangle, a vertex or an incidence edge gives
+
+```text
+U(x) = R(x) + x (R(x)^3 + 3 R(x) R(x^2) + 2 R(x^3))/6 - R(x) B(x).
+```
+
+The checker evaluates these finite series with integer arithmetic. The number of distinct valid records equals the corresponding coefficient of `U` for each order. This supplies the completeness argument; see also [Leroux, 2004, section 3.2](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v11i1r32/pdf/0#page=20).
+
+| Triangles | Shapes and valid witnesses | Label type | Typed diameter-code SHA-256 |
+|---:|---:|---|---|
+| 14 | 98,473 | Strict near-graceful | `fdb7fe986b11995d20522c6a810c26fd5608c2bad830edf43c34c1a7a0199432` |
+| 15 | 321,572 | Strict near-graceful | `7e7322b4d49dce9af8a9a00549f4335c7846242228adee69ac6b81994fbea9f0` |
+| 16 | 1,063,146 | Graceful | `fc8af7134847708da857b60c891d101635485fef39455ffb080eb4dc421d604d` |
+
+Each full audit also ran three positive and ten rejected controls. The [order-14 audit](certificate-replay14.json), [order-15 audit](evidence/audit15.json), and [order-16 audit](evidence/audit16.json) contain the recorded outputs. The earlier [PR #2160](https://github.com/Okidoki9903/unsolved-science/pull/2160), pinned at [commit c1b1110c7138807ecf854a61034f34d81fa0cb66](https://github.com/borisalmonacid/unsolved-science/commit/c1b1110c7138807ecf854a61034f34d81fa0cb66), reports the computation through order 13 under the usual near-graceful vertex convention. That PR is open. Taken with it and subject to review, any counterexample has at least 17 triangles.
+
+## Replay
+
+Run these commands from this directory. The checker and generator require Python 3 and its standard library. Replaying orders 15 and 16 also requires a C# compiler: Windows .NET Framework, Mono, or a .NET SDK of version 6 or later. The replay uses one solver process and writes intermediate graph, label and certificate files into a **new** directory; choose a path with enough free space.
+
+```text
+python -I -B -O check.py order14.rsc.gz
+python -I -B -O generator_controls.py
+python -I -B replay.py 15 <new-work-directory-15>
+python -I -B replay.py 16 <new-work-directory-16>
+```
+
+The first command checks the included order-14 certificate. The second calibrates the direct centroid generator through order 10. For orders 15 and 16, `replay.py` generates the graph inventory, compiles and runs the source search, packs the labels and runs the checker. It verifies the graph hash and the SHA-256 of the **uncompressed** certificate stream. Compressed bytes can vary with the compression library, so the replay uses the uncompressed hash as its portable identity. The two larger compressed archives are not stored in this repository.
+
+| Order | Original compressed certificate SHA-256 | Expected uncompressed stream SHA-256 |
+|---:|---|---|
+| 14 | `cdcaad5fe67a348891902718ead7fbf39653e13e9e300a18c7de8dd2ddc2ef90` | `57b8e59f02a92e789608a780237df97c3c7d95bd7ceca5dc9d297af4087cd8eb` |
+| 15 | `581231db4d067ac1ab523d360a55c587885d16f3ca09655785755c2392487700` | `696da9f260e90d5c51e3af13a7f312525541ac20d366fb5dec085ca1fe646925` |
+| 16 | `513324158acd3a9f1bf98af3ebf56acc92ddcfdbddf00415e9a82ff2e08e8914` | `dc41b4c60becbf75e0d5495a952522fc34c8f394f7ce5b4aaa4bef0c13dfe05a` |
+
+A successful replay must finish the audit and match the expected stream hash. The original search found two unresolved order-15 records on its first pass and recovered both on a second pass; see [retry receipt](evidence/retry15.json). Search and packing receipts are in [evidence](evidence/). See [GENERATOR.md](GENERATOR.md) for the direct generator and its controls.
+
+## Search filter
+
+The label search grows the cactus from an already labeled root, adding a triangle at an exposed attachment vertex. A candidate row contains one set of three edge differences and its possible triples of vertex labels. A hidden triangle has an unlabeled attachment vertex and two other unlabeled vertices. Any triple eventually assigned to it must therefore use three labels that are all currently unused. If a candidate row has no such triple left, it cannot be assigned to a hidden triangle and must instead go to an exposed triangle. If too few rows have an entirely unused triple for all hidden triangles, that search branch cannot succeed.
+
+The search uses bounded effort and a limited candidate bank. Failure to find a labeling is `UNKNOWN`, not proof that none exists. The final checker verifies literal labelings directly and does not rely on this filter for witness validity.
+
+## Scope and independence
+
+Here “independent” means algorithmically separate within this project: the checker uses diameter-centered typed tree codes and a dissymmetry count, while the direct graph generator uses incidence-tree centroids and the label search uses candidate rows. It does not mean an external team replicated the result. The order-14 archive was produced by leaf augmentation from the order-13 inventory; the order-15 and order-16 replay generates graphs directly from their centroids.
+
+A targeted search of the repository's MATH-10213 pull requests and the graph-labeling survey found the through-13 PR and related infinite-family results, but no comparable higher complete finite census. This limited search cannot establish priority.
