@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30092",
+  "contribution_type": "reduction",
+  "github_handle": "Venkat-RJ",
+  "models_or_engines": [
+    "Codex",
+    "Lean 4.36.0",
+    "OR-Tools CP-SAT 9.14"
+  ],
+  "summary": "The exact eight-point value in Worley Problem 18 is f(8) = 80. A 184-element lattice attains 8 join-irreducibles and 80 meet-irreducibles. An exhaustive integer computation excludes 81. Uniform-layer extensions give f(9) >= 150 and f(10) >= 276.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/venkat-rj-worley18/Proof.md",
+  "proof_file": "artifacts/venkat-rj-worley18/Construction.lean",
+  "reduction": {
+    "target": "Determine the exact eight-point case of the extremal lattice problem.",
+    "argument": "Represent lattice elements by the join-irreducibles below them and complement the representations of the meet-irreducibles. The result is a union-independent family. An explicit 80-member family yields a 184-element lattice attaining the bound. For the reverse inequality, retain 81 sets and mark a largest member and a private point. Averaged small-face inequalities exclude largest-member sizes 1, 2, 3, 6, 7 and 8. Block-weighted inequalities on four and five points exclude size 5. For size 4, enumerate the graph of selected pairs up to isomorphism and all singleton choices. Local weighted face bounds leave six cases, each infeasible under the Boolean selection rules and the individual face bounds. The artifact contains the finite searches and integer replay for all eight cases."
+  },
+  "references": [
+    "https://theworld.com/~worley/Math/problem-notebook.pdf#nameddest=problem-18",
+    "https://oeis.org/A347025",
+    "https://doi.org/10.1016/j.laa.2011.03.061",
+    "https://github.com/willblair0708/verified-combinatorics/tree/main/union-free-A347025"
+  ]
+}
