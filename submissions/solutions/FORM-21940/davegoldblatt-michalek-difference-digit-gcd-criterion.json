@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21940",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Michalek's Theorem A: digits from A−A represent every integer in base M exactly when gcd(a_1,…,a_{t−1})=1.",
+  "spec_issue": {
+    "loophole": "The catalog labels the paper an open frontier, but the only mathematics in the supplied page is Theorem A, a proved characterization credited to Michalek. The paper's own open question about Euclidean spaces is not in the excerpt and cannot be scoped from it.",
+    "proposed_fix": "Reproduce Theorem A (PDF page 1, journal p. 93) as a known result. Let M be an integer with t=|M| different from 0 and 1, A={a_0=0,a_1,…,a_{t−1}} a complete residue system modulo M, and B=A−A. Prove that every integer n equals c_0+c_1M+…+c_hM^h with all c_i in B, for some positive integer h that may depend on n, if and only if gcd(a_1,…,a_{t−1})=1. Success is a proof of both directions, not a claim about the Euclidean-space generalization. Take M=3 and A={0,2,4}, a complete residue system modulo 3 with gcd 2. Then B={0,±2,±4}, every admissible sum is even, and n=1 has no representation for any h, so the criterion correctly rejects this A."
+  },
+  "artifact_file": "artifacts/davegoldblatt-michalek-difference-digit-gcd-criterion/source_check.py",
+  "references": [
+    "https://doi.org/10.71352/ac.52.093",
+    "https://ac.inf.elte.hu/Vol_052_2021/doi/093_52.pdf"
+  ]
+}

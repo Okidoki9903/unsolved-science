@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10098",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "OpenAI preprint (23 Sep 2026) claims every invertible mixing probability-preserving transformation is mixing of all finite orders.",
+  "spec_issue": {
+    "loophole": "The card asks whether all strongly mixing systems are strongly 3-mixing. Theorem 1.1 of the OpenAI preprint dated September 23, 2026 claims an affirmative answer for a single invertible mixing probability-preserving transformation, and for every finite order rather than only order three. Corollary 8.1 is stated to extend this to mixing endomorphisms on arbitrary probability spaces and to mixing flows whose Koopman operators are strongly continuous on L1. The excerpt shows no peer review or independent verification.",
+    "proposed_fix": "Record as a reported theorem: per Theorem 1.1, for an invertible mixing probability-preserving T, every k ≥ 3 and measurable A_1,…,A_k, the measure of A_1 ∩ T^(−n_1)A_2 ∩ … ∩ T^(−(n_1+…+n_(k−1)))A_k tends to the product of the μ(A_i) as the minimum gap tends to infinity. No standardness or countable-generation assumption is imposed. Order is counted by the number of sets, so the card's 3-mixing is k=3, which is multiplicity 2 in Rokhlin's convention. The reviewer task is to verify the theorem for a single time generator. The case split is the number of time generators. For one transformation the preprint claims that mixing implies mixing of all finite orders. Per Corollary 8.1 the same holds for mixing endomorphisms and for mixing flows with strongly continuous Koopman operators on L1. For Z^2-actions it fails: Ledrappier's zero-entropy mixing Z^2 example is not threefold mixing. A card stated for general group actions would therefore be false, and the reported theorem must not be read as covering multi-generator actions. Attribute this result to the cited preprint and record independent proof review separately."
+  },
+  "artifact_file": "artifacts/davegoldblatt-rokhlin-single-transformation-all-orders/source_check.py",
+  "references": [
+    "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026/paper.pdf",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Dynamical_systems"
+  ]
+}

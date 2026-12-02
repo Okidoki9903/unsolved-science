@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20985",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Is the envelope of holomorphy of a Bochner tube at infinity, with connected smooth boundary of its tube type, finitely sheeted or schlicht?",
+  "spec_issue": {
+    "loophole": "The catalog gives only a generic 'open frontier' label. The paper is a list of separate questions, and Open question 2.3 (built on Definition 2.2) is a precise, self-contained one that the card never states.",
+    "proposed_fix": "Let n ≥ 2 and let D ⊂ ℂ^n be a domain. Assume there are a domain G relatively compact in ℝ^n and r > 0 such that D and G + iℝ^n agree on the region {‖y‖ > r} (Definition 2.2). Assume the boundary bG is connected and smooth. Per Open question 2.3, decide whether the envelope of holomorphy of D is always finitely sheeted, and whether it is always schlicht; a proof or a counterexample to either part counts as success. The pure tube D = G + iℝ^n satisfies Definition 2.2 for every r, and [3] already shows its envelope is schlicht even when bG is non-smooth, so treating only that case reproduces a known theorem; a real answer must handle D that differ from G + iℝ^n inside the slab ‖y‖ ≤ r. A spherical shell G = {r1 < ‖x‖ < r2} has a disconnected boundary (two spheres) and lies outside the question's hypothesis."
+  },
+  "artifact_file": "artifacts/davegoldblatt-bochner-tube-at-infinity-envelope-sheets/source_check.py",
+  "references": [
+    "https://doi.org/10.1515/conop-2025-0014",
+    "https://miun.diva-portal.org/smash/get/diva2:2043979/FULLTEXT01"
+  ]
+}

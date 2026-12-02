@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21946",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "The Corteel–Lovejoy–Mallet question is answered negatively by this paper; the checkable stated base case is Gordon's identity, Theorem 1.2.",
+  "spec_issue": {
+    "loophole": "The catalog calls this an open frontier, but the abstract says the authors settle the Corteel–Lovejoy–Mallet question in the negative, with no additional overpartition identities for d ≥ 3. The supplied body pages state only established identities (Theorems 1.1–1.5).",
+    "proposed_fix": "Reproduce Theorem 1.2 (page 3) in frequency notation, where f_i counts the parts equal to i. For integers k ≥ 2 and 1 ≤ a ≤ k and every n ≥ 0, the number of partitions of n with f_i + f_{i+1} < k for all i and f_1 < a equals the number with f_{(2k+1)j} = f_{(2k+1)j±a} = 0 for all j. Success is a proof valid for all such n, k, a, labelled as reproduction of a known theorem. The two-parameter series of the original question is not defined in the excerpt and is outside this task. Take k = 2, a = 1, n = 1: the partition 1 satisfies f_i + f_{i+1} < 2 but is excluded by f_1 < 1, and the product side forbids parts congruent to 0 or ±1 mod 5, so both counts are 0. A version that drops f_1 < a gives 1 versus 0 and is rejected; at k = 2, a = 2 the statement must reduce to the first identity of Theorem 1.1."
+  },
+  "artifact_file": "artifacts/davegoldblatt-gordon-frequency-identity-clm-question-settled/source_check.py",
+  "references": [
+    "https://openalex.org/W2748229653",
+    "https://research.sabanciuniv.edu/33346/1/KKR_-_An_open_question_of_Corteel_Lovejoy_and_Mallet-rev4.pdf"
+  ]
+}

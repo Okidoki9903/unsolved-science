@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21170",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Coman's Conjecture 1: infinitely many primes p make 2p^2 − 1 a product of exactly two primes q·r, with q = r allowed.",
+  "spec_issue": {
+    "loophole": "The catalog label hides the actual content. The paper states three unproved conjectures and one open problem about prime triplets with 2p^2 − 1 = q·r, supported only by listed examples. No result is proved.",
+    "proposed_fix": "Prove or disprove that the set of primes p for which 2p^2 − 1 = q·r with q and r prime (q = r allowed, as in p = 5, 49 = 7·7) is infinite (Conjecture 1, p.1). Success is a proof of infinitude, or a proof that only finitely many exist. Finding more examples does not count. p = 7 gives 2·49 − 1 = 97, which is prime and so not a product of two primes. This matches the paper's list (5, 19, 23, …), which skips 7. A formulation that allowed 2p^2 − 1 itself to be prime would therefore be a different problem."
+  },
+  "artifact_file": "artifacts/davegoldblatt-semiprime-values-2p2-minus-1/source_check.py",
+  "references": [
+    "https://openalex.org/W24200660",
+    "https://vixra.org/pdf/1406.0079v1.pdf"
+  ]
+}
