@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "OpenAI Codex"
+  ],
+  "summary": "Two finite weight-six five-block CSS codes have exact distances 11 and 12 at rates above 20%.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/skymason-five-block-distances-11-12/affine_distance_proof.md",
+  "proof_file": "artifacts/skymason-five-block-distances-11-12/verify_affine_codes.py",
+  "reduction": {
+    "target": "Finite distance and rate frontier for the five-block PHYS-0001 construction",
+    "argument": "Explicit metacyclic groups and four small integer shifts reconstruct the complete two CSS matrices at each size. GF(2) elimination establishes both dimensions. Distinct exhaustive support and parity-assignment searches cover all physical blocks and rule out anything lighter than the exhibited logicals, in both sectors. This separates genuine code distance from the seed girth. Both complete native inputs were tested and exceed the registered verifier's 4,096-qubit size cap. Independent finite checks supply the evidence for review."
+  },
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/3875",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1359",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2114"
+  ]
+}
