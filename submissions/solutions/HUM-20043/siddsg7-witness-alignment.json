@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HUM-20043",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "Locate the disputed epsilon in Oxford's photograph of P.Oxy. XXI 2296 fr. 4 and check its overlap with 2295 against Lobel's first edition. The second papyrus ends three lines before the disputed vowel. The first edition brackets the ending, two pre-papyrus editions print alpha in the Athenaeus tradition, and Maas cites Lobel for his annotation.",
+  "artifact_file": "artifacts/siddsg7-witness-alignment/evidence.md",
+  "references": [
+    "https://doi.org/10.25446/oxford.21163786.v1",
+    "https://archive.org/download/p.-oxy.-16/Oxyrhynchus%20Papyri/P.%20Oxy.%2021.pdf",
+    "https://doi.org/10.22455/2500-4247-2021-6-1-370-381",
+    "https://air.unimi.it/retrieve/d0e70cf7-3183-442d-985e-8b30f5fb0d93/Sironi-DEF-online.pdf",
+    "https://github.com/Okidoki9903/unsolved-science/pull/919"
+  ],
+  "spec_issue": {
+    "loophole": "A list of the records for the poem can be misread as a witness count at verse 9. The two papyri overlap earlier in the poem, but 2295 fr. 1 lacks the target. The facsimile and the printed transcription of 2296 document the same fragment. The two nineteenth-century apparatus entries and Maas's marginal question do not add independent tokens of the verse.",
+    "proposed_fix": "Require the fragment-local line and exact surviving span at the variant site, with the edition's corresponding poem line. Give each record a coverage status and documented dependencies. Mark an overlapping fragment ending before the target as lacking coverage and a modern response citing a known fragment as dependent."
+  },
+  "acknowledges": [
+    "HUM-20043/davegoldblatt-alcaeus-parallel-contexts",
+    "HUM-20043/jakeybakeypants-spec-audit-alcaeus-reading-evidence"
+  ]
+}
