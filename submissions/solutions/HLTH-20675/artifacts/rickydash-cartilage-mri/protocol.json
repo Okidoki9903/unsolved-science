@@ -1,0 +1,43 @@
+{
+  "problem_id": "HLTH-20675",
+  "title": "Predicting independent mechanics of native cartilage adjacent to repaired defects",
+  "catalog_source_doi": "10.3390/surgeries2030029",
+  "catalog_link": "https://github.com/Okidoki9903/unsolved-science/blob/main/web/data/shards/health-sciences.json",
+  "relation": "Delphi Table4/discussion includes surrounding cells, whole-joint tissues and non-invasive measurement. This pivot concerns adjacent native tissue, not the repair tissue itself or treatment success.",
+  "original_data_doi": "10.5281/zenodo.3893218",
+  "archive_md5": "67c89af7a57922b1631ace80010910f5",
+  "original_methods_doi": "10.1002/jor.24780",
+  "source_inspection_before_freeze": "Catalog, upstream audit, published correlations/methods, archive metadata, sample names, variable schemas and pulse metadata inspected. No released modulus values, feature summaries, model errors or newly calculated associations inspected. This is not blinded or preregistered.",
+  "selection": "All released sample-by-ROI records with positive finite equilibrium modulus and valid T2/CWT1rho-lowest-frequency depth profiles. For each 20-point normalized profile require at least10 positive finite points; take their arithmetic mean, never weight depth points as independent specimens. Dynamic modulus is secondary on every valid paired record; missing outcomes never imputed. Common covariate set across all compared models.",
+  "animal_linkage": "Use explicit Pony_<animal>[_]<L/R>_01 substrings in released sample names. Animal29..35 are experimental; explicit C12,C14,C5 are controls. Both sides and all four ROIs of every animal stay together. No inference from row adjacency.",
+  "expected_counts": "10 animals,20 explants,4 regions per explant,80 nominal paired regions; determine eligibility mechanically and report all missingness.",
+  "features": "Mean of the source-provided normalized 20-point T2 profile (ms) and first CWT1rho profile (lowest spin-lock amplitude,100Hz per published sequence order). Use only these two qMRI parameters selected before analysis from published literature; no feature search.",
+  "reference": "Independently measured indentation equilibrium modulus E_eq (primary) and dynamic modulus E_dyn at1Hz (secondary). MATLAB demo establishes source modulus units Pa; divide by1e6 for MPa. These are not derived from MRI.",
+  "primary_split": "Leave one whole pony out; fit on remaining animals only. Every feature is calculated within its own sample before the split; no outcome-informed normalization, tuning or feature selection.",
+  "models": {
+    "mean": "1 coefficient",
+    "region": "4 region indicators",
+    "region_group": "4 region indicators plus experimental-group offset:5 coefficients",
+    "region_group_t2": "Region/group baseline plus one affine T2 slope:6 coefficients",
+    "region_group_cw100": "Region/group baseline plus one affine CWT1rho slope:6 coefficients"
+  },
+  "fitting": "Ordinary least squares on modulus error in MPa, no tuning, no positivity clipping. All eligible regions equally weighted; animal-level scores average that animal available regions, and aggregate scoring gives each animal equal weight. Report rank, coefficient count and any negative predictions.",
+  "primary_comparisons": [
+    "region_group_cw100 vs region_group baseline",
+    "region_group_cw100 vs region_group_t2 at matched coefficient count"
+  ],
+  "metrics": "Animal-balanced RMSE(MPa), mean animal RMSE(MPa), animal-balanced MAE(MPa), per-animal MSE, per-group and per-region error; all held-out predictions retained.",
+  "sampling_uncertainty": "20000 resamples of the ten animal MSE differences; PCG64 seed20261202. Conditional descriptive percentile intervals because overlapping CV training sets, fixed small cohort and multiple related summaries limit population inference.",
+  "complexity_control": "999 fixed-seed whole-animal qMRI-bundle permutations within experimental/control strata, preserving side and ROI labels and both MRI modalities jointly. Refit every held-out fold for the primary equilibrium target and compare CWT1rho model MSE gain over region/group baseline. Seed20261203; plus-one Monte Carlo tail fraction; conditional association control, not causal or clinical inference.",
+  "group_transfer": "Separately train on all experimental animals and test all controls, then reverse. Since training contains one group only, use region(4), region+T2(5) and region+CWT1rho(5), with no fitted group offset. Each transfer excludes all target-group animals; report each direction, no cross-direction optimization or external-study claim.",
+  "spatial_specificity_control": "For mechanical ROI2/3 only, compare paired qMRI against qMRI from the preceding and following source ROIs. Use the common eligible interior records and unchanged leave-pony-out fitting; region/group baseline has3 coefficients and either MRI addition4. This deliberate one-region mismatch (~3.25mm nominal center spacing) is a stress test, not a calibrated registration-uncertainty distribution. Do not choose the best alignment.",
+  "measurement_limits": "Spatial correspondence is by careful visual markers, not formal co-registration; input calibration/repeatability uncertainties not supplied in this selected table. No measurement confidence intervals invented. Profiles are source-reconstructed qMRI, not newly fitted raw MRI.",
+  "overlap": "Upstream #1911 is a hypothetical Delphi consensus audit. Original2021 paper reports correlations; 2022 JMRI doi10.1002/jmri.28353 predicts histological depth profiles on the same data with different models/splits. This project tests MPa-valued mechanical prediction with whole-animal exclusion and fixed simple baselines; no novel claim about MRI-cartilage association.",
+  "scope_limits": [
+    "Native cartilage surrounding repaired defects, not repair tissue",
+    "Ex vivo9.4T equine measurements, not human clinical deployment",
+    "Ten source animals from one study; internal held-out and group-transfer results only",
+    "No treatment guidance or clinical prediction tool",
+    "No new lab experiment or resolution of the catalog-wide problem"
+  ]
+}
