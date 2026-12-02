@@ -57,6 +57,19 @@ positive at 20/30. Seventy of 120 Logistic Regression arm fits carry the
 unchanged default convergence warning, so small dimension-specific differences
 remain descriptive. All prior official results remain unchanged.
 
+A preregistered [solver-budget sensitivity](convergence-sensitivity/README.md)
+then increased only Logistic Regression's iteration limit from the official
+default of 100 to 5,000. All 70 warnings disappeared and 399 of 24,000
+predictions changed, all in arms that had warned. Thirty-nine of 40 registered
+accuracy/fixed-class macro-F1 signs were retained. Human frozen-HVG 30-PC
+accuracy reversed from `+0.004556` to `-0.000836`; the official macro-F1 sign
+also reversed for human all-feature 10 PCs while its fixed-class sign remained
+negative. Equivalent decomposition routines changed 24–26 higher-iteration
+human labels and one alternative retained 38 rather than 39 primary signs,
+while every default label remained identical. These sensitivity outputs
+qualify small solver- and numerical-path-dependent directions; they do not
+replace the official default results or prove exact convergence.
+
 ## Human immune-atlas experiment
 
 On the Open Problems immune-atlas test resource, changing which cells fitted

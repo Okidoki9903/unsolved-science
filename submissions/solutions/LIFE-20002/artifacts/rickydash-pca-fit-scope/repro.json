@@ -78,6 +78,82 @@
       "sha256": "743cc0e883290ef365791087964bfced0fef6b0eb4139aab04eb69c6c351d97c"
     },
     {
+      "path": "convergence-sensitivity/PROTOCOL.md",
+      "sha256": "455873a32010c10fb1c54488f80f64ed6f212f38fcc913d53e1b6a5a100723f9"
+    },
+    {
+      "path": "convergence-sensitivity/README.md",
+      "sha256": "71fd83700218fff4785de1160431858bd7acd5c648c8d5a64e2844d8c6de3b02"
+    },
+    {
+      "path": "convergence-sensitivity/analyze.py",
+      "sha256": "070484634701f90a73f51e1b033a8f635ae6e2182593b336ee107012547892e5"
+    },
+    {
+      "path": "convergence-sensitivity/commands.txt",
+      "sha256": "32479e42df67fe70170c3fd605d98119e0667436d324a1a9829964df50da3993"
+    },
+    {
+      "path": "convergence-sensitivity/execution.log",
+      "sha256": "af6c513a64b2d5cbb98408a170379984ab3bd0bdf77939c82f97a11d810dfa7a"
+    },
+    {
+      "path": "convergence-sensitivity/independent-review-work/alternate-decomposition-check.json",
+      "sha256": "379578f693bf2a556f45a1684e7dd24e5389fb70522644ace38251b67b2cce41"
+    },
+    {
+      "path": "convergence-sensitivity/independent-review-work/commands.txt",
+      "sha256": "dabeb5e312d67e2cff1fc1ff1cb11ddc18c2d81a0e3af06c4dbe4f35987fca14"
+    },
+    {
+      "path": "convergence-sensitivity/independent-review-work/independent-results.json",
+      "sha256": "8143aaa56d562f3828ad79b98ec5ae374530f8b2d2e42d1046d9094a4aa94243"
+    },
+    {
+      "path": "convergence-sensitivity/independent-review-work/independent.py",
+      "sha256": "3d4dd731767aabe2bea1a47f2d931ab13cb90aaa76011db5cd3185dd02884f55"
+    },
+    {
+      "path": "convergence-sensitivity/independent-review-work/published-cli-check.log",
+      "sha256": "73958145b59f990c2c3b5bf39f917261def3463073894842ed195ef4cd6958d9"
+    },
+    {
+      "path": "convergence-sensitivity/independent-review-work/published-tests.log",
+      "sha256": "b6fc5e0b2a2e217683a2277fb19aff365537a246eb8e02a102728aa3ac702954"
+    },
+    {
+      "path": "convergence-sensitivity/independent-review-work/verification.log",
+      "sha256": "31aeff2423502c8a1eba6509e827e7da13e62cf6fe7e1aec96b5c771b5fdb3dd"
+    },
+    {
+      "path": "convergence-sensitivity/independent-review.md",
+      "sha256": "0801aa96a2bec5f93091806637acaf14aa629b8d2e1d708f2eac6ba85f08a184"
+    },
+    {
+      "path": "convergence-sensitivity/predictions.csv.gz",
+      "sha256": "1d2cf6d1c2061eb5acdca3e6e66521b379a00df381691cd334a4005966b02a10"
+    },
+    {
+      "path": "convergence-sensitivity/results.json",
+      "sha256": "05fb13ef0b16b503e2557184ee6b40f2a04c9a83687e32aa61a6a7dd991e706d"
+    },
+    {
+      "path": "convergence-sensitivity/summary.csv",
+      "sha256": "b4f12ed720f583607802db8f6976b8f3973ec1db9fb520e1d4d793460f326053"
+    },
+    {
+      "path": "convergence-sensitivity/test.log",
+      "sha256": "2e393512d562453140a4c665faae3e93547974e97ca1d8cb6c3359ba03dc9251"
+    },
+    {
+      "path": "convergence-sensitivity/test_analyze.py",
+      "sha256": "0cc3862cbe1aa319d9ee13642881a2438fc4ea9c8cfbd6f64283c9de52783cd7"
+    },
+    {
+      "path": "convergence-sensitivity/verify.log",
+      "sha256": "569cb04f4c60d77cb3cd306ea0d11d6960a2645bbbd4edfab487db1e9247936d"
+    },
+    {
       "path": "feature-panel-sensitivity/PROTOCOL.md",
       "sha256": "cba57c85d35ae33d256acf0bc2c4b9b10c48284f42e59f926a0896fb706082ee"
     },
@@ -139,7 +215,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "ca57628ee125a6ed78803f283475dfa22145acfaa64fc3ab5adc3111d4fe471e"
+      "sha256": "eef2de5c501d7806833ae9c179de76c71489a32cb5c715b1841872076e772a4a"
     },
     {
       "path": "REGISTRATION-NOTE.md",
@@ -506,6 +582,30 @@
       "value": -0.007067518639655472,
       "tolerance": 1e-12,
       "output_file": "component-count-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune higher-iteration HVG 30-PC mean accuracy change",
+      "value": -0.0008360731677004759,
+      "tolerance": 1e-12,
+      "output_file": "convergence-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune higher-iteration all-feature 10-PC fixed mean f1_macro change",
+      "value": -0.001638253540991591,
+      "tolerance": 1e-12,
+      "output_file": "convergence-sensitivity/results.json"
+    },
+    {
+      "metric": "mouse islet higher-iteration HVG 20-PC fixed mean f1_macro change",
+      "value": 0.039071082407762005,
+      "tolerance": 1e-12,
+      "output_file": "convergence-sensitivity/results.json"
+    },
+    {
+      "metric": "post-hoc NumPy-Gram human all-feature 10-PC fixed mean f1_macro change",
+      "value": 0.000260093303701688,
+      "tolerance": 1e-12,
+      "output_file": "convergence-sensitivity/independent-review-work/alternate-decomposition-check.json"
     }
   ]
 }
