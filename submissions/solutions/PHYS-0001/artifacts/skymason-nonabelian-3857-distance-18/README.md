@@ -36,3 +36,7 @@ python3 -m venv .venv
 ```
 
 Earlier figure-eight surface constructions report larger distances at larger block lengths. The improvement reported here compares members of the same paired support template at the same rate. [Figure-eight construction](https://github.com/Okidoki9903/unsolved-science/pull/3666)
+
+## Second finite control on 2,945 physical qubits
+
+A different marked 8-by-19 template from the same public catalog has a connected regular cover with 465 logical qubits. Both exact sector distances are 17. The catalog record, cover classification, two exhaustive exclusions and logical witnesses are documented in [companion_2945.md](companion_2945.md). The registered verifier accepts the matrices and reports a sampled upper bound of 30. The full command above now replays both finite codes. The 2,945-qubit matrices were reconstructed up to qubit labels. The hash of the earlier working file was unavailable.

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "problem_id": "PHYS-0001",
-  "title": "A connected weight-six CSS code with 609 logical qubits and distance 18",
+  "title": "Two finite regular covers of weight-six CSS templates with exact distances 18 and 17",
   "entrypoint": {
     "script": "verify_release.py",
     "command": "python3 verify_release.py --repo \"$(git rev-parse --show-toplevel)\""
@@ -25,7 +25,19 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "a227062a0cfae4a06d1cd0f8e411f3358b1bfba096b09212a83516bff2720f69"
+      "sha256": "3d3a88ab73c3339743b3e83b8169954cb796673018b0d802cc14adb31623ce54"
+    },
+    {
+      "path": "adapter_2945.json",
+      "sha256": "0f3191e48984836ff8793a0cfa94c31cff64c525ae8c060de101c5211ae17948"
+    },
+    {
+      "path": "companion_2945.md",
+      "sha256": "5f94fefa04f16b2594f23fdbb2a3973d323295e6c34fac17dbde4893c67b6592"
+    },
+    {
+      "path": "companion_2945.py",
+      "sha256": "6298a4c43c7de68194fbdfc13141ec26029bc803b10626f1d6f619e7e0ad375e"
     },
     {
       "path": "construction.json",
@@ -38,6 +50,10 @@
     {
       "path": "evidence.json",
       "sha256": "dc594b152f1d9d61d931fa5c632515d261abf904fa3aa5773c2645cd59c75b43"
+    },
+    {
+      "path": "evidence_2945.json",
+      "sha256": "47ac0ae15883181342095e827be29711d05c02b6987870e28e5bdc487f485b1b"
     },
     {
       "path": "logical_search.cpp",
@@ -84,8 +100,12 @@
       "sha256": "f14f39e7d1258d71d2e80770ec40e0fa46b88b0c483a143af6ef12fce422da1a"
     },
     {
+      "path": "solution_2945.json.gz",
+      "sha256": "d17a112875ab35601f0e38a13b7e74cc1b660da0774657422e5bc6f2d0a68079"
+    },
+    {
       "path": "verify_release.py",
-      "sha256": "98ded9d56900d3385cbbc9605a6efe428938a58feb995b0e673b385622be33dd"
+      "sha256": "99c2085b3438b76550ecad6bbb85aeb5e4722c1c55caf6f97d91c625b910ee1f"
     }
   ],
   "claimed_results": [
@@ -123,6 +143,16 @@
       "metric": "Independent minimum-weight X orbit classes",
       "value": 87,
       "output_file": "orbit_receipt.json"
+    },
+    {
+      "metric": "Second finite control, exact X distance",
+      "value": 17,
+      "output_file": "evidence_2945.json"
+    },
+    {
+      "metric": "Second finite control, exact Z distance",
+      "value": 17,
+      "output_file": "evidence_2945.json"
     }
   ]
 }

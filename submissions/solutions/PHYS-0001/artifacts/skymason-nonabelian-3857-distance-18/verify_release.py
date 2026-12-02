@@ -73,6 +73,16 @@ def main():
             subprocess.run([sys.executable, '-B', str(HERE / 'search_controls.py'), '--sources', str(HERE), '--output', str(control_report)], check=True)
             if json.loads(control_report.read_text()) != json.loads((HERE / 'search_controls.json').read_text()):
                 raise ValueError('independent small-code controls differ')
+    companion_command = [sys.executable, '-B', str(HERE / 'companion_2945.py')]
+    if args.stored:
+        companion_command.append('--quick')
+    subprocess.run(companion_command, check=True)
+    with TemporaryDirectory() as tmp:
+        companion_payload = Path(tmp) / 'companion.json'
+        companion_payload.write_bytes(gzip.decompress((HERE / 'solution_2945.json.gz').read_bytes()))
+        native = checked_json([sys.executable, str(repo / 'tools/unsolved.py'), 'verify', 'PHYS-0001', str(companion_payload)])
+        if native != json.loads((HERE / 'adapter_2945.json').read_text()) or not native['verified']:
+            raise ValueError('native check of 2945-qubit matrices differs')
     print('Verified the bundled input, generator, deck symmetries and all file hashes.')
     print('Stored exhaustive-search receipts checked.' if args.stored else 'Reproduced the exhaustive distances d_Z=18 and d_X=20 and the small-code controls.')
 
