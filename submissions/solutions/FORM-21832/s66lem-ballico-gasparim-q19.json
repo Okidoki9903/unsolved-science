@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21832",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Resolves Question 19 of Ballico-Gasparim-Rubilar (Proyecciones J. Math. 41, 2022, arXiv:2106.06434, Section 5, p. 422; tracked under umbrella catalog ID FORM-21832) for rank-2 holomorphic vector bundles with c_1(E) = 0 on Z_k = Tot(O_{P^1}(-k)) for all k >= 1 and all splitting types j >= 1 (and unfixed j >= 0). (1) Negative answer to Question 19 for EVERY k >= 1 and EVERY j >= k + 2: the full sharp-bound rectangle of Ballico-Gasparim-Koppe (Comm. Algebra 37, 2009, Thms. 2.12/2.17, Cor. 2.18) is realized iff j <= k + 1. Even with j unfixed, the BGK-admissible corners (w_k(O(k+2)), k+1) -- e.g. (6,2) on Z_1 and (4,3) on Z_2 -- satisfy both individual BGK bounds and Cor. 2.18's chi bounds yet are unrealizable for any j >= 0 with c_1 = 0. (2) Exact closed-form description of the realizable set R(k, j) (contiguous h-slices with explicit lower/upper width envelopes) and R_all(k). (3) Refutes Ballico-Gasparim (Forum Math. 15, 2003, Thm. 0.2 for every j >= 3 and Prop. 0.4(iii)=>(i) for every j >= 2) on Z_1 (crediting BG PAMS 2002 Tables I-III as prior data and noting propagation in Gasparim-Koppe-Majumdar arXiv:0709.2577). (4) Proves zero chi-gaps across [chi_min(k,j), chi_max(k,j)] for all k >= 1, j >= 1 (resolving the open problem for k > 2 stated in Ballico 2025 arXiv:2503.16657) and proves the exact BGK instanton charge spectrum {0} U {k-1, k} U [2k-1, inf). Includes independent exact rational Cech block-matrix verifier (stdlib-only).",
+  "date": "2026-12-01",
+  "references": [
+    "https://arxiv.org/abs/2106.06434",
+    "https://arxiv.org/abs/math/0404012",
+    "https://arxiv.org/abs/math/0108146",
+    "https://arxiv.org/abs/math/9906179",
+    "https://arxiv.org/abs/0709.2577",
+    "https://arxiv.org/abs/2503.16657"
+  ],
+  "artifact_file": "artifacts/s66lem-ballico-gasparim-q19/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-ballico-gasparim-q19/Solution.lean",
+  "orcid": "0009-0007-1952-2772"
+}
