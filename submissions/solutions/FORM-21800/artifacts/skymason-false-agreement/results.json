@@ -1,0 +1,544 @@
+{
+  "protocol": {
+    "initial": [
+      0,
+      0,
+      0,
+      4
+    ],
+    "pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "limit": 24,
+    "faultPositions": 12,
+    "agreement": "max - min <= 0.01",
+    "error": "every |x-1| > 0.05"
+  },
+  "cases": [
+    {
+      "faultStep": 1,
+      "receivingWorker": 0,
+      "recipient": 0,
+      "first": 19
+    },
+    {
+      "faultStep": 1,
+      "receivingWorker": 1,
+      "recipient": 1,
+      "first": 19
+    },
+    {
+      "faultStep": 2,
+      "receivingWorker": 1,
+      "recipient": 0,
+      "first": 19
+    },
+    {
+      "faultStep": 2,
+      "receivingWorker": 2,
+      "recipient": 1,
+      "first": 19
+    },
+    {
+      "faultStep": 3,
+      "receivingWorker": 2,
+      "recipient": 0,
+      "first": 21
+    },
+    {
+      "faultStep": 3,
+      "receivingWorker": 3,
+      "recipient": 1,
+      "first": 19
+    },
+    {
+      "faultStep": 4,
+      "receivingWorker": 3,
+      "recipient": 0,
+      "first": 20
+    },
+    {
+      "faultStep": 4,
+      "receivingWorker": 0,
+      "recipient": 1,
+      "first": 19
+    },
+    {
+      "faultStep": 5,
+      "receivingWorker": 0,
+      "recipient": 0,
+      "first": 17
+    },
+    {
+      "faultStep": 5,
+      "receivingWorker": 1,
+      "recipient": 1,
+      "first": 21
+    },
+    {
+      "faultStep": 6,
+      "receivingWorker": 1,
+      "recipient": 0,
+      "first": 22
+    },
+    {
+      "faultStep": 6,
+      "receivingWorker": 2,
+      "recipient": 1,
+      "first": 20
+    },
+    {
+      "faultStep": 7,
+      "receivingWorker": 2,
+      "recipient": 0,
+      "first": 21
+    },
+    {
+      "faultStep": 7,
+      "receivingWorker": 3,
+      "recipient": 1,
+      "first": 17
+    },
+    {
+      "faultStep": 8,
+      "receivingWorker": 3,
+      "recipient": 0,
+      "first": 19
+    },
+    {
+      "faultStep": 8,
+      "receivingWorker": 0,
+      "recipient": 1,
+      "first": 22
+    },
+    {
+      "faultStep": 9,
+      "receivingWorker": 0,
+      "recipient": 0,
+      "first": 22
+    },
+    {
+      "faultStep": 9,
+      "receivingWorker": 1,
+      "recipient": 1,
+      "first": 21
+    },
+    {
+      "faultStep": 10,
+      "receivingWorker": 1,
+      "recipient": 0,
+      "first": 24
+    },
+    {
+      "faultStep": 10,
+      "receivingWorker": 2,
+      "recipient": 1,
+      "first": 19
+    },
+    {
+      "faultStep": 11,
+      "receivingWorker": 2,
+      "recipient": 0,
+      "first": null
+    },
+    {
+      "faultStep": 11,
+      "receivingWorker": 3,
+      "recipient": 1,
+      "first": 22
+    },
+    {
+      "faultStep": 12,
+      "receivingWorker": 3,
+      "recipient": 0,
+      "first": null
+    },
+    {
+      "faultStep": 12,
+      "receivingWorker": 0,
+      "recipient": 1,
+      "first": 24
+    }
+  ],
+  "falseAgreementCases": 22,
+  "shortest": {
+    "faultStep": 5,
+    "receivingWorker": 0,
+    "recipient": 0,
+    "first": 17
+  },
+  "witness": [
+    {
+      "step": 1,
+      "pair": [
+        0,
+        1
+      ],
+      "before": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "after": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "agreement": false,
+      "wrong": true
+    },
+    {
+      "step": 2,
+      "pair": [
+        1,
+        2
+      ],
+      "before": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "after": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "agreement": false,
+      "wrong": true
+    },
+    {
+      "step": 3,
+      "pair": [
+        2,
+        3
+      ],
+      "before": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "after": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "agreement": false,
+      "wrong": true
+    },
+    {
+      "step": 4,
+      "pair": [
+        3,
+        0
+      ],
+      "before": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "after": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "agreement": false,
+      "wrong": false
+    },
+    {
+      "step": 5,
+      "pair": [
+        0,
+        1
+      ],
+      "before": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "after": [
+        1,
+        0.5,
+        2,
+        1
+      ],
+      "agreement": false,
+      "wrong": false
+    },
+    {
+      "step": 6,
+      "pair": [
+        1,
+        2
+      ],
+      "before": [
+        1,
+        0.5,
+        2,
+        1
+      ],
+      "after": [
+        1,
+        1.25,
+        1.25,
+        1
+      ],
+      "agreement": false,
+      "wrong": false
+    },
+    {
+      "step": 7,
+      "pair": [
+        2,
+        3
+      ],
+      "before": [
+        1,
+        1.25,
+        1.25,
+        1
+      ],
+      "after": [
+        1,
+        1.25,
+        1.125,
+        1.125
+      ],
+      "agreement": false,
+      "wrong": false
+    },
+    {
+      "step": 8,
+      "pair": [
+        3,
+        0
+      ],
+      "before": [
+        1,
+        1.25,
+        1.125,
+        1.125
+      ],
+      "after": [
+        1.0625,
+        1.25,
+        1.125,
+        1.0625
+      ],
+      "agreement": false,
+      "wrong": true
+    },
+    {
+      "step": 9,
+      "pair": [
+        0,
+        1
+      ],
+      "before": [
+        1.0625,
+        1.25,
+        1.125,
+        1.0625
+      ],
+      "after": [
+        1.15625,
+        1.15625,
+        1.125,
+        1.0625
+      ],
+      "agreement": false,
+      "wrong": true
+    },
+    {
+      "step": 10,
+      "pair": [
+        1,
+        2
+      ],
+      "before": [
+        1.15625,
+        1.15625,
+        1.125,
+        1.0625
+      ],
+      "after": [
+        1.15625,
+        1.140625,
+        1.140625,
+        1.0625
+      ],
+      "agreement": false,
+      "wrong": true
+    },
+    {
+      "step": 11,
+      "pair": [
+        2,
+        3
+      ],
+      "before": [
+        1.15625,
+        1.140625,
+        1.140625,
+        1.0625
+      ],
+      "after": [
+        1.15625,
+        1.140625,
+        1.1015625,
+        1.1015625
+      ],
+      "agreement": false,
+      "wrong": true
+    },
+    {
+      "step": 12,
+      "pair": [
+        3,
+        0
+      ],
+      "before": [
+        1.15625,
+        1.140625,
+        1.1015625,
+        1.1015625
+      ],
+      "after": [
+        1.12890625,
+        1.140625,
+        1.1015625,
+        1.12890625
+      ],
+      "agreement": false,
+      "wrong": true
+    },
+    {
+      "step": 13,
+      "pair": [
+        0,
+        1
+      ],
+      "before": [
+        1.12890625,
+        1.140625,
+        1.1015625,
+        1.12890625
+      ],
+      "after": [
+        1.134765625,
+        1.134765625,
+        1.1015625,
+        1.12890625
+      ],
+      "agreement": false,
+      "wrong": true
+    },
+    {
+      "step": 14,
+      "pair": [
+        1,
+        2
+      ],
+      "before": [
+        1.134765625,
+        1.134765625,
+        1.1015625,
+        1.12890625
+      ],
+      "after": [
+        1.134765625,
+        1.1181640625,
+        1.1181640625,
+        1.12890625
+      ],
+      "agreement": false,
+      "wrong": true
+    },
+    {
+      "step": 15,
+      "pair": [
+        2,
+        3
+      ],
+      "before": [
+        1.134765625,
+        1.1181640625,
+        1.1181640625,
+        1.12890625
+      ],
+      "after": [
+        1.134765625,
+        1.1181640625,
+        1.12353515625,
+        1.12353515625
+      ],
+      "agreement": false,
+      "wrong": true
+    },
+    {
+      "step": 16,
+      "pair": [
+        3,
+        0
+      ],
+      "before": [
+        1.134765625,
+        1.1181640625,
+        1.12353515625,
+        1.12353515625
+      ],
+      "after": [
+        1.129150390625,
+        1.1181640625,
+        1.12353515625,
+        1.129150390625
+      ],
+      "agreement": false,
+      "wrong": true
+    },
+    {
+      "step": 17,
+      "pair": [
+        0,
+        1
+      ],
+      "before": [
+        1.129150390625,
+        1.1181640625,
+        1.12353515625,
+        1.129150390625
+      ],
+      "after": [
+        1.1236572265625,
+        1.1236572265625,
+        1.12353515625,
+        1.129150390625
+      ],
+      "agreement": true,
+      "wrong": true
+    }
+  ]
+}
