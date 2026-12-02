@@ -701,8 +701,8 @@ theorem gridPoint_injective (c : ℕ → k) (hc : Function.Injective c) :
     Function.Injective (gridPoint (n := n) c) := by
   intro a b h
   funext i
-  have := congrArg (fun p => Polynomial.coeff p 1) (congrFun h i)
-  simp only [gridPoint, Polynomial.coeff_C_mul_X] at this
+  have := congrArg (Polynomial.eval 1) (congrFun h i)
+  simp only [gridPoint, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X, mul_one] at this
   exact hc this
 
 end Envelope
