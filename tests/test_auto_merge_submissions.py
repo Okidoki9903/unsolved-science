@@ -2,9 +2,11 @@
 """Unit tests for the auto-merge eligibility guards (no network)."""
 from __future__ import annotations
 
+import http.client
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / ".github" / "scripts"))
@@ -656,6 +658,33 @@ class SelectAndBudgetTests(unittest.TestCase):
         self.assertEqual(client.file_calls, 0)
         self.assertEqual(client.merge_calls, 0)
         self.assertEqual(client.get_pr_calls, 0)
+
+
+class GitHubRequestRetryTests(unittest.TestCase):
+    def test_blob_read_retries_after_remote_disconnect(self) -> None:
+        client = am.GitHubClient("token", "Okidoki9903/unsolved-science")
+        response = mock.MagicMock()
+        response.__enter__.return_value.headers = {}
+        response.__enter__.return_value.read.return_value = b'{"size": 2, "content": "ok"}'
+        with (
+            mock.patch.object(
+                am.urllib.request, "urlopen",
+                side_effect=[http.client.RemoteDisconnected(), response],
+            ) as urlopen,
+            mock.patch.object(am.time, "sleep") as sleep,
+        ):
+            self.assertEqual(client.get_blob("abc"), "ok")
+        self.assertEqual(urlopen.call_count, 2)
+        sleep.assert_called_once_with(am.RETRY_SLEEP_SECONDS)
+
+    def test_merge_request_does_not_retry_after_remote_disconnect(self) -> None:
+        client = am.GitHubClient("token", "Okidoki9903/unsolved-science")
+        with mock.patch.object(
+            am.urllib.request, "urlopen", side_effect=http.client.RemoteDisconnected,
+        ) as urlopen:
+            with self.assertRaises(http.client.RemoteDisconnected):
+                client.rebase_merge(42, sha="abc")
+        urlopen.assert_called_once()
 
 
 class RateLimitGuardTests(unittest.TestCase):
