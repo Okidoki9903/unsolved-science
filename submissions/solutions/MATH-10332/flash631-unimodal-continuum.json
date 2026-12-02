@@ -20,5 +20,52 @@
     "https://www.neutreeko.net/mop/051.htm",
     "https://arxiv.org/abs/2201.05704",
     "https://doi.org/10.4153/CJM-1965-053-6"
-  ]
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "Rational certificates give lower bounds for one-peak, one-trough and radial-monotone profiles that exceed Haugland’s feasible witness. PR #3750 concerns the unrestricted lower bound; its scope differs. The paper also records variance and signed-overlap reconstruction claims.",
+    "searched": [
+      "Haugland 2016 paper",
+      "White 2022 paper",
+      "2026-12-02 web search",
+      "GitHub MATH-10332 PRs",
+      "prior_art.py online: partial; 429 and 404",
+      "local prior-art index absent"
+    ],
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/1609.08000",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2201.05704",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.4064/cm-15-1-93-97",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3730",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3750",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Bounds the overlap when a profile has one peak or one trough.",
+    "why_it_matters": "It shows that these restricted shapes cannot reach the value of a known feasible example.",
+    "honest_size": "brick",
+    "honest_size_reason": "The gap applies to restricted profile classes; it does not determine the unrestricted value.",
+    "if_scaled": "The certificates may help study other shape restrictions or near-optimal profiles.",
+    "limits": "The unrestricted minimum and exact restricted minima remain open. Rational replay checks the certificates; the full continuum transfer needs review."
+  }
 }
