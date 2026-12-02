@@ -50,6 +50,8 @@ For triangular cacti, the twelve columns of each ruler can be matched one triang
 
 For every integer N at least 2^40, one partition is realized by at least 2^(N/416) different N-triangle cacti. Each has at least N/(1664 log₂ N) different branches of equal size attached to the unique centroid of its incidence tree. Each chosen branch type appears exactly twelve times. The centroid is the node at which cutting the tree leaves no component containing more than half the original nodes. The order N/log₂ N is best possible up to a constant factor even if branches of different sizes are allowed. These bounds follow from a written proof. The same note includes a check of its integer choices near powers of two. [Every-order lower and upper bounds](MANY-BRANCHES.md)
 
+The switched-snake seeds support a stronger choice. Each copy can take its own seed, even within one ruler. For every N ≥ 2^40, at least 2^(3N/104) different cacti have the same set of vertex labels and the same triangle-difference partition. Each can have at least 3N/(416 log₂ N) different large branches at its centroid, each appearing once. Two complete examples at orders 6,329 and 6,331 have 49 different large branches. The checker compares their vertex labels and every directed triangle difference with a graph using the same seed 49 times. [Proof, assumptions and replay](COLUMNS.md)
+
 ## 5. Checks and scope
 
 From this artifact directory, run the following with Python 3 and Lean 4.36.0:
@@ -57,6 +59,7 @@ From this artifact directory, run the following with Python 3 and Lean 4.36.0:
 ```text
 python examples.py
 python patterns.py
+python columns.py
 python check_example.py example1568.json
 python check_example.py example210.json
 python check_example.py example986.json
