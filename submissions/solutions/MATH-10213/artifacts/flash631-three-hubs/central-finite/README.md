@@ -1,0 +1,11 @@
+# Finite central-triangle certificates
+
+The order $n$ is the total number of triangles, including the central triangle. Each of its three hubs has a nonnegative number of private triangular vanes. The data cover every unordered triple $a\le b\le c$ with $a+b+c=n-1$, for each of the 30 recorded orders. These are the orders $2\le n\le68$ outside $1\pmod3$, including ordinary orders $0,1\pmod4$ throughout the interval and hooked orders $2,3\pmod4$ through 23. The full count is 3,404 profiles.
+
+Each order has one pairing shared by **all** its profiles. Entry $p$ at index $d$ (starting with one) stands for the pair $(p,p+d)$. The endpoints partition the ordinary Skolem slots, with the usual missing penultimate slot in a hooked order. For each pair $(p,q)$ the reference triangle $(0,n+p,n+q)$ accounts for differences $q-p,n+p,n+q$. This is the standard construction of gracefully and near-gracefully labeled windmill vanes. [Dyer, Payne, Shalaby and Wicks, Sections 2–3](https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf)
+
+List the profiles in lexicographic order of $(a,b,c)$. The first character of each plan selects an entry of `layouts`, giving a zero-based central-pair index and a reflection flag. For central pair $(p,q)$ the ordered hub labels are $(0,n+p,n+q)$ or $(0,q-p,n+q)$ according to that flag. Either choice preserves its three differences.
+
+The remaining characters place the other pairs in increasing gap order. Decode a character in base 18 using `0123456789ABCDEFGH`. The quotient on division by 6 chooses one of the three hubs. In the remainder, the quotient on division by 2 chooses the vertex of the reference triangle that moves to that hub. An odd remainder reflects the triangle as well as translating it. The full list of vertices and edges is then determined.
+
+Run `python -I -O -B check.py` beside `central.json`. The standard-library verifier checks every label, hub multiplicity, and edge difference. Private vertices must be distinct since the labeled graph must attain the full count $2n+1$. The recorded plans were obtained with a bounded single-thread SAT search. The replay uses the plans directly. [Verifier](check.py) · [Finite labels](central.json) · [Central triangle proof](../irregular/central-midpoint.md)

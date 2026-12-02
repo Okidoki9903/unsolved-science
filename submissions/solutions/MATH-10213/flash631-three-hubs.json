@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10213",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": ["OpenAI Codex", "Python 3.12", "C# integer census", "Lean 4.36.0"],
+  "date": "2026-12-02",
+  "summary": "Every triangular cactus with at most four cut vertices has Rosa’s predicted labeling at every order. For exactly four cut vertices, three minimal cores cover every fan distribution. A Langford construction covers orders from 938 onward, and a finite integer proof covers orders 5 through 937.",
+  "artifact_file": "artifacts/flash631-three-hubs/README.md",
+  "proof_file": "artifacts/flash631-three-hubs/equal/Arithmetic.lean",
+  "reduction": {
+    "target": "Prove Rosa’s labeling for every triangular cactus with at most four cut vertices, with arbitrary fan sizes at all orders.",
+    "argument": "For three cut vertices, the block-cut tree gives a central triangle or two linking triangles on a path. Terminal Skolem pairs, component counts and finite certificates cover arbitrary loads. Four cut vertices give three minimal cores. Small signed labelings and Langford extensions cover arbitrary loads from order 938 onward. At orders 5 through 937, an integer census verifies each load distribution using component choices, distinct starting labels for assigned triangles, or a literal Hall certificate. The finite checker validates all recorded edge differences and placement options. Lean checks the equal central arithmetic and, in a companion file, the range, injectivity and edge lengths for the four-cut reflection rule."
+  },
+  "references": [
+    "https://doi.org/10.7146/math.scand.a-10490",
+    "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf#page=8",
+    "https://www.sciencedirect.com/science/article/pii/0012365X83900080",
+    "https://bica.the-ica.org/Volumes/84/Reprints/BICA2018-24-Main-Reprint.pdf#page=10",
+    "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf#page=22",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2160",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3754",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3756"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "For at most four cut vertices the reduction covers all triangle counts and all fan sizes, including four-cut cores in which the cut vertices branch or occupy one triangle.",
+    "searched": [
+      "Published triangular cactus and Skolem labeling papers",
+      "Catalog submissions and open pull requests",
+      "Online prior-art checker"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3794",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Every triangular cactus with at most four cut vertices has the labeling predicted by Rosa, for any number of triangles.",
+    "why_it_matters": "The restriction bounds the number of joints while allowing each joint to carry arbitrarily many triangles.",
+    "honest_size": "brick",
+    "honest_size_reason": "The proof covers three four-joint cores, their unbounded loads and the full remaining range below the uniform threshold.",
+    "if_scaled": "A construction for more branching cores could extend the argument to additional cut-vertex counts.",
+    "limits": "The cut-path cases overlap PR #3794. The general conjecture is open. Lean checks selected ingredients, with the finite range verified separately."
+  }
+}
