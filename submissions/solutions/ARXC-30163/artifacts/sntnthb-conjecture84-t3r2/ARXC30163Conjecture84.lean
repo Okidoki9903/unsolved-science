@@ -571,29 +571,29 @@ def splitAboveWitness (n : Vec3) (S1 S2 S3 A1 A2 A3 B1 B2 B3 : Int)
   have hU2 := u2_bounds n.c2 S2
   have hL3 := l2_bounds n.c3 S3
   have hU3 := u2_bounds n.c3 S3
-  generalize h_L1 : max 0 (max (S1 - ↑n.c1) A1) = L1 at *
-  generalize h_U1 : min (↑n.c1 : Int) (min S1 (S1 - B1)) = U1 at *
-  generalize h_L2 : max 0 (S2 - ↑n.c2) = L2 at *
-  generalize h_U2 : min (↑n.c2 : Int) S2 = U2 at *
-  generalize h_L3 : max 0 (S3 - ↑n.c3) = L3 at *
-  generalize h_U3 : min (↑n.c3 : Int) S3 = U3 at *
+  generalize max 0 (max (S1 - ↑n.c1) A1) = L1 at *
+  generalize min (↑n.c1 : Int) (min S1 (S1 - B1)) = U1 at *
+  generalize max 0 (S2 - ↑n.c2) = L2 at *
+  generalize min (↑n.c2 : Int) S2 = U2 at *
+  generalize max 0 (S3 - ↑n.c3) = L3 at *
+  generalize min (↑n.c3 : Int) S3 = U3 at *
   have hL12 := l12_bounds A2 A3 U3
   have hU12 := u12_bounds S1 S2 S3 B2 B3 L3
-  generalize h_L12 : max A2 (A3 - U3) = L12 at *
-  generalize h_U12 : min (S1 + S2 - B2) (S1 + S2 + S3 - B3 - L3) = U12 at *
+  generalize max A2 (A3 - U3) = L12 at *
+  generalize min (S1 + S2 - B2) (S1 + S2 + S3 - B3 - L3) = U12 at *
   rcases h with ⟨hs1_lo, hs1_hi, hs2_lo, hs2_hi, hs3_lo, hs3_hi, hsum3, hLU1, hLU2, hLU3, hLU12, hLU1p⟩
   have hx1_lo := max2_bounds L1 (L12 - U2)
   have hx1_hi1 : max L1 (L12 - U2) ≤ U1 := Int.le_trans hLU1p (min_le_left_int _ _)
   have hx1_hi2 : max L1 (L12 - U2) ≤ U12 - L2 := Int.le_trans hLU1p (min_le_right_int _ _)
-  generalize h_x1 : max L1 (L12 - U2) = x1 at *
+  generalize max L1 (L12 - U2) = x1 at *
   have hx2_lo := max2_bounds L2 (L12 - x1)
   have hx2_hi1 : max L2 (L12 - x1) ≤ U2 := max2_le_bounds hLU2 (by omega)
   have hx2_hi2 : max L2 (L12 - x1) ≤ U12 - x1 := max2_le_bounds (by omega) (by omega)
-  generalize h_x2 : max L2 (L12 - x1) = x2 at *
+  generalize max L2 (L12 - x1) = x2 at *
   have hx3_lo := max2_bounds L3 (A3 - x1 - x2)
   have hx3_hi1 : max L3 (A3 - x1 - x2) ≤ U3 := max2_le_bounds hLU3 (by omega)
   have hx3_hi2 : max L3 (A3 - x1 - x2) ≤ S1 + S2 + S3 - B3 - x1 - x2 := max2_le_bounds (by omega) (by omega)
-  generalize h_x3 : max L3 (A3 - x1 - x2) = x3 at *
+  generalize max L3 (A3 - x1 - x2) = x3 at *
   refine ⟨⟨x1.toNat, x2.toNat, x3.toNat⟩, ⟨(S1 - x1).toNat, (S2 - x2).toNat, (S3 - x3).toNat⟩,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
     simp only [InBox, p1, p2, p3] <;> omega
@@ -601,6 +601,10 @@ def splitAboveWitness (n : Vec3) (S1 S2 S3 A1 A2 A3 B1 B2 B3 : Int)
 private def BadAbove (n1 n2 _n3 S1 S2 S3 A1 A2 A3 B1 B2 B3 : Int) : Prop :=
   (A2 > S2 + n1 ∨ A3 > S3 + n1 + n2 ∨ A3 > S2 + S3 + n1 ∨ B1 + A3 > S1 + S3 + n2) ∨
   (B2 > S2 + n1 ∨ B3 > S3 + n1 + n2 ∨ B3 > S2 + S3 + n1 ∨ A1 + B3 > S1 + S3 + n2)
+
+private def int_sub_le_of_le_add {a b c : Int} (h : a ≤ c + b) : a - b ≤ c := by omega
+
+private def int_sub_le_sub_of_add_le_add {a b c d : Int} (h : a + c ≤ b + d) : a - d ≤ b - c := by omega
 
 private def canSplitAbove_of_not_bad (n : Vec3) (S1 S2 S3 A1 A2 A3 B1 B2 B3 : Int)
     (hboxS : 0 ≤ S1 ∧ S1 ≤ 2 * (n.c1 : Int) ∧ 0 ≤ S2 ∧ S2 ≤ 2 * (n.c2 : Int) ∧ 0 ≤ S3 ∧ S3 ≤ 2 * (n.c3 : Int))
@@ -625,40 +629,46 @@ private def canSplitAbove_of_not_bad (n : Vec3) (S1 S2 S3 A1 A2 A3 B1 B2 B3 : In
     · apply max_le_int <;> exact le_min_int (by omega) (le_min_int (by omega) (by omega))
   · exact max_le_int (le_min_int (by omega) (by omega)) (le_min_int (by omega) (by omega))
   · exact max_le_int (le_min_int (by omega) (by omega)) (le_min_int (by omega) (by omega))
-  · have hU3 := u2_bounds n.c3 S3
-    have hL3 := l2_bounds n.c3 S3
-    generalize h_U3 : min (↑n.c3 : Int) S3 = U3 at hU3
-    generalize h_L3 : max 0 (S3 - ↑n.c3) = L3 at hL3
-    apply max_le_int <;> exact le_min_int (by omega) (by omega)
-  · have hL1 := l1_bounds n.c1 S1 A1
-    have hU1 := u1_bounds n.c1 S1 B1
-    have hL2 := l2_bounds n.c2 S2
-    have hU2 := u2_bounds n.c2 S2
-    have hL3 := l2_bounds n.c3 S3
-    have hU3 := u2_bounds n.c3 S3
-    have hL12 := l12_bounds A2 A3 (min (↑n.c3 : Int) S3)
-    have hU12 := u12_bounds S1 S2 S3 B2 B3 (max 0 (S3 - ↑n.c3))
-    generalize h_L1 : max 0 (max (S1 - ↑n.c1) A1) = L1 at hL1
-    generalize h_U1 : min (↑n.c1 : Int) (min S1 (S1 - B1)) = U1 at hU1
-    generalize h_L2 : max 0 (S2 - ↑n.c2) = L2 at hL2
-    generalize h_U2 : min (↑n.c2 : Int) S2 = U2 at hU2
-    generalize h_L3 : max 0 (S3 - ↑n.c3) = L3 at hL3 hU12
-    generalize h_U3 : min (↑n.c3 : Int) S3 = U3 at hU3 hL12
-    generalize h_L12 : max A2 (A3 - U3) = L12 at hL12
-    generalize h_U12 : min (S1 + S2 - B2) (S1 + S2 + S3 - B3 - L3) = U12 at hU12
-    apply max_le_int
+  · have hU3 : min (↑n.c3 : Int) S3 = ↑n.c3 ∨ min (↑n.c3 : Int) S3 = S3 := by omega
+    have hL3 : max 0 (S3 - ↑n.c3) = 0 ∨ max 0 (S3 - ↑n.c3) = S3 - ↑n.c3 := by omega
+    rcases hU3 with hU3 | hU3 <;> rw [hU3] <;> rcases hL3 with hL3 | hL3 <;> rw [hL3] <;>
+      · clear hU3 hL3; apply max_le_int <;> exact le_min_int (by omega) (by omega)
+  · apply max_le_int
     · apply le_min_int
-      · omega
-      · have : L1 + L2 ≤ S1 + S2 - B2 ∧ L1 + L2 ≤ S1 + S2 + S3 - B3 - L3 := by omega
-        omega
+      · apply max_le_int
+        · exact le_min_int (by omega) (le_min_int (by omega) (by omega))
+        · apply max_le_int <;> exact le_min_int (by omega) (le_min_int (by omega) (by omega))
+      · have h1 : max 0 (max (S1 - ↑n.c1) A1) + max 0 (S2 - ↑n.c2) ≤
+            min (S1 + S2 - B2) (S1 + S2 + S3 - B3 - max 0 (S3 - ↑n.c3)) := by
+          have hL1 : max 0 (max (S1 - ↑n.c1) A1) = 0 ∨ max 0 (max (S1 - ↑n.c1) A1) = S1 - ↑n.c1 ∨ max 0 (max (S1 - ↑n.c1) A1) = A1 := by omega
+          have hL2 : max 0 (S2 - ↑n.c2) = 0 ∨ max 0 (S2 - ↑n.c2) = S2 - ↑n.c2 := by omega
+          have hL3 : max 0 (S3 - ↑n.c3) = 0 ∨ max 0 (S3 - ↑n.c3) = S3 - ↑n.c3 := by omega
+          rcases hL1 with hL1 | hL1 | hL1 <;> rw [hL1] <;>
+            rcases hL2 with hL2 | hL2 <;> rw [hL2] <;>
+            rcases hL3 with hL3 | hL3 <;> rw [hL3] <;>
+            · clear hL1 hL2 hL3; exact le_min_int (by omega) (by omega)
+        exact Int.le_sub_right_of_add_le h1
     · apply le_min_int
-      · have : L12 ≤ U1 + U2 := by omega
-        omega
-      · have : L12 + L2 ≤ U12 + U2 := by
-          have : L12 ≤ U12 := by omega
-          have : L2 ≤ U2 := by omega
-          omega
-        omega
+      · have h2 : max A2 (A3 - min (↑n.c3 : Int) S3) ≤
+            min (↑n.c1 : Int) (min S1 (S1 - B1)) + min (↑n.c2 : Int) S2 := by
+          have hU1 : min (↑n.c1 : Int) (min S1 (S1 - B1)) = ↑n.c1 ∨ min (↑n.c1 : Int) (min S1 (S1 - B1)) = S1 ∨ min (↑n.c1 : Int) (min S1 (S1 - B1)) = S1 - B1 := by omega
+          have hU2 : min (↑n.c2 : Int) S2 = ↑n.c2 ∨ min (↑n.c2 : Int) S2 = S2 := by omega
+          have hU3 : min (↑n.c3 : Int) S3 = ↑n.c3 ∨ min (↑n.c3 : Int) S3 = S3 := by omega
+          rcases hU1 with hU1 | hU1 | hU1 <;> rw [hU1] <;>
+            rcases hU2 with hU2 | hU2 <;> rw [hU2] <;>
+            rcases hU3 with hU3 | hU3 <;> rw [hU3] <;>
+            · clear hU1 hU2 hU3; exact max_le_int (by omega) (by omega)
+        exact int_sub_le_of_le_add h2
+      · have hLU2 : max 0 (S2 - ↑n.c2) ≤ min (↑n.c2 : Int) S2 :=
+          max_le_int (le_min_int (by omega) (by omega)) (le_min_int (by omega) (by omega))
+        have hLU12 : max A2 (A3 - min (↑n.c3 : Int) S3) ≤
+            min (S1 + S2 - B2) (S1 + S2 + S3 - B3 - max 0 (S3 - ↑n.c3)) := by
+          clear hLU2
+          have hU3 : min (↑n.c3 : Int) S3 = ↑n.c3 ∨ min (↑n.c3 : Int) S3 = S3 := by omega
+          have hL3 : max 0 (S3 - ↑n.c3) = 0 ∨ max 0 (S3 - ↑n.c3) = S3 - ↑n.c3 := by omega
+          rcases hU3 with hU3 | hU3 <;> rw [hU3] <;> rcases hL3 with hL3 | hL3 <;> rw [hL3] <;>
+            · clear hU3 hL3; apply max_le_int <;> exact le_min_int (by omega) (by omega)
+        exact int_sub_le_sub_of_add_le_add (Int.add_le_add hLU12 hLU2)
 
 private def not_both_badHalf (n1 n2 n3 a11 a12 a13 a21 a22 a23 y11 y12 y13 y21 y22 y23 : Int)
     (ha1 : 0 ≤ a11 ∧ a11 ≤ n1 ∧ 0 ≤ a12 ∧ a12 ≤ n2 ∧ 0 ≤ a13 ∧ a13 ≤ n3)
@@ -842,6 +852,12 @@ private def min_add_distr (a b c : Int) : min a b + c = min (a + c) (b + c) := b
 
 private def min_3_2 (a b c _d : Int) : min a (min b c) = min (min a b) c := by omega
 
+private def min_absorb_3 {a b c d : Int} (h : d ≤ c) :
+    min (min a (min b c)) d = min a (min b d) := by omega
+
+private def min_absorb_4 {a b c d e : Int} (h : e ≤ d) :
+    min (min a (min b (min c d))) e = min a (min b (min c e)) := by omega
+
 /-- Unique `⪯`-maximum element of `{x ∈ Λ(n) : P(x) ≤ (u1, u2, u3)}`, if any exists. -/
 def maxVecUnder (n : Vec3) (u1 u2 u3 : Int) : Option Vec3 :=
   if u1 < 0 ∨ u2 < 0 ∨ u3 < 0 then none
@@ -882,9 +898,9 @@ def maxVecUnder_spec (n : Vec3) (u1 u2 u3 : Int) (y : Vec3)
     have hx3_nonneg : 0 ≤ x3 := le_min_int (by omega) (by omega)
     have hx3_n3 : x3 ≤ n.c3 := min_le_left_int _ _
     have hx3_u3 : x3 ≤ u3 - x1 - x2 := min_le_right_int _ _
-    have hp1_val : (x1.toNat : Int) = x1 := by omega
-    have hp2_val : (x2.toNat : Int) = x2 := by omega
-    have hp3_val : (x3.toNat : Int) = x3 := by omega
+    have hp1_val : (x1.toNat : Int) = x1 := Int.toNat_of_nonneg hx1_nonneg
+    have hp2_val : (x2.toNat : Int) = x2 := Int.toNat_of_nonneg hx2_nonneg
+    have hp3_val : (x3.toNat : Int) = x3 := Int.toNat_of_nonneg hx3_nonneg
     have hsum12 : x1 + x2 = min (x1 + n.c2) (min u2 u3) := by
       rw [show x2 = min (n.c2 : Int) (min (u2 - x1) (u3 - x1)) from rfl]
       rw [min_add_left_int, min_add_left_int]
@@ -897,11 +913,7 @@ def maxVecUnder_spec (n : Vec3) (u1 u2 u3 : Int) (y : Vec3)
       have hsub : min u2 u3 ≤ min (u2 + (n.c2 : Int)) (u3 + (n.c2 : Int)) :=
         le_min_int (Int.le_trans (min_le_left_int _ _) (by omega))
                    (Int.le_trans (min_le_right_int _ _) (by omega))
-      generalize (n.c1 : Int) + n.c2 = a at *
-      generalize u1 + (n.c2 : Int) = b at *
-      generalize min (u2 + (n.c2 : Int)) (u3 + (n.c2 : Int)) = c at hsub
-      generalize min u2 u3 = d at hsub
-      omega
+      exact min_absorb_3 hsub
     have hsum123 : x1 + x2 + x3 = min (x1 + x2 + n.c3) u3 := by
       rw [show x3 = min (n.c3 : Int) (u3 - x1 - x2) from rfl]
       rw [min_add_left_int]
@@ -913,12 +925,8 @@ def maxVecUnder_spec (n : Vec3) (u1 u2 u3 : Int) (y : Vec3)
     have hp3_exact : x1 + x2 + x3 =
         min ((n.c1 : Int) + n.c2 + n.c3) (min (u1 + n.c2 + n.c3) (min (u2 + n.c3) u3)) := by
       rw [hsum123, hx12_add_n3]
-      generalize (n.c1 : Int) + n.c2 + n.c3 = a
-      generalize u1 + (n.c2 : Int) + n.c3 = b
-      generalize u2 + (n.c3 : Int) = c
       have hu3le : u3 ≤ u3 + (n.c3 : Int) := by omega
-      generalize u3 + (n.c3 : Int) = u3p at hu3le
-      omega
+      exact min_absorb_4 hu3le
     refine ⟨⟨by rw [← Int.ofNat_le, hp1_val]; exact hx1_n1,
       by rw [← Int.ofNat_le, hp2_val]; exact hx2_n2,
       by rw [← Int.ofNat_le, hp3_val]; exact hx3_n3⟩, ?_, ?_, ?_, ?_⟩
@@ -937,7 +945,14 @@ def maxVecUnder_spec (n : Vec3) (u1 u2 u3 : Int) (y : Vec3)
         rw [hp3_exact]
         exact le_min_int (by omega) (le_min_int (by omega) (le_min_int (by omega) hxu3))
       simp only [ShiftLe, p1N, p2N, p3N]
-      omega
+      have hx1_nat : x.c1 ≤ x1.toNat := Int.ofNat_le.mp (by change (x.c1 : Int) ≤ (x1.toNat : Int); rw [hp1_val]; exact hpx1)
+      have hx2_nat : x.c1 + x.c2 ≤ x1.toNat + x2.toNat := Int.ofNat_le.mp (by
+        change (x.c1 : Int) + (x.c2 : Int) ≤ (x1.toNat : Int) + (x2.toNat : Int)
+        rw [hp1_val, hp2_val]; exact hpx2)
+      have hx3_nat : x.c1 + x.c2 + x.c3 ≤ x1.toNat + x2.toNat + x3.toNat := Int.ofNat_le.mp (by
+        change (x.c1 : Int) + (x.c2 : Int) + (x.c3 : Int) ≤ (x1.toNat : Int) + (x2.toNat : Int) + (x3.toNat : Int)
+        rw [hp1_val, hp2_val, hp3_val]; exact hpx3)
+      exact ⟨hx1_nat, hx2_nat, hx3_nat⟩
 
 def maxVecUnder_none_iff (n : Vec3) (u1 u2 u3 : Int) :
     maxVecUnder n u1 u2 u3 = none ↔ ¬ (∃ x : Vec3, InBox n x ∧ p1 x ≤ u1 ∧ p2 x ≤ u2 ∧ p3 x ≤ u3) := by
@@ -2462,22 +2477,22 @@ private def eval_candY01 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
   have hb3 : (candBound n m1 m2 0 1).2.2 ≥ 0 := by
     simp only [candBound, upperBound3, p2] at *; omega
   rcases candYij_exists_of_le n m1 m2 0 1 hb1 hb2 hb3 with ⟨z, hz⟩
-  have hev := maxVecUnder_eval_bounds n _ _ _ z hz
-  simp only [upperBound3] at hev
+  have ⟨_, hp1_ev, hp2_ev, hp3_ev⟩ := maxVecUnder_eval_bounds n _ _ _ z hz
+  simp only [upperBound3] at hp1_ev hp2_ev hp3_ev
   have ⟨hm1a, hm1b, hm1c⟩ := hv.2.2.2.1
   have ⟨hm2a, hm2b, hm2c⟩ := hv.2.2.2.2.1
   simp only [p1, p2, p3] at *
-  refine ⟨z, hz, by omega, by omega, by omega⟩
+  refine ⟨z, hz, by clear hp2_ev hp3_ev; omega, by clear hp1_ev hp3_ev; omega, by clear hp1_ev hp2_ev; omega⟩
 
 private def eval_candY00 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hp1_lt : p1 m2 < p1 m1) (z : Vec3) (hz : candYij n m1 m2 0 0 = some z) :
     p1 z = p1 m2 - 1 ∧ p2 z = p1 m2 - 1 + n.c2 ∧ p3 z = p1 m2 - 1 + n.c2 + n.c3 := by
-  have hev := maxVecUnder_eval_bounds n _ _ _ z hz
-  simp only [upperBound3] at hev
+  have ⟨_, hp1_ev, hp2_ev, hp3_ev⟩ := maxVecUnder_eval_bounds n _ _ _ z hz
+  simp only [upperBound3] at hp1_ev hp2_ev hp3_ev
   have ⟨hm1a, hm1b, hm1c⟩ := hv.2.2.2.1
   have ⟨hm2a, hm2b, hm2c⟩ := hv.2.2.2.2.1
   simp only [p1, p2, p3] at *
-  exact ⟨by omega, by omega, by omega⟩
+  exact ⟨by clear hp2_ev hp3_ev; omega, by clear hp1_ev hp3_ev; omega, by clear hp1_ev hp2_ev; omega⟩
 
 private def eval_candY11 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hp1_lt : p1 m2 < p1 m1) (hp2_gt : p2 m2 > p2 m1) :
@@ -2490,12 +2505,12 @@ private def eval_candY11 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
   have hb3 : (candBound n m1 m2 1 1).2.2 ≥ 0 := by
     simp only [candBound, upperBound3, p2] at *; omega
   rcases candYij_exists_of_le n m1 m2 1 1 hb1 hb2 hb3 with ⟨z, hz⟩
-  have hev := maxVecUnder_eval_bounds n _ _ _ z hz
-  simp only [upperBound3] at hev
+  have ⟨_, hp1_ev, hp2_ev, hp3_ev⟩ := maxVecUnder_eval_bounds n _ _ _ z hz
+  simp only [upperBound3] at hp1_ev hp2_ev hp3_ev
   have ⟨hm1a, hm1b, hm1c⟩ := hv.2.2.2.1
   have ⟨hm2a, hm2b, hm2c⟩ := hv.2.2.2.2.1
   simp only [p1, p2, p3] at *
-  refine ⟨z, hz, by omega, by omega, by omega⟩
+  refine ⟨z, hz, by clear hp2_ev hp3_ev; omega, by clear hp1_ev hp3_ev; omega, by clear hp1_ev hp2_ev; omega⟩
 
 private def eval_candY22 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hq_pos : min (p3 m1) (p3 m2) ≥ 1) :
@@ -2510,12 +2525,12 @@ private def eval_candY22 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
   have hb3 : (candBound n m1 m2 2 2).2.2 ≥ 0 := by
     simp only [candBound, upperBound3] at *; omega
   rcases candYij_exists_of_le n m1 m2 2 2 hb1 hb2 hb3 with ⟨z, hz⟩
-  have hev := maxVecUnder_eval_bounds n _ _ _ z hz
-  simp only [upperBound3] at hev
+  have ⟨_, hp1_ev, hp2_ev, hp3_ev⟩ := maxVecUnder_eval_bounds n _ _ _ z hz
+  simp only [upperBound3] at hp1_ev hp2_ev hp3_ev
   have ⟨hm1a, hm1b, hm1c⟩ := hv.2.2.2.1
   have ⟨hm2a, hm2b, hm2c⟩ := hv.2.2.2.2.1
   simp only [p1, p2, p3] at *
-  refine ⟨z, hz, by omega, by omega, by omega⟩
+  refine ⟨z, hz, by clear hp2_ev hp3_ev; omega, by clear hp1_ev hp3_ev; omega, by clear hp1_ev hp2_ev; omega⟩
 
 private def eval_candY21 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hp1_lt : p1 m2 < p1 m1) (hp2_gt : p2 m2 > p2 m1) :
@@ -2530,12 +2545,12 @@ private def eval_candY21 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
   have hb3 : (candBound n m1 m2 2 1).2.2 ≥ 0 := by
     simp only [candBound, upperBound3, p1, p2, p3] at *; omega
   rcases candYij_exists_of_le n m1 m2 2 1 hb1 hb2 hb3 with ⟨z, hz⟩
-  have hev := maxVecUnder_eval_bounds n _ _ _ z hz
-  simp only [upperBound3] at hev
+  have ⟨_, hp1_ev, hp2_ev, hp3_ev⟩ := maxVecUnder_eval_bounds n _ _ _ z hz
+  simp only [upperBound3] at hp1_ev hp2_ev hp3_ev
   have ⟨hm1a, hm1b, hm1c⟩ := hv.2.2.2.1
   have ⟨hm2a, hm2b, hm2c⟩ := hv.2.2.2.2.1
   simp only [p1, p2, p3] at *
-  refine ⟨z, hz, by omega, by omega, by omega⟩
+  refine ⟨z, hz, by clear hp2_ev hp3_ev; omega, by clear hp1_ev hp3_ev; omega, by clear hp1_ev hp2_ev; omega⟩
 
 private def case2b_dot_eq {x1 x2 x3 a b t u3 : Int} :
     x1 * (b * t) + x2 * (a * t) + x3 * u3 = (x1 * b + x2 * a) * t + x3 * u3 := by
@@ -2552,17 +2567,17 @@ private def case2b_dot_eq_m2 {x1 x2 x3 a b t u3 : Int} :
 def case2b_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs n m1 m2)
     (hdp2 : p2 m2 > p2 m1) (hdp3 : p3 m2 = p3 m1) : Weighted n m1 m2 := by
   have hp1_lt : p1 m2 < p1 m1 := by
-    rcases hv.2.2.2.2.2.2.2 with h | h <;> simp only [p1N, p2N, p1, p2] at * <;> omega
+    rcases hv.2.2.2.2.2.2.2 with h | h <;> simp only [p1N, p2N, p1, p2] at * <;> lia
   let a : Int := p1 m1 - p1 m2
   let b : Int := p2 m2 - p2 m1
-  have ha : 0 < a := by simp only [a]; omega
-  have hb : 0 < b := by simp only [b]; omega
+  have ha : 0 < a := by simp only [a]; lia
+  have hb : 0 < b := by simp only [b]; lia
   let aN : Nat := a.toNat
   let bN : Nat := b.toNat
-  have haN_cast : (aN : Int) = a := by omega
-  have hbN_cast : (bN : Int) = b := by omega
-  have haN_pos : 0 < aN := by omega
-  have hbN_pos : 0 < bN := by omega
+  have haN_cast : (aN : Int) = a := by lia
+  have hbN_cast : (bN : Int) = b := by lia
+  have haN_pos : 0 < aN := by lia
+  have hbN_pos : 0 < bN := by lia
   let S2b : List (Nat × Nat) := [(0, 0), (1, 1), (2, 2), (0, 1)]
   let f2b : Vec3 → Int × Int := fun z => ((p1 m1 - p1 z) * b + (p2 m1 - p2 z) * a, p3 m1 - p3 z)
   let L := S2b.filterMap (fun ij => (candYij n m1 m2 ij.1 ij.2).map f2b)
@@ -2570,13 +2585,13 @@ def case2b_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs 
   have ⟨hm2a, hm2b, hm2c⟩ := hv.2.2.2.2.1
   have hm1_p : p1 m1 ≤ n.c1 ∧ p2 m1 - p1 m1 ≤ n.c2 ∧ p3 m1 - p2 m1 ≤ n.c3 ∧
       p1 m1 ≤ p2 m1 ∧ p2 m1 ≤ p3 m1 ∧ p2 m1 ≤ (n.c1 : Int) + n.c2 := by
-    simp only [p1, p2, p3]; exact ⟨by omega, by omega, by omega, by omega, by omega, by omega⟩
+    simp only [p1, p2, p3]; exact ⟨by lia, by lia, by lia, by lia, by lia, by lia⟩
   have hm2_p : p1 m2 ≤ n.c1 ∧ p2 m2 - p1 m2 ≤ n.c2 ∧ p3 m2 - p2 m2 ≤ n.c3 ∧
       p1 m2 ≤ p2 m2 ∧ p2 m2 ≤ p3 m2 ∧ p2 m2 ≤ (n.c1 : Int) + n.c2 := by
-    simp only [p1, p2, p3]; exact ⟨by omega, by omega, by omega, by omega, by omega, by omega⟩
+    simp only [p1, p2, p3]; exact ⟨by lia, by lia, by lia, by lia, by lia, by lia⟩
   rcases eval_candY01 n m1 m2 hv hp1_lt hdp2 with ⟨y01, hy01, hp01_1, hp01_2, hp01_3⟩
   have hy01_mem : y01 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 1 (by simp) (by simp) y01 hy01
-  rcases eval_candY22 n m1 m2 hv (by simp only [p3, p1] at hp1_lt hdp3 ⊢; omega) with
+  rcases eval_candY22 n m1 m2 hv (by simp only [p3, p1] at hp1_lt hdp3 ⊢; lia) with
     ⟨y22, hy22, hp22_1_raw, hp22_2_raw, hp22_3_raw⟩
   have hp22_1 : p1 y22 = min (n.c1 : Int) (p3 m1 - 1) := by rw [hp22_1_raw]; omega
   have hp22_2 : p2 y22 = min ((n.c1 : Int) + n.c2) (p3 m1 - 1) := by rw [hp22_2_raw]; omega
@@ -2597,9 +2612,9 @@ def case2b_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs 
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with hm1 | hm2
     · rw [hm1, case2b_dot_eq]; exact hp
-    · have h1m : p1 m2 - p1 z = (p1 m1 - p1 z) - a := by simp only [a]; omega
-      have h2m : p2 m2 - p2 z = (p2 m1 - p2 z) + b := by simp only [b]; omega
-      have h3m : p3 m2 - p3 z = p3 m1 - p3 z := by omega
+    · have h1m : p1 m2 - p1 z = (p1 m1 - p1 z) - a := by simp only [a]; lia
+      have h2m : p2 m2 - p2 z = (p2 m1 - p2 z) + b := by simp only [b]; lia
+      have h3m : p3 m2 - p3 z = p3 m1 - p3 z := by lia
       rw [hm2, h1m, h2m, h3m, case2b_dot_eq_m2]; exact hp
   · rcases (mem_basisMap n m1 m2 f2b S2b q).mp hq_mem with ⟨ij, hij, z, hz, rfl⟩
     dsimp only [f2b] at hq1 hq2
@@ -2607,29 +2622,29 @@ def case2b_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs 
     rcases hij with rfl | rfl | rfl | rfl
     · have ⟨hz1, hz2, hz3⟩ := eval_candY00 n m1 m2 hv hp1_lt z hz
       have hz_mem : z ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 0 (by simp) (by simp) z hz
-      have h2b := (lin_mul_ge_a_le_zero ha hb hq1).2 (by dsimp only [a]; omega)
+      have h2b := (lin_mul_ge_a_le_zero ha hb hq1).2 (by dsimp only [a]; lia)
       have hb_eq : b = p2 m2 - p2 m1 := rfl
       exfalso
       apply no2Psum_elim n m1 m2 m2 m2 z y22 hNo (by simp) (by simp) hz_mem hy22_mem
-      · omega
-      · omega
-      · omega
+      · lia
+      · lia
+      · lia
     · rw [hy11] at hz; injection hz with hzeq; subst hzeq
-      have hlin := (lin_mul_sum_le_zero ha hb hq1).2.2.2 (by omega : p2 m1 - p2 y11 > 0)
+      have hlin := (lin_mul_sum_le_zero ha hb hq1).2.2.2 (by lia : p2 m1 - p2 y11 > 0)
       exfalso
       apply no2Psum_elim n m1 m2 m1 m1 y01 y22 hNo (by simp) (by simp) hy01_mem hy22_mem
-      · omega
-      · omega
-      · omega
+      · lia
+      · lia
+      · lia
     · rw [hy22] at hz; injection hz with hzeq; subst hzeq
-      omega
+      lia
     · rw [hy01] at hz; injection hz with hzeq; subst hzeq
-      have hlin := lin_mul_ge_1_ge_1mb ha hb hq1 (by omega) (by dsimp only [b]; omega)
+      have hlin := lin_mul_ge_1_ge_1mb ha hb hq1 (by lia) (by dsimp only [b]; lia)
       exfalso
       apply no2Psum_elim n m1 m2 m1 m2 y01 y01 hNo (by simp) (by simp) hy01_mem hy01_mem
-      · dsimp only [a] at hlin; omega
-      · dsimp only [b] at hlin; omega
-      · omega
+      · dsimp only [a] at hlin; lia
+      · dsimp only [b] at hlin; lia
+      · lia
   · have hq1_lt : q1.1 < 0 := neg_of_cross_nonneg hq2_pos hq1_pos hq2_neg hcross
     rcases (mem_basisMap n m1 m2 f2b S2b q1).mp hq1_mem with ⟨ij1, hij1, z1, hz1, rfl⟩
     rcases (mem_basisMap n m1 m2 f2b S2b q2).mp hq2_mem with ⟨ij2, hij2, z2, hz2, rfl⟩
@@ -2640,87 +2655,87 @@ def case2b_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs 
     exfalso
     rcases hij1 with rfl | rfl | rfl | rfl
     · have ⟨hz1a, hz1b, hz1c⟩ := eval_candY00 n m1 m2 hv hp1_lt z1 hz1
-      have h2b := (lin_mul_ge_a_le_zero ha hb hq1_le0).2 (by dsimp only [a]; omega)
+      have h2b := (lin_mul_ge_a_le_zero ha hb hq1_le0).2 (by dsimp only [a]; lia)
       dsimp only [b] at h2b
-      omega
+      lia
     · rw [hy11] at hz1; injection hz1 with hzeq1; subst hzeq1
-      have hlin1 := (lin_mul_sum_le_zero ha hb hq1_le0).2.2.2 (by omega : p2 m1 - p2 y11 > 0)
+      have hlin1 := (lin_mul_sum_le_zero ha hb hq1_le0).2.2.2 (by lia : p2 m1 - p2 y11 > 0)
       rcases hij2 with rfl | rfl | rfl | rfl
       · have ⟨hz2a, hz2b, hz2c⟩ := eval_candY00 n m1 m2 hv hp1_lt z2 hz2
         have hz2_mem : z2 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 0 (by simp) (by simp) z2 hz2
         apply no2Psum_elim n m1 m2 m1 m2 z2 y22 hNo (by simp) (by simp) hz2_mem hy22_mem
-        · omega
-        · omega
-        · omega
+        · lia
+        · lia
+        · lia
       · rw [hy11] at hz2; injection hz2 with hzeq2; subst hzeq2
         apply no2Psum_elim n m1 m2 m1 m1 y01 y22 hNo (by simp) (by simp) hy01_mem hy22_mem
-        · omega
-        · omega
-        · omega
-      · rw [hy22] at hz2; injection hz2 with hzeq2; subst hzeq2; omega
+        · lia
+        · lia
+        · lia
+      · rw [hy22] at hz2; injection hz2 with hzeq2; subst hzeq2; lia
       · rw [hy01] at hz2; injection hz2 with hzeq2; subst hzeq2
         apply no2Psum_elim n m1 m2 m1 m1 y01 y22 hNo (by simp) (by simp) hy01_mem hy22_mem
-        · omega
-        · omega
-        · omega
+        · lia
+        · lia
+        · lia
     · rw [hy22] at hz1; injection hz1 with hzeq1; subst hzeq1
       have h_d2_neg : p1 y22 ≤ p1 m1 → p2 y22 ≥ p2 m1 + 1 := fun h => by
         by_cases hgt : p1 m1 - p1 y22 > 0
-        · have := (lin_mul_sum_le_zero ha hb hq1_le0).2.1 hgt; omega
-        · have heq : p1 m1 - p1 y22 = 0 := by omega
-          have := (lin_mul_sum_lt_zero ha hb hq1_lt).resolve_left (by omega)
-          omega
+        · have := (lin_mul_sum_le_zero ha hb hq1_le0).2.1 hgt; lia
+        · have heq : p1 m1 - p1 y22 = 0 := by lia
+          have := (lin_mul_sum_lt_zero ha hb hq1_lt).resolve_left (by lia)
+          lia
       rcases hij2 with rfl | rfl | rfl | rfl
       · have ⟨hz2a, hz2b, hz2c⟩ := eval_candY00 n m1 m2 hv hp1_lt z2 hz2
         have hz2_mem : z2 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 0 (by simp) (by simp) z2 hz2
         by_cases hp01_3gt : p3 y01 ≥ p3 m1 + 1
         · by_cases hp22_1gt : p1 y22 ≥ p1 m1 + 1
           · apply no2Psum_elim n m1 m2 m1 m1 y01 y22 hNo (by simp) (by simp) hy01_mem hy22_mem
-            · omega
-            · omega
-            · omega
-          · have h22_2 := h_d2_neg (by omega)
+            · lia
+            · lia
+            · lia
+          · have h22_2 := h_d2_neg (by lia)
             apply no2Psum_elim n m1 m2 m1 m2 y01 y22 hNo (by simp) (by simp) hy01_mem hy22_mem
-            · omega
-            · omega
-            · omega
+            · lia
+            · lia
+            · lia
         · by_cases hp22_1gt : p1 y22 ≥ p1 m1 + 1
           · apply no2Psum_elim n m1 m2 m1 m2 z2 y22 hNo (by simp) (by simp) hz2_mem hy22_mem
-            · omega
-            · omega
-            · omega
-          · have h22_2 := h_d2_neg (by omega)
+            · lia
+            · lia
+            · lia
+          · have h22_2 := h_d2_neg (by lia)
             apply no2Psum_elim n m1 m2 m2 m2 z2 y22 hNo (by simp) (by simp) hz2_mem hy22_mem
-            · omega
-            · omega
-            · omega
+            · lia
+            · lia
+            · lia
       · rw [hy11] at hz2; injection hz2 with hzeq2; subst hzeq2
         by_cases hp22_1gt : p1 y22 ≥ p1 m1 + 1
         · apply no2Psum_elim n m1 m2 m1 m1 y01 y22 hNo (by simp) (by simp) hy01_mem hy22_mem
-          · omega
-          · omega
-          · omega
-        · have h22_2 := h_d2_neg (by omega)
+          · lia
+          · lia
+          · lia
+        · have h22_2 := h_d2_neg (by lia)
           apply no2Psum_elim n m1 m2 m1 m2 y01 y22 hNo (by simp) (by simp) hy01_mem hy22_mem
-          · omega
-          · omega
-          · omega
-      · rw [hy22] at hz2; injection hz2 with hzeq2; subst hzeq2; omega
+          · lia
+          · lia
+          · lia
+      · rw [hy22] at hz2; injection hz2 with hzeq2; subst hzeq2; lia
       · rw [hy01] at hz2; injection hz2 with hzeq2; subst hzeq2
         by_cases hp22_1gt : p1 y22 ≥ p1 m1 + 1
         · apply no2Psum_elim n m1 m2 m1 m1 y01 y22 hNo (by simp) (by simp) hy01_mem hy22_mem
-          · omega
-          · omega
-          · omega
-        · have h22_2 := h_d2_neg (by omega)
+          · lia
+          · lia
+          · lia
+        · have h22_2 := h_d2_neg (by lia)
           apply no2Psum_elim n m1 m2 m1 m2 y01 y22 hNo (by simp) (by simp) hy01_mem hy22_mem
-          · omega
-          · omega
-          · omega
+          · lia
+          · lia
+          · lia
     · rw [hy01] at hz1; injection hz1 with hzeq1; subst hzeq1
-      have hlin := lin_mul_ge_1_ge_1mb ha hb hq1_le0 (by omega) (by dsimp only [b]; omega)
+      have hlin := lin_mul_ge_1_ge_1mb ha hb hq1_le0 (by lia) (by dsimp only [b]; lia)
       dsimp only [b] at hlin
-      omega
+      lia
 
 private def case2c_dot_eq {x1 x2 x3 a b c t s : Int} :
     x1 * (b * t) + x2 * (a * t + c * s) + x3 * (b * s) =
@@ -2730,40 +2745,40 @@ private def case2c_dot_eq {x1 x2 x3 a b c t s : Int} :
     rw [Int.mul_add, Int.mul_assoc, Int.mul_assoc]
   have h3 : x3 * (b * s) = (x3 * b) * s := by rw [Int.mul_assoc]
   have hr : (x1 * b) * t + ((x2 * a) * t + (x2 * c) * s) + (x3 * b) * s =
-      ((x1 * b) * t + (x2 * a) * t) + ((x3 * b) * s + (x2 * c) * s) := by omega
+      ((x1 * b) * t + (x2 * a) * t) + ((x3 * b) * s + (x2 * c) * s) := by lia
   rw [h1, h2, h3, hr, ← Int.add_mul (x1 * b) (x2 * a) t, ← Int.add_mul (x3 * b) (x2 * c) s]
 
 private def case2c_dot_eq_m2 {x1 x2 x3 a b c t s : Int} :
     (x1 - a) * (b * t) + (x2 + b) * (a * t + c * s) + (x3 - c) * (b * s) =
     (x1 * b + x2 * a) * t + (x3 * b + x2 * c) * s := by
   have t1 : (x1 - a) * b + (x2 + b) * a = x1 * b + x2 * a := by
-    rw [Int.sub_mul, Int.add_mul, Int.mul_comm a b]; omega
+    rw [Int.sub_mul, Int.add_mul, Int.mul_comm a b]; lia
   have t2 : (x3 - c) * b + (x2 + b) * c = x3 * b + x2 * c := by
-    rw [Int.sub_mul, Int.add_mul, Int.mul_comm c b]; omega
+    rw [Int.sub_mul, Int.add_mul, Int.mul_comm c b]; lia
   rw [case2c_dot_eq, t1, t2]
 
 private def case2c_v1_shift {x1 y1 x2 y2 a b : Int} (hx : x2 = x1 - a) (hy : y2 = y1 + b) :
     x1 * b + y1 * a = x2 * b + y2 * a := by
   subst hx; subst hy
-  rw [Int.sub_mul, Int.add_mul, Int.mul_comm a b]; omega
+  rw [Int.sub_mul, Int.add_mul, Int.mul_comm a b]; lia
 
 private def case2c_v2_shift {x1 y1 x2 y2 b c : Int} (hx : x2 = x1 - c) (hy : y2 = y1 + b) :
     x1 * b + y1 * c = x2 * b + y2 * c := by
   subst hx; subst hy
-  rw [Int.sub_mul, Int.add_mul, Int.mul_comm c b]; omega
+  rw [Int.sub_mul, Int.add_mul, Int.mul_comm c b]; lia
 
 private def case2c_pair_00_p3_ge {b c p3m1 p3z p2m1 p2z n3 : Int}
     (hb : 0 < b) (hc : 0 < c) (hp3 : p3z - p2z = n3) (hm1c : p3m1 - p2m1 ≤ n3)
     (hlt : (p3m1 - p3z) * b + (p2m1 - p2z) * c < 0) : p3z ≥ p3m1 + 1 := by
   by_cases h2 : p2z < p2m1
-  · have := (lin_mul_sum_lt_zero hc hb hlt).resolve_right (by omega); omega
-  · have hge : p3z ≥ p3m1 := by omega
+  · have := (lin_mul_sum_lt_zero hc hb hlt).resolve_right (by lia); lia
+  · have hge : p3z ≥ p3m1 := by lia
     apply Classical.byContradiction
     intro hne
-    have heq : p3z = p3m1 := by omega
+    have heq : p3z = p3m1 := by lia
     rw [heq] at hlt
-    have := (lin_mul_sum_lt_zero hc hb hlt).resolve_left (by omega)
-    omega
+    have := (lin_mul_sum_lt_zero hc hb hlt).resolve_left (by lia)
+    lia
 
 private def case2c_pair_01_p3_lt_elim {b c p3m1 p3m2 p3z p2m1 p2m2 p2z n3 : Int}
     (hb : 0 < b) (_hc : 0 < c) (hb_eq : b = p2m2 - p2m1) (hc_eq : c = p3m1 - p3m2)
@@ -2771,28 +2786,28 @@ private def case2c_pair_01_p3_lt_elim {b c p3m1 p3m2 p3z p2m1 p2m2 p2z n3 : Int}
     (hlt : (p3m1 - p3z) * b + (p2m1 - p2z) * c < 0) : p3z ≥ p3m1 + 1 := by
   by_cases hb1 : b = 1
   · have h2m : (p3m2 - p3z) * 1 + 1 * c < 0 := by
-      rw [case2c_v2_shift (x2 := p3m2 - p3z) (y2 := 1) (by omega) (by omega), hb1] at hlt
+      rw [case2c_v2_shift (x2 := p3m2 - p3z) (y2 := 1) (by lia) (by lia), hb1] at hlt
       exact hlt
-    omega
-  · omega
+    lia
+  · lia
 
 private def case2c_d2_neg_of_le {a b x1 x2 y1 y2 : Int} (ha : 0 < a) (hb : 0 < b)
     (hlt : (x1 - y1) * b + (x2 - y2) * a < 0) (hle : y1 ≤ x1) : y2 ≥ x2 + 1 := by
   by_cases hgt : x1 - y1 > 0
-  · have := (lin_mul_sum_le_zero ha hb (Int.le_of_lt hlt)).2.1 hgt; omega
-  · have heq : x1 - y1 = 0 := by omega
+  · have := (lin_mul_sum_le_zero ha hb (Int.le_of_lt hlt)).2.1 hgt; lia
+  · have heq : x1 - y1 = 0 := by lia
     rw [heq, Int.zero_mul, Int.zero_add] at hlt
     apply Classical.byContradiction
     intro hny
-    have hmul : 0 * a ≤ (x2 - y2) * a := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    omega
+    have hmul : 0 * a ≤ (x2 - y2) * a := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+    lia
 
 private def case2c_obs_01_21 (n m1 m2 y01 y21 : Vec3) (hNo : No2PsumObs n m1 m2)
     (hy01 : y01 ∈ candYmax n m1 m2) (hy21 : y21 ∈ candYmax n m1 m2)
     (h1 : 2 * p1 m1 ≤ p1 y01 + p1 y21) (h2 : 2 * p2 m1 ≤ p2 y01 + p2 y21)
     (h3 : 2 * p3 m1 ≤ p3 y01 + p3 y21) : False :=
   no2Psum_elim n m1 m2 m1 m1 y01 y21 hNo (by simp) (by simp) hy01 hy21
-    (by omega) (by omega) (by omega)
+    (by lia) (by lia) (by lia)
 
 private def case2c_obs_01_22 (n m1 m2 y01 y22 : Vec3) (hNo : No2PsumObs n m1 m2)
     (hy01 : y01 ∈ candYmax n m1 m2) (hy22 : y22 ∈ candYmax n m1 m2)
@@ -2821,39 +2836,39 @@ private def case2c_pair_11 (n m1 m2 y01 y11 y21 y22 : Vec3) (hNo : No2PsumObs n 
     (h_11 : candYij n m1 m2 1 1 = some y11) (h_22 : candYij n m1 m2 2 2 = some y22)
     (h_01 : candYij n m1 m2 0 1 = some y01) (h_21 : candYij n m1 m2 2 1 = some y21)
     (hq2_neg : (p3 m1 - p3 z2) * b + (p2 m1 - p2 z2) * c < 0) : False := by
-  have hlin1 := (lin_mul_sum_le_zero ha hb (Int.le_of_lt hq1_lt)).2.2.2 (by omega : p2 m1 - p2 y11 > 0)
-  have hp21_1gt : p1 y21 ≥ p1 m1 + 1 := hp21_1_lb (p1 m1 + 1) (by omega) (by omega) (by omega)
+  have hlin1 := (lin_mul_sum_le_zero ha hb (Int.le_of_lt hq1_lt)).2.2.2 (by lia : p2 m1 - p2 y11 > 0)
+  have hp21_1gt : p1 y21 ≥ p1 m1 + 1 := hp21_1_lb (p1 m1 + 1) (by lia) (by lia) (by lia)
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hij2
   rcases hij2 with rfl | rfl | rfl | rfl | rfl
   · have ⟨hz2a, hz2b, hz2c⟩ := hz2_00 rfl
-    have hp3_00 := case2c_pair_00_p3_ge hb hc (by omega) hm1_3 hq2_neg
+    have hp3_00 := case2c_pair_00_p3_ge hb hc (by lia) hm1_3 hq2_neg
     by_cases hp01_gt : p3 y01 ≥ p3 m1 + 1
     · have hp21_3eq := hp21_3_eq hp01_gt
       exact case2c_obs_01_21 n m1 m2 y01 y21 hNo hy01_mem hy21_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
     · exact no2Psum_elim n m1 m2 m1 m2 z2 y21 hNo (by simp) (by simp) hz2_mem hy21_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
   · have heq := hz2_eq y11 (by simp) h_11
-    rw [heq] at hq2_pos; omega
+    rw [heq] at hq2_pos; lia
   · have heq := hz2_eq y22 (by simp) h_22
     rw [heq] at hq2_neg hq2_pos
     rw [case2c_v2_shift (x2 := p3 m2 - p3 y22) (y2 := p2 m2 - p2 y22)
-      (by omega) (by omega)] at hq2_neg
-    have h22_2 := (lin_mul_sum_lt_zero hc hb hq2_neg).resolve_left (by omega)
-    have h1 : (p1 m1 - p1 y22) * b ≤ 0 * b := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    have h2 : (p2 m1 - p2 y22) * a ≤ (-1) * a := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    omega
+      (by lia) (by lia)] at hq2_neg
+    have h22_2 := (lin_mul_sum_lt_zero hc hb hq2_neg).resolve_left (by lia)
+    have h1 : (p1 m1 - p1 y22) * b ≤ 0 * b := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+    have h2 : (p2 m1 - p2 y22) * a ≤ (-1) * a := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+    lia
   · have heq := hz2_eq y01 (by simp) h_01
     rw [heq] at hq2_neg
     have hp3_01 := case2c_pair_01_p3_lt_elim hb hc hb_eq hc_eq hm1_3 hp01_2 hp01_3 hq2_neg
     have hp21_3eq := hp21_3_eq hp3_01
     exact case2c_obs_01_21 n m1 m2 y01 y21 hNo hy01_mem hy21_mem
-      (by omega) (by omega) (by omega)
+      (by lia) (by lia) (by lia)
   · have heq := hz2_eq y21 (by simp) h_21
     rw [heq] at hq2_pos
-    have h1 : (p1 m1 - p1 y21) * b ≤ (-1) * b := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    have h2 : (p2 m1 - p2 y21) * a ≤ 0 * a := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    omega
+    have h1 : (p1 m1 - p1 y21) * b ≤ (-1) * b := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+    have h2 : (p2 m1 - p2 y21) * a ≤ 0 * a := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+    lia
 
 private def case2c_pair_22 (n m1 m2 y01 y11 y21 y22 : Vec3) (hNo : No2PsumObs n m1 m2)
     (hy01_mem : y01 ∈ candYmax n m1 m2) (hy21_mem : y21 ∈ candYmax n m1 m2)
@@ -2883,59 +2898,59 @@ private def case2c_pair_22 (n m1 m2 y01 y11 y21 y22 : Vec3) (hNo : No2PsumObs n 
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hij2
   rcases hij2 with rfl | rfl | rfl | rfl | rfl
   · have ⟨hz2a, hz2b, hz2c⟩ := hz2_00 rfl
-    have hp3_00 := case2c_pair_00_p3_ge hb hc (by omega) hm1_3 hq2_neg
+    have hp3_00 := case2c_pair_00_p3_ge hb hc (by lia) hm1_3 hq2_neg
     by_cases hp22_1gt : p1 y22 ≥ p1 m1 + 1
     · by_cases hp01_gt : p3 y01 ≥ p3 m1 + 1
       · by_cases hp22_2gt : p2 y22 ≥ p2 m1 + 1
         · exact case2c_obs_01_22 n m1 m2 y01 y22 hNo hy01_mem hy22_mem
-            (by omega) (by omega) (by omega)
-        · have hp21_1gt : p1 y21 ≥ p1 m1 + 1 := hp21_1_lb (p1 m1 + 1) (by omega) (by omega) (by omega)
+            (by lia) (by lia) (by lia)
+        · have hp21_1gt : p1 y21 ≥ p1 m1 + 1 := hp21_1_lb (p1 m1 + 1) (by lia) (by lia) (by lia)
           have hp21_3eq := hp21_3_eq hp01_gt
           exact case2c_obs_01_21 n m1 m2 y01 y21 hNo hy01_mem hy21_mem
-            (by omega) (by omega) (by omega)
+            (by lia) (by lia) (by lia)
       · exact no2Psum_elim n m1 m2 m1 m2 z2 y22 hNo (by simp) (by simp) hz2_mem hy22_mem
-          (by omega) (by omega) (by omega)
-    · have h22_2 := case2c_d2_neg_of_le ha hb hq1_lt (by omega)
+          (by lia) (by lia) (by lia)
+    · have h22_2 := case2c_d2_neg_of_le ha hb hq1_lt (by lia)
       by_cases hp01_gt : p3 y01 ≥ p3 m1 + 1
       · exact case2c_obs_01_22 n m1 m2 y01 y22 hNo hy01_mem hy22_mem
-          (by omega) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
       · exact no2Psum_elim n m1 m2 m2 m2 z2 y22 hNo (by simp) (by simp) hz2_mem hy22_mem
-          (by omega) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
   · have heq := hz2_eq y11 (by simp) h_11
     rw [heq] at hq2_neg
-    have hlin2 := (lin_mul_sum_lt_zero hc hb hq2_neg).resolve_right (by omega : ¬ p2 m1 - p2 y11 < 0)
+    have hlin2 := (lin_mul_sum_lt_zero hc hb hq2_neg).resolve_right (by lia : ¬ p2 m1 - p2 y11 < 0)
     by_cases hp22_1gt : p1 y22 ≥ p1 m1 + 1
     · by_cases hp22_2gt : p2 y22 ≥ p2 m1 + 1
       · exact case2c_obs_01_22 n m1 m2 y01 y22 hNo hy01_mem hy22_mem
-          (by omega) (by omega) (by omega)
-      · have hp21_1gt : p1 y21 ≥ p1 m1 + 1 := hp21_1_lb (p1 m1 + 1) (by omega) (by omega) (by omega)
-        have hp21_3eq := hp21_3_eq (by omega)
+          (by lia) (by lia) (by lia)
+      · have hp21_1gt : p1 y21 ≥ p1 m1 + 1 := hp21_1_lb (p1 m1 + 1) (by lia) (by lia) (by lia)
+        have hp21_3eq := hp21_3_eq (by lia)
         exact case2c_obs_01_21 n m1 m2 y01 y21 hNo hy01_mem hy21_mem
-          (by omega) (by omega) (by omega)
-    · have h22_2 := case2c_d2_neg_of_le ha hb hq1_lt (by omega)
+          (by lia) (by lia) (by lia)
+    · have h22_2 := case2c_d2_neg_of_le ha hb hq1_lt (by lia)
       exact case2c_obs_01_22 n m1 m2 y01 y22 hNo hy01_mem hy22_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
   · have heq := hz2_eq y22 (by simp) h_22
-    rw [heq] at hq2_pos; omega
+    rw [heq] at hq2_pos; lia
   · have heq := hz2_eq y01 (by simp) h_01
     rw [heq] at hq2_neg
     have hp3_01 := case2c_pair_01_p3_lt_elim hb hc hb_eq hc_eq hm1_3 hp01_2 hp01_3 hq2_neg
     by_cases hp22_1gt : p1 y22 ≥ p1 m1 + 1
     · by_cases hp22_2gt : p2 y22 ≥ p2 m1 + 1
       · exact case2c_obs_01_22 n m1 m2 y01 y22 hNo hy01_mem hy22_mem
-          (by omega) (by omega) (by omega)
-      · have hp21_1gt : p1 y21 ≥ p1 m1 + 1 := hp21_1_lb (p1 m1 + 1) (by omega) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
+      · have hp21_1gt : p1 y21 ≥ p1 m1 + 1 := hp21_1_lb (p1 m1 + 1) (by lia) (by lia) (by lia)
         have hp21_3eq := hp21_3_eq hp3_01
         exact case2c_obs_01_21 n m1 m2 y01 y21 hNo hy01_mem hy21_mem
-          (by omega) (by omega) (by omega)
-    · have h22_2 := case2c_d2_neg_of_le ha hb hq1_lt (by omega)
+          (by lia) (by lia) (by lia)
+    · have h22_2 := case2c_d2_neg_of_le ha hb hq1_lt (by lia)
       exact case2c_obs_01_22 n m1 m2 y01 y22 hNo hy01_mem hy22_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
   · have heq := hz2_eq y21 (by simp) h_21
     rw [heq] at hq2_pos
-    have h1 : (p1 m1 - p1 y21) * b ≤ 0 * b := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    have h2 : (p2 m1 - p2 y21) * a ≤ 0 * a := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    omega
+    have h1 : (p1 m1 - p1 y21) * b ≤ 0 * b := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+    have h2 : (p2 m1 - p2 y21) * a ≤ 0 * a := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+    lia
 
 private def case2c_pair_21 (n m1 m2 y01 y11 y21 y22 : Vec3) (hNo : No2PsumObs n m1 m2)
     (hy01_mem : y01 ∈ candYmax n m1 m2) (hy21_mem : y21 ∈ candYmax n m1 m2)
@@ -2959,41 +2974,41 @@ private def case2c_pair_21 (n m1 m2 y01 y11 y21 y22 : Vec3) (hNo : No2PsumObs n 
     (h_01 : candYij n m1 m2 0 1 = some y01) (h_21 : candYij n m1 m2 2 1 = some y21)
     (hq2_neg : (p3 m1 - p3 z2) * b + (p2 m1 - p2 z2) * c < 0) : False := by
   have hq1' : (p1 m2 - p1 y21) * b + (p2 m2 - p2 y21) * a ≤ 0 := by
-    rw [← case2c_v1_shift (x1 := p1 m1 - p1 y21) (y1 := p2 m1 - p2 y21) (by omega) (by omega)]
+    rw [← case2c_v1_shift (x1 := p1 m1 - p1 y21) (y1 := p2 m1 - p2 y21) (by lia) (by lia)]
     exact Int.le_of_lt hq1_lt
-  have h21_1 := (lin_mul_sum_le_zero ha hb hq1').2.2.2 (by omega : p2 m2 - p2 y21 > 0)
+  have h21_1 := (lin_mul_sum_le_zero ha hb hq1').2.2.2 (by lia : p2 m2 - p2 y21 > 0)
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hij2
   rcases hij2 with rfl | rfl | rfl | rfl | rfl
   · have ⟨hz2a, hz2b, hz2c⟩ := hz2_00 rfl
-    have hp3_00 := case2c_pair_00_p3_ge hb hc (by omega) hm1_3 hq2_neg
+    have hp3_00 := case2c_pair_00_p3_ge hb hc (by lia) hm1_3 hq2_neg
     by_cases hp01_gt : p3 y01 ≥ p3 m1 + 1
     · have hp21_3eq := hp21_3_eq hp01_gt
       by_cases hp21_1gt : p1 y21 ≥ p1 m1 + 1
-      · exact case2c_obs_01_21 n m1 m2 y01 y21 hNo hy01_mem hy21_mem (by omega) (by omega) (by omega)
-      · have h21_d2 := case2c_d2_neg_of_le ha hb hq1_lt (by omega)
+      · exact case2c_obs_01_21 n m1 m2 y01 y21 hNo hy01_mem hy21_mem (by lia) (by lia) (by lia)
+      · have h21_d2 := case2c_d2_neg_of_le ha hb hq1_lt (by lia)
         exact no2Psum_elim n m1 m2 m1 m2 y01 y21 hNo (by simp) (by simp) hy01_mem hy21_mem
-          (by omega) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
     · have hp21_1gt : p1 y21 ≥ p1 m1 + 1 := Classical.byContradiction fun hle => by
-        have := case2c_d2_neg_of_le ha hb hq1_lt (by omega); omega
+        have := case2c_d2_neg_of_le ha hb hq1_lt (by lia); lia
       exact no2Psum_elim n m1 m2 m1 m2 z2 y21 hNo (by simp) (by simp) hz2_mem hy21_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
   · have heq := hz2_eq y11 (by simp) h_11
     rw [heq] at hq2_neg
-    have hlin2 := (lin_mul_sum_lt_zero hc hb hq2_neg).resolve_right (by omega : ¬ p2 m1 - p2 y11 < 0)
-    have hp21_3eq := hp21_3_eq (by omega)
+    have hlin2 := (lin_mul_sum_lt_zero hc hb hq2_neg).resolve_right (by lia : ¬ p2 m1 - p2 y11 < 0)
+    have hp21_3eq := hp21_3_eq (by lia)
     by_cases hp21_1gt : p1 y21 ≥ p1 m1 + 1
-    · exact case2c_obs_01_21 n m1 m2 y01 y21 hNo hy01_mem hy21_mem (by omega) (by omega) (by omega)
-    · have h21_d2 := case2c_d2_neg_of_le ha hb hq1_lt (by omega)
+    · exact case2c_obs_01_21 n m1 m2 y01 y21 hNo hy01_mem hy21_mem (by lia) (by lia) (by lia)
+    · have h21_d2 := case2c_d2_neg_of_le ha hb hq1_lt (by lia)
       exact no2Psum_elim n m1 m2 m1 m2 y01 y21 hNo (by simp) (by simp) hy01_mem hy21_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
   · have heq := hz2_eq y22 (by simp) h_22
     rw [heq] at hq2_neg hq2_pos
     rw [case2c_v2_shift (x2 := p3 m2 - p3 y22) (y2 := p2 m2 - p2 y22)
-      (by omega) (by omega)] at hq2_neg
-    have h22_2 := (lin_mul_sum_lt_zero hc hb hq2_neg).resolve_left (by omega)
-    have h1 : (p1 m1 - p1 y22) * b ≤ 0 * b := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    have h2 : (p2 m1 - p2 y22) * a ≤ (-1) * a := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    omega
+      (by lia) (by lia)] at hq2_neg
+    have h22_2 := (lin_mul_sum_lt_zero hc hb hq2_neg).resolve_left (by lia)
+    have h1 : (p1 m1 - p1 y22) * b ≤ 0 * b := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+    have h2 : (p2 m1 - p2 y22) * a ≤ (-1) * a := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+    lia
   · have heq := hz2_eq y01 (by simp) h_01
     rw [heq] at hq2_neg
     have hp3_01 := case2c_pair_01_p3_lt_elim hb hc hb_eq hc_eq hm1_3 hp01_2 hp01_3 hq2_neg
@@ -3001,29 +3016,29 @@ private def case2c_pair_21 (n m1 m2 y01 y11 y21 y22 : Vec3) (hNo : No2PsumObs n 
     by_cases hp21_1le : p1 y21 ≤ p1 m1
     · have h21_d2 := case2c_d2_neg_of_le ha hb hq1_lt hp21_1le
       exact no2Psum_elim n m1 m2 m1 m2 y01 y21 hNo (by simp) (by simp) hy01_mem hy21_mem
-        (by omega) (by omega) (by omega)
-    · exact case2c_obs_01_21 n m1 m2 y01 y21 hNo hy01_mem hy21_mem (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
+    · exact case2c_obs_01_21 n m1 m2 y01 y21 hNo hy01_mem hy21_mem (by lia) (by lia) (by lia)
   · have heq := hz2_eq y21 (by simp) h_21
-    rw [heq] at hq2_pos; omega
+    rw [heq] at hq2_pos; lia
 
 def case2c_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs n m1 m2)
     (hdp2 : p2 m2 > p2 m1) (hdp3 : p3 m2 < p3 m1) : Weighted n m1 m2 := by
   have hp1_lt : p1 m2 < p1 m1 := by
-    rcases hv.2.2.2.2.2.2.2 with h | h <;> simp only [p1N, p2N, p1, p2] at * <;> omega
+    rcases hv.2.2.2.2.2.2.2 with h | h <;> simp only [p1N, p2N, p1, p2] at * <;> lia
   let a : Int := p1 m1 - p1 m2
   let b : Int := p2 m2 - p2 m1
   let c : Int := p3 m1 - p3 m2
-  have ha : 0 < a := by simp only [a]; omega
-  have hb : 0 < b := by simp only [b]; omega
-  have hc : 0 < c := by simp only [c]; omega
+  have ha : 0 < a := by simp only [a]; lia
+  have hb : 0 < b := by simp only [b]; lia
+  have hc : 0 < c := by simp only [c]; lia
   let aN : Nat := a.toNat
   let bN : Nat := b.toNat
   let cN : Nat := c.toNat
-  have haN_cast : (aN : Int) = a := by omega
-  have hbN_cast : (bN : Int) = b := by omega
-  have hcN_cast : (cN : Int) = c := by omega
-  have haN_pos : 0 < aN := by omega
-  have hbN_pos : 0 < bN := by omega
+  have haN_cast : (aN : Int) = a := by lia
+  have hbN_cast : (bN : Int) = b := by lia
+  have hcN_cast : (cN : Int) = c := by lia
+  have haN_pos : 0 < aN := by lia
+  have hbN_pos : 0 < bN := by lia
   let S2c : List (Nat × Nat) := [(0, 0), (1, 1), (2, 2), (0, 1), (2, 1)]
   let f2c : Vec3 → Int × Int := fun z =>
     ((p1 m1 - p1 z) * b + (p2 m1 - p2 z) * a, (p3 m1 - p3 z) * b + (p2 m1 - p2 z) * c)
@@ -3032,18 +3047,18 @@ def case2c_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs 
   have ⟨hm2a, hm2b, hm2c⟩ := hv.2.2.2.2.1
   have hm1_p : p1 m1 ≤ n.c1 ∧ p2 m1 - p1 m1 ≤ n.c2 ∧ p3 m1 - p2 m1 ≤ n.c3 ∧
       p1 m1 ≤ p2 m1 ∧ p2 m1 ≤ p3 m1 ∧ p2 m1 ≤ (n.c1 : Int) + n.c2 := by
-    simp only [p1, p2, p3]; exact ⟨by omega, by omega, by omega, by omega, by omega, by omega⟩
+    simp only [p1, p2, p3]; exact ⟨by lia, by lia, by lia, by lia, by lia, by lia⟩
   have hm2_p : p1 m2 ≤ n.c1 ∧ p2 m2 - p1 m2 ≤ n.c2 ∧ p3 m2 - p2 m2 ≤ n.c3 ∧
       p1 m2 ≤ p2 m2 ∧ p2 m2 ≤ p3 m2 ∧ p2 m2 ≤ (n.c1 : Int) + n.c2 := by
-    simp only [p1, p2, p3]; exact ⟨by omega, by omega, by omega, by omega, by omega, by omega⟩
+    simp only [p1, p2, p3]; exact ⟨by lia, by lia, by lia, by lia, by lia, by lia⟩
   rcases eval_candY01 n m1 m2 hv hp1_lt hdp2 with ⟨y01, hy01, hp01_1, hp01_2, hp01_3⟩
   have hy01_mem : y01 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 1 (by simp) (by simp) y01 hy01
-  rcases eval_candY22 n m1 m2 hv (by simp only [p3, p2, p1] at hp1_lt hdp2 ⊢; omega) with
+  rcases eval_candY22 n m1 m2 hv (by simp only [p3, p2, p1] at hp1_lt hdp2 ⊢; lia) with
     ⟨y22, hy22, hp22_1_raw, hp22_2_raw, hp22_3_raw⟩
   have hp22_1_le_n1 : p1 y22 ≤ (n.c1 : Int) := by rw [hp22_1_raw]; omega
   have hp22_1_le : p1 y22 ≤ p3 m2 - 1 := by rw [hp22_1_raw]; omega
   have hp22_1_ge : p1 y22 ≥ p1 m1 := by rw [hp22_1_raw]; omega
-  have hp22_12 : p1 y22 ≤ p2 y22 := by simp only [p1, p2]; omega
+  have hp22_12 : p1 y22 ≤ p2 y22 := by simp only [p1, p2]; lia
   have hp22_2_ge : p2 y22 ≥ p2 m1 := by rw [hp22_2_raw]; omega
   have hp22_2_ge_m2m1 : p2 y22 ≥ p2 m2 - 1 := by rw [hp22_2_raw]; omega
   have hp22_2_le : p2 y22 ≤ p3 m2 - 1 := by rw [hp22_2_raw]; omega
@@ -3070,7 +3085,7 @@ def case2c_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs 
       ⟨q1, hq1_mem, q2, hq2_mem, hq1_le, hq1_pos, hq2_pos, hq2_neg, hcross⟩
   · have hat_pos : 0 < aN * t := Nat.mul_pos haN_pos ht
     refine weighted_of_u_on_basis n m1 m2 S2c (basis_case2c_dom n m1 m2 hv hdp2 hdp3)
-      (bN * t) (aN * t + cN * s) (bN * s) (Nat.mul_pos hbN_pos ht) (by omega) ?_
+      (bN * t) (aN * t + cN * s) (bN * s) (Nat.mul_pos hbN_pos ht) (by lia) ?_
     intro ij hij z hz m hm
     have hfm : f2c z ∈ L := (mem_basisMap n m1 m2 f2c S2c _).mpr ⟨ij, hij, z, hz, rfl⟩
     have hp := hpos (f2c z) hfm
@@ -3079,9 +3094,9 @@ def case2c_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs 
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with hm1 | hm2
     · rw [hm1, case2c_dot_eq]; exact hp
-    · have h1m : p1 m2 - p1 z = (p1 m1 - p1 z) - a := by simp only [a]; omega
-      have h2m : p2 m2 - p2 z = (p2 m1 - p2 z) + b := by simp only [b]; omega
-      have h3m : p3 m2 - p3 z = (p3 m1 - p3 z) - c := by simp only [c]; omega
+    · have h1m : p1 m2 - p1 z = (p1 m1 - p1 z) - a := by simp only [a]; lia
+      have h2m : p2 m2 - p2 z = (p2 m1 - p2 z) + b := by simp only [b]; lia
+      have h3m : p3 m2 - p3 z = (p3 m1 - p3 z) - c := by simp only [c]; lia
       rw [hm2, h1m, h2m, h3m, case2c_dot_eq_m2]; exact hp
   · rcases (mem_basisMap n m1 m2 f2c S2c q).mp hq_mem with ⟨ij, hij, z, hz, rfl⟩
     dsimp only [f2c] at hq1 hq2
@@ -3090,47 +3105,47 @@ def case2c_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs 
     rcases hij with rfl | rfl | rfl | rfl | rfl
     · have ⟨hz1, hz2, hz3⟩ := eval_candY00 n m1 m2 hv hp1_lt z hz
       have hz_mem : z ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 0 (by simp) (by simp) z hz
-      have h2b := (lin_mul_ge_a_le_zero ha hb hq1).2 (by dsimp only [a]; omega)
+      have h2b := (lin_mul_ge_a_le_zero ha hb hq1).2 (by dsimp only [a]; lia)
       dsimp only [b] at h2b
       apply no2Psum_elim n m1 m2 m2 m2 z y22 hNo (by simp) (by simp) hz_mem hy22_mem
-      · omega
-      · omega
-      · omega
+      · lia
+      · lia
+      · lia
     · rw [hy11] at hz; injection hz with hzeq; subst hzeq
-      have hlin1 := (lin_mul_sum_le_zero ha hb hq1).2.2.2 (by omega : p2 m1 - p2 y11 > 0)
-      have hlin2 := (lin_mul_sum_le_zero hc hb hq2).2.2.2 (by omega : p2 m1 - p2 y11 > 0)
-      have hp21_1gt : p1 y21 ≥ p1 m1 + 1 := hp21_1_lb (p1 m1 + 1) (by omega) (by omega) (by omega)
-      have hp21_3eq : p3 y21 = p3 m1 - 1 := hp21_3_eq (by omega)
-      exact case2c_obs_01_21 n m1 m2 y01 y21 hNo hy01_mem hy21_mem (by omega) (by omega) (by omega)
+      have hlin1 := (lin_mul_sum_le_zero ha hb hq1).2.2.2 (by lia : p2 m1 - p2 y11 > 0)
+      have hlin2 := (lin_mul_sum_le_zero hc hb hq2).2.2.2 (by lia : p2 m1 - p2 y11 > 0)
+      have hp21_1gt : p1 y21 ≥ p1 m1 + 1 := hp21_1_lb (p1 m1 + 1) (by lia) (by lia) (by lia)
+      have hp21_3eq : p3 y21 = p3 m1 - 1 := hp21_3_eq (by lia)
+      exact case2c_obs_01_21 n m1 m2 y01 y21 hNo hy01_mem hy21_mem (by lia) (by lia) (by lia)
     · rw [hy22] at hz; injection hz with hzeq; subst hzeq
       rw [case2c_v2_shift (x2 := p3 m2 - p3 y22) (y2 := p2 m2 - p2 y22)
-        (by dsimp only [c]; omega) (by dsimp only [b]; omega)] at hq2
-      have hlin2 := (lin_mul_sum_le_zero hc hb hq2).2.1 (by omega : p3 m2 - p3 y22 > 0)
+        (by dsimp only [c]; lia) (by dsimp only [b]; lia)] at hq2
+      have hlin2 := (lin_mul_sum_le_zero hc hb hq2).2.1 (by lia : p3 m2 - p3 y22 > 0)
       apply no2Psum_elim n m1 m2 m2 m2 y01 y22 hNo (by simp) (by simp) hy01_mem hy22_mem
-      · omega
-      · omega
-      · omega
+      · lia
+      · lia
+      · lia
     · rw [hy01] at hz; injection hz with hzeq; subst hzeq
-      have hlin := lin_mul_ge_1_ge_1mb ha hb hq1 (by omega) (by dsimp only [b]; omega)
+      have hlin := lin_mul_ge_1_ge_1mb ha hb hq1 (by lia) (by dsimp only [b]; lia)
       dsimp only [a, b] at hlin
       apply no2Psum_elim n m1 m2 m1 m2 y01 y01 hNo (by simp) (by simp) hy01_mem hy01_mem
-      · omega
-      · omega
-      · omega
+      · lia
+      · lia
+      · lia
     · rw [hy21] at hz; injection hz with hzeq; subst hzeq
       have hq1' := hq1
       rw [case2c_v1_shift (x2 := p1 m2 - p1 y21) (y2 := p2 m2 - p2 y21)
-        (by dsimp only [a]; omega) (by dsimp only [b]; omega)] at hq1'
-      have hlin1 := (lin_mul_sum_le_zero ha hb hq1').2.2.2 (by omega : p2 m2 - p2 y21 > 0)
-      have hlin2a := (lin_mul_sum_le_zero hc hb hq2).2.1 (by omega : p3 m1 - p3 y21 > 0)
+        (by dsimp only [a]; lia) (by dsimp only [b]; lia)] at hq1'
+      have hlin1 := (lin_mul_sum_le_zero ha hb hq1').2.2.2 (by lia : p2 m2 - p2 y21 > 0)
+      have hlin2a := (lin_mul_sum_le_zero hc hb hq2).2.1 (by lia : p3 m1 - p3 y21 > 0)
       have hq2' := hq2
       rw [case2c_v2_shift (x2 := p3 m2 - p3 y21) (y2 := p2 m2 - p2 y21)
-        (by dsimp only [c]; omega) (by dsimp only [b]; omega)] at hq2'
-      have hlin2b := (lin_mul_sum_le_zero hc hb hq2').2.2.2 (by omega : p2 m2 - p2 y21 > 0)
+        (by dsimp only [c]; lia) (by dsimp only [b]; lia)] at hq2'
+      have hlin2b := (lin_mul_sum_le_zero hc hb hq2').2.2.2 (by lia : p2 m2 - p2 y21 > 0)
       apply no2Psum_elim n m1 m2 m1 m2 y01 y21 hNo (by simp) (by simp) hy01_mem hy21_mem
-      · omega
-      · omega
-      · omega
+      · lia
+      · lia
+      · lia
   · have hq1_lt : q1.1 < 0 := neg_of_cross_nonneg hq2_pos hq1_pos hq2_neg hcross
     rcases (mem_basisMap n m1 m2 f2c S2c q1).mp hq1_mem with ⟨ij1, hij1, z1, hz1, rfl⟩
     rcases (mem_basisMap n m1 m2 f2c S2c q2).mp hq2_mem with ⟨ij2, hij2, z2, hz2, rfl⟩
@@ -3150,13 +3165,13 @@ def case2c_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs 
     exfalso
     rcases hij1 with rfl | rfl | rfl | rfl | rfl
     · have ⟨hz1a, hz1b, hz1c⟩ := eval_candY00 n m1 m2 hv hp1_lt z1 hz1
-      have h2b := (lin_mul_ge_a_le_zero ha hb (Int.le_of_lt hq1_lt)).2 (by dsimp only [a]; omega)
+      have h2b := (lin_mul_ge_a_le_zero ha hb (Int.le_of_lt hq1_lt)).2 (by dsimp only [a]; lia)
       dsimp only [b] at h2b
-      have h1 : (p3 m2 - p3 z1) * b ≤ (-1) * b := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-      have h2 : (p2 m2 - p2 z1) * c ≤ (-1) * c := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+      have h1 : (p3 m2 - p3 z1) * b ≤ (-1) * b := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+      have h2 : (p2 m2 - p2 z1) * c ≤ (-1) * c := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
       rw [case2c_v2_shift (x2 := p3 m2 - p3 z1) (y2 := p2 m2 - p2 z1)
-        (by dsimp only [c]; omega) (by dsimp only [b]; omega)] at hq1_pos
-      omega
+        (by dsimp only [c]; lia) (by dsimp only [b]; lia)] at hq1_pos
+      lia
     · rw [hy11] at hz1; injection hz1 with hzeq1; subst hzeq1
       exact case2c_pair_11 n m1 m2 y01 y11 y21 y22 hNo hy01_mem hy21_mem
         a b c ha hb hc rfl rfl rfl hm1_p.2.2.1 hp01_1 hp01_2 hp01_3
@@ -3170,19 +3185,19 @@ def case2c_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs 
         hp22_1_le_n1 hp22_1_ge hp22_12 hp22_2_ge hp22_2_le hp22_3
         hq1_lt ij2 hij2 z2 hq2_pos hz2_00 hz2_mem hz2_eq hy11 hy22 hy01 hy21 hq2_neg
     · rw [hy01] at hz1; injection hz1 with hzeq1; subst hzeq1
-      have hlin := lin_mul_ge_1_ge_1mb ha hb (Int.le_of_lt hq1_lt) (by omega) (by dsimp only [b]; omega)
+      have hlin := lin_mul_ge_1_ge_1mb ha hb (Int.le_of_lt hq1_lt) (by lia) (by dsimp only [b]; lia)
       dsimp only [a, b, c] at hlin
       rw [case2c_v2_shift (x2 := p3 m2 - p3 y01) (y2 := p2 m2 - p2 y01)
-        (by dsimp only [c]; omega) (by dsimp only [b]; omega)] at hq1_pos
+        (by dsimp only [c]; lia) (by dsimp only [b]; lia)] at hq1_pos
       have hm_le : (p3 m2 - p3 y01) * b + 1 * c > 0 := by
-        have : p2 m2 - p2 y01 = 1 := by omega
+        have : p2 m2 - p2 y01 = 1 := by lia
         rw [this] at hq1_pos; exact hq1_pos
       have hmul : (p3 m2 - p3 y01) * b ≤ (-c - 1) * b :=
-        Int.mul_le_mul_of_nonneg_right (by dsimp only [c]; omega) (by omega)
+        Int.mul_le_mul_of_nonneg_right (by dsimp only [c]; lia) (by lia)
       have hexp : (-c - 1) * b = -(c * b) - b := by rw [Int.sub_mul, Int.neg_mul, Int.one_mul]
-      have hc2 : c * 2 ≤ c * b := Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
+      have hc2 : c * 2 ≤ c * b := Int.mul_le_mul_of_nonneg_left (by lia) (by lia)
       have hc2' : c * 2 = c + c := by rw [show (2 : Int) = 1 + 1 by rfl, Int.mul_add, Int.mul_one]
-      omega
+      lia
     · rw [hy21] at hz1; injection hz1 with hzeq1; subst hzeq1
       exact case2c_pair_21 n m1 m2 y01 y11 y21 y22 hNo hy01_mem hy21_mem hy22_mem
         a b c ha hb hc rfl rfl rfl hm1_p.2.2.1 hp01_1 hp01_2 hp01_3 hp11_2 hp11_3
@@ -3204,12 +3219,12 @@ private def eval_candY02 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
   have hb3 : (candBound n m1 m2 0 2).2.2 ≥ 0 := by
     simp only [candBound, upperBound3, p1, p3] at *; omega
   rcases candYij_exists_of_le n m1 m2 0 2 hb1 hb2 hb3 with ⟨z, hz⟩
-  have hev := maxVecUnder_eval_bounds n _ _ _ z hz
-  simp only [upperBound3] at hev
+  have ⟨_, hp1_ev, hp2_ev, hp3_ev⟩ := maxVecUnder_eval_bounds n _ _ _ z hz
+  simp only [upperBound3] at hp1_ev hp2_ev hp3_ev
   have ⟨hm1a, hm1b, hm1c⟩ := hv.2.2.2.1
   have ⟨hm2a, hm2b, hm2c⟩ := hv.2.2.2.2.1
   simp only [p1, p2, p3] at *
-  refine ⟨z, hz, by omega, by omega, by omega⟩
+  refine ⟨z, hz, by clear hp2_ev hp3_ev; omega, by clear hp1_ev hp3_ev; omega, by clear hp1_ev hp2_ev; omega⟩
 
 private def case1_dot_eq {x1 x2 x3 a b c t s : Int} :
     x1 * (b * t + c * s) + x2 * (a * t) + x3 * (a * s) =
@@ -3219,16 +3234,16 @@ private def case1_dot_eq {x1 x2 x3 a b c t s : Int} :
   have h2 : x2 * (a * t) = (x2 * a) * t := by rw [Int.mul_assoc]
   have h3 : x3 * (a * s) = (x3 * a) * s := by rw [Int.mul_assoc]
   have hr : ((x1 * b) * t + (x1 * c) * s) + (x2 * a) * t + (x3 * a) * s =
-      ((x1 * b) * t + (x2 * a) * t) + ((x1 * c) * s + (x3 * a) * s) := by omega
+      ((x1 * b) * t + (x2 * a) * t) + ((x1 * c) * s + (x3 * a) * s) := by lia
   rw [h1, h2, h3, hr, ← Int.add_mul (x1 * b) (x2 * a) t, ← Int.add_mul (x1 * c) (x3 * a) s]
 
 private def case1_dot_eq_m2 {x1 x2 x3 a b c t s : Int} :
     (x1 - a) * (b * t + c * s) + (x2 + b) * (a * t) + (x3 + c) * (a * s) =
     (x1 * b + x2 * a) * t + (x1 * c + x3 * a) * s := by
   have t1 : (x1 - a) * b + (x2 + b) * a = x1 * b + x2 * a := by
-    rw [Int.sub_mul, Int.add_mul, Int.mul_comm a b]; omega
+    rw [Int.sub_mul, Int.add_mul, Int.mul_comm a b]; lia
   have t2 : (x1 - a) * c + (x3 + c) * a = x1 * c + x3 * a := by
-    rw [Int.sub_mul, Int.add_mul, Int.mul_comm a c]; omega
+    rw [Int.sub_mul, Int.add_mul, Int.mul_comm a c]; lia
   rw [case1_dot_eq, t1, t2]
 
 private def try_no2Psum (n m1 m2 a1 a2 y1 y2 : Vec3) (hNo : No2PsumObs n m1 m2)
@@ -3239,9 +3254,9 @@ private def try_no2Psum (n m1 m2 a1 a2 y1 y2 : Vec3) (hNo : No2PsumObs n m1 m2)
   · by_cases h2 : p2 a1 + p2 a2 ≤ p2 y1 + p2 y2
     · by_cases h3 : p3 a1 + p3 a2 ≤ p3 y1 + p3 y2
       · exact False.elim (no2Psum_elim n m1 m2 a1 a2 y1 y2 hNo ha1 ha2 hy1 hy2 h1 h2 h3)
-      · exact Or.inr (Or.inr (by omega))
-    · exact Or.inr (Or.inl (by omega))
-  · exact Or.inl (by omega)
+      · exact Or.inr (Or.inr (by lia))
+    · exact Or.inr (Or.inl (by lia))
+  · exact Or.inl (by lia)
 
 private def case1_obs_01_contra (n m1 m2 y01 y02 : Vec3) (hNo : No2PsumObs n m1 m2)
     (hy01 : y01 ∈ candYmax n m1 m2) (hy02 : y02 ∈ candYmax n m1 m2)
@@ -3251,9 +3266,9 @@ private def case1_obs_01_contra (n m1 m2 y01 y02 : Vec3) (hNo : No2PsumObs n m1 
     (hp01_1 : p1 y01 = p1 m1 - 1) (hp01_2 : p2 y01 = p2 m2 - 1) (hp01_3 : p3 y01 = p2 m2 - 1 + n.c3)
     (hp02_1 : p1 y02 = p1 m1 - 1) (hp02_2_ge : p2 y02 ≥ p2 m1 + 1) (hp02_3 : p3 y02 = p3 m2 - 1)
     (hle : (p1 m1 - p1 y01) * b + (p2 m1 - p2 y01) * a ≤ 0) : False := by
-  have hlin := lin_mul_ge_1_ge_1mb ha hb hle (by omega) (by omega)
+  have hlin := lin_mul_ge_1_ge_1mb ha hb hle (by lia) (by lia)
   exact no2Psum_elim n m1 m2 m1 m2 y01 y02 hNo (by simp) (by simp) hy01 hy02
-    (by omega) (by omega) (by omega)
+    (by lia) (by lia) (by lia)
 
 private def case1_obs_02_contra (n m1 m2 y02 : Vec3) (hNo : No2PsumObs n m1 m2)
     (hy02 : y02 ∈ candYmax n m1 m2)
@@ -3264,14 +3279,14 @@ private def case1_obs_02_contra (n m1 m2 y02 : Vec3) (hNo : No2PsumObs n m1 m2)
     (hp02_2_ge_m2p1 : p3 m2 ≥ p2 m2 + 1 → p2 y02 ≥ p2 m2)
     (hp02_3 : p3 y02 = p3 m2 - 1)
     (hle : (p1 m1 - p1 y02) * c + (p3 m1 - p3 y02) * a ≤ 0) : False := by
-  have hlin := lin_mul_ge_1_ge_1mb ha hc hle (by omega) (by omega)
-  have hb2 : p2 m2 - p2 m1 ≥ 2 ∨ p3 m2 ≥ p2 m2 + 1 := by omega
+  have hlin := lin_mul_ge_1_ge_1mb ha hc hle (by lia) (by lia)
+  have hb2 : p2 m2 - p2 m1 ≥ 2 ∨ p3 m2 ≥ p2 m2 + 1 := by lia
   rcases hb2 with hb2 | hp3_gt
   · exact no2Psum_elim n m1 m2 m1 m2 y02 y02 hNo (by simp) (by simp) hy02 hy02
-      (by omega) (by omega) (by omega)
+      (by lia) (by lia) (by lia)
   · have h2 := hp02_2_ge_m2p1 hp3_gt
     exact no2Psum_elim n m1 m2 m1 m2 y02 y02 hNo (by simp) (by simp) hy02 hy02
-      (by omega) (by omega) (by omega)
+      (by lia) (by lia) (by lia)
 
 private def case1_obs_11_quad_contra (n m1 m2 y01 y11 : Vec3) (hNo : No2PsumObs n m1 m2)
     (hy01 : y01 ∈ candYmax n m1 m2) (hy11 : y11 ∈ candYmax n m1 m2)
@@ -3283,25 +3298,25 @@ private def case1_obs_11_quad_contra (n m1 m2 y01 y11 : Vec3) (hNo : No2PsumObs 
     (hq1_lt : (p1 m1 - p1 y11) * b + (p2 m1 - p2 y11) * a < 0)
     (hq2_pos : (p1 m1 - p1 y11) * c + (p3 m1 - p3 y11) * a > 0) : False := by
   have hp11_1gt : p1 y11 ≥ p1 m1 + 1 := by
-    have := (lin_mul_sum_le_zero ha hb (Int.le_of_lt hq1_lt)).2.2.2 (by omega : p2 m1 - p2 y11 > 0); omega
+    have := (lin_mul_sum_le_zero ha hb (Int.le_of_lt hq1_lt)).2.2.2 (by lia : p2 m1 - p2 y11 > 0); lia
   have hp11_3lt : p3 y11 ≤ p3 m1 - 1 := by
     apply Classical.byContradiction; intro hge
-    have h1 : (p1 m1 - p1 y11) * c ≤ (-1) * c := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    have h2 : (p3 m1 - p3 y11) * a ≤ 0 * a := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    omega
-  have hc_le_b : c ≤ b := by omega
+    have h1 : (p1 m1 - p1 y11) * c ≤ (-1) * c := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+    have h2 : (p3 m1 - p3 y11) * a ≤ 0 * a := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+    lia
+  have hc_le_b : c ≤ b := by lia
   have hb_gt_c : b ≥ c + 1 := by
     apply Classical.byContradiction; intro hle
-    have hbc : b = c := by omega
+    have hbc : b = c := by lia
     rw [hbc, hp11_2] at hq1_lt
     rw [hp11_3] at hq2_pos
-    have heq2 : p2 m1 - (p2 m1 - 1) = 1 := by omega
-    have heq3 : p3 m1 - (p2 m1 - 1 + n.c3) = 1 := by omega
+    have heq2 : p2 m1 - (p2 m1 - 1) = 1 := by lia
+    have heq3 : p3 m1 - (p2 m1 - 1 + n.c3) = 1 := by lia
     rw [heq2] at hq1_lt
     rw [heq3] at hq2_pos
-    omega
+    lia
   exact no2Psum_elim n m1 m2 m1 m1 y01 y11 hNo (by simp) (by simp) hy01 hy11
-    (by omega) (by omega) (by omega)
+    (by lia) (by lia) (by lia)
 
 private def case1_obs_22_quad_contra (n m1 m2 y02 y11 y22 : Vec3) (hNo : No2PsumObs n m1 m2)
     (hy02 : y02 ∈ candYmax n m1 m2) (hy11 : y11 ∈ candYmax n m1 m2)
@@ -3320,37 +3335,37 @@ private def case1_obs_22_quad_contra (n m1 m2 y02 y11 y22 : Vec3) (hNo : No2Psum
     (hq2_pos : (p1 m1 - p1 y22) * b + (p2 m1 - p2 y22) * a > 0)
     (hq2_neg : (p1 m1 - p1 y22) * c + (p3 m1 - p3 y22) * a < 0) : False := by
   have hp22_1gt : p1 y22 ≥ p1 m1 + 1 := by
-    have := (lin_mul_sum_lt_zero ha hc hq2_neg).resolve_right (by omega : ¬ p3 m1 - p3 y22 < 0)
-    omega
+    have := (lin_mul_sum_lt_zero ha hc hq2_neg).resolve_right (by lia : ¬ p3 m1 - p3 y22 < 0)
+    lia
   have hp22_2lt : p2 y22 ≤ p2 m1 - 1 := by
     apply Classical.byContradiction; intro hge
-    have h1 : (p1 m1 - p1 y22) * b ≤ (-1) * b := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    have h2 : (p2 m1 - p2 y22) * a ≤ 0 * a := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    omega
-  have hp22_2eq : p2 y22 = p2 m1 - 1 := by omega
+    have h1 : (p1 m1 - p1 y22) * b ≤ (-1) * b := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+    have h2 : (p2 m1 - p2 y22) * a ≤ 0 * a := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+    lia
+  have hp22_2eq : p2 y22 = p2 m1 - 1 := by lia
   have hp3m1_eq : p3 m1 = p2 m1 := by
     apply Classical.byContradiction; intro hne
-    have : p2 y22 ≥ p2 m1 := hp22_2_lb (p2 m1) (by omega) (by omega)
-    omega
-  have hp11_1gt : p1 y11 ≥ p1 m1 + 1 := hp11_1_lb (p1 m1 + 1) (by omega) (by omega)
+    have : p2 y22 ≥ p2 m1 := hp22_2_lb (p2 m1) (by lia) (by lia)
+    lia
+  have hp11_1gt : p1 y11 ≥ p1 m1 + 1 := hp11_1_lb (p1 m1 + 1) (by lia) (by lia)
   have hc_gt_b : c ≥ b + 1 := by
     apply Classical.byContradiction; intro hle
     have h1 : (p1 m1 - p1 y22) * c ≥ (p1 m1 - p1 y22) * b := by
       have hm : (p1 y22 - p1 m1) * c ≤ (p1 y22 - p1 m1) * b :=
-        Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
+        Int.mul_le_mul_of_nonneg_left (by lia) (by lia)
       have hneg1 : (p1 m1 - p1 y22) * c = -((p1 y22 - p1 m1) * c) := by
-        rw [← Int.neg_mul]; congr 1; omega
+        rw [← Int.neg_mul]; congr 1; lia
       have hneg2 : (p1 m1 - p1 y22) * b = -((p1 y22 - p1 m1) * b) := by
-        rw [← Int.neg_mul]; congr 1; omega
-      omega
-    have heq2 : p2 m1 - p2 y22 = 1 := by omega
-    have heq3 : p3 m1 - p3 y22 = 1 := by omega
+        rw [← Int.neg_mul]; congr 1; lia
+      lia
+    have heq2 : p2 m1 - p2 y22 = 1 := by lia
+    have heq3 : p3 m1 - p3 y22 = 1 := by lia
     rw [heq2] at hq2_pos
     rw [heq3] at hq2_neg
-    omega
-  have hp02_2gt : p2 y02 ≥ p2 m1 + 1 := hp02_2_lb (p2 m1 + 1) (by omega) (by omega)
+    lia
+  have hp02_2gt : p2 y02 ≥ p2 m1 + 1 := hp02_2_lb (p2 m1 + 1) (by lia) (by lia)
   exact no2Psum_elim n m1 m2 m1 m1 y02 y11 hNo (by simp) (by simp) hy02 hy11
-    (by omega) (by omega) (by omega)
+    (by lia) (by lia) (by lia)
 
 private def case1_pair_00 (n m1 m2 z1 y01 y02 y11 y22 : Vec3) (hNo : No2PsumObs n m1 m2)
     (hz1_mem : z1 ∈ candYmax n m1 m2) (hy01_mem : y01 ∈ candYmax n m1 m2)
@@ -3380,74 +3395,74 @@ private def case1_pair_00 (n m1 m2 z1 y01 y02 y11 y22 : Vec3) (hNo : No2PsumObs 
     (h_22 : candYij n m1 m2 2 2 = some y22) (h_01 : candYij n m1 m2 0 1 = some y01)
     (h_02 : candYij n m1 m2 0 2 = some y02) : False := by
   have hz1_2gt : p2 z1 ≥ p2 m2 + 1 := by
-    have := (lin_mul_ge_a_le_zero ha hb (Int.le_of_lt hq1_lt)).2 (by omega : p1 m1 - p1 z1 > a); omega
+    have := (lin_mul_ge_a_le_zero ha hb (Int.le_of_lt hq1_lt)).2 (by lia : p1 m1 - p1 z1 > a); lia
   have hp3m2_gt : p3 m2 ≥ p2 m2 + 1 := by
     apply Classical.byContradiction; intro hle
-    have hcb : c ≤ b := by omega
+    have hcb : c ≤ b := by lia
     have h1 : (p1 m1 - p1 z1) * c ≤ (p1 m1 - p1 z1) * b :=
-      Int.mul_le_mul_of_nonneg_left hcb (by omega)
+      Int.mul_le_mul_of_nonneg_left hcb (by lia)
     have h2 : (p3 m1 - p3 z1) * a ≤ (p2 m1 - p2 z1) * a :=
-      Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    omega
+      Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+    lia
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hij2
   rcases hij2 with rfl | rfl | rfl | rfl | rfl
   · have hz := h_00_z2 rfl
     rw [h_00] at hz; injection hz with heq
-    rw [← heq] at hq2_pos; omega
+    rw [← heq] at hq2_pos; lia
   · have heq := hz2_eq y11 (by simp) h_11
     rw [heq] at hq2_pos hq2_neg
-    have hp02_2 : p2 y02 ≥ p2 m2 := hp02_2_lb (p2 m2) (by omega) (by omega)
+    have hp02_2 : p2 y02 ≥ p2 m2 := hp02_2_lb (p2 m2) (by lia) (by lia)
     rcases try_no2Psum n m1 m2 m1 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem with h1 | h2 | h3
-    · have hp11_le : p1 y11 ≤ p1 m1 := by omega
+    · have hp11_le : p1 y11 ≤ p1 m1 := by lia
       have hp11_3gt : p3 y11 ≥ p3 m1 + 1 := by
-        have := (lin_mul_sum_lt_zero ha hc hq2_neg).resolve_left (by omega : ¬ p1 m1 - p1 y11 < 0); omega
+        have := (lin_mul_sum_lt_zero ha hc hq2_neg).resolve_left (by lia : ¬ p1 m1 - p1 y11 < 0); lia
       by_cases ha2 : a ≥ 2
-      · have hp11_1ge : p1 y11 ≥ p1 m2 + 1 := hp11_1_lb (p1 m2 + 1) (by omega) (by omega)
+      · have hp11_1ge : p1 y11 ≥ p1 m2 + 1 := hp11_1_lb (p1 m2 + 1) (by lia) (by lia)
         exact no2Psum_elim n m1 m2 m2 m2 z1 y11 hNo (by simp) (by simp) hz1_mem hy11_mem
-          (by omega) (by omega) (by omega)
-      · have ha1 : a = 1 := by omega
+          (by lia) (by lia) (by lia)
+      · have ha1 : a = 1 := by lia
         by_cases hp2_eq : p2 m1 ≥ p1 m1 + 1
-        · have hp11_1ge : p1 y11 ≥ p1 m2 + 1 := hp11_1_lb (p1 m2 + 1) (by omega) (by omega)
+        · have hp11_1ge : p1 y11 ≥ p1 m2 + 1 := hp11_1_lb (p1 m2 + 1) (by lia) (by lia)
           exact no2Psum_elim n m1 m2 m2 m2 z1 y11 hNo (by simp) (by simp) hz1_mem hy11_mem
-            (by omega) (by omega) (by omega)
-        · have hp2_eq1 : p2 m1 = p1 m1 := by omega
+            (by lia) (by lia) (by lia)
+        · have hp2_eq1 : p2 m1 = p1 m1 := by lia
           have hp11_1eq : p1 y11 = p1 m2 := by
-            have h1 := hp11_1_lb (p1 m2) (by omega) (by omega)
-            omega
+            have h1 := hp11_1_lb (p1 m2) (by lia) (by lia)
+            lia
           have hp11_3gt2 : p3 y11 ≥ p3 m2 + 1 := by
-            have h1c : (p1 m1 - p1 y11) * c = c := by rw [show p1 m1 - p1 y11 = 1 by omega, Int.one_mul]
+            have h1c : (p1 m1 - p1 y11) * c = c := by rw [show p1 m1 - p1 y11 = 1 by lia, Int.one_mul]
             rw [ha1, Int.mul_one, h1c] at hq2_neg
-            omega
+            lia
           have hpz1_2gt : p2 z1 ≥ p2 m1 + 2 * b + 1 := by
             rw [ha1, Int.mul_one] at hq1_lt
-            have h2b : (p1 m1 - p1 z1) * b = 2 * b := by rw [show p1 m1 - p1 z1 = 2 by omega]
-            omega
+            have h2b : (p1 m1 - p1 z1) * b = 2 * b := by rw [show p1 m1 - p1 z1 = 2 by lia]
+            lia
           have hc_gt : c ≥ b + 2 := by
             rw [ha1, Int.mul_one] at hq1_pos
-            have h2c : (p1 m1 - p1 z1) * c = 2 * c := by rw [show p1 m1 - p1 z1 = 2 by omega]
-            omega
-          have hp02_2gt : p2 y02 ≥ p2 m2 + 1 := hp02_2_lb (p2 m2 + 1) (by omega) (by omega)
+            have h2c : (p1 m1 - p1 z1) * c = 2 * c := by rw [show p1 m1 - p1 z1 = 2 by lia]
+            lia
+          have hp02_2gt : p2 y02 ≥ p2 m2 + 1 := hp02_2_lb (p2 m2 + 1) (by lia) (by lia)
           exact no2Psum_elim n m1 m2 m2 m2 y01 y02 hNo (by simp) (by simp) hy01_mem hy02_mem
-            (by omega) (by omega) (by omega)
+            (by lia) (by lia) (by lia)
     · by_cases ha2 : a ≥ 2
       · exact no2Psum_elim n m1 m2 m2 m2 z1 y02 hNo (by simp) (by simp) hz1_mem hy02_mem
-          (by omega) (by omega) (by omega)
-      · have ha1 : a = 1 := by omega
+          (by lia) (by lia) (by lia)
+      · have ha1 : a = 1 := by lia
         have hpz1_2gt : p2 z1 ≥ p2 m1 + 2 * b + 1 := by
           rw [ha1, Int.mul_one] at hq1_lt
-          have h2b : (p1 m1 - p1 z1) * b = 2 * b := by rw [show p1 m1 - p1 z1 = 2 by omega]
-          omega
+          have h2b : (p1 m1 - p1 z1) * b = 2 * b := by rw [show p1 m1 - p1 z1 = 2 by lia]
+          lia
         have hc_gt : c ≥ b + 2 := by
           rw [ha1, Int.mul_one] at hq1_pos
-          have h2c : (p1 m1 - p1 z1) * c = 2 * c := by rw [show p1 m1 - p1 z1 = 2 by omega]
-          omega
-        have hp02_2gt : p2 y02 ≥ p2 m2 + 1 := hp02_2_lb (p2 m2 + 1) (by omega) (by omega)
-        omega
-    · have hp11_3_le : p3 y11 ≤ p3 m1 := by omega
+          have h2c : (p1 m1 - p1 z1) * c = 2 * c := by rw [show p1 m1 - p1 z1 = 2 by lia]
+          lia
+        have hp02_2gt : p2 y02 ≥ p2 m2 + 1 := hp02_2_lb (p2 m2 + 1) (by lia) (by lia)
+        lia
+    · have hp11_3_le : p3 y11 ≤ p3 m1 := by lia
       have hp11_1gt : p1 y11 ≥ p1 m1 + 1 := by
-        have := (lin_mul_sum_lt_zero ha hc hq2_neg).resolve_right (by omega : ¬ p3 m1 - p3 y11 < 0); omega
+        have := (lin_mul_sum_lt_zero ha hc hq2_neg).resolve_right (by lia : ¬ p3 m1 - p3 y11 < 0); lia
       exact no2Psum_elim n m1 m2 m1 m2 z1 y11 hNo (by simp) (by simp) hz1_mem hy11_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
   · have heq := hz2_eq y22 (by simp) h_22
     rw [heq] at hq2_pos hq2_neg
     exact case1_obs_22_quad_contra n m1 m2 y02 y11 y22 hNo hy02_mem hy11_mem
@@ -3458,27 +3473,27 @@ private def case1_pair_00 (n m1 m2 z1 y01 y02 y11 y22 : Vec3) (hNo : No2PsumObs 
     rw [heq] at hq2_pos hq2_neg
     by_cases ha2 : a ≥ 2
     · exact no2Psum_elim n m1 m2 m2 m2 z1 y01 hNo (by simp) (by simp) hz1_mem hy01_mem
-        (by omega) (by omega) (by omega)
-    · have ha1 : a = 1 := by omega
+        (by lia) (by lia) (by lia)
+    · have ha1 : a = 1 := by lia
       have h01_3 : p3 y01 ≥ p3 m2 + 1 := by
-        have h1c : (p1 m1 - p1 y01) * c = c := by rw [show p1 m1 - p1 y01 = 1 by omega, Int.one_mul]
-        rw [ha1, Int.mul_one, h1c] at hq2_neg; omega
+        have h1c : (p1 m1 - p1 y01) * c = c := by rw [show p1 m1 - p1 y01 = 1 by lia, Int.one_mul]
+        rw [ha1, Int.mul_one, h1c] at hq2_neg; lia
       have hpz1_2gt : p2 z1 ≥ p2 m1 + 2 * b + 1 := by
         rw [ha1, Int.mul_one] at hq1_lt
-        have h2b : (p1 m1 - p1 z1) * b = 2 * b := by rw [show p1 m1 - p1 z1 = 2 by omega]
-        omega
+        have h2b : (p1 m1 - p1 z1) * b = 2 * b := by rw [show p1 m1 - p1 z1 = 2 by lia]
+        lia
       have hc_gt : c ≥ b + 4 := by
         rw [ha1, Int.mul_one] at hq1_pos
-        have h2c : (p1 m1 - p1 z1) * c = 2 * c := by rw [show p1 m1 - p1 z1 = 2 by omega]
-        omega
-      have hp02_2gt : p2 y02 ≥ p2 m2 + 1 := hp02_2_lb (p2 m2 + 1) (by omega) (by omega)
+        have h2c : (p1 m1 - p1 z1) * c = 2 * c := by rw [show p1 m1 - p1 z1 = 2 by lia]
+        lia
+      have hp02_2gt : p2 y02 ≥ p2 m2 + 1 := hp02_2_lb (p2 m2 + 1) (by lia) (by lia)
       exact no2Psum_elim n m1 m2 m2 m2 y01 y02 hNo (by simp) (by simp) hy01_mem hy02_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
   · have heq := hz2_eq y02 (by simp) h_02
     rw [heq] at hq2_neg
-    have hp02_2 : p2 y02 ≥ p2 m2 - 1 := hp02_2_lb (p2 m2 - 1) (by omega) (by omega)
-    have hp02_2gt : p3 m2 ≥ p2 m2 + 1 → p2 y02 ≥ p2 m2 := fun _ => hp02_2_lb (p2 m2) (by omega) (by omega)
-    exact case1_obs_02_contra n m1 m2 y02 hNo hy02_mem a c ha hc ha_eq hc_eq (by omega) hm1_23 hm2_23
+    have hp02_2 : p2 y02 ≥ p2 m2 - 1 := hp02_2_lb (p2 m2 - 1) (by lia) (by lia)
+    have hp02_2gt : p3 m2 ≥ p2 m2 + 1 → p2 y02 ≥ p2 m2 := fun _ => hp02_2_lb (p2 m2) (by lia) (by lia)
+    exact case1_obs_02_contra n m1 m2 y02 hNo hy02_mem a c ha hc ha_eq hc_eq (by lia) hm1_23 hm2_23
       hp02_1 hp02_2 hp02_2gt hp02_3 (Int.le_of_lt hq2_neg)
 
 private def case1_pair_02_00 (n m1 m2 y01 y02 y22 z2 : Vec3) (hNo : No2PsumObs n m1 m2)
@@ -3501,43 +3516,43 @@ private def case1_pair_02_00 (n m1 m2 y01 y02 y22 z2 : Vec3) (hNo : No2PsumObs n
     (hq2_neg : (p1 m1 - p1 z2) * c + (p3 m1 - p3 z2) * a < 0)
     (ha1_or_c1 : a = 1 ∨ c = 1) : False := by
   have hz2_3gt : p3 z2 ≥ p3 m2 + 1 := by
-    have := (lin_mul_ge_a_le_zero ha hc (Int.le_of_lt hq2_neg)).2 (by omega : p1 m1 - p1 z2 > a); omega
+    have := (lin_mul_ge_a_le_zero ha hc (Int.le_of_lt hq2_neg)).2 (by lia : p1 m1 - p1 z2 > a); lia
   by_cases ha1 : a = 1
   · have hp02_2m2 : p2 y02 ≥ p2 m2 + 1 := by
-      have h1b : (p1 m1 - p1 y02) * b = b := by rw [show p1 m1 - p1 y02 = 1 by omega, Int.one_mul]
-      rw [ha1, Int.mul_one, h1b] at hq1_lt; omega
-    have hp3m2_ge : p3 m2 ≥ p2 m2 + 2 := by omega
+      have h1b : (p1 m1 - p1 y02) * b = b := by rw [show p1 m1 - p1 y02 = 1 by lia, Int.one_mul]
+      rw [ha1, Int.mul_one, h1b] at hq1_lt; lia
+    have hp3m2_ge : p3 m2 ≥ p2 m2 + 2 := by lia
     by_cases hy01_3 : p3 y01 ≥ p3 m2 + 1
     · exact no2Psum_elim n m1 m2 m2 m2 y01 y02 hNo (by simp) (by simp) hy01_mem hy02_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
     · have hz2_3_ge : p3 z2 ≥ p3 m2 + c + 1 := by
-        have h2c : (p1 m1 - p1 z2) * c = 2 * c := by rw [show p1 m1 - p1 z2 = 2 by omega]
-        rw [ha1, Int.mul_one, h2c] at hq2_neg; omega
+        have h2c : (p1 m1 - p1 z2) * c = 2 * c := by rw [show p1 m1 - p1 z2 = 2 by lia]
+        rw [ha1, Int.mul_one, h2c] at hq2_neg; lia
       have hz2_2_le : p2 z2 ≤ p2 m2 + b - 1 := by
-        have h2b : (p1 m1 - p1 z2) * b = 2 * b := by rw [show p1 m1 - p1 z2 = 2 by omega]
-        rw [ha1, Int.mul_one, h2b] at hq2_pos; omega
-      have hz2_2_ge : p2 z2 ≥ p2 m2 + c := by omega
-      have hc_le : c ≤ b - 1 := by omega
-      have hp22_1_ge : p1 y22 ≥ p1 m2 + 1 := hp22_1_lb (p1 m2 + 1) (by omega) (by omega)
-      have hp22_2_ge' : p2 y22 ≥ p2 m2 - c := hp22_2_lb (p2 m2 - c) (by omega) (by omega)
+        have h2b : (p1 m1 - p1 z2) * b = 2 * b := by rw [show p1 m1 - p1 z2 = 2 by lia]
+        rw [ha1, Int.mul_one, h2b] at hq2_pos; lia
+      have hz2_2_ge : p2 z2 ≥ p2 m2 + c := by lia
+      have hc_le : c ≤ b - 1 := by lia
+      have hp22_1_ge : p1 y22 ≥ p1 m2 + 1 := hp22_1_lb (p1 m2 + 1) (by lia) (by lia)
+      have hp22_2_ge' : p2 y22 ≥ p2 m2 - c := hp22_2_lb (p2 m2 - c) (by lia) (by lia)
       exact no2Psum_elim n m1 m2 m2 m2 z2 y22 hNo (by simp) (by simp) hz2_mem hy22_mem
-        (by omega) (by omega) (by omega)
-  · have ha2 : a ≥ 2 := by omega
-    have hc1 : c = 1 := by omega
+        (by lia) (by lia) (by lia)
+  · have ha2 : a ≥ 2 := by lia
+    have hc1 : c = 1 := by lia
     rcases try_no2Psum n m1 m2 m1 m2 y01 y02 hNo (by simp) (by simp) hy01_mem hy02_mem with h1 | h2 | h3
-    · omega
-    · omega
+    · lia
+    · lia
     · have hp3m2_gt : p3 m2 ≥ p2 m2 + 1 := by
-        apply Classical.byContradiction; intro hle; omega
-      have hp02_2m2 : p2 y02 ≥ p2 m2 := hp02_2_lb (p2 m2) (by omega) (by omega)
+        apply Classical.byContradiction; intro hle; lia
+      have hp02_2m2 : p2 y02 ≥ p2 m2 := hp02_2_lb (p2 m2) (by lia) (by lia)
       have hz2_3_ge : p3 z2 ≥ p3 m1 + 2 := by
         apply Classical.byContradiction; intro hle
         have hm1 : (p3 m1 - p3 z2) * a ≥ (-1) * a :=
-          Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+          Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
         have h1c : (p1 m1 - p1 z2) * c = p1 m1 - p1 z2 := by rw [hc1, Int.mul_one]
-        omega
+        lia
       exact no2Psum_elim n m1 m2 m2 m2 z2 y02 hNo (by simp) (by simp) hz2_mem hy02_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
 
 private def case1_pair_02 (n m1 m2 y01 y02 y11 y22 : Vec3) (hNo : No2PsumObs n m1 m2)
     (hy01_mem : y01 ∈ candYmax n m1 m2) (hy02_mem : y02 ∈ candYmax n m1 m2)
@@ -3567,22 +3582,22 @@ private def case1_pair_02 (n m1 m2 y01 y02 y11 y22 : Vec3) (hNo : No2PsumObs n m
     (h_11 : candYij n m1 m2 1 1 = some y11) (h_22 : candYij n m1 m2 2 2 = some y22)
     (h_01 : candYij n m1 m2 0 1 = some y01) (h_02 : candYij n m1 m2 0 2 = some y02) : False := by
   have hp02_2gt : p2 y02 ≥ p2 m1 + 1 := by
-    have := (lin_mul_sum_lt_zero ha hb hq1_lt).resolve_left (by omega : ¬ p1 m1 - p1 y02 < 0); omega
+    have := (lin_mul_sum_lt_zero ha hb hq1_lt).resolve_left (by lia : ¬ p1 m1 - p1 y02 < 0); lia
   have ha1_or_c1 : a = 1 ∨ c = 1 := by
     by_cases ha2 : a ≥ 2
     · by_cases hc2 : c ≥ 2
       · exfalso
         have h1 : 1 * c ≤ (c - 1) * a := by
-          have : c ≤ (c - 1) * 2 := by omega
-          have hm : (c - 1) * 2 ≤ (c - 1) * a := Int.mul_le_mul_of_nonneg_left ha2 (by omega)
-          omega
-        have h2 : p3 m1 - p3 y02 = 1 - c := by omega
-        have h3 : p1 m1 - p1 y02 = 1 := by omega
+          have : c ≤ (c - 1) * 2 := by lia
+          have hm : (c - 1) * 2 ≤ (c - 1) * a := Int.mul_le_mul_of_nonneg_left ha2 (by lia)
+          lia
+        have h2 : p3 m1 - p3 y02 = 1 - c := by lia
+        have h3 : p1 m1 - p1 y02 = 1 := by lia
         rw [h2, h3, Int.one_mul] at hq1_pos
-        have h4 : (1 - c) * a = -((c - 1) * a) := by rw [← Int.neg_mul]; congr 1; omega
-        omega
-      · exact Or.inr (by omega)
-    · exact Or.inl (by omega)
+        have h4 : (1 - c) * a = -((c - 1) * a) := by rw [← Int.neg_mul]; congr 1; lia
+        lia
+      · exact Or.inr (by lia)
+    · exact Or.inl (by lia)
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hij2
   rcases hij2 with rfl | rfl | rfl | rfl | rfl
   · have ⟨hz2a, hz2b, hz2c⟩ := hz2_00 rfl
@@ -3594,49 +3609,49 @@ private def case1_pair_02 (n m1 m2 y01 y02 y11 y22 : Vec3) (hNo : No2PsumObs n m
     rw [heq] at hq2_pos hq2_neg
     by_cases ha1 : a = 1
     · have hp02_2m2p : p2 y02 ≥ p2 m2 + 1 := by
-        have h1b : (p1 m1 - p1 y02) * b = b := by rw [show p1 m1 - p1 y02 = 1 by omega, Int.one_mul]
-        rw [ha1, Int.mul_one, h1b] at hq1_lt; omega
+        have h1b : (p1 m1 - p1 y02) * b = b := by rw [show p1 m1 - p1 y02 = 1 by lia, Int.one_mul]
+        rw [ha1, Int.mul_one, h1b] at hq1_lt; lia
       by_cases hp11_le : p1 y11 ≤ p1 m2
       · have hp11_1eq : p1 y11 = p1 m2 := by
-          have := hp11_1_lb (p1 m2) (by omega) (by omega); omega
-        have h1c : (p1 m1 - p1 y11) * c = c := by rw [show p1 m1 - p1 y11 = 1 by omega, Int.one_mul]
-        have hp11_3gt : p3 y11 ≥ p3 m2 + 1 := by rw [ha1, Int.mul_one, h1c] at hq2_neg; omega
+          have := hp11_1_lb (p1 m2) (by lia) (by lia); lia
+        have h1c : (p1 m1 - p1 y11) * c = c := by rw [show p1 m1 - p1 y11 = 1 by lia, Int.one_mul]
+        have hp11_3gt : p3 y11 ≥ p3 m2 + 1 := by rw [ha1, Int.mul_one, h1c] at hq2_neg; lia
         exact no2Psum_elim n m1 m2 m2 m2 y01 y02 hNo (by simp) (by simp) hy01_mem hy02_mem
-          (by omega) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
       · have hp11_eq : p1 y11 = p1 m1 := by
           apply Classical.byContradiction; intro hne
-          have hle : (p1 m1 - p1 y11) * b ≤ (-1) * b := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-          have h2eq : (p2 m1 - p2 y11) * a = 1 := by rw [show p2 m1 - p2 y11 = 1 by omega, ha1, Int.one_mul]
-          omega
+          have hle : (p1 m1 - p1 y11) * b ≤ (-1) * b := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+          have h2eq : (p2 m1 - p2 y11) * a = 1 := by rw [show p2 m1 - p2 y11 = 1 by lia, ha1, Int.one_mul]
+          lia
         have hp11_3gt : p3 y11 ≥ p3 m1 + 1 := by
-          rw [show p1 m1 - p1 y11 = 0 by omega, Int.zero_mul, ha1, Int.mul_one] at hq2_neg
-          omega
+          rw [show p1 m1 - p1 y11 = 0 by lia, Int.zero_mul, ha1, Int.mul_one] at hq2_neg
+          lia
         exact no2Psum_elim n m1 m2 m1 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem
-          (by omega) (by omega) (by omega)
-    · have ha2 : a ≥ 2 := by omega
-      have hc1 : c = 1 := by omega
+          (by lia) (by lia) (by lia)
+    · have ha2 : a ≥ 2 := by lia
+      have hc1 : c = 1 := by lia
       by_cases hp11_3_le : p3 y11 ≤ p3 m1
       · have hp11_1gt : p1 y11 ≥ p1 m1 + 1 := by
-          have := (lin_mul_sum_lt_zero ha hc hq2_neg).resolve_right (by omega : ¬ p3 m1 - p3 y11 < 0); omega
+          have := (lin_mul_sum_lt_zero ha hc hq2_neg).resolve_right (by lia : ¬ p3 m1 - p3 y11 < 0); lia
         have hp11_3_eq : p3 y11 = p3 m1 := by
           apply Classical.byContradiction; intro hne
-          have hp3_1 : p3 m1 - p3 y11 = 1 := by omega
+          have hp3_1 : p3 m1 - p3 y11 = 1 := by lia
           have h1c : (p1 m1 - p1 y11) * c = p1 m1 - p1 y11 := by rw [hc1, Int.mul_one]
           have h1a : (p3 m1 - p3 y11) * a = a := by rw [hp3_1, Int.one_mul]
-          have hp1_gt : p1 y11 ≥ p1 m1 + a + 1 := by omega
+          have hp1_gt : p1 y11 ≥ p1 m1 + a + 1 := by lia
           have h2b : (p1 m1 - p1 y11) * b ≤ (-a - 1) * 1 := by
             have hneg1 : (p1 m1 - p1 y11) * b ≤ (-a - 1) * b :=
-              Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+              Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
             have hneg2 : (a + 1) * 1 ≤ (a + 1) * b :=
-              Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
-            have h1 : (-a - 1) * b = -((a + 1) * b) := by rw [← Int.neg_mul]; congr 1; omega
-            omega
-          have h12 : (p2 m1 - p2 y11) * a = a := by rw [show p2 m1 - p2 y11 = 1 by omega, Int.one_mul]
-          omega
+              Int.mul_le_mul_of_nonneg_left (by lia) (by lia)
+            have h1 : (-a - 1) * b = -((a + 1) * b) := by rw [← Int.neg_mul]; congr 1; lia
+            lia
+          have h12 : (p2 m1 - p2 y11) * a = a := by rw [show p2 m1 - p2 y11 = 1 by lia, Int.one_mul]
+          lia
         exact no2Psum_elim n m1 m2 m1 m1 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem
-          (by omega) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
       · exact no2Psum_elim n m1 m2 m1 m2 y01 y02 hNo (by simp) (by simp) hy01_mem hy02_mem
-          (by omega) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
   · have heq := hz2_eq y22 (by simp) h_22
     rw [heq] at hq2_pos hq2_neg
     exact case1_obs_22_quad_contra n m1 m2 y02 y11 y22 hNo hy02_mem hy11_mem
@@ -3646,24 +3661,24 @@ private def case1_pair_02 (n m1 m2 y01 y02 y11 y22 : Vec3) (hNo : No2PsumObs n m
   · have heq := hz2_eq y01 (by simp) h_01
     rw [heq] at hq2_pos hq2_neg
     have h01_3 : p3 y01 ≥ p3 m1 + 1 := by
-      have := (lin_mul_sum_lt_zero ha hc hq2_neg).resolve_left (by omega : ¬ p1 m1 - p1 y01 < 0); omega
+      have := (lin_mul_sum_lt_zero ha hc hq2_neg).resolve_left (by lia : ¬ p1 m1 - p1 y01 < 0); lia
     by_cases ha2 : a ≥ 2
     · exact no2Psum_elim n m1 m2 m1 m2 y01 y02 hNo (by simp) (by simp) hy01_mem hy02_mem
-        (by omega) (by omega) (by omega)
-    · have ha1 : a = 1 := by omega
+        (by lia) (by lia) (by lia)
+    · have ha1 : a = 1 := by lia
       have h01_3b : p3 y01 ≥ p3 m2 + 1 := by
-        have h1c : (p1 m1 - p1 y01) * c = c := by rw [show p1 m1 - p1 y01 = 1 by omega, Int.one_mul]
-        rw [ha1, Int.mul_one, h1c] at hq2_neg; omega
+        have h1c : (p1 m1 - p1 y01) * c = c := by rw [show p1 m1 - p1 y01 = 1 by lia, Int.one_mul]
+        rw [ha1, Int.mul_one, h1c] at hq2_neg; lia
       have hp02_2m2 : p2 y02 ≥ p2 m2 + 1 := by
-        have h1b : (p1 m1 - p1 y02) * b = b := by rw [show p1 m1 - p1 y02 = 1 by omega, Int.one_mul]
-        rw [ha1, Int.mul_one, h1b] at hq1_lt; omega
+        have h1b : (p1 m1 - p1 y02) * b = b := by rw [show p1 m1 - p1 y02 = 1 by lia, Int.one_mul]
+        rw [ha1, Int.mul_one, h1b] at hq1_lt; lia
       exact no2Psum_elim n m1 m2 m2 m2 y01 y02 hNo (by simp) (by simp) hy01_mem hy02_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
   · have heq := hz2_eq y02 (by simp) h_02
     rw [heq] at hq2_neg
-    have hp02_2 : p2 y02 ≥ p2 m2 - 1 := hp02_2_lb (p2 m2 - 1) (by omega) (by omega)
-    have hp02_2gt : p3 m2 ≥ p2 m2 + 1 → p2 y02 ≥ p2 m2 := fun _ => hp02_2_lb (p2 m2) (by omega) (by omega)
-    exact case1_obs_02_contra n m1 m2 y02 hNo hy02_mem a c ha hc ha_eq hc_eq (by omega) hm1_23 hm2_23
+    have hp02_2 : p2 y02 ≥ p2 m2 - 1 := hp02_2_lb (p2 m2 - 1) (by lia) (by lia)
+    have hp02_2gt : p3 m2 ≥ p2 m2 + 1 → p2 y02 ≥ p2 m2 := fun _ => hp02_2_lb (p2 m2) (by lia) (by lia)
+    exact case1_obs_02_contra n m1 m2 y02 hNo hy02_mem a c ha hc ha_eq hc_eq (by lia) hm1_23 hm2_23
       hp02_1 hp02_2 hp02_2gt hp02_3 (Int.le_of_lt hq2_neg)
 
 private def candYij_isSome (n m1 m2 : Vec3) (i j : Nat)
@@ -3688,7 +3703,7 @@ private def case1_dot_split (d1 d2 d3 lam mu a b c : Int) :
   have t2 : d1 * (mu * c) = mu * (d1 * c) := by rw [← Int.mul_assoc, Int.mul_comm d1 mu, Int.mul_assoc]
   have t3 : d2 * (lam * a) = lam * (d2 * a) := by rw [← Int.mul_assoc, Int.mul_comm d2 lam, Int.mul_assoc]
   have t4 : d3 * (mu * a) = mu * (d3 * a) := by rw [← Int.mul_assoc, Int.mul_comm d3 mu, Int.mul_assoc]
-  omega
+  lia
 
 private def case1_m2_q_eq (a b c d1 d2 d3 : Int) (ha : a = p1 m1 - p1 m2) (hb : b = p2 m2 - p2 m1)
     (hc : c = p3 m2 - p3 m1) :
@@ -3697,17 +3712,17 @@ private def case1_m2_q_eq (a b c d1 d2 d3 : Int) (ha : a = p1 m1 - p1 m2) (hb : 
   subst ha hb hc
   constructor
   · have e1 : (p1 m2 - d1) * (p2 m2 - p2 m1) = (p1 m1 - d1) * (p2 m2 - p2 m1) - (p1 m1 - p1 m2) * (p2 m2 - p2 m1) := by
-      rw [show p1 m2 - d1 = (p1 m1 - d1) - (p1 m1 - p1 m2) by omega, Int.sub_mul]
+      rw [show p1 m2 - d1 = (p1 m1 - d1) - (p1 m1 - p1 m2) by lia, Int.sub_mul]
     have e2 : (p2 m2 - d2) * (p1 m1 - p1 m2) = (p2 m1 - d2) * (p1 m1 - p1 m2) + (p2 m2 - p2 m1) * (p1 m1 - p1 m2) := by
-      rw [show p2 m2 - d2 = (p2 m1 - d2) + (p2 m2 - p2 m1) by omega, Int.add_mul]
+      rw [show p2 m2 - d2 = (p2 m1 - d2) + (p2 m2 - p2 m1) by lia, Int.add_mul]
     have e3 : (p1 m1 - p1 m2) * (p2 m2 - p2 m1) = (p2 m2 - p2 m1) * (p1 m1 - p1 m2) := Int.mul_comm _ _
-    omega
+    lia
   · have e1 : (p1 m2 - d1) * (p3 m2 - p3 m1) = (p1 m1 - d1) * (p3 m2 - p3 m1) - (p1 m1 - p1 m2) * (p3 m2 - p3 m1) := by
-      rw [show p1 m2 - d1 = (p1 m1 - d1) - (p1 m1 - p1 m2) by omega, Int.sub_mul]
+      rw [show p1 m2 - d1 = (p1 m1 - d1) - (p1 m1 - p1 m2) by lia, Int.sub_mul]
     have e2 : (p3 m2 - d3) * (p1 m1 - p1 m2) = (p3 m1 - d3) * (p1 m1 - p1 m2) + (p3 m2 - p3 m1) * (p1 m1 - p1 m2) := by
-      rw [show p3 m2 - d3 = (p3 m1 - d3) + (p3 m2 - p3 m1) by omega, Int.add_mul]
+      rw [show p3 m2 - d3 = (p3 m1 - d3) + (p3 m2 - p3 m1) by lia, Int.add_mul]
     have e3 : (p1 m1 - p1 m2) * (p3 m2 - p3 m1) = (p3 m2 - p3 m1) * (p1 m1 - p1 m2) := Int.mul_comm _ _
-    omega
+    lia
 
 private def case1_obs01' (n m1 m2 y01 : Vec3) (hNo : No2PsumObs n m1 m2)
     (hy01_mem : y01 ∈ candYmax n m1 m2)
@@ -3718,26 +3733,26 @@ private def case1_obs01' (n m1 m2 y01 : Vec3) (hNo : No2PsumObs n m1 m2)
     (hq_le : (p1 m1 - p1 y01) * b + (p2 m1 - p2 y01) * a ≤ 0) : False := by
   have ha2 : a ≥ 2 := by
     apply Classical.byContradiction; intro h
-    have ha1 : a = 1 := by omega
-    have h1 : p1 m1 - p1 y01 = 1 := by omega
-    have h2 : p2 m1 - p2 y01 = 1 - b := by omega
+    have ha1 : a = 1 := by lia
+    have h1 : p1 m1 - p1 y01 = 1 := by lia
+    have h2 : p2 m1 - p2 y01 = 1 - b := by lia
     rw [h1, h2, Int.one_mul, ha1, Int.mul_one] at hq_le
-    omega
+    lia
   have hb2 : b ≥ 2 := by
     apply Classical.byContradiction; intro h
-    have hb1 : b = 1 := by omega
-    have h1 : p1 m1 - p1 y01 = 1 := by omega
-    have h2 : p2 m1 - p2 y01 = 0 := by omega
+    have hb1 : b = 1 := by lia
+    have h1 : p1 m1 - p1 y01 = 1 := by lia
+    have h2 : p2 m1 - p2 y01 = 0 := by lia
     rw [h1, h2, hb1, Int.one_mul, Int.zero_mul] at hq_le
-    omega
+    lia
   have hp01_3ge : 2 * p3 y01 ≥ p3 m1 + p3 m2 := by
     by_cases hc1 : c = 1
-    · have : n.c3 ≥ p3 m2 - p2 m2 + 1 := by omega
-      omega
-    · have : p3 y01 ≥ p3 m2 - 1 := by omega
-      omega
+    · have : n.c3 ≥ p3 m2 - p2 m2 + 1 := by lia
+      lia
+    · have : p3 y01 ≥ p3 m2 - 1 := by lia
+      lia
   exact no2Psum_elim n m1 m2 m1 m2 y01 y01 hNo (by simp) (by simp) hy01_mem hy01_mem
-    (by omega) (by omega) (by omega)
+    (by lia) (by lia) (by lia)
 
 private def case1_obs11' (n m1 m2 y01 y11 : Vec3) (hNo : No2PsumObs n m1 m2)
     (hy01_mem : y01 ∈ candYmax n m1 m2) (hy11_mem : y11 ∈ candYmax n m1 m2)
@@ -3749,23 +3764,23 @@ private def case1_obs11' (n m1 m2 y01 y11 : Vec3) (hNo : No2PsumObs n m1 m2)
     (hq_lt : (p1 m1 - p1 y11) * b + (p2 m1 - p2 y11) * a < 0)
     (hq_pos : (p1 m1 - p1 y11) * c + (p3 m1 - p3 y11) * a > 0) : False := by
   have hp11_1gt : p1 y11 ≥ p1 m1 + 1 := by
-    have := (lin_mul_sum_lt_zero ha hb hq_lt).resolve_right (by omega : ¬ p2 m1 - p2 y11 < 0); omega
+    have := (lin_mul_sum_lt_zero ha hb hq_lt).resolve_right (by lia : ¬ p2 m1 - p2 y11 < 0); lia
   have hp11_3lt : p3 y11 ≤ p3 m1 - 1 := by
     apply Classical.byContradiction; intro hge
-    have hm1 : (p1 m1 - p1 y11) * c ≤ (-1) * c := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    have hm2 : (p3 m1 - p3 y11) * a ≤ 0 * a := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    omega
-  have hp11_3eq : p3 y11 = p3 m1 - 1 := by omega
+    have hm1 : (p1 m1 - p1 y11) * c ≤ (-1) * c := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+    have hm2 : (p3 m1 - p3 y11) * a ≤ 0 * a := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+    lia
+  have hp11_3eq : p3 y11 = p3 m1 - 1 := by lia
   have hb_gt_c : b ≥ c + 1 := by
     apply Classical.byContradiction; intro hle
-    have : (p1 y11 - p1 m1) * b ≤ (p1 y11 - p1 m1) * c := Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
-    have n1 : (p1 m1 - p1 y11) * b = -((p1 y11 - p1 m1) * b) := by rw [← Int.neg_mul]; congr 1; omega
-    have n2 : (p1 m1 - p1 y11) * c = -((p1 y11 - p1 m1) * c) := by rw [← Int.neg_mul]; congr 1; omega
-    have hj : (p2 m1 - p2 y11) * a = a := by rw [show p2 m1 - p2 y11 = 1 by omega, Int.one_mul]
-    have hk : (p3 m1 - p3 y11) * a = a := by rw [show p3 m1 - p3 y11 = 1 by omega, Int.one_mul]
-    omega
+    have : (p1 y11 - p1 m1) * b ≤ (p1 y11 - p1 m1) * c := Int.mul_le_mul_of_nonneg_left (by lia) (by lia)
+    have n1 : (p1 m1 - p1 y11) * b = -((p1 y11 - p1 m1) * b) := by rw [← Int.neg_mul]; congr 1; lia
+    have n2 : (p1 m1 - p1 y11) * c = -((p1 y11 - p1 m1) * c) := by rw [← Int.neg_mul]; congr 1; lia
+    have hj : (p2 m1 - p2 y11) * a = a := by rw [show p2 m1 - p2 y11 = 1 by lia, Int.one_mul]
+    have hk : (p3 m1 - p3 y11) * a = a := by rw [show p3 m1 - p3 y11 = 1 by lia, Int.one_mul]
+    lia
   exact no2Psum_elim n m1 m2 m1 m1 y01 y11 hNo (by simp) (by simp) hy01_mem hy11_mem
-    (by omega) (by omega) (by omega)
+    (by lia) (by lia) (by lia)
 
 private def case1_pair_22 (n m1 m2 y01 y02 y11 y22 : Vec3) (hNo : No2PsumObs n m1 m2)
     (hy01_mem : y01 ∈ candYmax n m1 m2) (hy02_mem : y02 ∈ candYmax n m1 m2)
@@ -3798,189 +3813,189 @@ private def case1_pair_22 (n m1 m2 y01 y02 y11 y22 : Vec3) (hNo : No2PsumObs n m
   have hp22_case : (p2 y22 = p2 m1 - 1 ∧ p1 y22 ≥ p1 m1 + 1 ∧ b ≥ c + 1) ∨
                    (p2 y22 ≥ p2 m1 ∧ p2 y02 ≥ p2 m1 + 1 ∧ p1 y22 ≥ p1 m1) := by
     by_cases hle : p2 y22 ≤ p2 m1 - 1
-    · have hp2eq : p2 y22 = p2 m1 - 1 := by omega
+    · have hp2eq : p2 y22 = p2 m1 - 1 := by lia
       have hp1gt : p1 y22 ≥ p1 m1 + 1 := by
-        have := (lin_mul_sum_lt_zero ha hb hq1_lt).resolve_right (by omega : ¬ p2 m1 - p2 y22 < 0); omega
+        have := (lin_mul_sum_lt_zero ha hb hq1_lt).resolve_right (by lia : ¬ p2 m1 - p2 y22 < 0); lia
       have hbc : b ≥ c + 1 := by
         apply Classical.byContradiction; intro hle2
-        have h1 : (p1 y22 - p1 m1) * b ≤ (p1 y22 - p1 m1) * c := Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
-        have n1 : (p1 m1 - p1 y22) * b = -((p1 y22 - p1 m1) * b) := by rw [← Int.neg_mul]; congr 1; omega
-        have n2 : (p1 m1 - p1 y22) * c = -((p1 y22 - p1 m1) * c) := by rw [← Int.neg_mul]; congr 1; omega
-        rw [show p2 m1 - p2 y22 = 1 by omega, Int.one_mul] at hq1_lt
-        rw [show p3 m1 - p3 y22 = 1 by omega, Int.one_mul] at hq1_pos
-        omega
+        have h1 : (p1 y22 - p1 m1) * b ≤ (p1 y22 - p1 m1) * c := Int.mul_le_mul_of_nonneg_left (by lia) (by lia)
+        have n1 : (p1 m1 - p1 y22) * b = -((p1 y22 - p1 m1) * b) := by rw [← Int.neg_mul]; congr 1; lia
+        have n2 : (p1 m1 - p1 y22) * c = -((p1 y22 - p1 m1) * c) := by rw [← Int.neg_mul]; congr 1; lia
+        rw [show p2 m1 - p2 y22 = 1 by lia, Int.one_mul] at hq1_lt
+        rw [show p3 m1 - p3 y22 = 1 by lia, Int.one_mul] at hq1_pos
+        lia
       exact Or.inl ⟨hp2eq, hp1gt, hbc⟩
-    · have hp2ge : p2 y22 ≥ p2 m1 := by omega
-      have hp02_ge : p2 y02 ≥ p2 m1 + 1 := hp02_2_lb (p2 m1 + 1) (by omega) (by omega)
-      have hp1ge : p1 y22 ≥ p1 m1 := hp22_1_lb (p1 m1) (by omega) (by omega)
+    · have hp2ge : p2 y22 ≥ p2 m1 := by lia
+      have hp02_ge : p2 y02 ≥ p2 m1 + 1 := hp02_2_lb (p2 m1 + 1) (by lia) (by lia)
+      have hp1ge : p1 y22 ≥ p1 m1 := hp22_1_lb (p1 m1) (by lia) (by lia)
       exact Or.inr ⟨hp2ge, hp02_ge, hp1ge⟩
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hij2
   rcases hij2 with rfl | rfl | rfl | rfl | rfl
   · have ⟨hz2a, hz2b, hz2c⟩ := hz2_00 rfl
     have hz2_3gt : p3 z2 ≥ p3 m2 + 1 := by
-      have := (lin_mul_ge_a_le_zero ha hc (Int.le_of_lt hq2_neg)).2 (by omega : p1 m1 - p1 z2 > a); omega
+      have := (lin_mul_ge_a_le_zero ha hc (Int.le_of_lt hq2_neg)).2 (by lia : p1 m1 - p1 z2 > a); lia
     rcases hp22_case with ⟨hp2eq, hp1gt, hbc⟩ | ⟨hp2ge, hp02_ge, hp1ge⟩
     · have ha2 : a ≥ 2 := by
-        apply Classical.byContradiction; intro hle; have ha1 : a = 1 := by omega
+        apply Classical.byContradiction; intro hle; have ha1 : a = 1 := by lia
         rw [ha1, Int.mul_one] at hq1_pos
-        have : (p1 m1 - p1 y22) * c ≤ (-1) * c := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-        omega
-      have hp02_ge : p2 y02 ≥ p2 m1 + 1 := hp02_2_lb (p2 m1 + 1) (by omega) (by omega)
+        have : (p1 m1 - p1 y22) * c ≤ (-1) * c := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+        lia
+      have hp02_ge : p2 y02 ≥ p2 m1 + 1 := hp02_2_lb (p2 m1 + 1) (by lia) (by lia)
       exact no2Psum_elim n m1 m2 m1 m2 y01 y02 hNo (by simp) (by simp) hy01_mem hy02_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
     · by_cases ha1 : a = 1
       · have hp2gt : p2 y22 ≥ p2 m1 + 1 := by
           apply Classical.byContradiction; intro hle
-          have hp2eq' : p2 y22 = p2 m1 := by omega
+          have hp2eq' : p2 y22 = p2 m1 := by lia
           rw [hp2eq'] at hq1_lt
           have hp1gt' : p1 y22 ≥ p1 m1 + 1 := by
             apply Classical.byContradiction; intro hle2
-            have : (p1 m1 - p1 y22) * b ≥ 0 := Int.mul_nonneg (by omega) (by omega)
-            omega
+            have : (p1 m1 - p1 y22) * b ≥ 0 := Int.mul_nonneg (by lia) (by lia)
+            lia
           rw [ha1, Int.mul_one] at hq1_pos
-          have : (p1 m1 - p1 y22) * c ≤ (-1) * c := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-          omega
+          have : (p1 m1 - p1 y22) * c ≤ (-1) * c := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+          lia
         by_cases hy01_3 : p3 y01 ≥ p3 m2 + 1
         · exact no2Psum_elim n m1 m2 m1 m2 y01 y22 hNo (by simp) (by simp) hy01_mem hy22_mem
-            (by omega) (by omega) (by omega)
+            (by lia) (by lia) (by lia)
         · have hz2_3_ge : p3 z2 ≥ p3 m2 + c + 1 := by
             rw [ha1, Int.mul_one] at hq2_neg
-            have h2c : (p1 m1 - p1 z2) * c = 2 * c := by rw [show p1 m1 - p1 z2 = 2 by omega]
-            omega
+            have h2c : (p1 m1 - p1 z2) * c = 2 * c := by rw [show p1 m1 - p1 z2 = 2 by lia]
+            lia
           have hz2_2_le : p2 z2 ≤ p2 m2 + b - 1 := by
             rw [ha1, Int.mul_one] at hq2_pos
-            have h2b : (p1 m1 - p1 z2) * b = 2 * b := by rw [show p1 m1 - p1 z2 = 2 by omega]
-            omega
-          have hz2_2_ge : p2 z2 ≥ p2 m2 + c := by omega
-          have hbc' : b ≤ c + 1 := by omega
+            have h2b : (p1 m1 - p1 z2) * b = 2 * b := by rw [show p1 m1 - p1 z2 = 2 by lia]
+            lia
+          have hz2_2_ge : p2 z2 ≥ p2 m2 + c := by lia
+          have hbc' : b ≤ c + 1 := by lia
           exact no2Psum_elim n m1 m2 m2 m2 z2 y22 hNo (by simp) (by simp) hz2_mem hy22_mem
-            (by omega) (by omega) (by omega)
-      · have ha2 : a ≥ 2 := by omega
+            (by lia) (by lia) (by lia)
+      · have ha2 : a ≥ 2 := by lia
         by_cases hy01_3 : p3 y01 ≥ p3 m1 + 1
         · exact no2Psum_elim n m1 m2 m1 m2 y01 y02 hNo (by simp) (by simp) hy01_mem hy02_mem
-            (by omega) (by omega) (by omega)
-        · have hb1 : b = 1 := by omega
-          have hz2_2_ge : p2 z2 ≥ p2 m2 + c := by omega
+            (by lia) (by lia) (by lia)
+        · have hb1 : b = 1 := by lia
+          have hz2_2_ge : p2 z2 ≥ p2 m2 + c := by lia
           have hz2_2_le : p2 z2 ≤ p2 m1 + 1 := by
             apply Classical.byContradiction; intro hgt
-            have : (p2 m1 - p2 z2) * a ≤ (-2) * a := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+            have : (p2 m1 - p2 z2) * a ≤ (-2) * a := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
             rw [hb1, Int.mul_one] at hq2_pos
-            omega
-          omega
+            lia
+          lia
   · have heq := hz2_eq y11 (by simp) h_11
     rw [heq] at hq2_pos hq2_neg
     rcases hp22_case with ⟨hp2eq, _, _⟩ | ⟨hp2ge, hp02_ge, hp1ge⟩
-    · have hp11_ge : p1 y11 ≥ p1 y22 := hp11_1_lb (p1 y22) hp22_1_le_n1 (by omega)
-      have hm1 : (p1 m1 - p1 y11) * b ≤ (p1 m1 - p1 y22) * b := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-      rw [show p2 m1 - p2 y22 = 1 by omega, Int.one_mul] at hq1_lt
-      rw [show p2 m1 - p2 y11 = 1 by omega, Int.one_mul] at hq2_pos
-      omega
-    · have hp11_le_22 : p1 y11 ≤ p1 y22 := hp22_1_lb (p1 y11) hp11_1_le_n1 (by omega)
+    · have hp11_ge : p1 y11 ≥ p1 y22 := hp11_1_lb (p1 y22) hp22_1_le_n1 (by lia)
+      have hm1 : (p1 m1 - p1 y11) * b ≤ (p1 m1 - p1 y22) * b := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+      rw [show p2 m1 - p2 y22 = 1 by lia, Int.one_mul] at hq1_lt
+      rw [show p2 m1 - p2 y11 = 1 by lia, Int.one_mul] at hq2_pos
+      lia
+    · have hp11_le_22 : p1 y11 ≤ p1 y22 := hp22_1_lb (p1 y11) hp11_1_le_n1 (by lia)
       rcases try_no2Psum n m1 m2 m1 m1 y11 y22 hNo (by simp) (by simp) hy11_mem hy22_mem with h1 | h2 | h3
-      · have hp11_le : p1 y11 ≤ p1 m1 - 1 := by omega
+      · have hp11_le : p1 y11 ≤ p1 m1 - 1 := by lia
         have hy01_3 : p3 y01 ≥ p3 m1 + 2 := by
-          have : (p1 m1 - p1 y11) * c ≥ 0 := Int.mul_nonneg (by omega) (by omega)
+          have : (p1 m1 - p1 y11) * c ≥ 0 := Int.mul_nonneg (by lia) (by lia)
           have hp11_3gt : p3 y11 ≥ p3 m1 + 1 := by
             apply Classical.byContradiction; intro hle
-            have : (p3 m1 - p3 y11) * a ≥ 0 := Int.mul_nonneg (by omega) (by omega)
-            omega
-          omega
+            have : (p3 m1 - p3 y11) * a ≥ 0 := Int.mul_nonneg (by lia) (by lia)
+            lia
+          lia
         by_cases ha2 : a ≥ 2
         · exact no2Psum_elim n m1 m2 m1 m2 y01 y02 hNo (by simp) (by simp) hy01_mem hy02_mem
-            (by omega) (by omega) (by omega)
-        · have ha1 : a = 1 := by omega
+            (by lia) (by lia) (by lia)
+        · have ha1 : a = 1 := by lia
           have hy01_3b : p3 y01 ≥ p3 m2 + 2 := by
             have h1c : (p1 m1 - p1 y11) * c ≥ c := by
-              have := Int.mul_le_mul_of_nonneg_right (by omega : (1 : Int) ≤ p1 m1 - p1 y11) (by omega : (0 : Int) ≤ c)
+              have := Int.mul_le_mul_of_nonneg_right (by lia : (1 : Int) ≤ p1 m1 - p1 y11) (by lia : (0 : Int) ≤ c)
               rw [Int.one_mul] at this; exact this
             rw [ha1, Int.mul_one] at hq2_neg
-            have : p3 y11 ≥ p3 m1 + c + 1 := by omega
-            omega
+            have : p3 y11 ≥ p3 m1 + c + 1 := by lia
+            lia
           have hp2gt : p2 y22 ≥ p2 m1 + 1 := by
-            apply Classical.byContradiction; intro hle; have hp2eq' : p2 y22 = p2 m1 := by omega
+            apply Classical.byContradiction; intro hle; have hp2eq' : p2 y22 = p2 m1 := by lia
             rw [hp2eq'] at hq1_lt
             have hp1_gt : p1 y22 ≥ p1 m1 + 1 := by
               apply Classical.byContradiction; intro hle2
-              have : (p1 m1 - p1 y22) * b ≥ 0 := Int.mul_nonneg (by omega) (by omega)
-              omega
+              have : (p1 m1 - p1 y22) * b ≥ 0 := Int.mul_nonneg (by lia) (by lia)
+              lia
             rw [ha1, Int.mul_one] at hq1_pos
-            have : (p1 m1 - p1 y22) * c ≤ (-1) * c := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-            omega
+            have : (p1 m1 - p1 y22) * c ≤ (-1) * c := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+            lia
           exact no2Psum_elim n m1 m2 m1 m2 y01 y22 hNo (by simp) (by simp) hy01_mem hy22_mem
-            (by omega) (by omega) (by omega)
-      · have hp22_eq : p2 y22 = p2 m1 := by omega
+            (by lia) (by lia) (by lia)
+      · have hp22_eq : p2 y22 = p2 m1 := by lia
         rw [hp22_eq] at hq1_lt
         have hp1_22gt : p1 y22 ≥ p1 m1 + 1 := by
-          apply Classical.byContradiction; intro hle; have : (p1 m1 - p1 y22) * b ≥ 0 := Int.mul_nonneg (by omega) (by omega); omega
+          apply Classical.byContradiction; intro hle; have : (p1 m1 - p1 y22) * b ≥ 0 := Int.mul_nonneg (by lia) (by lia); lia
         have ha2 : a ≥ 2 := by
-          apply Classical.byContradiction; intro hle; have ha1 : a = 1 := by omega
+          apply Classical.byContradiction; intro hle; have ha1 : a = 1 := by lia
           rw [ha1, Int.mul_one] at hq1_pos
-          have : (p1 m1 - p1 y22) * c ≤ (-1) * c := Int.mul_le_mul_of_nonneg_right (by omega) (by omega); omega
+          have : (p1 m1 - p1 y22) * c ≤ (-1) * c := Int.mul_le_mul_of_nonneg_right (by lia) (by lia); lia
         have hm1c3 : p3 m1 - 1 = p2 m1 := by
           apply Classical.byContradiction; intro hne
-          have : p2 y22 ≥ p2 m1 + 1 := hp22_2_lb (p2 m1 + 1) (by omega) (by omega)
-          omega
+          have : p2 y22 ≥ p2 m1 + 1 := hp22_2_lb (p2 m1 + 1) (by lia) (by lia)
+          lia
         by_cases hp11_3gt : p3 y11 ≥ p3 m1 + 1
         · exact no2Psum_elim n m1 m2 m1 m2 y01 y02 hNo (by simp) (by simp) hy01_mem hy02_mem
-            (by omega) (by omega) (by omega)
+            (by lia) (by lia) (by lia)
         · have hp11_1gt : p1 y11 ≥ p1 m1 + 1 := by
-            have := (lin_mul_sum_lt_zero ha hc hq2_neg).resolve_right (by omega : ¬ p3 m1 - p3 y11 < 0); omega
+            have := (lin_mul_sum_lt_zero ha hc hq2_neg).resolve_right (by lia : ¬ p3 m1 - p3 y11 < 0); lia
           by_cases hp11_3eq : p3 y11 = p3 m1
           · exact no2Psum_elim n m1 m2 m1 m2 y01 y02 hNo (by simp) (by simp) hy01_mem hy02_mem
-              (by omega) (by omega) (by omega)
-          · have hm1 : (p1 m1 - p1 y22) * c ≤ (p1 m1 - p1 y11) * c := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+              (by lia) (by lia) (by lia)
+          · have hm1 : (p1 m1 - p1 y22) * c ≤ (p1 m1 - p1 y11) * c := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
             have ha_le : (p3 m1 - p3 y11) * a ≥ a := by
-              have t := Int.mul_le_mul_of_nonneg_right (by omega : (1 : Int) ≤ p3 m1 - p3 y11) (by omega : (0 : Int) ≤ a)
+              have t := Int.mul_le_mul_of_nonneg_right (by lia : (1 : Int) ≤ p3 m1 - p3 y11) (by lia : (0 : Int) ≤ a)
               rw [Int.one_mul] at t; exact t
-            rw [show p3 m1 - p3 y22 = 1 by omega, Int.one_mul] at hq1_pos
-            omega
-      · have hp11_3_le : p3 y11 ≤ p3 m1 := by omega
+            rw [show p3 m1 - p3 y22 = 1 by lia, Int.one_mul] at hq1_pos
+            lia
+      · have hp11_3_le : p3 y11 ≤ p3 m1 := by lia
         have hp11_1gt : p1 y11 ≥ p1 m1 + 1 := by
-          have := (lin_mul_sum_lt_zero ha hc hq2_neg).resolve_right (by omega : ¬ p3 m1 - p3 y11 < 0); omega
+          have := (lin_mul_sum_lt_zero ha hc hq2_neg).resolve_right (by lia : ¬ p3 m1 - p3 y11 < 0); lia
         have hp11_3_eq : p3 y11 = p3 m1 := by
           apply Classical.byContradiction; intro hne
-          have hm1 : (p1 m1 - p1 y22) * c ≤ (p1 m1 - p1 y11) * c := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+          have hm1 : (p1 m1 - p1 y22) * c ≤ (p1 m1 - p1 y11) * c := Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
           have ha_le : (p3 m1 - p3 y11) * a ≥ a := by
-            have t := Int.mul_le_mul_of_nonneg_right (by omega : (1 : Int) ≤ p3 m1 - p3 y11) (by omega : (0 : Int) ≤ a)
+            have t := Int.mul_le_mul_of_nonneg_right (by lia : (1 : Int) ≤ p3 m1 - p3 y11) (by lia : (0 : Int) ≤ a)
             rw [Int.one_mul] at t; exact t
-          rw [show p3 m1 - p3 y22 = 1 by omega, Int.one_mul] at hq1_pos
-          omega
+          rw [show p3 m1 - p3 y22 = 1 by lia, Int.one_mul] at hq1_pos
+          lia
         have ha2 : a ≥ 2 := by
-          apply Classical.byContradiction; intro hle; have ha1 : a = 1 := by omega
+          apply Classical.byContradiction; intro hle; have ha1 : a = 1 := by lia
           rw [ha1, Int.mul_one] at hq1_pos
-          have : (p1 m1 - p1 y22) * c ≤ (-1) * c := Int.mul_le_mul_of_nonneg_right (by omega) (by omega); omega
+          have : (p1 m1 - p1 y22) * c ≤ (-1) * c := Int.mul_le_mul_of_nonneg_right (by lia) (by lia); lia
         exact no2Psum_elim n m1 m2 m1 m2 y01 y02 hNo (by simp) (by simp) hy01_mem hy02_mem
-          (by omega) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
   · have heq := hz2_eq y22 (by simp) h_22
-    rw [heq] at hq2_pos; omega
+    rw [heq] at hq2_pos; lia
   · have heq := hz2_eq y01 (by simp) h_01
     rw [heq] at hq2_pos hq2_neg
     have h01_3 : p3 y01 ≥ p3 m1 + 1 := by
-      have := (lin_mul_sum_lt_zero ha hc hq2_neg).resolve_left (by omega : ¬ p1 m1 - p1 y01 < 0); omega
+      have := (lin_mul_sum_lt_zero ha hc hq2_neg).resolve_left (by lia : ¬ p1 m1 - p1 y01 < 0); lia
     rcases hp22_case with ⟨hp2eq, hp1gt, hbc⟩ | ⟨hp2ge, hp02_ge, hp1ge⟩
     · exact no2Psum_elim n m1 m2 m1 m1 y01 y22 hNo (by simp) (by simp) hy01_mem hy22_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
     · by_cases ha2 : a ≥ 2
       · exact no2Psum_elim n m1 m2 m1 m2 y01 y02 hNo (by simp) (by simp) hy01_mem hy02_mem
-          (by omega) (by omega) (by omega)
-      · have ha1 : a = 1 := by omega
+          (by lia) (by lia) (by lia)
+      · have ha1 : a = 1 := by lia
         have h01_3b : p3 y01 ≥ p3 m2 + 1 := by
-          have h1c : (p1 m1 - p1 y01) * c = c := by rw [show p1 m1 - p1 y01 = 1 by omega, Int.one_mul]
-          rw [ha1, Int.mul_one, h1c] at hq2_neg; omega
+          have h1c : (p1 m1 - p1 y01) * c = c := by rw [show p1 m1 - p1 y01 = 1 by lia, Int.one_mul]
+          rw [ha1, Int.mul_one, h1c] at hq2_neg; lia
         have hp2gt : p2 y22 ≥ p2 m1 + 1 := by
-          apply Classical.byContradiction; intro hle; have hp2eq' : p2 y22 = p2 m1 := by omega
+          apply Classical.byContradiction; intro hle; have hp2eq' : p2 y22 = p2 m1 := by lia
           rw [hp2eq'] at hq1_lt
           have hp1_gt : p1 y22 ≥ p1 m1 + 1 := by
-            apply Classical.byContradiction; intro hle2; have : (p1 m1 - p1 y22) * b ≥ 0 := Int.mul_nonneg (by omega) (by omega); omega
+            apply Classical.byContradiction; intro hle2; have : (p1 m1 - p1 y22) * b ≥ 0 := Int.mul_nonneg (by lia) (by lia); lia
           rw [ha1, Int.mul_one] at hq1_pos
-          have : (p1 m1 - p1 y22) * c ≤ (-1) * c := Int.mul_le_mul_of_nonneg_right (by omega) (by omega); omega
+          have : (p1 m1 - p1 y22) * c ≤ (-1) * c := Int.mul_le_mul_of_nonneg_right (by lia) (by lia); lia
         exact no2Psum_elim n m1 m2 m1 m2 y01 y22 hNo (by simp) (by simp) hy01_mem hy22_mem
-          (by omega) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
   · have heq := hz2_eq y02 (by simp) h_02
     rw [heq] at hq2_neg
-    have hp02_2 : p2 y02 ≥ p2 m2 - 1 := hp02_2_lb (p2 m2 - 1) (by omega) (by omega)
-    have hp02_2gt : p3 m2 ≥ p2 m2 + 1 → p2 y02 ≥ p2 m2 := fun _ => hp02_2_lb (p2 m2) (by omega) (by omega)
-    exact case1_obs_02_contra n m1 m2 y02 hNo hy02_mem a c ha hc ha_eq hc_eq (by omega) hm1_23 hm2_23
+    have hp02_2 : p2 y02 ≥ p2 m2 - 1 := hp02_2_lb (p2 m2 - 1) (by lia) (by lia)
+    have hp02_2gt : p3 m2 ≥ p2 m2 + 1 → p2 y02 ≥ p2 m2 := fun _ => hp02_2_lb (p2 m2) (by lia) (by lia)
+    exact case1_obs_02_contra n m1 m2 y02 hNo hy02_mem a c ha hc ha_eq hc_eq (by lia) hm1_23 hm2_23
       hp02_1 hp02_2 hp02_2gt hp02_3 (Int.le_of_lt hq2_neg)
 
 private def case1_u3_eps_of_y11_gt (n m1 m2 y01 y02 y11 y22 : Vec3)
@@ -4011,19 +4026,19 @@ private def case1_u3_eps_of_y11_gt (n m1 m2 y01 y02 y11 y22 : Vec3)
     Weighted n m1 m2 := by
   have hb1 : b = 1 := by
     apply Classical.byContradiction; intro hne
-    have : p2 y02 ≥ p2 m1 + 1 := hp02_2_lb (p2 m1 + 1) (by omega) (by omega)
-    omega
+    have : p2 y02 ≥ p2 m1 + 1 := hp02_2_lb (p2 m1 + 1) (by lia) (by lia)
+    lia
   have hp3m2_eq : p3 m2 = p2 m2 := by
     apply Classical.byContradiction; intro hne
-    have : p2 y02 ≥ p2 m1 + 1 := hp02_2_lb (p2 m1 + 1) (by omega) (by omega)
-    omega
-  have hc1 : c = 1 := by omega
-  have hp3m1_eq : p3 m1 = p2 m1 := by omega
-  have hp22_2eq : p2 y22 = p2 m1 - 1 := by omega
+    have : p2 y02 ≥ p2 m1 + 1 := hp02_2_lb (p2 m1 + 1) (by lia) (by lia)
+    lia
+  have hc1 : c = 1 := by lia
+  have hp3m1_eq : p3 m1 = p2 m1 := by lia
+  have hp22_2eq : p2 y22 = p2 m1 - 1 := by lia
   have hp22_1eq : p1 y22 = p1 y11 := by
-    have h1 : p1 y11 ≤ p1 y22 := hp22_1_lb (p1 y11) hp11_1_le_n1 (by omega)
-    have h2 : p1 y22 ≤ p1 y11 := hp11_1_lb (p1 y22) hp22_1_le_n1 (by omega)
-    omega
+    have h1 : p1 y11 ≤ p1 y22 := hp22_1_lb (p1 y11) hp11_1_le_n1 (by lia)
+    have h2 : p1 y22 ≤ p1 y11 := hp11_1_lb (p1 y22) hp22_1_le_n1 (by lia)
+    lia
   let S : List (Nat × Nat) := [(0, 0), (1, 1), (2, 2), (0, 1), (0, 2)]
   let D3 := (basisDiffs n m1 m2 S).filter (fun d => decide (¬ (d.1 = 0 ∧ d.2.1 = 0 ∧ d.2.2 > 0)))
   let L3 := D3.map (fun d => (d.1, d.2.1))
@@ -4041,15 +4056,15 @@ private def case1_u3_eps_of_y11_gt (n m1 m2 y01 y02 y11 y22 : Vec3)
     simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hm hpS
     rcases hpS with rfl | rfl | rfl | rfl | rfl
     · have ⟨hza, hzb, _⟩ := eval00 z hz
-      rcases hm with rfl | rfl <;> omega
+      rcases hm with rfl | rfl <;> lia
     · rw [h_11] at hz; rcases Option.some.inj hz with rfl
-      rcases hm with rfl | rfl <;> omega
+      rcases hm with rfl | rfl <;> lia
     · rw [h_22] at hz; rcases Option.some.inj hz with rfl
-      rcases hm with rfl | rfl <;> omega
+      rcases hm with rfl | rfl <;> lia
     · rw [h_01] at hz; rcases Option.some.inj hz with rfl
-      rcases hm with rfl | rfl <;> omega
+      rcases hm with rfl | rfl <;> lia
     · rw [h_02] at hz; rcases Option.some.inj hz with rfl
-      rcases hm with rfl | rfl <;> omega
+      rcases hm with rfl | rfl <;> lia
   · exfalso
     rcases List.mem_map.mp hq1_mem with ⟨d1, hd1, rfl⟩
     rcases List.mem_map.mp hq2_mem with ⟨d2, hd2, rfl⟩
@@ -4063,64 +4078,64 @@ private def case1_u3_eps_of_y11_gt (n m1 m2 y01 y02 y11 y22 : Vec3)
       simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hmA hpAS
       rcases hpAS with rfl | rfl | rfl | rfl | rfl
       · rfl
-      · rw [h_11] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> omega
-      · rw [h_22] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> omega
-      · rw [h_01] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> omega
-      · rw [h_02] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> omega
+      · rw [h_11] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> lia
+      · rw [h_22] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> lia
+      · rw [h_01] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> lia
+      · rw [h_02] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> lia
     subst hzA_00
     have ⟨hzAa, hzAb, hzAc⟩ := eval00 zA hzA
     have hpzA_2gt : p2 zA ≥ p2 m1 + 1 := by
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hmA
-      rcases hmA with rfl | rfl <;> omega
+      rcases hmA with rfl | rfl <;> lia
     by_cases hzA_m2 : p2 zA ≥ p2 m2 + 1
     · exact no2Psum_elim n m1 m2 m1 m2 zA y11 hNo (by simp) (by simp) hzA_mem hy11_mem
-        (by omega) (by omega) (by omega)
-    · have hzA_2eq : p2 zA = p2 m2 := by omega
+        (by lia) (by lia) (by lia)
+    · have hzA_2eq : p2 zA = p2 m2 := by lia
       have hmA_eq : mA = m1 := by
         simp only [List.mem_cons, List.not_mem_nil, or_false] at hmA
         rcases hmA with rfl | rfl
         · rfl
-        · omega
+        · lia
       subst mA
-      have hd1_1 : p1 m1 - p1 zA = a + 1 := by omega
-      have hd1_2 : p2 m1 - p2 zA = -1 := by omega
+      have hd1_1 : p1 m1 - p1 zA = a + 1 := by lia
+      have hd1_2 : p2 m1 - p2 zA = -1 := by lia
       rw [hd1_1, hd1_2] at hcr
       simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hmB hpBS
       have hp3m1_eq_u3 : p3 m1 = p2 m1 := by
         apply Classical.byContradiction; intro hne
-        have hp3m2_gt : p3 m2 - 1 ≥ p2 m1 + 1 := by omega
-        have : p2 y02 ≥ p2 m1 + 1 := hp02_2_lb (p2 m1 + 1) (by omega) (by omega)
-        omega
+        have hp3m2_gt : p3 m2 - 1 ≥ p2 m1 + 1 := by lia
+        have : p2 y02 ≥ p2 m1 + 1 := hp02_2_lb (p2 m1 + 1) (by lia) (by lia)
+        lia
       have hp11_ge_ap1 : p1 y11 ≥ p1 m1 + a + 1 := by
         rcases hpBS with rfl | rfl | rfl | rfl | rfl
         · have ⟨hzBa, _, _⟩ := eval00 zB hzB
-          rcases hmB with hmB | hmB <;> rw [hmB] at h2n <;> omega
+          rcases hmB with hmB | hmB <;> rw [hmB] at h2n <;> lia
         · rw [h_11] at hzB; rcases Option.some.inj hzB with rfl
           rcases hmB with hmB | hmB <;> rw [hmB] at h2p hcr
-          · rw [show p2 m1 - p2 y11 = 1 by omega, Int.mul_one] at hcr; omega
+          · rw [show p2 m1 - p2 y11 = 1 by lia, Int.mul_one] at hcr; lia
           · have hm : (a + 1) * (2 : Int) ≤ (a + 1) * (p2 m2 - p2 y11) :=
-              Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
-            omega
+              Int.mul_le_mul_of_nonneg_left (by lia) (by lia)
+            lia
         · rw [h_22] at hzB; rcases Option.some.inj hzB with rfl
-          have hp22_le : p2 y22 ≤ p2 m1 - 1 := by omega
-          have hp11_ge_22 : p1 y11 ≥ p1 y22 := hp11_1_lb (p1 y22) hp22_1_le_n1 (by omega)
+          have hp22_le : p2 y22 ≤ p2 m1 - 1 := by lia
+          have hp11_ge_22 : p1 y11 ≥ p1 y22 := hp11_1_lb (p1 y22) hp22_1_le_n1 (by lia)
           rcases hmB with hmB | hmB <;> rw [hmB] at h2p hcr
-          · rw [show p2 m1 - p2 y22 = 1 by omega, Int.mul_one] at hcr; omega
+          · rw [show p2 m1 - p2 y22 = 1 by lia, Int.mul_one] at hcr; lia
           · have hm : (a + 1) * (2 : Int) ≤ (a + 1) * (p2 m2 - p2 y22) :=
-              Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
-            omega
+              Int.mul_le_mul_of_nonneg_left (by lia) (by lia)
+            lia
         · rw [h_01] at hzB; rcases Option.some.inj hzB with rfl
           rcases hmB with hmB | hmB <;> rw [hmB] at h2n h2p hcr
-          · omega
-          · rw [show p2 m2 - p2 y01 = 1 by omega, Int.mul_one] at hcr; omega
+          · lia
+          · rw [show p2 m2 - p2 y01 = 1 by lia, Int.mul_one] at hcr; lia
         · rw [h_02] at hzB; rcases Option.some.inj hzB with rfl
           rcases hmB with hmB | hmB <;> rw [hmB] at h2n h2p hcr
-          · omega
+          · lia
           · have hm : (a + 1) * (1 : Int) ≤ (a + 1) * (p2 m2 - p2 y02) :=
-              Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
-            rw [Int.mul_one] at hm; omega
+              Int.mul_le_mul_of_nonneg_left (by lia) (by lia)
+            rw [Int.mul_one] at hm; lia
       exact no2Psum_elim n m1 m2 m1 m1 zA y11 hNo (by simp) (by simp) hzA_mem hy11_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
 
 private def case1_slice_11 (n m1 m2 y01 y02 y11 y22 : Vec3)
     (hdom : ∀ i ∈ [0, 1, 2], ∀ j ∈ [0, 1, 2], ∃ p ∈ [(0, 0), (1, 1), (2, 2), (0, 1), (0, 2)],
@@ -4151,28 +4166,28 @@ private def case1_slice_11 (n m1 m2 y01 y02 y11 y22 : Vec3)
     Weighted n m1 m2 := by
   have hp11_1gt : p1 y11 ≥ p1 m1 + 1 := by
     apply Classical.byContradiction; intro hle
-    have : (p1 m1 - p1 y11) * b ≥ 0 := Int.mul_nonneg (by omega) (by omega)
-    have h1a : (p2 m1 - p2 y11) * a = a := by rw [show p2 m1 - p2 y11 = 1 by omega, Int.one_mul]
-    omega
+    have : (p1 m1 - p1 y11) * b ≥ 0 := Int.mul_nonneg (by lia) (by lia)
+    have h1a : (p2 m1 - p2 y11) * a = a := by rw [show p2 m1 - p2 y11 = 1 by lia, Int.one_mul]
+    lia
   by_cases hy02_le : p2 y02 ≤ p2 m1
   · exact case1_u3_eps_of_y11_gt n m1 m2 y01 y02 y11 y22 hdom hNo hy11_mem a b c ha hb hc
       ha_eq hb_eq hc_eq hm1_1 hm1_12 hm1_23 hm1_3 hm2_12 _hm2_2 hm2_3 hm2_23
       hp01_1 hp01_2 hp01_3 hp02_1 hp02_2_lb hy02_le hp02_3
       hp11_1_lb hp11_1_le_n1 hp11_12 hp11_2 hp11_3 hp11_1gt
       hp22_1_le_n1 hp22_12 hp22_1_lb hp22_2_ge hp22_2_le hp22_3 eval00 h_11 h_22 h_01 h_02
-  · have hy02_gt : p2 y02 ≥ p2 m1 + 1 := by omega
+  · have hy02_gt : p2 y02 ≥ p2 m1 + 1 := by lia
     by_cases hy11_3ge : p3 y11 ≥ p3 m1
     · exfalso
       exact no2Psum_elim n m1 m2 m1 m1 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem
-        (by omega) (by omega) (by omega)
-    · have hy11_3eq : p3 y11 = p3 m1 - 1 := by omega
-      have hnc3_eq : n.c3 = p3 m1 - p2 m1 := by omega
+        (by lia) (by lia) (by lia)
+    · have hy11_3eq : p3 y11 = p3 m1 - 1 := by lia
+      have hnc3_eq : n.c3 = p3 m1 - p2 m1 := by lia
       by_cases hb2 : b ≥ 2
       · exfalso
         exact no2Psum_elim n m1 m2 m1 m1 y01 y11 hNo (by simp) (by simp) hy01_mem hy11_mem
-          (by omega) (by omega) (by omega)
-      · have hb1 : b = 1 := by omega
-        have hc1 : c = 1 := by omega
+          (by lia) (by lia) (by lia)
+      · have hb1 : b = 1 := by lia
+        have hc1 : c = 1 := by lia
         let S : List (Nat × Nat) := [(0, 0), (1, 1), (2, 2), (0, 1), (0, 2)]
         let D2 := (basisDiffs n m1 m2 S).filter (fun d => decide (¬ (d.1 = 0 ∧ d.2.2 = 0 ∧ d.2.1 > 0)))
         let L2 := D2.map (fun d => (d.1, d.2.2))
@@ -4190,15 +4205,15 @@ private def case1_slice_11 (n m1 m2 y01 y02 y11 y22 : Vec3)
           simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hm hpS
           rcases hpS with rfl | rfl | rfl | rfl | rfl
           · have ⟨hza, hzb, hzc⟩ := eval00 z hz
-            rcases hm with rfl | rfl <;> omega
+            rcases hm with rfl | rfl <;> lia
           · rw [h_11] at hz; rcases Option.some.inj hz with rfl
-            rcases hm with rfl | rfl <;> omega
+            rcases hm with rfl | rfl <;> lia
           · rw [h_22] at hz; rcases Option.some.inj hz with rfl
-            rcases hm with rfl | rfl <;> omega
+            rcases hm with rfl | rfl <;> lia
           · rw [h_01] at hz; rcases Option.some.inj hz with rfl
-            rcases hm with rfl | rfl <;> omega
+            rcases hm with rfl | rfl <;> lia
           · rw [h_02] at hz; rcases Option.some.inj hz with rfl
-            rcases hm with rfl | rfl <;> omega
+            rcases hm with rfl | rfl <;> lia
         · exfalso
           rcases List.mem_map.mp hq1_mem with ⟨d1, hd1, rfl⟩
           rcases List.mem_map.mp hq2_mem with ⟨d2, hd2, rfl⟩
@@ -4212,61 +4227,61 @@ private def case1_slice_11 (n m1 m2 y01 y02 y11 y22 : Vec3)
             simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hmA hpAS
             rcases hpAS with rfl | rfl | rfl | rfl | rfl
             · rfl
-            · rw [h_11] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> omega
-            · rw [h_22] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> omega
-            · rw [h_01] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> omega
-            · rw [h_02] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> omega
+            · rw [h_11] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> lia
+            · rw [h_22] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> lia
+            · rw [h_01] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> lia
+            · rw [h_02] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> lia
           subst hzA_00
           have ⟨hzAa, hzAb, hzAc⟩ := eval00 zA hzA
           have hzA_3gt : p3 zA ≥ p3 m1 + 1 := by
             simp only [List.mem_cons, List.not_mem_nil, or_false] at hmA
-            rcases hmA with rfl | rfl <;> omega
+            rcases hmA with rfl | rfl <;> lia
           by_cases hzA_m2 : p3 zA ≥ p3 m2 + 1
           · exact no2Psum_elim n m1 m2 m1 m2 zA y11 hNo (by simp) (by simp) hzA_mem hy11_mem
-              (by omega) (by omega) (by omega)
-          · have hzA_3eq : p3 zA = p3 m2 := by omega
-            have hzA_2eq : p2 zA = p2 m2 := by omega
+              (by lia) (by lia) (by lia)
+          · have hzA_3eq : p3 zA = p3 m2 := by lia
+            have hzA_2eq : p2 zA = p2 m2 := by lia
             have hmA_eq : mA = m1 := by
               simp only [List.mem_cons, List.not_mem_nil, or_false] at hmA
               rcases hmA with rfl | rfl
               · rfl
-              · omega
+              · lia
             subst mA
-            have hd1_1 : p1 m1 - p1 zA = a + 1 := by omega
-            have hd1_3 : p3 m1 - p3 zA = -1 := by omega
+            have hd1_1 : p1 m1 - p1 zA = a + 1 := by lia
+            have hd1_3 : p3 m1 - p3 zA = -1 := by lia
             rw [hd1_1, hd1_3] at hcr
             simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hmB hpBS
             rcases hpBS with rfl | rfl | rfl | rfl | rfl
             · have ⟨hzBa, _, hzBc⟩ := eval00 zB hzB
-              rcases hmB with hmB | hmB <;> rw [hmB] at h2n <;> omega
+              rcases hmB with hmB | hmB <;> rw [hmB] at h2n <;> lia
             · rw [h_11] at hzB; rcases Option.some.inj hzB with rfl
               have hp11_ge : p1 y11 ≥ p1 m1 + a + 1 := by
                 rcases hmB with hmB | hmB <;> rw [hmB] at h2p hcr
-                · rw [show p3 m1 - p3 y11 = 1 by omega, Int.mul_one] at hcr; omega
+                · rw [show p3 m1 - p3 y11 = 1 by lia, Int.mul_one] at hcr; lia
                 · have hm : (a + 1) * (2 : Int) ≤ (a + 1) * (p3 m2 - p3 y11) :=
-                    Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
-                  omega
+                    Int.mul_le_mul_of_nonneg_left (by lia) (by lia)
+                  lia
               exact no2Psum_elim n m1 m2 m1 m1 zA y11 hNo (by simp) (by simp) hzA_mem hy11_mem
-                (by omega) (by omega) (by omega)
+                (by lia) (by lia) (by lia)
             · rw [h_22] at hzB; rcases Option.some.inj hzB with rfl
               have hp22_ge : p1 y22 ≥ p1 m1 + a + 1 := by
                 rcases hmB with hmB | hmB <;> rw [hmB] at h2p hcr
-                · rw [show p3 m1 - p3 y22 = 1 by omega, Int.mul_one] at hcr; omega
+                · rw [show p3 m1 - p3 y22 = 1 by lia, Int.mul_one] at hcr; lia
                 · have hm : (a + 1) * (2 : Int) ≤ (a + 1) * (p3 m2 - p3 y22) :=
-                    Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
-                  omega
+                    Int.mul_le_mul_of_nonneg_left (by lia) (by lia)
+                  lia
               exact no2Psum_elim n m1 m2 m1 m1 zA y22 hNo (by simp) (by simp) hzA_mem hy22_mem
-                (by omega) (by omega) (by omega)
+                (by lia) (by lia) (by lia)
             · rw [h_01] at hzB; rcases Option.some.inj hzB with rfl
               rcases hmB with hmB | hmB <;> rw [hmB] at h2n h2p hcr
-              · omega
+              · lia
               · have hm : (a + 1) * (1 : Int) ≤ (a + 1) * (p3 m2 - p3 y01) :=
-                  Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
-                rw [Int.mul_one] at hm; omega
+                  Int.mul_le_mul_of_nonneg_left (by lia) (by lia)
+                rw [Int.mul_one] at hm; lia
             · rw [h_02] at hzB; rcases Option.some.inj hzB with rfl
               rcases hmB with hmB | hmB <;> rw [hmB] at h2n h2p hcr
-              · omega
-              · rw [show p3 m2 - p3 y02 = 1 by omega, Int.mul_one] at hcr; omega
+              · lia
+              · rw [show p3 m2 - p3 y02 = 1 by lia, Int.mul_one] at hcr; lia
 
 private def case1_slice_22 (n m1 m2 y01 y02 y11 y22 : Vec3)
     (hdom : ∀ i ∈ [0, 1, 2], ∀ j ∈ [0, 1, 2], ∃ p ∈ [(0, 0), (1, 1), (2, 2), (0, 1), (0, 2)],
@@ -4298,60 +4313,60 @@ private def case1_slice_22 (n m1 m2 y01 y02 y11 y22 : Vec3)
     Weighted n m1 m2 := by
   have hp22_1gt : p1 y22 ≥ p1 m1 + 1 := by
     apply Classical.byContradiction; intro hle
-    have : (p1 m1 - p1 y22) * c ≥ 0 := Int.mul_nonneg (by omega) (by omega)
-    have h1a : (p3 m1 - p3 y22) * a = a := by rw [show p3 m1 - p3 y22 = 1 by omega, Int.one_mul]
-    omega
+    have : (p1 m1 - p1 y22) * c ≥ 0 := Int.mul_nonneg (by lia) (by lia)
+    have h1a : (p3 m1 - p3 y22) * a = a := by rw [show p3 m1 - p3 y22 = 1 by lia, Int.one_mul]
+    lia
   by_cases hy01_3 : p3 y01 ≥ p3 m1 + 1
   · by_cases hgood : p2 y22 ≥ p2 m1 ∨ b ≥ 2
     · exfalso
       rcases hgood with hp2ge | hb2
       · exact no2Psum_elim n m1 m2 m1 m1 y01 y22 hNo (by simp) (by simp) hy01_mem hy22_mem
-          (by omega) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
       · exact no2Psum_elim n m1 m2 m1 m1 y01 y22 hNo (by simp) (by simp) hy01_mem hy22_mem
-          (by omega) (by omega) (by omega)
-    · have hp2_le : p2 y22 ≤ p2 m1 - 1 := by omega
-      have hb1 : b = 1 := by omega
-      have hc2_or_1 : c ≥ 2 ∨ c = 1 := by omega
+          (by lia) (by lia) (by lia)
+    · have hp2_le : p2 y22 ≤ p2 m1 - 1 := by lia
+      have hb1 : b = 1 := by lia
+      have hc2_or_1 : c ≥ 2 ∨ c = 1 := by lia
       have hm1_eq : p3 m1 = p2 m1 := by
         apply Classical.byContradiction; intro hne
-        have : p2 y22 ≥ p2 m1 := hp22_2_lb (p2 m1) (by omega) (by omega)
-        omega
+        have : p2 y22 ≥ p2 m1 := hp22_2_lb (p2 m1) (by lia) (by lia)
+        lia
       rcases hc2_or_1 with hc2 | hc1
       · exfalso
-        have hp02_ge : p2 y02 ≥ p2 m1 + 1 := hp02_2_lb (p2 m1 + 1) (by omega) (by omega)
+        have hp02_ge : p2 y02 ≥ p2 m1 + 1 := hp02_2_lb (p2 m1 + 1) (by lia) (by lia)
         exact no2Psum_elim n m1 m2 m1 m1 y02 y22 hNo (by simp) (by simp) hy02_mem hy22_mem
-          (by omega) (by omega) (by omega)
-      · have hp02_le : p2 y02 ≤ p2 m1 := by omega
+          (by lia) (by lia) (by lia)
+      · have hp02_le : p2 y02 ≤ p2 m1 := by lia
         have hp11_gt : p1 y11 ≥ p1 m1 + 1 := by
-          have h1 : p1 y22 ≤ p2 m1 - 1 := by omega
+          have h1 : p1 y22 ≤ p2 m1 - 1 := by lia
           have h2 : p1 y22 ≤ p1 y11 := hp11_1_lb (p1 y22) hp22_1_le_n1 h1
-          omega
+          lia
         have hy11_mem : y11 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 1 (by simp) (by simp) y11 h_11
         exact case1_u3_eps_of_y11_gt n m1 m2 y01 y02 y11 y22 hdom hNo hy11_mem a b c ha hb hc
           ha_eq hb_eq hc_eq hm1_1 hm1_12 hm1_23 hm1_3 hm2_12 _hm2_2 hm2_3 hm2_23
           hp01_1 hp01_2 hp01_3 hp02_1 hp02_2_lb hp02_le hp02_3
           hp11_1_lb hp11_1_le_n1 hp11_12 hp11_2 hp11_3 hp11_gt
           hp22_1_le_n1 hp22_12 hp22_1_lb hp22_2_ge hp22_2_le hp22_3 eval00 h_11 h_22 h_01 h_02
-  · have hy01_3le : p3 y01 ≤ p3 m1 := by omega
-    have hc1 : c = 1 := by omega
+  · have hy01_3le : p3 y01 ≤ p3 m1 := by lia
+    have hc1 : c = 1 := by lia
     by_cases hm1_eq : p3 m1 = p2 m1
-    · have hp02_le : p2 y02 ≤ p2 m1 := by omega
+    · have hp02_le : p2 y02 ≤ p2 m1 := by lia
       have hp11_gt : p1 y11 ≥ p1 m1 + 1 := by
-        have h1 : p1 y22 ≤ p2 m1 - 1 := by omega
+        have h1 : p1 y22 ≤ p2 m1 - 1 := by lia
         have h2 : p1 y22 ≤ p1 y11 := hp11_1_lb (p1 y22) hp22_1_le_n1 h1
-        omega
+        lia
       have hy11_mem : y11 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 1 (by simp) (by simp) y11 h_11
       exact case1_u3_eps_of_y11_gt n m1 m2 y01 y02 y11 y22 hdom hNo hy11_mem a b c ha hb hc
         ha_eq hb_eq hc_eq hm1_1 hm1_12 hm1_23 hm1_3 hm2_12 _hm2_2 hm2_3 hm2_23
         hp01_1 hp01_2 hp01_3 hp02_1 hp02_2_lb hp02_le hp02_3
         hp11_1_lb hp11_1_le_n1 hp11_12 hp11_2 hp11_3 hp11_gt
         hp22_1_le_n1 hp22_12 hp22_1_lb hp22_2_ge hp22_2_le hp22_3 eval00 h_11 h_22 h_01 h_02
-    · have hm1_gt : p3 m1 ≥ p2 m1 + 1 := by omega
-      have hp22_2ge : p2 y22 ≥ p2 m1 := hp22_2_lb (p2 m1) (by omega) (by omega)
-      have hb1 : b = 1 := by omega
-      have hp11_3eq : p3 y11 = p3 m1 - 1 := by omega
-      have hnc3_eq : n.c3 = p3 m1 - p2 m1 := by omega
-      have hy01_3eq : p3 y01 = p3 m1 := by omega
+    · have hm1_gt : p3 m1 ≥ p2 m1 + 1 := by lia
+      have hp22_2ge : p2 y22 ≥ p2 m1 := hp22_2_lb (p2 m1) (by lia) (by lia)
+      have hb1 : b = 1 := by lia
+      have hp11_3eq : p3 y11 = p3 m1 - 1 := by lia
+      have hnc3_eq : n.c3 = p3 m1 - p2 m1 := by lia
+      have hy01_3eq : p3 y01 = p3 m1 := by lia
       let S : List (Nat × Nat) := [(0, 0), (1, 1), (2, 2), (0, 1), (0, 2)]
       let D2 := (basisDiffs n m1 m2 S).filter (fun d => decide (¬ (d.1 = 0 ∧ d.2.2 = 0 ∧ d.2.1 > 0)))
       let L2 := D2.map (fun d => (d.1, d.2.2))
@@ -4367,15 +4382,15 @@ private def case1_slice_22 (n m1 m2 y01 y02 y11 y22 : Vec3)
         simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hm hpS
         rcases hpS with rfl | rfl | rfl | rfl | rfl
         · have ⟨hza, hzb, hzc⟩ := eval00 z hz
-          rcases hm with rfl | rfl <;> omega
+          rcases hm with rfl | rfl <;> lia
         · rw [h_11] at hz; rcases Option.some.inj hz with rfl
-          rcases hm with rfl | rfl <;> omega
+          rcases hm with rfl | rfl <;> lia
         · rw [h_22] at hz; rcases Option.some.inj hz with rfl
-          rcases hm with rfl | rfl <;> omega
+          rcases hm with rfl | rfl <;> lia
         · rw [h_01] at hz; rcases Option.some.inj hz with rfl
-          rcases hm with rfl | rfl <;> omega
+          rcases hm with rfl | rfl <;> lia
         · rw [h_02] at hz; rcases Option.some.inj hz with rfl
-          rcases hm with rfl | rfl <;> omega
+          rcases hm with rfl | rfl <;> lia
       · exfalso
         rcases List.mem_map.mp hq1_mem with ⟨d1, hd1, rfl⟩
         rcases List.mem_map.mp hq2_mem with ⟨d2, hd2, rfl⟩
@@ -4389,59 +4404,59 @@ private def case1_slice_22 (n m1 m2 y01 y02 y11 y22 : Vec3)
           simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hmA hpAS
           rcases hpAS with rfl | rfl | rfl | rfl | rfl
           · rfl
-          · rw [h_11] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> omega
-          · rw [h_22] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> omega
-          · rw [h_01] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> omega
-          · rw [h_02] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> omega
+          · rw [h_11] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> lia
+          · rw [h_22] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> lia
+          · rw [h_01] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> lia
+          · rw [h_02] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> lia
         subst hzA_00
         have ⟨hzAa, hzAb, hzAc⟩ := eval00 zA hzA
         have hzA_3gt : p3 zA ≥ p3 m1 + 1 := by
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hmA
-          rcases hmA with rfl | rfl <;> omega
+          rcases hmA with rfl | rfl <;> lia
         by_cases hzA_m2 : p3 zA ≥ p3 m2 + 1
         · exact no2Psum_elim n m1 m2 m1 m2 zA y22 hNo (by simp) (by simp) hzA_mem hy22_mem
-            (by omega) (by omega) (by omega)
-        · have hzA_3eq : p3 zA = p3 m2 := by omega
-          have hzA_2eq : p2 zA = p2 m2 := by omega
+            (by lia) (by lia) (by lia)
+        · have hzA_3eq : p3 zA = p3 m2 := by lia
+          have hzA_2eq : p2 zA = p2 m2 := by lia
           have hmA_eq : mA = m1 := by
             simp only [List.mem_cons, List.not_mem_nil, or_false] at hmA
             rcases hmA with rfl | rfl
             · rfl
-            · omega
+            · lia
           subst mA
-          have hd1_1 : p1 m1 - p1 zA = a + 1 := by omega
-          have hd1_3 : p3 m1 - p3 zA = -1 := by omega
+          have hd1_1 : p1 m1 - p1 zA = a + 1 := by lia
+          have hd1_3 : p3 m1 - p3 zA = -1 := by lia
           rw [hd1_1, hd1_3] at hcr
           simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hmB hpBS
           have hp22_ge_ap1 : p1 y22 ≥ p1 m1 + a + 1 := by
             rcases hpBS with rfl | rfl | rfl | rfl | rfl
             · have ⟨hzBa, _, hzBc⟩ := eval00 zB hzB
-              rcases hmB with hmB | hmB <;> rw [hmB] at h2n <;> omega
+              rcases hmB with hmB | hmB <;> rw [hmB] at h2n <;> lia
             · rw [h_11] at hzB; rcases Option.some.inj hzB with rfl
-              have h11_le_22 : p1 y11 ≤ p1 y22 := hp22_1_lb (p1 y11) hp11_1_le_n1 (by omega)
+              have h11_le_22 : p1 y11 ≤ p1 y22 := hp22_1_lb (p1 y11) hp11_1_le_n1 (by lia)
               rcases hmB with hmB | hmB <;> rw [hmB] at h2p hcr
-              · rw [show p3 m1 - p3 y11 = 1 by omega, Int.mul_one] at hcr; omega
+              · rw [show p3 m1 - p3 y11 = 1 by lia, Int.mul_one] at hcr; lia
               · have hm : (a + 1) * (2 : Int) ≤ (a + 1) * (p3 m2 - p3 y11) :=
-                  Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
-                omega
+                  Int.mul_le_mul_of_nonneg_left (by lia) (by lia)
+                lia
             · rw [h_22] at hzB; rcases Option.some.inj hzB with rfl
               rcases hmB with hmB | hmB <;> rw [hmB] at h2p hcr
-              · rw [show p3 m1 - p3 y22 = 1 by omega, Int.mul_one] at hcr; omega
+              · rw [show p3 m1 - p3 y22 = 1 by lia, Int.mul_one] at hcr; lia
               · have hm : (a + 1) * (2 : Int) ≤ (a + 1) * (p3 m2 - p3 y22) :=
-                  Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
-                omega
+                  Int.mul_le_mul_of_nonneg_left (by lia) (by lia)
+                lia
             · rw [h_01] at hzB; rcases Option.some.inj hzB with rfl
               rcases hmB with hmB | hmB <;> rw [hmB] at h2n h2p hcr
-              · omega
+              · lia
               · have hm : (a + 1) * (1 : Int) ≤ (a + 1) * (p3 m2 - p3 y01) :=
-                  Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
-                rw [Int.mul_one] at hm; omega
+                  Int.mul_le_mul_of_nonneg_left (by lia) (by lia)
+                rw [Int.mul_one] at hm; lia
             · rw [h_02] at hzB; rcases Option.some.inj hzB with rfl
               rcases hmB with hmB | hmB <;> rw [hmB] at h2n h2p hcr
-              · omega
-              · rw [show p3 m2 - p3 y02 = 1 by omega, Int.mul_one] at hcr; omega
+              · lia
+              · rw [show p3 m2 - p3 y02 = 1 by lia, Int.mul_one] at hcr; lia
           exact no2Psum_elim n m1 m2 m1 m1 zA y22 hNo (by simp) (by simp) hzA_mem hy22_mem
-            (by omega) (by omega) (by omega)
+            (by lia) (by lia) (by lia)
 
 private def case1_slice_00_L3 (n m1 m2 y00 y01 y02 y11 y22 : Vec3)
     (hdom : ∀ i ∈ [0, 1, 2], ∀ j ∈ [0, 1, 2], ∃ p ∈ [(0, 0), (1, 1), (2, 2), (0, 1), (0, 2)],
@@ -4476,9 +4491,9 @@ private def case1_slice_00_L3 (n m1 m2 y00 y01 y02 y11 y22 : Vec3)
     ((p1 y22 ≥ p1 m1 ∧ p2 y22 ≥ p2 m1) ∨
      (p2 y02 ≥ p2 m2 + (if a = 1 then 1 else 0))) := by
   have hy00_2gt : p2 y00 ≥ p2 m2 + 1 := by
-    have := (lin_mul_ge_a_le_zero ha hb hq1).2 (by omega : p1 m1 - p1 y00 > a); omega
+    have := (lin_mul_ge_a_le_zero ha hb hq1).2 (by lia : p1 m1 - p1 y00 > a); lia
   have hy00_3gt : p3 y00 ≥ p3 m2 + 1 := by
-    have := (lin_mul_ge_a_le_zero ha hc hq2).2 (by omega : p1 m1 - p1 y00 > a); omega
+    have := (lin_mul_ge_a_le_zero ha hc hq2).2 (by lia : p1 m1 - p1 y00 > a); lia
   let S : List (Nat × Nat) := [(0, 0), (1, 1), (2, 2), (0, 1), (0, 2)]
   let D3 := (basisDiffs n m1 m2 S).filter (fun d => decide (¬ (d.1 = 0 ∧ d.2.1 = 0 ∧ d.2.2 > 0)))
   let L3 := D3.map (fun d => (d.1, d.2.1))
@@ -4492,31 +4507,31 @@ private def case1_slice_00_L3 (n m1 m2 y00 y01 y02 y11 y22 : Vec3)
     have hy22_not : ¬ (p1 y22 ≥ p1 m1 ∧ p2 y22 ≥ p2 m1) := fun h => hnot3 (Or.inl h)
     have hy02_le : p2 y02 ≤ p2 m2 - (if a = 1 then 0 else 1) := by
       by_cases ha1 : a = 1
-      · simp [ha1] at hnot3 ⊢; omega
-      · simp [ha1] at hnot3 ⊢; omega
+      · simp [ha1] at hnot3 ⊢; lia
+      · simp [ha1] at hnot3 ⊢; lia
     have ha_kill : a ≥ 2 → p2 y02 ≤ p2 m2 - 1 → False := by
       intro ha2 hle
       have : p3 m2 = p2 m2 := by
         apply Classical.byContradiction; intro hne
-        have : p2 y02 ≥ p2 m2 := hp02_2_lb (p2 m2) (by omega) (by omega)
-        omega
-      have : p2 y02 ≥ p2 m2 - 1 := hp02_2_lb (p2 m2 - 1) (by omega) (by omega)
+        have : p2 y02 ≥ p2 m2 := hp02_2_lb (p2 m2) (by lia) (by lia)
+        lia
+      have : p2 y02 ≥ p2 m2 - 1 := hp02_2_lb (p2 m2 - 1) (by lia) (by lia)
       exact no2Psum_elim n m1 m2 m2 m2 y00 y02 hNo (by simp) (by simp) hy00_mem hy02_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
     by_cases ha2 : a ≥ 2
-    · exact ha_kill ha2 (by simp [show a ≠ 1 by omega] at hy02_le; exact hy02_le)
-    · have ha1 : a = 1 := by omega
+    · exact ha_kill ha2 (by simp [show a ≠ 1 by lia] at hy02_le; exact hy02_le)
+    · have ha1 : a = 1 := by lia
       have hy00_2b : p2 y00 ≥ p2 m2 + b := by
-        have h2b : (p1 m1 - p1 y00) * b = 2 * b := by rw [show p1 m1 - p1 y00 = 2 by omega]
-        rw [ha1, Int.mul_one, h2b] at hq1; omega
+        have h2b : (p1 m1 - p1 y00) * b = 2 * b := by rw [show p1 m1 - p1 y00 = 2 by lia]
+        rw [ha1, Int.mul_one, h2b] at hq1; lia
       have hy00_3c : p3 y00 ≥ p3 m2 + c := by
-        have h2c : (p1 m1 - p1 y00) * c = 2 * c := by rw [show p1 m1 - p1 y00 = 2 by omega]
-        rw [ha1, Int.mul_one, h2c] at hq2; omega
+        have h2c : (p1 m1 - p1 y00) * c = 2 * c := by rw [show p1 m1 - p1 y00 = 2 by lia]
+        rw [ha1, Int.mul_one, h2c] at hq2; lia
       have hy02_le1 : p2 y02 ≤ p2 m2 := by simp [ha1] at hy02_le; exact hy02_le
       have hp3m2_le1 : p3 m2 ≤ p2 m2 + 1 := by
         apply Classical.byContradiction; intro hgt
-        have : p2 y02 ≥ p2 m2 + 1 := hp02_2_lb (p2 m2 + 1) (by omega) (by omega)
-        omega
+        have : p2 y02 ≥ p2 m2 + 1 := hp02_2_lb (p2 m2 + 1) (by lia) (by lia)
+        lia
       rcases hobs3 with ⟨q, hq, hq1_le, hq2_le⟩ | ⟨q1, hq1_mem, q2, hq2_mem, h1p, h1n, h2n, h2p, hcr⟩
       · rcases List.mem_map.mp hq with ⟨d, hd, rfl⟩
         have hd_flt := List.mem_filter.mp hd
@@ -4526,11 +4541,11 @@ private def case1_slice_00_L3 (n m1 m2 y00 y01 y02 y11 y22 : Vec3)
         dsimp only at hq1_le hq2_le hd_not
         simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hm hpS
         rcases hpS with rfl | rfl | rfl | rfl | rfl
-        · rw [h_00] at hz; rcases Option.some.inj hz with rfl; rcases hm with rfl | rfl <;> omega
-        · rw [h_11] at hz; rcases Option.some.inj hz with rfl; rcases hm with rfl | rfl <;> omega
-        · rw [h_22] at hz; rcases Option.some.inj hz with rfl; rcases hm with rfl | rfl <;> omega
-        · rw [h_01] at hz; rcases Option.some.inj hz with rfl; rcases hm with rfl | rfl <;> omega
-        · rw [h_02] at hz; rcases Option.some.inj hz with rfl; rcases hm with rfl | rfl <;> omega
+        · rw [h_00] at hz; rcases Option.some.inj hz with rfl; rcases hm with rfl | rfl <;> lia
+        · rw [h_11] at hz; rcases Option.some.inj hz with rfl; rcases hm with rfl | rfl <;> lia
+        · rw [h_22] at hz; rcases Option.some.inj hz with rfl; rcases hm with rfl | rfl <;> lia
+        · rw [h_01] at hz; rcases Option.some.inj hz with rfl; rcases hm with rfl | rfl <;> lia
+        · rw [h_02] at hz; rcases Option.some.inj hz with rfl; rcases hm with rfl | rfl <;> lia
       · rcases List.mem_map.mp hq1_mem with ⟨d1, hd1, rfl⟩
         rcases List.mem_map.mp hq2_mem with ⟨d2, hd2, rfl⟩
         rcases (mem_basisDiffs n m1 m2 S d1).mp (List.mem_filter.mp hd1).1 with ⟨mA, hmA, pA, hpAS, zA, hzA, rfl⟩
@@ -4540,48 +4555,48 @@ private def case1_slice_00_L3 (n m1 m2 y00 y01 y02 y11 y22 : Vec3)
           simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hmA hpAS
           rcases hpAS with rfl | rfl | rfl | rfl | rfl
           · exact Or.inl rfl
-          · rw [h_11] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> omega
+          · rw [h_11] at hzA; rcases Option.some.inj hzA with rfl; rcases hmA with rfl | rfl <;> lia
           · rw [h_22] at hzA; rcases Option.some.inj hzA with rfl
             rcases hmA with hmA_eq | hmA_eq <;> rw [hmA_eq] at h1p h1n
-            · have : p1 y22 ≥ p1 m1 := hp22_1_lb (p1 m1) (by omega) (by omega); omega
-            · have : p1 y22 ≥ p1 m2 := hp22_1_lb (p1 m2) (by omega) (by omega); omega
+            · have : p1 y22 ≥ p1 m1 := hp22_1_lb (p1 m1) (by lia) (by lia); lia
+            · have : p1 y22 ≥ p1 m2 := hp22_1_lb (p1 m2) (by lia) (by lia); lia
           · rw [h_01] at hzA; rcases Option.some.inj hzA with rfl
             rcases hmA with hmA_eq | hmA_eq
             · exact Or.inr (Or.inl ⟨hmA_eq.symm, rfl⟩)
-            · rw [hmA_eq] at h1p h1n; omega
+            · rw [hmA_eq] at h1p h1n; lia
           · rw [h_02] at hzA; rcases Option.some.inj hzA with rfl
             rcases hmA with hmA_eq | hmA_eq
             · exact Or.inr (Or.inr ⟨hmA_eq.symm, rfl⟩)
-            · rw [hmA_eq] at h1p h1n; omega
+            · rw [hmA_eq] at h1p h1n; lia
         have hzB_11_22 : (pB = (1, 1) ∧ ((m1 = mB ∧ p1 y11 ≥ p1 m1 + 1) ∨ (m2 = mB ∧ p1 y11 ≥ p1 m1))) ∨
                          (pB = (2, 2) ∧ ((m1 = mB ∧ p1 y22 ≥ p1 m1 + 1) ∨ (m2 = mB ∧ p1 y22 ≥ p1 m1))) := by
           simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hmB hpBS
           rcases hpBS with rfl | rfl | rfl | rfl | rfl
-          · rw [h_00] at hzB; rcases Option.some.inj hzB with rfl; rcases hmB with rfl | rfl <;> omega
+          · rw [h_00] at hzB; rcases Option.some.inj hzB with rfl; rcases hmB with rfl | rfl <;> lia
           · rw [h_11] at hzB; rcases Option.some.inj hzB with rfl
             rcases hmB with rfl | rfl
-            · exact Or.inl ⟨rfl, Or.inl ⟨rfl, by omega⟩⟩
-            · exact Or.inl ⟨rfl, Or.inr ⟨rfl, by omega⟩⟩
+            · exact Or.inl ⟨rfl, Or.inl ⟨rfl, by lia⟩⟩
+            · exact Or.inl ⟨rfl, Or.inr ⟨rfl, by lia⟩⟩
           · rw [h_22] at hzB; rcases Option.some.inj hzB with rfl
             rcases hmB with rfl | rfl
-            · exact Or.inr ⟨rfl, Or.inl ⟨rfl, by omega⟩⟩
-            · exact Or.inr ⟨rfl, Or.inr ⟨rfl, by omega⟩⟩
-          · rw [h_01] at hzB; rcases Option.some.inj hzB with rfl; rcases hmB with rfl | rfl <;> omega
-          · rw [h_02] at hzB; rcases Option.some.inj hzB with rfl; rcases hmB with rfl | rfl <;> omega
+            · exact Or.inr ⟨rfl, Or.inl ⟨rfl, by lia⟩⟩
+            · exact Or.inr ⟨rfl, Or.inr ⟨rfl, by lia⟩⟩
+          · rw [h_01] at hzB; rcases Option.some.inj hzB with rfl; rcases hmB with rfl | rfl <;> lia
+          · rw [h_02] at hzB; rcases Option.some.inj hzB with rfl; rcases hmB with rfl | rfl <;> lia
         have hp22_n_ge : ¬ (p1 y22 ≥ p1 m1 ∧ p2 y22 ≥ p2 m1) → p2 y22 ≤ p2 m1 - 1 := by
           intro _; apply Classical.byContradiction; intro hge
-          have hp2ge : p2 y22 ≥ p2 m1 := by omega
-          have hp1ge : p1 y22 ≥ p1 m1 := hp22_1_lb (p1 m1) (by omega) (by omega)
+          have hp2ge : p2 y22 ≥ p2 m1 := by lia
+          have hp1ge : p1 y22 ≥ p1 m1 := hp22_1_lb (p1 m1) (by lia) (by lia)
           exact hy22_not ⟨hp1ge, hp2ge⟩
         rcases hzA_00 with rfl | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
         · rw [h_00] at hzA; rcases Option.some.inj hzA with rfl
           rcases hzB_11_22 with ⟨rfl, h11⟩ | ⟨rfl, h22⟩
           · by_cases h1ge : p1 y11 ≥ p1 m1 + 1
             · exact no2Psum_elim n m1 m2 m1 m2 y00 y11 hNo (by simp) (by simp) hy00_mem hy11_mem
-                (by omega) (by omega) (by omega)
+                (by lia) (by lia) (by lia)
             · rcases h11 with ⟨rfl, h11'⟩ | ⟨rfl, h11'⟩
-              · omega
-              · have hp1eq : p1 y11 = p1 m1 := by omega
+              · lia
+              · have hp1eq : p1 y11 = p1 m1 := by lia
                 rw [h_11] at hzB; rcases Option.some.inj hzB with rfl
                 have hcr' : (-(p2 m1 - p2 y00)) * (-(p1 m2 - p1 y11)) ≥ (p1 m1 - p1 y00) * (p2 m2 - p2 y11) ∨
                             (-(p2 m2 - p2 y00)) * (-(p1 m2 - p1 y11)) ≥ (p1 m2 - p1 y00) * (p2 m2 - p2 y11) := by
@@ -4591,28 +4606,28 @@ private def case1_slice_00_L3 (n m1 m2 y00 y01 y02 y11 y22 : Vec3)
                   · exact Or.inr hcr
                 have hy00_ge : p2 y00 ≥ p2 m2 + b + 1 := by
                   rcases hcr' with h | h
-                  · have t1 : p1 m1 - p1 y00 = 2 := by omega
-                    have t2 : -(p1 m2 - p1 y11) = 1 := by omega
-                    have t3 : p2 m2 - p2 y11 = b + 1 := by omega
-                    rw [t1, t2, t3, Int.mul_one] at h; omega
-                  · have t1 : p1 m2 - p1 y00 = 1 := by omega
-                    have t2 : -(p1 m2 - p1 y11) = 1 := by omega
-                    have t3 : p2 m2 - p2 y11 = b + 1 := by omega
-                    rw [t1, t2, t3, Int.mul_one, Int.one_mul] at h; omega
+                  · have t1 : p1 m1 - p1 y00 = 2 := by lia
+                    have t2 : -(p1 m2 - p1 y11) = 1 := by lia
+                    have t3 : p2 m2 - p2 y11 = b + 1 := by lia
+                    rw [t1, t2, t3, Int.mul_one] at h; lia
+                  · have t1 : p1 m2 - p1 y00 = 1 := by lia
+                    have t2 : -(p1 m2 - p1 y11) = 1 := by lia
+                    have t3 : p2 m2 - p2 y11 = b + 1 := by lia
+                    rw [t1, t2, t3, Int.mul_one, Int.one_mul] at h; lia
                 exact no2Psum_elim n m1 m2 m2 m2 y00 y11 hNo (by simp) (by simp) hy00_mem hy11_mem
-                  (by omega) (by omega) (by omega)
+                  (by lia) (by lia) (by lia)
           · have hp22_2le : p2 y22 ≤ p2 m1 - 1 := by
               apply Classical.byContradiction; intro hge
-              have hp2ge : p2 y22 ≥ p2 m1 := by omega
-              have hp1ge : p1 y22 ≥ p1 m1 := hp22_1_lb (p1 m1) (by omega) (by omega)
+              have hp2ge : p2 y22 ≥ p2 m1 := by lia
+              have hp1ge : p1 y22 ≥ p1 m1 := hp22_1_lb (p1 m1) (by lia) (by lia)
               exact hy22_not ⟨hp1ge, hp2ge⟩
-            have hp22_2eq : p2 y22 = p2 m1 - 1 := by omega
+            have hp22_2eq : p2 y22 = p2 m1 - 1 := by lia
             by_cases h1ge : p1 y22 ≥ p1 m1 + 1
             · exact no2Psum_elim n m1 m2 m1 m2 y00 y22 hNo (by simp) (by simp) hy00_mem hy22_mem
-                (by omega) (by omega) (by omega)
+                (by lia) (by lia) (by lia)
             · rcases h22 with ⟨rfl, h22'⟩ | ⟨rfl, h22'⟩
-              · omega
-              · have hp1eq : p1 y22 = p1 m1 := by omega
+              · lia
+              · have hp1eq : p1 y22 = p1 m1 := by lia
                 rw [h_22] at hzB; rcases Option.some.inj hzB with rfl
                 have hcr' : (-(p2 m1 - p2 y00)) * (-(p1 m2 - p1 y22)) ≥ (p1 m1 - p1 y00) * (p2 m2 - p2 y22) ∨
                             (-(p2 m2 - p2 y00)) * (-(p1 m2 - p1 y22)) ≥ (p1 m2 - p1 y00) * (p2 m2 - p2 y22) := by
@@ -4622,24 +4637,24 @@ private def case1_slice_00_L3 (n m1 m2 y00 y01 y02 y11 y22 : Vec3)
                   · exact Or.inr hcr
                 have hy00_ge : p2 y00 ≥ p2 m2 + b + 1 := by
                   rcases hcr' with h | h
-                  · have t1 : p1 m1 - p1 y00 = 2 := by omega
-                    have t2 : -(p1 m2 - p1 y22) = 1 := by omega
-                    have t3 : p2 m2 - p2 y22 = b + 1 := by omega
-                    rw [t1, t2, t3, Int.mul_one] at h; omega
-                  · have t1 : p1 m2 - p1 y00 = 1 := by omega
-                    have t2 : -(p1 m2 - p1 y22) = 1 := by omega
-                    have t3 : p2 m2 - p2 y22 = b + 1 := by omega
-                    rw [t1, t2, t3, Int.mul_one, Int.one_mul] at h; omega
+                  · have t1 : p1 m1 - p1 y00 = 2 := by lia
+                    have t2 : -(p1 m2 - p1 y22) = 1 := by lia
+                    have t3 : p2 m2 - p2 y22 = b + 1 := by lia
+                    rw [t1, t2, t3, Int.mul_one] at h; lia
+                  · have t1 : p1 m2 - p1 y00 = 1 := by lia
+                    have t2 : -(p1 m2 - p1 y22) = 1 := by lia
+                    have t3 : p2 m2 - p2 y22 = b + 1 := by lia
+                    rw [t1, t2, t3, Int.mul_one, Int.one_mul] at h; lia
                 by_cases hle_cb : c ≤ b ∨ n.c3 ≥ 2
                 · exact no2Psum_elim n m1 m2 m2 m2 y00 y22 hNo (by simp) (by simp) hy00_mem hy22_mem
-                    (by omega) (by omega) (by omega)
-                · have hp11_ge_m1 : p1 y11 ≥ p1 m1 := hp11_1_lb (p1 m1) (by omega) (by omega)
+                    (by lia) (by lia) (by lia)
+                · have hp11_ge_m1 : p1 y11 ≥ p1 m1 := hp11_1_lb (p1 m1) (by lia) (by lia)
                   exact no2Psum_elim n m1 m2 m2 m2 y00 y11 hNo (by simp) (by simp) hy00_mem hy11_mem
-                    (by omega) (by omega) (by omega)
+                    (by lia) (by lia) (by lia)
         · rw [h_01] at hzA; rcases Option.some.inj hzA with rfl
-          have hb2 : b ≥ 2 := by omega
-          have hd1_1 : p1 m1 - p1 y01 = 1 := by omega
-          have hd1_2 : p2 m1 - p2 y01 = -(b - 1) := by omega
+          have hb2 : b ≥ 2 := by lia
+          have hd1_1 : p1 m1 - p1 y01 = 1 := by lia
+          have hd1_2 : p2 m1 - p2 y01 = -(b - 1) := by lia
           rw [hd1_1, hd1_2] at hcr
           rcases hzB_11_22 with ⟨rfl, h11⟩ | ⟨rfl, h22⟩
           · rw [h_11] at hzB; rcases Option.some.inj hzB with rfl
@@ -4648,68 +4663,68 @@ private def case1_slice_00_L3 (n m1 m2 y00 y01 y02 y11 y22 : Vec3)
               · exact h11'
               · have htmp : (-(-(b - 1))) * (-(p1 m2 - p1 y11)) ≥ 1 * (p2 m2 - p2 y11) := hcr
                 apply Classical.byContradiction; intro hle
-                have hp1_le : p1 y11 = p1 m1 := by omega
-                have h1p1 : -(p1 m2 - p1 y11) = 1 := by omega
-                have : p2 m2 - p2 y11 = b + 1 := by omega
+                have hp1_le : p1 y11 = p1 m1 := by lia
+                have h1p1 : -(p1 m2 - p1 y11) = 1 := by lia
+                have : p2 m2 - p2 y11 = b + 1 := by lia
                 rw [h1p1, Int.mul_one, Int.one_mul] at htmp
-                omega
+                lia
             exact no2Psum_elim n m1 m2 m1 m2 y00 y11 hNo (by simp) (by simp) hy00_mem hy11_mem
-              (by omega) (by omega) (by omega)
+              (by lia) (by lia) (by lia)
           · rw [h_22] at hzB; rcases Option.some.inj hzB with rfl
             have hp22_2le : p2 y22 ≤ p2 m1 - 1 := by
               apply Classical.byContradiction; intro hge
-              have hp2ge : p2 y22 ≥ p2 m1 := by omega
-              have hp1ge : p1 y22 ≥ p1 m1 := hp22_1_lb (p1 m1) (by omega) (by omega)
+              have hp2ge : p2 y22 ≥ p2 m1 := by lia
+              have hp1ge : p1 y22 ≥ p1 m1 := hp22_1_lb (p1 m1) (by lia) (by lia)
               exact hy22_not ⟨hp1ge, hp2ge⟩
             have h1ge : p1 y22 ≥ p1 m1 + 1 := by
               rcases h22 with ⟨rfl, h22'⟩ | ⟨rfl, h22'⟩
               · exact h22'
               · have htmp : (-(-(b - 1))) * (-(p1 m2 - p1 y22)) ≥ 1 * (p2 m2 - p2 y22) := hcr
                 apply Classical.byContradiction; intro hle
-                have hp1_le : p1 y22 = p1 m1 := by omega
-                have h1p1 : -(p1 m2 - p1 y22) = 1 := by omega
-                have : p2 m2 - p2 y22 = b + 1 := by omega
+                have hp1_le : p1 y22 = p1 m1 := by lia
+                have h1p1 : -(p1 m2 - p1 y22) = 1 := by lia
+                have : p2 m2 - p2 y22 = b + 1 := by lia
                 rw [h1p1, Int.mul_one, Int.one_mul] at htmp
-                omega
+                lia
             exact no2Psum_elim n m1 m2 m1 m2 y00 y22 hNo (by simp) (by simp) hy00_mem hy22_mem
-              (by omega) (by omega) (by omega)
+              (by lia) (by lia) (by lia)
         · rw [h_02] at hzA; rcases Option.some.inj hzA with rfl
-          have hy02_gt : p2 y02 ≥ p2 m1 + 1 := by omega
-          have hd1_1 : p1 m1 - p1 y02 = 1 := by omega
-          have h1_neg : p2 m1 - p2 y02 < 0 := by omega
-          have h_k_le : -(p2 m1 - p2 y02) ≤ b := by omega
+          have hy02_gt : p2 y02 ≥ p2 m1 + 1 := by lia
+          have hd1_1 : p1 m1 - p1 y02 = 1 := by lia
+          have h1_neg : p2 m1 - p2 y02 < 0 := by lia
+          have h_k_le : -(p2 m1 - p2 y02) ≤ b := by lia
           rcases hzB_11_22 with ⟨rfl, h11⟩ | ⟨rfl, h22⟩
           · rw [h_11] at hzB; rcases Option.some.inj hzB with rfl
             have h1ge : p1 y11 ≥ p1 m1 + 1 := by
               rcases h11 with ⟨rfl, h11'⟩ | ⟨rfl, h11'⟩
               · exact h11'
               · apply Classical.byContradiction; intro hle
-                have hp1_le : p1 y11 = p1 m1 := by omega
+                have hp1_le : p1 y11 = p1 m1 := by lia
                 have htmp : (-(p2 m1 - p2 y02)) * (-(p1 m2 - p1 y11)) ≥ (p1 m1 - p1 y02) * (p2 m2 - p2 y11) := hcr
-                have : -(p1 m2 - p1 y11) = 1 := by omega
-                have : p2 m2 - p2 y11 = b + 1 := by omega
+                have : -(p1 m2 - p1 y11) = 1 := by lia
+                have : p2 m2 - p2 y11 = b + 1 := by lia
                 rw [hd1_1, this, Int.one_mul, ‹-(p1 m2 - p1 y11) = 1›, Int.mul_one] at htmp
-                omega
+                lia
             exact no2Psum_elim n m1 m2 m1 m2 y00 y11 hNo (by simp) (by simp) hy00_mem hy11_mem
-              (by omega) (by omega) (by omega)
+              (by lia) (by lia) (by lia)
           · rw [h_22] at hzB; rcases Option.some.inj hzB with rfl
             have hp22_2le : p2 y22 ≤ p2 m1 - 1 := by
               apply Classical.byContradiction; intro hge
-              have hp2ge : p2 y22 ≥ p2 m1 := by omega
-              have hp1ge : p1 y22 ≥ p1 m1 := hp22_1_lb (p1 m1) (by omega) (by omega)
+              have hp2ge : p2 y22 ≥ p2 m1 := by lia
+              have hp1ge : p1 y22 ≥ p1 m1 := hp22_1_lb (p1 m1) (by lia) (by lia)
               exact hy22_not ⟨hp1ge, hp2ge⟩
             have h1ge : p1 y22 ≥ p1 m1 + 1 := by
               rcases h22 with ⟨rfl, h22'⟩ | ⟨rfl, h22'⟩
               · exact h22'
               · apply Classical.byContradiction; intro hle
-                have hp1_le : p1 y22 = p1 m1 := by omega
+                have hp1_le : p1 y22 = p1 m1 := by lia
                 have htmp : (-(p2 m1 - p2 y02)) * (-(p1 m2 - p1 y22)) ≥ (p1 m1 - p1 y02) * (p2 m2 - p2 y22) := hcr
-                have : -(p1 m2 - p1 y22) = 1 := by omega
-                have : p2 m2 - p2 y22 = b + 1 := by omega
+                have : -(p1 m2 - p1 y22) = 1 := by lia
+                have : p2 m2 - p2 y22 = b + 1 := by lia
                 rw [hd1_1, this, Int.one_mul, ‹-(p1 m2 - p1 y22) = 1›, Int.mul_one] at htmp
-                omega
+                lia
             exact no2Psum_elim n m1 m2 m1 m2 y00 y22 hNo (by simp) (by simp) hy00_mem hy22_mem
-              (by omega) (by omega) (by omega)
+              (by lia) (by lia) (by lia)
 
 private def case1_slice_00_L2 (n m1 m2 y00 y01 y02 y11 y22 : Vec3)
     (hdom : ∀ i ∈ [0, 1, 2], ∀ j ∈ [0, 1, 2], ∃ p ∈ [(0, 0), (1, 1), (2, 2), (0, 1), (0, 2)],
@@ -5133,66 +5148,69 @@ private def case1_slice_00 (n m1 m2 y00 y01 y02 y11 y22 : Vec3)
 def case1_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs n m1 m2)
     (hdp2 : p2 m2 > p2 m1) (hdp3 : p3 m2 > p3 m1) : Weighted n m1 m2 := by
   have hdp1 : p1 m1 > p1 m2 := by
-    rcases hv.2.2.2.2.2.2.2.2.2 with h | h <;> simp only [p1N, p2N, p1, p2] at * <;> omega
+    rcases hv.2.2.2.2.2.2.2.2.2 with h | h <;> simp only [p1N, p2N, p1, p2] at * <;> lia
   have hdom := basis_case1_dom n m1 m2 hv hdp2 hdp3
   let S : List (Nat × Nat) := [(0, 0), (1, 1), (2, 2), (0, 1), (0, 2)]
   have ⟨hm1a, hm1b, hm1c⟩ := hv.2.2.2.1
   have ⟨hm2a, hm2b, hm2c⟩ := hv.2.2.2.2.1
-  have hm1_1 : p1 m1 ≤ (n.c1 : Int) := by simp only [p1]; omega
-  have hm1_12 : p1 m1 ≤ p2 m1 := by simp only [p1, p2]; omega
-  have hm1_23 : p2 m1 ≤ p3 m1 := by simp only [p2, p3]; omega
-  have hm1_3 : p3 m1 - p2 m1 ≤ n.c3 := by simp only [p2, p3]; omega
-  have hm2_12 : p2 m2 ≤ (n.c1 + n.c2 : Int) := by simp only [p2]; omega
-  have hm2_2 : p2 m2 - p1 m2 ≤ n.c2 := by simp only [p1, p2]; omega
-  have hm2_3 : p3 m2 - p2 m2 ≤ n.c3 := by simp only [p2, p3]; omega
-  have hm2_23 : p2 m2 ≤ p3 m2 := by simp only [p2, p3]; omega
-  have hp1m2_nn : (0 : Int) ≤ p1 m2 := by simp only [p1]; omega
+  have hm1_1 : p1 m1 ≤ (n.c1 : Int) := by simp only [p1]; lia
+  have hm1_12 : p1 m1 ≤ p2 m1 := by simp only [p1, p2]; lia
+  have hm1_23 : p2 m1 ≤ p3 m1 := by simp only [p2, p3]; lia
+  have hm1_3 : p3 m1 - p2 m1 ≤ n.c3 := by simp only [p2, p3]; lia
+  have hm2_12 : p2 m2 ≤ (n.c1 + n.c2 : Int) := by simp only [p2]; lia
+  have hm2_2 : p2 m2 - p1 m2 ≤ n.c2 := by simp only [p1, p2]; lia
+  have hm2_3 : p3 m2 - p2 m2 ≤ n.c3 := by simp only [p2, p3]; lia
+  have hm2_23 : p2 m2 ≤ p3 m2 := by simp only [p2, p3]; lia
+  have hp1m2_nn : (0 : Int) ≤ p1 m2 := by simp only [p1]; lia
   let a : Int := p1 m1 - p1 m2
   let b : Int := p2 m2 - p2 m1
   let c : Int := p3 m2 - p3 m1
-  have ha : 0 < a := by omega
-  have hb : 0 < b := by omega
-  have hc : 0 < c := by omega
+  have ha : 0 < a := by lia
+  have hb : 0 < b := by lia
+  have hc : 0 < c := by lia
   let eval00 := eval_candY00 n m1 m2 hv hdp1
   obtain ⟨y11, h_11⟩ := candYij_isSome n m1 m2 1 1
-    (by simp only [candBound, upperBound3]; omega)
-    (by simp only [candBound, upperBound3]; omega)
-    (by simp only [candBound, upperBound3]; omega)
+    (by simp only [candBound, upperBound3]; lia)
+    (by simp only [candBound, upperBound3]; lia)
+    (by simp only [candBound, upperBound3]; lia)
   obtain ⟨y22, h_22⟩ := candYij_isSome n m1 m2 2 2
-    (by simp only [candBound, upperBound3]; omega)
-    (by simp only [candBound, upperBound3]; omega)
-    (by simp only [candBound, upperBound3]; omega)
+    (by simp only [candBound, upperBound3]; lia)
+    (by simp only [candBound, upperBound3]; lia)
+    (by simp only [candBound, upperBound3]; lia)
   obtain ⟨y01, h_01, hp01_1, hp01_2, hp01_3⟩ := eval_candY01 n m1 m2 hv hdp1 hdp2
   obtain ⟨y02, h_02⟩ := candYij_isSome n m1 m2 0 2
-    (by simp only [candBound, upperBound3]; omega)
-    (by simp only [candBound, upperBound3]; omega)
-    (by simp only [candBound, upperBound3]; omega)
+    (by simp only [candBound, upperBound3]; lia)
+    (by simp only [candBound, upperBound3]; lia)
+    (by simp only [candBound, upperBound3]; lia)
   have hy11_mem : y11 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 1 (by simp) (by simp) y11 h_11
   have hy22_mem : y22 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 2 2 (by simp) (by simp) y22 h_22
   have hy01_mem : y01 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 1 (by simp) (by simp) y01 h_01
   have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 h_02
-  have hsp11 := maxVecUnder_eval_bounds n _ _ _ y11 h_11
-  simp only [upperBound3] at hsp11
-  have hp11_1_le_n1 : p1 y11 ≤ (n.c1 : Int) := by omega
-  have hp11_12 : p1 y11 ≤ p2 m1 - 1 := by omega
-  have hp11_1_lb : ∀ k : Int, k ≤ (n.c1 : Int) → k ≤ p2 m1 - 1 → k ≤ p1 y11 := fun _ _ _ => by omega
-  have hp11_2 : p2 y11 = p2 m1 - 1 := by omega
-  have hp11_3 : p3 y11 = p2 m1 - 1 + n.c3 := by omega
-  have hsp22 := maxVecUnder_eval_bounds n _ _ _ y22 h_22
-  simp only [upperBound3] at hsp22
-  have hp22_1_le_n1 : p1 y22 ≤ (n.c1 : Int) := by omega
-  have hp22_12 : p1 y22 ≤ p2 y22 := by omega
-  have hp22_1_lb : ∀ k : Int, k ≤ (n.c1 : Int) → k ≤ p3 m1 - 1 → k ≤ p1 y22 := fun _ _ _ => by omega
-  have hp22_2_lb : ∀ k : Int, k ≤ (n.c1 + n.c2 : Int) → k ≤ p3 m1 - 1 → k ≤ p2 y22 := fun _ _ _ => by omega
-  have hp22_2_ge : p2 y22 ≥ p2 m1 - 1 := by omega
-  have hp22_2_le : p2 y22 ≤ p3 m1 - 1 := by omega
-  have hp22_3 : p3 y22 = p3 m1 - 1 := by omega
-  have hsp02 := maxVecUnder_eval_bounds n _ _ _ y02 h_02
-  simp only [upperBound3] at hsp02
-  have hp02_1 : p1 y02 = p1 m1 - 1 := by omega
-  have hp02_2_lb : ∀ k : Int, k ≤ p1 m1 - 1 + n.c2 → k ≤ p3 m2 - 1 → k ≤ p2 y02 := fun _ _ _ => by omega
-  have hp02_2_le : p2 y02 ≤ p3 m2 - 1 := by omega
-  have hp02_3 : p3 y02 = p3 m2 - 1 := by omega
+  have ⟨_, hsp11_1, hsp11_2, hsp11_3⟩ := maxVecUnder_eval_bounds n _ _ _ y11 h_11
+  simp only [upperBound3] at hsp11_1 hsp11_2 hsp11_3
+  have hp11_1_le_n1 : p1 y11 ≤ (n.c1 : Int) := by clear hsp11_2 hsp11_3; omega
+  have hp11_12 : p1 y11 ≤ p2 m1 - 1 := by clear hsp11_2 hsp11_3; omega
+  have hp11_1_lb : ∀ k : Int, k ≤ (n.c1 : Int) → k ≤ p2 m1 - 1 → k ≤ p1 y11 := fun _ _ _ => by clear hsp11_2 hsp11_3; omega
+  have hp11_2 : p2 y11 = p2 m1 - 1 := by clear hsp11_1 hsp11_3; omega
+  have hp11_3 : p3 y11 = p2 m1 - 1 + n.c3 := by clear hsp11_1 hsp11_2; omega
+  clear hsp11_1 hsp11_2 hsp11_3
+  have ⟨_, hsp22_1, hsp22_2, hsp22_3⟩ := maxVecUnder_eval_bounds n _ _ _ y22 h_22
+  simp only [upperBound3] at hsp22_1 hsp22_2 hsp22_3
+  have hp22_1_le_n1 : p1 y22 ≤ (n.c1 : Int) := by clear hsp22_2 hsp22_3; omega
+  have hp22_12 : p1 y22 ≤ p2 y22 := by clear hsp22_1 hsp22_2 hsp22_3; simp only [p1, p2]; omega
+  have hp22_1_lb : ∀ k : Int, k ≤ (n.c1 : Int) → k ≤ p3 m1 - 1 → k ≤ p1 y22 := fun _ _ _ => by clear hsp22_2 hsp22_3; omega
+  have hp22_2_lb : ∀ k : Int, k ≤ (n.c1 + n.c2 : Int) → k ≤ p3 m1 - 1 → k ≤ p2 y22 := fun _ _ _ => by clear hsp22_1 hsp22_3; omega
+  have hp22_2_ge : p2 y22 ≥ p2 m1 - 1 := by clear hsp22_1 hsp22_3; omega
+  have hp22_2_le : p2 y22 ≤ p3 m1 - 1 := by clear hsp22_1 hsp22_3; omega
+  have hp22_3 : p3 y22 = p3 m1 - 1 := by clear hsp22_1 hsp22_2; omega
+  clear hsp22_1 hsp22_2 hsp22_3
+  have ⟨_, hsp02_1, hsp02_2, hsp02_3⟩ := maxVecUnder_eval_bounds n _ _ _ y02 h_02
+  simp only [upperBound3] at hsp02_1 hsp02_2 hsp02_3
+  have hp02_1 : p1 y02 = p1 m1 - 1 := by clear hsp02_2 hsp02_3; omega
+  have hp02_2_lb : ∀ k : Int, k ≤ p1 m1 - 1 + n.c2 → k ≤ p3 m2 - 1 → k ≤ p2 y02 := fun _ _ _ => by clear hsp02_1 hsp02_3; omega
+  have hp02_2_le : p2 y02 ≤ p3 m2 - 1 := by clear hsp02_1 hsp02_3; lia
+  have hp02_3 : p3 y02 = p3 m2 - 1 := by clear hsp02_1 hsp02_2; lia
+  clear hsp02_1 hsp02_2 hsp02_3
   let qEntries : List ((Nat × Nat) × Vec3 × Int × Int) :=
     S.filterMap fun p =>
       (candYij n m1 m2 p.1 p.2).map fun z =>
@@ -5200,7 +5218,7 @@ def case1_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs n
   let Q : List (Int × Int) := qEntries.map fun e => (e.2.2.1, e.2.2.2)
   rcases feas_2d_pos_or_obs Q with ⟨lam, mu, hlam, hmu, hpos⟩ | ⟨q, hq, hq1, hq2⟩ | ⟨q1, hq1_mem, q2, hq2_mem, h1p, h1n, h2n, h2p, _⟩
   · refine weighted_of_u_on_basis n m1 m2 S hdom (lam * b.toNat + mu * c.toNat) (lam * a.toNat) (mu * a.toNat)
-      (Nat.add_pos_left (Nat.mul_pos hlam (by omega)) _) (Nat.mul_pos hlam (by omega)) ?_
+      (Nat.add_pos_left (Nat.mul_pos hlam (by lia)) _) (Nat.mul_pos hlam (by lia)) ?_
     intro p hpS z hz m hm
     have he_mem : (p, z, (p1 m1 - p1 z) * b + (p2 m1 - p2 z) * a, (p1 m1 - p1 z) * c + (p3 m1 - p3 z) * a) ∈ qEntries :=
       List.mem_filterMap.mpr ⟨p, hpS, by simp [hz]⟩
@@ -5251,10 +5269,10 @@ def case1_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs n
         exact case1_obs01' n m1 m2 y01 hNo hy01_mem a b c ha hb hc rfl rfl rfl hm1_3 hm2_3
           hp01_1 hp01_2 hp01_3 hq1
       · exfalso
-        have hp02_2 : p2 y02 ≥ p2 m2 - 1 := hp02_2_lb (p2 m2 - 1) (by omega) (by omega)
-        have hp02_2gt : p3 m2 ≥ p2 m2 + 1 → p2 y02 ≥ p2 m2 := fun _ => hp02_2_lb (p2 m2) (by omega) (by omega)
+        have hp02_2 : p2 y02 ≥ p2 m2 - 1 := hp02_2_lb (p2 m2 - 1) (by lia) (by lia)
+        have hp02_2gt : p3 m2 ≥ p2 m2 + 1 → p2 y02 ≥ p2 m2 := fun _ => hp02_2_lb (p2 m2) (by lia) (by lia)
         rw [h_02] at hopt; rcases Option.some.inj hopt with rfl
-        exact case1_obs_02_contra n m1 m2 y02 hNo hy02_mem a c ha hc rfl rfl (by omega) hm1_23 hm2_23
+        exact case1_obs_02_contra n m1 m2 y02 hNo hy02_mem a c ha hc rfl rfl (by lia) hm1_23 hm2_23
           hp02_1 hp02_2 hp02_2gt hp02_3 hq2
   · exfalso
     rcases List.mem_map.mp hq1_mem with ⟨e1, he1, rfl⟩
@@ -5313,15 +5331,15 @@ private def candYij_eval_00 (n m1 m2 z : Vec3)
     (hm1 : InBox n m1) (hm2 : InBox n m2) (hp1 : p1 m2 ≤ p1 m1)
     (hz : candYij n m1 m2 0 0 = some z) :
     InBox n z ∧ p1 z = p1 m2 - 1 ∧ p2 z = p1 m2 - 1 + n.c2 ∧ p3 z = p1 m2 - 1 + n.c2 + n.c3 := by
-  have hb := maxVecUnder_eval_bounds n _ _ _ z hz
-  simp only [upperBound3] at hb
+  have ⟨hz_box, hb1, hb2, hb3⟩ := maxVecUnder_eval_bounds n _ _ _ z hz
+  simp only [upperBound3] at hb1 hb2 hb3
   have hm1_box : m1.c1 ≤ n.c1 ∧ m1.c2 ≤ n.c2 ∧ m1.c3 ≤ n.c3 := hm1
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have h1 : p1 m2 ≤ (n.c1 : Int) := by simp only [p1]; omega
-  refine ⟨hb.1, ?_, ?_, ?_⟩
-  · have := hb.2.1; omega
-  · have := hb.2.2.1; omega
-  · have := hb.2.2.2; omega
+  refine ⟨hz_box, ?_, ?_, ?_⟩
+  · clear hb2 hb3; omega
+  · clear hb1 hb3; omega
+  · clear hb1 hb2; omega
 
 private def candYij_eval_11 (n m1 m2 z : Vec3)
     (_hm1 : InBox n m1) (hm2 : InBox n m2) (hp2 : p2 m2 ≤ p2 m1)
@@ -5330,16 +5348,16 @@ private def candYij_eval_11 (n m1 m2 z : Vec3)
     (∀ k : Int, k ≤ (n.c1 : Int) → k ≤ p2 m2 - 1 → k ≤ p1 z) ∧
     p1 z ≤ (n.c1 : Int) ∧ p1 z ≤ p2 m2 - 1 ∧
     p2 z = p2 m2 - 1 ∧ p3 z = p2 m2 - 1 + n.c3 := by
-  have hb := maxVecUnder_eval_bounds n _ _ _ z hz
-  simp only [upperBound3] at hb
+  have ⟨hz_box, hb1, hb2, hb3⟩ := maxVecUnder_eval_bounds n _ _ _ z hz
+  simp only [upperBound3] at hb1 hb2 hb3
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have h12 : p2 m2 ≤ (n.c1 : Int) + n.c2 := by simp only [p2]; omega
-  refine ⟨hb.1, ?_, ?_, ?_, ?_, ?_⟩
-  · intro k hk1 hk2; have := hb.2.1; omega
-  · have := hb.2.1; omega
-  · have := hb.2.1; omega
-  · have := hb.2.2.1; omega
-  · have := hb.2.2.2; omega
+  refine ⟨hz_box, ?_, ?_, ?_, ?_, ?_⟩
+  · intro k hk1 hk2; clear hb2 hb3; omega
+  · clear hb2 hb3; omega
+  · clear hb2 hb3; omega
+  · clear hb1 hb3; omega
+  · clear hb1 hb2; omega
 
 private def candYij_eval_22 (n m1 m2 z : Vec3)
     (hm1 : InBox n m1) (hp3 : p3 m1 < p3 m2)
@@ -5350,19 +5368,19 @@ private def candYij_eval_22 (n m1 m2 z : Vec3)
     (∀ k : Int, k ≤ (n.c1 : Int) + n.c2 → k ≤ p3 m1 - 1 → k ≤ p2 z) ∧
     p2 z ≤ (n.c1 : Int) + n.c2 ∧ p2 z ≤ p3 m1 - 1 ∧
     p3 z = p3 m1 - 1 := by
-  have hb := maxVecUnder_eval_bounds n _ _ _ z hz
-  simp only [upperBound3] at hb
+  have ⟨hz_box, hb1, hb2, hb3⟩ := maxVecUnder_eval_bounds n _ _ _ z hz
+  simp only [upperBound3] at hb1 hb2 hb3
   have hm1_box : m1.c1 ≤ n.c1 ∧ m1.c2 ≤ n.c2 ∧ m1.c3 ≤ n.c3 := hm1
   have h123 : p3 m1 ≤ (n.c1 : Int) + n.c2 + n.c3 := by simp only [p3]; omega
-  have hp1_le_p2 : p1 z ≤ p2 z := by simp only [p1, p2]; omega
-  refine ⟨hb.1, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro k hk1 hk2; have := hb.2.1; omega
-  · have := hb.2.1; omega
-  · have := hb.2.2.1; omega
-  · intro k hk1 hk2; have := hb.2.2.1; omega
-  · have := hb.2.2.1; omega
-  · have := hb.2.2.1; omega
-  · have := hb.2.2.2; omega
+  have hp1_le_p2 : p1 z ≤ p2 z := by clear hb1 hb2 hb3; simp only [p1, p2]; omega
+  refine ⟨hz_box, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro k hk1 hk2; clear hb2 hb3; omega
+  · clear hb2 hb3; omega
+  · clear hb1 hb3; omega
+  · intro k hk1 hk2; clear hb1 hb3; omega
+  · clear hb1 hb3; omega
+  · clear hb1 hb3; omega
+  · clear hb1 hb2; omega
 
 private def candYij_eval_02 (n m1 m2 z : Vec3)
     (hm1 : InBox n m1) (hm2 : InBox n m2) (hp1 : p1 m2 ≤ p1 m1) (hp3 : p3 m1 < p3 m2)
@@ -5372,8 +5390,8 @@ private def candYij_eval_02 (n m1 m2 z : Vec3)
     (∀ k : Int, k ≤ p1 m1 - 1 + n.c2 → k ≤ p3 m2 - 1 → k ≤ p2 z) ∧
     p2 z ≤ p1 m1 - 1 + n.c2 ∧ p2 z ≤ p3 m2 - 1 ∧
     p3 z = p3 m2 - 1 := by
-  have hb := maxVecUnder_eval_bounds n _ _ _ z hz
-  simp only [upperBound3] at hb
+  have ⟨hz_box, hb1, hb2, hb3⟩ := maxVecUnder_eval_bounds n _ _ _ z hz
+  simp only [upperBound3] at hb1 hb2 hb3
   have hm1_box : m1.c1 ≤ n.c1 ∧ m1.c2 ≤ n.c2 ∧ m1.c3 ≤ n.c3 := hm1
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have h1 : p1 m1 ≤ (n.c1 : Int) := by simp only [p1]; omega
@@ -5383,13 +5401,13 @@ private def candYij_eval_02 (n m1 m2 z : Vec3)
     have : p1 m2 = (m2.c1 : Int) := rfl
     have : p1 m1 = (m1.c1 : Int) := rfl
     have : p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := rfl
-    omega
-  refine ⟨hb.1, ?_, ?_, ?_, ?_, ?_⟩
-  · have := hb.2.1; omega
-  · intro k hk1 hk2; have := hb.2.2.1; omega
-  · have := hb.2.2.1; omega
-  · have := hb.2.2.1; omega
-  · have := hb.2.2.2; omega
+    clear hb1 hb2 hb3; omega
+  refine ⟨hz_box, ?_, ?_, ?_, ?_, ?_⟩
+  · clear hb2 hb3; omega
+  · intro k hk1 hk2; clear hb1 hb3; omega
+  · clear hb1 hb3; omega
+  · clear hb1 hb3; omega
+  · clear hb1 hb2; omega
 
 private def candYij_eval_12 (n m1 m2 z : Vec3)
     (hm1 : InBox n m1) (hm2 : InBox n m2) (hp2 : p2 m2 ≤ p2 m1) (hp3 : p3 m1 < p3 m2)
@@ -5398,8 +5416,8 @@ private def candYij_eval_12 (n m1 m2 z : Vec3)
     (∀ k : Int, k ≤ (n.c1 : Int) → k ≤ p2 m1 - 1 → k ≤ p1 z) ∧
     p1 z ≤ (n.c1 : Int) ∧ p1 z ≤ p2 m1 - 1 ∧
     p2 z = p2 m1 - 1 ∧ p3 z = p3 m2 - 1 := by
-  have hb := maxVecUnder_eval_bounds n _ _ _ z hz
-  simp only [upperBound3] at hb
+  have ⟨hz_box, hb1, hb2, hb3⟩ := maxVecUnder_eval_bounds n _ _ _ z hz
+  simp only [upperBound3] at hb1 hb2 hb3
   have hm1_box : m1.c1 ≤ n.c1 ∧ m1.c2 ≤ n.c2 ∧ m1.c3 ≤ n.c3 := hm1
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have h12 : p2 m1 ≤ (n.c1 : Int) + n.c2 := by simp only [p2]; omega
@@ -5408,13 +5426,13 @@ private def candYij_eval_12 (n m1 m2 z : Vec3)
   have hp3m2_ub : p3 m2 ≤ p2 m1 + n.c3 := by
     have : p2 m2 = (m2.c1 : Int) + m2.c2 := rfl
     have : p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := rfl
-    omega
-  refine ⟨hb.1, ?_, ?_, ?_, ?_, ?_⟩
-  · intro k hk1 hk2; have := hb.2.1; omega
-  · have := hb.2.1; omega
-  · have := hb.2.1; omega
-  · have := hb.2.2.1; omega
-  · have := hb.2.2.2; omega
+    clear hb1 hb2 hb3; omega
+  refine ⟨hz_box, ?_, ?_, ?_, ?_, ?_⟩
+  · intro k hk1 hk2; clear hb2 hb3; omega
+  · clear hb2 hb3; omega
+  · clear hb2 hb3; omega
+  · clear hb1 hb3; omega
+  · clear hb1 hb2; omega
 
 private def candYij_isSome_22 (n m1 m2 : Vec3) (_hv : ValidT3R2 n m1 m2)
     (hp3_pos : p3 m1 ≥ 1) (hp3 : p3 m1 < p3 m2) :
@@ -5422,9 +5440,9 @@ private def candYij_isSome_22 (n m1 m2 : Vec3) (_hv : ValidT3R2 n m1 m2)
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
   apply candYij_isSome
-  · simp only [candBound, upperBound3]; omega
-  · simp only [candBound, upperBound3]; omega
-  · simp only [candBound, upperBound3]; omega
+  · simp only [candBound, upperBound3]; lia
+  · simp only [candBound, upperBound3]; lia
+  · simp only [candBound, upperBound3]; lia
 
 private def candYij_isSome_02 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hp1_pos : p1 m1 ≥ 1) (hp3 : p3 m1 < p3 m2) :
@@ -5434,9 +5452,9 @@ private def candYij_isSome_02 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
   have hn3 : n.c3 > 0 := hv.2.2.1
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   apply candYij_isSome
-  · simp only [candBound, upperBound3]; omega
-  · simp only [candBound, upperBound3]; omega
-  · simp only [candBound, upperBound3]; omega
+  · simp only [candBound, upperBound3]; lia
+  · simp only [candBound, upperBound3]; lia
+  · simp only [candBound, upperBound3]; lia
 
 private def candYij_isSome_12 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hp2_pos : p2 m1 ≥ 1) (hp3 : p3 m1 < p3 m2) :
@@ -5446,9 +5464,9 @@ private def candYij_isSome_12 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
   have hn3 : n.c3 > 0 := hv.2.2.1
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   apply candYij_isSome
-  · simp only [candBound, upperBound3]; omega
-  · simp only [candBound, upperBound3]; omega
-  · simp only [candBound, upperBound3]; omega
+  · simp only [candBound, upperBound3]; lia
+  · simp only [candBound, upperBound3]; lia
+  · simp only [candBound, upperBound3]; lia
 
 private def candYij_isSome_00 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hp1_le : p1 m2 ≤ p1 m1) (hp1_pos : p1 m2 ≥ 1) :
@@ -5458,9 +5476,9 @@ private def candYij_isSome_00 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
   have hn3 : n.c3 > 0 := hv.2.2.1
   have hp_m2 : p1 m2 = (m2.c1 : Int) := rfl
   apply candYij_isSome
-  · simp only [candBound, upperBound3]; omega
-  · simp only [candBound, upperBound3]; omega
-  · simp only [candBound, upperBound3]; omega
+  · simp only [candBound, upperBound3]; lia
+  · simp only [candBound, upperBound3]; lia
+  · simp only [candBound, upperBound3]; lia
 
 private def candYij_isSome_11 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hp2_le : p2 m2 ≤ p2 m1) (hp2_pos : p2 m2 ≥ 1) :
@@ -5470,9 +5488,9 @@ private def candYij_isSome_11 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
   have hn3 : n.c3 > 0 := hv.2.2.1
   have hp_m2 : p2 m2 = (m2.c1 : Int) + m2.c2 := rfl
   apply candYij_isSome
-  · simp only [candBound, upperBound3]; omega
-  · simp only [candBound, upperBound3]; omega
-  · simp only [candBound, upperBound3]; omega
+  · simp only [candBound, upperBound3]; lia
+  · simp only [candBound, upperBound3]; lia
+  · simp only [candBound, upperBound3]; lia
 
 private def case2a_branchA_all_nn_22_11 (m1 m2 y12 y22 zB : Vec3)
     (hp1_eq : p1 m1 = p1 m2) (hdp2 : p2 m2 < p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -5498,52 +5516,52 @@ private def case2a_branchA_all_nn_22_11 (m1 m2 y12 y22 zB : Vec3)
       apply Classical.byContradiction; intro hnot
       rcases hmA with hmA_eq | hmA_eq <;> rcases hmB with hmB_eq | hmB_eq <;>
         · rw [hmA_eq] at hA1 h_xle hnot h_direct; rw [hmB_eq] at hB1 hB2 h_xle hnot h_direct
-          clear h11_12_22 h11_11_22 h12_11_22 h22_11_12 h_m2m2 h_m1m2 hcr; omega
+          clear h11_12_22 h11_11_22 h12_11_22 h22_11_12 h_m2m2 h_m1m2 hcr; lia
     have hmul : (-(p2 mA - p2 y22)) * (-(p3 mB - p3 zB)) < (p2 mB - p2 zB) * (p3 mA - p3 y22) := by
       rcases h_lt with hlt1 | hlt2
-      · exact Int.lt_of_lt_of_le (Int.mul_lt_mul_of_pos_right hlt1 (by omega)) (Int.mul_le_mul_of_nonneg_left h_xle.2 (by omega))
-      · exact Int.lt_of_le_of_lt (Int.mul_le_mul_of_nonneg_right h_xle.1 (by omega)) (Int.mul_lt_mul_of_pos_left hlt2 (by omega))
-    omega
+      · exact Int.lt_of_lt_of_le (Int.mul_lt_mul_of_pos_right hlt1 (by lia)) (Int.mul_le_mul_of_nonneg_left h_xle.2 (by lia))
+      · exact Int.lt_of_le_of_lt (Int.mul_le_mul_of_nonneg_right h_xle.1 (by lia)) (Int.mul_lt_mul_of_pos_left hlt2 (by lia))
+    lia
   · rcases hmA with hmA_eq | hmA_eq
     · rcases hmB with hmB_eq | hmB_eq
       · rw [hmA_eq] at hA1 hcr h_direct h_xle; rw [hmB_eq] at hB1 hB2 hcr h_direct h_xle
         have hc_1 : p3 m2 - p3 m1 = 1 := by
-          clear h11_11_22 h12_11_22 h22_11_12 h_m2m2 h_m1m2 h_direct h_xle hcr; omega
+          clear h11_11_22 h12_11_22 h22_11_12 h_m2m2 h_m1m2 h_direct h_xle hcr; lia
         by_cases hzB_gt : p3 zB ≥ p3 m1 + 2
-        · clear h11_12_22 h11_11_22 h22_11_12 h_m2m2 h_m1m2 h_direct h_xle hcr hy12_2 hy12_3; omega
-        · clear h11_12_22 h12_11_22 h22_11_12 h_m2m2 h_m1m2 hcr hy12_2 hy12_3; omega
+        · clear h11_12_22 h11_11_22 h22_11_12 h_m2m2 h_m1m2 h_direct h_xle hcr hy12_2 hy12_3; lia
+        · clear h11_12_22 h12_11_22 h22_11_12 h_m2m2 h_m1m2 hcr hy12_2 hy12_3; lia
       · rw [hmA_eq] at hA1 hcr h_direct h_xle; rw [hmB_eq] at hB1 hB2 hcr h_direct h_xle
-        clear h11_12_22 h11_11_22 h22_11_12 h_m2m2 h_direct hcr hy12_2 hy12_3; omega
+        clear h11_12_22 h11_11_22 h22_11_12 h_m2m2 h_direct hcr hy12_2 hy12_3; lia
     · rcases hmB with hmB_eq | hmB_eq
       · rw [hmA_eq] at hA1 hcr h_direct h_xle; rw [hmB_eq] at hB1 hB2 hcr h_direct h_xle
         by_cases hp2_y22_ge : p2 y22 ≥ p2 m1 + 1
         · have hc_1 : p3 m2 - p3 m1 = 1 := by
-            clear h11_11_22 h12_11_22 h22_11_12 h_m2m2 h_m1m2 h_direct h_xle hcr; omega
+            clear h11_11_22 h12_11_22 h22_11_12 h_m2m2 h_m1m2 h_direct h_xle hcr; lia
           have hzB_eq : p3 zB = p3 m1 + 1 := by
-            clear h11_11_22 h12_11_22 h22_11_12 h_m2m2 h11_12_22 h_direct h_xle hcr hy12_2 hy12_3; omega
-          have hB2_eq : p3 m1 - p3 zB = -1 := by omega
-          have hA2_eq : p3 m2 - p3 y22 = 2 := by omega
+            clear h11_11_22 h12_11_22 h22_11_12 h_m2m2 h11_12_22 h_direct h_xle hcr hy12_2 hy12_3; lia
+          have hB2_eq : p3 m1 - p3 zB = -1 := by lia
+          have hA2_eq : p3 m2 - p3 y22 = 2 := by lia
           rw [hB2_eq, hA2_eq] at hcr
-          clear h12_11_22 h22_11_12 h_m2m2 h_m1m2 h11_12_22 h_direct h_xle hy12_2 hy12_3; omega
+          clear h12_11_22 h22_11_12 h_m2m2 h_m1m2 h11_12_22 h_direct h_xle hy12_2 hy12_3; lia
         · have hzB_gt : p3 zB ≥ p3 m2 + 2 := by
-            clear h11_11_22 h12_11_22 h22_11_12 h_m2m2 h_m1m2 h11_12_22 h_direct hcr hy12_2 hy12_3; omega
+            clear h11_11_22 h12_11_22 h22_11_12 h_m2m2 h_m1m2 h11_12_22 h_direct hcr hy12_2 hy12_3; lia
           have hzB_ub : p3 zB ≤ 2 * p3 m2 - p3 m1 := by
-            clear h11_11_22 h12_11_22 h22_11_12 h_m1m2 h11_12_22 h_direct h_xle hcr hy12_2 hy12_3; omega
+            clear h11_11_22 h12_11_22 h22_11_12 h_m1m2 h11_12_22 h_direct h_xle hcr hy12_2 hy12_3; lia
           by_cases hp2_diff1 : p2 m1 = p2 m2 + 1
-          · have hA1_eq : p2 m2 - p2 y22 = -1 := by omega
-            have hB1_eq : p2 m1 - p2 zB = 2 := by omega
-            have hy1_eq : p3 m2 - p3 y22 = p3 m2 - p3 m1 + 1 := by omega
+          · have hA1_eq : p2 m2 - p2 y22 = -1 := by lia
+            have hB1_eq : p2 m1 - p2 zB = 2 := by lia
+            have hy1_eq : p3 m2 - p3 y22 = p3 m2 - p3 m1 + 1 := by lia
             rw [hA1_eq, hB1_eq, hy1_eq] at hcr
-            clear h11_11_22 h12_11_22 h22_11_12 h_m2m2 h_m1m2 h11_12_22 h_direct h_xle hy12_2 hy12_3; omega
-          · clear h11_11_22 h12_11_22 h_m2m2 h_m1m2 h11_12_22 h_direct h_xle hcr; omega
+            clear h11_11_22 h12_11_22 h22_11_12 h_m2m2 h_m1m2 h11_12_22 h_direct h_xle hy12_2 hy12_3; lia
+          · clear h11_11_22 h12_11_22 h_m2m2 h_m1m2 h11_12_22 h_direct h_xle hcr; lia
       · rw [hmA_eq] at hA1 hcr h_direct h_xle; rw [hmB_eq] at hB1 hB2 hcr h_direct h_xle
         by_cases hp2_y22_ge : p2 y22 ≥ p2 m1 + 1
         · have hc_1 : p3 m2 - p3 m1 = 1 := by
-            clear h11_11_22 h12_11_22 h22_11_12 h_m2m2 h_m1m2 h_direct h_xle hcr; omega
-          clear h11_11_22 h22_11_12 h_m2m2 h_m1m2 h11_12_22 h_direct h_xle hcr hy12_2 hy12_3; omega
+            clear h11_11_22 h12_11_22 h22_11_12 h_m2m2 h_m1m2 h_direct h_xle hcr; lia
+          clear h11_11_22 h22_11_12 h_m2m2 h_m1m2 h11_12_22 h_direct h_xle hcr hy12_2 hy12_3; lia
         · by_cases hp2_y22_2 : p2 y22 ≥ p2 m2 + 2
-          · clear h11_11_22 h12_11_22 h_m2m2 h_m1m2 h11_12_22 h_direct h_xle hcr; omega
-          · clear h11_11_22 h12_11_22 h22_11_12 h11_12_22 h_m1m2 h_direct hcr hy12_2 hy12_3; omega
+          · clear h11_11_22 h12_11_22 h_m2m2 h_m1m2 h11_12_22 h_direct h_xle hcr; lia
+          · clear h11_11_22 h12_11_22 h22_11_12 h11_12_22 h_m1m2 h_direct hcr hy12_2 hy12_3; lia
 
 private def case2a_branchA_all_nn (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hp1_eq : p1 m1 = p1 m2) (hdp2 : p2 m2 < p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -5563,13 +5581,13 @@ private def case2a_branchA_all_nn (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
-  have hdp2_le : p2 m2 ≤ p2 m1 := by omega
-  obtain ⟨_, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by omega) hy00
+  have hdp2_le : p2 m2 ≤ p2 m1 := by lia
+  obtain ⟨_, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by lia) hy00
   obtain ⟨_, hy22_1_lb, hy22_1_le1, hy22_1_le3, hy22_2_lb, hy22_2_le2, hy22_2_le3, hy22_3⟩ := candYij_eval_22 n m1 m2 y22 hm1 hdp3 hy22
-  obtain ⟨_, hy02_1, hy02_2_lb, hy02_2_le2, hy02_2_le3, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+  obtain ⟨_, hy02_1, hy02_2_lb, hy02_2_le2, hy02_2_le3, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
   obtain ⟨_, hy12_1_lb, hy12_1_le1, hy12_1_le2, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2_le hdp3 hy12
-  have hp1_y12_ge : p1 y12 ≥ p1 m1 := hy12_1_lb (p1 m1) (by simp only [p1]; omega) (by omega)
-  have hp1_y22_ge : p1 y22 ≥ p1 m1 := hy22_1_lb (p1 m1) (by simp only [p1]; omega) (by omega)
+  have hp1_y12_ge : p1 y12 ≥ p1 m1 := hy12_1_lb (p1 m1) (by simp only [p1]; lia) (by lia)
+  have hp1_y22_ge : p1 y22 ≥ p1 m1 := hy22_1_lb (p1 m1) (by simp only [p1]; lia) (by lia)
   have hp2_y22_lb : p2 y22 ≥ min (p2 m1) (p3 m1 - 1) :=
     hy22_2_lb (min (p2 m1) (p3 m1 - 1)) (by simp only [p2]; omega) (by omega)
   clear hy22_1_lb hy22_2_lb hy02_2_lb hy12_1_lb
@@ -5590,16 +5608,16 @@ private def case2a_branchA_all_nn (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hm
     simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hpS
     rcases hm with hm_eq | hm_eq <;> rw [hm_eq] at hd1 hq1 hq2 <;> rcases hpS with rfl | rfl | rfl | rfl | rfl
-    · rw [hy00] at hz; rcases Option.some.inj hz with rfl; omega
-    · obtain ⟨_, _, _, _, hp2_eq, _⟩ := candYij_eval_11 n m1 m2 z hm1 hm2 hdp2_le hz; omega
-    · rw [hy22] at hz; rcases Option.some.inj hz with rfl; omega
-    · rw [hy02] at hz; rcases Option.some.inj hz with rfl; omega
-    · rw [hy12] at hz; rcases Option.some.inj hz with rfl; omega
-    · rw [hy00] at hz; rcases Option.some.inj hz with rfl; omega
-    · obtain ⟨_, _, _, _, hp2_eq, _⟩ := candYij_eval_11 n m1 m2 z hm1 hm2 hdp2_le hz; omega
-    · rw [hy22] at hz; rcases Option.some.inj hz with rfl; omega
-    · rw [hy02] at hz; rcases Option.some.inj hz with rfl; omega
-    · rw [hy12] at hz; rcases Option.some.inj hz with rfl; omega
+    · rw [hy00] at hz; rcases Option.some.inj hz with rfl; lia
+    · obtain ⟨_, _, _, _, hp2_eq, _⟩ := candYij_eval_11 n m1 m2 z hm1 hm2 hdp2_le hz; lia
+    · rw [hy22] at hz; rcases Option.some.inj hz with rfl; lia
+    · rw [hy02] at hz; rcases Option.some.inj hz with rfl; lia
+    · rw [hy12] at hz; rcases Option.some.inj hz with rfl; lia
+    · rw [hy00] at hz; rcases Option.some.inj hz with rfl; lia
+    · obtain ⟨_, _, _, _, hp2_eq, _⟩ := candYij_eval_11 n m1 m2 z hm1 hm2 hdp2_le hz; lia
+    · rw [hy22] at hz; rcases Option.some.inj hz with rfl; lia
+    · rw [hy02] at hz; rcases Option.some.inj hz with rfl; lia
+    · rw [hy12] at hz; rcases Option.some.inj hz with rfl; lia
   · exfalso
     have hy22_mem : y22 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 2 2 (by simp) (by simp) y22 hy22
     have hy12_mem : y12 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) y12 hy12
@@ -5632,40 +5650,40 @@ private def case2a_branchA_all_nn (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
           · exact no2Psum_elim n m1 m2 m2 m2 zA zB hNo (by simp) (by simp) hzA_mem hzB_mem h_m2m2.1 h_m2m2.2.1 h_m2m2.2.2
           · by_cases h_m1m2 : p1 m1 + p1 m2 ≤ p1 zA + p1 zB ∧ p2 m1 + p2 m2 ≤ p2 zA + p2 zB ∧ p3 m1 + p3 m2 ≤ p3 zA + p3 zB
             · exact no2Psum_elim n m1 m2 m1 m2 zA zB hNo (by simp) (by simp) hzA_mem hzB_mem h_m1m2.1 h_m1m2.2.1 h_m1m2.2.2
-            · have hp1zA : p1 zA = p1 m1 := by rcases hmA with rfl | rfl <;> omega
-              have hp1zB : p1 zB = p1 m1 := by rcases hmB with rfl | rfl <;> omega
+            · have hp1zA : p1 zA = p1 m1 := by rcases hmA with rfl | rfl <;> lia
+              have hp1zB : p1 zB = p1 m1 := by rcases hmB with rfl | rfl <;> lia
               simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hpAS hpBS
               have hzA_opts : (pA = (2, 2)) ∨ (mA = m2 ∧ pA = (1, 2)) := by
                 rcases hpAS with rfl | rfl | rfl | rfl | rfl
                 · rw [hy00] at hzA; rcases Option.some.inj hzA with rfl
-                  rcases hmA with hmA_eq | hmA_eq <;> rw [hmA_eq] at hdA1 <;> omega
+                  rcases hmA with hmA_eq | hmA_eq <;> rw [hmA_eq] at hdA1 <;> lia
                 · obtain ⟨_, _, _, _, hp2_eq, _⟩ := candYij_eval_11 n m1 m2 zA hm1 hm2 hdp2_le hzA
-                  rcases hmA with hmA_eq | hmA_eq <;> rw [hmA_eq] at hA1 <;> omega
+                  rcases hmA with hmA_eq | hmA_eq <;> rw [hmA_eq] at hA1 <;> lia
                 · left; rfl
                 · rw [hy02] at hzA; rcases Option.some.inj hzA with rfl
-                  rcases hmA with hmA_eq | hmA_eq <;> rw [hmA_eq] at hdA1 <;> omega
+                  rcases hmA with hmA_eq | hmA_eq <;> rw [hmA_eq] at hdA1 <;> lia
                 · rcases hmA with rfl | rfl
-                  · rw [hy12] at hzA; rcases Option.some.inj hzA with rfl; omega
+                  · rw [hy12] at hzA; rcases Option.some.inj hzA with rfl; lia
                   · right; exact ⟨rfl, rfl⟩
               have hzB_opts : (pB = (1, 1)) ∨ (mB = m1 ∧ pB = (1, 2)) := by
                 rcases hpBS with rfl | rfl | rfl | rfl | rfl
                 · rw [hy00] at hzB; rcases Option.some.inj hzB with rfl
-                  rcases hmB with hmB_eq | hmB_eq <;> rw [hmB_eq] at hdB1 <;> omega
+                  rcases hmB with hmB_eq | hmB_eq <;> rw [hmB_eq] at hdB1 <;> lia
                 · left; rfl
                 · rw [hy22] at hzB; rcases Option.some.inj hzB with rfl
-                  rcases hmB with hmB_eq | hmB_eq <;> rw [hmB_eq] at hB1 hB2 <;> omega
+                  rcases hmB with hmB_eq | hmB_eq <;> rw [hmB_eq] at hB1 hB2 <;> lia
                 · rw [hy02] at hzB; rcases Option.some.inj hzB with rfl
-                  rcases hmB with hmB_eq | hmB_eq <;> rw [hmB_eq] at hdB1 <;> omega
+                  rcases hmB with hmB_eq | hmB_eq <;> rw [hmB_eq] at hdB1 <;> lia
                 · rcases hmB with rfl | rfl
                   · right; exact ⟨rfl, rfl⟩
-                  · rw [hy12] at hzB; rcases Option.some.inj hzB with rfl; omega
+                  · rw [hy12] at hzB; rcases Option.some.inj hzB with rfl; lia
               by_cases hx1_zero : p2 mA - p2 zA = 0
               · rw [hx1_zero] at hcr
                 have h_pos_rhs : (p2 mB - p2 zB) * (p3 mA - p3 zA) ≥ 1 := Int.mul_pos hB1 hA2
-                simp only [Int.neg_zero, Int.zero_mul] at hcr; omega
-              · have hx1_neg : p2 mA - p2 zA ≤ -1 := by omega
+                simp only [Int.neg_zero, Int.zero_mul] at hcr; lia
+              · have hx1_neg : p2 mA - p2 zA ≤ -1 := by lia
                 have hp2_y22_or : p2 y22 ≥ p2 m1 ∨ p2 y22 ≥ p3 m1 - 1 := by
-                  clear h12_12 h11_12_22 h_direct h_m2m2 h_m1m2 hcr hdom hNo hm1 hm2 hv hall S diffs0 L hqAL hqBL hdA hdB hdA_f hdB_f hAeq hBeq hzA_mem hzB_mem hmA' hmB' hzA hzB hy12_mem hy22_mem; omega
+                  clear h12_12 h11_12_22 h_direct h_m2m2 h_m1m2 hcr hdom hNo hm1 hm2 hv hall S diffs0 L hqAL hqBL hdA hdB hdA_f hdB_f hAeq hBeq hzA_mem hzB_mem hmA' hmB' hzA hzB hy12_mem hy22_mem; lia
                 clear hp2_y22_lb
                 rcases hzA_opts with rfl | ⟨hmA_eq, rfl⟩
                 · rw [hy22] at hzA; rcases Option.some.inj hzA with rfl
@@ -5686,20 +5704,20 @@ private def case2a_branchA_all_nn (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
                     clear hdom hNo hy22_mem hy12_mem hm1 hm2 hv hall S diffs0 L hqAL hqBL hdA hdB hdA_f hdB_f hAeq hBeq hzA_mem hzB_mem hmA' hmB'
                     clear hy00 hy22 hy02 hy12 hzA hy00_1 hy00_2 hy00_3 hy02_1 hy02_2_le2 hy02_2_le3 hy02_3 hy12_1_le1 hy12_1_le2 hp1_y22_ge hm1_box hm2_box hp_m1 hp_m2
                     rcases hmA with hmA_eq | hmA_eq <;> rw [hmA_eq] at hdA1 hA1 hA2 hcr h_direct hx1_neg
-                    · clear h12_12 h_m2m2 h_m1m2 hp2_y22_or hcr; omega
+                    · clear h12_12 h_m2m2 h_m1m2 hp2_y22_or hcr; lia
                     · have hp2_m2_eq : p2 m2 = p2 m1 - 1 := by
-                        clear hx1_zero h11_12_22 h_m2m2 h_m1m2 h_direct hcr hp2_y22_or; omega
+                        clear hx1_zero h11_12_22 h_m2m2 h_m1m2 h_direct hcr hp2_y22_or; lia
                       have hp2_y22_le : p2 y22 ≤ p2 m1 := by
-                        clear hx1_zero h12_12 h_m2m2 h_m1m2 h_direct hcr hp2_y22_or; omega
+                        clear hx1_zero h12_12 h_m2m2 h_m1m2 h_direct hcr hp2_y22_or; lia
                       have h_xle : -(p2 m2 - p2 y22) ≤ p2 m1 - p2 y12 ∧ -(p3 m1 - p3 y12) ≤ p3 m2 - p3 y22 := by
-                        clear hx1_zero h12_12 h11_12_22 h_m2m2 h_m1m2 h_direct hcr hp2_y22_or; omega
+                        clear hx1_zero h12_12 h11_12_22 h_m2m2 h_m1m2 h_direct hcr hp2_y22_or; lia
                       have h_lt : -(p2 m2 - p2 y22) < p2 m1 - p2 y12 ∨ -(p3 m1 - p3 y12) < p3 m2 - p3 y22 := by
-                        right; clear hx1_zero h12_12 h11_12_22 h_m2m2 h_m1m2 h_direct hcr hp2_y22_or; omega
+                        right; clear hx1_zero h12_12 h11_12_22 h_m2m2 h_m1m2 h_direct hcr hp2_y22_or; lia
                       have hmul : (-(p2 m2 - p2 y22)) * (-(p3 m1 - p3 y12)) < (p2 m1 - p2 y12) * (p3 m2 - p3 y22) := by
                         rcases h_lt with hlt1 | hlt2
-                        · exact Int.lt_of_lt_of_le (Int.mul_lt_mul_of_pos_right hlt1 (by omega)) (Int.mul_le_mul_of_nonneg_left h_xle.2 (by omega))
-                        · exact Int.lt_of_le_of_lt (Int.mul_le_mul_of_nonneg_right h_xle.1 (by omega)) (Int.mul_lt_mul_of_pos_left hlt2 (by omega))
-                      omega
+                        · exact Int.lt_of_lt_of_le (Int.mul_lt_mul_of_pos_right hlt1 (by lia)) (Int.mul_le_mul_of_nonneg_left h_xle.2 (by lia))
+                        · exact Int.lt_of_le_of_lt (Int.mul_le_mul_of_nonneg_right h_xle.1 (by lia)) (Int.mul_lt_mul_of_pos_left hlt2 (by lia))
+                      lia
                 · rw [hmA_eq] at hdA1 hA1 hA2 hcr h_direct hx1_neg; rw [hy12] at hzA; rcases Option.some.inj hzA with rfl
                   rcases hzB_opts with rfl | ⟨hmB_eq, rfl⟩
                   · obtain ⟨_, _, _, _, hp2_eq, hp3_eq⟩ := candYij_eval_11 n m1 m2 zB hm1 hm2 hdp2_le hzB
@@ -5710,20 +5728,20 @@ private def case2a_branchA_all_nn (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
                       clear hy00 hy22 hy02 hy12 hzA hy00_1 hy00_2 hy00_3 hy02_1 hy02_2_le2 hy02_2_le3 hy02_3 hy12_1_le1 hy12_1_le2 hp1_y22_ge hm1_box hm2_box hp_m1 hp_m2 hp2_y22_or
                       rcases hmB with hmB_eq | hmB_eq <;> rw [hmB_eq] at hdB1 hB1 hB2 hcr h_direct
                       · have hc1 : p3 m2 - p3 m1 = 1 := by
-                          clear hx1_zero h11_12_22 h_m2m2 h_m1m2 h_direct h22_11_12 hcr; omega
+                          clear hx1_zero h11_12_22 h_m2m2 h_m1m2 h_direct h22_11_12 hcr; lia
                         have h_xle : -(p2 m2 - p2 y12) ≤ p2 m1 - p2 zB ∧ -(p3 m1 - p3 zB) ≤ p3 m2 - p3 y12 := by
-                          clear hx1_zero h12_12 h11_12_22 h_m2m2 h_m1m2 hcr; omega
+                          clear hx1_zero h12_12 h11_12_22 h_m2m2 h_m1m2 hcr; lia
                         have h_lt : -(p2 m2 - p2 y12) < p2 m1 - p2 zB ∨ -(p3 m1 - p3 zB) < p3 m2 - p3 y12 := by
                           apply Classical.byContradiction; intro hnot
-                          clear hx1_zero h12_12 h11_12_22 h_m2m2 h_m1m2 hcr; omega
+                          clear hx1_zero h12_12 h11_12_22 h_m2m2 h_m1m2 hcr; lia
                         have hmul : (-(p2 m2 - p2 y12)) * (-(p3 m1 - p3 zB)) < (p2 m1 - p2 zB) * (p3 m2 - p3 y12) := by
                           rcases h_lt with hlt1 | hlt2
-                          · exact Int.lt_of_lt_of_le (Int.mul_lt_mul_of_pos_right hlt1 (by omega)) (Int.mul_le_mul_of_nonneg_left h_xle.2 (by omega))
-                          · exact Int.lt_of_le_of_lt (Int.mul_le_mul_of_nonneg_right h_xle.1 (by omega)) (Int.mul_lt_mul_of_pos_left hlt2 (by omega))
-                        omega
-                      · clear h12_12 h11_12_22 h_m2m2 h_m1m2 h_direct hcr; omega
+                          · exact Int.lt_of_lt_of_le (Int.mul_lt_mul_of_pos_right hlt1 (by lia)) (Int.mul_le_mul_of_nonneg_left h_xle.2 (by lia))
+                          · exact Int.lt_of_le_of_lt (Int.mul_le_mul_of_nonneg_right h_xle.1 (by lia)) (Int.mul_lt_mul_of_pos_left hlt2 (by lia))
+                        lia
+                      · clear h12_12 h11_12_22 h_m2m2 h_m1m2 h_direct hcr; lia
                   · rw [hmB_eq] at hdB1 hB1 hB2 hcr h_direct; rw [hy12] at hzB; rcases Option.some.inj hzB with rfl
-                    clear h11_12_22 h_m2m2 h_m1m2 h_direct hp2_y22_or hcr; omega
+                    clear h11_12_22 h_m2m2 h_m1m2 h_direct hp2_y22_or hcr; lia
 
 private def case2a_branchA_eps_pair (n m1 m2 y00 y22 y02 y12 : Vec3)
     (hm1 : InBox n m1) (hm2 : InBox n m2)
@@ -5749,81 +5767,81 @@ private def case2a_branchA_eps_pair (n m1 m2 y00 y22 y02 y12 : Vec3)
     (h11_00_22 : ¬(p1 m1 + p1 m1 ≤ p1 y00 + p1 y22 ∧ p2 m1 + p2 m1 ≤ p2 y00 + p2 y22 ∧ p3 m1 + p3 m1 ≤ p3 y00 + p3 y22))
     (h22_00_12 : ¬(p1 m2 + p1 m2 ≤ p1 y00 + p1 y12 ∧ p2 m2 + p2 m2 ≤ p2 y00 + p2 y12 ∧ p3 m2 + p3 m2 ≤ p3 y00 + p3 y12)) :
     False := by
-  have hdp2_le : p2 m2 ≤ p2 m1 := by omega
+  have hdp2_le : p2 m2 ≤ p2 m1 := by lia
   have hm1_box : m1.c1 ≤ n.c1 ∧ m1.c2 ≤ n.c2 ∧ m1.c3 ≤ n.c3 := hm1
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
-  have hp1_le_p2_y22 : p1 y22 ≤ p2 y22 := by simp only [p1, p2]; omega
+  have hp1_le_p2_y22 : p1 y22 ≤ p2 y22 := by simp only [p1, p2]; lia
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hpAS hpBS
   by_cases hx1_zero : p2 mA - p2 zA = 0
   · rw [hx1_zero] at hcr
     have h_pos_rhs : (p2 mB - p2 zB) * (p3 mA - p3 zA) ≥ 1 := Int.mul_pos hB1 hA2
-    simp only [Int.neg_zero, Int.zero_mul] at hcr; omega
-  · have hx1_neg : p2 mA - p2 zA ≤ -1 := by omega
-    have hm1_p2_lt_y00 : p2 y00 < p2 m1 := by omega
-    have hm2_p2_eq : p2 m2 = p2 m1 - 1 := by omega
-    have hm1_c2_eq : m1.c2 = n.c2 := by omega
-    have hp2_y00_eq : p2 y00 = p2 m2 := by omega
-    have hp3_y00_ge : p3 y00 ≥ p3 m2 := by omega
-    have hp2_y22_le : p2 y22 ≤ p2 m1 := by omega
+    simp only [Int.neg_zero, Int.zero_mul] at hcr; lia
+  · have hx1_neg : p2 mA - p2 zA ≤ -1 := by lia
+    have hm1_p2_lt_y00 : p2 y00 < p2 m1 := by lia
+    have hm2_p2_eq : p2 m2 = p2 m1 - 1 := by lia
+    have hm1_c2_eq : m1.c2 = n.c2 := by lia
+    have hp2_y00_eq : p2 y00 = p2 m2 := by lia
+    have hp3_y00_ge : p3 y00 ≥ p3 m2 := by lia
+    have hp2_y22_le : p2 y22 ≤ p2 m1 := by lia
     by_cases hp3_y00_eq : p3 y00 = p3 m2
     · have hp2_y11_le : ∀ z, candYij n m1 m2 1 1 = some z → p2 z ≤ p2 m2 ∧ p3 z ≤ p3 m2 := by
         intro z hz11
         obtain ⟨_, _, _, _, hz2, hz3⟩ := candYij_eval_11 n m1 m2 z hm1 hm2 hdp2_le hz11
-        omega
+        lia
       have hp3_zB_le : p3 zB ≤ p3 m2 := by
         rcases hpBS with rfl | rfl | rfl | rfl | rfl
-        · rw [hy00] at hzB; rcases Option.some.inj hzB with rfl; omega
+        · rw [hy00] at hzB; rcases Option.some.inj hzB with rfl; lia
         · exact (hp2_y11_le zB hzB).2
-        · rw [hy22] at hzB; rcases Option.some.inj hzB with rfl; omega
-        · rw [hy02] at hzB; rcases Option.some.inj hzB with rfl; omega
-        · rw [hy12] at hzB; rcases Option.some.inj hzB with rfl; omega
+        · rw [hy22] at hzB; rcases Option.some.inj hzB with rfl; lia
+        · rw [hy02] at hzB; rcases Option.some.inj hzB with rfl; lia
+        · rw [hy12] at hzB; rcases Option.some.inj hzB with rfl; lia
       have hmB_eq : mB = m1 := by
         rcases hmB with hmB_eq | hmB_eq
         · exact hmB_eq
-        · exfalso; rw [hmB_eq] at hB2; omega
+        · exfalso; rw [hmB_eq] at hB2; lia
       rw [hmB_eq] at hB1 hB2 hcr
       have hzA_is_22 : mA = m2 ∧ pA = (2, 2) := by
         rcases hmA with hmA_eq | hmA_eq <;> rw [hmA_eq] at hA1 hA2 hx1_neg <;> rcases hpAS with rfl | rfl | rfl | rfl | rfl
-        · rw [hy00] at hzA; rcases Option.some.inj hzA with rfl; omega
-        · exact absurd ((hp2_y11_le zA hzA).1) (by omega)
-        · rw [hy22] at hzA; rcases Option.some.inj hzA with rfl; omega
-        · rw [hy02] at hzA; rcases Option.some.inj hzA with rfl; omega
-        · rw [hy12] at hzA; rcases Option.some.inj hzA with rfl; omega
-        · rw [hy00] at hzA; rcases Option.some.inj hzA with rfl; omega
-        · exact absurd ((hp2_y11_le zA hzA).1) (by omega)
+        · rw [hy00] at hzA; rcases Option.some.inj hzA with rfl; lia
+        · exact absurd ((hp2_y11_le zA hzA).1) (by lia)
+        · rw [hy22] at hzA; rcases Option.some.inj hzA with rfl; lia
+        · rw [hy02] at hzA; rcases Option.some.inj hzA with rfl; lia
+        · rw [hy12] at hzA; rcases Option.some.inj hzA with rfl; lia
+        · rw [hy00] at hzA; rcases Option.some.inj hzA with rfl; lia
+        · exact absurd ((hp2_y11_le zA hzA).1) (by lia)
         · exact ⟨hmA_eq, rfl⟩
-        · rw [hy02] at hzA; rcases Option.some.inj hzA with rfl; omega
-        · rw [hy12] at hzA; rcases Option.some.inj hzA with rfl; omega
+        · rw [hy02] at hzA; rcases Option.some.inj hzA with rfl; lia
+        · rw [hy12] at hzA; rcases Option.some.inj hzA with rfl; lia
       rcases hzA_is_22 with ⟨hmA_eq, hpA_eq⟩
       rw [hmA_eq] at hA1 hA2 hcr hx1_neg; rw [hpA_eq] at hzA
       rw [hy22] at hzA; rcases Option.some.inj hzA with rfl
-      have hx1_m1 : p2 m2 - p2 y22 = -1 := by omega
-      have h_neg_y2 : -(p3 m1 - p3 zB) ≤ p3 m2 - p3 m1 := by omega
-      have hy1_gt : p3 m2 - p3 y22 = p3 m2 - p3 m1 + 1 := by omega
+      have hx1_m1 : p2 m2 - p2 y22 = -1 := by lia
+      have h_neg_y2 : -(p3 m1 - p3 zB) ≤ p3 m2 - p3 m1 := by lia
+      have hy1_gt : p3 m2 - p3 y22 = p3 m2 - p3 m1 + 1 := by lia
       rw [hx1_m1, hy1_gt] at hcr
       have h_rhs : 1 * (p3 m2 - p3 m1 + 1) ≤ (p2 m1 - p2 zB) * (p3 m2 - p3 m1 + 1) :=
-        Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-      omega
-    · have hp3_y00_gt : p3 y00 ≥ p3 m2 + 1 := by omega
+        Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+      lia
+    · have hp3_y00_gt : p3 y00 ≥ p3 m2 + 1 := by lia
       have hm1_c3_0 : p3 m1 = p2 m1 := by
         apply Classical.byContradiction; intro hc3
-        have : p2 y22 ≥ p2 m1 := by clear h12_00_22 hcr; omega
-        clear hp2_y22_or hcr; omega
-      have hp2_y22_eq : p2 y22 = p2 m2 := by clear h12_00_22 hp2_y22_or hcr; omega
+        have : p2 y22 ≥ p2 m1 := by clear h12_00_22 hcr; lia
+        clear hp2_y22_or hcr; lia
+      have hp2_y22_eq : p2 y22 = p2 m2 := by clear h12_00_22 hp2_y22_or hcr; lia
       clear h12_00_22 hp2_y22_or hcr
       rcases hmA with hmA_eq | hmA_eq <;> rw [hmA_eq] at hA1 hA2 hx1_neg <;> rcases hpAS with rfl | rfl | rfl | rfl | rfl
-      · rw [hy00] at hzA; rcases Option.some.inj hzA with rfl; omega
-      · obtain ⟨_, _, _, _, hz2, _⟩ := candYij_eval_11 n m1 m2 zA hm1 hm2 hdp2_le hzA; omega
-      · rw [hy22] at hzA; rcases Option.some.inj hzA with rfl; omega
-      · rw [hy02] at hzA; rcases Option.some.inj hzA with rfl; omega
-      · rw [hy12] at hzA; rcases Option.some.inj hzA with rfl; omega
-      · rw [hy00] at hzA; rcases Option.some.inj hzA with rfl; omega
-      · obtain ⟨_, _, _, _, hz2, _⟩ := candYij_eval_11 n m1 m2 zA hm1 hm2 hdp2_le hzA; omega
-      · rw [hy22] at hzA; rcases Option.some.inj hzA with rfl; omega
-      · rw [hy02] at hzA; rcases Option.some.inj hzA with rfl; omega
-      · rw [hy12] at hzA; rcases Option.some.inj hzA with rfl; omega
+      · rw [hy00] at hzA; rcases Option.some.inj hzA with rfl; lia
+      · obtain ⟨_, _, _, _, hz2, _⟩ := candYij_eval_11 n m1 m2 zA hm1 hm2 hdp2_le hzA; lia
+      · rw [hy22] at hzA; rcases Option.some.inj hzA with rfl; lia
+      · rw [hy02] at hzA; rcases Option.some.inj hzA with rfl; lia
+      · rw [hy12] at hzA; rcases Option.some.inj hzA with rfl; lia
+      · rw [hy00] at hzA; rcases Option.some.inj hzA with rfl; lia
+      · obtain ⟨_, _, _, _, hz2, _⟩ := candYij_eval_11 n m1 m2 zA hm1 hm2 hdp2_le hzA; lia
+      · rw [hy22] at hzA; rcases Option.some.inj hzA with rfl; lia
+      · rw [hy02] at hzA; rcases Option.some.inj hzA with rfl; lia
+      · rw [hy12] at hzA; rcases Option.some.inj hzA with rfl; lia
 
 private def case2a_branchA_eps (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hp1_eq : p1 m1 = p1 m2) (hdp2 : p2 m2 < p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -5843,15 +5861,15 @@ private def case2a_branchA_eps (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
-  have hdp2_le : p2 m2 ≤ p2 m1 := by omega
+  have hdp2_le : p2 m2 ≤ p2 m1 := by lia
   have hy00_mem : y00 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 0 (by simp) (by simp) y00 hy00
   have hy22_mem : y22 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 2 2 (by simp) (by simp) y22 hy22
   have hy12_mem : y12 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) y12 hy12
-  obtain ⟨_, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by omega) hy00
+  obtain ⟨_, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by lia) hy00
   obtain ⟨_, hy22_1_lb, hy22_1_le1, hy22_1_le3, hy22_2_lb, hy22_2_le2, hy22_2_le3, hy22_3⟩ := candYij_eval_22 n m1 m2 y22 hm1 hdp3 hy22
-  obtain ⟨_, hy02_1, hy02_2_lb, hy02_2_le2, hy02_2_le3, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+  obtain ⟨_, hy02_1, hy02_2_lb, hy02_2_le2, hy02_2_le3, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
   obtain ⟨_, hy12_1_lb, hy12_1_le1, hy12_1_le2, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2_le hdp3 hy12
-  have hp1_le_p2_y22 : p1 y22 ≤ p2 y22 := by simp only [p1, p2]; omega
+  have hp1_le_p2_y22 : p1 y22 ≤ p2 y22 := by simp only [p1, p2]; lia
   have hp1_y12_ge2 : p1 y12 ≥ (n.c1 : Int) ∨ p1 y12 ≥ p2 m1 - 1 := by
     have := hy12_1_lb (min (n.c1 : Int) (p2 m1 - 1)) (by omega) (by omega); omega
   have hp2_y22_or : p2 y22 ≥ p2 m1 ∨ p2 y22 ≥ p3 m1 - 1 := by
@@ -5882,16 +5900,16 @@ private def case2a_branchA_eps (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
           simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hpS
           clear hdom hNo hy00_mem hy22_mem hy12_mem
           rcases hm with hm_eq | hm_eq <;> rw [hm_eq] at hd_not hq1 hq2 <;> rcases hpS with rfl | rfl | rfl | rfl | rfl
-          · rw [hy00] at hz; rcases Option.some.inj hz with rfl; omega
-          · obtain ⟨_, _, _, _, hp2_eq, _⟩ := candYij_eval_11 n m1 m2 z hm1 hm2 hdp2_le hz; omega
-          · rw [hy22] at hz; rcases Option.some.inj hz with rfl; omega
-          · rw [hy02] at hz; rcases Option.some.inj hz with rfl; omega
-          · rw [hy12] at hz; rcases Option.some.inj hz with rfl; omega
-          · rw [hy00] at hz; rcases Option.some.inj hz with rfl; omega
-          · obtain ⟨_, _, _, _, hp2_eq, _⟩ := candYij_eval_11 n m1 m2 z hm1 hm2 hdp2_le hz; omega
-          · rw [hy22] at hz; rcases Option.some.inj hz with rfl; omega
-          · rw [hy02] at hz; rcases Option.some.inj hz with rfl; omega
-          · rw [hy12] at hz; rcases Option.some.inj hz with rfl; omega
+          · rw [hy00] at hz; rcases Option.some.inj hz with rfl; lia
+          · obtain ⟨_, _, _, _, hp2_eq, _⟩ := candYij_eval_11 n m1 m2 z hm1 hm2 hdp2_le hz; lia
+          · rw [hy22] at hz; rcases Option.some.inj hz with rfl; lia
+          · rw [hy02] at hz; rcases Option.some.inj hz with rfl; lia
+          · rw [hy12] at hz; rcases Option.some.inj hz with rfl; lia
+          · rw [hy00] at hz; rcases Option.some.inj hz with rfl; lia
+          · obtain ⟨_, _, _, _, hp2_eq, _⟩ := candYij_eval_11 n m1 m2 z hm1 hm2 hdp2_le hz; lia
+          · rw [hy22] at hz; rcases Option.some.inj hz with rfl; lia
+          · rw [hy02] at hz; rcases Option.some.inj hz with rfl; lia
+          · rw [hy12] at hz; rcases Option.some.inj hz with rfl; lia
   · exfalso
     by_cases h12_00_22 : p1 m1 + p1 m2 ≤ p1 y00 + p1 y22 ∧ p2 m1 + p2 m2 ≤ p2 y00 + p2 y22 ∧ p3 m1 + p3 m2 ≤ p3 y00 + p3 y22
     · exact no2Psum_elim n m1 m2 m1 m2 y00 y22 hNo (by simp) (by simp) hy00_mem hy22_mem h12_00_22.1 h12_00_22.2.1 h12_00_22.2.2
@@ -5917,7 +5935,7 @@ private def case2a_branchA (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hp1_eq : p1 m1 = p1 m2) (hdp2 : p2 m2 < p2 m1)
     (hdp3 : p3 m1 < p3 m2) : Weighted n m1 m2 := by
   let S : List (Nat × Nat) := [(0, 0), (1, 1), (2, 2), (0, 2), (1, 2)]
-  have hdp2_le : p2 m2 ≤ p2 m1 := by omega
+  have hdp2_le : p2 m2 ≤ p2 m1 := by lia
   have hdom := basis_case2a_dom n m1 m2 hv hdp2_le
   have hm1 : InBox n m1 := hv.2.2.2.1
   have hm2 : InBox n m2 := hv.2.2.2.2.1
@@ -5926,43 +5944,43 @@ private def case2a_branchA (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
   have h_m1_c1_pos : p1 m2 ≥ 1 := by
     have hconn := hv.2.2.2.2.2.2.2.1
     simp only [p1] at hp1_eq ⊢
-    rcases hconn with ⟨h1, _⟩ | ⟨h1, _⟩ <;> omega
+    rcases hconn with ⟨h1, _⟩ | ⟨h1, _⟩ <;> lia
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
-  have h_p2m1_ge1 : p2 m1 ≥ 1 := by omega
-  have h_p3m1_ge1 : p3 m1 ≥ 1 := by omega
-  obtain ⟨y00, hy00⟩ := candYij_isSome_00 n m1 m2 hv (by omega) h_m1_c1_pos
+  have h_p2m1_ge1 : p2 m1 ≥ 1 := by lia
+  have h_p3m1_ge1 : p3 m1 ≥ 1 := by lia
+  obtain ⟨y00, hy00⟩ := candYij_isSome_00 n m1 m2 hv (by lia) h_m1_c1_pos
   obtain ⟨y22, hy22⟩ := candYij_isSome_22 n m1 m2 hv h_p3m1_ge1 hdp3
-  obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by omega) hdp3
+  obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by lia) hdp3
   obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv h_p2m1_ge1 hdp3
-  have he00 := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by omega) hy00
+  have he00 := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by lia) hy00
   have he22 := candYij_eval_22 n m1 m2 y22 hm1 hdp3 hy22
-  have he02 := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+  have he02 := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
   have he12 := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2_le hdp3 hy12
-  have hp1_y12_ge : p1 y12 ≥ p1 m1 := he12.2.1 (p1 m1) (by simp only [p1]; omega) (by omega)
-  have hp1_y22_ge : p1 y22 ≥ p1 m1 := he22.2.1 (p1 m1) (by simp only [p1]; omega) (by omega)
+  have hp1_y12_ge : p1 y12 ≥ p1 m1 := he12.2.1 (p1 m1) (by simp only [p1]; lia) (by lia)
+  have hp1_y22_ge : p1 y22 ≥ p1 m1 := he22.2.1 (p1 m1) (by simp only [p1]; lia) (by lia)
   by_cases hall : ∀ d ∈ basisDiffs n m1 m2 S, d.1 ≥ 0
   · exact case2a_branchA_all_nn n m1 m2 hv hNo hp1_eq hdp2 hdp3 hdom hall y00 y22 y02 y12 hy00 hy22 hy02 hy12
   · have hneg : ∃ d0 ∈ basisDiffs n m1 m2 S, d0.1 < 0 := by
       apply Classical.byContradiction; intro hno
       apply hall; intro d hd
       apply Classical.byContradiction; intro hlt
-      exact hno ⟨d, hd, by omega⟩
+      exact hno ⟨d, hd, by lia⟩
     obtain ⟨d0, hd0_mem, hd0_neg⟩ := hneg
     have hp1_y22_ge : p1 y22 ≥ p1 m1 + 1 := by
       rcases (mem_basisDiffs n m1 m2 S d0).mp hd0_mem with ⟨m0, hm0, p0, hp0S, z0, hz0, rfl⟩
       dsimp only at hd0_neg
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hm0
       simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hp0S
-      have hm0_p1 : p1 z0 ≥ p1 m1 + 1 := by rcases hm0 with rfl | rfl <;> omega
+      have hm0_p1 : p1 z0 ≥ p1 m1 + 1 := by rcases hm0 with rfl | rfl <;> lia
       rcases hp0S with rfl | rfl | rfl | rfl | rfl
-      · rw [hy00] at hz0; rcases Option.some.inj hz0 with rfl; omega
+      · rw [hy00] at hz0; rcases Option.some.inj hz0 with rfl; lia
       · obtain ⟨_, _, _, hp1_le, _, _⟩ := candYij_eval_11 n m1 m2 z0 hm1 hm2 hdp2_le hz0
-        exact he22.2.1 (p1 m1 + 1) (by simp only [p1]; omega) (by omega)
+        exact he22.2.1 (p1 m1 + 1) (by simp only [p1]; lia) (by lia)
       · rw [hy22] at hz0; rcases Option.some.inj hz0 with rfl; exact hm0_p1
-      · rw [hy02] at hz0; rcases Option.some.inj hz0 with rfl; omega
+      · rw [hy02] at hz0; rcases Option.some.inj hz0 with rfl; lia
       · rw [hy12] at hz0; rcases Option.some.inj hz0 with rfl
-        exact he22.2.1 (p1 m1 + 1) (by simp only [p1]; omega) (by omega)
+        exact he22.2.1 (p1 m1 + 1) (by simp only [p1]; lia) (by lia)
     exact case2a_branchA_eps n m1 m2 hv hNo hp1_eq hdp2 hdp3 hdom y00 y22 y02 y12 hy00 hy22 hy02 hy12 hp1_y22_ge
 
 private def case2a_m2_q_eq (m1 m2 z : Vec3) :
@@ -5975,22 +5993,22 @@ private def case2a_m2_q_eq (m1 m2 z : Vec3) :
   constructor
   · have t1 : (p1 m2 - p1 z) * (p3 m2 - p3 m1) - (p1 m1 - p1 z) * (p3 m2 - p3 m1) =
         -(p1 m1 - p1 m2) * (p3 m2 - p3 m1) := by
-      rw [← Int.sub_mul]; congr 1; omega
+      rw [← Int.sub_mul]; congr 1; lia
     have t2 : (p3 m2 - p3 z) * (p1 m1 - p1 m2) - (p3 m1 - p3 z) * (p1 m1 - p1 m2) =
         (p3 m2 - p3 m1) * (p1 m1 - p1 m2) := by
-      rw [← Int.sub_mul]; congr 1; omega
+      rw [← Int.sub_mul]; congr 1; lia
     have t3 : -(p1 m1 - p1 m2) * (p3 m2 - p3 m1) + (p3 m2 - p3 m1) * (p1 m1 - p1 m2) = 0 := by
-      rw [Int.neg_mul, Int.mul_comm (p3 m2 - p3 m1)]; omega
-    omega
+      rw [Int.neg_mul, Int.mul_comm (p3 m2 - p3 m1)]; lia
+    lia
   · have t1 : (p2 m2 - p2 z) * (p3 m2 - p3 m1) - (p2 m1 - p2 z) * (p3 m2 - p3 m1) =
         -(p2 m1 - p2 m2) * (p3 m2 - p3 m1) := by
-      rw [← Int.sub_mul]; congr 1; omega
+      rw [← Int.sub_mul]; congr 1; lia
     have t2 : (p3 m2 - p3 z) * (p2 m1 - p2 m2) - (p3 m1 - p3 z) * (p2 m1 - p2 m2) =
         (p3 m2 - p3 m1) * (p2 m1 - p2 m2) := by
-      rw [← Int.sub_mul]; congr 1; omega
+      rw [← Int.sub_mul]; congr 1; lia
     have t3 : -(p2 m1 - p2 m2) * (p3 m2 - p3 m1) + (p3 m2 - p3 m1) * (p2 m1 - p2 m2) = 0 := by
-      rw [Int.neg_mul, Int.mul_comm (p3 m2 - p3 m1)]; omega
-    omega
+      rw [Int.neg_mul, Int.mul_comm (p3 m2 - p3 m1)]; lia
+    lia
 
 private def case2a_q1_02_pos (n m1 m2 y02 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -6003,23 +6021,23 @@ private def case2a_q1_02_pos (n m1 m2 y02 : Vec3) (hv : ValidT3R2 n m1 m2)
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
-  have he02 := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+  have he02 := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
   have hp2_02_eq : p2 y02 = min (p1 m1 - 1 + n.c2) (p3 m2 - 1) := by
     have := he02.2.2.1 (min (p1 m1 - 1 + n.c2) (p3 m2 - 1)) (by omega) (by omega); omega
   have hc_ge2 : p3 m2 - p3 m1 ≥ 2 := by
     apply Classical.byContradiction; intro hc1
-    have hce : p3 m2 - p3 m1 = 1 := by omega
-    have h1 : p1 m1 - p1 y02 = 1 := by omega
-    have h3 : p3 m1 - p3 y02 = 0 := by omega
-    rw [h1, h3, Int.one_mul, Int.zero_mul] at hle; omega
+    have hce : p3 m2 - p3 m1 = 1 := by lia
+    have h1 : p1 m1 - p1 y02 = 1 := by lia
+    have h3 : p3 m1 - p3 y02 = 0 := by lia
+    rw [h1, h3, Int.one_mul, Int.zero_mul] at hle; lia
   have ha_ge2 : p1 m1 - p1 m2 ≥ 2 := by
     apply Classical.byContradiction; intro ha1
-    have hae : p1 m1 - p1 m2 = 1 := by omega
-    have h1 : p1 m1 - p1 y02 = 1 := by omega
-    rw [h1, hae, Int.one_mul, Int.mul_one] at hle; omega
+    have hae : p1 m1 - p1 m2 = 1 := by lia
+    have h1 : p1 m1 - p1 y02 = 1 := by lia
+    rw [h1, hae, Int.one_mul, Int.mul_one] at hle; lia
   have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
   exact no2Psum_elim n m1 m2 m1 m2 y02 y02 hNo (by simp) (by simp) hy02_mem hy02_mem
-    (by omega) (by omega) (by omega)
+    (by lia) (by lia) (by lia)
 
 private def case2a_q2_12_pos (n m1 m2 y12 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (_hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -6037,20 +6055,20 @@ private def case2a_q2_12_pos (n m1 m2 y12 : Vec3) (hv : ValidT3R2 n m1 m2)
     have := he12.2.1 (min (n.c1 : Int) (p2 m1 - 1)) (by omega) (by omega); omega
   have hc_ge2 : p3 m2 - p3 m1 ≥ 2 := by
     apply Classical.byContradiction; intro hc1
-    have hce : p3 m2 - p3 m1 = 1 := by omega
-    have h2 : p2 m1 - p2 y12 = 1 := by omega
-    have h3 : p3 m1 - p3 y12 = 0 := by omega
-    rw [h2, h3, Int.one_mul, Int.zero_mul] at hle; omega
+    have hce : p3 m2 - p3 m1 = 1 := by lia
+    have h2 : p2 m1 - p2 y12 = 1 := by lia
+    have h3 : p3 m1 - p3 y12 = 0 := by lia
+    rw [h2, h3, Int.one_mul, Int.zero_mul] at hle; lia
   have hb_ge2 : p2 m1 - p2 m2 ≥ 2 := by
     apply Classical.byContradiction; intro hb1
-    have h2 : p2 m1 - p2 y12 = 1 := by omega
+    have h2 : p2 m1 - p2 y12 = 1 := by lia
     by_cases hb0 : p2 m1 - p2 m2 = 0
-    · rw [h2, hb0, Int.one_mul, Int.mul_zero] at hle; omega
-    · have hbe : p2 m1 - p2 m2 = 1 := by omega
-      rw [h2, hbe, Int.one_mul, Int.mul_one] at hle; omega
+    · rw [h2, hb0, Int.one_mul, Int.mul_zero] at hle; lia
+    · have hbe : p2 m1 - p2 m2 = 1 := by lia
+      rw [h2, hbe, Int.one_mul, Int.mul_one] at hle; lia
   have hy12_mem : y12 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) y12 hy12
   exact no2Psum_elim n m1 m2 m1 m2 y12 y12 hNo (by simp) (by simp) hy12_mem hy12_mem
-    (by omega) (by omega) (by omega)
+    (by lia) (by lia) (by lia)
 
 private def case2a_q2_11_pos (n m1 m2 y11 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -6070,38 +6088,38 @@ private def case2a_q2_11_pos (n m1 m2 y11 : Vec3) (hv : ValidT3R2 n m1 m2)
     have := he11.2.1 (min (n.c1 : Int) (p2 m2 - 1)) (by omega) (by omega); omega
   have hb_ge1 : p2 m1 - p2 m2 ≥ 1 := by
     apply Classical.byContradiction; intro hb0
-    have hbe : p2 m1 - p2 m2 = 0 := by omega
-    have h2 : p2 m2 - p2 y11 = 1 := by omega
-    rw [h2, hbe, Int.one_mul, Int.mul_zero] at hle; omega
+    have hbe : p2 m1 - p2 m2 = 0 := by lia
+    have h2 : p2 m2 - p2 y11 = 1 := by lia
+    rw [h2, hbe, Int.one_mul, Int.mul_zero] at hle; lia
   have hp3_11_gt : p3 y11 ≥ p3 m2 + 1 := by
     apply Classical.byContradiction; intro h3le
-    have h2 : p2 m2 - p2 y11 = 1 := by omega
-    have h3nn : p3 m2 - p3 y11 ≥ 0 := by omega
-    have hprod : (p3 m2 - p3 y11) * (p2 m1 - p2 m2) ≥ 0 := Int.mul_nonneg h3nn (by omega)
-    rw [h2, Int.one_mul] at hle; omega
+    have h2 : p2 m2 - p2 y11 = 1 := by lia
+    have h3nn : p3 m2 - p3 y11 ≥ 0 := by lia
+    have hprod : (p3 m2 - p3 y11) * (p2 m1 - p2 m2) ≥ 0 := Int.mul_nonneg h3nn (by lia)
+    rw [h2, Int.one_mul] at hle; lia
   have hconn1 := hv.2.2.2.2.2.2.2.1
   have hconn2 := hv.2.2.2.2.2.2.2.2.1
   have hnot_tight : ¬ (p1 m1 - p1 m2 = 1 ∧ m2.c2 = n.c2) := by
     intro ⟨ha1, hc2⟩
-    rcases hconn1 with ⟨_, hm1c2⟩ | ⟨_, hm2c2⟩ <;> omega
+    rcases hconn1 with ⟨_, hm1c2⟩ | ⟨_, hm2c2⟩ <;> lia
   have hy11_mem : y11 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 1 (by simp) (by simp) y11 hy11
   by_cases hm2c2_pos : m2.c2 ≥ 1
-  · obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by omega) hdp3
-    have he02 := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+  · obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by lia) hdp3
+    have he02 := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
     have hp2_02_eq : p2 y02 = min (p1 m1 - 1 + n.c2) (p3 m2 - 1) := by
       have := he02.2.2.1 (min (p1 m1 - 1 + n.c2) (p3 m2 - 1)) (by omega) (by omega); omega
     have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
     exact no2Psum_elim n m1 m2 m2 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem
-      (by omega) (by omega) (by omega)
-  · have hm2c2_0 : m2.c2 = 0 := by omega
-    have hm1c2_pos : m1.c2 ≥ 1 := by rcases hconn2 with ⟨h1, _⟩ | ⟨h2, _⟩ <;> omega
-    obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by omega) hdp3
+      (by lia) (by lia) (by lia)
+  · have hm2c2_0 : m2.c2 = 0 := by lia
+    have hm1c2_pos : m1.c2 ≥ 1 := by rcases hconn2 with ⟨h1, _⟩ | ⟨h2, _⟩ <;> lia
+    obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by lia) hdp3
     have he12 := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2 hdp3 hy12
     have hp1_12_eq : p1 y12 = min (n.c1 : Int) (p2 m1 - 1) := by
       have := he12.2.1 (min (n.c1 : Int) (p2 m1 - 1)) (by omega) (by omega); omega
     have hy12_mem : y12 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) y12 hy12
     exact no2Psum_elim n m1 m2 m2 m2 y11 y12 hNo (by simp) (by simp) hy11_mem hy12_mem
-      (by omega) (by omega) (by omega)
+      (by lia) (by lia) (by lia)
 
 private def case2a_single22_c1 (n m1 m2 y22 y02 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -6117,33 +6135,33 @@ private def case2a_single22_c1 (n m1 m2 y22 y02 : Vec3) (hv : ValidT3R2 n m1 m2)
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
   have he22 := candYij_eval_22 n m1 m2 y22 hm1 hdp3 hy22
-  have he02 := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+  have he02 := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
   have hp2_02_eq : p2 y02 = min (p1 m1 - 1 + n.c2) (p3 m2 - 1) := by
     have := he02.2.2.1 (min (p1 m1 - 1 + n.c2) (p3 m2 - 1)) (by omega) (by omega); omega
-  have h3_22 : p3 m1 - p3 y22 = 1 := by omega
+  have h3_22 : p3 m1 - p3 y22 = 1 := by lia
   rw [h3_22, Int.one_mul] at hq1 hq2
   have hp1_22_gt : p1 y22 ≥ p1 m1 + 1 := by
     apply Classical.byContradiction; intro hle1
-    have hnn : (p1 m1 - p1 y22) * (p3 m2 - p3 m1) ≥ 0 := Int.mul_nonneg (by omega) (by omega)
-    omega
+    have hnn : (p1 m1 - p1 y22) * (p3 m2 - p3 m1) ≥ 0 := Int.mul_nonneg (by lia) (by lia)
+    lia
   have hp2_22_ge : p2 y22 ≥ p2 m1 := by
     apply Classical.byContradiction; intro hlt2
-    have hpos : (p2 m1 - p2 y22) * (p3 m2 - p3 m1) ≥ 1 := Int.mul_pos (by omega) (by omega)
-    omega
+    have hpos : (p2 m1 - p2 y22) * (p3 m2 - p3 m1) ≥ 1 := Int.mul_pos (by lia) (by lia)
+    lia
   have hp2_sum : p2 y02 + p2 y22 ≥ 2 * p2 m1 := by
     by_cases hm1c2 : m1.c2 < n.c2
-    · omega
-    · have hm1c2_eq : m1.c2 = n.c2 := by omega
-      have hb_pos : p2 m1 - p2 m2 ≥ 1 := by omega
+    · lia
+    · have hm1c2_eq : m1.c2 = n.c2 := by lia
+      have hb_pos : p2 m1 - p2 m2 ≥ 1 := by lia
       have hp2_22_gt : p2 y22 ≥ p2 m1 + 1 := by
         apply Classical.byContradiction; intro hle2
-        have hnn : (p2 m1 - p2 y22) * (p3 m2 - p3 m1) ≥ 0 := Int.mul_nonneg (by omega) (by omega)
-        omega
-      omega
+        have hnn : (p2 m1 - p2 y22) * (p3 m2 - p3 m1) ≥ 0 := Int.mul_nonneg (by lia) (by lia)
+        lia
+      lia
   have hy22_mem : y22 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 2 2 (by simp) (by simp) y22 hy22
   have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
   exact no2Psum_elim n m1 m2 m1 m1 y02 y22 hNo (by simp) (by simp) hy02_mem hy22_mem
-    (by omega) (by omega) (by omega)
+    (by lia) (by lia) (by lia)
 
 private def case2a_single22_y00_pair (n m1 m2 y00 y11 y22 y02 y12 : Vec3)
     (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hc1 : p3 m2 - p3 m1 = 1)
@@ -6184,89 +6202,89 @@ private def case2a_single22_y00_pair (n m1 m2 y00 y11 y22 y02 y12 : Vec3)
     rcases hmB with hmB_eq | hmB_eq <;> rw [hmB_eq] at hB1 hB2 hBne <;> rcases hpBS with rfl | rfl | rfl | rfl | rfl
     · rw [hy00] at hzB; rcases Option.some.inj hzB with rfl; exact absurd rfl hBne
     · rw [hy11] at hzB; rcases Option.some.inj hzB with rfl
-      have h3z : p3 m1 - p3 y11 = 0 := by omega
-      rw [h3z, Int.zero_mul] at hB1 hB2; clear h11_00_22; exact hp1_12_ge_11 (by omega)
+      have h3z : p3 m1 - p3 y11 = 0 := by lia
+      rw [h3z, Int.zero_mul] at hB1 hB2; clear h11_00_22; exact hp1_12_ge_11 (by lia)
     · rw [hy22] at hzB; rcases Option.some.inj hzB with rfl
-      have h3z : p3 m1 - p3 y22 = 1 := by omega
-      rw [h3z, Int.one_mul] at hB1 hB2; clear h11_00_22; omega
+      have h3z : p3 m1 - p3 y22 = 1 := by lia
+      rw [h3z, Int.one_mul] at hB1 hB2; clear h11_00_22; lia
     · rw [hy02] at hzB; rcases Option.some.inj hzB with rfl
-      have h3z : p3 m1 - p3 y02 = 0 := by omega
-      rw [h3z, Int.zero_mul] at hB1 hB2; clear h11_00_22; omega
+      have h3z : p3 m1 - p3 y02 = 0 := by lia
+      rw [h3z, Int.zero_mul] at hB1 hB2; clear h11_00_22; lia
     · rw [hy12] at hzB; rcases Option.some.inj hzB with rfl
-      have h3z : p3 m1 - p3 y12 = 0 := by omega
-      rw [h3z, Int.zero_mul] at hB1 hB2; clear h11_00_22; omega
+      have h3z : p3 m1 - p3 y12 = 0 := by lia
+      rw [h3z, Int.zero_mul] at hB1 hB2; clear h11_00_22; lia
     · rw [hy00] at hzB; rcases Option.some.inj hzB with rfl
-      have h3z : p3 m2 - p3 y00 = 0 := by omega
-      rw [h3z, Int.zero_mul] at hB1 hB2; clear h11_00_22; omega
+      have h3z : p3 m2 - p3 y00 = 0 := by lia
+      rw [h3z, Int.zero_mul] at hB1 hB2; clear h11_00_22; lia
     · rw [hy11] at hzB; rcases Option.some.inj hzB with rfl
-      have h3z : p3 m2 - p3 y11 = 1 := by omega
-      rw [h3z, Int.one_mul] at hB1 hB2; clear h11_00_22; exact hp1_12_ge_11 (by omega)
+      have h3z : p3 m2 - p3 y11 = 1 := by lia
+      rw [h3z, Int.one_mul] at hB1 hB2; clear h11_00_22; exact hp1_12_ge_11 (by lia)
     · rw [hy22] at hzB; rcases Option.some.inj hzB with rfl
-      have h3z : p3 m2 - p3 y22 = 2 := by omega
-      rw [h3z] at hB1 hB2; omega
+      have h3z : p3 m2 - p3 y22 = 2 := by lia
+      rw [h3z] at hB1 hB2; lia
     · rw [hy02] at hzB; rcases Option.some.inj hzB with rfl
-      have h3z : p3 m2 - p3 y02 = 1 := by omega
-      rw [h3z, Int.one_mul] at hB1 hB2; clear h11_00_22; omega
+      have h3z : p3 m2 - p3 y02 = 1 := by lia
+      rw [h3z, Int.one_mul] at hB1 hB2; clear h11_00_22; lia
     · rw [hy12] at hzB; rcases Option.some.inj hzB with rfl
-      have h3z : p3 m2 - p3 y12 = 1 := by omega
-      rw [h3z, Int.one_mul] at hB1 hB2; clear h11_00_22; omega
+      have h3z : p3 m2 - p3 y12 = 1 := by lia
+      rw [h3z, Int.one_mul] at hB1 hB2; clear h11_00_22; lia
   have hy22_exact : p1 y22 = p1 m1 + (p1 m1 - p1 m2) ∧ p2 y22 ≥ p2 m1 + (p2 m1 - p2 m2) + 1 := by
     clear hp1_22_n1 hp2_02_or hp1_12_ge_11 hB1 hB2 hBne hmB hzB hy00_3 hy11_3 hy22_2_le2 hy22_2_le3
     rcases hmA with hmA_eq | hmA_eq <;> rw [hmA_eq] at hA1 hA2 hAne <;> rcases hpAS with rfl | rfl | rfl | rfl | rfl
     · rw [hy00] at hzA; rcases Option.some.inj hzA with rfl; exact absurd rfl hAne
     · rw [hy11] at hzA; rcases Option.some.inj hzA with rfl
-      have h3z : p3 m1 - p3 y11 = 0 := by omega
-      rw [h3z, Int.zero_mul] at hA1 hA2; clear h11_00_22 h11_02_12; omega
+      have h3z : p3 m1 - p3 y11 = 0 := by lia
+      rw [h3z, Int.zero_mul] at hA1 hA2; clear h11_00_22 h11_02_12; lia
     · rw [hy22] at hzA; rcases Option.some.inj hzA with rfl
-      have h3z : p3 m1 - p3 y22 = 1 := by omega
-      rw [h3z, Int.one_mul] at hA1 hA2; clear h11_00_22 h11_02_12; omega
+      have h3z : p3 m1 - p3 y22 = 1 := by lia
+      rw [h3z, Int.one_mul] at hA1 hA2; clear h11_00_22 h11_02_12; lia
     · rw [hy02] at hzA; rcases Option.some.inj hzA with rfl
-      have h3z : p3 m1 - p3 y02 = 0 := by omega
-      rw [h3z, Int.zero_mul] at hA1 hA2; clear h11_00_22; omega
+      have h3z : p3 m1 - p3 y02 = 0 := by lia
+      rw [h3z, Int.zero_mul] at hA1 hA2; clear h11_00_22; lia
     · rw [hy12] at hzA; rcases Option.some.inj hzA with rfl
-      have h3z : p3 m1 - p3 y12 = 0 := by omega
-      rw [h3z, Int.zero_mul] at hA1 hA2; clear h11_00_22 h11_02_12; omega
+      have h3z : p3 m1 - p3 y12 = 0 := by lia
+      rw [h3z, Int.zero_mul] at hA1 hA2; clear h11_00_22 h11_02_12; lia
     · rw [hy00] at hzA; rcases Option.some.inj hzA with rfl
-      have h3z : p3 m2 - p3 y00 = 0 := by omega
-      rw [h3z, Int.zero_mul] at hA1 hA2; clear h11_00_22 h11_02_12; omega
+      have h3z : p3 m2 - p3 y00 = 0 := by lia
+      rw [h3z, Int.zero_mul] at hA1 hA2; clear h11_00_22 h11_02_12; lia
     · rw [hy11] at hzA; rcases Option.some.inj hzA with rfl
-      have h3z : p3 m2 - p3 y11 = 1 := by omega
-      rw [h3z, Int.one_mul] at hA1 hA2; clear h11_00_22 h11_02_12; omega
+      have h3z : p3 m2 - p3 y11 = 1 := by lia
+      rw [h3z, Int.one_mul] at hA1 hA2; clear h11_00_22 h11_02_12; lia
     · rw [hy22] at hzA; rcases Option.some.inj hzA with rfl
-      have h3z : p3 m2 - p3 y22 = 2 := by omega
-      rw [h3z] at hA1 hA2; clear h11_02_12; omega
+      have h3z : p3 m2 - p3 y22 = 2 := by lia
+      rw [h3z] at hA1 hA2; clear h11_02_12; lia
     · rw [hy02] at hzA; rcases Option.some.inj hzA with rfl
-      have h3z : p3 m2 - p3 y02 = 1 := by omega
-      rw [h3z, Int.one_mul] at hA1 hA2; clear h11_00_22; omega
+      have h3z : p3 m2 - p3 y02 = 1 := by lia
+      rw [h3z, Int.one_mul] at hA1 hA2; clear h11_00_22; lia
     · rw [hy12] at hzA; rcases Option.some.inj hzA with rfl
-      have h3z : p3 m2 - p3 y12 = 1 := by omega
-      rw [h3z, Int.one_mul] at hA1 hA2; clear h11_00_22 h11_02_12; omega
-  have hp1_y00_ge0 : p1 y00 ≥ 0 := by simp only [p1]; omega
+      have h3z : p3 m2 - p3 y12 = 1 := by lia
+      rw [h3z, Int.one_mul] at hA1 hA2; clear h11_00_22 h11_02_12; lia
+  have hp1_y00_ge0 : p1 y00 ≥ 0 := by simp only [p1]; lia
   have hm1_c2_eq : m1.c2 = n.c2 - 1 := by
     have hm1_le : m1.c2 ≤ n.c2 - 1 := by
       apply Classical.byContradiction; intro hgt
-      have hm1_eq : m1.c2 = n.c2 := by omega
+      have hm1_eq : m1.c2 = n.c2 := by lia
       have hlt : p1 y22 < p3 m1 - 1 := by
-        clear h11_00_22 h11_02_12 hp2_02_or hp1_22_n1 hp1_12_ge_11; omega
+        clear h11_00_22 h11_02_12 hp2_02_or hp1_22_n1 hp1_12_ge_11; lia
       have := hp1_22_n1 hlt
-      clear h11_00_22 h11_02_12 hp2_02_or hp1_22_n1 hp1_12_ge_11; omega
+      clear h11_00_22 h11_02_12 hp2_02_or hp1_22_n1 hp1_12_ge_11; lia
     apply Classical.byContradiction; intro hne2
-    have hm1_lt : m1.c2 ≤ n.c2 - 2 := by omega
+    have hm1_lt : m1.c2 ≤ n.c2 - 2 := by lia
     have hp2_02_gt : p2 y02 ≥ p2 m1 + 1 := by
       clear h11_00_22 h11_02_12 hp1_22_n1 hp1_12_ge_11
-      rcases hp2_02_or with h | h <;> omega
-    clear h11_00_22 hp2_02_or hp1_22_n1 hp1_12_ge_11; omega
+      rcases hp2_02_or with h | h <;> lia
+    clear h11_00_22 hp2_02_or hp1_22_n1 hp1_12_ge_11; lia
   have hn1_eq : (n.c1 : Int) = p1 m1 + (p1 m1 - p1 m2) := by
     clear h11_00_22 h11_02_12 hp2_02_or hp1_12_ge_11
-    have hp1_lt_p3 : p1 y22 < p3 m1 - 1 := by omega
-    have := hp1_22_n1 hp1_lt_p3; omega
-  have hm1_c2_ge2 : m1.c2 ≥ 2 := by clear h11_00_22 h11_02_12 hp1_22_n1 hp2_02_or hp1_12_ge_11; omega
+    have hp1_lt_p3 : p1 y22 < p3 m1 - 1 := by lia
+    have := hp1_22_n1 hp1_lt_p3; lia
+  have hm1_c2_ge2 : m1.c2 ≥ 2 := by clear h11_00_22 h11_02_12 hp1_22_n1 hp2_02_or hp1_12_ge_11; lia
   clear h11_00_22 h11_02_12 hp1_22_n1 hp2_02_or hp1_12_ge_11 hB1 hB2 hBne hmB hzB hA1 hA2 hAne hmA hzA
   refine ⟨m1.c1 - m2.c1 - 1, n.c1 - (3 + 2 * (m1.c1 - m2.c1 - 1)), n.c2 - 3,
           n.c3 - (5 + 2 * (m1.c1 - m2.c1 - 1)), ?_, ?_, ?_⟩
-  · cases n; dsimp only at *; congr 1 <;> omega
-  · cases m1; dsimp only at *; congr 1 <;> omega
-  · cases m2; dsimp only at *; congr 1 <;> omega
+  · cases n; dsimp only at *; congr 1 <;> lia
+  · cases m1; dsimp only at *; congr 1 <;> lia
+  · cases m2; dsimp only at *; congr 1 <;> lia
 
 private def case2a_single22_y00_some (n m1 m2 y00 y11 y22 y02 y12 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hc1 : p3 m2 - p3 m1 = 1)
@@ -6281,41 +6299,41 @@ private def case2a_single22_y00_some (n m1 m2 y00 y11 y22 y02 y12 : Vec3) (hv : 
     (hp3_00 : p3 y00 = p3 m1 + 1) (hp3_11_eq : p3 y11 = p3 m1) :
     Weighted n m1 m2 ∨ InFamily1 n m1 m2 := by
   let S : List (Nat × Nat) := [(0, 0), (1, 1), (2, 2), (0, 2), (1, 2)]
-  have hdp3 : p3 m1 < p3 m2 := by omega
+  have hdp3 : p3 m1 < p3 m2 := by lia
   have hm1 : InBox n m1 := hv.2.2.2.1
   have hm2 : InBox n m2 := hv.2.2.2.2.1
   have hm1_box : m1.c1 ≤ n.c1 ∧ m1.c2 ≤ n.c2 ∧ m1.c3 ≤ n.c3 := hm1
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
-  obtain ⟨_, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by omega) hy00
+  obtain ⟨_, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by lia) hy00
   obtain ⟨_, hy22_1_lb, hy22_1_le1, hy22_1_le3, hy22_2_lb, hy22_2_le2, hy22_2_le3, hy22_3⟩ := candYij_eval_22 n m1 m2 y22 hm1 hdp3 hy22
-  obtain ⟨_, hy02_1, hy02_2_lb, hy02_2_le2, hy02_2_le3, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+  obtain ⟨_, hy02_1, hy02_2_lb, hy02_2_le2, hy02_2_le3, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
   obtain ⟨_, hy12_1_lb, hy12_1_le1, hy12_1_le2, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2 hdp3 hy12
   obtain ⟨_, hy11_1_lb, hy11_1_le1, hy11_1_le2, hy11_2, hy11_3⟩ := candYij_eval_11 n m1 m2 y11 hm1 hm2 hdp2 hy11
-  have hp1_12_le_2 : p1 y12 ≤ p2 y12 := by simp only [p1, p2]; omega
-  have hp1_11_le_2 : p1 y11 ≤ p2 y11 := by simp only [p1, p2]; omega
+  have hp1_12_le_2 : p1 y12 ≤ p2 y12 := by simp only [p1, p2]; lia
+  have hp1_11_le_2 : p1 y11 ≤ p2 y11 := by simp only [p1, p2]; lia
   have hp1_22_eq : p1 y22 = min (n.c1 : Int) (p3 m1 - 1) := by
     have := hy22_1_lb (min (n.c1 : Int) (p3 m1 - 1)) (by omega) (by omega); omega
-  have hp1_22_n1 : p1 y22 < p3 m1 - 1 → p1 y22 = (n.c1 : Int) := by intro hlt; omega
+  have hp1_22_n1 : p1 y22 < p3 m1 - 1 → p1 y22 = (n.c1 : Int) := by intro hlt; lia
   have hp2_02_or : p2 y02 ≥ p1 m1 - 1 + n.c2 ∨ p2 y02 ≥ p3 m2 - 1 := by
     have := hy02_2_lb (min (p1 m1 - 1 + n.c2) (p3 m2 - 1)) (by omega) (by omega); omega
   have hp1_12_ge_11 : p1 y11 ≥ p1 m1 + 1 → p1 y12 ≥ p1 m1 + 1 := by
     intro h11
-    exact hy12_1_lb (p1 m1 + 1) (by omega) (by omega)
+    exact hy12_1_lb (p1 m1 + 1) (by lia) (by lia)
   clear hy22_1_lb hy22_2_lb hy02_2_lb hy12_1_lb hy11_1_lb hp1_22_eq
-  have hm2_c2_n2 : m2.c2 = n.c2 - 1 ∧ m2.c3 = n.c3 := by omega
-  have hp2_y00_eq : p2 y00 = p2 m2 := by omega
+  have hm2_c2_n2 : m2.c2 = n.c2 - 1 ∧ m2.c3 = n.c3 := by lia
+  have hp2_y00_eq : p2 y00 = p2 m2 := by lia
   have hy00_mem : y00 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 0 (by simp) (by simp) y00 hy00
   have hy22_mem : y22 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 2 2 (by simp) (by simp) y22 hy22
   have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
   have hy12_mem : y12 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) y12 hy12
   have hy11_mem : y11 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 1 (by simp) (by simp) y11 hy11
   let d0 : Int × Int × Int := (p1 m1 - p1 y00, p2 m1 - p2 y00, p3 m1 - p3 y00)
-  have hd0_3 : d0.2.2 = -1 := by dsimp only [d0]; omega
-  have hd0_1 : 0 ≤ d0.1 := by dsimp only [d0]; omega
-  have hd0_2 : 0 ≤ d0.2.1 := by dsimp only [d0]; omega
-  have hd0_pos : d0.1 + d0.2.1 > 0 := by dsimp only [d0]; omega
+  have hd0_3 : d0.2.2 = -1 := by dsimp only [d0]; lia
+  have hd0_1 : 0 ≤ d0.1 := by dsimp only [d0]; lia
+  have hd0_2 : 0 ≤ d0.2.1 := by dsimp only [d0]; lia
+  have hd0_pos : d0.1 + d0.2.1 > 0 := by dsimp only [d0]; lia
   let diffs_ne := (basisDiffs n m1 m2 S).filter (fun d => !decide (d = d0))
   let L := diffs_ne.map (fun d => (d.1 + d.2.2 * d0.1, d.2.1 + d.2.2 * d0.2.1))
   rcases feas_2d_pos_or_obs L with ⟨a', b', ha', hb', hposL⟩ | ⟨q, hqL, hq1, hq2⟩ | ⟨qA, hqAL, qB, hqBL, hA1, hA2, hB1, hB2, hcr⟩
@@ -6339,32 +6357,32 @@ private def case2a_single22_y00_some (n m1 m2 y00 y11 y22 y02 y12 : Vec3) (hv : 
       rcases hm with hm_eq | hm_eq <;> rw [hm_eq] at hq1 hq2 hne <;> rcases hpS with rfl | rfl | rfl | rfl | rfl
       · rw [hy00] at hz; rcases Option.some.inj hz with rfl; exact hne rfl
       · rw [hy11] at hz; rcases Option.some.inj hz with rfl
-        have h3z : p3 m1 - p3 y11 = 0 := by omega
-        rw [h3z, Int.zero_mul] at hq1 hq2; clear h11_00_22; omega
+        have h3z : p3 m1 - p3 y11 = 0 := by lia
+        rw [h3z, Int.zero_mul] at hq1 hq2; clear h11_00_22; lia
       · rw [hy22] at hz; rcases Option.some.inj hz with rfl
-        have h3z : p3 m1 - p3 y22 = 1 := by omega
-        rw [h3z, Int.one_mul] at hq1 hq2; omega
+        have h3z : p3 m1 - p3 y22 = 1 := by lia
+        rw [h3z, Int.one_mul] at hq1 hq2; lia
       · rw [hy02] at hz; rcases Option.some.inj hz with rfl
-        have h3z : p3 m1 - p3 y02 = 0 := by omega
-        rw [h3z, Int.zero_mul] at hq1 hq2; clear h11_00_22; omega
+        have h3z : p3 m1 - p3 y02 = 0 := by lia
+        rw [h3z, Int.zero_mul] at hq1 hq2; clear h11_00_22; lia
       · rw [hy12] at hz; rcases Option.some.inj hz with rfl
-        have h3z : p3 m1 - p3 y12 = 0 := by omega
-        rw [h3z, Int.zero_mul] at hq1 hq2; clear h11_00_22; omega
+        have h3z : p3 m1 - p3 y12 = 0 := by lia
+        rw [h3z, Int.zero_mul] at hq1 hq2; clear h11_00_22; lia
       · rw [hy00] at hz; rcases Option.some.inj hz with rfl
-        have h3z : p3 m2 - p3 y00 = 0 := by omega
-        rw [h3z, Int.zero_mul] at hq1 hq2; clear h11_00_22; omega
+        have h3z : p3 m2 - p3 y00 = 0 := by lia
+        rw [h3z, Int.zero_mul] at hq1 hq2; clear h11_00_22; lia
       · rw [hy11] at hz; rcases Option.some.inj hz with rfl
-        have h3z : p3 m2 - p3 y11 = 1 := by omega
-        rw [h3z, Int.one_mul] at hq1 hq2; clear h11_00_22; omega
+        have h3z : p3 m2 - p3 y11 = 1 := by lia
+        rw [h3z, Int.one_mul] at hq1 hq2; clear h11_00_22; lia
       · rw [hy22] at hz; rcases Option.some.inj hz with rfl
-        have h3z : p3 m2 - p3 y22 = 2 := by omega
-        rw [h3z] at hq1 hq2; omega
+        have h3z : p3 m2 - p3 y22 = 2 := by lia
+        rw [h3z] at hq1 hq2; lia
       · rw [hy02] at hz; rcases Option.some.inj hz with rfl
-        have h3z : p3 m2 - p3 y02 = 1 := by omega
-        rw [h3z, Int.one_mul] at hq1 hq2; clear h11_00_22; omega
+        have h3z : p3 m2 - p3 y02 = 1 := by lia
+        rw [h3z, Int.one_mul] at hq1 hq2; clear h11_00_22; lia
       · rw [hy12] at hz; rcases Option.some.inj hz with rfl
-        have h3z : p3 m2 - p3 y12 = 1 := by omega
-        rw [h3z, Int.one_mul] at hq1 hq2; clear h11_00_22; omega
+        have h3z : p3 m2 - p3 y12 = 1 := by lia
+        rw [h3z, Int.one_mul] at hq1 hq2; clear h11_00_22; lia
   · by_cases h11_00_22 : p1 m1 + p1 m1 ≤ p1 y00 + p1 y22 ∧ p2 m1 + p2 m1 ≤ p2 y00 + p2 y22 ∧ p3 m1 + p3 m1 ≤ p3 y00 + p3 y22
     · exfalso; exact no2Psum_elim n m1 m2 m1 m1 y00 y22 hNo (by simp) (by simp) hy00_mem hy22_mem h11_00_22.1 h11_00_22.2.1 h11_00_22.2.2
     · by_cases h11_02_12 : p1 m1 + p1 m1 ≤ p1 y02 + p1 y12 ∧ p2 m1 + p2 m1 ≤ p2 y02 + p2 y12 ∧ p3 m1 + p3 m1 ≤ p3 y02 + p3 y12
@@ -6436,103 +6454,103 @@ private def case2a_single22_d0_11_pair (n m1 m2 y11 y22 y02 y12 : Vec3) (hv : Va
     clear h11_02_12 h12_02_11 hp2_22_p3 hp1_11_eq_m2_impl hp1_12_ge_m1 hB1 hB2 hBne hmB hzB
     rcases hmA with hmA_eq | hmA_eq <;> rw [hmA_eq] at hA1 hA2 hAne <;> rcases hpAS with rfl | rfl | rfl | rfl | rfl
     · have hyz := hy00_cond zA hzA
-      have h3z : p3 m1 - p3 zA = -1 := by omega
-      rw [h3z] at hA1 hA2; clear h11_11_22; omega
+      have h3z : p3 m1 - p3 zA = -1 := by lia
+      rw [h3z] at hA1 hA2; clear h11_11_22; lia
     · rw [hy11] at hzA; rcases Option.some.inj hzA with rfl; exact absurd rfl hAne
     · rw [hy22] at hzA; rcases Option.some.inj hzA with rfl
-      have h3z : p3 m1 - p3 y22 = 1 := by omega
-      rw [h3z, Int.one_mul] at hA1 hA2; omega
+      have h3z : p3 m1 - p3 y22 = 1 := by lia
+      rw [h3z, Int.one_mul] at hA1 hA2; lia
     · rw [hy02] at hzA; rcases Option.some.inj hzA with rfl
-      have h3z : p3 m1 - p3 y02 = 0 := by omega
-      rw [h3z, Int.zero_mul] at hA1 hA2; clear h11_11_22; omega
+      have h3z : p3 m1 - p3 y02 = 0 := by lia
+      rw [h3z, Int.zero_mul] at hA1 hA2; clear h11_11_22; lia
     · rw [hy12] at hzA; rcases Option.some.inj hzA with rfl
-      have h3z : p3 m1 - p3 y12 = 0 := by omega
-      rw [h3z, Int.zero_mul] at hA1 hA2; clear h11_11_22; omega
-    · obtain ⟨_, hz1, _, _⟩ := candYij_eval_00 n m1 m2 zA hm1 hm2 (by omega) hzA
+      have h3z : p3 m1 - p3 y12 = 0 := by lia
+      rw [h3z, Int.zero_mul] at hA1 hA2; clear h11_11_22; lia
+    · obtain ⟨_, hz1, _, _⟩ := candYij_eval_00 n m1 m2 zA hm1 hm2 (by lia) hzA
       have hyz := hy00_cond zA hzA
-      have h3z : p3 m2 - p3 zA = 0 := by omega
-      rw [h3z, Int.zero_mul] at hA1 hA2; clear h11_11_22; omega
+      have h3z : p3 m2 - p3 zA = 0 := by lia
+      rw [h3z, Int.zero_mul] at hA1 hA2; clear h11_11_22; lia
     · rw [hy11] at hzA; rcases Option.some.inj hzA with rfl
-      have h3z : p3 m2 - p3 y11 = 0 := by omega
-      rw [h3z, Int.zero_mul] at hA1 hA2; clear h11_11_22; omega
+      have h3z : p3 m2 - p3 y11 = 0 := by lia
+      rw [h3z, Int.zero_mul] at hA1 hA2; clear h11_11_22; lia
     · rw [hy22] at hzA; rcases Option.some.inj hzA with rfl
-      have h3z : p3 m2 - p3 y22 = 2 := by omega
-      rw [h3z] at hA1 hA2; omega
+      have h3z : p3 m2 - p3 y22 = 2 := by lia
+      rw [h3z] at hA1 hA2; lia
     · rw [hy02] at hzA; rcases Option.some.inj hzA with rfl
-      have h3z : p3 m2 - p3 y02 = 1 := by omega
-      rw [h3z, Int.one_mul] at hA1 hA2; clear h11_11_22; omega
+      have h3z : p3 m2 - p3 y02 = 1 := by lia
+      rw [h3z, Int.one_mul] at hA1 hA2; clear h11_11_22; lia
     · rw [hy12] at hzA; rcases Option.some.inj hzA with rfl
-      have h3z : p3 m2 - p3 y12 = 1 := by omega
-      rw [h3z, Int.one_mul] at hA1 hA2; clear h11_11_22; omega
+      have h3z : p3 m2 - p3 y12 = 1 := by lia
+      rw [h3z, Int.one_mul] at hA1 hA2; clear h11_11_22; lia
   have hp1_11_eq_m2 : p1 y11 = p1 m2 := by
     clear h11_11_22 h11_02_12 hp2_22_p3 hp1_11_eq_m2_impl hp1_12_ge_m1
     apply Classical.byContradiction; intro hne_m2
-    have hge : p1 y11 ≥ p1 m2 + 1 := by omega
-    omega
+    have hge : p1 y11 ≥ p1 m2 + 1 := by lia
+    lia
   have hm2_c2_eq1 : m2.c2 = 1 := by
     clear h11_11_22 h11_02_12 h12_02_11 hp2_22_p3 hp1_12_ge_m1
     apply Classical.byContradiction; intro hne1
-    have : p1 y11 ≥ p1 m2 + 1 := hp1_11_eq_m2_impl (by omega)
-    omega
+    have : p1 y11 ≥ p1 m2 + 1 := hp1_11_eq_m2_impl (by lia)
+    lia
   have hy22_exact : p1 y22 ≥ 2 * p1 m1 - p1 m2 + 1 ∧ p2 y22 = 2 * p2 m1 - p2 m2 := by
     clear hp2_22_p3 hp1_11_eq_m2_impl hp1_12_ge_m1 hA1 hA2 hAne hmA hzA
     rcases hmB with hmB_eq | hmB_eq <;> rw [hmB_eq] at hB1 hB2 hBne <;> rcases hpBS with rfl | rfl | rfl | rfl | rfl
     · have hyz := hy00_cond zB hzB
-      have h3z : p3 m1 - p3 zB = -1 := by omega
-      rw [h3z] at hB1 hB2; clear h11_11_22 h11_02_12 h12_02_11; omega
+      have h3z : p3 m1 - p3 zB = -1 := by lia
+      rw [h3z] at hB1 hB2; clear h11_11_22 h11_02_12 h12_02_11; lia
     · rw [hy11] at hzB; rcases Option.some.inj hzB with rfl; exact absurd rfl hBne
     · rw [hy22] at hzB; rcases Option.some.inj hzB with rfl
-      have h3z : p3 m1 - p3 y22 = 1 := by omega
-      rw [h3z, Int.one_mul] at hB1 hB2; clear h11_02_12 h12_02_11; omega
+      have h3z : p3 m1 - p3 y22 = 1 := by lia
+      rw [h3z, Int.one_mul] at hB1 hB2; clear h11_02_12 h12_02_11; lia
     · rw [hy02] at hzB; rcases Option.some.inj hzB with rfl
-      have h3z : p3 m1 - p3 y02 = 0 := by omega
-      rw [h3z, Int.zero_mul] at hB1 hB2; clear h11_11_22 h11_02_12 h12_02_11; omega
+      have h3z : p3 m1 - p3 y02 = 0 := by lia
+      rw [h3z, Int.zero_mul] at hB1 hB2; clear h11_11_22 h11_02_12 h12_02_11; lia
     · rw [hy12] at hzB; rcases Option.some.inj hzB with rfl
-      have h3z : p3 m1 - p3 y12 = 0 := by omega
-      rw [h3z, Int.zero_mul] at hB1 hB2; clear h11_11_22 h12_02_11; omega
-    · obtain ⟨_, hz1, _, _⟩ := candYij_eval_00 n m1 m2 zB hm1 hm2 (by omega) hzB
+      have h3z : p3 m1 - p3 y12 = 0 := by lia
+      rw [h3z, Int.zero_mul] at hB1 hB2; clear h11_11_22 h12_02_11; lia
+    · obtain ⟨_, hz1, _, _⟩ := candYij_eval_00 n m1 m2 zB hm1 hm2 (by lia) hzB
       have hyz := hy00_cond zB hzB
-      have h3z : p3 m2 - p3 zB = 0 := by omega
-      rw [h3z, Int.zero_mul] at hB1 hB2; clear h11_11_22 h11_02_12 h12_02_11; omega
+      have h3z : p3 m2 - p3 zB = 0 := by lia
+      rw [h3z, Int.zero_mul] at hB1 hB2; clear h11_11_22 h11_02_12 h12_02_11; lia
     · rw [hy11] at hzB; rcases Option.some.inj hzB with rfl
-      have h3z : p3 m2 - p3 y11 = 0 := by omega
-      rw [h3z, Int.zero_mul] at hB1 hB2; clear h11_11_22 h11_02_12 h12_02_11; omega
+      have h3z : p3 m2 - p3 y11 = 0 := by lia
+      rw [h3z, Int.zero_mul] at hB1 hB2; clear h11_11_22 h11_02_12 h12_02_11; lia
     · rw [hy22] at hzB; rcases Option.some.inj hzB with rfl
-      have h3z : p3 m2 - p3 y22 = 2 := by omega
-      rw [h3z] at hB1 hB2; clear h11_02_12 h12_02_11; omega
+      have h3z : p3 m2 - p3 y22 = 2 := by lia
+      rw [h3z] at hB1 hB2; clear h11_02_12 h12_02_11; lia
     · rw [hy02] at hzB; rcases Option.some.inj hzB with rfl
-      have h3z : p3 m2 - p3 y02 = 1 := by omega
-      rw [h3z, Int.one_mul] at hB1 hB2; clear h11_11_22 h11_02_12 h12_02_11; omega
+      have h3z : p3 m2 - p3 y02 = 1 := by lia
+      rw [h3z, Int.one_mul] at hB1 hB2; clear h11_11_22 h11_02_12 h12_02_11; lia
     · rw [hy12] at hzB; rcases Option.some.inj hzB with rfl
-      have h3z : p3 m2 - p3 y12 = 1 := by omega
-      rw [h3z, Int.one_mul] at hB1 hB2; clear h11_11_22 h12_02_11; omega
+      have h3z : p3 m2 - p3 y12 = 1 := by lia
+      rw [h3z, Int.one_mul] at hB1 hB2; clear h11_11_22 h12_02_11; lia
   have hm2_c1_0 : m2.c1 = 0 := by
     clear h11_11_22 h11_02_12 h12_02_11 hp2_22_p3 hp1_11_eq_m2_impl hp1_12_ge_m1
     apply Classical.byContradiction; intro hne0
-    obtain ⟨y00, hy00⟩ := candYij_isSome_00 n m1 m2 hv (by omega) (by omega)
-    obtain ⟨_, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by omega) hy00
+    obtain ⟨y00, hy00⟩ := candYij_isSome_00 n m1 m2 hv (by lia) (by lia)
+    obtain ⟨_, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by lia) hy00
     have hyz := hy00_cond y00 hy00
-    omega
+    lia
   have hm1_c2_eq1 : m1.c2 = 1 := by
     have hm1_c2_ge1 : m1.c2 ≥ 1 := by
-      have hp12_22 : p1 y22 ≤ p2 y22 := by simp only [p1, p2]; omega
-      clear h11_11_22 h11_02_12 h12_02_11 hp2_22_p3 hp1_11_eq_m2_impl hp1_12_ge_m1; omega
+      have hp12_22 : p1 y22 ≤ p2 y22 := by simp only [p1, p2]; lia
+      clear h11_11_22 h11_02_12 h12_02_11 hp2_22_p3 hp1_11_eq_m2_impl hp1_12_ge_m1; lia
     have hp1_12_le_m1 : p1 y12 ≤ p1 m1 := by
-      clear h11_11_22 h12_02_11 hp2_22_p3 hp1_11_eq_m2_impl hp1_12_ge_m1; omega
+      clear h11_11_22 h12_02_11 hp2_22_p3 hp1_11_eq_m2_impl hp1_12_ge_m1; lia
     have hm1_c2_le1 : m1.c2 ≤ 1 := by
       apply Classical.byContradiction; intro hge2
-      have h_ge : p1 y12 ≥ p1 m1 + 1 := hp1_12_ge_m1 (by clear h11_11_22 h11_02_12 h12_02_11 hp2_22_p3; omega) (by omega)
-      omega
-    omega
+      have h_ge : p1 y12 ≥ p1 m1 + 1 := hp1_12_ge_m1 (by clear h11_11_22 h11_02_12 h12_02_11 hp2_22_p3; lia) (by lia)
+      lia
+    lia
   have hm1_c3_eq : (m1.c3 : Int) = (m1.c1 : Int) + 1 := by
     clear h11_11_22 h11_02_12 h12_02_11 hp1_11_eq_m2_impl hp1_12_ge_m1
-    have hlt_n12 : p2 y22 < (n.c1 : Int) + n.c2 := by omega
-    have := hp2_22_p3 hlt_n12; omega
+    have hlt_n12 : p2 y22 < (n.c1 : Int) + n.c2 := by lia
+    have := hp2_22_p3 hlt_n12; lia
   clear h11_11_22 h11_02_12 h12_02_11 hp2_22_p3 hp1_11_eq_m2_impl hp1_12_ge_m1 hA1 hA2 hAne hB1 hB2 hBne hmA hmB hzA hzB
   refine ⟨m1.c1 - 1, n.c1 - (3 + 2 * (m1.c1 - 1)), n.c2 - 3, ?_, ?_, ?_⟩
-  · cases n; dsimp only at *; congr 1 <;> omega
-  · cases m1; dsimp only at *; congr 1 <;> omega
-  · cases m2; dsimp only at *; congr 1 <;> omega
+  · cases n; dsimp only at *; congr 1 <;> lia
+  · cases m1; dsimp only at *; congr 1 <;> lia
+  · cases m2; dsimp only at *; congr 1 <;> lia
 
 private def case2a_single22_d0_11_gt (n m1 m2 y11 y22 y02 y12 : Vec3)
     (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (_hdp3 : p3 m1 < p3 m2) (hc1 : p3 m2 - p3 m1 = 1)
@@ -6555,52 +6573,52 @@ private def case2a_single22_d0_11_gt (n m1 m2 y11 y22 y02 y12 : Vec3)
     Weighted n m1 m2 := by
   let S : List (Nat × Nat) := [(0, 0), (1, 1), (2, 2), (0, 2), (1, 2)]
   have hp2_22_exact : p2 y22 = p2 m1 + (p2 m1 - p2 m2) := by
-    clear h11_02_12 hp1_12_ge_11; omega
+    clear h11_02_12 hp1_12_ge_11; lia
   have hp2_02_le : p2 y02 ≤ p2 m1 := by
-    have hp1_12_gt : p1 y12 ≥ p1 m1 + 1 := hp1_12_ge_11 (by omega)
-    clear h11_11_22 hp1_12_ge_11 hp2_22_exact; omega
+    have hp1_12_gt : p1 y12 ≥ p1 m1 + 1 := hp1_12_ge_11 (by lia)
+    clear h11_11_22 hp1_12_ge_11 hp2_22_exact; lia
   clear h11_11_22 h11_02_12 hp1_12_ge_11
   let bNat : Nat := (p2 m1 - p2 m2).toNat
   have hbNat : (bNat : Int) = p2 m1 - p2 m2 := Int.toNat_of_nonneg (by omega)
-  refine slice_lex_u1_eps n m1 m2 S hdom 2 (2 * bNat + 1) (by omega) ?_
+  refine slice_lex_u1_eps n m1 m2 S hdom 2 (2 * bNat + 1) (by lia) ?_
   intro d hd hd_not
   rcases (mem_basisDiffs n m1 m2 S d).mp hd with ⟨m, hm, p, hpS, z, hz, rfl⟩
   dsimp only at hd_not ⊢
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hm
   simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hpS
-  have hc_val : ((2 * bNat + 1 : Nat) : Int) = 2 * (p2 m1 - p2 m2) + 1 := by omega
+  have hc_val : ((2 * bNat + 1 : Nat) : Int) = 2 * (p2 m1 - p2 m2) + 1 := by lia
   rw [hc_val]
   rcases hm with hm_eq | hm_eq <;> rw [hm_eq] at hd_not ⊢ <;> rcases hpS with rfl | rfl | rfl | rfl | rfl
   · have hyz := hy00_cond z hz
-    have h3 : p3 m1 - p3 z = -1 := by omega
-    rw [h3]; omega
+    have h3 : p3 m1 - p3 z = -1 := by lia
+    rw [h3]; lia
   · rw [hy11] at hz; rcases Option.some.inj hz with rfl
-    have h3 : p3 m1 - p3 y11 = -1 := by omega
-    rw [h3]; omega
+    have h3 : p3 m1 - p3 y11 = -1 := by lia
+    rw [h3]; lia
   · rw [hy22] at hz; rcases Option.some.inj hz with rfl
-    have h3 : p3 m1 - p3 y22 = 1 := by omega
-    rw [h3, Int.one_mul]; omega
+    have h3 : p3 m1 - p3 y22 = 1 := by lia
+    rw [h3, Int.one_mul]; lia
   · rw [hy02] at hz; rcases Option.some.inj hz with rfl
-    have h3 : p3 m1 - p3 y02 = 0 := by omega
-    rw [h3, Int.zero_mul]; omega
+    have h3 : p3 m1 - p3 y02 = 0 := by lia
+    rw [h3, Int.zero_mul]; lia
   · rw [hy12] at hz; rcases Option.some.inj hz with rfl
-    have h3 : p3 m1 - p3 y12 = 0 := by omega
-    rw [h3, Int.zero_mul]; omega
+    have h3 : p3 m1 - p3 y12 = 0 := by lia
+    rw [h3, Int.zero_mul]; lia
   · have hyz := hy00_cond z hz
-    have h3 : p3 m2 - p3 z = 0 := by omega
-    rw [h3, Int.zero_mul]; omega
+    have h3 : p3 m2 - p3 z = 0 := by lia
+    rw [h3, Int.zero_mul]; lia
   · rw [hy11] at hz; rcases Option.some.inj hz with rfl
-    have h3 : p3 m2 - p3 y11 = 0 := by omega
-    rw [h3, Int.zero_mul]; omega
+    have h3 : p3 m2 - p3 y11 = 0 := by lia
+    rw [h3, Int.zero_mul]; lia
   · rw [hy22] at hz; rcases Option.some.inj hz with rfl
-    have h3 : p3 m2 - p3 y22 = 2 := by omega
-    rw [h3]; omega
+    have h3 : p3 m2 - p3 y22 = 2 := by lia
+    rw [h3]; lia
   · rw [hy02] at hz; rcases Option.some.inj hz with rfl
-    have h3 : p3 m2 - p3 y02 = 1 := by omega
-    rw [h3, Int.one_mul]; omega
+    have h3 : p3 m2 - p3 y02 = 1 := by lia
+    rw [h3, Int.one_mul]; lia
   · rw [hy12] at hz; rcases Option.some.inj hz with rfl
-    have h3 : p3 m2 - p3 y12 = 1 := by omega
-    rw [h3, Int.one_mul]; omega
+    have h3 : p3 m2 - p3 y12 = 1 := by lia
+    rw [h3, Int.one_mul]; lia
 
 private def case2a_single22_d0_11 (n m1 m2 y11 y22 y02 y12 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hc1 : p3 m2 - p3 m1 = 1)
@@ -6615,7 +6633,7 @@ private def case2a_single22_d0_11 (n m1 m2 y11 y22 y02 y12 : Vec3) (hv : ValidT3
     (hp3_11 : p3 y11 = p3 m1 + 1) :
     Weighted n m1 m2 ∨ InFamily2 n m1 m2 := by
   let S : List (Nat × Nat) := [(0, 0), (1, 1), (2, 2), (0, 2), (1, 2)]
-  have hdp3 : p3 m1 < p3 m2 := by omega
+  have hdp3 : p3 m1 < p3 m2 := by lia
   have hm1 : InBox n m1 := hv.2.2.2.1
   have hm2 : InBox n m2 := hv.2.2.2.2.1
   have hm1_box : m1.c1 ≤ n.c1 ∧ m1.c2 ≤ n.c2 ∧ m1.c3 ≤ n.c3 := hm1
@@ -6624,33 +6642,33 @@ private def case2a_single22_d0_11 (n m1 m2 y11 y22 y02 y12 : Vec3) (hv : ValidT3
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
   obtain ⟨_, hy11_1_lb, hy11_1_le1, hy11_1_le2, hy11_2, hy11_3⟩ := candYij_eval_11 n m1 m2 y11 hm1 hm2 hdp2 hy11
   obtain ⟨_, hy22_1_lb, hy22_1_le1, hy22_1_le3, hy22_2_lb, hy22_2_le2, hy22_2_le3, hy22_3⟩ := candYij_eval_22 n m1 m2 y22 hm1 hdp3 hy22
-  obtain ⟨_, hy02_1, hy02_2_lb, hy02_2_le2, hy02_2_le3, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+  obtain ⟨_, hy02_1, hy02_2_lb, hy02_2_le2, hy02_2_le3, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
   obtain ⟨_, hy12_1_lb, hy12_1_le1, hy12_1_le2, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2 hdp3 hy12
-  have hp1_11_le_2 : p1 y11 ≤ p2 y11 := by simp only [p1, p2]; omega
-  have hp1_12_le_2 : p1 y12 ≤ p2 y12 := by simp only [p1, p2]; omega
+  have hp1_11_le_2 : p1 y11 ≤ p2 y11 := by simp only [p1, p2]; lia
+  have hp1_12_le_2 : p1 y12 ≤ p2 y12 := by simp only [p1, p2]; lia
   have hp2_22_p3 : p2 y22 < (n.c1 : Int) + n.c2 → p2 y22 = p3 m1 - 1 := by
     have := hy22_2_lb (min ((n.c1 : Int) + n.c2) (p3 m1 - 1)) (by omega) (by omega)
-    intro hlt; omega
+    intro hlt; lia
   have hp1_12_ge_11 : p1 y11 ≥ p1 m1 + 1 → p1 y12 ≥ p1 m1 + 1 := by
-    intro h11; exact hy12_1_lb (p1 m1 + 1) (by omega) (by omega)
+    intro h11; exact hy12_1_lb (p1 m1 + 1) (by lia) (by lia)
   have hp2_m2_pos : p2 m2 ≥ 1 := by
     have : p2 y11 = (y11.c1 : Int) + y11.c2 := rfl
-    omega
+    lia
   have hm2_c2_pos : m2.c2 ≥ 1 := by
     apply Classical.byContradiction; intro hm2c2_0
     have hm2_c1_pos : m2.c1 ≥ 1 := by
       have : p2 y11 = (y11.c1 : Int) + y11.c2 := rfl
-      omega
-    obtain ⟨y00, hy00⟩ := candYij_isSome_00 n m1 m2 hv (by omega) (by omega)
-    obtain ⟨_, _, hy00_2, _⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by omega) hy00
+      lia
+    obtain ⟨y00, hy00⟩ := candYij_isSome_00 n m1 m2 hv (by lia) (by lia)
+    obtain ⟨_, _, hy00_2, _⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by lia) hy00
     have hyz := hy00_cond y00 hy00
     have hn2 : n.c2 > 0 := hv.2.1
-    omega
-  have hp1_11_ge_m2 : p1 y11 ≥ p1 m2 := hy11_1_lb (p1 m2) (by omega) (by omega)
+    lia
+  have hp1_11_ge_m2 : p1 y11 ≥ p1 m2 := hy11_1_lb (p1 m2) (by lia) (by lia)
   have hp1_11_eq_m2_impl : m2.c2 ≥ 2 → p1 y11 ≥ p1 m2 + 1 := by
-    intro hc2; exact hy11_1_lb (p1 m2 + 1) (by omega) (by omega)
+    intro hc2; exact hy11_1_lb (p1 m2 + 1) (by lia) (by lia)
   have hp1_12_ge_m1 : p1 m1 + 1 ≤ (n.c1 : Int) → m1.c2 ≥ 2 → p1 y12 ≥ p1 m1 + 1 :=
-    fun h1 h2 => hy12_1_lb (p1 m1 + 1) h1 (by omega)
+    fun h1 h2 => hy12_1_lb (p1 m1 + 1) h1 (by lia)
   clear hy11_1_lb hy22_1_lb hy22_2_lb hy02_2_lb hy12_1_lb
   have hy11_mem : y11 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 1 (by simp) (by simp) y11 hy11
   have hy22_mem : y22 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 2 2 (by simp) (by simp) y22 hy22
@@ -6658,10 +6676,10 @@ private def case2a_single22_d0_11 (n m1 m2 y11 y22 y02 y12 : Vec3) (hv : ValidT3
   have hy12_mem : y12 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) y12 hy12
   by_cases hp1_11_le : p1 y11 ≤ p1 m1
   · let d0 : Int × Int × Int := (p1 m1 - p1 y11, p2 m1 - p2 y11, p3 m1 - p3 y11)
-    have hd0_3 : d0.2.2 = -1 := by dsimp only [d0]; omega
-    have hd0_1 : 0 ≤ d0.1 := by dsimp only [d0]; omega
-    have hd0_2 : 0 ≤ d0.2.1 := by dsimp only [d0]; omega
-    have hd0_pos : d0.1 + d0.2.1 > 0 := by dsimp only [d0]; omega
+    have hd0_3 : d0.2.2 = -1 := by dsimp only [d0]; lia
+    have hd0_1 : 0 ≤ d0.1 := by dsimp only [d0]; lia
+    have hd0_2 : 0 ≤ d0.2.1 := by dsimp only [d0]; lia
+    have hd0_pos : d0.1 + d0.2.1 > 0 := by dsimp only [d0]; lia
     let diffs_ne := (basisDiffs n m1 m2 S).filter (fun d => !decide (d = d0))
     let L := diffs_ne.map (fun d => (d.1 + d.2.2 * d0.1, d.2.1 + d.2.2 * d0.2.1))
     rcases feas_2d_pos_or_obs L with ⟨a', b', ha', hb', hposL⟩ | ⟨q, hqL, hq1, hq2⟩ | ⟨qA, hqAL, qB, hqBL, hA1, hA2, hB1, hB2, hcr⟩
@@ -6686,38 +6704,38 @@ private def case2a_single22_d0_11 (n m1 m2 y11 y22 y02 y12 : Vec3) (hv : ValidT3
         · clear hdom hNo hy11_mem hy22_mem hy02_mem hy12_mem hp1_11_le_2 hp1_12_le_2 hp2_22_p3 hp1_12_ge_11 hp1_11_eq_m2_impl
           rcases hm with hm_eq | hm_eq <;> rw [hm_eq] at hq1 hq2 hne <;> rcases hpS with rfl | rfl | rfl | rfl | rfl
           · have hyz := hy00_cond z hz
-            have h3z : p3 m1 - p3 z = -1 := by omega
+            have h3z : p3 m1 - p3 z = -1 := by lia
             rw [h3z] at hq1 hq2
             have hp1z_lt : p1 z ≤ p1 y11 - 1 := by
               apply Classical.byContradiction; intro hge; apply hne
-              refine Prod.ext (by dsimp only; omega) (Prod.ext (by dsimp only; omega) (by dsimp only; omega))
-            clear h11_11_22 h12_02_11; omega
+              refine Prod.ext (by dsimp only; lia) (Prod.ext (by dsimp only; lia) (by dsimp only; lia))
+            clear h11_11_22 h12_02_11; lia
           · rw [hy11] at hz; rcases Option.some.inj hz with rfl; exact hne rfl
           · rw [hy22] at hz; rcases Option.some.inj hz with rfl
-            have h3z : p3 m1 - p3 y22 = 1 := by omega
-            rw [h3z, Int.one_mul] at hq1 hq2; clear h12_02_11; omega
+            have h3z : p3 m1 - p3 y22 = 1 := by lia
+            rw [h3z, Int.one_mul] at hq1 hq2; clear h12_02_11; lia
           · rw [hy02] at hz; rcases Option.some.inj hz with rfl
-            have h3z : p3 m1 - p3 y02 = 0 := by omega
-            rw [h3z, Int.zero_mul] at hq1 hq2; clear h11_11_22 h12_02_11; omega
+            have h3z : p3 m1 - p3 y02 = 0 := by lia
+            rw [h3z, Int.zero_mul] at hq1 hq2; clear h11_11_22 h12_02_11; lia
           · rw [hy12] at hz; rcases Option.some.inj hz with rfl
-            have h3z : p3 m1 - p3 y12 = 0 := by omega
-            rw [h3z, Int.zero_mul] at hq1 hq2; clear h11_11_22 h12_02_11; omega
-          · obtain ⟨_, hz1, hz2, hz3⟩ := candYij_eval_00 n m1 m2 z hm1 hm2 (by omega) hz
+            have h3z : p3 m1 - p3 y12 = 0 := by lia
+            rw [h3z, Int.zero_mul] at hq1 hq2; clear h11_11_22 h12_02_11; lia
+          · obtain ⟨_, hz1, hz2, hz3⟩ := candYij_eval_00 n m1 m2 z hm1 hm2 (by lia) hz
             have hyz := hy00_cond z hz
-            have h3z : p3 m2 - p3 z = 0 := by omega
-            rw [h3z, Int.zero_mul] at hq1 hq2; clear h11_11_22 h12_02_11; omega
+            have h3z : p3 m2 - p3 z = 0 := by lia
+            rw [h3z, Int.zero_mul] at hq1 hq2; clear h11_11_22 h12_02_11; lia
           · rw [hy11] at hz; rcases Option.some.inj hz with rfl
-            have h3z : p3 m2 - p3 y11 = 0 := by omega
-            rw [h3z, Int.zero_mul] at hq1 hq2; clear h11_11_22 h12_02_11; omega
+            have h3z : p3 m2 - p3 y11 = 0 := by lia
+            rw [h3z, Int.zero_mul] at hq1 hq2; clear h11_11_22 h12_02_11; lia
           · rw [hy22] at hz; rcases Option.some.inj hz with rfl
-            have h3z : p3 m2 - p3 y22 = 2 := by omega
-            rw [h3z] at hq1 hq2; clear h12_02_11; omega
+            have h3z : p3 m2 - p3 y22 = 2 := by lia
+            rw [h3z] at hq1 hq2; clear h12_02_11; lia
           · rw [hy02] at hz; rcases Option.some.inj hz with rfl
-            have h3z : p3 m2 - p3 y02 = 1 := by omega
-            rw [h3z, Int.one_mul] at hq1 hq2; clear h11_11_22; omega
+            have h3z : p3 m2 - p3 y02 = 1 := by lia
+            rw [h3z, Int.one_mul] at hq1 hq2; clear h11_11_22; lia
           · rw [hy12] at hz; rcases Option.some.inj hz with rfl
-            have h3z : p3 m2 - p3 y12 = 1 := by omega
-            rw [h3z, Int.one_mul] at hq1 hq2; clear h11_11_22 h12_02_11; omega
+            have h3z : p3 m2 - p3 y12 = 1 := by lia
+            rw [h3z, Int.one_mul] at hq1 hq2; clear h11_11_22 h12_02_11; lia
     · by_cases h11_11_22 : p1 m1 + p1 m1 ≤ p1 y11 + p1 y22 ∧ p2 m1 + p2 m1 ≤ p2 y11 + p2 y22 ∧ p3 m1 + p3 m1 ≤ p3 y11 + p3 y22
       · exfalso; exact no2Psum_elim n m1 m2 m1 m1 y11 y22 hNo (by simp) (by simp) hy11_mem hy22_mem h11_11_22.1 h11_11_22.2.1 h11_11_22.2.2
       · by_cases h11_02_12 : p1 m1 + p1 m1 ≤ p1 y02 + p1 y12 ∧ p2 m1 + p2 m1 ≤ p2 y02 + p2 y12 ∧ p3 m1 + p3 m1 ≤ p3 y02 + p3 y12
@@ -6757,7 +6775,7 @@ private def case2a_single22_d0_11 (n m1 m2 y11 y22 y02 y12 : Vec3) (hv : ValidT3
         exact case2a_single22_d0_11_gt n m1 m2 y11 y22 y02 y12 hdp1 hdp2 hdp3 hc1 hdom
           hy00_cond hy11 hy22 hy02 hy12 hy11_2 hy11_3 hy22_2_le3 hy22_3
           hy02_1 hy02_2_le3 hy02_3 hy12_2 hy12_3 hp1_12_ge_11 hp1_22 hp2_22 hp3_11
-          (by omega) h11_11_22 h11_02_12
+          (by lia) h11_11_22 h11_02_12
 
 private def case2a_single22_all_d3 (n m1 m2 y22 y02 y12 : Vec3)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -6789,9 +6807,9 @@ private def case2a_single22_all_d3 (n m1 m2 y22 y02 y12 : Vec3)
   by_cases hp2_02_gt : p2 y02 ≥ p2 m1 + 1
   · by_cases hp1_12_gt : p1 y12 ≥ p1 m1 + 1
     · exfalso; exact no2Psum_elim n m1 m2 m1 m1 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
     · let aNat : Nat := (p1 y22 - p1 m2).toNat
-      refine slice_lex_u2_eps n m1 m2 S hdom 1 (aNat + 2) (by omega) ?_
+      refine slice_lex_u2_eps n m1 m2 S hdom 1 (aNat + 2) (by lia) ?_
       intro d hd hd_not
       have hd3_nn : d.2.2 ≥ 0 := hall_d3 d hd
       rcases (mem_basisDiffs n m1 m2 S d).mp hd with ⟨m, hm, p, hpS, z, hz, rfl⟩
@@ -6800,25 +6818,25 @@ private def case2a_single22_all_d3 (n m1 m2 y22 y02 y12 : Vec3)
       simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hpS
       have haNat : ((aNat + 2 : Nat) : Int) ≥ p1 y22 - p1 m2 + 2 := by
         have : (aNat : Int) = p1 y22 - p1 m2 := Int.toNat_of_nonneg (by omega)
-        omega
+        lia
       by_cases hd3_pos : p3 m - p3 z ≥ 1
       · have hd1_lb : p1 m - p1 z ≥ -(p1 y22 - p1 m2) := by
           have : p1 z ≤ p1 y22 := by
             clear hdom hNo hall_d3 hy02_mem hy12_mem hd_not hd hp2_22_or hp1_12_or hp2_02_or
             rcases hpS with rfl | rfl | rfl | rfl | rfl
-            · obtain ⟨_, hz1, _, _⟩ := candYij_eval_00 n m1 m2 z hm1 hm2 (by omega) hz; omega
+            · obtain ⟨_, hz1, _, _⟩ := candYij_eval_00 n m1 m2 z hm1 hm2 (by lia) hz; lia
             · obtain ⟨_, _, hz1_le1, hz1_le2, _, _⟩ := candYij_eval_11 n m1 m2 z hm1 hm2 hdp2 hz
-              rcases hp1_22_or with h_or | h_or <;> omega
-            · rw [hy22] at hz; rcases Option.some.inj hz with rfl; omega
-            · rw [hy02] at hz; rcases Option.some.inj hz with rfl; omega
-            · rw [hy12] at hz; rcases Option.some.inj hz with rfl; omega
-          rcases hm with rfl | rfl <;> omega
+              rcases hp1_22_or with h_or | h_or <;> lia
+            · rw [hy22] at hz; rcases Option.some.inj hz with rfl; lia
+            · rw [hy02] at hz; rcases Option.some.inj hz with rfl; lia
+            · rw [hy12] at hz; rcases Option.some.inj hz with rfl; lia
+          rcases hm with rfl | rfl <;> lia
         have hmul : (p3 m - p3 z) * ((aNat + 2 : Nat) : Int) ≥ p1 y22 - p1 m2 + 2 := by
           have h1 : 1 * ((aNat + 2 : Nat) : Int) ≤ (p3 m - p3 z) * ((aNat + 2 : Nat) : Int) :=
-            Int.mul_le_mul_of_nonneg_right hd3_pos (by omega)
-          omega
-        simp only [Int.ofNat_one, Int.mul_one]; omega
-      · have hd3_0 : p3 m - p3 z = 0 := by omega
+            Int.mul_le_mul_of_nonneg_right hd3_pos (by lia)
+          lia
+        simp only [Int.ofNat_one, Int.mul_one]; lia
+      · have hd3_0 : p3 m - p3 z = 0 := by lia
         have hm_eq1 : m = m1 := by
           rcases hm with hm_eq | hm_eq
           · exact hm_eq
@@ -6827,22 +6845,22 @@ private def case2a_single22_all_d3 (n m1 m2 y22 y02 y12 : Vec3)
               (mem_basisDiffs n m1 m2 S _).mpr ⟨m1, by simp, p, by simp [S, hpS], z, hz, rfl⟩
             have hd3_1 := hall_d3 _ hmem1
             dsimp only at hd3_1
-            rw [hm_eq] at hd3_0; omega
+            rw [hm_eq] at hd3_0; lia
         rw [hm_eq1] at hd_not hd3_0 ⊢
         rw [hd3_0, Int.zero_mul, Int.add_zero]
         simp only [Int.ofNat_one, Int.mul_one]
         clear hdom hNo hall_d3 hy02_mem hy12_mem hd hp1_22_or hp2_22_or hp2_02_or
         rcases hpS with rfl | rfl | rfl | rfl | rfl
-        · obtain ⟨_, hz1, hz2, hz3⟩ := candYij_eval_00 n m1 m2 z hm1 hm2 (by omega) hz
-          clear hp1_12_or; omega
+        · obtain ⟨_, hz1, hz2, hz3⟩ := candYij_eval_00 n m1 m2 z hm1 hm2 (by lia) hz
+          clear hp1_12_or; lia
         · obtain ⟨_, _, hz1_le1, hz1_le2, hz2, hz3⟩ := candYij_eval_11 n m1 m2 z hm1 hm2 hdp2 hz
-          clear aNat haNat; rcases hp1_12_or with h_or | h_or <;> omega
-        · rw [hy22] at hz; rcases Option.some.inj hz with rfl; clear hp1_12_or; omega
-        · rw [hy02] at hz; rcases Option.some.inj hz with rfl; clear hp1_12_or; omega
+          clear aNat haNat; rcases hp1_12_or with h_or | h_or <;> lia
+        · rw [hy22] at hz; rcases Option.some.inj hz with rfl; clear hp1_12_or; lia
+        · rw [hy02] at hz; rcases Option.some.inj hz with rfl; clear hp1_12_or; lia
         · rw [hy12] at hz; rcases Option.some.inj hz with rfl
-          rcases hp1_12_or with h_or | h_or <;> omega
+          rcases hp1_12_or with h_or | h_or <;> lia
   · let bNat : Nat := (p2 y22 - p2 m2).toNat
-    refine slice_lex_u1_eps n m1 m2 S hdom 1 (bNat + 2) (by omega) ?_
+    refine slice_lex_u1_eps n m1 m2 S hdom 1 (bNat + 2) (by lia) ?_
     intro d hd hd_not
     have hd3_nn : d.2.2 ≥ 0 := hall_d3 d hd
     rcases (mem_basisDiffs n m1 m2 S d).mp hd with ⟨m, hm, p, hpS, z, hz, rfl⟩
@@ -6851,28 +6869,28 @@ private def case2a_single22_all_d3 (n m1 m2 y22 y02 y12 : Vec3)
     simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hpS
     have hbNat : ((bNat + 2 : Nat) : Int) ≥ p2 y22 - p2 m2 + 2 := by
       have : (bNat : Int) = p2 y22 - p2 m2 := Int.toNat_of_nonneg (by omega)
-      omega
+      lia
     by_cases hd3_pos : p3 m - p3 z ≥ 1
     · have hd2_lb : p2 m - p2 z ≥ -(p2 y22 - p2 m2) := by
         have : p2 z ≤ p2 y22 := by
           clear hdom hNo hall_d3 hy02_mem hy12_mem hd_not hd hp1_22_or hp1_12_or hp2_02_or
           rcases hpS with rfl | rfl | rfl | rfl | rfl
-          · obtain ⟨_, hz1, hz2, hz3⟩ := candYij_eval_00 n m1 m2 z hm1 hm2 (by omega) hz
-            rcases hp2_22_or with h_or | h_or <;> rcases hm with rfl | rfl <;> omega
+          · obtain ⟨_, hz1, hz2, hz3⟩ := candYij_eval_00 n m1 m2 z hm1 hm2 (by lia) hz
+            rcases hp2_22_or with h_or | h_or <;> rcases hm with rfl | rfl <;> lia
           · obtain ⟨_, _, _, _, hz2, _⟩ := candYij_eval_11 n m1 m2 z hm1 hm2 hdp2 hz
-            clear hp2_22_or; omega
-          · rw [hy22] at hz; rcases Option.some.inj hz with rfl; clear hp2_22_or; omega
+            clear hp2_22_or; lia
+          · rw [hy22] at hz; rcases Option.some.inj hz with rfl; clear hp2_22_or; lia
           · rw [hy02] at hz; rcases Option.some.inj hz with rfl
-            rcases hp2_22_or with h_or | h_or <;> omega
+            rcases hp2_22_or with h_or | h_or <;> lia
           · rw [hy12] at hz; rcases Option.some.inj hz with rfl
-            clear hp2_22_or; omega
-        rcases hm with rfl | rfl <;> omega
+            clear hp2_22_or; lia
+        rcases hm with rfl | rfl <;> lia
       have hmul : (p3 m - p3 z) * ((bNat + 2 : Nat) : Int) ≥ p2 y22 - p2 m2 + 2 := by
         have h1 : 1 * ((bNat + 2 : Nat) : Int) ≤ (p3 m - p3 z) * ((bNat + 2 : Nat) : Int) :=
-          Int.mul_le_mul_of_nonneg_right hd3_pos (by omega)
-        omega
-      simp only [Int.ofNat_one, Int.mul_one]; omega
-    · have hd3_0 : p3 m - p3 z = 0 := by omega
+          Int.mul_le_mul_of_nonneg_right hd3_pos (by lia)
+        lia
+      simp only [Int.ofNat_one, Int.mul_one]; lia
+    · have hd3_0 : p3 m - p3 z = 0 := by lia
       have hm_eq1 : m = m1 := by
         rcases hm with hm_eq | hm_eq
         · exact hm_eq
@@ -6881,20 +6899,20 @@ private def case2a_single22_all_d3 (n m1 m2 y22 y02 y12 : Vec3)
             (mem_basisDiffs n m1 m2 S _).mpr ⟨m1, by simp, p, by simp [S, hpS], z, hz, rfl⟩
           have hd3_1 := hall_d3 _ hmem1
           dsimp only at hd3_1
-          rw [hm_eq] at hd3_0; omega
+          rw [hm_eq] at hd3_0; lia
       rw [hm_eq1] at hd_not hd3_0 ⊢
       rw [hd3_0, Int.zero_mul, Int.add_zero]
       simp only [Int.ofNat_one, Int.mul_one]
       clear hdom hNo hall_d3 hy02_mem hy12_mem hd hp1_22_or hp2_22_or hp1_12_or
       rcases hpS with rfl | rfl | rfl | rfl | rfl
-      · obtain ⟨_, hz1, hz2, hz3⟩ := candYij_eval_00 n m1 m2 z hm1 hm2 (by omega) hz
-        clear hp2_02_or; omega
+      · obtain ⟨_, hz1, hz2, hz3⟩ := candYij_eval_00 n m1 m2 z hm1 hm2 (by lia) hz
+        clear hp2_02_or; lia
       · obtain ⟨_, _, _, _, hz2, hz3⟩ := candYij_eval_11 n m1 m2 z hm1 hm2 hdp2 hz
-        clear hp2_02_or; omega
-      · rw [hy22] at hz; rcases Option.some.inj hz with rfl; clear hp2_02_or; omega
+        clear hp2_02_or; lia
+      · rw [hy22] at hz; rcases Option.some.inj hz with rfl; clear hp2_02_or; lia
       · rw [hy02] at hz; rcases Option.some.inj hz with rfl
-        rcases hp2_02_or with h_or | h_or <;> omega
-      · rw [hy12] at hz; rcases Option.some.inj hz with rfl; clear hp2_02_or; omega
+        rcases hp2_02_or with h_or | h_or <;> lia
+      · rw [hy12] at hz; rcases Option.some.inj hz with rfl; clear hp2_02_or; lia
 
 private def case2a_single22_00_gt (n m1 m2 y00 y22 y02 y12 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (_hdp3 : p3 m1 < p3 m2) (hc1 : p3 m2 - p3 m1 = 1)
@@ -6923,63 +6941,63 @@ private def case2a_single22_00_gt (n m1 m2 y00 y22 y02 y12 : Vec3) (hv : ValidT3
   have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
   by_cases h12_00_22 : p1 m1 + p1 m2 ≤ p1 y00 + p1 y22 ∧ p2 m1 + p2 m2 ≤ p2 y00 + p2 y22 ∧ p3 m1 + p3 m2 ≤ p3 y00 + p3 y22
   · exfalso; exact no2Psum_elim n m1 m2 m1 m2 y00 y22 hNo (by simp) (by simp) hy00_mem hy22_mem h12_00_22.1 h12_00_22.2.1 h12_00_22.2.2
-  · have hb0 : p2 m1 = p2 m2 := by omega
-    have hm2c2 : m2.c2 = n.c2 := by omega
-    have hp2_22_eq' : p2 y22 = p2 m1 := by omega
+  · have hb0 : p2 m1 = p2 m2 := by lia
+    have hm2c2 : m2.c2 = n.c2 := by lia
+    have hp2_22_eq' : p2 y22 = p2 m1 := by lia
     by_cases hp2_02_gt : p2 y02 ≥ p2 m1 + 1
     · exfalso
-      obtain ⟨y11, hy11⟩ := candYij_isSome_11 n m1 m2 hv hdp2 (by omega)
+      obtain ⟨y11, hy11⟩ := candYij_isSome_11 n m1 m2 hv hdp2 (by lia)
       have he11 := candYij_eval_11 n m1 m2 y11 hm1 hm2 hdp2 hy11
       have hp1_11_ge : p1 y11 ≥ (n.c1 : Int) ∨ p1 y11 ≥ p2 m2 - 1 := by
         have := he11.2.1 (min (n.c1 : Int) (p2 m2 - 1)) (by omega) (by omega); omega
       have hy11_mem : y11 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 1 (by simp) (by simp) y11 hy11
       exact no2Psum_elim n m1 m2 m2 m2 y11 y02 hNo (by simp) (by simp) hy11_mem hy02_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
     · let M : Nat := (p3 y00 - p3 m1).toNat
       have hM : (M : Int) = p3 y00 - p3 m1 := Int.toNat_of_nonneg (by omega)
-      refine slice_lex_u1_eps n m1 m2 S hdom (2 * M + 1) 1 (by omega) ?_
+      refine slice_lex_u1_eps n m1 m2 S hdom (2 * M + 1) 1 (by lia) ?_
       intro d hd hd_not
       rcases (mem_basisDiffs n m1 m2 S d).mp hd with ⟨m, hm, p, hpS, z, hz, rfl⟩
       dsimp only at hd_not ⊢
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hm
       simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hpS
-      have hM2 : ((2 * M + 1 : Nat) : Int) = 2 * (p3 y00 - p3 m1) + 1 := by omega
+      have hM2 : ((2 * M + 1 : Nat) : Int) = 2 * (p3 y00 - p3 m1) + 1 := by lia
       rw [hM2]; simp only [Int.ofNat_one, Int.mul_one]
       rcases hm with hm_eq | hm_eq <;> rw [hm_eq] at hd_not ⊢ <;> rcases hpS with rfl | rfl | rfl | rfl | rfl
       · rw [hy00] at hz; rcases Option.some.inj hz with rfl
-        have h2 : p2 m1 - p2 y00 = 1 := by omega
-        rw [h2, Int.one_mul]; omega
+        have h2 : p2 m1 - p2 y00 = 1 := by lia
+        rw [h2, Int.one_mul]; lia
       · have := candYij_eval_11 n m1 m2 z hm1 hm2 hdp2 hz
-        have h2 : p2 m1 - p2 z = 1 := by omega
-        rw [h2, Int.one_mul]; omega
+        have h2 : p2 m1 - p2 z = 1 := by lia
+        rw [h2, Int.one_mul]; lia
       · rw [hy22] at hz; rcases Option.some.inj hz with rfl
-        have h2 : p2 m1 - p2 y22 = 0 := by omega
-        rw [h2, Int.zero_mul]; omega
+        have h2 : p2 m1 - p2 y22 = 0 := by lia
+        rw [h2, Int.zero_mul]; lia
       · rw [hy02] at hz; rcases Option.some.inj hz with rfl
-        have h2 : p2 m1 - p2 y02 ≥ 1 := by omega
+        have h2 : p2 m1 - p2 y02 ≥ 1 := by lia
         have hmul : (p2 m1 - p2 y02) * (2 * (p3 y00 - p3 m1) + 1) ≥ 1 * (2 * (p3 y00 - p3 m1) + 1) :=
-          Int.mul_le_mul_of_nonneg_right h2 (by omega)
-        omega
+          Int.mul_le_mul_of_nonneg_right h2 (by lia)
+        lia
       · rw [hy12] at hz; rcases Option.some.inj hz with rfl
-        have h2 : p2 m1 - p2 y12 = 1 := by omega
-        rw [h2, Int.one_mul]; omega
+        have h2 : p2 m1 - p2 y12 = 1 := by lia
+        rw [h2, Int.one_mul]; lia
       · rw [hy00] at hz; rcases Option.some.inj hz with rfl
-        have h2 : p2 m2 - p2 y00 = 1 := by omega
-        rw [h2, Int.one_mul]; omega
+        have h2 : p2 m2 - p2 y00 = 1 := by lia
+        rw [h2, Int.one_mul]; lia
       · have := candYij_eval_11 n m1 m2 z hm1 hm2 hdp2 hz
-        have h2 : p2 m2 - p2 z = 1 := by omega
-        rw [h2, Int.one_mul]; omega
+        have h2 : p2 m2 - p2 z = 1 := by lia
+        rw [h2, Int.one_mul]; lia
       · rw [hy22] at hz; rcases Option.some.inj hz with rfl
-        have h2 : p2 m2 - p2 y22 = 0 := by omega
-        rw [h2, Int.zero_mul]; omega
+        have h2 : p2 m2 - p2 y22 = 0 := by lia
+        rw [h2, Int.zero_mul]; lia
       · rw [hy02] at hz; rcases Option.some.inj hz with rfl
-        have h2 : p2 m2 - p2 y02 ≥ 0 := by omega
+        have h2 : p2 m2 - p2 y02 ≥ 0 := by lia
         have hmul : (p2 m2 - p2 y02) * (2 * (p3 y00 - p3 m1) + 1) ≥ 0 :=
-          Int.mul_nonneg h2 (by omega)
-        omega
+          Int.mul_nonneg h2 (by lia)
+        lia
       · rw [hy12] at hz; rcases Option.some.inj hz with rfl
-        have h2 : p2 m2 - p2 y12 = 1 := by omega
-        rw [h2, Int.one_mul]; omega
+        have h2 : p2 m2 - p2 y12 = 1 := by lia
+        rw [h2, Int.one_mul]; lia
 
 private def case2a_single22_11_gt (n m1 m2 y11 y22 y02 y12 : Vec3)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hc1 : p3 m2 - p3 m1 = 1)
@@ -7004,54 +7022,54 @@ private def case2a_single22_11_gt (n m1 m2 y11 y22 y02 y12 : Vec3)
   have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
   by_cases h12_11_22 : p1 m1 + p1 m2 ≤ p1 y11 + p1 y22 ∧ p2 m1 + p2 m2 ≤ p2 y11 + p2 y22 ∧ p3 m1 + p3 m2 ≤ p3 y11 + p3 y22
   · exfalso; exact no2Psum_elim n m1 m2 m1 m2 y11 y22 hNo (by simp) (by simp) hy11_mem hy22_mem h12_11_22.1 h12_11_22.2.1 h12_11_22.2.2
-  · have hp1_11_ge0 : p1 y11 ≥ 0 := by simp only [p1]; omega
-    have hb0 : p2 m1 = p2 m2 := by omega
-    have hp2_22_eq' : p2 y22 = p2 m1 := by omega
+  · have hp1_11_ge0 : p1 y11 ≥ 0 := by simp only [p1]; lia
+    have hb0 : p2 m1 = p2 m2 := by lia
+    have hp2_22_eq' : p2 y22 = p2 m1 := by lia
     by_cases hp2_02_gt : p2 y02 ≥ p2 m1 + 1
     · exfalso
       exact no2Psum_elim n m1 m2 m2 m2 y11 y02 hNo (by simp) (by simp) hy11_mem hy02_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
     · let M : Nat := (p3 y11 - p3 m1).toNat
       have hM : (M : Int) = p3 y11 - p3 m1 := Int.toNat_of_nonneg (by omega)
-      refine slice_lex_u1_eps n m1 m2 S hdom (2 * M + 1) 1 (by omega) ?_
+      refine slice_lex_u1_eps n m1 m2 S hdom (2 * M + 1) 1 (by lia) ?_
       intro d hd hd_not
       rcases (mem_basisDiffs n m1 m2 S d).mp hd with ⟨m, hm, p, hpS, z, hz, rfl⟩
       dsimp only at hd_not ⊢
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hm
       simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hpS
-      have hM2 : ((2 * M + 1 : Nat) : Int) = 2 * (p3 y11 - p3 m1) + 1 := by omega
+      have hM2 : ((2 * M + 1 : Nat) : Int) = 2 * (p3 y11 - p3 m1) + 1 := by lia
       rw [hM2]; simp only [Int.ofNat_one, Int.mul_one]
       rcases hm with hm_eq | hm_eq <;> rw [hm_eq] at hd_not ⊢ <;> rcases hpS with rfl | rfl | rfl | rfl | rfl
       · rw [h00] at hz; cases hz
       · rw [hy11] at hz; rcases Option.some.inj hz with rfl
-        have h2 : p2 m1 - p2 y11 = 1 := by omega
-        rw [h2, Int.one_mul]; omega
+        have h2 : p2 m1 - p2 y11 = 1 := by lia
+        rw [h2, Int.one_mul]; lia
       · rw [hy22] at hz; rcases Option.some.inj hz with rfl
-        have h2 : p2 m1 - p2 y22 = 0 := by omega
-        rw [h2, Int.zero_mul]; omega
+        have h2 : p2 m1 - p2 y22 = 0 := by lia
+        rw [h2, Int.zero_mul]; lia
       · rw [hy02] at hz; rcases Option.some.inj hz with rfl
-        have h2 : p2 m1 - p2 y02 ≥ 1 := by omega
+        have h2 : p2 m1 - p2 y02 ≥ 1 := by lia
         have hmul : (p2 m1 - p2 y02) * (2 * (p3 y11 - p3 m1) + 1) ≥ 1 * (2 * (p3 y11 - p3 m1) + 1) :=
-          Int.mul_le_mul_of_nonneg_right h2 (by omega)
-        omega
+          Int.mul_le_mul_of_nonneg_right h2 (by lia)
+        lia
       · rw [hy12] at hz; rcases Option.some.inj hz with rfl
-        have h2 : p2 m1 - p2 y12 = 1 := by omega
-        rw [h2, Int.one_mul]; omega
+        have h2 : p2 m1 - p2 y12 = 1 := by lia
+        rw [h2, Int.one_mul]; lia
       · rw [h00] at hz; cases hz
       · rw [hy11] at hz; rcases Option.some.inj hz with rfl
-        have h2 : p2 m2 - p2 y11 = 1 := by omega
-        rw [h2, Int.one_mul]; omega
+        have h2 : p2 m2 - p2 y11 = 1 := by lia
+        rw [h2, Int.one_mul]; lia
       · rw [hy22] at hz; rcases Option.some.inj hz with rfl
-        have h2 : p2 m2 - p2 y22 = 0 := by omega
-        rw [h2, Int.zero_mul]; omega
+        have h2 : p2 m2 - p2 y22 = 0 := by lia
+        rw [h2, Int.zero_mul]; lia
       · rw [hy02] at hz; rcases Option.some.inj hz with rfl
-        have h2 : p2 m2 - p2 y02 ≥ 0 := by omega
+        have h2 : p2 m2 - p2 y02 ≥ 0 := by lia
         have hmul : (p2 m2 - p2 y02) * (2 * (p3 y11 - p3 m1) + 1) ≥ 0 :=
-          Int.mul_nonneg h2 (by omega)
-        omega
+          Int.mul_nonneg h2 (by lia)
+        lia
       · rw [hy12] at hz; rcases Option.some.inj hz with rfl
-        have h2 : p2 m2 - p2 y12 = 1 := by omega
-        rw [h2, Int.one_mul]; omega
+        have h2 : p2 m2 - p2 y12 = 1 := by lia
+        rw [h2, Int.one_mul]; lia
 
 private def case2a_single_22 (n m1 m2 y22 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -7070,11 +7088,11 @@ private def case2a_single_22 (n m1 m2 y22 : Vec3) (hv : ValidT3R2 n m1 m2)
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
-  obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by omega) hdp3
-  obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by omega) hdp3
+  obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by lia) hdp3
+  obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by lia) hdp3
   have hc1 : p3 m2 - p3 m1 = 1 := case2a_single22_c1 n m1 m2 y22 y02 hv hNo hdp1 hdp2 hdp3 hy22 hy02 hq1 hq2
   obtain ⟨_, hy22_1_lb, hy22_1_le1, hy22_1_le3, hy22_2_lb, hy22_2_le2, hy22_2_le3, hy22_3⟩ := candYij_eval_22 n m1 m2 y22 hm1 hdp3 hy22
-  obtain ⟨_, hy02_1, hy02_2_lb, hy02_2_le2, hy02_2_le3, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+  obtain ⟨_, hy02_1, hy02_2_lb, hy02_2_le2, hy02_2_le3, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
   obtain ⟨_, hy12_1_lb, hy12_1_le1, hy12_1_le2, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2 hdp3 hy12
   have hp1_22_or : p1 y22 ≥ (n.c1 : Int) ∨ p1 y22 ≥ p3 m1 - 1 := by
     have := hy22_1_lb (min (n.c1 : Int) (p3 m1 - 1)) (by omega) (by omega); omega
@@ -7086,11 +7104,11 @@ private def case2a_single_22 (n m1 m2 y22 : Vec3) (hv : ValidT3R2 n m1 m2)
     have := hy02_2_lb (min (p1 m1 - 1 + n.c2) (p3 m2 - 1)) (by omega) (by omega); omega
   clear hy22_1_lb hy22_2_lb hy02_2_lb hy12_1_lb
   have hp1_22 : p1 y22 ≥ p1 m1 + (p1 m1 - p1 m2) := by
-    rw [hc1, Int.mul_one] at hq1; have h3 : p3 m1 - p3 y22 = 1 := by omega
-    rw [h3, Int.one_mul] at hq1; omega
+    rw [hc1, Int.mul_one] at hq1; have h3 : p3 m1 - p3 y22 = 1 := by lia
+    rw [h3, Int.one_mul] at hq1; lia
   have hp2_22 : p2 y22 ≥ p2 m1 + (p2 m1 - p2 m2) := by
-    rw [hc1, Int.mul_one] at hq2; have h3 : p3 m1 - p3 y22 = 1 := by omega
-    rw [h3, Int.one_mul] at hq2; omega
+    rw [hc1, Int.mul_one] at hq2; have h3 : p3 m1 - p3 y22 = 1 := by lia
+    rw [h3, Int.one_mul] at hq2; lia
   by_cases hall_d3 : ∀ d ∈ basisDiffs n m1 m2 S, d.2.2 ≥ 0
   · exact Or.inl (case2a_single22_all_d3 n m1 m2 y22 y02 y12 hNo hdp1 hdp2 hdp3 hm1 hm2 hdom
       hy22 hy02 hy12 hy22_1_le1 hy22_1_le3 hy22_2_le2 hy22_2_le3 hy22_3 hy02_1 hy02_2_le2 hy02_2_le3 hy02_3
@@ -7099,64 +7117,64 @@ private def case2a_single_22 (n m1 m2 y22 : Vec3) (hv : ValidT3R2 n m1 m2)
       apply Classical.byContradiction; intro hno
       apply hall_d3; intro d hd
       apply Classical.byContradiction; intro hlt
-      exact hno ⟨d, hd, by omega⟩
+      exact hno ⟨d, hd, by lia⟩
     obtain ⟨d_neg, hd_neg_mem, hd_neg_lt⟩ := hex_d3
     cases h00 : candYij n m1 m2 0 0 with
     | some y00 =>
-      have ⟨hy00_box, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by omega) h00
+      have ⟨hy00_box, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by lia) h00
       have hy00_c1_le : y00.c1 ≤ n.c1 := hy00_box.1
       have hp3_00_ge : p3 y00 ≥ p3 m1 + 1 := by
         rcases (mem_basisDiffs n m1 m2 S d_neg).mp hd_neg_mem with ⟨m0, hm0, p0, hp0S, z0, hz0, rfl⟩
         dsimp only at hd_neg_lt
         simp only [List.mem_cons, List.not_mem_nil, or_false] at hm0
         simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hp0S
-        have hp3z0_gt : p3 z0 ≥ p3 m1 + 1 := by rcases hm0 with rfl | rfl <;> omega
+        have hp3z0_gt : p3 z0 ≥ p3 m1 + 1 := by rcases hm0 with rfl | rfl <;> lia
         rcases hp0S with rfl | rfl | rfl | rfl | rfl
         · rw [h00] at hz0; rcases Option.some.inj hz0 with rfl; exact hp3z0_gt
-        · have := candYij_eval_11 n m1 m2 z0 hm1 hm2 hdp2 hz0; omega
-        · rw [hy22] at hz0; rcases Option.some.inj hz0 with rfl; omega
-        · rw [hy02] at hz0; rcases Option.some.inj hz0 with rfl; omega
-        · rw [hy12] at hz0; rcases Option.some.inj hz0 with rfl; omega
+        · have := candYij_eval_11 n m1 m2 z0 hm1 hm2 hdp2 hz0; lia
+        · rw [hy22] at hz0; rcases Option.some.inj hz0 with rfl; lia
+        · rw [hy02] at hz0; rcases Option.some.inj hz0 with rfl; lia
+        · rw [hy12] at hz0; rcases Option.some.inj hz0 with rfl; lia
       by_cases hp3_00_eq : p3 y00 = p3 m1 + 1
       · have hp2_m2_ge1 : p2 m2 ≥ 1 := by
-          have : p1 y00 ≥ 0 := by change (y00.c1 : Int) ≥ 0; omega
-          omega
+          have : p1 y00 ≥ 0 := by change (y00.c1 : Int) ≥ 0; lia
+          lia
         obtain ⟨y11, hy11⟩ := candYij_isSome_11 n m1 m2 hv hdp2 hp2_m2_ge1
         obtain ⟨_, hy11_1_lb, _, _, hy11_2, hy11_3⟩ := candYij_eval_11 n m1 m2 y11 hm1 hm2 hdp2 hy11
         by_cases hp3_11_eq : p3 y11 = p3 m1 + 1
         · have hy00_cond : ∀ z, candYij n m1 m2 0 0 = some z → p1 z ≤ p1 y11 ∧ p2 z = p2 y11 ∧ p3 z = p3 y11 := by
             intro z hz
             rw [h00] at hz; rcases Option.some.inj hz with rfl
-            have hz_le1 : p1 y00 ≤ (n.c1 : Int) := by simp only [p1]; omega
-            have := hy11_1_lb (p1 y00) hz_le1 (by omega)
-            clear hp1_22_or hp2_22_or hp1_12_or hp2_02_or; omega
+            have hz_le1 : p1 y00 ≤ (n.c1 : Int) := by simp only [p1]; lia
+            have := hy11_1_lb (p1 y00) hz_le1 (by lia)
+            clear hp1_22_or hp2_22_or hp1_12_or hp2_02_or; lia
           rcases case2a_single22_d0_11 n m1 m2 y11 y22 y02 y12 hv hNo hdp1 hdp2 hc1 hdom hy00_cond hy11 hy22 hy02 hy12 hp1_22 hp2_22 hp3_11_eq with hw | hf2
           · exact Or.inl hw
           · exact Or.inr (Or.inr hf2)
-        · have hp3_11_m1 : p3 y11 = p3 m1 := by omega
+        · have hp3_11_m1 : p3 y11 = p3 m1 := by lia
           rcases case2a_single22_y00_some n m1 m2 y00 y11 y22 y02 y12 hv hNo hdp1 hdp2 hc1 hdom h00 hy11 hy22 hy02 hy12 hp1_22 hp2_22 hp3_00_eq hp3_11_m1 with hw | hf1
           · exact Or.inl hw
           · exact Or.inr (Or.inl hf1)
       · exact Or.inl (case2a_single22_00_gt n m1 m2 y00 y22 y02 y12 hv hNo hdp1 hdp2 hdp3 hc1 hdom
           h00 hy22 hy02 hy12 hy00_1 hy00_2 hy00_3 hy22_1_le3 hy22_2_le3 hy22_3 hy02_1 hy02_2_le2 hy02_3
-          hy12_2 hy12_3 hp1_22 hp2_22 (by omega))
+          hy12_2 hy12_3 hp1_22 hp2_22 (by lia))
     | none =>
       have hm2_c1_0 : p1 m2 = 0 := by
         apply Classical.byContradiction; intro hpos
-        obtain ⟨y, hy⟩ := candYij_isSome_00 n m1 m2 hv (by omega) (by omega)
+        obtain ⟨y, hy⟩ := candYij_isSome_00 n m1 m2 hv (by lia) (by lia)
         rw [h00] at hy; cases hy
       have hex11 : ∃ y11, candYij n m1 m2 1 1 = some y11 ∧ p3 y11 ≥ p3 m1 + 1 := by
         rcases (mem_basisDiffs n m1 m2 S d_neg).mp hd_neg_mem with ⟨m0, hm0, p0, hp0S, z0, hz0, rfl⟩
         dsimp only at hd_neg_lt
         simp only [List.mem_cons, List.not_mem_nil, or_false] at hm0
         simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hp0S
-        have hp3z0_gt : p3 z0 ≥ p3 m1 + 1 := by rcases hm0 with rfl | rfl <;> omega
+        have hp3z0_gt : p3 z0 ≥ p3 m1 + 1 := by rcases hm0 with rfl | rfl <;> lia
         rcases hp0S with rfl | rfl | rfl | rfl | rfl
         · rw [h00] at hz0; cases hz0
         · exact ⟨z0, hz0, hp3z0_gt⟩
-        · rw [hy22] at hz0; rcases Option.some.inj hz0 with rfl; omega
-        · rw [hy02] at hz0; rcases Option.some.inj hz0 with rfl; omega
-        · rw [hy12] at hz0; rcases Option.some.inj hz0 with rfl; omega
+        · rw [hy22] at hz0; rcases Option.some.inj hz0 with rfl; lia
+        · rw [hy02] at hz0; rcases Option.some.inj hz0 with rfl; lia
+        · rw [hy12] at hz0; rcases Option.some.inj hz0 with rfl; lia
       obtain ⟨y11, hy11, hp3_11_ge⟩ := hex11
       obtain ⟨_, hy11_1_lb, hy11_1_le1, hy11_1_le2, hy11_2, hy11_3⟩ := candYij_eval_11 n m1 m2 y11 hm1 hm2 hdp2 hy11
       clear hy11_1_lb
@@ -7168,7 +7186,7 @@ private def case2a_single_22 (n m1 m2 y22 : Vec3) (hv : ValidT3R2 n m1 m2)
         · exact Or.inr (Or.inr hf2)
       · exact Or.inl (case2a_single22_11_gt n m1 m2 y11 y22 y02 y12 hNo hdp1 hdp2 hc1 hdom
           h00 hy11 hy22 hy02 hy12 hm2_c1_0 hy11_2 hy11_3 hy22_1_le3 hy22_2_le3 hy22_3 hy02_1 hy02_3
-          hy12_2 hy12_3 hp1_22 hp2_22 (by omega))
+          hy12_2 hy12_3 hp1_22 hp2_22 (by lia))
 
 private def case2a_plane_dot (d1 d2 d3 a b c u1 u2 : Int) :
     d1 * (u1 * c) + d2 * (u2 * c) + d3 * (u1 * a + u2 * b) =
@@ -7177,7 +7195,7 @@ private def case2a_plane_dot (d1 d2 d3 a b c u1 u2 : Int) :
   have h2 : d2 * (u2 * c) = (d2 * c) * u2 := by rw [Int.mul_comm u2 c, Int.mul_assoc]
   have h3 : d3 * (u1 * a + u2 * b) = (d3 * a) * u1 + (d3 * b) * u2 := by
     rw [Int.mul_add, Int.mul_comm u1 a, Int.mul_comm u2 b, Int.mul_assoc, Int.mul_assoc]
-  rw [h1, h2, h3, Int.add_mul, Int.add_mul]; omega
+  rw [h1, h2, h3, Int.add_mul, Int.add_mul]; lia
 
 private def slice_plane_m12 (n m1 m2 : Vec3) (S : List (Nat × Nat))
     (hdom : ∀ i ∈ [0, 1, 2], ∀ j ∈ [0, 1, 2], ∃ p ∈ S,
@@ -7196,7 +7214,7 @@ private def slice_plane_m12 (n m1 m2 : Vec3) (S : List (Nat × Nat))
   have haN : (aNat : Int) = p1 m1 - p1 m2 := Int.toNat_of_nonneg (by omega)
   have hbN : (bNat : Int) = p2 m1 - p2 m2 := Int.toNat_of_nonneg (by omega)
   have hcN : (cNat : Int) = p3 m2 - p3 m1 := Int.toNat_of_nonneg (by omega)
-  have hc_pos : 0 < cNat := by omega
+  have hc_pos : 0 < cNat := by lia
   refine weighted_of_u_on_basis n m1 m2 S hdom (u1 * cNat) (u2 * cNat) (u1 * aNat + u2 * bNat)
     (Nat.mul_pos hu1 hc_pos) (Nat.mul_pos hu2 hc_pos) ?_
   intro p hpS z hz m hm
@@ -7223,55 +7241,55 @@ private def case2a_single_11_false (n m1 m2 y11 : Vec3) (hv : ValidT3R2 n m1 m2)
   obtain ⟨_, hy11_1_lb, _, _, hy11_2, hy11_3⟩ := candYij_eval_11 n m1 m2 y11 hm1 hm2 hdp2 hy11
   have hb_pos : p2 m1 - p2 m2 ≥ 1 := by
     apply Classical.byContradiction; intro hnot
-    have heq : p2 m1 = p2 m2 := by omega
-    have hdiff : p2 m2 - p2 y11 = 1 := by omega
+    have heq : p2 m1 = p2 m2 := by lia
+    have hdiff : p2 m2 - p2 y11 = 1 := by lia
     rw [heq] at hq2; rw [hdiff, Int.sub_self, Int.mul_zero, Int.add_zero, Int.one_mul] at hq2
-    omega
+    lia
   have hp3_y11_gt : p3 y11 ≥ p3 m2 + 1 := by
     apply Classical.byContradiction; intro hnot
     have hmul1 : (p3 m1 - p3 y11) * (p2 m1 - p2 m2) ≥ (-(p3 m2 - p3 m1)) * (p2 m1 - p2 m2) :=
-      Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    have hdiff : p2 m1 - p2 y11 = (p2 m1 - p2 m2) + 1 := by omega
+      Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+    have hdiff : p2 m1 - p2 y11 = (p2 m1 - p2 m2) + 1 := by lia
     rw [hdiff, Int.add_mul, Int.one_mul] at hq2
     rw [Int.neg_mul, Int.mul_comm (p3 m2 - p3 m1) (p2 m1 - p2 m2)] at hmul1
-    omega
-  obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by omega) hdp3
-  obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by omega) hdp3
-  obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+    lia
+  obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by lia) hdp3
+  obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by lia) hdp3
+  obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
   obtain ⟨_, hy12_1_lb, _, _, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2 hdp3 hy12
   have hy11_mem : y11 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 1 (by simp) (by simp) y11 hy11
   have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
   have hy12_mem : y12 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) y12 hy12
   by_cases ha1 : p1 m1 - p1 m2 = 1
   · by_cases hm2c2_n2 : m2.c2 = n.c2
-    · rcases hv.2.2.2.2.2.2.2.1 with ⟨_, h1⟩ | ⟨_, h2⟩ <;> omega
+    · rcases hv.2.2.2.2.2.2.2.1 with ⟨_, h1⟩ | ⟨_, h2⟩ <;> lia
     · by_cases hm2c2_0 : m2.c2 = 0
       · have hm1_c2_pos : m1.c2 ≥ 1 := by
-          rcases hv.2.2.2.2.2.2.2.2.1 with ⟨h1, _⟩ | ⟨h2, _⟩ <;> omega
-        have hp1_12_n1 : p1 m1 ≤ (n.c1 : Int) := by omega
-        have hp1_12_p2 : p1 m1 ≤ p2 m1 - 1 := by omega
+          rcases hv.2.2.2.2.2.2.2.2.1 with ⟨h1, _⟩ | ⟨h2, _⟩ <;> lia
+        have hp1_12_n1 : p1 m1 ≤ (n.c1 : Int) := by lia
+        have hp1_12_p2 : p1 m1 ≤ p2 m1 - 1 := by lia
         have hp1_12_ge : p1 y12 ≥ p1 m1 := hy12_1_lb (p1 m1) hp1_12_n1 hp1_12_p2
-        have hp1_11_n1 : p1 m2 - 1 ≤ (n.c1 : Int) := by omega
-        have hp1_11_p2 : p1 m2 - 1 ≤ p2 m2 - 1 := by omega
+        have hp1_11_n1 : p1 m2 - 1 ≤ (n.c1 : Int) := by lia
+        have hp1_11_p2 : p1 m2 - 1 ≤ p2 m2 - 1 := by lia
         have hp1_11_ge : p1 y11 ≥ p1 m2 - 1 := hy11_1_lb (p1 m2 - 1) hp1_11_n1 hp1_11_p2
         exact no2Psum_elim n m1 m2 m2 m2 y11 y12 hNo (by simp) (by simp) hy11_mem hy12_mem
-          (by clear hq2; omega) (by clear hq2; omega) (by clear hq2; omega)
-      · have hp1_11_n1 : p1 m2 ≤ (n.c1 : Int) := by omega
-        have hp1_11_p2 : p1 m2 ≤ p2 m2 - 1 := by omega
+          (by clear hq2; lia) (by clear hq2; lia) (by clear hq2; lia)
+      · have hp1_11_n1 : p1 m2 ≤ (n.c1 : Int) := by lia
+        have hp1_11_p2 : p1 m2 ≤ p2 m2 - 1 := by lia
         have hp1_11_ge : p1 y11 ≥ p1 m2 := hy11_1_lb (p1 m2) hp1_11_n1 hp1_11_p2
-        have hp2_02_12 : p2 m2 + 1 ≤ p1 m1 - 1 + n.c2 := by omega
-        have hp2_02_3 : p2 m2 + 1 ≤ p3 m2 - 1 := by omega
+        have hp2_02_12 : p2 m2 + 1 ≤ p1 m1 - 1 + n.c2 := by lia
+        have hp2_02_3 : p2 m2 + 1 ≤ p3 m2 - 1 := by lia
         have hp2_02_ge : p2 y02 ≥ p2 m2 + 1 := hy02_2_lb (p2 m2 + 1) hp2_02_12 hp2_02_3
         exact no2Psum_elim n m1 m2 m2 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem
-          (by clear hq2; omega) (by clear hq2; omega) (by clear hq2; omega)
-  · have hp1_11_n1 : p1 m2 - 1 ≤ (n.c1 : Int) := by omega
-    have hp1_11_p2 : p1 m2 - 1 ≤ p2 m2 - 1 := by omega
+          (by clear hq2; lia) (by clear hq2; lia) (by clear hq2; lia)
+  · have hp1_11_n1 : p1 m2 - 1 ≤ (n.c1 : Int) := by lia
+    have hp1_11_p2 : p1 m2 - 1 ≤ p2 m2 - 1 := by lia
     have hp1_11_ge : p1 y11 ≥ p1 m2 - 1 := hy11_1_lb (p1 m2 - 1) hp1_11_n1 hp1_11_p2
-    have hp2_02_12 : p2 m2 + 1 ≤ p1 m1 - 1 + n.c2 := by omega
-    have hp2_02_3 : p2 m2 + 1 ≤ p3 m2 - 1 := by omega
+    have hp2_02_12 : p2 m2 + 1 ≤ p1 m1 - 1 + n.c2 := by lia
+    have hp2_02_3 : p2 m2 + 1 ≤ p3 m2 - 1 := by lia
     have hp2_02_ge : p2 y02 ≥ p2 m2 + 1 := hy02_2_lb (p2 m2 + 1) hp2_02_12 hp2_02_3
     exact no2Psum_elim n m1 m2 m2 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem
-      (by clear hq2; omega) (by clear hq2; omega) (by clear hq2; omega)
+      (by clear hq2; lia) (by clear hq2; lia) (by clear hq2; lia)
 
 private def case2a_single_02_false (n m1 m2 y02 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -7285,22 +7303,22 @@ private def case2a_single_02_false (n m1 m2 y02 : Vec3) (hv : ValidT3R2 n m1 m2)
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
-  obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+  obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
   have hc_ge2 : p3 m2 - p3 m1 ≥ 2 := by
     apply Classical.byContradiction; intro hnot
-    have hc1 : p3 m2 - p3 m1 = 1 := by omega
-    have hz : p3 m1 - p3 y02 = 0 := by omega
+    have hc1 : p3 m2 - p3 m1 = 1 := by lia
+    have hz : p3 m1 - p3 y02 = 0 := by lia
     rw [hc1, hz] at hq1
-    simp only [Int.zero_mul, Int.add_zero, Int.mul_one] at hq1; omega
+    simp only [Int.zero_mul, Int.add_zero, Int.mul_one] at hq1; lia
   have ha_ge2 : p1 m1 - p1 m2 ≥ 2 := by
     apply Classical.byContradiction; intro hnot
-    have ha1 : p1 m1 - p1 m2 = 1 := by omega
-    have h1 : p1 m1 - p1 y02 = 1 := by omega
-    have h3 : p3 m1 - p3 y02 = -(p3 m2 - p3 m1) + 1 := by omega
+    have ha1 : p1 m1 - p1 m2 = 1 := by lia
+    have h1 : p1 m1 - p1 y02 = 1 := by lia
+    have h3 : p3 m1 - p3 y02 = -(p3 m2 - p3 m1) + 1 := by lia
     rw [ha1, h1, h3] at hq1
-    simp only [Int.one_mul, Int.mul_one] at hq1; omega
-  obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by omega) hdp3
-  obtain ⟨y22, hy22⟩ := candYij_isSome_22 n m1 m2 hv (by omega) hdp3
+    simp only [Int.one_mul, Int.mul_one] at hq1; lia
+  obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by lia) hdp3
+  obtain ⟨y22, hy22⟩ := candYij_isSome_22 n m1 m2 hv (by lia) hdp3
   obtain ⟨_, hy12_1_lb, _, _, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2 hdp3 hy12
   obtain ⟨_, hy22_1_lb, _, _, hy22_2_lb, _, _, hy22_3⟩ := candYij_eval_22 n m1 m2 y22 hm1 hdp3 hy22
   have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
@@ -7308,23 +7326,23 @@ private def case2a_single_02_false (n m1 m2 y02 : Vec3) (hv : ValidT3R2 n m1 m2)
   have hy22_mem : y22 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 2 2 (by simp) (by simp) y22 hy22
   clear hq1
   by_cases hm1_c2_lt : m1.c2 + 2 ≤ n.c2
-  · have hp2_02_gt : p2 y02 ≥ p2 m1 + 1 := hy02_2_lb (p2 m1 + 1) (by omega) (by omega)
+  · have hp2_02_gt : p2 y02 ≥ p2 m1 + 1 := hy02_2_lb (p2 m1 + 1) (by lia) (by lia)
     by_cases hp1_12_gt : p1 y12 ≥ p1 m1 + 1
     · exact no2Psum_elim n m1 m2 m1 m1 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
     · by_cases hm1_n1 : m1.c1 < n.c1 ∧ m1.c2 ≥ 2
-      · exact absurd (hy12_1_lb (p1 m1 + 1) (by omega) (by omega)) hp1_12_gt
-      · have hp1_12_ge : p1 y12 ≥ p1 m1 - 1 := hy12_1_lb (p1 m1 - 1) (by omega) (by omega)
+      · exact absurd (hy12_1_lb (p1 m1 + 1) (by lia) (by lia)) hp1_12_gt
+      · have hp1_12_ge : p1 y12 ≥ p1 m1 - 1 := hy12_1_lb (p1 m1 - 1) (by lia) (by lia)
         exact no2Psum_elim n m1 m2 m1 m2 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem
-          (by omega) (by omega) (by omega)
-  · have hp2_02_ge : p2 y02 ≥ p1 m1 - 1 + n.c2 := hy02_2_lb (p1 m1 - 1 + n.c2) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
+  · have hp2_02_ge : p2 y02 ≥ p1 m1 - 1 + n.c2 := hy02_2_lb (p1 m1 - 1 + n.c2) (by lia) (by lia)
     by_cases hm1_c2_n2 : m1.c2 = n.c2
     · have hm2_c2_lt : m2.c2 < n.c2 := by
-        rcases hv.2.2.2.2.2.2.2.1 with ⟨_, h1⟩ | ⟨_, h2⟩ <;> omega
+        rcases hv.2.2.2.2.2.2.2.1 with ⟨_, h1⟩ | ⟨_, h2⟩ <;> lia
       exact no2Psum_elim n m1 m2 m1 m2 y02 y02 hNo (by simp) (by simp) hy02_mem hy02_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
     · exact no2Psum_elim n m1 m2 m1 m2 y02 y02 hNo (by simp) (by simp) hy02_mem hy02_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
 
 private def case2a_single_12_false (n m1 m2 y12 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -7341,24 +7359,24 @@ private def case2a_single_12_false (n m1 m2 y12 : Vec3) (hv : ValidT3R2 n m1 m2)
   obtain ⟨_, hy12_1_lb, _, _, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2 hdp3 hy12
   have hc_ge2 : p3 m2 - p3 m1 ≥ 2 := by
     apply Classical.byContradiction; intro hnot
-    have hc1 : p3 m2 - p3 m1 = 1 := by omega
-    have hz : p3 m1 - p3 y12 = 0 := by omega
+    have hc1 : p3 m2 - p3 m1 = 1 := by lia
+    have hz : p3 m1 - p3 y12 = 0 := by lia
     rw [hc1, hz] at hq2
-    simp only [Int.zero_mul, Int.add_zero, Int.mul_one] at hq2; omega
+    simp only [Int.zero_mul, Int.add_zero, Int.mul_one] at hq2; lia
   have hb_ge2 : p2 m1 - p2 m2 ≥ 2 := by
     apply Classical.byContradiction; intro hnot
-    have : p2 m1 - p2 m2 = 0 ∨ p2 m1 - p2 m2 = 1 := by omega
+    have : p2 m1 - p2 m2 = 0 ∨ p2 m1 - p2 m2 = 1 := by lia
     rcases this with hb0 | hb1
     · rw [hb0] at hq2
-      have hz2 : p2 m1 - p2 y12 = 1 := by omega
-      rw [hz2] at hq2; simp only [Int.mul_zero, Int.add_zero, Int.one_mul] at hq2; omega
+      have hz2 : p2 m1 - p2 y12 = 1 := by lia
+      rw [hz2] at hq2; simp only [Int.mul_zero, Int.add_zero, Int.one_mul] at hq2; lia
     · rw [hb1] at hq2
-      have h2 : p2 m1 - p2 y12 = 1 := by omega
-      have h3 : p3 m1 - p3 y12 = -(p3 m2 - p3 m1) + 1 := by omega
-      rw [h2, h3] at hq2; simp only [Int.one_mul, Int.mul_one] at hq2; omega
-  obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by omega) hdp3
-  obtain ⟨y22, hy22⟩ := candYij_isSome_22 n m1 m2 hv (by omega) hdp3
-  obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+      have h2 : p2 m1 - p2 y12 = 1 := by lia
+      have h3 : p3 m1 - p3 y12 = -(p3 m2 - p3 m1) + 1 := by lia
+      rw [h2, h3] at hq2; simp only [Int.one_mul, Int.mul_one] at hq2; lia
+  obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by lia) hdp3
+  obtain ⟨y22, hy22⟩ := candYij_isSome_22 n m1 m2 hv (by lia) hdp3
+  obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
   obtain ⟨_, hy22_1_lb, _, _, hy22_2_lb, _, _, hy22_3⟩ := candYij_eval_22 n m1 m2 y22 hm1 hdp3 hy22
   have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
   have hy12_mem : y12 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) y12 hy12
@@ -7366,26 +7384,26 @@ private def case2a_single_12_false (n m1 m2 y12 : Vec3) (hv : ValidT3R2 n m1 m2)
   clear hq2 _hq1
   by_cases hm1_c2_0 : m1.c2 = 0
   · rcases hv.2.2.2.2.2.2.2.2.1 with ⟨h1, _⟩ | ⟨h2, _⟩
-    · omega
-    · have hp1_12_ge : p1 y12 ≥ p1 m2 + 1 := hy12_1_lb (p1 m2 + 1) (by omega) (by omega)
-      have hp2_02_ge : p2 y02 ≥ p2 m2 + 2 := hy02_2_lb (p2 m2 + 2) (by omega) (by omega)
+    · lia
+    · have hp1_12_ge : p1 y12 ≥ p1 m2 + 1 := hy12_1_lb (p1 m2 + 1) (by lia) (by lia)
+      have hp2_02_ge : p2 y02 ≥ p2 m2 + 2 := hy02_2_lb (p2 m2 + 2) (by lia) (by lia)
       exact no2Psum_elim n m1 m2 m1 m2 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem
-        (by omega) (by omega) (by omega)
-  · have hp1_12_ge : p1 y12 ≥ p1 m1 := hy12_1_lb (p1 m1) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
+  · have hp1_12_ge : p1 y12 ≥ p1 m1 := hy12_1_lb (p1 m1) (by lia) (by lia)
     by_cases hm1_c2_lt : m1.c2 + 2 ≤ n.c2
-    · have hp2_02_gt : p2 y02 ≥ p2 m1 + 1 := hy02_2_lb (p2 m1 + 1) (by omega) (by omega)
+    · have hp2_02_gt : p2 y02 ≥ p2 m1 + 1 := hy02_2_lb (p2 m1 + 1) (by lia) (by lia)
       by_cases hm1_n1 : m1.c1 < n.c1 ∧ m1.c2 ≥ 2
-      · have hp1_12_gt : p1 y12 ≥ p1 m1 + 1 := hy12_1_lb (p1 m1 + 1) (by omega) (by omega)
+      · have hp1_12_gt : p1 y12 ≥ p1 m1 + 1 := hy12_1_lb (p1 m1 + 1) (by lia) (by lia)
         exact no2Psum_elim n m1 m2 m1 m1 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem
-          (by omega) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
       · exact no2Psum_elim n m1 m2 m1 m2 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem
-          (by omega) (by omega) (by omega)
-    · have hp2_02_ge : p2 y02 ≥ p1 m1 - 1 + n.c2 := hy02_2_lb (p1 m1 - 1 + n.c2) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
+    · have hp2_02_ge : p2 y02 ≥ p1 m1 - 1 + n.c2 := hy02_2_lb (p1 m1 - 1 + n.c2) (by lia) (by lia)
       by_cases ha_ge2 : p1 m1 - p1 m2 ≥ 2
       · exact no2Psum_elim n m1 m2 m1 m2 y02 y02 hNo (by simp) (by simp) hy02_mem hy02_mem
-          (by omega) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
       · exact no2Psum_elim n m1 m2 m1 m2 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem
-          (by omega) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
 
 private def case2a_single_00_bpos_false (n m1 m2 y00 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 < p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -7397,35 +7415,35 @@ private def case2a_single_00_bpos_false (n m1 m2 y00 : Vec3) (hv : ValidT3R2 n m
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
-  obtain ⟨hy00_box, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by omega) hy00
+  obtain ⟨hy00_box, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by lia) hy00
   have hy00_c1 : y00.c1 ≤ n.c1 := hy00_box.1
-  have hp1_m2_pos : p1 m2 ≥ 1 := by change (m2.c1 : Int) ≥ 1; simp only [p1] at hy00_1; omega
-  have hdp2_le : p2 m2 ≤ p2 m1 := by omega
-  obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by omega) hdp3
-  obtain ⟨y11, hy11⟩ := candYij_isSome_11 n m1 m2 hv hdp2_le (by omega)
-  obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by omega) hdp3
+  have hp1_m2_pos : p1 m2 ≥ 1 := by change (m2.c1 : Int) ≥ 1; simp only [p1] at hy00_1; lia
+  have hdp2_le : p2 m2 ≤ p2 m1 := by lia
+  obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by lia) hdp3
+  obtain ⟨y11, hy11⟩ := candYij_isSome_11 n m1 m2 hv hdp2_le (by lia)
+  obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by lia) hdp3
   obtain ⟨_, hy12_1_lb, _, _, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2_le hdp3 hy12
   obtain ⟨_, hy11_1_lb, _, _, hy11_2, hy11_3⟩ := candYij_eval_11 n m1 m2 y11 hm1 hm2 hdp2_le hy11
-  obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+  obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
   have hy00_mem : y00 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 0 (by simp) (by simp) y00 hy00
   have hy12_mem : y12 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) y12 hy12
   have hy11_mem : y11 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 1 (by simp) (by simp) y11 hy11
   have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
   have hp2_m1_ge2 : p2 m1 ≥ p1 m2 + 2 := by
     apply Classical.byContradiction; intro hnot
-    have hm_c2_0 : m1.c2 = 0 ∧ m2.c2 = 0 := by omega
-    rcases hv.2.2.2.2.2.2.2.2.1 with ⟨h1, _⟩ | ⟨h2, _⟩ <;> omega
-  have hp1_12_ge : p1 y12 ≥ p1 m2 + 1 := hy12_1_lb (p1 m2 + 1) (by omega) (by omega)
+    have hm_c2_0 : m1.c2 = 0 ∧ m2.c2 = 0 := by lia
+    rcases hv.2.2.2.2.2.2.2.2.1 with ⟨h1, _⟩ | ⟨h2, _⟩ <;> lia
+  have hp1_12_ge : p1 y12 ≥ p1 m2 + 1 := hy12_1_lb (p1 m2 + 1) (by lia) (by lia)
   by_cases hgap : (n.c2 : Int) - m2.c2 + (p2 m1 - p2 m2) ≥ 2
   · exact no2Psum_elim n m1 m2 m2 m2 y00 y12 hNo (by simp) (by simp) hy00_mem hy12_mem
-      (by omega) (by omega) (by omega)
-  · have hm2_c2_n2 : m2.c2 = n.c2 := by omega
+      (by lia) (by lia) (by lia)
+  · have hm2_c2_n2 : m2.c2 = n.c2 := by lia
     have hm1_c2_lt : m1.c2 < n.c2 := by
-      rcases hv.2.2.2.2.2.2.2.1 with ⟨_, h1⟩ | ⟨_, h2⟩ <;> omega
-    have hp1_11_ge : p1 y11 ≥ p1 m2 := hy11_1_lb (p1 m2) (by omega) (by omega)
-    have hp2_02_ge : p2 y02 ≥ p2 m2 + 1 := hy02_2_lb (p2 m2 + 1) (by omega) (by omega)
+      rcases hv.2.2.2.2.2.2.2.1 with ⟨_, h1⟩ | ⟨_, h2⟩ <;> lia
+    have hp1_11_ge : p1 y11 ≥ p1 m2 := hy11_1_lb (p1 m2) (by lia) (by lia)
+    have hp2_02_ge : p2 y02 ≥ p2 m2 + 1 := hy02_2_lb (p2 m2 + 1) (by lia) (by lia)
     exact no2Psum_elim n m1 m2 m2 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem
-      (by omega) (by omega) (by omega)
+      (by lia) (by lia) (by lia)
 
 private def case2a_single_00_b0_u3_single (n m1 m2 y00 y11 y22 y02 y12 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hb0 : p2 m1 = p2 m2) (hdp3 : p3 m1 < p3 m2)
@@ -7450,80 +7468,80 @@ private def case2a_single_00_b0_u3_single (n m1 m2 y00 y11 y22 y02 y12 : Vec3) (
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
-  obtain ⟨_, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by omega) hy00
-  obtain ⟨_, hy11_1_lb, hy11_1_le1, hy11_1_le2, hy11_2, hy11_3⟩ := candYij_eval_11 n m1 m2 y11 hm1 hm2 (by omega) hy11
+  obtain ⟨_, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by lia) hy00
+  obtain ⟨_, hy11_1_lb, hy11_1_le1, hy11_1_le2, hy11_2, hy11_3⟩ := candYij_eval_11 n m1 m2 y11 hm1 hm2 (by lia) hy11
   obtain ⟨_, hy22_1_lb, hy22_1_le1, hy22_1_le3, hy22_2_lb, hy22_2_le2, hy22_2_le3, hy22_3⟩ := candYij_eval_22 n m1 m2 y22 hm1 hdp3 hy22
-  obtain ⟨_, hy02_1, hy02_2_lb, hy02_2_le2, hy02_2_le3, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
-  obtain ⟨_, hy12_1_lb, hy12_1_le1, hy12_1_le2, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 (by omega) hdp3 hy12
+  obtain ⟨_, hy02_1, hy02_2_lb, hy02_2_le2, hy02_2_le3, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
+  obtain ⟨_, hy12_1_lb, hy12_1_le1, hy12_1_le2, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 (by lia) hdp3 hy12
   have hy00_mem : y00 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 0 (by simp) (by simp) y00 hy00
   have hy11_mem : y11 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 1 (by simp) (by simp) y11 hy11
   have hy22_mem : y22 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 2 2 (by simp) (by simp) y22 hy22
   have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
   have hy12_mem : y12 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) y12 hy12
-  have hp1_11_ge_12 : p1 y11 ≥ p1 y12 := hy11_1_lb (p1 y12) hy12_1_le1 (by omega)
+  have hp1_11_ge_12 : p1 y11 ≥ p1 y12 := hy11_1_lb (p1 y12) hy12_1_le1 (by lia)
   clear hy22_1_lb
   by_cases hm2_c3 : m2.c3 ≥ 2
-  · have hp2_02_ge : p2 y02 ≥ p2 m2 + 1 := hy02_2_lb (p2 m2 + 1) (by omega) (by omega)
+  · have hp2_02_ge : p2 y02 ≥ p2 m2 + 1 := hy02_2_lb (p2 m2 + 1) (by lia) (by lia)
     rcases hu2_obs with ⟨h11a, h11b, h11c | h11c⟩ | ⟨h11a, h11b, h11c | h11c⟩ | ⟨h12a, h12b | h12b⟩ | h22_gt | ⟨h22_m2, h22_p3⟩
-    · exact False.elim (no2Psum_elim n m1 m2 m1 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem (by omega) (by omega) (by omega))
-    · exact False.elim (no2Psum_elim n m1 m2 m2 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem (by omega) (by omega) (by omega))
+    · exact False.elim (no2Psum_elim n m1 m2 m1 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem (by lia) (by lia) (by lia))
+    · exact False.elim (no2Psum_elim n m1 m2 m2 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem (by lia) (by lia) (by lia))
     · have hp1_m1_eq : p1 m1 = p1 m2 + 1 := by
         by_cases h : p1 m1 ≥ p1 m2 + 2
-        · exact False.elim (no2Psum_elim n m1 m2 m2 m2 y00 y02 hNo (by simp) (by simp) hy00_mem hy02_mem (by omega) (by omega) (by omega))
-        · omega
+        · exact False.elim (no2Psum_elim n m1 m2 m2 m2 y00 y02 hNo (by simp) (by simp) hy00_mem hy02_mem (by lia) (by lia) (by lia))
+        · lia
       by_cases hp2_00 : p2 y00 ≥ p2 m2 + 1
-      · exact False.elim (no2Psum_elim n m1 m2 m1 m2 y00 y11 hNo (by simp) (by simp) hy00_mem hy11_mem (by omega) (by omega) (by omega))
-      · exact False.elim (no2Psum_elim n m1 m2 m1 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem (by omega) (by omega) (by omega))
+      · exact False.elim (no2Psum_elim n m1 m2 m1 m2 y00 y11 hNo (by simp) (by simp) hy00_mem hy11_mem (by lia) (by lia) (by lia))
+      · exact False.elim (no2Psum_elim n m1 m2 m1 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem (by lia) (by lia) (by lia))
     · have hp1_m1_eq : p1 m1 = p1 m2 + 1 := by
         by_cases h : p1 m1 ≥ p1 m2 + 2
-        · exact False.elim (no2Psum_elim n m1 m2 m2 m2 y00 y02 hNo (by simp) (by simp) hy00_mem hy02_mem (by omega) (by omega) (by omega))
-        · omega
-      exact False.elim (no2Psum_elim n m1 m2 m1 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem (by omega) (by omega) (by omega))
+        · exact False.elim (no2Psum_elim n m1 m2 m2 m2 y00 y02 hNo (by simp) (by simp) hy00_mem hy02_mem (by lia) (by lia) (by lia))
+        · lia
+      exact False.elim (no2Psum_elim n m1 m2 m1 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem (by lia) (by lia) (by lia))
     · have hp1_m1_eq : p1 m1 = p1 m2 + 1 := by
         by_cases h : p1 m1 ≥ p1 m2 + 2
-        · exact False.elim (no2Psum_elim n m1 m2 m2 m2 y00 y02 hNo (by simp) (by simp) hy00_mem hy02_mem (by omega) (by omega) (by omega))
-        · omega
+        · exact False.elim (no2Psum_elim n m1 m2 m2 m2 y00 y02 hNo (by simp) (by simp) hy00_mem hy02_mem (by lia) (by lia) (by lia))
+        · lia
       by_cases hp2_00 : p2 y00 ≥ p2 m2 + 1
-      · exact False.elim (no2Psum_elim n m1 m2 m1 m2 y00 y11 hNo (by simp) (by simp) hy00_mem hy11_mem (by omega) (by omega) (by omega))
-      · exact False.elim (no2Psum_elim n m1 m2 m1 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem (by omega) (by omega) (by omega))
+      · exact False.elim (no2Psum_elim n m1 m2 m1 m2 y00 y11 hNo (by simp) (by simp) hy00_mem hy11_mem (by lia) (by lia) (by lia))
+      · exact False.elim (no2Psum_elim n m1 m2 m1 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem (by lia) (by lia) (by lia))
     · have hp1_m1_eq : p1 m1 = p1 m2 + 1 := by
         by_cases h : p1 m1 ≥ p1 m2 + 2
-        · exact False.elim (no2Psum_elim n m1 m2 m2 m2 y00 y02 hNo (by simp) (by simp) hy00_mem hy02_mem (by omega) (by omega) (by omega))
-        · omega
-      exact False.elim (no2Psum_elim n m1 m2 m1 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem (by omega) (by omega) (by omega))
+        · exact False.elim (no2Psum_elim n m1 m2 m2 m2 y00 y02 hNo (by simp) (by simp) hy00_mem hy02_mem (by lia) (by lia) (by lia))
+        · lia
+      exact False.elim (no2Psum_elim n m1 m2 m1 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem (by lia) (by lia) (by lia))
     · by_cases hp2_22 : p2 y22 ≥ p2 m1
-      · exact False.elim (no2Psum_elim n m1 m2 m1 m2 y00 y22 hNo (by simp) (by simp) hy00_mem hy22_mem (by omega) (by omega) (by omega))
+      · exact False.elim (no2Psum_elim n m1 m2 m1 m2 y00 y22 hNo (by simp) (by simp) hy00_mem hy22_mem (by lia) (by lia) (by lia))
       · have hm1_c3_0 : m1.c3 = 0 := by
           apply Classical.byContradiction; intro hm1_c3_pos
-          have : p2 y22 ≥ p2 m1 := hy22_2_lb (p2 m1) (by omega) (by omega)
-          omega
-        have hp1_11_ge_m1 : p1 y11 ≥ p1 m1 := hy11_1_lb (p1 m1) (by omega) (by omega)
-        exact False.elim (no2Psum_elim n m1 m2 m1 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem (by omega) (by omega) (by omega))
+          have : p2 y22 ≥ p2 m1 := hy22_2_lb (p2 m1) (by lia) (by lia)
+          lia
+        have hp1_11_ge_m1 : p1 y11 ≥ p1 m1 := hy11_1_lb (p1 m1) (by lia) (by lia)
+        exact False.elim (no2Psum_elim n m1 m2 m1 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem (by lia) (by lia) (by lia))
     · by_cases hp2_22 : p2 y22 ≥ p2 m2
-      · exact False.elim (no2Psum_elim n m1 m2 m2 m2 y00 y22 hNo (by simp) (by simp) hy00_mem hy22_mem (by omega) (by omega) (by omega))
+      · exact False.elim (no2Psum_elim n m1 m2 m2 m2 y00 y22 hNo (by simp) (by simp) hy00_mem hy22_mem (by lia) (by lia) (by lia))
       · have hm1_c3_0 : m1.c3 = 0 := by
           apply Classical.byContradiction; intro hm1_c3_pos
-          have : p2 y22 ≥ p2 m2 := hy22_2_lb (p2 m2) (by omega) (by omega)
-          omega
-        have hp1_11_ge_m2 : p1 y11 ≥ p1 m2 + 1 := hy11_1_lb (p1 m2 + 1) (by omega) (by omega)
-        exact False.elim (no2Psum_elim n m1 m2 m1 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem (by omega) (by omega) (by omega))
-  · have hm2_c3_1 : m2.c3 = 1 := by omega
-    have hp2_02_ge : p2 y02 ≥ p2 m2 := hy02_2_lb (p2 m2) (by omega) (by omega)
+          have : p2 y22 ≥ p2 m2 := hy22_2_lb (p2 m2) (by lia) (by lia)
+          lia
+        have hp1_11_ge_m2 : p1 y11 ≥ p1 m2 + 1 := hy11_1_lb (p1 m2 + 1) (by lia) (by lia)
+        exact False.elim (no2Psum_elim n m1 m2 m1 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem (by lia) (by lia) (by lia))
+  · have hm2_c3_1 : m2.c3 = 1 := by lia
+    have hp2_02_ge : p2 y02 ≥ p2 m2 := hy02_2_lb (p2 m2) (by lia) (by lia)
     have hp1_m1_eq : p1 m1 = p1 m2 + 1 := by
       by_cases h : p1 m1 ≥ p1 m2 + 2
       · exact False.elim (no2Psum_elim n m1 m2 m2 m2 y00 y02 hNo (by simp) (by simp) hy00_mem hy02_mem
-          (by omega) (by omega) (by omega))
-      · omega
+          (by lia) (by lia) (by lia))
+      · lia
     exfalso
     rcases hz_cases with ⟨hm_eq, hz_eq⟩ | ⟨hm_eq, hz_eq⟩ | ⟨hm_eq, hz_eq⟩
     · rw [hm_eq, hz_eq] at hq2 hnot
-      have hp2_le_p3 : p2 y22 ≤ p3 y22 := by simp only [p2, p3]; omega
-      omega
+      have hp2_le_p3 : p2 y22 ≤ p3 y22 := by simp only [p2, p3]; lia
+      lia
     · rw [hm_eq, hz_eq] at hq2 hnot
-      have hp2_le_p3 : p2 y22 ≤ p3 y22 := by simp only [p2, p3]; omega
-      omega
+      have hp2_le_p3 : p2 y22 ≤ p3 y22 := by simp only [p2, p3]; lia
+      lia
     · rw [hm_eq, hz_eq] at hq2 hnot
-      omega
+      lia
 
 private def case2a_single_00_b0_u3_pair (n m1 m2 y00 y11 y22 y02 y12 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hb0 : p2 m1 = p2 m2) (hdp3 : p3 m1 < p3 m2)
@@ -7544,35 +7562,35 @@ private def case2a_single_00_b0_u3_pair (n m1 m2 y00 y11 y22 y02 y12 : Vec3) (hv
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
-  obtain ⟨_, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by omega) hy00
-  obtain ⟨_, hy11_1_lb, hy11_1_le1, hy11_1_le2, hy11_2, hy11_3⟩ := candYij_eval_11 n m1 m2 y11 hm1 hm2 (by omega) hy11
+  obtain ⟨_, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by lia) hy00
+  obtain ⟨_, hy11_1_lb, hy11_1_le1, hy11_1_le2, hy11_2, hy11_3⟩ := candYij_eval_11 n m1 m2 y11 hm1 hm2 (by lia) hy11
   obtain ⟨_, _, hy22_1_le1, hy22_1_le3, _, hy22_2_le2, hy22_2_le3, hy22_3⟩ := candYij_eval_22 n m1 m2 y22 hm1 hdp3 hy22
-  obtain ⟨_, hy02_1, hy02_2_lb, hy02_2_le2, hy02_2_le3, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
-  obtain ⟨_, hy12_1_lb, hy12_1_le1, hy12_1_le2, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 (by omega) hdp3 hy12
+  obtain ⟨_, hy02_1, hy02_2_lb, hy02_2_le2, hy02_2_le3, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
+  obtain ⟨_, hy12_1_lb, hy12_1_le1, hy12_1_le2, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 (by lia) hdp3 hy12
   have hy00_mem : y00 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 0 (by simp) (by simp) y00 hy00
   have hy11_mem : y11 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 1 (by simp) (by simp) y11 hy11
   have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
   have hy12_mem : y12 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) y12 hy12
   have hm2_c2_ge2 : m2.c2 ≥ 2 := by
-    have hp1_le_p2_22 : p1 y22 ≤ p2 y22 := by simp only [p1, p2]; omega
+    have hp1_le_p2_22 : p1 y22 ≤ p2 y22 := by simp only [p1, p2]; lia
     rcases hmB with hmB_eq | hmB_eq <;> (try rw [hmB_eq] at hB1 hB2) <;>
-      rcases hzB_eq with hzB_eq' | hzB_eq' | hzB_eq' | hzB_eq' | hzB_eq' <;> (try rw [hzB_eq'] at hB1 hB2) <;> omega
-  have hp1_12_ge : p1 y12 ≥ p1 m2 + 1 := hy12_1_lb (p1 m2 + 1) (by omega) (by omega)
+      rcases hzB_eq with hzB_eq' | hzB_eq' | hzB_eq' | hzB_eq' | hzB_eq' <;> (try rw [hzB_eq'] at hB1 hB2) <;> lia
+  have hp1_12_ge : p1 y12 ≥ p1 m2 + 1 := hy12_1_lb (p1 m2 + 1) (by lia) (by lia)
   by_cases ht1 : p1 m2 + p1 m2 ≤ p1 y00 + p1 y12 ∧ p2 m2 + p2 m2 ≤ p2 y00 + p2 y12 ∧ p3 m2 + p3 m2 ≤ p3 y00 + p3 y12
   · exact no2Psum_elim n m1 m2 m2 m2 y00 y12 hNo (by simp) (by simp) hy00_mem hy12_mem ht1.1 ht1.2.1 ht1.2.2
-  · have hm2_c2_eq : (m2.c2 : Int) + 1 = n.c2 := by omega
+  · have hm2_c2_eq : (m2.c2 : Int) + 1 = n.c2 := by lia
     have hm2_c3_ge2 : m2.c3 ≥ 2 := by
       apply Classical.byContradiction; intro hle
-      have hp2_le_p3_22 : p2 y22 ≤ p3 y22 := by simp only [p2, p3]; omega
+      have hp2_le_p3_22 : p2 y22 ≤ p3 y22 := by simp only [p2, p3]; lia
       rcases hmA with hmA_eq | hmA_eq <;> (try rw [hmA_eq] at hA2) <;>
-        rcases hzA_eq with hzA_eq' | hzA_eq' | hzA_eq' | hzA_eq' | hzA_eq' <;> (try rw [hzA_eq'] at hA2) <;> omega
-    have hp2_02_gt : p2 y02 ≥ p2 m2 + 1 := hy02_2_lb (p2 m2 + 1) (by omega) (by omega)
+        rcases hzA_eq with hzA_eq' | hzA_eq' | hzA_eq' | hzA_eq' | hzA_eq' <;> (try rw [hzA_eq'] at hA2) <;> lia
+    have hp2_02_gt : p2 y02 ≥ p2 m2 + 1 := hy02_2_lb (p2 m2 + 1) (by lia) (by lia)
     by_cases ht3 : p1 m2 + p1 m2 ≤ p1 y00 + p1 y02 ∧ p2 m2 + p2 m2 ≤ p2 y00 + p2 y02 ∧ p3 m2 + p3 m2 ≤ p3 y00 + p3 y02
     · exact no2Psum_elim n m1 m2 m2 m2 y00 y02 hNo (by simp) (by simp) hy00_mem hy02_mem ht3.1 ht3.2.1 ht3.2.2
-    · have ha1 : p1 m1 - p1 m2 = 1 := by omega
-      have hp1_11_ge : p1 y11 ≥ p1 m2 + 1 := hy11_1_lb (p1 m2 + 1) (by omega) (by omega)
+    · have ha1 : p1 m1 - p1 m2 = 1 := by lia
+      have hp1_11_ge : p1 y11 ≥ p1 m2 + 1 := hy11_1_lb (p1 m2 + 1) (by lia) (by lia)
       exact no2Psum_elim n m1 m2 m1 m2 y02 y11 hNo (by simp) (by simp) hy02_mem hy11_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
 
 private def case2a_single_00_b0_u3 (n m1 m2 y00 y11 y22 y02 y12 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hb0 : p2 m1 = p2 m2) (hdp3 : p3 m1 < p3 m2)
@@ -7594,11 +7612,11 @@ private def case2a_single_00_b0_u3 (n m1 m2 y00 y11 y22 y02 y12 : Vec3) (hv : Va
   let S : List (Nat × Nat) := [(0, 0), (1, 1), (2, 2), (0, 2), (1, 2)]
   have hm1 : InBox n m1 := hv.2.2.2.1
   have hm2 : InBox n m2 := hv.2.2.2.2.1
-  obtain ⟨_, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by omega) hy00
-  obtain ⟨_, _, _, _, hy11_2, _⟩ := candYij_eval_11 n m1 m2 y11 hm1 hm2 (by omega) hy11
+  obtain ⟨_, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by lia) hy00
+  obtain ⟨_, _, _, _, hy11_2, _⟩ := candYij_eval_11 n m1 m2 y11 hm1 hm2 (by lia) hy11
   obtain ⟨_, _, _, _, _, _, _, hy22_3⟩ := candYij_eval_22 n m1 m2 y22 hm1 hdp3 hy22
-  obtain ⟨_, hy02_1, _, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
-  obtain ⟨_, _, _, _, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 (by omega) hdp3 hy12
+  obtain ⟨_, hy02_1, _, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
+  obtain ⟨_, _, _, _, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 (by lia) hdp3 hy12
   let diffs_ne := (basisDiffs n m1 m2 S).filter (fun d => !decide (d.1 = 0 ∧ d.2.1 = 0 ∧ d.2.2 > 0))
   let L := diffs_ne.map (fun d => (d.1, d.2.1))
   rcases feas_2d_pos_or_obs L with ⟨a', b', ha', hb', hposL⟩ | ⟨q, hqL, hq1, hq2⟩ | ⟨qA, hqAL, qB, hqBL, _hA1, hA2, hB1, hB2, _hcr⟩
@@ -7616,22 +7634,22 @@ private def case2a_single_00_b0_u3 (n m1 m2 y00 y11 y22 y02 y12 : Vec3) (hv : Va
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hm
     simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hpS
     rcases hm with hm_eq | hm_eq <;> rcases hpS with rfl | rfl | rfl | rfl | rfl
-    · rw [hy00] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq1 hq2; omega
-    · rw [hy11] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq1 hq2; omega
+    · rw [hy00] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq1 hq2; lia
+    · rw [hy11] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq1 hq2; lia
     · rw [hy22] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq1 hq2 hnot
       exact case2a_single_00_b0_u3_single n m1 m2 y00 y11 y22 y02 y12 hv hNo hdp1 hb0 hdp3 hy00 hy11 hy22 hy02 hy12
         hp3_00_gt hp2_00_ge hu2_obs m1 (Or.inl rfl) y22 (Or.inl ⟨rfl, rfl⟩) hq1 hq2 hnot
-    · rw [hy02] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq1 hq2; omega
-    · rw [hy12] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq1 hq2; omega
-    · rw [hy00] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq1 hq2; omega
-    · rw [hy11] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq1 hq2; omega
+    · rw [hy02] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq1 hq2; lia
+    · rw [hy12] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq1 hq2; lia
+    · rw [hy00] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq1 hq2; lia
+    · rw [hy11] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq1 hq2; lia
     · rw [hy22] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq1 hq2 hnot
       exact case2a_single_00_b0_u3_single n m1 m2 y00 y11 y22 y02 y12 hv hNo hdp1 hb0 hdp3 hy00 hy11 hy22 hy02 hy12
         hp3_00_gt hp2_00_ge hu2_obs m2 (Or.inr rfl) y22 (Or.inr (Or.inl ⟨rfl, rfl⟩)) hq1 hq2 hnot
     · rw [hy02] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq1 hq2 hnot
       exact case2a_single_00_b0_u3_single n m1 m2 y00 y11 y22 y02 y12 hv hNo hdp1 hb0 hdp3 hy00 hy11 hy22 hy02 hy12
         hp3_00_gt hp2_00_ge hu2_obs m2 (Or.inr rfl) y02 (Or.inr (Or.inr ⟨rfl, rfl⟩)) hq1 hq2 hnot
-    · rw [hy12] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq1 hq2; omega
+    · rw [hy12] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq1 hq2; lia
   · exfalso
     rcases List.mem_map.mp hqAL with ⟨dA, hdA, hAeq⟩
     have hdA_f := List.mem_filter.mp hdA
@@ -7660,7 +7678,7 @@ private def case2a_single_00_b0_u3 (n m1 m2 y00 y11 y22 y02 y12 : Vec3) (hv : Va
       · rw [hy02] at hzB; rcases Option.some.inj hzB with rfl; exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
       · rw [hy12] at hzB; rcases Option.some.inj hzB with rfl; exact Or.inr (Or.inr (Or.inr (Or.inr rfl)))
     exact case2a_single_00_b0_u3_pair n m1 m2 y00 y11 y22 y02 y12 hv hNo hdp1 hb0 hdp3 hy00 hy11 hy22 hy02 hy12
-      hp3_00_gt hp2_00_ge mA zA hmA hzA_eq (by omega) mB zB hmB hzB_eq hB1 hB2
+      hp3_00_gt hp2_00_ge mA zA hmA hzA_eq (by lia) mB zB hmB hzB_eq hB1 hB2
 
 private def case2a_single_00 (n m1 m2 y00 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -7679,32 +7697,32 @@ private def case2a_single_00 (n m1 m2 y00 : Vec3) (hv : ValidT3R2 n m1 m2)
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
-  obtain ⟨hy00_box, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by omega) hy00
+  obtain ⟨hy00_box, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by lia) hy00
   have hy00_c1 : y00.c1 ≤ n.c1 := hy00_box.1
-  have hp1_m2_pos : p1 m2 ≥ 1 := by change (m2.c1 : Int) ≥ 1; simp only [p1] at hy00_1; omega
+  have hp1_m2_pos : p1 m2 ≥ 1 := by change (m2.c1 : Int) ≥ 1; simp only [p1] at hy00_1; lia
   have hp3_00_gt : p3 y00 ≥ p3 m2 + 1 := by
     apply Classical.byContradiction; intro hnot
     have hmul1 : (p3 m1 - p3 y00) * (p1 m1 - p1 m2) ≥ (-(p3 m2 - p3 m1)) * (p1 m1 - p1 m2) :=
-      Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    have hdiff : p1 m1 - p1 y00 = (p1 m1 - p1 m2) + 1 := by omega
+      Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+    have hdiff : p1 m1 - p1 y00 = (p1 m1 - p1 m2) + 1 := by lia
     rw [hdiff, Int.add_mul, Int.one_mul] at hq1
     rw [Int.neg_mul, Int.mul_comm (p3 m2 - p3 m1) (p1 m1 - p1 m2)] at hmul1
-    omega
+    lia
   by_cases hdp2_lt : p2 m2 < p2 m1
   · exact False.elim (case2a_single_00_bpos_false n m1 m2 y00 hv hNo hdp1 hdp2_lt hdp3 hy00 hp3_00_gt)
-  · have hb0 : p2 m1 = p2 m2 := by omega
+  · have hb0 : p2 m1 = p2 m2 := by lia
     have hp2_00_ge : p2 y00 ≥ p2 m2 := by
       rw [hb0, Int.sub_self, Int.mul_zero, Int.add_zero] at hq2
       apply Classical.byContradiction; intro hlt
-      have : (p2 m2 - p2 y00) * (p3 m2 - p3 m1) ≥ 1 := Int.mul_pos (by omega) (by omega)
-      omega
-    obtain ⟨y11, hy11⟩ := candYij_isSome_11 n m1 m2 hv hdp2 (by omega)
-    obtain ⟨y22, hy22⟩ := candYij_isSome_22 n m1 m2 hv (by omega) hdp3
-    obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by omega) hdp3
-    obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by omega) hdp3
+      have : (p2 m2 - p2 y00) * (p3 m2 - p3 m1) ≥ 1 := Int.mul_pos (by lia) (by lia)
+      lia
+    obtain ⟨y11, hy11⟩ := candYij_isSome_11 n m1 m2 hv hdp2 (by lia)
+    obtain ⟨y22, hy22⟩ := candYij_isSome_22 n m1 m2 hv (by lia) hdp3
+    obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by lia) hdp3
+    obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by lia) hdp3
     obtain ⟨_, _, _, _, hy11_2, hy11_3⟩ := candYij_eval_11 n m1 m2 y11 hm1 hm2 hdp2 hy11
     obtain ⟨_, _, _, hy22_1_le3, _, _, _, hy22_3⟩ := candYij_eval_22 n m1 m2 y22 hm1 hdp3 hy22
-    obtain ⟨_, hy02_1, _, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+    obtain ⟨_, hy02_1, _, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
     obtain ⟨_, _, _, hy12_1_le2, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2 hdp3 hy12
     let diffs_ne := (basisDiffs n m1 m2 S).filter (fun d => !decide (d.1 = 0 ∧ d.2.2 = 0 ∧ d.2.1 > 0))
     let L := diffs_ne.map (fun d => (d.1, d.2.2))
@@ -7724,43 +7742,43 @@ private def case2a_single_00 (n m1 m2 y00 : Vec3) (hv : ValidT3R2 n m1 m2)
       simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hpS
       clear hq1 hq2 hdom hv hNo diffs_ne L hd hd_f hqL hdeq
       rcases hm with hm_eq | hm_eq <;> rcases hpS with rfl | rfl | rfl | rfl | rfl
-      · rw [hy00] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq_1 hq_2; omega
+      · rw [hy00] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq_1 hq_2; lia
       · rw [hy11] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq_1 hq_2 hnot
-        exact Or.inr (Or.inl ⟨by omega, by omega, by omega⟩)
-      · rw [hy22] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq_1 hq_2; omega
-      · rw [hy02] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq_1 hq_2; omega
+        exact Or.inr (Or.inl ⟨by lia, by lia, by lia⟩)
+      · rw [hy22] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq_1 hq_2; lia
+      · rw [hy02] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq_1 hq_2; lia
       · rw [hy12] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq_1 hq_2 hnot
-        exact Or.inr (Or.inr (Or.inl ⟨by omega, by omega⟩))
-      · rw [hy00] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq_1 hq_2; omega
+        exact Or.inr (Or.inr (Or.inl ⟨by lia, by lia⟩))
+      · rw [hy00] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq_1 hq_2; lia
       · rw [hy11] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq_1 hq_2 hnot
-        exact Or.inl ⟨by omega, by omega, by omega⟩
-      · rw [hy22] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq_1 hq_2; omega
-      · rw [hy02] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq_1 hq_2; omega
-      · rw [hy12] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq_1 hq_2; omega
+        exact Or.inl ⟨by lia, by lia, by lia⟩
+      · rw [hy22] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq_1 hq_2; lia
+      · rw [hy02] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq_1 hq_2; lia
+      · rw [hy12] at hz; rcases Option.some.inj hz with rfl; rw [hm_eq] at hq_1 hq_2; lia
     · refine case2a_single_00_b0_u3 n m1 m2 y00 y11 y22 y02 y12 hv hNo hdp1 hb0 hdp3 hdom hy00 hy11 hy22 hy02 hy12 hp3_00_gt hp2_00_ge ?_
       have hp1_11_ge_12 : p1 y11 ≥ p1 y12 := by
         obtain ⟨_, hy11_1_lb, _, _, _, _⟩ := candYij_eval_11 n m1 m2 y11 hm1 hm2 hdp2 hy11
-        exact hy11_1_lb (p1 y12) (by omega) (by omega)
+        exact hy11_1_lb (p1 y12) (by lia) (by lia)
       have hp1_11_ge_m2 : p1 y11 ≥ p1 m2 := by
         obtain ⟨_, hy11_1_lb, _, _, _, _⟩ := candYij_eval_11 n m1 m2 y11 hm1 hm2 hdp2 hy11
-        exact hy11_1_lb (p1 m2) (by omega) (by omega)
+        exact hy11_1_lb (p1 m2) (by lia) (by lia)
       have hy00_mem : y00 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 0 (by simp) (by simp) y00 hy00
       have hy11_mem : y11 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 1 (by simp) (by simp) y11 hy11
       have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
       have hy12_mem : y12 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) y12 hy12
       have hp2_02_ge : p2 y02 ≥ p2 m2 := by
-        obtain ⟨_, _, hy02_2_lb, _, _, _⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
-        exact hy02_2_lb (p2 m2) (by omega) (by omega)
+        obtain ⟨_, _, hy02_2_lb, _, _, _⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
+        exact hy02_2_lb (p2 m2) (by lia) (by lia)
       have hp1_m1_eq : p1 m1 = p1 m2 + 1 := by
         by_cases h : p1 m1 ≥ p1 m2 + 2
-        · exact False.elim (no2Psum_elim n m1 m2 m2 m2 y00 y02 hNo (by simp) (by simp) hy00_mem hy02_mem (by omega) (by omega) (by omega))
-        · omega
+        · exact False.elim (no2Psum_elim n m1 m2 m2 m2 y00 y02 hNo (by simp) (by simp) hy00_mem hy02_mem (by lia) (by lia) (by lia))
+        · lia
       have hA1_neg : qA.1 < 0 := by
         apply Classical.byContradiction; intro hge
-        have h0 : qA.1 = 0 := by omega
+        have h0 : qA.1 = 0 := by lia
         rw [h0] at hcr
         have hp : qB.1 * qA.2 > 0 := Int.mul_pos hB1 hA2
-        omega
+        lia
       rcases List.mem_map.mp hqAL with ⟨dA, hdA, hAeq⟩
       have hdA_f := List.mem_filter.mp hdA
       rcases (mem_basisDiffs n m1 m2 S dA).mp hdA_f.1 with ⟨mA, hmA, pA, hpAS, zA, hzA, rfl⟩
@@ -7769,65 +7787,65 @@ private def case2a_single_00 (n m1 m2 y00 : Vec3) (hv : ValidT3R2 n m1 m2)
       simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hpAS
       rcases hpAS with rfl | rfl | rfl | rfl | rfl
       · rw [hy00] at hzA; rcases Option.some.inj hzA with rfl
-        exfalso; rcases hmA with hmA_eq | hmA_eq <;> (try rw [hmA_eq] at hA2) <;> omega
+        exfalso; rcases hmA with hmA_eq | hmA_eq <;> (try rw [hmA_eq] at hA2) <;> lia
       · rw [hy11] at hzA; rcases Option.some.inj hzA with rfl
-        have hmA2 : mA = m2 := by rcases hmA with hmA_eq | hmA_eq <;> (try rw [hmA_eq] at hA1_neg hA2) <;> omega
+        have hmA2 : mA = m2 := by rcases hmA with hmA_eq | hmA_eq <;> (try rw [hmA_eq] at hA1_neg hA2) <;> lia
         rw [hmA2] at hA1_neg hA2
-        exact False.elim (no2Psum_elim n m1 m2 m2 m2 y00 y11 hNo (by simp) (by simp) hy00_mem hy11_mem (by omega) (by omega) (by omega))
+        exact False.elim (no2Psum_elim n m1 m2 m2 m2 y00 y11 hNo (by simp) (by simp) hy00_mem hy11_mem (by lia) (by lia) (by lia))
       · rw [hy22] at hzA; rcases Option.some.inj hzA with rfl
         by_cases h22_gt : p1 y22 ≥ p1 m1 + 1
         · exact Or.inr (Or.inr (Or.inr (Or.inl h22_gt)))
-        · have hmA2 : mA = m2 := by rcases hmA with hmA_eq | hmA_eq <;> (try rw [hmA_eq] at hA1_neg hA2) <;> omega
+        · have hmA2 : mA = m2 := by rcases hmA with hmA_eq | hmA_eq <;> (try rw [hmA_eq] at hA1_neg hA2) <;> lia
           rw [hmA2] at hA1_neg hA2 hcr
-          have hp1_22_eq : p1 y22 = p1 m1 := by omega
+          have hp1_22_eq : p1 y22 = p1 m1 := by lia
           rcases List.mem_map.mp hqBL with ⟨dB, hdB, hBeq⟩
           have hdB_f := List.mem_filter.mp hdB
           rcases (mem_basisDiffs n m1 m2 S dB).mp hdB_f.1 with ⟨mB, hmB, pB, hpBS, zB, hzB, rfl⟩
           dsimp only at hBeq; rw [← hBeq] at hB1 hB2 hcr; dsimp only at hB1 hB2 hcr
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hmB
           simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hpBS
-          have hqA1_val : -(p1 m2 - p1 y22) = 1 := by omega
+          have hqA1_val : -(p1 m2 - p1 y22) = 1 := by lia
           rw [hqA1_val, Int.one_mul] at hcr
           rcases hpBS with rfl | rfl | rfl | rfl | rfl
           · rw [hy00] at hzB; rcases Option.some.inj hzB with rfl
             rcases hmB with hmB_eq | hmB_eq
             · rw [hmB_eq] at hcr
-              have hp1_diff : p1 m1 - p1 y00 = 2 := by omega
+              have hp1_diff : p1 m1 - p1 y00 = 2 := by lia
               rw [hp1_diff] at hcr
-              exact Or.inr (Or.inr (Or.inr (Or.inr ⟨by omega, by omega⟩)))
+              exact Or.inr (Or.inr (Or.inr (Or.inr ⟨by lia, by lia⟩)))
             · rw [hmB_eq] at hcr
-              have hp1_diff : p1 m2 - p1 y00 = 1 := by omega
+              have hp1_diff : p1 m2 - p1 y00 = 1 := by lia
               rw [hp1_diff, Int.one_mul] at hcr
-              exact Or.inr (Or.inr (Or.inr (Or.inr ⟨by omega, by omega⟩)))
+              exact Or.inr (Or.inr (Or.inr (Or.inr ⟨by lia, by lia⟩)))
           · rw [hy11] at hzB; rcases Option.some.inj hzB with rfl
             have hmul : (p1 mB - p1 y11) * (p3 m2 - p3 y22) ≥ 1 * (p3 m2 - p3 y22) :=
-              Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+              Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
             rw [Int.one_mul] at hmul
             rcases hmB with hmB_eq | hmB_eq <;> (try rw [hmB_eq] at hcr hmul hB1 hB2)
-            · exact Or.inl ⟨by omega, by omega, Or.inr (by omega)⟩
-            · exact Or.inl ⟨by omega, by omega, Or.inr (by omega)⟩
+            · exact Or.inl ⟨by lia, by lia, Or.inr (by lia)⟩
+            · exact Or.inl ⟨by lia, by lia, Or.inr (by lia)⟩
           · rw [hy22] at hzB; rcases Option.some.inj hzB with rfl
-            exfalso; rcases hmB with hmB_eq | hmB_eq <;> (try rw [hmB_eq] at hB1 hB2) <;> omega
+            exfalso; rcases hmB with hmB_eq | hmB_eq <;> (try rw [hmB_eq] at hB1 hB2) <;> lia
           · rw [hy02] at hzB; rcases Option.some.inj hzB with rfl
             exfalso
             have hmul : (p1 mB - p1 y02) * (p3 m2 - p3 y22) ≥ 1 * (p3 m2 - p3 y22) :=
-              Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+              Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
             rw [Int.one_mul] at hmul
-            rcases hmB with hmB_eq | hmB_eq <;> (try rw [hmB_eq] at hcr hmul hB1 hB2) <;> omega
+            rcases hmB with hmB_eq | hmB_eq <;> (try rw [hmB_eq] at hcr hmul hB1 hB2) <;> lia
           · rw [hy12] at hzB; rcases Option.some.inj hzB with rfl
             exfalso
             have hmul : (p1 mB - p1 y12) * (p3 m2 - p3 y22) ≥ 1 * (p3 m2 - p3 y22) :=
-              Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+              Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
             rw [Int.one_mul] at hmul
-            rcases hmB with hmB_eq | hmB_eq <;> (try rw [hmB_eq] at hcr hmul hB1 hB2) <;> omega
+            rcases hmB with hmB_eq | hmB_eq <;> (try rw [hmB_eq] at hcr hmul hB1 hB2) <;> lia
       · rw [hy02] at hzA; rcases Option.some.inj hzA with rfl
-        exfalso; rcases hmA with hmA_eq | hmA_eq <;> (try rw [hmA_eq] at hA1_neg) <;> omega
+        exfalso; rcases hmA with hmA_eq | hmA_eq <;> (try rw [hmA_eq] at hA1_neg) <;> lia
       · rw [hy12] at hzA; rcases Option.some.inj hzA with rfl
-        have hmA2 : mA = m2 := by rcases hmA with hmA_eq | hmA_eq <;> (try rw [hmA_eq] at hA1_neg hA2) <;> omega
+        have hmA2 : mA = m2 := by rcases hmA with hmA_eq | hmA_eq <;> (try rw [hmA_eq] at hA1_neg hA2) <;> lia
         rw [hmA2] at hA1_neg hA2
         by_cases hp2_00 : p2 y00 ≥ p2 m2 + 1
-        · exact False.elim (no2Psum_elim n m1 m2 m2 m2 y00 y12 hNo (by simp) (by simp) hy00_mem hy12_mem (by omega) (by omega) (by omega))
-        · exact Or.inl ⟨by omega, by omega, Or.inl (by omega)⟩
+        · exact False.elim (no2Psum_elim n m1 m2 m2 m2 y00 y12 hNo (by simp) (by simp) hy00_mem hy12_mem (by lia) (by lia) (by lia))
+        · exact Or.inl ⟨by lia, by lia, Or.inl (by lia)⟩
 
 private def mul3_swap (a b c : Int) : a * (b * c) = c * (b * a) := by
   calc a * (b * c) = (a * b) * c := (Int.mul_assoc a b c).symm
@@ -7840,33 +7858,33 @@ private def cross_sub_identity (a b c : Int) :
   have h1 : b * (a * c) = a * (b * c) := by
     rw [← Int.mul_assoc, Int.mul_comm b a, Int.mul_assoc]
   rw [h1]
-  omega
+  lia
 
 private def mul_sub_bound (x y c b : Int) (hx : x ≤ b) (hy : y ≤ -2 * c - 1) (hc : c ≥ 1) (hb : b ≥ 1) :
     x * c + y * b < 0 := by
-  have h1 : x * c ≤ b * c := Int.mul_le_mul_of_nonneg_right hx (by omega)
-  have h2 : y * b ≤ (-2 * c - 1) * b := Int.mul_le_mul_of_nonneg_right hy (by omega)
+  have h1 : x * c ≤ b * c := Int.mul_le_mul_of_nonneg_right hx (by lia)
+  have h2 : y * b ≤ (-2 * c - 1) * b := Int.mul_le_mul_of_nonneg_right hy (by lia)
   have h3 : (-2 * c - 1) * b = -(2 * (b * c)) - b := by
     rw [Int.sub_mul, Int.one_mul]
     have hmul : (-2 * c) * b = -(2 * (b * c)) := by
       rw [Int.neg_mul 2 c, Int.neg_mul (2 * c) b, Int.mul_assoc 2 c b, Int.mul_comm c b]
     rw [hmul]
   have h4 : b * c ≥ 1 := Int.mul_pos hb hc
-  omega
+  lia
 
 private def mul_sub_bound2 (x y c b : Int) (hx : x ≤ b + 1) (hy : y ≤ -2 * c - 1) (hc : c ≥ 1) (hb : b ≥ 1) :
     x * c + y * b < 0 := by
-  have h1 : x * c ≤ (b + 1) * c := Int.mul_le_mul_of_nonneg_right hx (by omega)
-  have h2 : y * b ≤ (-2 * c - 1) * b := Int.mul_le_mul_of_nonneg_right hy (by omega)
+  have h1 : x * c ≤ (b + 1) * c := Int.mul_le_mul_of_nonneg_right hx (by lia)
+  have h2 : y * b ≤ (-2 * c - 1) * b := Int.mul_le_mul_of_nonneg_right hy (by lia)
   have h1' : (b + 1) * c = b * c + c := by rw [Int.add_mul, Int.one_mul]
   have h2' : (-2 * c - 1) * b = -(2 * (b * c)) - b := by
     rw [Int.sub_mul, Int.one_mul]
     have hmul : (-2 * c) * b = -(2 * (b * c)) := by
       rw [Int.neg_mul 2 c, Int.neg_mul (2 * c) b, Int.mul_assoc 2 c b, Int.mul_comm c b]
     rw [hmul]
-  have h3 : b * c ≥ 1 * c := Int.mul_le_mul_of_nonneg_right hb (by omega)
+  have h3 : b * c ≥ 1 * c := Int.mul_le_mul_of_nonneg_right hb (by lia)
   rw [Int.one_mul] at h3
-  omega
+  lia
 
 private def case2a_pB_02_false (n m1 m2 y02 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -7879,43 +7897,43 @@ private def case2a_pB_02_false (n m1 m2 y02 : Vec3) (hv : ValidT3R2 n m1 m2)
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
-  obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+  obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
   have hc_ge2 : p3 m2 - p3 m1 ≥ 2 := by
     apply Classical.byContradiction; intro hnot
-    have hc1 : p3 m2 - p3 m1 = 1 := by omega
-    have hz : p3 m1 - p3 y02 = 0 := by omega
+    have hc1 : p3 m2 - p3 m1 = 1 := by lia
+    have hz : p3 m1 - p3 y02 = 0 := by lia
     rw [hc1, hz] at hq1
-    simp only [Int.zero_mul, Int.add_zero, Int.mul_one] at hq1; omega
+    simp only [Int.zero_mul, Int.add_zero, Int.mul_one] at hq1; lia
   have ha_ge2 : p1 m1 - p1 m2 ≥ 2 := by
     apply Classical.byContradiction; intro hnot
-    have ha1 : p1 m1 - p1 m2 = 1 := by omega
-    have h1 : p1 m1 - p1 y02 = 1 := by omega
-    have h3 : p3 m1 - p3 y02 = -(p3 m2 - p3 m1) + 1 := by omega
+    have ha1 : p1 m1 - p1 m2 = 1 := by lia
+    have h1 : p1 m1 - p1 y02 = 1 := by lia
+    have h3 : p3 m1 - p3 y02 = -(p3 m2 - p3 m1) + 1 := by lia
     rw [ha1, h1, h3] at hq1
-    simp only [Int.one_mul, Int.mul_one] at hq1; omega
-  obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by omega) hdp3
+    simp only [Int.one_mul, Int.mul_one] at hq1; lia
+  obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by lia) hdp3
   obtain ⟨_, hy12_1_lb, _, _, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2 hdp3 hy12
   have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
   have hy12_mem : y12 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) y12 hy12
   clear hq1
   by_cases hm1_c2_lt : m1.c2 + 2 ≤ n.c2
-  · have hp2_02_gt : p2 y02 ≥ p2 m1 + 1 := hy02_2_lb (p2 m1 + 1) (by omega) (by omega)
+  · have hp2_02_gt : p2 y02 ≥ p2 m1 + 1 := hy02_2_lb (p2 m1 + 1) (by lia) (by lia)
     by_cases hp1_12_gt : p1 y12 ≥ p1 m1 + 1
     · exact no2Psum_elim n m1 m2 m1 m1 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
     · by_cases hm1_n1 : m1.c1 < n.c1 ∧ m1.c2 ≥ 2
-      · exact absurd (hy12_1_lb (p1 m1 + 1) (by omega) (by omega)) hp1_12_gt
-      · have hp1_12_ge : p1 y12 ≥ p1 m1 - 1 := hy12_1_lb (p1 m1 - 1) (by omega) (by omega)
+      · exact absurd (hy12_1_lb (p1 m1 + 1) (by lia) (by lia)) hp1_12_gt
+      · have hp1_12_ge : p1 y12 ≥ p1 m1 - 1 := hy12_1_lb (p1 m1 - 1) (by lia) (by lia)
         exact no2Psum_elim n m1 m2 m1 m2 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem
-          (by omega) (by omega) (by omega)
-  · have hp2_02_ge : p2 y02 ≥ p1 m1 - 1 + n.c2 := hy02_2_lb (p1 m1 - 1 + n.c2) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
+  · have hp2_02_ge : p2 y02 ≥ p1 m1 - 1 + n.c2 := hy02_2_lb (p1 m1 - 1 + n.c2) (by lia) (by lia)
     by_cases hm1_c2_n2 : m1.c2 = n.c2
     · have hm2_c2_lt : m2.c2 < n.c2 := by
-        rcases hv.2.2.2.2.2.2.2.1 with ⟨_, h1⟩ | ⟨_, h2⟩ <;> omega
+        rcases hv.2.2.2.2.2.2.2.1 with ⟨_, h1⟩ | ⟨_, h2⟩ <;> lia
       exact no2Psum_elim n m1 m2 m1 m2 y02 y02 hNo (by simp) (by simp) hy02_mem hy02_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
     · exact no2Psum_elim n m1 m2 m1 m2 y02 y02 hNo (by simp) (by simp) hy02_mem hy02_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
 
 private def case2a_pA_12_false (n m1 m2 y12 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -7931,48 +7949,48 @@ private def case2a_pA_12_false (n m1 m2 y12 : Vec3) (hv : ValidT3R2 n m1 m2)
   obtain ⟨_, hy12_1_lb, _, _, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2 hdp3 hy12
   have hc_ge2 : p3 m2 - p3 m1 ≥ 2 := by
     apply Classical.byContradiction; intro hnot
-    have hc1 : p3 m2 - p3 m1 = 1 := by omega
-    have hz : p3 m1 - p3 y12 = 0 := by omega
+    have hc1 : p3 m2 - p3 m1 = 1 := by lia
+    have hz : p3 m1 - p3 y12 = 0 := by lia
     rw [hc1, hz] at hq2
-    simp only [Int.zero_mul, Int.add_zero, Int.mul_one] at hq2; omega
+    simp only [Int.zero_mul, Int.add_zero, Int.mul_one] at hq2; lia
   have hb_ge2 : p2 m1 - p2 m2 ≥ 2 := by
     apply Classical.byContradiction; intro hnot
-    have : p2 m1 - p2 m2 = 0 ∨ p2 m1 - p2 m2 = 1 := by omega
+    have : p2 m1 - p2 m2 = 0 ∨ p2 m1 - p2 m2 = 1 := by lia
     rcases this with hb0 | hb1
     · rw [hb0] at hq2
-      have hz2 : p2 m1 - p2 y12 = 1 := by omega
-      rw [hz2] at hq2; simp only [Int.mul_zero, Int.add_zero, Int.one_mul] at hq2; omega
+      have hz2 : p2 m1 - p2 y12 = 1 := by lia
+      rw [hz2] at hq2; simp only [Int.mul_zero, Int.add_zero, Int.one_mul] at hq2; lia
     · rw [hb1] at hq2
-      have h2 : p2 m1 - p2 y12 = 1 := by omega
-      have h3 : p3 m1 - p3 y12 = -(p3 m2 - p3 m1) + 1 := by omega
-      rw [h2, h3] at hq2; simp only [Int.one_mul, Int.mul_one] at hq2; omega
-  obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by omega) hdp3
-  obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+      have h2 : p2 m1 - p2 y12 = 1 := by lia
+      have h3 : p3 m1 - p3 y12 = -(p3 m2 - p3 m1) + 1 := by lia
+      rw [h2, h3] at hq2; simp only [Int.one_mul, Int.mul_one] at hq2; lia
+  obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by lia) hdp3
+  obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
   have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
   have hy12_mem : y12 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) y12 hy12
   clear hq2
   by_cases hm1_c2_0 : m1.c2 = 0
   · rcases hv.2.2.2.2.2.2.2.2.1 with ⟨h1, _⟩ | ⟨h2, _⟩
-    · omega
-    · have hp1_12_ge : p1 y12 ≥ p1 m2 + 1 := hy12_1_lb (p1 m2 + 1) (by omega) (by omega)
-      have hp2_02_ge : p2 y02 ≥ p2 m2 + 2 := hy02_2_lb (p2 m2 + 2) (by omega) (by omega)
+    · lia
+    · have hp1_12_ge : p1 y12 ≥ p1 m2 + 1 := hy12_1_lb (p1 m2 + 1) (by lia) (by lia)
+      have hp2_02_ge : p2 y02 ≥ p2 m2 + 2 := hy02_2_lb (p2 m2 + 2) (by lia) (by lia)
       exact no2Psum_elim n m1 m2 m1 m2 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem
-        (by omega) (by omega) (by omega)
-  · have hp1_12_ge : p1 y12 ≥ p1 m1 := hy12_1_lb (p1 m1) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
+  · have hp1_12_ge : p1 y12 ≥ p1 m1 := hy12_1_lb (p1 m1) (by lia) (by lia)
     by_cases hm1_c2_lt : m1.c2 + 2 ≤ n.c2
-    · have hp2_02_gt : p2 y02 ≥ p2 m1 + 1 := hy02_2_lb (p2 m1 + 1) (by omega) (by omega)
+    · have hp2_02_gt : p2 y02 ≥ p2 m1 + 1 := hy02_2_lb (p2 m1 + 1) (by lia) (by lia)
       by_cases hm1_n1 : m1.c1 < n.c1 ∧ m1.c2 ≥ 2
-      · have hp1_12_gt : p1 y12 ≥ p1 m1 + 1 := hy12_1_lb (p1 m1 + 1) (by omega) (by omega)
+      · have hp1_12_gt : p1 y12 ≥ p1 m1 + 1 := hy12_1_lb (p1 m1 + 1) (by lia) (by lia)
         exact no2Psum_elim n m1 m2 m1 m1 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem
-          (by omega) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
       · exact no2Psum_elim n m1 m2 m1 m2 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem
-          (by omega) (by omega) (by omega)
-    · have hp2_02_ge : p2 y02 ≥ p1 m1 - 1 + n.c2 := hy02_2_lb (p1 m1 - 1 + n.c2) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
+    · have hp2_02_ge : p2 y02 ≥ p1 m1 - 1 + n.c2 := hy02_2_lb (p1 m1 - 1 + n.c2) (by lia) (by lia)
       by_cases ha_ge2 : p1 m1 - p1 m2 ≥ 2
       · exact no2Psum_elim n m1 m2 m1 m2 y02 y02 hNo (by simp) (by simp) hy02_mem hy02_mem
-          (by omega) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
       · exact no2Psum_elim n m1 m2 m1 m2 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem
-          (by omega) (by omega) (by omega)
+          (by lia) (by lia) (by lia)
 
 private def case2a_pair_00_imposs (n m1 m2 y00 zB : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -7990,36 +8008,36 @@ private def case2a_pair_00_imposs (n m1 m2 y00 zB : Vec3) (hv : ValidT3R2 n m1 m
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
-  obtain ⟨hy00_box, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by omega) hy00
-  have hy00_p1_nn : 0 ≤ p1 y00 := by simp only [p1]; omega
-  have hp1_m2_pos : p1 m2 ≥ 1 := by omega
-  have hp2_m2_pos : p2 m2 ≥ 1 := by omega
+  obtain ⟨hy00_box, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by lia) hy00
+  have hy00_p1_nn : 0 ≤ p1 y00 := by simp only [p1]; lia
+  have hp1_m2_pos : p1 m2 ≥ 1 := by lia
+  have hp2_m2_pos : p2 m2 ≥ 1 := by lia
   have hc_ge2 : p3 m2 - p3 m1 ≥ 2 := by
     apply Classical.byContradiction; intro hnot
-    have hc1 : p3 m2 - p3 m1 = 1 := by omega
+    have hc1 : p3 m2 - p3 m1 = 1 := by lia
     have hp3_00_le : p3 y00 ≤ p3 m1 + 1 := by
       apply Classical.byContradiction; intro hgt
       have hmul : (p3 m1 - p3 y00) * (p1 m1 - p1 m2) ≤ (-2) * (p1 m1 - p1 m2) :=
-        Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+        Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
       rw [hc1, Int.mul_one] at hqA1
-      omega
+      lia
     have hp3_00_ge : p3 y00 ≥ p3 m1 + 1 := by
       apply Classical.byContradiction; intro hle
-      have hp3_nonneg : p3 m1 - p3 y00 ≥ 0 := by omega
-      have h1 : (p3 m1 - p3 y00) * (p2 m1 - p2 m2) ≥ 0 := Int.mul_nonneg hp3_nonneg (by omega)
+      have hp3_nonneg : p3 m1 - p3 y00 ≥ 0 := by lia
+      have h1 : (p3 m1 - p3 y00) * (p2 m1 - p2 m2) ≥ 0 := Int.mul_nonneg hp3_nonneg (by lia)
       rw [hc1, Int.mul_one] at hqA2
-      have h2 : (p2 m1 - p2 y00) ≥ 0 := by omega
-      omega
-    have hp3_diff : p3 m1 - p3 y00 = -1 := by omega
+      have h2 : (p2 m1 - p2 y00) ≥ 0 := by lia
+      lia
+    have hp3_diff : p3 m1 - p3 y00 = -1 := by lia
     rw [hc1, hp3_diff, Int.mul_one, Int.neg_mul, Int.one_mul] at hqA2
-    have : p3 m2 - p2 m2 = m2.c3 := by simp only [p2, p3]; omega
+    have : p3 m2 - p2 m2 = m2.c3 := by simp only [p2, p3]; lia
     clear hqA1 hqB1 hqB2
-    omega
+    lia
   obtain ⟨y11, hy11⟩ := candYij_isSome_11 n m1 m2 hv hdp2 hp2_m2_pos
-  obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by omega) hdp3
-  obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by omega) hdp3
+  obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by lia) hdp3
+  obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by lia) hdp3
   obtain ⟨_, hy11_1_lb, _, _, hy11_2, hy11_3⟩ := candYij_eval_11 n m1 m2 y11 hm1 hm2 hdp2 hy11
-  obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+  obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
   obtain ⟨_, hy12_1_lb, _, _, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2 hdp3 hy12
   have hy11_mem : y11 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 1 (by simp) (by simp) y11 hy11
   have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
@@ -8029,114 +8047,114 @@ private def case2a_pair_00_imposs (n m1 m2 y00 zB : Vec3) (hv : ValidT3R2 n m1 m
     · have hp2_00_gt : p2 y00 ≥ p2 m2 + 1 := by
         rw [hb0, Int.sub_self, Int.mul_zero, Int.add_zero] at hqA2
         apply Classical.byContradiction; intro hle
-        have : (p2 m2 - p2 y00) * (p3 m2 - p3 m1) ≥ 0 := Int.mul_nonneg (by omega) (by omega)
-        clear hqA1 hqB1 hqB2; omega
+        have : (p2 m2 - p2 y00) * (p3 m2 - p3 m1) ≥ 0 := Int.mul_nonneg (by lia) (by lia)
+        clear hqA1 hqB1 hqB2; lia
       have hm2_c3_ge2 : m2.c3 ≥ 2 := by
-        have : p3 m2 - p3 m1 ≤ (m2.c3 : Int) - m1.c3 := by simp only [p2, p3] at hb0 ⊢; omega
-        omega
+        have : p3 m2 - p3 m1 ≤ (m2.c3 : Int) - m1.c3 := by simp only [p2, p3] at hb0 ⊢; lia
+        lia
       rcases hpB with rfl | rfl | rfl
       · rw [hy11] at hzB; rcases Option.some.inj hzB with rfl
         have hp3_11_gt : p3 y11 ≥ p3 m2 + 1 := by
-          have ha1 : p1 m1 - p1 m2 = 1 := by omega
+          have ha1 : p1 m1 - p1 m2 = 1 := by lia
           have hp1_eq : p1 y11 = p1 m2 := by
-            have := hy11_1_lb (p1 m2) (by omega) (by omega)
-            omega
-          rw [ha1, (by omega : p1 m1 - p1 y11 = 1), Int.one_mul, Int.mul_one] at hqB1
-          clear hqA1 hqA2 hqB2; omega
-        have hp2_02_ge : p2 y02 ≥ p2 m2 + 1 := hy02_2_lb (p2 m2 + 1) (by omega) (by omega)
-        have hp1_11_ge : p1 y11 ≥ p1 m2 := hy11_1_lb (p1 m2) (by omega) (by omega)
+            have := hy11_1_lb (p1 m2) (by lia) (by lia)
+            lia
+          rw [ha1, (by lia : p1 m1 - p1 y11 = 1), Int.one_mul, Int.mul_one] at hqB1
+          clear hqA1 hqA2 hqB2; lia
+        have hp2_02_ge : p2 y02 ≥ p2 m2 + 1 := hy02_2_lb (p2 m2 + 1) (by lia) (by lia)
+        have hp1_11_ge : p1 y11 ≥ p1 m2 := hy11_1_lb (p1 m2) (by lia) (by lia)
         clear hqA1 hqA2 hqB1 hqB2
-        exact no2Psum_elim n m1 m2 m2 m2 y11 y02 hNo (by simp) (by simp) hy11_mem hy02_mem (by omega) (by omega) (by omega)
+        exact no2Psum_elim n m1 m2 m2 m2 y11 y02 hNo (by simp) (by simp) hy11_mem hy02_mem (by lia) (by lia) (by lia)
       · obtain ⟨_, _, _, _, _, _, _, _⟩ := candYij_eval_22 n m1 m2 zB hm1 hdp3 hzB
-        have ha1 : p1 m1 - p1 m2 = 1 := by omega
+        have ha1 : p1 m1 - p1 m2 = 1 := by lia
         have hp1_22_gt : p1 zB ≥ p1 m1 + 1 := by
           apply Classical.byContradiction; intro hle
-          have h1 : (p1 m1 - p1 zB) * (p3 m2 - p3 m1) ≥ 0 := Int.mul_nonneg (by omega) (by omega)
-          have h2 : (p3 m1 - p3 zB) * (p1 m1 - p1 m2) ≥ 0 := Int.mul_nonneg (by omega) (by omega)
-          omega
-        have hp2_22_gt : p2 zB ≥ p2 m1 + 1 := by simp only [p1, p2] at hp1_22_gt ⊢; omega
+          have h1 : (p1 m1 - p1 zB) * (p3 m2 - p3 m1) ≥ 0 := Int.mul_nonneg (by lia) (by lia)
+          have h2 : (p3 m1 - p3 zB) * (p1 m1 - p1 m2) ≥ 0 := Int.mul_nonneg (by lia) (by lia)
+          lia
+        have hp2_22_gt : p2 zB ≥ p2 m1 + 1 := by simp only [p1, p2] at hp1_22_gt ⊢; lia
         rw [hb0, Int.sub_self, Int.mul_zero, Int.add_zero] at hqB2
-        have hnonpos : (p2 m2 - p2 zB) * (p3 m2 - p3 m1) ≤ 0 := Int.mul_nonpos_of_nonpos_of_nonneg (by omega) (by omega)
+        have hnonpos : (p2 m2 - p2 zB) * (p3 m2 - p3 m1) ≤ 0 := Int.mul_nonpos_of_nonpos_of_nonneg (by lia) (by lia)
         clear hqA1 hqA2 hqB1
-        omega
+        lia
       · rw [hy12] at hzB; rcases Option.some.inj hzB with rfl
-        have hp1_12_ge : p1 y12 ≥ p1 m2 := hy12_1_lb (p1 m2) (by omega) (by omega)
-        have ha1 : p1 m1 - p1 m2 = 1 := by omega
-        have hd1 : p1 m1 - p1 y12 = 1 := by omega
-        rw [ha1, hd1, Int.one_mul, Int.mul_one] at hqB1; omega
-    · have hm2_c2_0 : m2.c2 = 0 := by omega
-      have hp1m1 : p1 m1 = p2 m1 := by simp only [p1, p2]; omega
-      have hp1m2 : p1 m2 = p2 m2 := by simp only [p1, p2]; omega
+        have hp1_12_ge : p1 y12 ≥ p1 m2 := hy12_1_lb (p1 m2) (by lia) (by lia)
+        have ha1 : p1 m1 - p1 m2 = 1 := by lia
+        have hd1 : p1 m1 - p1 y12 = 1 := by lia
+        rw [ha1, hd1, Int.one_mul, Int.mul_one] at hqB1; lia
+    · have hm2_c2_0 : m2.c2 = 0 := by lia
+      have hp1m1 : p1 m1 = p2 m1 := by simp only [p1, p2]; lia
+      have hp1m2 : p1 m2 = p2 m2 := by simp only [p1, p2]; lia
       rcases hpB with rfl | rfl | rfl
       · rw [hy11] at hzB; rcases Option.some.inj hzB with rfl
-        have hp1_ge : p1 y11 ≥ p2 m2 - 1 := hy11_1_lb (p2 m2 - 1) (by omega) (by omega)
-        have hp1_le : p1 y11 ≤ p2 y11 := by simp only [p1, p2]; omega
-        have hp1_eq : p1 y11 = p2 y11 := by omega
+        have hp1_ge : p1 y11 ≥ p2 m2 - 1 := hy11_1_lb (p2 m2 - 1) (by lia) (by lia)
+        have hp1_le : p1 y11 ≤ p2 y11 := by simp only [p1, p2]; lia
+        have hp1_eq : p1 y11 = p2 y11 := by lia
         rw [hp1m1, hp1m2, hp1_eq] at hqB1
-        omega
+        lia
       · obtain ⟨_, _, _, _, _, _, _, _⟩ := candYij_eval_22 n m1 m2 zB hm1 hdp3 hzB
-        have ha1 : p1 m1 - p1 m2 = 1 := by omega
+        have ha1 : p1 m1 - p1 m2 = 1 := by lia
         have hp1_22_gt : p1 zB ≥ p1 m1 + 1 := by
           apply Classical.byContradiction; intro hle
-          have h1 : (p1 m1 - p1 zB) * (p3 m2 - p3 m1) ≥ 0 := Int.mul_nonneg (by omega) (by omega)
-          have h2 : (p3 m1 - p3 zB) * (p1 m1 - p1 m2) ≥ 0 := Int.mul_nonneg (by omega) (by omega)
-          omega
-        have hp2_22_gt : p2 zB ≥ p2 m1 + 1 := by simp only [p1, p2] at hp1_22_gt ⊢; omega
-        have hb1 : p2 m1 - p2 m2 = 1 := by omega
+          have h1 : (p1 m1 - p1 zB) * (p3 m2 - p3 m1) ≥ 0 := Int.mul_nonneg (by lia) (by lia)
+          have h2 : (p3 m1 - p3 zB) * (p1 m1 - p1 m2) ≥ 0 := Int.mul_nonneg (by lia) (by lia)
+          lia
+        have hp2_22_gt : p2 zB ≥ p2 m1 + 1 := by simp only [p1, p2] at hp1_22_gt ⊢; lia
+        have hb1 : p2 m1 - p2 m2 = 1 := by lia
         have hmul : (p2 m1 - p2 zB) * (p3 m2 - p3 m1) ≤ (-1) * (p3 m2 - p3 m1) :=
-          Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+          Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
         rw [Int.neg_mul, Int.one_mul] at hmul
-        rw [hb1, Int.mul_one] at hqB2; omega
+        rw [hb1, Int.mul_one] at hqB2; lia
       · rw [hy12] at hzB; rcases Option.some.inj hzB with rfl
-        have hp1_ge : p1 y12 ≥ p1 m2 := hy12_1_lb (p1 m2) (by omega) (by omega)
-        have hp1_le : p1 y12 ≤ p2 y12 := by simp only [p1, p2]; omega
-        have hp1_eq : p1 y12 = p2 y12 := by omega
+        have hp1_ge : p1 y12 ≥ p1 m2 := hy12_1_lb (p1 m2) (by lia) (by lia)
+        have hp1_le : p1 y12 ≤ p2 y12 := by simp only [p1, p2]; lia
+        have hp1_eq : p1 y12 = p2 y12 := by lia
         rw [hp1m1, hp1m2, hp1_eq] at hqB1
-        omega
-  · have hp1_12 : p1 y12 ≥ p1 m2 + 1 := hy12_1_lb (p1 m2 + 1) (by omega) (by omega)
+        lia
+  · have hp1_12 : p1 y12 ≥ p1 m2 + 1 := hy12_1_lb (p1 m2 + 1) (by lia) (by lia)
     by_cases hp2_02_ge : p2 y02 ≥ p2 m2 + 1
     · clear hqA1 hqA2 hqB1 hqB2
-      exact no2Psum_elim n m1 m2 m1 m2 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem (by omega) (by omega) (by omega)
+      exact no2Psum_elim n m1 m2 m1 m2 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem (by lia) (by lia) (by lia)
     · have hm2_c3_1_or_n2 : m2.c3 ≤ 1 ∨ n.c2 = m2.c2 := by
         apply Classical.byContradiction; intro hnot
-        have : p2 y02 ≥ p2 m2 + 1 := hy02_2_lb (p2 m2 + 1) (by omega) (by omega)
+        have : p2 y02 ≥ p2 m2 + 1 := hy02_2_lb (p2 m2 + 1) (by lia) (by lia)
         exact hp2_02_ge this
       rcases hm2_c3_1_or_n2 with hc3_le | hn2_eq
-      · have : p3 m2 - p3 m1 ≤ (m2.c3 : Int) - m1.c3 := by simp only [p2, p3] at hdp2 ⊢; omega
-        omega
+      · have : p3 m2 - p3 m1 ≤ (m2.c3 : Int) - m1.c3 := by simp only [p2, p3] at hdp2 ⊢; lia
+        lia
       · have hm1_c2_lt : m1.c2 < n.c2 := by
-          rcases hv.2.2.2.2.2.2.2.1 with ⟨_, h1⟩ | ⟨_, h2⟩ <;> omega
-        have hb_lt_a : p2 m1 - p2 m2 ≤ p1 m1 - p1 m2 - 1 := by omega
-        have hp2_00_eq : p2 y00 = p2 m2 - 1 := by omega
+          rcases hv.2.2.2.2.2.2.2.1 with ⟨_, h1⟩ | ⟨_, h2⟩ <;> lia
+        have hb_lt_a : p2 m1 - p2 m2 ≤ p1 m1 - p1 m2 - 1 := by lia
+        have hp2_00_eq : p2 y00 = p2 m2 - 1 := by lia
         have hp3_00_gt : p3 y00 - p3 m1 ≥ 1 := by
-          have : p2 m1 - p2 y00 = p2 m1 - p2 m2 + 1 := by omega
+          have : p2 m1 - p2 y00 = p2 m1 - p2 m2 + 1 := by lia
           apply Classical.byContradiction; intro hle
-          have : (p3 m1 - p3 y00) * (p2 m1 - p2 m2) ≥ 0 := Int.mul_nonneg (by omega) (by omega)
-          have : (p2 m1 - p2 y00) * (p3 m2 - p3 m1) ≥ 1 := Int.mul_pos (by omega) (by omega)
-          omega
+          have : (p3 m1 - p3 y00) * (p2 m1 - p2 m2) ≥ 0 := Int.mul_nonneg (by lia) (by lia)
+          have : (p2 m1 - p2 y00) * (p3 m2 - p3 m1) ≥ 1 := Int.mul_pos (by lia) (by lia)
+          lia
         have hA1' : (p3 y00 - p3 m1) * (p1 m1 - p1 m2) ≤ (p1 m1 - p1 m2 + 1) * (p3 m2 - p3 m1) - 1 := by
-          have h1 : p1 m1 - p1 y00 = p1 m1 - p1 m2 + 1 := by omega
+          have h1 : p1 m1 - p1 y00 = p1 m1 - p1 m2 + 1 := by lia
           have h2 : (p3 m1 - p3 y00) * (p1 m1 - p1 m2) = -((p3 y00 - p3 m1) * (p1 m1 - p1 m2)) := by
-            rw [← Int.neg_mul]; congr 1; omega
-          rw [h1, h2] at hqA1; omega
+            rw [← Int.neg_mul]; congr 1; lia
+          rw [h1, h2] at hqA1; lia
         have hA2' : (p3 y00 - p3 m1) * (p2 m1 - p2 m2) ≥ (p2 m1 - p2 m2 + 1) * (p3 m2 - p3 m1) + 1 := by
-          have h1 : p2 m1 - p2 y00 = p2 m1 - p2 m2 + 1 := by omega
+          have h1 : p2 m1 - p2 y00 = p2 m1 - p2 m2 + 1 := by lia
           have h2 : (p3 m1 - p3 y00) * (p2 m1 - p2 m2) = -((p3 y00 - p3 m1) * (p2 m1 - p2 m2)) := by
-            rw [← Int.neg_mul]; congr 1; omega
-          rw [h1, h2] at hqA2; omega
+            rw [← Int.neg_mul]; congr 1; lia
+          rw [h1, h2] at hqA2; lia
         have hm_eq := mul3_swap (p2 m1 - p2 m2) (p3 y00 - p3 m1) (p1 m1 - p1 m2)
         have hL : (p2 m1 - p2 m2) * ((p3 y00 - p3 m1) * (p1 m1 - p1 m2)) ≤
             (p2 m1 - p2 m2) * ((p1 m1 - p1 m2 + 1) * (p3 m2 - p3 m1) - 1) :=
-          Int.mul_le_mul_of_nonneg_left hA1' (by omega)
+          Int.mul_le_mul_of_nonneg_left hA1' (by lia)
         have hR : (p1 m1 - p1 m2) * ((p3 y00 - p3 m1) * (p2 m1 - p2 m2)) ≥
             (p1 m1 - p1 m2) * ((p2 m1 - p2 m2 + 1) * (p3 m2 - p3 m1) + 1) :=
-          Int.mul_le_mul_of_nonneg_left hA2' (by omega)
+          Int.mul_le_mul_of_nonneg_left hA2' (by lia)
         have hdiff_c := cross_sub_identity (p1 m1 - p1 m2) (p2 m1 - p2 m2) (p3 m2 - p3 m1)
         have hneg_c : ((p2 m1 - p2 m2) - (p1 m1 - p1 m2)) * (p3 m2 - p3 m1) ≤ (-1) * (p3 m2 - p3 m1) :=
-          Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+          Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
         rw [Int.neg_mul, Int.one_mul] at hneg_c
         clear hqA1 hqA2 hqB1 hqB2 hA1' hA2'
-        omega
+        lia
 
 private def case2a_pair_02_imposs (n m1 m2 y02 zB : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -8154,181 +8172,181 @@ private def case2a_pair_02_imposs (n m1 m2 y02 zB : Vec3) (hv : ValidT3R2 n m1 m
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
-  obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+  obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
   have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
   have hc_or_a : p3 m2 - p3 m1 = 1 ∨ p1 m1 - p1 m2 = 1 := by
     apply Classical.byContradiction; intro hnot
     have hmul : (p3 m2 - p3 m1 - 1) * (p1 m1 - p1 m2) ≥ (p3 m2 - p3 m1 - 1) * 2 :=
-      Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
-    have hdiff1 : p1 m1 - p1 y02 = 1 := by omega
-    have hdiff3 : p3 m1 - p3 y02 = -(p3 m2 - p3 m1 - 1) := by omega
+      Int.mul_le_mul_of_nonneg_left (by lia) (by lia)
+    have hdiff1 : p1 m1 - p1 y02 = 1 := by lia
+    have hdiff3 : p3 m1 - p3 y02 = -(p3 m2 - p3 m1 - 1) := by lia
     rw [hdiff1, hdiff3, Int.one_mul, Int.neg_mul] at hqA1
-    omega
+    lia
   have hp2_02_gt_m2 : p2 y02 ≥ p2 m2 + 1 := by
     apply Classical.byContradiction; intro hle
     have h1 : (p2 m1 - p2 y02) * (p3 m2 - p3 m1) ≥ (p2 m1 - p2 m2) * (p3 m2 - p3 m1) :=
-      Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+      Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
     have h2 : (p3 m1 - p3 y02) * (p2 m1 - p2 m2) ≥ (-(p3 m2 - p3 m1 - 1)) * (p2 m1 - p2 m2) :=
-      Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+      Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
     rw [Int.mul_comm (p2 m1 - p2 m2) (p3 m2 - p3 m1)] at h1
     rw [Int.neg_mul] at h2
     have h3 : (p3 m2 - p3 m1 - 1) * (p2 m1 - p2 m2) =
         (p3 m2 - p3 m1) * (p2 m1 - p2 m2) - (p2 m1 - p2 m2) := by
       rw [Int.sub_mul, Int.one_mul]
     clear hqA1 hqB1 hqB2
-    omega
+    lia
   rcases hpB with rfl | rfl | rfl
-  · obtain ⟨_, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 zB hm1 hm2 (by omega) hzB
+  · obtain ⟨_, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 zB hm1 hm2 (by lia) hzB
     have hzB_mem : zB ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 0 (by simp) (by simp) zB hzB
     have hp3_00_gt : p3 zB ≥ p3 m2 + 1 := by
       apply Classical.byContradiction; intro hle
       have h1 : (p3 m1 - p3 zB) * (p1 m1 - p1 m2) ≥ (-(p3 m2 - p3 m1)) * (p1 m1 - p1 m2) :=
-        Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-      have hdiff : p1 m1 - p1 zB = (p1 m1 - p1 m2) + 1 := by omega
+        Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+      have hdiff : p1 m1 - p1 zB = (p1 m1 - p1 m2) + 1 := by lia
       rw [hdiff, Int.add_mul, Int.one_mul] at hqB1
       rw [Int.neg_mul, Int.mul_comm (p3 m2 - p3 m1) (p1 m1 - p1 m2)] at h1
-      omega
+      lia
     have ha_ge2 : p1 m1 - p1 m2 ≥ 2 := by
       apply Classical.byContradiction; intro hle
-      have ha1 : p1 m1 - p1 m2 = 1 := by omega
-      have hdiff1 : p1 m1 - p1 zB = 2 := by omega
+      have ha1 : p1 m1 - p1 m2 = 1 := by lia
+      have hdiff1 : p1 m1 - p1 zB = 2 := by lia
       rw [ha1, hdiff1, Int.mul_one] at hqB1
-      have hp3_00_far : p3 zB - p3 m1 ≥ 2 * (p3 m2 - p3 m1) + 1 := by omega
+      have hp3_00_far : p3 zB - p3 m1 ≥ 2 * (p3 m2 - p3 m1) + 1 := by lia
       by_cases hb0 : p2 m1 - p2 m2 = 0
       · rw [hb0, Int.mul_zero, Int.add_zero] at hqA2 hqB2
         have hp2_02_gt_m1 : p2 y02 ≥ p2 m1 + 1 := by
           apply Classical.byContradiction; intro h
-          have : (p2 m1 - p2 y02) * (p3 m2 - p3 m1) ≥ 0 := Int.mul_nonneg (by omega) (by omega)
-          omega
+          have : (p2 m1 - p2 y02) * (p3 m2 - p3 m1) ≥ 0 := Int.mul_nonneg (by lia) (by lia)
+          lia
         have hp2_00_lt_m1 : p2 zB ≤ p2 m1 - 1 := by
           apply Classical.byContradiction; intro h
-          have : (p2 m1 - p2 zB) * (p3 m2 - p3 m1) ≤ 0 := Int.mul_nonpos_of_nonpos_of_nonneg (by omega) (by omega)
-          omega
+          have : (p2 m1 - p2 zB) * (p3 m2 - p3 m1) ≤ 0 := Int.mul_nonpos_of_nonpos_of_nonneg (by lia) (by lia)
+          lia
         clear hqA1 hqA2 hqB1 hqB2
-        omega
+        lia
       · by_cases hn2 : n.c2 ≥ m2.c2 + 2
         · have := mul_sub_bound (p2 m1 - p2 zB) (p3 m1 - p3 zB) (p3 m2 - p3 m1) (p2 m1 - p2 m2)
-            (by omega) (by omega) (by omega) (by omega)
-          omega
+            (by lia) (by lia) (by lia) (by lia)
+          lia
         · by_cases hn2_eq : n.c2 = m2.c2 + 1
           · have := mul_sub_bound2 (p2 m1 - p2 zB) (p3 m1 - p3 zB) (p3 m2 - p3 m1) (p2 m1 - p2 m2)
-              (by omega) (by omega) (by omega) (by omega)
-            omega
+              (by lia) (by lia) (by lia) (by lia)
+            lia
           · clear hqA1 hqA2 hqB1 hqB2
-            omega
-    have hp2_00_ge : p2 zB ≥ p2 m2 - 1 := by omega
+            lia
+    have hp2_00_ge : p2 zB ≥ p2 m2 - 1 := by lia
     clear hqA1 hqA2 hqB1 hqB2
     exact no2Psum_elim n m1 m2 m2 m2 zB y02 hNo (by simp) (by simp) hzB_mem hy02_mem
-      (by omega) (by omega) (by omega)
+      (by lia) (by lia) (by lia)
   · obtain ⟨hzB_box, hy11_1_lb, _, _, hy11_2, hy11_3⟩ := candYij_eval_11 n m1 m2 zB hm1 hm2 hdp2 hzB
     have hzB_box' : zB.c1 ≤ n.c1 ∧ zB.c2 ≤ n.c2 ∧ zB.c3 ≤ n.c3 := hzB_box
-    have hzB_p1_le_p2 : p1 zB ≤ p2 zB := by simp only [p1, p2]; omega
+    have hzB_p1_le_p2 : p1 zB ≤ p2 zB := by simp only [p1, p2]; lia
     have hzB_mem : zB ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 1 (by simp) (by simp) zB hzB
-    obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by omega) hdp3
+    obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by lia) hdp3
     obtain ⟨_, hy12_1_lb, _, _, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2 hdp3 hy12
     have hy12_mem : y12 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) y12 hy12
     by_cases hp3_11_le_m1 : p3 zB ≤ p3 m1
     · have hp1_11_gt : p1 zB ≥ p1 m1 + 1 := by
         apply Classical.byContradiction; intro hle
-        have hdiff : p3 m1 - p3 zB = 0 := by omega
+        have hdiff : p3 m1 - p3 zB = 0 := by lia
         rw [hdiff, Int.zero_mul, Int.add_zero] at hqB1
-        have : (p1 m1 - p1 zB) * (p3 m2 - p3 m1) ≥ 0 := Int.mul_nonneg (by omega) (by omega)
-        clear hqA1 hqA2 hqB2; omega
-      have hc1 : p3 m2 - p3 m1 = 1 := by omega
-      have hp3_eq : p3 zB = p3 m1 := by omega
+        have : (p1 m1 - p1 zB) * (p3 m2 - p3 m1) ≥ 0 := Int.mul_nonneg (by lia) (by lia)
+        clear hqA1 hqA2 hqB2; lia
+      have hc1 : p3 m2 - p3 m1 = 1 := by lia
+      have hp3_eq : p3 zB = p3 m1 := by lia
       have hp2_02_gt_m1 : p2 y02 ≥ p2 m1 + 1 := by
-        rw [hc1, (by omega : p3 m1 - p3 y02 = 0), Int.zero_mul, Int.add_zero, Int.mul_one] at hqA2
-        clear hqA1 hqB1 hqB2; omega
-      have hp1_12_gt : p1 y12 ≥ p1 m1 + 1 := hy12_1_lb (p1 m1 + 1) (by omega) (by omega)
+        rw [hc1, (by lia : p3 m1 - p3 y02 = 0), Int.zero_mul, Int.add_zero, Int.mul_one] at hqA2
+        clear hqA1 hqB1 hqB2; lia
+      have hp1_12_gt : p1 y12 ≥ p1 m1 + 1 := hy12_1_lb (p1 m1 + 1) (by lia) (by lia)
       clear hqA1 hqA2 hqB1 hqB2
       exact no2Psum_elim n m1 m2 m1 m1 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem
-        (by omega) (by omega) (by omega)
-    · have hp3_11_gt_m1 : p3 zB ≥ p3 m1 + 1 := by omega
+        (by lia) (by lia) (by lia)
+    · have hp3_11_gt_m1 : p3 zB ≥ p3 m1 + 1 := by lia
       by_cases hc1 : p3 m2 - p3 m1 = 1
       · have hp2_02_gt_m1 : p2 y02 ≥ p2 m1 + 1 := by
-          rw [hc1, (by omega : p3 m1 - p3 y02 = 0), Int.zero_mul, Int.add_zero, Int.mul_one] at hqA2
-          clear hqA1 hqB1 hqB2; omega
+          rw [hc1, (by lia : p3 m1 - p3 y02 = 0), Int.zero_mul, Int.add_zero, Int.mul_one] at hqA2
+          clear hqA1 hqB1 hqB2; lia
         by_cases hm2_c2_0 : m2.c2 = 0
         · by_cases hm1_c2_0 : m1.c2 = 0
-          · have hp1m1 : p1 m1 = p2 m1 := by simp only [p1, p2]; omega
-            have hp1m2 : p1 m2 = p2 m2 := by simp only [p1, p2]; omega
-            have hp1_ge : p1 zB ≥ p2 m2 - 1 := hy11_1_lb (p2 m2 - 1) (by omega) (by omega)
-            have hp1_eq : p1 zB = p2 zB := by omega
+          · have hp1m1 : p1 m1 = p2 m1 := by simp only [p1, p2]; lia
+            have hp1m2 : p1 m2 = p2 m2 := by simp only [p1, p2]; lia
+            have hp1_ge : p1 zB ≥ p2 m2 - 1 := hy11_1_lb (p2 m2 - 1) (by lia) (by lia)
+            have hp1_eq : p1 zB = p2 zB := by lia
             rw [hp1m1, hp1m2, hp1_eq] at hqB1
-            clear hqA1 hqA2; omega
-          · have hb_ge2 : p2 m1 - p2 m2 ≥ 2 := by omega
-            have hp1_le : p1 zB ≤ p1 m2 - 1 := by omega
+            clear hqA1 hqA2; lia
+          · have hb_ge2 : p2 m1 - p2 m2 ≥ 2 := by lia
+            have hp1_le : p1 zB ≤ p1 m2 - 1 := by lia
             have hp3_far : p3 zB - p3 m1 ≥ 2 := by
               apply Classical.byContradiction; intro hle
-              have h3 : p3 m1 - p3 zB = -1 := by omega
+              have h3 : p3 m1 - p3 zB = -1 := by lia
               rw [hc1, h3, Int.mul_one, Int.neg_mul, Int.one_mul] at hqB1
-              clear hqA1 hqA2 hqB2; omega
+              clear hqA1 hqA2 hqB2; lia
             have hmul : (p3 m1 - p3 zB) * (p2 m1 - p2 m2) ≤ (-2) * (p2 m1 - p2 m2) :=
-              Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-            rw [hc1, Int.mul_one, (by omega : p2 m1 - p2 zB = (p2 m1 - p2 m2) + 1)] at hqB2
-            clear hqA1 hqA2 hqB1; omega
-        · have hp1_11_m2 : p1 zB ≥ p1 m2 := hy11_1_lb (p1 m2) (by omega) (by omega)
+              Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
+            rw [hc1, Int.mul_one, (by lia : p2 m1 - p2 zB = (p2 m1 - p2 m2) + 1)] at hqB2
+            clear hqA1 hqA2 hqB1; lia
+        · have hp1_11_m2 : p1 zB ≥ p1 m2 := hy11_1_lb (p1 m2) (by lia) (by lia)
           by_cases hp3_11_gt : p3 zB ≥ p3 m2 + 1
           · clear hqA1 hqA2 hqB1 hqB2
             exact no2Psum_elim n m1 m2 m2 m2 zB y02 hNo (by simp) (by simp) hzB_mem hy02_mem
-              (by omega) (by omega) (by omega)
-          · have h3 : p3 m1 - p3 zB = -1 := by omega
+              (by lia) (by lia) (by lia)
+          · have h3 : p3 m1 - p3 zB = -1 := by lia
             rw [hc1, h3, Int.mul_one, Int.neg_mul, Int.one_mul] at hqB1
-            have hp1_11_gt_m2 : p1 zB ≥ p1 m2 + 1 := by clear hqA1 hqA2 hqB2; omega
+            have hp1_11_gt_m2 : p1 zB ≥ p1 m2 + 1 := by clear hqA1 hqA2 hqB2; lia
             clear hqA1 hqA2 hqB1 hqB2
             exact no2Psum_elim n m1 m2 m1 m2 zB y02 hNo (by simp) (by simp) hzB_mem hy02_mem
-              (by omega) (by omega) (by omega)
+              (by lia) (by lia) (by lia)
       · have ha1 : p1 m1 - p1 m2 = 1 := by rcases hc_or_a with h | h; exact absurd h hc1; exact h
         by_cases hgt : p3 zB ≥ p3 m2 + 1
         · by_cases hp1_11_m2 : p1 zB ≥ p1 m2
           · clear hqA1 hqA2 hqB1 hqB2
-            exact no2Psum_elim n m1 m2 m2 m2 zB y02 hNo (by simp) (by simp) hzB_mem hy02_mem (by omega) (by omega) (by omega)
+            exact no2Psum_elim n m1 m2 m2 m2 zB y02 hNo (by simp) (by simp) hzB_mem hy02_mem (by lia) (by lia) (by lia)
           · have hm2_c2_0 : m2.c2 = 0 := by
               apply Classical.byContradiction; intro hne
-              exact hp1_11_m2 (hy11_1_lb (p1 m2) (by omega) (by omega))
+              exact hp1_11_m2 (hy11_1_lb (p1 m2) (by lia) (by lia))
             by_cases hm1_c2_0 : m1.c2 = 0
-            · have hp1m1 : p1 m1 = p2 m1 := by simp only [p1, p2]; omega
-              have hp1m2 : p1 m2 = p2 m2 := by simp only [p1, p2]; omega
-              have hp1_ge : p1 zB ≥ p2 m2 - 1 := hy11_1_lb (p2 m2 - 1) (by omega) (by omega)
-              have hp1_eq : p1 zB = p2 zB := by omega
+            · have hp1m1 : p1 m1 = p2 m1 := by simp only [p1, p2]; lia
+              have hp1m2 : p1 m2 = p2 m2 := by simp only [p1, p2]; lia
+              have hp1_ge : p1 zB ≥ p2 m2 - 1 := hy11_1_lb (p2 m2 - 1) (by lia) (by lia)
+              have hp1_eq : p1 zB = p2 zB := by lia
               rw [hp1m1, hp1m2, hp1_eq] at hqB1
-              clear hqA1 hqA2; omega
-            · have hp1_12_m1 : p1 y12 ≥ p1 m1 := hy12_1_lb (p1 m1) (by omega) (by omega)
+              clear hqA1 hqA2; lia
+            · have hp1_12_m1 : p1 y12 ≥ p1 m1 := hy12_1_lb (p1 m1) (by lia) (by lia)
               clear hqA1 hqA2 hqB1 hqB2
-              exact no2Psum_elim n m1 m2 m1 m2 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem (by omega) (by omega) (by omega)
-        · have hz_le : p3 zB ≤ p3 m2 := by omega
+              exact no2Psum_elim n m1 m2 m1 m2 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem (by lia) (by lia) (by lia)
+        · have hz_le : p3 zB ≤ p3 m2 := by lia
           have hp1_11_ge : p1 zB ≥ p1 m1 := by
             apply Classical.byContradiction; intro hlt
             have h1 : (p1 m1 - p1 zB) * (p3 m2 - p3 m1) ≥ 1 * (p3 m2 - p3 m1) :=
-              Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+              Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
             rw [Int.one_mul] at h1
             rw [ha1, Int.mul_one] at hqB1
-            clear hqA1 hqA2 hqB2; omega
-          have hm1_c2_ge : m1.c2 ≥ 1 := by omega
-          have hp1_12_m1 : p1 y12 ≥ p1 m1 := hy12_1_lb (p1 m1) (by omega) (by omega)
+            clear hqA1 hqA2 hqB2; lia
+          have hm1_c2_ge : m1.c2 ≥ 1 := by lia
+          have hp1_12_m1 : p1 y12 ≥ p1 m1 := hy12_1_lb (p1 m1) (by lia) (by lia)
           clear hqA1 hqA2 hqB1 hqB2
-          exact no2Psum_elim n m1 m2 m1 m2 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem (by omega) (by omega) (by omega)
+          exact no2Psum_elim n m1 m2 m1 m2 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem (by lia) (by lia) (by lia)
   · obtain ⟨_, hy12_1_lb, _, _, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 zB hm1 hm2 hdp2 hdp3 hzB
     have hzB_mem : zB ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) zB hzB
     rcases hc_or_a with hc1 | ha1
-    · rw [hc1, (by omega : p3 m1 - p3 zB = 0), Int.zero_mul, Int.add_zero, Int.mul_one] at hqB1
-      rw [hc1, (by omega : p3 m1 - p3 y02 = 0), Int.zero_mul, Int.add_zero, Int.mul_one] at hqA2
+    · rw [hc1, (by lia : p3 m1 - p3 zB = 0), Int.zero_mul, Int.add_zero, Int.mul_one] at hqB1
+      rw [hc1, (by lia : p3 m1 - p3 y02 = 0), Int.zero_mul, Int.add_zero, Int.mul_one] at hqA2
       clear hqA1 hqB2
-      exact no2Psum_elim n m1 m2 m1 m1 y02 zB hNo (by simp) (by simp) hy02_mem hzB_mem (by omega) (by omega) (by omega)
+      exact no2Psum_elim n m1 m2 m1 m1 y02 zB hNo (by simp) (by simp) hy02_mem hzB_mem (by lia) (by lia) (by lia)
     · have hp1_12_ge : p1 zB ≥ p1 m1 := by
         apply Classical.byContradiction; intro hlt
         have h1 : (p1 m1 - p1 zB) * (p3 m2 - p3 m1) ≥ 1 * (p3 m2 - p3 m1) :=
-          Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+          Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
         rw [Int.one_mul] at h1
-        rw [ha1, Int.mul_one] at hqB1; omega
+        rw [ha1, Int.mul_one] at hqB1; lia
       by_cases hc_ge2 : p3 m2 - p3 m1 ≥ 2
       · clear hqA1 hqA2 hqB1 hqB2
-        exact no2Psum_elim n m1 m2 m1 m2 y02 zB hNo (by simp) (by simp) hy02_mem hzB_mem (by omega) (by omega) (by omega)
-      · have hc1 : p3 m2 - p3 m1 = 1 := by omega
-        rw [hc1, (by omega : p3 m1 - p3 y02 = 0), Int.zero_mul, Int.add_zero, Int.mul_one] at hqA2
-        rw [hc1, (by omega : p3 m1 - p3 zB = 0), Int.zero_mul, Int.add_zero, Int.mul_one] at hqB1
+        exact no2Psum_elim n m1 m2 m1 m2 y02 zB hNo (by simp) (by simp) hy02_mem hzB_mem (by lia) (by lia) (by lia)
+      · have hc1 : p3 m2 - p3 m1 = 1 := by lia
+        rw [hc1, (by lia : p3 m1 - p3 y02 = 0), Int.zero_mul, Int.add_zero, Int.mul_one] at hqA2
+        rw [hc1, (by lia : p3 m1 - p3 zB = 0), Int.zero_mul, Int.add_zero, Int.mul_one] at hqB1
         clear hqA1 hqB2
-        exact no2Psum_elim n m1 m2 m1 m1 y02 zB hNo (by simp) (by simp) hy02_mem hzB_mem (by omega) (by omega) (by omega)
+        exact no2Psum_elim n m1 m2 m1 m1 y02 zB hNo (by simp) (by simp) hy02_mem hzB_mem (by lia) (by lia) (by lia)
 
 private def case2a_pair_22_imposs (n m1 m2 y22 zB : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -8607,40 +8625,40 @@ private def case2a_pairs_02_22_c1 (n m1 m2 y02 y22 : Vec3) (hv : ValidT3R2 n m1 
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
-  obtain ⟨_, hy02_1, hy02_2_lb, hy02_2_le1, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) (by omega) hy02
-  obtain ⟨hy22_box, _, hy22_1_le1, _, _, _, hy22_2_le3, hy22_3⟩ := candYij_eval_22 n m1 m2 y22 hm1 (by omega) hy22
+  obtain ⟨_, hy02_1, hy02_2_lb, hy02_2_le1, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) (by lia) hy02
+  obtain ⟨hy22_box, _, hy22_1_le1, _, _, _, hy22_2_le3, hy22_3⟩ := candYij_eval_22 n m1 m2 y22 hm1 (by lia) hy22
   have hy22_box' : y22.c1 ≤ n.c1 ∧ y22.c2 ≤ n.c2 ∧ y22.c3 ≤ n.c3 := hy22_box
   have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
   have hy22_mem : y22 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 2 2 (by simp) (by simp) y22 hy22
   have hp2_02_gt : p2 y02 ≥ p2 m1 + 1 := by
-    rw [hc1, (by omega : p3 m1 - p3 y02 = 0), Int.zero_mul, Int.add_zero, Int.mul_one] at hqA2
-    clear hqB1 hqB2; omega
+    rw [hc1, (by lia : p3 m1 - p3 y02 = 0), Int.zero_mul, Int.add_zero, Int.mul_one] at hqA2
+    clear hqB1 hqB2; lia
   have hp1_22_gt : p1 y22 ≥ p1 m1 + (p1 m1 - p1 m2) + 1 := by
-    rw [hc1, (by omega : p3 m1 - p3 y22 = 1), Int.mul_one, Int.one_mul] at hqB1
-    clear hqA2 hqB2; omega
+    rw [hc1, (by lia : p3 m1 - p3 y22 = 1), Int.mul_one, Int.one_mul] at hqB1
+    clear hqA2 hqB2; lia
   have hp2_22_lt : p2 y22 ≤ p2 m1 + (p2 m1 - p2 m2) - 1 := by
-    rw [hc1, (by omega : p3 m1 - p3 y22 = 1), Int.mul_one, Int.one_mul] at hqB2
-    clear hqA2 hqB1; omega
+    rw [hc1, (by lia : p3 m1 - p3 y22 = 1), Int.mul_one, Int.one_mul] at hqB2
+    clear hqA2 hqB1; lia
   clear hqA2 hqB1 hqB2
-  obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by omega) (by omega)
-  obtain ⟨_, hy12_1_lb, hy12_1_le1, hy12_1_le2, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2 (by omega) hy12
+  obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by lia) (by lia)
+  obtain ⟨_, hy12_1_lb, hy12_1_le1, hy12_1_le2, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2 (by lia) hy12
   have hy12_mem : y12 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) y12 hy12
   have hp1_12_le : p1 y12 ≤ p1 m1 := by
     apply Classical.byContradiction; intro hgt
-    exact no2Psum_elim n m1 m2 m1 m1 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem (by omega) (by omega) (by omega)
+    exact no2Psum_elim n m1 m2 m1 m1 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem (by lia) (by lia) (by lia)
   have hm1_c2_le1 : m1.c2 ≤ 1 := by
     apply Classical.byContradiction; intro hge2
-    have := hy12_1_lb (p1 m1 + 1) (by omega) (by omega)
-    omega
-  have hp1_22_le_p2 : p1 y22 ≤ p2 y22 := by simp only [p1, p2]; omega
-  have hm1_c2_1 : m1.c2 = 1 := by omega
-  have hm2_c2_0 : m2.c2 = 0 := by omega
-  have hp1_22_eq : p1 y22 = p1 m1 + (p1 m1 - p1 m2) + 1 := by omega
-  have hp2_22_eq : p2 y22 = p2 m1 + (p2 m1 - p2 m2) - 1 := by omega
-  have hn2_ge3 : n.c2 ≥ 3 := by omega
+    have := hy12_1_lb (p1 m1 + 1) (by lia) (by lia)
+    lia
+  have hp1_22_le_p2 : p1 y22 ≤ p2 y22 := by simp only [p1, p2]; lia
+  have hm1_c2_1 : m1.c2 = 1 := by lia
+  have hm2_c2_0 : m2.c2 = 0 := by lia
+  have hp1_22_eq : p1 y22 = p1 m1 + (p1 m1 - p1 m2) + 1 := by lia
+  have hp2_22_eq : p2 y22 = p2 m1 + (p2 m1 - p2 m2) - 1 := by lia
+  have hn2_ge3 : n.c2 ≥ 3 := by lia
   have hp1_12_eq : p1 y12 = p1 m1 := by
-    have := hy12_1_lb (p1 m1) (by omega) (by omega)
-    omega
+    have := hy12_1_lb (p1 m1) (by lia) (by lia)
+    lia
   let D := basisDiffs n m1 m2 S
   let filt := D.filter (fun d => decide (¬ (d.1 = 0 ∧ d.2.2 = 0 ∧ d.2.1 > 0)))
   rcases feas_2d_pos_nonneg_or_obs (filt.map (fun d => (d.1, d.2.2))) with
@@ -8658,49 +8676,49 @@ private def case2a_pairs_02_22_c1 (n m1 m2 y02 y22 : Vec3) (hv : ValidT3R2 n m1 
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hm
     simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hpS
     rcases hpS with rfl | rfl | rfl | rfl | rfl
-    · obtain ⟨_, hz1, _, _⟩ := candYij_eval_00 n m1 m2 z hm1 hm2 (by omega) hz
-      rcases hm with rfl | rfl <;> omega
+    · obtain ⟨_, hz1, _, _⟩ := candYij_eval_00 n m1 m2 z hm1 hm2 (by lia) hz
+      rcases hm with rfl | rfl <;> lia
     · obtain ⟨hz_box, _, _, _, hz2, _⟩ := candYij_eval_11 n m1 m2 z hm1 hm2 hdp2 hz
-      have : p1 z ≤ p2 z := by simp only [p1, p2]; omega
-      rcases hm with rfl | rfl <;> omega
+      have : p1 z ≤ p2 z := by simp only [p1, p2]; lia
+      rcases hm with rfl | rfl <;> lia
     · rw [hy22] at hz; rcases Option.some.inj hz with rfl
-      rcases hm with rfl | rfl <;> omega
+      rcases hm with rfl | rfl <;> lia
     · rw [hy02] at hz; rcases Option.some.inj hz with rfl
-      rcases hm with rfl | rfl <;> omega
+      rcases hm with rfl | rfl <;> lia
     · rw [hy12] at hz; rcases Option.some.inj hz with rfl
       rcases hm with rfl | rfl
-      · apply hd_filt; refine ⟨by omega, by omega, by omega⟩
-      · omega
+      · apply hd_filt; refine ⟨by lia, by lia, by lia⟩
+      · lia
   · exfalso
     rcases List.mem_map.mp hqB_mem with ⟨dB, hdB_f, rfl⟩
     rcases (mem_basisDiffs n m1 m2 S dB).mp (List.mem_filter.mp hdB_f).1 with ⟨mB, hmB, pB, hpB, zB, hzB, rfl⟩
     dsimp only at hqB1 hqB2
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hmB
     simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hpB
-    have hp3_zB : p3 zB ≥ p3 m1 + 1 := by clear hcross0 qA hqA_mem hqA1 hqA2; rcases hmB with rfl | rfl <;> omega
+    have hp3_zB : p3 zB ≥ p3 m1 + 1 := by clear hcross0 qA hqA_mem hqA1 hqA2; rcases hmB with rfl | rfl <;> lia
     have hp1_m2_ge1 : p1 m2 ≥ 1 := by
       rcases hpB with rfl | rfl | rfl | rfl | rfl
-      · obtain ⟨hzB_box, hzB1, _, _⟩ := candYij_eval_00 n m1 m2 zB hm1 hm2 (by omega) hzB
-        have : (0 : Int) ≤ p1 zB := by simp only [p1]; omega
-        omega
+      · obtain ⟨hzB_box, hzB1, _, _⟩ := candYij_eval_00 n m1 m2 zB hm1 hm2 (by lia) hzB
+        have : (0 : Int) ≤ p1 zB := by simp only [p1]; lia
+        lia
       · obtain ⟨hzB_box, _, _, _, hzB2, _⟩ := candYij_eval_11 n m1 m2 zB hm1 hm2 hdp2 hzB
-        have : (0 : Int) ≤ p2 zB := by simp only [p2]; omega
-        omega
-      · rw [hy22] at hzB; rcases Option.some.inj hzB with rfl; omega
-      · rw [hy02] at hzB; rcases Option.some.inj hzB with rfl; omega
-      · rw [hy12] at hzB; rcases Option.some.inj hzB with rfl; omega
-    obtain ⟨y00, hy00⟩ := candYij_isSome_00 n m1 m2 hv (by omega) hp1_m2_ge1
-    obtain ⟨_, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by omega) hy00
+        have : (0 : Int) ≤ p2 zB := by simp only [p2]; lia
+        lia
+      · rw [hy22] at hzB; rcases Option.some.inj hzB with rfl; lia
+      · rw [hy02] at hzB; rcases Option.some.inj hzB with rfl; lia
+      · rw [hy12] at hzB; rcases Option.some.inj hzB with rfl; lia
+    obtain ⟨y00, hy00⟩ := candYij_isSome_00 n m1 m2 hv (by lia) hp1_m2_ge1
+    obtain ⟨_, hy00_1, hy00_2, hy00_3⟩ := candYij_eval_00 n m1 m2 y00 hm1 hm2 (by lia) hy00
     have hy00_mem : y00 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 0 (by simp) (by simp) y00 hy00
     have hp3_00_gt : p3 y00 ≥ p3 m1 + 1 := by
       rcases hpB with rfl | rfl | rfl | rfl | rfl
-      · obtain ⟨_, hzB1, hzB2, hzB3⟩ := candYij_eval_00 n m1 m2 zB hm1 hm2 (by omega) hzB; omega
-      · obtain ⟨_, _, _, _, hzB2, hzB3⟩ := candYij_eval_11 n m1 m2 zB hm1 hm2 hdp2 hzB; omega
-      · rw [hy22] at hzB; rcases Option.some.inj hzB with rfl; omega
-      · rw [hy02] at hzB; rcases Option.some.inj hzB with rfl; omega
-      · rw [hy12] at hzB; rcases Option.some.inj hzB with rfl; omega
+      · obtain ⟨_, hzB1, hzB2, hzB3⟩ := candYij_eval_00 n m1 m2 zB hm1 hm2 (by lia) hzB; lia
+      · obtain ⟨_, _, _, _, hzB2, hzB3⟩ := candYij_eval_11 n m1 m2 zB hm1 hm2 hdp2 hzB; lia
+      · rw [hy22] at hzB; rcases Option.some.inj hzB with rfl; lia
+      · rw [hy02] at hzB; rcases Option.some.inj hzB with rfl; lia
+      · rw [hy12] at hzB; rcases Option.some.inj hzB with rfl; lia
     exact no2Psum_elim n m1 m2 m1 m1 y00 y22 hNo (by simp) (by simp) hy00_mem hy22_mem
-      (by omega) (by omega) (by omega)
+      (by lia) (by lia) (by lia)
 
 private def case2a_pairs_02_22 (n m1 m2 y02 y22 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -8721,49 +8739,49 @@ private def case2a_pairs_02_22 (n m1 m2 y02 y22 : Vec3) (hv : ValidT3R2 n m1 m2)
     have hm2 : InBox n m2 := hv.2.2.2.2.1
     have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
     have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
-    obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+    obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
     obtain ⟨_, _, _, _, _, _, _, hy22_3⟩ := candYij_eval_22 n m1 m2 y22 hm1 hdp3 hy22
     have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
     have ha1 : p1 m1 - p1 m2 = 1 := by
       apply Classical.byContradiction; intro hnot
       have hmul : (p3 m2 - p3 m1 - 1) * (p1 m1 - p1 m2) ≥ (p3 m2 - p3 m1 - 1) * 2 :=
-        Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
-      have hdiff1 : p1 m1 - p1 y02 = 1 := by omega
-      have hdiff3 : p3 m1 - p3 y02 = -(p3 m2 - p3 m1 - 1) := by omega
+        Int.mul_le_mul_of_nonneg_left (by lia) (by lia)
+      have hdiff1 : p1 m1 - p1 y02 = 1 := by lia
+      have hdiff3 : p3 m1 - p3 y02 = -(p3 m2 - p3 m1 - 1) := by lia
       rw [hdiff1, hdiff3, Int.one_mul, Int.neg_mul] at hqA1
-      clear hqA2 hqB1 hqB2; omega
+      clear hqA2 hqB1 hqB2; lia
     have hp2_02_gt : p2 y02 ≥ p2 m2 + 1 := by
       apply Classical.byContradiction; intro hle
       have h1 : (p2 m1 - p2 y02) * (p3 m2 - p3 m1) ≥ (p2 m1 - p2 m2) * (p3 m2 - p3 m1) :=
-        Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+        Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
       have h2 : (p3 m1 - p3 y02) * (p2 m1 - p2 m2) ≥ (-(p3 m2 - p3 m1 - 1)) * (p2 m1 - p2 m2) :=
-        Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+        Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
       rw [Int.mul_comm (p2 m1 - p2 m2) (p3 m2 - p3 m1)] at h1
       rw [Int.neg_mul] at h2
       have h3 : (p3 m2 - p3 m1 - 1) * (p2 m1 - p2 m2) =
           (p3 m2 - p3 m1) * (p2 m1 - p2 m2) - (p2 m1 - p2 m2) := by rw [Int.sub_mul, Int.one_mul]
-      clear hqA1 hqB1 hqB2; omega
+      clear hqA1 hqB1 hqB2; lia
     have hm1_c2_ge1 : m1.c2 ≥ 1 := by
       apply Classical.byContradiction; intro h0
-      have hb_le1 : p2 m1 - p2 m2 ≤ 1 := by omega
+      have hb_le1 : p2 m1 - p2 m2 ≤ 1 := by lia
       have hp1_22_gt : p1 y22 ≥ p1 m1 + 1 := by
         apply Classical.byContradiction; intro hle
-        have : (p1 m1 - p1 y22) * (p3 m2 - p3 m1) ≥ 0 := Int.mul_nonneg (by omega) (by omega)
-        rw [ha1, (by omega : p3 m1 - p3 y22 = 1), Int.mul_one] at hqB1
-        clear hqA1 hqA2 hqB2; omega
-      have hp2_22_gt : p2 y22 ≥ p2 m1 + 1 := by simp only [p1, p2] at hp1_22_gt ⊢; omega
+        have : (p1 m1 - p1 y22) * (p3 m2 - p3 m1) ≥ 0 := Int.mul_nonneg (by lia) (by lia)
+        rw [ha1, (by lia : p3 m1 - p3 y22 = 1), Int.mul_one] at hqB1
+        clear hqA1 hqA2 hqB2; lia
+      have hp2_22_gt : p2 y22 ≥ p2 m1 + 1 := by simp only [p1, p2] at hp1_22_gt ⊢; lia
       have hnonpos : (p2 m1 - p2 y22) * (p3 m2 - p3 m1) ≤ (-1) * (p3 m2 - p3 m1) :=
-        Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+        Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
       rw [Int.neg_mul, Int.one_mul] at hnonpos
-      rw [(by omega : p3 m1 - p3 y22 = 1), Int.one_mul] at hqB2
-      clear hqA1 hqA2 hqB1; omega
-    obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by omega) hdp3
+      rw [(by lia : p3 m1 - p3 y22 = 1), Int.one_mul] at hqB2
+      clear hqA1 hqA2 hqB1; lia
+    obtain ⟨y12, hy12⟩ := candYij_isSome_12 n m1 m2 hv (by lia) hdp3
     obtain ⟨_, hy12_1_lb, _, _, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2 hdp3 hy12
     have hy12_mem : y12 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) y12 hy12
     have hm1_box : m1.c1 ≤ n.c1 := hm1.1
-    have hp1_12_ge : p1 y12 ≥ p1 m1 := hy12_1_lb (p1 m1) (by omega) (by omega)
+    have hp1_12_ge : p1 y12 ≥ p1 m1 := hy12_1_lb (p1 m1) (by lia) (by lia)
     clear hqA1 hqA2 hqB1 hqB2
-    exact no2Psum_elim n m1 m2 m1 m2 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem (by omega) (by omega) (by omega)
+    exact no2Psum_elim n m1 m2 m1 m2 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem (by lia) (by lia) (by lia)
 
 private def case2a_pairs_22_12_c1 (n m1 m2 y22 y12 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hc1 : p3 m2 - p3 m1 = 1)
@@ -8783,31 +8801,31 @@ private def case2a_pairs_22_12_c1 (n m1 m2 y22 y12 : Vec3) (hv : ValidT3R2 n m1 
   have hm2_box : m2.c1 ≤ n.c1 ∧ m2.c2 ≤ n.c2 ∧ m2.c3 ≤ n.c3 := hm2
   have hp_m1 : p1 m1 = (m1.c1 : Int) ∧ p2 m1 = (m1.c1 : Int) + m1.c2 ∧ p3 m1 = (m1.c1 : Int) + m1.c2 + m1.c3 := ⟨rfl, rfl, rfl⟩
   have hp_m2 : p1 m2 = (m2.c1 : Int) ∧ p2 m2 = (m2.c1 : Int) + m2.c2 ∧ p3 m2 = (m2.c1 : Int) + m2.c2 + m2.c3 := ⟨rfl, rfl, rfl⟩
-  obtain ⟨hy22_box, _, _, _, _, _, _, hy22_3⟩ := candYij_eval_22 n m1 m2 y22 hm1 (by omega) hy22
-  obtain ⟨hy12_box, _, _, _, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2 (by omega) hy12
+  obtain ⟨hy22_box, _, _, _, _, _, _, hy22_3⟩ := candYij_eval_22 n m1 m2 y22 hm1 (by lia) hy22
+  obtain ⟨hy12_box, _, _, _, hy12_2, hy12_3⟩ := candYij_eval_12 n m1 m2 y12 hm1 hm2 hdp2 (by lia) hy12
   have hy22_box' : y22.c1 ≤ n.c1 ∧ y22.c2 ≤ n.c2 ∧ y22.c3 ≤ n.c3 := hy22_box
   have hy12_box' : y12.c1 ≤ n.c1 ∧ y12.c2 ≤ n.c2 ∧ y12.c3 ≤ n.c3 := hy12_box
   have hy22_mem : y22 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 2 2 (by simp) (by simp) y22 hy22
   have hy12_mem : y12 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 2 (by simp) (by simp) y12 hy12
   have hp1_12_gt : p1 y12 ≥ p1 m1 + 1 := by
-    rw [hc1, (by omega : p3 m1 - p3 y12 = 0), Int.zero_mul, Int.add_zero, Int.mul_one] at hqB1
-    clear hqA1 hqA2; omega
+    rw [hc1, (by lia : p3 m1 - p3 y12 = 0), Int.zero_mul, Int.add_zero, Int.mul_one] at hqB1
+    clear hqA1 hqA2; lia
   have hp1_22_ub : p1 y22 ≤ p1 m1 + (p1 m1 - p1 m2) - 1 := by
-    rw [hc1, (by omega : p3 m1 - p3 y22 = 1), Int.mul_one, Int.one_mul] at hqA1
-    clear hqA2 hqB1; omega
+    rw [hc1, (by lia : p3 m1 - p3 y22 = 1), Int.mul_one, Int.one_mul] at hqA1
+    clear hqA2 hqB1; lia
   have hp2_22_lb : p2 y22 ≥ p2 m1 + (p2 m1 - p2 m2) + 1 := by
-    rw [hc1, (by omega : p3 m1 - p3 y22 = 1), Int.mul_one, Int.one_mul] at hqA2
-    clear hqA1 hqB1; omega
+    rw [hc1, (by lia : p3 m1 - p3 y22 = 1), Int.mul_one, Int.one_mul] at hqA2
+    clear hqA1 hqB1; lia
   clear hqA1 hqA2 hqB1
   have hp3_m1_ge : p3 m1 ≥ p2 m1 + 2 := by
-    have : p2 y22 ≤ p3 y22 := by simp only [p2, p3]; omega
-    omega
-  obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by omega) (by omega)
-  obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) (by omega) hy02
+    have : p2 y22 ≤ p3 y22 := by simp only [p2, p3]; lia
+    lia
+  obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by lia) (by lia)
+  obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) (by lia) hy02
   have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
   have hno_02 : p2 y02 ≥ p2 m1 + 1 → False := fun h =>
-    no2Psum_elim n m1 m2 m1 m1 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem (by omega) (by omega) (by omega)
-  have hy22_c2 : p2 y22 - p1 y22 ≤ (n.c2 : Int) := by simp only [p1, p2]; omega
+    no2Psum_elim n m1 m2 m1 m1 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem (by lia) (by lia) (by lia)
+  have hy22_c2 : p2 y22 - p1 y22 ≤ (n.c2 : Int) := by simp only [p1, p2]; lia
   let D := basisDiffs n m1 m2 S
   let filt := D.filter (fun d => decide (¬ (d.2.1 = 0 ∧ d.2.2 = 0 ∧ d.1 > 0)))
   rcases feas_2d_pos_nonneg_or_obs (filt.map (fun d => (d.2.1, d.2.2))) with
@@ -8825,53 +8843,53 @@ private def case2a_pairs_22_12_c1 (n m1 m2 y22 y12 : Vec3) (hv : ValidT3R2 n m1 
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hm
     simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hpS
     rcases hpS with rfl | rfl | rfl | rfl | rfl
-    · obtain ⟨_, hz1, hz2, _⟩ := candYij_eval_00 n m1 m2 z hm1 hm2 (by omega) hz
-      have hn2_ge : n.c2 ≥ m2.c2 + 1 := by rcases hm with rfl | rfl <;> omega
-      have hn2_ge_m1 : n.c2 ≥ m1.c2 + 2 := by omega
-      exact hno_02 (hy02_2_lb (p2 m1 + 1) (by omega) (by omega))
+    · obtain ⟨_, hz1, hz2, _⟩ := candYij_eval_00 n m1 m2 z hm1 hm2 (by lia) hz
+      have hn2_ge : n.c2 ≥ m2.c2 + 1 := by rcases hm with rfl | rfl <;> lia
+      have hn2_ge_m1 : n.c2 ≥ m1.c2 + 2 := by lia
+      exact hno_02 (hy02_2_lb (p2 m1 + 1) (by lia) (by lia))
     · obtain ⟨_, _, _, _, hz2, _⟩ := candYij_eval_11 n m1 m2 z hm1 hm2 hdp2 hz
-      rcases hm with rfl | rfl <;> omega
+      rcases hm with rfl | rfl <;> lia
     · rw [hy22] at hz; rcases Option.some.inj hz with rfl
-      rcases hm with rfl | rfl <;> omega
+      rcases hm with rfl | rfl <;> lia
     · rw [hy02] at hz; rcases Option.some.inj hz with rfl
       rcases hm with hm_eq | hm_eq
       · rw [hm_eq] at hq1 hq2 hd_filt
         by_cases hgt : p2 y02 ≥ p2 m1 + 1
         · exact hno_02 hgt
-        · apply hd_filt; refine ⟨by omega, by omega, by omega⟩
-      · rw [hm_eq] at hq1 hq2; omega
+        · apply hd_filt; refine ⟨by lia, by lia, by lia⟩
+      · rw [hm_eq] at hq1 hq2; lia
     · rw [hy12] at hz; rcases Option.some.inj hz with rfl
-      rcases hm with rfl | rfl <;> omega
+      rcases hm with rfl | rfl <;> lia
   · exfalso
     rcases List.mem_map.mp hqB_mem with ⟨dB, hdB_f, rfl⟩
     rcases (mem_basisDiffs n m1 m2 S dB).mp (List.mem_filter.mp hdB_f).1 with ⟨mB, hmB, pB, hpB, zB, hzB, rfl⟩
     dsimp only at hqB1 hqB2
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hmB
     simp only [S, List.mem_cons, List.not_mem_nil, or_false] at hpB
-    have hp3_zB : p3 zB ≥ p3 m1 + 1 := by clear hcross0 qA hqA_mem hqA1 hqA2; rcases hmB with rfl | rfl <;> omega
+    have hp3_zB : p3 zB ≥ p3 m1 + 1 := by clear hcross0 qA hqA_mem hqA1 hqA2; rcases hmB with rfl | rfl <;> lia
     by_cases hgt02 : p2 y02 ≥ p2 m1 + 1
     · exact hno_02 hgt02
     · have hn2_le : n.c2 ≤ m1.c2 + 1 := by
         apply Classical.byContradiction; intro hgt
-        exact hgt02 (hy02_2_lb (p2 m1 + 1) (by omega) (by omega))
-      have hm2_c2_eq : m2.c2 = n.c2 ∧ n.c2 = m1.c2 + 1 := by omega
-      have hp1_22_lb : p1 y22 ≥ p1 m1 + (p1 m1 - p1 m2) - 1 := by omega
-      have hp1_12_le_p2 : p1 y12 ≤ p2 y12 := by simp only [p1, p2]; omega
-      have hm1_c2_ge1 : m1.c2 ≥ 1 := by omega
-      have hp2_m2_pos : p2 m2 ≥ 1 := by omega
+        exact hgt02 (hy02_2_lb (p2 m1 + 1) (by lia) (by lia))
+      have hm2_c2_eq : m2.c2 = n.c2 ∧ n.c2 = m1.c2 + 1 := by lia
+      have hp1_22_lb : p1 y22 ≥ p1 m1 + (p1 m1 - p1 m2) - 1 := by lia
+      have hp1_12_le_p2 : p1 y12 ≤ p2 y12 := by simp only [p1, p2]; lia
+      have hm1_c2_ge1 : m1.c2 ≥ 1 := by lia
+      have hp2_m2_pos : p2 m2 ≥ 1 := by lia
       obtain ⟨y11, hy11⟩ := candYij_isSome_11 n m1 m2 hv hdp2 hp2_m2_pos
       obtain ⟨_, hy11_1_lb, _, _, hy11_2, hy11_3⟩ := candYij_eval_11 n m1 m2 y11 hm1 hm2 hdp2 hy11
       have hy11_mem : y11 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 1 1 (by simp) (by simp) y11 hy11
       have hp3_11_gt : p3 y11 ≥ p3 m1 + 1 := by
         rcases hpB with rfl | rfl | rfl | rfl | rfl
-        · obtain ⟨_, _, hzB2, hzB3⟩ := candYij_eval_00 n m1 m2 zB hm1 hm2 (by omega) hzB; omega
+        · obtain ⟨_, _, hzB2, hzB3⟩ := candYij_eval_00 n m1 m2 zB hm1 hm2 (by lia) hzB; lia
         · rw [hy11] at hzB; rcases Option.some.inj hzB with rfl; exact hp3_zB
-        · rw [hy22] at hzB; rcases Option.some.inj hzB with rfl; omega
-        · rw [hy02] at hzB; rcases Option.some.inj hzB with rfl; omega
-        · rw [hy12] at hzB; rcases Option.some.inj hzB with rfl; omega
-      have hp1_11_gt : p1 y11 ≥ p1 m2 + 1 := hy11_1_lb (p1 m2 + 1) (by omega) (by omega)
+        · rw [hy22] at hzB; rcases Option.some.inj hzB with rfl; lia
+        · rw [hy02] at hzB; rcases Option.some.inj hzB with rfl; lia
+        · rw [hy12] at hzB; rcases Option.some.inj hzB with rfl; lia
+      have hp1_11_gt : p1 y11 ≥ p1 m2 + 1 := hy11_1_lb (p1 m2 + 1) (by lia) (by lia)
       exact no2Psum_elim n m1 m2 m1 m1 y11 y22 hNo (by simp) (by simp) hy11_mem hy22_mem
-        (by omega) (by omega) (by omega)
+        (by lia) (by lia) (by lia)
 
 private def case2a_pairs_22_12 (n m1 m2 y22 y12 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp1 : p1 m2 < p1 m1) (hdp2 : p2 m2 ≤ p2 m1) (hdp3 : p3 m1 < p3 m2)
@@ -8900,49 +8918,49 @@ private def case2a_pairs_22_12 (n m1 m2 y22 y12 : Vec3) (hv : ValidT3R2 n m1 m2)
     have hb_le1 : p2 m1 - p2 m2 ≤ 1 := by
       apply Classical.byContradiction; intro hb2
       have hmul : (p3 m2 - p3 m1 - 1) * (p2 m1 - p2 m2) ≥ (p3 m2 - p3 m1 - 1) * 2 :=
-        Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
-      have hdiff2 : p2 m1 - p2 y12 = 1 := by omega
-      have hdiff3 : p3 m1 - p3 y12 = -(p3 m2 - p3 m1 - 1) := by omega
+        Int.mul_le_mul_of_nonneg_left (by lia) (by lia)
+      have hdiff2 : p2 m1 - p2 y12 = 1 := by lia
+      have hdiff3 : p3 m1 - p3 y12 = -(p3 m2 - p3 m1 - 1) := by lia
       rw [hdiff2, hdiff3, Int.one_mul, Int.neg_mul] at hqB2
-      clear hqA1 hqA2 hqB1; omega
+      clear hqA1 hqA2 hqB1; lia
     have hp2_22_gt : p2 y22 ≥ p2 m1 + 1 := by
       apply Classical.byContradiction; intro hle
-      have h1 : (p2 m1 - p2 y22) * (p3 m2 - p3 m1) ≥ 0 := Int.mul_nonneg (by omega) (by omega)
-      have h2 : (p3 m1 - p3 y22) * (p2 m1 - p2 m2) ≥ 0 := Int.mul_nonneg (by omega) (by omega)
-      clear hqA1 hqB1 hqB2; omega
+      have h1 : (p2 m1 - p2 y22) * (p3 m2 - p3 m1) ≥ 0 := Int.mul_nonneg (by lia) (by lia)
+      have h2 : (p3 m1 - p3 y22) * (p2 m1 - p2 m2) ≥ 0 := Int.mul_nonneg (by lia) (by lia)
+      clear hqA1 hqB1 hqB2; lia
     have hp1_12_gt : p1 y12 ≥ p1 m2 + 1 := by
       apply Classical.byContradiction; intro hle
       have h1 : (p1 m1 - p1 y12) * (p3 m2 - p3 m1) ≥ (p1 m1 - p1 m2) * (p3 m2 - p3 m1) :=
-        Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+        Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
       have h2 : (p3 m1 - p3 y12) * (p1 m1 - p1 m2) ≥ (-(p3 m2 - p3 m1 - 1)) * (p1 m1 - p1 m2) :=
-        Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+        Int.mul_le_mul_of_nonneg_right (by lia) (by lia)
       rw [Int.mul_comm (p1 m1 - p1 m2) (p3 m2 - p3 m1)] at h1
       rw [Int.neg_mul] at h2
       have h3 : (p3 m2 - p3 m1 - 1) * (p1 m1 - p1 m2) =
           (p3 m2 - p3 m1) * (p1 m1 - p1 m2) - (p1 m1 - p1 m2) := by rw [Int.sub_mul, Int.one_mul]
-      clear hqA1 hqA2 hqB2; omega
+      clear hqA1 hqA2 hqB2; lia
     clear hqA1 hqA2 hqB1 hqB2
-    obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by omega) hdp3
-    obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by omega) hdp3 hy02
+    obtain ⟨y02, hy02⟩ := candYij_isSome_02 n m1 m2 hv (by lia) hdp3
+    obtain ⟨_, hy02_1, hy02_2_lb, _, _, hy02_3⟩ := candYij_eval_02 n m1 m2 y02 hm1 hm2 (by lia) hdp3 hy02
     have hy02_mem : y02 ∈ candYmax n m1 m2 := candYij_mem_candYmax n m1 m2 0 2 (by simp) (by simp) y02 hy02
     by_cases hp2_02 : p2 y02 ≥ p2 m2 + 1
-    · exact no2Psum_elim n m1 m2 m1 m2 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem (by omega) (by omega) (by omega)
+    · exact no2Psum_elim n m1 m2 m1 m2 y02 y12 hNo (by simp) (by simp) hy02_mem hy12_mem (by lia) (by lia) (by lia)
     · have hp3_m1_ge : p3 m1 ≥ p2 m1 + 2 := by
-        have : p2 y22 ≤ p3 y22 := by simp only [p2, p3]; omega
-        omega
+        have : p2 y22 ≤ p3 y22 := by simp only [p2, p3]; lia
+        lia
       have hn2_le : n.c2 ≤ m2.c2 - (p1 m1 - p1 m2) + 1 := by
         apply Classical.byContradiction; intro hgt
-        exact hp2_02 (hy02_2_lb (p2 m2 + 1) (by omega) (by omega))
-      have hm2_c2_n2 : m2.c2 = n.c2 := by omega
-      have ha1 : p1 m1 - p1 m2 = 1 := by omega
+        exact hp2_02 (hy02_2_lb (p2 m2 + 1) (by lia) (by lia))
+      have hm2_c2_n2 : m2.c2 = n.c2 := by lia
+      have ha1 : p1 m1 - p1 m2 = 1 := by lia
       have hm1_c2_lt : m1.c2 < n.c2 := by
-        rcases hv.2.2.2.2.2.2.2.1 with ⟨_, h1⟩ | ⟨_, h2⟩ <;> omega
-      have hm1_c2_eq : m1.c2 + 1 = n.c2 := by omega
+        rcases hv.2.2.2.2.2.2.2.1 with ⟨_, h1⟩ | ⟨_, h2⟩ <;> lia
+      have hm1_c2_eq : m1.c2 + 1 = n.c2 := by lia
       have hy22_c2 : p2 y22 - p1 y22 ≤ (n.c2 : Int) := by
         have : y22.c2 ≤ n.c2 := hy22_box.2.1
-        simp only [p1, p2]; omega
-      have hp1_22_ge : p1 y22 ≥ p1 m1 := by omega
-      exact no2Psum_elim n m1 m2 m1 m1 y22 y12 hNo (by simp) (by simp) hy22_mem hy12_mem (by omega) (by omega) (by omega)
+        simp only [p1, p2]; lia
+      have hp1_22_ge : p1 y22 ≥ p1 m1 := by lia
+      exact no2Psum_elim n m1 m2 m1 m1 y22 y12 hNo (by simp) (by simp) hy22_mem hy12_mem (by lia) (by lia) (by lia)
   exact case2a_pairs_22_12_c1 n m1 m2 y22 y12 hv hNo hdp1 hdp2 hc1 hdom hy22 hy12 hqA1 hqA2 hqB1
 
 private def case2a_pairs (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs n m1 m2)
@@ -8967,25 +8985,25 @@ private def case2a_pairs (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2Psu
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hpA hpB
   rcases hpA with rfl | rfl | rfl | rfl | rfl
   · rcases hpB with rfl | rfl | rfl | rfl | rfl
-    · rw [hzA] at hzB; cases hzB; exfalso; omega
+    · rw [hzA] at hzB; cases hzB; exfalso; lia
     · exact False.elim (case2a_pair_00_imposs n m1 m2 zA zB hv hNo hdp1 hdp2 hdp3 hzA hqA1 hqA2 (1, 1) (Or.inl rfl) hzB hqB1 hqB2)
     · exact False.elim (case2a_pair_00_imposs n m1 m2 zA zB hv hNo hdp1 hdp2 hdp3 hzA hqA1 hqA2 (2, 2) (Or.inr (Or.inl rfl)) hzB hqB1 hqB2)
-    · exact False.elim (case2a_pB_02_false n m1 m2 zB hv hNo hdp1 hdp2 hdp3 hzB (by omega))
+    · exact False.elim (case2a_pB_02_false n m1 m2 zB hv hNo hdp1 hdp2 hdp3 hzB (by lia))
     · exact False.elim (case2a_pair_00_imposs n m1 m2 zA zB hv hNo hdp1 hdp2 hdp3 hzA hqA1 hqA2 (1, 2) (Or.inr (Or.inr rfl)) hzB hqB1 hqB2)
-  · exact False.elim (case2a_single_11_false n m1 m2 zA hv hNo hdp1 hdp2 hdp3 hzA (by omega))
+  · exact False.elim (case2a_single_11_false n m1 m2 zA hv hNo hdp1 hdp2 hdp3 hzA (by lia))
   · rcases hpB with rfl | rfl | rfl | rfl | rfl
     · exact False.elim (case2a_pair_22_imposs n m1 m2 zA zB hv hNo hdp1 hdp2 hdp3 hzA hqA1 hqA2 (0, 0) (Or.inl rfl) hzB hqB1 hqB2 hcross)
     · exact False.elim (case2a_pair_22_imposs n m1 m2 zA zB hv hNo hdp1 hdp2 hdp3 hzA hqA1 hqA2 (1, 1) (Or.inr rfl) hzB hqB1 hqB2 hcross)
-    · rw [hzA] at hzB; cases hzB; exfalso; omega
-    · exact False.elim (case2a_pB_02_false n m1 m2 zB hv hNo hdp1 hdp2 hdp3 hzB (by omega))
+    · rw [hzA] at hzB; cases hzB; exfalso; lia
+    · exact False.elim (case2a_pB_02_false n m1 m2 zB hv hNo hdp1 hdp2 hdp3 hzB (by lia))
     · exact case2a_pairs_22_12 n m1 m2 zA zB hv hNo hdp1 hdp2 hdp3 hdom hzA hzB hqA1 hqA2 hqB1 hqB2
   · rcases hpB with rfl | rfl | rfl | rfl | rfl
     · exact False.elim (case2a_pair_02_imposs n m1 m2 zA zB hv hNo hdp1 hdp2 hdp3 hzA hqA1 hqA2 (0, 0) (Or.inl rfl) hzB hqB1 hqB2)
     · exact False.elim (case2a_pair_02_imposs n m1 m2 zA zB hv hNo hdp1 hdp2 hdp3 hzA hqA1 hqA2 (1, 1) (Or.inr (Or.inl rfl)) hzB hqB1 hqB2)
     · exact case2a_pairs_02_22 n m1 m2 zA zB hv hNo hdp1 hdp2 hdp3 hdom hzA hzB hqA1 hqA2 hqB1 hqB2
-    · rw [hzA] at hzB; cases hzB; exfalso; omega
+    · rw [hzA] at hzB; cases hzB; exfalso; lia
     · exact False.elim (case2a_pair_02_imposs n m1 m2 zA zB hv hNo hdp1 hdp2 hdp3 hzA hqA1 hqA2 (1, 2) (Or.inr (Or.inr rfl)) hzB hqB1 hqB2)
-  · exact False.elim (case2a_pA_12_false n m1 m2 zA hv hNo hdp1 hdp2 hdp3 hzA (by omega))
+  · exact False.elim (case2a_pA_12_false n m1 m2 zA hv hNo hdp1 hdp2 hdp3 hzA (by lia))
 
 private def case2a_classification (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
     (hNo : No2PsumObs n m1 m2) (hdp2 : p2 m2 ≤ p2 m1) (hdp3 : p3 m1 < p3 m2) :
@@ -8993,14 +9011,14 @@ private def case2a_classification (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
   by_cases hp1_eq : p1 m1 = p1 m2
   · have hdp2_lt : p2 m2 < p2 m1 := by
       have hp12 : p1N m1 > p1N m2 ∨ (p1N m1 = p1N m2 ∧ p2N m1 > p2N m2) := hv.2.2.2.2.2.2.2.2.2
-      simp only [p1, p2, p1N, p2N] at hp1_eq hdp2 hp12 ⊢; omega
+      simp only [p1, p2, p1N, p2N] at hp1_eq hdp2 hp12 ⊢; lia
     exact Or.inl (case2a_branchA n m1 m2 hv hNo hp1_eq hdp2_lt hdp3)
   · have hdp1 : p1 m2 < p1 m1 := by
       have : p1N m1 ≥ p1N m2 := by
         rcases hv.2.2.2.2.2.2.2.2.2 with h | ⟨h, _⟩
         · exact Nat.le_of_lt h
         · exact Nat.le_of_eq h.symm
-      simp only [p1, p1N] at hp1_eq this ⊢; omega
+      simp only [p1, p1N] at hp1_eq this ⊢; lia
     let S : List (Nat × Nat) := [(0, 0), (1, 1), (2, 2), (0, 2), (1, 2)]
     have hdom := basis_case2a_dom n m1 m2 hv hdp2
     let D := basisDiffs n m1 m2 S
@@ -9055,17 +9073,17 @@ theorem classification_2TR (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2)
     (vectorTradeRobust2_iff_no2PsumObs n m1 m2 hv.2.2.2.1 hv.2.2.2.2.1).mp
       ((playerTradeRobust_iff_vectorTradeRobust n m1 m2 ⟨hv.1, hv.2.1, hv.2.2.1⟩ 2).mp h2)
   by_cases hdp2 : p2 m2 > p2 m1
-  · have htri : p3 m2 < p3 m1 ∨ p3 m2 = p3 m1 ∨ p3 m2 > p3 m1 := by omega
+  · have htri : p3 m2 < p3 m1 ∨ p3 m2 = p3 m1 ∨ p3 m2 > p3 m1 := by lia
     rcases htri with hlt | heq | hgt
     · exact Or.inl (case2c_weighted n m1 m2 hv hNo hdp2 hlt)
     · exact Or.inl (case2b_weighted n m1 m2 hv hNo hdp2 heq)
     · exact Or.inl (case1_weighted n m1 m2 hv hNo hdp2 hgt)
-  · have hdp2_le : p2 m2 ≤ p2 m1 := by omega
+  · have hdp2_le : p2 m2 ≤ p2 m1 := by lia
     have hdp3 : p3 m1 < p3 m2 := by
       have hp12 : p1N m1 > p1N m2 ∨ (p1N m1 = p1N m2 ∧ p2N m1 > p2N m2) := hv.2.2.2.2.2.2.2.2.2
       have hnot : ¬ ShiftLe m2 m1 := hv.2.2.2.2.2.2.1
       simp only [ShiftLe, p1N, p2N, p3N, p2, p3] at hnot hp12 hdp2_le ⊢
-      omega
+      lia
     exact case2a_classification n m1 m2 hv hNo hdp2_le hdp3
 
 theorem conjecture_8_4_part1 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) :
@@ -9073,7 +9091,7 @@ theorem conjecture_8_4_part1 (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) :
   constructor
   · exact weighted_implies_playerTradeRobust n m1 m2 hv 3
   · intro h3
-    have h2 : PlayerTradeRobust n m1 m2 2 := playerTradeRobust_mono n m1 m2 (by omega) h3
+    have h2 : PlayerTradeRobust n m1 m2 2 := playerTradeRobust_mono n m1 m2 (by lia) h3
     rcases classification_2TR n m1 m2 hv h2 with hw | hf1 | hf2
     · exact hw
     · exact absurd h3 (family1_not_3TR n m1 m2 hf1)
