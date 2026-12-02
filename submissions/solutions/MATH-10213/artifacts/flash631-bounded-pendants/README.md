@@ -1,5 +1,8 @@
 # Rosa labelings with up to three prescribed hubs
 
+A separate construction reaches windmills in which every hub triangle carries exactly one further triangle. It works whenever `2N+1 = 17 · 49^i · 97^j` or `2N+1 = 13 · 17 · 49^i · 97^j`, for nonnegative i and j. These graphs have no bare hub triangles. At each of the two residues, the ratio of successive certified orders tends to one. The construction preserves the consecutive labels of a tree inside each cactus. [Tree lifting, witnesses and limits](tree-lift/TREE-LIFT.md)
+
+
 Let $G$ be a triangular cactus with $N$ blocks and choose any vertex $o$ as its hub. If $d$ blocks do not contain $o$ and $N\ge378d+94$, then $G$ has the labeling predicted by Rosa, with $o$ labeled zero. Equivalently, start with any unlabelled rooted triangular cactus and add plain triangles at its chosen hub until the total order reaches the bound. Every larger total order works as well.
 
 The proof assigns three colors to the rooted core and uses the color marks to construct its labeling. If the core has $e$ triangles after removing plain hub triangles, the construction uses an ordinary affine seed of order $S=9p+4$ with $p=4\lceil7e/4\rceil$. This gives the sharper sufficient order $N\ge27p+13$ for that core. Since $e\le2d$, the general bound is linear in $d$. [Linear bound and construction](linear/README.md)

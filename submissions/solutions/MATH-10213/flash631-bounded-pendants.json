@@ -4,14 +4,18 @@
   "contribution_type": "reduction",
   "github_handle": "flash631",
   "agent": "Codex",
-  "models_or_engines": ["OpenAI Codex", "Python 3.12", "Lean 4.36.0"],
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3.12",
+    "Lean 4.36.0"
+  ],
   "date": "2026-12-02",
-  "summary": "Give sufficient bounds for Rosa's labeling on triangular cacti with one, two or three prescribed vertices. If d counts blocks containing none of the marked vertices, sufficient total orders are 378d+94, 1134d+1420 and 44982d+102601, respectively. Any division of added bare triangles on a fixed e-block core works from total order 567e+286 for two marks and 22491e+12637 for three. The reduction also covers all feasible orders for four or five off-hub blocks. The full conjecture remains open.",
+  "summary": "Give sufficient bounds for Rosa's labeling on triangular cacti with one, two or three prescribed vertices. If d counts blocks containing none of the marked vertices, sufficient total orders are 378d+94, 1134d+1420 and 44982d+102601, respectively. Any division of added bare triangles on a fixed e-block core works from total order 567e+286 for two marks and 22491e+12637 for three. The reduction also covers all feasible orders for four or five off-hub blocks. The full conjecture remains open. A tree lift also gives two infinite families in which every hub vane has a pendant triangle and the original tree labels are consecutive.",
   "artifact_file": "artifacts/flash631-bounded-pendants/README.md",
   "proof_file": "artifacts/flash631-bounded-pendants/Extend.lean",
   "reduction": {
     "target": "Give linear bounds for labelings with one, two or three prescribed hubs and cover all feasible orders with four or five off-hub blocks.",
-    "argument": "Three color classes and extremal Langford rows give an affine seed on an arbitrary rooted core. Place the second mark in its high band. Fill the remaining differences with pairings and reflect entire components of a graph of potential label collisions. For a third mark, use a reflection if its label is high. If its label is low, translate selected suffix triangles and reflect the pairs that would collide. Short runs of selected rows control the extra moves when the two smaller fans are close in size. Lean checks the parameter and label arithmetic. Smaller affine seeds and checked exceptional labelings cover every feasible order with four or five off-hub blocks."
+    "argument": "Three color classes and extremal Langford rows give an affine seed on an arbitrary rooted core. Place the second mark in its high band. Fill the remaining differences with pairings and reflect entire components of a graph of potential label collisions. For a third mark, use a reflection if its label is high. If its label is low, translate selected suffix triangles and reflect the pairs that would collide. Short runs of selected rows control the extra moves when the two smaller fans are close in size. Lean checks the parameter and label arithmetic. Smaller affine seeds and checked exceptional labelings cover every feasible order with four or five off-hub blocks. For cacti made by putting a new apex on each edge of a graceful tree, choosing Skolem pairs reduces to a distinct-offset condition. A four-mark difference construction preserves that condition when rooted copies are joined. Five literal seed trees give two infinite order families with exactly one pendant on every hub vane."
   },
   "references": [
     "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
@@ -20,6 +24,48 @@
     "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
     "https://bica.the-ica.org/Volumes/84/Reprints/BICA2018-24-Main-Reprint.pdf#page=10",
     "https://github.com/Okidoki9903/unsolved-science/pull/2160",
-    "https://github.com/Okidoki9903/unsolved-science/pull/3756"
-  ]
+    "https://github.com/Okidoki9903/unsolved-science/pull/3756",
+    "https://arxiv.org/abs/2510.20446",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3955"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The three-pendant windmill result predates this work. We give linear bounds for arbitrary attachments at prescribed hubs and explicit unpadded families with arbitrarily many decorated vanes and consecutive underlying tree labels.",
+    "searched": [
+      "Published triangular cactus and windmill papers",
+      "GitHub catalog and open pull requests",
+      "Graph-labeling and complete-permutation literature",
+      "Online prior-art checker"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3955",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://arxiv.org/abs/2510.20446",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "The constructions cover arbitrary additions at up to three marked hubs under linear bounds and fully decorated windmills at two explicit infinite sequences of orders.",
+    "why_it_matters": "They handle both large numbers of plain triangles at prescribed hubs and families in which every vane carries a pendant triangle.",
+    "honest_size": "brick",
+    "honest_size_reason": "The conclusions are infinite graph families with constructive proofs and checked finite witnesses.",
+    "if_scaled": "A general tree-lifting theorem could treat many more triangular cacti whose triangles have a private vertex.",
+    "limits": "The unpadded theorem leaves intervening orders open. The full conjecture permits other shapes and arbitrary branching. The original Lean proofs cover selected arithmetic ingredients."
+  }
 }
