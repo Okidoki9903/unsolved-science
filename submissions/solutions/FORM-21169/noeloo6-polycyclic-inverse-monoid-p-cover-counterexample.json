@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21169",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Refutes Open Problem 2 of Mahmoudi-Renshaw (2008) / Qiao-Wei (2014, Bull. Korean Math. Soc. 51(4):1015-1022) on (P)-covers of cyclic acts over infinite inverse monoids by proving that the polycyclic inverse monoid P_2 admits an infinite family of cyclic right acts having no Condition (P)-cover.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-polycyclic-inverse-monoid-p-cover-counterexample/README.md",
+  "proof_file": "artifacts/noeloo6-polycyclic-inverse-monoid-p-cover-counterexample/PolycyclicInverseMonoidPCover.lean",
+  "paper": "artifacts/noeloo6-polycyclic-inverse-monoid-p-cover-counterexample/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21169/polycyclic-inverse-monoid-p-cover-counterexample"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Refutes Open Problem 2 of Mahmoudi-Renshaw (2008) and Qiao-Wei (2014) by proving that the polycyclic inverse monoid P_2 admits an infinite family of cyclic right acts having no Condition (P)-cover.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "Qiao & Wei 2014 Bull. Korean Math. Soc. 51(4):1015-1022",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Disproves a 2008 semigroup open problem by showing the polycyclic inverse monoid P_2 has infinitely many cyclic right acts with no Condition (P)-cover.",
+    "why_it_matters": "Answers a published question in semigroup homological classification and shows that inverse monoids need not possess (P)-covers for all cyclic acts.",
+    "honest_size": "wall",
+    "honest_size_reason": "Gives a complete negative answer to Open Problem 2 of Mahmoudi-Renshaw (2008) / Qiao-Wei (2014) in Lean 4.",
+    "if_scaled": "If applied to other inverse monoids, this obstruction test could help classify exactly which monoids have (P)-covers for all cyclic acts.",
+    "limits": "Gives a counterexample family over P_2 rather than a full classification of all inverse monoids; external peer review is pending."
+  }
+}
