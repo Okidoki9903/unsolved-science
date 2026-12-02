@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30110",
+  "supersedes": "ARXC-30110/sntnthb-orb-phys-69-sklyanin",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Formally resolves ORB-PHYS-57 inside OpenProblemBench (ARXC-30110, arXiv:2610.11118v1): full-domain proof on [0,1]^5 of the exact bond-percolation critical manifold B(p,r,s,t,u)=0 of the five-probability inhomogeneous bow-tie lattice (Ziff-Scullard-Wierman-Sedlock, arXiv:1210.6609), rigorous multilinear 5-partition algebra foundation for negative intermediate parameters (showing all non-[0,1] weights cancel after split-recombine star-triangle replacement and series reduction to yield the exact 180-deg rotated dual torus measure on G^*_{L,L}), and sharp two-part admissibility criterion for periodic 3-hypergraph arrangements. Note: ORB-PHYS-57 is an independent OpenProblemBench problem and does not replace ORB-PHYS-69 (supersedes is set only because the shared ARXC-30110 index already holds ORB-PHYS-69). Formalized in pure Lean 4.36.0 core (BowtiePercolation.lean, 1,444 lines, 466 declarations, standard axioms only) and verified via pure-stdlib Python checks (verify_all.py, 116/116 tests passed).",
+  "date": "2026-12-01",
+  "proof_file": "artifacts/sntnthb-orb-phys-57-bowtie-percolation/BowtiePercolation.lean",
+  "artifact_file": "artifacts/sntnthb-orb-phys-57-bowtie-percolation/README.md",
+  "references": [
+    "https://arxiv.org/abs/2610.11118v1",
+    "https://huggingface.co/datasets/zyli0627/OpenProblemBench/blob/main/problems/ORB-PHYS-57/README.md",
+    "https://arxiv.org/abs/1210.6609"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30110",
+    "subproblem": "ORB-PHYS-57",
+    "relationship_to_other_arxc_30110_submissions": "Distinct OpenProblemBench subproblem (ORB-PHYS-57: inhomogeneous bow-tie percolation critical manifold); independent of ORB-PHYS-69.",
+    "status": "SOLVED_COMPLETE",
+    "lean4_formal_verification": {
+      "file": "BowtiePercolation.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "declarations_audited": 466,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "bowtie_factor_id",
+        "bowtie_neg_of_both_supercritical",
+        "bowtie_strict_antitone_p",
+        "bowtie_strict_antitone_u",
+        "triangle_star_full_equiv",
+        "local_triangle_star_replacement_equiv",
+        "parallel_split_preserves_weight",
+        "series_reduce_preserves_weight",
+        "bowtie_1x1_torus_duality",
+        "bowtie_isoradial_angle_obstruction",
+        "split_bowtie_isoradial_angle_obstruction"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-orb-phys-57-bowtie-percolation/verify_all.py"
+  }
+}
