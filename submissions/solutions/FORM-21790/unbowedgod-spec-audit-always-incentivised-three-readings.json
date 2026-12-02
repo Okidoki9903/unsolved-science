@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21790",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "summary": "Spec audit of FORM-21790 (Dhillon, Kotsialou, McBurney, Riley, CAGE working paper 416). The entry states no question, and the open questions in the paper are programmatic. The sharpest one asks for a permissionless voting protocol whose nodes are 'always incentivised' to record only valid votes. A Lean file proves that three natural readings give three different elementary answers: trivially yes, impossible for every protocol, trivially yes. No open problem is claimed solved.",
+  "proof_file": "artifacts/unbowedgod-always-incentivised-three-readings/VotingAudit.lean",
+  "spec_issue": {
+    "loophole": "The statement is generic boilerplate and the OpenAlex link carries no text. The paper's open questions include how many stakeholders give acceptable decentralisation, what cost is acceptable for acceptable trust, who the stakeholders should be, how to incentivise block creators and discourage collusion, whether liquid democracy would improve direct democracy, and the design of 'energy efficient consensus protocols for permissionless blockchain voting system where nodes (are always incentivised to) create and validate blocks that contain only the valid votes cast'. None fixes an equilibrium notion, a payoff for changing the result, or an acceptance threshold, yet the verification field asks for a formal proof. For the last question, with n nodes, threshold k and an arbitrary transfer rule, Lean proves: (1) under unilateral deviations and k >= 2, the protocol that pays nothing makes honesty an equilibrium for every outside value (reading1_trivial); (2) under coalition deviations and every outside value, no protocol works, whatever its energy use (reading2_impossible, the observation the paper takes from Budish); (3) under coalition deviations with a bounded outside value, a forfeitable deposit of that size works (reading3_trivial). readings_disagree exhibits one two-node instance where they differ. The decentralisation question reduces to dividing the stake by the corruption cost once those numbers are given (stakeholders_needed). Any of these could be filed as a solution.",
+    "proposed_fix": "Name one question and fix: (1) the node set and entry rule (permissionless with Sybil identities, or permissioned); (2) the action space, including censorship, withholding and bribery by a third party, not only invalid votes; (3) what is publicly detectable, and whether stake can be withdrawn before detection; (4) the solution concept (for example coalition-proof up to size t, or bribery-resistant with budget V) and the bound on the outside value; (5) the objective, such as the minimum total deposit plus running cost for given n, t, V, with a named baseline protocol. Ask for a protocol meeting the bound or a matching lower bound. State that the three readings in the attached file and the Budish value bound do not count. Link the working paper's text in the entry, and note that it was revised in August 2020 as 'Voting over a distributed ledger: An interdisciplinary perspective'. This audit quotes that revision; the June 2019 version with the catalog title was not available to us. Move the questions on acceptable trust, stakeholders and liquid democracy to a non-formal tier."
+  },
+  "references": [
+    "https://openalex.org/W2970953323",
+    "https://EconPapers.repec.org/RePEc:cge:wacage:416",
+    "https://warwick.ac.uk/fac/soc/economics/research/centres/cage/manage/publications/416-2019_dhillon.pdf"
+  ]
+}
