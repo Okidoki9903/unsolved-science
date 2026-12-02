@@ -1,13 +1,322 @@
 {
-  "baseCommit": "a66ee2c4d945696ada339673668dad681c23bb72",
+  "baseCommit": "5d8adfdde82a9f1019a5f98b9da88d2eb8be5d93",
   "logicalProcessors": 1,
   "evidenceSource": "Git-index file bytes",
-  "relativeLinksChecked": 15,
+  "relativeLinksChecked": 24,
   "python": {
     "version": "3.12.14",
     "command": "python -I -B check.py",
-    "elapsedSeconds": 3.623721,
+    "elapsedSeconds": 14.872494,
     "result": {
+      "pure/check.py": {
+        "verifiedOrders": 2051,
+        "verifiedTriangles": 2104326,
+        "checkedPublishedPairFamilies": 4,
+        "smallOrderPairs": {
+          "1": [
+            [
+              1,
+              2
+            ]
+          ],
+          "2": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "3": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "4": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "5": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "6": [
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              11,
+              13
+            ]
+          ],
+          "7": [
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              10,
+              12
+            ]
+          ],
+          "8": [
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              12
+            ],
+            [
+              8,
+              16
+            ],
+            [
+              9,
+              15
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              11,
+              13
+            ]
+          ],
+          "9": [
+            [
+              1,
+              9
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              14
+            ],
+            [
+              10,
+              13
+            ],
+            [
+              11,
+              18
+            ],
+            [
+              12,
+              17
+            ],
+            [
+              15,
+              16
+            ]
+          ],
+          "10": [
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              13
+            ],
+            [
+              9,
+              14
+            ],
+            [
+              15,
+              21
+            ],
+            [
+              16,
+              19
+            ],
+            [
+              17,
+              18
+            ]
+          ],
+          "14": [
+            [
+              1,
+              15
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              8,
+              21
+            ],
+            [
+              16,
+              27
+            ],
+            [
+              17,
+              24
+            ],
+            [
+              18,
+              23
+            ],
+            [
+              19,
+              22
+            ],
+            [
+              20,
+              29
+            ],
+            [
+              25,
+              26
+            ]
+          ]
+        },
+        "rejectedControls": [
+          "disconnected",
+          "forbidden vertex"
+        ]
+      },
       "check_zero_three.py": {
         "ordinary": {
           "distinctTypesByOrder": {
@@ -141,26 +450,31 @@
   "lean": {
     "toolchain": "leanprover/lean4:v4.36.0",
     "command": "python -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10213/artifacts/flash631-nested-caterpillars/NestedBounds.lean",
-    "elapsedSeconds": 7.338267,
+    "elapsedSeconds": 7.662682,
     "compiled": true,
     "kernelRechecked": true,
-    "declarations": 11,
+    "declarations": 19,
     "notes": [
       "inert-export kernel recheck passed (leanchecker)",
-      "axiom audit passed on 11 declarations: only propext, Classical.choice, Quot.sound"
+      "axiom audit passed on 19 declarations: only propext, Classical.choice, Quot.sound"
     ]
   },
   "sha256": {
     "NEAR2.md": "738c7d45eda840946ce762c50a2d7af10f2ce876d6b1fed27abe3fa572fe5fce",
-    "NestedBounds.lean": "79617133ff9df2b5c0f20b41423569efd5cfd72ee63c50e4c8d8ae5ee50c7259",
+    "NestedBounds.lean": "66bdde4c4c3c6c8aae7796c3e5dd8b8a374d1256c9cd1a1c38613d58a6ed5578",
     "ONE.md": "7c5d8eeb385e71c65e1ab6b1224ec43874e6dd3dd71c1d1b4362c20115001bd7",
-    "README.md": "559a106e4b418fe933d864927cc57fc9680950889365f3297f2bca034b0bb57f",
+    "README.md": "01da4b3967387c510959e43c31e1819d603c87c24786b0c0aaaaecde7f4f95e9",
     "ZERO-THREE.md": "e9b5b368a1c1ee3f1adadb8718209121e2dad83adf8157715f322c8a277dc747",
-    "check.py": "3827c198f0d71d03cad1abd6f71741a5dea8e65f5772f2035a5bf2e57363ef32",
+    "check.py": "72510f896355e3429db22094c81a46321ee10c2a444dc5423e94c7354a7e87a3",
     "check_one.py": "1f398ac2bf33e6e5778a21fef27a49589498a8721bd63ad93532edd247f4d45e",
     "check_zero_three.py": "94e69db2cb1201a0d327f93f8969583c29212d1a62d9e71512b0d5b900c07f28",
     "near2.py": "9d72c7a23a372c34ba143db278a62c39afca4a05f80998e2dd043ac9f482bd0b",
+    "pure/ONE.md": "89c24e772c01718225621add32ba8e3ec28874cdb851366301a5d77a0cf8ee4d",
+    "pure/THREE.md": "2b7abbd25da0b83306d1d5b09611e2d5e1db55e7b608b51b5cd8d253302ed651",
+    "pure/TWO.md": "6c0f9a39d7c8544384b4c5d86a070965bf5c9f011ccc78e521c4b811f18a2ff7",
+    "pure/ZERO.md": "5788859ff34341c5d12e9608eb96a867242e2f870cc6c6a15449da198cf6d384",
+    "pure/check.py": "db064c8404e0d6170667d427731641dbbc0f9761be5950f3bcd4081e692cd56a",
     "small.json": "e7e13e40439203e81ddc63ff0583d06f62e865c6b48d283f66b3414ee8e1d6f9",
-    "flash631-nested-caterpillars.json": "9dbab9445c70116402ce1c22f72e553d75e6165621a4651e63c18944bd7399a4"
+    "flash631-nested-caterpillars.json": "796ae84fdb5d96fa41bbb883eadee469e8082df6c2fd3fa0e27592211a214120"
   }
 }

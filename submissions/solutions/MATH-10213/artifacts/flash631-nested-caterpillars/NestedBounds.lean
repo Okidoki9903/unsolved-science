@@ -59,4 +59,37 @@ theorem run_count (runs : List Nat) (cap : Nat)
       have hRest := ih (fun len hMem => hRuns len (by simp [hMem]))
       simpa [Nat.mul_succ, Nat.add_comm] using Nat.add_le_add hFirst hRest
 
+/-- The final attachment for the pure order-4m snake uses the free label
+between the last two late labels and a label in the gap below the right endpoints. -/
+theorem pure_zero_terminal (m precedingGap : Int)
+    (hOrder : 3 ≤ m) (hGap : 5 ≤ precedingGap) :
+    4 * m + 2 < 4 * m + 3 ∧ 4 * m + 3 < 4 * m - 1 + precedingGap ∧
+      9 * m + 1 < 9 * m + 3 ∧ 9 * m + 3 < 10 * m + 1 := by
+  omega
+
+/-- The right labels in the reflected Bang construction lie below
+the least right endpoint for the proved analytic range. -/
+theorem pure_one_right (m e left right gap : Int)
+    (hOrder : 5 ≤ m) (hParityShift : 0 ≤ e ∧ e ≤ 1)
+    (hSum : left + right ≤ 12 * m + 5)
+    (hPlacement : 3 * m + e - 1 ≤ left + gap) :
+    right - gap < 10 * m + 2 + e := by
+  omega
+
+/-- Each right private chosen in row family D for order 4m+2 lies
+strictly inside the gap between the two sets of right endpoints. -/
+theorem pure_two_middle_band (m e i : Int)
+    (hOrder : 7 ≤ m) (hRow : m ≤ i ∧ i ≤ 2 * m - 1) :
+    9 * m + 5 + e < 8 * m + 4 + e + i + i / 2 ∧
+      8 * m + 4 + e + i + i / 2 < 11 * m + 5 + e := by
+  omega
+
+/-- The early label flipped to free the late attachment at order 4s-1
+lands strictly between the two high labels reserved at the end. -/
+theorem pure_three_flipped_right (s i : Int)
+    (hOrder : 3 ≤ s) (hCollision : 2 * i - i / 2 = 2 * s - 2) :
+    9 * s - 2 < 8 * s - 1 + i + i / 2 ∧
+      8 * s - 1 + i + i / 2 < 10 * s - 2 := by
+  omega
+
 end NestedCactus

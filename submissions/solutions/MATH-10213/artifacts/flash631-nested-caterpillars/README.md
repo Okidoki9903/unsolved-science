@@ -1,4 +1,12 @@
-# Exponentially many degree-six triangular cacti at every order
+# Skolem labelings of pure and decorated triangular snakes
+
+Every pure triangular snake has a labeling constructed directly from an ordinary or hooked Skolem pairing. Here a pure snake has $n$ triangles in a block path. Each adjacent pair of triangles shares one vertex, and successive junctions are distinct. The construction gives graceful labelings for $n\equiv0,1\pmod4$ and almost-graceful labelings for $n\equiv2,3\pmod4$. In the latter case the vertex labels omit $3n$ and the edge differences are $[1,3n-1]\cup\{3n+1\}$.
+
+This answers the method question on p. 263 of Alkasasbeh, Dyer and Shalaby’s 2025 paper, interpreted with the necessary residue split. Moulton established existence for pure snakes in 1989. The construction here assigns one Skolem pair directly to every triangle and arranges those triangles into the block path. [Alkasasbeh, Dyer and Shalaby, 2025, p. 263](https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf#page=22) · [Moulton, 1989](https://combinatorialpress.com/ars/vol28/)
+
+For each pair $(p,q)$, the three intended edge lengths are $q-p,n+p,n+q$. Alternating endpoint moves place consecutive blocks along the path. Some residues place an exceptional triangle at a private vertex of an end block. The residue proofs establish exactly which labels are fresh and give direct certificates for the small orders. For example, order one uses pair $(1,2)$, and order two uses pairs $(1,2),(3,5)$ with gaps one and two and omits position four. [Order $4m$](pure/ZERO.md) · [Order $4m+1$](pure/ONE.md) · [Order $4m+2$](pure/TWO.md) · [Order $4m+3$](pure/THREE.md) · [Pure-snake checker](pure/check.py)
+
+## Exponentially many decorated snakes
 
 Let $n=4m+r\ge1$, with $0\le r\le3$. There are at least $2^{\max(0,\,\lfloor(m-1)/2\rfloor-1)}$ pairwise nonisomorphic $n$-triangle cacti with maximum degree at most six and at least $\lceil(n-1)/2\rceil$ cut vertices. When there are cut vertices they induce a path. The graphs have graceful labelings when $r=0,1$ and almost-graceful labelings when $r=2,3$. In the latter case the labels lie in $[0,3n+1]\setminus\{3n\}$, and the edge differences are exactly $[1,3n-1]\cup\{3n+1\}$.
 
@@ -19,12 +27,12 @@ For each run of $\ell$ moves in the same direction, the retained endpoint belong
 
 At interior vertices of the cut path an optional extra triangle attaches at that vertex alone. Either end can also carry an extra triangle beside the usual end triangle. Thus the degree-six family consists of triangular snakes with selected pendant triangles. The move words specify the available pendant patterns.
 
-## Relation to prior work
+## Scope of the decorated families
 
-Moulton proved Rosa’s assertion for triangular snakes. Alkasasbeh’s thesis asks for Skolem-type constructions for both bare snakes and snakes with pendant triangles. This gives a direct Skolem construction for exponentially many decorated snakes at each large order. Rosa’s conjecture for arbitrary triangular cacti remains open. [Moulton, 1989](https://combinatorialpress.com/ars/vol28/) · [Alkasasbeh, 2021, §2.4, p. 56](https://files01.core.ac.uk/download/491343147.pdf#page=69) · [Alkasasbeh, Dyer and Shalaby, 2025, p. 263](https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf#page=22)
+Alkasasbeh’s thesis also asks about triangular snakes with pendant triangles. The binary choices above give the explicit decorated subfamilies covered here. The question for arbitrary decorated snakes and Rosa’s conjecture for arbitrary triangular cacti remain open. [Alkasasbeh, 2021, Chapter 5, Problem 2](https://files01.core.ac.uk/download/491343147.pdf#page=143)
 
 Each triangle here comes directly from one Skolem pair at the target order. The related fan-inflation proposal uses products with smaller labeled cacti and additive caps. [Fan inflation proposal](https://github.com/Okidoki9903/unsolved-science/pull/3783)
 
 ## Replay
 
-Run `python -I -B check.py` from this directory. The Python standard-library checkers reconstruct the exact edge spectra and graph incidences, verify the degree bounds, and compare the type signatures on finite controls. The proofs in the residue notes supply the infinite coverage. The Lean file checks the gap and interval inequalities for the label placements and the bound on the number of moves in terms of the number of runs. The graph and isomorphism arguments are in the written proof. [Checker](check.py) · [Verification record](verification.json) · [Lean arithmetic](NestedBounds.lean)
+Run `python -I -B check.py` from this directory. The standard-library replay checks the pure-snake block incidences, its literal edge labels, and the short gaps and Skolem positions recovered from every triangle. It also checks the decorated constructions and verifies the graph type counts on finite controls. The written residue proofs establish the all-order statements. The Lean file checks the gap and interval inequalities for the label placements, including separation of selected pure-snake labels, and the bound on the number of moves in terms of the number of runs. [Checker](check.py) · [Verification record](verification.json) · [Lean arithmetic](NestedBounds.lean)
