@@ -4,11 +4,11 @@ Let $F_n$ be the fraction of unlabelled triangular cacti with $n$ triangles whos
 
 $$
  F_{4m+1}=1-O(e^{-cm}),\qquad
- F_{4m}=1-O(1/m),\qquad
+ F_{4m}=1-O(1/m),\qquad F_{4m+2}=1-O(1/m),\qquad
  \liminf F_{4m+3}\ge 0.36945546\ldots
 $$
 
-for some $c>0$. The earlier lower limit $35/36$ for orders divisible by four is improved by comparing two pairings on the same word. The new proof gives $\limsup m(1-F_{4m})\le3/(2\pi)$. [Order-$4m$ comparison](ORDINARY-DENSITY-ONE.md) At orders $4m+3$ this note gives a finite binomial count from Hilton's pairing. An independent construction from O'Keefe's pairing raises the guaranteed limiting fraction above 36.9 percent. Two pairings also give a lower limit of $161/162$ at orders $4m+2$. Thus at every sufficiently large order a positive fraction of the entire cut-path class has Rosa's prescribed labeling. The fractions use the uniform distribution on different graph shapes within this class. [Literal checker and finite count](path_density.py) · [O'Keefe construction at residue three](O-THREE-DENSITY.md) · [Residue two](COMBINED-TWO.md)
+for some $c>0$. The earlier lower limit $35/36$ for orders divisible by four is improved by comparing two pairings on the same word. The new proof gives $\limsup m(1-F_{4m})\le3/(2\pi)$. [Order-$4m$ comparison](ORDINARY-DENSITY-ONE.md) At orders $4m+3$ this note gives a finite binomial count from Hilton's pairing. An independent construction from O'Keefe's pairing raises the guaranteed limiting fraction above 36.9 percent. A three-pair exchange in Hilton's table gives $F_{4m+2}\to1$ by comparison with O'Keefe's table, with $\limsup m(1-F_{4m+2})\le75/(8\pi)$. The earlier eight-layout proof gives a separate lower limit strictly greater than $23999/24000$. The fractions use the uniform distribution on different graph shapes within this class. [Literal checker and finite count](path_density.py) · [O'Keefe construction at residue three](O-THREE-DENSITY.md) · [Order-$4m+2$ comparison](DENSITY-ONE-TWO.md) · [Eight-layout proof](SIX-NORMALS-TWO.md)
 
 ## The underlying counting measure
 

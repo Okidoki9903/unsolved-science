@@ -1,5 +1,7 @@
 # Two hooked pairings cover at least 161/162 of the cut-path shapes
 
+A refinement using two layouts for each pairing raises this bound above $23999/24000$. [Refinement and exact quadrature](SIX-NORMALS-TWO.md)
+
 Let Fₙ be the fraction of isomorphism classes of n-triangle cacti whose cut vertices induce a path that have the prescribed Rosa labeling. At n=4m+2,
 
 $$\liminf_{m\to\infty} F_{4m+2}\ \ge\ 161/162.$$
