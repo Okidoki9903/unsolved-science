@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10213",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": ["OpenAI Codex", "Python 3.12", "Lean 4.36.0"],
+  "date": "2026-12-02",
+  "summary": "Start with any K-triangle cactus and specify a vertex. Attach the end of a pure triangular snake at that vertex. For every final n=4m+e with e in {-1,0,1,2} and m>=4096(K+2), the resulting graph has the graceful or almost-graceful labeling required by Rosa. This gives a positive lower limiting fraction of labelable subdivisions of every fixed typed incidence skeleton, even with all segments proportional to n. A separate explicit parameter range covers a family of limiting fraction 1/36 among all three-arm shapes in each residue.",
+  "artifact_file": "artifacts/flash631-three-growing-arms/README.md",
+  "proof_file": "artifacts/flash631-three-growing-arms/ThreeArms.lean",
+  "reduction": {
+    "target": "Terminal-snake extensions of arbitrary rooted triangular cacti and the resulting lower bound on labelable subdivisions of each fixed branching pattern.",
+    "argument": "Use one Skolem or hooked Skolem row per triangle. Withhold one middle row to reach a free interval at the chain end. Place most rows along a snake with alternating endpoints. Even-distance tail omissions preserve the endpoint bounds whatever their order. Place the arbitrary rooted blocks one at a time, preserving existing vertex identities. Each step selects an unused distance in a residue class modulo six. Previous labels rule out fewer distances than are available. Choosing the direction toward the middle of the interval keeps every new label in range at arbitrary depth. Where a unit row remains, protect a route to a terminal block. The written proofs check each of the four banks, all vertex intersections and the complete edge spectrum. A long terminal segment then gives the counting result by independently choosing all other segment lengths."
+  },
+  "novelty": {
+    "class": "special_case",
+    "searched": ["Australasian Journal of Combinatorics", "Alkasasbeh's thesis", "Unsolved Science submissions and open PRs"],
+    "claim_delta": "The cited work treats pure snakes, windmills or finite orders. This constructs labelings for arbitrary rooted cacti extended by a prescribed end-attached snake, with a linear sufficient size bound and a density consequence for each fixed incidence skeleton.",
+    "prior_art": [
+      {"source":"other","ref":"https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf","relation":"related"},
+      {"source":"other","ref":"https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf","relation":"related"},
+      {"source":"other","ref":"https://github.com/Okidoki9903/unsolved-science/pull/3754","relation":"related"},
+      {"source":"other","ref":"https://github.com/Okidoki9903/unsolved-science/pull/3794","relation":"related"}
+    ]
+  },
+  "impact": {
+    "what": "Any rooted triangular cactus can receive a sufficiently long chain of triangles at its chosen vertex and the whole graph then has the required labeling.",
+    "why_it_matters": "The initial graph can branch arbitrarily and need not come with a labeling. The construction covers a positive fraction of the ways of lengthening every fixed pattern of branches.",
+    "honest_size": "brick",
+    "honest_size_reason": "It gives a reusable construction for arbitrary branching cores, with an explicit bound. Rosa's full conjecture stays open.",
+    "if_scaled": "A smaller sufficient length or a construction allowing comparable competing branches could cover more of the remaining graphs.",
+    "limits": "The sufficient chain length is large. The positive fraction depends on the fixed pattern. Lean checks local placement lemmas. Global incidence, inventories and counts use written proofs and separate replay scripts."
+  },
+  "references": [
+    "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+    "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
+    "https://doi.org/10.7146/math.scand.a-10490",
+    "https://doi.org/10.7146/math.scand.a-10624",
+    "https://doi.org/10.61091/ars159-11",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2160",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3754",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3794"
+  ]
+}
