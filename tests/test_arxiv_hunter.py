@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import pathlib
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -222,6 +224,7 @@ class ArxivInvariantHunterTests(unittest.TestCase):
 
         cand = hunter.extract_candidate_with_hf(paper, hf_token="test-token", http_post_json=fake_hf_post)
         self.assertEqual(cand["extraction_mode"], "hf_inference")
+        self.assertEqual(cand["extraction_model"], hunter.DEFAULT_HF_MODEL)
         self.assertEqual(cand["suggested_verifier_plugin"], "physics_quantum")
         self.assertEqual(cand["title"], paper["title"])
         self.assertEqual(cand["authors"], paper["authors"])
@@ -234,6 +237,53 @@ class ArxivInvariantHunterTests(unittest.TestCase):
         fallback = hunter.extract_candidate_with_hf(paper, hf_token="test-token", http_post_json=failing_post)
         self.assertEqual(fallback["extraction_mode"], "offline_heuristic")
         self.assertEqual(hunter.validate_candidate(fallback), [])
+
+    def test_batch_reports_the_extractors_used_after_hf_fallback(self) -> None:
+        first = _entry_xml(
+            "2612.00402",
+            "Sharp Conjecture for Planar Graph Colorings",
+            "We give a tight worst-case bound for list colorings of planar graphs.",
+        )
+        second = _entry_xml(
+            "2612.00403",
+            "Approximation Algorithm for Broadcast Scheduling",
+            "This algorithm handles delay constraints in wireless broadcast schedules.",
+        )
+
+        def fake_post(url, payload, headers, timeout):
+            entry = json.loads(payload["messages"][1]["content"])
+            if payload["model"] != hunter.FALLBACK_HF_MODEL or entry["paper_id"] != "2612.00402":
+                raise TimeoutError("HF API timed out")
+            content = {
+                "claim_or_lemma": "Lemma 2 gives a tight bound for list colorings of planar graphs.",
+                "implicit_invariant": "The bound applies to every planar graph.",
+                "testable_edge_case_hint": "Enumerate small planar graphs with large lists.",
+            }
+            return {"choices": [{"message": {"content": json.dumps(content)}}]}
+
+        for entries, expected_model in (
+            ([], "none"),
+            ([second], "offline-heuristic"),
+            ([first], hunter.FALLBACK_HF_MODEL),
+            ([first, second], "mixed"),
+        ):
+            with self.subTest(model=expected_model), patch.dict(os.environ, {"HF_TOKEN": "test-token"}):
+                batch = hunter.run_hunt(
+                    xml_text=_feed_xml(entries),
+                    now=REF_NOW,
+                    model="test/primary-model",
+                    http_post_json=fake_post,
+                    catalog={},
+                    out_path=None,
+                )
+                self.assertEqual(len(batch["candidates"]), len(entries))
+                self.assertEqual(batch["model"], expected_model)
+                for candidate in batch["candidates"]:
+                    if candidate["paper_id"] == "2612.00402":
+                        self.assertEqual(candidate["extraction_model"], hunter.FALLBACK_HF_MODEL)
+                    else:
+                        self.assertEqual(candidate["extraction_mode"], "offline_heuristic")
+                        self.assertNotIn("extraction_model", candidate)
 
     def test_deduplication_against_catalog_exact_lexical_and_hf_embeddings(self) -> None:
         mini_catalog = {
