@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20573",
+  "contribution_type": "spec_audit",
+  "github_handle": "karahan8353",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "Bound the GDP share hidden by survey nonresponse before scoring a point estimate.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "payload": {
+    "result": "The brief gives no protocol for evaluating absolute shadow output when firms decline to report. A benchmark using one imputed survey total as truth can reverse a ranking without changing any observed input. This audit proposes a selective-nonresponse check for survey-based entries.",
+    "estimand": "For one synthetic accounting period, 100 times total concealed firm value added divided by a fixed, positive official GDP. Firms partition the target output. Every firm is on the frame and has a publicly known nonnegative monetary cap on its concealed value added. Respondent amounts are observed exactly. The denominator is held fixed across completions. These are deliberately favorable identification assumptions.",
+    "method": "Official GDP is 1,000 monetary units. There are 90 firms with cap 1 and 10 with cap 9. Every reporting firm reports one fifth of its cap. Exactly 10 firms do not respond. For each possible size mix of those 10 firms, hold respondent values, cap vector and mask fixed and enumerate the 1,024 endpoint completions. Unreported values can vary continuously between zero and their own caps.",
+    "derivation": "Write R for the sum reported, C for the sum of caps of missing firms and G for official GDP. The feasible shares fill [100 R/G, 100 (R+C)/G]. Setting each missing value to the same fraction of its cap reaches every interior value. For any fixed prediction p the larger of the two endpoint errors is at least half the width by the triangle inequality. The midpoint attains this bound under absolute loss.",
+    "ranking_witness": "When all ten large firms are missing, predictors that fill missing entries with zero and with their caps respectively give shares of 1.8% and 10.8%. Their absolute errors are 0 and 9 percentage points at the lower completion, and 9 and 0 at the upper completion. The visible data are identical across those two completions. In contrast, switching which firms are missing changes the visible mask and the width, even at the same 90% response rate.",
+    "key_numbers": {
+      "cases": [
+        {
+          "missing_large": 0,
+          "missing_small": 10,
+          "respondents": 90,
+          "vertices_checked": 1024,
+          "lower_pct_official_gdp": 3.4,
+          "upper_pct_official_gdp": 4.4,
+          "width_pp": 1.0,
+          "minimax_point_pct_official_gdp": 3.9,
+          "minimax_absolute_error_pp": 0.5
+        },
+        {
+          "missing_large": 1,
+          "missing_small": 9,
+          "respondents": 90,
+          "vertices_checked": 1024,
+          "lower_pct_official_gdp": 3.24,
+          "upper_pct_official_gdp": 5.04,
+          "width_pp": 1.8,
+          "minimax_point_pct_official_gdp": 4.14,
+          "minimax_absolute_error_pp": 0.9
+        },
+        {
+          "missing_large": 2,
+          "missing_small": 8,
+          "respondents": 90,
+          "vertices_checked": 1024,
+          "lower_pct_official_gdp": 3.08,
+          "upper_pct_official_gdp": 5.68,
+          "width_pp": 2.6,
+          "minimax_point_pct_official_gdp": 4.38,
+          "minimax_absolute_error_pp": 1.3
+        },
+        {
+          "missing_large": 3,
+          "missing_small": 7,
+          "respondents": 90,
+          "vertices_checked": 1024,
+          "lower_pct_official_gdp": 2.92,
+          "upper_pct_official_gdp": 6.32,
+          "width_pp": 3.4,
+          "minimax_point_pct_official_gdp": 4.62,
+          "minimax_absolute_error_pp": 1.7
+        },
+        {
+          "missing_large": 4,
+          "missing_small": 6,
+          "respondents": 90,
+          "vertices_checked": 1024,
+          "lower_pct_official_gdp": 2.76,
+          "upper_pct_official_gdp": 6.96,
+          "width_pp": 4.2,
+          "minimax_point_pct_official_gdp": 4.86,
+          "minimax_absolute_error_pp": 2.1
+        },
+        {
+          "missing_large": 5,
+          "missing_small": 5,
+          "respondents": 90,
+          "vertices_checked": 1024,
+          "lower_pct_official_gdp": 2.6,
+          "upper_pct_official_gdp": 7.6,
+          "width_pp": 5.0,
+          "minimax_point_pct_official_gdp": 5.1,
+          "minimax_absolute_error_pp": 2.5
+        },
+        {
+          "missing_large": 6,
+          "missing_small": 4,
+          "respondents": 90,
+          "vertices_checked": 1024,
+          "lower_pct_official_gdp": 2.44,
+          "upper_pct_official_gdp": 8.24,
+          "width_pp": 5.8,
+          "minimax_point_pct_official_gdp": 5.34,
+          "minimax_absolute_error_pp": 2.9
+        },
+        {
+          "missing_large": 7,
+          "missing_small": 3,
+          "respondents": 90,
+          "vertices_checked": 1024,
+          "lower_pct_official_gdp": 2.28,
+          "upper_pct_official_gdp": 8.88,
+          "width_pp": 6.6,
+          "minimax_point_pct_official_gdp": 5.58,
+          "minimax_absolute_error_pp": 3.3
+        },
+        {
+          "missing_large": 8,
+          "missing_small": 2,
+          "respondents": 90,
+          "vertices_checked": 1024,
+          "lower_pct_official_gdp": 2.12,
+          "upper_pct_official_gdp": 9.52,
+          "width_pp": 7.4,
+          "minimax_point_pct_official_gdp": 5.82,
+          "minimax_absolute_error_pp": 3.7
+        },
+        {
+          "missing_large": 9,
+          "missing_small": 1,
+          "respondents": 90,
+          "vertices_checked": 1024,
+          "lower_pct_official_gdp": 1.96,
+          "upper_pct_official_gdp": 10.16,
+          "width_pp": 8.2,
+          "minimax_point_pct_official_gdp": 6.06,
+          "minimax_absolute_error_pp": 4.1
+        },
+        {
+          "missing_large": 10,
+          "missing_small": 0,
+          "respondents": 90,
+          "vertices_checked": 1024,
+          "lower_pct_official_gdp": 1.8,
+          "upper_pct_official_gdp": 10.8,
+          "width_pp": 9.0,
+          "minimax_point_pct_official_gdp": 6.3,
+          "minimax_absolute_error_pp": 4.5
+        }
+      ],
+      "total_vertices_checked": 11264
+    },
+    "proposed_acceptance_test": [
+      "Publish the output definition, frame, GDP denominator, source and vintage of each cap, respondent measurement assumptions and rules for nonresponse before accepting estimates. Maintain separate scores for in-frame output and any extrapolation to firms outside the frame.",
+      "For the bounded survey stress test, supply identical masked inputs for paired endpoint completions. Vary which firms are missing and record the share of total capacity missing. Score a point p by its maximum absolute error across the paired endpoints in percentage points. The public comparator is the interval midpoint. The optimum is exactly half the feasible width. Flag a purported strict improvement with these inputs for a leakage or scoring review.",
+      "If an interval is reported as guaranteed under those assumptions, require that it contain both endpoints for every case. Among intervals passing this coverage test report excess width above the sharp width. Reject missing, unordered or nonfinite predictions. Require one prediction per observed input, made before revealing either completion.",
+      "For a separate empirical accuracy claim, preregister the baseline and loss, preserve the original response masks, and obtain independent validation measurements, for instance a probability follow-up of nonrespondents with known sampling weights and documented residual nonresponse and measurement uncertainty. Keep validation values inaccessible before predictions are fixed. Score only the population and units supported by the validation design."
+    ],
+    "scope": "A synthetic regression fixture for a proposed benchmark. Its support bounds are a standard partial-identification result. These numerical intervals are examples for a finite firm frame. Real firm caps, truthful responses and frame completeness would each need independent justification. Neither a country estimate nor an improvement on an economic baseline is claimed.",
+    "relation_to_existing_submissions": "PR 190 examines disagreement between macro output proxies and employment. PR 1922 includes a MIMIC index calibration witness. This audit holds the estimand, denominator, reporting rule and cap vector fixed and varies the unobserved outcomes for a given response mask.",
+    "references": [
+      "https://doi.org/10.1515/openec-2017-0001",
+      "https://doi.org/10.1016/S0304-4076(97)00077-8",
+      "https://github.com/Okidoki9903/unsolved-science/pull/190",
+      "https://github.com/Okidoki9903/unsolved-science/pull/1922"
+    ],
+    "reproduce": "Run python3 nonresponse_bounds.py from the submitted artifact directory with Python 3.10 or later and its standard library. The deterministic enumeration needs no downloads, fitting or seed. The JSON on stdout should equal key_numbers."
+  },
+  "proof_file": "artifacts/karahan8353-survey-nonresponse-bounds/nonresponse_bounds.py",
+  "spec_issue": {
+    "loophole": "Scoring an absolute GDP share against a single completion of survey nonresponse silently treats an untested imputation as truth. Two completions preserve every visible field and reverse the ranking of candidate estimators.",
+    "proposed_fix": "Require a paired-completion test with a fixed denominator, cap vector, mask and respondent data. Report endpoint coverage and interval width or worst-case absolute point error against the midpoint baseline. Reserve empirical accuracy claims for independent follow-up observations with a documented validation design."
+  },
+  "references": [
+    "https://doi.org/10.1515/openec-2017-0001"
+  ]
+}
