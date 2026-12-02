@@ -315,3 +315,40 @@ theorem thresholdByOffHub (e d : Nat) (he : e ≤ 2*d) :
   omega
 
 end CactusLinear
+
+namespace CactusTwo
+
+/-- The C label in the linear seed has offset strictly above the low labels. -/
+theorem cOffset (p r S D B t : Int)
+    (hw : D ≤ 3*p) (hr : r = 3*p+1) (hs : S = 3*r+1)
+    (hb : B = 4*r+2) (ht : -D ≤ t ∧ t ≤ 2*D) :
+    S < B+t ∧ B+t ≤ 2*S := by omega
+
+/-- Moving to the second hub keeps both outer labels strictly between the seed bands. -/
+theorem reflectedRange (S R n U x : Int) (hu : S < U ∧ U < R)
+    (hx : 1 ≤ x ∧ x ≤ 2*(n-R)) :
+    S < (3*n-2*R+U)-(n+x) ∧ (3*n-2*R+U)-(n+x) < 3*n-2*R := by omega
+
+theorem possibleCollision (R n U x y : Int) :
+    (3*n-2*R+U)-(n+x) = n+y ↔ x+y = n-2*R+U := by omega
+
+theorem sparse (R n U E : Int) (hu : U < R) (he : 2*E ≤ n-2*R+U) :
+    2*E < n-R := by omega
+
+/-- The larger original fan can absorb every fixed padding triangle. -/
+theorem largeFan (n R e a b : Int) (he : 1 ≤ e) (hn : 3*R+1 ≤ n)
+    (h : n = e+a+b) (hle : b ≤ a) (hr : 0 ≤ R) : R-e ≤ a ∧ b ≤ n-R := by omega
+
+theorem residues (S n : Int) (hs : S % 4 = 0) :
+    ((n%4=0 ∨ n%4=1) →
+      (3*S+1)%4=1 ∧ ((n-(3*S+1))%4=3 ∨ (n-(3*S+1))%4=0)) ∧
+    ((n%4=2 ∨ n%4=3) →
+      (3*S+2)%4=2 ∧ ((n-(3*S+2))%4=0 ∨ (n-(3*S+2))%4=1)) := by omega
+
+theorem threshold (e p S R n : Int) (hp : p ≤ 7*e+3) (hs : S=9*p+4)
+    (hr : R ≤ 3*S+2) (hn : 567*e+286 ≤ n) : 3*R+1 ≤ n := by omega
+
+theorem prunedThreshold (e d n : Int) (he : e ≤ 2*d+2)
+    (hn : 1134*d+1420 ≤ n) : 567*e+286 ≤ n := by omega
+
+end CactusTwo
