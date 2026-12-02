@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Python 3 exact enumeration",
+    "binary linear algebra",
+    "C++17 finite-field enumeration"
+  ],
+  "approach": "Test distance growth in label-preserving covers of the eight-qubit Gottesman stabilizer by measuring independent six-local bases and then adding a redundant six-local generator. Enumerate connected double covers and prime cyclic covers on three, five and seven sheets. Analyze one integral voltage assignment at every sheet count.",
+  "reason": "All 48,384 independent six-local bases have exact distance three in every compatible finite cover. A weight-three forest witness also applies to 431,872 additional redundant spanning presentations. Redundancy can increase finite distance. Across all 299,264 distinct six-row weight-six spanning presentations, 84 of the 152,923,904 connected presentation/voltage pairs have distance four and the rest have distance three. On five sheets a redundant presentation gives [[40,11,5]]. One integer voltage assignment produces connected [[8m,2m+1,5]] codes for every integer m >= 5. A fixed five-site logical projects to XIZYIIZI outside the base stabilizer. A finite syndrome certificate and an integer-sheet lifting bound rule out weights through four. The constant distance closes this particular scaling route. The 40-qubit member admits no CSS presentation under local Clifford conjugations and qubit permutations.",
+  "category": "theoretical_barrier",
+  "date": "2026-12-01",
+  "summary": "Independent Gottesman bases stay at distance three. A redundant six-check cyclic family reaches exact distance five at constant rate, then retains distance five at every higher sheet count.",
+  "references": [
+    "https://arxiv.org/abs/quant-ph/9604038",
+    "https://errorcorrectionzoo.org/c/stab_8_3_3"
+  ]
+}
