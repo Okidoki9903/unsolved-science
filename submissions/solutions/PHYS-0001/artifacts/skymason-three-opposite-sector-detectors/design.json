@@ -1,0 +1,41 @@
+{
+  "name": "One opposite-sector detector per physical fault column",
+  "primary": {
+    "periods": [
+      5,
+      6
+    ],
+    "bases": [
+      "X",
+      "Z"
+    ],
+    "physical_p": 0.0015,
+    "rounds": 4,
+    "shots_per_independent_bank": 64,
+    "banks": 2,
+    "test": "two-sided exact paired sign/McNemar per size and basis with Holm over the four comparisons",
+    "endpoint": "at least one wrong bit anywhere in the complete registered logical quotient"
+  },
+  "target_noise_control": {
+    "periods": [
+      5,
+      6
+    ],
+    "bases": [
+      "X",
+      "Z"
+    ],
+    "physical_p": 0.008,
+    "rounds": 4,
+    "shots_per_bank": 16,
+    "banks": 2
+  },
+  "controls": [
+    "baseline native marginal BP with residual terminal correction",
+    "same algorithm and fault columns, priors conditioned on one model-selected opposite-sector detector per column",
+    "identical priors with conditioning bits from the next shot in the same bank, cyclic; column and herald selection uses only physical probabilities; placebo receives no original target readout"
+  ],
+  "algorithm": "Choose a single opposite-sector detector per marginal DEM column maximizing explained Bernoulli variance calculated from the exact joint two-bit law. Use all other detectors and their indexed order in native marginal BP, 15 parallel min-sum iterations, factor 0.75, with the same residual terminal fallback as PR3925. No thresholds or parameters fit to samples. Held-out independent banks; fresh physical samples, both sectors, complete register. An upper noise control is descriptive.",
+  "seed_rule": "base in [501000000, 603000000] + 1000*T + 100*int(basis==Z) + 1 at .0015 or 2 at .008",
+  "design_scope": "Fixed before physical sampling; a period-one 4-shot smoke control may be used strictly for implementation."
+}
