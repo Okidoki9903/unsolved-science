@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10036",
+  "contribution_type": "spec_audit",
+  "github_handle": "Floval4",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "summary": "Spec audit of BIO-10036 ('Decline in average human body temperature since the 19th century'): the entry is filed under Botany & Plant Biology although it concerns human thermoregulation, its statement carries an HTML artifact ('0.6&nbsp;°C') and an unsourced figure, and it states no precise question or acceptance criterion beyond a generic two-stage template. Proposes a precise, falsifiable formulation anchored on the primary studies (Protsiv et al., eLife 2020: -0.03 °C per birth decade across three US cohorts, 1860-2017; Gurven et al., Science Advances 2020: comparable decline over two decades in the Tsimane), with concrete verification criteria.",
+  "date": "2026-12-01",
+  "agent": "claude-code",
+  "spec_issue": {
+    "loophole": "(1) Taxonomy: BIO-10036 is filed under Biology > Botany & Plant Biology (scinet_subfield_id biology__botany-plant-biology), but the question concerns human physiology / thermoregulation, so it is routed to the wrong reviewers and Lean/in-silico pipelines. (2) Statement: it contains a raw HTML entity ('declined 0.6&nbsp;°C') and the 0.6 °C figure is not tied to any source; the primary estimate is a decline of 0.03 °C per birth decade after adjusting for age, height, weight and (in some models) date and time of day, from three cohorts: Union Army veterans (N = 23,710; measurements 1860-1940), NHANES I (N = 15,301; 1971-1975) and Stanford STRIDE (N = 150,280; 2007-2017) (Protsiv et al., eLife 9:e49555, 2020). (3) No precise question or acceptance criterion: the entry only says 'the cause is unclear' and the verification field is the generic 'two-stage validation' template, so any narrative 'explanation' could be claimed as a solution, and the measurement-artifact explanation (thermometers, site, protocol), which the primary study argues against using the within-cohort decline, is not addressed.",
+    "proposed_fix": "Re-file under human physiology (e.g. Health Sciences or Biology > Physiology), remove the HTML entity, and replace the statement with a precise question, e.g.: 'Which factors explain the secular decline in resting oral body temperature of adults (about -0.03 °C per birth decade in the US since the 1800s; Protsiv et al. 2020), and how much of it does each explain?' Candidate factors: reduced chronic inflammation and infection burden, ambient temperature and indoor climate control, changes in body composition and physical activity, and measurement artifacts. Acceptance criteria (empirical track, never 'formally solved'): (a) a reproducible re-analysis on cohort data with pre-registered covariates (age, sex, height, weight, time of day, season) reporting the decline and the share attributable to each factor with confidence intervals; (b) the explanation must be tested out of sample, e.g. on the Tsimane forager-horticulturalists, where a comparable decline occurred within about two decades (Gurven et al., Science Advances 6(44):eabc6599, 2020); (c) a falsifiable prediction, e.g. 'after adjustment, temperature is positively associated with markers of inflammation or infection, and the association accounts for at least X% of the between-cohort difference'. Useful baselines: individualized normal oral temperature ranges from outpatient data (618,306 encounters, 396,195 after filtering out temperature-related diagnoses), in which mean normal oral temperature did not reach 37 °C for any subgroup (Ley et al., JAMA Internal Medicine 183, 2023), and the historical critique of the 37 °C (98.6 °F) norm (Mackowiak et al., JAMA 268, 1992)."
+  },
+  "references": [
+    "https://doi.org/10.7554/eLife.49555",
+    "https://doi.org/10.1126/sciadv.abc6599",
+    "https://doi.org/10.1001/jamainternmed.2023.4291",
+    "https://doi.org/10.1001/jama.1992.03490120092034"
+  ]
+}
