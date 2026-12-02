@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10077",
+  "title": "Nested lifespan variability and held-out peer estimates in the original ten-scanner N2 experiment",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py cache rerun",
+    "expected_runtime_minutes": 1
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 10077,
+  "deterministic_notes": "Primary whole-scanner bootstrap uses seed 10077, within-scanner plate-slot permutations use 10078, and each exploratory weight excludes the test scanner.",
+  "datasets": [
+    {
+      "name": "Stroustrup et al., raw event records from Figure 2",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3865717.1/NIHMS468358-supplement-3.zip",
+      "sha256": "30eb8e7b9a19f172288cb0c1713a0e5ec20b40b95a6e0fa57cf8218d1415d018",
+      "license": "Original author supplement on NCBI. Fetched directly, no raw redistribution."
+    },
+    {
+      "name": "Stroustrup et al., original survival-count workbook",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3865717.1/NIHMS468358-supplement-2.xls",
+      "sha256": "05b639dfac9a8f21513139e2306c3fe8c5c5d671e5e1768b1474900ee6d910d6",
+      "license": "Original author supplement on NCBI. Fetched directly, no raw redistribution."
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "1bac91f23c289d30feef45c2153f5d0dc3d21086edf3c6a1888ae757b6cc5a88"
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "e4078c49d3b1fbf611b483d43c6ac047861c9955af5144d2f40595ab2e21d5d5"
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "a451c4d02ce5a1d56f5492ec21130b878f19a6d497a206ea1c89a5459e1846ac"
+    },
+    {
+      "path": "lifespan-variation.png",
+      "sha256": "5262db96dbd01addc72e4cebc7e8e8d474aa973b45aa9cf0d53f2e31567ff166"
+    },
+    {
+      "path": "peer-means-extension.md",
+      "sha256": "4bdebebac194a1b261926447004994a46518c7f664a048d43d938188d1fc3aa5"
+    },
+    {
+      "path": "peers.py",
+      "sha256": "f42f0e121a63454bf42c54c306c674687949f85df9bae0e12470467ca047ed78"
+    },
+    {
+      "path": "plot.py",
+      "sha256": "858670da977e8cd7eaccbdeddc3c257dea741b52fdd57b115d5fb293c6f944a2"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "fa26bfe52ed4fe92dac4de8f1cd30d520b5f94e06ecc32f4c75513fa496285cf"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "9f77d4504884bb81c81d01222ccc38a7a55c9691910efeaf39bc6ca163d1af0f"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "5ff9f67131b003352ec29e60883bf3cf1c58fd314d4e17c863aa2da4558db009"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "a6a2da2935989200f1b99fa3576880716bcb5b0082eb6715608aaf63ed604360"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "source_worms",
+      "value": 3578,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "observed_ordinary_deaths",
+      "value": 2515,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "plates",
+      "value": 99,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "within_plate_variance_share",
+      "value": 0.9117154842441757,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "between_plates_within_scanner_share",
+      "value": 0.06005749598781246,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "between_scanners_share",
+      "value": 0.02822701976801447,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "scanner_bootstrap_lower",
+      "value": 0.8836932152838409,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "scanner_bootstrap_upper",
+      "value": 0.9410822902578535,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "sixteen_day_KM_within_share",
+      "value": 0.9184417531351234,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "scanner_peer_rmse_days",
+      "value": 2.266397161540824,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "plate_peer_rmse_days",
+      "value": 2.2775782413861574,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "calibrated_mix_rmse_days",
+      "value": 2.2558030974229637,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "scanners_with_lower_mixed_error",
+      "value": 6,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "within_to_total_df_corrected",
+      "value": 0.9486973209395081,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    }
+  ]
+}
