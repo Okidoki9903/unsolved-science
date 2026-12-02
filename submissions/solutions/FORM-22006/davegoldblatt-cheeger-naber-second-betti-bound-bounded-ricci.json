@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22006",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Cheeger–Naber Question 9.3 asks whether noncollapsed n-manifolds with two-sided Ricci and diameter bounds have uniformly bounded second Betti number.",
+  "spec_issue": {
+    "loophole": "The catalog gives no statement and implies the codimension 4 conjecture is open, but Theorem 1.4 (packet page 3) proves it. The genuinely open item in the excerpt is Question 9.3 (packet page 62) on the second Betti number.",
+    "proposed_fix": "Decide Question 9.3 (packet page 62): is there a constant C = C(n, v, D) such that every Riemannian manifold M of dimension n with |Ric| ≤ n − 1, diam(M) ≤ D and Vol(B_1(p)) > v > 0 satisfies b_2(M) ≤ C? Success is either a proof of such a bound for every n, or, for some fixed n, v, D, a sequence of manifolds satisfying all three hypotheses with b_2 unbounded. A family with only a lower Ricci bound and unbounded b_2 (the Perelman examples the authors cite) does not answer the question negatively. The question needs the two-sided bound |Ric| ≤ n − 1, and the authors note the answer is already negative once that is weakened."
+  },
+  "artifact_file": "artifacts/davegoldblatt-cheeger-naber-second-betti-bound-bounded-ricci/source_check.py",
+  "references": [
+    "https://doi.org/10.4007/annals.2015.182.3.5",
+    "https://arxiv.org/pdf/1406.6534"
+  ]
+}
