@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FAIR-10042",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "Python"
+  ],
+  "date": "2026-11-30",
+  "summary": "For every integer m ≥ 1, consider m distinct indivisible goods and two buyers with positive incomes a and b. Buyer 1 may have any monotone preference, and buyer 2 has utility u₂(S) = |S|. The common item price q = (a+b)/(m+1) supports a competitive equilibrium outside exactly m explicitly specified ratios at which the construction fails. This gives an all-m affirmative case of the catalog conjecture whenever buyer 1 is additive, including profiles with different preferences. The construction also applies to nonadditive monotone preferences for buyer 1.",
+  "artifact_file": "artifacts/davegoldblatt-a-common-price-equilibrium-for-two-buyers-when-one-values/audit.md",
+  "spec_issue": {
+    "loophole": "The catalog states the two-additive-buyer conjecture without a criterion for evaluating a restricted-domain result. A verifiable affirmative case must identify which buyer’s preferences are restricted, cover the claimed item counts, and distinguish exceptional ratios for its price rule from incomes at which every competitive equilibrium fails.",
+    "proposed_fix": "Set q = (a+b)/(m+1), so a/q + b/q = m+1. Unless both terms are integers, their fractional parts sum to one and floor(a/q) + floor(b/q) = m. Give buyer 1 a most-preferred k-item bundle, where k = floor(a/q), and give buyer 2 the remaining m−k items. Both bundles are affordable. Every bundle of fewer than k items can be extended to k items, so monotonicity makes buyer 1’s assigned bundle optimal among all affordable bundles. Buyer 2 receives exactly the largest affordable number of items. This verifies demand and allocates every good.\n\nThe integer case occurs precisely at a/b = j/(m+1−j) for j = 1,…,m. These are m distinct ratios, giving m rays of measure zero in the positive two-dimensional income space. At such a ratio, the sum of the two budget floors jumps from m−1 to m+1 as the common price falls, so no price makes that sum equal m. Record this as failure of the floor-based construction. An equilibrium certificate at any prices remains valid if its allocation clears the market and both buyers receive optimal affordable bundles."
+  },
+  "references": [
+    "https://arxiv.org/abs/1705.04212",
+    "https://arxiv.org/abs/1703.08150",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_fair_division#Competitive_equilibrium_for_almost_all_incomes"
+  ]
+}

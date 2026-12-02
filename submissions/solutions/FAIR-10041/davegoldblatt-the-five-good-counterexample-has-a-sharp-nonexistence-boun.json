@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FAIR-10041",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "Python"
+  ],
+  "date": "2026-11-30",
+  "summary": "Let Alice and Bob have positive incomes a > b. Segal-Halevi’s Theorem 6 gives a five-good preference profile with no competitive equilibrium for 3/4 < b/a < 1. For the completion that treats each listed group as a tie class, Alice’s allocation {v,w} and Bob’s allocation {x,y,z} can be supported exactly when 1/2 < b/a < 3/4. At b/a = 3/4 every allocation fails. Thus equilibria exist arbitrarily close below 3/4, and the entire interval 3/4 ≤ b/a < 1 has no equilibrium.",
+  "artifact_file": "artifacts/davegoldblatt-the-five-good-counterexample-has-a-sharp-nonexistence-boun/audit.md",
+  "spec_issue": {
+    "loophole": "The catalog records positive-measure nonexistence without specifying an income interval or its endpoint convention. Even for the published five-good profile, the row gives no criterion for distinguishing a sufficient nonexistence region from a sharp boundary, or failure of a particular allocation from failure of every allocation.",
+    "proposed_fix": "Specify five distinct indivisible goods, positive budgets a > b, nonnegative item prices and complete allocation. A competitive equilibrium requires each assigned bundle to be affordable and every strictly preferred bundle to be unaffordable. Use the following strictly inclusion-monotone rankings, with ties within each tier. Alice’s tiers from best to worst are the full set, all quartets, {vwx,vwy,vwz}, vw, xyz, the other six triples, pairs other than vw, all singletons, and the empty set. Bob’s tiers are the full set, all quartets, triples other than xyz, pairs containing one of {v,w} and one of {x,y,z}, xyz, vw, w, v, {xy,xz,yz}, {x,y,z} as singletons, and the empty set.\n\nFor the partition vw | xyz, use p(v) = p(w) = a/2 and p(x) = p(y) = p(z) = b/3. In the range 1/2 < b/a < 3/4, the cheapest bundle Alice prefers costs a/2+b, attained by vxyz and wxyz. The cheapest bundle Bob prefers costs a/2+b/3, attained by every mixed pair. Both costs strictly exceed the corresponding budget, and both assigned bundles exactly exhaust their budgets.\n\nTo test necessity at arbitrary prices, write V = p(v)+p(w) ≤ a and X = p(x)+p(y)+p(z) ≤ b. Alice prefers both vxyz and wxyz, so V+2X > 2a, forcing b > a/2. Bob prefers all six mixed pairs, so 3V+2X > 6b, forcing b < 3a/4. These bounds determine the exact support interval for this partition.\n\nFor market-wide nonexistence, use Theorem 6 on 3/4 < b/a < 1. Its displayed strict comparisons are preserved by the tie-class completion. Even if strict rankings are required, a putative equilibrium with ties could be refined by placing each buyer’s assigned bundle first in its own tier, preserving that equilibrium. To include b/a = 3/4, suppose any partition and prices supported an equilibrium there. Every bundle Bob strictly prefers has a positive cost margin above b. With finitely many bundles, b can be increased slightly while preserving all those margins, affordability, Alice’s demand, and b < a. This would give an equilibrium inside the theorem’s nonexistence interval."
+  },
+  "references": [
+    "https://arxiv.org/abs/1705.04212",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_fair_division#Competitive_equilibrium_for_almost_all_incomes"
+  ]
+}
