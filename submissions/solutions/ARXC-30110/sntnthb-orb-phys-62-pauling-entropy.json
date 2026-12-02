@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30110",
+  "supersedes": "ARXC-30110/sntnthb-orb-phys-69-sklyanin",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Formally resolves ORB-PHYS-62 inside OpenProblemBench (ARXC-30110, arXiv:2610.11118v1): unconditional proof of Conjecture 1.1 of Hasheminezhad-Isaev-McKay-Zhang (arXiv:2509.20671) — for every sequence of finite simple d-regular graphs on n vertices with even d -> infinity, 0 <= rho(G) - rho_hat(G) = O(d^{-1/14} log d) = o(1), removing all short-trail, spectral, girth, and Cartesian-product hypotheses via a stratified potential-drop switching argument (Range 1 universal simple-graph bound for r <= 20; Range 2 remaining-segments multigraph H_rem forest reconstruction for r >= 21). Note: ORB-PHYS-62 is an independent OpenProblemBench problem and does not replace ORB-PHYS-69 (supersedes is set only because the shared ARXC-30110 index already holds ORB-PHYS-69). Formalized in pure Lean 4.36.0 core (PaulingEntropy.lean, 1,724 lines, 292 declarations, standard axioms only) and verified via pure-stdlib Python checks (verify_all.py, 126/126 assertions passed).",
+  "date": "2026-12-01",
+  "proof_file": "artifacts/sntnthb-orb-phys-62-pauling-entropy/PaulingEntropy.lean",
+  "artifact_file": "artifacts/sntnthb-orb-phys-62-pauling-entropy/README.md",
+  "references": [
+    "https://arxiv.org/abs/2610.11118v1",
+    "https://huggingface.co/datasets/zyli0627/OpenProblemBench/blob/main/problems/ORB-PHYS-62/README.md",
+    "https://arxiv.org/abs/2509.20671"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30110",
+    "subproblem": "ORB-PHYS-62",
+    "relationship_to_other_arxc_30110_submissions": "Distinct OpenProblemBench subproblem (ORB-PHYS-62: Pauling residual entropy for regular simple graphs); independent of ORB-PHYS-69.",
+    "status": "SOLVED_COMPLETE",
+    "lean4_formal_verification": {
+      "file": "PaulingEntropy.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "declarations_audited": 292,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "switching_potential_theorem",
+        "sum_cnt_tail_bound",
+        "two_pow_seven_fifths_le",
+        "w27_q4_geom_constant",
+        "exists_boundary_visit",
+        "exists_non_loop_segment",
+        "deg_le_two_forest_bound",
+        "deleteVertex_forest_bound",
+        "bernoulli_sub_mul_ge",
+        "range1_hatAlpha_bound",
+        "range2_hatAlpha_bound",
+        "eo_partition_double_counting"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-orb-phys-62-pauling-entropy/verify_all.py"
+  }
+}

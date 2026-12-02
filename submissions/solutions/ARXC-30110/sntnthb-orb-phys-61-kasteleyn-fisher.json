@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30110",
+  "contribution_type": "solution",
+  "supersedes": "ARXC-30110/sntnthb-orb-phys-69-sklyanin",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Formally and computationally resolves ORB-PHYS-61 inside OpenProblemBench (ARXC-30110, arXiv:2610.11118v1): direct coefficient-level identification between the Boutillier-de Tiliere Fourier inverse Kasteleyn matrix (arXiv:0812.3848, Eq. 8) and the local complex-analytic inverse (arXiv:0902.1882, Theorem 5 / Eq. 5) for the critical Z-invariant Ising model on periodic isoradial Fisher graphs, without invoking uniqueness Proposition 5 as the identification step. Mechanized in zero-import Lean v4.36.0 (KasteleynFisher.lean, 1,304 lines, 304 audited declarations, standard axioms only) and verified across 5 periodic isoradial graph families + 5 adversarial checks in pure-stdlib Python (verify_all.py).",
+  "date": "2026-12-01",
+  "proof_file": "artifacts/sntnthb-orb-phys-61-kasteleyn-fisher/KasteleynFisher.lean",
+  "artifact_file": "artifacts/sntnthb-orb-phys-61-kasteleyn-fisher/README.md",
+  "references": [
+    "https://arxiv.org/abs/0812.3848",
+    "https://arxiv.org/abs/0902.1882",
+    "https://arxiv.org/abs/1504.00792",
+    "https://arxiv.org/abs/1612.09082",
+    "https://arxiv.org/abs/2610.11118v1",
+    "https://huggingface.co/datasets/zyli0627/OpenProblemBench/blob/main/problems/ORB-PHYS-61/README.md"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30110",
+    "subproblem": "ORB-PHYS-61",
+    "relationship_to_other_arxc_30110_submissions": "Distinct OpenProblemBench subproblem (ORB-PHYS-61: direct coefficient-level Fourier vs local Kasteleyn inverse identification for the critical Z-invariant Ising model), superseding sntnthb-orb-phys-69-sklyanin in the schema slot while complementing open ARXC-30110 PRs (#2834, #2937, #3065, #3146, #3177, #3348, #3366, #3395).",
+    "status": "SOLVED_COMPLETE",
+    "lean4_formal_verification": {
+      "file": "KasteleynFisher.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "lines": 1304,
+      "declarations_audited": 304,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "dirac_kernel_w",
+        "dirac_kernel_z",
+        "edge_transport_eq",
+        "dirac_kernel_v",
+        "one_rhombus_wronskian_flux",
+        "edgeFlux_indep_eps",
+        "gauge_invariance_trace",
+        "rank1_trace_eq",
+        "skew_laurent_right_implies_left",
+        "cycle_wronskian_sum_eq",
+        "adjugate_wronskian_ratio",
+        "single_decoration_closed_form",
+        "single_decoration_diff_zero",
+        "finite_support_supercell_zero",
+        "keyhole_constant_eq",
+        "pythagorean_12x12_spectral_cert",
+        "pythagorean_12x12_wronskian_cert"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-orb-phys-61-kasteleyn-fisher/verify_all.py"
+  }
+}
