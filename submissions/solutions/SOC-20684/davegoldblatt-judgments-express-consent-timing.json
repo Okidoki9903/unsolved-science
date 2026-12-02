@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20684",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "The IBA's 2017 report records disagreement over whether appearing without contesting jurisdiction is express consent, and a timing question about when consent 'in the course of the proceedings' can begin.",
+  "spec_issue": {
+    "loophole": "The International Bar Association commented in February 2017 on the 2016 preliminary draft of the Hague judgments convention. It reported that attorneys from different states disagree about bracketed Article 5(1)(e), the defendant's express consent to the court of origin's jurisdiction 'in the course of the proceedings'. Some treat an appearance without contesting jurisdiction as express consent; others do not. The IBA proposes adding a narrow definition of 'express consent' to Article 3. It also reports that its Judgments Project Working Group proposed two possible definitions of the period in which express consent counts. The first starts that period at service, and one member noted that in some countries defendants may know of proceedings before service.",
+    "proposed_fix": "Take a fixed set of fact patterns and classify each on two questions. First, is the consent express or only tacit under the IBA's proposed narrow definition? Its wording is not in the supplied pages and must be taken from the full report. Second, does the consent fall inside the window under (i) the service-based definition and (ii) a constructed knowledge-based alternative reflecting the member's concern? The Working Group's second definition is cut off in the supplied pages. The identifiable result is which patterns change classification between the two window definitions. Those patterns are where the drafting choice decides recognition. The contested case is a defendant who appears and argues only the merits without contesting jurisdiction. Some attorneys call this express consent and others do not, and the IBA says its proposed Article 5(1)(f) separately addresses a situation some legal traditions would treat as tacit assent. A defendant who files a written acceptance of jurisdiction after service is a clear express-consent case inside the service-based window. A consent clicked in a clickwrap agreement before the suit is filed falls outside 'in the course of the proceedings'; the IBA says the limitation exists to prevent exactly this. Consent given after the defendant learns of the filing but before formal service is outside the window under the service-based definition and inside it under the constructed knowledge-based one. Against a consumer or an employee, bracketed sub-paragraph 1(e) applies only if the consent was given before the court."
+  },
+  "artifact_file": "artifacts/davegoldblatt-judgments-express-consent-timing/source_check.py",
+  "references": [
+    "https://doi.org/10.1007/s40802-020-00153-8",
+    "https://assets.hcch.net/docs/03311845-08cd-4048-953b-285914e44e25.pdf"
+  ]
+}

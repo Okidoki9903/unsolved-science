@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20642",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Rahi-Tamm reports about 80,000 participants in the deportation operation, roughly one per deportee, and a plan to deport 22,500 people from Estonia. Taken together for Estonia alone, these imply about 3.6 participants per planned deportee.",
+  "spec_issue": {
+    "loophole": "Rahi-Tamm (2017) gives two figures on page 11. 'The operation' involved about 80,000 participants, approximately one deporting person per one deported person. The plan for Estonia covered 7,500 families (22,500 persons), handled by more than 2,000 operative groups of four families each. If both figures applied to Estonia alone, the ratio would be about 3.6 participants per planned deportee, not one. The passage as excerpted does not state the territorial scope of the 80,000. Nor does it say whether the one-to-one ratio refers to planned or actually deported persons. These aggregate counts also do not separate transferred soldiers and security officers from local officials and activists. They therefore cannot by themselves size the local involvement that, on page 12, the article says made local people accomplices.",
+    "proposed_fix": "State the territorial scope (Estonia or a wider area) and the basis (planned or actually deported persons) for both the participant count and the deportee count. Then break participants down into the categories the article names: security officers and soldiers transferred from elsewhere in the USSR, the political apparatus dispatched with them, local officials, and local activists. Record separately the CP or Komsomol member required in each operative group, since the source does not say whether that member was local. The ratio of local participants to deportees in Estonia would quantify the scale of local involvement. It would not by itself measure complicity. The article ties complicity to what local activists did, such as guiding the groups and registering deportees' property. Consistency check on the source's own figures: 80,000 participants over 22,500 planned Estonian deportees gives 32/9, about 3.6, against the stated one-to-one ratio. A one-to-one ratio for Estonia alone would require roughly 22,500 participants. The two figures reconcile only if the 80,000 covers a larger deportee population or a different counting basis, or if one figure is in error. The excerpt does not say which. One internal check does hold: 7,500 families at four per group needs 1,875 groups, consistent with 'more than 2,000 operative groups'."
+  },
+  "artifact_file": "artifacts/davegoldblatt-estonia-deportation-participant-ratio/source_check.py",
+  "references": [
+    "https://openalex.org/W2736411031",
+    "https://hrcak.srce.hr/file/270259"
+  ]
+}
