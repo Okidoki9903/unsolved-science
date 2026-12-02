@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10012",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "In 1,242 septating fission-yeast cells across 25 experimental conditions, every nondecreasing predictor of mean division volume from growth rate has worst-case additive error at least 59.0 cubic micrometres. The optimal symmetric multiplicative factor is 1.660. The corresponding bounds in the 13 glucose/ammonium titration and baseline cultures are 3.52 and 1.046.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "proof_file": "artifacts/rickydash-yeast-growth-volume-bound/repro.json",
+  "reduction": {
+    "target": "Compute the sharp additive and multiplicative fit limits for growth-only, nondecreasing division-size models on measured culture means.",
+    "argument": "Every ordered pair of growth rates constrains a monotone predictor. The largest volume reversal yields a necessary additive half-gap or a multiplicative square-root ratio. A running-maximum construction attains each bound. The data analysis provides witnesses, checks 18 log-space linear programs, tests growth-rate uncertainty, and measures a selected pair in a disjoint half of cells from the same cultures."
+  },
+  "references": [
+    "https://doi.org/10.17912/micropub.biology.000833",
+    "https://doi.org/10.5281/zenodo.7870787"
+  ]
+}
