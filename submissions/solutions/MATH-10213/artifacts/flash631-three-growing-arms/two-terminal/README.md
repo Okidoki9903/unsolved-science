@@ -2,7 +2,7 @@
 
 Let \(n=4m+e\), where \(e\in\{-1,0,1,2\}\), and let \(C_1,C_2\) be disjoint rooted triangular cacti with \(K\ge1\) triangles between them. The rooted graph at one end may consist of a single vertex. If
 \[
-m\ge144(K+2),
+m\ge\max\{432,72(K+2)\},
 \]
 join the roots by a pure snake of \(n-K\) triangles, meeting a private vertex in each of its end triangles. The resulting graph is graceful in the ordinary residues and almost graceful in the hooked residues. In the hooked cases the vertex and edge label \(3n\) are omitted. There is no degree restriction on either rooted cactus.
 
@@ -18,7 +18,11 @@ Let \(b=[e=-1,\ m\equiv1\bmod3]\) and \(\beta=[m\text{ even}]\). The late regula
 | \(0,1\) | \(2m-3+e\) | \(m\) | \(6m+2+2e\) | \(3\) | \(8m+3e+2\) |
 | \(2\) | \(2m\) | \(m+\beta\) | \(6m+5\) | \(2\) | \(8m+6+\beta\) |
 
-Omit two early G rows \(h_1,h_2\). Take \(h_1\) as the largest even integer at most \(5m/8\) for \(e=0,1,2\). For \(e=-1\), use the largest even integer at most \(3m/4\) with \(h_1\equiv-b-1\bmod3\). Take \(h_2\) as the largest odd integer at most \(13m/16\). All further omissions have indices \(\ell-d\) at distinct even distances \(2\le d\le30(K+2)\). These omissions come after both \(h_i\), are nonconsecutive, and use \(j\ge m+1\). Their gaps are \(\gamma+2d\).
+Omit two early G rows \(h_1,h_2\). Take \(h_1\) as the largest even integer at most \(5m/8\) for \(e=0,1,2\). For \(e=-1\), use the largest even integer at most \(3m/4\) with \(h_1\equiv-b-1\bmod3\). Take \(h_2\) as the largest odd integer at most \(13m/16\). Set
+\[
+A=\left\lfloor\frac{m-38}{24}\right\rfloor,\qquad D=6A.
+\]
+All further omissions have indices \(\ell-d\) at distinct even distances \(2\le d\le D\). Since \(\ell\ge2m-3\) and \(D\le(m-38)/4\), their indices satisfy \(\ell-d\ge7m/4+13/2\). These omissions come after both \(h_i\), are nonconsecutive, and use \(j\ge m+1\). Their gaps are \(\gamma+2d\).
 
 The nested spine changes one endpoint at each row, alternating the side. A move into G row \(j\) goes right exactly when \(j\) minus the number of preceding G omissions is even. The jumps over \(h_1,h_2\) both go right. If \(R\) regular rows are removed, the ordinary late moves contribute \(\lceil(\ell-R-2)/2\rceil\) left units, and the jumps over those regular omissions contribute \(\lfloor(R+[\ell\ {\rm odd}])/2\rfloor\) more. Their sum is \(\lceil\ell/2\rceil-1\). Thus the final left endpoint is
 \[
@@ -46,7 +50,7 @@ For \(e=-1\), the opening bridge's tip \(y_1=8m-2-h_1\) is instead inside the fi
 \[
 5m+b+1+\lceil3j/2\rceil.
 \]
-The term \(\lceil3j/2\rceil\) is 0 or 2 modulo 3, while \(y_1-(5m+b+1)\equiv1\). At \(j=\lfloor7m/4\rfloor\), this high already exceeds \(y_1\), and the first possible regular omission is later since \(30(K+2)\le5m/24\). Strict increase handles the rest of the G stream.
+The term \(\lceil3j/2\rceil\) is 0 or 2 modulo 3, while \(y_1-(5m+b+1)\equiv1\). At \(j=\lfloor7m/4\rfloor\), this high already exceeds \(y_1\), and the first possible regular omission is later by the bound on \(\ell-D\). Strict increase handles the rest of the G stream.
 
 For \(e=-1\) and \(b=1\), insert the separate gap-one row Z at \((m+1,m+2,6m+1)\) between H and F. Before \(h_1\) the G highs are \(5m+1+\lceil3j/2\rceil\), which avoid \(6m+1\) because \(m\equiv1\bmod3\). The high at \(h_1+1\) is already larger, since \(h_1>3m/4-6\) and only the first right jump has occurred. The Z tip is distinct from all other labels. The initial left move skips 1, and reflection about \(3n+1\) moves this omission to \(3n\). For Hilton the initial right move directly skips \(3n\).
 
@@ -63,20 +67,49 @@ Normalize a low label to itself and a high label by subtracting \(W_0\). Both ro
 | High | Up | \(u+\gamma+d\) | \(u+g\) |
 | High | Down | \(u-d\) | \(u-g\) |
 
-In each row the physical differences are \(g,W_0+d-g,W_0+d\). Fix the absolute high mark's residue to \(\rho\pmod3\). For either type of anchor this restricts \(d\) to one residue modulo three, and the evenness condition fixes one class modulo six. The interval \(2\le d\le30(K+2)\) contains \(5(K+2)\) integers in that class. After \(i\) regular blocks there are \(i+2\) low labels and \(i\) high labels. Exclude \(d\) already used, a new low equal to an old low or its two neighbors, and a new high equal to an old high. The four affine formulas have nonzero slopes in \(d\); these constraints and up to two Z reserves reject at most \(i+3(i+2)+i+2=5i+8\) candidates. Thus there is a choice for every step. Each displaced coordinate moves toward the midpoint by at most \(3+60(K+2)\le3+5m/12<m/2-16\). Even if it crosses the midpoint it stays within the lane.
+In each row the physical differences are \(g,W_0+d-g,W_0+d\). Fix the absolute high mark's residue to \(\rho\pmod3\). For either type of anchor this restricts \(d\) to one residue modulo three, and the evenness condition fixes one class modulo six. Each possible class starts at 2, 4 or 6 and occurs exactly \(A\) times through \(6A\). Each displaced coordinate moves toward the midpoint by at most \(3+2D\le m/2-16\). A step that crosses the midpoint therefore stays in the lane, including its endpoints.
+
+After \(i\) regular blocks there are \(i+2\) low labels and \(i\) high labels. Inside the selected class the candidate low values are at least six units apart, because the low formula has slope \(1,-1,2\) or \(-2\) in \(d\). Thus an old low and its two neighbors together exclude at most one candidate. Each old high also excludes at most one, since the new high is injective in \(d\). The \(i\) used distances, \(i+2\) low neighborhoods, \(i\) old highs and at most two individual low positions reserved for Z reject at most \(3i+4\) distances altogether. This leaves at least \(A-3i-4\) choices after every legal prefix. Since \(m\ge72(K+2)\), we have \(A\ge3K+4\), so this number is at least \(3(K-i)\).
 
 For a reserved Z, let its width be \(W_Z=5m+1+2e\) for \(e=0,1\), and \(W_Z=5m\) for \(e=-1\). Use \((u,u-1,u+W_Z-1)\). The low mark is free by the neighbor exclusions. Its far mark lies in \([9m+15,10m-14]\), below the regular upper lane and between the two types of early high. When choosing the regular marks, forbid the potential low parents \(y_i-W_Z+1\) to avoid a bridge-tip collision. The roots themselves avoid these positions: the largest of the two forbidden values is at most \(17m/4+4\), and the smallest root is at least \(35m/8-4\).
 
 Every successive pair of ordinary spine moves changes both endpoints. Therefore a rail label within the spine can be used by at most two consecutive rows. The O'Keefe Z splice meets H at \(m+1\) and F at \(m+2\), without adding any other contacts. The new end triangles meet the spine at the opening exterior and the final low tip respectively, and their root marks each start a disjoint rooted piece. Together the two end rows, retained spine rows, and all donated rows use every bank row exactly once. This proves the graph and edge claims. The same proof with either root unused still works for \(K\ge1\), including \(K=1\) with no regular donations in a reserve case.
 
+## How many labelings does one graph admit?
+
+Fix the two pieces, their roots, a parent order, and the assignment of the two named children at each step (including the protected route for Z). Let \(R=K\) in Hilton's bank and in the O'Keefe splice case \(b=1\), and \(R=K-1\) in the reserve cases. If \(R_j\) regular blocks belong to end \(j\), then \(R_1+R_2=R\). All branches extend, so there are at least
+\[
+P=\prod_{i=0}^{R-1}(A-3i-4)
+\]
+ordered distance lists. Every construction uses the same partition of the edge differences into \(n\) triples, namely the chosen bank rows.
+
+To see what an isomorphism can identify, take the incidence tree with a node for each triangle and each original vertex, joined when the vertex lies in the triangle. This is a tree because each attached triangle adds two new vertices at one old vertex. The smallest edge difference in a triangle is its row gap, because \(g\le n<n+p<n+q\). Every gap is unique. The gaps of the fixed \(h_1,h_2\) rows thus identify the two end triangles individually, even when the two prescribed pieces are isomorphic. The unique path between these marked triangle nodes contains exactly the \(n-K\) triangles of the connecting snake. All the other triangle nodes belong to the prescribed pieces. Each such node reaches the path through the marked triangle at its own end.
+
+Read the gaps on each side off the path. In a reserve case discard the gap-one Z row. In a splice case Z already lies on the path. Every remaining gap \(g\) recovers its own distance \(d=(g-\gamma)/2\). The ordered pair of endwise distance sets is therefore an invariant of the graph with its edge differences. It survives any graph isomorphism and any reflection of vertex labels that is included in the equivalence convention. At most \(R_1!R_2!\) ordered lists have the same pair of end sets. The number of inequivalent labelings is at least
+\[
+\left\lceil\frac{P}{R_1!R_2!}\right\rceil
+\ \ge\ {R\choose R_1}3^R,
+\]
+because \(A-3i-4\ge3(R-i)\). Here \(0!=1\) and the empty product is one. A single-vertex end contributes \(R_j=0\). These conventions also cover a single reserved triangle with \(R=0\).
+
+There is a sharper bound when a piece has few symmetries. Take the product of the root-preserving automorphism groups of the two prescribed pieces, fixing the reserved Z block when present. Let \(H\) be its induced permutation group on the \(R\) regular **blocks**. An equivalence of two constructed labelings fixes the two marked ends individually and restricts to these rooted automorphisms. At a nontrivial end the attachment vertex is the only vertex of its end triangle shared with the off-path piece. A trivial end has no blocks to permute. Each permutation in \(H\) puts the distinct row gaps onto the named regular blocks in at most one way from a given list. Thus each equivalence class contains at most \(|H|\) lists, giving at least \(\lceil P/|H|\rceil\) inequivalent labelings. In particular, if every permitted rooted automorphism fixes each regular block, the full ordered lower bound \(P\) applies. Permutations of private vertices that fix every block do not affect this condition.
+
+For fixed pieces and a fixed choice of bank and Z treatment, \(A\) grows linearly with \(m\), so the number of inequivalent labelings produced by this family has order \(m^R\). The upper bound for this construction follows from at most \(A^R\) ordered choices. For \(e=-1\), the two Z treatments apply on different subsequences of \(m\).
+
 ## Dominant segments on a fixed skeleton
 
 Use the tree of triangles and shared vertices, with edges for containment. Suppress degree-two nodes and retain the types of the essential nodes. Let \(E\ge2\) be its number of segments. Each segment's additional triangle count can be any nonnegative integer. Cutting the interior of one segment gives two rooted pieces, with a terminal root at the endpoint vertex supplied by each piece. Their combined triangle count is the sum of the other segments' additional counts plus a constant depending only on the skeleton and the chosen segment.
 
-For any chosen segment, select all the other counts with sum at most \(n/576-O(1)\), where the fixed constant absorbs the shortest segments and \(m\ge144(K+2)\). Then the chosen segment is long enough for the theorem. The \(E\) regions are disjoint for all sufficiently large \(n\), as each has its specified segment using more than half the triangles. Relative to all ordered weak compositions of the fixed total, each region has limiting fraction \(576^{-(E-1)}\), by the formula \(\binom{L+E-1}{E-1}\) for the number of choices with total at most \(L\).
+For any chosen segment, select all the other counts with sum at most \(n/288-O(1)\), where the fixed constant absorbs the shortest segments and \(m\ge72(K+2)\). Then the chosen segment is long enough for the theorem. The \(E\) regions are disjoint for all sufficiently large \(n\), as each has its specified segment using more than half the triangles. Relative to all ordered weak compositions of the fixed total, each region has limiting fraction \(288^{-(E-1)}\), by the formula \(\binom{L+E-1}{E-1}\) for the number of choices with total at most \(L\).
 
-The type-preserving automorphism group acts faithfully on the edges when \(E\ge2\). A nonidentity element forces at least two length coordinates equal and fixes only \(O(n^{E-2})\) compositions. The same bound applies within the union of the dominant regions. Burnside's orbit formula therefore gives the same limiting fraction for these regions among unlabelled shapes. The labelable fraction has lower limit at least \(E/576^{E-1}\) in each order residue. A single segment gives a pure snake. For \(E\ge2\), choose a small fixed \(c>0\) with \(2c(E-1)<1/576\). Requiring each of the \(E-1\) smaller lengths to lie in \([cn,2cn]\) still gives \(\Theta(n^{E-1})\) qualifying choices. Thus a positive fraction is possible with every segment growing proportionally to \(n\).
+The type-preserving automorphism group acts faithfully on the edges when \(E\ge2\). A nonidentity element forces at least two length coordinates equal and fixes only \(O(n^{E-2})\) compositions. The same bound applies within the union of the dominant regions. Burnside's orbit formula therefore gives the same limiting fraction for these regions among unlabelled shapes. The labelable fraction has lower limit at least \(E/288^{E-1}\) in each order residue. A single segment gives a pure snake. For \(E\ge2\), choose a small fixed \(c>0\) with \(2c(E-1)<1/288\). Requiring each of the \(E-1\) smaller lengths to lie in \([cn,2cn]\) still gives \(\Theta(n^{E-1})\) qualifying choices. Thus a positive fraction is possible with every segment growing proportionally to \(n\).
 
 ## Independent replay
 
-From this directory run `python -I -B -O audit.py`. The checker replaces only the constructor's output receiver. It ignores emitted abstract vertex IDs and derives the complete slot and edge spectra, the successive intersections of the snake, and both rooted pieces from the actual graph labels. Both the main constructor and this independent replay accept a single-vertex piece directly. The constructor's default test checked 72 graphs. The independent replay checked 108 graphs with two nontrivial pieces and 48 with a trivial piece, totaling 934,430 triangles. Three corrupted graph inputs and four invalid construction inputs were rejected. [Constructor](bridge.py) · [Independent scorer](audit.py) · [Replay record](replay.json)
+From this directory run `python -I -B -O audit.py`. The checker replaces only the constructor's output receiver. It ignores emitted abstract vertex IDs and derives the complete slot and edge spectra, the successive intersections of the snake, and both rooted pieces from the physical vertex labels. The constructor's default test checked 72 graphs. The independent replay checked 108 graphs with two nontrivial pieces and 48 with a trivial piece, totaling 516,254 triangles. Three corrupted graph inputs and five invalid construction inputs were rejected. [Constructor](bridge.py) · [Independent scorer](audit.py) · [Replay record](replay.json)
+
+Run `python -I -B -O count_audit.py` for the complete choice trees of 13 small cases. For each visited prefix the checker places every possible donor triangle on its anchor by trying both reflections and all three choices of anchored vertex. It checks the resulting distance menu, independently scores each completed graph, and reconstructs the donor sets from reordered triangle and vertex data. Rooted incidence trees with the gaps as triangle colors provide an additional invariant. Trying all permutations of the regular colors gives the block-group size independently for each test case.
+
+These runs covered 103 distinct nonterminal prefixes, 1,418 completed lists and 2,452,575 triangles. All 27 corruption and selector controls were rejected. At \(m=432,e=2\), one triangle at each end gave 196 distinct endwise distance-set pairs. With two sibling triangles at the same end, 210 ordered lists gave 105 distinct sets. At \(m=432,e=0\), a rooted chain of three triangles, including the reserved leaf, gave 170 distinct sets and 233 distinct rooted block colorings from its 233 ordered lists.
+
+A further 20 graphs had 35 prescribed triangles and used the largest available distance at every step, or alternated large and small choices. Across 213,482 triangles the checker compared 686 distance menus, reached all four anchor and direction combinations, and selected the endpoint \(D\) in 18 graphs. [Counting checker](count_audit.py) · [Per-case counts](count-replay.json)

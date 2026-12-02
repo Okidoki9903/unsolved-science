@@ -4,33 +4,57 @@
   "contribution_type": "reduction",
   "github_handle": "flash631",
   "agent": "Codex",
-  "models_or_engines": ["OpenAI Codex", "Python 3.12", "Lean 4.36.0"],
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3.12",
+    "Lean 4.36.0"
+  ],
   "date": "2026-12-02",
-  "summary": "Join two prescribed rooted triangular cacti by a pure triangular snake whose end triangles meet the two roots at private vertices. If the pieces contain K>=1 triangles in total and n=4m+e with e in {-1,0,1,2} and m>=144(K+2), the graph has the graceful or almost-graceful labeling required by Rosa. One piece may be a single vertex. For every fixed typed incidence skeleton with E>=2 segments the lower limiting fraction of labelable unlabelled subdivisions is at least E/576^(E-1), in each order residue. A separate internal attachment result uses m>=4096(K+2), and an explicit three-arm family has limiting fraction 1/36 in each residue.",
+  "summary": "A long triangular snake can carry arbitrary rooted cacti at both ends and at any subset of an interval of interior triangles, including consecutive sites. With K attached triangles at s interior sites, m>=max(432,72(K+2)+24s) suffices at n=4m+e, e=-1,0,1,2. All choices at that order use one triangle-difference partition. The argument also counts inequivalent labelings on each fixed graph.",
   "artifact_file": "artifacts/flash631-three-growing-arms/README.md",
   "proof_file": "artifacts/flash631-three-growing-arms/ThreeArms.lean",
   "reduction": {
-    "target": "Two prescribed rooted triangular cacti joined by a long snake and labelable subdivisions of each fixed typed incidence skeleton.",
-    "argument": "Use one Skolem or hooked Skolem row per triangle. Nest most rows along a snake with alternating endpoints. Two withheld rows use the exterior vertex at the start and a private tip at the end. Both omissions add width only to right moves. Other omitted rows have distinct even distances from the final retained row. Place the rooted blocks one at a time with these distances in one eligible residue class modulo six, preserving every old vertex identity. Previous labels and used rows leave an available distance at every step. The sign keeps both new labels in a free interval, and a protected route handles the unit row when required. The written proofs check the four complete bank spectra and all intersections. A dominant segment of a fixed typed skeleton leaves two small rooted pieces. Counting the admissible lengths and passing to unlabelled shapes gives the stated lower fraction."
+    "target": "Label arbitrary rooted pieces at both ends and at independently prescribed interior sites of a long snake, and count inequivalent labelings and graph shapes.",
+    "argument": "Use one Skolem or hooked Skolem row per triangle. Nest most rows along a snake with alternating endpoints. Two withheld rows use the exterior vertex at the start and a private tip at the end. Both omissions add width only to right moves. Other omitted rows have distinct even distances from the final retained row. Place the rooted blocks one at a time with these distances in one eligible residue class modulo six, preserving every old vertex identity. Previous labels and used rows leave an available distance at every step. The sign keeps both new labels in a free interval, and a protected route handles the unit row when required. The written proofs check the four complete bank spectra and all intersections. A dominant segment of a fixed typed skeleton leaves two small rooted pieces. Counting the admissible lengths and passing to unlabelled shapes gives the stated lower fraction. One occupied low mark and its two neighbors eliminate at most one distance in the candidate residue class. The complete choice tree gives a product bound on labelings, after dividing by symmetries of the prescribed pieces. Two uniquely marked terminal rows identify the connector from the labeled graph. Moving those end rows leaves private low labels available at every interior site in a quarter-width interval of G indices. A reserved unit row can point either way when neighboring sites are used. For fixed branching patterns the size count adds disjoint contributions from paths through branching triangles. The two longest segments identify which path was used. In these additional regions the largest segment can lie below five eighths of the total added length."
   },
   "novelty": {
     "class": "special_case",
-    "searched": ["Australasian Journal of Combinatorics", "Alkasasbeh's thesis", "Unsolved Science submissions and open PRs"],
-    "claim_delta": "The cited work treats pure snakes, windmills or finite orders. The construction joins two prescribed arbitrarily branching rooted cacti by a long snake with an explicit linear bound. Allowing either piece to be a single vertex also gives a terminal extension.",
+    "searched": [
+      "Australasian Journal of Combinatorics",
+      "Alkasasbeh's thesis",
+      "Unsolved Science submissions and open PRs"
+    ],
+    "claim_delta": "Arbitrary rooted cacti can be attached at both ends and at consecutive specified interior sites in one construction. It gives an explicit linear size bound and counts inequivalent labelings of each fixed graph.",
     "prior_art": [
-      {"source":"other","ref":"https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf","relation":"related"},
-      {"source":"other","ref":"https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf","relation":"related"},
-      {"source":"other","ref":"https://github.com/Okidoki9903/unsolved-science/pull/3754","relation":"related"},
-      {"source":"other","ref":"https://github.com/Okidoki9903/unsolved-science/pull/3794","relation":"related"}
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3754",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3794",
+        "relation": "related"
+      }
     ]
   },
   "impact": {
-    "what": "Two arbitrary rooted triangular cacti with K triangles in total can be joined by a pure snake and labeled at every final order from the bound m>=144(K+2). One rooted piece may be a single vertex.",
-    "why_it_matters": "The rooted pieces can branch arbitrarily and can be given without labelings. For each fixed typed skeleton with E segments, the same result covers a lower limiting fraction of at least E/576^(E-1) of its unlabelled subdivisions in each order residue.",
+    "what": "A snake can carry arbitrarily branching pieces at both ends and any prescribed subset of its eligible interior positions, including adjacent positions. All these graphs use one partition of triangle differences at each order.",
+    "why_it_matters": "The rooted pieces can branch arbitrarily and can be given without labelings. For each fixed typed skeleton with E segments, the same result covers a lower limiting fraction of at least E/288^(E-1) of its unlabelled subdivisions in each order residue.",
     "honest_size": "brick",
     "honest_size_reason": "It gives a reusable construction for arbitrary branching cores, with an explicit bound. Rosa's full conjecture stays open.",
-    "if_scaled": "A construction allowing several segments of comparable lengths could cover more of the subdivisions that lie outside the dominant-segment ranges.",
-    "limits": "The sufficient snake length can be large. The lower fraction applies to subdivisions of a fixed typed skeleton. Lean checks local placement lemmas. The written proofs and replay scripts verify the global inventories, incidence and counting argument."
+    "if_scaled": "Extending the permitted internal positions or reducing the length needed for the prescribed pieces would cover more branching geometries.",
+    "limits": "The connection must be long and the interior sites lie in a specified interval. Lean checks local edge and vertex placement and the donor-menu bound. The global construction, rooted pieces, counting and shape recovery use written proofs and separate literal replays."
   },
   "references": [
     "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",

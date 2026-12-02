@@ -31,7 +31,7 @@ class Capture:
             raise ValueError("incomplete emission")
 
 
-def score(rows, e, parents):
+def score(rows, e, parents, sites=()):
     n = len(rows)
     k = len(parents)
     hooked = int(e in (-1, 2))
@@ -85,6 +85,15 @@ def score(rows, e, parents):
     roots = [first[1], last[1]]
     if owners[roots[0]]!=[0] or owners[roots[1]]!=[len(snake)-1]:
         raise ValueError("a decoration is not at a private end vertex")
+    m = (n-e)//4
+    g_start = 1+2*m+int(e!=-1)+int(e==-1 and m%3==1)
+    for j in sites:
+        position = g_start+j
+        row = snake[position]
+        private = [v for v in row if owners[v]==[position]]
+        if len(private)!=1:
+            raise ValueError("internal site has no unique private vertex")
+        roots.extend(private)
 
     named = roots[:]
     seen = set(owners)
@@ -121,7 +130,7 @@ def main():
         )
         for parents in forests:
             for shift in ((0,1,2,3,4,5) if len(parents)==2 else (0,2,5)):
-                m = 144*(len(parents)+2)+shift
+                m = max(432,72*(len(parents)+2))+shift
                 _, n = build(m,e,parents)
                 graph = captures.pop()
                 if score(graph.rows,e,parents)!=n:
@@ -131,7 +140,7 @@ def main():
                 outcomes[e] += 1
         for parents in ((0,), (1,), (0,3,5,7), (1,2,3,6)):
             for shift in (0,1,2):
-                m = 144*(len(parents)+2)+shift
+                m = max(432,72*(len(parents)+2))+shift
                 _, n = build(m,e,parents)
                 graph = captures.pop()
                 if score(graph.rows,e,parents)!=n:
@@ -140,7 +149,7 @@ def main():
                 tested["triangles"] += n
                 outcomes[e] += 1
 
-    build(144*4,0,(0,1))
+    build(432,0,(0,1))
     graph = captures.pop()
     for rows, roots in ((graph.rows,(1,0)),
                         (graph.rows[:-1]+[graph.rows[-2]],(0,1)),
@@ -151,7 +160,8 @@ def main():
             tested["rejected corrupted graph controls"] += 1
         else:
             raise ValueError("corrupted graph passed")
-    for case in ((144*4-1,0,(0,1)),(144*4,3,(0,1)),(144*4,0,()),(144*4,0,(0,4))):
+    for case in ((431,0,(0,1)),(72*7-1,0,(0,1,2,3,4)),
+                 (432,3,(0,1)),(432,0,()),(432,0,(0,4))):
         try:
             build(*case)
         except ValueError as error:

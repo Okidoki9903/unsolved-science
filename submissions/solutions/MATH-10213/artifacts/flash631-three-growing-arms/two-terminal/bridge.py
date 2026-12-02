@@ -8,7 +8,27 @@ shared = run_path(str(Path(__file__).resolve().parents[1]/"terminal"/"check.py")
 pair = shared["pair"]
 
 
-def choose_grafts(m, e, parents, roots, width, gamma, rho, reserve, forbidden):
+def legal_grafts(m, orig, width, gamma, rho, distances, low_blocked, upper_occupied):
+    """Yield each legal distance and the corresponding two normalized marks."""
+    upper = orig >= width
+    u = orig-width if upper else orig
+    plus = 2*u <= 9*m
+    residue = (gamma if upper else rho-width-u if plus else u-gamma+width-rho)%3
+    first = next(d for d in (2,4,6) if d%3 == residue)
+    budget = (m-38)//24
+    for d in range(first,6*budget+1,6):
+        if d in distances:
+            continue
+        gap = gamma+2*d
+        if upper:
+            lo,hi = (u+gamma+d,u+gap) if plus else (u-d,u-gap)
+        else:
+            lo,hi = (u+gap,u+d) if plus else (u-gap,u-gamma-d)
+        if lo not in low_blocked and hi not in upper_occupied:
+            yield d,lo,hi
+
+
+def choose_grafts(m, e, parents, roots, width, gamma, rho, reserve, forbidden, choose):
     """Forbid collisions in the physical low and upper intervals separately."""
     low_occupied = set(roots)
     low_blocked = {v+t for v in roots for t in (-1,0,1)} | set(forbidden)
@@ -21,22 +41,18 @@ def choose_grafts(m, e, parents, roots, width, gamma, rho, reserve, forbidden):
     for i,parent in enumerate(parents[:len(parents)-int(reserve)]):
         orig = actual[parent]
         upper = orig >= width
-        u = orig-width if upper else orig
-        plus = 2*u <= 9*m
-        residue = (gamma if upper else rho-width-u if plus else u-gamma+width-rho)%3
-        first = next(d for d in (2,4,6) if d%3 == residue)
-        for d in range(first,30*(len(parents)+2)+1,6):
-            if d in distances:
-                continue
-            gap = gamma+2*d
-            if upper:
-                lo,hi = (u+gamma+d,u+gap) if plus else (u-d,u-gap)
-            else:
-                lo,hi = (u+gap,u+d) if plus else (u-gap,u-gamma-d)
-            if lo not in low_blocked and hi not in upper_occupied:
-                break
+        options = legal_grafts(m,orig,width,gamma,rho,distances,low_blocked,upper_occupied)
+        if choose is None:
+            selected = next(options,None)
+            if selected is None:
+                raise ValueError("no allowed row",i)
+            d,lo,hi = selected
         else:
-            raise ValueError("no allowed row",i)
+            by_distance = {d:(lo,hi) for d,lo,hi in options}
+            d = choose(i,tuple(by_distance))
+            if d not in by_distance:
+                raise ValueError("selected distance is not an allowed row",i,d)
+            lo,hi = by_distance[d]
         if (width+hi-rho)%3 or not all(4*m+16 <= v <= 5*m-16 for v in (lo,hi)):
             raise ValueError("interval or residue")
         distances.add(d)
@@ -52,20 +68,28 @@ def choose_grafts(m, e, parents, roots, width, gamma, rho, reserve, forbidden):
         i = len(parents)-1
         parent = parents[i]
         u = actual[parent]
-        if u >= width or u-1 in low_occupied or u in forbidden:
+        if u >= width or u in forbidden:
             raise ValueError("protected unit placement failed")
         n = 4*m+e
         p,q = pair(m,e,n-1)
         left_id = len(roots)+2*i
-        out.append((None,(u,u-1,u+n+q-1),(parent,left_id,left_id+1)))
+        unit = -1 if u-1 not in low_occupied else 1
+        if u+unit in low_occupied:
+            raise ValueError("reserved low is blocked on both sides")
+        out.append((None,(u,u+unit,u+n+q-int(unit<0)),(parent,left_id,left_id+1)))
+        if len(roots)>2:
+            modes["unit up" if unit>0 else "unit down"] += 1
     return distances,out,modes
 
 
-def build(m, e, parents):
-    """Roots are vertices 0 and 1. An unused root is a single-vertex piece."""
+def build(m, e, parents, choose=None, *, sites=()):
+    """End roots are 0 and 1. Interior roots follow in the specified site order."""
     k = len(parents)
-    if (e not in (-1,0,1,2) or k < 1 or m < 144*(k+2)
-        or any(not 0 <= p < 2+2*i for i,p in enumerate(parents))):
+    host_count = 2+len(sites)
+    if (e not in (-1,0,1,2) or k < 1 or m < max(432,72*(k+2)+24*len(sites))
+        or len(sites)>k or tuple(sites)!=tuple(sorted(set(sites)))
+        or any(not (m+3)//4<=j<=m//2 for j in sites)
+        or any(not 0 <= p < host_count+2*i for i,p in enumerate(parents))):
         raise ValueError("input outside two-root family")
     n = 4*m+e
     b = int(e == -1 and m%3 == 1)
@@ -81,11 +105,11 @@ def build(m, e, parents):
         ell,left0,W0,gamma,rho = 2*m-3+e,m,6*m+2+2*e,3,8*m+3*e+2
     U = left0+(ell+1)//2-1
     end_tip = U+gamma
-    h1 = 2*(5*m//16)
+    h1 = 2*((7 if sites else 5)*m//16)
     if e == -1:
         h1 = 3*m//4
         h1 -= (h1-2*(b+1))%6
-    h2 = 13*m//16
+    h2 = (15 if sites else 13)*m//16
     h2 -= (h2-1)%2
     special1,special2 = base+h1,base+h2
     p1,q1 = pair(m,e,special1)
@@ -102,15 +126,26 @@ def build(m, e, parents):
         forbidden = {v-width_z+1 for v in (other1,other2)}
     if forbidden & {root1,root2} or abs(root1-root2)<2:
         raise ValueError("invalid initial roots")
+    roots = [root1,root2]
+    site_ids = {base+j:2+i for i,j in enumerate(sites)}
+    if sites:
+        unavailable = {v+h for v in roots for h in (-1,0,1)}
+        if reserve:
+            unavailable.update(v+h for v in forbidden for h in (-1,0))
+        chi = b if e==-1 else beta+2 if e==2 else 2*e-1
+        additions = [5*m+chi-3*j//2 for j in sites]
+        if any(u in unavailable for u in additions):
+            raise ValueError("end-marker separation invariant failed")
+        roots.extend(additions)
     distances,grafts,counts = choose_grafts(
-        m,e,parents,[root1,root2],W0,gamma,rho,reserve,forbidden)
+        m,e,parents,roots,W0,gamma,rho,reserve,forbidden,choose)
     removed = {base+ell-d for d in distances}|{special1,special2}
     if e != 2:
         removed.add(n-1)
     left,right = 0,top
-    left_id,right_id = 2+2*k,3+2*k
+    left_id,right_id = host_count+2*k,host_count+2*k+1
     exterior_id = left_id if e == -1 else right_id
-    fresh = 4+2*k
+    fresh = host_count+2*k+2
     i = 0
     last = -1
     for index in range(n):
@@ -138,7 +173,11 @@ def build(m, e, parents):
             if index in (special1+1,special2+1) and not move_right:
                 raise ValueError("middle omitted row paid on the wrong side")
         lo,hi = left+gap,right-gap
-        if index == base+ell:
+        if index in site_ids:
+            tip = lo
+            if tip != roots[site_ids[index]]:
+                raise ValueError("incorrect interior site formula")
+        elif index == base+ell:
             tip = lo
             if tip != end_tip or left != U:
                 raise ValueError("final private")
@@ -165,8 +204,9 @@ def build(m, e, parents):
             tip = lo if lo>U and lo not in (3*m-1,end_tip) else hi
         else:
             tip = hi
-        inventory.emit(p,q,(left,right,tip),(left_id,right_id,fresh))
-        fresh += 1
+        tip_id = site_ids.get(index,fresh)
+        inventory.emit(p,q,(left,right,tip),(left_id,right_id,tip_id))
+        fresh += int(index not in site_ids)
         last = index
         i += 1
     inventory.emit(p1,q1,(exterior,root1,other1),(exterior_id,0,fresh))
@@ -183,7 +223,7 @@ if __name__=="__main__":
     for parents in ((0,),(1,),(0,1),(0,1,3,4,5,6),(0,1,0,1,0,1,0,1),(0,1,3,5,7,9,11)):
         for e in (-1,0,1,2):
             for delta in (0,1,2):
-                _,n=build(144*(len(parents)+2)+delta,e,parents)
+                _,n=build(max(432,72*(len(parents)+2))+delta,e,parents)
                 totals["graphs"] += 1
                 totals["triangles"] += n
     print(dict(totals))

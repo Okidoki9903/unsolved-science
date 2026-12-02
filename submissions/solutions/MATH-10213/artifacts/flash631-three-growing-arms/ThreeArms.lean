@@ -203,4 +203,92 @@ theorem eligible_two_root_row (up upper : Bool) (u g start : Int) (i k : Nat)
   have hjlt := List.mem_range.mp hj
   refine ⟨d,?_,?_,?_,?_,unused,hn,hf⟩ <;> omega
 
+/-- Normalized coordinates of the new marks, in order of their physical intervals. -/
+def lowMark (up upper : Bool) (u g d : Int) : Int :=
+  if upper then far up upper u g d else near up u g d
+
+def highMark (up upper : Bool) (u g d : Int) : Int :=
+  if upper then near up u g d else far up upper u g d
+
+/-- Each old low mark rules out its two neighbours as well as itself.
+The reserved low coordinates and the old upper marks exclude exact matches. -/
+def legal (up upper : Bool) (u g start : Int) (a : Nat)
+    (used low high reserves : List Int) : List Int :=
+  (choices start a).filter fun d =>
+    let x := lowMark up upper u g d
+    decide (d ∉ used ∧ (¬ ∃ v ∈ low, v-1 ≤ x ∧ x ≤ v+1) ∧
+      highMark up upper u g d ∉ high ∧ x ∉ reserves)
+
+/-- Along the menu, low marks advance by six or twelve, with either sign.
+Rounding recovers the unique possible distance from any of the three
+integers excluded by a low mark. -/
+private def lowKey (up upper : Bool) (u g start v : Int) : Int :=
+  let z := lowMark up upper u g start
+  let delta := if up then v-z else z-v
+  start+6*((delta+1)/(if upper then 6 else 12))
+
+private theorem lowKey_of_close (up upper : Bool) (u g start v d : Int) (a : Nat)
+    (hd : d ∈ choices start a) (hl : v-1 ≤ lowMark up upper u g d)
+    (hr : lowMark up upper u g d ≤ v+1) :
+    lowKey up upper u g start v = d := by
+  obtain ⟨j, _, rfl⟩ := List.mem_map.mp hd
+  cases up <;> cases upper <;> simp [lowKey, lowMark, near, far] at * <;> omega
+
+private def highKey (up upper : Bool) (u g v : Int) : Int :=
+  if upper then undoNear up u g v else undoFar up upper u g v
+
+private theorem highKey_of_mark (up upper : Bool) (u g d : Int) :
+    highKey up upper u g (highMark up upper u g d) = d := by
+  cases upper <;> simp [highKey, highMark, undo_near, undo_far]
+
+/-- Every prohibited menu entry is accounted for by one entry in the four
+input lists. The lists may contain duplicates or overlapping exclusions. -/
+theorem legal_length (up upper : Bool) (u g start : Int) (a : Nat)
+    (used low high reserves : List Int) :
+    a ≤ (legal up upper u g start a used low high reserves).length +
+      used.length + low.length + high.length + reserves.length := by
+  let menu := legal up upper u g start a used low high reserves
+  let lk := lowKey up upper u g start
+  let hk := highKey up upper u g
+  have cover : choices start a ⊆
+      menu ++ (used ++ (low.map lk ++ (high.map hk ++ reserves.map lk))) := by
+    intro d hd
+    simp only [List.mem_append]
+    by_cases hu : d ∈ used
+    · exact Or.inr (Or.inl hu)
+    by_cases hl : ∃ v ∈ low, v-1 ≤ lowMark up upper u g d ∧ lowMark up upper u g d ≤ v+1
+    · obtain ⟨v, hv, hleft, hright⟩ := hl
+      exact Or.inr (Or.inr (Or.inl (List.mem_map.mpr
+        ⟨v, hv, lowKey_of_close up upper u g start v d a hd hleft hright⟩)))
+    by_cases hh : highMark up upper u g d ∈ high
+    · exact Or.inr (Or.inr (Or.inr (Or.inl (List.mem_map.mpr
+        ⟨_, hh, highKey_of_mark up upper u g d⟩))))
+    by_cases hr : lowMark up upper u g d ∈ reserves
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (List.mem_map.mpr
+        ⟨_, hr, lowKey_of_close up upper u g start _ d a hd (by omega) (by omega)⟩))))
+    exact Or.inl (List.mem_filter.mpr ⟨hd, decide_eq_true ⟨hu, hl, hh, hr⟩⟩)
+  have h := (choices_nodup start a).length_le_of_subset cover
+  simp only [choices, List.length_map, List.length_range, List.length_append] at h
+  simpa only [menu, Nat.add_assoc] using h
+
+/-- At step i with s interior roots, at least A - (3i+s+4) distances survive. -/
+theorem mixed_menu_length (up upper : Bool) (u g start : Int) (a i s : Nat)
+    (used low high reserves : List Int) (hu : used.length ≤ i)
+    (hl : low.length ≤ i+s+2) (hh : high.length ≤ i) (hr : reserves.length ≤ 2) :
+    a-(3*i+s+4) ≤ (legal up upper u g start a used low high reserves).length := by
+  have := legal_length up upper u g start a used low high reserves
+  omega
+
+/-- The stated bridge length gives a nonempty menu at every step i < k. -/
+theorem mixed_menu_exists (up upper : Bool) (u g start : Int) (m i k s : Nat)
+    (hm : 72*(k+2)+24*s ≤ m) (hi : i < k)
+    (used low high reserves : List Int) (hu : used.length ≤ i)
+    (hl : low.length ≤ i+s+2) (hh : high.length ≤ i) (hr : reserves.length ≤ 2) :
+    ∃ d, d ∈ legal up upper u g start ((m-38)/24) used low high reserves := by
+  have h := mixed_menu_length up upper u g start ((m-38)/24) i s used low high reserves hu hl hh hr
+  apply List.exists_mem_of_ne_nil
+  intro he
+  rw [he, List.length_nil] at h
+  omega
+
 end ThreeArm
