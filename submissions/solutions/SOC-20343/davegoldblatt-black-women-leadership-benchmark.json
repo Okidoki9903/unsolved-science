@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20343",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Commentary on the 13 Grand Challenges for Social Work and the role of Black women in leading them, citing their underrepresentation as leaders in social work education.",
+  "spec_issue": {
+    "loophole": "The commentary cites Banks et al. (2018) for the underrepresentation of Black women leaders in social work education. It attributes this to 'intersecting forms of oppression'. In the preceding sentence, about professional sectors generally, it names racism, sexism and class prejudice as factors that thwart upward mobility and propagate occupational segregation. Underrepresentation is always relative to a benchmark. The passage does not say whether the comparison is to faculty, doctoral graduates, the profession or the population. Nor does it say which leadership roles count.",
+    "proposed_fix": "Define the measure. Take Black women's share of named leadership positions in schools of social work, such as deans and directors. Divide it by their share of a stated eligible pool, such as full-time faculty. Report that ratio alongside a ratio against the profession as a whole. Leadership-level shortfall and pipeline shortfall can then be told apart. Constructed contrast: two schools each have Black women in 12% of dean and director posts. At School A, Black women are 20% of full-time faculty, so the shortfall arises at promotion into leadership. At School B, Black women are 12% of faculty, so leadership mirrors the pool and any shortfall arises earlier, at faculty entry. The same headline leadership share fits both. The source's language about thwarted upward mobility and occupational segregation is compatible with either, so it does not by itself say which stage is at issue."
+  },
+  "artifact_file": "artifacts/davegoldblatt-black-women-leadership-benchmark/source_check.py",
+  "references": [
+    "https://doi.org/10.1093/sw/swaa041",
+    "https://academic.oup.com/sw/article-abstract/65/4/397/5911274"
+  ]
+}
