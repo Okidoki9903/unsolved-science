@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21083",
+  "title": "Temporal holdout of Jena annual biomass with and without sown richness",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py cache rerun",
+    "expected_runtime_minutes": 2
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 21083,
+  "deterministic_notes": "Fixed 2011–2014 fit and 2015–2019 holdout for the primary case. Ten thousand paired plot, year and crossed draws. Independent normal-equations forecast and interval replay.",
+  "datasets": [
+    {
+      "name": "Wagg et al., annual Jena experimental plot biomass, 2003–2019",
+      "url": "https://ndownloader.figshare.com/files/38132904",
+      "sha256": "12dbc3e8d143430bdb714bdaa799a97a4c0147d573b614d9486911d59d470b2c",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "Jena Experiment main plot design, independent PANGAEA design archive",
+      "url": "https://store.pangaea.de/Publications/Jena_Experiment/PlotInformationMainExperiment.txt",
+      "sha256": "7b7f1af497959a77a5ddefea5148b8d784b5d1b50a19f2925f9353426a83da70",
+      "license": "Public PANGAEA plot design; retrieved directly and not redistributed."
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "cacbacc67ec97186ec7609cea3806acd68ff34d4d06b9ed689abe9207b3c144b"
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "82c1d17309dcdf323f2107fbd0971380e7ad81b703a56cb2359c65e22641ffd9"
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "e21b52dc06a5c122ca62bb5923ed75ae1b208e3c03ca0af93c031b1a093c8777"
+    },
+    {
+      "path": "forecast_comparison.png",
+      "sha256": "3f47a500436021f76cb1ed207d4d83f4ef4fe165e9910437c2f52119d3a16768"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "a7e10f7113bb1fd1efbcf7ae3c7b7a2b335d157d231dd87c4a83fe90d638ef0d"
+    },
+    {
+      "path": "protocol_amendment.md",
+      "sha256": "c3fe21d39bdf97de80b813213683d43380fedc21a1543e0ec351e929710a1fa0"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "aad27b5446e337f6e97ccaacc011120771434188f2c5b9de543ff5286a4cf3ed"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "3f6876f5bc8855f33b5bb8384cb8eee03c820c43b8b485cb09a7e7594402fef4"
+    },
+    {
+      "path": "sources.json",
+      "sha256": "d8efb361d2a8f2b6eedff479513580846127bf9f2871918569950a51a5e680e4"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "4dfe8b45bc977bdbbb40981dff748a626b0e3fc74e6cf845fdf569900a87e5ab"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "plots",
+      "value": 69,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "test_plot_years",
+      "value": 345,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "training_plot_years",
+      "value": 276,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "rmse_lag_block",
+      "value": 146.82682518788852,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "rmse_with_richness",
+      "value": 143.93932020763165,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "rmse_gain_percent",
+      "value": 1.9666058818351706,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "plot_bootstrap_lower",
+      "value": -2.224515085780569,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "plot_bootstrap_upper",
+      "value": 5.093302953090618,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "persistence_mae",
+      "value": 98.1324183564232,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    }
+  ]
+}
