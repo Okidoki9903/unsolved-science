@@ -72,7 +72,7 @@ For fixed real \(x\) and the integer \(n\) specified after (1), \(n d_k=\log h_k
 
 ## Scope and reproduction
 
-This refines Open Problem 7 for the first missing **ordered** shape under the critical split law. In the unordered convention all oriented caterpillars collapse to a single shape and the least likely shape itself changes. The argument supplies neither its threshold law nor a numerical error bound at a specified finite \(n\). The largest repeated clade concerns a different statistic. [Earlier repeated-clade result](https://github.com/Okidoki9903/unsolved-science/pull/3951)
+This refines Open Problem 7 for the first missing **ordered** shape under the critical split law. In the unordered convention all oriented caterpillars collapse to a single shape and the least likely shape itself changes. The separate unordered proof gives its transition by a product over shape probabilities. A numerical error bound at a specified finite \(n\) remains open. [Unordered law](./unordered.md) The largest repeated clade concerns a different statistic. [Earlier repeated-clade result](https://github.com/Okidoki9903/unsolved-science/pull/3951)
 
 Run the exact checks and calculate the index and transition probabilities with the following commands from this directory. The prediction is asymptotic. The finite comparisons use exact rational tree probabilities.
 
@@ -84,8 +84,8 @@ python transition.py 9493109
 
 Exact enumeration checked 23,713 ordered shapes from two through eleven leaves, including the counts in each gap class. A separate occupancy recursion reproduced 602 factorial moments. Two calculations of finite coverage probabilities agreed in all 72 tests for target sizes two through four and host sizes one through 24. One keeps the bit mask of shapes seen in each host subtree and the other uses inclusion–exclusion with the size-count generating function. At 24 leaves the exact probabilities of seeing every three- and four-leaf ordered shape are 0.788483617381 and 0.000247818181, respectively, rounded to 12 decimals. An additional 2,970 exact root comparisons checked the successive harmonic gains. At 9,493,109 leaves the **asymptotic** law gives mass about 0.63212 at ten and 0.36788 at eleven. [Exact checks](./check.py) · [Output](./checks.json) · [Transition calculator](./transition.py)
 
-Lean 4.36.0 proves fringe transitivity, extension and monotonicity of coverage, injectivity of the oriented-caterpillar encoding, and the harmonic gap inequalities for every admissible split. The probability limit and the transfer from independent samples to a single tree have written proofs above. The independent kernel recheck and axiom audit passed on 130 declarations, including generated declarations for the inductive types. Run the following from the repository root. [Lean source](./Missing.lean)
+Lean 4.36.0 proves fringe transitivity, extension and monotonicity of coverage, injectivity of the oriented-caterpillar encoding, and the harmonic gap inequalities for every admissible split. The probability limit and the transfer from independent samples to a single tree have written proofs above. The independent kernel recheck and axiom audit passed on 147 declarations in the combined file, including generated declarations for the inductive types. Run the following from the repository root. [Lean source](./Missing.lean)
 
 ~~~sh
-python tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/ARXB-30006/artifacts/rickydash-first-missing-ordered/Missing.lean
+python tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/ARXB-30006/artifacts/rickydash-first-missing/Missing.lean
 ~~~

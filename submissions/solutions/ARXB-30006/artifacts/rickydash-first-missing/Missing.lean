@@ -145,4 +145,67 @@ theorem large_branch_factor {m j : Nat} (hm : 2*(j+2) ≤ m) (h6 : 6 ≤ m) :
   rw [h0]
   exact Rat.le_trans (harmonic_mono (by omega)) (gain_at_branch hm)
 
+/-- Presence of all requested labels in a finite list of sampled types. -/
+def collected {α : Type} (wanted draws : List α) : Prop :=
+  ∀ a, a ∈ wanted → a ∈ draws
+
+theorem collected_append_left {α : Type} {w a : List α} (b : List α)
+    (h : collected w a) : collected w (a ++ b) := by
+  intro x hx
+  exact List.mem_append.mpr (Or.inl (h x hx))
+
+theorem collected_append_right {α : Type} (a : List α) {w b : List α}
+    (h : collected w b) : collected w (a ++ b) := by
+  intro x hx
+  exact List.mem_append.mpr (Or.inr (h x hx))
+
+theorem batch_obstruction {α : Type} {w a b : List α}
+    (h : ¬collected w (a ++ b)) : ¬collected w a ∧ ¬collected w b :=
+  ⟨fun ha => h (collected_append_left b ha), fun hb => h (collected_append_right a hb)⟩
+
+theorem first_arrival_witness {α : Type} {w a b : List α}
+    (h : collected w (a ++ b)) (ha : ¬collected w a) :
+    ∃ x, x ∈ w ∧ x ∉ a ∧ x ∈ b := by
+  classical
+  apply Classical.byContradiction
+  intro no
+  apply ha
+  intro x hx
+  cases List.mem_append.mp (h x hx) with
+  | inl a => exact a
+  | inr b => exact Classical.byContradiction (fun absent => no ⟨x, hx, absent, b⟩)
+
+def factorProduct : List Rat → Rat
+  | [] => 1
+  | a::rest => a * factorProduct rest
+
+theorem product_nonneg (xs : List Rat) (h : ∀ x ∈ xs, 0 ≤ x) : 0 ≤ factorProduct xs := by
+  induction xs with
+  | nil => decide +kernel
+  | cons x xs ih =>
+    exact Rat.mul_nonneg (h x (by simp)) (ih (fun y hy => h y (by simp [hy])))
+
+theorem product_at_most_one (xs : List Rat) (h : ∀ x ∈ xs, 0 ≤ x ∧ x ≤ 1) :
+    factorProduct xs ≤ 1 := by
+  induction xs with
+  | nil => exact Rat.le_refl
+  | cons x xs ih =>
+    have hx := h x (by simp)
+    have tail := ih (fun y hy => h y (by simp [hy]))
+    have step := Rat.mul_le_mul_of_nonneg_left tail hx.1
+    simpa [factorProduct] using Rat.le_trans step (by simpa using hx.2)
+
+theorem product_append (xs ys : List Rat) :
+    factorProduct (xs ++ ys) = factorProduct xs * factorProduct ys := by
+  induction xs with
+  | nil => simp [factorProduct]
+  | cons x xs ih => simp [factorProduct, ih, Rat.mul_assoc]
+
+theorem subset_product_upper (xs ys : List Rat) (hx : ∀ x ∈ xs, 0 ≤ x)
+    (hy : ∀ y ∈ ys, 0 ≤ y ∧ y ≤ 1) :
+    factorProduct (xs ++ ys) ≤ factorProduct xs := by
+  rw [product_append]
+  have step := Rat.mul_le_mul_of_nonneg_left (product_at_most_one ys hy) (product_nonneg xs hx)
+  simpa using step
+
 end MissingClade
