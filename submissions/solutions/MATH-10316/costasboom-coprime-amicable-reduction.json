@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10316",
+  "contribution_type": "reduction",
+  "github_handle": "costasboom",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "Lean 4 proves an exact criterion for coprime amicable pairs in terms of the smaller member and excludes all prime powers as that member.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "proof_file": "artifacts/costasboom-coprime-amicable-reduction/CoprimeAmicableReduction.lean",
+  "reduction": {
+    "target": "Existence of a positive integer m with candidate partner n=s(m)>m, gcd(m,sigma(m))=1, and sigma(m*n)=(m+n)^2.",
+    "argument": "Here s is the proper-divisor sum and sigma is the total divisor sum. The first aliquot equality sets n=s(m), so sigma(m)=m+n and gcd(m,n)=gcd(m,sigma(m)). Under coprimality, multiplicativity gives sigma(m*n)=sigma(m)*sigma(n). Cancelling the positive factor m+n shows that sigma(m*n)=(m+n)^2 is equivalent to s(n)=m. Lean checks both directions. A separate theorem shows by induction on the exponent that the proper-divisor sum of a prime power is strictly smaller than the prime power, which excludes every prime power as m."
+  }
+}
