@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30048",
+  "contribution_type": "spec_audit",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "GPT-6.2"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "Xu and Riesen’s 2026 preprints prove a finite-group G-crossed braided category structure for twisted VOA modules under hypotheses covering Huang’s Conjecture 6.2. The audit adds their precise scopes and distinguishes crossed tensor structure from the other orbifold questions in the source.",
+  "spec_issue": {
+    "loophole": "Huang’s §6 Conjecture 6.2 concerns all twisted sectors for a finite automorphism group G of a simple CFT-type, self-contragredient, C2-cofinite VOA with all grading-restricted generalized modules completely reducible. The generic catalog criterion could accept reconstructing a previously established category, or verifying properties of Mod(V^G) alone as evidence for the full G-crossed structure. McRae’s earlier Theorem 4.15 gave a route under hypotheses on the orbifold. Xu’s October 2026 preprint gives the faithfully G-graded crossed braided fusion category for strongly rational V, with tensor products representing twisted intertwining operators. Riesen’s November 2026 preprint Theorem 1.5 gives a natural G-crossed braided tensor category on the direct sum of grading-restricted generalized g-twisted module categories for any simple C2-cofinite CFT-type V and finite G. Its equivariantization is braided tensor equivalent to Mod(V^G). Riesen’s theorem covers the original hypotheses and also allows nonsemisimple V-module categories.",
+    "proposed_fix": "Mark Conjecture 6.2 as addressed by the two cited preprints and state their hypotheses separately. A new category claim must name the VOA and group hypotheses, the module category in each g-sector, tensor product, G-action with conjugation of grades, crossed braiding and their coherence, and the precise extension of these results. A construction only of the equivariant category must also identify and verify the twisted-sector data to count as a result on Conjecture 6.2. Keep any additional analytic claim tied to the exact associativity, commutativity or modular-invariance assertion in Conjectures 6.1 and 6.3 or Problem 6.4. For a modularity claim, specify whether it concerns the crossed ribbon category or transformation of specified twisted correlation functions. Xu’s follow-up gives crossed categorical modularity for the strongly rational finite-G setting. Ask the submitter to identify and prove the additional assertion or to substantiate a concrete gap in a cited proof."
+  },
+  "acknowledges": [
+    "ARXP-30048/desenyon-spec-audit-schellekens-resolved",
+    "ARXP-30048/jakeybakeypants-spec-audit-arxp-30048-formal-tier-numeric-bypass"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/1606.04493v2#page=9",
+    "https://arxiv.org/abs/1910.13226",
+    "https://arxiv.org/abs/2610.29130v1",
+    "https://arxiv.org/pdf/2611.03611v1#page=3",
+    "https://arxiv.org/abs/2610.34193v1",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3307",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3099",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1800"
+  ]
+}
