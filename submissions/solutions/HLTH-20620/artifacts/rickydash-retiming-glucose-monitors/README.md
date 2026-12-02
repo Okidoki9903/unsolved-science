@@ -57,3 +57,5 @@ In 2,871 timestamped test pairs from 18 people, the best reassignment within eac
 ## Three commercial monitors in six adults
 
 Two independent PDF engines recovered all 19,010 wearable marks from twelve 48-hour experiments. At the two-minute time tolerance five adults supplied nine visits with all three device comparisons. The 11,371 pair observations had an equal-visit mean absolute difference of 32.44 mg/dL, of which 21.79 mg/dL (67.15%) survived optimal within-visit reassignment. At 150 seconds all twelve visits contributed, and 67.63% remained. The plotted time increment is about 13 seconds. Trial staff calibrated the devices against common venous measurements. [Methods, coverage and independent replay](./damiano-2013/README.md) · [Damiano et al.](https://doi.org/10.2337/dc12-0070)
+
+A 15-minute limit on each reassigned pair left 99.64% of the two-minute cohort’s original mean absolute difference. All 345 time-restricted assignment minima and 69 critical radii have independent checks. [Finite-time results and proof](./damiano-2013/displacement.md)

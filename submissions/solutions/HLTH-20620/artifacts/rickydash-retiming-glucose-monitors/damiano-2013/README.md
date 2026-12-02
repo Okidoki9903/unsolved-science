@@ -2,6 +2,8 @@
 
 The Abbott FreeStyle Navigator, Dexcom Seven Plus and Medtronic Guardian were worn simultaneously during two inpatient visits per adult. At the prespecified two-minute matching tolerance, nine visits from five adults contained observations for all three device comparisons. On these 11,371 pair observations the mean absolute difference was **32.44 mg/dL**. Reassigning the same values in the best possible order within each visit and device pair left **21.79 mg/dL, or 67.15%**. Each visit and each device comparison received equal weight. Three visits had no Seven Plus–Guardian pairs within two minutes. The two-minute result for all twelve complete visits is therefore unavailable. At 150 seconds all twelve visits from all six adults contributed all three comparisons, and **67.63%** remained. [Primary study](https://doi.org/10.2337/dc12-0070) · [Author-hosted paper and twelve supplementary figures](https://sites.bu.edu/bionicpancreas/files/2014/07/DamianoCGM2013.pdf) · [Protocol committed before extraction](https://github.com/RickyDash/unsolved-science/commit/07fcc2d6c35291ade81d0892c5d1aeea785c81fd)
 
+A further fixed-support analysis allowed only nearby reassignments. Requiring every reassigned pair to remain within 15 minutes left 99.64% of the primary disagreement. The median horizon required to attain the unrestricted floor was 19.85 hours across 27 visit–pair comparisons. [Certified time-restricted bounds](./displacement.md)
+
 ## Coverage and timing
 
 | Maximum time gap | Visits with all comparisons | Pair observations in complete visits | Original mean absolute difference (mg/dL) | Minimum (mg/dL) | Retained |
