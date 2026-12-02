@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22030",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Kottwitz's centrality conjecture is proved (Thm 0.3); the unresolved item is a local model diagram for general Shimura varieties.",
+  "spec_issue": {
+    "loophole": "The catalog labels the paper an open frontier, but Kottwitz's conjecture is proved as Theorem 0.3 and the étale-local comparison is proved in the PEL case as Theorem 0.2. The only unresolved statement in the excerpt is the conjecture stated after Theorem 0.2 (Introduction, p.3) about general Shimura varieties.",
+    "proposed_fix": "Take a Shimura variety with local data (G, K, {μ}), where G splits over a tamely ramified extension of Q_p and K is parahoric. Construct an integral model over the ring of integers of the local reflex field that admits a local model diagram, so that it is étale-locally isomorphic to the Pappas–Zhu local model M^loc for (G, K, {μ}) (conjecture after Theorem 0.2, p.3). Success means producing such a model for general Shimura data of this kind, not only for the PEL data covered by Theorem 0.2 or for isolated additional cases. A submission that treats only PEL data with G connected, tamely ramified, and a parahoric lattice-chain stabilizer merely reproduces Theorem 0.2. One that proves centrality of the semisimple Frobenius trace reproduces Theorem 0.3; neither addresses the conjecture."
+  },
+  "artifact_file": "artifacts/davegoldblatt-local-model-diagram-beyond-pel/source_check.py",
+  "references": [
+    "https://doi.org/10.1007/s00222-012-0442-z",
+    "https://arxiv.org/pdf/1110.5588"
+  ]
+}

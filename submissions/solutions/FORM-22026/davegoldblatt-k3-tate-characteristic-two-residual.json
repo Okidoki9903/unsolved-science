@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22026",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Tate conjecture for K3 surfaces is proved over finitely generated fields of characteristic ≠ 2; the paper leaves characteristic 2 as a question.",
+  "spec_issue": {
+    "loophole": "The catalog labels the whole title as open, but Theorem 1 (p.1) is proved for characteristic not equal to 2. The only residual question the excerpt states is the extension to characteristic 2, in 'Further remarks' (p.4).",
+    "proposed_fix": "Scoped residual task, per 'Further remarks' (p.4): for a K3 surface X over a finitely generated field k of characteristic 2 and a prime ℓ invertible in k, decide whether the ℓ-adic Chern class map from Pic(X)⊗Q_ℓ to the Galois invariants of H²_ét(X_{k^sep}, Q_ℓ(1)) is an isomorphism. Success is a proof valid at p=2. The paper names the obstacle as the lack of a good theory of integral models of orthogonal Shimura varieties over 2-adic rings of integers. Reproducing Theorem 1 for characteristic ≠ 2 is a separate, already-proved target. An argument that runs through the étale period map of Theorem 5 is insufficient, because that map and the regular model S(L_d) are constructed over Z[2^{-1}] and carry no information on the fibre at 2. A proof covering only finite fields of characteristic at least 5 merely repeats a case listed as already known on p.1."
+  },
+  "artifact_file": "artifacts/davegoldblatt-k3-tate-characteristic-two-residual/source_check.py",
+  "references": [
+    "https://doi.org/10.1007/s00222-014-0557-5",
+    "https://arxiv.org/pdf/1301.6326"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22024",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Logunov's Theorem 1.2: a harmonic function vanishing at the centre of a unit geodesic ball has nodal set of (n-1)-measure at least c(M,B).",
+  "spec_issue": {
+    "loophole": "The catalog presents this as an open frontier, but Theorem 1.2 (p.1) is a proved statement of Nadirashvili's conjecture, with Theorem 1.1 the proved eigenfunction lower bound. The card states no object, hypothesis or constant dependence.",
+    "proposed_fix": "Reproduce Theorem 1.2 (p.1): for a C^∞ Riemannian manifold M and a geodesic ball B of radius 1, show there is c>0 depending only on M and B such that every harmonic h on B vanishing at the centre of B satisfies H^{n-1}(Z_h ∩ B) ≥ c. Success means one constant valid for all such h simultaneously. The eigenfunction form (Theorem 1.1, c√λ ≤ H^{n-1}(Z_u ∩ B) for λ>λ0) is a separate target, linked by the passage to harmonic functions that p.1 describes. The constant function h ≡ 1 is harmonic with empty zero set, so the bound is false without the vanishing-at-centre hypothesis and a correct formulation must reject that case. A proof giving a positive bound that depends on h is also insufficient, since Theorem 1.2 asserts c depends on M and B only."
+  },
+  "artifact_file": "artifacts/davegoldblatt-nodal-area-uniform-bound-vanishing-center/source_check.py",
+  "references": [
+    "https://doi.org/10.4007/annals.2018.187.1.5",
+    "https://arxiv.org/pdf/1605.02589"
+  ]
+}
