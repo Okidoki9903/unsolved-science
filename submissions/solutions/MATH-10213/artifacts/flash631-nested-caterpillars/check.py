@@ -14,7 +14,8 @@ def main():
     checkers = (
         "pure/check.py", "check_zero_three.py", "check_one.py", "near2.py",
         "prescribed/prescribed_one.py", "prescribed/prescribed_small.py",
-        "joints/one_pendant.py", "joints/near2.py", "private/ordinary.py", "private/odd-verify.py",
+        "joints/one_pendant.py", "joints/near2.py", "joints/near3.py",
+        "private/ordinary.py", "private/odd-verify.py",
     )
     for checker in checkers:
         result = subprocess.check_output([sys.executable, "-I", "-B", checker],

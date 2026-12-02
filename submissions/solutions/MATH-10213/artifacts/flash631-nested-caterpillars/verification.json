@@ -2,11 +2,11 @@
   "baseCommit": "9d2a5c4e874b39db9b03ed65fd520c98561177db",
   "logicalProcessors": 1,
   "evidenceSource": "Git-index file bytes",
-  "relativeLinksChecked": 49,
+  "relativeLinksChecked": 54,
   "python": {
     "version": "3.12.14",
     "command": "python -I -B check.py",
-    "elapsedSeconds": 65.248271,
+    "elapsedSeconds": 254.156,
     "result": {
       "pure/check.py": {
         "verifiedOrders": 2051,
@@ -449,6 +449,7 @@
       "prescribed/prescribed_small.py": "2 8 2\n3 25 2\n4 108 1\n5 225 4\n6 496 0\n7 1183 0\n8 0 0\n9 0 0\n10 0 0\n11 0 0\n12 0 0",
       "joints/one_pendant.py": "5050 literal prescribed-joint graphs",
       "joints/near2.py": "4160 distinct order/joint cases, all hooked spectra and path locations verified.",
+      "joints/near3.py": "4096 complete order/joint checks at orders 3 through 255.",
       "private/ordinary.py": {
         "ordersFrom": 4,
         "ordersThrough": 320,
@@ -462,7 +463,7 @@
         "finiteSiteTargets": 14280,
         "finiteUnknowns": {},
         "sampledFormulaPlacements": 3556,
-        "elapsedSeconds": 34.986488
+        "elapsedSeconds": 128.678658
       }
     }
   },
@@ -2245,17 +2246,22 @@
     "NEAR2.md": "738c7d45eda840946ce762c50a2d7af10f2ce876d6b1fed27abe3fa572fe5fce",
     "NestedBounds.lean": "9baced370ce98e741ee9a11d968699e2ddec040fb137345cab41686afe84e353",
     "ONE.md": "7c5d8eeb385e71c65e1ab6b1224ec43874e6dd3dd71c1d1b4362c20115001bd7",
-    "README.md": "3999393986ac8e7e5cb8da308096e8c89f55fc4ed7f9adc88476b9d2c5b7bb78",
+    "README.md": "d3c15231c6cda6d7932dbb78baa84d9aca690e9b41bb84bbf0de15d77e82139e",
     "ZERO-THREE.md": "e9b5b368a1c1ee3f1adadb8718209121e2dad83adf8157715f322c8a277dc747",
-    "check.py": "6657a6cc7545effc00e7c88a7651a5fb8965807587764af179ccfd115d92b13f",
+    "check.py": "97bd566805896c55352c6518645caeebb01fab815725a23acdd2e4df7c410c72",
     "check_one.py": "1f398ac2bf33e6e5778a21fef27a49589498a8721bd63ad93532edd247f4d45e",
     "check_zero_three.py": "94e69db2cb1201a0d327f93f8969583c29212d1a62d9e71512b0d5b900c07f28",
     "joints/ORDINARY.md": "687ccc78139e42a3ab281600cd6412655cce823855a48fea52b66c350db9aebc",
+    "joints/THREE.md": "b54585e239b5355fc1ce789878eb1ca4543d048116bd054775ac803896384f5f",
     "joints/TWO.md": "2c096a27d893dc946947a0de60ea7a60994b7c925fc6d1f02705bc91a41205d9",
     "joints/near2.py": "09922fbb24012863aaf144e6f94f22dcde91b5bd12cd93a345149c0e4ca44534",
+    "joints/near3.py": "1a52364e1c3cc27e3afe39d01a4a14163edd2b39c609544b5c07847df7f7ddac",
     "joints/one_pendant.py": "61b7ff067c7fbab4dddcaf492fb2647679645cb26ce21dbc2cec4dcd8a3b041e",
+    "joints/prove_tail3.py": "95c6701dcc9497e0b9da8dda454ce2564985766e49aced81d08ae4af5da6bfff",
     "joints/small2.json": "3eeecfd74dae53a78b20fcf34b6ac7867033184938018900d702bcb819c8db46",
+    "joints/small3.json": "0d5ce4b85cb8b33c6cdf4cfe1674aad25b0be1866006b1736bf5366673c73714",
     "joints/small_joint.json": "f78bcfabd03cfe4c1a0af963962cbd669c1035c4a083d9ced5830dc8e0aece41",
+    "joints/tail3.json": "31a905fae4c4ca7e09543b69217b7a9865d39e3b52dbfe3a20c926e269e7e53e",
     "near2.py": "9d72c7a23a372c34ba143db278a62c39afca4a05f80998e2dd043ac9f482bd0b",
     "prescribed/ONE.md": "a5bcca6228c73da22a82d11f82c0178852edf983953b730683c43b0a0e177720",
     "prescribed/prescribed_one.py": "653623489c42d5203f760803fdc23df9cc1aaedce1b056e0ef175e8f93e8aa32",
@@ -2274,6 +2280,12 @@
     "pure/ZERO.md": "5788859ff34341c5d12e9608eb96a867242e2f870cc6c6a15449da198cf6d384",
     "pure/check.py": "db064c8404e0d6170667d427731641dbbc0f9761be5950f3bcd4081e692cd56a",
     "small.json": "e7e13e40439203e81ddc63ff0583d06f62e865c6b48d283f66b3414ee8e1d6f9",
-    "flash631-nested-caterpillars.json": "c25b5964fa2bf26b4c1273efb198c58592df90bd838f6f8b2b4b91ab74823ec5"
+    "flash631-nested-caterpillars.json": "78a0a95bbbfcf9600fa2fafccba5de8af167ec988c4e62bdc9f11da3aa165928"
+  },
+  "jointIntegerArithmetic": {
+    "command": "python -I -B joints/prove_tail3.py",
+    "elapsedSeconds": 8.11,
+    "z3Version": "4.13.3",
+    "result": "All 15 unbounded terminal cases UNSAT for a bad label, edge triple or joint."
   }
 }
