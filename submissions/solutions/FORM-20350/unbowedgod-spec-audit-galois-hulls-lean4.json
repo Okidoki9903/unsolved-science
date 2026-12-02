@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20350",
+  "contribution_type": "spec_audit",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "The 'open problem' in the title of the source is Question 2 of M. Cao (arXiv:2002.12892), and the source itself settles it, as do Li and Zhu (arXiv:2207.02535) and Verma et al. A re-proof would therefore pass for a solution. Lean 4 proves the known answer in full for every linear code over every finite field: dim Hull_l(C^perp_l) = dim Hull_l(C) = dim Hull_(e-l)(C), and x is in Hull_l(C^perp_l) iff x^(p^(2l)) is in Hull_(e-l)(C). The companion Question 1 (MDS codes with dimension k above floor((p^l+n)/(p^l+1)) and at most n/2 whose Galois hull can be determined) is, read literally, answered by one classical code: Lean proves that over every field with 3^e elements and for every l >= 1 the tetracode is MDS with n = 4, k = 2 > floor((3^l+4)/(3^l+1)) and equals its l-Galois hull. No open problem is claimed as solved; a machine-checkable replacement is proposed.",
+  "artifact_file": "artifacts/unbowedgod-spec-audit-galois-hulls-lean4/AUDIT.md",
+  "proof_file": "artifacts/unbowedgod-spec-audit-galois-hulls-lean4/GaloisHull.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement contains no problem; it only cites H. Li, 'An open problem of k-Galois hulls and its application' (Discrete Math. 346, 2023, 113361). (1) The open problem of the title is Question 2 of Cao (arXiv:2002.12892): is there an equality relating dim Hull_l(C) and dim Hull_l(C^perp_l)? According to its abstract the source settles it, and Li and Zhu (arXiv:2207.02535, Corollary 8) and Verma et al. proved the same equality independently. So the entry is marked open although its titled problem is a theorem, and a re-proof of a known result would pass as a solution. Lean 4 witness, for every linear code over every finite field: GaloisHull.finrank_galoisHull_dual, finrank_galoisHull_symm and galoisHull_dual_eq (the last one relates the codes themselves). (2) The companion Question 1 of Cao ('Can we construct MDS codes with a larger dimension k such that floor((p^l+n)/(p^l+1)) < k <= floor(n/2) and determine the corresponding dimensions of their Galois hulls?') is existential without any quantifier over the parameters, so a single example answers it. Lean 4 witness: the ternary tetracode over any field with 3^e elements, for every l >= 1 (GaloisHull.tetracode_answers_question_one). It was also answered in that form by Islam and Horlemann (arXiv:2211.05068) and by Wan and Zhu (arXiv:2412.05011).",
+    "proposed_fix": "Mark Question 2 as settled and replace the entry by a checkable form of Question 1. Let q = p^e, 1 <= l <= e-1, l different from e/2, r = p^gcd(l,e). For n > r+1, floor((p^l+n)/(p^l+1)) < k <= floor(n/2) and 0 <= h <= k, decide whether there is an [n,k]_q MDS code whose l-Galois hull has dimension h. The condition n > r+1 excludes codes extended from the fixed field of x -> x^(p^l), such as the tetracode, for which the Galois hull is just the Euclidean hull. Accept (i) a generator matrix G for parameters outside Table 1 of arXiv:2412.05011, verified by checking that all k x k minors are nonzero and that rank(G * sigma^l(G)^T) = k - h over an explicitly represented field, (ii) a proof that no such code exists, or (iii) a theorem covering an infinite family. State that re-proofs of the dimension equality do not count."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.disc.2023.113361",
+    "https://arxiv.org/abs/2002.12892",
+    "https://arxiv.org/abs/2207.02535",
+    "https://arxiv.org/abs/2211.05068",
+    "https://arxiv.org/abs/2412.05011"
+  ],
+  "payload": {
+    "theorems": [
+      "GaloisHull.finrank_galoisHull_dual",
+      "GaloisHull.finrank_galoisHull_symm",
+      "GaloisHull.galoisHull_dual_eq",
+      "GaloisHull.tetracode_answers_question_one"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20350/artifacts/unbowedgod-spec-audit-galois-hulls-lean4/GaloisHull.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
