@@ -48,6 +48,7 @@ query LiveActivity($owner: String!, $name: String!, $since: GitTimestamp!) {
       target {
         ... on Commit {
           history(first: 50, since: $since) {
+            pageInfo { hasNextPage }
             nodes {
               author {
                 user { login }
@@ -58,6 +59,7 @@ query LiveActivity($owner: String!, $name: String!, $since: GitTimestamp!) {
       }
     }
     pullRequests(states: OPEN, first: 100, orderBy: {field: UPDATED_AT, direction: DESC}) {
+      pageInfo { hasNextPage }
       nodes {
         updatedAt
         author { login }
@@ -82,45 +84,54 @@ def compute_live_metrics(
     now: dt.datetime,
     excluded: frozenset[str] | None = None,
 ) -> dict[str, Any]:
-    """Compute exact 60-minute contributor and CI-in-progress counts from GraphQL data."""
+    """Count 60-minute contributors and PRs in CI, flagging incomplete counts."""
     cutoff = now - dt.timedelta(minutes=60)
     excluded_set = load_excluded_accounts() if excluded is None else excluded
     repo = (payload.get("data") or {}).get("repository") or {}
     active_users: set[str] = set()
 
-    history = (((repo.get("defaultBranchRef") or {}).get("target") or {}).get("history") or {}).get("nodes") or []
-    for node in history:
+    target = (repo.get("defaultBranchRef") or {}).get("target") or {}
+    history = target.get("history") or {}
+    for node in history.get("nodes") or []:
         login = (((node or {}).get("author") or {}).get("user") or {}).get("login")
         if login and str(login).lower() not in excluded_set:
             active_users.add(str(login).lower())
 
     open_prs_in_ci = 0
-    prs = (repo.get("pullRequests") or {}).get("nodes") or []
-    for pr in prs:
+    prs = repo.get("pullRequests") or {}
+    pr_window_covered = False
+    for pr in prs.get("nodes") or []:
         if not isinstance(pr, dict):
             continue
         login = ((pr.get("author") or {}).get("login") or "").strip().lower()
-        if login in excluded_set:
-            continue
         upd_raw = pr.get("updatedAt")
         if upd_raw:
             try:
                 upd = dt.datetime.fromisoformat(str(upd_raw).replace("Z", "+00:00"))
-                if upd >= cutoff and login:
+                if upd < cutoff:
+                    # PRs are ordered by most recent update first.
+                    pr_window_covered = True
+                elif login and login not in excluded_set:
                     active_users.add(login)
             except ValueError:
                 pass
+        if login in excluded_set:
+            continue
         commits = (pr.get("commits") or {}).get("nodes") or []
         if commits:
             rollup = ((commits[-1] or {}).get("commit") or {}).get("statusCheckRollup") or {}
             if rollup.get("state") in ("PENDING", "EXPECTED"):
                 open_prs_in_ci += 1
 
+    history_has_more = bool((history.get("pageInfo") or {}).get("hasNextPage"))
+    prs_have_more = bool((prs.get("pageInfo") or {}).get("hasNextPage"))
     return {
         "updated_at": now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "window_minutes": 60,
         "active_contributors_60m": len(active_users),
         "open_prs_in_ci": open_prs_in_ci,
+        "active_contributors_60m_is_lower_bound": history_has_more or (prs_have_more and not pr_window_covered),
+        "open_prs_in_ci_is_lower_bound": prs_have_more,
     }
 
 

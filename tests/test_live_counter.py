@@ -59,6 +59,38 @@ class LiveCounterTests(unittest.TestCase):
         # bob (PENDING) + carol (EXPECTED); maintainer PR excluded
         self.assertEqual(metrics["open_prs_in_ci"], 2)
 
+    def test_live_metrics_mark_counts_affected_by_truncated_pages(self) -> None:
+        now = dt.datetime(2026, 12, 1, 14, 30, tzinfo=dt.timezone.utc)
+        repo = {
+            "defaultBranchRef": {"target": {"history": {"pageInfo": {"hasNextPage": False}}}},
+            "pullRequests": {
+                "pageInfo": {"hasNextPage": True},
+                "nodes": [{"author": {"login": "bob"}, "updatedAt": "2026-12-01T13:30:00Z"}],
+            },
+        }
+        payload = {"data": {"repository": repo}}
+
+        metrics = ulc.compute_live_metrics(payload, now, excluded=frozenset())
+        self.assertEqual(metrics["active_contributors_60m"], 1)
+        self.assertTrue(metrics["active_contributors_60m_is_lower_bound"])
+        self.assertEqual(metrics["open_prs_in_ci"], 0)
+        self.assertTrue(metrics["open_prs_in_ci_is_lower_bound"])
+
+        # The next PR page can only contain older updates, even when the oldest
+        # PR on the first page comes from an excluded account.
+        repo["pullRequests"]["nodes"].append(
+            {"author": {"login": "maintainer"}, "updatedAt": "2026-12-01T13:29:59Z"}
+        )
+        metrics = ulc.compute_live_metrics(payload, now, excluded=frozenset({"maintainer"}))
+        self.assertFalse(metrics["active_contributors_60m_is_lower_bound"])
+        self.assertTrue(metrics["open_prs_in_ci_is_lower_bound"])
+
+        repo["pullRequests"]["pageInfo"]["hasNextPage"] = False
+        repo["defaultBranchRef"]["target"]["history"]["pageInfo"]["hasNextPage"] = True
+        metrics = ulc.compute_live_metrics(payload, now, excluded=frozenset())
+        self.assertTrue(metrics["active_contributors_60m_is_lower_bound"])
+        self.assertFalse(metrics["open_prs_in_ci_is_lower_bound"])
+
     def test_live_counter_workflow_dispatches_deploy_without_pushing_to_main(self) -> None:
         wf = (ROOT / ".github" / "workflows" / "live-counter.yml").read_text(encoding="utf-8")
         self.assertIn("deploy.yml/dispatches", wf)

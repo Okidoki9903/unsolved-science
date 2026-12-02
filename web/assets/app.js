@@ -2305,7 +2305,13 @@ function loadLiveCounter() {
       const inCi = Number(d.open_prs_in_ci);
       if (!Number.isFinite(working) || !Number.isFinite(inCi)) return;
       const ago = ageMin <= 1 ? "just now" : `updated ${ageMin} min ago`;
-      pill.innerHTML = `<span class="live-pill-dot" aria-hidden="true"></span><span><strong>${working.toLocaleString()}</strong> working right now · <strong>${inCi.toLocaleString()}</strong> submissions in CI</span><span class="live-pill-age">${esc(ago)}</span>`;
+      const workingText = d.active_contributors_60m_is_lower_bound && working === 0
+        ? "Contributor count incomplete"
+        : `${d.active_contributors_60m_is_lower_bound ? "At least " : ""}<strong>${working.toLocaleString()}</strong> working right now`;
+      const ciText = d.open_prs_in_ci_is_lower_bound && inCi === 0
+        ? "CI count incomplete"
+        : `${d.open_prs_in_ci_is_lower_bound ? "at least " : ""}<strong>${inCi.toLocaleString()}</strong> submissions in CI`;
+      pill.innerHTML = `<span class="live-pill-dot" aria-hidden="true"></span><span>${workingText} · ${ciText}</span><span class="live-pill-age">${esc(ago)}</span>`;
       pill.classList.remove("hidden");
     })
     .catch(() => {});
