@@ -1,0 +1,381 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10078",
+  "title": "Living sapling ingrowth on persistent mapped northeastern forest boundaries",
+  "entrypoint": {
+    "script": "analyze.py",
+    "command": "python analyze.py --out-dir /tmp/fia-matched",
+    "expected_runtime_minutes": 0.2
+  },
+  "environment": {
+    "python": "3.12.14",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 10078,
+  "deterministic_notes": "20,000 state-stratified whole-plot bootstrap replicates using NumPy PCG64. Identical point estimates from SQL. All source columns needed for verification are preserved in field-snapshot.zip.",
+  "datasets": [
+    {
+      "name": "USDA FIA CT SURVEY",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/CT_SURVEY.zip",
+      "version": "Mon, 30 Nov 2026 21:54:26 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "52e877a7fa00ed92e07acff2124ad5142f588bba08cc2d46deca29ba8c4e765a"
+    },
+    {
+      "name": "USDA FIA CT PLOT",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/CT_PLOT.zip",
+      "version": "Mon, 30 Nov 2026 21:53:53 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "88b4281230fe444a339dc22b4dae5577c639c24ff9b68e82e1a80f311c3de555"
+    },
+    {
+      "name": "USDA FIA CT COND",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/CT_COND.zip",
+      "version": "Mon, 30 Nov 2026 21:53:33 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "bf80c935fed3f10200af078c7d7bc9dd379b7e52f42957630b94fbe7f1deb935"
+    },
+    {
+      "name": "USDA FIA CT SUBPLOT",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/CT_SUBPLOT.zip",
+      "version": "Mon, 30 Nov 2026 21:54:20 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "33062ce13c62f816b43b224a6a648a2f1c0a90880d0f9b3b298f814b2db41b70"
+    },
+    {
+      "name": "USDA FIA CT SUBP_COND",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/CT_SUBP_COND.zip",
+      "version": "Mon, 30 Nov 2026 21:54:22 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "43a38331b90b40a5d7bcb67f044db5fa3ad6b273efaf56c06501e320675ec365"
+    },
+    {
+      "name": "USDA FIA CT TREE",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/CT_TREE.zip",
+      "version": "Mon, 30 Nov 2026 21:55:04 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "12dc271f1593bcdb1970d79ff57066b7a972731f42636b5a6aa2f9fff180a617"
+    },
+    {
+      "name": "USDA FIA MA SURVEY",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/MA_SURVEY.zip",
+      "version": "Mon, 30 Nov 2026 22:01:44 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "41cfc5b16c21e49520d06178d195c3d9cfa541f0f49523f3fade81e3c827921a"
+    },
+    {
+      "name": "USDA FIA MA PLOT",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/MA_PLOT.zip",
+      "version": "Mon, 30 Nov 2026 22:00:58 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "d6f506c638245d73981d0ef5c2427fa4deb8aeea6d2b529ebd27cb81698b3614"
+    },
+    {
+      "name": "USDA FIA MA COND",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/MA_COND.zip",
+      "version": "Mon, 30 Nov 2026 22:00:36 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "670f2b51b661d5a1ab880917e756fc1a35587b4307d1f81404fdc3e4c27d4e8b"
+    },
+    {
+      "name": "USDA FIA MA SUBPLOT",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/MA_SUBPLOT.zip",
+      "version": "Mon, 30 Nov 2026 22:01:37 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "6dfe31e0bf185e78227ecf181af41ec9bde70d6ae62f3143fecec208988160af"
+    },
+    {
+      "name": "USDA FIA MA SUBP_COND",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/MA_SUBP_COND.zip",
+      "version": "Mon, 30 Nov 2026 22:01:40 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "33dfc5031e8d12cc7c29ab80649df2c20e50956e3482c725f7d8fe56431c53d9"
+    },
+    {
+      "name": "USDA FIA MA TREE",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/MA_TREE.zip",
+      "version": "Mon, 30 Nov 2026 22:02:56 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "95cba1c569dfafe00e2a41d68e2c2a3a82073d9d34e8b5ba1419db3f540084d2"
+    },
+    {
+      "name": "USDA FIA ME SURVEY",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/ME_SURVEY.zip",
+      "version": "Mon, 30 Nov 2026 22:59:07 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "46bcb719c16ba4162ae28137daac41059e048665922d2b5a37320fc8e583a709"
+    },
+    {
+      "name": "USDA FIA ME PLOT",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/ME_PLOT.zip",
+      "version": "Mon, 30 Nov 2026 22:56:27 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "f26cbc505fec150a5606d01ab53125d7c2392f6f23e66580ad764eb7073522b2"
+    },
+    {
+      "name": "USDA FIA ME COND",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/ME_COND.zip",
+      "version": "Mon, 30 Nov 2026 22:55:47 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "0e1a21d6977a8d495ac226ba59ced994682490b30c3939877c81b797e2a903fc"
+    },
+    {
+      "name": "USDA FIA ME SUBPLOT",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/ME_SUBPLOT.zip",
+      "version": "Mon, 30 Nov 2026 22:58:33 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "53a700d8dc7258db60d9561cc8d25dc1f1a37be185c0369b647b5b170fd02303"
+    },
+    {
+      "name": "USDA FIA ME SUBP_COND",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/ME_SUBP_COND.zip",
+      "version": "Mon, 30 Nov 2026 22:58:42 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "390ebf0eb943707b0361aed46000f6e0343e7d6fd96dff83b54d73bc23a733cd"
+    },
+    {
+      "name": "USDA FIA ME TREE",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/ME_TREE.zip",
+      "version": "Mon, 30 Nov 2026 23:14:51 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "3ad149baca5672862c4a75c7b62d30c027f7c84cd08147827398f348cc3b5e0b"
+    },
+    {
+      "name": "USDA FIA NH SURVEY",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/NH_SURVEY.zip",
+      "version": "Tue, 01 Dec 2026 00:42:13 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "b0eb3d8d467f11b12701eb69bd446f7983664e78e8b65ca5b0cfde5abe2e1272"
+    },
+    {
+      "name": "USDA FIA NH PLOT",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/NH_PLOT.zip",
+      "version": "Tue, 01 Dec 2026 00:41:18 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "f71dc719f4f07155363cf1bfc8866a803cc2990445b6c8190479b42b79a4e893"
+    },
+    {
+      "name": "USDA FIA NH COND",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/NH_COND.zip",
+      "version": "Tue, 01 Dec 2026 00:40:52 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "fe56aa047e58061f3e7119dad6d15b4744a1c5ce8b51d6f31669d79dcce9def4"
+    },
+    {
+      "name": "USDA FIA NH SUBPLOT",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/NH_SUBPLOT.zip",
+      "version": "Tue, 01 Dec 2026 00:42:05 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "73f64c54efaf5cd10726310b7187ec8f67e9c9d71105373b6525e3a3caf6ee44"
+    },
+    {
+      "name": "USDA FIA NH SUBP_COND",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/NH_SUBP_COND.zip",
+      "version": "Tue, 01 Dec 2026 00:42:09 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "f06d53b217dd3bd9476d184e79398c9c68bbc46f2d8b5c7d8ce937376d359d01"
+    },
+    {
+      "name": "USDA FIA NH TREE",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/NH_TREE.zip",
+      "version": "Tue, 01 Dec 2026 00:47:04 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "43eb5197f8a57c791afd9fedacbc313d1c63dfeb44553e0769887548abd24d39"
+    },
+    {
+      "name": "USDA FIA NY SURVEY",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/NY_SURVEY.zip",
+      "version": "Tue, 01 Dec 2026 01:41:39 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "8486bb37fbc3741019c48b81ad6b1419318ffadb260ec2d089bb62b72efddf40"
+    },
+    {
+      "name": "USDA FIA NY PLOT",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/NY_PLOT.zip",
+      "version": "Tue, 01 Dec 2026 01:39:16 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "55f62995247714c441bcc372db2cde7573566771fed37643cf0255928346ea48"
+    },
+    {
+      "name": "USDA FIA NY COND",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/NY_COND.zip",
+      "version": "Tue, 01 Dec 2026 01:38:31 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "f09f604a4484e23b8da09263ac6b75703ba5a4322168565ce00d1a6320f9d8bd"
+    },
+    {
+      "name": "USDA FIA NY SUBPLOT",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/NY_SUBPLOT.zip",
+      "version": "Tue, 01 Dec 2026 01:41:20 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "da82680639e4d07dfd6a309ad088878728b640409bf6948b08134ff295f56bd9"
+    },
+    {
+      "name": "USDA FIA NY SUBP_COND",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/NY_SUBP_COND.zip",
+      "version": "Tue, 01 Dec 2026 01:41:29 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "66621b147fbabb6dd12ac1e46bc0a518515ab6fd770cdd77976d8b6073df7b3e"
+    },
+    {
+      "name": "USDA FIA NY TREE",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/NY_TREE.zip",
+      "version": "Tue, 01 Dec 2026 01:49:56 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "02c702222fb93276e07c5a467825830e317212dceb5e1786ae97d7d79c3215af"
+    },
+    {
+      "name": "USDA FIA RI SURVEY",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/RI_SURVEY.zip",
+      "version": "Tue, 01 Dec 2026 05:32:32 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "0c1b411f59e60eaf882e82bc21d6c8c3019100acf2f529289257d2483384ba86"
+    },
+    {
+      "name": "USDA FIA RI PLOT",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/RI_PLOT.zip",
+      "version": "Tue, 01 Dec 2026 05:31:55 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "5516105d9f19fbbd698f78594c7134c10895f548baf731d848af555c57882aa9"
+    },
+    {
+      "name": "USDA FIA RI COND",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/RI_COND.zip",
+      "version": "Tue, 01 Dec 2026 05:31:26 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "4ed266893d3ebddeff1f2ea396197815f73b909ff3d275ed702bf64f8641d113"
+    },
+    {
+      "name": "USDA FIA RI SUBPLOT",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/RI_SUBPLOT.zip",
+      "version": "Tue, 01 Dec 2026 05:32:22 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "ce4455dec4c13379f495ddebf18b8a73ab760152b85de2bca28ce09f2a043af5"
+    },
+    {
+      "name": "USDA FIA RI SUBP_COND",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/RI_SUBP_COND.zip",
+      "version": "Tue, 01 Dec 2026 05:32:24 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "c87c0fb91ea99a3356f58e8d3440e3ee94ad3302abe68b75b59c3557583d5ca7"
+    },
+    {
+      "name": "USDA FIA RI TREE",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/RI_TREE.zip",
+      "version": "Tue, 01 Dec 2026 05:32:52 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "43771ea149afe7e3171516f79233833974cb837fceeb0f67cbfdecc786138bd9"
+    },
+    {
+      "name": "USDA FIA VT SURVEY",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/VT_SURVEY.zip",
+      "version": "Tue, 01 Dec 2026 03:46:36 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "37bbe673bdc688a6d16845f8b3d7c34df6df01ff801faa3aa19d7a82174a212f"
+    },
+    {
+      "name": "USDA FIA VT PLOT",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/VT_PLOT.zip",
+      "version": "Tue, 01 Dec 2026 03:45:13 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "4e0be30f7f63da1da06b5a32eccae1de8f86bad0e07b372fbcb1882e1665783f"
+    },
+    {
+      "name": "USDA FIA VT COND",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/VT_COND.zip",
+      "version": "Tue, 01 Dec 2026 03:44:45 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "b9113ac66f5a16b66ceaa4bb968c3d0f568e2446a46cfea63e0c8d30e82002eb"
+    },
+    {
+      "name": "USDA FIA VT SUBPLOT",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/VT_SUBPLOT.zip",
+      "version": "Tue, 01 Dec 2026 03:46:26 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "684fd50c95f1dc18afa44aeb6742674d3412b3156d2371239cb021c69a5cd733"
+    },
+    {
+      "name": "USDA FIA VT SUBP_COND",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/VT_SUBP_COND.zip",
+      "version": "Tue, 01 Dec 2026 03:46:31 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "9515580ac7385d954301aa15a1175c214ee4e7e7de3a4a337629410844af974a"
+    },
+    {
+      "name": "USDA FIA VT TREE",
+      "url": "https://apps.fs.usda.gov/fia/datamart/CSV/VT_TREE.zip",
+      "version": "Tue, 01 Dec 2026 03:49:56 GMT",
+      "license": "Public US federal data, USDA Forest Service (US Government work)",
+      "sha256": "b916c1fc5c3c68b8ef6d7291c156ecd75639a10d79ccfdbd8e72559aba2487f5"
+    }
+  ],
+  "files": [
+    {
+      "path": "analyze.py",
+      "sha256": "b98afbadeaf08610342c56cb8e93fe3b299b6ed5f425087b905dcede4654acb3"
+    },
+    {
+      "path": "design.txt",
+      "sha256": "4b7fb30e9fd8d258518d88d8ec8881c7c28fd4a32fe3de24ebc4a350552139b1"
+    },
+    {
+      "path": "extract.py",
+      "sha256": "54990cfb1ba134a3d0dc033fd57b6fb2a8bf0f755f29a4f58527bf1c994bb38c"
+    },
+    {
+      "path": "field-snapshot.zip",
+      "sha256": "e2916f811f4645de5d04e13a9543af7f4912f67cb55e0272c226d0c1cf4e677c"
+    },
+    {
+      "path": "flow.json",
+      "sha256": "1155ff12c554e9ea3ecde288da4e23b14914b89bc3626098eb4b9894b8af610f"
+    },
+    {
+      "path": "metrics.json",
+      "sha256": "db87f8451693f01c17c23f553f9e00a179cfbff87b282a874f65eb72565cc63c"
+    },
+    {
+      "path": "microplots.csv",
+      "sha256": "0ae2a26f1f50d3525371f8c58dec0bc7df623132250b59ff6494307d1b1e3b00"
+    },
+    {
+      "path": "plots.csv",
+      "sha256": "03d1cbbb6c8782445fe1c16dbdaf1afa26701dd49312f226943915f864824698"
+    },
+    {
+      "path": "prior-art.json",
+      "sha256": "cee3faca3eaa94dd7df5cedd934cd1b71ef1144892f43d9dc9061902c1ecad05"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "6979eeaed30ec7f45ff725f33240136e49c396fdf8a5ef12964fb2960c8a5d1e"
+    },
+    {
+      "path": "sources.json",
+      "sha256": "cbcff6e8d99f2c4ab2466019cd9a9a10eb1875de28ca165b012039a0594a8f1c"
+    },
+    {
+      "path": "study.md",
+      "sha256": "49d0d98e00ea6d9100b6be5cb08b7e1ab5d2ad23668b75a6295863761504c506"
+    },
+    {
+      "path": "verify_sql.py",
+      "sha256": "44c5a534281eba59529a7c17f2450243e40429956c2c1f6c32a827b4e672d21d"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Equal-plot boundary minus full, living sapling recruits/ha/year",
+      "output_file": "metrics.json",
+      "value": 6.362693032941977,
+      "tolerance": 1e-08
+    },
+    {
+      "metric": "Equal-plot boundary minus full, risk difference for any recruit",
+      "output_file": "metrics.json",
+      "value": 0.0672348484848485,
+      "tolerance": 1e-10
+    }
+  ]
+}
