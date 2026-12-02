@@ -10,9 +10,9 @@ A pure snake can also carry **any number of additional triangles at any one pres
 
 ## Cut paths and prescribed fans
 
-**All cut-path shapes at order $4s-1$ have an almost-graceful labeling for $1≤s≤16$ and $s≥38$.** Shapes with equal middle moves have one for every $s$. The constructions cover all sizes in this residue through 63 triangles and from 151 onward. At the remaining sizes, only shapes with opposite middle moves need further work. [Proof and replay](all-cut-paths-three/README.md)
+**All cut-path shapes at order $4s-1$ have an almost-graceful labeling for $1≤s≤17$ and $s≥32$.** Shapes with equal middle moves have one for every $s$. The constructions cover all sizes in this residue through 67 triangles and from 127 onward. At the remaining sizes, only shapes with opposite middle moves need further work. [Proof and replay](all-cut-paths-three/README.md)
 
-**All cut-path shapes at order $4m+2$ have an almost-graceful labeling for $0≤m≤12$, $m=18,21,24,25$, and $m≥27$.** Every size in this residue also works when the central move agrees with a neighbor. Among the isolated-middle cases, the open parameters in this argument are $m=13,14,15,16,17,19,20,22,23,26$. [Proof and replay](all-cut-paths-two/README.md)
+**All cut-path shapes at order $4m+2$ have an almost-graceful labeling for $0≤m≤12$, $m=18$, and $m≥21$.** Every size in this residue also works when the central move agrees with a neighbor. Among the isolated-middle cases, the open parameters in this argument are $m=13,14,15,16,17,19,20$. [Proof and replay](all-cut-paths-two/README.md)
 
 **Every triangular cactus whose cut vertices induce a path is graceful at every order congruent to 0 or 1 modulo 4, with no degree bound.** At $4m$ the proof uses the reversed Skolem and Davies pairings. Its choice of construction depends on whether the central move agrees with a neighbor. At $4m+1$ the two middle moves determine the repair in Bang’s pairing. The one-triangle graph has a direct labeling. Rosa’s conjecture for general triangular cacti remains open. [Complete $4m$ theorem](all-cut-paths-zero/README.md) · [Independent $4m$ checks](all-cut-paths-zero/independent/README.md) · [Complete $4m+1$ theorem](all-cut-paths-one/README.md)
 
@@ -53,14 +53,14 @@ Number the joints of a pure snake along its length. Choose any subset of the odd
 
 ## Cut-path shapes without a degree bound
 
-Let $F_n$ be the fraction of **unlabelled** $n$-triangle cut-path cacti that have a graceful or almost-graceful labeling, as required by their order. The endpoint words give a counting measure on compositions of $n-1$. Together the four residue theorems give $F_n=1$ for every $n\ge148$. The earlier quantitative estimates below also apply in the stated smaller ranges. [Measure and ordinary-order proofs](density/README.md)
+Let $F_n$ be the fraction of **unlabelled** $n$-triangle cut-path cacti that have a graceful or almost-graceful labeling, as required by their order. The endpoint words give a counting measure on compositions of $n-1$. Together the four residue theorems give $F_n=1$ for every $n\ge124$. The earlier quantitative estimates below also apply in the stated smaller ranges. [Measure and ordinary-order proofs](density/README.md)
 
 | Order | Fraction covered as the order grows |
 |---|---:|
 | $4m$ | $F_{4m}=1$ for every positive $m$. [Unrestricted cut paths](all-cut-paths-zero/README.md) |
 | $4m+1$ | $F_{4m+1}=1$ at every order. [Unrestricted cut paths](all-cut-paths-one/README.md) |
-| $4m+2$ | $F_{4m+2}=1$ for $m≤12$, $m=18,21,24,25$ and $m≥27$. [Unrestricted cut paths](all-cut-paths-two/README.md) · [Earlier frequency bound](density/RELOCATED-TWO.md) |
-| $4s-1$ | $F_{4s-1}=1$ for $1\le s\le16$ or $s\ge38$. Twelve occurrences of each letter in each quarter still suffice at intermediate orders. [Unrestricted cut paths](all-cut-paths-three/README.md) · [Quarter-count proof](density/quarter-counts/QUARTERS.md) |
+| $4m+2$ | $F_{4m+2}=1$ for $m≤12$, $m=18$ and $m≥21$. [Unrestricted cut paths](all-cut-paths-two/README.md) · [Earlier frequency bound](density/RELOCATED-TWO.md) |
+| $4s-1$ | $F_{4s-1}=1$ for $1\le s\le17$ or $s\ge32$. Twelve occurrences of each letter in each quarter still suffice at intermediate orders. [Unrestricted cut paths](all-cut-paths-three/README.md) · [Quarter-count proof](density/quarter-counts/QUARTERS.md) |
 
 At every order $4m$, the labelings also cover all cut-path shapes of maximum degree six. [Orders divisible by twelve](density/degree-six/GRAFT.md) At $3\nmid m$, every distribution of $k\le m-20$ joint pendants works. [Prescribed ordinary shapes](density/ORDINARY-INDIVIDUAL.md)
 

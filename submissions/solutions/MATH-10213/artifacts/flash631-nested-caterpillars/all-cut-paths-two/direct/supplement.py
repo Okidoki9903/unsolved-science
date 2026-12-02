@@ -62,6 +62,7 @@ def central(M):
     s.add(F[0]==0,*(And(a<=b,b<=a+1) for a,b in zip(F,F[1:])))
     for i,letter in enumerate((0,0,1,0,0),start=c-2):s.add(F[i+1]-F[i]==letter)
     for i in list(range(k-7,k+6))+list(range(M-5,M+2)):
+        if M==22 and not k-2<=i<=M:continue
         s.add(F[i+2]-F[i]<=1,F[N-i]-F[N-i-2]<=1)
     for tt in (0,1):
         ss=sub+[(V['turn'],IntVal(tt))]

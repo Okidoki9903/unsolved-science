@@ -1,0 +1,85 @@
+{
+  "scope": "s=17 and all s=32..37, appended to s<=16 or s>=38, n=4s-1",
+  "frozen earlier public revision": "891c1f95bd9c44839cd26b300a08a869dea1471b",
+  "environment": "Python 3.12.14, Z3 4.13.3 and .NET Framework C# on Windows, one process per computation.",
+  "commands": [
+    "python -I -B -O verify.py inventory",
+    "python -I -B -O control.py",
+    "python -I -B -O verify.py low 17",
+    "python -I -B -O verify.py high 32 33 34 35 36 37",
+    "python -I -B -O verify.py mirror 35"
+  ],
+  "literal controls": {
+    "positive": 770,
+    "prior L in second piece": 182,
+    "no claim": 22
+  },
+  "low": {
+    "compatible half pairs": 2509279594,
+    "boundary": 122
+  },
+  "high": {
+    "32": {
+      "whole-word matches": 25038439,
+      "terminal repairs": 4,
+      "bank pairs": 80363735,
+      "paired": 3,
+      "full": 41,
+      "integer": 2,
+      "empty": 23
+    },
+    "33": {
+      "whole-word matches": 24290341,
+      "terminal repairs": 62695,
+      "bank pairs": 85585157,
+      "paired": 1,
+      "full": 28,
+      "integer": 2,
+      "empty": 34
+    },
+    "34": {
+      "whole-word matches": 22894693,
+      "terminal repairs": 0,
+      "bank pairs": 70490785,
+      "paired": 1,
+      "full": 28,
+      "integer": 1,
+      "empty": 33
+    },
+    "35": {
+      "whole-word matches": 21498623,
+      "terminal repairs": 84233,
+      "bank pairs": 88757562,
+      "paired": 1,
+      "full": 29,
+      "integer": 1,
+      "empty": 18
+    },
+    "36": {
+      "whole-word matches": 5357392,
+      "terminal repairs": 400,
+      "bank pairs": 5357392,
+      "full": 22,
+      "integer": 1,
+      "empty": 23
+    },
+    "37": {
+      "whole-word matches": 4822660,
+      "terminal repairs": 10000,
+      "bank pairs": 4822660,
+      "full": 12,
+      "integer": 1,
+      "empty": 27
+    }
+  },
+  "independent symmetric census": "s=35 banks=8856,8856 labeled=39218796 unmatched=0 terminal=75078",
+  "SHA-256 (LF text)": {
+    "certificate.json": "7aa4b8fcb1bbdbaf5164869a89490c73d3ff45d6916ad1e1e7260d44b17fb85e",
+    "control.py": "857872f6b98c10c9f240e53fa231d73d668dd205315a4641708932a23ed846c7",
+    "Finite.cs": "64768169c96ea3320beba07e1641a788768f11943167d89a40ad5ce51e864377",
+    "PAIRED.md": "e76dac1162e54c232c7c8b8320c7a288db82f4eb0336db7ecb3fd36fed11e4b9",
+    "paired.py": "6ee7cbb39405e9799f39abd54bda5ea9c6cae310d5a3a743e0c38b85184a2f53",
+    "README.md": "93d4111535c4694ec5c8e505ea4a8cf664bd497f689dbb44a3ad2430fc4d3fc7",
+    "verify.py": "37a1d51935e8aa175f76a0ab7e8bc14cfd979087494bff2da7c325cfe913f25c"
+  }
+}

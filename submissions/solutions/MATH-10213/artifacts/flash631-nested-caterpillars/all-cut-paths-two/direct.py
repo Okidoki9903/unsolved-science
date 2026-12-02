@@ -55,14 +55,14 @@ def audit(m,triangles,word):
     jr=runs(joints);wr=runs(word)
     if len(set(joints))!=len(jr) or jr not in (wr,wr[::-1]):raise ValueError("run pattern")
 
-def place(m,w,p,d,family,turn,donors):
+def place(m,w,p,d,family,turn,donors,alternate=(),expect_switched=None):
     work,rows,ref,H,u,unit=prepared(m,w,p,d,family,turn)
     right=work[p]=='L'; c=2*m
     skipped={2*m+2+z for z in donors}
     marks=[];protected=set()
     for i in sorted(skipped):
         W,g,_=rows[i];side=-1 if right else 1
-        a,b=H+side*g,H+side*W
+        a,b=H+side*(W-g if i-2*m-2 in alternate else g),H+side*W
         marks.append((H,a,b));protected.update((a,b))
     if len(protected)!=2*d:raise ValueError("coincident donations")
     kept=[i for i in range(len(rows)) if i not in skipped]
@@ -79,7 +79,7 @@ def place(m,w,p,d,family,turn,donors):
             if not -d<=ref[j][0]-l<=d or ref[j][0]-l!=ref[j][1]-r:
                 raise ValueError("incorrect reference displacement")
     if not (ref[-1][1]-d<=R[-1] and L[-1]<=ref[-1][0]):raise ValueError("bounds on final endpoints")
-    U=L[-1]; switched=set(); coords={}; early=[]
+    U=L[-1]; switched=set(); late_indices=set(); coords={}; early=[]
     for i,j in enumerate(kept):
         W,g,kind=rows[j];lo=L[i]+g;hi=R[i]-g
         if kind=="C":
@@ -91,16 +91,17 @@ def place(m,w,p,d,family,turn,donors):
             if kind=='A':value=2 if work[0]=='L' else 12*m+5
             elif kind=='late':
                 value=lo if lo not in protected else hi
-                if value==hi:switched.add(value);switches['H regular late']+=1
+                if value==hi:switched.add(value);late_indices.add(j-2*m-2);switches['H regular late']+=1
             else:value=hi
         else:
             if kind in ('A','F'):value=lo
             elif kind=='E': value=lo if work[c]=='L' else hi
             elif kind=='G':
                 value=hi if hi not in protected else lo
-                if value==lo:switched.add(value);switches['O regular late']+=1
+                if value==lo:switched.add(value);late_indices.add(j-2*m-2);switches['O regular late']+=1
             else:raise ValueError(kind)
         coords[i]=value
+    if expect_switched is not None and late_indices!=set(expect_switched):raise ValueError("literal late switches",late_indices,expect_switched)
     es=coords.get(c,None)
     for i,lo,hi in early:
         preferred=lo<=u+2*m-3 if family=='H' else lo>U and lo!=es

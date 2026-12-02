@@ -73,6 +73,8 @@ public class Front39
             if(cut==1 && tmp[7]+letter>=0 && hh && (bit(b,0)==letter||bit(b,1)==letter))h=true;
             if(oo && (bit(b,2)==letter||bit(b,3)==letter))o=true;
         }
+        if (m==22) return o && ((cut==0 && p>=k-2 && p<=m) || (cut==1 && p>=m-2 && p<=m));
+        if (m==23 || m==26) return (h && p>=k-3) || (o && ((cut==0 && p>=k-2) || (cut==1 && p==k-2)));
         if (m==18 || m==21 || m==24) return cut==0 && o && p>=k-2;
         if (m==25 || m==28) return (h && p>=k) || (o && (cut==0 || (m-2<=p && p<=m)));
         if (m==27) return cut==0 && o;
@@ -81,11 +83,15 @@ public class Front39
     }
     public static void Main(string[] args){
         if (args.Length==0){for(int i=39;i<=41;i++)Console.WriteLine(Run(i));return;}
+        if (args.Length==1 && args[0]=="recipes"){
+            foreach(int m in new int[]{22,23,26})Console.WriteLine(Run(m));
+            return;
+        }
         if (args.Length==1 && args[0]=="supplement"){
             foreach(int m in new int[]{18,21,24,25,28})Console.WriteLine(Run(m));
             return;
         }
-        if (args.Length!=1 || args[0]!="bridge")throw new ArgumentException("expected bridge or supplement");
+        if (args.Length!=1 || args[0]!="bridge")throw new ArgumentException("expected bridge, supplement or recipes");
         Console.WriteLine(Run(27));
         for(int i=29;i<=38;i++)Console.WriteLine(Run(i));
     }
@@ -113,10 +119,10 @@ public class Front39
                 for(int j=0;j<13&&!clear;j++)if(bit(rec.near,j)==bit(rec.near,j+1))
                     clear=deletion(m,k,k-7+j,bit(rec.near,j),mid,a,temp);
                 bool flipped=(mid & (mid>>1))!=0 || (rec.near & (rec.near>>1))!=0;
-                if(m==18 || m==21 || m==24){
+                if(m==18 || m==21 || m==22 || m==23 || m==24 || m==26){
                     flipped=false;
-                    for(int j=0;j<7;j++)if(m-5+j>=k-2 && bit(mid,j)==1 && bit(mid,j+1)==1)flipped=true;
-                    for(int j=5;j<13;j++)if(bit(rec.near,j)==1 && bit(rec.near,j+1)==1)flipped=true;
+                    for(int j=0;j<7;j++)if(m-5+j>=k-2 && (m!=22 || m-5+j<=m) && bit(mid,j)==1 && bit(mid,j+1)==1)flipped=true;
+                    for(int j=5;j<13;j++)if((m!=22 || k-7+j<=m) && bit(rec.near,j)==1 && bit(rec.near,j+1)==1)flipped=true;
                 }
                 if(!clear||!flipped){
                     residual.Add(new Row(rec.near,mid,rec.q,rec.signature)); if(!clear)unclear.Add(rec.signature);remtags.Add(rec.signature);
@@ -145,9 +151,10 @@ public class Front39
         }
         int expected=m%3==0?0:m%3==1?5:8;
         if(m==18 || m==21 || m==24 || m==27)expected=2;
-        if(m==25 || m==28)expected=7;
+        if(m==22 || m==25 || m==28)expected=7;
+        if(m==23 || m==26)expected=10;
         if(states.Count!=expected)throw new Exception("unexpected half states");
-        if(paired!=(m%3==0?0:m%3==1?4:33))throw new Exception("unexpected paired count");
+        if(paired!=((m==23 || m==26)?49:m%3==0?0:m%3==1?4:33))throw new Exception("unexpected paired count");
         return String.Format("m={0}, initial={1}, live types={2}, extended={3}, unresolved half types={4}, compatible pairs guarded={5}",m,bank.Count,live.Count,tested,states.Count,paired);
     }
 }

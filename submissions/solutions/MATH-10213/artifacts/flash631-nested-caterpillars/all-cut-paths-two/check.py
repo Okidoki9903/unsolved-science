@@ -76,12 +76,12 @@ def finite(folder,orders):
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("part",nargs="?",choices=("quick","all","proof","finite","bridge","supplement","audit","hashes"),default="quick")
+    cli.add_argument("part",nargs="?",choices=("quick","all","proof","finite","bridge","supplement","recipes","audit","hashes"),default="quick")
     cli.add_argument("--orders",type=int,nargs="+",choices=range(13),metavar="M",help="replay only these finite orders")
     args=cli.parse_args()
     part=args.part
     if args.orders and part!="finite":cli.error("--orders applies only to finite")
-    if part in ("quick","all","bridge","supplement","hashes"):
+    if part in ("quick","all","bridge","supplement","recipes","hashes"):
         receipt=json.loads((HERE/"receipt.json").read_bytes())
         for key,digest in receipt["sha256"].items():
             raw=(HERE/key).read_bytes()
@@ -102,6 +102,9 @@ def main():
         if part in ("all","supplement"):
             subprocess.run([*program(folder,"FrontExtra",["Front39.cs"]),"supplement"],check=True)
             subprocess.run([sys.executable,"-I","-B","-O",str(HERE/"direct"/"supplement.py")],check=True)
+        if part in ("all","recipes"):
+            subprocess.run([*program(folder,"FrontRecipes",["Front39.cs"]),"recipes"],check=True)
+            subprocess.run([sys.executable,"-I","-B","-O",str(HERE/"direct"/"recipes.py")],check=True)
         if part in ("all","finite"):finite(folder,args.orders or range(13))
         if part in ("quick","all","audit"):
             for name in ("direct.py","repeated_controls.py","finite_controls.py"):

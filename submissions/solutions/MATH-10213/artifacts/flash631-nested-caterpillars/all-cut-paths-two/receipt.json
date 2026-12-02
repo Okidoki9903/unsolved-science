@@ -1,5 +1,5 @@
 {
-  "scope": "Cut paths at n=4m+2 for m=0..12, m in {18,21,24,25} or m>=27. Every repeated middle is covered at every hooked order. Remaining unrestricted isolated cases are m=13,14,15,16,17,19,20,22,23,26.",
+  "scope": "Cut paths at n=4m+2 for m=0..12, m=18 or m>=21. Every repeated middle is covered at every hooked order. Remaining unrestricted isolated cases are m=13,14,15,16,17,19,20.",
   "hash rule": "SHA-256 of repository LF text bytes; compressed inputs are hashed as stored.",
   "replay": "python -I -B -O check.py all",
   "dependencies": "Python 3.12, z3-solver 4.13.3, .NET Framework C# compiler on Windows or Mono mcs/mono on Linux.",
@@ -39,9 +39,9 @@
     "rejected corrupt controls": 1
   },
   "sha256": {
-    "check.py": "73e53700d826f122399e1d5c22ef4e2fc09732f61e93a1cf087f17acd751ace8",
+    "check.py": "6adb2160301f6918cfa20e6b029e7dfb42682a412ef785d35a0d22ea2e42f4c6",
     "direct-fixtures.json.gz": "f6ce58eab7686c2f5abad2e0e14f86242dc224685f7761aa1195d7451fa5b298",
-    "direct.py": "edd74e26b4a5c2b4e6e37fece0f9a73cfb0b719d04ae0fb85e33fd3e7abc0d26",
+    "direct.py": "6ab710e5d71ec59f5c0883eaf9b141da6ae833c6e5d93e8d5557bcfe982aecd3",
     "finite-counts.json": "7e45b0ddff52cec453852607253bb9955276ffc28b2f9b2e7d0e8a6600f745e9",
     "finite_controls.py": "37559f3075c681b202d7f534a7058e317c588ca70ff4e0d27c95832943864254",
     "HALF-ADVANCED.md": "c6955ef4a28bee40a9cd1d14e76764721045dd036cf19a1e9563b846c5662b4d",
@@ -53,7 +53,7 @@
     "ISOLATED.md": "689ecb799279ad9d252edf04bbad4c216114f9c4d56ff49d9b3c03a9470027cf",
     "PORTFOLIO.md": "6ea8f5232356ea3f0219a5b47920d34c4e24057ca162b02065ec927acb6e26c2",
     "PortfolioAudit.cs": "e05617872e1a9c009f5901539fe65498f4572dde7aecf8b3b57141b9c87755c4",
-    "README.md": "1193cc4dc737e999946c2024d850140fbc65d38ba93f6892c5af381c8f4c244e",
+    "README.md": "f5323528651f9dac571e5794da71538ab94f4152e909b29785c98ab3e912cecb",
     "REPEATED.md": "16501fe9b0d322ed4433114eb0dbef7e0fc4236ed30d49ae208d0275c8af4ac5",
     "repeated.py": "72984ca66059aac3e83e6f9e554db11455d49ff5bce5ac7f5ee5b6359105088a",
     "repeated_controls.py": "0bdebb2952abf2109747cfe5c20f1a72e26f4da9d906a1c6b3b4dd9d93af466e",
@@ -67,7 +67,7 @@
     "../density/path_density.py": "d84703426381e0fc87513c4cdde423b29cdd163034d669a0b4cd667e9c5acf4d",
     "../density/relocated_two.py": "095b034e80c4d8990e1f83716aec879f4faa43992c3baec7e0349ce761c995c4",
     "../density/degree-six-two/pairings.py": "dbce181bbeec5e5b5da7a89f3aedf9de30787786882b7b1daccad72eb2aeef7c",
-    "Front39.cs": "588c58bd1bea0ab3e69ae41478a7a92eebd8f12afc3ec1d3b9b129c4611454e7",
+    "Front39.cs": "360a4ddc0ff29cd5c35aac06c46e39a7e05f4f775ef3f7f10aa0db5624c9344f",
     "proof39.py": "887a002b4cbca37878d5daef0651bc3f2cf3570da1b4365058416b5f35dd6d37",
     "THIRTY-NINE.md": "ed7f516234410ce4dcd7981c15e8da1dca3da801592a5cbda2af2670fdf801cc",
     "HALF-LOW-K.md": "058bcdac40b8e20682a09ff15b792ef0c2838482351b83add399d19a444373a7",
@@ -77,7 +77,10 @@
     "direct/isolated.py": "b3ad6cd342efb76b68fba04957a8aa250fece12d4dc2616149307c71fee82121",
     "direct/REPEATED.md": "43a1721ce92f67c1125c315645ec7c540c77facccb38574fd49eaa910f041c65",
     "direct/FIVE-ORDERS.md": "13a12ef2e9d049f77b4cce2ed227a99a163cce3f3cbab98eb438f5fabaddcb0f",
-    "direct/supplement.py": "ee0ad3d979c5638684de37614511d7406d66b96636a6230edc7eacd295224048"
+    "direct/supplement.py": "184f8f8d4fc81043c42c6c227bc82f76eb023877eb8784b3edd97c7bc5c88f53",
+    "direct/THREE-ORDERS.md": "f44bd377d5e92c5cf35cc6dca16b10f43aa884eca692c5e45b176915c681bb56",
+    "direct/candidate-recipes.json": "c9785135680e1601de29b83a78ebf75dcd5597894306706678c83144c831e291",
+    "direct/recipes.py": "0c972f73938f16df9daddb42c26d81c8f77691903b71517eb9358552e7bf0cb7"
   },
   "earlier large order": {
     "minimum m": 72,
@@ -169,5 +172,33 @@
       18
     ],
     "replay": "python -I -B -O check.py supplement"
+  },
+  "fixed donor choices": {
+    "m": [
+      22,
+      23,
+      26
+    ],
+    "unresolved half types": [
+      7,
+      10,
+      10
+    ],
+    "compatible ordered pairs": [
+      4,
+      49,
+      49
+    ],
+    "whole graph samples": 118,
+    "crossed mark pairs": 14,
+    "m23 double left joint displacements": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "replay": "python -I -B -O check.py recipes"
   }
 }
