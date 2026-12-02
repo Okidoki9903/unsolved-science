@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30150",
+  "contribution_type": "reduction",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Lean 4 proof that question (a) of the source has a positive answer, so that the entry reduces to question (b). For compact metric state and action spaces, every continuous kernel, transition densities with respect to a finite reference measure satisfying Assumption 1, known continuous rewards and adversarially chosen initial states: for every eps > 0 one learner, independent of the number of episodes, has expected regret at most C + eps*T for all T and all transition laws in the class. No eigenvalue-decay or information-gain condition is used. The benchmark is proved to be the supremum of the policy values. Question (b), the order-optimal rate, is not addressed, so this is not filed as a solution. Prior art: sublinear regret for Matern kernels (Maran et al. 2024) and the Sobolev minimax rate (Hu and Simchi-Levi, arXiv:2610.34045); the covering and exponential-weights arguments are standard.",
+  "artifact_file": "artifacts/unbowedgod-no-regret-all-kernels-lean4/REDUCTION.md",
+  "proof_file": "artifacts/unbowedgod-no-regret-all-kernels-lean4/NoRegret.lean",
+  "reduction": {
+    "target": "Question (b) of arXiv:2406.15250 alone: the minimax regret rate and an order-optimal algorithm",
+    "argument": "Section 4 of the source asks (a) whether a no-regret algorithm exists under Assumption 1 and (b) for the optimal rate. Let S and A be compact metric spaces, k continuous on S x A with feature map Phi, mu a finite reference measure on S, and let the transition densities satisfy Assumption 1 with constant u. Then |[P_h V](z) - [P_h V](z')| <= H u mu(S) ||Phi z - Phi z'|| for 0 <= V <= H, so all optimal state-action values share a modulus of continuity that depends only on known data. Policies constant on the cells of a fine partition of S with actions from a finite net form a finite family containing a near-optimal policy for every transition law in the class, from every initial state (KernelRL.exists_net). Exponential weights over this family, updated once per episode with a coin whose bias is the normalized return, competes with the best member for every choice of initial states (KernelRL.exp3_regret). Hence for every eps > 0 one learner has expected regret at most C + eps*T for all T, uniformly over the class (KernelRL.no_regret_uniform, KernelRL.no_regret), and the benchmark is the supremum of policy values (KernelRL.isLUB_values). So (a) is settled affirmatively for every continuous kernel on a compact domain, and the entry reduces to (b)."
+  },
+  "references": [
+    "https://arxiv.org/abs/2406.15250",
+    "https://arxiv.org/abs/2610.34045",
+    "https://arxiv.org/abs/2410.24071"
+  ],
+  "payload": {
+    "theorems": [
+      "KernelRL.no_regret_uniform",
+      "KernelRL.no_regret",
+      "KernelRL.exists_net",
+      "KernelRL.exp3_regret",
+      "KernelRL.isLUB_values"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/ARXC-30150/artifacts/unbowedgod-no-regret-all-kernels-lean4/NoRegret.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
