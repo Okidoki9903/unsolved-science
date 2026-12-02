@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21992",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Theorem B: on a log Fano manifold, a unique twisted Kähler–Einstein current exists iff Aut is finite with a KE current iff uniformly log K-stable.",
+  "spec_issue": {
+    "loophole": "The catalog gives no statement and labels the paper an open frontier, but its main results (Theorems A–D) are proved. Theorem B (p. 2) is a proved three-way equivalence, and p. 5 credits the singular and infinite-automorphism cases to later work.",
+    "proposed_fix": "Reproduce Theorem B (p. 2): let X be a smooth projective variety and ∆ an effective Q-divisor with (X,∆) klt and −(K_X+∆) ample. Prove the equivalence of (i) c1(X,∆) contains a unique ∆-twisted Kähler–Einstein current; (ii) c1(X,∆) contains such a current and Aut(X,∆) is finite; (iii) (X,∆) is uniformly log K-stable. Success is all three equivalences under exactly these hypotheses, presented as a proved result rather than an open question. A log Fano manifold that carries a ∆-twisted Kähler–Einstein current but has infinite Aut(X,∆) fails (ii), so by the equivalence it also fails (i) and (iii). A formulation equating mere existence with uniform K-stability is therefore wrong; p. 5 says this case needs uniform K-stability relative to reductive subgroups ([Li19])."
+  },
+  "artifact_file": "artifacts/davegoldblatt-log-fano-unique-twisted-ke-uniform-k-stability/source_check.py",
+  "references": [
+    "https://doi.org/10.1090/jams/964",
+    "https://arxiv.org/pdf/1509.04561"
+  ]
+}

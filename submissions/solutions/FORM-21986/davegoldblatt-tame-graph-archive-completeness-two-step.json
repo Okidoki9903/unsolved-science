@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21986",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Archive completeness for tame plane graphs is machine-checked in Isabelle/HOL in two steps: enumeration coverage, then inclusion up to isomorphism.",
+  "spec_issue": {
+    "loophole": "The catalog labels the paper an open frontier and states no mathematical task, but the paper reports a completed formal proof. On PDF p. 18 the completeness of the tame-graph archive is a proved, machine-checked statement.",
+    "proposed_fix": "Reproduce the archive-completeness argument on PDF p. 18. Step (a): prove interactively that every tame plane graph lies in the executable enumeration TameEnum. Step (b): verify by evaluation the closed formula saying the image of TameEnum under fgraph is contained, up to graph isomorphism, in Archive. Success is a machine-checked derivation of both, giving that every tame plane graph is isomorphic to an archive member; the definition of 'tame' must be taken from the paper, as the excerpt does not give it. Checking only step (b) is insufficient: if TameEnum missed some tame plane graph, the evaluated inclusion would still hold while completeness failed. The statement is a one-way inclusion, so an archive entry isomorphic to no enumerated graph does not violate it."
+  },
+  "artifact_file": "artifacts/davegoldblatt-tame-graph-archive-completeness-two-step/source_check.py",
+  "references": [
+    "https://doi.org/10.1017/fmp.2017.1",
+    "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/78FBD5E1A3D1BCCB8E0D5B0C463C9FBC/S2050508617000014a.pdf/div-class-title-a-formal-proof-of-the-kepler-conjecture-div.pdf"
+  ]
+}

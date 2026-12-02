@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21990",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Theorem 1.1: for N≥9 and all small α>0 there is a bounded solution of Δu+(1−u^2)u=0 in R^N, monotone in y_N, built on a non-affine minimal graph.",
+  "spec_issue": {
+    "loophole": "The catalog lists the paper as an open frontier, but Theorem 1.1 (PDF p. 3) is a proved construction of a counterexample to De Giorgi's conjecture in dimension N≥9. The catalog gives no equation, dimension restriction or monotonicity condition.",
+    "proposed_fix": "Reproduce Theorem 1.1 (PDF p. 3): for N≥9, exhibit a solution F of the minimal graph equation (1.6) that is not linear affine and, for every sufficiently small α>0, a bounded solution u_α of Δu+(1−u^2)u=0 in R^N with u_α(0)=0 and ∂_{y_N}u_α>0 everywhere, modelled on the dilated graph Γ_α=α^{-1}Γ. Success requires monotonicity at every point and uses the asymptotic control of F from Theorem 3.1 (PDF p. 16). The remaining conclusions of Theorem 1.1 are truncated in the excerpt and must be read from the paper. The split is by dimension. Per the abstract, De Giorgi's conjecture asserts hyperplanar level sets 'at least for dimension N≤8', and the counterexample is built on the minimal graph that is not a hyperplane, found by Bombieri, De Giorgi and Giusti in R^N for N≥9. A valid submission must take N≥9 and a non-affine solution F of (1.6). A construction that uses an affine F, or that claims a conclusion for N≤8, is outside Theorem 1.1."
+  },
+  "artifact_file": "artifacts/davegoldblatt-monotone-allen-cahn-on-non-affine-minimal-graph/source_check.py",
+  "references": [
+    "https://doi.org/10.4007/annals.2011.174.3.3",
+    "https://arxiv.org/pdf/0806.3141"
+  ]
+}
