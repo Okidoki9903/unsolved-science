@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20780",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "A 2024 Note on the vacated Fourth Circuit Speech First v. Sands opinion, which upheld Virginia Tech bias response policies as government speech.",
+  "spec_issue": {
+    "loophole": "The catalog does not name the doctrinal hinge. According to the Note's abstract, the now-vacated Fourth Circuit opinion joined a minority in an emerging circuit split. It upheld bias response policies at Virginia Tech on the grounds that the policies are a form of government speech and do not offend the First Amendment.",
+    "proposed_fix": "Classify bias response policy features by whether each is the university speaking for itself or the university acting on students' private speech. Then ask which classification the vacated Sands opinion relied on, and where the courts on the other side of the split drew the line. The abstract reports the split but not those courts' reasoning. The classification then shows which policy features the 'more nuanced approach to the marketplace of ideas' that the Note considers would treat differently from the longstanding approach that champions unrestricted exchange above all else. Constructed paired policies: (a) a team that only publishes institutional statements condemning a reported incident, and (b) a team that contacts the reported student and can refer the matter for discipline. The record's constructed expectation, not drawn from the abstract and not a statement of law, is that (a) is the clearer candidate for the government-speech label. Whether (b) also fits is the contested question."
+  },
+  "artifact_file": "artifacts/davegoldblatt-sands-bias-response-government-speech/source_check.py",
+  "references": [
+    "https://openalex.org/W7235819574",
+    "https://digitalcommons.du.edu/dlrforum/vol102/iss1/6/"
+  ]
+}

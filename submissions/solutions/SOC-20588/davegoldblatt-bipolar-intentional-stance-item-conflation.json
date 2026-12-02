@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20588",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "In the forced-choice format the review describes, a participant who finds both descriptions highly plausible behaves like one who finds neither plausible. Likewise, participants with very different levels of mentalistic endorsement make identical choices whenever mentalistic endorsement exceeds mechanistic endorsement for both. Paired unipolar ratings can test whether this loses information.",
+  "reduction": {
+    "target": "A two-pole intentional-stance item cannot separate 'both explanations' from 'neither'",
+    "argument": "Constructed, labelled hypothetical. Let M and D be a participant's latent plausibility ratings (0–100) for the mentalistic and mechanistic description of a scenario. Under forced choice, the participant picks the mentalistic option when M > D and is indifferent when M = D. Participant A (M=90, D=90) and participant B (M=10, D=10) both have M−D = 0. Both choose at chance and have the same expected proportion of mentalistic choices, so a dual-stance responder cannot be told apart from a no-stance responder. Participant C (M=60, D=10) and participant E (M=100, D=50) both have M−D = 50 > 0. Both choose the mentalistic option on every such item, despite a 40-point difference in mentalistic endorsement. The items are built so that the two readings are equally plausible, so ties and near-ties are exactly where the scale is meant to operate, and that is where the A/B conflation occurs. Acceptance decision changed: under forced choice, a respondent at 50% mentalistic choices is classified as 'neither stance dominates'. Paired unipolar ratings would split that same score into two different classifications: endorses both stances, or endorses neither."
+  },
+  "artifact_file": "artifacts/davegoldblatt-bipolar-intentional-stance-item-conflation/README.md",
+  "references": [
+    "https://doi.org/10.3389/frobt.2018.00139",
+    "https://www.frontiersin.org/articles/10.3389/frobt.2018.00139/pdf"
+  ],
+  "payload": {
+    "scope": "This is an analytical counterexample about the response format, not an empirical finding. It applies to any score that depends only on which option is chosen. It would equally apply to a slider variant that depends only on M−D, but such a variant is not described in this review. Proposed acceptance test: administer the same scenarios with both unipolar ratings and the original item. Among respondents scoring within 5 points of the midpoint, the original item loses information if a both-high group (M, D ≥ 70) and a both-low group (M, D ≤ 30) each make up at least 10% of responses. These thresholds are my proposal, not the authors'. Whether this pattern actually occurs is untested."
+  }
+}

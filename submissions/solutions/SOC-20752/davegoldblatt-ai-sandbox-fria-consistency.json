@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20752",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Veber and Bobnar (2026) note that there are no instructions on whether AI sandbox providers must conduct Fundamental Rights Impact Assessments, how authorities would verify them, or what minimum content sandbox projects need. They warn that member states may therefore diverge.",
+  "spec_issue": {
+    "loophole": "The authors identify a specific gap that remains despite the December 2025 draft implementing act. There are no instructions on whether sandbox providers should be required to conduct Fundamental Rights Impact Assessments under Article 27 of the AI Act, how authorities should verify them, or what minimum content requirements should be expected in sandbox projects. They warn that each member state may interpret these obligations differently, potentially leading to fragmented practices and inconsistent protection of fundamental rights.",
+    "proposed_fix": "Pose a consistency question across national competent authorities. For the same sandbox project, does each authority (a) require a Fundamental Rights Impact Assessment, (b) verify it by a stated method, and (c) set minimum content requirements for the project? Under this proposed test, matched projects that receive different answers on any of the three would be an instance of the divergence the authors warn about. Uniform answers across many matched projects would be evidence against it. This resolution criterion is the record's, not the authors'. Constructed paired case: one sandbox project is submitted to a hypothetical Slovenian sandbox and to another member state's sandbox. One authority demands a full fundamental-rights impact assessment and sets minimum content; the other accepts the provider's general risk documentation. That pair illustrates the fragmented practice and inconsistent protection the authors say may follow. A single pair treated identically would not show that the guidance gap is closed."
+  },
+  "artifact_file": "artifacts/davegoldblatt-ai-sandbox-fria-consistency/source_check.py",
+  "references": [
+    "https://doi.org/10.69828/4d4m1s",
+    "https://repozitorij.uni-lj.si/Dokument.php?id=251171&dn="
+  ]
+}
