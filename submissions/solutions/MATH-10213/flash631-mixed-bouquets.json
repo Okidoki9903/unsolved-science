@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10213",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Lean 4.36.0",
+    "Python 3"
+  ],
+  "date": "2026-12-02",
+  "summary": "At every order N at least 2^40, at least 2^(3N/104) different triangular cacti have one common set of vertex labels and one common partition of triangle differences. At least 3N/(416 log2 N) different branch shapes can appear once each at their unique incidence-tree centroid. A separate routing construction gives liminf log2 F(N)/N >= log2(1459)/13. An independent degree-six construction preserves the literal vertex set and indexed signed differences at every sufficiently large order, with asymptotic rate at least log2(68370)/32; a different construction has an exact classification by value-four flows and maximum degree 114 or 118. Graceful or strict almost-graceful labels are used according to the order modulo four.",
+  "artifact_file": "artifacts/flash631-mixed-bouquets/README.md",
+  "proof_file": "artifacts/flash631-mixed-bouquets/Heterogeneous.lean",
+  "paper": "artifacts/flash631-mixed-bouquets/README.md",
+  "reduction": {
+    "target": "Construct special families of graceful and strict near-graceful triangular cacti from labeled rooted inputs.",
+    "argument": "Disjoint integer digit layers and row-difference bijections let each layer use a different graceful seed with the same edge count. Scaling places their edge differences into disjoint bands while a rooted cap supplies the remaining differences. Perfect four-mark difference families provide 12-copy layers and a singleton provides one further seed. A separate hooked digit system gives a strict near-graceful variant. These are conditional constructions: their inputs require suitable labelings, colorings and digit sets. Lean proves both graph-labeling theorems and the four-mark array property, including the four finite ruler systems used here. The cactus topology, general design existence results, and count of nonisomorphic outputs use written arguments and the separately audited finite seed inventory. Matching the twelve permutations locally at each new triangle preserves one common partition across different seed shapes. For every N at least 2^40, a fan-switch seed family and two fixed root caps give at least 2^(N/416) nonisomorphic N-triangle cacti with that shared partition. Each has at least N/(1664 log2 N) distinct full branch types at its unique incidence-tree centroid. The all-order statement is a written proof. For the switched seeds, assigning colors by the original snake cells preserves the color and signed differences at every indexed edge. This lets all copies choose their seed independently while preserving the full vertex-label set. The number of cacti with pairwise distinct large branches at each such order is at least 2^(3N/104). Local routing gives 70^(m-1) seed shapes at order 13m+4; independent outer substitutions yield the asymptotic exponent log2(70)/13 for sufficiently large orders. This count uses a written proof and finite enumeration of the routing menu. A finite weighted transition certificate counts overlapping local pairs and improves that asymptotic exponent to log2(1459)/13, with the number of output triangles as denominator. The lower limit runs over all positive orders, choosing ordinary or strict hooked labels according to the order modulo four. The ten-row proof uses the pinned four pure-snake constructions to obtain an independent degree-six family, preserving the literal vertex set and indexed signed differences. A 32-row menu supplies 68370 local ordered-port classes. The placement and decoding proof gives 32k >= N-208 windows and a degree-six rate of log2(68370)/32 in all residues; finite enumeration and graph replays check the menu and examples. Another written proof classifies the output shapes of a higher-degree construction by integral flows; its lattice-point recurrence is due to Chan, Robbins and Yuen."
+  },
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "Unrelated rooted seeds share a triangle partition; switched copies also preserve vertex labels and indexed signed differences. Distinct branch counts reach order N/log N. Local routing and overlapping signatures improve the all-order asymptotic rate. Ten- and 32-row trades give degree-six families; a different family is classified exactly by integral flows. The flow recurrence is classical Chan-Robbins-Yuen work. Priority remains open to review.",
+    "searched": [
+      "GitHub unsolved-science pull requests",
+      "arXiv",
+      "web search"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3794",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/math/9810154",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3783",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3946",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2510.20446",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2110.10367",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1016/j.jcta.2004.01.003",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://www.sciencedirect.com/science/article/pii/0012365X88900015",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://www.sciencedirect.com/science/article/pii/0012365X88900027",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Many globally different branch shapes at one vertex are compatible with a single triangle-difference partition, including at all sufficiently large orders.",
+    "why_it_matters": "The layers allow several different input shapes in one construction and give a testable way to build special cases of Rosa's conjecture.",
+    "honest_size": "ant",
+    "honest_size_reason": "It covers constructed families and depends on earlier difference-family and seed results.",
+    "if_scaled": "More suitable input labelings and digit families could produce additional special cases.",
+    "limits": "Lean checks the labeling theorems and finite rulers. The counts and common partitions use written proofs; the order-1,568 result also uses the order-16 census. The improved asymptotic exponent has no explicit threshold. Rosa’s general conjecture remains open."
+  },
+  "references": [
+    "https://arxiv.org/abs/2510.20446",
+    "https://arxiv.org/abs/2110.10367",
+    "https://doi.org/10.1016/j.jcta.2004.01.003",
+    "https://doi.org/10.1587/transfun.E95.A.1921",
+    "https://doi.org/10.7146/math.scand.a-10624",
+    "https://hdl.handle.net/2433/99708",
+    "https://doi.org/10.1007/s00010-019-00649-6",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3783",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3946",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3794",
+    "https://arxiv.org/abs/math/9810154",
+    "https://doi.org/10.7151/dmgt.1190",
+    "https://www.sciencedirect.com/science/article/pii/0012365X88900015",
+    "https://www.sciencedirect.com/science/article/pii/0012365X88900027"
+  ]
+}
