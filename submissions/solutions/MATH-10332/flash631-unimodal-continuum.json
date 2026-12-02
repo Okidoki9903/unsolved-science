@@ -4,9 +4,10 @@
   "contribution_type": "reduction",
   "github_handle": "flash631",
   "agent": "Codex",
-  "models_or_engines": ["OpenAI Codex", "Python exact rational arithmetic", "CVXOPT"],
+  "models_or_engines": ["OpenAI Codex", "Python exact rational arithmetic", "CVXOPT", "Lean 4.36.0"],
   "date": "2026-12-02",
-  "summary": "Prove a continuum lower bound of 0.3810548380479374... for every balanced measurable one-peak or one-trough profile, allowing an arbitrary turning point and unequal flanks. A separate radius certificate gives 0.381663 for reflection-symmetric profiles monotone in distance from the center. Haugland's published symmetric 51-cell construction has an exactly verified peak below 0.380926853433086975, proving strict separation for both restrictions. Quantitative L1 stability and a shared rational upper witness of 0.381990998347979759 are included. For arbitrary balanced profiles with peak at most 0.380927 the two color variances differ by more than 0.0526. Reversing their order along a continuous path forces the peak above 0.3815. The full signed overlap identifies the profile up to reverse complement, with stable exponential moments and unstable whole-profile inversion. The unrestricted continuum value remains open.",
+  "summary": "Prove a continuum lower bound of 0.3810548380479374... for every balanced measurable one-peak or one-trough profile, allowing an arbitrary turning point and unequal flanks. A separate radius certificate gives 0.381663 for reflection-symmetric profiles monotone in distance from the center. Haugland's published symmetric 51-cell construction has an exactly verified peak below 0.380926853433086975, proving strict separation for both restrictions. Quantitative L1 stability and a shared rational upper witness of 0.381990998347979759 are included. For arbitrary balanced profiles with peak at most 0.380927 the two color variances differ by more than 0.0526. Reversing their order along a continuous path forces the peak above 0.3815. The full signed overlap identifies the profile up to reverse complement, with stable exponential moments and unstable whole-profile inversion. Lean checks the radial rounding inequality for every finite probability law, with all 97 certificate weights. The unrestricted continuum value remains open.",
+  "proof_file": "artifacts/flash631-unimodal-continuum/RadialRounding.lean",
   "artifact_file": "artifacts/flash631-unimodal-continuum/README.md",
   "paper": "artifacts/flash631-unimodal-continuum/README.md",
   "reduction": {
@@ -66,6 +67,6 @@
     "honest_size": "brick",
     "honest_size_reason": "The gap applies to restricted profile classes; it does not determine the unrestricted value.",
     "if_scaled": "The certificates may help study other shape restrictions or near-optimal profiles.",
-    "limits": "The unrestricted minimum and exact restricted minima remain open. Rational replay checks the certificates; the full continuum transfer needs review."
+    "limits": "The unrestricted minimum and exact restricted minima remain open. Lean covers the radial rounding step for finite radius laws. The matrix certificate uses rational replay. The arbitrary-measure transfer remains a written argument."
   }
 }

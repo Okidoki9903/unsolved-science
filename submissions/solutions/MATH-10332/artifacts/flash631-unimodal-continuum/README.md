@@ -25,6 +25,10 @@ The transfer error is bounded by within-cell variation on the two flanks. At a p
 
 For the radial class, a center-decreasing profile is a mixture of centered interval indicators. Balance means that the mean radius is $1/2$. Independent randomized rounding of the radii preserves this mean. At aligned shifts, its one-sided error is bounded by the largest weight at a lag where a difference term crosses a grid boundary. On a 48-subdivision radius grid the exact error is below `0.000239061`. The rational matrix inequality then gives the stronger radial lower bound. [Radius representation, transfer, and finite certificate](radial/README.md)
 
+### Formal rounding bound
+
+For any finite probability law on radii in $[0,1]$, independently rounding two draws to the 48-cell grid increases the weighted overlap in the radial certificate by at most $45899667859/192000000261120$. The theorem first bounds the rounding error for every pair of cell positions, then averages that inequality with nonnegative masses summing to one. Its 97 lag weights are those in the radial certificate. Lean 4.36.0 checked the standalone file and the catalog's checker audited all 168 declarations. The matrix certificate uses the separate exact rational replay. Passing to arbitrary radius laws remains part of the written proof. [Lean theorem and definitions](RadialRounding.lean) · [Radial certificate](radial/README.md)
+
 ## Stability in $L^1$
 
 For any two balanced profiles $f,g$, one has $|M(f)-M(g)|\le\|f-g\|_1$. Set $v=f-g$ and write $\bar f=\mathbf1_{[-1,1]}-f$. At each signed shift, the difference of overlaps is
