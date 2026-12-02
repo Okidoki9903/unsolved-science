@@ -138,29 +138,34 @@ def sqrt_upper(value, unit):
     return F(root + (root ** 2 < squared), unit)
 
 
-def finite_cdf(n, m, unordered, powers):
-    """Enclose the actual strict CDF from count residuals and conditional factorial moments."""
+def uniform_count_bounds(n, j, unit):
+    """Lower/upper pair mean, upper ordered-triple mean and upper pair variance."""
     zl, zh = zeta_two()
     variance = 324 * (n - 1)
+    cap = n // j
+    mean = min(F(cap), n * profile(j) / zl + 6)
+    mean_low = max(F(0), n * profile(j) / zh - 6)
+    two = min(F(comb(cap, 2)), (mean ** 2 + variance - mean_low) / 2)
+    two_low = max(0, mean_low ** 2 - mean) / F(2)
+    six_three = min(F(6 * comb(cap, 3)), mean ** 3 + (3 * mean + cap) * variance)
+    deviation = (mean + F(1, 2)) * sqrt_upper(F(variance), unit) + 2 * variance
+    pair_variance = min(cap ** 2 * variance, deviation ** 2)
+    return two_low, two, six_three, pair_variance
+
+
+def finite_cdf(n, m, unordered, powers, count_bounds=uniform_count_bounds):
+    """Enclose the actual strict CDF from count residuals and conditional factorial moments."""
     mu_lo = mu_hi = first = triples = spread = F(0)
     for j in range(m, min(n // 2, 2 * m - 2) + 1):
         a2_low, a2 = powers.terminal(m, j, 2, unordered)
         a, _ = powers.terminal(m, j, 1, False)
         _, a3 = powers.terminal(m, j, 3, unordered)
-        cap = n // j
-        mean = min(F(cap), n * profile(j) / zl + 6)
-        mean_low = max(F(0), n * profile(j) / zh - 6)
-        two = min(F(comb(cap, 2)), (mean ** 2 + variance - mean_low) / 2)
-        two_low = max(0, mean_low ** 2 - mean) / F(2)
+        two_low, two, six_three, pair_variance = count_bounds(n, j, powers.unit)
         mu_lo += two_low * a2_low
         mu_hi += two * a2
-        six_three = min(F(6 * comb(cap, 3)), mean ** 3 + (3 * mean + cap) * variance)
         first += (two / a ** 2 + six_three / a) * a2 ** 2
         triples += six_three * a3
         # Condition on N_j before taking the variance of the binomially thinned pair count.
-        # Azuma's tail also gives E[(N_j-M_j)^4] <= 16*variance^2.
-        deviation = (mean + F(1, 2)) * sqrt_upper(F(variance), powers.unit) + 2 * variance
-        pair_variance = min(cap ** 2 * variance, deviation ** 2)
         normalized_variance = pair_variance + two * (1 / a ** 2 - 1) + six_three * (1 / a - 1)
         spread += a2 * sqrt_upper(normalized_variance, powers.unit)
     zero_low, zero_high = strict_cdf(1, (mu_lo, mu_hi))

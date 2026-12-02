@@ -26,6 +26,8 @@ For the two earlier all-pair approximations, the uniform error scale is now know
 
 At $10^{12}$ leaves the ordered and unordered medians are 37 and 56. At $10^{30}$ leaves they are 100 and 152. These finite model quantiles use only child-shape calculations through threshold 174. [Limiting occupation law and 20 quantile certificates](./occupation-poisson.md)
 
+At one million leaves the medians are 17 ordered and 25 unordered. Size-dependent variance and fourth-moment bounds certify all ten selected percentiles for this host. [Proof, certificates and replay](./occupation-moments.md)
+
 ## Counting matches at a single size
 
 A later result gives the full distribution of the maximum up to vanishing total variation error for all tree sizes in the asymptotic sequence. The approximating distribution and its two choices of finite intensities can be evaluated from the split law. [All-threshold maximum theorem and reproduction](./maximum-law.md)

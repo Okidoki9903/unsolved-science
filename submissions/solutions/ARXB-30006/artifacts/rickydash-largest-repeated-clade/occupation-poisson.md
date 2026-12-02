@@ -11,6 +11,8 @@ In a critical beta-splitting tree with $10^{30}$ leaves, the largest repeated fr
 | $10^{30}$ | Ordered | 100 | 101 | 102 | 103 | 105 | Certified |
 | $10^{30}$ | Unordered | 152 | 154 | 155 | 157 | 160 | Certified |
 
+The million-leaf rows record the original approximation forecasts. Size-dependent occupation moments now certify all ten of those values. [Million-leaf proof and intervals](./occupation-moments.md)
+
 The underlying question asks how large a shape can occur twice in a single model tree. Our previous approximation uses the expected number of pairs of size-$j$ clades in an $n$-leaf host. The construction below removes the recursion over host sizes. Its analytic error is $O(n^{-7/10})$ in total variation. The table uses separate finite inequalities to certify the stated quantiles. [Aldous and Janson, Open Problem 7(ii)](https://arxiv.org/html/2303.02529v3#S4.SS6) · [Earlier threshold-minimal law](./terminal-poisson.md) · [Clade-count estimates](https://arxiv.org/html/2505.24821v3#S4)
 
 ## A distribution that uses no host-size count recursions
@@ -83,7 +85,7 @@ $$
 $$
 with the coefficient $1/2$ if $\ell=0$. The bound uses the zero-event inequality, Jensen's inequality and the quadratic remainder for the random intensity. No independence between different size counts is assumed. [Derivation of the finite conditional inequality](./finite-mixture.md) · [Arratia, Goldstein and Gordon](https://doi.org/10.1214/aop/1176991491)
 
-The $p$-quantile is $k$ whenever $\Pr(R_n<k)<p\le\Pr(R_n<k+1)$. For example, at $10^{12}$ unordered leaves the two intervals for $k=56$ are $[0.27385557,0.27548898]$ and $[0.58478253,0.58519225]$. At $10^{30}$ unordered leaves those for $k=152$ are $[0.32241635,0.32241636]$ and $[0.61822648,0.61822649]$. All four displayed intervals round outward. At $10^6$ the bounds on the size-count moments leave all ten selected true quantiles unresolved. [All 30 approximation quantiles and 20 finite certifications](./occupation-poisson.json)
+The $p$-quantile is $k$ whenever $\Pr(R_n<k)<p\le\Pr(R_n<k+1)$. For example, at $10^{12}$ unordered leaves the two intervals for $k=56$ are $[0.27385557,0.27548898]$ and $[0.58478253,0.58519225]$. At $10^{30}$ unordered leaves those for $k=152$ are $[0.32241635,0.32241636]$ and $[0.61822648,0.61822649]$. All four displayed intervals round outward. At $10^6$ these first, uniform bounds alone leave the ten selected true quantiles unresolved. [All 30 approximation quantiles and 20 finite certifications](./occupation-poisson.json)
 
 ## Reproduction and scope
 
