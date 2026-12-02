@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30110",
+  "contribution_type": "solution",
+  "supersedes": "ARXC-30110/sntnthb-orb-phys-69-sklyanin",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves ORB-PHYS-72 (ARXC-30110, arXiv:2610.11118v1) via machine-checked disproofs and exact fixes of two published claims in Section 6 of Gombor (arXiv:2505.20234; arXiv:2410.23282): (1) refutes Eq. (2994) and restores G^(2m+1) for Y(sp_{4m}, sp_{2m}+sp_{2m}) via a non-singular L=4 counterexample with universal eigenstate proof sp4_L4_v2_is_exact_eigenstate and overlap^2 = 2/5 != 0; (2) refutes Eq. (2613) (u^2+1 -> u^2+1/4) via Y(so_4, so_2+so_2) L=4 eigenstate proof so4_L4_v_is_exact_eigenstate and exact 1/144 vs 1/1521; (3) formalizes Parts I-VII in pure Lean 4.36.0 core (MPSBetheOverlap.lean, 4,186 lines, 658 non-internal audited decls, zero imports, zero sorry) adding Part VII arbitrary-(L, rbar) low-rank Gaudin isos (D2_gaudin_det_factorization, C2_gaudin_iso_B2, D3_gaudin_iso_A3), C_2 (2,1) shifted-alpha pole cancellation, universal Sklyanin double-row RE, and Ntilde=3 singular so_3 polynomial RE, plus Suites 1-5 in verify_all.py. Residual high-rank generalizations (C_n n>=3, D_n n>=4 Gaudin, all-rank shifted-alpha, non-evaluation Ntilde>4) remain open.",
+  "date": "2026-12-01",
+  "proof_file": "artifacts/sntnthb-orb-phys-72-mps-bethe-overlap/MPSBetheOverlap.lean",
+  "artifact_file": "artifacts/sntnthb-orb-phys-72-mps-bethe-overlap/README.md",
+  "references": [
+    "https://arxiv.org/abs/2610.11118v1",
+    "https://huggingface.co/datasets/zyli0627/OpenProblemBench/blob/main/problems/ORB-PHYS-72/README.md",
+    "https://arxiv.org/abs/2505.20234",
+    "https://arxiv.org/abs/2410.23282",
+    "https://arxiv.org/abs/2503.01578"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30110",
+    "subproblem": "ORB-PHYS-72",
+    "relationship_to_other_arxc_30110_submissions": "Distinct OpenProblemBench subproblem (ORB-PHYS-72: MPS-Bethe overlaps for orthogonal/symplectic spin chains) complementing merged PR #2886 (ORB-PHYS-69: Sklyanin algebras).",
+    "status": "DISPROVED_PUBLISHED_CLAIMS_AND_FIXED",
+    "lean4_formal_verification": {
+      "file": "MPSBetheOverlap.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "lines": 4186,
+      "declarations_audited": 658,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "nested_K_comm_G1",
+        "quantum_minor_factorization",
+        "nested_KT_relation",
+        "intra_pair_omega_general",
+        "chiral_so2n_eq2613_never_matches",
+        "block_gaudin_similarity",
+        "korepin_uniqueness",
+        "sp4_sp2sp2_reflection_eq_all_uv",
+        "sp4_L4_v2_is_exact_eigenstate",
+        "sp4_L4_v2_exact_disproof",
+        "so4_so2so2_reflection_eq_all_uv",
+        "so4_L4_v_is_exact_eigenstate",
+        "so4_L4_v_exact_disproof",
+        "D2_gaudin_det_factorization",
+        "C2_gaudin_iso_B2",
+        "D3_gaudin_iso_A3",
+        "rank2_C2_r21_shifted_alpha_cancel",
+        "sklyanin_double_row_re",
+        "so3_singular_block_re_all_uv"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-orb-phys-72-mps-bethe-overlap/verify_all.py"
+  }
+}
