@@ -11,6 +11,7 @@ import unittest
 import zipfile
 from pathlib import Path
 from unittest import mock
+from urllib.error import URLError
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -284,6 +285,55 @@ class DryRunAndTokenTests(unittest.TestCase):
 
 
 class MockedApiTests(unittest.TestCase):
+    def _record_response(self, problem_id: str) -> mock.MagicMock:
+        response = mock.MagicMock()
+        response.__enter__.return_value = response
+        response.status = 200
+        response.read.return_value = zp.dump_json({
+            "hits": {"hits": [{"id": 99, "doi": "10.5072/zenodo.99", "title": problem_id}]}
+        })
+        return response
+
+    def test_doi_lookup_retries_a_timeout(self) -> None:
+        for failure in (TimeoutError("read timed out"), URLError(TimeoutError("connect timed out"))):
+            with self.subTest(failure=failure), mock.patch.object(
+                zp, "urlopen", side_effect=[failure, self._record_response(PHYS)]
+            ) as urlopen:
+                existing = zp.existing_zenodo_doi(
+                    PHYS, token="test-token", sandbox=True, http_request=zp.default_http_request
+                )
+                self.assertIsNotNone(existing)
+                self.assertEqual(existing["doi"], "10.5072/zenodo.99")
+                self.assertEqual(urlopen.call_count, 2)
+                self.assertEqual(urlopen.call_args_list[0], urlopen.call_args_list[1])
+
+    def test_sync_reports_persistent_lookup_timeout_and_checks_next_problem(self) -> None:
+        next_problem = "PHYS-0006"
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(
+            zp, "verified_entries_for_sync", return_value=[{"problem_id": PHYS}, {"problem_id": next_problem}]
+        ), mock.patch.object(
+            zp, "urlopen", side_effect=[TimeoutError(), TimeoutError(), self._record_response(next_problem)]
+        ) as urlopen:
+            root = Path(tmp)
+            result = zp.sync_missing_dois(
+                root, sha=FIXED_SHA, output_dir=root / "out", dry_run=False, sandbox=True,
+                publish=True, max_per_run=2, commit_registry=False, token="test-token",
+                http_request=zp.default_http_request,
+            )
+        self.assertEqual(result["minted"], 0)
+        self.assertEqual(result["reused"], 1)
+        self.assertEqual([(a["problem_id"], a["action"]) for a in result["actions"]], [
+            (PHYS, "error"), (next_problem, "reused"),
+        ])
+        self.assertIn("timed out", result["errors"][0])
+        self.assertEqual([c.args[0].get_method() for c in urlopen.call_args_list], ["GET", "GET", "GET"])
+
+    def test_post_does_not_retry_a_timeout(self) -> None:
+        with mock.patch.object(zp, "urlopen", side_effect=TimeoutError()) as urlopen:
+            with self.assertRaises(TimeoutError):
+                zp.default_http_request("POST", zp.ZENODO_SANDBOX)
+            urlopen.assert_called_once()
+
     def test_draft_flow_create_upload_metadata_no_publish(self) -> None:
         fake = FakeHTTP()
         with tempfile.TemporaryDirectory() as tmp:

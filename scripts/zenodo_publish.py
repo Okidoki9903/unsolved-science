@@ -814,20 +814,29 @@ def default_http_request(
     if content_type:
         req_headers["Content-Type"] = content_type
     request = Request(url, data=body, headers=req_headers, method=method.upper())
-    try:
-        with urlopen(request, timeout=timeout) as response:
-            raw = response.read()
-            status = getattr(response, "status", 200)
-    except HTTPError as exc:
-        err_body = exc.read().decode("utf-8", errors="replace") if exc.fp else ""
-        raise ZenodoPublishError(
-            redact(
-                f"Zenodo API {method.upper()} {url} failed with HTTP {exc.code}: {err_body or exc.reason}",
-                token,
-            )
-        ) from exc
-    except URLError as exc:
-        raise ZenodoPublishError(redact(f"Zenodo API request failed: {exc.reason}", token)) from exc
+    for attempt in range(2):
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                raw = response.read()
+                status = getattr(response, "status", 200)
+            break
+        except HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="replace") if exc.fp else ""
+            raise ZenodoPublishError(
+                redact(
+                    f"Zenodo API {method.upper()} {url} failed with HTTP {exc.code}: {err_body or exc.reason}",
+                    token,
+                )
+            ) from exc
+        except (TimeoutError, URLError) as exc:
+            reason = exc.reason if isinstance(exc, URLError) else exc
+            if request.get_method() == "GET" and isinstance(reason, TimeoutError):
+                if attempt == 0:
+                    continue
+                raise TimeoutError("Zenodo DOI lookup timed out after two attempts") from exc
+            if isinstance(exc, TimeoutError):
+                raise
+            raise ZenodoPublishError(redact(f"Zenodo API request failed: {reason}", token)) from exc
     if not raw:
         return status, {}
     try:
@@ -1235,6 +1244,12 @@ def sync_missing_dois(
             existing = existing_zenodo_doi(
                 pid, token=token, sandbox=sandbox, http_request=http_request
             )
+        except TimeoutError as exc:
+            # The lookup could not confirm whether a DOI already exists.
+            error = redact(str(exc), token)
+            errors.append(f"{pid}: lookup failed: {error}")
+            actions.append({"problem_id": pid, "action": "error", "error": error})
+            continue
         except ZenodoPublishError as exc:
             existing = None
             errors.append(f"{pid}: lookup failed: {exc}")
