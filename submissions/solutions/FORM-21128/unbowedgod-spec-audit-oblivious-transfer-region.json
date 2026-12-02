@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21128",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit of FORM-21128. The entry wraps an invited IEICE report by Shun Watanabe and quotes no problem from it. The report is behind a bot check and could not be read, so nothing is attributed to it. The audit records a concrete trap for anyone filling the entry from the same author's papers: the open question in Tyagi-Watanabe, Remark 7 (does the oblivious transfer capacity bound hold when epsilon + delta1 + 2 delta2 >= 1?) has a negative answer by normalisation alone. The attached Lean proof gives oblivious transfer of every length in that whole region, with no correlated resource. A statement ranging over all 0 < epsilon, delta1, delta2 < 1 would therefore be settled trivially.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "(1) No target. The statement of FORM-21128 is catalog boilerplate, and its only source is S. Watanabe, 'Recent Developments and Open Problems in Information Theoretic Cryptography', IEICE Tech. Rep. 117(327), pp. 1-6, 2017 (openalex.org/W2913508992), whose landing page answers automated access with a CAPTCHA. The text was not read for this audit, and the tier1_formal / exact_numeric_verifier route has no object to check. (2) Tempting replacement that is degenerate. Watanabe's papers with Tyagi state an open problem that fits the title: ITW 2015, Remark (iv), 'The problem of characterizing (eps, delta1, delta2)-OT capacity for all 0 < eps, delta1, delta2 < 1 remains open', and arXiv:1404.5715, Remark 7, which proves the bound min{I(X1;X2|V0), H(V1|X2)} for eps + delta1 + 2 delta2 < 1 and leaves its validity for eps + delta1 + 2 delta2 >= 1 open. Footnote 24 there records unboundedness only for eps + delta1 + delta2 >= 1. But in condition (36) the choice bit B is uniform, so d(P_{BY}, P_B x P_Y) = d(P_{Y|B=0}, P_{Y|B=1})/2 <= 1/2: delta2 = 1/2 is no condition, and revealing B in the clear is a (0, 0, 1/2)-OT. Announcing a public coin that selects 'send nothing' (costs eps), 'send both strings' (costs delta1) or 'reveal B, receive K_B' (costs 2 delta2) gives strings of every length as soon as eps + delta1 + 2 delta2 >= 1, for every (X1, X2), even constant ones. So the bound fails in the entire remaining region and the threshold 1 in Remark 7 is exact. Lean: ObliviousTransfer.no_bound, exists_OT, half_is_trivial (conditions (34)-(36) with variational distance and local randomness, which Remark 6 allows). (3) Scoring. If the entry is later filled with that question, this elementary observation would count as a full solution.",
+    "proposed_fix": "Have a maintainer with access to the IEICE report quote exactly one problem from it, with its hypotheses and conclusion and a reference that it is still open, and retire verifiers/pending/form-21128 until then. If the OT question is used, restrict it to 0 < eps, 0 < delta1, 0 < delta2 and eps + delta1 + 2 delta2 < 1, ask for the exact value of C_{eps,delta1,delta2}(X1, X2) for one named source (for example the binary symmetric source), and state whether the adversary is passive and whether local randomness is allowed. Equivalently, renormalise condition (36) as d(P_{Y|B=0}, P_{Y|B=1}) <= delta2' with delta2' = 2 delta2 so that every parameter ranges over [0, 1] and the trivial region is eps + delta1 + delta2' >= 1. If no single problem can be quoted, set the status to 'archived' and keep the report as a literature reference."
+  },
+  "proof_file": "artifacts/unbowedgod-spec-audit-oblivious-transfer-region/ObliviousTransfer.lean",
+  "references": [
+    "https://openalex.org/W2913508992",
+    "https://arxiv.org/abs/1404.5715",
+    "https://ece.iisc.ac.in/~htyagi/papers/ht-sw15ii.pdf"
+  ]
+}
