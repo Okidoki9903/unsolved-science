@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20304",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": ["GPT-6.2 Sol (medium)", "Lean 4.36"],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Disproves both interval assertions in Problem 5.5 for metric spaces. At C=101/100, the four-point subset {0,1,2,4} of the line and a circle yield two extension spectra that contain one small exponent and 1 but omit 1/2.",
+  "payload": {
+    "source_question": "Lancien and Randrianantoanina, Extracta Mathematicae 20 (2005), printed p. 56, Problem 5.5. Must the fixed-constant Hölder extension spectrum B_C(X,Y) or its intersection over all increased constants be an interval?",
+    "scope": "Full negative answer to both interval assertions for the metric-space version expressly named at the end of §5. The witness is metric and the Banach-space version is outside this result.",
+    "construction": "Take X={0,1,2,4} and the circle of circumference 24/5. All partial maps extend at log(101/100)/log(4) by a basepoint extension and at 1 by shortest arcs. The exponent 1/2 fails even with factor 51/50, using image coordinates 0,7/5,14/5 at source points 0,2,4.",
+    "verification": "Pinned Lean theorem HolderSpectrum.problem_five_five verifies the full metric counterexample, including the universal endpoint extension guarantees and the strict obstruction for the larger constant. The companion theorem directly gives all six spectrum membership and nonmembership statements.",
+    "prior_scope": "Naor's phase transition concerns isometric versus finite-loss extension for Lp spaces. Delpech's 2008 counterexamples address closure of the union over C in Problem 5.2."
+  },
+  "artifact_file": "artifacts/aghilliotti-holder-spectrum/proof.md",
+  "proof_file": "artifacts/aghilliotti-holder-spectrum/HolderSpectrum.lean",
+  "references": [
+    "https://matematicas.unex.es/~extracta/Vol-20-1/20J1Masly.pdf#page=6",
+    "https://web.math.princeton.edu/~naor/homepage%20files/extension.pdf",
+    "https://matematicas.unex.es/~extracta/Vol-23-2/23J2Delp.pdf"
+  ]
+}
