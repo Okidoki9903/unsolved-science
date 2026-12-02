@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20661",
+  "contribution_type": "spec_audit",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Source-verified audit of Oohama's 2008 survey. Theorem 13, printed for all positive D₁ and D₂, contradicts Section 5.2 and Theorem 11 of the same paper: for every 0 < ρ² < 1, 0 < D₁ < 1 and D₂ = 1 the least sum rate of R*(D₁) is (1/2)log₂(1/D₁), strictly above the printed value. Lean proves this, the exact missing hypothesis D₂ ≤ 1−ρ²+ρ²D₁ (and its mirror image), that the printed sum rate is negative at ρ² = 1/4, D₁ = D₂ = 4, that the distribution (7) has total mass 1/2, and that the coefficients (15) are wrong while those used in (23) are right. The underlying theorem of Wagner, Tavildar and Viswanath is not disputed.",
+  "artifact_file": "artifacts/unbowedgod-oohama-theorem13-audit-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-oohama-theorem13-audit-lean4/OohamaAudit.lean",
+  "references": [
+    "https://doi.org/10.1587/essfr.2.2_40",
+    "https://doi.org/10.1109/TIT.2008.920343",
+    "https://doi.org/10.1109/TIT.2011.2145570"
+  ],
+  "spec_issue": {
+    "loophole": "Built from the printed text, a verifier for this entry would be inconsistent. (1) Theorem 13 asserts, for any positive D₁ and D₂, that the minimal sum rate is (1/2)log[(1−ρ²)(β*/2)/(D₁D₂)]. Section 5.2 states that the region for D₂ ≥ 1 is R₁(D₁), equal to R*(D₁) by Theorem 11, and the least sum rate there is (1/2)log₂(1/D₁), strictly larger than the printed value at D₂ = 1 for all 0 < ρ² < 1 and 0 < D₁ < 1 (proved in Lean). At ρ² = 1/4 and D₁ = D₂ = 4 the printed rate is even negative. (2) The 'binary symmetric distribution' (7), on which the Körner–Marton example (Theorem 5) rests, has total mass 1/2. (3) The coefficients (15) violate the normal equations of (13) and disagree with (23). (4) Section 4.2 presents the existence of sources for which the Berger–Tung inner bound is not optimal as undecided, but Wagner, Kelly and Altuğ (2011) settled it. From (1) anyone could derive a contradiction and claim an arbitrary 'solution', and (4) could be resubmitted as new.",
+    "proposed_fix": "Replace Theorem 13 by the region statement R(D₁,D₂) = R₁(D₁) ∩ R₂(D₂) ∩ R̃(D₁,D₂) for 0 < D₁, D₂ ≤ 1 (Wagner, Tavildar and Viswanath 2008), or add the hypotheses D₂ ≤ 1−ρ²+ρ²D₁ and D₁ ≤ 1−ρ²+ρ²D₂ to the sum-rate formula; Lean proves that the first is equivalent to the printed value being at least (1/2)log₂(1/D₁), and the second follows by symmetry. Replace (7) by (1−p)/2 and p/2, and (15) by μ_i = γ·SNR_i/a_i. Mark the Berger–Tung optimality remark of Section 4.2 as resolved, citing doi:10.1109/TIT.2011.2145570. Keep as separate open targets, after a status check, the two-help-one rate region, the discrete rate-distortion region R(D₁,D₂), and the L ≥ 3 Gaussian region of Section 5.5, each with an explicit source class, distortion measure and achievability definition."
+  },
+  "payload": {
+    "theorems": [
+      "OohamaAudit.theorem13_contradicts_section52",
+      "OohamaAudit.theorem13_ge_iff",
+      "OohamaAudit.regionStar_least",
+      "OohamaAudit.theorem13_negative",
+      "OohamaAudit.eq7_mass",
+      "OohamaAudit.eq7_fixed_mass",
+      "OohamaAudit.eq15_wrong",
+      "OohamaAudit.eq23_normal_equations"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20661/artifacts/unbowedgod-oohama-theorem13-audit-lean4/OohamaAudit.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
