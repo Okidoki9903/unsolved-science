@@ -181,4 +181,46 @@ theorem count_large_clades (k : Nat) (t : Tree) :
     k * largeCount k t ≤ leaves t * height t :=
   Nat.le_trans (large_count_mass k t) (internal_mass_le t)
 
+/-- An exposed binary skeleton with a label on every boundary block. -/
+inductive CutTree where
+  | block (label : Nat)
+  | fork (left right : CutTree)
+
+def cutHeight (x : Nat → Nat) : CutTree → Nat
+  | .block i => x i
+  | .fork a b => max (cutHeight x a) (cutHeight x b) + 1
+
+/-- Choose a boundary block on a longest completed path, breaking ties to the left. -/
+def highestBlock (x : Nat → Nat) : CutTree → Nat
+  | .block i => i
+  | .fork a b => if cutHeight x b ≤ cutHeight x a then highestBlock x a else highestBlock x b
+
+theorem preserve_highest (t : CutTree) (x y : Nat → Nat)
+    (keep : x (highestBlock x t) ≤ y (highestBlock x t)) :
+    cutHeight x t ≤ cutHeight y t := by
+  induction t with
+  | block i => exact keep
+  | fork a b ia ib =>
+    by_cases left : cutHeight x b ≤ cutHeight x a
+    · simp [highestBlock, left] at keep
+      have child := ia keep
+      simp only [cutHeight]
+      omega
+    · simp [highestBlock, left] at keep
+      have child := ib keep
+      simp only [cutHeight]
+      omega
+
+/-- Every single-block replacement that destroys tallness must hit the same witness. -/
+theorem downward_pivot_is_highest (t : CutTree) (x : Nat → Nat) (i newHeight h : Nat)
+    (tallBefore : h < cutHeight x t)
+    (shortAfter : cutHeight (fun j => if j = i then newHeight else x j) t ≤ h) :
+    highestBlock x t = i := by
+  by_cases hit : highestBlock x t = i
+  · exact hit
+  · have keep : x (highestBlock x t) ≤
+        (fun j => if j = i then newHeight else x j) (highestBlock x t) := by simp [hit]
+    have monotone := preserve_highest t x (fun j => if j = i then newHeight else x j) keep
+    omega
+
 end DrawnWidth
