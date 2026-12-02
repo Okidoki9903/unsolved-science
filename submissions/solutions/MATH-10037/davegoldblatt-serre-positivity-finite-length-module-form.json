@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10037",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "A Sept 23, 2026 OpenAI preprint claims chi_R(M,N)>0 for finite-length tensor product and complementary dimensions over any regular local ring.",
+  "spec_issue": {
+    "loophole": "The card states positivity for primes P, Q with dim R/P + dim R/Q = dim R but omits the hypothesis that R/(P+Q) has finite length, without which the Euler characteristic of Tor is not defined. It also lists as open a statement that Theorem 1.1 of the preprint claims to prove in a more general module form; that claim is not peer reviewed or independently confirmed.",
+    "proposed_fix": "Restate the card as a status audit of Theorem 1.1 of the preprint 'Positivity of Serre's Intersection Multiplicity' (OpenAI, September 23, 2026). The statement is: for a commutative Noetherian regular local ring R of dimension d and nonzero finitely generated R-modules M, N with length(M tensor N) finite and dim M + dim N = d, the alternating sum of lengths of Tor_i(M,N) is strictly positive. Success is an independent verification of that proof with no restriction on characteristic or ramification; the card's prime case is M = R/P, N = R/Q with R/(P+Q) of finite length added as a hypothesis. Illustration not taken from the preprint: in k[[x,y,z,w]] with P=(x,y), Q=(x,z), the dimensions are 2+2=4 but R/(P+Q) is one-dimensional, so the Tor lengths are infinite and chi is undefined. The card's wording admits this pair; the finite-length hypothesis of Theorem 1.1 excludes it. Attribute this result to the cited preprint and record independent proof review separately."
+  },
+  "artifact_file": "artifacts/davegoldblatt-serre-positivity-finite-length-module-form/source_check.py",
+  "references": [
+    "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Positivity-of-Serres-Intersection-Multiplicity-September-23-2026/paper.pdf",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Algebra"
+  ]
+}
