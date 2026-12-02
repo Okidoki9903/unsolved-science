@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20539",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Gives sharp exponents for Nchama’s Open Problem 1 in the stated positive-power domain, both with and without the lower-envelope condition. An exact linear witness refutes the earlier Kashuri–Liko theorem.",
+  "proof_file": "artifacts/aghilliotti-sharp-power-integral-conditions/SharpIntegral.lean",
+  "references": [
+    "https://doi.org/10.20852/ntmsci.2020.401",
+    "https://anhngq.wordpress.com/wp-content/uploads/2010/04/2009-jmi.pdf#page=11",
+    "https://www.m-hikari.com/ijcms-2010/37-40-2010/chaiIJCMS37-40-2010.pdf",
+    "https://doi.org/10.7153/jmi-10-70"
+  ],
+  "payload": {
+    "source_question": "Nchama, New fractional integral inequalities via Caputo-Fabrizio operator and an open problem concerning an integral inequality, Open Problem 1 p. 13 and Theorem 17 p. 18. This is Liu–Ngô–Huy Open Problem 4 (33).",
+    "scope": "Sharp conditions at positive α,β and arbitrary real λ for continuous profiles positive on the open integration interval, with and without the source lower envelope. Exact counterexample to the 2016 integral-tail theorem.",
+    "formal_scope": "SharpIntegral.unrestricted_iff and lower_envelope_iff prove both classifications with actual interval integrals. lower_moment_iff gives the sharp weaker-moment variant, translate_to_source_interval equates the source integrals, and kashuri_liko_counterexample verifies the 2016 witness.",
+    "written_proof": "artifacts/aghilliotti-sharp-power-integral-conditions/SOLUTION.md"
+  }
+}
