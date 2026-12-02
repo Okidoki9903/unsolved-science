@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21930",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-12-01",
+  "summary": "Spec audit of FORM-21930 (Hajji, 2025). The source is itself the positive answer to Problem 4.11 of the 2021 paper that introduced almost BS-compact operators (if 0 <= R <= T and T is almost BS-compact then R^2 is), so the entry is not open. Lean proves two traps for a restatement. (1) The published abstract says BS-compact operators send Banach-Saks sets 'onto norm compact sets'; read literally only T = 0 qualifies. (2) With relatively compact images, the first-power and second-power questions differ: on the Banach lattice L^2 x l^infinity there are 0 <= R <= T with T of rank one, hence BS-compact, R not BS-compact, and R^2 = 0. The example is a variant of a standard one and is not claimed as new. Not a solution claim. Limits: both papers are paywalled; what the source proves is taken from a search index excerpt of its abstract, and the BS-compact wording from the preprint abstract on Crossref. 'Almost BS-compact' is not defined there, so nothing is proved about that class.",
+  "proof_file": "artifacts/unbowedgod-bs-domination-traps/BSDomination.lean",
+  "spec_issue": {
+    "loophole": "The entry is marked open with a boilerplate statement, but the source answers the open question it names: the excerpt of its abstract says that the goal is to give a positive answer to Problem 4.11 of doi:10.1007/s00009-021-01890-7, namely that R^2 is almost BS-compact when 0 <= R <= T on a Banach lattice and T is almost BS-compact. (1) The known result could be refiled. (2) Definition trap: the abstract of the 2021 paper defines BS-compact by 'sends Banach-Saks subsets of X onto norm compact sets of Y'. With norm compact read literally, Lean proves that an operator is BS-compact iff it is zero (literal_iff_zero), so every domination statement about such operators is vacuously true and would pass a formal check. (3) Power trap: neither the title nor the statement says whether R or R^2 is meant. For BS-compact operators (relatively compact images) Lean gives 0 <= R <= T on L^2(0,2pi) x l^infinity with T of rank one, R not BS-compact and R^2 = 0 (domination_fails), so 'R is BS-compact' is false in general while the second power can be fine. (4) 'Almost BS-compact' is not defined in the entry or in any freely accessible text we found, so a submission could choose a convenient definition.",
+    "proposed_fix": "Mark Problem 4.11 as settled by the source. In any restatement, write out the definitions of Banach-Saks set (bounded, every sequence has a Cesaro convergent subsequence), BS-compact (images of Banach-Saks sets are relatively norm compact, not compact) and almost BS-compact, quoted from the 2021 paper, and say which power is asked for. If an open entry is wanted, ask for a characterization with a truth value, for example: describe the pairs of Banach lattices (E,F) for which every positive R: E -> F dominated by an almost BS-compact operator is almost BS-compact, after checking what the 2021 and 2025 papers already prove. The theorems in the attached file earn no solution credit."
+  },
+  "references": [
+    "https://doi.org/10.1007/s13370-025-01300-1",
+    "https://doi.org/10.1007/s00009-021-01890-7",
+    "https://doi.org/10.22541/au.161115899.99633518/v1",
+    "https://doi.org/10.15330/cmp.18.2.478-486"
+  ]
+}
