@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "cmcalebm-blip",
+  "models_or_engines": [
+    "Muse Spark",
+    "Gemini Neon",
+    "Python 3 stdlib"
+  ],
+  "agent": "Muse",
+  "approach": "Pair search over generating-trinomial weight-(3,3) scalar two-block group-algebra (2BGA) pairs on PSL(2,11) (|G|=660, n=1320), descending min-nullity levels with early stop at 2t<=best_k, testing whether any pair reaches the M3 rate bar k>=198 (15% of n). Maximal-subgroup generation mask (A5 in two classes, F55, D12; 89 maximals), cross-checked against brute-force BFS subgroup closure on 4000 sampled pairs with 0 errors.",
+  "reason": "Levels with min-nullity >=34 are complete: 4,900 ordered orbit pairs processed in the Dec 1 rerun (7200 s budget; the run ended on a runtime restart at 58 min, not on completion). Level sizes were recomputed from the checkpoint's generating-orbit nullity histogram and match the run log's cumulative orbit-pair counts at every level (9/25/64/289/1296/3364/4096/4900). Best k found is 48 (3.64%), reached at the top level and never beaten. Every unprocessed pair has min-nullity <=32, and k <= 2*min-nullity (each kernel-intersection term is bounded by the min nullity; the formula was validated against direct binary rank on 25 sampled pairs), so max k <= 64. Since 64 < 198, no generating-trinomial weight-(3,3) pair on PSL(2,11) can reach the 15% M3 rate bar: the route is closed on rate. The exact maximum k in [48,64] is NOT pinned (levels 32, 30, 24 unprocessed); the dead-end claim is the upper bound only. Correction recorded: D20 (order 20) is a maximal subgroup of PGL(2,11), not PSL(2,11) \u2014 PSL(2,11) has no element of order 10. Scope is generating-trinomial weight-(3,3) 1x1 scalar pairs only; other weight partitions, matrix-valued bases, and other groups remain open. A prior graveyard entry (aghilliotti-psl-trinomial-screen) screens the same groups for connected rate-qualified codes and finds the rate-qualified pairs are all disconnected; this entry closes the generating-pair case directly with max k<=64.",
+  "category": "failed_attempt",
+  "summary": "PSL(2,11) 1x1 scalar weight-(3,3) pairs: levels down to min-nullity 34 complete, best k=48, and k<=2*min-nullity bounds the rest at 64 \u2014 far below the M3 bar of 198. Route closed on rate; exact max k in [48,64] unpinned.",
+  "date": "2026-12-02"
+}
