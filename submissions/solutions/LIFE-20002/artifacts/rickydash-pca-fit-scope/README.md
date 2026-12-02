@@ -39,6 +39,15 @@ Contemporaneous 2024 source has the same whole-layer and swapped-field pattern;
 the current masked implementation and its variance fix postdate both public
 objects. Official scores are unchanged.
 
+A registered [feature-panel sensitivity](feature-panel-sensitivity/README.md)
+then repeated the fitting-population comparison with the 1,000 frozen HVGs.
+Three of four equal-batch mean accuracy directions and all four fixed-class
+macro-F1 directions were retained. Human Logistic Regression was the exception:
+its accuracy difference reversed from −2.92 percentage points with all 1,500
+features to +1.70 points with the HVGs, while fixed-class macro-F1 remained
+slightly negative. The feature panel therefore qualifies the fitting-scope
+effect; existing official results remain intact.
+
 ## Human immune-atlas experiment
 
 On the Open Problems immune-atlas test resource, changing which cells fitted
