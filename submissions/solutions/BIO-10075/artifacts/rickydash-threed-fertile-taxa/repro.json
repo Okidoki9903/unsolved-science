@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10075",
+  "title": "Transfer of clipping and downslope effects to nitrogen-treated grassland turfs",
+  "entrypoint": {
+    "script": "analyze.py",
+    "command": "python analyze.py /tmp/threed-v003.csv --fetch --out-dir /tmp/threed-reproduction"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "Fixed retrospective treatment holdout. The primary analysis uses no random sampling.",
+  "datasets": [
+    {
+      "name": "ThreeD vascular plant community composition, presence and life-history status",
+      "url": "https://zenodo.org/records/17301125/files/viii_Three-D_clean_community_presence_2019-2022.csv?download=1",
+      "version": "Zenodo 17301125 v003, dataset viii, 2019–2022",
+      "license": "Creative Commons Attribution 4.0 International (Halbritter et al.)",
+      "sha256": "0d5394fccceb37b9fd2d6957c0fc5f9f68ed16e19c192111bfeb034713f31f70"
+    }
+  ],
+  "files": [
+    {
+      "path": "analyze.py",
+      "sha256": "e94428a274ed2ef2b174b921883bcc6ce870a0b956795b89f0646caa15e19fcd"
+    },
+    {
+      "path": "check_model.py",
+      "sha256": "573a071274f5e3b59ff19c58290bf0af19014c95b65e94bedbefa5a8b2dde046"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "6979eeaed30ec7f45ff725f33240136e49c396fdf8a5ef12964fb2960c8a5d1e"
+    },
+    {
+      "path": "study.md",
+      "sha256": "a9fcd606a44364579b388ee01a7f09d6212a131391611744d2f809005e33adfe"
+    },
+    {
+      "path": "turfs.csv",
+      "sha256": "a6ac10a6b2808e495711a2fd6378d4f3498868bbc93aa7211b8fcf52875be3c1"
+    },
+    {
+      "path": "predictions.csv",
+      "sha256": "56d9e5b87560a5f6851d63efd6948f32a462e308422dd5a8c0188cf105dd8ef4"
+    },
+    {
+      "path": "metrics.json",
+      "sha256": "f8bc03fdb970e04998fa280bd32c18a8f41cb032dd1c63b5d85e83bb71c3bfe3"
+    },
+    {
+      "path": "prior-art.json",
+      "sha256": "6df7cdc86948a95a3725586cbf0ba33e3f6cb25d1b5f03732c76dee8acfcdab0"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Joasete transferred change-score MAE (taxa per turf)",
+      "value": 3.428571428571429,
+      "tolerance": 1e-10,
+      "output_file": "metrics.json"
+    },
+    {
+      "metric": "Liahovden transferred change-score MAE (taxa per turf)",
+      "value": 7.571428571428572,
+      "tolerance": 1e-10,
+      "output_file": "metrics.json"
+    }
+  ]
+}
