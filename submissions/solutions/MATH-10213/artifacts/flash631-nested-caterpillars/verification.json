@@ -2,11 +2,11 @@
   "baseCommit": "9d2a5c4e874b39db9b03ed65fd520c98561177db",
   "logicalProcessors": 1,
   "evidenceSource": "Git-index file bytes",
-  "relativeLinksChecked": 219,
+  "relativeLinksChecked": 243,
   "python": {
     "version": "3.12.14",
     "command": "python -I -B check.py",
-    "elapsedSeconds": 353.531,
+    "elapsedSeconds": 391.407,
     "result": {
       "pure/check.py": {
         "verifiedOrders": 2051,
@@ -570,8 +570,12 @@
       "alternating/alternating_zero.py": "1 4\n2 20\n3 121\n4 790\n5 5314\nsmall outstanding []\nlarge literal 838",
       "alternating/alternating_joints.py": "1 5\n2 30\n3 195\n4 1309\n5 8900\nunresolved []\n360 large examples with unrestricted left runs",
       "alternating/alternating_hooked.py": "1 9\n2 51\n3 322\n4 2135\n5 14445\nsmall unverified []\n792 long unrestricted-multiplicity cases passed",
-      "alternating/parity3.py": "1616 literal degree sequences, hook ranges and full spectra"
-    }
+      "alternating/parity3.py": "1616 literal degree sequences, hook ranges and full spectra",
+      "density/ordinary_individual.py": "[(11, 1), (13, 1), (14, 1), (16, 2), (17, 2), (19, 2), (20, 2), (22, 3), (23, 4)]",
+      "density/turned_middle_zero.py": "3 454 58 0\n4 7520 672 0\n18 196 0 0\n35 196 0 0\n101 196 0 0\n400 196 0 98\n557 196 0 98\n800 196 0 98",
+      "density/ordinary_critical_repair.py": "exact suffix counts [35, 462, 6435]\n54 {'both failed': 34, 'middle switch': 21, 'late switch': 5}\n55 {'middle switch': 25, 'late switch': 35}\n56 {'late switch': 23, 'middle switch': 37}\n501 {'both failed': 32, 'late switch': 14, 'middle switch': 14}\n502 {'middle switch': 33, 'late switch': 27}\n503 {'late switch': 28, 'middle switch': 32}\n1200 {'both failed': 33, 'middle switch': 24, 'late switch': 3}\n1201 {'middle switch': 32, 'late switch': 28}\n1202 {'middle switch': 35, 'late switch': 25}"
+    },
+    "outputProvenance": "The complete 36-program aggregate exited successfully in 391.407 s. The receipt writer failed after parsing its JSON. Its three new outputs were collected again from the same Git index and combined with the preceding 33 unchanged deterministic outputs."
   },
   "integerArithmetic": {
     "command": "python -I -B private/odd-proof.py",
@@ -2352,7 +2356,7 @@
     "NEAR2.md": "738c7d45eda840946ce762c50a2d7af10f2ce876d6b1fed27abe3fa572fe5fce",
     "NestedBounds.lean": "9baced370ce98e741ee9a11d968699e2ddec040fb137345cab41686afe84e353",
     "ONE.md": "7c5d8eeb385e71c65e1ab6b1224ec43874e6dd3dd71c1d1b4362c20115001bd7",
-    "README.md": "28fb9cb466c1894fc9377cb5e737065b9d403b9964e0989764cda3e2d22a1cb2",
+    "README.md": "a42c794f56697bde9eadbf613b074e752ce0d915296370af26345bdae2e83ad0",
     "ZERO-THREE.md": "e9b5b368a1c1ee3f1adadb8718209121e2dad83adf8157715f322c8a277dc747",
     "alternating/ALTERNATING-DAVIES.md": "845dd190d656c789b4c5b7f1dcbc1277497172a48e0750bb8fcc9da9b48be713",
     "alternating/ALTERNATING-HOOKED.md": "1cae3ddef08668233bc629f4585804b586b82d6396912396bee22317189aed1a",
@@ -2386,7 +2390,7 @@
     "branching/literal.py": "be590bf159cf9b2014c4e8906bc22c3fa524f2cf06ea1f385a35f61515e5e45f",
     "branching/prove_two_sites.py": "139f8efcd425e802ea60a791e248d80829375ff0dd794d22e318fd72c1ccb9da",
     "branching/recipes.py": "d88d0dcd67cc7aba0b5e6e1b70a7e48fd7e72dd578943ebfcb20d51e301aaf1b",
-    "check.py": "4d7cd5fc2e9c5accad742e5d501d2cfe43848a03bc9a917987fda7b1b756c27e",
+    "check.py": "77e21ab244d949a8ffaf1ac501158d32017cb403c5d03160c52281388f742dfd",
     "check_one.py": "1f398ac2bf33e6e5778a21fef27a49589498a8721bd63ad93532edd247f4d45e",
     "check_zero_three.py": "40585affd83c184b938722088bcd9227359d2f3ef804fb760c15f9ae3a8c852c",
     "density/COMBINED-TWO.md": "60e59292ffbb713f630aaa89719bbc73bca40c4bf017fa612f5ad11a100ba5f3",
@@ -2396,7 +2400,7 @@
     "density/O-THREE-DENSITY.md": "d38e032153a17ab27662ce1ed4e4583fa00d5d3bc222216156927d56431c134a",
     "density/OKEEFE-TWO.md": "103efca9356afbf94ce2d07a2b86ea65f7c0773642cd4d05c5f7e53b9e900165",
     "density/ORDINARY-DENSITY-ONE.md": "4b424d7c762076115384f9c72e362c89817dac0c7c38615e783c4c72d5ab3bb6",
-    "density/README.md": "a0075d36ffbe15e84592be24e05bc7bb071fc1cb02ae6efebd6ffe1e5ce5c5b4",
+    "density/README.md": "b3638695916b074f8367d5173c52ce17623de4cc5a360c61e9497326bf4e910c",
     "density/SIX-NORMALS-TWO.md": "d38413a7bd46d48d1e00542ba1ed3eaab35a23619fc28b24a98977aac111befb",
     "density/density2.py": "19f359facc428d5f7df85df7b1f89c0b789eb227eef592102d1b3d509e0592ee",
     "density/density_one_two.py": "c7e3e0f34183cd9e85558fd87fead00d65b91e222b9b29d915ba9e77d5174318",
@@ -2477,10 +2481,22 @@
     "pure/ZERO.md": "5788859ff34341c5d12e9608eb96a867242e2f870cc6c6a15449da198cf6d384",
     "pure/check.py": "db064c8404e0d6170667d427731641dbbc0f9761be5950f3bcd4081e692cd56a",
     "small.json": "e7e13e40439203e81ddc63ff0583d06f62e865c6b48d283f66b3414ee8e1d6f9",
-    "flash631-nested-caterpillars.json": "2b564a34b904e549ec4b51fda0139c6becdb13551c4be362455d24a1df07addb",
+    "flash631-nested-caterpillars.json": "9d0942c9cabec12ebe9e05e1682474091d1fee9885679fb0e1e05f4d0034a9a8",
     "density/DENSITY-ONE-THREE.md": "00cf787e69eb8a2e50270586474faf0b88dbaf9b6866ba2d558bacfd40947485",
     "density/density_one_three.py": "bdec26623c4938722c5a57db6bcc33388ab110bb649d7d2676f2940a6ebbee4d",
-    "density/LINEAR-AND-DEGREE.md": "b2e8a0dbd13d18b4a7e95da401ed178b432aec2535cb2ca8aeb9786fa68b8fe6"
+    "density/LINEAR-AND-DEGREE.md": "f7a121ed9d1aebfa58210c62c346b56bcbf4975557b2d81dca59655f91bafc5e",
+    "density/ORDINARY-CRITICAL-REPAIR.md": "5dc3a9c1f3077999d77e616ef90be5302a57714b1d8bdfd7123e28a99b38e062",
+    "density/ORDINARY-INDIVIDUAL.md": "6802e7d7599c4cb93a7afda43796b1b11509dc6980997ab3229cad4ddd3b0c74",
+    "density/degree-six/ORDINARY.md": "cda6ede0194913be68eccf26de8cbe7ca25437cd8c13ddf72eb0fa291a4be62d",
+    "density/degree-six/README.md": "83545e6f4292d299ae88e117d682c7da234bacbb95b4d85e188e99c0946e8580",
+    "density/degree-six/Small.cs": "63019cdab7f0956c7386f9c5939e90b83e513f928dbc318ef45500483a34ce9e",
+    "density/degree-six/check_small.py": "80c52091ac7f7eca22ee171abd232d1af5e5dc51b1c58934db5c8aafbe19138c",
+    "density/degree-six/critical.py": "5b4d649715d8c27cc10036e3ba21fd7af04995207e7bb7a1dc46042ea75537f1",
+    "density/degree-six/ordinary_pairs.json": "81b18927bd632c3951fcef29e9e5725541bf6ce24379b6631b0b97236db8a431",
+    "density/degree-six/small_pairs.json": "203dcf5ecc130fddcc719f9112be220bdeaa47b3f770d872f7feeb0b3bec25e8",
+    "density/ordinary_critical_repair.py": "9098758f1a643a105076ed42fdc997914acc6e6dbd4e41f6464ea84caa4075f2",
+    "density/ordinary_individual.py": "3b8f216bbddf6f5faa9e93f11af6b2f2310111f219383338684f1852d8b95829",
+    "density/turned_middle_zero.py": "eb69ba28a8dc968dc9cfdea8a0c2a9ed2c5df8f22a063c66dd06f36608a5de9e"
   },
   "jointIntegerArithmetic": {
     "command": "python -I -B joints/prove_tail3.py",
@@ -3073,6 +3089,71 @@
       "tools/unsolved.py check": "PASS, reduction, 23 Lean declarations; human review of reduction required",
       "scripts/verify_submissions.py (explicit submission)": "1 passed, 0 failed, 1 needs human review",
       "leanScope": "Existing arithmetic lemmas. The density and prescribed-load arguments are written proofs with Python controls."
+    }
+  },
+  "ordinaryCriticalAndDegreeSix": {
+    "source": "Git-index bytes. The C# and Z3 inputs below were replayed on the same byte digests.",
+    "inputDigests": 144,
+    "criticalRepair": "exact suffix counts [35, 462, 6435]\n54 {'both failed': 34, 'middle switch': 21, 'late switch': 5}\n55 {'middle switch': 25, 'late switch': 35}\n56 {'late switch': 23, 'middle switch': 37}\n501 {'both failed': 32, 'late switch': 14, 'middle switch': 14}\n502 {'middle switch': 33, 'late switch': 27}\n503 {'late switch': 28, 'middle switch': 32}\n1200 {'both failed': 33, 'middle switch': 24, 'late switch': 3}\n1201 {'middle switch': 32, 'late switch': 28}\n1202 {'middle switch': 35, 'late switch': 25}",
+    "turnedMiddle": "3 454 58 0\n4 7520 672 0\n18 196 0 0\n35 196 0 0\n101 196 0 0\n400 196 0 98\n557 196 0 98\n800 196 0 98",
+    "degreeSix": {
+      "critical.py": {
+        "elapsedSeconds": 24.531,
+        "result": [
+          "10 sat sat",
+          "11 unsat unsat",
+          "12 unsat unsat",
+          "13 unsat unsat",
+          "14 unsat unsat",
+          "15 unsat unsat",
+          "16 unsat unsat",
+          "17 unsat unsat",
+          "18 unsat unsat",
+          "19 unsat unsat",
+          "20 unsat unsat",
+          "21 unsat unsat",
+          "22 unsat unsat",
+          "23 unsat unsat",
+          "24 unsat unsat",
+          "25 unsat unsat",
+          "26 unsat unsat"
+        ]
+      },
+      "check_small.py": {
+        "elapsedSeconds": 79.344,
+        "result": [
+          "n=3 shapes=2 unmatched=0",
+          "n=7 shapes=9 unmatched=0",
+          "n=11 shapes=51 unmatched=0",
+          "n=15 shapes=322 unmatched=0",
+          "n=19 shapes=2135 unmatched=0",
+          "n=23 shapes=14445 unmatched=0",
+          "n=27 shapes=98514 unmatched=0",
+          "n=31 shapes=673933 unmatched=0",
+          "n=35 shapes=4615823 unmatched=0",
+          "n=39 shapes=31628466 unmatched=0",
+          "n=4 shapes=2 unmatched=0",
+          "n=8 shapes=12 unmatched=0",
+          "n=16 shapes=504 unmatched=0",
+          "n=20 shapes=3410 unmatched=0",
+          "n=28 shapes=159094 unmatched=0",
+          "n=32 shapes=1089648 unmatched=0",
+          "n=40 shapes=51170460 unmatched=0"
+        ]
+      },
+      "hashes": {
+        "check_small.py": "80c52091ac7f7eca22ee171abd232d1af5e5dc51b1c58934db5c8aafbe19138c",
+        "critical.py": "5b4d649715d8c27cc10036e3ba21fd7af04995207e7bb7a1dc46042ea75537f1",
+        "ORDINARY.md": "cda6ede0194913be68eccf26de8cbe7ca25437cd8c13ddf72eb0fa291a4be62d",
+        "ordinary_pairs.json": "81b18927bd632c3951fcef29e9e5725541bf6ce24379b6631b0b97236db8a431",
+        "README.md": "83545e6f4292d299ae88e117d682c7da234bacbb95b4d85e188e99c0946e8580",
+        "Small.cs": "63019cdab7f0956c7386f9c5939e90b83e513f928dbc318ef45500483a34ce9e",
+        "small_pairs.json": "203dcf5ecc130fddcc719f9112be220bdeaa47b3f770d872f7feeb0b3bec25e8"
+      }
+    },
+    "officialChecks": {
+      "tools/unsolved.py check": "Passed; 23 compiled Lean declarations with standard axioms. Written proof and finite certificate require human review.",
+      "scripts/verify_submissions.py (explicit file)": "1 passed, 0 failed, 1 needs human review"
     }
   }
 }

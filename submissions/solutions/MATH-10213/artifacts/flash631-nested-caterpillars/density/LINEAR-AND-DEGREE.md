@@ -30,7 +30,7 @@ The early high $8s-2+i+L_i-[i>s]$ is strictly above the largest late right endpo
 
 If the central pair is equal, reversing the word exchanges $P,Q$, since the separating central letters are both L in either Bang orientation. If both orientations violate the sufficient inequality then $3(P+Q)\ge4s-34$ and $3k\ge4s-34$. If the central pair differs, the reverse Bang orientation interchanges the letters. A failed orientation needs at least $(2s-17)/2$ RR repeats, while failure of its reverse needs at least that many LL repeats. This would give $k\ge2s-17$.
 
-**Maximum degree six.** If no run exceeds two letters, then every length-$l$ interval has at least $\lfloor l/3\rfloor$ letters of each type and at most $\lceil2l/3\rceil$. This describes all cut-path cacti with maximum degree six. In Bang's table replace the repeat estimates by
+**Maximum degree six.** The [finite matching and collision checks](degree-six/README.md) cover the remaining $1\le s\le26$. If no run exceeds two letters, then every length-$l$ interval has at least $\lfloor l/3\rfloor$ letters of each type and at most $\lceil2l/3\rceil$. This describes all cut-path cacti with maximum degree six. In Bang's table replace the repeat estimates by
 $$
  d\ge\lfloor(2s-1-i)/3\rfloor,\quad b\le\lceil(4s-4)/3\rceil,\quad 2i+d\le2s+1 .
 $$
