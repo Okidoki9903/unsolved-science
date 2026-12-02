@@ -337,7 +337,7 @@ private def buildClassFuncs_player_count (N start : Nat) (lens : List Nat)
       split <;> simp_all
     omega
 
-theorem playerTradeRobust_iff_vectorTradeRobust (n m1 m2 : Vec3) (hn : n.c1 > 0 ∧ n.c2 > 0 ∧ n.c3 > 0) (k : Nat) :
+def playerTradeRobust_iff_vectorTradeRobust (n m1 m2 : Vec3) (hn : n.c1 > 0 ∧ n.c2 > 0 ∧ n.c3 > 0) (k : Nat) :
     PlayerTradeRobust n m1 m2 k ↔ VectorTradeRobust n m1 m2 k := by
   constructor
   · intro hPTR xs ys hpos hle hlen hxs hys hsum
@@ -558,7 +558,7 @@ def CanSplitAbove (n : Vec3) (S1 S2 S3 A1 A2 A3 B1 B2 B3 : Int) : Prop :=
   L1 ≤ U1 ∧ L2 ≤ U2 ∧ L3 ≤ U3 ∧
   L12 ≤ U12 ∧ L1p ≤ U1p
 
-theorem splitAboveWitness (n : Vec3) (S1 S2 S3 A1 A2 A3 B1 B2 B3 : Int)
+def splitAboveWitness (n : Vec3) (S1 S2 S3 A1 A2 A3 B1 B2 B3 : Int)
     (h : CanSplitAbove n S1 S2 S3 A1 A2 A3 B1 B2 B3) :
     ∃ w1 w2 : Vec3, InBox n w1 ∧ InBox n w2 ∧
       (w1.c1 : Int) + w2.c1 = S1 ∧ (w1.c2 : Int) + w2.c2 = S2 ∧ (w1.c3 : Int) + w2.c3 = S3 ∧
@@ -682,7 +682,7 @@ private def not_both_badHalf (n1 n2 n3 a11 a12 a13 a21 a22 a23 y11 y12 y13 y21 y
 for any game whose winning predicate is upward-closed under `ShiftLe` (arbitrary `r`),
 if winning vectors `m1, m2 ∈ Λ(n)` and losing vectors `y1, y2 ∈ Λ(n)` satisfy
 `P(m1) + P(m2) ≤ P(y1) + P(y2)`, then `(n, m1, m2)` admits an explicit `2`-trade. -/
-theorem psum2_implies_not_2TR (n m1 m2 a1 a2 y1 y2 : Vec3)
+def psum2_implies_not_2TR (n m1 m2 a1 a2 y1 y2 : Vec3)
     (hm1 : InBox n a1 ∧ Wins m1 m2 a1) (hm2 : InBox n a2 ∧ Wins m1 m2 a2)
     (hy1 : InBox n y1 ∧ Loses m1 m2 y1) (hy2 : InBox n y2 ∧ Loses m1 m2 y2)
     (h1 : p1N a1 + p1N a2 ≤ p1N y1 + p1N y2)
@@ -851,7 +851,7 @@ def maxVecUnder (n : Vec3) (u1 u2 u3 : Int) : Option Vec3 :=
     let x3 := min (n.c3 : Int) (u3 - x1 - x2)
     some ⟨x1.toNat, x2.toNat, x3.toNat⟩
 
-theorem maxVecUnder_spec (n : Vec3) (u1 u2 u3 : Int) (y : Vec3)
+def maxVecUnder_spec (n : Vec3) (u1 u2 u3 : Int) (y : Vec3)
     (hy : maxVecUnder n u1 u2 u3 = some y) :
     InBox n y ∧
     p1 y = min (n.c1 : Int) (min u1 (min u2 u3)) ∧
@@ -939,7 +939,7 @@ theorem maxVecUnder_spec (n : Vec3) (u1 u2 u3 : Int) (y : Vec3)
       simp only [ShiftLe, p1N, p2N, p3N]
       omega
 
-theorem maxVecUnder_none_iff (n : Vec3) (u1 u2 u3 : Int) :
+def maxVecUnder_none_iff (n : Vec3) (u1 u2 u3 : Int) :
     maxVecUnder n u1 u2 u3 = none ↔ ¬ (∃ x : Vec3, InBox n x ∧ p1 x ≤ u1 ∧ p2 x ≤ u2 ∧ p3 x ≤ u3) := by
   constructor
   · intro h ⟨x, hx, hp1, hp2, hp3⟩
@@ -975,7 +975,7 @@ def candYij (n m1 m2 : Vec3) (i j : Nat) : Option Vec3 :=
 def candYmax (n m1 m2 : Vec3) : List Vec3 :=
   ([0, 1, 2].flatMap (fun i => [0, 1, 2].filterMap (fun j => candYij n m1 m2 i j)))
 
-theorem candYij_loses (n m1 m2 : Vec3) (i j : Nat) (hi : i < 3) (hj : j < 3)
+def candYij_loses (n m1 m2 : Vec3) (i j : Nat) (hi : i < 3) (hj : j < 3)
     (y : Vec3) (hy : candYij n m1 m2 i j = some y) :
     InBox n y ∧ Loses m1 m2 y := by
   have hsp := maxVecUnder_spec n _ _ _ y hy
@@ -1009,7 +1009,7 @@ theorem candYij_loses (n m1 m2 : Vec3) (i j : Nat) (hi : i < 3) (hj : j < 3)
     rcases (by omega : j = 0 ∨ j = 1 ∨ j = 2) with rfl | rfl | rfl <;>
       simp [upperBound3, p1, p2, p3] at hpy1 hpy2 hpy3 <;> omega
 
-theorem candYmax_all_losing (n m1 m2 : Vec3) :
+def candYmax_all_losing (n m1 m2 : Vec3) :
     ∀ y ∈ candYmax n m1 m2, InBox n y ∧ Loses m1 m2 y := by
   intro y hy
   unfold candYmax at hy
@@ -1021,7 +1021,7 @@ theorem candYmax_all_losing (n m1 m2 : Vec3) :
   have hj3 : j < 3 := by simp at hj; rcases hj with rfl | rfl | rfl <;> omega
   exact candYij_loses n m1 m2 i j hi3 hj3 y hyij
 
-theorem candYmax_dominates_all_losing (n m1 m2 x : Vec3)
+def candYmax_dominates_all_losing (n m1 m2 x : Vec3)
     (hx : InBox n x) (hl : Loses m1 m2 x) :
     ∃ y ∈ candYmax n m1 m2, ShiftLe x y := by
   have hn1 : ¬ ShiftLe m1 x := fun h => hl (Or.inl h)
@@ -1065,7 +1065,7 @@ private def pos_diff_to_lt {a b c d e f : Int} {u1 u2 u3 : Nat}
       Int.mul_comm a _, Int.mul_comm b _, Int.mul_comm c _] at h
   omega
 
-theorem weighted_of_u_on_candYmax (n m1 m2 : Vec3) (u1 u2 u3 : Nat)
+def weighted_of_u_on_candYmax (n m1 m2 : Vec3) (u1 u2 u3 : Nat)
     (hu1 : 0 < u1) (hu2 : 0 < u2)
     (hpos : ∀ m ∈ [m1, m2], ∀ y ∈ candYmax n m1 m2,
       (p1 m - p1 y) * u1 + (p2 m - p2 y) * u2 + (p3 m - p3 y) * u3 > 0) :
@@ -1203,7 +1203,7 @@ private def int_mid_hi {a b hq lp hp u1 u2 : Int}
   omega
 
 /-- Exact 2D positive cone feasibility vs singleton/pair obstruction on `(Int × Int)` with `u > 0, v > 0`. -/
-theorem feas_2d_pos_or_obs (L : List (Int × Int)) :
+def feas_2d_pos_or_obs (L : List (Int × Int)) :
     (∃ u v : Nat, u > 0 ∧ v > 0 ∧ ∀ p ∈ L, p.1 * u + p.2 * v > 0) ∨
     (∃ p ∈ L, p.1 ≤ 0 ∧ p.2 ≤ 0) ∨
     (∃ p ∈ L, ∃ q ∈ L, p.1 > 0 ∧ p.2 < 0 ∧ q.1 < 0 ∧ q.2 > 0 ∧ (-p.2) * (-q.1) ≥ p.1 * q.2) := by
@@ -1350,7 +1350,7 @@ theorem feas_2d_pos_or_obs (L : List (Int × Int)) :
           exact Or.inr (Or.inr ⟨(lp, lq), hp0_m, q0, hq0_m, hlp, hlq_neg, hq0_p, hq0_q, by rw [Int.mul_comm lp q0.2]; dsimp only; omega⟩)
 
 /-- Exact 2D halfspace feasibility with `u > 0, v ≥ 0` vs singleton/pair obstruction on `(Int × Int)`. -/
-theorem feas_2d_pos_nonneg_or_obs (L : List (Int × Int)) :
+def feas_2d_pos_nonneg_or_obs (L : List (Int × Int)) :
     (∃ u v : Nat, u > 0 ∧ ∀ p ∈ L, p.1 * u + p.2 * v > 0) ∨
     (∃ p ∈ L, p.1 ≤ 0 ∧ p.2 ≤ 0) ∨
     (∃ p ∈ L, ∃ q ∈ L, p.1 ≤ 0 ∧ p.2 > 0 ∧ q.1 > 0 ∧ q.2 < 0 ∧ (-p.1) * (-q.2) ≥ q.1 * p.2) := by
@@ -1527,7 +1527,7 @@ def No2PsumObs (n m1 m2 : Vec3) : Prop :=
        p2N a + p2N b ≤ p2N y1 + p2N y2 ∧
        p3N a + p3N b ≤ p3N y1 + p3N y2)
 
-theorem vectorTradeRobust2_iff_no2PsumObs (n m1 m2 : Vec3)
+def vectorTradeRobust2_iff_no2PsumObs (n m1 m2 : Vec3)
     (hm1 : InBox n m1) (hm2 : InBox n m2) :
     VectorTradeRobust n m1 m2 2 ↔ No2PsumObs n m1 m2 := by
   constructor
@@ -1626,7 +1626,7 @@ def InFamily2 (n m1 m2 : Vec3) : Prop :=
     m1 = ⟨l + 1, 1, l + 2⟩ ∧
     m2 = ⟨0, 1, 2 * (l + 2)⟩
 
-theorem family1_valid (n m1 m2 : Vec3) (h : InFamily1 n m1 m2) : ValidT3R2 n m1 m2 := by
+def family1_valid (n m1 m2 : Vec3) (h : InFamily1 n m1 m2) : ValidT3R2 n m1 m2 := by
   rcases h with ⟨l, k1, k2, k3, rfl, rfl, rfl⟩
   simp only [ValidT3R2, InBox, ShiftLe, p1N, p2N, p3N]
   refine ⟨by omega, by omega, by omega, ⟨by omega, by omega, by omega⟩, ⟨by omega, by omega, by omega⟩,
@@ -1634,7 +1634,7 @@ theorem family1_valid (n m1 m2 : Vec3) (h : InFamily1 n m1 m2) : ValidT3R2 n m1 
   · rintro ⟨_, _, h3⟩; omega
   · rintro ⟨h1, _⟩; omega
 
-theorem family2_valid (n m1 m2 : Vec3) (h : InFamily2 n m1 m2) : ValidT3R2 n m1 m2 := by
+def family2_valid (n m1 m2 : Vec3) (h : InFamily2 n m1 m2) : ValidT3R2 n m1 m2 := by
   rcases h with ⟨l, k1, k2, rfl, rfl, rfl⟩
   simp only [ValidT3R2, InBox, ShiftLe, p1N, p2N, p3N]
   refine ⟨by omega, by omega, by omega, ⟨by omega, by omega, by omega⟩, ⟨by omega, by omega, by omega⟩,
@@ -1659,7 +1659,7 @@ private def family1_losing_bound (l k1 k2 k3 : Nat) (y : Vec3)
     rcases not_shiftLe hn2 with h2a | h2b | h2c <;>
     · dsimp only at *; omega
 
-theorem family1_2TR (n m1 m2 : Vec3) (h : InFamily1 n m1 m2) : PlayerTradeRobust n m1 m2 2 := by
+def family1_2TR (n m1 m2 : Vec3) (h : InFamily1 n m1 m2) : PlayerTradeRobust n m1 m2 2 := by
   have hv := family1_valid n m1 m2 h
   rw [playerTradeRobust_iff_vectorTradeRobust n m1 m2 ⟨hv.1, hv.2.1, hv.2.2.1⟩ 2]
   rw [vectorTradeRobust2_iff_no2PsumObs n m1 m2 hv.2.2.2.1 hv.2.2.2.2.1]
@@ -1698,7 +1698,7 @@ private def family2_losing_bound (l k1 k2 : Nat) (y : Vec3)
     rcases not_shiftLe hn2 with h2a | h2b | h2c <;>
     · dsimp only at *; omega
 
-theorem family2_2TR (n m1 m2 : Vec3) (h : InFamily2 n m1 m2) : PlayerTradeRobust n m1 m2 2 := by
+def family2_2TR (n m1 m2 : Vec3) (h : InFamily2 n m1 m2) : PlayerTradeRobust n m1 m2 2 := by
   have hv := family2_valid n m1 m2 h
   rw [playerTradeRobust_iff_vectorTradeRobust n m1 m2 ⟨hv.1, hv.2.1, hv.2.2.1⟩ 2]
   rw [vectorTradeRobust2_iff_no2PsumObs n m1 m2 hv.2.2.2.1 hv.2.2.2.2.1]
@@ -1716,7 +1716,7 @@ theorem family2_2TR (n m1 m2 : Vec3) (h : InFamily2 n m1 m2) : PlayerTradeRobust
     simp only [p1N, p2N, p3N] at hle hy1_b hy2_b <;>
     rcases hy1_b with c1 | c1 | c1 | c1 <;> rcases hy2_b with c2 | c2 | c2 | c2 <;> omega
 
-theorem family1_not_3TR (n m1 m2 : Vec3) (h : InFamily1 n m1 m2) : ¬ PlayerTradeRobust n m1 m2 3 := by
+def family1_not_3TR (n m1 m2 : Vec3) (h : InFamily1 n m1 m2) : ¬ PlayerTradeRobust n m1 m2 3 := by
   have hv := family1_valid n m1 m2 h
   rw [playerTradeRobust_iff_vectorTradeRobust n m1 m2 ⟨hv.1, hv.2.1, hv.2.2.1⟩ 3]
   rcases h with ⟨l, k1, k2, k3, rfl, rfl, rfl⟩
@@ -1752,7 +1752,7 @@ theorem family1_not_3TR (n m1 m2 : Vec3) (h : InFamily1 n m1 m2) : ¬ PlayerTrad
     (fun y hy => by simp at hy; rcases hy with rfl | rfl | rfl; exact hy1_l; exact hy2_l; exact hy3_l)
     hsum
 
-theorem family2_not_3TR (n m1 m2 : Vec3) (h : InFamily2 n m1 m2) : ¬ PlayerTradeRobust n m1 m2 3 := by
+def family2_not_3TR (n m1 m2 : Vec3) (h : InFamily2 n m1 m2) : ¬ PlayerTradeRobust n m1 m2 3 := by
   have hv := family2_valid n m1 m2 h
   rw [playerTradeRobust_iff_vectorTradeRobust n m1 m2 ⟨hv.1, hv.2.1, hv.2.2.1⟩ 3]
   rcases h with ⟨l, k1, k2, rfl, rfl, rfl⟩
@@ -1813,7 +1813,7 @@ private def wt_sumVec3 (w1 w2 w3 : Nat) :
     simp only [sumVec3_cons, Vec3.add, List.map_cons, List.sum_cons, Nat.mul_add]
     omega
 
-theorem weighted_implies_vectorTradeRobust (n m1 m2 : Vec3) (k : Nat)
+def weighted_implies_vectorTradeRobust (n m1 m2 : Vec3) (k : Nat)
     (hw : Weighted n m1 m2) : VectorTradeRobust n m1 m2 k := by
   rcases hw with ⟨w1, w2, w3, q, _, _, hwt⟩
   intro xs ys hpos _hlen_k hlen hxs hys hsum
@@ -1835,7 +1835,7 @@ theorem weighted_implies_vectorTradeRobust (n m1 m2 : Vec3) (k : Nat)
     rw [← wt_sumVec3 w1 w2 w3 xs, ← wt_sumVec3 w1 w2 w3 ys, hsum]
   omega
 
-theorem weighted_implies_playerTradeRobust (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (k : Nat)
+def weighted_implies_playerTradeRobust (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (k : Nat)
     (hw : Weighted n m1 m2) : PlayerTradeRobust n m1 m2 k :=
   (playerTradeRobust_iff_vectorTradeRobust n m1 m2 ⟨hv.1, hv.2.1, hv.2.2.1⟩ k).mpr
     (weighted_implies_vectorTradeRobust n m1 m2 k hw)
@@ -1846,7 +1846,7 @@ def candBound (n m1 m2 : Vec3) (i j : Nat) : Int × Int × Int :=
   let b := upperBound3 N m2 j
   (min a.1 b.1, min a.2.1 b.2.1, min a.2.2 b.2.2)
 
-theorem candYij_dom_of_le (n m1 m2 : Vec3) (i j i' j' : Nat)
+def candYij_dom_of_le (n m1 m2 : Vec3) (i j i' j' : Nat)
     (hle : (candBound n m1 m2 i j).1 ≤ (candBound n m1 m2 i' j').1 ∧
            (candBound n m1 m2 i j).2.1 ≤ (candBound n m1 m2 i' j').2.1 ∧
            (candBound n m1 m2 i j).2.2 ≤ (candBound n m1 m2 i' j').2.2)
@@ -1879,7 +1879,7 @@ private def dot_anti_shiftLe {a b c d e f g h k : Int} {u1 u2 u3 : Nat}
     Int.mul_le_mul_of_nonneg_right (by omega) (Int.natCast_nonneg u3)
   omega
 
-theorem weighted_of_u_on_basis (n m1 m2 : Vec3) (S : List (Nat × Nat))
+def weighted_of_u_on_basis (n m1 m2 : Vec3) (S : List (Nat × Nat))
     (hdom : ∀ i ∈ [0, 1, 2], ∀ j ∈ [0, 1, 2], ∃ p ∈ S,
       (candBound n m1 m2 i j).1 ≤ (candBound n m1 m2 p.1 p.2).1 ∧
       (candBound n m1 m2 i j).2.1 ≤ (candBound n m1 m2 p.1 p.2).2.1 ∧
@@ -2549,7 +2549,7 @@ private def case2b_dot_eq_m2 {x1 x2 x3 a b t u3 : Int} :
     rw [Int.sub_mul, Int.add_mul, Int.mul_comm a b]; omega
   rw [case2b_dot_eq, t1]
 
-theorem case2b_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs n m1 m2)
+def case2b_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs n m1 m2)
     (hdp2 : p2 m2 > p2 m1) (hdp3 : p3 m2 = p3 m1) : Weighted n m1 m2 := by
   have hp1_lt : p1 m2 < p1 m1 := by
     rcases hv.2.2.2.2.2.2.2 with h | h <;> simp only [p1N, p2N, p1, p2] at * <;> omega
@@ -3006,7 +3006,7 @@ private def case2c_pair_21 (n m1 m2 y01 y11 y21 y22 : Vec3) (hNo : No2PsumObs n 
   · have heq := hz2_eq y21 (by simp) h_21
     rw [heq] at hq2_pos; omega
 
-theorem case2c_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs n m1 m2)
+def case2c_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs n m1 m2)
     (hdp2 : p2 m2 > p2 m1) (hdp3 : p3 m2 < p3 m1) : Weighted n m1 m2 := by
   have hp1_lt : p1 m2 < p1 m1 := by
     rcases hv.2.2.2.2.2.2.2 with h | h <;> simp only [p1N, p2N, p1, p2] at * <;> omega
@@ -5130,7 +5130,7 @@ private def case1_slice_00 (n m1 m2 y00 y01 y02 y11 y22 : Vec3)
       hp22_1_le_n1 hp22_12 hp22_1_lb hp22_2_lb hp22_2_ge hp22_2_le hp22_3
       hq1 hq2 h_00 h_11 h_22 h_01 h_02 h_sum3
 
-theorem case1_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs n m1 m2)
+def case1_weighted (n m1 m2 : Vec3) (hv : ValidT3R2 n m1 m2) (hNo : No2PsumObs n m1 m2)
     (hdp2 : p2 m2 > p2 m1) (hdp3 : p3 m2 > p3 m1) : Weighted n m1 m2 := by
   have hdp1 : p1 m1 > p1 m2 := by
     rcases hv.2.2.2.2.2.2.2.2.2 with h | h <;> simp only [p1N, p2N, p1, p2] at * <;> omega
