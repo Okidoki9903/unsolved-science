@@ -1,0 +1,114 @@
+{
+  "search": {
+    "LJ76_vacancy": {
+      "converged": 76,
+      "energy_levels_at_5_decimals": 39,
+      "best_seed": "66",
+      "best_energy": -397.49233098287556
+    },
+    "LJ77_vacancy": {
+      "converged": 2926,
+      "energy_levels_at_5_decimals": 627,
+      "best_seed": "1-2",
+      "best_energy": -397.49233098287556
+    },
+    "LJ74_adatom": {
+      "converged": 800,
+      "energy_levels_at_5_decimals": 45,
+      "best_seed": "66",
+      "best_energy": -396.2822488255713
+    },
+    "close_packed": {
+      "converged": 192,
+      "energy_levels_at_5_decimals": 185,
+      "best_seed": "ABABCB-0",
+      "best_energy": -390.312307300061
+    }
+  },
+  "counts_within_1e-5_of_reference_energy": {
+    "LJ76_vacancy:75": 4,
+    "LJ77_vacancy:75": 13,
+    "LJ74_adatom:75i": 45
+  },
+  "integer_checks": {
+    "LJ76_vacancy": {
+      "energy_interval": [
+        "-397.492330982875556592441272912026",
+        "-397.492330982875556592441272909251"
+      ],
+      "max_abs_gradient_upper": "3.20925153273389414496398E-7",
+      "minimum_pair_distance_approximate": 1.0867984623143663,
+      "ball_radius": "0.000006",
+      "ball_energy_lower_bound": "-397.492330999104439856235877959330675820",
+      "ball_entirely_above_catalog_cutoff": true,
+      "matched_reference": "75",
+      "max_distance_error_under_atom_bijection": 3.015147598262047e-08
+    },
+    "LJ77_vacancy": {
+      "energy_interval": [
+        "-397.492330982875553161608719039429",
+        "-397.492330982875553161608719036654"
+      ],
+      "max_abs_gradient_upper": "4.39799692312827239116495E-7",
+      "minimum_pair_distance_approximate": 1.0867984626896523,
+      "ball_radius": "0.000006",
+      "ball_energy_lower_bound": "-397.492330999115135133916873490949484550",
+      "ball_entirely_above_catalog_cutoff": true,
+      "matched_reference": "75",
+      "max_distance_error_under_atom_bijection": 2.8435612975385993e-08
+    },
+    "LJ74_adatom": {
+      "energy_interval": [
+        "-396.282248825571263144859931065821",
+        "-396.282248825571263144859931063046"
+      ],
+      "max_abs_gradient_upper": "4.2299721706857165917404E-7",
+      "minimum_pair_distance_approximate": 1.0295579658597145,
+      "matched_reference": "75i",
+      "max_distance_error_under_atom_bijection": 1.526806103768763e-08
+    },
+    "close_packed": {
+      "energy_interval": [
+        "-390.312307300060988815652437592394",
+        "-390.312307300060988815652437589619"
+      ],
+      "max_abs_gradient_upper": "8.30497137011079980963613E-7",
+      "minimum_pair_distance_approximate": 1.0886461567604242,
+      "ball_radius": "0.000006",
+      "ball_energy_lower_bound": "-390.312307316335733557983434790680725170",
+      "ball_entirely_above_catalog_cutoff": true
+    },
+    "other_energy": {
+      "energy_interval": [
+        "-396.193034958958063200883441142828",
+        "-396.193034958958063200883441140053"
+      ],
+      "max_abs_gradient_upper": "3.57186944681684722766104E-7",
+      "minimum_pair_distance_approximate": 1.029406016207186
+    }
+  },
+  "catalog_runner": {
+    "problem_id": "CHEM-0001",
+    "domain_plugin": "chem_materials",
+    "verdict": "FAIL",
+    "can_mark_solved": false,
+    "points_eligible": false,
+    "metric_name": "lennard_jones_energy",
+    "metric_value": -397.49233098,
+    "record_threshold": -397.492331,
+    "higher_is_better": false,
+    "delta_vs_record": 2e-08,
+    "strictly_beats_record": false,
+    "is_intermediate_or_modified": false,
+    "logs": [
+      "Exact Lennard-Jones 12-6 analytical energy for N=75: E=-397.49233098 (record<-397.492331).",
+      "MLIP hook (MACE / orb-v2) ready for periodic crystal structures."
+    ],
+    "details": {
+      "n_atoms": 75,
+      "sigma": 1.0,
+      "epsilon": 1.0,
+      "mlip_backend": "analytical_lj12_6"
+    }
+  }
+}
