@@ -45,3 +45,7 @@ python plot.py replay/results.json agreement.png
 ## Independent timestamped record
 
 Seven public Open Humans members had numeric Nightscout sensor-glucose entries. One had overlapping Dexcom- and Medtronic-labelled streams. Nineteen uniquely matched pairs within two minutes differed by 12.63 mg/dL on average, and the same mean gap remained after optimal one-to-one reassignment. The observed overlap spans part of one day and the physical sensor identities are unverified. [Sources, assumptions, exact results and independent SQL check](./openhumans/README.md)
+
+## Independent controlled bench cohort
+
+Eight identified sensors were tested in two groups of four on consecutive days in a common glucose flow chamber. In the four runs, 99.59% to 100% of the aggregate sensor-to-sensor discrepancy remained after the best one-to-one reassignment. One individual pair had much smaller absolute differences and retained 80.00% on the first day and 67.03% on the repeat day. Comparing all four sensors on the same retained observations gave a joint remaining fraction of 99.53% to 100%. The experiment used one CGM system and no human participants. [Protocol, exact results and independent verification](./bench-7297/README.md) · [Primary study](https://doi.org/10.3390/s26227297)

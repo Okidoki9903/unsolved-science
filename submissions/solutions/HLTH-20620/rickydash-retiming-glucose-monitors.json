@@ -21,7 +21,9 @@
     "https://doi.org/10.1177/19322968241267768",
     "https://www.openhumans.org/api/public/datatype/2/datafiles/",
     "https://www.openhumans.org/public-data-api/",
-    "https://nightscout.github.io/uploader/uploaders/"
+    "https://nightscout.github.io/uploader/uploaders/",
+    "https://doi.org/10.3390/s26227297",
+    "https://www.mdpi.com/article/10.3390/s26227297/s1"
   ],
   "payload": {
     "independent_public_record_check": {
@@ -31,11 +33,19 @@
       "minimum_mean_after_reassignment_mg_dl": "240/19",
       "common_utc_days": 1,
       "source": "artifacts/rickydash-retiming-glucose-monitors/openhumans/README.md"
+    },
+    "independent_bench_cohort": {
+      "population": "Eight sensors of one CGM system and one lot in two four-sensor groups, each tested on two consecutive days in a flow chamber. Four additional sensors form a separate supporting stage.",
+      "two_minute_pair_observations_by_run": [762, 633, 762, 762],
+      "pairwise_cost_fraction_remaining_by_run": [0.997292, 0.995908, 1.0, 1.0],
+      "common_four_sensor_quartets_by_run": [127, 84, 127, 127],
+      "joint_cost_fraction_remaining_by_run": [0.997292, 0.995301, 1.0, 1.0],
+      "source": "artifacts/rickydash-retiming-glucose-monitors/bench-7297/README.md"
     }
   },
   "novelty": {
     "class": "new_result",
-    "claim_delta": "The original analysis isolates a sharp retiming lower bound in CGMacros. A separate public Nightscout record checks the same bound on 19 uniquely time-matched pairs with distinct manufacturer labels.",
+    "claim_delta": "The CGMacros retiming lower bound has independent checks in a one-donor Nightscout record and a controlled eight-sensor bench cohort. Sorting four sensor lists gives an attainable joint bound for all six pair discrepancies on common observed quartets.",
     "searched": [
       "primary_source_papers",
       "upstream_pull_requests",
@@ -45,11 +55,11 @@
     ]
   },
   "impact": {
-    "what": "The original cohort and the independent one-donor check quantify how much disagreement survives every one-to-one reassignment of the same readings.",
+    "what": "The human analyses and a separate controlled bench cohort quantify how much disagreement survives every one-to-one reassignment of the same readings. The bench analysis also measures agreement among four simultaneously exposed sensors.",
     "why_it_matters": "The bounds separate the role of time matching from differences in the observed glucose distributions.",
     "honest_size": "brick",
-    "honest_size_reason": "The inference uses a sharp, reproducible bound and external individual evidence. The second source supports a single case.",
+    "honest_size_reason": "The inference uses a sharp, reproducible bound, one independent human case and two groups of bench sensors. The repeated bench days share hardware.",
     "if_scaled": "A separate paired human cohort with sensor identifiers and native timestamps would support a population comparison.",
-    "limits": "The analyses compare recorded streams. The short external overlap cannot establish hardware independence, clinical accuracy or a cohort-level fraction."
+    "limits": "The human external overlap is one donor with unverified hardware independence. The bench result concerns eight sensors of one model and lot, tested in two groups. Neither supports an independent human cohort fraction or clinical accuracy."
   }
 }

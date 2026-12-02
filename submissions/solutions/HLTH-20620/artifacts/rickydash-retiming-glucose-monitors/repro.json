@@ -12,7 +12,7 @@
     "hardware": "CPU"
   },
   "random_seed": 20261202,
-  "deterministic_notes": "All cohort joins, sorting and quality filters are deterministic. Participant-bootstrap intervals use a fixed NumPy seed. The separate sensitivity script adds explicitly exploratory cross-day and range-filter analyses. The independent public-record check uses its own pinned environment. From openhumans/ run python audit.py and python verify_sql.py as documented in that directory. Its dataset hash fingerprints the public compressed archive set.",
+  "deterministic_notes": "All cohort joins, sorting and quality filters are deterministic. Participant-bootstrap intervals use a fixed NumPy seed. The separate sensitivity script adds explicitly exploratory cross-day and range-filter analyses. The independent public-record check uses its own pinned environment. From openhumans/ run python audit.py and python verify_sql.py as documented in that directory. Its dataset hash fingerprints the public compressed archive set. The controlled bench comparison uses the pinned environment in bench-7297/. From that directory run python analyze_bench.py and python verify_bench.py. Its exact decimal sums use a fixed 120-second primary time tolerance.",
   "datasets": [
     {
       "name": "CGMacros source archive (Gutierrez-Osuna, Kerr, Mortazavi and Das)",
@@ -27,12 +27,19 @@
       "sha256": "8a548df6b71b07059bf0863dc47c59cc5335698407a11cdc13a5b5508abb5ea5",
       "version": "2026-12-02, 18 gzip archives",
       "license": "Member-controlled public sharing under Open Humans terms. Aggregate results are redistributed."
+    },
+    {
+      "name": "Khoroshun, Kozlov, Ivanov and Momynaliev, Sensors 26 (2026) 7297, public supplementary archive including File S1",
+      "url": "https://www.mdpi.com/article/10.3390/s26227297/s1",
+      "sha256": "0d819f0d57c67381803a3f8237f74b1a082d7c43803d2f9ce562cc2b907cdac4",
+      "version": "Published 19 November 2026",
+      "license": "Creative Commons Attribution 4.0"
     }
   ],
   "files": [
     {
       "path": "README.md",
-      "sha256": "b1790e749a04d7b1f2831df78b5ec62617c71201a5ab117b142aa6a23b0d3844"
+      "sha256": "2bbed9f2ee27581750eb662fb3de5e972e156c75ade358225d40fceb358bc002"
     },
     {
       "path": "agreement.png",
@@ -41,6 +48,30 @@
     {
       "path": "analyze.py",
       "sha256": "9536306ec51d15ab3df31953c5287899332de910157f79ab698c3f33abe7c124"
+    },
+    {
+      "path": "bench-7297/README.md",
+      "sha256": "b13b5b6c01ca501e8c6c09a3d2772dd9bbc1b20adce7759ece95c3f1ff6298a8"
+    },
+    {
+      "path": "bench-7297/analyze_bench.py",
+      "sha256": "1c1a84d9cf25eb4046edd6ab21a2ecb494ece4d448f85b9bc56a27f9992e56e5"
+    },
+    {
+      "path": "bench-7297/protocol.md",
+      "sha256": "7dbcf9bb015bad6a2f3c678392e7f64450814b8f96de5ffecf591400b35b55fc"
+    },
+    {
+      "path": "bench-7297/requirements.txt",
+      "sha256": "45dc0ea7361f5716cd81f94ce38a7b6b1a179566a1eb74e03e5ead51143154bb"
+    },
+    {
+      "path": "bench-7297/results.json",
+      "sha256": "119d484f4f91aa5a0e69b651ad46e31bd6b70877d2d8130216c21603fc381374"
+    },
+    {
+      "path": "bench-7297/verify_bench.py",
+      "sha256": "7bc79a2788fa238a1d3d66f37f8a49d3de4feb7385b3ae4342d545f8e367a52c"
     },
     {
       "path": "fetch.py",
@@ -144,6 +175,21 @@
       "metric": "Fraction of original discrepancy retained under reassignment in the one-donor two-minute window",
       "value": 1,
       "output_file": "openhumans/results.json"
+    },
+    {
+      "metric": "Two-minute within-run pair observations, bench group 1 repeat",
+      "value": 633,
+      "output_file": "bench-7297/results.json"
+    },
+    {
+      "metric": "Common two-minute four-sensor quartets, bench group 1 repeat",
+      "value": 84,
+      "output_file": "bench-7297/results.json"
+    },
+    {
+      "metric": "Proportion of pooled pairwise cost remaining in the first bench group on its repeat day, rounded to six decimals",
+      "value": 0.995908,
+      "output_file": "bench-7297/results.json"
     }
   ]
 }
