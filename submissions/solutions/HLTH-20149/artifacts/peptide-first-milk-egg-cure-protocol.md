@@ -74,7 +74,33 @@ IgE intervals used: αS2-casein — Busse et al. 2002 (PMID 12373003): 31–44, 
 
 Modular formulation platform (proposal): lyophilized single-use vial, reconstituted to 0.10 mL for one intradermal wheal; if co-solubility fails from opposite net charges (acidic B1 vs basic B3 at pH 5.0), use a two-vial/two-site split — acidic-pI vial + basic-pI vial, 0.10 mL each at separate sites. Default to native free termini; C-terminal amidation only if needed; avoid N-terminal acetylation, D-amino acids, PEGylation, stapling, and cyclization (each risks disrupting TCR/MHC-II register recognition). Confirmed PVX108 precedent (Voskamp et al. 2024, PMID 38112286; Phase 2 reporting): 7 synthetic peptides, 11–20 aa, 5 and 50 nmol monthly intradermal for 12 months, 0.1 mL dose volume, 96% completion (68/71), zero treatment-related anaphylaxis.
 
-**Ex vivo basophil-activation (BAT) design.** Thirty evaluable allergic adults (15 dual, 8 egg-only, 7 milk-only) plus 6 tolerant controls; individual peptides and mixtures tested at six tenfold concentrations, duplicates — 72 test wells per donor. Validity: ≥500 gated basophils per condition, vehicle <5% CD63+, anti-IgE >10%, relevant whole-food extract ≥15%. An individual positive is a valid duplicate mean ≥15% CD63+ and ≥10 percentage points above matched vehicle at any qualified concentration, confirmed on a fresh draw with an independently prepared lot. With zero responders, the one-sided exact 95% upper bounds are 12.2% (n=23 egg-relevant), 12.7% (n=22 milk-relevant), and 18.1% (n=15 dual). An itemized costing plan for this pilot will be added once its figures are checked against their cited rate bases; the costing PDF has not been received.
+**Ex vivo basophil-activation (BAT) design.** Thirty evaluable allergic adults (15 dual, 8 egg-only, 7 milk-only) plus 6 tolerant controls; individual peptides and mixtures tested at six tenfold concentrations, duplicates — 72 test wells per donor. Validity: ≥500 gated basophils per condition, vehicle <5% CD63+, anti-IgE >10%, relevant whole-food extract ≥15%. An individual positive is a valid duplicate mean ≥15% CD63+ and ≥10 percentage points above matched vehicle at any qualified concentration, confirmed on a fresh draw with an independently prepared lot. With zero responders, the one-sided exact 95% upper bounds are 12.2% (n=23 egg-relevant), 12.7% (n=22 milk-relevant), and 18.1% (n=15 dual).
+
+## BAT costing plan — 2 December 2026
+
+All figures are ESTIMATES on a US academic / core-facility basis (HLTH20149_BAT_Lab_Costing_Plan.pdf, 2 pages, 2 December 2026). Internal arithmetic was re-added exactly; rate bases were confirmed against primary sources (see below).
+
+Itemized budget — full pilot (3 comparators + 2 advancement leads):
+
+| # | Item | Cost (ESTIMATE) | Basis |
+|---|---|---|---|
+| 1 | Recruitment, screening & phlebotomy (36 + 6–9 replacements) | $12,600–$25,200 | 42–45 screened/drawn × $300–$560/donor; CRC time, stipend $75–$150, phlebotomy, sIgE verification; typical US academic CTRC rates |
+| 2 | High-resolution NGS HLA typing (36 evaluable donors) | $7,200–$12,600 | 36 × $200–$350/sample; basis: HistoGenetics SEC-filed NGS HLA rate $250/sample, Class I+II 8× HR (SEC Ex. 10.24, BriaCell/HistoGenetics HLA Typing Service Agreement, June 2019) |
+| 3a | Comparator peptides A1, B1, B3 (2 independent lots each) | $5,400–$10,800 | 6 lots × $900–$1,800/lot; ≥95% HPLC, MS, LAL ≤0.01 EU/µg, DLS/SEC aggregation; GenScript/AAPPTec pricing |
+| 3b | Advancement peptides (per candidate; 2 independent lots) | $1,800–$3,600 per candidate | Scaled ×2 in the full-pilot total |
+| 4 | Assay setup, optimization & pre-qualification | $6,000–$12,000 | 40–60 h tech/scientist $95–$158/h; Fred Hutch/OHSU 2025–26 flow-core sheets; + 3 pilot blood runs for solubility/gating lock |
+| 5 | Per-donor BAT execution (36 donors; ~88 wells/donor) | $25,200–$46,800 | 36 × $700–$1,300/donor; ~3.5 h flow cytometer @ $66–$188/h + tech labor + FlowCAST/CD63/CD203c kits |
+| 6 | Repeat draws + independent-lot verification (budget 4 repeats) | $2,800–$5,600 | 4 × $700–$1,400/repeat |
+| 7 | Controls & specialty reagents | $2,500–$5,000 | Whole milk/egg extracts, native Gal d 2, milk parent protein, anti-IgE, fMLP, irrelevant peptide mix, buffers, sterile consumables |
+| 8 | Blinded data analysis, gating audit & final report | $4,500–$9,000 | 30–50 h biostatistician/flow specialist $150–$180/h; FlowJo audit, continuous curves, exact 95% bounds, CSR-grade report |
+
+Totals (ESTIMATES): direct subtotal, full pilot $69,800–$134,200; comparator arm alone (direct) $66,200–$127,000; +$1,800–$3,600 direct per advancement peptide. Institutional indirects / F&A (50% low / 60% high): $34,900–$80,520. **TOTAL full pilot (incl. F&A): $104,700–$214,720.** Comparator arm alone (incl. F&A): $99,300–$203,200. Incremental per advancement peptide (incl. F&A): $2,700–$5,760.
+
+**Timeline.** Weeks 1–3 peptide synthesis & QC (advancement leads only after mask clearance); Weeks 2–4 IRB, screening & assay lock; Weeks 5–8 primary BAT collection (12 collection days, 3 donors/day, 3 days/week); Weeks 9–10 repeat draws & omission; Weeks 11–12 audit, unblinding & report.
+
+**Scope limits** (verbatim from the costing plan): a negative BAT cannot establish clinical immune tolerance, regulatory T-cell (Treg) induction, delayed-type hypersensitivity safety, tissue mast-cell safety, clinical protection on food challenge, or a safe human starting dose; nor can a negative BAT reverse an IgE-map exclusion for A1, B1, or B3.
+
+**Rate bases confirmed.** HistoGenetics $250/sample — SEC filing EX-10.24, BriaCell/HistoGenetics HLA Typing Service Agreement, June 2019: "The cost of HLA-A, -B, -C, -DRB1, -DRB345, -DQA1, -DQB1, -DPA1 and DPB1 8x high resolution typing by NGS is $250/sample". Fred Hutch flow-core academic rates: Benchtop $115.95/h, Sorter $128.66/h, Technical Support $94.67/h, Professional Support $157.97/h. OHSU 2026–27 external rate sheet: A5 Symphony academic $195.70/h, Cytek $158.32/h, Flow Core Assistant $152.60/h.
 
 ## What must precede an efficacy trial
 
