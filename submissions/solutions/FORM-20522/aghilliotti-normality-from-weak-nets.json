@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20522",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Answers Glück's Open Problem 6.2. Lean constructs a norm-one increasing net converging weakly to zero in every ordered Banach space with a nonnormal cone.",
+  "proof_file": "artifacts/aghilliotti-normality-from-weak-nets/WeakNets.lean",
+  "references": [
+    "https://doi.org/10.1016/j.jmaa.2025.129694",
+    "https://arxiv.org/abs/2409.19768",
+    "https://arxiv.org/abs/1309.5195",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1809"
+  ],
+  "payload": {
+    "source_question": "Open Problem 6.2 asks whether norm convergence of every weakly convergent increasing net implies that the cone is normal, also noting the norm-bounded variant.",
+    "formal_scope": "WeakNets.problem_6_2 constructs a nonempty directed index and increasing, norm-one net for any nonnormal ordered real Banach space. It proves convergence to zero in Mathlib's weak topology and absence of a limit in norm.",
+    "written_proof": "artifacts/aghilliotti-normality-from-weak-nets/SOLUTION.md",
+    "prior_work": "The source's Theorem 6.3 assumes a pointed bidual wedge. Cobzaş and Rus, Theorems 4.7 and 4.20, already imply the affirmative answer to the separate Problem 3.2 via Thompson upper self-completeness. Upstream PR #1809 is a separate specification audit for Problem 2.5."
+  }
+}
