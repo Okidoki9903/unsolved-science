@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20786",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["GPT-6", "Python", "USGS daily discharge"],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Uses six USGS gauges to test sensitivity of annual maxima of daily means to seven-day gaps. Across 144 station-years, a peak-centered gap lowers the statistic by at least 10% in 105 cases, compared with an average within-year probability of 1.28% for uniform gap placement.",
+  "proof_file": "artifacts/siddsg7-streamflow-gap-timing.py",
+  "artifact_file": "artifacts/siddsg7-streamflow-gap-timing-results.json",
+  "spec_issue": {
+    "loophole": "A benchmark on the variability of streamflow extremes can accept records with equal annual and monthly completeness even when a gap conceals the largest observed daily mean. In the Choptank example, two seven-day gaps both leave 359 daily records and identical monthly coverage, while the resulting annual maxima are 3,360 and 730 ft³/s.",
+    "proposed_fix": "Specify the discharge statistic and evaluate gap handling on contiguous windows with calendar-uniform, seasonally concentrated, and flow-dependent placement. Include the paired equal-coverage Choptank control and report sensitivity on held-out water years."
+  },
+  "acknowledges": ["PHYS-20786/jakeybakeypants-spec-audit-outlet-equivalence"],
+  "references": [
+    "https://doi.org/10.1080/02626667.2019.1620507",
+    "https://waterdata.usgs.gov/statistics-documentation/",
+    "https://api.waterdata.usgs.gov/docs/ogcapi/",
+    "https://github.com/Okidoki9903/unsolved-science/pull/892"
+  ]
+}
