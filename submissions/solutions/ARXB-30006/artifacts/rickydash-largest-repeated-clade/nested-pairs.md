@@ -8,6 +8,8 @@ Thus $O((\log\log n)^{-2})$ holds at every sufficiently large host and cannot be
 
 The source question concerns two clades of equal shape anywhere in one tree. Counting all matching pairs allows an equal pair of parents and an equal pair of their children both to contribute. The earlier cut argument bounds dependent descendants in a window. Here we count the contribution of matching parents by the size of their largest child. Its removal gives a coupling across *all* thresholds and a family of events witnessing the error. [Aldous and Janson, Open Problem 7(ii)](https://arxiv.org/html/2303.02529v3#S4.SS6) · [Brandenberger, Chin and Mossel](https://arxiv.org/html/2609.24973v1#S3) · [Earlier cut argument](./windows.md) · [Related rare-pattern results for conditioned Bienaymé trees](https://arxiv.org/abs/2607.22291)
 
+A later sibling-size expansion computes the exact upper limits in (1) and establishes a positive lower limit for each convention. [Leading constants and oscillation proof](./sibling-expansion.md)
+
 ## Which pairs are counted twice?
 
 Write $N_j$ for the number of size-$j$ clades, $M_j=\mathbb E N_j$, $b_j=\mathbb E\binom{N_j}{2}$, and $S_j$ for the probability that two independent $j$-leaf trees have the same shape. The unrestricted exact-pair and squared-mean Poisson rates are $v_j=b_j S_j$ and $u_j=M_j^2S_j/2$. Each earlier law returns the largest size with at least one independent Poisson mark, with default zero. Write $W_m$ for the number of equal pairs among clades minimal at threshold $m$, $\mu_m=\mathbb E W_m$, and $\eta_m=\mu_m-\mu_{m+1}$. The threshold-minimal law uses independent Poisson marks of means $\eta_m$ at $m\ge2$ with default one for $n\ge2$. Its strict CDF is $e^{-\mu_m}$.

@@ -22,7 +22,7 @@ At 1,000 and 10,000 leaves, the finite threshold intervals also bound the error 
 
 A computable Poisson law based on the smallest qualifying matches has total variation error $O(n^{-7/10})$ in both conventions. At 100 leaves its errors are about 0.01314 ordered and 0.01535 unordered. [Construction and proof](./terminal-poisson.md)
 
-For the two earlier all-pair approximations, the uniform error scale is now known. Both are within $O((\log\log n)^{-2})$, and each has error of this order along infinitely many host sizes. [Nested-pair proof](./nested-pairs.md)
+For both earlier all-pair approximations the true total variation error has order $(\log\log n)^{-2}$ at every sufficiently large host. After multiplication by $(\log\log n)^2$, its upper limit is about 0.243271270 ordered and 0.523426800 unordered. The normalized error oscillates. [Parent subtraction](./nested-pairs.md) · [Leading constants, sibling corrections and oscillation](./sibling-expansion.md)
 
 At $10^{12}$ leaves the ordered and unordered medians are 37 and 56. At $10^{30}$ leaves they are 100 and 152. These finite model quantiles use only child-shape calculations through threshold 174. [Limiting occupation law and 20 quantile certificates](./occupation-poisson.md)
 
