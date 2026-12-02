@@ -41,6 +41,41 @@ The prediction above is unchanged. The candidate set is not: a correction to the
 
 **Next steps.** (1) Expanded screen: adjudicate the disputed κ-casein tract (mature 82–91) first, investigate bovine serum albumin (Bos d 6) as the best secondary milk protein, and run the interval-only audit for αS2-/β-casein (predicted geometric zeros even at 9-mers) and α-lactalbumin before any further HLA scoring. (2) Egg replacement hunt alongside the milk hunt — new egg candidates must clear the corrected mask. (3) Ex vivo basophil-activation plan, priced separately for the comparator arm (A1/B1/B3) and the advancement arm (replacement candidates, once they clear the mask). No candidate is nominated for formulation until one clears the corrected mask and passes effector-cell testing.
 
+## Milk audit and replacement targets — 2 December 2026
+
+The prediction above is unchanged. The candidate hunt moved: the interval-only milk audit closed the remaining milk proteins as geometric zeros, and the replacement hunt now has two named targets.
+
+**Milk audit — sequence-aligned interval unions, ±3-residue buffer.** For each protein, every published IgE interval was unioned on the mature chain and expanded by three residues on each side (clipped to the chain). A 9-mer needs a 15-residue unmasked gap, a 12-mer 18, a 15-mer 21 (12/15/18 at a true chain terminus). No 9-, 12-, or 15-mer survives in any audited protein.
+
+| Protein | Mature length | Raw coverage | Post-buffer coverage | Longest post-buffer run | Surviving 9/12/15-mers | Verdict |
+|---|---|---|---|---|---|---|
+| αS2-casein / Bos d 10 (P02663) | 207 aa (16–222) | 172/207 (83.1%) | 191/207 (92.3%) | 8 aa (132–139) | 0 / 0 / 0 | CLOSED |
+| β-casein / Bos d 11 (P02666) | 209 aa (16–224) | 154/209 (73.7%) | 185/209 (88.5%) | 8 aa (96–103, 124–131) | 0 / 0 / 0 | CLOSED |
+| κ-casein / Bos d 12 (P02668) | 169 aa (22–190) | 152/169 (89.9%) | 167/169 (98.8%) | 2 aa (16–17) | 0 / 0 / 0 | CLOSED |
+| α-lactalbumin / Bos d 4 (P00711) | 123 aa (20–142) | 100/123 (81.3%) | 113/123 (91.9%) | 6 aa (38–43) | 0 / 0 / 0 | CLOSED |
+
+IgE intervals used: αS2-casein — Busse et al. 2002 (PMID 12373003): 31–44, 43–56, 83–100, 93–108, 105–114, 117–128, 143–158, 157–172, 165–188, 191–200; Cerecedo et al. 2008 (DOI 10.1016/j.jaci.2008.06.040): 1–32, 67–86. β-casein — Chatchatee et al. 2001 (PMID 11529896): 1–16, 45–54, 55–70, 83–92, 107–120, 135–144, 149–164, 167–184, 185–208; Cerecedo et al. 2008: 25–50. κ-casein — Chatchatee et al. 2001 and Han et al. 2008 (PMID 18186809): 1–12, 21–78, 81–94, 95–124, 129–166. α-lactalbumin — Järvinen et al. 2001 (PMID 11729348): 1–16, 13–26, 47–58, 93–102; Hochwallner et al. 2010 (PMID 20466413): 1–34, 60–79, 90–123. αS1-casein (Bos d 9) and β-lactoglobulin (Bos d 5) were already closed in the original 876-window screen (their IgE maps cover 64% and 94% of their chains) — so all four caseins and both major whey proteins are now closed as geometric zeros under the project's rule.
+
+**κ-casein adjudication — the last tract is closed.** The precursor 100–115 / mature 79–94 tract was the only disputed opening. It is closed by three experimentally IgE-reactive decapeptides mapping literally inside it, each verified by exact sequence match against UniProt P02668: `NTVPAKSCQA` (mature 81–90), `VPAKSCQAQP` (mature 83–92), and `AKSCQAQPTT` (mature 85–94); the 14-residue tract `NTVPAKSCQAQPTT` matches P02668 mature 81–94 exactly. Incorporating 81–94 eliminates both putative 9-mers (mature 82–90 and 83–91), leaving a maximum post-buffer run of 2 residues. Sources: Chatchatee et al. 2001 (PMID 11529896, DOI 10.1046/j.1365-2222.2001.01167.x); Han et al. 2008 (PMID 18186809, DOI 10.1111/j.1398-9995.2007.01539.x). IEDB entries 115876, 116020, 115679 as reported.
+
+**T-cell overlay.** Archila et al. 2017 (*J Allergy Clin Immunol* 140(3):854–857.e6, PMID 28343843) identified 23 human CD4+ T-cell epitopes by MHC-II tetramer mapping in milk-allergic patients (5 αS1-casein, 8 β-casein, 3 αS2-casein, 4 κ-casein, 3 β-lactoglobulin). Every tetramer-validated casein epitope intersects the buffered IgE mask — the geometric zero is a closed finding, not a gap in the search.
+
+**Replacement targets.** (1) Hen egg lysozyme, Gal d 4 (P00698, mature 129 aa) — first target. Wang et al., *J Agric Food Chem* 2023;71(16):6458–6467 (PMID 37053565, DOI 10.1021/acs.jafc.3c00386) mapped seven linear IgE epitopes with three dominant, including AA31–34 and AA88–91 as shared dominant epitopes at pooled and individual levels. Primary risk: heat-lability — lysozyme sensitization tracks raw or lightly heated egg, which threatens the cooked-egg challenge endpoint. (2) Bovine serum albumin, Bos d 6 (P02769, mature 583 aa) — the sole open milk protein, contingent on milk-donor IgE and T-cell verification before any nomination; no known human BSA T-cell epitope currently clears the IgE mask. (3) Gal d 2 surviving clusters (289–303, 302–316, 270–284, 214–228): none qualifies today — 289–303 contains B2, already killed by the NetMHCIIpan cross-check, and the other three clusters have not passed NetMHCIIpan cross-validation.
+
+**DQ8 population verdict.** Sidney et al. 2010 (*J Immunol* 185(7):4189–4198, Table I, PMID 20810981, DOI 10.4049/jimmunol.1001006) gives phenotypic frequencies for DQ8 (DQA1*03:01/DQB1*03:02): Europe 12.7%, North America 67.6%, South America 24.0%, Sub-Saharan Africa 4.7%, Southwest Asia 0.0%, cross-region average 23.4%; DQ2.5 Europe 19.1% / average 10.9%; DQ6.2 Europe 16.3% / average 12.6%. A DQ8-only peptide (such as B1) is not viable as a standalone population-level product; any DQ-restricted replacement candidate must be paired with promiscuous HLA-DR binders, targeting ≥80% joint population coverage.
+
+**Verified formulation numbers (comparators A1/B1/B3, held as product candidates).** Independently recomputed from IUPAC residue masses and Bjellqvist pKa values:
+
+| Peptide | Formula | MW avg / mono (Da) | pI | Charge pH 7.4 / pH 5.0 |
+|---|---|---|---|---|
+| A1 `FDVFKELKVHHANEN` | C83H123N23O24 | 1827.0 / 1825.9111 | 6.01 | −1.37 / +1.38 (dual-His charge flip) |
+| B1 `AEAGVDAASVSEEFR` | C64H100N18O26 | 1537.6 / 1536.7056 | 4.00 | −3.44 / −2.21 |
+| B3 `INKVVRFDKLPGFGD` | C79H125N21O21 | 1705.0 / 1703.9359 | 8.59 | +0.55 / +1.23 |
+
+Modular formulation platform (proposal): lyophilized single-use vial, reconstituted to 0.10 mL for one intradermal wheal; if co-solubility fails from opposite net charges (acidic B1 vs basic B3 at pH 5.0), use a two-vial/two-site split — acidic-pI vial + basic-pI vial, 0.10 mL each at separate sites. Default to native free termini; C-terminal amidation only if needed; avoid N-terminal acetylation, D-amino acids, PEGylation, stapling, and cyclization (each risks disrupting TCR/MHC-II register recognition). Confirmed PVX108 precedent (Voskamp et al. 2024, PMID 38112286; Phase 2 reporting): 7 synthetic peptides, 11–20 aa, 5 and 50 nmol monthly intradermal for 12 months, 0.1 mL dose volume, 96% completion (68/71), zero treatment-related anaphylaxis.
+
+**Ex vivo basophil-activation (BAT) design.** Thirty evaluable allergic adults (15 dual, 8 egg-only, 7 milk-only) plus 6 tolerant controls; individual peptides and mixtures tested at six tenfold concentrations, duplicates — 72 test wells per donor. Validity: ≥500 gated basophils per condition, vehicle <5% CD63+, anti-IgE >10%, relevant whole-food extract ≥15%. An individual positive is a valid duplicate mean ≥15% CD63+ and ≥10 percentage points above matched vehicle at any qualified concentration, confirmed on a fresh draw with an independently prepared lot. With zero responders, the one-sided exact 95% upper bounds are 12.2% (n=23 egg-relevant), 12.7% (n=22 milk-relevant), and 18.1% (n=15 dual). An itemized costing plan for this pilot will be added once its figures are checked against their cited rate bases; the costing PDF has not been received.
+
 ## What must precede an efficacy trial
 
 Lock the identity, composition, route, schedule and manufacturing specifications of one candidate. Establish evidence of recognition across the intended population, assess immediate effector-cell activation, and complete independent safety review and staged clinical safety evaluation of the combined product. Until these prerequisites are met, this is a research design. Eligibility, challenge procedures, rescue access, individual stopping rules and trial-wide pause rules require ethics approval and specialist oversight. Participants who need ongoing anti-IgE therapy for clinical care should not be asked to discontinue it to qualify.
@@ -78,4 +113,13 @@ Track per-food basophil responses, functional IgE and antigen-specific T- and B-
 - https://doi.org/10.3389/falgy.2021.668479
 - https://doi.org/10.1159/000236710
 - https://doi.org/10.1111/j.1365-2249.1996.tb08301.x
+- https://pubmed.ncbi.nlm.nih.gov/12373003/
+- https://pubmed.ncbi.nlm.nih.gov/11529896/
+- https://pubmed.ncbi.nlm.nih.gov/18186809/
+- https://pubmed.ncbi.nlm.nih.gov/11729348/
+- https://pubmed.ncbi.nlm.nih.gov/20466413/
+- https://pubmed.ncbi.nlm.nih.gov/28343843/
+- https://pubmed.ncbi.nlm.nih.gov/37053565/
+- https://pubmed.ncbi.nlm.nih.gov/20810981/
+- https://doi.org/10.1016/j.jaci.2008.06.040
 - https://github.com/Okidoki9903/unsolved-science/pull/2104
