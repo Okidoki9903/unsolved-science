@@ -14,5 +14,46 @@
     "target": "An odd-order graph with a single prescribed opening vertex that reverses between two palettes",
     "argument": "Identify the roots of three copies of an odd-order graph. Alice can play her designated root and answer Bob in his copy with the smaller palette. With the larger palette Bob can ensure that the root is colored and start his rooted strategy in an untouched copy. Even outside parity lets him answer each outside move. Conversely, taking Alice's winning opening at the smaller palette gives a prescribed vertex. The graph construction is kernel checked. A separate neighborhood restriction and finite enumeration exclude high-degree roots for three versus four colors on orders 11 and 13. The general existence question remains open."
   },
-  "references": ["https://arxiv.org/abs/2308.03528", "https://github.com/Okidoki9903/unsolved-science/pull/2684", "https://github.com/Okidoki9903/unsolved-science/pull/3685"]
+  "references": ["https://arxiv.org/abs/2308.03528", "https://github.com/Okidoki9903/unsolved-science/pull/2684", "https://github.com/Okidoki9903/unsolved-science/pull/3685"],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "For odd graphs, existence of an empty-board reversal is equivalent to existence after one prescribed opening; the construction can change the graph. The component theorem further localizes a rooted witness. PR #3696 separately checks smaller finite cases.",
+    "searched": [
+      "Hollom 2024 paper",
+      "2026-12-02 web search",
+      "GitHub MATH-10206 PRs",
+      "prior_art.py online: partial; 429 and 404",
+      "local prior-art index absent"
+    ],
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2308.03528",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/2684",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3685",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3696",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Relates a first-move example to an empty-board example for odd-sized graphs.",
+    "why_it_matters": "It narrows the form of a possible example and gives a way to localize a first-move witness.",
+    "honest_size": "brick",
+    "honest_size_reason": "This is a conditional reduction; no example is established.",
+    "if_scaled": "The reduction may guide searches for a counterexample in smaller connected pieces.",
+    "limits": "It does not settle the general game question. The main Lean file covers the three-copy direction; the converse and finite checks have separate evidence."
+  }
 }
