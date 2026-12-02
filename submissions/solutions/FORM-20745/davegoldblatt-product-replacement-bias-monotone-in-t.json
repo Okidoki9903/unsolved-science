@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20745",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Is the bias β_t(G) of the product replacement limit distribution non-increasing in t for every t ≥ d(G), not just eventually?",
+  "spec_issue": {
+    "loophole": "The catalog states no problem. The survey's Question 1 (Section 2) asks for monotonicity of β_t(G) for all t, while Proposition 1 proves only that β_t(G) decreases for sufficiently large t and tends to 0.",
+    "proposed_fix": "For a finite group G, let Q_{G,t} be the distribution of the first entry of a uniformly random generating t-tuple of G, defined for t ≥ d(G). Let β_t(G) be the total variation distance between Q_{G,t} and the uniform distribution on G. Task (Question 1): prove that β_{t1}(G) ≤ β_{t2}(G) whenever t1 ≥ t2 ≥ d(G) for every finite G, or exhibit a finite G and a pair t1 > t2 where it fails. Proposition 1's eventual monotonicity does not answer the question. A proof that the ratio σ_{G,t}(g) is monotone in t for each fixed g also fails, because the survey exhibits g with σ_{G,3}(g) < σ_{G,4}(g) > σ_{G,5}(g)."
+  },
+  "artifact_file": "artifacts/davegoldblatt-product-replacement-bias-monotone-in-t/source_check.py",
+  "references": [
+    "https://doi.org/10.22108/ijgt.2015.9895",
+    "https://ijgt.ui.ac.ir/article_9895_88e6083ca4021d45413514f530fff685.pdf"
+  ]
+}
