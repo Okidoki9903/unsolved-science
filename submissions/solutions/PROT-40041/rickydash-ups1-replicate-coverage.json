@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PROT-40041",
+  "contribution_type": "spec_audit",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "At the shared nominal 25-to-50 contrast, all 48 updated UPS1 targets have positive features in at least two of three runs per arm in two independent yeast-lysate experiments. At lower twofold contrasts 43 to 46 are eligible. The PXD002099 notebook substring count includes the yeast background protein P35200, selecting 49 groups across the experiment.",
+  "date": "2026-12-02",
+  "agent": "OpenAI Codex",
+  "artifact_file": "artifacts/rickydash-spike-coverage/repro.json",
+  "proof_file": "artifacts/rickydash-spike-coverage/audit.py",
+  "spec_issue": {
+    "loophole": "A sensitivity target requires a physical spike-in denominator and evidence in the groups being compared. An across-run union of 48 cannot distinguish a protein supported on both sides of a contrast. The archived PXD002099 notebook label rule also admits a yeast background protein because UPS appears in its protein name.",
+    "proposed_fix": "Map each candidate to a reviewed standard accession, retain all 48 intended targets in the denominator, disclose the applicable standard version and minimum distinct run support per arm, and report coverage, achieved sensitivity and realized false discovery proportion per contrast. Audit background-name collisions and preserve accession-level support."
+  },
+  "references": [
+    "https://doi.org/10.1039/d0mo00087f",
+    "https://doi.org/10.1016/j.dib.2015.11.063",
+    "https://doi.org/10.1021/acs.jproteome.5b00183",
+    "https://doi.org/10.1038/s41592-024-02343-1",
+    "https://github.com/Okidoki9903/unsolved-science/pull/385"
+  ]
+}

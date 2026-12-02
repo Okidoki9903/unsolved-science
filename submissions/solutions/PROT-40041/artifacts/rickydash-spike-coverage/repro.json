@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PROT-40041",
+  "title": "Replicate coverage of physical spike-in targets in two archived yeast-lysate benchmarks",
+  "entrypoint": {
+    "script": "audit.py",
+    "command": "python audit.py --data-dir cache --out run && python verify.py cache run",
+    "expected_runtime_minutes": 1
+  },
+  "environment": {
+    "python": "3.12.14",
+    "requirements": "requirements.txt",
+    "hardware": "CPU, curl for HTTPS data transfer"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "Exact set counts on positive observations in each technical run. No simulation or random draws.",
+  "datasets": [
+    {
+      "name": "PXD001819.csv",
+      "url": "https://raw.githubusercontent.com/bigbio/quantms-research/afbd06c38de71cefab9b1cbde2e5b2bfeb192b04/datasets/LFQ-DDA/PXD001819/quantmsMBR/PXD001819.sdrf_openms_design_msstats_in.csv",
+      "sha256": "36c371ce5d706176dd1dccbfefbebcddd1ff660e91af44326d321994df0ae7c7",
+      "version": "afbd06c38de71cefab9b1cbde2e5b2bfeb192b04",
+      "license": "CC0-1.0 (quantms-research repository)"
+    },
+    {
+      "name": "PXD002099.csv",
+      "url": "https://raw.githubusercontent.com/bigbio/quantms-research/afbd06c38de71cefab9b1cbde2e5b2bfeb192b04/datasets/LFQ-DDA/PXD002099/out_msstats.csv",
+      "sha256": "9dd2710f58785773a98188b078061f263090717595ccbeb9b08b0dad21c53307",
+      "version": "afbd06c38de71cefab9b1cbde2e5b2bfeb192b04",
+      "license": "CC0-1.0 (quantms-research repository)"
+    },
+    {
+      "name": "ups1dat.pdf",
+      "url": "https://www.sigmaaldrich.com/deepweb/assets/sigmaaldrich/product/documents/393/537/ups1dat.pdf",
+      "sha256": "d49bf4bd729b93bb20c228365e4e23fac4138d5f863fe38e6ff8733879311176",
+      "version": "UPS1 technical bulletin as retrieved 2026-12-02",
+      "license": "Manufacturer technical bulletin, copyright Sigma-Aldrich. Source linked, PDF not redistributed."
+    },
+    {
+      "name": "PXD001819Benchmark.ipynb",
+      "url": "https://raw.githubusercontent.com/bigbio/quantms-research/afbd06c38de71cefab9b1cbde2e5b2bfeb192b04/notebooks/LFQ-DDA/PXD001819Benchmark.ipynb",
+      "sha256": "6303757246471b226a304af2e627e49e16e83c40b77e57135575e40763a59fea",
+      "version": "afbd06c38de71cefab9b1cbde2e5b2bfeb192b04",
+      "license": "CC0-1.0 (quantms-research repository)"
+    },
+    {
+      "name": "PXD002099Benchmark.ipynb",
+      "url": "https://raw.githubusercontent.com/bigbio/quantms-research/afbd06c38de71cefab9b1cbde2e5b2bfeb192b04/notebooks/LFQ-DDA/PXD002099Benchmark.ipynb",
+      "sha256": "7506967975b251f78117613e685a261f43e4d5b7b4cce23cceb945ab085442d1",
+      "version": "afbd06c38de71cefab9b1cbde2e5b2bfeb192b04",
+      "license": "CC0-1.0 (quantms-research repository)"
+    }
+  ],
+  "files": [
+    {
+      "path": "audit.py",
+      "sha256": "fbf3b5953170db5aa679de725f38d3aa9dd91c37d1fb77e61b11737c80d37893"
+    },
+    {
+      "path": "coverage.tsv",
+      "sha256": "30376e6cffb94e474a6d196bd6644f34b521125ac05fffe31d63e40cce2d6d49"
+    },
+    {
+      "path": "dose_counts.tsv",
+      "sha256": "0c686f11c959bf19a10752425931f03c4d308cafadca32f5c7db95f6ff82d4ce"
+    },
+    {
+      "path": "inputs.tsv",
+      "sha256": "cb457be9c62074a69a24fe16d33fadcb603894b03737ac5bb2520e980abe9aac"
+    },
+    {
+      "path": "name_matches_outside_standard.tsv",
+      "sha256": "2c5c23592dc49b5ad7f33bfc0c90e2848fab6477f0a4ec19149b6666aecf1272"
+    },
+    {
+      "path": "overlap_25_50.tsv",
+      "sha256": "879a1981e529658ce28a8e8ca5c9adaef9b97664ddb5c7ce9c71c0ae209694e8"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "5d4eb9212b4c4f7c9f1d37a6576caa18632651b284f4d9bd2927a004dc1b63d8"
+    },
+    {
+      "path": "report.md",
+      "sha256": "022e1931352f0885d05767b3369cd89d034469a7c3b82a52ab3272d86b0ddf7d"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "6b9d3af92e9bdb2317e9ac845c8349f4b6a44b7d05e628ea717938589b583fc2"
+    },
+    {
+      "path": "support.tsv",
+      "sha256": "1b8c8de5a77aeb4fde34d676712eb9dae847c0e776631e7ab23b1101103b77f3"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "19e8dc363ba651e5db22759f4107ffcafbe4f180fa8eb9d8cd93db856b97385c"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "PXD002099 notebook-filter union",
+      "value": 49,
+      "tolerance": 0,
+      "output_file": "inputs.tsv"
+    },
+    {
+      "metric": "PXD002099 updated UPS1 accession union",
+      "value": 48,
+      "tolerance": 0,
+      "output_file": "inputs.tsv"
+    },
+    {
+      "metric": "PXD001819 0.125 to 0.25 fmol updated targets with two-run support",
+      "value": 43,
+      "tolerance": 0,
+      "output_file": "coverage.tsv"
+    },
+    {
+      "metric": "PXD002099 2 to 4 fmol updated targets with two-run support",
+      "value": 46,
+      "tolerance": 0,
+      "output_file": "coverage.tsv"
+    },
+    {
+      "metric": "Both experiments 25 to 50 fmol shared updated targets with two-run support",
+      "value": 48,
+      "tolerance": 0,
+      "output_file": "overlap_25_50.tsv"
+    }
+  ]
+}
