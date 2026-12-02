@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21707",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Disproves De Koninck & Katai's (2015, Annales Univ. Sci. Budapest., Sect. Comp. 44:227-232) Conjecture on p. 229 for every integer base q >= 2: proves existence of an irrational q-normal real number alpha in (0, 1) and a single fixed real-valued additive arithmetic function h with {h(n) + q^n * alpha} in [0, 1/q) for all n >= 1 and discrepancy D(z_1(h,alpha), ..., z_N(h,alpha)) >= 1 - 1/q >= 1/2 for all N >= 1, via prime-power coupling, finite second-moment orthogonality, Rankin smooth-number bound, Tychonoff compactness, and finite Fourier inversion.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-normal-number-additive-discrepancy-counterexample/README.md",
+  "proof_file": "artifacts/noeloo6-normal-number-additive-discrepancy-counterexample/NormalNumberAdditiveDiscrepancy.lean",
+  "paper": "artifacts/noeloo6-normal-number-additive-discrepancy-counterexample/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21707/normal-number-additive-discrepancy-counterexample"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "openalex",
+      "mathlib",
+      "unsolved-science-catalog",
+      "annales-univ-sci-budapest"
+    ],
+    "claim_delta": "Disproves De Koninck and Katai's 2015 conjecture (p. 229) for every integer base q >= 2 by proving the existence of an irrational q-normal number alpha and a fixed additive function h with discrepancy D(h(1)+q*alpha, ..., h(N)+q^N*alpha) >= 1 - 1/q for all N >= 1, verified in Lean 4.",
+    "prior_art": [
+      {
+        "source": "openalex",
+        "ref": "https://doi.org/10.71352/ac.44.227",
+        "relation": "related"
+      },
+      {
+        "source": "openalex",
+        "ref": "https://doi.org/10.71352/ac.55.133",
+        "relation": "none_found"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Disproves a 2015 number theory conjecture by showing that for every base q >= 2, some q-normal real number fails uniform discrepancy with a fixed additive shift.",
+    "why_it_matters": "Clarifies the gap between q-normality and uniform discrepancy over all additive functions, showing researchers why q-normality alone cannot certify an explicit witness.",
+    "honest_size": "wall",
+    "honest_size_reason": "Settles the open conjecture in all bases q >= 2 with a complete Lean 4 proof, while leaving the separate constructive problem open.",
+    "if_scaled": "If extended with explicit deterministic digit constructions or stronger discrepancy tools, this prime-power coupling method could help classify which q-normal numbers avoid additive correlations.",
+    "limits": "The counterexample uses Tychonoff compactness rather than a computable formula, and does not construct an explicit real number where the uniform limit vanishes."
+  }
+}
