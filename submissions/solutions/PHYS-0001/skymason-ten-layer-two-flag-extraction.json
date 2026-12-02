@@ -22,5 +22,44 @@
     "https://quantum-journal.org/papers/q-2018-02-08-53/",
     "https://arxiv.org/abs/2407.00607",
     "https://arxiv.org/abs/2608.19917"
-  ]
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "Earlier studies supply the flag gadget and time-resolved decoder. This submission gives a ten-CNOT-layer schedule for the private-flag memories and compares it with a twenty-layer serial schedule.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3897",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3916",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://quantum-journal.org/papers/q-2018-02-08-53/",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2407.00607",
+        "relation": "related"
+      }
+    ],
+    "searched": [
+      "Unsolved Science PHYS-0001 PRs and their evidence",
+      "Quantum journal",
+      "arXiv"
+    ]
+  },
+  "impact": {
+    "what": "A ten-layer schedule preserves the directional circuit distances on three private-flag memories. At 0.1% physical noise it failed on 40 of 768 blocks and the twenty-layer serial schedule failed on 395.",
+    "why_it_matters": "The schedule and matched controls quantify how simultaneous checks affect depth and four-round decoding in a specified circuit model.",
+    "honest_size": "brick",
+    "honest_size_reason": "The ten-layer certificate and noise comparison apply to three finite codes using private flags.",
+    "if_scaled": "Testing this schedule on more sizes and round counts could show how its decoding performance changes with memory size.",
+    "limits": "The layer bound counts the controlled-NOT operations required by this gadget. The four-round failure counts depend on the chosen decoder. At 0.8% both schedules failed on all 384 sampled blocks. No family threshold follows."
+  }
 }
