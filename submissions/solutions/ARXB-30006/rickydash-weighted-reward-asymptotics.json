@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "problem_id": "ARXB-30006",
-  "contribution_type": "solution",
+  "contribution_type": "reduction",
   "github_handle": "RickyDash",
   "models_or_engines": [
     "Codex"
@@ -25,5 +25,31 @@
     "checks": "python check.py with mpmath==1.3.0; 300 exact state rewards, 125 exact binomial identities, 127 independent tree-size checks."
   },
   "artifact_file": "artifacts/rickydash-weighted-reward-asymptotics/proof.md",
-  "proof_file": "artifacts/rickydash-weighted-reward-asymptotics/Binomial.lean"
+  "proof_file": "artifacts/rickydash-weighted-reward-asymptotics/Binomial.lean",
+  "reduction": {
+    "target": "Determine the leading correction for regularly varying rewards by reducing finite tagged-clade occupation to a binomial transform of the published Mellin renewal density.",
+    "argument": "The tagged path reduces the tree expectation to a one-dimensional occupation integral. Splitting off the leading Mellin pole and bounding the residual isolates the three reward regimes, including the logarithmic borderline."
+  },
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The earlier counterexamples and finite binomial identities leave the regularly varying class open. This gives the leading correction throughout that class and the first moment of every real subtree power above one.",
+    "searched": [
+      "upstream_pull_requests",
+      "site_claims",
+      "site_verified",
+      "site_graveyard",
+      "primary_source_papers",
+      "mathlib",
+      "formal_conjectures",
+      "arxiv"
+    ]
+  },
+  "impact": {
+    "what": "The expected total weight along an evolutionary tree path has three correction regimes, determined by how rapidly weight changes with clade size.",
+    "why_it_matters": "The classification identifies which proposed approximations can be used for entire families of subtree weights and gives mean subtree power sums for noninteger powers.",
+    "honest_size": "brick",
+    "honest_size_reason": "It covers a full family of weights and one moment of a separate open question on the same model.",
+    "if_scaled": "Sharper control of joint clade visits could yield fluctuation estimates for subtree power sums.",
+    "limits": "The weighted result assumes eventual positivity and regular variation. Only the mean is addressed for subtree powers. Lean checks finite identities. The asymptotic arguments are written proofs."
+  }
 }
