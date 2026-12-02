@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20603",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib 4.36.0"
+  ],
+  "date": "2026-11-30",
+  "summary": "Answers Nielsen beta Problem 1 for every derivative order. The ratio x beta^(n+1)(x)/beta^(n)(x) is neither increasing nor decreasing on x>0. Lean proves that the gap below -(n+1) is strictly positive and that it is bounded above by 2(n+1)min(x,1/x).",
+  "proof_file": "artifacts/aghilliotti-nielsen-beta-ratio-shape/Nielsen.lean",
+  "payload": {
+    "source_scope": "Nantomah, Some Open Problems on Nielsen's Beta Function (2023), Problem 2.1, restated by Jyothi, Ravi and Venkata Lakshmi, J. Classical Analysis 27 (2026), §2, (9). Their Theorem 3 treats order n=1.",
+    "result": "For every integer n>=0, x beta^(n+1)(x)/beta^(n)(x) is neither increasing nor decreasing on x>0. It is strictly below -(n+1) everywhere, with explicit bounds on the gap tending to zero at both ends.",
+    "method": "Integration by parts represents the gap as a positive Laplace-weighted mean of t/(1+exp(t)). Exact gamma moments bound it by 2(n+1)min(x,1/x).",
+    "verification_scope": "Lean proves the exact statement about iteratedDeriv of the source's integral for every n, discharging differentiation under the integral, integration by parts, the gamma bounds and explicit violations of each monotonicity direction."
+  },
+  "references": [
+    "https://doi.org/10.13140/RG.2.2.22499.94241",
+    "https://files.ele-math.com/articles/jca-27-09.pdf",
+    "https://doi.org/10.1016/j.jmaa.2018.10.034",
+    "https://doi.org/10.1007/s00025-025-02431-4"
+  ]
+}
