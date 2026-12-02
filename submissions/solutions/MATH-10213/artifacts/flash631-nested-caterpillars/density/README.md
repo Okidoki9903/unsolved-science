@@ -8,6 +8,8 @@ $$
 
 for some absolute $c>0$ over **all** orders. At $4m$, two readings of a critical row and a change at one prescribed joint prove the exponential bound. At $4m+2$ a run of repeated moves lets the construction move twelve or thirteen triangles at one joint. At $4m+3$, complementary pairings cover every word with sufficiently small interval discrepancy. The proof for $4m+1$ is given below. These estimates use the uniform distribution on unlabelled shapes within the cut-path class. [Ordinary relocation](RELOCATED-ORDINARY.md) · [Hooked relocation at $4m+2$](RELOCATED-TWO.md) · [Hooked comparison at $4m+3$](DENSITY-ONE-THREE.md)
 
+Every cut-path shape with maximum degree at most six has a Rosa labeling at every order. For $4m+2$ the proof combines a finite census, exact integer queries and a single-triangle relocation for all $m\ge22$. [Order $4m+2$ and reproduction](degree-six-two/README.md)
+
 At every order $4m$ all cut-path shapes of maximum degree six work. The result at multiples of twelve uses a single-row graft with exact integer bounds. At orders $4m$ with $3\nmid m$, arbitrary joint loads totalling at most $m-20$ also work. [Degree six at multiples of twelve](degree-six/GRAFT.md) · [Individual ordinary graphs](ORDINARY-INDIVIDUAL.md)
 
 At order $4s-1$ the same two pairings cover every distribution of $k$ joint pendants when $3k<4s-34$, and every cut-path shape of maximum degree six, at every such order. [Finite degree-six check](degree-six/README.md) [Deterministic bounds](LINEAR-AND-DEGREE.md)
