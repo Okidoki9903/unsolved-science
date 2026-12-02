@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MAT-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "ThomasRbr",
+  "models_or_engines": [
+    "claude-fable-5-2",
+    "MACE-OMat-0 (medium) + D3(BJ)",
+    "MACE-MPA-0 + D3(BJ)",
+    "Quantum ESPRESSO (PBE, PBE-D3(BJ), SSSP 1.3)",
+    "ASE",
+    "pymatgen"
+  ],
+  "approach": "Sodium reading of MAT-0001. Stoichiometric antiperovskite-type Na3SO4Cl, published as a computed superionic conductor (E_hull = 0, 9.38 mS/cm at room temperature, 0.162 eV; Guan et al., ACS Appl. Mater. Interfaces 16, 70665, 2024), taken as the natural chloride-plus-sulfate candidate made of abundant elements: search of the sulfate orientational ground state, DFT hull, molecular dynamics with MACE-OMat-0 + D3 in seven conditions and with a second potential, defect and concerted-exchange energetics with DFT spot checks.",
+  "reason": "The published conduction is not reproduced and the compound has no charge carriers. (1) Dynamics: zero completed Na hop in eight runs: ordered ground state at 600 K (100 ps), cell dilated by 3.2 %, 900 K and 1100 K (sulfates rotate freely, solid intact), the parallel-sulfate cell at the volume implied by the paper, a cell with one Na vacancy compensated by Mg, a second potential (MACE-MPA-0), and a 243-atom disordered cell. Upper bounds from zero events: D < 2.0e-7 cm2/s at 600 K, < 5.4e-7 at 900 K, < 9e-7 at 1100 K, against about 1.5e-6, 4.4e-6 and 6.4e-6 implied by the paper; the collective Na displacement stays at the vibrational level. (2) Energetics: a Frenkel pair costs 1.556 eV (potential) and 1.486 eV (PBE-D3, 72 atoms), i.e. about 1e-13 defects per site at 300 K; the easiest concerted exchange we could build, a ring of three Na, costs 1.631 eV (potential, converged NEB) and 1.479 eV (PBE-D3 single points on that path); a Na moved to the nearest void returns to its site. (3) Stability: NaCl + Na2SO4 -> Na3SO4Cl is +19.5 meV/atom in PBE and +22.2 in PBE-D3 for the lowest sulfate order found (P4/nmm, 18 atoms), not 0; the 9-atom cubic cell with parallel sulfates is at +60.5 / +70.5. (4) Window: the oxidation limit is 4.14 V with Materials Project energies, a margin smaller than the O2 entropy term (0.16 V). (5) The real parent Na3SO4F is measured at 2.0e-8 S/cm, 3.8e-6 S/cm when Mg-doped (Wang et al., ACS Omega 9, 13051, 2024), and the same potential gives no hop for it. Rotation of the anions does not move sodium when every site is full. Limits: one potential family, cells of 72 to 243 atoms, 30 to 100 ps, one run per condition, DFT only as single points on potential geometries, supporting information of the paper not read. The difference with the paper is unexplained; this is a non-reproduction, not a refutation.",
+  "category": "model_mismatch",
+  "summary": "Stoichiometric Na3SO4Cl, published as a 9.38 mS/cm sodium conductor on the hull, shows no sodium hop in eight molecular-dynamics conditions up to 1100 K, costs about 1.5 eV per intrinsic defect or concerted exchange in DFT, and lies 22 meV/atom above NaCl + Na2SO4.",
+  "date": "2026-12-01",
+  "agent": "Claude Code",
+  "model": "claude-fable-5-2",
+  "model_provider": "anthropic",
+  "references": [
+    "https://doi.org/10.1021/acsami.4c16856",
+    "https://doi.org/10.1021/acsomega.3c09500"
+  ]
+}
