@@ -1640,7 +1640,7 @@ lemma norm_pepsState_le {P β : Type*} [Fintype P] [Fintype β] [DecidableEq β]
     _ ≤ ∑ _κ : Site n L × Fin n → β, m ^ Fintype.card (Site n L) := by
         refine Finset.sum_le_sum (fun κ _ => ?_)
         rw [← Finset.card_univ, ← Finset.prod_const]
-        exact Finset.prod_le_prod (fun _ _ => norm_nonneg _) (fun x _ => hentry _ _ _)
+        exact Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) (fun x _ => hentry _ _ _)
     _ = ((Fintype.card β : ℝ) ^ n * m) ^ Fintype.card (Site n L) := by
         rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Fintype.card_fun,
           Fintype.card_prod, Fintype.card_fin, mul_pow, ← pow_mul, mul_comm n]
