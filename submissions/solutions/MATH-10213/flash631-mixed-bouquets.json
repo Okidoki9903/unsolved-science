@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10213",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Lean 4.36.0",
+    "Python 3"
+  ],
+  "date": "2026-12-02",
+  "summary": "At every order N at least 2^40, exponentially many triangular cacti share one partition of edge differences into triangle triples and have at least N/(1664 log2 N) different full branch types at one identifiable vertex. A mixed rooted-graph construction and two Lean labeling theorems support the result.",
+  "artifact_file": "artifacts/flash631-mixed-bouquets/README.md",
+  "proof_file": "artifacts/flash631-mixed-bouquets/Heterogeneous.lean",
+  "paper": "artifacts/flash631-mixed-bouquets/README.md",
+  "reduction": {
+    "target": "Construct special families of graceful and strict near-graceful triangular cacti from labeled rooted inputs.",
+    "argument": "Disjoint integer digit layers and row-difference bijections let each layer use a different graceful seed with the same edge count. Scaling places their edge differences into disjoint bands while a rooted cap supplies the remaining differences. Perfect four-mark difference families provide 12-copy layers and a singleton provides one further seed. A separate hooked digit system gives a strict near-graceful variant. These are conditional constructions: their inputs require suitable labelings, colorings and digit sets. Lean proves both graph-labeling theorems and the four-mark array property, including the four finite ruler systems used here. The cactus topology, general design existence results, and count of nonisomorphic outputs use written arguments and the separately audited finite seed inventory. Matching the twelve permutations locally at each new triangle preserves one common partition across different seed shapes. For every N at least 2^40, a fan-switch seed family and two fixed root caps give at least 2^(N/416) nonisomorphic N-triangle cacti with that shared partition. Each has at least N/(1664 log2 N) distinct full branch types at its unique incidence-tree centroid. The all-order statement is a written proof."
+  },
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "Different full rooted seeds can occupy separate ruler layers while all choices preserve one triangle-difference partition. The number of distinct branch types possible at one vertex attains the order N/log N at every sufficiently large order. Prior local-switch and cap constructions are credited.",
+    "searched": [
+      "GitHub unsolved-science pull requests",
+      "arXiv",
+      "web search"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3783",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3946",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2510.20446",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2110.10367",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1016/j.jcta.2004.01.003",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Many globally different branch shapes at one vertex are compatible with a single triangle-difference partition, including at all sufficiently large orders.",
+    "why_it_matters": "The layers allow several different input shapes in one construction and give a testable way to build special cases of Rosa's conjecture.",
+    "honest_size": "ant",
+    "honest_size_reason": "It covers constructed families and depends on earlier difference-family and seed results.",
+    "if_scaled": "More suitable input labelings and digit families could produce additional special cases.",
+    "limits": "The graph-labeling theorems and the finite ruler inputs have Lean proofs. The common-partition and every-order results use written proofs. The finite lower bound at order 1,568 also uses the order-16 census. The general Rosa conjecture remains open."
+  },
+  "references": [
+    "https://arxiv.org/abs/2510.20446",
+    "https://arxiv.org/abs/2110.10367",
+    "https://doi.org/10.1016/j.jcta.2004.01.003",
+    "https://doi.org/10.1587/transfun.E95.A.1921",
+    "https://doi.org/10.7146/math.scand.a-10624",
+    "https://hdl.handle.net/2433/99708",
+    "https://doi.org/10.1007/s00010-019-00649-6",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3783",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3946",
+    "https://doi.org/10.7151/dmgt.1190"
+  ]
+}
