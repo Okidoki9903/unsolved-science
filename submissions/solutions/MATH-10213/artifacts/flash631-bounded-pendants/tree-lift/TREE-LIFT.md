@@ -1,6 +1,6 @@
 # Edge-triangulated trees with all tree labels consecutive
 
-Replace each edge of a star with a path of two edges. Then keep each tree edge and join its endpoints to a new private vertex, making one triangle. Every triangle at the central vertex now has one pendant triangle. No central vane is bare. For these graphs, with \(n\) triangles and \(n/2\) arms, the following orders admit a labeling of the kind predicted by Rosa:
+Replace each edge of a star with a path of two edges. Then keep each tree edge and join its endpoints to a new private vertex, making one triangle. Every triangle at the central vertex now has one pendant triangle. No central vane is bare. For a graph with \(n\) triangles and \(n/2\) arms, the construction gives a graceful labeling in the first family below and a strict almost-graceful labeling in the second.
 
 \[
  2n+1=17\cdot49^i97^j
