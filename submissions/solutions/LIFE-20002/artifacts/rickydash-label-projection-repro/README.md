@@ -1,5 +1,7 @@
 # Reproducible batch holdouts for label projection
 
+**2026-12-02 control follow-up:** [Seeded random-label controls](random_control/README.md) adds opt-in reproducibility and a predeclared 32-draw conditional chance/scaling audit. Two complete native campaigns and independent verification preserve every fixed-method raw score.
+
 **2026-12-02 metric follow-up:** [Input-pair validity](metric_input_pairs/README.md) adds explicit identity/provenance checks, two completed native campaigns and independent reconstruction. Existing split evidence remains preserved.
 
 **2026-12-02 follow-up:** [Observed-batch split validity](batch_integrity/README.md) demonstrates and repairs empty partitions caused by unused batch levels or invalid holdout counts, with two completed campaigns and independent raw-output verification. It extends this existing audit; the original protocol and execution outputs below remain unchanged.

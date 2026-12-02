@@ -1,0 +1,40 @@
+{
+  "execution": "Native Viash-generated executable, synthetic regression Python harness; not the complete registered suite",
+  "sources": {
+    "script.py": "ffa2ca2dc2c767029ad331bd5cf6a6ff487fe80cc2b1ce775cf79f6b1e170a63",
+    "config.vsh.yaml": "4e0295b89022531f3efb153c7231533ffba5996ff779657dd18839657253cfa3",
+    "test_seed.py": "c2e750836af56798e29bcfa5b195a44350b893b86dcafefeb66e7e84d2e92efa"
+  },
+  "outcomes": [
+    {
+      "name": "new_help",
+      "command": [
+        "/workspace/scratch/04ec67b05786/random-control-discovery/executable/random_labels",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log": "new_help.log"
+    },
+    {
+      "name": "old_seed_argument",
+      "command": [
+        "/workspace/scratch/04ec67b05786/random-control-discovery/original-executable/random_labels",
+        "--seed",
+        "0"
+      ],
+      "exit_code": 1,
+      "log": "old_seed_argument.log"
+    },
+    {
+      "name": "synthetic_seed_regression",
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/random-control-discovery/execute_test.py",
+        "/workspace/scratch/04ec67b05786/random-control-discovery/test_seed_snapshot.py",
+        "{\"executable\": \"/workspace/scratch/04ec67b05786/random-control-discovery/executable/random_labels\", \"resources_dir\": \"/workspace/scratch/04ec67b05786/random-control-discovery\"}"
+      ],
+      "exit_code": 0,
+      "log": "synthetic_seed_regression.log"
+    }
+  ]
+}

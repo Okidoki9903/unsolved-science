@@ -1,3 +1,16 @@
+# Latest continuation: reproducible random-label controls
+
+The optional random-control seed patch is published at task revision
+461f02501f8f25c7430b9ceb1ebeef1539720428 on
+codex/random-control-seed-20261202-0825. Both native campaigns and independent
+numerical review are complete; no scientific or reviewer job remains running.
+Publication and exact-head CI verification are in progress. See
+[random_control/PROGRESS.md](random_control/PROGRESS.md) for identities, outputs
+and commands. This extends the same existing catalog draft #3416, preserving
+all earlier evidence and other contributors' branches.
+
+---
+
 # Latest continuation: metric input-pair validity
 
 Two scientific campaigns and independent review are complete. The focused repair
