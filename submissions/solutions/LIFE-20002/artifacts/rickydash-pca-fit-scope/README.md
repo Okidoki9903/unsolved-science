@@ -28,6 +28,17 @@ KNN mean from −0.0728 to −0.0748. All four dataset-by-method mean directions
 and all 12 fold-level directions, were preserved. Official scores remain the
 primary benchmark outputs.
 
+A subsequent [numeric-provenance audit](numeric-provenance/README.md) falsified
+the modern 1,000-HVG recipe for both frozen H5ADs. Every loading outside the
+HVG mask is nonzero, while all 1,500 loadings reconstruct the supplied
+coordinates. Independently fitted all-feature PCA has a nearly coincident
+top-50 sample subspace, with Procrustes normalized residuals of `7.47e-6`
+(human) and `1.97e-6` (mouse). The stored variance and variance-ratio fields
+are interchanged.
+Contemporaneous 2024 source has the same whole-layer and swapped-field pattern;
+the current masked implementation and its variance fix postdate both public
+objects. Official scores are unchanged.
+
 ## Human immune-atlas experiment
 
 On the Open Problems immune-atlas test resource, changing which cells fitted

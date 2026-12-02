@@ -43,7 +43,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "020a3489297e3dd1a9218aadc36925f48b3348e6e2c910c70d3b9098efdae82c"
+      "sha256": "56e9d175a3819ddf3471721e4a7310a214d8d707f5a7e5f02fba40dbb9892161"
     },
     {
       "path": "REGISTRATION-NOTE.md",
@@ -100,6 +100,54 @@
     {
       "path": "macro-f1-sensitivity/test_analyze.py",
       "sha256": "0203c1b4806b36aca7062180e063c33cc3f06a72de73fc0cdcf7e64ef4e74a1c"
+    },
+    {
+      "path": "numeric-provenance/PROTOCOL.md",
+      "sha256": "cee9c0e72d915e0d0e0e836870022fbbe8827a7cbbd3f2548f794ed2662289ef"
+    },
+    {
+      "path": "numeric-provenance/README.md",
+      "sha256": "7e7e1ecf285d197a22e60f94b393014478ce31c9707dd9bfbd50ad49fd9df0cf"
+    },
+    {
+      "path": "numeric-provenance/analyze.py",
+      "sha256": "83672c4d304e4eff4398ffe18dd8b604bf807c1ae4d76ef7611f097cb998706c"
+    },
+    {
+      "path": "numeric-provenance/components.csv",
+      "sha256": "79a123dc39fb015fd514261b28cbd7b8de6db54722950cacd4137fef6614c3ab"
+    },
+    {
+      "path": "numeric-provenance/execution.log",
+      "sha256": "cd9511a59ee9bb108968a49ec1d5deee8d5598da1673e450aca0087e52fe7455"
+    },
+    {
+      "path": "numeric-provenance/independent-review.md",
+      "sha256": "2dd62194c8ffae86e237f825fd407c306d3d56a77c9196bd345ae0ae77c4ebaa"
+    },
+    {
+      "path": "numeric-provenance/release-metadata.json",
+      "sha256": "6e1d262f419e4dc7ef49c4c363d22149465c82fe4e62a105eaa221f08e5c16bc"
+    },
+    {
+      "path": "numeric-provenance/results.json",
+      "sha256": "0a6eda0ea9298e0f3aace04832fa3da8aca3f981b68b3f2318ba94e51fc0a800"
+    },
+    {
+      "path": "numeric-provenance/summary.csv",
+      "sha256": "07df2a28d68d0fbab315d4733b74c3a30bab8576c3a82cd584e22120515104e0"
+    },
+    {
+      "path": "numeric-provenance/test.log",
+      "sha256": "6e3d86c7271bacfe08a1439cf9744278d25c66c1b1fe4491b65e77f0a13ea87f"
+    },
+    {
+      "path": "numeric-provenance/test_analyze.py",
+      "sha256": "f48d2d7652f2e1d9d4dbd56de1aa152a3d5c54e2eb565e84edf1dc1929f8a477"
+    },
+    {
+      "path": "numeric-provenance/verify.log",
+      "sha256": "fd45714253863071f2d9f48d3d2b334e62ddd8c439be4adf3b3f251972abe7ee"
     },
     {
       "path": "predictions.csv.gz",
@@ -230,6 +278,42 @@
       "value": 0.029895992406399945,
       "tolerance": 1e-12,
       "output_file": "macro-f1-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune supplied PCA maximum coordinate reconstruction residual",
+      "value": 0.000007841337374969726,
+      "tolerance": 1e-12,
+      "output_file": "numeric-provenance/results.json"
+    },
+    {
+      "metric": "mouse islet supplied PCA maximum coordinate reconstruction residual",
+      "value": 0.000013028696834282982,
+      "tolerance": 1e-12,
+      "output_file": "numeric-provenance/results.json"
+    },
+    {
+      "metric": "human immune excluded squared loading mass fraction",
+      "value": 0.30512178341434487,
+      "tolerance": 1e-12,
+      "output_file": "numeric-provenance/results.json"
+    },
+    {
+      "metric": "mouse islet excluded squared loading mass fraction",
+      "value": 0.2299924928329714,
+      "tolerance": 1e-12,
+      "output_file": "numeric-provenance/results.json"
+    },
+    {
+      "metric": "human immune swapped all-feature variance maximum relative residual",
+      "value": 1.4371521789083906e-7,
+      "tolerance": 1e-12,
+      "output_file": "numeric-provenance/results.json"
+    },
+    {
+      "metric": "mouse islet swapped all-feature variance maximum relative residual",
+      "value": 1.7315398306899171e-7,
+      "tolerance": 1e-12,
+      "output_file": "numeric-provenance/results.json"
     }
   ]
 }
