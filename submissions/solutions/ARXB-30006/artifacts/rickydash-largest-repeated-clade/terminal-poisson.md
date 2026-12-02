@@ -71,6 +71,8 @@ For the second estimate use $\mu_B\le\sum_{j\ge B}b_{j2}S_j$. The geometric sum 
 
 Inside $[a,B)$ each probability mass is a difference of adjacent CDF values. Its absolute error is at most twice the central CDF error. Outside that interval the sum of absolute errors is bounded by the two laws' total outside mass. The $O(\log n)$ interior atoms cost $O(\log n\,n^{-\alpha-\delta})$. Dividing the full sum by two proves the claimed total variation rate.
 
+Removing nested parent matches from the two earlier approximations explains their slower error scale. [Quantitative comparison and subsequential lower bound](./nested-pairs.md)
+
 ## Finite checks and reproduction
 
 | Leaves | Ordered TV error | Unordered TV error |

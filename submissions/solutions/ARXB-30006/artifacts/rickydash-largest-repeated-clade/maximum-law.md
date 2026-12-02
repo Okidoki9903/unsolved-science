@@ -6,6 +6,8 @@ The exact finite distribution is now computable from threshold-minimal clades. T
 
 At 1,000 and 10,000 leaves, finite threshold certificates and a bound for omitted intensities give numerical error intervals for both laws defined below. [Finite total variation bounds](./finite-tv.md)
 
+Both approximations have full-law error $O((\log\log n)^{-2})$ with a matching subsequential lower bound. [Rate and obstruction](./nested-pairs.md)
+
 ## Statement
 
 Write $N_{n,j}$ for the number of $j$-leaf clades, $M_{n,j}=\mathbb E N_{n,j}$, and $S_j$ for the probability that two independently drawn $j$-leaf trees have the same shape under the chosen convention. Let $Y_j$ count actual matching pairs in the $n$-leaf tree. Either of the following deterministic intensities gives the theorem:
