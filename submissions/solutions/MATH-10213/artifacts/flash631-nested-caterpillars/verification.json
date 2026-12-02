@@ -1,0 +1,166 @@
+{
+  "baseCommit": "a66ee2c4d945696ada339673668dad681c23bb72",
+  "logicalProcessors": 1,
+  "evidenceSource": "Git-index file bytes",
+  "relativeLinksChecked": 15,
+  "python": {
+    "version": "3.12.14",
+    "command": "python -I -B check.py",
+    "elapsedSeconds": 3.623721,
+    "result": {
+      "check_zero_three.py": {
+        "ordinary": {
+          "distinctTypesByOrder": {
+            "8": 2,
+            "12": 2,
+            "16": 4,
+            "20": 4,
+            "24": 8,
+            "28": 8,
+            "32": 16,
+            "36": 16,
+            "40": 32,
+            "44": 32,
+            "48": 64,
+            "52": 64,
+            "56": 128
+          },
+          "degreeSixTypesByOrder": {
+            "8": 1,
+            "12": 2,
+            "16": 2,
+            "20": 4,
+            "24": 4,
+            "28": 8,
+            "32": 8,
+            "36": 16,
+            "40": 16,
+            "44": 32,
+            "48": 32,
+            "52": 64,
+            "56": 64
+          },
+          "exhaustiveLabelings": 380,
+          "sampledLabelings": 140,
+          "largestSample": 1028,
+          "maximumDegree": 8
+        },
+        "hooked": {
+          "distinctTypesByOrder": {
+            "31": 8,
+            "35": 8,
+            "39": 16,
+            "43": 16,
+            "47": 32,
+            "51": 32,
+            "55": 64,
+            "59": 64
+          },
+          "degreeSixTypesByOrder": {
+            "31": 4,
+            "35": 4,
+            "39": 8,
+            "43": 8,
+            "47": 16,
+            "51": 16,
+            "55": 32,
+            "59": 32
+          },
+          "exhaustiveLabelings": 240,
+          "sampledLabelings": 140,
+          "largestSample": 1031,
+          "maximumDegree": 8
+        },
+        "literalBases": [
+          2,
+          3,
+          4
+        ],
+        "smallHookedTypesByDegreeBound": {
+          "8": {
+            "7": 1,
+            "11": 1,
+            "15": 2,
+            "19": 2,
+            "23": 4,
+            "27": 4
+          },
+          "6": {
+            "7": 1,
+            "11": 1,
+            "15": 1,
+            "19": 1,
+            "23": 2,
+            "27": 2
+          }
+        }
+      },
+      "check_one.py": {
+        "smallOrders": [
+          1,
+          5
+        ],
+        "exhaustiveNonisomorphicByOrder": {
+          "9": 2,
+          "13": 2,
+          "17": 4,
+          "21": 4,
+          "25": 8,
+          "29": 8,
+          "33": 16,
+          "37": 16,
+          "41": 32,
+          "45": 32,
+          "49": 64,
+          "53": 64,
+          "57": 128
+        },
+        "degreeSixTypesByOrder": {
+          "9": 1,
+          "13": 2,
+          "17": 2,
+          "21": 4,
+          "25": 4,
+          "29": 8,
+          "33": 8,
+          "37": 16,
+          "41": 16,
+          "45": 32,
+          "49": 32,
+          "53": 64,
+          "57": 64
+        },
+        "exhaustiveLabelings": 380,
+        "sampledLabelings": 140,
+        "maximumSampledOrder": 1029,
+        "observedMaximumDegree": 8
+      },
+      "near2.py": "198 extreme programs at m=1..99; 380 full spectra and path recoveries; 256 shape types for 256 programs at m=100."
+    }
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "command": "python -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10213/artifacts/flash631-nested-caterpillars/NestedBounds.lean",
+    "elapsedSeconds": 7.338267,
+    "compiled": true,
+    "kernelRechecked": true,
+    "declarations": 11,
+    "notes": [
+      "inert-export kernel recheck passed (leanchecker)",
+      "axiom audit passed on 11 declarations: only propext, Classical.choice, Quot.sound"
+    ]
+  },
+  "sha256": {
+    "NEAR2.md": "738c7d45eda840946ce762c50a2d7af10f2ce876d6b1fed27abe3fa572fe5fce",
+    "NestedBounds.lean": "79617133ff9df2b5c0f20b41423569efd5cfd72ee63c50e4c8d8ae5ee50c7259",
+    "ONE.md": "7c5d8eeb385e71c65e1ab6b1224ec43874e6dd3dd71c1d1b4362c20115001bd7",
+    "README.md": "559a106e4b418fe933d864927cc57fc9680950889365f3297f2bca034b0bb57f",
+    "ZERO-THREE.md": "e9b5b368a1c1ee3f1adadb8718209121e2dad83adf8157715f322c8a277dc747",
+    "check.py": "3827c198f0d71d03cad1abd6f71741a5dea8e65f5772f2035a5bf2e57363ef32",
+    "check_one.py": "1f398ac2bf33e6e5778a21fef27a49589498a8721bd63ad93532edd247f4d45e",
+    "check_zero_three.py": "94e69db2cb1201a0d327f93f8969583c29212d1a62d9e71512b0d5b900c07f28",
+    "near2.py": "9d72c7a23a372c34ba143db278a62c39afca4a05f80998e2dd043ac9f482bd0b",
+    "small.json": "e7e13e40439203e81ddc63ff0583d06f62e865c6b48d283f66b3414ee8e1d6f9",
+    "flash631-nested-caterpillars.json": "9dbab9445c70116402ce1c22f72e553d75e6165621a4651e63c18944bd7399a4"
+  }
+}

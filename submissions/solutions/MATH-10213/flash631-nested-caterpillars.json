@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10213",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": ["OpenAI Codex", "Python 3.12", "Lean 4.36.0"],
+  "date": "2026-12-02",
+  "summary": "For every order n=4m+r at least one, nested Skolem intervals give at least 2^max(0,floor((m-1)/2)-1) pairwise nonisomorphic triangular cacti of maximum degree at most six and at least ceil((n-1)/2) cut vertices, with graceful or almost-graceful labels in the appropriate residue.",
+  "artifact_file": "artifacts/flash631-nested-caterpillars/README.md",
+  "proof_file": "artifacts/flash631-nested-caterpillars/NestedBounds.lean",
+  "reduction": {
+    "target": "Construct exponentially many bounded-degree decorated triangular snakes at every order with the labels required by Rosa's conjecture.",
+    "argument": "A Skolem or hooked Skolem pairing prescribes the differences of consecutive nested triangles. Explicit endpoint moves preserve the edge spectrum, give fresh vertex labels and create selectable pendant triangles. The induced cut-vertex path recovers the move choices up to the orientation determined by its degree sequence. Four separate constructions cover the four residues of the order."
+  },
+  "references": [
+    "https://doi.org/10.7146/math.scand.a-10490",
+    "https://doi.org/10.7146/math.scand.a-10624",
+    "https://doi.org/10.7146/math.scand.a-10931",
+    "https://doi.org/10.61091/ars159-11",
+    "https://combinatorialpress.com/ars/vol28/",
+    "https://files01.core.ac.uk/download/491343147.pdf#page=69",
+    "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf#page=22",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3783"
+  ]
+}
