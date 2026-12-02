@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10055",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "Under the published species-average Monod curves and daily loss, a common fluctuating resource can balance at most three of seven algae for nitrogen, three for phosphorus, and two for light. Two triples pass every pairwise test but their best possible joint relative growth mismatches are 3.8033% and 3.0453%. Three four-strain phosphorus groups become compatible when measured strain differences are retained.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/rickydash-fluctuating-resource-balance/repro.json",
+  "proof_file": "artifacts/rickydash-fluctuating-resource-balance/ResourceBalance.lean",
+  "reduction": {
+    "target": "Can arbitrary fluctuations in one limiting resource balance the published instantaneous growth curves of seven algae, and how sensitive are incompatibility and required fluctuations to strain traits?",
+    "argument": "A rational change of measure turns all species balances into one truncated Hausdorff moment problem. Independent pairwise convexity, exact three-species separation and extremal quadrature verify all 762 published-fit decisions. Tangency supplies sharp lower bounds and attaining distributions for both incompatible triples. Independent refits of 2,443 experimental wells and three-node quadrature rules certify the strain-level exceptions."
+  },
+  "references": [
+    "https://doi.org/10.1111/ele.14103",
+    "https://doi.org/10.5061/dryad.dz08kps0x",
+    "https://doi.org/10.1086/283553",
+    "https://hjm.math.uzh.ch/v017n4/0603CURTO.pdf",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2827",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3872"
+  ]
+}
