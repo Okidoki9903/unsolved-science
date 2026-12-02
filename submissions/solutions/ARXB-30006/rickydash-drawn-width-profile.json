@@ -6,7 +6,7 @@
   "models_or_engines": [
     "Codex"
   ],
-  "summary": "In one critical beta-splitting cladogram, widths at distinct fixed fractions below its leading height converge jointly to independent normals after centering and division by their own standard deviations. Their correlations and joint rectangle error decay polynomially on separated subcritical fractions. The mean profile, variance tail and total-length fluctuations are also determined.",
+  "summary": "In one critical beta-splitting tree, any fixed number of drawn widths at deterministic levels below a fixed fraction of the leading height scale admit a joint Gaussian approximation using their exact finite covariance. The rectangle error decays polynomially. Distinct positive subcritical fractions have independent fluctuations, also independent in the limit of the total drawn length.",
   "date": "2026-12-02",
   "agent": "Codex",
   "artifact_file": "artifacts/rickydash-drawn-width/checks.json",
@@ -14,7 +14,7 @@
   "proof_file": "artifacts/rickydash-drawn-width/Width.lean",
   "reduction": {
     "target": "Reduce questions about the drawn width, its high levels and total length to finite fringe counts, boundary subtrees and the height of a random-size subtree.",
-    "argument": "A height cut counts tall internal vertices and a root indicator. Harmonic descent, dyadic size ranges and a fragmentation height bound localize the width variance and give marginal Gaussian limits. Conditional on a cut below a higher candidate clade, its height is the maximum of independent boundary heights plus their path lengths. Exact one-block replacement probabilities bound the total influence of all lower blocks per high clade by 2/e. A conditional covariance bound and a conditional normal approximation then factor the joint law across separated growing levels."
+    "argument": "A height cut counts tall internal vertices and a root indicator. Harmonic descent and a fragmentation bound localize the width variance in clade size. A one-block replacement bound controls dependence across separated heights. A common cut for nearby heights makes vector block counts independent conditionally and controls their random covariance entries. Gaussian interpolation allows singular target covariance. A finite cover gives uniformity over subcritical height tuples."
   },
   "novelty": {
     "class": "new_result",
@@ -25,7 +25,7 @@
       "DataCite, OpenAlex and arXiv",
       "Mathlib, Formal Conjectures and repository prior-art checker"
     ],
-    "claim_delta": "The earlier marginal Gaussian law left dependence across rising levels open. At separated positive subcritical fractions, prove asymptotic independence with polynomial joint error and correlation decay. The standardized extrema escape on every nontrivial interval of such fractions."
+    "claim_delta": "Prove polynomial Gaussian approximation for any fixed number of arbitrary subcritical levels bounded away from the critical height, including coincident levels. Separated positive fractions decorrelate and are independent in the limit of the whole fixed-coordinate Gaussian profile and total length."
   },
   "impact": {
     "what": "The paper gives the shape of one finite drawing across its full height on logarithmic axes. At one quarter of the typical maximum height the width grows as the square root of the leaf count, up to a subpower factor.",
@@ -33,7 +33,7 @@
     "honest_size": "brick",
     "honest_size_reason": "These results resolve specified distributional questions for one model and drawing convention.",
     "if_scaled": "Sharper estimates could give a numerical interval for the limiting variance or a pointwise equivalent for the finite-size bias.",
-    "limits": "Nearby rising levels, the critical window, the extreme-value law and sharp constants remain open. Lean verifies deterministic counting, insertion and block-witness lemmas. The joint normal limit and its error bounds have written proofs for expert review."
+    "limits": "The limiting correlations at adjacent rising levels, the critical window, extreme-value laws and fine contrasts remain open. Lean verifies deterministic counting, insertion and block-witness lemmas. The joint probability limits and their rates have written proofs for expert review."
   },
   "references": [
     "https://arxiv.org/html/2303.02529v3#S6.SS1",
@@ -41,6 +41,7 @@
     "https://arxiv.org/abs/2505.24821",
     "https://arxiv.org/abs/2609.14329",
     "https://arxiv.org/html/2611.00347v1#S2",
-    "https://github.com/Okidoki9903/unsolved-science/pull/3952"
+    "https://github.com/Okidoki9903/unsolved-science/pull/3952",
+    "https://doi.org/10.1007/s10959-020-01017-w"
   ]
 }

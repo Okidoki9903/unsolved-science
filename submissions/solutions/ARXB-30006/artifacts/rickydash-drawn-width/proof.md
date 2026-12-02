@@ -21,6 +21,8 @@ If the observation level increases with the leaf count while staying below this 
 
 For a fixed number of distinct positive subcritical height fractions, the individual standardized widths on the same tree converge to independent standard normals. A bound on how one lower subtree can change many upper clades controls their dependence. The largest positive and negative standardized deviations both diverge in probability on every positive-length interval of such fractions. [Joint law, cross-moment recursion and exact checks](./joint-levels.md)
 
+At arbitrary positive observation levels below a fixed subcritical height fraction, the joint Gaussian approximation uses the exact finite covariance. It covers fixed, adjacent and repeated heights. The fluctuations at distinct positive height fractions are also asymptotically independent of the limiting total-length fluctuation. [Covariance-matched joint law and common-cut checks](./nearby-levels.md)
+
 ## 1. Cutting the drawing at a fixed height
 
 For a finite tree $T$ put $N_>(T,h)=\#\{v\text{ internal}:D(T_v)>h\}$ and let $S_h(T)$ count the other internal vertices. The tall vertices, when present, form a rooted binary skeleton whose external boundary consists of its crossing edges. A skeleton with $r$ internal vertices has $r+1$ boundary edges, including the case of a single tall root. With no tall vertex there are no crossings. Consequently
@@ -112,6 +114,7 @@ python check_tail.py | cmp - tail-checks.json
 python check_moving_width.py | cmp - moving-width-checks.json
 python check_moving_clt.py | cmp - moving-clt-checks.json
 python check_joint_levels.py | cmp - joint-level-checks.json
+python check_joint_blocks.py | cmp - joint-block-checks.json
 ~~~
 
 The enumeration covers all 6,918 ordered trees with one through ten leaves. It measures crossings edge by edge and compares the height distribution against a separate recursion on sizes. For a size-four boundary and the first two positive heights, it checks the conditional means, variances and covariance for every boundary skeleton through ten leaves. All checks use rational arithmetic. The analytic convergence arguments above are written proofs. Lean checks the all-tree edge-cut and complement identities from §1. From the repository root, with Lean 4.36.0 on PATH, run the following.
