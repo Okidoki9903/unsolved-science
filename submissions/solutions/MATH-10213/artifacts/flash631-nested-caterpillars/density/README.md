@@ -3,14 +3,12 @@
 Let $F_n$ be the fraction of unlabelled triangular cacti with $n$ triangles whose cut vertices induce a path that admit Rosa's prescribed labeling. There is no bound on a vertex degree. The constructions below give
 
 $$
- F_{4m+1}=1-O(e^{-cm}),\qquad
- F_{4m}=1-O(1/m),\qquad F_{4m+2}=1-O(1/m),\qquad
- F_{4m+3}=1-O(e^{-cm}).
+ 1-F_n=O(e^{-cn})
 $$
 
-for some $c>0$. At orders $4m$ with $3\nmid m$, a change at one critical row gives $1-F_{4m}=O(e^{-cm})$. For $3\mid m$ it gives $\limsup m(1-F_{4m})\le3/(8192\pi)$. The earlier comparison of the same pairings gave $3/(2\pi)$. [Critical-row repair](ORDINARY-CRITICAL-REPAIR.md) · [Earlier comparison](ORDINARY-DENSITY-ONE.md) At orders $4m+3$, two pair exchanges label every word whose letter counts stay close to half on each interval. This proves density one with an exponential bound on the uncovered fraction. The earlier Hilton binomial count and the 36.9 percent bound from a single O'Keefe pairing remain independent estimates. [Complementary hooked pairings](DENSITY-ONE-THREE.md) A three-pair exchange in Hilton's table gives $F_{4m+2}\to1$ by comparison with O'Keefe's table, with $\limsup m(1-F_{4m+2})\le75/(8\pi)$. The earlier eight-layout proof gives a separate lower limit strictly greater than $23999/24000$. The fractions use the uniform distribution on different graph shapes within this class. [Literal checker and finite count](path_density.py) · [O'Keefe construction at residue three](O-THREE-DENSITY.md) · [Order-$4m+2$ comparison](DENSITY-ONE-TWO.md) · [Eight-layout proof](SIX-NORMALS-TWO.md)
+for some absolute $c>0$ over **all** orders. At $4m$, two readings of a critical row and a change at one prescribed joint prove the exponential bound. At $4m+2$ a run of repeated moves lets the construction move twelve or thirteen triangles at one joint. At $4m+3$, complementary pairings cover every word with sufficiently small interval discrepancy. The proof for $4m+1$ is given below. These estimates use the uniform distribution on unlabelled shapes within the cut-path class. [Ordinary relocation](RELOCATED-ORDINARY.md) · [Hooked relocation at $4m+2$](RELOCATED-TWO.md) · [Hooked comparison at $4m+3$](DENSITY-ONE-THREE.md)
 
-At orders $4m$ with $3\nmid m$, all degree-six cut-path shapes work, as do arbitrary joint loads totalling at most $m-20$. [Individual graphs](ORDINARY-INDIVIDUAL.md)
+At every order $4m$ all cut-path shapes of maximum degree six work. The result at multiples of twelve uses a single-row graft with exact integer bounds. At orders $4m$ with $3\nmid m$, arbitrary joint loads totalling at most $m-20$ also work. [Degree six at multiples of twelve](degree-six/GRAFT.md) · [Individual ordinary graphs](ORDINARY-INDIVIDUAL.md)
 
 At order $4s-1$ the same two pairings cover every distribution of $k$ joint pendants when $3k<4s-34$, and every cut-path shape of maximum degree six, at every such order. [Finite degree-six check](degree-six/README.md) [Deterministic bounds](LINEAR-AND-DEGREE.md)
 

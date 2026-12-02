@@ -37,7 +37,7 @@ def main():
     data=json.loads((root/"small_pairs.json").read_text(encoding="utf8"))
     ordinary=json.loads((root/"ordinary_pairs.json").read_text(encoding="utf8"))
     orders=[(4*s-1,data[str(s)],fib(2*s+1)) for s in range(1,11)]
-    orders += [(n,ordinary[str(n)],fib(n//2)) for n in (4,8,16,20,28,32,40)]
+    orders += [(n,ordinary[str(n)],fib(n//2)) for n in range(4,41,4)]
     with TemporaryDirectory() as temp:
         work=Path(temp)
         exe=work/"Small.exe"

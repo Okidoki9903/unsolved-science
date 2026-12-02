@@ -2,11 +2,11 @@
   "baseCommit": "9d2a5c4e874b39db9b03ed65fd520c98561177db",
   "logicalProcessors": 1,
   "evidenceSource": "Git-index file bytes",
-  "relativeLinksChecked": 243,
+  "relativeLinksChecked": 255,
   "python": {
     "version": "3.12.14",
     "command": "python -I -B check.py",
-    "elapsedSeconds": 391.407,
+    "elapsedSeconds": 497.094,
     "result": {
       "pure/check.py": {
         "verifiedOrders": 2051,
@@ -463,7 +463,7 @@
         "finiteSiteTargets": 14280,
         "finiteUnknowns": {},
         "sampledFormulaPlacements": 3556,
-        "elapsedSeconds": 33.895813
+        "elapsedSeconds": 55.130263
       },
       "private/hooked-verify.py": {
         "trials": [
@@ -538,6 +538,141 @@
         },
         "smallNormalizedWords": 8192
       },
+      "density/turned_middle_zero.py": "3 454 58 0\n4 7520 672 0\n18 196 0 0\n35 196 0 0\n101 196 0 0\n400 196 0 98\n557 196 0 98\n800 196 0 98",
+      "density/ordinary_critical_repair.py": "exact suffix counts [35, 462, 6435]\n54 {'both failed': 34, 'middle switch': 21, 'late switch': 5}\n55 {'middle switch': 25, 'late switch': 35}\n56 {'late switch': 23, 'middle switch': 37}\n501 {'both failed': 32, 'late switch': 14, 'middle switch': 14}\n502 {'middle switch': 33, 'late switch': 27}\n503 {'late switch': 28, 'middle switch': 32}\n1200 {'both failed': 33, 'middle switch': 24, 'late switch': 3}\n1201 {'middle switch': 32, 'late switch': 28}\n1202 {'middle switch': 35, 'late switch': 25}",
+      "density/check_relocated_two.py": {
+        "counts": {
+          "H-high / 12 / isolated / core rejection": 2,
+          "H-high / 12 / isolated / pass": 4,
+          "H-high / 13 / isolated / core rejection": 3,
+          "H-high / 13 / isolated / pass": 3,
+          "H-low / 12 / isolated / core rejection": 1,
+          "H-low / 12 / isolated / pass": 5,
+          "H-low / 13 / isolated / pass": 6,
+          "Hall / H-high / core rejection / deficient": 2,
+          "Hall / H-high / core rejection / feasible": 2,
+          "Hall / H-high / pass / feasible": 6,
+          "Hall / H-low / pass / feasible": 10,
+          "Hall / O-high / core rejection / deficient": 4,
+          "Hall / O-high / pass / feasible": 16,
+          "Hall / O-low / core rejection / deficient": 9,
+          "Hall / O-low / pass / feasible": 11,
+          "O-high / 12 / agree12 / pass": 6,
+          "O-high / 12 / isolated / core rejection": 2,
+          "O-high / 12 / isolated / pass": 4,
+          "O-high / 13 / agree13 / pass": 6,
+          "O-high / 13 / isolated / core rejection": 2,
+          "O-high / 13 / isolated / pass": 4,
+          "O-low / 12 / agree12 / pass": 6,
+          "O-low / 12 / isolated / core rejection": 6,
+          "O-low / 13 / agree13 / pass": 6,
+          "O-low / 13 / isolated / core rejection": 5,
+          "O-low / 13 / isolated / pass": 1,
+          "dispatch / 12 / agree12 / pass": 2,
+          "dispatch / 13 / agree13 / pass": 2,
+          "dispatch / 13 / isolated / pass": 2,
+          "reflection / H-high / False": 5,
+          "reflection / H-high / True": 2,
+          "reflection / H-low / False": 5,
+          "reflection / H-low / True": 6,
+          "reflection / O-high / False": 8,
+          "reflection / O-high / True": 12,
+          "reflection / O-low / False": 6,
+          "reflection / O-low / True": 7,
+          "switched early / H-low": 11,
+          "switched early / O-low": 13,
+          "switched late / H-high": 7,
+          "switched late / O-low": 13,
+          "two-stage switches / O-low": 13
+        },
+        "representatives": {
+          "12 / H-high": [
+            384,
+            399
+          ],
+          "12 / H-low": [
+            384,
+            355
+          ],
+          "12 / O-high": [
+            384,
+            355
+          ],
+          "12 / O-low": [
+            384,
+            399
+          ],
+          "13 / H-high": [
+            384,
+            400
+          ],
+          "13 / H-low": [
+            384,
+            353
+          ],
+          "13 / O-high": [
+            384,
+            353
+          ],
+          "13 / O-low": [
+            384,
+            400
+          ]
+        },
+        "both_rejected_control": {
+          "m": 4095,
+          "d": 13,
+          "direct": [
+            {
+              "branch": "O-low",
+              "status": "core rejection",
+              "anchor": 2033,
+              "first_reflected": false,
+              "hall": 2,
+              "blocked": [
+                2729
+              ],
+              "late_switches": 0,
+              "early_switches": 0
+            },
+            {
+              "branch": "H-low",
+              "status": "core rejection",
+              "anchor": 2033,
+              "first_reflected": false,
+              "hall": 0,
+              "blocked": [
+                2728
+              ],
+              "late_switches": 0,
+              "early_switches": 0
+            }
+          ],
+          "dispatch_branches": [
+            [
+              "O-low",
+              "core rejection"
+            ],
+            [
+              "H-low",
+              "core rejection"
+            ],
+            [
+              "O-high",
+              "pass"
+            ]
+          ],
+          "negative_controls": 2
+        }
+      },
+      "density/ordinary_individual.py": "[(11, 1), (13, 1), (14, 1), (16, 2), (17, 2), (19, 2), (20, 2), (22, 3), (23, 4)]",
+      "density/relocated_zero.py": "54 {('davies', False, 0): 32, ('table12', False, 0): 29, ('davies', False, 1): 62, ('table12', False, 1): 69}\n501 {('table12', False, 0): 31, ('davies', False, 0): 31, ('table12', False, 1): 61, ('davies', False, 1): 69}\n1200 {('table12', False, 0): 33, ('davies', False, 1): 53, ('davies', False, 0): 36, ('table12', False, 1): 70}",
+      "density/degree-six/graft.py": {
+        "switchCounts": {
+          "0": 263,
+          "1": 537
+        }
+      },
       "joints/two_joint_zero.py": "small exact 32509 outstanding []\nsmall repeated joints in residue one 36\nlarge literal controls passed",
       "joints/three_joint_zero.py": "small literal counts [2730, 3185] unresolved []\nlarge literal cases 407",
       "joints/two_joint.py": "2600 small classes with 2 joint pendants, including repeated sites, checked literally through order 50.\n29900 small classes with 3 joint pendants, including repeated sites, checked literally through order 50.",
@@ -570,12 +705,8 @@
       "alternating/alternating_zero.py": "1 4\n2 20\n3 121\n4 790\n5 5314\nsmall outstanding []\nlarge literal 838",
       "alternating/alternating_joints.py": "1 5\n2 30\n3 195\n4 1309\n5 8900\nunresolved []\n360 large examples with unrestricted left runs",
       "alternating/alternating_hooked.py": "1 9\n2 51\n3 322\n4 2135\n5 14445\nsmall unverified []\n792 long unrestricted-multiplicity cases passed",
-      "alternating/parity3.py": "1616 literal degree sequences, hook ranges and full spectra",
-      "density/ordinary_individual.py": "[(11, 1), (13, 1), (14, 1), (16, 2), (17, 2), (19, 2), (20, 2), (22, 3), (23, 4)]",
-      "density/turned_middle_zero.py": "3 454 58 0\n4 7520 672 0\n18 196 0 0\n35 196 0 0\n101 196 0 0\n400 196 0 98\n557 196 0 98\n800 196 0 98",
-      "density/ordinary_critical_repair.py": "exact suffix counts [35, 462, 6435]\n54 {'both failed': 34, 'middle switch': 21, 'late switch': 5}\n55 {'middle switch': 25, 'late switch': 35}\n56 {'late switch': 23, 'middle switch': 37}\n501 {'both failed': 32, 'late switch': 14, 'middle switch': 14}\n502 {'middle switch': 33, 'late switch': 27}\n503 {'late switch': 28, 'middle switch': 32}\n1200 {'both failed': 33, 'middle switch': 24, 'late switch': 3}\n1201 {'middle switch': 32, 'late switch': 28}\n1202 {'middle switch': 35, 'late switch': 25}"
-    },
-    "outputProvenance": "The complete 36-program aggregate exited successfully in 391.407 s. The receipt writer failed after parsing its JSON. Its three new outputs were collected again from the same Git index and combined with the preceding 33 unchanged deterministic outputs."
+      "alternating/parity3.py": "1616 literal degree sequences, hook ranges and full spectra"
+    }
   },
   "integerArithmetic": {
     "command": "python -I -B private/odd-proof.py",
@@ -2356,7 +2487,7 @@
     "NEAR2.md": "738c7d45eda840946ce762c50a2d7af10f2ce876d6b1fed27abe3fa572fe5fce",
     "NestedBounds.lean": "9baced370ce98e741ee9a11d968699e2ddec040fb137345cab41686afe84e353",
     "ONE.md": "7c5d8eeb385e71c65e1ab6b1224ec43874e6dd3dd71c1d1b4362c20115001bd7",
-    "README.md": "a42c794f56697bde9eadbf613b074e752ce0d915296370af26345bdae2e83ad0",
+    "README.md": "283a4c225a383d1f1deae544e85845bdf2a29681a77bc37c1a2988226c331f06",
     "ZERO-THREE.md": "e9b5b368a1c1ee3f1adadb8718209121e2dad83adf8157715f322c8a277dc747",
     "alternating/ALTERNATING-DAVIES.md": "845dd190d656c789b4c5b7f1dcbc1277497172a48e0750bb8fcc9da9b48be713",
     "alternating/ALTERNATING-HOOKED.md": "1cae3ddef08668233bc629f4585804b586b82d6396912396bee22317189aed1a",
@@ -2390,7 +2521,7 @@
     "branching/literal.py": "be590bf159cf9b2014c4e8906bc22c3fa524f2cf06ea1f385a35f61515e5e45f",
     "branching/prove_two_sites.py": "139f8efcd425e802ea60a791e248d80829375ff0dd794d22e318fd72c1ccb9da",
     "branching/recipes.py": "d88d0dcd67cc7aba0b5e6e1b70a7e48fd7e72dd578943ebfcb20d51e301aaf1b",
-    "check.py": "77e21ab244d949a8ffaf1ac501158d32017cb403c5d03160c52281388f742dfd",
+    "check.py": "42747fba2ac6737792dfc0b6c38e78745c059cc57544586e415d089bac12857b",
     "check_one.py": "1f398ac2bf33e6e5778a21fef27a49589498a8721bd63ad93532edd247f4d45e",
     "check_zero_three.py": "40585affd83c184b938722088bcd9227359d2f3ef804fb760c15f9ae3a8c852c",
     "density/COMBINED-TWO.md": "60e59292ffbb713f630aaa89719bbc73bca40c4bf017fa612f5ad11a100ba5f3",
@@ -2400,7 +2531,7 @@
     "density/O-THREE-DENSITY.md": "d38e032153a17ab27662ce1ed4e4583fa00d5d3bc222216156927d56431c134a",
     "density/OKEEFE-TWO.md": "103efca9356afbf94ce2d07a2b86ea65f7c0773642cd4d05c5f7e53b9e900165",
     "density/ORDINARY-DENSITY-ONE.md": "4b424d7c762076115384f9c72e362c89817dac0c7c38615e783c4c72d5ab3bb6",
-    "density/README.md": "b3638695916b074f8367d5173c52ce17623de4cc5a360c61e9497326bf4e910c",
+    "density/README.md": "866fc4963f6d2a845d7c7da9cf1a9d28c87ae1f06f39f8e64893fc7fca4a8d9a",
     "density/SIX-NORMALS-TWO.md": "d38413a7bd46d48d1e00542ba1ed3eaab35a23619fc28b24a98977aac111befb",
     "density/density2.py": "19f359facc428d5f7df85df7b1f89c0b789eb227eef592102d1b3d509e0592ee",
     "density/density_one_two.py": "c7e3e0f34183cd9e85558fd87fead00d65b91e222b9b29d915ba9e77d5174318",
@@ -2481,22 +2612,29 @@
     "pure/ZERO.md": "5788859ff34341c5d12e9608eb96a867242e2f870cc6c6a15449da198cf6d384",
     "pure/check.py": "db064c8404e0d6170667d427731641dbbc0f9761be5950f3bcd4081e692cd56a",
     "small.json": "e7e13e40439203e81ddc63ff0583d06f62e865c6b48d283f66b3414ee8e1d6f9",
-    "flash631-nested-caterpillars.json": "9d0942c9cabec12ebe9e05e1682474091d1fee9885679fb0e1e05f4d0034a9a8",
+    "flash631-nested-caterpillars.json": "fe1ae0ec8d73b1b5f6ccde2be0c50fbea5d4fb88215a7993c3c26205995aad49",
     "density/DENSITY-ONE-THREE.md": "00cf787e69eb8a2e50270586474faf0b88dbaf9b6866ba2d558bacfd40947485",
     "density/density_one_three.py": "bdec26623c4938722c5a57db6bcc33388ab110bb649d7d2676f2940a6ebbee4d",
     "density/LINEAR-AND-DEGREE.md": "f7a121ed9d1aebfa58210c62c346b56bcbf4975557b2d81dca59655f91bafc5e",
     "density/ORDINARY-CRITICAL-REPAIR.md": "5dc3a9c1f3077999d77e616ef90be5302a57714b1d8bdfd7123e28a99b38e062",
     "density/ORDINARY-INDIVIDUAL.md": "6802e7d7599c4cb93a7afda43796b1b11509dc6980997ab3229cad4ddd3b0c74",
-    "density/degree-six/ORDINARY.md": "cda6ede0194913be68eccf26de8cbe7ca25437cd8c13ddf72eb0fa291a4be62d",
+    "density/degree-six/ORDINARY.md": "0822c857c84c0cefef79bee6a3e2084eee02fbc7185430a0869f7aa57fba1031",
     "density/degree-six/README.md": "83545e6f4292d299ae88e117d682c7da234bacbb95b4d85e188e99c0946e8580",
     "density/degree-six/Small.cs": "63019cdab7f0956c7386f9c5939e90b83e513f928dbc318ef45500483a34ce9e",
-    "density/degree-six/check_small.py": "80c52091ac7f7eca22ee171abd232d1af5e5dc51b1c58934db5c8aafbe19138c",
+    "density/degree-six/check_small.py": "d2c571dc51194918a26836dc749fba2ea5da65f4cbe96cb98c00a86de2e781d4",
     "density/degree-six/critical.py": "5b4d649715d8c27cc10036e3ba21fd7af04995207e7bb7a1dc46042ea75537f1",
-    "density/degree-six/ordinary_pairs.json": "81b18927bd632c3951fcef29e9e5725541bf6ce24379b6631b0b97236db8a431",
+    "density/degree-six/ordinary_pairs.json": "9aa23bd9a3cb958625e7ab9ca5801223e81be467e5afac368e9b7cdb2aeb122b",
     "density/degree-six/small_pairs.json": "203dcf5ecc130fddcc719f9112be220bdeaa47b3f770d872f7feeb0b3bec25e8",
     "density/ordinary_critical_repair.py": "9098758f1a643a105076ed42fdc997914acc6e6dbd4e41f6464ea84caa4075f2",
     "density/ordinary_individual.py": "3b8f216bbddf6f5faa9e93f11af6b2f2310111f219383338684f1852d8b95829",
-    "density/turned_middle_zero.py": "eb69ba28a8dc968dc9cfdea8a0c2a9ed2c5df8f22a063c66dd06f36608a5de9e"
+    "density/turned_middle_zero.py": "eb69ba28a8dc968dc9cfdea8a0c2a9ed2c5df8f22a063c66dd06f36608a5de9e",
+    "density/check_relocated_two.py": "9373051eaeeb046277a51ce5870d30acdc68ed3489684fb08b63e36f802fdbac",
+    "density/RELOCATED-ORDINARY.md": "3c6d8f738c0cb4a6c28c2f27426441412793e1e21ff0dd6e4860ee2362e062f7",
+    "density/RELOCATED-TWO.md": "f17d00972ff71aa3fd4c3bee788e563a4993bb8a069d1a41ed6faeb5fc875f00",
+    "density/relocated_two.py": "095b034e80c4d8990e1f83716aec879f4faa43992c3baec7e0349ce761c995c4",
+    "density/relocated_zero.py": "d31ea74d5424d67815f5a2e823865f8dd05e1502d72d81e2da2879e74bf44392",
+    "density/degree-six/GRAFT.md": "c0ec1374a3ee9f36b6a8a5d88b20034cc2c0683d617ec5ff017db228549ed998",
+    "density/degree-six/graft.py": "c11d358959c450ec39e9d2a4d2bbde504d1c6eceb4b92aba3c0829a52fc3996b"
   },
   "jointIntegerArithmetic": {
     "command": "python -I -B joints/prove_tail3.py",
@@ -3155,5 +3293,192 @@
       "tools/unsolved.py check": "Passed; 23 compiled Lean declarations with standard axioms. Written proof and finite certificate require human review.",
       "scripts/verify_submissions.py (explicit file)": "1 passed, 0 failed, 1 needs human review"
     }
+  },
+  "relocationReplays": {
+    "evidence": "Fresh complete Git-index replay on one logical processor.",
+    "ordinary": "Single-row relocation for multiples of twelve and its degree-six refinement.",
+    "near2": "Twelve- and thirteen-pendant relocation, both source tables and both joint rails.",
+    "matching": {
+      "elapsedSeconds": 102.515,
+      "result": [
+        "n=3 shapes=2 unmatched=0",
+        "n=7 shapes=9 unmatched=0",
+        "n=11 shapes=51 unmatched=0",
+        "n=15 shapes=322 unmatched=0",
+        "n=19 shapes=2135 unmatched=0",
+        "n=23 shapes=14445 unmatched=0",
+        "n=27 shapes=98514 unmatched=0",
+        "n=31 shapes=673933 unmatched=0",
+        "n=35 shapes=4615823 unmatched=0",
+        "n=39 shapes=31628466 unmatched=0",
+        "n=4 shapes=2 unmatched=0",
+        "n=8 shapes=12 unmatched=0",
+        "n=12 shapes=76 unmatched=0",
+        "n=16 shapes=504 unmatched=0",
+        "n=20 shapes=3410 unmatched=0",
+        "n=24 shapes=23256 unmatched=0",
+        "n=28 shapes=159094 unmatched=0",
+        "n=32 shapes=1089648 unmatched=0",
+        "n=36 shapes=7466468 unmatched=0",
+        "n=40 shapes=51170460 unmatched=0"
+      ]
+    },
+    "fullNear2": {
+      "elapsedSeconds": 178.563,
+      "result": {
+        "counts": {
+          "H-high / 12 / isolated / core rejection": 23,
+          "H-high / 12 / isolated / pass": 25,
+          "H-high / 13 / isolated / core rejection": 21,
+          "H-high / 13 / isolated / pass": 27,
+          "H-low / 12 / isolated / core rejection": 9,
+          "H-low / 12 / isolated / pass": 39,
+          "H-low / 13 / isolated / core rejection": 7,
+          "H-low / 13 / isolated / pass": 41,
+          "Hall / H-high / core rejection / deficient": 12,
+          "Hall / H-high / core rejection / feasible": 19,
+          "Hall / H-high / pass / feasible": 29,
+          "Hall / H-low / core rejection / deficient": 1,
+          "Hall / H-low / core rejection / feasible": 2,
+          "Hall / H-low / pass / feasible": 57,
+          "Hall / O-high / core rejection / deficient": 5,
+          "Hall / O-high / pass / feasible": 115,
+          "Hall / O-low / core rejection / deficient": 40,
+          "Hall / O-low / pass / feasible": 80,
+          "O-high / 12 / agree12 / pass": 48,
+          "O-high / 12 / isolated / core rejection": 8,
+          "O-high / 12 / isolated / pass": 40,
+          "O-high / 13 / agree13 / pass": 48,
+          "O-high / 13 / isolated / core rejection": 10,
+          "O-high / 13 / isolated / pass": 38,
+          "O-low / 12 / agree12 / pass": 48,
+          "O-low / 12 / isolated / core rejection": 29,
+          "O-low / 12 / isolated / pass": 19,
+          "O-low / 13 / agree13 / pass": 48,
+          "O-low / 13 / isolated / core rejection": 27,
+          "O-low / 13 / isolated / pass": 21,
+          "dispatch / 12 / agree12 / pass": 36,
+          "dispatch / 13 / agree13 / pass": 36,
+          "dispatch / 13 / isolated / pass": 36,
+          "reflection / H-high / False": 27,
+          "reflection / H-high / True": 25,
+          "reflection / H-low / False": 39,
+          "reflection / H-low / True": 41,
+          "reflection / O-high / False": 82,
+          "reflection / O-high / True": 92,
+          "reflection / O-low / False": 71,
+          "reflection / O-low / True": 65,
+          "switched early / H-low": 80,
+          "switched early / O-low": 136,
+          "switched late / H-high": 52,
+          "switched late / O-low": 136,
+          "two-stage switches / O-low": 136
+        },
+        "representatives": {
+          "12 / H-high": [
+            384,
+            399
+          ],
+          "12 / H-low": [
+            384,
+            355
+          ],
+          "12 / O-high": [
+            384,
+            355
+          ],
+          "12 / O-low": [
+            384,
+            399
+          ],
+          "13 / H-high": [
+            384,
+            400
+          ],
+          "13 / H-low": [
+            384,
+            353
+          ],
+          "13 / O-high": [
+            384,
+            353
+          ],
+          "13 / O-low": [
+            384,
+            400
+          ]
+        },
+        "both_rejected_control": {
+          "m": 4095,
+          "d": 13,
+          "direct": [
+            {
+              "branch": "O-low",
+              "status": "core rejection",
+              "anchor": 2033,
+              "first_reflected": false,
+              "hall": 2,
+              "blocked": [
+                2729
+              ],
+              "late_switches": 0,
+              "early_switches": 0
+            },
+            {
+              "branch": "H-low",
+              "status": "core rejection",
+              "anchor": 2033,
+              "first_reflected": false,
+              "hall": 0,
+              "blocked": [
+                2728
+              ],
+              "late_switches": 0,
+              "early_switches": 0
+            }
+          ],
+          "dispatch_branches": [
+            [
+              "O-low",
+              "core rejection"
+            ],
+            [
+              "H-low",
+              "core rejection"
+            ],
+            [
+              "O-high",
+              "pass"
+            ]
+          ],
+          "negative_controls": 2
+        }
+      }
+    },
+    "officialChecks": {
+      "tools/unsolved.py": {
+        "elapsedSeconds": 24.156,
+        "result": [
+          "[PASS] submissions/solutions/MATH-10213/flash631-nested-caterpillars.json (reduction)",
+          "   ! Lean proof compiled with exit 0, no sorry, standard axioms only (23 declarations)",
+          "   ~ needs human review: Lean proof has no lexical overlap with MATH-10213's catalog text (catalog lacks formal_statement): reviewer must verify the theorem matches the problem",
+          "   ~ needs human review: Lean proof: maintainer confirms the theorem statement faithfully formalizes MATH-10213 (a clean proof of a weaker statement is not a solution)",
+          "   ~ needs human review: reduction contributions are reviewed by a maintainer (schema + catalog checked automatically)"
+        ]
+      },
+      "scripts/verify_submissions.py": {
+        "elapsedSeconds": 26.547,
+        "result": [
+          "Submission verification (explicit files): 1 file(s)",
+          "[PASS] submissions/solutions/MATH-10213/flash631-nested-caterpillars.json (reduction)",
+          "   ~ needs human review: Lean proof has no lexical overlap with MATH-10213's catalog text (catalog lacks formal_statement): reviewer must verify the theorem matches the problem",
+          "   ~ needs human review: Lean proof: maintainer confirms the theorem statement faithfully formalizes MATH-10213 (a clean proof of a weaker statement is not a solution)",
+          "   ~ needs human review: reduction contributions are reviewed by a maintainer (schema + catalog checked automatically)",
+          "Summary: 1 passed, 0 failed, 1 need human review"
+        ]
+      }
+    },
+    "aggregateReplay": "An initial aggregate stopped on non-JSON output from degree-six/graft.py. That checker now emits JSON. The final complete 39-program run passed on the packaged Git-index bytes in 497.094 s.",
+    "scope": "Exponential error for unlabelled cut-path cacti in each residue. Every degree-six cut-path cactus is covered at odd orders and at multiples of four. The unrestricted density and finite-census theorems are written proofs with the accompanying checks."
   }
 }
