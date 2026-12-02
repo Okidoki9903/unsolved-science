@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20085",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-12-01",
+  "summary": "Spec audit of SOC-20085 (Mageed, non-stationary M/E_k/1 queue). The abstract's 'exact solution' rests on a constant ratio beta = lambda(t)/mu(t), while the title asks for the non-stationary problem. Lean proves the two differ for every k > 1: with a constant ratio every state variable is monotone in time (constant_ratio_monotone), yet there are continuous rates with utilization in (0,1) at all times and a non-monotone positive state variable that no constant ratio and no nonnegative service rate reproduces (exists_nonmonotone_stable). It also verifies the displayed inverse G_1 and the elementary separation of variables, so that neither is refiled as a solution. Not a solution claim. Limits: the full text of the source was not accessible to us; we used its abstract and the author's companion note (same model, equation (1.9)).",
+  "proof_file": "artifacts/unbowedgod-constant-ratio-psffa/ConstantRatio.lean",
+  "spec_issue": {
+    "loophole": "The statement is boilerplate and names no claim. (1) The abstract of the source replaces the non-stationary problem x' = -mu F(x) + lambda by the special class lambda = beta mu. This class is a time change of an autonomous equation, and it is strictly smaller than the titled problem: Lean shows that constant ratios give only monotone state variables, for every real beta and every mu >= 0, while for every k > 1 a bounded oscillating state variable with utilization in (0,1) exists. Any 'solution' using a constant ratio therefore does not answer the title. (2) For a constant ratio the answer is textbook separation of variables in the utilization r (x = PK(r)): Lean verifies the first integral -(1-c) log(beta-r) - c/(1-beta)^2 (log(beta-r) - log(1-r)) - c/((1-beta)(1-r)), with c = (k+1)/(2k). It could be filed as a solution although nothing in it is new. (3) 'Closed form' is undefined, and the state variable is underdetermined: every positive differentiable x is a state variable for suitable rates. (4) The equation is the fluid approximation of the queue, not the M/E_k/1 queue, whose time-dependent distribution has a separate literature. (5) Printed formulas of this series cannot be taken as ground truth: in the companion M/D/1 preprint (doi:10.20944/preprints202402.0548.v2) the numerical experiment with beta = 2 (outside its own condition rho < 1) prints A, B, C, D with sum 0.3846, while its equation (3.5) requires A+B+C+D = 2/beta = 1.",
+    "proposed_fix": "State the problem as: given k > 1, continuous mu > 0 and lambda >= 0 that are not proportional, and x(0) >= 0, for the equation x' = -mu(t) F(x) + lambda(t) with F as in (1.8) of doi:10.20944/preprints202401.2243.v1. Fix what counts, for example (a) a class of rates strictly larger than lambda = beta mu together with an explicit first integral in a named function class (elementary or Liouvillian), or a proof that none exists for a named explicit pair (lambda, mu), or (b) explicit two-sided bounds for x(t) valid for all continuous rates with stated sharpness. Exclude the constant ratio class, declare whether the fluid approximation or the actual queue is meant, and require a machine-checked derivative instead of a printed formula. The theorems in the attached file earn no solution credit."
+  },
+  "references": [
+    "https://doi.org/10.36227/techrxiv.170792669.99660736/v1",
+    "https://doi.org/10.20944/preprints202401.2243.v1",
+    "https://doi.org/10.20944/preprints202402.0548.v2"
+  ]
+}
