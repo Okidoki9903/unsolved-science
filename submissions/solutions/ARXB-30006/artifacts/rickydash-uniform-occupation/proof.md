@@ -103,3 +103,8 @@ Now \(d=o(k)\) and both harmonic denominators in the probability bounds are asym
 Run \(\texttt{python check\_bound.py}\) with Python 3.11 or later. It compares an exact rational recurrence to a weaker consequence of the bound using only rational arithmetic. Namely, \(r_1>1/2\) because \(\psi(-1/2)-\psi(1)=2-2\log2>0\) and \(\psi\) increases on \((-1,0)\). Replace \((k/n)^{r_1}\) by \(\sqrt{k/n}\). The script bounds \(\zeta(2)\) with a finite sum and the integral test, then checks the weakened inequality by squaring nonnegative terms. These finite checks supplement the contour argument.
 
 The script also checks the one-step lower bound and the summed geometric upper bound \(1/[dH_k(1-H_{d-1}/H_k)^2]\) wherever \(H_{d-1}<H_k\). These are finite consequences of the near-diagonal path calculation.
+
+
+## Application to the growth rule
+
+The difference between the two bud-extension probabilities is a linear combination of the size-two and size-three occupations. Its constant terms cancel and all its remaining residues have the same sign. This gives its sign at every finite size, strict complete monotonicity from four leaves onward, and the sharp decay constant. [Marked-shape proof and reproduction instructions](./growth.md)
