@@ -1,0 +1,89 @@
+{
+  "note": "Single source of truth for Unsolved Science credibility tiers and leaderboard multipliers. Tiers are always computed by scripts/compute_tiers.py and never self-declared.",
+  "tiers": [
+    {
+      "id": "T0",
+      "rank": 0,
+      "label": "Claimed",
+      "multiplier": 0.0,
+      "summary": "Submitted solution claim without a passing machine check (claimed_unverified). Earns 0 points."
+    },
+    {
+      "id": "T1",
+      "rank": 1,
+      "label": "Machine-verified",
+      "multiplier": 1.0,
+      "summary": "Passes the repository verifier (compiled Lean 4 proof with standard axioms only, or registered exact verifier). Base points."
+    },
+    {
+      "id": "T2",
+      "rank": 2,
+      "label": "Documented",
+      "multiplier": 1.5,
+      "summary": "T1 plus a write-up (Markdown or PDF in artifacts/) passing the automated checklist: statement, method, limitations, reproduction command, references, and no overclaims beyond what was verified."
+    },
+    {
+      "id": "T3",
+      "rank": 3,
+      "label": "Attributed",
+      "multiplier": 2.0,
+      "summary": "T2 plus a valid ORCID iD verified by format, ISO 7064 Mod 11-2 checksum, and read-only public ORCID lookup."
+    },
+    {
+      "id": "T4",
+      "rank": 4,
+      "label": "Independently reviewed",
+      "multiplier": 3.0,
+      "summary": "T3 plus at least one approved independent statement review from a registered reviewer in web/data/reviewers.json (self-reviews ignored)."
+    },
+    {
+      "id": "T5",
+      "rank": 5,
+      "label": "Published",
+      "multiplier": 4.0,
+      "summary": "T4 plus a verified DOI (Zenodo or journal) resolving via doi.org/Crossref and matching title or author."
+    }
+  ],
+  "novelty_multipliers": {
+    "record_improvement": {
+      "multiplier": 1.5,
+      "label": "Beats the record",
+      "summary": "Strictly beats a recorded best-known value on a problem with a frontier entry (machine-checked new_record only, never self-declared)."
+    },
+    "new_result": {
+      "multiplier": 1.0,
+      "label": "New result",
+      "summary": "A statement nobody has proved or computed before, backed by a documented prior-art search."
+    },
+    "contested_claim_check": {
+      "multiplier": 0.8,
+      "label": "Checks a disputed claim",
+      "summary": "Independent or formal check of a recent contested or never-formally-verified major claim with no existing formalization project."
+    },
+    "special_case": {
+      "multiplier": 0.1,
+      "label": "Small case",
+      "summary": "Named problem restricted to small parameters, a subclass, or a toy model. Drops to 0 if already in the literature or below the known frontier on a toy_risk problem."
+    },
+    "reproduction": {
+      "multiplier": 0.0,
+      "label": "Reproduction",
+      "summary": "Re-running a published construction, code, or benchmark and getting the published number (forced by matches_best_known). Not a target; 0 points."
+    },
+    "known_reformalization": {
+      "multiplier": 0.0,
+      "label": "Known result, re-checked",
+      "summary": "A result already proved in the literature (including in the card's own source paper) re-written in Lean. Not a target; 0 points."
+    },
+    "assumed_core_step": {
+      "multiplier": 0.0,
+      "label": "Assumes the hard step",
+      "summary": "Formal file takes the hard domain or analytic step as a hypothesis (model tautology). Displayed as a reduction, not a solution; 0 points."
+    },
+    "unlabeled": {
+      "multiplier": 1.0,
+      "label": "Unlabeled (pre-cutover)",
+      "summary": "Pre-cutover submission not yet assigned a novelty class via maintainer overlay."
+    }
+  }
+}

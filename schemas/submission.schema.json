@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://unsolvedscience.org/schemas/submission.schema.json",
-  "title": "Unsolved Science contribution (solution, milestone, spec audit, reduction, wet-lab prediction, lab confirmation)",
+  "title": "Unsolved Science contribution (solution, milestone, spec audit, reduction, wet-lab prediction, cell-response prediction, lab confirmation)",
   "description": "One file per contribution, stored at submissions/solutions/<PROBLEM-ID>/<github-handle>-<slug>.json. Dead ends use graveyard-entry.schema.json instead.",
   "type": "object",
   "additionalProperties": false,
@@ -9,16 +9,23 @@
   "properties": {
     "schema_version": {"const": "1.0", "description": "Submission format version."},
     "problem_id": {"type": "string", "pattern": "^[A-Z]{2,5}-[0-9]{4,6}$", "description": "Catalog id, e.g. CS-0001. Must exist in the catalog."},
-    "contribution_type": {"enum": ["solution", "milestone", "spec_audit", "reduction", "wet_lab_prediction", "lab_confirmation"], "description": "solution +500, milestone +150, lab_confirmation +150, wet_lab_prediction +80, spec_audit +50, reduction +40. Dead ends (+20) go to submissions/graveyard/. wet_lab_prediction and lab_confirmation never mark a problem formally solved."},
-    "github_handle": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}$", "description": "Public GitHub handle that receives credit. No real names or emails."},
+    "contribution_type": {"enum": ["solution", "milestone", "spec_audit", "reduction", "wet_lab_prediction", "cell_response_prediction", "lab_confirmation"], "description": "solution +500, milestone +150, lab_confirmation +150, wet_lab_prediction +80, spec_audit +50, reduction +40, cell_response_prediction +30. Dead ends (+20) go to submissions/graveyard/. wet_lab_prediction, cell_response_prediction and lab_confirmation never mark a problem formally solved."},
+    "github_handle": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}$", "description": "Public GitHub handle that receives credit. Must match the PR author (case-insensitive) for verified attribution. No real names or emails."},
+    "pr_author": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}$", "description": "Optional recorded GitHub login of the pull request author. Mismatch with github_handle marks the submission unattributed (0 points)."},
+    "attribution_verified": {"type": "boolean", "description": "Optional attribution audit flag. When false, the submission is listed as unattributed with 0 points."},
     "models_or_engines": {"type": "array", "minItems": 1, "maxItems": 10, "items": {"type": "string", "minLength": 1, "maxLength": 80}, "description": "AI models, solvers or engines used (e.g. 'gemini-3', 'lean4', 'SAT/flip-graph', 'human')."},
     "agent": {"type": "string", "maxLength": 80, "description": "Optional agent or harness name."},
+    "model": {"type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[^<>\\u0000-\\u001f\\u007f]+$", "description": "Optional, self-reported model that produced this work (free text, e.g. 'claude-opus-4.6', 'gpt-5', 'gemini-3-pro'). Used ONLY for the aggregated per-model benchmark at /benchmark/; never shown next to the submission, on /verified or on profiles. Plain text, max 80 characters, no HTML."},
+    "model_provider": {"type": "string", "minLength": 1, "maxLength": 60, "pattern": "^[^<>\\u0000-\\u001f\\u007f]+$", "description": "Optional provider of the self-reported model (e.g. 'anthropic', 'openai', 'google', 'local'). Same rules as model."},
     "summary": {"type": "string", "minLength": 20, "maxLength": 2000, "description": "Plain-language description of what was achieved."},
     "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "UTC date the submission was created (YYYY-MM-DD)."},
     "milestone_id": {"type": "string", "pattern": "^[A-Z]{2,5}-[0-9]{4,6}\\.M[0-9]+$", "description": "Required for milestones: id from web/data/milestones.json."},
     "payload": {"type": "object", "description": "Inline verifier input. For problems with a machine verifier this is exactly what the verifier receives."},
     "artifact_file": {"type": "string", "pattern": "^artifacts/[A-Za-z0-9._/-]+$", "description": "Path relative to this file's folder, inside artifacts/. A .json artifact is used as verifier input when no payload is given."},
     "proof_file": {"type": "string", "pattern": "^artifacts/[A-Za-z0-9._/-]+$", "description": "Formal proof or notebook (e.g. .lean, .v, .ipynb) relative to this file's folder, inside artifacts/. Reviewed by maintainers."},
+    "paper": {"type": "string", "pattern": "^artifacts/[A-Za-z0-9._/-]+\\.(?:md|markdown|pdf)$", "description": "Optional write-up (Markdown or PDF) inside artifacts/ used to compute T2 Documented tier (statement, method, limitations, reproduction command, references, no overclaims)."},
+    "orcid": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$", "description": "Optional contributor ORCID iD (e.g. 0000-0002-1825-0097) checked by ISO 7064 Mod 11-2 checksum and read-only ORCID API lookup for T3 Attributed tier."},
+    "doi": {"type": "string", "pattern": "^10\\.[0-9]{4,9}/[-._;()/:A-Za-z0-9]+$", "description": "Optional bare DOI (Zenodo or journal, e.g. 10.5281/zenodo.24686487) resolving via doi.org/Crossref for T5 Published tier."},
     "spec_issue": {
       "type": "object", "additionalProperties": false, "required": ["loophole", "proposed_fix"],
       "properties": {
@@ -41,7 +48,121 @@
       "properties": {
         "prediction": {"type": "string", "minLength": 30, "maxLength": 2000, "description": "Precise, quantitative or otherwise specific falsifiable claim."},
         "falsification_criterion": {"type": "string", "minLength": 30, "maxLength": 2000, "description": "The exact experimental outcome that would refute the prediction."},
-        "minimal_protocol": {"type": "string", "minLength": 30, "maxLength": 3000, "description": "Concise assay, cell line, model system, or public cohort test needed to check the prediction."}
+        "minimal_protocol": {"type": "string", "minLength": 30, "maxLength": 3000, "description": "Concise assay, cell line, model system, or public cohort test needed to check the prediction."},
+        "computational_support_ref": {"type": "string", "pattern": "^[A-Z]{2,5}-[0-9]{4,6}/[A-Za-z0-9._-]+$", "description": "Optional id (<PROBLEM-ID>/<file stem>) of a merged cell_response_prediction supporting this card (no double-counting as a second card)."}
+      }
+    },
+    "cell_response_prediction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "revision", "weights", "decoder_name", "decoder_rationale", "cell", "perturbation", "sampling", "command", "environment", "outputs", "honesty_label"],
+      "description": "Reproducible in-silico cellular perturbation prediction (e.g. google/cellgemma-e4b, Apache-2.0). Computational prediction, not a lab result, and not for clinical use. Never marks a problem formally solved.",
+      "properties": {
+        "model_id": {"type": "string", "minLength": 3, "maxLength": 120, "description": "Open model identifier (e.g. google/cellgemma-e4b)."},
+        "revision": {"type": "string", "minLength": 6, "maxLength": 80, "description": "Pinned Hugging Face git commit SHA or immutable tag (never 'main' or 'latest')."},
+        "license": {"type": "string", "minLength": 2, "maxLength": 60, "description": "Compatible open license (e.g. Apache-2.0 for google/cellgemma-e4b)."},
+        "weights": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "sha256"],
+            "properties": {
+              "path": {"type": "string", "minLength": 1, "maxLength": 200},
+              "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+            }
+          },
+          "description": "SHA-256 checksums of every model weight shard and decoder file used."
+        },
+        "decoder_name": {"type": "string", "minLength": 1, "maxLength": 60, "description": "Stage 2 ExpressionDecoder name (e.g. tahoe, k562, norman, parse) or 'none' for Stage 1 only."},
+        "decoder_rationale": {"type": "string", "minLength": 15, "maxLength": 1000, "description": "Why this decoder matches the assay, cell context, and normalization (decoders do not transfer across assays)."},
+        "cell": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["line_or_type", "source", "baseline_genes_file"],
+          "properties": {
+            "line_or_type": {"type": "string", "minLength": 2, "maxLength": 200},
+            "source": {"type": "string", "minLength": 3, "maxLength": 300},
+            "baseline_genes_file": {"type": "string", "pattern": "^artifacts/[A-Za-z0-9._/-]+$"}
+          }
+        },
+        "perturbation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": {"enum": ["small_molecule", "crispr", "cytokine", "clinical_treatment", "combinatorial"]},
+            "drug_name": {"type": "string", "minLength": 1, "maxLength": 200},
+            "drug_id": {"type": "string", "minLength": 1, "maxLength": 120},
+            "smiles": {"type": "string", "minLength": 1, "maxLength": 1000},
+            "dose": {"type": "string", "minLength": 1, "maxLength": 80},
+            "gene_symbol": {"type": "string", "minLength": 1, "maxLength": 40},
+            "kg_sentence_file": {"type": "string", "pattern": "^artifacts/[A-Za-z0-9._/-]+$"},
+            "kg_sentence_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "treatment_name": {"type": "string", "minLength": 2, "maxLength": 300},
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 10,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind"],
+                "properties": {
+                  "kind": {"enum": ["small_molecule", "crispr", "cytokine", "clinical_treatment"]},
+                  "drug_name": {"type": "string", "minLength": 1, "maxLength": 200},
+                  "drug_id": {"type": "string", "minLength": 1, "maxLength": 120},
+                  "smiles": {"type": "string", "minLength": 1, "maxLength": 1000},
+                  "dose": {"type": "string", "minLength": 1, "maxLength": 80},
+                  "gene_symbol": {"type": "string", "minLength": 1, "maxLength": 40},
+                  "kg_sentence_file": {"type": "string", "pattern": "^artifacts/[A-Za-z0-9._/-]+$"},
+                  "kg_sentence_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                  "treatment_name": {"type": "string", "minLength": 2, "maxLength": 300}
+                }
+              }
+            }
+          }
+        },
+        "sampling": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["do_sample", "temperature", "max_new_tokens", "seed"],
+          "properties": {
+            "do_sample": {"type": "boolean"},
+            "temperature": {"type": "number"},
+            "max_new_tokens": {"type": "integer"},
+            "seed": {"type": "integer"}
+          }
+        },
+        "command": {"type": "string", "minLength": 10, "maxLength": 1000},
+        "environment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["python_version", "requirements", "hardware", "dtype"],
+          "properties": {
+            "python_version": {"type": "string", "minLength": 3, "maxLength": 40},
+            "requirements": {"type": "string", "minLength": 3, "maxLength": 1000},
+            "container_image": {"type": "string", "pattern": "^[^\\s@]+@sha256:[0-9a-f]{64}$"},
+            "hardware": {"type": "string", "minLength": 2, "maxLength": 200},
+            "dtype": {"enum": ["bfloat16", "float16", "float32", "4bit", "8bit"]}
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["stage1_residual_genes_file", "stage1_residual_genes_sha256"],
+          "properties": {
+            "stage1_residual_genes_file": {"type": "string", "pattern": "^artifacts/[A-Za-z0-9._/-]+$"},
+            "stage1_residual_genes_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "stage2_expression_file": {"type": "string", "pattern": "^artifacts/[A-Za-z0-9._/-]+$"},
+            "stage2_expression_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          }
+        },
+        "honesty_label": {
+          "const": "Computational prediction, not a lab result, and not for clinical use."
+        }
       }
     },
     "lab_confirmation": {
@@ -65,6 +186,81 @@
     "supersedes": {"type": "string", "pattern": "^[A-Z]{2,5}-[0-9]{4,6}/[A-Za-z0-9._-]+$", "description": "Id (<PROBLEM-ID>/<file stem>) of a merged claim on the same target that this result improves on. Maintainer-reviewed against the verified metrics."},
     "replication_of": {"type": "string", "pattern": "^[A-Z]{2,5}-[0-9]{4,6}/[A-Za-z0-9._-]+$", "description": "Id of a merged claim that this submission independently replicates or verifies. Credited as a replication."},
     "acknowledges": {"type": "array", "maxItems": 50, "items": {"type": "string", "pattern": "^[A-Z]{2,5}-[0-9]{4,6}/[A-Za-z0-9._-]+$"}, "description": "Spec audits only: ids of earlier spec audits of the same problem you read; your audit must cover a different loophole."},
+    "triage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reason", "source"],
+      "description": "Reversible maintainer triage metadata (status relabeling without deleting data).",
+      "properties": {
+        "status": {"enum": ["dev_set_benchmark", "supporting_lemmas", "partial_progress", "formalized_known_result", "assumed_core_step", "claimed_unverified", "retracted"]},
+        "label": {"type": "string", "minLength": 3, "maxLength": 120},
+        "reason": {"type": "string", "minLength": 10, "maxLength": 1000},
+        "source": {"type": "string", "minLength": 3, "maxLength": 300}
+      }
+    },
+    "novelty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class", "searched"],
+      "description": "Declared novelty class and prior-art search record. Required for solution, milestone, and reduction submissions dated on or after the cutover date (see docs/novelty.md).",
+      "properties": {
+        "class": {
+          "enum": ["new_result", "record_improvement", "contested_claim_check", "special_case", "known_reformalization", "reproduction"],
+          "description": "Novelty class. record_improvement requires machine new_record; matches_best_known forces reproduction (0 points)."
+        },
+        "claim_delta": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 600,
+          "description": "One sentence stating what is new compared with the best prior work. Required for new_result, record_improvement, and contested_claim_check."
+        },
+        "prior_art": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source", "ref", "relation"],
+            "properties": {
+              "source": {"enum": ["mathlib", "afp", "formal_conjectures", "arxiv", "openalex", "semantic_scholar", "openrsi", "grokipedia", "wikipedia", "other"]},
+              "ref": {"type": "string", "minLength": 2, "maxLength": 300},
+              "relation": {"enum": ["same_result", "weaker", "stronger", "related", "none_found"]}
+            }
+          }
+        },
+        "searched": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {"type": "string", "minLength": 2, "maxLength": 60},
+          "description": "Prior-art sources searched before submitting (e.g. mathlib, afp, formal_conjectures, arxiv, openalex)."
+        },
+        "contested_claim": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ref", "why_contested"],
+          "description": "Required when class is contested_claim_check.",
+          "properties": {
+            "ref": {"type": "string", "minLength": 5, "maxLength": 300, "description": "DOI, arXiv ID, or URL of the claimed proof."},
+            "why_contested": {"type": "string", "minLength": 15, "maxLength": 600, "description": "Why the claim is contested or unverified and confirmation that no existing formalization project covers it."}
+          }
+        }
+      }
+    },
+    "impact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["what", "why_it_matters", "honest_size", "honest_size_reason", "if_scaled", "limits"],
+      "description": "Plain-language impact summary. Required for solution, milestone, reduction, and cell_response_prediction submissions dated on or after the cutover date.",
+      "properties": {
+        "what": {"type": "string", "minLength": 10, "maxLength": 280, "description": "Plain-language summary of what was found (no jargon, <= 280 chars)."},
+        "why_it_matters": {"type": "string", "minLength": 10, "maxLength": 400, "description": "Who or what this result helps (<= 400 chars)."},
+        "honest_size": {"enum": ["ant", "brick", "wall", "landmark"], "description": "Honest scale: ant (small new case/bound), brick (new reusable piece), wall (record or published question answered), landmark (widely known problem moved; requires T4+ expert confirmation before display)."},
+        "honest_size_reason": {"type": "string", "minLength": 8, "maxLength": 240, "description": "One-line justification for honest_size."},
+        "if_scaled": {"type": "string", "minLength": 10, "maxLength": 400, "description": "What repeating or extending this result could lead to, phrased as possibility rather than promise (<= 400 chars)."},
+        "limits": {"type": "string", "minLength": 10, "maxLength": 300, "description": "What this result does not show (<= 300 chars)."}
+      }
+    },
     "references": {"type": "array", "maxItems": 20, "items": {"type": "string", "pattern": "^https?://"}}
   },
   "allOf": [
@@ -78,6 +274,8 @@
      "then": {"required": ["reduction"]}},
     {"if": {"properties": {"contribution_type": {"const": "wet_lab_prediction"}}, "required": ["contribution_type"]},
      "then": {"required": ["prediction_card"]}},
+    {"if": {"properties": {"contribution_type": {"const": "cell_response_prediction"}}, "required": ["contribution_type"]},
+     "then": {"required": ["cell_response_prediction"]}},
     {"if": {"properties": {"contribution_type": {"const": "lab_confirmation"}}, "required": ["contribution_type"]},
      "then": {"required": ["lab_confirmation"]}}
   ]

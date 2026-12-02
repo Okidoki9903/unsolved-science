@@ -112,9 +112,129 @@ class StaticGate(unittest.TestCase):
             self.assertTrue(self.scan(f).ok, f)
 
     def test_bad_files_rejected_statically(self) -> None:
-        for name in ("Sorry", "Admit", "CustomAxiom", "NativeDecide", "ExitEarly", "FakeAuditLine"):
+        for name in (
+            "Sorry", "Admit", "CustomAxiom", "NativeDecide", "ExitEarly", "FakeAuditLine",
+            "RunCmd", "Eval", "Initialize", "BuiltinInitialize", "Macro", "Elab", "Syntax",
+            "Extern", "ImplementedBy", "Unsafe", "IOProcess", "IOFS", "OpenIO",
+            "SetOptionDisableCheck",
+            "Opaque", "VacuousHypothesis", "VacuousConclusion", "AuditTrivial",
+            "TautologySelf", "TautologyRefl", "FalseImplies",
+        ):
             r = self.scan(ROOT / f"formal/selftest/should_fail/{name}.lean")
             self.assertFalse(r.ok, name)
+
+    def test_rce_set_option_variants_rejected(self) -> None:
+        cases = [
+            "set_option debug.skipKernelTC true\ntheorem t : 1 + 1 = 2 := rfl\n",
+            "set_option warn.sorry false\ntheorem t : 1 + 1 = 2 := rfl\n",
+            "set_option sorryAsError false\ntheorem t : 1 + 1 = 2 := rfl\n",
+            "set_option Elab.async true\ntheorem t : 1 + 1 = 2 := rfl\n",
+            "set_option linter.all false\ntheorem t : 1 + 1 = 2 := rfl\n",
+            "open Lean IO\ntheorem t : 1 + 1 = 2 := rfl\n",
+            "open scoped IO.FS\ntheorem t : 1 + 1 = 2 := rfl\n",
+            "local macro \"x\" : tactic => `(tactic| rfl)\ntheorem t : 1 + 1 = 2 := rfl\n",
+        ]
+        tmp = ROOT / "formal" / "selftest" / "_tmp_rce_variant.lean"
+        try:
+            for src in cases:
+                tmp.write_text(src, encoding="utf-8")
+                r = self.scan(tmp)
+                self.assertFalse(r.ok, f"should reject: {src!r}")
+        finally:
+            tmp.unlink(missing_ok=True)
+
+    def test_benign_set_options_still_pass(self) -> None:
+        tmp = ROOT / "formal" / "selftest" / "_tmp_benign_opt.lean"
+        try:
+            tmp.write_text(
+                "set_option maxHeartbeats 400000 in\n"
+                "set_option maxRecDepth 2000 in\n"
+                "theorem t : 1 + 1 = 2 := rfl\n",
+                encoding="utf-8",
+            )
+            r = self.scan(tmp)
+            self.assertTrue(r.ok, r.errors)
+        finally:
+            tmp.unlink(missing_ok=True)
+
+    def test_audit_ap1_trivial_proof_rejected_end_to_end(self) -> None:
+        """Regression test for audit #4 / AP-1: `theorem audit_trivial : True := trivial` must fail."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            p = pathlib.Path(td) / "Trivial.lean"
+            p.write_text("theorem audit_trivial : True := trivial\n", encoding="utf-8")
+            res = sl.Result(path="submissions/solutions/MATH-10362/audit-trivial.json")
+            os.environ["UNSOLVED_LEAN_STATIC_ONLY"] = "1"
+            try:
+                sl._check_lean_proof(p, res, "MATH-10362", {"id": "MATH-10362", "title": "Riemann hypothesis"})
+            finally:
+                os.environ.pop("UNSOLVED_LEAN_STATIC_ONLY", None)
+            self.assertFalse(res.ok, "trivial True proof must be rejected")
+            self.assertTrue(any("vacuous" in e.lower() for e in res.errors), res.errors)
+
+    def test_empty_lean_file_without_theorems_rejected(self) -> None:
+        tmp = ROOT / "formal" / "selftest" / "_tmp_no_thm.lean"
+        try:
+            tmp.write_text("def helper (n : Nat) : Nat := n + 1\n", encoding="utf-8")
+            r = self.scan(tmp)
+            self.assertFalse(r.ok)
+            self.assertTrue(any("no `theorem` or `lemma`" in e for e in r.errors), r.errors)
+        finally:
+            tmp.unlink(missing_ok=True)
+
+    def test_catalog_objects_enforced_when_pinned(self) -> None:
+        import tempfile
+        prob = {
+            "id": "MATH-99999",
+            "title": "Riemann Zeta Non-Trivial Zeros",
+            "formal_statement": "theorem riemann_hypothesis : ∀ s : Complex, riemannZeta s = 0 → s.re = 1 / 2",
+        }
+        with tempfile.TemporaryDirectory() as td:
+            p = pathlib.Path(td) / "Unrelated.lean"
+            p.write_text("theorem unrelated (n : Nat) : n + 1 = 1 + n := Nat.add_comm n 1\n", encoding="utf-8")
+            res = sl.Result(path="submissions/solutions/MATH-99999/test-unrelated.json")
+            os.environ["UNSOLVED_LEAN_STATIC_ONLY"] = "1"
+            try:
+                sl._check_lean_proof(p, res, "MATH-99999", prob)
+            finally:
+                os.environ.pop("UNSOLVED_LEAN_STATIC_ONLY", None)
+            self.assertFalse(res.ok, "proof missing pinned catalog objects must fail")
+            self.assertTrue(any("riemannZeta" in e for e in res.errors), res.errors)
+
+    def test_all_existing_lean_files_pass_static_and_vacuity_gate(self) -> None:
+        bad = []
+        for f in lean_check.all_lean():
+            r = self.scan(f)
+            if not r.ok:
+                bad.append((r.path, r.errors))
+        self.assertEqual(bad, [], f"existing Lean files failed static/vacuity gate: {bad[:5]}")
+
+    def test_false_prop_type_ascription_in_proof_body_is_not_a_vacuous_hypothesis(self) -> None:
+        """FORM-20305 / Linz15 regression: `exact absurd (hN : (0 : I) = 1) zero_ne_one` is a use, not an assumption."""
+        import tempfile
+        src = (
+            "theorem mul_e_lt_one (hU : IsUninorm U e) (hS : IsTConorm S) (N : Nat) : mul S N e < 1 := by\n"
+            "  rcases Nat.eq_zero_or_pos N with rfl | h\n"
+            "  · exact absurd (hN : (0 : I) = 1) zero_ne_one\n"
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = pathlib.Path(td) / "Ascription.lean"
+            p.write_text(src, encoding="utf-8")
+            r = self.scan(p)
+        self.assertTrue(r.ok, r.errors)
+
+    def test_false_prop_binder_in_statement_is_still_vacuous(self) -> None:
+        import tempfile
+        src = (
+            "theorem bad (hN : (0 : Nat) = 1) (N : Nat) : N + 0 = N := by\n"
+            "  exact absurd hN (by omega) (by omega)\n"
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = pathlib.Path(td) / "BadBinder.lean"
+            p.write_text(src, encoding="utf-8")
+            r = self.scan(p)
+        self.assertFalse(r.ok)
+        self.assertTrue(any("vacuous hypothesis" in e for e in r.errors), r.errors)
 
     def test_comments_and_strings_ignored(self) -> None:
         code = lean_check.strip_comments_and_strings('-- sorry\n/- admit /- nested sorry -/ -/\ndef s := "sorry"\ntheorem h\' : True := trivial\n')
@@ -131,6 +251,46 @@ class StaticGate(unittest.TestCase):
             self.assertTrue(any("EvilPkg" in e for e in r.errors))
         finally:
             tmp.unlink(missing_ok=True)
+
+
+class SandboxAndKernelRecheck(unittest.TestCase):
+    def test_docker_sandbox_cmd_is_network_isolated_readonly_and_secret_free(self) -> None:
+        tc = pathlib.Path("/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0")
+        wd = pathlib.Path("/tmp/unsolved-lean-abc")
+        fd = pathlib.Path("/home/runner/work/unsolved-science/formal")
+        cmd = lean_check.build_docker_sandbox_cmd(
+            toolchain_dir=tc,
+            work_dir=wd,
+            lean_exe=str(tc / "bin" / "lean"),
+            lean_args=[f"--root={wd}", "-o", str(wd / "Submission.olean"), str(wd / "Submission.lean")],
+            lean_path="/home/runner/work/unsolved-science/formal/.lake/packages/mathlib/.lake/build/lib/lean",
+            formal_dir=fd,
+            uid_gid="1001:123",
+        )
+        self.assertEqual(cmd[:3], ["docker", "run", "--rm"])
+        self.assertIn("--network=none", cmd)
+        self.assertIn("--read-only", cmd)
+        self.assertIn("--cap-drop=ALL", cmd)
+        self.assertIn("--security-opt=no-new-privileges", cmd)
+        self.assertIn(f"{tc}:{tc}:ro", cmd)
+        self.assertIn(f"{fd}:{fd}:ro", cmd)
+        self.assertIn(f"{wd}:{wd}:rw", cmd)
+        joined = " ".join(cmd)
+        self.assertNotIn("GITHUB_TOKEN", joined)
+        self.assertNotIn("ACTIONS_RUNTIME_TOKEN", joined)
+
+    def test_clean_host_env_strips_ci_secrets(self) -> None:
+        old = os.environ.get("GITHUB_TOKEN")
+        os.environ["GITHUB_TOKEN"] = "ghs_secret_token"
+        try:
+            env = lean_check._clean_host_env("/tmp/lean")
+            self.assertNotIn("GITHUB_TOKEN", env)
+            self.assertEqual(env["LEAN_PATH"], "/tmp/lean")
+        finally:
+            if old is None:
+                os.environ.pop("GITHUB_TOKEN", None)
+            else:
+                os.environ["GITHUB_TOKEN"] = old
 
 
 class SubmissionPipeline(unittest.TestCase):
