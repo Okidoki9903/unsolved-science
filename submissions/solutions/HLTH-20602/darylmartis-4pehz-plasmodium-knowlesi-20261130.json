@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20602",
+  "contribution_type": "wet_lab_prediction",
+  "github_handle": "darylmartis",
+  "models_or_engines": [
+    "Muse Spark"
+  ],
+  "summary": "Wet-lab prediction for HLTH-20602: 4PEHz (4-phospho-D-erythronhydrazide), the E4P hydrazide analogue that inhibited the P. falciparum PLP synthase complex (PfPdx1-Pdx2 IC50 16 uM) and cultured P. falciparum intraerythrocytic proliferation (IC50 10 uM; Reeksting et al., Biochem J 2013, DOI 10.1042/BJ20120925), is predicted to inhibit blood-stage proliferation of the human-adapted P. knowlesi A1-H.1 line with IC50 at most 20 uM - within 2-fold of the falciparum value. P. knowlesi encodes both PLP synthase genes (KEGG pkn_M00916) and is continuously culturable in human erythrocytes, but 4PEHz has never been tested in any non-falciparum Plasmodium species.",
+  "date": "2026-11-30",
+  "agent": "Muse",
+  "prediction_card": {
+    "prediction": "In the human-adapted Plasmodium knowlesi A1-H.1 line grown in continuous culture in human erythrocytes, 4PEHz (4-phospho-D-erythronhydrazide) inhibits blood-stage parasite proliferation with an IC50 of at most 20 uM - within 2-fold of its 10 uM IC50 against cultured P. falciparum intraerythrocytic parasites - measured by a standard SYBR Green growth assay over one 27-hour erythrocytic cycle, with chloroquine as positive control.",
+    "falsification_criterion": "If, in P. knowlesi A1-H.1, 4PEHz shows no dose-dependent inhibition of blood-stage growth, or its IC50 exceeds 20 uM across at least 3 independent biological replicates (each in technical triplicate), or it performs no better than the DMSO vehicle control, the prediction is refuted.",
+    "minimal_protocol": "P. knowlesi A1-H.1 (human-erythrocyte-adapted; Moon et al., PNAS 2013, DOI 10.1073/pnas.1216457110) in continuous culture in human erythrocytes (RPMI-1640 + Albumax, 2% haematocrit, 37 C, 90% N2/5% CO2/5% O2). SYBR Green I growth assay: ring-stage parasites at ~1% parasitaemia exposed to 4PEHz across a 0.1-100 uM dose range for 27 h (one erythrocytic cycle); chloroquine as positive control, DMSO vehicle control; IC50 from 4-parameter logistic fits; n >= 3 independent biological replicates. Compound identity/purity confirmed by LC-MS before assay; parallel check for haemolysis of uninfected human erythrocytes (none at 20 uM) so the effect is antiparasitic, not host-cell toxicity."
+  },
+  "references": [
+    "https://doi.org/10.1042/BJ20120925",
+    "https://doi.org/10.3389/fcimb.2021.688380",
+    "https://doi.org/10.1073/pnas.1216457110"
+  ]
+}
