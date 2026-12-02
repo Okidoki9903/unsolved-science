@@ -75,7 +75,7 @@ For a reserved Z, let its width be \(W_Z=5m+1+2e\) for \(e=0,1\), and \(W_Z=5m\)
 
 Every successive pair of ordinary spine moves changes both endpoints. Therefore a rail label within the spine can be used by at most two consecutive rows. The O'Keefe Z splice meets H at \(m+1\) and F at \(m+2\), without adding any other contacts. The new end triangles meet the spine at the opening exterior and the final low tip respectively, and their root marks each start a disjoint rooted piece. Together the two end rows, retained spine rows, and all donated rows use every bank row exactly once. This proves the graph and edge claims. The same proof with either root unused still works for \(K\ge1\), including \(K=1\) with no regular donations in a reserve case.
 
-## How many labelings does one graph admit?
+## Counting inequivalent labelings on a fixed graph
 
 Fix the two pieces, their roots, a parent order, and the assignment of the two named children at each step (including the protected route for Z). Let \(R=K\) in Hilton's bank and in the O'Keefe splice case \(b=1\), and \(R=K-1\) in the reserve cases. If \(R_j\) regular blocks belong to end \(j\), then \(R_1+R_2=R\). All branches extend, so there are at least
 \[
