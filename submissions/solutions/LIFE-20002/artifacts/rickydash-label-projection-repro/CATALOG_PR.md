@@ -5,6 +5,23 @@
 - **Submission file:** `submissions/solutions/LIFE-20002/rickydash-label-projection-split-reproducibility.json`
 - **Models / engines used:** GPT-6 Astra Pro; existing Open Problems components executed with native Viash 0.9.7 and pinned Python dependencies.
 
+## 2026-12-02 follow-up: valid metric input pairs
+
+The same executed audit now covers the scoring boundary. The original accuracy/F1 components accept an empty pair and write accuracy/macro/weighted NaN values (micro F1 is zero). They also accept conflicting or missing prediction dataset/normalization metadata and equal duplicated cell-ID sequences. Ordinary unique-ID row reordering was already rejected and is acknowledged.
+
+The focused repair validates nonempty, unique, identically ordered cell IDs and present/matching provenance before encoding. It makes uniqueness/nonempty requirements explicit; previous duplicate-ID scores were not necessarily numerically wrong. No sorting, label recoding, formula change or method fitting change is introduced.
+
+- Two completed native campaigns: 62 component commands (32 zero, 30 intended nonzero), 11 setup commands and 48 scorer invocations each.
+- Both metric suites pass all three registered scripts; the new regression has 16 CLI cases per metric. A separate combined checkout with label-encoding PR #42 passes four scripts per metric.
+- Independent AI review reconstructs all 12 pairs and all 40 raw numeric/nonfinite values per campaign, including all 16 valid baseline values.
+- Valid Logistic Regression/KNN scores and all query cells are preserved. Fifty full-execution stable files match byte-for-byte; expression-bearing inputs stay outside Git and are regenerated.
+- Initial missing-requests test failures and a corrected reviewer expectation are preserved. Both scientific campaigns and reviewer processes have stopped successfully.
+- Manifest/submission checks are static packaging checks. Native execution is separate from task hosted/container CI and external human review.
+
+[Focused task draft #44](https://github.com/openproblems-bio/task_label_projection/pull/44) · [Executed evidence and independent verifier](https://github.com/RickyDash/unsolved-science/tree/a99b485a879190e5c8a5825a8589794993a193b6/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/metric_input_pairs) · [Declared confirmation protocol](https://github.com/RickyDash/unsolved-science/commit/309b5ab80c8df510f8ce74d4a1f226317fa459a4).
+
+This remains in existing #3416. Seed/batch repairs #41/#43 and the other continuation's encoding, PCA, macro-F1 and numeric-PCA work are preserved. The malformed pairs are constructed robustness inputs; no corruption of published benchmark results, biological generalization or performance improvement is claimed.
+
 ## 2026-12-02 follow-up: observed-batch validity
 
 The same split audit now includes a separately predeclared and independently reviewed repair for unused batch levels and invalid holdout sizes. On the official 600-cell resource, adding one unused category makes the original processor write 600 training / 0 query cells with exit 0. The repair retains the unmodified 419 / 181 partition. Zero/all holdouts and missing batch assignments now fail before output writes; valid categorical order is preserved and plain-string ordering is explicit.

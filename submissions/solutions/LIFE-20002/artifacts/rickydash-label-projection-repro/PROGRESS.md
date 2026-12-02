@@ -1,9 +1,19 @@
 # Latest continuation: metric input-pair validity
 
-Two scientific campaigns and independent review are complete; see
-[the current checkpoint](metric_input_pairs/PROGRESS.md). Published task commit
-fca2c2599c3754a64e7362594e2ad881e6ada024 and protocol 309b5ab80c8df510f8ce74d4a1f226317fa459a4
-anchor the work. Publication and exact-head CI checks are the remaining steps.
+Two scientific campaigns and independent review are complete. The focused repair
+is [task draft #44](https://github.com/openproblems-bio/task_label_projection/pull/44),
+commit fca2c2599c3754a64e7362594e2ad881e6ada024. Complete executed evidence is
+published at a99b485a879190e5c8a5825a8589794993a193b6, following protocol
+309b5ab80c8df510f8ce74d4a1f226317fa459a4. Existing catalog draft #3416 includes the
+updated description; final documentation follows the evidence in the same history.
+See [the current checkpoint](metric_input_pairs/PROGRESS.md) for exact branches,
+commands, results, and resume instructions.
+
+Task hosted Test run 46828027083 is action_required, with zero jobs started;
+the PR explicitly requires maintainer approval. Native execution is complete,
+while container CI and external human review remain outstanding. No scientific
+or reviewer process from this continuation remains running. Final catalog CI
+must be checked on the newly published head rather than the earlier 90524461.
 
 ---
 

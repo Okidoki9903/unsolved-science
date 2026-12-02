@@ -51,7 +51,7 @@ The LIFE-20002 evidence is maintained in existing catalog
 [#3416](https://github.com/Okidoki9903/unsolved-science/pull/3416), with
 [the protocol committed before confirmation](https://github.com/RickyDash/unsolved-science/commit/309b5ab80c8df510f8ce74d4a1f226317fa459a4).
 Full code, raw outputs, reports and exact commands are in the
-[metric input-pair bundle](https://github.com/RickyDash/unsolved-science/tree/codex/life20002-metric-pairs-20261202-0620/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/metric_input_pairs).
+[metric input-pair bundle](https://github.com/RickyDash/unsolved-science/tree/a99b485a879190e5c8a5825a8589794993a193b6/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/metric_input_pairs).
 This remains separate from processor fixes #41/#43 and label-encoding repair #42.
 
 ## Checklist before requesting a review
@@ -68,3 +68,5 @@ This remains separate from processor fixes #41/#43 and label-encoding repair #42
 
 Prepared by RickyDash with GPT-6 Astra Pro assistance; Open Problems authors and
 data contributors are credited in the evidence bundle. Draft for maintainer review.
+
+Hosted status: [Test run46828027083](https://github.com/openproblems-bio/task_label_projection/actions/runs/46828027083) is `action_required` with zero jobs started. Hosted container execution remains pending.

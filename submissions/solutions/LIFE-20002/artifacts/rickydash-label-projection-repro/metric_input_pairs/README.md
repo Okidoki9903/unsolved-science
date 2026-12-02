@@ -6,6 +6,7 @@ scores; prediction metadata can disagree with the solution without rejection;
 and repeated observation identifiers leave cell identity ambiguous.
 
 It extends [LIFE-20002 catalog draft #3416](https://github.com/Okidoki9903/unsolved-science/pull/3416).
+The focused upstream contribution is [draft PR #44](https://github.com/openproblems-bio/task_label_projection/pull/44).
 The independent task patch is published at
 [fca2c2599c3754a64e7362594e2ad881e6ada024](https://github.com/RickyDash/task_label_projection/commit/fca2c2599c3754a64e7362594e2ad881e6ada024).
 The [confirmation protocol](https://github.com/RickyDash/unsolved-science/commit/309b5ab80c8df510f8ce74d4a1f226317fa459a4)
@@ -185,7 +186,9 @@ viash test src/metrics/f1/config.vsh.yaml
 ```
 
 Docker and Nextflow were unavailable here. Native success does not establish
-container-workflow success. Hosted task CI and human review remain separate gates.
+container-workflow success. [Hosted Test run 46828027083](https://github.com/openproblems-bio/task_label_projection/actions/runs/46828027083)
+is `action_required`, with zero jobs started; the PR page explicitly requires
+maintainer approval. External human review also remains outstanding.
 
 ## Pinned sources and scope
 
