@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30046",
+  "contribution_type": "reduction",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "Codex and Python exact rational arithmetic"
+  ],
+  "summary": "Determine the non-Gaussian rescaled equilibrium as the paired transfer cutoffs coalesce, with explicit O(width) Wasserstein convergence and exact limiting kurtosis.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/shunyaekam-narrow-cutoff-equilibrium/method.md",
+  "reduction": {
+    "target": "The narrow-cutoff regime of the paired transfer C-model stationary wealth law in §V.B, at every fixed interior cutoff midpoint.",
+    "argument": "Write U=s+dZ, V=s−dZ with uniform centered Z and X=1+dY. The centered fixed-point transform is (1−s−dZ)Y1+(s−dZ)Y2−2Z, a strict W2 contraction. Coupling transforms at d and zero yields a W2 bound linear in d. At zero the distribution is a weighted uniform binary tree sum. The limiting fourth cumulant is −2/[15(1−(1−s)^4−s^4)], so the standardized fluctuations remain non-Gaussian even while the gamma fit tends to a normal limit on that scale. Direct rational moments verify the known finite-width shape and the new limit."
+  },
+  "references": [
+    "https://arxiv.org/abs/physics/0611245",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2027"
+  ]
+}
