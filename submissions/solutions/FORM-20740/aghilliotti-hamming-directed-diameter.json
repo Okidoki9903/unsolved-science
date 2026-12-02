@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20740",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": ["GPT-6.2 Sol (medium)", "Lean 4.36.0", "Mathlib"],
+  "agent": "Codex",
+  "summary": "Solves Protasov's Problem 7. In the Cartesian product of m complete graphs of order n, every orientation admits a directed geodesic of length min(m,n−1), and an explicit modular-color orientation admits no longer one.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/aghilliotti-hamming-directed-diameter/HammingDiameter.lean",
+  "references": [
+    "https://doi.org/10.15330/ms.45.2.115-117",
+    "https://matstud.org.ua/texts/2016/45_2/115-117.pdf",
+    "https://tomrocksmaths.com/wp-content/uploads/2019/07/eureka_65.pdf"
+  ],
+  "payload": {
+    "source_question": "Protasov, New chromatic numbers in open problems, Problem 7 on p. 117, with the directed geodesic definition on p. 115.",
+    "scope": "Exact directed geodesic diameter of every equally sized Cartesian clique product.",
+    "formal_scope": "HammingDiameter.problem_seven proves both universal existence and matching sharpness for all m and positive n. It uses shortest undirected walks to define geodesicity.",
+    "written_proof": "artifacts/aghilliotti-hamming-directed-diameter/SOLUTION.md"
+  }
+}
