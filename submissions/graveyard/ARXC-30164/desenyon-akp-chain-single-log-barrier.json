@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "github_handle": "desenyon",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "problem_id": "ARXC-30164",
+  "contribution_type": "dead_end",
+  "category": "theoretical_barrier",
+  "summary": "The AKP chain x0'=x0(x1-1), x1'=x1(x2-1), x2'=-x2 is globally asymptotically stable. It admits no radially unbounded Lyapunov function of the log-polynomial form P + sum c_i ln(1+s_i), the form of the paper's non-polynomial example. Its transient is doubly exponential, so any certificate must lie outside this class (an exponential-type V from a global linearizing change of coordinates does work; see follow-up PR). This gives a concrete, explicit open target for Lyapunov-function discovery.",
+  "approach": "Synthesize a global Lyapunov function V = P + sum_i c_i ln(1+s_i) (P, s_i >= 0 polynomials, c_i > 0) by SDP, with exact rational certificates, for the 3-variable AKP chain x0'=x0(x1-1), x1'=x1(x2-1), x2'=-x2. This is the class that certifies the 2-variable Ahmadi-Krstic-Parrilo system and its variants.",
+  "reason": "The chain is GAS: x2 = x2(0)e^-t -> 0, then x1 -> 0, then int(x1-1) -> -inf, and the linearization at 0 is -I. Start at x(0) = (1,1,K). Exactly, x2 = K e^-t, x1 = exp(-t + K(1-e^-t)) and ln x0(t) = int_0^t (x1-1). So ln x0(2) >= int_1^2 x1 - 2 >= exp(0.632K - 2) - 2. Take any radially unbounded V = P + sum c_i ln(1+s_i) with P, s_i >= 0 and c_i > 0. Then V <= max(1, max c_i)(P + sum s_i), so q = P + sum s_i is a radially unbounded polynomial, and q >= kappa|x|^alpha - C by the growth dichotomy for one-variable semialgebraic functions. Hence V >= min(1, min c_i) ln(1 + q/(m+1)) >= kappa' ln|x| - C'. Along the trajectory, dV/dt <= 0 forces kappa'(exp(0.632K-2) - 2) - C' <= V(x(2)) <= V(1,1,K) <= poly(K) + sum c_i ln(1+poly(K)) = poly(K). That is false for large K, so no such V exists, strict or not. Every longer AKP chain contains the 3-chain on an invariant subspace, so the barrier holds for all of them. Exact-formula values (artifact chain3_growth.py): ln x0(2) = 567 at K=10 and 1.6e6 at K=20, while ln|x(0)| is about 3. So a certificate must lie outside the single-log class, and outside the SOS form used for polynomial systems in arXiv:2410.08304. Such a certificate exists: V = |y|^2 with y2 = x2, y1 = x1 e^{x2}, y0 = x0 exp(x1 (e^{x2}-1)/x2) satisfies dV/dt = -2V exactly (follow-up PR).",
+  "references": [
+    "https://arxiv.org/abs/2410.08304"
+  ]
+}
