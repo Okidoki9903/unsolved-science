@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import base64
 import datetime as dt
+import http.client
 import json
 import os
 import pathlib
@@ -831,7 +832,10 @@ class GitHubClient:
                     req = urllib.request.Request(url, data=data, headers=headers, method=method)
                     continue
                 raise GitHubError(exc.code, exc.reason, payload) from exc
-            except urllib.error.URLError as exc:
+            except (urllib.error.URLError, http.client.RemoteDisconnected) as exc:
+                # An unanswered write may already have taken effect.
+                if isinstance(exc, http.client.RemoteDisconnected) and method != "GET":
+                    raise
                 last_error = exc
                 time.sleep(RETRY_SLEEP_SECONDS * (attempt + 1))
                 req = urllib.request.Request(url, data=data, headers=headers, method=method)
