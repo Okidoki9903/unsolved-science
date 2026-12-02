@@ -1,0 +1,551 @@
+{
+  "base revision": "9966486b2cd2427d854d6246967b5538784acb63",
+  "status": "passed",
+  "scope": {
+    "same center": "every s >= 1",
+    "both center patterns": "1 <= s <= 13 and s >= 135",
+    "order": "4*s-1"
+  },
+  "runtime": {
+    "cpu": "Intel Core i5-8300H at 2.30 GHz",
+    "logical processors used": 1,
+    "platform": "Windows, .NET Framework C#",
+    "python": "3.12.14",
+    "z3": "4.13.3",
+    "lean": "4.36.0",
+    "timings": "measured wall seconds, including interleaving on the same logical processor"
+  },
+  "native exact": {
+    "equal9 9": {
+      "s": 9,
+      "scope": "equal centers",
+      "half visits": 1179648,
+      "compatible pairs": 1011112,
+      "literal matches": 960995,
+      "repaired": 22,
+      "misses": 0,
+      "schedules": 340,
+      "seconds": 3.875
+    },
+    "small 1": {
+      "s": 1,
+      "scope": "all shapes",
+      "shapes": 2,
+      "misses": 0,
+      "schedules": 4,
+      "seconds": 0.125
+    },
+    "small 2": {
+      "s": 2,
+      "scope": "all shapes",
+      "shapes": 20,
+      "misses": 0,
+      "schedules": 24,
+      "seconds": 0.072
+    },
+    "small 3": {
+      "s": 3,
+      "scope": "all shapes",
+      "shapes": 272,
+      "misses": 0,
+      "schedules": 80,
+      "seconds": 0.074
+    },
+    "small 4": {
+      "s": 4,
+      "scope": "all shapes",
+      "shapes": 4160,
+      "misses": 0,
+      "schedules": 140,
+      "seconds": 0.11
+    },
+    "small 5": {
+      "s": 5,
+      "scope": "all shapes",
+      "shapes": 65792,
+      "misses": 0,
+      "schedules": 180,
+      "seconds": 0.407
+    },
+    "small 6": {
+      "s": 6,
+      "scope": "all shapes",
+      "shapes": 1049600,
+      "misses": 0,
+      "schedules": 220,
+      "seconds": 0.708
+    },
+    "small 7": {
+      "s": 7,
+      "scope": "all shapes",
+      "shapes": 16781312,
+      "misses": 0,
+      "schedules": 260,
+      "seconds": 10.956
+    },
+    "small 8": {
+      "s": 8,
+      "scope": "all shapes",
+      "shapes": 268451840,
+      "misses": 0,
+      "schedules": 300,
+      "seconds": 185.39
+    },
+    "opposite 9": {
+      "s": 9,
+      "scope": "opposite centers",
+      "half visits": 1179648,
+      "compatible pairs": 515758,
+      "literal matches": 461621,
+      "repaired": 0,
+      "misses": 0,
+      "schedules": 340,
+      "seconds": 2.23
+    },
+    "opposite 10": {
+      "s": 10,
+      "scope": "opposite centers",
+      "half visits": 5242880,
+      "compatible pairs": 3009172,
+      "literal matches": 2655946,
+      "repaired": 0,
+      "misses": 0,
+      "schedules": 381,
+      "seconds": 26.919
+    },
+    "opposite 11": {
+      "s": 11,
+      "scope": "opposite centers",
+      "half visits": 23068672,
+      "compatible pairs": 6305957,
+      "literal matches": 5214002,
+      "repaired": 3,
+      "misses": 0,
+      "schedules": 420,
+      "seconds": 73.554
+    },
+    "opposite 12": {
+      "s": 12,
+      "scope": "opposite centers",
+      "half visits": 100663296,
+      "compatible pairs": 25793789,
+      "literal matches": 21591427,
+      "repaired": 0,
+      "misses": 0,
+      "schedules": 460,
+      "seconds": 270.287
+    },
+    "opposite 13": {
+      "s": 13,
+      "scope": "opposite centers",
+      "half visits": 3561728,
+      "compatible pairs": 84917611,
+      "literal matches": 69077199,
+      "repaired": 0,
+      "misses": 0,
+      "schedules": 6380,
+      "seconds": 793.886
+    }
+  },
+  "native command totals": [
+    {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-O",
+        "native.py",
+        "equal9"
+      ],
+      "seconds": 4.376
+    },
+    {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-O",
+        "native.py",
+        "small"
+      ],
+      "seconds": 198.307
+    },
+    {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-O",
+        "native.py",
+        "opposite"
+      ],
+      "seconds": 1167.995
+    }
+  ],
+  "literal archive": {
+    "9 equal": 22,
+    "11 opposite": 3
+  },
+  "proof and graph controls": {
+    "finite equal": {
+      "seconds": 86.814,
+      "exit code": 0,
+      "output": [
+        {
+          "s": 10,
+          "result": "unsat",
+          "extras": 0,
+          "seconds": 1.018
+        },
+        {
+          "s": 11,
+          "result": "unsat",
+          "extras": 0,
+          "seconds": 1.495
+        },
+        {
+          "s": 12,
+          "result": "unsat",
+          "extras": 2,
+          "seconds": 8.604
+        },
+        {
+          "s": 13,
+          "result": "unsat",
+          "extras": 0,
+          "seconds": 3.279
+        },
+        {
+          "s": 14,
+          "result": "unsat",
+          "extras": 0,
+          "seconds": 3.911
+        },
+        {
+          "s": 15,
+          "result": "unsat",
+          "extras": 2,
+          "seconds": 22.44
+        },
+        {
+          "s": 16,
+          "result": "unsat",
+          "extras": 0,
+          "seconds": 5.618
+        }
+      ]
+    },
+    "unbounded extreme": {
+      "seconds": 11.418,
+      "exit code": 0,
+      "output": [
+        {
+          "errors": 1,
+          "extra": 0,
+          "result": "unsat",
+          "last frame": "direct",
+          "checkpoints": 47,
+          "refinements": 17,
+          "seconds": 0.817
+        },
+        {
+          "errors": 1,
+          "extra": 1,
+          "result": "unsat",
+          "last frame": "O",
+          "checkpoints": 17,
+          "refinements": 13,
+          "seconds": 0.236
+        },
+        {
+          "errors": 1,
+          "extra": 2,
+          "result": "unsat",
+          "last frame": "Bang",
+          "checkpoints": 23,
+          "refinements": 6,
+          "seconds": 0.433
+        },
+        {
+          "errors": 2,
+          "extra": 0,
+          "result": "unsat",
+          "last frame": "O",
+          "checkpoints": 17,
+          "refinements": 9,
+          "seconds": 0.246
+        },
+        {
+          "errors": 2,
+          "extra": 1,
+          "result": "unsat",
+          "last frame": "O",
+          "checkpoints": 17,
+          "refinements": 8,
+          "seconds": 0.242
+        },
+        {
+          "errors": 2,
+          "extra": 2,
+          "result": "unsat",
+          "last frame": "O",
+          "checkpoints": 17,
+          "refinements": 10,
+          "seconds": 0.249
+        },
+        {
+          "errors": 3,
+          "extra": 0,
+          "result": "unsat",
+          "last frame": "direct",
+          "checkpoints": 47,
+          "refinements": 12,
+          "seconds": 1.068
+        },
+        {
+          "errors": 3,
+          "extra": 1,
+          "result": "unsat",
+          "last frame": "direct",
+          "checkpoints": 47,
+          "refinements": 18,
+          "seconds": 0.859
+        },
+        {
+          "errors": 3,
+          "extra": 2,
+          "result": "unsat",
+          "last frame": "Bang",
+          "checkpoints": 23,
+          "refinements": 15,
+          "seconds": 0.442
+        },
+        {
+          "errors": 4,
+          "extra": 0,
+          "result": "unsat",
+          "last frame": "direct",
+          "checkpoints": 47,
+          "refinements": 12,
+          "seconds": 0.831
+        },
+        {
+          "errors": 4,
+          "extra": 1,
+          "result": "unsat",
+          "last frame": "Bang",
+          "checkpoints": 23,
+          "refinements": 17,
+          "seconds": 0.417
+        },
+        {
+          "errors": 4,
+          "extra": 2,
+          "result": "unsat",
+          "last frame": "Bang",
+          "checkpoints": 23,
+          "refinements": 13,
+          "seconds": 0.51
+        }
+      ]
+    },
+    "literal_controls.py": {
+      "seconds": 85.423,
+      "exit code": 0,
+      "output": [
+        "shifted O unbounded row inventory UNSAT",
+        "shifted Bang unbounded row inventory UNSAT",
+        "shifted neighbor unbounded row inventory UNSAT",
+        "direct O unbounded row inventory UNSAT",
+        "{'neighbor declined': 524, 'donation declined': 116, 'donation checked': 244, 'neighbor checked': 196, 'neighbor checks with actual switches': 158}"
+      ]
+    },
+    "direct.py": {
+      "seconds": 9.861,
+      "exit code": 0,
+      "output": [
+        "literal labeled graphs 54 choices {33: 22, 32: 25, 34: 1, 35: 1, 36: 1, 37: 1, 38: 1, 39: 1, 40: 1} switched late rows {'omission moves R': 53, 'initial L': 53, 'terminal': 108, 'regular': 1731, 'omission moves L': 1, 'initial R': 1}"
+      ]
+    },
+    "adaptive.py": {
+      "seconds": 15.774,
+      "exit code": 0,
+      "output": [
+        {
+          "records": 1468,
+          "s cutoff": 135,
+          "limiting record": [
+            [
+              1,
+              4,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              1
+            ]
+          ],
+          "literal graphs": 1468,
+          "late switches": {
+            "terminal": 2825,
+            "regular": 4206
+          },
+          "q choices": {
+            "4": 358,
+            "3": 303,
+            "2": 337,
+            "7": 37,
+            "6": 179,
+            "5": 254
+          }
+        }
+      ]
+    }
+  },
+  "indexed-source replay": [
+    {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-O",
+        "native.py"
+      ],
+      "seconds": 2.123,
+      "exit code": 0,
+      "output": [
+        "{\"literal turn certificates\": {\"9-1\": 22, \"11-0\": 3}}"
+      ]
+    },
+    {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-O",
+        "native.py",
+        "equal9"
+      ],
+      "seconds": 11.337,
+      "exit code": 0,
+      "output": [
+        "{\"literal turn certificates\": {\"9-1\": 22, \"11-0\": 3}}",
+        "{\"s\": 9, \"scope\": \"equal centers\", \"half visits\": 1179648, \"compatible pairs\": 1011112, \"literal matches\": 960995, \"repaired\": 22, \"misses\": 0, \"schedules\": 340, \"seconds\": 8.642}"
+      ]
+    },
+    {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-O",
+        "direct.py"
+      ],
+      "seconds": 6.484,
+      "exit code": 0,
+      "output": [
+        "literal labeled graphs 54 choices {33: 22, 32: 25, 34: 1, 35: 1, 36: 1, 37: 1, 38: 1, 39: 1, 40: 1} switched late rows {'omission moves R': 53, 'initial L': 53, 'terminal': 108, 'regular': 1731, 'omission moves L': 1, 'initial R': 1}"
+      ]
+    },
+    {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-O",
+        "adaptive.py"
+      ],
+      "seconds": 9.243,
+      "exit code": 0,
+      "output": [
+        "{\"records\": 1468, \"s cutoff\": 135, \"limiting record\": [[1, 4, 1, 1], [1, 4, 1, 1]], \"literal graphs\": 1468, \"late switches\": {\"terminal\": 2825, \"regular\": 4206}, \"q choices\": {\"4\": 358, \"3\": 303, \"2\": 337, \"7\": 37, \"6\": 179, \"5\": 254}}"
+      ]
+    },
+    {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-O",
+        "literal_controls.py",
+        "--skip-literal"
+      ],
+      "seconds": 3.195,
+      "exit code": 0,
+      "output": [
+        "shifted O unbounded row inventory UNSAT",
+        "shifted Bang unbounded row inventory UNSAT",
+        "shifted neighbor unbounded row inventory UNSAT",
+        "direct O unbounded row inventory UNSAT"
+      ]
+    },
+    {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-O",
+        "tools/lean_check.py",
+        "--require-compile",
+        "--require-kernel-recheck",
+        "SkolemSpectrum.lean"
+      ],
+      "seconds": 36.664,
+      "exit code": 0,
+      "output": [
+        "[PASS] SkolemSpectrum.lean",
+        "   - inert-export kernel recheck passed (leanchecker)",
+        "   - axiom audit passed on 72 declarations: only propext, Classical.choice, Quot.sound",
+        "1/1 Lean file(s) passed."
+      ]
+    },
+    {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-O",
+        "scripts/verify_submissions.py",
+        "--pr-author",
+        "flash631",
+        "submissions/solutions/MATH-10213/flash631-nested-caterpillars.json"
+      ],
+      "seconds": 28.973,
+      "exit code": 0,
+      "output": [
+        "Submission verification (explicit files): 1 file(s)",
+        "[PASS] submissions/solutions/MATH-10213/flash631-nested-caterpillars.json (reduction)",
+        "   ~ needs human review: Lean proof has no lexical overlap with MATH-10213's catalog text (catalog lacks formal_statement): reviewer must verify the theorem matches the problem",
+        "   ~ needs human review: Lean proof: maintainer confirms the theorem statement faithfully formalizes MATH-10213 (a clean proof of a weaker statement is not a solution)",
+        "   ~ needs human review: reduction contributions are reviewed by a maintainer (schema + catalog checked automatically)",
+        "Summary: 1 passed, 0 failed, 1 need human review"
+      ]
+    }
+  ],
+  "relative links checked": 132,
+  "sha256": {
+    "ADAPTIVE.md": "0dde057b9f4c7289c896b7a866ef8675e1c23b9448ae1b1e0e4dbcbd1bb70429",
+    "Bridge.cs": "645e05bbeae72cb436aa3bd5ad4d7a4bf3fba668a0cda6607667e65345cef5c2",
+    "DIRECT.md": "36f6fe1c645e98f79c52582202b4a3ba352637151f3a3c3cce5034f7dfa51108",
+    "EQUAL-17.md": "3a07a85c6e00ecd4dcf27c59f585030d43e8c7928fc57d85c56416208eaf7d75",
+    "EQUAL.md": "956f5b5f49a6d60d62e6bc0475f73b681b343eb0315cd86c6707d282aaade3b5",
+    "EXTREME.md": "7687aa6cac76113d576c688ecae581a757c7aa6fc1c04121a50b14d9e8330b82",
+    "FINITE.md": "ff596bddf45f2a2fa9850fdbf8d53e426e34cf1222fe9e4d516a99e453f37be3",
+    "FOUR-PIECES.md": "9beb4be8f6e74e4915529aaad9d5eab416b685e1fdd33cd122aea8192d84f60f",
+    "IMBALANCE.md": "68c65213118d0852a1fe4efb7ad5080278dce6829889d6b451b8da1da3d8c782",
+    "LAYOUTS.md": "9a8b24775f49d79e2c4f77d1e0a75e3bb626b02b2df4b3c88391b0e727ee2b8a",
+    "README.md": "b955ac37ae280dce592a523d41255c9baf933337cb1a6ae933df165fdf64f9db",
+    "SkolemSpectrum.lean": "694ab36455b276455ac1b6ae1b27ba7da083d1ce5ee6a739df73863e8c6fc1a6",
+    "Small.cs": "f1d008cc5f167b537cc778bbcea2b4f93210ec695fa2c240da06abd77d514ea7",
+    "adaptive.py": "2949f23b4f6d398de6076a12ff58cb95d23e928774118e6677afd50048d5b519",
+    "direct.py": "09af334b585535ac0399b1b52b498af96e83488e372d4ad4c30f7066e1c007ed",
+    "literal_controls.py": "330aeae272507437a5d8775895b44eb0f8942efbdbab204f89a1aef819aee8a4",
+    "native.py": "d439104035b2c0a6062d36d23d4f4ac02ac90fcbc2e0fd3c01f431ebf77ab5ce",
+    "pairings.json": "d053af0ea591eede70a0c0b89f2ce3007b981a1ddbe2922def36cb259f9d0be9",
+    "repairs.json": "f320db9de928d007ba5a3e9344f29f9fa221c388de7b6be932d2921cdc9466ff",
+    "symbolic.py": "9fb7f492076bc10a1da40eb1c0e4e84d98e0b0f55ec8f08567170bfac6056290"
+  }
+}
