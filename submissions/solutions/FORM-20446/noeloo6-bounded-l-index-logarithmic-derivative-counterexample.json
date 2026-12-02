@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20446",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Simultaneously refutes Problem 5 (Conjecture 2) and answers Problem 6 affirmatively in Skaskiv (2018, Mat. Stud. 49(1):109-112, doi:10.15330/ms.49.1.109-112) via an explicit Jacobi theta infinite product F(z) with simple Gaussian-integer zeros and a continuous two-level horizontal-strip weight L in class Q: proves 1/80 <= r_0 <= 1/4 < 4/5 = r_1, proves uniform bound |F'/(F*L)| <= P on nonempty C \\ G_{4/5}(F) and uniform zero-count bound n_z(1/(4*L(z)), F) <= 1, proves unboundedness outside G_{r_2}(F) with n(r_2) in (0,+inf) for every 0 < r_2 < r_0, and proves F has unbounded L-index via exact Leibniz expansion, all kernel-checked in Lean 4.36.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-bounded-l-index-logarithmic-derivative-counterexample/README.md",
+  "proof_file": "artifacts/noeloo6-bounded-l-index-logarithmic-derivative-counterexample/BoundedLIndexCounterexample.lean",
+  "paper": "artifacts/noeloo6-bounded-l-index-logarithmic-derivative-counterexample/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-20446/bounded-l-index-logarithmic-derivative-counterexample"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "openalex",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Simultaneously refutes Problem 5 (Conjecture 2) and answers Problem 6 affirmatively in Skaskiv (2018, Mat. Stud. 49(1):109-112) using an explicit Jacobi theta infinite product and two-level strip weight L in class Q, machine-checked in Lean 4.36.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "doi:10.15330/ms.49.1.109-112 (Skaskiv 2018, Problems 5 and 6)",
+        "relation": "stronger"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Constructs an explicit entire function and continuous positive weight L showing that a uniform logarithmic-derivative bound outside large zero discs does not imply bounded L-index.",
+    "why_it_matters": "Shows that the sharp radius threshold in Bandura and Skaskiv's criterion for bounded L-index cannot be dropped, guiding complex analysts studying entire functions and linear PDEs.",
+    "honest_size": "brick",
+    "honest_size_reason": "Settles two explicit open questions from Skaskiv (2018) with one concrete analytic counterexample fully verified in Lean 4.",
+    "if_scaled": "If extended to smooth weights or higher-dimensional directional index classes, similar quasi-periodic theta constructions could help test sharpness of other index criteria in several complex variables.",
+    "limits": "Addresses Problems 5 and 6 of Skaskiv (2018) in dimension n = 1 (which directly refutes the universal Conjecture 2 and lifts cylindrically to any n >= 1); other survey problems remain open."
+  }
+}
