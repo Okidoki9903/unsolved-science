@@ -1,13 +1,19 @@
 # Latest continuation: reproducible random-label controls
 
-The optional random-control seed patch is published at task revision
-461f02501f8f25c7430b9ceb1ebeef1539720428 on
-codex/random-control-seed-20261202-0825. Both native campaigns and independent
-numerical review are complete; no scientific or reviewer job remains running.
-Publication and exact-head CI verification are in progress. See
-[random_control/PROGRESS.md](random_control/PROGRESS.md) for identities, outputs
-and commands. This extends the same existing catalog draft #3416, preserving
-all earlier evidence and other contributors' branches.
+Completed evidence is published at
+[d334e0b719c2098caa285d8bb0b5acafd6359c64](https://github.com/RickyDash/unsolved-science/commit/d334e0b719c2098caa285d8bb0b5acafd6359c64).
+The focused optional-seed change is open [task draft #45](https://github.com/openproblems-bio/task_label_projection/pull/45),
+head 461f02501f8f25c7430b9ceb1ebeef1539720428. Both native campaigns and
+independent review are complete; no scientific, reviewer or upload job remains
+running. All 137 stable full-run files match. Task hosted run 46866436565 is
+action_required with zero jobs started; no container-CI pass is claimed.
+
+The nested/combined manifest and author-aware submission checks pass. Final
+catalog ref/description updates and exact-head CI verification follow this
+checkpoint; the existing draft #3416 body records their observed final state.
+See [random_control/PROGRESS.md](random_control/PROGRESS.md) for complete source
+identities, output locations, commands and resume instructions. Earlier evidence
+and other contributors' branches are preserved; no new catalog claim is opened.
 
 ---
 

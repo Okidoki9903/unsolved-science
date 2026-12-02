@@ -59,7 +59,7 @@ or scores. With every required input present, the original native executable
 An initial expectation of rejection was corrected before execution. No
 entropy-run inequality test or favorable-score selection is used.
 
-- [Executed evidence, exact commands, pinned dependencies, raw outputs and independent AI review](https://github.com/RickyDash/unsolved-science/tree/codex/life20002-random-control-20261202-0825/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control)
+- [Executed evidence, exact commands, pinned dependencies, raw outputs and independent AI review](https://github.com/RickyDash/unsolved-science/tree/d334e0b719c2098caa285d8bb0b5acafd6359c64/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control)
 - [Declared protocol](https://github.com/RickyDash/unsolved-science/commit/7b8570f6d8559305063bd9e9148d4f9b60b034c6)
 - [Pre-campaign correction](https://github.com/RickyDash/unsolved-science/commit/144af0a49b7a6847b666de3a8d769fb5f8b1ed36)
 - [Existing LIFE-20002 catalog draft](https://github.com/Okidoki9903/unsolved-science/pull/3416)

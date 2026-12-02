@@ -1,9 +1,9 @@
 # Random-control continuation checkpoint
 
 2026-12-02, Asia/Singapore. Both scientific campaigns and independent verification
-have completed successfully. Publication is in progress; no scientific or
-reviewer process remains running. A separate authorized upload is publishing
-content-addressed Git blobs only. No paid compute or automation was created.
+have completed successfully. All raw evidence is published and the focused task draft is open. No scientific,
+reviewer or upload process remains running. Final catalog description/ref/CI
+checks follow this documentation commit. No paid compute or automation was created.
 
 ## Exact identities
 
@@ -15,6 +15,10 @@ content-addressed Git blobs only. No paid compute or automation was created.
 - Published protocol: 7b8570f6d8559305063bd9e9148d4f9b60b034c6
 - Published pre-campaign amendment: 144af0a49b7a6847b666de3a8d769fb5f8b1ed36
 - Local pre-execution runner: 86511aed; completed primary outputs: ef33ab39
+- Published complete evidence: d334e0b719c2098caa285d8bb0b5acafd6359c64
+- Equivalent reviewed local commit: 5884b9716a0c5a2ee69dfc1c973571b3c8c180af
+- Evidence tree: 72e118f1f7c53fd34b52502ec9486c2a831552f9
+- Focused task draft: https://github.com/openproblems-bio/task_label_projection/pull/45
 - Task worktree: /workspace/scratch/04ec67b05786/task_random_control
 - Task branch: codex/random-control-seed-20261202-0825
 - Task base: f37b6048a071ee81280b05e4b5c582903fa6287b
@@ -54,21 +58,41 @@ run1/run2 verification logs. Both independent audits passed. This is native
 Viash execution with two direct-Python original-script references, not Docker,
 Nextflow or R execution. The same 31-package environment was reused.
 
-## Next action and exact continuation
+## Publication, gates and exact continuation
 
-Finish static nested/parent manifest and submission checks; commit the bundle;
-upload the exact Git tree; open the focused task draft from the already-published
-task branch. Update existing catalog draft #3416 through a guarded non-forced
-fast-forward after rechecking its head. Check CI on that exact final head.
-Catalog PR edits may require the already authenticated browser because its
-connector metadata write returns 403; Git object and task-PR access work.
+Task draft #45 is open and unmerged at the published task revision above.
+Native execution and independent review are complete. Hosted Test run
+46866436565 is action_required with zero jobs started; it has not executed the
+container tests. External human review remains outstanding.
 
-To inspect current local progress without restarting completed experiments:
+Both the nested manifest (625 hashed files) and combined manifest (1268 hashed
+files) pass static sci_check validation. unsolved.py check and
+verify_submissions.py --base 3924a870f2e90afc335a10e943d37cfaca94fcdc --pr-author RickyDash
+pass for the one existing spec_audit; manual scientific review remains required.
+The complete evidence was uploaded through content-addressed Git objects. Its
+published tree equals the reviewed local tree. No code/result changed after
+execution. The README handoff review corrected the license/provenance link,
+Linux requirement and whole-workflow determinism wording.
 
-    git -C /workspace/scratch/04ec67b05786/catalog_random_control status --short
-    git -C /workspace/scratch/04ec67b05786/catalog_random_control log -6 --oneline
-    python tools/sci_check.py submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control/repro.json --json
+The last publication step is to guarded-fast-forward the named catalog delivery
+branch from 6468f74f4c4bd9a70b4f946a323b0f185305a30f to the final documentation
+commit, update existing draft #3416 and check both catalog workflows on that
+exact head. The draft body records the final delivery SHA and check links once
+observed; do not infer CI success from an earlier commit. Catalog PR metadata
+writes may need the already signed-in browser because the connector returns 403;
+Git object and task-PR access work. No new catalog claim is created.
+
+To resolve current durable remote state without restarting experiments:
+
+    git ls-remote https://github.com/RickyDash/unsolved-science.git refs/heads/codex/life20002-random-control-20261202-0825 refs/heads/codex/life20002-split-repro-20261201-04ec67
+    git ls-remote https://github.com/RickyDash/task_label_projection.git refs/heads/codex/random-control-seed-20261202-0825
+
+Then inspect https://github.com/Okidoki9903/unsolved-science/pull/3416 and
+https://github.com/openproblems-bio/task_label_projection/pull/45 for actual
+head/check/review status. Preserve concurrent edits and never force-push.
 
 For an intentional future rerun, follow README.md and select fresh work
-directories. The runner refuses overwrite. No scientific job is still running.
-No maintainer approval, hosted CI success or human review is implied.
+directories. The runner refuses overwrite. The next scientific decision belongs
+to maintainers reviewing the focused patch; broader resource testing may follow
+that review. No scientific job is still running, no paid compute is used, and
+no maintainer approval or human review is implied.

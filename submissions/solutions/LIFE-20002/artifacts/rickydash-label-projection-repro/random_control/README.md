@@ -7,6 +7,8 @@ It preserves the default unseeded behavior and the training-frequency sampling
 distribution. It introduces no classifier, split change, preprocessing change,
 biological-performance threshold or replacement benchmark.
 
+The [completed evidence commit](https://github.com/RickyDash/unsolved-science/commit/d334e0b719c2098caa285d8bb0b5acafd6359c64) preserves both campaigns and the independent review.
+
 Two complete native Viash campaigns and separate AI review have finished.
 Every declared seeded prediction, raw score and reconstructed scaled value
 passes independent verification. The contribution extends existing catalog
@@ -33,7 +35,7 @@ legacy choice algorithm, training-label frequencies, metadata and ordered cell
 IDs are preserved. The four-file task patch contains the configuration/help,
 this implementation, a registered regression and a changelog entry.
 
-Published task revision:
+Published [focused task draft #45](https://github.com/openproblems-bio/task_label_projection/pull/45), with task revision:
 [`461f02501f8f25c7430b9ceb1ebeef1539720428`](https://github.com/RickyDash/task_label_projection/commit/461f02501f8f25c7430b9ceb1ebeef1539720428),
 branch `codex/random-control-seed-20261202-0825`.
 The equivalent local revision is `8e88c4a98cb1a982594bb30e2c32506abe60eade`;
@@ -272,8 +274,7 @@ python tools/unsolved.py check submissions/solutions/LIFE-20002/rickydash-label-
 
 Static manifest/submission checks establish hashes and schema integrity, not
 scientific performance. Native execution was successful; Docker, Nextflow and
-R report execution were not performed. Hosted task CI and maintainer review
-are separate from these completed local runs.
+R report execution were not performed. Hosted task Test run [46866436565](https://github.com/openproblems-bio/task_label_projection/actions/runs/46866436565) is `action_required` with zero jobs started. Hosted CI and maintainer review remain separate from these completed local runs.
 
 ## Evidence, attribution and limits
 

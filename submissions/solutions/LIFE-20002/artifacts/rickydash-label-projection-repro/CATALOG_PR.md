@@ -5,6 +5,21 @@
 - **Submission file:** `submissions/solutions/LIFE-20002/rickydash-label-projection-split-reproducibility.json`
 - **Models / engines used:** GPT-6 Astra Pro; existing Open Problems components executed with native Viash 0.9.7 and pinned Python dependencies.
 
+## 2026-12-02 follow-up: reproducible random-label controls
+
+The existing random-label control uses a separate global NumPy stream and has no seed option. The focused [task draft #45](https://github.com/openproblems-bio/task_label_projection/pull/45) adds an optional uint32-range seed, including zero, with an isolated legacy RandomState. Omission preserves incoming global-stream behavior; training frequencies, sampling, output schema and cell ordering stay unchanged. This is an opt-in extension, not a claim that stochastic controls are inherently erroneous or that one seed guarantees whole-workflow determinism.
+
+- Two completed native Viash 0.9.7 campaigns, each with 134 component-related commands, eleven setup commands and 76 scorer calls yielding 152 raw values. Two recorded calls are explicitly direct-Python original-script references.
+- The new regression covers six controlled full-script and eight native CLI cases. Candidate tests pass all three registered scripts; unchanged random/majority/true controls each pass both existing scripts.
+- The declared 32 seeds (0–31) are repeated in the second campaign, not treated as 64 samples. Independent AI review reconstructs every draw, all raw values, exact conditional chance moments and all 256 scaled entries per campaign. All 137 stable full-run files match byte-for-byte; 132 small outputs are published.
+- On the unchanged 344/256 seed-123 split, random accuracy averages 0.05749512 (SD 0.01382793), versus analytical expectation 0.06113735. Raw Logistic Regression accuracy stays 0.47265625, while reconstructed control-scaled accuracy ranges 0.42796610–0.45344130. Macro-F1 scaling stays constant because majority sets its lower bound. The shared affine scaling preserves metric order; R reporting/Nextflow was not executed.
+- The original CLI warns about an undefined --seed and succeeds with an unseeded output. A published pre-campaign amendment corrects the initial rejection expectation; those diagnostic outputs are retained but not scored.
+- The scoped truth-rotation check preserves marginals, so it is supplemented by source/read-call checks and is not a universal leakage proof. No biological confidence interval, new-study claim, classifier tuning or accuracy-improvement claim is made.
+
+[Complete executed evidence and independent verifier](https://github.com/RickyDash/unsolved-science/tree/d334e0b719c2098caa285d8bb0b5acafd6359c64/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control) · [Published protocol](https://github.com/RickyDash/unsolved-science/commit/7b8570f6d8559305063bd9e9148d4f9b60b034c6) · [Pre-campaign correction](https://github.com/RickyDash/unsolved-science/commit/144af0a49b7a6847b666de3a8d769fb5f8b1ed36).
+
+All scientific, reviewer and upload jobs have finished. Nested/combined manifest, submission and PR-author checks pass; these are static packaging checks. Task hosted [Test run 46866436565](https://github.com/openproblems-bio/task_label_projection/actions/runs/46866436565) is action_required with zero jobs started. Native success is distinct from hosted/container CI and external human review. This extends existing #3416; the separate encoding, PCA, donor-overlap and plate-layout work is preserved.
+
 ## 2026-12-02 follow-up: valid metric input pairs
 
 The same executed audit now covers the scoring boundary. The original accuracy/F1 components accept an empty pair and write accuracy/macro/weighted NaN values (micro F1 is zero). They also accept conflicting or missing prediction dataset/normalization metadata and equal duplicated cell-ID sequences. Ordinary unique-ID row reordering was already rejected and is acknowledged.
