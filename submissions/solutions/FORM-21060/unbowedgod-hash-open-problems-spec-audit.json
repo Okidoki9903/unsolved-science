@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21060",
+  "contribution_type": "spec_audit",
+  "models_or_engines": ["claude-opus-5-5", "Lean 4.36.0", "Mathlib v4.36.0"],
+  "summary": "Full-text audit: the source of FORM-21060 is a one-page conference abstract (Smith and Mills, Proc. West Virginia Acad. Sci. 95(2), 2023) on a student reading project. It contains no definition, theorem or formal question; it only ends with 'open problems in hash function security include collision resistance, preimage resistance, and resistant to length extension attacks'. Lean shows that these names do not determine a question: a fixed compressing function always has a constant collision attacker; an inverter of a compressing function yields collisions on all but at most |Y| of the inputs on which it succeeds; 'preserving preimage resistance' is met by hashing only the first block, with no loss and with collisions for every key; the length extension identity holds for every compression function, and the name covers two inequivalent requirements. No open problem is claimed as solved.",
+  "spec_issue": {
+    "loophole": "The catalog statement points to a source that asks nothing precise, so a degenerate theorem could be filed as a solution. (1) Collision resistance of an unkeyed function is false for every compressing function (keyless_collision), and quantifying attackers after the key is false as well (keyed_table), so without a keyed family and a cost bound the property is vacuous. (2) Preimage resistance is not a separate target for compressing functions: an inverter that succeeds on s inputs returns a collision on at least s - |Y| of them (inverter_gives_collisions). (3) The survey of Andreeva, Mennink and Preneel (the likely 'recent paper' of the abstract, which does not name it) lists as open whether a domain extender can preserve preimage security alone in the standard model. As worded, 'hash the first block and ignore the rest' answers it: the attack counts agree exactly (truncate_preserves) although it collides for every key (truncate_collides). If the output may be longer, collision and preimage resistance are preserved together by pairing (pair_collision, pair_preserves). (4) For iterated hashing, H(M || S) is computable from H(M) for every compression function (extension_attack), and 'length extension resistance' has two readings that a constant finalization separates (constant_final, constant_predictable).",
+    "proposed_fix": "Point the catalog entry to a precise question. Suggested statement: a keyed compression function is F : K × {0,1}^(n+b) → {0,1}^n; a domain extender is a black-box oracle procedure H^F : K' × {0,1}^* → {0,1}^n with the same output length n for every F, with H^F(k, ·) depending on all message blocks. For a fixed number of calls, does some H have black-box reductions that turn an attacker of advantage ε against H^F in each of the three games Coll, Sec and Pre (uniform key, uniform message of length λ) into an attacker of advantage at least ε/poly(λ) with poly(λ) overhead against F in the same game, for every F? A negative answer must exhibit an oracle relative to which some F is secure and H^F is not. Require that H preserves Coll whenever it is claimed to preserve Pre; this excludes truncation, and the fixed output length excludes pairing. For length extension, state the game: given H^F(k, M) for a secret M of known length, produce S and H^F(k, M || pad || S)."
+  },
+  "proof_file": "artifacts/unbowedgod-hash-open-problems-spec-audit/HashAudit.lean",
+  "references": [
+    "https://doi.org/10.55632/pwvas.v95i2.993",
+    "https://www.pwvas.org/index.php/pwvas/article/view/993",
+    "https://www.cs.ru.nl/~bmennink/pubs/15dcc.pdf"
+  ],
+  "payload": {
+    "theorems": [
+      "HashAudit.keyless_collision",
+      "HashAudit.keyed_table",
+      "HashAudit.inverter_gives_collisions",
+      "HashAudit.truncate_preserves",
+      "HashAudit.truncate_collides",
+      "HashAudit.pair_collision",
+      "HashAudit.pair_preserves",
+      "HashAudit.extension_attack",
+      "HashAudit.constant_final",
+      "HashAudit.constant_predictable"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-21060/artifacts/unbowedgod-hash-open-problems-spec-audit/HashAudit.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
