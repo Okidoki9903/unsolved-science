@@ -277,6 +277,25 @@ MixMHC2pred 2.1-beta1 said best 18.6 / 27.1; NetMHCIIpan 4.3k is even more negat
 
 **Interpretation, as stated in the audit notes:** EL rank estimates presentation likelihood, not measured affinity; a high percentile is not a refutation of the tetramer result. A weak or non-binding EL rank does not remove an epitope from the IgE-overlap HOLD — all 23 epitopes still intersect documented IgE intervals (revision 13), and no candidate advances. **Advancement shortlist remains ZERO on both sides. Qualified APL candidates: 0.**
 
+## Register-resolved MHC-II scoring survey — 2 December 2026 (revision 15)
+
+**HOLD remains in force.** No data files were received with this survey — the methods findings below are recorded from a research partner's survey (Dot-reported) except where marked Smaug-verified; there is nothing to attach.
+
+**Verdict (Dot-reported):** a runnable per-register scorer exists, but no verified tool supplies calibrated, NetMHCIIpan-comparable percentiles for all 12 registers of an intact 20-mer. The twofold percentile test therefore stays unknown for all 26 pairs.
+
+**Five-method table (Dot-reported):**
+- MixMHC2pred 2.1 — pan-allelic for all eight alleles (web service and local executable); returns one presentation percentile and one selected core per peptide–allele pair. Its raw/PWM outputs are still per peptide–allele, not per offset, and its percentiles use its own reference — they cannot substitute for DTU's.
+- NNAlign 2.0 / NNAlign_MA — NNAlign is a train-or-upload framework; NNAlign_MA is a training method, not a separate runner for per-register percentiles. The deployed pan-allelic implementation is NetMHCIIpan, which gives a single EL rank per pair.
+- IEDB MHC-II — one row per peptide–allele prediction; consensus may show different methods' chosen cores, not 12 ranked registers; binding-affinity and consensus ranks are not EL ranks.
+- TFold / seqnn — local research code; accepts 20-mers and both HLA chain sequences, so all eight alleles are addressable in principle; returns an array of predicted log-Kd values, one per register, using each core and its flanking lengths; supplies no register percentiles. Dot checked the code, not a live run.
+- MultiRTA — register-level energy estimates feeding a whole-peptide affinity model; 7 of 8 alleles appear in its reported panel (DRB1*10:01 coverage not verified); no working server verified.
+
+**TFold / seqnn — Smaug-verified:** Mikhaylov & Levine, "Accurate modeling of peptide-MHC structures with AlphaFold," Structure 2024, 32(2):228–241.e4, doi 10.1016/j.str.2023.11.011 (bioRxiv 2023.03.06.531396; code at github.com/v-mikhaylov/tfold-release). Its seqnn neural net predicts the pMHC dissociation constant Kd for each peptide register; only registers with Kd within a certain factor of the lowest Kd for a given pMHC are considered in modeling. For class II it outperformed NetMHCIIpan 3.2 and 4.0 in peptide register prediction in the paper. Constraint from the repo README: the pipeline was tested with AlphaFold 2.1.0 and will not work with newer versions of AlphaFold.
+
+**What would settle it (Dot-reported):** to keep the original criterion, a scorer that forces each register on the same intact 20-mer and calibrates those scores against a held-out, allele- and length-matched reference, scoring the background registers the same way — a new calibration, not DTU %Rank_EL. If the real question is whether two registers bind comparably, preregister a separate affinity or occupancy endpoint. Competition on the native 20-mer alone gives aggregate binding; register-restricted competitors with binding measurements, plus register-specific tetramers or structural evidence, can distinguish binding modes from T-cell recognition. None of those measurements is itself an EL percentile.
+
+**Advancement shortlist remains ZERO on both sides. Qualified APL candidates: 0.**
+
 ## What must precede an efficacy trial
 
 Lock the identity, composition, route, schedule and manufacturing specifications of one candidate. Establish evidence of recognition across the intended population, assess immediate effector-cell activation, and complete independent safety review and staged clinical safety evaluation of the combined product. Until these prerequisites are met, this is a research design. Eligibility, challenge procedures, rescue access, individual stopping rules and trial-wide pause rules require ethics approval and specialist oversight. Participants who need ongoing anti-IgE therapy for clinical care should not be asked to discontinue it to qualify.
@@ -328,4 +347,5 @@ Track per-food basophil responses, functional IgE and antigen-specific T- and B-
 - https://pubmed.ncbi.nlm.nih.gov/11958641/
 - https://pubmed.ncbi.nlm.nih.gov/11752875/
 - https://doi.org/10.1016/j.jaci.2008.06.040
+- https://doi.org/10.1016/j.str.2023.11.011
 - https://github.com/Okidoki9903/unsolved-science/pull/2104
