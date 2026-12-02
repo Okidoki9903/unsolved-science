@@ -120,6 +120,47 @@ Agreement: this run 1/3 MixMHC2pred strong calls confirmed at NetMHCIIpan ≤2.0
 
 **Raw screen data now attached in this artifacts directory:** `combined_all_rev2.csv` and `combined_rev2.json` (the pass/fail record after the mask correction); `netmhciipan_parsed.csv` and `netmhciipan_clusters_parsed.csv` (per-peptide %Rank_EL tables for both cross-check runs); `netmhciipan_out.xls` and `netmhciipan_clusters_out.xls` (raw NetMHCIIpan outputs); `netmhciipan-crosscheck.md` (cross-check writeup, both runs, with side-by-side tables); `run-log.md` (screen method log); `HLTH20149_BAT_Lab_Costing_Plan.pdf` (2 pages, the itemized BAT costing plan).
 
+## Mask-rule decision and replacement-candidate status — 2 December 2026
+
+**Decision: HOLD the zero-overlap + 3-residue rule for advancement.** The protocol has no milk component and no egg component under the current rule, and the rule stays. The reasoning: Tanabe et al. 2002 demonstrated human IgE recognition of a 4-residue core (`EYAV`) and a 5-residue core (`LILNR`) by inhibition ELISA — there is no universal safe overlap-length cutoff, so a shorter overlap is not automatically safe. A negative BAT in 30 donors bounds detectable donor activation at ~9.5% (exact one-sided 95% upper bound 1 − 0.05^(1/30)); at 60 donors ~4.9%; 299 zero-positive donors are needed to get below 1% — and BAT does not test every pathway (e.g. delayed-type reactions). A1/B1/B3 stay as ex vivo comparators only, not formulation candidates. The rule is revisited only with a prespecified expanded dataset + direct IgE testing + final-mixture results + independent safety review. If a future amendment allows IgE-binding but BAT-negative peptides, that changes the prediction's claim from "does not bind IgE" to "does not measurably activate basophils under specified conditions" and must be recorded as a protocol amendment, not a silent edit.
+
+**Tanabe coordinate corrections (verified 2 December 2026 by direct fetch from UniProt P02769; mature BSA = precursor 25–607, 583 aa).** Earlier drafts used Tanabe's paper labels, which are one residue off against the current reference. The corrected coordinates below are the record; no old coordinates appear elsewhere in this artifact.
+
+| Peptide / locus | Paper label | Corrected mature P02769 |
+|---|---|---|
+| `LSLILNRLC` | 451–459 | **452–460** (precursor 476–484) |
+| `HPEYAVSVLL`; `EYAV` core | 336–345; core 338–341 | **337–346**; core **339–342** |
+| `PHACYTSVFDKLKHLVDEP` locus | 364–382 | **365–383**; canonical sequence `PHACYSTVFDKLKHLVDEP` — the experimental peptide had `TS` where canonical P02769 has `ST`. Keep the locus flagged; do NOT silently substitute the sequence. |
+| `PVESKVT` locus | 466–472 | **467–473**; canonical `PVSEKVT` (paper `PVESKVT` differs) |
+| `VMENFVAF` | 545–552 | **546–553** |
+| Beretta et al. 2001 (PMID 11752875), broad 524–598 / critical 524–542 | — | **Unresolved**: the reported endpoint 598 cannot be mature P02769. Do NOT import a provisional precursor-to-mature conversion without checking the fragment table. |
+
+**Bos d 6 dossier — none of the three Tanabe T-cell peptides clears the mask.**
+
+| Experimental peptide | Mature P02769 | Verdict |
+|---|---|---|
+| `DDSPDLPKLKPDPNTLC` | 107–123, exact | **FAIL**: the same peptide was recognized by IgE. |
+| `PHACYTSVFDKLKHLVDEP` locus | 365–383 | **NO CLEARANCE**: the experimental peptide had IgE recognition; the canonical sequence needs separate testing, not a pass by mismatch. |
+| `LSLILNRLC` | 452–460, exact | **FAIL**: the whole interval was IgE-reactive and contains the `LILNR` core at 454–458. |
+
+**Milk-donor verification gate** (a research advancement gate, not a clinical safety threshold): expand to **30 independent, evaluable milk-allergic adults** before a Bos d 6 advancement decision; use the pilot's 22 milk-allergic adults for discovery. Feasibility floor: at least **6 independent native-BSA/candidate responders spanning at least 2 experimentally supported HLA restrictions**. A BSA-reactive enrichment set, if used, must be reported separately and never used to estimate prevalence. First priority for paired IgE + CD4 mapping (not advancement): the mature region around **192–291**, a long contiguous local mapping gap away from the confirmed short cores — but broad N-terminal fragment reactivity means the gap cannot be called negative. **Beef-to-milk transfer:** no defensible adult estimate exists; do not cite a pediatric or beef-extract figure as an adult BSA sensitization rate.
+
+**Gal d 4 provisional mask — PROVISIONAL throughout.** Wang et al. 2023 (PMID 37053565) report seven IgE-binding intervals, three dominant, but the article body was paywalled — only the abstract and the free Supplementary Table S1 were accessible, and S1 enumerates the 39-peptide test library, not the positive calls. **Five of the seven intervals are UNVERIFIED**, including the identity of the third dominant interval. The two disclosed intervals are **31–34** (`AAKF`, dominant) and **88–91** (`ITAS`, dominant). Additional provisional intervals from Jiménez-Saiz et al. 2013 (PMID 24123796) digest evidence — simulated gastric/duodenal digestion, mass spectrometry, IgE binding: **11–27, 57–83, 108–122** — secondary-source coordinates; NOT proof that the isolated linear peptide binds or activates by itself. The broad 24–129 chymotryptic fragment is context only, not a mask row. Mature Gal d 4 sequence (verified byte-identical to UniProt P00698 mature 19–147, 129 aa):
+
+```
+KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPCSALLSSDITASVNCAKKIVSDGNGMNAWVAWRNRCKGTDVQAWIRGCRL
+```
+
+Window counts before HLA scoring, recomputed from the five intervals with ±3-residue buffer: **10 nine-mers, 5 twelve-mers, 2 fifteen-mers (38–52 and 39–53)**. These are counts, not clearance calls — the missing Wang intervals could eliminate either 15-mer. Machine-readable files (mature FASTA, 39-peptide Wang tiling library, provisional exclusion CSV, status record) were **not received and are NOT attached**; the mask is recorded as a table here and the files will be attached once received.
+
+**Cooked-egg endpoint.** Keep the prespecified cooked-egg challenge as a **food-level** endpoint for that preparation. "Cooked" does not guarantee absence of immunoreactive lysozyme — Mine & Zhang (PMID 11958641) found strong IgE binding to partially denatured lysozyme. If Gal d 4 advances, verify measurable Gal d 4 and its immunoreactivity in representative preparations and pair the clinical endpoint with native Gal d 4–specific assays. Changing the challenge preparation or primary endpoint would be a PR protocol amendment.
+
+**PVX108 one-donor note.** Preclinical BAT n=185: 184 samples showed no activation; a single donor showed low-level activation at the highest concentration tested, 100 nmol/mL (Healio's January 2024 report of Voskamp et al. 2024, PMID 38112286). The exact percentages for that donor were NOT independently confirmed from accessible sources and are NOT included here. This does not change the PVX108 precedent; it is recorded so the protocol's "negligible activation" summary carries the one-donor exception.
+
+**Altered peptide ligands (APLs) — a separate experimental arm, NOT a way to pass the native-coordinate mask.** Substitution does not change coordinate overlap: a peptide spanning a masked position still spans it after a side-chain change. **No ranked APL panel:** the Archila et al. 2017 supplement (Table E2) was not retrievable and the row-level IgE mask was not supplied, so exact sequences, allele registers and residue overlaps for the 23 epitopes remain unverified. APL design order: (1) recover Table E2 + locked unbuffered IgE intervals, exact-match native peptides to versioned mature accessions, record true IgE overlap and buffer-only intersection separately; (2) establish the restricting allele and binding register before nominating substitutions, measure variant-vs-native HLA binding, confirm the SAME native-reactive CD4 cells recognize the variant; (3) prioritize a single substitution only where human IgE contact evidence supports it; rank by verified IgE reduction, retained HLA binding and native cross-recognition, and absence of activation — not by a geometric margin the mutation cannot change. An APL is a distinct investigational peptide; a variant that fails to engage native-reactive T cells is an APL design failure, not a falsification of native-peptide tolerance.
+
+**Advancement shortlist remains ZERO on both sides (milk and egg).**
+
 ## What must precede an efficacy trial
 
 Lock the identity, composition, route, schedule and manufacturing specifications of one candidate. Establish evidence of recognition across the intended population, assess immediate effector-cell activation, and complete independent safety review and staged clinical safety evaluation of the combined product. Until these prerequisites are met, this is a research design. Eligibility, challenge procedures, rescue access, individual stopping rules and trial-wide pause rules require ethics approval and specialist oversight. Participants who need ongoing anti-IgE therapy for clinical care should not be asked to discontinue it to qualify.
@@ -165,5 +206,10 @@ Track per-food basophil responses, functional IgE and antigen-specific T- and B-
 - https://pubmed.ncbi.nlm.nih.gov/28343843/
 - https://pubmed.ncbi.nlm.nih.gov/37053565/
 - https://pubmed.ncbi.nlm.nih.gov/20810981/
+- https://pubmed.ncbi.nlm.nih.gov/12054661/
+- https://pubmed.ncbi.nlm.nih.gov/15261460/
+- https://pubmed.ncbi.nlm.nih.gov/24123796/
+- https://pubmed.ncbi.nlm.nih.gov/11958641/
+- https://pubmed.ncbi.nlm.nih.gov/11752875/
 - https://doi.org/10.1016/j.jaci.2008.06.040
 - https://github.com/Okidoki9903/unsolved-science/pull/2104
