@@ -1,11 +1,19 @@
-# Rosa labelings with up to three prescribed hubs
+# Rosa labelings for triangular cactus families
 
-A separate construction reaches windmills in which every hub triangle carries exactly one further triangle. It works whenever `2N+1 = 17 · 49^i · 97^j` or `2N+1 = 13 · 17 · 49^i · 97^j`, for nonnegative i and j. These graphs have no bare hub triangles. At each of the two residues, the ratio of successive certified orders tends to one. The construction preserves the consecutive labels of a tree inside each cactus. [Tree lifting, witnesses and limits](tree-lift/TREE-LIFT.md)
+A separate construction proves Rosa's labeling for every windmill in which each hub triangle carries exactly one pendant triangle. With $n=2r$ triangles, the labeling is graceful for $n\equiv0\pmod4$ and strict near-graceful for $n\equiv2\pmod4$. The proof uses four-mark rulers from [Liu et al., Theorem 1.6](https://arxiv.org/pdf/2510.20446#page=4), six-arm tables and finite caps. The 31 small orders and six boundary examples have literal replays; the general construction is not Lean-formalized. [All-order proof and checker](equal-arms/README.md)
+
+An earlier, stronger structural property holds at two infinite sequences of orders: the labeling preserves the consecutive labels of a tree inside the cactus. At each of the two residues, the ratio of successive certified orders tends to one. [Tree lifting, witnesses and limits](tree-lift/TREE-LIFT.md)
 
 
 Let $G$ be a triangular cactus with $N$ blocks and choose any vertex $o$ as its hub. If $d$ blocks do not contain $o$ and $N\ge378d+94$, then $G$ has the labeling predicted by Rosa, with $o$ labeled zero. Equivalently, start with any unlabelled rooted triangular cactus and add plain triangles at its chosen hub until the total order reaches the bound. Every larger total order works as well.
 
 The proof assigns three colors to the rooted core and uses the color marks to construct its labeling. If the core has $e$ triangles after removing plain hub triangles, the construction uses an ordinary affine seed of order $S=9p+4$ with $p=4\lceil7e/4\rceil$. This gives the sharper sufficient order $N\ge27p+13$ for that core. Since $e\le2d$, the general bound is linear in $d$. [Linear bound and construction](linear/README.md)
+
+## Keeping the original labels at prescribed attachment sites
+
+Start with any supplied Rosa labeling of a triangular cactus with $q=3n$ edges. At any prescribed positive old label, attach one triangle, and attach the rest at the vertex labeled zero. Every old label can be kept with $K=8q+4$ added triangles for an ordinary input, or $K=26q+13$ for a strict near-graceful input. Every $K$ from $26q+13$ and $80q+40$, respectively, also works. The construction handles a multiset of positive old sites, with a larger bound depending on the number of spaced groups. It also permits finite ordered branches when extra root triangles are allowed.
+
+Any such extension needs at least $2q+1$ added triangles. For an ordinary input, the stronger bound $2q+2$ at a positive site requires **every** new triangle to be pendant at an old vertex. A checked counterexample shows why that condition matters. These are written arguments with finite replays, not new Lean proofs. The root-only preservation case was already considered in [Alkasasbeh et al., preprint, Theorem 4.3](https://arxiv.org/pdf/2006.16396#page=26); the published paper uses [the two row forms](https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf#page=19). [Persistence proof and replay](persistence/PERSISTENCE.md) · [Referee report](persistence/REFEREE.md)
 
 ## Two prescribed vertices
 
