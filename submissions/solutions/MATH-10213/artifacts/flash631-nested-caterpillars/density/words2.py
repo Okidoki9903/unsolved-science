@@ -3,7 +3,7 @@ from itertools import combinations, groupby
 from random import Random
 
 
-def hilton(m, word):
+def hilton(m, word, turn_unit=False):
     """Return a full certificate or the two rows competing for one private label."""
     n=4*m+2
     if m<2 or len(word)!=n-1 or set(word)-{'L','R'}:
@@ -16,11 +16,12 @@ def hilton(m, word):
         count+=bit=='L'
         regular &= 20*abs(2*count-i)<=2*m
     regular &= 20*abs(word[2*m+1:].count("L")-m)<=m
-    if not regular and ('LLL' in word or 'RRR' in word):
+    sparse=sum(a==b for a,b in zip(word,word[1:]))<=3
+    if not regular and not sparse and ('LLL' in word or 'RRR' in word):
         raise ValueError("outside the proved prefix or maximum-run assumptions")
     pairs=[(8*m+5,2*m+3,"A")]
     pairs += [(8*m+4-i,4*m+1-2*i,"B") for i in range(1,m-1)]
-    pairs += [(7*m+5,1,"C")]
+    pairs += [(7*m+5-int(turn_unit),1,"C")]
     pairs += [(8*m+3-i,4*m+1-2*i,"D") for i in range(m,2*m)]
     pairs += [(6*m+3,4*m+1,"F")]
     pairs += [(4*m+3-j,4*m+2-2*j,"G") for j in range(2*m+1)]
@@ -35,7 +36,9 @@ def hilton(m, word):
     triangles=[]
     for i,(L,R,g,tag) in enumerate(data):
         if tag=="A": v=A
-        elif tag=="C": v=L+1 if word[i]=='L' else R-1
+        elif tag=="C":
+            if turn_unit:v=L-1 if word[i-1]=='L' else R+1
+            else:v=L+1 if word[i]=='L' else R-1
         elif tag=="F": v=L+g
         elif tag=="G": v=R-g
         else:
