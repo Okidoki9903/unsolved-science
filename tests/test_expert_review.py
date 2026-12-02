@@ -35,6 +35,9 @@ class ExpertReviewPipelineTests(unittest.TestCase):
             return subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()
 
         with tempfile.TemporaryDirectory() as td:
+            # Reproduce setup-python's command name with the test runner's interpreter.
+            (pathlib.Path(td) / "python").symlink_to(sys.executable)
+            env = {**os.environ, "PATH": td + os.pathsep + os.environ["PATH"]}
             source = pathlib.Path(td) / "source"
             checkout = pathlib.Path(td) / "checkout"
             source.mkdir()
@@ -62,7 +65,7 @@ class ExpertReviewPipelineTests(unittest.TestCase):
                     result = subprocess.run(
                         ["bash", "-e", "-c", run_step],
                         cwd=checkout, capture_output=True, text=True, check=True,
-                        env={**os.environ, "EVENT_NAME": "push", "GITHUB_REPOSITORY": "org/repo", "PUSH_BEFORE": base},
+                        env={**env, "EVENT_NAME": "push", "GITHUB_REPOSITORY": "org/repo", "PUSH_BEFORE": base},
                     )
                     expected_args = ["--repo", "org/repo"]
                     for path in expected:
