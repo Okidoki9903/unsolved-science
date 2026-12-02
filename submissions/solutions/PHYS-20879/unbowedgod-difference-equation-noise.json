@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20879",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Answers the three parts of Problem 5 of the source (one of its seven problems, so this is a reduction) for x_{i+1} = a x_i + b x_{i-1} + sigma_i x_i xi_{i+1}. (1) Yes: under |b|<1, |a|<1-b, sigma_i^2 -> 0 alone gives asymptotic mean square stability, without square summability. (2) Yes with an explicit positive constant c0(a,b): limsup (1/n) sum sigma_i^2 < c0(a,b) suffices. No with the exact constant-intensity threshold T(a,b) = (1+b)/(1-b)((1-b)^2-a^2): for a=1/4, b=2/3 a 20-periodic intensity with average 6/25 < 35/144 = T is not mean square stable, for every admissible noise. (3) Yes: E|a+sigma xi|^p + |b|^p < 1 for some p in (0,1] gives stability in probability, and a=2, b=1e-4, sigma=2 with fair-coin noise is stabilized although sigma=0 is unstable. All proved in Lean 4 with Mathlib, including existence of the noise and the exact threshold for constant sigma. The other six problems are not addressed here.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-difference-equation-noise/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-difference-equation-noise/Problem5.lean",
+  "reduction": {
+    "target": "Problem 5, parts (1), (2), (3) of doi:10.3390/math10030474 (equation (24))",
+    "argument": "The second moments of (x_n, x_{n-1}) follow a linear recursion driven by sigma_n^2. For a positive definite form x^2+2 beta xy+gamma y^2 that contracts by q along the noise-free equation, one step multiplies its expectation by at most q + gamma/(gamma-beta^2) sigma_n^2 <= exp(q-1+gamma/(gamma-beta^2) sigma_n^2), so limsup (1/n) sum sigma_i^2 < (1-q)(gamma-beta^2)/gamma gives asymptotic mean square stability. An explicit choice of beta, gamma, q gives c0(a,b) > 0 on the whole region |b|<1, |a|<1-b, and sigma_i^2 -> 0 makes the average tend to 0. For constant sigma the form with beta = ab/(1-b), gamma = b^2 satisfies V_{n+1} = V_n + (sigma^2-T) E x_n^2, which proves that T is the exact threshold. For a=1/4, b=2/3 and sigma^2 = 4/5 on 6 of every 20 steps and 0 otherwise, rational lower bounds for the three second moments grow by the factor 106/100 per period, so mean square stability fails although the average 6/25 is below T = 35/144. For part (3), E|x_{n+1}|^p <= E|a+sigma xi|^p E|x_n|^p + |b|^p E|x_{n-1}|^p gives a summable sequence and a bound for the supremum over all times. Parts (1) and the existence of a constant in (2) use standard perturbation ideas; the explicit constant, the counterexample and the formal proofs are the contribution."
+  },
+  "references": [
+    "https://doi.org/10.3390/math10030474",
+    "https://doi.org/10.63620/mkwjams.2026.1039",
+    "https://www.preprints.org/manuscript/202505.0659",
+    "https://doi.org/10.1080/10236198.2020.1734585",
+    "https://github.com/Okidoki9903/unsolved-science/tree/main/submissions/solutions/PHYS-20911"
+  ]
+}
