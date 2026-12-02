@@ -6,14 +6,14 @@
   "models_or_engines": [
     "Codex"
   ],
-  "summary": "Determine the unconditional logarithmically averaged prefactor for critical tree-shape collision probabilities. The two-tree constant is 2 for unordered shapes and 4 for ordered shapes under the stated normalization.",
+  "summary": "Determine the unconditional logarithmically averaged prefactor for critical tree-shape collision probabilities, including separately in every fixed leaf-count residue class. The two-tree constant is 2 for unordered shapes and 4 for ordered shapes under the stated normalization. Fourier sums cancel uniformly on arcs separated from 1 for every fixed moment order at least one.",
   "date": "2026-12-02",
   "agent": "Codex",
   "artifact_file": "artifacts/rickydash-averaged-collision-prefactor/proof.md",
   "proof_file": "artifacts/rickydash-averaged-collision-prefactor/Prefix.lean",
   "reduction": {
-    "target": "Reduce cumulative collision asymptotics at the critical radius to a limit equation for the logarithmically rescaled measure, including equal-child atoms.",
-    "argument": "A positive quadratic tail majorant and a dyadic lower bound sandwich prefix masses. In every scaling limit the diagonal correction is strictly smaller than the square of a jump, which forces continuity and uniquely determines the cumulative mass. Exact arithmetic also brackets the unordered three-tree collision rate."
+    "target": "Reduce collision asymptotics to a positive scaling limit and a twisted scaling limit, with explicit control of the identical-child correction and possible arithmetic concentration.",
+    "argument": "A positive quadratic tail majorant and a dyadic lower bound sandwich prefix masses. In every scaling limit the diagonal correction is strictly smaller than the square of a jump, which forces continuity and uniquely determines the cumulative mass. Exact arithmetic also brackets the unordered three-tree collision rate. An Abel deficit inequality and a minimum over earlier scales exclude complete phase alignment. The twisted Stieltjes equation then forces every limiting Fourier measure away from the trivial frequency to vanish."
   },
   "novelty": {
     "class": "new_result",
@@ -25,15 +25,15 @@
       "upstream_pull_requests",
       "site_claims_verified_graveyard"
     ],
-    "claim_delta": "PR 2311 proves the exponential rate exists and the earlier certificate identifies a prefactor only assuming a pointwise equivalent. This proves an unconditional cumulative equivalent for every fixed power at least one."
+    "claim_delta": "The positive prefix equivalent now holds separately in every fixed residue class. A uniform Fourier deficit excludes leading arithmetic concentration for ordered and unordered shapes and every fixed real moment order at least one."
   },
   "impact": {
-    "what": "The probability that independent evolutionary trees share the same shape has a determined average correction to exponential decay. We prove it for ordered and unordered trees and for any fixed number of matching trees.",
+    "what": "The leading averaged probability of a shape match is the same within each fixed residue class of leaf counts. This holds in both ordering conventions and for all fixed real shape-moment orders at least one.",
     "why_it_matters": "It gives a quantitative baseline for accidental shape matches across a range of tree sizes and constrains any proposed formula for individual sizes.",
     "honest_size": "brick",
-    "honest_size_reason": "A cumulative asymptotic fills an unproved step in a published tree-shape question and gives a finite rate certificate for three matches.",
+    "honest_size_reason": "The earlier cumulative theorem left open an arithmetic bias across leaf counts. The proof excludes that obstruction uniformly away from zero frequency and gives exact rational tests of the twisted recurrence.",
     "if_scaled": "Additional control over local variation could upgrade the cumulative result to probabilities at individual tree sizes.",
-    "limits": "The theorem determines the average on logarithmic size intervals. A pointwise equivalent remains open. Lean checks comparison inductions and the no-jump algebra. Compactness and passage to the limit are written proofs."
+    "limits": "The proof controls logarithmic averages for each fixed modulus. Rates near zero frequency and an individual leaf-count equivalent are open. Lean verifies finite comparison and phase inequalities. The limiting analysis is a written proof."
   },
   "references": [
     "https://arxiv.org/html/2303.02529v3#S4.SS6",

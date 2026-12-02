@@ -63,3 +63,49 @@ theorem no_positive_jump {R : Type u} [CommRing R] [LE R] [LT R]
   grind
 
 end CollisionPrefix
+
+namespace CollisionFourier
+open Lean.Grind
+
+section
+variable {R : Type u} [CommRing R] [LE R] [LT R]
+  [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [OrderedRing R]
+
+private theorem square_nonnegative (v : R) : 0 ≤ v * v := by
+  by_cases h : 0 ≤ v
+  · exact OrderedRing.mul_nonneg h h
+  · have hn : 0 ≤ -v := by grind
+    have hs := OrderedRing.mul_nonneg hn hn
+    grind
+
+/-- The double-angle identity writes the real part of the doubled phase as
+    2*x*x-1. Its deficit costs at most four times the single-angle deficit. -/
+theorem double_phase_deficit (x : R) : 1 - (2*x*x-1) ≤ 4*(1-x) := by
+  have hs := square_nonnegative (1-x)
+  grind
+
+/-- Taking the real part of the twisted quadratic recurrence, retaining the
+    sign of the imaginary square and bounding the diagonal correction. -/
+theorem abel_deficit_lower {p u v gap weight correction loss : R}
+    (hg : gap = p-u) (hc : correction ≤ 4*loss)
+    (recurrence : 2*weight = p*p-u*u+v*v-correction) :
+    2*p*gap-gap*gap-4*loss ≤ 2*weight := by
+  have hs := square_nonnegative v
+  rw [hg, recurrence]
+  grind
+
+/-- A positive fraction of mass on smaller indices forces a strict deficit
+    in the maximal possible weighted mean. No division is required. -/
+theorem early_mass_gap {mass early fraction low high weight : R}
+    (hm : 0 < mass) (hf : 0 < fraction) (hl : low < high)
+    (he : fraction*mass ≤ early)
+    (bound : weight ≤ low*early+high*(mass-early)) :
+    weight ≤ high*mass-(high-low)*(fraction*mass) ∧ weight < high*mass := by
+  have hdiff : 0 < high-low := by grind
+  have hnn : 0 ≤ high-low := by grind
+  have hmul := OrderedRing.mul_le_mul_of_nonneg_left he hnn
+  have hstrict := OrderedRing.mul_pos hdiff (OrderedRing.mul_pos hf hm)
+  constructor <;> grind
+
+end
+end CollisionFourier
