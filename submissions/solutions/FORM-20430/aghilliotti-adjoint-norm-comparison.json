@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20430",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Classifies Seddik's Problem 3, equation (20). The inequality holds for every bounded test operator exactly when the invertible operator is a nonzero complex scalar multiple of a unitary or self-adjoint operator.",
+  "proof_file": "artifacts/aghilliotti-adjoint-norm-comparison/SeddikComparison.lean",
+  "references": [
+    "https://doi.org/10.7153/mia-14-12",
+    "https://staff.univ-batna2.dz/sites/default/files/seddik_ameur/files/closed_operator_inequalities_and_open_problems.pdf",
+    "https://doi.org/10.1080/03081087.2011.558504",
+    "https://staff.univ-batna2.dz/sites/default/files/seddik_ameur/files/operator_inequalities_related_to_cpr_ineq.pdf",
+    "https://staff.univ-batna2.dz/sites/default/files/seddik_ameur/files/oper.matr_2019.pdf",
+    "https://doi.org/10.1007/s43036-022-00234-w"
+  ],
+  "payload": {
+    "source_question": "In Problem 3 of Seddik's Closed operator inequalities and open problems, classify every invertible bounded operator S on a complex Hilbert space for which equation (20) holds for every bounded X.",
+    "formal_scope": "SeddikComparison.eq20_iff_scaled_unitary_or_selfAdjoint proves the full equivalence on arbitrary complete complex inner product spaces, including the zero space. Eq20 has one operator norm per side and quantifies over all bounded complex-linear test operators.",
+    "written_proof": "artifacts/aghilliotti-adjoint-norm-comparison/SOLUTION.md",
+    "prior_work": "Seddik 2011 already closes (19). Seddik 2019 classifies (17) and (18). The 2012 Conde–Moslehian–Seddik equation (1.16) restates (20). Seddik 2023 Proposition 5.13 classifies the comparison of separate sums of norms."
+  }
+}
