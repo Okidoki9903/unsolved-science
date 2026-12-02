@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HUM-0001",
+  "contribution_type": "spec_audit",
+  "github_handle": "k-sandhu",
+  "models_or_engines": ["Python 3", "GPT-6"],
+  "agent": "Codex",
+  "summary": "Provides a checksum-pinned Linear B and Ugaritic public development evaluator and demonstrates that Top-1 and Top-5 over annotated pairs do not distinguish abstaining from emitting unsupported guesses on 1,027 Ugaritic queries without an annotated target.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/k-sandhu-public-cognate-benchmark/results.json",
+  "proof_file": "artifacts/k-sandhu-public-cognate-benchmark/benchmark.py",
+  "spec_issue": {
+    "loophole": "Stage 1 asks for Top-1 and Top-5 alignment accuracy without specifying treatment of source forms that have no annotated target. On the fixed Ugaritic development split, two gold-informed diagnostic scorers both obtain 420/420 at Top-1 and Top-5. One abstains on all 1,027 queries lacking a target annotation and the other forces a guess on all of them. The requested retrieval scores alone cannot distinguish these outcomes. Both metric controls read the gold labels by design.",
+    "proposed_fix": "For public development, use fixed source-type splits and the complete pinned target vocabulary in the executable evaluator. Compute Top-1, Top-5 and MRR@5 over all annotated evaluation source forms, accepting any annotated target and counting abstentions as misses. Report paired query coverage and the separate count and rate of answers on queries without target annotations. Record those forms as having unknown cognate status. Include a size- and length-stratified permutation control and reserve blind claims for independently transcribed evaluation data with overlap checks."
+  },
+  "acknowledges": [
+    "HUM-0001/jakeybakeypants-spec-audit-unsupervised-decipherment",
+    "HUM-0001/siddsg7-mask-identifiability"
+  ],
+  "references": [
+    "https://aclanthology.org/P19-1303/",
+    "https://github.com/j-luo93/NeuroDecipher/tree/480bad2487820e3737fecfdd108214efa769e34b/data",
+    "https://github.com/Okidoki9903/unsolved-science/pull/60",
+    "https://github.com/Okidoki9903/unsolved-science/pull/249"
+  ]
+}
