@@ -184,8 +184,29 @@ def counts_by_descent(limit):
     return means
 
 
-def lca_proxy(hosts):
+def lca_pair_counts(hosts, j, means):
     """Count equal-size potential pairs at their unique lowest common ancestor."""
+    limit = max(hosts)
+    crossed = [(0, 0)] * (limit + 1)
+    for l in range(2 * j, limit + 1):
+        raw, den = split_numerators(l)
+        low = high = 0
+        for i in range(j, l - j + 1):
+            al, ah = means[i][j]
+            bl, bh = means[l - i][j]
+            low += raw[i] * al * bl
+            high += raw[i] * ah * bh
+        crossed[l] = (low // (den * GRID), ceildiv(high, den * GRID))
+    pairs = {}
+    for n in hosts:
+        if j <= n:
+            pl = sum(means[n][l][0] * crossed[l][0] for l in range(2 * j, n + 1)) // GRID
+            ph = ceildiv(sum(means[n][l][1] * crossed[l][1] for l in range(2 * j, n + 1)), GRID)
+            pairs[n] = pl, ph
+    return pairs
+
+
+def lca_proxy(hosts):
     limit = max(hosts)
     means = counts_by_descent(limit)
     output = {}
@@ -195,21 +216,7 @@ def lca_proxy(hosts):
                 output[n, u, kind] = {0: (0, 0), n + 1: (GRID, GRID)}
     tails = {key: (0, 0) for key in output}
     for j in range(limit, 0, -1):
-        crossed = [(0, 0)] * (limit + 1)
-        for l in range(2 * j, limit + 1):
-            raw, den = split_numerators(l)
-            low = high = 0
-            for i in range(j, l - j + 1):
-                al, ah = means[i][j]
-                bl, bh = means[l - i][j]
-                low += raw[i] * al * bl
-                high += raw[i] * ah * bh
-            crossed[l] = (low // (den * GRID), ceildiv(high, den * GRID))
-        for n in hosts:
-            if j > n:
-                continue
-            pl = sum(means[n][l][0] * crossed[l][0] for l in range(2 * j, n + 1)) // GRID
-            ph = ceildiv(sum(means[n][l][1] * crossed[l][1] for l in range(2 * j, n + 1)), GRID)
+        for n, (pl, ph) in lca_pair_counts(hosts, j, means).items():
             ml, mh = means[n][j]
             for u in (False, True):
                 p = unordered_moment(j, 2) if u else ordered_power(j, 2)

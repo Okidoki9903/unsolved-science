@@ -6,7 +6,7 @@
   "models_or_engines": [
     "Codex"
   ],
-  "summary": "Compute the exact finite law of the largest repeated clade in the critical beta-splitting model in exp(O(sqrt(n))) arithmetic operations. Deterministic finite bounds certify the median, 90th, 95th, 99th and 99.9th percentiles for ordered and unordered trees at 1,000 and 10,000 leaves. The 10,000-leaf medians are 11 ordered and 16 unordered. Whole-distribution error bounds for both Poisson approximations now extend through 10,000 leaves.",
+  "summary": "For the largest repeated clade in discrete critical beta-splitting trees, the expected count of matching threshold-minimal pairs defines a computable Poisson maximum with total variation error O(n^(-7/10)), ordered and unordered. The exact finite law and quantile certificates through 10,000 leaves are included.",
   "date": "2026-12-02",
   "agent": "Codex",
   "references": [
@@ -19,7 +19,9 @@
     "https://github.com/RickyDash/unsolved-science/blob/0eabe491d6de804db7c316f0b37c55b09cdbec5e/submissions/solutions/ARXB-30006/artifacts/rickydash-shape-collision-rate/finite-size.md",
     "https://doi.org/10.1137/1.9781611973761.7",
     "https://doi.org/10.1090/S0002-9939-1967-0211424-0",
-    "https://arxiv.org/abs/1103.1805"
+    "https://arxiv.org/abs/1103.1805",
+    "https://arxiv.org/abs/2607.22291",
+    "https://github.com/RickyDash/unsolved-science/blob/edbce270638270c83abc921a633d77ca8c87e9a2/submissions/solutions/ARXB-30006/artifacts/rickydash-most-likely-unordered/proof.md"
   ],
   "payload": {
     "question": "Open Problem 7(ii), maximum size of a repeated fringe shape in a single DTCS(n)",
@@ -138,13 +140,26 @@
         "0.01857",
         "0.27785"
       ]
+    },
+    "terminal_poisson_rate": {
+      "construction": "For m >= 2 set mu_m = E W_m for matching pairs of threshold-minimal clades. The strict CDF exp(-mu_m) defines a Poisson maximum through nonnegative intensity increments mu_m-mu_(m+1).",
+      "total_variation": "O(n^(-7/10)) for either child convention, with unspecified asymptotic constant",
+      "proof": "artifacts/rickydash-largest-repeated-clade/terminal-poisson.md",
+      "lean": "artifacts/rickydash-largest-repeated-clade/TerminalPairRate.lean",
+      "checked_thresholds": 190,
+      "checked_tree_shapes": 8751,
+      "exact_finite_error_hosts": [
+        32,
+        64,
+        100
+      ]
     }
   },
   "artifact_file": "artifacts/rickydash-largest-repeated-clade/proof.md",
   "proof_file": "artifacts/rickydash-largest-repeated-clade/Birthday.lean",
   "novelty": {
     "class": "new_result",
-    "claim_delta": "Enclose full total variation error at 1,000 and 10,000 leaves for both previously proposed independent Poisson maxima. Consecutive threshold intervals, optimized unions of bins and a uniform bound on omitted collision intensities cover every event and both tails.",
+    "claim_delta": "Prove that the number of equal threshold-minimal pairs is pathwise nonincreasing. Its expected increments define a Poisson maximum. A local dependency bound and the certified maximal-atom gap yield polynomial total variation error for this new law.",
     "searched": [
       "upstream_pull_requests",
       "site_claims",
@@ -157,15 +172,15 @@
     ]
   },
   "impact": {
-    "what": "At 1,000 and 10,000 leaves the median and four high quantiles are determined for both tree conventions. At 10,000 unordered leaves the event R < 17 certifies errors of at least 0.01926 and 0.01857 for the two Poisson maxima.",
+    "what": "A computable approximation to the entire maximum has total variation error O(n^(-7/10)) under either child convention. At 100 leaves the certified errors are about 0.01314 ordered and 0.01535 unordered.",
     "why_it_matters": "These constants quantify how much repeated branching structure can arise by chance in one critical beta-splitting tree.",
     "honest_size": "brick",
     "honest_size_reason": "This supplies an unconditional finite distributional reduction and two independent calculations of its accuracy at specified hosts for one constituent question in the survey.",
     "if_scaled": "Pointwise collision equivalents could yield an elementary second-order centering and reveal a periodic fluctuation profile.",
-    "limits": "The results concern an idealized tree model. Finite total variation intervals can be broad and do not rank the two proxies at the large hosts. A convergence rate for these proxies and a closed second-order centering remain open."
+    "limits": "The exponent uses prior model-specific bounds. Its leading constant, finite onset and optimality are unknown. The result supplies no polynomial rate for the two all-pair Poisson maxima. The probabilistic proof awaits human review."
   },
   "reduction": {
     "target": "Express the largest repeated clade and its threshold probabilities through independent-tree collision probabilities and mean clade counts.",
-    "argument": "The cut at the upper size leaves independent shapes. A direct-parent count bounds all omitted matching pairs. A dependency-graph Poisson bound and a critical-radius tail bound then give the law of the maximum. The new pointwise collision bound selects a subpolynomial-width band containing the transition. Coupling above the last tail-intensity crossing controls all maximum events, including when the intensity at one size diverges. For an exact finite law, descend within any two equal clades to matching threshold-minimal descendants. Conditional on their disjoint terminal positions, the collision-free probability is a product of elementary symmetric polynomials. For large finite hosts, the expected number of minimal matches and an upper bound for its second binomial moment follow from single-size factorial counts, three- and four-node matches and a covariance bound for disjoint placements. A conditional Poisson zero-event bound and a variance-controlled mixture estimate resolve the last large-host median. For both independent Poisson maxima, a geometric collision bound controls the omitted intensities. Optimizing guaranteed mass differences over unions of intervals and charging the reference mass of the two outer tails gives bounds for the entire law."
+    "argument": "The cut at the upper size leaves independent shapes. A direct-parent count bounds all omitted matching pairs. A dependency-graph Poisson bound and a critical-radius tail bound then give the law of the maximum. The new pointwise collision bound selects a subpolynomial-width band containing the transition. Coupling above the last tail-intensity crossing controls all maximum events, including when the intensity at one size diverges. For an exact finite law, descend within any two equal clades to matching threshold-minimal descendants. Conditional on their disjoint terminal positions, the collision-free probability is a product of elementary symmetric polynomials. For large finite hosts, the expected number of minimal matches and an upper bound for its second binomial moment follow from single-size factorial counts, three- and four-node matches and a covariance bound for disjoint placements. A conditional Poisson zero-event bound and a variance-controlled mixture estimate resolve the last large-host median. For both independent Poisson maxima, a geometric collision bound controls the omitted intensities. Optimizing guaranteed mass differences over unions of intervals and charging the reference mass of the two outer tails gives bounds for the entire law. The count of minimal matching pairs is pathwise decreasing under an injective choice of descendants. Its mean supplies a Poisson maximum. Localizing the finite conditional error bound and using the maximal shape probability gives a polynomial total variation rate."
   }
 }

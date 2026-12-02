@@ -55,4 +55,6 @@ python verify_finite_tv.py replay-tv.json > replay-tv-verification.json
 cmp replay-tv-verification.json finite-tv-verification.json
 ~~~
 
+A separate law uses the expected minimal-pair count at each threshold and has a proved polynomial rate. [Threshold-minimal approximation](./terminal-poisson.md)
+
 The bounds make no claim of optimality over all distributions consistent with the input intervals. They quantify model error at the listed hosts. A simple finite bound that is small at every large host, a rate for the two asymptotic approximations, and a closed second-order centering are separate questions.
