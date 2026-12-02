@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30151",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "summary": "Spec audit of ARXC-30151 (Zhang et al., SoK: Security of Cross-chain Bridges, arXiv:2312.12573). The entry copies a truncated abstract and states no question. The paper's six open questions (Sect. VIII, Q1-Q6) ask for measurement studies, tools and practices, none of which a Lean proof or exact numeric verifier can settle. The most technical one, Q5, is unsatisfiable read strictly and empty read loosely; the attached Lean file proves both. No open problem is claimed solved.",
+  "proof_file": "artifacts/unbowedgod-bridge-detection-underspecified/BridgeDetectionAudit.lean",
+  "spec_issue": {
+    "loophole": "The statement field is a cut-off abstract. Q1-Q4 and Q6 of the paper ask whether the future is multi-chain, what the real security level of bridges is, whether they are used for financial crime, whether official documentation is accurate, and how to prevent attacks; they fix no statement that is true or false. Q5 asks for 'a framework that can detect bridge attacks from transactions or smart contracts' and fixes no input format, attack class, error measure or baseline, while the verification field demands a formal proof or exact verification. (1) From transactions, strict reading: leaked key permission (type V5) accounts for 8 of the paper's 31 attacks. A stolen key produces the same signed transactions as its owner, so no detector that reads transactions is exact (no_exact_transaction_detector), and every score has equal true and false positive rates on such runs (same_score). (2) From contracts, strict reading: whether a contract mints exactly what was locked, under every gas limit, is undecidable by Rice's theorem (safe_undecidable, unbacked_mint_undecidable). (3) Loose reading: a detector that always raises an alarm has full recall on any list of attacks, such as the 31 incidents (constant_alarm_full_recall). A submission could thus present either a one-line impossibility proof or a constant classifier as a solution of the catalog problem.",
+    "proposed_fix": "Split the entry. (a) Move Q1-Q4 and Q6 to an empirical or protocol tier, or archive them as survey questions. (b) Restate Q5 as a benchmark: a fixed, versioned set of source- and destination-chain traces with ground-truth labels, containing both attacks and benign activity; a declared attack class that excludes leaked-key actions within the key's normal authority, or supplies off-chain evidence for them; detection measured at a fixed false-positive rate with a held-out time split; and a named public baseline (the paper cites one prior tool, its reference [11]). (c) If a formal problem is wanted, name a decidable contract fragment (for example loop-free or bounded-gas handlers over fixed-width integers) and a precise safety property such as 'minted on the destination never exceeds locked on the source', and ask for a sound and complete checker or a complexity bound. State that impossibility in the unrestricted setting and constant classifiers do not count."
+  },
+  "references": [
+    "https://arxiv.org/abs/2312.12573"
+  ]
+}
