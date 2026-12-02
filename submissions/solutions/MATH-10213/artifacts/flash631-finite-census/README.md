@@ -1,8 +1,10 @@
-# Finite triangular cactus certificates: orders 14–17
+# Finite triangular cactus certificates: orders 14–18
 
 ## What an arbitrary input table can label
 
 The census uses one selected table for every shape of each checked order. An additional theorem reverses those quantifiers on a restricted family. With K leaf triangles on either or both tips of prescribed windmill vanes, every table works at n ≥ 86K. Allowing arbitrary rooted pieces on one tip of each decorated vane, n ≥ 10,000(K+1) suffices for K off-hub triangles. The proofs preserve each input row's three edge lengths. [Every-table construction](every-table/EVERY-TABLE.md) · [Arbitrary rooted pieces](every-table/ROOTED-FOREST.md)
+
+With leaves on the other tip of each decorated vane, every supplied table still works at n ≥ 24,000(K+1). If each edge of a chosen branching tree on the second tip uses two triangles, every table works at sufficiently large n for fixed K. The latter result uses Szemerédi’s theorem and has no practical cutoff. [Two decorated tips](every-table/SPLIT.md)
 
 The standalone checker enumerates all 686 tables through order eight, and compares its allowed placements with direct calculations on physical labels. The separate rooted-forest replay records both the successful examples and four smaller cases where the chosen search ran out of choices. Lean proves local row identities, candidate recovery, a finite pruning lemma and numerical bounds. The written proofs establish the full graph statements. [Computation and controls](every-table/CHECKS.md) · [Lean scope](every-table/LEAN-CHECK.md) · [Rooted-forest replay](every-table/forest-replay.json)
 
@@ -12,9 +14,9 @@ For a given budget b, a single seed of order M can also be used in larger tables
 
 ## Complete finite orders
 
-For every unlabelled triangular cactus with 14, 15, 16 or 17 triangles, the recorded computation found a literal Rosa labeling. The inventories contain 98,473, 321,572, 1,063,146 and 3,552,563 shapes, respectively: 5,035,754 in total. The general conjecture remains open. The original order-14–16 records and a separate fixed-partition stream for orders 15–17 passed a compiled Lean checker. Lean proves the labels of individual accepted records; the topology, completeness and fixed-partition checks lie outside that proof. The written counting argument and separate Python checks support the graph census. [Lean proofs and replay](LEAN.md)
+For every unlabelled triangular cactus with 14, 15, 16, 17 or 18 triangles, the recorded computation found a literal Rosa labeling. The inventories contain 98,473, 321,572, 1,063,146, 3,552,563 and 11,982,142 shapes, respectively, for a total of 17,017,896. The general conjecture remains open. The original order-14–16 records and a separate fixed-partition stream for orders 15–18 passed a compiled Lean checker. Lean proves the labels of individual accepted records; the topology, completeness and fixed-partition checks lie outside that proof. The written counting argument and separate Python checks support the graph census. [Lean proofs and replay](LEAN.md)
 
-For a cactus with `n` triangles there are `2n+1` vertices and `3n` edges. At orders 14 and 15 the labels are distinct and lie in `{0, ..., 3n-1, 3n+1}`. The edge differences are exactly `{1, ..., 3n-1, 3n+1}`. This convention excludes vertex label `3n`; it is stricter than the usual near-graceful vertex convention. At orders 16 and 17, labels are distinct and lie in `{0, ..., 3n}`, with edge differences exactly `{1, ..., 3n}`: an ordinary graceful labeling.
+For a cactus with `n` triangles there are `2n+1` vertices and `3n` edges. At orders 14, 15 and 18 the labels are distinct and lie in `{0, ..., 3n-1, 3n+1}`. The edge differences are exactly `{1, ..., 3n-1, 3n+1}`. This convention excludes vertex label `3n`; it is stricter than the usual near-graceful vertex convention. At orders 16 and 17, labels are distinct and lie in `{0, ..., 3n}`, with edge differences exactly `{1, ..., 3n}`: an ordinary graceful labeling.
 
 ## What the checker verifies
 
@@ -36,12 +38,13 @@ The checker evaluates these finite series with integer arithmetic. The number of
 | 15 | 321,572 | Strict near-graceful | `7e7322b4d49dce9af8a9a00549f4335c7846242228adee69ac6b81994fbea9f0` |
 | 16 | 1,063,146 | Graceful | `fc8af7134847708da857b60c891d101635485fef39455ffb080eb4dc421d604d` |
 | 17 | 3,552,563 | Graceful | `f23387b834080f6e97a26b280f8b5bf089a49b0f275d0c1df308a56dd7799f99` |
+| 18 | 11,982,142 | Strict near-graceful | `ef9576550c877bc766ccd12e91e7bb63a80fb482e2e026132cb91f8056aba301` (ordered compact codes) |
 
-Each full audit also ran three positive and ten rejected controls. The [order-14 audit](certificate-replay14.json), [order-15 audit](evidence/audit15.json), [order-16 audit](evidence/audit16.json), and [order-17 audit](evidence/audit17.json) contain the recorded outputs. The earlier [PR #2160](https://github.com/Okidoki9903/unsolved-science/pull/2160), pinned at [commit c1b1110c7138807ecf854a61034f34d81fa0cb66](https://github.com/borisalmonacid/unsolved-science/commit/c1b1110c7138807ecf854a61034f34d81fa0cb66), reports the computation through order 13 under the usual near-graceful vertex convention. That PR is open. Taken with it and subject to review, any counterexample has at least 18 triangles. This statement uses the usual convention for orders through 13 and does not claim the stricter convention was checked at those orders.
+Each full audit also ran three positive and ten rejected controls. The [order-14 audit](certificate-replay14.json), [order-15 audit](evidence/audit15.json), [order-16 audit](evidence/audit16.json), [order-17 audit](evidence/audit17.json), and [order-18 audit](evidence/audit18.json) contain the recorded outputs. The earlier [PR #2160](https://github.com/Okidoki9903/unsolved-science/pull/2160), pinned at [commit c1b1110c7138807ecf854a61034f34d81fa0cb66](https://github.com/borisalmonacid/unsolved-science/commit/c1b1110c7138807ecf854a61034f34d81fa0cb66), reports the computation through order 13 under the usual near-graceful vertex convention. That PR is open. Taken with it and subject to review, any counterexample has at least 19 triangles. This statement uses the usual convention for orders through 13 and does not claim the stricter convention was checked at those orders.
 
 ## Common difference partitions
 
-For each order from 14 to 17, a single prescribed partition of the edge differences into triangle triples worked for every shape at that order. These are four separate partitions, one per order, and the witnesses may differ from the original census witnesses. Python checked the partition for every triangle. For order 14 Python also checked the topology and labels; for orders 15–17 the native Lean checker accepted every fixed-partition labeling, and the ordered graph hashes match the separately audited inventories. The fixed-partition property itself is checked by Python, not proved in Lean. The files, receipts and commands are in [FIXED.md](FIXED.md).
+For each order from 14 to 18, a single prescribed partition of the edge differences into triangle triples worked for every shape at that order. These are five separate partitions, one per order, and the witnesses may differ from the original census witnesses. Python checked the partition for every triangle. For order 14 Python also checked the topology and labels; for orders 15–18 the native Lean checker accepted every fixed-partition labeling, and the ordered graph hashes match the separately audited inventories. The fixed-partition property itself is checked by Python, not proved in Lean. The files, receipts and commands are in [FIXED.md](FIXED.md).
 
 ## Replay
 
@@ -54,7 +57,7 @@ python -I -B replay.py 15 <new-work-directory-15>
 python -I -B replay.py 16 <new-work-directory-16>
 ```
 
-The first command checks the included order-14 certificate. The second calibrates the direct centroid generator through order 10. For orders 15 and 16, `replay.py` generates the graph inventory, compiles and runs the source search, packs the labels and runs the checker. It verifies the graph hash and the SHA-256 of the **uncompressed** certificate stream. Compressed bytes can vary with the compression library, so the replay uses the uncompressed hash as its portable identity. The two larger compressed archives are not stored in this repository. For order 17, use the streaming census command in [FIXED.md](FIXED.md); its full certificate stream is not stored here.
+The first command checks the included order-14 certificate. The second calibrates the direct centroid generator through order 10. For orders 15 and 16, `replay.py` generates the graph inventory, compiles and runs the source search, packs the labels and runs the checker. It verifies the graph hash and the SHA-256 of the **uncompressed** certificate stream. Compressed bytes can vary with the compression library, so the replay uses the uncompressed hash as its portable identity. The two larger compressed archives are not stored in this repository. For orders 17 and 18, use the streaming census commands in [FIXED.md](FIXED.md); its full certificate stream is not stored here.
 
 | Order | Original compressed certificate SHA-256 | Expected uncompressed stream SHA-256 |
 |---:|---|---|
@@ -72,6 +75,6 @@ The search uses bounded effort and a limited candidate bank. Failure to find a l
 
 ## Scope and independence
 
-Here “independent” means algorithmically separate within this project: the checker uses diameter-centered typed tree codes and a dissymmetry count, while the direct graph generator uses incidence-tree centroids and the label search uses candidate rows. It does not mean an external team replicated the result. The order-14 archive was produced by leaf augmentation from the order-13 inventory; the order-15–17 replays generate graphs directly from their centroids.
+Here “independent” means algorithmically separate within this project: the checker uses diameter-centered typed tree codes and a dissymmetry count, while the direct graph generator uses incidence-tree centroids and the label search uses candidate rows. It does not mean an external team replicated the result. The order-14 archive was produced by leaf augmentation from the order-13 inventory; the order-15–18 replays generate graphs directly from their centroids.
 
 A targeted search of the repository's MATH-10213 pull requests and the graph-labeling survey found the through-13 PR and related infinite-family results, but no comparable higher complete finite census. This limited search cannot establish priority.

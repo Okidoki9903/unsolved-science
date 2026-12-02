@@ -9,7 +9,9 @@
 - `checkAt_sound` proves that each accepted record has `n` triangles with valid IDs and that its labels are injective on all `2n+1` vertex IDs. For `n ≡ 2,3 mod 4`, the labels are at most `3n+1` and exclude `3n`. In the other classes they are at most `3n`.
 - `distance_is_absolute` relates the computed natural-number difference to the absolute value of an integer subtraction. `ValidWitness.edgeMultiplicity` proves that every positive allowed value occurs exactly once on the graph's edges and every other value occurs zero times.
 
-The proofs cover individual records. The native driver also checks the header, record boundaries, the supplied record count and end of input. The archive replays use Lean's native compiler and runtime. Separate fixed-partition streams for orders 15–17 also passed the native Lean checker; Python checked the prescribed partitions and matched their ordered graph hashes to the audited inventories. Lean does not prove the fixed-partition or census claims. Python reads and validates gzip and records the stream hashes. The independent Python census and the written counting argument establish that the supplied graphs are connected triangular cacti, pairwise nonisomorphic and exhaustive at each reported order.
+The proofs cover individual records. The native driver also checks the header, record boundaries, the supplied record count and end of input. The archive replays use Lean's native compiler and runtime. Separate fixed-partition streams for orders 15–18 also passed the native Lean checker; Python checked the prescribed partitions and matched their ordered graph hashes to the audited inventories. Lean does not prove the fixed-partition or census claims. Python reads and validates gzip and records the stream hashes. The independent Python census and the written counting argument establish that the supplied graphs are connected triangular cacti, pairwise nonisomorphic and exhaustive at each reported order.
+
+The order-18 driver accepted all 11,982,142 records. Both the graph hash and the complete ordered witness hash agree with the fixed-table Python census. [Order-18 command and receipts](FIXED.md)
 
 ## Recorded results
 
