@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21171",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Coman's Conjecture 1: infinitely many twin-prime pairs (p, p+2) with p ≡ 2 (mod 9). This is a congruence-class strengthening of the twin prime conjecture.",
+  "spec_issue": {
+    "loophole": "The catalog gives no problem. The paper's Conjectures 1–3 (pp.1–2) say each admissible digital root 2, 5, 8 of the lesser twin prime occurs infinitely often. The count note on p.2 reports '32 have the digital root equal to 7'. That cannot be right. Digital root 7 means p ≡ 7 (mod 9), hence p ≡ 1 (mod 3), so p + 2 is divisible by 3. This is the same argument the paper gives for digital root 1. The counts 33 + 35 + 32 = 100 indicate the third class is 8.",
+    "proposed_fix": "For primes p > 3 with p + 2 also prime, prove that infinitely many have digital root 2, that is, p ≡ 2 (mod 9) (Conjecture 1, p.1). Success is an unconditional proof. Such a proof would in particular imply the twin prime conjecture. The analogous statements for classes 5 and 8 are Conjectures 2 and 3. Two weaker results do not settle Conjecture 1. First, infinitely many primes p ≡ 2 (mod 9) follow from Dirichlet's theorem, but that says nothing about p + 2 being prime. Second, a proof of the twin prime conjecture alone does not suffice either, because all but finitely many lesser twin primes could lie in classes 5 and 8. The residue class 2 (mod 9) must itself contain infinitely many lesser twin primes."
+  },
+  "artifact_file": "artifacts/davegoldblatt-twin-primes-lesser-2-mod-9/source_check.py",
+  "references": [
+    "https://openalex.org/W43766700",
+    "https://vixra.org/pdf/1405.0200v1.pdf"
+  ]
+}

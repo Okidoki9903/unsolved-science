@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21826",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Conjecture: a non-symmetric weakly associative formal power series without constant term must be the weighted arithmetic mean a x + (1−a) y.",
+  "spec_issue": {
+    "loophole": "The catalog gives no problem statement. The paper's concrete open item is Conjecture 1 (PDF p.6): weak associativity M(M(x,y),x) = M(x,M(y,x)) together with a_{1,0} ≠ a_{0,1} should force linearity. The extracted text shows '=' where '≠' must be meant. Every symmetric M satisfies the identity trivially, and the same extraction renders Corollary 1's 'a ≠ 1/2' as 'a = 1/2'.",
+    "proposed_fix": "Let M(x,y) = Σ_{k≥1} Σ_{j=0..k} a_{k−j,j} x^{k−j} y^j be a formal power series over R or C with no constant term and a_{1,0} ≠ a_{0,1}. Prove or refute that M(M(x,y),x) = M(x,M(y,x)) holds as an identity of formal series only when M(x,y) = a_{1,0} x + (1 − a_{1,0}) y (Conjecture 1, PDF p.6). Success is either a proof that all coefficients of degree ≥ 2 vanish and that a_{0,1} = 1 − a_{1,0}, or an explicit non-linear series satisfying the identity. Theorem 1's mean (4) with φ the identity uses weight a when x ≥ y and weight b when x < y. It is weakly associative (PDF p.8). When a ≠ b and a + b ≠ 1 it is non-symmetric and non-linear. It is not a counterexample: it is piecewise linear with a kink along x = y, so it is not a formal power series and lies outside Conjecture 1. If a + b = 1, it is symmetric. A symmetric series such as x + y + xy satisfies the identity trivially but is excluded by a_{1,0} ≠ a_{0,1}."
+  },
+  "artifact_file": "artifacts/davegoldblatt-weakly-associative-power-series-linearity/source_check.py",
+  "references": [
+    "https://doi.org/10.1007/s00010-025-01228-8",
+    "https://link.springer.com/content/pdf/10.1007/s00010-025-01228-8.pdf"
+  ]
+}

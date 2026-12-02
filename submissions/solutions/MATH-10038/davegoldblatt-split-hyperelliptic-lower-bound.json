@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10038",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "summary": "Construct a smooth genus-g curve over Q with at least 4g+6 rational points for every g≥2.",
+  "date": "2026-11-30",
+  "reduction": {
+    "target": "Construct a smooth genus-g curve over Q with at least 4g+6 rational points for every g≥2",
+    "argument": "For d=2g+2 set P(X)=∏_(j=0)^(d−1)(X−j). Consider y²=1+t²P(x) over Q for positive integers t. A repeated root c of the right side must be a root of P′ with P(c)≠0 and t²=−1/P(c). There are at most d−1 such critical values. The d choices 1≤t≤d give distinct squares, so at least one gives a squarefree polynomial. The smooth projective hyperelliptic model then has genus (d−2)/2=g and two distinct rational points at infinity: in coordinates u=1/x, v=y/x^(g+1), the two values at u=0 are v=±t. At x=j there are the two rational points y=±1, giving 2d+2=4g+6 distinct points in total. Base change includes the same points over every number field K. Thus any uniform bound in this convention must satisfy N(K,g)≥4g+6. The construction supplies a lower bound; it does not prove uniform boundedness. The checker finds squarefree instances for genera 2–20 via independent polynomial gcd tests over a good finite field. The genus and points-at-infinity facts are the standard hyperelliptic model formulas."
+  },
+  "artifact_file": "artifacts/davegoldblatt-split-hyperelliptic-lower-bound/certificate.py",
+  "references": [
+    "https://mathe2.uni-bayreuth.de/stoll/teaching/ArithHypKurven-SS2019/Skript-ArithHypCurves-pub-screen.pdf",
+    "https://www.mat.uniroma3.it/users/caporaso/UniformityPropertiesComp.pdf"
+  ]
+}
