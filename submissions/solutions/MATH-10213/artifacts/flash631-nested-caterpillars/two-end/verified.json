@@ -4,105 +4,120 @@
     {
       "check": "First two integer proofs and literals",
       "command": "python -I -B first_two_proofs.py",
-      "wallSeconds": 5.541,
+      "wallSeconds": 5.294,
       "result": "UNSAT 1 0 0\nUNSAT 1 0 1\nUNSAT 1 1 0\nUNSAT 1 1 1\nUNSAT 2 0 1\nUNSAT 2 1 0\nliteral controls by (residue, unit turn) {(1, 0): 5646, (1, 1): 1, (2, 0): 2953}"
     },
     {
       "check": "Order 4m proof",
       "command": "python -I -B zero_fast.py",
-      "wallSeconds": 3.935,
+      "wallSeconds": 4.024,
       "result": "0 0 unsat \n0 1 unsat \n1 0 unsat \n1 1 unsat"
     },
     {
       "check": "Large hooked orders",
       "command": "python -I -B hooked_three_fast.py",
-      "wallSeconds": 4.331,
+      "wallSeconds": 4.265,
       "result": "0 2 unsat \n1 0 unsat \n1 1 unsat \n1 2 unsat"
     },
     {
       "check": "Opposite run parities",
       "command": "python -I -B direct_three.py --min 16",
-      "wallSeconds": 3.604,
+      "wallSeconds": 3.567,
       "result": "0 1 unsat \n1 0 unsat"
     },
     {
       "check": "Equal run parities",
       "command": "python -I -B direct_three.py --equal --min 16",
-      "wallSeconds": 4.736,
+      "wallSeconds": 4.595,
       "result": "0 0 unsat \n1 1 unsat"
     },
     {
       "check": "Small orders",
       "command": "python -I -B -O small_check.py",
-      "wallSeconds": 1.061,
+      "wallSeconds": 1.066,
       "result": "{\"smallLiteral\": 7, \"finiteCases\": 2135, \"maximumOrder\": 32, \"orders\": {\"5\": 1, \"6\": 2, \"7\": 4, \"8\": 6, \"9\": 9, \"10\": 12, \"11\": 16, \"12\": 20, \"13\": 25, \"14\": 30, \"15\": 36, \"16\": 42, \"17\": 49, \"18\": 56, \"19\": 64, \"20\": 72, \"21\": 81, \"22\": 90, \"23\": 100, \"24\": 110, \"25\": 121, \"26\": 132, \"27\": 144, \"28\": 156, \"29\": 169, \"30\": 182, \"31\": 196, \"32\": 210}}"
     },
     {
       "check": "Ordinary literal replay",
       "command": "python -I -B -O zero_literal.py",
-      "wallSeconds": 3.37,
+      "wallSeconds": 3.249,
       "result": "{'reversed Skolem': 4348, 'original Skolem with switches': 1194, 'terminal repeat': 17, 'Davies': 1} unresolved first 20 []"
     },
     {
       "check": "Hooked startup and endpoint check",
       "command": "python -I -B -O generic_literal.py",
-      "wallSeconds": 28.536,
+      "wallSeconds": 27.993,
       "result": "28 exact formula inventories and 42 endpoint/rail/special-mark models agree\nthird-residue literal geometries 3936 {'shifted O': 3759, 'shifted neighbor': 70, 'shifted Bang': 85, 'direct O': 22}"
     },
     {
       "check": "Arbitrary order 4m integer proof",
       "command": "python -I -B arbitrary_zero_symbolic.py",
-      "wallSeconds": 8.048,
+      "wallSeconds": 7.876,
       "result": "32 of 32 unbounded order-4m two-joint queries UNSAT"
     },
     {
       "check": "Arbitrary order 4m literal replay",
       "command": "python -I -B -O arbitrary_zero_literal.py",
-      "wallSeconds": 24.74,
+      "wallSeconds": 19.4,
       "result": "small 4 0\nsmall 8 10\nsmall 12 100\nsmall 16 406\nsmall 20 1128\nper-recipe controls {'labeled': 362, 'rejected': 150}"
     },
     {
       "check": "Arbitrary order 4m+1 integer proof",
       "command": "python -I -B arbitrary_one_symbolic.py",
-      "wallSeconds": 31.108,
+      "wallSeconds": 21.418,
       "result": "0 0 unsat \n0 1 unsat \n1 0 unsat \n1 1 unsat"
     },
     {
       "check": "Arbitrary order 4m+1 literal replay",
       "command": "python -I -B -O arbitrary_one_literal.py",
-      "wallSeconds": 48.975,
+      "wallSeconds": 32.442,
       "result": "prefix cases 64 literal graphs 5228 {0: 5175, 1: 33, 'small named pairing': 19, 'small extra pairing': 1}"
     },
     {
       "check": "Arbitrary order 4m+2 integer proof",
       "command": "python -I -B arbitrary_two_symbolic.py",
-      "wallSeconds": 13.739,
+      "wallSeconds": 10.382,
       "result": "32 unrestricted parity and center regions UNSAT"
     },
     {
       "check": "Arbitrary order 4m+2 literal replay",
       "command": "python -I -B -O arbitrary_two_literal.py",
-      "wallSeconds": 19.873,
+      "wallSeconds": 14.793,
       "result": "small [1, 38, 215, 700, 1725]\nliteral/symbolic {'labeled': 312, 'rejected': 72}"
+    },
+    {
+      "check": "Arbitrary order 4s-1 integer proof",
+      "command": "python -I -B arbitrary_three_symbolic.py",
+      "wallSeconds": 60.494,
+      "result": "Opposite-parity two-site queries UNSAT 64 of which used the fourth pairing 2"
+    },
+    {
+      "check": "Arbitrary order 4s-1 literal replay",
+      "command": "python -I -B -O arbitrary_three_literal.py",
+      "wallSeconds": 57.483,
+      "result": "small 3 0\nsmall 7 4\nsmall 11 64\nsmall 15 300\nsmall 19 896\nsmall 23 2100\nsmall 27 4224\nindividual recipes {'rejected': 431, 'labeled': 433}"
     },
     {
       "check": "Final hooked rules",
       "command": "python -I -B -O third_literal.py",
-      "wallSeconds": 10.997,
+      "wallSeconds": 8.39,
       "result": "9684 {'shifted Bang': 1189, 'shifted O': 8354, 'direct O with H high': 74, 'direct O with H low': 67} first repaired [16, 4, 30]"
     }
   ],
   "Sha256": {
     "ARBITRARY-ONE.md": "4874c5008d770cff6c7b330b51e8cec6b5dcfc167d3589052f3e5c10a96b4a05",
+    "ARBITRARY-THREE.md": "fb407c2b957189a93094b43734e5d8b8249a845206bfcce94cddf1495851d8eb",
     "ARBITRARY-TWO.md": "4e0accdb09fa42493ab56cfee76cd8626b6a1c57e99dfd8863f18f6b2ec61a10",
     "ARBITRARY-ZERO.md": "fde28590a17fb4cf1e11907cdddeaa78c1b473033deb970e6627bd6089d8251c",
     "OTHER-RANGES.md": "daf8192f1d36448c6940243a9f9bd5f05e65bfdecfc848dec5207e6480303ec3",
-    "README.md": "15b735718ca7080ff730221dcc9e7b2014fcf158d6da9a11481a324bacd802e3",
+    "README.md": "3e8bec154d1390d44c07fcede3e788fc2f5a742daf3c1525bb03e3f45e5de07a",
     "THREE-ROTATION.md": "a2c7ae1a8a9e1be1e865526fdbc16da3680f8b6883d2a1004925271c398d706f",
     "ZERO-ROTATION.md": "88b86b550d29a480877e119593e69089d60dcee10a5c1c0dfda67096ec1ea694",
     "arbitrary-nine.json": "9249403f7add46720c92fa2e42fab30fc0159abb55e1860e30a28aa370f8f691",
     "arbitrary_one_literal.py": "b2033ec610c97bcf6c5fa887818c951661dd3358b0c37cf7da23ea533e3b919e",
     "arbitrary_one_symbolic.py": "31cbaa13b86bcf74661836f43995d0371464c5c3cb1eed68d7f8ee9110c8c6cb",
+    "arbitrary_three_literal.py": "3b3ebba275aae0fb6fa17cfab52163366cc1e9672962ceed2bf96b3f31d3b1d4",
+    "arbitrary_three_symbolic.py": "ac1ef5dcd129033a935e765895dd381cf782d8e3e8350d9fc01cf5da7928405a",
     "arbitrary_two_literal.py": "79cef154b3746ad024a2cfd93a9398522fb5228042661f3bf4d3352e901865d4",
     "arbitrary_two_symbolic.py": "e44e8cc2938c8627f81653d35e6b013589f6a6c18705e4600c034b3d2a7d4b3f",
     "arbitrary_zero_literal.py": "90a3008765aa7a865f1f62c5854974e0a0eb2e63f4ab8312e994d656b4edc4a5",
@@ -121,7 +136,7 @@
     "small.json": "eee23f66fb9cc898236c062cdbc5e1de60ff1f78f9c6896c92ac25e4601536bd",
     "small_check.py": "ca17f5214c605da098f20124612a64517529ed17d7993758affa0ba75a8768e1",
     "third_literal.py": "2ec316875cd763657b1c066fe942acf07ee8972981a3cb12e3fc2d38a123d760",
-    "verify_all.py": "aad834afe8024f3b8d619a7f5d59ef43ab105aede5cf72f51ebb1d0a7273ebad",
+    "verify_all.py": "dbbaa46ea6991318ce6e6c5143cd84b0512435b4e728841efe42ea1e1bea4f54",
     "zero_fast.py": "eaa96cc55f21a01e4cbe162a5e3affa17cc5f177ebf0f4a48368a059e2048b18",
     "zero_literal.py": "b9b0374aab963860426477edc464d230061df73fb1b23180078855444a72aaa2",
     "../density/path_density.py": "d84703426381e0fc87513c4cdde423b29cdd163034d669a0b4cd667e9c5acf4d",
@@ -133,6 +148,7 @@
     "../alternating/alternating_repeat.py": "abce5f17cd515b7ae265f23e3619594b8ba6da6c27b58ecc29e6bf378a00fa9f",
     "../alternating/alternating_zero.py": "fce43160a5e2880e23e5c685e193959a9e31b415b8cdf08d8c2cf37e47ceab06",
     "../alternating/alternating_joints.py": "160d0c256247e7304a54492661bd4808d1823bec12a4fae06c7135fe7def3bc8",
+    "../density/degree-six-two/pairings.py": "dbce181bbeec5e5b5da7a89f3aedf9de30787786882b7b1daccad72eb2aeef7c",
     "../joints/two_joint_zero.py": "7c75f397648fd4c1c461b73003bfb8af8a55c492ff08c66c35e882a4f2e932ad"
   }
 }

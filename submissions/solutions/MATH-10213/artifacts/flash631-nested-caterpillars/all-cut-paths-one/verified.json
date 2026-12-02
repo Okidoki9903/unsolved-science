@@ -1,0 +1,130 @@
+{
+  "scope": "All triangular cacti whose cut vertices induce a path, order 4m+1, unrestricted degrees",
+  "environment": {
+    "python": "3.12.14",
+    "cpu_threads": 1,
+    "dependencies": "standard library"
+  },
+  "replays": {
+    "opposite": {
+      "command": "python -I -B -O opposite/check.py",
+      "seconds": 3.897,
+      "results": {
+        "finite": {
+          "finite parameter classes": 88,
+          "minority profiles examined before mirror symmetry": 1032112,
+          "small literal profiles": 970,
+          "finite witnesses": 47,
+          "corruption controls": 1,
+          "order-five opposite-center representatives": 3
+        },
+        "original_frames": {
+          "successful original frames": 3136,
+          "failing original frames": 1216,
+          "four-failure reductions": 3
+        },
+        "analytic_controls": {
+          "2 donor cases": 248,
+          "1 donor cases": 1012,
+          "one-donor obstruction controls": 1
+        }
+      }
+    },
+    "equal": {
+      "command": "python -I -B -O equal/verify_all.py --literal 5",
+      "seconds": 20.554,
+      "results": {
+        "small literal witnesses": 4,
+        "rejected corrupt witness": 1,
+        "finite inventory": {
+          "2": {
+            "four-frame failures repaired": 4,
+            "ordered profiles in the four-frame residual": 4,
+            "paired half-words before base failures": 64,
+            "central run types checked literally": 1
+          },
+          "3": {
+            "four-frame failures repaired": 26,
+            "ordered profiles in the four-frame residual": 35,
+            "paired half-words before base failures": 1024,
+            "central run types checked literally": 3
+          },
+          "4": {
+            "four-frame failures repaired": 278,
+            "ordered profiles in the four-frame residual": 346,
+            "paired half-words before base failures": 16384,
+            "central run types checked literally": 4
+          },
+          "5": {
+            "four-frame failures repaired": 2782,
+            "ordered profiles in the four-frame residual": 3383,
+            "paired half-words before base failures": 262144,
+            "central run types checked literally": 6
+          },
+          "6": {
+            "four-frame failures repaired": 27350,
+            "ordered profiles in the four-frame residual": 33008,
+            "paired half-words before base failures": 4194304,
+            "central run types checked literally": 8
+          },
+          "7": {
+            "four-frame failures repaired": 272243,
+            "ordered profiles in the four-frame residual": 328294,
+            "paired half-words before base failures": 67108864,
+            "central run types checked literally": 10
+          },
+          "8": {
+            "four-frame failures repaired": 2745377,
+            "ordered profiles in the four-frame residual": 3313220,
+            "paired half-words before base failures": 1073741824,
+            "central run types checked literally": 13
+          }
+        },
+        "full literal census": {
+          "2": {
+            "original": 33,
+            "symmetric": 3
+          },
+          "3": {
+            "original": 508,
+            "symmetric": 11,
+            "unequal": 9
+          },
+          "4": {
+            "original": 8075,
+            "symmetric": 113,
+            "unequal": 68
+          },
+          "5": {
+            "original": 129611,
+            "symmetric": 1116,
+            "unequal": 601
+          }
+        },
+        "large tests": {
+          "symmetric graft controls": 349,
+          "maximum donors in one control": 122,
+          "unequal graft controls": 598,
+          "original controls": 283
+        }
+      }
+    }
+  },
+  "sha256": {
+    "equal/arbitrary.py": "c3903af0a06433fffa8fa7e48c435a7477087bc75ac5ef7687afb5a8fd0184a6",
+    "equal/half_inventory.py": "9fa0c487723eb7b170371bfca8983bf5ac1ef3814b2b11a0d976b16e611fe5cc",
+    "equal/README.md": "fb1a887d1851324f105ecea1741dabe9728d624d22ea4fb2f635fb6c01372bdc",
+    "equal/small.json": "3a9273b101f24c5b9774c0267d45fdf86b3fb9fa657ac2078582b1bd67991c06",
+    "equal/verify_all.py": "595ec4b43470600b5afdaad569cd6e47d74160089cb600e0c70f564494d7e365",
+    "opposite/check.py": "8bfee44849b741ff9e5bf0b09f5935805c7e6ae4d18758922775649ed570940e",
+    "opposite/donor-residual.json": "5454d8bc9dcdac2b61872dac824f63319a0e8e4018f17e61075837da58452f19",
+    "opposite/finite.py": "32191c69218868a3d915d66b70a01dfd45ae891d7a590064a0c2d5330e9f76ee",
+    "opposite/README.md": "fed2938c384f1fd154ffea51a7bdf4dc7aacb5fe5021c9a5a9c3d31b4ce32aca",
+    "opposite/repair.py": "e37c7c59d6de337f1767bcc717ece74c3a4b8c8e929e5622aaf1ce32b8e8e0c2",
+    "opposite/tiny-opposite.json": "dc0387a159de5acc287c1d0c1315bce1db0afc53fe5f0255cc8bef0dea1c953e",
+    "opposite/witnesses.json": "81339aab9d24e295b78cc1c3fe478ce80792d2ee17bf8b816f0a2a5fd7f9104f",
+    "README.md": "61dfc750eadeb8cb7e1d9cfa83d370750b130f3650fbcefd11a0b383cdb4f79b",
+    "support.py": "49fc7628fe2c23c14d844788ec540d2335a8070d3363073281bf16a940a0e4c6"
+  },
+  "packaging": "A terminal blank line was removed in support.py and opposite/repair.py. The pre-integration replay record SHA-256 is f74a494ff5339030b468f7802d98136f0c79a4beb86eab7b43ad716ccc024e89."
+}

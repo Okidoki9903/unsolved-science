@@ -37,6 +37,9 @@ def main():
          ("prefix cases 64","literal graphs 5228","'small extra pairing': 1")),
         ("Arbitrary order 4m+2 integer proof",["arbitrary_two_symbolic.py"],("32 unrestricted parity and center regions UNSAT",)),
         ("Arbitrary order 4m+2 literal replay",["-O","arbitrary_two_literal.py"],("small [1, 38, 215, 700, 1725]","312","72")),
+        ("Arbitrary order 4s-1 integer proof",["arbitrary_three_symbolic.py"],("Opposite-parity two-site queries UNSAT 64",)),
+        ("Arbitrary order 4s-1 literal replay",["-O","arbitrary_three_literal.py"],
+         ("small 3 0","small 7 4","small 11 64","small 15 300","small 19 896","small 23 2100","small 27 4224","433","431")),
         ("Final hooked rules",["-O","third_literal.py"],("9684","'direct O with H low': 67")),
     )
     result=[]
@@ -57,6 +60,7 @@ def main():
               "density/density_one_three.py","prescribed/prescribed_one.py",
               "alternating/alternating_davies.py","alternating/alternating_repeat.py",
               "alternating/alternating_zero.py","alternating/alternating_joints.py",
+              "density/degree-six-two/pairings.py",
               "joints/two_joint_zero.py")
     sources.extend("../"+name for name in siblings)
     sha={name:hashlib.sha256((HERE/name).read_bytes()).hexdigest() for name in sources}
