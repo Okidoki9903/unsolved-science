@@ -1,0 +1,54 @@
+{
+  "problem_id": "BIO-10074",
+  "design_date": "2026-12-02",
+  "task": "A bounded original-data quartet-pattern audit, supplementing existing anatomy work; no claim of a new ML/MSC reconstruction",
+  "source": "Misof et al. 2014 original masked amino-acid ortholog alignments (Supplementary Archive 7), retrieved via a Zenodo backup whose original archive size and MD5 match Dryad metadata",
+  "fixed_taxa": {
+    "T": "Tricholepidion gertschi",
+    "E": [
+      "Thermobia domestica",
+      "Atelura formicaria"
+    ],
+    "O": [
+      "Machilis hrabei",
+      "Meinertellus cundinamarcensis"
+    ],
+    "P": [
+      "Ephemera danica",
+      "Epiophlebia superstes",
+      "Periplaneta americana",
+      "Tetrix subulata",
+      "Drosophila melanogaster",
+      "Apis mellifera",
+      "Tribolium castaneum",
+      "Bombyx mori"
+    ]
+  },
+  "panels": "All 2*2*8 = 32 combinations of one E, one O and one P with T, without selecting favorable taxa after examining signal",
+  "topologies": [
+    "TE|PO: Tricholepidion + other silverfish",
+    "TO|EP: Tricholepidion branches before other silverfish + winged insects when rooted at O",
+    "TP|EO: Tricholepidion + winged insects"
+  ],
+  "method": "On each original masked gene alignment and panel, retain only columns in which all four taxa have one of the 20 unambiguous standard amino acids. An unordered two-state 2:2 column supports its matching quartet split by one parsimony step relative to the other two. Count exact informative pattern totals for each split. Do not interpret this as a fitted evolutionary-model gene tree.",
+  "gene_vote": "Unique largest informative-pattern count for a gene; zero-information genes and ties are reported separately. These are parsimony-pattern plurality counts, not a statistical gene-concordance factor or an incomplete-lineage-sorting estimate.",
+  "coverage": "Report missing taxon records, zero complete columns, zero informative columns, total retained complete sites, and all 1478 input loci; no concealment of undecisive loci",
+  "sensitivity": [
+    "All genes with >=1 fully observed quartet column",
+    "Require >=50 fully observed quartet columns and >=10 informative 2:2 columns",
+    "Require >=500 fully observed quartet columns",
+    "Repeat exact pattern counts with explicit 6-group recoding: AGPST / C / DENQ / FWY / HKR / ILMV"
+  ],
+  "uncertainty": "2000 seeded locus bootstrap resamples of the per-gene informative-site margin for TE versus each alternative, conditioning on the fixed quartet taxa and aligned loci. This is not clade bootstrap support, species-level replication, or probability that the topology is true.",
+  "validation": "Independently verify pattern-step equivalence by a Sankoff/Fitch implementation on all 4^4 small-alphabet site patterns and directly recompute a deterministic subset of original columns; confirm source checksums and repeated analysis byte identity",
+  "prior_work": "PR3496 (open) and PR2733 (closed/unmerged) concern naming/circumscription ambiguity; PR3828 already contributes anatomical parsimony bounds. This work does not claim those arguments or anatomical computations as novel.",
+  "limits": [
+    "Simple unordered parsimony is sensitive to homoplasy, long branches and compositional heterogeneity",
+    "The 6-group recoding is a robustness check rather than a full evolutionary model",
+    "Fixed reference panels sample only part of the 144-taxon phylogeny",
+    "Ortholog loci may not be statistically independent",
+    "A favorable result cannot fix the taxonomic-rank convention",
+    "The separate curated ML point-tree audit contains no gene or bootstrap samples"
+  ],
+  "dataset_stage_gate": "Supplementary Archive 7 contains the per-locus masked alignments preceding additional representative-domain selection in author final supermatrix C. Do not describe Archive 7 as the final published C matrix. If available in Archive 8, also report complete-case quartet site totals from author final C as a separate column-filter sensitivity, without locus-bootstrap or independent-replication claims. This stage check was added after the first Archive 7 run completed but before its numerical topology results were inspected."
+}

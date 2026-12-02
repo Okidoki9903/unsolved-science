@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10074",
+  "title": "Original-locus support and conflict for the relic silverfish placement",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py cache/Misof.tar.gz rerun",
+    "expected_runtime_minutes": 5
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 20261202,
+  "deterministic_notes": "Exact quartet parsimony, fixed taxa, columns and seeds. Canonical input extraction and independent Sankoff and tree checks.",
+  "datasets": [
+    {
+      "name": "Original Dryad Misof et al. supplementary archives",
+      "url": "https://zenodo.org/api/records/4978370/files/Misof_et_al_Supplementary_Archives.tar.gz/content",
+      "sha256": "a353ace752efefa75acbb24cc3bc858c31abe0b1b764dad56b12909d1ba9406c",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "Open Tree of Life study ot_211 tip aliases",
+      "url": "https://raw.githubusercontent.com/OpenTreeOfLife/phylesystem-1/295e9f638d8a572ea04eb358c1c1314f313e2705/study/ot_11/ot_211/ot_211.json",
+      "sha256": "7977d25e2ca652b9ecacaf51f99f784af72d58ddb7d2bfc3850f948bc1b2f8c7",
+      "license": "Open Tree CC0 dedication where pre-existing terms permit."
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "94d5b332ebc6f6faeb7551a7d71986cb24f65148c1955480ecc105bb3a5e8e72"
+    },
+    {
+      "path": "audit_author_trees.py",
+      "sha256": "f98adce7c4a0acb77a63c9e6d65f5c9277948a3b00cd7a6f01e9251ba2d6a301"
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "1f2dbd3c01256ed72d5eaf8eca7b115d4a59761366e1125c3a97b65bdcdd162a"
+    },
+    {
+      "path": "extract_author_trees.py",
+      "sha256": "6296e114c634049f6b65aea09b4bf6de8d2cb6b08a6ee3e37990434eb67a00d1"
+    },
+    {
+      "path": "extract_focal.py",
+      "sha256": "33e2b0e14ccabf37d3546df0e015f53137f78e06059d293d33944a3cd661ccc4"
+    },
+    {
+      "path": "final_c_sensitivity.py",
+      "sha256": "3798e08049420dcc4a7642f36fce6a235504f88989c0d00a99bb81c0ad61a9ab"
+    },
+    {
+      "path": "molecular_protocol.json",
+      "sha256": "8ccaf079a6b370f770ee5227cd06a7068ba11d84828a8b72950cc49343875551"
+    },
+    {
+      "path": "quartet_patterns.py",
+      "sha256": "c91b95fe44ea1d3f75a740664c9a55e64d537bd4b49271c155c7e0068196bb60"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "f1081447af57e18e97c445bf7e881d166552c7adac95f17093cc912d743c97c4"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "79ad94f8f5cbaa9aade866ab4d61ea5f512616c78fda3ff33e43555fc1b81af6"
+    },
+    {
+      "path": "verify_author_trees.py",
+      "sha256": "214e1eebebc1c9578ab45187a578289506a60554442ed5049ef884fce36047db"
+    },
+    {
+      "path": "verify_quartets.py",
+      "sha256": "7f54ac2d991803a31cdac38d7327b0b918f2a07e00a1b0820a2081d0dfe45334"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "loci",
+      "value": 1478,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "primary_silverfish",
+      "value": 689,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "primary_basal",
+      "value": 170,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "primary_winged",
+      "value": 140,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "summaries_favoring_silverfish",
+      "value": 192,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "final_c_columns",
+      "value": 413459,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    }
+  ]
+}
