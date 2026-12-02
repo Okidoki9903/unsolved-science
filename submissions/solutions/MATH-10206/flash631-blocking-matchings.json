@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10206",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": ["OpenAI Codex", "Lean 4.36.0", "Python 3"],
+  "summary": "An empty-board counterexample requires a smaller-palette winning path to a Bob turn with all colors used and two distinct vertices whose remaining colors can each be assigned to distinct available neighbors. A consequence is palette monotonicity when deleting one vertex leaves just one partition among all proper k-colorings. This covers graphs with multiple optimal partitions and arbitrarily large game coloring number.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/flash631-blocking-matchings/README.md",
+  "proof_file": "artifacts/flash631-blocking-matchings/AnchoredPalette.lean",
+  "reduction": {
+    "target": "A covering matching at each of two distinct uncolored vertices on the same reachable turn, and a sufficient condition on a one-vertex deletion",
+    "argument": "At a Bob turn on a smaller-palette winning path, define a vertex to be vulnerable when a matching assigns every still-legal color to a different uncolored neighbor that can use it. Such a matching exactly characterizes whether a future legal sequence can block all reserved colors there. A first fresh name beyond the simulated palette removes no reserved color. With at most one vulnerable vertex, Alice can protect it immediately and all other vertices retain a legal reserved color. If deleting one vertex fixes the partition of every proper k-coloring, using all k names fixes their assignments on the remaining core, which rules out these matchings. The full general monotonicity question remains open."
+  },
+  "references": [
+    "https://doi.org/10.1006/jctb.1998.1878",
+    "https://doi.org/10.1016/j.dam.2024.01.007",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3612",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1296"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The matching test gives a necessary condition for an empty-board reversal and yields a monotonicity criterion when deleting one vertex leaves a unique color partition. It builds on the unique-partition transfer method in PR #3612, which is credited in the proof.",
+    "searched": [
+      "Hollom 2024 paper",
+      "2026-12-02 web search",
+      "GitHub MATH-10206 PRs",
+      "prior_art.py online: partial; 429 and 404",
+      "local prior-art index absent"
+    ],
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2308.03528",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3612",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/1296",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3685",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3696",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Gives a matching test for a possible color-game counterexample.",
+    "why_it_matters": "The test identifies a condition a counterexample must meet and gives a safe class of graphs.",
+    "honest_size": "brick",
+    "honest_size_reason": "The criterion uses an earlier transfer method but leaves the general question open.",
+    "if_scaled": "It may help rule out further graph classes or focus exact searches.",
+    "limits": "A matching is a possible blocking sequence, not a forced winning strategy. The general empty-board question remains open."
+  }
+}
