@@ -2,11 +2,11 @@
   "baseCommit": "9d2a5c4e874b39db9b03ed65fd520c98561177db",
   "logicalProcessors": 1,
   "evidenceSource": "Git-index file bytes",
-  "relativeLinksChecked": 210,
+  "relativeLinksChecked": 219,
   "python": {
     "version": "3.12.14",
     "command": "python -I -B check.py",
-    "elapsedSeconds": 254.156,
+    "elapsedSeconds": 353.531,
     "result": {
       "pure/check.py": {
         "verifiedOrders": 2051,
@@ -463,8 +463,114 @@
         "finiteSiteTargets": 14280,
         "finiteUnknowns": {},
         "sampledFormulaPlacements": 3556,
-        "elapsedSeconds": 128.678658
-      }
+        "elapsedSeconds": 33.895813
+      },
+      "private/hooked-verify.py": {
+        "trials": [
+          0,
+          1,
+          3
+        ],
+        "verifiedByResidue": {
+          "2": 4716,
+          "3": 16416
+        }
+      },
+      "private/repeated/finite.py": {
+        "0": {
+          "orders": 63,
+          "maximumOrder": 252,
+          "verifiedSitesUpToReflection": 3969
+        },
+        "1": {
+          "orders": 63,
+          "maximumOrder": 253,
+          "verifiedSitesUpToReflection": 4032
+        }
+      },
+      "branching/check_bulk.py": {
+        "verifiedByResidue": {
+          "0": 552,
+          "1": 2095,
+          "2": 2099,
+          "3": 1678
+        },
+        "rejectedControls": 8
+      },
+      "branching/check_two_sites.py": {
+        "orders": {
+          "240": 435,
+          "244": 435,
+          "248": 465,
+          "372": 1035,
+          "416": 1326,
+          "460": 1596
+        },
+        "verifiedLabelings": 5292
+      },
+      "density/path_density.py": "residue 0 literal witnesses 1928 out of 2000\nresidue 1 literal witnesses 2000 out of 2000\nresidue 3 literal witnesses 7 out of 2000\nhooked three, exact one-direction fraction 20 0.0013751972316806264\nhooked three, exact one-direction fraction 100 0.0020897466347045424\nhooked three, exact one-direction fraction 300 0.0023822548952602087\n264 prescribed distributions including all added triangles at one joint",
+      "density/ookeefe_density.py": "20 {'final left collision': 130, 'labeled': 177, 'forced early collision': 160, 'coincident exceptional labels': 33}\n50 {'labeled': 182, 'final left collision': 114, 'forced early collision': 178, 'coincident exceptional labels': 26}\n100 {'coincident exceptional labels': 13, 'labeled': 193, 'forced early collision': 197, 'final left collision': 97}\n200 {'labeled': 202, 'final left collision': 112, 'forced early collision': 179, 'coincident exceptional labels': 7}",
+      "density/words2.py": "1092 literal certificates, 108 exact obstructions to this nested orientation.\nFirst obstruction: (30, 'RRLRRLRRLRLLRLLRLRLRRLLRLLRLRLRRLLRRLRLLRRLRLLRRLLRRLLRRLLRRLLRLRRLRRLRRLRRLLRLLRRLRRLRLRRLRLLRLRLRRLRLRLLRLLRRLRLRRLRLLR', (39, 64, 304, 64))\nUnrestricted draws: 158 regular in both directions, 139 forward successes, 7 blocked both ways.",
+      "density/okee2.py": "3685 complete hooked graphs; 715 one-sided walk obstructions correctly predicted.",
+      "density/density2.py": "m=100: 557/12000 simultaneous Hilton obstructions, 1/12000 joint four-test obstructions\nm=1000: 673/12000 simultaneous Hilton obstructions, 2/12000 joint four-test obstructions\nm=10000: 844/12000 simultaneous Hilton obstructions, 2/12000 joint four-test obstructions\nAnalytic limiting success probability: 0.9324251724478453",
+      "density/offset_control.py": {
+        "tailRowComparisons": 40320,
+        "OKeeffeTargets": 12864,
+        "wordsAndPairings": 384,
+        "HiltonTargets": 13248,
+        "OKeeffeThresholdHits": 252
+      },
+      "density/density_one_two.py": "small {'other': 8252, 'pass': 7876, 'both hits': 1280}\nlarge {'traded hit': 151, 'pass': 180, 'both hits': 53} regular 96 literal combinations {('traded hit', True): 151, ('pass', False): 71, ('pass', True): 109, ('both hits', False): 53}",
+      "density/density_one_three.py": {
+        "additionalWords": 512,
+        "deterministic": {
+          "degree six": 72,
+          "prescribed joint loads": 144
+        },
+        "pairingsChecked": 2044,
+        "placements": {
+          "Bang": 1100,
+          "Bang turn": 473,
+          "O'Keefe": 2696,
+          "outside theorem and unresolved": 4435,
+          "regular audited": 406,
+          "terminal one above B": 244
+        },
+        "smallNormalizedWords": 8192
+      },
+      "joints/two_joint_zero.py": "small exact 32509 outstanding []\nsmall repeated joints in residue one 36\nlarge literal controls passed",
+      "joints/three_joint_zero.py": "small literal counts [2730, 3185] unresolved []\nlarge literal cases 407",
+      "joints/two_joint.py": "2600 small classes with 2 joint pendants, including repeated sites, checked literally through order 50.\n29900 small classes with 3 joint pendants, including repeated sites, checked literally through order 50.",
+      "joints/four_joint.py": "Four base-table obstructions; all 570 differences and prescribed joints verified after the unit turn.",
+      "joints/two-near-three/construct.py": {
+        "checked": 12940,
+        "byConstruction": {
+          "small same": 42,
+          "small distinct": 364,
+          "same": 346,
+          "end": 322,
+          "central": 334,
+          "cross": 6255,
+          "both ends": 12,
+          "late": 5265
+        }
+      },
+      "joints/three-near-three/small.py": {
+        "orders": [
+          7,
+          11,
+          15,
+          19,
+          23,
+          27
+        ],
+        "distinctSiteCases": 1716,
+        "repeatedSiteCases": 650
+      },
+      "alternating/alternating_zero.py": "1 4\n2 20\n3 121\n4 790\n5 5314\nsmall outstanding []\nlarge literal 838",
+      "alternating/alternating_joints.py": "1 5\n2 30\n3 195\n4 1309\n5 8900\nunresolved []\n360 large examples with unrestricted left runs",
+      "alternating/alternating_hooked.py": "1 9\n2 51\n3 322\n4 2135\n5 14445\nsmall unverified []\n792 long unrestricted-multiplicity cases passed",
+      "alternating/parity3.py": "1616 literal degree sequences, hook ranges and full spectra"
     }
   },
   "integerArithmetic": {
@@ -2246,7 +2352,7 @@
     "NEAR2.md": "738c7d45eda840946ce762c50a2d7af10f2ce876d6b1fed27abe3fa572fe5fce",
     "NestedBounds.lean": "9baced370ce98e741ee9a11d968699e2ddec040fb137345cab41686afe84e353",
     "ONE.md": "7c5d8eeb385e71c65e1ab6b1224ec43874e6dd3dd71c1d1b4362c20115001bd7",
-    "README.md": "d1e811600a326305195ee67731b2821e15fbb15a0a1edd9a3b357fd06240a48e",
+    "README.md": "28fb9cb466c1894fc9377cb5e737065b9d403b9964e0989764cda3e2d22a1cb2",
     "ZERO-THREE.md": "e9b5b368a1c1ee3f1adadb8718209121e2dad83adf8157715f322c8a277dc747",
     "alternating/ALTERNATING-DAVIES.md": "845dd190d656c789b4c5b7f1dcbc1277497172a48e0750bb8fcc9da9b48be713",
     "alternating/ALTERNATING-HOOKED.md": "1cae3ddef08668233bc629f4585804b586b82d6396912396bee22317189aed1a",
@@ -2280,7 +2386,7 @@
     "branching/literal.py": "be590bf159cf9b2014c4e8906bc22c3fa524f2cf06ea1f385a35f61515e5e45f",
     "branching/prove_two_sites.py": "139f8efcd425e802ea60a791e248d80829375ff0dd794d22e318fd72c1ccb9da",
     "branching/recipes.py": "d88d0dcd67cc7aba0b5e6e1b70a7e48fd7e72dd578943ebfcb20d51e301aaf1b",
-    "check.py": "e2bd265c18e5cd2f96696b23da0b7123661321a954f586b80688056ab5ad0ff6",
+    "check.py": "4d7cd5fc2e9c5accad742e5d501d2cfe43848a03bc9a917987fda7b1b756c27e",
     "check_one.py": "1f398ac2bf33e6e5778a21fef27a49589498a8721bd63ad93532edd247f4d45e",
     "check_zero_three.py": "40585affd83c184b938722088bcd9227359d2f3ef804fb760c15f9ae3a8c852c",
     "density/COMBINED-TWO.md": "60e59292ffbb713f630aaa89719bbc73bca40c4bf017fa612f5ad11a100ba5f3",
@@ -2290,7 +2396,7 @@
     "density/O-THREE-DENSITY.md": "d38e032153a17ab27662ce1ed4e4583fa00d5d3bc222216156927d56431c134a",
     "density/OKEEFE-TWO.md": "103efca9356afbf94ce2d07a2b86ea65f7c0773642cd4d05c5f7e53b9e900165",
     "density/ORDINARY-DENSITY-ONE.md": "4b424d7c762076115384f9c72e362c89817dac0c7c38615e783c4c72d5ab3bb6",
-    "density/README.md": "ead70e265ad0ddb96ac6d244ffc9efff1bdd0c1b8cee1195c2f7deb77f4c6a44",
+    "density/README.md": "a0075d36ffbe15e84592be24e05bc7bb071fc1cb02ae6efebd6ffe1e5ce5c5b4",
     "density/SIX-NORMALS-TWO.md": "d38413a7bd46d48d1e00542ba1ed3eaab35a23619fc28b24a98977aac111befb",
     "density/density2.py": "19f359facc428d5f7df85df7b1f89c0b789eb227eef592102d1b3d509e0592ee",
     "density/density_one_two.py": "c7e3e0f34183cd9e85558fd87fead00d65b91e222b9b29d915ba9e77d5174318",
@@ -2371,7 +2477,10 @@
     "pure/ZERO.md": "5788859ff34341c5d12e9608eb96a867242e2f870cc6c6a15449da198cf6d384",
     "pure/check.py": "db064c8404e0d6170667d427731641dbbc0f9761be5950f3bcd4081e692cd56a",
     "small.json": "e7e13e40439203e81ddc63ff0583d06f62e865c6b48d283f66b3414ee8e1d6f9",
-    "flash631-nested-caterpillars.json": "d419a6ae2461126823eeb23c5b430eace6aba6ba082a27f785afe66005c1bd2a"
+    "flash631-nested-caterpillars.json": "2b564a34b904e549ec4b51fda0139c6becdb13551c4be362455d24a1df07addb",
+    "density/DENSITY-ONE-THREE.md": "00cf787e69eb8a2e50270586474faf0b88dbaf9b6866ba2d558bacfd40947485",
+    "density/density_one_three.py": "bdec26623c4938722c5a57db6bcc33388ab110bb649d7d2676f2940a6ebbee4d",
+    "density/LINEAR-AND-DEGREE.md": "b2e8a0dbd13d18b4a7e95da401ed178b432aec2535cb2ca8aeb9786fa68b8fe6"
   },
   "jointIntegerArithmetic": {
     "command": "python -I -B joints/prove_tail3.py",
@@ -2937,6 +3046,33 @@
         "path_density.py": "d84703426381e0fc87513c4cdde423b29cdd163034d669a0b4cd667e9c5acf4d",
         "okee2.py": "4a0d6a8e20bdde45caf795e501b0e4eb7d26182e4d15a06c59090729a064f3bb"
       }
+    }
+  },
+  "densityOneThreeReplay": {
+    "source": "Git-index bytes, same Python aggregate above",
+    "result": {
+      "additionalWords": 512,
+      "deterministic": {
+        "degree six": 72,
+        "prescribed joint loads": 144
+      },
+      "pairingsChecked": 2044,
+      "placements": {
+        "Bang": 1100,
+        "Bang turn": 473,
+        "O'Keefe": 2696,
+        "outside theorem and unresolved": 4435,
+        "regular audited": 406,
+        "terminal one above B": 244
+      },
+      "smallNormalizedWords": 8192
+    },
+    "analyticScope": "Every interval-balanced word for s >= 20 and discrepancy <= s/4 - 4. The probability bound and passage to unlabelled shapes are proved in density/DENSITY-ONE-THREE.md.",
+    "submissionFileSha256": "2b564a34b904e549ec4b51fda0139c6becdb13551c4be362455d24a1df07addb",
+    "officialChecks": {
+      "tools/unsolved.py check": "PASS, reduction, 23 Lean declarations; human review of reduction required",
+      "scripts/verify_submissions.py (explicit submission)": "1 passed, 0 failed, 1 needs human review",
+      "leanScope": "Existing arithmetic lemmas. The density and prescribed-load arguments are written proofs with Python controls."
     }
   }
 }

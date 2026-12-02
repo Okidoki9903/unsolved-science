@@ -19,6 +19,7 @@ def main():
         "branching/check_bulk.py", "branching/check_two_sites.py",
         "density/path_density.py", "density/ookeefe_density.py", "density/words2.py",
         "density/okee2.py", "density/density2.py", "density/offset_control.py", "density/density_one_two.py",
+        "density/density_one_three.py",
         "joints/two_joint_zero.py", "joints/three_joint_zero.py",
         "joints/two_joint.py", "joints/four_joint.py",
         "joints/two-near-three/construct.py", "joints/three-near-three/small.py",

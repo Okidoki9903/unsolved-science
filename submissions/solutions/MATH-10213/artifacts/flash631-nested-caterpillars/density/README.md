@@ -5,10 +5,12 @@ Let $F_n$ be the fraction of unlabelled triangular cacti with $n$ triangles whos
 $$
  F_{4m+1}=1-O(e^{-cm}),\qquad
  F_{4m}=1-O(1/m),\qquad F_{4m+2}=1-O(1/m),\qquad
- \liminf F_{4m+3}\ge 0.36945546\ldots
+ F_{4m+3}=1-O(e^{-cm}).
 $$
 
-for some $c>0$. The earlier lower limit $35/36$ for orders divisible by four is improved by comparing two pairings on the same word. The new proof gives $\limsup m(1-F_{4m})\le3/(2\pi)$. [Order-$4m$ comparison](ORDINARY-DENSITY-ONE.md) At orders $4m+3$ this note gives a finite binomial count from Hilton's pairing. An independent construction from O'Keefe's pairing raises the guaranteed limiting fraction above 36.9 percent. A three-pair exchange in Hilton's table gives $F_{4m+2}\to1$ by comparison with O'Keefe's table, with $\limsup m(1-F_{4m+2})\le75/(8\pi)$. The earlier eight-layout proof gives a separate lower limit strictly greater than $23999/24000$. The fractions use the uniform distribution on different graph shapes within this class. [Literal checker and finite count](path_density.py) · [O'Keefe construction at residue three](O-THREE-DENSITY.md) · [Order-$4m+2$ comparison](DENSITY-ONE-TWO.md) · [Eight-layout proof](SIX-NORMALS-TWO.md)
+for some $c>0$. The earlier lower limit $35/36$ for orders divisible by four is improved by comparing two pairings on the same word. The new proof gives $\limsup m(1-F_{4m})\le3/(2\pi)$. [Order-$4m$ comparison](ORDINARY-DENSITY-ONE.md) At orders $4m+3$, two pair exchanges label every word whose letter counts stay close to half on each interval. This proves density one with an exponential bound on the uncovered fraction. The earlier Hilton binomial count and the 36.9 percent bound from a single O'Keefe pairing remain independent estimates. [Complementary hooked pairings](DENSITY-ONE-THREE.md) A three-pair exchange in Hilton's table gives $F_{4m+2}\to1$ by comparison with O'Keefe's table, with $\limsup m(1-F_{4m+2})\le75/(8\pi)$. The earlier eight-layout proof gives a separate lower limit strictly greater than $23999/24000$. The fractions use the uniform distribution on different graph shapes within this class. [Literal checker and finite count](path_density.py) · [O'Keefe construction at residue three](O-THREE-DENSITY.md) · [Order-$4m+2$ comparison](DENSITY-ONE-TWO.md) · [Eight-layout proof](SIX-NORMALS-TWO.md)
+
+At order $4s-1$ the same two pairings cover every distribution of $k$ joint pendants when $3k<4s-34$, and every cut-path shape of maximum degree six for $s\ge27$. [Deterministic bounds](LINEAR-AND-DEGREE.md)
 
 ## The underlying counting measure
 
