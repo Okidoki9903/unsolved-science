@@ -45,7 +45,7 @@ $$
 \ \ge\ \frac{1}{2v_*}
 =\frac{2+(1-q)^2}{4q^2}.
 $$
-The same proof applies on a path with healthy exterior and a singleton at its midpoint, since the comparison arc stays strictly inside the path and the stationary law is the same conditioned product measure. This establishes the lower side of the mixing problem under either boundary convention. A matching lower bound on the spreading speed, a matching mixing upper bound, and cutoff remain separate questions.
+The same proof applies on a path with healthy exterior and a singleton at its midpoint, since the comparison arc stays strictly inside the path and the stationary law is the same conditioned product measure. This establishes the lower side of the mixing problem on the ring and on the path with healthy exterior. A matching lower bound on the spreading speed, a matching mixing upper bound, and cutoff remain separate questions.
 
 ## Exact check and prior work
 
