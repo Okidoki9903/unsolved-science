@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20434",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "date": "2026-12-01",
+  "summary": "The 'open problem of Mohar and Thomassen' in the title is three questions with different answers, all settled in print, and the entry does not say which one or what a cycle is. Shortest contractible cycle: polynomial (Ren-Mo 2006, the source; Cabello 2010). Shortest two-sided cycle: polynomial (Ren-Mo 2006). Shortest surface separating cycle: NP-hard (Cabello 2010, 'This answers a question posed by Mohar and Thomassen'), so an algorithm cannot be expected there. Lean witnesses for the ambiguity: (1) closed walks of given class and length correspond exactly to walks in the orientation double cover, so the closed-walk reading of the two-sided question is breadth-first search, and it is degenerate because an edge walked back and forth already counts; (2) with closed trails the answer still differs from the answer for cycles: in the bowtie with all signs negative there is a two-sided closed trail of length 6 and no two-sided cycle; (3) the one-sided cycles satisfy the 3-path-condition behind Thomassen's algorithm and the two-sided cycles do not, so a submission that only runs Thomassen's method does not answer the question.",
+  "spec_issue": {
+    "loophole": "The entry is listed as an open frontier with no statement. Its source (Ren and Mo, Sci. China Ser. A 49 (2006) 212-224) claims the polynomial algorithms for the contractible and two-sided questions, and Cabello (ACM Trans. Algorithms 6(2), 2010) proves that finding a shortest separating cycle is NP-hard and says that this answers the question of Mohar and Thomassen. A solver can also exploit the undefined word 'cycle'. Read as closed walk, the two-sided question is breadth-first search in the orientation double cover (Lean: ShortCycles.lift_iff) and every edge gives an answer of length 2 (back_and_forth). Read as closed trail, the bowtie with all edges negative has a two-sided solution of length 6 although it has no two-sided cycle (bowtie). Finally, Thomassen's polynomial method applies only to families with the 3-path-condition, which the two-sided cycles fail on K_{2,3} with one negative edge (twosided_not_three_path), while the one-sided cycles satisfy it (onesided_three_path).",
+    "proposed_fix": "Mark the entry resolved and replace it by three separate statements for a graph with a rotation system and signature, where a cycle is a closed walk without repeated vertices: (a) shortest contractible cycle, polynomial (Ren-Mo 2006; Cabello 2010); (b) shortest surface separating cycle, NP-hard (Cabello 2010; deciding existence is NP-complete, Cabello, Colin de Verdière and Lazarus 2011); (c) shortest two-sided cycle, polynomial (Ren-Mo 2006). A verifier for (a) or (c) must check that the returned vertex sequence has no repetition. A submission that only runs Thomassen's 3-path-condition algorithm, or breadth-first search in the double cover, must be rejected."
+  },
+  "artifact_file": "artifacts/unbowedgod-short-cycles-surfaces-spec-lean4/ShortCycles.lean",
+  "proof_file": "artifacts/unbowedgod-short-cycles-surfaces-spec-lean4/ShortCycles.lean",
+  "references": [
+    "https://doi.org/10.1007/s11425-005-0012-6",
+    "https://doi.org/10.1145/1721837.1721840",
+    "https://doi.org/10.1137/100810794",
+    "https://arxiv.org/abs/0807.1620"
+  ]
+}
