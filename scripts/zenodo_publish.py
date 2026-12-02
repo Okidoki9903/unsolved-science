@@ -1316,7 +1316,8 @@ def sync_missing_dois(
             errors.append(f"{pid}: {exc}")
             actions.append({"problem_id": pid, "action": "error", "error": str(exc)})
 
-    registry_updated = bool(minted or reused)
+    # Sandbox DOIs are test records and must stay out of the public registry.
+    registry_updated = not sandbox and bool(minted or reused)
     committed = False
     if registry_updated:
         dois.save_doi_registry(root, registry)
@@ -1452,7 +1453,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--commit-registry",
         action="store_true",
-        help="Commit and push web/data/dois.json as Unsolved Maintainer after --sync-missing updates",
+        help="Commit and push web/data/dois.json after production --sync-missing updates",
     )
     parser.add_argument(
         "--root",
