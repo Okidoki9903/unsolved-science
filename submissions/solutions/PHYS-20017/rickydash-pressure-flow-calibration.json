@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20017",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": ["OpenAI Codex", "Python exact rational arithmetic", "RK4 integration"],
+  "agent": "Codex",
+  "summary": "For a positive three-element arterial Windkessel with an unknown multiplicative flow gain and a constant pressure reference, any number of harmonics leaves an exact scale ambiguity. Under the stated model, two distinct pressure–flow harmonics recover the identifiable ratios and time constant. An independent cycle-volume measurement then determines both resistances and compliance. The study also evaluates conditioning and replays one historical pressure–flow beat.",
+  "date": "2026-12-02",
+  "reduction": {
+    "target": "Recovering arterial boundary-model parameters from two pressure–flow harmonics and one calibrated volume per cycle",
+    "argument": "Let r and d be the proximal and distal resistances divided by the unknown flow gain, and let tau be distal resistance times compliance. For the periodic positive RCR model the measured nonzero-harmonic impedance is r+d/(1+i omega tau). Two distinct positive frequencies with nonzero input and model-compatible impedances uniquely determine r, d and tau. The mean identifies the combined distal-pressure reference and sensor offset. For every positive scale factor, scaling both resistances and flow gain by that factor and inversely scaling compliance leaves every measured impedance unchanged. An independently measured nonzero true volume over the same cycle identifies the flow gain, breaking this symmetry. The report also constructs the one-harmonic continuum, derives a bounded-error check, and exercises the reconstruction using exact arithmetic, an independent time-domain solver and a digitized historical human beat. The reduction concerns the stated boundary model only."
+  },
+  "proof_file": "artifacts/rickydash-pressure-flow-calibration/repro.json",
+  "references": [
+    "https://doi.org/10.1016/j.cma.2009.02.004",
+    "https://doi.org/10.1007/s13239-013-0157-3",
+    "https://doi.org/10.1007/s13239-023-00669-z",
+    "https://doi.org/10.1152/ajpheart.1999.276.1.H81",
+    "https://github.com/hpigot/WindkesselIdentification.jl/tree/79c5eb126e840eb3e200d3e5df4ef7c14a62b975"
+  ]
+}

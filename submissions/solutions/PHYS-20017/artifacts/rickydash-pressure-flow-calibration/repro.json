@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20017",
+  "title": "Identifiability and calibration of arterial pressure\u2013flow boundary-model parameters",
+  "entrypoint": {
+    "script": "verify.py",
+    "command": "python symbolic.py && python fetch.py cache && python verify.py --data-dir cache --output-dir rerun",
+    "expected_runtime_minutes": 1
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 20261202,
+  "deterministic_notes": "Exact rational checks, seeded synthetic noise, and a deterministic digitized recording replay. Runtime metadata in output may vary by host.",
+  "datasets": [
+    {
+      "name": "aflow.csv",
+      "url": "https://raw.githubusercontent.com/hpigot/WindkesselIdentification.jl/79c5eb126e840eb3e200d3e5df4ef7c14a62b975/data/stergiopulos1999_data/aflow.csv",
+      "sha256": "b75671ab9411dff5c11fd36200967333b992daf3b9aaf5a38c41f6dbc9335a61",
+      "license": "Public upstream repository with MIT notice; original recording attribution in report"
+    },
+    {
+      "name": "apressure.csv",
+      "url": "https://raw.githubusercontent.com/hpigot/WindkesselIdentification.jl/79c5eb126e840eb3e200d3e5df4ef7c14a62b975/data/stergiopulos1999_data/apressure.csv",
+      "sha256": "dbfb7a2159a4afd5b5b2016265bcba6ff1bf4269a6e0899efdfba6633f8ae0a3",
+      "license": "Public upstream repository with MIT notice; original recording attribution in report"
+    },
+    {
+      "name": "fits.csv",
+      "url": "https://raw.githubusercontent.com/hpigot/WindkesselIdentification.jl/79c5eb126e840eb3e200d3e5df4ef7c14a62b975/test/reference/fits.csv",
+      "sha256": "5d61ce0f90579bfe28378ca56f262817ad880ec63d06419b4f96abb2922731b7",
+      "license": "Public upstream repository with MIT notice; original recording attribution in report"
+    }
+  ],
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "cd32b6841d2d7697f0a6ea17ea62a20aa787be4a13d0212d70ffbacad1c1a991"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "60c82f69fd3a121df7bae9ce064d776ab9cabdd2c6c5ea1d2a3ba8fba71fd339"
+    },
+    {
+      "path": "fetch.py",
+      "sha256": "0a30e8365b0b854c982a94fb20593985714e8db192b9f661ab021159bbc58e9b"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "1f06ac8c8700f64fb513fbaf17fd6203094941324588ac8287b5a116e27cbe9f"
+    },
+    {
+      "path": "data/LICENSE",
+      "sha256": "2ed79c8cc7a875de949a7b9fee563627ead1be9885e7c215aaaa5f6036322c43"
+    },
+    {
+      "path": "data/source_manifest.json",
+      "sha256": "50727c9f79c559de5678a098ddca87f4a74c1bb0375f476d7d12e7767e68f563"
+    },
+    {
+      "path": "results/human_beat_reference_replay.csv",
+      "sha256": "4e9bf106ddc03d1b684d6d38bfefb081124bc1e2c5ee26606c83a5dd2f3ffc19"
+    },
+    {
+      "path": "results/human_beat_spectrum.csv",
+      "sha256": "071597ad7214a6f37b9ba213fe33c92f4cbec5fe0af1687da3fee09d87064c29"
+    },
+    {
+      "path": "results/results.json",
+      "sha256": "51e099aa1126ec7a2005e43248e5de4ad19f4be167ebe6256be80d3f381f10c4"
+    },
+    {
+      "path": "results/rk4_refinement.csv",
+      "sha256": "432d42f23ec5dbfb7b9699bb095e653de64c859549d0d4c20fd97c3f697a0c8d"
+    },
+    {
+      "path": "symbolic.py",
+      "sha256": "a502c3c7716f03486de38a5d70ae77f471a21e47e691e2222ec5130521112978"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Independent reference-waveform RMSE in mmHg",
+      "value": 2.888304589972636,
+      "tolerance": 1e-08,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Exact two-harmonic recovery cases",
+      "value": 500,
+      "tolerance": 0,
+      "output_file": "results/results.json"
+    }
+  ]
+}

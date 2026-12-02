@@ -1,0 +1,247 @@
+{
+  "status": "PASS",
+  "scope": "Exact RCR measurement result and bounded reproducibility checks; PHYS-20017 remains open.",
+  "runtime": {
+    "python": "3.13.12 (main, Feb  4 2026, 00:05:32) [Clang 21.1.4 ]",
+    "platform": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+    "script_sha256": "60c82f69fd3a121df7bae9ce064d776ab9cabdd2c6c5ea1d2a3ba8fba71fd339"
+  },
+  "source_commit": "79c5eb126e840eb3e200d3e5df4ef7c14a62b975",
+  "exact": {
+    "rational_two_tone_recoveries": 500,
+    "rational_gain_invariance_and_volume_recoveries": 500,
+    "rational_mean_plus_one_tone_recoveries": 500,
+    "rational_bounded_error_checks": 500,
+    "single_harmonic_indistinguishable_family": [
+      {
+        "gamma_exact": "29/5",
+        "r_exact": "1051/21460",
+        "d_exact": "28578/26825",
+        "omega0_times_gain_times_C_exact": "155585/28578",
+        "offset_exact_mmHg": "1453/185",
+        "gamma": 5.8,
+        "r": 0.048974836905871386,
+        "d": 1.065349487418453,
+        "offset_mmHg": 7.854054054054054,
+        "second_harmonic_Z": [
+          0.05683371480066671,
+          0.09116298357962566
+        ]
+      },
+      {
+        "gamma_exact": "6",
+        "r_exact": "1/20",
+        "d_exact": "11/10",
+        "omega0_times_gain_times_C_exact": "60/11",
+        "offset_exact_mmHg": "5",
+        "gamma": 6.0,
+        "r": 0.05,
+        "d": 1.1,
+        "offset_mmHg": 5.0,
+        "second_harmonic_Z": [
+          0.05758620689655172,
+          0.0910344827586207
+        ]
+      },
+      {
+        "gamma_exact": "31/5",
+        "r_exact": "1169/22940",
+        "d_exact": "32538/28675",
+        "omega0_times_gain_times_C_exact": "177785/32538",
+        "offset_exact_mmHg": "397/185",
+        "gamma": 6.2,
+        "r": 0.0509590235396687,
+        "d": 1.134716652136007,
+        "offset_mmHg": 2.145945945945946,
+        "second_harmonic_Z": [
+          0.058291129071692524,
+          0.09091810859709541
+        ]
+      }
+    ],
+    "single_harmonic_Z_real_and_negative_imag_exact": [
+      "59/740",
+      "33/185"
+    ]
+  },
+  "synthetic": {
+    "truth": {
+      "Rp": 0.03390844020745088,
+      "Rd": 0.7691053695103925,
+      "C": 1.8125226103570367,
+      "gain": 1.25,
+      "offset_mmHg": 18.0,
+      "T_s": 1.0,
+      "independent_cycle_volume_mL": 100.0,
+      "parameter_provenance": "WK3 reference fit to the human beat; used only as synthetic coefficients"
+    },
+    "rk4_burn_periods": 80,
+    "refinements": [
+      {
+        "samples_per_period": 64,
+        "dt_s": 0.015625,
+        "Rp": 0.03390843381375608,
+        "Rd": 0.7691049997231618,
+        "C": 1.8125225293223055,
+        "gain": 1.25,
+        "offset_mmHg": 18.000037618092577,
+        "max_parameter_relative_error": 4.808017800561615e-07,
+        "max_waveform_error_mmHg": 6.774455130198476e-07,
+        "harmonic_compatibility_residual": 1.6545698141807392e-08,
+        "observed_parameter_convergence_order": null
+      },
+      {
+        "samples_per_period": 128,
+        "dt_s": 0.0078125,
+        "Rp": 0.03390843980836028,
+        "Rd": 0.7691053464372128,
+        "C": 1.812522605296738,
+        "gain": 1.25,
+        "offset_mmHg": 18.00000234722701,
+        "max_parameter_relative_error": 3.000002424258241e-08,
+        "max_waveform_error_mmHg": 4.230628292134497e-08,
+        "harmonic_compatibility_residual": 1.0331308579269882e-09,
+        "observed_parameter_convergence_order": 4.002406665644916
+      },
+      {
+        "samples_per_period": 256,
+        "dt_s": 0.00390625,
+        "Rp": 0.03390844018251433,
+        "Rd": 0.7691053680688364,
+        "C": 1.8125226100408587,
+        "gain": 1.25,
+        "offset_mmHg": 18.000000146649157,
+        "max_parameter_relative_error": 1.8743284702082974e-09,
+        "max_waveform_error_mmHg": 2.643389507284155e-09,
+        "harmonic_compatibility_residual": 6.455445383939629e-11,
+        "observed_parameter_convergence_order": 4.000517958478105
+      },
+      {
+        "samples_per_period": 512,
+        "dt_s": 0.001953125,
+        "Rp": 0.033908440205891635,
+        "Rd": 0.7691053694202434,
+        "C": 1.8125226103372656,
+        "gain": 1.25,
+        "offset_mmHg": 18.00000000917072,
+        "max_parameter_relative_error": 1.1721290604782553e-10,
+        "max_waveform_error_mmHg": 1.651585535000777e-10,
+        "harmonic_compatibility_residual": 4.034363222503565e-12,
+        "observed_parameter_convergence_order": 3.99917046744682
+      },
+      {
+        "samples_per_period": 1024,
+        "dt_s": 0.0009765625,
+        "Rp": 0.03390844020735548,
+        "Rd": 0.7691053695049105,
+        "C": 1.8125226103558123,
+        "gain": 1.25,
+        "offset_mmHg": 18.000000000557833,
+        "max_parameter_relative_error": 7.12785386269843e-12,
+        "max_waveform_error_mmHg": 1.0388134796812665e-11,
+        "harmonic_compatibility_residual": 2.530493277847809e-13,
+        "observed_parameter_convergence_order": 4.0395198615509145
+      }
+    ]
+  },
+  "noise": [
+    {
+      "design": "one_second_period",
+      "period_s": 1.0,
+      "samples": 256,
+      "repeats": 1000,
+      "pressure_noise_SD_mmHg": 1.0,
+      "measured_flow_noise_SD_mL_per_s": 2.0,
+      "positive_candidates": 939,
+      "nonpositive_candidates": 61,
+      "percent_error_quantiles_among_positive_candidates": {
+        "Rp_percent": {
+          "p05": -27.221951998591177,
+          "median": -0.7829494639605028,
+          "p95": 22.25247099545641
+        },
+        "Rd_percent": {
+          "p05": -47.08193277772084,
+          "median": -3.3821933210282595,
+          "p95": 386.45890692983687
+        },
+        "C_percent": {
+          "p05": -4.071367844361801,
+          "median": -0.1552397294901975,
+          "p95": 2.4720852638089115
+        },
+        "tau_percent": {
+          "p05": -48.735822466061414,
+          "median": -3.4855684895123473,
+          "p95": 393.93897869235326
+        }
+      },
+      "real_impedance_gap_in_measured_units": 0.005918362310092279,
+      "median_harmonic_compatibility_residual": 0.0023531521999637975,
+      "interpretation": "Finite synthetic noise experiment; quantiles are not patient confidence intervals."
+    },
+    {
+      "design": "ten_second_bench_excitation",
+      "period_s": 10.0,
+      "samples": 256,
+      "repeats": 1000,
+      "pressure_noise_SD_mmHg": 1.0,
+      "measured_flow_noise_SD_mL_per_s": 2.0,
+      "positive_candidates": 1000,
+      "nonpositive_candidates": 0,
+      "percent_error_quantiles_among_positive_candidates": {
+        "Rp_percent": {
+          "p05": -50.17014480781687,
+          "median": 0.23615188737829973,
+          "p95": 50.85859792025245
+        },
+        "Rd_percent": {
+          "p05": -0.7626695092828539,
+          "median": -0.005140721435620277,
+          "p95": 0.7630344662748675
+        },
+        "C_percent": {
+          "p05": -4.557808425501154,
+          "median": -0.003094211792309398,
+          "p95": 4.781222472459004
+        },
+        "tau_percent": {
+          "p05": -4.078858611133665,
+          "median": 0.054505592214426635,
+          "p95": 4.489748296277393
+        }
+      },
+      "real_impedance_gap_in_measured_units": 0.19694981379731732,
+      "median_harmonic_compatibility_residual": 0.003467299774893355,
+      "interpretation": "Finite synthetic noise experiment; quantiles are not patient confidence intervals."
+    }
+  ],
+  "public_human_data": {
+    "samples": 166,
+    "sampling_period_s": 0.005,
+    "declared_period_s": 0.8300000000000001,
+    "cycle_closure": "Periodic extension of 166 raw samples; no endpoint smoothing.",
+    "mean_flow_mL_per_s": 112.37389050874319,
+    "mean_pressure_mmHg": 90.23320920527547,
+    "reference_WK3_fit": {
+      "Rp": 0.03390844020745088,
+      "Rd": 0.7691053695103925,
+      "C": 1.8125226103570367,
+      "MSE": 8.342303404456922,
+      "x0_volume": 127.59733008334798
+    },
+    "independently_replayed_MSE_mmHg2": 8.342303404456997,
+    "MSE_absolute_difference_from_source": 7.460698725481052e-14,
+    "independently_replayed_RMSE_mmHg": 2.888304589972636,
+    "max_absolute_pressure_residual_mmHg": 8.867879472261606,
+    "third_harmonic_observed_Z_imag": 0.0018028670384678948,
+    "positive_imag_harmonics_among_1_to_8": [
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "interpretation": "Incompatible with a literally noiseless synchronized positive RCR under the declared periodic convention. No measurement error model is supplied; no statistical or physiological rejection is claimed."
+  }
+}
