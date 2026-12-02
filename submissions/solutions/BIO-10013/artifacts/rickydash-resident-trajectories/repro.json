@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10013",
+  "title": "Timing of Golgi resident replacement in eight budding yeast structures",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py cache rerun",
+    "expected_runtime_minutes": 5
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "Three fixed thresholds and two predefined smoothing rules. Independent worksheet XML and TIFF measurements. No random sampling.",
+  "datasets": [
+    {
+      "name": "vrg4_ypt6_sec7.xlsx",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/138/S-BIAD4138/Files/EMBOJ-2026-124768_SourceData/Figure%207/7A/GFP-Vrg4%20vs%20Halo-Ypt6%20vs%20Sec7-mScarlet%20Live%20Cell%204D%20Confocal/GFP-Vrg4%20vs%20Halo-Ypt6%20vs%20Sec7-mScarlet%20Individual%20Traces.xlsx",
+      "sha256": "53b108d161d70e1ec1e7ed3d621be1b53a744a2a45ee60ce3558a4b1d03547d2",
+      "license": "CC0"
+    },
+    {
+      "name": "vrg4_ypt6_sec7_readme.txt",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/138/S-BIAD4138/Files/EMBOJ-2026-124768_SourceData/Figure%207/7A/GFP-Vrg4%20vs%20Halo-Ypt6%20vs%20Sec7-mScarlet%20Live%20Cell%204D%20Confocal/README.txt",
+      "sha256": "2f6b1357ae242d7435fe101ae10e0ab534bed5053b0c36bd3accc4db9be7043c",
+      "license": "CC0"
+    },
+    {
+      "name": "vrg4_ypt6_sec7_structure1.tif",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/138/S-BIAD4138/Files/EMBOJ-2026-124768_SourceData/Figure%207/7A/GFP-Vrg4%20vs%20Halo-Ypt6%20vs%20Sec7-mScarlet%20Live%20Cell%204D%20Confocal/Movie%20with%20Structure%201%20Original%20and%20Edited.tif",
+      "sha256": "bf843a2a9a671e0493d41ee45352813ab74092b96fc0490fc00245bd692ffb64",
+      "license": "CC0"
+    },
+    {
+      "name": "vrg4_ypt6_sec7_structure2.tif",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/138/S-BIAD4138/Files/EMBOJ-2026-124768_SourceData/Figure%207/7A/GFP-Vrg4%20vs%20Halo-Ypt6%20vs%20Sec7-mScarlet%20Live%20Cell%204D%20Confocal/Movie%20with%20Structure%202%20Original%20and%20Edited.tif",
+      "sha256": "47001f17c7055c8936fc7ab9e40026014095538236e4d5e0cdb993cf772c7526",
+      "license": "CC0"
+    },
+    {
+      "name": "losev2006_tableS2.pdf",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature04717/MediaObjects/41586_2006_BFnature04717_MOESM21_ESM.pdf",
+      "sha256": "9fe6550025e842adeb3bd6b44ffe5e011209a1ea505f01ceae183058673ad096",
+      "license": "Copyright2006Nature; original not redistributed"
+    },
+    {
+      "name": "kurokawa2019.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6504898.1/PMC6504898.1.pdf",
+      "sha256": "542551ad857f2841e96c38fb7df29f0527e2e05d34f9bafcce2345150aecad07",
+      "license": "CC BY4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "40b7172f1b76738b422388c13b094b37573d47184b6826bbf01184c64bfd62ce"
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "2c20dd9e237d780431c17f6333cfc97ad298d91cac72a6723cb3aa31e3dc8ee9"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "9f8f35ac7654050a639e09292f0160b7905b79fab8696dfdf26cff7d39993851"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "b5cc0cc41bf1995fdb1f8cd0032a0b22923825f0f2320bd4ad06040216f75fbe"
+    },
+    {
+      "path": "scripts/analyze_traces.py",
+      "sha256": "aa95d78fa04857673060e0395e2610b3cb79724c81c008f082c6c9848fc54432"
+    },
+    {
+      "path": "scripts/audit_images.py",
+      "sha256": "a28f770f0ac8e6853e3de7965fdf1730a962dd027c5f09188047250c490b5fef"
+    },
+    {
+      "path": "scripts/extract_context.py",
+      "sha256": "818f20e1e3a8f85b206ad4acc173442a81176a0bf6b2c3c40353cb1aac9033fc"
+    },
+    {
+      "path": "scripts/verify.py",
+      "sha256": "5a37c3eda565e1336139a9ca868de2abc257fbccbf205587b825d462744ce5b3"
+    },
+    {
+      "path": "sources.json",
+      "sha256": "266f337c002404a06aec3b68e9f726e279f29ec5cacdde4ec05696b53ef708c9"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "time_points",
+      "value": 601,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "primary_tracks",
+      "value": 8,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "median_peak_lag_seconds",
+      "value": 70.0,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "raw_complete_at_quarter_peak",
+      "value": 3,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "smoothed_complete_at_quarter_peak",
+      "value": 7,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "cargo_endpoint_relative_signal",
+      "value": 1.6151607436697208,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "published_four_cell_events",
+      "value": 80,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    }
+  ]
+}
