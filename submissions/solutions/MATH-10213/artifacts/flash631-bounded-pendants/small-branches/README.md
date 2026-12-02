@@ -59,6 +59,10 @@ The final archive stores 5,842 seed labelings. For each seed, the verifier detec
 
 ## How many partitions are needed by this construction?
 
-For the original two regular partitions and the 49 listed joint placements, all L+1 choices are necessary at every residue. At orders n=12L+18, four additional joint placements reduce the bound to 1+ceil(L/2). That number is exact within the augmented placement scheme. [Spacing proof and replay](spacing/README.md)
+For the original two regular partitions and the 49 listed joint placements, all L+1 choices are necessary at every residue. With 207 additional joint placements, the number falls to 1+ceil(L/2) in nine of the twelve residues. For the other three residues it stays at L+1. Both numbers are necessary within the augmented placement scheme. [Spacing proof and replay](spacing/README.md)
 
 Even if arbitrary partitions and joint placements are allowed on these formal marks, the number of partitions needed grows at least linearly in L. The proof uses disjoint gap coordinates for different rulers. It does not apply to extra identities from numerical substitutions. [Lower bound for formal ruler marks](FORMAL-PARTITIONS.md)
+
+The same formal marks force at least $4L$ distinct triangles to meet one of two vertices. This limits extensions to four-triangle branches. [Two-vertex bound and coefficient check](two-vertex-bound/README.md)
+
+For a separate positive result with four-triangle paths, see [one-, two- and four-triangle path mixtures](../four-block-mixtures/README.md).

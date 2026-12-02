@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
-DEFAULT=HERE.parent/'cactus-all-short-rulers/release/placements.json.gz'
+DEFAULT=HERE.parent/'placements.json.gz'
 EXPECTED='571e1e0c0287bd6cafc3cb4d602cd5bccb2f0f1ae3364150d3de5d725938b544'
 
 

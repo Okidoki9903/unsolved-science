@@ -1,38 +1,60 @@
-# Half as many partitions for an 18-triangle end cap
+# Spacing the regular partitions
 
-Let n=12L+18 with L≥5. Every cactus whose branches at a chosen hub have at most three triangles has the five-branch Rosa labeling using one of **1+ceil(L/2)** fixed difference partitions. In the ordered list of L rulers, assign A to the first k rulers and B to the others. Take k=0,2,4,… up to L and include L itself if it is odd. For example, n=78 has L=5 and uses k=0,2,4,5. The hub receives zero, all positive vertex labels belong to the edge-difference set, and each edge difference occurs exactly once. For these orders the set is 1 through 3n−1 together with 3n+1.
+For n=12L+T, use the original 12-triangle partitions A and B and the cap of size T. Fix an order on the L rulers. For each selected integer k, assign A to the first k rulers and B to the others. For **T in {10,11,12,13,14,15,16,18,19}**, all five branch shapes can be covered by selecting the even integers in [0,L] together with L. This gives **1+ceil(L/2) partitions**, for every L≥5. It improves the original L+1 bound in nine of the twelve residue classes. The same five-shape Rosa labeling has the chosen hub at zero and every positive vertex label in its exact edge-difference set.
 
-This result covers every mixture of bare, single, split, stack, and chain branches. Equivalently, deleting the hub leaves components of at most six vertices. The fixed folds and the cap of size 18 are those in the five-branch construction. A and B are its two regular partitions. The four extra joint placements below allow a ruler and the cap to share vertex marks while preserving their original difference triples. The construction uses the existence of four-mark rulers with defect three at every L≥5. [Liu et al., Theorem 1.6](https://arxiv.org/html/2510.20446v1#Thmtheorem1.6)
+The result applies to every connected triangular cactus with a hub whose deletion leaves components of at most six vertices. Write (b,s,d,p,c) for the counts of bare, single, split, stack, and chain branches at the hub. Their triangle weights are 1,2,3,3,3. [Five-branch construction](../README.md)
 
-## Even numbers of rulers
+## Pair removal
 
-For every profile of weight at least 26, some group of weight 12 from the union of A and B fits inside it. For weights 26 through 48 the checker verifies this by enumerating every profile. At weight 49 or more, the five homogeneous regular groups suffice. Without one, at most 11 bare branches, 5 singles, and 3 of each three-triangle type could occur, with total weight at most 48.
+The two certified regular partitions together realize 63 profiles of weight 12. Every profile of weight at least 26 contains one of them. The checker enumerates weights 26 through 48. Above 48 one of the five homogeneous regular groups must fit. Otherwise b≤11, s≤5 and d,p,c≤3 would give weight at most 48.
 
-At weight at least 50, choose three disjoint regular groups in succession. After removing two, at least 26 triangles remain for the third choice. At least two of the groups can use the same partition, A or B. Remove these two and return the third to the remaining profile. This fills two rulers and uses an even number of A rulers.
+At weight at least 50 remove three disjoint regular profiles in succession. After removing two the weight is still at least 26. At least two of the three groups can use the same partition. Keep that pair and return the third group to the remainder. Removing the pair uses an even number of A rulers.
 
-When an even number of rulers remains, apply the pair removal until exactly two remain. With four or more rulers left the weight is at least 18+4·12=66, above 50. For two rulers the weight is 42. Of the 4,096 possible profiles, all but six have an ordinary allocation using AA or BB and the cap. The other six use an ordinary ruler and a joint placement on a second ruler of the same type and the cap. The four new joint records contain ten three-triangle branches each. Here are their split, stack, and chain counts.
+If L is even, repeat until two rulers and the cap remain. When four or more rulers remain, the weight is at least 48+T≥53. The terminal weight is T+24. An ordinary terminal placement uses two A rulers or two B rulers and a disjoint cap. Joint placements can use the marks of the cap and one or both of these rulers, keeping the same difference triples on each ruler and on the cap.
 
-| Joint ruler | Splits | Stacks | Chains |
-|:---|---:|---:|---:|
-| A | 3 | 7 | 0 |
-| B | 7 | 3 | 0 |
-| B | 6 | 3 | 1 |
-| B | 7 | 2 | 1 |
+If L is odd and the original profile contains any ordinary B regular profile, remove it and use the even argument. If no B regular profile fits, the original L+1 construction uses A on every ordinary ruler. Its possible exceptional joint uses at most one other ruler. Its total A count is consequently L or L−1, both selected. As in the original construction, L and the chosen rulers stay fixed throughout. Removing a group refers to allocating branches among these existing rulers.
 
-The checker enumerates the two ordinary allocations and these joint alternatives and verifies that their union gives every profile of weight 42. All A counts used in this construction are even. The argument removes profiles of branches. All coefficient identities use the parameter m=6L of the original full ruler system, including during the last step.
+## Terminal checks
 
-## Odd numbers of rulers
+| T | Weight | Profiles checked | New placements | Uncovered |
+|---:|---:|---:|---:|---:|
+| 5 | 29 | 1,135 | 22 | 2 |
+| 8 | 32 | 1,582 | 28 | 2 |
+| 9 | 33 | 1,785 | 12 | 1 |
+| 10 | 34 | 1,946 | 25 | 0 |
+| 11 | 35 | 2,149 | 24 | 0 |
+| 12 | 36 | 2,401 | 12 | 0 |
+| 13 | 37 | 2,604 | 24 | 0 |
+| 14 | 38 | 2,856 | 21 | 0 |
+| 15 | 39 | 3,164 | 8 | 0 |
+| 16 | 40 | 3,416 | 19 | 0 |
+| 18 | 42 | 4,096 | 3 | 0 |
+| 19 | 43 | 4,404 | 9 | 0 |
 
-If a B regular profile fits, reserve it and apply the even argument to the other L−1 rulers. The total A count is even. If none fits, use the original construction for T=18. Its terminal weight of 30 always decomposes into one ordinary regular group and the cap. Every regular group in such an allocation must use A, since the whole profile contains no B regular profile. This gives the additional choice k=L.
+The five profiles still uncovered by the terminal menus are (0,1,4,5,0) and (0,1,5,4,0) at T=5, (0,1,4,6,0) and (0,1,5,5,0) at T=8, and (0,0,5,6,0) at T=9. For these three residue classes L+1 is also necessary with the augmented records, as shown below. For T=5 and 8 the half-sized list already covers all mixtures consisting of splits, stacks and exactly two bare branches. There the terminal failures contain a single branch of weight two. A subprofile of the specified mixture contains no such branch.
 
-## Optimality in the augmented scheme
+## Sharpness for the nine complete residues
 
-Consider graphs consisting entirely of split and stack branches, with d splits and 4L+6−d stacks. On a disjoint regular ruler every such placement has four splits on A or four stacks on B. The included checker enumerates all placements on each of the two formal partitions. In a disjoint cap the number of splits ranges from zero to six.
+Take r=T mod 3 bare branches together with only split and stack branches. Every disjoint regular ruler has four splits on A or four stacks on B. Indeed any bare branches must be in the cap or its joint placement because r≤2. The checker independently enumerates every doubled-branch packing on either fixed regular partition.
 
-For j rulers of type A, a disjoint allocation therefore has 4j through 4j+6 splits. The A joint adds 4j−1 for j>0. The B joint with no chains adds 4j+7 for j<L. The joint placements with a chain cannot appear on these graphs. The counts 0 and 4L+6 force the endpoints j=0,L. A gap of three or more between consecutive selected indices leaves at least one split count uncovered, since the maximum offset to the left is seven and the minimum offset to the right is minus one. Thus at least 1+ceil(L/2) distinct indices are necessary. The upper bound attains this count for all five shapes.
+With j rulers of type A write the split count as 4j+e. For an ordinary cap its offsets e range from zero to D=floor(T/3). For a joint record on one or two A rulers, let a denote their number and subtract 4a from its split count to obtain e. For a B joint, e is its split count. The table gives the full sets from the archived records, allowing endpoints only when the requisite rulers exist.
 
-The optimality claim allows arbitrary disjoint regular and cap placements on the specified marks and the four specified joint placements. Additional joint placements or other mark systems require a separate lower bound. With only the original positive archive, L+1 is necessary at all twelve cap sizes. The proof and general disjoint-cap spacing formula are in `original.md`.
+| T | Possible offsets, inclusive |
+|:---|:---|
+| 10,11,12,13,14,16 | −2 through 5 |
+| 15 | −1 through 6 |
+| 18,19 | 0 through 7 |
 
-## Verification
+These sets each have eight consecutive integers. A gap of at least three between selected indices thus leaves at least one split count uncovered. For each listed T, the smallest offset exceeds −4, and the largest is less than D+4. Consequently zero splits force j=0, and the maximum of 4L+D forces j=L. The selected indices must include both endpoints with each gap at most two. At least 1+ceil(L/2) are necessary.
 
-Run `python -I -B check.py` in this directory. The standard-library verifier replays the underlying large-order certificate and the twelve original lower bounds. It checks the new coefficient identities and incidences, reconstructs a full 78-triangle labeled graph for each new record, and verifies every terminal profile. The original ruler construction is described in the [parent proof](../README.md). [Checker](check.py) · [New placements](extensions.json) · [Recorded results](replay.json)
+## Why three residues still require every index
+
+For T=5 and 8 take precisely one single branch and otherwise only splits and stacks. For T=9 use only splits and stacks. The lone single cannot occur in a disjoint regular ruler, since 12−2 is not divisible by three. From the complete joint menu, the possible offsets for these profiles are −2 through 3 at T=5,8 and −2 through 4 at T=9. The ordinary cap realizes offset one in each case. In every set one is the only element congruent to one modulo four. For each k=0,…,L take 4k+1 splits and fill the remaining weight with stacks and the stated single. An allocation using j A rulers must have 4j+e=4k+1. This forces e=1 and j=k. Every possible A count is necessary, and the original construction supplies all L+1 choices.
+
+This exact minimum concerns the original two regular partitions, arbitrary disjoint local placements, the original terminal records, and the additional joint records in this package. Different joint placements or different mark systems could change the optimum. With the original records alone, L+1 is sharp in all twelve residue classes. The included original-spacing checker verifies its forcing offsets. For a general disjoint cap holding D doubled branches in every mixture, the exact admissible index step is floor((D+1)/4), since successive intervals [4j,4j+D] must meet or be adjacent.
+
+## Replay
+
+Place this directory under the original five-branch release and run `python -I -B check.py`, or pass `--base-dir` with the directory containing its `check.py` and `placements.json.gz`. Python's standard library suffices. The verifier checks all 207 new records by recovering branch incidence and comparing every symbolic edge difference with the prescribed partition. For every record it also reconstructs a full graph on five explicit rulers and checks its labels, exact edge-difference set and every triangle triple. It then enumerates all terminal profiles and reports any uncovered ones. [Verifier](check.py) · [Joint records](extensions.json.gz) · [Replay](replay.json)
+
+The earlier four records for cap 18 are retained in [the original uncompressed archive](extensions.json); the current replay uses the expanded compressed archive linked above.
