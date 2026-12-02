@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10030",
+  "title": "Within-embryo event order across oxygen and temperature conditions",
+  "entrypoint": {
+    "script": "analyze.py",
+    "command": "python analyze.py source/annotations.zip replay && python verify.py source/annotations.zip replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "Source annotation members and rows are preserved. Strict joins on date and position, frame-resolution interval checks and deterministic leave-filming-date-out predictions. No random sampling.",
+  "datasets": [
+    {
+      "name": "Kuntz and Eisen Oxygen Imaging V5, annotated times and imaging roster",
+      "url": "https://ndownloader.figshare.com/files/3420020",
+      "sha256": "a9f434da4ecb98ec4078c0e61a6194f9fae3e8fcb6cc9401d2d95cdefac378da",
+      "version": "10.6084/m9.figshare.1572474.v5",
+      "license": "Creative Commons Attribution 4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "3551f1a144a0e3fb825c84c44e0e071102dd41c685c4807bd898c83455d5fa60"
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "2b5c47ec291d1816f7a778a102902d0d750d258adfc80133d419095aca6e53e4"
+    },
+    {
+      "path": "event-order.png",
+      "sha256": "c2bb7fdecd1fd22d65f2905eb0e7930f805d0f9fb34235a443d5eadca339e6df"
+    },
+    {
+      "path": "fetch.py",
+      "sha256": "db35662f4e2e27bad0648667c0ba9a3e3c25886736cf37a5f946b2f5d3c96a48"
+    },
+    {
+      "path": "plot.py",
+      "sha256": "6218fd6b74dd11b19bee4b5887102ab4dcbc31a18a699e410091ca6b7313bb8a"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "b2cf7382a58afa9565569f16aa7de5f1a8783a3feccd730b4f11af74103f56e2"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "95c39109fea5a56c323cea68c04f01f7a9525c4851f37e96caf5d2fafc910c3b"
+    },
+    {
+      "path": "results/conditions.csv",
+      "sha256": "0c6194667b603210de2847ad3c5602065a6aa46ffebee9832c207e8346e5cdc1"
+    },
+    {
+      "path": "results/dates.csv",
+      "sha256": "d8df96425136e2fd0442188fd2a1e28253cccd505023ef7488c14dbe1ceec1fb"
+    },
+    {
+      "path": "results/embryos.csv",
+      "sha256": "47d7bd7ab6074c2e51e647a5edac044762a1cf032ee8e7a85654667c8ce03fe0"
+    },
+    {
+      "path": "results/predictions.csv",
+      "sha256": "1e6678ee68c9d91b07d83839e5fa387c9b74d530d15b70cde428b0e75c32ed49"
+    },
+    {
+      "path": "results/results.json",
+      "sha256": "6e4a1a82af6f8de271a80df9bd961d04bad55d4174408ea3852c8fc519a34d51"
+    },
+    {
+      "path": "source/annotations.zip",
+      "sha256": "da27a0d3a86e7649afd00532c2fd25a7a81f23fa3d31981982279f5f236e1b83"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "50d0a4616e760495f00929f88475321db1bbdfe9133e2ec09dc28491bd4b3c21"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Embryos with paired landmark times",
+      "value": 362,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Head-first embryos robust to one-frame annotation shifts",
+      "value": 161,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Gut-first embryos robust to one-frame annotation shifts",
+      "value": 173,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Minimum contradictions for an order chosen separately per condition",
+      "value": 64,
+      "output_file": "results/results.json"
+    }
+  ]
+}
