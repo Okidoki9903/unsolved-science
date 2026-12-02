@@ -70,6 +70,18 @@ while every default label remained identical. These sensitivity outputs
 qualify small solver- and numerical-path-dependent directions; they do not
 replace the official default results or prove exact convergence.
 
+A preregistered [stopping-tolerance sensitivity](tolerance-sensitivity/README.md)
+then repeated all three numerical PCA paths at `max_iter=5000` with default
+`tol=1e-4` and stricter `tol=1e-8`. The default tolerance has 76 pairwise label
+disagreements in 72,000 comparisons (38 non-unanimous cell contexts); the
+stricter tolerance has none. It changes 79, 89 and 83 labels on the SciPy-Gram,
+NumPy-Gram and direct-SVD paths, respectively, and retains 119 of 120
+within-path accuracy/fixed-F1 signs. The sole exception is the already fragile
+NumPy-Gram human all-feature 10-PC fixed-F1 direction. This shows cross-path
+label agreement for the stricter arm on these frozen inputs, not an optimal
+tolerance or a replacement benchmark default. Official outputs remain
+unchanged.
+
 ## Human immune-atlas experiment
 
 On the Open Problems immune-atlas test resource, changing which cells fitted
