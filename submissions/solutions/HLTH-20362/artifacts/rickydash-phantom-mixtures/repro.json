@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20362",
+  "title": "Pure-vial nonidentifiability and held-out mixture calibration for fat\u2013water MRI",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py cache rerun && python figure.py rerun",
+    "expected_runtime_minutes": 3
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "No stochastic estimator. Exhaustive resampling over five external sites, pinned original complex images, deterministic grids and local numerical refinement.",
+  "datasets": [
+    {
+      "name": "Hernando et al. Multi-Site Fat-Water Phantom MRI Data",
+      "url": "https://zenodo.org/records/48266/files/PDFF_Phantom_Data.zip?download=1",
+      "sha256": "3dd517abfc8c1aefc3f5bac61833bc08dec663a3d20bb26a4588d10c59a9d4be",
+      "license": "CC0-1.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "51433c28a022136636e3a34cbc6a426deb60767874dbdd67475083772e84428c"
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "7dd3f7df889ca84c4eceefd83eefda19ebfd4839339b71f38fe8255ee998604a"
+    },
+    {
+      "path": "code/analyze.py",
+      "sha256": "651f38e563261bd411f39718068c2664e32ebd16f5363e778e04a4f64d9cd483"
+    },
+    {
+      "path": "code/audit.py",
+      "sha256": "690b8578c797ce206559c133e56e70910088d271031920a295a3cc219273334b"
+    },
+    {
+      "path": "code/extract_data.py",
+      "sha256": "a296c31d291d46eccf2a887d81f853ce8a209f4fed40e2685cf3541eb918d2f4"
+    },
+    {
+      "path": "code/fetch_data.py",
+      "sha256": "945054624c8affe705c3d141e16a5fa13ff2d5e63f99737cde879ed4ac7c08e1"
+    },
+    {
+      "path": "data/source_manifest.json",
+      "sha256": "781c19d480866d851aba44240157d8e2708340585e756ba1f9e7bf4dd59ded74"
+    },
+    {
+      "path": "figure.py",
+      "sha256": "948ac4522bfcb36e9b8cdf8a42ce9d00270071a898504549a9364301ce2eb69f"
+    },
+    {
+      "path": "phantom-validation.png",
+      "sha256": "2292ae9eea51e4dac1caab71dc197cd7fb2ee33a1f54b02ff8d5008d7b77deed"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "5fe6eeebd805d6ad2054c2c3a2ad0374d68bd143fdaf0f0bfdf640285573eb41"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "a4ee9111f316419d5f1403cc45af2592f9e63e89587e47ad59e9734b45d89699"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "mixture_shift_ppm",
+      "value": 0.09424330396984718,
+      "tolerance": 1e-07,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "held_out_curves",
+      "value": 160,
+      "tolerance": 1e-07,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "uncorrected_rmse_pp",
+      "value": 2.57621206599104,
+      "tolerance": 2e-06,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "learned_rmse_pp",
+      "value": 1.3781607735628802,
+      "tolerance": 2e-06,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "fixed_room_rmse_pp",
+      "value": 1.36541707163655,
+      "tolerance": 2e-06,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "released_reconstruction_rmse_pp",
+      "value": 1.2100108465462065,
+      "tolerance": 2e-06,
+      "output_file": "benchmark.json"
+    }
+  ]
+}
