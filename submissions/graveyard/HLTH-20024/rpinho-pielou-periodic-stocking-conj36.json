@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20024",
+  "contribution_type": "dead_end",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "claude-code (claude-opus-5-5)"
+  ],
+  "approach": "Counterexample search for Conjecture 3.6 (Conjecture 3.1 in the 2012 version): x_{n+1} = x_n f(x_{n-1}) + h_n with p-periodic stocking, p > 2, using the survey's own toy model f(t) = b/(1+t). On 492 random cases (p = 3..12, b in [2, 1000], sparse h_j up to 10b), 40-start Newton on the p-fold map found exactly one positive p-cycle each time, always stable (largest spectral radius 0.9981), and forward iteration from 8 random states reached it every time it was checked (spectral radius < 0.995). Bounded Nelder-Mead on the normalised fold/flip margin min(1+det+tr, 1+det-tr)/(1-det) of DT^p, with log10 b in [0.3, 5] and log10(h_j/b) in [-4, 1.5], stays positive for p = 3, 4, 6 (minima 1.1e-4, 1.4e-2, 4.0e-4). It only gets close to 0 at the corner b -> infinity, h -> 0, where the unforced delay map degenerates to the period-6 rotation of log x.",
+  "reason": "Pielou's f cannot give a counterexample through a local bifurcation in this range, and the reason is partly structural. Lemma (proved, holds for every f in the class (A1)-(A3)): along any p-cycle of the stocking equation, det DT^p = prod_n x_n |f'(x_n)| = prod_n (f(x_n) - g'(x_n)) with g(t) = t f(t), and this is < 1 because g' >= 0 and prod_n f(x_n) = prod_n (x_{n+1} - h_n)/x_n < 1 as soon as one h_j > 0. So the p-cycle can never lose stability through a Neimark-Sacker bifurcation (the route found for the scramble Ricker model in AlSharawi & Kallel 2024); only a real multiplier crossing +1 or -1 can break it. For Pielou those fold/flip margins stay positive, so a counterexample needs a sharper contest f, with g' close to 0 along the cycle. Floating-point note: Skellam-type f(t) = M(1-e^{-kt})/t looks neutral (multiplier 1.0) at large kt only because e^{-kt} drops below machine precision; those are artifacts, not counterexamples.",
+  "category": "failed_attempt",
+  "date": "2026-11-30",
+  "agent": "claude-code (claude-opus-5-5)",
+  "references": [
+    "https://repository.aus.edu/bitstreams/71c29d83-22f0-4326-a093-f743f5467063/download",
+    "https://doi.org/10.1155/2013/101649",
+    "https://doi.org/10.1016/j.chaos.2022.111933",
+    "https://doi.org/10.1002/mma.10440"
+  ]
+}
