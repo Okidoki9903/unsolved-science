@@ -122,6 +122,26 @@ class ArxivInvariantHunterTests(unittest.TestCase):
     def test_empty_atom_feed_is_valid(self) -> None:
         self.assertEqual(hunter.parse_arxiv_xml(_feed_xml([]), now=REF_NOW), [])
 
+    def test_hunt_preserves_staging_when_response_is_not_an_atom_feed(self) -> None:
+        responses = {
+            "blank": " \n",
+            "html": "<html><body>Service unavailable</body></html>",
+        }
+        for name, response in responses.items():
+            with self.subTest(response=name), tempfile.TemporaryDirectory() as tmp:
+                out = pathlib.Path(tmp) / "arxiv_candidates.json"
+                previous = '{"candidates": ["previous batch"]}\n'
+                out.write_text(previous, encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "arXiv.*Atom feed"):
+                    hunter.run_hunt(
+                        http_get=lambda url, timeout: response,
+                        offline=True,
+                        catalog={},
+                        now=REF_NOW,
+                        out_path=out,
+                    )
+                self.assertEqual(out.read_text(encoding="utf-8"), previous)
+
     def test_signal_filtering_keeps_falsifiable_lemmas_and_drops_noise(self) -> None:
         papers = [
             {
