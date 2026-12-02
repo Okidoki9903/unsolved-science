@@ -6,12 +6,14 @@
   "models_or_engines": [
     "Codex"
   ],
-  "summary": "Bound the exponential rate of equal unordered tree shapes between 0.43175 and 0.43176. The recurrence also forces a factor 2 n log n if a power-log equivalent exists.",
+  "summary": "Bound the exponential rate of two matching unordered tree shapes between 0.43175 and 0.43176 and four matching unordered shapes between 0.088134 and 0.088295. At every leaf count the log matching probability differs from its leading linear term by less than any positive power, asymptotically. This holds for both child-order conventions and every fixed real moment order at least one.",
   "date": "2026-12-02",
   "agent": "Codex",
   "references": [
     "https://arxiv.org/html/2303.02529v3#S4.SS6",
-    "https://github.com/Okidoki9903/unsolved-science/pull/2311"
+    "https://github.com/Okidoki9903/unsolved-science/pull/2311",
+    "https://github.com/RickyDash/unsolved-science/blob/8804047b7fba79bb120cf4cc3dd6cde6cecdbf36/submissions/solutions/ARXB-30006/artifacts/rickydash-averaged-collision-prefactor/proof.md",
+    "https://github.com/RickyDash/unsolved-science/blob/8804047b7fba79bb120cf4cc3dd6cde6cecdbf36/submissions/solutions/ARXB-30006/artifacts/rickydash-averaged-collision-prefactor/continuation.md"
   ],
   "payload": {
     "question": "Section 4.6, probability of identical unordered shapes in two independent DTCS(n) trees",
@@ -19,18 +21,26 @@
     "rate_lower": "0.43175",
     "rate_upper": "0.43176",
     "conditional_prefactor": "If S_n is asymptotic to C n^p (log n)^q rho^n then (p,q,C) = (1,1,2). Existence of this equivalent is open.",
-    "formal_scope": "The rational upper-induction theorem conditional on the root-split bound and finite certificate hypotheses.",
-    "finite_certificate": "python certify.py (no external packages); compare stdout to certificate.json."
+    "formal_scope": "Finite two-tree upper induction, potential-budget telescoping and propagation of multiplicative block lower bounds. The infinite-size arguments are written proofs.",
+    "finite_certificate": "python certify.py (no external packages); compare stdout to certificate.json.",
+    "pointwise_log_error": "For each fixed real s >= 1 and epsilon > 0, log S_s(n) - n log rho_s = o(n^epsilon) across all leaf counts.",
+    "four_unordered_rate_strict_lower": "0.088134",
+    "four_unordered_rate_strict_upper": "0.088295",
+    "diagonal_radius_strict_bounds": [
+      "1.4529",
+      "1.4544"
+    ],
+    "finite_size_reproduction": "Run python finite_size.py, compare with finite-size-checks.json, then run python verify_finite_size.py in the artifact directory."
   },
   "artifact_file": "artifacts/rickydash-shape-collision-rate/proof.md",
   "proof_file": "artifacts/rickydash-shape-collision-rate/Collision.lean",
   "reduction": {
-    "target": "Reduce an all-size bound for shape collision probabilities to a finite rational certificate and explicit upper and lower inductions.",
-    "argument": "The split recurrence and its fourth-moment term give comparison inequalities. A finite prefix and all-size barriers enclose the exponential rate. A separate weighted-convolution argument forces the prefactor within the stated power-log class."
+    "target": "Reduce the pointwise exponential-rate error to a cumulative mass estimate and a constructive covering of each exact leaf count, with finite computable bounds on the limiting rates.",
+    "argument": "The split recurrence and its fourth-moment term give comparison inequalities. A finite prefix and all-size barriers enclose the exponential rate. A separate weighted-convolution argument forces the prefactor within the stated power-log class. The critical cumulative estimate supplies a sufficiently probable block on each logarithmic band. Greedy subtraction covers every size at subpolynomial logarithmic cost. Exponentially tilting the prefix in both directions proves nearly inverse-size convergence of the finite bracket."
   },
   "novelty": {
     "class": "new_result",
-    "claim_delta": "PR #2311 established an exponential rate and a numerical fit. This gives an analytic upper bound, a matching lower interval to five decimal places, and a conditional prefactor identity.",
+    "claim_delta": "Relative to the existing exponential limit and averaged prefactor, the new result controls every leaf count with logarithmic error o(n^epsilon) for all epsilon > 0. It proves the sharp power exponent for convergence of the root estimator and certifies the four-tree rate and two-tree diagonal radius.",
     "searched": [
       "upstream_pull_requests",
       "site_claims",
@@ -43,11 +53,11 @@
     ]
   },
   "impact": {
-    "what": "For two independent evolutionary trees of the same size, the per-leaf rate of an exact unordered shape match lies between 0.43175 and 0.43176.",
+    "what": "The root estimator of a matching probability converges with sharp largest subsequential error exponent -1 for each fixed s > 1. Independent arithmetic certifies a strict interval for four matching unordered trees.",
     "why_it_matters": "A measured rate of chance shape matches gives a baseline when looking for repeated branching patterns in this random tree model.",
     "honest_size": "brick",
-    "honest_size_reason": "A rigorous two-sided estimate answers one quantitative part of a published survey question.",
+    "honest_size_reason": "The result converts a logarithmic average into an all-size error estimate and gives a separately reproduced interval for a higher collision moment.",
     "if_scaled": "Additional control of the recurrence could yield an unconditional asymptotic formula for match probabilities.",
-    "limits": "The exact exponential base and the existence of the proposed leading prefactor remain open. Lean checks the upper induction under explicit hypotheses, with finite verification and a written proof for the rest."
+    "limits": "The individual-size power-log prefactor, the sign of the root-estimator error at every size and its exact asymptotic error remain open. The numerical cutoffs certify the stated intervals. Lean checks finite algebraic steps and the analytic arguments have written proofs."
   }
 }

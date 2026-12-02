@@ -8,6 +8,8 @@ $$
 
 The bounds certify the first four decimal places on rounding. A second result restricts the possible correction to exponential decay. If $S_n\sim C n^p(\log n)^q\rho^n$ for fixed real $p,q$ and $C>0$, then necessarily $p=q=1$ and $C=2$. Existence of this asymptotic equivalent remains open.
 
+An unconditional finite-size result bounds the logarithmic error in $S_n$ by $o(n^\varepsilon)$ for every fixed $\varepsilon>0$ at all leaf counts. It also gives convergent finite brackets and certifies $0.088134<\rho_4<0.088295$ for four matching unordered trees. [Pointwise rate, proof and independent reproduction](./finite-size.md)
+
 Aldous and Janson posed the collision question in §4.6. PR #2311 derived the exact recurrence, proved existence of the rate, gave a lower bound and estimated 0.431753 by extrapolation. We use its recurrence and limit-existence argument. The finite certificate below supplies both inequalities independently of that extrapolation. The tagged-leaf occupation calculations in PR #3836 concern a different observable. [Original question and split law](https://arxiv.org/html/2303.02529v3#S4.SS6) · [PR #2311, pinned derivation](https://github.com/rpinho/unsolved-science/blob/7418a175ba7f634db9b97fe13236d500403caa59/submissions/solutions/ARXB-30006/artifacts/rpinho-same-shape-probability/proof.md) · [Occupation result](https://github.com/Okidoki9903/unsolved-science/pull/3836)
 
 ## Root split and normalization

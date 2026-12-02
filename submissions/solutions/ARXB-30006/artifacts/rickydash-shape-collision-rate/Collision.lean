@@ -95,3 +95,37 @@ theorem extend_cap (b : Nat → Rat) (base : Nat) (a : Rat)
   simpa only [index] using And.intro caps bound
 
 end ShapeCollision
+
+namespace CollisionFiniteSize
+
+/-- The total of a fixed amount spent at each step is bounded by the
+    decrease of the potential through the last step. -/
+theorem potential_spent (potential : Nat → Rat) (charge : Rat) (steps : Nat)
+    (drop : ∀ k, k < steps → charge ≤ potential k - potential (k+1)) :
+    (steps : Rat)*charge ≤ potential 0 - potential steps := by
+  induction steps with
+  | zero => simp; grind
+  | succ n ih =>
+    have hprefix := ih (fun k hk => drop k (by omega))
+    have last := drop n (by omega)
+    have cast : ((n+1 : Nat) : Rat) = (n : Rat)+1 := by simp
+    rw [cast]
+    grind
+
+/-- Iterating prescribed joins with a lower bound for each block and
+    a common harmonic discount gives a lower bound for their actual sum. -/
+theorem joined_block_bound (weights : Nat → Rat) {block discount : Rat}
+    (hb : 0 ≤ block) (hd : 0 ≤ discount) (first : block ≤ weights 0)
+    (join : ∀ k, (discount*block)*weights k ≤ weights (k+1)) :
+    ∀ k, block*(discount*block)^k ≤ weights k := by
+  intro k
+  induction k with
+  | zero => simpa using first
+  | succ n ih =>
+    have hfactor := Rat.mul_nonneg hd hb
+    have hg := Rat.mul_le_mul_of_nonneg_left ih hfactor
+    have step := join n
+    rw [Rat.pow_succ]
+    grind
+
+end CollisionFiniteSize
