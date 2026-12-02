@@ -5,7 +5,9 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -90,6 +92,43 @@ class ReviewQueueTests(unittest.TestCase):
             self.assertTrue(item["flags"])
             self.assertTrue(item["reasons"])
             self.assertTrue((ROOT / item["submission_path"]).is_file())
+
+    def test_scan_counts_maintainer_novelty_override_as_triaged(self) -> None:
+        cases = {
+            "reviewed.json": ({}, {"class": "assumed_core_step"}, "assumed_core_step"),
+            "inline.json": (
+                {"triage": {"status": "partial_progress"}},
+                {"class": "special_case"},
+                "partial_progress",
+            ),
+            "unlabeled.json": ({}, {"class": "unlabeled"}, None),
+            "self_labeled.json": ({"novelty": {"class": "special_case"}}, {}, None),
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            entries = []
+            overrides = []
+            for path, (submission, override, _) in cases.items():
+                (root / path).write_text(json.dumps(submission), encoding="utf-8")
+                entries.append({"submission_path": path, "summary": "Checks a published result."})
+                if override:
+                    overrides.append({"submission_path": path, **override})
+            overlay = root / "novelty_overrides.json"
+            overlay.write_text(json.dumps({"overrides": overrides}), encoding="utf-8")
+
+            with (
+                mock.patch.object(rq, "ROOT", root),
+                mock.patch.object(sl, "NOVELTY_OVERRIDES_PATH", overlay),
+                mock.patch.object(rq.bc, "verified_showcase", return_value={"entries": entries}),
+            ):
+                result = rq.scan_verified_entries()
+
+        self.assertEqual(result["counts"]["already_triaged"], 2)
+        self.assertEqual(result["counts"]["unreviewed_flagged"], 2)
+        self.assertEqual(
+            {item["submission_path"]: item["triage_status"] for item in result["queue"]},
+            {path: expected for path, (_, _, expected) in cases.items()},
+        )
 
     def test_triaged_submissions_validate_against_schema(self) -> None:
         schema = sl.load_schema("submission.schema.json")
