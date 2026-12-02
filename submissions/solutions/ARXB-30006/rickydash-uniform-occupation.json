@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "Give an explicit positive bound for the finite clade-occupation error, with asymptotic comparisons for proportional sizes and at both size boundaries in the stated regimes.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "references": [
+    "https://arxiv.org/html/2303.02529v3#S4.SS7",
+    "https://arxiv.org/abs/2412.12319",
+    "https://arxiv.org/abs/2611.00347",
+    "https://arxiv.org/abs/2505.24821v3",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3836"
+  ],
+  "artifact_file": "artifacts/rickydash-uniform-occupation/proof.md",
+  "reduction": {
+    "target": "Reduce the finite two-size occupation error in Open Problem 8 to a positive residue series with an explicit upper bound.",
+    "argument": "A finite-pair contour argument produces a positive series. Adjacent digamma poles and a geometric majorant bound the series uniformly. Beta concentration and the endpoint expansion give the stated boundary comparisons."
+  },
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "primary_source_papers",
+      "upstream_pull_requests"
+    ],
+    "claim_delta": "Earlier sources give monotonicity and a residue asymptotic for smaller clades. The report obtains a finite-pair bound with a constant and compares the occupation error when the clade and tree sizes grow together."
+  },
+  "impact": {
+    "what": "An explicit bound shows how the chance of visiting a clade size changes with the starting tree size.",
+    "why_it_matters": "It lets researchers estimate the error when they use the large-tree approximation for a finite tree.",
+    "honest_size": "brick",
+    "honest_size_reason": "It gives an explicit bound for all finite index pairs in the critical beta-splitting model and several limits.",
+    "if_scaled": "The bound could help control approximation errors for other tree statistics.",
+    "limits": "The result concerns clade-size visits in one tree model. The contour and limit arguments are written mathematics, with finite numerical checks."
+  }
+}
