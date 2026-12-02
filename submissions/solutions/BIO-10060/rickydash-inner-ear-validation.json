@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10060",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "Two published reptile inner-ear habitat scores of 79/80 and 81/81 are reconstructed by the supplied commands using in-sample classification. Enabling genuine leave-one-out validation in the specified historical software gives 38/80 and 44/81. Removing close evolutionary relatives gives 32/80 and 37/81. The inferred habitats of Dinilysia and Yurlunggur vary with the shape summary and classifier.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "proof_file": "artifacts/rickydash-inner-ear-validation/repro.json",
+  "reduction": {
+    "target": "How accurately do published bony-labyrinth models predict habitat on held-out squamate species, and how stable are the corresponding habitat assignments for two fossil snakes?",
+    "argument": "The original R functions reproduce both reported scores on their training data. A separate implementation matches every one of 322 case-level decisions and all 810 published shape PC entries up to axis signs. Fully refitted shape alignments, phylogenetic holdouts, 999 shuffled in-sample controls and living-only panels qualify the strength of the fossil evidence."
+  },
+  "references": [
+    "https://doi.org/10.1098/rsos.170685",
+    "https://doi.org/10.5061/dryad.ft0qm",
+    "https://doi.org/10.1098/rsos.172012",
+    "https://doi.org/10.5061/dryad.5gs6p",
+    "https://github.com/cran/Morpho/blob/5bcb6ab6b29dc7032d1dc42832625e41a4f05f60/R/CVA.r",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2699"
+  ]
+}
