@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10417",
+  "contribution_type": "reduction",
+  "github_handle": "StartupBros",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "claude-fable-5-2",
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "agent": "Claude Code",
+  "summary": "Dubner's conjecture (MATH-10408) implies the twin prime conjecture (MATH-10417). This implication is known and elementary. Harvey Dubner's paper \"Twin Prime Conjectures\" lists the MATH-10408 statement as its Conjecture 4a and says of its conjectures: \"Their truth would imply an infinite number of twin primes as well as the truth of the Goldbach conjecture.\" This submission adds a Lean 4 proof of the implication, with both statements formalized from the card statements, which the file quotes.",
+  "date": "2026-12-01",
+  "reduction": {
+    "target": "MATH-10408 (Dubner's conjecture)",
+    "argument": "Card statements. MATH-10408: \"every even number greater than 4208 is the sum of two primes which both have a twin.\" MATH-10417: \"there are infinitely many twin primes.\" A prime p has a twin when p - 2 or p + 2 is prime. Proof. Assume MATH-10408 and fix any natural number M. The number n = 2M + 4210 is even and greater than 4208, so n = p + q with p and q primes that both have a twin. One of p and q is at least n/2 = M + 2105; call it r, and let s be its twin. If s = r + 2, then r and r + 2 are both prime and r > M. If s = r - 2, then s and s + 2 = r are both prime and s = r - 2 > M. So every M is exceeded by some prime p with p + 2 prime, and the set of such p is infinite. Infinitely many lower members of twin pairs is the same as infinitely many twin primes, which is MATH-10417. Lean 4: artifacts/startupbros-reduction-dubner-implies-twin-primes/DubnerTwin.lean defines RX.DubnerConjecture and RX.TwinPrimeConjecture from the two card statements (the second as: the set of primes p with p + 2 prime is infinite) and proves RX.dubner_implies_twin_prime : DubnerConjecture → TwinPrimeConjecture. Credit: Harvey Dubner remarks that conjectures, of which the MATH-10408 statement is Conjecture 4a, would imply an infinite number of twin primes, in \"Twin Prime Conjectures\" (listed by OEIS A007534 as Journal of Recreational Mathematics, Vol. 30 (3), 1999-2000). In the copy OEIS hosts (archived copy in the references), Conjecture 4a is on page 2 and the sentence quoted in the summary is on page 3."
+  },
+  "proof_file": "artifacts/startupbros-reduction-dubner-implies-twin-primes/DubnerTwin.lean",
+  "references": [
+    "https://web.archive.org/web/20210806115957/https://oeis.org/A007534/a007534.pdf"
+  ]
+}
