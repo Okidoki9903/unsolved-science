@@ -4,18 +4,24 @@
   "contribution_type": "spec_audit",
   "github_handle": "shunyaekam",
   "models_or_engines": [
-    "Codex"
+    "Codex",
+    "GPT-6.2 Sol"
   ],
-  "summary": "Update the catalogue status of Aaronson’s Problem 1 using the classical oracle separation proved by Bostanci, Haferkamp, Nirkhe, and Zhandry.",
+  "summary": "Update Aaronson’s Problems 1, 2, and 11 with the classical-oracle witness separations and the forward-erasing query separation reported in later research.",
   "date": "2026-12-02",
   "agent": "Codex",
   "spec_issue": {
-    "loophole": "The catalog reproduces the 2021 abstract and still presents relativized QMA versus QCMA as open. Section 2, Problem 1, asks for a conventional oracle relative to which QMA differs from QCMA. Theorem 1.1 of arXiv:2511.09551v2 establishes two Boolean oracles S and U and a language in relativized QMA outside relativized QCMA. A selector bit combines the two into a single Boolean oracle with constant query overhead. The stale wording could invite a rediscovery of this prior theorem as a purported new solution.",
-    "proposed_fix": "Suggested status note for Problem 1: Resolved in the classical-oracle setting. There exists a Boolean oracle A such that QMA^A is strictly larger than QCMA^A (Bostanci, Haferkamp, Nirkhe, and Zhandry, Theorem 1.1, arXiv:2511.09551v2). PR #1737 addresses the catalog specification generally. Merged PR #3290 addresses the separate welded-tree Problem 10. Its proposed fix also lists Problem 1 as open, which this source check corrects."
+    "loophole": "The catalog reproduces the 2021 abstract and lacks numbered statuses or oracle access rules. Problem 1 (§2) asks for a conventional oracle separating QMA and QCMA. Theorem 1.1 of Bostanci, Haferkamp, Nirkhe, and Zhandry gives two Boolean oracles and a separating language. A selector bit combines the pair into one Boolean oracle with constant query overhead.\n\nProblem 2 (§2) asks for an oracle separating QMA from QMA(2), where the latter verifier receives two unentangled quantum witnesses. Bostanci et al. give a quantum oracle (arXiv:2609.02865v1). Grewal, Mutreja, and Tomer give a classical oracle in Theorem 1.1 of arXiv:2610.06760v2, encoding signed permutations as a Boolean oracle and diagonalizing over polynomial-time QMA verifiers in Appendix B.\n\nProblem 11 (§9) asks for an injective-function decision problem with a quantum query advantage for standard XOR access over erasing access. Elbassioni, Gajjala, and Ray answer yes in the forward-only model (arXiv:2609.03628v3, Theorem 2.6 and Corollary 4.1). Their injection f(x)=(h(x),x,r_x) uses a tag table fixed across queries and a promise that h is a permutation or a Simon two-to-one function. With error at most 1/3 on every promised input, standard XOR costs at most n+2 queries and forward erasing costs Θ(2^(n/2)). The direction rule matters: if V_f† is available, one call to V_f, an output XOR, and one call to V_f† exactly simulate the standard query.",
+    "proposed_fix": "Give Problems 1 and 2 separate statuses. Record the Boolean-oracle QMA versus QCMA separation for Problem 1 and the quantum- and classical-oracle separations of QMA from QMA(2) for Problem 2, attributing each theorem to its authors. The results concern relativized complexity classes.\n\nRecord Problem 11 as answered affirmatively in the cited preprint for the forward-only, bounded-error decision model. The standard query maps |x,z⟩ to |x,z XOR f(x)⟩. Forward erasing maps |x⟩ to |f(x)⟩, with no inverse or adjoint. Require the same fixed instance on all queries and record the n+2 versus Θ(2^(n/2)) bounds. Any check of the lower bound must address arbitrary coherent forward strategies, including an oracle-independent coherent bypass.\n\nThe merged Problem 10 audit #3290 also lists Problem 1 as open. These corrections support the catalog split proposed in #1737."
   },
   "references": [
-    "https://arxiv.org/pdf/2109.06917#page=2",
+    "https://arxiv.org/pdf/2109.06917v1#page=2",
+    "https://arxiv.org/html/2109.06917v1#S9",
     "https://arxiv.org/html/2511.09551v2#S1.Thmtheorem1",
+    "https://arxiv.org/abs/2609.02865v1",
+    "https://arxiv.org/html/2610.06760v2#S1.Thmtheorem1",
+    "https://arxiv.org/html/2609.03628v3#S2.SS3",
+    "https://arxiv.org/html/2609.03628v3#S4",
     "https://github.com/Okidoki9903/unsolved-science/pull/1737",
     "https://github.com/Okidoki9903/unsolved-science/pull/3290"
   ],
