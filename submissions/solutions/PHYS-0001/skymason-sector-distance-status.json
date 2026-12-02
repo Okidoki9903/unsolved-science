@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "spec_audit",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3 exhaustive GF(2) certificate"
+  ],
+  "summary": "A connected [[21,4,2]] CSS code has sector distances (3,2). The registered verifier certifies the correct overall distance of 2 and prints (4,2) in the sector fields. A dual and a column relabeling distinguish sector estimates from the global certificate.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/skymason-sector-distance-status/solution.json",
+  "proof_file": "artifacts/skymason-sector-distance-status/replay_sector_audit.py",
+  "spec_issue": {
+    "loophole": "For n > 20, the verifier takes sampled sector upper bounds u_X and u_Z and certifies the absence of logicals strictly below min(u_X,u_Z). A successful search certifies the overall distance. The report also exposes the sampled values as d_X and d_Z without per-sector status. For the supplied connected [[21,4,2]] control it reports (4,2), while the anticommuting witnesses and independent exhaustive lower-weight checks give (3,2). The dual reports (2,4) versus the true (2,3). A permutation of the same columns restores (3,2). All three overall distances are correctly certified as two. This is the first block length beyond the adapter's full-enumeration branch.",
+    "proposed_fix": "Preserve the exact global distance. Report d_X_upper_bound and d_Z_upper_bound plus a separate status for each sector. Populate an exact sector field when that sector is independently certified or when its upper bound equals the certified global lower bound. For a larger upper bound, use a separate complete search within the existing support budget, or leave its exact value unset. Use these three fixtures as regression controls."
+  },
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/10",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1962"
+  ],
+  "acknowledges": [
+    "PHYS-0001/rynkatze-spec-audit-weight-rate-threshold",
+    "PHYS-0001/ihatesas-m2-threshold-rate-bound",
+    "PHYS-0001/sanjog-p-phys-0001-record-metric-and-certification"
+  ],
+  "paper": "artifacts/skymason-sector-distance-status/sector_audit.md"
+}
