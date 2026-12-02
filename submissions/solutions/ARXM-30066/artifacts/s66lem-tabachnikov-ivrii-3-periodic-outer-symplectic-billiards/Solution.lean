@@ -179,7 +179,7 @@ lemma contDiffAt_γ {w : E} (hw : w ≠ 0) : ContDiffAt ℝ 1 t.γ w :=
   t.γ_smooth.contDiffAt (isOpen_compl_singleton.mem_nhds hw)
 
 lemma hasStrictFDerivAt_γ {w : E} (hw : w ≠ 0) : HasStrictFDerivAt t.γ (t.H w) w :=
-  (t.contDiffAt_γ hw).hasStrictFDerivAt one_ne_zero
+  (t.contDiffAt_γ hw).hasStrictFDerivAt le_rfl
 
 lemma hasFDerivAt_γ {w : E} (hw : w ≠ 0) : HasFDerivAt t.γ (t.H w) w :=
   (t.hasStrictFDerivAt_γ hw).hasFDerivAt
