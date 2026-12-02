@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10034",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy",
+    "pyreadr"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "All 25,704 archived distances from a five-speaker laughter MRI study match Manhattan distance, while the published text names Euclidean distance. Recomputing Euclidean distance retains the main ordering: spontaneous laughter was 1.246 times as far from the person’s vowel posture as voluntary laughter, versus 1.238 under Manhattan distance. Both metrics achieved about 72% balanced accuracy on held-out recordings from the same speakers.",
+  "reduction": {
+    "target": "Determine which vocal-tract posture comparisons in recorded spontaneous and voluntary laughter survive the distance definition and a whole-recording holdout.",
+    "argument": "Recover 8,568 four-component score frames from the publisher and the original subject-specific distance table from the authors’ analysis archive. Match all archived distances, then recompute the two metrics at identical coordinatewise medians. Give individual speakers equal weight, enumerate all 3,125 whole-speaker resamples and form 84 pairs of held-out laughter runs. The shared physiological representation, fixed recording order and five speakers limit inference on the neural pathways that generate laughter."
+  },
+  "proof_file": "artifacts/rickydash-laughter-posture/repro.json",
+  "references": [
+    "https://doi.org/10.1098/rstb.2021.0511",
+    "https://osf.io/mg8f5/",
+    "https://doi.org/10.6084/m9.figshare.20409045.v1",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9489295/"
+  ]
+}
