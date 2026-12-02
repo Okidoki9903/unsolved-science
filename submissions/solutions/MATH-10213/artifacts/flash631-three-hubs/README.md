@@ -1,10 +1,14 @@
-# Rosa labelings for triangular cacti with up to three cut vertices and a four-cut family
+# Rosa labelings for triangular cacti with up to three cut vertices and four-cut families
 
 A triangular cactus is a connected graph whose blocks are all triangles. Here a bare triangle attached at a hub has two new vertices. The order $n$ is the number of triangles, and the graph has $3n$ edges. A graceful labeling is an injection into $[0,3n]$ whose absolute edge differences are $[1,3n]$. A near-graceful labeling is an injection into $[0,3n+1]$ whose differences are $[1,3n-1]\cup\{3n+1\}$. Rosa's conjecture asks for the first spectrum at $n\equiv0,1\pmod4$ and the second at $n\equiv2,3\pmod4$.
 
 **Theorem.** Every triangular cactus with at most three cut vertices has the labeling prescribed by Rosa.
 
-**Four-cut theorem.** For exactly four cut vertices, the same conclusion holds at every order when at most two vertices carry more bare triangles than they need to remain cut vertices. Either of those two vertices may carry arbitrarily many extra triangles, independently of the other. The theorem covers all three shapes of the minimal four-cut core. [Four-cut proof and certificates](four-cut/README.md)
+**Four-cut theorem.** Every triangular cactus with exactly four cut vertices and at least 938 triangles has the labeling prescribed by Rosa, for arbitrary bare-triangle counts at all four vertices. The proof checks 17,808 choices of smallest load, hub ordering and order residue. [Uniform proof](four-independent/ALL_PROFILES.md)
+
+For exactly four cut vertices, the same conclusion holds at every order when at most two vertices carry more bare triangles than they need to remain cut vertices. Either of those two vertices may carry arbitrarily many extra triangles, independently of the other. The theorem covers all three shapes of the minimal four-cut core. [Four-cut proof and certificates](four-cut/README.md)
+
+**Three or four growing fans on a four-cut core.** When at most three cut vertices have extra bare triangles, every order from 293 onward is covered. When all four have at least 53 extras each, the counts can be chosen independently, with no further size or ratio condition. A table of small labeled cores and two Langford constructions give these bounds. [Proof and certificates](four-independent/README.md)
 
 ## Why two shapes suffice for three cut vertices
 
@@ -36,11 +40,18 @@ python -I -O -B path/check.py
 python -I -O -B path/finite_coverage.py
 python -I -O -B path-finite/check.py
 python -I -O -B four-cut/verify.py
+python -I -O -B four-independent/check.py
+python -I -O -B four-independent/four_check.py
+python -I -O -B four-independent/four_literal.py
+python -I -O -B four-independent/absorb.py
+python -I -O -B four-independent/absorb_replay.py
 ~~~
 
 The Python checks use only the standard library. The central literal inventory has 3,404 labelings at 30 orders, and the independent construction controls check another 2,827 and 2,112 lists in the two central regimes. The path inventory has 15,570 literal labelings at 54 orders. Exact component arithmetic covers 64,055 profiles at the other 43 orders below 101, while the uniform formulas apply from 101 onward. The large-order checks also include 606 component inventories and 66 literal path examples. [Replay record](verification.json)
 
 For the four-cut theorem, a designated vertex receives label zero and another receives a high label. Moving free triangles between these two vertices gives the two prescribed loads. Lean checks the label range, injectivity under the move rule and the three reflected edge lengths. The mathematical proof shows why the moves can be chosen in every required count. The Python verifier checks 32 symbolic cores, 1,336 cases below the uniform construction and another 302 examples built by that construction. [Four-cut proof](four-cut/README.md) · [Lean lemmas](four-cut/TwoAnchor.lean)
+
+The additional three- and four-load bounds use written proofs and Python verification. The checks inspect 336 three-load seed/residue certificates, verify all 864 named order and residue choices used by the four-load theorem, and rebuild 1,024 complete labeled examples. For the uniform bound, a further replay builds 95 four-cut graphs after absorbing the smallest load, including every explicit prefix word. The existing Lean files concern the earlier equal central and two-anchor arguments. [Independent-load checks](four-independent/README.md)
 
 ## Prior work
 

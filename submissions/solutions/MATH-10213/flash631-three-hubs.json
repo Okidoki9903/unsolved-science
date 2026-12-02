@@ -6,12 +6,12 @@
   "agent": "Codex",
   "models_or_engines": ["OpenAI Codex", "Python 3.12", "Lean 4.36.0"],
   "date": "2026-12-02",
-  "summary": "Every triangular cactus with at most three cut vertices has the graceful or near-graceful labeling prescribed by Rosa. For exactly four cut vertices, the result also holds at every order when at most two carry more bare triangles than they need to remain cut vertices. The two extra counts are arbitrary and independent. The general conjecture remains open.",
+  "summary": "Every triangular cactus with at most three cut vertices has Rosa’s predicted labeling. Every four-cut cactus also has it from 938 triangles onward, with arbitrary fan sizes. The four-cut result holds at every order with at most two extra loads, from 293 with at most three, and whenever all four extras are at least 53.",
   "artifact_file": "artifacts/flash631-three-hubs/README.md",
   "proof_file": "artifacts/flash631-three-hubs/equal/Arithmetic.lean",
   "reduction": {
-    "target": "Prove Rosa's labeling at every order for cacti with at most three cut vertices and for four-cut cacti with at most two cut vertices above their minimum bare-triangle counts.",
-    "argument": "For three cut vertices, the block-cut tree gives a central triangle or two linking triangles on a path. Terminal Skolem pairs, component counts and finite certificates cover arbitrary loads. For four cuts, 32 symbolic labelings cover each ordered choice of two active vertices on the three minimal cores. A Langford pairing and a component count realize both loads from each labeling. Literal certificates cover the smaller orders. Lean checks the equal central arithmetic and, in a companion file, the range, injectivity and edge lengths for the four-cut reflection rule."
+    "target": "Prove Rosa’s labeling for all cacti with up to three cut vertices, and for every four-cut cactus from order 938 onward, with additional all-order four-cut families.",
+    "argument": "For three cut vertices, the block-cut tree gives a central triangle or two linking triangles on a path. Terminal Skolem pairs, component counts and finite certificates cover arbitrary loads. For four cuts, 32 symbolic labelings cover each ordered choice of two active vertices on the three minimal cores. A Langford pairing and a component count realize both loads from each labeling. Literal certificates cover the smaller orders. Lean checks the equal central arithmetic and, in a companion file, the range, injectivity and edge lengths for the four-cut reflection rule. For three or four growing loads, small labeled cores, an ordinary Langford suffix and a count of collisions give the stated bounds. Python checks the symbolic cores and all finite parameter choices. To remove all restrictions on the four loads above 937 triangles, absorb the smallest load into a larger core and complete the other fans by the three-hub construction."
   },
   "references": [
     "https://doi.org/10.7146/math.scand.a-10490",
