@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21250",
+  "contribution_type": "solution",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Answers Question 1 of Burger, Grobler, Nieuwoudt and van Vuuren (Utilitas Math. 76 (2008) 65-77, Section 5) in the negative: the conditions x_l = 1 for some l and x_j <= x_i <= x_j*ceil((j+1)/(i+1)) for i < j, which Frick and Henning (1994) proved necessary, are not sufficient for a sequence of positive integers to be the Delta-chromatic sequence of a graph. Lean proves that for every n >= 4 and all large r the (n,r)-basic sequence satisfies the conditions but no finite graph realizes it. For n = 4 every r >= 276 works, so 4 repeated 276 times, then 2 repeated 552 times, then 1 forever is an explicit counterexample. The proof shows that a graph with maximum degree at most t*r and a Delta(r,k)-colouring has a Delta(r-1,k+1)-colouring when r is large compared with t, using a local-lemma type counting argument. The file also proves the known necessity theorem for the same definitions as a check. Scope: Question 1 only. Question 2 of the paper, about the single sequence 4 4 4 4 2 2 2 2 2 2 2 2 1, stays open. No earlier answer was found in the searches recorded in SOLUTION.md.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-chromatic-sequences/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-chromatic-sequences/Solution.lean",
+  "references": [
+    "https://www.researchgate.net/publication/260050183_On_an_Open_Problem_in_Defective_Graph_Colourings",
+    "https://combinatorialpress.com/um/vol76/",
+    "https://doi.org/10.1016/0012-365X(94)90260-7",
+    "https://scholar.sun.ac.za/handle/10019.1/46214"
+  ]
+}
