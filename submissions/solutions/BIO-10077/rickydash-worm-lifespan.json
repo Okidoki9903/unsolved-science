@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10077",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "In 2,515 ordinary wild-type C. elegans death records on 99 plates, 91.17% of measured lifespan variance lay within plates. A scanner-bootstrap interval was 88.37–94.11%. A censor-aware 16-day analysis of all 3,578 initially tracked animals gave 91.84%.",
+  "reduction": {
+    "target": "Quantify how much measured lifespan variability in a common strain persists after accounting for plate and scanner, and test what these labels predict for held-out observations.",
+    "argument": "Partition the raw nested death-age variance, compare whole-scanner and equal-plate weighting, and recalculate restricted moments with right censoring. Independently audit the original event counts against a second source. Compare mean-based held-out estimates and a separately labeled exploratory shrinkage test; individual biological and measurement variability remain inseparable."
+  },
+  "proof_file": "artifacts/rickydash-worm-lifespan/repro.json",
+  "references": [
+    "https://doi.org/10.1038/nmeth.2475",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3865717/",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2740",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3496"
+  ]
+}
