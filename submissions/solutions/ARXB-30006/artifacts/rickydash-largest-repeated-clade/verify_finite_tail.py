@@ -133,13 +133,21 @@ def verify_one_size(j, host_set, cache_dir):
     return checks, moments
 
 
-def verify_rows(data, cache_dir):
+def verify_rows(data, cache_dir, endpoints_path=None):
     moments = {}
     residuals = 0
     for j, host_set in sorted(requested_sizes(data).items()):
         checks, group = verify_one_size(j, host_set, cache_dir)
         moments.update(group)
         residuals += checks
+    if endpoints_path is not None:
+        records = []
+        for (host, j), bounds in sorted(moments.items()):
+            scaled = [[v * GRID for v in pair] for pair in bounds]
+            assert all(v.denominator == 1 for pair in scaled for v in pair)
+            records.append([host, j, [[str(v.numerator) for v in pair] for pair in scaled]])
+        compact = {'grid': str(GRID), 'orders': [2, 3, 4], 'records': records}
+        endpoints_path.write_text(json.dumps(compact, separators=(',', ':')) + '\n')
     return verify_output(data, moments, residuals)
 
 
@@ -232,7 +240,8 @@ if __name__=='__main__':
     parser.add_argument('certificate',type=Path,nargs='?',default=Path('finite-tail.json'))
     parser.add_argument('--witness-cache',type=Path,
                         help='optional local coefficient arrays; every endpoint is checked')
+    parser.add_argument('--write-endpoints', type=Path, help='save the verified host moment intervals')
     args=parser.parse_args()
     data=json.loads(args.certificate.read_text())
     assert data['moment_grid']==str(GRID)
-    print(json.dumps({**verify_rows(data,args.witness_cache),**verify_enumeration()},indent=2))
+    print(json.dumps({**verify_rows(data,args.witness_cache,args.write_endpoints),**verify_enumeration()},indent=2))

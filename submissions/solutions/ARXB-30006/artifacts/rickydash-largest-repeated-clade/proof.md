@@ -16,7 +16,7 @@ The second part of Aldous and Janson's Open Problem 7 asks how large a clade can
 
 The exact finite distribution is now computable from threshold-minimal clades. Two independent implementations certify the full law and both Poisson errors at 32, 64 and 100 leaves. [Finite distribution, proof and replay](./finite-maximum.md)
 
-The finite tail bounds certify the medians at 1,000 leaves and high percentiles at 10,000. [Quantile certificates and replay](./finite-tail.md)
+Finite bounds certify the median and four high percentiles for both child conventions at 1,000 and 10,000 leaves. At 10,000 leaves the medians are 11 ordered and 16 unordered. [Four-moment bounds](./finite-tail.md) · [Conditional refinement and median certificate](./finite-mixture.md)
 
 ## Counting matches at a single size
 

@@ -2,6 +2,8 @@
 
 At 1,000 leaves the median largest repeated clade has 8 leaves when child order is retained and 11 when it is forgotten. The 99th percentiles are 11 and 15 leaves. These statements follow from deterministic probability inequalities for the critical beta-splitting model. The calculation uses four factorial moments of single-size clade counts. The count-vector recursion for the full finite distribution previously reached 100 leaves. [Full finite law](./finite-maximum.md) · [Tail and quantile certificates](./finite-tail.json)
 
+A conditional calculation settles the remaining unordered median at 10,000 leaves. It equals 16. [Finite conditional error and median proof](./finite-mixture.md)
+
 ## Model and result
 
 A rooted full binary tree of size $s$ splits into independent children of sizes $i,s-i$ with probability $s/[2H_{s-1}i(s-i)]$. Sizes count leaves. Remove labels and edge lengths, then either retain or forget child order at every split. Let $R_n$ denote the size of the largest shape present twice within a single $n$-leaf tree. Define the $p$-quantile as the least integer $k$ with $\Pr(R_n\le k)\ge p$. [Aldous and Janson, Problem 7(ii)](https://arxiv.org/html/2303.02529v3#S4.SS6) · [Brandenberger, Chin and Mossel](https://arxiv.org/abs/2609.24973) · [Existing repeated-clade submission](https://github.com/Okidoki9903/unsolved-science/pull/3951)
