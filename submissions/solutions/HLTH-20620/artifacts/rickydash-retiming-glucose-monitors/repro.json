@@ -12,7 +12,7 @@
     "hardware": "CPU"
   },
   "random_seed": 20261202,
-  "deterministic_notes": "All cohort joins, sorting and quality filters are deterministic. Participant-bootstrap intervals use a fixed NumPy seed. The separate sensitivity script adds explicitly exploratory cross-day and range-filter analyses. The independent public-record check uses its own pinned environment. From openhumans/ run python audit.py and python verify_sql.py as documented in that directory. Its dataset hash fingerprints the public compressed archive set. The controlled bench comparison uses the pinned environment in bench-7297/. From that directory run python analyze_bench.py and python verify_bench.py. Its exact decimal sums use a fixed 120-second primary time tolerance. The independent human arm–wrist cohort uses the pinned environment, source URL and exact commands in adaptive-74531/README.md. The second parser checks every minimum with empirical cumulative counts and a general assignment solver.",
+  "deterministic_notes": "CGMacros joins, sorting and filters are deterministic. The participant bootstrap uses a fixed NumPy seed. sensitivity.py adds exploratory cross-day and range-filter analyses. openhumans/audit.py and verify_sql.py replay the public-record check. The data hash fingerprints its sorted compressed files. bench-7297/analyze_bench.py and verify_bench.py use exact decimals and a primary 120-second tolerance. adaptive-74531/README.md gives the arm–wrist workbook, both model-label interpretations, a second extractor, an empirical-CDF integral and a general assignment solver. damiano-2013/README.md gives the Boston three-monitor PDF and commands for two independent plot extractions, a separate time-matching dynamic program and glucose assignment checks. Each addition has pinned requirements.",
   "datasets": [
     {
       "name": "CGMacros source archive (Gutierrez-Osuna, Kerr, Mortazavi and Das)",
@@ -41,12 +41,19 @@
       "sha256": "74983a276866d59c88297fb2464b5b960355300641ea58fd17a3daafd43dd9c6",
       "version": "Source Data for Nature Communications publication of 28 September 2026, Figures 5a–d and 6a/f/g",
       "license": "Article license CC BY-NC-ND 4.0. Public workbook linked. Only aggregates redistributed."
+    },
+    {
+      "name": "Damiano et al., three continuous glucose monitors, supplementary experiment time plots",
+      "url": "https://sites.bu.edu/bionicpancreas/files/2014/07/DamianoCGM2013.pdf",
+      "sha256": "062a1c4138212e51304e4bf706c27c6e0e426b85d5f00818b1a97e7ca641c9fa",
+      "version": "Diabetes Care 36 (2013) 251–259, combined author PDF pages 11–22",
+      "license": "Article CC BY-NC-ND 3.0. Public PDF linked. Only aggregates and original code distributed."
     }
   ],
   "files": [
     {
       "path": "README.md",
-      "sha256": "658b7c13e9bc9eb1fa0fe12a563fcd10f8d4081dfcdcce9cdfb244ca8b2f7af7"
+      "sha256": "1de61f5c258757f1a4531ba2fcda10255e4fe9e3b1f32c37f2ec5fa0e38f3699"
     },
     {
       "path": "adaptive-74531/README.md",
@@ -107,6 +114,34 @@
     {
       "path": "bench-7297/verify_bench.py",
       "sha256": "7bc79a2788fa238a1d3d66f37f8a49d3de4feb7385b3ae4342d545f8e367a52c"
+    },
+    {
+      "path": "damiano-2013/README.md",
+      "sha256": "224754a0f5ba038be01dc8db6caf7116b2f4eca19893be37c67ddb0241ac82e6"
+    },
+    {
+      "path": "damiano-2013/analyze.py",
+      "sha256": "dfca18aec4a4b5aa0f9d8b937e0c36147ff1a7ddf97a4c57d5e9c400ac280ac2"
+    },
+    {
+      "path": "damiano-2013/protocol.md",
+      "sha256": "7b3b1c914e49a2e9e8f6a0af2b1230957b177e5c641de329cf2c36e7e84c250c"
+    },
+    {
+      "path": "damiano-2013/requirements.txt",
+      "sha256": "95bdd4c6e558e4fa5d399749363c0fd332f36f1acd3a92a3c0082479c11db670"
+    },
+    {
+      "path": "damiano-2013/results.json",
+      "sha256": "514f813475b3ff69df76d61f4b73e5e60d3c558f73195db8659ac9d970aa6f47"
+    },
+    {
+      "path": "damiano-2013/verification.json",
+      "sha256": "09a2e5c9d06f376de135b26787bd53c6ff5406da83e45e0dd9d18a02204cb13b"
+    },
+    {
+      "path": "damiano-2013/verify.py",
+      "sha256": "c03699568f612bd5bac5151bbbdc6e7a94c4d692834ef49bb9bcd4767958a6f4"
     },
     {
       "path": "fetch.py",
@@ -245,6 +280,26 @@
       "metric": "Repeat-round personalized fraction remaining",
       "value": 0.654170375,
       "output_file": "adaptive-74531/results.json"
+    },
+    {
+      "metric": "Figure-timed commercial wearable readings in the Boston cohort",
+      "value": 19010,
+      "output_file": "damiano-2013/verification.json"
+    },
+    {
+      "metric": "Two-minute complete-visit pair observations in the Boston cohort",
+      "value": 11371,
+      "output_file": "damiano-2013/results.json"
+    },
+    {
+      "metric": "Equal-complete-visit two-minute fraction remaining in the Boston cohort",
+      "value": 0.67153778,
+      "output_file": "damiano-2013/results.json"
+    },
+    {
+      "metric": "All-twelve-visit 150-second fraction remaining in the Boston cohort",
+      "value": 0.67634314,
+      "output_file": "damiano-2013/results.json"
     }
   ]
 }
