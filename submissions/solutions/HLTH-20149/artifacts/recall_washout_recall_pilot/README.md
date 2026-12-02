@@ -1,0 +1,6 @@
+# Recall–washout–recall pilot artifacts (revision 23)
+
+- `recall-washout-recall-pilot-protocol-2026-12-02.md` — full step-by-step protocol, revision 3 (2 December 2026). Four conditions per donor (untreated / continuous IL-4Rα blockade / blockade-then-washout-then-recall / sham washout); Stage 0 assay-qualification gate; washout verification by both direct and functional methods plus a spike-in check; IgE normalized per viable memory B cell; antibody-clone tracking required before any GO; failed viability or failed controls are inconclusive everywhere, never a NO-GO.
+- `pilot-one-page-summary-2026-12-02.md` — one-page summary written for a busy principal investigator: the question, why now, the experiment, what the author brings and asks for, and the funding fit.
+
+Redaction note: the one-page summary as drafted for direct outreach names the author and gives contact details. In this PR copy, the name, email address, and phone number are replaced with the GitHub handle (cmcalebm-blip) per the revision-20 privacy rule (no email addresses in the PR record; the PR record identifies the author by handle only). One stale phrase was also corrected in the PR copy: "the three conditions" now reads "the four conditions", matching revision 3's added sham-washout arm. No scientific content was changed.

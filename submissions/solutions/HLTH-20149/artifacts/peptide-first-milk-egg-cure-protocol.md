@@ -463,6 +463,34 @@ MixMHC2pred 2.1-beta1 said best 18.6 / 27.1; NetMHCIIpan 4.3k is even more negat
 - Artifacts: `dual_remission_endpoint_audit/bounds.py`, `test_bounds.py`, `bounds_results.csv`, `README.md`. The draft standalone PR body for this audit was NOT filed as a separate PR; the audit is folded in here as supporting artifacts to #4007.
 - The companion memory-reprogramming benchmark was reviewed and NOT filed: verified code and a real dataset (PRJEB102286), but no biological result, at most 3 biological units with unresolved animal/pooling IDs, and its own stop conditions say HOLD.
 
+## Recall–washout–recall pilot protocol, revision 3, and investigator outreach — 2 December 2026 (revision 23)
+
+**Prediction, falsification criterion, and minimal protocol unchanged.**
+
+### What changed in the pilot protocol (revision 3)
+
+- The full step-by-step protocol and one-page summary are filed as artifacts: `recall_washout_recall_pilot/recall-washout-recall-pilot-protocol-2026-12-02.md` and `recall_washout_recall_pilot/pilot-one-page-summary-2026-12-02.md`. Contact details in the summary are redacted in the PR copy per the revision-20 privacy rule; the author is identified only by the GitHub handle.
+- Four conditions within each donor (milk and egg separately): (a) untreated recall; (b) continuous IL-4Rα blockade; (c) blockade during first recall only, verified removal, then second recall; (d) sham washout — untreated first recall, same wash procedure, second recall. The primary comparison is now (c) vs (d), not (c) vs (a): both arms went through a first recall, a wash, and a second recall, so a drop in (c) that also appears in (d) is recall fatigue or a wash effect, not reprogramming.
+- Washout verification now requires BOTH direct drug measurement AND functional IL-4Rα signaling recovery in every counted donor, plus a spike-in check proving the detection assay can see the drug at all. A donor whose washout cannot be verified by both methods is inconclusive, not negative.
+- Newly produced IgE must be validated as newly produced: pre-culture wash to remove carryover IgE plus a baseline supernatant measurement. IgE is reported per viable memory B cell alongside raw values, so reduced proliferation cannot mimic reprogramming.
+- Separate analytical and biological thresholds, both prespecified in Stage 0: the analytical threshold (detection/quantitation floor and replicate variability) and the biological threshold (prespecified % suppression vs the sham-washout arm). Technical variability alone never determines biological success.
+- T-cell scope: the mixed-PBMC system cannot distinguish B-cell-intrinsic reprogramming from T-cell-mediated effects; no B-cell-intrinsic mechanism is claimed from this pilot. IFN-γ and type-1 markers are secondary readouts — Bruton et al. 2026 found the fate divergence IFN-γ-dependent, so blocking IL-4Rα alone may not supply all conditions for a durable fate change.
+- Stage 0 may proceed with single-food-allergic donors if dual-allergic donors are scarce; the full pilot still requires dual-allergic donors. The observation window between washout and second recall is prespecified in Stage 0; claims are limited to that window.
+- Viability contradiction fixed: failed viability or failed controls are inconclusive everywhere in this protocol — never a NO-GO on the hypothesis. A failed assay justifies stopping expenditure on that assay until it is fixed, not a negative finding.
+- Limitations stated: long-lived plasma cells are a separate research problem (this pilot does not address the IgE-producing reservoir); only circulating blood cells are sampled, so conclusions are limited to circulating memory and say nothing about tissue-resident memory; novelty is provisional — no published study was found resolving the human post-withdrawal question for milk and egg in persistently allergic adults, but a complete determination requires the full Bruton paper and supplementary methods, unpublished work, and direct communication with the investigators.
+- Milestone architecture: 00 novelty audit (ask the investigators first) → 01 assay feasibility (Stage 0) → 02 post-withdrawal persistence → 03 mechanism discrimination → 04 independent replication → 05 clinical translation (out of scope for this pilot).
+
+### Gal d 4 mature FASTA — upload confirmed
+
+- The mature Gal d 4 FASTA uploaded on 2 December 2026 was verified byte-identical in sequence to the FASTA filed in revision 21 (129 aa; sequence SHA-256 `eaf1f8d7f5bf78bbefe1100d912a09893361c57dda057f634adb5c5af6dfe79c`), and therefore identical to UniProt P00698 mature residues 19–147. Confirmation only — no new file. The mask remains incomplete (5 Wang intervals unverified, 1 dominant).
+
+### Investigator outreach — record (no contact addresses, per revision 20)
+
+- An inquiry was sent to the first author of Koenig et al. 2024 (*Science Translational Medicine*, PMID 38324637) on 2 December 2026, with the one-page pilot summary attached; reply pending. The pitch asks whether the human post-withdrawal question is already answered or underway, and whether the pilot could fit research already in progress at McMaster — investigator-led collaboration, no funding promised, no IP or control requested.
+- An inquiry was sent to the first author of Bruton et al. 2026 (*Science Immunology*, PMID 41481696) and the senior author of the same group on 2 December 2026, with five questions on the paper's IgE-fated memory B-cell plasticity findings; reply pending.
+- A follow-up inquiry to the director of the Stanford Human Immune Monitoring Center, with the pilot protocol attached, was drafted and corrected (no out-of-pocket funding promised) but NOT sent — the send approval was declined on 2 December 2026. Do not send it without a fresh approval.
+- Funding note: the pilot has no committed funding. The one-page summary's funding-fit note states FARE's Early Career Investigator Award at $150,000 over two years (2024 cycle verified) with the caution that the October 1, 2024 deadline shown on FARE's page is stale — it is not presented as a currently open rolling opportunity.
+
 ## What must precede an efficacy trial
 
 Lock the identity, composition, route, schedule and manufacturing specifications of one candidate. Establish evidence of recognition across the intended population, assess immediate effector-cell activation, and complete independent safety review and staged clinical safety evaluation of the combined product. Until these prerequisites are met, this is a research design. Eligibility, challenge procedures, rescue access, individual stopping rules and trial-wide pause rules require ethics approval and specialist oversight. Participants who need ongoing anti-IgE therapy for clinical care should not be asked to discontinue it to qualify.
@@ -522,3 +550,5 @@ Track per-food basophil responses, functional IgE and antigen-specific T- and B-
 - https://pmc.ncbi.nlm.nih.gov/articles/PMC12290251/
 - https://clinicaltrials.gov/study/NCT06631677
 - https://pmc.ncbi.nlm.nih.gov/articles/PMC11193494/
+- https://pubmed.ncbi.nlm.nih.gov/38324637/
+- https://pubmed.ncbi.nlm.nih.gov/41481696/
