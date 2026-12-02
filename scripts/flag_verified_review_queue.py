@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_community as bc  # noqa: E402
+import submission_lib as sl  # noqa: E402
 
 DEFAULT_OUT = ROOT / "audits" / "2026-11-30-verified-review-queue.json"
 DEFAULT_MIN_LEAN_LINES = 80
@@ -109,11 +110,13 @@ def scan_verified_entries(min_lean_lines: int = DEFAULT_MIN_LEAN_LINES) -> dict[
     """Scan all /verified showcase entries without modifying any submission file."""
     showcase = bc.verified_showcase()
     entries = showcase["entries"]
+    novelty_overrides = sl.load_novelty_overrides()
     queue: list[dict[str, Any]] = []
     flag_counts: Counter[str] = Counter()
 
     for entry in entries:
-        sub_path = ROOT / entry["submission_path"]
+        submission_path = entry["submission_path"]
+        sub_path = ROOT / submission_path
         triage_status: str | None = None
         if sub_path.is_file():
             try:
@@ -123,6 +126,10 @@ def scan_verified_entries(min_lean_lines: int = DEFAULT_MIN_LEAN_LINES) -> dict[
                     triage_status = str(triage["status"])
             except (OSError, json.JSONDecodeError):
                 triage_status = None
+        if triage_status is None:
+            override_class = novelty_overrides.get(submission_path, {}).get("class")
+            if override_class in sl.NOVELTY_CLASSES and override_class != "unlabeled":
+                triage_status = override_class
 
         lean_lines: int | None = None
         theorems: list[str] | None = None
