@@ -98,7 +98,8 @@ def tree_code(tree):
     return min(encode(center, None) for center in pending)
 
 
-def check(triangles, use_code=False):
+def labeled_graph(triangles):
+    """Check the label spectrum and return the vertex and block incidence graphs."""
     n = len(triangles)
     hooked = n % 4 >= 2
     incidence, graph = {}, {}
@@ -123,6 +124,12 @@ def check(triangles, use_code=False):
             seen.add(w)
             queue.append(w)
     require(len(seen) == len(incidence), "connected incidence tree")
+    return graph, incidence
+
+
+def check(triangles, use_code=False):
+    n = len(triangles)
+    graph, incidence = labeled_graph(triangles)
     degree = max(map(len, graph.values()))
     require(degree <= 8, "degree bound")
     cuts = {v for v in graph if len(incidence[v]) > 1}

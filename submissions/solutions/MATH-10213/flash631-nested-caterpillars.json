@@ -6,12 +6,12 @@
   "agent": "Codex",
   "models_or_engines": ["OpenAI Codex", "Python 3.12", "Lean 4.36.0", "Z3 4.13.3"],
   "date": "2026-12-02",
-  "summary": "Direct Skolem constructions label pure triangular snakes and a single pendant at any prescribed joint or private vertex at every order where the attachment is defined. They also cover all degree-six cacti with a path of cut vertices at order 4m+1. The degree-six abundance result holds at every order.",
+  "summary": "Direct Skolem constructions label pure triangular snakes and one pendant at any prescribed vertex at every order where the attachment is defined. At every order n >= 1680 there are at least 2^(n/168-6) nonisomorphic degree-four examples, each with more than n/168-6 triangles containing three cut vertices. The construction also covers two prescribed private attachments in an early interval at order 4m, the prescribed degree-six path class at order 4m+1, and degree-six abundance at every order.",
   "artifact_file": "artifacts/flash631-nested-caterpillars/README.md",
   "proof_file": "artifacts/flash631-nested-caterpillars/NestedBounds.lean",
   "reduction": {
     "target": "Answer the Skolem method question for pure snakes, and label prescribed low-degree decorated triangular cacti.",
-    "argument": "Each pairing prescribes one short and two long differences per triangle. Nesting controls the joints, and a withheld triple attaches to a prescribed private vertex. At order 4m+1 every sequence of endpoint runs of length one or two is possible. The private-pendant constructions at order 4m+1 and at hooked orders use finite affine schedules checked for every parameter by exact integer arithmetic, with direct label checks at small orders. The construction retains exponentially many degree-six examples at every order."
+    "argument": "Each pairing prescribes one short and two long differences per triangle. Nesting controls the joints, and withheld triples attach at private vertices. For many simultaneous branches, fresh labels in distinct residue classes allow independent choices of host sites. The block tree recovers these choices by deleting its leaves. Exact integer checks cover the early two-site region and the affine single-pendant recipes. Endpoint runs of length one or two give the prescribed degree-six path class at order 4m+1, with exponentially many degree-six examples in all four residues."
   },
   "references": [
     "https://doi.org/10.7146/math.scand.a-10490",

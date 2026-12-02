@@ -2,7 +2,7 @@
   "baseCommit": "9d2a5c4e874b39db9b03ed65fd520c98561177db",
   "logicalProcessors": 1,
   "evidenceSource": "Git-index file bytes",
-  "relativeLinksChecked": 61,
+  "relativeLinksChecked": 76,
   "python": {
     "version": "3.12.14",
     "command": "python -I -B check.py",
@@ -2246,12 +2246,20 @@
     "NEAR2.md": "738c7d45eda840946ce762c50a2d7af10f2ce876d6b1fed27abe3fa572fe5fce",
     "NestedBounds.lean": "9baced370ce98e741ee9a11d968699e2ddec040fb137345cab41686afe84e353",
     "ONE.md": "7c5d8eeb385e71c65e1ab6b1224ec43874e6dd3dd71c1d1b4362c20115001bd7",
-    "README.md": "b92c372edebce23e1816ee7a0aed52cb02c18cac940830a37979d57503401049",
+    "README.md": "54835f906deb2fadcfae4752a5e64ae2ef2057a2bd8e126531dc9a8764ea07fe",
     "ZERO-THREE.md": "e9b5b368a1c1ee3f1adadb8718209121e2dad83adf8157715f322c8a277dc747",
-    "check.py": "f04e1f1d82d46a9ef977daac31d8854cc7fa5d1008d51be0fff4efb9067eb29e",
+    "branching/ALL.md": "2f3c368c92d7fb033235b92d8a49241b98148175cb7808eeaee6dc9c968caab2",
+    "branching/TWO-SITES.md": "7d28f3ea8aa3c8d99ae1e596701afb7796fcc8e6023ef3e095c44295ad483ae6",
+    "branching/ZERO.md": "7f934616f55a5ad87d492641299974db9e540c8dcd2ec16bce41cb2e49910bcd",
+    "branching/check_bulk.py": "af3d0dc917ffec918de407e078b7311f1eaf78e9476a4a1fbf441c98d619ebe3",
+    "branching/check_two_sites.py": "0b2e2b1f659c2d15b7a9806e653feb7996a827a210f4220e3c8c95fd352eaa7d",
+    "branching/literal.py": "be590bf159cf9b2014c4e8906bc22c3fa524f2cf06ea1f385a35f61515e5e45f",
+    "branching/prove_two_sites.py": "139f8efcd425e802ea60a791e248d80829375ff0dd794d22e318fd72c1ccb9da",
+    "branching/recipes.py": "d88d0dcd67cc7aba0b5e6e1b70a7e48fd7e72dd578943ebfcb20d51e301aaf1b",
+    "check.py": "fe5958cc559de5b0b443bbc61722e0c009ba57c96e62f98c26d829ee8140666d",
     "check_one.py": "1f398ac2bf33e6e5778a21fef27a49589498a8721bd63ad93532edd247f4d45e",
-    "check_zero_three.py": "94e69db2cb1201a0d327f93f8969583c29212d1a62d9e71512b0d5b900c07f28",
-    "flash631-nested-caterpillars.json": "d7c847a5541d044280acca50999ab216f71ca7b13665d7e7d05f4f5719fbef2c",
+    "check_zero_three.py": "40585affd83c184b938722088bcd9227359d2f3ef804fb760c15f9ae3a8c852c",
+    "flash631-nested-caterpillars.json": "4bfc9098ff25034ccbaeafb9ab23a7ce6cbcd7940dfa3de1ca5d42c96a4e21d7",
     "joints/ORDINARY.md": "687ccc78139e42a3ab281600cd6412655cce823855a48fea52b66c350db9aebc",
     "joints/THREE.md": "b54585e239b5355fc1ce789878eb1ca4543d048116bd054775ac803896384f5f",
     "joints/TWO.md": "2c096a27d893dc946947a0de60ea7a60994b7c925fc6d1f02705bc91a41205d9",
@@ -2336,6 +2344,68 @@
         }
       }
     },
+    "officialValidator": {
+      "command": "python -B tools/unsolved.py check submissions/solutions/MATH-10213/flash631-nested-caterpillars.json",
+      "result": "PASS",
+      "existingLeanDeclarations": 23
+    }
+  },
+  "branchingReplays": {
+    "baseCommit": "935bd8f91d18c527e3d6a06aac6c100b4dc6430f",
+    "evidenceSource": "Git-index file bytes",
+    "runs": {
+      "branching/prove_two_sites.py": {
+        "command": "python -I -B -O branching/prove_two_sites.py",
+        "elapsedSeconds": 8.971,
+        "result": {
+          "z3Version": "4.13.3",
+          "adjacent": {
+            "unsat": 139,
+            "sat": 0,
+            "unknown": 0
+          },
+          "separated": {
+            "unsat": 115,
+            "sat": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "branching/check_bulk.py": {
+        "command": "python -I -B -O branching/check_bulk.py",
+        "elapsedSeconds": 72.256,
+        "result": {
+          "verifiedByResidue": {
+            "0": 552,
+            "1": 2095,
+            "2": 2099,
+            "3": 1678
+          },
+          "rejectedControls": 8
+        }
+      },
+      "branching/check_two_sites.py": {
+        "command": "python -I -B -O branching/check_two_sites.py",
+        "elapsedSeconds": 19.641,
+        "result": {
+          "orders": {
+            "240": 435,
+            "244": 435,
+            "248": 465,
+            "372": 1035,
+            "416": 1326,
+            "460": 1596
+          },
+          "verifiedLabelings": 5292
+        }
+      },
+      "check_zero_three.py": {
+        "command": "python -I -B -O check_zero_three.py",
+        "elapsedSeconds": 1.459,
+        "result": "Same JSON result as the prior full standard-library replay."
+      }
+    },
+    "independentFiniteSlotBoundChecks": 15121,
     "officialValidator": {
       "command": "python -B tools/unsolved.py check submissions/solutions/MATH-10213/flash631-nested-caterpillars.json",
       "result": "PASS",
