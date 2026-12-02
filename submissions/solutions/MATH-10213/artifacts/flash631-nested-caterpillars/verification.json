@@ -2,7 +2,7 @@
   "baseCommit": "9d2a5c4e874b39db9b03ed65fd520c98561177db",
   "logicalProcessors": 1,
   "evidenceSource": "Git-index file bytes",
-  "relativeLinksChecked": 131,
+  "relativeLinksChecked": 149,
   "python": {
     "version": "3.12.14",
     "command": "python -I -B check.py",
@@ -2246,8 +2246,20 @@
     "NEAR2.md": "738c7d45eda840946ce762c50a2d7af10f2ce876d6b1fed27abe3fa572fe5fce",
     "NestedBounds.lean": "9baced370ce98e741ee9a11d968699e2ddec040fb137345cab41686afe84e353",
     "ONE.md": "7c5d8eeb385e71c65e1ab6b1224ec43874e6dd3dd71c1d1b4362c20115001bd7",
-    "README.md": "1bd8bbfbf781da128f53e97cdf0a595c0c54c41eaa25adfa64403211b9125a36",
+    "README.md": "c80b0f7690366c4c008ff70f42d5611ea09c853513fd91ef8b52203c0af843ca",
     "ZERO-THREE.md": "e9b5b368a1c1ee3f1adadb8718209121e2dad83adf8157715f322c8a277dc747",
+    "alternating/ALTERNATING-HOOKED.md": "1cae3ddef08668233bc629f4585804b586b82d6396912396bee22317189aed1a",
+    "alternating/ALTERNATING-JOINTS.md": "7adb972a49cda6fbec4f032e55a09163f4232f1a4a66548c306be981da6a3e58",
+    "alternating/ALTERNATING-ZERO.md": "2338b4cb8372009392a37e695dfe78cb22a6ce8298de0fbcb4ab7cf6e9dfbfa1",
+    "alternating/INTERNAL-PARITY-THREE.md": "ec6249cf2d9b8f3f092df3195fa699a20ad357ef5054182525cf9c35f4cce58b",
+    "alternating/alternating_hooked.py": "81ad6c1df94a9db685da48ea523a46dc45e4b118a75b5e1a732c20680adc8430",
+    "alternating/alternating_hooked_small.json": "f4e78a9d1a9374674339559d031c64f5ceaaf4fbad8af08d3777ebeb0e26afaa",
+    "alternating/alternating_joints.py": "160d0c256247e7304a54492661bd4808d1823bec12a4fae06c7135fe7def3bc8",
+    "alternating/alternating_joints_small.json": "1d487dd010520cba9290560b02993684e24751302cf13221d068afd673122dcf",
+    "alternating/alternating_zero.py": "fce43160a5e2880e23e5c685e193959a9e31b415b8cdf08d8c2cf37e47ceab06",
+    "alternating/alternating_zero_small.json": "c389b0b4eee7f3c325d759b83d47c47dfac268027e8d95a910f838d44f44d46f",
+    "alternating/parity3.py": "70acd636e0117f44b52b79576733318387c61ea7315a6a9572f27946886ee0e0",
+    "alternating/parity3_exception.py": "1ff17fcc8431f604767483f6bcecee588fbf984c44dbea275b9f9cda89f0af9d",
     "branching/ALL.md": "2f3c368c92d7fb033235b92d8a49241b98148175cb7808eeaee6dc9c968caab2",
     "branching/TWO-SITES.md": "7d28f3ea8aa3c8d99ae1e596701afb7796fcc8e6023ef3e095c44295ad483ae6",
     "branching/ZERO.md": "7f934616f55a5ad87d492641299974db9e540c8dcd2ec16bce41cb2e49910bcd",
@@ -2256,7 +2268,7 @@
     "branching/literal.py": "be590bf159cf9b2014c4e8906bc22c3fa524f2cf06ea1f385a35f61515e5e45f",
     "branching/prove_two_sites.py": "139f8efcd425e802ea60a791e248d80829375ff0dd794d22e318fd72c1ccb9da",
     "branching/recipes.py": "d88d0dcd67cc7aba0b5e6e1b70a7e48fd7e72dd578943ebfcb20d51e301aaf1b",
-    "check.py": "97853579ed187369e9e9f2ea20eadd6da0900083fe700c74cfaeee08cacf622a",
+    "check.py": "08369334e2f99215af0c6b1db478509473aba954fd901fe7e088d96ef2527f6f",
     "check_one.py": "1f398ac2bf33e6e5778a21fef27a49589498a8721bd63ad93532edd247f4d45e",
     "check_zero_three.py": "40585affd83c184b938722088bcd9227359d2f3ef804fb760c15f9ae3a8c852c",
     "density/COMBINED-TWO.md": "fdb5b6d4931752d09e366cc5aecf772b71a0665e73179ba4d4457f8ea57315e7",
@@ -2327,7 +2339,7 @@
     "pure/ZERO.md": "5788859ff34341c5d12e9608eb96a867242e2f870cc6c6a15449da198cf6d384",
     "pure/check.py": "db064c8404e0d6170667d427731641dbbc0f9761be5950f3bcd4081e692cd56a",
     "small.json": "e7e13e40439203e81ddc63ff0583d06f62e865c6b48d283f66b3414ee8e1d6f9",
-    "flash631-nested-caterpillars.json": "a0d5284a81f93cc2cc9509b47363d5734a00d1b6fe011ccd6e49d6994456d2de"
+    "flash631-nested-caterpillars.json": "4f1cbee46ca3efd3097e054558b59248311b5a7facaac184da0165c6fcb068f0"
   },
   "jointIntegerArithmetic": {
     "command": "python -I -B joints/prove_tail3.py",
@@ -2640,6 +2652,71 @@
     "officialValidator": {
       "command": "python -B tools/unsolved.py check submissions/solutions/MATH-10213/flash631-nested-caterpillars.json",
       "result": "[PASS] submissions/solutions/MATH-10213/flash631-nested-caterpillars.json (reduction)\n   ! Lean proof compiled with exit 0, no sorry, standard axioms only (23 declarations)\n   ~ needs human review: Lean proof has no lexical overlap with MATH-10213's catalog text (catalog lacks formal_statement): reviewer must verify the theorem matches the problem\n   ~ needs human review: Lean proof: maintainer confirms the theorem statement faithfully formalizes MATH-10213 (a clean proof of a weaker statement is not a solution)\n   ~ needs human review: reduction contributions are reviewed by a maintainer (schema + catalog checked automatically)"
+    }
+  },
+  "alternatingJointReplays": {
+    "baseCommit": "0616b61d45a4f70dc55aa5aa40d22abe43a6bac9",
+    "evidenceSource": "Git-index file bytes",
+    "logicalProcessors": 1,
+    "runs": {
+      "alternating_joints.py": {
+        "command": "python -I -B alternating/alternating_joints.py",
+        "elapsedSeconds": 5.843,
+        "stdout": [
+          "1 5",
+          "2 30",
+          "3 195",
+          "4 1309",
+          "5 8900",
+          "unresolved []",
+          "360 large examples with unrestricted left runs"
+        ]
+      },
+      "alternating_hooked.py": {
+        "command": "python -I -B alternating/alternating_hooked.py",
+        "elapsedSeconds": 11.219,
+        "stdout": [
+          "1 9",
+          "2 51",
+          "3 322",
+          "4 2135",
+          "5 14445",
+          "small unverified []",
+          "792 long unrestricted-multiplicity cases passed"
+        ]
+      },
+      "parity3.py": {
+        "command": "python -I -B alternating/parity3.py",
+        "elapsedSeconds": 2.141,
+        "stdout": [
+          "1616 literal degree sequences, hook ranges and full spectra"
+        ]
+      },
+      "parity3_exception.py": {
+        "command": "python -I -B alternating/parity3_exception.py",
+        "elapsedSeconds": 0.812,
+        "stdout": [
+          "UNSAT for a bad private label or a missed reflected hook, all m >= 2"
+        ]
+      },
+      "alternating_zero.py": {
+        "command": "python -I -B alternating/alternating_zero.py",
+        "elapsedSeconds": 5.907,
+        "stdout": [
+          "1 4",
+          "2 20",
+          "3 121",
+          "4 790",
+          "5 5314",
+          "small outstanding []",
+          "large literal 838"
+        ]
+      }
+    },
+    "officialValidation": {
+      "explicitSubmissionVerifier": "PASS (human review required)",
+      "unsolvedCheck": "PASS, retained Lean proof compiled with standard axioms",
+      "staticLeanCheck": "PASS"
     }
   }
 }
