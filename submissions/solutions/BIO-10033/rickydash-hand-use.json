@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10033",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy",
+    "pandas"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "In 90 children, a model of infant grasping predicted later bimanual hand preference across held-out enrollment waves. Root-mean-square error fell from 0.499 for the training-wave mean to 0.452, on a scale of −1 to +1. The fitted direction had 75.6% accuracy and identified one of 21 later left-preferring children. Recent observations of the same task predicted later bimanual measurements considerably better.",
+  "reduction": {
+    "target": "Measure the extent to which a child’s earlier hand use predicts continuous hand preference in a different task at a later age.",
+    "argument": "Link the two public hand-index archives for a single cohort by their common stable identifiers and hold out complete enrollment waves. Compare a constant training mean, unchanged early hand use and a linear prediction. Evaluate paired uncertainty by resampling whole children within each wave and permuting earlier observations within wave. In a common 88-child subset, compare age- and task-specific predictors for the same endpoint. A separate published 38-row table tests transfer of the 90-child fit, with cohort overlap unresolved. These observations constrain behavior over time without identifying a causal origin of population handedness."
+  },
+  "proof_file": "artifacts/rickydash-hand-use/repro.json",
+  "references": [
+    "https://doi.org/10.1002/icd.2468",
+    "https://doi.org/10.1037/dev0000900",
+    "https://doi.org/10.1016/j.infbeh.2013.01.009",
+    "https://osf.io/v7r9g/",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2779"
+  ]
+}
