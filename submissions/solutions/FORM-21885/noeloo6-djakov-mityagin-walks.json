@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21885",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Addresses Djakov & Mityagin (2012, IEOT 73:149-155, arXiv:1210.0835) Question 6 for k=3 and sharpens Eq. (26)/(27): proves closed-form rational evaluation of B(3,m) and exact leading asymptotics m^3*B(3,m) -> 3/8 (refuting the stated Eq. (27) leading term 1/4 by factor 3/2 and identifying the missing boundary term in Eq. (26) for every m>=2), plus exact walk-sum identities and generating formulas for k=1,2,3 (general k>=4 remains open).",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-djakov-mityagin-walks/README.md",
+  "proof_file": "artifacts/noeloo6-djakov-mityagin-walks/DjakovMityaginWalks.lean",
+  "paper": "artifacts/noeloo6-djakov-mityagin-walks/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21885/djakov-mityagin-walks"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Derives the exact rational closed form and leading asymptotics m^3*B(3,m) -> 3/8 for Djakov & Mityagin (2012, arXiv:1210.0835) Question 6 at k=3, refuting their Eq. (27) leading constant 1/4 by factor 3/2 and repairing the missing boundary term in Eq. (26) for every m >= 2.",
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "arXiv:1210.0835",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Finds the exact closed formula for the k=3 lattice walk sum in Djakov-Mityagin (2012) and corrects a missing boundary term that changes the leading constant from 1/4 to 3/8.",
+    "why_it_matters": "Fixes an asymptotic constant used in Hill-operator spectral gap analysis and gives exact formulas for k = 1, 2, and 3.",
+    "honest_size": "brick",
+    "honest_size_reason": "Gives an exact k=3 formula and repairs published Equations (26) and (27) for all m >= 2 in Lean 4.",
+    "if_scaled": "If generalized to k >= 4, this boundary-term decomposition could yield the full asymptotic series for Question 6.",
+    "limits": "Settles k = 1, 2, 3 and repairs Eq. (26)/(27), while general k >= 4 remains open; external peer review is pending."
+  }
+}
