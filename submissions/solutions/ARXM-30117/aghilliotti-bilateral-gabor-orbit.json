@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30117",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0 with pinned Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "No overcomplete rectangular Gabor frame on complex L²(ℝ) can be ordered as a bilateral orbit of a bounded linear operator, including rational lattice densities.",
+  "payload": {
+    "source_question": "Christensen and Hasannasab, arXiv:1705.00480v1, §3 Problem 1, bilateral indexing I=ℤ of P1-a. Their 2018 survey, Frames, operator representations, and open problems, Problem 3, states the bilateral question separately.",
+    "scope": "For every overcomplete rectangular Gabor frame on complex L²(ℝ), every bijection from ℤ to the two-dimensional lattice and every bounded linear operator, the consecutive orbit identities fail at some index. This settles the bilateral case. Christensen, Hasannasab and Philipp had already answered the one-sided case negatively.",
+    "method": "The closed analysis range gives a Parseval frame of projected coordinate vectors. Covariance makes its absolute Gram matrix translation invariant on ℤ²; a bilateral ordering would make the Gram matrix translation invariant in its ℤ labels. Finite positive Gram superlevel sets force either a quadratic-versus-linear growth contradiction or a periodic determinant contradiction. The only remaining Gram matrix is diagonal, which makes the frame a Riesz basis.",
+    "verification": "Lean theorem GaborBilateral.christensen_hasannasab_bilateral proves the result for the actual time-frequency operators on Lebesgue L²(ℝ). It includes the lattice argument, the frame argument, and the L² product law. Overcompleteness is represented by non-surjectivity of frame analysis, equivalent to failure of the Riesz basis property.",
+    "prior_scope": "Corso, Orbits of bounded bijective operators and Gabor frames, Theorems 4–5, proves the prior special cases of infinitely many orthogonal components and irrational ab. The existing PR #1290 is a source-specification audit."
+  },
+  "artifact_file": "artifacts/aghilliotti-bilateral-gabor-orbit/proof.md",
+  "proof_file": "artifacts/aghilliotti-bilateral-gabor-orbit/GaborBilateral.lean",
+  "references": [
+    "https://arxiv.org/pdf/1705.00480v1#page=6",
+    "https://backend.orbit.dtu.dk/ws/portalfiles/portal/197987573/Frame_representations.pdf#page=11",
+    "https://arxiv.org/abs/1804.03438",
+    "https://arxiv.org/abs/2004.02152"
+  ]
+}
