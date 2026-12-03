@@ -113,6 +113,27 @@ class HygieneFilterTests(unittest.TestCase):
 
 
 class IssueLinkTests(unittest.TestCase):
+    def test_pack_holds_entries_triaged_as_assuming_the_core_step(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ready = _write_entry(root, "ARXM-39998", READY_LEAN * 3)
+            ready["novelty_class"] = "known_reformalization"
+            assumed = _write_entry(root, "ARXM-39999", READY_LEAN * 3)
+            assumed["novelty_class"] = "assumed_core_step"
+            _write_feed(root, [ready, assumed])
+            out = root / "out"
+
+            self.assertEqual(mp.main(["--root", str(root), "--output-dir", str(out)]), 0)
+
+            pack = json.loads((out / "mathlib-candidates.json").read_text(encoding="utf-8"))
+            candidates = {row["problem_id"]: row for row in pack["candidates"]}
+            self.assertTrue(candidates["ARXM-39998"]["ready"])
+            self.assertFalse(candidates["ARXM-39999"]["ready"])
+            self.assertEqual(candidates["ARXM-39999"]["status"], "needs-statement-review")
+            markdown = (out / "mathlib-candidates.md").read_text(encoding="utf-8")
+            self.assertIn("Catalog triage marks this submission as assuming the core step.", markdown)
+            self.assertEqual([p.name for p in (out / "lean").glob("*.lean")], ["ARXM-39998-Demo.lean"])
+
     def test_prefilled_url_targets_mathlib4_issues_and_is_not_auto_opened(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
