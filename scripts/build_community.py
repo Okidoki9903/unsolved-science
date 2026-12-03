@@ -248,6 +248,9 @@ def classify_verified(path: pathlib.Path, data: dict[str, Any], report: dict[str
     """
     if data.get("contribution_type") not in SHOWCASE_TYPES:
         return None
+    triage = data.get("triage") if isinstance(data.get("triage"), dict) else None
+    if str((triage or {}).get("status") or "").strip() in ("claimed_unverified", "retracted"):
+        return None
     proof = _resolve_named_file(path, data.get("proof_file") or "")
     if proof is not None and proof.suffix.lower() == ".lean":
         return "lean4"
@@ -1133,39 +1136,49 @@ def progress_summary(valid: list[sl.Result], graveyard: list[dict[str, Any]]) ->
                         solution claim, a merged reduction / spec audit, or a documented dead end
     open                everything else in the catalogue
     """
-    total = len(sl.catalog())
-    solved = {r.data["problem_id"] for r in valid if is_machine_checked_solution(r)}
-    unverified_sol_subs = [r for r in valid if r.contribution_type == "solution" and not is_machine_checked_solution(r)]
+    cat_ids = set(sl.catalog())
+    total = len(cat_ids)
+    # Canonical per-problem evidence ladder (each problem assigned to its highest level).
+    ev_by_problem: dict[str, set[str]] = {}
+    scored_lvls: list[tuple[sl.Result, str]] = []
+    for r in valid:
+        pid = r.data["problem_id"]
+        if pid not in cat_ids:
+            continue
+        kind = classify_verified(ROOT / r.path, r.data, r.verifier_report)
+        lvl = sl.evidence_level_for(r.data, kind=kind, report=r.verifier_report)
+        ev_by_problem.setdefault(pid, set()).add(lvl)
+        scored_lvls.append((r, lvl))
+
+    verified_sol_subs = sum(1 for _, lvl in scored_lvls if lvl == "machine_checked_solution")
+    verified_mile_subs = sum(1 for _, lvl in scored_lvls if lvl == "milestone")
+    unverified_sol_subs = [r for r, lvl in scored_lvls if r.contribution_type == "solution" and lvl == "claimed_unverified"]
+
+    ev_sol = {pid for pid, lvls in ev_by_problem.items() if "machine_checked_solution" in lvls}
+    ev_part = {pid for pid, lvls in ev_by_problem.items() if "machine_checked_partial" in lvls} - ev_sol
+    ev_known = {pid for pid, lvls in ev_by_problem.items() if "formalized_known_result" in lvls} - ev_sol - ev_part
+    ev_mile = {pid for pid, lvls in ev_by_problem.items() if "milestone" in lvls} - ev_sol - ev_part - ev_known
+    ev_unv = {pid for pid, lvls in ev_by_problem.items() if "claimed_unverified" in lvls} - ev_sol - ev_part - ev_known - ev_mile
+
+    solved = ev_sol
     solved_ext = {
         pid
         for pid, p in sl.catalog().items()
         if (p.get("status") == "solved" and (p.get("resolution") or {}).get("type") == "external")
         or p.get("status") == "resolved_elsewhere"
     } - solved
-    claimed_unverified = {r.data["problem_id"] for r in unverified_sol_subs} - solved - solved_ext
-    milestone_p = {r.data["problem_id"] for r in valid if r.contribution_type == "milestone"} - solved
-    other_p = {r.data["problem_id"] for r in valid if r.contribution_type in ("reduction", "spec_audit", "wet_lab_prediction", "cell_response_prediction", "lab_confirmation")}
-    dead_p = {g["problem_id"] for g in graveyard if g.get("problem_id") in sl.catalog()}
-    in_progress = (milestone_p | claimed_unverified | other_p | dead_p) - solved - solved_ext
+    ev_ext = solved_ext - ev_part - ev_known - ev_mile - ev_unv
+    ev_open = total - len(ev_sol) - len(ev_part) - len(ev_known) - len(ev_mile) - len(ev_unv) - len(ev_ext)
+
+    claimed_unverified = ev_unv - solved_ext
+    milestone_p = {r.data["problem_id"] for r, lvl in scored_lvls if lvl == "milestone"} - solved
+    other_p = {r.data["problem_id"] for r, _ in scored_lvls if r.contribution_type in ("reduction", "spec_audit", "wet_lab_prediction", "cell_response_prediction", "lab_confirmation")}
+    dead_p = {g["problem_id"] for g in graveyard if g.get("problem_id") in cat_ids}
+    in_progress = (ev_part | ev_known | ev_mile | ev_unv | milestone_p | other_p | dead_p) - solved - solved_ext
     missing_stmt_all = {pid for pid, p in sl.catalog().items() if p.get("statement_status") == "missing"}
     statement_missing = missing_stmt_all - solved - solved_ext - in_progress
     open_n = total - len(solved) - len(solved_ext) - len(in_progress) - len(statement_missing)
     pct = lambda n: round(100 * n / total, 2) if total else 0.0  # noqa: E731
-
-    # Canonical per-problem evidence ladder (each problem assigned to its highest level).
-    ev_by_problem: dict[str, set[str]] = {}
-    for r in valid:
-        pid = r.data["problem_id"]
-        kind = classify_verified(ROOT / r.path, r.data, r.verifier_report)
-        lvl = sl.evidence_level_for(r.data, kind=kind, report=r.verifier_report)
-        ev_by_problem.setdefault(pid, set()).add(lvl)
-    ev_sol = {pid for pid, lvls in ev_by_problem.items() if "machine_checked_solution" in lvls}
-    ev_part = {pid for pid, lvls in ev_by_problem.items() if "machine_checked_partial" in lvls} - ev_sol
-    ev_known = {pid for pid, lvls in ev_by_problem.items() if "formalized_known_result" in lvls} - ev_sol - ev_part
-    ev_mile = {pid for pid, lvls in ev_by_problem.items() if "milestone" in lvls} - ev_sol - ev_part - ev_known
-    ev_unv = {pid for pid, lvls in ev_by_problem.items() if "claimed_unverified" in lvls} - ev_sol - ev_part - ev_known - ev_mile
-    ev_ext = solved_ext - ev_sol - ev_part - ev_known - ev_mile - ev_unv
-    ev_open = total - len(ev_sol) - len(ev_part) - len(ev_known) - len(ev_mile) - len(ev_unv) - len(ev_ext)
     evidence_ladder = {
         "machine_checked_solution": len(ev_sol),
         "machine_checked_partial": len(ev_part),
@@ -1187,8 +1200,8 @@ def progress_summary(valid: list[sl.Result], graveyard: list[dict[str, Any]]) ->
         "statement_missing_pct": pct(len(statement_missing)),
         "open": open_n, "open_pct": pct(open_n),
         "evidence_ladder": evidence_ladder,
-        "verified_solutions": sum(1 for r in valid if is_machine_checked_solution(r)),
-        "verified_milestones": sum(1 for r in valid if r.contribution_type == "milestone"),
+        "verified_solutions": verified_sol_subs,
+        "verified_milestones": verified_mile_subs,
         "problems_with_milestones": len(milestone_p),
         "problems_with_dead_ends": len(dead_p - solved),
         "dead_ends_documented": len(graveyard),

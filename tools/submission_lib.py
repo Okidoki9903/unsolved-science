@@ -89,14 +89,14 @@ def evidence_level_for(
     claim_type = str((report or {}).get("claim_type") or triage_status).strip()
     checked = kind in ("lean4", "machine")
 
+    if triage_status in ("claimed_unverified", "retracted"):
+        return "claimed_unverified"
     if triage_status == "formalized_known_result":
         return "formalized_known_result"
     if triage_status in ("supporting_lemmas", "partial_progress"):
         return "machine_checked_partial" if checked else "claimed_unverified"
     if claim_type == "dev_set_benchmark":
         return "milestone"
-    if triage_status in ("claimed_unverified", "retracted"):
-        return "claimed_unverified"
 
     ctype = data.get("contribution_type")
     if ctype == "solution":
