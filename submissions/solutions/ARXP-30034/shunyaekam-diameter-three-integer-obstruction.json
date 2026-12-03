@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30034",
+  "contribution_type": "reduction",
+  "github_handle": "shunyaekam",
+  "date": "2026-11-30",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Sol",
+    "C++17",
+    "Python",
+    "SymPy 1.14"
+  ],
+  "summary": "A diameter-three rank defect requires valency above 512 and a single integer eigenvalue. A separate modular test proves full rank at unbounded diameter for Grassmann, twisted Grassmann and positive-e dual polar graphs. The general conjecture remains open.",
+  "reduction": {
+    "target": "Restrict possible counterexamples to the nontrivial primitive distance-regular graph rank problem in journal Problem 4.2, using diameter-three and modular obstructions.",
+    "argument": "The average mixing matrix sums positive semidefinite Schur squares of the eigenprojectors. If at most one nonprincipal mode survived, all relation cosines of a surviving projector would satisfy a common quadratic with one root equal to one. Primitivity forces all nonidentity cosines to take the other root, making that projector I-J/N, incompatible with further modes. At least two nonprincipal modes therefore survive, leaving at most one failing mode in diameter three. The rational trace criterion forces this one eigenvalue to be integral. Eliminating the last cosine yields a quadratic for the integer root. The reproducible bounded scan examines 5,583,362,419 integral arrays and emits 26,213 candidate pairs. An independent quotient-matrix replay excludes 12,567 by disconnectedness, 13,465 by multiplicity and the final 181 by nonzero first trace moment. A separate floor sum checks the array count. Full proof, assumptions, scripts and expected outputs are linked at an immutable revision. For arbitrary diameter, let B be the tridiagonal intersection quotient, k its valency and o the row of ones. The d rows o(B-kI) B^j, j=0,...,d-1, applied to the nonprincipal cosine eigenvectors give a Vandermonde matrix scaled columnwise by (theta-k) times the cosine sum. Rank d modulo a prime certifies survival of all nonprincipal modes in characteristic zero. Equivalently, reverse-normalize the cosine recurrence with last entry 1. If all upper intersection numbers are 0 and lower ones 1 in the defining characteristic, the only reduced nonprincipal root is -1 and the reversed cosine sum there is 1. Shimabukuro and Yoshikawa established the modular algebra and spectrum. The additional cosine-sum step gives the average-mixing conclusion for Grassmann, twisted Grassmann and positive-e dual polar graphs at unbounded diameter; the linked note covers further cases. The nontrivial unclassified primitive case remains open."
+  },
+  "references": [
+    "https://arxiv.org/abs/2404.02236",
+    "https://arxiv.org/abs/1103.2578",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1219",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1224",
+    "https://github.com/shunyaekam/oo-research/blob/dcf12d9be9b72c179fb571eefc0f74bedbec9225/campaign/quantum-walks/distance-rank/diameter-three.md",
+    "https://github.com/shunyaekam/oo-research/blob/dcf12d9be9b72c179fb571eefc0f74bedbec9225/campaign/quantum-walks/distance-rank/diameter-three-audit.md",
+    "https://github.com/shunyaekam/oo-research/blob/dcf12d9be9b72c179fb571eefc0f74bedbec9225/campaign/quantum-walks/distance-rank/diameter-three-results.txt",
+    "https://doi.org/10.1016/j.laa.2014.10.013",
+    "https://github.com/shunyaekam/oo-research/blob/a04a6ae5c10d157b05ff8b560d6c8783b0eb7730/campaign/quantum-walks/distance-rank/modular-rank.md",
+    "https://github.com/shunyaekam/oo-research/blob/a04a6ae5c10d157b05ff8b560d6c8783b0eb7730/campaign/quantum-walks/distance-rank/observability.md"
+  ]
+}
