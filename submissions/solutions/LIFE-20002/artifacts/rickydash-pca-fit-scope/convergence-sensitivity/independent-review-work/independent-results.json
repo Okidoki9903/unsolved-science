@@ -1,0 +1,3975 @@
+{
+  "alternative_decompositions": {
+    "feature_svd": {
+      "differences_from_registered": {
+        "default": {
+          "changed_cells": 0,
+          "changed_fits": 0,
+          "warning_flag_differences": 0
+        },
+        "higher_iteration": {
+          "changed_cells": 24,
+          "changed_fits": 15,
+          "warning_flag_differences": 0
+        }
+      },
+      "exceptions": [
+        [
+          "human_immune",
+          "frozen_hvg",
+          30,
+          "accuracy",
+          1,
+          -1,
+          0.004555989715735123,
+          -0.002138156501033793
+        ]
+      ],
+      "higher_signs_different_from_registered": [],
+      "projected_gram_matrices_compared": 80,
+      "projected_gram_max_relative_frobenius_error": 3.0294904125802195e-14,
+      "retained_of_40": 39
+    },
+    "numpy_gram": {
+      "differences_from_registered": {
+        "default": {
+          "changed_cells": 0,
+          "changed_fits": 0,
+          "warning_flag_differences": 0
+        },
+        "higher_iteration": {
+          "changed_cells": 26,
+          "changed_fits": 20,
+          "warning_flag_differences": 0
+        }
+      },
+      "exceptions": [
+        [
+          "human_immune",
+          "all_prepared",
+          10,
+          "fixed_f1_macro",
+          -1,
+          1,
+          -0.015204635768208595,
+          0.000260093303701688
+        ],
+        [
+          "human_immune",
+          "frozen_hvg",
+          30,
+          "accuracy",
+          1,
+          -1,
+          0.004555989715735123,
+          -0.0015986192082161135
+        ]
+      ],
+      "higher_signs_different_from_registered": [
+        [
+          "human_immune",
+          "all_prepared",
+          10,
+          "fixed_f1_macro",
+          -1,
+          1,
+          -0.015204635768208595,
+          0.000260093303701688
+        ]
+      ],
+      "projected_gram_matrices_compared": 80,
+      "projected_gram_max_relative_frobenius_error": 3.12597876705666e-14,
+      "retained_of_40": 38
+    }
+  },
+  "checks": {
+    "arm_class_counts": 480,
+    "arm_scores": 720,
+    "arm_warning_flags": 240,
+    "equal_batch_means": 120,
+    "paired_fold_differences": 360
+  },
+  "distinct_prediction_cells": 1200,
+  "evidence_hashes": {
+    "PROTOCOL.md": "455873a32010c10fb1c54488f80f64ed6f212f38fcc913d53e1b6a5a100723f9",
+    "predictions.csv.gz": "1d2cf6d1c2061eb5acdca3e6e66521b379a00df381691cd334a4005966b02a10",
+    "results.json": "05fb13ef0b16b503e2557184ee6b40f2a04c9a83687e32aa61a6a7dd991e706d",
+    "summary.csv": "b4f12ed720f583607802db8f6976b8f3973ec1db9fb520e1d4d793460f326053"
+  },
+  "exceptions": [
+    {
+      "components": 30,
+      "dataset": "human_immune",
+      "default_mean": 0.004555989715735102,
+      "default_sign": 1,
+      "higher_mean": -0.0008360731677004759,
+      "higher_minus_default_mean": -0.005392062883435578,
+      "higher_sign": -1,
+      "metric": "accuracy",
+      "panel": "frozen_hvg"
+    }
+  ],
+  "fits_per_reconstruction": 240,
+  "folds": 60,
+  "frozen_default_arm_scores_checked": 360,
+  "frozen_default_predictions_checked": 24000,
+  "heldout_scorings_after_prediction_file": true,
+  "independent_prediction_sha256": "1d2cf6d1c2061eb5acdca3e6e66521b379a00df381691cd334a4005966b02a10",
+  "pca_boundaries_per_reconstruction": 80,
+  "per_fit": [
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 413,
+        "numpy_gram": 401,
+        "scipy_gram": 408
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 278,
+        "numpy_gram": 283,
+        "scipy_gram": 268
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 219,
+        "numpy_gram": 196,
+        "scipy_gram": 201
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 135,
+        "numpy_gram": 134,
+        "scipy_gram": 132
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 77,
+        "numpy_gram": 77,
+        "scipy_gram": 77
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 77,
+        "numpy_gram": 77,
+        "scipy_gram": 77
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 436,
+        "numpy_gram": 437,
+        "scipy_gram": 451
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 345,
+        "numpy_gram": 314,
+        "scipy_gram": 312
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 222,
+        "numpy_gram": 196,
+        "scipy_gram": 225
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 118,
+        "numpy_gram": 118,
+        "scipy_gram": 118
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 93,
+        "numpy_gram": 93,
+        "scipy_gram": 93
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 93,
+        "numpy_gram": 93,
+        "scipy_gram": 93
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 446,
+        "numpy_gram": 457,
+        "scipy_gram": 446
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 332,
+        "numpy_gram": 339,
+        "scipy_gram": 334
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 252,
+        "numpy_gram": 258,
+        "scipy_gram": 268
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 175,
+        "numpy_gram": 175,
+        "scipy_gram": 180
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 120,
+        "numpy_gram": 120,
+        "scipy_gram": 120
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 473,
+        "numpy_gram": 524,
+        "scipy_gram": 480
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 338,
+        "numpy_gram": 349,
+        "scipy_gram": 347
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 229,
+        "numpy_gram": 242,
+        "scipy_gram": 224
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 153,
+        "numpy_gram": 153,
+        "scipy_gram": 152
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 87,
+        "numpy_gram": 87,
+        "scipy_gram": 87
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 87,
+        "numpy_gram": 87,
+        "scipy_gram": 87
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 568,
+        "numpy_gram": 570,
+        "scipy_gram": 545
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 351,
+        "numpy_gram": 370,
+        "scipy_gram": 355
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 296,
+        "numpy_gram": 295,
+        "scipy_gram": 302
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 243,
+        "numpy_gram": 240,
+        "scipy_gram": 248
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 137,
+        "numpy_gram": 191,
+        "scipy_gram": 153
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 555,
+        "numpy_gram": 576,
+        "scipy_gram": 522
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 391,
+        "numpy_gram": 347,
+        "scipy_gram": 410
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 325,
+        "numpy_gram": 313,
+        "scipy_gram": 317
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 197,
+        "numpy_gram": 198,
+        "scipy_gram": 211
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 142,
+        "numpy_gram": 142,
+        "scipy_gram": 142
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 351,
+        "numpy_gram": 343,
+        "scipy_gram": 356
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 266,
+        "numpy_gram": 233,
+        "scipy_gram": 230
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 188,
+        "numpy_gram": 176,
+        "scipy_gram": 190
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 108,
+        "numpy_gram": 108,
+        "scipy_gram": 108
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 104,
+        "numpy_gram": 104,
+        "scipy_gram": 104
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 311,
+        "numpy_gram": 389,
+        "scipy_gram": 388
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 282,
+        "numpy_gram": 291,
+        "scipy_gram": 267
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 200,
+        "numpy_gram": 206,
+        "scipy_gram": 213
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 127,
+        "numpy_gram": 127,
+        "scipy_gram": 127
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "default",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 86,
+        "numpy_gram": 86,
+        "scipy_gram": 86
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A29",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 86,
+        "numpy_gram": 86,
+        "scipy_gram": 86
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 408,
+        "numpy_gram": 424,
+        "scipy_gram": 422
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 289,
+        "numpy_gram": 285,
+        "scipy_gram": 297
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 257,
+        "numpy_gram": 241,
+        "scipy_gram": 226
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 136,
+        "numpy_gram": 179,
+        "scipy_gram": 169
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 127,
+        "numpy_gram": 127,
+        "scipy_gram": 127
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 482,
+        "numpy_gram": 412,
+        "scipy_gram": 465
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 295,
+        "numpy_gram": 307,
+        "scipy_gram": 323
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 229,
+        "numpy_gram": 234,
+        "scipy_gram": 222
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 165,
+        "numpy_gram": 170,
+        "scipy_gram": 166
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "default",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 76,
+        "numpy_gram": 76,
+        "scipy_gram": 76
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A31",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 76,
+        "numpy_gram": 76,
+        "scipy_gram": 76
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 490,
+        "numpy_gram": 537,
+        "scipy_gram": 486
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 321,
+        "numpy_gram": 330,
+        "scipy_gram": 301
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 311,
+        "numpy_gram": 310,
+        "scipy_gram": 311
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 227,
+        "numpy_gram": 226,
+        "scipy_gram": 258
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 177,
+        "numpy_gram": 176,
+        "scipy_gram": 162
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 473,
+        "numpy_gram": 494,
+        "scipy_gram": 464
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 338,
+        "numpy_gram": 361,
+        "scipy_gram": 347
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 287,
+        "numpy_gram": 299,
+        "scipy_gram": 288
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 197,
+        "numpy_gram": 214,
+        "scipy_gram": 212
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "default",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "A35",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "human_immune",
+      "iterations": {
+        "feature_svd": 133,
+        "numpy_gram": 133,
+        "scipy_gram": 148
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 205,
+        "numpy_gram": 206,
+        "scipy_gram": 196
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 126,
+        "numpy_gram": 126,
+        "scipy_gram": 128
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 110,
+        "numpy_gram": 110,
+        "scipy_gram": 110
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 70,
+        "numpy_gram": 70,
+        "scipy_gram": 70
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 70,
+        "numpy_gram": 70,
+        "scipy_gram": 70
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 73,
+        "numpy_gram": 73,
+        "scipy_gram": 73
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 73,
+        "numpy_gram": 73,
+        "scipy_gram": 73
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 165,
+        "numpy_gram": 154,
+        "scipy_gram": 156
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 121,
+        "numpy_gram": 117,
+        "scipy_gram": 117
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 99,
+        "numpy_gram": 99,
+        "scipy_gram": 99
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 99,
+        "numpy_gram": 99,
+        "scipy_gram": 99
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 68,
+        "numpy_gram": 68,
+        "scipy_gram": 68
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 68,
+        "numpy_gram": 68,
+        "scipy_gram": 68
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 68,
+        "numpy_gram": 68,
+        "scipy_gram": 68
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 68,
+        "numpy_gram": 68,
+        "scipy_gram": 68
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 66,
+        "numpy_gram": 66,
+        "scipy_gram": 66
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 66,
+        "numpy_gram": 66,
+        "scipy_gram": 66
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 64,
+        "numpy_gram": 64,
+        "scipy_gram": 64
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 64,
+        "numpy_gram": 64,
+        "scipy_gram": 64
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 61,
+        "numpy_gram": 61,
+        "scipy_gram": 61
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 61,
+        "numpy_gram": 61,
+        "scipy_gram": 61
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 61,
+        "numpy_gram": 61,
+        "scipy_gram": 61
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 61,
+        "numpy_gram": 61,
+        "scipy_gram": 61
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 58,
+        "numpy_gram": 58,
+        "scipy_gram": 58
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 58,
+        "numpy_gram": 58,
+        "scipy_gram": 58
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 63,
+        "numpy_gram": 63,
+        "scipy_gram": 63
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 63,
+        "numpy_gram": 63,
+        "scipy_gram": 63
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 69,
+        "numpy_gram": 69,
+        "scipy_gram": 69
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 69,
+        "numpy_gram": 69,
+        "scipy_gram": 69
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 58,
+        "numpy_gram": 58,
+        "scipy_gram": 58
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 58,
+        "numpy_gram": 58,
+        "scipy_gram": 58
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 54,
+        "numpy_gram": 54,
+        "scipy_gram": 54
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 54,
+        "numpy_gram": 54,
+        "scipy_gram": 54
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 56,
+        "numpy_gram": 56,
+        "scipy_gram": 56
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 56,
+        "numpy_gram": 56,
+        "scipy_gram": 56
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 197,
+        "numpy_gram": 197,
+        "scipy_gram": 168
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 91,
+        "numpy_gram": 91,
+        "scipy_gram": 91
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 91,
+        "numpy_gram": 91,
+        "scipy_gram": 91
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 81,
+        "numpy_gram": 81,
+        "scipy_gram": 81
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 81,
+        "numpy_gram": 81,
+        "scipy_gram": 81
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 74,
+        "numpy_gram": 74,
+        "scipy_gram": 74
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 74,
+        "numpy_gram": 74,
+        "scipy_gram": 74
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 83,
+        "numpy_gram": 83,
+        "scipy_gram": 83
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 83,
+        "numpy_gram": 83,
+        "scipy_gram": 83
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 233,
+        "numpy_gram": 236,
+        "scipy_gram": 228
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "all_prepared",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 110,
+        "numpy_gram": 133,
+        "scipy_gram": 127
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 90,
+        "numpy_gram": 90,
+        "scipy_gram": 90
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 90,
+        "numpy_gram": 90,
+        "scipy_gram": 90
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 91,
+        "numpy_gram": 91,
+        "scipy_gram": 91
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 91,
+        "numpy_gram": 91,
+        "scipy_gram": 91
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 87,
+        "numpy_gram": 87,
+        "scipy_gram": 87
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 87,
+        "numpy_gram": 87,
+        "scipy_gram": 87
+      },
+      "panel": "all_prepared",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 160,
+        "numpy_gram": 166,
+        "scipy_gram": 165
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 109,
+        "numpy_gram": 109,
+        "scipy_gram": 109
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 76,
+        "numpy_gram": 76,
+        "scipy_gram": 76
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 76,
+        "numpy_gram": 76,
+        "scipy_gram": 76
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 72,
+        "numpy_gram": 72,
+        "scipy_gram": 72
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 72,
+        "numpy_gram": 72,
+        "scipy_gram": 72
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 69,
+        "numpy_gram": 69,
+        "scipy_gram": 69
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 69,
+        "numpy_gram": 69,
+        "scipy_gram": 69
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 176,
+        "numpy_gram": 180,
+        "scipy_gram": 179
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 110,
+        "numpy_gram": 115,
+        "scipy_gram": 108
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 89,
+        "numpy_gram": 89,
+        "scipy_gram": 89
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 89,
+        "numpy_gram": 89,
+        "scipy_gram": 89
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 66,
+        "numpy_gram": 66,
+        "scipy_gram": 66
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 66,
+        "numpy_gram": 66,
+        "scipy_gram": 66
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "default",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 64,
+        "numpy_gram": 64,
+        "scipy_gram": 64
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 64,
+        "numpy_gram": 64,
+        "scipy_gram": 64
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 61,
+        "numpy_gram": 61,
+        "scipy_gram": 61
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 61,
+        "numpy_gram": 61,
+        "scipy_gram": 61
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 54,
+        "numpy_gram": 54,
+        "scipy_gram": 54
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 54,
+        "numpy_gram": 54,
+        "scipy_gram": 54
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 50,
+        "numpy_gram": 50,
+        "scipy_gram": 50
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 50,
+        "numpy_gram": 50,
+        "scipy_gram": 50
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 46,
+        "numpy_gram": 46,
+        "scipy_gram": 46
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 46,
+        "numpy_gram": 46,
+        "scipy_gram": 46
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 54,
+        "numpy_gram": 54,
+        "scipy_gram": 54
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 54,
+        "numpy_gram": 54,
+        "scipy_gram": 54
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 65,
+        "numpy_gram": 65,
+        "scipy_gram": 65
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 65,
+        "numpy_gram": 65,
+        "scipy_gram": 65
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 51,
+        "numpy_gram": 51,
+        "scipy_gram": 51
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 51,
+        "numpy_gram": 51,
+        "scipy_gram": 51
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 43,
+        "numpy_gram": 43,
+        "scipy_gram": 43
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 43,
+        "numpy_gram": 43,
+        "scipy_gram": 43
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 44,
+        "numpy_gram": 44,
+        "scipy_gram": 44
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 44,
+        "numpy_gram": 44,
+        "scipy_gram": 44
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "default",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 43,
+        "numpy_gram": 43,
+        "scipy_gram": 43
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 43,
+        "numpy_gram": 43,
+        "scipy_gram": 43
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 152,
+        "numpy_gram": 138,
+        "scipy_gram": 152
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 103,
+        "numpy_gram": 108,
+        "scipy_gram": 110
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 85,
+        "numpy_gram": 85,
+        "scipy_gram": 85
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 85,
+        "numpy_gram": 85,
+        "scipy_gram": 85
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 81,
+        "numpy_gram": 81,
+        "scipy_gram": 81
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 81,
+        "numpy_gram": 81,
+        "scipy_gram": 81
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 78,
+        "numpy_gram": 78,
+        "scipy_gram": 78
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "all_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 78,
+        "numpy_gram": 78,
+        "scipy_gram": 78
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 100,
+        "numpy_gram": 100,
+        "scipy_gram": 100
+      },
+      "panel": "frozen_hvg",
+      "warning": true
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 232,
+        "numpy_gram": 160,
+        "scipy_gram": 236
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 99,
+        "numpy_gram": 99,
+        "scipy_gram": 99
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 99,
+        "numpy_gram": 99,
+        "scipy_gram": 99
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 95,
+        "numpy_gram": 95,
+        "scipy_gram": 95
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 95,
+        "numpy_gram": 95,
+        "scipy_gram": 95
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 91,
+        "numpy_gram": 91,
+        "scipy_gram": 91
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 91,
+        "numpy_gram": 91,
+        "scipy_gram": 91
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "default",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 81,
+        "numpy_gram": 81,
+        "scipy_gram": 81
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    },
+    {
+      "arm": "training_cells",
+      "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+      "budget": "higher_iteration",
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "iterations": {
+        "feature_svd": 81,
+        "numpy_gram": 81,
+        "scipy_gram": 81
+      },
+      "panel": "frozen_hvg",
+      "warning": false
+    }
+  ],
+  "predictions_checked": 48000,
+  "sign_series": [
+    {
+      "components": 10,
+      "dataset": "human_immune",
+      "default_mean": -0.03008402570642532,
+      "default_sign": -1,
+      "higher_mean": -0.015077121394434475,
+      "higher_minus_default_mean": 0.015006904311990846,
+      "higher_sign": -1,
+      "metric": "accuracy",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 10,
+      "dataset": "human_immune",
+      "default_mean": -0.01520463576820863,
+      "default_sign": -1,
+      "higher_mean": -0.001638253540991591,
+      "higher_minus_default_mean": 0.013566382227217039,
+      "higher_sign": -1,
+      "metric": "fixed_f1_macro",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 20,
+      "dataset": "human_immune",
+      "default_mean": 0.02852834881198522,
+      "default_sign": 1,
+      "higher_mean": 0.042416899340744996,
+      "higher_minus_default_mean": 0.013888550528759775,
+      "higher_sign": 1,
+      "metric": "accuracy",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 20,
+      "dataset": "human_immune",
+      "default_mean": -0.018496051825510767,
+      "default_sign": -1,
+      "higher_mean": -0.012879807234296011,
+      "higher_minus_default_mean": 0.005616244591214755,
+      "higher_sign": -1,
+      "metric": "fixed_f1_macro",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 30,
+      "dataset": "human_immune",
+      "default_mean": 0.018627916723158094,
+      "default_sign": 1,
+      "higher_mean": 0.016023750056491426,
+      "higher_minus_default_mean": -0.002604166666666668,
+      "higher_sign": 1,
+      "metric": "accuracy",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 30,
+      "dataset": "human_immune",
+      "default_mean": -0.029645584050246348,
+      "default_sign": -1,
+      "higher_mean": -0.03391318635987576,
+      "higher_minus_default_mean": -0.004267602309629411,
+      "higher_sign": -1,
+      "metric": "fixed_f1_macro",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 40,
+      "dataset": "human_immune",
+      "default_mean": -0.021251369917183554,
+      "default_sign": -1,
+      "higher_mean": -0.021180799763300912,
+      "higher_minus_default_mean": 7.05701538826417e-05,
+      "higher_sign": -1,
+      "metric": "accuracy",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 40,
+      "dataset": "human_immune",
+      "default_mean": -0.07526963982675534,
+      "default_sign": -1,
+      "higher_mean": -0.08274791179774474,
+      "higher_minus_default_mean": -0.007478271970989395,
+      "higher_sign": -1,
+      "metric": "fixed_f1_macro",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 50,
+      "dataset": "human_immune",
+      "default_mean": -0.029169041072094355,
+      "default_sign": -1,
+      "higher_mean": -0.029169041072094355,
+      "higher_minus_default_mean": 0.0,
+      "higher_sign": -1,
+      "metric": "accuracy",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 50,
+      "dataset": "human_immune",
+      "default_mean": -0.0875626084753275,
+      "default_sign": -1,
+      "higher_mean": -0.08670118498935218,
+      "higher_minus_default_mean": 0.0008614234859753156,
+      "higher_sign": -1,
+      "metric": "fixed_f1_macro",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 10,
+      "dataset": "human_immune",
+      "default_mean": -0.03830326400422557,
+      "default_sign": -1,
+      "higher_mean": -0.0510618093922652,
+      "higher_minus_default_mean": -0.012758545388039631,
+      "higher_sign": -1,
+      "metric": "accuracy",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 10,
+      "dataset": "human_immune",
+      "default_mean": -0.0325794380474183,
+      "default_sign": -1,
+      "higher_mean": -0.04582943729844375,
+      "higher_minus_default_mean": -0.013249999251025449,
+      "higher_sign": -1,
+      "metric": "fixed_f1_macro",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 20,
+      "dataset": "human_immune",
+      "default_mean": 0.05335346370143148,
+      "default_sign": 1,
+      "higher_mean": 0.05724007410263362,
+      "higher_minus_default_mean": 0.0038866104012021396,
+      "higher_sign": 1,
+      "metric": "accuracy",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 20,
+      "dataset": "human_immune",
+      "default_mean": 0.018909571588369384,
+      "default_sign": 1,
+      "higher_mean": 0.03319781156770713,
+      "higher_minus_default_mean": 0.014288239979337748,
+      "higher_sign": 1,
+      "metric": "fixed_f1_macro",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 30,
+      "dataset": "human_immune",
+      "default_mean": 0.004555989715735102,
+      "default_sign": 1,
+      "higher_mean": -0.0008360731677004759,
+      "higher_minus_default_mean": -0.005392062883435578,
+      "higher_sign": -1,
+      "metric": "accuracy",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 30,
+      "dataset": "human_immune",
+      "default_mean": -0.04571427948165654,
+      "default_sign": -1,
+      "higher_mean": -0.05387394184529936,
+      "higher_minus_default_mean": -0.008159662363642822,
+      "higher_sign": -1,
+      "metric": "fixed_f1_macro",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 40,
+      "dataset": "human_immune",
+      "default_mean": -0.011111952598040875,
+      "default_sign": -1,
+      "higher_mean": -0.012953573224191902,
+      "higher_minus_default_mean": -0.0018416206261510273,
+      "higher_sign": -1,
+      "metric": "accuracy",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 40,
+      "dataset": "human_immune",
+      "default_mean": -0.03628485671366153,
+      "default_sign": -1,
+      "higher_mean": -0.04210207585607884,
+      "higher_minus_default_mean": -0.0058172191424173125,
+      "higher_sign": -1,
+      "metric": "fixed_f1_macro",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 50,
+      "dataset": "human_immune",
+      "default_mean": 0.01700096353195722,
+      "default_sign": 1,
+      "higher_mean": 0.017204332680857304,
+      "higher_minus_default_mean": 0.0002033691489000851,
+      "higher_sign": 1,
+      "metric": "accuracy",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 50,
+      "dataset": "human_immune",
+      "default_mean": -0.0047107952848485695,
+      "default_sign": -1,
+      "higher_mean": -0.004788333987999642,
+      "higher_minus_default_mean": -7.753870315107235e-05,
+      "higher_sign": -1,
+      "metric": "fixed_f1_macro",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": 0.0012111251426450975,
+      "default_sign": 1,
+      "higher_mean": 0.0012111251426450975,
+      "higher_minus_default_mean": 0.0,
+      "higher_sign": 1,
+      "metric": "accuracy",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": -0.02604677392732868,
+      "default_sign": -1,
+      "higher_mean": -0.02604677392732868,
+      "higher_minus_default_mean": 0.0,
+      "higher_sign": -1,
+      "metric": "fixed_f1_macro",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": 0.011616284961623776,
+      "default_sign": 1,
+      "higher_mean": 0.011616284961623776,
+      "higher_minus_default_mean": 0.0,
+      "higher_sign": 1,
+      "metric": "accuracy",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": 0.06958546056441105,
+      "default_sign": 1,
+      "higher_mean": 0.06958546056441105,
+      "higher_minus_default_mean": 0.0,
+      "higher_sign": 1,
+      "metric": "fixed_f1_macro",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": 0.014326312061894867,
+      "default_sign": 1,
+      "higher_mean": 0.014326312061894867,
+      "higher_minus_default_mean": 0.0,
+      "higher_sign": 1,
+      "metric": "accuracy",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": 0.08039430374421498,
+      "default_sign": 1,
+      "higher_mean": 0.08039430374421498,
+      "higher_minus_default_mean": 0.0,
+      "higher_sign": 1,
+      "metric": "fixed_f1_macro",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": 0.021122383657289873,
+      "default_sign": 1,
+      "higher_mean": 0.021122383657289873,
+      "higher_minus_default_mean": 0.0,
+      "higher_sign": 1,
+      "metric": "accuracy",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": 0.04073243175132026,
+      "default_sign": 1,
+      "higher_mean": 0.04073243175132026,
+      "higher_minus_default_mean": 0.0,
+      "higher_sign": 1,
+      "metric": "fixed_f1_macro",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": 0.008702496425242198,
+      "default_sign": 1,
+      "higher_mean": 0.008702496425242198,
+      "higher_minus_default_mean": 0.0,
+      "higher_sign": 1,
+      "metric": "accuracy",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": 0.02989599240639997,
+      "default_sign": 1,
+      "higher_mean": 0.02989599240639997,
+      "higher_minus_default_mean": 0.0,
+      "higher_sign": 1,
+      "metric": "fixed_f1_macro",
+      "panel": "all_prepared"
+    },
+    {
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": 0.006550302469849334,
+      "default_sign": 1,
+      "higher_mean": 0.006550302469849334,
+      "higher_minus_default_mean": 0.0,
+      "higher_sign": 1,
+      "metric": "accuracy",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 10,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": -0.007067518639655472,
+      "default_sign": -1,
+      "higher_mean": -0.0064707850178879105,
+      "higher_minus_default_mean": 0.0005967336217675614,
+      "higher_sign": -1,
+      "metric": "fixed_f1_macro",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": 0.012065815523280158,
+      "default_sign": 1,
+      "higher_mean": 0.01331894835536033,
+      "higher_minus_default_mean": 0.0012531328320801727,
+      "higher_sign": 1,
+      "metric": "accuracy",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 20,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": 0.031409441422036666,
+      "default_sign": 1,
+      "higher_mean": 0.039071082407762005,
+      "higher_minus_default_mean": 0.007661640985725339,
+      "higher_sign": 1,
+      "metric": "fixed_f1_macro",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": 0.017962825995362513,
+      "default_sign": 1,
+      "higher_mean": 0.017962825995362513,
+      "higher_minus_default_mean": 0.0,
+      "higher_sign": 1,
+      "metric": "accuracy",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 30,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": 0.026947589608032896,
+      "default_sign": 1,
+      "higher_mean": 0.026947589608032896,
+      "higher_minus_default_mean": 0.0,
+      "higher_sign": 1,
+      "metric": "fixed_f1_macro",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": 0.01853524111979173,
+      "default_sign": 1,
+      "higher_mean": 0.01853524111979173,
+      "higher_minus_default_mean": 0.0,
+      "higher_sign": 1,
+      "metric": "accuracy",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 40,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": 0.05558092373801682,
+      "default_sign": 1,
+      "higher_mean": 0.05558092373801682,
+      "higher_minus_default_mean": 0.0,
+      "higher_sign": 1,
+      "metric": "fixed_f1_macro",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": 0.02249840105214292,
+      "default_sign": 1,
+      "higher_mean": 0.02249840105214292,
+      "higher_minus_default_mean": 0.0,
+      "higher_sign": 1,
+      "metric": "accuracy",
+      "panel": "frozen_hvg"
+    },
+    {
+      "components": 50,
+      "dataset": "mouse_pancreatic_islet",
+      "default_mean": 0.12057470128311056,
+      "default_sign": 1,
+      "higher_mean": 0.12057470128311056,
+      "higher_minus_default_mean": 0.0,
+      "higher_sign": 1,
+      "metric": "fixed_f1_macro",
+      "panel": "frozen_hvg"
+    }
+  ],
+  "signs_retained": 39,
+  "software": {
+    "blas_threads": 1,
+    "h5py": "3.13.0",
+    "numpy": "2.2.6",
+    "python": "3.12.16",
+    "scikit_learn": "1.6.1",
+    "scipy": "1.15.3",
+    "threadpoolctl": "3.8.0"
+  },
+  "source_hashes": {
+    "human_immune": "ebd4d9fb921da72b505e219161f7c418fae9131123411cca635696b538106b5c",
+    "mouse_pancreatic_islet": "a7d5b80c9c6c523935266a88eb0ade94a78cf0e4749f77edeb4fdc4883fb3c0e"
+  },
+  "summary_rows": 40,
+  "warning_strata": {
+    "human_immune": {
+      "default_not_warned": {
+        "changed_predictions": 0,
+        "fits": 5,
+        "query_predictions": 1130
+      },
+      "default_warned": {
+        "changed_predictions": 395,
+        "fits": 55,
+        "query_predictions": 10870
+      }
+    },
+    "mouse_pancreatic_islet": {
+      "default_not_warned": {
+        "changed_predictions": 0,
+        "fits": 45,
+        "query_predictions": 8340
+      },
+      "default_warned": {
+        "changed_predictions": 4,
+        "fits": 15,
+        "query_predictions": 3660
+      }
+    }
+  },
+  "warnings": {
+    "human_immune": {
+      "default": 55,
+      "higher_iteration": 0
+    },
+    "mouse_pancreatic_islet": {
+      "default": 15,
+      "higher_iteration": 0
+    }
+  }
+}

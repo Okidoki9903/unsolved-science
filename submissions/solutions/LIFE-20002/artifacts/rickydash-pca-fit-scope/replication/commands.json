@@ -1,0 +1,1034 @@
+[
+  {
+    "argv": [
+      "$CACHE/viash",
+      "build",
+      "src/data_processors/process_dataset/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "$WORK/task/target/process_dataset"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "build_process_dataset",
+    "peak_rss_kib": 171436,
+    "wall_seconds": 2.558
+  },
+  {
+    "argv": [
+      "$CACHE/viash",
+      "build",
+      "src/metrics/accuracy/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "$WORK/task/target/accuracy"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "build_accuracy",
+    "peak_rss_kib": 166948,
+    "wall_seconds": 1.614
+  },
+  {
+    "argv": [
+      "$CACHE/viash",
+      "build",
+      "src/metrics/f1/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "$WORK/task/target/f1"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "build_f1",
+    "peak_rss_kib": 168576,
+    "wall_seconds": 2.245
+  },
+  {
+    "argv": [
+      "$CACHE/viash",
+      "build",
+      "src/methods/logistic_regression/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "$WORK/task/target/logistic_regression"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "build_logistic_regression",
+    "peak_rss_kib": 169724,
+    "wall_seconds": 1.996
+  },
+  {
+    "argv": [
+      "$CACHE/viash",
+      "build",
+      "src/methods/knn/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "$WORK/task/target/knn"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "build_knn",
+    "peak_rss_kib": 169288,
+    "wall_seconds": 1.566
+  },
+  {
+    "argv": [
+      "$WORK/task/target/process_dataset/process_dataset",
+      "--input",
+      "$CACHE/mouse-pancreas.h5ad",
+      "--seed",
+      "1",
+      "--obs_batch",
+      "batch",
+      "--obs_label",
+      "cell_type",
+      "--num_test_batches",
+      "1",
+      "--output_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/train.h5ad",
+      "--output_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/test.h5ad",
+      "--output_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/solution.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "split_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+    "peak_rss_kib": 229356,
+    "wall_seconds": 0.959
+  },
+  {
+    "argv": [
+      "$WORK/task/target/logistic_regression/logistic_regression",
+      "--input_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/train.h5ad",
+      "--input_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/test.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/supplied/logistic_regression.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "predict_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974_supplied_logistic_regression",
+    "peak_rss_kib": 229356,
+    "wall_seconds": 1.59
+  },
+  {
+    "argv": [
+      "$WORK/task/target/knn/knn",
+      "--input_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/train.h5ad",
+      "--input_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/test.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/supplied/knn.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "predict_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974_supplied_knn",
+    "peak_rss_kib": 229356,
+    "wall_seconds": 1.305
+  },
+  {
+    "argv": [
+      "$WORK/task/target/logistic_regression/logistic_regression",
+      "--input_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/all_cells/train.h5ad",
+      "--input_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/all_cells/test.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/all_cells/logistic_regression.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "predict_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974_all_cells_logistic_regression",
+    "peak_rss_kib": 229356,
+    "wall_seconds": 1.171
+  },
+  {
+    "argv": [
+      "$WORK/task/target/knn/knn",
+      "--input_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/all_cells/train.h5ad",
+      "--input_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/all_cells/test.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/all_cells/knn.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "predict_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974_all_cells_knn",
+    "peak_rss_kib": 229356,
+    "wall_seconds": 1.41
+  },
+  {
+    "argv": [
+      "$WORK/task/target/logistic_regression/logistic_regression",
+      "--input_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/training_cells/train.h5ad",
+      "--input_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/training_cells/test.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/training_cells/logistic_regression.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "predict_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974_training_cells_logistic_regression",
+    "peak_rss_kib": 229356,
+    "wall_seconds": 1.592
+  },
+  {
+    "argv": [
+      "$WORK/task/target/knn/knn",
+      "--input_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/training_cells/train.h5ad",
+      "--input_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/training_cells/test.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/training_cells/knn.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "predict_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974_training_cells_knn",
+    "peak_rss_kib": 229356,
+    "wall_seconds": 1.331
+  },
+  {
+    "argv": [
+      "$WORK/task/target/process_dataset/process_dataset",
+      "--input",
+      "$CACHE/mouse-pancreas.h5ad",
+      "--seed",
+      "7",
+      "--obs_batch",
+      "batch",
+      "--obs_label",
+      "cell_type",
+      "--num_test_batches",
+      "1",
+      "--output_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/train.h5ad",
+      "--output_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/test.h5ad",
+      "--output_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/solution.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "split_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+    "peak_rss_kib": 229356,
+    "wall_seconds": 1.147
+  },
+  {
+    "argv": [
+      "$WORK/task/target/logistic_regression/logistic_regression",
+      "--input_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/train.h5ad",
+      "--input_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/test.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/supplied/logistic_regression.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "predict_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975_supplied_logistic_regression",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.396
+  },
+  {
+    "argv": [
+      "$WORK/task/target/knn/knn",
+      "--input_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/train.h5ad",
+      "--input_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/test.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/supplied/knn.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "predict_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975_supplied_knn",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.609
+  },
+  {
+    "argv": [
+      "$WORK/task/target/logistic_regression/logistic_regression",
+      "--input_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/all_cells/train.h5ad",
+      "--input_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/all_cells/test.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/all_cells/logistic_regression.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "predict_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975_all_cells_logistic_regression",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.3
+  },
+  {
+    "argv": [
+      "$WORK/task/target/knn/knn",
+      "--input_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/all_cells/train.h5ad",
+      "--input_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/all_cells/test.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/all_cells/knn.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "predict_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975_all_cells_knn",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.48
+  },
+  {
+    "argv": [
+      "$WORK/task/target/logistic_regression/logistic_regression",
+      "--input_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/training_cells/train.h5ad",
+      "--input_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/training_cells/test.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/training_cells/logistic_regression.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "predict_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975_training_cells_logistic_regression",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 2.031
+  },
+  {
+    "argv": [
+      "$WORK/task/target/knn/knn",
+      "--input_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/training_cells/train.h5ad",
+      "--input_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/training_cells/test.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/training_cells/knn.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "predict_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975_training_cells_knn",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.666
+  },
+  {
+    "argv": [
+      "$WORK/task/target/process_dataset/process_dataset",
+      "--input",
+      "$CACHE/mouse-pancreas.h5ad",
+      "--seed",
+      "5",
+      "--obs_batch",
+      "batch",
+      "--obs_label",
+      "cell_type",
+      "--num_test_batches",
+      "1",
+      "--output_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/train.h5ad",
+      "--output_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/test.h5ad",
+      "--output_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/solution.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "split_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.086
+  },
+  {
+    "argv": [
+      "$WORK/task/target/logistic_regression/logistic_regression",
+      "--input_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/train.h5ad",
+      "--input_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/test.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/supplied/logistic_regression.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "predict_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976_supplied_logistic_regression",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.81
+  },
+  {
+    "argv": [
+      "$WORK/task/target/knn/knn",
+      "--input_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/train.h5ad",
+      "--input_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/test.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/supplied/knn.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "predict_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976_supplied_knn",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.321
+  },
+  {
+    "argv": [
+      "$WORK/task/target/logistic_regression/logistic_regression",
+      "--input_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/all_cells/train.h5ad",
+      "--input_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/all_cells/test.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/all_cells/logistic_regression.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "predict_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976_all_cells_logistic_regression",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.236
+  },
+  {
+    "argv": [
+      "$WORK/task/target/knn/knn",
+      "--input_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/all_cells/train.h5ad",
+      "--input_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/all_cells/test.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/all_cells/knn.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "predict_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976_all_cells_knn",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.322
+  },
+  {
+    "argv": [
+      "$WORK/task/target/logistic_regression/logistic_regression",
+      "--input_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/training_cells/train.h5ad",
+      "--input_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/training_cells/test.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/training_cells/logistic_regression.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "predict_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976_training_cells_logistic_regression",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.247
+  },
+  {
+    "argv": [
+      "$WORK/task/target/knn/knn",
+      "--input_train",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/training_cells/train.h5ad",
+      "--input_test",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/training_cells/test.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/training_cells/knn.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "predict_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976_training_cells_knn",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.167
+  },
+  {
+    "argv": [
+      "$WORK/task/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/supplied/logistic_regression.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/supplied/logistic_regression_accuracy.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974_supplied_logistic_regression_accuracy",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.094
+  },
+  {
+    "argv": [
+      "$WORK/task/target/f1/f1",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/supplied/logistic_regression.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/supplied/logistic_regression_f1.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974_supplied_logistic_regression_f1",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.194
+  },
+  {
+    "argv": [
+      "$WORK/task/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/supplied/knn.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/supplied/knn_accuracy.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974_supplied_knn_accuracy",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.147
+  },
+  {
+    "argv": [
+      "$WORK/task/target/f1/f1",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/supplied/knn.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/supplied/knn_f1.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974_supplied_knn_f1",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.233
+  },
+  {
+    "argv": [
+      "$WORK/task/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/all_cells/logistic_regression.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/all_cells/logistic_regression_accuracy.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974_all_cells_logistic_regression_accuracy",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.049
+  },
+  {
+    "argv": [
+      "$WORK/task/target/f1/f1",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/all_cells/logistic_regression.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/all_cells/logistic_regression_f1.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974_all_cells_logistic_regression_f1",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.305
+  },
+  {
+    "argv": [
+      "$WORK/task/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/all_cells/knn.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/all_cells/knn_accuracy.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974_all_cells_knn_accuracy",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.466
+  },
+  {
+    "argv": [
+      "$WORK/task/target/f1/f1",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/all_cells/knn.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/all_cells/knn_f1.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974_all_cells_knn_f1",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.351
+  },
+  {
+    "argv": [
+      "$WORK/task/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/training_cells/logistic_regression.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/training_cells/logistic_regression_accuracy.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974_training_cells_logistic_regression_accuracy",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.568
+  },
+  {
+    "argv": [
+      "$WORK/task/target/f1/f1",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/training_cells/logistic_regression.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/training_cells/logistic_regression_f1.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974_training_cells_logistic_regression_f1",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.082
+  },
+  {
+    "argv": [
+      "$WORK/task/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/training_cells/knn.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/training_cells/knn_accuracy.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974_training_cells_knn_accuracy",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.163
+  },
+  {
+    "argv": [
+      "$WORK/task/target/f1/f1",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/training_cells/knn.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974/training_cells/knn_f1.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974_training_cells_knn_f1",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.212
+  },
+  {
+    "argv": [
+      "$WORK/task/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/supplied/logistic_regression.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/supplied/logistic_regression_accuracy.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975_supplied_logistic_regression_accuracy",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.196
+  },
+  {
+    "argv": [
+      "$WORK/task/target/f1/f1",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/supplied/logistic_regression.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/supplied/logistic_regression_f1.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975_supplied_logistic_regression_f1",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.183
+  },
+  {
+    "argv": [
+      "$WORK/task/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/supplied/knn.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/supplied/knn_accuracy.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975_supplied_knn_accuracy",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.106
+  },
+  {
+    "argv": [
+      "$WORK/task/target/f1/f1",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/supplied/knn.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/supplied/knn_f1.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975_supplied_knn_f1",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.788
+  },
+  {
+    "argv": [
+      "$WORK/task/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/all_cells/logistic_regression.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/all_cells/logistic_regression_accuracy.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975_all_cells_logistic_regression_accuracy",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.304
+  },
+  {
+    "argv": [
+      "$WORK/task/target/f1/f1",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/all_cells/logistic_regression.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/all_cells/logistic_regression_f1.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975_all_cells_logistic_regression_f1",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.257
+  },
+  {
+    "argv": [
+      "$WORK/task/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/all_cells/knn.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/all_cells/knn_accuracy.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975_all_cells_knn_accuracy",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.25
+  },
+  {
+    "argv": [
+      "$WORK/task/target/f1/f1",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/all_cells/knn.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/all_cells/knn_f1.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975_all_cells_knn_f1",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.898
+  },
+  {
+    "argv": [
+      "$WORK/task/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/training_cells/logistic_regression.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/training_cells/logistic_regression_accuracy.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975_training_cells_logistic_regression_accuracy",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.156
+  },
+  {
+    "argv": [
+      "$WORK/task/target/f1/f1",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/training_cells/logistic_regression.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/training_cells/logistic_regression_f1.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975_training_cells_logistic_regression_f1",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.252
+  },
+  {
+    "argv": [
+      "$WORK/task/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/training_cells/knn.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/training_cells/knn_accuracy.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975_training_cells_knn_accuracy",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.227
+  },
+  {
+    "argv": [
+      "$WORK/task/target/f1/f1",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/training_cells/knn.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975/training_cells/knn_f1.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975_training_cells_knn_f1",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.193
+  },
+  {
+    "argv": [
+      "$WORK/task/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/supplied/logistic_regression.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/supplied/logistic_regression_accuracy.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976_supplied_logistic_regression_accuracy",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.273
+  },
+  {
+    "argv": [
+      "$WORK/task/target/f1/f1",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/supplied/logistic_regression.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/supplied/logistic_regression_f1.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976_supplied_logistic_regression_f1",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.267
+  },
+  {
+    "argv": [
+      "$WORK/task/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/supplied/knn.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/supplied/knn_accuracy.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976_supplied_knn_accuracy",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.162
+  },
+  {
+    "argv": [
+      "$WORK/task/target/f1/f1",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/supplied/knn.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/supplied/knn_f1.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976_supplied_knn_f1",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.341
+  },
+  {
+    "argv": [
+      "$WORK/task/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/all_cells/logistic_regression.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/all_cells/logistic_regression_accuracy.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976_all_cells_logistic_regression_accuracy",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.205
+  },
+  {
+    "argv": [
+      "$WORK/task/target/f1/f1",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/all_cells/logistic_regression.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/all_cells/logistic_regression_f1.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976_all_cells_logistic_regression_f1",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.577
+  },
+  {
+    "argv": [
+      "$WORK/task/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/all_cells/knn.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/all_cells/knn_accuracy.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976_all_cells_knn_accuracy",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.269
+  },
+  {
+    "argv": [
+      "$WORK/task/target/f1/f1",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/all_cells/knn.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/all_cells/knn_f1.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976_all_cells_knn_f1",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.561
+  },
+  {
+    "argv": [
+      "$WORK/task/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/training_cells/logistic_regression.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/training_cells/logistic_regression_accuracy.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976_training_cells_logistic_regression_accuracy",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.222
+  },
+  {
+    "argv": [
+      "$WORK/task/target/f1/f1",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/training_cells/logistic_regression.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/training_cells/logistic_regression_f1.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976_training_cells_logistic_regression_f1",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.833
+  },
+  {
+    "argv": [
+      "$WORK/task/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/training_cells/knn.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/training_cells/knn_accuracy.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976_training_cells_knn_accuracy",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.301
+  },
+  {
+    "argv": [
+      "$WORK/task/target/f1/f1",
+      "--input_solution",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/solution.h5ad",
+      "--input_prediction",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/training_cells/knn.h5ad",
+      "--output",
+      "$WORK/mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976/training_cells/knn_f1.h5ad"
+    ],
+    "convergence_warning": false,
+    "exit": 0,
+    "name": "score_mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976_training_cells_knn_f1",
+    "peak_rss_kib": 237684,
+    "wall_seconds": 1.266
+  }
+]

@@ -1,0 +1,819 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20002",
+  "title": "Paired sensitivity of cell label projection to the PCA fitting population",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py /tmp/pca-immune && python reproduce.py /tmp/pca-islet --dataset mouse-islet",
+    "expected_runtime_minutes": 8
+  },
+  "environment": {
+    "python": "3.12.16",
+    "requirements": "requirements.txt",
+    "hardware": "Linux x86_64 CPU. Full CPU SVD and one BLAS thread; Viash 0.9.7 native executable runner."
+  },
+  "random_seed": 0,
+  "deterministic_notes": "Full SVD, one CPU math thread, PYTHONHASHSEED=0 for native executables. Each resource has three distinct held-out batches, selected once with positive seeds (1, 7 and 5 in prespecified order). Timing and peak RSS vary.",
+  "datasets": [
+    {
+      "name": "Open Problems immune-atlas test resource",
+      "url": "https://openproblems-data.s3.amazonaws.com/resources_test/common/cxg_immune_cell_atlas/dataset.h5ad",
+      "sha256": "ebd4d9fb921da72b505e219161f7c418fae9131123411cca635696b538106b5c",
+      "license": "CC BY 4.0 (underlying CELLxGENE data)"
+    },
+    {
+      "name": "Open Problems mouse pancreatic islet atlas test resource",
+      "url": "https://openproblems-data.s3.amazonaws.com/resources_test/common/cxg_mouse_pancreas_atlas/dataset.h5ad",
+      "sha256": "a7d5b80c9c6c523935266a88eb0ade94a78cf0e4749f77edeb4fdc4883fb3c0e",
+      "license": "CC BY 4.0 (underlying CELLxGENE data)"
+    }
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "af1d92f8d02f9e47a19453c43211eeab782938d8d5fa714deabd07e0591d9908"
+    },
+    {
+      "path": "LICENSE-OpenProblems.txt",
+      "sha256": "5b6c37405c699f2ee89d46b09dbc1079edb0ff7c1a1a7188c57645cd47eba539"
+    },
+    {
+      "path": "PROTOCOL.md",
+      "sha256": "c9c05b166ed27cb0f64f5e260b4cb77363adc4988448e1c85d5398209fe22d3c"
+    },
+    {
+      "path": "README.md",
+      "sha256": "6fb60a0e7dda7cda7180c6f867f265ac12a9ada7e835daf49ade71b51d50a30b"
+    },
+    {
+      "path": "REGISTRATION-NOTE.md",
+      "sha256": "94b00987df1508e8a6694148b23a14e5b2c3575a2d4d0fcd744c0bad6f977084"
+    },
+    {
+      "path": "commands.json",
+      "sha256": "4cf53b15ead6a3acdadd601fb3e9253326e0f419ad0a3da61b69b608a319ed20"
+    },
+    {
+      "path": "component-count-sensitivity/PROTOCOL.md",
+      "sha256": "e898ce6b6089761a95e7e852fc4ec29980d217b8059742fa4cdeb4542c4e94ce"
+    },
+    {
+      "path": "component-count-sensitivity/README.md",
+      "sha256": "7dfe8d5bea36e9394b3bd212e2627ca7c7c41d4331ddc0cc1f6ae4142aa54f6d"
+    },
+    {
+      "path": "component-count-sensitivity/analyze.py",
+      "sha256": "189037f256e0a7260d0982bcc99daeaac79a8ddd979a7d76640b6755365fa733"
+    },
+    {
+      "path": "component-count-sensitivity/commands.txt",
+      "sha256": "63fa3012b0c6d97f904a62d635c7420047a0355102acf8ae81ae0002e00b6881"
+    },
+    {
+      "path": "component-count-sensitivity/execution.log",
+      "sha256": "03819af70d240788fb66f0196c6d95d00dcf15c5f2534e49443534cf38bc5517"
+    },
+    {
+      "path": "component-count-sensitivity/independent-review.md",
+      "sha256": "8f040a165a3d2a2143d2453fe556798ae60fd789767bfed80ad2a839207a63f6"
+    },
+    {
+      "path": "component-count-sensitivity/predictions.csv.gz",
+      "sha256": "15c58abf22d0aeb5890b894951f664edfda73fa9f42feefcaa85d79301021ed2"
+    },
+    {
+      "path": "component-count-sensitivity/results.json",
+      "sha256": "2348c46ebe2ca4ee5291091befa3c6d315b992515d776a3111624cc61a99c2e5"
+    },
+    {
+      "path": "component-count-sensitivity/summary.csv",
+      "sha256": "b83dc5eae42cc6c0d150c242986bf283c756e6130669570a8e44f5f4df3d1cf1"
+    },
+    {
+      "path": "component-count-sensitivity/test.log",
+      "sha256": "695a1f78ac0c347ebe04a8b74e22541b6d0f2815e834b0f7e9fcca1938e19587"
+    },
+    {
+      "path": "component-count-sensitivity/test_analyze.py",
+      "sha256": "907a15440839b7645f6e3ef9270e569bfc009e14cfe0623e90e74af6c23dcea0"
+    },
+    {
+      "path": "component-count-sensitivity/verify.log",
+      "sha256": "743cc0e883290ef365791087964bfced0fef6b0eb4139aab04eb69c6c351d97c"
+    },
+    {
+      "path": "convergence-sensitivity/PROTOCOL.md",
+      "sha256": "455873a32010c10fb1c54488f80f64ed6f212f38fcc913d53e1b6a5a100723f9"
+    },
+    {
+      "path": "convergence-sensitivity/README.md",
+      "sha256": "71fd83700218fff4785de1160431858bd7acd5c648c8d5a64e2844d8c6de3b02"
+    },
+    {
+      "path": "convergence-sensitivity/analyze.py",
+      "sha256": "070484634701f90a73f51e1b033a8f635ae6e2182593b336ee107012547892e5"
+    },
+    {
+      "path": "convergence-sensitivity/commands.txt",
+      "sha256": "32479e42df67fe70170c3fd605d98119e0667436d324a1a9829964df50da3993"
+    },
+    {
+      "path": "convergence-sensitivity/execution.log",
+      "sha256": "af6c513a64b2d5cbb98408a170379984ab3bd0bdf77939c82f97a11d810dfa7a"
+    },
+    {
+      "path": "convergence-sensitivity/independent-review-work/alternate-decomposition-check.json",
+      "sha256": "379578f693bf2a556f45a1684e7dd24e5389fb70522644ace38251b67b2cce41"
+    },
+    {
+      "path": "convergence-sensitivity/independent-review-work/commands.txt",
+      "sha256": "dabeb5e312d67e2cff1fc1ff1cb11ddc18c2d81a0e3af06c4dbe4f35987fca14"
+    },
+    {
+      "path": "convergence-sensitivity/independent-review-work/independent-results.json",
+      "sha256": "8143aaa56d562f3828ad79b98ec5ae374530f8b2d2e42d1046d9094a4aa94243"
+    },
+    {
+      "path": "convergence-sensitivity/independent-review-work/independent.py",
+      "sha256": "3d4dd731767aabe2bea1a47f2d931ab13cb90aaa76011db5cd3185dd02884f55"
+    },
+    {
+      "path": "convergence-sensitivity/independent-review-work/published-cli-check.log",
+      "sha256": "73958145b59f990c2c3b5bf39f917261def3463073894842ed195ef4cd6958d9"
+    },
+    {
+      "path": "convergence-sensitivity/independent-review-work/published-tests.log",
+      "sha256": "b6fc5e0b2a2e217683a2277fb19aff365537a246eb8e02a102728aa3ac702954"
+    },
+    {
+      "path": "convergence-sensitivity/independent-review-work/verification.log",
+      "sha256": "31aeff2423502c8a1eba6509e827e7da13e62cf6fe7e1aec96b5c771b5fdb3dd"
+    },
+    {
+      "path": "convergence-sensitivity/independent-review.md",
+      "sha256": "0801aa96a2bec5f93091806637acaf14aa629b8d2e1d708f2eac6ba85f08a184"
+    },
+    {
+      "path": "convergence-sensitivity/predictions.csv.gz",
+      "sha256": "1d2cf6d1c2061eb5acdca3e6e66521b379a00df381691cd334a4005966b02a10"
+    },
+    {
+      "path": "convergence-sensitivity/results.json",
+      "sha256": "05fb13ef0b16b503e2557184ee6b40f2a04c9a83687e32aa61a6a7dd991e706d"
+    },
+    {
+      "path": "convergence-sensitivity/summary.csv",
+      "sha256": "b4f12ed720f583607802db8f6976b8f3973ec1db9fb520e1d4d793460f326053"
+    },
+    {
+      "path": "convergence-sensitivity/test.log",
+      "sha256": "2e393512d562453140a4c665faae3e93547974e97ca1d8cb6c3359ba03dc9251"
+    },
+    {
+      "path": "convergence-sensitivity/test_analyze.py",
+      "sha256": "0cc3862cbe1aa319d9ee13642881a2438fc4ea9c8cfbd6f64283c9de52783cd7"
+    },
+    {
+      "path": "convergence-sensitivity/verify.log",
+      "sha256": "569cb04f4c60d77cb3cd306ea0d11d6960a2645bbbd4edfab487db1e9247936d"
+    },
+    {
+      "path": "feature-panel-sensitivity/PROTOCOL.md",
+      "sha256": "cba57c85d35ae33d256acf0bc2c4b9b10c48284f42e59f926a0896fb706082ee"
+    },
+    {
+      "path": "feature-panel-sensitivity/README.md",
+      "sha256": "58f680726cec3dd9f11d89d5324c873d05c7ef44aee5deb3a3e88e47c7bbb5f8"
+    },
+    {
+      "path": "feature-panel-sensitivity/analyze.py",
+      "sha256": "1bc2db7ce3e2964ed1d26010b032d8f2d693d8ac4bf28b84b6dab7706e58c8d4"
+    },
+    {
+      "path": "feature-panel-sensitivity/commands.txt",
+      "sha256": "6aa57b28fba3d28ec57dada94ca9d7843de42b8219193a5b5fb10372fa177f09"
+    },
+    {
+      "path": "feature-panel-sensitivity/execution.log",
+      "sha256": "f2fa888612d5939be21b6867889c573c098c3ad242af9ab31c5c63f192892d90"
+    },
+    {
+      "path": "feature-panel-sensitivity/independent-review.md",
+      "sha256": "67c84b7f9b49cd8b7382ce60425bcd62c4d606b02ecffeb6c39e41524487479c"
+    },
+    {
+      "path": "feature-panel-sensitivity/predictions.csv.gz",
+      "sha256": "f5942a442238d79c7530f36953a3c916582e9020a3279e81a5068d00bb0e1dcc"
+    },
+    {
+      "path": "feature-panel-sensitivity/results.json",
+      "sha256": "724ce4d2f88c9869300e7e42f22d8a0e08db252e9a3ab4d1a27e26cd4c471322"
+    },
+    {
+      "path": "feature-panel-sensitivity/summary.csv",
+      "sha256": "df6b9a2866b2774021f4e790f2854ce992ed680dd8809d7de2a0684193426079"
+    },
+    {
+      "path": "feature-panel-sensitivity/test.log",
+      "sha256": "7e3ac74221d1b2f996aaaba6bd6dd00e1ec499a0feac6f1768f726a8c9247489"
+    },
+    {
+      "path": "feature-panel-sensitivity/test_analyze.py",
+      "sha256": "78e924dfb2c6af369d88db6dc1c44a931be82f60860a1577bac86830a6d3322a"
+    },
+    {
+      "path": "feature-panel-sensitivity/verify.log",
+      "sha256": "f0a47ebd9f8df90511992bc4a6f3fec7d94290cab55473e81ec5c5b7af313a08"
+    },
+    {
+      "path": "folds.json",
+      "sha256": "f19b9dd0056d99ca06597b6d33e05c5228a64aa90bc5aa37d66d8c85d340c53c"
+    },
+    {
+      "path": "independent-review.md",
+      "sha256": "fed7fae002214216417d0f0eaa260b1ee33db6adf896eb8142adc88a6748be41"
+    },
+    {
+      "path": "macro-f1-sensitivity/PROTOCOL.md",
+      "sha256": "9c82137b62546ca328bbb9b464b799dd916a00096442f80d5e9c7ba147d53c60"
+    },
+    {
+      "path": "macro-f1-sensitivity/README.md",
+      "sha256": "d8c08488eb45af76ec45ea2a6c80a76e6b0f5523d55d0c039b9fe4c8913dd14f"
+    },
+    {
+      "path": "macro-f1-sensitivity/analyze.py",
+      "sha256": "71b31dea5f1c019d9b0e3b9c90e976bf4b30c0aa445af5d80365fa6d2b3a07bc"
+    },
+    {
+      "path": "macro-f1-sensitivity/execution.log",
+      "sha256": "6015c212581dcd39b8f0ec3ed70c9acf02807fabcb726b9a2a5719549eb3138c"
+    },
+    {
+      "path": "macro-f1-sensitivity/independent-review.md",
+      "sha256": "785e4aa0f59f217773826178666feb30cf9fa8cf4ee7e20f126b7b5699f23704"
+    },
+    {
+      "path": "macro-f1-sensitivity/pairs.csv",
+      "sha256": "e7fe2f128a8974377b3b6a6fd7299063803eac6f98c5e882a530597ad0544524"
+    },
+    {
+      "path": "macro-f1-sensitivity/per-class.csv",
+      "sha256": "756eb8cd27501d46c46cf4c633fadc37d1386e4b9f2cd0c01a66a4e6bcf14864"
+    },
+    {
+      "path": "macro-f1-sensitivity/results.json",
+      "sha256": "e8f28fdc4c7cb377203ee2d1ea86cdfdc5c0aeb6305961e4500ce8e8b1c9f442"
+    },
+    {
+      "path": "macro-f1-sensitivity/test.log",
+      "sha256": "0e0177d95805cd7e9ccb1859b562b7fe1d8ffaed73559d85239e8afb6ed7a331"
+    },
+    {
+      "path": "macro-f1-sensitivity/test_analyze.py",
+      "sha256": "0203c1b4806b36aca7062180e063c33cc3f06a72de73fc0cdcf7e64ef4e74a1c"
+    },
+    {
+      "path": "numeric-provenance/PROTOCOL.md",
+      "sha256": "cee9c0e72d915e0d0e0e836870022fbbe8827a7cbbd3f2548f794ed2662289ef"
+    },
+    {
+      "path": "numeric-provenance/README.md",
+      "sha256": "7e7e1ecf285d197a22e60f94b393014478ce31c9707dd9bfbd50ad49fd9df0cf"
+    },
+    {
+      "path": "numeric-provenance/analyze.py",
+      "sha256": "83672c4d304e4eff4398ffe18dd8b604bf807c1ae4d76ef7611f097cb998706c"
+    },
+    {
+      "path": "numeric-provenance/components.csv",
+      "sha256": "79a123dc39fb015fd514261b28cbd7b8de6db54722950cacd4137fef6614c3ab"
+    },
+    {
+      "path": "numeric-provenance/execution.log",
+      "sha256": "cd9511a59ee9bb108968a49ec1d5deee8d5598da1673e450aca0087e52fe7455"
+    },
+    {
+      "path": "numeric-provenance/independent-review.md",
+      "sha256": "2dd62194c8ffae86e237f825fd407c306d3d56a77c9196bd345ae0ae77c4ebaa"
+    },
+    {
+      "path": "numeric-provenance/release-metadata.json",
+      "sha256": "6e1d262f419e4dc7ef49c4c363d22149465c82fe4e62a105eaa221f08e5c16bc"
+    },
+    {
+      "path": "numeric-provenance/results.json",
+      "sha256": "0a6eda0ea9298e0f3aace04832fa3da8aca3f981b68b3f2318ba94e51fc0a800"
+    },
+    {
+      "path": "numeric-provenance/summary.csv",
+      "sha256": "07df2a28d68d0fbab315d4733b74c3a30bab8576c3a82cd584e22120515104e0"
+    },
+    {
+      "path": "numeric-provenance/test.log",
+      "sha256": "6e3d86c7271bacfe08a1439cf9744278d25c66c1b1fe4491b65e77f0a13ea87f"
+    },
+    {
+      "path": "numeric-provenance/test_analyze.py",
+      "sha256": "f48d2d7652f2e1d9d4dbd56de1aa152a3d5c54e2eb565e84edf1dc1929f8a477"
+    },
+    {
+      "path": "numeric-provenance/verify.log",
+      "sha256": "fd45714253863071f2d9f48d3d2b334e62ddd8c439be4adf3b3f251972abe7ee"
+    },
+    {
+      "path": "predictions.csv.gz",
+      "sha256": "fbc891c76da165e4e52e76552f3839f20e278f4dcaaa6cf72c1c09662ca4feb2"
+    },
+    {
+      "path": "raw-evidence.tar.gz",
+      "sha256": "837c3a487f3e3ce26a679ae56090b5362abf86c595fc15b007921ad0109a1f54"
+    },
+    {
+      "path": "replication/PROTOCOL.md",
+      "sha256": "24d15f00b261d00be9b431b2e8813e67b0dba5239633fa478e980c7a5fc44ffa"
+    },
+    {
+      "path": "replication/README.md",
+      "sha256": "f3aa12078d6e23c36bfa7f336cfdc200db2cf8e30eb4443cf9267c65d2a670ae"
+    },
+    {
+      "path": "replication/commands.json",
+      "sha256": "cddfb1860ffe5b7f9d17dfbfd3739a20eb7c278eebb90efe8621003365bfeba8"
+    },
+    {
+      "path": "replication/folds.json",
+      "sha256": "3336ffb328731991d9c755e21f1912b17eb3ceebde60a7836ea10acaf0a878c2"
+    },
+    {
+      "path": "replication/independent-review.md",
+      "sha256": "5fc9ffb9f04304ea551492069a3d6df7997c01daf70036b7e23be114edcbb103"
+    },
+    {
+      "path": "replication/predictions.csv.gz",
+      "sha256": "2f7ea799df54818d11b4338db424b7435e6b0608d23d2650edea8641469b899c"
+    },
+    {
+      "path": "replication/raw-evidence.tar.gz",
+      "sha256": "dcc6f265b7f4423d240201199536a5df52f0494d7e7edd89ef9d7dfebe231cde"
+    },
+    {
+      "path": "replication/results.json",
+      "sha256": "c1727febf02ed11a6dca3d9849f5a0644f2acf3f24b6a5f5b07c60fdcfb069e9"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "007ffe8bd1ab1885630c5595b9cb95cdb60e836e5eb8bb4a93ec8aec8097d2e3"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "00a09917dd3fcdfc390b248757f131c3630d5bdb35b6e0cde14c22f8e8122589"
+    },
+    {
+      "path": "results.json",
+      "sha256": "98fd5d465f7ec135a491bcac75831f1434b9603137f09d4b27b396a357449eb7"
+    },
+    {
+      "path": "tolerance-sensitivity/PROTOCOL.md",
+      "sha256": "219c00033637d74a3b489eae5162baf272853bf65e23db0f6661cd08b5f20aa2"
+    },
+    {
+      "path": "tolerance-sensitivity/README.md",
+      "sha256": "566ddda0862bfc0468eb483fe1c6446782e6db1c4b0c54a89596bfee257754c0"
+    },
+    {
+      "path": "tolerance-sensitivity/REGISTRATION-NOTE.md",
+      "sha256": "1fceddbaafd00191942703e9817201a528d2cddcc93bdbe3ac1c47ad0d900270"
+    },
+    {
+      "path": "tolerance-sensitivity/analyze.py",
+      "sha256": "aeac541efdadab93ffcf7dd0a722565971ac9202f09e032eb5e5c421d7ed9cf6"
+    },
+    {
+      "path": "tolerance-sensitivity/commands.txt",
+      "sha256": "72cb8a097bfeb3f61bd6c85d9b62359d1f3f066481c48de1e914289afc9c4b4f"
+    },
+    {
+      "path": "tolerance-sensitivity/execution.log",
+      "sha256": "ba4ac74a72a10fae3ba172bc46f1c5bd978c47d3bbf782da1d04f232856e2bd9"
+    },
+    {
+      "path": "tolerance-sensitivity/independent-review-work/REVIEW.md",
+      "sha256": "6fb06a68a1eb83ed05940e218a803603b650c018a6cc5155b901fe24ce7640bc"
+    },
+    {
+      "path": "tolerance-sensitivity/independent-review-work/audit.log",
+      "sha256": "373988aa538709729b3165d3ae760eabe01d1dfa2cfbf6ba0defd206d985fb62"
+    },
+    {
+      "path": "tolerance-sensitivity/independent-review-work/audit.py",
+      "sha256": "77932fcd142ea2e97a316d0e8b37d0e9f21ce577e67e0339b94aa7caa04a32e0"
+    },
+    {
+      "path": "tolerance-sensitivity/independent-review-work/commands.txt",
+      "sha256": "9c10ac7afbe98c1604a36038bcc3363b50bf078bafd3465baa43e0b31df5f32d"
+    },
+    {
+      "path": "tolerance-sensitivity/independent-review-work/independent-fits.json",
+      "sha256": "84f3f8629a3774c0e82f250f38502d5797382d6e6fdf8a924724a30a4bc5e9c7"
+    },
+    {
+      "path": "tolerance-sensitivity/independent-review-work/independent-fold-scores.json",
+      "sha256": "0248c8a830fb958d750322cc2e2d92781003c8b6fc7ebf16062ac6a1f8d6db7e"
+    },
+    {
+      "path": "tolerance-sensitivity/independent-review-work/independent-results.json",
+      "sha256": "c84beb7accdb84a4edb549dc94a37ec5867eb95c592737880c4635e38d0e2fcb"
+    },
+    {
+      "path": "tolerance-sensitivity/independent-review-work/published-cli-check.log",
+      "sha256": "c9595f10adea9d701c144c4cc4f09152ec48e58ce0462410809a25f7d5242937"
+    },
+    {
+      "path": "tolerance-sensitivity/independent-review-work/published-tests.log",
+      "sha256": "3e68d501d653674821e71828e564dd166e8417dca58ce13c33c46ced19b0a792"
+    },
+    {
+      "path": "tolerance-sensitivity/independent-review-work/raw-output-reference.txt",
+      "sha256": "0fd6f0a987e36edf6e6f3936fc3f1f0ea4e029fefb6e8fbb37bbefbb55ae5659"
+    },
+    {
+      "path": "tolerance-sensitivity/independent-review-work/reconstruct.log",
+      "sha256": "ea95cbf1ffb5e3709b8b044cc280d108131c684b0cd463aea8ab9c1b07bbcb71"
+    },
+    {
+      "path": "tolerance-sensitivity/independent-review-work/reconstruct.py",
+      "sha256": "9d7adb3d51fdb706bd8ccb76e67a2ab0df871d13e60d38fbbf405b5df5a92ba6"
+    },
+    {
+      "path": "tolerance-sensitivity/independent-review-work/repeat-verification.log",
+      "sha256": "12bf0a5e9c4a378fca97458f1a9c6a3a50fcbd5066b8fff1892842ba160d4eba"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-000.bin",
+      "sha256": "fc63a7b873dfa08d94b042b291d20a94ef0c35b4f74dc6617e47c60276803e1f"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-001.bin",
+      "sha256": "27549c6e4cfc1ffefa1738785552fc2a959f5771b312b71bb00a67f33e293b11"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-002.bin",
+      "sha256": "ceb9b108d848e6354f6d461abe6bd670ab060d84d7283c87e838c9acfb1b2ae5"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-003.bin",
+      "sha256": "57dd4699f36ce30e20c4d0675c4c5aea7c69f405dd328694b1d183bfabfe630c"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-004.bin",
+      "sha256": "4562548f3fc517fdc9a05ee01460f444b9448691e7c7b43debbec4ca83921b1e"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-005.bin",
+      "sha256": "88d0f35d45d3f19bcb5ef698ab96a83d1f1a262274e220504177f24bdfd13cdb"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-006.bin",
+      "sha256": "650ee2b91dee9fa929d0528aa66ce2786305534ebb16cc22c1e110a09f42c80e"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-007.bin",
+      "sha256": "d9d8b65118cc180ddb61737800082d874c3967e6e1b38c6876be4cbe72a0f74e"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-008.bin",
+      "sha256": "83bd1a165ee0eb57e0766029f812e0f043819226a911a40f9d3f8f334b5eecad"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-009.bin",
+      "sha256": "70bcd9c7350cabcf33d0f177f967528f273040901a71f0cd3980b1875c3680ef"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-010.bin",
+      "sha256": "773438b0574acb7d4456fc8802a3a3f76b325115db3a063e623107de595f2fe5"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-011.bin",
+      "sha256": "30bf5234743b1c9bc7d57b11c9cfa9b2c89ee21ca31eaa681464680beeb91b4a"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-012.bin",
+      "sha256": "39a990d13c79294611398388011dc4248713b5a6afe8791f3ff34f9ade69bb94"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-013.bin",
+      "sha256": "2b76030194c450563c8ef9790caf953195184a15833fcd4f98cad5aa16b8c7df"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-014.bin",
+      "sha256": "dba4ec8a2149d9c664fa675d33701bfc6837fa3f6353cab64645085d3c8236a6"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-015.bin",
+      "sha256": "8c857ba7d0c159ebeddf2a77a7c687fe3e3db1ba232d67959a8545e3b9305038"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-016.bin",
+      "sha256": "03ba0d12012a87de0ef8c3a8699c04bcd12f467a09c45ffea9bb838220ff1924"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-017.bin",
+      "sha256": "fe14325b1d80afc62d3406d8c31514950d93beafbecf0f97bb9f3da2b1f9272d"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-018.bin",
+      "sha256": "94b9838512db72f98912f62ee398d7fc2d0ad25126262af60e110450ff9d8957"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-019.bin",
+      "sha256": "9dd26ac35a5fd20b5c7afa8ee65875a39219c16c82e4116264f1bfeeac4e94e5"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-020.bin",
+      "sha256": "e0daec75f6f4746855a3eab9f25881ce2d5d9ec1fa7015d814cca577744300d0"
+    },
+    {
+      "path": "tolerance-sensitivity/prediction-parts/part-021.bin",
+      "sha256": "02cbb838d0ad73bc7fabd7bb2519e943fc97a9b2fa264567c0b40059d41ac0a1"
+    },
+    {
+      "path": "tolerance-sensitivity/results.json",
+      "sha256": "7e9c94b369547dab2f9f8214ab4e06c04361e739f800325664c1086e71d1fb26"
+    },
+    {
+      "path": "tolerance-sensitivity/summary.csv",
+      "sha256": "a60a53fc6b9eb557561c33cc69c7415e4097ba714d0478899b0d08f8d1353d5f"
+    },
+    {
+      "path": "tolerance-sensitivity/test.log",
+      "sha256": "fd8e2502fe9de342194ec410b25124d0ba9e2cc44096ab0391f8b966b226131d"
+    },
+    {
+      "path": "tolerance-sensitivity/test_analyze.py",
+      "sha256": "847c70d64d988f843af8a2a2ba38230620b101064c8351ed4937dd7c32555f0b"
+    },
+    {
+      "path": "tolerance-sensitivity/verify.log",
+      "sha256": "273a6192d45ec6cc07d15f5ff4ea4b91e674a6fbc3b4b82a6f35b46b8129fc85"
+    },
+    {
+      "path": "verify_predictions.py",
+      "sha256": "e11271e8e340bc7d2e9f74251aa654c500014e7ce9c58d030ebbcd1a9dfc1dfb"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "human immune knn equal-batch mean paired accuracy change",
+      "value": -0.046248916070682065,
+      "tolerance": 1e-12,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "human immune knn equal-batch mean paired f1_macro change",
+      "value": -0.072799724038225,
+      "tolerance": 1e-12,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "human immune logistic_regression equal-batch mean paired accuracy change",
+      "value": -0.029169041072094355,
+      "tolerance": 1e-12,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "human immune logistic_regression equal-batch mean paired f1_macro change",
+      "value": -0.08756260847532749,
+      "tolerance": 1e-12,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "mouse islet knn equal-batch mean paired accuracy change",
+      "value": -0.03983536075962261,
+      "tolerance": 1e-12,
+      "output_file": "replication/results.json"
+    },
+    {
+      "metric": "mouse islet knn equal-batch mean paired f1_macro change",
+      "value": -0.08911038641251849,
+      "tolerance": 1e-12,
+      "output_file": "replication/results.json"
+    },
+    {
+      "metric": "mouse islet logistic_regression equal-batch mean paired accuracy change",
+      "value": 0.008702496425242198,
+      "tolerance": 1e-12,
+      "output_file": "replication/results.json"
+    },
+    {
+      "metric": "mouse islet logistic_regression equal-batch mean paired f1_macro change",
+      "value": 0.05771455519364745,
+      "tolerance": 1e-12,
+      "output_file": "replication/results.json"
+    },
+    {
+      "metric": "human immune knn pairwise-fixed equal-batch mean f1_macro change",
+      "value": -0.07478814912890151,
+      "tolerance": 1e-12,
+      "output_file": "macro-f1-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune logistic_regression pairwise-fixed equal-batch mean f1_macro change",
+      "value": -0.0875626084753275,
+      "tolerance": 1e-12,
+      "output_file": "macro-f1-sensitivity/results.json"
+    },
+    {
+      "metric": "mouse islet knn pairwise-fixed equal-batch mean f1_macro change",
+      "value": -0.08911038641251846,
+      "tolerance": 1e-12,
+      "output_file": "macro-f1-sensitivity/results.json"
+    },
+    {
+      "metric": "mouse islet logistic_regression pairwise-fixed equal-batch mean f1_macro change",
+      "value": 0.029895992406399945,
+      "tolerance": 1e-12,
+      "output_file": "macro-f1-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune supplied PCA maximum coordinate reconstruction residual",
+      "value": 7.841337374969726e-06,
+      "tolerance": 1e-12,
+      "output_file": "numeric-provenance/results.json"
+    },
+    {
+      "metric": "mouse islet supplied PCA maximum coordinate reconstruction residual",
+      "value": 1.3028696834282982e-05,
+      "tolerance": 1e-12,
+      "output_file": "numeric-provenance/results.json"
+    },
+    {
+      "metric": "human immune excluded squared loading mass fraction",
+      "value": 0.30512178341434487,
+      "tolerance": 1e-12,
+      "output_file": "numeric-provenance/results.json"
+    },
+    {
+      "metric": "mouse islet excluded squared loading mass fraction",
+      "value": 0.2299924928329714,
+      "tolerance": 1e-12,
+      "output_file": "numeric-provenance/results.json"
+    },
+    {
+      "metric": "human immune swapped all-feature variance maximum relative residual",
+      "value": 1.4371521789083906e-07,
+      "tolerance": 1e-12,
+      "output_file": "numeric-provenance/results.json"
+    },
+    {
+      "metric": "mouse islet swapped all-feature variance maximum relative residual",
+      "value": 1.7315398306899171e-07,
+      "tolerance": 1e-12,
+      "output_file": "numeric-provenance/results.json"
+    },
+    {
+      "metric": "human immune logistic_regression HVG equal-batch mean paired accuracy change",
+      "value": 0.01700096353195722,
+      "tolerance": 1e-12,
+      "output_file": "feature-panel-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune logistic_regression HVG pairwise-fixed mean f1_macro change",
+      "value": -0.0047107952848485695,
+      "tolerance": 1e-12,
+      "output_file": "feature-panel-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune knn HVG equal-batch mean paired accuracy change",
+      "value": -0.01942140064852162,
+      "tolerance": 1e-12,
+      "output_file": "feature-panel-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune knn HVG pairwise-fixed mean f1_macro change",
+      "value": -0.014226224087432349,
+      "tolerance": 1e-12,
+      "output_file": "feature-panel-sensitivity/results.json"
+    },
+    {
+      "metric": "mouse islet logistic_regression HVG equal-batch mean paired accuracy change",
+      "value": 0.02249840105214292,
+      "tolerance": 1e-12,
+      "output_file": "feature-panel-sensitivity/results.json"
+    },
+    {
+      "metric": "mouse islet logistic_regression HVG pairwise-fixed mean f1_macro change",
+      "value": 0.12057470128311056,
+      "tolerance": 1e-12,
+      "output_file": "feature-panel-sensitivity/results.json"
+    },
+    {
+      "metric": "mouse islet knn HVG equal-batch mean paired accuracy change",
+      "value": -0.04016200675850612,
+      "tolerance": 1e-12,
+      "output_file": "feature-panel-sensitivity/results.json"
+    },
+    {
+      "metric": "mouse islet knn HVG pairwise-fixed mean f1_macro change",
+      "value": -0.09683867727611788,
+      "tolerance": 1e-12,
+      "output_file": "feature-panel-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune logistic_regression all-feature 20-PC mean accuracy change",
+      "value": 0.02852834881198522,
+      "tolerance": 1e-12,
+      "output_file": "component-count-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune logistic_regression HVG 20-PC mean accuracy change",
+      "value": 0.05335346370143148,
+      "tolerance": 1e-12,
+      "output_file": "component-count-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune logistic_regression all-feature 40-PC mean accuracy change",
+      "value": -0.021251369917183554,
+      "tolerance": 1e-12,
+      "output_file": "component-count-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune logistic_regression HVG 40-PC mean accuracy change",
+      "value": -0.011111952598040875,
+      "tolerance": 1e-12,
+      "output_file": "component-count-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune knn HVG 20-PC mean accuracy change",
+      "value": 0.00984950153374233,
+      "tolerance": 1e-12,
+      "output_file": "component-count-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune knn HVG 30-PC mean accuracy change",
+      "value": 1.1651357489076789e-05,
+      "tolerance": 1e-12,
+      "output_file": "component-count-sensitivity/results.json"
+    },
+    {
+      "metric": "mouse islet logistic_regression all-feature 10-PC fixed mean f1_macro change",
+      "value": -0.02604677392732868,
+      "tolerance": 1e-12,
+      "output_file": "component-count-sensitivity/results.json"
+    },
+    {
+      "metric": "mouse islet logistic_regression HVG 10-PC fixed mean f1_macro change",
+      "value": -0.007067518639655472,
+      "tolerance": 1e-12,
+      "output_file": "component-count-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune higher-iteration HVG 30-PC mean accuracy change",
+      "value": -0.0008360731677004759,
+      "tolerance": 1e-12,
+      "output_file": "convergence-sensitivity/results.json"
+    },
+    {
+      "metric": "human immune higher-iteration all-feature 10-PC fixed mean f1_macro change",
+      "value": -0.001638253540991591,
+      "tolerance": 1e-12,
+      "output_file": "convergence-sensitivity/results.json"
+    },
+    {
+      "metric": "mouse islet higher-iteration HVG 20-PC fixed mean f1_macro change",
+      "value": 0.039071082407762005,
+      "tolerance": 1e-12,
+      "output_file": "convergence-sensitivity/results.json"
+    },
+    {
+      "metric": "post-hoc NumPy-Gram human all-feature 10-PC fixed mean f1_macro change",
+      "value": 0.000260093303701688,
+      "tolerance": 1e-12,
+      "output_file": "convergence-sensitivity/independent-review-work/alternate-decomposition-check.json"
+    },
+    {
+      "metric": "default-tolerance cross-path pairwise prediction disagreements",
+      "value": 76,
+      "tolerance": 0,
+      "output_file": "tolerance-sensitivity/results.json"
+    },
+    {
+      "metric": "stricter-tolerance cross-path pairwise prediction disagreements",
+      "value": 0,
+      "tolerance": 0,
+      "output_file": "tolerance-sensitivity/results.json"
+    },
+    {
+      "metric": "stricter-tolerance NumPy-Gram human all-feature 10-PC fixed mean f1_macro change",
+      "value": -0.0008715034856865237,
+      "tolerance": 1e-12,
+      "output_file": "tolerance-sensitivity/results.json"
+    },
+    {
+      "metric": "stricter-tolerance retained primary signs across numerical paths",
+      "value": 119,
+      "tolerance": 0,
+      "output_file": "tolerance-sensitivity/results.json"
+    }
+  ]
+}

@@ -1,0 +1,5172 @@
+{
+  "component_counts": [
+    10,
+    20,
+    30,
+    40,
+    50
+  ],
+  "datasets": {
+    "human_immune": {
+      "direction_robustness": {
+        "knn": {
+          "all_prepared": {
+            "accuracy": {
+              "anchor_sign": -1,
+              "direction_invariant": true,
+              "lower_counts_matching_anchor": 4,
+              "signs": {
+                "10": -1,
+                "20": -1,
+                "30": -1,
+                "40": -1,
+                "50": -1
+              }
+            },
+            "fixed_f1_macro": {
+              "anchor_sign": -1,
+              "direction_invariant": true,
+              "lower_counts_matching_anchor": 4,
+              "signs": {
+                "10": -1,
+                "20": -1,
+                "30": -1,
+                "40": -1,
+                "50": -1
+              }
+            }
+          },
+          "frozen_hvg": {
+            "accuracy": {
+              "anchor_sign": -1,
+              "direction_invariant": false,
+              "lower_counts_matching_anchor": 2,
+              "signs": {
+                "10": -1,
+                "20": 1,
+                "30": 1,
+                "40": -1,
+                "50": -1
+              }
+            },
+            "fixed_f1_macro": {
+              "anchor_sign": -1,
+              "direction_invariant": true,
+              "lower_counts_matching_anchor": 4,
+              "signs": {
+                "10": -1,
+                "20": -1,
+                "30": -1,
+                "40": -1,
+                "50": -1
+              }
+            }
+          }
+        },
+        "logistic_regression": {
+          "all_prepared": {
+            "accuracy": {
+              "anchor_sign": -1,
+              "direction_invariant": false,
+              "lower_counts_matching_anchor": 2,
+              "signs": {
+                "10": -1,
+                "20": 1,
+                "30": 1,
+                "40": -1,
+                "50": -1
+              }
+            },
+            "fixed_f1_macro": {
+              "anchor_sign": -1,
+              "direction_invariant": true,
+              "lower_counts_matching_anchor": 4,
+              "signs": {
+                "10": -1,
+                "20": -1,
+                "30": -1,
+                "40": -1,
+                "50": -1
+              }
+            }
+          },
+          "frozen_hvg": {
+            "accuracy": {
+              "anchor_sign": 1,
+              "direction_invariant": false,
+              "lower_counts_matching_anchor": 2,
+              "signs": {
+                "10": -1,
+                "20": 1,
+                "30": 1,
+                "40": -1,
+                "50": 1
+              }
+            },
+            "fixed_f1_macro": {
+              "anchor_sign": -1,
+              "direction_invariant": false,
+              "lower_counts_matching_anchor": 3,
+              "signs": {
+                "10": -1,
+                "20": 1,
+                "30": -1,
+                "40": -1,
+                "50": -1
+              }
+            }
+          }
+        }
+      },
+      "equal_batch_means": {
+        "knn": {
+          "all_prepared": {
+            "10": {
+              "accuracy": -0.02097778368583984,
+              "changed_predictions": 236,
+              "fixed_f1_macro": -0.04428224776132821,
+              "official_f1_macro": -0.04367482640741537
+            },
+            "20": {
+              "accuracy": -0.01431126530917759,
+              "changed_predictions": 233,
+              "fixed_f1_macro": -0.05599373037211252,
+              "official_f1_macro": -0.053904837416667545
+            },
+            "30": {
+              "accuracy": -0.07221202434215729,
+              "changed_predictions": 215,
+              "fixed_f1_macro": -0.09857513208285744,
+              "official_f1_macro": -0.09667357461646314
+            },
+            "40": {
+              "accuracy": -0.022729194559310367,
+              "changed_predictions": 219,
+              "fixed_f1_macro": -0.040725565033524556,
+              "official_f1_macro": -0.03848629689013338
+            },
+            "50": {
+              "accuracy": -0.046248916070682065,
+              "changed_predictions": 214,
+              "fixed_f1_macro": -0.07478814912890151,
+              "official_f1_macro": -0.072799724038225
+            }
+          },
+          "frozen_hvg": {
+            "10": {
+              "accuracy": -0.01698966524590717,
+              "changed_predictions": 225,
+              "fixed_f1_macro": -0.0036744526891818916,
+              "official_f1_macro": -0.0016111247456742823
+            },
+            "20": {
+              "accuracy": 0.00984950153374233,
+              "changed_predictions": 220,
+              "fixed_f1_macro": -0.01563457098554939,
+              "official_f1_macro": -0.022999352480400314
+            },
+            "30": {
+              "accuracy": 1.1651357489076789e-05,
+              "changed_predictions": 216,
+              "fixed_f1_macro": -0.01189492281376329,
+              "official_f1_macro": -0.009538655127445422
+            },
+            "40": {
+              "accuracy": -0.03303270182975743,
+              "changed_predictions": 209,
+              "fixed_f1_macro": -0.05199920721539634,
+              "official_f1_macro": -0.05304102017122022
+            },
+            "50": {
+              "accuracy": -0.01942140064852162,
+              "changed_predictions": 202,
+              "fixed_f1_macro": -0.014226224087432349,
+              "official_f1_macro": -0.014226224087432349
+            }
+          }
+        },
+        "logistic_regression": {
+          "all_prepared": {
+            "10": {
+              "accuracy": -0.03008402570642532,
+              "changed_predictions": 198,
+              "fixed_f1_macro": -0.01520463576820863,
+              "official_f1_macro": -0.01342814440957015
+            },
+            "20": {
+              "accuracy": 0.02852834881198522,
+              "changed_predictions": 252,
+              "fixed_f1_macro": -0.018496051825510767,
+              "official_f1_macro": -0.019555428405160502
+            },
+            "30": {
+              "accuracy": 0.018627916723158094,
+              "changed_predictions": 256,
+              "fixed_f1_macro": -0.029645584050246348,
+              "official_f1_macro": -0.02692652235664576
+            },
+            "40": {
+              "accuracy": -0.021251369917183554,
+              "changed_predictions": 237,
+              "fixed_f1_macro": -0.07526963982675534,
+              "official_f1_macro": -0.07691639089822344
+            },
+            "50": {
+              "accuracy": -0.029169041072094355,
+              "changed_predictions": 222,
+              "fixed_f1_macro": -0.0875626084753275,
+              "official_f1_macro": -0.0875626084753275
+            }
+          },
+          "frozen_hvg": {
+            "10": {
+              "accuracy": -0.03830326400422557,
+              "changed_predictions": 212,
+              "fixed_f1_macro": -0.0325794380474183,
+              "official_f1_macro": -0.0327912991354817
+            },
+            "20": {
+              "accuracy": 0.05335346370143148,
+              "changed_predictions": 251,
+              "fixed_f1_macro": 0.018909571588369384,
+              "official_f1_macro": 0.018653327599854136
+            },
+            "30": {
+              "accuracy": 0.004555989715735102,
+              "changed_predictions": 265,
+              "fixed_f1_macro": -0.04571427948165654,
+              "official_f1_macro": -0.04571427948165654
+            },
+            "40": {
+              "accuracy": -0.011111952598040875,
+              "changed_predictions": 234,
+              "fixed_f1_macro": -0.03628485671366153,
+              "official_f1_macro": -0.04254373297759853
+            },
+            "50": {
+              "accuracy": 0.01700096353195722,
+              "changed_predictions": 219,
+              "fixed_f1_macro": -0.0047107952848485695,
+              "official_f1_macro": -0.0018634486388003173
+            }
+          }
+        }
+      },
+      "folds": [
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.47265625,
+              "convergence_warning": true,
+              "fixed_class_count": 31,
+              "fixed_f1_macro": 0.2531649550918316,
+              "official_class_count": 30,
+              "official_f1_macro": 0.261603786928226
+            },
+            "training_cells": {
+              "accuracy": 0.4296875,
+              "convergence_warning": true,
+              "fixed_class_count": 31,
+              "fixed_f1_macro": 0.25411039332876334,
+              "official_class_count": 30,
+              "official_f1_macro": 0.26258073977305546
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 85,
+          "components": 10,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": -0.04296875,
+            "fixed_f1_macro": 0.0009454382369317171,
+            "official_f1_macro": 0.0009769528448294595
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.41015625,
+              "convergence_warning": false,
+              "fixed_class_count": 31,
+              "fixed_f1_macro": 0.2111247123639652,
+              "official_class_count": 31,
+              "official_f1_macro": 0.2111247123639652
+            },
+            "training_cells": {
+              "accuracy": 0.3828125,
+              "convergence_warning": false,
+              "fixed_class_count": 31,
+              "fixed_f1_macro": 0.16750025290256934,
+              "official_class_count": 29,
+              "official_f1_macro": 0.17905199448205686
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 108,
+          "components": 10,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": -0.02734375,
+            "fixed_f1_macro": -0.04362445946139587,
+            "official_f1_macro": -0.03207271788190835
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.41796875,
+              "convergence_warning": true,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.2656998251115898,
+              "official_class_count": 30,
+              "official_f1_macro": 0.2656998251115898
+            },
+            "training_cells": {
+              "accuracy": 0.40234375,
+              "convergence_warning": true,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.23682222027913424,
+              "official_class_count": 30,
+              "official_f1_macro": 0.23682222027913424
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 106,
+          "components": 20,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": -0.015625,
+            "fixed_f1_macro": -0.02887760483245555,
+            "official_f1_macro": -0.02887760483245555
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.41796875,
+              "convergence_warning": false,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.2554391926510821,
+              "official_class_count": 30,
+              "official_f1_macro": 0.2554391926510821
+            },
+            "training_cells": {
+              "accuracy": 0.34375,
+              "convergence_warning": false,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.1817336871237127,
+              "official_class_count": 29,
+              "official_f1_macro": 0.18800036599004763
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 92,
+          "components": 20,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": -0.07421875,
+            "fixed_f1_macro": -0.0737055055273694,
+            "official_f1_macro": -0.06743882666103448
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.4296875,
+              "convergence_warning": true,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.33265585011701904,
+              "official_class_count": 30,
+              "official_f1_macro": 0.33265585011701904
+            },
+            "training_cells": {
+              "accuracy": 0.44140625,
+              "convergence_warning": true,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.25707049707823704,
+              "official_class_count": 30,
+              "official_f1_macro": 0.25707049707823704
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 115,
+          "components": 30,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": 0.01171875,
+            "fixed_f1_macro": -0.075585353038782,
+            "official_f1_macro": -0.075585353038782
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.41796875,
+              "convergence_warning": false,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.27436013570865364,
+              "official_class_count": 30,
+              "official_f1_macro": 0.27436013570865364
+            },
+            "training_cells": {
+              "accuracy": 0.33203125,
+              "convergence_warning": false,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.16543549957630352,
+              "official_class_count": 29,
+              "official_f1_macro": 0.1711401719754864
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 92,
+          "components": 30,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": -0.0859375,
+            "fixed_f1_macro": -0.10892463613235012,
+            "official_f1_macro": -0.10321996373316725
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.4609375,
+              "convergence_warning": true,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.3511598383521119,
+              "official_class_count": 29,
+              "official_f1_macro": 0.3632687982952882
+            },
+            "training_cells": {
+              "accuracy": 0.3984375,
+              "convergence_warning": true,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.22419770067750133,
+              "official_class_count": 30,
+              "official_f1_macro": 0.22419770067750133
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 103,
+          "components": 40,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": -0.0625,
+            "fixed_f1_macro": -0.12696213767461056,
+            "official_f1_macro": -0.13907109761778685
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.38671875,
+              "convergence_warning": false,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.21121695174377622,
+              "official_class_count": 30,
+              "official_f1_macro": 0.21121695174377622
+            },
+            "training_cells": {
+              "accuracy": 0.375,
+              "convergence_warning": false,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.1948163284750325,
+              "official_class_count": 29,
+              "official_f1_macro": 0.20153413290520603
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 79,
+          "components": 40,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": -0.01171875,
+            "fixed_f1_macro": -0.016400623268743725,
+            "official_f1_macro": -0.009682818838570195
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.47265625,
+              "convergence_warning": false,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.32822854177584904,
+              "official_class_count": 30,
+              "official_f1_macro": 0.32822854177584904
+            },
+            "training_cells": {
+              "accuracy": 0.4453125,
+              "convergence_warning": false,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.24880021196243238,
+              "official_class_count": 30,
+              "official_f1_macro": 0.24880021196243238
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 91,
+          "components": 50,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": -0.02734375,
+            "fixed_f1_macro": -0.07942832981341666,
+            "official_f1_macro": -0.07942832981341666
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.38671875,
+              "convergence_warning": false,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.21134251452066002,
+              "official_class_count": 30,
+              "official_f1_macro": 0.21134251452066002
+            },
+            "training_cells": {
+              "accuracy": 0.33203125,
+              "convergence_warning": false,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.17299298288885567,
+              "official_class_count": 29,
+              "official_f1_macro": 0.17895825816088518
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 86,
+          "components": 50,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": -0.0546875,
+            "fixed_f1_macro": -0.03834953163180435,
+            "official_f1_macro": -0.03238425635977485
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.42578125,
+              "convergence_warning": true,
+              "fixed_class_count": 31,
+              "fixed_f1_macro": 0.21810186907456616,
+              "official_class_count": 31,
+              "official_f1_macro": 0.21810186907456616
+            },
+            "training_cells": {
+              "accuracy": 0.359375,
+              "convergence_warning": true,
+              "fixed_class_count": 31,
+              "fixed_f1_macro": 0.1582970312317283,
+              "official_class_count": 31,
+              "official_f1_macro": 0.1582970312317283
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 80,
+          "components": 10,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": -0.06640625,
+            "fixed_f1_macro": -0.059804837842837855,
+            "official_f1_macro": -0.059804837842837855
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.359375,
+              "convergence_warning": false,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.16320832429418705,
+              "official_class_count": 30,
+              "official_f1_macro": 0.16320832429418705
+            },
+            "training_cells": {
+              "accuracy": 0.34765625,
+              "convergence_warning": false,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.19360681640750896,
+              "official_class_count": 30,
+              "official_f1_macro": 0.19360681640750896
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 90,
+          "components": 10,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": -0.01171875,
+            "fixed_f1_macro": 0.030398492113321907,
+            "official_f1_macro": 0.030398492113321907
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.3984375,
+              "convergence_warning": true,
+              "fixed_class_count": 31,
+              "fixed_f1_macro": 0.21744840054565726,
+              "official_class_count": 30,
+              "official_f1_macro": 0.2246966805638458
+            },
+            "training_cells": {
+              "accuracy": 0.38671875,
+              "convergence_warning": true,
+              "fixed_class_count": 31,
+              "fixed_f1_macro": 0.20351967644001834,
+              "official_class_count": 31,
+              "official_f1_macro": 0.20351967644001834
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 112,
+          "components": 20,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": -0.01171875,
+            "fixed_f1_macro": -0.013928724105638918,
+            "official_f1_macro": -0.021177004123827475
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.39453125,
+              "convergence_warning": false,
+              "fixed_class_count": 31,
+              "fixed_f1_macro": 0.18446913454336003,
+              "official_class_count": 29,
+              "official_f1_macro": 0.19719114382221245
+            },
+            "training_cells": {
+              "accuracy": 0.375,
+              "convergence_warning": false,
+              "fixed_class_count": 31,
+              "fixed_f1_macro": 0.1825762806679638,
+              "official_class_count": 31,
+              "official_f1_macro": 0.1825762806679638
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 84,
+          "components": 20,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": -0.01953125,
+            "fixed_f1_macro": -0.0018928538753962276,
+            "official_f1_macro": -0.014614863154248647
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.375,
+              "convergence_warning": true,
+              "fixed_class_count": 31,
+              "fixed_f1_macro": 0.2617809543001693,
+              "official_class_count": 31,
+              "official_f1_macro": 0.2617809543001693
+            },
+            "training_cells": {
+              "accuracy": 0.37890625,
+              "convergence_warning": true,
+              "fixed_class_count": 31,
+              "fixed_f1_macro": 0.19996468264375644,
+              "official_class_count": 31,
+              "official_f1_macro": 0.19996468264375644
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 108,
+          "components": 30,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": 0.00390625,
+            "fixed_f1_macro": -0.06181627165641285,
+            "official_f1_macro": -0.06181627165641285
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.390625,
+              "convergence_warning": false,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.1925685865439964,
+              "official_class_count": 30,
+              "official_f1_macro": 0.1925685865439964
+            },
+            "training_cells": {
+              "accuracy": 0.359375,
+              "convergence_warning": false,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.20499528870965464,
+              "official_class_count": 29,
+              "official_f1_macro": 0.21206409176860824
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 88,
+          "components": 30,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": -0.03125,
+            "fixed_f1_macro": 0.012426702165658249,
+            "official_f1_macro": 0.019495505224611853
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.37109375,
+              "convergence_warning": true,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.25408511123795585,
+              "official_class_count": 30,
+              "official_f1_macro": 0.25408511123795585
+            },
+            "training_cells": {
+              "accuracy": 0.37890625,
+              "convergence_warning": true,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.2010509433247861,
+              "official_class_count": 30,
+              "official_f1_macro": 0.2010509433247861
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 95,
+          "components": 40,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": 0.0078125,
+            "fixed_f1_macro": -0.053034167913169755,
+            "official_f1_macro": -0.053034167913169755
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.38671875,
+              "convergence_warning": false,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.2290593145405514,
+              "official_class_count": 30,
+              "official_f1_macro": 0.2290593145405514
+            },
+            "training_cells": {
+              "accuracy": 0.328125,
+              "convergence_warning": false,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.17537584513156282,
+              "official_class_count": 29,
+              "official_f1_macro": 0.18142328806713395
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 82,
+          "components": 40,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": -0.05859375,
+            "fixed_f1_macro": -0.05368346940898858,
+            "official_f1_macro": -0.04763602647341744
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.390625,
+              "convergence_warning": true,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.25072641371470905,
+              "official_class_count": 30,
+              "official_f1_macro": 0.25072641371470905
+            },
+            "training_cells": {
+              "accuracy": 0.40234375,
+              "convergence_warning": false,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.24517606402461092,
+              "official_class_count": 30,
+              "official_f1_macro": 0.24517606402461092
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 86,
+          "components": 50,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": 0.01171875,
+            "fixed_f1_macro": -0.0055503496900981275,
+            "official_f1_macro": -0.0055503496900981275
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.390625,
+              "convergence_warning": false,
+              "fixed_class_count": 29,
+              "fixed_f1_macro": 0.22327997774984962,
+              "official_class_count": 29,
+              "official_f1_macro": 0.22327997774984962
+            },
+            "training_cells": {
+              "accuracy": 0.359375,
+              "convergence_warning": false,
+              "fixed_class_count": 29,
+              "fixed_f1_macro": 0.1953412935360013,
+              "official_class_count": 29,
+              "official_f1_macro": 0.1953412935360013
+            }
+          },
+          "batch": "A29",
+          "changed_predictions": 84,
+          "components": 50,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 256,
+          "training_minus_all": {
+            "accuracy": -0.03125,
+            "fixed_f1_macro": -0.02793868421384832,
+            "official_f1_macro": -0.02793868421384832
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.4143646408839779,
+              "convergence_warning": true,
+              "fixed_class_count": 31,
+              "fixed_f1_macro": 0.2232897523290013,
+              "official_class_count": 30,
+              "official_f1_macro": 0.23073274407330135
+            },
+            "training_cells": {
+              "accuracy": 0.3425414364640884,
+              "convergence_warning": true,
+              "fixed_class_count": 31,
+              "fixed_f1_macro": 0.18474379257860732,
+              "official_class_count": 29,
+              "official_f1_macro": 0.19748474379092507
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 57,
+          "components": 10,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": -0.07182320441988949,
+            "fixed_f1_macro": -0.03854595975039399,
+            "official_f1_macro": -0.03324800028237629
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.3314917127071823,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.1989853530971952,
+              "official_class_count": 28,
+              "official_f1_macro": 0.1989853530971952
+            },
+            "training_cells": {
+              "accuracy": 0.32044198895027626,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.16489296934949108,
+              "official_class_count": 28,
+              "official_f1_macro": 0.16489296934949108
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 71,
+          "components": 10,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": -0.011049723756906049,
+            "fixed_f1_macro": -0.034092383747704125,
+            "official_f1_macro": -0.034092383747704125
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.39226519337016574,
+              "convergence_warning": true,
+              "fixed_class_count": 29,
+              "fixed_f1_macro": 0.2436358409388928,
+              "official_class_count": 29,
+              "official_f1_macro": 0.2436358409388928
+            },
+            "training_cells": {
+              "accuracy": 0.36464088397790057,
+              "convergence_warning": true,
+              "fixed_class_count": 29,
+              "fixed_f1_macro": 0.20574092423003493,
+              "official_class_count": 28,
+              "official_f1_macro": 0.2130888143811076
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 70,
+          "components": 20,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": -0.02762430939226518,
+            "fixed_f1_macro": -0.03789491670885786,
+            "official_f1_macro": -0.030547026557785184
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.35359116022099446,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.24001933523992347,
+              "official_class_count": 28,
+              "official_f1_macro": 0.24001933523992347
+            },
+            "training_cells": {
+              "accuracy": 0.34806629834254144,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.18503545556978773,
+              "official_class_count": 28,
+              "official_f1_macro": 0.18503545556978773
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 68,
+          "components": 20,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": -0.0055248618784530246,
+            "fixed_f1_macro": -0.05498387967013574,
+            "official_f1_macro": -0.05498387967013574
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.39779005524861877,
+              "convergence_warning": true,
+              "fixed_class_count": 29,
+              "fixed_f1_macro": 0.22658399548235864,
+              "official_class_count": 29,
+              "official_f1_macro": 0.22658399548235864
+            },
+            "training_cells": {
+              "accuracy": 0.3867403314917127,
+              "convergence_warning": true,
+              "fixed_class_count": 29,
+              "fixed_f1_macro": 0.2284011822624493,
+              "official_class_count": 28,
+              "official_f1_macro": 0.23655836734325106
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 70,
+          "components": 30,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": -0.011049723756906049,
+            "fixed_f1_macro": 0.0018171867800906571,
+            "official_f1_macro": 0.009974371860892423
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.34806629834254144,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.20400446695099195,
+              "official_class_count": 28,
+              "official_f1_macro": 0.20400446695099195
+            },
+            "training_cells": {
+              "accuracy": 0.30939226519337015,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.1450564786091102,
+              "official_class_count": 28,
+              "official_f1_macro": 0.1450564786091102
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 66,
+          "components": 30,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": -0.03867403314917128,
+            "fixed_f1_macro": -0.05894798834188175,
+            "official_f1_macro": -0.05894798834188175
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.3867403314917127,
+              "convergence_warning": true,
+              "fixed_class_count": 29,
+              "fixed_f1_macro": 0.27998161554286716,
+              "official_class_count": 29,
+              "official_f1_macro": 0.27998161554286716
+            },
+            "training_cells": {
+              "accuracy": 0.3425414364640884,
+              "convergence_warning": true,
+              "fixed_class_count": 29,
+              "fixed_f1_macro": 0.2007237884056152,
+              "official_class_count": 28,
+              "official_f1_macro": 0.20789249513438718
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 82,
+          "components": 40,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": -0.04419889502762431,
+            "fixed_f1_macro": -0.07925782713725196,
+            "official_f1_macro": -0.07208912040847998
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.3370165745856354,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.18627774135740935,
+              "official_class_count": 28,
+              "official_f1_macro": 0.18627774135740935
+            },
+            "training_cells": {
+              "accuracy": 0.292817679558011,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.12149586687737184,
+              "official_class_count": 28,
+              "official_f1_macro": 0.12149586687737184
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 77,
+          "components": 40,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": -0.04419889502762436,
+            "fixed_f1_macro": -0.06478187448003751,
+            "official_f1_macro": -0.06478187448003751
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.430939226519337,
+              "convergence_warning": true,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.33885745815311763,
+              "official_class_count": 28,
+              "official_f1_macro": 0.33885745815311763
+            },
+            "training_cells": {
+              "accuracy": 0.36464088397790057,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.20137202693256565,
+              "official_class_count": 28,
+              "official_f1_macro": 0.20137202693256565
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 81,
+          "components": 50,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": -0.06629834254143646,
+            "fixed_f1_macro": -0.13748543122055198,
+            "official_f1_macro": -0.13748543122055198
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.3149171270718232,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.21248934597148883,
+              "official_class_count": 28,
+              "official_f1_macro": 0.21248934597148883
+            },
+            "training_cells": {
+              "accuracy": 0.2983425414364641,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.14789030186197674,
+              "official_class_count": 28,
+              "official_f1_macro": 0.14789030186197674
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 64,
+          "components": 50,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": -0.016574585635359074,
+            "fixed_f1_macro": -0.06459904410951209,
+            "official_f1_macro": -0.06459904410951209
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.3756906077348066,
+              "convergence_warning": true,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.20802383690049725,
+              "official_class_count": 29,
+              "official_f1_macro": 0.2151970726556868
+            },
+            "training_cells": {
+              "accuracy": 0.3149171270718232,
+              "convergence_warning": true,
+              "fixed_class_count": 30,
+              "fixed_f1_macro": 0.18959192223898105,
+              "official_class_count": 29,
+              "official_f1_macro": 0.1961295747299804
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 77,
+          "components": 10,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": -0.06077348066298344,
+            "fixed_f1_macro": -0.018431914661516197,
+            "official_f1_macro": -0.01906749792570639
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.3149171270718232,
+              "convergence_warning": false,
+              "fixed_class_count": 29,
+              "fixed_f1_macro": 0.17158411070682875,
+              "official_class_count": 29,
+              "official_f1_macro": 0.17158411070682875
+            },
+            "training_cells": {
+              "accuracy": 0.3370165745856354,
+              "convergence_warning": false,
+              "fixed_class_count": 29,
+              "fixed_f1_macro": 0.17331954725463852,
+              "official_class_count": 28,
+              "official_f1_macro": 0.17950953108516135
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 76,
+          "components": 10,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": 0.02209944751381221,
+            "fixed_f1_macro": 0.0017354365478097766,
+            "official_f1_macro": 0.007925420378332604
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.34806629834254144,
+              "convergence_warning": true,
+              "fixed_class_count": 29,
+              "fixed_f1_macro": 0.23024137214740684,
+              "official_class_count": 29,
+              "official_f1_macro": 0.23024137214740684
+            },
+            "training_cells": {
+              "accuracy": 0.34806629834254144,
+              "convergence_warning": true,
+              "fixed_class_count": 29,
+              "fixed_f1_macro": 0.1814273454739986,
+              "official_class_count": 28,
+              "official_f1_macro": 0.18790689352664142
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 70,
+          "components": 20,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": 0.0,
+            "fixed_f1_macro": -0.04881402667340823,
+            "official_f1_macro": -0.04233447862076542
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.2983425414364641,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.1666098884225723,
+              "official_class_count": 28,
+              "official_f1_macro": 0.1666098884225723
+            },
+            "training_cells": {
+              "accuracy": 0.2983425414364641,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.16559463085448248,
+              "official_class_count": 28,
+              "official_f1_macro": 0.16559463085448248
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 73,
+          "components": 20,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": 0.0,
+            "fixed_f1_macro": -0.0010152575680898168,
+            "official_f1_macro": -0.0010152575680898168
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.40331491712707185,
+              "convergence_warning": true,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.25004056834116434,
+              "official_class_count": 28,
+              "official_f1_macro": 0.25004056834116434
+            },
+            "training_cells": {
+              "accuracy": 0.3149171270718232,
+              "convergence_warning": true,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.17376339424658752,
+              "official_class_count": 28,
+              "official_f1_macro": 0.17376339424658752
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 70,
+          "components": 30,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": -0.08839779005524867,
+            "fixed_f1_macro": -0.07627717409457682,
+            "official_f1_macro": -0.07627717409457682
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.281767955801105,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.16696474473730114,
+              "official_class_count": 28,
+              "official_f1_macro": 0.16696474473730114
+            },
+            "training_cells": {
+              "accuracy": 0.27624309392265195,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.15619902506457128,
+              "official_class_count": 28,
+              "official_f1_macro": 0.15619902506457128
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 66,
+          "components": 30,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": -0.0055248618784530246,
+            "fixed_f1_macro": -0.010765719672729851,
+            "official_f1_macro": -0.010765719672729851
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.39226519337016574,
+              "convergence_warning": true,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.2471070686786607,
+              "official_class_count": 28,
+              "official_f1_macro": 0.2471070686786607
+            },
+            "training_cells": {
+              "accuracy": 0.32044198895027626,
+              "convergence_warning": true,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.20391690588559658,
+              "official_class_count": 28,
+              "official_f1_macro": 0.20391690588559658
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 80,
+          "components": 40,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": -0.07182320441988949,
+            "fixed_f1_macro": -0.04319016279306412,
+            "official_f1_macro": -0.04319016279306412
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.30939226519337015,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.22656143035492737,
+              "official_class_count": 28,
+              "official_f1_macro": 0.22656143035492737
+            },
+            "training_cells": {
+              "accuracy": 0.287292817679558,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.1325772346356901,
+              "official_class_count": 28,
+              "official_f1_macro": 0.1325772346356901
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 72,
+          "components": 40,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": -0.022099447513812154,
+            "fixed_f1_macro": -0.09398419571923727,
+            "official_f1_macro": -0.09398419571923727
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.35359116022099446,
+              "convergence_warning": true,
+              "fixed_class_count": 29,
+              "fixed_f1_macro": 0.23462108104101623,
+              "official_class_count": 29,
+              "official_f1_macro": 0.23462108104101623
+            },
+            "training_cells": {
+              "accuracy": 0.3867403314917127,
+              "convergence_warning": false,
+              "fixed_class_count": 29,
+              "fixed_f1_macro": 0.23917711826805332,
+              "official_class_count": 28,
+              "official_f1_macro": 0.24771915820619808
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 76,
+          "components": 50,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": 0.03314917127071826,
+            "fixed_f1_macro": 0.004556037227037096,
+            "official_f1_macro": 0.013098077165181854
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.30939226519337015,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.20310001105476239,
+              "official_class_count": 28,
+              "official_f1_macro": 0.20310001105476239
+            },
+            "training_cells": {
+              "accuracy": 0.27624309392265195,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.14975827312783835,
+              "official_class_count": 28,
+              "official_f1_macro": 0.14975827312783835
+            }
+          },
+          "batch": "A31",
+          "changed_predictions": 68,
+          "components": 50,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 181,
+          "training_minus_all": {
+            "accuracy": -0.0331491712707182,
+            "fixed_f1_macro": -0.05334173792692404,
+            "official_f1_macro": -0.05334173792692404
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.49079754601226994,
+              "convergence_warning": true,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.300221589110478,
+              "official_class_count": 27,
+              "official_f1_macro": 0.300221589110478
+            },
+            "training_cells": {
+              "accuracy": 0.5153374233128835,
+              "convergence_warning": true,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.2922082033193144,
+              "official_class_count": 27,
+              "official_f1_macro": 0.2922082033193144
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 56,
+          "components": 10,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": 0.024539877300613522,
+            "fixed_f1_macro": -0.008013385791163619,
+            "official_f1_macro": -0.008013385791163619
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.4723926380368098,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.2626958929792234,
+              "official_class_count": 27,
+              "official_f1_macro": 0.2724253704969724
+            },
+            "training_cells": {
+              "accuracy": 0.44785276073619634,
+              "convergence_warning": false,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.20756599290433878,
+              "official_class_count": 28,
+              "official_f1_macro": 0.20756599290433878
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 57,
+          "components": 10,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": -0.024539877300613466,
+            "fixed_f1_macro": -0.055129900074884636,
+            "official_f1_macro": -0.06485937759263363
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.39263803680981596,
+              "convergence_warning": true,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.27367651714056945,
+              "official_class_count": 26,
+              "official_f1_macro": 0.28420253703059134
+            },
+            "training_cells": {
+              "accuracy": 0.5214723926380368,
+              "convergence_warning": true,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.28496088320535057,
+              "official_class_count": 27,
+              "official_f1_macro": 0.28496088320535057
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 76,
+          "components": 20,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": 0.12883435582822084,
+            "fixed_f1_macro": 0.011284366064781115,
+            "official_f1_macro": 0.0007583461747592279
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.43558282208588955,
+              "convergence_warning": false,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.2844276047688526,
+              "official_class_count": 27,
+              "official_f1_macro": 0.2844276047688526
+            },
+            "training_cells": {
+              "accuracy": 0.4723926380368098,
+              "convergence_warning": false,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.24513579885002018,
+              "official_class_count": 27,
+              "official_f1_macro": 0.24513579885002018
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 73,
+          "components": 20,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": 0.036809815950920255,
+            "fixed_f1_macro": -0.03929180591883241,
+            "official_f1_macro": -0.03929180591883241
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.3803680981595092,
+              "convergence_warning": true,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.24546239951919466,
+              "official_class_count": 27,
+              "official_f1_macro": 0.24546239951919466
+            },
+            "training_cells": {
+              "accuracy": 0.43558282208588955,
+              "convergence_warning": true,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.23029381362714696,
+              "official_class_count": 27,
+              "official_f1_macro": 0.23029381362714696
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 71,
+          "components": 30,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": 0.05521472392638033,
+            "fixed_f1_macro": -0.015168585892047698,
+            "official_f1_macro": -0.015168585892047698
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.48466257668711654,
+              "convergence_warning": false,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.2930485358263136,
+              "official_class_count": 27,
+              "official_f1_macro": 0.2930485358263136
+            },
+            "training_cells": {
+              "accuracy": 0.39263803680981596,
+              "convergence_warning": false,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.1651957640519732,
+              "official_class_count": 27,
+              "official_f1_macro": 0.1651957640519732
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 57,
+          "components": 30,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": -0.09202453987730058,
+            "fixed_f1_macro": -0.12785277177434043,
+            "official_f1_macro": -0.12785277177434043
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.4171779141104294,
+              "convergence_warning": true,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.2551456840785608,
+              "official_class_count": 27,
+              "official_f1_macro": 0.2551456840785608
+            },
+            "training_cells": {
+              "accuracy": 0.4601226993865031,
+              "convergence_warning": true,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.23555672941015732,
+              "official_class_count": 27,
+              "official_f1_macro": 0.23555672941015732
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 52,
+          "components": 40,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": 0.04294478527607365,
+            "fixed_f1_macro": -0.01958895466840349,
+            "official_f1_macro": -0.01958895466840349
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.4662576687116564,
+              "convergence_warning": false,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.2483674509597718,
+              "official_class_count": 27,
+              "official_f1_macro": 0.2483674509597718
+            },
+            "training_cells": {
+              "accuracy": 0.4539877300613497,
+              "convergence_warning": false,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.20737325360797937,
+              "official_class_count": 27,
+              "official_f1_macro": 0.20737325360797937
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 63,
+          "components": 40,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": -0.012269938650306733,
+            "fixed_f1_macro": -0.04099419735179244,
+            "official_f1_macro": -0.04099419735179244
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.4662576687116564,
+              "convergence_warning": true,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.2714320483833312,
+              "official_class_count": 27,
+              "official_f1_macro": 0.2714320483833312
+            },
+            "training_cells": {
+              "accuracy": 0.4723926380368098,
+              "convergence_warning": true,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.2256579839913173,
+              "official_class_count": 27,
+              "official_f1_macro": 0.2256579839913173
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 50,
+          "components": 50,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": 0.006134969325153394,
+            "fixed_f1_macro": -0.04577406439201387,
+            "official_f1_macro": -0.04577406439201387
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.49693251533742333,
+              "convergence_warning": false,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.2699924218442737,
+              "official_class_count": 27,
+              "official_f1_macro": 0.2699924218442737
+            },
+            "training_cells": {
+              "accuracy": 0.4294478527607362,
+              "convergence_warning": false,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.1485765501988856,
+              "official_class_count": 27,
+              "official_f1_macro": 0.1485765501988856
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 64,
+          "components": 50,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": -0.06748466257668712,
+            "fixed_f1_macro": -0.12141587164538808,
+            "official_f1_macro": -0.12141587164538808
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.4785276073619632,
+              "convergence_warning": true,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.28137099079128064,
+              "official_class_count": 27,
+              "official_f1_macro": 0.28137099079128064
+            },
+            "training_cells": {
+              "accuracy": 0.49079754601226994,
+              "convergence_warning": true,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.2618694291533798,
+              "official_class_count": 27,
+              "official_f1_macro": 0.2618694291533798
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 55,
+          "components": 10,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": 0.012269938650306733,
+            "fixed_f1_macro": -0.019501561637900844,
+            "official_f1_macro": -0.019501561637900844
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.48466257668711654,
+              "convergence_warning": false,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.2701924001924002,
+              "official_class_count": 27,
+              "official_f1_macro": 0.2701924001924002
+            },
+            "training_cells": {
+              "accuracy": 0.4233128834355828,
+              "convergence_warning": false,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.22703511346372285,
+              "official_class_count": 27,
+              "official_f1_macro": 0.22703511346372285
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 59,
+          "components": 10,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": -0.06134969325153372,
+            "fixed_f1_macro": -0.04315728672867736,
+            "official_f1_macro": -0.04315728672867736
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.3558282208588957,
+              "convergence_warning": true,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.19304557249122115,
+              "official_class_count": 27,
+              "official_f1_macro": 0.19304557249122115
+            },
+            "training_cells": {
+              "accuracy": 0.5276073619631901,
+              "convergence_warning": true,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.31251703803537645,
+              "official_class_count": 27,
+              "official_f1_macro": 0.31251703803537645
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 69,
+          "components": 20,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": 0.17177914110429443,
+            "fixed_f1_macro": 0.1194714655441553,
+            "official_f1_macro": 0.1194714655441553
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.39263803680981596,
+              "convergence_warning": false,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.243680715348209,
+              "official_class_count": 26,
+              "official_f1_macro": 0.25305305055390936
+            },
+            "training_cells": {
+              "accuracy": 0.44171779141104295,
+              "convergence_warning": false,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.1996851138350469,
+              "official_class_count": 27,
+              "official_f1_macro": 0.1996851138350469
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 63,
+          "components": 20,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": 0.04907975460122699,
+            "fixed_f1_macro": -0.04399560151316212,
+            "official_f1_macro": -0.053367936718862474
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.38650306748466257,
+              "convergence_warning": true,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.22596986483098983,
+              "official_class_count": 27,
+              "official_f1_macro": 0.22596986483098983
+            },
+            "training_cells": {
+              "accuracy": 0.48466257668711654,
+              "convergence_warning": true,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.2269204721370099,
+              "official_class_count": 27,
+              "official_f1_macro": 0.2269204721370099
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 87,
+          "components": 30,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": 0.09815950920245398,
+            "fixed_f1_macro": 0.0009506073060200626,
+            "official_f1_macro": 0.0009506073060200626
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.43558282208588955,
+              "convergence_warning": false,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.23678969534032915,
+              "official_class_count": 27,
+              "official_f1_macro": 0.23678969534032915
+            },
+            "training_cells": {
+              "accuracy": 0.4723926380368098,
+              "convergence_warning": false,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.19944394440611088,
+              "official_class_count": 27,
+              "official_f1_macro": 0.19944394440611088
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 62,
+          "components": 30,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": 0.036809815950920255,
+            "fixed_f1_macro": -0.03734575093421827,
+            "official_f1_macro": -0.03734575093421827
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.44785276073619634,
+              "convergence_warning": true,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.24409617429354272,
+              "official_class_count": 26,
+              "official_f1_macro": 0.2628728030853537
+            },
+            "training_cells": {
+              "accuracy": 0.4785276073619632,
+              "convergence_warning": true,
+              "fixed_class_count": 28,
+              "fixed_f1_macro": 0.231465934858792,
+              "official_class_count": 28,
+              "official_f1_macro": 0.231465934858792
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 59,
+          "components": 40,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": 0.03067484662576686,
+            "fixed_f1_macro": -0.012630239434750723,
+            "official_f1_macro": -0.03140686822656172
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.4785276073619632,
+              "convergence_warning": false,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.23849492687911197,
+              "official_class_count": 26,
+              "official_f1_macro": 0.24766780868215474
+            },
+            "training_cells": {
+              "accuracy": 0.4601226993865031,
+              "convergence_warning": false,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.2301649703611488,
+              "official_class_count": 27,
+              "official_f1_macro": 0.2301649703611488
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 55,
+          "components": 40,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": -0.018404907975460127,
+            "fixed_f1_macro": -0.008329956517963172,
+            "official_f1_macro": -0.017502838321005937
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.4662576687116564,
+              "convergence_warning": true,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.2582509397324212,
+              "official_class_count": 27,
+              "official_f1_macro": 0.2582509397324212
+            },
+            "training_cells": {
+              "accuracy": 0.4723926380368098,
+              "convergence_warning": true,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.2451128663409365,
+              "official_class_count": 27,
+              "official_f1_macro": 0.2451128663409365
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 57,
+          "components": 50,
+          "dataset": "human_immune",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": 0.006134969325153394,
+            "fixed_f1_macro": -0.013138073391484678,
+            "official_f1_macro": -0.013138073391484678
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.4294478527607362,
+              "convergence_warning": false,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.18773123738526332,
+              "official_class_count": 27,
+              "official_f1_macro": 0.18773123738526332
+            },
+            "training_cells": {
+              "accuracy": 0.43558282208588955,
+              "convergence_warning": false,
+              "fixed_class_count": 27,
+              "fixed_f1_macro": 0.22633298726373863,
+              "official_class_count": 27,
+              "official_f1_macro": 0.22633298726373863
+            }
+          },
+          "batch": "A35",
+          "changed_predictions": 50,
+          "components": 50,
+          "dataset": "human_immune",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 163,
+          "training_minus_all": {
+            "accuracy": 0.006134969325153339,
+            "fixed_f1_macro": 0.03860174987847531,
+            "official_f1_macro": 0.03860174987847531
+          }
+        }
+      ],
+      "pca_component_boundaries": [
+        {
+          "absolute_gap": 357.4467122064716,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 10,
+          "excluded_eigenvalue": 4067.3296057996204,
+          "panel": "all_prepared",
+          "relative_gap": 0.08078300156143157,
+          "smallest_included_eigenvalue": 4424.776318006092
+        },
+        {
+          "absolute_gap": 28.801887956370592,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 20,
+          "excluded_eigenvalue": 3576.4339818148173,
+          "panel": "all_prepared",
+          "relative_gap": 0.007988905302386929,
+          "smallest_included_eigenvalue": 3605.235869771188
+        },
+        {
+          "absolute_gap": 30.94176413976311,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 30,
+          "excluded_eigenvalue": 3232.082856283237,
+          "panel": "all_prepared",
+          "relative_gap": 0.009482540813851411,
+          "smallest_included_eigenvalue": 3263.024620423
+        },
+        {
+          "absolute_gap": 15.63762202739963,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 40,
+          "excluded_eigenvalue": 2939.7431248762878,
+          "panel": "all_prepared",
+          "relative_gap": 0.005291237700517253,
+          "smallest_included_eigenvalue": 2955.3807469036874
+        },
+        {
+          "absolute_gap": 10.90993918428694,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 50,
+          "excluded_eigenvalue": 2762.041421580836,
+          "panel": "all_prepared",
+          "relative_gap": 0.003934414190834069,
+          "smallest_included_eigenvalue": 2772.951360765123
+        },
+        {
+          "absolute_gap": 117.57614415791977,
+          "arm": "training_cells",
+          "batch": "A29",
+          "components": 10,
+          "excluded_eigenvalue": 3015.766720619015,
+          "panel": "all_prepared",
+          "relative_gap": 0.03752418718029127,
+          "smallest_included_eigenvalue": 3133.3428647769347
+        },
+        {
+          "absolute_gap": 27.044136332200196,
+          "arm": "training_cells",
+          "batch": "A29",
+          "components": 20,
+          "excluded_eigenvalue": 2631.7396490053184,
+          "panel": "all_prepared",
+          "relative_gap": 0.010171619249877096,
+          "smallest_included_eigenvalue": 2658.7837853375186
+        },
+        {
+          "absolute_gap": 60.03892076973807,
+          "arm": "training_cells",
+          "batch": "A29",
+          "components": 30,
+          "excluded_eigenvalue": 2346.9972337360086,
+          "panel": "all_prepared",
+          "relative_gap": 0.024943090554477472,
+          "smallest_included_eigenvalue": 2407.0361545057467
+        },
+        {
+          "absolute_gap": 8.414374879968818,
+          "arm": "training_cells",
+          "batch": "A29",
+          "components": 40,
+          "excluded_eigenvalue": 2135.2973499735863,
+          "panel": "all_prepared",
+          "relative_gap": 0.003925142910968421,
+          "smallest_included_eigenvalue": 2143.711724853555
+        },
+        {
+          "absolute_gap": 7.237198154290127,
+          "arm": "training_cells",
+          "batch": "A29",
+          "components": 50,
+          "excluded_eigenvalue": 1960.1612661679767,
+          "panel": "all_prepared",
+          "relative_gap": 0.003678562469948461,
+          "smallest_included_eigenvalue": 1967.3984643222668
+        },
+        {
+          "absolute_gap": 170.49883503548153,
+          "arm": "training_cells",
+          "batch": "A31",
+          "components": 10,
+          "excluded_eigenvalue": 3242.9574216539336,
+          "panel": "all_prepared",
+          "relative_gap": 0.0499490317772058,
+          "smallest_included_eigenvalue": 3413.456256689415
+        },
+        {
+          "absolute_gap": 64.27134822051403,
+          "arm": "training_cells",
+          "batch": "A31",
+          "components": 20,
+          "excluded_eigenvalue": 2783.6695957681422,
+          "panel": "all_prepared",
+          "relative_gap": 0.022567654837146803,
+          "smallest_included_eigenvalue": 2847.9409439886563
+        },
+        {
+          "absolute_gap": 20.345404312847222,
+          "arm": "training_cells",
+          "batch": "A31",
+          "components": 30,
+          "excluded_eigenvalue": 2537.4753919779596,
+          "panel": "all_prepared",
+          "relative_gap": 0.007954194579366494,
+          "smallest_included_eigenvalue": 2557.820796290807
+        },
+        {
+          "absolute_gap": 17.72435819556813,
+          "arm": "training_cells",
+          "batch": "A31",
+          "components": 40,
+          "excluded_eigenvalue": 2344.2833658726668,
+          "panel": "all_prepared",
+          "relative_gap": 0.007503937440577184,
+          "smallest_included_eigenvalue": 2362.007724068235
+        },
+        {
+          "absolute_gap": 20.84469248034793,
+          "arm": "training_cells",
+          "batch": "A31",
+          "components": 50,
+          "excluded_eigenvalue": 2143.9681913483028,
+          "panel": "all_prepared",
+          "relative_gap": 0.00962886567982835,
+          "smallest_included_eigenvalue": 2164.8128838286507
+        },
+        {
+          "absolute_gap": 140.75185483654013,
+          "arm": "training_cells",
+          "batch": "A35",
+          "components": 10,
+          "excluded_eigenvalue": 3392.297157622417,
+          "panel": "all_prepared",
+          "relative_gap": 0.03983863635635743,
+          "smallest_included_eigenvalue": 3533.0490124589573
+        },
+        {
+          "absolute_gap": 16.245734458133484,
+          "arm": "training_cells",
+          "batch": "A35",
+          "components": 20,
+          "excluded_eigenvalue": 2889.669610528942,
+          "panel": "all_prepared",
+          "relative_gap": 0.0055905738913415385,
+          "smallest_included_eigenvalue": 2905.9153449870755
+        },
+        {
+          "absolute_gap": 23.068061876084357,
+          "arm": "training_cells",
+          "batch": "A35",
+          "components": 30,
+          "excluded_eigenvalue": 2619.843578707854,
+          "panel": "all_prepared",
+          "relative_gap": 0.008728275861310137,
+          "smallest_included_eigenvalue": 2642.911640583938
+        },
+        {
+          "absolute_gap": 2.8456741073127887,
+          "arm": "training_cells",
+          "batch": "A35",
+          "components": 40,
+          "excluded_eigenvalue": 2378.581200357503,
+          "panel": "all_prepared",
+          "relative_gap": 0.0011949449877407235,
+          "smallest_included_eigenvalue": 2381.4268744648157
+        },
+        {
+          "absolute_gap": 19.21770085859407,
+          "arm": "training_cells",
+          "batch": "A35",
+          "components": 50,
+          "excluded_eigenvalue": 2187.383528193505,
+          "panel": "all_prepared",
+          "relative_gap": 0.00870918614816938,
+          "smallest_included_eigenvalue": 2206.601229052099
+        },
+        {
+          "absolute_gap": 200.7280994072662,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 10,
+          "excluded_eigenvalue": 3409.0519904552984,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.05560673902850091,
+          "smallest_included_eigenvalue": 3609.7800898625646
+        },
+        {
+          "absolute_gap": 40.40737607033998,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 20,
+          "excluded_eigenvalue": 2902.884684226599,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.013728632851428075,
+          "smallest_included_eigenvalue": 2943.292060296939
+        },
+        {
+          "absolute_gap": 35.289068317742476,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 30,
+          "excluded_eigenvalue": 2587.648357378097,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.013454025998496946,
+          "smallest_included_eigenvalue": 2622.9374256958395
+        },
+        {
+          "absolute_gap": 23.279585756035885,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 40,
+          "excluded_eigenvalue": 2328.4266453697537,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.009899019464217548,
+          "smallest_included_eigenvalue": 2351.7062311257896
+        },
+        {
+          "absolute_gap": 28.964921630838944,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 50,
+          "excluded_eigenvalue": 2115.155680208432,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.013508998330594015,
+          "smallest_included_eigenvalue": 2144.120601839271
+        },
+        {
+          "absolute_gap": 33.43247623390016,
+          "arm": "training_cells",
+          "batch": "A29",
+          "components": 10,
+          "excluded_eigenvalue": 2470.556505455173,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.013351686640149744,
+          "smallest_included_eigenvalue": 2503.988981689073
+        },
+        {
+          "absolute_gap": 48.270677832188994,
+          "arm": "training_cells",
+          "batch": "A29",
+          "components": 20,
+          "excluded_eigenvalue": 2065.163414361331,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.022839925792097523,
+          "smallest_included_eigenvalue": 2113.43409219352
+        },
+        {
+          "absolute_gap": 20.07125205118723,
+          "arm": "training_cells",
+          "batch": "A29",
+          "components": 30,
+          "excluded_eigenvalue": 1832.169213565673,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.01083620211509784,
+          "smallest_included_eigenvalue": 1852.2404656168603
+        },
+        {
+          "absolute_gap": 21.154176035995988,
+          "arm": "training_cells",
+          "batch": "A29",
+          "components": 40,
+          "excluded_eigenvalue": 1614.57551459442,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.012932562242507864,
+          "smallest_included_eigenvalue": 1635.729690630416
+        },
+        {
+          "absolute_gap": 20.840779695299716,
+          "arm": "training_cells",
+          "batch": "A29",
+          "components": 50,
+          "excluded_eigenvalue": 1460.736845044984,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.014066613417540674,
+          "smallest_included_eigenvalue": 1481.5776247402837
+        },
+        {
+          "absolute_gap": 14.596099336079533,
+          "arm": "training_cells",
+          "batch": "A31",
+          "components": 10,
+          "excluded_eigenvalue": 2686.0188826045237,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.005404731675446418,
+          "smallest_included_eigenvalue": 2700.6149819406032
+        },
+        {
+          "absolute_gap": 69.26846068173563,
+          "arm": "training_cells",
+          "batch": "A31",
+          "components": 20,
+          "excluded_eigenvalue": 2235.269749302067,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.030057414705318548,
+          "smallest_included_eigenvalue": 2304.5382099838025
+        },
+        {
+          "absolute_gap": 23.284342532179835,
+          "arm": "training_cells",
+          "batch": "A31",
+          "components": 30,
+          "excluded_eigenvalue": 1991.0454805331094,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.01155934954919502,
+          "smallest_included_eigenvalue": 2014.3298230652892
+        },
+        {
+          "absolute_gap": 6.850733763372546,
+          "arm": "training_cells",
+          "batch": "A31",
+          "components": 40,
+          "excluded_eigenvalue": 1785.708331752756,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.0038217618014165827,
+          "smallest_included_eigenvalue": 1792.5590655161286
+        },
+        {
+          "absolute_gap": 12.185031717847323,
+          "arm": "training_cells",
+          "batch": "A31",
+          "components": 50,
+          "excluded_eigenvalue": 1613.6600183510066,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.007494583642722467,
+          "smallest_included_eigenvalue": 1625.8450500688539
+        },
+        {
+          "absolute_gap": 34.5214554165791,
+          "arm": "training_cells",
+          "batch": "A35",
+          "components": 10,
+          "excluded_eigenvalue": 2879.6817620857887,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.011845932778210945,
+          "smallest_included_eigenvalue": 2914.203217502368
+        },
+        {
+          "absolute_gap": 56.63399326572062,
+          "arm": "training_cells",
+          "batch": "A35",
+          "components": 20,
+          "excluded_eigenvalue": 2339.429983060359,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.023636260895069403,
+          "smallest_included_eigenvalue": 2396.0639763260797
+        },
+        {
+          "absolute_gap": 23.092128220108634,
+          "arm": "training_cells",
+          "batch": "A35",
+          "components": 30,
+          "excluded_eigenvalue": 2014.2386424247127,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.011334501276294918,
+          "smallest_included_eigenvalue": 2037.3307706448213
+        },
+        {
+          "absolute_gap": 39.435088228300856,
+          "arm": "training_cells",
+          "batch": "A35",
+          "components": 40,
+          "excluded_eigenvalue": 1818.9056307841204,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.02122059094161046,
+          "smallest_included_eigenvalue": 1858.3407190124212
+        },
+        {
+          "absolute_gap": 19.149426440941852,
+          "arm": "training_cells",
+          "batch": "A35",
+          "components": 50,
+          "excluded_eigenvalue": 1658.5766489574564,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.011413917159506844,
+          "smallest_included_eigenvalue": 1677.7260753983983
+        }
+      ]
+    },
+    "mouse_pancreatic_islet": {
+      "direction_robustness": {
+        "knn": {
+          "all_prepared": {
+            "accuracy": {
+              "anchor_sign": -1,
+              "direction_invariant": true,
+              "lower_counts_matching_anchor": 4,
+              "signs": {
+                "10": -1,
+                "20": -1,
+                "30": -1,
+                "40": -1,
+                "50": -1
+              }
+            },
+            "fixed_f1_macro": {
+              "anchor_sign": -1,
+              "direction_invariant": true,
+              "lower_counts_matching_anchor": 4,
+              "signs": {
+                "10": -1,
+                "20": -1,
+                "30": -1,
+                "40": -1,
+                "50": -1
+              }
+            }
+          },
+          "frozen_hvg": {
+            "accuracy": {
+              "anchor_sign": -1,
+              "direction_invariant": true,
+              "lower_counts_matching_anchor": 4,
+              "signs": {
+                "10": -1,
+                "20": -1,
+                "30": -1,
+                "40": -1,
+                "50": -1
+              }
+            },
+            "fixed_f1_macro": {
+              "anchor_sign": -1,
+              "direction_invariant": true,
+              "lower_counts_matching_anchor": 4,
+              "signs": {
+                "10": -1,
+                "20": -1,
+                "30": -1,
+                "40": -1,
+                "50": -1
+              }
+            }
+          }
+        },
+        "logistic_regression": {
+          "all_prepared": {
+            "accuracy": {
+              "anchor_sign": 1,
+              "direction_invariant": true,
+              "lower_counts_matching_anchor": 4,
+              "signs": {
+                "10": 1,
+                "20": 1,
+                "30": 1,
+                "40": 1,
+                "50": 1
+              }
+            },
+            "fixed_f1_macro": {
+              "anchor_sign": 1,
+              "direction_invariant": false,
+              "lower_counts_matching_anchor": 3,
+              "signs": {
+                "10": -1,
+                "20": 1,
+                "30": 1,
+                "40": 1,
+                "50": 1
+              }
+            }
+          },
+          "frozen_hvg": {
+            "accuracy": {
+              "anchor_sign": 1,
+              "direction_invariant": true,
+              "lower_counts_matching_anchor": 4,
+              "signs": {
+                "10": 1,
+                "20": 1,
+                "30": 1,
+                "40": 1,
+                "50": 1
+              }
+            },
+            "fixed_f1_macro": {
+              "anchor_sign": 1,
+              "direction_invariant": false,
+              "lower_counts_matching_anchor": 3,
+              "signs": {
+                "10": -1,
+                "20": 1,
+                "30": 1,
+                "40": 1,
+                "50": 1
+              }
+            }
+          }
+        }
+      },
+      "equal_batch_means": {
+        "knn": {
+          "all_prepared": {
+            "10": {
+              "accuracy": -0.01931141768033151,
+              "changed_predictions": 16,
+              "fixed_f1_macro": -0.1312942151422098,
+              "official_f1_macro": -0.11787989179958307
+            },
+            "20": {
+              "accuracy": -0.040664988483616105,
+              "changed_predictions": 24,
+              "fixed_f1_macro": -0.10840070901852511,
+              "official_f1_macro": -0.10840070901852511
+            },
+            "30": {
+              "accuracy": -0.040338342484732594,
+              "changed_predictions": 27,
+              "fixed_f1_macro": -0.1728571925296283,
+              "official_f1_macro": -0.1728571925296283
+            },
+            "40": {
+              "accuracy": -0.03843191765488548,
+              "changed_predictions": 29,
+              "fixed_f1_macro": -0.10305388887555299,
+              "official_f1_macro": -0.10305388887555299
+            },
+            "50": {
+              "accuracy": -0.03983536075962261,
+              "changed_predictions": 39,
+              "fixed_f1_macro": -0.08911038641251845,
+              "official_f1_macro": -0.08911038641251845
+            }
+          },
+          "frozen_hvg": {
+            "10": {
+              "accuracy": -0.015252798895091494,
+              "changed_predictions": 13,
+              "fixed_f1_macro": -0.031020783788691608,
+              "official_f1_macro": -0.031020783788691608
+            },
+            "20": {
+              "accuracy": -0.031158889787949968,
+              "changed_predictions": 24,
+              "fixed_f1_macro": -0.07270849338836388,
+              "official_f1_macro": -0.08514257225895983
+            },
+            "30": {
+              "accuracy": -0.04236765187735262,
+              "changed_predictions": 35,
+              "fixed_f1_macro": -0.12829488403264358,
+              "official_f1_macro": -0.12829488403264358
+            },
+            "40": {
+              "accuracy": -0.03810527165600205,
+              "changed_predictions": 35,
+              "fixed_f1_macro": -0.10694571215020833,
+              "official_f1_macro": -0.10694571215020833
+            },
+            "50": {
+              "accuracy": -0.04016200675850612,
+              "changed_predictions": 35,
+              "fixed_f1_macro": -0.09683867727611788,
+              "official_f1_macro": -0.09683867727611788
+            }
+          }
+        },
+        "logistic_regression": {
+          "all_prepared": {
+            "10": {
+              "accuracy": 0.0012111251426450975,
+              "changed_predictions": 20,
+              "fixed_f1_macro": -0.02604677392732868,
+              "official_f1_macro": 0.01511857117774205
+            },
+            "20": {
+              "accuracy": 0.011616284961623776,
+              "changed_predictions": 26,
+              "fixed_f1_macro": 0.06958546056441105,
+              "official_f1_macro": 0.08316944359776386
+            },
+            "30": {
+              "accuracy": 0.014326312061894867,
+              "changed_predictions": 21,
+              "fixed_f1_macro": 0.08039430374421498,
+              "official_f1_macro": 0.08039430374421498
+            },
+            "40": {
+              "accuracy": 0.021122383657289873,
+              "changed_predictions": 21,
+              "fixed_f1_macro": 0.04073243175132026,
+              "official_f1_macro": 0.05431892649910534
+            },
+            "50": {
+              "accuracy": 0.008702496425242198,
+              "changed_predictions": 21,
+              "fixed_f1_macro": 0.02989599240639997,
+              "official_f1_macro": 0.05771455519364749
+            }
+          },
+          "frozen_hvg": {
+            "10": {
+              "accuracy": 0.006550302469849334,
+              "changed_predictions": 19,
+              "fixed_f1_macro": -0.007067518639655472,
+              "official_f1_macro": 0.028646199828011865
+            },
+            "20": {
+              "accuracy": 0.012065815523280158,
+              "changed_predictions": 22,
+              "fixed_f1_macro": 0.031409441422036666,
+              "official_f1_macro": 0.06020869697331375
+            },
+            "30": {
+              "accuracy": 0.017962825995362513,
+              "changed_predictions": 21,
+              "fixed_f1_macro": 0.026947589608032896,
+              "official_f1_macro": 0.028349792346239133
+            },
+            "40": {
+              "accuracy": 0.01853524111979173,
+              "changed_predictions": 19,
+              "fixed_f1_macro": 0.05558092373801682,
+              "official_f1_macro": 0.09814142315732167
+            },
+            "50": {
+              "accuracy": 0.02249840105214292,
+              "changed_predictions": 23,
+              "fixed_f1_macro": 0.12057470128311056,
+              "official_f1_macro": 0.16182285090388585
+            }
+          }
+        }
+      },
+      "folds": [
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9624060150375939,
+              "convergence_warning": true,
+              "fixed_class_count": 8,
+              "fixed_f1_macro": 0.6189448392278581,
+              "official_class_count": 8,
+              "official_f1_macro": 0.6189448392278581
+            },
+            "training_cells": {
+              "accuracy": 0.9511278195488722,
+              "convergence_warning": true,
+              "fixed_class_count": 8,
+              "fixed_f1_macro": 0.5690617959446411,
+              "official_class_count": 7,
+              "official_f1_macro": 0.650356338222447
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 4,
+          "components": 10,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": -0.011278195488721776,
+            "fixed_f1_macro": -0.04988304328321702,
+            "official_f1_macro": 0.03141149899458884
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9624060150375939,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.680204376595668,
+              "official_class_count": 7,
+              "official_f1_macro": 0.680204376595668
+            },
+            "training_cells": {
+              "accuracy": 0.9586466165413534,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.6673534798534798,
+              "official_class_count": 7,
+              "official_f1_macro": 0.6673534798534798
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 2,
+          "components": 10,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": -0.003759398496240518,
+            "fixed_f1_macro": -0.0128508967421882,
+            "official_f1_macro": -0.0128508967421882
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9586466165413534,
+              "convergence_warning": true,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.6900447560824919,
+              "official_class_count": 7,
+              "official_f1_macro": 0.6900447560824919
+            },
+            "training_cells": {
+              "accuracy": 0.9548872180451128,
+              "convergence_warning": true,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.6529934922419265,
+              "official_class_count": 7,
+              "official_f1_macro": 0.6529934922419265
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 4,
+          "components": 20,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": -0.003759398496240629,
+            "fixed_f1_macro": -0.03705126384056545,
+            "official_f1_macro": -0.03705126384056545
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9586466165413534,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.6673534798534798,
+              "official_class_count": 7,
+              "official_f1_macro": 0.6673534798534798
+            },
+            "training_cells": {
+              "accuracy": 0.9511278195488722,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.6178030303030303,
+              "official_class_count": 7,
+              "official_f1_macro": 0.6178030303030303
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 2,
+          "components": 20,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": -0.007518796992481258,
+            "fixed_f1_macro": -0.049550449550449516,
+            "official_f1_macro": -0.049550449550449516
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9624060150375939,
+              "convergence_warning": true,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.7074991953653041,
+              "official_class_count": 7,
+              "official_f1_macro": 0.7074991953653041
+            },
+            "training_cells": {
+              "accuracy": 0.9586466165413534,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.6676455068939411,
+              "official_class_count": 7,
+              "official_f1_macro": 0.6676455068939411
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 3,
+          "components": 30,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": -0.003759398496240518,
+            "fixed_f1_macro": -0.03985368847136306,
+            "official_f1_macro": -0.03985368847136306
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9511278195488722,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.6178030303030303,
+              "official_class_count": 7,
+              "official_f1_macro": 0.6178030303030303
+            },
+            "training_cells": {
+              "accuracy": 0.9398496240601504,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.5208333333333334,
+              "official_class_count": 7,
+              "official_f1_macro": 0.5208333333333334
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 3,
+          "components": 30,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": -0.011278195488721776,
+            "fixed_f1_macro": -0.09696969696969693,
+            "official_f1_macro": -0.09696969696969693
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9586466165413534,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.6786345178829521,
+              "official_class_count": 7,
+              "official_f1_macro": 0.6786345178829521
+            },
+            "training_cells": {
+              "accuracy": 0.9624060150375939,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.691193387584679,
+              "official_class_count": 7,
+              "official_f1_macro": 0.691193387584679
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 1,
+          "components": 40,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": 0.003759398496240518,
+            "fixed_f1_macro": 0.012558869701726816,
+            "official_f1_macro": 0.012558869701726816
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9473684210526315,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.6052673195530338,
+              "official_class_count": 7,
+              "official_f1_macro": 0.6052673195530338
+            },
+            "training_cells": {
+              "accuracy": 0.9323308270676691,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.49606141966405576,
+              "official_class_count": 7,
+              "official_f1_macro": 0.49606141966405576
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 4,
+          "components": 40,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": -0.015037593984962405,
+            "fixed_f1_macro": -0.10920589988897805,
+            "official_f1_macro": -0.10920589988897805
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9548872180451128,
+              "convergence_warning": false,
+              "fixed_class_count": 8,
+              "fixed_f1_macro": 0.5716258985087437,
+              "official_class_count": 8,
+              "official_f1_macro": 0.5716258985087437
+            },
+            "training_cells": {
+              "accuracy": 0.9586466165413534,
+              "convergence_warning": false,
+              "fixed_class_count": 8,
+              "fixed_f1_macro": 0.5841898185321985,
+              "official_class_count": 7,
+              "official_f1_macro": 0.6676455068939411
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 2,
+          "components": 50,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": 0.003759398496240629,
+            "fixed_f1_macro": 0.012563920023454855,
+            "official_f1_macro": 0.09601960838519741
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9360902255639098,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.5145901395901396,
+              "official_class_count": 7,
+              "official_f1_macro": 0.5145901395901396
+            },
+            "training_cells": {
+              "accuracy": 0.9060150375939849,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.37540169442009935,
+              "official_class_count": 7,
+              "official_f1_macro": 0.37540169442009935
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 10,
+          "components": 50,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": -0.03007518796992481,
+            "fixed_f1_macro": -0.1391884451700402,
+            "official_f1_macro": -0.1391884451700402
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9586466165413534,
+              "convergence_warning": true,
+              "fixed_class_count": 9,
+              "fixed_f1_macro": 0.5400721803237527,
+              "official_class_count": 9,
+              "official_f1_macro": 0.5400721803237527
+            },
+            "training_cells": {
+              "accuracy": 0.9586466165413534,
+              "convergence_warning": true,
+              "fixed_class_count": 9,
+              "fixed_f1_macro": 0.53815593982958,
+              "official_class_count": 7,
+              "official_f1_macro": 0.6919147797808886
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 3,
+          "components": 10,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": 0.0,
+            "fixed_f1_macro": -0.0019162404941727162,
+            "official_f1_macro": 0.15184259945713585
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9624060150375939,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.680204376595668,
+              "official_class_count": 7,
+              "official_f1_macro": 0.680204376595668
+            },
+            "training_cells": {
+              "accuracy": 0.9586466165413534,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.6673534798534798,
+              "official_class_count": 7,
+              "official_f1_macro": 0.6673534798534798
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 2,
+          "components": 10,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": -0.003759398496240518,
+            "fixed_f1_macro": -0.0128508967421882,
+            "official_f1_macro": -0.0128508967421882
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9624060150375939,
+              "convergence_warning": true,
+              "fixed_class_count": 8,
+              "fixed_f1_macro": 0.6193194646024834,
+              "official_class_count": 8,
+              "official_f1_macro": 0.6193194646024834
+            },
+            "training_cells": {
+              "accuracy": 0.9586466165413534,
+              "convergence_warning": true,
+              "fixed_class_count": 8,
+              "fixed_f1_macro": 0.6047843665768194,
+              "official_class_count": 7,
+              "official_f1_macro": 0.6911821332306507
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 5,
+          "components": 20,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": -0.003759398496240518,
+            "fixed_f1_macro": -0.014535098025663995,
+            "official_f1_macro": 0.07186266862816726
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9548872180451128,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.6527014652014652,
+              "official_class_count": 7,
+              "official_f1_macro": 0.6527014652014652
+            },
+            "training_cells": {
+              "accuracy": 0.9548872180451128,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.64328231292517,
+              "official_class_count": 7,
+              "official_f1_macro": 0.64328231292517
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 1,
+          "components": 20,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": 0.0,
+            "fixed_f1_macro": -0.009419152276295195,
+            "official_f1_macro": -0.009419152276295195
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9586466165413534,
+              "convergence_warning": false,
+              "fixed_class_count": 8,
+              "fixed_f1_macro": 0.6044849758085052,
+              "official_class_count": 8,
+              "official_f1_macro": 0.6044849758085052
+            },
+            "training_cells": {
+              "accuracy": 0.9624060150375939,
+              "convergence_warning": false,
+              "fixed_class_count": 8,
+              "fixed_f1_macro": 0.6050508069336521,
+              "official_class_count": 7,
+              "official_f1_macro": 0.6914866364956024
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 5,
+          "components": 30,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": 0.003759398496240518,
+            "fixed_f1_macro": 0.000565831125146854,
+            "official_f1_macro": 0.08700166068709714
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9511278195488722,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.6259662956091527,
+              "official_class_count": 7,
+              "official_f1_macro": 0.6259662956091527
+            },
+            "training_cells": {
+              "accuracy": 0.9398496240601504,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.56440875859963,
+              "official_class_count": 7,
+              "official_f1_macro": 0.56440875859963
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 4,
+          "components": 30,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": -0.011278195488721776,
+            "fixed_f1_macro": -0.06155753700952271,
+            "official_f1_macro": -0.06155753700952271
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9548872180451128,
+              "convergence_warning": false,
+              "fixed_class_count": 8,
+              "fixed_f1_macro": 0.5812412831241283,
+              "official_class_count": 8,
+              "official_f1_macro": 0.5812412831241283
+            },
+            "training_cells": {
+              "accuracy": 0.9624060150375939,
+              "convergence_warning": false,
+              "fixed_class_count": 8,
+              "fixed_f1_macro": 0.6050508069336521,
+              "official_class_count": 7,
+              "official_f1_macro": 0.6914866364956024
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 3,
+          "components": 40,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": 0.007518796992481147,
+            "fixed_f1_macro": 0.023809523809523836,
+            "official_f1_macro": 0.11024535337147412
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9511278195488722,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.6304326304326304,
+              "official_class_count": 7,
+              "official_f1_macro": 0.6304326304326304
+            },
+            "training_cells": {
+              "accuracy": 0.9323308270676691,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.49606141966405576,
+              "official_class_count": 7,
+              "official_f1_macro": 0.49606141966405576
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 5,
+          "components": 40,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": -0.018796992481203034,
+            "fixed_f1_macro": -0.13437121076857467,
+            "official_f1_macro": -0.13437121076857467
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9511278195488722,
+              "convergence_warning": false,
+              "fixed_class_count": 8,
+              "fixed_f1_macro": 0.5663474366304555,
+              "official_class_count": 8,
+              "official_f1_macro": 0.5663474366304555
+            },
+            "training_cells": {
+              "accuracy": 0.9624060150375939,
+              "convergence_warning": false,
+              "fixed_class_count": 8,
+              "fixed_f1_macro": 0.6047942141365941,
+              "official_class_count": 7,
+              "official_f1_macro": 0.691193387584679
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 5,
+          "components": 50,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": 0.011278195488721776,
+            "fixed_f1_macro": 0.03844677750613856,
+            "official_f1_macro": 0.12484595095422346
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9360902255639098,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.5330595522504237,
+              "official_class_count": 7,
+              "official_f1_macro": 0.5330595522504237
+            },
+            "training_cells": {
+              "accuracy": 0.9097744360902256,
+              "convergence_warning": false,
+              "fixed_class_count": 7,
+              "fixed_f1_macro": 0.3994925839188134,
+              "official_class_count": 7,
+              "official_f1_macro": 0.3994925839188134
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "changed_predictions": 8,
+          "components": 50,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 266,
+          "training_minus_all": {
+            "accuracy": -0.02631578947368418,
+            "fixed_f1_macro": -0.13356696833161025,
+            "official_f1_macro": -0.13356696833161025
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.8536585365853658,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.3869267096539824,
+              "official_class_count": 11,
+              "official_f1_macro": 0.3869267096539824
+            },
+            "training_cells": {
+              "accuracy": 0.8780487804878049,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.4220149303740635,
+              "official_class_count": 10,
+              "official_f1_macro": 0.46421642341146985
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 11,
+          "components": 10,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": 0.024390243902439046,
+            "fixed_f1_macro": 0.03508822072008111,
+            "official_f1_macro": 0.07728971375748744
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.8699186991869918,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.4223793916393537,
+              "official_class_count": 11,
+              "official_f1_macro": 0.4223793916393537
+            },
+            "training_cells": {
+              "accuracy": 0.8536585365853658,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.4024297002788022,
+              "official_class_count": 10,
+              "official_f1_macro": 0.4426726703066824
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 6,
+          "components": 10,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": -0.016260162601625994,
+            "fixed_f1_macro": -0.01994969136055147,
+            "official_f1_macro": 0.020293278667328718
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.8455284552845529,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.4029954893591257,
+              "official_class_count": 11,
+              "official_f1_macro": 0.4029954893591257
+            },
+            "training_cells": {
+              "accuracy": 0.8699186991869918,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.40751949100058477,
+              "official_class_count": 10,
+              "official_f1_macro": 0.44827144010064324
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 14,
+          "components": 20,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": 0.024390243902438935,
+            "fixed_f1_macro": 0.004524001641459052,
+            "official_f1_macro": 0.04527595074151752
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.8617886178861789,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.4527055702917772,
+              "official_class_count": 10,
+              "official_f1_macro": 0.4527055702917772
+            },
+            "training_cells": {
+              "accuracy": 0.7804878048780488,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.3232473544973545,
+              "official_class_count": 10,
+              "official_f1_macro": 0.3232473544973545
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 15,
+          "components": 20,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": -0.08130081300813008,
+            "fixed_f1_macro": -0.12945821579442274,
+            "official_f1_macro": -0.12945821579442274
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.8292682926829268,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.4182147482147482,
+              "official_class_count": 10,
+              "official_f1_macro": 0.4182147482147482
+            },
+            "training_cells": {
+              "accuracy": 0.8617886178861789,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.44835432667690733,
+              "official_class_count": 10,
+              "official_f1_macro": 0.44835432667690733
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 14,
+          "components": 30,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": 0.0325203252032521,
+            "fixed_f1_macro": 0.030139578462159144,
+            "official_f1_macro": 0.030139578462159144
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.8373983739837398,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.40900597293002355,
+              "official_class_count": 10,
+              "official_f1_macro": 0.40900597293002355
+            },
+            "training_cells": {
+              "accuracy": 0.7560975609756098,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.31268984638549857,
+              "official_class_count": 10,
+              "official_f1_macro": 0.31268984638549857
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 16,
+          "components": 30,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": -0.08130081300813008,
+            "fixed_f1_macro": -0.09631612654452498,
+            "official_f1_macro": -0.09631612654452498
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.8211382113821138,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.37076801108421664,
+              "official_class_count": 11,
+              "official_f1_macro": 0.37076801108421664
+            },
+            "training_cells": {
+              "accuracy": 0.8617886178861789,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.4075948424335521,
+              "official_class_count": 10,
+              "official_f1_macro": 0.44835432667690733
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 16,
+          "components": 40,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": 0.04065040650406504,
+            "fixed_f1_macro": 0.036826831349335454,
+            "official_f1_macro": 0.07758631559269069
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.7967479674796748,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.3722445054945055,
+              "official_class_count": 10,
+              "official_f1_macro": 0.3722445054945055
+            },
+            "training_cells": {
+              "accuracy": 0.7154471544715447,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.2592571679528201,
+              "official_class_count": 10,
+              "official_f1_macro": 0.2592571679528201
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 18,
+          "components": 40,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": -0.08130081300813008,
+            "fixed_f1_macro": -0.11298733754168538,
+            "official_f1_macro": -0.11298733754168538
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.8455284552845529,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.42744489428699955,
+              "official_class_count": 10,
+              "official_f1_macro": 0.42744489428699955
+            },
+            "training_cells": {
+              "accuracy": 0.8536585365853658,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.44137739463601533,
+              "official_class_count": 10,
+              "official_f1_macro": 0.44137739463601533
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 15,
+          "components": 50,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": 0.008130081300812941,
+            "fixed_f1_macro": 0.013932500349015775,
+            "official_f1_macro": 0.013932500349015775
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.7723577235772358,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.3336912065439673,
+              "official_class_count": 10,
+              "official_f1_macro": 0.3336912065439673
+            },
+            "training_cells": {
+              "accuracy": 0.6829268292682927,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.20067316439246263,
+              "official_class_count": 10,
+              "official_f1_macro": 0.20067316439246263
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 25,
+          "components": 50,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": -0.08943089430894302,
+            "fixed_f1_macro": -0.13301804215150465,
+            "official_f1_macro": -0.13301804215150465
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.8455284552845529,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.42552144824872096,
+              "official_class_count": 11,
+              "official_f1_macro": 0.42552144824872096
+            },
+            "training_cells": {
+              "accuracy": 0.8699186991869918,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.4137642660369933,
+              "official_class_count": 10,
+              "official_f1_macro": 0.4551406926406926
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 12,
+          "components": 10,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": 0.024390243902438935,
+            "fixed_f1_macro": -0.011757182211727668,
+            "official_f1_macro": 0.029619244391971666
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.8699186991869918,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.4644871794871795,
+              "official_class_count": 10,
+              "official_f1_macro": 0.4644871794871795
+            },
+            "training_cells": {
+              "accuracy": 0.8373983739837398,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.4170392576268257,
+              "official_class_count": 10,
+              "official_f1_macro": 0.4170392576268257
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 9,
+          "components": 10,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": -0.03252032520325199,
+            "fixed_f1_macro": -0.04744792186035379,
+            "official_f1_macro": -0.04744792186035379
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.8455284552845529,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.40313018542683615,
+              "official_class_count": 11,
+              "official_f1_macro": 0.40313018542683615
+            },
+            "training_cells": {
+              "accuracy": 0.8617886178861789,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.40703231861861405,
+              "official_class_count": 11,
+              "official_f1_macro": 0.40703231861861405
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 12,
+          "components": 20,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": 0.016260162601625994,
+            "fixed_f1_macro": 0.003902133191777901,
+            "official_f1_macro": 0.003902133191777901
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.8292682926829268,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.3730223661178782,
+              "official_class_count": 10,
+              "official_f1_macro": 0.41032460272966603
+            },
+            "training_cells": {
+              "accuracy": 0.7642276422764228,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.30262772654077,
+              "official_class_count": 11,
+              "official_f1_macro": 0.30262772654077
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 17,
+          "components": 20,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": -0.06504065040650397,
+            "fixed_f1_macro": -0.07039463957710818,
+            "official_f1_macro": -0.107696876188896
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.8211382113821138,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.37895348076884805,
+              "official_class_count": 11,
+              "official_f1_macro": 0.37895348076884805
+            },
+            "training_cells": {
+              "accuracy": 0.8617886178861789,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.4194735641959559,
+              "official_class_count": 11,
+              "official_f1_macro": 0.4194735641959559
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 9,
+          "components": 30,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": 0.04065040650406504,
+            "fixed_f1_macro": 0.040520083427107834,
+            "official_f1_macro": 0.040520083427107834
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.8211382113821138,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.3952434039390561,
+              "official_class_count": 10,
+              "official_f1_macro": 0.3952434039390561
+            },
+            "training_cells": {
+              "accuracy": 0.7479674796747967,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.28457629327194545,
+              "official_class_count": 10,
+              "official_f1_macro": 0.28457629327194545
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 21,
+          "components": 30,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": -0.07317073170731714,
+            "fixed_f1_macro": -0.11066711066711066,
+            "official_f1_macro": -0.11066711066711066
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.8292682926829268,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.3805649980146624,
+              "official_class_count": 11,
+              "official_f1_macro": 0.3805649980146624
+            },
+            "training_cells": {
+              "accuracy": 0.8536585365853658,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.41245668695964294,
+              "official_class_count": 10,
+              "official_f1_macro": 0.45370235565560724
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 10,
+          "components": 40,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": 0.024390243902439046,
+            "fixed_f1_macro": 0.03189168894498051,
+            "official_f1_macro": 0.07313735764094481
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.7804878048780488,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.36594730446637624,
+              "official_class_count": 10,
+              "official_f1_macro": 0.36594730446637624
+            },
+            "training_cells": {
+              "accuracy": 0.6991869918699187,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.20888367041418382,
+              "official_class_count": 10,
+              "official_f1_macro": 0.20888367041418382
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 23,
+          "components": 40,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": -0.08130081300813008,
+            "fixed_f1_macro": -0.15706363405219242,
+            "official_f1_macro": -0.15706363405219242
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.7967479674796748,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.3454011348128995,
+              "official_class_count": 11,
+              "official_f1_macro": 0.3454011348128995
+            },
+            "training_cells": {
+              "accuracy": 0.8292682926829268,
+              "convergence_warning": false,
+              "fixed_class_count": 11,
+              "fixed_f1_macro": 0.3734527541424093,
+              "official_class_count": 10,
+              "official_f1_macro": 0.41079802955665023
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 13,
+          "components": 50,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": 0.03252032520325199,
+            "fixed_f1_macro": 0.02805161932950978,
+            "official_f1_macro": 0.06539689474375071
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.7560975609756098,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.32968643490115884,
+              "official_class_count": 10,
+              "official_f1_macro": 0.32968643490115884
+            },
+            "training_cells": {
+              "accuracy": 0.6666666666666666,
+              "convergence_warning": false,
+              "fixed_class_count": 10,
+              "fixed_f1_macro": 0.18214684860298896,
+              "official_class_count": 10,
+              "official_f1_macro": 0.18214684860298896
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "changed_predictions": 22,
+          "components": 50,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 123,
+          "training_minus_all": {
+            "accuracy": -0.08943089430894313,
+            "fixed_f1_macro": -0.14753958629816988,
+            "official_f1_macro": -0.14753958629816988
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.966824644549763,
+              "convergence_warning": true,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.7405502645502645,
+              "official_class_count": 5,
+              "official_f1_macro": 0.7405502645502645
+            },
+            "training_cells": {
+              "accuracy": 0.957345971563981,
+              "convergence_warning": true,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.6772047653314144,
+              "official_class_count": 5,
+              "official_f1_macro": 0.6772047653314144
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 5,
+          "components": 10,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": -0.009478672985781977,
+            "fixed_f1_macro": -0.06334549921885013,
+            "official_f1_macro": -0.06334549921885013
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.981042654028436,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.750797838924488,
+              "official_class_count": 5,
+              "official_f1_macro": 0.750797838924488
+            },
+            "training_cells": {
+              "accuracy": 0.943127962085308,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.38971578160059833,
+              "official_class_count": 5,
+              "official_f1_macro": 0.38971578160059833
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 8,
+          "components": 10,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": -0.03791469194312802,
+            "fixed_f1_macro": -0.3610820573238897,
+            "official_f1_macro": -0.3610820573238897
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9478672985781991,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.48455026455026456,
+              "official_class_count": 5,
+              "official_f1_macro": 0.48455026455026456
+            },
+            "training_cells": {
+              "accuracy": 0.9620853080568721,
+              "convergence_warning": true,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.7258339084426041,
+              "official_class_count": 5,
+              "official_f1_macro": 0.7258339084426041
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 8,
+          "components": 20,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": 0.014218009478673022,
+            "fixed_f1_macro": 0.24128364389233953,
+            "official_f1_macro": 0.24128364389233953
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9715639810426541,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.5231817768256672,
+              "official_class_count": 5,
+              "official_f1_macro": 0.5231817768256672
+            },
+            "training_cells": {
+              "accuracy": 0.9383886255924171,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.37698831511496417,
+              "official_class_count": 5,
+              "official_f1_macro": 0.37698831511496417
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 7,
+          "components": 20,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": -0.033175355450236976,
+            "fixed_f1_macro": -0.14619346171070308,
+            "official_f1_macro": -0.14619346171070308
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9478672985781991,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.46749939715456956,
+              "official_class_count": 5,
+              "official_f1_macro": 0.46749939715456956
+            },
+            "training_cells": {
+              "accuracy": 0.9620853080568721,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.7183964183964184,
+              "official_class_count": 5,
+              "official_f1_macro": 0.7183964183964184
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 4,
+          "components": 30,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": 0.014218009478673022,
+            "fixed_f1_macro": 0.25089702124184887,
+            "official_f1_macro": 0.25089702124184887
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.957345971563981,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.6379883549039129,
+              "official_class_count": 5,
+              "official_f1_macro": 0.6379883549039129
+            },
+            "training_cells": {
+              "accuracy": 0.9289099526066351,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.3127026008292499,
+              "official_class_count": 5,
+              "official_f1_macro": 0.3127026008292499
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 8,
+          "components": 30,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": -0.028436018957345932,
+            "fixed_f1_macro": -0.32528575407466304,
+            "official_f1_macro": -0.32528575407466304
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.943127962085308,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.6349302271940953,
+              "official_class_count": 5,
+              "official_f1_macro": 0.6349302271940953
+            },
+            "training_cells": {
+              "accuracy": 0.9620853080568721,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.7077418213969938,
+              "official_class_count": 5,
+              "official_f1_macro": 0.7077418213969938
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 4,
+          "components": 40,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": 0.018957345971564066,
+            "fixed_f1_macro": 0.07281159420289851,
+            "official_f1_macro": 0.07281159420289851
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.933649289099526,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.36486316603810076,
+              "official_class_count": 5,
+              "official_f1_macro": 0.36486316603810076
+            },
+            "training_cells": {
+              "accuracy": 0.9146919431279621,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.27789473684210525,
+              "official_class_count": 5,
+              "official_f1_macro": 0.27789473684210525
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 7,
+          "components": 40,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": -0.018957345971563955,
+            "fixed_f1_macro": -0.08696842919599551,
+            "official_f1_macro": -0.08696842919599551
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9478672985781991,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.6445502645502645,
+              "official_class_count": 5,
+              "official_f1_macro": 0.6445502645502645
+            },
+            "training_cells": {
+              "accuracy": 0.9620853080568721,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.7077418213969938,
+              "official_class_count": 5,
+              "official_f1_macro": 0.7077418213969938
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 4,
+          "components": 50,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "all_prepared",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": 0.014218009478673022,
+            "fixed_f1_macro": 0.06319155684672928,
+            "official_f1_macro": 0.06319155684672928
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9146919431279621,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.2758333333333333,
+              "official_class_count": 5,
+              "official_f1_macro": 0.2758333333333333
+            },
+            "training_cells": {
+              "accuracy": 0.9146919431279621,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.2807086614173228,
+              "official_class_count": 5,
+              "official_f1_macro": 0.2807086614173228
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 4,
+          "components": 50,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "all_prepared",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": 0.0,
+            "fixed_f1_macro": 0.004875328083989494,
+            "official_f1_macro": 0.004875328083989494
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.966824644549763,
+              "convergence_warning": true,
+              "fixed_class_count": 6,
+              "fixed_f1_macro": 0.43997055576002947,
+              "official_class_count": 5,
+              "official_f1_macro": 0.5279646669120354
+            },
+            "training_cells": {
+              "accuracy": 0.9620853080568721,
+              "convergence_warning": true,
+              "fixed_class_count": 6,
+              "fixed_f1_macro": 0.43244142254696344,
+              "official_class_count": 6,
+              "official_f1_macro": 0.43244142254696344
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 4,
+          "components": 10,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": -0.004739336492890933,
+            "fixed_f1_macro": -0.0075291332130660305,
+            "official_f1_macro": -0.09552324436507192
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.981042654028436,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.5751027140500825,
+              "official_class_count": 5,
+              "official_f1_macro": 0.5751027140500825
+            },
+            "training_cells": {
+              "accuracy": 0.9715639810426541,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.5423391812865497,
+              "official_class_count": 5,
+              "official_f1_macro": 0.5423391812865497
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 2,
+          "components": 10,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": -0.009478672985781977,
+            "fixed_f1_macro": -0.03276353276353283,
+            "official_f1_macro": -0.03276353276353283
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.95260663507109,
+              "convergence_warning": true,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.4622642169728784,
+              "official_class_count": 5,
+              "official_f1_macro": 0.4622642169728784
+            },
+            "training_cells": {
+              "accuracy": 0.976303317535545,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.5671255060728745,
+              "official_class_count": 5,
+              "official_f1_macro": 0.5671255060728745
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 5,
+          "components": 20,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": 0.023696682464455,
+            "fixed_f1_macro": 0.10486128909999609,
+            "official_f1_macro": 0.10486128909999609
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.966824644549763,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.5147778537252221,
+              "official_class_count": 5,
+              "official_f1_macro": 0.5147778537252221
+            },
+            "training_cells": {
+              "accuracy": 0.9383886255924171,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.37646616541353384,
+              "official_class_count": 5,
+              "official_f1_macro": 0.37646616541353384
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 6,
+          "components": 20,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": -0.028436018957345932,
+            "fixed_f1_macro": -0.13831168831168827,
+            "official_f1_macro": -0.13831168831168827
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.957345971563981,
+              "convergence_warning": false,
+              "fixed_class_count": 6,
+              "fixed_f1_macro": 0.4111461067366579,
+              "official_class_count": 5,
+              "official_f1_macro": 0.4933753280839895
+            },
+            "training_cells": {
+              "accuracy": 0.966824644549763,
+              "convergence_warning": false,
+              "fixed_class_count": 6,
+              "fixed_f1_macro": 0.4509029610085019,
+              "official_class_count": 6,
+              "official_f1_macro": 0.4509029610085019
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 7,
+          "components": 30,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": 0.009478672985781977,
+            "fixed_f1_macro": 0.039756854271844,
+            "official_f1_macro": -0.04247236707548757
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.966824644549763,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.5142584449671064,
+              "official_class_count": 5,
+              "official_f1_macro": 0.5142584449671064
+            },
+            "training_cells": {
+              "accuracy": 0.9241706161137441,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.301598440545809,
+              "official_class_count": 5,
+              "official_f1_macro": 0.301598440545809
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 10,
+          "components": 30,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": -0.042654028436018954,
+            "fixed_f1_macro": -0.2126600044212974,
+            "official_f1_macro": -0.2126600044212974
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.933649289099526,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.39282987353853493,
+              "official_class_count": 5,
+              "official_f1_macro": 0.39282987353853493
+            },
+            "training_cells": {
+              "accuracy": 0.957345971563981,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.503871431998081,
+              "official_class_count": 5,
+              "official_f1_macro": 0.503871431998081
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 6,
+          "components": 40,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": 0.023696682464455,
+            "fixed_f1_macro": 0.11104155845954611,
+            "official_f1_macro": 0.11104155845954611
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9289099526066351,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.3106303618052965,
+              "official_class_count": 5,
+              "official_f1_macro": 0.3106303618052965
+            },
+            "training_cells": {
+              "accuracy": 0.9146919431279621,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.2812280701754386,
+              "official_class_count": 5,
+              "official_f1_macro": 0.2812280701754386
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 7,
+          "components": 40,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": -0.014218009478673022,
+            "fixed_f1_macro": -0.029402291629857913,
+            "official_f1_macro": -0.029402291629857913
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.933649289099526,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.4051674641148325,
+              "official_class_count": 5,
+              "official_f1_macro": 0.4051674641148325
+            },
+            "training_cells": {
+              "accuracy": 0.957345971563981,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.7003931711285158,
+              "official_class_count": 5,
+              "official_f1_macro": 0.7003931711285158
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 5,
+          "components": 50,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "logistic_regression",
+          "panel": "frozen_hvg",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": 0.023696682464455,
+            "fixed_f1_macro": 0.29522570701368334,
+            "official_f1_macro": 0.29522570701368334
+          }
+        },
+        {
+          "arms": {
+            "all_cells": {
+              "accuracy": 0.9146919431279621,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.2758333333333333,
+              "official_class_count": 5,
+              "official_f1_macro": 0.2758333333333333
+            },
+            "training_cells": {
+              "accuracy": 0.909952606635071,
+              "convergence_warning": false,
+              "fixed_class_count": 5,
+              "fixed_f1_macro": 0.26642385613475983,
+              "official_class_count": 5,
+              "official_f1_macro": 0.26642385613475983
+            }
+          },
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "changed_predictions": 5,
+          "components": 50,
+          "dataset": "mouse_pancreatic_islet",
+          "method": "knn",
+          "panel": "frozen_hvg",
+          "query_cells": 211,
+          "training_minus_all": {
+            "accuracy": -0.004739336492891044,
+            "fixed_f1_macro": -0.00940947719857349,
+            "official_f1_macro": -0.00940947719857349
+          }
+        }
+      ],
+      "pca_component_boundaries": [
+        {
+          "absolute_gap": 22.069796440366645,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 10,
+          "excluded_eigenvalue": 1595.296547810855,
+          "panel": "all_prepared",
+          "relative_gap": 0.013645514832685671,
+          "smallest_included_eigenvalue": 1617.3663442512216
+        },
+        {
+          "absolute_gap": 8.450017989116759,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 20,
+          "excluded_eigenvalue": 1336.2865986895058,
+          "panel": "all_prepared",
+          "relative_gap": 0.006283771769365169,
+          "smallest_included_eigenvalue": 1344.7366166786226
+        },
+        {
+          "absolute_gap": 6.953763539716192,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 30,
+          "excluded_eigenvalue": 1146.3392802956719,
+          "panel": "all_prepared",
+          "relative_gap": 0.006029485373978132,
+          "smallest_included_eigenvalue": 1153.293043835388
+        },
+        {
+          "absolute_gap": 1.1153492855574996,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 40,
+          "excluded_eigenvalue": 1004.886925975335,
+          "panel": "all_prepared",
+          "relative_gap": 0.0011086945954155516,
+          "smallest_included_eigenvalue": 1006.0022752608925
+        },
+        {
+          "absolute_gap": 6.043444685975373,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 50,
+          "excluded_eigenvalue": 870.5620405078243,
+          "panel": "all_prepared",
+          "relative_gap": 0.006894144273623032,
+          "smallest_included_eigenvalue": 876.6054851937997
+        },
+        {
+          "absolute_gap": 26.34715683545869,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "components": 10,
+          "excluded_eigenvalue": 1420.2691609447431,
+          "panel": "all_prepared",
+          "relative_gap": 0.018212954265501288,
+          "smallest_included_eigenvalue": 1446.6163177802018
+        },
+        {
+          "absolute_gap": 19.934899990272243,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "components": 20,
+          "excluded_eigenvalue": 1145.3488930710273,
+          "panel": "all_prepared",
+          "relative_gap": 0.0171073348045986,
+          "smallest_included_eigenvalue": 1165.2837930612995
+        },
+        {
+          "absolute_gap": 16.155208343590175,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "components": 30,
+          "excluded_eigenvalue": 969.2227633823219,
+          "panel": "all_prepared",
+          "relative_gap": 0.01639493555482467,
+          "smallest_included_eigenvalue": 985.3779717259121
+        },
+        {
+          "absolute_gap": 8.404112346258103,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "components": 40,
+          "excluded_eigenvalue": 814.1058176571423,
+          "panel": "all_prepared",
+          "relative_gap": 0.010217642413415433,
+          "smallest_included_eigenvalue": 822.5099300034004
+        },
+        {
+          "absolute_gap": 25.77175643169778,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "components": 50,
+          "excluded_eigenvalue": 663.0644164152678,
+          "panel": "all_prepared",
+          "relative_gap": 0.03741347717728426,
+          "smallest_included_eigenvalue": 688.8361728469656
+        },
+        {
+          "absolute_gap": 12.432362122712675,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "components": 10,
+          "excluded_eigenvalue": 1214.0717160451336,
+          "panel": "all_prepared",
+          "relative_gap": 0.010136421349111335,
+          "smallest_included_eigenvalue": 1226.5040781678463
+        },
+        {
+          "absolute_gap": 3.196981442465244,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "components": 20,
+          "excluded_eigenvalue": 1016.6050908255431,
+          "panel": "all_prepared",
+          "relative_gap": 0.0031349038498767272,
+          "smallest_included_eigenvalue": 1019.8020722680084
+        },
+        {
+          "absolute_gap": 33.49789485216377,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "components": 30,
+          "excluded_eigenvalue": 817.6018110260264,
+          "panel": "all_prepared",
+          "relative_gap": 0.03935836732266243,
+          "smallest_included_eigenvalue": 851.0997058781902
+        },
+        {
+          "absolute_gap": 17.307308199130034,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "components": 40,
+          "excluded_eigenvalue": 658.4156065597233,
+          "panel": "all_prepared",
+          "relative_gap": 0.025613025429671168,
+          "smallest_included_eigenvalue": 675.7229147588533
+        },
+        {
+          "absolute_gap": 6.142616485607675,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "components": 50,
+          "excluded_eigenvalue": 480.71891521418814,
+          "panel": "all_prepared",
+          "relative_gap": 0.01261676284869284,
+          "smallest_included_eigenvalue": 486.8615316997958
+        },
+        {
+          "absolute_gap": 64.77109722236696,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "components": 10,
+          "excluded_eigenvalue": 1424.6674025530294,
+          "panel": "all_prepared",
+          "relative_gap": 0.04348692291231513,
+          "smallest_included_eigenvalue": 1489.4384997753964
+        },
+        {
+          "absolute_gap": 23.630377441550536,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "components": 20,
+          "excluded_eigenvalue": 1161.039481532789,
+          "panel": "all_prepared",
+          "relative_gap": 0.019946803966135497,
+          "smallest_included_eigenvalue": 1184.6698589743396
+        },
+        {
+          "absolute_gap": 42.17624949591118,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "components": 30,
+          "excluded_eigenvalue": 970.3439171674339,
+          "panel": "all_prepared",
+          "relative_gap": 0.04165472539169133,
+          "smallest_included_eigenvalue": 1012.5201666633451
+        },
+        {
+          "absolute_gap": 12.030259374742855,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "components": 40,
+          "excluded_eigenvalue": 844.5030806083198,
+          "panel": "all_prepared",
+          "relative_gap": 0.014045290256863492,
+          "smallest_included_eigenvalue": 856.5333399830627
+        },
+        {
+          "absolute_gap": 1.8065303384448725,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "components": 50,
+          "excluded_eigenvalue": 711.7012309692379,
+          "panel": "all_prepared",
+          "relative_gap": 0.0025319000526833097,
+          "smallest_included_eigenvalue": 713.5077613076828
+        },
+        {
+          "absolute_gap": 42.1817398321291,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 10,
+          "excluded_eigenvalue": 1308.3795933460299,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.031232746559437224,
+          "smallest_included_eigenvalue": 1350.561333178159
+        },
+        {
+          "absolute_gap": 11.367481986634857,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 20,
+          "excluded_eigenvalue": 1067.4793626152546,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.010536696699362946,
+          "smallest_included_eigenvalue": 1078.8468446018894
+        },
+        {
+          "absolute_gap": 11.616884093411613,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 30,
+          "excluded_eigenvalue": 903.8346073633538,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.012689786626406137,
+          "smallest_included_eigenvalue": 915.4514914567654
+        },
+        {
+          "absolute_gap": 6.4474216490853,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 40,
+          "excluded_eigenvalue": 786.7772588537762,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.008128115283803302,
+          "smallest_included_eigenvalue": 793.2246805028615
+        },
+        {
+          "absolute_gap": 11.712319509138638,
+          "arm": "all_cells",
+          "batch": null,
+          "components": 50,
+          "excluded_eigenvalue": 663.8639379341593,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.017336783790276512,
+          "smallest_included_eigenvalue": 675.5762574432979
+        },
+        {
+          "absolute_gap": 74.49410066108817,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "components": 10,
+          "excluded_eigenvalue": 1135.4987655673808,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.061565735418990734,
+          "smallest_included_eigenvalue": 1209.992866228469
+        },
+        {
+          "absolute_gap": 31.123625421395445,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "components": 20,
+          "excluded_eigenvalue": 900.2356592699355,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.033417421110168426,
+          "smallest_included_eigenvalue": 931.3592846913309
+        },
+        {
+          "absolute_gap": 20.159851954025726,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "components": 30,
+          "excluded_eigenvalue": 718.6150820946766,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.027288218677837175,
+          "smallest_included_eigenvalue": 738.7749340487023
+        },
+        {
+          "absolute_gap": 5.221780729220882,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "components": 40,
+          "excluded_eigenvalue": 604.9208705951761,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.008558294880527204,
+          "smallest_included_eigenvalue": 610.142651324397
+        },
+        {
+          "absolute_gap": 9.274799848601049,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "components": 50,
+          "excluded_eigenvalue": 480.4356663644406,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.018939353941776236,
+          "smallest_included_eigenvalue": 489.7104662130416
+        },
+        {
+          "absolute_gap": 13.475897832168243,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "components": 10,
+          "excluded_eigenvalue": 974.2847603595677,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.013642877675284383,
+          "smallest_included_eigenvalue": 987.760658191736
+        },
+        {
+          "absolute_gap": 23.07965678491405,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "components": 20,
+          "excluded_eigenvalue": 752.4446078479293,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.029760070493526927,
+          "smallest_included_eigenvalue": 775.5242646328434
+        },
+        {
+          "absolute_gap": 6.797272987882934,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "components": 30,
+          "excluded_eigenvalue": 608.0525408572582,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.011055176133784966,
+          "smallest_included_eigenvalue": 614.8498138451412
+        },
+        {
+          "absolute_gap": 15.6764990422609,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "components": 40,
+          "excluded_eigenvalue": 479.5482209382713,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.03165532415844904,
+          "smallest_included_eigenvalue": 495.2247199805322
+        },
+        {
+          "absolute_gap": 5.550698078529081,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "components": 50,
+          "excluded_eigenvalue": 344.71033573313434,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.01584731826467945,
+          "smallest_included_eigenvalue": 350.2610338116634
+        },
+        {
+          "absolute_gap": 65.74743585667261,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "components": 10,
+          "excluded_eigenvalue": 1167.026191341358,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.05333293510351114,
+          "smallest_included_eigenvalue": 1232.7736271980307
+        },
+        {
+          "absolute_gap": 28.293266181769013,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "components": 20,
+          "excluded_eigenvalue": 934.4627262870825,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.029387785070249143,
+          "smallest_included_eigenvalue": 962.7559924688516
+        },
+        {
+          "absolute_gap": 38.414840864832854,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "components": 30,
+          "excluded_eigenvalue": 754.145797285693,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.048469276690898414,
+          "smallest_included_eigenvalue": 792.5606381505258
+        },
+        {
+          "absolute_gap": 9.43606686012356,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "components": 40,
+          "excluded_eigenvalue": 640.0126044775006,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.014529349703170153,
+          "smallest_included_eigenvalue": 649.4486713376242
+        },
+        {
+          "absolute_gap": 12.448481718133621,
+          "arm": "training_cells",
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "components": 50,
+          "excluded_eigenvalue": 522.1744315435972,
+          "panel": "frozen_hvg",
+          "relative_gap": 0.02328460193033164,
+          "smallest_included_eigenvalue": 534.6229132617308
+        }
+      ]
+    }
+  },
+  "inputs": {
+    "human_immune": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "sha256": "ebd4d9fb921da72b505e219161f7c418fae9131123411cca635696b538106b5c"
+    },
+    "mouse_pancreatic_islet": {
+      "dataset_id": "cxg_mouse_pancreas_atlas_subsample",
+      "sha256": "a7d5b80c9c6c523935266a88eb0ade94a78cf0e4749f77edeb4fdc4883fb3c0e"
+    }
+  },
+  "predeclaration_commit": "880636b536a49a32e4d881e9a7f2fbf6c4bc7284",
+  "software": {
+    "blas_threads": 1,
+    "h5py": "3.13.0",
+    "numpy": "2.2.6",
+    "python": "3.12.16",
+    "scikit_learn": "1.6.1",
+    "scipy": "1.15.3",
+    "threadpoolctl": "3.8.0"
+  },
+  "task_commit": "f37b6048a071ee81280b05e4b5c582903fa6287b"
+}
