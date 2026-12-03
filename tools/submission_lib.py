@@ -188,6 +188,11 @@ def load_novelty_overrides(path: pathlib.Path | None = None) -> dict[str, dict[s
         raw = json.loads(target.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return {}
+    return index_novelty_overrides(raw)
+
+
+def index_novelty_overrides(raw: Any) -> dict[str, dict[str, Any]]:
+    """Index a decoded novelty overlay by submission path."""
     rows = raw.get("overrides") if isinstance(raw, dict) else raw
     if not isinstance(rows, list):
         return {}

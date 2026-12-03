@@ -5,6 +5,7 @@ from __future__ import annotations
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / ".github" / "scripts"))
@@ -773,6 +774,16 @@ class AttributionRateLimitAndClaimGuardTests(unittest.TestCase):
         self.assertEqual([r.number for r in results if r.merged], [1])
         self.assertFalse(results[1].merged)
         self.assertIn("daily auto-merge limit", results[1].reason)
+
+    def test_partial_solution_does_not_hold_claim_at_merge_time(self) -> None:
+        prefix = "submissions/solutions/MATH-10170/"
+        prior_path = prefix + "alice-sol.json"
+        solution = {"problem_id": "MATH-10170", "contribution_type": "solution"}
+        prior = [(prior_path, dict(solution, github_handle="alice"))]
+        candidate = [(prefix + "bob-sol.json", dict(solution, github_handle="bob"))]
+        with patch("submission_lib.load_novelty_overrides", return_value={prior_path: {"class": "special_case"}}):
+            decision = am.evaluate_merge_time_claim_guard(candidate, prior)
+        self.assertTrue(decision, decision.reason)
 
     def test_concurrent_solution_prs_blocked_at_merge_time_ap6(self) -> None:
         client = _FakeClient()

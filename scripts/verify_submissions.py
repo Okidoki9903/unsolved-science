@@ -104,8 +104,8 @@ def find_duplicates(results: list[sl.Result], targets: set[str]) -> None:
                 seen.setdefault(r.payload_sha256, r.path)
 
 
-def _base_submission(base: str | None, path: str) -> dict | None:
-    """Parsed submission JSON of `path` on the base ref, or None when new in this PR."""
+def _base_json(base: str | None, path: str) -> object:
+    """Read JSON from the base ref, or return None if it is unavailable."""
     if not base:
         return None
     try:
@@ -113,9 +113,13 @@ def _base_submission(base: str | None, path: str) -> dict | None:
     except subprocess.CalledProcessError:
         return None
     try:
-        data = json.loads(blob)
+        return json.loads(blob)
     except json.JSONDecodeError:
         return None
+
+
+def _base_submission(base: str | None, path: str) -> dict | None:
+    data = _base_json(base, path)
     return data if isinstance(data, dict) else None
 
 
@@ -167,6 +171,7 @@ def apply_claim_guard(results: list[sl.Result], base: str | None = None) -> None
         rejudged.add(r.path)
     existing = claim_guard.load_existing((sl.rel(p), p) for p in sl.all_submission_files() if sl.rel(p) not in rejudged)
     cat = sl.catalog()
+    overrides = sl.index_novelty_overrides(_base_json(base, sl.rel(sl.NOVELTY_OVERRIDES_PATH))) if base else None
     accepted: list[tuple[str, dict]] = []
     for r in sorted(results, key=lambda x: x.path):
         if r.path not in rejudged:
@@ -179,7 +184,7 @@ def apply_claim_guard(results: list[sl.Result], base: str | None = None) -> None
                 "new solution/milestone claims are closed. Submit a spec_audit or exposition instead."
             )
             continue
-        errors, review = claim_guard.check(r.path, r.data, existing + accepted)
+        errors, review = claim_guard.check(r.path, r.data, existing + accepted, overrides=overrides)
         for e in errors:
             r.fail(e)
         r.human_review += review
