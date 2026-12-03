@@ -115,10 +115,9 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
         plugin = resolve_plugin("MATH-10329")
         # Pinned canonical challenges resolve cleanly for MATH-10329, MATH-10239, MATH-10534
         for pid in ("MATH-10329", "MATH-10239", "MATH-10534"):
-            cpath, csrc, cname, csig = math_lean.resolve_trusted_challenge(pid)
+            cpath, csrc = math_lean.resolve_trusted_challenge(pid)
             self.assertIsNotNone(cpath, pid)
-            self.assertIsNotNone(cname, pid)
-            self.assertIsNotNone(csig, pid)
+            self.assertIsNotNone(csrc, pid)
 
         with tempfile.TemporaryDirectory() as td:
             tmp = pathlib.Path(td)
@@ -184,9 +183,18 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
                 "theorem solution (n : Nat) : n + 0 = n := Nat.add_zero n\n",
                 encoding="utf-8",
             )
-            r_mod = plugin.verify("MATH-10329", mod)
+            def reject_changed_statement(path, src, res, lake, **kwargs):
+                res.compiled = True
+                res.kernel_rechecked = True
+                res.fail("lake comparator failed: theorem statements do not match")
+
+            with (
+                mock.patch.dict(os.environ, {"RUN_LEAN_COMPILE": "1"}),
+                mock.patch.object(math_lean.lean_check, "lean_bin", return_value="/usr/bin/lake"),
+                mock.patch.object(math_lean.lean_check, "compile_and_audit", side_effect=reject_changed_statement),
+            ):
+                r_mod = plugin.verify("MATH-10329", mod)
             self.assertEqual(r_mod.verdict, "FAIL")
-            self.assertTrue(r_mod.is_intermediate_or_modified)
             self.assertFalse(r_mod.can_mark_solved)
             self.assertFalse(r_mod.points_eligible)
 
@@ -197,10 +205,40 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
                 "lemma helper_only (a b : Nat) : a + b = b + a := Nat.add_comm a b\n",
                 encoding="utf-8",
             )
-            r_lem = plugin.verify("MATH-10329", lem)
+            with mock.patch.dict(os.environ, {"RUN_LEAN_COMPILE": "0"}):
+                r_lem = plugin.verify("MATH-10329", lem)
             self.assertEqual(r_lem.verdict, "FAIL")
-            self.assertTrue(r_lem.is_intermediate_or_modified)
             self.assertFalse(r_lem.can_mark_solved)
+
+    def test_pilot1_defers_equivalent_binder_syntax_to_comparator(self) -> None:
+        from unittest import mock
+        from verifiers import math_lean
+
+        plugin = resolve_plugin("MATH-10329")
+        reference = "theorem solution (n : Nat) : 0 < n + 1 := by sorry\n"
+        proof = "theorem solution : ∀ n : Nat, 0 < n + 1 := fun n => Nat.succ_pos n\n"
+
+        def compare(path, source, result, lake, *, reference, **kwargs):
+            result.compiled = True
+            result.kernel_rechecked = True
+
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            (root / "MATH-10329.lean").write_text(reference, encoding="utf-8")
+            path = root / "Proof.lean"
+            path.write_text(proof, encoding="utf-8")
+            with (
+                mock.patch.dict("os.environ", {"RUN_LEAN_COMPILE": "1"}),
+                mock.patch.object(math_lean, "ROOT", root),
+                mock.patch.object(math_lean, "CHALLENGES_DIR", root),
+                mock.patch.object(math_lean.lean_check, "lean_bin", return_value="/usr/bin/lake"),
+                mock.patch.object(math_lean.lean_check, "compile_and_audit", side_effect=compare) as check,
+            ):
+                result = plugin.verify("MATH-10329", path)
+            self.assertTrue(result.can_mark_solved, result.logs)
+            check.assert_called_once()
+            self.assertEqual(check.call_args.args[1], proof)
+            self.assertEqual(check.call_args.kwargs["reference"], reference)
 
     def test_pilot1_issue_3586_regression_blocks_all_five_failure_files(self) -> None:
         plugin = resolve_plugin("MATH-10329")
