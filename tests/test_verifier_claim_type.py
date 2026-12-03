@@ -119,6 +119,32 @@ class VerifierClaimTypeTests(unittest.TestCase):
         self.assertEqual(entry.get("claim_type"), "dev_set_benchmark")
         self.assertEqual(entry.get("claim_label"), "Dev-set benchmark (holdout pending)")
 
+    def test_hlth_applies_wis_cutoffs_before_rounding(self) -> None:
+        hlth = _load("verifiers/hlth-0001-nowcasting/verify.py")
+        # Each pair gives the 50% and 90% interval half-widths for one phase.
+        cases = [
+            ("baseline equality", (100, 120), (100, 120), True),
+            ("mean above baseline", (100, 120.001), (100, 120.001), False),
+            ("one split above baseline", (100, 120.001), (100, 119), False),
+            ("split ratio equality", (10, 20), (40, 95), True),
+            ("split ratio above cutoff", (10, 20), (40, 95.001), False),
+            ("overfit floor equality", (2, 10), (2, 10), True),
+            ("mean below overfit floor", (2, 9.999), (2, 9.999), False),
+        ]
+        for case, growth, peak, expected in cases:
+            with self.subTest(case=case):
+                predictions = []
+                for index, truth in enumerate(hlth.GROUND_TRUTH):
+                    inner, outer = growth if index < 3 else peak
+                    y = truth["cases"]
+                    predictions.append({
+                        "week": truth["week"],
+                        "q05": y - outer, "q25": y - inner, "median": y + 1,
+                        "q75": y + inner, "q95": y + outer,
+                    })
+                ok, report = hlth.verify_nowcast({"predictions": predictions})
+                self.assertEqual(ok, expected, report)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
