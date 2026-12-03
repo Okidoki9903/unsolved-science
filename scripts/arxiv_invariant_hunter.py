@@ -117,7 +117,10 @@ NEGATIVE_SURVEY_RE = re.compile(
     r"\b(?:survey\s+of|overview\s+of|review\s+article|tutorial\s+on|editorial|book\s+chapter)\b",
     re.I,
 )
-ARXIV_ID_RE = re.compile(r"([0-9]{4}\.[0-9]{4,5}(?:v[0-9]+)?|[a-z-]+/[0-9]{7}(?:v[0-9]+)?)", re.I)
+ARXIV_ID_RE = re.compile(
+    r"(?:arxiv\.)?([0-9]{4}\.[0-9]{4,5}|[a-z-]+(?:\.[a-z]{2})?/[0-9]{7})(?:v[0-9]+)?",
+    re.I,
+)
 
 ATOM_NS = {
     "atom": "http://www.w3.org/2005/Atom",
@@ -167,12 +170,12 @@ def _default_http_post_json(url: str, payload: dict[str, Any], headers: dict[str
 
 
 def normalize_arxiv_id(raw: str) -> str:
-    """Extract canonical arXiv identifier (strip URL prefix and version suffix)."""
+    """Extract an unversioned arXiv ID, omitting legacy subject classes."""
     text = (raw or "").strip()
     m = ARXIV_ID_RE.search(text)
     if not m:
         return ""
-    return re.sub(r"v\d+$", "", m.group(1), flags=re.I)
+    return re.sub(r"\.[a-z]{2}/", "/", m.group(1).lower())
 
 
 def build_arxiv_query_url(
