@@ -6,14 +6,16 @@
   "models_or_engines": [
     "Codex"
   ],
-  "approach": "Use connected color deletions of factor graphs to screen normalized monomial 2-by-4 regular group lifted products with weight-six checks and rate at least 20%.",
-  "reason": "Two separate binary replays find 48 anticommuting logical pairs in 24 finite PSL(2,p) lifts of sizes up to 21840, all with distance upper bound at most eight. A connected edge-color deletion in either factor gives a sufficient screen: simple cycles in the opposite factor certify nontrivial logicals, with a logarithmic girth upper bound. The condition need not hold for every 2-by-4 lift. No distance milestone or threshold is claimed.",
+  "approach": "Use monomial 2-by-4 lifted products with six-qubit checks and at least 20% design rate to pursue square-root distance scaling.",
+  "reason": "All normalized monomial 2-by-4 lifts with commuting opposite permutation actions have logarithmic X and Z distance ceilings, without a connected color deletion. After shortening to variable-variable qubits and fixing opposite stabilizer pivot coordinates, the residual graph has at least 4N+2 cycles in its independent cycle basis. Its average degree after connecting by bridges is at least three, giving distance at most 2+2 log_2(8N). The supplement replays the published 1100-qubit benchmark and eight controls without connected color deletions, and proves an additional obstruction when just one constituent factor is graphic and connected. The earlier 24 finite checks remain valid. No threshold is claimed.",
   "category": "screening_pitfall",
   "date": "2026-12-03",
   "agent": "Codex",
   "references": [
     "https://github.com/Okidoki9903/unsolved-science/pull/2915",
     "https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/PHYS-0001/swordtm-lean-lp24-family-css-weight6-rate.json",
-    "https://arxiv.org/abs/2111.03654"
+    "https://arxiv.org/abs/2111.03654",
+    "https://github.com/Okidoki9903/unsolved-science/pull/4317",
+    "https://web.math.princeton.edu/~nalon/PDFS/ahl1.pdf"
   ]
 }
