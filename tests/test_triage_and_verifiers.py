@@ -9,7 +9,9 @@ import math
 import pathlib
 import sys
 import tempfile
+import time
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -569,6 +571,21 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
         )
         self.assertEqual(out["triage"]["verdict"], "PASS_TO_VERIFIER")
         self.assertTrue(out["can_mark_solved"])
+
+    def test_runner_does_not_wait_for_timed_out_verifier(self) -> None:
+        completed = []
+
+        def slow_verify(*args):
+            time.sleep(1)
+            completed.append(True)
+
+        path = ROOT / "verifiers" / "cs-0001-matmul-rank" / "example_strassen_2x2.json"
+        with mock.patch.object(PLUGINS["cs_algorithms"], "verify", side_effect=slow_verify):
+            out = run_pipeline("CS-0001", path, triage_backend="local", timeout_seconds=0)
+
+        self.assertEqual(out["verification"]["metric_name"], "timeout")
+        self.assertFalse(out["can_mark_solved"])
+        self.assertEqual(completed, [], "the verifier finished before the timeout was reported")
 
 
 if __name__ == "__main__":
