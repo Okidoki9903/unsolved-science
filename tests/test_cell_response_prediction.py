@@ -11,6 +11,7 @@ import unittest
 from typing import Any
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -18,6 +19,7 @@ import build_community as bc  # noqa: E402
 import cell_response_check as crc  # noqa: E402
 import submission_lib as sl  # noqa: E402
 import verify_submissions as vs  # noqa: E402
+from verifiers.registry import resolve_plugin  # noqa: E402
 
 SCHEMA = sl.load_schema("submission.schema.json")
 PID = "HLTH-20770"
@@ -159,6 +161,23 @@ class CellResponsePredictionTests(unittest.TestCase):
         res = sl.check_submission(sub_path, lambda _pid: None)
         self.assertTrue(res.ok, res.errors)
         self.assertTrue(any("computational prediction, not a lab result" in h.lower() for h in res.human_review))
+
+    def test_domain_verifier_checks_card_provenance(self) -> None:
+        plugin = resolve_plugin(PID)
+        card_path, card = self._write_fixture("domain-verifier")
+        with self.subTest("valid card by file"):
+            result = plugin.verify(PID, card_path)
+            self.assertEqual(result.metric_name, "cellgemma_provenance_valid")
+            self.assertEqual(result.metric_value, 1.0, result.logs)
+            self.assertFalse(result.can_mark_solved)
+
+        card["cell_response_prediction"]["outputs"]["stage1_residual_genes_sha256"] = "0" * 64
+        card_path.write_text(json.dumps(card), encoding="utf-8")
+        with self.subTest("checksum mismatch from directory"):
+            result = plugin.verify(PID, card_path.parent)
+            self.assertEqual(result.metric_name, "cellgemma_provenance_valid")
+            self.assertEqual(result.metric_value, 0.0, result.logs)
+            self.assertTrue(any("stage1_residual_genes_sha256 mismatch" in log for log in result.logs), result.logs)
 
     def test_rejects_mutable_revision_missing_seed_missing_smiles_bad_hash_and_prose(self) -> None:
         # 1. Mutable revision ("main")
