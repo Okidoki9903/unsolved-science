@@ -24,7 +24,7 @@ import pathlib
 import re
 import sys
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import urlencode
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -144,11 +144,12 @@ def build_packet(
 
     title = str(prob.get("title") or entry.get("problem_title") or pid)
     permanent_url = f"{SITE_BASE}/review/{pid}/{slug}/"
-    issue_title = quote(f"Expert review: {pid} ({slug})")
-    review_form_url = (
-        f"https://github.com/{REPO_SLUG}/issues/new"
-        f"?template=expert-review.yml&title={issue_title}"
-    )
+    form_query = urlencode({
+        "template": "expert-review.yml",
+        "title": f"Expert review: {pid} ({slug})",
+        "submission_path": rel_path,
+    })
+    review_form_url = f"https://github.com/{REPO_SLUG}/issues/new?{form_query}"
 
     return {
         "schema_version": "1.0",
