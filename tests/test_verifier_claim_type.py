@@ -26,6 +26,21 @@ def _load(rel: str):
 
 
 class VerifierClaimTypeTests(unittest.TestCase):
+    def test_cs_verifier_requires_integer_dimensions(self) -> None:
+        verifier = _load("verifiers/cs-0001-matmul-rank/verify.py")
+        example = ROOT / "verifiers/cs-0001-matmul-rank/example_strassen_2x2.json"
+        payload = json.loads(example.read_text(encoding="utf-8"))
+        for dimension in ("m", "k", "n"):
+            with self.subTest(dimension=dimension):
+                ok, report = verifier.verify_tensor_decomposition({**payload, dimension: 2.5})
+                self.assertFalse(ok, report)
+                self.assertIn("must be integers", report["error"])
+
+        unit_product = {"m": True, "k": 1, "n": 1, "U": [[[1]]], "V": [[[1]]], "W": [[[1]]]}
+        ok, report = verifier.verify_tensor_decomposition(unit_product)
+        self.assertFalse(ok, report)
+        self.assertIn("must be integers", report["error"])
+
     def test_hlth_and_phys_reports_include_claim_type_and_unchecked_targets(self) -> None:
         hlth = _load("verifiers/hlth-0001-nowcasting/verify.py")
         hlth_payload = json.loads((ROOT / "verifiers/hlth-0001-nowcasting/example_baseline_submission.json").read_text(encoding="utf-8"))
