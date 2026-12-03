@@ -98,6 +98,13 @@ class SourceExtractionTests(unittest.TestCase):
         self.assertTrue(sources[0]["url"].endswith("10.1038/s41586-020-2649-2"))
         self.assertTrue(sources[0]["url"].startswith("https://doi.org/"))
 
+    def test_doi_resolver_hostname_is_case_insensitive(self) -> None:
+        doi = "10.17487/rfc3986"
+        expected = [{"label": f"DOI {doi}", "url": f"https://doi.org/{doi}"}]
+        for host in ("doi.org", "DOI.org", "DX.DOI.ORG"):
+            with self.subTest(host=host):
+                self.assertEqual(pp.extract_sources(f"https://{host}/{doi}"), expected)
+
     def test_bare_citation_is_accepted(self) -> None:
         sources = pp.extract_sources(
             "Erdős, P. & Graham, R.L., Old and new problems and results in combinatorial number theory (1980)."
