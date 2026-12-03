@@ -70,10 +70,10 @@ def _infer_review_status(
         return "not_new"
     reviews = reviews_map.get(rel_path) or []
     verdicts = {str(r.get("verdict") or "").strip().lower() for r in reviews}
-    if verdicts & {"faithful", "faithful_partial", "confirmed", "approved", "verified"}:
-        return "confirmed"
     if verdicts & {"not_faithful", "trivialized", "wrong", "disputed", "minor_issues"}:
         return "issues_found"
+    if verdicts & {"faithful", "faithful_partial", "confirmed", "approved", "verified"}:
+        return "confirmed"
     return "awaiting"
 
 
