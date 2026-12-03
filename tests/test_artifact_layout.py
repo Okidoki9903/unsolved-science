@@ -2,14 +2,18 @@
 """Artifact path hygiene: root artifacts/ (and nearby mistakes) must be rejected with a git mv hint."""
 from __future__ import annotations
 
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "scripts"))
 import submission_lib as sl  # noqa: E402
+import verify_submissions as vs  # noqa: E402
 
 
 class DisallowedPathTests(unittest.TestCase):
@@ -128,6 +132,33 @@ class LayoutResultTests(unittest.TestCase):
 class WorkingTreeScanTests(unittest.TestCase):
     def test_repo_has_no_stray_artifact_paths(self) -> None:
         self.assertEqual(sl.stray_artifact_paths(), [])
+
+
+class ChangedPathTests(unittest.TestCase):
+    def test_git_diff_preserves_artifact_paths(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            git = [
+                "git", "-C", td,
+                "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                "-c", "commit.gpgsign=false",
+            ]
+            subprocess.run([*git, "init", "-q"], check=True)
+            subprocess.run([*git, "config", "core.quotePath", "true"], check=True)
+            subprocess.run([*git, "commit", "-qm", "Base", "--allow-empty"], check=True)
+            relative_paths = [
+                "submissions/solutions/CS-0001/artifacts/notes\t2026.txt",
+                "submissions/solutions/CS-0001/artifacts/résumé.txt",
+            ]
+            for relative_path in relative_paths:
+                path = root / relative_path
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("Example artifact\n", encoding="utf-8")
+            subprocess.run([*git, "add", "."], check=True)
+            subprocess.run([*git, "commit", "-qm", "Add artifacts"], check=True)
+
+            with patch.object(vs, "ROOT", root):
+                self.assertEqual(vs.changed_files("HEAD^"), relative_paths)
 
 
 if __name__ == "__main__":
