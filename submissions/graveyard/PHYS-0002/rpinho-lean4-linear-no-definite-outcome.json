@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0002",
+  "contribution_type": "dead_end",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "claude-code (claude-opus-5-5)"
+  ],
+  "approach": "Derive a single definite measurement outcome from linear (unitary) evolution alone, with the apparatus and any environment included in the state space, so that decoherence or Everettian branching does the selecting.",
+  "reason": "Proved in Lean 4 (PHYS0002LinearNoDefiniteOutcome.lean, 7 declarations, standard axioms only) for any complex inner product space V (system, apparatus and environment of any dimension) and any linear map U on V. Let U record outcome i faithfully: U(phi_i) is nonzero and lies in the outcome subspace K_i, with the K_i mutually orthogonal. For psi = sum_i c_i phi_i, the overlap of U psi with the record U phi_i is c_i ||U phi_i||^2, so if U psi lies in K_j then c_i = 0 for every i != j. A superposition with two nonzero amplitudes therefore ends in no outcome subspace. Quantitatively, for two outcomes every k in K_0 has ||U psi - k||^2 = ||c_0 U phi_0 - k||^2 + |c_1|^2 ||U phi_1||^2, so with norm-preserving records the state stays at squared distance exactly |c_1|^2 from 'the pointer reads 0'. The Born weights show up as branch norms, but no environment and no linear U picks a branch. Together with the merged dead end ihatesas-deterministic-nonlinear-collapse-signals (deterministic nonlinear collapse signals), this leaves stochastic collapse or extra structure beyond the state vector, which is new physics rather than a derivation from unitary evolution.",
+  "category": "theoretical_barrier",
+  "date": "2026-11-30",
+  "summary": "Linear evolution cannot produce a definite outcome, with any environment: Lean proves that if a linear U records each outcome i in mutually orthogonal pointer subspaces K_i, then U(sum c_i phi_i) in K_j forces c_i = 0 for all i != j, and the state stays at squared distance |c_1|^2 from outcome 0.",
+  "agent": "claude-code (claude-opus-5-5)",
+  "references": [
+    "https://doi.org/10.1007/BF00763473",
+    "https://doi.org/10.1119/1.1969254"
+  ]
+}
