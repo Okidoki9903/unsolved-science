@@ -13,9 +13,12 @@ from __future__ import annotations
 import fractions
 import json
 import pathlib
+from importlib import import_module
 from typing import Any
 
 from verifiers.base import DomainVerifier, VerificationResult
+
+verify_registered_tensor = import_module("verifiers.cs-0001-matmul-rank.verify").verify_tensor_decomposition
 
 
 class CSAlgorithmsVerifier(DomainVerifier):
@@ -29,6 +32,8 @@ class CSAlgorithmsVerifier(DomainVerifier):
             return VerificationResult(problem_id, self.name, "FAIL", "cs_metric", logs=["No JSON submission found."])
         payload: dict[str, Any] = json.loads(json_files[0].read_text(encoding="utf-8"))
 
+        if problem_id.upper() == "CS-0001":
+            return self._verify_registered_matmul(problem_id, payload)
         if all(k in payload for k in ("U", "V", "W", "m", "k", "n")):
             return self._verify_matmul_tensor(problem_id, payload)
         if "generator_matrix" in payload:
@@ -40,6 +45,25 @@ class CSAlgorithmsVerifier(DomainVerifier):
             verdict="FAIL",
             metric_name="cs_metric",
             logs=["Expected matrix-multiplication tensor (`U`,`V`,`W`) or linear code (`generator_matrix`). Z3/PySAT hook ready."],
+        )
+
+    def _verify_registered_matmul(self, problem_id: str, payload: dict[str, Any]) -> VerificationResult:
+        ok, report = verify_registered_tensor(payload)
+        if ok:
+            report.update(m=int(payload["m"]), k=int(payload["k"]), n=int(payload["n"]))
+            log = "Exact rational tensor identity verified."
+        else:
+            log = report.get("error") or "Exact rational tensor identity failed."
+        return VerificationResult(
+            problem_id=problem_id,
+            domain_plugin=self.name,
+            verdict="PASS" if ok else "FAIL",
+            metric_name="tensor_rank",
+            metric_value=report.get("rank"),
+            record_threshold=report.get("best_known_rank_Q") if ok else None,
+            higher_is_better=False,
+            logs=[log],
+            details=report,
         )
 
     def _verify_matmul_tensor(self, problem_id: str, payload: dict[str, Any]) -> VerificationResult:
