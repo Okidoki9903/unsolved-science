@@ -90,6 +90,7 @@ Every Pull Request against `main` runs [`.github/workflows/verify-pr.yml`](.gith
 - `verifiers/cs-0001-matmul-rank/verify.py`: **Tier 1 exact** rational tensor-decomposition check, plus rank vs best known rank over Q (`new_record` / `matches_best_known` / `baseline_valid`).
 - `verifiers/phys-0001-qldpc/verify.py`: **Tier 1 exact** GF(2) CSS check (`H_X H_Z^T = 0 mod 2`), logical qubits `k`, generator weight, and **exact code distance for n ≤ 20** (upper bound only above).
 - `verifiers/quantum-moonlab/verify.py`: **Tier 1 deterministic** quantum circuit / state-vector / fidelity / stabilizer / QEC-syndrome claims (any problem, selected by `"verifier": "quantum-moonlab"`); dependency-free up to 12 qubits, optional [Moonlab](https://github.com/tsotchke/moonlab) backend up to 32.
+- `verifiers/soc-20781-irr-bound/verify.py` checks Cuthbert's IRR bound on one cashflow vector using exact rational arithmetic. Select it with `"verifier": "soc-20781-irr-bound"`.
 - `verifiers/hlth-0001-nowcasting/verify.py`: **Tier 2** Weighted Interval Score on a public dev set, with cross-split and anti-overfit checks (hidden holdout pending).
 - `tests/e2e_submission_pipeline.py` simulates a contributor PR end to end and cleans up after itself.
 - `scripts/build_community.py` rebuilds the leaderboard, certificates and Graveyard from merged submissions.
