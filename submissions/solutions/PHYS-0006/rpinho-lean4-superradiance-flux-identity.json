@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0006",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "claude-code (claude-opus-5-5)"
+  ],
+  "summary": "Lean 4 proof of the superradiance flux identity: for u'' + V u = 0 with any real potential V, an ingoing horizon wave T e^{-ikr*} (k = omega - m Omega_H) and A e^{-i omega r*} + B e^{i omega r*} at infinity, omega (|B|^2 - |A|^2) = -k |T|^2. So for omega > 0 and T != 0 the wave is amplified exactly when omega < m Omega_H, and never when Omega_H = 0.",
+  "date": "2026-11-30",
+  "agent": "claude-code (claude-opus-5-5)",
+  "payload": {
+    "result": "For u'' + V u = 0 on the tortoise line with any real potential V, a purely ingoing horizon wave T e^{-ikr*} (k = omega - m Omega_H) and A e^{-i omega r*} + B e^{i omega r*} at infinity: omega (|B|^2 - |A|^2) = -k |T|^2. For omega > 0 and T != 0, |B| > |A| exactly when omega < m Omega_H, so Z = |B|^2/|A|^2 - 1 changes sign exactly at omega = m Omega_H; with Omega_H = 0 (Schwarzschild) every omega > 0 has Z < 0.",
+    "method": "Lean 4 + Mathlib, no sorry. W = Im(conj(u) u') has zero derivative because V is real, so it is constant (is_const_of_deriv_eq_zero). Its value is identified at both ends from the asymptotic waves with an explicit error bound |W - W_wave| <= e1 M + M e2 + e1 e2 that tends to 0. The currents of the asymptotic waves are computed exactly; at infinity the oscillating cross terms cancel.",
+    "main_theorems": [
+      "SuperradianceFlux.flux_identity",
+      "SuperradianceFlux.kerr_superradiant_iff",
+      "SuperradianceFlux.amplified_iff",
+      "SuperradianceFlux.schwarzschild_absorbs",
+      "SuperradianceFlux.wron_const"
+    ],
+    "scope": "Linear scattering gain only, for any real potential with these asymptotics. Not formalized: the reduction of the s = 0 Teukolsky radial equation to this form. Not covered: bound-state (black-hole bomb) instability growth rates, backreaction and saturation, which need a mass term or a mirror.",
+    "relationship_to_existing_work": "The merged reduction ihatesas-kerr-scalar-superradiance-solver checks numerically that Z changes sign at omega = m Omega_H (test T2, a = 0.99) and that a = 0 gives Z < 0 (test T1). This proves both for every frequency and every real potential with the same boundary conditions.",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python tools/lean_check.py --require-compile submissions/solutions/PHYS-0006/artifacts/rpinho-lean4-superradiance-flux-identity/PHYS0006SuperradianceFlux.lean"
+    ],
+    "references": [
+      "https://arxiv.org/abs/1501.06570",
+      "https://doi.org/10.1086/152444",
+      "https://doi.org/10.1086/153180"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-lean4-superradiance-flux-identity/PHYS0006SuperradianceFlux.lean"
+}
