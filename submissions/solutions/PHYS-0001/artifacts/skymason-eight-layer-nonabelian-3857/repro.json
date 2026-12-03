@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "title": "Eight-layer extraction on a finite 3,857-qubit nonabelian CSS code",
+  "entrypoint": {
+    "script": "replay_cover.py",
+    "command": "python replay_cover.py --rerun",
+    "expected_runtime_minutes": 12
+  },
+  "environment": {
+    "python": "3.12",
+    "requirements": "requirements.txt",
+    "hardware": "x86_64 Linux CPU; up to four processes"
+  },
+  "random_seed": 929340000,
+  "deterministic_notes": "Independent seeds derive from probability, schedule and basis. The archived calendar is used for exact replay. Fixed banks used 80 shots per basis and circuit. Circuit fault-distance lower bounds are conditional on static distances in PR #3991.",
+  "datasets": [
+    {
+      "name": "Archived nonabelian cover construction",
+      "url": "https://raw.githubusercontent.com/SkyMason/unsolved-science/f073195b8699a0530fbb99bbaa0052534646f3d9/submissions/solutions/PHYS-0001/artifacts/skymason-nonabelian-3857-distance-18/construction.json",
+      "sha256": "5ee99c82bc01d822a424e0fe898280b811ff9878596f657a4e634fa9b9027ca1",
+      "license": "MIT (repository)"
+    },
+    {
+      "name": "Pinned circuit-comparison harness",
+      "url": "https://raw.githubusercontent.com/SkyMason/unsolved-science/f906c57d530c3a7f500c98b83825c802e3a87369/submissions/solutions/PHYS-0001/artifacts/skymason-eight-layer-css-memory/compare.py",
+      "sha256": "85f78415c4dfe07baacbf5071e74ec23d8c159f1ea46e1cc90d1fadcf44a88cf",
+      "license": "MIT (repository)"
+    }
+  ],
+  "files": [
+    {
+      "path": "COVER-REPORT.md",
+      "sha256": "e490fba70c684846d870ed417210a5e2d60db97b1053813c0e658f757233042b"
+    },
+    {
+      "path": "calendar_8.json",
+      "sha256": "6a736a715146557ba8cc0e90fea4ef166319a86a0a281bf7b2be2f20d2382cb9"
+    },
+    {
+      "path": "certify_cover.py",
+      "sha256": "62d79f39ca71d2738bbcd175cc49dabf54f63867fe98d6c13c32af232c48103b"
+    },
+    {
+      "path": "construction.json",
+      "sha256": "5ee99c82bc01d822a424e0fe898280b811ff9878596f657a4e634fa9b9027ca1"
+    },
+    {
+      "path": "cover-banks.json",
+      "sha256": "c37cbcadcf262b7bab1ba8236aadc9cfcadbca9056ba0189e4a1e44960be98e9"
+    },
+    {
+      "path": "cover-gf2.json",
+      "sha256": "b30fb9a6f808ed133fa27cfcb561b1128693bb641816c4d7bb3d615104a3a1db"
+    },
+    {
+      "path": "cover-summary.json",
+      "sha256": "638042472267fc03138519ee9e6eff98300359e00a6796262630f155cf8425f9"
+    },
+    {
+      "path": "cover_audit.py",
+      "sha256": "133a613b256e636ff5831bf9c3f51b8c32d03220264681bd86b0f8b16e0855c0"
+    },
+    {
+      "path": "cover_certificate.jsonl",
+      "sha256": "75c9ff0a0d232d313bf6d0c0696df6c0ab93ed25faa585d5e503489560aa95ce"
+    },
+    {
+      "path": "prior-inputs.sha256",
+      "sha256": "f6d74da270087e8cf152c9e0464049624944ab449ebfbc02c2b435997aa3ff6e"
+    },
+    {
+      "path": "rank_cover.py",
+      "sha256": "4bb5b11c8d93a892842909663d6537f763e647a73c100f7c07b0ce9085fe7847"
+    },
+    {
+      "path": "replay_cover.py",
+      "sha256": "fe532089f39f955d8d13bf353dcc7e0e1a412602ba2cff9cb84dc75b7917b248"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "9409993a38997a76633511b5f5e2a9bef32f08b5bf3a99285d42e32f5675b7cc"
+    },
+    {
+      "path": "schedule.py",
+      "sha256": "09fa54b528303c882079c35f23ac735642b964423730d32d58b441ea7039f62d"
+    },
+    {
+      "path": "setup_cover.py",
+      "sha256": "c982fbb4fd61758c8c4c53ec09e71cb7b1710b1c6901604f9de6d62bf0ae40d8"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "physical_qubits",
+      "value": 3857,
+      "tolerance": 0,
+      "output_file": "cover-summary.json"
+    },
+    {
+      "metric": "schedule_entangling_layers",
+      "value": 8,
+      "tolerance": 0,
+      "output_file": "cover-summary.json"
+    },
+    {
+      "metric": "conditional_fault_distance_X_memory_minimum",
+      "value": 6,
+      "tolerance": 0,
+      "output_file": "cover-summary.json"
+    },
+    {
+      "metric": "conditional_fault_distance_Z_memory_minimum",
+      "value": 7,
+      "tolerance": 0,
+      "output_file": "cover-summary.json"
+    }
+  ]
+}
