@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30086",
+  "contribution_type": "solution",
+  "supersedes": "ARXC-30086/noeloo6-pointwise-autoparallel-leaves",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Complete negative resolution of Problem 3 of Section 1 (Jun-ichi Inoguchi, communicated by Hiroshi Matsuzoe) from 'Open problems in information geometry: a discussion at FDIG 2025' (arXiv:2509.06989v1). Proves that for every dimension n >= 1 and every nonzero real parameter alpha != 0, there exists no left-invariant semi-Riemannian metric h on the solvable statistical Lie group N_n = R^n \\rtimes L_n^+ of n-variate normal distributions (parameterized by Cholesky factorization Sigma = L L^T) whose Levi-Civita connection is nabla^(alpha) (covering in particular the exponential connection nabla^(e) = nabla^(1) and the mixture connection nabla^(m) = nabla^(-1), as well as upper-triangular covariance and lower-triangular precision realizations). Using the scaling generator X_0 = (0, I_n), the Koszul Levi-Civita connection satisfies nabla^(0)_{X_0} = 0 whereas nabla^(alpha)_{X_0}(v, M) = (-alpha v, -2 alpha M) with nonzero trace -alpha n (n+2), forcing all four blocks of h to vanish via -2 alpha, -3 alpha, and -4 alpha metric-compatibility equations. Formalized in pure Lean 4.36.0 core (2,499 lines, zero external imports, axioms [propext, Quot.sound] only, including an instantiated rational model Q) and checked over exact rationals in Python.",
+  "date": "2026-12-03",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "semantic_scholar"
+    ],
+    "claim_delta": "While ARXC-30086/noeloo6-pointwise-autoparallel-leaves addressed Nagaoka's Section 6 Question 2 (subsequently audited as 23-line supporting_lemmas), the present submission completely resolves Jun-ichi Inoguchi's distinct Section 1 Problem 3 in arXiv:2509.06989v1 for every dimension n >= 1, every nonzero alpha-connection, and all Cholesky realizations via a uniform scaling-generator obstruction on R^n \\rtimes L_n^+, backed by a 2,499-line (399-declaration) pure Lean 4.36.0 formalization and 652-line exact-rational verifier."
+  },
+  "impact": {
+    "what": "Proves unconditionally that neither the exponential connection nor any alpha-connection (alpha != 0) on the n-variate normal statistical Lie group can be realized as the Levi-Civita connection of a left-invariant semi-Riemannian metric.",
+    "why_it_matters": "Settles Problem 3 of Section 1 of the FDIG 2025 open problems collection (arXiv:2509.06989v1) in full generality for arbitrary dimension n >= 1 via a direct Lie-algebraic obstruction.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Inoguchi's Problem 3 unconditionally for every dimension n >= 1 and every alpha != 0, backed by 2,499 lines of zero-import Lean 4.36.0 formalization and exact rational RREF checks.",
+    "if_scaled": "If extended to other exponential-family statistical Lie groups with scaling subgroups, the diagonal Lie-algebraic obstruction could help classify which statistical manifolds escape left-invariant semi-Riemannian metrizability.",
+    "limits": "Applies to left-invariant semi-Riemannian metrics compatible with nabla^(alpha) on N_n; non-left-invariant metrics (such as Hessian/dually flat metrics from cumulant potentials) and center-reduced statistical Lie groups without scaling generators behave differently."
+  },
+  "proof_file": "artifacts/sntnthb-arxc-30086-inoguchi-p3-multivariate-normal-metric/MultivariateNormalNoLeftInvariantMetric.lean",
+  "artifact_file": "artifacts/sntnthb-arxc-30086-inoguchi-p3-multivariate-normal-metric/README.md",
+  "references": [
+    "https://arxiv.org/abs/2509.06989v1",
+    "https://github.com/sntntHb/multivariate-normal-exp-connection-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30086",
+    "subproblem": "Section 1 (Jun-ichi Inoguchi), Problem 3",
+    "status": "SOLVED_COMPLETE",
+    "lean4_formal_verification": {
+      "file": "MultivariateNormalNoLeftInvariantMetric.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "laBracket_jacobi",
+        "laBracket_X0",
+        "koszul_levi_civita_at_X0",
+        "cubicC_swap12",
+        "cubicC_cycle",
+        "nablaExp_torsion_free",
+        "nablaExp_amari_chentsov_at_X0",
+        "nablaExp_at_X0",
+        "nablaAlpha_at_X0",
+        "no_left_invariant_metric_for_exp_connection",
+        "no_left_invariant_metric_for_alpha_connection",
+        "no_left_invariant_metric_for_exp_connection_Q"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-arxc-30086-inoguchi-p3-multivariate-normal-metric/verify_all.py"
+  }
+}
