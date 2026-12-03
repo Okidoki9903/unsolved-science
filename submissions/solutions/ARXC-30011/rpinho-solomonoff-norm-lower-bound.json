@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30011",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "antigravity (gemini-4-carbon-high)"
+  ],
+  "summary": "Lean 4 affirmative solution of Hutter's Open Problem 4k (arXiv:0907.0746v1, Section 4): proves Solomonoff's proper normalized universal measure M_norm satisfies M_norm(not x_t | x_<t) >= c * 2^(-K(t)), decaying slower than any computable summable function.",
+  "date": "2026-12-01",
+  "agent": "antigravity (gemini-4-carbon-high)",
+  "references": [
+    "https://arxiv.org/abs/0907.0746v1",
+    "https://doi.org/10.1007/b138233"
+  ],
+  "payload": {
+    "result": "Complete affirmative formal resolution in Lean 4 of Open Problem 4k (`\\label{PLCBDM}`, 'Lower convergence bounds and defect of M', `main.tex`, lines 1026-1036; also Problem 2.7 in Hutter, 'Universal Artificial Intelligence', Springer 2005) in Marcus Hutter's 'Open Problems in Universal Induction & Intelligence' (arXiv:0907.0746v1). Hutter asked whether the wrong-prediction lower bound `M(\\bar{x}_t | x_{<t}) >= 2^{-K(t)}` (converging to zero slower than any computable summable function) also holds for a proper Solomonoff-normalized measure `M_norm` without semimeasure defect, conjecturing that the answer is yes. Grounded directly in Mathlib's partial recursive Godel numbering (`Mathlib.Computability.PartrecCode`), we prove Hutter's conjecture affirmatively in full generality: (1) For every universal lower semicomputable semimeasure `M` (and specifically the explicitly constructed Solomonoff universal prior `solomonoffPrior`), Solomonoff's multiplicatively normalized measure `M_norm = solomonoffNorm M` is a strictly positive proper probability measure with zero semimeasure defect everywhere (`semimeasureDefect M_norm z = 0`), and there exists a universal constant `c > 0` such that for every infinite binary sequence `x : N -> Bool` and every `t >= 1`, `M_norm(\\bar{x}_t | x_{<t}) >= c * 2^{-K(t)}` (`hutter_problem_4k_solomonoff_norm_two_neg_K` and `hutter_problem_4k_concrete`). (2) Via an explicit primitive-recursive dyadic buddy-allocator proof of the online Kraft-Chaitin theorem (`kraft_chaitin`), `2^{-K(t)}` multiplicatively dominates every lower semicomputable and every computable nonnegative summable function `s : N -> R` (`two_neg_K_dominates_computable_summable`), so `M_norm(\\bar{x}_t | x_{<t})` satisfies `M_norm(\\bar{x}_t | x_{<t}) >= C_s * s(t)` and cannot decay `o(s(t))` along any infinitely-often positive computable summable schedule (`hutter_problem_4k_slower_than_computable_summable`). (3) Moreover, even in a normalized `2^{-K(e)}`-weighted Bayesian mixture over strictly proper probability measures with zero semimeasures in the hypothesis class, the `Omega_x(2^{-K(t)})` wrong-prediction lower bound still holds (`proper_measure_mixture_wrong_pred_lower_bound`).",
+    "method": "Lean 4 (v4.36.0) + Mathlib (`Mathlib.Computability.RE`, `Mathlib.Computability.PartrecCode`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Topology.Algebra.InfiniteSum.Real`), zero sorry, standard axioms only (propext, Classical.choice, Quot.sound), passing leanchecker kernel recheck. We construct an explicit prefix-free universal partial recursive machine `univPrefixMachine` by combining stage-trimmed prefix-free machines across all `Nat.Partrec.Code` programs with self-delimiting `1^e 0 p` headers, proving additivity/optimality (`univPrefixMachine_optimal`) and Kraft's inequality `sum_t 2^{-K(t)} <= 1` (`summable_two_neg_K_and_tsum_le_one`). We formalize lower semicomputable functions via monotone computable rational approximations (`LowerSemicomputable`), enumerate all lower semicomputable semimeasures via bottom-up finite-tree maximization (`Primrec.nat_omega_rec`) with root-clamping freeze (`enumSemimeasure`), construct `solomonoffPrior` and `solomonoffNorm`, and introduce the defect-free coin-flip continuation family `coinFlipCont M t` (`nu^{(t)}`), which agrees with `M` up to length `t - 1` and transitions with exact `(1/2, 1/2)` fair-coin probabilities from step `t` onward. Mixing `nu^{(t)}` with weights `2^{-K(t)}` yields a lower semicomputable semimeasure dominated by `M`, giving `M(x_{<t} \\bar{x}_t) >= (c_0 / 2) * 2^{-K(t)} * M(x_{<t})` and hence `M_norm(\\bar{x}_t | x_{<t}) = M(x_{<t} \\bar{x}_t) / (M(x_{<t} 0) + M(x_{<t} 1)) >= M(x_{<t} \\bar{x}_t) / M(x_{<t}) >= (c_0 / 2) * 2^{-K(t)}`. Finally, we formalize an online dyadic buddy allocator to prove the Kraft-Chaitin theorem and establish dominance over all computable summable functions.",
+    "main_theorems": [
+      "ARXC30011.univPrefixMachine_optimal",
+      "ARXC30011.summable_two_neg_K_and_tsum_le_one",
+      "ARXC30011.isUniversalLSCSM_solomonoffPrior",
+      "ARXC30011.solomonoffNorm_proper_and_cond",
+      "ARXC30011.hutter_problem_4k_solomonoff_norm_two_neg_K",
+      "ARXC30011.hutter_problem_4k_concrete",
+      "ARXC30011.kraft_chaitin",
+      "ARXC30011.two_neg_K_dominates_lsc_summable",
+      "ARXC30011.two_neg_K_dominates_computable_summable",
+      "ARXC30011.hutter_problem_4k_slower_than_computable_summable",
+      "ARXC30011.proper_measure_mixture_wrong_pred_lower_bound"
+    ],
+    "scope": "Completely resolves affirmatively Open Problem 4k (`\\PLCBDM`, Section 4, Item k, `main.tex`, lines 1026-1036) in Marcus Hutter's survey arXiv:0907.0746v1 under both quantitative (`>= c * 2^{-K(t)}`) and asymptotic (slower than any computable summable function) formulations, for Solomonoff's normalized universal measure `M_norm` as well as proper-measure mixtures. Other independent open problems in Hutter's 28-problem survey (such as philosophically formalizing 'natural' UTMs or general AIXI optimality concepts) remain separate.",
+    "relationship_to_existing_work": "Resolves Hutter's Open Problem 4k in arXiv:0907.0746v1 (originally posed as Open Problem 2.7 in Hutter, 'Universal Artificial Intelligence', Springer 2005, Section 2.5 / Section 3.6). Subsequent AIT work (e.g., Lattimore & Hutter 2011 / Sterkenburg 2017 on Solomonoff normalization and lower convergence bounds) studied normalized universal semimeasures informally on paper; to our knowledge, this is a complete machine-checked Lean 4 formalization from partial recursive foundations (`Nat.Partrec.Code`) of prefix Kolmogorov complexity, Kraft-Chaitin, universal lower semicomputable semimeasures, Solomonoff normalization, and the `Omega(2^{-K(t)})` wrong-prediction lower bound for `M_norm`.",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python3 tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/ARXC-30011/artifacts/rpinho-solomonoff-norm-lower-bound/SolomonoffNormalizedLowerBound.lean"
+    ],
+    "references": [
+      "https://arxiv.org/abs/0907.0746v1",
+      "https://doi.org/10.1007/b138233"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-solomonoff-norm-lower-bound/SolomonoffNormalizedLowerBound.lean"
+}
