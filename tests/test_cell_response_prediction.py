@@ -160,6 +160,13 @@ class CellResponsePredictionTests(unittest.TestCase):
         self.assertTrue(res.ok, res.errors)
         self.assertTrue(any("computational prediction, not a lab result" in h.lower() for h in res.human_review))
 
+    def test_rejects_revision_that_is_not_a_full_commit_sha(self) -> None:
+        for slug, rev in (("rev-stable", "stable"), ("rev-tag", "v1.0.0"), ("rev-short", PINNED_REV[:12])):
+            p, _ = self._write_fixture(slug, override_crp={"revision": rev})
+            res = sl.check_submission(p, lambda _pid: None)
+            self.assertFalse(res.ok, rev)
+            self.assertTrue(any("40" in e and "revision" in e for e in res.errors), res.errors)
+
     def test_rejects_mutable_revision_missing_seed_missing_smiles_bad_hash_and_prose(self) -> None:
         # 1. Mutable revision ("main")
         p1, _ = self._write_fixture("bad-rev", override_crp={"revision": "main"})
