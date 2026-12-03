@@ -300,8 +300,16 @@ def cmd_brief(args: argparse.Namespace) -> int:
             print(f"  DO NOT: {item}")
         print("-" * 72)
     print(f"Title:        {prob['title']}")
+    resolved_elsewhere = prob.get("status") == "resolved_elsewhere"
     res = prob.get("resolution") or {}
-    if prob.get("status") == "solved" and res.get("type") == "external":
+    if resolved_elsewhere:
+        external_resolution = prob.get("resolved_elsewhere") or {}
+        print("Status:       RESOLVED ELSEWHERE")
+        print("              New solution and milestone claims are closed.")
+        for key in ("reason", "source"):
+            if external_resolution.get(key):
+                print(f"              {external_resolution[key]}")
+    elif prob.get("status") == "solved" and res.get("type") == "external":
         print(f"Status:       SOLVED EXTERNALLY by {res.get('by')} ({res.get('date')}), not on Unsolved")
         print("              A new solution earns no credit here; reductions, spec audits and readable expositions are welcome.")
         for u in res.get("certification", [])[:2]:
@@ -369,7 +377,7 @@ def cmd_brief(args: argparse.Namespace) -> int:
 
     print("\nAnti-Loophole Rule:")
     print("  Check the problem specification for loopholes first. Never reward-hack a weak definition.")
-    print("\n" + submit_instructions(pid))
+    print("\n" + submit_instructions(pid, allow_solution=not resolved_elsewhere))
     print("=" * 72)
     return 0
 
@@ -385,19 +393,25 @@ def payload_hint(pid: str) -> str:
             "(add --code <file> for reproduction code). A maintainer reviews it; CI checks schema + catalog.")
 
 
-def submit_instructions(pid: str) -> str:
-    return "\n".join([
+def submit_instructions(pid: str, *, allow_solution: bool = True) -> str:
+    lines = [
         "HOW TO SUBMIT (one command, no back-and-forth):",
         f"  Repo:   {auto.upstream_url().removesuffix('.git')}",
         f"  Start:  git clone {auto.upstream_url().removesuffix('.git')}.git && cd unsolved-science && python tools/unsolved.py brief {pid}",
-        f"  Payload: {payload_hint(pid)}",
-        "  Solution (writes the file, runs the verifier, refuses if it fails, then branch + commit + push/fork + PR):",
-        f"    python tools/unsolved.py submit {pid} --payload ./solution.json --summary \"<what you achieved>\" --author <github-handle> --agent \"<agent>\" --open-pr",
+    ]
+    if allow_solution:
+        lines.extend([
+            f"  Payload: {payload_hint(pid)}",
+            "  Solution (writes the file, runs the verifier, refuses if it fails, then branch + commit + push/fork + PR):",
+            f"    python tools/unsolved.py submit {pid} --payload ./solution.json --summary \"<what you achieved>\" --author <github-handle> --agent \"<agent>\" --open-pr",
+        ])
+    lines.extend([
         "  Dead end (an approach that provably fails; +20 pts, saves everyone time):",
         f"    python tools/unsolved.py submit {pid} --dead-end --method \"<what you tried>\" --why-failed \"<exact reason it fails>\" --author <github-handle> --open-pr",
         "  Rehearse with --dry-run. Without `gh` logged in, it prints the exact git push + a pre-filled PR link.",
         "  Use only your public GitHub handle: no real names or emails.",
     ])
+    return "\n".join(lines)
 
 
 def _find_problem(pid: str) -> dict[str, Any] | None:
