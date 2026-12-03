@@ -12,7 +12,7 @@
     "hardware": "CPU"
   },
   "random_seed": 20261202,
-  "deterministic_notes": "CGMacros uses deterministic joins, sorting and filters, and a fixed participant-bootstrap seed. openhumans/audit.py and verify_sql.py replay the public-record census. bench-7297 gives exact decimals at native times. adaptive-74531 checks both arm–wrist model-label interpretations with independent workbook parsing, cumulative counts and an assignment solver. damiano-2013 independently recovers the Boston marks, checks bounded assignments by primal and dual costs, and certifies the least time windows. tucker-bilateral verifies the complete Minnesota source blobs, compares two archived layouts, checks all chronological matches and assignment costs, and measures 15-minute mobility. charm-ring checks all seven sessions by independent OOXML decoding, dense and sparse assignments, cumulative counts and a continuous source-cell sensitivity. lausanne-multisensor replays independent GitHub and Zenodo copies, clock alignment, assignments and graph mobility.",
+  "deterministic_notes": "CGMacros uses deterministic joins, sorting and filters, and a fixed participant-bootstrap seed. openhumans/audit.py and verify_sql.py replay the public-record census. bench-7297 gives exact decimals at native times. adaptive-74531 checks both arm–wrist model-label interpretations with independent workbook parsing, cumulative counts and an assignment solver. damiano-2013 independently recovers the Boston marks, checks bounded assignments by primal and dual costs, and certifies the least time windows. tucker-bilateral verifies Minnesota source blobs, compares two archived layouts, checks all chronological matches and assignment costs, and measures 15-minute mobility. charm-ring checks all seven sessions by independent OOXML decoding, dense and sparse assignments, cumulative counts and a continuous source-cell sensitivity. lausanne-multisensor replays independent GitHub and Zenodo copies, clock alignment, assignments mobility and critical windows with Hall certificates.",
   "datasets": [
     {
       "name": "CGMacros source archive (Gutierrez-Osuna, Kerr, Mortazavi and Das)",
@@ -74,7 +74,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "b20bfcae29a637f555c54121a5b44a116f3056c44f4eba28f46f1376dbee9177"
+      "sha256": "b70e5161bc9d41d90db321006aed22cd857ad8d892ec11db9b771c5a2d852131"
     },
     {
       "path": "adaptive-74531/README.md",
@@ -222,7 +222,7 @@
     },
     {
       "path": "lausanne-multisensor/README.md",
-      "sha256": "0111b4946aef7e31c5133f6ed7b3c0240dbbcee96ba6fbbb778c1d9665e77bc4"
+      "sha256": "037c07bcdb9f22b94e5750458ef21ae03a345eb3a8b5ee503af2943acf9b2c87"
     },
     {
       "path": "lausanne-multisensor/agreement.py",
@@ -251,6 +251,30 @@
     {
       "path": "lausanne-multisensor/verify_lausanne.py",
       "sha256": "c0ae80d2e56085025885dd587efe2f498760a1b282f2c20e490fa074f1b810db"
+    },
+    {
+      "path": "lausanne-multisensor/verify_windows.py",
+      "sha256": "820713b710165038b154d64f0fcb059005750e3a36e0f3352e6fa74045ef3ad5"
+    },
+    {
+      "path": "lausanne-multisensor/window-results.json",
+      "sha256": "b2f47228d3648686f6f9f6ee563895ff994305c2c549e8625a8f33de8c2fabb8"
+    },
+    {
+      "path": "lausanne-multisensor/window-verification.json",
+      "sha256": "f4b418ca6656314754e6381dd3b28f77e8f0a1c7baed2f2bc2770f7e0a5a69dc"
+    },
+    {
+      "path": "lausanne-multisensor/windows-protocol.md",
+      "sha256": "f07a9fbdc17fb53f44a87d55fd17732f772129ce6b043005cdbc014226ce6108"
+    },
+    {
+      "path": "lausanne-multisensor/windows.md",
+      "sha256": "0d5fc6135e53fe604c24d351370b5223c94fe46000b20dc9b7bbf28a1dac505c"
+    },
+    {
+      "path": "lausanne-multisensor/windows.py",
+      "sha256": "daceb03b4aace305fa6cb10dfc0cdc8a84a48a28ebd53824e37687d3139dc402"
     },
     {
       "path": "openhumans/README.md",

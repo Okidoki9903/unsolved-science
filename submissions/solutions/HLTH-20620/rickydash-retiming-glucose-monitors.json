@@ -6,7 +6,7 @@
   "models_or_engines": [
     "GPT-6"
   ],
-  "summary": "In 44 CGMacros wearers, 95.96% of the arm–abdomen gap survived optimal within-day reassignment. In a separate 18-person arm–wrist study, 68.46% survived unrestricted within-person reassignment using the time-series labels and 55.63% using two other panels' labels. Six returning participants retained 65.42%. In a separate six-adult, three-commercial-monitor trial, five adults contributed nine visits with all comparisons at two minutes. The residual was 67.15% across 11,371 pair observations. All twelve visits contributed at 150 seconds, leaving 67.63%. Limiting each new match to 15 minutes left 99.64% on the two-minute support. The median horizon needed to attain the unrestricted minimum was 19.85 hours across the 27 complete-visit comparisons. In the independent Minnesota bilateral Libre Pro cohort, 13 adults supplied 54,176 pairs on 677 days. Unrestricted within-day reassignment retained 89.31% of the mean difference, and a 15-minute limit retained 99.9945%. In seven CHARM sweat-ring sessions from two people, 234 published clock-time pairs retained 99.21% of the mean gap with a 15-minute limit and 56.60% with unrestricted within-session retiming. Omitting one CGM value reported as 6 mg/dL gave 99.19% and 55.68%. In five Lausanne bilateral Libre Pro wearers, 4,496 time-matched pairs across 48 days had a mean absolute difference of 0.35986 mmol/L. Unrestricted within-day reassignment retained 74.20%. A 15-minute limit permitted only the original complete pairing on every eligible day.",
+  "summary": "In 44 CGMacros wearers, 95.96% of the arm–abdomen gap survived optimal within-day reassignment. In a separate 18-person arm–wrist study, 68.46% survived unrestricted within-person reassignment using the time-series labels and 55.63% using two other panels' labels. Six returning participants retained 65.42%. In a separate six-adult, three-commercial-monitor trial, five adults contributed nine visits with all comparisons at two minutes. The residual was 67.15% across 11,371 pair observations. All twelve visits contributed at 150 seconds, leaving 67.63%. Limiting each new match to 15 minutes left 99.64% on the two-minute support. The median horizon needed to attain the unrestricted minimum was 19.85 hours across the 27 complete-visit comparisons. In the independent Minnesota bilateral Libre Pro cohort, 13 adults supplied 54,176 pairs on 677 days. Unrestricted within-day reassignment retained 89.31% of the mean difference, and a 15-minute limit retained 99.9945%. In seven CHARM sweat-ring sessions from two people, 234 published clock-time pairs retained 99.21% of the mean gap with a 15-minute limit and 56.60% with unrestricted within-session retiming. Omitting one CGM value reported as 6 mg/dL gave 99.19% and 55.68%. In five Lausanne bilateral Libre Pro wearers, 4,496 time-matched pairs across 48 days had a mean absolute difference of 0.35986 mmol/L. Unrestricted within-day reassignment retained 74.20%. A 15-minute limit permitted only the original complete pairing on every eligible day. In Lausanne the median window needed to attain the unrestricted minimum was 8 h 45 min. A one-hour limit retained 89.45%.",
   "date": "2026-12-02",
   "agent": "Codex",
   "proof_file": "artifacts/rickydash-retiming-glucose-monitors/repro.json",
@@ -157,12 +157,29 @@
       ],
       "days_with_alternative_15_minute_pairing": 0,
       "nonoverlapping_extra_filename_pairs": 2,
-      "evidence": "artifacts/rickydash-retiming-glucose-monitors/lausanne-multisensor/README.md"
+      "evidence": "artifacts/rickydash-retiming-glucose-monitors/lausanne-multisensor/README.md",
+      "fraction_remaining_by_window_minutes": {
+        "15": 1.0,
+        "30": 0.96447092,
+        "60": 0.89452354,
+        "120": 0.84207332
+      },
+      "unrestricted_minimum_window_minutes_min_median_max": [
+        19,
+        525.0,
+        1174
+      ],
+      "first_alternative_window_minutes_range": [
+        19,
+        20
+      ],
+      "sixty_minute_windows_attaining_unrestricted": 1,
+      "window_certificate": "artifacts/rickydash-retiming-glucose-monitors/lausanne-multisensor/windows.md"
     }
   },
   "novelty": {
     "class": "new_result",
-    "claim_delta": "The Lausanne Multi-Sensor Study supplies a separate, source-documented bilateral Libre Pro cohort. Independent replays of both archives verified 74.20% residual disagreement after unrestricted within-day matching and showed the 15-minute result is forced by the timestamps on all 48 eligible days.",
+    "claim_delta": "On 48 Lausanne bilateral Libre Pro days, the least window permitting another pairing was 19–20 minutes. The median window attaining the unrestricted agreement bound was 8 h 45 min. Primal, dual and Hall certificates distinguish an impossible pairing from an attainable optimum.",
     "searched": [
       "primary_source_papers",
       "upstream_pull_requests",
