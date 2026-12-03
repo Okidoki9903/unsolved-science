@@ -459,6 +459,20 @@ class IssueFromRawTests(unittest.TestCase):
         self.assertEqual(parsed.author, "bob")
         self.assertEqual(parsed.head_ref, "submit/cs-0001-bob-hello")
 
+    def test_inflight_lists_pr_with_colon_title_and_custom_branch(self) -> None:
+        raw = {
+            "number": 3995,
+            "title": "MATH-10170: improve nine finite tripod packings",
+            "head": {"ref": "nixhound/math-10170-20261202"},
+        }
+        items = L.inflight_items([], [L.pr_from_raw(raw)], problem_id="MATH-10170", now=NOW)
+        listed = [(item["kind"], item["number"]) for item in items]
+        self.assertEqual(listed, [("open_pr", 3995)])
+
+    def test_colon_title_requires_a_complete_problem_id_prefix(self) -> None:
+        self.assertIsNone(L.extract_problem_id_from_pr("Notes on MATH-10170: packings"))
+        self.assertIsNone(L.extract_problem_id_from_pr("MATH-101701: too many digits"))
+
 
 if __name__ == "__main__":
     unittest.main()
