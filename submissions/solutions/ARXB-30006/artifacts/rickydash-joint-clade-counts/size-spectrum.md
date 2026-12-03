@@ -50,7 +50,7 @@ $$
  2\exp\!\left(-\frac{(\log 2)b^2}{18nH_n}\right).
  \tag{5}
 $$
-The uniform bound on $H_n/\log n$ for $n\ge2$ makes every fixed power of $D_n/s$ uniformly integrable. It upgrades the unweighted convergences above to all finite $L^p$, including the $\ell^1$ norm of the histogram error and (3). This is an upper tail bound at the scale of the total diversity. Its fluctuation order about its expectation remains open.
+The uniform bound on $H_n/\log n$ for $n\ge2$ makes every fixed power of $D_n/s$ uniformly integrable. It upgrades the unweighted convergences above to all finite $L^p$, including the $\ell^1$ norm of the histogram error and (3). This is an upper tail bound at the scale of the total diversity. Subsequent bounds give standard deviation $n^{1/4+o(1)}$. Its exact logarithmic order and limiting distribution remain open. [Variance proof](./diversity-variance.md)
 
 ## A transition for powers of observed frequencies
 

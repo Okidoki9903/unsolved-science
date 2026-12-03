@@ -12,7 +12,7 @@
     "hardware": "CPU, C++17 g++ with unsigned __int128 (tested with GCC 14.2.0)"
   },
   "random_seed": 0,
-  "deterministic_notes": "Exact rational joint-profile enumeration, FLINT/Arb covariance enclosures and occupation recurrences. Growing-size moments use independent root-split recursions. Size-spectrum histograms use 176-bit Arb and 1024-bit marked-subset inversion. First absent sizes use binary64 intervals and exact rational sums checked by dyadic intervals and small-tree enumeration. The diversity correction uses 60-bit integer intervals, a separate oriented per-leaf recursion, two infinite sums, half-integer derivatives and binomial inversion. The old 4098-leaf covariance example uses binary64. Its last digits can vary by BLAS implementation. Lean 4.36.0 checks selected lemmas. JointCounts.lean also uses Mathlib v4.36.0. No stochastic sampling. The sharp first gap uses 192-bit Arb convolutions, bounded binary64 split sums and fourth/fifth Bonferroni bounds.",
+  "deterministic_notes": "Exact rational joint-profile enumeration, FLINT/Arb covariance enclosures and occupation recurrences. Growing-size moments use independent root-split recursions. Size-spectrum histograms use 176-bit Arb and 1024-bit marked-subset inversion. First absent sizes use binary64 intervals and exact rational sums checked by dyadic intervals and small-tree enumeration. The diversity correction uses 60-bit integer intervals, a separate oriented per-leaf recursion, two infinite sums, half-integer derivatives and binomial inversion. The old 4098-leaf covariance example uses binary64. Its last digits can vary by BLAS implementation. Lean 4.36.0 checks selected lemmas. JointCounts.lean also uses Mathlib v4.36.0. No stochastic sampling. The sharp first gap uses 192-bit Arb convolutions, bounded binary64 split sums and fourth/fifth Bonferroni bounds. Diversity variance uses single- and pair-avoidance recursions, explicit local switches and independent conditional shape enumeration.",
   "datasets": [
     {
       "name": "Published mathematical specification only; the reproduction requires no empirical datasets",
@@ -28,6 +28,10 @@
       "sha256": "7bd68ca757b47fe40f41b05e7a01095c601cc05b0d456e8a73ac7caf952fed93"
     },
     {
+      "path": "DiversityVariance.lean",
+      "sha256": "d56e3b6ab648d5f039699cb0a73b52e9c1a10d988ee5799d15bee17d8e7fa27d"
+    },
+    {
       "path": "FirstAbsent.lean",
       "sha256": "6a991bf67fa63b09cf837c0deceff553d72d86d33ec49cf3a8ec7902f8b2a5b7"
     },
@@ -41,7 +45,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "6bc59ea8b26be0685abdde8417780de23ab943d2de7d0392b7f7ba49243aa02b"
+      "sha256": "d9fe5cde3536c8efaee70f3d0c043f9259fa97478ad97439ff751971f93ee5a1"
     },
     {
       "path": "SizeSpectrum.lean",
@@ -53,11 +57,19 @@
     },
     {
       "path": "diversity-correction.md",
-      "sha256": "4b9669c139d331674de1e5bc44cf5f851498dded28cdee5e1a5b3427cfbcfb49"
+      "sha256": "97ae03f112802e522f6fef5f9eb559d196f6860e1fcf2b2d02e1427bffc101ab"
+    },
+    {
+      "path": "diversity-variance.md",
+      "sha256": "ba58d7bbf9b143c8c7ab234182366c0579e3d943a99ec132a2ea06b87ed24910"
     },
     {
       "path": "diversity_correction.py",
       "sha256": "dee408d29c32c12b38d75fb0efb9364683a686c25b3c54df45cfd9dc55b094db"
+    },
+    {
+      "path": "diversity_variance.py",
+      "sha256": "9b96bf47cd47f0d292cf30b3166e3df0d4ec85628423e1af72a7d2fbfead100d"
     },
     {
       "path": "finite.py",
@@ -97,7 +109,7 @@
     },
     {
       "path": "replay.sh",
-      "sha256": "3e952411ab3186d189854397cbd4c3da257a25fa38b6c7599e204c816a5c36f1"
+      "sha256": "d5ecb96e24aa1747eb550dfc9c40ab193745ada10fcf9e2292c4db92a5b2eb09"
     },
     {
       "path": "requirements.txt",
@@ -114,6 +126,14 @@
     {
       "path": "results/diversity-correction.json",
       "sha256": "038b66d887568883d72b7ddc16f8d19d6c9954dc033cd8c54b414f25ef1625a9"
+    },
+    {
+      "path": "results/diversity-variance-verification.json",
+      "sha256": "75c49cc411e8b5607827f9359e736b8a1099eac057417c13926d723b1cebb351"
+    },
+    {
+      "path": "results/diversity-variance.json",
+      "sha256": "10195261ac8e0e578795a232396e0254642c0572f0dbd7458addd1600935c1b0"
     },
     {
       "path": "results/exact-checks.json",
@@ -157,7 +177,7 @@
     },
     {
       "path": "size-spectrum.md",
-      "sha256": "6a1310df3de12f8809b4bbffcd7d8045ea7a5cfd605031c8cfe29b07969b37bf"
+      "sha256": "f72a18ece6156952f4c0319151a21e9dc1a24db73d90ba7ed676206b1389703e"
     },
     {
       "path": "size_spectrum.py",
@@ -166,6 +186,10 @@
     {
       "path": "verify_diversity_correction.py",
       "sha256": "5862c832a9e3a5e3e31e2626752190a0da5135695774544332741210e2df4863"
+    },
+    {
+      "path": "verify_diversity_variance.py",
+      "sha256": "6da431ebff4cf850502a0e71707a2ef2f23fba61662d2a579afa28ddab55dd12"
     },
     {
       "path": "verify_first_absent.py",
@@ -278,6 +302,12 @@
       "metric": "Certified first missing clade-size median at 1024 leaves",
       "value": 36,
       "output_file": "results/gap-limit.json"
+    },
+    {
+      "metric": "Variance of distinct clade sizes at 256 leaves",
+      "value": 14.2954988765,
+      "tolerance": 1e-09,
+      "output_file": "results/diversity-variance.json"
     }
   ]
 }

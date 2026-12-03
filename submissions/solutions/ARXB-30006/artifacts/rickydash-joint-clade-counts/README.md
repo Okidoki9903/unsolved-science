@@ -47,3 +47,5 @@ The smallest leaf count absent from all clades grows as a power of one half, wit
 At 1,024 leaves the model averages 103.5882 distinct internal clade sizes. The leading estimate is 82.3282, and a proved logarithmic correction raises it to 105.2704. A marginal Poisson error bound gives corrections for all expected multiplicities. [Proof, finite comparisons and replay](./diversity-correction.md)
 
 The first absent clade size divided by the square root of the leaf count converges to √6/π. Its centered fluctuations have a reflected Gumbel limit, and its standard deviation is asymptotic to √n/log n. Two calculations certify finite-tree medians of 19, 27 and 36 at 256, 512 and 1,024 leaves. [First-gap proof and finite comparisons](./gap-limit.md)
+
+The standard deviation of the number of represented sizes has power exponent one quarter. At 256 leaves the mean is 47.42052 and the standard deviation is 3.78094. Revealing individual splits bounds the variance above, and local changes involving two pendant leaves bound it below. [Proof, logarithmic bounds and finite covariance sums](./diversity-variance.md)

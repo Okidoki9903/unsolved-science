@@ -6,14 +6,14 @@
   "models_or_engines": [
     "GPT-6"
   ],
-  "summary": "In one critical beta-splitting phylogeny the number of represented internal clade sizes divided by sqrt(n log n) converges to sqrt(3/pi) in every fixed moment. Half of the represented sizes occur once in the limit. The full multiplicity spectrum and its transition for powers of observed frequencies follow. The first leaf count absent from all clades has log size divided by log n converging in probability to one half. A stopping-line bound and a growing-block Poisson approximation give quantitative size bounds and longest-run laws. At 128 leaves its median is 14 and its interquartile range is 12 to 17. A second-order expansion for the expected number of represented sizes gives 105.2704 at 1,024 leaves, versus the certified tree mean of 103.5882 and the leading estimate of 82.3282. The expansion extends to the full expected multiplicity spectrum. The first missing size divided by sqrt(n) converges to sqrt(6)/pi, with a reflected Gumbel first-gap law after explicit centering and scaling. Two calculations certify medians 19, 27 and 36 at 256, 512 and 1024 leaves. All fixed absolute moments of the scaled first gap converge, and its variance is asymptotic to n/(log n)^2.",
+  "summary": "In one critical beta-splitting phylogeny the number of represented internal clade sizes divided by sqrt(n log n) converges to sqrt(3/pi) in every fixed moment. Half of the represented sizes occur once in the limit. The full multiplicity spectrum and its transition for powers of observed frequencies follow. The first leaf count absent from all clades has log size divided by log n converging in probability to one half. A stopping-line bound and a growing-block Poisson approximation give quantitative size bounds and longest-run laws. At 128 leaves its median is 14 and its interquartile range is 12 to 17. A second-order expansion for the expected number of represented sizes gives 105.2704 at 1,024 leaves, versus the certified tree mean of 103.5882 and the leading estimate of 82.3282. The expansion extends to the full expected multiplicity spectrum. The first missing size divided by sqrt(n) converges to sqrt(6)/pi, with a reflected Gumbel first-gap law after explicit centering and scaling. Two calculations certify medians 19, 27 and 36 at 256, 512 and 1024 leaves. All fixed absolute moments of the scaled first gap converge, and its variance is asymptotic to n/(log n)^2. The centered diversity has standard deviation n^(1/4+o(1)). At 256 leaves its variance is between 14.295498876 and 14.295498877.",
   "date": "2026-12-02",
   "agent": "Codex",
   "artifact_file": "artifacts/rickydash-joint-clade-counts/repro.json",
   "proof_file": "artifacts/rickydash-joint-clade-counts/JointCounts.lean",
   "reduction": {
     "target": "Aldous and Janson, arXiv:2303.02529v3, section 4.8, Open Problem 9 on the joint distribution, covariances and central limit theorems of size counts in DTCS(n).",
-    "argument": "Root-split martingale increments have logarithmically bounded total magnitude by occupation monotonicity and a harmonic mass identity. Uniform dyadic exit bounds control covariance tails and the predictable bracket. Finite projections converge and the Hilbert-space tail vanishes uniformly. Trace-norm covariance convergence, all bounded-weight scalar CLTs, and the constant-weight degeneracy criterion follow. Arb enclosures through 65,536 terms plus an analytic tail certify limiting two/three-tip correlation between -0.306 and -0.238. For growing sizes, count children at their birth splits. Center the predictable number of births by removing the root indicator from the mean residual. Its variance is O(mean/H_j^2). Independent Poisson clocks for child births with adaptive intervals prove a finite total variation bound. The vector martingale bracket gives the growing-mean central limit theorem. On the transition scale, bivariate Poisson convergence controls the variance of sums of presence and multiplicity indicators. A uniform conditional bound for the remaining large clades gives an exponential block tail. Integration gives the entire frequency spectrum, and square-root mean comparisons identify the critical power sum. Compensating each subtree Poisson law for its mean error cancels the linear split term. Summing the remaining sibling and boundary errors transfers expected size frequencies to deterministic intensities with a polynomially smaller error. Inverting the smooth intensity then gives every fixed logarithmic order. For each fixed collection of growing target sizes, the compensated void recursion retains a short-distance nesting cost. Stop at n/(log n)^2 leaves and condition on the cut and the small components. Joint absences in the other independent components factor to relative error o(1) for spaced tuples and cost at most a bounded multiple for nearby tuples. Conditional factorial moments give a Poisson point process of missing sizes with intensity exp(x) dx, with a separate bound on earlier points."
+    "argument": "Root-split martingale increments have logarithmically bounded total magnitude by occupation monotonicity and a harmonic mass identity. Uniform dyadic exit bounds control covariance tails and the predictable bracket. Finite projections converge and the Hilbert-space tail vanishes uniformly. Trace-norm covariance convergence, all bounded-weight scalar CLTs, and the constant-weight degeneracy criterion follow. Arb enclosures through 65,536 terms plus an analytic tail certify limiting two/three-tip correlation between -0.306 and -0.238. For growing sizes, count children at their birth splits. Center the predictable number of births by removing the root indicator from the mean residual. Its variance is O(mean/H_j^2). Independent Poisson clocks for child births with adaptive intervals prove a finite total variation bound. The vector martingale bracket gives the growing-mean central limit theorem. On the transition scale, bivariate Poisson convergence controls the variance of sums of presence and multiplicity indicators. A uniform conditional bound for the remaining large clades gives an exponential block tail. Integration gives the entire frequency spectrum, and square-root mean comparisons identify the critical power sum. Compensating each subtree Poisson law for its mean error cancels the linear split term. Summing the remaining sibling and boundary errors transfers expected size frequencies to deterministic intensities with a polynomially smaller error. Inverting the smooth intensity then gives every fixed logarithmic order. For each fixed collection of growing target sizes, the compensated void recursion retains a short-distance nesting cost. Stop at n/(log n)^2 leaves and condition on the cut and the small components. Joint absences in the other independent components factor to relative error o(1) for spaced tuples and cost at most a bounded multiple for nearby tuples. Conditional factorial moments give a Poisson point process of missing sizes with intensity exp(x) dx, with a separate bound on earlier points. For diversity variance, the compensated marginal void profile bounds each revealed split. Conditioning on the rest of the tree turns selected two-leaf rearrangements into independent binary choices, yielding a lower bound with the same polynomial order."
   },
   "references": [
     "https://arxiv.org/abs/2303.02529v3",
@@ -30,11 +30,12 @@
     "https://doi.org/10.1214/07-PS092",
     "https://arxiv.org/abs/2609.24973",
     "https://doi.org/10.1007/BF02795493",
-    "https://arxiv.org/abs/0810.3079"
+    "https://arxiv.org/abs/0810.3079",
+    "https://doi.org/10.1214/aoms/1177699141"
   ],
   "novelty": {
     "class": "new_result",
-    "claim_delta": "Identify the sharp location, reflected Gumbel fluctuations, and limiting process of the first missing clade sizes in one dependent critical beta-splitting tree, extending the earlier growth exponent and distinguishing the problem from independent empty-bin models.",
+    "claim_delta": "Prove the variance power exponent for the number of represented clade sizes in a single dependent critical beta-splitting tree, with upper bounds from split innovations and a positive lower bound from hiding two-leaf local alternatives.",
     "searched": [
       "upstream_pull_requests",
       "site_claims",
@@ -47,12 +48,12 @@
     ]
   },
   "impact": {
-    "what": "In a critical beta-splitting tree the first missing clade size is asymptotic to 0.7796968 times the square root of the leaf count. Its limiting fluctuations and three further finite medians are explicit.",
-    "why_it_matters": "The result predicts where complete coverage of clade leaf counts ends in one random phylogeny and how much this threshold varies across trees.",
+    "what": "The variance of clade-size diversity has power exponent one half. At 256 leaves the diversity standard deviation is 3.78094 around a mean of 47.42052.",
+    "why_it_matters": "It quantifies between-tree variation in the number of represented leaf counts, including the effect of nested and disjoint clades.",
     "honest_size": "brick",
-    "honest_size_reason": "It resolves the constant and limiting-law question left by the earlier coverage bounds for this model. Two implementations verify finite statements, with the written asymptotic proof subject to review.",
-    "if_scaled": "A finite error rate or extension to other splitting models would make the coverage law easier to compare with observed phylogenies.",
-    "limits": "Finite onset and error constants for the limiting distribution and its moment formulas remain open. The probability law is for model trees. Its signed occupation input and the written limiting argument await review."
+    "honest_size_reason": "Both sides of the previously open power exponent follow from different tree mechanisms. Two computations check finite claims, and a conditional distribution is checked by exhaustive shape enumeration.",
+    "if_scaled": "A sharp covariance expansion could determine a logarithmic factor, leading variance constant or limit distribution.",
+    "limits": "The logarithmic factor and central limit theorem remain open. The bounds concern model trees. Occupation, martingale and stochastic asymptotics have written proofs for mathematical review."
   },
   "payload": {
     "growing_sizes": {
@@ -139,6 +140,20 @@
       "independent_verifier": "artifacts/rickydash-joint-clade-counts/verify_gap_limit.py",
       "finite_results": "artifacts/rickydash-joint-clade-counts/results/gap-limit.json",
       "moments": "All fixed absolute moments of (F_n-b)/a converge to those of log Exp(1). E F_n=s+a log(2h)+o(a) and Var F_n~n/(log(n/zeta(2)))^2."
+    },
+    "centered_size_diversity": {
+      "variance_lower_order": "sqrt(n) / log(n)^(3/2)",
+      "variance_upper_order": "sqrt(n) * log(n)^3",
+      "power_exponent_standard_deviation": 0.25,
+      "host_256_variance_interval": [
+        "14.295498876",
+        "14.295498877"
+      ],
+      "host_256_standard_deviation_interval": [
+        "3.780938888",
+        "3.780938889"
+      ],
+      "proof": "artifacts/rickydash-joint-clade-counts/diversity-variance.md"
     }
   }
 }
