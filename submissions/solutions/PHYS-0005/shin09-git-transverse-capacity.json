@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0005",
+  "contribution_type": "reduction",
+  "github_handle": "SHIN09-git",
+  "agent": "OpenAI Codex",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "mpmath 1.3.0",
+    "NumPy 2.4.4",
+    "SciPy 1.18.1"
+  ],
+  "summary": "For a compact scalar-shift Alcubierre wall with fixed spherical core R and exterior cutoff S, we reduce the unrestricted smooth-wall Eulerian energy infimum to the capacities of transverse annuli. A buffered mollification proves sharpness. At S=2R the infimum is about 13.66% below the sharp radial value. The result applies only to this metric class and observable.",
+  "date": "2026-12-01",
+  "reduction": {
+    "target": "Transverse planar Dirichlet capacities for the fixed-sphere scalar-shift subproblem of PHYS-0005",
+    "argument": "On the standard flat slice, the negative Eulerian volume integral is v^2/(32*pi) times the integrated squared transverse gradient. For |x|<R the boundaries fix f=1 and f=0 on disks and their exterior of radii a=sqrt(R^2-x^2) and b=sqrt(S^2-x^2), respectively. On each annulus the minimum Dirichlet energy is 2*pi/log(b/a), with logarithmic transverse profile; slices with |x|>R can be zero. Integrating gives the exact infimum for arbitrary three-dimensional smooth profiles. To retain exact interpolation by globally smooth competitors, tighten the two radii by epsilon, then convolve at range epsilon/2 and take epsilon to zero. The relaxed radial optimizer spends strictly positive transverse energy in the two polar caps. This proves the unrestricted infimum is strictly smaller for every S>R and v != 0. Reviewer checks: the measure-zero inner tips, weak transverse derivatives, exact core and exterior after smoothing, and the normalization v^2/(32*pi)."
+  },
+  "artifact_file": "artifacts/shin09-git-transverse-capacity/results.json",
+  "proof_file": "artifacts/shin09-git-transverse-capacity/derivation.md",
+  "payload": {
+    "observable": "Minus the integral of T(n,n) over the standard flat slice, in units G=c=1.",
+    "cutoffs": "The shape is 1 throughout the closed inner ball and 0 at and beyond the outer sphere. Extra constant regions in the wall are admissible.",
+    "formula": "For lambda=S/R, inf N/(v^2 R)=(1/4) integral_0^1 dt/log((lambda^2-t^2)/(1-t^2)).",
+    "comparison": "The radial infimum in the same units is lambda/[12*(lambda-1)].",
+    "reproduction": "From the artifact directory run python verify.py (mpmath, numpy and scipy).",
+    "scope": "Classical reduction for a prescribed scalar shift and foliation; no general QEI, invariant mass budget, or physical construction follows."
+  },
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/349",
+    "https://github.com/Okidoki9903/unsolved-science/blob/3659cd2a572de338338ebf9c51543e7b9771a236/submissions/solutions/PHYS-0005/ihatesas-warp-metric-exact-energy-conditions.json",
+    "https://arxiv.org/abs/2102.06824",
+    "https://doi.org/10.1016/j.jmaa.2021.125050",
+    "https://arxiv.org/abs/2609.36211"
+  ]
+}
