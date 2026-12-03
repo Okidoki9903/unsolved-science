@@ -12,7 +12,7 @@
     "hardware": "CPU"
   },
   "random_seed": 20261202,
-  "deterministic_notes": "CGMacros uses deterministic joins, sorting and filters, and a fixed participant-bootstrap seed. sensitivity.py gives exploratory cross-day and range analyses. openhumans/audit.py and verify_sql.py replay the public-record census. bench-7297 gives exact decimals at native times. adaptive-74531 checks both arm–wrist model-label interpretations with independent workbook parsing, cumulative counts and an assignment solver. damiano-2013 independently recovers the Boston marks, checks bounded assignments by primal and dual costs, and certifies the least time windows. tucker-bilateral verifies the complete Minnesota source blobs, compares two archived layouts, checks all chronological matches and assignment costs, and measures 15-minute mobility. charm-ring checks all seven sessions by independent OOXML decoding, dense and sparse assignments, cumulative counts and a continuous source-cell sensitivity.",
+  "deterministic_notes": "CGMacros uses deterministic joins, sorting and filters, and a fixed participant-bootstrap seed. openhumans/audit.py and verify_sql.py replay the public-record census. bench-7297 gives exact decimals at native times. adaptive-74531 checks both arm–wrist model-label interpretations with independent workbook parsing, cumulative counts and an assignment solver. damiano-2013 independently recovers the Boston marks, checks bounded assignments by primal and dual costs, and certifies the least time windows. tucker-bilateral verifies the complete Minnesota source blobs, compares two archived layouts, checks all chronological matches and assignment costs, and measures 15-minute mobility. charm-ring checks all seven sessions by independent OOXML decoding, dense and sparse assignments, cumulative counts and a continuous source-cell sensitivity. lausanne-multisensor replays independent GitHub and Zenodo copies, clock alignment, assignments and graph mobility.",
   "datasets": [
     {
       "name": "CGMacros source archive (Gutierrez-Osuna, Kerr, Mortazavi and Das)",
@@ -62,12 +62,19 @@
       "sha256": "c3fb19aed296d3515055f18efe2aff54d2d3f3eb7fa0a0636bb248e5bb9f55e0",
       "version": "Source Data MOESM7, Nature Communications, DOI 10.1038/s41467-026-75980-z",
       "license": "Paper CC BY 4.0. Only code and aggregates redistributed."
+    },
+    {
+      "name": "Phillips, Collet and Naef, Lausanne Multi-Sensor Study v1.0.0, Zenodo release with bilateral Model 1 glucose streams",
+      "url": "https://zenodo.org/api/records/8028677/files/naef-lab/MultiSensor-v1.0.0.zip/content",
+      "sha256": "2b84148782fc78d6f00506327fb0a285f290617f7aa0d47bbb2537feb50a2693",
+      "version": "v1.0.0 at fec85d8b3dd1929a87aca333b8a46bece52444d1",
+      "license": "Zenodo lists Other (Open). Source linked. Only aggregates, checksums and code redistributed."
     }
   ],
   "files": [
     {
       "path": "README.md",
-      "sha256": "07292fe948857226d93c6ca30e583ba338d679f7e3e6ad9cdd6e912a28547957"
+      "sha256": "b20bfcae29a637f555c54121a5b44a116f3056c44f4eba28f46f1376dbee9177"
     },
     {
       "path": "adaptive-74531/README.md",
@@ -212,6 +219,38 @@
     {
       "path": "fixed_window.py",
       "sha256": "f1758353c587156b0933aa69ce358f92626175ab7ad7eb629f762729b05a9dcd"
+    },
+    {
+      "path": "lausanne-multisensor/README.md",
+      "sha256": "0111b4946aef7e31c5133f6ed7b3c0240dbbcee96ba6fbbb778c1d9665e77bc4"
+    },
+    {
+      "path": "lausanne-multisensor/agreement.py",
+      "sha256": "d4402ca435da2f7ba8777c5e142a20a143a971586e7e7f7d1e85b02272a87b4d"
+    },
+    {
+      "path": "lausanne-multisensor/protocol.md",
+      "sha256": "5e78fedc096b834d6baea289c8339991ea636f38291b58599a4733899416d8b7"
+    },
+    {
+      "path": "lausanne-multisensor/results.json",
+      "sha256": "8edb1ae7bde8542daf29f81efa8ce1f85d022b61b4421e2358d33ea35825d51a"
+    },
+    {
+      "path": "lausanne-multisensor/source.json",
+      "sha256": "dc4bbb2e51d90d007125e9bece2d1fcac0ce570ec1739a0cbbe578acb20c72ba"
+    },
+    {
+      "path": "lausanne-multisensor/source.py",
+      "sha256": "e7b1d915f819a938169525807092c90dad36149105580aedecf1bb32025832da"
+    },
+    {
+      "path": "lausanne-multisensor/verification.json",
+      "sha256": "854e9365950d19c68bb7f8b37bddc9765a1442a1a5b6f956c61716552e4d685b"
+    },
+    {
+      "path": "lausanne-multisensor/verify_lausanne.py",
+      "sha256": "c0ae80d2e56085025885dd587efe2f498760a1b282f2c20e490fa074f1b810db"
     },
     {
       "path": "openhumans/README.md",

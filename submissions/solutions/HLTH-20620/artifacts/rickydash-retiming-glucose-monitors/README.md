@@ -67,3 +67,7 @@ In 13 Minnesota adults wearing a Libre Pro on each arm, the mean difference acro
 ## A calibrated sweat ring and a commercial CGM
 
 Seven published runs from two people supplied 234 paired clock times. The equal-participant gap was 17.79 mg/dL at the same time, 17.65 mg/dL (99.21%) after the best reassignment within 15 minutes, and 10.07 mg/dL (56.60%) with unrestricted within-session reassignment. Only two runs permitted alternative 15-minute matches. Omitting a CGM cell reported as 6 mg/dL left 55.68% of the gap under unrestricted matching. The ring estimates blood glucose from sweat using personal calibration. [Results, source-cell sensitivity and replay](./charm-ring/README.md) · [Saha et al.](https://doi.org/10.1038/s41467-026-75980-z)
+
+## Independent Lausanne bilateral Libre Pro cohort
+
+Five Lausanne participants each wore a blinded Libre Pro on each arm. Across 4,496 pairs on 48 eligible participant-days, the mean absolute difference was 0.35986 mmol/L (6.48 mg/dL). Unrestricted within-day reassignment left 0.26703 mmol/L (4.81 mg/dL), or 74.20%. A 15-minute limit allowed only the original pairing on all 48 days. The two source clocks were four or five minutes apart on the primary matches. A second implementation verified all 219 participant-day/tolerance cells from the independent Zenodo copy. [Analysis, limits and replay](./lausanne-multisensor/README.md) · [Primary study](https://doi.org/10.1016/j.crmeth.2023.100545)
