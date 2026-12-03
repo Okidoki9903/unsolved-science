@@ -16,8 +16,8 @@ from growing_counts import decimal_bounds
 HOSTS = (32, 64, 128, 256)
 
 
-def expected_spectra(hosts):
-    """Add the individual count PGFs; the per-leaf recursion cancels split denominators."""
+def expected_spectra(hosts, *, marginals=None):
+    """Add count PGFs and optionally retain the full laws indexed by host and size."""
     limit = max(hosts)
     inv = [arb(0)] + [arb(1)/n for n in range(1, limit+1)]
     H = [arb(0)]
@@ -43,6 +43,8 @@ def expected_spectra(hosts):
                 continue
             probs = (polys[n]*n).coeffs()
             assert len(probs)-1 <= n//j and sum(probs,arb(0)).contains(1)
+            if marginals is not None:
+                marginals[n,j] = probs
             absent[n][j] = probs[0]
             for k, mass in enumerate(probs[1:],1):
                 histograms[n][k] += mass

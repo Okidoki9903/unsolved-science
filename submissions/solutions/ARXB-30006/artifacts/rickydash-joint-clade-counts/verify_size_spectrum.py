@@ -18,7 +18,7 @@ def root_weights(n):
     return [arb(0)] + [arb(fmpq(q.numerator,q.denominator)) for q in splits(n)]
 
 
-def marked_subsets(hosts, weights):
+def marked_subsets(hosts, weights, *, marginals=None):
     """Coefficient l counts expected l-subsets of clades of the target size."""
     limit = max(hosts)
     hist = {n:[arb(0) for _ in range(n//2+1)] for n in hosts}
@@ -39,6 +39,8 @@ def marked_subsets(hosts, weights):
                 continue
             moments = marked[n].coeffs()
             hit = arb(0)
+            if marginals is not None:
+                marginals[n,j] = [arb(0)]
             for k in range(1,len(moments)):
                 prob = sum(((-1)**(l-k)*comb(l,k)*moments[l]
                             for l in range(k,len(moments))),arb(0))
@@ -46,8 +48,12 @@ def marked_subsets(hosts, weights):
                 if not prob >= 0:
                     assert prob.abs_upper() < arb("1e-140"), (n,j,k,prob)
                     prob = prob.nonnegative_part()
+                if marginals is not None:
+                    marginals[n,j].append(prob)
                 hist[n][k] += prob
                 hit += prob
+            if marginals is not None:
+                marginals[n,j][0] = 1-hit
             hits[n][j] = hit
     return hist, hits
 

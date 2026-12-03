@@ -6,14 +6,14 @@
   "models_or_engines": [
     "GPT-6"
   ],
-  "summary": "In one critical beta-splitting phylogeny the number of represented internal clade sizes divided by sqrt(n log n) converges to sqrt(3/pi) in every fixed moment. Half of the represented sizes occur once in the limit. The full multiplicity spectrum and its transition for powers of observed frequencies follow. A stopping-line bound and a growing-block Poisson approximation give quantitative size bounds and longest-run laws. A second-order expansion for the expected number of represented sizes gives 105.2704 at 1,024 leaves, versus the certified tree mean of 103.5882 and the leading estimate of 82.3282. The first missing size divided by sqrt(n) converges to sqrt(6)/pi, with a reflected Gumbel first-gap law after explicit centering and scaling. Two calculations certify medians 19, 27 and 36 at 256, 512 and 1024 leaves. All fixed absolute moments of the scaled first gap converge, and its variance is asymptotic to n/(log n)^2. The centered diversity has standard deviation n^(1/4+o(1)). At 256 leaves its variance is between 14.295498876 and 14.295498877. Typical absolute deviations and each fixed quantile width have power exponent one quarter. The diversity law is smooth under integer shifts o(n^(1/4)/(log n)^(3/4)), and approaches uniformity modulo integers in the same range. For a randomly drawn tree, the singleton size fraction has correction +1/(2 log n) to 1/2, and the doubleton fraction has correction +1/(8 (log n)^2) to 1/8. Both expansions hold in every fixed moment norm. The average singleton fraction exceeds one half at 64, 128 and 256 leaves. In every fixed moment norm the total-variation distance between the full realized multiplicity distribution and its limit is asymptotic to 1/(2 log n). A quantitative fluctuation bound transfers the complete inverse-logarithmic expansion to weighted sequence norms below the critical power one half. At 22 leaves the exact mean distance is 0.34756834.",
-  "date": "2026-12-02",
+  "summary": "In a critical beta-splitting tree, choose a clade size with probability proportional to the square root of its number of occurrences. Its logarithmic multiplicity converges to Beta(1,3/2) after division by log n. The standardized count has an independent normal limit, yet its ordinary within-tree first absolute moment tends in probability to 2.62631169. Rare large clades supply the difference. We give a two-term formula for powers approaching one half and check 67,390 finite topologies and marginal distributions through 256 leaves. Earlier parts establish joint clade-count limits, a Poisson transition and a multiplicity spectrum. The number of represented sizes divided by sqrt(n log n) tends to sqrt(3/pi) in every fixed moment. At 1,024 leaves its mean is 103.5882, versus the corrected estimate of 105.2704. The first missing size divided by sqrt(n) tends to sqrt(6)/pi, and its centered fluctuation has a reflected Gumbel limit. Certified medians are 19, 27 and 36 at 256, 512 and 1,024 leaves. The standard deviation and fixed interquantile widths of diversity have exponent one quarter. At 256 leaves its variance lies between 14.295498876 and 14.295498877. The law approaches uniformity modulo integers of order o(n^(1/4)/(log n)^(3/4)). Under uniform sampling among represented sizes, the singleton fraction has correction +1/(2 log n) to 1/2, and the doubleton fraction has correction +1/(8 (log n)^2) to 1/8. The total variation distance from the full limiting multiplicity law is asymptotic to 1/(2 log n) in every fixed moment norm, with a weighted expansion below power one half.",
+  "date": "2026-12-03",
   "agent": "Codex",
   "artifact_file": "artifacts/rickydash-joint-clade-counts/repro.json",
   "proof_file": "artifacts/rickydash-joint-clade-counts/JointCounts.lean",
   "reduction": {
     "target": "Aldous and Janson, arXiv:2303.02529v3, section 4.8, Open Problem 9 on the joint distribution, covariances and central limit theorems of size counts in DTCS(n).",
-    "argument": "Root-split martingale increments have logarithmically bounded total magnitude by occupation monotonicity and a harmonic mass identity. Uniform dyadic exit bounds control covariance tails and the predictable bracket. Finite projections converge and the Hilbert-space tail vanishes uniformly. Trace-norm covariance convergence, all bounded-weight scalar CLTs, and the constant-weight degeneracy criterion follow. Arb enclosures through 65,536 terms plus an analytic tail certify limiting two/three-tip correlation between -0.306 and -0.238. For growing sizes, count children at their birth splits. Center the predictable number of births by removing the root indicator from the mean residual. Its variance is O(mean/H_j^2). Independent Poisson clocks for child births with adaptive intervals prove a finite total variation bound. The vector martingale bracket gives the growing-mean central limit theorem. On the transition scale, bivariate Poisson convergence controls the variance of sums of presence and multiplicity indicators. A uniform conditional bound for the remaining large clades gives an exponential block tail. Integration gives the entire frequency spectrum, and square-root mean comparisons identify the critical power sum. Compensating each subtree Poisson law for its mean error cancels the linear split term. Summing the remaining sibling and boundary errors transfers expected size frequencies to deterministic intensities with a polynomially smaller error. Inverting the smooth intensity then gives every fixed logarithmic order. For each fixed collection of growing target sizes, the compensated void recursion retains a short-distance nesting cost. Stop at n/(log n)^2 leaves and condition on the cut and the small components. Joint absences in the other independent components factor to relative error o(1) for spaced tuples and cost at most a bounded multiple for nearby tuples. Conditional factorial moments give a Poisson point process of missing sizes with intensity exp(x) dx, with a separate bound on earlier points. For diversity variance, the compensated marginal void profile bounds each revealed split. Conditioning on the rest of the tree turns selected two-leaf rearrangements into independent binary choices, yielding a lower bound with the same polynomial order. A band of identifiable direct splits concentrates. Bounding repeated host sizes leaves many independent local binary choices on typical retained trees. Conditional fair-coin smoothing controls interval probabilities and translated laws."
+    "argument": "Root-split martingale increments have logarithmically bounded total magnitude by occupation monotonicity and a harmonic mass identity. Uniform dyadic exit bounds control covariance tails and the predictable bracket. Finite projections converge and the Hilbert-space tail vanishes uniformly. Trace-norm covariance convergence, all bounded-weight scalar CLTs, and the constant-weight degeneracy criterion follow. Arb enclosures through 65,536 terms plus an analytic tail certify limiting two/three-tip correlation between -0.306 and -0.238. For growing sizes, count children at their birth splits. Center the predictable number of births by removing the root indicator from the mean residual. Its variance is O(mean/H_j^2). Independent Poisson clocks for child births with adaptive intervals prove a finite total variation bound. The vector martingale bracket gives the growing-mean central limit theorem. On the transition scale, bivariate Poisson convergence controls the variance of sums of presence and multiplicity indicators. A uniform conditional bound for the remaining large clades gives an exponential block tail. Integration gives the entire frequency spectrum, and square-root mean comparisons identify the critical power sum. Compensating each subtree Poisson law for its mean error cancels the linear split term. Summing the remaining sibling and boundary errors transfers expected size frequencies to deterministic intensities with a polynomially smaller error. Inverting the smooth intensity then gives every fixed logarithmic order. For each fixed collection of growing target sizes, the compensated void recursion retains a short-distance nesting cost. Stop at n/(log n)^2 leaves and condition on the cut and the small components. Joint absences in the other independent components factor to relative error o(1) for spaced tuples and cost at most a bounded multiple for nearby tuples. Conditional factorial moments give a Poisson point process of missing sizes with intensity exp(x) dx, with a separate bound on earlier points. For diversity variance, the compensated marginal void profile bounds each revealed split. Conditioning on the rest of the tree turns selected two-leaf rearrangements into independent binary choices, yielding a lower bound with the same polynomial order. A band of identifiable direct splits concentrates. Bounding repeated host sizes leaves many independent local binary choices on typical retained trees. Conditional fair-coin smoothing controls interval probabilities and translated laws. At the critical power, deterministic weight comparison and logarithmic quadrature identify the marked size measure and its endpoint correction. Within dyadic blocks the two-size central limit theorem controls marked test functions. Replacing the far tail by a stopped tagged-leaf reward and telescoping the three-halves power of log size gives the escaped first absolute moment."
   },
   "references": [
     "https://arxiv.org/abs/2303.02529v3",
@@ -31,11 +31,12 @@
     "https://arxiv.org/abs/2609.24973",
     "https://doi.org/10.1007/BF02795493",
     "https://arxiv.org/abs/0810.3079",
-    "https://doi.org/10.1214/aoms/1177699141"
+    "https://doi.org/10.1214/aoms/1177699141",
+    "https://arxiv.org/abs/2302.05066"
   ],
   "novelty": {
     "class": "new_result",
-    "claim_delta": "The earlier correction controls fixed realized multiplicities and the whole expected law. The new result controls the full random law in weighted norms and identifies its first two total-variation terms, including the sign of the correction across multiplicities.",
+    "claim_delta": "The earlier critical-power result gave the leading square-root sum. This extension identifies the size and standardized multiplicity of a draw from one tree, the crossover and its first logarithmic correction, and a tagged-leaf contribution to the first absolute moment that survives the Gaussian weak limit.",
     "searched": [
       "upstream_pull_requests",
       "site_claims",
@@ -48,12 +49,12 @@
     ]
   },
   "impact": {
-    "what": "The full distribution of clade-size multiplicities in an individual critical beta-splitting tree differs from its limiting distribution by 1/(2 log n) to first order.",
-    "why_it_matters": "A conclusion about each fixed frequency can miss errors spread across increasingly many rare frequencies. The weighted bound quantifies these collectively, including their effect on subcritical powers.",
+    "what": "At the square-root multiplicity power the sampled count has a normal residual, while its within-tree first absolute moment tends to 2.62631169.",
+    "why_it_matters": "Rare large clades have vanishing sampling probability, yet contribute a computable amount to the mean absolute fluctuation. The proof identifies the sizes and the path statistic responsible.",
     "honest_size": "brick",
-    "honest_size_reason": "The proof combines martingale estimates with a uniform tail bound, and independent exact topology enumeration verifies four finite laws. The analytic and probabilistic reasoning needs mathematical review.",
-    "if_scaled": "A sharp covariance expansion could determine a logarithmic factor, leading variance constant or limit distribution.",
-    "limits": "The result is for one specified random-tree model. The fluctuation rate is an upper bound. The optimal rate, a centered limit law and numerical onset of the logarithmic expansion are open."
+    "honest_size_reason": "The written argument builds on the existing two-size theorem. Separate programs check the finite laws and Lean checks the finite path identity. The asymptotics still require expert review.",
+    "if_scaled": "Sharper control of large clades could determine the growth rate and distribution of moments above order one.",
+    "limits": "One discrete critical beta-splitting model. The Gaussian mark has no finite error rate here. Ordinary within-tree moments are computed through 18 leaves. Larger finite hosts give expectations of unnormalized sums."
   },
   "payload": {
     "growing_sizes": {
@@ -196,6 +197,26 @@
       "independent_topologies": 1868275,
       "exact_mean_tv_to_limit_at_22_rounded": 0.34756834,
       "proof": "artifacts/rickydash-joint-clade-counts/realized-profile.md"
+    },
+    "critical_multiplicity_sampling": {
+      "sampling": "Given the realized tree, choose size j with weight N_j^(1/2+t/log n), for fixed real t.",
+      "size_and_count": "X=log(j)/log(n) has limiting density proportional to exp(t(1-2x)) sqrt(x) on (0,1/2). The limiting log-count exponent is 1-2X.",
+      "standardized_count": "With lambda=n H_(j-1)/(zeta(2) j(j-1)), (N_j-lambda)/sqrt(lambda) is asymptotically standard normal and independent of X in the conditional weak limit.",
+      "absolute_moments": "Below order one the conditional moments converge to the Gaussian moments. At order one the large-clade term is 2(1-2^(-3/2))/(3 sqrt(zeta(2)) F(t)). All higher fixed absolute moments diverge.",
+      "limiting_absolute_moment_at_zero_tilt_rounded": 2.62631169,
+      "ordinary_tree_first_absolute_moment_at_18": [
+        "0.9324988940",
+        "0.9324988941"
+      ],
+      "mean_outer_absolute_numerator_over_scale_at_256": [
+        "0.3412425386",
+        "0.3412425387"
+      ],
+      "proof": "artifacts/rickydash-joint-clade-counts/critical-sampling.md",
+      "absolute_moment_proof": "artifacts/rickydash-joint-clade-counts/critical-moments.md",
+      "finite_identity": "artifacts/rickydash-joint-clade-counts/CriticalSampling.lean",
+      "finite": "artifacts/rickydash-joint-clade-counts/results/critical-sampling.json",
+      "verification": "artifacts/rickydash-joint-clade-counts/results/critical-sampling-verification.json"
     }
   }
 }

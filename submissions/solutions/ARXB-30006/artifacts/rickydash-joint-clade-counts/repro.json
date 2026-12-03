@@ -12,7 +12,7 @@
     "hardware": "CPU, C++17 g++ with unsigned __int128 (tested with GCC 14.2.0)"
   },
   "random_seed": 0,
-  "deterministic_notes": "Exact rational profile enumeration, Arb covariance bounds and independent split recursions. The spectrum uses 176-bit Arb and 1024-bit marked-subset inversion. First gaps use directed binary64 and integer enclosures, rational small-tree laws, 192-bit Arb convolutions and Bonferroni bounds. Mean corrections use 60-bit integer intervals, oriented per-leaf recursion, infinite sums and binomial inversion. Diversity variance uses pair avoidance, conditional switch enumeration and two independent recursions. Whole diversity distributions use integer mask unions and exact all-subset avoidance moments. No stochastic sampling. The legacy 4098-leaf covariance example uses binary64 and its last digits can vary with BLAS. Lean 4.36.0 checks selected deterministic lemmas. JointCounts.lean imports Mathlib v4.36.0. Multiplicity fractions and full-profile distances use integer count laws, independent topology enumeration, exact coefficient checks and certified mean and variance intervals.",
+  "deterministic_notes": "Exact rational count profiles, independent topology enumeration and Arb covariance bounds. The spectrum uses 176-bit Arb and 1024-bit marked-subset inversion. First gaps use integer intervals, rational tree laws, 192-bit Arb and Bonferroni bounds. Mean corrections use 60-bit integer intervals and binomial inversion. Diversity variance uses pair avoidance and conditional switches. Whole diversity laws use integer mask unions and all-subset moments. Multiplicity fractions use integer count laws and certified mean and variance intervals. Critical sampling uses 192-bit Arb, exact per-tree normalization, independent marked-subset inversion and a tagged-leaf recursion. Each computation is deterministic. The 4098-leaf covariance example uses binary64 and its last digits can vary with BLAS. Lean 4.36.0 checks finite identities. JointCounts.lean imports Mathlib v4.36.0.",
   "datasets": [
     {
       "name": "Published mathematical specification only; the reproduction requires no empirical datasets",
@@ -23,6 +23,10 @@
     }
   ],
   "files": [
+    {
+      "path": "CriticalSampling.lean",
+      "sha256": "84ce2eef4af31da363bbbe1f73c8d77ec74bfa7b386097c91ad35c59478ea613"
+    },
     {
       "path": "DiversityCorrection.lean",
       "sha256": "7bd68ca757b47fe40f41b05e7a01095c601cc05b0d456e8a73ac7caf952fed93"
@@ -49,7 +53,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "6dcea20fd75bf6cfcf7a401e774957b63b00206cf34d8178b7dc4cb794fe463f"
+      "sha256": "ef0631c210a45124725ad6aaa465dd1139529db9e0ad0f2ee3d8fef6f3997605"
     },
     {
       "path": "RealizedProfile.lean",
@@ -62,6 +66,18 @@
     {
       "path": "certify.py",
       "sha256": "6ad10c23824a2772233ae19eaf21ba496491ba39a5fe650381e3938d21ce807f"
+    },
+    {
+      "path": "critical-moments.md",
+      "sha256": "f35ef6ef9cff4feda404fd7d1fe0a595a673f0a509ecef2931fa381bc2d0f02d"
+    },
+    {
+      "path": "critical-sampling.md",
+      "sha256": "cce82ee79ac1eaa5808dfd03975c66fa40b4d00de6767fb4ab43f54ff5b0d57c"
+    },
+    {
+      "path": "critical_sampling.py",
+      "sha256": "c8f9adb73e205eff6430c7cc0dd5175563dd267f1dd15ad3cce0efdcedef0c84"
     },
     {
       "path": "diversity-concentration.md",
@@ -141,7 +157,7 @@
     },
     {
       "path": "replay.sh",
-      "sha256": "32805e1d8b188c22da4aa74e1bba7ac559abccb5381d14bcbff5d62f63a69495"
+      "sha256": "a8f05e9280898fd42d115b901d2b548e78a85ddbf3d6deb092f678180138f060"
     },
     {
       "path": "requirements.txt",
@@ -150,6 +166,14 @@
     {
       "path": "results/certified-covariances.json",
       "sha256": "2316920a7b617b126ee83ff83598c7490c0100c8924555e014a5552f21879c3b"
+    },
+    {
+      "path": "results/critical-sampling-verification.json",
+      "sha256": "166ece6acd281b41af61b837401dd978813620a3d88bf54c860867f2e8feef98"
+    },
+    {
+      "path": "results/critical-sampling.json",
+      "sha256": "582355de6435787bd4bdf901b22fbddfe33b35fd9eb79f0d31402f4b6f096292"
     },
     {
       "path": "results/diversity-concentration-verification.json",
@@ -237,7 +261,11 @@
     },
     {
       "path": "size_spectrum.py",
-      "sha256": "c777dd2040aac99f2b30739df5ca1aa737ca5e31b2efc9d6860d48de11247967"
+      "sha256": "68e7d69d386046f7683cd309e1e83b462b94652a224ed87c6c437b4673f77a19"
+    },
+    {
+      "path": "verify_critical_sampling.py",
+      "sha256": "2965659ef5eae27653df9167e0062aa7cf321c5f719dbd9e837bf5b5ada43391"
     },
     {
       "path": "verify_diversity_concentration.py",
@@ -273,7 +301,7 @@
     },
     {
       "path": "verify_size_spectrum.py",
-      "sha256": "a21625c8960e01c98366b9ca5d7baf7a64d7b51f8938a93e3a51e5ff353a3941"
+      "sha256": "54eeefc2e37bff8b6fdbefdb427ea14e16b710ad07d920a6ab494597ebdd1e44"
     }
   ],
   "claimed_results": [
@@ -381,6 +409,22 @@
       "metric": "Median represented internal clade sizes at 24 leaves",
       "value": 11,
       "output_file": "results/diversity-concentration.json"
+    },
+    {
+      "metric": "Independently enumerated topologies for critical sampling at four finite hosts",
+      "value": 67390,
+      "output_file": "results/critical-sampling-verification.json"
+    },
+    {
+      "metric": "Critical-window expected power enclosures checked by marked-subset inversion",
+      "value": 12,
+      "output_file": "results/critical-sampling-verification.json"
+    },
+    {
+      "metric": "Ordinary-tree first absolute standardized count moment at 18 leaves",
+      "value": 0.93249889405,
+      "tolerance": 1e-10,
+      "output_file": "results/critical-sampling.json"
     }
   ]
 }
