@@ -410,9 +410,9 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
         nov_mult = sl.novelty_multiplier_for(
             nov_cls, data=data, report=report, problem=prob, multipliers=novelty_mults, override=nov_ov
         )
+        if nov_cls in ("assumed_core_step", "special_case") and entry["evidence_level"] == "machine_checked_solution":
+            entry["evidence_level"] = "machine_checked_partial"
         if nov_cls == "assumed_core_step":
-            if entry["evidence_level"] == "machine_checked_solution":
-                entry["evidence_level"] = "machine_checked_partial"
             entry["display_rung"] = "checks a reduction only"
         entry["novelty_class"] = nov_cls
         entry["novelty_label"] = sl.NOVELTY_LABELS.get(nov_cls, nov_cls)
