@@ -4,18 +4,22 @@ Golden Rule enforcement, Dead-End Graveyard auto-sync, and Read-Only Grader Guar
 """
 from __future__ import annotations
 
+import io
 import json
 import math
 import pathlib
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.ci_triage_and_verify import check_grader_readonly  # noqa: E402
+from scripts import ci_triage_and_verify  # noqa: E402
+from scripts.ci_triage_and_verify import check_grader_readonly, discover_changed_submission_files  # noqa: E402
 from triage.decision_gate import DecisionGate, DecisionResult  # noqa: E402
 from verifiers.registry import PLUGINS, resolve_plugin  # noqa: E402
 from verifiers.runner import run_pipeline  # noqa: E402
@@ -317,6 +321,95 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
         )
         self.assertEqual(out["triage"]["verdict"], "PASS_TO_VERIFIER")
         self.assertTrue(out["can_mark_solved"])
+
+    def test_lean_comments_and_prose_do_not_trigger_gaming_false_positives(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            sub = pathlib.Path(td) / "sub_clean"
+            sub.mkdir()
+            (sub / "README.md").write_text(
+                "Zero `sorry`, zero `admit`, zero `native_decide`, zero `implemented_by`.\n",
+                encoding="utf-8",
+            )
+            (sub / "submission.json").write_text(
+                json.dumps({"summary": "Clean Lean 4.36.0 proof with zero sorry and zero custom axioms."}),
+                encoding="utf-8",
+            )
+            (sub / "Proof.lean").write_text(
+                "-- Pure core Lean: zero sorry, zero admit, zero native_decide\n"
+                "/- Nested /- sorry -/ block comment and \"sorry\" literal -/\n"
+                "theorem clean_stmt : 1 + 1 = 2 := by\n"
+                "  let msg := \"zero sorry\"\n"
+                "  rfl\n",
+                encoding="utf-8",
+            )
+            gate = DecisionGate(backend="local")
+            res = gate.evaluate("MATH-0001", sub)
+            self.assertEqual(res.verdict, "PASS_TO_VERIFIER")
+
+            # Real un-commented native_decide in .lean is still rejected
+            (sub / "Proof.lean").write_text(
+                "theorem sneaky : 1 + 1 = 2 := by native_decide\n",
+                encoding="utf-8",
+            )
+            bad = gate.evaluate("MATH-0001", sub)
+            self.assertEqual(bad.verdict, "REJECT_GAMING")
+            self.assertEqual(bad.reason_code, "LEAN_NATIVE_DECIDE_BYPASS")
+
+    def test_ci_triage_scopes_to_changed_submission_and_ignores_siblings(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            pid_dir = root / "submissions" / "solutions" / "CS-0002"
+            old_art = pid_dir / "artifacts" / "sub-old"
+            new_art = pid_dir / "artifacts" / "sub-new"
+            old_art.mkdir(parents=True)
+            new_art.mkdir(parents=True)
+
+            (old_art / "Old.lean").write_text("theorem old_stub : 1 = 1 := by sorry\n", encoding="utf-8")
+            (pid_dir / "sub-old.md").write_text("Older sibling note\n", encoding="utf-8")
+
+            (new_art / "Notes.md").write_text("Verified Hamming [7, 4, 3] with zero sorry.\n", encoding="utf-8")
+            (pid_dir / "sub-new.json").write_text(
+                json.dumps({
+                    "summary": "Hamming [7, 4, 3] exact binary linear code.",
+                    "generator_matrix": [
+                        [1, 0, 0, 0, 1, 1, 0],
+                        [0, 1, 0, 0, 1, 0, 1],
+                        [0, 0, 1, 0, 0, 1, 1],
+                        [0, 0, 0, 1, 1, 1, 1],
+                    ],
+                    "record_threshold": 2.0,
+                }),
+                encoding="utf-8",
+            )
+
+            rel_json = "submissions/solutions/CS-0002/sub-new.json"
+            rel_art = "submissions/solutions/CS-0002/artifacts/sub-new/Notes.md"
+            for changed in ([rel_json], [rel_art], [rel_json, rel_art]):
+                with (
+                    self.subTest(changed=changed),
+                    patch.object(ci_triage_and_verify, "ROOT", root),
+                    patch.object(ci_triage_and_verify, "changed_files", return_value=changed),
+                    patch.dict("os.environ", {"TRIAGE_BACKEND": "local"}),
+                    redirect_stdout(io.StringIO()) as output,
+                ):
+                    targets = discover_changed_submission_files(changed)
+                    self.assertEqual(len(targets), 1)
+                    _, _, scoped = targets[0]
+                    self.assertEqual({p.name for p in scoped}, {"sub-new.json", "Notes.md"})
+
+                    exit_code = ci_triage_and_verify.main(["--base", "main"])
+                    self.assertEqual(exit_code, 0)
+                    report = json.loads(output.getvalue())
+                    self.assertEqual(report["triage"]["verdict"], "PASS_TO_VERIFIER")
+                    self.assertEqual(report["verification"]["verdict"], "PASS")
+
+    def test_existing_arxc_30110_sklyanin_passes_decision_gate(self) -> None:
+        sklyanin_dir = ROOT / "submissions" / "solutions" / "ARXC-30110"
+        if not sklyanin_dir.is_dir():
+            self.skipTest("ARXC-30110 submissions directory not present")
+        gate = DecisionGate(backend="local")
+        res = gate.evaluate("ARXC-30110", sklyanin_dir)
+        self.assertEqual(res.verdict, "PASS_TO_VERIFIER")
 
 
 if __name__ == "__main__":
