@@ -7,6 +7,10 @@ Supports:
      generator weight bound, and Stim circuit-level threshold hook.
   2. Thomson problem (N electrons on the unit sphere S^2): exact analytical Coulomb energy
      `E = sum_{i<j} 1 / ||r_i - r_j||` with strict unit-norm verification `|||r_i|| - 1| <= 1e-6`.
+
+Payload discovery does not use `sorted(rglob("*.json"))[0]`. Metadata-only wrappers are
+skipped; a nested `payload` object or `artifact_file` (resolved relative to the JSON
+and refused if it escapes that folder) is followed to the CSS or Thomson body.
 """
 from __future__ import annotations
 
@@ -36,13 +40,109 @@ def _gf2_rank(matrix: list[list[int]]) -> int:
     return rank
 
 
+def _is_css_payload(data: Any) -> bool:
+    return isinstance(data, dict) and isinstance(data.get("H_X"), list) and isinstance(data.get("H_Z"), list)
+
+
+def _is_thomson_payload(data: Any) -> bool:
+    return isinstance(data, dict) and (
+        isinstance(data.get("points"), list) or isinstance(data.get("sphere_points"), list)
+    )
+
+
+def _is_domain_payload(data: Any) -> bool:
+    return _is_css_payload(data) or _is_thomson_payload(data)
+
+
+def _load_json(path: pathlib.Path) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return None
+
+
+def _safe_resolve_under(base: pathlib.Path, relative: str) -> pathlib.Path | None:
+    """Resolve `relative` against `base`, refusing escapes and missing files."""
+    if not isinstance(relative, str) or not relative.strip():
+        return None
+    rel = pathlib.Path(relative.replace("\\", "/"))
+    if rel.is_absolute() or any(part == ".." for part in rel.parts):
+        return None
+    try:
+        target = (base / rel).resolve()
+        base_resolved = base.resolve()
+    except OSError:
+        return None
+    if not target.is_file():
+        return None
+    if target != base_resolved and base_resolved not in target.parents:
+        return None
+    return target
+
+
+def _extract_payload(
+    data: Any, source: pathlib.Path, seen: set[pathlib.Path]
+) -> tuple[dict[str, Any], pathlib.Path] | None:
+    """Return (payload, file that holds it), following `payload` and `artifact_file`."""
+    if not isinstance(data, dict):
+        return None
+    if _is_domain_payload(data):
+        return data, source
+    nested = data.get("payload")
+    if _is_domain_payload(nested):
+        return nested, source
+    artifact = data.get("artifact_file")
+    if not isinstance(artifact, str) or not artifact.strip():
+        return None
+    target = _safe_resolve_under(source.parent, artifact)
+    if target is None:
+        return None
+    resolved = target.resolve()
+    if resolved in seen:
+        return None
+    seen.add(resolved)
+    return _extract_payload(_load_json(target), target, seen)
+
+
+def iter_json_candidates(sub_path: pathlib.Path) -> list[pathlib.Path]:
+    if sub_path.is_file():
+        return [sub_path]
+    if not sub_path.is_dir():
+        return []
+    return sorted(path for path in sub_path.rglob("*.json") if path.is_file())
+
+
+def resolve_physics_payloads(sub_path: pathlib.Path) -> list[tuple[dict[str, Any], pathlib.Path]]:
+    """Unique CSS / Thomson payloads reachable from JSON files under `sub_path`."""
+    found: list[tuple[dict[str, Any], pathlib.Path]] = []
+    seen_sources: set[pathlib.Path] = set()
+    for path in iter_json_candidates(sub_path):
+        try:
+            origin = path.resolve()
+        except OSError:
+            continue
+        extracted = _extract_payload(_load_json(path), path, {origin})
+        if extracted is None:
+            continue
+        payload, source = extracted
+        try:
+            source_key = source.resolve()
+        except OSError:
+            source_key = source
+        if source_key in seen_sources:
+            continue
+        seen_sources.add(source_key)
+        found.append((payload, source))
+    return found
+
+
 class PhysicsQuantumVerifier(DomainVerifier):
     name = "physics_quantum"
     domains = ("Physical Sciences",)
 
     def verify(self, problem_id: str, submission_dir: pathlib.Path) -> VerificationResult:
         sub_path = pathlib.Path(submission_dir)
-        json_files = [sub_path] if sub_path.is_file() else sorted(sub_path.rglob("*.json"))
+        json_files = iter_json_candidates(sub_path)
         if not json_files:
             return VerificationResult(
                 problem_id=problem_id,
@@ -51,20 +151,37 @@ class PhysicsQuantumVerifier(DomainVerifier):
                 metric_name="physics_metric",
                 logs=["No JSON submission found for physics/quantum verifier."],
             )
-        payload: dict[str, Any] = json.loads(json_files[0].read_text(encoding="utf-8"))
 
-        if "H_X" in payload and "H_Z" in payload:
-            return self._verify_qldpc(problem_id, payload)
-        if "points" in payload or "sphere_points" in payload:
-            return self._verify_thomson(problem_id, payload)
+        found = resolve_physics_payloads(sub_path)
+        if not found:
+            return VerificationResult(
+                problem_id=problem_id,
+                domain_plugin=self.name,
+                verdict="FAIL",
+                metric_name="physics_metric",
+                logs=["Expected CSS qLDPC (`H_X`, `H_Z`) or Thomson sphere (`points`) payload."],
+            )
+        if len(found) > 1:
+            sources = ", ".join(src.as_posix() for _, src in found)
+            return VerificationResult(
+                problem_id=problem_id,
+                domain_plugin=self.name,
+                verdict="FAIL",
+                metric_name="physics_metric",
+                logs=[
+                    "Multiple CSS qLDPC or Thomson payloads found; pass a specific submission or artifact file.",
+                    f"Payloads: {sources}",
+                ],
+            )
 
-        return VerificationResult(
-            problem_id=problem_id,
-            domain_plugin=self.name,
-            verdict="FAIL",
-            metric_name="physics_metric",
-            logs=["Expected CSS qLDPC (`H_X`, `H_Z`) or Thomson sphere (`points`) payload."],
-        )
+        payload, source = found[0]
+        resolved_note = f"Resolved domain payload from {source.as_posix()}."
+        if _is_css_payload(payload):
+            result = self._verify_qldpc(problem_id, payload)
+        else:
+            result = self._verify_thomson(problem_id, payload)
+        result.logs = [resolved_note, *result.logs]
+        return result
 
     def _verify_qldpc(self, problem_id: str, payload: dict[str, Any]) -> VerificationResult:
         hx = [[int(v) % 2 for v in row] for row in payload["H_X"]]

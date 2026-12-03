@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.ci_triage_and_verify import check_grader_readonly  # noqa: E402
+from scripts.ci_triage_and_verify import check_grader_readonly, discover_changed_submission_targets  # noqa: E402
 from triage.decision_gate import DecisionGate, DecisionResult  # noqa: E402
 from verifiers.registry import PLUGINS, resolve_plugin  # noqa: E402
 from verifiers.runner import run_pipeline  # noqa: E402
@@ -507,6 +507,100 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             r_t = plugin.verify("PHYS-0002", p)
             self.assertEqual(r_t.verdict, "PASS")
             self.assertAlmostEqual(r_t.metric_value or 0.0, 0.5, places=6)
+
+    def test_physics_quantum_resolves_payload_past_metadata_json(self) -> None:
+        """Do not blindly verify sorted(rglob('*.json'))[0] (the PHYS-0001 CI bug)."""
+        plugin = resolve_plugin("PHYS-0001")
+        steane = json.loads((ROOT / "verifiers" / "phys-0001-qldpc" / "example_steane_7_1_3.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            # AAA-metadata.json sorts first and has no H_X / H_Z / points.
+            (root / "AAA-metadata.json").write_text(
+                json.dumps({
+                    "schema_version": "1.0",
+                    "problem_id": "PHYS-0001",
+                    "contribution_type": "milestone",
+                    "summary": "wrapper only",
+                    "artifact_file": "artifacts/steane.json",
+                }),
+                encoding="utf-8",
+            )
+            art = root / "artifacts"
+            art.mkdir()
+            (art / "certificates.json").write_text(json.dumps([{"cap": 9, "state": "unsat"}]), encoding="utf-8")
+            (art / "steane.json").write_text(json.dumps(steane), encoding="utf-8")
+
+            r_dir = plugin.verify("PHYS-0001", root)
+            self.assertEqual(r_dir.verdict, "PASS", r_dir.logs)
+            self.assertEqual(r_dir.details.get("n"), 7)
+            self.assertEqual(r_dir.details.get("k"), 1)
+
+            wrapper = root / "AAA-metadata.json"
+            r_wrap = plugin.verify("PHYS-0001", wrapper)
+            self.assertEqual(r_wrap.verdict, "PASS", r_wrap.logs)
+
+            nested = root / "nested-payload.json"
+            nested.write_text(json.dumps({"schema_version": "1.0", "payload": steane}), encoding="utf-8")
+            r_nested = plugin.verify("PHYS-0001", nested)
+            self.assertEqual(r_nested.verdict, "PASS", r_nested.logs)
+
+            # Artifact folder where certificates.json sorts before the payload.
+            r_art = plugin.verify("PHYS-0001", art)
+            self.assertEqual(r_art.verdict, "PASS", r_art.logs)
+
+            # Path traversal via artifact_file must not be followed.
+            outside = root / "outside.json"
+            outside.write_text(json.dumps(steane), encoding="utf-8")
+            escape = root / "escape.json"
+            escape.write_text(json.dumps({"artifact_file": "../outside.json"}), encoding="utf-8")
+            r_esc = plugin.verify("PHYS-0001", escape)
+            self.assertEqual(r_esc.verdict, "FAIL")
+            self.assertIn("Expected CSS qLDPC", r_esc.logs[0])
+
+            # Two distinct CSS payloads in one directory: fail closed rather than pick one at random.
+            (art / "steane-copy.json").write_text(json.dumps(steane), encoding="utf-8")
+            r_multi = plugin.verify("PHYS-0001", art)
+            self.assertEqual(r_multi.verdict, "FAIL")
+            self.assertIn("Multiple CSS qLDPC or Thomson payloads", r_multi.logs[0])
+
+    def test_discover_changed_submission_targets_are_specific_files(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            pid_dir = root / "submissions" / "solutions" / "PHYS-0001"
+            art = pid_dir / "artifacts" / "alice-new-code"
+            art.mkdir(parents=True)
+            submission = pid_dir / "alice-new-code.json"
+            submission.write_text(
+                json.dumps({
+                    "schema_version": "1.0",
+                    "problem_id": "PHYS-0001",
+                    "artifact_file": "artifacts/alice-new-code/payload.json",
+                }),
+                encoding="utf-8",
+            )
+            (art / "payload.json").write_text(json.dumps({"H_X": [[1]], "H_Z": [[1]]}), encoding="utf-8")
+            (pid_dir / "0jz-m1-bb72-12-6.json").write_text(
+                json.dumps({"artifact_file": "artifacts/0jz-bb72-12-6.json"}),
+                encoding="utf-8",
+            )
+
+            files = [
+                "submissions/solutions/PHYS-0001/alice-new-code.json",
+                "submissions/solutions/PHYS-0001/artifacts/alice-new-code/payload.json",
+                "README.md",
+            ]
+            targets = discover_changed_submission_targets(files, root=root)
+            self.assertEqual([(pid, path.resolve()) for pid, path in targets], [("PHYS-0001", submission.resolve())])
+
+            # Artifact-only change still resolves to the owning submission, not the problem folder.
+            art_only = discover_changed_submission_targets(
+                ["submissions/solutions/PHYS-0001/artifacts/alice-new-code/payload.json"],
+                root=root,
+            )
+            self.assertEqual(
+                [(pid, path.resolve()) for pid, path in art_only],
+                [("PHYS-0001", submission.resolve())],
+            )
 
     def test_cs_algorithms_matmul_and_codetables(self) -> None:
         plugin = resolve_plugin("CS-0001")
