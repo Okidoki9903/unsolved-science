@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30025",
+  "contribution_type": "reduction",
+  "github_handle": "anmolspace",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Lean 4.36.0",
+    "Python rational arithmetic"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Werner and Holevo predicted in 2002 that the optimal two-qutrit input switches from product to maximally entangled at p near 4.7823. This draft gives a proof for all finite p>1 including equality, and identifies the local saddle at p=3.",
+  "artifact_file": "artifacts/anmolspace-werner-holevo/werner-holevo.pdf",
+  "proof_file": "artifacts/anmolspace-werner-holevo/SpectralIdentities.lean",
+  "reduction": {
+    "target": "Ruskai (2007), Problem 8, specialized to the two-copy qutrit Werner–Holevo channel.",
+    "argument": "The output spectrum depends on the three Schmidt probabilities and a cubic whose coefficients use their product. Its Taylor expansion shows a saddle at p=3. At the global crossing the optimization reduces to two equal Schmidt probabilities. A degree-six Hermite upper bound and a rational certificate give strictness away from the two endpoint orbits. Interpolation and a sign-change bound extend the result to all finite p>1. The submission covers this channel only. Four polynomial identities were checked in Lean. The analytic proof is in the PDF and TeX. Run python3 verify_threshold.py from the artifact directory to check the rational bounds and direct matrix cross-check. An independent interval implementation uses explicit eigenvalues and a Bernstein-basis test for the crossover upper bound."
+  },
+  "references": [
+    "https://arxiv.org/abs/0708.1902",
+    "https://arxiv.org/abs/quant-ph/0203003",
+    "https://arxiv.org/abs/quant-ph/0410063",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1796",
+    "https://github.com/Okidoki9903/unsolved-science/issues/2166",
+    "https://arxiv.org/abs/0809.4060",
+    "https://arxiv.org/abs/quant-ph/0611106"
+  ]
+}
