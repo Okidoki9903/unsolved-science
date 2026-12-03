@@ -63,6 +63,24 @@ class FrontierAndBountiesTests(unittest.TestCase):
         r_none = fc.evaluate_frontier({"rank": 10}, {"id": "MATH-99999"})
         self.assertEqual(r_none["status"], "no_frontier")
 
+    def test_frontier_check_handles_metrics_that_cannot_be_compared(self) -> None:
+        problem = {"id": "CS-0001", "frontier": {"direction": "min", "best_known": "48"}}
+        for invalid in (float("nan"), float("inf"), float("-inf"), "1.5/2", "1/0"):
+            with self.subTest(invalid=invalid):
+                result = fc.evaluate_frontier({"value": invalid}, problem)
+                self.assertEqual(result["status"], "no_frontier")
+                result = fc.evaluate_frontier({"value": invalid, "rank": 48}, problem)
+                self.assertEqual(result["status"], "matches_best_known")
+
+        problem["frontier"]["best_known"] = "1.5/2"
+        self.assertEqual(fc.evaluate_frontier({"value": "3/4"}, problem)["status"], "no_frontier")
+
+    def test_frontier_check_compares_valid_rationals_exactly(self) -> None:
+        problem = {"id": "CS-0001", "frontier": {"direction": "min", "best_known": "3/10"}}
+        self.assertEqual(fc.evaluate_frontier({"value": 0.3}, problem)["status"], "matches_best_known")
+        result = fc.evaluate_frontier({"value": "299999999999999999/1000000000000000000"}, problem)
+        self.assertEqual(result["status"], "new_record")
+
     def test_brief_cs_0001_prints_frontier_and_bounty_with_non_endorsement(self) -> None:
         res = subprocess.run(
             [sys.executable, str(ROOT / "tools" / "unsolved.py"), "brief", "CS-0001"],

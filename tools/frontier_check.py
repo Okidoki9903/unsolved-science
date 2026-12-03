@@ -52,15 +52,15 @@ def _to_number(val: Any) -> fractions.Fraction | None:
         return None
     if isinstance(val, (int, fractions.Fraction)):
         return fractions.Fraction(val)
-    if isinstance(val, float):
-        return fractions.Fraction(str(val))
-    if isinstance(val, str):
-        s = val.strip()
-        if _NUM_RE.match(s):
-            try:
+    try:
+        if isinstance(val, float):
+            return fractions.Fraction(str(val))
+        if isinstance(val, str):
+            s = val.strip()
+            if _NUM_RE.match(s):
                 return fractions.Fraction(s)
-            except ZeroDivisionError:
-                return None
+    except (ValueError, ZeroDivisionError):
+        return None
     return None
 
 
