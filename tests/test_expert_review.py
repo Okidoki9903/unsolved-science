@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -48,6 +49,12 @@ class ExpertReviewPipelineTests(unittest.TestCase):
             overlay_entry=overlays.get(PILOT_PATH),
             online_prior_art=False,
         )
+
+    def test_review_form_link_identifies_the_submission(self) -> None:
+        packet = self._pilot_packet()
+        query = parse_qs(urlsplit(packet["review_form_url"]).query)
+        self.assertEqual(query["template"], ["expert-review.yml"])
+        self.assertEqual(query["submission_path"], [PILOT_PATH])
 
     def test_pilot_packet_and_drafts_generation_and_zero_vs_one_index(self) -> None:
         pkt = self._pilot_packet()
