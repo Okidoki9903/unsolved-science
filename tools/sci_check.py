@@ -677,13 +677,15 @@ def is_artifact(p: str) -> bool:
 
 def changed_files(base: str) -> list[pathlib.Path]:
     def run(*a: str) -> str:
-        return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        result = subprocess.run(["git", *a], cwd=ROOT, capture_output=True, check=True)
+        return os.fsdecode(result.stdout)
+
     try:
-        out = run("diff", "--name-only", "--diff-filter=AMR", f"{base}...HEAD")
+        out = run("diff", "--name-only", "-z", "--diff-filter=AMR", f"{base}...HEAD")
     except subprocess.CalledProcessError:
-        out = run("diff", "--name-only", "--diff-filter=AMR", base, "HEAD")
+        out = run("diff", "--name-only", "-z", "--diff-filter=AMR", base, "HEAD")
     paths = []
-    for p in out.splitlines():
+    for p in out.split("\0"):
         if not p or p.startswith(SELFTEST_DIR + "/"):
             continue
         full = ROOT / p
