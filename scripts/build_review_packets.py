@@ -207,16 +207,21 @@ def build_packet(
 def select_review_packets(
     *,
     submissions: list[sl.Result] | None = None,
+    submission_paths: set[str] | None = None,
     online_prior_art: bool = False,
 ) -> list[dict[str, Any]]:
-    """Build review packets for all merged submissions eligible for expert review."""
+    """Build review packets for eligible merged submissions, optionally limited by path."""
     cat = sl.catalog()
     overlays = sl.load_novelty_overrides()
     reviews_map = bc.ct.load_statement_reviews_map()
     if submissions is None:
-        valid = [r for r in (sl.check_submission(p, bc.verifier_for) for p in sl.all_submission_files()) if r.ok and r.data]
+        files = sl.all_submission_files()
+        if submission_paths is not None:
+            files = [path for path in files if sl.rel(path) in submission_paths]
+        checked = (sl.check_submission(path, bc.verifier_for) for path in files)
+        valid = [r for r in checked if r.ok and r.data]
     else:
-        valid = submissions
+        valid = [r for r in submissions if submission_paths is None or r.path in submission_paths]
 
     showcase = bc.verified_showcase(valid)
     by_path = {r.path: r for r in valid}

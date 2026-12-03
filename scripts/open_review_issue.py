@@ -225,10 +225,8 @@ def main(argv: list[str] | None = None) -> int:
         print("GITHUB_TOKEN is required unless --dry-run is set", file=sys.stderr)
         return 1
 
-    packets = brp.select_review_packets(online_prior_art=False)
     wanted = {p.replace("\\", "/") for p in args.submission_path if p.strip()}
-    if wanted:
-        packets = [p for p in packets if p["submission_path"] in wanted]
+    packets = brp.select_review_packets(submission_paths=wanted or None, online_prior_art=False)
 
     results = []
     for pkt in packets:
