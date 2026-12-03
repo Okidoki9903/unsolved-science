@@ -250,6 +250,22 @@ class Reproducibility(unittest.TestCase):
         self.assertTrue(r.ok, r.errors)
         self.assertFalse(r.summary["executed"])
 
+    def test_manifest_tolerance_must_be_finite_and_nonnegative(self) -> None:
+        src = SELF / "should_pass/repro_bio0001"
+        with tempfile.TemporaryDirectory() as td:
+            bundle = pathlib.Path(td)
+            for f in src.iterdir():
+                shutil.copy(f, bundle / f.name)
+            path = bundle / "repro.json"
+            original = path.read_text(encoding="utf-8")
+            for tolerance, expected in (("0", True), ("0.125", True), ("-1", False), ("1e999", False)):
+                with self.subTest(tolerance=tolerance):
+                    path.write_text(original.replace('"tolerance": 0', f'"tolerance": {tolerance}'), encoding="utf-8")
+                    result = sci_check.check_file(path)
+                    self.assertEqual(result.ok, expected, result.errors)
+                    if not expected:
+                        self.assertIn("tolerance must be finite and nonnegative", " ".join(result.errors))
+
     def test_bad_manifests(self) -> None:
         for d, needle in (("repro_checksum_mismatch", "SHA-256 mismatch"), ("repro_unpinned_requirements", "not pinned"),
                           ("repro_unpinned_requirements", "VCS"), ("repro_path_traversal", "inside the manifest folder"),
