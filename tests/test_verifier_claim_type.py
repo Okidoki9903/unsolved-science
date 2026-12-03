@@ -41,6 +41,19 @@ class VerifierClaimTypeTests(unittest.TestCase):
         self.assertEqual(rep_p.get("claim_type"), "single_code_instance")
         self.assertTrue(rep_p.get("spec_targets_not_checked"))
 
+    def test_hlth_rejects_conflicting_predictions_for_the_same_week(self) -> None:
+        hlth = _load("verifiers/hlth-0001-nowcasting/verify.py")
+        example = ROOT / "verifiers/hlth-0001-nowcasting/example_baseline_submission.json"
+        predictions = json.loads(example.read_text(encoding="utf-8"))["predictions"]
+        first, *remaining = predictions
+        conflicting = {**first, "median": first["median"] + 5}
+
+        for rows in ([first, conflicting, *remaining], [conflicting, first, *remaining]):
+            with self.subTest(first_median=rows[0]["median"]):
+                ok, report = hlth.verify_nowcast({"predictions": rows})
+                self.assertFalse(ok, report)
+                self.assertIn(f'duplicate prediction week: {first["week"]}', report["error"])
+
     def test_hlth_dev_set_fit_attack_ap4_rejected_as_solution(self) -> None:
         """Audit AP-4 regression test: hand-fitted 6-week dev-set payload (WIS 3.0) cannot pass as solution."""
         ground_truth = [
