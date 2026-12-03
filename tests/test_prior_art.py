@@ -114,6 +114,30 @@ class PriorArtTests(unittest.TestCase):
         self.assertEqual(rep["suggested_class"], "known_reformalization")
         self.assertFalse(rep["auto_mergeable"])
 
+    def test_external_resolution_cites_certificate_before_catalog_source(self) -> None:
+        background = "https://example.org/open-problems"
+        certificate = "https://example.org/certified-result"
+        explicit = "https://example.org/published-result"
+        for resolution, expected in (
+            ({"certification": [certificate]}, certificate),
+            ({"source": explicit, "certification": [certificate]}, explicit),
+            ({"certification": []}, background),
+            ({}, background),
+        ):
+            with self.subTest(resolution=resolution):
+                rep = pa.check_prior_art(
+                    "MATH-99999",
+                    "Formalization of the bound.",
+                    problem={
+                        "status": "solved",
+                        "resolution": {"type": "external", **resolution},
+                        "sources": [{"url": background}],
+                    },
+                    index_entries=[],
+                )
+                self.assertEqual(rep["action"], "needs-novelty-review")
+                self.assertEqual(rep["hits"][0]["url"], expected)
+
     def test_lower_declared_class_is_informational_only(self) -> None:
         rep = pa.check_prior_art(
             "CS-0001",
