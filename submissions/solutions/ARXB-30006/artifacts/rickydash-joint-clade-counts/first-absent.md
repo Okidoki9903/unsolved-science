@@ -18,7 +18,7 @@ For every $c>\sqrt{3}/\pi$,
 $$
  \Pr\!\left(F_n>c\sqrt{\frac{n\log n}{\log\log n}}\right)\longrightarrow0. \tag{2}
 $$
-In particular, for any positive sequence $u_n=o(\sqrt n)$, all sizes from 2 through $\lfloor u_n\rfloor$ occur with probability tending to one. At 128 leaves the median $F_n$ is 14 and its interquartile range is 12–17. The bounds leave open whether $F_n/\sqrt n$ converges and what its limit law would be. [Finite certificate](./results/first-absent.json)
+In particular, for any positive sequence $u_n=o(\sqrt n)$, all sizes from 2 through $\lfloor u_n\rfloor$ occur with probability tending to one. At 128 leaves the median $F_n$ is 14 and its interquartile range is 12–17. A subsequent stopping-line argument proves $F_n/\sqrt n\to\sqrt6/\pi$ in probability and gives the limiting fluctuations and three larger finite-tree medians. [Sharp first-gap law](./gap-limit.md) [Finite certificate](./results/first-absent.json)
 
 ## Covering every small size
 

@@ -12,7 +12,7 @@
     "hardware": "CPU, C++17 g++ with unsigned __int128 (tested with GCC 14.2.0)"
   },
   "random_seed": 0,
-  "deterministic_notes": "Exact rational joint-profile enumeration, FLINT/Arb covariance enclosures and occupation recurrences. Growing-size moments use independent root-split recursions. Size-spectrum histograms use 176-bit Arb and 1024-bit marked-subset inversion. First absent sizes use binary64 intervals and exact rational sums checked by dyadic intervals and small-tree enumeration. The diversity correction uses 60-bit integer intervals, a separate oriented per-leaf recursion, two infinite sums, half-integer derivatives and binomial inversion. The old 4098-leaf covariance example uses binary64. Its last digits can vary by BLAS implementation. Lean 4.36.0 checks selected lemmas. JointCounts.lean also uses Mathlib v4.36.0. No stochastic sampling.",
+  "deterministic_notes": "Exact rational joint-profile enumeration, FLINT/Arb covariance enclosures and occupation recurrences. Growing-size moments use independent root-split recursions. Size-spectrum histograms use 176-bit Arb and 1024-bit marked-subset inversion. First absent sizes use binary64 intervals and exact rational sums checked by dyadic intervals and small-tree enumeration. The diversity correction uses 60-bit integer intervals, a separate oriented per-leaf recursion, two infinite sums, half-integer derivatives and binomial inversion. The old 4098-leaf covariance example uses binary64. Its last digits can vary by BLAS implementation. Lean 4.36.0 checks selected lemmas. JointCounts.lean also uses Mathlib v4.36.0. No stochastic sampling. The sharp first gap uses 192-bit Arb convolutions, bounded binary64 split sums and fourth/fifth Bonferroni bounds.",
   "datasets": [
     {
       "name": "Published mathematical specification only; the reproduction requires no empirical datasets",
@@ -32,12 +32,16 @@
       "sha256": "6a991bf67fa63b09cf837c0deceff553d72d86d33ec49cf3a8ec7902f8b2a5b7"
     },
     {
+      "path": "GapLimit.lean",
+      "sha256": "9cb2b6365726a4d8c6a0cf6fe418622974410985763cff5dacf33e7fbe4218d8"
+    },
+    {
       "path": "JointCounts.lean",
       "sha256": "0b475c8942be43e96eb4c39fb30039819dfb3a83d45d82bef51325384f293d1a"
     },
     {
       "path": "README.md",
-      "sha256": "55ad113cb7fbde4b8a88c75bd8d37f40077788b088adc8e3496cb23c9e897206"
+      "sha256": "6bc59ea8b26be0685abdde8417780de23ab943d2de7d0392b7f7ba49243aa02b"
     },
     {
       "path": "SizeSpectrum.lean",
@@ -65,11 +69,19 @@
     },
     {
       "path": "first-absent.md",
-      "sha256": "8ae71f5a23e795e321827f8c09ed08c32154ecd3e3be3edfeb74609fdb80cffb"
+      "sha256": "a155d3561a27978663553eb8293fda93033398153abcc8dc1661658c8b120783"
     },
     {
       "path": "first_absent.py",
       "sha256": "a75c39c601b70b524d18b93be27d85e6f71c8f41dcd60f8637a656f740303bf2"
+    },
+    {
+      "path": "gap-limit.md",
+      "sha256": "61b402070452b9685515bc6c22452609d5da88bb08c04f2352c26c29a3270ece"
+    },
+    {
+      "path": "gap_limit.py",
+      "sha256": "c26ef6f983d9bb3b02d5de0587e04ae4002cb28bf1f46dacf5bf67ef97bc7223"
     },
     {
       "path": "growing-counts.md",
@@ -85,7 +97,7 @@
     },
     {
       "path": "replay.sh",
-      "sha256": "c8919aff71fc961c9cd95c7dc7b44477fcce40e0247fb57108c2d636139c51e4"
+      "sha256": "3e952411ab3186d189854397cbd4c3da257a25fa38b6c7599e204c816a5c36f1"
     },
     {
       "path": "requirements.txt",
@@ -120,6 +132,14 @@
       "sha256": "f5d52b2156f02561a606854d051cd25936936c96c7d1208c04e81e22e047e232"
     },
     {
+      "path": "results/gap-limit-verification.json",
+      "sha256": "41d959389c58c1f2d7acbc6284e1547c167ea23182ad216b120d0696a9da5a99"
+    },
+    {
+      "path": "results/gap-limit.json",
+      "sha256": "f871ea07b35fb939d30ca5b7bacc4c3c311aca8c7091d1061213192da1e30a98"
+    },
+    {
       "path": "results/growing-counts.json",
       "sha256": "4ca071ec8af266dece6ac501342dcec05d5df00ce8655cb1d1d92d229e05d2ff"
     },
@@ -150,6 +170,10 @@
     {
       "path": "verify_first_absent.py",
       "sha256": "ef86d1bd5a2a80961681c58ae4958927a2329e9d31738dfa80abefd4c0403258"
+    },
+    {
+      "path": "verify_gap_limit.py",
+      "sha256": "6ea6558c58fe15df62830f01ebb49369d3df0d2f5bf8c9ac005307bb1529eebb"
     },
     {
       "path": "verify_growing_counts.py",
@@ -239,6 +263,21 @@
       "value": 0.0259771945,
       "tolerance": 1e-09,
       "output_file": "results/diversity-correction.json"
+    },
+    {
+      "metric": "Certified first missing clade-size median at 256 leaves",
+      "value": 19,
+      "output_file": "results/gap-limit.json"
+    },
+    {
+      "metric": "Certified first missing clade-size median at 512 leaves",
+      "value": 27,
+      "output_file": "results/gap-limit.json"
+    },
+    {
+      "metric": "Certified first missing clade-size median at 1024 leaves",
+      "value": 36,
+      "output_file": "results/gap-limit.json"
     }
   ]
 }
