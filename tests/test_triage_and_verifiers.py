@@ -4,17 +4,21 @@ Golden Rule enforcement, Dead-End Graveyard auto-sync, and Read-Only Grader Guar
 """
 from __future__ import annotations
 
+import io
 import json
 import math
 import pathlib
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts import ci_triage_and_verify  # noqa: E402
 from scripts.ci_triage_and_verify import check_grader_readonly  # noqa: E402
 from triage.decision_gate import DecisionGate, DecisionResult  # noqa: E402
 from verifiers.registry import PLUGINS, resolve_plugin  # noqa: E402
@@ -100,6 +104,72 @@ class TestSystem1DecisionGate(unittest.TestCase):
             res = gate.evaluate("PHYS-0001", sub)
             self.assertEqual(res.verdict, "PASS_TO_VERIFIER")
             self.assertTrue(0.0 <= res.confidence <= 1.0)
+
+
+class TestChangedLeanDispatch(unittest.TestCase):
+    def test_route_the_declared_lean_proof_for_cs_and_physics(self) -> None:
+        fixtures = (
+            ("ARXC-30061", "cs_algorithms", "new-proof"),
+            ("ARXP-30028", "physics_quantum", "legacy-folder"),
+        )
+        proof_src = "theorem demo (n : Nat) : n + 0 = n := Nat.add_zero n\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            for pid, default_plugin, bundle in fixtures:
+                problem = pathlib.Path("submissions/solutions") / pid
+                manifest = problem / "new-proof.json"
+                proof = problem / "artifacts" / bundle / "Proof.lean"
+                older_proof = problem / "artifacts/old-proof/Old.lean"
+                for path in (proof, older_proof):
+                    (root / path).parent.mkdir(parents=True)
+                    (root / path).write_text(proof_src, encoding="utf-8")
+                (root / manifest).write_text(
+                    json.dumps({
+                        "contribution_type": "solution",
+                        "proof_file": proof.relative_to(problem).as_posix(),
+                    }),
+                    encoding="utf-8",
+                )
+                numeric = problem / "numeric.json"
+                (root / numeric).write_text("{}", encoding="utf-8")
+
+                for changed, expected in (
+                    ([manifest], "math_lean"),
+                    ([proof], "math_lean"),
+                    ([manifest, proof], "math_lean"),
+                    ([numeric], default_plugin),
+                ):
+                    with (
+                        patch.object(ci_triage_and_verify, "ROOT", root),
+                        patch.object(
+                            ci_triage_and_verify, "changed_files",
+                            return_value=[p.as_posix() for p in changed],
+                        ),
+                        patch.dict("os.environ", {"TRIAGE_BACKEND": "local"}),
+                        redirect_stdout(io.StringIO()) as output,
+                    ):
+                        exit_code = ci_triage_and_verify.main(["--base", "main"])
+
+                    with self.subTest(pid=pid, changed=changed):
+                        report = json.loads(output.getvalue())
+                        self.assertEqual(exit_code, 1)
+                        self.assertEqual(report["triage"]["verdict"], "PASS_TO_VERIFIER")
+                        self.assertFalse(report["can_mark_solved"])
+                        self.assertFalse(report["points_eligible"])
+                        verification = report["verification"]
+                        self.assertEqual(verification["domain_plugin"], expected)
+                        if expected == "math_lean":
+                            self.assertEqual(verification["details"]["stage"], "missing_canonical_challenge")
+                            self.assertEqual(verification["details"]["lean_files"], ["Proof.lean"])
+
+                with patch.object(ci_triage_and_verify, "ROOT", root):
+                    targets = ci_triage_and_verify.discover_changed_submission_targets(
+                        [p.as_posix() for p in (manifest, proof, numeric)]
+                    )
+                self.assertEqual(
+                    targets,
+                    [(root / problem, (root / proof).resolve()), (root / problem, None)],
+                )
 
 
 class TestSixDomainVerifierPlugins(unittest.TestCase):
