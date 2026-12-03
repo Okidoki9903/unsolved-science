@@ -13,7 +13,7 @@
     "hardware": "Linux CPU with C++20 compiler, at least 2 GB free for simultaneous searches"
   },
   "random_seed": 913792,
-  "deterministic_notes": "The archived generator tuple is used directly. All matrix, syndrome, tree-gauge, rank, word and lifting computations are exact. Exhaustive searches are replayed only if explicitly requested; the prime-power construction does not by itself establish growing distance. The two archived level-two traversals use on-demand syndrome neighborhoods and concrete local stabilizer XOR certificates; use --rerun-level2 to regenerate their receipts. The rank and intermediate-cover supplement replays via python replay_middle.py; see middle-proof.md and middle-summary.json for the independent affine/coset rank checks, orbit certificate receipts, and scopes. The regular-tower distance obstruction is checked by python verify_odd_tower.py from a fixed walk and the existing incidence inputs. Run python verify_double_fix.py for exact checks of the two-sheet extension of the obstruction.",
+  "deterministic_notes": "Exact GF(2) and modular data; no noisy simulation is claimed. Run replay_large.py for the incidence and archived level-one and level-two checks; pass --rerun-distance or --rerun-level2 for exhaustive replays. Run replay_middle.py for the exact ranks and intermediate receipts, middle20-replay.py --rerun for the extended cutoff, and verify_odd_tower.py, verify_double_fix.py, and verify_sheet_obstruction.py for the scope-limited upper bounds. The README links the proofs and gives each cutoff, runtime mode, and limitation.",
   "datasets": [
     {
       "name": "Marked cover template",
@@ -39,7 +39,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "55a6c22676799b11381dc4a11a3162f4106ac13bd13661aa93c13a121796b772"
+      "sha256": "e22825c170f74c2518cfea7f1f3b7e6bd3af7e69afe9df555bf1e75214f9c91e"
     },
     {
       "path": "audit-summary.json",
@@ -48,6 +48,10 @@
     {
       "path": "audit_65000_calendar.py",
       "sha256": "f34bf829b4e4cff8442636c4881f7bbd6e8a2b7c7ce32b2068f4b618f5760f63"
+    },
+    {
+      "path": "auxiliary-cover-proof.md",
+      "sha256": "13fcf2831aff69b746c559d97fe6d1814bac53041adf109e7088b3e27367411c"
     },
     {
       "path": "calendar-19-1-audit.json",
@@ -218,6 +222,14 @@
       "sha256": "2fffecb084a50947ff5261a661874ebe3e395a4f562f564b69f1ff9a408eacb5"
     },
     {
+      "path": "middle20-receipts.json",
+      "sha256": "18dffb6287c207c38a267d0ddde3378d5f3a651b99bca7b013b77061282cc7d7"
+    },
+    {
+      "path": "middle20-replay.py",
+      "sha256": "b8a7c576a0e719dd5eaab509c0ba1953a73be6402475f5b01606240dad4e097e"
+    },
+    {
       "path": "odd-tower-proof.md",
       "sha256": "10a78908bc9fbcd8cad51cbb4d46e1a4f4072b15f2ab265162e70378c2799e45"
     },
@@ -254,6 +266,10 @@
       "sha256": "7bd6b8946940b79948c548c8048e545684b91c8edc9444d8dfc0c8f76a97c0a7"
     },
     {
+      "path": "verified-sheet-obstruction.json",
+      "sha256": "077290f753261e8ceb646ba0c915fd2a37d52878842b02cc914070ec42c9d22e"
+    },
+    {
       "path": "verify_double_fix.py",
       "sha256": "c6c3bb4b1b81e7882e26f3b5c857096c164b0369a154c993651aa8f0d0204733"
     },
@@ -264,6 +280,10 @@
     {
       "path": "verify_psl.py",
       "sha256": "223e6bb34cfb7001965c517d9de9548b366bd33d2e4dce24e8d0d1335ac4ba4f"
+    },
+    {
+      "path": "verify_sheet_obstruction.py",
+      "sha256": "48760bd5108e235c5192bd48ccffe9cbbb943a512dba07cd995fe30430a428b2"
     }
   ],
   "claimed_results": [

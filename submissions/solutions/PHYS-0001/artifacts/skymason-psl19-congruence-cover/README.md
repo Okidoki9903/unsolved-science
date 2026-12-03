@@ -45,3 +45,10 @@ An explicit odd closed walk in the degree-two Z-check graph gives a weight-39 lo
 Run `python verify_odd_tower.py` to reconstruct the explicit witness from the same verified incidences, check the full syndromes at the first two levels and the intermediate size, and reproduce the archived voltage powers through modulus 19^7.
 
 A type-dependent two-sheet lift can remove visible odd cycles, but cannot remove their logical effect: a corrected sheet-parity functional detects the transferred support. See the [two-sheet obstruction](odd-tower-proof.md#why-an-additional-two-sheet-incidence-lift-does-not-fix-it).
+
+
+## Completed intermediate cutoff and broader auxiliary obstruction
+
+The exact intermediate search now excludes weight 20 as well as smaller weights, giving distance at least 21 with the verified weight-39 upper witness. It completed all 760 sector/orbit/root cases. The two sectors visited 20,405,257,214 and 13,442,391,742 nodes; an independent arithmetic checker rechecked 843,548 explicit stabilizer-XOR certificates. The compact per-case receipts record SHA-256 hashes of the regenerated certificate logs rather than including the full traces. Run `python middle20-replay.py` to check the summary and coverage, or add `--rerun` to regenerate and independently verify the exhaustive traces.
+
+The [auxiliary-cover proof](auxiliary-cover-proof.md) rules out a wider class of type-dependent sheet lifts: finite 2-group actions, and more generally groups with a normal odd-order subgroup and 2-group quotient, including cyclic and finite abelian actions. In the applicable range of sheet counts the transferred support still grows too slowly. One explicit primitive cyclic character leaves the walk voltage exactly zero as an integer, so the same distance upper bound holds along that direction even with growing sheet count. This argument does not cover arbitrary sheet groups or coordinate-dependent shifts. Run `python verify_sheet_obstruction.py` for independent exact finite checks.
