@@ -13,7 +13,7 @@
     "hardware": "Linux CPU with C++20 compiler, at least 2 GB free for simultaneous searches"
   },
   "random_seed": 913792,
-  "deterministic_notes": "The archived generator tuple is used directly. All matrix, syndrome, tree-gauge, rank, word and lifting computations are exact. Exhaustive searches are replayed only if explicitly requested; the prime-power construction does not by itself establish growing distance. The two archived level-two traversals use on-demand syndrome neighborhoods and concrete local stabilizer XOR certificates; use --rerun-level2 to regenerate their receipts. The rank and intermediate-cover supplement replays via python replay_middle.py; see middle-proof.md and middle-summary.json for the independent affine/coset rank checks, orbit certificate receipts, and scopes. The regular-tower distance obstruction is checked by python verify_odd_tower.py from a fixed walk and the existing incidence inputs.",
+  "deterministic_notes": "The archived generator tuple is used directly. All matrix, syndrome, tree-gauge, rank, word and lifting computations are exact. Exhaustive searches are replayed only if explicitly requested; the prime-power construction does not by itself establish growing distance. The two archived level-two traversals use on-demand syndrome neighborhoods and concrete local stabilizer XOR certificates; use --rerun-level2 to regenerate their receipts. The rank and intermediate-cover supplement replays via python replay_middle.py; see middle-proof.md and middle-summary.json for the independent affine/coset rank checks, orbit certificate receipts, and scopes. The regular-tower distance obstruction is checked by python verify_odd_tower.py from a fixed walk and the existing incidence inputs. Run python verify_double_fix.py for exact checks of the two-sheet extension of the obstruction.",
   "datasets": [
     {
       "name": "Marked cover template",
@@ -39,7 +39,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "b250a1d1450d01432ac3b43ae0d4b6f0006ca10168c8060587d4c6da6aeca03b"
+      "sha256": "55a6c22676799b11381dc4a11a3162f4106ac13bd13661aa93c13a121796b772"
     },
     {
       "path": "audit-summary.json",
@@ -219,7 +219,7 @@
     },
     {
       "path": "odd-tower-proof.md",
-      "sha256": "777b6a2a0e0262c770693c18c913935b9d228909f4baa5bc578ddfc9f4ec0073"
+      "sha256": "10a78908bc9fbcd8cad51cbb4d46e1a4f4072b15f2ab265162e70378c2799e45"
     },
     {
       "path": "odd-tower-verified.json",
@@ -252,6 +252,10 @@
     {
       "path": "requirements.txt",
       "sha256": "7bd6b8946940b79948c548c8048e545684b91c8edc9444d8dfc0c8f76a97c0a7"
+    },
+    {
+      "path": "verify_double_fix.py",
+      "sha256": "c6c3bb4b1b81e7882e26f3b5c857096c164b0369a154c993651aa8f0d0204733"
     },
     {
       "path": "verify_odd_tower.py",
