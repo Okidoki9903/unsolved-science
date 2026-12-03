@@ -81,22 +81,28 @@ def control(name,T,A,B,P0,P1,Q0,Q1):
     assert(len(X)-len(rx),len(Z)-len(rz))==(a*cb+c,b*ca+c)
     k=n-len(rx)-len(rz);assert k==a*b*N+a*cb+b*ca+2*c
     result=dict(name=name,N=N,A=A,B=B,partitions=[P0,P1,Q0,Q1],n=n,k=k,component_counts=(ca,cb,c))
+    wa={};wb={}
+    p0=colors(P0);q0=colors(Q0)
+    for h in range(N):
+        for i,j in product(range(len(A)),range(len(B))):
+            ra=ga.find(p0[i]*N+h);rb=gb.find(q0[j]*N+h)
+            wa.setdefault((j,ra),[]).append(q(h,i,j))
+            wb.setdefault((i,rb),[]).append(q(h,i,j))
+    bounds={}
+    for label,S,H,P in (('Z',wa,X,rz),('X',wb,Z,rx)):
+        zs=[sum(1<<j for j in js) for js in S.values()]
+        assert all(red(z,P) for z in zs)
+        assert len(basis(list(P.values())+zs))-len(P)==c
+        # Check stripes commute by accumulating the stripe incidence inside each check.
+        inv={j:i for i,js in enumerate(S.values()) for j in js}
+        for row in H:
+            odd=set()
+            for j in ids(row):odd^={inv[j]}
+            assert not odd
+        bounds[label]=min(S.values(),key=len)
+    result['stripe_quotient_dimensions_Z_X']=(c,c)
+    result['minimum_stripe_weights_Z_X']=(len(bounds['Z']),len(bounds['X']))
     if 20*k>=3*n:
-        wa={};wb={}
-        p0=colors(P0);q0=colors(Q0)
-        # Pure stripes on connected sheets of one axis graph. Keep only
-        # explicit supports that pass both the syndrome and row-space tests.
-        for h in range(N):
-            for i,j in product(range(len(A)),range(len(B))):
-                ra=ga.find(p0[i]*N+h);rb=gb.find(q0[j]*N+h)
-                wa.setdefault((j,ra),[]).append(q(h,i,j))
-                wb.setdefault((i,rb),[]).append(q(h,i,j))
-        bounds={}
-        for name,S,H,P in (('Z',wa,X,rz),('X',wb,Z,rx)):
-            for js in sorted(S.values(),key=len):
-                z=sum(1<<j for j in js)
-                assert not any((z&h).bit_count()%2 for h in H)
-                if red(z,P):bounds[name]=js;break
         # An equal pair of syndrome columns gives a candidate weight-two
         # logical; every individual column is nonzero in these controls.
         two={}
