@@ -49,6 +49,17 @@ class ExpertReviewPipelineTests(unittest.TestCase):
             online_prior_art=False,
         )
 
+    def test_machine_artifact_does_not_produce_lean_outreach(self) -> None:
+        rel_path = "submissions/solutions/CS-0001/0jz-winograd-2x2-7m-15a.json"
+        data = json.loads((ROOT / rel_path).read_text(encoding="utf-8"))
+        problem = sl.catalog()["CS-0001"]
+        for metadata in ({"kind": "machine"}, {"verification_kind": "machine"}, {}):
+            with self.subTest(metadata=metadata):
+                packet = brp.build_packet({"submission_path": rel_path, **metadata}, data, problem)
+                self.assertEqual(packet["formal_check"]["kind"], "machine")
+                self.assertTrue(packet["formal_check"]["proof_file"].endswith("/0jz-winograd-slp.py"))
+                self.assertNotIn("lean-zulip.md", brp.generate_external_drafts(packet, problem))
+
     def test_pilot_packet_and_drafts_generation_and_zero_vs_one_index(self) -> None:
         pkt = self._pilot_packet()
         with tempfile.TemporaryDirectory() as td:
