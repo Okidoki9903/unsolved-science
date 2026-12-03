@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30160",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Affirmative resolution of Andre Nies's Problem 15(a) from 'Open Problems in Computability Theory and Descriptive Set Theory' (arXiv:2507.03972, source/Problem_List_arXiv.tex lines 345-362, specifically L358; Parts (b) and (c) remain open). Constructs a 2-generated group L = F_2/N that has a Pi_1^0 word problem, is effectively residually finite, and embeds via two computable paths into a computable profinite inverse limit G = lim_n P_n, yet has Pi_1^0-complete (unsolvable) word problem via diagonal commutator words w_m = [b, a^{-D_m} b a^{D_m}] evaluated in Alt(q_n) along P_0=3, q_m=2P_m+1, D_m=P_m(2P_m-1), P_{m+1}=P_m*q_m and keyed by Cantor pairing s = <m, t> on a Kleene diagonal halting predicate R(m, t). Formalized in 1,778 lines of pure Lean 4.36.0 (Nies15a.nies_problem_15a_affirmative, standard axioms [propext, Classical.choice, Quot.sound]) and verified in Python.",
+  "date": "2026-12-04",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Constructs and formally verifies the first explicit 2-generated effectively residually finite Pi_1^0-group embedding via computable paths into a computable profinite group with unsolvable word problem, resolving Andre Nies's Problem 15(a) of arXiv:2507.03972."
+  },
+  "impact": {
+    "what": "Constructs an explicit 2-generated quotient L = F_2/N proving that a finitely generated effectively residually finite Pi_1^0-group can have an unsolvable (Pi_1^0-complete) word problem.",
+    "why_it_matters": "Resolves Problem 15(a) of arXiv:2507.03972 in the affirmative and separates effective residual finiteness of computable profinite path subgroups from decidability of the word problem.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Part (a) of Andre Nies's Problem 15 cleanly via diagonal alternating quotients, Cantor pairing, and Kleene mu-recursive computability in 1,778 lines of zero-import Lean 4.36.0.",
+    "if_scaled": "If combined with non-effective alternating quotient encodings, similar diagonal commutator constructions might distinguish residually finite Pi_1^0-groups from effectively residually finite ones in Problem 15(b)-(c).",
+    "limits": "Formalization proves Part (a) of Andre Nies's Problem 15 (arXiv:2507.03972, L358) via Kleene mu-recursive codes, leaving Parts (b) and (c) (L359-360) open."
+  },
+  "proof_file": "artifacts/sntnthb-arxm-30160-nies-prob15a-profinite-wp/NiesProblem15a.lean",
+  "artifact_file": "artifacts/sntnthb-arxm-30160-nies-prob15a-profinite-wp/README.md",
+  "references": [
+    "https://arxiv.org/abs/2507.03972",
+    "https://github.com/sntntHb/nies-prob15a-computable-profinite-wp-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30160",
+    "subproblem": "Andre Nies Problem 15(a) (source/Problem_List_arXiv.tex, lines 356-362, part (a) L358)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "NiesProblem15a.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Nies15a.nies_problem_15a_affirmative"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-arxm-30160-nies-prob15a-profinite-wp/verify_all.py"
+  }
+}
