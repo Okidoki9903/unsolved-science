@@ -1025,7 +1025,7 @@ def existing_zenodo_doi(
     sandbox: bool,
     http_request: HttpRequest,
 ) -> dict[str, Any] | None:
-    """Return a published (or prereserved) DOI already filed on Zenodo for this problem, if any."""
+    """Return a published DOI, or raise if the search is incomplete."""
     records_base = ZENODO_RECORDS_SANDBOX if sandbox else ZENODO_RECORDS_PROD
     deposit_base = ZENODO_SANDBOX if sandbox else ZENODO_PROD
     problem_href = problem_url(problem_id)
@@ -1033,11 +1033,13 @@ def existing_zenodo_doi(
         f'related.identifier:"{problem_href}"',
         f'"{problem_id}" AND "unsolvedscience.org"',
     )
+    records_error: ZenodoPublishError | None = None
     for query in queries:
         url = f"{records_base}?q={quote(query)}&size=20&all_versions=false"
         try:
             _status, body = http_request("GET", url, token=token or None)
-        except ZenodoPublishError:
+        except ZenodoPublishError as exc:
+            records_error = exc
             continue
         for record in _record_hits(body):
             if not _record_mentions_problem(record, problem_id, problem_href):
@@ -1053,20 +1055,17 @@ def existing_zenodo_doi(
                 "source": "records",
                 "published": True,
             }
-    if not token:
-        return None
-    url = f"{deposit_base}?q={quote(problem_id)}&size=25"
-    try:
+    body = []
+    if token:
+        url = f"{deposit_base}?q={quote(problem_id)}&size=25"
         _status, body = http_request("GET", url, token=token)
-    except ZenodoPublishError:
-        return None
     for record in _record_hits(body):
         if not _record_mentions_problem(record, problem_id, problem_href):
             continue
         doi = _extract_doi(record)
         if not doi:
             continue
-        # Prefer a published deposition; otherwise keep looking, then accept a draft DOI.
+        # Drafts are ineligible for the registry.
         published = bool(record.get("submitted") or record.get("doi") or (record.get("state") == "done"))
         rec_url = _extract_url(record, sandbox=sandbox, dep_id=record.get("id"), published=published)
         if published:
@@ -1077,6 +1076,8 @@ def existing_zenodo_doi(
                 "source": "depositions",
                 "published": True,
             }
+    if records_error is not None:
+        raise records_error
     return None
 
 
@@ -1236,8 +1237,10 @@ def sync_missing_dois(
                 pid, token=token, sandbox=sandbox, http_request=http_request
             )
         except ZenodoPublishError as exc:
-            existing = None
-            errors.append(f"{pid}: lookup failed: {exc}")
+            error = f"lookup failed: {exc}"
+            errors.append(f"{pid}: {error}")
+            actions.append({"problem_id": pid, "action": "error", "error": error})
+            continue
         if existing and existing.get("doi") and existing.get("published"):
             rec = dois.record_doi(
                 registry,
