@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20002",
+  "contribution_type": "spec_audit",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex"
+  ],
+  "summary": "A valid H5AD string representation can prevent scoring identical label predictions. A paired executable audit and tested upstream repair establish encoding-invariant accuracy and F1.",
+  "date": "2026-12-02",
+  "agent": "OpenAI Codex",
+  "artifact_file": "artifacts/rickydash-label-encoding/repro.json",
+  "spec_issue": {
+    "loophole": "The label projection API accepts string labels without specifying a storage encoding. A conforming H5AD writer can emit an ordinary string array for a valid column, yet both metrics require pandas categorical dictionaries and fail before scoring identical labels.",
+    "proposed_fix": "For aligned complete observations, encoding either the solution or prediction as H5AD string-array or categorical must preserve accuracy and macro/micro/weighted F1 within 1e-12. Validate all four pairs, include prediction-only classes, reject missing labels and retain the ordered cell-ID check."
+  },
+  "references": [
+    "https://github.com/openproblems-bio/task_label_projection/pull/42",
+    "https://github.com/RickyDash/unsolved-science/commit/c97f2c113a20f3dcc887b2eae57fb1a83c9988fe",
+    "https://anndata.scverse.org/en/stable/fileformat-prose.html",
+    "https://github.com/Okidoki9903/unsolved-science/pull/484",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3416"
+  ],
+  "acknowledges": [
+    "LIFE-20002/jakeybakeypants-spec-audit-single-cell-benchmark"
+  ]
+}
