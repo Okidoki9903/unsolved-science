@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10263",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "antigravity (gemini-4-carbon-high)"
+  ],
+  "summary": "Lean 4 proof of Gurvich's 1978 Delta-conjecture (MATH-10263): in every d-edge-colored finite complete graph containing a rainbow triangle, each chromatic component admits a maximal independent set with empty common intersection.",
+  "date": "2026-12-01",
+  "agent": "antigravity (gemini-4-carbon-high)",
+  "references": [
+    "https://arxiv.org/abs/2608.08799",
+    "https://doi.org/10.1007/978-3-319-94830-0_2"
+  ],
+  "payload": {
+    "result": "Complete affirmative formal proof in Lean 4 of Gurvich's Delta-conjecture (1978) (`MATH-10263`): for every finite complete graph `(V; E_1, ..., E_d)` whose edges are partitioned into `d` chromatic components `E_1, ..., E_d` such that there exists a rainbow triangle `(a, b, q)` colored in three pairwise distinct colors, one can choose a maximal independent vertex-set `S_i` in each chromatic component `(V, E_i)` (`i = 1, ..., d`) such that `bigcap_{i=1}^d S_i = emptyset` (`gurvich_delta_conjecture` and `gurvich_delta_conjecture_sym2`). Equivalently, every finite CIS `d`-graph is a Gallai `d`-graph (`every_cis_d_graph_is_gallai`), together with an explicit non-vacuous rainbow-`K_3` witness (`gurvich_delta_conjecture_nonvacuous_K3`).",
+    "method": "Lean 4 (v4.36.0) + Mathlib (`Mathlib.Combinatorics.SimpleGraph.Clique`, `Mathlib.Order.Minimal`, `Mathlib.Data.Finset.Max`), zero sorry, standard axioms only (propext, Classical.choice, Quot.sound), passing leanchecker kernel recheck. Following Liu and Tang (arXiv:2608.08799, August 2026), we formalize: (1) finite induced-subgraph stability `IsStableIn` and maximal extension `exists_isMaxStableIn_superset` via maximum-cardinality independent supersets; (2) the color-neighborhood restriction lemma `restriction_lemma` (lifting empty-intersection maximal independent sets from `W \\ N_r(Z)` to `W` for any `r`-stable `Z`); (3) the 3-color theorem `three_color_theorem` by strong induction on `|W|` via the two dual maximal-independent-set triples `(X_0, X_1, X_2)` and `(Y_0, Y_1, Y_2)` around a rainbow triangle `(a, b, q)`, forcing distinct vertices `x != y` and producing a smaller induced subgraph containing a rainbow triangle `(x, y, q)`, `(a, x, y)`, or `(y, b, x)` across all three colors of `xy`; (4) Gol'berg's 3-color merging projection `general_d_finset_theorem` for arbitrary `d`; and (5) an exact equivalence `isMaxStableIn_univ_iff_maximal` to Mathlib's `SimpleGraph.IsIndepSet` and `Maximal`.",
+    "main_theorems": [
+      "MATH10263.gurvich_delta_conjecture",
+      "MATH10263.gurvich_delta_conjecture_sym2",
+      "MATH10263.every_cis_d_graph_is_gallai",
+      "MATH10263.gurvich_delta_conjecture_nonvacuous_K3"
+    ],
+    "scope": "Resolves Gurvich's 1978 Delta-conjecture (`MATH-10263`) verbatim and unconditionally for all finite complete edge-colored graphs `(V; E_1, ..., E_d)` and all numbers of colors `d`.",
+    "relationship_to_existing_work": "Formalizes in Lean 4 the August 2026 proof of Gurvich's 1978 Delta-conjecture by Yinchen Liu and Quanyu Tang ('The Delta-Conjecture for CIS d-Graphs', arXiv:2608.08799), building on Gol'berg's 3-color merging reduction and the Andrade-Boros-Gurvich (2006/2018) rainbow-triangle settling configuration.",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python3 tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10263/artifacts/rpinho-gurvich-delta-conjecture/GurvichDeltaConjecture.lean"
+    ],
+    "references": [
+      "https://arxiv.org/abs/2608.08799",
+      "https://doi.org/10.1007/978-3-319-94830-0_2",
+      "https://doi.org/10.1016/j.dam.2026.01.028"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-gurvich-delta-conjecture/GurvichDeltaConjecture.lean"
+}
