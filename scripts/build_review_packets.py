@@ -141,6 +141,9 @@ def build_packet(
         proof_file_rel = f"{pathlib.Path(rel_path).parent.as_posix()}/{proof_file}"
     else:
         proof_file_rel = proof_file
+    check_kind = entry.get("kind") or entry.get("verification_kind")
+    if not check_kind:
+        check_kind = "lean4" if pathlib.PurePosixPath(proof_file_rel).suffix.lower() == ".lean" else "machine"
 
     title = str(prob.get("title") or entry.get("problem_title") or pid)
     permanent_url = f"{SITE_BASE}/review/{pid}/{slug}/"
@@ -176,7 +179,7 @@ def build_packet(
             "submission_summary": str(submission_data.get("summary") or ""),
         },
         "formal_check": {
-            "kind": str(entry.get("verification_kind") or ("lean4" if proof_file_rel else "machine")),
+            "kind": str(check_kind),
             "proof_file": proof_file_rel,
             "theorems": [str(t) for t in theorems],
             "verifier": str(entry.get("verifier") or ""),
@@ -480,7 +483,7 @@ def generate_external_drafts(packet: dict[str, Any], problem: dict[str, Any] | N
 
     drafts: dict[str, str] = {}
 
-    if fc.get("proof_file"):
+    if fc.get("kind") == "lean4" and fc.get("proof_file"):
         drafts["lean-zulip.md"] = (
             f"{DRAFT_HEADER}\n\n"
             f"# Lean Zulip draft — {pid}\n\n"
