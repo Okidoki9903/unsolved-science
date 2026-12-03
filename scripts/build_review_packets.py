@@ -22,6 +22,7 @@ import html
 import json
 import pathlib
 import re
+import shlex
 import sys
 from typing import Any
 from urllib.parse import quote
@@ -81,13 +82,12 @@ def _reproduce_command(data: dict[str, Any], rel_path: str) -> str:
     payload = data.get("payload") if isinstance(data.get("payload"), dict) else {}
     if isinstance(payload.get("reproduction"), str) and payload["reproduction"].strip():
         return payload["reproduction"].strip()
-    pid = str(data.get("problem_id") or "").upper()
     proof_file = str(data.get("proof_file") or "").strip()
-    if proof_file:
+    if proof_file.endswith(".lean"):
         sub_dir = pathlib.Path(rel_path).parent.as_posix()
         full_proof = proof_file if proof_file.startswith("submissions/") else f"{sub_dir}/{proof_file}"
-        return f"python tools/lean_check.py {full_proof}"
-    return f"python tools/unsolved.py verify {pid} {rel_path}"
+        return f"python tools/lean_check.py {shlex.quote(full_proof)}"
+    return f"python tools/unsolved.py check {shlex.quote(rel_path)}"
 
 
 def _extract_limitations(data: dict[str, Any], impact: dict[str, Any] | None) -> str:
