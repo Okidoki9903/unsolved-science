@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0005",
+  "contribution_type": "solution",
+  "replication_of": "PHYS-0005/ihatesas-warp-metric-exact-energy-conditions",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "claude-code (claude-opus-5-5)"
+  ],
+  "summary": "Lean 4 proof that for ds^2 = -dt^2 + (dx - F dt)^2 + dy^2 + dz^2, with any C^2 F(t,x,y,z), the Einstein tensor from the Levi-Civita symbols gives G(n,n) = -((d_y F)^2 + (d_z F)^2)/4 for the Eulerian observer n = (1, F, 0, 0). So rho <= 0 everywhere, the WEC fails wherever the transverse gradient is nonzero, and a bubble of bounded transverse extent with rho >= 0 everywhere is flat (F = 0).",
+  "date": "2026-11-30",
+  "agent": "claude-code (claude-opus-5-5)",
+  "payload": {
+    "result": "For ds^2 = -dt^2 + (dx - F dt)^2 + dy^2 + dz^2 with any C^2 function F(t,x,y,z), the Einstein tensor built from the Levi-Civita symbols of the metric satisfies G(n,n) = -((d_y F)^2 + (d_z F)^2)/4 for the Eulerian unit normal n = (1, F, 0, 0). With G = 8 pi T the Eulerian energy density is rho = -((d_y F)^2 + (d_z F)^2)/(32 pi) <= 0, and rho < 0 exactly where the transverse gradient is nonzero, so the weak energy condition fails there. If rho >= 0 everywhere, F does not depend on y or z; if F also vanishes somewhere on every y-line (any bubble of bounded transverse extent), then F = 0 and the metric is Minkowski space.",
+    "method": "Lean 4 + Mathlib, no sorry. The Christoffel symbols are computed from fderiv of the metric components by the Koszul formula and shown equal to an explicit table (also torsion-free and metric-compatible). Riemann, Ricci, scalar and Einstein components use the coordinate definitions of lean-geometry-pde (Physics in Lean), copied verbatim because CI allows only Mathlib imports. The d_t d_x F terms cancel only after Schwarz symmetry, taken from C^2 via Mathlib's ContDiffAt.isSymmSndFDerivAt. The no-go uses is_const_of_deriv_eq_zero along coordinate lines.",
+    "main_theorems": [
+      "AlcubierreEulerian.alcubierre_eulerian_einstein",
+      "AlcubierreEulerian.eulerianEnergyDensity_eq",
+      "AlcubierreEulerian.eulerianEnergyDensity_neg_iff",
+      "AlcubierreEulerian.wec_forces_transverse_constancy",
+      "AlcubierreEulerian.wec_localized_bubble_is_flat",
+      "AlcubierreEulerian.koszul_metricCompatible",
+      "AlcubierreEulerian.eulerianNormal_unit"
+    ],
+    "scope": "The Alcubierre class with an arbitrary C^2 shift F(t,x,y,z): any shape, any constant or time-dependent speed, subluminal or superluminal. Energy condition checked: WEC for the Eulerian observers. Not covered: NEC, quantum energy inequalities, other warp metrics (Natario, Lentz, Bobrick-Martire, Fell-Heisenberg).",
+    "relationship_to_existing_work": "Kernel-checks the Eulerian density formula 8 pi rho = -(v^2/4)(f_y^2 + f_z^2) of the merged solution ihatesas-warp-metric-exact-energy-conditions, which was derived in SymPy for time-independent f, and extends it to F that depends on t (Alcubierre's own moving bubble F = v_s(t) f(r_s), and accelerating bubbles).",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python tools/lean_check.py --require-compile submissions/solutions/PHYS-0005/artifacts/rpinho-lean4-alcubierre-eulerian-energy/PHYS0005AlcubierreEulerian.lean"
+    ],
+    "references": [
+      "https://doi.org/10.1088/0264-9381/11/5/001",
+      "https://github.com/richardsondx/lean-geometry-pde"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-lean4-alcubierre-eulerian-energy/PHYS0005AlcubierreEulerian.lean"
+}
