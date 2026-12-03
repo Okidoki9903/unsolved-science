@@ -126,6 +126,28 @@ def pair_factor(T,A,B,CA,named):
     return dict(name=named,sets=(A,B),n=n,k=k,right_orbits=len(O),
                 stripe_quotient_Z_X=(dz,dx),logical_supports_Z_then_X=witnesses)
 
+def reductions():
+    cases=[]
+    for T,name in ((tab_cyclic(9),'C9'),(tab_dihedral(5),'D10')):
+        for A,B,sector in (((0,1,2),(0,0,3),'X'),((0,0,3),(0,1,2),'Z')):
+            X,Z,q=layout(T,A,B,[7],even(3));px,pz=basis(X),basis(Z)
+            if sector=='X':
+                w=(1<<q(0,0,0))^(1<<q(0,0,1));short_check(w,Z,px)
+            else:
+                w=(1<<q(0,0,0))^(1<<q(0,1,0));short_check(w,X,pz)
+            cases.append(dict(group=name,A=A,B=B,sector=sector,logical=indices(w)))
+    singles=[]
+    T=tab_cyclic(7)
+    for U,sector in (([1,6],'X'),([6],'Z')):
+        X,Z,q=layout(T,(0,1,2),(0,2,3),U,even(3));px,pz=basis(X),basis(Z)
+        if sector=='X': H,P=Z,px
+        else:H,P=X,pz
+        assert all(not(h>>q(g,0,b)&1) for h in H for g,b in product(range(7),range(3)))
+        w=next((1<<q(g,0,b) for g,b in product(range(7),range(3)) if red(1<<q(g,0,b),P)),None)
+        if w is not None:short_check(w,H,P)
+        singles.append(dict(local_U=U,logical_weight=0 if w is None else w.bit_count(),support=[] if w is None else indices(w)))
+    return dict(duplicate_labels=cases,degenerate_local_units=singles)
+
 def main():
     controls=[rep_even(tab_dihedral(m),(0,1,2),(0,2,3),f'D{2*m}',True) for m in (3,4,5)]
     controls+=[rep_even(tab_cyclic(q),(0,1,2),(0,2,3),f'C{q}',q<=12) for q in (5,7,9,11,12,17,23,31)]
@@ -146,6 +168,6 @@ def main():
         for j in range(4):
             A=(0,*rng.sample(range(1,len(T)),5))
             pairs.append(pair_factor(T,A,B,C6,name))
-    print(json.dumps(dict(rep3_even3=controls,pair_hamming6=pairs),indent=2))
+    print(json.dumps(dict(rep3_even3=controls,pair_hamming6=pairs,reduction_controls=reductions()),indent=2))
 
 if __name__=='__main__':main()
