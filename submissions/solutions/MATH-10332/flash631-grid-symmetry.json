@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10332",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": ["OpenAI Codex", "Python rational arithmetic", "SymPy", "python-flint", "CVXOPT"],
+  "date": "2026-12-02",
+  "summary": "Prove exact unrestricted fractional minimum-overlap values and classify all minimizing profiles on 2, 4, 6, 8, 10, and 12 equal cells. The twelve-cell minimum is defined by an isolated polynomial-system root and lies in [0.38221413991034581074276947249586, 0.38221413991034581074276947249587]. It has one minimizing orbit of four profiles under reflection and complementation, the first even grid size with this property. The unrestricted continuum limit remains open.",
+  "artifact_file": "artifacts/flash631-grid-symmetry/README.md",
+  "paper": "artifacts/flash631-grid-symmetry/README.md",
+  "reduction": {
+    "target": "Determine when restriction to a reflection or reverse-complement symmetry preserves the minimum-overlap objective on small even grids.",
+    "argument": "For equal-cell densities the continuous overlap interpolates exactly between adjacent signed grid lags. Reflection-even and reflection-odd coordinates give weighted quadratic certificates for the exact optima through ten cells. At twelve cells, a rational interval contraction isolates a feasible algebraic profile. A rational affine weighting proves strict quadratic growth around it. A finite cover excludes every remaining competitive profile up to reflection and complementation with positive-definite rational forms and empty-region checks, proving global optimality and one four-element minimizing orbit. An independent symmetry-class argument compares a rational witness with the reflection-symmetric lower bound and the analytic reverse-complement lower bound of 13/33."
+  },
+  "references": [
+    "https://doi.org/10.4064/cm-15-1-93-97",
+    "https://www.neutreeko.net/mop/index.htm",
+    "https://arxiv.org/abs/1609.08000",
+    "https://arxiv.org/abs/2601.16175v2",
+    "https://admjournal.luguniv.edu.ua/index.php/adm/article/viewFile/975/504"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The note certifies global minima and all equality cases on even grids through twelve cells; Moser and Murdeshwar and Haugland supplied earlier feasible constructions. PR #3730 addresses approximation, and #3740 different shape restrictions.",
+    "searched": [
+      "1966 paper",
+      "Haugland construction table",
+      "2026-12-02 web search",
+      "prior_art.py online: partial; 429 and 404",
+      "local prior-art index absent",
+      "GitHub MATH-10332 PRs"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.4064/cm-15-1-93-97",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://www.neutreeko.net/mop/index.htm",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2601.16175v2",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3730",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3740",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Finds the best profiles on even grids of up to twelve cells.",
+    "why_it_matters": "It examines when the best profiles on these small grids lose reflection symmetry.",
+    "honest_size": "ant",
+    "honest_size_reason": "The conclusions cover finite grids and do not settle the continuum problem.",
+    "if_scaled": "Related certificates may help study larger grids or symmetry in other settings.",
+    "limits": "The unrestricted continuum optimum remains open. The global claims depend on written proofs and finite certificates requiring review."
+  }
+}
