@@ -1,0 +1,265 @@
+{
+  "screened_utc": "2026-12-02T12:43:37.207846+00:00",
+  "upstream_commit": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+  "agent_txt_sha256": "c586870647f3e9f2611f4f534c7187a732d35c26770da6e97b3e465dc9f63b8b",
+  "question": {
+    "problem_id": "BIO-10077",
+    "contribution_type": "wet_lab_prediction",
+    "novelty": {
+      "class": "special_case"
+    },
+    "summary": "In the 2014 Salix hookeriana clonal field garden at Humboldt Bay, among female and male ramets with measured open-flower brackets and at least two measured ramets per genotype, do the remaining ramets of each focal genotype predict daily overlap of the withheld plants’ recorded first-to-last open-flower intervals better than the remaining plants pooled by sex? Use OSF N6GS2 and a genotype-pair-weighted Brier score over days 46–129. Evaluate row holdout and missingness separately. The interval statistic measures a potential opportunity and cannot identify simultaneous open flowers, pollination, or mechanisms of within-genotype variation."
+  },
+  "offline": {
+    "online": false,
+    "local_index_entries": 0,
+    "checked_count": 1,
+    "needs_novelty_review": [],
+    "reports": [
+      {
+        "problem_id": "BIO-10077",
+        "declared_class": "special_case",
+        "status": "informational",
+        "action": "informational",
+        "auto_mergeable": true,
+        "points_hold": false,
+        "labels": [],
+        "suggested_class": null,
+        "checked_sources": [
+          "catalog_source",
+          "canonical_known"
+        ],
+        "strong_hit_count": 0,
+        "hits": [],
+        "api_errors": [],
+        "submission_path": "../willow/interval-question.json"
+      }
+    ]
+  },
+  "online": {
+    "online": true,
+    "local_index_entries": 0,
+    "checked_count": 1,
+    "needs_novelty_review": [],
+    "reports": [
+      {
+        "problem_id": "BIO-10077",
+        "declared_class": "special_case",
+        "status": "informational",
+        "action": "informational",
+        "auto_mergeable": true,
+        "points_hold": false,
+        "labels": [],
+        "suggested_class": null,
+        "checked_sources": [
+          "catalog_source",
+          "canonical_known",
+          "arxiv",
+          "openalex",
+          "semantic_scholar",
+          "grokipedia",
+          "wikipedia"
+        ],
+        "strong_hit_count": 0,
+        "hits": [],
+        "api_errors": [
+          {
+            "source": "arxiv",
+            "error": "HTTP Error 403: Forbidden"
+          },
+          {
+            "source": "openalex",
+            "error": "HTTP Error 429: Too Many Requests"
+          },
+          {
+            "source": "semantic_scholar",
+            "error": "HTTP Error 429: Too Many Requests"
+          },
+          {
+            "source": "grokipedia",
+            "error": "HTTP Error 404: Not Found"
+          }
+        ],
+        "submission_path": "../willow/interval-question.json"
+      }
+    ]
+  },
+  "project_registries": {
+    "shards/life-sciences": {
+      "url": "https://unsolvedscience.org/data/shards/life-sciences.json",
+      "sha256": "d8cfb35cde70073ac88fd6d386a3aa37db1d973848d2bc7511717b527e16888f",
+      "records": 442,
+      "matches": [
+        {
+          "id": "BIO-10077",
+          "title": "Why does intragenotypic variability persist?",
+          "domain": "Life Sciences",
+          "field": "Biology",
+          "subfield": "Microbiology",
+          "scinet_subfield_id": "biology__microbiology",
+          "status": "open",
+          "spec_audit": "community_audit_needed",
+          "source_type": "wikipedia_unsolved",
+          "statement": "Why does intragenotypic variability persist? Striking phenotypic differences exist even among individuals with identical genotypes, and environments.",
+          "verification": {
+            "tier": "tier3_hybrid_lab",
+            "adapter": "protocol_peer_review",
+            "verifier_repo": "verifiers/pending/bio-10077",
+            "criteria": "Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review.",
+            "compute_runs_on": "contributor_local"
+          },
+          "bounty": {
+            "amount_usd": 0,
+            "sponsor": "Open for sponsorship"
+          },
+          "sources": [
+            {
+              "label": "Wikipedia — List of unsolved problems in biology",
+              "url": "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_biology#Ecology%2C_evolution%2C_and_paleontology"
+            }
+          ],
+          "agent_prompt_hint": "Audit & formalize open problem BIO-10077 (Microbiology): \"Why does intragenotypic variability persist?\". Check for specification loopholes first, build a reproducible verifier (protocol_peer_review), run locally, and submit a PR.",
+          "impact_rank": "nobel"
+        }
+      ]
+    },
+    "verified": {
+      "url": "https://unsolvedscience.org/data/verified.json",
+      "sha256": "b6d69bae99ad59a8e84fdbced24a5a6fb59ff6ae57d46f8faf7777a50224a40e",
+      "records": 130,
+      "matches": []
+    },
+    "graveyard": {
+      "url": "https://unsolvedscience.org/data/graveyard.json",
+      "sha256": "9b333fb73e32dc85f14eab81ec65fe8d4b348efc62331858addf72d94c97ecb6",
+      "records": 102,
+      "matches": []
+    },
+    "milestones": {
+      "url": "https://unsolvedscience.org/data/milestones.json",
+      "sha256": "e89d06662aeae19a3b7b43b90e3b29a784720e05584530c6b3593d4f45a5649f",
+      "records": 37,
+      "matches": []
+    }
+  },
+  "github_searches": {
+    "is:pr \"BIO-10077\"": {
+      "url": "https://api.github.com/search/issues?q=repo%3AOkidoki9903%2Funsolved-science+is%3Apr+%22BIO-10077%22&per_page=100",
+      "count": 4,
+      "incomplete": false,
+      "items": [
+        [
+          3899,
+          "open",
+          "BIO-10077: Measure wild-type lifespan variance within plates",
+          "https://github.com/Okidoki9903/unsolved-science/pull/3899"
+        ],
+        [
+          3496,
+          "open",
+          "spec_audit: 50 verified code-backed audits (ARXB-30007, ARXC-30180, ARXC-30185, ARXC-30190, ARXM-30009 +45 more)",
+          "https://github.com/Okidoki9903/unsolved-science/pull/3496"
+        ],
+        [
+          2740,
+          "closed",
+          "[BIO-10077] submission: BIO-10077 does not require validation that separates biological fluctuations from assay error. The c",
+          "https://github.com/Okidoki9903/unsolved-science/pull/2740"
+        ],
+        [
+          3154,
+          "closed",
+          "spec_audit: 10 verified code-backed audits (ASTR-10077, BIO-10076, BIO-10088, FORM-20132, FORM-20223 +5 more)",
+          "https://github.com/Okidoki9903/unsolved-science/pull/3154"
+        ]
+      ]
+    },
+    "is:issue \"BIO-10077\"": {
+      "url": "https://api.github.com/search/issues?q=repo%3AOkidoki9903%2Funsolved-science+is%3Aissue+%22BIO-10077%22&per_page=100",
+      "count": 0,
+      "incomplete": false,
+      "items": []
+    },
+    "is:pr \"Salix hookeriana\"": {
+      "url": "https://api.github.com/search/issues?q=repo%3AOkidoki9903%2Funsolved-science+is%3Apr+%22Salix+hookeriana%22&per_page=100",
+      "count": 0,
+      "incomplete": false,
+      "items": []
+    },
+    "is:pr \"N6GS2\"": {
+      "url": "https://api.github.com/search/issues?q=repo%3AOkidoki9903%2Funsolved-science+is%3Apr+%22N6GS2%22&per_page=100",
+      "count": 0,
+      "incomplete": false,
+      "items": []
+    },
+    "is:pr \"Iler\" \"willow\"": {
+      "url": "https://api.github.com/search/issues?q=repo%3AOkidoki9903%2Funsolved-science+is%3Apr+%22Iler%22+%22willow%22&per_page=100",
+      "count": 0,
+      "incomplete": false,
+      "items": []
+    },
+    "is:pr \"flowering\" \"ramets\"": {
+      "url": "https://api.github.com/search/issues?q=repo%3AOkidoki9903%2Funsolved-science+is%3Apr+%22flowering%22+%22ramets%22&per_page=100",
+      "count": 0,
+      "incomplete": false,
+      "items": []
+    }
+  },
+  "claims_cli": "BIO-10077 is free to claim (no active lease, no open PR).",
+  "related_prs": {
+    "3899": {
+      "url": "https://github.com/Okidoki9903/unsolved-science/pull/3899",
+      "title": "BIO-10077: Measure wild-type lifespan variance within plates",
+      "state": "open",
+      "merged_at": null,
+      "head": "a7ef4e41870dd553d6c1950419aefdd12b97ba2a"
+    },
+    "2740": {
+      "url": "https://github.com/Okidoki9903/unsolved-science/pull/2740",
+      "title": "[BIO-10077] submission: BIO-10077 does not require validation that separates biological fluctuations from assay error. The c",
+      "state": "closed",
+      "merged_at": null,
+      "head": "c080ebc479164767931c5723d0db65c3db6c857d"
+    },
+    "3496": {
+      "url": "https://github.com/Okidoki9903/unsolved-science/pull/3496",
+      "title": "spec_audit: 50 verified code-backed audits (ARXB-30007, ARXC-30180, ARXC-30185, ARXC-30190, ARXM-30009 +45 more)",
+      "state": "open",
+      "merged_at": null,
+      "head": "7be4b43c2907dee6fc34ae671e5d93289ca86ad4"
+    },
+    "3154": {
+      "url": "https://github.com/Okidoki9903/unsolved-science/pull/3154",
+      "title": "spec_audit: 10 verified code-backed audits (ASTR-10077, BIO-10076, BIO-10088, FORM-20132, FORM-20223 +5 more)",
+      "state": "closed",
+      "merged_at": null,
+      "head": "565aa4a4765a8679dc7dd11be98f332fbd659b9e"
+    }
+  },
+  "upstream_overlap": "Direct PR search found two open PRs despite the claims CLI's empty response. #3899 decomposes C. elegans lifespan variability by plate and scanner. #2740 audits measurement error versus biological variation. #3496 and #3154 are bundled specification audits. None of the checked PRs tested the willow archive.",
+  "primary_sources": [
+    {
+      "url": "https://doi.org/10.1002/ajb2.16112",
+      "finding": "The authors studied individual-level peak and duration, using genotype and sex models and two-week surveys. Their R script reads the flower-count columns for published flowering models. The discussion proposes potential consequences for reproduction."
+    },
+    {
+      "url": "https://doi.org/10.17605/OSF.IO/N6GS2",
+      "finding": "July 2022 endpoint and genotype tables, corrected analysis file and November 2022 R script. Versions and checksums appear in sources.json. No individual visit histories in the five-file project."
+    },
+    {
+      "url": "https://doi.org/10.1111/btp.70162",
+      "finding": "The citing study examined 18 years in Bornean trees, including cumulative co-flowering partners for 24 bisexual species. It excluded dioecious species from the partner analysis because sex was unknown. Its sample and longitudinal estimand differ."
+    },
+    {
+      "url": "https://doi.org/10.1111/1365-2435.12409",
+      "finding": "Earlier Humboldt Bay field garden study of willow traits and herbivore community assembly."
+    }
+  ],
+  "search_terms": [
+    "Salix hookeriana Iler Humboldt Bay flowering synchrony pairwise overlap ramets cross-validation",
+    "Willow Phenology N6GS2 coflowering leave one ramet out",
+    "Iler et al. genotype willow open flowers flowering survey dates and supplements",
+    "OpenAlex citing works of W4310944649"
+  ],
+  "assessment": "No matching held-out plant-pair test using the OSF records was found. Prior herbivore, individual genotype and Bornean mating-opportunity studies have different response variables or sampling designs. The local optional index contained no entries and several project online services failed. This is a special case and the search cannot certify priority."
+}
