@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "title": "Finite PSL(2,19) cover, distance exclusions and prime-power lifting certificate",
+  "entrypoint": {
+    "script": "replay_large.py",
+    "command": "python replay_large.py --rerun-distance",
+    "expected_runtime_minutes": 8
+  },
+  "environment": {
+    "python": "3.12",
+    "requirements": "requirements.txt",
+    "hardware": "Linux CPU with C++20 compiler, at least 2 GB free for simultaneous searches"
+  },
+  "random_seed": 913792,
+  "deterministic_notes": "The archived generator tuple is used directly. All matrix, syndrome, tree-gauge, rank, word and lifting computations are exact. Exhaustive searches are replayed only if explicitly requested; the prime-power construction does not by itself establish growing distance.",
+  "datasets": [
+    {
+      "name": "Marked cover template",
+      "url": "https://raw.githubusercontent.com/SkyMason/unsolved-science/f073195b8699a0530fbb99bbaa0052534646f3d9/submissions/solutions/PHYS-0001/artifacts/skymason-nonabelian-3857-distance-18/construction.json",
+      "sha256": "5ee99c82bc01d822a424e0fe898280b811ff9878596f657a4e634fa9b9027ca1",
+      "license": "MIT (repository)"
+    },
+    {
+      "name": "Published eight-layer calendar",
+      "url": "https://raw.githubusercontent.com/SkyMason/unsolved-science/a39d1ae06fd66f06b99ca936d54e3c20bb6a03a6/submissions/solutions/PHYS-0001/artifacts/skymason-eight-layer-nonabelian-3857/calendar_8.json",
+      "sha256": "6a736a715146557ba8cc0e90fea4ef166319a86a0a281bf7b2be2f20d2382cb9",
+      "license": "MIT (repository)"
+    }
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "a4465b73709972dc6eaa73eaa07a17da6a645073cdd47bc78144489e614567a1"
+    },
+    {
+      "path": "PSL19.txt",
+      "sha256": "95ab2916b549834089268d037ee34c97829b91bc080fc6886cde9d407377e214"
+    },
+    {
+      "path": "README.md",
+      "sha256": "7487d7ba92aeaf12e1383ba94d1585e967b055fe9ed278a3f6b4cedfd26ae89e"
+    },
+    {
+      "path": "audit-summary.json",
+      "sha256": "84bfa1405b4b4efc1c97ad02ea215ccd6fc6d44894a4d3632ff63bc1055984c1"
+    },
+    {
+      "path": "audit_65000_calendar.py",
+      "sha256": "f34bf829b4e4cff8442636c4881f7bbd6e8a2b7c7ce32b2068f4b618f5760f63"
+    },
+    {
+      "path": "calendar-19-1-audit.json",
+      "sha256": "98f61535835c0c2a8b958363b7cd8bdf986b4dd9a2cec73d236326e6c75b3b3d"
+    },
+    {
+      "path": "calendar_8.json",
+      "sha256": "6a736a715146557ba8cc0e90fea4ef166319a86a0a281bf7b2be2f20d2382cb9"
+    },
+    {
+      "path": "candidate-19-1-congruence-lifts.json",
+      "sha256": "720b7846e4072214149f4fa476086e3973d78d678014bd74c23c574b036045da"
+    },
+    {
+      "path": "candidate-19-1-logical_search-X.json",
+      "sha256": "240a8ab18ab6900a919666f669e66522ae031b78c2c7661f7bff86eaf900ff0c"
+    },
+    {
+      "path": "candidate-19-1-logical_search-Z.json",
+      "sha256": "adeff42e075cfc5ace20b1e4aa940edef87275cdd659cc48c71a67283c0ddd35"
+    },
+    {
+      "path": "candidate-19-1-parity_dense_active-X.json",
+      "sha256": "8a7c4bb18bdb6542a2c66eb2ed3ec2a2b5f01c1b7cda66de47af68737772c1f4"
+    },
+    {
+      "path": "candidate-19-1-parity_dense_active-Z.json",
+      "sha256": "4a613e20a60d02bc69230ce26b43cce3a099605568c5da967f90ec09640d7e3f"
+    },
+    {
+      "path": "construction.json",
+      "sha256": "5ee99c82bc01d822a424e0fe898280b811ff9878596f657a4e634fa9b9027ca1"
+    },
+    {
+      "path": "hensel.py",
+      "sha256": "903df68ea7aac6e768728f112cc50281528397e2c9ccd8aa3b517f37db4b1651"
+    },
+    {
+      "path": "logical_search.cpp",
+      "sha256": "74cf6385445bb544caaefed3a6a39deab909c45b6e346e222f2757cc12d932de"
+    },
+    {
+      "path": "parity_dense_active.cpp",
+      "sha256": "d8d9a960664e37f6a4df5c615ac9a938649f1f58416c849c904084c57807f358"
+    },
+    {
+      "path": "presentation.py",
+      "sha256": "7a23fdd532260b7400bd6a329a4886069540c795c01f9684b05aa685fa7e4b2c"
+    },
+    {
+      "path": "replay_large.py",
+      "sha256": "17c23c9ac5705d9d6faacd660385dca6c26324b511b60861f84da9699a09c115"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "7bd6b8946940b79948c548c8048e545684b91c8edc9444d8dfc0c8f76a97c0a7"
+    },
+    {
+      "path": "verify_psl.py",
+      "sha256": "223e6bb34cfb7001965c517d9de9548b366bd33d2e4dce24e8d0d1335ac4ba4f"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "physical_qubits",
+      "value": 64980,
+      "tolerance": 0,
+      "output_file": "audit-summary.json"
+    },
+    {
+      "metric": "logical_qubits",
+      "value": 10260,
+      "tolerance": 0,
+      "output_file": "audit-summary.json"
+    },
+    {
+      "metric": "circuit_layers",
+      "value": 8,
+      "tolerance": 0,
+      "output_file": "audit-summary.json"
+    },
+    {
+      "metric": "distance_lower_bound",
+      "value": 20,
+      "tolerance": 0,
+      "output_file": "audit-summary.json"
+    },
+    {
+      "metric": "independent_distance_lower_bound",
+      "value": 19,
+      "tolerance": 0,
+      "output_file": "audit-summary.json"
+    },
+    {
+      "metric": "jacobian_rank",
+      "value": 6,
+      "tolerance": 0,
+      "output_file": "audit-summary.json"
+    }
+  ]
+}

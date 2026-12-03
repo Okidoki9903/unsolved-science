@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "A 64,980-qubit PSL(2,19) weight-six cover has distance at least 20.",
+  "date": "2026-12-03",
+  "agent": "Codex",
+  "proof_file": "artifacts/skymason-psl19-congruence-cover/repro.json",
+  "reduction": {
+    "target": "Test whether another label assignment on the marked 8-by-19 template gives a finite code whose static distance exceeds the original distance-18 cover.",
+    "argument": "The new regular cover has exact binary rank 27,360 per sector, rate 3/19 and weight six. A complete symmetry-reduced search excludes both logical sectors through weight 19, and a second odd-subset search independently excludes through weight 18. The eight-layer calendar passes all local wire and ordering checks. A full rank-six modular Jacobian lifts the label assignment through powers of 19, giving connected covers at constant rate. No distance lower bound beyond the first level or circuit-noise threshold is claimed."
+  },
+  "novelty": {
+    "class": "special_case",
+    "searched": [
+      "Unsolved Science PHYS-0001 submissions and open PRs",
+      "Serre congruence lifting and separator trade-offs"
+    ]
+  },
+  "impact": {
+    "what": "A larger finite code on the same check pattern has a verified stronger distance lower bound and admits an explicit congruence lifting procedure.",
+    "why_it_matters": "It provides a reproducible way to test higher code distances without changing the parity-check weight or rate floor.",
+    "honest_size": "brick",
+    "honest_size_reason": "This extends one public marked template, not the whole problem.",
+    "if_scaled": "Further distance work on the connected lifts could test whether this approach supports growing distance.",
+    "limits": "Exact distance at level one is unverified beyond the lower bound, higher-level distances and noise thresholds were not measured."
+  },
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/3991",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2114",
+    "https://github.com/Okidoki9903/unsolved-science/pull/4144",
+    "https://doi.org/10.1112/jlms/s2-17.3.425",
+    "https://arxiv.org/abs/2106.00765"
+  ]
+}
