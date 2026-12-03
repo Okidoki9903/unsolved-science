@@ -9,12 +9,16 @@ expire-or-solved selection used by the scheduled workflow.
 """
 from __future__ import annotations
 
+import argparse
+import contextlib
+import io
 import json
 import pathlib
 import sys
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -296,7 +300,7 @@ class ClaimDecisionTests(unittest.TestCase):
         decision = L.evaluate_claim("PHYS-0001", solved_ids=["PHYS-0001"], caller="carol", now=NOW)
         self.assertEqual(decision.action, "blocked")
         self.assertTrue(decision.already_solved)
-        self.assertTrue(any("merged solution" in r for r in decision.reasons))
+        self.assertIn("PHYS-0001 is already resolved", decision.reasons)
 
     def test_already_solved_allowed_with_force(self) -> None:
         decision = L.evaluate_claim(
@@ -423,6 +427,33 @@ class MergedSolutionDetectionTests(unittest.TestCase):
     def test_empty_tree_is_empty_set(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(L.merged_solution_ids(pathlib.Path(tmp)), set())
+
+
+class ResolvedCatalogLeaseTests(unittest.TestCase):
+    def test_claim_rejects_catalog_resolution_without_a_merged_submission(self) -> None:
+        with (
+            mock.patch.object(L, "current_login", return_value="alice"),
+            mock.patch.object(L, "fetch_open_lease_issues", return_value=[]),
+            mock.patch.object(L, "fetch_open_prs", return_value=[]),
+            mock.patch.object(L, "create_lease_issue", return_value={}) as create,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            status = L.cmd_claim(argparse.Namespace(problem_id="MATH-10361"))
+        self.assertEqual(status, 1)
+        create.assert_not_called()
+
+    def test_expiry_closes_a_live_lease_on_a_catalog_resolution(self) -> None:
+        lease = issue("ARXC-30191")
+        with (
+            mock.patch.object(L, "ensure_lease_label"),
+            mock.patch.object(L, "fetch_open_lease_issues", return_value=[lease]),
+            mock.patch.object(L, "utcnow", return_value=NOW),
+            mock.patch.object(L, "close_lease") as close,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            status = L.cmd_expire(argparse.Namespace())
+        self.assertEqual(status, 0)
+        close.assert_called_once_with(lease, "solved")
 
 
 class IssueFromRawTests(unittest.TestCase):
