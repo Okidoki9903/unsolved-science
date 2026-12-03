@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20002",
+  "title": "Which RNA input effects can the CellBench plates identify?",
+  "entrypoint": {
+    "script": "analyze.py",
+    "command": "python fetch.py data && OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python analyze.py data replay && python plot.py data/RNAmix_design.csv replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "Exact integer/rational rank, deterministic rational row bases, fixed well and rectangle order. No randomness. Small least-squares and plotting differences are possible across numerical runtimes.",
+  "datasets": [
+    {
+      "name": "RNAmix_celseq2.count.csv.gz",
+      "url": "https://raw.githubusercontent.com/LuyiTian/sc_mixology/7d00ffb0bd043467f365a9358d7312f294f13c9f/data/csv/RNAmix_celseq2.count.csv.gz",
+      "sha256": "3bc1323f10f74779e69f068cbfd052633049745f69107bba4133368a01ec24b9",
+      "version": "7d00ffb0bd043467f365a9358d7312f294f13c9f",
+      "license": "MIT, experiment authors\u2019 repository"
+    },
+    {
+      "name": "RNAmix_celseq2.metadata.csv.gz",
+      "url": "https://raw.githubusercontent.com/LuyiTian/sc_mixology/7d00ffb0bd043467f365a9358d7312f294f13c9f/data/csv/RNAmix_celseq2.metadata.csv.gz",
+      "sha256": "b4dfd97335bb24691d22b16748410d42ea08c7dee634d2d9d2584ef2d9e60956",
+      "version": "7d00ffb0bd043467f365a9358d7312f294f13c9f",
+      "license": "MIT, experiment authors\u2019 repository"
+    },
+    {
+      "name": "RNAmix_design.csv",
+      "url": "https://raw.githubusercontent.com/LuyiTian/sc_mixology/7d00ffb0bd043467f365a9358d7312f294f13c9f/misc/mixture_design/RNAmix_design.csv",
+      "sha256": "54ea23c646a6dd86346ba34addc20181058f08734c6bbbf0cbf8974759fe03b4",
+      "version": "7d00ffb0bd043467f365a9358d7312f294f13c9f",
+      "license": "MIT, experiment authors\u2019 repository"
+    },
+    {
+      "name": "RNAmix_sortseq.count.csv.gz",
+      "url": "https://raw.githubusercontent.com/LuyiTian/sc_mixology/7d00ffb0bd043467f365a9358d7312f294f13c9f/data/csv/RNAmix_sortseq.count.csv.gz",
+      "sha256": "81a2c15fc0fc1216328fa348ad3375b0b2faa604fce9811330b78a190cdfd3d0",
+      "version": "7d00ffb0bd043467f365a9358d7312f294f13c9f",
+      "license": "MIT, experiment authors\u2019 repository"
+    },
+    {
+      "name": "RNAmix_sortseq.metadata.csv.gz",
+      "url": "https://raw.githubusercontent.com/LuyiTian/sc_mixology/7d00ffb0bd043467f365a9358d7312f294f13c9f/data/csv/RNAmix_sortseq.metadata.csv.gz",
+      "sha256": "1ea8edd24736c3efdf7dec102e42b01b75df18a811084cfcfd2ea5c87b89fead",
+      "version": "7d00ffb0bd043467f365a9358d7312f294f13c9f",
+      "license": "MIT, experiment authors\u2019 repository"
+    }
+  ],
+  "files": [
+    {
+      "path": "PlateLayout.lean",
+      "sha256": "dc2b503f01224659045cdd289113d98b59585c2247a985d639d80919e4c9a392"
+    },
+    {
+      "path": "README.md",
+      "sha256": "c9f7ef3001c6548864f93f95f9f5925b7f8e4491b6c9047b11ae4b592b950ea1"
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "5b2cde43911526e822cad51d24b9d4c2dcdb91dccd5a700569eb79d57eaa1d9e"
+    },
+    {
+      "path": "design.py",
+      "sha256": "fcbb661b6f6535da1cd25a46cf5046e9b8c5b4f74eb1dfc32fb4bfb64ab7c598"
+    },
+    {
+      "path": "fetch.py",
+      "sha256": "6b0e6c8c1a49bf365e433bb9e99c0c68308bb161294bfa187e6cb35c3096af59"
+    },
+    {
+      "path": "plot.py",
+      "sha256": "bd5f358b1c4b5eec545f48581459cbd53cb8e9d983fd9b805f3356696cdccc68"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "c17eb05d17ed24af407ae059ae2862ffe43f279f72da5be52663aaf299f155c8"
+    },
+    {
+      "path": "responses.py",
+      "sha256": "d08bed1d1905416d4b34d4105b0710d10967693afc902cee98cbbcd265812ebe"
+    },
+    {
+      "path": "results/design-identifiability.json",
+      "sha256": "8681ffaaa38c000ed6ecb0c37b90e32da1b178fe744d9eef2a4d287684cf6f31"
+    },
+    {
+      "path": "results/dose-responses.json",
+      "sha256": "d44cd9640be2d6ea72a035073c770b7b9d33e84a58ec808bf65465e16eac74b7"
+    },
+    {
+      "path": "results/matched-rectangles.csv",
+      "sha256": "6f2fb32e79830a492aa7d84b41f7d9fedf4987afe798fb07833031ee97d62c0d"
+    },
+    {
+      "path": "results/plate-layout.png",
+      "sha256": "60cea5e83c24d81a84e00706f3df93dd98b26c512659793119c7c83fda7ee83c"
+    },
+    {
+      "path": "results/well-reassignments.csv",
+      "sha256": "2b445098e3d8d4e54778c00c77df8ffb52e598625eb193250396e0ecf805e184"
+    },
+    {
+      "path": "source-files.json",
+      "sha256": "8cb69ce903fd6b6efafe260755f9a1beb9468453ad55e9b311210b29511729c5"
+    },
+    {
+      "path": "sources.py",
+      "sha256": "cc2629b842bb173a198eb884512256c5ef96b881d2629662106480fb37c0054a"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Planned positions with fully aliased main effects",
+      "value": 384,
+      "output_file": "results/design-identifiability.json"
+    },
+    {
+      "metric": "Minimum changed wells for all seven recipes",
+      "value": 10,
+      "output_file": "results/design-identifiability.json"
+    },
+    {
+      "metric": "Minimum changed wells for eight preparation labels",
+      "value": 11,
+      "output_file": "results/design-identifiability.json"
+    },
+    {
+      "metric": "Full seven-recipe joint design rank after any single loss",
+      "value": 66,
+      "output_file": "results/design-identifiability.json"
+    },
+    {
+      "metric": "H1975 enriched versus pure full-dose response ratio in CEL-seq2",
+      "value": 1.302919171688152,
+      "output_file": "results/matched-rectangles.csv"
+    },
+    {
+      "metric": "Same ratio in SORT-seq",
+      "value": 1.3007399000610282,
+      "output_file": "results/matched-rectangles.csv"
+    }
+  ]
+}

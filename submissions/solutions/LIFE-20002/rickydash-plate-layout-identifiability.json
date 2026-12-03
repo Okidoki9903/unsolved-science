@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20002",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "In the original 384-well RNA-mixture benchmark, plate position fully determines the dose and mixture. Holding every joint treatment count fixed, exactly ten well reassignments suffice to identify all seven recipes and four doses alongside arbitrary additive letter and number effects. The corrected layout retains full rank after any single loss. Treating the two equal mixtures as separate preparations raises the minimum to eleven.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/rickydash-plate-layout-identifiability/repro.json",
+  "proof_file": "artifacts/rickydash-plate-layout-identifiability/PlateLayout.lean",
+  "reduction": {
+    "target": "Which RNA-mixture and dose effects can CellBench distinguish from additive plate-position effects, and how many wells must be reassigned to identify the full treatment model?",
+    "argument": "An exact rank calculation identifies the original deficit. A zero-sum row-span bound proves the minimum, explicit count-preserving permutations attain it, and rational basis replacements certify all single-well deletions. Matched four-well comparisons and an exact adjacent-drift sensitivity formula quantify information remaining in the deposited molecule counts."
+  },
+  "references": [
+    "https://doi.org/10.1038/s41587-025-02694-w",
+    "https://doi.org/10.1038/s41592-019-0425-8",
+    "https://github.com/LuyiTian/sc_mixology/blob/7d00ffb0bd043467f365a9358d7312f294f13c9f/misc/mixture_design/RNAmix_design.csv",
+    "https://www.ncbi.nlm.nih.gov/bioproject/482132"
+  ]
+}
