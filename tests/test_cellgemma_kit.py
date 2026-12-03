@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KIT_DIR = ROOT / "scripts" / "cellgemma"
@@ -66,6 +67,32 @@ class CellGemmaKitTests(unittest.TestCase):
         h2 = pu.sha256_bytes(FIXTURE_PATH.read_bytes())
         self.assertEqual(len(h1), 64)
         self.assertEqual(h1, h2)
+
+    def test_run_record_pins_the_prompt_passed_to_stage1(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            baseline = root / "baseline.txt"
+            mean = root / "mean.txt"
+            baseline.write_text(" ".join(self.fx["baseline_genes"]), encoding="utf-8")
+            mean.write_text(" ".join(self.fx["mean_global_genes"]), encoding="utf-8")
+            output = root / "out"
+            with (
+                mock.patch.object(rp, "compute_weight_hashes", return_value=[]),
+                mock.patch.object(rp, "run_local_inference", return_value=self.fx["canned_stage1_output"]) as inference,
+            ):
+                rc = rp.main([
+                    "--weights-dir", str(root), "--decoder", "none",
+                    "--perturbation-kind", "clinical_treatment", "--treatment-name", "Synthetic test input",
+                    "--baseline-genes-file", str(baseline), "--mean-global-genes-file", str(mean),
+                    "--seed", "42", "--output-dir", str(output),
+                ])
+            self.assertEqual(rc, 0)
+            prompt = inference.call_args.args[1].encode("utf-8")
+            self.assertEqual((output / "prompt.txt").read_bytes(), prompt)
+            record = json.loads((output / "cell_response_prediction.json").read_text(encoding="utf-8"))
+            self.assertEqual(record["stage1_prompt"], {
+                "path": "artifacts/cellgemma-run/prompt.txt", "sha256": pu.sha256_bytes(prompt),
+            })
 
     def test_cli_help_prompt_only_and_refusal_without_weights(self) -> None:
         help_res = subprocess.run(

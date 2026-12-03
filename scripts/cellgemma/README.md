@@ -87,7 +87,7 @@ python scripts/cellgemma/run_prediction.py \
   --output-dir ./out-bundle
 ```
 
-The CLI writes `baseline_genes.txt`, `prompt.txt`, `stage1_residual_genes.txt`, and `cell_response_prediction.json` (with computed SHA-256 hashes and the exact reproducing `command`) ready for:
+The CLI writes `baseline_genes.txt`, `prompt.txt`, `stage1_residual_genes.txt`, and `cell_response_prediction.json` with computed SHA-256 hashes and the reproducing `command`. The `stage1_prompt` entry records the path and SHA-256 of the assembled prompt before tokenization. Include `prompt.txt` with the other files under the recorded `artifacts/` prefix so the checker can verify its checksum.
 
 ```bash
 python tools/unsolved.py submit <PROBLEM-ID> \
