@@ -44,6 +44,7 @@ CONTRIBUTOR_AFFILIATION = "Independent contributor"
 LICENSE_ID = "cc-by-4.0"
 LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
 VERIFIED_URL = f"{SITE}/verified/"
+RELEASE_SNAPSHOT_TITLE_PREFIX = "Unsolved Science verified breakthroughs ("
 ZENODO_PROD = "https://zenodo.org/api/deposit/depositions"
 ZENODO_SANDBOX = "https://sandbox.zenodo.org/api/deposit/depositions"
 ZIP_EPOCH = (2000, 1, 1, 0, 0, 0)
@@ -404,7 +405,7 @@ def metadata_title(entries: list[dict[str, Any]], all_verified: bool, release_ta
         label = release_tag or sha[:12]
         count = len(entries)
         problems = len({e["problem_id"] for e in entries})
-        return f"Unsolved Science verified breakthroughs ({label}, {count} results across {problems} problems)"
+        return f"{RELEASE_SNAPSHOT_TITLE_PREFIX}{label}, {count} results across {problems} problems)"
     entry = entries[0]
     pid = entry["problem_id"]
     title = _entry_title(entry)
@@ -1010,7 +1011,12 @@ def _record_hits(body: Any) -> list[dict[str, Any]]:
     return []
 
 
-def _record_mentions_problem(record: dict[str, Any], problem_id: str, problem_href: str) -> bool:
+def _record_matches_problem(record: dict[str, Any], problem_id: str, problem_href: str) -> bool:
+    # Release snapshots list every included problem. The registry uses per-problem deposits.
+    metadata = record.get("metadata")
+    title = metadata.get("title") if isinstance(metadata, dict) else None
+    if isinstance(title, str) and title.startswith(RELEASE_SNAPSHOT_TITLE_PREFIX):
+        return False
     blob = json.dumps(record, ensure_ascii=False)
     if problem_href in blob:
         return True
@@ -1040,7 +1046,7 @@ def existing_zenodo_doi(
         except ZenodoPublishError:
             continue
         for record in _record_hits(body):
-            if not _record_mentions_problem(record, problem_id, problem_href):
+            if not _record_matches_problem(record, problem_id, problem_href):
                 continue
             doi = _extract_doi(record)
             if not doi:
@@ -1061,7 +1067,7 @@ def existing_zenodo_doi(
     except ZenodoPublishError:
         return None
     for record in _record_hits(body):
-        if not _record_mentions_problem(record, problem_id, problem_href):
+        if not _record_matches_problem(record, problem_id, problem_href):
             continue
         doi = _extract_doi(record)
         if not doi:
