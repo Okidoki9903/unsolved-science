@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30011",
+  "title": "Lei (arXiv:1908.07048) Question 1, finite-state case: unique positive steady state for state-dependent proliferation, exact existence criterion, and an unstable unique steady state",
+  "entrypoint": {
+    "script": "stem_steady_state.py",
+    "command": "python stem_steady_state.py",
+    "expected_runtime_minutes": 3
+  },
+  "environment": {
+    "python": "3.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU, under 1 GB RAM"
+  },
+  "random_seed": 20191908,
+  "deterministic_notes": "Seeded numpy Generator (20191908 for parts A-D, 20191909 for part E). Parts B and D are exact rational arithmetic (fractions.Fraction). Part A draws 3000 finite-state models with state-dependent Hill-type proliferation and random irreducible kernels and asserts the theorem in proof.md on each (sign of spectral abscissa vs rho(T)-1, rho(T(s)) nonincreasing, at most one sign change, existence criterion, positive steady state with zero residual). Part C discretises the paper's own 1-D example (14)-(16). Floating-point counts in parts A and E may move by a few instances across BLAS builds; the asserted checks and the exact parts B and D do not. The dataset entry is the source paper, which defines the model; the script reads no data.",
+  "datasets": [
+    {
+      "name": "Lei (2019), Evolutionary dynamics of cancer: from epigenetic regulation to cell population dynamics - mathematical model framework, applications, and open problems. arXiv:1908.07048v1 (PDF)",
+      "url": "https://arxiv.org/pdf/1908.07048v1",
+      "sha256": "b6c067f1ab49821c0d24b61743a2a6743b969f032c7d5b08a2df67502c5ed7cd",
+      "version": "v1",
+      "license": "CC-BY-NC-SA-4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "stem_steady_state.py",
+      "sha256": "7a31ceafe41414f2c23f468e1768de32547765d6a1011e7a13ac4b9a204f9112"
+    },
+    {
+      "path": "proof.md",
+      "sha256": "a530f5c26847424f357d19ad9a7ecf7fcd14e40e10eb2250b7645525dde96f29"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "eddeb127d782d82b5731d774bf6ebeec49c64e4665bfadf5a02d715902304367"
+    },
+    {
+      "path": "results.json",
+      "sha256": "38196087791a73bf666467292f37c4b64b7c62e36be64c73f8778d291453f6d9"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "random finite-state instances violating the uniqueness theorem (sign, monotonicity, root count, criterion, residual, positivity)",
+      "value": 0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "random finite-state instances checked (n = 2..6, state-dependent beta, irreducible P)",
+      "value": 3000,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "of those with a positive steady state, number whose unique steady state is linearly unstable (Hill exponents 1-6)",
+      "value": 8,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "exact 2-state counterexample to stability: Jacobian trace 83/560 at the unique steady state Q*=(7/15,8/15)",
+      "value": 0.14821428571428572,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "exact 2-state counterexample to stability: Jacobian determinant 3/1400",
+      "value": 0.002142857142857143,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "unstable steady states found with Hill exponent 1 (paper's form (15)), 3000 instances",
+      "value": 0,
+      "output_file": "results.json"
+    }
+  ]
+}
