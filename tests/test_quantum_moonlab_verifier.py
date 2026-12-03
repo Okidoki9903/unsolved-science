@@ -138,6 +138,20 @@ class InvalidClaims(unittest.TestCase):
         self.assertFalse(run(payload(2, BELL, {"stabilizers": ["YY"]}))["all_claims_hold"])
         self.assertFalse(run(payload(2, BELL, {"entanglement_entropy": [{"subsystem": [0], "value": 0.0}]}))["all_claims_hold"])
 
+    def test_claims_must_produce_at_least_one_check(self) -> None:
+        for claims in (
+            {"expectations": []},
+            {"entanglement_entropy": None},
+            {"stabilizers": [], "expectations": None},
+        ):
+            with self.subTest(claims=claims):
+                with self.assertRaisesRegex(qv.PayloadError, "at least one check"):
+                    run(payload(2, BELL, claims))
+
+        result = run(payload(2, BELL, {"stabilizers": [], "norm": 1.0}))
+        self.assertTrue(result["all_claims_hold"])
+        self.assertEqual([check["claim"] for check in result["checks"]], ["norm"])
+
     def test_malformed_payloads_rejected(self) -> None:
         bad = [
             payload(2, BELL, {}),
