@@ -363,8 +363,11 @@ def parse_state(vec: Any, n: int, what: str) -> list[complex]:
             out.append(complex(_num(v[0], what), _num(v[1], what)))
         else:
             out.append(complex(_num(v, what), 0))
+    # Scale down before computing magnitudes, which can overflow for finite components.
+    scale = max(1.0, max(max(abs(a.real), abs(a.imag)) for a in out))
+    out = [a / scale for a in out]
     norm = math.sqrt(sum(abs(a) ** 2 for a in out))
-    if norm < 1e-12:
+    if norm < 1e-12 / scale:
         raise PayloadError(f"{what} is the zero vector")
     return [a / norm for a in out]
 

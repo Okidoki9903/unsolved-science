@@ -117,6 +117,15 @@ class ReferenceStates(unittest.TestCase):
         r = run(payload(1, circ, {"fidelity": {"target_state": [[1, 0], [0, 0]], "min": 0.9}}))
         self.assertFalse(r["all_claims_hold"])
 
+    def test_fidelity_normalizes_large_finite_amplitudes(self) -> None:
+        circuit = [{"gate": "h", "qubits": [0]}, {"gate": "sdg", "qubits": [0]}]
+        for scale in (1.0, 1e200, 1.7e308):
+            with self.subTest(scale=scale):
+                target = [[scale, scale], [scale, -scale]]
+                report = run(payload(1, circuit, {"fidelity": {"target_state": target, "min": 1.0}}))
+                self.assertEqual(report["status"], "verified", report)
+                self.assertAlmostEqual(report["checks"][0]["actual"], 1.0)
+
     def test_all_gates_unitary(self) -> None:
         for g, arity in qv.ARITY.items():
             need = qv.PARAM_1Q[g][0] if g in qv.PARAM_1Q else qv.CONTROLLED[g][1] if g in qv.CONTROLLED else 0
@@ -147,6 +156,7 @@ class InvalidClaims(unittest.TestCase):
             payload(2, [{"gate": "rx", "qubits": [0]}], {"norm": 1}),
             payload(2, BELL, {"probabilities": {"0": 1.0}}),
             payload(2, BELL, {"stabilizers": ["XQ"]}),
+            payload(1, [], {"fidelity": {"target_state": [0, 0], "min": 1.0}}),
             payload(2, BELL, {"made_up": 1}),
             payload(2, BELL, {"norm": 1}, tolerance=0.5),
             payload(0, BELL, {"norm": 1}),
