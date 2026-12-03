@@ -6,6 +6,7 @@ import json
 import pathlib
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -28,9 +29,14 @@ class NoveltyRelabelTests(unittest.TestCase):
             seen.add(relp)
             self.assertTrue((ROOT / relp).is_file(), f"Missing target submission file: {relp}")
 
-    def test_verified_showcase_keeps_all_130_and_moves_assumed_core_step_off_solutions(self) -> None:
+    def test_novelty_overlay_relabels_showcase_without_removing_entries(self) -> None:
         vf = bc.verified_showcase()
-        self.assertEqual(vf["counts"]["total"], 130)
+        with patch.object(sl, "load_novelty_overrides", return_value={}):
+            unoverlaid = bc.verified_showcase()
+        self.assertCountEqual(
+            [e["submission_path"] for e in vf["entries"]],
+            [e["submission_path"] for e in unoverlaid["entries"]],
+        )
         by_path = {e["submission_path"]: e for e in vf["entries"]}
 
         # PHYS-0005 (#3672) and #3586 model tautologies must be assumed_core_step, 0 pts, off machine_checked_solution
