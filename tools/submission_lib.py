@@ -1030,8 +1030,12 @@ def _check_sci_artifact(target: pathlib.Path, res: "Result", key: str) -> None:
         return
     res.warnings.append(f"{key} passed the in-silico {sr.kind} check: {json.dumps(sr.summary, ensure_ascii=False)}")
     res.warnings += [f"{key}: {w}" for w in sr.warnings[:10]]
-    res.human_review.append(f"{key} ({sr.kind}): in-silico checks passed; a domain reviewer still assesses the scientific claim "
-                            "(synthesis, assays, wet-lab or clinical validation are not machine-checked)")
+    if sr.kind == "reproducibility":
+        res.human_review.append(f"{key} ({sr.kind}): manifest and file checks passed. "
+                                "The entrypoint awaits replay by a reviewer.")
+    else:
+        res.human_review.append(f"{key} ({sr.kind}): in-silico checks passed; a domain reviewer still assesses the scientific claim "
+                                "(synthesis, assays, wet-lab or clinical validation are not machine-checked)")
 
 
 def check_submission(

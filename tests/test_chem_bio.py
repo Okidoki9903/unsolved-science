@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import insilico_scope  # noqa: E402
 import sci_check  # noqa: E402
 import submission_lib as sl  # noqa: E402
+from autosubmit import pr_body  # noqa: E402
 from unsolved import load_all_problems  # noqa: E402
 
 SELF = ROOT / "verifiers" / "chem-bio" / "selftest"
@@ -269,6 +270,16 @@ class Reproducibility(unittest.TestCase):
             self.assertTrue(any("entrypoint script" in e for e in errors_of(t.dir / "repro.json")))
         finally:
             t.cleanup()
+
+    def test_pr_body_describes_static_manifest_check(self) -> None:
+        manifest = SELF / "should_pass/repro_bio0001/repro.json"
+        result = sl.Result(path="test-submission.json")
+        sl._check_sci_artifact(manifest, result, "proof_file")
+        entry = {"problem_id": "BIO-0001", "contribution_type": "reduction"}
+        body = pr_body(entry, ["test-submission.json"], result)
+        self.assertTrue(result.ok, result.errors)
+        self.assertIn("manifest and file checks passed", body)
+        self.assertIn("entrypoint awaits replay by a reviewer", body)
 
 
 # --------------------------------------------------------------------------- scope & web parity (stdlib only)
