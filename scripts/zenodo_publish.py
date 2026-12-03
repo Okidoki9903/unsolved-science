@@ -1319,8 +1319,6 @@ def sync_missing_dois(
     registry_updated = bool(minted or reused)
     committed = False
     if registry_updated:
-        dois.save_doi_registry(root, registry)
-        dois.patch_verified_feed_dois(root, registry)
         if commit_registry:
             new_records = {
                 pid: rec
@@ -1332,6 +1330,10 @@ def sync_missing_dois(
                 new_records,
                 "Record Zenodo DOIs for newly verified results.",
             )
+            registry = dois.load_doi_registry(root)
+        else:
+            dois.save_doi_registry(root, registry)
+        dois.patch_verified_feed_dois(root, registry)
 
     result = {
         "sync_missing": True,
