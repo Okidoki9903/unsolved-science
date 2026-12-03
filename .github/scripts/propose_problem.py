@@ -985,6 +985,14 @@ def process_issue(
     if result.status == "invalid":
         client.upsert_issue_comment(issue_number, result.comment)
         client.remove_label(issue_number, DUPLICATE_LABEL)
+        if commit_and_pr:
+            existing = client.find_open_pr(f"{BRANCH_PREFIX}{issue_number}")
+            if existing:
+                client.close_pr(
+                    existing["number"],
+                    f"{MARKER}\nClosing this review PR because the edited proposal no longer passes validation. "
+                    f"See the validation feedback in issue #{issue_number}.",
+                )
         return result
 
     if result.status == "duplicate":
