@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import json
 import pathlib
+import shutil
+import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -157,6 +160,37 @@ class ImpactClassificationTests(unittest.TestCase):
         self.assertEqual(stored["by_area"], counts["by_area"])
         self.assertGreater(counts["high"], 1000)
         self.assertLess(counts["high"], 4000)
+
+
+class FlagshipCopyTests(unittest.TestCase):
+    def test_sync_removes_copy_deleted_from_the_seed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            script = root / "scripts" / "sync_flagship_copy.py"
+            script.parent.mkdir()
+            shutil.copyfile(ROOT / "scripts" / script.name, script)
+            seed = root / "seed" / "curated_problems.json"
+            data = root / "web" / "data"
+            flagship = {"id": "CS-0001", "title": "Catalog title", "impact_cascade": {"en": "Updated copy"}}
+            stale = {**flagship, "plain_hook": {"en": "Withdrawn copy"}}
+            domain = {**stale, "impact_cascade": {"en": "Old copy"}}
+            standalone = {"id": "CS-10001", "plain_hook": {"en": "Domain copy"}}
+            targets = {
+                data / "shards" / "flagship.json": ([stale], [flagship]),
+                data / "shards" / "formal-sciences.json": ([domain, standalone], [flagship, standalone]),
+                data / "problems.json": ({"problems": [stale]}, {"problems": [flagship]}),
+            }
+            seed.parent.mkdir()
+            seed.write_text(json.dumps([{**flagship, "title": "Seed title"}]), encoding="utf-8")
+            for path, (before, _) in targets.items():
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(before), encoding="utf-8")
+
+            subprocess.run([sys.executable, str(script)], check=True, capture_output=True)
+
+            for path, (_, expected) in targets.items():
+                with self.subTest(path=path.name):
+                    self.assertEqual(json.loads(path.read_text(encoding="utf-8")), expected)
 
 
 if __name__ == "__main__":

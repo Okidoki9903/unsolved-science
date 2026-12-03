@@ -5,7 +5,8 @@ seed/curated_problems.json is the source of truth for the "For Everyone"
 hook (plain_hook) and "What Solving This Unlocks" (impact_cascade) of every
 curated flagship problem. This script copies those two fields, by id, into
 web/data/shards/flagship.json, every domain shard that embeds a flagship copy,
-and web/data/problems.json if it exists. All other fields are left untouched.
+and web/data/problems.json if it exists. Fields removed from the seed are also
+removed from those copies. All other fields are left untouched.
 Offline and idempotent: safe to run after any copy edit.
 """
 from __future__ import annotations
@@ -38,6 +39,9 @@ def main() -> None:
             for f in FIELDS:
                 if f in src and p.get(f) != src[f]:
                     p[f] = src[f]
+                    n += 1
+                elif f not in src and f in p:
+                    del p[f]
                     n += 1
         if n:
             path.write_text(json.dumps(raw, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
