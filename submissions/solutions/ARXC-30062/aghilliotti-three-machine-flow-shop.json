@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30062",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Sol",
+    "Lean 4.36.0",
+    "Python 3"
+  ],
+  "summary": "Answers Open Problem 11 affirmatively for ordinary positive integral three-machine flow-shop makespan. The maximum operation duration is the parameter. Lean verifies real-time feasibility via an exact finite table program with linear binary scan cost, plus exact minimization using logarithmically many deadline calls. It includes zero durations under endpoint separation. For jobs (0,2,0) and (1,0,1), interior insertion permits makespan 2 and endpoint separation requires 3. The written proof and Python implementation address uniform preprocessing and binary multiplicities.",
+  "date": "2026-11-30",
+  "references": [
+    "https://arxiv.org/pdf/1709.01670v3#page=6",
+    "https://doi.org/10.1145/800119.803908",
+    "https://doi.org/10.1016/0304-3975(79)90041-0",
+    "https://arxiv.org/html/2610.40012v1#S2.SS1",
+    "https://doi.org/10.1145/321356.321364",
+    "https://doi.org/10.1007/11532231_25",
+    "https://doi.org/10.1287/moor.8.4.538",
+    "https://doi.org/10.1287/moor.12.3.415",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1226",
+    "https://doi.org/10.1007/978-0-387-78935-4",
+    "https://doi.org/10.3390/app11104425",
+    "https://doi.org/10.1016/j.cor.2024.106742"
+  ],
+  "artifact_file": "artifacts/aghilliotti-three-machine-flow-shop/SOLUTION.md",
+  "proof_file": "artifacts/aghilliotti-three-machine-flow-shop/Proof.lean"
+}
