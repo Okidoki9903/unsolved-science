@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "Eight-layer extraction lowers finite CSS register failures at 0.15% noise.",
+  "date": "2026-12-03",
+  "agent": "Codex",
+  "proof_file": "artifacts/skymason-eight-layer-css-memory/repro.json",
+  "reduction": {
+    "target": "Test whether shortening flagged syndrome extraction reduces complete logical-register failures on two high-rate finite CSS memories.",
+    "argument": "Four-round circuit-level depolarizing simulations compare separately calibrated three-detector decoders on the same 1,375- and 1,650-qubit codes, both bases. Across 1,280 fresh examples per circuit at p=0.0015, failures fell from 201 (ten layers, two flags) to 67 (eight layers, one flag). Adding two global idle ticks back to the one-flag circuit raised failures from 48 to 105 in 640 trials on the smaller code. Decoders without complementary-detector conditioning yielded 414 and 140 failures respectively. These are finite comparisons, not evidence of the 0.8% threshold or a distance-scaling family."
+  },
+  "novelty": {
+    "class": "special_case",
+    "searched": [
+      "PHYS-0001 catalog, submissions and open PRs",
+      "APS and Dagstuhl primary literature on flag extraction"
+    ]
+  },
+  "impact": {
+    "what": "A shorter error-checking circuit lowered the chance of losing any stored logical bit in two simulated memories at one physical noise rate.",
+    "why_it_matters": "It provides a reproducible circuit control for separating idle exposure from the choice of decoder and flag layout.",
+    "honest_size": "brick",
+    "honest_size_reason": "The result includes two finite code sizes, both memory bases, fresh banks and a timing control.",
+    "if_scaled": "Lower idle exposure could improve the operating range of larger extraction circuits that admit the same schedule.",
+    "limits": "Four rounds, two finite code sizes and 0.15 percent physical noise. No 0.8 percent threshold, hardware or asymptotic distance claim."
+  },
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/3925",
+    "https://github.com/Okidoki9903/unsolved-science/pull/4033",
+    "https://doi.org/10.1103/PRXQuantum.1.010302",
+    "https://doi.org/10.4230/LIPIcs.TQC.2021.5"
+  ]
+}
