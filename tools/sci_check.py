@@ -37,7 +37,7 @@ What it checks (Tier 1/2 computational filter, NOT a substitute for the lab):
 Usage
   python tools/sci_check.py candidates.smi                      one or more files (type from the extension)
   python tools/sci_check.py --json design.pdb                   machine-readable report
-  python tools/sci_check.py --changed origin/main               every chem/bio artifact added/changed vs a git ref
+  python tools/sci_check.py --changed origin/main               changed chem/bio artifacts and affected repro bundles
   python tools/sci_check.py --all                               every chem/bio artifact under submissions/
   python tools/sci_check.py --expect-fail verifiers/chem-bio/selftest/should_fail/*
                                                                 self-test: each file MUST be rejected
@@ -817,19 +817,29 @@ def is_artifact(p: str) -> bool:
 def changed_files(base: str) -> list[pathlib.Path]:
     def run(*a: str) -> str:
         return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    diff = ("diff", "--name-status", "-z", "--no-renames", "--diff-filter=ADMT")
     try:
-        out = run("diff", "--name-only", "--diff-filter=AMR", f"{base}...HEAD")
+        out = run(*diff, f"{base}...HEAD")
     except subprocess.CalledProcessError:
-        out = run("diff", "--name-only", "--diff-filter=AMR", base, "HEAD")
-    paths = []
-    for p in out.splitlines():
-        if not p or p.startswith(SELFTEST_DIR + "/"):
+        out = run(*diff, base, "HEAD")
+    paths: set[pathlib.Path] = set()
+    bundle_dirs: set[pathlib.Path] = set()
+    submissions = ROOT / "submissions"
+    fields = out.split("\0")[:-1]
+    for status, p in zip(fields[::2], fields[1::2]):
+        if p.startswith(SELFTEST_DIR + "/"):
             continue
         full = ROOT / p
+        # Manifest paths can only refer to files inside their own directory.
+        bundle_dirs.update(parent for parent in full.parents if parent.is_relative_to(submissions))
+        if status == "D":
+            continue
         if is_artifact(p) or (p.startswith("submissions/") and full.suffix.lower() in TABLE_EXT and full.is_file()
                               and kind_of(full) == "chem"):
-            paths.append(full)
-    return paths
+            paths.add(full)
+    for directory in bundle_dirs:
+        paths.update(p for p in directory.glob("*repro.json") if is_repro(p) and p.is_file())
+    return sorted(paths)
 
 
 def all_files() -> list[pathlib.Path]:
@@ -867,7 +877,7 @@ def print_result(r: SciResult, expect_fail: bool = False, max_lines: int = 12) -
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("files", nargs="*")
-    ap.add_argument("--changed", metavar="REF", help="check chem/bio artifacts added/changed vs REF")
+    ap.add_argument("--changed", metavar="REF", help="check chem/bio artifacts and repro bundles affected by changes vs REF")
     ap.add_argument("--all", action="store_true", help="check every chem/bio artifact under submissions/")
     ap.add_argument("--expect-fail", action="store_true", help="self-test: every file must be rejected")
     ap.add_argument("--allow-salts", action="store_true", help="multi-fragment molecules: check the largest fragment")

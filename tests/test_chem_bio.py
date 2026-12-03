@@ -250,6 +250,39 @@ class Reproducibility(unittest.TestCase):
         self.assertTrue(r.ok, r.errors)
         self.assertFalse(r.summary["executed"])
 
+    def test_changed_bundle_file_rechecks_manifest(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = pathlib.Path(directory).resolve()
+            bundle = repo / "submissions/solutions/BIO-0001/artifacts/bundle"
+            fixture = SELF / "should_pass/repro_bio0001"
+            shutil.copytree(fixture, bundle)
+            shutil.copytree(fixture, bundle.with_name("other-bundle"))
+
+            def git(*args: str) -> None:
+                subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.com",
+                                *args], cwd=repo, capture_output=True, check=True)
+
+            git("init")
+            git("add", ".")
+            git("commit", "-m", "Add repro bundles")
+            manifest = bundle / "repro.json"
+            self.assertEqual(errors_of(manifest), [])
+
+            with mock.patch.object(sci_check, "ROOT", repo):
+                with self.subTest(change="edit"):
+                    script = bundle / "analysis.py"
+                    script.write_text(script.read_text() + "\n# Updated for readability\n")
+                    git("add", ".")
+                    git("commit", "-m", "Edit analysis script")
+                    self.assertEqual(sci_check.changed_files("HEAD^"), [manifest])
+                    self.assertIn("analysis.py: SHA-256 mismatch", " ".join(errors_of(manifest)))
+
+                with self.subTest(change="move"):
+                    git("mv", str(bundle / "requirements.txt"), "requirements.txt")
+                    git("commit", "-m", "Move requirements out of bundle")
+                    self.assertEqual(sci_check.changed_files("HEAD^"), [manifest])
+                    self.assertIn("requirements.txt: listed file not found", errors_of(manifest))
+
     def test_bad_manifests(self) -> None:
         for d, needle in (("repro_checksum_mismatch", "SHA-256 mismatch"), ("repro_unpinned_requirements", "not pinned"),
                           ("repro_unpinned_requirements", "VCS"), ("repro_path_traversal", "inside the manifest folder"),
