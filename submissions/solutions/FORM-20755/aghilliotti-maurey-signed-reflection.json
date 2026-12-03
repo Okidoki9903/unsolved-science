@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20755",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Answers Krasikova’s Problem 3.1 by constructing an onto non-narrow Maurey isometry on real L^p[0,1] for every 1 ≤ p < ∞.",
+  "proof_file": "artifacts/aghilliotti-maurey-signed-reflection/MaureySwap.lean",
+  "references": [
+    "https://matstud.org.ua/texts/2012/38_2/203-211.pdf#page=4",
+    "https://doi.org/10.30970/ms.38.2.203-211",
+    "https://media.chnu.edu.ua/media/skboesq0/120-122-krasikova.pdf#page=2",
+    "https://media.chnu.edu.ua/media/o5fb5tj3/38-42-krasikova-popov.pdf"
+  ],
+  "payload": {
+    "source_question": "Plichko and Popov, Some open problems on Banach spaces, §3 Problem 3.1, printed p. 206: Does there exist a non-narrow Maurey operator on L_p for p different from 2?",
+    "scope": "The signed, measure-preserving reflection is an onto isometry for every real L^p[0,1], 1 ≤ p < ∞. Its quadratic pairing with every mean-zero sign is exactly zero, hence its Maurey seminorm is zero. A sign supported on the whole interval always has image norm 1, which witnesses failure of narrowness.",
+    "formal_scope": "MaureySwap.problem_3_1 constructs a bounded real-linear operator on Mathlib’s actual Lebesgue unit interval L^p, checks norm preservation, square equal to minus identity, exact zero quadratic pairing, vanishing limits in the topology of L¹ test moments on the mean-zero signs, and negation of the printed narrowness predicate. The written proof applies the zero-limit condition to the two Maurey measures.",
+    "written_proof": "artifacts/aghilliotti-maurey-signed-reflection/SOLUTION.md"
+  }
+}
