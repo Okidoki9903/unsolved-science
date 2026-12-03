@@ -6,7 +6,8 @@ Checks, in EXACT rational arithmetic (fractions.Fraction, no floating point), th
 tensor decomposition (U, V, W) of rank R computes the product of an (M x K) matrix by a
 (K x N) matrix:
     sum_r U[r][a][b] * V[r][c][d] * W[r][e][f] == [a == e] * [b == c] * [d == f]
-Entries may be integers, decimals or rational strings such as "1/2".
+Dimensions m, k and n must be JSON integers. Tensor entries may be integers,
+decimals or rational strings such as "1/2".
 
 It then compares R with the best rank known over Q for that shape and reports a
 record_status:
@@ -55,7 +56,9 @@ def _matrix(mat: Any, rows: int, cols: int, label: str) -> list[list[fractions.F
 
 def verify_tensor_decomposition(payload: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
     try:
-        M, K, N = int(payload["m"]), int(payload["k"]), int(payload["n"])
+        M, K, N = payload["m"], payload["k"], payload["n"]
+        if any(type(dimension) is not int for dimension in (M, K, N)):
+            raise ValueError("m, k, and n must be integers")
         U, V, W = payload["U"], payload["V"], payload["W"]
         if not (1 <= M <= MAX_DIM and 1 <= K <= MAX_DIM and 1 <= N <= MAX_DIM):
             raise ValueError(f"dimensions must be between 1 and {MAX_DIM}")
