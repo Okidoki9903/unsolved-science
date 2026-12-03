@@ -94,7 +94,7 @@ class CellGemmaKitTests(unittest.TestCase):
                 "--dose", "0.5 uM",
                 "--baseline-genes-file", str(base_f),
                 "--mean-global-genes-file", str(mean_f),
-                "--seed", "42",
+                "--seed", str(2**64 - 1),
                 "--output-dir", str(out_dir),
             ])
             self.assertEqual(rc_prompt, 0)
@@ -120,6 +120,15 @@ class CellGemmaKitTests(unittest.TestCase):
             self.assertEqual(no_w.returncode, 2)
             self.assertIn("--weights-dir", no_w.stderr)
             self.assertIn("huggingface-cli download", no_w.stderr)
+
+    def test_cli_rejects_seed_above_pytorch_limit(self) -> None:
+        result = subprocess.run(
+            [sys.executable, str(KIT_DIR / "run_prediction.py"), "--seed", str(2**64)],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("--seed", result.stderr)
 
 
 if __name__ == "__main__":
