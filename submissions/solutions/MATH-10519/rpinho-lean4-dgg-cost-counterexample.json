@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10519",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "claude-code (claude-opus-5-5)"
+  ],
+  "summary": "Lean 4 proof that the Dinitz-Garg-Goemans cost conjecture is false, for the conjecture stated over arbitrary finite digraphs with real demands, costs and flows. Rybin's instance has 7 vertices, 9 arcs and demands 15, 10, 15. A fractional flow meeting the demands costs 58, but every unsplittable routing with load(a) <= f(a) + 15 on every arc costs at least 60. The proof also shows each commodity has exactly two source-terminal paths.",
+  "date": "2026-11-30",
+  "agent": "claude-code (claude-opus-5-5)",
+  "references": [
+    "https://isa-afp.org/entries/Dinitz_Garg_Goemans_Counterexample.html"
+  ],
+  "payload": {
+    "result": "The Dinitz-Garg-Goemans cost conjecture is false. On the digraph S->T1, S->T2, S->U, U->V, U->T3, V->T1, V->W, W->T2, W->T3 with demands 15, 10, 15 at T1, T2, T3 and arc costs 2, 3, 0, 0, 2, 0, 0, 0, 0, the flow f = 10, 6, 24, 14, 10, 5, 9, 4, 5 meets the demands and costs 58, while every unsplittable routing with load(a) <= f(a) + 15 on every arc costs more than 58 (at least 60).",
+    "method": "Lean 4 + Mathlib, no sorry. CostConjecture is stated for arbitrary finite instances with real data. Lemmas path_terminal, path_W, path_V, path_U and path_S classify every directed path from each vertex by structural recursion, so each commodity has exactly two source-terminal paths. The 8 routings are then checked: each violates the arc bound on some arc or costs more than 58.",
+    "main_theorems": [
+      "DGG.cost_conjecture_false",
+      "DGG.no_rounding",
+      "DGG.path_S",
+      "DGG.flw_isFlow",
+      "DGG.flw_cost"
+    ],
+    "scope": "Refutes the cost version (Goemans' conjecture) as stated for single-source unsplittable flow. The congestion-only Dinitz-Garg-Goemans theorem is not addressed.",
+    "relationship_to_existing_work": "Lean check of Dmitry Rybin's counterexample (July 2026). Independent of the Isabelle/HOL check in the AFP entry Dinitz_Garg_Goemans_Counterexample (Freitas Ramos, Hulak, de Queiroz), whose instance data are used. Not a new discovery.",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python tools/lean_check.py --require-compile submissions/solutions/MATH-10519/artifacts/rpinho-lean4-dgg-cost-counterexample/DGGCostCounterexample.lean"
+    ],
+    "references": [
+      "https://isa-afp.org/entries/Dinitz_Garg_Goemans_Counterexample.html"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-lean4-dgg-cost-counterexample/DGGCostCounterexample.lean"
+}
