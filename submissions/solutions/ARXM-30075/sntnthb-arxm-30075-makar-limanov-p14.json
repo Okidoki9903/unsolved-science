@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30075",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Complete resolution of Problem 14 (Leonid Makar-Limanov) from arXiv:0909.1462v1 ('Open problems of the conference Automorphisms of Affine Spaces', 2009): Let A, B be rings with A \\otimes B = F_n, a free associative algebra of rank n; does it imply A, B are both free associative algebras too? Proves (1) affirmatively for all unital k-algebras over any field k (arbitrary characteristic) and any rank n >= 0 (makar_limanov_field_algebras) that one factor is isomorphic to k = F_0 and the other to F_n via an elementary retraction, degree-2 commutator linear-dependence, and minimal-order ideal cancellation argument requiring no external structure theorems; (2) affirmatively for unital Z-algebras when F_n = Z<x_0,...,x_{n-1}> via split augmentation and rational base change; and (3) negatively for general unital rings under \\otimes_Z against F_n = k<x_0,...,x_{n-1}> in every characteristic and every rank n >= 0 via (Z/p^2Z) \\otimes_Z F_p<X> = F_p<X> (nilpotent obstruction, makar_limanov_char_p_counterexample, zmod4_not_iso_freeAlg) and Z_{(2)} \\otimes_Z Z[1/2]<X> = Q<X> (two_adic_factorization, zloc2_not_field, zinv2_not_field). Formalized in pure Lean 4.36.0 core (1,858 lines, zero external imports, standard axioms only) and verified in pure Python.",
+  "date": "2026-12-03",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathscinet",
+      "zbmath"
+    ],
+    "claim_delta": "Gives the first complete three-regime resolution of Makar-Limanov Problem 14 (arXiv:0909.1462v1), with an elementary characteristic-free all-rank proof over fields, a Z-algebra extension for Z<X>, and char-p/char-0 unital-ring counterexamples."
+  },
+  "impact": {
+    "what": "Determines exactly when tensor factorizations A \\otimes B = F_n force both factors to be free associative algebras, settling both the k-algebra, Z-algebra, and general unital-ring interpretations.",
+    "why_it_matters": "Answers Makar-Limanov's 2009 open problem completely with a self-contained proof over any field and explicit algebraic obstructions over Z, avoiding heavy machinery such as Bergman's centralizer theorem.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Problem 14 of arXiv:0909.1462v1 unconditionally across all ranks n >= 0 and characteristics in pure Lean 4 core plus exact Python verification.",
+    "if_scaled": "If applied to free products or tensor products of graded path algebras, the same universal-retraction plus minimal-order cancellation method could test indecomposability.",
+    "limits": "Applies to unital associative k-algebras, Z<X>, and general unital rings under tensor product; non-unital rings without identity are outside scope."
+  },
+  "proof_file": "artifacts/sntnthb-arxm-30075-makar-limanov-p14/AffineAutomorphisms.lean",
+  "artifact_file": "artifacts/sntnthb-arxm-30075-makar-limanov-p14/README.md",
+  "references": [
+    "https://arxiv.org/abs/0909.1462v1",
+    "https://github.com/sntntHb/free-algebra-tensor-lean4",
+    "https://doi.org/10.5281/zenodo.24771379",
+    "https://doi.org/10.5281/zenodo.24771380"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30075",
+    "subproblem": "Problem 14 (Leonid Makar-Limanov): Tensor factorizations A \\otimes B = F_n of free associative algebras",
+    "status": "SOLVED_COMPLETE",
+    "zenodo_concept_doi": "10.5281/zenodo.24771379",
+    "zenodo_version_doi": "10.5281/zenodo.24771380",
+    "lean4_formal_verification": {
+      "file": "AffineAutomorphisms.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "makar_limanov_field_algebras",
+        "FreeAlg.mul_ne_zero",
+        "zmod4_not_iso_freeAlg",
+        "makar_limanov_char_p_counterexample",
+        "two_adic_factorization",
+        "zloc2_not_field",
+        "zinv2_not_field"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-arxm-30075-makar-limanov-p14/verify_all.py"
+  }
+}

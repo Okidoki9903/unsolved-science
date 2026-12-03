@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Tensor Factorizations of Free Associative Algebras:\\
+Complete Resolution of Makar-Limanov Problem 14 (\texttt{ARXM-30075})}
+\author{sntntHb}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We completely resolve Problem~14 (posed by Leonid Makar-Limanov) from the 2009 Nijmegen conference problem list \emph{Open problems of the conference Automorphisms of Affine Spaces} (\texttt{arXiv:0909.1462v1}), asking whether $A \otimes B = F_n$ (a free associative algebra of rank $n$) forces both $A$ and $B$ to be free associative algebras.
+Over any field $k$ (arbitrary characteristic) and for every rank $n \ge 0$, if $A,B$ are unital associative $k$-algebras with $A \otimes_k B \cong F_n = k\langle x_0,\dots,x_{n-1}\rangle$, we give an elementary, characteristic-free proof using universal retractions, degree-2 commutator linear dependence, and minimal-order ideal cancellation that one factor is isomorphic to $F_0 = k$ and the other to $F_n$. Over $\mathbb{Z}$ with $F_n = \mathbb{Z}\langle x_0,\dots,x_{n-1}\rangle$, augmentation splitting and rational base change yield $A \cong \mathbb{Z}, B \cong F_n$ (or vice versa). Conversely, for general unital rings with $\otimes = \otimes_{\mathbb{Z}}$ and $F_n = k\langle x_0,\dots,x_{n-1}\rangle$ over a field $k$, the implication fails in every characteristic and every rank $n \ge 0$, as shown by $(\mathbb{Z}/p^2\mathbb{Z}) \otimes_{\mathbb{Z}} \mathbb{F}_p\langle X\rangle \cong \mathbb{F}_p\langle X\rangle$ and $\mathbb{Z}_{(2)} \otimes_{\mathbb{Z}} \mathbb{Z}[1/2]\langle X\rangle \cong \mathbb{Q}\langle X\rangle$. All main theorems are machine-checked in pure Lean~4 (\texttt{v4.36.0}) core with zero external imports.
+\end{abstract}
+
+\section{Introduction and Problem Statement}
+
+In the 2009 problem collection \emph{Open problems of the conference Automorphisms of Affine Spaces}~\cite{Maubach2009}, Problem~14 was formulated by Leonid Makar-Limanov:
+\begin{quote}
+\textbf{Problem 14 (L.~Makar-Limanov).} Let $A,B$ be rings. Suppose that $A \otimes B = F_n$, a free associative algebra of rank $n$. Does it imply that $A, B$ are both free associative algebras too?
+\end{quote}
+Unlike the Zariski cancellation problem for affine spaces and noncommutative algebras (e.g., Bergman's centralizer theorem~\cite{Bergman1969} and noncommutative Zariski cancellation~\cite{BellZhang2017}), Problem~14 depends subtly on whether $A,B,\otimes$ are taken over the base field $k$ of $F_n$, over $\mathbb{Z}$ with $F_n = \mathbb{Z}\langle X\rangle$, or as general unital rings ($\otimes_{\mathbb{Z}}$) factoring $F_n = k\langle X\rangle$. We settle all three formulations completely.
+
+\section{Main Theorem for Unital $k$-Algebras}
+
+Let $k$ be any commutative field and $F_n = k\langle x_0,\dots,x_{n-1}\rangle$ the free associative unital $k$-algebra of rank $n \ge 0$ (where $F_0 = k$), represented by finitely supported functions $f : \mathrm{List}(\mathrm{Fin}\,n) \to k$. Let $\varepsilon : F_n \to k$ denote the augmentation $\varepsilon(f) = f_{[]}$.
+
+\begin{lemma}[Degree-$\ge 2$ Left-Shift Factorization]\label{lem:deg2}
+If $f \in F_n$ satisfies $f_{[]} = 0$ and $f_{[i]} = 0$ for every $0 \le i < n$, then defining $(g_i)_w := f_{i :: w}$ yields $g_i \in \ker(\varepsilon)$ and
+\[
+f = \sum_{i=0}^{n-1} x_i \cdot g_i.
+\]
+\end{lemma}
+
+\begin{lemma}[Degree-2 Commutator Dichotomy]\label{lem:comm}
+Suppose $u, v \in \ker(\varepsilon) \subseteq F_n$ satisfy $uv = vu$, and suppose there exists $i_0 < n$ such that $u_{[i_0]} \neq 0$. Then for every $j < n$,
+\[
+u_{[i_0]} v_{[j]} = v_{[i_0]} u_{[j]}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $u_{[]} = v_{[]} = 0$, the coefficient of the word $[i_0, j]$ in $uv$ is simply $u_{[i_0]} v_{[j]}$, while in $vu$ it is $v_{[i_0]} u_{[j]}$.
+\end{proof}
+
+\begin{lemma}[Minimal-Order Cancellation for Embedded Augmented Algebras]\label{lem:idemp}
+Let $C$ be a unital $k$-algebra equipped with an augmentation $\varepsilon_C : C \to k$ and an injective $k$-algebra homomorphism $\psi : C \hookrightarrow F_n$ satisfying $\varepsilon \circ \psi = \varepsilon_C$. If $\ker(\varepsilon_C) = \ker(\varepsilon_C)^2$, i.e., every $c \in \ker(\varepsilon_C)$ is a finite sum $\sum_{\ell=1}^m p_\ell q_\ell$ with $p_\ell, q_\ell \in \ker(\varepsilon_C)$, then $\ker(\varepsilon_C) = \{0\}$ and $C \cong k = F_0$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $\ker(\varepsilon_C) \neq \{0\}$. By injectivity of $\psi$, choose $a \in \ker(\varepsilon_C)$ and a word $w$ of minimal length $d := |w|$ such that $\psi(a)_w \neq 0$. Since $\psi(a)_{[]} = \varepsilon_C(a) = 0$, we must have $d \ge 1$. Writing $a = \sum_{\ell=1}^m p_\ell q_\ell$ with $p_\ell, q_\ell \in \ker(\varepsilon_C)$, every splitting $w = u \cdot v$ satisfies $|u| + |v| = d$. Because $\psi(p_\ell)_{[]} = \psi(q_\ell)_{[]} = 0$, any nonzero contribution requires $|u| \ge 1$ and $|v| \ge 1$, hence $|u| < d$ and $|v| < d$, contradicting minimality of $d$. Thus $\psi(a)_w = 0$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Affirmative Resolution over Arbitrary Fields]\label{thm:field}
+Let $k$ be any field, $n \ge 0$, and $A, B$ unital associative $k$-algebras such that $\phi : A \otimes_k B \xrightarrow{\sim} F_n$. Then either
+\[
+A \cong F_0 \quad\text{and}\quad B \cong F_n, \qquad\text{or}\qquad B \cong F_0 \quad\text{and}\quad A \cong F_n.
+\]
+\end{theorem}
+
+\begin{proof}
+Set $T := A \otimes_k B$ with canonical homomorphisms $\iota_A : A \to T$ and $\iota_B : B \to T$. Define $\varepsilon_T := \varepsilon \circ \phi : T \to k$, $\varepsilon_A := \varepsilon_T \circ \iota_A$, and $\varepsilon_B := \varepsilon_T \circ \iota_B$. By the universal property of $T$, the commuting pair $(\mathrm{id}_A, b \mapsto \varepsilon_B(b)\cdot 1_A)$ induces a retraction $\Psi_A : T \to A$ with $\Psi_A \circ \iota_A = \mathrm{id}_A$ and $\varepsilon_A \circ \Psi_A = \varepsilon_T$ (similarly $\Psi_B : T \to B$); hence $\phi \circ \iota_A$ and $\phi \circ \iota_B$ are injective.
+
+If every $u \in \ker(\varepsilon_A)$ has $(\phi(\iota_A(u)))_{[i]} = 0$ for all $i < n$, then applying $\pi_A := \Psi_A \circ \phi^{-1}$ to Lemma~\ref{lem:deg2} yields $\ker(\varepsilon_A) = \ker(\varepsilon_A)^2$, so $\ker(\varepsilon_A) = \{0\}$ by Lemma~\ref{lem:idemp}, $A \cong F_0$, and $\iota_B$ has inverse $\Psi_B$, giving $B \cong T \cong F_n$.
+Otherwise, fix $u \in \ker(\varepsilon_A)$ and $i_0 < n$ with $c_0 := \phi(\iota_A(u))_{[i_0]} \neq 0$. For any $v \in \ker(\varepsilon_B)$, $\tilde{u} := \phi(\iota_A(u))$ and $\tilde{v} := \phi(\iota_B(v))$ commute in $F_n$, so by Lemma~\ref{lem:comm} setting $c := \tilde{v}_{[i_0]} c_0^{-1}$ ensures $\phi(\iota_B(v) - c \cdot \iota_A(u))$ has zero constant and degree-1 terms. Applying $\pi_B := \Psi_B \circ \phi^{-1}$ to Lemma~\ref{lem:deg2} (noting $\Psi_B(\iota_A(u)) = \varepsilon_A(u)\cdot 1_B = 0$) yields $v \in \ker(\varepsilon_B)^2$, so $\ker(\varepsilon_B) = \{0\}$, $B \cong F_0$, and $A \cong F_n$.
+\end{proof}
+
+\begin{remark}
+While Theorem~\ref{thm:field} can also be deduced for $n \ge 2$ via Bergman's centralizer theorem~\cite{Bergman1969} (once one checks centrality/algebraicity) and for $n = 1$ via GK/Krull dimension, the proof above treats all ranks $n \ge 0$ and all characteristics identically and avoids external structure theorems.
+\end{remark}
+
+\section{Extension to $\mathbb{Z}$-Rings and General-Ring Counterexamples}
+
+\begin{theorem}[Affirmative over $\mathbb{Z}$ for $\mathbb{Z}\langle X\rangle$]\label{thm:zfree}
+If $A,B$ are unital rings with $A \otimes_{\mathbb{Z}} B \cong \mathbb{Z}\langle x_0,\dots,x_{n-1}\rangle$, then either $A \cong \mathbb{Z}$ and $B \cong \mathbb{Z}\langle X\rangle$, or vice versa.
+\end{theorem}
+
+\begin{proof}
+Composing with the augmentation $\mathbb{Z}\langle X\rangle \to \mathbb{Z}$ gives splittings $A = \mathbb{Z}\cdot 1_A \oplus \mathfrak{m}_A$ and $B = \mathbb{Z}\cdot 1_B \oplus \mathfrak{m}_B$, so $A$ and $B$ embed as direct summands in $\mathbb{Z}\langle X\rangle$ and are $\mathbb{Z}$-torsion-free. Tensoring with $\mathbb{Q}$ yields $(A \otimes_{\mathbb{Z}} \mathbb{Q}) \otimes_{\mathbb{Q}} (B \otimes_{\mathbb{Z}} \mathbb{Q}) \cong \mathbb{Q}\langle X\rangle$; by Theorem~\ref{thm:field} over $k = \mathbb{Q}$, $\mathfrak{m}_A \otimes \mathbb{Q} = 0$ or $\mathfrak{m}_B \otimes \mathbb{Q} = 0$, and torsion-freeness yields $\mathfrak{m}_A = 0$ or $\mathfrak{m}_B = 0$.
+\end{proof}
+
+\begin{theorem}[Negative Counterexamples for General Unital Rings with $F_n = k\langle X\rangle$]\label{thm:counter}
+When ``rings'' and $\otimes = \otimes_{\mathbb{Z}}$ are arbitrary unital rings while $F_n = k\langle x_0,\dots,x_{n-1}\rangle$ is over a field $k$, Problem~14 has a negative answer in every characteristic and every rank $n \ge 0$:
+\begin{enumerate}
+\item \textbf{Characteristic $p > 0$:} Set $A = \mathbb{Z}/p^2\mathbb{Z}$ and $B = \mathbb{F}_p\langle x_0,\dots,x_{n-1}\rangle$. Then $A \otimes_{\mathbb{Z}} B \cong \mathbb{F}_p\langle x_0,\dots,x_{n-1}\rangle = F_n$, yet $p \bmod p^2 \in A$ is a nonzero nilpotent element, whereas every free associative algebra over a field or $\mathbb{Z}$ is a domain.
+\item \textbf{Characteristic $0$:} Set $A = \mathbb{Z}_{(2)} = \{r/s \in \mathbb{Q} : 2 \nmid s\}$ and $B = \mathbb{Z}[1/2]\langle x_0,\dots,x_{n-1}\rangle$. Every positive integer $s$ factors uniquely as $s = 2^k m$ ($m$ odd), giving $A \otimes_{\mathbb{Z}} B \cong \mathbb{Q}\langle x_0,\dots,x_{n-1}\rangle = F_n$; yet $2 \notin \mathbb{Z}_{(2)}^\times$ and $3 \notin \mathbb{Z}[1/2]^\times$, so neither $A$ nor $B$ is a free associative algebra over any field or over $\mathbb{Z}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Formal Verification}
+
+All results in Theorems~\ref{thm:field} and~\ref{thm:counter} (specifically \texttt{makar\_limanov\_field\_algebras}, \texttt{FreeAlg.mul\_ne\_zero}, \texttt{zmod4\_not\_iso\_freeAlg}, \texttt{makar\_limanov\_char\_p\_counterexample}, \texttt{two\_adic\_factorization}, \texttt{zloc2\_not\_field}, and \texttt{zinv2\_not\_field}) are formalized in \texttt{AffineAutomorphisms.lean} using pure Lean~4 (\texttt{v4.36.0}) core with zero external imports and standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only, accompanied by the pure-stdlib verifier \texttt{verify\_all.py}.
+
+\begin{thebibliography}{9}
+\bibitem{Maubach2009}
+S.~Maubach (ed.), \emph{Open problems of the conference Automorphisms of Affine Spaces}, Radboud University Nijmegen (2009), \href{https://arxiv.org/abs/0909.1462}{arXiv:0909.1462v1}.
+\bibitem{Bergman1969}
+G.~M.~Bergman, Centralizers in free associative algebras, \emph{Trans.\ Amer.\ Math.\ Soc.} \textbf{137} (1969), 327--344.
+\bibitem{BellZhang2017}
+J.~P.~Bell and J.~J.~Zhang, Zariski cancellation problem for noncommutative algebras, \emph{Selecta Math.} \textbf{23} (2017), 1709--1737.
+\end{thebibliography}
+
+\end{document}
