@@ -12,7 +12,7 @@
     "hardware": "CPU, C++17 g++ with unsigned __int128 (tested with GCC 14.2.0)"
   },
   "random_seed": 0,
-  "deterministic_notes": "Exact rational joint-profile enumeration, FLINT/Arb covariance enclosures and occupation recurrences. Growing-size moments use independent root-split recursions. Size-spectrum histograms use 176-bit Arb and 1024-bit marked-subset inversion. First absent sizes use binary64 intervals and exact rational sums checked by dyadic intervals and small-tree enumeration. The diversity correction uses 60-bit integer intervals, a separate oriented per-leaf recursion, two infinite sums, half-integer derivatives and binomial inversion. The old 4098-leaf covariance example uses binary64. Its last digits can vary by BLAS implementation. Lean 4.36.0 checks selected lemmas. JointCounts.lean also uses Mathlib v4.36.0. No stochastic sampling. The sharp first gap uses 192-bit Arb convolutions, bounded binary64 split sums and fourth/fifth Bonferroni bounds. Diversity variance uses single- and pair-avoidance recursions, explicit local switches and independent conditional shape enumeration.",
+  "deterministic_notes": "Exact rational profile enumeration, Arb covariance bounds and independent split recursions. The spectrum uses 176-bit Arb and 1024-bit marked-subset inversion. First gaps use directed binary64 and integer enclosures, rational small-tree laws, 192-bit Arb convolutions and Bonferroni bounds. Mean corrections use 60-bit integer intervals, oriented per-leaf recursion, infinite sums and binomial inversion. Diversity variance uses pair avoidance, conditional switch enumeration and two independent recursions. Whole diversity distributions use integer mask unions and exact all-subset avoidance moments. No stochastic sampling. The legacy 4098-leaf covariance example uses binary64 and its last digits can vary with BLAS. Lean 4.36.0 checks selected deterministic lemmas. JointCounts.lean imports Mathlib v4.36.0.",
   "datasets": [
     {
       "name": "Published mathematical specification only; the reproduction requires no empirical datasets",
@@ -45,7 +45,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "d9fe5cde3536c8efaee70f3d0c043f9259fa97478ad97439ff751971f93ee5a1"
+      "sha256": "fa71b70b13371655ff0f51ec50234edd840af87578f7e4957f03bf679a453291"
     },
     {
       "path": "SizeSpectrum.lean",
@@ -56,12 +56,20 @@
       "sha256": "6ad10c23824a2772233ae19eaf21ba496491ba39a5fe650381e3938d21ce807f"
     },
     {
+      "path": "diversity-concentration.md",
+      "sha256": "75a32d708d80ec82d4421e2317eff8324a4803a064d9df0decacffe8d69f9952"
+    },
+    {
       "path": "diversity-correction.md",
       "sha256": "97ae03f112802e522f6fef5f9eb559d196f6860e1fcf2b2d02e1427bffc101ab"
     },
     {
       "path": "diversity-variance.md",
-      "sha256": "ba58d7bbf9b143c8c7ab234182366c0579e3d943a99ec132a2ea06b87ed24910"
+      "sha256": "f19f9b23be51c67b324256d479415bd2965c5c84e9db186d126e2836e8c5b0a4"
+    },
+    {
+      "path": "diversity_concentration.py",
+      "sha256": "9dedb029787aa335958f94c81395e5998047ffbf982d4c8d25cebb9c90667675"
     },
     {
       "path": "diversity_correction.py",
@@ -109,7 +117,7 @@
     },
     {
       "path": "replay.sh",
-      "sha256": "d5ecb96e24aa1747eb550dfc9c40ab193745ada10fcf9e2292c4db92a5b2eb09"
+      "sha256": "95acc97c19dfa70061ea817d4112916897091ea984bf8a5f9eb86137b5cfd6b0"
     },
     {
       "path": "requirements.txt",
@@ -118,6 +126,14 @@
     {
       "path": "results/certified-covariances.json",
       "sha256": "2316920a7b617b126ee83ff83598c7490c0100c8924555e014a5552f21879c3b"
+    },
+    {
+      "path": "results/diversity-concentration-verification.json",
+      "sha256": "59594e3b6191a4e60f86052d8c68a3e726efe0d111f9033e4113f59c711aefea"
+    },
+    {
+      "path": "results/diversity-concentration.json",
+      "sha256": "d2d0fc686d681a9ae9db6a3b6d3b1a56ccbaaf66dac781940fa05bbd4d55d1d2"
     },
     {
       "path": "results/diversity-correction-verification.json",
@@ -182,6 +198,10 @@
     {
       "path": "size_spectrum.py",
       "sha256": "c777dd2040aac99f2b30739df5ca1aa737ca5e31b2efc9d6860d48de11247967"
+    },
+    {
+      "path": "verify_diversity_concentration.py",
+      "sha256": "4e011357d730da5b316d358c1eb95597acefa3e734f705536eee9e877dfa1c47"
     },
     {
       "path": "verify_diversity_correction.py",
@@ -308,6 +328,11 @@
       "value": 14.2954988765,
       "tolerance": 1e-09,
       "output_file": "results/diversity-variance.json"
+    },
+    {
+      "metric": "Median represented internal clade sizes at 24 leaves",
+      "value": 11,
+      "output_file": "results/diversity-concentration.json"
     }
   ]
 }
