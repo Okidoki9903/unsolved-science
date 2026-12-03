@@ -43,16 +43,17 @@ INFRA_PREFIXES = ("verifiers/", "tools/", "scripts/", "schemas/", ".github/", "s
 CONTRIBUTOR_SUBMISSION_PREFIXES = ("submissions/solutions/", "submissions/graveyard/")
 
 
-def git(*args: str) -> str:
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+def git(*args: str) -> bytes:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, check=True).stdout
 
 
 def changed_files(base: str) -> list[str]:
+    diff_args = ("diff", "--name-only", "-z", "--diff-filter=AMR")
     try:
-        out = git("diff", "--name-only", "--diff-filter=AMR", f"{base}...HEAD")
+        out = git(*diff_args, f"{base}...HEAD")
     except subprocess.CalledProcessError:
-        out = git("diff", "--name-only", "--diff-filter=AMR", base, "HEAD")
-    return [line.strip() for line in out.splitlines() if line.strip()]
+        out = git(*diff_args, base, "HEAD")
+    return [os.fsdecode(path) for path in out.split(b"\0") if path]
 
 
 class BaseRefVerifiers:
@@ -109,7 +110,7 @@ def _base_submission(base: str | None, path: str) -> dict | None:
     if not base:
         return None
     try:
-        blob = git("show", f"{base}:{path}")
+        blob = git("show", f"{base}:{path}").decode("utf-8")
     except subprocess.CalledProcessError:
         return None
     try:
