@@ -35,9 +35,16 @@ def run_pipeline(
     triage_backend: str | None = None,
     record_graveyard: bool = False,
     timeout_seconds: int = 120,
+    *,
+    changed_files: list[pathlib.Path] | None = None,
 ) -> dict[str, Any]:
     gate = DecisionGate(backend=triage_backend)
-    decision = gate.evaluate(problem_id=problem_id, submission_dir=submission_dir, record_graveyard=record_graveyard)
+    decision = gate.evaluate(
+        problem_id=problem_id,
+        submission_dir=submission_dir,
+        record_graveyard=record_graveyard,
+        files=changed_files,
+    )
     if decision.verdict != "PASS_TO_VERIFIER":
         return {
             "stage": "triage",

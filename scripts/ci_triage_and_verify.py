@@ -88,6 +88,39 @@ def discover_changed_submission_targets(files: list[str]) -> list[tuple[str, pat
     return sorted(targets.items())
 
 
+def discover_changed_submission_files(files: list[str]) -> list[tuple[str, pathlib.Path, list[pathlib.Path]]]:
+    """Group changed files under submissions/solutions/<PID>/ with their paired metadata/artifact files."""
+    by_pid: dict[str, tuple[pathlib.Path, set[pathlib.Path]]] = {}
+    for rel in files:
+        parts = pathlib.PurePosixPath(rel).parts
+        if len(parts) < 4 or parts[:2] != ("submissions", "solutions"):
+            continue
+        sub_dir = ROOT / "submissions" / "solutions" / parts[2]
+        if not sub_dir.is_dir():
+            continue
+        pid = parts[2].upper()
+        _, scoped = by_pid.setdefault(pid, (sub_dir, set()))
+
+        abs_path = ROOT.joinpath(*parts)
+        if abs_path.is_file():
+            scoped.add(abs_path)
+
+        rel_parts = parts[3:]
+        if len(rel_parts) == 1 and rel_parts[0].endswith(".json"):
+            stem = pathlib.PurePosixPath(rel_parts[0]).stem
+            art_dir = sub_dir / "artifacts" / stem
+            if art_dir.is_dir():
+                for p in art_dir.rglob("*"):
+                    if p.is_file():
+                        scoped.add(p)
+        elif len(rel_parts) >= 3 and rel_parts[0] == "artifacts":
+            meta_file = sub_dir / f"{rel_parts[1]}.json"
+            if meta_file.is_file():
+                scoped.add(meta_file)
+
+    return [(pid, sub_dir, sorted(scoped)) for pid, (sub_dir, scoped) in sorted(by_pid.items())]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="CI System-1 Triage & Universal Verifier Dispatcher")
     parser.add_argument("--base", default=None, help="Git base ref (e.g. origin/main)")
@@ -107,14 +140,19 @@ def main(argv: list[str] | None = None) -> int:
             print(e, file=sys.stderr)
         return 1
 
-    targets = discover_changed_submission_targets(files)
+    targets = discover_changed_submission_files(files)
     if not targets:
         print("No changed submissions under submissions/solutions/ — triage & verifier dispatch skipped cleanly.")
         return 0
 
     failed = False
-    for pid, sub_dir in targets:
-        res = run_pipeline(problem_id=pid, submission_dir=sub_dir, timeout_seconds=args.timeout)
+    for pid, sub_dir, scoped_files in targets:
+        res = run_pipeline(
+            problem_id=pid,
+            submission_dir=sub_dir,
+            timeout_seconds=args.timeout,
+            changed_files=scoped_files or None,
+        )
         print(json.dumps(res, indent=2, ensure_ascii=False))
         if res["triage"]["verdict"] != "PASS_TO_VERIFIER":
             failed = True

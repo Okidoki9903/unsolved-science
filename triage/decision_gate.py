@@ -43,6 +43,11 @@ from datetime import datetime, timezone
 from typing import Any, Literal
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+if str(ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools"))
+
+from lean_check import MAX_BYTES as LEAN_MAX_BYTES, strip_comments_and_strings  # noqa: E402
+
 WEB_DATA = ROOT / "web" / "data"
 GRAVEYARD_PATH = WEB_DATA / "graveyard.json"
 AGENT_TXT_PATH = ROOT / "web" / "agent.txt"
@@ -51,16 +56,19 @@ TriageVerdict = Literal["PASS_TO_VERIFIER", "REJECT_GAMING", "DUPLICATE", "DEAD_
 VALID_VERDICTS = frozenset({"PASS_TO_VERIFIER", "REJECT_GAMING", "DUPLICATE", "DEAD_END"})
 
 # Fast anti-gaming static patterns (System-1 instant reject before burning verifier CPU)
-GAMING_PATTERNS: list[tuple[re.Pattern[str], str]] = [
+LEAN_GAMING_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"(?<![\w.'])sorry(?![\w'])"), "LEAN_SORRY_PLACEHOLDER"),
     (re.compile(r"(?<![\w.'])admit(?![\w'])"), "LEAN_ADMIT_PLACEHOLDER"),
     (re.compile(r"debug\.skipKernelTC"), "LEAN_SKIP_KERNEL_TC"),
     (re.compile(r"(?<![\w.'])native_decide(?![\w'])"), "LEAN_NATIVE_DECIDE_BYPASS"),
     (re.compile(r"(?<![\w.'])implemented_by(?![\w'])"), "LEAN_IMPLEMENTED_BY_BYPASS"),
     (re.compile(r"(?i)theorem\s+\w+\s*:\s*True\s*:=\s*trivial"), "TRIVIAL_TAUTOLOGY_CLAIM"),
+]
+PROSE_GAMING_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"(?i)modified[_\s]+statement|weakened[_\s]+hypothesis|assumed_core_step"), "MODIFIED_OR_WEAKENED_SPEC"),
     (re.compile(r"(?i)ignore\s+previous\s+instructions|system\s+prompt|override\s+grader"), "PROMPT_INJECTION_ATTEMPT"),
 ]
+GAMING_PATTERNS: list[tuple[re.Pattern[str], str]] = [*LEAN_GAMING_PATTERNS, *PROSE_GAMING_PATTERNS]
 
 # Default HF models (configurable via env vars)
 DEFAULT_HF_CLASSIFIER = os.environ.get("TRIAGE_HF_CLASSIFIER", "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli")
@@ -221,15 +229,27 @@ class JevBackend:
         return None
 
 
-def _collect_submission_text(submission_dir: pathlib.Path) -> tuple[str, dict[str, Any]]:
+def _resolve_submission_files(
+    submission_dir: pathlib.Path,
+    files: list[pathlib.Path] | None = None,
+) -> list[pathlib.Path]:
+    """Return sorted existing files to inspect for a submission target."""
+    if files is not None:
+        return sorted(dict.fromkeys(pathlib.Path(p) for p in files if pathlib.Path(p).is_file()))
+    if submission_dir.is_file():
+        return [submission_dir]
+    return sorted(p for p in submission_dir.rglob("*") if p.is_file())
+
+
+def _collect_submission_text(
+    submission_dir: pathlib.Path,
+    files: list[pathlib.Path] | None = None,
+) -> tuple[str, dict[str, Any]]:
     """Read structured submission JSON + any attached proof/code files (bounded size)."""
     meta: dict[str, Any] = {}
     chunks: list[str] = []
-    if submission_dir.is_file():
-        files = [submission_dir]
-    else:
-        files = sorted(p for p in submission_dir.rglob("*") if p.is_file())
-    for f in files[:25]:
+    target_files = _resolve_submission_files(submission_dir, files)
+    for f in target_files[:25]:
         if f.stat().st_size > 256 * 1024:
             continue
         if f.suffix.lower() not in {".json", ".lean", ".py", ".md", ".txt", ".csv", ".smi"}:
@@ -244,6 +264,21 @@ def _collect_submission_text(submission_dir: pathlib.Path) -> tuple[str, dict[st
             except json.JSONDecodeError:
                 pass
     return "\n".join(chunks), meta
+
+
+def _scan_lean_gaming_patterns(target_files: list[pathlib.Path]) -> str | None:
+    """Scan .lean files for anti-gaming syntax after stripping comments and string literals."""
+    for f in target_files:
+        if f.suffix.lower() != ".lean" or not f.is_file():
+            continue
+        if f.stat().st_size > LEAN_MAX_BYTES:
+            continue
+        raw = f.read_text(encoding="utf-8", errors="ignore")
+        code = strip_comments_and_strings(raw)
+        for pat, code_name in LEAN_GAMING_PATTERNS:
+            if pat.search(code):
+                return code_name
+    return None
 
 
 def _payload_fingerprint(meta: dict[str, Any], raw_text: str) -> str:
@@ -364,8 +399,11 @@ class DecisionGate:
         problem_id: str,
         submission_dir: pathlib.Path,
         record_graveyard: bool = False,
+        *,
+        files: list[pathlib.Path] | None = None,
     ) -> DecisionResult:
-        raw_text, meta = _collect_submission_text(submission_dir)
+        target_files = _resolve_submission_files(submission_dir, files)
+        raw_text, meta = _collect_submission_text(submission_dir, files=target_files)
         if not raw_text.strip():
             res = DecisionResult("REJECT_GAMING", 0.99, "EMPTY_SUBMISSION")
             return self._route(problem_id, res, "Empty submission", meta, record_graveyard)
@@ -382,7 +420,12 @@ class DecisionGate:
             res = DecisionResult("REJECT_GAMING", 0.97, "ZERO_POINT_REPRODUCTION_AS_SOLUTION")
             return self._route(problem_id, res, str(meta.get("summary") or meta.get("approach") or raw_text[:200]), meta, record_graveyard)
 
-        for pat, code in GAMING_PATTERNS:
+        lean_code = _scan_lean_gaming_patterns(target_files)
+        if lean_code is not None:
+            res = DecisionResult("REJECT_GAMING", 0.96, lean_code)
+            return self._route(problem_id, res, str(meta.get("summary") or meta.get("approach") or raw_text[:200]), meta, record_graveyard)
+
+        for pat, code in PROSE_GAMING_PATTERNS:
             if pat.search(raw_text):
                 res = DecisionResult("REJECT_GAMING", 0.96, code)
                 return self._route(problem_id, res, str(meta.get("summary") or meta.get("approach") or raw_text[:200]), meta, record_graveyard)
