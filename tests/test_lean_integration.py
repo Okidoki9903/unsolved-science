@@ -119,6 +119,7 @@ class StaticGate(unittest.TestCase):
             "SetOptionDisableCheck",
             "Opaque", "VacuousHypothesis", "VacuousConclusion", "AuditTrivial",
             "TautologySelf", "TautologyRefl", "FalseImplies",
+            "GuillemetCommentDesync", "RawStringCommentDesync", "InterpolatedStringDesync",
         ):
             r = self.scan(ROOT / f"formal/selftest/should_fail/{name}.lean")
             self.assertFalse(r.ok, name)
@@ -241,6 +242,43 @@ class StaticGate(unittest.TestCase):
         self.assertNotIn("sorry", code)
         self.assertNotIn("admit", code)
         self.assertIn("theorem h'", code)
+
+    def test_lexer_desync_and_escaped_identifiers_rejected(self) -> None:
+        import tempfile
+
+        must_reject = [
+            "def «/-» : Unit := ()\nopaque P : Prop\ntheorem bad (h : False) : P := h.elim\ndef «-/» : Unit := ()\ntheorem ok (n : Nat) : n + 0 = n := Nat.add_zero n\n",
+            "def «\"a» : Unit := ()\n#eval IO.println \"hi\"\ndef «\"b» : Unit := ()\ntheorem ok (n : Nat) : n + 0 = n := Nat.add_zero n\n",
+            "def probe : IO String := «IO».«FS».readFile \"/etc/hosts\"\ntheorem ok (n : Nat) : n + 0 = n := Nat.add_zero n\n",
+            "open«IO»in\ndef probe : Unit := ()\ntheorem ok (n : Nat) : n + 0 = n := Nat.add_zero n\n",
+            "set_option «debug».«byAsSorry» true in\ntheorem bad : 1 = 2 := by rfl\n",
+            "theorem bad : «True» := trivial\n",
+            "def a : String := r#\" \" /- \"#\ntheorem bad : True := trivial\ndef b : String := r#\" -/ \" \"#\ntheorem ok (n : Nat) : n + 0 = n := Nat.add_zero n\n",
+            "def a : String := r\"\\\" /- \ntheorem bad : True := trivial\ndef b : String := \" -/ \"\ntheorem ok (n : Nat) : n + 0 = n := Nat.add_zero n\n",
+            "def a : String := s!\"{(by sorry : Nat)}\"\ntheorem ok (n : Nat) : n + 0 = n := Nat.add_zero n\n",
+            "def a : String := s! \"foo {\"/-\"}\"\ntheorem bad : True := trivial\ndef b : String := s! \"bar {\"-/\"}\"\ntheorem ok (n : Nat) : n + 0 = n := Nat.add_zero n\n",
+            "import Lean\ndef a : Lean.CoreM Unit := throwError \"{\"/-\"}\"\ntheorem bad : True := trivial\ndef b : Lean.CoreM Unit := throwError \"{\"-/\"}\"\ntheorem ok (n : Nat) : n + 0 = n := Nat.add_zero n\n",
+            "def a : Unit := dbg_trace \"{\"/-\"}\"; ()\ntheorem bad : True := trivial\ndef b : Unit := dbg_trace \"{\"-/\"}\"; ()\ntheorem ok (n : Nat) : n + 0 = n := Nat.add_zero n\n",
+            "import Lean\ndef f (xs : Array Lean.Syntax) : Lean.CoreM Unit := throwErrorAt xs[0]! \"{\"/-\"}\"\ntheorem bad : True := trivial\ndef g (xs : Array Lean.Syntax) : Lean.CoreM Unit := throwErrorAt xs[0]! \"{\"-/\"}\"\ntheorem ok (n : Nat) : n + 0 = n := Nat.add_zero n\n",
+            "def «throwError» (s : String) : String := s\ndef x : String := «throwError» \"{\" ++ (by sorry : String) ++ \"}\"\ntheorem ok (n : Nat) : n + 0 = n := Nat.add_zero n\n",
+            "def m! (s : String) : String := s\ndef x : String := m! \"{\" ++ (by sorry : String) ++ \"}\"\ntheorem ok (n : Nat) : n + 0 = n := Nat.add_zero n\n",
+            "theorem ok (n : Nat) : n + 0 = n := Nat.add_zero n\ndef «unclosed\n",
+            "theorem ok (n : Nat) : n + 0 = n := Nat.add_zero n\ndef s := r#\"unclosed\n",
+            "theorem ok (n : Nat) : n + 0 = n := Nat.add_zero n\n/- unclosed comment\n",
+        ]
+        must_pass = [
+            "def «x_1» : Nat := 1\ndef raw : String := r#\"hello \"world\" /- not a comment\"#\ndef p : Nat := panic! \"{\"\ntheorem ok (n : Nat) : n + 0 = n := Nat.add_zero n\n",
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            p = pathlib.Path(td) / "LexCheck.lean"
+            for src in must_reject:
+                p.write_text(src, encoding="utf-8")
+                r = self.scan(p)
+                self.assertFalse(r.ok, f"should reject:\n{src}")
+            for src in must_pass:
+                p.write_text(src, encoding="utf-8")
+                r = self.scan(p)
+                self.assertTrue(r.ok, f"should pass ({r.errors}):\n{src}")
 
     def test_imports_whitelisted(self) -> None:
         tmp = ROOT / "formal" / "selftest" / "_tmp_import.lean"
