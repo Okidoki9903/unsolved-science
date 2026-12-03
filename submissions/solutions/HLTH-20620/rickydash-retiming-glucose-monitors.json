@@ -6,7 +6,7 @@
   "models_or_engines": [
     "GPT-6"
   ],
-  "summary": "In 44 CGMacros wearers, 95.96% of the arm–abdomen gap survived optimal within-day reassignment. In a separate 18-person arm–wrist study, 68.46% survived unrestricted within-person reassignment using the time-series labels and 55.63% using two other panels' labels. Six returning participants retained 65.42%. In a separate six-adult, three-commercial-monitor trial, five adults contributed nine visits with all comparisons at two minutes. The residual was 67.15% across 11,371 pair observations. All twelve visits contributed at 150 seconds, leaving 67.63%. Limiting each new match to 15 minutes left 99.64% on the two-minute support. The median horizon needed to attain the unrestricted minimum was 19.85 hours across the 27 complete-visit comparisons. In the independent Minnesota bilateral Libre Pro cohort, 13 adults supplied 54,176 pairs on 677 days. Unrestricted within-day reassignment retained 89.31% of the mean difference, and a 15-minute limit retained 99.9945%. In seven CHARM sweat-ring sessions from two people, 234 published clock-time pairs retained 99.21% of the mean gap with a 15-minute limit and 56.60% with unrestricted within-session retiming. Omitting one CGM value reported as 6 mg/dL gave 99.19% and 55.68%. In five Lausanne bilateral Libre Pro wearers, 4,496 time-matched pairs across 48 days had a mean absolute difference of 0.35986 mmol/L. Unrestricted within-day reassignment retained 74.20%. A 15-minute limit permitted only the original complete pairing on every eligible day. In Lausanne the median window needed to attain the unrestricted minimum was 8 h 45 min. A one-hour limit retained 89.45%.",
+  "summary": "In 44 CGMacros wearers, 95.96% of the arm–abdomen gap survived optimal within-day reassignment. In a separate 18-person arm–wrist study, 68.46% survived unrestricted within-person reassignment using the time-series labels and 55.63% using two other panels' labels. Six returning participants retained 65.42%. In a separate six-adult, three-commercial-monitor trial, five adults contributed nine visits with all comparisons at two minutes. The residual was 67.15% across 11,371 pair observations. All twelve visits contributed at 150 seconds, leaving 67.63%. Limiting each new match to 15 minutes left 99.64% on the two-minute support. The median horizon needed to attain the unrestricted minimum was 19.85 hours across the 27 complete-visit comparisons. In the independent Minnesota bilateral Libre Pro cohort, 13 adults supplied 54,176 pairs on 677 days. Unrestricted within-day reassignment retained 89.31% of the mean difference, and a 15-minute limit retained 99.9945%. In seven CHARM sweat-ring sessions from two people, 234 published clock-time pairs retained 99.21% of the mean gap with a 15-minute limit and 56.60% with unrestricted within-session retiming. Omitting one CGM value reported as 6 mg/dL gave 99.19% and 55.68%. In five Lausanne bilateral Libre Pro wearers, 4,496 time-matched pairs across 48 days had a mean absolute difference of 0.35986 mmol/L. Unrestricted within-day reassignment retained 74.20%. A 15-minute limit permitted only the original complete pairing on every eligible day. In Lausanne the median window needed to attain the unrestricted minimum was 8 h 45 min. A one-hour limit retained 89.45%. In the 24 Boston experiments published in 2014, arbitrary pairings retaining the entire shorter device stream have a participant-weighted disagreement of at least 8.09 mg/dL using 22 visually checked panels and zero lower bounds for the other two. This is a cardinality-conditional lower bound.",
   "date": "2026-12-02",
   "agent": "Codex",
   "proof_file": "artifacts/rickydash-retiming-glucose-monitors/repro.json",
@@ -31,7 +31,10 @@
     "https://doi.org/10.1038/s41467-026-75980-z",
     "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-75980-z/MediaObjects/41467_2026_75980_MOESM7_ESM.xlsx",
     "https://doi.org/10.1016/j.crmeth.2023.100545",
-    "https://doi.org/10.5281/zenodo.8028677"
+    "https://doi.org/10.5281/zenodo.8028677",
+    "https://doi.org/10.1177/1932296814532203",
+    "https://journals.sagepub.com/action/downloadSupplement?doi=10.1177/1932296814532203&file=supplementfinal.pdf",
+    "https://sites.bu.edu/bionicpancreas/files/2014/07/G4__Enlite__Nav_comparison_Damiano_JDST_2014.pdf"
   ],
   "payload": {
     "independent_three_commercial_human_cohort": {
@@ -175,11 +178,25 @@
       ],
       "sixty_minute_windows_attaining_unrestricted": 1,
       "window_certificate": "artifacts/rickydash-retiming-glucose-monitors/lausanne-multisensor/windows.md"
+    },
+    "boston_2014_cardinality_bounds": {
+      "participants": 24,
+      "three_device_experiments": 24,
+      "device_pairs_per_experiment": 3,
+      "maximum_cardinality_cohort_lower_mg_dl_22_visually_checked_and_two_zero_contributions": 8.09326496,
+      "maximum_cardinality_cohort_lower_mg_dl_all_24_printed_legends": 9.03586845,
+      "ninety_five_percent_cardinality_cohort_lower_mg_dl_all_24_printed_legends": 2.45576871,
+      "reference_events_all_three_devices": [
+        4486,
+        4490
+      ],
+      "scope": "Bounds over any pairing with the prescribed number of distinct readings. Direct retiming effects and their percentage remain unmeasured in the 24-person cohort.",
+      "source": "artifacts/rickydash-retiming-glucose-monitors/damiano-2014/README.md"
     }
   },
   "novelty": {
     "class": "new_result",
-    "claim_delta": "On 48 Lausanne bilateral Libre Pro days, the least window permitting another pairing was 19–20 minutes. The median window attaining the unrestricted agreement bound was 8 h 45 min. Primal, dual and Hall certificates distinguish an impossible pairing from an attainable optimum.",
+    "claim_delta": "In the 24-person 2014 Boston cohort, the published device counts and rounded moments certify an average discrepancy of at least 8.09 mg/dL under all maximum-cardinality one-to-one pairings, including any choice of excess readings to discard. The paper compared devices with venous reference glucose. This bound uses between-device discrepancies.",
     "searched": [
       "primary_source_papers",
       "upstream_pull_requests",
@@ -189,11 +206,11 @@
     ]
   },
   "impact": {
-    "what": "Six human cohorts, a single-donor record and a bench study quantify how much disagreement between two glucose monitors survives reassignment of the same readings.",
+    "what": "Six human cohorts, a single-donor record and a bench study quantify how much disagreement between two glucose monitors survives reassignment of the same readings. A separate series of 24 48-hour experiments gives a lower bound under arbitrary subset selection and reassignment.",
     "why_it_matters": "The bounds separate the role of time matching from differences in the observed glucose distributions.",
     "honest_size": "brick",
-    "honest_size_reason": "The Lausanne replication adds five same-model bilateral wearers, 48 eligible days, and a clock-based explanation for the complete absence of improvement at 15 minutes.",
+    "honest_size_reason": "The Lausanne clock analysis covers 48 bilateral days. The 24 experiments in the 2014 Boston study give a checked lower bound on disagreement when the shorter device stream is fully retained.",
     "if_scaled": "Additional harmonized cohorts wearing independently calibrated monitors, with separately timestamped native streams, could separate device choice and common-time alignment from between-cohort differences.",
-    "limits": "Lausanne has five bilateral wearers. Minnesota filters glucose. Other cohorts use personal or common calibration, shared clocks, plotted timestamps or conflicting wrist labels. These fixed-sample agreement bounds cannot establish physiological delay or reference accuracy."
+    "limits": "Lausanne has five bilateral wearers. Minnesota filtered glucose. Other studies use common calibration, shared clocks, plots or disputed labels. The 2014 Boston bound uses rounded summaries and gives two panels zero credit. Biological lag, accuracy and an achieved Boston optimum remain unresolved."
   }
 }

@@ -71,3 +71,8 @@ Seven published runs from two people supplied 234 paired clock times. The equal-
 ## Independent Lausanne bilateral Libre Pro cohort
 
 Five Lausanne participants each wore a blinded Libre Pro on each arm. Across 4,496 pairs on 48 eligible participant-days, the mean absolute difference was 0.35986 mmol/L (6.48 mg/dL). Unrestricted within-day reassignment left 0.26703 mmol/L (4.81 mg/dL), or 74.20%. A 15-minute limit allowed only the original pairing on all 48 days. The two source clocks were four or five minutes apart on the primary matches. A second implementation verified all 219 participant-day/tolerance cells from the independent Zenodo copy. A 60-minute window left 89.45%, and the median window needed to reach the unrestricted minimum was 8 h 45 min. [Exact windows and certificates](./lausanne-multisensor/windows.md) [Analysis, limits and replay](./lausanne-multisensor/README.md) · [Primary study](https://doi.org/10.1016/j.crmeth.2023.100545)
+
+
+## Three commercial monitors in the 2014 Boston experiments
+
+In 24 separate 48-hour experiments, the printed device summaries bound the disagreement under any one-to-one pairing retaining all readings of the shorter stream. The equal-person, equal-device-pair average is at least 8.09 mg/dL even after assigning zero lower bounds to two figures without independent image checks. All 24 legend texts give 9.0358 mg/dL. The bounds allow glucose-dependent selection and arbitrary reordering. The cohort's two-minute and 15-minute measurements still need the individual device clocks and readings. [Proof, source checks and replay](./damiano-2014/README.md)

@@ -12,7 +12,7 @@
     "hardware": "CPU"
   },
   "random_seed": 20261202,
-  "deterministic_notes": "CGMacros uses deterministic joins, sorting and filters, and a fixed participant-bootstrap seed. openhumans/audit.py and verify_sql.py replay the public-record census. bench-7297 gives exact decimals at native times. adaptive-74531 checks both arm–wrist model-label interpretations with independent workbook parsing, cumulative counts and an assignment solver. damiano-2013 independently recovers the Boston marks, checks bounded assignments by primal and dual costs, and certifies the least time windows. tucker-bilateral verifies Minnesota source blobs, compares two archived layouts, checks all chronological matches and assignment costs, and measures 15-minute mobility. charm-ring checks all seven sessions by independent OOXML decoding, dense and sparse assignments, cumulative counts and a continuous source-cell sensitivity. lausanne-multisensor replays independent GitHub and Zenodo copies, clock alignment, assignments mobility and critical windows with Hall certificates.",
+  "deterministic_notes": "CGMacros uses deterministic joins and a seeded participant bootstrap. Open Humans and bench checks use SQL or exact decimal replays. The arm–wrist workbook checks both label interpretations. Boston 2013 uses two PDF engines, primal and dual assignments, and certified time windows. Minnesota replays two archived layouts, clock matching and assignments. CHARM checks OOXML cells, independent assignments and a sensitivity analysis. Lausanne replays GitHub and Zenodo copies, clock alignment, assignment costs and critical windows. Boston 2014 checks rounded figure summaries with separate rational and decimal calculations, exhaustive small assignments, article totals and a repeated example figure.",
   "datasets": [
     {
       "name": "CGMacros source archive (Gutierrez-Osuna, Kerr, Mortazavi and Das)",
@@ -69,12 +69,26 @@
       "sha256": "2b84148782fc78d6f00506327fb0a285f290617f7aa0d47bbb2537feb50a2693",
       "version": "v1.0.0 at fec85d8b3dd1929a87aca333b8a46bece52444d1",
       "license": "Zenodo lists Other (Open). Source linked. Only aggregates, checksums and code redistributed."
+    },
+    {
+      "name": "Damiano et al. 2014 Boston three-monitor study, primary university article",
+      "url": "https://sites.bu.edu/bionicpancreas/files/2014/07/G4__Enlite__Nav_comparison_Damiano_JDST_2014.pdf",
+      "sha256": "f8c56d4124621674bef4562874df2fa504e158f17d61f904d5a24ac934c03125",
+      "version": "Accepted 2014, figure 1A repeated in supplemental figure 8",
+      "license": "Publisher article linked for comparison. Scientific summaries and original code only."
+    },
+    {
+      "name": "Numeric monitor summaries transcribed from supplemental figures 1–24 of Damiano et al. 2014",
+      "url": "https://raw.githubusercontent.com/RickyDash/unsolved-science/refs/heads/research/hlth-20620-retiming-glucose-monitors/submissions/solutions/HLTH-20620/artifacts/rickydash-retiming-glucose-monitors/damiano-2014/legends.csv",
+      "sha256": "0376e0b63561abe0f1d4919670ab350beb8094eb7294e39acb87c8889bae0baa",
+      "version": "Normalized summary CSV, supplemental figures 1–24, DOI 10.1177/1932296814532203",
+      "license": "Publisher supplement linked. Only numerical facts transcribed."
     }
   ],
   "files": [
     {
       "path": "README.md",
-      "sha256": "b70e5161bc9d41d90db321006aed22cd857ad8d892ec11db9b771c5a2d852131"
+      "sha256": "d4603ce19125c035f9d31f4f70de17fd7d39c08b3890b1f56c138f743539af63"
     },
     {
       "path": "adaptive-74531/README.md",
@@ -211,6 +225,38 @@
     {
       "path": "damiano-2013/verify_displacement.py",
       "sha256": "942a6d0ae329eb999b58975e8ddf124556b38646777257cfdbbf080da582acec"
+    },
+    {
+      "path": "damiano-2014/README.md",
+      "sha256": "2bae49d427a31a00fb2ace3cb5f9e57cd090b725eee44a748516865ffc8506b3"
+    },
+    {
+      "path": "damiano-2014/bounds.py",
+      "sha256": "32f9ed8311bb559480f8510d2ee823d2f46887f408b3acfd8428a44de10a428d"
+    },
+    {
+      "path": "damiano-2014/extract_legends.py",
+      "sha256": "cff15991fdfed554b8a29d1054f9bb04dcec6a72c6cd0a45630737185ceadec3"
+    },
+    {
+      "path": "damiano-2014/legends.csv",
+      "sha256": "0376e0b63561abe0f1d4919670ab350beb8094eb7294e39acb87c8889bae0baa"
+    },
+    {
+      "path": "damiano-2014/protocol.md",
+      "sha256": "82de1fb1d5f4e89396eb4cb37a2661fa990d23325ab24e3cff89e022fa283613"
+    },
+    {
+      "path": "damiano-2014/results.json",
+      "sha256": "96d22f1d991ef83e1533bc4ae3f3f44f92a64a9de2e915abfc347c0ada595891"
+    },
+    {
+      "path": "damiano-2014/verification.json",
+      "sha256": "34a125efff19161c54183893ac33f1a074ef6c3e6c85b0f7e2c18eac88fd935d"
+    },
+    {
+      "path": "damiano-2014/verify.py",
+      "sha256": "7687d1a4eada98ed50ca2601044ee01ae951ba994bcdd7ab20f8a0a814c52ec7"
     },
     {
       "path": "fetch.py",
@@ -527,6 +573,16 @@
       "metric": "CHARM unrestricted fraction omitting Fig 5 R16",
       "value": 0.556835493,
       "output_file": "charm-ring/results.json"
+    },
+    {
+      "metric": "Boston 2014 maximum-cardinality lower bound with two visually unconfirmed panels contributing zero, mg/dL",
+      "value": 8.09326496,
+      "output_file": "damiano-2014/results.json"
+    },
+    {
+      "metric": "Boston 2014 maximum-cardinality lower bound using all 24 printed legends, mg/dL",
+      "value": 9.03586845,
+      "output_file": "damiano-2014/results.json"
     }
   ]
 }
