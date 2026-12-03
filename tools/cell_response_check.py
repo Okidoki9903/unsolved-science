@@ -110,7 +110,15 @@ def validate_stage2_payload(raw_text: str) -> list[str]:
             errs.append(f"stage2_expression_file.{key} length ({len(vec)}) does not match genes length ({n})")
             continue
         for idx, val in enumerate(vec):
-            if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(float(val)):
+            try:
+                is_finite_number = (
+                    not isinstance(val, bool)
+                    and isinstance(val, (int, float))
+                    and math.isfinite(val)
+                )
+            except OverflowError:
+                is_finite_number = False
+            if not is_finite_number:
                 errs.append(f"stage2_expression_file.{key}[{idx}] must be a finite number")
                 break
     return errs
