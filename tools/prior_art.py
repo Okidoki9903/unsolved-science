@@ -253,12 +253,19 @@ class _CachedFetcher:
         self._last_ts = 0.0
 
     def get(self, url: str) -> tuple[int, str]:
+        cache_file = None
         if self._cache_dir is not None:
             key = hashlib.sha256(url.encode("utf-8")).hexdigest()[:24]
-            cfile = self._cache_dir / f"{key}.json"
-            if cfile.is_file():
-                cached = json.loads(cfile.read_text(encoding="utf-8"))
-                return int(cached["status"]), str(cached["body"])
+            cache_file = self._cache_dir / f"{key}.json"
+            try:
+                cached = json.loads(cache_file.read_text(encoding="utf-8"))
+            except (FileNotFoundError, UnicodeDecodeError, json.JSONDecodeError):
+                pass
+            else:
+                if isinstance(cached, dict):
+                    status, body = cached.get("status"), cached.get("body")
+                    if type(status) is int and isinstance(body, str):
+                        return status, body
 
         if self._rate_limit_s > 0 and self._last_ts > 0:
             elapsed = time.monotonic() - self._last_ts
@@ -267,10 +274,9 @@ class _CachedFetcher:
         self._last_ts = time.monotonic()
 
         status, body = self._fetcher(url, self._timeout_s)
-        if self._cache_dir is not None:
-            self._cache_dir.mkdir(parents=True, exist_ok=True)
-            key = hashlib.sha256(url.encode("utf-8")).hexdigest()[:24]
-            (self._cache_dir / f"{key}.json").write_text(
+        if cache_file is not None:
+            cache_file.parent.mkdir(parents=True, exist_ok=True)
+            cache_file.write_text(
                 json.dumps({"url": url, "status": status, "body": body}),
                 encoding="utf-8",
             )
