@@ -1,0 +1,17 @@
+# Why the bipartite degree-two screen is not sufficient
+
+For PHYS-0001 we had ruled out square-root distance scaling in one regular congruence tower using an odd degree-two walk. This experiment changes the check supports rather than doubling that tower. We asked whether taking away the known odd-cycle obstruction and eliminating duplicate single-site syndrome patterns would be enough to get useful distance. It was not enough in this bounded sample.
+
+## Sample
+
+The starting X support and separately sampled X/Z replacements use 19 qubit types, eight rows per sector and exactly six entries per row. We generate candidate rows by enumerating weight-six masks orthogonal to the opposite sector. In each sector a strict generation condition splits the eight checks into four on each color and requires both color classes to cover each qubit type, with combined degree two or three. This makes the degree-two graph bipartite. The independently reshaped sets used here also require both sectors to have distinct column syndromes. These properties persist under the regular covers in the packet. Counting rows gives rate at least 3/19; bipartiteness and column uniqueness are not large-distance theorems.
+
+For each tested template we paired the X/Z overlaps and gauged a spanning tree. The finite witnesses cover 504 recorded free-pair lift trials over PSL(2,7), 698 constrained lift trials over PSL(2,7), and 312 constrained trials over PSL(2,11). They represent sampled labeling attempts, not mutually inequivalent codes. Each has an explicit nonstabilizer logical of weight eight or less. Some earlier searches first located larger supports; the supplied witness in every record is a directly verified support at or below the common cutoff. No claim about the exact minimum distance is made.
+
+The separate fixed-X sample contains 200 symbolic witness certificates covering 112 marked presentations. In 76 of those marked presentations, the supplied syndrome closes over the unreduced free-generator images (after the exact presentation substitutions), so those presentations have a bound of at most five for all lifts represented by that free-label parameterization. The remaining certificates require the chosen free-pair retraction and do not constrain arbitrary other assignments. Every symbolic witness projects to a nonstabilizer on the 19-type code, so it stays nontrivial in any quotient covered by the certificate, even if lifted sites merge. Both this proof scope and the nontrivial conditional scope are identified in the records.
+
+## Replay and limitation
+
+Run `python replay_replacement.py` beside `checked-cases.zip`. It verifies that every intended X/Z overlap is paired, both degree-two graphs are bipartite and no columns duplicate in the independently reshaped finite sample, and the stated finite group images are onto. It reconstructs the finite syndromes and independently reduces each witness against its stabilizer rowspace over GF(2). It also verifies the symbolic overlaps and the projected obstruction for every symbolic certificate. Use `--symbolic-only` for the smaller subset. The archive contains numeric study records, not generated full matrices.
+
+The result rejects these measured assignments and the specific symbolic cases. It does not exclude all bipartite skeletons, all voltage pairs on the tested templates, or the PHYS-0001 target. Future candidate screens should check local logical witnesses involving degree-three incidences rather than rely on the degree-two parity filter alone. No circuit-noise threshold is inferred.
