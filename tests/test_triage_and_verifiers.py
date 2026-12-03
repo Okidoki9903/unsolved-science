@@ -15,7 +15,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.ci_triage_and_verify import check_grader_readonly  # noqa: E402
+from scripts import ci_triage_and_verify  # noqa: E402
+from scripts.ci_triage_and_verify import (  # noqa: E402
+    check_grader_readonly,
+    is_deferred_lean_verification,
+)
 from triage.decision_gate import DecisionGate, DecisionResult  # noqa: E402
 from verifiers.registry import PLUGINS, resolve_plugin  # noqa: E402
 from verifiers.runner import run_pipeline  # noqa: E402
@@ -569,6 +573,129 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
         )
         self.assertEqual(out["triage"]["verdict"], "PASS_TO_VERIFIER")
         self.assertTrue(out["can_mark_solved"])
+
+    def test_lean_routing_and_deferred_ci_handling(self) -> None:
+        import io
+        import os
+        from contextlib import redirect_stderr, redirect_stdout
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+
+            # 1. Lean-only submissions under ARXP/ARXC route to math_lean when submission_dir is given,
+            #    while default prefix resolution without submission_dir stays unchanged.
+            lean_dir = tmp / "lean_only"
+            lean_dir.mkdir()
+            (lean_dir / "Proof.lean").write_text("theorem demo : 1 + 1 = 2 := rfl\n", encoding="utf-8")
+            (lean_dir / "meta.json").write_text(json.dumps({"summary": "Lean 4 proof"}), encoding="utf-8")
+
+            self.assertEqual(resolve_plugin("ARXP-30028").name, "physics_quantum")
+            self.assertEqual(resolve_plugin("ARXC-30061").name, "cs_algorithms")
+            self.assertEqual(resolve_plugin("ARXP-30028", submission_dir=lean_dir).name, "math_lean")
+            self.assertEqual(resolve_plugin("ARXC-30061", submission_dir=lean_dir).name, "math_lean")
+
+            # 2. Structured domain payloads keep their domain plugin even when a .lean file is also present.
+            self.assertEqual(
+                resolve_plugin(
+                    "PHYS-0001",
+                    submission_dir=ROOT / "verifiers" / "phys-0001-qldpc" / "example_steane_7_1_3.json",
+                ).name,
+                "physics_quantum",
+            )
+            self.assertEqual(
+                resolve_plugin(
+                    "CS-0001",
+                    submission_dir=ROOT / "verifiers" / "cs-0001-matmul-rank" / "example_strassen_2x2.json",
+                ).name,
+                "cs_algorithms",
+            )
+
+            mixed_dir = tmp / "mixed_phys"
+            mixed_dir.mkdir()
+            (mixed_dir / "Aux.lean").write_text("theorem aux : 1 = 1 := rfl\n", encoding="utf-8")
+            (mixed_dir / "payload.json").write_text(
+                json.dumps({"payload": {"H_X": [[1, 0]], "H_Z": [[0, 1]]}}),
+                encoding="utf-8",
+            )
+            self.assertEqual(resolve_plugin("PHYS-0001", submission_dir=mixed_dir).name, "physics_quantum")
+
+            # 3. is_deferred_lean_verification predicate checks
+            self.assertTrue(is_deferred_lean_verification({
+                "domain_plugin": "math_lean",
+                "can_mark_solved": False,
+                "points_eligible": False,
+                "details": {"static_ok": True, "stage": "missing_canonical_challenge"},
+            }))
+            self.assertTrue(is_deferred_lean_verification({
+                "domain_plugin": "math_lean",
+                "can_mark_solved": False,
+                "points_eligible": False,
+                "details": {"static_ok": True, "stage": "kernel_and_comparator_required"},
+            }))
+            self.assertFalse(is_deferred_lean_verification({
+                "domain_plugin": "math_lean",
+                "can_mark_solved": False,
+                "points_eligible": False,
+                "details": {"static_ok": False, "stage": "static_scan"},
+            }))
+            self.assertFalse(is_deferred_lean_verification({
+                "domain_plugin": "math_lean",
+                "can_mark_solved": False,
+                "points_eligible": False,
+                "details": {"static_ok": True, "stage": "ast_signature_linter"},
+            }))
+            self.assertFalse(is_deferred_lean_verification({
+                "domain_plugin": "math_lean",
+                "can_mark_solved": True,
+                "points_eligible": False,
+                "details": {"static_ok": True, "stage": "missing_canonical_challenge"},
+            }))
+            self.assertFalse(is_deferred_lean_verification({
+                "domain_plugin": "physics_quantum",
+                "can_mark_solved": False,
+                "points_eligible": False,
+                "details": {"static_ok": True, "stage": "missing_canonical_challenge"},
+            }))
+
+            # 4. End-to-end ci_triage_and_verify.main:
+            #    - Clean unpinned Lean 4 submission under ARXP-30028 exits 0 (deferred, can_mark_solved=False)
+            repo_root = tmp / "repo"
+            arxp_rel = "submissions/solutions/ARXP-30028/artifacts/demo/Proof.lean"
+            arxp_meta_rel = "submissions/solutions/ARXP-30028/demo.json"
+            (repo_root / arxp_rel).parent.mkdir(parents=True)
+            (repo_root / arxp_rel).write_text("theorem demo : 1 + 1 = 2 := rfl\n", encoding="utf-8")
+            (repo_root / arxp_meta_rel).write_text(json.dumps({"summary": "Clean Lean proof"}), encoding="utf-8")
+
+            stdout_buf = io.StringIO()
+            stderr_buf = io.StringIO()
+            with (
+                mock.patch.object(ci_triage_and_verify, "ROOT", repo_root),
+                mock.patch.object(ci_triage_and_verify, "changed_files", return_value=[arxp_rel, arxp_meta_rel]),
+                mock.patch.dict(os.environ, {"TRIAGE_BACKEND": "local", "RUN_LEAN_COMPILE": "0"}),
+                redirect_stdout(stdout_buf),
+                redirect_stderr(stderr_buf),
+            ):
+                rc_clean = ci_triage_and_verify.main(["--base", "origin/main"])
+            self.assertEqual(rc_clean, 0, stderr_buf.getvalue())
+            out_json = json.loads(stdout_buf.getvalue())
+            self.assertEqual(out_json["verification"]["domain_plugin"], "math_lean")
+            self.assertTrue(out_json["verification"]["details"]["static_ok"])
+            self.assertFalse(out_json["can_mark_solved"])
+
+            #    - Modified statement against pinned MATH-10329 still exits 1
+            math_rel = "submissions/solutions/MATH-10329/artifacts/mod/Proof.lean"
+            (repo_root / math_rel).parent.mkdir(parents=True)
+            (repo_root / math_rel).write_text("theorem wrong_stmt (n : Nat) : n + 0 = n := Nat.add_zero n\n", encoding="utf-8")
+            with (
+                mock.patch.object(ci_triage_and_verify, "ROOT", repo_root),
+                mock.patch.object(ci_triage_and_verify, "changed_files", return_value=[math_rel]),
+                mock.patch.dict(os.environ, {"TRIAGE_BACKEND": "local", "RUN_LEAN_COMPILE": "0"}),
+                redirect_stdout(io.StringIO()),
+                redirect_stderr(io.StringIO()),
+            ):
+                rc_mod = ci_triage_and_verify.main(["--base", "origin/main"])
+            self.assertEqual(rc_mod, 1)
 
 
 if __name__ == "__main__":

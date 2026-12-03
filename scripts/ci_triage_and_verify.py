@@ -88,6 +88,31 @@ def discover_changed_submission_targets(files: list[str]) -> list[tuple[str, pat
     return sorted(targets.items())
 
 
+DEFERRED_LEAN_STAGES = frozenset({
+    "missing_canonical_challenge",
+    "kernel_and_comparator_required",
+})
+
+
+def is_deferred_lean_verification(verification: dict | None) -> bool:
+    """Return True when `math_lean` passed static checks and preserved fail-closed
+    `can_mark_solved=False` / `points_eligible=False`, deferring full kernel/comparator
+    verification to `lean-verify.yml` and maintainer review."""
+    if not isinstance(verification, dict):
+        return False
+    if verification.get("domain_plugin") != "math_lean":
+        return False
+    details = verification.get("details")
+    if not isinstance(details, dict):
+        return False
+    return (
+        details.get("static_ok") is True
+        and details.get("stage") in DEFERRED_LEAN_STAGES
+        and verification.get("can_mark_solved") is False
+        and verification.get("points_eligible") is False
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="CI System-1 Triage & Universal Verifier Dispatcher")
     parser.add_argument("--base", default=None, help="Git base ref (e.g. origin/main)")
@@ -119,7 +144,14 @@ def main(argv: list[str] | None = None) -> int:
         if res["triage"]["verdict"] != "PASS_TO_VERIFIER":
             failed = True
         elif res["verification"] and res["verification"]["verdict"] != "PASS":
-            failed = True
+            if is_deferred_lean_verification(res["verification"]):
+                stage = res["verification"]["details"]["stage"]
+                print(
+                    f"[INFO] {pid}: static Lean checks passed; full verification deferred ({stage}; can_mark_solved=false).",
+                    file=sys.stderr,
+                )
+            else:
+                failed = True
 
     return 1 if failed else 0
 
