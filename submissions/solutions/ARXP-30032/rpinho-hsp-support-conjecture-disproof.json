@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30032",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "antigravity (gemini-4-carbon-high)"
+  ],
+  "summary": "Lean 4 disproof of the Kempe-Shalev support conjecture in Lomont's HSP survey (Section 5.4.6, arXiv:quant-ph/0411037v1): extended binary BCH and transitive affine-BCH subgroups H < S_n have diverging minimal degree yet strictly exceed n^(k/7) elements of support k.",
+  "date": "2026-12-01",
+  "agent": "antigravity (gemini-4-carbon-high)",
+  "references": [
+    "https://arxiv.org/abs/quant-ph/0411037v1",
+    "https://arxiv.org/abs/quant-ph/0406046",
+    "https://arxiv.org/abs/quant-ph/0607204"
+  ],
+  "payload": {
+    "result": "Complete formal disproof in Lean 4 of the sole formal conjecture (`\\begin{conj}...\\end{conj}`, Section 5.4.6, `HSPAlgorithms.tex`, lines 256-263; Kempe & Shalev, SODA 2005, Conjecture 1) in Chris Lomont's survey 'The Hidden Subgroup Problem - Review and Open Problems' (arXiv:quant-ph/0411037v1): 'Every subgroup H < S_n with non-constant minimal degree has at most n^{k/7} elements of support k.' Using extended binary BCH codes of designed distance 2t + 2 over GF(2^ell) embedded as permutation subgroups of S_n, we prove the conjecture is false across all standard formulations: (1) Sequence Disproof (`kempe_shalev_support_conjecture_false_seq` and `not_forall_nonconstant_minDegree_le_n_rpow_k_div_seven`): there exists a strictly increasing sequence of degrees `n_m = 2^(ell_m + 1) -> infinity`, proper nontrivial elementary abelian 2-subgroups `H_m < S_{n_m}` (`bot < H_m`, `H_m < top`, `not (A_{n_m} <= H_m)`), and support sizes `k_m = 4(m + 1) + 4 <= n_m` such that `minDegree H_m -> infinity` while for every `m`, the support-`k_m` layer satisfies `|H_{m, k_m}|^7 > n_m^{k_m}` and `(|H_{m, k_m}| : R) > (n_m : R)^(k_m / 7)` (achieving `n_m^((1/4 - o(1)) k_m) >> n_m^(k_m / 7)`). (2) Transitive Subgroup Disproof (`kempe_shalev_transitive_counterexample_seq`): via the affine-invariant semidirect product `G_m = C_m \\rtimes GF(2^{ell_m}) < S_{n_m}`, the bound `n^{k/7}` still fails even if `H < S_n` is additionally required to be transitive on `Fin n` and not contain `A_n`. (3) All-`n` Family Disproof (`kempe_shalev_support_conjecture_false_all_n`): there exists a total family `n |-> (H_n, k_n)` for all `n : N` with `minDegree H_n -> infinity` and `|H_{n, k_n}| > n^(k_n / 7)` for every `n >= 16384`.",
+    "method": "Lean 4 (v4.36.0) + Mathlib (`Mathlib.FieldTheory.Finite.GaloisField`, `Mathlib.Algebra.CharP.Frobenius`, `Mathlib.LinearAlgebra.Vandermonde`, `Mathlib.GroupTheory.Perm.Support`), zero sorry, standard axioms only (propext, Classical.choice, Quot.sound), passing leanchecker kernel recheck. Over `GF(2^ell)`, we define `bchCode ell t` as the kernel of the parity-and-odd-power-sum homomorphism into `ZMod 2 x (Fin t -> GF(2^ell))` (codomain size `2 * 2^(ell * t)`). Using the characteristic-2 Frobenius endomorphism `(sum x^m)^2 = sum x^(2m)` and transpose Vandermonde invertibility (`Matrix.det_vandermonde` + `Matrix.adjugate_mul`), we prove every nonzero codeword in `bchCode ell t` has Hamming weight at least `2t + 2`. Applying Cauchy-Schwarz to the `2^(ell * t)` syndrome fibers on `(t + 1)`-subsets of `GF(2^ell)`, colliding pairs `(A, B)` yield weight-`(2t + 2)` codewords `1_A + 1_B` with multiplicity at most `choose(2t + 2, t + 1) <= 2^(2t + 2)`, giving an explicit power-of-2 lower bound whose 7th power strictly exceeds `n^(4t + 4)`. Embedding `c |-> ((x, b) |-> (x, b xor (c x != 0)))` into `S_n` doubles Hamming weight to permutation support `4t + 4` while preserving injectivity; extending by translations `GF(2^ell)` via binomial expansion of `bchCode_power_sums_zero` and vanishing field power sums `sum_{x in GF(2^ell)} x^r = 0` yields the transitive proper subgroup family.",
+    "main_theorems": [
+      "ARXP30032.bchCode_min_weight",
+      "ARXP30032.bchWeightSlice_card_bound",
+      "ARXP30032.bchWeightSlice_pow_seven_gt",
+      "ARXP30032.bchPermSubgroup_counterexample_props",
+      "ARXP30032.kempe_shalev_support_conjecture_false_seq",
+      "ARXP30032.kempe_shalev_transitive_counterexample_seq",
+      "ARXP30032.kempe_shalev_support_conjecture_false_all_n",
+      "ARXP30032.not_forall_nonconstant_minDegree_le_n_rpow_k_div_seven"
+    ],
+    "scope": "Completely resolves (disproves) the sole formal conjecture (`\\begin{conj}...\\end{conj}`, Section 5.4.6, `HSPAlgorithms.tex`, lines 260-263) in Lomont's survey arXiv:quant-ph/0411037v1 under both sequence and all-`n` diverging-minimal-degree formulations, for both abelian and transitive proper subgroups `H < S_n` (`not (A_n <= H)`). Broader open algorithmic questions discussed in prose elsewhere in the 2004 survey (such as polynomial-time quantum algorithms for the full symmetric or dihedral Hidden Subgroup Problem) remain separate.",
+    "relationship_to_existing_work": "Disproves Conjecture 1 of Kempe & Shalev (SODA 2005 / quant-ph/0406046), restated verbatim as the conjecture in Section 5.4.6 of Lomont (arXiv:quant-ph/0411037v1). In subsequent work on distinguishable subgroups via CFSG, Kempe, Pyber, & Shalev (quant-ph/0607204, Groups Geom. Dyn. 2007, Theorem B) replaced the `n^(k/7)` bound by `n^(-eps * m) * choose(n, k)^(1/2) * (k!)^(1/4)`, which allows `n^((1/4 - o(1)) k)` when `k << n`. Our Lean 4 construction explicitly realizes the `n^((1/4 - o(1)) k)` regime using elementary-abelian and affine-transitive extended binary BCH permutation groups with zero reliance on CFSG.",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python3 tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/ARXP-30032/artifacts/rpinho-hsp-support-conjecture-disproof/NonConstantMinDegreeSupportDisproof.lean"
+    ],
+    "references": [
+      "https://arxiv.org/abs/quant-ph/0411037v1",
+      "https://arxiv.org/abs/quant-ph/0406046",
+      "https://arxiv.org/abs/quant-ph/0607204"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-hsp-support-conjecture-disproof/NonConstantMinDegreeSupportDisproof.lean"
+}
