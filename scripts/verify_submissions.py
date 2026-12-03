@@ -4,7 +4,7 @@
 Modes
   python scripts/verify_submissions.py                 every file under submissions/ (push / local)
   python scripts/verify_submissions.py --base origin/main
-                                                       only files added or modified vs that ref (PRs)
+                                                       changed submissions and their artifact references (PRs)
   python scripts/verify_submissions.py path/a.json ... explicit files
 
 For every submission file it checks: folder layout and file name, JSON schema
@@ -53,6 +53,35 @@ def changed_files(base: str) -> list[str]:
     except subprocess.CalledProcessError:
         out = git("diff", "--name-only", "--diff-filter=AMR", base, "HEAD")
     return [line.strip() for line in out.splitlines() if line.strip()]
+
+
+def submissions_with_changed_artifacts(base: str) -> list[pathlib.Path]:
+    """Find manifests that directly reference an artifact changed by the PR."""
+    options = ("diff", "--name-only", "-z", "--no-renames")
+    paths = ("--", *(f":(glob){prefix}*/artifacts/**" for prefix in CONTRIBUTOR_SUBMISSION_PREFIXES))
+    try:
+        out = git(*options, f"{base}...HEAD", *paths)
+    except subprocess.CalledProcessError:
+        out = git(*options, base, "HEAD", *paths)
+
+    changed_paths = [pathlib.PurePosixPath(path) for path in out.split("\0") if path]
+    artifacts = {os.fspath(ROOT / path) for path in changed_paths}
+    homes = {ROOT.joinpath(*path.parts[:3]) for path in changed_paths}
+    manifests: list[pathlib.Path] = []
+    for home in sorted(homes):
+        for path in sorted(home.glob("*.json")):
+            if not sl.is_submission_file(path):
+                continue
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                continue
+            if isinstance(data, dict) and any(
+                isinstance(ref, str) and os.path.normpath(home / ref) in artifacts
+                for ref in (data.get("artifact_file"), data.get("proof_file"))
+            ):
+                manifests.append(path.resolve())
+    return manifests
 
 
 class BaseRefVerifiers:
@@ -253,6 +282,7 @@ def main() -> int:
                     targets.append(p)
                 elif "/artifacts/" not in f:
                     targets.append(p)  # misplaced JSON: reported as a layout error
+        targets = sorted(set(targets).union(submissions_with_changed_artifacts(args.base)))
         layout_paths = changed
     else:
         targets = sl.all_submission_files()
