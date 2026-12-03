@@ -10,11 +10,13 @@ import pathlib
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts import ci_triage_and_verify as dispatcher  # noqa: E402
 from scripts.ci_triage_and_verify import check_grader_readonly  # noqa: E402
 from triage.decision_gate import DecisionGate, DecisionResult  # noqa: E402
 from verifiers.registry import PLUGINS, resolve_plugin  # noqa: E402
@@ -100,6 +102,60 @@ class TestSystem1DecisionGate(unittest.TestCase):
             res = gate.evaluate("PHYS-0001", sub)
             self.assertEqual(res.verdict, "PASS_TO_VERIFIER")
             self.assertTrue(0.0 <= res.confidence <= 1.0)
+
+
+class TestChangedSubmissionScope(unittest.TestCase):
+    def setUp(self) -> None:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = pathlib.Path(temp.name)
+        self.stage = self.root / "stage"
+        self.prefix = "submissions/solutions/MATH-0001/"
+        self.home = self.root / self.prefix
+        self.home.mkdir(parents=True)
+        override = patch.object(dispatcher, "ROOT", self.root)
+        override.start()
+        self.addCleanup(override.stop)
+        self.write("old.json", '{"proof_file":"artifacts/legacy.lean"}')
+        self.write("artifacts/legacy.lean", "-- legacy documentation containing sorry")
+        self.write("new.json", '{"artifact_file":"artifacts/census/report.md","contribution_type":"reduction"}')
+        self.write("artifacts/census/report.md", "Finite search.")
+        self.write("artifacts/census/results.json", '{"data":[1]}')
+
+    def write(self, name, contents):
+        path = self.home / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(contents, encoding="utf-8")
+
+    def targets(self, *changed):
+        return dispatcher.discover_changed_submission_targets(
+            [self.prefix + p for p in changed], self.stage,
+        )
+
+    def test_artifact_edit_scans_only_its_complete_submission(self):
+        [(pid, scoped)] = self.targets("artifacts/census/results.json")
+        self.assertEqual(pid, "MATH-0001")
+        self.assertEqual(sorted(str(p.relative_to(scoped)) for p in scoped.rglob("*") if p.is_file()),
+                         ["artifacts/census/report.md", "artifacts/census/results.json", "new.json"])
+        result = run_pipeline(pid, scoped, triage_backend="local")
+        self.assertEqual(result["triage"]["verdict"], "PASS_TO_VERIFIER")
+        self.assertEqual(result["verification"]["verdict"], "FAIL")
+        self.assertFalse(result["points_eligible"])
+
+    def test_multiple_entries_and_flat_artifacts(self):
+        targets = self.targets("artifacts/legacy.lean", "new.json")
+        self.assertEqual({path.name for _, path in targets}, {"old", "new"})
+        self.assertTrue((self.stage / "MATH-0001/old/artifacts/legacy.lean").is_file())
+        self.assertFalse((self.stage / "MATH-0001/old/new.json").exists())
+
+    def test_unassigned_artifact_requires_review(self):
+        self.write("artifacts/unknown.md", "Unassigned")
+        with self.assertRaisesRegex(ValueError, "cannot assign"):
+            self.targets("artifacts/unknown.md")
+
+    def test_single_entry_legacy_layout(self):
+        (self.home / "new.json").unlink()
+        self.assertEqual(self.targets("artifacts/legacy.lean"), [("MATH-0001", self.home)])
 
 
 class TestSixDomainVerifierPlugins(unittest.TestCase):

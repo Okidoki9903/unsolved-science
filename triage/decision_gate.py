@@ -228,7 +228,10 @@ def _collect_submission_text(submission_dir: pathlib.Path) -> tuple[str, dict[st
     if submission_dir.is_file():
         files = [submission_dir]
     else:
-        files = sorted(p for p in submission_dir.rglob("*") if p.is_file())
+        files = sorted(
+            (p for p in submission_dir.rglob("*") if p.is_file()),
+            key=lambda p: (p.parent != submission_dir, p),
+        )
     for f in files[:25]:
         if f.stat().st_size > 256 * 1024:
             continue
