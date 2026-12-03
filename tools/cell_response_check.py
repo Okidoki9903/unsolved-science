@@ -211,14 +211,20 @@ def check_cell_response(
     # Cell baseline genes artifact
     cell = crp.get("cell") if isinstance(crp.get("cell"), dict) else {}
     baseline_rel = str(cell.get("baseline_genes_file") or "")
+    baseline_sha = cell.get("baseline_genes_sha256")
+    valid_baseline_sha = isinstance(baseline_sha, str) and SHA256_RE.fullmatch(baseline_sha)
+    if not valid_baseline_sha:
+        errs.append("cell_response_prediction.cell.baseline_genes_sha256 must be 64 lowercase hex characters")
     baseline_target = resolve_artifact(sub_dir, baseline_rel)
     if baseline_target is None:
         errs.append(f"cell_response_prediction.cell.baseline_genes_file '{baseline_rel}' must stay inside artifacts/")
     elif not baseline_target.is_file():
         errs.append(f"cell_response_prediction.cell.baseline_genes_file not found: {baseline_rel}")
     else:
-        base_tokens = baseline_target.read_text(encoding="utf-8", errors="replace").split()
-        if not base_tokens:
+        baseline_bytes = baseline_target.read_bytes()
+        if valid_baseline_sha and hashlib.sha256(baseline_bytes).hexdigest() != baseline_sha:
+            errs.append(f"baseline_genes_sha256 mismatch for {baseline_rel}")
+        if not baseline_bytes.decode("utf-8", errors="replace").split():
             errs.append(f"cell_response_prediction.cell.baseline_genes_file '{baseline_rel}' is empty")
 
     # Perturbation validation
