@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30048",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Negative resolution of Problem 9.2 (`pr2` in Auel-Brussel-Garibaldi-Vishne, Transformation Groups 16 (2011), 219-264; arXiv:1006.3304v2) for every composite integer n >= 4. Writing n = p*m with p prime and m >= 2, over F = k((t_1))((t_2))((t_3))((t_4)) or F_0 = k(t_1,t_2,t_3,t_4) with char(k) not dividing n and zeta_n in k, the degree-n symbol algebras A = (t_1, t_2)_n and B = (t_1^-1 t_3^m, t_4)_n are both division algebras of degree n (via Z^4/nZ^4 valuation coset separation), and explicit generator change + orthogonal-idempotent matrix reduction yield A tensor B ~= M_m(D_{p,m}) where D_{p,m} = (t_1, t_2 t_4^-1)_n tensor (t_3, t_4)_p is a division algebra of degree p*n. Thus ind(A tensor B) = p*n < n^2, yet any degree-n common maximal subfield K of an isomorphic pair (a',b')_n tensor (c',d')_n splits D_{p,m}, forcing p*n | n, contradicting p >= 2. Verified in pure Lean 4.36.0 core (279 decls, zero external imports) and pure-stdlib Python exact arithmetic over Q(zeta_n)(t_1,t_2,t_3,t_4) for all composite 4 <= n <= 30 plus the positive n=3 identity.",
+  "date": "2026-12-03",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathscinet",
+      "zbmath"
+    ],
+    "claim_delta": "Establishes the first complete negative resolution of Problem 9.2 in Auel-Brussel-Garibaldi-Vishne (Transformation Groups 2011; arXiv:1006.3304v2) for every composite degree n >= 4 via an explicit division-algebra counterexample over both iterated Laurent series and finitely generated rational function fields."
+  },
+  "impact": {
+    "what": "Disproves a question on degree n symbol algebras for all composite numbers n >= 4 by giving two division algebras whose product shrinks in index yet cannot be rebuilt using two degree n symbol algebras with a shared maximal field.",
+    "why_it_matters": "Clarifies how Albert's classical quaternion criterion fails in central simple algebra theory once the degree is composite, showing that an index drop below n^2 no longer guarantees any equivalent degree n symbol pair linked by a maximal subfield and isolating the remaining prime-degree boundary.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Problem 9.2 negatively across every composite degree n >= 4 over iterated Laurent series and rational function fields, backed by 279 Lean 4 declarations and exact symbolic checks.",
+    "if_scaled": "If extended with sharper valuation or Severi-Brauer cycle obstructions in prime degrees p >= 5, similar splitting-degree arguments could settle whether the common maximal subfield property holds or fails when n is restricted to primes.",
+    "limits": "Refutes Problem 9.2 for all composite degrees n >= 4; the restricted case where n = p >= 5 is prime remains open. Lean 4 formalizes the Z^4 valuation order, coset separation, ultrametric zero-divisor criterion, generator/idempotent identities, and divisibility contradiction."
+  },
+  "proof_file": "artifacts/sntnthb-arxm-30048-pr2-symbol-tensor/CentralSimpleAlgebras.lean",
+  "artifact_file": "artifacts/sntnthb-arxm-30048-pr2-symbol-tensor/README.md",
+  "references": [
+    "https://arxiv.org/abs/1006.3304v2",
+    "https://doi.org/10.1007/s00031-011-9119-8",
+    "https://github.com/sntntHb/csa-symbol-tensor-index-lean4",
+    "https://doi.org/10.5281/zenodo.24766196",
+    "https://doi.org/10.5281/zenodo.24766197"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30048",
+    "subproblem": "Problem 9.2 (label pr2): common maximal subfield criterion for symbol algebra tensor products",
+    "verdict": "DISPROVED_FOR_ALL_COMPOSITE_DEGREES",
+    "zenodo_concept_doi": "10.5281/zenodo.24766196",
+    "zenodo_version_doi": "10.5281/zenodo.24766197",
+    "lean4_formal_verification": {
+      "file": "CentralSimpleAlgebras.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "declarations_audited": 279,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Z4.lt_irrefl",
+        "Z4.lt_trans",
+        "Z4.lt_trichotomy",
+        "weightA_inj",
+        "weightB_inj",
+        "weightD_inj",
+        "exists_unique_min_term",
+        "ultrametric_fold_ne_zero",
+        "graded_mul_ne_zero",
+        "RingData.tensor_generators_relations",
+        "RingData.idempotent_corner_relations",
+        "RingData.n3_tensor_relations",
+        "composite_index_bounds",
+        "no_common_maximal_subfield",
+        "pr2_counterexample_master"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-arxm-30048-pr2-symbol-tensor/verify_all.py"
+  }
+}
