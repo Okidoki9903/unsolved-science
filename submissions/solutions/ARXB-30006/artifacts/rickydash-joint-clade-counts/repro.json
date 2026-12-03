@@ -12,7 +12,7 @@
     "hardware": "CPU, C++17 g++ with unsigned __int128 (tested with GCC 14.2.0)"
   },
   "random_seed": 0,
-  "deterministic_notes": "Exact rational profile enumeration, Arb covariance bounds and independent split recursions. The spectrum uses 176-bit Arb and 1024-bit marked-subset inversion. First gaps use directed binary64 and integer enclosures, rational small-tree laws, 192-bit Arb convolutions and Bonferroni bounds. Mean corrections use 60-bit integer intervals, oriented per-leaf recursion, infinite sums and binomial inversion. Diversity variance uses pair avoidance, conditional switch enumeration and two independent recursions. Whole diversity distributions use integer mask unions and exact all-subset avoidance moments. No stochastic sampling. The legacy 4098-leaf covariance example uses binary64 and its last digits can vary with BLAS. Lean 4.36.0 checks selected deterministic lemmas. JointCounts.lean imports Mathlib v4.36.0.",
+  "deterministic_notes": "Exact rational profile enumeration, Arb covariance bounds and independent split recursions. The spectrum uses 176-bit Arb and 1024-bit marked-subset inversion. First gaps use directed binary64 and integer enclosures, rational small-tree laws, 192-bit Arb convolutions and Bonferroni bounds. Mean corrections use 60-bit integer intervals, oriented per-leaf recursion, infinite sums and binomial inversion. Diversity variance uses pair avoidance, conditional switch enumeration and two independent recursions. Whole diversity distributions use integer mask unions and exact all-subset avoidance moments. No stochastic sampling. The legacy 4098-leaf covariance example uses binary64 and its last digits can vary with BLAS. Lean 4.36.0 checks selected deterministic lemmas. JointCounts.lean imports Mathlib v4.36.0. Multiplicity fractions use joint count profiles, independent topology enumeration, certified mean and variance intervals, and two finite Lean identities.",
   "datasets": [
     {
       "name": "Published mathematical specification only; the reproduction requires no empirical datasets",
@@ -44,8 +44,12 @@
       "sha256": "0b475c8942be43e96eb4c39fb30039819dfb3a83d45d82bef51325384f293d1a"
     },
     {
+      "path": "MultiplicityFractions.lean",
+      "sha256": "e650f0cae61ebd59cd34148ea3132fefcf4940590fc9a6699cc30926f7e86d07"
+    },
+    {
       "path": "README.md",
-      "sha256": "fa71b70b13371655ff0f51ec50234edd840af87578f7e4957f03bf679a453291"
+      "sha256": "1fa3bc52494e25be244751724855666132479b0f2fa17b2196f94f1ea1b33e8e"
     },
     {
       "path": "SizeSpectrum.lean",
@@ -61,7 +65,7 @@
     },
     {
       "path": "diversity-correction.md",
-      "sha256": "97ae03f112802e522f6fef5f9eb559d196f6860e1fcf2b2d02e1427bffc101ab"
+      "sha256": "c1b3cf476f7d1b0e2d7e17c2dc4f1620dd94b6e3557577191f3c1103690814ba"
     },
     {
       "path": "diversity-variance.md",
@@ -112,12 +116,20 @@
       "sha256": "db5abf1438ae84e7f52a2b68f6c2b44bbcb1c8d5affa4a7d847daf894bfb81ad"
     },
     {
+      "path": "multiplicity-ratios.md",
+      "sha256": "961266d1c5b393f424ab7f8fd1082ee087e17754537eaa8e73a7eebc6de748a2"
+    },
+    {
+      "path": "multiplicity_ratios.py",
+      "sha256": "a8d79da7af75221579b604856925633658a9e2d2a613e41b6fb8bbb7d1518bfb"
+    },
+    {
       "path": "proof.md",
       "sha256": "4ec81b3c85868e01d9471edf3f79b0d5ebeb4a8e4d7d6996b8aeb53802861304"
     },
     {
       "path": "replay.sh",
-      "sha256": "95acc97c19dfa70061ea817d4112916897091ea984bf8a5f9eb86137b5cfd6b0"
+      "sha256": "c8a6ec0939884511874cbbb7d16e79a8c5179049d754db3ae3826dea1171eb01"
     },
     {
       "path": "requirements.txt",
@@ -184,6 +196,14 @@
       "sha256": "60cf27cd4de8c58b8791c14b50d5a742ff6c63b97d59c08f40d5550bae12c1d1"
     },
     {
+      "path": "results/multiplicity-ratios-verification.json",
+      "sha256": "d7e3cd7021b93301dbc4e72aa1b05b2bf4cbe6d31d1decf6584acb7d6583156e"
+    },
+    {
+      "path": "results/multiplicity-ratios.json",
+      "sha256": "226a06006a6bb93633bababa020bf20bad0491037e131b59d3655011f3e82a99"
+    },
+    {
       "path": "results/size-spectrum-verification.json",
       "sha256": "72ab56a8b4020038fb2c058b5898ff016267c06d48973ba27bf6b80845dc8e06"
     },
@@ -222,6 +242,10 @@
     {
       "path": "verify_growing_counts.py",
       "sha256": "0a6c4ce5ae10dddee80d90c7c97bdfb9fb5278f45f0bc6c39c6444634c3977f9"
+    },
+    {
+      "path": "verify_multiplicity_ratios.py",
+      "sha256": "7eb819759b16bfda2cea5ede0ed731bd6b356ad9d705bc47025567999ce6bf32"
     },
     {
       "path": "verify_size_spectrum.py",

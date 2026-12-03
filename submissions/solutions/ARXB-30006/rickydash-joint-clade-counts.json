@@ -6,7 +6,7 @@
   "models_or_engines": [
     "GPT-6"
   ],
-  "summary": "In one critical beta-splitting phylogeny the number of represented internal clade sizes divided by sqrt(n log n) converges to sqrt(3/pi) in every fixed moment. Half of the represented sizes occur once in the limit. The full multiplicity spectrum and its transition for powers of observed frequencies follow. The first leaf count absent from all clades has log size divided by log n converging in probability to one half. A stopping-line bound and a growing-block Poisson approximation give quantitative size bounds and longest-run laws. At 128 leaves its median is 14 and its interquartile range is 12 to 17. A second-order expansion for the expected number of represented sizes gives 105.2704 at 1,024 leaves, versus the certified tree mean of 103.5882 and the leading estimate of 82.3282. The expansion extends to the full expected multiplicity spectrum. The first missing size divided by sqrt(n) converges to sqrt(6)/pi, with a reflected Gumbel first-gap law after explicit centering and scaling. Two calculations certify medians 19, 27 and 36 at 256, 512 and 1024 leaves. All fixed absolute moments of the scaled first gap converge, and its variance is asymptotic to n/(log n)^2. The centered diversity has standard deviation n^(1/4+o(1)). At 256 leaves its variance is between 14.295498876 and 14.295498877. Typical absolute deviations and each fixed quantile width have power exponent one quarter. The diversity law is smooth under integer shifts o(n^(1/4)/(log n)^(3/4)), and approaches uniformity modulo integers in the same range.",
+  "summary": "In one critical beta-splitting phylogeny the number of represented internal clade sizes divided by sqrt(n log n) converges to sqrt(3/pi) in every fixed moment. Half of the represented sizes occur once in the limit. The full multiplicity spectrum and its transition for powers of observed frequencies follow. The first leaf count absent from all clades has log size divided by log n converging in probability to one half. A stopping-line bound and a growing-block Poisson approximation give quantitative size bounds and longest-run laws. At 128 leaves its median is 14 and its interquartile range is 12 to 17. A second-order expansion for the expected number of represented sizes gives 105.2704 at 1,024 leaves, versus the certified tree mean of 103.5882 and the leading estimate of 82.3282. The expansion extends to the full expected multiplicity spectrum. The first missing size divided by sqrt(n) converges to sqrt(6)/pi, with a reflected Gumbel first-gap law after explicit centering and scaling. Two calculations certify medians 19, 27 and 36 at 256, 512 and 1024 leaves. All fixed absolute moments of the scaled first gap converge, and its variance is asymptotic to n/(log n)^2. The centered diversity has standard deviation n^(1/4+o(1)). At 256 leaves its variance is between 14.295498876 and 14.295498877. Typical absolute deviations and each fixed quantile width have power exponent one quarter. The diversity law is smooth under integer shifts o(n^(1/4)/(log n)^(3/4)), and approaches uniformity modulo integers in the same range. For a randomly drawn tree, the singleton size fraction has correction +1/(2 log n) to 1/2, and the doubleton fraction has correction +1/(8 (log n)^2) to 1/8. Both expansions hold in every fixed moment norm. The average singleton fraction exceeds one half at 64, 128 and 256 leaves.",
   "date": "2026-12-02",
   "agent": "Codex",
   "artifact_file": "artifacts/rickydash-joint-clade-counts/repro.json",
@@ -35,7 +35,7 @@
   ],
   "novelty": {
     "class": "new_result",
-    "claim_delta": "Show that the quarter-power exponent persists for typical deviations and fixed quantile widths, and prove uniformity modulo growing integers by controlling local tree switches and smoothing their conditional law.",
+    "claim_delta": "The mean expansion previously left ordinary-tree sampling open. Multiplicity-count concentration transfers it to a single tree, and cancellation identifies +1/(8 (log n)^2) as the first doubleton correction.",
     "searched": [
       "upstream_pull_requests",
       "site_claims",
@@ -48,12 +48,12 @@
     ]
   },
   "impact": {
-    "what": "Typical diversity deviations and the interquartile width have power exponent one quarter. The integer law becomes smooth under shifts and becomes uniform modulo growing integers in an explicit range.",
-    "why_it_matters": "A variance lower bound can be driven by rare trees. This result identifies a source of diversity fluctuations present in typical critical beta-splitting trees.",
+    "what": "In a typical critical beta-splitting phylogeny the singleton and doubleton clade-size fractions have explicit positive corrections to one half and one eighth.",
+    "why_it_matters": "A uniformly sampled tree and a tree sampled in proportion to its number of represented sizes give different answers. These bounds quantify the difference and show which corrections survive in one tree.",
     "honest_size": "brick",
-    "honest_size_reason": "It strengthens the variance result to small-interval, translation and residue estimates. Complete finite laws were checked by two exact computations. The stochastic arguments await review.",
+    "honest_size_reason": "The result connects two previous tree estimates, proves concentration for low multiplicities, and checks finite ordinary-tree fractions by independent exact enumeration. The probabilistic proof needs expert review.",
     "if_scaled": "A sharp covariance expansion could determine a logarithmic factor, leading variance constant or limit distribution.",
-    "limits": "The precise logarithmic scale, limiting distribution, largest-atom asymptotic and numerical onset remain open. Three finite hosts supply exact probability laws."
+    "limits": "This concerns counts of internal clade sizes in the specified random-tree model. The exact variance scale, centered limit laws, and accuracy onset for the logarithmic expansions remain open."
   },
   "payload": {
     "growing_sizes": {
@@ -166,6 +166,21 @@
       ],
       "host_24_modal_diversity": 11,
       "proof": "artifacts/rickydash-joint-clade-counts/diversity-concentration.md"
+    },
+    "ordinary_tree_multiplicity_fractions": {
+      "meaning": "Choose a tree from its original split law and then a uniformly random represented internal clade size.",
+      "singleton_fraction": "1/2 + 1/(2 log n) + O_Lp(log log n/(log n)^2), for every fixed p >= 1",
+      "doubleton_fraction": "1/8 + 1/(8 (log n)^2) + O_Lp(log log n/(log n)^3), for every fixed p >= 1",
+      "expectation_bias_bound": "O(n^(-1/2) (log n)^2) for each multiplicity up to a fixed multiple of log n.",
+      "finite_mean_singleton_fraction_at_18": "0.64338253 (rounded), versus 0.65583922 for the ratio of means",
+      "verified_larger_hosts": [
+        64,
+        128,
+        256
+      ],
+      "enumerated_topologies": 67390,
+      "exact_multiplicity_cells": 27,
+      "proof": "artifacts/rickydash-joint-clade-counts/multiplicity-ratios.md"
     }
   }
 }

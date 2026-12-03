@@ -15,7 +15,7 @@ $$
  \frac{\mathbb E K_{n,2}}{\mathbb E D_n}
  =\tfrac18+O(L^{-2}). \tag{2}
 $$
-Equation (9) gives the expected multiplicity vector to every fixed logarithmic order, with its error summed over all multiplicities. The earlier result gave the leading term and convergence of the realized within-tree proportions. Equations (1) and (2) concern expectations. The standard deviation of $D_n$ has since been bounded to power exponent one quarter. [Variance proof](./diversity-variance.md) A centered limit distribution and a correction for the expectation of the random ratio $K_{n,1}/D_n$ remain open. [Earlier size-spectrum theorem](./size-spectrum.md) · [Aldous and Janson, Open Problem 9](https://arxiv.org/html/2303.02529v3#S4.SS8)
+Equation (9) gives the expected multiplicity vector to every fixed logarithmic order, with its error summed over all multiplicities. The earlier result gave the leading term and convergence of the realized within-tree proportions. Equations (1) and (2) concern expectations. The standard deviation of $D_n$ has since been bounded to power exponent one quarter. [Variance proof](./diversity-variance.md) The correction for the random ratio $K_{n,1}/D_n$ and the first nonzero correction for $K_{n,2}/D_n$ are now proved in every fixed $L^p$. A centered limit distribution remains open. [Ordinary-tree multiplicity fractions](./multiplicity-ratios.md) [Earlier size-spectrum theorem](./size-spectrum.md) · [Aldous and Janson, Open Problem 9](https://arxiv.org/html/2303.02529v3#S4.SS8)
 
 ## Comparing one dependent tree with Poisson intensities
 
