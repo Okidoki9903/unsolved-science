@@ -262,6 +262,9 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
         r_m = plugin.verify("CS-0001", strassen)
         self.assertEqual(r_m.verdict, "PASS")
         self.assertEqual(r_m.metric_value, 7.0)
+        self.assertEqual(r_m.record_threshold, 7.0)
+        self.assertEqual(r_m.details["record_status"], "matches_best_known")
+        self.assertFalse(r_m.can_mark_solved)
 
         # Hamming [7, 4, 3] binary linear code exact distance = 3 > 2
         with tempfile.TemporaryDirectory() as td:
@@ -281,6 +284,7 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             r_c = plugin.verify("CS-0002", p)
             self.assertEqual(r_c.verdict, "PASS")
             self.assertEqual(r_c.metric_value, 3.0)
+            self.assertEqual(plugin.verify("CS-0001", p).verdict, "FAIL")
 
     def test_climate_earth_weatherbench2(self) -> None:
         plugin = resolve_plugin("GEO-0001")
@@ -309,14 +313,16 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
         ok_overlay = check_grader_readonly(["submissions/triage/novelty_overrides.json", ".github/workflows/verify-pr.yml"])
         self.assertEqual(ok_overlay, [])
 
-        # Clean pipeline run on Strassen 2x2
+        # The Strassen baseline is valid and matches the published record.
         out = run_pipeline(
             "CS-0001",
             ROOT / "verifiers" / "cs-0001-matmul-rank" / "example_strassen_2x2.json",
             triage_backend="local",
         )
         self.assertEqual(out["triage"]["verdict"], "PASS_TO_VERIFIER")
-        self.assertTrue(out["can_mark_solved"])
+        self.assertEqual(out["verification"]["verdict"], "PASS")
+        self.assertFalse(out["can_mark_solved"])
+        self.assertFalse(out["points_eligible"])
 
 
 if __name__ == "__main__":
