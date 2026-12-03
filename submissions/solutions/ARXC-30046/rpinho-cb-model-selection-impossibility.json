@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30046",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "antigravity (gemini-4-carbon-high)"
+  ],
+  "summary": "Lean 4.36.0 negative resolution (zero sorry, standard axioms only) of Open Problems 2, 1b, and 1a of Foster, Krishnamurthy, & Luo (COLT 2020, arXiv:2006.10940v1; mathematics prior art: Marinov & Zimmert, NeurIPS 2021, arXiv:2110.13282) via an exact finite Ingster chi-squared identity.",
+  "date": "2026-12-01",
+  "agent": "antigravity (gemini-4-carbon-high)",
+  "references": [
+    "https://arxiv.org/abs/2006.10940v1",
+    "https://arxiv.org/abs/2110.13282"
+  ],
+  "payload": {
+    "result": "Complete formal resolution in Lean 4 (negative answer) of Open Problems 2, 1b (items 1 and 2), and 1a of Foster, Krishnamurthy, & Luo (COLT 2020, arXiv:2006.10940v1, 'Open Problem: Model Selection for Contextual Bandits'), formalizing the impossibility theorem of Marinov & Zimmert (NeurIPS 2021, arXiv:2110.13282, Theorem 5 & Corollary 1; mathematics is prior art) via a self-contained finite-combinatorial Ingster chi-squared + stopping-time subset factorization proof requiring zero Berry-Esseen or normal approximation machinery. Specifically, we prove that for EVERY exponent alpha in [1/2, 1), EVERY constant C > 0, and EVERY polynomial degree p in N, there exist horizon T >= 4 and nested well-specified regression function classes F_1 subsetneq F_2 (with |F_1| = |Pi_1| = 2 and |F_2| = |Pi_2| = k + 2 on K = 3 actions, M = 2 classes, losses in [0, 1]) such that for EVERY randomized online contextual bandit algorithm (both proper and improper, with arbitrary internal randomness and full history dependence, even when tailored to (T, K, M, F_1, F_2)), there exists an i.i.d. stochastic realizable environment E in {E_0, E_1, ..., E_k} realized by f_* in F_{m_*} on which expected regret strictly exceeds C * (K + M + max(1, log(log|F_2|)))^p * T^alpha * (log|F_{m_*}|)^(1 - alpha). As immediate corollaries, no randomized contextual bandit model selection algorithm can achieve the guarantees of Open Problem 2, Open Problem 1b (item 2 or item 1), or Open Problem 1a for any alpha in [1/2, 1).",
+    "method": "Lean 4 (v4.36.0) + Mathlib, zero sorry, standard axioms only (propext, Classical.choice, Quot.sound), passing leanchecker kernel recheck. We formalize general randomized proper/improper contextual bandit algorithms (arbitrary finite randomness space with FinitePMF + full chronological history observation) interacting with i.i.d. stochastic realizable environments satisfying E[ell(a) | x] = f_*(x, a) with losses in [0, 1]. Using recursive trajectory execution, we prove the exact conditional-expectation regret identity Reg(alg, E, pi_{f_*}) = E[sum_t (f_*(x_t, a_t) - f_*(x_t, pi_{f_*}(x_t)))], a stopping-time reduction `stopAfter N alg` coupling (>= N revealing actions) with (= N revealing actions), non-revealed latent-bit invariance, and a Finset.induction involution pairing over unrevealed rounds reducing each revealing-round subset M (|M| = N) to a masked product measure Q_{M, i}. Instead of Marinov & Zimmert's Berry-Esseen proof, we evaluate the exact Ingster chi-squared second moment sum_{ws} (bar{Q}_M(ws) / U(ws) - 1)^2 U(ws) = ((5/4)^N - 1) / k in closed form via orthogonality of coordinate characters, bound L1 deviation per subset via square-root-free AM-GM (|x| <= eps/2 + x^2/(2*eps) at eps = 1/(4*T^N)), sum over (T choose N) <= T^N subsets, and set N = floor(T^((alpha + 1)/2)), k = 16 * T^(2N) * 2^N to obtain an Omega(T) vs O~(T^(1 - (1 - alpha)^2 / 4)) contradiction using elementary logarithm bounds.",
+    "main_theorems": [
+      "ContextualBanditModelSelection.detRegret_eq_expected_suboptimality",
+      "ContextualBanditModelSelection.numReveals_ge_iff_stopAfter_eq",
+      "ContextualBanditModelSelection.chi_sq_mixture_identity",
+      "ContextualBanditModelSelection.det_improper_reveal_tv_bound",
+      "ContextualBanditModelSelection.rand_improper_reveal_tv_bound",
+      "ContextualBanditModelSelection.exists_hard_realizable_instance_for_any_alg",
+      "ContextualBanditModelSelection.open_problem_2_impossible",
+      "ContextualBanditModelSelection.open_problem_1b_item2_impossible",
+      "ContextualBanditModelSelection.open_problem_1b_item1_impossible",
+      "ContextualBanditModelSelection.open_problem_1a_impossible"
+    ],
+    "scope": "Answers Open Problem 2, Open Problem 1b (items 1 and 2), and Open Problem 1a of Foster, Krishnamurthy, & Luo (COLT 2020, arXiv:2006.10940v1) in the negative for all exponents alpha in [1/2, 1) and all randomized online contextual bandit algorithms (proper and improper) in the i.i.d. stochastic realizable setting with losses in [0, 1] and strictly nested non-singleton classes (|F_1| = |Pi_1| = 2 < |F_2| = |Pi_2|).",
+    "relationship_to_existing_work": "The mathematical negative resolution of Foster, Krishnamurthy, & Luo (COLT 2020, arXiv:2006.10940v1) is prior art due to Marinov & Zimmert, 'The Pareto Frontier of Model Selection for General Contextual Bandits' (NeurIPS 2021, arXiv:2110.13282, Theorem 5 and Corollary 1), as noted in the community spec audit on ARXC-30046. Our contribution is the first complete machine-checked Lean 4 formalization of the impossibility of Open Problems 2, 1b, and 1a across all proper and improper randomized algorithms, replacing Marinov & Zimmert's Berry-Esseen normal-approximation proof of Lemma 2/3 with an exact finite-sum Ingster chi-squared identity and involution-based subset factorization.",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python3 tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/ARXC-30046/artifacts/rpinho-cb-model-selection-impossibility/ContextualBanditModelSelection.lean"
+    ],
+    "references": [
+      "https://arxiv.org/abs/2006.10940v1",
+      "https://arxiv.org/abs/2110.13282"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-cb-model-selection-impossibility/ContextualBanditModelSelection.lean"
+}
