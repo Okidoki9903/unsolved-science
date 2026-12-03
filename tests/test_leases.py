@@ -15,6 +15,8 @@ import sys
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -426,6 +428,60 @@ class MergedSolutionDetectionTests(unittest.TestCase):
 
 
 class IssueFromRawTests(unittest.TestCase):
+    def test_discovery_includes_unlabeled_leases_but_ignores_other_issues(self) -> None:
+        repo = "owner/repo"
+        lease = {
+            "number": 42,
+            "state": "open",
+            "title": "[LEASE] PHYS-0001",
+            "body": L.format_lease_body("PHYS-0001", claimed_at=NOW),
+            "labels": [],
+        }
+        labeled = {
+            "number": 43,
+            "state": "open",
+            "title": "[LEASE] CS-0001",
+            "body": "",
+            "created_at": L.format_utc(NOW),
+            "labels": [{"name": "lease"}],
+        }
+
+        def github(method: str, path: str):
+            self.assertEqual(method, "GET")
+            if path.startswith(f"/repos/{repo}/issues?"):
+                self.assertIn("labels=lease", path)
+                return [labeled]
+            endpoint = urlsplit(path)
+            self.assertEqual(endpoint.path, "/search/issues")
+            self.assertEqual(
+                parse_qs(endpoint.query)["q"],
+                [f'repo:{repo} is:issue is:open in:title "[LEASE]" -label:lease'],
+            )
+            return {
+                "incomplete_results": False,
+                "total_count": 7,
+                "items": [
+                    lease,
+                    labeled,  # A recently labeled issue can still appear in search.
+                    {**lease, "number": 44, "title": "Notes about [LEASE] PHYS-0001"},
+                    {**lease, "number": 45, "body": "Question about leases"},
+                    {**lease, "number": 46, "title": "[LEASE] CS-0001"},
+                    {**lease, "number": 47, "pull_request": {"url": "x"}},
+                    {**lease, "number": 48, "state": "closed"},
+                ],
+            }
+
+        with patch.object(L, "api_request", side_effect=github):
+            leases = L.fetch_open_lease_issues(repo)
+
+        self.assertEqual({item.number for item in leases}, {42, 43})
+        self.assertEqual(len(leases), 2)
+        self.assertEqual({item.number for item in L.active_leases(leases, NOW)}, {42, 43})
+        self.assertEqual(
+            {(item.number, reason) for item, reason in L.expired_or_solved_leases(leases, ts(120))},
+            {(42, "expired"), (43, "expired")},
+        )
+
     def test_skips_pull_requests_and_unparseable_issues(self) -> None:
         self.assertIsNone(L.issue_from_raw({"number": 1, "title": "[LEASE] PHYS-0001", "pull_request": {"url": "x"}}))
         self.assertIsNone(L.issue_from_raw({"number": 2, "title": "Random issue", "body": ""}))
