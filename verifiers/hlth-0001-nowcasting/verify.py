@@ -62,9 +62,14 @@ def weighted_interval_score(y: float, median: float, q25: float, q75: float, q05
 
 
 def verify_nowcast(payload: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
+    preds = {}
     try:
-        preds = {p["week"]: p for p in payload.get("predictions", [])}
-    except (AttributeError, KeyError, TypeError) as exc:
+        for prediction in payload.get("predictions", []):
+            week = prediction["week"]
+            if week in preds:
+                raise ValueError(f"duplicate prediction week: {week}")
+            preds[week] = prediction
+    except (AttributeError, KeyError, TypeError, ValueError) as exc:
         return False, {"problem_id": "HLTH-0001", "error": f"malformed predictions: {exc}", "verified": False}
     week_wis: dict[str, float] = {}
     coverage_90 = 0
