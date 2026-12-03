@@ -533,10 +533,15 @@ def extract_submission_inputs(path: pathlib.Path) -> tuple[str, str, str, list[s
     declared = str(nov.get("class") or ("unlabeled" if data.get("contribution_type") in sl.NOVELTY_REQUIRED_TYPES else "informational"))
     theorems: list[str] = []
     payload = data.get("payload") if isinstance(data.get("payload"), dict) else {}
-    if isinstance(payload.get("theorems"), list):
-        theorems.extend(str(t) for t in payload["theorems"] if isinstance(t, str))
+    formalization = payload.get("lean4_formalization")
+    key_theorems = formalization.get("key_theorems") if isinstance(formalization, dict) else None
+    for names in (payload.get("theorems"), key_theorems):
+        if isinstance(names, list):
+            theorems.extend(name.strip() for name in names if isinstance(name, str) and name.strip())
+
+    # Fall back to source scanning when the manifest does not name its targets.
     proof_rel = data.get("proof_file")
-    if isinstance(proof_rel, str) and proof_rel.endswith(".lean"):
+    if not theorems and isinstance(proof_rel, str) and proof_rel.endswith(".lean"):
         pfile = (path.parent / proof_rel)
         if pfile.is_file():
             txt = pfile.read_text(encoding="utf-8", errors="replace")
