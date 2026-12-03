@@ -1,5 +1,7 @@
 # Reproducible batch holdouts for label projection
 
+**2026-12-03 source-label follow-up:** [Complete source annotations](input_labels/README.md) demonstrates inconsistent null-label handling, adds a minimal processor guard, and publishes [task draft #46](https://github.com/openproblems-bio/task_label_projection/pull/46). Two native campaigns and independent confusion-count verification preserve valid splits and baseline scores. Earlier evidence below remains unchanged.
+
 **2026-12-02 control follow-up:** [Seeded random-label controls](random_control/README.md) adds opt-in reproducibility and a predeclared 32-draw conditional chance/scaling audit. Two complete native campaigns and independent verification preserve every fixed-method raw score.
 
 **2026-12-02 metric follow-up:** [Input-pair validity](metric_input_pairs/README.md) adds explicit identity/provenance checks, two completed native campaigns and independent reconstruction. Existing split evidence remains preserved.

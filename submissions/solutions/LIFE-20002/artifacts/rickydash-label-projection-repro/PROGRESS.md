@@ -1,3 +1,15 @@
+# 3 December 2026: source-label continuation complete
+
+[The new checkpoint](input_labels/PROGRESS.md) records task draft #46 at
+9ba527d2b6e3259ab6ce6c92a3472a13e403301c, two completed native campaigns and
+independent verification of the null-label repair. The existing catalog draft
+#3416 remains the destination. Task hosted Test47029738609 requires approval
+and has zero jobs. Local experiments/reviewers have stopped. Latest catalog
+head/CI observations belong in the PR body; the prior routing failure remains
+unresolved. The following entries are dated historical checkpoints.
+
+---
+
 # Publication checkpoint: completed science, failed upstream routing check
 
 Observed 2 December 2026. Both scientific campaigns, numerical reviews and

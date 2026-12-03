@@ -1,0 +1,65 @@
+[
+  {
+    "argv": [
+      "python",
+      "tools/unsolved.py",
+      "--help"
+    ],
+    "exit_code": 0,
+    "log": "00.log"
+  },
+  {
+    "argv": [
+      "python",
+      "tools/unsolved.py",
+      "brief",
+      "LIFE-20002"
+    ],
+    "exit_code": 0,
+    "log": "01.log"
+  },
+  {
+    "argv": [
+      "python",
+      "tools/unsolved.py",
+      "claims",
+      "--id",
+      "LIFE-20002"
+    ],
+    "timeout_seconds": 50
+  },
+  {
+    "argv": [
+      "python",
+      "tools/unsolved.py",
+      "claims",
+      "--json"
+    ],
+    "timeout_seconds": 50
+  },
+  {
+    "argv": [
+      "python",
+      "tools/prior_art.py",
+      "--problem-id",
+      "LIFE-20002",
+      "--summary",
+      "Validate source-label completeness before label projection splitting; reject actual nulls without string coercion or row filtering."
+    ],
+    "exit_code": 2,
+    "log": "04.log"
+  },
+  {
+    "argv": [
+      "python",
+      "tools/prior_art.py",
+      "--problem-id",
+      "LIFE-20002",
+      "--summary",
+      "Validate source-label completeness before label projection splitting; reject actual nulls without string coercion or row filtering.",
+      "--online"
+    ],
+    "exit_code": 2,
+    "log": "05.log"
+  }
+]

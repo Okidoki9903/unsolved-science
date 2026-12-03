@@ -1,0 +1,11 @@
+--- executed_reproduce.py
++++ reproduce.py
+@@ -354,7 +354,7 @@
+     save(results / "compatibility.json", {"canonical_split_bytes_equal": True,
+          "label_alias_split_bytes_equal": True, "alias_sha256": alias_hashes,
+          "prediction_and_score_sha256": equality, "invalid_input_outcomes": invalid_outcomes,
+-         "models_fit_on_invalid_inputs": False, "invalid_inputs_scored": False})
++         "models_fit_on_invalid_official_copies": False, "invalid_inputs_scored": False})
+ 
+     # Tests use generated canonical task resources, not hand-labelled dummy outputs.
+     for repo in repos.values():

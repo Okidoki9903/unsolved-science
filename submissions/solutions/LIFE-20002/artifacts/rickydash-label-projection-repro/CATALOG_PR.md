@@ -5,6 +5,48 @@
 - **Submission file:** `submissions/solutions/LIFE-20002/rickydash-label-projection-split-reproducibility.json`
 - **Models / engines used:** GPT-6 Astra Pro; existing Open Problems components executed with native Viash 0.9.7 and pinned Python dependencies.
 
+## 2026-12-03 follow-up: validate source labels before splitting
+
+The existing processor accepts actual missing source annotations. A native
+12-cell fixture writes five null training labels; default KNN emits a literal
+`nan` prediction while frequency controls omit nulls and predict A. This is a
+concrete inconsistency in the label vocabulary presented to benchmark methods.
+The official 600-cell resource itself has zero missing annotations.
+
+[Focused task draft #46](https://github.com/openproblems-bio/task_label_projection/pull/46)
+adds an explicit configured-column/null guard before split creation and writes,
+argument help, an eight-case CLI regression and changelog. Literal label strings,
+custom annotations, seed/batch logic and valid data remain unchanged. This is
+complementary to metric label-storage PR #42; invalid training annotations must
+be caught before fitting.
+
+The [protocol](https://github.com/RickyDash/unsolved-science/commit/1d8bf5bed22d008d89546780f3d2c63a53eec5fc)
+preceded full native confirmation and official-resource execution. Two campaigns
+each completed 38 component commands and 11 setup commands with every exit status
+expected, including original-code regression failure. Existing processor/LR/KNN
+tests and all eight new CLI cases passed. Four method/processor combinations
+yield 16 independently reconstructed raw metric values per campaign. Valid
+original/candidate splits, predictions and scores are byte-identical; one null
+inserted in either an official-source training or query row is rejected before
+outputs. Those invalid official copies are never fitted or scored.
+
+LR accuracy/micro F1 remains 0.47265625 (macro 0.3282285417758491,
+weighted 0.44867298807667827); KNN remains 0.38671875 (macro 0.21134251452066,
+weighted 0.3211704880993108). Every query cell, including the unseen progenitor
+cell, is retained. No score improvement or independent-study claim is made.
+Separate AI review verified 110 stable artifacts across fresh-source/resource
+runs in the same pinned environment, including 28 small result files and 59 source
+files. A wording-only report-key correction is documented with original reports,
+executed runner, exact diff and checksums; raw outputs/logs did not change.
+
+Evidence and reproduction are under
+`artifacts/rickydash-label-projection-repro/input_labels/README.md`.
+Task implementation commit: `9ba527d2b6e3259ab6ce6c92a3472a13e403301c`.
+Task hosted [Test 47029738609](https://github.com/openproblems-bio/task_label_projection/actions/runs/47029738609)
+is `action_required` with zero jobs; completed local native execution is separate.
+Docker/Nextflow and human peer review are not claimed. The catalog remains a
+manual-review spec_audit with its existing routing failure disclosed.
+
 ## Catalog CI routing failure requiring maintainer disposition
 
 On delivery head 7a8d9b0d, submission verification, artifact checks and the informational prior-art check passed. The new [System-1 workflow failed](https://github.com/Okidoki9903/unsolved-science/actions/runs/46867070181/job/143411131505) after routing LIFE-20002 to math_lean: "No .lean proof file found in submission directory."
