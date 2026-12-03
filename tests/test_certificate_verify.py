@@ -5,6 +5,7 @@ from __future__ import annotations
 import pathlib
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -30,6 +31,15 @@ class CertificateVerifyTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertFalse(signed)
         self.assertIn("mismatch", msg)
+
+    @patch.dict("os.environ", {"UNSOLVED_ED25519_PRIVATE_KEY": ""})
+    def test_expected_key_requires_a_signed_certificate(self) -> None:
+        signer = bc.Signer()
+        cert = signer.certificate({"handle": "alice", "problem_id": "CS-0001", "role": "milestone"})
+        ok, signed, msg = vc.verify_certificate(cert, expected_public_key_hex="a1" * 32)
+        self.assertFalse(ok, msg)
+        self.assertFalse(signed)
+        self.assertIn("unsigned certificate", msg)
 
     def test_committed_leaderboard_certificates_verify_cleanly(self) -> None:
         total, signed, errors = vc.verify_leaderboard_file(ROOT / "web" / "data" / "leaderboard.json")

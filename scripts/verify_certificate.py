@@ -5,9 +5,7 @@ Verifies:
   1. `payload_sha256` matches SHA-256 of canonical JSON of the certificate body.
   2. If `signature` is present (Ed25519), verifies the cryptographic signature against
      `public_key_ed25519` (or an explicitly supplied `--public-key` hex string).
-  3. If unsigned (`signature_scheme` starts with 'none'), reports content-hash validity
-     distinctly from cryptographic signing so unsigned hashes are never mistaken for
-     signed attestations.
+  3. Accepts a valid unsigned content hash only when no expected public key is set.
 """
 from __future__ import annotations
 
@@ -42,6 +40,8 @@ def verify_certificate(cert: dict[str, Any], expected_public_key_hex: str | None
 
     scheme = str(cert.get("signature_scheme") or "")
     if scheme.startswith("none") or not cert.get("signature"):
+        if expected_public_key_hex:
+            return False, False, "unsigned certificate cannot be verified against the expected public key"
         return True, False, "valid SHA-256 content hash (unsigned)"
 
     pub_hex = (expected_public_key_hex or str(cert.get("public_key_ed25519") or "")).strip()
@@ -89,7 +89,7 @@ def verify_leaderboard_file(path: pathlib.Path, expected_public_key_hex: str | N
 def main() -> int:
     ap = argparse.ArgumentParser(description="Verify Unsolved Science certificate hashes and Ed25519 signatures.")
     ap.add_argument("path", type=pathlib.Path, help="Path to leaderboard.json or a single certificate JSON file")
-    ap.add_argument("--public-key", default=None, help="Optional expected Ed25519 public key (hex)")
+    ap.add_argument("--public-key", default=None, help="Require Ed25519 signatures from this public key (hex)")
     args = ap.parse_args()
 
     raw = json.loads(args.path.read_text(encoding="utf-8"))
