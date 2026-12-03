@@ -29,7 +29,7 @@ import zipfile
 from pathlib import Path
 from typing import Any, Callable, Iterable
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 
 import doi_registry as dois  # noqa: E402
@@ -264,7 +264,8 @@ def related_identifier_from_reference(ref: str) -> dict[str, str] | None:
     arxiv = None
     for prefix in ("https://arxiv.org/abs/", "http://arxiv.org/abs/", "https://arxiv.org/pdf/", "http://arxiv.org/pdf/"):
         if lower.startswith(prefix):
-            arxiv = value[len(prefix):].removesuffix(".pdf").strip()
+            _, _, paper_id = urlsplit(value).path.split("/", 2)
+            arxiv = paper_id.removesuffix(".pdf").strip()
             break
     if arxiv is None:
         match = re.match(r"^(?:arXiv:)?((?:\d{4}\.\d{4,5})|(?:[a-z-]+(?:\.[A-Za-z-]+)?/\d{7}))(?:v\d+)?$", value, re.I)

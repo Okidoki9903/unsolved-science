@@ -358,6 +358,16 @@ class ReferenceParsingTests(unittest.TestCase):
         self.assertEqual(arxiv["scheme"], "arxiv")
         self.assertIn("gr-qc/0009013", arxiv["identifier"])
 
+    def test_arxiv_pdf_links_preserve_version_without_page_or_query(self) -> None:
+        for link, identifier in (
+            ("https://arxiv.org/pdf/1204.5247v2#page=14", "arXiv:1204.5247v2"),
+            ("https://arxiv.org/pdf/math/0109030v1.pdf?download=1#page=3", "arXiv:math/0109030v1"),
+        ):
+            with self.subTest(link=link):
+                related = zp.related_identifier_from_reference(link)
+                self.assertEqual(related["scheme"], "arxiv")
+                self.assertEqual(related["identifier"], identifier)
+
 
 if __name__ == "__main__":
     unittest.main()
