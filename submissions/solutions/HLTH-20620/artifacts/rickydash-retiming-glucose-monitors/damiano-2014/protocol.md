@@ -1,0 +1,17 @@
+# Agreement bounds from the Boston three-monitor study of 2014
+
+Use all 24 people and all three unordered device pairs per person in Supplemental Figures 1–24 of Damiano et al. Each person underwent one 48-hour experiment. The source reports readings from Navigator, Dexcom G4 Platinum and Medtronic Enlite, sampled at five-minute intervals. This is a separate study from the six-adult, twelve-visit Boston analysis. Participant overlap between studies has not been established. The devices used shared venous calibration measurements, and Medtronic postprocessed the Enlite measurements with the Veo/530G algorithm. [Primary paper](https://doi.org/10.1177/1932296814532203) · [Supplemental figures](https://journals.sagepub.com/action/downloadSupplement?doi=10.1177/1932296814532203&file=supplementfinal.pdf)
+
+## Reading-level comparison
+
+The previously specified test allows initial time differences of 120 seconds, with a 150-second sensitivity, and compares the observed assignment, a 15-minute reassignment, and unrestricted reassignment of the same observations. This requires device-specific record times and values at adequate precision. Overlapping symbols, connecting segments and plot legends cannot establish those assignments. A numerical result from this test requires an independent recovery of the readings.
+
+## Bound from the published figure legends
+
+The protocol for this separate question was written after examining example legends and before calculating any cohort result. Record each device's reported observation count, mean, standard deviation, minimum and maximum. Cross-check against a separate rendering of all 24 figures. Use figure numbers to identify experiments. Retain no readings from the venous reference as wearable observations.
+
+For each pair let m be the count in its shorter stream. In the primary comparison pair all m observations from that stream to distinct readings from the other stream. Both the chosen observations and their order may vary arbitrarily. Repeat retaining the ceiling of 95% and 90% of m, always an equal number in each stream. Average the 3 pairwise lower bounds within each person, then average all 24 people equally. Also report each device pair across people.
+
+Allow half a displayed unit on either side of every printed mean and range endpoint. Bound each selected sum both by its own range and by subtracting the possible discarded sum from the possible full sum. Further intersect the retained-mean interval with the Cauchy–Schwarz bound using the reported standard deviation plus half a unit. This is conservative under either convention for the variance divisor. Report the range-and-mean result separately and repeat the full calculation allowing a whole unit on either side of each printed value. Take the nonnegative separation between the two feasible mean intervals as the lower bound in mg/dL. The inequality applies to every pairing of that cardinality, even if both selections depend on glucose.
+
+Check the arithmetic independently and exhaustively test small finite streams and subsets. If directly recoverable, use the figure counts of readings matched to the venous reference to bound simultaneous reference-event coverage by elementary set-intersection bounds. Audit the sums against the primary article and report discrepancies explicitly. All estimates must distinguish a lower bound at a stated cardinality from an attained minimum, a same-clock disagreement, the percentage explained by retiming, clinical accuracy and a rule for clinical use.

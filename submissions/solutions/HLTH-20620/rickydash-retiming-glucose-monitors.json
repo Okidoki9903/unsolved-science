@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20620",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "In 44 CGMacros wearers, 95.96% of the arm–abdomen gap survived optimal within-day reassignment. In a separate 18-person arm–wrist study, 68.46% survived unrestricted within-person reassignment using the time-series labels and 55.63% using two other panels' labels. Six returning participants retained 65.42%. In a separate six-adult, three-commercial-monitor trial, five adults contributed nine visits with all comparisons at two minutes. The residual was 67.15% across 11,371 pair observations. All twelve visits contributed at 150 seconds, leaving 67.63%. Limiting each new match to 15 minutes left 99.64% on the two-minute support. The median horizon needed to attain the unrestricted minimum was 19.85 hours across the 27 complete-visit comparisons. In the independent Minnesota bilateral Libre Pro cohort, 13 adults supplied 54,176 pairs on 677 days. Unrestricted within-day reassignment retained 89.31% of the mean difference, and a 15-minute limit retained 99.9945%. In seven CHARM sweat-ring sessions from two people, 234 published clock-time pairs retained 99.21% of the mean gap with a 15-minute limit and 56.60% with unrestricted within-session retiming. Omitting one CGM value reported as 6 mg/dL gave 99.19% and 55.68%. In five Lausanne bilateral Libre Pro wearers, 4,496 time-matched pairs across 48 days had a mean absolute difference of 0.35986 mmol/L. Unrestricted within-day reassignment retained 74.20%. A 15-minute limit permitted only the original complete pairing on every eligible day. In Lausanne the median window needed to attain the unrestricted minimum was 8 h 45 min. A one-hour limit retained 89.45%. In 24 Boston experiments (2014), pairing every reading of the shorter stream left at least 8.09 mg/dL average disagreement. One source-selected participant supplied 1,088 two-minute pairs. A 15-minute limit retained 99.59% and unrestricted reassignment retained 62.79%.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "proof_file": "artifacts/rickydash-retiming-glucose-monitors/repro.json",
+  "reduction": {
+    "target": "Separate the sharp contribution of observation-preserving time reassignment from persistent disagreement between two concurrent CGM series.",
+    "argument": "Sorted pairing is the optimal one-to-one assignment under absolute loss by uncrossing. For a binary threshold the optimal mismatches equal the absolute difference in marginal positive counts. Apply the bounds independently per person and day, retain the first eligible day only for training a fixed offset, and evaluate the remaining days. An independent empirical-CDF calculation reproduces all primary metrics."
+  },
+  "references": [
+    "https://doi.org/10.13026/3z8q-x658",
+    "https://doi.org/10.1038/s41597-025-05851-7",
+    "https://doi.org/10.1093/clinchem/hvac192",
+    "https://doi.org/10.1177/19322968241267768",
+    "https://www.openhumans.org/api/public/datatype/2/datafiles/",
+    "https://www.openhumans.org/public-data-api/",
+    "https://nightscout.github.io/uploader/uploaders/",
+    "https://doi.org/10.3390/s26227297",
+    "https://www.mdpi.com/article/10.3390/s26227297/s1",
+    "https://doi.org/10.1038/s41467-026-74531-w",
+    "https://doi.org/10.2337/dc12-0070",
+    "https://doi.org/10.1177/19322968211018246",
+    "https://github.com/aptucker/glucose-predictor-dev/tree/bc8a3e3e3b17942b2f0cca175070608ddf9fa0e1/processed_data",
+    "https://doi.org/10.1038/s41467-026-75980-z",
+    "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-75980-z/MediaObjects/41467_2026_75980_MOESM7_ESM.xlsx",
+    "https://doi.org/10.1016/j.crmeth.2023.100545",
+    "https://doi.org/10.5281/zenodo.8028677",
+    "https://doi.org/10.1177/1932296814532203",
+    "https://journals.sagepub.com/action/downloadSupplement?doi=10.1177/1932296814532203&file=supplementfinal.pdf",
+    "https://sites.bu.edu/bionicpancreas/files/2014/07/G4__Enlite__Nav_comparison_Damiano_JDST_2014.pdf"
+  ],
+  "payload": {
+    "independent_three_commercial_human_cohort": {
+      "population": "Six adults, each wearing three commercial monitors in two separate 48-hour inpatient experiments. The study used common venous calibration measurements.",
+      "source_coordinates": "Two PDF engines recovered the same 19,010 time-grid and integer-glucose marks from the twelve supplementary figures. Each horizontal increment is approximately 12.95 seconds.",
+      "two_minute_complete_visits": 9,
+      "two_minute_complete_participants": 5,
+      "two_minute_complete_visit_pair_observations": 11371,
+      "two_minute_mean_absolute_mg_dl": 32.441392,
+      "two_minute_minimum_mean_mg_dl": 21.78562,
+      "two_minute_fraction_remaining": 0.67153778,
+      "two_minute_support_fifteen_minute_reassignment_fraction": 0.99640237,
+      "all_visits_150_second_support_fifteen_minute_reassignment_fraction": 0.99614383,
+      "median_critical_window_minutes_in_27_comparisons": 1191.151079,
+      "certified_finite_horizon_costs": 345,
+      "certified_critical_radii": 69,
+      "seconds_for_full_twelve_visit_sensitivity": 150,
+      "all_visits_fraction_remaining_at_150_seconds": 0.67634314,
+      "source": "artifacts/rickydash-retiming-glucose-monitors/damiano-2013/README.md"
+    },
+    "independent_public_record_check": {
+      "population": "Seven public Open Humans members provided numeric Nightscout entries. One had a short overlapping pair of explicitly different manufacturer-labelled streams. Physical sensor identity is unverified.",
+      "two_minute_pairs": 19,
+      "time_matched_mean_absolute_mg_dl": "240/19",
+      "minimum_mean_after_reassignment_mg_dl": "240/19",
+      "common_utc_days": 1,
+      "source": "artifacts/rickydash-retiming-glucose-monitors/openhumans/README.md"
+    },
+    "independent_bench_cohort": {
+      "population": "Eight sensors of one CGM system and one lot in two four-sensor groups, each tested on two consecutive days in a flow chamber. Four additional sensors form a separate supporting stage.",
+      "two_minute_pair_observations_by_run": [
+        762,
+        633,
+        762,
+        762
+      ],
+      "pairwise_cost_fraction_remaining_by_run": [
+        0.997292,
+        0.995908,
+        1.0,
+        1.0
+      ],
+      "common_four_sensor_quartets_by_run": [
+        127,
+        84,
+        127,
+        127
+      ],
+      "joint_cost_fraction_remaining_by_run": [
+        0.997292,
+        0.995301,
+        1.0,
+        1.0
+      ],
+      "source": "artifacts/rickydash-retiming-glucose-monitors/bench-7297/README.md"
+    },
+    "independent_arm_wrist_human_cohort": {
+      "population": "Eighteen people in round one, with six of the same people returning more than two months later. The wrist estimator was trained on earlier arm-monitor observations.",
+      "test_pairs_by_round": [
+        2871,
+        745
+      ],
+      "participant_weighted_fraction_remaining_time_series_labels": [
+        0.684627489,
+        0.654170375
+      ],
+      "first_round_fraction_using_scatter_and_error_panel_labels": 0.556335856,
+      "first_round_fraction_omitting_participant_with_disputed_labels": 0.536205052,
+      "source_label_conflict": "For one participant, exchanging the general and personalized wrist-model columns reconciles all 132 disputed glucose triples and all 264 disputed error values across panels.",
+      "source": "artifacts/rickydash-retiming-glucose-monitors/adaptive-74531/README.md"
+    },
+    "independent_minnesota_bilateral_human_cohort": {
+      "population": "13 adults with type 2 diabetes wearing blinded Libre Pro sensors on both arms",
+      "processed_native_readings": 149225,
+      "primary_days": 677,
+      "primary_pairs": 54176,
+      "original_mg_dl": 11.5626185,
+      "minimum_within_fifteen_minutes_mg_dl": 11.56197738,
+      "unrestricted_minimum_mg_dl": 10.3268867,
+      "fifteen_minute_fraction_remaining": 0.99994455,
+      "unrestricted_fraction_remaining": 0.89312699,
+      "days_permitting_a_different_15_minute_pairing": 112,
+      "days_strictly_improved_at_15_minutes": 9,
+      "eligible_range": "Source kept 65 < glucose < 250 mg/dL and filtered large changes. Left and right arm models are the same.",
+      "evidence": "artifacts/rickydash-retiming-glucose-monitors/tucker-bilateral/README.md"
+    },
+    "independent_charm_ring_human_sessions": {
+      "participants": 2,
+      "sessions": 7,
+      "pairs": 234,
+      "primary_weighting": "equal people, equal sessions per person, equal paired rows per session",
+      "comparator": "Individually calibrated CHARM sweat-derived glucose versus a commercial CGM on shared figure clock times. Healthy participant wore Dexcom Stelo.",
+      "original_mg_dl": 17.792792616,
+      "minimum_within_fifteen_minutes_mg_dl": 17.65190657,
+      "unrestricted_minimum_mg_dl": 10.070600756,
+      "fifteen_minute_fraction_remaining": 0.992081847,
+      "unrestricted_fraction_remaining": 0.565993263,
+      "sessions_with_alternative_15_minute_pairs": 2,
+      "least_radius_range_minutes": [
+        300,
+        590
+      ],
+      "sensitivity": "Fig. 5b cell R16 reports CGM at 6 mg/dL. Omitting its pair leaves 55.68% under unrestricted reassignment. For any replacement from 40 to 400 mg/dL the sharp range is 55.37% to 58.77%.",
+      "evidence": "artifacts/rickydash-retiming-glucose-monitors/charm-ring/README.md"
+    },
+    "independent_lausanne_bilateral_human_cohort": {
+      "population": "Five participants in the Swiss Multi-Sensor Study, each wearing blinded Abbott FreeStyle Libre Pro sensors on opposite arms.",
+      "n_bilateral_raw_readings": 11218,
+      "primary_days": 48,
+      "primary_pairs": 4496,
+      "primary_mmol_l": {
+        "observed": 0.35985932,
+        "at_15_minutes": 0.35985932,
+        "unrestricted": 0.26702686
+      },
+      "fraction_remaining": {
+        "at_15_minutes": 1.0,
+        "unrestricted": 0.74203124
+      },
+      "leave_one_person_out_unrestricted_fraction": [
+        0.70975384,
+        0.76803961
+      ],
+      "days_with_alternative_15_minute_pairing": 0,
+      "nonoverlapping_extra_filename_pairs": 2,
+      "evidence": "artifacts/rickydash-retiming-glucose-monitors/lausanne-multisensor/README.md",
+      "fraction_remaining_by_window_minutes": {
+        "15": 1.0,
+        "30": 0.96447092,
+        "60": 0.89452354,
+        "120": 0.84207332
+      },
+      "unrestricted_minimum_window_minutes_min_median_max": [
+        19,
+        525.0,
+        1174
+      ],
+      "first_alternative_window_minutes_range": [
+        19,
+        20
+      ],
+      "sixty_minute_windows_attaining_unrestricted": 1,
+      "window_certificate": "artifacts/rickydash-retiming-glucose-monitors/lausanne-multisensor/windows.md"
+    },
+    "boston_2014_cardinality_bounds": {
+      "participants": 24,
+      "three_device_experiments": 24,
+      "device_pairs_per_experiment": 3,
+      "maximum_cardinality_cohort_lower_mg_dl_22_visually_checked_and_two_zero_contributions": 8.09326496,
+      "maximum_cardinality_cohort_lower_mg_dl_all_24_printed_legends": 9.03586845,
+      "ninety_five_percent_cardinality_cohort_lower_mg_dl_all_24_printed_legends": 2.45576871,
+      "reference_events_all_three_devices": [
+        4486,
+        4490
+      ],
+      "scope": "Bounds over any pairing with the prescribed number of distinct readings. Direct retiming effects and their percentage remain unmeasured in the 24-person cohort.",
+      "source": "artifacts/rickydash-retiming-glucose-monitors/damiano-2014/README.md",
+      "representative_figure_8": {
+        "participants": 1,
+        "figure_readings": 1729,
+        "two_minute_pairs": 1088,
+        "original_mae_mg_dl": 21.439020982,
+        "fifteen_minute_mae_mg_dl": 21.351821416,
+        "unrestricted_mae_mg_dl": 13.462114068,
+        "relative_fifteen_minute": 0.99593267,
+        "relative_unrestricted": 0.627925784,
+        "sensitivity_150_seconds_pairs": 1728,
+        "scope": "One source-selected example in 24 participants. The initial pairing is sensitive to the clock grid.",
+        "source": "artifacts/rickydash-retiming-glucose-monitors/damiano-2014/example.md"
+      }
+    }
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Two PDF engines recovered all 1,729 in-window readings in the representative 2014 Boston experiment. On 1,088 time-matched pair observations, unrestricted assignment retained 62.79% of mean disagreement. The 24-person result uses rounded figure summaries and bounds a different estimand.",
+    "searched": [
+      "primary_source_papers",
+      "upstream_pull_requests",
+      "site_claims",
+      "site_verified",
+      "site_graveyard"
+    ]
+  },
+  "impact": {
+    "what": "Six human cohorts, a single-donor record and a bench study quantify how much disagreement between two glucose monitors survives reassignment of the same readings. A separate series of 24 48-hour experiments gives a lower bound under arbitrary subset selection and reassignment.",
+    "why_it_matters": "The bounds separate the role of time matching from differences in the observed glucose distributions.",
+    "honest_size": "brick",
+    "honest_size_reason": "The Lausanne clock analysis covers 48 bilateral days. The 24 experiments in the 2014 Boston study give a checked lower bound on disagreement when the shorter device stream is fully retained.",
+    "if_scaled": "Additional harmonized cohorts wearing independently calibrated monitors, with separately timestamped native streams, could separate device choice and common-time alignment from between-cohort differences.",
+    "limits": "Lausanne has five bilateral wearers. Minnesota filtered glucose. Other studies use common calibration, shared clocks, plots or disputed labels. The 2014 Boston bound uses rounded summaries and gives two panels zero credit. Biological lag, accuracy and an achieved Boston optimum remain unresolved."
+  }
+}
