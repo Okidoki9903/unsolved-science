@@ -23,6 +23,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
+from http.client import RemoteDisconnected
 from typing import Any, Iterable
 
 _TOOLS_DIR = str(pathlib.Path(__file__).resolve().parents[2] / "tools")
@@ -903,7 +904,7 @@ class GitHubClient:
             if self._is_rate_limit_response(exc.code, payload):
                 raise RateLimitBudgetExhausted(0, None) from exc
             raise GitHubError(exc.code, exc.reason, payload) from exc
-        except urllib.error.URLError as exc:
+        except (urllib.error.URLError, RemoteDisconnected) as exc:
             raise GitHubError(0, f"graphql request failed: {exc}") from exc
         if raw.get("errors"):
             raise GitHubError(200, f"graphql errors: {raw['errors'][:2]}")
