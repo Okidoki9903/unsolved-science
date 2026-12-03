@@ -1359,9 +1359,9 @@ def select_prs(
     """Return (prs, targeted).
 
     targeted=True for --pr / --sha / --targeted-only (workflow_run): inspect only those PRs.
-    commits/{sha}/pulls returns [] for fork PRs, so when `head`
-    (`owner:branch` from the workflow_run payload) is given, look the PR up
-    by head as well, keeping only PRs whose head is still `sha`.
+    commits/{sha}/pulls can return PRs that contain an older commit or miss
+    fork PRs. Keep only PRs whose head is still `sha`, and fall back to the
+    `owner:branch` lookup when `head` is given.
     If a head SHA has no open PR (or --targeted-only is set without --sha/--pr),
     return an empty list — NEVER fall back to a full sweep.
     Full sweeps use batched GraphQL pagination (50 PRs/page with files + checks)
@@ -1370,7 +1370,10 @@ def select_prs(
     if numbers:
         return [client.get_pr(n) for n in numbers], True
     if sha:
-        found = [pr for pr in client.prs_for_sha(sha) if pr.get("state") in (None, "open")]
+        found = [
+            pr for pr in client.prs_for_sha(sha)
+            if pr.get("state") in (None, "open") and (pr.get("head") or {}).get("sha") == sha
+        ]
         if not found and head:
             found = [
                 pr
