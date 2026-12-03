@@ -241,7 +241,8 @@ class BioCellGemmaVerifier(DomainVerifier):
                 logs=["No JSON submission found in submission directory."],
             )
 
-        payload = json.loads(json_files[0].read_text(encoding="utf-8"))
+        submission_path = json_files[0]
+        payload = json.loads(submission_path.read_text(encoding="utf-8"))
 
         # Pre-check: offline SMILES structural sanity gate for small-molecule submissions
         for field_name, smi in _extract_smiles_fields(payload):
@@ -271,7 +272,7 @@ class BioCellGemmaVerifier(DomainVerifier):
 
         # Mode C: CellGemma provenance card (`cell_response_prediction`) via tools/cell_response_check.py
         if payload.get("contribution_type") == "cell_response_prediction" or "cell_response" in payload:
-            return self._verify_cell_response_card(problem_id, payload, sub_path if sub_path.is_dir() else sub_path.parent)
+            return self._verify_cell_response_card(problem_id, payload, submission_path)
 
         return VerificationResult(
             problem_id=problem_id,
@@ -393,9 +394,9 @@ class BioCellGemmaVerifier(DomainVerifier):
         )
 
     def _verify_cell_response_card(
-        self, problem_id: str, payload: dict[str, Any], submission_dir: pathlib.Path
+        self, problem_id: str, payload: dict[str, Any], submission_path: pathlib.Path
     ) -> VerificationResult:
-        errors = crc.validate_cell_response_submission(payload, submission_dir)
+        errors, notes = crc.check_cell_response(submission_path, payload)
         if errors:
             return VerificationResult(
                 problem_id=problem_id,
@@ -417,8 +418,7 @@ class BioCellGemmaVerifier(DomainVerifier):
             record_threshold=1.0,
             higher_is_better=True,
             is_intermediate_or_modified=True,
-            logs=[
-                "CellGemma provenance & Stage-1 DEG tokens validated.",
+            logs=notes + [
                 "Golden Rule: computational prediction alone cannot mark a wet-lab problem Solved without held-out benchmark improvement or lab confirmation.",
             ],
         )
