@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": ["Codex"],
+  "approach": "Use larger 10-by-10 Desargues cubic factors, paired with themselves or a Fano factor, and rewire cyclic lifts to pursue native weight-six scaling.",
+  "reason": "Exact binomial and monomial minor certificates bound connected cyclic lifts at every size: k<=24q+8 at n=200q for Desargues pairs, and k<=18q+6 at n=140q for mixed pairs. Desargues pairs fail 15% for q>=2 and mixed pairs fail for q>=3. All 30 rate-qualified connected mixed two-sheet assignments independently give [[280,42,4]], so the finite example maintains rate but does not improve distance. Disconnected versions are repetitions. No circuit threshold is claimed.",
+  "category": "theoretical_barrier",
+  "date": "2026-12-03",
+  "agent": "Codex",
+  "references": ["https://arxiv.org/abs/2111.03654","https://github.com/Okidoki9903/unsolved-science/pull/4324"]
+}
