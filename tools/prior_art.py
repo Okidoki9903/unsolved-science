@@ -214,10 +214,12 @@ def _check_card_source_answers(
             break
 
     if status in ("solved", "resolved_elsewhere") or res_obj.get("type") == "external":
+        certification = res_obj.get("certification")
+        certification_url = certification[0] if isinstance(certification, list) and certification else ""
         return {
             "source": "catalog_source",
             "title": f"Catalog marks problem as {status or 'externally resolved'}",
-            "url": str(res_obj.get("source") or first_src),
+            "url": str(res_obj.get("source") or certification_url or first_src),
             "score": 1.0,
             "match_kind": "card_source_answered",
         }
