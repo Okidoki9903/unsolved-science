@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "title": "Four-round eight- versus ten-layer CSS memory and idle-padding control",
+  "entrypoint": {
+    "script": "replay.py",
+    "command": "python replay.py --rerun",
+    "expected_runtime_minutes": 6
+  },
+  "environment": {
+    "python": "3.12",
+    "requirements": "requirements-replay.txt",
+    "hardware": "CPU only (x86_64 Linux tested)"
+  },
+  "random_seed": 189340000,
+  "deterministic_notes": "Seed base in compare.py. Each depth, size, basis and bank has a different seed. Resetting Stim to the recorded version, CPU build and shot count is required for exact equality. python replay.py alone audits frozen data without download or decoding. The full run fetches only the pinned public inputs listed in baseline_sha256.txt.",
+  "datasets": [
+    {
+      "name": "Pinned public five-block CSS family and baseline circuit",
+      "url": "https://raw.githubusercontent.com/SkyMason/unsolved-science/63ffaf424ca4fdbfcdb5680f5541c23dd08b09fa/submissions/solutions/PHYS-0001/artifacts/skymason-three-opposite-sector-detectors/source/family.py",
+      "sha256": "255ac6fe042d35a3ac57c185a151a9653274227380e2d4cb25f9c821a0627fdd",
+      "version": "63ffaf424ca4fdbfcdb5680f5541c23dd08b09fa",
+      "license": "MIT (baseline repository)"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "b3e46dd61d87df207539bc25d9f75c04d4df60e9b4a2129b2ac9b9c7f2115de4"
+    },
+    {
+      "path": "T5-gf2-verifier.json",
+      "sha256": "eb95327533c877b558e756f95710a25a727d1cfd342f6432a4e70a8d00de3bbf"
+    },
+    {
+      "path": "T6-gf2-verifier.json",
+      "sha256": "fdaec920e65ecf9af3f90d6ed44ca5ef129ea27532f13276e1dc6a0ed416c928"
+    },
+    {
+      "path": "baseline_sha256.txt",
+      "sha256": "4cd99ac148784984033599dd440c652b4a613ba3177edfa97123f9cd9534a0d5"
+    },
+    {
+      "path": "cell_5X_10_0_160.json",
+      "sha256": "5300002dd1165ddd52b237d466ae0f1f97f9499f302511d926d40a972f1eb2ee"
+    },
+    {
+      "path": "cell_5X_10_1_160.json",
+      "sha256": "202ddfe849aa6f223456f5d28d62bfb5b9c39ff7b86341e0b45cca99fc73411c"
+    },
+    {
+      "path": "cell_5X_12_0_160.json",
+      "sha256": "854e7f36703c8192da7ed95720658a419d7ad28fbab99626c9774c2e3bfd2be6"
+    },
+    {
+      "path": "cell_5X_12_1_160.json",
+      "sha256": "940ecad74615cd0598508b47d539a9a2a6e9589038187758fcd72008d1541a84"
+    },
+    {
+      "path": "cell_5X_8_0_160.json",
+      "sha256": "36be0ac8d7d92846ce211a0b34df6d83780809ba4d53fcb958660b96e1f27f29"
+    },
+    {
+      "path": "cell_5X_8_1_160.json",
+      "sha256": "97b0f1cfca077f7d91cf1daf5b3c63bf5b6cfdd55c1bc668aa675ebadb58b044"
+    },
+    {
+      "path": "cell_5Z_10_0_160.json",
+      "sha256": "f97e2331cfaf7cc6d4fdd74f089dd709a70d00cddb048662b241db51121c3458"
+    },
+    {
+      "path": "cell_5Z_10_1_160.json",
+      "sha256": "2b32d12c3f28e5f72d8409c1ed5f41a997691946225ae1f0d12e24be6d56aa72"
+    },
+    {
+      "path": "cell_5Z_12_0_160.json",
+      "sha256": "c451e06493e965dcfc7350d98c77fc5d6ed17a8ffb1cec41532985838da56b16"
+    },
+    {
+      "path": "cell_5Z_12_1_160.json",
+      "sha256": "e8de1aa94b425e0d684dce6d5340a026b25a8139bdf26312be75a32b922f1b91"
+    },
+    {
+      "path": "cell_5Z_8_0_160.json",
+      "sha256": "81734cea03494fb07568ab3f9c968139118211e4e7c76b89b18c80ef04ca65be"
+    },
+    {
+      "path": "cell_5Z_8_1_160.json",
+      "sha256": "4852a86ebdcb742208411e117ff851ff233926924b6068e594c70e1e34d1dea2"
+    },
+    {
+      "path": "cell_6X_10_0_160.json",
+      "sha256": "ce1d1a299ff7592619b06acc3d4bdb02aeeecbe9ac99a2b1219c35e6a71eee8c"
+    },
+    {
+      "path": "cell_6X_10_1_160.json",
+      "sha256": "52eac34f13e91c1893eaa5271d4dd663f34617e635f7e7e87f158ef9b15682a4"
+    },
+    {
+      "path": "cell_6X_8_0_160.json",
+      "sha256": "29a549526f24c1a1f77f6e9b0cd0812f83137aa4d919cdbad09aaeee44df9b65"
+    },
+    {
+      "path": "cell_6X_8_1_160.json",
+      "sha256": "439458da331eda06e57bc15e64036fae520325aa003de8464bdeb495e1c09951"
+    },
+    {
+      "path": "cell_6Z_10_0_160.json",
+      "sha256": "c5b611720e8daf37c1e67739fa3ff7175ce79fc1cd3175ea09e5525cec09a3ea"
+    },
+    {
+      "path": "cell_6Z_10_1_160.json",
+      "sha256": "bb62212a9f2abcc115aed5a8cea0c1a6839cce85507266a4cb7c828319be4c0c"
+    },
+    {
+      "path": "cell_6Z_8_0_160.json",
+      "sha256": "1341a80bc92092bbae615873f0b3feee71773a23781f2d1b11c5415016f7308c"
+    },
+    {
+      "path": "cell_6Z_8_1_160.json",
+      "sha256": "0cac41b2e800c9a7f17bd9f20ae4733424389eb2500a471a80d35930e47885c2"
+    },
+    {
+      "path": "compare.py",
+      "sha256": "85f78415c4dfe07baacbf5071e74ec23d8c159f1ea46e1cc90d1fadcf44a88cf"
+    },
+    {
+      "path": "comparison-summary.txt",
+      "sha256": "af0b78c69eb426c7e6eaba3de11b1905dd0714ef42a0a34eefbc340b4f89adfc"
+    },
+    {
+      "path": "fetch_baseline.sh",
+      "sha256": "4c5b319d1e8b1e4c4b10b8beac4260a12dfe5def1f04cb25f5ea8d668a5d9298"
+    },
+    {
+      "path": "frozen-audit.json",
+      "sha256": "c1d98cc3734b2fb8acac543164525afe38f3bd1f02f405b31d33657dd2c0331a"
+    },
+    {
+      "path": "padded-control.txt",
+      "sha256": "5d0191cccba50171e367ac8e53ad4938517d4b8efcbc689b888e5428bd6a7332"
+    },
+    {
+      "path": "prepare_short.py",
+      "sha256": "3f874736ed1d27345754fa5e557bdf6be2b87a7d4f45965265f209687e3c13a0"
+    },
+    {
+      "path": "replay.py",
+      "sha256": "f6108738f2701edce1e1c5adb37da40cb4e7b023df4d8eb28f3d39cb6b39126d"
+    },
+    {
+      "path": "requirements-replay.txt",
+      "sha256": "57f1457eee4f9ebcfc2d20ab6980dd749318dd507e751dad19e52705d6b579e2"
+    },
+    {
+      "path": "setup_pad.py",
+      "sha256": "fc6acadb149ef214ff0c95caf9dcd7ca5b3db013e3000ffc6aa89be31fc4945c"
+    },
+    {
+      "path": "summarize_compare.py",
+      "sha256": "b27339132e6a43e6a6967efb9da3dcd0b7403e0cae9c9cdf90d15e9d14e75915"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "eight_layer_three_detector_failures",
+      "value": 67,
+      "tolerance": 0,
+      "output_file": "frozen-audit.json"
+    },
+    {
+      "metric": "ten_layer_three_detector_failures",
+      "value": 201,
+      "tolerance": 0,
+      "output_file": "frozen-audit.json"
+    },
+    {
+      "metric": "eight_layer_marginal_failures",
+      "value": 140,
+      "tolerance": 0,
+      "output_file": "frozen-audit.json"
+    },
+    {
+      "metric": "ten_layer_marginal_failures",
+      "value": 414,
+      "tolerance": 0,
+      "output_file": "frozen-audit.json"
+    },
+    {
+      "metric": "padded_one_flag_three_detector_failures",
+      "value": 105,
+      "tolerance": 0,
+      "output_file": "frozen-audit.json"
+    }
+  ]
+}
