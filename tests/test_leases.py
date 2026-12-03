@@ -424,6 +424,39 @@ class MergedSolutionDetectionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(L.merged_solution_ids(pathlib.Path(tmp)), set())
 
+    def test_partial_claims_do_not_count_as_merged_solutions(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            solutions = root / "submissions" / "solutions"
+            overrides = []
+            for pid, novelty in [
+                ("ARXM-30144", "special_case"),
+                ("ARXC-30079", "assumed_core_step"),
+                ("CS-0001", "special_case"),
+            ]:
+                folder = solutions / pid
+                folder.mkdir(parents=True)
+                path = folder / "alice-partial.json"
+                path.write_text(json.dumps({
+                    "contribution_type": "solution",
+                    "problem_id": pid,
+                    "novelty": {"class": "new_result"},
+                }))
+                overrides.append({"submission_path": path.relative_to(root).as_posix(), "class": novelty})
+            (solutions / "CS-0001" / "bob-full.json").write_text(json.dumps({
+                "contribution_type": "solution",
+                "problem_id": "CS-0001",
+            }))
+            overlay = root / "submissions" / "triage" / "novelty_overrides.json"
+            overlay.parent.mkdir()
+            overlay.write_text(json.dumps({"overrides": overrides}))
+
+            solved = L.merged_solution_ids(root)
+            self.assertEqual(solved, {"CS-0001"})
+            self.assertEqual(L.evaluate_claim("ARXC-30079", solved_ids=solved, now=NOW).action, "claim")
+            lease = issue("ARXM-30144")
+            self.assertEqual(L.expired_or_solved_leases([lease], now=NOW, solved_ids=solved), [])
+
 
 class IssueFromRawTests(unittest.TestCase):
     def test_skips_pull_requests_and_unparseable_issues(self) -> None:
