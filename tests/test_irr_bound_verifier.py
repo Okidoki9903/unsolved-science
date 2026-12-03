@@ -9,6 +9,7 @@ import pathlib
 import random
 import subprocess
 import sys
+import tempfile
 import unittest
 from fractions import Fraction as Q
 from unittest.mock import patch
@@ -81,8 +82,23 @@ class IrrBoundTests(unittest.TestCase):
             capture_output=True, text=True,
         )
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
-        self.assertIn("Generic verifier soc-20781-irr-bound for SOC-20781:", out.stdout)
-        self.assertIn('"mean_product_bound": "verified"', out.stdout)
+        report = json.loads(out.stdout)
+        self.assertEqual(report["problem_id"], "SOC-20781")
+        self.assertEqual(report["mean_product_bound"], "verified")
+
+    def test_cli_does_not_verify_another_problem(self) -> None:
+        data = json.loads((VDIR / "example_five_equal_roots.json").read_text())
+        data["verifier"] = "soc-20781-irr-bound"
+        with tempfile.TemporaryDirectory() as tmp:
+            example = pathlib.Path(tmp) / "cashflows.json"
+            example.write_text(json.dumps(data))
+            out = subprocess.run(
+                [sys.executable, str(ROOT / "tools" / "unsolved.py"), "verify", "SOC-20782",
+                 str(example)],
+                capture_output=True, text=True,
+            )
+        self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+        self.assertIn("No local verifier registered yet for SOC-20782", out.stderr)
 
     def test_refinement_excludes_left_endpoint(self) -> None:
         # The interval (1, 3] contains 3/2. The root at 1 belongs to the preceding interval.

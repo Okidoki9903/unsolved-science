@@ -14,8 +14,7 @@ python tools/unsolved.py verify SOC-20781 verifiers/soc-20781-irr-bound/example_
 ## Payload
 
 ```json
-{"verifier": "soc-20781-irr-bound",
- "cashflows": ["-1", "5", "-10", "10", "-5", "1"],
+{"cashflows": ["-1", "5", "-10", "10", "-5", "1"],
  "blocks": [{"length": 2, "rate": "5"}, {"length": 2, "rate": "1"}, {"length": 2, "rate": "1/5"}],
  "claimed_positive_roots": 5}
 ```

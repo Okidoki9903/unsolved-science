@@ -76,12 +76,16 @@ VERIFIER_MAP = {
     "HLTH-0001": ROOT / "verifiers" / "hlth-0001-nowcasting" / "verify.py",
 }
 
+# Instance checks for theorem problems, available through the local verify command.
+LOCAL_INSTANCE_VERIFIERS = {
+    "SOC-20781": ROOT / "verifiers" / "soc-20781-irr-bound" / "verify.py",
+}
+
 # Problem-independent verifiers, selected by the payload's "verifier" field (any problem id).
 # quantum-moonlab: deterministic quantum circuit / state / fidelity / stabilizer / QEC syndrome claims;
 # the Moonlab simulator (https://github.com/tsotchke/moonlab) is an optional accelerator, never required.
 GENERIC_VERIFIERS = {
     "quantum-moonlab": ROOT / "verifiers" / "quantum-moonlab" / "verify.py",
-    "soc-20781-irr-bound": ROOT / "verifiers" / "soc-20781-irr-bound" / "verify.py",
 }
 
 
@@ -305,9 +309,9 @@ def cmd_verify(args: argparse.Namespace) -> int:
     if generic:
         print(f"Generic verifier {generic.parent.name} for {pid}: {args.submission}")
         return subprocess.run([sys.executable, str(generic), args.submission], check=False).returncode
-    if sci_check.is_artifact(sub_path.name) or (pid not in VERIFIER_MAP and sci_check.kind_of(sub_path) == "chem"):
+    vscript = VERIFIER_MAP.get(pid) or LOCAL_INSTANCE_VERIFIERS.get(pid)
+    if sci_check.is_artifact(sub_path.name) or (vscript is None and sci_check.kind_of(sub_path) == "chem"):
         return cmd_verify_sci(pid, args.submission)
-    vscript = VERIFIER_MAP.get(pid)
     if not vscript or not vscript.exists():
         print(f"No local verifier registered yet for {pid}. You can contribute one via PR, or submit a Lean 4 proof "
               f"(python tools/unsolved.py verify {pid} ./Proof.lean; see: python tools/unsolved.py lean-libs {pid}).", file=sys.stderr)
