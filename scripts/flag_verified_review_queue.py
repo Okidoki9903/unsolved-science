@@ -27,13 +27,13 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_community as bc  # noqa: E402
+from lean_check import theorem_declaration_names  # noqa: E402
 
 DEFAULT_OUT = ROOT / "audits" / "2026-11-30-verified-review-queue.json"
 DEFAULT_MIN_LEAN_LINES = 80
 BROAD_CLAIM_MAX_LINES = 120
 BROAD_CLAIM_MAX_THMS = 5
 
-THEOREM_DECL_RE = re.compile(r"(?m)^\s*(?:private\s+|protected\s+)?(?:theorem|lemma)\s+([A-Za-z0-9_'.]+)")
 BROAD_CLAIM_RE = re.compile(
     r"\b(?:answers?|disproves?|refutes?|classif(?:y|ies)|resolves?|solves?|"
     r"necessary\s+and\s+sufficient|full\s+uncertainty\s+region|complete\s+classification|"
@@ -49,9 +49,7 @@ KNOWN_KEYWORD_RE = re.compile(
 def inspect_lean_file(path: pathlib.Path) -> tuple[int, list[str]]:
     """Return (line_count, theorem_names) for a Lean 4 file."""
     text = path.read_text(encoding="utf-8", errors="replace")
-    lines = len(text.splitlines())
-    theorems = THEOREM_DECL_RE.findall(text)
-    return lines, theorems
+    return len(text.splitlines()), theorem_declaration_names(text)
 
 
 def evaluate_entry(
