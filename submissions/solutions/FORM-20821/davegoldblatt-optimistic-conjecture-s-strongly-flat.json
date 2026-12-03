@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20821",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Open: over commutative R with pd of R_S at most 1, is a flat module with projective localization and projective quotients F/sF always S-strongly flat?",
+  "spec_issue": {
+    "loophole": "The catalog entry gives no mathematical statement. The survey's Problem 11.4 (PDF p.14) is a specific open conjecture, the Optimistic Conjecture credited to Positselski and Slavik [76], and the survey does not prove it.",
+    "proposed_fix": "Following Problem 11.4, let R be a commutative ring and S a multiplicative subset such that the localization R_S has projective dimension at most 1 as an R-module. Let F be a flat R-module with F_S projective over R_S and F/sF projective over R/sR for every s in S. Decide whether F must be S-strongly flat. Success is a proof for all such F, or one explicit triple (R, S, F) meeting all three hypotheses with F not S-strongly flat. An argument valid only for countably presented F is insufficient: the source's motivation says the hard step is descending to countably presented modules, where the countable case already applies. Checking F/sF for one chosen s rather than every s in S also fails the hypothesis."
+  },
+  "artifact_file": "artifacts/davegoldblatt-optimistic-conjecture-s-strongly-flat/source_check.py",
+  "references": [
+    "https://doi.org/10.36347/sjpms.2026.v13i10.002",
+    "https://saspublishers.com/article/25195/download/"
+  ]
+}
