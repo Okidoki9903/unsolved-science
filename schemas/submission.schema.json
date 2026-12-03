@@ -74,7 +74,7 @@
               "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
             }
           },
-          "description": "SHA-256 checksums of every model weight shard and decoder file used."
+          "description": "SHA-256 checksums of model weight shards, tokenizer and configuration files, and decoder files."
         },
         "decoder_name": {"type": "string", "minLength": 1, "maxLength": 60, "description": "Stage 2 ExpressionDecoder name (e.g. tahoe, k562, norman, parse) or 'none' for Stage 1 only."},
         "decoder_rationale": {"type": "string", "minLength": 15, "maxLength": 1000, "description": "Why this decoder matches the assay, cell context, and normalization (decoders do not transfer across assays)."},

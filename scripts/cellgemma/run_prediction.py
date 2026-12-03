@@ -27,10 +27,17 @@ REQUIRED_WEIGHT_SHARDS = (
     "model-00002-of-00003.safetensors",
     "model-00003-of-00003.safetensors",
 )
+REQUIRED_STAGE1_CONFIG_FILES = (
+    "config.json",
+    "generation_config.json",
+    "model.safetensors.index.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+)
 
 
 def compute_weight_hashes(weights_dir: pathlib.Path, decoder: str) -> list[dict[str, str]]:
-    """Compute SHA-256 hashes for base weight shards and the chosen decoder."""
+    """Compute SHA-256 hashes for Stage 1 model files and the chosen decoder."""
     if not weights_dir.is_dir():
         raise FileNotFoundError(
             f"Weights directory not found: {weights_dir}\n"
@@ -40,7 +47,7 @@ def compute_weight_hashes(weights_dir: pathlib.Path, decoder: str) -> list[dict[
         )
     entries: list[dict[str, str]] = []
     missing: list[str] = []
-    targets = list(REQUIRED_WEIGHT_SHARDS)
+    targets = [*REQUIRED_WEIGHT_SHARDS, *REQUIRED_STAGE1_CONFIG_FILES]
     if decoder and decoder.lower() != "none":
         targets.append(f"decoders/{decoder}/model.safetensors")
         targets.append(f"decoders/{decoder}/mean_delta_global.json")
@@ -140,7 +147,7 @@ def run_local_inference(
 
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--hash-weights", type=pathlib.Path, default=None, help="Print SHA-256 JSON for weights in DIR and exit")
+    ap.add_argument("--hash-weights", type=pathlib.Path, default=None, help="Print SHA-256 JSON for model files in DIR and exit")
     ap.add_argument("--weights-dir", type=pathlib.Path, default=None, help="Local directory containing downloaded google/cellgemma-e4b")
     ap.add_argument("--model-id", default=pu.OFFICIAL_MODEL_ID)
     ap.add_argument("--revision", default=pu.OFFICIAL_REVISION)

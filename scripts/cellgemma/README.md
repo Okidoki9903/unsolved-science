@@ -44,11 +44,15 @@ Official decoders shipped under `decoders/` at this revision:
 `dong`, `emeraldbay`, `hepg2`, `jurkat`, `k562`, `l1000`, `norman`, `parse`, `rpe1`, `sciplex`, `tahoe`, `tisch`, `vcc`.
 Pick the decoder matching your assay and normalization — **decoders do not transfer across assays with different normalization or sequencing technology**.
 
-### 3. Compute SHA-256 of weight and decoder files
+### 3. Compute SHA-256 of model and decoder files
 
 ```bash
 python scripts/cellgemma/run_prediction.py --hash-weights ./cellgemma-weights --decoder tahoe
 ```
+
+The checksums include the weight shards, shard index, tokenizer files, and
+model and generation configurations. Compare them with the run record's
+`weights` entries before reproducing Stage 1.
 
 ### 4. Assemble prompt & run prediction (reproducible seed required)
 
