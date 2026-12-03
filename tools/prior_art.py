@@ -553,10 +553,8 @@ def _changed_submissions(base_ref: str) -> list[pathlib.Path]:
         cwd=ROOT,
         capture_output=True,
         text=True,
-        check=False,
+        check=True,
     )
-    if res.returncode != 0:
-        return []
     out: list[pathlib.Path] = []
     for line in res.stdout.splitlines():
         p = ROOT / line.strip()
@@ -577,7 +575,10 @@ def main(argv: list[str] | None = None) -> int:
 
     targets = [pathlib.Path(f) for f in args.files]
     if args.changed:
-        targets.extend(_changed_submissions(args.changed))
+        try:
+            targets.extend(_changed_submissions(args.changed))
+        except subprocess.CalledProcessError as exc:
+            ap.error(f"cannot list changed submissions from {args.changed!r}: {exc.stderr.strip()}")
 
     idx = load_local_index(args.index)
     reports: list[dict[str, Any]] = []
