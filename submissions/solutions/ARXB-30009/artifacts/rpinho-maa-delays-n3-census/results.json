@@ -1,0 +1,162 @@
+{
+ "validation_against_paper_examples": {
+  "Example 2": {
+   "maa": 1,
+   "min_delays": 1,
+   "working_edge_sets": 4,
+   "edges": 4
+  },
+  "Example 3": {
+   "maa": 1,
+   "min_delays": 1,
+   "working_edge_sets": 4,
+   "edges": 8
+  },
+  "Example 4": {
+   "maa": 1,
+   "min_delays": 1,
+   "working_edge_sets": 3,
+   "edges": 9
+  },
+  "Example 5": {
+   "maa": 1,
+   "min_delays": 1,
+   "working_edge_sets": 1,
+   "edges": 9
+  },
+  "Example 6": {
+   "maa": 2,
+   "min_delays": 2,
+   "working_edge_sets": 19,
+   "edges": 9
+  },
+  "Example 10, N=3 (star)": {
+   "maa": 1,
+   "min_delays": 2,
+   "working_edge_sets": 6,
+   "edges": 9
+  },
+  "two_variable_networks_with_MAA": 4
+ },
+ "three_variable_networks_total": 16777216,
+ "three_variable_networks_with_MAA": 817092,
+ "by_number_of_MAAs": {
+  "1": 816192,
+  "2": 900
+ },
+ "min_delays_distribution": {
+  "1": 813108,
+  "2": 3984,
+  "3": 0
+ },
+ "min_delays_by_number_of_MAAs": {
+  "1": {
+   "1": 812592,
+   "2": 3600,
+   "3": 0
+  },
+  "2": {
+   "1": 516,
+   "2": 384,
+   "3": 0
+  }
+ },
+ "max_min_delays_N3": 2,
+ "symmetry": "48 = 3! variable permutations x 2^3 parity changes",
+ "classes_with_MAA": 17363,
+ "classes_by_min_delays": {
+  "1": 17275,
+  "2": 88,
+  "3": 0
+ },
+ "classes_needing_2_delays_with_a_single_MAA": 79,
+ "example_truth_tables_needing_2_delays": {
+  "format": "f_i(x) for x = 0..7, bit k of x = variable k",
+  "single_MAA": [
+   [
+    "01111100",
+    "01100010",
+    "01001000"
+   ],
+   [
+    "01111110",
+    "01100010",
+    "01001000"
+   ],
+   [
+    "01110100",
+    "01101010",
+    "01001000"
+   ],
+   [
+    "01111100",
+    "01101010",
+    "01001000"
+   ],
+   [
+    "01110110",
+    "01101010",
+    "01001000"
+   ]
+  ]
+ },
+ "unreachability_single_MAA_networks": {
+  "d=2,m=0": {
+   "networks": 153144,
+   "need_1_delay": 149760,
+   "need_2_delays": 3384,
+   "single_delays_failed": 726408,
+   "single_delays_blocked_by_unreachability": 255528,
+   "networks_with_a_blocked_single_delay": 153144,
+   "need_2_and_some_single_delay_blocked": 3384
+  },
+  "d=2,m=1": {
+   "networks": 137184,
+   "need_1_delay": 137184,
+   "need_2_delays": 0,
+   "single_delays_failed": 584064,
+   "single_delays_blocked_by_unreachability": 195264,
+   "networks_with_a_blocked_single_delay": 106008,
+   "need_2_and_some_single_delay_blocked": 0
+  },
+  "d=3,m=1": {
+   "networks": 523120,
+   "need_1_delay": 523120,
+   "need_2_delays": 0,
+   "single_delays_failed": 1870920,
+   "single_delays_blocked_by_unreachability": 44400,
+   "networks_with_a_blocked_single_delay": 40776,
+   "need_2_and_some_single_delay_blocked": 0
+  },
+  "d=3,m=2": {
+   "networks": 2744,
+   "need_1_delay": 2528,
+   "need_2_delays": 216,
+   "single_delays_failed": 8952,
+   "single_delays_blocked_by_unreachability": 0,
+   "networks_with_a_blocked_single_delay": 0,
+   "need_2_and_some_single_delay_blocked": 0
+  }
+ },
+ "example_m0_self_edge_blocked": {
+  "truth_tables": [
+   "01111100",
+   "01100010",
+   "01001000"
+  ],
+  "A": "(A & ~B) | (B & ~C) | (C & ~B)",
+  "B": "(B & ~A) | (A & ~B & ~C)",
+  "C": "(A & ~B & ~C) | (C & ~A & ~B)",
+  "MAA_states_ABC": [
+   "100",
+   "110",
+   "101"
+  ],
+  "trap_space": "000",
+  "m": 0,
+  "d": 2,
+  "min_delays": 2,
+  "note": "Delay on the self-edge A->A: memory states with delay = 0 over the MAA reach 000, but A is constant (1) on the MAA, so the delay node never holds 0 there and these states are unreachable. Every single delay fails; 2 delays clear it."
+ },
+ "runtime_seconds": 15.6
+}

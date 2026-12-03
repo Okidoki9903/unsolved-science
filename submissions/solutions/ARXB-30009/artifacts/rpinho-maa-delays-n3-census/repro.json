@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30009",
+  "title": "Exhaustive census of motif-avoidant attractors in all 3-variable asynchronous Boolean networks and the minimum number of edge delays that removes them",
+  "entrypoint": {
+    "script": "maa_delays_n3.py",
+    "command": "python maa_delays_n3.py",
+    "expected_runtime_minutes": 1
+  },
+  "environment": {
+    "python": "3.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU, under 1 GB RAM (numba, multithreaded)"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "No randomness in maa_delays_n3.py: it enumerates all 2^24 three-variable networks, finds attractors (terminal SCCs of the asynchronous STG) and trap closures, flags motif-avoidant attractors, and for each finds the fewest linear edge extensions that leave no MAA. It asserts the paper's Examples 2-6 and 10 first, then runs the Appendix A.3 unreachability analysis on every single-MAA network. maa_n4_unreachability.py (about 1 minute) samples 4,000,000 four-variable networks from fixed splitmix64 seeds and re-checks one example with an independent plain-Python brute force. The dataset entry is the source paper (CC BY 4.0); no data is read.",
+  "datasets": [
+    {
+      "name": "Pastva, Park, Huvar, Rozum, Albert (2024), An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks? arXiv:2410.03976v1 (PDF)",
+      "url": "https://arxiv.org/pdf/2410.03976v1",
+      "sha256": "5347c0f12a354b14c4148d281624ca0677faac34ded9fb2455142e4d07ddc611",
+      "version": "v1",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "maa_delays_n3.py",
+      "sha256": "5471e88593b02df89083508494aabe8d831cb785b0e2bbd75dbc090243a0bb8a"
+    },
+    {
+      "path": "maa_n4_unreachability.py",
+      "sha256": "d57309fa7dd67cce5c3dd46bc2891a2e1b2d2082f06f140f480276efa8ceebc8"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "b61b616fdd73f7346c1082e0ef133ae71ada526d4677d088af9b4a959bf2d6e0"
+    },
+    {
+      "path": "results.json",
+      "sha256": "5bca4826e982a8d18e17c943582864f3a75f7998a312a95cd856f85db8472aee"
+    },
+    {
+      "path": "results_n4.json",
+      "sha256": "4e12aba0b7bd6d8b8804e02b6d0dec3b397a3daf09e481d63f5b9299c71dcffc"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "3-variable Boolean networks with a motif-avoidant attractor (of 16,777,216)",
+      "value": 817092,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "maximum over those networks of the minimum number of linear edge extensions that leaves no MAA",
+      "value": 2,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "networks needing exactly 2 delays",
+      "value": 3984,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "networks needing 3 delays",
+      "value": 0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "symmetry classes (permutations x parity changes) with an MAA",
+      "value": 17363,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "symmetry classes with a single MAA that need 2 delays",
+      "value": 79,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "single delays blocked by unreachability when m = 2 (2,744 networks)",
+      "value": 0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "m = 0 networks (d = 2) where unreachability is why a second delay is needed",
+      "value": 3384,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "N = 4 sample: m = 2 networks with a single delay blocked by unreachability",
+      "value": 499,
+      "output_file": "results_n4.json"
+    },
+    {
+      "metric": "N = 4 example (independent check): m",
+      "value": 2,
+      "output_file": "results_n4.json"
+    },
+    {
+      "metric": "N = 4 example (independent check): single delays that clear it, of 16",
+      "value": 0,
+      "output_file": "results_n4.json"
+    }
+  ]
+}
