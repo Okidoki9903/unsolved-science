@@ -173,15 +173,21 @@ def _clean_value(raw: str) -> str:
 def parse_issue_form(body: str | None) -> dict[str, str]:
     """Parse a GitHub Issue Form body into canonical field names."""
     text = (body or "").replace("\r\n", "\n").replace("\r", "\n")
-    matches = list(HEADING_RE.finditer(text))
-    fields: dict[str, str] = {}
-    if not matches:
-        return fields
-    for i, match in enumerate(matches):
+    boundaries: list[tuple[re.Match[str], str | None]] = []
+    for match in HEADING_RE.finditer(text):
         heading = match.group(2).strip().rstrip(":").strip()
         key = FORM_FIELD_ALIASES.get(heading.lower())
+        if boundaries and boundaries[-1][1] == "statement":
+            # The statement textarea can contain Markdown headings of its own.
+            statement_heading = boundaries[-1][0]
+            if key is None or len(match[1]) > len(statement_heading[1]):
+                continue
+        boundaries.append((match, key))
+
+    fields: dict[str, str] = {}
+    for i, (match, key) in enumerate(boundaries):
         start = match.end()
-        end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
+        end = boundaries[i + 1][0].start() if i + 1 < len(boundaries) else len(text)
         value = _clean_value(text[start:end])
         if key and key not in fields:
             fields[key] = value
