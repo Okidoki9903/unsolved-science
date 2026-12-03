@@ -4,7 +4,7 @@
 Leases are ordinary GitHub Issues labeled ``lease`` with title ``[LEASE] <ID>``.
 They are advisory only: they never hard-block a valid pull request, they last a
 short TTL (default 2 hours, max 6 hours), and a scheduled workflow closes them
-when they expire or when a solution for that problem has already been merged.
+when they expire or when the problem is resolved.
 
 Used by ``python tools/unsolved.py claims|claim|release`` and by
 ``.github/workflows/expire-leases.yml`` (``python tools/leases.py expire``).
@@ -27,6 +27,8 @@ import urllib.request
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any, Iterable
+
+import submission_lib as sl
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_REPO = "Okidoki9903/unsolved-science"
@@ -259,6 +261,19 @@ def merged_solution_ids(root: pathlib.Path | None = None) -> set[str]:
     return solved
 
 
+def resolved_problem_ids() -> set[str]:
+    solved = merged_solution_ids()
+    try:
+        catalog = sl.catalog()
+    except (OSError, json.JSONDecodeError):
+        return solved
+    catalog_resolved = {
+        pid for pid, problem in catalog.items()
+        if problem.get("status") in {"solved", "resolved_elsewhere"}
+    }
+    return solved | catalog_resolved
+
+
 # --------------------------------------------------------------------------- decision / filtering (pure)
 
 
@@ -419,9 +434,7 @@ def evaluate_claim(
         return decision
 
     if decision.already_solved:
-        decision.reasons.append(
-            f"{pid} already has a merged solution in submissions/solutions/{pid}/"
-        )
+        decision.reasons.append(f"{pid} is already resolved")
     if others:
         holders = ", ".join(f"@{i.author or 'unknown'} until {i.expires_at}" for i in others)
         decision.reasons.append(f"{pid} already has an active soft lease ({holders})")
@@ -682,10 +695,7 @@ def close_issue(number: int, repo: str | None = None) -> None:
 def close_lease(issue: LeaseIssue, reason: str, repo: str | None = None) -> None:
     pid = issue.problem_id or "this problem"
     if reason == "solved":
-        comment = (
-            f"Lease closed: a solution for `{pid}` has already been merged, "
-            "so this soft lease is no longer needed."
-        )
+        comment = f"Lease closed: `{pid}` is already resolved."
     else:
         comment = (
             "Lease expired. This soft lease has passed its TTL and is now closed "
@@ -701,7 +711,7 @@ def close_lease(issue: LeaseIssue, reason: str, repo: str | None = None) -> None
 def _print_inflight(items: list[dict[str, Any]], problem_id: str | None) -> None:
     if not items:
         if problem_id:
-            print(f"{problem_id} is free to claim (no active lease, no open PR).")
+            print(f"No active lease or open PR for {problem_id}.")
         else:
             print("Nothing in flight (no active leases, no open problem PRs).")
         return
@@ -798,7 +808,7 @@ def cmd_claim(args: argparse.Namespace) -> int:
         return 1
     decision = evaluate_claim(
         pid,
-        solved_ids=merged_solution_ids(ROOT),
+        solved_ids=resolved_problem_ids(),
         open_prs=prs,
         leases=issues,
         caller=login,
@@ -893,7 +903,7 @@ def cmd_expire(args: argparse.Namespace) -> int:
     except RuntimeError as exc:
         print(f"failed to list leases: {exc}", file=sys.stderr)
         return 1
-    solved = merged_solution_ids(ROOT)
+    solved = resolved_problem_ids()
     targets = expired_or_solved_leases(issues, now=now, solved_ids=solved)
     if not targets:
         print("No leases to close.")
