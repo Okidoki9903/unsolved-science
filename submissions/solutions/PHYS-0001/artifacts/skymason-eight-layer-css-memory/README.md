@@ -23,3 +23,26 @@ The archive contains the original reported per-shot logical weights, resource co
 ## Registered matrix checks
 
 The attached T5/T6 verifier reports confirm exact GF(2) commutation, check weight six and ranks (548,548) and (658,658). The respective encoding rates are 279/1375 (20.29%) and 334/1650 (20.24%). Distance is reported as upper-bound-only by the machine verifier for these sizes; no exact distance or scaling claim is made here. The registered matrix checker does not make this a threshold milestone.
+
+## Higher-noise direction-finding sweep
+
+This follow-up holds the two code sizes, each circuit, four rounds, score, and decoder policy fixed. It uses independent fresh samples at 0.25%, 0.30%, 0.35%, 0.40%, 0.60%, and 0.80%; 96 shots per size, basis, circuit and noise point. The 0.30% and 0.35% points were added after inspecting the first grid and are exploratory. There are 384 shots per circuit at each noise point. The 0.15% experiment above is separate.
+
+| Physical noise | Eight-layer full-register failures | Ten-layer full-register failures |
+|---|---:|---:|
+| 0.25% | 151/384 | 339/384 |
+| 0.30% | 273/384 | 379/384 |
+| 0.35% | 358/384 | 384/384 |
+| 0.40% | 382/384 | 384/384 |
+| 0.60% | 384/384 | 384/384 |
+| 0.80% | 384/384 | 384/384 |
+
+At 0.80% the two mean wrong-bit fractions are 49.901% and 49.944% in the selected encoded basis, respectively. These are finite results for the two circuits and the tested decoder, not an information-theoretic ceiling or an estimate of asymptotic threshold. In particular, the two code sizes are drawn from the same fixed-voltage route and this sweep does not establish growing distance.
+
+After preparing the pinned inputs and candidate as above, a reviewer can run a frozen-data audit without simulation, or simulate into new per-cell files and summarize:
+
+    python audit_sweep.py
+    python sweep.py --p .0025 .003 .0035 .004 .006 .008 --shots 96 --workers 4
+    python audit_sweep.py --collect
+
+The archive retains every trial's full-register error weight as well as size-, basis- and circuit-specific configuration and calibration details.

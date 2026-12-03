@@ -13,7 +13,7 @@
     "hardware": "CPU only (x86_64 Linux tested)"
   },
   "random_seed": 189340000,
-  "deterministic_notes": "Seed base in compare.py. Each depth, size, basis and bank has a different seed. Resetting Stim to the recorded version, CPU build and shot count is required for exact equality. python replay.py alone audits frozen data without download or decoding. The full run fetches only the pinned public inputs listed in baseline_sha256.txt.",
+  "deterministic_notes": "Seed base in compare.py. Each depth, size, basis and bank has a different seed. Resetting Stim to the recorded version, CPU build and shot count is required for exact equality. python replay.py alone audits frozen data without download or decoding. The full run fetches only the pinned public inputs listed in baseline_sha256.txt. A separate sweep.py and audit_sweep.py run and audit the independent higher-noise banks documented in README.md.",
   "datasets": [
     {
       "name": "Pinned public five-block CSS family and baseline circuit",
@@ -26,7 +26,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "b3e46dd61d87df207539bc25d9f75c04d4df60e9b4a2129b2ac9b9c7f2115de4"
+      "sha256": "f30b7139dd6cb1090d83213311ebf56ed6282df9b32540fb6100f3e0e738c591"
     },
     {
       "path": "T5-gf2-verifier.json",
@@ -35,6 +35,10 @@
     {
       "path": "T6-gf2-verifier.json",
       "sha256": "fdaec920e65ecf9af3f90d6ed44ca5ef129ea27532f13276e1dc6a0ed416c928"
+    },
+    {
+      "path": "audit_sweep.py",
+      "sha256": "255a260702a729c708ada3846a923646ad5384767301ee47773237fb455d6637"
     },
     {
       "path": "baseline_sha256.txt",
@@ -159,6 +163,18 @@
     {
       "path": "summarize_compare.py",
       "sha256": "b27339132e6a43e6a6967efb9da3dcd0b7403e0cae9c9cdf90d15e9d14e75915"
+    },
+    {
+      "path": "sweep-banks.json",
+      "sha256": "80df9158cc0f4703d6cfb678c5cb50b374bb58a2e5175db03b0688d539c6fc18"
+    },
+    {
+      "path": "sweep-summary.json",
+      "sha256": "41a8c338882682a2da32c70a4bcf408963ccb5320718a6c50164c111b416381c"
+    },
+    {
+      "path": "sweep.py",
+      "sha256": "40f91226a9b6652e2df0d358a11674aff4bc041ddd6b504e0ed0982a96b346cc"
     }
   ],
   "claimed_results": [
