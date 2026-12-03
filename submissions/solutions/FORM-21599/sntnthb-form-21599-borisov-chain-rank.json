@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21599",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "Gemini 3.1 Pro",
+    "Lean 4.36.0 (pure core)",
+    "Python 3.14"
+  ],
+  "summary": "Negative resolution of A. A. Borisov's Problem 3.11 in Section 3 of The Lyapin's Notebook (arXiv:2604.04763): constructs an explicit 3-generator, 4-relation finitely presented semigroup S = <a, t, s | sta = a, stt = t, sa = s, at = t> via confluent canonical normal forms t^p a^q u (u in {s, st}*, nonempty), proves associativity, 3-generation, the exact universal property, idempotent-freeness (for all x in S, x^2 != x), and an infinite strictly descending chain a_k = t^k a s^k in pure Lean 4.36.0 core (complete kernel-checked proof with no placeholders, standard axioms only).",
+  "date": "2026-12-03",
+  "proof_file": "artifacts/sntnthb-form-21599-borisov-chain-rank/BorisovChainRank.lean",
+  "paper": "artifacts/sntnthb-form-21599-borisov-chain-rank/README.md",
+  "doi": "10.5281/zenodo.24803836",
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Independent 3-generator 4-relation confluent normal-form counterexample (sta=a, stt=t, sa=s, at=t) with universal property and first machine-checked pure Lean 4.36.0 proof refuting Borisov's Problem 3.11 (acknowledging same-day unformalized Zenodo note 10.5281/zenodo.24767454 using a different presentation).",
+    "searched": [
+      "arxiv",
+      "mathlib",
+      "afp",
+      "formal_conjectures",
+      "zenodo"
+    ],
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2604.04763 (The Lyapin's Notebook, Section 3, Problem 3.11)",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.5281/zenodo.24767454 (Zixuan He, 2026-12-03, independent same-day unformalized Zenodo note)",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Constructs a 3-generator, 4-relation finitely presented semigroup with no idempotents and infinite chain rank, machine-checked in pure Lean 4.36.0, answering Borisov's Problem 3.11 from The Lyapin's Notebook in the negative.",
+    "why_it_matters": "Shows that finite presentation alone does not bound chain length under the natural partial order on idempotent-free semigroups, giving semigroup theorists an explicit confluent normal-form counterexample with a reusable Lean 4 universal-property formalization.",
+    "honest_size": "wall",
+    "honest_size_reason": "Answers a published open question (Problem 3.11 in The Lyapin's Notebook, arXiv:2604.04763) with an explicit counterexample and full Lean 4 kernel proof.",
+    "if_scaled": "The normal-form action technique could be adapted to formalize other finite-presentation semigroup counterexamples in The Lyapin's Notebook or test sharper finiteness conditions such as cancellativity or periodicity.",
+    "limits": "Resolves only Borisov's Problem 3.11 in Section 3 of arXiv:2604.04763, not other problems in the notebook; an independent unformalized Zenodo note (10.5281/zenodo.24767454) appeared earlier the same day using a different presentation."
+  },
+  "references": [
+    "https://arxiv.org/abs/2604.04763",
+    "https://github.com/sntntHb/borisov-chain-rank-lean4",
+    "https://doi.org/10.5281/zenodo.24767454"
+  ]
+}
