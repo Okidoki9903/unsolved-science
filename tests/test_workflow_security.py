@@ -103,6 +103,16 @@ class WorkflowSecurityTests(unittest.TestCase):
                     continue
                 self.assertIn("==", s, f"{req.name}:{lineno} must use exact == pin: {s!r}")
 
+    def test_pr_submission_verification_uses_the_event_base_commit(self) -> None:
+        for name in ("verify-pr.yml", "chem-bio-verify.yml"):
+            with self.subTest(workflow=name):
+                text = (WORKFLOWS_DIR / name).read_text(encoding="utf-8")
+                steps = re.split(r"(?m)^      - name: ", text)
+                checks = [step for step in steps if "run: python scripts/verify_submissions.py --base " in step]
+                self.assertEqual(len(checks), 1)
+                self.assertIn("BASE_SHA: ${{ github.event.pull_request.base.sha }}", checks[0])
+                self.assertIn('run: python scripts/verify_submissions.py --base "$BASE_SHA"', checks[0])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

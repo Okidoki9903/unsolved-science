@@ -114,8 +114,8 @@ jobs:
       - name: Re-verify submissions changed in this PR with the in-silico gate enforced
         if: github.event_name == 'pull_request'
         env:
-          BASE_REF: ${{ github.base_ref }}
-        run: python scripts/verify_submissions.py --base "origin/${BASE_REF}"
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python scripts/verify_submissions.py --base "$BASE_SHA"
 
       - name: Check every chemistry / biology artifact in the repository
         if: github.event_name != 'pull_request'
