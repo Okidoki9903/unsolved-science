@@ -126,7 +126,7 @@ def parse_wikipedia_wikitext(wikitext: str) -> list[tuple[str, str, str]]:
             level = len(m.group(1))
             sec = clean_wikitext(m.group(2))
             sec_low = sec.lower()
-            is_bad = sec_low in SKIP_SECTIONS or "solved" in sec_low or "resolved" in sec_low
+            is_bad = sec_low in SKIP_SECTIONS or re.search(r"\b(?:solved|resolved)\b", sec_low)
             if skip_level is not None and level > skip_level:
                 # Stay inside skipped parent section (e.g. === 2020s === under == Problems solved since 1995 ==).
                 continue

@@ -500,7 +500,7 @@ def fetch_wikipedia_problems(
                 level = len(sec_match.group(1))
                 sec_name = clean_wikitext(sec_match.group(2))
                 sec_low = sec_name.lower()
-                is_bad = sec_low in SKIP_SECTIONS or "solved" in sec_low or "resolved" in sec_low
+                is_bad = sec_low in SKIP_SECTIONS or re.search(r"\b(?:solved|resolved)\b", sec_low)
                 if skip_level is not None and level > skip_level:
                     continue
                 current_section = sec_name
