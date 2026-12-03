@@ -86,14 +86,23 @@ def find_duplicates(results: list[sl.Result], targets: set[str]) -> None:
     """Fail a targeted file whose payload duplicates an earlier (or untouched) submission."""
     every = {sl.rel(p): p for p in sl.all_submission_files()}
     seen: dict[str, str] = {}
-    for path in sorted(every):
+    for path, submission in sorted(every.items()):
         if path in targets:
             continue
         try:
-            data = json.loads(every[path].read_text(encoding="utf-8"))
-            if isinstance(data, dict) and data.get("payload") is not None:
-                seen.setdefault(sl.sha256_hex(sl.canonical_json(data["payload"])), path)
-        except (json.JSONDecodeError, UnicodeDecodeError):
+            data = json.loads(submission.read_text(encoding="utf-8"))
+            if not isinstance(data, dict):
+                continue
+            payload = data.get("payload")
+            artifact = data.get("artifact_file")
+            if payload is None and isinstance(artifact, str):
+                target = sl.resolve_submission_artifact(submission.parent, artifact)
+                if (target is not None and target.suffix == ".json" and target.is_file()
+                        and target.stat().st_size <= sl.MAX_FILE_BYTES):
+                    payload = json.loads(target.read_text(encoding="utf-8"))
+            if payload is not None:
+                seen.setdefault(sl.sha256_hex(sl.canonical_json(payload)), path)
+        except (OSError, ValueError, RuntimeError):
             pass
     for r in sorted(results, key=lambda x: x.path):
         if r.payload_sha256 and r.contribution_type in sl.MACHINE_CHECKED_TYPES:

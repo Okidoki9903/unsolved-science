@@ -831,7 +831,8 @@ class Result:
 VerifierResolver = Callable[[str], pathlib.Path | None]
 
 
-def _resolve_inside(base: pathlib.Path, relpath: str) -> pathlib.Path | None:
+def resolve_submission_artifact(base: pathlib.Path, relpath: str) -> pathlib.Path | None:
+    """Resolve an artifact path only if it stays under the problem's artifacts/ directory."""
     target = (base / relpath).resolve()
     try:
         target.relative_to((base / "artifacts").resolve())
@@ -1148,7 +1149,7 @@ def check_submission(
     payload = data.get("payload")
     for key in ("artifact_file", "proof_file"):
         if key in data:
-            target = _resolve_inside(path.parent, data[key])
+            target = resolve_submission_artifact(path.parent, data[key])
             if target is None:
                 res.fail(f"{key} must stay inside submissions/{area}/{pid}/artifacts/ (use a path relative to the problem folder, e.g. artifacts/my-proof/Proof.lean)")
             elif not target.is_file():

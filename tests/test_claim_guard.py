@@ -107,6 +107,14 @@ def main() -> int:
         check(r.returncode == 1 and "CS-0001.M2 was already claimed" in r.stdout, "CI fails a second CS-0001.M2 claim with the friendly message")
         r = subprocess.run([sys.executable, "scripts/verify_submissions.py", str(rep)], cwd=ROOT, capture_output=True, text=True)
         check(r.returncode == 0 and "independent replication" in r.stdout, "CI accepts a declared independent replication")
+        archived = folder / "0jz-winograd-2x2-7m-15a.json"
+        archived_data = json.loads(archived.read_text(encoding="utf-8"))
+        archived_payload = json.loads((folder / archived_data["artifact_file"]).read_text(encoding="utf-8"))
+        rep.write_text(json.dumps(dict(base, github_handle="cg-carol", payload=archived_payload,
+                                       replication_of=f"{pid}/{archived.stem}")))
+        r = subprocess.run([sys.executable, "scripts/verify_submissions.py", str(rep)], cwd=ROOT, capture_output=True, text=True)
+        check(r.returncode == 1 and f"payload is identical to {archived.relative_to(ROOT)}" in r.stdout,
+              "CI rejects an inline duplicate of a merged JSON artifact payload")
         r = subprocess.run([sys.executable, "scripts/verify_submissions.py"], cwd=ROOT, capture_output=True, text=True)
         check("already claimed" not in r.stdout, "full-repository mode never re-judges merged history")
     finally:
