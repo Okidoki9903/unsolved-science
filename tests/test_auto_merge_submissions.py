@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import sys
 import unittest
+import urllib.error
+from io import BytesIO
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / ".github" / "scripts"))
@@ -902,6 +905,34 @@ class GraphQLCacheAndRebaseTests(unittest.TestCase):
         self.assertIn('cron: "*/15 * * * *"', wf)
         self.assertIn("--targeted-only", wf)
         self.assertIn("--status-cache", wf)
+
+
+class RestPaginationTests(unittest.TestCase):
+    def test_retry_server_error_on_the_same_page(self) -> None:
+        client = am.GitHubClient("token", "owner/repo")
+        next_page = f"{client.api_root}/repos/owner/repo/pulls?page=2"
+        first = BytesIO(b'[{"number": 1}]')
+        first.headers = {"Link": f'<{next_page}>; rel="next"'}
+        second = BytesIO(b'[{"number": 2}]')
+        second.headers = {}
+        error = urllib.error.HTTPError(next_page, 500, "Server error", {}, None)
+        with mock.patch.object(am.urllib.request, "urlopen", side_effect=[first, error, second]) as open_url:
+            with mock.patch.object(am.time, "sleep") as sleep:
+                self.assertEqual(client.list_open_prs(), [{"number": 1}, {"number": 2}])
+        self.assertEqual(open_url.call_count, 3)
+        self.assertEqual([call.args[0].full_url for call in open_url.call_args_list[1:]], [next_page, next_page])
+        sleep.assert_called_once_with(am.RETRY_SLEEP_SECONDS)
+
+    def test_server_error_retries_are_bounded(self) -> None:
+        client = am.GitHubClient("token", "owner/repo")
+        errors = [urllib.error.HTTPError(client.api_root, 500, "Server error", {}, None) for _ in range(4)]
+        with mock.patch.object(am.urllib.request, "urlopen", side_effect=errors) as open_url:
+            with mock.patch.object(am.time, "sleep") as sleep:
+                with self.assertRaises(am.GitHubError) as ctx:
+                    client.list_open_prs()
+        self.assertEqual(ctx.exception.status, 500)
+        self.assertEqual(open_url.call_count, 4)
+        self.assertEqual(sleep.call_count, 3)
 
 
 if __name__ == "__main__":

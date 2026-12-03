@@ -843,6 +843,7 @@ class GitHubClient:
         sep = "&" if "?" in path else "?"
         if "per_page=" not in path:
             url = f"{url}{sep}per_page=100"
+        retries = 0
         while url:
             parsed = urllib.parse.urlparse(url)
             req = urllib.request.Request(
@@ -869,12 +870,17 @@ class GitHubClient:
                     items.extend(chunk)
                     link = resp.headers.get("Link") or resp.headers.get("link") or ""
                     url = _next_link(link)
+                retries = 0
             except urllib.error.HTTPError as exc:
                 payload = exc.read().decode("utf-8", errors="replace")
                 self._record_rate_limit(exc)
                 if self._is_rate_limit_response(exc.code, payload):
                     remaining = self.rate_remaining if self.rate_remaining is not None else 0
                     raise RateLimitBudgetExhausted(remaining, self.rate_reset) from exc
+                if exc.code in {500, 502, 503, 504} and retries < 3:
+                    retries += 1
+                    time.sleep(RETRY_SLEEP_SECONDS * retries)
+                    continue
                 raise GitHubError(exc.code, exc.reason, payload) from exc
         return items
 
