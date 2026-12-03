@@ -87,6 +87,8 @@ python scripts/cellgemma/run_prediction.py \
   --output-dir ./out-bundle
 ```
 
+The CLI records the loaded PyTorch, Transformers, and Accelerate versions in `environment`. `cuda_version` is the CUDA version PyTorch was built against, or `null` for a build without CUDA.
+
 The CLI writes `baseline_genes.txt`, `prompt.txt`, `stage1_residual_genes.txt`, and `cell_response_prediction.json` (with computed SHA-256 hashes and the exact reproducing `command`) ready for:
 
 ```bash
