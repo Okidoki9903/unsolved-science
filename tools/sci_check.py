@@ -41,7 +41,8 @@ Usage
   python tools/sci_check.py --all                               every chem/bio artifact under submissions/
   python tools/sci_check.py --expect-fail verifiers/chem-bio/selftest/should_fail/*
                                                                 self-test: each file MUST be rejected
-Exit code 0 = every file passed (or, with --expect-fail, every file was rejected); 2 = dependencies missing.
+Exit code 0 = every file passed (or, with --expect-fail, every fixture was rejected).
+Exit code 2 = missing dependencies or invalid self-test inputs.
 Install: pip install -r tools/requirements-chembio.txt   (rdkit, biopython, numpy; pinned)
 """
 from __future__ import annotations
@@ -890,6 +891,12 @@ def main(argv: list[str] | None = None) -> int:
     if a.all:
         paths += all_files()
     paths = sorted(set(paths))
+    if a.expect_fail:
+        if not paths:
+            ap.error("no self-test fixtures to check")
+        for p in paths:
+            if not p.is_file():
+                ap.error(f"self-test fixture is not a file: {p}")
     if not paths:
         print("No chemistry / biology artifacts to check.")
         return 0
