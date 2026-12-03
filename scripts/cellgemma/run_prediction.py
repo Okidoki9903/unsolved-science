@@ -118,7 +118,7 @@ def run_local_inference(
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
 
-    torch_dtype = torch.bfloat16 if dtype == "bfloat16" else (torch.float16 if dtype == "float16" else torch.float32)
+    torch_dtype = getattr(torch, dtype)
     tokenizer = AutoTokenizer.from_pretrained(str(weights_dir), local_files_only=True)
     model = AutoModelForCausalLM.from_pretrained(
         str(weights_dir),
@@ -161,7 +161,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--max-new-tokens", type=int, default=8192)
     ap.add_argument("--greedy", action="store_true", help="Disable sampling (do_sample=False)")
-    ap.add_argument("--dtype", choices=["bfloat16", "float16", "float32", "4bit"], default="bfloat16")
+    ap.add_argument("--dtype", choices=["bfloat16", "float16", "float32"], default="bfloat16")
     ap.add_argument("--hardware", default="workstation-gpu")
     ap.add_argument("--output-dir", type=pathlib.Path, default=pathlib.Path("./cellgemma-output"))
     ap.add_argument("--artifact-prefix", default="artifacts/cellgemma-run", help="Relative artifacts/ prefix for submission JSON")

@@ -18,7 +18,7 @@
 ## Hardware & Environment
 
 - **Full `bfloat16` inference:** ~18 GB VRAM (single modern workstation GPU, e.g. RTX 4090 / A10G / L4 / A100).
-- **4-bit demo path (16 GB T4):** Official docs note that 4-bit quantization accuracy **has not been formally benchmarked**. If you submit a `4bit` run, you must state that caveat in your submission `summary`.
+- **4-bit demo path (16 GB T4):** The official demo supports 4-bit quantization. This kit's local runner supports `bfloat16`, `float16`, and `float32`. If you submit a `4bit` run from the official demo, state in your submission `summary` that 4-bit quantization accuracy **has not been formally benchmarked**.
 - **CI has no GPU:** GitHub Actions verifies schema, provenance, SHA-256 hashes, prompt/output format, and the honesty label using the dependency-free helpers in `prompt_utils.py`.
 
 ### 1. Install dependencies & pin exact versions
