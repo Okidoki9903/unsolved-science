@@ -250,6 +250,20 @@ class CliAndRegistry(unittest.TestCase):
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertNotIn("quantum-moonlab", out.stdout)
 
+    def test_unsolved_verify_rejects_invalid_explicit_selector(self) -> None:
+        steane = ROOT / "verifiers/phys-0001-qldpc/example_steane_7_1_3.json"
+        data = json.loads(steane.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "claim.json"
+            for selector, message in (("quantum-moonlb", "quantum-moonlb"), (None, "nonempty string")):
+                with self.subTest(selector=selector):
+                    data["verifier"] = selector
+                    path.write_text(json.dumps(data), encoding="utf-8")
+                    out = self._cli("tools/unsolved.py", "verify", "PHYS-0001", str(path))
+                    self.assertEqual(out.returncode, 1, out.stdout)
+                    self.assertIn(message, out.stderr)
+                    self.assertEqual(out.stdout, "")
+
     def test_docs_mention_verifier(self) -> None:
         for doc in ("CONTRIBUTING.md", "README.md", "verifiers/quantum-moonlab/README.md"):
             text = (ROOT / doc).read_text(encoding="utf-8")
