@@ -24,7 +24,7 @@ PILOT_PATH = "submissions/solutions/FORM-21939/unbowedgod-bus-arbitration-q1-lea
 
 
 class ExpertReviewPipelineTests(unittest.TestCase):
-    def _pilot_packet(self) -> dict:
+    def _pilot_packet(self, reviews: list[dict[str, str]] | None = None) -> dict:
         full = ROOT / PILOT_PATH
         data = json.loads(full.read_text(encoding="utf-8"))
         cat = sl.catalog()
@@ -44,10 +44,17 @@ class ExpertReviewPipelineTests(unittest.TestCase):
             entry,
             data,
             cat["FORM-21939"],
-            reviews_map={},
+            reviews_map={PILOT_PATH: reviews or []},
             overlay_entry=overlays.get(PILOT_PATH),
             online_prior_art=False,
         )
+
+    def test_disputed_statement_review_takes_precedence_over_confirmation(self) -> None:
+        confirmation = {"reviewer": "reviewer-one", "verdict": "faithful"}
+        dispute = {"reviewer": "reviewer-two", "verdict": "not_faithful"}
+
+        self.assertEqual(self._pilot_packet([confirmation])["status"], "confirmed")
+        self.assertEqual(self._pilot_packet([confirmation, dispute])["status"], "issues_found")
 
     def test_pilot_packet_and_drafts_generation_and_zero_vs_one_index(self) -> None:
         pkt = self._pilot_packet()
