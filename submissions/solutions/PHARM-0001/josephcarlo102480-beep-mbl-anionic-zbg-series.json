@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHARM-0001",
+  "contribution_type": "wet_lab_prediction",
+  "github_handle": "josephcarlo102480-beep",
+  "models_or_engines": [
+    "Unsolved Science"
+  ],
+  "summary": "Nine de-novo metallo-beta-lactamase candidate inhibitors (benzoxaborole, triazole-, thiazole- and pyrazole-carboxylate zinc-binding groups) for NDM-1 and VIM-2, enumerated and filtered against every stage-1 gate of the merged PHARM-0001-V2 spec: Ertl SA <= 2.95, 0 PAINS, no zinc-stripping motif, MW <= 298, TPSA <= 133, ECFP4 Tanimoto <= 0.32 to any named beta-lactamase inhibitor and to 2195 ChEMBL MBL actives, InChIKey absent from PubChem, and modelled hERG p(IC50 < 10 uM) <= 0.197 from a random forest with honest 5-fold CV ROC-AUC 0.868 on 13838 ChEMBL hERG molecules. The series is anionic and basic-amine-free by construction, so the canonical hERG pharmacophore is absent rather than merely scored low. No docking score is claimed anywhere (see PR #2298). Nothing has been synthesized or assayed; this is a prioritized list plus a protocol that can refute it.",
+  "date": "2026-12-01",
+  "prediction_card": {
+    "prediction": "At least one of the nine anionic, non-basic-amine zinc-binding candidates in candidates.smi (ids USMBL-PYZ-C2, USMBL-PYZ-A1, USMBL-THZ-C2, USMBL-THZ-B6, USMBL-BOX-COOH-B4, USMBL-BOX-B6, USMBL-BOX-COOH-C2, USMBL-TRZ-B8, USMBL-BOX-S1) inhibits purified NDM-1 with IC50 <= 10 uM in a nitrocefin hydrolysis assay AND, measured in the same campaign, shows no more than 20 percent hERG current block at 10 uM by manual patch clamp, >= 10-fold weaker inhibition of human glyoxalase II than of NDM-1, and kinetic aqueous solubility >= 30 uM in PBS pH 7.4. The four benzoxaborole members (USMBL-BOX-*) are predicted to be the potent subset because the boronate mimics the tetrahedral intermediate; the pyrazole and thiazole carboxylates are the low-chelation controls of the series.",
+    "falsification_criterion": "The prediction is refuted if, after synthesis and QC (>= 95 percent purity by LC-MS and NMR), all nine compounds give NDM-1 IC50 > 10 uM at the top assayable concentration in the nitrocefin assay with taniborbactam run as a positive control on the same plate (taniborbactam IC50 within 3-fold of its literature value). It is also refuted, even if a compound is potent, if that compound blocks hERG by more than 20 percent at 10 uM, or inhibits human glyoxalase II within 10-fold of its NDM-1 IC50, or fails to reach 30 uM kinetic solubility. Apparent potency that disappears when 0.01 percent Triton X-100 is added, or that is reversed by supplementing 50 uM ZnSO4, counts as refuted (aggregation or zinc stripping, not inhibition).",
+    "minimal_protocol": "1) Synthesis: nine compounds, Ertl SA 2.20-2.95, each 3-5 steps from commercial material (benzoxaboroles from the corresponding bromo-benzaldehyde by Miyaura borylation and reduction; azole carboxylates by alkylation or CuAAC); QC by LC-MS and 1H/11B NMR to >= 95 percent. 2) Enzyme IC50: purified NDM-1 and VIM-2, 100 uM nitrocefin, 50 mM HEPES pH 7.2 with 10 uM ZnSO4 and 20 ug/mL BSA, 10-point dose response in triplicate, with and without 0.01 percent Triton X-100, taniborbactam as positive control on every plate. 3) Zinc control: repeat the IC50 of any hit with 50 uM ZnSO4 added; a >= 10-fold right shift indicates chelation rather than active-site binding. 4) Counter-screen: human glyoxalase II (HAGH) with S-D-lactoylglutathione, same dose range; also report ACE and carbonic anhydrase II if available. 5) hERG: manual whole-cell patch clamp on hERG-HEK293 at 10 uM and 30 uM, n >= 3 cells, with E-4031 as positive control; report percent block at 10 uM and an IC50 if block exceeds 50 percent. 6) Solubility: kinetic aqueous solubility in PBS pH 7.4 at 25 C by LC-MS/UV from a 10 mM DMSO stock, nephelometry-confirmed. 7) Cell potentiation (follow-up, only for enzymatic hits): meropenem MIC checkerboard against NDM-1-positive K. pneumoniae with the candidate at 4-32 ug/mL, read as fold MIC reduction."
+  },
+  "agent": "Unsolved Science",
+  "references": [
+    "https://www.ebi.ac.uk/chembl/",
+    "https://www.rcsb.org/structure/4EYL",
+    "https://www.rcsb.org/structure/4NQ2"
+  ],
+  "proof_file": "artifacts/josephcarlo102480-beep-mbl-anionic-zbg-series/repro.json"
+}
