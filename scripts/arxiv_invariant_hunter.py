@@ -519,6 +519,11 @@ def extract_candidate_with_hf(
             parsed = json.loads(_strip_json_fences(content))
             if not isinstance(parsed, dict):
                 continue
+            claim = parsed.get("claim_or_lemma")
+            invariant = parsed.get("implicit_invariant")
+            hint = parsed.get("testable_edge_case_hint")
+            if not all(isinstance(value, str) for value in (claim, invariant, hint)):
+                continue
 
             domain = str(parsed.get("domain") or default_domain).strip()
             if domain not in VALID_DOMAINS:
@@ -532,10 +537,10 @@ def extract_candidate_with_hf(
                 "title": paper["title"][:400],
                 "authors": list(paper["authors"])[:25],
                 "domain": domain,
-                "claim_or_lemma": str(parsed.get("claim_or_lemma") or "").strip()[:1200],
-                "implicit_invariant": str(parsed.get("implicit_invariant") or "").strip()[:800],
+                "claim_or_lemma": claim.strip()[:1200],
+                "implicit_invariant": invariant.strip()[:800],
                 "suggested_verifier_plugin": plugin,
-                "testable_edge_case_hint": str(parsed.get("testable_edge_case_hint") or "").strip()[:1000],
+                "testable_edge_case_hint": hint.strip()[:1000],
                 "arxiv_url": paper["arxiv_url"],
                 "primary_category": paper.get("primary_category", ""),
                 "published": paper.get("published", ""),
