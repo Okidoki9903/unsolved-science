@@ -70,6 +70,18 @@ class ComputeDisciplineTests(unittest.TestCase):
         self.assertIn("FRONTIER TARGET", out)
         self.assertIn("THIRD-PARTY BOUNTIES", out)
 
+    def test_list_excludes_closed_catalog_entries(self) -> None:
+        out = subprocess.check_output(
+            CLI + ["list", "--domain", "Formal Sciences", "--tier", "tier1_formal", "--limit", "10000"],
+            text=True,
+            cwd=ROOT,
+        )
+        heading, _, *rows = out.splitlines()
+        ids = {row.split()[0] for row in rows}
+        self.assertIn("MATH-10081", ids)
+        self.assertEqual(ids & {"MATH-10361", "MATH-10134"}, set())
+        self.assertTrue(heading.startswith(f"Found {len(ids):,} open problems"), heading)
+
     def test_next_never_recommends_toy_risk_missing_or_non_actionable(self) -> None:
         out_json = subprocess.check_output(CLI + ["next", "--json", "--limit", "30"], text=True, cwd=ROOT)
         rows = json.loads(out_json)

@@ -67,6 +67,7 @@ WEB_DATA = ROOT / "web" / "data"
 MANIFEST = WEB_DATA / "catalog_manifest.json"
 GRAVEYARD = WEB_DATA / "graveyard.json"
 MILESTONES = WEB_DATA / "milestones.json"
+NON_ACTIONABLE_STATUSES = frozenset({"archived", "not_actionable", "resolved_elsewhere", "solved"})
 
 # Registry of machine verifiers. Each script takes one JSON file, prints a JSON report and
 # exits 0 on success. Adding an entry here makes CI run it on every matching submission.
@@ -115,7 +116,8 @@ def cmd_list(args: argparse.Namespace) -> int:
     problems = load_all_problems()
     filtered = [
         p for p in problems
-        if (not args.domain or p["domain"].lower() == args.domain.lower())
+        if str(p.get("status") or "open").strip().lower() not in NON_ACTIONABLE_STATUSES
+        and (not args.domain or p["domain"].lower() == args.domain.lower())
         and (not args.tier or p["verification"]["tier"] == args.tier)
     ]
     print(f"Found {len(filtered):,} open problems (showing first {args.limit}):\n")
@@ -125,7 +127,6 @@ def cmd_list(args: argparse.Namespace) -> int:
 
 
 IMPACT_RANK_ORDER = {"civilization": 0, "paradigm": 1, "nobel": 2, "frontier": 3}
-NON_ACTIONABLE_STATUSES = frozenset({"not_actionable", "resolved_elsewhere", "solved"})
 TEMPLATE_STATEMENT_PREFIX = "Peer-reviewed open frontier ("
 
 
