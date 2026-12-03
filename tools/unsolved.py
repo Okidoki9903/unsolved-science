@@ -85,16 +85,24 @@ GENERIC_VERIFIERS = {
 
 
 def generic_verifier_for_file(path: pathlib.Path) -> pathlib.Path | None:
-    """Return the generic verifier named by a JSON payload's "verifier" field, if any."""
+    """Resolve a JSON payload's explicit verifier, raising ValueError for an invalid selector."""
     if path.suffix.lower() != ".json" or not path.is_file():
         return None
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
-    name = data.get("verifier") if isinstance(data, dict) else None
-    script = GENERIC_VERIFIERS.get(name) if isinstance(name, str) else None
-    return script if script and script.exists() else None
+    if not isinstance(data, dict) or "verifier" not in data:
+        return None
+    name = data["verifier"]
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError("The 'verifier' field must be a nonempty string.")
+    script = GENERIC_VERIFIERS.get(name)
+    if script is None:
+        raise ValueError(f"Unknown generic verifier {name!r}.")
+    if not script.is_file():
+        raise ValueError(f"The script for generic verifier {name!r} is missing.")
+    return script
 
 
 def load_all_problems() -> list[dict[str, Any]]:
@@ -484,7 +492,11 @@ def cmd_verify(args: argparse.Namespace) -> int:
     if args.submission.endswith(".lean"):
         return cmd_verify_lean(pid, args.submission)
     sub_path = pathlib.Path(args.submission)
-    generic = generic_verifier_for_file(sub_path)
+    try:
+        generic = generic_verifier_for_file(sub_path)
+    except ValueError as exc:
+        print(f"{sub_path}: {exc}", file=sys.stderr)
+        return 1
     if generic:
         print(f"Generic verifier {generic.parent.name} for {pid}: {args.submission}")
         return subprocess.run([sys.executable, str(generic), args.submission], check=False).returncode
