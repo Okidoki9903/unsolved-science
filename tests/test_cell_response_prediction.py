@@ -329,6 +329,25 @@ class CellResponsePredictionTests(unittest.TestCase):
         self.assertEqual(len(bad), 1)
         self.assertFalse(bad[0].ok)
 
+    def test_sampling_seed_matches_pytorch_range(self) -> None:
+        for seed, expected_ok in ((0, True), (2**64 - 1, True), (2**64, False)):
+            with self.subTest(seed=seed):
+                sub_path, _ = self._write_fixture(
+                    f"seed-{seed}",
+                    override_crp={
+                        "sampling": {
+                            "do_sample": True,
+                            "temperature": 0.7,
+                            "max_new_tokens": 128,
+                            "seed": seed,
+                        },
+                    },
+                )
+                result = sl.check_submission(sub_path, lambda _pid: None)
+                self.assertEqual(result.ok, expected_ok, result.errors)
+                if not expected_ok:
+                    self.assertTrue(any("sampling.seed" in error for error in result.errors))
+
     def test_all_existing_submissions_still_validate(self) -> None:
         failed = []
         for path in sl.all_submission_files():
