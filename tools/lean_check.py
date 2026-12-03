@@ -618,6 +618,12 @@ def main(argv: list[str] | None = None) -> int:
         for p in paths:
             print("  " + (p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else str(p)))
         return 0
+    if a.expect_fail:
+        if not paths:
+            ap.error("--expect-fail requires at least one .lean fixture")
+        for path in paths:
+            if path.suffix != ".lean" or not path.is_file():
+                ap.error(f"--expect-fail fixture must be an existing .lean file: {path}")
     if not paths:
         print("No .lean files to check.")
         return 0
