@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20014",
+  "title": "Exhaustive check of Conjecture 9 (cluster property of shortest paths) in discrete time-tree graphs",
+  "entrypoint": {
+    "script": "dtt_cluster_property.py",
+    "command": "python dtt_cluster_property.py",
+    "expected_runtime_minutes": 2
+  },
+  "environment": {
+    "python": "3.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU, about 2 GB RAM"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "No randomness: the script builds every vertex of each graph by BFS from a caterpillar tree, takes one tree per orbit of leaf relabelling, and for each shared cluster C computes min over trees x without C of d(T,x)+d(x,R) with exact shortest paths (scipy csgraph). A violation is a pair T,R sharing C with that minimum equal to d(T,R). The dataset entry is the source paper (PMC full text), which defines the graphs; the script reads no data.",
+  "datasets": [
+    {
+      "name": "Gavryushkin, Whidden, Matsen (2018), The combinatorics of discrete time-trees: theory and open problems, J. Math. Biol. 76:1101 (PMC full text)",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5829145",
+      "sha256": "40d5972e443ca229ac6c633072a57875b91b1c03af70d8410e89d5769aaa7d0d",
+      "version": "PMC5829145.1",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "dtt_cluster_property.py",
+      "sha256": "2c1096d1e314a9087d9148a515fcb6678b24bb46cd2cf5b883bfb293e42840ad"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "eddeb127d782d82b5731d774bf6ebeec49c64e4665bfadf5a02d715902304367"
+    },
+    {
+      "path": "results.json",
+      "sha256": "1dee2f822797e4a237aad84e8b188a15a00a7ce28667583d7e32f3f9aa7eb946"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "cluster-property violations, DtT_1 (RNNI, leaves at different times), n=5, 59520 trees",
+      "value": 0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "cluster-property violations, DtT_2, n=4, 52224 trees",
+      "value": 0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "cluster-property violations, DtTu_2 (ultrametric, interval lengths <= 2), n=5, 2880 trees",
+      "value": 0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "cluster-property violations, DtTu_3, n=4, 486 trees",
+      "value": 0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "cluster-property violations, RNNIu control (proved), n=7, 56700 trees",
+      "value": 0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "diameter of DtT_1, n=5 (equals C(2n-2,2) for n=3,4,5)",
+      "value": 28,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "diameter of DtT_2, n=4",
+      "value": 27,
+      "output_file": "results.json"
+    }
+  ]
+}
