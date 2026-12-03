@@ -250,6 +250,18 @@ class Reproducibility(unittest.TestCase):
         self.assertTrue(r.ok, r.errors)
         self.assertFalse(r.summary["executed"])
 
+    def test_large_integer_claimed_result_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = pathlib.Path(tmp) / "bundle"
+            shutil.copytree(SELF / "should_pass/repro_bio0001", bundle)
+            manifest = bundle / "repro.json"
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            data["claimed_results"] = [{"metric": "exact_count", "value": 2**1024}]
+            manifest.write_text(json.dumps(data), encoding="utf-8")
+
+            result = sci_check.check_file(manifest)
+            self.assertTrue(result.ok, result.errors)
+
     def test_bad_manifests(self) -> None:
         for d, needle in (("repro_checksum_mismatch", "SHA-256 mismatch"), ("repro_unpinned_requirements", "not pinned"),
                           ("repro_unpinned_requirements", "VCS"), ("repro_path_traversal", "inside the manifest folder"),

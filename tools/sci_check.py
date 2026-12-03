@@ -768,7 +768,8 @@ def check_repro(path: pathlib.Path, res: SciResult) -> None:
         if n == 0:
             res.fail("requirements file is empty (pin every dependency, e.g. numpy==2.1.3)")
     for r in data["claimed_results"]:
-        if not math.isfinite(r["value"]):
+        value = r["value"]
+        if isinstance(value, float) and not math.isfinite(value):
             res.fail(f"claimed result {r['metric']}: value must be finite")
         if r.get("output_file"):
             t = _inside(base, r["output_file"])
