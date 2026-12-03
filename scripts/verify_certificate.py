@@ -25,8 +25,8 @@ import submission_lib as sl  # noqa: E402
 ENVELOPE_KEYS = frozenset({"payload_sha256", "signature_scheme", "public_key_ed25519", "signature"})
 
 
-def verify_certificate(cert: dict[str, Any], expected_public_key_hex: str | None = None) -> tuple[bool, bool, str]:
-    """Return (valid, cryptographically_signed, message) for one certificate dict."""
+def verify_certificate(cert: object, expected_public_key_hex: str | None = None) -> tuple[bool, bool, str]:
+    """Return (valid, cryptographically_signed, message) for one certificate value."""
     if not isinstance(cert, dict):
         return False, False, "certificate is not a JSON object"
     if cert.get("schema") != "unsolved.science/certificate/v2":
@@ -65,7 +65,7 @@ def verify_certificate(cert: dict[str, Any], expected_public_key_hex: str | None
 
 
 def verify_leaderboard_file(path: pathlib.Path, expected_public_key_hex: str | None = None) -> tuple[int, int, list[str]]:
-    """Verify every certificate in a leaderboard.json file. Returns (total, signed, errors)."""
+    """Verify each leaderboard record's certificate. Return (records checked, signed, errors)."""
     data = json.loads(path.read_text(encoding="utf-8"))
     pub = expected_public_key_hex or (data.get("certificates") or {}).get("public_key_ed25519")
     total = 0
@@ -74,11 +74,8 @@ def verify_leaderboard_file(path: pathlib.Path, expected_public_key_hex: str | N
     for contributor in data.get("contributors", []):
         handle = contributor.get("handle", "?")
         for idx, rec in enumerate(contributor.get("verified_baselines", [])):
-            cert = rec.get("certificate")
-            if not isinstance(cert, dict):
-                continue
             total += 1
-            ok, is_signed, msg = verify_certificate(cert, expected_public_key_hex=pub)
+            ok, is_signed, msg = verify_certificate(rec.get("certificate"), expected_public_key_hex=pub)
             if is_signed:
                 signed += 1
             if not ok:
@@ -98,7 +95,7 @@ def main() -> int:
         if errors:
             for e in errors[:20]:
                 print(f"[FAIL] {e}", file=sys.stderr)
-            print(f"Verified {total} certificate(s): {len(errors)} FAILED", file=sys.stderr)
+            print(f"Checked {total} leaderboard record(s): {len(errors)} FAILED", file=sys.stderr)
             return 1
         print(f"OK: {total} certificate(s) verified ({signed} Ed25519-signed, {total - signed} unsigned SHA-256 only).")
         return 0
