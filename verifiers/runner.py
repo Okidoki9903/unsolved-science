@@ -47,7 +47,7 @@ def run_pipeline(
             "points_eligible": False,
         }
 
-    plugin = resolve_plugin(problem_id, plugin_override=plugin_override)
+    plugin = resolve_plugin(problem_id, plugin_override=plugin_override, submission_dir=submission_dir)
     with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
         fut = pool.submit(plugin.verify, problem_id, submission_dir)
         try:
