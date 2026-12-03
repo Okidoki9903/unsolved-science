@@ -552,6 +552,23 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r.verdict, "PASS")
             self.assertLess(r.metric_value or 9.0, 0.5)
 
+    def test_climate_earth_compares_rmse_before_rounding(self) -> None:
+        plugin = resolve_plugin("GEO-0001")
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "forecast.json"
+            for error, verdict in ((0.4999998, "PASS"), (0.5, "FAIL"), (0.5000002, "FAIL")):
+                with self.subTest(error=error):
+                    path.write_text(json.dumps({
+                        "latitudes": [0.0],
+                        "forecast": [error],
+                        "truth": [0.0],
+                        "record_threshold": 0.5,
+                    }), encoding="utf-8")
+                    result = plugin.verify("GEO-0001", path)
+                    self.assertEqual(result.verdict, verdict)
+                    self.assertEqual(result.strictly_beats_record, verdict == "PASS")
+                    self.assertAlmostEqual(result.metric_value, error, places=12)
+
     def test_runner_and_readonly_grader_guard(self) -> None:
         # Read-only grader guard blocks tampering PRs
         errs = check_grader_readonly(["submissions/solutions/CS-0001/hack.json", "verifiers/cs_algorithms.py"])

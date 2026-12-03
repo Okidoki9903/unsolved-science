@@ -25,7 +25,7 @@ def latitude_weighted_rmse(
     if w_sum <= 0.0:
         raise ValueError("Sum of latitude weights must be positive.")
     mse = sum(w * ((f - y) ** 2) for w, f, y in zip(weights, forecast, truth)) / w_sum
-    return round(math.sqrt(mse), 6)
+    return math.sqrt(mse)
 
 
 def latitude_weighted_acc(
