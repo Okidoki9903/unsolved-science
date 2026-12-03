@@ -13,7 +13,7 @@
     "hardware": "Linux CPU with C++20 compiler, at least 2 GB free for simultaneous searches"
   },
   "random_seed": 913792,
-  "deterministic_notes": "The archived generator tuple is used directly. All matrix, syndrome, tree-gauge, rank, word and lifting computations are exact. Exhaustive searches are replayed only if explicitly requested; the prime-power construction does not by itself establish growing distance. The two archived level-two traversals use on-demand syndrome neighborhoods and concrete local stabilizer XOR certificates; use --rerun-level2 to regenerate their receipts.",
+  "deterministic_notes": "The archived generator tuple is used directly. All matrix, syndrome, tree-gauge, rank, word and lifting computations are exact. Exhaustive searches are replayed only if explicitly requested; the prime-power construction does not by itself establish growing distance. The two archived level-two traversals use on-demand syndrome neighborhoods and concrete local stabilizer XOR certificates; use --rerun-level2 to regenerate their receipts. The rank and intermediate-cover supplement replays via python replay_middle.py; see middle-proof.md and middle-summary.json for the independent affine/coset rank checks, orbit certificate receipts, and scopes.",
   "datasets": [
     {
       "name": "Marked cover template",
@@ -39,7 +39,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "f673156d8f50b5c76ab341f1f2faeb77a1a53233f25d18cca1edaeb97e5689f8"
+      "sha256": "8ae0fdcb12f6a71a699d0e8c8835b9fef3abd99d861fd6f9a64615969395b552"
     },
     {
       "path": "audit-summary.json",
@@ -126,6 +126,98 @@
       "sha256": "74cf6385445bb544caaefed3a6a39deab909c45b6e346e222f2757cc12d932de"
     },
     {
+      "path": "middle-check-certificates.py",
+      "sha256": "8deb5ee119a52fd1a18f22741c5e05225435f02e223c992dcf7e258d9eae29e6"
+    },
+    {
+      "path": "middle-fast-s0-receipts-1.zip",
+      "sha256": "396e59154b4ab9cd5c56be350ce8e06972e1ec051dfff71432d5ee15dc2a973d"
+    },
+    {
+      "path": "middle-fast-s0-receipts-2.zip",
+      "sha256": "b2075a28264236bd9495af4ff7da8adb87739be9e188ac5774524e7bea42a603"
+    },
+    {
+      "path": "middle-fast-s0-receipts-3.zip",
+      "sha256": "a61ef8fe75a9e2efe266416aac170e271fa82ce94a18d30c3cb0a75de2cedd3f"
+    },
+    {
+      "path": "middle-fast-s0-receipts-4.zip",
+      "sha256": "37b4210863e6f43861290b39ec9f790dde464fa6ac6ea4475cfba74cac292f68"
+    },
+    {
+      "path": "middle-fast-s1-receipts-1.zip",
+      "sha256": "1341e3c1b6cff80ebcdad6d42f61fbbfdb73f7648a0643bd6708b193b1586353"
+    },
+    {
+      "path": "middle-fast-s1-receipts-2.zip",
+      "sha256": "a25cb010ba4a24a09cce60beaf2273aca5bc65df812f1f6c16624163e6903742"
+    },
+    {
+      "path": "middle-fast-s1-receipts-3.zip",
+      "sha256": "4f5e1788fec475601d5fd389b563a8b322f41b60982cefc3f4db890c69cd5b35"
+    },
+    {
+      "path": "middle-fast-s1-receipts-4.zip",
+      "sha256": "0d851d354df69113717e62c11b49907cbe32777b41a5e94bfc3a7f661c43c96c"
+    },
+    {
+      "path": "middle-fast.cpp",
+      "sha256": "48a047c1a4b298e0d6bd1365254b97e7767a09adc2a55a51cc853c92c12162a7"
+    },
+    {
+      "path": "middle-parity-s0-receipts-1.zip",
+      "sha256": "a60f2d657f884e1699f798baf7c261ed996587cf946e7d59f2ceffb957119bed"
+    },
+    {
+      "path": "middle-parity-s0-receipts-2.zip",
+      "sha256": "cce4d1085bdf2ac62a78ea02a2ecbc45dbc70208ea49f2952734556c9d9ffe8e"
+    },
+    {
+      "path": "middle-parity-s0-receipts-3.zip",
+      "sha256": "ea1134819b8453717666c145221c2b8f6dd3d6226c75af99608eb8a135a45dd7"
+    },
+    {
+      "path": "middle-parity-s0-receipts-4.zip",
+      "sha256": "6bd581d5fc997f77afb070b923e5b7ec0068983021033617e099f7f42c68f6d2"
+    },
+    {
+      "path": "middle-parity-s1-receipts-1.zip",
+      "sha256": "483871d3091e2e83905fe6bfbf5ac0c3b3d36da39e1abcc63d8228f4721e8333"
+    },
+    {
+      "path": "middle-parity-s1-receipts-2.zip",
+      "sha256": "42af909d6e5ab3328f7890f934d6f17df27e2086c305781dc3d638a72a8e11fc"
+    },
+    {
+      "path": "middle-parity-s1-receipts-3.zip",
+      "sha256": "5b846c4f9ea672e3625912c7a6718b18fb42bfc8021d2c3e04f3d3a51ba3c1c2"
+    },
+    {
+      "path": "middle-parity-s1-receipts-4.zip",
+      "sha256": "cfb499a9a11ee042ee37c8259172e8a2227730b2e05db334457c6c00115c3d0d"
+    },
+    {
+      "path": "middle-parity.cpp",
+      "sha256": "216c583d9d13153b9770e7dcc1f1e75c61adea8fb41f56842bbe4d075cfa9a50"
+    },
+    {
+      "path": "middle-proof.md",
+      "sha256": "69805bc1fcc1c03a1e80ac09d2b9554826fbcb89bcadfeeadf97ecf65621de2e"
+    },
+    {
+      "path": "middle-rank-affine.py",
+      "sha256": "b53f95de634499a00edad65316fcc58523cc070b7dc20721fed707a15a688bdb"
+    },
+    {
+      "path": "middle-rank-direct.py",
+      "sha256": "2c0a3b225002a9e48b17b365a303f88277d94f86e815c40fc3550b4008b3beeb"
+    },
+    {
+      "path": "middle-summary.json",
+      "sha256": "2fffecb084a50947ff5261a661874ebe3e395a4f562f564b69f1ff9a408eacb5"
+    },
+    {
       "path": "parity_dense_active.cpp",
       "sha256": "d8d9a960664e37f6a4df5c615ac9a938649f1f58416c849c904084c57807f358"
     },
@@ -140,6 +232,10 @@
     {
       "path": "replay_level2.py",
       "sha256": "f0b089f3157febae13dc91086cd8aeda02880079f2625103bce6d3288cd7fbbe"
+    },
+    {
+      "path": "replay_middle.py",
+      "sha256": "7bce7b7fb5d028940fb513829718cd1da8c1d43035c9c9ca9de2372ec38f9a21"
     },
     {
       "path": "requirements.txt",

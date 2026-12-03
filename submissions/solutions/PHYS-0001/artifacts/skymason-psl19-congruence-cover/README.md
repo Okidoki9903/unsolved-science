@@ -31,3 +31,9 @@ The existing eight-layer one-flag calendar passes an independent relative-coordi
 The bound is finite and one-sided. It does not show that distance grows like the square root of code size, or estimate or optimize a circuit-level noise threshold.
 
 Replay: run `python level2-verify-incidences.py`, `python level2-symbolic-calendar.py`, and `python replay_level2.py` for the independent label, timing and certificate checks. Add `--rerun` to the last command to compile the exhaustive C++20 traversals and match every archived receipt. Adjust `--workers` for available CPU cores.
+
+## Exact rank and intermediate cover supplement
+
+The [rank reduction and 19-fold intermediate cover](middle-proof.md) provide exact ranks for the 445,697,820-qubit regular second level. Its logical count is exactly 70,373,340. The middle 1,234,620-qubit code has exactly 194,940 logical qubits, and the same weight-six checks and exact 3/19 rate. The intermediate exhaustive search rules out both logical sectors through weight 18; the independent opposite-root search excludes through 16. The parity-preserving map to the first level excludes odd weight 19, so the intermediate distance is at least 20. The first-level distance lower bound separately improves to 21 by extending its prior exact rowspace search. No exact distance, asymptotic growth or noise threshold is claimed.
+
+Run `python replay_middle.py` for the rank and certificate checks. Add `--rerun` to repeat the exhaustive coset searches, or `--rerun-base20` to rerun the first-level cutoff. These use the same verified mod-361 incidences as the original second-level submission.

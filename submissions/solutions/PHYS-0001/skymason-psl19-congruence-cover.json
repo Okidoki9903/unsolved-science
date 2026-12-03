@@ -12,7 +12,7 @@
   "proof_file": "artifacts/skymason-psl19-congruence-cover/repro.json",
   "reduction": {
     "target": "Test whether another label assignment on the marked 8-by-19 template gives a finite code whose static distance exceeds the original distance-18 cover.",
-    "argument": "The new regular cover has exact binary rank 27,360 per sector, rate 3/19 and weight six. A complete symmetry-reduced search excludes both logical sectors through weight 19, and a second odd-subset search independently excludes through weight 18. The eight-layer calendar passes all local wire and ordering checks. A full rank-six modular Jacobian lifts the label assignment through powers of 19, giving connected covers at constant rate. At level two the proportional rank bound is retained and a direct orbit-local search with explicit stabilizer certificates proves distance at least 21 on 445,697,820 qubits. A separate odd-subset traversal proves distance at least 18 there. No growth law or circuit-noise threshold is claimed."
+    "argument": "The new regular cover has exact binary rank 27,360 per sector, rate 3/19 and weight six. A complete symmetry-reduced search excludes both logical sectors through weight 19, and a second odd-subset search independently excludes through weight 18. The eight-layer calendar passes all local wire and ordering checks. A full rank-six modular Jacobian lifts the label assignment through powers of 19, giving connected covers at constant rate. At level two the proportional rank bound is retained and a direct orbit-local search with explicit stabilizer certificates proves distance at least 21 on 445,697,820 qubits. A separate odd-subset traversal proves distance at least 18 there. No growth law or circuit-noise threshold is claimed. The three congruence-kernel hyperplane orbit representatives certify exact full row ranks at level two. A degree-19 intermediate code of 1,234,620 qubits has exact rate 3/19 and distance at least 20, established by exhaustive local searches and odd-weight projection to level one."
   },
   "novelty": {
     "class": "special_case",
@@ -27,7 +27,7 @@
     "honest_size": "brick",
     "honest_size_reason": "This extends one public marked template, not the whole problem.",
     "if_scaled": "Further distance work on the connected lifts could test whether this approach supports growing distance.",
-    "limits": "Exact distances are not known; the first and second level lower bounds are 20 and 21. Neither square-root distance scaling nor a circuit-noise threshold has been established."
+    "limits": "Exact distances are unknown. Verified lower bounds: 21 at level one, 20 at the intermediate size and 21 at level two. Neither square-root distance growth nor a circuit-noise threshold has been established."
   },
   "references": [
     "https://github.com/Okidoki9903/unsolved-science/pull/3991",
