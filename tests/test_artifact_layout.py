@@ -125,6 +125,69 @@ class LayoutResultTests(unittest.TestCase):
         )
 
 
+class ReferencedArtifactTests(unittest.TestCase):
+    def test_pr_rechecks_manifest_when_its_artifact_is_edited_or_moved(self) -> None:
+        import contextlib
+        import io
+        import subprocess
+        from unittest import mock
+
+        with mock.patch.object(sys, "path", [str(ROOT / "scripts"), *sys.path]):
+            import verify_submissions as vs
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td).resolve()
+            submissions = root / "submissions"
+            solutions = submissions / "solutions"
+            home = solutions / "CS-0001"
+            manifest = home / "rynkatze-spec-audit-ring-vs-q.json"
+            artifact = home / "artifacts" / "rynkatze-spec-audit-ring-vs-q-reproducer.json"
+            artifact.parent.mkdir(parents=True)
+            manifest.write_bytes((ROOT / manifest.relative_to(root)).read_bytes())
+            artifact.write_text("{}", encoding="utf-8")
+
+            def git(*args: str) -> None:
+                subprocess.run(
+                    ["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid", *args],
+                    cwd=root, check=True, capture_output=True,
+                )
+
+            def verify(base: str) -> tuple[int, str]:
+                output = io.StringIO()
+                with (
+                    mock.patch.object(vs, "ROOT", root),
+                    mock.patch.multiple(
+                        sl, ROOT=root, SUBMISSIONS=submissions, SOLUTIONS_DIR=solutions,
+                        GRAVEYARD_DIR=submissions / "graveyard",
+                    ),
+                    mock.patch.object(sl, "catalog", return_value={"CS-0001": {"id": "CS-0001"}}),
+                    mock.patch.object(sys, "argv", ["verify_submissions.py", "--base", base]),
+                    mock.patch.dict("os.environ", {"GITHUB_STEP_SUMMARY": ""}),
+                    contextlib.redirect_stdout(output),
+                ):
+                    status = vs.main()
+                return status, output.getvalue()
+
+            git("init")
+            git("add", ".")
+            git("commit", "-m", "Add audit and its evidence")
+            status, output = verify("HEAD")
+            self.assertEqual(status, 0, output)
+            self.assertIn("0 file(s)", output)
+
+            artifact.write_text('{"updated": true}', encoding="utf-8")
+            git("commit", "-am", "Update audit evidence")
+            status, output = verify("HEAD^")
+            self.assertEqual(status, 0, output)
+            self.assertIn(f"[PASS] {manifest.relative_to(root)}", output)
+
+            git("mv", str(artifact), str(artifact.with_name("renamed.json")))
+            git("commit", "-m", "Rename audit evidence")
+            status, output = verify("HEAD^")
+            self.assertEqual(status, 1, output)
+            self.assertIn("artifact_file not found", output)
+
+
 class WorkingTreeScanTests(unittest.TestCase):
     def test_repo_has_no_stray_artifact_paths(self) -> None:
         self.assertEqual(sl.stray_artifact_paths(), [])
