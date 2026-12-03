@@ -30,6 +30,7 @@ class LiveCounterTests(unittest.TestCase):
                         }
                     },
                     "pullRequests": {
+                        "pageInfo": {"hasNextPage": False},
                         "nodes": [
                             {
                                 "updatedAt": "2026-12-01T14:10:00Z",
@@ -58,6 +59,22 @@ class LiveCounterTests(unittest.TestCase):
         self.assertEqual(metrics["active_contributors_60m"], 2)
         # bob (PENDING) + carol (EXPECTED); maintainer PR excluded
         self.assertEqual(metrics["open_prs_in_ci"], 2)
+        self.assertNotIn("open_prs_in_ci_sample_size", metrics)
+
+    def test_live_metrics_report_the_ci_sample_when_more_prs_exist(self) -> None:
+        now = dt.datetime(2026, 12, 1, 14, 30, 0, tzinfo=dt.timezone.utc)
+        completed_pr = {"commits": {"nodes": [{"commit": {"statusCheckRollup": {"state": "SUCCESS"}}}]}}
+        pull_requests = {
+            "pageInfo": {"hasNextPage": True},
+            "nodes": [completed_pr] * 100,
+        }
+        payload = {"data": {"repository": {"pullRequests": pull_requests}}}
+
+        metrics = ulc.compute_live_metrics(payload, now, excluded=frozenset())
+
+        self.assertEqual(metrics["open_prs_in_ci"], 0)
+        self.assertEqual(metrics["open_prs_in_ci_sample_size"], 100)
+        self.assertIn("hasNextPage", ulc.GRAPHQL_QUERY)
 
     def test_live_counter_workflow_dispatches_deploy_without_pushing_to_main(self) -> None:
         wf = (ROOT / ".github" / "workflows" / "live-counter.yml").read_text(encoding="utf-8")
