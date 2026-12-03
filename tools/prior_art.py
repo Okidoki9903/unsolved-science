@@ -527,10 +527,15 @@ def check_prior_art(
 
 def extract_submission_inputs(path: pathlib.Path) -> tuple[str, str, str, list[str]]:
     data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("submission must be a JSON object")
+    contribution_type = data.get("contribution_type")
+    if contribution_type is not None and not isinstance(contribution_type, str):
+        raise ValueError("submission contribution_type must be a string")
     pid = str(data.get("problem_id") or "")
     summary = str(data.get("summary") or "")
     nov = data.get("novelty") if isinstance(data.get("novelty"), dict) else {}
-    declared = str(nov.get("class") or ("unlabeled" if data.get("contribution_type") in sl.NOVELTY_REQUIRED_TYPES else "informational"))
+    declared = str(nov.get("class") or ("unlabeled" if contribution_type in sl.NOVELTY_REQUIRED_TYPES else "informational"))
     theorems: list[str] = []
     payload = data.get("payload") if isinstance(data.get("payload"), dict) else {}
     if isinstance(payload.get("theorems"), list):
@@ -586,7 +591,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         try:
             pid, summary, declared, thms = extract_submission_inputs(t)
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, ValueError) as exc:
             reports.append({"submission_path": sl.rel(t), "status": "unchecked", "error": str(exc)})
             continue
         rep = check_prior_art(

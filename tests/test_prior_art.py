@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -14,6 +15,25 @@ import prior_art as pa  # noqa: E402
 
 
 class PriorArtTests(unittest.TestCase):
+    def test_malformed_submissions_do_not_abort_the_report(self) -> None:
+        valid = ROOT / "submissions" / "solutions" / "FORM-21939" / "unbowedgod-bus-arbitration-q1-lean4.json"
+        cases = (
+            (b"[]", "JSON object"),
+            (b'{"contribution_type": []}', "contribution_type must be a string"),
+            (b"\xff", "utf-8"),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            source = pathlib.Path(tmp) / "malformed.json"
+            output = pathlib.Path(tmp) / "report.json"
+            for content, error in cases:
+                with self.subTest(error=error):
+                    source.write_bytes(content)
+                    self.assertEqual(pa.main([str(source), str(valid), "--out", str(output)]), 0)
+                    malformed, checked = json.loads(output.read_text(encoding="utf-8"))["reports"]
+                    self.assertEqual(malformed["status"], "unchecked")
+                    self.assertIn(error, malformed["error"])
+                    self.assertEqual(checked["problem_id"], "FORM-21939")
+
     def test_exact_local_index_hit_forces_needs_novelty_review(self) -> None:
         index = [
             {
