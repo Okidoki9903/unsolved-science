@@ -179,9 +179,14 @@ def open_review_issue_for_packet(
     if dry_run:
         return {"action": "dry_run", "title": title, "labels": labels, "mentions": mentions, "body": body}
 
-    status, existing = req("GET", f"/repos/{repo}/issues?labels=expert-review&state=all&per_page=100", None)
-    if status == 200 and isinstance(existing, list):
-        sub_marker = f"<!-- submission-path:{packet['submission_path']} -->"
+    sub_marker = f"<!-- submission-path:{packet['submission_path']} -->"
+    per_page = 100
+    page = 1
+    while True:
+        path = f"/repos/{repo}/issues?labels=expert-review&state=all&per_page={per_page}&page={page}"
+        status, existing = req("GET", path, None)
+        if status != 200 or not isinstance(existing, list):
+            raise RuntimeError(f"GitHub issue lookup failed ({status}) on page {page}: {existing}")
         for iss in existing:
             iss_body = str(iss.get("body") or "")
             if REVIEW_REQUEST_MARKER in iss_body and sub_marker in iss_body:
@@ -191,6 +196,9 @@ def open_review_issue_for_packet(
                     "url": iss.get("html_url"),
                     "mentions": mentions,
                 }
+        if len(existing) < per_page:
+            break
+        page += 1
 
     ensure_label(repo, "expert-review", "5319e7", "Machine-checked discovery awaiting external domain review", req)
     ensure_label(repo, labels[1], "1d76db", f"Domain routing label ({packet.get('domain')})", req)
