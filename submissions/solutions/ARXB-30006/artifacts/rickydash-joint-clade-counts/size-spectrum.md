@@ -102,3 +102,5 @@ LEAN_PATH=. leanchecker SizeSpectrum
 ~~~
 
 The analytic results use the written growing-coordinate and signed occupation bounds and await expert review. The fluctuation scale of $D_n$, whether its centered law has a Gaussian limit, and a finite onset for the limiting proportions remain open. The finite results use model trees.
+
+A subsequent calculation gives the logarithmic corrections to the expected diversity and the entire expected multiplicity vector, with independently checked finite expectations through 1,024 leaves. [Expansion and finite comparisons](./diversity-correction.md)

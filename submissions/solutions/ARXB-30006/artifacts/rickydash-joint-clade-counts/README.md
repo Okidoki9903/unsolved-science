@@ -43,3 +43,5 @@ With the catalog’s pinned Lean environment, compile JointCounts.lean using the
 For counts at growing sizes and the number of distinct sizes present, the companion proofs include replay commands, finite distributions and their independent checks. [Growing-size counts](growing-counts.md) · [Size diversity and multiplicities](size-spectrum.md)
 
 The smallest leaf count absent from all clades grows as a power of one half, with explicit upper and lower probability bounds. At 128 leaves its exact median is 14. A growing-window coupling also gives the typical lengths of runs of consecutive present or absent sizes. [Proof and finite results](./first-absent.md)
+
+At 1,024 leaves the model averages 103.5882 distinct internal clade sizes. The leading estimate is 82.3282, and a proved logarithmic correction raises it to 105.2704. A marginal Poisson error bound gives corrections for all expected multiplicities. [Proof, finite comparisons and replay](./diversity-correction.md)

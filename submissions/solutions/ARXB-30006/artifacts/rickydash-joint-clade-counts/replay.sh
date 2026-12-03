@@ -1,0 +1,16 @@
+#!/bin/sh
+# Run from the artifact directory with the pinned Python packages installed.
+set -eu
+out=${1:-replay}
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+
+python finite.py "$out"
+python certify.py "$out"
+python growing_counts.py "$out/growing-counts.json"
+python verify_growing_counts.py "$out/growing-counts.json" > "$out/growing-verification.json"
+python size_spectrum.py "$out/size-spectrum.json"
+python verify_size_spectrum.py "$out/size-spectrum.json" > "$out/size-spectrum-verification.json"
+python first_absent.py > "$out/first-absent.json"
+python verify_first_absent.py "$out/first-absent.json" > "$out/first-absent-verification.json"
+python diversity_correction.py > "$out/diversity-correction.json"
+python verify_diversity_correction.py "$out/diversity-correction.json" > "$out/diversity-correction-verification.json"

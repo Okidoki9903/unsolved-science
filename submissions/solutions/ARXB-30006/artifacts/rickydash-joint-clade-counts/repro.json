@@ -3,16 +3,16 @@
   "problem_id": "ARXB-30006",
   "title": "Joint clade-size count laws and limiting covariances for critical beta-splitting phylogenies",
   "entrypoint": {
-    "script": "finite.py",
-    "command": "python finite.py replay && python certify.py replay && python growing_counts.py replay/growing-counts.json && python verify_growing_counts.py replay/growing-counts.json > replay/growing-verification.json && python size_spectrum.py replay/size-spectrum.json && python verify_size_spectrum.py replay/size-spectrum.json > replay/size-spectrum-verification.json && python first_absent.py > replay/first-absent.json && python verify_first_absent.py replay/first-absent.json > replay/first-check.json"
+    "script": "replay.sh",
+    "command": "sh replay.sh replay"
   },
   "environment": {
-    "python": "3.11.3",
+    "python": "3.12.14",
     "requirements": "requirements.txt",
-    "hardware": "CPU"
+    "hardware": "CPU, C++17 g++ with unsigned __int128 (tested with GCC 14.2.0)"
   },
   "random_seed": 0,
-  "deterministic_notes": "No stochastic sampling. Finite joint distributions use exact rational arithmetic. The series uses FLINT/Arb certified real balls at 128 bits with an analytic remainder. Lean and Mathlib v4.36.0 check selected lemmas. The growing-coordinate calculations use FLINT/Arb with 160 and 256 bits, an independent moment recursion, and exact rational joint probability tables. The size-diversity calculation uses 176-bit Arb probability polynomials, 1024-bit marked-subset inversion and independent rational tree enumeration. first_absent.py uses outward binary64 intervals and exact signed rational sums. An independent 60-bit integer calculation and exact small-tree mask unions check the quantiles and five-size laws. FirstAbsent.lean checks the integer carry identity.",
+  "deterministic_notes": "Exact rational joint-profile enumeration, FLINT/Arb covariance enclosures and occupation recurrences. Growing-size moments use independent root-split recursions. Size-spectrum histograms use 176-bit Arb and 1024-bit marked-subset inversion. First absent sizes use binary64 intervals and exact rational sums checked by dyadic intervals and small-tree enumeration. The diversity correction uses 60-bit integer intervals, a separate oriented per-leaf recursion, two infinite sums, half-integer derivatives and binomial inversion. The old 4098-leaf covariance example uses binary64. Its last digits can vary by BLAS implementation. Lean 4.36.0 checks selected lemmas. JointCounts.lean also uses Mathlib v4.36.0. No stochastic sampling.",
   "datasets": [
     {
       "name": "Published mathematical specification only; the reproduction requires no empirical datasets",
@@ -24,6 +24,10 @@
   ],
   "files": [
     {
+      "path": "DiversityCorrection.lean",
+      "sha256": "7bd68ca757b47fe40f41b05e7a01095c601cc05b0d456e8a73ac7caf952fed93"
+    },
+    {
       "path": "FirstAbsent.lean",
       "sha256": "6a991bf67fa63b09cf837c0deceff553d72d86d33ec49cf3a8ec7902f8b2a5b7"
     },
@@ -33,7 +37,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "9d694c1f07e8a3fc91f4db8d04f2aec5825299f9639faa2cc5d51f4c14bdb36a"
+      "sha256": "55ad113cb7fbde4b8a88c75bd8d37f40077788b088adc8e3496cb23c9e897206"
     },
     {
       "path": "SizeSpectrum.lean",
@@ -44,8 +48,20 @@
       "sha256": "6ad10c23824a2772233ae19eaf21ba496491ba39a5fe650381e3938d21ce807f"
     },
     {
+      "path": "diversity-correction.md",
+      "sha256": "4b9669c139d331674de1e5bc44cf5f851498dded28cdee5e1a5b3427cfbcfb49"
+    },
+    {
+      "path": "diversity_correction.py",
+      "sha256": "dee408d29c32c12b38d75fb0efb9364683a686c25b3c54df45cfd9dc55b094db"
+    },
+    {
       "path": "finite.py",
       "sha256": "2ea33128e6ac833c78f439ea6a79aefb5ee9e3d6cd3d64b790b30be7f25c6b55"
+    },
+    {
+      "path": "finite_diversity.cpp",
+      "sha256": "58d9c3d9a4192fc924bebbfc5320c6d1ee2a0f73fcee3ac2ea46c3cb6a0a4040"
     },
     {
       "path": "first-absent.md",
@@ -68,12 +84,24 @@
       "sha256": "4ec81b3c85868e01d9471edf3f79b0d5ebeb4a8e4d7d6996b8aeb53802861304"
     },
     {
+      "path": "replay.sh",
+      "sha256": "c8919aff71fc961c9cd95c7dc7b44477fcce40e0247fb57108c2d636139c51e4"
+    },
+    {
       "path": "requirements.txt",
       "sha256": "b068c8d8ff79d7edd351cd30be7338b14f9730f125d844e5a0e515ee03be3240"
     },
     {
       "path": "results/certified-covariances.json",
       "sha256": "2316920a7b617b126ee83ff83598c7490c0100c8924555e014a5552f21879c3b"
+    },
+    {
+      "path": "results/diversity-correction-verification.json",
+      "sha256": "fbdc57e6541372a50908f744124e04e981d4176aee86f96b31cf164c689c7c0d"
+    },
+    {
+      "path": "results/diversity-correction.json",
+      "sha256": "038b66d887568883d72b7ddc16f8d19d6c9954dc033cd8c54b414f25ef1625a9"
     },
     {
       "path": "results/exact-checks.json",
@@ -109,11 +137,15 @@
     },
     {
       "path": "size-spectrum.md",
-      "sha256": "d211482616ae44f86a92ac0e819e2c05014511f91954e46ae2d317d25419779f"
+      "sha256": "6a1310df3de12f8809b4bbffcd7d8045ea7a5cfd605031c8cfe29b07969b37bf"
     },
     {
       "path": "size_spectrum.py",
       "sha256": "c777dd2040aac99f2b30739df5ca1aa737ca5e31b2efc9d6860d48de11247967"
+    },
+    {
+      "path": "verify_diversity_correction.py",
+      "sha256": "5862c832a9e3a5e3e31e2626752190a0da5135695774544332741210e2df4863"
     },
     {
       "path": "verify_first_absent.py",
@@ -147,7 +179,8 @@
     {
       "metric": "Two/three-tip count correlation in a 4098-leaf model tree",
       "value": -0.2756404518415984,
-      "output_file": "results/exact-checks.json"
+      "output_file": "results/exact-checks.json",
+      "tolerance": 1e-12
     },
     {
       "metric": "Independently checked growing-size finite cases",
@@ -188,6 +221,24 @@
       "metric": "First absent size upper quartile at 128 leaves",
       "value": 17,
       "output_file": "results/first-absent.json"
+    },
+    {
+      "metric": "Expected number of distinct internal clade sizes at 1024 leaves",
+      "value": 103.5881942395,
+      "tolerance": 1e-09,
+      "output_file": "results/diversity-correction.json"
+    },
+    {
+      "metric": "Explicit first corrected expectation at 1024 leaves",
+      "value": 105.2704246245,
+      "tolerance": 1e-09,
+      "output_file": "results/diversity-correction.json"
+    },
+    {
+      "metric": "Marginal Poisson total variation for size 46 at 1024 leaves",
+      "value": 0.0259771945,
+      "tolerance": 1e-09,
+      "output_file": "results/diversity-correction.json"
     }
   ]
 }
