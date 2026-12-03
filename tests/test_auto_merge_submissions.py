@@ -566,6 +566,16 @@ class SelectAndBudgetTests(unittest.TestCase):
         self.assertTrue(targeted)
         self.assertEqual(prs, [])
 
+    def test_commit_lookup_ignores_pr_whose_head_moved(self) -> None:
+        client = _FakeClient()
+        _ready_submission(client, 13, "new-sha")
+        client.sha_index["old-sha"] = client.sha_index["new-sha"]
+        client.head_index["alice:submit/y"] = client.sha_index["new-sha"]
+        prs, targeted = am.select_prs(client, sha="old-sha", numbers=[], head="alice:submit/y")
+        self.assertTrue(targeted)
+        self.assertEqual(prs, [])
+        self.assertEqual(client.head_calls, ["alice:submit/y"])
+
     def test_fork_pr_found_by_head_when_sha_lookup_is_empty(self) -> None:
         # commits/{sha}/pulls returns [] for fork PRs; the head lookup finds them.
         client = _FakeClient()
