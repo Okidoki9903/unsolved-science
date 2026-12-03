@@ -6,7 +6,7 @@
   "models_or_engines": [
     "GPT-6"
   ],
-  "summary": "In 44 CGMacros wearers, 95.96% of the arm–abdomen gap survived optimal within-day reassignment. In a separate 18-person arm–wrist study, 68.46% survived unrestricted within-person reassignment using the time-series labels and 55.63% using two other panels' labels. Six returning participants retained 65.42%. In a separate six-adult, three-commercial-monitor trial, five adults contributed nine visits with all comparisons at two minutes. The residual was 67.15% across 11,371 pair observations. All twelve visits contributed at 150 seconds, leaving 67.63%. Limiting each new match to 15 minutes left 99.64% on the two-minute support. The median horizon needed to attain the unrestricted minimum was 19.85 hours across the 27 complete-visit comparisons. In the independent Minnesota bilateral Libre Pro cohort, 13 adults supplied 54,176 pairs on 677 days. Unrestricted within-day reassignment retained 89.31% of the mean difference, and a 15-minute limit retained 99.9945%. In seven CHARM sweat-ring sessions from two people, 234 published clock-time pairs retained 99.21% of the mean gap with a 15-minute limit and 56.60% with unrestricted within-session retiming. Omitting one CGM value reported as 6 mg/dL gave 99.19% and 55.68%. In five Lausanne bilateral Libre Pro wearers, 4,496 time-matched pairs across 48 days had a mean absolute difference of 0.35986 mmol/L. Unrestricted within-day reassignment retained 74.20%. A 15-minute limit permitted only the original complete pairing on every eligible day. In Lausanne the median window needed to attain the unrestricted minimum was 8 h 45 min. A one-hour limit retained 89.45%. In the 24 Boston experiments published in 2014, arbitrary pairings retaining the entire shorter device stream have a participant-weighted disagreement of at least 8.09 mg/dL using 22 visually checked panels and zero lower bounds for the other two. This is a cardinality-conditional lower bound.",
+  "summary": "In 44 CGMacros wearers, 95.96% of the arm–abdomen gap survived optimal within-day reassignment. In a separate 18-person arm–wrist study, 68.46% survived unrestricted within-person reassignment using the time-series labels and 55.63% using two other panels' labels. Six returning participants retained 65.42%. In a separate six-adult, three-commercial-monitor trial, five adults contributed nine visits with all comparisons at two minutes. The residual was 67.15% across 11,371 pair observations. All twelve visits contributed at 150 seconds, leaving 67.63%. Limiting each new match to 15 minutes left 99.64% on the two-minute support. The median horizon needed to attain the unrestricted minimum was 19.85 hours across the 27 complete-visit comparisons. In the independent Minnesota bilateral Libre Pro cohort, 13 adults supplied 54,176 pairs on 677 days. Unrestricted within-day reassignment retained 89.31% of the mean difference, and a 15-minute limit retained 99.9945%. In seven CHARM sweat-ring sessions from two people, 234 published clock-time pairs retained 99.21% of the mean gap with a 15-minute limit and 56.60% with unrestricted within-session retiming. Omitting one CGM value reported as 6 mg/dL gave 99.19% and 55.68%. In five Lausanne bilateral Libre Pro wearers, 4,496 time-matched pairs across 48 days had a mean absolute difference of 0.35986 mmol/L. Unrestricted within-day reassignment retained 74.20%. A 15-minute limit permitted only the original complete pairing on every eligible day. In Lausanne the median window needed to attain the unrestricted minimum was 8 h 45 min. A one-hour limit retained 89.45%. In 24 Boston experiments (2014), pairing every reading of the shorter stream left at least 8.09 mg/dL average disagreement. One source-selected participant supplied 1,088 two-minute pairs. A 15-minute limit retained 99.59% and unrestricted reassignment retained 62.79%.",
   "date": "2026-12-02",
   "agent": "Codex",
   "proof_file": "artifacts/rickydash-retiming-glucose-monitors/repro.json",
@@ -191,12 +191,25 @@
         4490
       ],
       "scope": "Bounds over any pairing with the prescribed number of distinct readings. Direct retiming effects and their percentage remain unmeasured in the 24-person cohort.",
-      "source": "artifacts/rickydash-retiming-glucose-monitors/damiano-2014/README.md"
+      "source": "artifacts/rickydash-retiming-glucose-monitors/damiano-2014/README.md",
+      "representative_figure_8": {
+        "participants": 1,
+        "figure_readings": 1729,
+        "two_minute_pairs": 1088,
+        "original_mae_mg_dl": 21.439020982,
+        "fifteen_minute_mae_mg_dl": 21.351821416,
+        "unrestricted_mae_mg_dl": 13.462114068,
+        "relative_fifteen_minute": 0.99593267,
+        "relative_unrestricted": 0.627925784,
+        "sensitivity_150_seconds_pairs": 1728,
+        "scope": "One source-selected example in 24 participants. The initial pairing is sensitive to the clock grid.",
+        "source": "artifacts/rickydash-retiming-glucose-monitors/damiano-2014/example.md"
+      }
     }
   },
   "novelty": {
     "class": "new_result",
-    "claim_delta": "In the 24-person 2014 Boston cohort, the published device counts and rounded moments certify an average discrepancy of at least 8.09 mg/dL under all maximum-cardinality one-to-one pairings, including any choice of excess readings to discard. The paper compared devices with venous reference glucose. This bound uses between-device discrepancies.",
+    "claim_delta": "Two PDF engines recovered all 1,729 in-window readings in the representative 2014 Boston experiment. On 1,088 time-matched pair observations, unrestricted assignment retained 62.79% of mean disagreement. The 24-person result uses rounded figure summaries and bounds a different estimand.",
     "searched": [
       "primary_source_papers",
       "upstream_pull_requests",

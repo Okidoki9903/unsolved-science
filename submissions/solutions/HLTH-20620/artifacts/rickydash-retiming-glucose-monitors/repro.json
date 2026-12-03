@@ -12,7 +12,7 @@
     "hardware": "CPU"
   },
   "random_seed": 20261202,
-  "deterministic_notes": "CGMacros uses deterministic joins and a seeded participant bootstrap. Open Humans and bench checks use SQL or exact decimal replays. The arm–wrist workbook checks both label interpretations. Boston 2013 uses two PDF engines, primal and dual assignments, and certified time windows. Minnesota replays two archived layouts, clock matching and assignments. CHARM checks OOXML cells, independent assignments and a sensitivity analysis. Lausanne replays GitHub and Zenodo copies, clock alignment, assignment costs and critical windows. Boston 2014 checks rounded figure summaries with separate rational and decimal calculations, exhaustive small assignments, article totals and a repeated example figure.",
+  "deterministic_notes": "CGMacros uses deterministic joins and a seeded participant bootstrap. Open Humans and bench checks use SQL or exact decimal replays. The arm–wrist workbook checks both label interpretations. Boston 2013 uses two PDF engines, primal and dual assignments, and certified time windows. Minnesota replays two archived layouts, clock matching and assignments. CHARM checks OOXML cells, independent assignments and a sensitivity analysis. Lausanne replays GitHub and Zenodo copies, clock alignment, assignment costs and critical windows. Boston 2014 checks rounded figure summaries with separate rational and decimal calculations, exhaustive small assignments, article totals and a repeated example figure. For Boston figure 8, Poppler and PyMuPDF agree on 1,729 marks. An independent dynamic program and dense assignments reproduce its time-restricted and unrestricted costs.",
   "datasets": [
     {
       "name": "CGMacros source archive (Gutierrez-Osuna, Kerr, Mortazavi and Das)",
@@ -228,11 +228,27 @@
     },
     {
       "path": "damiano-2014/README.md",
-      "sha256": "2bae49d427a31a00fb2ace3cb5f9e57cd090b725eee44a748516865ffc8506b3"
+      "sha256": "d72bf83a497e0e0c382da6a5f7a2d7c7bcefb0379ee26861759bbb2dc3a69061"
     },
     {
       "path": "damiano-2014/bounds.py",
       "sha256": "32f9ed8311bb559480f8510d2ee823d2f46887f408b3acfd8428a44de10a428d"
+    },
+    {
+      "path": "damiano-2014/example-results.json",
+      "sha256": "9697a2dcf79fea8500e60af27bc2eda24bf3a042ccbea3bde792954dc51b1f27"
+    },
+    {
+      "path": "damiano-2014/example-verification.json",
+      "sha256": "80d84f9445d2603db3a4caa3473775b4ea242c7faa1fdce1652fc0c70a68aa3f"
+    },
+    {
+      "path": "damiano-2014/example.md",
+      "sha256": "ec80e2d4bc4a0e0bb0328364741022cb71e048e36a119a25cce311260db7534a"
+    },
+    {
+      "path": "damiano-2014/example.py",
+      "sha256": "9c8c3165820a53689eda129eb1bccee3cf1ed175f6157d309e25144d8eb1570f"
     },
     {
       "path": "damiano-2014/extract_legends.py",
@@ -257,6 +273,10 @@
     {
       "path": "damiano-2014/verify.py",
       "sha256": "7687d1a4eada98ed50ca2601044ee01ae951ba994bcdd7ab20f8a0a814c52ec7"
+    },
+    {
+      "path": "damiano-2014/verify_example.py",
+      "sha256": "28eaa8116772f5eba2208fb47f078a6840cc042ac9c54e8a82c6d9b49aed6e9a"
     },
     {
       "path": "fetch.py",
@@ -583,6 +603,11 @@
       "metric": "Boston 2014 maximum-cardinality lower bound using all 24 printed legends, mg/dL",
       "value": 9.03586845,
       "output_file": "damiano-2014/results.json"
+    },
+    {
+      "metric": "Source-selected 2014 Boston example, two-minute initial support, unrestricted fraction remaining",
+      "value": 0.627925784,
+      "output_file": "damiano-2014/example-results.json"
     }
   ]
 }
