@@ -36,23 +36,23 @@ GRADER_PROTECTED_PREFIXES = (
 
 
 def changed_files(base_ref: str) -> list[str]:
+    # The guard needs removed paths too, including the source of each rename.
+    diff = ["git", "diff", "--name-only", "-z", "--no-renames"]
     try:
         out = subprocess.run(
-            ["git", "diff", "--name-only", "--diff-filter=AMR", f"{base_ref}...HEAD"],
+            [*diff, f"{base_ref}...HEAD"],
             cwd=ROOT,
             capture_output=True,
-            text=True,
             check=True,
         ).stdout
     except subprocess.CalledProcessError:
         out = subprocess.run(
-            ["git", "diff", "--name-only", "--diff-filter=AMR", base_ref, "HEAD"],
+            [*diff, base_ref, "HEAD"],
             cwd=ROOT,
             capture_output=True,
-            text=True,
             check=True,
         ).stdout
-    return [line.strip().replace("\\", "/") for line in out.splitlines() if line.strip()]
+    return [os.fsdecode(path) for path in out.split(b"\0") if path]
 
 
 MAINTAINER_SUBMISSION_EXEMPT_PREFIXES = (
@@ -80,11 +80,10 @@ def discover_changed_submission_targets(files: list[str]) -> list[tuple[str, pat
         if not rel.startswith("submissions/solutions/"):
             continue
         parts = rel.split("/")
-        if len(parts) >= 3:
+        if len(parts) >= 4 and (ROOT / rel).exists():
             pid = parts[2].upper()
             sub_dir = ROOT / "submissions" / "solutions" / parts[2]
-            if sub_dir.exists():
-                targets[pid] = sub_dir
+            targets[pid] = sub_dir
     return sorted(targets.items())
 
 
