@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Affirmative resolution of Conjecture 5 (\\label{c:so}, 'Semisimple derivation algebras', ver2_limpia.tex lines 1621-1633) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, 'Evolution algebras: a survey of results and a list of open problems' (arXiv:2610.22248, 2026). For every finite-dimensional evolution algebra A over an algebraically closed field k of characteristic 0, if Der(A) has non-degenerate Killing form (hence is perfect and has no non-zero abelian ideals), then Ann(A) = 0, Der(A) decomposes over ray-equivalence blocks of e_i^2 into a direct sum of orthogonal subalgebras g_r = {S in so(W_r, b_r) : S(U_r) = 0}, each active block has trivial radical U_r cap U_r^perp = 0 and possesses a b_r-orthonormal basis of U_r^perp forcing g_r ~= so(m_r, k) with m_r >= 3. Formalized end-to-end in pure Lean 4.36.0 core (4,957 lines, zero external imports, standard axioms [propext, Classical.choice, Quot.sound] only) and verified over Q in Python (42 degenerate algebras, coupled so_3 + so_4 and so_5 examples, isotropic-U_r obstruction, 25 random trials).",
+  "date": "2026-12-03",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Provides the first complete proof and machine-checked Lean 4.36.0 formalization of Conjecture 5 (c:so) from arXiv:2610.22248, proving Der(A) is a direct sum of orthogonal Lie algebras so(m_i) with m_i >= 3 for all finite-dimensional evolution algebras over algebraically closed characteristic-0 fields."
+  },
+  "impact": {
+    "what": "Proves that every semisimple derivation algebra Der(A) of a finite-dimensional evolution algebra A over an algebraically closed field of characteristic 0 decomposes as a direct sum of orthogonal Lie algebras so(m_i) with m_i >= 3.",
+    "why_it_matters": "Resolves Conjecture 5 (c:so) of arXiv:2610.22248 in full generality and rules out non-orthogonal simple Lie ideals such as sl_3 or g_2 even when dim(A^2) > 1.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves the full stated conjecture across arbitrary finite dimensions over any algebraically closed characteristic-0 field, machine-checked in 4,957 lines of zero-import Lean 4.36.0 and exact rational verification.",
+    "if_scaled": "If extended to non-semisimple evolution algebras, the ray-block and isotropic-radical elimination techniques could help classify solvable radicals and Levi decompositions of Der(A).",
+    "limits": "Requires characteristic != 2 (char 0 in statement) and square roots (algebraic closure) to orthonormalize b_r on U_r^perp; does not address infinite-dimensional evolution algebras or positive characteristics."
+  },
+  "proof_file": "artifacts/sntnthb-form-20857-c5-semisimple-derivation-algebras/SemisimpleDerEvolution.lean",
+  "artifact_file": "artifacts/sntnthb-form-20857-c5-semisimple-derivation-algebras/README.md",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/semisimple-der-evolution-algebras-lean4"
+  ],
+  "payload": {
+    "problem_id": "FORM-20857",
+    "subproblem": "Conjecture 5 (\\label{c:so}, Semisimple derivation algebras, ver2_limpia.tex lines 1621-1633)",
+    "status": "SOLVED_COMPLETE",
+    "lean4_formalization": {
+      "file": "SemisimpleDerEvolution.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "killingFormNonDegenerate_implies_no_abelian_ideal",
+        "killingFormNonDegenerate_implies_perfect",
+        "no_abelian_ideal_implies_nondeg",
+        "derIsoDirectSumBlocks",
+        "block_g_zero_or_U_nondeg",
+        "extract_onb_of_nondeg",
+        "block_iso_so_of_nondeg",
+        "so_dim_ge_three",
+        "directSumBlocksIsoActive",
+        "conjecture5_from_no_abelian_ideal_and_perfect",
+        "conjecture5_semisimple_derivation_algebra"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-form-20857-c5-semisimple-derivation-algebras/verify_all.py"
+  }
+}

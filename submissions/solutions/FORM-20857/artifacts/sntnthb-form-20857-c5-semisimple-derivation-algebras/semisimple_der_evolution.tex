@@ -1,0 +1,88 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\Bbbk}{\mathbb{k}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spanv}{\operatorname{span}}
+\newcommand{\so}{\mathfrak{so}}
+
+\title{Semisimple Derivation Algebras of Finite-Dimensional Evolution Algebras}
+\author{sntntHb}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve in the affirmative Conjecture~5 (\texttt{\textbackslash label\{c:so\}}) from I.~Kaygorodov, C.~Mart\'in Gonz\'alez, and A.~Viruel, \emph{Evolution algebras: a survey of results and a list of open problems} (\texttt{arXiv:2610.22248}, 2026). Let $\Bbbk$ be an algebraically closed field of characteristic $0$, and let $A$ be a finite-dimensional evolution algebra over $\Bbbk$. We prove that if $\Der(A)$ is semisimple (in the sense of having a non-degenerate Killing form, so that $\Der(A)$ has no non-zero abelian ideal and is perfect), then $\Der(A) \cong \bigoplus_{i=1}^k \so_{m_i}(\Bbbk)$ with $m_i \ge 3$ for every active summand. In particular, non-orthogonal simple Lie algebras such as $\mathfrak{sl}_3$ or $\mathfrak{g}_2$ cannot occur as ideals of $\Der(A)$ regardless of the dimension of $A^2$. The entire proof is machine-checked in standalone Lean~4 (\texttt{v4.36.0}, zero external imports, standard axioms only) and backed by an exact rational verification suite in Python.
+\end{abstract}
+
+\section{Introduction and Main Theorem}
+Let $A$ be an $n$-dimensional evolution algebra over an algebraically closed field $\Bbbk$ of characteristic $0$, equipped with a natural basis $\{e_1,\dots,e_n\}$ satisfying $e_i e_k = 0$ for $i \ne k$ and $e_i^2 = \sum_{j=1}^n \omega_{ij} e_j$. Its derivation Lie algebra is $\Der(A) = \{D \in \mathfrak{gl}(A) : D(xy) = D(x)y + x D(y)\}$.
+
+\begin{theorem}[Conjecture~5 of \texttt{arXiv:2610.22248}]
+Let $\Bbbk$ be an algebraically closed field of characteristic $0$, and let $A$ be a finite-dimensional evolution algebra over $\Bbbk$. If $\Der(A)$ is semisimple (has non-degenerate Killing form), then there exist $k \in \mathbb{N}$ and integers $m_1, \dots, m_k \ge 3$ such that
+\[
+  \Der(A) \cong \bigoplus_{r=1}^k \so_{m_r}(\Bbbk)
+\]
+as Lie algebras over $\Bbbk$ (where $k=0$ corresponds to the degenerate semisimple algebra $\Der(A)=0$).
+\end{theorem}
+
+\section{Proof in Four Steps}
+
+\subsection*{Step 1: Non-degeneracy of $A$}
+\begin{lemma}
+If $\Der(A)$ has no non-zero abelian ideal, then $\Ann(A) = 0$, i.e., $e_i^2 \ne 0$ for all $i \in \{1,\dots,n\}$.
+\end{lemma}
+\begin{proof}
+Suppose for contradiction that $Z := \Ann(A) = \spanv\{e_i : e_i^2 = 0\} \ne 0$. Pick $z_0 \in Z \setminus \{0\}$.
+\begin{itemize}
+\item \emph{Case A ($A^2 + Z \subsetneq A$):} Choose a non-zero linear functional $\lambda : A \to \Bbbk$ vanishing on $A^2 + Z$. Set
+\[
+  I := \{ D \in \Der(A) : \im(D) \subseteq Z \text{ and } D(A^2 + Z) = 0 \}.
+\]
+The rank-$1$ map $D_0(x) = \lambda(x) z_0$ belongs to $I$ because $xy \in A^2 \subseteq \ker\lambda$ and $\im(D_0) \subseteq Z = \Ann(A)$, so $D_0(xy)=0=x D_0(y) + D_0(x) y$. Every derivation preserves $Z$ and $A^2$, hence $I$ is an ideal of $\Der(A)$. For $T_1, T_2 \in I$, $\im(T_2) \subseteq Z \subseteq \ker(T_1)$ gives $T_1 T_2 = T_2 T_1 = 0$, so $[T_1, T_2]=0$. Thus $I$ is a non-zero abelian ideal, contradiction.
+\item \emph{Case B ($A = A^2 + Z$):} Choose $\{v_1,\dots,v_n\}$ with $v_j = e_j$ when $e_j^2 = 0$ and $v_j = e_j^2$ when $e_j^2 \ne 0$; these vectors span $A^2 + Z = A$, so $A = A^2 \oplus Z$ as vector spaces. Let $\pi_Z : A \to A$ be the projection onto $Z$ along $A^2$. Then $\pi_Z \in \Der(A)$ since $\pi_Z(xy)=0$ and $\im(\pi_Z) \subseteq Z = \Ann(A)$. Moreover, every $D \in \Der(A)$ stabilizes both $A^2$ and $Z$, hence commutes with $\pi_Z$. Thus $\Bbbk \cdot \pi_Z$ is a non-zero central (abelian) ideal of $\Der(A)$, contradiction. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection*{Step 2: Ray-Block Decomposition}
+Assume $e_i^2 \ne 0$ for all $i$. Define $i \sim j \iff \Bbbk e_i^2 = \Bbbk e_j^2$. Let $R \subseteq \{1,\dots,n\}$ be a set of representatives; for each $r \in R$, set $C_r = \{i : i \sim r\}$, $W_r = \spanv\{e_i : i \in C_r\}$, and define $c_i \in \Bbbk^\times$ by $e_i^2 = c_i e_r^2$ ($i \in C_r$). Equip $W_r$ with the non-degenerate diagonal symmetric bilinear form $b_r(e_i, e_k) = c_i \delta_{ik}$ ($i, k \in C_r$), and let $U_r := \spanv\{\pi_{W_r}(e_\alpha^2) : \alpha \in R\} \subseteq W_r$, where $\pi_{W_r} : A \to W_r$ is the coordinate projection onto $W_r$.
+
+For any $D \in \Der(A)$ with matrix $D(e_j) = \sum_i D_{ij} e_i$:
+\begin{enumerate}
+\item From $0 = D(e_i e_k) = D_{ik} e_i^2 + D_{ki} e_k^2$ ($i \ne k$), non-proportionality forces $D_{ik}=D_{ki}=0$ whenever $i \not\sim k$, so $D(W_r) \subseteq W_r$.
+\item From $D(e_i^2) = 2 D_{ii} e_i^2$ ($i \in C_r$) and $e_i^2 = c_i e_r^2$, $\operatorname{char}\Bbbk \ne 2$ gives $D_{ii} = D_{rr}$ for all $i \in C_r$, while $c_i D_{ik} + c_k D_{ki} = 0$ for $i \ne k \in C_r$. Thus $D|_{W_r} = \lambda_r(D) I_{W_r} + S_r$ with $S_r \in \so(W_r, b_r)$.
+\item On any commutator $[A,B]$ of block-diagonal derivations satisfying $c_r A_{rl} + c_l A_{lr} = 0$ and $c_r B_{rl} + c_l B_{lr} = 0$ for $l \in C_r \setminus \{r\}$, the diagonal entry satisfies
+\[
+  [A,B]_{rr} = \sum_{l \in C_r \setminus \{r\}} \bigl(A_{rl} B_{lr} - (-c_l c_r^{-1} B_{lr})(-c_r c_l^{-1} A_{rl})\bigr) = 0.
+\]
+Perfection $[\Der(A),\Der(A)] = \Der(A)$ therefore forces $\lambda_r(D) = D_{rr} = 0$ for every $D \in \Der(A)$.
+\item Hence $D(e_\alpha^2) = 0$ for every $\alpha \in R$, so $D|_{W_r}(U_r) = 0$. Conversely, any tuple $(S_r)_{r \in R}$ with $S_r \in \mathfrak{g}_r := \{S \in \so(W_r, b_r) : S(U_r) = 0\}$ satisfies all derivation equations. Thus $\Der(A) \cong \bigoplus_{r \in R} \mathfrak{g}_r$.
+\end{enumerate}
+
+\subsection*{Step 3: Elimination of the Isotropic Radical}
+Each $\mathfrak{g}_r$ is a direct summand of $\Der(A)$ and therefore has no non-zero abelian ideal. Let $U_r^\perp = \{x \in W_r : b_r(U_r, x) = 0\}$ and $R_r = U_r \cap U_r^\perp$. Skew-symmetry and $S(U_r)=0$ imply $\im(S) \subseteq U_r^\perp$ for all $S \in \mathfrak{g}_r$.
+
+\begin{proposition}
+For every $r \in R$, either $\mathfrak{g}_r = 0$ or $R_r = 0$.
+\end{proposition}
+\begin{proof}
+Consider $\mathfrak{n}_r := \{S \in \mathfrak{g}_r : S(U_r^\perp) \subseteq R_r\}$. It is a Lie ideal of $\mathfrak{g}_r$, since for $X \in \mathfrak{g}_r$, $B \in \mathfrak{n}_r$, and $x \in U_r^\perp$, $X(Bx) \in X(R_r) \subseteq X(U_r) = 0$ and $X(x) \in U_r^\perp$, giving $[X,B](x) = -B(Xx) \in R_r$. For $A,B,C \in \mathfrak{n}_r$, $[A,B]$ vanishes on $U_r^\perp$ (since $Ax, Bx \in R_r \subseteq U_r$), so $b_r(U_r^\perp, [A,B]y) = 0$ for all $y \in W_r$. Using $C(W_r) \subseteq U_r^\perp$ and non-degeneracy of $b_r$, we get $C([A,B]y) = 0$; meanwhile $Cy \in U_r^\perp$ implies $[A,B](Cy) = 0$, so $[C,[A,B]]=0$. Hence the center $Z(\mathfrak{n}_r) = \{Z \in \mathfrak{n}_r : [\mathfrak{n}_r, Z]=0\}$ is an abelian ideal of $\mathfrak{g}_r$ (by the Jacobi identity), forcing $Z(\mathfrak{n}_r) = 0$; then $[\mathfrak{n}_r, \mathfrak{n}_r] \subseteq Z(\mathfrak{n}_r) = 0$ makes $\mathfrak{n}_r$ itself abelian, so $\mathfrak{n}_r = 0$.
+
+Now suppose $r_0 \in R_r \setminus \{0\}$ and $S_0 \in \mathfrak{g}_r$. For each $j \in C_r$, $v := S_0(e_j) \in U_r^\perp$. The rank-$2$ skew operator $T(x) := b_r(v, x) r_0 - b_r(r_0, x) v$ lies in $\mathfrak{g}_r$ (as $r_0, v \in U_r^\perp$) and satisfies $T(U_r^\perp) \subseteq \Bbbk r_0 \subseteq R_r$, hence $T \in \mathfrak{n}_r = 0$. Non-degeneracy of $b_r$ on $W_r$ forces $v \in \Bbbk r_0 \subseteq R_r$. Thus $S_0(W_r) \subseteq R_r$, giving $S_0 \in \mathfrak{n}_r = 0$.
+\end{proof}
+
+\subsection*{Step 4: Orthonormal Basis and Active Blocks}
+Let $R^+ := \{r \in R : \mathfrak{g}_r \ne 0\}$. For each $r \in R^+$, $R_r = 0$ implies $W_r = U_r \oplus U_r^\perp$ with $b_r|_{U_r^\perp}$ non-degenerate of dimension $m_r := \dim U_r^\perp$. Since $\Bbbk$ is algebraically closed of characteristic $\ne 2$, Gram--Schmidt produces a $b_r$-orthonormal basis of $U_r^\perp$, establishing $\mathfrak{g}_r \cong \so_{m_r}(\Bbbk)$. Since $\so_0(\Bbbk) = \so_1(\Bbbk) = 0$ and $\so_2(\Bbbk)$ is $1$-dimensional abelian, absence of non-zero abelian ideals forces $m_r \ge 3$ for all $r \in R^+$. Filtering out inactive blocks yields $\Der(A) \cong \bigoplus_{r \in R^+} \so_{m_r}(\Bbbk)$ with $m_r \ge 3$.
+
+\end{document}
