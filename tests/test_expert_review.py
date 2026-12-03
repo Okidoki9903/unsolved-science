@@ -2,6 +2,7 @@
 """Tests for Pivot A5 expert-review packets, GitHub-only routing, no-external-POST guard, and verdict transitions."""
 from __future__ import annotations
 
+import html
 import json
 import pathlib
 import re
@@ -80,6 +81,13 @@ class ExpertReviewPipelineTests(unittest.TestCase):
             self.assertEqual(loaded["problem_id"], "FORM-21939")
             self.assertIn("BusBlocking.lean", loaded["reproduce_command"])
             self.assertIn("LICENSE-DATA", loaded["license"])
+            packet_html = (pkt_dir / "index.html").read_text(encoding="utf-8")
+            statement = sl.catalog()["FORM-21939"]["statement"]
+            self.assertTrue(statement)
+            self.assertTrue(
+                html.escape(statement) in packet_html,
+                "the review page omits the catalog statement",
+            )
 
             # Atom feed valid XML containing FORM-21939
             feed_xml = (web_one / "feeds" / "review.xml").read_text(encoding="utf-8")
