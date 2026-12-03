@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import json
-import shutil
 import sys
 import tempfile
 import unittest
@@ -246,24 +245,24 @@ class SchemaAndCatalogTests(unittest.TestCase):
     def test_add_problem_appends_to_domain_shard_and_updates_manifest(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_root = Path(tmp)
-            web = tmp_root / "web" / "data" / "shards"
-            web.mkdir(parents=True)
-            shutil.copy(ROOT / "web" / "data" / "catalog_manifest.json", tmp_root / "web" / "data" / "catalog_manifest.json")
-            # Minimal shard files so we don't rewrite multi-megabyte fixtures.
-            manifest = json.loads((tmp_root / "web" / "data" / "catalog_manifest.json").read_text(encoding="utf-8"))
-            seed = [_problem("FORM-0001", "Placeholder formal problem")]
-            for shard in manifest["shards"]:
-                path = tmp_root / "web" / str(shard["path"]).lstrip("./")
-                path.parent.mkdir(parents=True, exist_ok=True)
-                payload = seed if shard["domain"] == "Formal Sciences" else []
-                path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-                shard["count"] = len(payload)
-                shard["bytes"] = path.stat().st_size
-            manifest["total_problems"] = 1
-            manifest["by_domain"] = {shard["domain"]: shard["count"] for shard in manifest["shards"]}
-            (tmp_root / "web" / "data" / "catalog_manifest.json").write_text(
-                json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
-            )
+            data = tmp_root / "web" / "data"
+            shard = data / "shards" / "formal-sciences.json"
+            shard.parent.mkdir(parents=True)
+            seed = {**_problem("FORM-0001", "Placeholder formal problem"), "source_type": "curated"}
+            shard.write_text(json.dumps([seed]), encoding="utf-8")
+            manifest = {
+                "total_problems": 1,
+                "by_domain": {"Formal Sciences": 1},
+                "by_source": {"curated": 1},
+                "shards": [{
+                    "domain": "Formal Sciences",
+                    "path": "./data/shards/formal-sciences.json",
+                    "count": 1,
+                    "bytes": shard.stat().st_size,
+                }],
+            }
+            manifest_path = data / "catalog_manifest.json"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
 
             problem = pp.build_problem(self._valid_payload(), "FORM-50123", issue_number=123)
             shard_path = pp.add_problem_to_catalog(tmp_root, problem)
@@ -276,10 +275,10 @@ class SchemaAndCatalogTests(unittest.TestCase):
             self.assertNotIn(b'": "', raw)
             self.assertNotIn(b'", "', raw)
 
-            updated = json.loads((tmp_root / "web" / "data" / "catalog_manifest.json").read_text(encoding="utf-8"))
+            updated = json.loads(manifest_path.read_text(encoding="utf-8"))
             self.assertEqual(updated["total_problems"], 2)
             self.assertEqual(updated["by_domain"]["Formal Sciences"], 2)
-            self.assertEqual(updated["by_source"]["community_proposal"], 1)
+            self.assertEqual(updated["by_source"], {"curated": 1, "community_proposal": 1})
             form_shard = next(s for s in updated["shards"] if s["domain"] == "Formal Sciences")
             self.assertEqual(form_shard["count"], 2)
             self.assertEqual(form_shard["bytes"], shard_path.stat().st_size)
