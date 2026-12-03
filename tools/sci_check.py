@@ -770,6 +770,9 @@ def check_repro(path: pathlib.Path, res: SciResult) -> None:
     for r in data["claimed_results"]:
         if not math.isfinite(r["value"]):
             res.fail(f"claimed result {r['metric']}: value must be finite")
+        tolerance = r.get("tolerance", 0)
+        if tolerance < 0 or (isinstance(tolerance, float) and not math.isfinite(tolerance)):
+            res.fail(f"claimed result {r['metric']}: tolerance must be finite and nonnegative")
         if r.get("output_file"):
             t = _inside(base, r["output_file"])
             if t is None or t.relative_to(base.resolve()).as_posix() not in listed:
