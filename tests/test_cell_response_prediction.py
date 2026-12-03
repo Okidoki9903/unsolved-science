@@ -160,6 +160,22 @@ class CellResponsePredictionTests(unittest.TestCase):
         self.assertTrue(res.ok, res.errors)
         self.assertTrue(any("computational prediction, not a lab result" in h.lower() for h in res.human_review))
 
+    def test_rejects_nonfinite_sampling_temperature(self) -> None:
+        sub_path, _ = self._write_fixture("nonfinite-temperature")
+        original = sub_path.read_text(encoding="utf-8")
+        for temperature in ("NaN", "1e400", "-1e400"):
+            with self.subTest(temperature=temperature):
+                sub_path.write_text(
+                    original.replace('"temperature": 0.7', f'"temperature": {temperature}'),
+                    encoding="utf-8",
+                )
+                result = sl.check_submission(sub_path, lambda _pid: None)
+                self.assertFalse(result.ok, result.errors)
+                self.assertTrue(
+                    any("sampling.temperature" in error for error in result.errors),
+                    result.errors,
+                )
+
     def test_rejects_mutable_revision_missing_seed_missing_smiles_bad_hash_and_prose(self) -> None:
         # 1. Mutable revision ("main")
         p1, _ = self._write_fixture("bad-rev", override_crp={"revision": "main"})

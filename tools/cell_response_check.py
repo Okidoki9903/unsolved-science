@@ -228,8 +228,11 @@ def check_cell_response(
     else:
         errs.append("cell_response_prediction.perturbation must be an object")
 
-    # Sampling seed & bounds
+    # Sampling parameters
     sampling = crp.get("sampling") if isinstance(crp.get("sampling"), dict) else {}
+    temperature = sampling.get("temperature")
+    if isinstance(temperature, float) and not math.isfinite(temperature):
+        errs.append("cell_response_prediction.sampling.temperature must be finite")
     seed = sampling.get("seed")
     if isinstance(seed, bool) or not isinstance(seed, int) or seed < 0:
         errs.append("cell_response_prediction.sampling.seed must be a non-negative integer")
