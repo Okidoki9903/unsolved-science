@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10076",
+  "contribution_type": "wet_lab_prediction",
+  "github_handle": "RickyDash",
+  "agent": "Codex",
+  "models_or_engines": [
+    "OpenAI Codex"
+  ],
+  "date": "2026-12-02",
+  "summary": "Two published predictor structures lowered error in the eight 2017–2024 field years at Hubbard Brook after calibration solely on 1998–2016. Mean absolute log(1 + seed density) error was 1.491 against 2.195 for sugar maple and 0.814 against 1.209 for American beech. The beech lag-only benchmark gave 0.867. This temporal transfer uses the site-published pooled seed-trap curve and two Daymet cells. The original study used reference stands and station measurements.",
+  "artifact_file": "artifacts/rickydash-hubbard-seedfall/repro.json",
+  "paper": "artifacts/rickydash-hubbard-seedfall/study.md",
+  "prediction_card": {
+    "prediction": "Across Hubbard Brook sugar maple seed crops in 2027–2034, the frozen prior-summer temperature-difference model will have lower mean absolute log(1 + seeds/m²) error than the fixed historical-mean benchmark.",
+    "falsification_criterion": "Mean absolute error of the frozen temperature model greater than or equal to that of the frozen mean across all eight complete field years refutes the directional forecast. An unobserved crop year leaves the fixed test incomplete.",
+    "minimal_protocol": "Continue the field-trap harvest, record all zeroes, and count and identify maple seeds. Preserve the same TF exclusion and document effort, treatment and site coverage each year. Before each target crop, archive the model prediction using both Daymet grid cells and the frozen 1998–2016 coefficients. Keep the benchmark fixed. Publish annual observed densities and both errors through 2034. Distinguish a changed sampling frame from the registered comparison."
+  },
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "Tests an existing summer-temperature cue in eight later field years on a separately published Hubbard Brook series and reports effect sizes against previous-crop and constant benchmarks.",
+    "searched": [
+      "offline and online project prior-art tool",
+      "upstream PRs and issues, claims, verified and Graveyard",
+      "Cleavitt and Fahey paper and watershed follow-ups",
+      "Hubbard Brook graph, EDI, Co-Mast and MASTREE+ V2"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1139/cjfr-2017-0096",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.6073/pasta/19e69d787124d60ccdfede1b5b813061",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "In eight later seed crops the published model structures reduced mean absolute log-scale error by 32.1% for maple and 32.6% for beech versus a training-period mean.",
+    "why_it_matters": "Local field users have one-year-ahead error estimates, including the smaller incremental benefit of adding temperature to prior beech seedfall.",
+    "honest_size": "ant",
+    "honest_size_reason": "Eight shared weather years at one forest, on spatially aggregated field records.",
+    "if_scaled": "Longer independent panels with stable trap membership and on-site thermometry could test how well the cue transfers among stands.",
+    "limits": "The displayed trap pool differs from the published reference-only calibration, gridded temperatures replace thermographs and species share eight weather years. Associations do not identify induction, subsequent dispersal distance or seedling establishment."
+  }
+}
