@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KIT_DIR = ROOT / "scripts" / "cellgemma"
@@ -120,6 +121,31 @@ class CellGemmaKitTests(unittest.TestCase):
             self.assertEqual(no_w.returncode, 2)
             self.assertIn("--weights-dir", no_w.stderr)
             self.assertIn("huggingface-cli download", no_w.stderr)
+
+    def test_runner_records_checksum_of_packaged_baseline(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            work = pathlib.Path(td)
+            source = work / "input.txt"
+            source.write_text("GENEA   GENEB\n", encoding="utf-8")
+            out_dir = work / "out"
+            with (
+                mock.patch.object(rp, "compute_weight_hashes", return_value=[]),
+                mock.patch.object(rp, "run_local_inference", return_value="+GENEC"),
+            ):
+                rc = rp.main([
+                    "--weights-dir", td,
+                    "--perturbation-kind", "clinical_treatment",
+                    "--treatment-name", "synthetic test input",
+                    "--baseline-genes-file", str(source),
+                    "--mean-global-genes-file", str(source),
+                    "--seed", "42",
+                    "--output-dir", str(out_dir),
+                ])
+            self.assertEqual(rc, 0)
+            record = json.loads((out_dir / "cell_response_prediction.json").read_text(encoding="utf-8"))
+            baseline = (out_dir / "baseline_genes.txt").read_bytes()
+            self.assertEqual(baseline, b"GENEA GENEB\n")
+            self.assertEqual(record["cell"]["baseline_genes_sha256"], pu.sha256_bytes(baseline))
 
 
 if __name__ == "__main__":

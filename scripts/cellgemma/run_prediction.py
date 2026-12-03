@@ -254,6 +254,7 @@ def main(argv: list[str] | None = None) -> int:
             "line_or_type": args.cell_line,
             "source": args.cell_source,
             "baseline_genes_file": f"{prefix}/baseline_genes.txt",
+            "baseline_genes_sha256": pu.sha256_file(base_out),
         },
         "perturbation": pert_obj,
         "sampling": {
