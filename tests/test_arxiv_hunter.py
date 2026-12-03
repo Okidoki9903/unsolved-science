@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -94,6 +95,23 @@ class ArxivInvariantHunterTests(unittest.TestCase):
         self.assertEqual(papers[0]["paper_id"], "2612.00101")
         self.assertEqual(papers[0]["primary_category"], "cs.DS")
         self.assertEqual(papers[0]["authors"], ["Alice Example", "Bob Researcher"])
+
+    def test_capped_fetch_includes_recent_revision_of_an_older_paper(self) -> None:
+        new_paper = _entry_xml("2612.00201v1", "New paper", "A new abstract.")
+        revised_paper = _entry_xml(
+            "2611.00202v2", "Revised paper", "A revised abstract.",
+            published="2026-11-10T00:00:00Z", updated="2026-12-02T01:00:00Z",
+        )
+
+        def get_first_page(url: str, timeout: int) -> str:
+            query = parse_qs(urlsplit(url).query)
+            self.assertEqual(query["sortOrder"], ["descending"])
+            first = revised_paper if query["sortBy"] == ["lastUpdatedDate"] else new_paper
+            self.assertEqual(query["max_results"], ["1"])
+            return _feed_xml([first])
+
+        papers = hunter.fetch_arxiv_papers(max_results=1, now=REF_NOW, http_get=get_first_page)
+        self.assertEqual([paper["paper_id"] for paper in papers], ["2611.00202"])
 
     def test_hunt_preserves_staging_when_arxiv_returns_an_error_feed(self) -> None:
         xml = _feed_xml([

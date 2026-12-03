@@ -184,7 +184,7 @@ def build_arxiv_query_url(
     return (
         f"{ARXIV_API_URL}?search_query={cat_expr}"
         f"&start={int(start)}&max_results={int(max_results)}"
-        "&sortBy=submittedDate&sortOrder=descending"
+        "&sortBy=lastUpdatedDate&sortOrder=descending"
     )
 
 
