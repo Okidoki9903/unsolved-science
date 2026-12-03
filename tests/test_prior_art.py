@@ -5,7 +5,9 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
+import tempfile
 import unittest
+from urllib.parse import parse_qs, urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -14,6 +16,64 @@ import prior_art as pa  # noqa: E402
 
 
 class PriorArtTests(unittest.TestCase):
+    def test_prior_art_limits_declaration_matches_to_listed_theorems(self) -> None:
+        queried_names: list[str] = []
+
+        def fetch(url: str, timeout: float) -> tuple[int, str]:
+            parsed = urlparse(url)
+            if parsed.netloc == "export.arxiv.org":
+                raise TimeoutError("arXiv unavailable")
+            if parsed.netloc == "loogle.lean-lang.org":
+                name = parse_qs(parsed.query)["q"][0]
+                queried_names.append(name)
+                if name in {"add_zero", "neg_add_cancel"}:
+                    return 200, json.dumps({"hits": [{"name": name}]})
+            return 200, "{}"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "Proof.lean").write_text(
+                "lemma add_zero : True := trivial\n"
+                "lemma neg_add_cancel : True := trivial\n"
+                "theorem markov_counterexample : True := trivial\n",
+                encoding="utf-8",
+            )
+            submission = root / "submission.json"
+            for payload, expected_queries in (
+                ({"lean4_formalization": {"key_theorems": ["markov_counterexample"]}}, ["markov_counterexample"]),
+                ({"theorems": ["markov_counterexample"]}, ["markov_counterexample"]),
+                ({"lean4_formalization": {"key_theorems": []}}, ["add_zero", "neg_add_cancel"]),
+            ):
+                with self.subTest(payload=payload):
+                    queried_names.clear()
+                    submission.write_text(
+                        json.dumps({
+                            "problem_id": "FORM-20709",
+                            "summary": "Counterexample to snake extremality",
+                            "novelty": {"class": "new_result"},
+                            "proof_file": "Proof.lean",
+                            "payload": payload,
+                        }),
+                        encoding="utf-8",
+                    )
+                    pid, summary, declared, theorems = pa.extract_submission_inputs(submission)
+                    report = pa.check_prior_art(
+                        pid,
+                        summary,
+                        declared_class=declared,
+                        theorem_names=theorems,
+                        problem={"title": "Markov inequality with a majorant"},
+                        index_entries=[],
+                        online=True,
+                        fetcher=fetch,
+                        rate_limit_s=0,
+                    )
+                    self.assertEqual(queried_names, expected_queries)
+                    has_exact_hit = expected_queries[0] == "add_zero"
+                    self.assertEqual(report["status"], "strong_hit_found" if has_exact_hit else "unchecked")
+                    self.assertEqual(report["points_hold"], has_exact_hit)
+                    self.assertEqual(report["api_errors"], [{"source": "arxiv", "error": "arXiv unavailable"}])
+
     def test_exact_local_index_hit_forces_needs_novelty_review(self) -> None:
         index = [
             {
