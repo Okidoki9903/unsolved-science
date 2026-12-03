@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "OpenAI Codex"
+  ],
+  "summary": "Two finite weight-six five-block CSS codes have exact distances 11 and 12 at rates above 20%.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/skymason-five-block-distances-11-12/affine_distance_proof.md",
+  "proof_file": "artifacts/skymason-five-block-distances-11-12/verify_affine_codes.py",
+  "reduction": {
+    "target": "Finite distance and rate frontier for the five-block PHYS-0001 construction",
+    "argument": "Explicit metacyclic groups and four small integer shifts reconstruct the complete two CSS matrices at each size. GF(2) elimination establishes both dimensions. Distinct exhaustive support and parity-assignment searches cover all physical blocks and rule out anything lighter than the exhibited logicals, in both sectors. This separates genuine code distance from the seed girth. Both complete native inputs were tested and exceed the registered verifier's 4,096-qubit size cap. Independent finite checks supply the evidence for review."
+  },
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/3875",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1359",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2114"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The five-block code in PR #3875 has distance ten. This submission supplies two other five-block group instances with exact distances eleven and twelve. PR #2114 reports distance fifteen with a different construction.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3875",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/1359",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/2114",
+        "relation": "related"
+      }
+    ],
+    "searched": [
+      "Unsolved Science PHYS-0001 PRs and their evidence"
+    ]
+  },
+  "impact": {
+    "what": "Two weight-six codes encode 2,760 of 13,780 qubits and 4,426 of 22,110 qubits. Both Pauli sectors have distance eleven and twelve, respectively.",
+    "why_it_matters": "The explicit upper witnesses and independent lower-bound searches let researchers test how changing the finite group affects distance in the five-block construction.",
+    "honest_size": "brick",
+    "honest_size_reason": "The certificates cover two finite instances with encoding rates above twenty percent.",
+    "if_scaled": "The same support and parity searches could certify further instances where the full matrices exceed the registered size limit.",
+    "limits": "Both lengths exceed the registered adapter limit of 4,096 physical qubits. Their exact distances depend on the supplied independent checks. Asymptotic growth and a circuit threshold remain open."
+  }
+}
