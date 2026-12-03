@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import sys
 import unittest
+from http.client import RemoteDisconnected
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / ".github" / "scripts"))
@@ -802,6 +804,21 @@ class AttributionRateLimitAndClaimGuardTests(unittest.TestCase):
 
 
 class GraphQLCacheAndRebaseTests(unittest.TestCase):
+    def test_graphql_disconnect_falls_back_to_rest_sweep(self) -> None:
+        client = am.GitHubClient("token", "Okidoki9903/unsolved-science")
+        rest_prs = [_list_pr(42, "deadbeef")]
+        disconnect = RemoteDisconnected("Remote end closed connection without response")
+
+        with (
+            patch.object(am.urllib.request, "urlopen", side_effect=disconnect),
+            patch.object(client, "list_open_prs", return_value=rest_prs) as rest_sweep,
+        ):
+            prs, targeted = am.select_prs(client, sha=None, numbers=[])
+
+        rest_sweep.assert_called_once_with()
+        self.assertEqual(prs, rest_prs)
+        self.assertFalse(targeted)
+
     def test_rebase_merge_is_used_instead_of_squash(self) -> None:
         client = _FakeClient()
         _ready_submission(client, 42, "deadbeef")
