@@ -294,10 +294,16 @@ def write_pack(root: Path, reports: list[dict[str, Any]], output_dir: Path) -> d
     lean_dir.mkdir()
     for report in ready:
         src = root / report["proof_path"]
-        dest = lean_dir / f"{report['problem_id']}-{src.name}"
         if report["line_count"] <= MAX_COPY_LINES and src.is_file():
+            stem = f"{report['problem_id']}-{src.stem}"
+            dest = lean_dir / f"{stem}{src.suffix}"
+            number = 2
+            while dest.exists():
+                dest = lean_dir / f"{stem}-{number}{src.suffix}"
+                number += 1
             shutil.copyfile(src, dest)
-            files.append(str(dest.relative_to(output_dir)))
+            report["packed_path"] = dest.relative_to(output_dir).as_posix()
+            files.append(report["packed_path"])
 
     payload = {
         "note": (
@@ -355,6 +361,8 @@ def render_markdown(ready: list[dict[str, Any]], reports: list[dict[str, Any]]) 
             f"({report['line_count']} lines, score {report['score']}, @{report.get('handle')})"
         )
         lines.append(f"   - Proof: {report.get('proof_url')}")
+        if packed_path := report.get("packed_path"):
+            lines.append(f"   - Packed file: `{packed_path}`")
         lines.append(f"   - [Open a pre-filled mathlib4 issue]({url})")
         lines.append("")
     other = [r for r in reports if not r.get("ready")]
