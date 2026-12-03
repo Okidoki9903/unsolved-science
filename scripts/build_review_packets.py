@@ -125,6 +125,12 @@ def build_packet(
         impact = submission_data["impact"]
     if not impact and isinstance(overlay_entry, dict) and isinstance(overlay_entry.get("impact"), dict):
         impact = overlay_entry["impact"]
+    if impact:
+        impact = {
+            **impact,
+            "in_plain_words": impact.get("what") or impact.get("in_plain_words", ""),
+            "what_it_could_unlock": impact.get("if_scaled") or impact.get("what_it_could_unlock", ""),
+        }
 
     payload = submission_data.get("payload") if isinstance(submission_data.get("payload"), dict) else {}
     theorems = payload.get("theorems") if isinstance(payload.get("theorems"), list) else []
