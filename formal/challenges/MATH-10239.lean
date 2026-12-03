@@ -12,11 +12,11 @@ def HasMinDegreeAtLeast3 {n : Nat} (G : FinGraph n) : Prop :=
     G.adj u v1 ∧ G.adj u v2 ∧ G.adj u v3
 
 def HasSimpleCycleOfLength {n : Nat} (G : FinGraph n) (L : Nat) : Prop :=
-  3 ≤ L ∧ ∃ f : Fin L → Fin n,
+  ∃ (hL : 3 ≤ L) (f : Fin L → Fin n),
     (∀ i j : Fin L, f i = f j → i = j) ∧
-    (∀ i : Fin L, G.adj (f i) (f ⟨(i.val + 1) % L, Nat.mod_lt _ (Nat.lt_of_lt_of_le (by decide : 0 < 3) (by assumption))⟩))
+    (∀ i : Fin L, G.adj (f i) (f ⟨(i.val + 1) % L, Nat.mod_lt _ (Nat.lt_of_lt_of_le (by decide : 0 < 3) hL)⟩))
 
-theorem erdos_gyarfas_cubic_power_of_two
+theorem solution
     (n : Nat) (G : FinGraph n) (h_deg : HasMinDegreeAtLeast3 G) :
     ∃ k : Nat, 2 ≤ k ∧ HasSimpleCycleOfLength G (2 ^ k) := by
   sorry
