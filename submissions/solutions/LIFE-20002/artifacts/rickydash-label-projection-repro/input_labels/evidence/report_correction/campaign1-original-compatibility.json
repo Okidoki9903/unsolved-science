@@ -1,0 +1,86 @@
+{
+  "alias_sha256": {
+    "candidate": {
+      "solution": "b80ff1f17a7f0ed404b55b4d3fdbc2a9f959d1c3f201ca966d9d34e823b73333",
+      "test": "b81d46e1771e331e9f7ed664e7d4e81d17fb9b3032ae0756892db16c5835fd61",
+      "train": "ceef87270a21f3320430292ebc1e77f4437cab4c21e7e9271a3029ea79295a95"
+    },
+    "original": {
+      "solution": "b80ff1f17a7f0ed404b55b4d3fdbc2a9f959d1c3f201ca966d9d34e823b73333",
+      "test": "b81d46e1771e331e9f7ed664e7d4e81d17fb9b3032ae0756892db16c5835fd61",
+      "train": "ceef87270a21f3320430292ebc1e77f4437cab4c21e7e9271a3029ea79295a95"
+    }
+  },
+  "canonical_split_bytes_equal": true,
+  "invalid_input_outcomes": [
+    {
+      "case": "null_train",
+      "exit_code": 0,
+      "missing_labels": {
+        "solution": 0,
+        "train": 1
+      },
+      "output_sha256": {
+        "solution": "b80ff1f17a7f0ed404b55b4d3fdbc2a9f959d1c3f201ca966d9d34e823b73333",
+        "test": "b81d46e1771e331e9f7ed664e7d4e81d17fb9b3032ae0756892db16c5835fd61",
+        "train": "19dd2af0844771d97460b09b177d81ffbfcec848682d7a3ef7cb6748bd259b94"
+      },
+      "outputs_exist": {
+        "solution": true,
+        "test": true,
+        "train": true
+      },
+      "variant": "original"
+    },
+    {
+      "case": "null_query",
+      "exit_code": 0,
+      "missing_labels": {
+        "solution": 1,
+        "train": 0
+      },
+      "output_sha256": {
+        "solution": "2ad4d7219cc0a3cb1b48ee179cfb4b3b7bbf56a43c4bfaf7b0cf777aa8ad7f4a",
+        "test": "b81d46e1771e331e9f7ed664e7d4e81d17fb9b3032ae0756892db16c5835fd61",
+        "train": "ceef87270a21f3320430292ebc1e77f4437cab4c21e7e9271a3029ea79295a95"
+      },
+      "outputs_exist": {
+        "solution": true,
+        "test": true,
+        "train": true
+      },
+      "variant": "original"
+    },
+    {
+      "case": "null_train",
+      "exit_code": 1,
+      "outputs_exist": {
+        "solution": false,
+        "test": false,
+        "train": false
+      },
+      "variant": "candidate"
+    },
+    {
+      "case": "null_query",
+      "exit_code": 1,
+      "outputs_exist": {
+        "solution": false,
+        "test": false,
+        "train": false
+      },
+      "variant": "candidate"
+    }
+  ],
+  "invalid_inputs_scored": false,
+  "label_alias_split_bytes_equal": true,
+  "models_fit_on_invalid_inputs": false,
+  "prediction_and_score_sha256": {
+    "knn_accuracy": "3afa981d57a8c5b7ce5ad0692df63ef8e6c2cd9387065899d4880dfa19fc0f8b",
+    "knn_f1": "dffcf4d2b0add5525e6c506f41d66b8e0b4eb704c553d3cd4f1a5c7c78f5bb5e",
+    "knn_prediction": "59c6979d2fadda92a8cd1dbc61b1597fdc4a2b5c2ea086ef362aa75db1d3ffad",
+    "logistic_regression_accuracy": "bcdfb3402c0fc11ed9c3fe6e054d73dc0e2f41d80f56c09fc72bdaa51a0cfa53",
+    "logistic_regression_f1": "51ae6651b67c3dc9905d03999e1f224cc00448f3107c6778759b464bc6f29a44",
+    "logistic_regression_prediction": "d2c6753bab60649f8711ce0beac7c666cfb4bb84cee370df3b9e94c3fda006e4"
+  }
+}

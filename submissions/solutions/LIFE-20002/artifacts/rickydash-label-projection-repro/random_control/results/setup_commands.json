@@ -1,0 +1,181 @@
+[
+  {
+    "argv": [
+      "git",
+      "clone",
+      "--no-checkout",
+      "https://github.com/openproblems-bio/core.git",
+      "/workspace/scratch/04ec67b05786/random-control-run1/core"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_clone_core.log",
+    "max_rss_kib": 103636,
+    "name": "setup_clone_core",
+    "wall_seconds": 5.8681695209998
+  },
+  {
+    "argv": [
+      "git",
+      "checkout",
+      "--detach",
+      "1a25802f0a764a3edc7ec17947ac24c6d5c2a12d"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/core",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_checkout_core.log",
+    "max_rss_kib": 103636,
+    "name": "setup_checkout_core",
+    "wall_seconds": 0.02716838100241148
+  },
+  {
+    "argv": [
+      "git",
+      "clone",
+      "--no-checkout",
+      "https://github.com/openproblems-bio/task_label_projection.git",
+      "/workspace/scratch/04ec67b05786/random-control-run1/original"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_clone_original.log",
+    "max_rss_kib": 103636,
+    "name": "setup_clone_original",
+    "wall_seconds": 6.07015348799905
+  },
+  {
+    "argv": [
+      "git",
+      "checkout",
+      "--detach",
+      "f37b6048a071ee81280b05e4b5c582903fa6287b"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_checkout_original.log",
+    "max_rss_kib": 103636,
+    "name": "setup_checkout_original",
+    "wall_seconds": 0.02520947800076101
+  },
+  {
+    "argv": [
+      "git",
+      "submodule",
+      "update",
+      "--init",
+      "--recursive"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_submodule_original.log",
+    "max_rss_kib": 103636,
+    "name": "setup_submodule_original",
+    "wall_seconds": 5.869313924999005
+  },
+  {
+    "argv": [
+      "git",
+      "clone",
+      "--no-checkout",
+      "https://github.com/openproblems-bio/task_label_projection.git",
+      "/workspace/scratch/04ec67b05786/random-control-run1/candidate"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_clone_candidate.log",
+    "max_rss_kib": 103636,
+    "name": "setup_clone_candidate",
+    "wall_seconds": 5.8720321289983985
+  },
+  {
+    "argv": [
+      "git",
+      "checkout",
+      "--detach",
+      "f37b6048a071ee81280b05e4b5c582903fa6287b"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/candidate",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_checkout_candidate.log",
+    "max_rss_kib": 103636,
+    "name": "setup_checkout_candidate",
+    "wall_seconds": 0.01364972200099146
+  },
+  {
+    "argv": [
+      "git",
+      "submodule",
+      "update",
+      "--init",
+      "--recursive"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/candidate",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_submodule_candidate.log",
+    "max_rss_kib": 103636,
+    "name": "setup_submodule_candidate",
+    "wall_seconds": 4.038649629001156
+  },
+  {
+    "argv": [
+      "git",
+      "apply",
+      "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control/upstream.patch"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/candidate",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_patch_candidate.log",
+    "max_rss_kib": 103764,
+    "name": "setup_patch_candidate",
+    "wall_seconds": 0.00330506200043601
+  },
+  {
+    "argv": [
+      "curl",
+      "-fL",
+      "--retry",
+      "2",
+      "--max-time",
+      "120",
+      "-o",
+      "/workspace/scratch/04ec67b05786/random-control-run1/viash",
+      "https://github.com/viash-io/viash/releases/download/0.9.7/viash"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_download_viash.log",
+    "max_rss_kib": 103764,
+    "name": "setup_download_viash",
+    "wall_seconds": 8.668565594001848
+  },
+  {
+    "argv": [
+      "curl",
+      "-fL",
+      "--retry",
+      "2",
+      "--max-time",
+      "120",
+      "-o",
+      "/workspace/scratch/04ec67b05786/random-control-run1/dataset.h5ad",
+      "https://openproblems-data.s3.amazonaws.com/resources_test/common/cxg_immune_cell_atlas/dataset.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_download_dataset.log",
+    "max_rss_kib": 127828,
+    "name": "setup_download_dataset",
+    "wall_seconds": 5.498305953999079
+  }
+]

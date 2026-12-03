@@ -1,0 +1,206 @@
+{
+  "execution": "Direct Python; Viash parameter block replaced; no containers",
+  "python": "3.12.16",
+  "repo_head": "f37b6048a071ee81280b05e4b5c582903fa6287b",
+  "source_sha256": {
+    "accuracy": "7bfaea43556038d1fcb750c9e972082d6db23786a7d31bedebe39e5c8c6b6aca",
+    "f1": "46bdbd2574c7a8452bd974f47f56278c381218ebf4f57fda1ad372d6a0064880"
+  },
+  "dependencies": {
+    "anndata": "0.11.4",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1"
+  },
+  "nonfinite_encoding": "NaN values are represented by the string NaN; raw H5AD files preserve floats",
+  "results": [
+    {
+      "case": "valid",
+      "metric": "accuracy",
+      "exit_code": 0,
+      "output_exists": true,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/sources/accuracy.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/valid/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/valid/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/valid/accuracy.h5ad\"}",
+        "accuracy"
+      ],
+      "metric_ids": [
+        "accuracy"
+      ],
+      "metric_values": [
+        1.0
+      ],
+      "output_dataset_id": "synthetic_cell_identity",
+      "output_normalization_id": "synthetic",
+      "output_sha256": "e1097e6cdb17ef5e42cde952b338301807f81ff3ae722b8e8fdecd24206c4708"
+    },
+    {
+      "case": "valid",
+      "metric": "f1",
+      "exit_code": 0,
+      "output_exists": true,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/sources/f1.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/valid/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/valid/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/valid/f1.h5ad\"}",
+        "f1"
+      ],
+      "metric_ids": [
+        "f1_macro",
+        "f1_micro",
+        "f1_weighted"
+      ],
+      "metric_values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "output_dataset_id": "synthetic_cell_identity",
+      "output_normalization_id": "synthetic",
+      "output_sha256": "0788651f81945e6aabe8ae466557221232dc16c09e22ec3e9d1f064164803a9d"
+    },
+    {
+      "case": "duplicate-correct",
+      "metric": "accuracy",
+      "exit_code": 1,
+      "output_exists": false,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/sources/accuracy.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/duplicate-correct/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/duplicate-correct/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/duplicate-correct/accuracy.h5ad\"}",
+        "accuracy"
+      ],
+      "error": "ValueError: obs_names not unique in solution input"
+    },
+    {
+      "case": "duplicate-correct",
+      "metric": "f1",
+      "exit_code": 1,
+      "output_exists": false,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/sources/f1.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/duplicate-correct/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/duplicate-correct/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/duplicate-correct/f1.h5ad\"}",
+        "f1"
+      ],
+      "error": "ValueError: obs_names not unique in solution input"
+    },
+    {
+      "case": "duplicate-permuted",
+      "metric": "accuracy",
+      "exit_code": 1,
+      "output_exists": false,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/sources/accuracy.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/duplicate-permuted/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/duplicate-permuted/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/duplicate-permuted/accuracy.h5ad\"}",
+        "accuracy"
+      ],
+      "error": "ValueError: obs_names not unique in solution input"
+    },
+    {
+      "case": "duplicate-permuted",
+      "metric": "f1",
+      "exit_code": 1,
+      "output_exists": false,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/sources/f1.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/duplicate-permuted/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/duplicate-permuted/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/duplicate-permuted/f1.h5ad\"}",
+        "f1"
+      ],
+      "error": "ValueError: obs_names not unique in solution input"
+    },
+    {
+      "case": "reordered",
+      "metric": "accuracy",
+      "exit_code": 1,
+      "output_exists": false,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/sources/accuracy.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/reordered/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/reordered/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/reordered/accuracy.h5ad\"}",
+        "accuracy"
+      ],
+      "error": "ValueError: obs_names not the same in prediction and solution inputs"
+    },
+    {
+      "case": "reordered",
+      "metric": "f1",
+      "exit_code": 1,
+      "output_exists": false,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/sources/f1.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/reordered/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/reordered/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/reordered/f1.h5ad\"}",
+        "f1"
+      ],
+      "error": "ValueError: obs_names not the same in prediction and solution inputs"
+    },
+    {
+      "case": "wrong-dataset",
+      "metric": "accuracy",
+      "exit_code": 1,
+      "output_exists": false,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/sources/accuracy.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/wrong-dataset/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/wrong-dataset/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/wrong-dataset/accuracy.h5ad\"}",
+        "accuracy"
+      ],
+      "error": "ValueError: dataset_id not the same in prediction and solution inputs"
+    },
+    {
+      "case": "wrong-dataset",
+      "metric": "f1",
+      "exit_code": 1,
+      "output_exists": false,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/sources/f1.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/wrong-dataset/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/wrong-dataset/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/wrong-dataset/f1.h5ad\"}",
+        "f1"
+      ],
+      "error": "ValueError: dataset_id not the same in prediction and solution inputs"
+    },
+    {
+      "case": "empty",
+      "metric": "accuracy",
+      "exit_code": 1,
+      "output_exists": false,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/sources/accuracy.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/empty/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/empty/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/empty/accuracy.h5ad\"}",
+        "accuracy"
+      ],
+      "error": "ValueError: solution input must contain at least one cell"
+    },
+    {
+      "case": "empty",
+      "metric": "f1",
+      "exit_code": 1,
+      "output_exists": false,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/sources/f1.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/empty/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/empty/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/repaired/empty/f1.h5ad\"}",
+        "f1"
+      ],
+      "error": "ValueError: solution input must contain at least one cell"
+    }
+  ]
+}

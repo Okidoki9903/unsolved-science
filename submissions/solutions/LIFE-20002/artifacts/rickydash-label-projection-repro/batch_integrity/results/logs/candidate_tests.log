@@ -1,0 +1,66 @@
+Running tests in temporary directory: '/tmp/viash_test_process_dataset_2248739679252404841'
+====================================================================
++/tmp/viash_test_process_dataset_2248739679252404841/test_run_and_check_output/test_executable
+>> Running test 'run'
+>> Checking that all required input files exist
+>> Running the component executable
+>> Load data
+input: AnnData object with n_obs × n_vars = 600 × 1500
+    obs: 'soma_joinid', 'dataset_id', 'assay', 'assay_ontology_term_id', 'cell_type', 'cell_type_ontology_term_id', 'development_stage', 'development_stage_ontology_term_id', 'disease', 'disease_ontology_term_id', 'donor_id', 'is_primary_data', 'self_reported_ethnicity', 'self_reported_ethnicity_ontology_term_id', 'sex', 'sex_ontology_term_id', 'suspension_type', 'tissue', 'tissue_ontology_term_id', 'tissue_general', 'tissue_general_ontology_term_id', 'n_genes', 'batch', 'n_counts', 'size_factors'
+    var: 'soma_joinid', 'feature_id', 'feature_name', 'feature_length', 'n_cells', 'hvg', 'hvg_score'
+    uns: 'dataset_description', 'dataset_id', 'dataset_name', 'dataset_organism', 'dataset_reference', 'dataset_summary', 'dataset_url', 'knn', 'normalization_id', 'pca_variance'
+    obsm: 'X_pca'
+    varm: 'pca_loadings'
+    layers: 'counts', 'normalized'
+    obsp: 'knn_connectivities', 'knn_distances'
+>> Load config
+>> Selecting test batch(es)
+Batches found:  ['A29', 'A31', 'A35']
+Selected test batches:  ['A29']
+>> Figuring which data needs to be copied to which output file
+>> Creating train data
+>> Creating test data
+>> Creating solution data
+>> Writing data
+>> Checking that all required output files were created
+>> Validating the contents and format of output files
+Reading and checking output_train
+  AnnData object with n_obs × n_vars = 344 × 1500
+    obs: 'label', 'batch'
+    var: 'feature_id', 'feature_name', 'hvg', 'hvg_score'
+    uns: 'dataset_id', 'dataset_organism', 'normalization_id'
+    obsm: 'X_pca'
+    layers: 'counts', 'normalized'
+Reading and checking output_test
+  AnnData object with n_obs × n_vars = 256 × 1500
+    obs: 'batch'
+    var: 'feature_id', 'feature_name', 'hvg', 'hvg_score'
+    uns: 'dataset_id', 'dataset_organism', 'normalization_id'
+    obsm: 'X_pca'
+    layers: 'counts', 'normalized'
+Reading and checking output_solution
+  AnnData object with n_obs × n_vars = 256 × 1500
+    obs: 'label', 'batch'
+    var: 'feature_id', 'feature_name', 'hvg', 'hvg_score'
+    uns: 'dataset_description', 'dataset_id', 'dataset_name', 'dataset_organism', 'dataset_reference', 'dataset_summary', 'dataset_url', 'normalization_id'
+    obsm: 'X_pca'
+    layers: 'counts', 'normalized'
+All checks succeeded!
+====================================================================
++/tmp/viash_test_process_dataset_2248739679252404841/test_test_batches/test_executable
+>> Batch case: unused-level
+>> Batch case: categorical-order
+>> Batch case: multiple-test-batches
+>> Batch case: plain-strings
+>> Batch case: custom-batch-column
+>> Batch case: invalid-count--1
+>> Batch case: invalid-count-0
+>> Batch case: invalid-count-2
+>> Batch case: invalid-count-3
+>> Batch case: single-observed-batch
+>> Batch case: zero-observed-batches
+>> Batch case: missing-batch
+>> Observed-batch and split validity checks passed
+====================================================================
+SUCCESS! All 2 out of 2 test scripts succeeded!
+Cleaning up temporary directory

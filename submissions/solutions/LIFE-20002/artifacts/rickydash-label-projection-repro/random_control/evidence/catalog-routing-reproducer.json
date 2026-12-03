@@ -1,0 +1,13 @@
+{
+  "upstream_revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+  "inspection_worktree": "/workspace/scratch/04ec67b05786/catalog_routing_inspection_20261202",
+  "command": [
+    "/workspace/scratch/04ec67b05786/metric-env/bin/python",
+    "-c",
+    "from verifiers.registry import resolve_plugin, PREFIX_TO_PLUGIN; print(\"LIFE explicitly mapped:\", \"LIFE\" in PREFIX_TO_PLUGIN); print(\"LIFE-20002 selected plugin:\", resolve_plugin(\"LIFE-20002\").name)"
+  ],
+  "exit_code": 0,
+  "stdout": "LIFE explicitly mapped: False\nLIFE-20002 selected plugin: math_lean\n",
+  "stderr": "",
+  "scope": "Read-only registry selection; no verifier, model, or external service executed"
+}

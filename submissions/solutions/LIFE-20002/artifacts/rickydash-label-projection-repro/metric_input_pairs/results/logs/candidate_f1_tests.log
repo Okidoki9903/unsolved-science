@@ -1,0 +1,52 @@
+Running tests in temporary directory: '/tmp/viash_test_f1_10338426234986548569'
+====================================================================
++/tmp/viash_test_f1_10338426234986548569/test_check_config/test_executable
+Check that .namespace is defined
+Check that .info.type is 'method', 'control_method', or 'metric'
+Check component metadata fields (name, label, summary, description)
+Check references fields (doi or bibtex)
+Check references fields (doi or bibtex)
+Check references fields (doi or bibtex)
+Check that a Nextflow runner is defined
+Check that the Nextflow runner has time, mem, and cpu labels
+All checks succeeded!
+====================================================================
++/tmp/viash_test_f1_10338426234986548569/test_run_and_check_output/test_executable
+>> Running test 'run'
+>> Checking that all required input files exist
+>> Running the component executable
+Load data
+Encode labels
+Compute F1 score
+Create output data
+Write output data
+>> Checking that all required output files were created
+>> Validating the contents and format of output files
+Reading and checking output
+  AnnData object with n_obs × n_vars = 0 × 0
+    uns: 'dataset_id', 'method_id', 'metric_ids', 'metric_values', 'normalization_id'
+All checks succeeded!
+====================================================================
++/tmp/viash_test_f1_10338426234986548569/test_test_input_pairs/test_executable
+>> Metric input-pair case: valid
+>> Metric input-pair case: duplicate-both
+>> Metric input-pair case: duplicate-solution
+>> Metric input-pair case: duplicate-prediction
+/workspace/scratch/04ec67b05786/metric-env/lib/python3.12/site-packages/anndata/_core/anndata.py:1756: UserWarning: Observation names are not unique. To make them unique, call `.obs_names_make_unique`.
+  utils.warn_names_duplicates("obs")
+>> Metric input-pair case: duplicate-swapped
+>> Metric input-pair case: empty-solution
+>> Metric input-pair case: empty-prediction
+>> Metric input-pair case: empty-both
+>> Metric input-pair case: reordered
+>> Metric input-pair case: unequal-length
+>> Metric input-pair case: mismatched-dataset_id
+>> Metric input-pair case: missing-solution-dataset_id
+>> Metric input-pair case: missing-prediction-dataset_id
+>> Metric input-pair case: mismatched-normalization_id
+>> Metric input-pair case: missing-solution-normalization_id
+>> Metric input-pair case: missing-prediction-normalization_id
+>> Metric input-pair validity checks passed
+====================================================================
+SUCCESS! All 3 out of 3 test scripts succeeded!
+Cleaning up temporary directory

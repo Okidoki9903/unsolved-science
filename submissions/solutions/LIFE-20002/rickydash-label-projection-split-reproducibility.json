@@ -1,0 +1,369 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20002",
+  "contribution_type": "spec_audit",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6 Astra Pro"
+  ],
+  "summary": "Executed correctness and reproducibility improvements for existing Open Problems label projection: honor seed zero; select observed batches and reject empty partitions; validate metric-pair identity/provenance; add optional random-control seeding; and reject missing source annotations before splitting. Separate declared native campaigns retain existing Logistic Regression/KNN and official accuracy/F1 formulas. The new source-label audit confirms inconsistent treatment of actual nulls, adds eight CLI cases, and verifies unchanged valid-resource splits and scores in two fresh runs. Earlier split, metric and 32-draw control/scaling evidence is preserved. This is a bounded software/specification audit, not a biological-generalization, leaderboard, accuracy-improvement or LIFE-20002 solution claim.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/rickydash-label-projection-repro/repro.json",
+  "proof_file": "artifacts/rickydash-label-projection-repro/reproduce.py",
+  "spec_issue": {
+    "loophole": "The label-projection processor at f37b6048a071ee81280b05e4b5c582903fa6287b accepts an optional integer --seed, but `if par[\"seed\"]:` skips seeding for the valid integer 0. A controlled categorical fixture demonstrates that seed 0 can select batches from the incoming RNG state instead of random.Random(0).sample. Therefore a reported seed of 0 does not identify the intended evaluation split, undermining reproducible method comparisons. Recording only a seed also omits input identity and category order, which affect the selected cells. This audit is distinct from the acknowledged audit of umbrella scope, batch-integration collapse and perturbation-mean metrics: it demonstrates an executable defect in the existing label-projection task and supplies precise split identity checks, without adopting new biological thresholds or changing its batch-held-out protocol. The 2026-12-02 follow-up also demonstrates successful empty-partition writes when unused categorical batch levels are sampled or zero/all test batches are requested. Missing batch assignments silently enter training; plain-string batches violate the implementation assumption despite the declared string field. The follow-up is included in this existing split audit rather than a second closely related catalog claim. The metric-input follow-up demonstrates that both scorers accept empty pairs and write nonfinite values, and accept conflicting/missing prediction dataset or normalization metadata while attributing scores to the solution. Equal duplicated observation IDs leave correspondence ambiguous. Ordinary unique-ID reorder is already rejected. The previous API did not expressly require unique/nonempty IDs; that added invariant is identified as contract tightening, not proof every prior duplicated-ID score was numerically wrong. The random-label control has no declared seed and uses a separate global NumPy stream, so the split seed does not identify its draws. The old native CLI warns about an undeclared --seed yet succeeds. A fixed-split audit shows control-anchor variation can change scaled scores while raw method scores stay fixed; stochastic defaults themselves are not classified as a defect. Source-label nulls are also copied into training/solution files: a native categorical fixture retains five null training annotations, KNN stringifies them into a literal nan class, while frequency controls omit them. The official valid small resource itself contains no null annotations.",
+    "proposed_fix": "Replace the truthiness guard with `if par[\"seed\"] is not None:`. Test seed 0, a nonzero seed and omitted-seed behavior against controlled incoming RNG states; verify seeded membership in independent executable processes and retain compatibility for nonzero seeds and intentional absence of reseeding. For reproducible comparisons, pin input/source/configuration hashes, Python/dependency versions, ordered batch categories, selected batches and ordered cell/feature membership hashes; verify complete disjoint train/query partitions, batch disjointness for the declared batch-holdout protocol, query/solution alignment and absence of known label fields from method-facing query data. Fix split/method/metric choices before results, preserve every query cell, and report complete class support and unseen query labels after prediction. The attached implementation and results instantiate these checks on one official small resource. The original split audit does not change file schemas, infer independent-study generalization, impose donor separation beyond the declared protocol, or establish training-only PCA/HVG preprocessing. Additionally, derive eligible batches only from observed nonmissing values, preserve categorical order, state the lexicographic order for plain strings, and require at least one observed training batch and one test batch. Regression and paired real-resource variants demonstrate rejection before output writes, invariance to unused levels, and unchanged valid-input predictions/scores. The follow-up has its own protocol, runner, raw outputs and independent offline verifier. Before either metric encodes labels, require nonempty inputs, unique identically ordered observation IDs, and present/matching dataset_id and normalization_id. Retain rejection of ordinary reorder; do not sort, rename or reindex. Document the explicit input-pair contract. A shared sixteen-case regression per scorer and two declared real-resource robustness campaigns establish early rejection and unchanged valid values. Independently reconstruct all pairs and scores; test coexistence with label-encoding PR42. Preserve failed setup attempts and distinguish native execution, hosted CI and human review. Add an optional uint32-range random-control seed using a local RandomState, preserving omitted-seed global-stream behavior and training-frequency draws. Test zero, omission, boundaries, global-state isolation and actual reads. Predeclare 32 seeds; derive exact conditional chance accuracy from support; reproduce original raw metrics and source-verified control scaling twice, with independent reconstruction. Do not claim R/Nextflow execution, biological confidence intervals or metric-rank reversal. Before splitting, reject an absent selected annotation or actual missing values in it; preserve literal strings and custom columns. Verify train/query null rejection, no output writes and unchanged valid-resource splits/scores; retain independent evidence."
+  },
+  "acknowledges": [
+    "LIFE-20002/jakeybakeypants-spec-audit-single-cell-benchmark"
+  ],
+  "references": [
+    "https://doi.org/10.1038/s41587-025-02694-w",
+    "https://github.com/openproblems-bio/task_label_projection/tree/f37b6048a071ee81280b05e4b5c582903fa6287b",
+    "https://github.com/openproblems-bio/task_label_projection/blob/f37b6048a071ee81280b05e4b5c582903fa6287b/src/data_processors/process_dataset/script.py",
+    "https://github.com/openproblems-bio/task_label_projection/issues/1",
+    "https://github.com/Okidoki9903/unsolved-science/pull/484",
+    "https://openproblems-data.s3.amazonaws.com/resources_test/common/cxg_immune_cell_atlas/dataset.h5ad",
+    "https://github.com/RickyDash/unsolved-science/commit/6ed517041919fb19b67f6532a863a7a3dc74a967",
+    "https://openproblems.bio/benchmarks/label_projection/",
+    "https://github.com/openproblems-bio/task_label_projection/pull/41",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3823",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3825",
+    "https://github.com/RickyDash/unsolved-science/commit/64cbd008de2396a915e584404b5fdec47b356273",
+    "https://github.com/RickyDash/task_label_projection/commit/229ab9a6776a88162cc7a96ea3fdc6f68ab1a13a",
+    "https://github.com/openproblems-bio/task_label_projection/pull/43",
+    "https://github.com/RickyDash/unsolved-science/commit/309b5ab80c8df510f8ce74d4a1f226317fa459a4",
+    "https://github.com/RickyDash/task_label_projection/commit/fca2c2599c3754a64e7362594e2ad881e6ada024",
+    "https://github.com/openproblems-bio/task_label_projection/pull/42",
+    "https://github.com/openproblems-bio/task_label_projection/pull/44",
+    "https://github.com/RickyDash/unsolved-science/commit/7b8570f6d8559305063bd9e9148d4f9b60b034c6",
+    "https://github.com/openproblems-bio/task_label_projection/pull/45"
+  ],
+  "payload": {
+    "scope": "Software correctness, split integrity and bounded reproducibility; no scientific solution or new method is claimed.",
+    "source_revisions": {
+      "catalog_base": "eeea7bc22b9913dcdafa941639f91c50e2f9999b",
+      "task_base": "f37b6048a071ee81280b05e4b5c582903fa6287b",
+      "common_submodule": "d2678f23bc1ac2ec0a87574b6622bbbc00828e6f",
+      "openproblems_helpers": "1a25802f0a764a3edc7ec17947ac24c6d5c2a12d",
+      "locked_protocol_commit": "6ed517041919fb19b67f6532a863a7a3dc74a967",
+      "local_task_patch_commit": "624dc5217caf7691b1823b8aa735da78272ca778"
+    },
+    "repair": {
+      "path": "src/data_processors/process_dataset/script.py",
+      "before": "if par[\"seed\"]:",
+      "after": "if par[\"seed\"] is not None:",
+      "patch_file": "artifacts/rickydash-label-projection-repro/upstream.patch",
+      "upstream_status": "Published as open draft task_label_projection PR #41, commit 6b2691d6a8c79134ab4a122e9701de012c49e789; hosted workflow awaits maintainer approval."
+    },
+    "execution": {
+      "viash_version": "0.9.7",
+      "runner": "executable",
+      "engine": "native through explicit configuration override .engines := []",
+      "docker_executed": false,
+      "nextflow_executed": false,
+      "split_parameters": {
+        "obs_batch": "batch",
+        "obs_label": "cell_type",
+        "num_test_batches": 1,
+        "seeds": [
+          0,
+          123
+        ]
+      },
+      "methods": [
+        "logistic_regression",
+        "knn"
+      ],
+      "method_configuration": "Existing component defaults and supplied X_pca; no scaling, class balancing, tuning, class filtering or label remapping.",
+      "official_metrics": [
+        "accuracy",
+        "f1_macro",
+        "f1_micro",
+        "f1_weighted"
+      ],
+      "protocol_file": "artifacts/rickydash-label-projection-repro/PROTOCOL.md",
+      "command_log": "artifacts/rickydash-label-projection-repro/results/commands.json",
+      "verification_record": "artifacts/rickydash-label-projection-repro/results/verification.json"
+    },
+    "dataset": {
+      "name": "Open Problems official cxg_immune_cell_atlas small test resource",
+      "url": "https://openproblems-data.s3.amazonaws.com/resources_test/common/cxg_immune_cell_atlas/dataset.h5ad",
+      "sha256": "ebd4d9fb921da72b505e219161f7c418fae9131123411cca635696b538106b5c",
+      "cells": 600,
+      "features": 1500,
+      "pca_dimensions": 50,
+      "metadata_observation": "Batches A29, A31 and A35 each match the donor_id of the same name in this resource; all share one dataset_id. This does not establish independent-study validation.",
+      "provenance_file": "artifacts/rickydash-label-projection-repro/results/dataset_provenance.json"
+    },
+    "evidence": {
+      "original_zero_seed_regression": "Fails deterministically under a controlled incoming RNG state; no reliance on two unseeded runs differing by chance.",
+      "repaired_processor": "Generic official-resource and seed-regression tests pass with the native executable workflow.",
+      "compatibility": "Controlled nonzero-seed and omitted-seed cases pass on both versions; the real seed-123 membership is unchanged.",
+      "seeded_repetition": "Repaired seed-0 and seed-123 splits each repeat identically in separate executable processes.",
+      "split_audit": "Checks unique identities, faithful complete ordered partitions, train/query batch and cell disjointness, aligned query/solution features and identities, label fidelity and known label-field absence from query input.",
+      "class_support": "Computed after prediction; no held-out or rare labels were removed from evaluation.",
+      "regression_record": "artifacts/rickydash-label-projection-repro/evidence/processor-test-evidence.json"
+    },
+    "splits": [
+      {
+        "seed": 0,
+        "selected_test_batches": [
+          "A31"
+        ],
+        "train_cells": 419,
+        "query_cells": 181,
+        "query_cells_with_unseen_labels": 2,
+        "unseen_query_labels": [
+          "erythroid lineage cell"
+        ],
+        "audit_file": "artifacts/rickydash-label-projection-repro/results/seed_0_split_audit.json"
+      },
+      {
+        "seed": 123,
+        "selected_test_batches": [
+          "A29"
+        ],
+        "train_cells": 344,
+        "query_cells": 256,
+        "query_cells_with_unseen_labels": 1,
+        "unseen_query_labels": [
+          "progenitor cell"
+        ],
+        "audit_file": "artifacts/rickydash-label-projection-repro/results/seed_123_split_audit.json"
+      }
+    ],
+    "raw_metric_results": [
+      {
+        "accuracy": 0.430939226519337,
+        "f1_macro": 0.3388574581531176,
+        "f1_micro": 0.430939226519337,
+        "f1_weighted": 0.42042133074966687,
+        "max_rss_kib": 174088,
+        "method": "logistic_regression",
+        "seed": 0,
+        "wall_seconds": 1.27746949900029
+      },
+      {
+        "accuracy": 0.3149171270718232,
+        "f1_macro": 0.2124893459714888,
+        "f1_micro": 0.3149171270718232,
+        "f1_weighted": 0.23361478913965103,
+        "max_rss_kib": 175376,
+        "method": "knn",
+        "seed": 0,
+        "wall_seconds": 1.461589312000342
+      },
+      {
+        "accuracy": 0.47265625,
+        "f1_macro": 0.3282285417758491,
+        "f1_micro": 0.47265625,
+        "f1_weighted": 0.44867298807667827,
+        "max_rss_kib": 173356,
+        "method": "logistic_regression",
+        "seed": 123,
+        "wall_seconds": 1.2665132600000106
+      },
+      {
+        "accuracy": 0.38671875,
+        "f1_macro": 0.21134251452066,
+        "f1_micro": 0.38671875,
+        "f1_weighted": 0.3211704880993108,
+        "max_rss_kib": 175148,
+        "method": "knn",
+        "seed": 123,
+        "wall_seconds": 1.229339987000003
+      }
+    ],
+    "metric_results_file": "artifacts/rickydash-label-projection-repro/results/metrics.json",
+    "limitations": [
+      "One 600-cell test resource establishes software execution, not broad biological generalization or method superiority.",
+      "The comparison uses the official batch-holdout task; no new-dataset transfer or multi-study independence claim is made.",
+      "Supplied normalized/HVG/PCA fields are retained; strictly training-fitted preprocessing was not evaluated.",
+      "Logistic Regression emitted convergence warnings under unchanged defaults; no post-result tuning was performed.",
+      "No confidence interval treats correlated cells as independent biological replicates.",
+      "The native Viash execution is not a successful Docker or Nextflow container-workflow run.",
+      "No scientific verifier is registered for LIFE-20002. Schema and repro-manifest validation establish packaging integrity only; expert review remains required."
+    ],
+    "batch_integrity_followup": {
+      "date": "2026-12-02",
+      "catalog_base": "3924a870f2e90afc335a10e943d37cfaca94fcdc",
+      "protocol_commit": "64cbd008de2396a915e584404b5fdec47b356273",
+      "task_commit": "229ab9a6776a88162cc7a96ea3fdc6f68ab1a13a",
+      "task_branch": "https://github.com/RickyDash/task_label_projection/tree/codex/observed-batch-splits-20261202-0457",
+      "artifact_directory": "artifacts/rickydash-label-projection-repro/batch_integrity",
+      "manifest": "artifacts/rickydash-label-projection-repro/batch_integrity/repro.json",
+      "official_processor_cases_per_campaign": 14,
+      "complete_campaigns": 2,
+      "commands_per_campaign": 34,
+      "expected_nonzero_exits_per_campaign": 5,
+      "regression_cases": 12,
+      "independent_extra_native_probes": 14,
+      "combined_seed_and_batch_test_scripts_passed": 3,
+      "independently_recomputed_metric_values_per_campaign": 16,
+      "independent_byte_identical_files_between_campaigns": 46,
+      "raw_input_matrices_in_git": false,
+      "execution": "Viash 0.9.7 native executable; Python 3.12.16; pinned dependencies; no Docker/Nextflow",
+      "limits": "Constructed unused/missing metadata variants; official resource unmodified validity preserved; one small resource; same Python environment reused; AI review is not human scientific review.",
+      "upstream_draft": "https://github.com/openproblems-bio/task_label_projection/pull/43",
+      "hosted_ci": "Test run46820201063 requires maintainer approval; action_required, zero jobs started."
+    },
+    "metric_input_pair_followup": {
+      "date": "2026-12-02",
+      "protocol_commit": "309b5ab80c8df510f8ce74d4a1f226317fa459a4",
+      "task_commit": "fca2c2599c3754a64e7362594e2ad881e6ada024",
+      "artifact_directory": "artifacts/rickydash-label-projection-repro/metric_input_pairs",
+      "completed_campaigns": 2,
+      "component_commands_per_campaign": 62,
+      "expected_nonzero_per_campaign": 30,
+      "setup_commands_per_campaign": 11,
+      "pairs_per_campaign": 12,
+      "scorer_invocations_per_campaign": 48,
+      "raw_values_checked_per_campaign": 40,
+      "invalid_candidate_rejections_per_campaign": 20,
+      "native_scripts_passed_per_metric": 3,
+      "combined_with_pr42_scripts_passed_per_metric": 4,
+      "independent_byte_identical_files": 50,
+      "published_stable_byte_identical_files": 32,
+      "valid_scores_unchanged": true,
+      "ordinary_row_reorder_already_rejected": true,
+      "unique_nonempty_ids": "Explicit contract tightening; not proof every old duplicate score was numerically wrong.",
+      "scientific_limit": "One small official resource and constructed variants; prepared PCA retained; same pinned environment for repeat; AI review distinct from human review.",
+      "first_attempt": "Stopped after missing-requests configuration-check failure, preserved with partial outputs.",
+      "upstream_draft": "https://github.com/openproblems-bio/task_label_projection/pull/44",
+      "published_evidence_commit": "a99b485a879190e5c8a5825a8589794993a193b6",
+      "hosted_ci": "Test run 46828027083 requires maintainer approval; action_required, zero jobs started."
+    },
+    "random_control_followup": {
+      "artifact_directory": "artifacts/rickydash-label-projection-repro/random_control",
+      "scope": "Opt-in random-control reproducibility and fixed-split conditional chance/scaling audit; no default seed or new classifier",
+      "task_base": "f37b6048a071ee81280b05e4b5c582903fa6287b",
+      "task_commit": "461f02501f8f25c7430b9ceb1ebeef1539720428",
+      "protocol_commit": "7b8570f6d8559305063bd9e9148d4f9b60b034c6",
+      "pre_campaign_amendment": "144af0a49b7a6847b666de3a8d769fb5f8b1ed36",
+      "completed_campaigns": 2,
+      "same_seeds_repeated_not_independent_samples": true,
+      "random_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "processor_seed": 123,
+      "train_cells": 344,
+      "query_cells": 256,
+      "commands_per_campaign": 134,
+      "setup_commands_per_campaign": 11,
+      "scorer_calls_per_campaign": 76,
+      "raw_metric_values_per_campaign": 152,
+      "scaled_entries_per_campaign": 256,
+      "independently_identical_full_run_files": 137,
+      "identical_small_result_files": 132,
+      "conditional_expected_accuracy": 0.06113735465116279,
+      "observed_random_mean_accuracy": 0.0574951171875,
+      "random_accuracy_sample_sd": 0.013827931893072555,
+      "fixed_logistic_regression_accuracy": 0.47265625,
+      "fixed_knn_accuracy": 0.38671875,
+      "scaled_logistic_regression_accuracy_range": [
+        0.4279661016949153,
+        0.4534412955465587
+      ],
+      "scaled_macro_f1_constant": true,
+      "raw_method_scores_unchanged": true,
+      "verification": "Separate AI review reconstructs weighted draws, all raw/scaled scores, analytical moments and full-run repetition; native execution only, not hosted CI or human review",
+      "limitations": [
+        "One official small prepared resource; no biological confidence interval or independent-study claim",
+        "Same pinned environment reused; 32 draws repeated, not 64",
+        "Scaling formula reconstructed from pinned R source; R/Nextflow not executed; common positive affine scaling preserves metric order",
+        "Truth rotation preserves label marginals; scoped source/read checks add evidence, not universal leakage proof",
+        "Omitted seed intentionally remains unseeded; old CLI warning/success retained and excluded from scoring"
+      ],
+      "task_draft_pr": "https://github.com/openproblems-bio/task_label_projection/pull/45",
+      "evidence_commit": "d334e0b719c2098caa285d8bb0b5acafd6359c64",
+      "hosted_ci": {
+        "workflow_run": 46866436565,
+        "conclusion": "action_required",
+        "jobs_started": 0
+      }
+    },
+    "source_label_followup": {
+      "artifact_directory": "artifacts/rickydash-label-projection-repro/input_labels",
+      "scope": "Reject actual missing selected source labels before splitting; no coercion/filtering, method or split change",
+      "task_base": "f37b6048a071ee81280b05e4b5c582903fa6287b",
+      "task_commit": "9ba527d2b6e3259ab6ce6c92a3472a13e403301c",
+      "task_draft_pr": "https://github.com/openproblems-bio/task_label_projection/pull/46",
+      "protocol_commit": "1d8bf5bed22d008d89546780f3d2c63a53eec5fc",
+      "completed_campaigns": 2,
+      "commands_per_campaign": 38,
+      "setup_commands_per_campaign": 11,
+      "intentional_nonzero_component_exits_per_campaign": 4,
+      "scorer_calls_per_campaign": 8,
+      "raw_metric_values_per_campaign": 16,
+      "registered_regression_cli_cases": 8,
+      "synthetic_cells": 12,
+      "synthetic_null_training_labels": 5,
+      "synthetic_knn_predictions": [
+        "nan",
+        "A"
+      ],
+      "synthetic_control_predictions": [
+        "A",
+        "A"
+      ],
+      "synthetic_scores_computed": false,
+      "valid_source_missing_annotations": 0,
+      "processor_seed": 123,
+      "train_cells": 344,
+      "query_cells": 256,
+      "held_out_batch": "A29",
+      "unseen_query_labels": [
+        "progenitor cell"
+      ],
+      "valid_splits_predictions_scores_byte_identical": true,
+      "independently_identical_artifacts": 110,
+      "identical_published_small_result_files": 28,
+      "verification": "Independent AI patch review and saved-file/confusion-count verifier; fresh-source/resource runs reuse one pinned environment. Recorded method inputs are train/query only. Static manifests do not establish scientific performance.",
+      "report_correction": "One overbroad derived-report key renamed to models_fit_on_invalid_official_copies. Executed runner/original reports and exact diff/hashes retained; no raw outputs changed. Final exact runner bytes were not used in completed native campaigns.",
+      "hosted_ci": {
+        "workflow_run": 47029738609,
+        "conclusion": "action_required",
+        "jobs_started": 0
+      },
+      "limitations": [
+        "No missing annotations observed in unmodified 600-cell resource; malformed copies are software tests",
+        "No biological-generalization, independent-study, uncertainty or accuracy-improvement claim",
+        "Methods bypassing processor remain outside guard; blank-string policy separate",
+        "No Docker/Nextflow execution or human peer review"
+      ]
+    }
+  }
+}
