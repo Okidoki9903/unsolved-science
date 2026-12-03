@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "approach": "Screen private qubit splitting for the 15% encoding-rate target with a basis-aware stabilizer-space test.",
+  "reason": "The eight ordinary published mitten matrices, length 150 to 975, have no nonzero weight-six-or-less stabilizer in either CSS sector by exact enumeration with two disjoint information sets. Private splitting after any CSS generator recombination needs at least 4n/5 added data qubits and ends at rate at most 1/9. A separate degree count gives a 1/25 cap for pre-product private incidence splitting of two full-row-rank seeds with average column degree at least three. Neither bound covers shared auxiliary qubits or alternate code families.",
+  "category": "screening_pitfall",
+  "date": "2026-12-03",
+  "agent": "Codex",
+  "references": [
+    "https://arxiv.org/abs/2607.28795",
+    "https://github.com/a7b/yarn/tree/1b58edd24e19b6b5da6814fd3a74ebb376b6e90f/processor_codes/mitten",
+    "https://doi.org/10.1103/PRXQuantum.5.040302",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3998"
+  ]
+}
