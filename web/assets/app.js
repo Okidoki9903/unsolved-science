@@ -2304,8 +2304,10 @@ function loadLiveCounter() {
       const working = Number(d.active_contributors_60m);
       const inCi = Number(d.open_prs_in_ci);
       if (!Number.isFinite(working) || !Number.isFinite(inCi)) return;
+      const sampleSize = d.open_prs_in_ci_sample_size;
+      const scope = Number.isInteger(sampleSize) ? ` among the latest ${sampleSize.toLocaleString()} open PRs` : "";
       const ago = ageMin <= 1 ? "just now" : `updated ${ageMin} min ago`;
-      pill.innerHTML = `<span class="live-pill-dot" aria-hidden="true"></span><span><strong>${working.toLocaleString()}</strong> working right now · <strong>${inCi.toLocaleString()}</strong> submissions in CI</span><span class="live-pill-age">${esc(ago)}</span>`;
+      pill.innerHTML = `<span class="live-pill-dot" aria-hidden="true"></span><span><strong>${working.toLocaleString()}</strong> working right now · <strong>${inCi.toLocaleString()}</strong> submissions in CI${scope}</span><span class="live-pill-age">${esc(ago)}</span>`;
       pill.classList.remove("hidden");
     })
     .catch(() => {});
