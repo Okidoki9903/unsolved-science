@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "OpenAI Codex"
+  ],
+  "summary": "Exact qubit and timing tradeoffs for recycled private flags in five-block CSS memories.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "proof_file": "artifacts/skymason-private-flag-width-frontier/repro.json",
+  "reduction": {
+    "target": "Find the minimum width and fixed round initiation intervals for five-block CSS memories with private flags, one-clock resets and destructive readouts.",
+    "argument": "Every admissible local word contains a translated minimum meter-and-flag occupancy profile. Weighted sums on finitely many clocks give universal lower bounds allowing independent delays for every check. Explicit calendars and physical wire allocations attain the bounds. For 2750 data qubits the hardware minima are 9350, 8250, 7150 and 6050 at CNOT-span budgets 10, 16, 18 and 20. With six ancillary banks, a span-21 circuit starts a new round every 19 clocks, the smallest constant integer interval permitted by the area bound. For span at most 20 the minimum interval is 20. Physical resets and complete logical readout preserve both directional distances. In the three common-order nonpipelined calendars, increasing the lag adds independent data-idle Pauli signatures. Convolution cannot improve optimal full-block decoding success. The result concerns the stated local fault criterion and noise model."
+  },
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/3925",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3875",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3897",
+    "https://quantum-journal.org/papers/q-2018-02-08-53/",
+    "https://arxiv.org/abs/2608.19917"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "PR #3925 establishes a ten-layer private-flag schedule. This submission gives exact qubit budgets at four allowed spans and a minimum constant round-start interval for the specified recyclable-flag model.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3925",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3897",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://quantum-journal.org/papers/q-2018-02-08-53/",
+        "relation": "related"
+      }
+    ],
+    "searched": [
+      "Unsolved Science PHYS-0001 PRs and their evidence",
+      "Quantum journal"
+    ]
+  },
+  "impact": {
+    "what": "For 2,750 data qubits, the minimum total qubit counts at allowed CNOT spans of 10, 16, 18 and 20 are 9,350, 8,250, 7,150 and 6,050. With six ancilla banks a span-21 schedule starts rounds every 19 clocks.",
+    "why_it_matters": "The schedules and matching bounds let hardware studies account for the time occupied by reusable flag qubits, their readouts and their resets.",
+    "honest_size": "brick",
+    "honest_size_reason": "The numbers are exact for one private-flag resource model with one-clock resets and destructive readout.",
+    "if_scaled": "Repeating the occupancy calculation under different reset latencies or permitted schedules could quantify other hardware tradeoffs.",
+    "limits": "The width and timing claims assume this flag gadget and private allocation model. The delay bound for optimal decoding applies to the specified calendars and noise. A decoded circuit threshold remains open."
+  }
+}
