@@ -1,0 +1,430 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "title": "Joint clade-size count laws and limiting covariances for critical beta-splitting phylogenies",
+  "entrypoint": {
+    "script": "replay.sh",
+    "command": "sh replay.sh replay"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "requirements": "requirements.txt",
+    "hardware": "CPU, C++17 g++ with unsigned __int128 (tested with GCC 14.2.0)"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "Exact rational count profiles, independent topology enumeration and Arb covariance bounds. The spectrum uses 176-bit Arb and 1024-bit marked-subset inversion. First gaps use integer intervals, rational tree laws, 192-bit Arb and Bonferroni bounds. Mean corrections use 60-bit integer intervals and binomial inversion. Diversity variance uses pair avoidance and conditional switches. Whole diversity laws use integer mask unions and all-subset moments. Multiplicity fractions use integer count laws and certified mean and variance intervals. Critical sampling uses 192-bit Arb, exact per-tree normalization, independent marked-subset inversion and a tagged-leaf recursion. Each computation is deterministic. The 4098-leaf covariance example uses binary64 and its last digits can vary with BLAS. Lean 4.36.0 checks finite identities. JointCounts.lean imports Mathlib v4.36.0.",
+  "datasets": [
+    {
+      "name": "Published mathematical specification only; the reproduction requires no empirical datasets",
+      "url": "https://arxiv.org/pdf/2303.02529v3",
+      "sha256": "a93a520bc7e7f1579802bfb87ac8888712aadd5906c0980ca15d2efd4fa7735d",
+      "version": "arXiv:2303.02529v3, 2025-04-18",
+      "license": "Creative Commons Attribution 4.0 per the arXiv version"
+    }
+  ],
+  "files": [
+    {
+      "path": "CriticalSampling.lean",
+      "sha256": "84ce2eef4af31da363bbbe1f73c8d77ec74bfa7b386097c91ad35c59478ea613"
+    },
+    {
+      "path": "DiversityCorrection.lean",
+      "sha256": "7bd68ca757b47fe40f41b05e7a01095c601cc05b0d456e8a73ac7caf952fed93"
+    },
+    {
+      "path": "DiversityVariance.lean",
+      "sha256": "d56e3b6ab648d5f039699cb0a73b52e9c1a10d988ee5799d15bee17d8e7fa27d"
+    },
+    {
+      "path": "FirstAbsent.lean",
+      "sha256": "6a991bf67fa63b09cf837c0deceff553d72d86d33ec49cf3a8ec7902f8b2a5b7"
+    },
+    {
+      "path": "GapLimit.lean",
+      "sha256": "9cb2b6365726a4d8c6a0cf6fe418622974410985763cff5dacf33e7fbe4218d8"
+    },
+    {
+      "path": "JointCounts.lean",
+      "sha256": "0b475c8942be43e96eb4c39fb30039819dfb3a83d45d82bef51325384f293d1a"
+    },
+    {
+      "path": "MultiplicityFractions.lean",
+      "sha256": "e650f0cae61ebd59cd34148ea3132fefcf4940590fc9a6699cc30926f7e86d07"
+    },
+    {
+      "path": "README.md",
+      "sha256": "ef0631c210a45124725ad6aaa465dd1139529db9e0ad0f2ee3d8fef6f3997605"
+    },
+    {
+      "path": "RealizedProfile.lean",
+      "sha256": "e098cc5f30ded9d913c1c7530a5b24692c9ca7e1f992151edf96f6e163c32b35"
+    },
+    {
+      "path": "SizeSpectrum.lean",
+      "sha256": "341a988948ae49ce7d5d58570ba44c92666bcaa53a023e12b15ec803947bcbcb"
+    },
+    {
+      "path": "certify.py",
+      "sha256": "6ad10c23824a2772233ae19eaf21ba496491ba39a5fe650381e3938d21ce807f"
+    },
+    {
+      "path": "critical-moments.md",
+      "sha256": "f35ef6ef9cff4feda404fd7d1fe0a595a673f0a509ecef2931fa381bc2d0f02d"
+    },
+    {
+      "path": "critical-sampling.md",
+      "sha256": "cce82ee79ac1eaa5808dfd03975c66fa40b4d00de6767fb4ab43f54ff5b0d57c"
+    },
+    {
+      "path": "critical_sampling.py",
+      "sha256": "c8f9adb73e205eff6430c7cc0dd5175563dd267f1dd15ad3cce0efdcedef0c84"
+    },
+    {
+      "path": "diversity-concentration.md",
+      "sha256": "75a32d708d80ec82d4421e2317eff8324a4803a064d9df0decacffe8d69f9952"
+    },
+    {
+      "path": "diversity-correction.md",
+      "sha256": "c1b3cf476f7d1b0e2d7e17c2dc4f1620dd94b6e3557577191f3c1103690814ba"
+    },
+    {
+      "path": "diversity-variance.md",
+      "sha256": "f19f9b23be51c67b324256d479415bd2965c5c84e9db186d126e2836e8c5b0a4"
+    },
+    {
+      "path": "diversity_concentration.py",
+      "sha256": "9dedb029787aa335958f94c81395e5998047ffbf982d4c8d25cebb9c90667675"
+    },
+    {
+      "path": "diversity_correction.py",
+      "sha256": "dee408d29c32c12b38d75fb0efb9364683a686c25b3c54df45cfd9dc55b094db"
+    },
+    {
+      "path": "diversity_variance.py",
+      "sha256": "9b96bf47cd47f0d292cf30b3166e3df0d4ec85628423e1af72a7d2fbfead100d"
+    },
+    {
+      "path": "finite.py",
+      "sha256": "2ea33128e6ac833c78f439ea6a79aefb5ee9e3d6cd3d64b790b30be7f25c6b55"
+    },
+    {
+      "path": "finite_diversity.cpp",
+      "sha256": "58d9c3d9a4192fc924bebbfc5320c6d1ee2a0f73fcee3ac2ea46c3cb6a0a4040"
+    },
+    {
+      "path": "first-absent.md",
+      "sha256": "a155d3561a27978663553eb8293fda93033398153abcc8dc1661658c8b120783"
+    },
+    {
+      "path": "first_absent.py",
+      "sha256": "a75c39c601b70b524d18b93be27d85e6f71c8f41dcd60f8637a656f740303bf2"
+    },
+    {
+      "path": "gap-limit.md",
+      "sha256": "61b402070452b9685515bc6c22452609d5da88bb08c04f2352c26c29a3270ece"
+    },
+    {
+      "path": "gap_limit.py",
+      "sha256": "c26ef6f983d9bb3b02d5de0587e04ae4002cb28bf1f46dacf5bf67ef97bc7223"
+    },
+    {
+      "path": "growing-counts.md",
+      "sha256": "14c1c6aa91ae5fab5ba3ffc5ae4ef35455340d192b559356fd9b8aa1eed08ec2"
+    },
+    {
+      "path": "growing_counts.py",
+      "sha256": "db5abf1438ae84e7f52a2b68f6c2b44bbcb1c8d5affa4a7d847daf894bfb81ad"
+    },
+    {
+      "path": "multiplicity-ratios.md",
+      "sha256": "5e01e043ae93ae2288dbf7455216bc71fae84ff692dbdaf18d0a6007ee856d4f"
+    },
+    {
+      "path": "multiplicity_ratios.py",
+      "sha256": "a8d79da7af75221579b604856925633658a9e2d2a613e41b6fb8bbb7d1518bfb"
+    },
+    {
+      "path": "proof.md",
+      "sha256": "4ec81b3c85868e01d9471edf3f79b0d5ebeb4a8e4d7d6996b8aeb53802861304"
+    },
+    {
+      "path": "realized-profile.md",
+      "sha256": "d16893bcaef61ea3d16b82b08349aacf9ffcab01ab6a819c14aeed4c31a94357"
+    },
+    {
+      "path": "realized_profile.py",
+      "sha256": "4aecfd8b2bd0297141152c1c02a19591faf2fb381098e4a3ad89d143e5c1bb58"
+    },
+    {
+      "path": "replay.sh",
+      "sha256": "a8f05e9280898fd42d115b901d2b548e78a85ddbf3d6deb092f678180138f060"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "b068c8d8ff79d7edd351cd30be7338b14f9730f125d844e5a0e515ee03be3240"
+    },
+    {
+      "path": "results/certified-covariances.json",
+      "sha256": "2316920a7b617b126ee83ff83598c7490c0100c8924555e014a5552f21879c3b"
+    },
+    {
+      "path": "results/critical-sampling-verification.json",
+      "sha256": "166ece6acd281b41af61b837401dd978813620a3d88bf54c860867f2e8feef98"
+    },
+    {
+      "path": "results/critical-sampling.json",
+      "sha256": "582355de6435787bd4bdf901b22fbddfe33b35fd9eb79f0d31402f4b6f096292"
+    },
+    {
+      "path": "results/diversity-concentration-verification.json",
+      "sha256": "59594e3b6191a4e60f86052d8c68a3e726efe0d111f9033e4113f59c711aefea"
+    },
+    {
+      "path": "results/diversity-concentration.json",
+      "sha256": "d2d0fc686d681a9ae9db6a3b6d3b1a56ccbaaf66dac781940fa05bbd4d55d1d2"
+    },
+    {
+      "path": "results/diversity-correction-verification.json",
+      "sha256": "fbdc57e6541372a50908f744124e04e981d4176aee86f96b31cf164c689c7c0d"
+    },
+    {
+      "path": "results/diversity-correction.json",
+      "sha256": "038b66d887568883d72b7ddc16f8d19d6c9954dc033cd8c54b414f25ef1625a9"
+    },
+    {
+      "path": "results/diversity-variance-verification.json",
+      "sha256": "75c49cc411e8b5607827f9359e736b8a1099eac057417c13926d723b1cebb351"
+    },
+    {
+      "path": "results/diversity-variance.json",
+      "sha256": "10195261ac8e0e578795a232396e0254642c0572f0dbd7458addd1600935c1b0"
+    },
+    {
+      "path": "results/exact-checks.json",
+      "sha256": "d71c8efec5c2de2f09032bb2f8b47b3cbf82dad09b53620c8793f86705c5d951"
+    },
+    {
+      "path": "results/finite-example.csv",
+      "sha256": "4146a8b9913f524d57f847a45b9e552a67476e03d9c5c2aa3168f3f2244c642f"
+    },
+    {
+      "path": "results/first-absent-verification.json",
+      "sha256": "0b237da2e321fc2a9c01549f8274a93f79f247379e47a079b0961720ca18937f"
+    },
+    {
+      "path": "results/first-absent.json",
+      "sha256": "f5d52b2156f02561a606854d051cd25936936c96c7d1208c04e81e22e047e232"
+    },
+    {
+      "path": "results/gap-limit-verification.json",
+      "sha256": "41d959389c58c1f2d7acbc6284e1547c167ea23182ad216b120d0696a9da5a99"
+    },
+    {
+      "path": "results/gap-limit.json",
+      "sha256": "f871ea07b35fb939d30ca5b7bacc4c3c311aca8c7091d1061213192da1e30a98"
+    },
+    {
+      "path": "results/growing-counts.json",
+      "sha256": "4ca071ec8af266dece6ac501342dcec05d5df00ce8655cb1d1d92d229e05d2ff"
+    },
+    {
+      "path": "results/growing-verification.json",
+      "sha256": "60cf27cd4de8c58b8791c14b50d5a742ff6c63b97d59c08f40d5550bae12c1d1"
+    },
+    {
+      "path": "results/multiplicity-ratios-verification.json",
+      "sha256": "d7e3cd7021b93301dbc4e72aa1b05b2bf4cbe6d31d1decf6584acb7d6583156e"
+    },
+    {
+      "path": "results/multiplicity-ratios.json",
+      "sha256": "226a06006a6bb93633bababa020bf20bad0491037e131b59d3655011f3e82a99"
+    },
+    {
+      "path": "results/realized-profile-verification.json",
+      "sha256": "b8e7e1e2cc2f47c6bdfe93ee367503c1954b696a17f709de59c9fa39a07ffb74"
+    },
+    {
+      "path": "results/realized-profile.json",
+      "sha256": "5ea124952c04abfdb25cf1d3b5c16a7b2a2d1746d503f955fbbfd6dd802f86f9"
+    },
+    {
+      "path": "results/size-spectrum-verification.json",
+      "sha256": "72ab56a8b4020038fb2c058b5898ff016267c06d48973ba27bf6b80845dc8e06"
+    },
+    {
+      "path": "results/size-spectrum.json",
+      "sha256": "eaba9f09482b522e4d64ec4ae2ccda1774c8a7f967c11f7638beee4833cd227a"
+    },
+    {
+      "path": "size-spectrum.md",
+      "sha256": "f72a18ece6156952f4c0319151a21e9dc1a24db73d90ba7ed676206b1389703e"
+    },
+    {
+      "path": "size_spectrum.py",
+      "sha256": "68e7d69d386046f7683cd309e1e83b462b94652a224ed87c6c437b4673f77a19"
+    },
+    {
+      "path": "verify_critical_sampling.py",
+      "sha256": "2965659ef5eae27653df9167e0062aa7cf321c5f719dbd9e837bf5b5ada43391"
+    },
+    {
+      "path": "verify_diversity_concentration.py",
+      "sha256": "4e011357d730da5b316d358c1eb95597acefa3e734f705536eee9e877dfa1c47"
+    },
+    {
+      "path": "verify_diversity_correction.py",
+      "sha256": "5862c832a9e3a5e3e31e2626752190a0da5135695774544332741210e2df4863"
+    },
+    {
+      "path": "verify_diversity_variance.py",
+      "sha256": "6da431ebff4cf850502a0e71707a2ef2f23fba61662d2a579afa28ddab55dd12"
+    },
+    {
+      "path": "verify_first_absent.py",
+      "sha256": "ef86d1bd5a2a80961681c58ae4958927a2329e9d31738dfa80abefd4c0403258"
+    },
+    {
+      "path": "verify_gap_limit.py",
+      "sha256": "6ea6558c58fe15df62830f01ebb49369d3df0d2f5bf8c9ac005307bb1529eebb"
+    },
+    {
+      "path": "verify_growing_counts.py",
+      "sha256": "0a6c4ce5ae10dddee80d90c7c97bdfb9fb5278f45f0bc6c39c6444634c3977f9"
+    },
+    {
+      "path": "verify_multiplicity_ratios.py",
+      "sha256": "7eb819759b16bfda2cea5ede0ed731bd6b356ad9d705bc47025567999ce6bf32"
+    },
+    {
+      "path": "verify_realized_profile.py",
+      "sha256": "69fd6e16bca7eb033fd7bc928f454a6c3b18124ad50c6cd4ff4f6d25910df7c2"
+    },
+    {
+      "path": "verify_size_spectrum.py",
+      "sha256": "54eeefc2e37bff8b6fdbefdb427ea14e16b710ad07d920a6ab494597ebdd1e44"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Largest exhaustively enumerated joint-profile tree",
+      "value": 13,
+      "output_file": "results/exact-checks.json"
+    },
+    {
+      "metric": "Exact rational covariance identities compared",
+      "value": 364,
+      "output_file": "results/exact-checks.json"
+    },
+    {
+      "metric": "Certified covariance series cutoff",
+      "value": 65536,
+      "output_file": "results/certified-covariances.json"
+    },
+    {
+      "metric": "Two/three-tip count correlation in a 4098-leaf model tree",
+      "value": -0.2756404518415984,
+      "output_file": "results/exact-checks.json",
+      "tolerance": 1e-12
+    },
+    {
+      "metric": "Independently checked growing-size finite cases",
+      "value": 6,
+      "output_file": "results/growing-verification.json"
+    },
+    {
+      "metric": "Exact small joint-profile projections checked",
+      "value": 84,
+      "output_file": "results/growing-verification.json"
+    },
+    {
+      "metric": "Independently certified finite multiplicity histogram cells",
+      "value": 240,
+      "output_file": "results/size-spectrum-verification.json"
+    },
+    {
+      "metric": "Enumerated unordered shapes in the three small diversity checks",
+      "value": 1009,
+      "output_file": "results/size-spectrum-verification.json"
+    },
+    {
+      "metric": "First absent size median at 32 leaves",
+      "value": 8,
+      "output_file": "results/first-absent.json"
+    },
+    {
+      "metric": "First absent size median at 64 leaves",
+      "value": 11,
+      "output_file": "results/first-absent.json"
+    },
+    {
+      "metric": "First absent size median at 128 leaves",
+      "value": 14,
+      "output_file": "results/first-absent.json"
+    },
+    {
+      "metric": "First absent size upper quartile at 128 leaves",
+      "value": 17,
+      "output_file": "results/first-absent.json"
+    },
+    {
+      "metric": "Expected number of distinct internal clade sizes at 1024 leaves",
+      "value": 103.5881942395,
+      "tolerance": 1e-09,
+      "output_file": "results/diversity-correction.json"
+    },
+    {
+      "metric": "Explicit first corrected expectation at 1024 leaves",
+      "value": 105.2704246245,
+      "tolerance": 1e-09,
+      "output_file": "results/diversity-correction.json"
+    },
+    {
+      "metric": "Marginal Poisson total variation for size 46 at 1024 leaves",
+      "value": 0.0259771945,
+      "tolerance": 1e-09,
+      "output_file": "results/diversity-correction.json"
+    },
+    {
+      "metric": "Certified first missing clade-size median at 256 leaves",
+      "value": 19,
+      "output_file": "results/gap-limit.json"
+    },
+    {
+      "metric": "Certified first missing clade-size median at 512 leaves",
+      "value": 27,
+      "output_file": "results/gap-limit.json"
+    },
+    {
+      "metric": "Certified first missing clade-size median at 1024 leaves",
+      "value": 36,
+      "output_file": "results/gap-limit.json"
+    },
+    {
+      "metric": "Variance of distinct clade sizes at 256 leaves",
+      "value": 14.2954988765,
+      "tolerance": 1e-09,
+      "output_file": "results/diversity-variance.json"
+    },
+    {
+      "metric": "Median represented internal clade sizes at 24 leaves",
+      "value": 11,
+      "output_file": "results/diversity-concentration.json"
+    },
+    {
+      "metric": "Independently enumerated topologies for critical sampling at four finite hosts",
+      "value": 67390,
+      "output_file": "results/critical-sampling-verification.json"
+    },
+    {
+      "metric": "Critical-window expected power enclosures checked by marked-subset inversion",
+      "value": 12,
+      "output_file": "results/critical-sampling-verification.json"
+    },
+    {
+      "metric": "Ordinary-tree first absolute standardized count moment at 18 leaves",
+      "value": 0.93249889405,
+      "tolerance": 1e-10,
+      "output_file": "results/critical-sampling.json"
+    }
+  ]
+}
