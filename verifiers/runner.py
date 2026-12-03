@@ -13,9 +13,11 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import concurrent.futures
 import json
+import os
 import pathlib
+import signal
+import subprocess
 import sys
 from typing import Any
 
@@ -26,6 +28,33 @@ if str(ROOT) not in sys.path:
 from triage.decision_gate import DecisionGate  # noqa: E402
 from verifiers.base import VerificationResult  # noqa: E402
 from verifiers.registry import PLUGINS, resolve_plugin  # noqa: E402
+
+
+def _run_verifier(
+    problem_id: str, submission_dir: pathlib.Path, plugin_name: str, timeout_seconds: int
+) -> dict[str, Any]:
+    command = [
+        sys.executable, str(pathlib.Path(__file__).resolve()), "--verify-only",
+        "--problem-id", problem_id, "--submission-dir", str(submission_dir), "--plugin", plugin_name,
+    ]
+    separate_group = os.name == "posix"
+    with subprocess.Popen(command, stdout=subprocess.PIPE, text=True, start_new_session=separate_group) as worker:
+        try:
+            stdout, _ = worker.communicate(timeout=timeout_seconds)
+        except BaseException:
+            # Stop the verifier and any local commands it launched before reaping the worker.
+            try:
+                if separate_group:
+                    os.killpg(worker.pid, signal.SIGKILL)
+                else:
+                    worker.kill()
+            except ProcessLookupError:
+                pass
+            worker.wait()
+            raise
+        if worker.returncode:
+            raise subprocess.CalledProcessError(worker.returncode, command)
+    return json.loads(stdout)
 
 
 def run_pipeline(
@@ -48,25 +77,23 @@ def run_pipeline(
         }
 
     plugin = resolve_plugin(problem_id, plugin_override=plugin_override)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
-        fut = pool.submit(plugin.verify, problem_id, submission_dir)
-        try:
-            ver_res: VerificationResult = fut.result(timeout=timeout_seconds)
-        except concurrent.futures.TimeoutError:
-            ver_res = VerificationResult(
-                problem_id=problem_id,
-                domain_plugin=plugin.name,
-                verdict="FAIL",
-                metric_name="timeout",
-                logs=[f"Hard timeout exceeded ({timeout_seconds}s) in plugin `{plugin.name}`."],
-            )
+    try:
+        verification = _run_verifier(problem_id, submission_dir, plugin.name, timeout_seconds)
+    except subprocess.TimeoutExpired:
+        verification = VerificationResult(
+            problem_id=problem_id,
+            domain_plugin=plugin.name,
+            verdict="FAIL",
+            metric_name="timeout",
+            logs=[f"Hard timeout exceeded ({timeout_seconds}s) in plugin `{plugin.name}`."],
+        ).to_dict()
 
     return {
         "stage": "verified",
         "triage": decision.to_dict(),
-        "verification": ver_res.to_dict(),
-        "can_mark_solved": ver_res.can_mark_solved,
-        "points_eligible": ver_res.points_eligible,
+        "verification": verification,
+        "can_mark_solved": verification["can_mark_solved"],
+        "points_eligible": verification["points_eligible"],
     }
 
 
@@ -78,7 +105,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--backend", default=None, choices=["hf", "jev", "local"])
     parser.add_argument("--record-graveyard", action="store_true")
     parser.add_argument("--timeout", type=int, default=120)
+    parser.add_argument("--verify-only", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+
+    if args.verify_only:
+        plugin = resolve_plugin(args.problem_id, plugin_override=args.plugin)
+        result = plugin.verify(args.problem_id, pathlib.Path(args.submission_dir))
+        print(json.dumps(result.to_dict()))
+        return 0
 
     out = run_pipeline(
         problem_id=args.problem_id,
