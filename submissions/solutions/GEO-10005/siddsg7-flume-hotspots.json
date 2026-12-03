@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "GEO-10005",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["GPT-6", "Python 3.12", "pypdf", "NumPy"],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Seven published meandering-flume maps give a reproducible hotspot benchmark. At equal pixel budget, a cover-only ranking can recall at most 23.29% of high cover-transition pixels in six runs, with one clear exception.",
+  "spec_issue": {
+    "loophole": "A closed-form erosion proxy can fit reach-average cover while missing the placement of exposed-to-covered transitions. The two runs with reach-average covers 0.46 and 0.54 have identical parabolic proxy values, but the published transition maps have 3,811 and 15,582 pixels in their top five display bins.",
+    "proposed_fix": "Use aligned within-run spatial scores for the distinct task of predicting the transition proxy. Freeze the source figure files, channel masks, classification cutoff, and same-budget overlap rule with attainable tie bounds. A test of physical incision also requires independent wear or impact measurements."
+  },
+  "acknowledges": ["GEO-10005/jakeybakeypants-spec-audit-erosion-transport-equifinality"],
+  "artifact_file": "artifacts/siddsg7-flume-hotspots/README.md",
+  "references": [
+    "https://doi.org/10.5194/esurf-7-949-2019",
+    "https://esurf.copernicus.org/articles/7/949/2019/esurf-7-949-2019-f09-high-res.pdf",
+    "https://esurf.copernicus.org/articles/7/949/2019/esurf-7-949-2019-f14-high-res.pdf",
+    "https://esurf.copernicus.org/articles/7/949/2019/esurf-7-949-2019-f15-high-res.pdf"
+  ]
+}
