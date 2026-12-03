@@ -13,10 +13,13 @@ import pathlib
 import shutil
 import subprocess
 import sys
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "scripts"))
 import claim_guard as cg  # noqa: E402
+import verify_submissions as vs  # noqa: E402
 
 PASSED: list[str] = []
 FAILED: list[str] = []
@@ -67,6 +70,21 @@ def main() -> int:
     check(not err, "first solution of a problem passes even when a milestone exists")
     err, _ = cg.check(P + "erin-sol.json", dict(sol, github_handle="erin"), existing + [(P + "dan-sol.json", sol)])
     check(err and "TST-0001 was already claimed" in err[0], "second solution of the same problem fails")
+    prior_path = P + "dan-sol.json"
+    next_solution = vs.sl.Result(P + "erin-sol.json", data=dict(sol, github_handle="erin"))
+    overlay = {"overrides": [{"submission_path": prior_path, "class": "assumed_core_step"}]}
+
+    def read_base(*args: str) -> str:
+        if args == ("show", "base:submissions/triage/novelty_overrides.json"):
+            return json.dumps(overlay)
+        raise subprocess.CalledProcessError(128, args)
+
+    with patch.object(vs, "git", side_effect=read_base), patch.object(
+        cg, "load_existing", return_value=[(prior_path, sol)]
+    ), patch.object(vs.sl, "load_novelty_overrides", side_effect=AssertionError("read the base overlay")):
+        vs.apply_claim_guard([next_solution], base="base")
+    check(next_solution.ok, "a prior solution marked assumed_core_step on the PR base does not hold the full claim")
+
     err, _ = cg.check("submissions/solutions/TST-0002/bob-m1.json", ms("bob", "TST-0002.M1"), existing)
     check(not err, "same milestone number on another problem passes")
 

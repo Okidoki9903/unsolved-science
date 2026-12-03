@@ -22,6 +22,8 @@ import json
 import pathlib
 from typing import Any, Iterable
 
+import submission_lib as sl
+
 CLAIM_TYPES = ("milestone", "solution")
 SIMILAR_LOOPHOLE = 0.85
 
@@ -67,7 +69,13 @@ def _thanks(handle: str) -> str:
     return f"Thank you{' @' + handle if handle else ''} for this work, it is genuinely appreciated."
 
 
-def check(rel_path: str, data: dict[str, Any], existing: list[tuple[str, dict[str, Any]]]) -> tuple[list[str], list[str]]:
+def check(
+    rel_path: str,
+    data: dict[str, Any],
+    existing: list[tuple[str, dict[str, Any]]],
+    *,
+    overrides: dict[str, dict[str, Any]] | None = None,
+) -> tuple[list[str], list[str]]:
     """Return (errors, human_review_notes) for one new submission."""
     errors: list[str] = []
     review: list[str] = []
@@ -84,10 +92,19 @@ def check(rel_path: str, data: dict[str, Any], existing: list[tuple[str, dict[st
 
     if ctype in CLAIM_TYPES:
         target = _target(data)
-        holders = [r for r, d in others if d.get("contribution_type") == ctype and _target(d) == target
-                   and not d.get("replication_of")]
+        holders = [
+            (r, d) for r, d in others
+            if d.get("contribution_type") == ctype and _target(d) == target and not d.get("replication_of")
+        ]
+        if ctype == "solution" and holders:
+            # Partial results remain available as references without reserving the full problem.
+            known_overrides = sl.load_novelty_overrides() if overrides is None else overrides
+            holders = [
+                (r, d) for r, d in holders
+                if sl.resolve_novelty_class(d, override=known_overrides.get(r)) not in {"assumed_core_step", "special_case"}
+            ]
         if holders and target:
-            first = holders[0]
+            first, _ = holders[0]
             sid = submission_id(first)
             if data.get("replication_of"):
                 review.append(f"independent replication of {sid}: credited as a replication once a maintainer confirms it")
