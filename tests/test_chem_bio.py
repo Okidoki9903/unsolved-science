@@ -250,6 +250,24 @@ class Reproducibility(unittest.TestCase):
         self.assertTrue(r.ok, r.errors)
         self.assertFalse(r.summary["executed"])
 
+    def test_changed_manifest_in_non_ascii_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp).resolve()
+            git = ["git", "-C", str(root), "-c", "core.quotePath=true", "-c", "user.name=Fixture",
+                   "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false"]
+            subprocess.run([*git, "init", "-q"], check=True)
+            subprocess.run([*git, "commit", "--allow-empty", "-qm", "Base"], check=True)
+
+            bundle = root / "submissions/solutions/BIO-0001/artifacts/résultats"
+            shutil.copytree(SELF / "should_pass/repro_bio0001", bundle)
+            subprocess.run([*git, "add", "."], check=True)
+            subprocess.run([*git, "commit", "-qm", "Add reproducibility bundle"], check=True)
+
+            manifest = bundle / "repro.json"
+            self.assertTrue(sci_check.check_file(manifest).ok)
+            with mock.patch.object(sci_check, "ROOT", root):
+                self.assertEqual(sci_check.changed_files("HEAD^"), [manifest])
+
     def test_bad_manifests(self) -> None:
         for d, needle in (("repro_checksum_mismatch", "SHA-256 mismatch"), ("repro_unpinned_requirements", "not pinned"),
                           ("repro_unpinned_requirements", "VCS"), ("repro_path_traversal", "inside the manifest folder"),
