@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0004",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "claude-code (claude-opus-5-5)"
+  ],
+  "summary": "Partial: Lean 4 proof that the Fubini-Lipatov bounce phi = sqrt(8/|lambda|) R/(r^2+R^2) solves the O(4) Euclidean equation for V = lambda phi^4/4, lambda < 0, and that its action is exactly 8 pi^2/(3|lambda|) for every bubble radius R; for -lambda in [0.005, 0.02] the action lies in (1315, 5264).",
+  "date": "2026-11-30",
+  "agent": "claude-code (claude-opus-5-5)",
+  "payload": {
+    "result": "Partial: the tree-level bounce for V = lambda phi^4/4 with lambda = -l < 0 is checked in Lean. phi(r) = sqrt(8/l) R/(r^2 + R^2) solves phi'' + (3/r) phi' = -l phi^3 for every R > 0, with phi'(0) = 0 and phi -> 0 at infinity, and the Euclidean action 2 pi^2 int_0^inf r^3 (phi'^2/2 + V) dr equals 8 pi^2/(3 l) exactly, for every R. So the classical action has a flat direction in the bubble size, and for l in [0.005, 0.02] it lies in (1315, 5264). S(l(1 + delta)) = S(l)/(1 + delta).",
+    "method": "Lean 4 + Mathlib, no sorry. The equation of motion is checked by explicit HasDerivAt and field algebra with c^2 = 8/l. The action density equals (32 pi^2 R^2/l)(f1 - f2) with f1 = r^5/(r^2+R^2)^4 and f2 = R^2 r^3/(r^2+R^2)^4, both nonnegative; each improper integral is evaluated with integral_Ioi_of_hasDerivAt_of_nonneg from explicit antiderivatives in w = 1/(r^2+R^2): int f1 = 1/(6R^2), int f2 = 1/(12R^2). Integrability comes from integrableOn_Ioi_deriv_of_nonneg.",
+    "main_theorems": [
+      "FubiniBounce.bounce_eom",
+      "FubiniBounce.bounce_action",
+      "FubiniBounce.bounce_action_range",
+      "FubiniBounce.action_sensitivity"
+    ],
+    "scope": "Flat space, tree level, pure quartic potential. No Coleman-De Luccia gravitational correction, no fluctuation determinant, no running inside the bounce, and no RGE input: lambda(mu) itself is not computed here. This is the bounce-action part of the criteria only.",
+    "relationship_to_existing_work": "The merged dead end ihatesas-vacuum-decay-exponential-sensitivity uses S_E = 8 pi^2/(3|lambda|) and the range 1316-5264 for lambda(M_Pl) in [-0.02, -0.005]. This proves that formula from the bounce itself, for every bubble radius, and the range, in Lean.",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python tools/lean_check.py --require-compile submissions/solutions/PHYS-0004/artifacts/rpinho-lean4-fubini-bounce-action/PHYS0004FubiniBounce.lean"
+    ],
+    "references": [
+      "https://doi.org/10.1007/BF02785664",
+      "https://doi.org/10.1103/PhysRevD.15.2929",
+      "https://arxiv.org/abs/hep-ph/0104016"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-lean4-fubini-bounce-action/PHYS0004FubiniBounce.lean"
+}
