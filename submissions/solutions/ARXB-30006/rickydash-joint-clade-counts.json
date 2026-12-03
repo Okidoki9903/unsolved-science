@@ -6,7 +6,7 @@
   "models_or_engines": [
     "GPT-6"
   ],
-  "summary": "In one critical beta-splitting phylogeny the number of represented internal clade sizes divided by sqrt(n log n) converges to sqrt(3/pi) in every fixed moment. Half of the represented sizes occur once in the limit. The full multiplicity spectrum and its transition for powers of observed frequencies follow.",
+  "summary": "In one critical beta-splitting phylogeny the number of represented internal clade sizes divided by sqrt(n log n) converges to sqrt(3/pi) in every fixed moment. Half of the represented sizes occur once in the limit. The full multiplicity spectrum and its transition for powers of observed frequencies follow. The first leaf count absent from all clades has log size divided by log n converging in probability to one half. A stopping-line bound and a growing-block Poisson approximation give quantitative size bounds and longest-run laws. At 128 leaves its median is 14 and its interquartile range is 12 to 17.",
   "date": "2026-12-02",
   "agent": "Codex",
   "artifact_file": "artifacts/rickydash-joint-clade-counts/repro.json",
@@ -27,11 +27,13 @@
     "https://github.com/RickyDash/unsolved-science/blob/be3e550231dd11ebc9f5be669be02800e30e3e20/submissions/solutions/ARXB-30006/artifacts/rickydash-uniform-occupation/proof.md",
     "https://github.com/RickyDash/unsolved-science/blob/1ef3553aaea0b21f524929ca345b325608c668f0/submissions/solutions/ARXB-30006/artifacts/rickydash-largest-repeated-clade/occupation-moments.md",
     "https://doi.org/10.1512/iumj.1968.17.17020",
-    "https://doi.org/10.1214/07-PS092"
+    "https://doi.org/10.1214/07-PS092",
+    "https://arxiv.org/abs/2609.24973",
+    "https://doi.org/10.1007/BF02795493"
   ],
   "novelty": {
     "class": "new_result",
-    "claim_delta": "Derive the realized spectrum of clade leaf counts across all sizes in one dependent critical beta-splitting tree, its explicit diversity constant, multiplicity proportions and frequency-power transition. The index-one-half independent-urn proportions are known.",
+    "claim_delta": "Bound the first leaf count absent from every clade in one critical beta-splitting tree, including its growth exponent. Extend joint Poisson approximation to growing dimension and obtain local run lengths, with two certified finite recursions.",
     "searched": [
       "upstream_pull_requests",
       "site_claims",
@@ -44,12 +46,12 @@
     ]
   },
   "impact": {
-    "what": "A large model phylogeny represents asymptotically sqrt(3 n log n/pi) distinct internal clade sizes. Half of those sizes are singletons and one eighth are doubletons.",
-    "why_it_matters": "This supplies a model reference for how many size classes a phylogeny represents and how often they recur.",
+    "what": "The first absent clade leaf count has growth exponent one half. A growing window of counts admits a product-Poisson approximation, and the first gap has certified finite quantiles.",
+    "why_it_matters": "These results distinguish missing sizes from missing branching patterns and quantify how many consecutive clade sizes a model phylogeny can represent.",
     "honest_size": "brick",
-    "honest_size_reason": "The theorem combines a two-size Poisson coupling with tree-specific occupation and tail bounds. It treats a global nonlinear statistic in one tree model.",
+    "honest_size_reason": "The stopping-line coverage argument and growing-dimensional coupling add a new extreme statistic for one model. Numerical certificates check finite thresholds and local dependencies.",
     "if_scaled": "A fluctuation theorem or finite accuracy bounds for the diversity statistic would make quantitative inference from individual trees more precise.",
-    "limits": "The fluctuation scale, possible Gaussian limit and finite onset are open. The result is model-specific and uses written input theorems awaiting review."
+    "limits": "The bounds leave a logarithmic gap for the first missing size. A limiting law for its ratio to sqrt(n), explicit error constants and finite onset remain open. Earlier occupation and compensator estimates are written proofs awaiting review."
   },
   "payload": {
     "growing_sizes": {
@@ -74,6 +76,31 @@
       "replay": "artifacts/rickydash-joint-clade-counts/size_spectrum.py",
       "independent_verifier": "artifacts/rickydash-joint-clade-counts/verify_size_spectrum.py",
       "finite_results": "artifacts/rickydash-joint-clade-counts/results/size-spectrum.json"
+    },
+    "first_absent_leaf_count": {
+      "definition": "least j >= 2 with no clade of j descendant leaves, including the root and using n+1 if all sizes occur",
+      "growth_exponent_in_probability": 0.5,
+      "lower_tail": "P(F_n <= J) <= C J^2/n + J^(-3) with a universal finite C.",
+      "upper_tail": "For c > sqrt(3)/pi, P(F_n > c sqrt(n log n / log log n)) tends to zero.",
+      "local_window": "For d log(d+1) = o(log n), the consecutive size counts at floor(c sqrt(n log n)) converge in total variation to d iid Poisson coordinates of mean 3/(pi^2 c^2).",
+      "finite_hosts": [
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "medians": [
+        5,
+        6,
+        8,
+        11,
+        14
+      ],
+      "survival_cells": 72,
+      "local_mask_probabilities": 96,
+      "proof": "artifacts/rickydash-joint-clade-counts/first-absent.md",
+      "finite": "artifacts/rickydash-joint-clade-counts/results/first-absent.json"
     }
   }
 }

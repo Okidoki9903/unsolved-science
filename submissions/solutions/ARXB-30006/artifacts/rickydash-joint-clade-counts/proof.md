@@ -104,3 +104,5 @@ The Lean file checks the geometric-survival bound, finite harmonic summation by 
 A companion calculation treats distinct clade sizes that grow with the tree. It gives their joint laws on the scale of their own means and variances. [Growing-size count theorem and proof](./growing-counts.md)
 
 The number of different sizes present in one tree grows as $\sqrt{3n\log n/\pi}$. Half of the represented sizes occur once in the limit. A global frequency law also determines the transition for powers of these multiplicities. [Size diversity, finite spectra and proof](./size-spectrum.md)
+
+The growing-dimensional count approximation gives logarithmic bounds on the first absent clade leaf count and local limits for runs of represented sizes. The 128-leaf interquartile range of the first absence is 12–17 leaves. [Proof and independent finite checks](./first-absent.md)

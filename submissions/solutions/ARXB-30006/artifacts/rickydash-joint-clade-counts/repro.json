@@ -4,7 +4,7 @@
   "title": "Joint clade-size count laws and limiting covariances for critical beta-splitting phylogenies",
   "entrypoint": {
     "script": "finite.py",
-    "command": "python finite.py replay && python certify.py replay && python growing_counts.py replay/growing-counts.json && python verify_growing_counts.py replay/growing-counts.json > replay/growing-verification.json && python size_spectrum.py replay/size-spectrum.json && python verify_size_spectrum.py replay/size-spectrum.json > replay/size-spectrum-verification.json"
+    "command": "python finite.py replay && python certify.py replay && python growing_counts.py replay/growing-counts.json && python verify_growing_counts.py replay/growing-counts.json > replay/growing-verification.json && python size_spectrum.py replay/size-spectrum.json && python verify_size_spectrum.py replay/size-spectrum.json > replay/size-spectrum-verification.json && python first_absent.py > replay/first-absent.json && python verify_first_absent.py replay/first-absent.json > replay/first-check.json"
   },
   "environment": {
     "python": "3.11.3",
@@ -12,7 +12,7 @@
     "hardware": "CPU"
   },
   "random_seed": 0,
-  "deterministic_notes": "No stochastic sampling. Finite joint distributions use exact rational arithmetic. The series uses FLINT/Arb certified real balls at 128 bits with an analytic remainder. Lean and Mathlib v4.36.0 check selected lemmas. The growing-coordinate calculations use FLINT/Arb with 160 and 256 bits, an independent moment recursion, and exact rational joint probability tables. The size-diversity calculation uses 176-bit Arb probability polynomials, 1024-bit marked-subset inversion and independent rational tree enumeration.",
+  "deterministic_notes": "No stochastic sampling. Finite joint distributions use exact rational arithmetic. The series uses FLINT/Arb certified real balls at 128 bits with an analytic remainder. Lean and Mathlib v4.36.0 check selected lemmas. The growing-coordinate calculations use FLINT/Arb with 160 and 256 bits, an independent moment recursion, and exact rational joint probability tables. The size-diversity calculation uses 176-bit Arb probability polynomials, 1024-bit marked-subset inversion and independent rational tree enumeration. first_absent.py uses outward binary64 intervals and exact signed rational sums. An independent 60-bit integer calculation and exact small-tree mask unions check the quantiles and five-size laws. FirstAbsent.lean checks the integer carry identity.",
   "datasets": [
     {
       "name": "Published mathematical specification only; the reproduction requires no empirical datasets",
@@ -24,12 +24,16 @@
   ],
   "files": [
     {
+      "path": "FirstAbsent.lean",
+      "sha256": "6a991bf67fa63b09cf837c0deceff553d72d86d33ec49cf3a8ec7902f8b2a5b7"
+    },
+    {
       "path": "JointCounts.lean",
       "sha256": "0b475c8942be43e96eb4c39fb30039819dfb3a83d45d82bef51325384f293d1a"
     },
     {
       "path": "README.md",
-      "sha256": "d5d6ed16ba8658b4dd749425a70e877511b77b97e267d0a539f0400338f20331"
+      "sha256": "9d694c1f07e8a3fc91f4db8d04f2aec5825299f9639faa2cc5d51f4c14bdb36a"
     },
     {
       "path": "SizeSpectrum.lean",
@@ -44,6 +48,14 @@
       "sha256": "2ea33128e6ac833c78f439ea6a79aefb5ee9e3d6cd3d64b790b30be7f25c6b55"
     },
     {
+      "path": "first-absent.md",
+      "sha256": "8ae71f5a23e795e321827f8c09ed08c32154ecd3e3be3edfeb74609fdb80cffb"
+    },
+    {
+      "path": "first_absent.py",
+      "sha256": "a75c39c601b70b524d18b93be27d85e6f71c8f41dcd60f8637a656f740303bf2"
+    },
+    {
       "path": "growing-counts.md",
       "sha256": "14c1c6aa91ae5fab5ba3ffc5ae4ef35455340d192b559356fd9b8aa1eed08ec2"
     },
@@ -53,7 +65,7 @@
     },
     {
       "path": "proof.md",
-      "sha256": "78f9bf4c226fb23bd570a09140b107fe2ef05da06e56eff8a59c7367adc09a01"
+      "sha256": "4ec81b3c85868e01d9471edf3f79b0d5ebeb4a8e4d7d6996b8aeb53802861304"
     },
     {
       "path": "requirements.txt",
@@ -70,6 +82,14 @@
     {
       "path": "results/finite-example.csv",
       "sha256": "4146a8b9913f524d57f847a45b9e552a67476e03d9c5c2aa3168f3f2244c642f"
+    },
+    {
+      "path": "results/first-absent-verification.json",
+      "sha256": "0b237da2e321fc2a9c01549f8274a93f79f247379e47a079b0961720ca18937f"
+    },
+    {
+      "path": "results/first-absent.json",
+      "sha256": "f5d52b2156f02561a606854d051cd25936936c96c7d1208c04e81e22e047e232"
     },
     {
       "path": "results/growing-counts.json",
@@ -94,6 +114,10 @@
     {
       "path": "size_spectrum.py",
       "sha256": "c777dd2040aac99f2b30739df5ca1aa737ca5e31b2efc9d6860d48de11247967"
+    },
+    {
+      "path": "verify_first_absent.py",
+      "sha256": "ef86d1bd5a2a80961681c58ae4958927a2329e9d31738dfa80abefd4c0403258"
     },
     {
       "path": "verify_growing_counts.py",
@@ -144,6 +168,26 @@
       "metric": "Enumerated unordered shapes in the three small diversity checks",
       "value": 1009,
       "output_file": "results/size-spectrum-verification.json"
+    },
+    {
+      "metric": "First absent size median at 32 leaves",
+      "value": 8,
+      "output_file": "results/first-absent.json"
+    },
+    {
+      "metric": "First absent size median at 64 leaves",
+      "value": 11,
+      "output_file": "results/first-absent.json"
+    },
+    {
+      "metric": "First absent size median at 128 leaves",
+      "value": 14,
+      "output_file": "results/first-absent.json"
+    },
+    {
+      "metric": "First absent size upper quartile at 128 leaves",
+      "value": 17,
+      "output_file": "results/first-absent.json"
     }
   ]
 }

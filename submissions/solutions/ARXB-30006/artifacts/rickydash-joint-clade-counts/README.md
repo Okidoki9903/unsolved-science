@@ -41,3 +41,5 @@ python certify.py replay
 With the catalog’s pinned Lean environment, compile JointCounts.lean using the repository’s Lean checker. [Exact enumeration receipt](results/exact-checks.json) · [Lean lemmas](JointCounts.lean)
 
 For counts at growing sizes and the number of distinct sizes present, the companion proofs include replay commands, finite distributions and their independent checks. [Growing-size counts](growing-counts.md) · [Size diversity and multiplicities](size-spectrum.md)
+
+The smallest leaf count absent from all clades grows as a power of one half, with explicit upper and lower probability bounds. At 128 leaves its exact median is 14. A growing-window coupling also gives the typical lengths of runs of consecutive present or absent sizes. [Proof and finite results](./first-absent.md)
