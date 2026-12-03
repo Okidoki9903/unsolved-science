@@ -5,7 +5,7 @@ import numpy as np
 source=pathlib.Path(__file__).resolve().parent
 names=("presentation.py","construction.json","verify_psl.py","PSL19.txt","hensel.py","calendar_8.json","audit_65000_calendar.py","logical_search.cpp","parity_dense_active.cpp")
 if __name__=="__main__":
- p=argparse.ArgumentParser();p.add_argument("--rerun-distance",action="store_true");opt=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument("--rerun-distance",action="store_true");p.add_argument("--rerun-level2",action="store_true");opt=p.parse_args()
  with tempfile.TemporaryDirectory(prefix="phys19-") as ds:
   d=pathlib.Path(ds)
   for f in names:shutil.copyfile(source/f,d/f)
@@ -48,3 +48,7 @@ if __name__=="__main__":
     assert len(result)==1 and int(result[0])==ref["nodes"]
    with ThreadPoolExecutor(max_workers=4) as e:list(e.map(run,tasks))
   print(json.dumps({"physical_qubits":64980,"logical_qubits":10260,"circuit_layers":8,"distance_lower_bound":20,"independent_distance_lower_bound":19,"jacobian_rank":6},indent=2))
+
+ for file in ("level2-verify-incidences.py","level2-symbolic-calendar.py","replay_level2.py"):
+  args=["--rerun"] if opt.rerun_level2 and file=="replay_level2.py" else []
+  subprocess.run([sys.executable,str(source/file),*args],check=True)
