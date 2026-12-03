@@ -8,7 +8,7 @@ The complete single-site branching search excludes nonstabilizer supports throug
 
 The eight-layer one-flag schedule from [PR #4144](https://github.com/Okidoki9903/unsolved-science/pull/4144) was transferred without changing the row labels. Its 54,720 gates per entangling layer share no wires; all 205,200 interacting X/Z check pairs have even order parity. This validates the ideal schedule, not a noisy decoder.
 
-## A prime-power tower, without a distance-growth claim
+## The prime-power tower and its first-level checks
 
 At the four generator matrices modulo 19, the two signed relators give six local equations (three coordinates per SL(2) constraint) in twelve tangent coordinates. The left-over determinant coordinate is forced by determinant one. The finite-difference Jacobian is full row rank six modulo 19, so after lifting each matrix to determinant one, every signed-relator defect can be removed one modulus digit at a time. The derivative depends only on the reduction modulo 19, so the induction extends indefinitely. The archived replay verifies the explicit lifts through exponent seven and all 60 original incidence relations at each level. Only matrices and words are computed at the high levels, not gigantic check matrices.
 
@@ -34,6 +34,12 @@ Replay: run `python level2-verify-incidences.py`, `python level2-symbolic-calend
 
 ## Exact rank and intermediate cover supplement
 
-The [rank reduction and 19-fold intermediate cover](middle-proof.md) provide exact ranks for the 445,697,820-qubit regular second level. Its logical count is exactly 70,373,340. The middle 1,234,620-qubit code has exactly 194,940 logical qubits, and the same weight-six checks and exact 3/19 rate. The intermediate exhaustive search rules out both logical sectors through weight 18; the independent opposite-root search excludes through 16. The parity-preserving map to the first level excludes odd weight 19, so the intermediate distance is at least 20. The first-level distance lower bound separately improves to 21 by extending its prior exact rowspace search. No exact distance, asymptotic growth or noise threshold is claimed.
+The [rank reduction and 19-fold intermediate cover](middle-proof.md) provide exact ranks for the 445,697,820-qubit regular second level. Its logical count is exactly 70,373,340. The middle 1,234,620-qubit code has exactly 194,940 logical qubits, and the same weight-six checks and exact 3/19 rate. The intermediate exhaustive search rules out both logical sectors through weight 18; the independent opposite-root search excludes through 16. The parity-preserving map to the first level excludes odd weight 19, so the intermediate distance is at least 20. The first-level distance lower bound separately improves to 21 by extending its prior exact rowspace search. Exact distances and a noise threshold are not claimed. The regular tower has the asymptotic obstruction below.
 
 Run `python replay_middle.py` for the rank and certificate checks. Add `--rerun` to repeat the exhaustive coset searches, or `--rerun-base20` to rerun the first-level cutoff. These use the same verified mod-361 incidences as the original second-level submission.
+
+## Proven scaling obstruction for the regular tower
+
+An explicit odd closed walk in the degree-two Z-check graph gives a weight-39 logical at level one. Lifting this walk to level r and repeating it 19^(r−1) times closes it with odd parity. The [proof](odd-tower-proof.md) gives d_r ≤ 39·19^(r−1) = O(n_r^(1/3)), ruling out square-root distance growth for this regular tower. Verified upper bounds at the first level, intermediate coset cover and second regular level are 39, 39 and 741, respectively. The finite code rank and distance lower bounds still apply. This obstruction is not a claim about other marked templates or quotient families.
+
+Run `python verify_odd_tower.py` to reconstruct the explicit witness from the same verified incidences, check the full syndromes at the first two levels and the intermediate size, and reproduce the archived voltage powers through modulus 19^7.
