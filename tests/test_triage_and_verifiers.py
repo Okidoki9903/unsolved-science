@@ -7,15 +7,17 @@ from __future__ import annotations
 import json
 import math
 import pathlib
+import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.ci_triage_and_verify import check_grader_readonly  # noqa: E402
+from scripts import ci_triage_and_verify as ci_dispatch  # noqa: E402
 from triage.decision_gate import DecisionGate, DecisionResult  # noqa: E402
 from verifiers.registry import PLUGINS, resolve_plugin  # noqa: E402
 from verifiers.runner import run_pipeline  # noqa: E402
@@ -554,11 +556,15 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
 
     def test_runner_and_readonly_grader_guard(self) -> None:
         # Read-only grader guard blocks tampering PRs
-        errs = check_grader_readonly(["submissions/solutions/CS-0001/hack.json", "verifiers/cs_algorithms.py"])
+        errs = ci_dispatch.check_grader_readonly(
+            ["submissions/solutions/CS-0001/hack.json", "verifiers/cs_algorithms.py"]
+        )
         self.assertTrue(len(errs) == 1 and "GRADER_TAMPERING_BLOCKED" in errs[0])
 
         # Maintainer triage overlay is exempted from contributor tampering block
-        ok_overlay = check_grader_readonly(["submissions/triage/novelty_overrides.json", ".github/workflows/verify-pr.yml"])
+        ok_overlay = ci_dispatch.check_grader_readonly(
+            ["submissions/triage/novelty_overrides.json", ".github/workflows/verify-pr.yml"]
+        )
         self.assertEqual(ok_overlay, [])
 
         # Clean pipeline run on Strassen 2x2
@@ -569,6 +575,55 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
         )
         self.assertEqual(out["triage"]["verdict"], "PASS_TO_VERIFIER")
         self.assertTrue(out["can_mark_solved"])
+
+
+class TestCIChangedPaths(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temp = pathlib.Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.repo = self.temp / "repo"
+        self.repo.mkdir()
+        self.git("init", "-q")
+        self.git("config", "diff.renames", "true")
+        self.grader = self.repo / "verifiers" / "grader é.py"
+        self.submission = self.repo / "submissions" / "solutions" / "CS-0001" / "claim.json"
+        for path, content in (
+            (self.grader, "VALUE = 1\n"),
+            (self.submission, '{"summary": "Fixture"}\n'),
+            (self.submission.with_name("existing.json"), "{}\n"),
+        ):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8")
+        self.commit("Base")
+        self.enterContext(mock.patch.object(ci_dispatch, "ROOT", self.repo))
+
+    def git(self, *args: str) -> None:
+        subprocess.run(["git", *args], cwd=self.repo, check=True, capture_output=True)
+
+    def commit(self, message: str) -> None:
+        self.git("add", "-A")
+        self.git(
+            "-c", "user.name=Fixture", "-c", "user.email=fixture@example.com",
+            "commit", "-qm", message,
+        )
+
+    def test_deleted_grader_trips_guard(self) -> None:
+        self.grader.rename(self.temp / self.grader.name)
+        self.submission.write_text('{"summary": "Updated"}\n', encoding="utf-8")
+        self.commit("Remove grader and edit submission")
+        self.assertTrue(ci_dispatch.check_grader_readonly(ci_dispatch.changed_files("HEAD^")))
+
+    def test_grader_renamed_out_of_protected_directory_trips_guard(self) -> None:
+        self.grader.rename(self.repo / self.grader.name)
+        self.submission.write_text('{"summary": "Updated"}\n', encoding="utf-8")
+        self.commit("Move grader and edit submission")
+        self.assertTrue(ci_dispatch.check_grader_readonly(ci_dispatch.changed_files("HEAD^")))
+
+    def test_deleted_submission_does_not_dispatch_existing_siblings(self) -> None:
+        self.submission.rename(self.temp / self.submission.name)
+        self.commit("Remove a submission")
+        files = ci_dispatch.changed_files("HEAD^")
+        self.assertIn(self.submission.relative_to(self.repo).as_posix(), files)
+        self.assertEqual(ci_dispatch.discover_changed_submission_targets(files), [])
 
 
 if __name__ == "__main__":
