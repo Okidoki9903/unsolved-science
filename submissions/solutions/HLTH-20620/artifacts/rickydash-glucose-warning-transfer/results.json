@@ -1,0 +1,176 @@
+{
+  "catalog_id": "HLTH-20620",
+  "development": "HUPA",
+  "cohorts": {
+    "HUPA": {
+      "participants": 23,
+      "source_qc": {
+        "available_files": 27,
+        "unique_timestamps": 28804,
+        "segments": 245,
+        "included_files": 23,
+        "empty_historical_channel": 2,
+        "conflicting_timestamps": 1,
+        "later_files_excluded": 2
+      },
+      "rules": {
+        "current": {
+          "days": 288.4902777777778,
+          "all_events": 352,
+          "eligible_events": 339,
+          "events_with_opportunity_fraction": 0.9630681818181818,
+          "alarms": 296,
+          "warned_events": 152,
+          "false_alarms": 144,
+          "sensitivity": 0.44837758112094395,
+          "false_alerts_per_day": 0.4991502698434859,
+          "positive_predictive_value": 0.5135135135135135,
+          "median_lead_minutes": 15.0
+        },
+        "trend": {
+          "days": 288.4902777777778,
+          "all_events": 352,
+          "eligible_events": 339,
+          "events_with_opportunity_fraction": 0.9630681818181818,
+          "alarms": 281,
+          "warned_events": 142,
+          "false_alarms": 139,
+          "sensitivity": 0.41887905604719766,
+          "false_alerts_per_day": 0.4818186632516982,
+          "positive_predictive_value": 0.505338078291815,
+          "median_lead_minutes": 15.0
+        }
+      },
+      "paired_trend_minus_current": {
+        "sensitivity": {
+          "replicates": 5000,
+          "interval_95": [
+            -0.11140061384112734,
+            0.06354611711485296
+          ],
+          "estimate": -0.029498525073746285
+        },
+        "false_alerts_per_day": {
+          "replicates": 5000,
+          "interval_95": [
+            -0.11913738702710522,
+            0.08368743789659111
+          ],
+          "estimate": -0.01733160659178773
+        }
+      }
+    },
+    "ShanghaiT1DM": {
+      "participants": 12,
+      "source_qc": {
+        "unique_timestamps": 15695,
+        "segments": 17,
+        "included_files": 16
+      },
+      "rules": {
+        "current": {
+          "days": 162.60416666666666,
+          "all_events": 150,
+          "eligible_events": 146,
+          "events_with_opportunity_fraction": 0.9733333333333334,
+          "alarms": 94,
+          "warned_events": 53,
+          "false_alarms": 41,
+          "sensitivity": 0.363013698630137,
+          "false_alerts_per_day": 0.2521460602178091,
+          "positive_predictive_value": 0.5638297872340425,
+          "median_lead_minutes": 15.0
+        },
+        "trend": {
+          "days": 162.60416666666666,
+          "all_events": 150,
+          "eligible_events": 146,
+          "events_with_opportunity_fraction": 0.9733333333333334,
+          "alarms": 102,
+          "warned_events": 62,
+          "false_alarms": 40,
+          "sensitivity": 0.4246575342465753,
+          "false_alerts_per_day": 0.24599615631005767,
+          "positive_predictive_value": 0.6078431372549019,
+          "median_lead_minutes": 15.0
+        }
+      },
+      "paired_trend_minus_current": {
+        "sensitivity": {
+          "replicates": 5000,
+          "interval_95": [
+            -0.10559115562942875,
+            0.22667484662576673
+          ],
+          "estimate": 0.061643835616438325
+        },
+        "false_alerts_per_day": {
+          "replicates": 5000,
+          "interval_95": [
+            -0.1622612605352325,
+            0.11905936456721228
+          ],
+          "estimate": -0.006149903907751442
+        }
+      }
+    },
+    "ShanghaiT2DM": {
+      "participants": 100,
+      "source_qc": {
+        "unique_timestamps": 112462,
+        "segments": 120,
+        "included_files": 109
+      },
+      "rules": {
+        "current": {
+          "days": 1165.2708333333333,
+          "all_events": 363,
+          "eligible_events": 339,
+          "events_with_opportunity_fraction": 0.9338842975206612,
+          "alarms": 415,
+          "warned_events": 132,
+          "false_alarms": 283,
+          "sensitivity": 0.3893805309734513,
+          "false_alerts_per_day": 0.24286199560188085,
+          "positive_predictive_value": 0.3180722891566265,
+          "median_lead_minutes": 15.0
+        },
+        "trend": {
+          "days": 1165.2708333333333,
+          "all_events": 363,
+          "eligible_events": 339,
+          "events_with_opportunity_fraction": 0.9338842975206612,
+          "alarms": 298,
+          "warned_events": 115,
+          "false_alarms": 183,
+          "sensitivity": 0.3392330383480826,
+          "false_alerts_per_day": 0.1570450360252445,
+          "positive_predictive_value": 0.3859060402684564,
+          "median_lead_minutes": 15.0
+        }
+      },
+      "paired_trend_minus_current": {
+        "sensitivity": {
+          "replicates": 5000,
+          "interval_95": [
+            -0.15195110469879075,
+            0.04658650749345112
+          ],
+          "estimate": -0.05014749262536872
+        },
+        "false_alerts_per_day": {
+          "replicates": 5000,
+          "interval_95": [
+            -0.15082269088354588,
+            -0.0265656670605685
+          ],
+          "estimate": -0.08581695957663635
+        }
+      }
+    }
+  },
+  "cutoffs_mg_dl": {
+    "current": 73,
+    "trend": 64
+  }
+}
