@@ -12,7 +12,7 @@
     "hardware": "CPU, C++17 g++ with unsigned __int128 (tested with GCC 14.2.0)"
   },
   "random_seed": 0,
-  "deterministic_notes": "Exact rational profile enumeration, Arb covariance bounds and independent split recursions. The spectrum uses 176-bit Arb and 1024-bit marked-subset inversion. First gaps use directed binary64 and integer enclosures, rational small-tree laws, 192-bit Arb convolutions and Bonferroni bounds. Mean corrections use 60-bit integer intervals, oriented per-leaf recursion, infinite sums and binomial inversion. Diversity variance uses pair avoidance, conditional switch enumeration and two independent recursions. Whole diversity distributions use integer mask unions and exact all-subset avoidance moments. No stochastic sampling. The legacy 4098-leaf covariance example uses binary64 and its last digits can vary with BLAS. Lean 4.36.0 checks selected deterministic lemmas. JointCounts.lean imports Mathlib v4.36.0. Multiplicity fractions use joint count profiles, independent topology enumeration, certified mean and variance intervals, and two finite Lean identities.",
+  "deterministic_notes": "Exact rational profile enumeration, Arb covariance bounds and independent split recursions. The spectrum uses 176-bit Arb and 1024-bit marked-subset inversion. First gaps use directed binary64 and integer enclosures, rational small-tree laws, 192-bit Arb convolutions and Bonferroni bounds. Mean corrections use 60-bit integer intervals, oriented per-leaf recursion, infinite sums and binomial inversion. Diversity variance uses pair avoidance, conditional switch enumeration and two independent recursions. Whole diversity distributions use integer mask unions and exact all-subset avoidance moments. No stochastic sampling. The legacy 4098-leaf covariance example uses binary64 and its last digits can vary with BLAS. Lean 4.36.0 checks selected deterministic lemmas. JointCounts.lean imports Mathlib v4.36.0. Multiplicity fractions and full-profile distances use integer count laws, independent topology enumeration, exact coefficient checks and certified mean and variance intervals.",
   "datasets": [
     {
       "name": "Published mathematical specification only; the reproduction requires no empirical datasets",
@@ -49,7 +49,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "1fa3bc52494e25be244751724855666132479b0f2fa17b2196f94f1ea1b33e8e"
+      "sha256": "6dcea20fd75bf6cfcf7a401e774957b63b00206cf34d8178b7dc4cb794fe463f"
+    },
+    {
+      "path": "RealizedProfile.lean",
+      "sha256": "e098cc5f30ded9d913c1c7530a5b24692c9ca7e1f992151edf96f6e163c32b35"
     },
     {
       "path": "SizeSpectrum.lean",
@@ -117,7 +121,7 @@
     },
     {
       "path": "multiplicity-ratios.md",
-      "sha256": "961266d1c5b393f424ab7f8fd1082ee087e17754537eaa8e73a7eebc6de748a2"
+      "sha256": "5e01e043ae93ae2288dbf7455216bc71fae84ff692dbdaf18d0a6007ee856d4f"
     },
     {
       "path": "multiplicity_ratios.py",
@@ -128,8 +132,16 @@
       "sha256": "4ec81b3c85868e01d9471edf3f79b0d5ebeb4a8e4d7d6996b8aeb53802861304"
     },
     {
+      "path": "realized-profile.md",
+      "sha256": "d16893bcaef61ea3d16b82b08349aacf9ffcab01ab6a819c14aeed4c31a94357"
+    },
+    {
+      "path": "realized_profile.py",
+      "sha256": "4aecfd8b2bd0297141152c1c02a19591faf2fb381098e4a3ad89d143e5c1bb58"
+    },
+    {
       "path": "replay.sh",
-      "sha256": "c8a6ec0939884511874cbbb7d16e79a8c5179049d754db3ae3826dea1171eb01"
+      "sha256": "32805e1d8b188c22da4aa74e1bba7ac559abccb5381d14bcbff5d62f63a69495"
     },
     {
       "path": "requirements.txt",
@@ -204,6 +216,14 @@
       "sha256": "226a06006a6bb93633bababa020bf20bad0491037e131b59d3655011f3e82a99"
     },
     {
+      "path": "results/realized-profile-verification.json",
+      "sha256": "b8e7e1e2cc2f47c6bdfe93ee367503c1954b696a17f709de59c9fa39a07ffb74"
+    },
+    {
+      "path": "results/realized-profile.json",
+      "sha256": "5ea124952c04abfdb25cf1d3b5c16a7b2a2d1746d503f955fbbfd6dd802f86f9"
+    },
+    {
       "path": "results/size-spectrum-verification.json",
       "sha256": "72ab56a8b4020038fb2c058b5898ff016267c06d48973ba27bf6b80845dc8e06"
     },
@@ -246,6 +266,10 @@
     {
       "path": "verify_multiplicity_ratios.py",
       "sha256": "7eb819759b16bfda2cea5ede0ed731bd6b356ad9d705bc47025567999ce6bf32"
+    },
+    {
+      "path": "verify_realized_profile.py",
+      "sha256": "69fd6e16bca7eb033fd7bc928f454a6c3b18124ad50c6cd4ff4f6d25910df7c2"
     },
     {
       "path": "verify_size_spectrum.py",

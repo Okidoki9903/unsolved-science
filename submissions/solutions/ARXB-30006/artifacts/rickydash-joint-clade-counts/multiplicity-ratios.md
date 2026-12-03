@@ -52,7 +52,7 @@ $$
  \left|\frac{K_r}{D}-\frac{\mathbb E K_r}{\mu}\right|
  \le\frac{|D-\mu|+|K_r-\mathbb E K_r|}{\mu}.
 $$
-The left side has $L^p$ norm $O_{p,B}(n^{-1/4}L)$ uniformly over $1\le r\le BL$. For the **expectation of each such fraction**, a further cancellation gives $P_r-Q_r=-\operatorname{Cov}(K_r/D,D)/\mu$. Equation (3) and Cauchy–Schwarz bound this bias by $O_B(n^{-1/2}L^2)$. These polynomial rates are smaller than every fixed inverse power of $L$. This proves that the normalized deterministic expansions transfer in $L^p$ for each fixed multiplicity. The all-coordinate statement (2) concerns expected laws. [Finite weighted identity](./MultiplicityFractions.lean)
+The left side has $L^p$ norm $O_{p,B}(n^{-1/4}L)$ uniformly over $1\le r\le BL$. For the **expectation of each such fraction**, a further cancellation gives $P_r-Q_r=-\operatorname{Cov}(K_r/D,D)/\mu$. Equation (3) and Cauchy–Schwarz bound this bias by $O_B(n^{-1/2}L^2)$. These polynomial rates are smaller than every fixed inverse power of $L$. This proves that the normalized deterministic expansions transfer in $L^p$ for each fixed multiplicity. The all-coordinate statement (2) concerns expected laws. A subsequent proof controls the full realized law and gives the leading total-variation distance to its limit. [Full realized spectrum](./realized-profile.md) [Finite weighted identity](./MultiplicityFractions.lean)
 
 ## Why the doubleton correction is positive
 
