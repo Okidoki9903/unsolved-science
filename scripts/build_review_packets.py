@@ -115,7 +115,7 @@ def build_packet(
     slug = _submission_slug(rel_path)
     prob = problem or {}
     domain = str(prob.get("domain") or entry.get("domain") or "General")
-    subdomain = str(prob.get("subdomain") or "")
+    subdomain = str(prob.get("subdomain") or prob.get("subfield") or "")
     novelty_class = str(entry.get("novelty_class") or "new_result")
     novelty_label = str(entry.get("novelty_label") or novelty_class.replace("_", " "))
     status = _infer_review_status(rel_path, novelty_class, reviews_map or {}, overlay_entry)
