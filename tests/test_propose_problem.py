@@ -284,6 +284,32 @@ class SchemaAndCatalogTests(unittest.TestCase):
             self.assertEqual(form_shard["count"], 2)
             self.assertEqual(form_shard["bytes"], shard_path.stat().st_size)
 
+    def test_add_problem_counts_real_world_impact(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shard_path = root / "web" / "data" / "shards" / "formal.json"
+            shard_path.parent.mkdir(parents=True)
+            shard_path.write_text("[]", encoding="utf-8")
+            manifest_path = shard_path.parent.parent / "catalog_manifest.json"
+            manifest = {
+                "shards": [{"domain": "Formal Sciences", "path": "./data/shards/formal.json", "count": 0}],
+                "by_real_world_impact": {"high": 0, "other": 0, "by_area": {}},
+            }
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+            payload = self._valid_payload()
+            applied = pp.build_problem(
+                payload | {"title": "Bounds for solid-state electrolyte simulation"}, "FORM-50123"
+            )
+            foundational = pp.build_problem(payload, "FORM-50124")
+            pp.add_problem_to_catalog(root, applied)
+            pp.add_problem_to_catalog(root, foundational)
+
+            updated = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual(updated["by_real_world_impact"], {
+                "high": 1, "other": 1, "by_area": {"energy_materials": 1},
+            })
+
     def test_evaluate_issue_opens_propose_for_unique_valid_form(self) -> None:
         catalog = [_problem("PHYS-10005", "Theory of everything", "Physical Sciences")]
         result = pp.evaluate_issue(
