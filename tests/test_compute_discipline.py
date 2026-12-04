@@ -47,6 +47,17 @@ class ComputeDisciplineTests(unittest.TestCase):
         ):
             self.assertIn(marker, llms)
 
+    def test_catalog_commands_reject_negative_limits(self) -> None:
+        for command in ("list", "frontier", "next"):
+            with self.subTest(command=command):
+                result = subprocess.run(
+                    CLI + [command, "--limit", "-1"], text=True, capture_output=True, cwd=ROOT,
+                )
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("--limit", result.stderr)
+                self.assertIn("non-negative integer", result.stderr)
+
     def test_frontier_subcommand_lists_seeded_targets_sorted_with_bounties_first(self) -> None:
         out_json = subprocess.check_output(CLI + ["frontier", "--json"], text=True, cwd=ROOT)
         rows = json.loads(out_json)
