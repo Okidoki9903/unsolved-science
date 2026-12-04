@@ -2,9 +2,14 @@
 """Tests for catalog statement_status='missing' tagging and progress accounting (audit item 11)."""
 from __future__ import annotations
 
+import json
 import pathlib
 import sys
+import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -51,6 +56,27 @@ class CatalogStatementStatusTests(unittest.TestCase):
         self.assertIn("function statementMissingBadge(", app)
         self.assertIn("Statement missing", app)
         self.assertIn(".stub-badge", styles)
+
+    def test_non_object_verification_reports_problem_id(self) -> None:
+        problem = sl.catalog()["CS-0001"]
+        with tempfile.TemporaryDirectory() as tmp:
+            web = pathlib.Path(tmp)
+            manifest = web / "manifest.json"
+            manifest.write_text(
+                json.dumps({"shards": [{"slug": "test", "path": "test.json"}]}),
+                encoding="utf-8",
+            )
+            shard = web / "test.json"
+            with patch.multiple(vp, WEB_DIR=web, MANIFEST_PATH=manifest):
+                for verification in (None, [], "lean4"):
+                    with self.subTest(verification=verification):
+                        shard.write_text(
+                            json.dumps([dict(problem, verification=verification)]),
+                            encoding="utf-8",
+                        )
+                        with redirect_stdout(StringIO()) as output:
+                            self.assertEqual(vp.main(), 1)
+                        self.assertIn("[CS-0001] Vérification invalide", output.getvalue())
 
 
 if __name__ == "__main__":
