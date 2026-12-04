@@ -322,7 +322,7 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
         for p in sl.all_submission_files():
             try:
                 data = json.loads(p.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
                 continue
             if isinstance(data, dict):
                 rows.append((p, data, None))

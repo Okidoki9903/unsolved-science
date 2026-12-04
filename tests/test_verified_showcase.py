@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -34,6 +36,18 @@ class ShowcaseFeedTests(unittest.TestCase):
         self.assertEqual(self.counts["problems"], len({e["problem_id"] for e in self.entries}))
         self.assertGreater(self.counts["lean4"], 0)
         self.assertGreater(self.counts["machine"], 0)
+
+    def test_unreadable_submission_does_not_interrupt_showcase(self) -> None:
+        valid = ROOT / self.entries[0]["submission_path"]
+        with tempfile.TemporaryDirectory() as tmp:
+            invalid = Path(tmp) / "invalid.json"
+            with patch.object(bc.sl, "all_submission_files", return_value=[invalid, valid]):
+                invalid.write_text("{", encoding="utf-8")
+                expected = bc.verified_showcase()
+                self.assertEqual(expected["counts"]["total"], 1)
+
+                invalid.write_bytes(b'{"summary":"\xff"}')
+                self.assertEqual(bc.verified_showcase(), expected)
 
     def test_excludes_audits_reductions_and_dead_ends(self) -> None:
         allowed = {"solution", "milestone"}
