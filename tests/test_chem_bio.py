@@ -374,6 +374,21 @@ class SubmissionGate(unittest.TestCase):
             self.assertTrue(any("could not run" in e for e in res.errors), res.errors)
 
 
+class ChangedRef(unittest.TestCase):
+    def test_changed_requires_a_commit_ref(self) -> None:
+        for ref in ("refs/heads/missing-sci-check-test-base", "HEAD^{tree}", ""):
+            with self.subTest(ref=ref):
+                proc = subprocess.run(
+                    [sys.executable, "tools/sci_check.py", "--changed", ref],
+                    cwd=ROOT,
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+                self.assertIn(f"--changed: expected a commit ref, got {ref!r}", proc.stderr)
+                self.assertNotIn("Traceback", proc.stderr)
+
+
 @needs_deps
 class Cli(unittest.TestCase):
     def run_cli(self, *args: str) -> subprocess.CompletedProcess[str]:
