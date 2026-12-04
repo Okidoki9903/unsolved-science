@@ -13,12 +13,14 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WEB_DIR = ROOT / "web"
 SUBFIELDS_PATH = WEB_DIR / "data" / "subfields.json"
 MANIFEST_PATH = WEB_DIR / "data" / "catalog_manifest.json"
+PROBLEM_ID_RE = re.compile(r"[A-Z]{2,5}-[0-9]{4,}")  # schemas/problem.schema.json
 
 VALID_TIERS = {"tier1_formal", "tier2_simulation", "tier3_hybrid_lab"}
 VALID_STATEMENT_STATUSES = {"present", "missing"}
@@ -64,6 +66,9 @@ def main() -> int:
         for idx, p in enumerate(problems):
             total_checked += 1
             pid = p.get("id", f"<{shard['slug']}:{idx}>")
+            if "id" in p and (not isinstance(pid, str) or not PROBLEM_ID_RE.fullmatch(pid)):
+                errors.append(f"[<{shard['slug']}:{idx}>] ID invalide : {pid!r}")
+                continue
             if pid in seen_ids:
                 errors.append(f"[{pid}] ID dupliqué")
             seen_ids.add(pid)
