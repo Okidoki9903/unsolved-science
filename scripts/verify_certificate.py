@@ -92,7 +92,17 @@ def main() -> int:
     ap.add_argument("--public-key", default=None, help="Optional expected Ed25519 public key (hex)")
     args = ap.parse_args()
 
-    raw = json.loads(args.path.read_text(encoding="utf-8"))
+    try:
+        raw = json.loads(args.path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        if isinstance(exc, OSError):
+            reason = "could not read"
+        elif isinstance(exc, UnicodeDecodeError):
+            reason = "invalid UTF-8"
+        else:
+            reason = "invalid JSON"
+        print(f"[FAIL] {args.path}: {reason}: {exc}", file=sys.stderr)
+        return 1
     if isinstance(raw, dict) and "contributors" in raw:
         total, signed, errors = verify_leaderboard_file(args.path, expected_public_key_hex=args.public_key)
         if errors:
