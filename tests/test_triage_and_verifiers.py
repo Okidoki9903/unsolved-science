@@ -551,6 +551,29 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             r = plugin.verify("GEO-0001", p)
             self.assertEqual(r.verdict, "PASS")
             self.assertLess(r.metric_value or 9.0, 0.5)
+            self.assertGreater(r.details["acc"], 0.99)
+
+    def test_weatherbench_validates_supplied_climatology(self) -> None:
+        plugin = resolve_plugin("GEO-0001")
+        payload = {
+            "latitudes": [0, 45],
+            "forecast": [9, 11],
+            "truth": [9, 11],
+            "record_threshold": 1,
+        }
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "forecast.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            result = plugin.verify("GEO-0001", path)
+            self.assertEqual(result.verdict, "PASS")
+            self.assertIsNone(result.details["acc"])
+
+            for climatology in ([8], [8, 10, 12], None, "89", [8, "missing"], [8, "NaN"]):
+                with self.subTest(climatology=climatology):
+                    path.write_text(json.dumps({**payload, "climatology": climatology}), encoding="utf-8")
+                    result = plugin.verify("GEO-0001", path)
+                    self.assertEqual(result.verdict, "FAIL")
+                    self.assertIn("climatology", result.logs[0])
 
     def test_runner_and_readonly_grader_guard(self) -> None:
         # Read-only grader guard blocks tampering PRs
