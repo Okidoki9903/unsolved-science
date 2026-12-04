@@ -534,6 +534,28 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_c.verdict, "PASS")
             self.assertEqual(r_c.metric_value, 3.0)
 
+    def test_cs_algorithms_rejects_invalid_binary_generator_matrices(self) -> None:
+        plugin = resolve_plugin("CS-0002")
+        cases = (
+            [[3, 1, 1]],
+            [[1.5, 1, 1]],
+            [[True, 1, 1]],
+            [["1", 1, 1]],
+            ["111"],
+            [None],
+            {"row": [1, 1, 1]},
+            None,
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = pathlib.Path(td) / "invalid_generator.json"
+            for matrix in cases:
+                with self.subTest(matrix=matrix):
+                    p.write_text(json.dumps({"generator_matrix": matrix}), encoding="utf-8")
+                    result = plugin.verify("CS-0002", p)
+                    self.assertEqual(result.verdict, "FAIL")
+                    self.assertFalse(result.can_mark_solved)
+                    self.assertIn("binary integers", result.logs[0])
+
     def test_climate_earth_weatherbench2(self) -> None:
         plugin = resolve_plugin("GEO-0001")
         with tempfile.TemporaryDirectory() as td:
