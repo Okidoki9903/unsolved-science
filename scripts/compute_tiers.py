@@ -80,7 +80,7 @@ def load_tier_config(path: pathlib.Path | None = None) -> dict[str, dict[str, An
             raw = json.loads(target.read_text(encoding="utf-8"))
             if isinstance(raw, dict) and isinstance(raw.get("tiers"), list):
                 items = raw["tiers"]
-        except (OSError, json.JSONDecodeError):
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
             items = DEFAULT_TIERS
     return {str(t["id"]): dict(t) for t in items if isinstance(t, dict) and t.get("id")}
 
@@ -92,7 +92,7 @@ def load_registered_reviewers(path: pathlib.Path | None = None) -> frozenset[str
         return frozenset()
     try:
         raw = json.loads(target.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return frozenset()
     rows = raw.get("reviewers") if isinstance(raw, dict) else raw
     if not isinstance(rows, list):
@@ -115,7 +115,7 @@ def load_statement_reviews_map(path: pathlib.Path | None = None) -> dict[str, li
         return {}
     try:
         raw = json.loads(target.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return {}
     rows = raw.get("reviews") if isinstance(raw, dict) else raw
     if not isinstance(rows, list):
@@ -137,7 +137,7 @@ def load_known_dois(path: pathlib.Path | None = None) -> dict[str, str]:
         return {}
     try:
         raw = json.loads(target.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return {}
     entries = raw.get("entries") if isinstance(raw, dict) else raw
     out: dict[str, str] = {}
