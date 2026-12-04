@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import pathlib
+import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -14,6 +16,24 @@ import prior_art as pa  # noqa: E402
 
 
 class PriorArtTests(unittest.TestCase):
+    def test_cli_reports_unreadable_explicit_index(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            index = pathlib.Path(tmp) / "prior-art.json"
+            for content in (None, b"{", b"\xff"):
+                with self.subTest(content=content):
+                    if content is not None:
+                        index.write_bytes(content)
+                    result = subprocess.run(
+                        [sys.executable, str(ROOT / "tools" / "prior_art.py"), "--index", str(index)],
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                    )
+                    self.assertEqual(result.returncode, 2, result.stderr)
+                    self.assertIn(f"cannot read prior-art index {index}", result.stderr)
+                    self.assertNotIn("Traceback", result.stderr)
+                    self.assertEqual(result.stdout, "")
+
     def test_exact_local_index_hit_forces_needs_novelty_review(self) -> None:
         index = [
             {
