@@ -24,6 +24,14 @@ MUTABLE_REVISIONS = frozenset({"main", "master", "latest", "head", "trunk", "def
 STAGE1_TOKEN_RE = re.compile(r"^[+-][A-Z0-9][A-Z0-9._-]{0,31}$")
 GENE_SYMBOL_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$")
 
+# Base shards in model.safetensors.index.json at the revision documented by the local kit.
+CELLGEMMA_RELEASE_REVISION = "6212145e0131d3744171739ea5232afc6aaa7c76"
+CELLGEMMA_RELEASE_SHARDS = frozenset({
+    "model-00001-of-00003.safetensors",
+    "model-00002-of-00003.safetensors",
+    "model-00003-of-00003.safetensors",
+})
+
 # Official Hugging Face decoders shipped in google/cellgemma-e4b (verified 2026-12-01).
 OFFICIAL_CELLGEMMA_DECODERS = frozenset({
     "dong",
@@ -185,6 +193,7 @@ def check_cell_response(
 
     # Weights list + SHA-256 format
     weights = crp.get("weights")
+    weight_paths: set[str] = set()
     if not isinstance(weights, list) or not weights:
         errs.append("cell_response_prediction.weights must list at least one weight artifact with sha256")
     else:
@@ -195,10 +204,20 @@ def check_cell_response(
             sha = str(w.get("sha256") or "")
             if not SHA256_RE.fullmatch(sha):
                 errs.append(f"cell_response_prediction.weights[{idx}].sha256 must be 64 lowercase hex characters")
+            path = w.get("path")
+            if isinstance(path, str):
+                weight_paths.add(path)
 
     # Official CellGemma provenance check
     decoder_name = str(crp.get("decoder_name") or "").strip()
     if model_id == "google/cellgemma-e4b":
+        if revision.lower() == CELLGEMMA_RELEASE_REVISION:
+            missing_shards = sorted(CELLGEMMA_RELEASE_SHARDS - weight_paths)
+            if missing_shards:
+                errs.append(
+                    "cell_response_prediction.weights is missing SHA-256 entries for CellGemma base shards: "
+                    + ", ".join(missing_shards)
+                )
         lic = str(crp.get("license") or "Apache-2.0").strip()
         if lic.lower() not in ("apache-2.0", "apache 2.0"):
             errs.append(f"google/cellgemma-e4b license must be Apache-2.0 (got {lic!r})")
