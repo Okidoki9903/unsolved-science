@@ -16,7 +16,7 @@
       "required": ["script", "command"],
       "properties": {
         "script": {"type": "string", "minLength": 1, "maxLength": 300},
-        "command": {"type": "string", "minLength": 3, "maxLength": 500},
+        "command": {"type": "string", "minLength": 3, "maxLength": 500, "pattern": "\\S"},
         "expected_runtime_minutes": {"type": "number"}
       }
     },
