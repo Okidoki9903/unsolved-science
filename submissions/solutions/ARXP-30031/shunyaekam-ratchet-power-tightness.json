@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30031",
+  "contribution_type": "reduction",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "Codex, Python rational arithmetic and NumPy"
+  ],
+  "summary": "A fixed-period smooth Brownian ratchet has a certified gross load power gain at least 216/89 times the original lower bound over its information budget range, and 768/89 times that bound for budgets at most 9/128 nats per unit time.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/shunyaekam-ratchet-power-tightness/method.md",
+  "reduction": {
+    "target": "Sharp small-rate order for the load-optimized gain in the nonredundant information rate problem, §III.B, in the reflection-symmetric one-particle setting of the prior board upper bound.",
+    "argument": "In nondimensional units D=μ=1, use a smooth sinusoidal force of amplitude a=1/256, unit sample-and-hold period, and feedback action bias ε sin X. The history-conditioned information rate is at most the budget R=4ε² nats per unit time by the KL chain rule and a fair-coin reference. The phase kernel has uniform contraction verified against the wrapped heat kernel, so the invariant phase and mean sine estimates give v(0)≥aε/4. Synchronous comparison gives the one-step displacement estimate Δ1(f)≤f+af. Comparing invariant phase laws then gives v(f)≥v(0)−2f. At load aε/16 this yields gross mechanical load power fv≥a²R/512, excluding switching and information-processing costs. The optimized open-loop load power is zero by reflection and monotone scalar comparison. This realizes the previously proved linear upper order at a fixed positive decision period. The supplement uses the binary divergence expansion and the phase second moment to tighten the budget, then optimizes the certified load. It gives power at least (27/93323264) min(1/16,8R/9) and computes the joint weak-force and weak-feedback leading coefficient (1−exp(−1))²/16 after dividing power by squared amplitude times actual conditional information rate."
+  },
+  "references": [
+    "https://arxiv.org/abs/1205.4434",
+    "https://arxiv.org/abs/cond-mat/0703758",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2074",
+    "https://arxiv.org/abs/2303.16804"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "APS journal articles",
+      "Unsolved Science upstream submissions"
+    ],
+    "claim_delta": "The unit-period sample-and-hold controller attains the linear order of the existing history-conditioned information-rate upper bound, with an explicit uniform finite-budget guarantee and a joint weak-force and weak-feedback leading coefficient for this controller.",
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/1205.4434",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/cond-mat/0703758",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2303.16804",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/2074",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "A small amount of fresh feedback can give a Brownian motor a proportional gain in power, even when the motor waits a fixed time between decisions.",
+    "why_it_matters": "It shows that an existing upper bound has the right dependence on the information rate for one symmetric motor, and it gives an explicit lower bound a researcher can reproduce.",
+    "honest_size": "ant",
+    "honest_size_reason": "One smooth one-particle model realizes the known upper order and provides a quantitative example at a fixed decision period.",
+    "if_scaled": "The argument could help compare lower bounds for other motors and sampling periods.",
+    "limits": "One idealized particle and one feedback policy. Gross load power excludes switching work and the costs of measurement, control and erasure."
+  }
+}
