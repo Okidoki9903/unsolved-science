@@ -117,7 +117,7 @@ def resolve_trusted_challenge(problem_id: str) -> tuple[pathlib.Path | None, str
     cand = CHALLENGES_DIR / f"{pid}.lean"
     if not cand.is_file():
         return None, None, None, None
-    src = cand.read_text(encoding="utf-8", errors="replace")
+    src = cand.read_text(encoding="utf-8")
     decls = extract_theorem_signatures(src)
     if not decls:
         return cand, src, None, None
@@ -147,7 +147,18 @@ class MathLeanVerifier(DomainVerifier):
             )
 
         # Resolve canonical target STRICTLY from trusted repo `formal/challenges/<ID>.lean`
-        challenge_path, challenge_src, expected_name, expected_sig = resolve_trusted_challenge(problem_id)
+        try:
+            challenge_path, challenge_src, expected_name, expected_sig = resolve_trusted_challenge(problem_id)
+        except (OSError, UnicodeDecodeError) as exc:
+            challenge_file = f"formal/challenges/{problem_id.strip().upper()}.lean"
+            return VerificationResult(
+                problem_id=problem_id,
+                domain_plugin=self.name,
+                verdict="FAIL",
+                metric_name="lean_proof_verified",
+                logs=[f"Could not read pinned Lean challenge `{challenge_file}`: {exc}"],
+                details={"stage": "unreadable_canonical_challenge", "challenge_file": challenge_file},
+            )
 
         all_static_ok = True
         sig_matched_any = False
