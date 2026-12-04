@@ -204,6 +204,8 @@ def main(argv: list[str] | None = None) -> int:
     prompt_path.write_text(prompt, encoding="utf-8")
     base_out = out_dir / "baseline_genes.txt"
     base_out.write_text(" ".join(baseline) + "\n", encoding="utf-8")
+    mean_out = out_dir / "mean_global_genes.txt"
+    mean_out.write_bytes((" ".join(mean_global) + "\n").encode("utf-8"))
 
     if args.assemble_prompt_only:
         print(f"Wrote prompt ({len(prompt)} chars) to {prompt_path} [sha256={pu.sha256_file(prompt_path)}]")
@@ -254,6 +256,10 @@ def main(argv: list[str] | None = None) -> int:
             "line_or_type": args.cell_line,
             "source": args.cell_source,
             "baseline_genes_file": f"{prefix}/baseline_genes.txt",
+            "mean_global_genes": {
+                "file": f"{prefix}/{mean_out.name}",
+                "sha256": pu.sha256_file(mean_out),
+            },
         },
         "perturbation": pert_obj,
         "sampling": {
