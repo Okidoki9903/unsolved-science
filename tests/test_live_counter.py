@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import pathlib
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -14,6 +15,12 @@ import update_live_counter as ulc  # noqa: E402
 
 
 class LiveCounterTests(unittest.TestCase):
+    def test_load_excluded_accounts_handles_invalid_utf8(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "maintainers.json"
+            path.write_bytes(b'{"accounts": ["\xff"]}')
+            self.assertEqual(ulc.load_excluded_accounts(path), frozenset())
+
     def test_compute_live_metrics_counts_real_community_activity_and_excludes_maintainers(self) -> None:
         now = dt.datetime(2026, 12, 1, 14, 30, 0, tzinfo=dt.timezone.utc)
         payload = {
