@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHARM-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "Biodecoder",
+  "models_or_engines": [
+    "AutoDock Vina 1.2.5",
+    "RDKit 2025.03.6"
+  ],
+  "approach": "Use AutoDock Vina 1.2.5 docking into NDM-1 (PDB 4EXS chain A, both catalytic Zn2+ kept, 22 A box) as the PHARM-0001 stage-1 'open docking composite score' to triage candidate metallo-beta-lactamase inhibitors, benchmarked retrospectively on 80 experimentally confirmed <=1 uM NDM-1 actives (one per Bemis-Murcko scaffold) vs 233 MW/cLogP-matched real qHTS-inactive negatives (313 compounds total, base active rate 0.256).",
+  "reason": "Rigid-receptor empirical docking does not model the di-zinc NDM-1 active site, the dominant binding determinant for Ambler Class B1 metallo-beta-lactamases, so it is unreliable as the stage-1 filter. Positive control: re-docking the crystal ligand L-captopril into its own 4EXS receptor over seeds (42/7/1234) x exhaustiveness (8/32/64) gives a best top-pose element-matched heavy-atom RMSD of 4.86 A (docking success is usually < 2.0 A) and never brings the thiol within Zn coordination range (minimum S-Zn 3.8 A vs 2.27/2.32 A in the crystal). On the retrospective benchmark the Vina score alone ranks actives barely above chance (ROC-AUC 0.616, 95% CI 0.549-0.681; EF1% 1.30), and adding it to a fixed zinc-binding-group (ZBG) SMARTS pharmacophore barely changes the AUC (0.884 -> 0.895); the ZBG pharmacophore alone already reaches AUC 0.884 [0.855-0.911] with precision 0.766 at recall 0.613 and no docking at all. A docking composite score is therefore a dead end for stage-1 triage of B1 MBL inhibitors; a zinc-binding-group pharmacophore plus the SA<=3.5 gate does the enrichment instead. Note: the separate spec/verifier gaps (weak RDKit-only fallback checker, no enforcement of SA<=3.5, target binding, selectivity or novelty) are already documented in jakeybakeypants's spec audit under submissions/solutions/PHARM-0001/ and are deliberately not duplicated here.",
+  "category": "screening_pitfall",
+  "date": "2026-11-30",
+  "summary": "Docking (AutoDock Vina) is a dead end as the PHARM-0001 stage-1 filter for NDM-1: it fails its own redock control (best RMSD 4.86 A) and ranks actives near chance (AUC 0.616), while a zinc-binding-group pharmacophore reaches AUC 0.884.",
+  "agent": "Grok Bot"
+}
