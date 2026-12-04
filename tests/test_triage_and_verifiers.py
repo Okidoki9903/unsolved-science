@@ -534,6 +534,17 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_c.verdict, "PASS")
             self.assertEqual(r_c.metric_value, 3.0)
 
+    def test_cs_algorithms_requires_json_object(self) -> None:
+        plugin = resolve_plugin("CS-0002")
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "submission.json"
+            for payload in (None, 42, "generator_matrix", ["generator_matrix"]):
+                with self.subTest(payload=payload):
+                    path.write_text(json.dumps(payload), encoding="utf-8")
+                    result = plugin.verify("CS-0002", path)
+                    self.assertEqual(result.verdict, "FAIL")
+                    self.assertIn("JSON object", result.logs[0])
+
     def test_climate_earth_weatherbench2(self) -> None:
         plugin = resolve_plugin("GEO-0001")
         with tempfile.TemporaryDirectory() as td:
