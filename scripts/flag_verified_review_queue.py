@@ -6,6 +6,7 @@ deterministic human-review queue. By design, this script NEVER modifies or
 auto-relabels any submission file.
 
 Heuristics (audit item 9):
+  - lean_proof_unavailable: The listed Lean 4 proof cannot be read as UTF-8.
   - short_lean_file: Lean 4 proof file has fewer than MIN_LEAN_LINES lines (default 80).
   - broad_summary_claim: Summary claims broad resolution/classification/disproof
     while the Lean 4 file is short (< 120 lines) or declares <= 5 theorems/lemmas.
@@ -48,7 +49,7 @@ KNOWN_KEYWORD_RE = re.compile(
 
 def inspect_lean_file(path: pathlib.Path) -> tuple[int, list[str]]:
     """Return (line_count, theorem_names) for a Lean 4 file."""
-    text = path.read_text(encoding="utf-8", errors="replace")
+    text = path.read_text(encoding="utf-8")
     lines = len(text.splitlines())
     theorems = THEOREM_DECL_RE.findall(text)
     return lines, theorems
@@ -59,6 +60,7 @@ def evaluate_entry(
     *,
     lean_lines: int | None = None,
     theorems: list[str] | None = None,
+    lean_proof_unavailable: bool = False,
     triage_status: str | None = None,
     min_lean_lines: int = DEFAULT_MIN_LEAN_LINES,
 ) -> dict[str, Any] | None:
@@ -67,6 +69,10 @@ def evaluate_entry(
     reasons: list[str] = []
     summary = str(entry.get("summary") or "")
     kind = entry.get("kind")
+
+    if lean_proof_unavailable:
+        flags.append("lean_proof_unavailable")
+        reasons.append("The listed Lean 4 proof could not be read as UTF-8.")
 
     if kind == "lean4" and lean_lines is not None:
         if lean_lines < min_lean_lines:
@@ -126,15 +132,19 @@ def scan_verified_entries(min_lean_lines: int = DEFAULT_MIN_LEAN_LINES) -> dict[
 
         lean_lines: int | None = None
         theorems: list[str] | None = None
+        lean_proof_unavailable = False
         if entry.get("kind") == "lean4" and entry.get("proof_path"):
             proof_path = ROOT / entry["proof_path"]
-            if proof_path.is_file():
+            try:
                 lean_lines, theorems = inspect_lean_file(proof_path)
+            except (OSError, UnicodeDecodeError):
+                lean_proof_unavailable = True
 
         rec = evaluate_entry(
             entry,
             lean_lines=lean_lines,
             theorems=theorems,
+            lean_proof_unavailable=lean_proof_unavailable,
             triage_status=triage_status,
             min_lean_lines=min_lean_lines,
         )
