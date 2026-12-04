@@ -168,8 +168,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("problem_id", help="Catalog problem id (e.g. CS-0001).")
     ap.add_argument("report_json", type=pathlib.Path, help="Path to verifier JSON report.")
     args = ap.parse_args(argv)
+    try:
+        rep = json.loads(args.report_json.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        print(f"Could not read verifier report {args.report_json}: {exc}", file=sys.stderr)
+        return 1
+    if not isinstance(rep, dict):
+        print(f"Verifier report must be a JSON object: {args.report_json}", file=sys.stderr)
+        return 1
     prob = sl.catalog().get(args.problem_id.upper())
-    rep = json.loads(args.report_json.read_text(encoding="utf-8"))
     out = evaluate_frontier(rep, prob)
     print(json.dumps(out, indent=2))
     return 0

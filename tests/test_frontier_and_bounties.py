@@ -6,6 +6,7 @@ import json
 import pathlib
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -78,6 +79,30 @@ class FrontierAndBountiesTests(unittest.TestCase):
         self.assertIn("1000 USDC", out)
         self.assertIn("https://usebrainchain.com/problems/matmul-4x4-rank-47", out)
         self.assertIn("does not run, guarantee, or endorse the payout", out)
+
+    def test_frontier_cli_reports_invalid_report_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            report = pathlib.Path(tmp) / "report.json"
+            for payload, diagnostic in (
+                (None, "Could not read verifier report"),
+                (b"\xff", "Could not read verifier report"),
+                (b"{", "Could not read verifier report"),
+                (b"null", "Verifier report must be a JSON object"),
+                (b'[{"rank":48}]', "Verifier report must be a JSON object"),
+            ):
+                with self.subTest(payload=payload):
+                    if payload is not None:
+                        report.write_bytes(payload)
+                    result = subprocess.run(
+                        [sys.executable, str(ROOT / "tools" / "frontier_check.py"), "CS-0001", str(report)],
+                        capture_output=True,
+                        text=True,
+                    )
+                    self.assertEqual(result.returncode, 1, result)
+                    self.assertEqual(result.stdout, "")
+                    self.assertIn(diagnostic, result.stderr)
+                    self.assertIn(str(report), result.stderr)
+                    self.assertNotIn("Traceback", result.stderr)
 
     def test_brief_toy_risk_problem_prints_warning_first(self) -> None:
         res = subprocess.run(
