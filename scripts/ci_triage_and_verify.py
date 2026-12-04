@@ -88,10 +88,25 @@ def discover_changed_submission_targets(files: list[str]) -> list[tuple[str, pat
     return sorted(targets.items())
 
 
+def positive_timeout(value: str) -> int:
+    try:
+        seconds = int(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("expected a positive integer number of seconds") from exc
+    if seconds <= 0:
+        raise argparse.ArgumentTypeError("expected a positive integer number of seconds")
+    return seconds
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="CI System-1 Triage & Universal Verifier Dispatcher")
     parser.add_argument("--base", default=None, help="Git base ref (e.g. origin/main)")
-    parser.add_argument("--timeout", type=int, default=int(os.environ.get("VERIFIER_TIMEOUT_S", "120")))
+    parser.add_argument(
+        "--timeout",
+        type=positive_timeout,
+        default=os.environ.get("VERIFIER_TIMEOUT_S", "120"),
+        help="Verifier timeout in seconds (defaults to VERIFIER_TIMEOUT_S or 120)",
+    )
     args = parser.parse_args(argv)
 
     if not args.base:
