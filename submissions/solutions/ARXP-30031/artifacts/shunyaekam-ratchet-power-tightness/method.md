@@ -47,3 +47,5 @@ The dependency-free test checks the rational constants, including the heat-kerne
 python3.12 submissions/solutions/ARXP-30031/artifacts/shunyaekam-ratchet-power-tightness/check_power.py
 OPENBLAS_NUM_THREADS=1 python3.14 submissions/solutions/ARXP-30031/artifacts/shunyaekam-ratchet-power-tightness/check_power.py --numerical
 ~~~
+
+The [sharper bound and weak-force limit](stronger-bound.md) improve the finite guarantee for the same controller and compute its leading coefficient using the actual history-conditioned information rate. Run `python3 check_stronger_bound.py` from this directory for the supplementary arithmetic replay.
