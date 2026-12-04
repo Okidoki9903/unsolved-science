@@ -26,6 +26,22 @@ def _load(rel: str):
 
 
 class VerifierClaimTypeTests(unittest.TestCase):
+    def test_phys_requires_binary_integer_matrices(self) -> None:
+        phys = _load("verifiers/phys-0001-qldpc/verify.py")
+        example = ROOT / "verifiers/phys-0001-qldpc/example_steane_7_1_3.json"
+        for matrix in ("H_X", "H_Z"):
+            for value in (3, 1.5, True, "1", "1111000"):
+                with self.subTest(matrix=matrix, value=value):
+                    payload = json.loads(example.read_text(encoding="utf-8"))
+                    if value == "1111000":
+                        payload[matrix][0] = value
+                    else:
+                        payload[matrix][0][0] = value
+                    ok, report = phys.verify_css_code(payload)
+                    self.assertFalse(ok)
+                    self.assertFalse(report["verified"])
+                    self.assertIn(matrix, report["error"])
+
     def test_hlth_and_phys_reports_include_claim_type_and_unchecked_targets(self) -> None:
         hlth = _load("verifiers/hlth-0001-nowcasting/verify.py")
         hlth_payload = json.loads((ROOT / "verifiers/hlth-0001-nowcasting/example_baseline_submission.json").read_text(encoding="utf-8"))

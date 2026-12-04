@@ -166,10 +166,18 @@ def gf2_rank(matrix: list[list[int]]) -> int:
     return len(echelon(rows_to_ints(matrix)))
 
 
+def _binary_matrix(matrix: Any, label: str) -> list[list[int]]:
+    if not isinstance(matrix, list) or any(not isinstance(row, list) for row in matrix):
+        raise ValueError(f"{label} must be an array of rows")
+    if any(type(value) is not int or value not in (0, 1) for row in matrix for value in row):
+        raise ValueError(f"{label} entries must be integers 0 or 1")
+    return matrix
+
+
 def verify_css_code(payload: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
     try:
-        HX = [[int(v) % 2 for v in row] for row in payload["H_X"]]
-        HZ = [[int(v) % 2 for v in row] for row in payload["H_Z"]]
+        HX = _binary_matrix(payload["H_X"], "H_X")
+        HZ = _binary_matrix(payload["H_Z"], "H_Z")
         max_weight_limit = int(payload.get("max_weight_limit", SPEC_MAX_CHECK_WEIGHT))
         claimed = payload.get("claimed_distance")
         claimed = None if claimed is None else int(claimed)
