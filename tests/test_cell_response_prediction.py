@@ -160,6 +160,32 @@ class CellResponsePredictionTests(unittest.TestCase):
         self.assertTrue(res.ok, res.errors)
         self.assertTrue(any("computational prediction, not a lab result" in h.lower() for h in res.human_review))
 
+    def test_mean_global_input_checksum(self) -> None:
+        sub_path, entry = self._write_fixture("mean-global")
+        cell = entry["cell_response_prediction"]["cell"]
+        mean_rel = str(pathlib.PurePosixPath(cell["baseline_genes_file"]).with_name("mean_global_genes.txt"))
+        mean_path = sub_path.parent / mean_rel
+        mean_path.write_bytes(b"GENE2 GENE1\n")
+        self.created_files.append(mean_path)
+        cell["mean_global_genes"] = {"file": mean_rel, "sha256": _sha(mean_path.read_bytes())}
+        sub_path.write_text(json.dumps(entry), encoding="utf-8")
+
+        result = sl.check_submission(sub_path, lambda _pid: None)
+        self.assertTrue(result.ok, result.errors)
+        mean_path.write_bytes(b"GENE1 GENE2\n")
+        result = sl.check_submission(sub_path, lambda _pid: None)
+        self.assertFalse(result.ok)
+        self.assertTrue(any("mean_global_genes.sha256 mismatch" in e for e in result.errors), result.errors)
+
+        for content, diagnostic in [(b" \n", "is empty"), (b"\xff", "could not be read as UTF-8")]:
+            with self.subTest(content=content):
+                mean_path.write_bytes(content)
+                cell["mean_global_genes"]["sha256"] = _sha(content)
+                sub_path.write_text(json.dumps(entry), encoding="utf-8")
+                result = sl.check_submission(sub_path, lambda _pid: None)
+                self.assertFalse(result.ok)
+                self.assertTrue(any(diagnostic in e for e in result.errors), result.errors)
+
     def test_rejects_mutable_revision_missing_seed_missing_smiles_bad_hash_and_prose(self) -> None:
         # 1. Mutable revision ("main")
         p1, _ = self._write_fixture("bad-rev", override_crp={"revision": "main"})
