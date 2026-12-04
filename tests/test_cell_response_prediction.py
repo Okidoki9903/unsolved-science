@@ -236,6 +236,23 @@ class CellResponsePredictionTests(unittest.TestCase):
         self.assertFalse(res9.ok)
         self.assertTrue(any("4-bit" in e or "4bit" in e for e in res9.errors), res9.errors)
 
+    def test_rejects_conflicting_checksums_for_the_same_weight_path(self) -> None:
+        weight_path = "model-00001-of-00003.safetensors"
+        sub_path, _ = self._write_fixture(
+            "conflicting-weight-checksums",
+            override_crp={"weights": [
+                {"path": weight_path, "sha256": FAKE_WEIGHT_SHA},
+                {"path": weight_path, "sha256": "b" * 64},
+            ]},
+        )
+
+        result = sl.check_submission(sub_path, lambda _pid: None)
+        self.assertFalse(result.ok)
+        self.assertTrue(
+            any(f"conflicting sha256 for weight path {weight_path!r}" in error for error in result.errors),
+            result.errors,
+        )
+
     def test_points_and_empirical_status_progression_without_double_counting(self) -> None:
         # Existing POINTS unchanged + cell_response_prediction = 30
         self.assertEqual(sl.POINTS["solution"], 500)
