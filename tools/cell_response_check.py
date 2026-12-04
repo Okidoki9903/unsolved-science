@@ -292,7 +292,12 @@ def check_cell_response(
                 actual2 = file_sha256(s2_target)
                 if SHA256_RE.fullmatch(s2_sha) and actual2 != s2_sha:
                     errs.append(f"stage2_expression_sha256 mismatch for {s2_rel}: expected {s2_sha}, got {actual2}")
-                errs.extend(validate_stage2_payload(s2_target.read_text(encoding="utf-8", errors="replace")))
+                try:
+                    stage2_text = s2_target.read_text(encoding="utf-8")
+                except UnicodeDecodeError:
+                    errs.append(f"stage2_expression_file is not valid UTF-8: {s2_rel}")
+                else:
+                    errs.extend(validate_stage2_payload(stage2_text))
 
     if not errs:
         notes.append(
