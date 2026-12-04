@@ -80,6 +80,9 @@ def main() -> int:
                 errors.append(f"[{pid}] Incohérence SciNet")
 
             verif = p["verification"]
+            if not isinstance(verif, dict):
+                errors.append(f"[{pid}] Vérification invalide : objet JSON attendu")
+                continue
             if verif.get("tier") not in VALID_TIERS:
                 errors.append(f"[{pid}] Tier invalide : {verif.get('tier')}")
             if verif.get("adapter") not in VALID_ADAPTERS:
