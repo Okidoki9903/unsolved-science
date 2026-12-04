@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "shunyaekam",
+  "models_or_engines": ["Codex (OpenAI)", "Python 3.12 exact GF(2) and finite certificate replay"],
+  "agent": "Codex",
+  "approach": "Try to raise the published BB72 [[72,12,6]] code to distance at least seven by conjugating its code space on the same 72 data qubits. The short-circuit search allows at most 17 CNOTs in the CNOT-only case, or at most eight arbitrary two-qubit gates interleaved with arbitrary one-qubit gates. Both cases are ancilla-free and have no geometry restriction.",
+  "reason": "A GF(2) meet-in-the-middle enumeration finds 84 pure weight-six logical supports in each sector. For either sector, 72 one-sided supports split into six disjoint 12-qubit components with 12 supports each. Every unordered pair of sites within a component misses at least one component support. Hence a set meeting every support must pick at least three sites per component, requiring at least 18 sites. An explicit set of 18 sites in each sector meets all 84 supports, including the 12 across both physical halves. For a CNOT-only conjugation, any pure X logical whose support misses every control site is fixed by all gates, and any pure Z logical whose support misses every target site is fixed. Raising the distance therefore requires at least 18 distinct controls and 18 distinct targets, and at least 18 CNOTs. For a general circuit, every original pure weight-six support must meet the set of endpoints of the two-qubit gates. Otherwise conjugation only applies one-qubit gates to that logical on its original six sites. The logical remains nontrivial and supported on at most six qubits, so the endpoint set must have size at least 18, requiring at least nine two-qubit gates. The lower bounds do not establish attainability.",
+  "category": "theoretical_barrier",
+  "summary": "An exact transversal-number certificate rules out all ancilla-free BB72 code-space conjugations with at most 17 CNOTs, and all such conjugations with at most eight arbitrary two-qubit gates plus arbitrary one-qubit gates, as routes to distance greater than six. Bravyi et al. supplied the code and Rowshan and Devitt supplied the prior minimum-logical census. The contribution is the finite hitting-number certificate and its application to gate-count cutoffs. The replay is under artifacts/shunyaekam-bb72-cnot-conjugation/.",
+  "date": "2026-12-04",
+  "reference_url": "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-0001/artifacts/rynkatze-bb72-12-6.json",
+  "references": [
+    "https://doi.org/10.1038/s41586-024-07107-7",
+    "https://arxiv.org/abs/2609.39395v2",
+    "https://arxiv.org/abs/2606.02418",
+    "https://arxiv.org/abs/2607.19574",
+    "https://arxiv.org/abs/2409.13017",
+    "https://doi.org/10.1103/vxpb-vjwl",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3662",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3670"
+  ]
+}
