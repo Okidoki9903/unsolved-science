@@ -170,6 +170,8 @@ def main() -> int:
     ap.add_argument("--min-lean-lines", type=int, default=DEFAULT_MIN_LEAN_LINES)
     ap.add_argument("--stdout", action="store_true", help="Print JSON to stdout instead of writing a file")
     args = ap.parse_args()
+    if args.min_lean_lines < 0:
+        ap.error("--min-lean-lines must be nonnegative")
 
     payload = scan_verified_entries(min_lean_lines=args.min_lean_lines)
     rendered = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
