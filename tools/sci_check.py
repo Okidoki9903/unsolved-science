@@ -725,6 +725,9 @@ def check_repro(path: pathlib.Path, res: SciResult) -> None:
     import submission_lib as sl
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
+    except OSError as exc:
+        res.fail(f"cannot read manifest: {exc}")
+        return
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         res.fail(f"invalid JSON: {exc}")
         return

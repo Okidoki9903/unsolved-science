@@ -250,6 +250,14 @@ class Reproducibility(unittest.TestCase):
         self.assertTrue(r.ok, r.errors)
         self.assertFalse(r.summary["executed"])
 
+    def test_unreadable_manifest_reports_file_error(self) -> None:
+        path = SELF / "should_pass/repro_bio0001/repro.json"
+        with mock.patch.object(pathlib.Path, "read_text", side_effect=PermissionError("permission denied")):
+            result = sci_check.check_file(path)
+        self.assertFalse(result.ok)
+        self.assertEqual(result.kind, "reproducibility")
+        self.assertEqual(result.errors, ["cannot read manifest: permission denied"])
+
     def test_bad_manifests(self) -> None:
         for d, needle in (("repro_checksum_mismatch", "SHA-256 mismatch"), ("repro_unpinned_requirements", "not pinned"),
                           ("repro_unpinned_requirements", "VCS"), ("repro_path_traversal", "inside the manifest folder"),
