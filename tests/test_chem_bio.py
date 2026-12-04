@@ -250,6 +250,27 @@ class Reproducibility(unittest.TestCase):
         self.assertTrue(r.ok, r.errors)
         self.assertFalse(r.summary["executed"])
 
+    def test_claimed_result_tolerance_must_be_finite_and_nonnegative(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = pathlib.Path(tmp)
+            shutil.copytree(SELF / "should_pass/repro_bio0001", bundle, dirs_exist_ok=True)
+            manifest = bundle / "repro.json"
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            result = data["claimed_results"][0]
+            for tolerance in (-0.01, float("nan"), float("inf"), 0, 0.01):
+                with self.subTest(tolerance=tolerance):
+                    result["tolerance"] = tolerance
+                    manifest.write_text(json.dumps(data), encoding="utf-8")
+                    report = sci_check.check_file(manifest)
+                    if tolerance in (0, 0.01):
+                        self.assertTrue(report.ok, report.errors)
+                    else:
+                        self.assertFalse(report.ok)
+                        self.assertIn(
+                            f"claimed result {result['metric']}: tolerance must be finite and nonnegative",
+                            report.errors,
+                        )
+
     def test_bad_manifests(self) -> None:
         for d, needle in (("repro_checksum_mismatch", "SHA-256 mismatch"), ("repro_unpinned_requirements", "not pinned"),
                           ("repro_unpinned_requirements", "VCS"), ("repro_path_traversal", "inside the manifest folder"),
