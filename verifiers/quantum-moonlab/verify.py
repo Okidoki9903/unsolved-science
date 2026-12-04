@@ -301,8 +301,9 @@ def expectation(state: list[complex], pauli: str, n: int) -> float:
 
 
 def entropy_bits(state: list[complex], subsystem: list[int], n: int) -> float:
-    if not isinstance(subsystem, list) or not subsystem or len(set(subsystem)) != len(subsystem) \
-            or any(not isinstance(q, int) or q < 0 or q >= n for q in subsystem):
+    if (not isinstance(subsystem, list) or not subsystem
+            or any(not isinstance(q, int) or isinstance(q, bool) or not 0 <= q < n for q in subsystem)
+            or len(set(subsystem)) != len(subsystem)):
         raise PayloadError(f"subsystem {subsystem!r} must be distinct qubits in 0..{n - 1}")
     a = sorted(subsystem)
     b = [q for q in range(n) if q not in a]

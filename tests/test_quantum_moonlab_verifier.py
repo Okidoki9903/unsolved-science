@@ -127,6 +127,13 @@ class ReferenceStates(unittest.TestCase):
 
 
 class InvalidClaims(unittest.TestCase):
+    def test_entropy_subsystem_requires_integer_qubit_indices(self) -> None:
+        for subsystem in ([True], [1.0], [[1]], [{"qubit": 1}], [1, 1]):
+            with self.subTest(subsystem=subsystem):
+                claim = {"entanglement_entropy": [{"subsystem": subsystem, "value": 1.0}]}
+                with self.assertRaisesRegex(qv.PayloadError, "must be distinct qubits"):
+                    run(payload(2, BELL, claim))
+
     def test_wrong_probability_fails(self) -> None:
         r = run(payload(2, BELL, {"probabilities": {"00": 0.6, "11": 0.4}}))
         self.assertEqual(r["status"], "claims_failed")
