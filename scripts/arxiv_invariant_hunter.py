@@ -118,9 +118,6 @@ NEGATIVE_SURVEY_RE = re.compile(
     re.I,
 )
 ARXIV_ID_RE = re.compile(r"([0-9]{4}\.[0-9]{4,5}(?:v[0-9]+)?|[a-z-]+/[0-9]{7}(?:v[0-9]+)?)", re.I)
-ARXIV_CITATION_PREFIX_RE = re.compile(
-    r"(?:\barxiv\s*[:.=]\s*|\barxiv\.org/(?:abs|pdf|html)/)$", re.I
-)
 
 ATOM_NS = {
     "atom": "http://www.w3.org/2005/Atom",
@@ -662,6 +659,11 @@ def validate_staging_batch(batch: dict[str, Any]) -> list[str]:
     return errors
 
 
+ARXIV_CITATION_PREFIX_RE = re.compile(
+    r"(?:\barxiv\s*[:.=]\s*|\barxiv\.org/(?:abs|pdf|html)/)$", re.I
+)
+
+
 def _extract_catalog_arxiv_ids(catalog: dict[str, dict[str, Any]]) -> set[str]:
     ids: set[str] = set()
     for prob in catalog.values():
@@ -679,7 +681,7 @@ def _extract_catalog_arxiv_ids(catalog: dict[str, dict[str, Any]]) -> set[str]:
                 raw_id = match.group(1)
                 # Numeric IDs can also be decimals or part of another citation.
                 # Legacy archive/number citations can occur bare in catalog prose.
-                if "/" not in raw_id and not ARXIV_CITATION_PREFIX_RE.search(field, 0, match.start()):
+                if "/" not in raw_id and not ARXIV_CITATION_PREFIX_RE.search(field, 0, match.start(1)):
                     continue
                 ids.add(normalize_arxiv_id(raw_id))
     return ids
