@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21120",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Open Question 4 (Nordhaus-Gaddum sum and product inequalities, Section 6 lines 660-662) of Fenstermacher, Ganguly, Hedetniemi, and Laskar (arXiv:1805.03334v1) for the induced (strong) matching number beta_* (Example 3.1), complementing open PRs #2260 (beta_b, beta_i) and #2934 (beta_ac). Proves exact boundary formulas for n in {0, 1, 2} and proves that for every n >= 3 and every finite simple loopless graph G on n vertices, 1 <= beta_*(G) + beta_*(G_bar) <= floor(n/2) + 1 and 0 <= beta_*(G) * beta_*(G_bar) <= floor((floor(n/2) + 1)^2 / 4), with explicit infinite witness families (K_n, witnessDisjointEdges, witnessSplit) showing all four bounds are sharp for every n >= 3. Formalized in 1,112 lines of zero-import Lean 4.36.0 (induced_matching_nordhaus_gaddum, standard axioms [propext, Classical.choice, Quot.sound]) and independently verified in Python across all labeled graphs for n = 1..6 and witnesses up to n = 12.",
+  "date": "2026-12-04",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Proves and formally verifies the exact sharp Nordhaus-Gaddum sum and product bounds for the induced matching number beta_* across all graph orders n >= 0, together with explicit tight infinite witness families for every n >= 3."
+  },
+  "impact": {
+    "what": "Establishes exact Nordhaus-Gaddum lower and upper bounds on both beta_*(G) + beta_*(G_bar) and beta_*(G) * beta_*(G_bar) for every finite simple graph G of order n, and proves sharpness for all n >= 3.",
+    "why_it_matters": "Resolves OP-4 of arXiv:1805.03334 for induced matchings beta_*, completing the Nordhaus-Gaddum picture alongside beta_b, beta_i, and beta_ac.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves OP-4 for induced matchings cleanly via a structural overlap lemma bounding |V(M_1) intersect V(M_2)| <= 2 and explicit witness families in 1,112 lines of zero-import Lean 4.36.0.",
+    "if_scaled": "Similar vertex-overlap bounds between matching vertex sets in G and G_bar could guide sharp Nordhaus-Gaddum inequalities for remaining P-matching parameters such as beta_dc and beta_ur.",
+    "limits": "Scope covers OP-4 specifically for induced matching beta_* (Example 3.1 of arXiv:1805.03334); other P-matching parameters and OP-2/OP-3/OP-5 remain separate open directions."
+  },
+  "proof_file": "artifacts/sntnthb-induced-matching-nordhaus-gaddum/InducedMatchingNG.lean",
+  "artifact_file": "artifacts/sntnthb-induced-matching-nordhaus-gaddum/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1805.03334",
+    "https://github.com/sntntHb/induced-matching-nordhaus-gaddum-lean4"
+  ],
+  "payload": {
+    "problem_id": "FORM-21120",
+    "subproblem": "OP-4 (Section 6, lines 660-662) for Induced Matching beta_* (Example 3.1)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "InducedMatchingNG.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "InducedMatching.unique_neighbor_in_VM",
+        "no_three_common_vertices",
+        "nordhaus_gaddum_n2",
+        "nordhaus_gaddum_sum_lower",
+        "nordhaus_gaddum_sum_upper",
+        "nordhaus_gaddum_prod_upper",
+        "nordhaus_gaddum_lower_sharp",
+        "nordhaus_gaddum_sum_upper_sharp",
+        "nordhaus_gaddum_prod_upper_sharp",
+        "induced_matching_nordhaus_gaddum"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-induced-matching-nordhaus-gaddum/verify_all.py"
+  }
+}
