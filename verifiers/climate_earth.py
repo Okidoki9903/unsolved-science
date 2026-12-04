@@ -67,6 +67,15 @@ class ClimateEarthVerifier(DomainVerifier):
             )
         if any(not math.isfinite(x) for x in lats + fc + gt):
             return VerificationResult(problem_id, self.name, "FAIL", "weatherbench2_lat_rmse", higher_is_better=False, logs=["Non-finite values in forecast arrays."])
+        if any(not -90 <= lat <= 90 for lat in lats):
+            return VerificationResult(
+                problem_id=problem_id,
+                domain_plugin=self.name,
+                verdict="FAIL",
+                metric_name="weatherbench2_lat_rmse",
+                higher_is_better=False,
+                logs=["WeatherBench 2 requires latitudes in [-90, 90] degrees."],
+            )
 
         rmse = latitude_weighted_rmse(lats, fc, gt)
         acc = None

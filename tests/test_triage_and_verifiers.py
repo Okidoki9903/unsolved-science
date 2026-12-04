@@ -534,6 +534,32 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_c.verdict, "PASS")
             self.assertEqual(r_c.metric_value, 3.0)
 
+    def test_climate_earth_requires_geographic_latitudes(self) -> None:
+        plugin = resolve_plugin("GEO-0001")
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "wb2.json"
+            for latitude, expected_verdict in (
+                (-90.01, "FAIL"),
+                (-90, "PASS"),
+                (90, "PASS"),
+                (90.01, "FAIL"),
+            ):
+                with self.subTest(latitude=latitude):
+                    path.write_text(
+                        json.dumps({
+                            "latitudes": [0, latitude],
+                            "forecast": [280, 270],
+                            "truth": [280, 275],
+                            "record_threshold": 1.0,
+                        }),
+                        encoding="utf-8",
+                    )
+                    result = plugin.verify("GEO-0001", path)
+                    self.assertEqual(result.verdict, expected_verdict)
+                    if expected_verdict == "FAIL":
+                        self.assertIn("[-90, 90]", result.logs[0])
+                        self.assertIsNone(result.metric_value)
+
     def test_climate_earth_weatherbench2(self) -> None:
         plugin = resolve_plugin("GEO-0001")
         with tempfile.TemporaryDirectory() as td:
