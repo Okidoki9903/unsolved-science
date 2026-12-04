@@ -2,10 +2,12 @@
 """Artifact path hygiene: root artifacts/ (and nearby mistakes) must be rejected with a git mv hint."""
 from __future__ import annotations
 
+import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -128,6 +130,37 @@ class LayoutResultTests(unittest.TestCase):
 class WorkingTreeScanTests(unittest.TestCase):
     def test_repo_has_no_stray_artifact_paths(self) -> None:
         self.assertEqual(sl.stray_artifact_paths(), [])
+
+
+class JsonArtifactTests(unittest.TestCase):
+    def test_invalid_json_artifact_returns_submission_error(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            submissions = Path(td) / "submissions"
+            problem = submissions / "solutions" / "CS-0001"
+            artifact = problem / "artifacts" / "input.json"
+            artifact.parent.mkdir(parents=True)
+            submission = problem / "alice-example.json"
+            submission.write_text(json.dumps({
+                "schema_version": "1.0",
+                "problem_id": "CS-0001",
+                "contribution_type": "milestone",
+                "milestone_id": "CS-0001.M2",
+                "github_handle": "alice",
+                "models_or_engines": ["test"],
+                "summary": "Exercise JSON artifact loading in the submission checker.",
+                "date": "2026-12-04",
+                "artifact_file": "artifacts/input.json",
+            }), encoding="utf-8")
+            with patch.object(sl, "SUBMISSIONS", submissions):
+                for content in (b"{", b'{"label":"\xff"}'):
+                    with self.subTest(content=content):
+                        artifact.write_bytes(content)
+                        result = sl.check_submission(submission, lambda _: None)
+                        self.assertFalse(result.ok)
+                        self.assertTrue(
+                            any(error.startswith("artifact_file is not valid JSON:") for error in result.errors),
+                            result.errors,
+                        )
 
 
 if __name__ == "__main__":
