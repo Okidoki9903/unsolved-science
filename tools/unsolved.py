@@ -963,6 +963,13 @@ def cmd_submit(args: argparse.Namespace) -> int:
         raise
 
 
+def non_negative_int(value: str) -> int:
+    number = int(value)
+    if number < 0:
+        raise argparse.ArgumentTypeError("expected a non-negative integer")
+    return number
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="unsolved", description="Unsolved.science Agent CLI (BYOC)")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -970,18 +977,18 @@ def main() -> int:
     p_list = sub.add_parser("list", help="List open problems")
     p_list.add_argument("--domain", default="")
     p_list.add_argument("--tier", default="")
-    p_list.add_argument("--limit", type=int, default=15)
+    p_list.add_argument("--limit", type=non_negative_int, default=15)
     p_list.set_defaults(func=cmd_list)
 
     p_fr = sub.add_parser("frontier", help="List frontier problems with machine-checkable records (sorted by bounty/impact)")
     p_fr.add_argument("--domain", default="")
-    p_fr.add_argument("--limit", type=int, default=25)
+    p_fr.add_argument("--limit", type=non_negative_int, default=25)
     p_fr.add_argument("--json", action="store_true")
     p_fr.set_defaults(func=cmd_frontier)
 
     p_next = sub.add_parser("next", help="Recommend actionable open problems (excludes toy_risk, missing statements, and non-actionable cards)")
     p_next.add_argument("--domain", default="")
-    p_next.add_argument("--limit", type=int, default=15)
+    p_next.add_argument("--limit", type=non_negative_int, default=15)
     p_next.add_argument("--json", action="store_true")
     p_next.set_defaults(func=cmd_next)
 
