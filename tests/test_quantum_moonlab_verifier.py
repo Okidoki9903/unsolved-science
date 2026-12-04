@@ -127,6 +127,17 @@ class ReferenceStates(unittest.TestCase):
 
 
 class InvalidClaims(unittest.TestCase):
+    def test_numeric_fields_outside_float_range_are_rejected(self) -> None:
+        too_large = 10**309
+        circuit = [{"gate": "rx", "qubits": [0], "params": [too_large]}]
+        for field, submission in (
+            ("norm", payload(1, [], {"norm": -too_large})),
+            ("gate #0 param", payload(1, circuit, {"norm": 1})),
+        ):
+            with self.subTest(field=field):
+                with self.assertRaisesRegex(qv.PayloadError, f"{field} must be a finite number"):
+                    run(submission)
+
     def test_wrong_probability_fails(self) -> None:
         r = run(payload(2, BELL, {"probabilities": {"00": 0.6, "11": 0.4}}))
         self.assertEqual(r["status"], "claims_failed")
