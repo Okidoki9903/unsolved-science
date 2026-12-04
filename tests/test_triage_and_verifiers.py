@@ -6,7 +6,9 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import pathlib
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -19,6 +21,37 @@ from scripts.ci_triage_and_verify import check_grader_readonly  # noqa: E402
 from triage.decision_gate import DecisionGate, DecisionResult  # noqa: E402
 from verifiers.registry import PLUGINS, resolve_plugin  # noqa: E402
 from verifiers.runner import run_pipeline  # noqa: E402
+
+
+class TestCITriageCLI(unittest.TestCase):
+    def test_rejects_invalid_timeout_settings(self) -> None:
+        for setting, options in (
+            ("oops", []),
+            ("0", []),
+            ("120", ["--timeout", "-1"]),
+        ):
+            with self.subTest(setting=setting, options=options):
+                result = subprocess.run(
+                    [sys.executable, "scripts/ci_triage_and_verify.py", *options],
+                    cwd=ROOT,
+                    env={**os.environ, "VERIFIER_TIMEOUT_S": setting},
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(result.returncode, 2, result.stderr or result.stdout)
+                self.assertIn("--timeout", result.stderr)
+                self.assertIn("positive integer", result.stderr)
+
+    def test_explicit_timeout_overrides_environment_default(self) -> None:
+        result = subprocess.run(
+            [sys.executable, "scripts/ci_triage_and_verify.py", "--timeout", "60"],
+            cwd=ROOT,
+            env={**os.environ, "VERIFIER_TIMEOUT_S": "oops"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("registry self-check", result.stdout)
 
 
 class TestSystem1DecisionGate(unittest.TestCase):
