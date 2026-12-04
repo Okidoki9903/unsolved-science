@@ -93,6 +93,13 @@ class SourceExtractionTests(unittest.TestCase):
         sources = pp.extract_sources("See https://arxiv.org/abs/2301.12345 for the statement.")
         self.assertEqual(sources[0]["url"], "https://arxiv.org/abs/2301.12345")
 
+    def test_versioned_arxiv_source_preserves_the_cited_revision(self) -> None:
+        for citation in ("arXiv:0805.3901v3", "https://arxiv.org/abs/0805.3901v3"):
+            with self.subTest(citation=citation):
+                self.assertEqual(pp.extract_sources(citation), [
+                    {"label": "arXiv 0805.3901v3", "url": "https://arxiv.org/abs/0805.3901v3"},
+                ])
+
     def test_doi_without_url(self) -> None:
         sources = pp.extract_sources("Documented as 10.1038/s41586-020-2649-2 in Nature.")
         self.assertTrue(sources[0]["url"].endswith("10.1038/s41586-020-2649-2"))
