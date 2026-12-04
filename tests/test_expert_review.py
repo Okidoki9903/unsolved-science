@@ -156,6 +156,25 @@ class ExpertReviewPipelineTests(unittest.TestCase):
             self.assertEqual(len(matched), 5)
             self.assertNotIn("unbowedgod", matched)
 
+    def test_malformed_watcher_match_fields_do_not_interrupt_routing(self) -> None:
+        packet = self._pilot_packet()
+        with tempfile.TemporaryDirectory() as td:
+            watchers_path = pathlib.Path(td) / "watchers.json"
+            watchers_path.write_text(
+                json.dumps({"watchers": [
+                    {"handle": "invalid-domains", "domains": 42},
+                    {"handle": "invalid-tags", "tags": {packet["problem_id"]: True}},
+                    {"handle": "valid-watcher", "tags": [packet["problem_id"]]},
+                ]}),
+                encoding="utf-8",
+            )
+            result = ori.open_review_issue_for_packet(
+                packet, repo="org/repo", watchers_path=watchers_path, dry_run=True
+            )
+
+        self.assertEqual(result["action"], "dry_run")
+        self.assertEqual(result["mentions"], ["valid-watcher"])
+
     def test_no_external_http_post_anywhere_in_review_generators(self) -> None:
         """Guardrail: review scripts must never POST to any non-GitHub host."""
         for script_rel in ("scripts/build_review_packets.py", "scripts/open_review_issue.py"):
