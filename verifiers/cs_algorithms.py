@@ -88,7 +88,15 @@ class CSAlgorithmsVerifier(DomainVerifier):
         )
 
     def _verify_codetables_gf2(self, problem_id: str, payload: dict[str, Any]) -> VerificationResult:
-        G = [[int(v) % 2 for v in row] for row in payload["generator_matrix"]]
+        G = payload["generator_matrix"]
+        if not isinstance(G, list) or any(
+            not isinstance(row, list) or any(type(bit) is not int or bit not in (0, 1) for bit in row)
+            for row in G
+        ):
+            return VerificationResult(
+                problem_id, self.name, "FAIL", "linear_code_distance",
+                logs=["generator_matrix must be an array of rows containing only binary integers (0 or 1)."],
+            )
         k = len(G)
         if k == 0 or k > 16:
             return VerificationResult(problem_id, self.name, "FAIL", "linear_code_distance", logs=["Generator matrix must have 1 <= k <= 16 rows for exact exhaustive distance."])
