@@ -398,7 +398,11 @@ def compile_and_audit(
     if sandbox and not shutil.which("docker"):
         res.fail("--sandbox requested but `docker` is not installed")
         return
-    base_lean_path = formal_lean_path(lake, needs_mathlib)
+    try:
+        base_lean_path = formal_lean_path(lake, needs_mathlib)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        res.fail(f"could not resolve Mathlib LEAN_PATH from formal/: {exc}")
+        return
     if needs_mathlib and not base_lean_path:
         res.fail("could not resolve Mathlib LEAN_PATH from formal/")
         return
