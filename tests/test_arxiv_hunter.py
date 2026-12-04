@@ -95,6 +95,23 @@ class ArxivInvariantHunterTests(unittest.TestCase):
         self.assertEqual(papers[0]["primary_category"], "cs.DS")
         self.assertEqual(papers[0]["authors"], ["Alice Example", "Bob Researcher"])
 
+    def test_fixture_applies_max_results_before_filtering_by_date(self) -> None:
+        xml = _feed_xml([
+            _entry_xml(
+                "2611.00001", "Older paper", "A lemma about graph coloring.",
+                published="2026-11-26T00:00:00Z", updated="2026-11-26T00:00:00Z",
+            ),
+            _entry_xml("2612.00102", "Recent graph paper", "A lemma about graph coloring."),
+            _entry_xml("2612.00103", "Recent logic paper", "A lemma about finite models."),
+        ])
+        settings = dict(xml_text=xml, now=REF_NOW, catalog={}, dry_run=True)
+
+        for limit, fetched in ((0, 0), (2, 1), (3, 2)):
+            with self.subTest(limit=limit):
+                self.assertEqual(hunter.run_hunt(max_results=limit, **settings)["stats"]["fetched"], fetched)
+        with self.assertRaisesRegex(ValueError, "max_results must be non-negative"):
+            hunter.run_hunt(max_results=-1, **settings)
+
     def test_hunt_preserves_staging_when_arxiv_returns_an_error_feed(self) -> None:
         xml = _feed_xml([
             "<entry>"

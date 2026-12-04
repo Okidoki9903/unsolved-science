@@ -208,6 +208,7 @@ def parse_arxiv_xml(
     *,
     window_hours: int | None = 48,
     now: dt.datetime | None = None,
+    max_entries: int | None = None,
 ) -> list[dict[str, Any]]:
     """Parse arXiv Atom XML into normalized paper dicts, optionally filtering by recency window."""
     if not xml_text or not xml_text.strip():
@@ -218,7 +219,7 @@ def parse_arxiv_xml(
 
     papers: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
-    for entry in root.findall("atom:entry", ATOM_NS):
+    for entry in root.findall("atom:entry", ATOM_NS)[:max_entries]:
         raw_id = (entry.findtext("atom:id", default="", namespaces=ATOM_NS) or "").strip()
         if raw_id.partition("#")[0] in ("http://arxiv.org/api/errors", "https://arxiv.org/api/errors"):
             summary = entry.findtext("atom:summary", default="", namespaces=ATOM_NS).strip()
@@ -789,11 +790,13 @@ def run_hunt(
     out_path: pathlib.Path | None = DEFAULT_OUT_PATH,
 ) -> dict[str, Any]:
     """Execute the full Invariant Hunter pipeline and return the validated staging batch."""
+    if max_results < 0:
+        raise ValueError("max_results must be non-negative")
     cap = max(1, min(int(max_candidates), MAX_CANDIDATES_HARD_CAP))
     ref_now = (now or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc)
 
     if xml_text is not None:
-        fetched = parse_arxiv_xml(xml_text, window_hours=window_hours, now=ref_now)
+        fetched = parse_arxiv_xml(xml_text, window_hours=window_hours, now=ref_now, max_entries=max_results)
     else:
         fetched = fetch_arxiv_papers(
             categories=categories,
