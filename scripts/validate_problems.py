@@ -73,6 +73,16 @@ def main() -> int:
                 errors.append(f"[{pid}] Champs manquants : {sorted(missing)}")
                 continue
 
+            sources = p["sources"]
+            if not isinstance(sources, list):
+                errors.append(f"[{pid}] sources doit être une liste")
+            else:
+                for i, source in enumerate(sources):
+                    if not isinstance(source, dict) or not all(
+                        isinstance(source.get(key), str) for key in ("label", "url")
+                    ):
+                        errors.append(f"[{pid}] sources[{i}] doit avoir un label et une url textuels")
+
             sf = sf_by_id.get(p["scinet_subfield_id"])
             if not sf:
                 errors.append(f"[{pid}] scinet_subfield_id introuvable : {p['scinet_subfield_id']}")
