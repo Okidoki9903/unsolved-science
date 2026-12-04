@@ -1,0 +1,941 @@
+{
+  "script_revision": 9,
+  "pinned_commit": "b85742e2961a36d117d7f582c92b353e4e8127ad",
+  "mode": "offline",
+  "fixtures_total": 233,
+  "fixtures_passed": 233,
+  "fixtures": [
+    {
+      "name": "pinned_entry_id",
+      "pass": true
+    },
+    {
+      "name": "pinned_entry_no_verifier_impl",
+      "pass": true
+    },
+    {
+      "name": "pinned_commit_is_upstream_main",
+      "pass": true
+    },
+    {
+      "name": "pinned_entry_checks_clean",
+      "pass": true
+    },
+    {
+      "name": "synthetic_episode_rate_250_per_100k",
+      "pass": true
+    },
+    {
+      "name": "synthetic_patient_rate_200_per_100k",
+      "pass": true
+    },
+    {
+      "name": "synthetic_inflation_1_25",
+      "pass": true
+    },
+    {
+      "name": "episode_rate_ge_patient_rate",
+      "pass": true
+    },
+    {
+      "name": "no_recurrence_rates_coincide",
+      "pass": true
+    },
+    {
+      "name": "no_recurrence_inflation_1",
+      "pass": true
+    },
+    {
+      "name": "heavy_recurrence_inflation_2",
+      "pass": true
+    },
+    {
+      "name": "heavy_recurrence_episode_rate_400",
+      "pass": true
+    },
+    {
+      "name": "empty_list_inflation_none",
+      "pass": true
+    },
+    {
+      "name": "empty_list_rates_zero",
+      "pass": true
+    },
+    {
+      "name": "fractional_episodes_rejected",
+      "pass": true
+    },
+    {
+      "name": "bool_patients_rejected",
+      "pass": true
+    },
+    {
+      "name": "zero_person_years_rejected",
+      "pass": true
+    },
+    {
+      "name": "negative_episodes_rejected",
+      "pass": true
+    },
+    {
+      "name": "icd11_has_4a84",
+      "pass": true
+    },
+    {
+      "name": "icd11_ten_entries",
+      "pass": true
+    },
+    {
+      "name": "icd11_food_code",
+      "pass": true
+    },
+    {
+      "name": "icd11_drug_code",
+      "pass": true
+    },
+    {
+      "name": "icd11_unspecified_code",
+      "pass": true
+    },
+    {
+      "name": "icd11_all_codes_start_4a84",
+      "pass": true
+    },
+    {
+      "name": "paper_numbers_seven_entries",
+      "pass": true
+    },
+    {
+      "name": "paper_numbers_all_have_sources",
+      "pass": true
+    },
+    {
+      "name": "paper_numbers_names_unique",
+      "pass": true
+    },
+    {
+      "name": "icd11_severity_four_entries",
+      "pass": true
+    },
+    {
+      "name": "icd11_severity_grade1",
+      "pass": true
+    },
+    {
+      "name": "icd11_severity_grade2",
+      "pass": true
+    },
+    {
+      "name": "icd11_severity_grade3",
+      "pass": true
+    },
+    {
+      "name": "icd11_severity_grade4",
+      "pass": true
+    },
+    {
+      "name": "table2_hospitalization_ed_10_of_15",
+      "pass": true
+    },
+    {
+      "name": "table2_national_databases_10_of_15",
+      "pass": true
+    },
+    {
+      "name": "table2_large_population_based_6_of_15",
+      "pass": true
+    },
+    {
+      "name": "table2_ignoring_recurrence_9_of_15",
+      "pass": true
+    },
+    {
+      "name": "table2_icd_based_7_of_15_not_15",
+      "pass": true
+    },
+    {
+      "name": "table2_71pct_impossible_for_15",
+      "pass": true
+    },
+    {
+      "name": "table2_71pct_matches_5_of_7",
+      "pass": true
+    },
+    {
+      "name": "puhringer_pooled_inside_ci",
+      "pass": true
+    },
+    {
+      "name": "puhringer_definitions_within_articles",
+      "pass": true
+    },
+    {
+      "name": "puhringer_annual_increase_positive",
+      "pass": true
+    },
+    {
+      "name": "puhringer_data_source_confounding_direction",
+      "pass": true
+    },
+    {
+      "name": "rank1_stretch_ppv_threshold",
+      "pass": true
+    },
+    {
+      "name": "rank1_stretch_sensitivity_threshold",
+      "pass": true
+    },
+    {
+      "name": "rank1_pass_ppv_threshold",
+      "pass": true
+    },
+    {
+      "name": "rank1_pass_sensitivity_threshold",
+      "pass": true
+    },
+    {
+      "name": "rank1_ratio_error_bound",
+      "pass": true
+    },
+    {
+      "name": "rank1_stage1_data_named",
+      "pass": true
+    },
+    {
+      "name": "rank1_stage2_adjudication_named",
+      "pass": true
+    },
+    {
+      "name": "rank1_scientific_falsifiers_present",
+      "pass": true
+    },
+    {
+      "name": "rank1_logistical_gates_present",
+      "pass": true
+    },
+    {
+      "name": "rank1_logistical_note_present",
+      "pass": true
+    },
+    {
+      "name": "rank2_falsifier_present",
+      "pass": true
+    },
+    {
+      "name": "rank3_falsifier_present",
+      "pass": true
+    },
+    {
+      "name": "citation_is_14_12",
+      "pass": true
+    },
+    {
+      "name": "citation_not_14_7",
+      "pass": true
+    },
+    {
+      "name": "citation_doi_pmid_present",
+      "pass": true
+    },
+    {
+      "name": "carrell_doi",
+      "pass": true
+    },
+    {
+      "name": "carrell_n_patients_516",
+      "pass": true
+    },
+    {
+      "name": "carrell_confirmation_rates",
+      "pass": true
+    },
+    {
+      "name": "carrell_external_ppv_sens",
+      "pass": true
+    },
+    {
+      "name": "carrell_development_ppv_sens",
+      "pass": true
+    },
+    {
+      "name": "carrell_external_below_development",
+      "pass": true
+    },
+    {
+      "name": "rank1_pass_bar_equals_carrell",
+      "pass": true
+    },
+    {
+      "name": "rank1_stretch_exceeds_carrell",
+      "pass": true
+    },
+    {
+      "name": "rank1_nlp_baseline_recorded",
+      "pass": true
+    },
+    {
+      "name": "sample_n_true_cases_normal",
+      "pass": true
+    },
+    {
+      "name": "sample_n_predicted_positive_normal",
+      "pass": true
+    },
+    {
+      "name": "sample_n_true_cases_wilson",
+      "pass": true
+    },
+    {
+      "name": "sample_n_predicted_positive_wilson",
+      "pass": true
+    },
+    {
+      "name": "sample_wilson_hw_at_n_minus_1_above",
+      "pass": true
+    },
+    {
+      "name": "sample_minimums_above_requirements",
+      "pass": true
+    },
+    {
+      "name": "sample_floor_below_ceiling",
+      "pass": true
+    },
+    {
+      "name": "sample_floor_is_patients_not_encounters",
+      "pass": true
+    },
+    {
+      "name": "sample_confirmation_rate_scope_corrected",
+      "pass": true
+    },
+    {
+      "name": "sample_stratum_quotas_required",
+      "pass": true
+    },
+    {
+      "name": "sample_estimators_ipw",
+      "pass": true
+    },
+    {
+      "name": "sample_p_out_of_range",
+      "pass": true
+    },
+    {
+      "name": "sample_half_width_nonpositive",
+      "pass": true
+    },
+    {
+      "name": "single_center_limitation_present",
+      "pass": true
+    },
+    {
+      "name": "single_center_site_named",
+      "pass": true
+    },
+    {
+      "name": "single_center_no_population_equation",
+      "pass": true
+    },
+    {
+      "name": "single_center_external_required",
+      "pass": true
+    },
+    {
+      "name": "falsifiers_scientific_mention_notes",
+      "pass": true
+    },
+    {
+      "name": "falsifiers_scientific_mention_baseline",
+      "pass": true
+    },
+    {
+      "name": "gates_logistical_mention_cases",
+      "pass": true
+    },
+    {
+      "name": "gates_logistical_mention_allergists",
+      "pass": true
+    },
+    {
+      "name": "hazlehurst_doi",
+      "pass": true
+    },
+    {
+      "name": "hazlehurst_pmid",
+      "pass": true
+    },
+    {
+      "name": "hazlehurst_citation",
+      "pass": true
+    },
+    {
+      "name": "hazlehurst_sensitivity_62pct",
+      "pass": true
+    },
+    {
+      "name": "hazlehurst_sensitivity_ci",
+      "pass": true
+    },
+    {
+      "name": "hazlehurst_ppv_66pct",
+      "pass": true
+    },
+    {
+      "name": "hazlehurst_uncoded_share_38pct",
+      "pass": true
+    },
+    {
+      "name": "hazlehurst_sample_10pct",
+      "pass": true
+    },
+    {
+      "name": "hazlehurst_carrell_conditional_vs_all_ed",
+      "pass": true
+    },
+    {
+      "name": "williamson_2026_preprint",
+      "pass": true
+    },
+    {
+      "name": "williamson_2026_auc",
+      "pass": true
+    },
+    {
+      "name": "mimic_ed_total_425087",
+      "pass": true
+    },
+    {
+      "name": "mimic_ed_linked_plus_unlinked_is_total",
+      "pass": true
+    },
+    {
+      "name": "mimic_ed_linked_203016",
+      "pass": true
+    },
+    {
+      "name": "mimic_ed_unlinked_majority",
+      "pass": true
+    },
+    {
+      "name": "mimic_ed_disposition_narrower_than_linkage",
+      "pass": true
+    },
+    {
+      "name": "mimic_ed_notes_hospitalizations_only",
+      "pass": true
+    },
+    {
+      "name": "tracks_1a_1b_recorded",
+      "pass": true
+    },
+    {
+      "name": "holdout_anchor_year_group",
+      "pass": true
+    },
+    {
+      "name": "ipw_total_two_strata",
+      "pass": true
+    },
+    {
+      "name": "ipw_total_beats_naive",
+      "pass": true
+    },
+    {
+      "name": "ipw_total_single_stratum",
+      "pass": true
+    },
+    {
+      "name": "ipw_y_exceeds_n",
+      "pass": true
+    },
+    {
+      "name": "ipw_n_zero",
+      "pass": true
+    },
+    {
+      "name": "deff_no_clustering",
+      "pass": true
+    },
+    {
+      "name": "deff_two_per_patient_rho_half",
+      "pass": true
+    },
+    {
+      "name": "deff_five_per_patient_rho_quarter",
+      "pass": true
+    },
+    {
+      "name": "effective_n_halved_at_deff_2",
+      "pass": true
+    },
+    {
+      "name": "deff_rho_out_of_range",
+      "pass": true
+    },
+    {
+      "name": "estimation_requires_ipw",
+      "pass": true
+    },
+    {
+      "name": "scoring_stage2_ipw_and_cluster_bootstrap",
+      "pass": true
+    },
+    {
+      "name": "icd9_fourteen_codes",
+      "pass": true
+    },
+    {
+      "name": "icd9_includes_995_0",
+      "pass": true
+    },
+    {
+      "name": "icd9_food_range_complete",
+      "pass": true
+    },
+    {
+      "name": "icd9_serum_codes",
+      "pass": true
+    },
+    {
+      "name": "icd10_four_codes",
+      "pass": true
+    },
+    {
+      "name": "icd_baseline_a_filter",
+      "pass": true
+    },
+    {
+      "name": "icd_baseline_in_spec",
+      "pass": true
+    },
+    {
+      "name": "pass_rule_paired_ci_above_zero",
+      "pass": true
+    },
+    {
+      "name": "pass_rule_no_unpaired_ci_bounds",
+      "pass": true
+    },
+    {
+      "name": "report_against_both_baselines",
+      "pass": true
+    },
+    {
+      "name": "adjudication_blinded_to_model_and_codes",
+      "pass": true
+    },
+    {
+      "name": "adjudication_tie_breaker",
+      "pass": true
+    },
+    {
+      "name": "kappa_threshold_060",
+      "pass": true
+    },
+    {
+      "name": "gwet_ac1_threshold_065",
+      "pass": true
+    },
+    {
+      "name": "falsifier_kappa_in_spec",
+      "pass": true
+    },
+    {
+      "name": "falsifier_gwet_in_spec",
+      "pass": true
+    },
+    {
+      "name": "falsifier_a_filtered_baseline_in_spec",
+      "pass": true
+    },
+    {
+      "name": "falsifier_no_better_than_chance_removed",
+      "pass": true
+    },
+    {
+      "name": "adjudication_in_spec",
+      "pass": true
+    },
+    {
+      "name": "gates_include_external_notes_and_tie_breaker",
+      "pass": true
+    },
+    {
+      "name": "stage2_sampling_unit_is_patient",
+      "pass": true
+    },
+    {
+      "name": "stage2_text_samples_patients",
+      "pass": true
+    },
+    {
+      "name": "stage2_text_no_encounter_sampling_unit",
+      "pass": true
+    },
+    {
+      "name": "stage2_patient_floor_ceiling",
+      "pass": true
+    },
+    {
+      "name": "stage2_minimums_counted_at_episode_level",
+      "pass": true
+    },
+    {
+      "name": "stage2_effective_n_under_clustering",
+      "pass": true
+    },
+    {
+      "name": "stage2_effective_n_never_below_clusters",
+      "pass": true
+    },
+    {
+      "name": "stage2_estimation_names_clustering",
+      "pass": true
+    },
+    {
+      "name": "pool_conditional_sensitivity_90pct",
+      "pass": true
+    },
+    {
+      "name": "pool_conditional_sensitivity_zero",
+      "pass": true
+    },
+    {
+      "name": "pool_conditional_sensitivity_empty_pool",
+      "pass": true
+    },
+    {
+      "name": "pool_conditional_sensitivity_tp_exceeds_cases",
+      "pass": true
+    },
+    {
+      "name": "residual_stratum_ipw_total_200",
+      "pass": true
+    },
+    {
+      "name": "overall_sensitivity_below_pool_conditional",
+      "pass": true
+    },
+    {
+      "name": "candidate_pool_preregistered",
+      "pass": true
+    },
+    {
+      "name": "candidate_pool_fixed_by_benchmark",
+      "pass": true
+    },
+    {
+      "name": "residual_stratum_defined_by_benchmark",
+      "pass": true
+    },
+    {
+      "name": "residual_stratum_mandatory_not_optional",
+      "pass": true
+    },
+    {
+      "name": "residual_stratum_patient_level",
+      "pass": true
+    },
+    {
+      "name": "residual_stratum_recorded",
+      "pass": true
+    },
+    {
+      "name": "residual_stratum_mandatory_in_stage2",
+      "pass": true
+    },
+    {
+      "name": "pool_conditional_in_spec",
+      "pass": true
+    },
+    {
+      "name": "ratio_not_evaluable_zero_recurrence",
+      "pass": true
+    },
+    {
+      "name": "ratio_not_evaluable_below_floor",
+      "pass": true
+    },
+    {
+      "name": "ratio_evaluable_at_floor",
+      "pass": true
+    },
+    {
+      "name": "ratio_evaluable_above_floor",
+      "pass": true
+    },
+    {
+      "name": "ratio_evaluable_negative_rejected",
+      "pass": true
+    },
+    {
+      "name": "ratio_relative_error_1_over_24",
+      "pass": true
+    },
+    {
+      "name": "ratio_relative_error_zero_when_ratios_match",
+      "pass": true
+    },
+    {
+      "name": "ratio_zero_recurrence_error_zero_but_not_evaluable",
+      "pass": true
+    },
+    {
+      "name": "ratio_zero_episodes_rejected",
+      "pass": true
+    },
+    {
+      "name": "ratio_patients_exceed_episodes",
+      "pass": true
+    },
+    {
+      "name": "ratio_rule_in_spec",
+      "pass": true
+    },
+    {
+      "name": "ratio_rule_in_pass_rule",
+      "pass": true
+    },
+    {
+      "name": "paired_difference_one_half",
+      "pass": true
+    },
+    {
+      "name": "paired_difference_equals_rate_difference",
+      "pass": true
+    },
+    {
+      "name": "paired_difference_zero_when_tied",
+      "pass": true
+    },
+    {
+      "name": "paired_difference_negative",
+      "pass": true
+    },
+    {
+      "name": "paired_difference_empty_rejected",
+      "pass": true
+    },
+    {
+      "name": "paired_difference_non_bool_rejected",
+      "pass": true
+    },
+    {
+      "name": "cluster_bootstrap_ci_contains_point",
+      "pass": true
+    },
+    {
+      "name": "cluster_bootstrap_ci_nondegenerate",
+      "pass": true
+    },
+    {
+      "name": "cluster_bootstrap_ci_deterministic",
+      "pass": true
+    },
+    {
+      "name": "cluster_bootstrap_ci_narrows_with_n",
+      "pass": true
+    },
+    {
+      "name": "cluster_bootstrap_empty_rejected",
+      "pass": true
+    },
+    {
+      "name": "paired_differences_in_spec",
+      "pass": true
+    },
+    {
+      "name": "icd9_pre_fy2012_999_4",
+      "pass": true
+    },
+    {
+      "name": "icd9_999_4_not_in_fy2012_list",
+      "pass": true
+    },
+    {
+      "name": "icd9_all_periods_fifteen_codes",
+      "pass": true
+    },
+    {
+      "name": "icd9_serum_codes_split_by_era",
+      "pass": true
+    },
+    {
+      "name": "icd10_stems_four_families",
+      "pass": true
+    },
+    {
+      "name": "icd10_stems_match_code_families",
+      "pass": true
+    },
+    {
+      "name": "icd10_stems_exact_patterns_not_xx",
+      "pass": true
+    },
+    {
+      "name": "icd10_stem_examples_well_formed",
+      "pass": true
+    },
+    {
+      "name": "icd10_seventh_characters_ads",
+      "pass": true
+    },
+    {
+      "name": "icd_baseline_includes_pre_fy2012_and_stems",
+      "pass": true
+    },
+    {
+      "name": "beats_baseline_names_999_4_and_stems",
+      "pass": true
+    },
+    {
+      "name": "rank2_falsifier_is_scientific",
+      "pass": true
+    },
+    {
+      "name": "rank2_falsifier_not_a_data_gap",
+      "pass": true
+    },
+    {
+      "name": "rank2_logistical_gate_is_data_gap_no_atih",
+      "pass": true
+    },
+    {
+      "name": "rank2_gate_not_in_falsifier",
+      "pass": true
+    },
+    {
+      "name": "rank2_gate_corrected_atih_facts",
+      "pass": true
+    },
+    {
+      "name": "rank2_falsifier_still_present",
+      "pass": true
+    },
+    {
+      "name": "anchor_year_group_is_patient_level",
+      "pass": true
+    },
+    {
+      "name": "holdout_is_patient_entry_cohort_split",
+      "pass": true
+    },
+    {
+      "name": "stage1_scoring_uses_silver_labels",
+      "pass": true
+    },
+    {
+      "name": "mimic_notes_silver_labels_recorded",
+      "pass": true
+    },
+    {
+      "name": "calibration_ppv_above_frontier_max",
+      "pass": true
+    },
+    {
+      "name": "calibration_sensitivity_inside_frontier_range",
+      "pass": true
+    },
+    {
+      "name": "calibration_no_model_reached_both",
+      "pass": true
+    },
+    {
+      "name": "calibration_ceiling_is_qualitative",
+      "pass": true
+    },
+    {
+      "name": "calibration_stretch_target_named",
+      "pass": true
+    },
+    {
+      "name": "stage1_versions_pinned",
+      "pass": true
+    },
+    {
+      "name": "holdout_trains_2008_2016",
+      "pass": true
+    },
+    {
+      "name": "unit_stratification_track_1a_only",
+      "pass": true
+    },
+    {
+      "name": "icd_transition_inside_training_window",
+      "pass": true
+    },
+    {
+      "name": "tiered_pass_rule_names_pass_and_stretch",
+      "pass": true
+    },
+    {
+      "name": "tiered_pass_beats_carrell",
+      "pass": true
+    },
+    {
+      "name": "tiered_pass_requires_paired_a_filtered_ci",
+      "pass": true
+    },
+    {
+      "name": "tiered_pass_no_unpaired_ci_bounds",
+      "pass": true
+    },
+    {
+      "name": "tiered_stretch_in_pass_rule",
+      "pass": true
+    },
+    {
+      "name": "tiered_pass_below_stretch",
+      "pass": true
+    },
+    {
+      "name": "tiered_stretch_above_frontier_max",
+      "pass": true
+    },
+    {
+      "name": "tiered_ratio_criterion_unchanged",
+      "pass": true
+    },
+    {
+      "name": "tiered_sample_size_computed_at_stretch",
+      "pass": true
+    },
+    {
+      "name": "scoring_unit_is_episode_level",
+      "pass": true
+    },
+    {
+      "name": "episode_level_in_estimation",
+      "pass": true
+    },
+    {
+      "name": "episode_level_in_scoring_stage2",
+      "pass": true
+    },
+    {
+      "name": "episode_level_in_stage2",
+      "pass": true
+    },
+    {
+      "name": "ratio_formula_explicit",
+      "pass": true
+    },
+    {
+      "name": "ratio_formula_matches_function",
+      "pass": true
+    },
+    {
+      "name": "hazlehurst_sensitivity_is_upper_bound",
+      "pass": true
+    },
+    {
+      "name": "hazlehurst_sensitivity_arithmetic",
+      "pass": true
+    },
+    {
+      "name": "paired_criterion_in_beats_a_filtered",
+      "pass": true
+    }
+  ]
+}
