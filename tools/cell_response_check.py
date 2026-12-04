@@ -97,6 +97,8 @@ def validate_stage2_payload(raw_text: str) -> list[str]:
     genes = obj.get("genes")
     if not isinstance(genes, list) or not genes or not all(isinstance(g, str) and g.strip() for g in genes):
         return ["stage2_expression_file must include a non-empty string list 'genes'"]
+    if len({gene.strip() for gene in genes}) != len(genes):
+        return ["stage2_expression_file 'genes' must contain unique labels"]
     n = len(genes)
     vector_keys = [k for k in ("predicted_expression", "lfc", "residual_delta", "baseline_expression") if k in obj]
     if not vector_keys:
