@@ -250,6 +250,24 @@ class Reproducibility(unittest.TestCase):
         self.assertTrue(r.ok, r.errors)
         self.assertFalse(r.summary["executed"])
 
+    def test_expected_runtime_is_finite_and_nonnegative(self) -> None:
+        src = SELF / "should_pass/repro_bio0001"
+        with tempfile.TemporaryDirectory() as directory:
+            bundle = pathlib.Path(directory) / "bundle"
+            shutil.copytree(src, bundle)
+            path = bundle / "repro.json"
+            manifest = json.loads(path.read_text())
+            cases = [(-0.1, False), (float("nan"), False), (float("inf"), False),
+                     (float("-inf"), False), (0, True), (0.1, True), (10**350, True)]
+            for minutes, accepted in cases:
+                with self.subTest(minutes=minutes):
+                    manifest["entrypoint"]["expected_runtime_minutes"] = minutes
+                    path.write_text(json.dumps(manifest))
+                    result = sci_check.check_file(path)
+                    self.assertEqual(result.ok, accepted, result.errors)
+                    if not accepted:
+                        self.assertIn("expected_runtime_minutes", "\n".join(result.errors))
+
     def test_bad_manifests(self) -> None:
         for d, needle in (("repro_checksum_mismatch", "SHA-256 mismatch"), ("repro_unpinned_requirements", "not pinned"),
                           ("repro_unpinned_requirements", "VCS"), ("repro_path_traversal", "inside the manifest folder"),
