@@ -265,7 +265,7 @@ def _load_statement_reviews(path: pathlib.Path | None = None) -> dict[str, list[
         return {}
     try:
         raw = json.loads(target.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return {}
     records = raw.get("reviews") if isinstance(raw, dict) else raw
     if not isinstance(records, list):
