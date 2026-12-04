@@ -1,0 +1,1423 @@
+{
+  "archival_replay": {
+    "definition": "Offline replay recomputes derived claims from the pinned shard, the vendored snapshot, and the archived source inputs in this script.",
+    "result": "PASS"
+  },
+  "audit_verdict": "SPEC UNDERSPECIFIED: the pinned catalog statement is generic boilerplate with no baseline, dataset, endpoint, or verifier; the declared verifier path has no tracked entry at the pinned commit; the source paper is a 2-patient case report, so no simulation can 'beat a public baseline' without inventing one. A solution claim here would be reward-hacking. Formalize as candidate specification HLTH-20575-B1 (see payload). Prospective registration, enrollment, results, and a clinical verdict are pending.",
+  "catalog": {
+    "cited_by_count_dated_metadata": 11,
+    "publication_year": 2020,
+    "sources": [
+      {
+        "label": "OpenAlex / DOI (2020, 11 citations)",
+        "url": "https://doi.org/10.18176/jiaci.0499"
+      }
+    ],
+    "statement": "Peer-reviewed open frontier (2020, 11 citations) in Medicine & Clinical Sciences \u203a Dermatology. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.",
+    "taxonomy": {
+      "domain": "Health Sciences",
+      "field": "Medicine & Clinical Sciences",
+      "scinet_subfield_id": "medicine-clinical-sciences__dermatology",
+      "subfield": "Dermatology"
+    },
+    "verification": {
+      "adapter": "docker_benchmark",
+      "compute_runs_on": "contributor_local",
+      "criteria": "Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.",
+      "tier": "tier2_simulation",
+      "verifier_repo": "verifiers/pending/hlth-20575"
+    }
+  },
+  "check_status": {
+    "fixture_tests": "PASS",
+    "live_sources": "UNAVAILABLE (not run in offline mode)",
+    "source_fields_F3_nct02118987": "PASS",
+    "structural_checks_F1_F2": "PASS"
+  },
+  "checks": {
+    "failures": [],
+    "warnings": []
+  },
+  "clinicaltrials_gov_nct02118987": {
+    "allocation": "NA",
+    "conditions": [
+      "Drug Allergy"
+    ],
+    "enrollment": 5,
+    "has_results": false,
+    "intervention_model": "SINGLE_GROUP",
+    "interventions": [
+      [
+        "Omalizumab",
+        "DRUG"
+      ]
+    ],
+    "masking": "NONE",
+    "phase": "PHASE1",
+    "primary_outcome": [
+      "Measure percentage of patients able to undergo reaction-free desensitizations."
+    ],
+    "provenance": {
+      "retrieved": "2026-11-30",
+      "source": "https://clinicaltrials.gov/api/v2/studies/NCT02118987"
+    },
+    "status": "COMPLETED",
+    "study_type": "INTERVENTIONAL"
+  },
+  "crossref": {
+    "author_count": 9,
+    "is_referenced_by_count": 9,
+    "journal": "Journal of Investigational Allergology and Clinical Immunology",
+    "pages": "298-300",
+    "provenance": {
+      "retrieved": "2026-11-30",
+      "source": "https://api.crossref.org/works/10.18176/jiaci.0499"
+    },
+    "published_date_parts": [
+      [
+        2020,
+        7,
+        28
+      ]
+    ],
+    "title": "Usefulness of Omalizumab in Rapid Drug Desensitization in Patients With Severe Anaphylaxis Induced by Carboplatin: Open Questions",
+    "type": "journal-article",
+    "volume": "30"
+  },
+  "fixture_tests": [
+    {
+      "got": {
+        "completed_full_dose": true,
+        "completed_without_moderate_or_severe": true,
+        "free_from_any_reaction": false
+      },
+      "pass": true,
+      "test": "scoring_patient2_cycle1",
+      "want": {
+        "completed_full_dose": true,
+        "completed_without_moderate_or_severe": true,
+        "free_from_any_reaction": false
+      }
+    },
+    {
+      "got": "inapplicable",
+      "pass": true,
+      "test": "source_patient2_b1_primary_score",
+      "want": "inapplicable"
+    },
+    {
+      "got": "inapplicable",
+      "pass": true,
+      "test": "source_patient1_b1_primary_score",
+      "want": "inapplicable"
+    },
+    {
+      "got": {
+        "completed_full_dose": true,
+        "completed_without_moderate_or_severe": true,
+        "free_from_any_reaction": true
+      },
+      "pass": true,
+      "test": "scoring_no_reaction",
+      "want": {
+        "completed_full_dose": true,
+        "completed_without_moderate_or_severe": true,
+        "free_from_any_reaction": true
+      }
+    },
+    {
+      "got": {
+        "completed_full_dose": true,
+        "completed_without_moderate_or_severe": false,
+        "free_from_any_reaction": false
+      },
+      "pass": true,
+      "test": "scoring_severe_reaction",
+      "want": {
+        "completed_full_dose": true,
+        "completed_without_moderate_or_severe": false,
+        "free_from_any_reaction": false
+      }
+    },
+    {
+      "got": {
+        "completed_full_dose": false,
+        "completed_without_moderate_or_severe": false,
+        "free_from_any_reaction": false
+      },
+      "pass": true,
+      "test": "scoring_aborted_infusion",
+      "want": {
+        "completed_full_dose": false,
+        "completed_without_moderate_or_severe": false,
+        "free_from_any_reaction": false
+      }
+    },
+    {
+      "got": {
+        "any_grade_reaction_free": "6/10",
+        "completed": "10/10"
+      },
+      "pass": true,
+      "test": "aggregate_cycles",
+      "want": {
+        "any_grade_reaction_free": "6/10",
+        "completed": "10/10"
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "supported",
+        "ci_points": [
+          1,
+          8
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_+1_to_+8",
+      "want": {
+        "any_benefit": "supported",
+        "ci_points": [
+          1,
+          8
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "supported",
+        "ci_points": [
+          26,
+          40
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "supported",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_+26_to_+40",
+      "want": {
+        "any_benefit": "supported",
+        "ci_points": [
+          26,
+          40
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "supported",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "supported",
+        "ci_points": [
+          10,
+          30
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_+10_to_+30",
+      "want": {
+        "any_benefit": "supported",
+        "ci_points": [
+          10,
+          30
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "ruled_out",
+        "ci_points": [
+          -5,
+          -1
+        ],
+        "direction": "harm",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_-5_to_-1",
+      "want": {
+        "any_benefit": "ruled_out",
+        "ci_points": [
+          -5,
+          -1
+        ],
+        "direction": "harm",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "unresolved",
+        "ci_points": [
+          -5,
+          5
+        ],
+        "direction": "uncertain",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_-5_to_+5",
+      "want": {
+        "any_benefit": "unresolved",
+        "ci_points": [
+          -5,
+          5
+        ],
+        "direction": "uncertain",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": 78.36,
+      "pass": true,
+      "test": "power_detection_rev7_size_30pct",
+      "want": 78.36
+    },
+    {
+      "got": 78.88,
+      "pass": true,
+      "test": "power_detection_rev7_size_50pct",
+      "want": 78.88
+    },
+    {
+      "got": 79.24,
+      "pass": true,
+      "test": "power_detection_rev7_size_60pct",
+      "want": 79.24
+    },
+    {
+      "got": 79.97,
+      "pass": true,
+      "test": "power_detection_rev7_size_70pct",
+      "want": 79.97
+    },
+    {
+      "got": 80.87,
+      "pass": true,
+      "test": "power_detection_59arm_50pct",
+      "want": 80.87
+    },
+    {
+      "got": 2.26,
+      "pass": true,
+      "test": "power_ci_success_59arm_50pct",
+      "want": 2.26
+    },
+    {
+      "got": 0.9575,
+      "pass": true,
+      "test": "power_treatment_rate_for_80pct_ci_success_59arm",
+      "want": 0.9575
+    },
+    {
+      "got": 2.22,
+      "pass": true,
+      "test": "power_ci_success_55arm_50pct_historical",
+      "want": 2.22
+    },
+    {
+      "got": 0.9648,
+      "pass": true,
+      "test": "power_treatment_rate_for_80pct_ci_success_55arm_historical",
+      "want": 0.9648
+    },
+    {
+      "got": true,
+      "pass": true,
+      "test": "power_detection_59arm_unrounded_ge_80",
+      "want": true
+    },
+    {
+      "got": true,
+      "pass": true,
+      "test": "power_detection_58arm_unrounded_lt_80",
+      "want": true
+    },
+    {
+      "got": 2.64,
+      "pass": true,
+      "test": "false_benefit_equal_risks_50pct_59arm",
+      "want": 2.64
+    },
+    {
+      "got": 0.0001,
+      "pass": true,
+      "test": "false_target_equal_risks_50pct_59arm",
+      "want": 0.0001
+    },
+    {
+      "got": 2.58,
+      "pass": true,
+      "test": "false_benefit_equal_risks_30pct_60arm",
+      "want": 2.58
+    },
+    {
+      "got": 38.08,
+      "pass": true,
+      "test": "power_detection_59arm_15pt",
+      "want": 38.08
+    },
+    {
+      "got": 19.66,
+      "pass": true,
+      "test": "power_detection_59arm_10pt",
+      "want": 19.66
+    },
+    {
+      "got": 167,
+      "pass": true,
+      "test": "power_smallest_n_15pt_167",
+      "want": 167
+    },
+    {
+      "got": 80.13,
+      "pass": true,
+      "test": "power_detection_167arm_15pt",
+      "want": 80.13
+    },
+    {
+      "got": true,
+      "pass": true,
+      "test": "power_detection_166arm_15pt_lt_80",
+      "want": true
+    },
+    {
+      "got": {
+        "any_benefit": "supported",
+        "ci_points": [
+          5,
+          30
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_+5_to_+30",
+      "want": {
+        "any_benefit": "supported",
+        "ci_points": [
+          5,
+          30
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "supported",
+        "ci_points": [
+          5,
+          25
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_+5_to_+25",
+      "want": {
+        "any_benefit": "supported",
+        "ci_points": [
+          5,
+          25
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "supported",
+        "ci_points": [
+          25,
+          35
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "supported",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_+25_to_+35",
+      "want": {
+        "any_benefit": "supported",
+        "ci_points": [
+          25,
+          35
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "supported",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "ruled_out",
+        "ci_points": [
+          -8,
+          -1
+        ],
+        "direction": "harm",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_-8_to_-1",
+      "want": {
+        "any_benefit": "ruled_out",
+        "ci_points": [
+          -8,
+          -1
+        ],
+        "direction": "harm",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "supported",
+        "ci_points": [
+          1,
+          30
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_+1_to_+30",
+      "want": {
+        "any_benefit": "supported",
+        "ci_points": [
+          1,
+          30
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "unresolved",
+        "ci_points": [
+          -8,
+          8
+        ],
+        "direction": "uncertain",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_-8_to_+8",
+      "want": {
+        "any_benefit": "unresolved",
+        "ci_points": [
+          -8,
+          8
+        ],
+        "direction": "uncertain",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "unresolved",
+        "ci_points": [
+          0,
+          25
+        ],
+        "direction": "uncertain",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_0_to_+25",
+      "want": {
+        "any_benefit": "unresolved",
+        "ci_points": [
+          0,
+          25
+        ],
+        "direction": "uncertain",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "supported",
+        "ci_points": [
+          24.6,
+          30
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_+24.6_to_+30",
+      "want": {
+        "any_benefit": "supported",
+        "ci_points": [
+          24.6,
+          30
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "supported",
+        "ci_points": [
+          24.999,
+          30
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_+24.999_to_+30",
+      "want": {
+        "any_benefit": "supported",
+        "ci_points": [
+          24.999,
+          30
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "supported",
+        "ci_points": [
+          20,
+          24.999
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_+20_to_+24.999",
+      "want": {
+        "any_benefit": "supported",
+        "ci_points": [
+          20,
+          24.999
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "unresolved",
+        "ci_points": [
+          -5,
+          0
+        ],
+        "direction": "uncertain",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_-5_to_0",
+      "want": {
+        "any_benefit": "unresolved",
+        "ci_points": [
+          -5,
+          0
+        ],
+        "direction": "uncertain",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "unresolved",
+        "ci_points": [
+          0,
+          0
+        ],
+        "direction": "uncertain",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_0_to_0",
+      "want": {
+        "any_benefit": "unresolved",
+        "ci_points": [
+          0,
+          0
+        ],
+        "direction": "uncertain",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "supported",
+        "ci_points": [
+          25,
+          25
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "supported",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_+25_to_+25",
+      "want": {
+        "any_benefit": "supported",
+        "ci_points": [
+          25,
+          25
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "supported",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": {
+        "any_benefit": "ruled_out",
+        "ci_points": [
+          -10,
+          -5
+        ],
+        "direction": "harm",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "decision_ci_-10_to_-5",
+      "want": {
+        "any_benefit": "ruled_out",
+        "ci_points": [
+          -10,
+          -5
+        ],
+        "direction": "harm",
+        "meaningful_benefit": "ruled_out",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": "ValueError raised",
+      "pass": true,
+      "test": "decision_ci_reversed_bounds_raise",
+      "want": "ValueError raised"
+    },
+    {
+      "got": "ValueError raised",
+      "pass": true,
+      "test": "decision_ci_nan_raises",
+      "want": "ValueError raised"
+    },
+    {
+      "got": "ValueError raised",
+      "pass": true,
+      "test": "decision_ci_inf_raises",
+      "want": "ValueError raised"
+    },
+    {
+      "got": "failure",
+      "pass": true,
+      "test": "endpoint_cancelled_for_progression",
+      "want": "failure"
+    },
+    {
+      "got": "success",
+      "pass": true,
+      "test": "endpoint_full_dose_no_breakthrough_complete_followup",
+      "want": "success"
+    },
+    {
+      "got": "failure",
+      "pass": true,
+      "test": "endpoint_full_dose_breakthrough_incomplete_followup",
+      "want": "failure"
+    },
+    {
+      "got": "missing",
+      "pass": true,
+      "test": "endpoint_full_dose_mild_incomplete_followup",
+      "want": "missing"
+    },
+    {
+      "got": "failure",
+      "pass": true,
+      "test": "endpoint_partial_dose",
+      "want": "failure"
+    },
+    {
+      "got": "failure",
+      "pass": true,
+      "test": "endpoint_died_before_rdd",
+      "want": "failure"
+    },
+    {
+      "got": "failure",
+      "pass": true,
+      "test": "endpoint_died_during_rdd",
+      "want": "failure"
+    },
+    {
+      "got": "failure",
+      "pass": true,
+      "test": "endpoint_died_after_full_delivery_before_window_end",
+      "want": "failure"
+    },
+    {
+      "got": "missing",
+      "pass": true,
+      "test": "endpoint_unknown_dose_complete_followup",
+      "want": "missing"
+    },
+    {
+      "got": "missing",
+      "pass": true,
+      "test": "endpoint_unknown_followup",
+      "want": "missing"
+    },
+    {
+      "got": "failure",
+      "pass": true,
+      "test": "endpoint_unknown_dose_with_known_breakthrough",
+      "want": "failure"
+    },
+    {
+      "got": {
+        "full_endpoint": "failure",
+        "observed_infusion": null
+      },
+      "pass": true,
+      "test": "separate_fields_cancelled_infusion",
+      "want": {
+        "full_endpoint": "failure",
+        "observed_infusion": null
+      }
+    },
+    {
+      "got": {
+        "full_endpoint": "failure",
+        "observed_infusion": {
+          "completed_full_dose": true,
+          "completed_without_moderate_or_severe": false,
+          "free_from_any_reaction": false,
+          "observation_window": "documented infusion"
+        }
+      },
+      "pass": true,
+      "test": "separate_fields_severe_incomplete_followup",
+      "want": {
+        "full_endpoint": "failure",
+        "observed_infusion": {
+          "completed_full_dose": true,
+          "completed_without_moderate_or_severe": false,
+          "free_from_any_reaction": false,
+          "observation_window": "documented infusion"
+        }
+      }
+    },
+    {
+      "got": {
+        "full_endpoint": "missing",
+        "observed_infusion": {
+          "completed_full_dose": true,
+          "completed_without_moderate_or_severe": true,
+          "free_from_any_reaction": false,
+          "observation_window": "documented infusion"
+        }
+      },
+      "pass": true,
+      "test": "separate_fields_mild_incomplete_followup",
+      "want": {
+        "full_endpoint": "missing",
+        "observed_infusion": {
+          "completed_full_dose": true,
+          "completed_without_moderate_or_severe": true,
+          "free_from_any_reaction": false,
+          "observation_window": "documented infusion"
+        }
+      }
+    },
+    {
+      "got": "success",
+      "pass": true,
+      "test": "endpoint_synthetic_eligible_mild_complete",
+      "want": "success"
+    },
+    {
+      "got": false,
+      "pass": true,
+      "test": "endpoint_synthetic_eligible_mild_complete_reaction_free",
+      "want": false
+    },
+    {
+      "got": "failure",
+      "pass": true,
+      "test": "endpoint_grade2_onset_at_exactly_24h",
+      "want": "failure"
+    },
+    {
+      "got": "success",
+      "pass": true,
+      "test": "endpoint_reaction_onset_just_beyond_24h",
+      "want": "success"
+    },
+    {
+      "got": "failure",
+      "pass": true,
+      "test": "endpoint_onset_23h55_progresses_after_24h",
+      "want": "failure"
+    },
+    {
+      "got": "missing",
+      "pass": true,
+      "test": "endpoint_unknown_vital_status",
+      "want": "missing"
+    },
+    {
+      "got": "missing",
+      "pass": true,
+      "test": "endpoint_unknown_cancellation",
+      "want": "missing"
+    },
+    {
+      "got": false,
+      "pass": true,
+      "test": "qualifying_reaction_no_reaction_no_onset",
+      "want": false
+    },
+    {
+      "got": null,
+      "pass": true,
+      "test": "qualifying_reaction_unknown_grade",
+      "want": null
+    },
+    {
+      "got": "ValueError raised",
+      "pass": true,
+      "test": "qualifying_reaction_nan_onset_raise",
+      "want": "ValueError raised"
+    },
+    {
+      "got": "failure",
+      "pass": true,
+      "test": "endpoint_cancelled_then_later_rdd_completed",
+      "want": "failure"
+    },
+    {
+      "got": true,
+      "pass": true,
+      "test": "b1_eligible_prior_failed_rdd",
+      "want": true
+    },
+    {
+      "got": true,
+      "pass": true,
+      "test": "b1_eligible_severe_breakthrough_only",
+      "want": true
+    },
+    {
+      "got": false,
+      "pass": true,
+      "test": "b1_eligible_first_rdd_after_anaphylaxis",
+      "want": false
+    },
+    {
+      "got": 60,
+      "pass": true,
+      "test": "sample_size_placebo_30pct",
+      "want": 60
+    },
+    {
+      "got": 59,
+      "pass": true,
+      "test": "sample_size_placebo_50pct",
+      "want": 59
+    },
+    {
+      "got": 48,
+      "pass": true,
+      "test": "sample_size_placebo_60pct",
+      "want": 48
+    },
+    {
+      "got": 34,
+      "pass": true,
+      "test": "sample_size_placebo_70pct",
+      "want": 34
+    },
+    {
+      "got": true,
+      "pass": true,
+      "test": "parameter_space_boundary_75pct",
+      "want": true
+    },
+    {
+      "got": false,
+      "pass": true,
+      "test": "parameter_space_boundary_76pct",
+      "want": false
+    },
+    {
+      "got": true,
+      "pass": true,
+      "test": "sample_size_placebo_80pct_raises",
+      "want": true
+    },
+    {
+      "got": {
+        "classification": "mechanistic_evidence",
+        "clinical_endpoint": "unavailable (missing, not zero)",
+        "eligible_randomized_patients": 0,
+        "roles": {
+          "comparator": "omalizumab",
+          "intervention": "experimental antibody disruptor designs",
+          "measurement": "IgE displacement (assay)"
+        },
+        "sufficient_to_score_b1": false
+      },
+      "pass": true,
+      "test": "negative_control_erives_classification",
+      "want": {
+        "classification": "mechanistic_evidence",
+        "clinical_endpoint": "unavailable (missing, not zero)",
+        "eligible_randomized_patients": 0,
+        "roles": {
+          "comparator": "omalizumab",
+          "intervention": "experimental antibody disruptor designs",
+          "measurement": "IgE displacement (assay)"
+        },
+        "sufficient_to_score_b1": false
+      }
+    },
+    {
+      "got": {
+        "clinical_credit": false,
+        "roles_match_b1": false
+      },
+      "pass": true,
+      "test": "comparator_role_erives_vs_b1",
+      "want": {
+        "clinical_credit": false,
+        "roles_match_b1": false
+      }
+    },
+    {
+      "got": "mechanistic_evidence",
+      "pass": true,
+      "test": "negative_control_intervention_role_still_mechanistic",
+      "want": "mechanistic_evidence"
+    },
+    {
+      "got": "complete_data",
+      "pass": true,
+      "test": "e2e_complete_unequal_denominators_status",
+      "want": "complete_data"
+    },
+    {
+      "got": [
+        6.23,
+        39.24
+      ],
+      "pass": true,
+      "test": "e2e_complete_unequal_denominators_interval",
+      "want": [
+        6.23,
+        39.24
+      ]
+    },
+    {
+      "got": {
+        "any_benefit": "supported",
+        "ci_points": [
+          6.225192972202712,
+          39.2361249236198
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      },
+      "pass": true,
+      "test": "e2e_complete_unequal_denominators_decision",
+      "want": {
+        "any_benefit": "supported",
+        "ci_points": [
+          6.225192972202712,
+          39.2361249236198
+        ],
+        "direction": "benefit",
+        "meaningful_benefit": "unresolved",
+        "meaningful_target_points": 25
+      }
+    },
+    {
+      "got": [
+        6.225192972202712,
+        39.2361249236198
+      ],
+      "pass": true,
+      "test": "e2e_unit_conversion_points_match_fractions",
+      "want": [
+        6.225192972202712,
+        39.2361249236198
+      ]
+    },
+    {
+      "got": [
+        "complete_data",
+        [
+          6.23,
+          39.24
+        ],
+        "benefit"
+      ],
+      "pass": true,
+      "test": "e2e_raw_patient_scoring_to_decision",
+      "want": [
+        "complete_data",
+        [
+          6.23,
+          39.24
+        ],
+        "benefit"
+      ]
+    },
+    {
+      "got": "ValueError raised",
+      "pass": true,
+      "test": "e2e_missing_patient_id_raise",
+      "want": "ValueError raised"
+    },
+    {
+      "got": [
+        -6.31,
+        6.11
+      ],
+      "pass": true,
+      "test": "e2e_zero_successes_interval",
+      "want": [
+        -6.31,
+        6.11
+      ]
+    },
+    {
+      "got": "uncertain",
+      "pass": true,
+      "test": "e2e_zero_successes_decision",
+      "want": "uncertain"
+    },
+    {
+      "got": [
+        -6.11,
+        6.31
+      ],
+      "pass": true,
+      "test": "e2e_all_successes_interval",
+      "want": [
+        -6.11,
+        6.31
+      ]
+    },
+    {
+      "got": [
+        -40.78,
+        -8.06
+      ],
+      "pass": true,
+      "test": "e2e_arm_reversal_interval",
+      "want": [
+        -40.78,
+        -8.06
+      ]
+    },
+    {
+      "got": "harm",
+      "pass": true,
+      "test": "e2e_arm_reversal_decision",
+      "want": "harm"
+    },
+    {
+      "got": "ruled_out",
+      "pass": true,
+      "test": "e2e_arm_reversal_target",
+      "want": "ruled_out"
+    },
+    {
+      "got": "ValueError raised",
+      "pass": true,
+      "test": "e2e_duplicate_patient_id_raise",
+      "want": "ValueError raised"
+    },
+    {
+      "got": "no_usable_observations",
+      "pass": true,
+      "test": "e2e_no_usable_observations_status",
+      "want": "no_usable_observations"
+    },
+    {
+      "got": null,
+      "pass": true,
+      "test": "e2e_no_usable_observations_interval",
+      "want": null
+    },
+    {
+      "got": "incomplete_ascertainment",
+      "pass": true,
+      "test": "e2e_missing_data_status",
+      "want": "incomplete_ascertainment"
+    },
+    {
+      "got": null,
+      "pass": true,
+      "test": "e2e_missing_data_interval",
+      "want": null
+    },
+    {
+      "got": [
+        11.66,
+        39.19
+      ],
+      "pass": true,
+      "test": "e2e_missing_data_bounds",
+      "want": [
+        11.66,
+        39.19
+      ]
+    },
+    {
+      "got": {
+        "control": {
+          "failure": 25,
+          "missing": 7,
+          "success": 25
+        },
+        "treatment": {
+          "failure": 10,
+          "missing": 9,
+          "success": 40
+        }
+      },
+      "pass": true,
+      "test": "e2e_missing_data_observed",
+      "want": {
+        "control": {
+          "failure": 25,
+          "missing": 7,
+          "success": 25
+        },
+        "treatment": {
+          "failure": 10,
+          "missing": 9,
+          "success": 40
+        }
+      }
+    },
+    {
+      "got": [
+        11.66,
+        39.19
+      ],
+      "pass": true,
+      "test": "best_worst_bounds_example",
+      "want": [
+        11.66,
+        39.19
+      ]
+    },
+    {
+      "got": "ValueError raised",
+      "pass": true,
+      "test": "best_worst_bounds_empty_arm_raise",
+      "want": "ValueError raised"
+    },
+    {
+      "got": "TypeError raised",
+      "pass": true,
+      "test": "newcombe_fractional_counts_rejected",
+      "want": "TypeError raised"
+    },
+    {
+      "got": "TypeError raised",
+      "pass": true,
+      "test": "newcombe_bool_counts_rejected",
+      "want": "TypeError raised"
+    },
+    {
+      "got": "35849782",
+      "pass": true,
+      "test": "stein_pmid",
+      "want": "35849782"
+    },
+    {
+      "got": "10.46883/2022.25920965",
+      "pass": true,
+      "test": "stein_doi",
+      "want": "10.46883/2022.25920965"
+    },
+    {
+      "got": "NCT02266355",
+      "pass": true,
+      "test": "stein_nct",
+      "want": "NCT02266355"
+    },
+    {
+      "got": true,
+      "pass": true,
+      "test": "stein_enrolled_lt_planned",
+      "want": true
+    },
+    {
+      "got": "NA",
+      "pass": true,
+      "test": "stein_single_arm",
+      "want": "NA"
+    },
+    {
+      "got": "oxaliplatin",
+      "pass": true,
+      "test": "stein_not_carboplatin",
+      "want": "oxaliplatin"
+    },
+    {
+      "got": "1/2",
+      "pass": true,
+      "test": "stein_grade_not_b1",
+      "want": "1/2"
+    },
+    {
+      "got": false,
+      "pass": true,
+      "test": "stein_not_randomized_trial",
+      "want": false
+    },
+    {
+      "got": true,
+      "pass": true,
+      "test": "stein_in_prospective_pilot_count",
+      "want": true
+    },
+    {
+      "got": false,
+      "pass": true,
+      "test": "stein_not_b1_eligible",
+      "want": false
+    },
+    {
+      "got": {
+        "copies_identical": true,
+        "found": true,
+        "names_hong": true,
+        "names_stein": true,
+        "no_only_prospective_trial": true,
+        "under_limit": true
+      },
+      "pass": true,
+      "test": "loophole_prospective_wording",
+      "want": {
+        "copies_identical": true,
+        "found": true,
+        "names_hong": true,
+        "names_stein": true,
+        "no_only_prospective_trial": true,
+        "under_limit": true
+      }
+    }
+  ],
+  "human_reading_required": [
+    "Source-paper facts (regimen, intradermal-test concentrations, case narratives, B2 histories) \u2014 read from the full text, not machine-checked",
+    "Taxonomy judgment (allergy/immunology indexing recommendation vs the catalog's Dermatology label)",
+    "Literature-search screening and record-level exclusion reasons",
+    "Prieto-Garc\u00eda et al. 2023 cases 4 and 8 (narratives and main table)",
+    "Erives et al. preprint figures (assay counts)",
+    "Hong conference abstract citation (Hong DI, J Allergy Clin Immunol. 2018;141:AB410, DOI 10.1016/j.jaci.2017.12.968)",
+    "B1 candidate-specification design decisions (eligibility, regimen, estimand, missing-data estimator) \u2014 reviewer judgments, not findings"
+  ],
+  "independent_upstream_reproduction": {
+    "definition": "Re-running the live sources and the repository tree independently of this snapshot.",
+    "result": "not run (run --live --repo-root .) \u2014 archival replay and independent upstream reproduction are reported separately"
+  },
+  "live_refresh": {
+    "drift": [],
+    "note": "offline replay; run --live to refresh"
+  },
+  "mode": "offline",
+  "openalex": {
+    "cited_by_count": 11,
+    "primary_topic": "Drug-Induced Adverse Reactions",
+    "provenance": {
+      "retrieved": "2026-11-30",
+      "source": "https://api.openalex.org/works/https://doi.org/10.18176/jiaci.0499"
+    },
+    "type": "article"
+  },
+  "pinned_catalog_commit": "b85742e2961a36d117d7f582c92b353e4e8127ad",
+  "problem_id": "HLTH-20575",
+  "script_revision": 17,
+  "snapshot_date": "2026-11-30",
+  "source_paper_facts_manual": {
+    "aggregate_cycles": {
+      "any_grade_reaction_free": "6/10",
+      "completed": "10/10"
+    },
+    "b2_history": "Both patients and their oncologists initially declined the proposed RDD owing to the severity of the preceding reactions; omalizumab was added before the first reported carboplatin RDD. Neither history documents a prior qualifying RDD.",
+    "citation": "S\u00e1nchez-Morillas L et al. J Investig Allergol Clin Immunol. 2020;30:298-300. DOI 10.18176/jiaci.0499. Table p. 299.",
+    "counterfactual": "Unknown: the authors state they cannot tell whether either patient would have tolerated RDD without omalizumab",
+    "desensitisations": [
+      6,
+      4
+    ],
+    "design": "case report / letter (n=2), no control arm, no randomisation",
+    "dose_comparison": "No controlled comparison of doses. The authors made an informal comparison across heterogeneous cases and speculated that 300 mg might be more effective; that is their interpretation, not what their design supports.",
+    "intradermal_tests": "Patient 1 positive at 10 mg/mL. Patient 2 tested using the described procedure; the narrative reports her test positive without specifying the positive concentration. Positive tests as reported; B1 must independently define acceptable historical test methods, concentrations, controls, timing, and positivity criteria.",
+    "patients": 2,
+    "regimen_administered": "300 mg single first dose, then 150 mg 7 days later and every 14 days; first RDD 24 hours after the second dose",
+    "regimen_proposed_b1": "300 mg subcutaneously at 14 and 7 days before the first scheduled RDD after randomization, plus 300 mg 1 day before cycle 1 (three administrations, 900 mg cumulative, before the primary RDD), then 300 mg 1 day before each subsequent cycle. Candidate regimen; requires clinical justification and ethics review.",
+    "regimen_suggested_by_authors": "300 mg every 2 weeks",
+    "tolerance_table": [
+      "No reaction",
+      "Mild reaction"
+    ]
+  },
+  "verifier_path": {
+    "check": "inspects tracked entries at the pinned commit (git ls-tree lists files and tree entries); a failed lookup exits 2 UNAVAILABLE and records no verdict; a successful lookup with no entry records absence AT THE DECLARED PATH, not absence of any verifier anywhere; an unrelated file at the path proves tracked content, not a usable verifier",
+    "declared": "verifiers/pending/hlth-20575",
+    "exists_at_pinned_commit": false
+  }
+}
