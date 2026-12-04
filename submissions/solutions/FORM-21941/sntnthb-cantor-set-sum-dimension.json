@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21941",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Section 4.2, Question 4 of Justin Jacob's survey Subsums of Null Sequences: A Survey and Open Questions (arXiv:2012.00813, source/main.tex line 225) on whether the Hausdorff dimension of the infinite sum S = { sum_j x_j : x_j in K_j } of middle alpha_i Cantor sets K_i in [0, lambda_i] with alpha_i -> 0 and lambda_i -> 0 equals sum_i dim_H(K_i) generically, and characterizes when equality holds. Under the removed-middle-fraction convention (contraction (1 - alpha_i)/2 -> 1/2), every null sequence yields dim_H(K_i) -> 1 and divergent dimension series, so equality holds in zero cases (removed_fraction_always_diverges). Under the contraction-ratio convention (dim_H(K_i) = log 2 / log(1/alpha_i), Eq. (3)), we establish: (1) comeager divergence of sum_i dim_H(K_i) in c_0 restricted to (0, 1/2)^Nat (comeager_divergence_in_c0); (2) strict counterexamples to equality in both directions even when sum_i dim_H(K_i) < 1, via a dimension-jump binary subsum construction giving dim_H(S) = 1 > 1/2 (dimension_jump_counterexample) and a dimension-drop construction with two resonant middle-1/9 Cantor sets plus a super-exponential tail giving dim_H(S) <= 17/32 < 6/10 + 1/32 < sum_i dim_H(K_i) (dimension_drop_counterexample); and (3) a super-exponential scale-decay upper bound dim_H(S) <= sum_i dim_H(K_i) (upper_bound_superexp) together with an explicit 2-adic disjoint-digit equality family (explicit_equality_family) realizing dim_H(S) = sum_k dim_H(K_k) = D for every value D in (0, 1] (every_dim_realizable_equality). Section 4.1 (compact-set achievement sets) is excluded. Formalized in 9,279 lines of standalone Init-only Lean 4.36.0 using standard axioms [propext, Classical.choice, Quot.sound] and cross-checked in Python.",
+  "date": "2026-12-04",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Resolves Section 4.2 Question 4 of arXiv:2012.00813 in Lean 4 under both middle-alpha conventions: comeager divergence in c_0, subcritical jump/drop counterexamples, and a 2-adic equality family realizing all D in (0, 1]."
+  },
+  "impact": {
+    "what": "Disproves generic additivity of Hausdorff dimension for sums of null-sequence Cantor sets under both conventions, gives subcritical jump/drop counterexamples, and constructs a 2-adic disjoint-digit equality family realizing every value in (0, 1].",
+    "why_it_matters": "Resolves Section 4.2, Question 4 of Jacob's survey on subsums of null sequences in Init-only Lean 4.36.0 with Cauchy reals, Hausdorff outer measure zero covers, Konig compactness, and 2-adic disjointness.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 9,279-line standalone Init-only Lean 4.36.0 formalization of Cauchy reals, Hausdorff dimension, comeagerness in c_0, jump/drop counterexamples, and the 2-adic equality family for all D in (0, 1].",
+    "if_scaled": "Replacing super-exponential decay and 2-adic disjointness with Fourier decay or overlap hypotheses could broaden the equality class beyond strongly separated binary supports.",
+    "limits": "Covers Section 4.2, Question 4 of arXiv:2012.00813 only; Section 4.1 Questions 1-3 are excluded. Gives a sufficient equality family realizing all values in (0, 1]."
+  },
+  "proof_file": "artifacts/sntnthb-cantor-set-sum-dimension/CantorSetSumDimension.lean",
+  "artifact_file": "artifacts/sntnthb-cantor-set-sum-dimension/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2012.00813",
+    "https://github.com/sntntHb/cantor-set-sum-dimension-lean4"
+  ],
+  "payload": {
+    "problem_id": "FORM-21941",
+    "subproblem": "Section 4.2, Question 4 of arXiv:2012.00813 (Hausdorff dimension of infinite sums of null-sequence Cantor sets; excludes Section 4.1)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "CantorSetSumDimension.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "unit_interval_dimH_eq_one",
+        "cantor_set_dimH",
+        "removed_fraction_always_diverges",
+        "comeager_divergence_in_c0",
+        "dimension_jump_counterexample",
+        "upper_bound_superexp",
+        "dimension_drop_counterexample",
+        "explicit_equality_family",
+        "every_dim_realizable_equality"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-cantor-set-sum-dimension/verify_all.py"
+  }
+}
