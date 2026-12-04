@@ -160,6 +160,25 @@ class CellResponsePredictionTests(unittest.TestCase):
         self.assertTrue(res.ok, res.errors)
         self.assertTrue(any("computational prediction, not a lab result" in h.lower() for h in res.human_review))
 
+    def test_rejects_invalid_utf8_stage2_even_with_matching_checksum(self) -> None:
+        sub_path, entry = self._write_fixture(
+            "invalid-stage2-utf8",
+            stage2_obj={"genes": ["GENE1"], "lfc": [1.0]},
+        )
+        outputs = entry["cell_response_prediction"]["outputs"]
+        payload = b'{"genes":["GENE\xff"],"lfc":[1.0]}\n'
+        (sub_path.parent / outputs["stage2_expression_file"]).write_bytes(payload)
+        outputs["stage2_expression_sha256"] = _sha(payload)
+        sub_path.write_text(json.dumps(entry), encoding="utf-8")
+
+        result = sl.check_submission(sub_path, lambda _pid: None)
+
+        self.assertFalse(result.ok)
+        self.assertTrue(
+            any("stage2_expression_file" in error and "UTF-8" in error for error in result.errors),
+            result.errors,
+        )
+
     def test_rejects_mutable_revision_missing_seed_missing_smiles_bad_hash_and_prose(self) -> None:
         # 1. Mutable revision ("main")
         p1, _ = self._write_fixture("bad-rev", override_crp={"revision": "main"})
