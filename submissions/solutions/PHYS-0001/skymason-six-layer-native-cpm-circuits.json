@@ -6,13 +6,13 @@
   "models_or_engines": [
     "Codex"
   ],
-  "summary": "Verified six-CNOT-layer ideal syndrome extraction for the published [[348,58,11]] and [[372,62,11]] native weight-six controls.",
+  "summary": "Two finite native weight-six CPM memories show lower four-round block failure with six-layer extraction in a controlled noise pilot.",
   "date": "2026-12-04",
   "agent": "Codex",
   "proof_file": "artifacts/skymason-six-layer-native-cpm-circuits/receipt.json",
   "reduction": {
     "target": "Establish a concrete collision-free ideal extraction schedule for two finite rate-one-sixth weight-six CSS memory benchmarks.",
-    "argument": "A six-layer cyclic timetable with one check ancilla and one CNOT per incidence is supplied for each pinned public matrix. Every physical layer is collision-free. Backward Pauli propagation independently recovers all advertised ideal data checks with no cross ancilla support. A check of weight six is a six-layer lower bound in this specific protocol. The result provides an ideal input schedule for circuit testing, without claims of fault distance or threshold."
+    "argument": "A six-layer cyclic timetable with one check ancilla and one CNOT per incidence is supplied for each pinned public matrix. Every physical layer is collision-free. Backward Pauli propagation independently recovers all advertised ideal data checks with no cross ancilla support. A check of weight six is a six-layer lower bound in this specific protocol. The result provides an ideal input schedule for circuit testing, without claims of fault distance or threshold. Eight initial ideal/noisy detector models were independently validated; a padded variant preserves the six-layer ordering while adding six global idle ticks. At p=0.005, four rounds, with BP+OSD-0, the six-layer, serialized and idle-padded circuits recorded 258, 520 and 530 block failures respectively in 3072 shots each across both codes and bases. These are two independent finite batches, not threshold evidence."
   },
   "references": [
     "https://github.com/unitaryfoundation/qldpc-challenge/tree/abdcb573b80becc6fbd62f69ed2d122a153df678/codes",
@@ -29,11 +29,11 @@
     "claim_delta": "The pinned records have no circuit entry, and this supplies independently checked bare extraction layer arrays for those two matrices. No priority or improved threshold is claimed."
   },
   "impact": {
-    "what": "Both finite controls have verified ideal check extraction in six CNOT layers.",
+    "what": "A finite comparison measured about half as many failures with six layers as with serialization and time padding.",
     "why_it_matters": "The explicit schedules give a baseline for testing whether errors spreading during check measurements limit these codes.",
-    "honest_size": "ant",
-    "honest_size_reason": "Two fixed code instances and ideal measurement checks only.",
+    "honest_size": "brick",
+    "honest_size_reason": "Two codes in both bases, explicit extra-idle control and independent finite batches.",
     "if_scaled": "If such calendars persist across other useful code sizes, they could make comparable circuit-noise evaluations easier.",
-    "limits": "No circuit distance, noise benchmark, hardware claim, or threshold."
+    "limits": "Four rounds on two fixed codes with one decoder. No exact circuit distance, hardware result, scaling law, or threshold."
   }
 }
