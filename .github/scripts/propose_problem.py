@@ -143,7 +143,8 @@ DUPLICATE_MIN_SHARED = 3
 
 DOI_RE = re.compile(r"\b10\.\d{4,9}/[-._;()/:A-Z0-9]+", re.I)
 ARXIV_RE = re.compile(
-    r"(?:arxiv\.org/(?:abs|pdf)/|arxiv\s*:?\s*)([a-z\-]+(?:\.[A-Z]{2})?/\d{7}|\d{4}\.\d{4,5})(?:v\d+)?",
+    r"(?:arxiv\.org/(?:abs|pdf)/|arxiv\s*:?\s*)"
+    r"((?:[a-z\-]+(?:\.[A-Z]{2})?/\d{7}|\d{4}\.\d{4,5})(?:v\d+)?)",
     re.I,
 )
 URL_RE = re.compile(r"https?://[^\s\]>)\"']+", re.I)
