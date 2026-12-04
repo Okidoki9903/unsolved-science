@@ -68,6 +68,14 @@ class LiveCounterTests(unittest.TestCase):
         self.assertNotIn("contents: write", wf)
         self.assertIn("< 100", wf)
 
+    def test_only_deploy_workflow_schedules_site_rebuilds(self) -> None:
+        workflows = ROOT / ".github" / "workflows"
+        deploy = (workflows / "deploy.yml").read_text(encoding="utf-8")
+        counter = (workflows / "live-counter.yml").read_text(encoding="utf-8")
+        self.assertRegex(deploy, r"(?m)^  schedule:")
+        self.assertRegex(counter, r"(?m)^  workflow_dispatch:")
+        self.assertNotRegex(counter, r"(?m)^  schedule:")
+
     def test_deploy_workflow_generates_live_json_before_cloudflare_deploy(self) -> None:
         wf = (ROOT / ".github" / "workflows" / "deploy.yml").read_text(encoding="utf-8")
         gen_idx = wf.find("python scripts/update_live_counter.py --out web/data/live.json")
