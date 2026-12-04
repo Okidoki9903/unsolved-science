@@ -891,7 +891,7 @@ def main(argv: list[str] | None = None) -> int:
         paths += all_files()
     paths = sorted(set(paths))
     if not paths:
-        print("No chemistry / biology artifacts to check.")
+        print("[]" if a.json else "No chemistry / biology artifacts to check.")
         return 0
     try:
         results = [check_file(p, a.allow_salts, a.allow_gaps) for p in paths]
@@ -905,7 +905,8 @@ def main(argv: list[str] | None = None) -> int:
             print_result(r, a.expect_fail)
     if a.expect_fail:
         ok = all(not r.ok for r in results)
-        print(f"\nSelf-test: {sum(not r.ok for r in results)}/{len(results)} bad files rejected.")
+        if not a.json:
+            print(f"\nSelf-test: {sum(not r.ok for r in results)}/{len(results)} bad files rejected.")
         return 0 if ok else 1
     n_ok = sum(r.ok for r in results)
     if not a.json:
