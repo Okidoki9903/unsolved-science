@@ -2,6 +2,7 @@
 """Artifact path hygiene: root artifacts/ (and nearby mistakes) must be rejected with a git mv hint."""
 from __future__ import annotations
 
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -123,6 +124,20 @@ class LayoutResultTests(unittest.TestCase):
             found,
             ["artifacts/my-script.py", "submissions/solutions/CS-0001/loose.py"],
         )
+
+
+class SubmissionDiffTests(unittest.TestCase):
+    def test_missing_base_reports_git_error_without_traceback(self) -> None:
+        base = "refs/heads/missing-submission-test-base"
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "verify_submissions.py"), "--base", base],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(f"Could not diff submissions against {base!r}", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
 
 
 class WorkingTreeScanTests(unittest.TestCase):

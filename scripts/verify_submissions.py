@@ -239,7 +239,12 @@ def main() -> int:
         layout_paths = [sl.rel(p) if p.exists() else pathlib.Path(f).as_posix()
                         for p, f in zip(targets, args.files)]
     elif args.base:
-        changed = changed_files(args.base)
+        try:
+            changed = changed_files(args.base)
+        except subprocess.CalledProcessError as exc:
+            detail = exc.stderr.strip() or f"git diff exited with status {exc.returncode}"
+            print(f"[FAIL] Could not diff submissions against {args.base!r}: {detail}", file=sys.stderr)
+            return 1
         infra = sorted(f for f in changed if f.startswith(INFRA_PREFIXES))
         if infra:
             notes.append("PR modifies verification infrastructure (maintainer must review): " + ", ".join(infra))
