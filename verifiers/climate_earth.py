@@ -53,9 +53,24 @@ class ClimateEarthVerifier(DomainVerifier):
             return VerificationResult(problem_id, self.name, "FAIL", "weatherbench2_lat_rmse", higher_is_better=False, logs=["No JSON forecast submission found."])
         payload: dict[str, Any] = json.loads(json_files[0].read_text(encoding="utf-8"))
 
-        lats = [float(x) for x in payload.get("latitudes", [])]
-        fc = [float(x) for x in payload.get("forecast", [])]
-        gt = [float(x) for x in payload.get("truth", [])]
+        arrays: dict[str, list[float]] = {}
+        for field in ("latitudes", "forecast", "truth"):
+            values = payload.get(field)
+            try:
+                if not isinstance(values, list):
+                    raise TypeError
+                arrays[field] = [float(value) for value in values]
+            except (TypeError, ValueError, OverflowError):
+                return VerificationResult(
+                    problem_id=problem_id,
+                    domain_plugin=self.name,
+                    verdict="FAIL",
+                    metric_name="weatherbench2_lat_rmse",
+                    higher_is_better=False,
+                    logs=[f"`{field}` must be an array of numeric values."],
+                )
+
+        lats, fc, gt = arrays["latitudes"], arrays["forecast"], arrays["truth"]
         if not lats or not (len(lats) == len(fc) == len(gt)):
             return VerificationResult(
                 problem_id=problem_id,

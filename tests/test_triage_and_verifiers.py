@@ -552,6 +552,30 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r.verdict, "PASS")
             self.assertLess(r.metric_value or 9.0, 0.5)
 
+    def test_weatherbench_requires_forecast_arrays(self) -> None:
+        plugin = resolve_plugin("GEO-0001")
+        payload = {
+            "latitudes": [0, 1],
+            "forecast": [2, 3],
+            "truth": [2, 3],
+            "record_threshold": 1,
+        }
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "wb2.json"
+            for field, invalid in (
+                ("latitudes", "01"),
+                ("forecast", "23"),
+                ("truth", {"2": None, "3": None}),
+                ("forecast", None),
+                ("truth", [2, "missing"]),
+            ):
+                with self.subTest(field=field, invalid=invalid):
+                    path.write_text(json.dumps({**payload, field: invalid}), encoding="utf-8")
+                    result = plugin.verify("GEO-0001", path)
+                    self.assertEqual(result.verdict, "FAIL")
+                    self.assertIn(field, result.logs[0])
+                    self.assertIsNone(result.metric_value)
+
     def test_runner_and_readonly_grader_guard(self) -> None:
         # Read-only grader guard blocks tampering PRs
         errs = check_grader_readonly(["submissions/solutions/CS-0001/hack.json", "verifiers/cs_algorithms.py"])
