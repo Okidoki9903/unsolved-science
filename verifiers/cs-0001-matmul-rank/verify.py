@@ -133,7 +133,7 @@ def main() -> int:
         print("Usage: python verify.py <submission.json>")
         return 2
     try:
-        payload = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+        payload = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"), parse_float=str)
     except (OSError, json.JSONDecodeError) as exc:
         print(json.dumps({"problem_id": "CS-0001", "error": f"cannot read submission: {exc}"}))
         return 1
