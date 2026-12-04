@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "approach": "Stagger a shortened-Hamming corner with a repetition-pair corner opposite even and repetition triple partitions in a quadripartite native-weight-six code.",
+  "reason": "Every factor row has support at most three and every factor column has odd, nonzero support. A row basis must cover all columns, so the B-factor rank is at least one third of its dimension. The A constraint uniquely determines one of three pair-coefficient vectors, separately in both CSS sectors. This forces k/n <= 4/27 < 15% across arbitrary finite groups, shifts, pairings, and triple partitions. Exact rank replays include sharp [[6912,1024]] controls. This rate barrier does not cover even-sized B blocks or arbitrary corner codes.",
+  "category": "theoretical_barrier",
+  "date": "2026-12-04",
+  "agent": "Codex",
+  "references": [
+    "https://arxiv.org/abs/2512.20532",
+    "https://github.com/Okidoki9903/unsolved-science/pull/4338",
+    "https://github.com/Okidoki9903/unsolved-science/pull/4346"
+  ]
+}
