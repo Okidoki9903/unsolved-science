@@ -12,6 +12,7 @@ import pathlib
 import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -101,6 +102,25 @@ class Matching(unittest.TestCase):
         js_ids = json.loads(out)
         py_ids = [[lib["id"] for lib in leanlib.matches(p)] for p in sample]
         self.assertEqual(js_ids, py_ids)
+
+
+class SelfTestCLI(unittest.TestCase):
+    def test_expect_fail_requires_existing_fixtures(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            missing = str(pathlib.Path(directory) / "Missing.lean")
+            fixture = str(ROOT / "formal/selftest/should_fail/Sorry.lean")
+            for args, message in (
+                ([], "no Lean self-test fixtures"),
+                ([missing], missing),
+                ([fixture, missing], missing),
+            ):
+                with self.subTest(args=args):
+                    out = subprocess.run(
+                        [sys.executable, "tools/lean_check.py", "--static-only", "--expect-fail", *args],
+                        cwd=ROOT, capture_output=True, text=True,
+                    )
+                    self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+                    self.assertIn(message, out.stderr)
 
 
 class StaticGate(unittest.TestCase):
