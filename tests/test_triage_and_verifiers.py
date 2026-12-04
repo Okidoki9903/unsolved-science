@@ -107,6 +107,44 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
         expected = {"math_lean", "bio_cellgemma", "chem_materials", "physics_quantum", "cs_algorithms", "climate_earth"}
         self.assertEqual(set(PLUGINS.keys()), expected)
 
+    def test_math_lean_reports_unreadable_pinned_challenge(self) -> None:
+        from unittest import mock
+        from verifiers import math_lean
+
+        problem_id = "MATH-10329"
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            challenges = tmp / "challenges"
+            challenges.mkdir()
+            challenge = challenges / f"{problem_id}.lean"
+            proof = tmp / "Proof.lean"
+            source = "theorem solution (n : Nat) : 0 + n = n := Nat.zero_add n\n"
+            proof.write_text(source, encoding="utf-8")
+            read_text = pathlib.Path.read_text
+
+            def deny_challenge_read(path, *args, **kwargs):
+                if path == challenge:
+                    raise PermissionError("permission denied")
+                return read_text(path, *args, **kwargs)
+
+            with (
+                mock.patch.object(math_lean, "ROOT", tmp),
+                mock.patch.object(math_lean, "CHALLENGES_DIR", challenges),
+                mock.patch.object(math_lean.lean_check, "lean_bin", return_value=None),
+            ):
+                challenge.write_bytes(source.encode("utf-8") + b"-- \xff\n")
+                for case in ("permission denied", "invalid UTF-8"):
+                    with self.subTest(case=case):
+                        reader = deny_challenge_read if case == "permission denied" else read_text
+                        with mock.patch.object(pathlib.Path, "read_text", reader):
+                            report = run_pipeline(problem_id, proof, triage_backend="local")
+                        verification = report["verification"]
+                        self.assertEqual(verification["verdict"], "FAIL")
+                        self.assertEqual(verification["details"]["stage"], "unreadable_canonical_challenge")
+                        self.assertIn(challenge.name, verification["logs"][0])
+                        self.assertFalse(report["can_mark_solved"])
+                        self.assertFalse(report["points_eligible"])
+
     def test_pilot1_math_lean_pass_and_golden_rule_reject(self) -> None:
         import os
         from unittest import mock
