@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 import pathlib
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -58,6 +61,23 @@ class LiveCounterTests(unittest.TestCase):
         self.assertEqual(metrics["active_contributors_60m"], 2)
         # bob (PENDING) + carol (EXPECTED); maintainer PR excluded
         self.assertEqual(metrics["open_prs_in_ci"], 2)
+
+    def test_incomplete_graphql_response_preserves_existing_counter(self) -> None:
+        for payload in ([], {"data": None}, {"data": {"repository": None}}):
+            with self.subTest(payload=payload), tempfile.TemporaryDirectory() as tmp:
+                out = pathlib.Path(tmp) / "live.json"
+                previous = '{"active_contributors_60m": 5, "open_prs_in_ci": 2}\n'
+                out.write_text(previous, encoding="utf-8")
+                with (
+                    patch.dict(ulc.os.environ, {"GITHUB_TOKEN": "test-token"}),
+                    patch.object(sys, "argv", ["update_live_counter.py", "--out", str(out)]),
+                    patch.object(ulc.urllib.request, "urlopen") as urlopen,
+                ):
+                    response = urlopen.return_value.__enter__.return_value
+                    response.headers = {}
+                    response.read.return_value = json.dumps(payload).encode("utf-8")
+                    self.assertEqual(ulc.main(), 0)
+                self.assertEqual(out.read_text(encoding="utf-8"), previous)
 
     def test_live_counter_workflow_dispatches_deploy_without_pushing_to_main(self) -> None:
         wf = (ROOT / ".github" / "workflows" / "live-counter.yml").read_text(encoding="utf-8")

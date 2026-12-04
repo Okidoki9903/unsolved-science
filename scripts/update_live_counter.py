@@ -163,14 +163,18 @@ def main() -> int:
         print(f"GraphQL fetch failed ({exc}); skipping update without error.")
         return 0
 
-    rem_ql = ((payload.get("data") or {}).get("rateLimit") or {}).get("remaining")
+    if isinstance(payload, dict) and payload.get("errors"):
+        print(f"GraphQL returned errors; skipping update: {payload['errors'][:2]}")
+        return 0
+    data = payload.get("data") if isinstance(payload, dict) else None
+    if not isinstance(data, dict) or not isinstance(data.get("repository"), dict):
+        print("GraphQL response has no repository data; skipping update.")
+        return 0
+
+    rem_ql = (data.get("rateLimit") or {}).get("remaining")
     if isinstance(rem_ql, int) and rem_ql < MIN_RATE_LIMIT:
         print(f"GraphQL rateLimit.remaining ({rem_ql}) < {MIN_RATE_LIMIT}; skipping update.")
         return 0
-    if payload.get("errors"):
-        print(f"GraphQL returned errors; skipping update: {payload['errors'][:2]}")
-        return 0
-
     metrics = compute_live_metrics(payload, now)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
