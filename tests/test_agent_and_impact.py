@@ -113,6 +113,48 @@ class AgentBriefTests(unittest.TestCase):
         self.assertIn("Access-Control-Allow-Origin: *", headers)
 
 
+class FlagshipManifestTests(unittest.TestCase):
+    def test_sync_refreshes_domain_shard_byte_count(self) -> None:
+        import subprocess
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            (root / "scripts").mkdir()
+            sync = root / "scripts" / "sync_flagship_copy.py"
+            sync.write_bytes((ROOT / "scripts" / sync.name).read_bytes())
+            (root / "seed").mkdir()
+            seed = root / "seed" / "curated_problems.json"
+            seed.write_text(
+                json.dumps([{"id": "CS-0001", "plain_hook": "Résumé du problème"}]),
+                encoding="utf-8",
+            )
+
+            data = root / "web" / "data"
+            (data / "shards").mkdir(parents=True)
+            shard = data / "shards" / "formal-sciences.json"
+            shard.write_text('[{"id":"CS-0001","plain_hook":"Old"}]', encoding="utf-8")
+            initial_size = shard.stat().st_size
+            manifest = data / "catalog_manifest.json"
+            manifest.write_text(
+                json.dumps({
+                    "shards": [{"path": "./data/shards/formal-sciences.json", "bytes": initial_size, "count": 1}],
+                }),
+                encoding="utf-8",
+            )
+
+            subprocess.run([sys.executable, str(sync)], check=True, capture_output=True)
+
+            self.assertNotEqual(shard.stat().st_size, initial_size)
+            self.assertEqual(json.loads(manifest.read_text(encoding="utf-8"))["shards"], [
+                {"path": "./data/shards/formal-sciences.json", "bytes": shard.stat().st_size, "count": 1},
+            ])
+
+            updated_manifest = manifest.read_bytes()
+            subprocess.run([sys.executable, str(sync)], check=True, capture_output=True)
+            self.assertEqual(manifest.read_bytes(), updated_manifest)
+
+
 class ImpactClassificationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
