@@ -428,6 +428,11 @@ def cmd_verify_lean(pid: str, file: str) -> int:
 
 def cmd_lean_libs(args: argparse.Namespace) -> int:
     doc = leanlib.load()
+    if args.group:
+        available = sorted({lib["group"] for lib in doc["libraries"]})
+        if args.group not in available:
+            print(f"Unknown Lean library group {args.group!r}. Choose from {', '.join(available)}.", file=sys.stderr)
+            return 2
     if args.problem_id:
         pid = args.problem_id.upper()
         prob = _find_problem(pid)
