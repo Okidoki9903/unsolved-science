@@ -4,8 +4,8 @@
 Simulates a contributor PR: creates temporary submissions (valid and bogus), runs the CLI,
 scripts/verify_submissions.py and scripts/build_community.py, checks that valid files are
 credited on the leaderboard and dead ends reach the Graveyard, that bogus files are
-rejected, then deletes every temporary file and rebuilds so the data files are
-byte-identical to before.
+rejected, then deletes every temporary file and checks that the rebuild
+reproduces the pre-test data, allowing the empirical feed's build date to advance.
 
   python tests/e2e_submission_pipeline.py
 """
@@ -25,7 +25,8 @@ import submission_lib as sl  # noqa: E402
 PY = sys.executable
 SUB = ROOT / "submissions"
 DATA = ROOT / "web" / "data"
-TRACKED = [DATA / "leaderboard.json", DATA / "graveyard.json", DATA / "verified.json", DATA / "empirical_track.json"]
+EMPIRICAL_DATA = DATA / "empirical_track.json"
+TRACKED = [DATA / "leaderboard.json", DATA / "graveyard.json", DATA / "verified.json", EMPIRICAL_DATA]
 PASSED: list[str] = []
 FAILED: list[str] = []
 
@@ -79,6 +80,15 @@ def cleanup(before_files: set[pathlib.Path], before_dirs: set[pathlib.Path]) -> 
             d.rmdir()
 
 
+def catalog_snapshot() -> dict:
+    snapshot = {path: path.read_bytes() for path in TRACKED}
+    # The empirical feed records the build's UTC date, which can change during this test.
+    empirical = json.loads(snapshot[EMPIRICAL_DATA])
+    del empirical["updated_at"]
+    snapshot[EMPIRICAL_DATA] = empirical
+    return snapshot
+
+
 def main() -> int:
     backups = {p: p.read_bytes() for p in TRACKED}
     # Real contributor submissions may already exist (merged, or added by the PR under test):
@@ -87,7 +97,7 @@ def main() -> int:
     m = re.search(r"Summary: (\d+) passed, (\d+) failed", base_run.stdout)
     base_passed, base_failed = (int(m.group(1)), int(m.group(2))) if m else (0, 0)
     run("scripts/build_community.py")
-    baseline_built = {p: p.read_bytes() for p in TRACKED}
+    baseline_built = catalog_snapshot()
     before_files = {p for p in SUB.rglob("*") if p.is_file()}
     before_dirs = {p for p in SUB.rglob("*") if p.is_dir()}
     strassen = json.loads((ROOT / "verifiers/cs-0001-matmul-rank/example_strassen_2x2.json").read_text())
@@ -260,8 +270,8 @@ def main() -> int:
         cleanup(before_files, before_dirs)
         run("scripts/build_community.py")
     check({p for p in SUB.rglob("*") if p.is_file()} == before_files, "temporary submission files removed")
-    check(all(p.read_bytes() == baseline_built[p] for p in TRACKED),
-          "rebuild after cleanup is byte-identical to the pre-test build (no e2e residue)")
+    check(catalog_snapshot() == baseline_built,
+          "rebuild after cleanup matches the pre-test data (no e2e residue)")
     for p, data in backups.items():
         p.write_bytes(data)
     check(all(p.read_bytes() == backups[p] for p in TRACKED), "leaderboard.json and graveyard.json restored byte-identical")
