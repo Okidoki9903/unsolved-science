@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -110,6 +111,15 @@ class StaticGate(unittest.TestCase):
     def test_examples_pass_static(self) -> None:
         for f in (ROOT / "formal/examples").glob("*.lean"):
             self.assertTrue(self.scan(f).ok, f)
+
+    def test_source_io_errors_are_reported(self) -> None:
+        source = ROOT / "formal/examples/CoreExample.lean"
+        for method in ("is_file", "read_text"):
+            with self.subTest(method=method):
+                with patch.object(pathlib.Path, method, side_effect=PermissionError("permission denied")):
+                    result = self.scan(source)
+                self.assertFalse(result.ok)
+                self.assertEqual(result.errors, ["could not read Lean source: permission denied"])
 
     def test_bad_files_rejected_statically(self) -> None:
         for name in (
