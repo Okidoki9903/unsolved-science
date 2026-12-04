@@ -84,6 +84,15 @@ class WorkflowSecurityTests(unittest.TestCase):
                     bad.append(f"{wf.name}:{lineno}: {m.group(0)}")
         self.assertEqual(bad, [], f"Direct GitHub expression interpolation in shell run block (use env: instead): {bad}")
 
+    def test_lean_pr_steps_use_the_checked_out_merge_base(self) -> None:
+        workflow = (WORKFLOWS_DIR / "lean-verify.yml").read_text(encoding="utf-8")
+        changed_refs = [
+            ref
+            for _, body in _extract_run_blocks(workflow)
+            for ref in re.findall(r'--changed "([^"]+)"', body)
+        ]
+        self.assertEqual(changed_refs, ["HEAD^1", "HEAD^1"])
+
     def test_no_unpinned_pip_installs_or_master_installers(self) -> None:
         bad: list[str] = []
         for wf in self.workflows:
