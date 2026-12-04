@@ -84,6 +84,10 @@ class BaseRefVerifiers:
 
 def find_duplicates(results: list[sl.Result], targets: set[str]) -> None:
     """Fail a targeted file whose payload duplicates an earlier (or untouched) submission."""
+    candidates = [r for r in results if r.payload_sha256 and r.contribution_type in sl.MACHINE_CHECKED_TYPES]
+    if not candidates:
+        return
+
     every = {sl.rel(p): p for p in sl.all_submission_files()}
     seen: dict[str, str] = {}
     for path in sorted(every):
@@ -95,13 +99,12 @@ def find_duplicates(results: list[sl.Result], targets: set[str]) -> None:
                 seen.setdefault(sl.sha256_hex(sl.canonical_json(data["payload"])), path)
         except (json.JSONDecodeError, UnicodeDecodeError):
             pass
-    for r in sorted(results, key=lambda x: x.path):
-        if r.payload_sha256 and r.contribution_type in sl.MACHINE_CHECKED_TYPES:
-            other = seen.get(r.payload_sha256)
-            if other and other != r.path:
-                r.fail(f"payload is identical to {other} (duplicate claim)")
-            else:
-                seen.setdefault(r.payload_sha256, r.path)
+    for r in sorted(candidates, key=lambda x: x.path):
+        other = seen.get(r.payload_sha256)
+        if other and other != r.path:
+            r.fail(f"payload is identical to {other} (duplicate claim)")
+        else:
+            seen.setdefault(r.payload_sha256, r.path)
 
 
 def _base_submission(base: str | None, path: str) -> dict | None:
@@ -165,6 +168,9 @@ def apply_claim_guard(results: list[sl.Result], base: str | None = None) -> None
             # Maintainer metadata edit (e.g. adding triage) on an already-merged submission.
             continue
         rejudged.add(r.path)
+    if not rejudged:
+        return
+
     existing = claim_guard.load_existing((sl.rel(p), p) for p in sl.all_submission_files() if sl.rel(p) not in rejudged)
     cat = sl.catalog()
     accepted: list[tuple[str, dict]] = []
