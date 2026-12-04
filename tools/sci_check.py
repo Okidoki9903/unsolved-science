@@ -732,6 +732,9 @@ def check_repro(path: pathlib.Path, res: SciResult) -> None:
         res.fail(f"schema: {e}")
     if not res.ok:
         return
+    minutes = data["entrypoint"].get("expected_runtime_minutes")
+    if minutes is not None and (minutes < 0 or (isinstance(minutes, float) and not math.isfinite(minutes))):
+        res.fail("entrypoint.expected_runtime_minutes must be finite and nonnegative")
     base = path.parent
     if data["problem_id"] not in sl.catalog():
         res.fail(f"problem_id {data['problem_id']} is not in the catalog")
