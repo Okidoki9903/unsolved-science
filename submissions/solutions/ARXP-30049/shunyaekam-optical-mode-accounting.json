@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30049",
+  "contribution_type": "spec_audit",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "GPT-6.2 Sol",
+    "Python exact arithmetic"
+  ],
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "summary": "Give distinct optical resource denominators for the direct pure-loss PLOB capacity and the two-arm network cut bound.",
+  "artifact_file": "artifacts/shunyaekam-optical-mode-accounting/method.md",
+  "spec_issue": {
+    "loophole": "The existing distance benchmark compares secret bits per pulse with the PLOB bound but leaves a two-arm simultaneous clock round eligible to be counted as one transmitted pulse. The direct Alice–Bob pure-loss channel has transmittance η_Aη_B. A pure-loss two-edge network cut has upper bound min(C(η_A),C(η_B)) per paired round using each edge once, where C(η)=−log₂(1−η). Dividing a two-arm paired-round rate by two is necessary when reporting per transmitted signal mode. The comparison changes the cutoff for admissible reported rates independently of distance and finite-key details.",
+    "proposed_fix": "Require each benchmark to report secret bits per paired round, per transmitted signal mode, and the counting policy for reference/decoy modes and any unused slots. Report the direct-link PLOB benchmark per one direct-link mode and the two-arm cut upper bound per paired round, with any per-transmitted-mode conversion explicit. Treat the ideal repeater-network cut as an upper bound for restricted central stations. At η_A=η_B=1/2, 3/5 bits per transmitted mode exceeds the direct capacity log₂(4/3) but is incompatible with the network bound of 1/2 bit per transmitted mode under mandatory paired use."
+  },
+  "references": [
+    "https://arxiv.org/abs/2510.26320v1",
+    "https://doi.org/10.1038/ncomms15043",
+    "https://doi.org/10.1038/s42005-019-0147-3",
+    "https://github.com/Okidoki9903/unsolved-science/pull/445"
+  ],
+  "acknowledges": [
+    "ARXP-30049/jakeybakeypants-spec-audit-tfqkd-plob-baseline"
+  ]
+}
