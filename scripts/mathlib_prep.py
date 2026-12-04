@@ -55,15 +55,18 @@ def load_verified_lean_entries(root: Path) -> list[dict[str, Any]]:
         import build_community as bc
     except ImportError:
         bc = None
-    entries: list[dict[str, Any]] = []
     if bc is not None and root.resolve() == Path(bc.ROOT).resolve():
         payload = bc.verified_showcase()
         entries = list(payload.get("entries") or [])
     else:
         feed = root / "web" / "data" / "verified.json"
-        if feed.is_file():
+        try:
             payload = json.loads(feed.read_text(encoding="utf-8"))
-            entries = list(payload.get("entries") or [])
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise MathlibPrepError(f"Cannot read verified feed {feed}: {exc}") from exc
+        entries = payload.get("entries") if isinstance(payload, dict) else None
+        if not isinstance(entries, list) or any(not isinstance(entry, dict) for entry in entries):
+            raise MathlibPrepError(f"Invalid verified feed {feed}: expected an entries list of objects")
     return [e for e in entries if e.get("kind") == "lean4" and e.get("proof_path")]
 
 
