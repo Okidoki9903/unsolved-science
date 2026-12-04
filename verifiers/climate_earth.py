@@ -25,6 +25,8 @@ def latitude_weighted_rmse(
     if w_sum <= 0.0:
         raise ValueError("Sum of latitude weights must be positive.")
     mse = sum(w * ((f - y) ** 2) for w, f, y in zip(weights, forecast, truth)) / w_sum
+    if not math.isfinite(mse):
+        raise OverflowError("Latitude-weighted mean squared error is not finite.")
     return round(math.sqrt(mse), 6)
 
 
@@ -68,7 +70,17 @@ class ClimateEarthVerifier(DomainVerifier):
         if any(not math.isfinite(x) for x in lats + fc + gt):
             return VerificationResult(problem_id, self.name, "FAIL", "weatherbench2_lat_rmse", higher_is_better=False, logs=["Non-finite values in forecast arrays."])
 
-        rmse = latitude_weighted_rmse(lats, fc, gt)
+        try:
+            rmse = latitude_weighted_rmse(lats, fc, gt)
+        except OverflowError:
+            return VerificationResult(
+                problem_id=problem_id,
+                domain_plugin=self.name,
+                verdict="FAIL",
+                metric_name="weatherbench2_lat_rmse",
+                higher_is_better=False,
+                logs=["WeatherBench 2 RMSE overflow: the forecast errors exceed the supported numeric range."],
+            )
         acc = None
         if "climatology" in payload and len(payload["climatology"]) == len(lats):
             acc = latitude_weighted_acc(lats, fc, gt, [float(x) for x in payload["climatology"]])
