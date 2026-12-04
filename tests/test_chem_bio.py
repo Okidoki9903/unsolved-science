@@ -257,6 +257,32 @@ class Reproducibility(unittest.TestCase):
             errs = errors_of(SELF / "should_fail" / d / "repro.json")
             self.assertTrue(any(needle in e for e in errs), (d, errs))
 
+    def test_changed_check_reports_manifest_in_unicode_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = pathlib.Path(tmp).resolve()
+
+            def git(*args: str) -> None:
+                subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True)
+
+            git("init", "-q")
+            git("config", "core.quotePath", "true")
+            git("config", "user.name", "Science Check Test")
+            git("config", "user.email", "sci-check@example.test")
+            git("commit", "--allow-empty", "-m", "Base")
+            manifest = repo / "submissions/solutions/TEST-0001/artifacts/résumé/repro.json"
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text("{", encoding="utf-8")
+            git("add", ".")
+            git("commit", "-m", "Add manifest")
+
+            with mock.patch.object(sci_check, "ROOT", repo), mock.patch("builtins.print") as output:
+                self.assertEqual(sci_check.main(["--changed", "HEAD^", "--json"]), 1)
+
+            report = json.loads(output.call_args.args[0])
+            self.assertEqual(len(report), 1)
+            self.assertEqual(report[0]["path"], manifest.relative_to(repo).as_posix())
+            self.assertIn("invalid JSON", report[0]["errors"][0])
+
     def test_unlisted_entrypoint_rejected(self) -> None:
         t = Tmp()
         try:
