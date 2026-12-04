@@ -891,6 +891,9 @@ def main(argv: list[str] | None = None) -> int:
         paths += all_files()
     paths = sorted(set(paths))
     if not paths:
+        if a.expect_fail:
+            print("ERROR: No artifacts found for --expect-fail.", file=sys.stderr)
+            return 1
         print("No chemistry / biology artifacts to check.")
         return 0
     try:
