@@ -16,6 +16,8 @@ A file PASSES only if all of these hold:
   3. `lake check` replays the export through an independent kernel check and allows only
      propext, Classical.choice and Quot.sound. If a problem has a pinned challenge,
      `lake comparator` also compares the type and statement dependencies of `solution`.
+     In repository-wide and changed-file checks, a package's declared proof is compared
+     alongside the kernel checks for its auxiliary Lean files.
 
 Usage
   python tools/lean_check.py Proof.lean [more.lean ...]     check files (full compile when Lean is installed)
@@ -358,7 +360,7 @@ def reference_path(shown: str) -> pathlib.PurePosixPath | None:
     return None
 
 
-def read_reference(ref: pathlib.PurePosixPath, base: str | None) -> str | None:
+def read_tracked_text(ref: pathlib.PurePosixPath, base: str | None) -> str | None:
     if base is None:
         path = ROOT / ref
         return path.read_text(encoding="utf-8") if path.is_file() else None
@@ -506,6 +508,7 @@ def check_file(
     require_kernel_recheck: bool = False,
     *,
     base: str | None = None,
+    compare_statement: bool = True,
 ) -> LeanResult:
     try:
         shown = pathlib.Path(os.path.abspath(path)).relative_to(ROOT).as_posix()
@@ -530,7 +533,7 @@ def check_file(
         res.compiled = None
         return res
     try:
-        reference = read_reference(ref, base) if ref is not None and not is_reference else None
+        reference = read_tracked_text(ref, base) if compare_statement and ref is not None and not is_reference else None
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         res.fail(f"could not read pinned reference {ref}: {exc}")
         return res
@@ -563,6 +566,45 @@ def all_lean() -> list[pathlib.Path]:
     for r in SCAN_ROOTS:
         files += [p for p in (ROOT / r).rglob("*.lean") if p != EXPORTER and not SKIP_PARTS.intersection(p.relative_to(ROOT).parts)]
     return sorted(files)
+
+
+def declared_package_proof(path: pathlib.Path, base: str | None) -> pathlib.Path | None:
+    if not path.is_relative_to(ROOT):
+        return None
+    parts = path.relative_to(ROOT).parts
+    if len(parts) < 6 or parts[:2] != ("submissions", "solutions") or parts[3] != "artifacts":
+        return None
+    problem_dir = pathlib.PurePosixPath(*parts[:3])
+    package = pathlib.PurePosixPath("artifacts", parts[4])
+    # A submission may designate a proof only within its own named package.
+    manifest = problem_dir / (package.name + ".json")
+    try:
+        if (ROOT / manifest).resolve() != ROOT / manifest:
+            return None
+        text = read_tracked_text(manifest, None)
+        data = json.loads(text) if text is not None else None
+        if not isinstance(data, dict) or data.get("problem_id") != problem_dir.name:
+            return None
+        proof_file = data.get("proof_file")
+        if not isinstance(proof_file, str):
+            return None
+        proof = pathlib.PurePosixPath(proof_file)
+        if (not proof.is_relative_to(package) or ".." in proof.parts
+                or proof.suffix != ".lean" or SKIP_PARTS.intersection(proof.parts)):
+            return None
+        target = ROOT / problem_dir / proof
+        if not target.is_file() or target.resolve() != target:
+            return None
+        if base is not None:
+            previous = read_tracked_text(manifest, base)
+            if previous is not None:
+                previous_data = json.loads(previous)
+                if not isinstance(previous_data, dict) or previous_data.get("proof_file") != proof_file:
+                    return None
+        challenge = pathlib.PurePosixPath("formal", "challenges", problem_dir.name + ".lean")
+        return target if read_tracked_text(challenge, base) is not None else None
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError):
+        return None
 
 
 def print_result(r: LeanResult, expect_fail: bool = False) -> None:
@@ -601,6 +643,13 @@ def main(argv: list[str] | None = None) -> int:
         paths += changed_lean(base)
     if a.all:
         paths += all_lean()
+    auxiliary: set[pathlib.Path] = set()
+    if a.changed or a.all:
+        for path in set(paths):
+            proof = declared_package_proof(path, base)
+            if proof is not None and proof != path:
+                auxiliary.add(path)
+                paths.append(proof)
     paths = sorted(set(paths))
     if a.plan:
         def needs_mathlib(path: pathlib.Path) -> bool:
@@ -609,7 +658,7 @@ def main(argv: list[str] | None = None) -> int:
             if path.is_file() and needs_mathlib_src(path.read_text(encoding="utf-8", errors="replace")):
                 return True
             ref = reference_path(path.relative_to(ROOT).as_posix()) if path.is_relative_to(ROOT) else None
-            return ref is not None and needs_mathlib_src(read_reference(ref, base) or "")
+            return path not in auxiliary and ref is not None and needs_mathlib_src(read_tracked_text(ref, base) or "")
 
         mathlib = any(needs_mathlib(p) for p in paths)
         with open(a.plan, "a", encoding="utf-8") as fh:
@@ -632,6 +681,7 @@ def main(argv: list[str] | None = None) -> int:
             sandbox=a.sandbox,
             require_kernel_recheck=a.require_kernel_recheck,
             base=base,
+            compare_statement=p not in auxiliary,
         )
         for p in paths
     ]
