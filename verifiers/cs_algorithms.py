@@ -48,6 +48,18 @@ class CSAlgorithmsVerifier(DomainVerifier):
         if not (len(U) == len(V) == len(W)) or len(U) == 0:
             return VerificationResult(problem_id, self.name, "FAIL", "tensor_rank", higher_is_better=False, logs=["U, V, W must have equal rank R > 0."])
 
+        for name, factors, rows, cols in (("U", U, M, K), ("V", V, K, N), ("W", W, M, N)):
+            for index, matrix in enumerate(factors):
+                if (
+                    not isinstance(matrix, list)
+                    or len(matrix) != rows
+                    or any(not isinstance(row, list) or len(row) != cols for row in matrix)
+                ):
+                    return VerificationResult(
+                        problem_id, self.name, "FAIL", "tensor_rank", higher_is_better=False,
+                        logs=[f"{name}[{index}] must be a {rows}x{cols} matrix."],
+                    )
+
         R = len(U)
         Uf = [[[fractions.Fraction(str(U[r][i][j])) for j in range(K)] for i in range(M)] for r in range(R)]
         Vf = [[[fractions.Fraction(str(V[r][i][j])) for j in range(N)] for i in range(K)] for r in range(R)]

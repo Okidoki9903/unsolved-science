@@ -534,6 +534,24 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_c.verdict, "PASS")
             self.assertEqual(r_c.metric_value, 3.0)
 
+    def test_cs_algorithms_rejects_incorrect_tensor_factor_shapes(self) -> None:
+        plugin = resolve_plugin("CS-0001")
+        example = ROOT / "verifiers" / "cs-0001-matmul-rank" / "example_strassen_2x2.json"
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "matmul.json"
+            for name, matrix in (
+                ("U", [[1, 0, 0], [0, 1]]),
+                ("V", [[1, 0], [0, 1], [0, 0]]),
+                ("W", [[1, 0], [0]]),
+            ):
+                with self.subTest(factor=name):
+                    payload = json.loads(example.read_text(encoding="utf-8"))
+                    payload[name][0] = matrix
+                    path.write_text(json.dumps(payload), encoding="utf-8")
+                    result = plugin.verify("CS-0001", path)
+                    self.assertEqual(result.verdict, "FAIL")
+                    self.assertIn(f"{name}[0] must be a 2x2 matrix", result.logs[0])
+
     def test_climate_earth_weatherbench2(self) -> None:
         plugin = resolve_plugin("GEO-0001")
         with tempfile.TemporaryDirectory() as td:
