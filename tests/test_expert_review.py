@@ -293,6 +293,33 @@ class ExpertReviewPipelineTests(unittest.TestCase):
         self.assertEqual(out_wrong["points_multiplier"], 0.0)
         self.assertIn("FORM-21939", out_wrong["retractions_entry"])
 
+    def test_verdict_rejects_invalid_review_date_before_mutating_records(self) -> None:
+        reviewers = {"reviewers": []}
+        reviews = {"reviews": []}
+        overlay = {"overrides": {}}
+        verdict_args = {
+            "submission_path": PILOT_PATH,
+            "submitter_handle": "unbowedgod",
+            "problem_id": "FORM-21939",
+            "reviewer_handle": "independent-expert",
+            "verdict": "confirms",
+            "note": "Independent review.",
+            "reviewers_data": reviewers,
+            "reviews_data": reviews,
+            "overlay_data": overlay,
+        }
+
+        for invalid_date in ("2026-02-29", "20261204", ""):
+            with self.subTest(date=invalid_date):
+                with self.assertRaisesRegex(ValueError, "YYYY-MM-DD"):
+                    brp.apply_review_verdict(date=invalid_date, **verdict_args)
+                self.assertEqual(reviewers, {"reviewers": []})
+                self.assertEqual(reviews, {"reviews": []})
+                self.assertEqual(overlay, {"overrides": {}})
+
+        brp.apply_review_verdict(date="2024-02-29", **verdict_args)
+        self.assertEqual(reviews["reviews"][0]["date"], "2024-02-29")
+
     def test_issue_template_has_required_fields(self) -> None:
         tpl = (ROOT / ".github" / "ISSUE_TEMPLATE" / "expert-review.yml").read_text(encoding="utf-8")
         for key in ("reviewer_handle", "orcid", "affiliation", "coi", "verdict", "confirms", "minor_issues", "not_new", "wrong"):

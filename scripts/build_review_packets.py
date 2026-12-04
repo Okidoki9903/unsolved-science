@@ -626,7 +626,13 @@ def apply_review_verdict(
     if v not in ("confirms", "minor_issues", "wrong", "not_new"):
         raise ValueError(f"Unsupported verdict: {verdict!r}")
 
-    today = date or dt.date.today().isoformat()
+    today = dt.date.today().isoformat() if date is None else date
+    try:
+        canonical_date = dt.date.fromisoformat(today).isoformat()
+    except (TypeError, ValueError):
+        canonical_date = None
+    if today != canonical_date:
+        raise ValueError("Review date must be a valid calendar date in YYYY-MM-DD format")
     pid = problem_id.upper()
 
     if v == "confirms":
