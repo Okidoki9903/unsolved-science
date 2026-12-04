@@ -225,7 +225,8 @@ def _read_writeup_text(path: pathlib.Path) -> str:
     if path.suffix.lower() == ".pdf":
         raw = path.read_bytes()
         # Extract printable text segments from PDF without external dependencies
-        return " ".join(re.findall(rb"[A-Za-z0-9_.,:;()\[\]/@#\-+='\"` ]{6,}", raw)).decode("ascii", errors="ignore")
+        segments = re.findall(rb"[A-Za-z0-9_.,:;()\[\]/@#\-+='\"` ]{6,}", raw)
+        return b" ".join(segments).decode("ascii")
     return path.read_text(encoding="utf-8", errors="replace")
 
 
