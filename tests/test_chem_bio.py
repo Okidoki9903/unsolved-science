@@ -257,6 +257,20 @@ class Reproducibility(unittest.TestCase):
             errs = errors_of(SELF / "should_fail" / d / "repro.json")
             self.assertTrue(any(needle in e for e in errs), (d, errs))
 
+    def test_whitespace_only_entrypoint_command_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = pathlib.Path(tmp) / "bundle"
+            shutil.copytree(SELF / "should_pass/repro_bio0001", bundle)
+            manifest = bundle / "repro.json"
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            for blank in ("   ", " \t\n", "\u00a0" * 3):
+                with self.subTest(command=blank):
+                    data["entrypoint"]["command"] = blank
+                    manifest.write_text(json.dumps(data), encoding="utf-8")
+                    result = sci_check.check_file(manifest)
+                    self.assertFalse(result.ok)
+                    self.assertTrue(any("$.entrypoint.command:" in error for error in result.errors), result.errors)
+
     def test_unlisted_entrypoint_rejected(self) -> None:
         t = Tmp()
         try:
