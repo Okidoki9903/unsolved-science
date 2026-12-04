@@ -91,6 +91,7 @@ Every Pull Request against `main` runs [`.github/workflows/verify-pr.yml`](.gith
 - `verifiers/phys-0001-qldpc/verify.py`: **Tier 1 exact** GF(2) CSS check (`H_X H_Z^T = 0 mod 2`), logical qubits `k`, generator weight, and **exact code distance for n ≤ 20** (upper bound only above).
 - `verifiers/quantum-moonlab/verify.py`: **Tier 1 deterministic** quantum circuit / state-vector / fidelity / stabilizer / QEC-syndrome claims (any problem, selected by `"verifier": "quantum-moonlab"`); dependency-free up to 12 qubits, optional [Moonlab](https://github.com/tsotchke/moonlab) backend up to 32.
 - `verifiers/hlth-0001-nowcasting/verify.py`: **Tier 2** Weighted Interval Score on a public dev set, with cross-split and anti-overfit checks (hidden holdout pending).
+- `verifiers/math-10081-ramsey/verify.py`: **Tier 1 exact** count of every monochromatic K_k in a 2-colouring of K_n (default k = 5), plus n vs the largest known valid colouring (`new_record` for a K5-free colouring of K43 or larger, i.e. R(5,5) ≥ 44).
 - `tests/e2e_submission_pipeline.py` simulates a contributor PR end to end and cleans up after itself.
 - `scripts/build_community.py` rebuilds the leaderboard, certificates and Graveyard from merged submissions.
 
