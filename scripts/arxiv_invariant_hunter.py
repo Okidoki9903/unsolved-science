@@ -864,7 +864,7 @@ def run_hunt(
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", default=str(DEFAULT_OUT_PATH), help="Output JSON staging file path")
-    ap.add_argument("--window-hours", type=int, default=48, help="Recency window in hours (default: 48)")
+    ap.add_argument("--window-hours", type=int, default=48, help="Recency window in hours, 1–720 (default: 48)")
     ap.add_argument("--max-results", type=int, default=100, help="Max arXiv feed entries to inspect")
     ap.add_argument("--max-candidates", type=int, default=MAX_CANDIDATES_HARD_CAP, help="Max staged candidates (cap: 10)")
     ap.add_argument("--model", default=DEFAULT_HF_MODEL, help="Hugging Face model for structured extraction")
@@ -873,6 +873,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="Run without writing output file or calling HF API")
     ap.add_argument("--json", action="store_true", help="Print full JSON batch to stdout")
     args = ap.parse_args(argv)
+    if not 1 <= args.window_hours <= 720:
+        ap.error("--window-hours must be between 1 and 720")
 
     xml_text = pathlib.Path(args.xml_fixture).read_text(encoding="utf-8") if args.xml_fixture else None
     batch = run_hunt(
