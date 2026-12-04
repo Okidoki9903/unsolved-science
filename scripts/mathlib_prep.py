@@ -110,19 +110,22 @@ def inspect_proof(root: Path, entry: dict[str, Any]) -> dict[str, Any]:
         "imports": [],
         "declarations": 0,
     }
-    if not path.is_file():
-        result["reasons"].append(f"proof file missing: {rel}")
-        return result
+    scan = lc.LeanResult(path=rel)
     try:
+        if not path.is_file():
+            result["reasons"].append(f"proof file missing: {rel}")
+            return result
         src = path.read_text(encoding="utf-8")
+        lc.static_scan(path, scan)
     except UnicodeDecodeError:
         result["reasons"].append("proof file is not UTF-8 text")
+        return result
+    except OSError as exc:
+        result["reasons"].append(f"could not read proof file {rel}: {exc.strerror or exc}")
         return result
 
     lines = src.splitlines()
     result["line_count"] = len(lines)
-    scan = lc.LeanResult(path=rel)
-    lc.static_scan(path, scan)
     result["hygiene"]["static_ok"] = bool(scan.ok)
     if not scan.ok:
         result["reasons"].extend(scan.errors)

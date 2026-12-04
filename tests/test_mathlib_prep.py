@@ -83,6 +83,29 @@ class HygieneFilterTests(unittest.TestCase):
         self.assertEqual(report["status"], "ready")
         self.assertGreater(report["line_count"], 40)
 
+    def test_unreadable_proof_does_not_hide_other_candidates(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            blocked = _write_entry(root, "ARXM-39998", READY_LEAN * 3, "Blocked.lean")
+            ready = _write_entry(root, "ARXM-39999", READY_LEAN * 3, "ReadyProof.lean")
+            read_text = Path.read_text
+
+            def read_proof(path: Path, *args, **kwargs) -> str:
+                if path == root / blocked["proof_path"]:
+                    raise PermissionError("permission denied")
+                return read_text(path, *args, **kwargs)
+
+            with mock.patch.object(Path, "read_text", read_proof):
+                reports = mp.evaluate_candidates(root, [blocked, ready])
+
+        by_id = {report["problem_id"]: report for report in reports}
+        failed = by_id["ARXM-39998"]
+        self.assertFalse(failed["ready"])
+        self.assertEqual(failed["status"], "rejected")
+        self.assertIn(blocked["proof_path"], failed["reasons"][0])
+        self.assertIn("permission denied", failed["reasons"][0])
+        self.assertTrue(by_id["ARXM-39999"]["ready"])
+
     def test_sorry_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
