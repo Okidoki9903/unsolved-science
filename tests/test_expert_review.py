@@ -96,6 +96,13 @@ class ExpertReviewPipelineTests(unittest.TestCase):
                 self.assertTrue(txt.startswith(brp.DRAFT_HEADER), f"{fname} missing mandatory DRAFT header")
             self.assertIn("Arora, Maia, and Rashid", (d_dir / "author-email.md").read_text(encoding="utf-8"))
 
+    def test_atom_feed_preserves_readable_text_with_form_feed(self) -> None:
+        packet = self._pilot_packet()
+        packet["impact"]["in_plain_words"] = "First & second\fThird\nMath: λ"
+        feed = ET.fromstring(brp.render_atom_feed([packet]).encode("utf-8"))
+        summary = feed.findtext("{http://www.w3.org/2005/Atom}entry/{http://www.w3.org/2005/Atom}summary")
+        self.assertEqual(summary, "First & second\ufffdThird\nMath: λ")
+
     def test_idempotent_github_issue_routing_and_watchers_degradation(self) -> None:
         pkt = self._pilot_packet()
         issues: list[dict] = []
