@@ -59,6 +59,26 @@ class LiveCounterTests(unittest.TestCase):
         # bob (PENDING) + carol (EXPECTED); maintainer PR excluded
         self.assertEqual(metrics["open_prs_in_ci"], 2)
 
+    def test_offset_free_pr_timestamp_does_not_interrupt_activity_counts(self) -> None:
+        now = dt.datetime(2026, 12, 1, 14, 30, tzinfo=dt.timezone.utc)
+        for timestamp in ("2026-12-01T14:10:00", "2026-12-01"):
+            with self.subTest(timestamp=timestamp):
+                prs = [
+                    {
+                        "updatedAt": timestamp,
+                        "author": {"login": "alice"},
+                        "commits": {"nodes": [{"commit": {"statusCheckRollup": {"state": "PENDING"}}}]},
+                    },
+                    {
+                        "updatedAt": "2026-12-01T09:10:00-05:00",
+                        "author": {"login": "bob"},
+                    },
+                ]
+                payload = {"data": {"repository": {"pullRequests": {"nodes": prs}}}}
+                metrics = ulc.compute_live_metrics(payload, now, excluded=frozenset())
+                self.assertEqual(metrics["active_contributors_60m"], 1)
+                self.assertEqual(metrics["open_prs_in_ci"], 1)
+
     def test_live_counter_workflow_dispatches_deploy_without_pushing_to_main(self) -> None:
         wf = (ROOT / ".github" / "workflows" / "live-counter.yml").read_text(encoding="utf-8")
         self.assertIn("deploy.yml/dispatches", wf)
