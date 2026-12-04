@@ -1146,6 +1146,7 @@ def check_submission(
                         res.fail(f"prediction_card.computational_support_ref belongs to {csup.get('problem_id')}, not {pid}")
 
     payload = data.get("payload")
+    artifact_json = None
     for key in ("artifact_file", "proof_file"):
         if key in data:
             target = _resolve_inside(path.parent, data[key])
@@ -1157,7 +1158,8 @@ def check_submission(
                 res.fail(f"{key} larger than 5 MB")
             elif key == "artifact_file" and payload is None and target.suffix == ".json":
                 try:
-                    payload = json.loads(target.read_text(encoding="utf-8"))
+                    artifact_json = target.read_text(encoding="utf-8")
+                    payload = json.loads(artifact_json)
                 except json.JSONDecodeError as exc:
                     res.fail(f"artifact_file is not valid JSON: {exc}")
             if target is not None and target.is_file() and target.stat().st_size <= MAX_FILE_BYTES:
@@ -1182,6 +1184,12 @@ def check_submission(
         elif run_verifiers:
             res.verifier_script = rel(script) if script.is_relative_to(ROOT) else script.name
             res.verifier_sha256 = sha256_hex(script.read_bytes())
+            if pid == "CS-0001":
+                # Keep decimal tokens as text for the verifier's exact Fraction conversion.
+                if artifact_json is None:
+                    payload = json.loads(raw, parse_float=str)["payload"]
+                else:
+                    payload = json.loads(artifact_json, parse_float=str)
             code, report, tail = run_verifier(script, payload)
             res.verifier_report = report
             if code != 0:

@@ -5,9 +5,11 @@ from __future__ import annotations
 import importlib.util
 import json
 import pathlib
+import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -118,6 +120,52 @@ class VerifierClaimTypeTests(unittest.TestCase):
         entry = showcase["entries"][0]
         self.assertEqual(entry.get("claim_type"), "dev_set_benchmark")
         self.assertEqual(entry.get("claim_label"), "Dev-set benchmark (holdout pending)")
+
+    def test_cs_verifier_preserves_decimal_coefficients(self) -> None:
+        # The two U coefficients sum to 1 exactly in decimal.
+        payload = (
+            '{"m":1,"k":1,"n":1,"U":[[[0.10000000000000004]],[[0.89999999999999996]]],'
+            '"V":[[[1]],[[1]]],"W":[[[1]],[[1]]]}'
+        )
+        with tempfile.TemporaryDirectory() as td:
+            submissions = pathlib.Path(td) / "submissions"
+            problem = submissions / "solutions" / "CS-0001"
+            artifact = problem / "artifacts" / "coefficients.json"
+            artifact.parent.mkdir(parents=True)
+            artifact.write_text(payload, encoding="utf-8")
+
+            with self.subTest(entry_point="verify CLI"):
+                proc = subprocess.run(
+                    [sys.executable, str(ROOT / "tools" / "unsolved.py"), "verify", "CS-0001", str(artifact)],
+                    capture_output=True, text=True, check=False,
+                )
+                self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+                self.assertTrue(json.loads(proc.stdout)["exact_identity_verified"])
+
+            envelope = {
+                "schema_version": "1.0",
+                "problem_id": "CS-0001",
+                "contribution_type": "solution",
+                "github_handle": "decimaltest",
+                "models_or_engines": ["test"],
+                "summary": "Test whether the verifier preserves decimal coefficients from JSON.",
+                "date": "2026-11-30",
+            }
+            submission = problem / "decimaltest-coefficients.json"
+            inputs = {
+                "inline payload": json.dumps({**envelope, "payload": None}).replace(
+                    '"payload": null', f'"payload": {payload}',
+                ),
+                "JSON artifact": json.dumps({
+                    **envelope, "artifact_file": "artifacts/coefficients.json",
+                }),
+            }
+            with patch.object(sl, "SUBMISSIONS", submissions):
+                for entry_point, content in inputs.items():
+                    with self.subTest(entry_point=entry_point):
+                        submission.write_text(content, encoding="utf-8")
+                        result = sl.check_submission(submission, VERIFIER_MAP.get)
+                        self.assertTrue((result.verifier_report or {}).get("exact_identity_verified"), result.errors)
 
 
 if __name__ == "__main__":
