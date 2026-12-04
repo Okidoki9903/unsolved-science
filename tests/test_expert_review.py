@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -95,6 +96,32 @@ class ExpertReviewPipelineTests(unittest.TestCase):
                 txt = fp.read_text(encoding="utf-8")
                 self.assertTrue(txt.startswith(brp.DRAFT_HEADER), f"{fname} missing mandatory DRAFT header")
             self.assertIn("Arora, Maia, and Rashid", (d_dir / "author-email.md").read_text(encoding="utf-8"))
+
+    def test_published_packets_use_showcase_attribution(self) -> None:
+        data = json.loads((ROOT / PILOT_PATH).read_text(encoding="utf-8"))
+        result = sl.Result(
+            path=PILOT_PATH,
+            ok=True,
+            data={**data, "github_handle": "sample-author"},
+            verifier_report={"record_status": "new_record"},
+        )
+
+        cases = (
+            (frozenset(), True, "sample-author"),
+            (frozenset({"sample-author"}), True, "the maintainers"),
+            (frozenset(), False, "unattributed"),
+        )
+        for maintainers, verified, display in cases:
+            with self.subTest(display=display), patch.object(
+                bc, "load_maintainers", return_value=(maintainers, "the maintainers"),
+            ):
+                result.data["attribution_verified"] = verified
+                packets = brp.select_review_packets(submissions=[result])
+                self.assertEqual([packet["contributor"] for packet in packets], [display])
+
+                routing = brp.select_review_packets(submissions=[result], for_issue_routing=True)
+                watchers = [{"handle": "sample-author", "domains": ["*"]}]
+                self.assertEqual(ori.match_watchers(routing[0], watchers), [])
 
     def test_idempotent_github_issue_routing_and_watchers_degradation(self) -> None:
         pkt = self._pilot_packet()
