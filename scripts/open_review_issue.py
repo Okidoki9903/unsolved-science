@@ -100,8 +100,12 @@ def match_watchers(
         handle = str(w.get("handle") or w.get("github_handle") or "").strip().lstrip("@")
         if not handle or handle.lower() == submitter or handle.lower() in seen:
             continue
-        w_domains = {str(x).strip().lower() for x in (w.get("domains") or []) if str(x).strip()}
-        w_tags = {str(x).strip().lower() for x in (w.get("tags") or []) if str(x).strip()}
+        domains = w.get("domains") or []
+        tags = w.get("tags") or []
+        if not isinstance(domains, list) or not isinstance(tags, list):
+            continue
+        w_domains = {str(x).strip().lower() for x in domains if str(x).strip()}
+        w_tags = {str(x).strip().lower() for x in tags if str(x).strip()}
         if (w_domains & targets) or (w_tags & targets) or ("*" in w_domains):
             seen.add(handle.lower())
             matched.append(handle)
