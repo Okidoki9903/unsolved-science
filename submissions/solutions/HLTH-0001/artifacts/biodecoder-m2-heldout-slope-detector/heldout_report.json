@@ -1,0 +1,426 @@
+{
+ "generator": "upstream_m2.py (unmodified copy of jakeybakeypants-hlth-0001-m2-causal-nowcast.py)",
+ "calibration_seeds": [
+  1,
+  20
+ ],
+ "evaluation_seeds": [
+  1001,
+  1040
+ ],
+ "fpr_target_per_week": 0.05,
+ "selected_detector": "slope_z_W6",
+ "calibration": {
+  "slope_z_W3": {
+   "threshold": 2.0958,
+   "fpr_week": 0.05,
+   "fpr_wilson95": [
+    0.0411,
+    0.0607
+   ],
+   "false_alarms": 95,
+   "non_surge_weeks": 1900,
+   "recall_week": 0.2471,
+   "recall_wilson95": [
+    0.2166,
+    0.2804
+   ],
+   "surge_weeks": 700,
+   "episodes": 100,
+   "episodes_detected": 91,
+   "episode_detection_rate": 0.91,
+   "latency_weeks_median": 1,
+   "latency_weeks_p90": 3
+  },
+  "slope_z_W4": {
+   "threshold": 2.2589,
+   "fpr_week": 0.05,
+   "fpr_wilson95": [
+    0.0411,
+    0.0607
+   ],
+   "false_alarms": 95,
+   "non_surge_weeks": 1900,
+   "recall_week": 0.4329,
+   "recall_wilson95": [
+    0.3966,
+    0.4698
+   ],
+   "surge_weeks": 700,
+   "episodes": 100,
+   "episodes_detected": 99,
+   "episode_detection_rate": 0.99,
+   "latency_weeks_median": 1,
+   "latency_weeks_p90": 3
+  },
+  "slope_z_W5": {
+   "threshold": 2.4941,
+   "fpr_week": 0.05,
+   "fpr_wilson95": [
+    0.0411,
+    0.0607
+   ],
+   "false_alarms": 95,
+   "non_surge_weeks": 1900,
+   "recall_week": 0.5743,
+   "recall_wilson95": [
+    0.5373,
+    0.6104
+   ],
+   "surge_weeks": 700,
+   "episodes": 100,
+   "episodes_detected": 99,
+   "episode_detection_rate": 0.99,
+   "latency_weeks_median": 1,
+   "latency_weeks_p90": 2
+  },
+  "slope_z_W6": {
+   "threshold": 2.825,
+   "fpr_week": 0.05,
+   "fpr_wilson95": [
+    0.0411,
+    0.0607
+   ],
+   "false_alarms": 95,
+   "non_surge_weeks": 1900,
+   "recall_week": 0.6986,
+   "recall_wilson95": [
+    0.6636,
+    0.7314
+   ],
+   "surge_weeks": 700,
+   "episodes": 100,
+   "episodes_detected": 100,
+   "episode_detection_rate": 1.0,
+   "latency_weeks_median": 1,
+   "latency_weeks_p90": 2
+  },
+  "upstream_surge_z": {
+   "threshold": 1.3179,
+   "fpr_week": 0.05,
+   "fpr_wilson95": [
+    0.0411,
+    0.0607
+   ],
+   "false_alarms": 95,
+   "non_surge_weeks": 1900,
+   "recall_week": 0.6271,
+   "recall_wilson95": [
+    0.5907,
+    0.6622
+   ],
+   "surge_weeks": 700,
+   "episodes": 100,
+   "episodes_detected": 98,
+   "episode_detection_rate": 0.98,
+   "latency_weeks_median": 1,
+   "latency_weeks_p90": 2
+  }
+ },
+ "evaluation": {
+  "slope_z_W3": {
+   "threshold": 2.0958,
+   "fpr_week": 0.055,
+   "fpr_wilson95": [
+    0.0482,
+    0.0627
+   ],
+   "false_alarms": 209,
+   "non_surge_weeks": 3800,
+   "recall_week": 0.2314,
+   "recall_wilson95": [
+    0.2101,
+    0.2542
+   ],
+   "surge_weeks": 1400,
+   "episodes": 200,
+   "episodes_detected": 177,
+   "episode_detection_rate": 0.885,
+   "latency_weeks_median": 1,
+   "latency_weeks_p90": 4
+  },
+  "slope_z_W4": {
+   "threshold": 2.2589,
+   "fpr_week": 0.0589,
+   "fpr_wilson95": [
+    0.0519,
+    0.0669
+   ],
+   "false_alarms": 224,
+   "non_surge_weeks": 3800,
+   "recall_week": 0.3979,
+   "recall_wilson95": [
+    0.3725,
+    0.4237
+   ],
+   "surge_weeks": 1400,
+   "episodes": 200,
+   "episodes_detected": 192,
+   "episode_detection_rate": 0.96,
+   "latency_weeks_median": 1,
+   "latency_weeks_p90": 3
+  },
+  "slope_z_W5": {
+   "threshold": 2.4941,
+   "fpr_week": 0.0458,
+   "fpr_wilson95": [
+    0.0396,
+    0.0529
+   ],
+   "false_alarms": 174,
+   "non_surge_weeks": 3800,
+   "recall_week": 0.5929,
+   "recall_wilson95": [
+    0.5669,
+    0.6183
+   ],
+   "surge_weeks": 1400,
+   "episodes": 200,
+   "episodes_detected": 200,
+   "episode_detection_rate": 1.0,
+   "latency_weeks_median": 1,
+   "latency_weeks_p90": 3
+  },
+  "slope_z_W6": {
+   "threshold": 2.825,
+   "fpr_week": 0.0439,
+   "fpr_wilson95": [
+    0.0379,
+    0.0509
+   ],
+   "false_alarms": 167,
+   "non_surge_weeks": 3800,
+   "recall_week": 0.7129,
+   "recall_wilson95": [
+    0.6886,
+    0.7359
+   ],
+   "surge_weeks": 1400,
+   "episodes": 200,
+   "episodes_detected": 200,
+   "episode_detection_rate": 1.0,
+   "latency_weeks_median": 1,
+   "latency_weeks_p90": 2
+  },
+  "upstream_surge_z": {
+   "threshold": 1.3179,
+   "fpr_week": 0.0537,
+   "fpr_wilson95": [
+    0.047,
+    0.0613
+   ],
+   "false_alarms": 204,
+   "non_surge_weeks": 3800,
+   "recall_week": 0.6336,
+   "recall_wilson95": [
+    0.608,
+    0.6584
+   ],
+   "surge_weeks": 1400,
+   "episodes": 200,
+   "episodes_detected": 196,
+   "episode_detection_rate": 0.98,
+   "latency_weeks_median": 1,
+   "latency_weeks_p90": 3
+  }
+ },
+ "evaluation_per_country_selected": {
+  "A_single_wave": {
+   "threshold": 2.825,
+   "fpr_week": 0.0653,
+   "fpr_wilson95": [
+    0.0494,
+    0.0857
+   ],
+   "false_alarms": 47,
+   "non_surge_weeks": 720,
+   "recall_week": 0.7656,
+   "recall_wilson95": [
+    0.7162,
+    0.8087
+   ],
+   "surge_weeks": 320,
+   "episodes": 40,
+   "episodes_detected": 40,
+   "episode_detection_rate": 1.0,
+   "latency_weeks_median": 1,
+   "latency_weeks_p90": 2,
+   "nowcast": {
+    "mean_wis": 22.831,
+    "coverage_90": 0.7346,
+    "coverage_50": 0.3308,
+    "n": 1040
+   },
+   "upstream_nowcast": {
+    "mean_wis": 16.173,
+    "coverage_90": 0.9298,
+    "coverage_50": 0.7067,
+    "n": 1040
+   }
+  },
+  "B_double_wave": {
+   "threshold": 2.825,
+   "fpr_week": 0.0589,
+   "fpr_wilson95": [
+    0.0423,
+    0.0816
+   ],
+   "false_alarms": 33,
+   "non_surge_weeks": 560,
+   "recall_week": 0.7375,
+   "recall_wilson95": [
+    0.6964,
+    0.7749
+   ],
+   "surge_weeks": 480,
+   "episodes": 80,
+   "episodes_detected": 80,
+   "episode_detection_rate": 1.0,
+   "latency_weeks_median": 1,
+   "latency_weeks_p90": 2,
+   "nowcast": {
+    "mean_wis": 25.293,
+    "coverage_90": 0.7115,
+    "coverage_50": 0.3413,
+    "n": 1040
+   },
+   "upstream_nowcast": {
+    "mean_wis": 15.368,
+    "coverage_90": 0.9567,
+    "coverage_50": 0.6837,
+    "n": 1040
+   }
+  },
+  "C_endemic_null": {
+   "threshold": 2.825,
+   "fpr_week": 0.0394,
+   "fpr_wilson95": [
+    0.0292,
+    0.053
+   ],
+   "false_alarms": 41,
+   "non_surge_weeks": 1040,
+   "recall_week": null,
+   "recall_wilson95": [
+    null,
+    null
+   ],
+   "surge_weeks": 0,
+   "episodes": 0,
+   "episodes_detected": 0,
+   "episode_detection_rate": null,
+   "latency_weeks_median": null,
+   "latency_weeks_p90": null,
+   "nowcast": {
+    "mean_wis": 20.702,
+    "coverage_90": 0.7231,
+    "coverage_50": 0.3154,
+    "n": 1040
+   },
+   "upstream_nowcast": {
+    "mean_wis": 15.025,
+    "coverage_90": 0.9163,
+    "coverage_50": 0.6913,
+    "n": 1040
+   }
+  },
+  "D_drifting_delay": {
+   "threshold": 2.825,
+   "fpr_week": 0.0319,
+   "fpr_wilson95": [
+    0.0214,
+    0.0475
+   ],
+   "false_alarms": 23,
+   "non_surge_weeks": 720,
+   "recall_week": 0.7906,
+   "recall_wilson95": [
+    0.7427,
+    0.8316
+   ],
+   "surge_weeks": 320,
+   "episodes": 40,
+   "episodes_detected": 40,
+   "episode_detection_rate": 1.0,
+   "latency_weeks_median": 1,
+   "latency_weeks_p90": 2,
+   "nowcast": {
+    "mean_wis": 25.794,
+    "coverage_90": 0.7154,
+    "coverage_50": 0.3337,
+    "n": 1040
+   },
+   "upstream_nowcast": {
+    "mean_wis": 16.449,
+    "coverage_90": 0.9298,
+    "coverage_50": 0.6558,
+    "n": 1040
+   }
+  },
+  "E_low_count": {
+   "threshold": 2.825,
+   "fpr_week": 0.0303,
+   "fpr_wilson95": [
+    0.0202,
+    0.045
+   ],
+   "false_alarms": 23,
+   "non_surge_weeks": 760,
+   "recall_week": 0.5214,
+   "recall_wilson95": [
+    0.463,
+    0.5793
+   ],
+   "surge_weeks": 280,
+   "episodes": 40,
+   "episodes_detected": 40,
+   "episode_detection_rate": 1.0,
+   "latency_weeks_median": 1,
+   "latency_weeks_p90": 3,
+   "nowcast": {
+    "mean_wis": 9.109,
+    "coverage_90": 0.8212,
+    "coverage_50": 0.4288,
+    "n": 1040
+   },
+   "upstream_nowcast": {
+    "mean_wis": 7.351,
+    "coverage_90": 0.9702,
+    "coverage_50": 0.6913,
+    "n": 1040
+   }
+  }
+ },
+ "nowcast_eval_this_model": {
+  "mean_wis": 20.746,
+  "coverage_90": 0.7412,
+  "coverage_50": 0.35,
+  "n": 5200
+ },
+ "nowcast_eval_upstream_model": {
+  "mean_wis": 14.073,
+  "coverage_90": 0.9406,
+  "coverage_50": 0.6858,
+  "n": 5200
+ },
+ "nowcast_cal_this_model": {
+  "mean_wis": 20.762,
+  "coverage_90": 0.7331,
+  "coverage_50": 0.3581,
+  "n": 2600
+ },
+ "nowcast_cal_upstream_model": {
+  "mean_wis": 14.031,
+  "coverage_90": 0.9392,
+  "coverage_50": 0.6862,
+  "n": 2600
+ },
+ "sanity_upstream_seed_20261129": {
+  "upstream_reported_wis": 14.11,
+  "recomputed_upstream_wis_via_generate": 14.11
+ },
+ "eval_false_alarm_locations_selected": {
+  "within_2wk_before_labelled_onset": 54,
+  "other": 113
+ }
+}
