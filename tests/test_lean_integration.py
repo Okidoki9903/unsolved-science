@@ -37,6 +37,18 @@ class LibraryData(unittest.TestCase):
         subprocess.run([sys.executable, "scripts/build_lean_libraries.py"], cwd=ROOT, check=True, capture_output=True)
         self.assertEqual(before, (ROOT / "web/data/lean-libraries.json").read_bytes(), "run scripts/build_lean_libraries.py")
 
+    def test_lean_libraries_rejects_unknown_group(self) -> None:
+        result = subprocess.run(
+            [sys.executable, "tools/unsolved.py", "lean-libs", "--group", "physic"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("Unknown Lean library group 'physic'", result.stderr)
+        self.assertIn("physics", result.stderr)
+        self.assertEqual(result.stdout, "")
+
     def test_libraries_well_formed(self) -> None:
         doc = leanlib.load()
         seen = set()
