@@ -242,6 +242,18 @@ class StaticGate(unittest.TestCase):
         self.assertNotIn("admit", code)
         self.assertIn("theorem h'", code)
 
+    def test_multiline_string_preserves_diagnostic_line_numbers(self) -> None:
+        import tempfile
+
+        src = 'def message := "sorry\nsecond line\nthird line"\ntheorem example : True := sorry\n'
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "LineNumbers.lean"
+            path.write_text(src, encoding="utf-8")
+            result = self.scan(path)
+        errors = [error for error in result.errors if "sorry" in error]
+        self.assertEqual(len(errors), 1, result.errors)
+        self.assertTrue(errors[0].endswith("line(s) 4"), errors)
+
     def test_imports_whitelisted(self) -> None:
         tmp = ROOT / "formal" / "selftest" / "_tmp_import.lean"
         try:
