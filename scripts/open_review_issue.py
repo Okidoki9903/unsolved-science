@@ -218,6 +218,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--watchers", default=str(DEFAULT_WATCHERS_PATH))
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
+    if any(not path.strip() for path in args.submission_path):
+        ap.error("--submission-path must not be blank")
 
     import os
     token = os.environ.get("GITHUB_TOKEN", "")
@@ -226,7 +228,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     packets = brp.select_review_packets(online_prior_art=False)
-    wanted = {p.replace("\\", "/") for p in args.submission_path if p.strip()}
+    wanted = {p.replace("\\", "/") for p in args.submission_path}
     if wanted:
         packets = [p for p in packets if p["submission_path"] in wanted]
 
