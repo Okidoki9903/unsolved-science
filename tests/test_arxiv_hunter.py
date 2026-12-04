@@ -391,6 +391,28 @@ class ArxivInvariantHunterTests(unittest.TestCase):
             self.assertEqual(hunter.validate_staging_batch(written), [])
             self.assertEqual(len(written["candidates"]), 10)
 
+    def test_cli_rejects_out_of_range_windows_without_replacing_staging(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            fixture = pathlib.Path(td) / "feed.xml"
+            fixture.write_text(_feed_xml([]), encoding="utf-8")
+            out_file = pathlib.Path(td) / "arxiv_candidates.json"
+            previous = '{"candidates": []}\n'
+            for window in ("0", "721"):
+                with self.subTest(window=window):
+                    out_file.write_text(previous, encoding="utf-8")
+                    proc = subprocess.run(
+                        [
+                            sys.executable, "-S", str(ROOT / "scripts" / "arxiv_invariant_hunter.py"),
+                            "--offline", "--xml-fixture", str(fixture), "--out", str(out_file),
+                            "--window-hours", window,
+                        ],
+                        capture_output=True,
+                        text=True,
+                    )
+                    self.assertEqual(proc.returncode, 2, proc.stderr or proc.stdout)
+                    self.assertIn("--window-hours must be between 1 and 720", proc.stderr)
+                    self.assertEqual(out_file.read_text(encoding="utf-8"), previous)
+
     def test_nightly_workflow_configuration(self) -> None:
         wf = (ROOT / ".github" / "workflows" / "arxiv-invariant-hunter.yml").read_text(encoding="utf-8")
         for token in (
