@@ -68,11 +68,21 @@ class ClimateEarthVerifier(DomainVerifier):
         if any(not math.isfinite(x) for x in lats + fc + gt):
             return VerificationResult(problem_id, self.name, "FAIL", "weatherbench2_lat_rmse", higher_is_better=False, logs=["Non-finite values in forecast arrays."])
 
-        rmse = latitude_weighted_rmse(lats, fc, gt)
         acc = None
-        if "climatology" in payload and len(payload["climatology"]) == len(lats):
-            acc = latitude_weighted_acc(lats, fc, gt, [float(x) for x in payload["climatology"]])
+        if "climatology" in payload:
+            raw_climatology = payload["climatology"]
+            try:
+                climatology = [float(x) for x in raw_climatology] if isinstance(raw_climatology, list) else []
+            except (TypeError, ValueError, OverflowError):
+                climatology = []
+            if len(climatology) != len(lats) or any(not math.isfinite(x) for x in climatology):
+                return VerificationResult(
+                    problem_id, self.name, "FAIL", "weatherbench2_lat_rmse", higher_is_better=False,
+                    logs=["`climatology` must be an array with one finite numeric value per latitude."],
+                )
+            acc = latitude_weighted_acc(lats, fc, gt, climatology)
 
+        rmse = latitude_weighted_rmse(lats, fc, gt)
         record = float(payload.get("record_threshold", rmse + 1.0))
         ok = rmse < record
         logs = [f"WeatherBench 2 evaluation: lat_weighted_rmse={rmse} (record<{record})" + (f", ACC={acc}" if acc is not None else "")]
