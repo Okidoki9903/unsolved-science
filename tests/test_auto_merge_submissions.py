@@ -5,6 +5,7 @@ from __future__ import annotations
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / ".github" / "scripts"))
@@ -858,6 +859,12 @@ class GraphQLCacheAndRebaseTests(unittest.TestCase):
         self.assertEqual(client.get_pr_calls, 0)
         self.assertIn("202:sha-dead-gql", cache)
         self.assertNotIn("201:sha-red-gql", cache)  # transient CI failure is not permanently cached
+
+    def test_status_cache_ignores_invalid_utf8(self) -> None:
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "automerge-status-cache.json"
+            path.write_bytes(b"\xff")
+            self.assertEqual(am.load_status_cache(path), {})
 
     def test_status_cache_skips_spec_audit_with_zero_rest_calls_on_second_sweep(self) -> None:
         client = _FakeClient()

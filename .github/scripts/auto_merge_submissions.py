@@ -225,7 +225,7 @@ def load_status_cache(path: str | pathlib.Path | None) -> dict[str, str]:
         return {}
     try:
         raw = json.loads(p.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return {}
     if not isinstance(raw, dict):
         return {}
