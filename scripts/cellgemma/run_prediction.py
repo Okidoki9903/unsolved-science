@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import pathlib
+import re
 import shlex
 import sys
 from typing import Any
@@ -143,7 +144,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--hash-weights", type=pathlib.Path, default=None, help="Print SHA-256 JSON for weights in DIR and exit")
     ap.add_argument("--weights-dir", type=pathlib.Path, default=None, help="Local directory containing downloaded google/cellgemma-e4b")
     ap.add_argument("--model-id", default=pu.OFFICIAL_MODEL_ID)
-    ap.add_argument("--revision", default=pu.OFFICIAL_REVISION)
+    ap.add_argument("--revision", default=pu.OFFICIAL_REVISION, help="Full 40-character lowercase hex commit SHA")
     ap.add_argument("--decoder", default="tahoe", help="Stage 2 decoder name (e.g. tahoe, k562) or 'none'")
     ap.add_argument("--decoder-rationale", default="Matched to assay and human cell context normalization.")
     ap.add_argument("--perturbation-kind", choices=["small_molecule", "crispr", "cytokine", "clinical_treatment"], default="small_molecule")
@@ -181,6 +182,10 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         print(json.dumps(hashes, indent=2))
         return 0
+
+    if not args.assemble_prompt_only and not re.fullmatch(r"[0-9a-f]{40}", args.revision):
+        print("error: --revision must be a full 40-character lowercase hex commit SHA", file=sys.stderr)
+        return 2
 
     if args.seed is None or args.seed < 0:
         print("error: --seed <non-negative integer> is required for reproducible submissions", file=sys.stderr)
