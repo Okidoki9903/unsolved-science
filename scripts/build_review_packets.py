@@ -158,7 +158,7 @@ def build_packet(
         "title": title,
         "domain": domain,
         "subdomain": subdomain,
-        "contributor": str(entry.get("contributor") or submission_data.get("github_handle") or ""),
+        "contributor": str(entry.get("handle") or entry.get("contributor") or submission_data.get("github_handle") or ""),
         "date": str(entry.get("date") or submission_data.get("date") or ""),
         "novelty_class": novelty_class,
         "novelty_label": novelty_label,
@@ -208,6 +208,7 @@ def select_review_packets(
     *,
     submissions: list[sl.Result] | None = None,
     online_prior_art: bool = False,
+    for_issue_routing: bool = False,
 ) -> list[dict[str, Any]]:
     """Build review packets for all merged submissions eligible for expert review."""
     cat = sl.catalog()
@@ -234,16 +235,18 @@ def select_review_packets(
         if nclass not in ELIGIBLE_NOVELTY_CLASSES and rec_status != "new_record":
             continue
         pid = str(entry.get("problem_id") or "").upper()
-        packets.append(
-            build_packet(
-                entry,
-                res.data,
-                cat.get(pid),
-                reviews_map=reviews_map,
-                overlay_entry=overlays.get(rel_path),
-                online_prior_art=online_prior_art,
-            )
+        packet = build_packet(
+            entry,
+            res.data,
+            cat.get(pid),
+            reviews_map=reviews_map,
+            overlay_entry=overlays.get(rel_path),
+            online_prior_art=online_prior_art,
         )
+        if for_issue_routing:
+            # Watcher matching uses the submission handle to exclude the submitter.
+            packet["contributor"] = str(res.data.get("github_handle") or "")
+        packets.append(packet)
     packets.sort(key=lambda p: (p["date"], p["problem_id"], p["slug"]), reverse=True)
     return packets
 
@@ -307,7 +310,7 @@ def render_packet_html(packet: dict[str, Any]) -> str:
     <header class="page-head">
       <div class="section-kicker">Expert Review Packet · {pid} · {_esc(packet['status'])}</div>
       <h1 class="page-title">{title}</h1>
-      <p class="page-sub">Novelty class: <strong>{_esc(packet['novelty_label'])}</strong> · Domain: {_esc(packet['domain'])} · Contributor: @{_esc(packet['contributor'])} · Date: {_esc(packet['date'])}</p>
+      <p class="page-sub">Novelty class: <strong>{_esc(packet['novelty_label'])}</strong> · Domain: {_esc(packet['domain'])} · Contributor: {_esc(packet['contributor'])} · Date: {_esc(packet['date'])}</p>
     </header>
 
     <section class="card" style="padding:1.25rem;margin-bottom:1rem;">
@@ -379,7 +382,7 @@ def render_review_index_html(packets: list[dict[str, Any]]) -> str:
                 f'<div class="section-kicker">{_esc(p["problem_id"])} · {_esc(p["novelty_label"])} · <strong>{_esc(p["status"])}</strong></div>'
                 f'<h2><a href="{href}">{_esc(p["title"])}</a></h2>'
                 f'<p>{_esc(imp.get("in_plain_words") or p["technical_statement"]["submission_summary"])}</p>'
-                f'<p style="font-size:0.85rem;opacity:0.8;">Domain: {_esc(p["domain"])} · @{_esc(p["contributor"])} · {_esc(p["date"])} · '
+                f'<p style="font-size:0.85rem;opacity:0.8;">Domain: {_esc(p["domain"])} · {_esc(p["contributor"])} · {_esc(p["date"])} · '
                 f'<a href="{href}">Open review packet</a> · <a href="{_esc(p["review_form_url"])}" rel="noopener noreferrer">Submit review</a></p>'
                 f"</article>"
             )
