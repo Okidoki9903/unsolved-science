@@ -55,10 +55,10 @@ jobs:
         id: plan
         env:
           EVENT_NAME: ${{ github.event_name }}
-          BASE_REF: ${{ github.base_ref }}
         run: |
           if [ "$EVENT_NAME" = "pull_request" ]; then
-            python tools/lean_check.py --changed "origin/${BASE_REF}" --plan "$GITHUB_OUTPUT"
+            # The checkout is the PR merge commit, whose first parent is its base.
+            python tools/lean_check.py --changed "HEAD^1" --plan "$GITHUB_OUTPUT"
           else
             python tools/lean_check.py --all --plan "$GITHUB_OUTPUT"
           fi
@@ -94,9 +94,7 @@ jobs:
 
       - name: Verify changed Lean proofs and check pinned statements
         if: github.event_name == 'pull_request'
-        env:
-          BASE_REF: ${{ github.base_ref }}
-        run: python tools/lean_check.py --require-compile --sandbox --require-kernel-recheck --changed "origin/${BASE_REF}"
+        run: python tools/lean_check.py --require-compile --sandbox --require-kernel-recheck --changed "HEAD^1"
 
       - name: Verify every Lean proof in the repository
         if: github.event_name != 'pull_request'
