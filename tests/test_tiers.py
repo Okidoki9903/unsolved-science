@@ -125,6 +125,20 @@ class MultiTierRankingTests(unittest.TestCase):
         )
         self.assertTrue(ok_match)
 
+    def test_pdf_writeup_passes_documentation_checklist(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            paper = pathlib.Path(td) / "paper.pdf"
+            paper.write_bytes(
+                b"%PDF-1.4\nstream\nBT\n"
+                b"(Problem statement and explicit assumptions for a spherical wall.) Tj\n"
+                b"(Method and limitations for the proof are described here.) Tj\n"
+                b"(Reproduction command and references are included.) Tj\n"
+                b"ET\nendstream\n%%EOF\n"
+            )
+            ok, checks, reasons = ct.check_paper_checklist(paper, allow_full_solved_claim=False)
+            self.assertTrue(ok, reasons)
+            self.assertTrue(all(checks.values()))
+
     def test_overclaim_blocks_t2_but_never_lowers_below_t1(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             sub_dir = pathlib.Path(td)
