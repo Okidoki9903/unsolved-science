@@ -1158,7 +1158,7 @@ def check_submission(
             elif key == "artifact_file" and payload is None and target.suffix == ".json":
                 try:
                     payload = json.loads(target.read_text(encoding="utf-8"))
-                except json.JSONDecodeError as exc:
+                except (UnicodeDecodeError, json.JSONDecodeError) as exc:
                     res.fail(f"artifact_file is not valid JSON: {exc}")
             if target is not None and target.is_file() and target.stat().st_size <= MAX_FILE_BYTES:
                 if key == "proof_file" and target.suffix == ".lean":
