@@ -2,9 +2,14 @@
 """Tests for catalog statement_status='missing' tagging and progress accounting (audit item 11)."""
 from __future__ import annotations
 
+import contextlib
+import io
+import json
 import pathlib
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -51,6 +56,29 @@ class CatalogStatementStatusTests(unittest.TestCase):
         self.assertIn("function statementMissingBadge(", app)
         self.assertIn("Statement missing", app)
         self.assertIn(".stub-badge", styles)
+
+
+class CatalogProblemIDTests(unittest.TestCase):
+    def test_invalid_problem_ids_report_shard_and_row(self) -> None:
+        problem = sl.catalog()["CS-0001"]
+        with tempfile.TemporaryDirectory() as tmp:
+            web = pathlib.Path(tmp)
+            manifest = web / "manifest.json"
+            manifest.write_text(
+                json.dumps({"shards": [{"slug": "formal", "path": "formal.json"}]}),
+                encoding="utf-8",
+            )
+            with patch.multiple(vp, WEB_DIR=web, MANIFEST_PATH=manifest):
+                for problem_id in (1234, None, [], "", "cs-0001"):
+                    with self.subTest(problem_id=problem_id):
+                        (web / "formal.json").write_text(
+                            json.dumps([problem, dict(problem, id=problem_id)]),
+                            encoding="utf-8",
+                        )
+                        output = io.StringIO()
+                        with contextlib.redirect_stdout(output):
+                            self.assertEqual(vp.main(), 1)
+                        self.assertIn("[<formal:1>] ID invalide", output.getvalue())
 
 
 if __name__ == "__main__":
