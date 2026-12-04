@@ -182,6 +182,9 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(hashes, indent=2))
         return 0
 
+    if args.max_new_tokens < 1:
+        parser.error("--max-new-tokens must be a positive integer")
+
     if args.seed is None or args.seed < 0:
         print("error: --seed <non-negative integer> is required for reproducible submissions", file=sys.stderr)
         return 2
