@@ -2,6 +2,8 @@
 """One-click Mathlib4 upstream prep: filters, hygiene, and issue URL (no auto-open)."""
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import sys
 import tempfile
@@ -154,6 +156,19 @@ class IssueLinkTests(unittest.TestCase):
             payload = json.loads((out / "mathlib-candidates.json").read_text(encoding="utf-8"))
             self.assertEqual(payload["counts"]["ready"], 1)
             self.assertIn("Open a pre-filled mathlib4 issue", md)
+
+
+class LimitTests(unittest.TestCase):
+    def test_negative_limit_fails_without_writing_a_pack(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            output_dir = root / "pack"
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr), self.assertRaises(SystemExit) as exc:
+                mp.main(["--root", str(root), "--output-dir", str(output_dir), "--limit", "-1"])
+            self.assertEqual(exc.exception.code, 2)
+            self.assertIn("--limit must be 0 or greater", stderr.getvalue())
+            self.assertFalse(output_dir.exists())
 
 
 def _write_feed(root: Path, entries: list[dict]) -> None:
