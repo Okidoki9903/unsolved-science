@@ -2,9 +2,13 @@
 """Tests for catalog statement_status='missing' tagging and progress accounting (audit item 11)."""
 from __future__ import annotations
 
+import io
 import pathlib
 import sys
+import tempfile
 import unittest
+from contextlib import redirect_stdout
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -16,6 +20,30 @@ import validate_problems as vp  # noqa: E402
 
 
 class CatalogStatementStatusTests(unittest.TestCase):
+    def test_catalog_shard_must_be_an_array(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            web = pathlib.Path(tmp)
+            manifest = web / "manifest.json"
+            manifest.write_text(
+                '{"shards": [{"slug": "formal", "path": "formal.json"}]}',
+                encoding="utf-8",
+            )
+            shard = web / "formal.json"
+            with patch.multiple(vp, WEB_DIR=web, MANIFEST_PATH=manifest):
+                for contents in ("{}", '{"problems": []}', "null"):
+                    with self.subTest(contents=contents):
+                        shard.write_text(contents, encoding="utf-8")
+                        output = io.StringIO()
+                        with redirect_stdout(output):
+                            result = vp.main()
+                        self.assertEqual(result, 1)
+                        self.assertIn("formal.json", output.getvalue())
+                        self.assertIn("tableau JSON attendu", output.getvalue())
+
+                shard.write_text("[]", encoding="utf-8")
+                with redirect_stdout(io.StringIO()):
+                    self.assertEqual(vp.main(), 0)
+
     def test_every_template_entry_is_marked_missing(self) -> None:
         cat = sl.catalog()
         self.assertEqual(len(cat), 6681)
