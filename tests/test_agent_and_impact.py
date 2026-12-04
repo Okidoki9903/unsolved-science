@@ -9,9 +9,30 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import classify_impact  # noqa: E402
 import impact_context as ic  # noqa: E402
 
 WEB = ROOT / "web"
+
+
+class ImpactRankTests(unittest.TestCase):
+    def test_classifier_preserves_explicit_ranks_for_curated_entries(self) -> None:
+        problems = json.loads((WEB / "data" / "shards" / "health-sciences.json").read_text(encoding="utf-8"))
+        curated = [p for p in problems if p["source_type"] == "curated" and p.get("impact_rank")]
+        self.assertTrue(curated)
+        for problem in curated:
+            with self.subTest(problem=problem["id"]):
+                self.assertEqual(classify_impact.classify_problem(problem), problem["impact_rank"])
+
+    def test_classifier_still_infers_ranks_for_imports_and_unranked_entries(self) -> None:
+        problem = {"title": "Graph colouring conjecture"}
+        self.assertEqual(classify_impact.classify_problem({**problem, "source_type": "curated"}), "nobel")
+        self.assertEqual(
+            classify_impact.classify_problem({
+                **problem, "source_type": "openalex_literature", "impact_rank": "frontier"
+            }),
+            "nobel",
+        )
 
 
 class AgentBriefTests(unittest.TestCase):
