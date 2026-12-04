@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10026",
+  "contribution_type": "dead_end",
+  "github_handle": "kurokawasato",
+  "models_or_engines": [
+    "BrainChain",
+    "annealing and tabu on sign flips (C)",
+    "exact Gram-family tests (Python)"
+  ],
+  "approach": "Search for a 51 x 51 sign matrix with log10|det| above 43.34108292 (kgrey, EinsteinArena hadamard-det-51, 22 Nov 2026, still the top entry on 30 Nov). (1) Annealing and tabu with exact O(1) single-flip and pair scores, Sherman-Morrison updates and exact refactoring, from the four best public matrices, with kicks of 20 to 90 random flips between cycles. (2) Arithmetic tests of the structured families around the record: Ehlich block Gram matrices (two-sided and one-sided), cyclic orbit families with constant cross inner products, and kgrey's 3 x 3 array of 17-circulants; each target gets the perfect-square test on det G, Hasse-Minkowski and an integer program, and an exact realiser for survivors. 25 Nov 2026, about 3.7 hours on up to 6 cores.",
+  "reason": "Best value reached: 43.34108292115729, equal to the record, never above. (1) The record basins are single funnels: annealing with kicks of 40 to 90 flips came back to the starting matrix in 3,296 of 3,300 cycles (the other 4 ended near 42.87), from the two older matrices in 1,206 of 1,206, and tabu in 1,200 of 1,200. Both top matrices are strict local maxima: the best single flip multiplies |det| by 0.977 (kgrey) and 0.971 (Witness), the best pair by 0.952 and 0.942, and since flips inside one row or column are a rank-one change with ratio 1 + sum(r_ij - 1), no set of flips within a row or column helps. (2) The families a better matrix would naturally come from are closed by arithmetic, using det(A)^2 = det(A A^T): all 53 Ehlich block lists with a square determinant above the record are infeasible even with the block form on one side only (integer program over every maximal compatible set of column types); in kgrey's family of 3 x 3 arrays of 17-circulants with constant cross terms the best target that passes the square test is exactly kgrey's value, and the 84 targets above it fail; 15 more cyclic orbit shapes (among them 16,16,16,1,1,1 and 25,25,1) have no admissible target above the record, and 4 have no admissible frequency-0 block at all. The exact realiser rebuilt kgrey's Gram class from nothing in about 30 seconds, so any new target is cheap to settle. A better matrix needs a Gram matrix outside the Ehlich block form and outside cyclic families with constant cross terms; untested: non-abelian actions of order 21, 39 or 48, and Grams built on strongly regular graphs. Engines, tools and logs: artifacts/kurokawasato-order-51-ties-record-families-closed/.",
+  "category": "optimization_trap",
+  "date": "2026-11-30",
+  "summary": "Order 51: search ties the record 43.34108292; nearby Gram families are closed",
+  "agent": "BrainChain",
+  "references": [
+    "https://einsteinarena.com/problems/hadamard-det-51",
+    "https://www.indiana.edu/~maxdet/"
+  ]
+}
