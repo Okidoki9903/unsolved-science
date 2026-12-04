@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import math
 import pathlib
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -569,6 +570,24 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
         )
         self.assertEqual(out["triage"]["verdict"], "PASS_TO_VERIFIER")
         self.assertTrue(out["can_mark_solved"])
+
+
+class TestTriageBaseRef(unittest.TestCase):
+    def test_missing_base_reports_git_error_without_running_triage(self) -> None:
+        base = "refs/heads/nonexistent-triage-test-base"
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/ci_triage_and_verify.py"), "--base", base],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(f"Could not compare CI triage base {base!r} with HEAD", result.stderr)
+        self.assertIn("fatal:", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertEqual(result.stdout, "")
 
 
 if __name__ == "__main__":

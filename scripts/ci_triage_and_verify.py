@@ -100,7 +100,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Loaded {len(PLUGINS)} domain verifier plugins: {sorted(PLUGINS.keys())}")
         return 0
 
-    files = changed_files(args.base)
+    try:
+        files = changed_files(args.base)
+    except subprocess.CalledProcessError as exc:
+        detail = exc.stderr.strip() if exc.stderr else f"git diff exited {exc.returncode}"
+        print(f"Could not compare CI triage base {args.base!r} with HEAD: {detail}", file=sys.stderr)
+        return 1
     tamper_errs = check_grader_readonly(files)
     if tamper_errs:
         for e in tamper_errs:
