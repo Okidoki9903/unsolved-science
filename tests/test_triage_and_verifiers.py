@@ -508,6 +508,21 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_t.verdict, "PASS")
             self.assertAlmostEqual(r_t.metric_value or 0.0, 0.5, places=6)
 
+    def test_thomson_rejects_malformed_point_rows(self) -> None:
+        plugin = resolve_plugin("PHYS-0002")
+        malformed = (None, "001", [0, 0, "north"], [0, 0, None], [0, 0, 10**400])
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "thomson.json"
+            for point in malformed:
+                with self.subTest(point=point):
+                    path.write_text(
+                        json.dumps({"points": [[0, 0, -1], point], "record_threshold": 0.6}),
+                        encoding="utf-8",
+                    )
+                    result = plugin.verify("PHYS-0002", path)
+                    self.assertEqual(result.verdict, "FAIL")
+                    self.assertIn("Invalid 3D point at index 1.", result.logs)
+
     def test_cs_algorithms_matmul_and_codetables(self) -> None:
         plugin = resolve_plugin("CS-0001")
         strassen = ROOT / "verifiers" / "cs-0001-matmul-rank" / "example_strassen_2x2.json"

@@ -110,9 +110,15 @@ class PhysicsQuantumVerifier(DomainVerifier):
 
         norm_pts: list[tuple[float, float, float]] = []
         for idx, p in enumerate(pts):
-            if len(p) != 3 or any(not math.isfinite(float(v)) for v in p):
+            coords = None
+            if isinstance(p, list) and len(p) == 3:
+                try:
+                    coords = tuple(float(value) for value in p)
+                except (TypeError, ValueError, OverflowError):
+                    pass
+            if coords is None or not all(math.isfinite(value) for value in coords):
                 return VerificationResult(problem_id, self.name, "FAIL", "thomson_coulomb_energy", higher_is_better=False, logs=[f"Invalid 3D point at index {idx}."])
-            x, y, z = float(p[0]), float(p[1]), float(p[2])
+            x, y, z = coords
             norm = math.sqrt(x * x + y * y + z * z)
             if abs(norm - 1.0) > 1e-5:
                 return VerificationResult(problem_id, self.name, "FAIL", "thomson_coulomb_energy", higher_is_better=False, logs=[f"Point {idx} not on unit sphere (||r||={norm:.6f})."])
