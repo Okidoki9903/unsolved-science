@@ -160,6 +160,21 @@ class CellResponsePredictionTests(unittest.TestCase):
         self.assertTrue(res.ok, res.errors)
         self.assertTrue(any("computational prediction, not a lab result" in h.lower() for h in res.human_review))
 
+    def test_stage2_requires_a_prediction_vector(self) -> None:
+        baseline = {"genes": ["MYC"], "baseline_expression": [1.0]}
+        sub_path, _ = self._write_fixture("stage2-baseline-only", stage2_obj=baseline)
+        res = sl.check_submission(sub_path, lambda _pid: None)
+        self.assertFalse(res.ok)
+        self.assertTrue(any("prediction vector" in error for error in res.errors), res.errors)
+
+        for key in ("predicted_expression", "lfc", "residual_delta"):
+            with self.subTest(key=key):
+                payload = {**baseline, key: [0.0]}
+                self.assertEqual(crc.validate_stage2_payload(json.dumps(payload)), [])
+                payload["baseline_expression"] = []
+                errors = crc.validate_stage2_payload(json.dumps(payload))
+                self.assertTrue(any("baseline_expression" in error for error in errors), errors)
+
     def test_rejects_mutable_revision_missing_seed_missing_smiles_bad_hash_and_prose(self) -> None:
         # 1. Mutable revision ("main")
         p1, _ = self._write_fixture("bad-rev", override_crp={"revision": "main"})
