@@ -2,7 +2,6 @@
 """Generate web/sitemap.xml for Unsolved Science static routes."""
 from __future__ import annotations
 
-import datetime as dt
 import pathlib
 import sys
 
@@ -24,12 +23,10 @@ ROUTES = [
 
 
 def main() -> int:
-    today = dt.date.today().isoformat()
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, prio, freq in ROUTES:
         lines.append("  <url>")
         lines.append(f"    <loc>{BASE}{path}</loc>")
-        lines.append(f"    <lastmod>{today}</lastmod>")
         lines.append(f"    <changefreq>{freq}</changefreq>")
         lines.append(f"    <priority>{prio}</priority>")
         lines.append("  </url>")
