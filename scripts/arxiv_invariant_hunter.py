@@ -199,7 +199,7 @@ def _parse_iso_utc(ts: str) -> dt.datetime | None:
         if parsed.tzinfo is None:
             parsed = parsed.replace(tzinfo=dt.timezone.utc)
         return parsed.astimezone(dt.timezone.utc)
-    except ValueError:
+    except (ValueError, OverflowError):
         return None
 
 

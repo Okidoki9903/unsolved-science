@@ -122,6 +122,24 @@ class ArxivInvariantHunterTests(unittest.TestCase):
     def test_empty_atom_feed_is_valid(self) -> None:
         self.assertEqual(hunter.parse_arxiv_xml(_feed_xml([]), now=REF_NOW), [])
 
+    def test_recency_filter_handles_timestamps_outside_the_utc_range(self) -> None:
+        title = "A Sharp Worst-Case Schedulability Lemma"
+        abstract = "We prove a tight worst-case response-time bound for arbitration."
+        underflow = "0001-01-01T00:00:00+01:00"
+        overflow = "9999-12-31T23:59:59-01:00"
+        xml = _feed_xml([
+            _entry_xml("2612.00101", title, abstract, published=underflow),
+            _entry_xml("2612.00102", title, abstract, updated=overflow),
+            _entry_xml("2612.00103", title, abstract, published=underflow, updated=overflow),
+            _entry_xml("2612.00104", title, abstract),
+        ])
+
+        papers = hunter.parse_arxiv_xml(xml, now=REF_NOW)
+        self.assertEqual(
+            [paper["paper_id"] for paper in papers],
+            ["2612.00101", "2612.00102", "2612.00104"],
+        )
+
     def test_signal_filtering_keeps_falsifiable_lemmas_and_drops_noise(self) -> None:
         papers = [
             {
