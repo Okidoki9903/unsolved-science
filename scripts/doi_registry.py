@@ -88,6 +88,8 @@ def normalize_registry(payload: Any, *, source: str = "registry") -> dict[str, A
         doi = str(rec.get("doi") or "").strip()
         if not doi:
             continue
+        if pid in entries:
+            raise DoiRegistryError(f"Invalid DOI registry (duplicate problem ID {pid}): {source}")
         entries[pid] = normalize_record(pid, rec)
     return {
         "updated_at": str(payload.get("updated_at") or ""),
