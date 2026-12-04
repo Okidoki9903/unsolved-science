@@ -103,6 +103,22 @@ class Matching(unittest.TestCase):
         self.assertEqual(js_ids, py_ids)
 
 
+class ChangedRef(unittest.TestCase):
+    def test_changed_requires_a_commit_ref(self) -> None:
+        for ref in ("refs/heads/missing-lean-check-test-base", "HEAD^{tree}", ""):
+            with self.subTest(ref=ref):
+                proc = subprocess.run(
+                    [sys.executable, "tools/lean_check.py", "--changed", ref, "--static-only"],
+                    cwd=ROOT,
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(proc.returncode, 2, proc.stderr)
+                self.assertIn("--changed: expected a commit ref", proc.stderr)
+                self.assertIn(repr(ref), proc.stderr)
+                self.assertNotIn("Traceback", proc.stderr)
+
+
 class StaticGate(unittest.TestCase):
     def scan(self, path: pathlib.Path) -> lean_check.LeanResult:
         return lean_check.check_file(path, static_only=True)

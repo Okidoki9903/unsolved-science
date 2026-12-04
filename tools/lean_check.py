@@ -592,12 +592,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     base = None
-    if a.changed:
-        base = subprocess.check_output(
-            ["git", "-C", str(ROOT), "rev-parse", "--verify", f"{a.changed}^{{commit}}"], text=True,
-        ).strip()
+    if a.changed is not None:
+        try:
+            base = subprocess.check_output(
+                ["git", "-C", str(ROOT), "rev-parse", "--verify", "--quiet", "--end-of-options",
+                 f"{a.changed}^{{commit}}"],
+                text=True,
+            ).strip()
+        except subprocess.CalledProcessError:
+            ap.error(f"--changed: expected a commit ref, got {a.changed!r}")
     paths = [pathlib.Path(os.path.abspath(f)) for f in a.files]
-    if a.changed:
+    if base is not None:
         paths += changed_lean(base)
     if a.all:
         paths += all_lean()
