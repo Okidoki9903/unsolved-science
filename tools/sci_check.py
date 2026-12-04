@@ -885,8 +885,16 @@ def main(argv: list[str] | None = None) -> int:
             paths += [p for p in fp.rglob("*") if p.is_file() and (is_artifact(p.name) or kind_of(p) == "chem")]
         else:
             paths.append(fp)
-    if a.changed:
-        paths += changed_files(a.changed)
+    if a.changed is not None:
+        try:
+            base = subprocess.check_output(
+                ["git", "rev-parse", "--verify", "--quiet", "--end-of-options", f"{a.changed}^{{commit}}"],
+                cwd=ROOT,
+                text=True,
+            ).strip()
+        except subprocess.CalledProcessError:
+            ap.error(f"--changed: expected a commit ref, got {a.changed!r}")
+        paths += changed_files(base)
     if a.all:
         paths += all_files()
     paths = sorted(set(paths))
