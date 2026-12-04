@@ -1570,7 +1570,7 @@ def main(argv: list[str] | None = None, *, http_request: HttpRequest | None = No
         print(report)
         append_github_summary(result)
         return 0
-    except ZenodoPublishError as exc:
+    except (ZenodoPublishError, dois.DoiRegistryError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
 
