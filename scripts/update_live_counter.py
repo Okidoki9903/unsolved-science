@@ -106,7 +106,7 @@ def compute_live_metrics(
         if upd_raw:
             try:
                 upd = dt.datetime.fromisoformat(str(upd_raw).replace("Z", "+00:00"))
-                if upd >= cutoff and login:
+                if upd.tzinfo is not None and upd >= cutoff and login:
                     active_users.add(login)
             except ValueError:
                 pass
