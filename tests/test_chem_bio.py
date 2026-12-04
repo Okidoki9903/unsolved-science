@@ -374,6 +374,29 @@ class SubmissionGate(unittest.TestCase):
             self.assertTrue(any("could not run" in e for e in res.errors), res.errors)
 
 
+class SciCheckJson(unittest.TestCase):
+    def run_checker(self, *args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [sys.executable, "tools/sci_check.py", "--json", *args],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+
+    def test_no_changed_artifacts_produces_empty_json_array(self) -> None:
+        result = self.run_checker("--changed", "HEAD")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), [])
+
+    def test_expect_fail_stdout_contains_only_json(self) -> None:
+        for fixture, code in (("should_pass/repro_bio0001", 1),
+                              ("should_fail/repro_checksum_mismatch", 0)):
+            with self.subTest(fixture=fixture):
+                result = self.run_checker("--expect-fail", str(SELF / fixture / "repro.json"))
+                self.assertEqual(result.returncode, code, result.stderr)
+                reports = json.loads(result.stdout)
+                self.assertEqual(len(reports), 1)
+                self.assertEqual(reports[0]["ok"], code == 1)
+
+
 @needs_deps
 class Cli(unittest.TestCase):
     def run_cli(self, *args: str) -> subprocess.CompletedProcess[str]:
