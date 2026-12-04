@@ -250,6 +250,20 @@ class CliAndRegistry(unittest.TestCase):
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertNotIn("quantum-moonlab", out.stdout)
 
+    def test_non_string_backend_returns_invalid_payload(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d, "bad-backend.json")
+            for backend in (["auto"], 0, False):
+                with self.subTest(backend=backend):
+                    path.write_text(json.dumps(payload(2, BELL, {"norm": 1}, backend=backend)))
+                    out = self._cli(str(SCRIPT), str(path), env={
+                        "UNSOLVED_QUANTUM_BACKEND": "", "UNSOLVED_REQUIRE_MOONLAB": "0",
+                    })
+                    self.assertEqual(out.returncode, 2, out.stderr or out.stdout)
+                    report = json.loads(out.stdout)
+                    self.assertEqual(report["status"], "invalid_payload")
+                    self.assertIn("backend", report["error"])
+
     def test_docs_mention_verifier(self) -> None:
         for doc in ("CONTRIBUTING.md", "README.md", "verifiers/quantum-moonlab/README.md"):
             text = (ROOT / doc).read_text(encoding="utf-8")
