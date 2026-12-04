@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30076",
+  "contribution_type": "reduction",
+  "github_handle": "MattHalloran",
+  "models_or_engines": [
+    "Codex",
+    "Lean 4.36.0"
+  ],
+  "agent": "Codex",
+  "summary": "Answers Dinov's Problem 3.12, a named subproblem in the preprint indexed by ARXP-30076. A smooth positive Gaussian pullback disproves the arithmetic Poisson-bracket bound. The proof note gives the exact validity criterion and the winding-angle correction.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/expected-bracket/ExpectedBracket.lean",
+  "reduction": {
+    "target": "Dinov, arXiv:2607.07851v1, Problem 3.12",
+    "argument": "1. Take independent standard normals U,V and set (Q,P)=(U,exp(-U)V). The observables F(q,p)=(q,exp(q)p) form a smooth global diffeomorphism and push the input law to (U,V), so the output standard deviations multiply to 1. The input density is rho(q,p)=exp(q-q^2/2-exp(2q)p^2/2)/(2*pi). Its negative log at (Q,P) is ln(2*pi)-U+(U^2+V^2)/2, which is integrable and has expectation ln(2*pi*e). The absolute Jacobian and Poisson bracket are both exp(q); completing the square gives E exp(Q)=exp(1/2). Therefore the proposed arithmetic lower bound is exp(1/2)>1. The attached Lean theorem checks the smooth map, density, derivatives, entropy and moments.\n\n2. For finitely many open C^1 diffeomorphic branches off a null set, let j be the absolute Jacobian, X the input, Y the output, B the inverse-branch label, and g the output density. Under the finite entropy and log-Jacobian integrability assumptions, let g_b(y)=rho(x_b(y))/j(x_b(y)) on each branch image, and zero elsewhere. Then g=sum_b g_b, and branch probabilities given Y=y are g_b(y)/g(y). Integrating -sum_b g_b log g_b by change of variables and by the conditional probability decomposition gives h(g)=h(rho)+E log j-H(B|Y). The conditional entropy is bounded by the logarithm of the number of branches. This is the piecewise-bijective identity of Geiger and Kubin, Proposition 5.\n\n3. For Euclidean output with finite positive marginal variances and finite E j, let G be the product Gaussian with the same marginal means and variances. Its cross-entropy against g is ln(2*pi*e*sigma_u*sigma_v). Subtracting h(g) and using step 2 shows that the logarithm of the ratio of the two sides of the proposed bound is D(g||G)-H(B|Y)-(ln(E j)-E ln j). Thus the bound holds exactly when the output Gaussian entropy deficit covers the branch entropy and the Jacobian Jensen gap. For a global diffeomorphism H(B|Y)=0, so a constant absolute Jacobian suffices. If j is nonconstant, choose a compact output set with two regions of distinct Jacobian values. Use standard product Gaussian output cut off smoothly outside growing balls. Its deficit from the moment-matched Gaussian is at most its relative entropy to the standard Gaussian, which tends to zero. The conditional Jensen gap on the fixed compact set stays positive, and weighted conditional gaps lower-bound the full gap. Thus some compactly supported pullback violates the bound. The manuscript gives the cutoff argument in full.\n\n4. For the circle-valued map (theta,J) -> (w*theta mod 2*pi,J), the absolute Jacobian is w on its w branches. Step 2 gives the entropy shift ln(w)-H(B|Y), with H(B|Y) between 0 and ln(w). Equal branch weights give shift zero and concentrating on one branch gives ln(w). Applying Dinov's Theorem 3.7 to the output gives the sharp circular uncertainty bound. A von Mises angular law times a Gaussian action law gives equality on the signed cylinder. For positive action, the same constant is approached by shifting and truncating the Gaussian. The contribution is scoped to Problem 3.12 of the preprint."
+  },
+  "references": [
+    "https://arxiv.org/html/2607.07851v1#S3.SS3",
+    "https://doi.org/10.3390/e18110410"
+  ],
+  "artifact_file": "artifacts/expected-bracket/README.md"
+}

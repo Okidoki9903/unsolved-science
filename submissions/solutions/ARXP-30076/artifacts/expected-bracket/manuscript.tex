@@ -1,0 +1,317 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+
+\title{Expected Poisson brackets in classical\texorpdfstring{\\}{ }entropic uncertainty bounds}
+\author{@MattHalloran (with Codex)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A global $C^1$ diffeomorphism of $\mathbb R^2$ satisfies the
+arithmetic-mean Poisson-bracket uncertainty bound in Dinov's
+Problem~3.12 for every admissible state if and only if its absolute
+Jacobian is constant. A smooth Gaussian pullback violates the proposed
+bound by an arbitrarily large factor. For maps to $\mathbb R^2$ with
+finitely many open $C^1$ diffeomorphic branches off a null set, we
+give an exact criterion under finite input entropy, finite output
+variances, and integrable absolute Jacobian and log Jacobian.
+For the circle map $(\theta,J)\mapsto(w\theta\bmod 2\pi,J)$, the
+entropy shift is $\log w-H(B\mid Y)$, where $B$ is the branch
+and $Y$ the output. This gives a sharp circular uncertainty bound.
+\end{abstract}
+
+\section{A smooth counterexample}
+
+Write $h(\rho)=-\int \rho\log\rho$ for differential entropy relative to
+phase-space area. All logarithms are natural. Let $X=(Q,P)$ have density
+$\rho$ and let $Y=F(X)=(u(X),v(X))$. In canonical coordinates,
+$\{u,v\}=u_qv_p-u_pv_q=\det DF$. Write $j=|\det DF|$ and let
+$\sigma_u,\sigma_v$ be the output standard deviations.
+Problem~3.12 of Dinov~\cite{dinov} asks when one has
+\begin{equation}
+  \sigma_u\sigma_v\ \ge\ \frac{e^{h(\rho)}}{2\pi e}\,\E_\rho j.
+  \label{eq:arithmetic}
+\end{equation}
+Dinov's Theorem~3.11 gives the corresponding bound with
+$\exp(\E_\rho\log j)$ for a $C^1$ diffeomorphism onto its image,
+under the stated integrability assumptions. Equality holds exactly
+for a product Gaussian output, when that law can be realized in the
+image. Pulling back such an output law by a variable-Jacobian map
+provides a direct test of \eqref{eq:arithmetic}.
+
+\begin{theorem}\label{thm:example}
+For every $a\in\R\setminus\{0\}$ there is a smooth, everywhere positive
+probability density on $\R^2$ and a smooth global diffeomorphism for which
+the left side of \eqref{eq:arithmetic} is $1$ and the right side is
+$e^{a^2/2}$. The factor $e^{a^2/2}$ is unbounded.
+\end{theorem}
+
+\begin{proof}
+Take independent standard normals $U,V$ and let
+$(Q,P)=(U,e^{-aU}V)$. The map
+$F(q,p)=(q,e^{aq}p)$ is a diffeomorphism with determinant $e^{aq}$.
+Its output is $(U,V)$, and the input density is
+\[
+ \rho_a(q,p)=\frac{1}{2\pi}
+   \exp\!\left(aq-\tfrac12 q^2-\tfrac12 e^{2aq}p^2\right).
+\]
+Thus $-\log\rho_a(Q,P)=\log(2\pi)-aU+(U^2+V^2)/2$, which is integrable
+and has expectation $\log(2\pi e)$. Both output variances are one.
+Completing the square in the normal density gives
+$\E e^{aU}=e^{a^2/2}$, whereas $\E\log j=a\E U=0$. The input also has
+finite second moments, since $\E P^2=\E e^{-2aU}\,\E V^2=e^{2a^2}$.
+Substitution yields the claimed values.
+\end{proof}
+
+\newpage
+\section{Validity and inverse branches}
+
+Consider an observable map $F$ with $N<\infty$ inverse branches.
+The input is partitioned up to null sets into $N$ open sets on each of
+which $F$ is a $C^1$ diffeomorphism onto its image.
+The coordinates carry Lebesgue measure, or arc length times Lebesgue
+measure for a cylinder. We assume $h(\rho)$ is finite and
+$\E_\rho|\log j|<\infty$. Write $g$ for the output density. The discrete
+variable $B$ identifies the branch containing $X$.
+
+\begin{lemma}[Change of entropy with inverse branches]\label{lem:branches}
+Under these hypotheses,
+\begin{equation}
+  h(g)=h(\rho)+\E_\rho\log j-H(B\mid Y).
+  \label{eq:branches}
+\end{equation}
+If each output has at most $w$ preimages, then
+$0\le H(B\mid Y)\le\log w$.
+\end{lemma}
+
+\begin{proof}
+For a branch with inverse $x_b(y)$ use the density
+$g_b(y)=\rho(x_b(y))/j(x_b(y))$ on its image and zero elsewhere. Change
+of variables gives $g=\sum_b g_b$ and the branch probabilities
+$p_b(y)=g_b(y)/g(y)$ where $g(y)>0$. The mixed entropy
+$-\sum_b\int g_b\log g_b$ equals $h(\rho)+\E_\rho\log j$.
+By $g_b=g p_b$, it also equals $h(g)+\int g(y)
+[-\sum_b p_b(y)\log p_b(y)]\dd y$. The sum in brackets is between
+zero and $\log N$, since at most $N$ terms are positive. This uniform
+bound justifies the splitting and gives \eqref{eq:branches}. If
+each output has at most $w$ preimages, the same argument gives the
+sharper bound $\log w$. This change of entropy is the piecewise-bijective identity
+of Geiger and Kubin~\cite[Proposition~5]{geiger} in these coordinates.
+\end{proof}
+
+\begin{theorem}\label{thm:criterion}
+For Euclidean output with finite positive marginal variances and
+$\E_\rho j<\infty$, let $G$ be the product of the normal densities that
+match the output marginal means and variances. Then \eqref{eq:arithmetic}
+holds if and only if
+\begin{equation}
+  D(g\|G)\ \ge\ H(B\mid Y)+\log\E_\rho j-\E_\rho\log j.
+  \label{eq:criterion}
+\end{equation}
+For a diffeomorphism, $H(B\mid Y)=0$.
+\end{theorem}
+
+\begin{proof}
+The quadratic log density of $G$ gives
+$-\int g\log G=\log(2\pi e\,\sigma_u\sigma_v)$, so that
+$D(g\|G)=\log(2\pi e\,\sigma_u\sigma_v)-h(g)$.
+Substituting \eqref{eq:branches} yields the exact logarithmic ratio
+\[
+  \log\frac{2\pi e\,\sigma_u\sigma_v}{e^{h(\rho)}\E_\rho j}
+    =D(g\|G)-H(B\mid Y)
+       -\bigl(\log\E_\rho j-\E_\rho\log j\bigr).
+\]
+Every quantity is finite under the stated assumptions. The sign of
+this expression determines the inequality.
+\end{proof}
+
+If $\E_\rho j=\infty$, the arithmetic bound fails when the output
+variances and input entropy are finite. Even a constant absolute
+Jacobian can fail when branches overlap.
+
+\paragraph{Folding a Gaussian.}
+Let $Q,P$ be independent standard normals and set $F(q,p)=(|q|,p)$.
+On the two open half-planes $j=1$, and the input entropy is
+$\log(2\pi e)$. Thus the right side of \eqref{eq:arithmetic} is $1$.
+Since $\E|Q|=\sqrt{2/\pi}$ and $\E|Q|^2=1$, the left side is
+$\sqrt{1-2/\pi}<1$. The sign of $Q$ is a fair independent bit given
+$(|Q|,P)$, so $H(B\mid Y)=\log 2$. The failure in
+\eqref{eq:criterion} occurs with a zero Jacobian Jensen gap.
+
+\begin{corollary}\label{cor:maps}
+A global $C^1$ diffeomorphism of $\R^2$ obeys
+\eqref{eq:arithmetic} for every admissible input law if and only if
+its absolute Jacobian is constant. Here an admissible law has finite
+input entropy, integrable $\log j$, finite $\E_\rho j$, and finite
+positive output marginal variances.
+\end{corollary}
+
+\begin{proof}
+Sufficiency follows from \eqref{eq:criterion}. For necessity let
+$J_*=j\circ F^{-1}$ be nonconstant and let $\phi$ be the standard
+product normal density. Choose a compact set $E$ of positive
+$\phi$-measure on which $J_*$ is nonconstant with positive
+conditional probability. Use output densities $g_R=\phi\chi_R/Z_R$,
+where $0\le\chi_R\le1$ is a smooth cutoff equal to one on the
+radius-$R$ ball and zero outside the radius-$(R+1)$ ball, and
+$Z_R=\int\phi\chi_R$. Their pullbacks are admissible by compactness.
+For each $g_R$ its moment-matched product normal $G_R$ satisfies
+$D(g_R\|G_R)\le D(g_R\|\phi)\le-\log Z_R\to0$.
+The first inequality follows by subtracting the two divergences:
+the difference is $D(G_R\|\phi)$, because $g_R$ and $G_R$ have the
+same marginal means and variances. For large $R$ the conditional
+law on $E$ is fixed, and the conditional Jensen gap for $J_*$ is
+strictly positive. The full gap is at least the conditional gap
+times $\Pr_{g_R}(E)\ge\Pr_\phi(E)$ by applying concavity of $\log$
+to the means on $E$ and its complement. Thus for large $R$
+\eqref{eq:criterion} fails.
+\end{proof}
+
+\newpage
+\section{Winding on the phase cylinder}
+
+Use arc length on $\T=\R/(2\pi\mathbb Z)$, of total mass $2\pi$.
+On the signed-action cylinder $(\theta,J)\in\T\times\R$, let
+$F_w(\theta,J)=(w\theta\bmod 2\pi,J)$ for an integer $w\ge 1$. Let
+$r_w=|\E e^{iw\Theta}|$, and let $\Lambda(r)$ denote the exponential
+of the maximum angular entropy at resultant length $r$ in
+Dinov's Definition~3.5. In particular $\Lambda(0)=2\pi$.
+The target is a circle with arc-length measure. A real-valued
+observable such as $\cos(w\theta)$ instead has a real output density
+and uses a different entropy bound.
+
+\begin{corollary}\label{cor:winding}
+For a density $\rho$ with finite entropy and finite positive action
+variance, let $Y=F_w(\Theta,J)$ and let $B$ be the sheet of the input angle.
+Then
+\begin{equation}
+  h(g)=h(\rho)+\log w-H(B\mid Y),\qquad
+  \Lambda(r_w)\sigma_J
+  \ \ge\ \frac{w\,e^{h(\rho)-H(B\mid Y)}}{\sqrt{2\pi e}}.
+  \label{eq:winding}
+\end{equation}
+Equality in the inequality holds exactly when the output is a product of a
+von Mises angular law and a Gaussian action law, including the uniform
+angular law at $r_w=0$.
+\end{corollary}
+
+\begin{proof}
+Each branch sends an interval of length $2\pi/w$ bijectively to the
+circle cut at one point. The local Jacobian is $w$, and
+\eqref{eq:branches} gives the entropy identity. The circular entropic
+uncertainty inequality (Dinov~\cite[Theorem~3.7]{dinov}) applied to the
+output gives the second claim and its equality condition.
+\end{proof}
+
+The correction $\log w-H(B\mid Y)$ ranges from $0$ to $\log w$.
+For example, any specified output density $g$ can be pulled back by
+choosing a fixed probability vector $(p_0,\ldots,p_{w-1})$ and
+setting $\rho(x)=w p_b g(F_w(x))$ on sheet $b$. The output is $g$,
+and the branch entropy is the entropy of that vector. This construction
+realizes every correction in the interval with densities and gives
+equality whenever $g$ is an extremizer of the circular bound.
+
+The correction varies even among smooth positive input densities. For
+$w\ge2$, let $\Theta$ have density $(1+\varepsilon\cos\theta)/(2\pi)$
+with $0\le\varepsilon<1$, independently of a Gaussian action.
+The output angle is uniform because the cosines sum to zero over each
+fiber. For $\varepsilon=0$ the fiber weights are equal and the correction
+vanishes. For $\varepsilon>0$ the weights are unequal on a set of
+positive output measure and the correction is positive. The
+$2\pi$ factor enters through the angular entropy convention
+$\Lambda(0)=2\pi$. With the same convention on both cylinders there
+is no state-independent additive shift $\log(2\pi w)$.
+For positive action $J>0$, extend the density by zero to the signed
+cylinder. The same identity and inequality hold. The inequality is
+strict because a Gaussian action law has mass below zero. Its constant
+is sharp when the action mean is free. Take a von Mises angle independent
+of a unit-variance normal action with mean $m$, conditioned to be positive,
+and pull back with fixed branch weights. The conditional variance and
+entropy tend to those of the unconditioned normal as $m\to\infty$,
+by convergence of the truncated integrals of the normal density and
+its quadratic log density.
+
+\newpage
+\section*{Formal verification and reproducibility}
+
+\noindent\textbf{Record.}
+\href{https://unsolvedscience.org/problems/\#ARXP-30076}{UnsolvedScience
+ARXP-30076}, arXiv:2607.07851v1, Problem~3.12.
+
+\noindent \href{https://raw.githubusercontent.com/MattHalloran/unsolved-science/4fb1274089a0fd1dc0127ba0ab06532a51019cc6/submissions/solutions/ARXP-30076/artifacts/expected-bracket/expected-bracket-lean-replay.zip}{Download the Lean replay archive}.
+It contains the two files below, their checksums, and setup instructions.
+
+\paragraph{\texttt{ExpectedBracket.lean}}
+The theorem below proves the unit-parameter example in
+Theorem~\ref{thm:example}. The module checks the smooth change of
+coordinates, Poisson bracket, normalized phase-space density, entropy
+integral, and output variances.
+\begin{verbatim}
+ExpectedBracket.arithmetic_bound_counterexample_liouville
+\end{verbatim}
+SHA-256
+\begin{verbatim}
+3ff97a1c2954ad8d3702014c7080ef438f48905f6381bc92a18855ab0f229608
+\end{verbatim}
+
+\paragraph{\texttt{WindingAlgebra.lean}}
+The theorem \texttt{branch\_entropy\_split} proves the finite-sum
+algebra in Lemma~\ref{lem:branches}. The theorem
+\texttt{log\_margin\_criterion} checks the signs in \eqref{eq:criterion}.
+Two further theorems compare the corrections for equal and unequal
+branch weights. SHA-256
+\begin{verbatim}
+dea13136b847dd1bc5d5c0283b4f205e3ac84b89df6c1f8f0582f2b51ffb3c2b
+\end{verbatim}
+
+The classification in Corollary~\ref{cor:maps}, the integration steps
+for the finite-branch identity, and the sharp circular bound are
+proved in the manuscript. The analysis and review were AI-assisted.
+
+To reproduce the formal checks, use Lean~4.36.0 and the
+\href{https://github.com/Okidoki9903/unsolved-science/tree/b85742e2961a36d117d7f582c92b353e4e8127ad}{pinned
+UnsolvedScience checkout}. From the checkout root, provision the
+environment from \texttt{formal/}, then run the
+\href{https://github.com/Okidoki9903/unsolved-science/blob/b85742e2961a36d117d7f582c92b353e4e8127ad/tools/lean_check.py}{catalog
+checker} on the extracted files:
+\begin{verbatim}
+(cd formal && lake exe cache get)
+python3 tools/lean_check.py \
+    /path/to/ExpectedBracket.lean /path/to/WindingAlgebra.lean
+\end{verbatim}
+The replay uses Mathlib commit
+\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}
+and admits only the standard Lean axioms.
+
+\begin{thebibliography}{9}
+\bibitem{dinov}
+I. D. Dinov.
+\newblock Kime-Representation Formulations of Three Open Problems in the
+Foundations of Classical Mechanics: Uncertainty, Invariant Entropy, and
+Directional Degrees of Freedom.
+\newblock \href{https://arxiv.org/html/2607.07851v1}{arXiv:2607.07851v1},
+2026, Sections~3.2--3.3.
+
+\bibitem{geiger}
+B. C. Geiger and G. Kubin.
+\newblock Information-theoretic analysis of memoryless deterministic systems.
+\newblock \emph{Entropy} 18(11), 410 (2016).
+\href{https://doi.org/10.3390/e18110410}{doi:10.3390/e18110410}.
+\end{thebibliography}
+\end{document}
