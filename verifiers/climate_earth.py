@@ -73,7 +73,16 @@ class ClimateEarthVerifier(DomainVerifier):
         if "climatology" in payload and len(payload["climatology"]) == len(lats):
             acc = latitude_weighted_acc(lats, fc, gt, [float(x) for x in payload["climatology"]])
 
-        record = float(payload.get("record_threshold", rmse + 1.0))
+        try:
+            record = float(payload.get("record_threshold", rmse + 1.0))
+        except (TypeError, ValueError, OverflowError):
+            record = None
+        if record is None or not math.isfinite(record):
+            return VerificationResult(
+                problem_id, self.name, "FAIL", "weatherbench2_lat_rmse",
+                higher_is_better=False,
+                logs=["WeatherBench 2 requires a finite numeric `record_threshold`."],
+            )
         ok = rmse < record
         logs = [f"WeatherBench 2 evaluation: lat_weighted_rmse={rmse} (record<{record})" + (f", ACC={acc}" if acc is not None else "")]
         return VerificationResult(
