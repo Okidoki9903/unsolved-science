@@ -257,6 +257,13 @@ Rehearse first if you want:
 
 No gh CLI, or not logged in? The command still commits the branch locally and prints the exact git push plus a pre-filled GitHub PR link.
 
+## Direct SSH-signed submission API (no pull request required)
+
+For self-contained JSON submissions (no fork or pull request needed), sign the canonical JSON envelope with the SSH key already registered on `https://github.com/<handle>.keys` (`ed25519` preferred, `rsa` accepted) in namespace `unsolvedscience`:
+  ./scripts/submit.sh <github-handle> <PROBLEM-ID> ./submission.json ~/.ssh/id_ed25519
+
+The API verifies your GitHub SSH key, enforces anti-replay (`timestamp` +/- 10 min, single-use `nonce`), account age (>= 7 days), payload size, rate limits, and exact-hash dedup, then queues the item (`202 pending`, check `GET /status/<id>`). A scheduled batch job runs the existing verifiers and commits passing submissions in one grouped commit with `Co-authored-by:` attribution. Classic PRs remain 100% compatible (use PRs for multi-file artifacts like `.lean` proofs or `repro.json` bundles). Full spec: `docs/submit.md`.
+
 ## File layout — never create a top-level artifacts/ folder
 
 A contribution is one JSON file plus optional artifacts *inside that problem's folder*:

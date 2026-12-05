@@ -1,0 +1,42 @@
+{
+  // Cloudflare Worker configuration for the SSH-signed submissions API.
+  // Replace placeholder KV / D1 IDs before running `wrangler deploy`.
+  // See docs/submit.md for full setup and deployment instructions.
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/configuration/schema.json",
+  "name": "unsolved-submit-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "CATALOG_BASE_URL": "https://unsolvedscience.org",
+    "MAX_PAYLOAD_BYTES": "262144",
+    "RATE_LIMIT_PER_HOUR": "200",
+    "TIMESTAMP_MAX_SKEW_SECONDS": "600",
+    "MIN_GITHUB_ACCOUNT_AGE_DAYS": "7",
+    "SSH_KEYS_CACHE_TTL_SECONDS": "3600",
+    "NONCE_TTL_SECONDS": "900",
+    "CATALOG_CACHE_TTL_SECONDS": "3600"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SUBMIT_KV",
+      "id": "REPLACE_WITH_KV_NAMESPACE_ID",
+      "preview_id": "REPLACE_WITH_PREVIEW_KV_NAMESPACE_ID"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "SUBMIT_DB",
+      "database_name": "unsolved-submissions",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+    }
+  ]
+  // Secrets to configure via `wrangler secret put` (never commit values):
+  //   - INGEST_API_TOKEN  : shared Bearer secret for /internal/pending & /internal/resolve
+  //   - GITHUB_API_TOKEN  : optional read-only GitHub token to raise api.github.com rate limits
+}
