@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10332",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": ["OpenAI Codex", "Python integer and rational arithmetic", "Lean 4.36.0"],
+  "date": "2026-12-02",
+  "summary": "Prove that every balanced measurable profile in the Erdős minimum-overlap problem has peak overlap at least 0.380635346125643403. This raises the lower floor of J. P. Samar’s pinned 17-leaf certificate by approximately 0.00000032107. The proof also gives the ceiling of this lower floor times n as a lower bound for the finite problem at every n. The exact limiting constant remains open.",
+  "artifact_file": "artifacts/flash631-continuum-lower/README.md",
+  "proof_file": "artifacts/flash631-continuum-lower/FiniteDual.lean",
+  "paper": "artifacts/flash631-continuum-lower/README.md",
+  "reduction": {
+    "target": "Lower-bound the supremum over all signed shifts of the overlap integral of any balanced measurable profile and its complement, with no imposed symmetry.",
+    "argument": "A sharp inequality bounds each pair of tent-smoothed signed lags by a multiple of the central overlap. The latter measures the total difference between the squared bin-length caps and the squared bin means in the published random-offset certificate. Retaining part of this difference with the original diagonal multipliers strengthens the signed certificate in every competitive centroid interval. Independence of the within-cell phase and the cell index gives a second improvement to the moment estimate. Exact arithmetic checks the source matrices, a positive margin at the binding leaf, the interval cover and the new rational witnesses. Lean verifies the finite recombination from its hypotheses. Interpolation transfers the estimate to balanced binary words."
+  },
+  "references": [
+    "https://arxiv.org/abs/2201.05704",
+    "https://doi.org/10.5281/zenodo.24592093",
+    "https://doi.org/10.5281/zenodo.24658044",
+    "https://github.com/jsamar/erdos-min-overlap-record/tree/3930d3ab82189a9cb525a9bc300035c54a43a069/c1b_lower_n500_v3",
+    "https://github.com/willk30/optimization-certificates/tree/c1ead4cfdde623a57d3a60f8b8abe56337095927/c1b-lower"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "The proposed unrestricted lower bound 0.380635346125643403 improves the pinned Samar certificate floor 0.38063502505212322447470830770649724 by about 0.00000032107, using its 17 leaves and additional terms; mathematical review is pending.",
+    "searched": [
+      "Samar pinned 17-leaf certificate",
+      "White 2022 paper",
+      "optimization constants 1b",
+      "2026-12-02 web search"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://github.com/jsamar/erdos-min-overlap-record/tree/3930d3ab82189a9cb525a9bc300035c54a43a069/c1b_lower_n500_v3",
+        "relation": "weaker"
+      },
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.5281/zenodo.24658044",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2201.05704",
+        "relation": "weaker"
+      },
+      {
+        "source": "other",
+        "ref": "https://teorth.github.io/optimizationproblems/constants/1b.html",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Gives a slightly higher lower bound for the minimum overlap.",
+    "why_it_matters": "It narrows the possible range of the limiting value, subject to review of the proof.",
+    "honest_size": "brick",
+    "honest_size_reason": "The increase over the cited source is about 0.00000032107; it does not find the exact value.",
+    "if_scaled": "Further use of the retained terms may improve later certificates.",
+    "limits": "The exact value remains open. Lean checks finite recombination under hypotheses; the continuum argument needs mathematical review."
+  }
+}
