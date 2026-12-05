@@ -508,6 +508,16 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_t.verdict, "PASS")
             self.assertAlmostEqual(r_t.metric_value or 0.0, 0.5, places=6)
 
+    def test_physics_quantum_qldpc_rejects_zero_columns(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "zero_columns.json"
+            path.write_text(json.dumps({"H_X": [[]], "H_Z": [[]]}), encoding="utf-8")
+            result = resolve_plugin("PHYS-0001").verify("PHYS-0001", path)
+
+        self.assertEqual(result.verdict, "FAIL")
+        self.assertFalse(result.can_mark_solved)
+        self.assertIn("at least one column", result.logs[0])
+
     def test_cs_algorithms_matmul_and_codetables(self) -> None:
         plugin = resolve_plugin("CS-0001")
         strassen = ROOT / "verifiers" / "cs-0001-matmul-rank" / "example_strassen_2x2.json"

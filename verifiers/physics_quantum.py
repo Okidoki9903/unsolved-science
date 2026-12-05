@@ -77,6 +77,8 @@ class PhysicsQuantumVerifier(DomainVerifier):
         n = len(hx[0])
         if any(len(r) != n for r in hx) or any(len(r) != n for r in hz):
             return VerificationResult(problem_id, self.name, "FAIL", "qldpc_rate", logs=["Row length mismatch in H_X/H_Z."])
+        if n == 0:
+            return VerificationResult(problem_id, self.name, "FAIL", "qldpc_rate", logs=["H_X and H_Z must have at least one column."])
 
         violations = sum(
             1 for rx in hx for rz in hz if (sum(a & b for a, b in zip(rx, rz)) % 2) != 0
