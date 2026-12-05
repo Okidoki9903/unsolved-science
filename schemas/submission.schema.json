@@ -142,10 +142,10 @@
           "additionalProperties": false,
           "required": ["python_version", "requirements", "hardware", "dtype"],
           "properties": {
-            "python_version": {"type": "string", "minLength": 3, "maxLength": 40},
-            "requirements": {"type": "string", "minLength": 3, "maxLength": 1000},
+            "python_version": {"type": "string", "minLength": 3, "maxLength": 40, "pattern": "\\S"},
+            "requirements": {"type": "string", "minLength": 3, "maxLength": 1000, "pattern": "\\S"},
             "container_image": {"type": "string", "pattern": "^[^\\s@]+@sha256:[0-9a-f]{64}$"},
-            "hardware": {"type": "string", "minLength": 2, "maxLength": 200},
+            "hardware": {"type": "string", "minLength": 2, "maxLength": 200, "pattern": "\\S"},
             "dtype": {"enum": ["bfloat16", "float16", "float32", "4bit", "8bit"]}
           }
         },
