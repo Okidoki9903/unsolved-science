@@ -2,9 +2,14 @@
 """Tests for catalog statement_status='missing' tagging and progress accounting (audit item 11)."""
 from __future__ import annotations
 
+from contextlib import redirect_stdout
+import io
+import json
 import pathlib
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -16,6 +21,27 @@ import validate_problems as vp  # noqa: E402
 
 
 class CatalogStatementStatusTests(unittest.TestCase):
+    def test_reports_unreadable_shard_and_keeps_checking(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            web = pathlib.Path(tmp)
+            manifest = web / "manifest.json"
+            manifest.write_text(json.dumps({"shards": [
+                {"path": "broken.json", "slug": "broken"},
+                {"path": "missing.json", "slug": "missing"},
+            ]}), encoding="utf-8")
+
+            for contents in (b"[", b"[\xff]"):
+                with self.subTest(contents=contents):
+                    (web / "broken.json").write_bytes(contents)
+                    output = io.StringIO()
+                    with patch.multiple(vp, WEB_DIR=web, MANIFEST_PATH=manifest), redirect_stdout(output):
+                        self.assertEqual(vp.main(), 1)
+
+                    self.assertIn("Shard illisible :", output.getvalue())
+                    self.assertIn("broken.json", output.getvalue())
+                    self.assertIn("Shard manquant :", output.getvalue())
+                    self.assertIn("missing.json", output.getvalue())
+
     def test_every_template_entry_is_marked_missing(self) -> None:
         cat = sl.catalog()
         self.assertEqual(len(cat), 6681)
