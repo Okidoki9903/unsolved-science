@@ -552,6 +552,22 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r.verdict, "PASS")
             self.assertLess(r.metric_value or 9.0, 0.5)
 
+    def test_climate_earth_rejects_invalid_record_threshold(self) -> None:
+        plugin = resolve_plugin("GEO-0001")
+        payload = {"latitudes": [0], "forecast": [281], "truth": [280]}
+        with tempfile.TemporaryDirectory() as td:
+            forecast = pathlib.Path(td) / "forecast.json"
+            for threshold in (None, "unknown", "-inf"):
+                with self.subTest(threshold=threshold):
+                    forecast.write_text(
+                        json.dumps({**payload, "record_threshold": threshold}),
+                        encoding="utf-8",
+                    )
+                    result = plugin.verify("GEO-0001", forecast)
+                    self.assertEqual(result.verdict, "FAIL")
+                    self.assertIsNone(result.record_threshold)
+                    self.assertIn("record_threshold", result.logs[0])
+
     def test_runner_and_readonly_grader_guard(self) -> None:
         # Read-only grader guard blocks tampering PRs
         errs = check_grader_readonly(["submissions/solutions/CS-0001/hack.json", "verifiers/cs_algorithms.py"])
