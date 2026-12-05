@@ -508,6 +508,23 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_t.verdict, "PASS")
             self.assertAlmostEqual(r_t.metric_value or 0.0, 0.5, places=6)
 
+    def test_thomson_rejects_invalid_record_threshold(self) -> None:
+        plugin = resolve_plugin("PHYS-0002")
+        payload = {"points": [[0, 0, 1], [0, 0, -1]]}
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "thomson.json"
+            for threshold in (None, "invalid", 10**400, "inf", "nan"):
+                with self.subTest(threshold=threshold):
+                    path.write_text(
+                        json.dumps({**payload, "record_threshold": threshold}),
+                        encoding="utf-8",
+                    )
+                    result = plugin.verify("PHYS-0002", path)
+                    self.assertEqual(result.verdict, "FAIL")
+                    self.assertFalse(result.can_mark_solved)
+                    self.assertIsNone(result.record_threshold)
+                    self.assertIn("record_threshold must be a finite number.", result.logs)
+
     def test_cs_algorithms_matmul_and_codetables(self) -> None:
         plugin = resolve_plugin("CS-0001")
         strassen = ROOT / "verifiers" / "cs-0001-matmul-rank" / "example_strassen_2x2.json"

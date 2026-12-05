@@ -130,7 +130,21 @@ class PhysicsQuantumVerifier(DomainVerifier):
                 energy += 1.0 / d
 
         energy = round(energy, 8)
-        record = float(payload.get("record_threshold", energy + 1.0))
+        try:
+            record = float(payload.get("record_threshold", energy + 1.0))
+        except (TypeError, ValueError, OverflowError):
+            record = None
+        if record is None or not math.isfinite(record):
+            return VerificationResult(
+                problem_id,
+                self.name,
+                "FAIL",
+                "thomson_coulomb_energy",
+                metric_value=energy,
+                higher_is_better=False,
+                logs=["record_threshold must be a finite number."],
+            )
+
         ok = energy < record
         return VerificationResult(
             problem_id=problem_id,
