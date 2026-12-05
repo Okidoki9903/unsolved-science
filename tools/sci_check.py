@@ -10,6 +10,11 @@ What it checks (Tier 1/2 computational filter, NOT a substitute for the lab):
           junk) unless --allow-salts (then the largest fragment is checked), more than 150 heavy atoms
           (outside small-molecule scope), PAINS pan-assay interference alert (RDKit FilterCatalog PAINS A/B/C),
           synthetic accessibility score > 8 (Ertl & Schuffenhauer SA score, 1 = easy ... 10 = very hard)
+    CTRL  control / reference drug tables (filename matching `*control*`/`*controls*`/`*reference*`, or
+          explicit `"role": "controls"`/`"reference"` in `repro.json` `files[]` or JSON top-level):
+          PAINS alerts are downgraded to warnings so positive/negative assay controls (e.g. doxorubicin)
+          do not trigger false CI failures. Anti-bypass guard: if ANY molecule in a control/reference file
+          also appears in a candidate/shortlist file of the same submission bundle, the check FAILS.
     WARN  Lipinski Rule-of-5 violations > 1, Brenk toxicophore / unwanted-group alerts, QED < 0.2,
           SA score > 6, macrocycles (ring > 12 atoms), 3/4-membered rings, net charge, duplicate structures
     REPORT MW, cLogP, HBD, HBA, TPSA, rotatable bonds, QED, SA score, Lipinski violations, InChIKey
@@ -320,7 +325,73 @@ def _ring_sizes(mol: Any) -> list[int]:
     return [len(r) for r in mol.GetRingInfo().AtomRings()]
 
 
-def check_molecule(mol: Any, allow_salts: bool = False, check_novelty: bool = False) -> tuple[list[str], list[str], dict[str, Any]]:
+CONTROL_FILENAME_RE = re.compile(r"(?:^|[_\-.])(controls?|reference)(?:[_\-.]|$)", re.I)
+CONTROL_ROLES = frozenset({"controls", "control", "reference"})
+
+
+def _find_repro_manifest_role(path: pathlib.Path) -> str | None:
+    """Return declared `role` for `path` from an ancestor/sibling repro.json manifest, if any."""
+    resolved = path.resolve()
+    cur = resolved.parent
+    for _ in range(4):
+        for candidate in (cur / "repro.json",):
+            if candidate.is_file():
+                try:
+                    data = json.loads(candidate.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+                    continue
+                for entry in data.get("files") or []:
+                    if not isinstance(entry, dict) or not entry.get("path"):
+                        continue
+                    try:
+                        target = (candidate.parent / str(entry["path"])).resolve()
+                    except OSError:
+                        continue
+                    if target == resolved and entry.get("role"):
+                        return str(entry["role"]).strip().lower()
+        if cur == cur.parent or cur == ROOT:
+            break
+        cur = cur.parent
+    return None
+
+
+def is_control_or_reference_file(path: pathlib.Path) -> tuple[bool, str]:
+    """Return `(True, reason)` if `path` is explicitly marked as a control/reference compound table.
+
+    Convention (documented in tools/sci_check.py and chem-bio-verify.yml):
+      1. Filename stem contains `control`, `controls`, or `reference` (word/delimiter bounded,
+         e.g. `safety_controls_audit.csv`, `positive_controls.smi`, `reference_drugs.csv`).
+      2. Explicit `"role": "controls"` or `"role": "reference"` in `repro.json` `files[]`.
+      3. Explicit `"role": "controls"` or `"role": "reference"` at the top level of a JSON artifact.
+    """
+    p = pathlib.Path(path)
+    role = _find_repro_manifest_role(p)
+    if role in CONTROL_ROLES:
+        return True, f"repro.json role={role}"
+    if role == "candidate":
+        return False, "repro.json role=candidate"
+    if p.suffix.lower() == ".json" and p.is_file() and p.stat().st_size <= MAX_BYTES:
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                jrole = str(data.get("role") or "").strip().lower()
+                if jrole in CONTROL_ROLES:
+                    return True, f"json role={jrole}"
+                if jrole == "candidate":
+                    return False, "json role=candidate"
+        except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+            pass
+    if CONTROL_FILENAME_RE.search(p.stem):
+        return True, f"filename '{p.name}'"
+    return False, "candidate"
+
+
+def check_molecule(
+    mol: Any,
+    allow_salts: bool = False,
+    check_novelty: bool = False,
+    is_control: bool = False,
+) -> tuple[list[str], list[str], dict[str, Any]]:
     """Hard errors, warnings and metrics for one sanitized RDKit molecule."""
     K = _chem()
     C, rdMD = K["Chem"], K["rdMD"]
@@ -368,8 +439,17 @@ def check_molecule(mol: Any, allow_salts: bool = False, check_novelty: bool = Fa
     brenk = [e.GetDescription() for e in K["cats"]["Brenk"].GetMatches(mol)]
     m["pains_alerts"], m["brenk_alerts"] = pains, brenk
     if pains:
-        errors.append("PAINS pan-assay interference alert: " + ", ".join(sorted(set(pains))) +
-                      " (frequent false positive in assays; redesign the scaffold)")
+        pains_str = ", ".join(sorted(set(pains)))
+        if is_control:
+            warns.append(
+                f"PAINS alert on control/reference compound (warning only): {pains_str}"
+            )
+        else:
+            errors.append(
+                "PAINS pan-assay interference alert: "
+                + pains_str
+                + " (frequent false positive in assays; redesign the scaffold)"
+            )
     if m["sa_score"] is not None and m["sa_score"] > SA_FAIL:
         errors.append(f"synthetic accessibility score {m['sa_score']} > {SA_FAIL} (practically unsynthesizable)")
     elif m["sa_score"] is not None and m["sa_score"] > SA_WARN:
@@ -474,8 +554,14 @@ def check_smiles_string(
     return True, "RDKIT_SMILES_OK", f"RDKit verified ({metrics.get('inchikey')}, QED={metrics.get('qed')}, SA={metrics.get('sa_score')}).", metrics
 
 
-def check_chem(path: pathlib.Path, res: SciResult, allow_salts: bool = False) -> None:
+def check_chem(
+    path: pathlib.Path,
+    res: SciResult,
+    allow_salts: bool = False,
+    is_control: bool | None = None,
+) -> None:
     res.kind = "chemistry"
+    ctrl, ctrl_reason = (is_control, "explicit") if is_control is not None else is_control_or_reference_file(path)
     items = _read_chem_inputs(path, res)
     if not res.ok:
         return
@@ -493,7 +579,7 @@ def check_chem(path: pathlib.Path, res: SciResult, allow_salts: bool = False) ->
             rec["errors"] = [f"RDKit could not parse/sanitize: {err or 'invalid structure'}"]
             rec["warnings"] = []
         else:
-            errs, warns, metrics = check_molecule(mol, allow_salts)
+            errs, warns, metrics = check_molecule(mol, allow_salts, is_control=ctrl)
             rec.update(metrics)
             key = metrics.get("inchikey") or metrics.get("canonical_smiles")
             if key and key in seen:
@@ -508,7 +594,78 @@ def check_chem(path: pathlib.Path, res: SciResult, allow_salts: bool = False) ->
             res.fail(f"{name}: {e}")
         for w in rec["warnings"]:
             res.warnings.append(f"{name}: {w}")
-    res.summary = {"molecules": len(items), "passed": n_ok, "failed": len(items) - n_ok}
+    res.summary = {
+        "molecules": len(items),
+        "passed": n_ok,
+        "failed": len(items) - n_ok,
+        "role": "controls" if ctrl else "candidate",
+    }
+    if ctrl:
+        res.warnings.append(f"control/reference file ({ctrl_reason}): PAINS alerts treated as warnings (candidate overlap forbidden)")
+
+
+def _bundle_root_for(rel_or_abs_path: str) -> str:
+    """Group chemistry files belonging to the same submission/artifact bundle for overlap checks."""
+    p = pathlib.PurePosixPath(rel_or_abs_path.replace("\\", "/"))
+    parts = p.parts
+    if "artifacts" in parts:
+        idx = parts.index("artifacts")
+        return "/".join(parts[:idx]) if idx > 0 else "."
+    return str(p.parent)
+
+
+def _record_mol_keys(rec: dict[str, Any]) -> set[str]:
+    keys: set[str] = set()
+    ik = str(rec.get("inchikey") or "").strip().upper()
+    if ik:
+        keys.add(f"ik:{ik}")
+    csmi = str(rec.get("canonical_smiles") or "").strip()
+    if csmi:
+        keys.add(f"smi:{csmi}")
+    raw = str(rec.get("input") or "").strip()
+    if not keys and raw and raw != "(molblock)":
+        keys.add(f"raw:{raw}")
+    return keys
+
+
+def enforce_control_candidate_disjointness(results: list[SciResult]) -> None:
+    """Anti-bypass guard: fail if any molecule in a control/reference file also appears in a candidate file."""
+    by_bundle: dict[str, list[SciResult]] = {}
+    for r in results:
+        if r.kind == "chemistry":
+            by_bundle.setdefault(_bundle_root_for(r.path), []).append(r)
+
+    for bundle_results in by_bundle.values():
+        cand_index: dict[str, tuple[str, str]] = {}
+        controls: list[SciResult] = []
+        for r in bundle_results:
+            role = str((r.summary or {}).get("role") or "candidate")
+            if role == "controls":
+                controls.append(r)
+            else:
+                for rec in r.records:
+                    for key in _record_mol_keys(rec):
+                        cand_index.setdefault(key, (r.path, str(rec.get("name") or "")))
+        if not controls or not cand_index:
+            continue
+        for ctrl_res in controls:
+            for rec in ctrl_res.records:
+                for key in _record_mol_keys(rec):
+                    if key in cand_index:
+                        cand_path, cand_name = cand_index[key]
+                        msg = (
+                            f"CONTROL_CANDIDATE_OVERLAP: molecule '{rec.get('name')}' ({key}) appears in both "
+                            f"control/reference file '{ctrl_res.path}' and candidate file '{cand_path}' ('{cand_name}'); "
+                            "control files cannot duplicate shortlist candidates"
+                        )
+                        rec.setdefault("errors", []).append(msg)
+                        rec["pass"] = False
+                        ctrl_res.fail(msg)
+                        break
+            if not ctrl_res.ok and isinstance(ctrl_res.summary, dict):
+                passed = sum(1 for rec in ctrl_res.records if rec.get("pass"))
+                ctrl_res.summary["passed"] = passed
+                ctrl_res.summary["failed"] = len(ctrl_res.records) - passed
 
 
 # --------------------------------------------------------------------------- biology: FASTA
@@ -898,6 +1055,7 @@ def main(argv: list[str] | None = None) -> int:
     except MissingDependency as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
+    enforce_control_candidate_disjointness(results)
     if a.json:
         print(json.dumps([asdict(r) for r in results], indent=2, ensure_ascii=False))
     else:

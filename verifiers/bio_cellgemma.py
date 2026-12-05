@@ -264,7 +264,14 @@ class BioCellGemmaVerifier(DomainVerifier):
 
     def verify(self, problem_id: str, submission_dir: pathlib.Path) -> VerificationResult:
         sub_path = pathlib.Path(submission_dir)
-        json_files = [sub_path] if sub_path.is_file() else sorted(sub_path.rglob("*.json"))
+        if sub_path.is_file():
+            json_files = [sub_path]
+        else:
+            top_json = [
+                p for p in sorted(sub_path.glob("*.json"))
+                if p.name != "repro.json" and not p.name.endswith(".repro.json")
+            ]
+            json_files = top_json or sorted(sub_path.rglob("*.json"))
         if not json_files:
             return VerificationResult(
                 problem_id=problem_id,
@@ -361,6 +368,10 @@ class BioCellGemmaVerifier(DomainVerifier):
         if payload.get("contribution_type") == "cell_response_prediction" or "cell_response" in payload:
             return self._verify_cell_response_card(problem_id, payload, sub_path if sub_path.is_dir() else sub_path.parent)
 
+        # Mode C2: Empirical wet-lab prediction card (`wet_lab_prediction`) — GREEN check, awaiting human review
+        if payload.get("contribution_type") == "wet_lab_prediction":
+            return self._verify_wet_lab_prediction(problem_id, payload)
+
         # Mode D: Standalone small-molecule in-silico screen (cannot mark wet-lab problem solved)
         if smiles_metrics:
             return VerificationResult(
@@ -384,7 +395,7 @@ class BioCellGemmaVerifier(DomainVerifier):
             domain_plugin=self.name,
             verdict="FAIL",
             metric_name="bio_benchmark_score",
-            logs=["Unrecognized bio/health payload format (expected depmap, flusight, cell_response_prediction, or SMILES screen)."],
+            logs=["Unrecognized bio/health payload format (expected depmap, flusight, cell_response_prediction, wet_lab_prediction, or SMILES screen)."],
         )
 
     def _verify_depmap(self, problem_id: str, payload: dict[str, Any]) -> VerificationResult:
@@ -572,6 +583,68 @@ class BioCellGemmaVerifier(DomainVerifier):
                 "reason_code": "PUBLIC_DEV_SET_ONLY" if ok else (
                     "SUSPECTED_OVERFIT" if report.get("suspected_overfit") else "FLUSIGHT_CHECK_FAILED"
                 ),
+            },
+        )
+
+    def _verify_wet_lab_prediction(self, problem_id: str, payload: dict[str, Any]) -> VerificationResult:
+        """Validate a `wet_lab_prediction` submission card.
+
+        Well-formed cards pass CI (verdict='PASS', status='prediction_awaiting_human_review')
+        while keeping `can_mark_solved=False` and `points_eligible=False` (Golden Rule:
+        an in-silico prediction never marks a problem Solved).
+        """
+        errors: list[str] = []
+        pid = str(payload.get("problem_id") or "").strip().upper()
+        if not pid:
+            errors.append("wet_lab_prediction requires non-empty `problem_id`.")
+        elif problem_id and pid != problem_id.upper():
+            errors.append(f"wet_lab_prediction `problem_id` ({pid}) does not match target ({problem_id.upper()}).")
+        if not isinstance(payload.get("github_handle"), str) or not payload["github_handle"].strip():
+            errors.append("wet_lab_prediction requires non-empty `github_handle`.")
+        summary = payload.get("summary")
+        if not isinstance(summary, str) or len(summary.strip()) < 20:
+            errors.append("wet_lab_prediction requires `summary` of at least 20 characters.")
+        card = payload.get("prediction_card")
+        if not isinstance(card, dict):
+            errors.append("wet_lab_prediction requires a structured `prediction_card` object.")
+        else:
+            for field in ("prediction", "falsification_criterion", "minimal_protocol"):
+                val = card.get(field)
+                if not isinstance(val, str) or len(val.strip()) < 20:
+                    errors.append(f"prediction_card.{field} must be a non-empty string (>= 20 chars).")
+
+        if errors:
+            return VerificationResult(
+                problem_id=problem_id,
+                domain_plugin=self.name,
+                verdict="FAIL",
+                metric_name="wet_lab_prediction_valid",
+                metric_value=0.0,
+                record_threshold=1.0,
+                higher_is_better=True,
+                logs=errors,
+                details={"reason_code": "INVALID_WET_LAB_PREDICTION", "errors": errors},
+            )
+
+        # metric_value == record_threshold == 1.0 -> strictly_beats_record=False ->
+        # can_mark_solved=False & points_eligible=False while verdict='PASS' (GREEN CI check).
+        return VerificationResult(
+            problem_id=problem_id,
+            domain_plugin=self.name,
+            verdict="PASS",
+            metric_name="wet_lab_prediction_valid",
+            metric_value=1.0,
+            record_threshold=1.0,
+            higher_is_better=True,
+            logs=[
+                "Valid wet_lab_prediction card: prédiction, en attente de revue humaine (prediction, awaiting human review).",
+                "Golden Rule preserved: can_mark_solved=false and points_eligible=false (in-silico predictions never mark a problem Solved).",
+            ],
+            details={
+                "status": "prediction_awaiting_human_review",
+                "status_label": "prédiction, en attente de revue humaine",
+                "contribution_type": "wet_lab_prediction",
+                "prediction_card_valid": True,
             },
         )
 
