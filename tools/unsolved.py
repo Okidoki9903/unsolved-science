@@ -188,16 +188,20 @@ def cmd_frontier(args: argparse.Namespace) -> int:
     return 0
 
 
+def _has_problem_statement(prob: dict[str, Any]) -> bool:
+    if str(prob.get("statement_status") or "").strip().lower() == "missing":
+        return False
+    stmt = str(prob.get("statement") or "").strip()
+    return bool(stmt) and not stmt.startswith(TEMPLATE_STATEMENT_PREFIX)
+
+
 def _is_actionable_recommendation(prob: dict[str, Any], external_solved_ids: set[str]) -> bool:
     status = str(prob.get("status") or "open").strip().lower()
     if status in NON_ACTIONABLE_STATUSES:
         return False
     if prob.get("toy_risk"):
         return False
-    if str(prob.get("statement_status") or "").strip().lower() == "missing":
-        return False
-    stmt = str(prob.get("statement") or "").strip()
-    if not stmt or stmt.startswith(TEMPLATE_STATEMENT_PREFIX):
+    if not _has_problem_statement(prob):
         return False
     if prob["id"].upper() in external_solved_ids:
         return False
@@ -283,6 +287,7 @@ def cmd_brief(args: argparse.Namespace) -> int:
         print(f"Problem not found: {pid}", file=sys.stderr)
         return 1
 
+    has_statement = _has_problem_statement(prob)
     graveyard = json.loads(GRAVEYARD.read_text(encoding="utf-8")) if GRAVEYARD.exists() else []
     milestones = json.loads(MILESTONES.read_text(encoding="utf-8")) if MILESTONES.exists() else []
     dead_ends = [g for g in graveyard if g["problem_id"].upper() == pid]
@@ -300,6 +305,9 @@ def cmd_brief(args: argparse.Namespace) -> int:
             print(f"  DO NOT: {item}")
         print("-" * 72)
     print(f"Title:        {prob['title']}")
+    if not has_statement:
+        print("Statement status: MISSING PROBLEM STATEMENT")
+        print("  A solution or milestone needs a concrete statement. A spec audit or reduction can help define it.")
     res = prob.get("resolution") or {}
     if prob.get("status") == "solved" and res.get("type") == "external":
         print(f"Status:       SOLVED EXTERNALLY by {res.get('by')} ({res.get('date')}), not on Unsolved")
@@ -353,13 +361,14 @@ def cmd_brief(args: argparse.Namespace) -> int:
         for d in dead_ends:
             print(f"  [X] {d['id']} ({d['category']}): {d['approach']}")
             print(f"      Why it fails: {d['reason']}")
-    else:
+    elif has_statement:
         print("\nKnown Dead Ends: None logged yet. If an approach hits a wall, log it with `submit --dead-end` (see below).")
 
-    print("\n" + leanlib.format_block(prob).replace("<ID>", prob["id"]))
-    silico = insilico_scope.format_block(prob)
-    if silico:
-        print("\n" + silico)
+    if has_statement:
+        print("\n" + leanlib.format_block(prob).replace("<ID>", prob["id"]))
+        silico = insilico_scope.format_block(prob)
+        if silico:
+            print("\n" + silico)
 
     print("\nPRIOR-ART CHECK (MANDATORY BEFORE STARTING):")
     print(f"  Offline: python tools/prior_art.py --problem-id {prob['id']} --summary \"<your intended claim>\"")
@@ -369,7 +378,8 @@ def cmd_brief(args: argparse.Namespace) -> int:
 
     print("\nAnti-Loophole Rule:")
     print("  Check the problem specification for loopholes first. Never reward-hack a weak definition.")
-    print("\n" + submit_instructions(pid))
+    if has_statement:
+        print("\n" + submit_instructions(pid))
     print("=" * 72)
     return 0
 
