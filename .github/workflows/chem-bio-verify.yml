@@ -2,6 +2,8 @@ name: Chemistry & biology in-silico verification
 
 # Pass/fail machine check of every chemistry / biology artifact (RDKit + BioPython, tools/sci_check.py):
 #   molecules  .smi .sdf .mol, SMILES .csv/.json  -> parse + sanitize, fragments, radicals, PAINS, SA score
+#   controls   *control*/*controls*/*reference* or role="controls"/"reference" in repro.json:
+#              PAINS alerts are warnings (not failures); any overlap with candidate shortlists FAILS.
 #   sequences  .fasta .fa .faa .fna               -> IUPAC alphabets, empty / duplicate records, stops, gaps
 #   structures .pdb .cif                          -> parse, NaN coordinates, overlapping atoms, steric clashes
 #   repro.json                                    -> schema, pinned requirements, SHA-256 of every file

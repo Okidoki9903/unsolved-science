@@ -316,6 +316,69 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertFalse(r_flu.can_mark_solved)
             self.assertLess(r_flu.metric_value or 99.0, 25.0)
 
+    def test_pilot2_bio_cellgemma_wet_lab_prediction_passes_without_solving(self) -> None:
+        plugin = resolve_plugin("HLTH-20515")
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+
+            # 1. Valid wet_lab_prediction alongside artifacts/repro.json (must pick top-level JSON, not repro.json)
+            sub_dir = tmp / "HLTH-20515"
+            (sub_dir / "artifacts").mkdir(parents=True)
+            (sub_dir / "artifacts" / "repro.json").write_text(
+                json.dumps({"schema_version": "1.0", "entrypoint": "run.py", "files": []}),
+                encoding="utf-8",
+            )
+            valid_payload = {
+                "schema_version": "1.0",
+                "problem_id": "HLTH-20515",
+                "contribution_type": "wet_lab_prediction",
+                "github_handle": "alice-researcher",
+                "summary": "CellGemma zero-shot shortlist of 4 FDA drugs for HER2-low breast cancer.",
+                "prediction_card": {
+                    "prediction": "Doravirine induces >= 2-fold selective cytotoxicity in ERBB2-low vs ERBB2-high lines.",
+                    "falsification_criterion": "No candidate achieves > 30% selective viability drop at 10 uM after 72h.",
+                    "minimal_protocol": "Treat MCF7 and SK-BR-3 cells at 1-10 uM in triplicate for 72h and measure CellTiter-Glo.",
+                },
+            }
+            (sub_dir / "alice-cellgemma-screen.json").write_text(json.dumps(valid_payload), encoding="utf-8")
+
+            r_ok = plugin.verify("HLTH-20515", sub_dir)
+            self.assertEqual(r_ok.verdict, "PASS", r_ok.logs)
+            self.assertFalse(r_ok.can_mark_solved)
+            self.assertFalse(r_ok.points_eligible)
+            self.assertEqual(r_ok.details.get("status"), "prediction_awaiting_human_review")
+
+            # End-to-end run_pipeline (System-1 triage + verifier) is GREEN and preserves Golden Rule
+            pipe = run_pipeline("HLTH-20515", sub_dir, triage_backend="local")
+            self.assertEqual(pipe["triage"]["verdict"], "PASS_TO_VERIFIER")
+            self.assertEqual(pipe["verification"]["verdict"], "PASS")
+            self.assertFalse(pipe["can_mark_solved"])
+            self.assertFalse(pipe["points_eligible"])
+
+            # 2. Malformed wet_lab_prediction (missing prediction_card fields) MUST FAIL
+            bad_wlp = tmp / "bad_wlp.json"
+            bad_wlp.write_text(
+                json.dumps({
+                    "problem_id": "HLTH-20515",
+                    "contribution_type": "wet_lab_prediction",
+                    "github_handle": "alice-researcher",
+                    "summary": "Too short",
+                    "prediction_card": {"prediction": "short"},
+                }),
+                encoding="utf-8",
+            )
+            r_bad = plugin.verify("HLTH-20515", bad_wlp)
+            self.assertEqual(r_bad.verdict, "FAIL")
+            self.assertFalse(r_bad.can_mark_solved)
+            self.assertEqual(r_bad.details.get("reason_code"), "INVALID_WET_LAB_PREDICTION")
+
+            # 3. Unknown bio/health JSON format MUST still FAIL
+            unk = tmp / "unknown.json"
+            unk.write_text(json.dumps({"problem_id": "HLTH-20515", "notes": "just prose"}), encoding="utf-8")
+            r_unk = plugin.verify("HLTH-20515", unk)
+            self.assertEqual(r_unk.verdict, "FAIL")
+            self.assertFalse(r_unk.can_mark_solved)
+
     def test_pilot2_bio_cellgemma_smiles_sanity_precheck(self) -> None:
         import os
         import re

@@ -120,6 +120,14 @@ def main(argv: list[str] | None = None) -> int:
             failed = True
         elif res["verification"] and res["verification"]["verdict"] != "PASS":
             failed = True
+        elif (
+            res["verification"]
+            and res["verification"].get("details", {}).get("status") == "prediction_awaiting_human_review"
+        ):
+            print(
+                f"[INFO] {pid}: valid wet_lab_prediction — prédiction, en attente de revue humaine "
+                "(can_mark_solved=false, points_eligible=false)."
+            )
 
     return 1 if failed else 0
 

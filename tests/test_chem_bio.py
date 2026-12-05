@@ -171,6 +171,129 @@ class Chemistry(unittest.TestCase):
         self.assertTrue(errors_of(self.t.file("x.csv", "name,smiles\na,\n")))
         self.assertTrue(errors_of(self.t.file("x.json", '{"candidates": "nope"}')))
 
+    def test_controls_file_pains_downgraded_to_warning(self) -> None:
+        rhodanine = "O=C1NC(=S)SC1=Cc1ccccc1"
+        # 1. Explicit *controls* filename: PAINS is warning, not failure
+        ctrl = self.t.file("results/safety_controls_audit.csv", f"name,smiles\nrhodanine,{rhodanine}\n")
+        r_ctrl = sci_check.check_file(ctrl)
+        self.assertTrue(r_ctrl.ok, r_ctrl.errors)
+        self.assertEqual(r_ctrl.summary.get("role"), "controls")
+        self.assertTrue(any("PAINS" in w and "control/reference" in w for w in r_ctrl.warnings), r_ctrl.warnings)
+
+        # 2. Neutral filename declared role="controls" in sibling repro.json: PAINS is warning
+        self.t.file(
+            "repro_ctrl/repro.json",
+            json.dumps({"files": [{"path": "results/panel.csv", "sha256": "0" * 64, "role": "controls"}]}),
+        )
+        panel = self.t.file("repro_ctrl/results/panel.csv", f"name,smiles\nrhodanine,{rhodanine}\n")
+        r_panel = sci_check.check_file(panel)
+        self.assertTrue(r_panel.ok, r_panel.errors)
+        self.assertEqual(r_panel.summary.get("role"), "controls")
+        self.assertTrue(any("PAINS" in w for w in r_panel.warnings), r_panel.warnings)
+
+        # 3. Candidate file still FAILS strictly on PAINS
+        cand = self.t.file("results/shortlist_candidates.smi", f"{rhodanine} rhodanine\n")
+        r_cand = sci_check.check_file(cand)
+        self.assertFalse(r_cand.ok)
+        self.assertTrue(any("PAINS" in e for e in r_cand.errors), r_cand.errors)
+
+    def test_control_candidate_disjointness_enforced_in_cli(self) -> None:
+        rhodanine = "O=C1NC(=S)SC1=Cc1ccccc1"
+        ibuprofen = "CC(C)Cc1ccc(cc1)C(C)C(=O)O"
+
+        # Disjoint controls + candidates -> PASS (exit 0)
+        b_ok = self.t.dir / "bundle_ok"
+        self.t.file("bundle_ok/results/safety_controls_audit.csv", f"name,smiles\nrhodanine,{rhodanine}\n")
+        self.t.file("bundle_ok/results/shortlist_candidates.smi", f"{ibuprofen} ibuprofen\n")
+        p_ok = subprocess.run(
+            [sys.executable, "tools/sci_check.py", str(b_ok)],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        self.assertEqual(p_ok.returncode, 0, p_ok.stdout + p_ok.stderr)
+
+        # Overlap (ibuprofen appears in BOTH controls and candidates) -> FAIL (exit 1)
+        b_bad = self.t.dir / "bundle_overlap"
+        self.t.file(
+            "bundle_overlap/results/safety_controls_audit.csv",
+            f"name,smiles\nrhodanine,{rhodanine}\nibuprofen,{ibuprofen}\n",
+        )
+        self.t.file("bundle_overlap/results/shortlist_candidates.smi", f"{ibuprofen} ibuprofen\n")
+        p_bad = subprocess.run(
+            [sys.executable, "tools/sci_check.py", str(b_bad)],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        self.assertEqual(p_bad.returncode, 1, p_bad.stdout + p_bad.stderr)
+        self.assertIn("CONTROL_CANDIDATE_OVERLAP", p_bad.stdout)
+
+
+# --------------------------------------------------------------------------- controls convention (stdlib only)
+class ControlsAndReferenceConvention(unittest.TestCase):
+    def setUp(self) -> None:
+        self.t = Tmp()
+
+    def tearDown(self) -> None:
+        self.t.cleanup()
+
+    def test_control_and_reference_detection(self) -> None:
+        p_ctrl = self.t.file("results/safety_controls_audit.csv", "name,smiles\n")
+        self.assertEqual(sci_check.is_control_or_reference_file(p_ctrl)[0], True)
+
+        p_ref = self.t.file("results/clinical_reference.smi", "CCO ethanol\n")
+        self.assertEqual(sci_check.is_control_or_reference_file(p_ref)[0], True)
+
+        p_cand = self.t.file("results/shortlist_candidates.smi", "CCO ethanol\n")
+        self.assertEqual(sci_check.is_control_or_reference_file(p_cand)[0], False)
+
+        # Declared in repro.json files[].role
+        self.t.file(
+            "bundle/repro.json",
+            json.dumps({"files": [{"path": "results/assay_audit.csv", "sha256": "a" * 64, "role": "controls"}]}),
+        )
+        p_manifest_ctrl = self.t.file("bundle/results/assay_audit.csv", "name,smiles\n")
+        is_c, reason = sci_check.is_control_or_reference_file(p_manifest_ctrl)
+        self.assertTrue(is_c)
+        self.assertIn("repro.json", reason)
+
+        # Declared at JSON top level
+        p_json_ref = self.t.file("results/bench.json", json.dumps({"role": "reference", "candidates": []}))
+        is_c2, reason2 = sci_check.is_control_or_reference_file(p_json_ref)
+        self.assertTrue(is_c2)
+        self.assertIn("role=reference", reason2)
+
+    def test_disjointness_guard_detects_overlap_without_rdkit(self) -> None:
+        ctrl_path = self.t.file("sub/artifacts/results/safety_controls_audit.csv", "")
+        cand_path = self.t.file("sub/artifacts/results/shortlist_candidates.smi", "")
+
+        # Disjoint -> OK
+        r_ctrl_ok = sci_check.SciResult(
+            path=str(ctrl_path), kind="chemistry", ok=True,
+            records=[{"name": "doxorubicin", "inchikey": "AOJJSUZBOXZQNB-TZSSGZNYSA-N", "canonical_smiles": "CCC"}],
+            summary={"role": "controls"},
+        )
+        r_cand_ok = sci_check.SciResult(
+            path=str(cand_path), kind="chemistry", ok=True,
+            records=[{"name": "doravirine", "inchikey": "LTYQGRJTBWFXCE-UHFFFAOYSA-N", "canonical_smiles": "CCN"}],
+            summary={"role": "candidate"},
+        )
+        sci_check.enforce_control_candidate_disjointness([r_ctrl_ok, r_cand_ok])
+        self.assertTrue(r_ctrl_ok.ok)
+        self.assertTrue(r_cand_ok.ok)
+
+        # Overlapping InChIKey -> FAIL on control file
+        r_ctrl_bad = sci_check.SciResult(
+            path=str(ctrl_path), kind="chemistry", ok=True,
+            records=[{"name": "sneaky_cand", "inchikey": "LTYQGRJTBWFXCE-UHFFFAOYSA-N", "canonical_smiles": "CCN"}],
+            summary={"role": "controls"},
+        )
+        r_cand_bad = sci_check.SciResult(
+            path=str(cand_path), kind="chemistry", ok=True,
+            records=[{"name": "doravirine", "inchikey": "LTYQGRJTBWFXCE-UHFFFAOYSA-N", "canonical_smiles": "CCN"}],
+            summary={"role": "candidate"},
+        )
+        sci_check.enforce_control_candidate_disjointness([r_ctrl_bad, r_cand_bad])
+        self.assertFalse(r_ctrl_bad.ok)
+        self.assertTrue(any("CONTROL_CANDIDATE_OVERLAP" in e for e in r_ctrl_bad.errors), r_ctrl_bad.errors)
+
 
 # --------------------------------------------------------------------------- biology
 @needs_deps
