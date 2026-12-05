@@ -57,10 +57,14 @@ def main() -> int:
 
     for shard in manifest["shards"]:
         shard_file = WEB_DIR / shard["path"].lstrip("./")
-        if not shard_file.exists():
+        try:
+            problems = json.loads(shard_file.read_text(encoding="utf-8"))
+        except FileNotFoundError:
             errors.append(f"Shard manquant : {shard_file}")
             continue
-        problems = json.loads(shard_file.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            errors.append(f"Shard illisible : {shard_file} ({exc})")
+            continue
         for idx, p in enumerate(problems):
             total_checked += 1
             pid = p.get("id", f"<{shard['slug']}:{idx}>")
