@@ -534,6 +534,18 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_c.verdict, "PASS")
             self.assertEqual(r_c.metric_value, 3.0)
 
+    def test_climate_earth_rejects_malformed_forecast_json(self) -> None:
+        plugin = resolve_plugin("GEO-0001")
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "forecast.json"
+            for content in (b'{"forecast":', b'{"forecast":"\xff"}'):
+                with self.subTest(content=content):
+                    path.write_bytes(content)
+                    result = plugin.verify("GEO-0001", path)
+                    self.assertEqual(result.verdict, "FAIL")
+                    self.assertEqual(result.metric_name, "weatherbench2_lat_rmse")
+                    self.assertIn(path.name, result.logs[0])
+
     def test_climate_earth_weatherbench2(self) -> None:
         plugin = resolve_plugin("GEO-0001")
         with tempfile.TemporaryDirectory() as td:
