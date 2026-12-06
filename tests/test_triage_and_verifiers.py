@@ -534,6 +534,30 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_c.verdict, "PASS")
             self.assertEqual(r_c.metric_value, 3.0)
 
+    def test_cs_algorithms_reject_invalid_record_thresholds(self) -> None:
+        strassen = ROOT / "verifiers" / "cs-0001-matmul-rank" / "example_strassen_2x2.json"
+        cases = {
+            "CS-0001": (json.loads(strassen.read_text(encoding="utf-8")), "tensor_rank"),
+            "CS-0002": ({"generator_matrix": [[1, 1, 1]]}, "linear_code_distance"),
+        }
+        with tempfile.TemporaryDirectory() as td:
+            submission = pathlib.Path(td) / "example.json"
+            for problem_id, (payload, metric) in cases.items():
+                plugin = resolve_plugin(problem_id)
+                for threshold in (None, [], True, "not a number", "NaN", "1e400", "-1e400", 10**400):
+                    with self.subTest(problem_id=problem_id, threshold=threshold):
+                        submission.write_text(
+                            json.dumps({**payload, "record_threshold": threshold}),
+                            encoding="utf-8",
+                        )
+                        result = plugin.verify(problem_id, submission)
+                        self.assertEqual(result.verdict, "FAIL")
+                        self.assertEqual(result.metric_name, metric)
+                        self.assertIsNone(result.record_threshold)
+                        self.assertFalse(result.can_mark_solved)
+                        self.assertIn("record_threshold", " ".join(result.logs))
+                        json.dumps(result.to_dict(), allow_nan=False)
+
     def test_climate_earth_weatherbench2(self) -> None:
         plugin = resolve_plugin("GEO-0001")
         with tempfile.TemporaryDirectory() as td:
