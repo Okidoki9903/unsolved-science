@@ -459,7 +459,9 @@ def verify(payload: dict[str, Any], backend: str | None = None, qs_cls: Any = "l
                 raise PayloadError(f"amplitude {bits} must be [re, im]")
             want = complex(_num(val[0], "amplitude"), _num(val[1], "amplitude"))
             got = state[idx]
-            add("amplitude", bits, [want.real, want.imag], [got.real, got.imag], abs(got - want) <= max(tol, 1e-8))
+            delta = got - want
+            distance_within_tolerance = math.hypot(delta.real, delta.imag) <= max(tol, 1e-8)
+            add("amplitude", bits, [want.real, want.imag], [got.real, got.imag], distance_within_tolerance)
     if "fidelity" in claims:
         fc = claims["fidelity"]
         if not isinstance(fc, dict) or "min" not in fc:
