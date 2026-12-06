@@ -114,7 +114,7 @@ class PhysicsQuantumVerifier(DomainVerifier):
                 return VerificationResult(problem_id, self.name, "FAIL", "thomson_coulomb_energy", higher_is_better=False, logs=[f"Invalid 3D point at index {idx}."])
             x, y, z = float(p[0]), float(p[1]), float(p[2])
             norm = math.sqrt(x * x + y * y + z * z)
-            if abs(norm - 1.0) > 1e-5:
+            if abs(norm - 1.0) > 1e-6:
                 return VerificationResult(problem_id, self.name, "FAIL", "thomson_coulomb_energy", higher_is_better=False, logs=[f"Point {idx} not on unit sphere (||r||={norm:.6f})."])
             norm_pts.append((x, y, z))
 

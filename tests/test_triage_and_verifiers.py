@@ -508,6 +508,21 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_t.verdict, "PASS")
             self.assertAlmostEqual(r_t.metric_value or 0.0, 0.5, places=6)
 
+    def test_thomson_enforces_documented_unit_sphere_tolerance(self) -> None:
+        plugin = resolve_plugin("PHYS-0002")
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "thomson2.json"
+            for offset, verdict in ((-5e-6, "FAIL"), (-5e-7, "PASS"), (5e-7, "PASS"), (5e-6, "FAIL")):
+                with self.subTest(offset=offset):
+                    path.write_text(json.dumps({
+                        "points": [[0, 0, 1 + offset], [0, 0, -1]],
+                        "record_threshold": 0.6,
+                    }), encoding="utf-8")
+                    result = plugin.verify("PHYS-0002", path)
+                    self.assertEqual(result.verdict, verdict)
+                    if verdict == "FAIL":
+                        self.assertIn("not on unit sphere", " ".join(result.logs))
+
     def test_cs_algorithms_matmul_and_codetables(self) -> None:
         plugin = resolve_plugin("CS-0001")
         strassen = ROOT / "verifiers" / "cs-0001-matmul-rank" / "example_strassen_2x2.json"
