@@ -508,6 +508,18 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_t.verdict, "PASS")
             self.assertAlmostEqual(r_t.metric_value or 0.0, 0.5, places=6)
 
+    def test_physics_quantum_reports_malformed_json(self) -> None:
+        plugin = resolve_plugin("PHYS-0001")
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "submission.json"
+            for contents in (b'{"H_X":', b'{"note":"\xff"}'):
+                with self.subTest(contents=contents):
+                    path.write_bytes(contents)
+                    result = plugin.verify("PHYS-0001", path)
+                    self.assertEqual(result.verdict, "FAIL")
+                    self.assertFalse(result.can_mark_solved)
+                    self.assertIn("Invalid JSON", result.logs[0])
+
     def test_cs_algorithms_matmul_and_codetables(self) -> None:
         plugin = resolve_plugin("CS-0001")
         strassen = ROOT / "verifiers" / "cs-0001-matmul-rank" / "example_strassen_2x2.json"
