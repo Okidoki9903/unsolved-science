@@ -127,6 +127,13 @@ class ReferenceStates(unittest.TestCase):
 
 
 class InvalidClaims(unittest.TestCase):
+    def test_fidelity_rejects_two_targets(self) -> None:
+        state = [[1, 0], [0, 0]]
+        circuit = [{"gate": "x", "qubits": [0]}]
+        claim = {"min": 1.0, "target_state": state, "target_circuit": circuit}
+        with self.assertRaisesRegex(qv.PayloadError, "exactly one of target_state or target_circuit"):
+            run(payload(1, [], {"fidelity": claim}))
+
     def test_wrong_probability_fails(self) -> None:
         r = run(payload(2, BELL, {"probabilities": {"00": 0.6, "11": 0.4}}))
         self.assertEqual(r["status"], "claims_failed")
