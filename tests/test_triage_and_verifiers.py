@@ -534,6 +534,22 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_c.verdict, "PASS")
             self.assertEqual(r_c.metric_value, 3.0)
 
+    def test_cs_algorithms_rejects_invalid_rational_coefficients(self) -> None:
+        plugin = resolve_plugin("CS-0001")
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "tensor.json"
+            for factor, coefficient in (("U", "1/0"), ("V", "not-a-number"), ("W", None)):
+                with self.subTest(factor=factor, coefficient=coefficient):
+                    payload = {"m": 1, "k": 1, "n": 1, "U": [[[1]]], "V": [[[1]]], "W": [[[1]]]}
+                    payload[factor] = [[[coefficient]]]
+                    path.write_text(json.dumps(payload), encoding="utf-8")
+
+                    result = plugin.verify("CS-0001", path)
+
+                    self.assertEqual(result.verdict, "FAIL")
+                    self.assertEqual(result.metric_name, "tensor_rank")
+                    self.assertIn("rational", result.logs[0])
+
     def test_climate_earth_weatherbench2(self) -> None:
         plugin = resolve_plugin("GEO-0001")
         with tempfile.TemporaryDirectory() as td:

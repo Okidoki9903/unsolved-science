@@ -49,9 +49,16 @@ class CSAlgorithmsVerifier(DomainVerifier):
             return VerificationResult(problem_id, self.name, "FAIL", "tensor_rank", higher_is_better=False, logs=["U, V, W must have equal rank R > 0."])
 
         R = len(U)
-        Uf = [[[fractions.Fraction(str(U[r][i][j])) for j in range(K)] for i in range(M)] for r in range(R)]
-        Vf = [[[fractions.Fraction(str(V[r][i][j])) for j in range(N)] for i in range(K)] for r in range(R)]
-        Wf = [[[fractions.Fraction(str(W[r][i][j])) for j in range(N)] for i in range(M)] for r in range(R)]
+        try:
+            Uf = [[[fractions.Fraction(str(U[r][i][j])) for j in range(K)] for i in range(M)] for r in range(R)]
+            Vf = [[[fractions.Fraction(str(V[r][i][j])) for j in range(N)] for i in range(K)] for r in range(R)]
+            Wf = [[[fractions.Fraction(str(W[r][i][j])) for j in range(N)] for i in range(M)] for r in range(R)]
+        except (ValueError, ZeroDivisionError):
+            return VerificationResult(
+                problem_id, self.name, "FAIL", "tensor_rank",
+                higher_is_better=False,
+                logs=["Tensor coefficients in U, V, and W must be valid rational numbers."],
+            )
 
         for a in range(M):
             for b in range(K):
