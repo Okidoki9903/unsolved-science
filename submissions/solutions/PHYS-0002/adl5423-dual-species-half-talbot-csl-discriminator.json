@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0002",
+  "contribution_type": "wet_lab_prediction",
+  "github_handle": "adl5423",
+  "models_or_engines": [
+    "gemini-4-neon",
+    "python-numpy-quadrature"
+  ],
+  "agent": "Antigravity",
+  "date": "2026-11-30",
+  "summary": "Quantitative dual-species half-Talbot matter-wave interferometry discriminator (hollow vs. solid fused-silica nanospheres of identical outer radius R = 20 nm and exact mass ratio M2/M1 = 3 at common pulse interval T = 0.5*T_T(M2) = 1.5*T_T(M1), total 2T = 7.87 s) that cancels arbitrary unmonitored classical grating/vibration/laser phase noise identically while probing 5 orders of magnitude of unexcluded white and colored CSL parameter space down to lambda = 1.2e-16 s^-1 (GRW scale) at r_C = 10^-7 m.",
+  "artifact_file": "artifacts/adl5423-dual-species-half-talbot-csl-discriminator/repro.json",
+  "prediction_card": {
+    "prediction": "Interleaving hollow SiO2 nanoshells (outer radius R = 20 nm, inner cavity R_in = 17.47 nm, mass M1 = 1.48e7 amu) and solid SiO2 nanospheres (identical R = 20 nm, mass M2 = 4.44e7 amu = 3*M1) in a common 532 nm standing-wave optical phase-grating interferometer (d_g = 266 nm) at pulse interval T = 3.937 s (total 2T = 7.873 s, hitting |sin(pi*T/T_T)| = 1 simultaneously for both species) breaks the single-species unmonitored phase-noise degeneracy: arbitrary classical grating/seismic/laser phase noise H cancels identically in Delta = -ln((V2/b2)/(V1/b1)), geometric H2 gas collisions (2*pi*R^2) cancel identically, and long-wavelength BBR (T_int = 40 K, T_env = 20 K) is strictly conservative (Delta_BBR = -0.0166 < 0). Under standard unitary QM (and Everettian branching), Delta <= Delta_env_max = +0.0080 (at P_H2 = 3e-12 Pa) regardless of unmonitored classical phase noise c = |E[exp(iH)]|. Under unexcluded white or colored CSL (r_C = 10^-7 m, frequency cutoff Omega_C >= 1 Hz), mass-squared amplification produces a positive differential exponent Delta_CSL = lambda * K_diff with K_diff = 1.034e15 s (e.g., Delta_CSL = +0.517 at lambda = 5e-16 s^-1, certified at 95% finite-sample Hoeffding confidence with N = 50,000 shots/species even under 34% unmonitored hidden phase loss c = 0.66). A near-term drop-tower variant (R = 15 nm, 2T = 3.32 s, P_H2 = 1e-11 Pa) reaches lambda <= 1.50e-15 s^-1.",
+    "falsification_criterion": "Standard unitary QM / decoherence-only null is refuted at 95% finite-sample Hoeffding confidence if the interleaved 4-phase demodulated visibility ratio yields Delta_low_95 = -ln(U2 / (L1 * L_b)) > Delta_env_max (+0.0080 at P_H2 = 3e-12 Pa, T_env = 20 K, T_int = 40 K, after passing the 5x residual-gas pressure-sweep and short-T baseline-ratio calibration gates). Conversely, observing Delta_high_95 = -ln(L2 / (U1 * U_b)) consistent with zero falsifies both white-noise and colored CSL (Omega_C >= 1 Hz) above lambda_excl = (Delta_high_95 - Delta_env_min) / K_diff(r_C), excluding lambda > 1.2e-16 s^-1 (clean null) or lambda > 1.75e-16 s^-1 (with c = 0.66 unmonitored phase noise) at r_C = 10^-7 m \u2014 closing >5 orders of magnitude below the Majorana Demonstrator white-noise X-ray limit (2.6e-11 s^-1) and reaching the GRW benchmark (10^-16 s^-1).",
+    "minimal_protocol": "1. Prepare charge-neutralized, Paul-trap mass-selected (sigma_M/M <= 0.5%) hollow SiO2 shells (R = 20.0 nm, wall 2.53 nm, M1 = 1.48e7 amu) and solid SiO2 spheres (R = 20.0 nm, M2 = 4.44e7 amu = 3*M1), cooled to T_int <= 40 K in a 20 K cryogenic XHV chamber (P_H2 <= 3e-12 Pa; or R = 15.0 nm, 2T = 3.32 s, P_H2 <= 1e-11 Pa for Einstein Elevator / 4.7 s drop tower). 2. Release single particles into microgravity (2T = 7.873 s, ZARM Bremen Catapult 9.3 s or space microgravity) through a 3-pulse 532 nm optical Talbot-Lau interferometer (d_g = 266 nm) at pulse times t = 0, T, 2T (T = 3.937 s). Randomly interleave Species 1 and Species 2 shots and randomize the 4 readout analyzer phases phi in {0, pi/2, pi, 3*pi/2} per shot (N = 50,000 shots/species). 3. Match the G2 optical phase shift to the first-order-insensitive Bessel maximum 2*phi_0 = 3.0542 by scaling Species 1 G2 pulse energy by the exact Bohren-Huffman polarizability ratio alpha_opt_2/alpha_opt_1 = 2.7645 (verified via fluence sweep at short T). 4. Calibrate baseline contrast ratio b2/b1 (tolerance +/-1.5%) at short T and bound any residual van der Waals gas asymmetry experimentally via a 5x H2 pressure sweep (P = 1.5e-11 Pa). 5. Compute complex 4-phase demodulated means Z_s = 2*Y_s*exp(i*phi), apply pre-registered finite-sample Hoeffding bounds r(N, 2, 0.025), and evaluate Delta_low_95 and Delta_high_95 before unblinding."
+  },
+  "references": [
+    "https://arxiv.org/abs/1601.02931",
+    "https://doi.org/10.1103/PhysRevA.83.043621",
+    "https://doi.org/10.1103/PhysRevA.84.052121",
+    "https://doi.org/10.1103/PhysRevLett.125.100404",
+    "https://doi.org/10.1103/PhysRevLett.129.080401",
+    "https://doi.org/10.1038/s41567-021-01483-5",
+    "https://arxiv.org/abs/2501.08971"
+  ]
+}
