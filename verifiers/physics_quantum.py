@@ -70,7 +70,16 @@ class PhysicsQuantumVerifier(DomainVerifier):
         hx = [[int(v) % 2 for v in row] for row in payload["H_X"]]
         hz = [[int(v) % 2 for v in row] for row in payload["H_Z"]]
         max_w = int(payload.get("max_weight_limit", 6))
-        record_rate = float(payload.get("record_threshold", 0.1428))
+        threshold = payload.get("record_threshold", 0.1428)
+        try:
+            record_rate = float(threshold)
+        except (TypeError, ValueError, OverflowError):
+            record_rate = None
+        if isinstance(threshold, bool) or record_rate is None or not math.isfinite(record_rate):
+            return VerificationResult(
+                problem_id, self.name, "FAIL", "qldpc_rate",
+                logs=["record_threshold must be a finite number."],
+            )
 
         if not hx or not hz:
             return VerificationResult(problem_id, self.name, "FAIL", "qldpc_rate", logs=["Empty H_X or H_Z."])

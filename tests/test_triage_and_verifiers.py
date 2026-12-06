@@ -493,6 +493,27 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_nord.verdict, "FAIL")
             self.assertEqual(r_nord.details.get("reason_code"), "MISSING_RDKIT_DEPENDENCY")
 
+    def test_qldpc_requires_a_finite_record_threshold(self) -> None:
+        plugin = resolve_plugin("PHYS-0001")
+        example = ROOT / "verifiers" / "phys-0001-qldpc" / "example_steane_7_1_3.json"
+        payload = json.loads(example.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as td:
+            artifact = pathlib.Path(td) / "qldpc.json"
+            for threshold in (None, True, "invalid", "inf", "nan", 10**400):
+                with self.subTest(threshold=threshold):
+                    artifact.write_text(
+                        json.dumps({**payload, "record_threshold": threshold}), encoding="utf-8"
+                    )
+                    result = plugin.verify("PHYS-0001", artifact)
+                    self.assertEqual(result.verdict, "FAIL")
+                    self.assertIsNone(result.record_threshold)
+                    self.assertIn("record_threshold must be a finite number.", result.logs)
+
+            artifact.write_text(json.dumps({**payload, "record_threshold": "0.14"}), encoding="utf-8")
+            result = plugin.verify("PHYS-0001", artifact)
+            self.assertEqual(result.verdict, "PASS")
+            self.assertEqual(result.record_threshold, 0.14)
+
     def test_physics_quantum_qldpc_and_thomson(self) -> None:
         plugin = resolve_plugin("PHYS-0001")
         steane = ROOT / "verifiers" / "phys-0001-qldpc" / "example_steane_7_1_3.json"
