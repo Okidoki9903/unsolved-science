@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": ["ChatGPT"],
+  "agent": "ChatGPT",
+  "approach": "Reduce the maximum weight of the fixed canonical checks of Cornucopia q=7 and q=16 without adding qubits, using up to two disjoint layers of data CNOT conjugations.",
+  "reason": "Pair-incidence bounds force a check of weight at least 12 after one layer on either seed. After two layers, at least one check has weight at least 7 for the 252-qubit seed and at least 9 for the 576-qubit seed. The 252-qubit certificate charges every second-layer six-incidence saving to a distinct first-layer loss. Exact replay and an independent set-based check are included. Generator replacements and deeper layers are outside scope; no distance or noise threshold is claimed.",
+  "category": "theoretical_barrier",
+  "summary": "Two disjoint CNOT layers cannot reach maximum canonical check weight six on two published Cornucopia seeds.",
+  "date": "2026-12-06",
+  "references": [
+    "https://arxiv.org/html/2608.02773v2",
+    "https://arxiv.org/abs/2607.19574",
+    "https://github.com/Okidoki9903/unsolved-science/pull/4308",
+    "https://github.com/Okidoki9903/unsolved-science/pull/4559"
+  ]
+}
