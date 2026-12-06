@@ -28,6 +28,16 @@ def latitude_weighted_rmse(
     return round(math.sqrt(mse), 6)
 
 
+def _scaled_anomalies(values: list[float], climatology: list[float]) -> list[float]:
+    anomalies = [value - baseline for value, baseline in zip(values, climatology)]
+    scale = max(map(abs, anomalies), default=0.0)
+    if math.isinf(scale):
+        # Halve both operands so even opposite finite extremes can be subtracted.
+        anomalies = [value / 2 - baseline / 2 for value, baseline in zip(values, climatology)]
+        scale = max(map(abs, anomalies), default=0.0)
+    return [value / scale for value in anomalies] if scale else anomalies
+
+
 def latitude_weighted_acc(
     latitudes_deg: list[float],
     forecast: list[float],
@@ -35,8 +45,9 @@ def latitude_weighted_acc(
     climatology: list[float],
 ) -> float:
     weights = [max(0.0, math.cos(math.radians(lat))) for lat in latitudes_deg]
-    fa = [f - c for f, c in zip(forecast, climatology)]
-    ta = [y - c for y, c in zip(truth, climatology)]
+    # Correlation is invariant to positive rescaling of either anomaly vector.
+    fa = _scaled_anomalies(forecast, climatology)
+    ta = _scaled_anomalies(truth, climatology)
     num = sum(w * a * b for w, a, b in zip(weights, fa, ta))
     den = math.sqrt(sum(w * a * a for w, a in zip(weights, fa)) * sum(w * b * b for w, b in zip(weights, ta)))
     return round(num / den, 6) if den > 0.0 else 0.0
