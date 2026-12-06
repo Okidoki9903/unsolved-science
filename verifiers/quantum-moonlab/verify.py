@@ -445,8 +445,11 @@ def verify(payload: dict[str, Any], backend: str | None = None, qs_cls: Any = "l
         listed = set()
         for bits, val in pc.items():
             idx = bit_index(bits, n)
+            want = _num(val, f"probability {bits}")
+            if not 0 <= want <= 1:
+                raise PayloadError(f"probability {bits} must be in [0, 1]")
             listed.add(idx)
-            add("probability", bits, val, probs[idx], abs(probs[idx] - _num(val, f"probability {bits}")) <= tol)
+            add("probability", bits, val, probs[idx], abs(probs[idx] - want) <= tol)
         rest = sum(p for i, p in enumerate(probs) if i not in listed)
         add("probability", "unlisted outcomes (total)", 0.0, rest, rest <= tol * max(1, len(probs)))
     if "amplitudes" in claims:
