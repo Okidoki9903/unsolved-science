@@ -552,6 +552,22 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r.verdict, "PASS")
             self.assertLess(r.metric_value or 9.0, 0.5)
 
+    def test_weatherbench_acc_is_invariant_to_anomaly_scale(self) -> None:
+        plugin = resolve_plugin("GEO-0001")
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "wb2.json"
+            for scale in (1.0, 1e-90, 1e80, 1e160, 1e308):
+                with self.subTest(scale=scale):
+                    path.write_text(json.dumps({
+                        "latitudes": [0, 60],
+                        "forecast": [scale, -scale],
+                        "truth": [scale, -scale],
+                        "climatology": [-scale, scale],
+                    }), encoding="utf-8")
+                    result = plugin.verify("GEO-0001", path)
+                    self.assertEqual(result.metric_value, 0.0)
+                    self.assertEqual(result.details["acc"], 1.0)
+
     def test_runner_and_readonly_grader_guard(self) -> None:
         # Read-only grader guard blocks tampering PRs
         errs = check_grader_readonly(["submissions/solutions/CS-0001/hack.json", "verifiers/cs_algorithms.py"])
