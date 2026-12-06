@@ -223,6 +223,17 @@ class CliAndRegistry(unittest.TestCase):
         self.assertEqual(unsolved.generic_verifier_for_file(VDIR / "example_bell_state.json"), SCRIPT)
         self.assertIsNone(unsolved.generic_verifier_for_file(ROOT / "verifiers/phys-0001-qldpc/example_steane_7_1_3.json"))
 
+    def test_invalid_utf8_returns_invalid_payload(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            bad = pathlib.Path(d, "invalid-encoding.json")
+            bad.write_bytes(b'{"verifier": "quantum-moonlab", "name": "\xff"}')
+            out = self._cli(str(SCRIPT), str(bad))
+
+        self.assertEqual(out.returncode, 2, out.stderr)
+        report = json.loads(out.stdout)
+        self.assertEqual(report["status"], "invalid_payload")
+        self.assertIn("utf-8", report["error"].lower())
+
     def test_exit_codes(self) -> None:
         self.assertEqual(self._cli(str(SCRIPT), str(VDIR / "example_bell_state.json"),
                                    env={"UNSOLVED_QUANTUM_BACKEND": "reference"}).returncode, 0)

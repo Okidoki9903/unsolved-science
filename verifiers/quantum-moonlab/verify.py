@@ -535,7 +535,7 @@ def main(argv: list[str]) -> int:
     except BackendUnavailable as exc:
         print(json.dumps({"verifier": NAME, "status": "skipped_backend_unavailable", "error": str(exc)}, indent=2))
         return 3
-    except (PayloadError, json.JSONDecodeError, OSError) as exc:
+    except (PayloadError, json.JSONDecodeError, OSError, UnicodeDecodeError) as exc:
         print(json.dumps({"verifier": NAME, "status": "invalid_payload", "error": str(exc)}, indent=2))
         return 2
     report["moonlab_version"] = moonlab_version()
