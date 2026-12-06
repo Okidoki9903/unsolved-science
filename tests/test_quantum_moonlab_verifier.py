@@ -127,6 +127,20 @@ class ReferenceStates(unittest.TestCase):
 
 
 class InvalidClaims(unittest.TestCase):
+    def test_entropy_claim_must_be_within_subsystem_bounds(self) -> None:
+        ghz = BELL + [{"gate": "cx", "qubits": [0, 2]}]
+        for circuit, subsystem, boundary, outside in (
+            ([], [0], 0.0, -5e-4),
+            (ghz, [0, 1], 1.0, 1.0005),
+        ):
+            with self.subTest(subsystem=subsystem):
+                claim = {"subsystem": subsystem, "value": boundary}
+                p = payload(3, circuit, {"entanglement_entropy": [claim]}, tolerance=1e-3)
+                self.assertEqual(run(p)["status"], "verified")
+                claim["value"] = outside
+                with self.assertRaisesRegex(qv.PayloadError, "entropy must be in"):
+                    run(p)
+
     def test_wrong_probability_fails(self) -> None:
         r = run(payload(2, BELL, {"probabilities": {"00": 0.6, "11": 0.4}}))
         self.assertEqual(r["status"], "claims_failed")
