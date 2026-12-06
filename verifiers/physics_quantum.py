@@ -84,7 +84,7 @@ class PhysicsQuantumVerifier(DomainVerifier):
         rx_rank, rz_rank = _gf2_rank(hx), _gf2_rank(hz)
         k = n - rx_rank - rz_rank
         weight = max(max(sum(r) for r in hx), max(sum(r) for r in hz))
-        rate = round(k / n, 6)
+        rate = k / n
 
         logs = [
             f"CSS qLDPC GF(2) check: n={n}, k={k}, rate={rate}, max_weight={weight} (limit<={max_w}), commutation_violations={violations}.",
