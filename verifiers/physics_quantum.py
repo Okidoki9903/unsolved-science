@@ -67,9 +67,21 @@ class PhysicsQuantumVerifier(DomainVerifier):
         )
 
     def _verify_qldpc(self, problem_id: str, payload: dict[str, Any]) -> VerificationResult:
+        weight_limit = payload.get("max_weight_limit", 6)
+        try:
+            max_w = int(weight_limit)
+            if isinstance(weight_limit, bool) or max_w < 0 or (
+                isinstance(weight_limit, float) and max_w != weight_limit
+            ):
+                raise ValueError
+        except (TypeError, ValueError, OverflowError):
+            return VerificationResult(
+                problem_id, self.name, "FAIL", "qldpc_rate",
+                logs=["max_weight_limit must be a nonnegative integer."],
+            )
+
         hx = [[int(v) % 2 for v in row] for row in payload["H_X"]]
         hz = [[int(v) % 2 for v in row] for row in payload["H_Z"]]
-        max_w = int(payload.get("max_weight_limit", 6))
         record_rate = float(payload.get("record_threshold", 0.1428))
 
         if not hx or not hz:

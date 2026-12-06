@@ -493,6 +493,27 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_nord.verdict, "FAIL")
             self.assertEqual(r_nord.details.get("reason_code"), "MISSING_RDKIT_DEPENDENCY")
 
+    def test_qldpc_weight_limit_requires_a_nonnegative_integer(self) -> None:
+        plugin = resolve_plugin("PHYS-0001")
+        example = ROOT / "verifiers" / "phys-0001-qldpc" / "example_steane_7_1_3.json"
+        payload = json.loads(example.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as td:
+            artifact = pathlib.Path(td) / "qldpc.json"
+            for invalid in (True, None, [], {}, "invalid", -1, 4.5):
+                with self.subTest(invalid=invalid):
+                    artifact.write_text(json.dumps({**payload, "max_weight_limit": invalid}), encoding="utf-8")
+                    result = plugin.verify("PHYS-0001", artifact)
+                    self.assertEqual(result.verdict, "FAIL")
+                    self.assertIsNone(result.metric_value)
+                    self.assertIn("max_weight_limit", result.logs[0])
+
+            for valid in (4, 4.0, "4"):
+                with self.subTest(valid=valid):
+                    artifact.write_text(json.dumps({**payload, "max_weight_limit": valid}), encoding="utf-8")
+                    result = plugin.verify("PHYS-0001", artifact)
+                    self.assertEqual(result.verdict, "PASS")
+                    self.assertEqual(result.details["max_weight"], 4)
+
     def test_physics_quantum_qldpc_and_thomson(self) -> None:
         plugin = resolve_plugin("PHYS-0001")
         steane = ROOT / "verifiers" / "phys-0001-qldpc" / "example_steane_7_1_3.json"
