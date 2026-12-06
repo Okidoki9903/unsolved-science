@@ -508,6 +508,18 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_t.verdict, "PASS")
             self.assertAlmostEqual(r_t.metric_value or 0.0, 0.5, places=6)
 
+    def test_physics_quantum_requires_a_json_object(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "physics.json"
+            for payload in (None, 1, [], "points"):
+                with self.subTest(payload=payload):
+                    path.write_text(json.dumps(payload), encoding="utf-8")
+                    result = run_pipeline("PHYS-0002", path, triage_backend="local")
+                    self.assertEqual(result["stage"], "verified")
+                    self.assertEqual(result["verification"]["verdict"], "FAIL")
+                    self.assertIn("JSON object", result["verification"]["logs"][0])
+                    self.assertFalse(result["can_mark_solved"])
+
     def test_cs_algorithms_matmul_and_codetables(self) -> None:
         plugin = resolve_plugin("CS-0001")
         strassen = ROOT / "verifiers" / "cs-0001-matmul-rank" / "example_strassen_2x2.json"
