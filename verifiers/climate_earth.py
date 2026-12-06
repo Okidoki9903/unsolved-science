@@ -10,7 +10,6 @@ from __future__ import annotations
 import json
 import math
 import pathlib
-from typing import Any
 
 from verifiers.base import DomainVerifier, VerificationResult
 
@@ -51,7 +50,16 @@ class ClimateEarthVerifier(DomainVerifier):
         json_files = [sub_path] if sub_path.is_file() else sorted(sub_path.rglob("*.json"))
         if not json_files:
             return VerificationResult(problem_id, self.name, "FAIL", "weatherbench2_lat_rmse", higher_is_better=False, logs=["No JSON forecast submission found."])
-        payload: dict[str, Any] = json.loads(json_files[0].read_text(encoding="utf-8"))
+        payload = json.loads(json_files[0].read_text(encoding="utf-8"))
+        if not isinstance(payload, dict):
+            return VerificationResult(
+                problem_id=problem_id,
+                domain_plugin=self.name,
+                verdict="FAIL",
+                metric_name="weatherbench2_lat_rmse",
+                higher_is_better=False,
+                logs=["Forecast JSON must be an object."],
+            )
 
         lats = [float(x) for x in payload.get("latitudes", [])]
         fc = [float(x) for x in payload.get("forecast", [])]
