@@ -12,10 +12,21 @@ from __future__ import annotations
 
 import fractions
 import json
+import math
 import pathlib
 from typing import Any
 
 from verifiers.base import DomainVerifier, VerificationResult
+
+
+def _finite_record_threshold(value: Any) -> float | None:
+    if isinstance(value, bool):
+        return None
+    try:
+        record = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return record if math.isfinite(record) else None
 
 
 class CSAlgorithmsVerifier(DomainVerifier):
@@ -44,6 +55,14 @@ class CSAlgorithmsVerifier(DomainVerifier):
 
     def _verify_matmul_tensor(self, problem_id: str, payload: dict[str, Any]) -> VerificationResult:
         M, K, N = int(payload["m"]), int(payload["k"]), int(payload["n"])
+        record = _finite_record_threshold(payload.get("record_threshold", M * K * N))
+        if record is None:
+            return VerificationResult(
+                problem_id, self.name, "FAIL", "tensor_rank",
+                higher_is_better=False,
+                logs=["record_threshold must be a finite number."],
+            )
+
         U, V, W = payload["U"], payload["V"], payload["W"]
         if not (len(U) == len(V) == len(W)) or len(U) == 0:
             return VerificationResult(problem_id, self.name, "FAIL", "tensor_rank", higher_is_better=False, logs=["U, V, W must have equal rank R > 0."])
@@ -68,12 +87,11 @@ class CSAlgorithmsVerifier(DomainVerifier):
                                         verdict="FAIL",
                                         metric_name="tensor_rank",
                                         metric_value=float(R),
-                                        record_threshold=float(payload.get("record_threshold", M * K * N)),
+                                        record_threshold=record,
                                         higher_is_better=False,
                                         logs=[f"Exact rational tensor identity failed at {(a,b,c,d,e,f)}: expected {exp}, got {act}."],
                                     )
 
-        record = float(payload.get("record_threshold", M * K * N))
         ok = float(R) < record
         return VerificationResult(
             problem_id=problem_id,
@@ -88,6 +106,13 @@ class CSAlgorithmsVerifier(DomainVerifier):
         )
 
     def _verify_codetables_gf2(self, problem_id: str, payload: dict[str, Any]) -> VerificationResult:
+        record = _finite_record_threshold(payload.get("record_threshold", 2.0))
+        if record is None:
+            return VerificationResult(
+                problem_id, self.name, "FAIL", "linear_code_distance",
+                logs=["record_threshold must be a finite number."],
+            )
+
         G = [[int(v) % 2 for v in row] for row in payload["generator_matrix"]]
         k = len(G)
         if k == 0 or k > 16:
@@ -110,7 +135,6 @@ class CSAlgorithmsVerifier(DomainVerifier):
             if w < min_d:
                 min_d = w
 
-        record = float(payload.get("record_threshold", 2.0))
         ok = float(min_d) > record
         return VerificationResult(
             problem_id=problem_id,
