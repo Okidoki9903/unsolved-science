@@ -26,6 +26,23 @@ def _load(rel: str):
 
 
 class VerifierClaimTypeTests(unittest.TestCase):
+    def test_hlth_rejects_boolean_quantiles(self) -> None:
+        hlth = _load("verifiers/hlth-0001-nowcasting/verify.py")
+        example = ROOT / "verifiers/hlth-0001-nowcasting/example_baseline_submission.json"
+        payload = json.loads(example.read_text(encoding="utf-8"))
+        forecast = payload["predictions"][0]
+
+        for value in (0, "1", False, True):
+            with self.subTest(value=value):
+                forecast["q05"] = value
+                ok, report = hlth.verify_nowcast(payload)
+                if isinstance(value, bool):
+                    self.assertFalse(ok)
+                    self.assertIn("q05", report["error"])
+                    self.assertIn(forecast["week"], report["error"])
+                else:
+                    self.assertTrue(ok, report)
+
     def test_hlth_and_phys_reports_include_claim_type_and_unchecked_targets(self) -> None:
         hlth = _load("verifiers/hlth-0001-nowcasting/verify.py")
         hlth_payload = json.loads((ROOT / "verifiers/hlth-0001-nowcasting/example_baseline_submission.json").read_text(encoding="utf-8"))
