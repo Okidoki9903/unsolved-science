@@ -129,7 +129,6 @@ class PhysicsQuantumVerifier(DomainVerifier):
                     return VerificationResult(problem_id, self.name, "FAIL", "thomson_coulomb_energy", higher_is_better=False, logs=[f"Coincident points {i} and {j}."])
                 energy += 1.0 / d
 
-        energy = round(energy, 8)
         record = float(payload.get("record_threshold", energy + 1.0))
         ok = energy < record
         return VerificationResult(
@@ -140,6 +139,6 @@ class PhysicsQuantumVerifier(DomainVerifier):
             metric_value=energy,
             record_threshold=record,
             higher_is_better=False,
-            logs=[f"Exact Thomson Coulomb energy for N={n}: E={energy} (record<{record})."],
+            logs=[f"Thomson Coulomb energy for N={n}: E={energy} (record<{record})."],
             details={"n_points": n, "energy": energy},
         )

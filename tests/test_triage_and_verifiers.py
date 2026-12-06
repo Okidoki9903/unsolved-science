@@ -493,6 +493,24 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_nord.verdict, "FAIL")
             self.assertEqual(r_nord.details.get("reason_code"), "MISSING_RDKIT_DEPENDENCY")
 
+    def test_thomson_compares_energy_before_rounding(self) -> None:
+        plugin = resolve_plugin("PHYS-0002")
+        cases = (
+            ([0, 1, 0], 0.7071067805, "FAIL"),  # Energy ≈ 0.7071067811865
+            ([0.6, 0.8, 0], 1.118033989, "PASS"),  # Energy ≈ 1.1180339887499
+            ([-1, 0, 0], 0.5, "FAIL"),  # Exact tie
+        )
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "thomson.json"
+            for point, threshold, expected in cases:
+                with self.subTest(threshold=threshold):
+                    payload = {"points": [[1, 0, 0], point], "record_threshold": threshold}
+                    path.write_text(json.dumps(payload), encoding="utf-8")
+                    result = plugin.verify("PHYS-0002", path)
+                    self.assertEqual(result.verdict, expected)
+                    self.assertEqual(result.strictly_beats_record, expected == "PASS")
+                    self.assertEqual(result.can_mark_solved, expected == "PASS")
+
     def test_physics_quantum_qldpc_and_thomson(self) -> None:
         plugin = resolve_plugin("PHYS-0001")
         steane = ROOT / "verifiers" / "phys-0001-qldpc" / "example_steane_7_1_3.json"
