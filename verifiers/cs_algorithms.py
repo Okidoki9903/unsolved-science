@@ -27,7 +27,13 @@ class CSAlgorithmsVerifier(DomainVerifier):
         json_files = [sub_path] if sub_path.is_file() else sorted(sub_path.rglob("*.json"))
         if not json_files:
             return VerificationResult(problem_id, self.name, "FAIL", "cs_metric", logs=["No JSON submission found."])
-        payload: dict[str, Any] = json.loads(json_files[0].read_text(encoding="utf-8"))
+        try:
+            payload: dict[str, Any] = json.loads(json_files[0].read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            return VerificationResult(
+                problem_id, self.name, "FAIL", "cs_metric",
+                logs=[f"Invalid JSON in {json_files[0].name}: {exc}"],
+            )
 
         if all(k in payload for k in ("U", "V", "W", "m", "k", "n")):
             return self._verify_matmul_tensor(problem_id, payload)
