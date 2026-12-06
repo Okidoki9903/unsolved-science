@@ -507,6 +507,8 @@ def verify(payload: dict[str, Any], backend: str | None = None, qs_cls: Any = "l
             pbit = p1 if bit == 1 else 1 - p1
             add("deterministic_bit", f"q{q}", bit, pbit, pbit >= 1 - tol)
 
+    if not checks:
+        raise PayloadError("claims must include at least one checkable claim")
     report["all_claims_hold"] = all(c["ok"] for c in checks)
     report["status"] = "verified" if report["all_claims_hold"] else "claims_failed"
     return report
