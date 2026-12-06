@@ -127,6 +127,16 @@ class ReferenceStates(unittest.TestCase):
 
 
 class InvalidClaims(unittest.TestCase):
+    def test_expectation_range_is_independent_of_tolerance(self) -> None:
+        for pauli, endpoint in (("Z", 1), ("-Z", -1)):
+            with self.subTest(pauli=pauli):
+                claim = {"pauli": pauli, "value": endpoint}
+                p = payload(1, [], {"expectations": [claim]}, tolerance=1e-3)
+                self.assertEqual(run(p)["status"], "verified")
+                claim["value"] = endpoint * 1.0005
+                with self.assertRaisesRegex(qv.PayloadError, r"expectation must be in \[-1, 1\]"):
+                    run(p)
+
     def test_wrong_probability_fails(self) -> None:
         r = run(payload(2, BELL, {"probabilities": {"00": 0.6, "11": 0.4}}))
         self.assertEqual(r["status"], "claims_failed")
