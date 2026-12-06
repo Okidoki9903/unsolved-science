@@ -51,7 +51,16 @@ class PhysicsQuantumVerifier(DomainVerifier):
                 metric_name="physics_metric",
                 logs=["No JSON submission found for physics/quantum verifier."],
             )
-        payload: dict[str, Any] = json.loads(json_files[0].read_text(encoding="utf-8"))
+        try:
+            payload: dict[str, Any] = json.loads(json_files[0].read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            return VerificationResult(
+                problem_id=problem_id,
+                domain_plugin=self.name,
+                verdict="FAIL",
+                metric_name="physics_metric",
+                logs=[f"Invalid JSON in {json_files[0].name}: {exc}"],
+            )
 
         if "H_X" in payload and "H_Z" in payload:
             return self._verify_qldpc(problem_id, payload)
