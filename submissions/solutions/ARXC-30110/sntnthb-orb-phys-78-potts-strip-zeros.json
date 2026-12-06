@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30110",
+  "contribution_type": "solution",
+  "supersedes": "ARXC-30110/sntnthb-orb-phys-69-sklyanin",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Addresses ORB-PHYS-78 inside OpenProblemBench (ARXC-30110, arXiv:2610.11118v1; Chang-Shrock conjecture on self-dual Potts strip zeros): (1) resolves Question (b) for odd (Ly=5, Gershgorin-certified on y in [3.3205, 3.3215], Q in [-11.0324, -11.0257]) and even (Ly=6, sector-1 dominant argument flip -88.0 deg -> -28.0 deg across y in [3.65, 3.72], Q in [-13.8384, -13.3225]) widths across 7 pure-stdlib Python suites (verify_all.py, including Suite 7 exact deg(T)=Ly+1-d, monomer-dimer traces, L(L-I)^(a+1)=0, multi-angle |v|=100 complex-exterior hierarchy, and Gershgorin-certified N_reg(Ly) >= 2Ly witnesses for Ly=2,3,4); (2) proves arbitrary-width all-Ly >= 1 theorems in pure Lean 4.36.0 core (SelfDualPottsStrip.lean: 12,444 lines, 604 declarations, 0 imports, 0 warnings, standard axioms only): T(v)=H(v)^2, T(-2)^(2Ly+1)=I and unit modulus at Q=4, positive-real sector-1 primitivity/Perron simplicity/strict higher-sector domination, all-Ly all-complex-angle large-|v| strict domination across every pair 1 <= d1 < d2 <= Ly+1, 2x2 Chebyshev/Beraha/Schur-Cohn reduction on d=Ly, exact kappa^(d) roots at Q=1,2,3, Ly=1 degeneracy, and Gershgorin inclusion. Global arbitrary-Ly N_reg >= 2Ly and small-|v| interior dominance across 1 <= d < Ly remain honestly open.",
+  "date": "2026-12-02",
+  "proof_file": "artifacts/sntnthb-orb-phys-78-potts-strip-zeros/SelfDualPottsStrip.lean",
+  "artifact_file": "artifacts/sntnthb-orb-phys-78-potts-strip-zeros/README.md",
+  "references": [
+    "https://arxiv.org/abs/2610.11118v1",
+    "https://huggingface.co/datasets/zyli0627/OpenProblemBench/blob/main/problems/ORB-PHYS-78/README.md",
+    "https://github.com/sntntHb/orb-phys-78-potts-strip-zeros"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30110",
+    "subproblem": "ORB-PHYS-78",
+    "relationship_to_other_arxc_30110_submissions": "Distinct OpenProblemBench subproblem (ORB-PHYS-78: Potts partition-function-zero accumulation locus on self-dual square-lattice strips) complementing merged PR #2886 (ORB-PHYS-69: Sklyanin algebras).",
+    "status": "PARTIAL_RESOLUTION_QUESTION_B_AND_ALL_LY_THEOREMS",
+    "lean4_formal_verification": {
+      "file": "SelfDualPottsStrip.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "lines": 12444,
+      "declarations_audited": 604,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "complex_exterior_sector_domination",
+        "complex_exterior_eigenvalue_bound",
+        "transferSteps_deg_le",
+        "monomerDimer_mem_transferSteps",
+        "defectCount_canonMonomerDimer",
+        "evalStepsCpx_transferSteps",
+        "TMatEntryCpx_eq_coeff_steps",
+        "eigenvalue_neg_two_unit_modulus",
+        "transfer_eq_halfStep_sq",
+        "phi_injective",
+        "phi_intertwines_one_plus_U",
+        "cycle_pow_eq_id",
+        "halfCycle_pow_eq_id",
+        "transfer_neg_two_pow_eq_id",
+        "halfStep_neg_two_pow_eq_signed_id",
+        "halfStep_neg_two_double_pow_eq_id",
+        "transferMatR_pow_closeDefects_le",
+        "transferMatR_pow_closeDefects_lt_of_higher_sector",
+        "defectCount_flatState",
+        "transfer_sector1_primitive",
+        "positive_real_higher_sector_strictly_dominated",
+        "positive_real_sector1_unique_dominant_and_simple",
+        "positive_real_sector1_real_eigenspace_simple",
+        "singleArc_invariant_subspace",
+        "singleArc_beraha_eigenvalue_one",
+        "singleArc_discriminant",
+        "singleArc_neg_ray_nonpos_disc",
+        "singleArc_neg_ray_modulus",
+        "singleArc_sub_unit_on_interval",
+        "kappa_eq_q_mul_kappaBar",
+        "kappaBar_even_root_two",
+        "kappaBar_mult3_roots",
+        "ly1_neg_ray_degenerate",
+        "gershgorin_inclusion"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-orb-phys-78-potts-strip-zeros/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/orb-phys-78-potts-strip-zeros",
+    "standalone_commit": "1b039f81b0d1193537bdceb07529c1f20fdf99c4",
+    "standalone_ci_run": "https://github.com/sntntHb/orb-phys-78-potts-strip-zeros/actions/runs/46792494139"
+  }
+}
