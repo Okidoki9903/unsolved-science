@@ -127,6 +127,15 @@ class ReferenceStates(unittest.TestCase):
 
 
 class InvalidClaims(unittest.TestCase):
+    def test_deterministic_bits_require_integer_outcomes(self) -> None:
+        circuit = [{"gate": "x", "qubits": [1]}]
+        self.assertTrue(run(payload(2, circuit, {"deterministic_bits": {"0": 0, "1": 1}}))["all_claims_hold"])
+        for bit_zero, bit_one in ((False, True), (0.0, 1.0)):
+            for qubit, value in (("0", bit_zero), ("1", bit_one)):
+                with self.subTest(qubit=qubit, value=value):
+                    with self.assertRaisesRegex(qv.PayloadError, "must be an integer 0 or 1"):
+                        run(payload(2, circuit, {"deterministic_bits": {qubit: value}}))
+
     def test_wrong_probability_fails(self) -> None:
         r = run(payload(2, BELL, {"probabilities": {"00": 0.6, "11": 0.4}}))
         self.assertEqual(r["status"], "claims_failed")

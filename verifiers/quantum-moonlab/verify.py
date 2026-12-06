@@ -29,7 +29,7 @@ Payload (JSON):
     "entanglement_entropy": [{"subsystem": [0], "value": 1.0}],     von Neumann, bits (log2)
     "expectations": [{"pauli": "ZZ", "value": 1.0}],
     "stabilizers": ["XX", "ZZ", "-YY"],                <P> = +1 (or -1 with a leading "-")
-    "deterministic_bits": {"2": 0},                    qubit -> outcome with probability 1 (QEC syndromes)
+    "deterministic_bits": {"2": 0},                    qubit -> integer 0 or 1 with probability 1
     "norm": 1.0
   }
 }
@@ -501,8 +501,10 @@ def verify(payload: dict[str, Any], backend: str | None = None, qs_cls: Any = "l
                 q = int(qk)
             except (TypeError, ValueError):
                 raise PayloadError(f"deterministic_bits key {qk!r} is not a qubit index") from None
-            if not 0 <= q < n or bit not in (0, 1):
-                raise PayloadError(f"deterministic_bits {qk}: {bit} out of range")
+            if not 0 <= q < n:
+                raise PayloadError(f"deterministic_bits qubit index {qk!r} is out of range")
+            if type(bit) is not int or bit not in (0, 1):
+                raise PayloadError(f"deterministic_bits value for qubit {qk!r} must be an integer 0 or 1")
             p1 = sum(p for i, p in enumerate(probs) if (i >> q) & 1)
             pbit = p1 if bit == 1 else 1 - p1
             add("deterministic_bit", f"q{q}", bit, pbit, pbit >= 1 - tol)
