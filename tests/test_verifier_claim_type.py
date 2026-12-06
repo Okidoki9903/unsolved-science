@@ -26,6 +26,22 @@ def _load(rel: str):
 
 
 class VerifierClaimTypeTests(unittest.TestCase):
+    def test_hlth_nowcast_requires_nonnegative_case_quantiles(self) -> None:
+        hlth = _load("verifiers/hlth-0001-nowcasting/verify.py")
+        example = ROOT / "verifiers/hlth-0001-nowcasting/example_baseline_submission.json"
+        payload = json.loads(example.read_text(encoding="utf-8"))
+        first_week = payload["predictions"][0]
+
+        first_week["q05"] = 0
+        self.assertTrue(hlth.verify_nowcast(payload)[0])
+
+        first_week["q05"] = -0.5
+        ok, report = hlth.verify_nowcast(payload)
+        self.assertFalse(ok)
+        self.assertFalse(report["verified"])
+        self.assertIn("nonnegative", report["error"])
+        self.assertIn(first_week["week"], report["error"])
+
     def test_hlth_and_phys_reports_include_claim_type_and_unchecked_targets(self) -> None:
         hlth = _load("verifiers/hlth-0001-nowcasting/verify.py")
         hlth_payload = json.loads((ROOT / "verifiers/hlth-0001-nowcasting/example_baseline_submission.json").read_text(encoding="utf-8"))
