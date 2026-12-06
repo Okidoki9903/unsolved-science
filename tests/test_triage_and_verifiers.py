@@ -508,6 +508,23 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_t.verdict, "PASS")
             self.assertAlmostEqual(r_t.metric_value or 0.0, 0.5, places=6)
 
+    def test_qldpc_rate_comparison_preserves_precision(self) -> None:
+        plugin = resolve_plugin("PHYS-0001")
+        steane = ROOT / "verifiers" / "phys-0001-qldpc" / "example_steane_7_1_3.json"
+        payload = json.loads(steane.read_text(encoding="utf-8"))
+        rate = 1 / 7
+        cases = ((0.1428571, "PASS"), (rate, "FAIL"), (0.1428572, "FAIL"))
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "steane.json"
+            for threshold, verdict in cases:
+                with self.subTest(threshold=threshold):
+                    payload["record_threshold"] = threshold
+                    path.write_text(json.dumps(payload), encoding="utf-8")
+                    result = plugin.verify("PHYS-0001", path)
+                    self.assertEqual(result.verdict, verdict)
+                    self.assertEqual(result.strictly_beats_record, verdict == "PASS")
+                    self.assertEqual(result.metric_value, rate)
+
     def test_cs_algorithms_matmul_and_codetables(self) -> None:
         plugin = resolve_plugin("CS-0001")
         strassen = ROOT / "verifiers" / "cs-0001-matmul-rank" / "example_strassen_2x2.json"
