@@ -534,6 +534,21 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_c.verdict, "PASS")
             self.assertEqual(r_c.metric_value, 3.0)
 
+    def test_cs_algorithms_rejects_fractional_generator_coefficients(self) -> None:
+        plugin = resolve_plugin("CS-0002")
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "generator.json"
+            for coefficient, verdict in [(1.0, "PASS"), (1.5, "FAIL"), (-1.5, "FAIL")]:
+                with self.subTest(coefficient=coefficient):
+                    path.write_text(
+                        json.dumps({"generator_matrix": [[coefficient, 1, 1]]}),
+                        encoding="utf-8",
+                    )
+                    result = plugin.verify("CS-0002", path)
+                    self.assertEqual(result.verdict, verdict)
+                    if verdict == "FAIL":
+                        self.assertIn("integral coefficients", result.logs[0])
+
     def test_climate_earth_weatherbench2(self) -> None:
         plugin = resolve_plugin("GEO-0001")
         with tempfile.TemporaryDirectory() as td:
