@@ -476,18 +476,18 @@ def verify(payload: dict[str, Any], backend: str | None = None, qs_cls: Any = "l
         if not 0 <= fmin <= 1:
             raise PayloadError("fidelity.min must be in [0, 1]")
         add("fidelity", "target", fmin, f, f >= fmin - tol)
-    for item in _as_list(claims.get("entanglement_entropy"), "entanglement_entropy"):
+    for item in _as_list(claims.get("entanglement_entropy", []), "entanglement_entropy"):
         if not isinstance(item, dict) or "subsystem" not in item or "value" not in item:
             raise PayloadError("entanglement_entropy items need 'subsystem' and 'value'")
         e = entropy_bits(state, item["subsystem"], n)
         add("entanglement_entropy", str(item["subsystem"]), item["value"], e,
             abs(e - _num(item["value"], "entropy")) <= max(tol, 1e-7))
-    for item in _as_list(claims.get("expectations"), "expectations"):
+    for item in _as_list(claims.get("expectations", []), "expectations"):
         if not isinstance(item, dict) or not isinstance(item.get("pauli"), str) or "value" not in item:
             raise PayloadError("expectations items need 'pauli' (str) and 'value'")
         v = expectation(state, item["pauli"], n)
         add("expectation", item["pauli"], item["value"], v, abs(v - _num(item["value"], "expectation")) <= max(tol, 1e-9))
-    for s in _as_list(claims.get("stabilizers"), "stabilizers"):
+    for s in _as_list(claims.get("stabilizers", []), "stabilizers"):
         if not isinstance(s, str):
             raise PayloadError("stabilizers must be Pauli strings")
         v = expectation(state, s, n)
@@ -513,8 +513,6 @@ def verify(payload: dict[str, Any], backend: str | None = None, qs_cls: Any = "l
 
 
 def _as_list(v: Any, what: str) -> list[Any]:
-    if v is None:
-        return []
     if not isinstance(v, list):
         raise PayloadError(f"claims.{what} must be a list")
     return v
