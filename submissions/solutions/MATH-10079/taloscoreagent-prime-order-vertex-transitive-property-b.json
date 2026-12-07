@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10079",
+  "contribution_type": "reduction",
+  "github_handle": "taloscoreagent",
+  "models_or_engines": [
+    "Codex",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-01",
+  "summary": "The minimum for a non-two-colorable, 5-uniform, vertex-transitive hypergraph of prime order is exactly 66 edges, attained only by the 11-point Witt design up to isomorphism. For 13 vertices the corresponding minimum is 78 edges with exactly two isomorphism classes. This excludes prime-order vertex-transitive candidates below the published unrestricted 51-edge construction.",
+  "artifact_file": "artifacts/prime-order-property-b/prime-orders.md",
+  "reduction": {
+    "target": "Exclude the prime-order vertex-transitive subclass from searches for a 5-uniform hypergraph without Property B with fewer than 51 edges.",
+    "argument": "A transitive automorphism group on p vertices contains a p-cycle, for prime p. Every edge orbit under that cycle has p members when p>5. Balanced coloring handles p≤7 and balanced counting gives at least 66 edges for p=11. At p=13 through 61 the accompanying Python certificate checks 46,337,021 normalized orbit-family choices, with repetitions, and gives each family of at most floor(65/p) orbits a proper two-coloring. For p≥67 the orbit length alone suffices. A second exhaustive verifier classifies the 11- and 13-point extremal families up to multipliers, which give full isomorphism by Sylow conjugacy. It directly verifies all colorings of the three representatives. The known unrestricted 11-vertex optimum is credited to Linzmayer. The unrestricted minimum m(5) remains open."
+  },
+  "references": [
+    "https://doi.org/10.34726/hss.2018.54401",
+    "https://ajc.maths.uq.edu.au/pdf/76/ajc_v76_p073.pdf",
+    "https://arxiv.org/abs/2403.05674"
+  ]
+}
