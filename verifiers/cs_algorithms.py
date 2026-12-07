@@ -88,7 +88,16 @@ class CSAlgorithmsVerifier(DomainVerifier):
         )
 
     def _verify_codetables_gf2(self, problem_id: str, payload: dict[str, Any]) -> VerificationResult:
-        G = [[int(v) % 2 for v in row] for row in payload["generator_matrix"]]
+        rows = payload["generator_matrix"]
+        if any(isinstance(value, float) and not value.is_integer() for row in rows for value in row):
+            return VerificationResult(
+                problem_id,
+                self.name,
+                "FAIL",
+                "linear_code_distance",
+                logs=["Generator matrix must contain integral coefficients."],
+            )
+        G = [[int(v) % 2 for v in row] for row in rows]
         k = len(G)
         if k == 0 or k > 16:
             return VerificationResult(problem_id, self.name, "FAIL", "linear_code_distance", logs=["Generator matrix must have 1 <= k <= 16 rows for exact exhaustive distance."])
