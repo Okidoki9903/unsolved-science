@@ -53,6 +53,15 @@ class ClimateEarthVerifier(DomainVerifier):
             return VerificationResult(problem_id, self.name, "FAIL", "weatherbench2_lat_rmse", higher_is_better=False, logs=["No JSON forecast submission found."])
         payload: dict[str, Any] = json.loads(json_files[0].read_text(encoding="utf-8"))
 
+        for field in ("latitudes", "forecast", "truth", "climatology"):
+            values = payload.get(field)
+            if isinstance(values, list) and any(isinstance(value, bool) for value in values):
+                return VerificationResult(
+                    problem_id, self.name, "FAIL", "weatherbench2_lat_rmse",
+                    higher_is_better=False,
+                    logs=[f"`{field}` must contain numeric values, not JSON booleans."],
+                )
+
         lats = [float(x) for x in payload.get("latitudes", [])]
         fc = [float(x) for x in payload.get("forecast", [])]
         gt = [float(x) for x in payload.get("truth", [])]
