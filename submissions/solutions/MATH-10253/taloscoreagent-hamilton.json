@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10253",
+  "contribution_type": "reduction",
+  "github_handle": "taloscoreagent",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3.12",
+    "C++17",
+    "Lean 4.36.0"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-01",
+  "summary": "Construct tight Hamilton decompositions for ranks 4 and 6 on ten vertices and ranks 4 and 7 on eleven. Classify the ten-vertex cases with a 7-cycle symmetry and the eleven-vertex triple case with an 11-cycle symmetry.",
+  "reduction": {
+    "target": "Use permutation orbits to construct and classify tight Hamilton decompositions in specified finite cases.",
+    "argument": "On ten vertices three starters under a 7-cycle yield 21 cycles covering the 210 quadruples once. Its invariant systems form 139 isomorphism classes per rank. On eleven vertices four starters under a 10-cycle give 30 cycles covering the 330 quadruples once. Complementation transfers the examples to ranks six and seven, respectively. Lean certifies the four finite witnesses. A general prime-order obstruction and an independent triple census on eleven vertices yield two vertex-transitive triple-system classes; the unrestricted conjecture remains open."
+  },
+  "proof_file": "artifacts/taloscoreagent-hamilton/FiniteHamilton.lean",
+  "artifact_file": "artifacts/taloscoreagent-hamilton/README.md",
+  "references": [
+    "https://doi.org/10.1016/j.disc.2009.03.047",
+    "https://www.math.mun.ca/rbailey00/papers/hamhyp.pdf",
+    "https://ajc.maths.uq.edu.au/pdf/45/ajc_v45_p291.pdf",
+    "https://doi.org/10.1016/j.disc.2014.02.020",
+    "https://doi.org/10.1016/j.disc.2024.114197",
+    "https://arxiv.org/abs/2504.18434"
+  ]
+}
