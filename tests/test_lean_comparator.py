@@ -16,6 +16,28 @@ import lean_check  # noqa: E402
 
 
 class Comparator(unittest.TestCase):
+    def test_sandbox_timeout_explains_exit_124(self):
+        timeout = shutil.which("gtimeout") or shutil.which("timeout")
+        if timeout is None:
+            self.skipTest("GNU timeout not installed")
+
+        with patch.object(lean_check, "COMPILE_TIMEOUT_S", 0.1):
+            cmd = lean_check.build_docker_sandbox_cmd(
+                toolchain_dir=Path(sys.executable).parent.parent,
+                work_dir=ROOT,
+                lean_exe=sys.executable,
+                lean_args=["-c", "import time; time.sleep(10)"],
+                lean_path="",
+            )
+        # Run the sandbox image's timeout command directly, without Docker.
+        args = cmd[cmd.index("timeout") + 1:]
+        proc = subprocess.run(
+            [timeout, *args], capture_output=True, text=True, timeout=3,
+            env={**os.environ, "LC_ALL": "C"},
+        )
+        self.assertEqual(proc.returncode, 124, proc.stderr)
+        self.assertIn("sending signal TERM", proc.stderr)
+
     def test_pinned_statement(self):
         sandbox = os.environ.get("UNSOLVED_LEAN_TEST_SANDBOX") == "1"
         if lean_check.lean_bin() is None and not sandbox:
