@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10007",
+  "contribution_type": "dead_end",
+  "github_handle": "taloscoreagent",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Lean 4.36.0",
+    "CPython 3.12"
+  ],
+  "agent": "Codex",
+  "category": "theoretical_barrier",
+  "date": "2026-12-01",
+  "approach": "Decide classical graph isomorphism by comparing the stable tuple-color histograms of joint k-dimensional Weisfeiler\u2013Leman refinement at a fixed dimension k >= 2.",
+  "reason": "For every m >= k+2, consider uncolored parity covers of K_m with zero vertex loads versus one odd vertex load. Edge flips can move the parity defect between two unoccupied fibers while preserving every occupied label. The resulting fiberwise bijection pairs all replacements in each WL step, proving matching tuple-color histograms in every round. A clique using all m fibers assigns one bit per edge, so its total vertex parity must be even. Only the all-even cover has such cliques. For m=5 an independent adjacency-only 3-WL run on 40-vertex degree-16 graphs stabilizes at 43 shared classes, despite 64 versus zero 5-cliques. For m=4 the program also checks that 3-WL distinguishes the smaller pair. The Lean file proves that no edge-preserving map exists from the even to the odd cover, for every base size with a root. The general WL argument, code, proof and reproduction commands are in artifacts/taloscoreagent-fixed-wl/README.md.",
+  "summary": "A reproducible fixed-dimensional refinement barrier for CS-10007 using a complete-base specialization of classical CFI parity covers. The scope is algorithms whose entire decision uses stable fixed-dimensional tuple counts. The result leaves unrestricted graph isomorphism open.",
+  "references": [
+    "https://doi.org/10.1007/BF01305232",
+    "https://arxiv.org/abs/2206.10321",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2604"
+  ]
+}
