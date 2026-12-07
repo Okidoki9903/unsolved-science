@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10111",
+  "contribution_type": "reduction",
+  "github_handle": "taloscoreagent",
+  "models_or_engines": [
+    "Codex",
+    "Lean 4.36.0",
+    "Python 3"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-01",
+  "summary": "Any positive heap with nimber zero rules out each of its divisors as a period, regardless of the onset. Applying this to the 41 known positive zero heaps through 1222 excludes 125 period lengths, including 1 through 28. Larger period lengths remain possible.",
+  "proof_file": "artifacts/GrundyZeroDivisors.lean",
+  "artifact_file": "artifacts/grundy_zero_periods.py",
+  "references": [
+    "https://wwwhomes.uni-bielefeld.de/achim/grundy.html",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1345"
+  ],
+  "reduction": {
+    "target": "Necessary condition for any eventual period p of the Grundy heap nim-sequence: no positive heap with size divisible by p can have nimber zero.",
+    "argument": "Let G be the single-heap nimber, and let z>0 satisfy G(z)=0. For every b>z, splitting b+z into b and z is legal. The option has value G(b) xor 0 = G(b), so mex gives G(b+z) ≠ G(b). If p divides z and were a period starting at N, take b ≥ N with b>z. Iterating period p through z/p steps gives G(b+z)=G(b), a contradiction. This complements the fixed-onset criterion in PR #1345 by excluding an entire period for arbitrary onset. The Lean proof checks every mex row from 0 through 1222 against a packed table, identifies those entries with the actual recursive nimbers by strong induction and checks the divisor arithmetic. Run python3 artifacts/grundy_zero_periods.py from this submission directory to recompute the nimbers through 1222, the positive zero heaps, and an explicit witness for each excluded period. The heap data agree with Achim Flammenkamp’s previously published table. The first positive integer without a zero-divisor witness in this prefix is 29; its periodicity is undetermined."
+  }
+}
