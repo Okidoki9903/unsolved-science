@@ -1,0 +1,208 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "BIO-0005",
+ "title": "PCase-1 de novo polycarbonate hydrolase design and QM/MM/electrostatic analysis",
+ "entrypoint": {
+  "script": "run_design.py",
+  "command": "python run_design.py",
+  "expected_runtime_minutes": 0.5
+ },
+ "environment": {
+  "python": "3.12",
+  "requirements": "requirements.txt",
+  "hardware": "CPU (8 cores)"
+ },
+ "random_seed": 20261208,
+ "deterministic_notes": "Backbone build is analytic (ideal alpha-helix NeRF + CCD); rotamer packing uses a fixed seed 20261208 and the fixed rotamers in fixed_rotamers.json; OpenMM minimisation is deterministic given the initial coordinates; QM/MM single points use PySCF 2.9 with the deposited geometry. run_design.py re-derives all structure metrics from design.pdb.",
+ "datasets": [
+  {
+   "name": "RCSB PDB 1CRN (rotamer-library template)",
+   "url": "https://files.rcsb.org/download/1CRN.pdb",
+   "sha256": "42199a30a0701864a2a5cc76cd7f35cc544cd0e65fbcf63e03c166543249b811",
+   "version": "current 2026-12-07",
+   "license": "PDB open access / CC0-1.0"
+  },
+  {
+   "name": "RCSB PDB 1UBQ (rotamer-library template)",
+   "url": "https://files.rcsb.org/download/1UBQ.pdb",
+   "sha256": "d4a6812d8951cf6594e6a0763f089e35f5a80b62acb3c117b2c5565228a7b161",
+   "version": "current 2026-12-07",
+   "license": "PDB open access / CC0-1.0"
+  },
+  {
+   "name": "RCSB PDB 1L2Y (rotamer-library template)",
+   "url": "https://files.rcsb.org/download/1L2Y.pdb",
+   "sha256": "5d1bbb545a312dfff1ae1e64b6d8addecb2f561ddc4011aeb5bee9d1dfcd4438",
+   "version": "current 2026-12-07",
+   "license": "PDB open access / CC0-1.0"
+  },
+  {
+   "name": "RCSB PDB 1TIM (rotamer-library template)",
+   "url": "https://files.rcsb.org/download/1TIM.pdb",
+   "sha256": "79b35b419696a1e368aad2121ae2712e46444b5978de1e86bdc286f482222cdc",
+   "version": "current 2026-12-07",
+   "license": "PDB open access / CC0-1.0"
+  },
+  {
+   "name": "RCSB PDB 1MBO (rotamer-library template)",
+   "url": "https://files.rcsb.org/download/1MBO.pdb",
+   "sha256": "d7e07c844714def8303adb88ae4ca90d65950bf5b12aacc9dc4de2e3cee6a70c",
+   "version": "current 2026-12-07",
+   "license": "PDB open access / CC0-1.0"
+  },
+  {
+   "name": "RCSB PDB 1AKE (rotamer-library template)",
+   "url": "https://files.rcsb.org/download/1AKE.pdb",
+   "sha256": "651e952f55f1317f50f4e82b7f0e99053397032cd8da5b2896f79d0af9f619a9",
+   "version": "current 2026-12-07",
+   "license": "PDB open access / CC0-1.0"
+  }
+ ],
+ "files": [
+  {
+   "path": "assay_protocol.md",
+   "sha256": "53bcb3193f7432d83aabadc3c26c27ddc845ed351c69e9d65f99e045b6b5aeac"
+  },
+  {
+   "path": "build_backbone.py",
+   "sha256": "6654bc34f187338e86d90bb28e7354034e0e713e7881f114b242f4d02e567bd0"
+  },
+  {
+   "path": "charges.py",
+   "sha256": "c814946a67a1ba8b6aee3f3c881a30dc071f6a5e962cc97ae7cd5d48a3c125d3"
+  },
+  {
+   "path": "design.fasta",
+   "sha256": "9293fae377422fe11c1daf74f5855a90237bc2536e8498ddd649c6f3253962b2"
+  },
+  {
+   "path": "design.pdb",
+   "sha256": "702df787fa522d7b2e37a27d1e8204c1bd79f3700578a3d2b66ab374c7e1ada5"
+  },
+  {
+   "path": "design.py",
+   "sha256": "27a8d2798c84f185dc78642acd093bd974f7c5d588ea057fae3fad3cc715d887"
+  },
+  {
+   "path": "dmc.mol",
+   "sha256": "cbe414f172560c1e5c032ad4a551ec5eaa0b867e4ba6a6ce27814e4f6ec2c3db"
+  },
+  {
+   "path": "dmc_pose.json",
+   "sha256": "ae5d16566a8c9d29f65f9d5c724d9ff1161abcd2fe73afce5d52a9db4f91faf1"
+  },
+  {
+   "path": "dock2.py",
+   "sha256": "3ae0bc412c27e3172991d7775154ddff8a58ff77f626f51bb0d3c05e4e7f5468"
+  },
+  {
+   "path": "electrostatics.py",
+   "sha256": "04d2628ed12d138cb06809b96d871acf54f4ce7c262d99b1c5b562cd15ad0962"
+  },
+  {
+   "path": "fix_his.py",
+   "sha256": "f16971598746eb0d190154513bd5095ce42c2bd8dee4830100ac01f7da5ea6c4"
+  },
+  {
+   "path": "fixed_rotamers.json",
+   "sha256": "4174c485d2e0ff918707473bada95ccd4f4a844d157abb4b81e1397138a231d1"
+  },
+  {
+   "path": "intermediate_geom.json",
+   "sha256": "03cf0ac4fabb50318bec2cfd4a2bbdda04fceed0c27e51a8f05f287d1ae80bbc"
+  },
+  {
+   "path": "oxhole.py",
+   "sha256": "f22d379e7576209b90edb57eb5aaf7fde74c562c3423caccdf9a608e2a013c38"
+  },
+  {
+   "path": "qm_small.py",
+   "sha256": "739d4f3982be4b6fbd59ba4d379d7c4ff38dacf3aa100aa72a2842b645fd6f49"
+  },
+  {
+   "path": "qm_small_I.py",
+   "sha256": "c8c3da297e081eb36227c1260b45b121ee1132a15edcdf51f39a126d65b68cfd"
+  },
+  {
+   "path": "relax.py",
+   "sha256": "de1e9b28eacdce6835cff6acc4a859c1b75e397625a3dcbc110d82857ac775f5"
+  },
+  {
+   "path": "requirements.txt",
+   "sha256": "de781ae301bc23bce05c6cab11e55713e28e93fbd69b857467bbdfc11df32944"
+  },
+  {
+   "path": "results.json",
+   "sha256": "8a4124f6f347f38939ef9e2eec872ae1725d0ad6f3f0c7ec6edb47d87d57a398"
+  },
+  {
+   "path": "rotalib.py",
+   "sha256": "7e113cabd4308940bd73cf8629a239d3611cc9b70ca5ad64e73c2a33d054848b"
+  },
+  {
+   "path": "run_design.py",
+   "sha256": "cc31d9275aa4eed7e9cc95eeb3ace52fd82ac82c173571a1f68f73af8bd33e6e"
+  },
+  {
+   "path": "sequence.json",
+   "sha256": "f91dafdea841ed9afe519a068cdbda73a35fbb2a867238203e51755210810323"
+  },
+  {
+   "path": "triad_choice.json",
+   "sha256": "ac0bd18ddaa11f9df620cf3b7a181498614ddf5ddbbbf9d169342032f992a4d0"
+  },
+  {
+   "path": "triad_search5.py",
+   "sha256": "76abb330cd0c9c696c8a86a3fde9036b14f9cf125beee55f5c73ae2d549346c1"
+  }
+ ],
+ "claimed_results": [
+  {
+   "metric": "n_residues",
+   "value": 125,
+   "output_file": "design.pdb"
+  },
+  {
+   "metric": "Ser49_OG_to_His75_NE2_A",
+   "value": 2.808,
+   "tolerance": 0.05,
+   "output_file": "design.pdb"
+  },
+  {
+   "metric": "His75_ND1_to_Asp79_OD2_A",
+   "value": 2.736,
+   "tolerance": 0.05,
+   "output_file": "design.pdb"
+  },
+  {
+   "metric": "radius_of_gyration_A",
+   "value": 15.89,
+   "tolerance": 0.1,
+   "output_file": "design.pdb"
+  },
+  {
+   "metric": "helical_i_to_i4_hbonds",
+   "value": 77,
+   "tolerance": 3,
+   "output_file": "design.pdb"
+  },
+  {
+   "metric": "QM_MM_ddE_oxyanion_minus_michaelis_kcal_per_mol",
+   "value": 11.16,
+   "tolerance": 0.5,
+   "output_file": "results.json"
+  },
+  {
+   "metric": "classical_screened_ddE_kcal_per_mol_eps4r",
+   "value": -3.15,
+   "tolerance": 0.5,
+   "output_file": "results.json"
+  },
+  {
+   "metric": "predicted_kcat_over_KM_central_M_inv_s_inv",
+   "value": 100000.0,
+   "tolerance": 0.0,
+   "output_file": "results.json"
+  }
+ ]
+}

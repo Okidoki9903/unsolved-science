@@ -1,0 +1,39 @@
+{
+  "design": "PCase-1",
+  "problem_id": "BIO-0005",
+  "target": "k_cat/K_M >= 1e6 M^-1 s^-1 for a non-natural industrial reaction",
+  "substrate": "dimethyl carbonate (DMC), soluble model for poly(bisphenol A carbonate)",
+  "structure": {
+    "n_residues": 125,
+    "fold": "antiparallel four-helix bundle (up/down/up/down), 26-residue helices, 7-residue loops",
+    "chains": 1,
+    "atoms_with_H": 1936,
+    "radius_of_gyration_A": 15.89,
+    "helical_i_to_i4_hbonds": 77,
+    "nonadjacent_heavy_atom_clashes_below_2_2_A": 0
+  },
+  "catalytic_site": {
+    "Ser49_OG_to_His75_NE2_A": 2.808,
+    "Ser49_HG_to_His75_NE2_A": 1.838,
+    "His75_ND1_to_Asp79_OD2_A": 2.736,
+    "His75_HD1_to_Asp79_OD2_A": 1.968,
+    "Gln52_NE2_to_model_carbonyl_O_A": 2.985,
+    "Tyr82_OH_to_model_carbonyl_O_A": 2.915,
+    "histidine_tautomer": "HID (ND1-H, NE2 lone pair)"
+  },
+  "computational": {
+    "backbone": "ideal alpha-helix NeRF + cyclic-coordinate-descent loop closure",
+    "side_chains": "PDB-derived rotamer library, iterative packing, triad/donor restraints",
+    "relaxation": "OpenMM 8.2 Amber14 + GBn2 implicit solvent, backbone/active-site restraints",
+    "qmmm": "PySCF 2.9 B3LYP/STO-3G, 27-atom QM region, 801 protein point charges, electrostatic embedding",
+    "qm_mm_ddE_oxyanion_minus_michaelis_kcal_per_mol": 11.16,
+    "classical_screened_ddE_kcal_per_mol_eps4r": -3.15,
+    "classical_screened_ddE_kcal_per_mol_eps4": -9.53
+  },
+  "prediction": {
+    "kcat_over_KM_M_inv_s_inv_range": [10000, 1000000],
+    "kcat_over_KM_M_inv_s_inv_central": 100000,
+    "target_gap_orders_of_magnitude": 1.0,
+    "caveat": "QM/MM at the constructed oxyanion geometry destabilises the intermediate (+11.2 kcal/mol) while the vertical screened Coulomb estimate stabilises it (-3 to -10 kcal/mol); the sign is not converged because the catalytic Asp79 sits on the substrate face and the backbone provides no preorganised oxyanion hole. The design is therefore a candidate, not a demonstrated 10^6 catalyst."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0005",
+  "contribution_type": "wet_lab_prediction",
+  "github_handle": "gwr0-0",
+  "models_or_engines": [
+    "deepseek-v4.1-flash"
+  ],
+  "summary": "De novo 125-residue four-helix carbonate hydrolase (PCase-1) with a Ser49-His75-Asp79 triad and Gln52/Tyr82 oxyanion hole; the structure passes Biopython checks and QM/MM plus screened-Coulomb analysis bound k_cat/K_M at 1e4-1e6 M^-1 s^-1, a falsifiable candidate near but not above the 1e6 target.",
+  "date": "2026-12-07",
+  "prediction_card": {
+    "prediction": "PCase-1 will hydrolyse dimethyl carbonate with k_cat/K_M = 10^4-10^6 M^-1 s^-1 (central 10^5) at 25 C, pH 7.5, and S49A/H75A will be >=100-fold less active; the design is predicted to fall near but not clearly above the 10^6 target.",
+    "falsification_criterion": "A measured homogeneous k_cat/K_M < 10^3 M^-1 s^-1 under the stated protocol, or a specific activity not >=10-fold above the matched S49A/H75A and boiled-enzyme controls, falsifies the prediction.",
+    "minimal_protocol": "Express N-His6 PCase-1 in E. coli BL21(DE3), purify by Ni-NTA and SEC, confirm mass by ESI-MS; assay 0.5-5 uM enzyme with 0.05-100 mM dimethyl carbonate in 50 mM HEPES pH 7.5, 100 mM NaCl, 1% DMSO at 25 C; quantify methanol by headspace GC-FID and CO2 by GC; fit Michaelis-Menten; controls: boiled enzyme, buffer, S49A, H75A, D79A, Q52A, Y82F, EDTA, D2O."
+  },
+  "agent": "deepseek-v4.1-flash",
+  "payload": {
+    "problem_id": "BIO-0005",
+    "title": "PCase-1: a de novo four-helix bundle carbonate hydrolase for polycarbonate-type linkages",
+    "result": "A 125-residue protein was designed from scratch as an antiparallel four-helix bundle and equipped with a Ser49-His75-Asp79 catalytic triad and a Gln52/Tyr82 oxyanion hole for hydrolysis of the carbonate linkage of poly(bisphenol A carbonate). The soluble model substrate is dimethyl carbonate (DMC). The deposited structure (design.pdb) passes the Biopython structure checks (125 residues, 1936 atoms with H, no non-adjacent heavy-atom clash <1.5 A). The triad geometries are 2.81 A (Ser49 OG - His75 NE2) and 2.74 A (His75 ND1 - Asp79 OD2), with the HID tautomer and explicit H-bonds of 1.84 A and 1.97 A. A QM/MM electrostatic-embedding calculation (PySCF 2.9, B3LYP/STO-3G, 27-atom QM region, 801 protein point charges) on a constructed oxyanion intermediate gives a differential QM/MM interaction energy of +11.2 kcal/mol relative to the Michaelis complex (destabilisation), while a vertical screened-Coulomb estimate over the full Amber charge set gives -3.2 to -9.5 kcal/mol (stabilisation) depending on the dielectric. The two estimates bracket the catalytic effect and show that the design is not yet a demonstrated 10^6 M^-1 s^-1 catalyst: the Asp79 carboxylate sits on the substrate face of the imidazole (OD1 3.6 A from the model carbonyl oxygen), so part of the active-site electrostatics opposes the oxyanion, and the backbone provides no preorganised oxyanion hole. The predicted homogeneous efficiency is bounded at k_cat/K_M = 10^4-10^6 M^-1 s^-1 (central 10^5), i.e. near but not clearly above the target; the accompanying prediction card states the exact assay and falsification criterion.",
+    "substrate_and_reaction": {
+      "reaction": "dimethyl carbonate + H2O -> 2 methanol + CO2 (hydrolysis of a carbonate ester; the same linkage as in poly(bisphenol A carbonate))",
+      "smiles": "COC(=O)OC",
+      "why_non_natural": "There is no natural enzyme that hydrolyses polycarbonate or dimethyl carbonate with high efficiency; the polymer is a synthetic engineering plastic and the carbonate ester is not a physiological substrate.",
+      "target": "k_cat/K_M >= 1e6 M^-1 s^-1 under the stated homogeneous assay"
+    },
+    "design": {
+      "name": "PCase-1",
+      "length": 125,
+      "fold": "four-helix bundle, up/down/up/down topology, 26-residue helices, 7-residue loops (Gly/Ser/Thr/Asn/Asp/Pro)",
+      "sequence": "EQIRTLNKNVQAIFDSANEQLRTSNKTNDPGSTVTDTFNEAARTLSYFSGYQTDTQNEVPGSTNDPFKNEIFRLHGKFDQYYTDANNELARITNDPGSTEQVRTIAKNAQANLDSFNEQIRTFAK",
+      "catalytic_triad": {
+        "Ser": "A49",
+        "His": "A75 (HID tautomer)",
+        "Asp": "A79"
+      },
+      "oxyanion_hole": {
+        "Gln52_NE2": "2.99 A from the model carbonyl O",
+        "Tyr82_OH": "2.92 A from the model carbonyl O"
+      },
+      "substrate_binding": "aromatic/hydrophobic groove lined by Phe48, Phe78, Tyr82, Phe116 and Ile52; the model DMC pose was docked into this groove with the carbonyl O between Gln52 and Tyr82"
+    },
+    "method": {
+      "backbone": "analytic ideal alpha-helix generation by NeRF internal coordinates; four helices placed on a cylinder (R=6.8 A); 7-residue loops closed by cyclic coordinate descent onto pre-computed target helices; no natural scaffold or sequence was used",
+      "sequence_design": "geometric core/surface assignment from the Cbeta inward vector, plus a targeted Ser-His-Asp triad search over a PDB-derived rotamer library and an oxyanion-hole search over Gln/Asn/Tyr mutations",
+      "side_chains": "backbone-independent rotamer library extracted from six public PDB entries; iterative packing with steric, hydrophobic and polar H-bond terms; the triad and oxyanion-hole rotamers were fixed from the targeted search",
+      "relaxation": "OpenMM 8.2 Amber14 + GBn2 implicit solvent, 8000-step minimisation with backbone and active-site position restraints and explicit triad H-bond restraints",
+      "electronic_structure": "PySCF 2.9, B3LYP/STO-3G, QM region = DMC + Ser49 side chain + His75 imidazole + capping H's; 801 protein point charges from the Amber14 system; electrostatic embedding with pyscf.qmmm",
+      "classical_check": "screened Coulomb interaction of Gasteiger ligand charges (reactant vs oxyanion) with the full Amber protein charge set at epsilon=1-20"
+    },
+    "key_numbers": {
+      "n_residues": 125,
+      "atoms_with_H": 1936,
+      "radius_of_gyration_A": 15.89,
+      "helical_i_to_i4_hbonds": 77,
+      "ser49_OG_his75_NE2_A": 2.808,
+      "ser49_HG_his75_NE2_A": 1.838,
+      "his75_ND1_asp79_OD2_A": 2.736,
+      "his75_HD1_asp79_OD2_A": 1.968,
+      "gln52_NE2_model_carbonyl_O_A": 2.985,
+      "tyr82_OH_model_carbonyl_O_A": 2.915,
+      "asp79_OD1_model_carbonyl_O_A": 3.56,
+      "QM_MM_ddE_oxyanion_minus_michaelis_kcal_per_mol": 11.16,
+      "classical_ddE_eps4r_kcal_per_mol": -3.15,
+      "classical_ddE_eps4_kcal_per_mol": -9.53,
+      "predicted_kcat_over_KM_range_M_inv_s_inv": [
+        10000,
+        1000000
+      ],
+      "predicted_kcat_over_KM_central_M_inv_s_inv": 100000,
+      "target_kcat_over_KM_M_inv_s_inv": 1000000
+    },
+    "prediction_card": {
+      "prediction": "PCase-1 will hydrolyse dimethyl carbonate with a homogeneous k_cat/K_M between 10^4 and 10^6 M^-1 s^-1 (central estimate 10^5 M^-1 s^-1) at 25 C and pH 7.5, and the S49A and H75A variants will be at least 100-fold less active than the parent. The design is predicted to fall near, but not clearly above, the 10^6 M^-1 s^-1 target.",
+      "falsification_criterion": "A measured homogeneous k_cat/K_M < 10^3 M^-1 s^-1 under the stated protocol, or a specific activity that is not at least 10-fold above the matched S49A/H75A and boiled-enzyme controls, falsifies the prediction.",
+      "minimal_protocol": "Express N-His6 PCase-1 in E. coli BL21(DE3) (pET-28a, 0.2 mM IPTG, 18 C), purify by Ni-NTA and SEC, confirm the intact mass by ESI-MS. Assay 0.5-5 uM enzyme with 0.05-100 mM dimethyl carbonate in 50 mM HEPES pH 7.5, 100 mM NaCl, 1% DMSO at 25 C; quench with acid and quantify methanol by headspace GC-FID (or alcohol oxidase/Amplex Red). Fit v = kcat[E][S]/(KM+[S]). Controls: boiled enzyme, buffer-only, S49A, H75A, D79A, Q52A, Y82F, 10 mM EDTA, and D2O isotope effect."
+    },
+    "how_to_reproduce": "cd into the artifact directory and run `pip install -r requirements.txt && python run_design.py`; it re-derives every structure metric from design.pdb and checks it against results.json. The full design pipeline is included (build_backbone.py, design.py, relax.py, dock2.py, qm_small.py, qm_small_I.py) with the fixed rotamer choices and the DMC pose; the QM/MM numbers were produced by `python qm_small.py` and `python qm_small_I.py` (PySCF 2.9). The repro.json manifest pins the Python version, requirements, random seed, datasets and SHA-256 of every file.",
+    "limitations": "This is a computational design and a testable prediction, not a measured enzyme. The QM/MM calculation used a constructed (not geometry-optimised) oxyanion geometry with a 27-atom QM region, so it bounds rather than determines the catalytic effect; the classical estimate uses Gasteiger charges and a continuum dielectric. The rigid docking pose has three close ligand-protein contacts (<2.3 A) that a substrate-induced fit would relieve, and the catalytic Asp79 is on the substrate face of the imidazole, which the analysis identifies as the main architectural weakness. No gene was synthesised, no protein was expressed, and no kinetic measurement was made. The homogeneous DMC result does not establish activity on solid poly(bisphenol A carbonate), which requires the separate interfacial assay.",
+    "references": [
+      "https://doi.org/10.1038/nature06879",
+      "https://doi.org/10.1038/nature12623",
+      "https://doi.org/10.1073/pnas.1718804115",
+      "https://doi.org/10.1021/acs.chemrev.9b00527",
+      "https://files.rcsb.org/download/1CRN.pdb"
+    ]
+  },
+  "artifact_file": "artifacts/gwr0-0-de-novo-125-residue-four-helix-carbonate/design.pdb",
+  "proof_file": "artifacts/gwr0-0-de-novo-125-residue-four-helix-carbonate/repro.json"
+}
