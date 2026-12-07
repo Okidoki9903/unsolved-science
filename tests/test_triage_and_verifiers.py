@@ -534,6 +534,22 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertEqual(r_c.verdict, "PASS")
             self.assertEqual(r_c.metric_value, 3.0)
 
+    def test_cs_algorithms_requires_positive_integer_tensor_dimensions(self) -> None:
+        plugin = resolve_plugin("CS-0001")
+        unit_product = {"m": 1, "k": 1, "n": 1, "U": [[[1]]], "V": [[[1]]], "W": [[[1]]], "record_threshold": 2}
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "tensor.json"
+            for dimension in ("m", "k", "n"):
+                for value in (0, -1, 1.5, True, "1", None):
+                    with self.subTest(dimension=dimension, value=value):
+                        path.write_text(json.dumps({**unit_product, dimension: value}), encoding="utf-8")
+                        result = plugin.verify("CS-0001", path)
+                        self.assertEqual(result.verdict, "FAIL")
+                        self.assertIn("m, k, and n must be positive integers", result.logs[0])
+
+            path.write_text(json.dumps(unit_product), encoding="utf-8")
+            self.assertEqual(plugin.verify("CS-0001", path).verdict, "PASS")
+
     def test_climate_earth_weatherbench2(self) -> None:
         plugin = resolve_plugin("GEO-0001")
         with tempfile.TemporaryDirectory() as td:
