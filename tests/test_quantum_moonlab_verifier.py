@@ -179,6 +179,21 @@ class BackendDispatch(unittest.TestCase):
         self.assertEqual(r["backend"], "reference")
         self.assertTrue(r["moonlab_cross_check"]["agrees"])
 
+    def test_moonlab_requires_exact_statevector_length(self) -> None:
+        for size in (3, 5):
+            with self.subTest(size=size):
+                class WrongSize(FakeQuantumState):
+                    def get_statevector(self):
+                        return [0, 1, 0, 0, 0][:size]
+
+                p = payload(2, [{"gate": "x", "qubits": [0]}], {"norm": 1})
+                with self.assertRaisesRegex(qv.BackendUnavailable, f"returned {size} amplitudes; expected 4"):
+                    qv.verify(p, backend="moonlab", qs_cls=WrongSize)
+
+                report = qv.verify(p, backend="reference", qs_cls=WrongSize)
+                self.assertTrue(report["all_claims_hold"])
+                self.assertFalse(report["moonlab_cross_check"]["agrees"])
+
     def test_broken_moonlab_does_not_change_verdict(self) -> None:
         class Broken(FakeQuantumState):
             def get_statevector(self):
