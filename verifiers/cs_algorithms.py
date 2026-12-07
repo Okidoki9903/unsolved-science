@@ -43,7 +43,12 @@ class CSAlgorithmsVerifier(DomainVerifier):
         )
 
     def _verify_matmul_tensor(self, problem_id: str, payload: dict[str, Any]) -> VerificationResult:
-        M, K, N = int(payload["m"]), int(payload["k"]), int(payload["n"])
+        M, K, N = payload["m"], payload["k"], payload["n"]
+        if any(type(dimension) is not int or dimension < 1 for dimension in (M, K, N)):
+            return VerificationResult(
+                problem_id, self.name, "FAIL", "tensor_rank", higher_is_better=False,
+                logs=["m, k, and n must be positive integers."],
+            )
         U, V, W = payload["U"], payload["V"], payload["W"]
         if not (len(U) == len(V) == len(W)) or len(U) == 0:
             return VerificationResult(problem_id, self.name, "FAIL", "tensor_rank", higher_is_better=False, logs=["U, V, W must have equal rank R > 0."])
