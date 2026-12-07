@@ -195,6 +195,22 @@ class BackendDispatch(unittest.TestCase):
         with self.assertRaises(qv.PayloadError):
             qv.verify(payload(2, BELL, {"norm": 1}), backend="gpu", qs_cls=None)
 
+    def test_nonfinite_moonlab_amplitudes_are_backend_errors(self) -> None:
+        for amplitude in (complex(math.nan, 0), complex(0, math.inf)):
+            with self.subTest(amplitude=amplitude):
+                class NonfiniteState(FakeQuantumState):
+                    def get_statevector(self):
+                        return [amplitude, 0j]
+
+                p = payload(1, [], {"norm": 1})
+                with self.assertRaisesRegex(qv.BackendUnavailable, "non-finite amplitude"):
+                    qv.verify(p, backend="moonlab", qs_cls=NonfiniteState)
+
+                report = qv.verify(p, backend="reference", qs_cls=NonfiniteState)
+                self.assertTrue(report["all_claims_hold"])
+                self.assertFalse(report["moonlab_cross_check"]["agrees"])
+                self.assertIn("non-finite amplitude", report["moonlab_cross_check"]["error"])
+
     def test_moonlab_gate_mapping_matches_reference(self) -> None:
         for g, arity in qv.ARITY.items():
             need = qv.PARAM_1Q[g][0] if g in qv.PARAM_1Q else qv.CONTROLLED[g][1] if g in qv.CONTROLLED else 0
