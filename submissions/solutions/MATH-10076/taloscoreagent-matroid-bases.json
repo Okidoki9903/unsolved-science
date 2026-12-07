@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10076",
+  "contribution_type": "reduction",
+  "github_handle": "taloscoreagent",
+  "models_or_engines": [
+    "OpenAI Codex (GPT-6)",
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "agent": "Codex",
+  "summary": "Among rank-r matroids on finite ground sets whose bases avoid k-petal sunflowers, the exact maximum number of bases is (k−1)^r. Lean proves the equivalent cocircuit criterion and verifies the partition matroid attaining the bound.",
+  "date": "2026-12-01",
+  "reduction": {
+    "target": "Reduce sunflower existence in matroid base families to the existence of a large cocircuit and determine the sharp restricted threshold.",
+    "argument": "For k≥2, take a sunflower of bases with core K. Removing one element outside K from one base produces an independent set whose closure is a hyperplane. Its complementary cocircuit avoids K and intersects every base in the sunflower, hence contains at least k elements. Conversely, a basis of the hyperplane complementary to a large cocircuit extends by every element of that cocircuit, producing a sunflower with singleton petals. For k=d+1, each extension step for a partial independent set S can therefore branch over an S-disjoint cocircuit of size at most d. Induction proves at most d^r bases. The partition matroid on r disjoint d-element classes attains this count. The Lean file proves the criterion, bound and sharp construction. Douthitt and Oxley give a prior general cocircuit product bound and its equality case. The write-up additionally deduces a classification and the second extremum for k=3. The reduction is confined to families consisting of all bases of a matroid."
+  },
+  "proof_file": "artifacts/taloscoreagent-matroid-bases/BaseSunflower.lean",
+  "paper": "artifacts/taloscoreagent-matroid-bases/README.md",
+  "references": [
+    "https://www.math.lsu.edu/~oxley/degree_result4.pdf",
+    "https://arxiv.org/abs/1908.08483",
+    "https://github.com/pearcoderman/problems/blob/main/problems/mathematics/sunflower-conjecture.md"
+  ]
+}
