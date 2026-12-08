@@ -411,6 +411,18 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
                 self.assertEqual(r_pains.verdict, "FAIL")
                 self.assertEqual(r_pains.details.get("reason_code"), "PAINS_ALERT")
 
+    def test_chem_materials_reports_invalid_json(self) -> None:
+        plugin = resolve_plugin("CHEM-0001")
+        with tempfile.TemporaryDirectory() as td:
+            submission = pathlib.Path(td) / "cluster.json"
+            for contents in (b'{"coordinates": [', b'{"label": "\xff"}'):
+                with self.subTest(contents=contents):
+                    submission.write_bytes(contents)
+                    result = plugin.verify("CHEM-0001", submission)
+                    self.assertEqual(result.verdict, "FAIL")
+                    self.assertFalse(result.can_mark_solved)
+                    self.assertIn("Invalid submission JSON", result.logs[0])
+
     def test_chem_materials_lennard_jones_exact(self) -> None:
         import os
         from unittest import mock
