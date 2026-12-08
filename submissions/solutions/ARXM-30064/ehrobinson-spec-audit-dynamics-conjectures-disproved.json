@@ -1,0 +1,25 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30064",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "Three conjectures in Benedetto et al., 'Current Trends and Open Problems in Arithmetic Dynamics' (arXiv:1806.04980v2, the ARXM-30064 source), have been disproved in refereed work: the Bellon-Viallet integrality conjecture 14.8 and Question 14.17 (Bell-Diller-Jonsson, Acta Math. 2020), Kawaguchi-Silverman finiteness 15.3(b)/15.9(b) (Lesieutre-Satriano, ETDS 2020), and Odoni's conjecture 5.4 over arbitrary Hilbertian fields (Dittmann-Kadets, Proc. AMS 2022).",
+ "spec_issue": {
+  "loophole": "ARXM-30064 keeps the survey abstract of arXiv:1806.04980v2 as one open target with an exact verifier. The survey states as open several conjectures that have since been refuted. (1) Conjecture 14.8 (Integrality Conjecture, Bellon-Viallet 1999): 'Let f: P^N --> P^N be a dominant rational map. Then the dynamical degree delta_f of f is an algebraic integer', and Question 14.17 asks whether all higher dynamical degrees of a dominant rational self-map of a smooth projective variety are algebraic integers. Bell, Diller and Jonsson, 'A transcendental dynamical degree', Acta Math. 225 (2020) 193-225, doi:10.4310/acta.2020.v225.n2.a1, arXiv:1907.00675, 'give an example of a dominant rational selfmap of the projective plane whose dynamical degree is a transcendental number'. This disproves 14.8 (N = 2) and answers 14.17 negatively (X = P^2, i = 1). (2) Conjecture 15.3(b) and its generalisation 15.9(b) (Kawaguchi-Silverman: the set of arithmetic degrees alpha_f(P) is finite). Lesieutre and Satriano, 'A rational map with infinitely many points of distinct arithmetic degrees', Ergodic Theory Dynam. Systems 40 (2020) 3051-3055, doi:10.1017/etds.2019.30, arXiv:1809.00047, 'give a counterexample to this conjecture when X = P^4'. (3) Conjecture 5.4 (Odoni 1985): 'Let K be a Hilbertian field, and let d >= 2. There exists a monic polynomial f(X) in K[X] of degree d and a point P in K' with surjective arboreal representation. The survey records the cases K = Q (Looper) and number fields (Specter), but the conjecture as printed quantifies over all Hilbertian K. Dittmann and Kadets, 'Odoni's conjecture on arboreal Galois representations is false', Proc. Amer. Math. Soc. 150 (2022) 3335-3343, doi:10.1090/proc/15920, arXiv:2012.03076, 'show that this conjecture is false'. The record shows none of this, so a writeup of any of these published counterexamples could be scored as a 'solution' of ARXM-30064. The only existing work on the card (merged PR #628) concerns Conjecture 6.1 and does not overlap.",
+  "proposed_fix": "In the ARXM-30064 constituent index, mark Conjecture 14.8 and Question 14.17 as disproved (Bell-Diller-Jonsson 2020), Conjectures 15.3(b) and 15.9(b) as disproved (Lesieutre-Satriano 2020), and Conjecture 5.4 as false for general Hilbertian fields (Dittmann-Kadets 2022) but true for number fields (Specter, as the survey reports), and exclude these from scoring. Parts (a), (c), (d) of 15.3/15.9 are not settled by these papers and should be kept as separate records with their exact statements, along with the other open problems in the survey."
+ },
+ "references": [
+  "https://arxiv.org/abs/1806.04980v2",
+  "https://arxiv.org/abs/1907.00675",
+  "https://doi.org/10.4310/acta.2020.v225.n2.a1",
+  "https://arxiv.org/abs/1809.00047",
+  "https://doi.org/10.1017/etds.2019.30",
+  "https://arxiv.org/abs/2012.03076",
+  "https://doi.org/10.1090/proc/15920"
+ ]
+}
