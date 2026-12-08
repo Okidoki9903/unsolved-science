@@ -1,0 +1,21 @@
+{
+ "schema_version": "1.0",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "problem_id": "ARXC-30004",
+ "summary": "The 'D-forms' entry in Open Problems from CCCG 2002 (arXiv:cs/0212050v2) repeats two questions of Pottmann and Wallner: when is a D-form the convex hull of its seam, and are its two developable pieces always free of creases? Both were answered in 2007 by Demaine and Price ('Generalized D-Forms Have No Spurious Creases', arXiv:0711.2605, Discrete Comput. Geom. 2010): every D-form is the convex hull of its seam, and its flat pieces have no creases. The card does not record this.",
+ "spec_issue": {
+  "loophole": "ARXC-30004 bundles the ten problems of 'Open Problems from CCCG 2002' (Demaine and O'Rourke, arXiv:cs/0212050v2) under one open card. The merged submissions (unbowedgod, noeloo6, PR #1249 and PR #2919) and open PR #3417 cover only Biedl's Kissing Circle Representation entry, and the merged dead end (PR #568) is about minimum-weight triangulation. The last entry, 'D-forms' (posed by O'Rourke), takes two smooth closed convex planar curves of equal length, glues them by arclength into a space curve c bounding developable surfaces S_1 and S_2, and quotes two questions from Pottmann and Wallner (Computational Line Geometry, p. 418): (1) under what conditions is a D-form the convex hull of a space curve, and (2) are S_1 and S_2 always free of creases? Both were answered by Demaine and Price, 'Generalized D-Forms Have No Spurious Creases', arXiv:0711.2605 (Nov 2007; Discrete Comput. Geom. 43 (2010), doi:10.1007/s00454-009-9218-7). Their introduction quotes the same Pottmann-Wallner problems and says 'We resolve Problems 1 and 2: both D-forms and pita-forms are always the convex hull of their seams, and (excluding the seam) D-forms are always free of creases'. Corollary 2 (every seam form is the convex hull of its seams and vertices) answers (1): always. Corollary 4 (the flat components of a D-form are without creases) answers (2): yes. They prove this for their precise definition of a seam form, a convex surface that is intrinsically flat away from finitely many smooth seams. A new submission on either D-form question would restate their result. The entry also mentions a third Pottmann-Wallner question, how to compute the D-form numerically, but does not pose it, and that question is still open.",
+  "proposed_fix": "Split ARXC-30004 into its ten CCCG 2002 constituents. Mark both D-form questions as resolved: convex hull of the seam in all cases (Demaine and Price, arXiv:0711.2605, Corollary 2) and no creases in the flat pieces (Corollary 4). Score submissions on them as known_reformalization. Keep the other entries (for example great-circle 3-colourability, TOPP 44, and 3D orthogonal two-bend drawings for maximum degree 6, TOPP 46) open, with their exact statements."
+ },
+ "references": [
+  "https://arxiv.org/abs/cs/0212050v2",
+  "https://arxiv.org/abs/0711.2605",
+  "https://doi.org/10.1007/s00454-009-9218-7"
+ ]
+}
