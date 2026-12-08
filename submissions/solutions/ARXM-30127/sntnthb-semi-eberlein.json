@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30127",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Positively resolves the C(K_rho) question in Problem 7.4(3) (source/manuscript.tex lines 811-817) of P. Hajek and T. Russo, Norming Markushevich bases: recent results and open problems (arXiv:2402.18442v3, 2024-2025; PAFA Vol. 10 No. 4, 2025), via two general inheritance theorems for dual unit balls of C(K) spaces. First (Theorem 1, dual_ball_semi_eberlein), for every semi-Eberlein compactum K, the weak-star dual unit ball (B_{C(K)*}, w*) and the space of Radon probability measures (P(K), w*) are semi-Eberlein: scaling e : K -> [-1, 1]^Gamma by 1/2 yields scaled monomials f_m(x) = prod e_tilde(x)(gamma)^m(gamma) that map K cap c_0(Gamma) into c_0(N^(Gamma)) (monomial_eval_inC0), while Stone-Weierstrass, Banach-Alaoglu, and Hahn-Banach separation on M_0 = conv{+- delta_x : x in D} (M0_is_1_norming) complete the embedding. Second (Theorem 2, dual_ball_c00_semi_eberlein), for every Boolean compactum K <= {0, 1}^Gamma with K cap c_{00}(Gamma) dense, square-free monomials f_S(x) = prod_{gamma in S} e(x)(gamma) (squarefree_eval_inC00) embed (B_{C(K)*}, w*) homeomorphically into [-1, 1]^{[Gamma]^{<omega}} with a dense c_{00} subset. Third (Corollary 3, FSet_isFinite, dual_ball_K_rho_c00_semi_eberlein, dual_ball_K_rho_semi_eberlein), from ordinal-metric axioms (rho3)-(rho4) of Proposition 4.7, every generator F_n(alpha) of K_rho has cardinality <= n + 1, so (B_{C(K_rho)*}, w*) is semi-Eberlein with a dense c_{00} embedding. Problem 5.10 (line 659, PR #2990) is excluded; the companion C([0, omega_1]) part of Problem 7.4(3) remains open. Formalized in 2,569 lines of standalone Init-only Lean 4.36.0 (standard axioms only) plus portable Python verification.",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Proves general semi-Eberlein and c_{00} inheritance from K to (B_{C(K)*}, w*) via scaled and square-free monomials, resolving the C(K_rho) question in Problem 7.4(3) of Hajek & Russo (arXiv:2402.18442v3) in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Proves that K semi-Eberlein implies (B_{C(K)*}, w*) is semi-Eberlein (and preserves dense c_{00} embeddings for Boolean K), resolving the C(K_rho) question in Problem 7.4(3) of Hajek & Russo (arXiv:2402.18442v3) in Lean 4.",
+    "why_it_matters": "Resolves an explicit open question from Hajek & Russo (PAFA 2025) and provides a broad family of non-Eberlein semi-Eberlein dual balls not known to arise from 1-norming Markushevich bases.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 2,569-line standalone Init-only Lean 4.36.0 formalization of scaled monomial c_0 bounds, square-free c_{00} bounds, 1-norming convex-hull density, and ordinal-metric generator finiteness.",
+    "if_scaled": "The scaled-monomial and square-free embedding methods could extend to characterizing semi-Eberlein dual balls of wider classes of Banach spaces and spaces of Radon measures.",
+    "limits": "Resolves the C(K_rho) part of Problem 7.4(3) via general C(K) inheritance; the companion C([0, omega_1]) question remains open, and Problem 5.10 (PR #2990) is excluded."
+  },
+  "proof_file": "artifacts/sntnthb-semi-eberlein/SemiEberleinDualBall.lean",
+  "artifact_file": "artifacts/sntnthb-semi-eberlein/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2402.18442v3",
+    "https://github.com/sntntHb/semi-eberlein-dual-ball-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30127",
+    "subproblem": "Problem 7.4(3) (C(K_rho) question, lines 811-817) of Hajek & Russo (arXiv:2402.18442v3): Semi-Eberlein inheritance for (B_{C(K)*}, w*) and (B_{C(K_rho)*}, w*) (excludes Problem 5.10)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "SemiEberleinDualBall.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "SemiEberleinDualBall.monomial_eval_inC0",
+        "SemiEberleinDualBall.squarefree_eval_inC00",
+        "SemiEberleinDualBall.M0_is_1_norming",
+        "SemiEberleinDualBall.dual_ball_semi_eberlein",
+        "SemiEberleinDualBall.dual_ball_c00_semi_eberlein",
+        "SemiEberleinDualBall.FSet_isFinite",
+        "SemiEberleinDualBall.dual_ball_K_rho_c00_semi_eberlein",
+        "SemiEberleinDualBall.dual_ball_K_rho_semi_eberlein"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-semi-eberlein/verify_all.py"
+  }
+}
