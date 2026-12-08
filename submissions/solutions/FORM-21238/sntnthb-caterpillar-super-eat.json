@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21238",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Section 1, Problem 1.2 (posed by Martin Baca) of S. Arumugam, M. Baca, D. Froncek, J. Ryan, and K. A. Sugeng, Some open problems on graph labelings (AKCE Int. J. Graphs Comb. 10(2), 2013, pp. 237-243, doi:10.1080/09728600.2013.12088740): whether m S_{t,...,t} (m-fold disjoint union of uniform caterpillars with r spine vertices of degree t) has a super (a, 3)-edge-antimagic total (EAT) labeling for every m >= 2, r >= 2, and t != 2. The answer is NO. Using the exact vertex/edge weight-sum identity and endpoint bounds on a, we establish the modular obstruction that for all odd m >= 1, odd r >= 3, and odd t >= 3, writing delta = a - (p + m + 3), any super (a, 3)-EAT labeling satisfies -(m - 1) <= delta <= m - 1 and 2(t - 1) | (2*m*delta + (t - 1)) (necessary_congruence_odd). Consequently, whenever t > 2*m*(m - 1) + 1 with m, r, t odd, no super (a, 3)-EAT labeling exists for any a (no_super_a3_large_odd_t). In particular, 3 S_{9,9,9} (p = 78, q = 75) has no super (a, 3)-EAT labeling for any a (counterexample_3S999), refuting Problem 1.2 (problem_1_2_disproved). In the complementary positive direction, we prove a general Multiplier Lemma lifting any super (a_0, 3)-EAT labeling of S_{t,...,t} to m S_{t,...,t} for all m >= 1 (mCat_multiplier) and construct an explicit super (m(r(t - 1) + 3) + 3, 3)-EAT labeling for all even r >= 2 and all m >= 1 (even_r_super_a3_exists). Section 4 exclusive sum numbers (PR #3372) are excluded. Formalized in 1,867 lines of Init-only Lean 4.36.0 (standard axioms [propext, Classical.choice, Quot.sound]) and cross-checked in Python.",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Disproves Problem 1.2 of Arumugam et al. (2013) in Lean 4 via an exact modular obstruction for odd (m,r,t), an infinite non-existence family t > 2m(m-1)+1, minimal counterexample 3 S_{9,9,9}, and constructive existence for all even r >= 2."
+  },
+  "impact": {
+    "what": "Refutes Problem 1.2 of Arumugam et al. (2013) with an exact modular obstruction and minimal counterexample 3 S_{9,9,9} in Lean 4, proves non-existence for all odd m,r,t with t > 2m(m-1)+1, and constructs labelings for all even r >= 2.",
+    "why_it_matters": "Resolves Martin Baca's 2013 open problem on super (a, 3)-edge-antimagic total labelings of disjoint unions of uniform caterpillars, separating non-existent odd regimes from constructive even-spine regimes.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 1,867-line standalone Init-only Lean 4.36.0 formalization establishing both the exact modular obstruction/disproof and the general multiplier and even-spine existence constructions.",
+    "if_scaled": "The same weight-sum congruence and multiplier lift could be applied to classify super (a, 3)-EAT labelings of non-uniform caterpillars m S_{n_1,...,n_r} and small odd t <= 2m(m-1)+1.",
+    "limits": "Resolves Section 1, Problem 1.2 of Arumugam et al. (2013); Section 4 exclusive sum numbers are excluded. Small odd cases with t <= 2m(m-1)+1 where 2(t-1) divides 2*m*delta + (t-1) remain open for exact classification."
+  },
+  "proof_file": "artifacts/sntnthb-caterpillar-super-eat/CaterpillarSuperEAT.lean",
+  "artifact_file": "artifacts/sntnthb-caterpillar-super-eat/PROOF.md",
+  "references": [
+    "https://doi.org/10.1080/09728600.2013.12088740",
+    "https://github.com/sntntHb/caterpillar-super-eat-lean4"
+  ],
+  "payload": {
+    "problem_id": "FORM-21238",
+    "subproblem": "Section 1, Problem 1.2 of Arumugam et al. (2013): Super (a, 3)-edge-antimagic total labelings of m S_{t,...,t} (excludes Section 4 exclusive sum numbers)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "CaterpillarSuperEAT.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "CaterpillarSuperEAT.necessary_congruence_odd",
+        "CaterpillarSuperEAT.no_super_a3_large_odd_t",
+        "CaterpillarSuperEAT.counterexample_3S999",
+        "CaterpillarSuperEAT.problem_1_2_disproved",
+        "CaterpillarSuperEAT.mCat_multiplier",
+        "CaterpillarSuperEAT.even_r_super_a3_exists"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-caterpillar-super-eat/verify_all.py"
+  }
+}
