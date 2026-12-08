@@ -1,0 +1,22 @@
+{
+ "schema_version": "1.0",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "problem_id": "FORM-22099",
+ "summary": "FORM-22099 is listed as an open frontier, but its only source, Guan and Zhou, 'Effectiveness of Demailly's strong openness conjecture and related problems' (Invent. Math. 202 (2015) 635-676), is itself the resolution: it proves an effectiveness theorem for the strong openness conjecture, which the same authors had already proved (Ann. of Math. 182 (2015) 605-616). Guan later sharpened it (Adv. Math. 348 (2019) 51-80).",
+ "spec_issue": {
+  "loophole": "The record's statement is a generic placeholder ('Peer-reviewed open frontier (2015, 106 citations) in Mathematics > Geometry & Topology...') with status open, tier1_formal and exact_numeric_verifier, and its only source is doi:10.1007/s00222-014-0575-3. That paper does not pose an open problem. Its abstract (arXiv:1403.7247) says that, 'continuing our solution of Demailly's strong openness conjecture', the authors 'discuss conditions to guarantee the effectiveness of the conjecture and establish such an effectiveness result', and 'also obtain optimal effectiveness of the conjectures of Demailly-Kollar and Jonsson-Mustata'. The strong openness conjecture itself was proved by Guan and Zhou in 'A proof of Demailly's strong openness conjecture', Ann. of Math. 182 (2015) 605-616, doi:10.4007/annals.2015.182.2.5, and the effectiveness question was given a sharp answer by Guan, 'A sharp effectiveness result of Demailly's strong openness conjecture', Adv. Math. 348 (2019) 51-80, doi:10.1016/j.aim.2019.03.017. So every conjecture named in the source title is resolved in refereed work, the cited paper included. As the record stands, restating the published theorems (or formalising them) would satisfy an 'open' target. The earlier audit PR #2601 (closed, unmerged) made a different point, that no statement is pinned; it did not note that the source already resolves the conjecture.",
+  "proposed_fix": "Mark FORM-22099 as resolved by its own source (Guan-Zhou, Invent. Math. 202 (2015)) and make it non-scoring, with cross-references to the strong openness proof (Ann. of Math. 182 (2015)) and the sharp effectiveness result (Adv. Math. 348 (2019)). If the catalog wants a live target in this area, create a separate record that pins a specific open statement verbatim from a later source."
+ },
+ "references": [
+  "https://doi.org/10.1007/s00222-014-0575-3",
+  "https://arxiv.org/abs/1403.7247",
+  "https://doi.org/10.4007/annals.2015.182.2.5",
+  "https://doi.org/10.1016/j.aim.2019.03.017"
+ ]
+}
