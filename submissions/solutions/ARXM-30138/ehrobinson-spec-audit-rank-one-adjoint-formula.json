@@ -1,0 +1,21 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30138",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "The Section 6 open problem in Liaw, 'Rank one and finite rank perturbations - survey and open problems' (arXiv:1205.4376v1, the ARXM-30138 source), asks for an expression for the adjoint Clark operator that does not involve the model-space projection P_theta. It is answered by Liaw-Treil, J. Anal. Math. 130 (2016), Theorem 3.1, which gives a universal singular-integral formula with no projection. The Section 3 question is also impossible as printed, because it quantifies over every subset J of I.",
+ "spec_issue": {
+  "loophole": "ARXM-30138 keeps the abstract of arXiv:1205.4376v1 as one open target with an exact verifier. (1) Section 6 gives Theorem 6.1, a representation of the adjoint Clark operator for non-inner characteristic function, Phi_1^* f = P_theta[...] for f in C^1(T), and Remark (b) states: 'Open problem: Find an interpretation for this formula. In particular, find a reasonable expression for Phi_1^* f that does not involve P_theta.' Liaw and Treil, 'Clark model in the general situation', J. Anal. Math. 130 (2016) 287-328, doi:10.1007/s11854-016-0038-4, arXiv:1308.3298, which cites this survey, prove in Theorem 3.1 (a 'universal' representation formula, valid in any transcription of the functional model) that for all f in C^1(T), Phi_gamma^* f(z) = A_gamma(z) f(z) + B_gamma(z) times the integral of (f(xi) - f(z))/(1 - conj(xi) z) d mu(xi), with explicit A_gamma = c_gamma and B_gamma = c_gamma - z c_gamma1. This expression involves no projection P_theta. Their abstract says they find a formula for the adjoint 'represented by a singular integral operator, generalizing the normalized Cauchy transform', and then specialise it to the Sz.-Nagy-Foias and de Branges-Rovnyak transcriptions. This answers the 'in particular' request; the open-ended 'find an interpretation' part is not a checkable target. (2) Section 3 asks: 'Fix an interval I and subset B. Can one find a family of measures mu_beta so that (mu_beta)_s(J) > 0 if and only if beta in B and (mu_beta)_ac(J) > 0 for all beta in R and for every subset J of I?'. As printed this is impossible: for J a single point (or the empty set) the absolutely continuous part has (mu_beta)_ac(J) = 0, so no family qualifies. The intended quantifier is presumably over subintervals J of I, and the source's reference [13] should fix it. As the record stands, the published Liaw-Treil formula could be scored as a 'solution', and a one-line counterexample could 'disprove' the Section 3 question as printed. Open PR #3150 (NOELOO6) concerns the normalized Cauchy jump (the separate Section 6 question about controlling the jump of K(f mu)/K mu), and merged PR #787 settled the Section 5 finite-rank density question; neither covers these two items.",
+  "proposed_fix": "In the ARXM-30138 constituent index, mark the Section 6 Remark (b) request for a P_theta-free expression of Phi^* as answered (Liaw-Treil, J. Anal. Math. 130 (2016), Theorem 3.1) and exclude it from scoring. Restate the Section 3 question with J ranging over nondegenerate subintervals of I (and B restricted as in the cited source) before it is used as a target. Give the remaining questions their own records with exact statements."
+ },
+ "references": [
+  "https://arxiv.org/abs/1205.4376v1",
+  "https://arxiv.org/abs/1308.3298",
+  "https://doi.org/10.1007/s11854-016-0038-4"
+ ]
+}
