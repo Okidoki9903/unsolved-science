@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30071",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Affirmatively resolves the explicitly stated open question in Section 2, Remark 2.1 (source/main.tex lines 470-473) of Graeme W. Milton, Some open problems in the theory of composites (arXiv:2008.03394v1, Aug 2020; Phil. Trans. R. Soc. A 379, 2021): whether G_f(L_1, L_2) = G_f^L(L_1, L_2) in 2D conductivity (n = 1) when L_1, L_2 in Sym_+^2(R) do not commute and L_1 - L_2 is neither positive nor negative semidefinite (non-well-ordered). We prove G_f(L_1, L_2) = G_f^L(L_1, L_2) for all L_1, L_2 in Sym_+^2(R) and all f in (0, 1), with every effective tensor explicitly achieved by a finite-rank laminate of rank at most 3 (non_commuting_non_well_ordered_G_closure). Simultaneous congruence (simultaneous_congruence, lam2_cong_equivariant, inLam_cong, inLam_swap) reduces to (I, diag(lambda_1, lambda_2)) with 0 < lambda_1 < 1 < lambda_2 and lambda_1 lambda_2 >= 1; strict saddle inequalities det(L* - I) < 0 and det(L* - D) < 0 (saddle_sign) and five exact Miracle Identities (miracle_P, miracle_Q, miracle_detM1, miracle_detM2, miracle_lens_comb) yield explicit rank <= 2 Tartar laminates on the boundary and equal-determinant locus (equal_det_attainment, boundary_attainment_P, boundary_attainment_Q), while an exact affine un-lamination law (unlam_identities) yields a closed-form linear root and rank 3 laminate in the strict interior (interior_attainment_rank3). Formalized in 2,527 lines of standalone Init-only Lean 4.36.0 (24 exported theorems, standard axioms only) plus portable Python exact-rational and 300-case stress verification.",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Proves G_f(L_1, L_2) = G_f^L(L_1, L_2) with explicit rank <= 3 laminate attainment for all 2D non-commuting, non-well-ordered SPD conductivity tensors via simultaneous congruence, five Miracle Identities, and affine un-lamination, resolving Milton Remark 2.1 in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Proves G_f(L_1, L_2) = G_f^L(L_1, L_2) with explicit rank <= 3 laminates for all 2D non-commuting, non-well-ordered SPD conductivity tensors, resolving Milton Remark 2.1 (arXiv:2008.03394v1) in Lean 4.",
+    "why_it_matters": "Completes the 2D two-phase anisotropic G-closure classification left open since Nesi (1993), Grabovsky (1996), and Milton (2020) for non-commuting, non-well-ordered phases.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 2,527-line standalone Init-only Lean 4.36.0 formalization of simultaneous congruence, lamination equivariance, five Miracle Identities, Tartar rank-2 realization, and closed-form rank-3 affine un-lamination across 24 audited theorems.",
+    "if_scaled": "The affine un-lamination and congruence-equivariant Tartar framework could help analyze explicit laminate rank bounds in 2D coupled-field or planar elasticity G-closure problems.",
+    "limits": "Resolves Section 2, Remark 2.1 (n = 1, lines 470-473 of arXiv:2008.03394v1); the remaining open problems in Milton's survey (including n >= 2) are not claimed."
+  },
+  "proof_file": "artifacts/sntnthb-noncommuting-g-closure/NonCommutingGClosure2D.lean",
+  "artifact_file": "artifacts/sntnthb-noncommuting-g-closure/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2008.03394v1",
+    "https://github.com/sntntHb/non-commuting-g-closure-2d-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30071",
+    "subproblem": "Section 2, Remark 2.1 of Graeme W. Milton (arXiv:2008.03394v1 lines 470-473): Equivalence of G_f(L_1, L_2) and G_f^L(L_1, L_2) in 2D conductivity for non-commuting, non-well-ordered SPD tensors",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "NonCommutingGClosure2D.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "NonCommutingGClosure2D.simultaneous_congruence",
+        "NonCommutingGClosure2D.lam2_cong_equivariant",
+        "NonCommutingGClosure2D.saddle_sign",
+        "NonCommutingGClosure2D.miracle_P",
+        "NonCommutingGClosure2D.miracle_Q",
+        "NonCommutingGClosure2D.miracle_detM1",
+        "NonCommutingGClosure2D.miracle_detM2",
+        "NonCommutingGClosure2D.miracle_lens_comb",
+        "NonCommutingGClosure2D.equal_det_attainment",
+        "NonCommutingGClosure2D.boundary_attainment_P",
+        "NonCommutingGClosure2D.boundary_attainment_Q",
+        "NonCommutingGClosure2D.unlam_identities",
+        "NonCommutingGClosure2D.interior_attainment_rank3",
+        "NonCommutingGClosure2D.non_commuting_non_well_ordered_G_closure"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-noncommuting-g-closure/verify_all.py"
+  }
+}
