@@ -1,0 +1,21 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30141",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "Problem 4.12 of 'Open Problems, Questions, and Challenges in Finite-Dimensional Integrable Systems' (arXiv:1804.03737v2, the ARXM-30141 source) is the Glutsyuk-Tabachnikov commuting billiard problem in dimension at least 3. It was solved by Glutsyuk (Pacific J. Math. 305 (2020) 577-595) for C^2-smooth strictly convex hypersurfaces, together with the constant-curvature analogues the survey proposes.",
+ "spec_issue": {
+  "loophole": "ARXM-30141 keeps the abstract of arXiv:1804.03737v2 (dated 14 Jan 2020) as one open target with an exact verifier. Problem 4.12 (Glutsyuk-Tabachnikov) reads: 'Given two nested closed convex hypersurfaces, assume that the billiard transformations on the set of oriented lines that intersect both hypersurfaces commute. Prove that the hypersurfaces are confocal ellipsoids.' The survey notes that the planar case was proved by Glutsyuk [89], and adds that 'the above problem also has analogs in the elliptic and hyperbolic geometries'. Glutsyuk, 'On commuting billiards in higher-dimensional spaces of constant curvature', Pacific J. Math. 305 (2020) 577-595, doi:10.2140/pjm.2020.305.577, arXiv:1807.10567, considers 'two nested billiards in R^d, d >= 3, with C^2-smooth strictly convex boundaries' and proves 'that if the corresponding actions by reflections on the space of oriented lines commute, then the billiards are confocal ellipsoids', stating that this, with his planar result, 'solves completely the Commuting Billiard Conjecture due to Sergei Tabachnikov'. He also proves versions in spaces of constant curvature. One hypothesis caveat: the survey says only 'closed convex', while the theorem assumes C^2-smooth strictly convex boundaries. Some smoothness is needed for the billiard reflections to be defined, but the record should state the regularity class explicitly. As the record stands, a writeup of this published theorem could be scored as a 'solution' of ARXM-30141. Open PRs on the card: #1710 (phase-shift-lab) is a generic audit saying no single problem is pinned; #2634 (s66lem) concerns Question 5.9; #4150 (sntntHb) concerns Problem 5.11, as does issue #4156. None covers Problem 4.12.",
+  "proposed_fix": "In the ARXM-30141 constituent index, mark Problem 4.12 and its constant-curvature analogues as resolved for C^2-smooth strictly convex hypersurfaces (Glutsyuk, Pacific J. Math. 305 (2020)) and exclude them from scoring. If a residual target is wanted, state it as the case of convex hypersurfaces below C^2 regularity or not strictly convex, with the billiard map defined explicitly. Give the remaining problems their own records with exact statements."
+ },
+ "references": [
+  "https://arxiv.org/abs/1804.03737v2",
+  "https://arxiv.org/abs/1807.10567",
+  "https://doi.org/10.2140/pjm.2020.305.577"
+ ]
+}
