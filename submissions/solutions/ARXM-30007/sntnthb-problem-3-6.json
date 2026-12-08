@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30007",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Negatively resolves Problem 3.6 (Section 3.5) of M. Bownik and Z. Rzeszotnik, Open problems in wavelet theory (arXiv:1905.08230), which asks whether an orthonormal wavelet psi belonging to the Schwartz class S(R) necessarily has compactly supported Fourier transform hat(psi). Completely disjoint from Bownik-Weber Problem 2.7 (open PR #2632). We prove the answer is NO by constructing an explicit 1-periodic C^infty perturbation m_0 of a standard Meyer low-pass filter on pairwise disjoint dyadic intervals I_n = (x_n - delta_n, x_n + delta_n) subseteq [49/128, 1/2) subset (1/3, 1/2) with x_n = 1/2 - 7*2^{-(n+5)}, delta_n = 2^{-(n+6)}, and super-exponentially decaying amplitudes epsilon_n = 2^{-(n^2 + 10)}, paired on J_n = I_n - 1/2 subseteq [-15/128, 0) via sqrt(1 - sum b_n(xi + 1/2)^2). The filter m_0 satisfies the QMF identity m_0(xi)^2 + m_0(xi + 1/2)^2 = 1 and Cohen's condition m_0(xi) >= 1/sqrt(2) on [-1/4, 1/4], yielding an orthonormal MRA wavelet psi in L^2(R). Under the doubling map y |-> 2y mod 1, every y in I_n stays in (-1/4, 0) for steps r = 1..n and lands strictly inside the kill zone (17/32, 19/32) subset (1/2, 2/3) (where m_0 = 0) at step r = n + 1, cutting off support from I_n strictly below |xi| < 2^{n+1} and forcing hat(phi), hat(psi) in S(R). Meanwhile, at omega_n = 2^{n+1} - 7/8 >= n (n >= 1), |hat(psi)(omega_n)| >= 2^{-(n+1)/2} * epsilon_n > 0, so supp(hat(psi)) is unbounded. Formalized in 765 lines of standalone Init-only Lean 4.36.0 (#print axioms: [propext, Quot.sound], zero Classical.choice) plus portable Python verification.",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Disproves Problem 3.6 of Bownik & Rzeszotnik (arXiv:1905.08230) by constructing an explicit Schwartz-class orthonormal MRA wavelet with unbounded frequency support via a doubling-map kill-zone Meyer filter perturbation, formalized in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Constructs an explicit Schwartz-class orthonormal MRA wavelet psi in S(R) whose Fourier transform hat(psi) has unbounded support, negatively resolving Bownik-Rzeszotnik Problem 3.6 in arXiv:1905.08230.",
+    "why_it_matters": "Resolves an open question in harmonic analysis and wavelet theory by showing that Schwartz regularity of an orthonormal wavelet does not force band-limitation, via a doubling-map kill-zone mechanism.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 765-line standalone Init-only Lean 4.36.0 formalization (zero Classical.choice) of exact dyadic geometry, doubling-map kill-zone landing, support cutout, unbounded witnesses, and Schwartz decay exponents, plus a full analytic proof.",
+    "if_scaled": "The same doubling-map kill-zone perturbation method could be tested on higher-dimensional dilation matrices and multiwavelet Schwartz-class constructions.",
+    "limits": "Resolves Problem 3.6 (Section 3.5) of arXiv:1905.08230 (excluding Problem 2.7 / PR #2632); smooth bump gluing and Cohen's criterion are proved analytically in PROOF.md while all exact dyadic/orbit/exponent bounds are formalized in Lean 4."
+  },
+  "proof_file": "artifacts/sntnthb-problem-3-6/SchwartzWaveletCounterexample.lean",
+  "artifact_file": "artifacts/sntnthb-problem-3-6/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1905.08230",
+    "https://github.com/sntntHb/schwartz-wavelet-counterexample-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30007",
+    "subproblem": "Negative resolution of Problem 3.6 (Section 3.5: Schwartz-class orthonormal wavelet without compact frequency support) in arXiv:1905.08230 (excludes Problem 2.7 / PR #2632)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "SchwartzWaveletCounterexample.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "SchwartzWaveletCounterexample.main_problem_3_6_structural_resolution"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-problem-3-6/verify_all.py"
+  }
+}
