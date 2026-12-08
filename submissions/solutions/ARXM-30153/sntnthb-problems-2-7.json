@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30153",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Negatively resolves Problem 2 (all three variants: bounded H^infty-calculus, bounded imaginary powers, and R-analyticity) and Problem 7 (both strict and loose UMD dilations) of Stephan Fackler, Regularity Properties of Sectorial Operators: Counterexamples and Open Problems (arXiv:1407.1142, revised Oct 2015). Completely disjoint from Problem 6 (loose L^p semigroup dilations, open PR #3236). On the complex UMD-Banach lattice X_0 = l_2(N) oplus_4 l_4(N) with norm ||(y,z)||_{X_0} = (||y||_2^4 + ||z||_4^4)^{1/4}, we define the direct-sum 2x2 upper-triangular operator A = bigoplus_{m=1}^infty A_m with A_m = [[2^{2m-1}, -2^{2m-1}], [0, 2^{2m}]] and positive semigroup T_m(t) = exp(-t A_m) = [[e^{-t alpha_m}, e^{-t alpha_m} - e^{-t beta_m}], [0, e^{-t beta_m}]]. Exact telescoping of the interlacing sequence alpha_1 < beta_1 < alpha_2 < beta_2 < ... plus Cauchy-Schwarz proves ||T(t)||_{X_0} <= 2 for all t >= 0 and ||lambda R(lambda, A)||_{X_0} <= sin^{-1}(eps/2) + sin^{-2}(eps/2) outside Sigma_eps (so omega(A) = 0 and 0 in rho(A)). The canonical semigroup-orbit Banach-lattice renorming ||x||' = sup_{t >= 0} ||T(t)|x|||_{X_0} satisfies ||x||_{X_0} <= ||x||' <= 2||x||_{X_0}, preserves both UMD and Banach-lattice structures, and makes (T(t))_{t >= 0} a positive contractive analytic C_0-semigroup on X = (X_0, ||.||'). At q_m = -2^{2m-1} and x_m = (0, e_m), q_m R(q_m, A) x_m = ((1/6)e_m, (1/3)e_m), yielding R_X{q_m R(q_m, A) : 1 <= m <= N} >= (1/12) N^{1/4} -> infinity pointwise for every Rademacher sign vector. Thus A is not R-sectorial, simultaneously refuting R-analyticity, BIP, bounded H^infty-calculus (Problem 2), and both loose and strict UMD dilations (Problem 7). Formalized in 1,236 lines of standalone Init-only Lean 4.36.0 (16 core theorems, 11 with zero axioms [], standard axioms only).",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Negatively resolves Fackler's Problems 2 and 7 in arXiv:1407.1142 via an explicit direct-sum 2x2 positive upper-triangular operator on l_2 oplus_4 l_4 with canonical semigroup-orbit Banach-lattice renorming, formalized in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Constructs a positive contractive analytic C_0-semigroup on a UMD-Banach lattice whose negative generator fails R-sectoriality with R-bound >= (1/12) N^{1/4}, negatively resolving Problems 2 and 7 of arXiv:1407.1142.",
+    "why_it_matters": "Simultaneously settles both the contractive UMD-Banach-lattice functional calculus / BIP / R-analyticity question (Problem 2) and the strict/loose UMD dilation question (Problem 7) via an elementary telescoping block construction.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 1,236-line standalone Init-only Lean 4.36.0 formalization of block algebra, telescoping semigroup and resolvent bounds, semigroup-orbit lattice renorming contractivity, and quantitative R-bound blowup (16 theorems, 11 axiom-free).",
+    "if_scaled": "The same 2x2 telescoping block and semigroup-orbit lattice renorming technique could help probe sharper R-sectoriality and dilation thresholds across other non-L^p UMD-Banach lattices.",
+    "limits": "Resolves Problems 2 and 7 of arXiv:1407.1142 (excluding Problem 6 / PR #3236); Problems 1, 3, 4, 5, and 8 remain open, and the constructed UMD-Banach lattice is isomorphic to l_2 oplus_4 l_4 rather than a single L^p space."
+  },
+  "proof_file": "artifacts/sntnthb-problems-2-7/SectorialCounterexample.lean",
+  "artifact_file": "artifacts/sntnthb-problems-2-7/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1407.1142",
+    "https://github.com/sntntHb/sectorial-positive-contraction-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30153",
+    "subproblem": "Negative resolution of Problem 2 (H^infty-calculus, BIP, R-analyticity) and Problem 7 (strict and loose UMD dilations) in arXiv:1407.1142 (excludes Problem 6 / PR #3236)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "SectorialCounterexample.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "SectorialCounterexample.telescoping_semigroup_bound",
+        "SectorialCounterexample.telescoping_resolvent_bound",
+        "SectorialCounterexample.orbitNorm_contractive",
+        "SectorialCounterexample.r_bound_blowup_renormed",
+        "SectorialCounterexample.refutes_problems_2_and_7"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-problems-2-7/verify_all.py"
+  }
+}
