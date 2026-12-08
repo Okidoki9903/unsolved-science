@@ -151,9 +151,9 @@ class ChemMaterialsVerifier(DomainVerifier):
         # Hard-lock sigma=1.0 and epsilon=1.0: reject any attempt to alter the potential
         if "sigma" in payload:
             try:
-                if abs(float(payload["sigma"]) - LOCKED_SIGMA) > 1e-12:
+                if not math.isclose(float(payload["sigma"]), LOCKED_SIGMA, rel_tol=0.0, abs_tol=1e-12):
                     raise ValueError("sigma override")
-            except (TypeError, ValueError):
+            except (TypeError, ValueError, OverflowError):
                 return VerificationResult(
                     problem_id=problem_id,
                     domain_plugin=self.name,
@@ -166,9 +166,9 @@ class ChemMaterialsVerifier(DomainVerifier):
                 )
         if "epsilon" in payload:
             try:
-                if abs(float(payload["epsilon"]) - LOCKED_EPSILON) > 1e-12:
+                if not math.isclose(float(payload["epsilon"]), LOCKED_EPSILON, rel_tol=0.0, abs_tol=1e-12):
                     raise ValueError("epsilon override")
-            except (TypeError, ValueError):
+            except (TypeError, ValueError, OverflowError):
                 return VerificationResult(
                     problem_id=problem_id,
                     domain_plugin=self.name,

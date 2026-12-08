@@ -440,13 +440,19 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertFalse(r_thr.can_mark_solved)
             self.assertEqual(r_thr.details.get("reason_code"), "FORBIDDEN_THRESHOLD_OVERRIDE")
 
-            # 2. Potential override `epsilon=100` REJECTED
-            p_eps = tmp / "lj3_eps.json"
-            p_eps.write_text(json.dumps({"coordinates": coords_3, "epsilon": 100.0}), encoding="utf-8")
-            r_eps = plugin.verify("CHEM-0001", p_eps)
-            self.assertEqual(r_eps.verdict, "FAIL")
-            self.assertFalse(r_eps.can_mark_solved)
-            self.assertEqual(r_eps.details.get("reason_code"), "FORBIDDEN_POTENTIAL_OVERRIDE")
+            # 2. Invalid potential parameters are rejected before energy calculation.
+            p_override = tmp / "lj3_override.json"
+            for field in ("sigma", "epsilon"):
+                for invalid in (100.0, "NaN", float("nan"), 10**400):
+                    with self.subTest(field=field, invalid=invalid):
+                        p_override.write_text(
+                            json.dumps({"coordinates": coords_3, field: invalid}), encoding="utf-8"
+                        )
+                        result = plugin.verify("CHEM-0001", p_override)
+                        self.assertEqual(result.verdict, "FAIL")
+                        self.assertFalse(result.can_mark_solved)
+                        self.assertEqual(result.details.get("reason_code"), "FORBIDDEN_POTENTIAL_OVERRIDE")
+                        self.assertEqual(result.details.get("field"), field)
 
             # 3. Unlisted cluster size N=5 FAILS CLOSED (no -1.0 fallback!)
             coords_5 = [[float(i) * 1.2, 0.0, 0.0] for i in range(5)]
