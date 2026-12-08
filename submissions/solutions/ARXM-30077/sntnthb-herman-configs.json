@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30077",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves the open configuration-bound question in Section 4.4 of G. Chakraborty, S. Ghora, and T. Nayak, Herman Rings: Structure, Dynamics, and Open Problems (arXiv:2512.24118v1), together with the combinatorial sharpness and period-unboundedness question in Section 5 Item 9. Completely disjoint from the Chakraborty-Ghora-Nayak omitted-value conjecture (open PR #2881). Under the exact topological-combinatorial axioms AdmissibleConfig n of Nayak (2016) and Ghora-Nayak (2020) normalized at the innermost ring H_0 surrounding O_f, let C(n) = |AdmissibleConfig(n)| be the number of admissible n-cycle configurations. We prove and formalize in 2,650 lines of standalone Init-only Lean 4.36.0 (zero external imports, zero custom axioms, 8 main exported theorems): (1) Non-existence for n <= 2 (zero_not_pole, no_config_one, no_config_two: C(1) = C(2) = 0); (2) Complete Rigidity (rigidity): every admissible configuration is uniquely determined by its pole set P subseteq Z/nZ and nest partition Pi; (3) Explicit Bell-Type Upper Bound (upper_bound): for all n >= 3, C(n) <= sum_{m=1}^{floor((n-1)/2)} binom(n-2, 2m-1) B_{n-2m+1} <= 2^{n-3} B_{n-1}; (4) Explicit Super-Exponential Lower Bound (lower_bound): for all t >= 1 (h = 2t relevant poles) and n >= t(2t+1) = h(h+1)/2, C(n) >= t^{n - t(2t+1) - 1}; (5) Super-Exponential Growth Scale (super_exponential) and Period Unboundedness (sharp_min_period_and_unbounded): no exponential upper bound holds (1/2 <= liminf (log C(n))/(n log n) <= limsup (log C(n))/(n log n) <= 1), Ghora-Nayak's h(h+1)/2 lower bound is sharp for every even h >= 2, and purely combinatorial axioms impose no upper bound on period in terms of h. Small exact values C(1..7) = 0, 0, 1, 3, 10, 27, 84 are independently verified in verify_all.py.",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Resolves the Section 4.4 configuration-bound question and Section 5 Item 9 period-unboundedness question of arXiv:2512.24118v1 by proving complete rigidity, an explicit Bell-type upper bound 2^{n-3} B_{n-1}, and a super-exponential lower bound t^{n - t(2t+1) - 1} in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Proves complete rigidity, explicit Bell-type upper bound C(n) <= 2^{n-3} B_{n-1}, super-exponential lower bound C(n) >= t^{n - t(2t+1) - 1}, and combinatorial period unboundedness for n-cycle Herman ring configurations in arXiv:2512.24118v1.",
+    "why_it_matters": "Determines the super-exponential growth scale n^{Theta(n)} of admissible Herman ring configurations, refutes exponential upper bounds, and confirms sharpness of the Ghora-Nayak h(h+1)/2 period lower bound.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 2,650-line standalone Init-only Lean 4.36.0 formalization proving rigidity, parity-compressed RGS injection into Fin(2^{n-3} B_{n-1}), explicit super-exponential family mkConfig, and exact enumeration verification for n <= 7.",
+    "if_scaled": "This combinatorial rigidity and RGS-encoding framework could help determine the exact leading constant c in log C(n) / (n log n) and test analytic realizability of large-pole configurations via quasiconformal surgery.",
+    "limits": "Resolves the combinatorial configuration-bound question (Section 4.4) and Section 5 Item 9 of arXiv:2512.24118v1 (excluding the omitted-value conjecture / PR #2881); analytic realizability of every admissible configuration by an explicit meromorphic map remains separate."
+  },
+  "proof_file": "artifacts/sntnthb-herman-configs/HermanRingConfigs.lean",
+  "artifact_file": "artifacts/sntnthb-herman-configs/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2512.24118",
+    "https://github.com/sntntHb/herman-ring-configs-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30077",
+    "subproblem": "Resolution of Section 4.4 configuration-bound question and Section 5 Item 9 combinatorial sharpness / period unboundedness in arXiv:2512.24118v1 (excludes Chakraborty-Ghora-Nayak omitted-value conjecture / PR #2881)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "HermanRingConfigs.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "HermanRingConfigs.rigidity",
+        "HermanRingConfigs.upper_bound",
+        "HermanRingConfigs.lower_bound",
+        "HermanRingConfigs.sharp_min_period_and_unbounded",
+        "HermanRingConfigs.super_exponential"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-herman-configs/verify_all.py"
+  }
+}
