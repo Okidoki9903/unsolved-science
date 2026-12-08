@@ -1,0 +1,22 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30019",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "Three questions of Burns and Matveev, 'Open problems and questions about geodesics' (arXiv:1308.5417v3), are already answered: Conjecture 2.2.1 and Conjecture 2.2.2 (closed geodesics of Finsler 2-spheres) by Cristofaro-Gardiner, Hryniewicz, Hutchings and Liu (arXiv:2310.07636, Corollaries 1.4 and 1.8, both citing the survey), and Question 9.1.1 (closed geodesics on closed Lorentzian manifolds) negatively by Allout, Belkacem and Zeghib (GAFA 2024, arXiv:2307.16810, Theorem 1.2, which cites the survey).",
+ "spec_issue": {
+  "loophole": "The card treats arXiv:1308.5417v3 (Burns-Matveev, later Ergodic Theory Dynam. Systems 41 (2021)) as open, but three of its numbered questions have published answers that cite the survey by number. (1) Conjecture 2.2.1 (Long, Bangert): 'Every irreversible Finsler metric on S^2 has either exactly 2 or infinitely many distinct prime closed geodesics.' Settled YES by D. Cristofaro-Gardiner, U. Hryniewicz, M. Hutchings, H. Liu, 'Proof of Hofer-Wysocki-Zehnder's two or infinity conjecture', arXiv:2310.07636, Corollary 1.4 ('[5, Conjecture 2.2.1] Every Finsler metric on S^2 has either two or infinitely many prime closed geodesics'), which covers all Finsler metrics, reversible or not. (2) Conjecture 2.2.2 (Long): 'The existence of one hyperbolic prime closed geodesic on a Finsler S^2 implies the existence of infinitely many distinct prime closed geodesics.' Settled YES by the same paper, Corollary 1.8 ('A Finsler metric on S^2 with a closed geodesic that is not irrationally elliptic has infinitely many prime closed geodesics'), which the authors describe as slightly stronger than [5, Conjecture 2.2.2]; a hyperbolic closed geodesic is not irrationally elliptic. (3) Question 9.1.1: 'Does every closed Lorentzian manifold have at least one closed geodesic?', with closed geodesic defined in the survey as an embedding gamma: S^1 -> M with nabla_gamma' gamma' = 0. Answered NO by S. Allout, A. Belkacem, A. Zeghib, 'On closed geodesics in Lorentz manifolds', Geom. Funct. Anal. (2024), doi:10.1007/s00039-024-00675-w, arXiv:2307.16810, Theorem 1.2: SL(2,R) and Sol carry left-invariant Lorentz metrics such that every compact quotient has no closed geodesics (only weakly closed null ones, which the survey's definition excludes); the paper states that these examples answer Question 9.1.1 of the survey. No submission, PR or issue on this card records any of the three.",
+  "proposed_fix": "Record Conjectures 2.2.1 and 2.2.2 of arXiv:1308.5417v3 as proved (arXiv:2310.07636, Corollaries 1.4 and 1.8) and Question 9.1.1 as answered negatively (Allout-Belkacem-Zeghib, GAFA 2024, Theorem 1.2), so that submissions which only restate them are scored as known_reformalization; keep the card open for its other questions."
+ },
+ "references": [
+  "https://arxiv.org/abs/1308.5417v3",
+  "https://arxiv.org/abs/2310.07636",
+  "https://arxiv.org/abs/2307.16810",
+  "https://doi.org/10.1007/s00039-024-00675-w"
+ ]
+}
