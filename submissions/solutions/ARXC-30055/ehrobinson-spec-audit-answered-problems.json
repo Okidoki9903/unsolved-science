@@ -1,0 +1,23 @@
+{
+ "schema_version": "1.0",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "problem_id": "ARXC-30055",
+ "summary": "Three constituent questions of Belardo, Cioabă, Koolen and Wang (arXiv:1907.04349v1) that the card still lists as open were already answered: Problem 3.36 (no; Akbari, Cioabă, Goudarzi, Niaparast, Tajdini, arXiv:2011.06435), Problem 3.24 (yes; the signed K6 from a conference matrix, and the full degree-5 classification of Levit, Mohar and Tayfeh-Rezaie, arXiv:2609.08735) and Problem 3.33 (yes; Szöllősi and Östergård, arXiv:1703.02943, Theorem 4.8, orders 18 and 30).",
+ "spec_issue": {
+  "loophole": "ARXC-30055 is marked open, and nothing on the card says that three of the survey's open questions have published answers, so a new 'solution' to any of them would only restate known work. (1) Problem 3.36 (Haemers): if the Seidel matrix S of a graph of order n has rank n-1, is there a null vector of S with all entries in {+1,-1}? Answered NO by Akbari, Cioabă, Goudarzi, Niaparast and Tajdini, arXiv:2011.06435, which quotes the question as [4, Problem 3.36], citing this survey. Their Theorem 4.1 gives, for every k >= 2, a graph of order 4k+1 with rank S = n-1 whose primitive null vector has largest entry 5^(k-1); Theorem 4.3 shows the entries can be made larger than any N. (2) Problem 3.24: are there 5-regular graphs other than those from the doubling construction (two copies of a 4-regular McKee-Smyth graph plus a perfect matching) that attain equality in Theorem 3.23, i.e. that carry a signing with A^2 = 5I? YES. The survey's own remark after Theorem 3.23 already gives one: a symmetric conference matrix of order 6 exists, so the signed K6 has A^2 = 5I, and K6 (6 vertices) does not come from the doubling construction. Levit, Mohar and Tayfeh-Rezaie, arXiv:2609.08735, Theorem 1.1, classify every 5-regular orthogonal signed graph: four sporadic graphs, T_n box K2 (the doubling family), T_n^+ (n >= 5) and T*_{2n} (n >= 2), with the signed K6 as T_3^+. (3) Problem 3.33 (Greaves): is there a Seidel matrix of order at least 14 with exactly three distinct eigenvalues whose switching class contains no regular graph? YES, already in Szöllősi and Östergård, arXiv:1703.02943 (2017), Theorem 4.8 and the remark after it: +-(J_{2k+1} (x) (S6 - I6) + I_{6(2k+1)}) for k = 1, 2 (orders 18 and 30) has three distinct eigenvalues, and a computer check shows no regular graph in its switching class. Their abstract says this answers Greaves' Question B.",
+  "proposed_fix": "Record Problems 3.24, 3.33 and 3.36 of arXiv:1907.04349v1 as resolved in the literature, with the citations above (2609.08735 Thm 1.1 and the conference-matrix K6; 1703.02943 Thm 4.8; 2011.06435 Thms 4.1 and 4.3), so that a submission which only restates them is scored as known_reformalization. Keep the card open for the survey's remaining questions, and list the still-open constituents with exact statements."
+ },
+ "references": [
+  "https://arxiv.org/abs/1907.04349v1",
+  "https://arxiv.org/abs/2011.06435",
+  "https://arxiv.org/abs/2609.08735",
+  "https://arxiv.org/abs/1909.06817",
+  "https://arxiv.org/abs/1703.02943"
+ ]
+}
