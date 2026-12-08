@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21253",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Problem 2.4 (Section 2, source/main.tex lines 312-314) of F. Oertel, A Short Note on some open problems in the geometry of operator ideals (arXiv:0711.4132; Positivity 13 (2009), 299-306): whether the product ideal (L_1 o L_infty)^{**} o L_2 is normed. The answer is NO, via a general no-go theorem: for every maximal Banach ideal (A, A_norm) satisfying L_2 <= A* (with embedding constant C > 0), the product quasi-Banach ideal A o L_2 is not normable (fails local convexity already on (c_0, l_1)). For T_n = (1/n) id : l_infty^n -> l_1^n, any ideal 1-norm B satisfies B(T_n) <= 1 (scaledId_ideal_one_norm_le_one), whereas every factorization T_n = A B through L_2 and A satisfies A_norm(A) * L_2(B) >= sqrt(n) / C via reduction to a finite-dimensional Hilbert space, Khintchine sign-averaging (sum_normSq_le_of_sign_bound), trace duality against an explicit norm-1 dual test operator (dualTestOp_norm_le, trace_U_dualTestOp), Cauchy-Schwarz (cauchy_schwarz), and a root-free polynomial Holder (2,1) inequality (holder_2_1, factorization_lower_bound, no_equivalent_ideal_norm_for_L2_product). For A = (L_1 o L_infty)^{**}, Grothendieck's inequality yields C = K_G (trace_YXW_eq, grothendieck_trace_bound, grothendieck_L1_Linfty_L2_not_normable), with strict triangle inequality failure already at n = 4 over R and n = 3 over C (scaled_identity_fails_triangle_inequality), showing that the hypothesis class of Theorem 2.3 of arXiv:0711.4132 is empty. Problems 1.2, 1.5 (open PR #1846), 1.6, 2.8, and 2.9 are not claimed. Formalized in 1,556 lines of standalone Init-only Lean 4.36.0 (12 exported theorems, standard axioms only) plus portable Python verification.",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Proves that A o L_2 is non-normable for every maximal Banach ideal A with L_2 <= A* via Khintchine sign-averaging, trace duality, and a root-free Holder (2,1) bound, disproving Oertel Problem 2.4 (arXiv:0711.4132) in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Oertel Problem 2.4 (arXiv:0711.4132) by proving A o L_2 is not normable for any maximal Banach ideal A with L_2 <= A*, formalized in standalone Lean 4.",
+    "why_it_matters": "Resolves an open problem from Positivity (2009) and proves that the hypothesis class of Theorem 2.3 of arXiv:0711.4132 is empty, with explicit triangle-inequality failure at n = 4 (real) and n = 3 (complex).",
+    "honest_size": "wall",
+    "honest_size_reason": "A 1,556-line standalone Init-only Lean 4.36.0 formalization over arbitrary SqrtOrderedField of Khintchine sign-averaging, trace duality, Grothendieck trace identity, and root-free Holder (2,1) bounds across 12 audited theorems.",
+    "if_scaled": "The same scaled-identity factorization obstruction could be adapted to test normability of other quasi-Banach product ideals involving p-factorable or summing operator ideals.",
+    "limits": "Resolves Problem 2.4 (lines 312-314 of arXiv:0711.4132); the remaining five open problems (1.2, 1.5, 1.6, 2.8, 2.9) remain open and are not claimed."
+  },
+  "proof_file": "artifacts/sntnthb-l2-product/NonNormableL2Product.lean",
+  "artifact_file": "artifacts/sntnthb-l2-product/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/0711.4132",
+    "https://github.com/sntntHb/non-normable-l2-product-lean4"
+  ],
+  "payload": {
+    "problem_id": "FORM-21253",
+    "subproblem": "Problem 2.4 of F. Oertel (arXiv:0711.4132 lines 312-314): Is (L_1 o L_infty)^{**} o L_2 normed?",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "NonNormableL2Product.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "NonNormableL2Product.cauchy_schwarz",
+        "NonNormableL2Product.sum_normSq_le_of_sign_bound",
+        "NonNormableL2Product.dualTestOp_norm_le",
+        "NonNormableL2Product.trace_U_dualTestOp",
+        "NonNormableL2Product.holder_2_1",
+        "NonNormableL2Product.factorization_lower_bound",
+        "NonNormableL2Product.trace_YXW_eq",
+        "NonNormableL2Product.grothendieck_trace_bound",
+        "NonNormableL2Product.scaledId_ideal_one_norm_le_one",
+        "NonNormableL2Product.no_equivalent_ideal_norm_for_L2_product",
+        "NonNormableL2Product.scaled_identity_fails_triangle_inequality",
+        "NonNormableL2Product.grothendieck_L1_Linfty_L2_not_normable"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-l2-product/verify_all.py"
+  }
+}
