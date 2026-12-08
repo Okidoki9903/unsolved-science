@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30085",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Question 5.16 (quest:uniqueSi, Section 5.2, source/main.tex lines 1757-1759) of Laura Pertusi and Paolo Stellari, Categorical Torelli theorems: results and open problems (arXiv:2201.03899v2; Rend. Circ. Mat. Palermo (2), 2023): whether an admissible subcategory D of D^b(X) carrying Serre-invariant stability conditions with rk(N(D)) = 2 must have a unique tilde{GL}^+_2(R)-orbit of Serre-invariant stability conditions. The answer is NO over any algebraically closed field of arbitrary characteristic. Taking the smooth projective quadric surface X = P^1 x P^1 and the admissible subcategory D = <O(-1,0), O(0,-1)> = <O, O(1,1)>^perp in D^b(X), the Kunneth formula verifies that E_1 = O(-1,0) and E_2 = O(0,-1) are completely orthogonal exceptional objects (E1_exceptional, E2_exceptional, E1_E2_orthogonal, E2_E1_orthogonal), so D is equivalent to D^b(pt) + D^b(pt), N(D) = Z^2 has rank 2 with Euler form I_2 (euler_nondegenerate), and the Serre functor is S_D = id_D (serre_proj_E1_on_E1, serre_proj_E2_on_E2), making every numerical Bridgeland stability condition on D Serre-invariant (every_stab_is_serre_invariant). Using exact tilde{GL}^+_2(R)-orbit invariants, we establish both countably infinitely many open non-collinear orbits (sigmaOpen_support_property, open_family_pairwise_distinct_orbits) and continuum-many collinear wall orbits (tauCollinear_support_property, collinear_family_pairwise_distinct_orbits), yielding full orbit space Z + (Z x R_{>0}) and proving that an indecomposability hypothesis on D is strictly necessary. Formalized in 1,225 lines of standalone Init-only Lean 4.36.0 (16 audited theorems, standard axioms only) plus portable Python verification.",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Disproves Question 5.16 of Pertusi & Stellari (arXiv:2201.03899v2) via the rank-2 admissible subcategory <O(-1,0), O(0,-1)> in D^b(P^1 x P^1), proving countably infinite open and continuum collinear tilde{GL}^+_2(R)-orbits of Serre-invariant stability conditions in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Question 5.16 of Pertusi & Stellari (arXiv:2201.03899v2) via <O(-1,0), O(0,-1)> in D^b(P^1 x P^1), exhibiting uncountably many tilde{GL}^+_2(R)-orbits of Serre-invariant stability conditions in Lean 4.",
+    "why_it_matters": "Resolves an explicit open question from Pertusi & Stellari (2023) and demonstrates that an indecomposability hypothesis on D is strictly necessary for uniqueness of Serre-invariant stability orbits.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 1,225-line standalone Init-only Lean 4.36.0 formalization of P^1 x P^1 Kunneth cohomology, Serre projection, Bridgeland support property, and exact tilde{GL}^+_2(R)-orbit separation.",
+    "if_scaled": "The same orbit-invariant framework could help refine stability-orbit uniqueness conjectures by isolating exact indecomposability and fractional Calabi-Yau conditions needed for uniqueness.",
+    "limits": "Disproves Question 5.16 as stated (lines 1757-1759 of arXiv:2201.03899v2); the refined question restricted to indecomposable admissible subcategories remains open, and no other survey questions are claimed."
+  },
+  "proof_file": "artifacts/sntnthb-serre-orbits/SerreInvariantOrbitsCounterexample.lean",
+  "artifact_file": "artifacts/sntnthb-serre-orbits/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2201.03899v2",
+    "https://github.com/sntntHb/serre-invariant-orbits-counterexample-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30085",
+    "subproblem": "Question 5.16 of Pertusi & Stellari (arXiv:2201.03899v2 lines 1757-1759): Uniqueness of tilde{GL}^+_2(R)-orbit of Serre-invariant stability conditions for rank-2 admissible subcategories",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "SerreInvariantOrbitsCounterexample.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "SerreInvariantOrbitsCounterexample.E1_exceptional",
+        "SerreInvariantOrbitsCounterexample.E2_exceptional",
+        "SerreInvariantOrbitsCounterexample.E1_E2_orthogonal",
+        "SerreInvariantOrbitsCounterexample.E2_E1_orthogonal",
+        "SerreInvariantOrbitsCounterexample.serre_proj_E1_on_E1",
+        "SerreInvariantOrbitsCounterexample.serre_proj_E2_on_E2",
+        "SerreInvariantOrbitsCounterexample.euler_nondegenerate",
+        "SerreInvariantOrbitsCounterexample.support_property_noncollinear",
+        "SerreInvariantOrbitsCounterexample.support_property_collinear",
+        "SerreInvariantOrbitsCounterexample.every_stab_is_serre_invariant",
+        "SerreInvariantOrbitsCounterexample.sigmaOpen_support_property",
+        "SerreInvariantOrbitsCounterexample.open_family_pairwise_distinct_orbits",
+        "SerreInvariantOrbitsCounterexample.tauCollinear_support_property",
+        "SerreInvariantOrbitsCounterexample.collinear_family_pairwise_distinct_orbits",
+        "SerreInvariantOrbitsCounterexample.ratQ_infinitely_many_open_orbits",
+        "SerreInvariantOrbitsCounterexample.ratQ_open_all_serre_invariant"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-serre-orbits/verify_all.py"
+  }
+}
