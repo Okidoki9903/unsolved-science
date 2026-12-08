@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30189",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Negatively resolves Problem 2.5.1 (Antoine Julien's Complexity-Cohomology Problem) in Open Problems and Conjectures related to the Theory of Mathematical Quasicrystals (arXiv:1604.06280, Arnold Math. J. 2 (2016)) for every dimension d >= 2. Completely disjoint from Section 2.4 (canonical cut-and-project patch frequencies, open PR #3182). Problem 2.5.1 asks whether an aperiodic, repetitive d-dimensional FLC tiling with patch complexity p(n) = O(n^d) necessarily has finite-rank rational Cech cohomology rk(H*(Omega, Q)) < infinity (proved affirmatively for d = 1 by Julien 2010 Prop. 6.7, completely open for d >= 2). We construct an explicit 2D decorated unit-square FLC tiling T : Z^2 -> {0,1} x {0,1}, T(x, y) = (Y(y), T_0(x, y)), coupling a 1D hierarchical minimal subshift Y (superlinear complexity with infinitely many asymptotically orthogonal block-frequency classes) to a vertical-to-horizontal period-coupling lattice T_0(x, y) = 1_{a_{v_Q(y)} | x} (y != 0, 0 at y = 0) with slowly growing horizontal periods a_k = 2^k << R_k << Q_{k+1}. We prove: (1) total aperiodicity (hull_totally_aperiodic); (2) repetitivity (tiling_repetitive); (3) optimal quadratic complexity p_T(n) <= 8 n^2 for all n >= R_1 and p_T(n) = O(n^2) for all n >= 1 (quadratic_complexity_all); (4) infinite-rank rational cohomology dim_Q H^2(Omega_T, Q) = infinity via explicit locally constant indicators {h_j}_{j >= 2}, exact denominator clearing, 2D coboundary telescoping, and strict diagonal dominance (71/75 vs < 1/75) (cohomology_infinite_rank); (5) for all d >= 2, T x S^{d-2} (with any 1D Sturmian tiling S) has complexity O(n^d) and infinite-rank rational cohomology by Kunneth. Formalized in 4,194 lines of standalone Init-only Lean 4.36.0 (master theorem julien_problem_2_5_1_disproved, standard axioms only).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Disproves Antoine Julien's Complexity-Cohomology Problem 2.5.1 in arXiv:1604.06280 for all dimensions d >= 2 via a 2D period-coupled hierarchical tiling with p(n) = O(n^2) and dim_Q H^2(Omega_T, Q) = infinity, formalized in 4,194 lines of standalone Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Antoine Julien's Complexity-Cohomology Problem 2.5.1 (arXiv:1604.06280) for every dimension d >= 2 via an explicit aperiodic, repetitive tiling with complexity O(n^d) and infinite-rank rational Cech cohomology.",
+    "why_it_matters": "Establishes a sharp dimensional dichotomy between d = 1 (where linear complexity forces finite-rank cohomology by Julien 2010) and all d >= 2 (where optimal O(n^d) complexity allows infinite-rank H^2).",
+    "honest_size": "wall",
+    "honest_size_reason": "A 4,194-line standalone Init-only Lean 4.36.0 formalization proving total aperiodicity, repetitivity, quadratic complexity p_T(n) <= 8n^2, and infinite-rank H^2 via 2D coboundary telescoping and diagonal dominance.",
+    "if_scaled": "This vertical-to-horizontal period-coupling lattice mechanism could help construct further low-complexity aperiodic tilings with prescribed cohomology and ergodic-measure structures in d >= 2.",
+    "limits": "Resolves Problem 2.5.1 of arXiv:1604.06280 (excluding Section 2.4 / PR #3182); the d = 2 counterexample is fully formalized in Lean 4, and the d >= 3 extension follows directly by Kunneth with a 1D Sturmian tiling."
+  },
+  "proof_file": "artifacts/sntnthb-problem-2-5-1/JulienCounterexample.lean",
+  "artifact_file": "artifacts/sntnthb-problem-2-5-1/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1604.06280",
+    "https://github.com/sntntHb/julien-cohomology-counterexample-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30189",
+    "subproblem": "Negative resolution of Problem 2.5.1 (Antoine Julien's Complexity-Cohomology Problem) for all dimensions d >= 2 in arXiv:1604.06280 (excludes Section 2.4 / PR #3182)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "JulienCounterexample.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "JulienCounterexample.hull_totally_aperiodic",
+        "JulienCounterexample.tiling_repetitive",
+        "JulienCounterexample.quadratic_complexity_all",
+        "JulienCounterexample.cohomology_infinite_rank",
+        "JulienCounterexample.julien_problem_2_5_1_disproved"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-problem-2-5-1/verify_all.py"
+  }
+}
