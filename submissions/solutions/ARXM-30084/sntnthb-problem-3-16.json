@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30084",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Isaev's Open Problem 3.16 in A. V. Isaev, Associated forms: current progress and open problems (arXiv:1803.04005v1, J. Geom. Anal. 29 (2019)) for an infinite family of non-involution binary degrees: for n = 2, every degree d >= 6 with d = 0 (mod 3) and every degree d >= 8 with d = 2 (mod 6), the k-th iterate Phi^k of the binary associated form morphism is a well-defined rational map on C[z_1, z_2]_d for all k in N. Completely disjoint from Open Problems 5.1 and 5.5 (open PR #2883). Prior to this work, all-k well-definedness of Phi^k was known only for the two involutive cases (2, 4) and (3, 3) (and k = 1 in general). Under the mu_3 diagonal action (x, y) |-> (x, omega y), GL_2-equivariance alternates y-exponent residues 0 <-> 1 (mod 3) while degrees cycle 3K+3 -> 6K+2 -> 12K = 3(4K-1)+3, strictly forbidding odd-step boundary monomials u^{6K+2}, v^{6K+2} and forcing Phi^2 on symmetric mu_3-invariant Fermat deformations F_t = x^D + y^D + t sum_{s=1}^K A_s x^{D-3s} y^{3s} + O(t^2) to return to the Fermat form x^{12K} + y^{12K} + O(t) with O(t) coefficients governed by the reciprocal power-series recurrence X_0 = 1, X_m = -sum_{u=1}^m w_u X_{m-u}. We prove strict invariance of the cone C_K = {10 K^2 <= |w_1| <= 30 K^4, sum_{u=2}^{K-1} |w_u|(4/(3|w_1|))^{u-1} <= (1/4)|w_1|} under K |-> 4K - 1 for all K >= 2 (Part 1 <= 20/421, Part 2 <= 1/10, total 621/4210 < 1/4), containing the explicit 4-term perturbation A_1 = A_2 = A_{K-1} = A_K = 1, plus an even-step compressed recurrence closing d = 6 and d = 8 via K = 43. Formalized in 1,273 lines of standalone Init-only Lean 4.36.0 (15 main theorems, standard axioms only).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Resolves Isaev's Open Problem 3.16 for an infinite family of non-involution binary degrees (d = 0 mod 3, d >= 6 and d = 2 mod 6, d >= 8) via a mu_3-symmetric two-step Fermat return and strictly invariant reciprocal-series cone, formalized in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Proves that the k-th iterate Phi^k of the binary associated form morphism is a well-defined rational map for all k in N for every d >= 6 with d = 0 (mod 3) and every d >= 8 with d = 2 (mod 6), resolving Open Problem 3.16 of arXiv:1803.04005v1 for an infinite family.",
+    "why_it_matters": "Provides the first non-involution degrees where all iterates Phi^k are proved well-defined, overcoming exponential degree growth and rapidly growing codimension via an explicit mu_3-symmetric Fermat return mechanism.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 1,273-line standalone Init-only Lean 4.36.0 formalization of mod-3 periodicity, row cancellation, reciprocal-series dominance, and invariant cone closure (15 theorems) plus 5-suite Python verification.",
+    "if_scaled": "The same symmetry-enforced Fermat return and reciprocal-series cone method could be tested on higher-dimensional non-involution cases (such as n = 3, d = 4) and remaining binary residue classes.",
+    "limits": "Resolves Open Problem 3.16 for binary d = 0 (mod 3), d >= 6 and d = 2 (mod 6), d >= 8 (excluding Open Problems 5.1 and 5.5 / PR #2883); binary d = 1, 5 (mod 6), n >= 3 non-involution cases, and Conjecture 1.1 / Open Problem 3.10 remain open."
+  },
+  "proof_file": "artifacts/sntnthb-problem-3-16/AssociatedFormsIter.lean",
+  "artifact_file": "artifacts/sntnthb-problem-3-16/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1803.04005",
+    "https://github.com/sntntHb/associated-forms-iter-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30084",
+    "subproblem": "Infinite-family resolution of Open Problem 3.16 (n = 2, all d >= 6 with d = 0 mod 3 and all d >= 8 with d = 2 mod 6, for all k in N) in arXiv:1803.04005v1 (excludes Open Problems 5.1 & 5.5 / PR #2883)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "AssociatedFormsIter.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "AssociatedFormsIter.degIter_two_steps",
+        "AssociatedFormsIter.mu3_period2",
+        "AssociatedFormsIter.sylvester_row_diff_cancel",
+        "AssociatedFormsIter.dominance_step1",
+        "AssociatedFormsIter.part1_plus_part2_le_quarter",
+        "AssociatedFormsIter.part2_even_exp_ge43"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-problem-3-16/verify_all.py"
+  }
+}
