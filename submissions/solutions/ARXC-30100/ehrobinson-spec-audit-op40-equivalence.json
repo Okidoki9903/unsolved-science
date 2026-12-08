@@ -1,0 +1,19 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXC-30100",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "The second part of Open Problem 40 in Kfoury, 'String Rewriting Systems: Brief Introduction and Sample of Open Problems' (arXiv:2608.19397v2, the ARXC-30100 source), gives an 'equivalent' form that is not equivalent. It asks for a finite, confluent, length-reducing system 'with finitely many congruence classes'. Any such system presents only regular languages, so it contradicts the first part, which asks for a class strictly larger than the regular languages. The rule ab -> empty word shows the gap: its class of the empty word is the nonregular Dyck language.",
+ "spec_issue": {
+  "loophole": "ARXC-30100 keeps the abstract of arXiv:2608.19397v2 as one open target. Section 5.11 defines a language as Church-Rosser congruential 'if it can be described as a union of finitely many congruence classes of a finite, confluent, length-reducing SRS'. Open Problem 40, second bullet, then asks: 'Is there an algorithm to decide whether an arbitrary DCFL belongs to this subclass - or, equivalently, is it decidable whether an arbitrary DCFL can be presented by a finite, confluent, and length-reducing string-rewriting system with finitely many congruence classes?' The phrase 'with finitely many congruence classes' differs from the definition, and the two questions are not equivalent. If T = (Sigma, R) has finitely many congruence classes, then the quotient monoid Sigma*/<->*_T is finite. A language that is a union of classes is then the preimage of a subset of a finite monoid under a homomorphism, so it is regular. So the alternative clause can only describe regular languages, while the first bullet asks for a subclass of DCFL that 'strictly extends the class of all regular languages'. Witness: Sigma = {a, b}, R = {ab -> empty word}. R is finite and length-reducing. It is confluent because ab has no proper self-overlap. Its class of the empty word is the Dyck language D of balanced words with a as the opening bracket, which is deterministic context-free but not regular. The words a^i (i >= 0) are distinct irreducibles, so T has infinitely many congruence classes. D is therefore Church-Rosser congruential under the Section 5.11 definition, but it cannot be presented by any system with finitely many congruence classes. As printed, the second bullet could be 'answered' through its alternative clause alone, which is a question about regular languages only (every candidate must first pass the decidable regularity test for DCFLs, Stearns 1967), without touching the intended question. Merged PRs #1347 (Open Problem 42), #1436 (Open Problem 43) and #1335 (oriented adjacent swaps), and open PR #2781 (Open Problem 42, Lean), concern other problems. Open PR #4125 is a site-infrastructure change that matched the search. Issue #3586 lists only the Lean files of the merged solutions. None covers Open Problem 40.",
+  "proposed_fix": "Delete 'or, equivalently, ... with finitely many congruence classes' from the second bullet of Open Problem 40, or replace it with 'whose language is a union of finitely many congruence classes of a finite, confluent, length-reducing string-rewriting system', matching the Section 5.11 definition. Do not credit answers that rest on the finitely-many-classes reading."
+ },
+ "references": [
+  "https://arxiv.org/abs/2608.19397v2"
+ ]
+}
