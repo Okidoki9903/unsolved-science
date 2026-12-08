@@ -1,0 +1,23 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30154",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "Three questions that Frank's survey 'The Lieb-Thirring inequalities: Recent results and open problems' (arXiv:2007.09326v1, the ARXM-30154 source) calls open have since been settled in refereed journals. Bogli-Cuenin (Comm. Math. Phys. 2023) disprove the Laptev-Safronov conjecture in the whole range left open, and the same paper answers the Section 5.13 accumulation question for gamma > 1/2 in d >= 2. Filonov-Levitin-Polterovich-Sher (Invent. Math. 2023) prove Polya's conjecture for the Dirichlet disc, which Section 5.1 names as unknown.",
+ "spec_issue": {
+  "loophole": "ARXM-30154 keeps the abstract of arXiv:2007.09326v1 as one open target. (1) Section 5.13 says: 'The Laptev-Safronov conjecture [109] concerns the optimal range of Keller-type inequalities and is still open'. The conjecture ([109], Comm. Math. Phys. 292 (2009)) asserts that in d >= 2 every non-positive eigenvalue z of -Delta + V with complex V satisfies |z|^gamma <= D_{gamma,d} times the integral of |V|^{gamma+d/2}, for 0 < gamma <= d/2. Frank (Bull. Lond. Math. Soc. 2011) proved it for gamma <= 1/2. S. Bogli and J.-C. Cuenin, 'Counterexample to the Laptev-Safronov conjecture', Comm. Math. Phys. 398 (2023) 1349-1370, doi:10.1007/s00220-022-04546-z, arXiv:2109.06135, prove it false for every gamma in (1/2, d/2], that is, q = gamma + d/2 in ((d+1)/2, d]. The conjecture is therefore fully decided. (2) The next paragraph of Section 5.13 says [19] gives, for gamma > d/2, a bounded V in L^{gamma+d/2} with eigenvalues in the lower half-plane accumulating at every point of [0, infinity), and: 'Whether such V exist even for gamma > 1/2 in d >= 2 is open.' Bogli-Cuenin, Theorem 5 in arXiv v1, gives for d >= 2, q > (d+1)/2 and any epsilon > 0 a V in L^infinity intersect L^q, with both norms at most epsilon, whose non-real eigenvalues accumulate at every point of [0, infinity). They construct them in the upper half-plane and note that passing to the adjoint (V replaced by its complex conjugate) moves them to the lower half-plane. This answers the question positively for every gamma > 1/2. (3) Section 5.1 states Polya's conjecture for the Dirichlet Laplacian and says: 'it is still unknown whether the inequality holds with the semiclassical constant in the special case where Omega is a disc in d = 2.' N. Filonov, M. Levitin, I. Polterovich and D. A. Sher, 'Polya's conjecture for Euclidean balls', Invent. Math. 234 (2023) 129-169, doi:10.1007/s00222-023-01198-1, arXiv:2203.07696, prove the Dirichlet inequality for balls in every dimension d >= 2, the disc included. By the Aizenman-Lieb remark in the same section, this gives the semiclassical constant for all gamma >= 0 on the disc. As the record stands, any of these published results could be scored as a new 'solution' of ARXM-30154. Open PR #1711 (phase-shift-lab) is a generic audit of the abstract that does not name these items. Open PR #3698 (s66lem) concerns the Section 5.11 positive-density constants. Open PR #4163 (sntntHb) concerns fractional Lieb-Thirring bounds. None covers the three items above.",
+  "proposed_fix": "In the ARXM-30154 constituent index, mark the Laptev-Safronov conjecture as disproved (Bogli-Cuenin 2023, with Frank 2011 for gamma <= 1/2) and the Section 5.13 accumulation question as answered positively (same paper, Theorem 5 in arXiv v1, plus the adjoint for the lower half-plane), and exclude both from scoring. Mark the disc case of Polya's conjecture in Section 5.1 as proved (Filonov-Levitin-Polterovich-Sher 2023), while keeping Polya's conjecture for general domains open. Give the remaining questions their own records with exact statements."
+ },
+ "references": [
+  "https://arxiv.org/abs/2007.09326v1",
+  "https://arxiv.org/abs/2109.06135",
+  "https://doi.org/10.1007/s00220-022-04546-z",
+  "https://arxiv.org/abs/2203.07696",
+  "https://doi.org/10.1007/s00222-023-01198-1"
+ ]
+}
