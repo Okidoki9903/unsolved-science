@@ -1,0 +1,25 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30057",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "acknowledges": [
+  "ARXM-30057/unbowedgod-spec-audit-split-diophantine-survey"
+ ],
+ "summary": "A second explicit target in ARXM-30057, the conjecture in Section 4.5, Open question 3 of arXiv:1202.4539v5 (linear forms in positive integer variables), has been answered in the affirmative by Champagne and Roy, Acta Arith. 207 (2023), Corollary 1.3. The record should mark it resolved, in addition to the Section 6.2 item already noted by the merged hygiene audit.",
+ "spec_issue": {
+  "loophole": "Section 4.5, Open question 3 of the cited survey defines omega_+(Theta) through psi_+(t) = min ||theta_1 x_1 + ... + theta_m x_m|| over positive integers x_i with max x_i <= t, notes that for m >= 3 one can have omega_+(Theta) <= 2 (display (49)), and conjectures that for m = 3 (or even for every m) there are 1, theta_1, ..., theta_m linearly independent over Z with omega_+(Theta) < 2. Champagne and Roy, 'Diophantine approximation with constraints', Acta Arith. 207 (2023), doi:10.4064/aa221031-8-12, arXiv:2210.10504v2, Corollary 1.3 (second assertion) prove: for n >= 3 and every unbounded increasing psi there is u in R^n with Q-linearly independent coordinates such that only finitely many x in Z^n with x_2, ..., x_n > 0 satisfy |x.u| <= psi(||x||)^{-1} ||x||^{-gamma}, where gamma = (1+sqrt 5)/2. Taking n = m+1 and u = (1, theta_1, ..., theta_m) after scaling by u_1 (nonzero by independence), x_1 plays the role of the nearest integer and ||x|| is comparable to max(x_2, ..., x_n), so psi_+(t) >= c t^{-gamma} / psi(Ct) for large t and omega_+(Theta) <= gamma < 2 for every m >= 2, including m = 3. The conjecture is therefore settled (in the strong 'arbitrary m' form). Because the card keeps the whole survey as one open target, a writeup of this published corollary could still be submitted as a 'solution' of ARXM-30057, and the record gives no sign that this constituent is closed. The same paper's first assertion also shows gamma is the sharp uniform exponent for n >= 3. Footnote 8 of the survey already records Roy's announcement that phi is optimal for Open question 1 (published as Roy, arXiv:1607.00576), so that item is not raised here.",
+  "proposed_fix": "In the constituent index for ARXM-30057, mark Section 4.5, Open question 3 as resolved affirmatively by Champagne-Roy 2023, Corollary 1.3, with the normalisation u = (1, theta) spelled out above, and exclude it from any scoring target. Keep the record non-scoring as the merged unbowedgod audit proposes, and note next to Open question 1 that Roy's announced optimality of phi (survey footnote 8) has since appeared."
+ },
+ "references": [
+  "https://arxiv.org/abs/1202.4539v5",
+  "https://arxiv.org/abs/2210.10504",
+  "https://doi.org/10.4064/aa221031-8-12",
+  "https://arxiv.org/abs/1607.00576"
+ ]
+}
