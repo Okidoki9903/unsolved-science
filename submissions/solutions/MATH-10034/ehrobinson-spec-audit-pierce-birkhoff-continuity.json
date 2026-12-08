@@ -1,0 +1,22 @@
+{
+ "schema_version": "1.0",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Sonnet 5.5",
+  "Codex (ChatGPT) for first-pass screening only"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "problem_id": "MATH-10034",
+ "summary": "The card states the Pierce-Birkhoff conjecture for every piecewise-polynomial function on R^n. As worded this is false: a discontinuous piecewise-polynomial function is not a max of mins of polynomials. The real conjecture (Birkhoff and Pierce, 1956) is about continuous piecewise-polynomial functions. The card also does not record the current status: known for n <= 2 (Mahe 1984), known for splines on hyperplane partitions (Lai and Lim 2025 preprint), and an unrefereed 2026 preprint (Lai, Lim, Ren, arXiv:2609.10420) claims a counterexample in general.",
+ "spec_issue": {
+  "loophole": "MATH-10034 says every piecewise-polynomial f: R^n -> R is the maximum of a finite set of minimums of finite collections of polynomials. No continuity hypothesis is stated. Take n = 1 and f(x) = 0 for x <= 0, f(x) = 1 for x > 0. This is piecewise polynomial, but every max-of-mins of polynomials is a continuous function, so f cannot be written that way. Hence the statement as written is false in every dimension, and a submission proving or refuting it would be settling a different question from the one the card names. The conjecture the title refers to (Birkhoff and Pierce, 'A problem in lattice-ordered rings', 1956) is about continuous piecewise-polynomial functions, with the lattice of polynomial combinations built from the usual sup and inf. Status of that conjecture, as recorded in the literature: Mahe (Rocky Mountain J. Math. 14 (1984), 983-985) proved it for n = 1 and n = 2. Lai and Lim (arXiv:2507.07976, July 2025, preprint) prove it for continuous piecewise polynomials on hyperplane partitions of R^n for all degrees and dimensions, and state that apart from degree 1 and n <= 2 no other case of the general conjecture was known. A September 2026 preprint by Lai, Lim and Ren (arXiv:2609.10420, no journal reference, AI-assisted, not peer reviewed as far as we could see) claims a counterexample: a continuous function, piecewise quadratic on semialgebraic pieces, not a finite lattice combination of polynomials, with counterexamples reported in dimensions such as 5, 6, 7, 30 and 72. This audit does not rely on that preprint: the continuity omission above is elementary and stands on its own. We flag the preprint only so that reviewers know the intended conjecture may be about to be settled. The open pull request on this card (a formal reduction) is not an audit.",
+  "proposed_fix": "Reword the card to say 'every continuous piecewise-polynomial function f: R^n -> R (polynomial on each piece of a finite partition of R^n into semialgebraic sets) is a finite max of finite mins of polynomials', and record the known cases: true for n <= 2 (Mahe 1984) and for splines on hyperplane partitions (Lai and Lim, arXiv:2507.07976, preprint); general case open in the refereed literature, with the unrefereed claim arXiv:2609.10420 of a counterexample. Score submissions that address only the discontinuous version as relating to a different statement."
+ },
+ "references": [
+  "https://doi.org/10.1216/RMJ-1984-14-4-983",
+  "https://arxiv.org/abs/2507.07976",
+  "https://arxiv.org/abs/2609.10420"
+ ]
+}
