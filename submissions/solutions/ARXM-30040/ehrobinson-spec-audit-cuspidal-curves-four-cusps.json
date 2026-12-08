@@ -1,0 +1,21 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30040",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "Sakai's Problem 2 in 'Open problems on open algebraic varieties (Montreal 1994 problems)' (arXiv:alg-geom/9506006v1, the ARXM-30040 source) asks for the maximal number of cusps of a rational cuspidal plane curve. It is answered by Koras and Palka (J. Math. Pures Appl. 158 (2022) 144-182): the maximum is four, attained only by one quintic up to projective equivalence.",
+ "spec_issue": {
+  "loophole": "ARXM-30040 keeps the abstract of arXiv:alg-geom/9506006v1 as one open target with an exact verifier. In the section contributed by Fumio Sakai, Problem 2 reads: 'Find the maximal number of cusps among all the rational cuspidal plane curves.' A complex rational cuspidal plane curve is exactly a complex planar curve homeomorphic to the projective line, since cusps are unibranch singularities. Koras and Palka, 'Complex planar curves homeomorphic to a line have at most four singular points', J. Math. Pures Appl. 158 (2022) 144-182, doi:10.1016/j.matpur.2021.11.003, arXiv:1905.11376, prove that 'a complex planar curve homeomorphic to the projective line has at most four singular points. If it has exactly four then it has degree five and is unique up to a projective equivalence.' A rational cuspidal quintic with four cusps was already known, so the maximum is exactly four, which answers Problem 2 over C. The record does not show this, so a writeup of the published theorem could be scored as a 'solution' of ARXM-30040. Existing work on the card covers other matters: the generic audits #1720 and #3496 say no problem is pinned (#3496 mentions characteristic-p Zariski cancellation in passing), and open PR #3196 concerns Zaidenberg's Question 2.2.",
+  "proposed_fix": "In the ARXM-30040 constituent index, mark Sakai's Problem 2 as resolved over C (Koras-Palka, JMPA 158 (2022): at most four cusps, with equality only for one quintic up to projective equivalence) and exclude it from scoring. Keep Sakai's Problem 1 (classification of rational and elliptic cuspidal plane curves) and the other contributors' problems as separate records with exact statements, and state the base field (C) explicitly."
+ },
+ "references": [
+  "https://arxiv.org/abs/alg-geom/9506006v1",
+  "https://arxiv.org/abs/1905.11376",
+  "https://doi.org/10.1016/j.matpur.2021.11.003"
+ ]
+}
