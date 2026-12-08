@@ -411,6 +411,19 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
                 self.assertEqual(r_pains.verdict, "FAIL")
                 self.assertEqual(r_pains.details.get("reason_code"), "PAINS_ALERT")
 
+    def test_chem_materials_rejects_invalid_coordinate_rows(self) -> None:
+        plugin = resolve_plugin("CHEM-0001")
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "coordinates.json"
+            for invalid_row in (None, [1, 2], [1, "invalid", 3], [10**400, 0, 0]):
+                with self.subTest(row=invalid_row):
+                    coordinates = [[0, 0, 0], invalid_row, [0, 2, 0]]
+                    path.write_text(json.dumps({"coordinates": coordinates}), encoding="utf-8")
+                    result = plugin.verify("CHEM-0001", path)
+                    self.assertEqual(result.verdict, "FAIL")
+                    self.assertFalse(result.can_mark_solved)
+                    self.assertEqual(result.logs, ["Invalid 3D coordinate at atom 1."])
+
     def test_chem_materials_lennard_jones_exact(self) -> None:
         import os
         from unittest import mock
