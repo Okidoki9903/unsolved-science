@@ -1,0 +1,24 @@
+{
+ "schema_version": "1.0",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "problem_id": "ARXC-30042",
+ "acknowledges": [
+  "ARXC-30042/jakeybakeypants-spec-audit-creative-telescoping"
+ ],
+ "summary": "In Chen and Kauers' 'Some Open Problems related to Creative Telescoping' (arXiv:1609.03768v1), Problem 2 asks for a reduction-based creative telescoping algorithm for (Fuchsian) D-finite functions. It was solved two months later by Chen, van Hoeij, Kauers and Koutschan ('Reduction-Based Creative Telescoping for Fuchsian D-finite Functions', arXiv:1611.07421, J. Symb. Comput. 2018), and for general D-finite functions by Bostan, Chyzak, Lairez and Salvy (arXiv:1805.03445, ISSAC 2018). Problem 16 (the inverse problem), as printed, has a trivial solution: f(n,k) = 1 has every operator P as a telescoper.",
+ "spec_issue": {
+  "loophole": "ARXC-30042 bundles the 18 problems of arXiv:1609.03768v1 under one open card. The merged audit (jakeybakeypants) addresses classification and minimality-certificate loopholes. Open PRs #2640 and #2111 address Problems 12 and 17. Two further issues remain. (1) Problem 2: 'Develop a reduction based creative telescoping algorithm which for a given (Fuchsian) D-finite function f(x,y) computes, if possible, rational functions c_0,...,c_r in C(x), not all zero, such that there exists an operator Q in C(x,y)[D_x,D_y] with (c_0 + c_1 D_x + ... + c_r D_x^r) f = D_y Q f.' The survey motivates it by the lack of a Chevalley-type theorem beyond algebraic functions. Chen, van Hoeij, Kauers and Koutschan, 'Reduction-Based Creative Telescoping for Fuchsian D-finite Functions', arXiv:1611.07421 (Nov 2016; J. Symbolic Comput. 85 (2018)), 'adapt Trager's Hermite reduction for algebraic functions to fuchsian D-finite functions and develop a reduction-based creative telescoping algorithm for this class of functions'. That is exactly the parenthesised case. Bostan, Chyzak, Lairez and Salvy, 'Generalized Hermite Reduction, Creative Telescoping and Definite Integration of D-Finite Functions', arXiv:1805.03445 (ISSAC 2018), extend reduction-based creative telescoping to arbitrary D-finite functions. A new 'solution' of Problem 2 would restate these. (2) Problem 16: 'Design an algorithm which takes as input a nonzero recurrence operator P in Q[n][S_n] and finds, if at all possible, a bivariate hypergeometric term f(n,k) which has P as a telescoper.' As printed, this is solved for every P by f(n,k) = 1. Write P = sum_i p_i(n) S_n^i and c(n) = sum_i p_i(n). Then P f = c(n) = g(n,k+1) - g(n,k) with hypergeometric certificate g(n,k) = k c(n). So P is a telescoper of f, and the 'algorithm' is a constant output. The intended problem needs an extra condition, for example that P be the minimal telescoper of f, or that f not be k-summable. Without one, a submission can 'solve' Problem 16 trivially.",
+  "proposed_fix": "Record Problem 2 as solved: Chen-van Hoeij-Kauers-Koutschan, arXiv:1611.07421, for the Fuchsian case stated; Bostan-Chyzak-Lairez-Salvy, arXiv:1805.03445, for general D-finite functions. Restate Problem 16 with the intended non-degeneracy: find f such that P is the minimal telescoper of f (or such that f is not k-summable), or decide that none exists. Reject the constant-term construction as a solution."
+ },
+ "references": [
+  "https://arxiv.org/abs/1609.03768v1",
+  "https://arxiv.org/abs/1611.07421",
+  "https://arxiv.org/abs/1805.03445"
+ ]
+}
