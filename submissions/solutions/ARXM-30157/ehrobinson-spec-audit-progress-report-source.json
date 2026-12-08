@@ -1,0 +1,21 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30157",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "ARXM-30157 is open on a four-page progress report (arXiv:math/9801061v3) that states no problem of its own and reports nine of the twenty matching-enumeration problems it tracks (Problems 1, 2, 3, 4, 8, 9, 10, 15, 16) as already solved. The record should not be a single open scoring target.",
+ "spec_issue": {
+  "loophole": "The catalog statement for ARXM-30157 is the abstract of Propp's 'Twenty Open Problems in Enumeration of Matchings: Progress Report' (arXiv:math/9801061v3, dated 2 Sept 1998), which says only that it summarises progress on the problems of math.CO/9801060 and has been superseded by math.CO/9904150. The cited document contains no problem statements at all, only status notes. Those notes report as solved: Problem 1 (Ciucu-Krattenthaler, 'The number of centered lozenge tilings of a symmetric hexagon', J. Combin. Theory Ser. A; independently Helfgott-Gessel), Problem 2 (Krattenthaler-Okada, Adv. Appl. Math. 21 (1998); Gessel), Problem 3 (Eisenkolbl, arXiv:math/9712261), Problem 4 (first part Eisenkolbl; second part Fulmek-Krattenthaler, Ann. Combin. 2 (1998) 19-40 and part II), Problem 8 (Helfgott), Problem 9 ('already solved when I posed the problem', Ciucu, Theorem 4.1 of 'Enumeration of perfect matchings in graphs with reflective symmetry'), Problem 10 (Helfgott-Gessel, Krattenthaler, Kuo, independently), and Problems 15 and 16 (Wieland). Problems 6, 14, 18 and 19 get only partial progress or responses. Because the record has one open status and an exact_numeric_verifier over the whole document, a writeup of any of these nine published results could be offered as a 'solution' of ARXM-30157, and the record gives no way to tell which of the twenty problems remain open. The only accepted submission so far (PR #397) concerns Problem 17, which the report does not list as solved. The legacy alias 'math.CO/9904150' in the statement is already handled by open infra PR #4128 and is not raised here.",
+  "proposed_fix": "Mark ARXM-30157 non-scoring as a status report rather than a problem, and point it to the superseding source arXiv:math/9904150 (Propp, 'Enumeration of matchings: problems and progress'), where the problems are stated in full. If constituents are indexed, mark Problems 1, 2, 3, 4, 8, 9, 10, 15 and 16 resolved with the attributions above, mark 6, 14, 18 and 19 as partial progress, and give any remaining problem its own record carrying its exact statement from math/9904150."
+ },
+ "references": [
+  "https://arxiv.org/abs/math/9801061v3",
+  "https://arxiv.org/abs/math/9904150",
+  "https://arxiv.org/abs/math/9712261"
+ ]
+}
