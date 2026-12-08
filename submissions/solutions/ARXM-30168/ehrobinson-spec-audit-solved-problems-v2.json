@@ -1,0 +1,22 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30168",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "The cited version of the ARXM-30168 source, Jelisiejew's 'Open problems in deformations of Artinian algebras, Hilbert schemes and around' (arXiv:2307.08777v2, July 2026), was revised specifically 'to mark the problems which were solved'. It labels seven problems '(Solved)': VIII, XI, XX, XXIV, XXV, XXVI and XXX. Two are answered No in refereed journals: XXV, the parity conjecture (Algebraic Geometry 2025), and XXVI, the Behrend function (Geometry & Topology 2025). The card still keeps the whole list as one open target.",
+ "spec_issue": {
+  "loophole": "ARXM-30168 keeps the abstract of arXiv:2307.08777v2 as one open target with an exact verifier. The v2 abstract says the revision's aim 'is to mark the problems which were solved', and the body labels seven problems '(Solved)'. Two are answered in the negative by refereed papers. (1) Problem XXV: 'Is it true that for every point [Gamma] in Hilb^d(A^3) the parity of d and of the dimension of the tangent space at [Gamma] is the same?' The survey states that 'a negative answer to the question in Problem XXV was given by Giovenzana-Giovenzana-Graffeo-Lella [53]', with a degree-12 example: 'A counterexample to the parity conjecture', Algebr. Geom. 12(2) (2025) 173-188, doi:10.14231/AG-2025-005, arXiv:2305.18191. (2) Problem XXVI: 'Is the Behrend function equal to (-1)^d for every point of Hilb^d(A^3)?' The survey says it 'was answered in the negative in [86]', which is Jelisiejew-Kool-Schmiermann, 'Behrend's function is not constant on Hilb^n(A^3)', Geom. Topol. 29 (2025) 4469-4476, arXiv:2311.05408 (proved for n >= 24). The other five '(Solved)' labels rest on preprints cited by the survey: VIII for d <= 10 [51]; XI, existence, by Wu, arXiv:2607.01683; XX, a non-rational component, by Farkas-Pandharipande-Sammartano, arXiv:2405.11997; XXIV in three variables by Mackenzie-Rezaee, arXiv:2508.21717; XXX by Berczi-Svendsen, arXiv:2306.11521. This audit reports those five only as marked by the source and does not independently rely on them. The text under XXIV is also internally inconsistent: it is labelled solved and introduced as 'solved in three variables in [103]', yet two paragraphs later says 'The triangular case of the original conjecture still stands'. As the record stands, a writeup of any of these answered problems could be scored as a 'solution' of ARXM-30168. Existing work on the card (#1712, a generic audit saying no problem is pinned; #2631 and #3250 on Problem XXXV; #4188 on Problem XIX; issue #4196) does not cover these labels.",
+  "proposed_fix": "In the ARXM-30168 constituent index, mark Problems XXV and XXVI as answered No (Giovenzana-Giovenzana-Graffeo-Lella, Algebr. Geom. 2025; Jelisiejew-Kool-Schmiermann, Geom. Topol. 2025) and exclude them from scoring. Mark VIII, XI, XX, XXIV and XXX as 'reported solved by the source (preprint)' and hold them out of scoring until those results are refereed. For XXIV, record that the triangular Briancon-Iarrobino case is the part the survey still calls open. Keep the open weaker question after XXV (whether parities agree on an open dense subset) as its own record if it is to be scored."
+ },
+ "references": [
+  "https://arxiv.org/abs/2307.08777v2",
+  "https://arxiv.org/abs/2305.18191",
+  "https://doi.org/10.14231/AG-2025-005",
+  "https://arxiv.org/abs/2311.05408"
+ ]
+}
