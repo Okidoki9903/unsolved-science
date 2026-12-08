@@ -1,0 +1,22 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30069",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "The cited 'Report from the Open Problems Session at OPSFA13' (arXiv:1607.06196v2, SIGMA 12 (2016) 071, the ARXM-30069 source) itself records that its Section 1 problem (a sum-of-squares form of Schur's quartic) is solved, printing the answer, and that the Section 2 finite-sigma Blumenthal-Nevai question was settled by Swiderski (Constr. Approx. 2016). Conjecture 6.1 is false as printed for n = 0, because a quantifier is misplaced.",
+ "spec_issue": {
+  "loophole": "ARXM-30069 keeps the abstract of arXiv:1607.06196v2 as one open target with an exact verifier. (1) Section 1 (Askey) asks for an explicit representation of S = x^2(x-y)(x-z) + y^2(y-x)(y-z) + z^2(z-x)(z-y), nonnegative on R^3, as a sum of squares (Hilbert's exceptional case k = 3, j = 4). The report says 'This problem has been solved in the mean time. The answer is' S = (1/4)[(2x^2 - y^2 - z^2 + 2yz - xz - xy)^2 + 3(y^2 - z^2 + xz - xy)^2], credited to James Wan and to Kaltofen-Yang's software. I verified this polynomial identity symbolically. (2) Section 2 (Chihara) asks, for the one-quarter class with finite sigma, to show the essential spectrum is [sigma, infinity), with extra conditions allowed. The report states that 'Grzegorz Swiderski [36] has proven that, with a slight additional condition (a certain monotonicity condition), in fact [sigma, infinity) is indeed the essential spectrum, thus settling this open problem': Swiderski, 'Spectral properties of unbounded Jacobi matrices with almost monotonic weights', Constr. Approx. 44 (2016) 141-157, doi:10.1007/s00365-015-9308-0, arXiv:1501.03420. (3) Conjecture 6.1 (Beatson-zu Castell-Xu) is printed as 'Let delta > 0, lambda > 0 and n in N_0 ... Then F_n^{lambda,delta}(t) > 0 for all t in (0, pi] if and only if delta >= lambda + 1', with n fixed before the equivalence. For n = 0, C_0^lambda = 1, so F_0(t) is the integral of (t - theta)^delta (sin theta)^(2 lambda) over (0, t), which is positive for every delta, lambda > 0 (numerically, delta = 1/2 and lambda = 1 give F_0(pi) of about 1.93), so the 'only if' direction fails as printed. The intended statement quantifies over all n: [F_n > 0 on (0, pi] for every n] if and only if delta >= lambda + 1. F is also defined only for t < pi but asserted at t = pi. As the record stands, the printed Section 1 answer or Swiderski's theorem could be scored as a 'solution', and a trivial n = 0 computation would 'disprove' Conjecture 6.1 as printed. Existing work on the card is merged PR #661 (an explicit example for the Section 2 full-line question) and open PR #3129 (Section 7 zeros), and neither covers these items.",
+  "proposed_fix": "In the ARXM-30069 constituent index, mark Section 1 as solved in the source (with the printed sum of squares) and Section 2's finite-sigma question as settled by Swiderski (Constr. Approx. 44 (2016)) under the monotonicity condition, and exclude both from scoring. Restate Conjecture 6.1 with the quantifier over all n inside the equivalence and with F defined on (0, pi], before it is used as a target. Give the remaining sections their own records with exact statements."
+ },
+ "references": [
+  "https://arxiv.org/abs/1607.06196v2",
+  "https://doi.org/10.3842/SIGMA.2016.071",
+  "https://arxiv.org/abs/1501.03420",
+  "https://doi.org/10.1007/s00365-015-9308-0"
+ ]
+}
