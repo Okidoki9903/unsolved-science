@@ -1,0 +1,180 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "BIO-0005",
+ "title": "PCase-2: L45R/Y82R second-generation de novo carbonate hydrolase with a positive oxyanion pocket",
+ "entrypoint": {
+  "script": "run_design.py",
+  "command": "python run_design.py",
+  "expected_runtime_minutes": 0.5
+ },
+ "environment": {
+  "python": "3.12",
+  "requirements": "requirements.txt",
+  "hardware": "CPU (8 cores)"
+ },
+ "random_seed": 20261208,
+ "deterministic_notes": "Backbone build is analytic; rotamer packing and mutant construction are fixed by the deposited rotamers; OpenMM minimisation is deterministic from the deposited coordinates; run_design.py re-derives every quoted metric from design.pdb and pose.json.",
+ "datasets": [
+  {
+   "name": "RCSB PDB 1CRN (rotamer-library template)",
+   "url": "https://files.rcsb.org/download/1CRN.pdb",
+   "sha256": "42199a30a0701864a2a5cc76cd7f35cc544cd0e65fbcf63e03c166543249b811",
+   "version": "current 2026-12-07",
+   "license": "PDB open access / CC0-1.0"
+  },
+  {
+   "name": "RCSB PDB 1UBQ (rotamer-library template)",
+   "url": "https://files.rcsb.org/download/1UBQ.pdb",
+   "sha256": "d4a6812d8951cf6594e6a0763f089e35f5a80b62acb3c117b2c5565228a7b161",
+   "version": "current 2026-12-07",
+   "license": "PDB open access / CC0-1.0"
+  },
+  {
+   "name": "RCSB PDB 1L2Y (rotamer-library template)",
+   "url": "https://files.rcsb.org/download/1L2Y.pdb",
+   "sha256": "5d1bbb545a312dfff1ae1e64b6d8addecb2f561ddc4011aeb5bee9d1dfcd4438",
+   "version": "current 2026-12-07",
+   "license": "PDB open access / CC0-1.0"
+  },
+  {
+   "name": "RCSB PDB 1TIM (rotamer-library template)",
+   "url": "https://files.rcsb.org/download/1TIM.pdb",
+   "sha256": "79b35b419696a1e368aad2121ae2712e46444b5978de1e86bdc286f482222cdc",
+   "version": "current 2026-12-07",
+   "license": "PDB open access / CC0-1.0"
+  },
+  {
+   "name": "RCSB PDB 1MBO (rotamer-library template)",
+   "url": "https://files.rcsb.org/download/1MBO.pdb",
+   "sha256": "d7e07c844714def8303adb88ae4ca90d65950bf5b12aacc9dc4de2e3cee6a70c",
+   "version": "current 2026-12-07",
+   "license": "PDB open access / CC0-1.0"
+  },
+  {
+   "name": "RCSB PDB 1AKE (rotamer-library template)",
+   "url": "https://files.rcsb.org/download/1AKE.pdb",
+   "sha256": "651e952f55f1317f50f4e82b7f0e99053397032cd8da5b2896f79d0af9f619a9",
+   "version": "current 2026-12-07",
+   "license": "PDB open access / CC0-1.0"
+  }
+ ],
+ "files": [
+  {
+   "path": "assay_protocol.md",
+   "sha256": "7bd8137b9ccfb6f2510d1583bc22410dbd4e9289880659c341715b33bbe393c2"
+  },
+  {
+   "path": "build_backbone.py",
+   "sha256": "6654bc34f187338e86d90bb28e7354034e0e713e7881f114b242f4d02e567bd0"
+  },
+  {
+   "path": "design.fasta",
+   "sha256": "a5018485caa6c2ac737459c8a23fd8335b8403a98417412cea2ec9a3bee98778"
+  },
+  {
+   "path": "design.pdb",
+   "sha256": "19177cbf5c6fda584c479d64c992a62b655f6fde7d7f3452766651c105b2786c"
+  },
+  {
+   "path": "design.py",
+   "sha256": "27a8d2798c84f185dc78642acd093bd974f7c5d588ea057fae3fad3cc715d887"
+  },
+  {
+   "path": "dmc.mol",
+   "sha256": "cbe414f172560c1e5c032ad4a551ec5eaa0b867e4ba6a6ce27814e4f6ec2c3db"
+  },
+  {
+   "path": "dock3.py",
+   "sha256": "9d947c6ef59d2f45d5adb66d6c0a6a147257c8ec914cb43686e112de607399f9"
+  },
+  {
+   "path": "mutate.py",
+   "sha256": "2a0d466b0220b4d07bd0f81af912385f34f3d59f3175a877cc754b29ef08026e"
+  },
+  {
+   "path": "pose.json",
+   "sha256": "9b48a6e6ed8774e43b7fbec95bda699e4073eb4b66e93905cb3ac2deb4c7302f"
+  },
+  {
+   "path": "relax.py",
+   "sha256": "de1e9b28eacdce6835cff6acc4a859c1b75e397625a3dcbc110d82857ac775f5"
+  },
+  {
+   "path": "requirements.txt",
+   "sha256": "de781ae301bc23bce05c6cab11e55713e28e93fbd69b857467bbdfc11df32944"
+  },
+  {
+   "path": "results.json",
+   "sha256": "a5abc52a14de9a19533ff4036b98c2d0558865f92261c0a161d737a2af68c935"
+  },
+  {
+   "path": "rotalib.py",
+   "sha256": "7e113cabd4308940bd73cf8629a239d3611cc9b70ca5ad64e73c2a33d054848b"
+  },
+  {
+   "path": "run_design.py",
+   "sha256": "30a1256602be8768fcdef874f186ea3d07921be00956ec7882853f293d60e88e"
+  }
+ ],
+ "claimed_results": [
+  {
+   "metric": "n_residues",
+   "value": 125,
+   "output_file": "design.pdb"
+  },
+  {
+   "metric": "Ser49_OG_to_His75_NE2_A",
+   "value": 2.81,
+   "tolerance": 0.05,
+   "output_file": "design.pdb"
+  },
+  {
+   "metric": "His75_ND1_to_Asp79_OD2_A",
+   "value": 2.726,
+   "tolerance": 0.05,
+   "output_file": "design.pdb"
+  },
+  {
+   "metric": "radius_of_gyration_A",
+   "value": 15.92,
+   "tolerance": 0.1,
+   "output_file": "design.pdb"
+  },
+  {
+   "metric": "helical_i_to_i4_hbonds",
+   "value": 73,
+   "tolerance": 3,
+   "output_file": "design.pdb"
+  },
+  {
+   "metric": "OG_to_carbonyl_C_A",
+   "value": 3.0,
+   "tolerance": 0.05,
+   "output_file": "pose.json"
+  },
+  {
+   "metric": "O_C_OG_angle_deg",
+   "value": 108.2,
+   "tolerance": 0.5,
+   "output_file": "pose.json"
+  },
+  {
+   "metric": "Arg45_NH2_to_carbonyl_O_A",
+   "value": 2.21,
+   "tolerance": 0.05,
+   "output_file": "design.pdb"
+  },
+  {
+   "metric": "Arg82_NH2_to_carbonyl_O_A",
+   "value": 2.67,
+   "tolerance": 0.05,
+   "output_file": "design.pdb"
+  },
+  {
+   "metric": "phi_oxyanion_kcal_per_mol_per_e_eps4",
+   "value": 10.1,
+   "tolerance": 0.5,
+   "output_file": "results.json"
+  }
+ ]
+}

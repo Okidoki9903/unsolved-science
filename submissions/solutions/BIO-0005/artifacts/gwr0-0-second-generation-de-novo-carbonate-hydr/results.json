@@ -1,0 +1,42 @@
+{
+ "design": "PCase-2",
+ "problem_id": "BIO-0005",
+ "parent": "PCase-1 (L45R/Y82R second generation)",
+ "structure": {
+  "n_residues": 125,
+  "atoms_with_H": 1944,
+  "radius_of_gyration_A": 15.92,
+  "helical_i_to_i4_hbonds": 73
+ },
+ "catalytic_site": {
+  "Ser49_OG_to_His75_NE2_A": 2.81,
+  "His75_ND1_to_Asp79_OD2_A": 2.726,
+  "Ser49_HG_to_His75_NE2_A": 1.891,
+  "His75_tautomer": "HID"
+ },
+ "substrate_pose": {
+  "model": "dimethyl carbonate (DMC)",
+  "OG_to_carbonyl_C_A": 3.0,
+  "O_C_OG_angle_deg": 108.2,
+  "HG_OG_C_angle_deg": 103.2,
+  "ligand_protein_clashes_below_2.2_A": 0,
+  "burial_protein_atoms_within_6_A": 24,
+  "Arg45_NH2_to_carbonyl_O_A": 2.21,
+  "Arg82_NH2_to_carbonyl_O_A": 2.67,
+  "Arg82_NH1_to_carbonyl_O_A": 3.41
+ },
+ "electrostatics": {
+  "phi_oxyanion_kcal_per_mol_per_e_eps4": 10.1,
+  "phi_parent_PCase1_kcal_per_mol_per_e_eps4": -37.1,
+  "method": "full Amber14 charge set, screened Coulomb, epsilon=4"
+ },
+ "prediction": {
+  "kcat_over_KM_M_inv_s_inv_range": [
+   100000,
+   10000000
+  ],
+  "central": 1000000,
+  "target": 1000000,
+  "note": "second-generation candidate; positive oxyanion pocket and ideal attack geometry, but no QM/MM free-energy calculation for this variant yet"
+ }
+}

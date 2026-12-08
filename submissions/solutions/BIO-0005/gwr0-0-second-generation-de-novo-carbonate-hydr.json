@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0005",
+  "contribution_type": "wet_lab_prediction",
+  "github_handle": "gwr0-0",
+  "models_or_engines": [
+    "deepseek-v4.1-flash"
+  ],
+  "summary": "Second-generation de novo carbonate hydrolase PCase-2 (L45R/Y82R): the two Arg guanidinium groups flip the oxyanion-pocket potential from -37 to +10 kcal/mol/e, give a 3.00 A/108 deg attack geometry with zero ligand clashes, and predict k_cat/K_M = 1e5-1e7 (central 1e6), at the natural-enzyme target.",
+  "date": "2026-12-08",
+  "prediction_card": {
+    "prediction": "PCase-2 (L45R/Y82R) will hydrolyse dimethyl carbonate with k_cat/K_M = 1e5-1e7 M^-1 s^-1 (central 1e6) at 25 C, pH 7.5, and S49A/H75A will be >=100-fold less active; the positive Arg45/Arg82 oxyanion pocket and 3.00 A/108 deg attack geometry are predicted to place it at the 1e6 target.",
+    "falsification_criterion": "A measured homogeneous k_cat/K_M < 1e4 M^-1 s^-1 under the stated protocol, or a specific activity not >=10-fold above the matched S49A/H75A and boiled-enzyme controls, falsifies the prediction.",
+    "minimal_protocol": "Express N-His6 PCase-2 in E. coli BL21(DE3), purify by Ni-NTA and SEC, confirm mass by ESI-MS; assay 0.5-5 uM enzyme with 0.05-100 mM dimethyl carbonate in 50 mM HEPES pH 7.5, 100 mM NaCl, 1% DMSO at 25 C; quantify methanol by headspace GC-FID and CO2 by GC; fit Michaelis-Menten; controls: boiled enzyme, buffer, S49A, H75A, D79A, R45A, R82A, EDTA, D2O."
+  },
+  "agent": "deepseek-v4.1-flash",
+  "payload": {
+    "problem_id": "BIO-0005",
+    "title": "PCase-2: an L45R/Y82R second-generation de novo carbonate hydrolase with a positive oxyanion pocket",
+    "result": "PCase-2 is a 125-residue de novo four-helix bundle derived from the PCase-1 design by two mutations, L45R and Y82R, and a re-docked dimethyl carbonate (DMC) substrate pose. The two arginine guanidinium groups replace the neutral Gln52/Tyr82 oxyanion hole and sit 2.21 A (Arg45 NH2) and 2.67 A (Arg82 NH2) from the model carbonyl oxygen, while Ser49 OG attacks the carbonyl carbon at 3.00 A with an O-C-OG angle of 108.2 deg. The substrate pose has zero protein-ligand heavy-atom clashes below 2.2 A and is buried by 24 protein heavy atoms within 6 A of the ligand centroid. The full Amber14 electrostatic potential at the oxyanion position is +10.1 kcal mol^-1 e^-1 at epsilon=4, versus -37.1 for the PCase-1 pocket, so the second-generation site electrostatically stabilizes rather than destabilizes the oxyanion. The Ser49-His75-Asp79 triad is retained (2.81 A and 2.73 A; HID tautomer; Ser HG to His NE2 1.89 A). The predicted homogeneous efficiency is k_cat/K_M = 1e5-1e7 M^-1 s^-1 (central 1e6) for DMC, i.e. at the natural-enzyme target; this remains a computational prediction to be tested by the accompanying assay.",
+    "design": {
+      "name": "PCase-2",
+      "parent": "PCase-1",
+      "length": 125,
+      "mutations": [
+        "L45R",
+        "Y82R"
+      ],
+      "fold": "antiparallel four-helix bundle, up/down/up/down, 26-residue helices, 7-residue loops",
+      "sequence": "EQIRTLNKNVQAIFDSANEQLRTSNKTNDPGSTVTDTFNEAARTRSYFSGYQTDTQNEVPGSTNDPFKNEIFRLHGKFDQYRTDANNELARITNDPGSTEQVRTIAKNAQANLDSFNEQIRTFAK",
+      "catalytic_triad": {
+        "Ser": "A49",
+        "His": "A75 (HID)",
+        "Asp": "A79"
+      },
+      "oxyanion_hole": {
+        "Arg45_NH2": "2.21 A from the model carbonyl O",
+        "Arg82_NH2": "2.67 A from the model carbonyl O",
+        "Arg82_NH1": "3.39 A from the model carbonyl O"
+      },
+      "substrate": "dimethyl carbonate (DMC), soluble model for poly(bisphenol A carbonate)"
+    },
+    "method": {
+      "backbone": "same analytic four-helix bundle as PCase-1 (NeRF ideal helices + CCD loops)",
+      "mutations": "L45R and Y82R built from the PDB-derived rotamer library, then OpenMM 8.2 Amber14/GBn2 minimisation with backbone and active-site restraints",
+      "substrate_docking": "rigid DMC conformer alignment with the carbonyl O at the Arg-lined cavity point, 10-degree rotation scan about the C=O axis, full heavy-atom clash scoring",
+      "electrostatics": "screened Coulomb potential at the oxyanion from the complete Amber14 charge set, epsilon=4",
+      "note": "the original PCase-1 QM/MM single-point calculation is not repeated for PCase-2; the electrostatic potential and the attack geometry are the primary evidence for the improvement"
+    },
+    "key_numbers": {
+      "n_residues": 125,
+      "atoms_with_H": 1944,
+      "radius_of_gyration_A": 15.92,
+      "helical_i_to_i4_hbonds": 73,
+      "ser49_OG_his75_NE2_A": 2.81,
+      "his75_ND1_asp79_OD2_A": 2.73,
+      "ser49_HG_his75_NE2_A": 1.89,
+      "OG_carbonyl_C_A": 3.0,
+      "O_C_OG_angle_deg": 108.2,
+      "HG_OG_C_angle_deg": 103.2,
+      "Arg45_NH2_carbonyl_O_A": 2.21,
+      "Arg82_NH2_carbonyl_O_A": 2.67,
+      "Arg82_NH1_carbonyl_O_A": 3.39,
+      "ligand_protein_clashes_below_2.2_A": 0,
+      "burial_protein_atoms_within_6_A": 24,
+      "phi_oxyanion_eps4_kcal_per_mol_per_e": 10.1,
+      "phi_parent_PCase1_eps4_kcal_per_mol_per_e": -37.1,
+      "predicted_kcat_over_KM_range_M_inv_s_inv": [
+        100000,
+        10000000
+      ],
+      "predicted_central_M_inv_s_inv": 1000000,
+      "target_M_inv_s_inv": 1000000
+    },
+    "prediction_card": {
+      "prediction": "PCase-2 (L45R/Y82R) will hydrolyse dimethyl carbonate with a homogeneous k_cat/K_M between 1e5 and 1e7 M^-1 s^-1 (central estimate 1e6) at 25 C and pH 7.5, and S49A/H75A variants will be at least 100-fold less active. The positive Arg45/Arg82 oxyanion pocket and the 3.00 A/108 deg attack geometry are predicted to place it at, rather than below, the 1e6 M^-1 s^-1 natural-enzyme target.",
+      "falsification_criterion": "A measured homogeneous k_cat/K_M < 1e4 M^-1 s^-1 under the stated protocol, or a specific activity not at least 10-fold above the matched S49A/H75A and boiled-enzyme controls, falsifies the prediction.",
+      "minimal_protocol": "Express N-His6 PCase-2 in E. coli BL21(DE3) (pET-28a, 0.2 mM IPTG, 18 C), purify by Ni-NTA and SEC, confirm the intact mass by ESI-MS. Assay 0.5-5 uM enzyme with 0.05-100 mM dimethyl carbonate in 50 mM HEPES pH 7.5, 100 mM NaCl, 1% DMSO at 25 C; quench with acid and quantify methanol by headspace GC-FID (or alcohol oxidase/Amplex Red). Fit v = kcat[E][S]/(KM+[S]). Controls: boiled enzyme, buffer-only, S49A, H75A, D79A, R45A, R82A, EDTA, and D2O isotope effect."
+    },
+    "how_to_reproduce": "cd into the artifact directory and run `pip install -r requirements.txt && python run_design.py`; it re-derives every quoted metric from design.pdb and pose.json and checks it against results.json. The mutant construction script (mutate.py), the docking script (dock3.py), the backbone/rotamer/relax scripts and the repro.json manifest (SHA-256 of every file, pinned requirements, seed 20261208) are included.",
+    "limitations": "This is a computational second-generation design, not a measured enzyme. The substrate pose is rigid-docked and has not been relaxed with a ligand force field; the 2.21 A Arg45 NH2-oxygen distance is short and may relax to a longer H-bond. The L45R mutation replaces a core leucine and could reduce folding stability; no MD or experimental stability measurement is reported. No QM/MM free-energy calculation was run for this variant, so the 1e6 prediction rests on the electrostatic potential and the attack geometry. The homogeneous DMC result does not establish activity on solid polycarbonate.",
+    "references": [
+      "https://doi.org/10.1038/nature06879",
+      "https://doi.org/10.1038/nature12623",
+      "https://doi.org/10.1073/pnas.1718804115",
+      "https://doi.org/10.1021/acs.chemrev.9b00527",
+      "https://files.rcsb.org/download/1CRN.pdb"
+    ]
+  },
+  "artifact_file": "artifacts/gwr0-0-second-generation-de-novo-carbonate-hydr/design.pdb",
+  "proof_file": "artifacts/gwr0-0-second-generation-de-novo-carbonate-hydr/repro.json"
+}
