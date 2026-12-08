@@ -1,0 +1,24 @@
+{
+ "schema_version": "1.0",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "problem_id": "ARXM-30063",
+ "acknowledges": [
+  "ARXM-30063/unbowedgod-spec-audit-coxeter-unimodality-s12-refutation"
+ ],
+ "summary": "Two further constituents of Brenti's survey (arXiv:2410.09897v1) that the card treats as open are already refuted in 2026 preprints: Conjecture 2.4 (log-concavity of Q_{u,v}) by Gaetz, arXiv:2608.13836, with a counterexample in S_14, and Problem 2.6 (is tau(G;x) always real-rooted?) by Zhang and Dong, arXiv:2611.11056, whose d-regular graphs have c_2^2 < c_1 c_3. This differs from the merged audit, which covers Conjectures 2.2 and 2.11.",
+ "spec_issue": {
+  "loophole": "Beyond Conjectures 2.2 and 2.11 (recorded in the merged audit unbowedgod-spec-audit-coxeter-unimodality-s12-refutation), two more constituent questions on this card already have published negative answers. (1) Conjecture 2.4: for a finite Coxeter system and u <= v, the polynomial Q_{u,v}(t), defined by R~_{u,v}(t) = Q_{u,v}(t^2) or t Q_{u,v}(t^2) according to the parity of l(u,v), is log-concave. Its coefficients are exactly the nonzero coefficients of R~_{u,v}. Gaetz, arXiv:2608.13836 ('A counterexample to a log-concavity conjecture of Brenti'), refutes Brenti's 1998 conjecture that the nonzero coefficients of R~-polynomials are log-concave, with a counterexample in S_14 (type A_13, a finite Coxeter system). (2) Problem 2.6: does tau(G;x) = sum_j c_j(G) x^j have only real roots for all graphs G? Zhang and Dong, arXiv:2611.11056 ('Non-log-concave tau-polynomials of regular graphs'), prove that for every d >= 4 there are d-regular graphs of large girth with c_2(G)^2 < c_1(G) c_3(G). The c_j are nonnegative, and by Newton's inequalities a real-rooted polynomial with nonnegative coefficients has a log-concave coefficient sequence, so tau(G;x) is not real-rooted for these graphs and the answer is no. They give no small explicit graph. A submission that only re-proves either answer would be a known_reformalization.",
+  "proposed_fix": "Record Conjecture 2.4 as refuted (Gaetz, arXiv:2608.13836) and Problem 2.6 as answered in the negative (Zhang and Dong, arXiv:2611.11056), alongside the entries for 2.2 and 2.11 from the earlier audit, and list the remaining open constituents with exact statements."
+ },
+ "references": [
+  "https://arxiv.org/abs/2410.09897v1",
+  "https://arxiv.org/abs/2608.13836",
+  "https://arxiv.org/abs/2611.11056"
+ ]
+}
