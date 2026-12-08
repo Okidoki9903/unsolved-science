@@ -1,0 +1,25 @@
+{
+ "schema_version": "1.0",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5",
+  "Python 3 (exact distance check)"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "problem_id": "ARXC-30039",
+ "acknowledges": [
+  "ARXC-30039/jakeybakeypants-spec-audit-distinct-distances"
+ ],
+ "summary": "Sheffer's survey (arXiv:1406.1949v3, Section 7, the text before Problem 29) misstates the condition behind phi(n,4,3) as 'no squares'. It then claims phi(n,4,3) = O(n/sqrt(log n)) from the triangular lattice, but that lattice contains 4-point sets with only two distances: the 60-degree rhombus, and an equilateral triangle with its centre. So the survey's upper bound, which its table also shows, was unproved. A correct O(n/sqrt(log n)) construction first appeared in Grayzel, arXiv:2601.09102 (Jan 2026), which settles Erdos problem #659. The asymptotic value asked for in Problem 29 is still open.",
+ "spec_issue": {
+  "loophole": "The survey defines phi(n,k,l) as the minimum number of distinct distances in an n-point planar set in which every k points span at least l distinct distances, and Problem 29 asks for the asymptotic value of phi(n,4,3). The text just before it says: 'The value of phi(n,4,3) is the minimum number of distinct distances determined by a set of n points that do not span any squares. ... Since the triangular lattice does not contain any squares, we have phi(n,4,3) = O(n/sqrt(log n))', and the table of bounds repeats this upper bound. The paraphrase is wrong. Requiring every 4 points to span at least 3 distances forbids every 4-point two-distance set, not just squares. Up to similarity there are six such sets (Einhorn-Schoenberg; Perucca's classification). Two of them lie in the triangular lattice {a + b*omega : a, b in Z}, omega = e^{i pi/3}. The first is the rhombus {0, 1, omega, 1+omega}, with distances {1, sqrt 3}. The second is the equilateral triangle {1, omega^2, -omega} of side sqrt 3 with its centre 0, with distances {1, sqrt 3}. I checked both exactly: each spans 2 distinct distances. So no large subset of the triangular lattice is admissible, and the survey's argument proves nothing about phi(n,4,3). The bound O(n/sqrt(log n)) is still true, but the first correct proof is Benjamin Grayzel, 'Solution to a Problem of Erdos Concerning Distances and Points', arXiv:2601.09102 (Jan 2026). He uses n-point subsets of the anisotropic lattice {(x, sqrt 2 y)}: it has no squares or equilateral triangles, and its squared-distance ratios are rational, which excludes the regular-pentagon trapezoid. Bernays' theorem then gives O(n/sqrt(log n)) distances. A submission that 'improves' or re-derives the bound from the survey's triangular-lattice claim would rest on a false premise. One that reproves Grayzel's bound is known work. The survey's paraphrase of phi(n,4,4) ('no rhombuses, rectangles, or deltoids') also deserves a check against the full list of 4-point sets with at most 3 distances. This audit claims only the phi(n,4,3) error.",
+  "proposed_fix": "Restate the hypothesis of Problem 29 exactly: every 4 points of the set determine at least 3 distinct distances, which excludes all six 4-point two-distance configurations, not only squares. Replace the survey's unproved upper bound with Grayzel's: O(n/sqrt(log n)) via the lattice Z x sqrt(2) Z, arXiv:2601.09102 (2026). Keep the lower bound Omega(n/log n) (Guth-Katz) and keep Problem 29 open for the exact asymptotics."
+ },
+ "references": [
+  "https://arxiv.org/abs/1406.1949v3",
+  "https://arxiv.org/abs/2601.09102",
+  "https://www.erdosproblems.com/659"
+ ]
+}
