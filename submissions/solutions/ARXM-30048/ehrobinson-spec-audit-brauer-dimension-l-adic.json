@@ -1,0 +1,21 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30048",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "The question in Examples 4.2(2) of Auel, Brussel, Garibaldi and Vishne, 'Open Problems on Central Simple Algebras' (arXiv:1006.3304v2, the ARXM-30048 source), whether Br.dim_l(F) is finite for F a function field of an l-adic curve, is answered yes by Parimala and Suresh (Invent. Math. 197 (2014), Theorem 1): every central simple algebra over such F has index dividing the square of its period. This complements the open audit PR #3169, which covers Problems 2.4, 4.4 and 9.2.",
+ "spec_issue": {
+  "loophole": "ARXM-30048 keeps the abstract of arXiv:1006.3304v2 as one open target with an exact verifier. Section 4 defines Br.dim_p(F) as the least n with ind(A) dividing per(A)^n for every central simple F-algebra A of p-power index. Examples 4.2(2) recalls Saltman's bound Br.dim_p(F) <= 2 for p != l when F is finitely generated of transcendence degree 1 over an l-adic field, and asks: 'Is Br.dim_l(F) finite?'. Parimala and Suresh, 'Period-index and u-invariant questions for function fields over complete discretely valued fields', Invent. Math. 197 (2014) 215-235, doi:10.1007/s00222-013-0483-y, arXiv:1304.2214, prove as Theorem 1: 'Let K be a p-adic field and F a function field of a curve over K. Then the index of any central simple algebra over F divides the square of its period.' With p = l this gives Br.dim_l(F) <= 2, so the answer is yes (and the full period-index bound ind | per^2 holds for all primes). The record shows no sign of this, so a writeup of the published theorem could be scored as a 'solution' of ARXM-30048. Open PR #3169 (unbowedgod) audits Problems 2.4, 4.4 and 9.2, open PR #4079 concerns Problem 9.2, and the generic audit #1708 says only that no problem is pinned, so none of them covers Examples 4.2(2).",
+  "proposed_fix": "In the ARXM-30048 constituent index, mark the question in Examples 4.2(2) as answered yes (Parimala-Suresh, Invent. Math. 197 (2014), Theorem 1: Br.dim(F) <= 2 for function fields of p-adic curves) and exclude it from scoring, alongside the items flagged in PR #3169. Give the remaining problems their own records with exact statements."
+ },
+ "references": [
+  "https://arxiv.org/abs/1006.3304v2",
+  "https://arxiv.org/abs/1304.2214",
+  "https://doi.org/10.1007/s00222-013-0483-y"
+ ]
+}
