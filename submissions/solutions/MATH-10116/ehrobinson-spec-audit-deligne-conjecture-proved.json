@@ -1,0 +1,22 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "MATH-10116",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "MATH-10116 lists Deligne's conjecture on Hochschild cohomology as open, but it was proved around 1998-2000 by several independent methods: McClure and Smith (Contemp. Math. 293, 2002), Kontsevich and Soibelman (Math. Phys. Stud. 21, 2000) and Tamarkin. The record should be marked resolved, not scored as an open target.",
+ "spec_issue": {
+  "loophole": "The record states 'Deligne's conjecture on Hochschild cohomology about the operadic structure on Hochschild cochain complex', status open, with Wikipedia's list of unsolved problems as its only source. Deligne asked in 1993 whether the Hochschild cochain complex of an associative algebra carries a natural action of (a chain model of) the little 2-discs operad, inducing the Gerstenhaber structure on Hochschild cohomology. This was proved in refereed work. McClure and Smith, 'A solution of Deligne's Hochschild cohomology conjecture', in Recent progress in homotopy theory (Baltimore, 2000), Contemp. Math. 293 (2002) 153-193, arXiv:math/9910126, state: 'Deligne asked in 1993 whether the Hochschild cochain complex of an associative ring has a natural action by the singular chains of the little 2-cubes operad. In this paper we give an affirmative answer to this question.' Kontsevich and Soibelman, 'Deformations of algebras over operads and the Deligne conjecture', Conference Moshe Flato 1999, Vol. I, Math. Phys. Stud. 21 (2000) 255-307, arXiv:math/0001151, also 'apply the general theory to the proof of Deligne's conjecture', which 'says that the Hochschild complex of an associative algebra carries a canonical structure of a dg-algebra over the chain operad of the little discs operad'. Tamarkin (arXiv:math/9803025) gave a proof in characteristic zero as part of his proof of Kontsevich formality. With status open and a tier1_formal target, a writeup or formalisation of these published proofs could be scored as resolving an open problem. The open bulk audit in PR #3533 (Jakeybakeypants, also filed in the closed PR #2927) makes a different point: that the record does not require compatibility with the canonical cup product and Gerstenhaber bracket. The published proofs above do give actions inducing the Gerstenhaber structure. No issue in the catalogue audits (#4, #23) lists this card.",
+  "proposed_fix": "Change MATH-10116 to resolved, citing McClure-Smith (Contemp. Math. 293, 2002), Kontsevich-Soibelman (Math. Phys. Stud. 21, 2000) and Tamarkin (arXiv:math/9803025), and make it non-scoring. If a formalisation target is wanted, state it as the formalisation of a known theorem, pinned as the Jakeybakeypants audit proposes (a chain-level little-2-discs action inducing the canonical cup product and Gerstenhaber bracket)."
+ },
+ "references": [
+  "https://arxiv.org/abs/math/9910126",
+  "https://arxiv.org/abs/math/0001151",
+  "https://arxiv.org/abs/math/9803025",
+  "https://en.wikipedia.org/wiki/Deligne%27s_conjecture_on_Hochschild_cohomology"
+ ]
+}
