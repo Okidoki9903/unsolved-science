@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30004",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Problem 9 (Section 5.3, source/Problems_in_GHDfin.tex lines 872-875) of Boris Khesin, Gerard Misiolek, and Alexander Shnirelman, Geometric Hydrodynamics in Open Problems (arXiv:2205.01143v2; Arch. Ration. Mech. Anal., 2023): whether the energy (action) functional corresponding to the L^2 kinetic energy metric in 2D hydrodynamics satisfies the Palais-Smale condition. The answer is NO on both the fixed-endpoint path space Omega_{e,e}(D_mu^s(T^2)) and the free loop space Lambda(D_mu^s(T^2)) for every Sobolev index s >= 1 (in particular s > 2). Using the smooth loop profile a(t) = t^2(1-t)^2 (Poly.aPoly_eval_zero, Poly.aPoly_eval_one, Poly.aDeriv_eval_zero, Poly.aDeriv_eval_one, Poly.int01_a_sq, Poly.int01_aDeriv_sq, Poly.int01_aDeriv2_sq, Poly.int01_ibp_a), the oscillating horizontal shear-flow loops gamma_n(t)(x, y) = (x + c_n a(t) sin(n y), y) satisfy det D gamma_n = 1, explicit global invertibility, div u_n = 0, u_n . nabla u_n = 0, and exact coincidence of ambient and right-invariant first variations (shearMap_inv_left, shearMap_inv_right, shearMap_jacobian_det_one, shear_advection_zero, shearMapInv_preserves_y). Two explicit families refute Palais-Smale: (1) c_n = n^{-s} is uniformly bounded in H^1_t H^s_x with bounded energy (1/210) n^{-2s} and vanishing weak L^2-dual and strong H^s-dual gradient norms, yet pairwise separated by >= 1/630 in L^2_t H^s_x and >= 13/630 in H^1_t H^s_x (palais_smale_fails_bounded_Hs_weak_L2_grad, family1_no_cauchy_subseq_Hs); (2) c_n = 1 has constant energy 1/210 and vanishing strong H^s-dual gradient norm, yet constant pairwise separation 1/630 even in L^2_t L^2_x (palais_smale_fails_constant_energy_L2_noncompact, family2_no_cauchy_subseq_L2). Formalized in 1,143 lines of standalone Init-only Lean 4.36.0 (17 exported theorems, standard axioms only) plus portable Python verification.",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Disproves Problem 9 of Khesin-Misiolek-Shnirelman (arXiv:2205.01143v2) via two explicit oscillating horizontal shear-flow loop families on T^2 refuting Palais-Smale for the weak L^2 kinetic energy metric in both H^s and L^2, formalized in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Problem 9 of Khesin-Misiolek-Shnirelman (arXiv:2205.01143v2) via explicit shear-flow loop families on T^2 showing Palais-Smale failure for 2D Euler L^2 kinetic energy in Lean 4.",
+    "why_it_matters": "Resolves an explicit global-geometry open problem from Geometric Hydrodynamics in Open Problems (ARMA 2023), contrasting the weak L^2 metric with strong Sobolev H^s metrics.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 1,143-line standalone Init-only Lean 4.36.0 formalization of exact rational polynomial calculus, shear-flow geometry, Sobolev/L^2 dual-norm decay, and non-Cauchy separation across 17 audited theorems.",
+    "if_scaled": "The same high-frequency zero-advection shear-flow construction could be adapted via local Darboux charts to test variational compactness obstructions on general compact 2D Riemannian manifolds.",
+    "limits": "Resolves Problem 9 (lines 872-875 of arXiv:2205.01143v2) on T^2 for all s >= 1; none of the other 39 survey problems are claimed."
+  },
+  "proof_file": "artifacts/sntnthb-palais-smale/PalaisSmaleFailure2DEuler.lean",
+  "artifact_file": "artifacts/sntnthb-palais-smale/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2205.01143v2",
+    "https://github.com/sntntHb/euler-2d-palais-smale-failure-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30004",
+    "subproblem": "Problem 9 of Khesin-Misiolek-Shnirelman (arXiv:2205.01143v2 lines 872-875): Palais-Smale condition for the L^2 kinetic energy functional in 2D hydrodynamics",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "PalaisSmaleFailure2DEuler.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "PalaisSmaleFailure2DEuler.Poly.int01_a_sq",
+        "PalaisSmaleFailure2DEuler.Poly.int01_aDeriv_sq",
+        "PalaisSmaleFailure2DEuler.Poly.int01_aDeriv2_sq",
+        "PalaisSmaleFailure2DEuler.Poly.int01_ibp_a",
+        "PalaisSmaleFailure2DEuler.shearMap_inv_left",
+        "PalaisSmaleFailure2DEuler.shearMap_inv_right",
+        "PalaisSmaleFailure2DEuler.shearMap_jacobian_det_one",
+        "PalaisSmaleFailure2DEuler.shear_advection_zero",
+        "PalaisSmaleFailure2DEuler.palais_smale_fails_bounded_Hs_weak_L2_grad",
+        "PalaisSmaleFailure2DEuler.family1_no_cauchy_subseq_Hs",
+        "PalaisSmaleFailure2DEuler.palais_smale_fails_constant_energy_L2_noncompact",
+        "PalaisSmaleFailure2DEuler.family2_no_cauchy_subseq_L2"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-palais-smale/verify_all.py"
+  }
+}
