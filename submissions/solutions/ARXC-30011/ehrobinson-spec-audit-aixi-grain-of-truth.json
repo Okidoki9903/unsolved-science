@@ -1,0 +1,21 @@
+{
+ "schema_version": "1.0",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "problem_id": "ARXC-30011",
+ "summary": "Two problems in Hutter's 'Open Problems in Universal Induction & Intelligence' (arXiv:0907.0746v1) were later settled: the Grain of truth problem (Section 5, item j) by Leike, Taylor and Fallenstein ('A Formal Solution to the Grain of Truth Problem', arXiv:1609.05058, UAI 2016), and Parameter dependence (Section 6, item d), where Hutter expected AIXI to be essentially independent of the universal machine U, answered in the negative by Leike and Hutter ('Bad Universal Priors and Notions of Optimality', arXiv:1510.04931, COLT 2015). Leike and Hutter also show that the Pareto-optimality result the survey relies on in Section 5 is vacuous.",
+ "spec_issue": {
+  "loophole": "ARXC-30011 bundles every open problem in Hutter's survey (arXiv:0907.0746v1, items 4a-4l, 5a-5d, 5f-5j (the paper skips 5e), 6a-6d and 7a-7c) under one open card. The only merged submission is a dead end (PR #488), and open PRs #3296 and #3345 address items 4i and 4k. Two other items already have published answers, and nothing on the card records them. (1) Item 5j, the Grain of truth problem: when AIXI is coupled to another AIXI, the opponent is not in the agent's environment class. Hutter asks: 'Are there interesting environmental classes for which AIxi_M in M ...? Do AIXI(A/B) converge to optimal minimax players?' He calls this 'the most important fundamental problem in game theory and multi-agent systems'. Leike, Taylor and Fallenstein, 'A Formal Solution to the Grain of Truth Problem', arXiv:1609.05058 (UAI 2016), 'present a formal and general solution to the full grain of truth problem'. They construct, using reflective oracles, a class of policies that contains all computable policies and also the Bayes-optimal policies for every lower semicomputable prior over the class. That answers the first question yes. They show that Thompson-sampling agents converge to epsilon-Nash equilibria in arbitrary unknown computable multi-agent environments, while Bayes-optimal agents may fail to act optimally even asymptotically. That answers the convergence question for the Thompson-sampling variant. (2) Item 6d, Parameter dependence: 'AIXI is only (essentially) unique, if it is (essentially) independent of the parameters [including] the universal machine U. I expect this to be true, but it has not been proven yet.' Leike and Hutter, 'Bad Universal Priors and Notions of Optimality', arXiv:1510.04931 (COLT 2015), show the opposite for U. Adversarial or unlucky UTM choices make AIXI 'misbehave drastically', and Legg-Hutter intelligence is 'entirely subjective', so 'AIXI is a relative theory, dependent on the choice of the UTM'. The same paper proves that 'every policy is Pareto optimal in the class of all computable environments'. The opening of Section 5 cites AIXI's Pareto-optimality as support for its universal optimality, so this undercuts the premise of item 5a. A submission that re-derives either result would be a known_reformalization.",
+  "proposed_fix": "Split ARXC-30011 into its labelled items, 4a-4l, 5a-5d, 5f-5j (the paper skips 5e), 6a-6d and 7a-7c. Record item 5j (Grain of truth) as solved by Leike, Taylor and Fallenstein, arXiv:1609.05058. Record item 6d (Parameter dependence), for the universal machine U, as answered in the negative by Leike and Hutter, arXiv:1510.04931. Note under item 5a that Pareto optimality is vacuous in the class of all computable environments (the same paper). Keep the remaining items open, with their exact statements."
+ },
+ "references": [
+  "https://arxiv.org/abs/0907.0746v1",
+  "https://arxiv.org/abs/1609.05058",
+  "https://arxiv.org/abs/1510.04931"
+ ]
+}
