@@ -1,0 +1,24 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30043",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "Two targets in the growth-rate section of ARXM-30043 (Steingrimsson, arXiv:1210.7320v2) were settled in refereed work: Vatter's conjecture that lambda ~ 2.48 is best possible was refuted by Bevan (Combinatorica 2018), and Klazar's suggestion that the Balogh-Bollobas-Morris conjectures hold for finitely based classes was refuted by Pantone and Vatter (Israel J. Math. 2020).",
+ "spec_issue": {
+  "loophole": "ARXM-30043 keeps the survey abstract of arXiv:1210.7320v2 as one open target with an exact verifier. Its section on growth rates states two open targets that have since been answered in the negative. (1) 'Vatter [48] showed that every real number greater than or equal to lambda ~ 2.48, the unique positive root of x^5 - 2x^4 - 2x^2 - 2x - 1, is the growth rate of a permutation class, and conjectured that lambda is best possible.' Bevan, 'Intervals of permutation class growth rates', Combinatorica 38 (2018) 279-303, arXiv:1410.3679, proves that every value at least lambda_B ~ 2.35698 < lambda is a growth rate of a permutation class, so lambda is not best possible (his abstract states that this improves Vatter's theorem and refutes his conjecture on the set below lambda_A ~ 2.48187). (2) 'It remains open if, as suggested by Klazar [33], the conjectures of Balogh, Bollobas, and Morris hold when restricted to finitely based permutation classes'; one of those conjectures, as the survey states it, is that the set of growth rates has no accumulation points from above. Pantone and Vatter, 'Growth rates of permutation classes: categorization up to the uncountability threshold', Israel J. Math. 236 (2020) 1-43, arXiv:1605.04289, conclude by 'refuting a suggestion of Klazar, showing that xi is an accumulation point from above of growth rates of finitely based permutation classes'. The same pair of papers (with Vatter, Proc. LMS 119 (2019) 960-997, arXiv:1605.04297) also characterises all growth rates below xi ~ 2.30522 and shows xi is exactly where the set becomes uncountable, answering the survey's question of where 'the transition from countably many to uncountably many growth rates' happens (the survey guessed the root ~ 2.32 of x^5 - 2x^4 - x^2 - x - 1 as an upper bound). With the record open as a whole, a writeup of either refutation could be offered as a solution of ARXM-30043, and nothing in the record shows these targets are closed. Existing work on the card (merged PRs #618 and #640, open PR #2867) concerns Section 5 Mobius-function questions and does not overlap.",
+  "proposed_fix": "In the ARXM-30043 constituent index, mark Vatter's 'lambda ~ 2.48 is best possible' conjecture as refuted (Bevan 2018) and Klazar's finitely-based suggestion as refuted (Pantone-Vatter 2020), and record that the growth rates below xi ~ 2.30522 are fully characterised with xi the countable/uncountable threshold (Vatter 2019; Pantone-Vatter 2020). Exclude these from scoring. The remaining open part of 'characterise the growth rates between kappa and lambda' should be restated as the interval [xi, lambda_B), with its own record if it is to be scored."
+ },
+ "references": [
+  "https://arxiv.org/abs/1210.7320v2",
+  "https://arxiv.org/abs/1410.3679",
+  "https://arxiv.org/abs/1605.04289",
+  "https://doi.org/10.1007/s11856-020-1964-5",
+  "https://arxiv.org/abs/1605.04297",
+  "https://doi.org/10.1112/plms.12250"
+ ]
+}
