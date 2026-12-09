@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10109",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Python exact integer and rational arithmetic"],
+  "date": "2026-12-09",
+  "summary": "Extends the 33-step gadget certificate for cap-set capacity by excluding impossible companions outside the synchronizing score windows, and certifies a strict increase of the asymptotic lower bound with the same filling prices and dimension.",
+  "artifact_file": "artifacts/siddsg7-cap-walk-heads/results.json",
+  "proof_file": "artifacts/siddsg7-cap-walk-heads/README.md",
+  "reduction": {
+    "target": "Increase the lower bound on ternary cap-set capacity using Linge's 33-step gadget construction",
+    "argument": "Extend the two score-window tails by testing possible companion paths for an individual focal path. A head multiplicity test ensures that at most one of three potentially compatible paths is admitted from the offending side, and score conservation forces a first-partner score inside an independently enumerated interval. The pure-integer weighted transfer calculation keeps both tilted tail radii below the main radius and brackets the prior construction from above."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Applying the companion-path exclusion to the 33-step gadget certificate admits additional synchronized walks and strictly increases the certified asymptotic rate above the unrounded radius-derived cutoff for Linge's pinned construction.",
+    "searched": ["arxiv", "openalex", "mathlib", "formal_conjectures", "teorth optimizationproblems constant 4a", "Unsolved Science submissions"],
+    "prior_art": [
+      {"source": "arxiv", "ref": "https://arxiv.org/abs/2611.30110v1", "relation": "weaker"},
+      {"source": "other", "ref": "https://github.com/Jacklinge12/capset-capacity-bound/tree/9e6632aea4ba76622e99885651350e9079aebe4c", "relation": "weaker"}
+    ]
+  },
+  "impact": {
+    "what": "A small increase in the certified rate at which progression-free sets can grow with dimension.",
+    "why_it_matters": "The exact comparison shows how allowing extra closed walks can improve an existing construction even when its local choices and dimensions are fixed.",
+    "honest_size": "ant",
+    "honest_size_reason": "The gain is around one ten-billionth in the rate.",
+    "if_scaled": "The same companion test could be applied to other walk lengths, starting windows, and local gadgets.",
+    "limits": "The exact value of the growth constant and the finite eight-dimensional bound remain open. The argument uses Lu's filling theorem and Linge's seed certificate."
+  },
+  "references": [
+    "https://arxiv.org/abs/2611.30110v1",
+    "https://github.com/Jacklinge12/capset-capacity-bound/tree/9e6632aea4ba76622e99885651350e9079aebe4c",
+    "https://teorth.github.io/optimizationproblems/constants/4a.html"
+  ]
+}
