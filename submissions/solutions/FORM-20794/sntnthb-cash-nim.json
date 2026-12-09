@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20794",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles resolution and 1,348-line standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms) formalization of universal sharp minimax bounds (for all pile counts k and all coin totals n) and three exact infinite-family solutions for Problem 10 (Cash Nim, M. Albert and R. J. Nowakowski) from Demaine, Fleischer, Fraenkel, and Nowakowski ('Appendix B: Open problems at the 2002 Dagstuhl Seminar on Algorithmic Combinatorial Game Theory', Theor. Comput. Sci. 313(3), 2004, pp. 539-543). After proving Bouton's Theorem and all minimax specification lemmas from first principles, proves: (1) Universal Half-Coin Lower Bound for P-positions (2*W(H) <= n, n <= 2*V(H)); (2) Exact solution W = V = sum(L) for all paired P-positions (proving sharpness of Theorem 1); (3) Universal Sharp Exponential Bound / Logarithmic Winner Floor for arbitrary k piles (n + 2 <= 2^(W(H)+1) for P-positions, n + 1 <= 2^W(H) for N-positions); (4) Exact solutions for the extremal power-of-2 families [2^w-1, 2^(w-1), ..., 1] and [2^(w-1), ..., 1] (proving sharpness of Theorem 3 for all w); and (5) Exact closed form W([1, 2k, 2k+1]) = k + 1, V([1, 2k, 2k+1]) = 3k + 1 for all k >= 0. Completely disjoint from open PR #2391 (Problem 6, Dreidel).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Demaine et al. (2004) TCS 313(3), Problem 10 (Cash Nim)",
+      "Cash Nim general k-pile literature through Dec 2026",
+      "unsolved-science PR #2391 (disjoint: Problem 6 Dreidel)"
+    ],
+    "claim_delta": "Establishes universal sharp lower and upper minimax bounds on Cash Nim for all pile counts k and all coin totals n, plus three exact infinite families, in standalone Init-only Lean 4, disjoint from PR #2391."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 proof of sharp global minimax bounds (n/2 <= V(H) <= n + 1 - ceil(log2(n+2)) for P-positions) and three exact infinite families for k-pile Cash Nim.",
+    "why_it_matters": "Determines the exact sharp global range of the loser's guaranteed payoff V(H) in Problem 10 (Cash Nim) across all pile counts k and resolves three infinite families, extending beyond the prior 3-pile abstract.",
+    "honest_size": "brick",
+    "honest_size_reason": "Proves both sharp global bounds across all k-pile Cash Nim positions and three exact infinite families in standalone Lean 4; a general polynomial-time algorithm computing V(a_1, ..., a_k) for arbitrary k piles remains open.",
+    "if_scaled": "The minimax induction and unique-winning-move analysis could potentially guide structural characterizations or exact algorithms for general k-pile Cash Nim.",
+    "limits": "Determines the exact global range of V(H) for arbitrary k piles and exact closed forms for paired, power-of-2 extremal, and [1, 2k, 2k+1] families; a general closed-form or poly-time algorithm for arbitrary k piles remains open."
+  },
+  "proof_file": "artifacts/sntnthb-cash-nim/CashNim.lean",
+  "artifact_file": "artifacts/sntnthb-cash-nim/PROOF.md",
+  "references": [
+    "https://doi.org/10.1016/j.tcs.2003.09.012",
+    "https://github.com/sntntHb/cash-nim-bounds-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "CashNim.cashW_le_half_sum",
+      "CashNim.cashV_ge_half_sum",
+      "CashNim.cashW_paired",
+      "CashNim.heapSum_le_pow_cashW_P",
+      "CashNim.heapSum_le_pow_cashW_N",
+      "CashNim.cashW_extremalP",
+      "CashNim.cashW_extremalN",
+      "CashNim.cashW_three_one"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/cash-nim-bounds-lean4"
+  }
+}
