@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HUM-20004",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Exact enumeration of rooted trees", "NumPy integer arithmetic"],
+  "date": "2026-12-09",
+  "summary": "In 755 complete Lai de l’Ombre units, reassigning the reference to a listed reading at 12 units can tie the best shared-departure score with a different branching pattern, and 13 strictly replace it. When switches are restricted to strict-majority readings, the original unrooted pattern always wins, but 19 switches can select a different root.",
+  "artifact_file": "artifacts/siddsg7-lai-reference-thresholds/results.json",
+  "proof_file": "artifacts/siddsg7-lai-reference-thresholds/README.md",
+  "reduction": {
+    "target": "Identify how reference choices alone can change the rooted tree and apparent manuscript affinities in a recorded apparatus",
+    "argument": "For each of 10,395 rooted binary trees, rank the greatest additive score gains against the original rooted winner. Their prefix sums give exact lower bounds on the number of reference changes. Rebuild the scores under explicit edit witnesses and check against all competitors."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Gives exact adversarial reference-change thresholds within the published Lai apparatus and a uniform shape-preservation margin under arbitrary strict-majority switches.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "Lai de l’Ombre rooting and polarity sensitivity"],
+    "prior_art": [
+      {"source": "arxiv", "ref": "2611.37754", "relation": "related"},
+      {"source": "other", "ref": "https://doi.org/10.6092/issn.2532-8816/8555", "relation": "related"},
+      {"source": "other", "ref": "https://github.com/Okidoki9903/unsolved-science/pull/944", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Measures how a change in reference conventions can alter which copying tree and manuscript families receive the best score.",
+    "why_it_matters": "Establishes the smallest number of choices needed to create a competing inferred relationship before attributing a score difference to borrowing.",
+    "honest_size": "ant",
+    "honest_size_reason": "An exact sensitivity analysis on one seven-witness apparatus and one objective.",
+    "if_scaled": "The same edit certificates could compare how editorial choices affect inferred affinities across other small traditions.",
+    "limits": "The data and lacunae follow the released apparatus. The result does not establish the author's original text or diagnose borrowing."
+  },
+  "references": [
+    "https://arxiv.org/abs/2611.37754",
+    "https://doi.org/10.5281/zenodo.24405388",
+    "https://doi.org/10.6092/issn.2532-8816/8555"
+  ]
+}
