@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10076",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Combinatorial proof", "Python exact verification"],
+  "date": "2026-12-09",
+  "summary": "In the four-uniform class formed by taking one pair from each of two disjoint three-point blocks, any family of 46 or more members with no three-sunflower must be supported on two disjoint block triangles. The maximum is 54. Connected block support has a sharp maximum of 45, uniquely attained by taking all pair choices on a five-cycle.",
+  "artifact_file": "artifacts/siddsg7-three-point-blocks/results.json",
+  "proof_file": "artifacts/siddsg7-three-point-blocks/README.md",
+  "reduction": {
+    "target": "Determine whether allowing arbitrary partial pair products and arbitrarily many three-point blocks improves the classical four-set construction",
+    "argument": "A three-sunflower is either a three-edge matching or a three-edge star repeating its center pair. The second condition gives capacities on block pair incidences. The matching bound and the Tutte-Berge formula force the complete rigidity statement."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Classifies all block supports above 45 without a bound on the number of blocks or restrictions on partially filled type products, and finds the unique connected equality case.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "Four-uniform sunflower bounds and constructions"],
+    "prior_art": [
+      {"source": "arxiv", "ref": "https://arxiv.org/abs/2609.06175", "relation": "related"},
+      {"source": "other", "ref": "https://hexagonmath.org/pdf/2611.00552v1", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Shows that improving the 54-set construction requires leaving the class of pair products of disjoint triples.",
+    "why_it_matters": "Rules out an unbounded natural extension of a standard extremal construction and describes when near-extremal sizes force its shape.",
+    "honest_size": "ant",
+    "honest_size_reason": "A sharp classification within one structured class of four-uniform families.",
+    "if_scaled": "The graph reduction could inform searches that permit overlapping blocks or more general local pair systems.",
+    "limits": "The unrestricted four-uniform maximum is outside this result."
+  },
+  "references": [
+    "https://arxiv.org/abs/2609.06175",
+    "https://hexagonmath.org/pdf/2611.00552v1",
+    "https://cs.bme.hu/fcs/graphtheory.pdf"
+  ]
+}
