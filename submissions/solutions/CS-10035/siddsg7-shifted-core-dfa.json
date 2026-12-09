@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10035",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Finite functional graph proof", "C++ exhaustive transition census"],
+  "date": "2026-12-09",
+  "summary": "Equal-length words 0^a W 0^(d+Delta) and 0^(a+Delta) W 0^d require exactly min(m(Delta), a+3, d+2) DFA states when W starts and ends outside the padding letter and m is the least nondivisor. This gives the exact separation distribution among all shifts, a sharp one-state reversal gap, and the exact permutation-DFA state count for a unique marker.",
+  "artifact_file": "artifacts/siddsg7-shifted-core-dfa/results.txt",
+  "proof_file": "artifacts/siddsg7-shifted-core-dfa/README.md",
+  "reduction": {
+    "target": "Solve exact finite-state word separation for equal-length shifts of a common block between unary pads",
+    "argument": "Use the suffix period or one of two explicit transient constructions. Below all three sizes, either both prefixes align on a cycle or one transient uses every state and forces a unique sink. No such machine separates the pair."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Derives an exact parameter formula and its count and reversal consequences for arbitrary common shifted cores, with an exact reversible benchmark for a unique marker.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "Separation of unary-padded and shifted words"],
+    "prior_art": [
+      {"source": "arxiv", "ref": "1103.4513", "relation": "related"},
+      {"source": "arxiv", "ref": "2608.30928", "relation": "related"},
+      {"source": "other", "ref": "https://www.numdam.org/item/ITA_1996__30_1_81_0/", "relation": "related"},
+      {"source": "other", "ref": "https://github.com/Okidoki9903/unsolved-science/pull/2850", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Determines the exact state count on an infinite family containing one-marker pairs and arbitrary shared marked blocks.",
+    "why_it_matters": "Separates finite transient effects from cyclic divisibility in a case with constructive sharp bounds.",
+    "honest_size": "ant",
+    "honest_size_reason": "An exact solution in a restricted family of deterministic word-pair instances.",
+    "if_scaled": "The tail and cycle criteria could help classify words with several independently shifted blocks.",
+    "limits": "The general worst-case deterministic separation function and the permutation case for repeated marker cores remain open here."
+  },
+  "references": [
+    "https://arxiv.org/abs/1103.4513",
+    "https://arxiv.org/abs/2608.30928",
+    "https://www.numdam.org/item/ITA_1996__30_1_81_0/"
+  ]
+}
