@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10079",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Exact balanced-partition incidence counts", "Finite-field residue checks"],
+  "date": "2026-12-09",
+  "summary": "Every 66-edge non-two-colorable five-uniform hypergraph on 12 vertices is the small 11-point Witt design with an isolated vertex. The minimum when every point appears in an edge is therefore exactly 67. The same result classifies all size-66 cliques in the graph of five-sets on 12 points with intersection 1, 2 or 3.",
+  "artifact_file": "artifacts/siddsg7-twelve-vertex-equality/verify.py",
+  "proof_file": "artifacts/siddsg7-twelve-vertex-equality/README.md",
+  "reduction": {
+    "target": "Classify equality in the known twelve-point bound for non-two-colorable five-uniform hypergraphs",
+    "argument": "Use exact balanced-coloring counts for two and four marked vertices to force three degree vectors. Exclude the pair-covered vector by characterizing triple-degree residues and deriving a forbidden Ramsey coloring. A zero-degree pair merges to the unique Witt design and connected disjointness links prohibit a nontrivial split."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Classifies the equality case of the 66-edge bound on twelve points and gives the exact threshold when all twelve vertices appear in an edge.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "Twelve-point Property B and Johnson-scheme cliques"],
+    "prior_art": [
+      {"source": "other", "ref": "https://doi.org/10.34726/hss.2018.54401", "relation": "related"},
+      {"source": "other", "ref": "https://arxiv.org/abs/1706.01365", "relation": "related"},
+      {"source": "other", "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3588", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Completes the equality classification in a fixed-vertex non-two-colorability problem and sharpens the bound when every vertex is used.",
+    "why_it_matters": "Eliminates all genuinely twelve-point 66-edge instances and gives structural constraints for searches on related balanced-coloring extremal problems.",
+    "honest_size": "ant",
+    "honest_size_reason": "An exact fixed-vertex structural result. The unrestricted minimum is unchanged.",
+    "if_scaled": "The same pair and four-set identities could help classify equality or near equality for other vertex counts.",
+    "limits": "The proof is specific to 5-edges on 12 points and does not close the unrestricted Property B gap."
+  },
+  "references": ["https://doi.org/10.34726/hss.2018.54401", "https://arxiv.org/abs/1706.01365", "https://doi.org/10.2969/jmsj/04030393", "https://arxiv.org/abs/2403.05674"]
+}
