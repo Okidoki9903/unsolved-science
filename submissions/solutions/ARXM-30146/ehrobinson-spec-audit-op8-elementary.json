@@ -1,0 +1,22 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30146",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "acknowledges": [
+  "ARXM-30146/unbowedgod-spec-audit-halton-and-net-quantifiers"
+ ],
+ "summary": "Open Problem 8 in Larcher, 'Discrepancy estimates for sequences: new results and open problems' (arXiv:1407.2380v1, the ARXM-30146 source), asks for sharp growth bounds on B_L = max over K <= L of A_K, where A_K is the largest continued-fraction coefficient of 2^K sqrt(2). As printed it has an exact classical answer: 2^K sqrt(2) = sqrt(2^(2K+1)), and the largest partial quotient of sqrt(D) is 2 floor(sqrt(D)). So A_K = 2 floor(2^K sqrt(2)) and B_L = 2 floor(2^L sqrt(2)).",
+ "spec_issue": {
+  "loophole": "ARXM-30146 keeps the abstract of arXiv:1407.2380v1 as one open target. Section 3 introduces Open Problem 8 as preparation for Open Problem 7 (discrepancy of the Halton-Kronecker sequence (x_n, {n sqrt(2)})) and states: 'Let A_K denote the largest continued fraction coefficient of 2^K sqrt(2) for K = 1, 2, .... Give sharp bounds for the growth behaviour of B_L := max_{K<=L} A_K.' For each K, 2^K sqrt(2) = sqrt(D) with D = 2^(2K+1), an odd power of 2 and hence not a square. By the classical theory of quadratic surds, the expansion of sqrt(D) is [a_0; overline(a_1, ..., a_{p-1}, 2a_0)] with a_0 = floor(sqrt(D)). Every partial quotient after a_0 is a_i = floor((a_0 + P_i)/Q_i) with 0 <= P_i <= a_0 and Q_i >= 1, so a_i <= 2a_0, and the value 2a_0 closes each period. Hence A_K = 2 floor(2^K sqrt(2)) exactly (a_0 itself is smaller), and since this increases with K, B_L = A_L = 2 floor(2^L sqrt(2)), which is about 2^(L+1) sqrt(2). An exact integer computation of the periodic expansions for K = 1, ..., 12 confirms A_K = 4, 10, 22, 44, 90, 180, 362, 724, 1448, 2896, 5792, 11584, each equal to 2 floor(2^K sqrt(2)). For example, sqrt(8) = [2; overline(1, 4)] and sqrt(32) = [5; overline(1, 1, 1, 10)]. The printed question therefore has a closed-form answer from textbook facts, and that answer bears nothing on Open Problem 7. The intended statistic is presumably different, for example the largest coefficient among the first n quotients as a function of n, or the coefficients of a related non-quadratic number. As the record stands, the closed form could be scored as a 'solution' of Open Problem 8. The merged audit by unbowedgod treats the quantifiers of the Halton and net problems and does not mention Open Problem 8. Merged PR #1950 (thijsmissiaen) concerns Open Problem 16, and merged PR #790 contains the acknowledged audit. Issue #3586 lists the #1950 Lean file only. No open PR or issue concerns Open Problem 8.",
+  "proposed_fix": "Mark Open Problem 8 as answered as printed (A_K = 2 floor(2^K sqrt(2)), B_L = 2 floor(2^L sqrt(2)), by the classical bound a_i <= 2a_0 for quadratic surds sqrt(D)) and exclude it from scoring. If a target about continued fractions of 2^K sqrt(2) is kept, restate it with the intended statistic, for example a bound on the partial quotients a_1, ..., a_n as a function of n and K, as needed for Open Problem 7."
+ },
+ "references": [
+  "https://arxiv.org/abs/1407.2380v1"
+ ]
+}
