@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10101",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Van der Corput estimates", "Python exact integer controls"],
+  "date": "2026-12-09",
+  "summary": "The dyadic sum of absolute discrepancies of actual odd-even juggler fibers is O(M^(10/9)), improving the O(M^(7/6)) consequence of the published poor-fiber bound. The count of odd-even starts with an arbitrary specified set of second images therefore has uniform error O(X^(5/6)).",
+  "artifact_file": "artifacts/siddsg7-fiber-discrepancy/results.json",
+  "proof_file": "artifacts/siddsg7-fiber-discrepancy/README.md",
+  "reduction": {
+    "target": "Quantify a parity transition of the integer juggler map uniformly over arbitrary downstream target sets",
+    "argument": "Use the exact nested floor identity for the odd-even step. Apply first derivative bounds off the resonant fibers and second derivative bounds on them. Summed Erdős–Turán estimates with cutoff M^(2/9) give the claimed absolute discrepancy and power-saving parity densities for words composed of E and OE blocks with a short odd suffix."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Improves the dyadic absolute-error exponent from the previously available poor-fiber consequence and gives a quantitative target-set pullback for concatenations of actual OE and E transitions.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "Cochin's juggler papers and proof notes", "Prasad and Prasad parity heuristics"],
+    "prior_art": [
+      {"source": "other", "ref": "https://doi.org/10.5281/zenodo.22678164", "relation": "related"},
+      {"source": "other", "ref": "https://doi.org/10.5281/zenodo.22946276", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Controls a juggler transition with a power saving even when the next target set is adversarially selected.",
+    "why_it_matters": "Makes one part of the fair-coin model quantitative and composable without replacing intermediate floors by real powers.",
+    "honest_size": "ant",
+    "honest_size_reason": "A sharper estimate for a specific accelerated transition and a restricted language of parity words.",
+    "if_scaled": "Similar derivative splits could give stronger short-interval estimates for other transitions.",
+    "limits": "This does not bound arbitrary long words uniformly or establish universal termination."
+  },
+  "references": [
+    "https://doi.org/10.5281/zenodo.22678164",
+    "https://doi.org/10.5281/zenodo.22946276",
+    "https://assets.cambridge.org/97805213/39278/excerpt/9780521339278_excerpt.pdf"
+  ]
+}
