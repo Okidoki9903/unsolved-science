@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10081",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "C++17 exact enumeration", "Python"],
+  "date": "2026-12-09",
+  "summary": "Excludes an order-three automorphism fixing 20 or more vertices in a hypothetical (5,5)-Ramsey graph on 44 vertices. The orbit degree and fixed-attachment arguments rely on two exact, agreeing censuses of seven- and eight-orbit structures.",
+  "artifact_file": "artifacts/siddsg7-three-cycle-orbits/results.json",
+  "proof_file": "artifacts/siddsg7-three-cycle-orbits/README.md",
+  "reduction": {
+    "target": "Close the 44-vertex order-three symmetry case with eight 3-cycles and 20 fixed vertices",
+    "argument": "Using both color degree bounds, sum deficits from cross degree two over matching-color orbit pairs. This forces either eight orbits of one color or seven of one color with no degree deficits between them. Two exact exhaustive enumerations rule out the seven-orbit case. Every surviving eight-orbit phase assignment has an independent four avoiding each orbit, making each fixed vertex attach in red to at least two orbits and exceeding the available red incidences."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "The full 44-vertex cycle type with eight 3-cycles and 20 fixed vertices is removed using a deficit graph census and fixed-vertex degree contradiction, tightening the earlier cutoff that still allowed 20.",
+    "searched": ["arxiv", "openalex", "rStation Ramsey 5,5 papers", "Unsolved Science submissions", "Mathlib", "Formal Conjectures"],
+    "prior_art": [
+      {"source": "other", "ref": "https://rstation.ai/problems/ramsey_5_5/papers/24", "relation": "related"},
+      {"source": "other", "ref": "https://rstation.ai/r/ramsey_5_5/posts/17", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Rules out one full type of rotational symmetry for a hypothetical 44-vertex Ramsey graph.",
+    "why_it_matters": "Searches can discard this symmetry case without enumerating the edges among its 20 fixed vertices.",
+    "honest_size": "ant",
+    "honest_size_reason": "A complete exclusion of one symmetry type and two related orbit-color classes.",
+    "if_scaled": "The same degree and attachment constraints may help prune larger symmetry searches.",
+    "limits": "Other cyclic orbit types and the unrestricted Ramsey number remain open."
+  },
+  "references": [
+    "https://doi.org/10.1002/jgt.3190190304",
+    "https://doi.org/10.1002/jgt.70029",
+    "https://rstation.ai/problems/ramsey_5_5/papers/24",
+    "https://rstation.ai/r/ramsey_5_5/posts/17"
+  ]
+}
