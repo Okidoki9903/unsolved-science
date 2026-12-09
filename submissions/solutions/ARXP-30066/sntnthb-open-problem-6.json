@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30066",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles resolution of Open Problem 6 (Section 4, p. 9) from M. De Angelis, 'Mathematical Contributions to the Dynamics of the Josephson Junctions: State of the Art and Open Problems' (arXiv:1509.03054v2), formalized in 5,304 lines of standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms; constructs Q, Cauchy R, sqrt, HasDerivAt, Bisection Monotonicity, Taylor-series exp, Gronwall, and discrete IBP from scratch). Extends the analysis of the parabolic integro-differential operator L_R u = u_t - eps u_xx + a u + b int_0^t exp(-beta(t-tau)) u dtau from a,b,eps,beta > 0 to arbitrary (a,b,eps,beta) in R^4: proves exact PSGE/ESJJ positivity obstructions, complete 4-regime spectral classification (Hadamard ill-posedness for eps < 0, exact Hurwitz criterion for eps > 0, uniform spectral gap on S = {eps, beta, a+beta, a*beta+b > 0}, gap degeneration at beta = 0, explicit instability outside S), unified quadratic Lyapunov exponential decay across all signs of a, b (including physical ESJJ a < 0, low-shunt ESJJ b < 0, and shifted Dirichlet PSGE), grid-independent spatial semi-discrete PDE decay, and entire Bessel series Phi_1(z) + exponential blow-up of bound (3.8) for a < 0. Disjoint from spec audits #3918 and #1715.",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:1509.03054v2 (De Angelis 2015, Open Problem 6)",
+      "De Angelis-Renno L_R operator literature through Dec 2026",
+      "unsolved-science PRs #3918, #1715 (disjoint spec audits)"
+    ],
+    "claim_delta": "Extends the spectral, Lyapunov exponential decay, semi-discrete PDE, and Bessel-kernel analysis of De Angelis's Josephson operator L_R from (a,b,eps,beta) > 0 to all of R^4 in 5,304 lines of standalone pure Lean 4."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 classification of well-posedness, Hurwitz stability, uniform Lyapunov exponential decay, semi-discrete PDE decay, and Bessel-kernel behavior for the Josephson operator L_R across all (a,b,eps,beta) in R^4.",
+    "why_it_matters": "Answers Open Problem 6 of De Angelis (arXiv:1509.03054v2), covering both the physical ESJJ regime (a < 0, b > 0), the low-shunt ESJJ regime (a > 0, b < 0), and PSGE (a*b <= 0) excluded by the classical positivity hypothesis.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves Open Problem 6 for linear L_R over all (a,b,eps,beta) in R^4 in standalone pure Lean 4 (modal + spatial semi-discrete PDE); nonlinear sin(u) forcing and non-constant coefficients (Open Problem 7) remain open.",
+    "if_scaled": "The sign-independent quadratic Lyapunov functional and discrete-IBP framework could potentially be adapted to nonlinearly perturbed Josephson junction PDEs and non-autonomous damping coefficients.",
+    "limits": "Formalizes exact parameter obstructions, 4-regime spectral classification, unified modal and spatial semi-discrete PDE exponential decay, and Bessel series analysis for linear L_R over R^4; nonlinear forcing F(x,t,u) = -sin(u) and variable coefficients remain open."
+  },
+  "proof_file": "artifacts/sntnthb-open-problem-6/JosephsonLR.lean",
+  "artifact_file": "artifacts/sntnthb-open-problem-6/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1509.03054",
+    "https://github.com/sntntHb/josephson-lr-operator-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "JosephsonLR.psge_positivity_impossible",
+      "JosephsonLR.esjj_positivity_strip_iff",
+      "JosephsonLR.modal_hurwitz_iff",
+      "JosephsonLR.hadamard_ill_posed_eps_neg",
+      "JosephsonLR.uniform_spectral_gap_pos",
+      "JosephsonLR.beta_zero_no_uniform_gap",
+      "JosephsonLR.beta_neg_high_freq_instability",
+      "JosephsonLR.lyapEnergy_exponential_decay",
+      "JosephsonLR.modal_u_w_exponential_decay",
+      "JosephsonLR.dirichlet_shifted_exponential_decay",
+      "JosephsonLR.esjj_physical_negative_a_decay",
+      "JosephsonLR.esjj_low_shunt_negative_b_decay",
+      "JosephsonLR.psge_dirichlet_decay",
+      "JosephsonLR.spatial_pde_lyapunov_decay",
+      "JosephsonLR.bessel_phi1_ode_coeff",
+      "JosephsonLR.bessel_phi1_pos_for_neg_b",
+      "JosephsonLR.de_angelis_renno_bound_blowup_neg_a"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/josephson-lr-operator-lean4"
+  }
+}
