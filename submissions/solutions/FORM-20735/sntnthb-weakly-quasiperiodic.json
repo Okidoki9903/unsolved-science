@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20735",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles unconditional proof and 1,340-line standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms) formalization of Conjecture 3.3.13.2 (Florence Leve and Gwenael Richomme, WORDS 2013, arXiv:1304.6280 Section 6) as cataloged in Jean Neraud ('Ten Conferences WORDS: Open Problems and Conjectures', arXiv:1705.04055, Section 3.3), completely disjoint from Question 3.6.17.2 (PR #2831). Removes both extra hypotheses of Leve-Richomme Proposition 6.1 (aperiodicity of f^omega(a) and all letters growing), proving that every non-erasing morphism f prolongable on a with f(a) not a power of a and f^omega(a) quasiperiodic is weakly quasiperiodic on infinite words (Form20735.conjecture_3_3_13_2), and moreover admits an explicit ultimately periodic witness u v^omega with u, v non-empty (Form20735.conjecture_3_3_13_2_ultPer).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:1705.04055 (Neraud WORDS, Conjecture 3.3.13.2)",
+      "Leve-Richomme arXiv:1304.6280 Sec. 6 through Dec 2026",
+      "unsolved-science FORM-20735 (disjoint from PR #2831)"
+    ],
+    "claim_delta": "Proves Conjecture 3.3.13.2 of Leve and Richomme (WORDS 2013) unconditionally for all non-erasing prolongable morphisms generating a quasiperiodic infinite word with f(a) not a power of a, with an ultimately periodic witness u v^omega in standalone Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 unconditional proof of Conjecture 3.3.13.2 (Leve & Richomme, WORDS 2013) with an explicit ultimately periodic non-quasiperiodic witness u v^omega.",
+    "why_it_matters": "Removes both the all-letters-growing and aperiodicity restrictions of Leve-Richomme Proposition 6.1 (2013), resolving Conjecture 3.3.13.2 in Neraud's WORDS open-problems survey (arXiv:1705.04055).",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves Conjecture 3.3.13.2 unconditionally in standalone Lean 4 with an explicit ultimately periodic witness; other open questions in Neraud's WORDS survey (such as Question 3.3.13.1 on decidability) remain open.",
+    "if_scaled": "The return-word and minimal-period reduction techniques could potentially aid decidability analyses for weak quasiperiodicity of general non-erasing morphisms.",
+    "limits": "Resolves Conjecture 3.3.13.2 for all non-erasing prolongable morphisms with f^omega(a) quasiperiodic and f(a) not a power of a; decidability of quasiperiodicity of f^omega(a) (Question 3.3.13.1) and other open problems in arXiv:1705.04055 remain open."
+  },
+  "proof_file": "artifacts/sntnthb-weakly-quasiperiodic/Form20735WordsOpen.lean",
+  "artifact_file": "artifacts/sntnthb-weakly-quasiperiodic/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1705.04055",
+    "https://arxiv.org/abs/1304.6280",
+    "https://github.com/sntntHb/weakly-quasiperiodic-morphisms-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "Form20735.conjecture_3_3_13_2",
+      "Form20735.conjecture_3_3_13_2_ultPer"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/weakly-quasiperiodic-morphisms-lean4"
+  }
+}
