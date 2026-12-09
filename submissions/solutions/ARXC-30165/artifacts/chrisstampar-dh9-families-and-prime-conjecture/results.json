@@ -1,0 +1,121 @@
+{
+ "problem_id": "ARXC-30165",
+ "statement": "C(1,e), e = (3^(m-1)-1)/2 + 3^h + 1, 0 <= h <= m-1",
+ "families_odd_m_Q2_Q3_fail_iff": {
+  "h=0": "never",
+  "h=1": "never",
+  "h=2": "3|m",
+  "h=3": "never",
+  "h=4": "5|m",
+  "h=5": "3|m",
+  "h=6": "7|m or 9|m",
+  "h=7": "never",
+  "h=8": "3|m",
+  "h=9": "5|m",
+  "h=m-1": "always",
+  "h=m-2": "never",
+  "h=m-3": "9|m",
+  "h=m-4": "3|m",
+  "h=m-5": "81|m",
+  "h=m-6": "5|m",
+  "h=m-7": "3|m",
+  "h=m-8": "7|m",
+  "h=m-9": "never",
+  "h=m-10": "3|m"
+ },
+ "conjecture": "for prime m >= 5, C(1,e) is optimal iff h != m-1; verified for h <= 9 or h >= m-10 (all primes) and for all h at m <= 19",
+ "composite_not_explained_by_h_eq_minus1_mod_d": [
+  [
+   9,
+   6
+  ],
+  [
+   81,
+   76
+  ]
+ ],
+ "composite_note": "(9,6) was found by k-sandhu. Families k = 3, 5, 7 have bad factors of degree 9, 81, 729 (none for k = 9); (729,722) is already explained since 722 = -1 mod 3.",
+ "checks": {
+  "flint_vs_pari_families_agree": "20/20",
+  "brute_force_vs_families": "148/148 family-vs-search comparisons, covering all 99 (m,h) with odd 3 <= m <= 19"
+ },
+ "writeup": "SOLUTION.md",
+ "files": [
+  {
+   "path": "SOLUTION.md",
+   "sha256": "22c1379b52636d061827f719d945ddd6eeb56f2346db8b5be0a0975eb85c4639"
+  },
+  {
+   "path": "bf.c",
+   "sha256": "11c1f6d10e89762ea2725a6ce83b03a8dec84bd614946fbbe6a2a22c775f4eab"
+  },
+  {
+   "path": "classify.py",
+   "sha256": "3364ad2e247b6c2d0439716e6c9ee6a8c5274a31f6513479bda4aaf0fda72c11"
+  },
+  {
+   "path": "classify_pari.py",
+   "sha256": "e746d7119fed55527e0c5d312e1e48a2e9e5bed546439ea6fc48264b41dbefb3"
+  },
+  {
+   "path": "crosscheck.py",
+   "sha256": "76059ed054bfcae6bfe06e6bd7aa3efd7da82cd726529b63ca25f6744c162632"
+  },
+  {
+   "path": "crosscheck_pari.py",
+   "sha256": "7547328bfcfa7bf23fa76a06adb2d74b28c2e8bf175906b8634c85b94bb18f4b"
+  },
+  {
+   "path": "out/class_dh9_high.jsonl",
+   "sha256": "6e0cb5b3aad441dae8807131b1cc683c0239c7d5900260d58073965f16bf7c5c"
+  },
+  {
+   "path": "out/class_dh9_low.jsonl",
+   "sha256": "a6ed360d6fad8261c6baaf6fea769df6239042daad7bde611ebc2821803292b9"
+  },
+  {
+   "path": "out/dh9_m11.txt",
+   "sha256": "b7175bd92ed9563882a72ac24cc1e236fb32440e8be83aec3685d4c537781972"
+  },
+  {
+   "path": "out/dh9_m13.txt",
+   "sha256": "8542e63d4fb52243d65e9fe06082795dee9803201f98ec431ca75ea1df6f3064"
+  },
+  {
+   "path": "out/dh9_m15.txt",
+   "sha256": "d6dd5fe29e4f4e3e373ab338b682754c7ac59322fdfade27a81386535d235057"
+  },
+  {
+   "path": "out/dh9_m17.txt",
+   "sha256": "101242216ff576b6d79cf4aff0436d49a5aa6f77000b66338ee316551a77d0c6"
+  },
+  {
+   "path": "out/dh9_m19.txt",
+   "sha256": "cc6cfe88da797503d7b773e2f4e9a662b0ca32190424d8f46d24a8b846d8d185"
+  },
+  {
+   "path": "out/dh9_m3.txt",
+   "sha256": "be9a835343ad5982dfa72f6f199aa5e54fa7538cd261f7e2e0bf0baa45c8bd4f"
+  },
+  {
+   "path": "out/dh9_m5.txt",
+   "sha256": "2ea05018d9b10fc89f9c017b002a90e27fe0b86e22cbc835811108905fdd1f17"
+  },
+  {
+   "path": "out/dh9_m7.txt",
+   "sha256": "00b55466175c06ef106c7c8861f85424048fe4c0434bcfdccf9f6915c9c11f8c"
+  },
+  {
+   "path": "out/dh9_m9.txt",
+   "sha256": "e958aa933ef037bd76fd6ba2b4fd71259020a8acaac2be0326f43125b2dfe6b5"
+  },
+  {
+   "path": "out/pari/class_dh9_pari.jsonl",
+   "sha256": "c9e515dfae8d971aaf439125722690d3adf3d9cf5f121bffe407419ad242c62b"
+  },
+  {
+   "path": "run_bf.sh",
+   "sha256": "b51936f39c18fd3459a879e4e9e16151d6860b2a753a9582cc967429b67b4eb3"
+  }
+ ]
+}
