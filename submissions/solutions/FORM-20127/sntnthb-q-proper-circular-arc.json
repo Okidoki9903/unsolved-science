@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20127",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles structural resolution and 2,749-line standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms) formalization for Problem 6 (q-proper circular-arc graphs) of G. Duran, L. N. Grippo, and M. D. Safe ('Structural results on circular-arc graphs and circle graphs: A survey and the main open problems', Discrete Applied Mathematics 164(2), 2014, pp. 427-444). Proves: (1) universal clique-number containment bound K_m vee H in q-PCA -> m(n - 2 omega) <= nq (universal_clique_containment_bound); (2) complete iff characterization K_m vee C_k^t in q-PCA <-> m(k - 2t - 2) <= kq for all t >= 0, k >= 2t + 3, m >= 0, q >= 0 (joinClique_cyclePower_qpca_iff); (3) explicit 2-parameter infinite family F_{q,t} = K_{(2t+3)q+1} vee C_{2t+3}^t of minimal forbidden induced subgraphs for q-PCA inside (q+1)-PCA for every q >= 0, generalizing Tucker's (1974) family and proving the strict hierarchy q-PCA < (q+1)-PCA (F_qt_minimal_forbidden, qpca_strict_hierarchy); (4) complete iff classification of all minimal forbidden complete split graphs K_m vee rK_1 for q-PCA (count Theta(sqrt(q)), vs. 1 for q-PIG) (completeSplit_minimal_forbidden_iff); and (5) strict separation q-PIG < q-PCA cap INT for every q >= 1 via K_{q+1} vee 3K_1 (qpca_strictly_contains_qpig_on_interval). Completely disjoint from open PR #2392 (Problem 8: Helly circle split composition).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Duran-Grippo-Safe (2014) DAM 164(2), Problem 6 (q-PCA)",
+      "q-proper circular-arc forbidden subgraphs through Dec 2026",
+      "unsolved-science PR #2392 (disjoint: Problem 8 Helly circle)"
+    ],
+    "claim_delta": "Characterizes q-PCA joins K_m vee C_k^t, classifies all minimal forbidden complete split graphs, constructs an infinite family F_{q,t} of minimal forbidden subgraphs for every q >= 0, and proves q-PIG < q-PCA cap INT in standalone Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 proof characterizing q-PCA joins K_m vee C_k^t, classifying all minimal forbidden complete split graphs, constructing minimal forbidden family F_{q,t}, and separating q-PIG from q-PCA cap INT.",
+    "why_it_matters": "Advances Problem 6 of Duran-Grippo-Safe (2014) by resolving q-proper circular-arc membership and minimal forbidden induced subgraphs across complete split graphs, generalized wheels, and cycle-power joins.",
+    "honest_size": "brick",
+    "honest_size_reason": "Proves exact q-PCA characterizations for K_m vee C_k^t, classifies all minimal forbidden complete split graphs, builds infinite minimal forbidden family F_{q,t}, and separates q-PIG; general graphs in q-PCA (q >= 1) remain open.",
+    "if_scaled": "The circular boundary double-counting lemma and uniform-block arc constructions could potentially classify further forbidden families for q-proper circular-arc graphs.",
+    "limits": "Characterizes K_m vee C_k^t, classifies all minimal forbidden complete split graphs, proves infinite minimal forbidden family F_{q,t} and q-PIG < q-PCA cap INT; a complete minimal forbidden induced subgraph list for arbitrary general graphs in q-PCA (q >= 1) remains open."
+  },
+  "proof_file": "artifacts/sntnthb-q-proper-circular-arc/QProperCircularArc.lean",
+  "artifact_file": "artifacts/sntnthb-q-proper-circular-arc/PROOF.md",
+  "references": [
+    "https://doi.org/10.1016/j.dam.2013.01.006",
+    "https://github.com/sntntHb/q-proper-circular-arc-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "QProperCircularArc.universal_clique_containment_bound",
+      "QProperCircularArc.joinClique_cyclePower_qpca_iff",
+      "QProperCircularArc.F_qt_minimal_forbidden",
+      "QProperCircularArc.F_qt_in_next_level",
+      "QProperCircularArc.qpca_strict_hierarchy",
+      "QProperCircularArc.completeSplit_minimal_forbidden_iff",
+      "QProperCircularArc.qpca_strictly_contains_qpig_on_interval"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/q-proper-circular-arc-lean4"
+  }
+}
