@@ -1,0 +1,22 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30007",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "acknowledges": [
+  "ARXM-30007/unbowedgod-spec-audit-wavelet-set-claim-boundaries"
+ ],
+ "summary": "Two problems in Bownik-Rzeszotnik, 'Open problems in wavelet theory' (arXiv:1905.08230v1, the ARXM-30007 source), are false as printed because of misprints. Problem 2.5 (Baggett's problem) uses the dilation 'Df(x) = sqrt(2) f(x)', which drops the argument 2x. With that D, every D^j V(psi) equals V(psi), so the intersection is never {0}. Problem 3.3 asks whether Calderon's formula, with right-hand side 1, holds for every orthonormal wavelet for (A, Gamma). For Gamma = 2Z the correct value is the covolume 2, as an explicit Shannon-type wavelet shows.",
+ "spec_issue": {
+  "loophole": "ARXM-30007 keeps the abstract of arXiv:1905.08230v1 as one open target. (1) Before Problem 2.5 the survey defines V_j = D^j(V(psi)), 'where Df(x) = sqrt(2) f(x) is a dilation operator', and Problem 2.5 asks: 'Let psi be a Parseval wavelet with the space of negative dilates V = V(psi). Is it true that the intersection over j in Z of D^j(V(psi)) is {0}?' With D as printed, D is multiplication by the scalar sqrt(2), so D^j V = V for every j and the intersection is V(psi). This is nonzero for every Parseval wavelet. For the Haar wavelet, h = psi_{-1,0} = 2^(-1/2)(1_[0,1) - 1_[1,2)) has norm 1 and lies in V(psi). So the printed question has the trivial answer no. The intended operator is the dyadic dilation Df(x) = sqrt(2) f(2x), used in (M1) and in Definition 2.1, for which Problem 2.5 is Baggett's well-known open problem. (2) Definition 3.1 allows any full-rank lattice Gamma, with psi_{j,k}(x) = |det A|^{j/2} psi(A^j x - k), k in Gamma, and the survey normalizes psi-hat(xi) = integral of psi(x) e^(-2 pi i x xi) dx. Problem 3.3 asks: 'Does Calderon's formula, the sum over j in Z of |psi-hat((A^T)^j xi)|^2 = 1 for a.e. xi, hold for any orthonormal (or Parseval) wavelet psi associated with (A, Gamma)?' For a general lattice the right-hand side must be covol(Gamma) = |det P| (Gamma = P Z^n). The survey's own reduction, which replaces psi by |det P|^(1/2) psi(P .), changes the normalization. Counterexample to the printed formula: n = 1, A = 2, Gamma = 2Z, W = [-1/2, -1/4) union [1/4, 1/2), psi-hat = sqrt(2) 1_W. W is a fundamental domain for the dual lattice (1/2)Z and has measure 1/2, so the exponentials with frequencies in 2Z, times sqrt(2), form an orthonormal basis of L^2(W). The dyadic dilates 2^j W partition R minus {0}, so psi is an orthonormal wavelet for (2, 2Z). For xi in (1/4, 1/2) only j = 0 contributes, and the sum equals 2, not 1. Problem 3.3 with right-hand side covol(Gamma), or with Gamma = Z^n, is presumably the question meant; the survey attributes its explicit formulation to its reference [14] (Bownik-Lemvig). As the record stands, these one-line observations could be scored as 'disproofs' of Problems 2.5 and 3.3. The merged audit by unbowedgod (PR #1075) treats Problems 2.3 and 3.2 and does not mention these misprints. Open PR #2632 (s66lem) concerns Problem 2.7, and open PR #4735 (sntntHb) concerns Problem 3.6. Open PR #3496 (Jakeybakeypants) matched the search through ARXB-30007 and contains no ARXM-30007 file. No issue concerns Problems 2.5 or 3.3.",
+  "proposed_fix": "Correct the dilation before Problem 2.5 to Df(x) = sqrt(2) f(2x). Correct the right-hand side of (3.7) in Problem 3.3 to covol(Gamma) (equivalently, state the problem for Gamma = Z^n). Do not credit answers that rest on the printed forms, and give both problems their own records with the corrected statements."
+ },
+ "references": [
+  "https://arxiv.org/abs/1905.08230v1"
+ ]
+}
