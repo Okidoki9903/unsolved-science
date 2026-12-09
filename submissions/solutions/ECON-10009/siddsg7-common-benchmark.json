@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ECON-10009",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Python exact rational arithmetic", "SciPy linear programming cross-check"],
+  "date": "2026-12-09",
+  "summary": "Sharp common-benchmark bounds on fund home bias across 142 group-years. Allowing any world capital weights and using the minimum home share across three issuer mappings still yields at least three of seven balanced 2020 groups with home overweight, including at least two gaps above ten percentage points.",
+  "artifact_file": "artifacts/siddsg7-common-benchmark/results.json",
+  "proof_file": "artifacts/siddsg7-common-benchmark/README.md",
+  "reduction": {
+    "target": "Bound home overweight across disjoint investment-fund domiciles without measuring global market-cap weights",
+    "argument": "Different domiciles place incompatible lower bounds on the weights of their own markets in one common benchmark. Sorting the minimum required weights gives the sharp count of forced overweights. A finite prefix formula yields the sharp worst-group absolute and normalized gaps, and a fractional allocation of benchmark weight by equity book size gives the smallest aggregate positive excess."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "A common-benchmark simplex produces a sharp joint lower bound on the number, size, and dollar-weighted magnitude of domestic overweights even after minimizing shares across the three published issuer mappings.",
+    "searched": ["arxiv", "openalex", "GCAP research and datasets", "Federal Reserve data note", "IMF research", "Unsolved Science submissions"],
+    "prior_art": [
+      {"source": "other", "ref": "https://github.com/global-capital-allocation-project/redrawing-the-map", "relation": "related"},
+      {"source": "other", "ref": "https://www.federalreserve.gov/econres/notes/feds-notes/globalization-and-the-reach-of-multinationals-implications-for-portfolio-20201218.html", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Shows how much domestic equity concentration must persist even when the world benchmark is free to favor the observations.",
+    "why_it_matters": "It tests whether plausible measurement choices alone can make all the observed portfolios fit one common benchmark.",
+    "honest_size": "ant",
+    "honest_size_reason": "An exact joint bound for a defined panel of fund domiciles.",
+    "if_scaled": "The same bounds could be applied to other non-overlapping investor groups and ultimately to look-through household positions.",
+    "limits": "The data describe legal fund domiciles. Unknown benchmark weights leave the identities of the forced overweights and their causes unresolved."
+  },
+  "references": [
+    "https://www.globalcapitalallocation.com/data",
+    "https://globalcapitalallocation.s3.us-east-2.amazonaws.com/FundHoldingsStatistics_ReadMe.pdf",
+    "https://doi.org/10.1086/705688",
+    "https://github.com/global-capital-allocation-project/redrawing-the-map"
+  ]
+}
