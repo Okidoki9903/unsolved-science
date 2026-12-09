@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21194",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles resolution and 2,946-line standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms) formalization of the hexagonal-shape branch of Problem 5.1 in Eszter K. Horvath ('Islands: from coding theory to enumerative combinatorics and to lattice theory - overview and open problems', Miskolc Mathematical Notes 14(3), 2013, pp. 927-939). On the hexagonal triangular-grid board H(n) of side length n >= 1 (with 3n^2 + 3n + 1 vertices and 6n^2 unit triangles), proves: (1) soundness & nesting-depth height-function realization (island_compat, laminar_realization, maximal_exact_islands); (2) the Hexagonal Uncovered Vertex Lemma (every pairwise vertex-disjoint collection of proper sub-hexagons of H(n) for n >= 2 leaves >= 7 vertices uncovered) yielding the sharp upper bound f_hex(n) <= floor((3n^2 + 3n + 1)/7) for all n >= 1; (3) the Eisenstein lattice L_7 = {(x,y) : (3x+y) mod 7 = 0} lower bound 3n^2 - 9n + 14 <= 7 f_hex(n) for all n >= 2, establishing the exact quadratic asymptotic density lim f_hex(n)/n^2 = 3/7; and (4) the exact minimum cardinality of maximal hexagonal island systems g_hex(n) = n for all n >= 1. Completely disjoint from open PR #3747 (which targets Problems 9.1 and 10.1).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Horvath (2013) Miskolc Math. Notes 14(3), Problem 5.1",
+      "hexagonal islands literature through Dec 2026",
+      "unsolved-science PR #3747 (disjoint: Problems 9.1 & 10.1)"
+    ],
+    "claim_delta": "Resolves the hexagonal-shape branch of Horvath Problem 5.1 (sharp upper bound, exact asymptotic density 3/7, and exact g_hex(n) = n for all n >= 1) in standalone Init-only Lean 4, disjoint from PR #3747."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 proof of sharp extremal bounds, exact asymptotic density 3/7, and exact minimum maximal-system size g_hex(n) = n for hexagonal islands on the triangular grid.",
+    "why_it_matters": "Answers Problem 5.1 of Horvath (2013) for regular hexagonal islands on the triangular grid, establishing both extremal functions f_hex(n) (asymptotically 3n^2/7) and g_hex(n) = n.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves Problem 5.1 for regular hexagonal islands (upper bound, Eisenstein lower bound, density 3/7, and exact g_hex(n) = n) in standalone Lean 4; other shapes (diamonds, trapezoids, parallelograms) remain open.",
+    "if_scaled": "The uncovered-vertex + lattice-tiling + quadratic packing-bound framework could potentially determine asymptotic densities and minimal maximal sizes for other triangular-grid shapes.",
+    "limits": "Proves the sharp upper bound floor((3n^2+3n+1)/7), exact asymptotic density 3/7, and exact g_hex(n) = n for hexagonal islands; exact closed-form f_hex(n) for all n and non-hexagonal shapes in Problem 5.1 remain open."
+  },
+  "proof_file": "artifacts/sntnthb-hexagonal-islands/HexagonalIslands.lean",
+  "artifact_file": "artifacts/sntnthb-hexagonal-islands/PROOF.md",
+  "references": [
+    "https://doi.org/10.18514/MMN.2013.798",
+    "https://github.com/sntntHb/hexagonal-islands-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "HexagonalIslands.island_compat",
+      "HexagonalIslands.laminar_realization",
+      "HexagonalIslands.disj_proper_sum_le",
+      "HexagonalIslands.hex_island_upper_bound",
+      "HexagonalIslands.hex_island_lower_bound",
+      "HexagonalIslands.hex_island_asymptotic_density",
+      "HexagonalIslands.g_hex_exact"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/hexagonal-islands-lean4"
+  }
+}
