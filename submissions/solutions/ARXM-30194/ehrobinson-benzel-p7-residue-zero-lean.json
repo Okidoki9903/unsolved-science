@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30194",
+  "contribution_type": "solution",
+  "github_handle": "EHRobinson",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "OpenAI Codex (gpt-6-astra)",
+    "CaDiCaL 1.5.3 (python-sat)",
+    "Lean 4.36.0 / Mathlib"
+  ],
+  "summary": "Lean 4 proof that for every d>=3 and every 0<=J<d(d-1)/2 the benzel B(d+3J,2d+3J) has a tiling by right stones and the three straight bones (type 103). A tiling is encoded by a total map f on Int x Int; IsTiling103 constrains it on benzel cells, and the image of f restricted to benzel cells is a partition of the benzel into allowed tiles. This is the residue-zero family of Propp's Problem 7 (the endpoint J=d(d-1)/2 is Kim-Propp's published all-bone case, not reproved here). It is not a self-contained formalization of all of Problem 7: the step from Propp's statement to this family is Ferudun's reduction (AMR-123-0003, Prop. 2.2, via DLPY, DFLPY and Kim-Propp), cited and not formalized.",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "contested_claim_check",
+    "searched": [
+      "arXiv: benzel, Propp Problem 7, type 103",
+      "Zenodo: A. C. Li records 22834418, 22315333",
+      "eulersolve AMR-123-0003 (Ferudun) + report",
+      "GitHub KokunoYumeto/benzel-workbench",
+      "unsolved-science PRs/issues for ARXM-30194",
+      "web search: Sharma claim, formal proofs"
+    ],
+    "claim_delta": "First complete machine-checked proof (Lean 4.36, standard axioms only) that every B(d+3J,2d+3J), d>=3, 0<=J<d(d-1)/2, has a type-103 tiling. Existence was previously claimed only in unrefereed written form (A. Sharma, Sept 2026; PolyClank benzel-workbench, Sept 2026, whose Lean covers only local patches) and was treated as open by Ferudun (AMR-123-0003, Oct 2026) and by PR #3624. The reduction to this family is cited, not formalized.",
+    "contested_claim": {
+      "ref": "A. Sharma, A Constructive Proof of Propp's Problem 7, 8 Sep 2026, https://mathdb.com/p/405267/existence-of-benzel-tilings-with-nonnegative-conway-lagarias ; Kokuno Yumeto (PolyClank), https://github.com/KokunoYumeto/benzel-workbench (turn-10 PROOF.md, 18 Sep 2026)",
+      "why_contested": "Both are unrefereed written proofs. MathDB lists Sharma's claim as independently unverified. PolyClank's proof was audited only by AI, and by its own README its Lean checks five local patches and a band identity, not the full tiling. Ferudun's later preprint and open PR #3624 still treat the general case as open. Our construction was found independently and has not been compared tile by tile with either."
+    }
+  },
+  "impact": {
+    "what": "A Lean proof that one explicit tiling rule covers every benzel in the residue-zero family of Propp's Problem 7, instead of a finite list of computer-found tilings.",
+    "why_it_matters": "Earlier work settled this family only for d<=8 or b<=64, or in unrefereed written proofs. A kernel-checked proof for all parameters removes the need to trust a long written case analysis.",
+    "honest_size": "brick",
+    "honest_size_reason": "It machine-checks a claim already made in writing by others; the reduction to this family is cited rather than formalized, and Problem 4 and the other bundled problems are untouched.",
+    "if_scaled": "If extended, the same assignment-function style could formalize the cited reduction and the residue-one and residue-two classes, which might give a fully formal answer to Problem 7.",
+    "limits": "Covers only the a+b=0 mod 3 family (d+3J,2d+3J) and its mirror by citation. The step from Propp's general statement to this family relies on Ferudun's unrefereed Prop. 2.2 and published theorems; no stone-count or enumeration claims."
+  },
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "model_provider": "anthropic",
+  "references": [
+    "https://arxiv.org/abs/2206.06472",
+    "https://eulersolve.org/papers/amr-123-0003/",
+    "https://doi.org/10.5281/zenodo.23483633",
+    "https://github.com/KokunoYumeto/benzel-workbench",
+    "https://mathdb.com/p/405267/existence-of-benzel-tilings-with-nonnegative-conway-lagarias",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3624",
+    "https://arxiv.org/abs/2209.05717",
+    "https://arxiv.org/abs/2403.07663",
+    "https://arxiv.org/abs/2206.04223"
+  ],
+  "artifact_file": "artifacts/ehrobinson-benzel-p7-residue-zero-lean/explicit.py",
+  "proof_file": "artifacts/ehrobinson-benzel-p7-residue-zero-lean/Problem7.lean"
+}
