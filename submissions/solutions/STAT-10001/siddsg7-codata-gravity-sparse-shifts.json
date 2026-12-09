@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "STAT-10001",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Exact rational GLS", "Exhaustive record-support profiling"],
+  "date": "2026-12-09",
+  "summary": "On the 16 unexpanded CODATA 2022 gravitational-constant measurements, arbitrary shifts in at most six records still leave a minimum chi-square of 20.785 on 9 degrees of freedom (conservative p=0.01364). A fit with separate laboratory and method offsets also leaves chi-square 16.091 on 3 degrees of freedom. Both tests assume the quoted Gaussian covariance.",
+  "artifact_file": "artifacts/siddsg7-codata-gravity-sparse-shifts/results.json",
+  "proof_file": "artifacts/siddsg7-codata-gravity-sparse-shifts/README.md",
+  "reduction": {
+    "target": "Distinguish a small number of arbitrary observation offsets from shared laboratory and method offsets in a historical precision-measurement table",
+    "argument": "Profile out record corrections via marginal subset GLS, enumerate supports exactly using covariance blocks, and use the chi-square statistic of the best support as a conservative test. Independently check optima with mean-free contrasts."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Gives a covariance-aware sparse-support frontier and conservative fixed-budget tests and intervals, together with a method-and-laboratory contrast obstruction on the published CODATA inputs.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "Gravitation metrology outlier and contrast studies"],
+    "prior_art": [
+      {"source": "other", "ref": "https://doi.org/10.1103/RevModPhys.97.025002", "relation": "related"},
+      {"source": "other", "ref": "https://doi.org/10.1088/1681-7575/ab3365", "relation": "related"},
+      {"source": "other", "ref": "https://doi.org/10.1088/1681-7575/ae570f", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Quantifies why a few isolated corrections or additive group offsets cannot rescue the original input covariance model.",
+    "why_it_matters": "Distinguishes different explanations of disagreement on the same metrological evidence.",
+    "honest_size": "ant",
+    "honest_size_reason": "An exact finite-data sensitivity analysis of sixteen historically published measurements.",
+    "if_scaled": "The same conservative profiling could compare sparse-bias explanations across other calibration and metrology tables.",
+    "limits": "The inference depends on joint Gaussian noise with the unexpanded covariance. It neither identifies causal errors nor incorporates measurements added after the published table."
+  },
+  "references": [
+    "https://doi.org/10.1103/RevModPhys.97.025002",
+    "https://doi.org/10.1088/1681-7575/ab3365",
+    "https://doi.org/10.1088/1681-7575/ae570f"
+  ]
+}
