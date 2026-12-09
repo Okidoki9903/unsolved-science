@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21220",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles resolution and 3,626-line standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms) formalization of Shmuel Friedland's Section 6 non-bipartite k-matching exponential growth conjecture ('Results and open problems in matchings in regular graphs', arXiv:1112.5632, lines 574-575) in stronger form for all loopless r-regular multigraphs theta(k,n,r) (and hence omega(k,n,r)), together with explicit positive non-bipartite monomer-dimer entropy lower bounds addressing Section 7 Open Problem 1. Proves from first principles: (1) Petersen's 2-Factor Theorem for loopless 2r-regular multigraphs via cycle-peeling Eulerian orientation and augmenting-path Hall's Marriage Theorem (petersen_two_factor); (2) exact FKM and unified binomial lower bounds for loopless 2-regular and 2l-regular multigraphs; (3) via exact edge-doubling phi(k, 2G) = 2^k phi(k, G), 2^k * phi(k, G) >= fkmMin(N, k) >= C(floor(N/3), k) * 3^k for all loopless r-regular multigraphs (r >= 1); (4) uniform exponential growth omega(k,n,r) >= theta(k,n,r) >= (3/2)^(pn) for all p in (0, 2/3) and k in [pn, floor(2n/3)] (friedland_sec6_exponential_growth, friedland_sec6_density_exponential); and (5) a complementary r-dependent greedy lower bound (greedy_matching_lower_bound). Completely disjoint from open PR #2988 (minimum k-haffnian mu_{k,n}).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:1112.5632 (Friedland, Section 6 & Section 7)",
+      "non-bipartite k-matching lower bounds through Dec 2026",
+      "unsolved-science PR #2988 (disjoint: k-haffnian mu_{k,n})"
+    ],
+    "claim_delta": "Resolves Friedland's Section 6 non-bipartite k-matching exponential growth conjecture in stronger multigraph form (theta(k,n,r) >= (3/2)^(pn)) and establishes positive non-bipartite entropy lower bounds in standalone Init-only Lean 4, disjoint from PR #2988."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 proof of Petersen's 2-Factor Theorem, FKM/binomial k-matching bounds for all loopless r-regular multigraphs, and Friedland's Section 6 exponential growth conjecture.",
+    "why_it_matters": "Resolves Friedland's Section 6 non-bipartite k-matching conjecture for all r >= 2 and p in (0, 2/3) and gives explicit positive lower bounds for Section 7 Open Problem 1.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves Friedland's Section 6 non-bipartite k-matching conjecture and gives positive entropy lower bounds for Section 7 Open Problem 1 in standalone Lean 4; exact ALMC, weak van der Waerden, and Open Problem 2 remain open.",
+    "if_scaled": "The Petersen 2-factor + FKM reduction and edge-doubling method could potentially combine with non-bipartite entropy inequalities to sharpen Section 7 Open Problem 1.",
+    "limits": "Resolves Section 6 exponential growth for all p in (0, 2/3) and gives positive lower bounds for Section 7 Open Problem 1; exact optimal non-bipartite ALMC constant, weak van der Waerden for haffnians (Eq. 6.8), and Section 7 Open Problem 2 remain open."
+  },
+  "proof_file": "artifacts/sntnthb-sec6-matchings/Form21220.lean",
+  "artifact_file": "artifacts/sntnthb-sec6-matchings/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1112.5632",
+    "https://github.com/sntntHb/regular-graph-matchings-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "Form21220.petersen_two_factor",
+      "Form21220.two_regular_fkm_lower_bound",
+      "Form21220.even_regular_fkm_lower_bound",
+      "Form21220.regular_fkm_lower_bound",
+      "Form21220.friedland_sec6_exponential_growth",
+      "Form21220.friedland_sec6_density_exponential",
+      "Form21220.greedy_matching_lower_bound"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/regular-graph-matchings-lean4"
+  }
+}
