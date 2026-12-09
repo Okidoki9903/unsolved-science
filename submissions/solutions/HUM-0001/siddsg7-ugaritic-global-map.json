@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HUM-0001",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Python exact branch-and-bound", "Independent edit dynamic program"],
+  "date": "2026-12-09",
+  "summary": "On 2,182 annotated Ugaritic forms, the exact best joint coverage under one sign-to-character function is 1,347 without gaps, 1,472 with one boundary gap, 1,894 with one unrestricted gap, and 2,107 with up to two gaps. The same sign map can attain all four optima and is unique for the no-gap and unrestricted one-gap rules.",
+  "artifact_file": "artifacts/siddsg7-ugaritic-global-map/results.json",
+  "proof_file": "artifacts/siddsg7-ugaritic-global-map/README.md",
+  "reduction": {
+    "target": "Separate a deterministic sign mapping's attainable gold-cognate coverage from the permitted word-alignment gaps",
+    "argument": "Represent each allowed monotone alignment as a partial function. Optimize the count of queries whose gold variants agree with one global function. The surviving compatible plans give exact branch bounds. Forbidding each optimal correspondence and reoptimizing gives exact sign margins."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Gives four exact gold-informed coverage ceilings for one deterministic function and certifies that the large boundary versus interior gap effect occurs at the same optimum map.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "Ugaritic alphabet and cognate benchmarks"],
+    "prior_art": [
+      {"source": "other", "ref": "https://aclanthology.org/P10-1107/", "relation": "related"},
+      {"source": "other", "ref": "https://aclanthology.org/P19-1303/", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Shows how much apparent coverage can change from word-pair gap policy alone with the sign map fixed.",
+    "why_it_matters": "Quantifies one way that transliteration accuracy and annotated cognate coverage can diverge in a public benchmark.",
+    "honest_size": "ant",
+    "honest_size_reason": "An exact supervised diagnostic on a single known-script dataset.",
+    "if_scaled": "Comparable ceilings could help benchmark different scripts and separate symbol correspondences from orthographic alignment flexibility.",
+    "limits": "The optimizer uses all gold annotations and the dataset's encoded signs. It establishes no readings for an undeciphered text."
+  },
+  "references": [
+    "https://aclanthology.org/P10-1107/",
+    "https://aclanthology.org/P19-1303/",
+    "https://github.com/j-luo93/NeuroDecipher/tree/480bad2487820e3737fecfdd108214efa769e34b/data"
+  ]
+}
