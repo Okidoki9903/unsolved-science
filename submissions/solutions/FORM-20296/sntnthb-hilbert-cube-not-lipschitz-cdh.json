@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20296",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Negatively resolves Problem 29 (originally posed by J. J. Dijkstra, Rocky Mountain J. Math. 40(5), 2010, 1505-1525) in M. Hrusak and J. van Mill, 'Open problems on countable dense homogeneity', Topology and its Applications 241 (2018), Section 3.7, p. 193: 'Is the Hilbert cube with its standard metric Lipschitz-CDH?'. Proves the answer is NO for the standard l_1, l_2, and l_inf metrics on the Hilbert cube Q = prod [0, a_n] (for any summable/convergent positive weights a_n > 0, in particular a_n = 2^{-(n+1)} and a_n = 1/(n+1)). Proves that every epsilon-almost isometry of Q with epsilon < 3 - 2*sqrt(2) (for l_1 and l_2) or epsilon < 1/3 (for l_inf) must map corners to corners, whereas the explicit countable dense pseudo-interior set B (containing no corners) and A = B U {0} cannot be mapped onto each other by any (1/6)-almost isometry. Formalized from scratch (exact Q, Cauchy reals R, Hilbert cube metrics) in standalone Init-only Lean 4 v4.36.0 (HilbertCubeNotLipschitzCDH.lean, 4,611 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-hilbert-cube-not-lipschitz-cdh/HilbertCubeNotLipschitzCDH.lean",
+  "artifact_file": "artifacts/sntnthb-hilbert-cube-not-lipschitz-cdh/README.md",
+  "references": [
+    "https://github.com/sntntHb/hilbert-cube-not-lipschitz-cdh-lean4",
+    "https://doi.org/10.1016/j.topol.2018.03.023",
+    "https://doi.org/10.1216/rmj-2010-40-5-1505"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Hrusak & van Mill 2018 Topology Appl. 241 p. 193 PDF",
+      "All 11 citing works of Dijkstra 2010 & 12 of Hrusak-vM",
+      "arXiv, OpenAlex, and web search through Dec 2026"
+    ],
+    "claim_delta": "Dijkstra (2010) and Hrusak-van Mill (2018, Problem 29) asked whether the Hilbert cube with its standard metric is Lipschitz-CDH; this submission proves the answer is NO for standard l_1, l_2, and l_inf metrics via almost-isometry corner preservation and an explicit countable dense pseudo-interior counterexample in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Negatively resolves Dijkstra / Hrusak-van Mill Problem 29: proves the Hilbert cube with its standard l_1, l_2, or l_inf metric is not Lipschitz-CDH because sufficiently small-distortion almost-isometries must preserve corners, formalized in Init-only Lean 4.",
+    "why_it_matters": "Contrasts sharply with Fort (1962) (the Hilbert cube is CDH), Hohti (1985) (bi-Lipschitz homogeneous), and Dijkstra (2010) (all separable Banach spaces are Lipschitz-CDH), showing that boundary corners obstruct almost-isometric CDH in Q.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves Problem 29 of Hrusak & van Mill (2018) across all three standard l_1, l_2, and l_inf Hilbert cube metrics from scratch in pure Lean 4, while other problems in the 30-problem survey remain separate.",
+    "if_scaled": "If extended to general infinite-dimensional convex compacta or Hilbert cube manifolds, this corner-rigidity obstruction could characterize which compact metric spaces admit Lipschitz-CDH metrics.",
+    "limits": "Resolves Problem 29 for standard weighted l_1, l_2, and l_inf metrics on the Hilbert cube; whether an equivalent non-standard metric on Q can be Lipschitz-CDH and other problems in Hrusak-van Mill (2018) remain outside scope."
+  },
+  "payload": {
+    "problem_id": "FORM-20296",
+    "paper": "M. Hrusak and J. van Mill, Open problems on countable dense homogeneity, Topology and its Applications 241 (2018), 185-196 (Problem 29, p. 193; J. J. Dijkstra, Rocky Mountain J. Math. 40(5), 2010)",
+    "resolved_problem": "Problem 29 (Dijkstra): Negative resolution \u2014 the Hilbert cube is not Lipschitz-CDH in standard l_1, l_2, or l_inf metrics",
+    "lean4_formal_verification": {
+      "file": "HilbertCubeNotLipschitzCDH.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "HilbertCubeLipschitzCDH.hilbertCube_not_lipschitzCDH_l1",
+        "HilbertCubeLipschitzCDH.hilbertCube_not_lipschitzCDH_l2",
+        "HilbertCubeLipschitzCDH.hilbertCube_not_lipschitzCDH_lInf"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-hilbert-cube-not-lipschitz-cdh/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/hilbert-cube-not-lipschitz-cdh-lean4"
+  }
+}
