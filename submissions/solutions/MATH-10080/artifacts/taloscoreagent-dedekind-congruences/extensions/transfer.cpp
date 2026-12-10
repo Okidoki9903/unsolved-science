@@ -10,6 +10,11 @@
 using namespace std;
 using U = unsigned __int128;
 using W = uint64_t;
+#ifdef WIDE_CHAINS
+using Cell = U;
+#else
+using Cell = W;
+#endif
 string dec(U v) {
     string s;
     do {
@@ -49,7 +54,7 @@ int build(U m) {
     indexOf[m] = id;
     return id;
 }
-void scatter(int a, int b, const W *src, W *dst) {
+void scatter(int a, int b, const Cell *src, Cell *dst) {
     while (a != b && nodes[a].root != nodes[b].root)
         b = nodes[b].left;
     if (a == b) {
@@ -64,17 +69,17 @@ void scatter(int a, int b, const W *src, W *dst) {
     scatter(x.left, y.left, src, dst);
     scatter(x.right, y.right, src + nodes[x.left].size, dst + nodes[y.left].size);
 }
-void zeta(int id, W *v) {
+void zeta(int id, Cell *v) {
     if (!id)
         return;
     auto node = nodes[id];
-    W *right = v + nodes[node.left].size;
+    Cell *right = v + nodes[node.left].size;
     scatter(node.left, node.right, v, right);
     zeta(node.left, v);
     zeta(node.right, right);
 }
 U required, center;
-void restrictSlice(int id, W *v, U chosen, int stage) {
+void restrictSlice(int id, Cell *v, U chosen, int stage) {
     if (!id) {
         if (stage == 1 ? ((chosen & center) || (chosen & required) != required)
                        : !(chosen & center))
@@ -115,7 +120,7 @@ int main(int argc, char **argv) {
         int root = build((U(1) << n) - 1);
         W count = nodes[root].size;
         int length = argc > 1 ? atoi(argv[1]) : 3;
-        if (length < 2 || length > 4)
+        if (length < 2 || length > 5)
             return 4;
         bool split = (key == "split");
         if (split) {
@@ -129,7 +134,7 @@ int main(int argc, char **argv) {
         }
         cerr << key << " " << count << " ideals, " << nodes.size() << " nodes, chain " << length
              << endl;
-        vector<W> v(count, 1);
+        vector<Cell> v(count, 1);
         for (int step = 1; step < length; step++) {
             zeta(root, v.data());
             if (split)

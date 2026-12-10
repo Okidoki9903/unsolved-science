@@ -175,7 +175,7 @@ def calc(k, bins):
         + "".join(" ".join(map(str, [v, len(p), *p])) + "\n" for (_, p), v in zip(q, d))
     )
     out = subprocess.check_output([bins["chains"]], input=src, text=True)
-    ideals, pairs, centers, correction, triples = map(int, out.split())
+    ideals, pairs, centers, correction, triples, twin = map(int, out.split())
     pair, dd = times_two(q, d)
     assert run([count], [encode("pair", pair)])["pair"] == pairs
     assert centers == s["B-0-0"]
@@ -206,11 +206,33 @@ def calc(k, bins):
             flush=True,
         )
 
+        # A final four-bit block becomes one more independent triangle.
+        # Its twin exchange gives exactly one fixed-point-free twist.
+        for a in range(4):
+            _, plain, twisted = cover(4, a)
+            for h in [plain, twisted] if a else [plain]:
+                assert any(i == v for i, v in enumerate(h))
+        _, plain, twisted = blocks(1, 1)
+        assert any(i == v for i, v in enumerate(plain))
+        assert all(i != v for i, v in enumerate(twisted))
+        base = run([bins["transfer"], "5"], [encode("five", q)])["five"]
+        other = subprocess.check_output([bins["five"]], input=src, text=True)
+        assert (base, twin) == tuple(map(int, other.split()))
+        assert (base, twin) == {
+            2: (151008, 800),
+            4: (190489960256639858201157380, 3048989228121862),
+        }[k]
+        print(
+            f"D({4 * k + 4}) ≡ {base} + {twin} ≡ {(base + twin) % 4} (mod 4)",
+            flush=True,
+        )
+
 
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with assertions enabled")
     with tempfile.TemporaryDirectory() as wd:
-        bins = {s: compile_program(s, wd) for s in ["count", "transfer", "chains"]}
+        bins = {s: compile_program(s, wd) for s in ["count", "five", "chains"]}
+        bins["transfer"] = compile_program("transfer", wd, ["-DWIDE_CHAINS"])
         for k in [1, 2, 4]:
             calc(k, bins)

@@ -30,7 +30,7 @@ W ideals(U m) {
     return v;
 }
 W singles, pairsN, centers, selfdual;
-U triples;
+U triples, twin;
 void enumerate(U active, U m, U dual) {
     if (!active) {
         ++singles;
@@ -39,7 +39,9 @@ void enumerate(U active, U m, U dual) {
         triples += U(lo) * ideals(full ^ m);
         if (!(dual & m)) {
             ++centers;
-            selfdual += ideals(full ^ (m | dual));
+            W span = ideals(full ^ (m | dual));
+            selfdual += span;
+            twin += U(lo) * span;
         }
         return;
     }
@@ -82,5 +84,7 @@ int main() {
         return 4;
     cout << singles << " " << pairsN << " " << centers << " " << selfdual << " ";
     print(triples);
+    cout << " ";
+    print(twin);
     cout << "\n";
 }

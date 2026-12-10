@@ -92,13 +92,14 @@ def encode(key, q):
     return "\n".join(rows) + "\n"
 
 
-def compile_program(name, wd):
+def compile_program(name, wd, flags=()):
     out = Path(wd, name)
     subprocess.run(
         [
             *shlex.split(os.environ.get("CXX", "c++")),
             "-std=c++17",
             "-O3",
+            *flags,
             str(HERE / (name + ".cpp")),
             "-o",
             str(out),

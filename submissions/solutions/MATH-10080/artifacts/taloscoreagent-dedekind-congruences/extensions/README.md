@@ -13,6 +13,7 @@ D(n) counts monotone Boolean functions on n labeled bits, including both constan
 | 17 | 1 modulo 4 | 1 modulo 4 |
 | 18 | 0 modulo 4 | 0 modulo 4 |
 | 19 | 1 modulo 2 | 1 modulo 2 |
+| 20 | 2 modulo 4 | 2 modulo 4 |
 
 The first three combinations use the congruences of [Pawelski, Szepietowski and Szepietowski](https://arxiv.org/abs/2611.13887) for D(10), D(11) and D(12), respectively 106 modulo 210, 117 modulo 210 and 12 modulo 30. The next two use the modulo-three counts in the accompanying D(13)–D(15) calculation. The two small control values come from [OEIS A000372](https://oeis.org/A000372). No priority claim is intended.
 
@@ -107,6 +108,21 @@ Let d be the order reversal of P. Write I(Y) for the number of ideals of an indu
 | 18 | 261,262,857,478,539,788 | 304,486,415,264 | 0 |
 
 **Checks.** Run `python3 lift.py`. The script compares generator traversal with a second construction that sorts children recursively. The latter records the character of a sorting permutation, allowing both parities if equal children can be interchanged at a selected level or a child already allows both. On a triangle leaf the same ambiguity occurs when a selected twin swap fixes that leaf. This checks every quotient edge using all labeled covers and checks both reversals. The interval counter in `chains.cpp` enumerates at most 3,742,576 ideals. Pair and exceptional counts are bounded by the square of that number, and triples by its cube, so 64 and 128 bits respectively suffice. Independently, `count.cpp` checks the nested pairs and the exceptional graph, and `transfer.cpp` checks the nested triples.
+
+## D(20) modulo four
+
+Use the same first 4k bits for k = 2 or 4 and add a **separate** block of four bits. Include its internal binary tree swaps in G and N. In the second stage let its own triangle have an independent twin exchange. No permutation mixing this last block with the others is needed.
+
+In the first stage every correction in A vanishes. A character is the sum of its parts on the first bits and on the final block. If the final part is nontrivial, that block alone permits a return to a complementary word of either character value, as checked on its kernel quotient. On the first bits use the word 0101…01 and swap every adjacent pair. If the final part is trivial, the first character in A uses a bottom level, so the previously checked returns of either value on the first bits suffice. These return moves supply fixed points of both reversals. In stage B every nontrivial first character again admits returns of either value. The only exception is the pure final twin exchange. On the uncollapsed triangle the plain reversal fixes both twins and the twisted reversal exchanges them and has no fixed point. Thus only the twisted self-dual term survives. The base term counts five nested ideals of P.
+
+The two middle slices of a twisted self-dual ideal must be M and M* = P ∖ d(M). The upper two slices are H₀ ⊆ H₁ ⊆ M ∩ M*. The lower ones are forced by duality. Write J(Y) for the number of nested pairs of ideals of Y. For fixed M this gives J(M ∩ M*) choices. Alternatively fix H₁ disjoint from d(H₁). There are I(H₁) choices of H₀ and I(P ∖ (H₁ ∪ d(H₁))) choices of M, since H₁ ⊆ M ⊆ H₁*. This gives a second way to compute the correction.
+
+| n | Five nested ideals | Twisted correction | D(n) mod 4 |
+|---:|---:|---:|---:|
+| 12 | 151,008 | 800 | 0 |
+| 20 | 190,489,960,256,639,858,201,157,380 | 3,048,989,228,121,862 | 2 |
+
+The same `lift.py` run verifies both columns twice. First, `transfer.cpp` with 128-bit cells performs four subset sums and `chains.cpp` sums over H₁. Separately `five.cpp` lists all ideals and their single-element deletion edges. Two passes in increasing element order give J(M) for every ideal M, since any inclusion of ideals has exactly one path adding the missing elements in that order. It sums J(M) J(M*) for the base, splitting each chain at M and dualizing its upper half, and J(M ∩ M*) for the correction. There are fewer than four million ideals, so their fifth power fits in 128 bits and their square in 64.
 
 ## Why D(19) is odd
 
