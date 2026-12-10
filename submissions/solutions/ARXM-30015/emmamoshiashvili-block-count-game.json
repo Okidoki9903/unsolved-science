@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30015",
+  "contribution_type": "reduction",
+  "github_handle": "emmamoshiashvili",
+  "models_or_engines": [
+    "Claude Code (Anthropic)",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Lean 4 proof (no sorry, standard axioms) that Barmpalias's even-number game G_k is, from every position and for every k, equivalent to a block-count game: p1Wins_iff_bWins, and p1Wins_start_iff for the initial position. Only the number of unplayed numbers in each block between consecutive open evens matters. Also proved: monotonicity in the counts, immediate win on a block with at least k units, and that any invariant containing the start position refutes a Player 1 win. Problem 14.3 (k >= 4) is NOT settled.",
+  "date": "2026-12-02",
+  "proof_file": "artifacts/emmamoshiashvili-block-count-game/BlockGame.lean",
+  "reduction": {
+    "target": "ARXM-30015 Problem 14.3 (even-number game G_k for k >= 4)",
+    "argument": "Call an even number open if Player 2 has not played it. Open evens cut the naturals into blocks; number the tokens block, open even, block, ... from 0, so blocks have even and open evens odd index. Let c(j) be the count of numbers in token j not played by Player 1. The map tok (cnt p2 n + cnt p2 (n+1), cnt = open evens below) is monotone and each open even is alone in its token, so (1) Player 1's move is a multiset M of k token indices with count j M <= c(j), and every such M is realised by a set of numbers; (2) Player 2's legal replies are the odd indices t between min M and max M; (3) playing t merges tokens t-1, t, t+1 into one (fuse t). Hence P1Wins k p1 p2 iff BWins k (enc p1 p2), and P1Wins k empty empty iff BWins k start, with start = (0,1,1,1,...). P1Wins and the legal moves are copied verbatim from the merged k-sandhu reduction. not_p1Wins_of_invariant turns a Player 2 survival proof for G_k into exhibiting one invariant on counts."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "The block-count form of G_k and its equivalence proof do not appear in arXiv:2304.03030 or in the merged Lean file, which has the game definitions, monotonicity in k and the case k = 2; the proof itself is elementary.",
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "arXiv:2304.03030, Section 5 (k-even game; k = 2, 3 solved)",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "arXiv:2608.26628, Problem 14.3",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "unsolved-science PR 1111 (k-sandhu)",
+        "relation": "related"
+      },
+      {
+        "source": "mathlib",
+        "ref": "text search for the game and author name",
+        "relation": "none_found"
+      }
+    ],
+    "searched": [
+      "arxiv 2304.03030 full text",
+      "web search (2 queries)",
+      "mathlib text search",
+      "unsolved-science repo and PRs"
+    ]
+  },
+  "impact": {
+    "what": "The even-number game is turned into a simpler game on a line of small counts, with a computer-checked proof that nothing is lost.",
+    "why_it_matters": "People trying to settle the 4-number game can search or prove things on counts and carry the answer back to the original game.",
+    "honest_size": "brick",
+    "honest_size_reason": "A reusable but elementary equivalence; the open question stays open.",
+    "if_scaled": "A Player 2 invariant on counts, or a Player 1 winning tree on counts, could settle k = 4.",
+    "limits": "Does not say who wins for any k >= 4."
+  },
+  "references": [
+    "https://arxiv.org/abs/2304.03030",
+    "https://arxiv.org/abs/2608.26628v2"
+  ]
+}
