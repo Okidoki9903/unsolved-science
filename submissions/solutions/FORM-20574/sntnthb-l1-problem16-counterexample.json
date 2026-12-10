@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20574",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Problem 16 (p. 12, originally posed by J. Bourgain and H. P. Rosenthal, J. Funct. Anal. 52 (1983), 149-188) from A. Martinez-Abejon, E. Odell, and M. M. Popov, 'Some open problems on the classical function space L_1', Matematychni Studii 24(2) (2005), pp. 173-191. Partitioning [0, 1) = I_0 u A u B with I_0 = [0, 1/2), A = [1/2, 3/4), B = [3/4, 1) and defining T : L_1[0, 1] -> L_1[0, 1] by T(f, g, h) = (f + 3 int_0^{1/4} (g - h) ds, g + h, w * (g - h)) where w(s) = 2^{-n} on J_n = [2^{-n}/4, 2^{-(n-1)}/4): (1) T is bounded linear (||T|| <= 3) and injective (ker T = {0}); (2) for every closed E subseteq L_1^+, T(E) is closed in L_1[0, 1] (in particular T(P), T(P_B), and T(L_1^+) are all closed); and (3) for phi_n = 4 * 2^n chi_{J_n}, the unit-ball sequence x_n = (0, (1/2) phi_n, -(1/2) phi_n) satisfies ||x_n||_1 = 1 and ||T(x_n) - x*||_1 = 2^{-n} -> 0, where x* = (3 chi_{[0, 1/2)}, 0, 0) satisfies T(x*) = x* and ||x*||_1 = 3/2 > 1, so by injectivity x* not in T(B_{L_1}) and T is not a semi-embedding. Formalized from scratch (constructing Q, Real, dyadic step functions, and the complete Banach space L_1[0, 1]) in standalone Init-only Lean 4 v4.36.0 (Problem16Counterexample.lean, 4,196 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-l1-problem16-counterexample/Problem16Counterexample.lean",
+  "artifact_file": "artifacts/sntnthb-l1-problem16-counterexample/README.md",
+  "references": [
+    "https://github.com/sntntHb/l1-problem16-semi-embedding-lean4",
+    "http://matstud.org.ua/texts/2005/24_2/173_191.pdf"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Martinez-Abejon-Odell-Popov Mat. Stud. 24(2) 2005 PDF",
+      "Bourgain-Rosenthal 1983 JFA 52 semi-embeddings",
+      "arXiv and Banach-space literature through Dec 2026"
+    ],
+    "claim_delta": "Bourgain & Rosenthal (1983) and Martinez-Abejon, Odell & Popov (2005, Problem 16) asked whether an operator T in L(L_1, X) with T(P) closed must be a semi-embedding; this submission constructs an explicit injective T : L_1[0, 1] -> L_1[0, 1] for which T(P), T(P_B), and T(L_1^+) are all closed while T(B_{L_1}) is not closed, formalized from scratch in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Bourgain-Rosenthal (1983) / Martinez-Abejon-Odell-Popov (2005) Problem 16 by constructing an injective operator T : L_1[0, 1] -> L_1[0, 1] with T(P), T(P_B), and T(L_1^+) closed that is not a semi-embedding, formalized from scratch in Init-only Lean 4.",
+    "why_it_matters": "Shows that closedness of the image of the positive face P (or even the entire positive cone L_1^+) does not force an injective operator on L_1[0, 1] to have a closed unit-ball image, separating positive-cone closedness from semi-embeddings.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Problem 16 of Bourgain-Rosenthal (1983) and Martinez-Abejon-Odell-Popov (2005) across all positive-face variants (P, P_B, L_1^+) via a from-scratch Init-only Lean 4 construction of L_1[0, 1].",
+    "if_scaled": "If adapted to other Banach lattices with order-continuous norms, this signed-cancellation versus positive-cone domination mechanism could separate positive-face closedness from full unit-ball semi-embedding properties.",
+    "limits": "Resolves Problem 16 of the 21-problem Martinez-Abejon-Odell-Popov (2005) survey; the remaining open problems in the survey are outside this scope."
+  },
+  "payload": {
+    "problem_id": "FORM-20574",
+    "paper": "A. Martinez-Abejon, E. Odell, M. M. Popov, Some open problems on the classical function space L_1, Matematychni Studii 24(2) (2005), 173-191 (Problem 16, p. 12; Bourgain & Rosenthal, J. Funct. Anal. 52 (1983), 149-188)",
+    "resolved_problem": "Problem 16: Negative resolution via explicit injective T : L_1[0, 1] -> L_1[0, 1] with T(P), T(P_B), T(L_1^+) closed and T(B_{L_1}) not closed",
+    "lean4_formal_verification": {
+      "file": "Problem16Counterexample.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Problem16.L1.complete",
+        "Problem16.T_boundedLinear",
+        "Problem16.master_step_bound",
+        "Problem16.T_injective",
+        "Problem16.T_image_closed_of_subset_posCone",
+        "Problem16.T_posFaceSphere_closed",
+        "Problem16.T_posFaceBall_closed",
+        "Problem16.T_posCone_closed",
+        "Problem16.T_unitBall_not_closed",
+        "Problem16.T_not_semiEmbedding",
+        "Problem16.problem16_disproved"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-l1-problem16-counterexample/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/l1-problem16-semi-embedding-lean4"
+  }
+}
