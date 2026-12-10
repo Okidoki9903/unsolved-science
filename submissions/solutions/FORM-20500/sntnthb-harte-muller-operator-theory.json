@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20500",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves three open questions (Questions 7, 8, and 11) from T. Bermudez, M. Gonzalez, and J. Pello, 'Several Open Problems in Operator Theory', Extracta Mathematicae 28(2) (2013), pp. 149-156 (OpenAlex W2403455819). (1) Question 7 (Robin Harte, p. 153) \u2014 resolved NO: proves pi'(T_Y) subseteq pi(T_Y) = pi(T) universally via synthetic polynomial division (harte_q7_pi_eq_pi_restriction, harte_q7_pi'_restriction_subset_pi), while for the bounded backward shift B on the complex Banach space l^infty(N, C), 0 in pi(B) = pi(B_Y) yet 0 not in pi'(B_Y) (LInf.harte_q7_answer_no). (2) Question 8 (Robin Harte, p. 153) \u2014 resolved YES: proves pi(T'_Y) = empty universally for every linear operator over any field (harte_q8_pi_quotient_empty). (3) Question 11 (Vladimir Muller, pp. 154-155) \u2014 resolved NO for all m >= 2 on any Hilbert space K (separable or non-separable) and NO for m = 1 on any separable K: for m >= 3, 2D Jordan blocks T_c have unbounded norm ||T_c e_2||^2 = c^2 + 1 (muller_q11_no_universal_ge_3); for m >= 2 (including m = 2), unweighted forward shifts on separable weighted Hilbert spaces l^2_{1+cn} are 2-isometries with ||S e_0||^2 = 1 + c -> infty (WeightedL2.shift_two_isometry, WeightedL2.muller_q11_no_universal_ge_2); for m = 1 on separable K, ternary encoding plus rational Cayley circle map yields uncountably many orthonormal eigenvectors, contradicting Cantor's theorem (muller_q11_no_separable_universal_1). Formalized in two standalone Init-only Lean 4 v4.36.0 files (HarteSpectralProblems.lean, 1,587 lines; MullerUniversalMIsometry.lean, 2,616 lines; standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-harte-muller-operator-theory/MullerUniversalMIsometry.lean",
+  "artifact_file": "artifacts/sntnthb-harte-muller-operator-theory/README.md",
+  "references": [
+    "https://github.com/sntntHb/operator-theory-harte-muller-lean4",
+    "https://dehesa.unex.es/bitstream/10662/10273/4/2605-5686_28_2_149.pdf",
+    "https://openalex.org/W2403455819"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Bermudez-Gonzalez-Pello Extracta Math 28(2) 2013 PDF",
+      "OpenAlex W2403455819 citing works & Castro Urdiales 2014",
+      "arXiv and web search on universal m-isometries 2013-2026"
+    ],
+    "claim_delta": "Bermudez, Gonzalez & Pello (2013) posed Harte's Questions 7 & 8 on algebraic generalized-eigenspace spectra (pi(T), pi(T_Y), pi'(T_Y), pi(T'_Y)) and Muller's Question 11 on universal m-isometries; this submission resolves Q7 (NO), Q8 (YES), and Q11 (NO for all m >= 2 on any Hilbert space K; NO for m = 1 on any separable K) in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Harte Questions 7 (NO) & 8 (YES) and Muller Question 11 (no universal m-isometry for m >= 2 on any Hilbert space, nor for m = 1 on separable Hilbert spaces) from Bermudez-Gonzalez-Pello (2013) in standalone Init-only Lean 4.",
+    "why_it_matters": "Determines the exact inclusion and strictness among point/surjective spectra on generalized eigenspaces and rules out bounded universal models for m-isometries across all m >= 2 (and separable m = 1).",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves three named open questions (Harte Q7, Harte Q8, and Muller Q11 across all m >= 1) from Bermudez-Gonzalez-Pello (2013) in two standalone Init-only Lean 4 formalizations.",
+    "if_scaled": "If applied to other polynomial operator identities on Hilbert spaces, this weighted-shift norm-unboundedness and Cayley-Cantor separation technique could test whether universal bounded models can exist.",
+    "limits": "Resolves Questions 7, 8, and 11 of the 13-question Bermudez-Gonzalez-Pello (2013) report; Questions 1-6 and 9-10 remain open, and Questions 12-13 were previously resolved."
+  },
+  "payload": {
+    "problem_id": "FORM-20500",
+    "paper": "T. Bermudez, M. Gonzalez, J. Pello, Several Open Problems in Operator Theory, Extracta Mathematicae 28(2) (2013), 149-156 (Questions 7, 8, and 11)",
+    "resolved_problem": "Question 7 (Harte: NO, pi'(T_Y) subseteq pi(T_Y) = pi(T) with strictness on l^infty backward shift), Question 8 (Harte: YES, pi(T'_Y) = empty), and Question 11 (Muller: NO universal m-isometry for m >= 2 on any K; NO for m = 1 on separable K)",
+    "lean4_formal_verification": {
+      "files": [
+        "HarteSpectralProblems.lean",
+        "MullerUniversalMIsometry.lean"
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "HarteSpectralProblems.harte_q7_pi_eq_pi_restriction",
+        "HarteSpectralProblems.harte_q7_pi'_restriction_subset_pi",
+        "HarteSpectralProblems.LInf.harte_q7_answer_no",
+        "HarteSpectralProblems.harte_q8_pi_quotient_empty",
+        "MullerUniversalMIsometry.muller_q11_no_universal_ge_3",
+        "MullerUniversalMIsometry.WeightedL2.shift_two_isometry",
+        "MullerUniversalMIsometry.WeightedL2.muller_q11_no_universal_ge_2",
+        "MullerUniversalMIsometry.muller_q11_no_separable_universal_1"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-harte-muller-operator-theory/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/operator-theory-harte-muller-lean4"
+  }
+}
