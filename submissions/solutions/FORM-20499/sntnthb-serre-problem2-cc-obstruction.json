@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20499",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Refutes the concrete preliminary step of Problem #2 (pp. 200-202) from Denis Serre, 'Five open problems in compressible mathematical fluid dynamics', Methods and Applications of Analysis 20(2) (2013), 197-210 (DOI: 10.4310/maa.2013.v20.n2.a6), by establishing an exact algebraic obstruction to Murat-Tartar quadratic Compensated Compactness on Sym_{1+d}(R) for multi-dimensional scalar conservation laws. For the canonical maximally non-degenerate 2D scalar conservation law d_t u + d_{x_1}(u^2/2) + d_{x_2}(u^3/3) = 0 with Serre's matrix S'(u) = f'(u) otimes f'(u), every chord S(b) - S(a) (a < b) is strictly positive definite with exact determinant (b-a)^9/2160 > 0 (serreS_chord_det_identity), ruling out 2-point oscillations. Nevertheless, we exhibit 9 explicit single-digit integer singular Hankel matrices H_0^pm, ..., H_8^pm (det = 0, atoms_det_zero) and strictly positive exact rational weights proving that both the continuous uniform measure Uniform[-2, 2] (hence Uniform[-R, R] for all R > 0 by congruence scaling, murat_tartar_obstruction_uniform_interval) and an explicit 6-point non-Dirac probability measure nu_6 (murat_tartar_obstruction_discrete_6pt) satisfy <nu, Q(S(u))> >= Q(<nu, S(u)>) for every quadratic form Q in the entire Murat-Tartar cone C_3 over any ordered field. Formalized in standalone Init-only Lean 4 v4.36.0 (SerreProblem2Obstruction.lean, 1,355 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-serre-problem2-cc-obstruction/SerreProblem2Obstruction.lean",
+  "artifact_file": "artifacts/sntnthb-serre-problem2-cc-obstruction/README.md",
+  "references": [
+    "https://github.com/sntntHb/serre-problem2-cc-obstruction-lean4",
+    "https://doi.org/10.4310/maa.2013.v20.n2.a6"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Serre MAA 2013 20(2) pp. 197-210 verbatim PDF",
+      "Serre Compensated Integrability 2018/2023 & PDE lit",
+      "arXiv and web search through Dec 2026"
+    ],
+    "claim_delta": "Serre (2013, Problem #2 preliminary step) proposed applying Murat-Tartar quadratic Compensated Compactness on Sym_{1+d}(R) to S'(u) = f'(u) otimes f'(u) to reduce Young measures to Dirac masses for multi-D scalar conservation laws; this submission proves an exact dual-cone algebraic obstruction via 9 singular integer Hankel atoms showing neither Uniform[-R, R] nor an explicit 6-point measure nu_6 is ruled out by any Q in C_3, formalized in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Refutes the preliminary Murat-Tartar quadratic Compensated Compactness step of Denis Serre (MAA 2013) Problem #2 via 9 exact singular Hankel atoms showing both Uniform[-R, R] and a 6-point non-Dirac measure satisfy all C_3 inequalities, formalized in Init-only Lean 4.",
+    "why_it_matters": "Proves that single-matrix quadratic Murat-Tartar Compensated Compactness on Sym_3(R) cannot yield Dirac reduction for 2D genuinely nonlinear scalar conservation laws even though all 2-point oscillations are ruled out, explaining why non-quadratic or multi-entropy methods are required.",
+    "honest_size": "wall",
+    "honest_size_reason": "Establishes an exact, ordered-field-universal algebraic obstruction refuting the concrete preliminary step of Serre (2013) Problem #2 in standalone Init-only Lean 4.",
+    "if_scaled": "If applied to higher-dimensional conservation-law matrix embeddings S(u) in Sym_{1+d}(R), this dual-cone singular-Hankel decomposition could certify exact limits of quadratic Compensated Compactness cones C_{1+d}.",
+    "limits": "Refutes the single-matrix quadratic C_3 preliminary step of Problem #2; Problems #1, #3, #4 (general smooth odd-dimensional case), #5, and non-quadratic or multi-matrix extensions of Problem #2 remain open."
+  },
+  "payload": {
+    "problem_id": "FORM-20499",
+    "paper": "D. Serre, Five open problems in compressible mathematical fluid dynamics, Methods and Applications of Analysis 20(2) (2013), 197-210 (Problem #2, pp. 200-202)",
+    "resolved_problem": "Problem #2 preliminary step: Exact algebraic obstruction to Murat-Tartar quadratic Compensated Compactness (C_3) on S'(u) = f'(u) otimes f'(u) for 2D scalar conservation laws",
+    "lean4_formal_verification": {
+      "file": "SerreProblem2Obstruction.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "SerreProblem2Obstruction.atoms_det_zero",
+        "SerreProblem2Obstruction.murat_tartar_obstruction_uniform_interval",
+        "SerreProblem2Obstruction.murat_tartar_obstruction_discrete_6pt",
+        "SerreProblem2Obstruction.nu6_is_non_dirac_probability",
+        "SerreProblem2Obstruction.serreS_chord_det_identity"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-serre-problem2-cc-obstruction/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/serre-problem2-cc-obstruction-lean4"
+  }
+}
