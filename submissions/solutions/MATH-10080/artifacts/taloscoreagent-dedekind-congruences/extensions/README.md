@@ -7,8 +7,9 @@ D(n) counts monotone Boolean functions on n labeled bits, including both constan
 | 10 | 16 modulo each of 32, 27 and 25 | 86,416 modulo 151,200 |
 | 11 | 1 modulo 8, 6 modulo 9, 10 modulo 11 | 3,057 modulo 27,720 |
 | 12 | 4 modulo 8, 0 modulo 9 | 252 modulo 360 |
-| 13 | 2 modulo 4, 7 modulo 9 | 34 modulo 36 |
-| 14 | 2 modulo 4 | 2 modulo 12 |
+| 13 | 2 modulo 4, 7 modulo 9, 2 modulo 5 | 142 modulo 180 |
+| 14 | 2 modulo 4, 4 modulo 7 | 74 modulo 84 |
+| 15 | 2 modulo 5 | 7 modulo 30 |
 | 16 | 0 modulo 4 | 0 modulo 4 |
 | 17 | 1 modulo 4 | 1 modulo 4 |
 | 18 | 0 modulo 4 | 0 modulo 4 |
@@ -16,7 +17,7 @@ D(n) counts monotone Boolean functions on n labeled bits, including both constan
 | 20 | 2 modulo 4 | 2 modulo 4 |
 | 21 | 0 modulo 2 | 0 modulo 2 |
 
-The first three combinations use the congruences of [Pawelski, Szepietowski and Szepietowski](https://arxiv.org/abs/2611.13887) for D(10), D(11) and D(12), respectively 106 modulo 210, 117 modulo 210 and 12 modulo 30. The combination for D(14) uses its modulo-three count in the accompanying D(13)–D(15) calculation. The two small control values come from [OEIS A000372](https://oeis.org/A000372). No priority claim is intended.
+The first three combinations use the congruences of [Pawelski, Szepietowski and Szepietowski](https://arxiv.org/abs/2611.13887) for D(10), D(11) and D(12), respectively 106 modulo 210, 117 modulo 210 and 12 modulo 30. The combinations for D(14) and D(15) use the base residues in the accompanying D(13)–D(15) calculation. The two small control values come from [OEIS A000372](https://oeis.org/A000372). No priority claim is intended.
 
 ## Reproduction
 
@@ -33,6 +34,7 @@ python3 lift.py
 python3 crosscheck.py
 python3 thirteen.py --full
 python3 twentyone.py --exact
+python3 necklaces.py --full
 ```
 
 The first command reconstructs the subgroup lattice and the modular arithmetic from the 1,180 fixed-set counts in `counts.txt`. It trusts those integers. The second recomputes the n=9 controls. The third independently regenerates all the inputs to the C++ counters, recounts every row and compares the integers with the file. Select a smaller job with `--n` or `--prime`. The largest transfer in the full recount uses 4,142,605,276 unsigned 64-bit cells, about 31 GiB for the array alone. Allow additional memory for indexing and use a machine with at least 48 GiB available for that job. The next three commands verify the duality computations, the two-stage calculation, and the independent cyclic and D(19) checks. The cyclic cross-check can use several GiB. The longer runs can take many minutes.
@@ -197,3 +199,61 @@ For the integer run, an entry after the third transform is bounded by the produc
 For the smaller test in which the first four chains have four elements each, the integer count is 21,449,789,655,106. With five elements each, the integer count is **3,109,178,326,299,156,074,629,990**. Both implementations find 249,995 admissible centers and agree on the number of odd contributions. The even integer is a fixed-set count used to determine parity. It is not the full Dedekind number.
 
 Run `python3 twentyone.py` for the packed computation and small integer controls. Add `--exact` for the full integer check. Both accept `--threads 8` to change the worker count. The full integer check can take tens of minutes.
+
+## Five and seven cycles
+
+Let N(p) be the poset of binary words of length p up to cyclic shift, ordered by inclusion of supports for some choice of representatives. Write B(r) for the Boolean lattice on r bits. Rotate each disjoint block of p bits independently. This gives a p-group, so every orbit of ideals of size greater than one contributes zero modulo p. Its fixed ideals are precisely the ideals of the product of the N(p) factors and the Boolean lattice on the leftover bits. Independence of the rotations is what makes the order a product.
+
+| n | p | Quotient | Number of ideals of the quotient | Residue modulo p |
+|---:|---:|:---|---:|---:|
+| 13 | 5 | N(5)² × B(3) | 10,739,500,325,388,950,923,676,864,536,112 | 2 |
+| 14 | 7 | N(7)² | 147,335,666,330,862,797,213,794 | 4 |
+| 15 | 5 | N(5)³ | 2,406,720,925,119,596,750,870,875,692 | 2 |
+
+Combining these with 34 modulo 36, 2 modulo 12 and 1 modulo 6 respectively gives the entries in the opening table.
+
+For a base poset Q write L for its ideals. For I in L put I* = Q ∖ d(I) for an order-reversing involution d of Q. Define Zf(I) as the sum of f(J) over J ⊆ I in L, u = Z1 and w = Zu. Thus w(I) counts nested pairs of subideals. To compute Z, visit points of Q in a linear extension. At each point add entries with that point absent into the corresponding entries with it present when both are ideals. Each inclusion of ideals contributes once, since the differing points can be added in that order. Reverse the operations and subtract to invert Z.
+
+### Two counts for the five-cycle products
+
+Take Q = N(5) × B(3) or N(5)² respectively. N(5) has rank sizes 1, 1, 2, 2, 1, 1 and every point is below every point of higher rank. Slice a product ideal along this last N(5) factor. The slices are ideals in L decreasing under inclusion as rank increases. Given the ordered pair C,D at rank three, the higher two slices can be filled in w(C ∩ D) ways. Define
+
+    h(U) = sum over C ∪ D = U of w(C ∩ D)
+    F = Zh.
+
+Dualizing the lower half gives another copy of the same calculation bounded by U*. Thus the answer is the sum of h(U) F(U*) over U in L.
+
+* `pairs5.cpp` enumerates unordered pairs with a factor of two for unequal ideals. It accumulates h directly. The order comes from explicit rank and subset comparisons.
+* `intervals5.cpp` generates the order by single-bit deletions on cyclic representatives. Expanding w first gives F(I) as the sum over J ⊆ I of u(J) times |[J,I]|². The two intermediate ideals are independent between J and I. The interval size is the number of ideals of the induced order on I ∖ J. The program checks each symmetry generator against the lower sets, evaluates F once per orbit, then recovers h by inversion.
+
+[Slices.lean](Slices.lean) proves the weighted interval identity (`interval_square`) and the grouping of the four middle slices (`join_contraction`) for any finite lattice. Specialize the lattice to L, the input weight to u and the bound function to star. Run `lake env lean Slices.lean` in a Mathlib environment with Lean 4.36. These proofs cover the summation identities. Construction of the quotient posets and evaluation of the integers are separate computational steps.
+
+As a control, replacing the final factor by B(2) gives the sum over C,D of u(C ∩ D) u((C ∪ D)*), or equivalently the sum over J ⊆ I of |[J,I]|² by fixing the two end slices first. Both implementations agree on all columns.
+
+| Q | Ideals | Nested pairs | Ideals after multiplying by B(2) |
+|:---|---:|---:|---:|
+| N(5) × B(3) | 531,708 | 26,258,306,096 | 16,578,128,790,019,768,076 |
+| N(5)² | 71,716 | 825,398,172 | 37,570,480,680,918,252 |
+
+The first nested-pair count agrees with D(9) modulo five and the last entry agrees with D(12) modulo five. With k = |L| ≤ 540,000, an interval term is at most k³ and fits in 64 bits. The square count and F are bounded by k⁴. Both programs check for overflow before each multiply-add in the final unsigned 128-bit sum.
+
+### Two counts for the seven-cycle product
+
+Here Q = N(7) has 20 points and 101 ideals. Its rank sizes are 1, 1, 3, 5, 5, 3, 1, 1. Of the five points at rank three, Aᵢ lies above all but point i at rank two, for i from 1 to 3. The other two points C₁,C₂ lie above all three. The rank-four points dual to Aᵢ cover Aᵢ and both C points. The point dual to Cⱼ covers all A points and the other C point. The driver verifies these incidences by enumerating sets of rotations.
+
+Slice along the second N(7). Given the three rank-five slices b₁,b₂,b₃, the two remaining higher slices have w(b₁ ∩ b₂ ∩ b₃) choices. Apply Z along each argument of this function to obtain f. For a rank-four assignment (a₁,a₂,a₃,c₁,c₂), put T = c₁ ∩ c₂. Its upper completion count is
+
+    H(a,c) = f(T ∩ a₂ ∩ a₃, T ∩ a₁ ∩ a₃, T ∩ a₁ ∩ a₂).
+
+Apply Z in all five arguments of H to obtain G. For a rank-three assignment (x₁,x₂,x₃,z₁,z₂), write X for the intersection of the three x values and S for the intersection of the two z values. The summand is
+
+    H(x*,z*) · G(x₁ ∩ S, x₂ ∩ S, x₃ ∩ S, X ∩ z₂, X ∩ z₁).
+
+Stars act separately on each coordinate. The two last arguments can be interchanged by symmetry. Summing over the rank-three assignments counts every ideal once.
+
+* `seven.cpp` transforms the first three arguments for each T, then transforms the remaining two. It stores entries indexed by a sorted triple and a sorted pair. The summation restores the exact permutation multiplicities. Before the last two transforms an entry is bounded by 101⁸, which fits in 64 bits. The unrestricted half count is 1,005,550,491,151,111, computed in 128 bits. It bounds all partial sums during the remaining transforms, and its square bounds the final result.
+* `dense7.cpp` instead starts with the lower half, uses unions and sums over superideals modulo seven. Its input gives the actual incidences from sets of rotated subsets. It processes all 101⁵ = 10,510,100,501 labeled assignments without sorting the coordinates. It obtains 4 modulo seven.
+
+Both programs also evaluate N(r) × N(7) for r = 1, 2, 3, 5. Direct antichain enumeration with `count.cpp` gives 3,858, 80,720, 1,109,626 and 22,806,308,121 respectively. The first agrees with D(8) modulo seven.
+
+Run `python3 necklaces.py` for the small controls and both D(15) counts. Add `--full` to recompute D(13) and D(14) as well. Allow 12 GiB of free memory and several minutes. The optional `--threads 8` changes the worker count for the pair and compressed seven-cycle programs.

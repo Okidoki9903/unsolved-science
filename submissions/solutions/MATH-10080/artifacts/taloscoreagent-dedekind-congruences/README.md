@@ -7,9 +7,9 @@ The [prime-power and duality calculations](extensions/README.md) strengthen thre
 | 10 | 86,416 | 151,200 |
 | 11 | 3,057 | 27,720 |
 | 12 | 252 | 360 |
-| 13 | 34 | 36 |
-| 14 | 2 | 12 |
-| 15 | 1 | 6 |
+| 13 | 142 | 180 |
+| 14 | 74 | 84 |
+| 15 | 7 | 30 |
 | 16 | 0 | 4 |
 | 17 | 1 | 4 |
 | 18 | 0 | 4 |
@@ -17,7 +17,7 @@ The [prime-power and duality calculations](extensions/README.md) strengthen thre
 | 20 | 2 | 4 |
 | 21 | 0 | 2 |
 
-The default verifier replays the stabilizer arithmetic using the supplied counts. See the linked instructions for the high-memory recount and the separate checks for duality, D(13) modulo nine, and the parity computations.
+The default verifier replays the stabilizer arithmetic using the supplied counts. See the linked instructions for the high-memory recount and the separate checks for duality, D(13) modulo nine, the [five-cycle and seven-cycle counts](extensions/README.md#five-and-seven-cycles), and the parity computations.
 
 ## Base cases for the parity and modulo-three arguments
 
