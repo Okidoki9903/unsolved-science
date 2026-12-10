@@ -74,18 +74,78 @@ def check_grader_readonly(files: list[str]) -> list[str]:
     return []
 
 
-def discover_changed_submission_targets(files: list[str]) -> list[tuple[str, pathlib.Path]]:
-    targets: dict[str, pathlib.Path] = {}
+def _owner_submission_for_artifact(pid_dir: pathlib.Path, rel: str, *, root: pathlib.Path | None = None) -> pathlib.Path | None:
+    """Return the submission JSON in `pid_dir` that references this changed artifact path."""
+    parts = rel.replace("\\", "/").split("/")
+    # submissions/solutions/<PID>/artifacts/...
+    if len(parts) < 5 or parts[3] != "artifacts":
+        return None
+    art_rel = "/".join(parts[3:])
+    base = root or ROOT
+    changed = (base / rel).resolve() if (base / rel).exists() else None
+    stem = parts[4]
+    # Common layout: artifacts/<submission-stem>/file  ->  <submission-stem>.json
+    if not stem.endswith(".json"):
+        candidate = pid_dir / f"{stem}.json"
+        if candidate.is_file():
+            return candidate
+    for sub in sorted(pid_dir.glob("*.json")):
+        try:
+            data = json.loads(sub.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        for key in ("artifact_file", "proof_file", "paper"):
+            ref = data.get(key)
+            if not isinstance(ref, str) or not ref.strip():
+                continue
+            ref_norm = ref.replace("\\", "/").lstrip("./")
+            if art_rel == ref_norm or art_rel.startswith(ref_norm.rstrip("/") + "/"):
+                return sub
+            if changed is None:
+                continue
+            try:
+                ref_path = (pid_dir / ref).resolve()
+            except OSError:
+                continue
+            if changed == ref_path:
+                return sub
+            if ref_path.is_dir() and (changed == ref_path or ref_path in changed.parents):
+                return sub
+    return None
+
+
+def discover_changed_submission_targets(files: list[str], *, root: pathlib.Path | None = None) -> list[tuple[str, pathlib.Path]]:
+    """Map changed files to specific submission entry points, not the whole problem folder.
+
+    Passing `submissions/solutions/<PID>/` to a domain verifier is unsafe: plugins that
+    read the first JSON in that directory hit an unrelated older submission (e.g.
+    PHYS-0001's `0jz-m1-bb72-12-6.json`). Prefer the changed submission JSON, or the
+    submission that owns a changed artifact. Fall back to the changed JSON artifact
+    itself only when no owner can be resolved.
+    """
+    base = root or ROOT
+    targets: dict[pathlib.Path, str] = {}
     for rel in files:
+        rel = rel.strip().replace("\\", "/")
         if not rel.startswith("submissions/solutions/"):
             continue
         parts = rel.split("/")
-        if len(parts) >= 3:
-            pid = parts[2].upper()
-            sub_dir = ROOT / "submissions" / "solutions" / parts[2]
-            if sub_dir.exists():
-                targets[pid] = sub_dir
-    return sorted(targets.items())
+        if len(parts) < 4:
+            continue
+        pid = parts[2].upper()
+        pid_dir = base / "submissions" / "solutions" / parts[2]
+        entry: pathlib.Path | None = None
+        if len(parts) == 4 and parts[3].endswith(".json"):
+            entry = base / rel
+        elif len(parts) >= 5 and parts[3] == "artifacts":
+            entry = _owner_submission_for_artifact(pid_dir, rel, root=base)
+            if entry is None and rel.endswith(".json"):
+                entry = base / rel
+        if entry is not None and entry.exists():
+            targets[entry.resolve()] = pid
+    return sorted((pid, path) for path, pid in targets.items())
 
 
 def main(argv: list[str] | None = None) -> int:
