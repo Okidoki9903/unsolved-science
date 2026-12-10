@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21946",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles resolution and 1,410-line standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms) formalization of Open Problem 1 (Section 2, p. 11) and Open Problem 2 (Section 3, p. 20) in S. Kanade, K. Kursungoz, and M. Russell ('An open problem of Corteel, Lovejoy, and Mallet', Springer Proc. Math. Stat. 221, 2017, pp. 343-370). Proves over exact formal power series Z[[q, y]][[x]]: (1) H_k0d_s_lead_coeff and H_k0d_s_eq_zero_iff: exact leading x-term (1 - q^d) * [x^{k+1-d}] H_{k,0,d}^s(y; xq; q) = (1 + y)(q^{2k+2-2d+s} - q^{2k+2-d-s}), giving H_{k,0,d}^s(y; xq; q) = 0 iff 2s = 0 (mod d) for all k >= d >= 1, 0 <= s < d; (2) Delta_n_all_zero_iff: term-by-term curly-brace difference Delta_n(d, s) vanishes for all n >= 0 iff d in {1, 2} (with Delta_1(d, s) != 0 for every d >= 3 and 0 <= s < d); (3) Q1_minus_Qks_lead_coeff, Q1_eq_Qk_s0_iff, Q1_eq_Qks_all_iff: Q_1^0(x) = Q_k^0(xq) iff (forall s < d, Q_1^s(x) = Q_{k-s}^0(xq)) iff d in {1, 2}; and (4) theorem21_necessity and corollary21_necessity proving d in {1, 2} is necessary as well as sufficient.",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kanade-Kursungoz-Russell 2017 (Open Problems 1 & 2)",
+      "H_{k,0,d}^s vanishing & d in {1,2} necessity Dec 2026",
+      "unsolved-science FORM-21946 (zero open solution PRs)"
+    ],
+    "claim_delta": "Proves both Open Problem 1 (H_{k,0,d}^s = 0 iff 2s = 0 mod d) and Open Problem 2 (necessity of d in {1, 2} for Delta_n, Q_1^s - Q_{k-s}^0, Theorem 2.1, and Corollary 2.1) of Kanade-Kursungoz-Russell (2017) in Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 exact formal power series proof of Open Problem 1 (H_{k,0,d}^s vanishing iff 2s = 0 mod d) and Open Problem 2 (necessity of d in {1, 2} for Delta_n, Q_1^s - Q_{k-s}^0, Theorem 2.1, Corollary 2.1) in KKR (2017).",
+    "why_it_matters": "Resolves both explicit unproved mathematical problems in Kanade-Kursungoz-Russell (2017), proving that d in {1, 2} is not only sufficient but strictly necessary for their functional-equation framework.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves both explicit formal open problems in Sections 2 and 3 of Kanade-Kursungoz-Russell (2017) unconditionally in standalone Lean 4; the four open-ended exploratory directions in Section 5 remain open.",
+    "if_scaled": "The exact leading-order x-coefficient extraction method in Z[[q, y]][[x]] could potentially classify vanishing conditions for higher-parameter Andrews-Gordon and Corteel-Lovejoy-Mallet q-series families.",
+    "limits": "Proves both explicit formal open problems in Sections 2 and 3 of KKR (2017) over Z[[q, y]][[x]] (and any specialization y != -1); the four open-ended exploratory directions in Section 5 remain open."
+  },
+  "proof_file": "artifacts/sntnthb-corteel-lovejoy-mallet/CorteelLovejoyMallet.lean",
+  "artifact_file": "artifacts/sntnthb-corteel-lovejoy-mallet/PROOF.md",
+  "references": [
+    "https://doi.org/10.1007/978-3-319-68376-8_20",
+    "https://github.com/sntntHb/corteel-lovejoy-mallet-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "CorteelLovejoyMallet.H_k0d_s_lead_coeff",
+      "CorteelLovejoyMallet.H_k0d_s_eq_zero_iff",
+      "CorteelLovejoyMallet.Delta_n_all_zero_iff",
+      "CorteelLovejoyMallet.Q1_eq_Qk_s0_iff",
+      "CorteelLovejoyMallet.Q1_eq_Qks_all_iff",
+      "CorteelLovejoyMallet.theorem21_necessity",
+      "CorteelLovejoyMallet.corollary21_necessity"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/corteel-lovejoy-mallet-lean4"
+  }
+}
