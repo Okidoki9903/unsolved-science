@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import re
 import subprocess
 import sys
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -16,14 +18,24 @@ sys.path.insert(0, str(ROOT / "tools"))
 import audit_unlabeled_verified as auv  # noqa: E402
 import build_community as bc  # noqa: E402
 
+ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ISO_UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 
 
 class SiteRegenPipelineTests(unittest.TestCase):
     def test_verified_showcase_emits_fresh_generated_at_and_keeps_key_cards_consistent(self) -> None:
-        vf = bc.verified_showcase()
-        self.assertRegex(vf.get("generated_at", ""), ISO_UTC_RE)
+        clean_env = {k: v for k, v in os.environ.items() if k != "UNSOLVED_BUILD_TIMESTAMP"}
+        with mock.patch.dict(os.environ, clean_env, clear=True):
+            vf = bc.verified_showcase()
+            vf2 = bc.verified_showcase()
+        self.assertRegex(vf.get("generated_at", ""), ISO_DATE_RE)
+        self.assertEqual(vf["generated_at"], vf2["generated_at"])
         self.assertEqual(vf.get("latest_submission_date"), vf.get("updated_at"))
+
+        with mock.patch.dict(os.environ, {"UNSOLVED_BUILD_TIMESTAMP": "2026-12-10T02:30:00Z"}):
+            vf_deploy = bc.verified_showcase()
+        self.assertRegex(vf_deploy.get("generated_at", ""), ISO_UTC_RE)
+        self.assertEqual(vf_deploy["generated_at"], "2026-12-10T02:30:00Z")
 
         by_pid: dict[str, list[dict]] = {}
         for e in vf["entries"]:
