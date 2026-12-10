@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30168",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Problem XXXIV (#34, Section 5.1, Multigraded Hilbert schemes) from Joachim Jelisiejew, 'Open problems in deformations of Artinian algebras, Hilbert schemes and around', arXiv:2307.08777v2, strictly disjoint from PRs #2631/#3250 (Problem XXXV), #4188 (Problem XIX), and #4795 (Problems XIII & XV). We construct an explicit 4-variable N^2-graded polynomial ring S = R[x, y, z, w] with twisted-cubic grading deg(x)=(0,1), deg(y)=(1,1), deg(z)=(2,1), deg(w)=(3,1) and an eventually constant Hilbert function h(a, b) = 1 on a 12-element set F and h(a, b) = 0 elsewhere (in particular h(a, b) = 0 for all b >= 4, total Artinian length 12). We prove for every local commutative ring R that the Haiman-Sturmfels multigraded Hilbert scheme Hilb_S^h(R) consists of exactly two distinct monomial ideals I_1 and I_2; in particular, over every field k both Hilb_S^h(k) and Hilb_S^h(k[eps]/(eps^2)) equal {I_1, I_2} (vanishing Zariski tangent spaces), giving Hilb_S^h ~= Spec(Z) U Spec(Z). This strictly improves both Santos (2005, 26 variables) and Cid-Ruiz (arXiv:2608.07704, 5 variables, non-constant 1D Hilbert polynomial) while satisfying the eventually-constant requirement. Formalized from first principles in standalone Init-only Lean 4 v4.36.0 (ProblemXXXIV.lean, 1,539 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-disconnected-multigraded-hilb-4var/ProblemXXXIV.lean",
+  "artifact_file": "artifacts/sntnthb-disconnected-multigraded-hilb-4var/README.md",
+  "references": [
+    "https://github.com/sntntHb/disconnected-multigraded-hilb-4var-lean4",
+    "https://arxiv.org/abs/2307.08777v2"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Jelisiejew arXiv:2307.08777v2 Problem XXXIV verbatim TeX",
+      "Santos 2005 & Cid-Ruiz arXiv:2608.07704 disconnected Hilb",
+      "Web search on 4-variable disconnected multigraded Hilb 2026"
+    ],
+    "claim_delta": "Jelisiejew (arXiv:2307.08777v2, Problem XXXIV) asked for a small example of a disconnected multigraded Hilbert scheme, preferably with eventually constant Hilbert function (prior records: Santos 2005 in 26 variables; Cid-Ruiz Aug 2026 in 5 variables with non-constant 1D Hilbert polynomial); this submission constructs a 4-variable eventually-constant (length 12) example with Hilb_S^h ~= Spec(Z) U Spec(Z) in pure Lean 4 (strictly disjoint from PRs #2631, #3250, #4188, #4795)."
+  },
+  "impact": {
+    "what": "Resolves Jelisiejew Problem XXXIV (arXiv:2307.08777v2) with a 4-variable disconnected multigraded Hilbert scheme Hilb_S^h ~= Spec(Z) U Spec(Z) having eventually constant Hilbert function (h = 0 for b >= 4, length 12), verified in Init-only Lean 4.36.0.",
+    "why_it_matters": "Improves the minimum known variable count for disconnected Haiman-Sturmfels multigraded Hilbert schemes to 4 while achieving an eventually constant (Artinian, length 12) Hilbert function with exact reduced two-point scheme structure over Z.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named Problem XXXIV of Jelisiejew (2023/2026) with a 4-variable eventually-constant disconnected multigraded Hilbert scheme in Init-only Lean 4.36.0, disjoint from all existing PRs.",
+    "if_scaled": "If tested for 3-variable N^2-gradings or non-zero eventual constants, this local-ring degree-by-degree obstruction template could determine the exact minimum variable count for disconnected multigraded Hilbert schemes.",
+    "limits": "Resolves Problem XXXIV of Jelisiejew (arXiv:2307.08777v2); the 3-variable case and other open problems in the survey (including PRs #2631, #3250, #4188, #4795) remain outside this scope."
+  },
+  "payload": {
+    "problem_id": "ARXM-30168",
+    "paper": "Joachim Jelisiejew, Open problems in deformations of Artinian algebras, Hilbert schemes and around, arXiv:2307.08777v2 (Problem XXXIV, Section 5.1)",
+    "resolved_problem": "Problem XXXIV (#34): 4-variable disconnected multigraded Hilbert scheme Hilb_S^h ~= Spec(Z) U Spec(Z) with eventually constant Hilbert function (strictly disjoint from PRs #2631, #3250, #4188, #4795)",
+    "lean4_formal_verification": {
+      "file": "ProblemXXXIV.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "ProblemXXXIV.h_eventually_constant",
+        "ProblemXXXIV.I1_isHilbPoint",
+        "ProblemXXXIV.I2_isHilbPoint",
+        "ProblemXXXIV.I1_ne_I2",
+        "ProblemXXXIV.hilb_local_classification",
+        "ProblemXXXIV.hilb_field_two_points",
+        "ProblemXXXIV.hilb_dual_numbers_trivial"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-disconnected-multigraded-hilb-4var/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/disconnected-multigraded-hilb-4var-lean4"
+  }
+}
