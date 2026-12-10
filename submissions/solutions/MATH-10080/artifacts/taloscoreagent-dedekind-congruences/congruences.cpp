@@ -140,6 +140,24 @@ Poset triangleFive() {
     return lower;
 }
 
+// The two triangle factors need either a straight or a crossed matching.
+// The lexicographic ordering of the two indices is a linear extension.
+Poset unorderedTrianglePairs(const Poset &t) {
+    auto le = [&](unsigned i, unsigned j) { return i == j || (t[j] & bit(i)); };
+    std::vector<std::pair<unsigned, unsigned>> points;
+    Poset lower;
+    for (unsigned i=0; i<t.size(); ++i) for (unsigned j=i; j<t.size(); ++j) {
+        Mask predecessors=0;
+        for (unsigned k=0; k<points.size(); ++k) {
+            auto [a,b]=points[k];
+            if ((le(a,i) && le(b,j)) || (le(a,j) && le(b,i))) predecessors |= bit(k);
+        }
+        points.emplace_back(i,j);
+        lower.push_back(predecessors);
+    }
+    return lower;
+}
+
 int main(int argc, char **argv) {
     try {
         const Poset x=necklaceBox();
@@ -162,6 +180,13 @@ int main(int argc, char **argv) {
             std::cout << n << " " << base.size();
             for (auto v : counts) std::cout << " " << decimal(v);
             std::cout << " mod 2 = " << decimal(counts.back()%2) << std::endl;
+        }
+        if (argc==1 || std::stoi(argv[1])==17) {
+            auto base=unorderedTrianglePairs(tri);
+            auto counts=countChains(base,2);
+            std::cout << "17 " << base.size() << " " << decimal(counts[0])
+                      << " " << decimal(counts[1]) << " mod 2 = "
+                      << decimal(counts[1]%2) << std::endl;
         }
     } catch (const std::exception &e) {
         std::cerr << e.what() << '\n';

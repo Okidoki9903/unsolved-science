@@ -1,5 +1,6 @@
 """Compile both integer counters, compare all results and check the CRT residues."""
 from pathlib import Path
+from parity17 import fixed_count
 import os
 import shlex
 import subprocess
@@ -31,6 +32,12 @@ def verify_program(source, directory):
         if (p, n) in counts or residue != count % p:
             raise ValueError(line)
         counts[p, n] = count
+    if source.stem == "congruences":
+        direct = counts.pop((2, 17))
+        fixed = fixed_count()
+        if direct != 1_982_242_635_801 or fixed != 249_995 or direct % 2 != fixed % 2:
+            raise RuntimeError(f"Unexpected D(17) counts {direct}, {fixed}")
+        print(f"D(17) is odd. Nested pairs {direct}, fixed pairs {fixed}.", flush=True)
     if counts != EXPECTED:
         raise RuntimeError(f"{source.name}: unexpected counts {counts}")
     return counts
