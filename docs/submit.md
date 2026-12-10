@@ -141,3 +141,5 @@ Aucune ressource n'est déployée automatiquement par cette PR. Pour activer l'A
    - `INGEST_API_URL` : URL de base du Worker (ex. `https://submit.unsolvedscience.org`).
    - `INGEST_API_TOKEN` : même secret que celui configuré dans le Worker.
    - `INGEST_GITHUB_TOKEN` (optionnel) : token fine-grained à portée minimale (`contents: write` uniquement sur ce dépôt) si la protection de branche exige un token dédié pour pousser le commit groupé sur `main`.
+
+> **État du déploiement (2026-12)** : le Worker `unsolved-submit-api` est déployé sur `https://submit.unsolvedscience.org` (domaine personnalisé déclaré dans `submit-api/wrangler.jsonc`). Les identifiants KV / D1 de production y sont commités (ce ne sont pas des secrets). Les secrets `INGEST_API_URL` et `INGEST_API_TOKEN` sont configurés ; pour faire pivoter le token, relancer `wrangler secret put INGEST_API_TOKEN` puis `gh secret set INGEST_API_TOKEN`.
