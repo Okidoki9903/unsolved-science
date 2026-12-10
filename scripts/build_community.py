@@ -466,7 +466,7 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
     return {
         "updated_at": latest_date,
         "latest_submission_date": latest_date,
-        "generated_at": _utc_now_iso(),
+        "generated_at": _build_timestamp(),
         "note": (
             "Machine-checked results only: Lean 4 proofs (compiled, no sorry, standard axioms) "
             "and results accepted by a registered verifier. Spec audits, reductions and dead ends are excluded."
@@ -709,7 +709,7 @@ def model_benchmark(valid: list[sl.Result], min_submissions: int = BENCHMARK_MIN
     return {
         "updated_at": latest_date,
         "latest_submission_date": latest_date,
-        "generated_at": _utc_now_iso(),
+        "generated_at": _build_timestamp(),
         "note": (
             "Self-reported and aggregated. Contributors may declare the model that produced a submission "
             "(optional 'model' field). It is never shown next to a proof, on /verified or on profiles: only these totals are published. "
@@ -748,6 +748,11 @@ def _utc_now_iso() -> str:
 
 def _utc_today_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+def _build_timestamp() -> str:
+    """Deterministic UTC date by default (idempotent); deploy.yml may pass UNSOLVED_BUILD_TIMESTAMP."""
+    return os.environ.get("UNSOLVED_BUILD_TIMESTAMP", "").strip() or _utc_today_iso()
 
 
 def empirical_track(valid: list[sl.Result]) -> dict[str, Any]:
@@ -975,7 +980,7 @@ def empirical_track(valid: list[sl.Result]) -> dict[str, Any]:
         status_counts[row["empirical_status"]] = status_counts.get(row["empirical_status"], 0) + 1
     return {
         "updated_at": _utc_today_iso(),
-        "generated_at": _utc_now_iso(),
+        "generated_at": _build_timestamp(),
         "note": (
             "Empirical / wet-lab verification track. Formal Lean 4 and machine-verified "
             "'solved' status is unchanged: a testable prediction, in-silico candidate, or "
@@ -1270,7 +1275,7 @@ def main() -> int:
     payload = {
         "updated_at": latest_date,
         "latest_submission_date": latest_date,
-        "generated_at": _utc_now_iso(),
+        "generated_at": _build_timestamp(),
         "scoring_rules": {
             "verified_solution": sl.POINTS["solution"],
             "verified_milestone": sl.POINTS["milestone"],

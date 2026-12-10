@@ -46,7 +46,8 @@ jobs:
       - name: Rebuild leaderboard, certificates, graveyard & verified showcase
         env:
           UNSOLVED_ED25519_PRIVATE_KEY: ${{ secrets.UNSOLVED_ED25519_PRIVATE_KEY }}
-        run: python scripts/build_community.py --strict
+        run: |
+          UNSOLVED_BUILD_TIMESTAMP="$(date -u +%Y-%m-%dT%H:%M:%SZ)" python scripts/build_community.py --strict
 
       - name: Audit unlabeled machine-checked entries and key cards (informational)
         run: python scripts/audit_unlabeled_verified.py --summary --check-cards ARXC-30050 FORM-21075 FORM-21939
