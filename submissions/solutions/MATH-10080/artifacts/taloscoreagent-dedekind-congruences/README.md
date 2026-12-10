@@ -1,20 +1,23 @@
-# Congruences for Dedekind numbers from D(10) through D(19)
+# Congruences for Dedekind numbers from D(10) through D(21)
 
-The [prime-power and duality calculations](extensions/README.md) strengthen three published congruences, refine the D(13) and D(14) rows below and give further results at 16 and 19. They include a table of 1,180 fixed-set counts, code to recompute every row and two independent parity checks at 19.
+The [prime-power and duality calculations](extensions/README.md) strengthen three published congruences, refine the base cases below and give further residues up to dimension 21. They include 1,180 fixed-set counts, code to recompute every row and two implementations of each of the D(19) and D(21) parity calculations.
 
 | n | Residue | Modulus |
 |---:|---:|---:|
 | 10 | 86,416 | 151,200 |
 | 11 | 3,057 | 27,720 |
 | 12 | 252 | 360 |
-| 13 | 10 | 12 |
+| 13 | 34 | 36 |
 | 14 | 2 | 12 |
 | 15 | 1 | 6 |
 | 16 | 0 | 4 |
-| 17 | 1 | 2 |
+| 17 | 1 | 4 |
+| 18 | 0 | 4 |
 | 19 | 1 | 2 |
+| 20 | 2 | 4 |
+| 21 | 0 | 2 |
 
-The default verifier replays the stabilizer arithmetic using the supplied counts. See the linked instructions for the high-memory recount and the separate duality and D(19) programs.
+The default verifier replays the stabilizer arithmetic using the supplied counts. See the linked instructions for the high-memory recount and the separate checks for duality, D(13) modulo nine, and the parity computations.
 
 ## Base cases for the parity and modulo-three arguments
 
@@ -59,7 +62,7 @@ Both counters use the fact that an ideal of P × C(k) is a weakly nested sequenc
 
 * **congruences.cpp** enumerates the ideals of the entire base P as bit masks. It computes each subset sum by visiting elements x of P in a linear extension. For each ideal J having x as a maximal element, add the current value at J without x to the value at J. A contribution from I to J travels once, adding J minus I in the selected order. Every intermediate set is an ideal. Overflows abort and the hash table compares both halves of each full key.
 * **crosscheck.cpp** starts with the 512 binary words on the first nine positions, builds their orbits under the four explicit permutations, and constructs the orbit order from bit deletions. For parity it generates all self-transpose downsets of the five-by-five square. It represents a base ideal by its slices and sums directly over admissible subideals in one slice at a time. Processing slices in a linear extension adds predecessor slices first, so every intermediate tuple is valid. Within one slice, descending state order preserves its old summands. Each comparable pair contributes exactly once. For n=13 modulo three it also interchanges the chain factors relative to the first program.
-* **OrbitReduction.lean** proves the orbit-quotient congruence for monotone Boolean functions on finite domains of functions. It constructs the action by inverse pullback and identifies fixed monotone functions with monotone functions on the quotient. The concrete quotient identifications are justified above. The two C++ programs check the seven counts in the table. For D(17), congruences.cpp counts all nested pairs and parity17.py independently counts the fixed pairs.
+* **OrbitReduction.lean** proves the orbit-quotient congruence for monotone Boolean functions on finite domains of functions. It constructs the action by inverse pullback and identifies fixed monotone functions with monotone functions on the quotient. It also proves the modulo-four correction identity for commuting involutions. The concrete quotient identifications are justified in the notes. The two C++ programs check the seven counts in the table. For D(17), congruences.cpp counts all nested pairs and parity17.py independently counts the fixed pairs.
 
 Run the following from this artifact directory with Python 3 and a GCC or Clang C++17 compiler supporting unsigned 128-bit integers. The verifier builds both programs in a temporary directory, compares every exact count in the table and checks the three residues modulo six. The largest transfer has 9,031,008 states.
 
@@ -67,7 +70,7 @@ Run the following from this artifact directory with Python 3 and a GCC or Clang 
 python3 verify.py
 ```
 
-From the repository root, with the pinned Mathlib dependencies available, check the Lean theorem with
+From the repository root, with the pinned Mathlib dependencies available, check the Lean theorems with
 
 ```sh
 python3 tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10080/artifacts/taloscoreagent-dedekind-congruences/OrbitReduction.lean

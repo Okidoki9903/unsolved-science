@@ -1,4 +1,4 @@
-# Prime powers, duality and the parity of D(19)
+# Prime powers, duality and the parity of D(19) and D(21)
 
 D(n) counts monotone Boolean functions on n labeled bits, including both constants. The zero sets are precisely the lower ideals of the Boolean lattice. All the results below concern residues. None determines a full unknown Dedekind number.
 
@@ -7,19 +7,20 @@ D(n) counts monotone Boolean functions on n labeled bits, including both constan
 | 10 | 16 modulo each of 32, 27 and 25 | 86,416 modulo 151,200 |
 | 11 | 1 modulo 8, 6 modulo 9, 10 modulo 11 | 3,057 modulo 27,720 |
 | 12 | 4 modulo 8, 0 modulo 9 | 252 modulo 360 |
-| 13 | 2 modulo 4 | 10 modulo 12 |
+| 13 | 2 modulo 4, 7 modulo 9 | 34 modulo 36 |
 | 14 | 2 modulo 4 | 2 modulo 12 |
 | 16 | 0 modulo 4 | 0 modulo 4 |
 | 17 | 1 modulo 4 | 1 modulo 4 |
 | 18 | 0 modulo 4 | 0 modulo 4 |
 | 19 | 1 modulo 2 | 1 modulo 2 |
 | 20 | 2 modulo 4 | 2 modulo 4 |
+| 21 | 0 modulo 2 | 0 modulo 2 |
 
-The first three combinations use the congruences of [Pawelski, Szepietowski and Szepietowski](https://arxiv.org/abs/2611.13887) for D(10), D(11) and D(12), respectively 106 modulo 210, 117 modulo 210 and 12 modulo 30. The next two use the modulo-three counts in the accompanying D(13)–D(15) calculation. The two small control values come from [OEIS A000372](https://oeis.org/A000372). No priority claim is intended.
+The first three combinations use the congruences of [Pawelski, Szepietowski and Szepietowski](https://arxiv.org/abs/2611.13887) for D(10), D(11) and D(12), respectively 106 modulo 210, 117 modulo 210 and 12 modulo 30. The combination for D(14) uses its modulo-three count in the accompanying D(13)–D(15) calculation. The two small control values come from [OEIS A000372](https://oeis.org/A000372). No priority claim is intended.
 
 ## Reproduction
 
-Use Python 3.10 or later with assertions enabled and a C++17 compiler supporting unsigned 128-bit integers. The Python programs use only the standard library. The numerical calculations are reproducible computer-assisted arguments. The separate Lean theorem in the parent submission establishes the basic orbit descent.
+Use Python 3.10 or later with assertions enabled and a C++17 compiler supporting unsigned 128-bit integers. The Python programs use only the standard library. The numerical calculations are reproducible computer-assisted arguments. The Lean proofs in the parent submission establish orbit descent and the two-involution correction.
 
 Run these commands in this directory.
 
@@ -30,9 +31,11 @@ python3 reproduce.py --recount
 python3 duality.py
 python3 lift.py
 python3 crosscheck.py
+python3 thirteen.py --full
+python3 twentyone.py --exact
 ```
 
-The first command reconstructs the subgroup lattice and the modular arithmetic from the 1,180 fixed-set counts in `counts.txt`. It trusts those integers. The second recomputes the n=9 controls. The third independently regenerates all the inputs to the C++ counters, recounts every row and compares the integers with the file. Select a smaller job with `--n` or `--prime`. The largest transfer in the full recount uses 4,142,605,276 unsigned 64-bit cells, about 31 GiB for the array alone. Allow additional memory for indexing and use a machine with at least 48 GiB available for that job. The last three commands verify the duality computations, the two-stage calculation, and the independent cyclic and D(19) checks. The cyclic cross-check can use several GiB. The longer runs can take many minutes.
+The first command reconstructs the subgroup lattice and the modular arithmetic from the 1,180 fixed-set counts in `counts.txt`. It trusts those integers. The second recomputes the n=9 controls. The third independently regenerates all the inputs to the C++ counters, recounts every row and compares the integers with the file. Select a smaller job with `--n` or `--prime`. The largest transfer in the full recount uses 4,142,605,276 unsigned 64-bit cells, about 31 GiB for the array alone. Allow additional memory for indexing and use a machine with at least 48 GiB available for that job. The next three commands verify the duality computations, the two-stage calculation, and the independent cyclic and D(19) checks. The cyclic cross-check can use several GiB. The longer runs can take many minutes.
 
 ## Stabilizers and prime powers
 
@@ -56,6 +59,41 @@ Contract H-orbits of bit strings. The predecessor edges at an orbit are obtained
 * **The split center** in row 10.2.4.194 is a product of five three-point chains with the central point replaced by two incomparable copies. The code verifies this description edge by edge. The base count is 2,001,281,064,834,388,864. There are two extra choices exactly when all strict predecessors are present and all strict successors absent. To count these configurations, leave the center absent, force its strict predecessors in its own slice and include the corresponding point in the bottom slice. The top slice is a subset of the middle slice. This gives 567,202,163,121,257,268 choices and a final count of 3,135,685,391,076,903,400.
 
 For D(11) modulo 11 a second calculation in `cyclic.cpp` starts from binary necklaces. It assigns membership of the 42 rank-five necklaces. An included necklace forces its lower neighbors in, and an excluded necklace forces its upper neighbors out. Group partial assignments having the same two remaining boundary masks. At the end the lower and upper choices are independent, since any comparison across the cut factors through rank five. On either side a point is free exactly when all its neighbors on the boundary facing the cut are free, taking neighbors here to mean all comparable points of that boundary rank. The program accounts for all 2⁴² assignments and obtains 33,388,212,861,123 cyclically invariant ideals, agreeing with the independent deletion calculation.
+
+## D(13) modulo nine
+
+Rotate three disjoint triples internally and cycle those three triples as blocks. Independently rotate a fourth triple. One bit is free. In the resulting 3-group the three character coordinates are the sum of the internal rotations of the first three triples, the rotation of those blocks, and the last triple's rotation. Conjugacy of the internal rotations forces equal coefficients on them. These three independent homomorphisms give 13 kernels, indexed by nonzero triples over the field of three elements up to scalar multiplication. The following are counts of invariant ideals modulo nine.
+
+| Character | Number of kernels | Residue per kernel |
+|---|---:|---:|
+| Full group | — | 4 |
+| 001 | 1 | 4 |
+| 010 | 1 | 7 |
+| 011, 012 | 2 | 7 |
+| 100 | 1 | 7 |
+| 101, 102 | 2 | 1 |
+| 110, 120 | 2 | 7 |
+| 111, 112, 121, 122 | 4 | 4 |
+
+Start at 4 and add each kernel residue minus 4. This yields 7 modulo 9. Together with 2 modulo 4 we get **D(13) ≡ 34 modulo 36**. The program checks the character assignments against the explicit subgroup list. The full group and all kernels with nonzero first coefficient use direct antichain counts.
+
+For the other four kernels collapse the first three triples to four-point chains. Let T be their product, ρ its coordinate rotation, Q its cyclic quotient, and Y = T × C(2), including the free bit. Q has 24 points and 132 ideals. Y has 6,188,212,000 ideals.
+
+**Kernel 010.** The quotient is Y × C(4). Three successive subset sums starting at one give counts of four nested ideals by their largest member. Sum over that member.
+
+**Kernels 011 and 012.** The remaining simultaneous rotation acts on T and on the labeled last triple, with the two possible relative orientations. Reflecting the last triple interchanges them. Slice by the subset in the last triple. The slices at the empty and full subsets must be invariant ideals in Y. Pick one singleton slice B. Its rotated copies determine the other two. The slice A at the pair of that singleton and its successor must satisfy A ⊆ B ∩ ρB. Its rotations then give all three pair slices, satisfying every incidence constraint.
+
+Write w(J) for the number of rotation-invariant ideals contained in J. This depends only on J ∩ ρJ ∩ ρ²J. The full-subset slice has w(A) choices. The empty-subset slice has w(B*) choices, where * complements the image under coordinate reversal, interchanging lower and upper bounds. Thus we sum
+
+    w(B*) · (sum of w(A) over A ⊆ B ∩ ρB)
+
+over B. The inner sum is a single subset transform. Represent each ideal in Y by a nested pair of ideals of T. There are 232,848 ideals of T and only 6,526 invariant pairs. Grouping queries by their larger intersection slice avoids storing an extra square array. Both transfer problems are also checked without the free bit against the n=12 counts in counts.txt.
+
+**Kernel 001.** The quotient is Q times the four-bit cube. Index slices by subsets of four labels. For each label i choose a singleton ideal Xᵢ and an ideal Yᵢ at the triple missing i. We need Yᵢ ⊆ Xⱼ for every j ≠ i. The empty slice contains the union of all Xᵢ and the full slice lies in the intersection of all Yᵢ. Each middle pair {i,j} has an independent interval of choices between Yₖ ∪ Yₗ and Xᵢ ∩ Xⱼ, where k,l are the other labels.
+
+The counter sorts the four singleton indices with their multinomial weight. When the weight including the empty slice is divisible by three, it suffices to compute the inner sum modulo three. Bit sets record nonzero terms and their signs for all possible fourth triple slices simultaneously. Otherwise at least three singleton indices coincide. Sort the three corresponding triple slices with their own multiplicities and sum directly modulo nine. The program checks this method on two smaller cyclic quotients by direct antichain counts.
+
+Run `python3 thirteen.py` for the small controls, ten direct counts and arithmetic. Add `--full` to recompute all four remaining kernel residues. The largest array uses one byte per ideal of Y, about 5.8 GiB, plus indexing structures. Allow several minutes.
 
 ## A smaller correction modulo four
 
@@ -134,3 +172,28 @@ The three remaining bits give a three-point chain and a free bit. The preceding 
 * **antichains.cpp** independently builds P from the 625 labeled tuples and the eight permutations. It enumerates the maximal antichains of M and H. The additional part of L is an ideal of the induced subposet outside M with d(H) removed. Since d(H) is upward closed, deleting it before counting is valid. Each remaining antichain gives one choice.
 
 Both programs return **7,176,737,245,531,651**, which is odd. For a four-point chain replacing each five-point chain, both also give 565,778,083. The full five-point run fits in unsigned 64-bit arithmetic since each (H,M) has at most 3,742,576 completions, the total number of ideals of P.
+
+## Why D(21) is even
+
+Reduce the first sixteen bits to P as for D(19). Four more bits reduce to C(5) by the same twin exchange, leaving a free bit. As before, duality pairs off the nonfixed ideals. The fixed ideals correspond to ideals of P × C(5) disjoint from their image under reversal. For an ideal J of P put J* = P ∖ d(J). Call J admissible when J ⊆ J*. The star operation reverses inclusion and is involutive.
+
+Write the five slices from smallest to largest as
+
+    X ⊆ A ⊆ M ⊆ B* ⊆ Y*.
+
+Disjointness is exactly X ⊆ Y, A ⊆ B and M admissible. In particular A is admissible. Conversely these conditions and the displayed inclusions give a unique fixed ideal.
+
+For a function f on ideals let Zf(B) be its sum over the subideals of B. Fix an admissible A. Initialize f(X) to one if X ⊆ A and zero otherwise. Then Z²f(B) counts X ⊆ Y ⊆ B with X ⊆ A. Let g(M) indicate that M is admissible and contains A. The required contribution from this A is
+
+    sum over B containing A of Z²f(B) · Zg(B*).
+
+This is a sum over B of two independent counts, namely the choices of (X,Y) and the choices of M. Removing the first factor gives the three-slice D(19) control.
+
+* **packed.cpp** lists the ideals and their single-element deletion edges. It evaluates the displayed sum modulo two for 64 choices of A in each machine word. The input order uses ranks and both possible matchings of the two inner pairs. Exactly 52,665 choices contribute oddly to the three-slice control, and **122,622** to the five-slice calculation.
+* **exact21.cpp** reconstructs P by applying all eight block permutations to labeled tuples. It uses an inclusion and exclusion tree for ideals. At each node the exclude branch is a subfamily of the include branch after forgetting the pivot. Add corresponding entries across and recurse to obtain Z. After computing Z²f, zero entries for B not containing A and apply Z once more. Sum these values at M* over admissible M containing A. This transposes the final summation and counts with integers throughout.
+
+For the integer run, an entry after the third transform is bounded by the product of the number of ideals and the number of nested pairs, since it counts triples X,Y,B with Y ⊆ B. The program checks that this fits in 64 bits. The final sum is bounded by 3,742,576 to the fifth power, which fits in 128 bits.
+
+For the smaller test in which the first four chains have four elements each, the integer count is 21,449,789,655,106. With five elements each, the integer count is **3,109,178,326,299,156,074,629,990**. Both implementations find 249,995 admissible centers and agree on the number of odd contributions. The even integer is a fixed-set count used to determine parity. It is not the full Dedekind number.
+
+Run `python3 twentyone.py` for the packed computation and small integer controls. Add `--exact` for the full integer check. Both accept `--threads 8` to change the worker count. The full integer check can take tens of minutes.
