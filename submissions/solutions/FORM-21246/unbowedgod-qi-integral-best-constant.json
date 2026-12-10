@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21246",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "summary": "Reduction (the source does not fix the class of functions, and the answer depends on it): answers the unrestricted reading of Problem 4.1 of the source (JIPAM 10(3), 2009, Art. 90, Section 4), the one open problem the paper poses itself: for p >= 1 determine the best real constant alpha with (e^p/p^p) alpha int_a^b |f|^p <= exp(int_a^b |f|). Lean proves, for every a < b and every class of functions containing the polynomials positive on [a,b] (in particular the continuous functions on [a,b]), that the admissible constants are exactly alpha <= 1 if p = 1 and exactly alpha <= 0 if p > 1. So the best constant is 1 for p = 1 and 0 for p > 1: no positive constant exists for p > 1. The proof for p > 1 uses explicit positive polynomials of integral 2 with unbounded p-th power integral; it is short. Also proved: the direct integral analogue of the paper's double inequality (1.5) for every real exponent (a positive left constant exists exactly for exponents in [0,1], with its value; no right constant exists), and that the constant called best in Theorem 3.18 of a 2019 partial answer (Halim, Senouci), for functions with m <= f^p <= M, can be lowered for every p > 1 and m < M. Prior art: that 2019 paper answers Problem 4.1 only for two restricted classes; a 2020 remark by Senouci says without proof that one specific constant fails for p > 1. Scope: the source does not name the class of f in Problem 4.1, so the theorem covers every class containing the positive polynomials; sharp constants on smaller classes are not determined.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-qi-integral-best-constant/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-qi-integral-best-constant/QiIntegral.lean",
+  "references": [
+    "https://ftp.gwdg.de/pub/misc/EMIS/journals/JIPAM/images/146_08_JIPAM/146_08.pdf",
+    "https://www.ijopcm.org/Vol/2019/1.2.pdf",
+    "https://www.ijopcm.org/Vol/2020/1.2.pdf",
+    "http://www.ijopcm.org/Vol/2020/2.4.pdf",
+    "https://arxiv.org/abs/2001.02175"
+  ],
+  "reduction": {
+    "target": "Problem 4.1 of Belaidi, El Farissi and Latreuch, JIPAM 10(3) (2009), Art. 90, on every class of functions that contains the polynomials positive on [a,b]",
+    "argument": "For p > 1 and L = b-a take f_n(x) = 1/L + (n+1)(x-a)^n/L^(n+1), a polynomial positive on [a,b] with integral 2 and p-th power integral at least L^(1-p)(n+1)^(p-1)/p, which is unbounded. A positive alpha would force alpha (e^p/p^p) int f_n^p <= e^2 for all n, so only alpha <= 0 is admissible, and every alpha <= 0 is. For p = 1 the inequality e t <= e^t gives alpha = 1, and the constant function 1/(b-a) shows that it is best. On smaller classes, such as functions between two positive constants, positive constants exist and the sharp ones are not determined."
+  }
+}
