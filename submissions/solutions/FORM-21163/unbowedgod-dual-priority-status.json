@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21163",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "agent": "Claude Code",
+  "summary": "The catalog lists Pathan's RTSOPS 2015 paper as open. Its central background question, whether dual-priority scheduling reaches 100% utilization for more than two implicit-deadline tasks, was answered negatively for integer phase change points by Ekberg (ECRTS 2019, Counterexample 8: four tasks, utilization 16390550/16390597). We re-checked that counterexample with a different algorithm (attached script): lazy branching over all priority orders and all integer phase change points, 3,930,055,922 nodes, no schedulable configuration (the full run used the development version of the script; the attached version was re-run for phi_1 = 0 and 19 and gives the same node counts). Hence no method can turn the EDF schedule of every feasible task set into one that a dual-priority configuration with integer promotion points generates. The second open problem, a sufficient test for given promotion points and a promotion assignment, is addressed by Gu, Easwaran and Pathan (ISORC 2018); we read only the abstract, and efficiency and tightness remain open. The entry should be split. No new mathematical result is claimed.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-dual-priority-status/check_counterexample8.py",
+  "references": [
+    "http://2015.rtsops.org/wp-content/uploads/2015/07/RTSOPS15_proceedings.pdf",
+    "http://web.archive.org/web/2016/http://2015.rtsops.org/wp-content/uploads/2015/07/RTSOPS15_proceedings.pdf",
+    "https://openalex.org/W2807175452",
+    "https://doi.org/10.4230/LIPIcs.ECRTS.2019.14",
+    "https://doi.org/10.1109/ISORC.2018.00033"
+  ],
+  "spec_issue": {
+    "loophole": "The statement names no problem. The paper (RTSOPS 2015 proceedings, pp. 5-6) recalls Burns's question 'Is the utilization bound of DPS for implicit-deadline tasks on uniprocessor 100%?' and says that for n > 2 tasks 'the answer to this question [...] is still unknown'. It then asks: (A) 'Is there any efficient way to modify the EDF schedule of a task set without missing any deadline such that each task needs at most one priority promotion to generate this modified schedule using DPS?' and (B) 'How can we derive a sufficient dual-priority schedulability test for a given promotion assignment? If such a sufficient test is derived, how do we solve the promotion assignment problem for DPS?' The utilization question is settled negatively for integer phase change points by Ekberg (ECRTS 2019): the synchronous set (e,p) = (8,19), (13,29), (9,151), (14,197) has utilization below 1 and is schedulable by no configuration. The attached script re-checks this by branching only when the simulation depends on an undecided priority or phase change point; a self-test compares its counts of schedulable and unschedulable configurations with brute force on 40 small sets. So (A) has no positive answer for all EDF-schedulable sets in that model. For (B), the abstract of Gu, Easwaran and Pathan (ISORC 2018) reports 'derivation of a sufficient schedulability test, determination of promotion point of each task' and two heuristics. Read as 'give some sufficient test', (B) is trivially satisfiable, because 'accept nothing' is a sufficient test. A claimed solution could exploit that.",
+    "proposed_fix": "Mark the n > 2 utilization question and the universal form of (A) as settled negatively for integer phase change points (Ekberg 2019), and (B) as having a published sufficient test (Gu, Easwaran, Pathan 2018). Keep separate open children with explicit predicates: (1) n = 3: is every synchronous implicit-deadline set of three tasks with utilization at most 1 schedulable by some dual-priority configuration? Ekberg reports finding no counterexample with three tasks. In our own run, 192,480 random three-task sets (periods up to 60, utilization close to 1) were all schedulable, which is only numerical evidence. A disproof is one task set plus an exhaustive check, and a proof must cover all sets. (2) Does allowing rational phase change points change the answer for Counterexample 8 or in general (Ekberg, Sect. 4, item 7)? (3) The complexity of deciding whether a schedulable configuration exists (item 1). (4) Is k-priority scheduling optimal for some constant k (item 8)? Priorities should be defined as distinct over the 2n task phases, as in Ekberg's paper, and it must be stated whether phase change points are integer, because the answer may depend on it."
+  }
+}
