@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10437",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10437 by defining the n-th Kynea number as (2^n + 1)^2 - 2 and stating the infinitude of Kynea primes in Lean 4.36.0. The attached file proves the values n ≤ 6, including the primes at n = 0,1,2,3,5 and the factorizations 287 = 7*41 and 4223 = 41*103; it does not prove the conjecture.",
+  "date": "2026-12-02",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-kynea-primes-statement/KyneaPrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement is only the question \"Are there infinitely many Kynea primes?\" It never defines a Kynea number or a Kynea prime, so a contributor could substitute a different near-square family (for example Carol numbers (2^n - 1)^2 - 2) or a different indexing convention and still appear to answer the card. The usual definition, used by OEIS A093069 and A091514 and by MathWorld's near-square primes, is (2^n + 1)^2 - 2 (equivalently 4^n + 2^{n+1} - 1). OEIS A093069 is 1-based (7, 23, 79, …); the n = 0 value is 2, which is prime and is included among the exponents in A091513. The card is also a bare infinitude question with no formal statement.",
+    "proposed_fix": "Define KyneaNumber n := (2^n + 1)^2 - 2 for n : ℕ (including n = 0, where the value is 2) and state the conjecture as {n : ℕ | Nat.Prime (KyneaNumber n)}.Infinite. The attached Lean 4.36.0 / Mathlib v4.36.0 file records this statement, proves the closed form 4^n + 2^{n+1} - 1, and checks n ≤ 6: the values at n = 0,1,2,3,5 are prime and the values at n = 4,6 factor as 287 = 7*41 and 4223 = 41*103. It does not prove the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers",
+    "https://oeis.org/A093069",
+    "https://oeis.org/A091514",
+    "https://oeis.org/A091513",
+    "https://mathworld.wolfram.com/Near-SquarePrime.html"
+  ]
+}
