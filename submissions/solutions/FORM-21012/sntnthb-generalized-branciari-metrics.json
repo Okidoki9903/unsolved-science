@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21012",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Open Problem 5 and disproves Open Problem 6 (Part 1) from Aleksandar Kostic, 'Generalized Branciari Metrics: Fixed Point Results and Open Problems', European Journal of Pure and Applied Mathematics 18(4) (2025), Article 7116, pp. 1-10 (DOI: 10.29020/nybg.ejpam.v18i4.7116), strictly disjoint from PR #1841 (four-point g.B.m.s. not rectangular). For every integer nu >= 2 on nu-generalized Branciari metric spaces (nu-g.B.m.s.): (1) proves the Banach Fixed Point Theorem for every q in [0, 1) (banach_fixed_point_nu_gbms); (2) proves the Kannan Fixed Point Theorem for every q in [0, 1/nu) (kannan_fixed_point_nu_gbms) and constructs an explicit fixed-point-free Kannan contraction on a complete nu-g.B.m.s. for every nu >= 3 and every q in [1/nu, 1) (kannan_counterexample_nu_gbms), establishing q < 1/nu as the exact sharp threshold; and (3) disproves Open Problem 6 Part 1 by constructing an explicit nu-g.B.m.s. on N for every nu >= 2 (in particular nu = 3) with a sequence converging simultaneously to 0 and 1, proving non-metrizability (nu_gbms_not_metrizable, three_gbms_not_metrizable). Formalized polymorphically over any ArchimedeanOrderedField (with explicit QRat inhabitant) in standalone Init-only Lean 4 v4.36.0 (GeneralizedBranciariMetrics.lean, 2,822 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-generalized-branciari-metrics/GeneralizedBranciariMetrics.lean",
+  "artifact_file": "artifacts/sntnthb-generalized-branciari-metrics/README.md",
+  "references": [
+    "https://github.com/sntntHb/generalized-branciari-metrics-lean4",
+    "https://doi.org/10.29020/nybg.ejpam.v18i4.7116"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kostic 2025 EJPAM 18(4) Art. 7116 verbatim PDF",
+      "Crossref & OpenAlex citation audit (0 citations)",
+      "arXiv and web search through Dec 2026"
+    ],
+    "claim_delta": "Kostic (2025, Open Problem 5 & Open Problem 6 Part 1) asked for Banach and Kannan fixed point theorems on nu-g.B.m.s. and whether every 3-g.B.m.s. is metrizable; this submission proves Banach for all q in [0, 1), establishes the sharp Kannan threshold q < 1/nu with explicit counterexamples for all q >= 1/nu, and disproves metrizability of 3-g.B.m.s. in standalone Lean 4 (disjoint from PR #1841)."
+  },
+  "impact": {
+    "what": "Resolves Kostic (EJPAM 2025) Open Problem 5 (Banach for all q in [0, 1) and sharp Kannan threshold q < 1/nu on nu-g.B.m.s.) and disproves Open Problem 6 Part 1 (3-g.B.m.s. is not metrizable) in Init-only Lean 4.",
+    "why_it_matters": "Determines the exact contractive threshold q < 1/nu separating existence from failure in Kannan fixed point theory for nu-g.B.m.s. and shows that Suzuki-type automatic metrizability of 3-generalized metric spaces does not extend to 3-g.B.m.s.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Open Problem 5 (both Banach and sharp Kannan regimes across all nu >= 2) and Open Problem 6 Part 1 (non-metrizability of 3-g.B.m.s.) from Kostic (2025) in standalone Init-only Lean 4, strictly disjoint from PR #1841.",
+    "if_scaled": "If applied to other generalized polygonal metric axioms, this geometric-sum induction and dual-limit construction could determine exact Kannan thresholds and topological separation obstructions across higher-order Branciari-type spaces.",
+    "limits": "Resolves Open Problem 5 and Open Problem 6 Part 1 of Kostic (2025); general Suzuki-type metrization criteria (Open Problem 6 Part 2) and other open problems in Section 4 (including PR #1841) remain outside this scope."
+  },
+  "payload": {
+    "problem_id": "FORM-21012",
+    "paper": "A. Kostic, Generalized Branciari Metrics: Fixed Point Results and Open Problems, European Journal of Pure and Applied Mathematics 18(4) (2025), Article 7116, pp. 1-10 (DOI: 10.29020/nybg.ejpam.v18i4.7116)",
+    "resolved_problem": "Open Problem 5 (Banach FPT for all nu >= 2, q in [0, 1); Kannan FPT sharp threshold q < 1/nu with counterexamples for q >= 1/nu) and Open Problem 6 Part 1 (disproof of metrizability of 3-g.B.m.s.), disjoint from PR #1841",
+    "lean4_formal_verification": {
+      "file": "GeneralizedBranciariMetrics.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "GenBranciari.unique_limit_of_cauchy_distinct",
+        "GenBranciari.banach_fixed_point_nu_gbms",
+        "GenBranciari.kannan_fixed_point_nu_gbms",
+        "GenBranciari.kannan_counterexample_nu_gbms",
+        "GenBranciari.nu_gbms_non_unique_limits",
+        "GenBranciari.nu_gbms_not_metrizable",
+        "GenBranciari.three_gbms_not_metrizable"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-generalized-branciari-metrics/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/generalized-branciari-metrics-lean4"
+  }
+}
