@@ -1,0 +1,177 @@
+{
+ "problem_id": "ARXC-30162",
+ "statement": "C(1,e), e = 3^h + 13, m odd prime, 3 <= h <= m-1",
+ "counterexamples_new": [
+  {
+   "m": 61,
+   "h": 57
+  },
+  {
+   "m": 389,
+   "h": 383
+  },
+  {
+   "m": 557,
+   "h": 552
+  },
+  {
+   "m": 1063,
+   "h": 8
+  },
+  {
+   "m": 5623,
+   "h": 5616
+  }
+ ],
+ "counterexample_reproduced": {
+  "m": 773,
+  "h": 7,
+  "source": "arXiv:2506.09651 Example 3.1"
+ },
+ "families_prime_m": {
+  "h=6": [],
+  "h=7": [
+   773
+  ],
+  "h=8": [
+   1063
+  ],
+  "h=9": [],
+  "h=10": [],
+  "h=m-4": [
+   61
+  ],
+  "h=m-5": [
+   557
+  ],
+  "h=m-6": [
+   389
+  ],
+  "h=m-7": [
+   5623
+  ],
+  "h=m-8": [],
+  "note": "lists every prime m >= 5 at which C(1,e) is NOT optimal; h = 3,4,5,m-1,m-2,m-3 (known) also recomputed: none"
+ },
+ "exhaustive": "every h, every prime 5 <= m <= 19: optimal",
+ "checks": {
+  "flint_vs_pari_families_agree": "19/19",
+  "brute_force_vs_families": "136/136 family-vs-search comparisons, covering all 96 (m,h) with odd 5 <= m <= 19; no failures at prime m, so the failure direction is tested only at m = 9, 15",
+  "certificates": "6/6 pass in plain C (certcheck.c); 5/6 also in pure Python (m = 5623 too slow there)"
+ },
+ "writeup": "SOLUTION.md",
+ "files": [
+  {
+   "path": "SOLUTION.md",
+   "sha256": "daf968f44da8456161abee0835b6fc6e33592a57e4fa346ec3205d7ecfd41a2d"
+  },
+  {
+   "path": "bf.c",
+   "sha256": "11c1f6d10e89762ea2725a6ce83b03a8dec84bd614946fbbe6a2a22c775f4eab"
+  },
+  {
+   "path": "cert2txt.py",
+   "sha256": "345f537e86707ab5f319ea69de982584d472edb6bfac11fd832e4cef89ed86aa"
+  },
+  {
+   "path": "cert_pari.py",
+   "sha256": "1ea0674b0ab76e068de9bf2e0a3248279f18d87e8c3b24ba4cbc0453e5d4e716"
+  },
+  {
+   "path": "certcheck.c",
+   "sha256": "52999ebf721e036da312f22e1b0ed858fd5a3f72b2ba314b8f84099826396aea"
+  },
+  {
+   "path": "certify.py",
+   "sha256": "0101e252b848df9b19837c01af1601020024aed2cde6bdefb870e159df0d1bc3"
+  },
+  {
+   "path": "classify.py",
+   "sha256": "3364ad2e247b6c2d0439716e6c9ee6a8c5274a31f6513479bda4aaf0fda72c11"
+  },
+  {
+   "path": "classify_pari.py",
+   "sha256": "e746d7119fed55527e0c5d312e1e48a2e9e5bed546439ea6fc48264b41dbefb3"
+  },
+  {
+   "path": "crosscheck.py",
+   "sha256": "76059ed054bfcae6bfe06e6bd7aa3efd7da82cd726529b63ca25f6744c162632"
+  },
+  {
+   "path": "crosscheck_pari.py",
+   "sha256": "7547328bfcfa7bf23fa76a06adb2d74b28c2e8bf175906b8634c85b94bb18f4b"
+  },
+  {
+   "path": "out/cert_dh8_high4_m61.json",
+   "sha256": "686205437032dd5c6043a93fb5543c8cc5c1d7b5034bb5136687e7592cf07455"
+  },
+  {
+   "path": "out/cert_dh8_high5_m557.json",
+   "sha256": "1e5fa2b46f05d5205ed552517b8df2ed98679cb29c6c2281972afcb1022f0964"
+  },
+  {
+   "path": "out/cert_dh8_high6_m389.json",
+   "sha256": "0d3128fc075027fdd8239bb7cb931473cbef27ffb20de5b5ee59b45f0e6ed58c"
+  },
+  {
+   "path": "out/cert_dh8_high7_m5623_pari.json",
+   "sha256": "73542ef53acc92a32de0e76f21beeb9c95df8c0b6502d7209f2bb543e7e0a25f"
+  },
+  {
+   "path": "out/cert_dh8_low7_m773.json",
+   "sha256": "82781dd950bd9e5786eb241544ef036ac4f379c6e258fac46a499df6cbcb6fca"
+  },
+  {
+   "path": "out/cert_dh8_low8_m1063.json",
+   "sha256": "78301a1feaec61529c5b564e080bfc54f1d6a5525ffc3b9846190ccdb51cdc3e"
+  },
+  {
+   "path": "out/class_dh8_high.jsonl",
+   "sha256": "48785a6a5a24f7f4f06f9bf066e4dabe48fc3ad8090532714157e407f9f177dd"
+  },
+  {
+   "path": "out/class_dh8_low.jsonl",
+   "sha256": "9f4e5a5307e8b873e6823d096c39359ff5c888fdf9a6f4df951ad36b2cbfa46e"
+  },
+  {
+   "path": "out/dh8_m11.txt",
+   "sha256": "4000f81253e00adfee9321f57ea85ba7a45ec5fa08435c82d166551733ffccb2"
+  },
+  {
+   "path": "out/dh8_m13.txt",
+   "sha256": "2a5d8f6271890d155c81f423ce6097f15b2ba130fae3d2ff9338a13d49bf1aa8"
+  },
+  {
+   "path": "out/dh8_m15.txt",
+   "sha256": "86244b47ee997bcf7d52ff6adcc27ad1f6a9018edd543f661dfade5e2e80802f"
+  },
+  {
+   "path": "out/dh8_m17.txt",
+   "sha256": "1576e1cf9a6648495b96c3c6e460fd9c0d919fe9567e44f0c2b05e9740ce1105"
+  },
+  {
+   "path": "out/dh8_m19.txt",
+   "sha256": "5b6e837d785a9b0581eb8a6adfd7500e799b5344f5867b63c6739a386b3e067a"
+  },
+  {
+   "path": "out/dh8_m5.txt",
+   "sha256": "50c5e77752e173818d96e33032f742868b9bb5515a75048c74317290f2a57e6b"
+  },
+  {
+   "path": "out/dh8_m7.txt",
+   "sha256": "43997a7b7838f9440d685229cd63d781e000375cbe978d6ff6d818d538eaac25"
+  },
+  {
+   "path": "out/dh8_m9.txt",
+   "sha256": "fe75296db92dc03fbe0b6fd5f2ba8fd63cf29ecad30bf6e460c4726b9769e21b"
+  },
+  {
+   "path": "out/pari/class_dh8_pari.jsonl",
+   "sha256": "b4fd211ef4c4e2bfa27a71696f8ee02972bc7a33d1852e7eb1a1c75cff39d50c"
+  },
+  {
+   "path": "run_bf.sh",
+   "sha256": "b3d74aa081866910d9719288b5e2233f2a0597ab7d2b23e8b1a9f2d068d19155"
+  }
+ ]
+}
