@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20308",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles universal disproof and 3,468-line standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms) formalization of Problem 3 in Oswaldo Lezama ('Some open problems in the context of skew PBW extensions and semi-graded rings', arXiv:1908.04880, Commun. Math. Stat. 2021) and of the underlying claim (Theorem 5.2 of Artamonov-Lezama-Fajardo, arXiv:1503.02056, 2016) that A = K[x_1, ..., x_n; sigma] is a PF-ring, completely disjoint from PR #3465 (Problems 4 & 5 on SAS algebras). For every field K, every nontrivial automorphism sigma != id_K (any finite order m >= 2, any characteristic), and every n >= 2, choosing sigma(b) != b and lambda = sigma(b) - b gives a unimodular pair f = x_1 + 1, g = x_2 + b with u f + v g = 1, an idempotent E in M_2(A), and a stably free rank-1 projective left A-module P = ker((p,q) -> pf + qg) that is NOT free of any rank r (P_not_free), with E NOT conjugate in GL_2(A) to any diagonal idempotent (Emat_not_conjugate_to_diag). Instantiated concretely at K = Q(i) with conjugation and n = 2 (qi_P_not_free, qi_Emat_not_conjugate_to_diag).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:1908.04880 (Lezama 2021, Problem 3)",
+      "Artamonov-Lezama-Fajardo 2016 Thm 5.2 through Dec 2026",
+      "unsolved-science FORM-20308 (disjoint from PR #3465)"
+    ],
+    "claim_delta": "Universally disproves Problem 3 of Lezama (2021) and Theorem 5.2 of Artamonov-Lezama-Fajardo (2016) for all fields K, all nontrivial sigma, and all n >= 2 via an explicit rank-1 stably free non-free projective module in Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 universal disproof of Problem 3 in Lezama (2021) and Theorem 5.2 of Artamonov-Lezama-Fajardo (2016) for all K, all nontrivial sigma, and all n >= 2, plus concrete Q(i) instantiation.",
+    "why_it_matters": "Identifies the overlooked rank-1 obstruction in Artamonov-Lezama-Fajardo Theorem 5.2 and proves that no matrix-constructive Quillen-Suslin proof or basis algorithm for K[x_1,...,x_n; sigma] (n >= 2, sigma != id) can exist.",
+    "honest_size": "brick",
+    "honest_size_reason": "Universally resolves Problem 3 of Lezama (2021) in the negative for all n >= 2 and all nontrivial sigma in standalone Lean 4; constructive basis algorithms for projective modules of rank >= 2 remain open.",
+    "if_scaled": "The degree-filtered syzygy obstruction could potentially guide corrected rank >= 2 constructive Quillen-Suslin formulations for skew PBW extensions.",
+    "limits": "Refutes the rank-1 (and hence full PF-ring) Quillen-Suslin claim for K[x_1, ..., x_n; sigma] whenever n >= 2 and sigma != id_K; constructive basis algorithms restricted to projective modules of rank >= 2 and Problem 2 remain open."
+  },
+  "proof_file": "artifacts/sntnthb-skew-pbw-qs-disproof/SkewPBWQuillenSuslinDisproof.lean",
+  "artifact_file": "artifacts/sntnthb-skew-pbw-qs-disproof/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1908.04880",
+    "https://arxiv.org/abs/1503.02056",
+    "https://github.com/sntntHb/skew-pbw-quillen-suslin-disproof-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "SkewPBWDisproof.P_not_free",
+      "SkewPBWDisproof.Emat_not_conjugate_to_diag",
+      "SkewPBWDisproof.qi_P_not_free",
+      "SkewPBWDisproof.qi_Emat_not_conjugate_to_diag"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/skew-pbw-quillen-suslin-disproof-lean4"
+  }
+}
