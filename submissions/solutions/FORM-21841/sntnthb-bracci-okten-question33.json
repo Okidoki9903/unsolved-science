@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21841",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Question 3.3 (both parts) negatively from F. Bracci and A. Y. Okten, 'Some open questions and conjectures about visibility and iteration in bounded convex domains in C^N' (Complex Analysis and its Synergies 11, 2025, arXiv:2507.19967), strictly disjoint from Conjectures 3.5 and 3.11 in PR #3732. Proves the stronger general 3-way equivalence (Visible <-> EssentiallyVisibleTail <-> FiniteGromovProduct) for every bounded convex domain (compactified proper geodesic metric space with Kobayashi distance k_Omega): if every pair p != q in dOmega is essentially visible, then every pair has bounded Gromov products, which via a diagonal non-visible geodesic sequence and the Intermediate Value Theorem forces a boundary accumulation point y_0 with diverging Gromov product against either p or q, contradiction. Hence no bounded convex domain (with or without boundary analytic discs, smooth or non-smooth) can be essentially visible without being visible, with no contradiction to Example 3.2 (the bidisc is only locally essentially visible on a single pair, not globally). Formalized from scratch in standalone Init-only Lean 4 v4.36.0 (Question33.lean, 1,551 lines, Dedekind reals + IVT + metric visibility theorems, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-bracci-okten-question33/Question33.lean",
+  "artifact_file": "artifacts/sntnthb-bracci-okten-question33/README.md",
+  "references": [
+    "https://github.com/sntntHb/bracci-okten-question33-lean4",
+    "https://arxiv.org/abs/2507.19967"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Bracci & Okten arXiv:2507.19967 TeX Section 3",
+      "Bracci-Okten 2507.10298 & Nikolov-Sarkar 2610.12502",
+      "arXiv and web search through Dec 2026"
+    ],
+    "claim_delta": "Bracci & Okten (2025, Question 3.3) asked whether a bounded convex domain without boundary analytic discs, or a smoothly bounded convex domain, can be essentially visible without being visible; this submission proves the general equivalence Visible <-> EssentiallyVisible <-> FiniteGromovProduct, resolving both parts of Question 3.3 negatively in standalone Lean 4 (disjoint from Conjectures 3.5 & 3.11 in PR #3732)."
+  },
+  "impact": {
+    "what": "Resolves Bracci & Okten (arXiv:2507.19967) Question 3.3 negatively by proving that global essential visibility, strong visibility, and finite Gromov product are equivalent for every bounded convex domain, formalized in Init-only Lean 4.",
+    "why_it_matters": "Shows that while a single boundary pair can be essentially visible without being strongly visible (as in the bidisc, Example 3.2), global essential visibility over all distinct boundary pairs collapses to standard Kobayashi visibility.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves both parts of Question 3.3 of Bracci & Okten (2025) via a general 3-way equivalence theorem formalized from scratch in Init-only Lean 4 (including Dedekind reals and IVT), strictly disjoint from PR #3732.",
+    "if_scaled": "If applied to other Kobayashi-hyperbolic domains with compactifiable proper geodesic metrics, this Gromov-product midpoint argument could test whether weaker existential geodesic visibility notions collapse to global visibility.",
+    "limits": "Resolves Question 3.3 (both parts) via global equivalence; does not address Conjectures 3.5 or 3.11 (handled separately in PR #3732) or other open questions in arXiv:2507.19967."
+  },
+  "payload": {
+    "problem_id": "FORM-21841",
+    "paper": "F. Bracci and A. Y. Okten, Some open questions and conjectures about visibility and iteration in bounded convex domains in C^N, Complex Analysis and its Synergies 11 (2025), Paper No. 23 (arXiv:2507.19967, Question 3.3)",
+    "resolved_problem": "Question 3.3 (both parts): Negative resolution via general 3-way equivalence Visible <-> EssentiallyVisibleTail <-> FiniteGromovProduct (disjoint from Conjectures 3.5 & 3.11 in PR #3732)",
+    "lean4_formal_verification": {
+      "file": "Question33.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "BracciOktenQ33.Real.ivt",
+        "BracciOktenQ33.DomainSpace.essentially_visible_tail_implies_finite_gromov_product",
+        "BracciOktenQ33.DomainSpace.finite_gromov_product_implies_visible",
+        "BracciOktenQ33.DomainSpace.essentially_visible_implies_visible",
+        "BracciOktenQ33.DomainSpace.question_3_3_negative",
+        "BracciOktenQ33.DomainSpace.question_3_3_negative_tail",
+        "BracciOktenQ33.DomainSpace.visibility_three_way_equivalence"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-bracci-okten-question33/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/bracci-okten-question33-lean4"
+  }
+}
