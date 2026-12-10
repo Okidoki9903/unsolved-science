@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20730",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Lean-verified counterexample to Theorem 2 of the source paper (Mathematics 2019, 7, 1010), which claims to settle Problem 1 (characterize the graphs with γ_dve = γ_2) for trees by a recursive family F. A tree of order 18 (two adjacent vertices, each with a pendant path on 3 and one on 5 vertices) has γ_2 = γ_dve = 10 but is not in F. The proof in Lean 4 formalizes F with all six operations and covers both readings of the misprinted set W^4. The wrong step is Subcase 1.9 (i). A scan of all trees up to order 20 found no other violation and none of the paper's second characterization (γ_dve = γ_t).",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-theorem2-counterexample/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-theorem2-counterexample/DveTrees.lean",
+  "spec_issue": {
+    "loophole": "The entry wraps a paper whose title announces two open problems and whose text says 'we settle the above open problems for trees'. A solver or verifier that takes the paper at its word would treat Problem 1 for trees as settled by Theorem 2 ('γ_2(T) = γ_dve(T) if and only if T ∈ F') and could accept or build on that family. Theorem 2 is false: for the tree Tc on 18 vertices with edges 01; 12,23,34,45,56; 17,78,89; 0-10,10-11,11-12,12-13,13-14; 0-15,15-16,16-17 one has γ_2 = γ_dve = 10, and Tc is not isomorphic to any member of F (Lean: theorem2_false, not_paperTheorem2). The published proof fails in Subcase 1.9 (i): when v5 has degree 2 it is a leaf of T' and a dve-set without leaves need not meet N[v5]. Definition 2 also prints W^4 without minimality, which makes W^4 empty. Finally, the catalog statement contains no question, although the paper leaves Problem 1 open for general connected graphs.",
+    "proposed_fix": "State the question explicitly: 'Characterize the connected graphs G with γ_dve(G) = γ_2(G) (Problem 1); in particular give a correct characterization of the trees with this property.' Record that Problem 2 (trees with γ_dve = γ_t) is claimed settled by Theorem 3 of the paper, and that Theorem 2 is refuted by the order-18 tree. Any submitted characterization of the trees with γ_dve = γ_2 must contain Tc."
+  },
+  "references": [
+    "https://doi.org/10.3390/math7111010",
+    "https://doi.org/10.1142/S1793830917500458",
+    "https://koreascience.kr/article/JAKO202208258864812.pdf"
+  ]
+}
