@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21113",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves the open problem of Stephane R. Louboutin (Bull. Korean Math. Soc. 56(4), 2019, p. 816; HAL hal-02111805) asking for denominator cancellation and exact parity theorems for Zagier's higher-dimensional Dedekind sums summed over multiplicative subgroups H <= (Z/dZ)*. For every even dimension 2m >= 2, odd prime p >= 3, and subgroup H of odd order n > 1, proves 2^(2m-1) S_{2m}^full(H, p) is an integer with exact parity (p-1)/2 mod 2 (cancelling both p and all odd prime factors of Zagier's universal denominator mu_{2m}), and that the reduced denominator is exact (2^(2m-1)) whenever p = 3 mod 4. Also proves unified odd-composite and general composite modulus denominator/parity bounds and the -1 in H vanishing theorem via an elementary circular-convolution proof requiring no cyclotomic rings. Formalized in standalone Init-only Lean 4 v4.36.0 (HigherDimDedekindSubgroup.lean, 1,686 lines, standard axioms only) and verified across 666 test cases in stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-higher-dim-dedekind-subgroups/HigherDimDedekindSubgroup.lean",
+  "artifact_file": "artifacts/sntnthb-higher-dim-dedekind-subgroups/README.md",
+  "references": [
+    "https://github.com/sntntHb/higher-dim-dedekind-subgroups-lean4",
+    "https://doi.org/10.4134/BKMS.b180043",
+    "https://hal.science/hal-02111805"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Louboutin BKMS 56(4) 2019 pp. 815-827 & hal-02111805",
+      "Louboutin arXiv:2406.02802 & 4 OpenAlex citing papers",
+      "arXiv, OpenAlex, and web search through Dec 2026"
+    ],
+    "claim_delta": "Louboutin (BKMS 2019) proved denominator and parity theorems only for classical 2D Dedekind sums (m=1) and posed the extension to Zagier's higher-dimensional Dedekind sums as an open problem on p. 816; this submission resolves all even dimensions 2m >= 2 for prime and composite moduli in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Louboutin's BKMS 2019 (p. 816) open problem by proving exact denominator cancellation, sharpness for p = 3 mod 4, and parity theorems for Zagier's higher-dimensional Dedekind sums over subgroups in all even dimensions 2m >= 2, formalized in pure Lean 4.",
+    "why_it_matters": "Extends subgroup Dedekind-sum arithmetic from 2D to arbitrary even dimensions via an elementary circular-convolution method that simultaneously cancels the modulus p and all odd prime factors of Zagier's universal denominator mu_{2m}.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves the higher-dimensional Dedekind sum open problem from Louboutin's BKMS 2019 paper in Lean 4, while the analytic density conjecture on the sign of N(H_n, p) remains open.",
+    "if_scaled": "If extended to higher-dimensional Cotangent/L-function mean values at s = m, these exact subgroup denominator bounds could support explicit bounds on generalized relative class numbers.",
+    "limits": "Resolves the higher-dimensional Zagier Dedekind sum open problem (p. 816); Louboutin's analytic density conjecture for N(H_n, p) <= 0 remains open."
+  },
+  "payload": {
+    "problem_id": "FORM-21113",
+    "paper": "S. R. Louboutin, On the denominator of Dedekind sums, Bull. Korean Math. Soc. 56(4) (2019), 815-827 (DOI 10.4134/BKMS.b180043; HAL hal-02111805)",
+    "resolved_problem": "Open Problem (p. 816): denominators and parity of Zagier's higher-dimensional Dedekind sums over multiplicative subgroups H <= (Z/dZ)* for all even dimensions 2m >= 2",
+    "lean4_formal_verification": {
+      "file": "HigherDimDedekindSubgroup.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "HigherDimDedekind.subgroup_trace_gcd_gt_one",
+        "HigherDimDedekind.neg_one_mem_vanishes",
+        "HigherDimDedekind.composite_denominator_bound",
+        "HigherDimDedekind.odd_denominator_and_parity",
+        "HigherDimDedekind.prime_denominator_and_parity",
+        "HigherDimDedekind.prime_denominator_exact_3mod4"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-higher-dim-dedekind-subgroups/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/higher-dim-dedekind-subgroups-lean4"
+  }
+}
