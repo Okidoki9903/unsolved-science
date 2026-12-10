@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21728",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Refutes one published sentence of the source and proves the correct statement. Yang (RIMS Kokyuroku 1107, 1999), Example 1, takes X = {*} + L with * isolated and L = omega_1 x [0,1) + {omega_1}, describes the two NS structures obtained by making * the last or the least element, and says that 'by the following Corollary 1, these are the only NS structures on X'. Lean proves that this is false: for every point p of L the closed intervals of L, the sets {*} + J with J a closed interval containing p, and {*} form an NS structure Str p. For every connected compact linearly ordered L with more than one point the NS structures on L + {*} are exactly these, one for each p. The paper's two structures are Str of the two end points, and for an interior p the structure Str p is not a homeomorphic image of either. The concrete long-ray space of Example 1 is an instance. The paper's negative answer to its question on p. 36 is not affected. The source poses no open problem, so this is a reduction. The 2001 journal version could not be read; the claim concerns the RIMS text only.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/unbowedgod-ns-structures/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-ns-structures/NSStructures.lean",
+  "reduction": {
+    "target": "FORM-21728: Example 1 of the source (the claim that X has only two NS structures)",
+    "argument": "Medians in an NS structure S on X give continuous retractions a -> m(a,x,z); since L is connected and clopen, each maps L into L once it maps one point of L into L. So the trace on L of every member of S is a closed interval, and the traces of the members that contain * and meet L are directed under intersection; by compactness they share a point p. Then S is contained in Str p, and two comparable NS structures are equal (Theorem 2 of the source, re-proved). Conversely Str p is an NS structure for every p by Helly's theorem for intervals and density of the order. A homeomorphism of X fixes the only isolated point *, so it carries Str q to Str p only if it maps q to p; removing an end point leaves L connected and removing an interior point does not."
+  },
+  "references": [
+    "https://openalex.org/W1539438861",
+    "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1107-6.pdf",
+    "https://doi.org/10.1016/S0166-8641(99)00161-3"
+  ]
+}
