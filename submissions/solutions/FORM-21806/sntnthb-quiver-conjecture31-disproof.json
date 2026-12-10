@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21806",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Conjecture 3.1 and resolves Question 13 of J. Bao, A. Hanany, Y.-H. He, and E. Hirst (Proyecciones J. Math. 41(2), 2022, 355-386; arXiv:2108.05167). Constructs an infinite family of centrally symmetric smooth non-reflexive lattice 16-gons s*Delta_16 (s >= 1) with chi(X_tilde) = 16 and int c_1(X_tilde)^2 = -4, proving purely algebraically via an antipodal-pairing sum-of-squares identity that V_{3,min}(s*Delta_16) = 14/(4617*s^2), which simultaneously refutes the upper bound for every m_3 > 0 and the lower bound 1/chi <= V_{3,min} (under both inner normal fan and face-fan resolutions). Also proves strict upper-bound failure for reflexive P^2 (V = 1/3) and dP_3 (V = 2/9) at m_3 = 3^-3, and establishes the exact comparison (12-A)/27 <= 4/(3A) < 4*pi^2/(27*A) connecting bounds (3.1) and (3.2) with equality iff A = 6 (dP_3). Formalized in standalone Init-only Lean 4 v4.36.0 (Conjecture31Disproof.lean, 716 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-quiver-conjecture31-disproof/Conjecture31Disproof.lean",
+  "artifact_file": "artifacts/sntnthb-quiver-conjecture31-disproof/README.md",
+  "references": [
+    "https://github.com/sntntHb/quiver-conjecture31-disproof-lean4",
+    "https://arxiv.org/abs/2108.05167",
+    "https://doi.org/10.22199/issn.0717-6279-5274"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Bao-Hanany-He-Hirst arXiv:2108.05167 verbatim TeX",
+      "Moraga & Suss arXiv:2111.01738 reflexive volume bound",
+      "arXiv, OpenAlex, and web search through Dec 2026"
+    ],
+    "claim_delta": "Moraga and Suss (arXiv:2111.01738) proved the weak upper bound only for reflexive polytopes; this submission disproves Conjecture 3.1 of arXiv:2108.05167 (both upper and lower bounds in the non-reflexive regime via s*Delta_16, and strictness in the reflexive regime via P^2 and dP_3) and resolves Question 13 in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Conjecture 3.1 and resolves Question 13 of Bao, Hanany, He, and Hirst (arXiv:2108.05167) via an infinite smooth 16-gon counterexample family s*Delta_16 and exact algebraic volume bounds in pure Lean 4.",
+    "why_it_matters": "Establishes that the Chern-number volume conjecture fails on both sides for non-reflexive toric Gorenstein singularities (where int c_1^2 <= 0) while clarifying its exact superiority over Gulotta's Blaschke-Santalo bound throughout the reflexive regime.",
+    "honest_size": "brick",
+    "honest_size_reason": "Disproves the paper's sole formal conjecture (Conjecture 3.1) and resolves Question 13 with a machine-checked Lean 4 proof, while other questions in the 33-question survey remain open.",
+    "if_scaled": "If extended to 3D and higher-dimensional toric polytopes, these antipodal-pairing algebraic volume lower bounds could help test Sasaki-Einstein volume inequalities for non-reflexive Gorenstein cones.",
+    "limits": "Resolves Conjecture 3.1 and Question 13 (n=3) completely in Lean 4; other open questions in arXiv:2108.05167 remain open."
+  },
+  "payload": {
+    "problem_id": "FORM-21806",
+    "paper": "J. Bao, A. Hanany, Y.-H. He, E. Hirst, Some Open Questions in Quiver Gauge Theory, Proyecciones J. Math. 41(2) (2022), 355-386 (arXiv:2108.05167)",
+    "resolved_problem": "Conjecture 3.1 (Disproved for non-reflexive polytopes and strictness in reflexive cases) and Question 13 (Exact comparison between (3.1) and Gulotta's (3.2))",
+    "lean4_formal_verification": {
+      "file": "Conjecture31Disproof.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Form21806.delta16_is_smooth",
+        "Form21806.delta16_is_inner_normal_fan",
+        "Form21806.delta16_first_chern",
+        "Form21806.delta16_volume_ge_min",
+        "Form21806.delta16_volume_at_origin",
+        "Form21806.disproof_conjecture_3_1_upper_bound",
+        "Form21806.disproof_conjecture_3_1_lower_bound",
+        "Form21806.p2_volume_ge_one_third",
+        "Form21806.reflexive_p2_saturates_upper_bound",
+        "Form21806.reflexive_dp3_saturates_upper_bound",
+        "Form21806.upper_bound_3_1_le_4_over_3A",
+        "Form21806.upper_bound_3_1_eq_iff_A_eq_6",
+        "Form21806.four_over_3A_lt_gulotta"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-quiver-conjecture31-disproof/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/quiver-conjecture31-disproof-lean4"
+  }
+}
