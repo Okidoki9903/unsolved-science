@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20215",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles disproof and 2,070-line standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms) formalization of Conjecture 1.7, Part B (The Idempotent Conjecture, Part B) in full and Conjecture 1.6 (The LNED Conjecture), including its previously open locally nilpotent K-derivation (LND) clause, from Wenhua Zhao ('Some open problems on locally finite or locally nilpotent derivations and E-derivations', arXiv:1701.05992, Commun. Contemp. Math. 2018), completely disjoint from PR #2359 (Conjecture 1.5, LFED). Constructs Q, Poly K, and M_2(K[x]) from scratch with entrywise LND D = d/dx and LN E-derivation delta = I - shift, principal left/right ideals I_L = A*P and I_R = P^T*A for P = [[x, 1], [0, 0]], idempotent E_11 in D(I) and delta(I), and obstruction B = [[x, 0], [0, 0]] in (E_11) not in D(I) or delta(I), proving all 8 disproof theorems (left/right x LND/LNED x Conj 1.7B / Conj 1.6).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:1701.05992 (Wenhua Zhao, Conj 1.6 & 1.7B)",
+      "Idempotent & LNED Conjecture LND clause Dec 2026",
+      "unsolved-science FORM-20215 (disjoint from PR #2359)"
+    ],
+    "claim_delta": "Disproves Conjecture 1.7 Part B (Idempotent Conjecture, Part B) in full and the previously open LND clause of Conjecture 1.6 (LNED Conjecture) for both left and right ideals on M_2(K[x]) in standalone Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 disproof of Conjecture 1.7 Part B (both LND and LN E-derivations) and Conjecture 1.6 (including the previously open LND clause) for both left and right ideals on M_2(Q[x]).",
+    "why_it_matters": "Resolves negatively Conjecture 1.7 Part B and the LND clause of Conjecture 1.6 in Wenhua Zhao (2018), showing even principal one-sided ideals of idempotents fail to lie in images of one-sided ideals under LN derivations.",
+    "honest_size": "brick",
+    "honest_size_reason": "Disproves Conjecture 1.7 Part B in full and Conjecture 1.6 (both LND and LNED, left and right ideals) in standalone Lean 4; the commutative cases of LFED/LNED and Conjecture 1.7 Part A remain open.",
+    "if_scaled": "The matrix-ideal obstruction could potentially delineate which noncommutative or two-sided ideal classes admit Mathieu-Zhao subspace preservation under locally nilpotent derivations.",
+    "limits": "Disproves Conjecture 1.7 Part B and Conjecture 1.6 for noncommutative K-algebras (left and right ideals) via M_2(K[x]); the commutative LND/LFED conjectures and Conjecture 1.7 Part A (e not in A^delta) remain open."
+  },
+  "proof_file": "artifacts/sntnthb-idempotent-lned/Disproof_LNED_Idempotent.lean",
+  "artifact_file": "artifacts/sntnthb-idempotent-lned/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1701.05992",
+    "https://github.com/sntntHb/lfed-idempotent-disproof-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "ZhaoDisproof.disproof_Conjecture_1_7_PartB_LND_Left",
+      "ZhaoDisproof.disproof_Conjecture_1_7_PartB_LND_Right",
+      "ZhaoDisproof.disproof_Conjecture_1_7_PartB_LNED_Left",
+      "ZhaoDisproof.disproof_Conjecture_1_7_PartB_LNED_Right",
+      "ZhaoDisproof.disproof_Conjecture_1_6_LND_Left",
+      "ZhaoDisproof.disproof_Conjecture_1_6_LND_Right",
+      "ZhaoDisproof.disproof_Conjecture_1_6_LNED_Left",
+      "ZhaoDisproof.disproof_Conjecture_1_6_LNED_Right"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/lfed-idempotent-disproof-lean4"
+  }
+}
