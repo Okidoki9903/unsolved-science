@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20776",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Scope: one endpoint (alpha = 1) of the Busemann question in Kosheleva and Kreinovich, 'On chromatic numbers of space-times: open problems' (UTEP-CS-08-42, page 3), plus a formalisation of the known answer to their First open problem. The paper asks what happens to the chromatic numbers chi_tau, chi_rho, chi_taurho of R^{1,n} when the Minkowski form is replaced by the Busemann metric with a real exponent alpha >= 1. Proved in Lean 4: for alpha = 1 all three numbers are finite for every n, with 2^(n+1) <= chi_tau and all three <= 2^(2^n); chi_rho >= 4 for n >= 1; and for the Minkowski plane (n = 1) all three are exactly 4. For every real alpha >= 1 and all R^{m,n} with m, n >= 1, at least three colours are needed and countably many suffice. For alpha = 2 the file proves that no finite number of colours suffices in any R^{m,n}, m, n >= 1, so the value is aleph_0. This is known: Davies (arXiv:2308.16885) states that it proves it from a theorem of Graham (1980); only the formalisation is ours. So the answer to the Busemann question depends on alpha. No earlier result for alpha other than 2 was found. The printed formula has no absolute values; they are supplied here because the powers are otherwise undefined for non-integer alpha, and the literal reading at alpha = 1 (exactly 2 colours) is proved too. Filed as a reduction: the First open problem was already answered, alpha not in {1, 2} stays open, and so do the exact values at alpha = 1 for n >= 2.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-busemann-spacetime-colours/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-busemann-spacetime-colours/SpaceTime.lean",
+  "references": [
+    "https://www.cs.utep.edu/vladik/2008/tr08-42.pdf",
+    "https://arxiv.org/abs/2308.16885",
+    "https://doi.org/10.1016/0097-3165(80)90061-8",
+    "https://arxiv.org/abs/2512.07106",
+    "https://arxiv.org/abs/2609.06782",
+    "https://arxiv.org/abs/2309.09973",
+    "https://mathoverflow.net/questions/201790"
+  ],
+  "reduction": {
+    "target": "Busemann case of Kosheleva-Kreinovich (page 3), exponent alpha = 1; formalisation of the First open problem (alpha = 2)",
+    "argument": "Upper bound at alpha = 1: |D0| - sum |Dj| equals plus or minus a functional D0 + sum of signed Dj, so the parities of the floors of all 2^n functionals give a proper colouring with 2^(2^n) colours. Lower bound: an ultrafilter limit along a null direction turns a proper colouring of R^{1,n} into proper colourings of R^{1,n-1}. Two such limits, one unit apart in the null coordinate and with the second translated far away, have disjoint ranges, so the number of colours at least doubles with each dimension: 2^(n+1) <= chi_tau. At n = 1 both bounds equal 4. For alpha = 2: Graham's induction on the number of colours with the Hales-Jewett theorem in place of van der Waerden, then the change of variables used by Davies. For all alpha >= 1: an explicit 5-cycle gives at least 3 colours, and small cubes give a colouring by the natural numbers. Not covered: finiteness for alpha not in {1, 2}, and exact values at alpha = 1 for n >= 2."
+  }
+}
