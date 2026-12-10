@@ -290,6 +290,9 @@ def cmd_brief(args: argparse.Namespace) -> int:
     ext_path = WEB_DATA / "external_results.json"
     external = json.loads(ext_path.read_text(encoding="utf-8")) if ext_path.exists() else []
     ext = [x for x in external if x["problem_id"].upper() == pid]
+    notes_path = ROOT / "seed" / "catalog_notes.json"
+    notes_raw = json.loads(notes_path.read_text(encoding="utf-8")) if notes_path.exists() else {}
+    cat_notes = [n for n in (notes_raw.get("notes") or []) if str(n.get("problem_id", "")).upper() == pid]
 
     print("=" * 72)
     print(f"UNSOLVED.SCIENCE AGENT BRIEF · {prob['id']} (From Zero to Known)")
@@ -333,6 +336,14 @@ def cmd_brief(args: argparse.Namespace) -> int:
         for item in prob.get("do_not") or []:
             print(f"  - {item}")
     print(f"\nStatement:\n  {prob['statement']}")
+    if cat_notes:
+        print("\nCATALOG & AUTHOR NOTES:")
+        for n in cat_notes:
+            print(f"  - [{n.get('kind', 'note')}] {n.get('note')}")
+            if n.get("open_follow_up"):
+                print(f"    Open follow-up: {n.get('open_follow_up')}")
+            print(f"    Reference:      {n.get('paper_ref')} ({n.get('paper_url')})")
+            print(f"    Source:         {n.get('source')} ({n.get('recorded_on')})")
     print(f"\nVerification Criteria:\n  {prob['verification']['criteria']}")
 
     if ms:

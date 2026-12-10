@@ -54,6 +54,8 @@ EMPIRICAL_PATH = WEB_DATA / "empirical_track.json"
 WETLAB_EXPORT_PATH = WEB_DATA / "wetlab_export.json"
 WETLAB_SEED_PATH = ROOT / "seed" / "wetlab_candidates.json"
 BENCHMARK_PATH = WEB_DATA / "benchmark.json"
+CATALOG_NOTES_SEED_PATH = ROOT / "seed" / "catalog_notes.json"
+CATALOG_NOTES_PATH = WEB_DATA / "catalog_notes.json"
 LICENSE_DATA_URL = "https://github.com/Okidoki9903/unsolved-science/blob/main/LICENSE-DATA"
 STATEMENT_REVIEWS_PATH = WEB_DATA / "statement_reviews.json"
 MAINTAINERS_PATH = WEB_DATA / "maintainers.json"
@@ -1122,6 +1124,20 @@ def wetlab_export(
     }
 
 
+def catalog_notes(seed_path: pathlib.Path | None = None) -> dict[str, Any]:
+    """Build deploy-time web/data/catalog_notes.json from seed/catalog_notes.json."""
+    src = seed_path or CATALOG_NOTES_SEED_PATH
+    raw = load_json(src, {"schema_version": "1.0", "note": "", "notes": []})
+    notes = raw.get("notes") if isinstance(raw.get("notes"), list) else []
+    return {
+        "schema_version": raw.get("schema_version", "1.0"),
+        "generated_at": _utc_now_iso(),
+        "note": raw.get("note", ""),
+        "count": len(notes),
+        "notes": notes,
+    }
+
+
 def progress_summary(valid: list[sl.Result], graveyard: list[dict[str, Any]]) -> dict[str, Any]:
     """Honest global progress: no reference baselines, no catalogue padding.
 
@@ -1283,6 +1299,8 @@ def main() -> int:
     wl_changed = write_if_changed(WETLAB_EXPORT_PATH, wetlab)
     benchmark = model_benchmark(valid)
     bm_changed = write_if_changed(BENCHMARK_PATH, benchmark)
+    notes_doc = catalog_notes()
+    cn_changed = write_if_changed(CATALOG_NOTES_PATH, notes_doc)
     print(f"Leaderboard: {len(people)} contributor(s) + {len(refs)} reference entries "
           f"({'updated' if lb_changed else 'unchanged'}); graveyard: {len(curated)} curated + "
           f"{len(generated)} from submissions ({'updated' if gy_changed else 'unchanged'}); "
