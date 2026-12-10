@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21230",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "summary": "FORM-21230 is listed as open, but its source (Gu Yuan, J. Math. (PRC) 30 (2010), 948-950) states in its abstract that it answers the open problem of its title: for every positive integer k there are infinitely many squarefree anti-sociable numbers with exactly k distinct prime factors. The abstract is prior art and is credited as such. Lean witness: an independent proof of that statement, through the criterion that a is anti-sociable whenever its sum s of proper divisors satisfies s log s < a. Only the abstract could be read, not the full paper.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The entry carries only the title 'AN OPEN PROBLEM ON ANTI-SOCIABLE NUMBERS' and no question. The title names a problem that the paper says it solves: its abstract (open record at opaj.napstic.cn) says that by elementary methods it is proved that for every positive integer k there are infinitely many squarefree anti-sociable numbers with exactly k distinct prime factors. A submission that re-proves this 2010 theorem would fit the entry's criteria and would be recorded as a new solution. The attached Lean file proves the statement, which shows how the loophole would be used: it is a theorem of about two hundred lines, not an open frontier.",
+    "proposed_fix": "Archive FORM-21230 as settled by its own source (Gu 2010). If a live target on the same notion is wanted, state it explicitly, for example: is every prime power anti-sociable? A 2024 paper in Jiangxi Science (Jiang, on ninth powers) describes the odd-power case as only partly solved, and a 2025 preprint (OSF kxc87) states a proof for exponents up to 32. Current literature should be checked before listing it."
+  },
+  "proof_file": "artifacts/unbowedgod-spec-audit-anti-sociable-settled/AntiSociable.lean",
+  "artifact_file": "artifacts/unbowedgod-spec-audit-anti-sociable-settled/SOLUTION.md",
+  "references": [
+    "https://opaj.napstic.cn/periodicalArticle/0120101200826344",
+    "https://openalex.org/W2391022087",
+    "https://doi.org/10.31219/osf.io/kxc87_v1"
+  ]
+}
