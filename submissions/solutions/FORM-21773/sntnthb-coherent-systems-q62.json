@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21773",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles disproof and 4,698-line standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms) formalization of Question 6.2 in P. E. Newstead ('Higher rank Brill-Noether theory and coherent systems open questions', Proyecciones J. Math. 41(2), 2022, pp. 449-480; verbatim Conjecture 3.7 of Newstead and Teixidor i Bigas, Quart. J. Math. 72, 2021, arXiv:2001.07114). Over any field K (Question62.disproof_question_6_2), constructs the explicit counterexample (n, a, t, d, k) = (15, 2, 10, 20, 22) on P^1_K satisfying d = an - t, a >= 2, 1 <= t <= n - 1, k >= n, and proves: (Half A) G(alpha; 15, 20, 22) is empty for all rational alpha >= 10 (hence alpha_M <= 10 < infinity) via an annihilator/linear-algebra + Bezout destabilizer argument; and (Half B) G(63/100; 15, 20, 22) is non-empty, witnessed by an explicit (63/100)-stable coherent system (E_0, V_0) with E_0 = O(2)^5 + O(1)^10 and explicit 22-dimensional V_0 subset H^0(E_0).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Newstead 2022 (Question 6.2) & arXiv:2001.07114 (Conj 3.7)",
+      "coherent systems on P^1 alpha_M = infinity Dec 2026",
+      "unsolved-science FORM-21773 (zero open solution PRs)"
+    ],
+    "claim_delta": "Disproves Question 6.2 (Newstead 2022) / Conjecture 3.7 (Newstead-Teixidor i Bigas 2021) over every field K via the explicit counterexample (15, 20, 22) on P^1_K with G(63/100) nonempty and G(alpha) empty for alpha >= 10 in Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 disproof of Question 6.2 (Newstead 2022) / Conjecture 3.7 (Newstead-Teixidor i Bigas 2021) over any field K via the explicit counterexample (n, d, k) = (15, 20, 22) on P^1_K.",
+    "why_it_matters": "Refutes Conjecture 3.7 of Newstead-Teixidor i Bigas (2021) / Question 6.2 of Newstead (2022), showing that non-emptiness of G(alpha; n, an - t, k) for a >= 2, k >= n does not imply alpha_M = infinity.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves Question 6.2 (Conjecture 3.7) negatively over every field K in standalone Lean 4 via explicit counterexample (15, 20, 22); other open questions in Newstead's 2022 Brill-Noether survey remain open.",
+    "if_scaled": "The annihilator/Bezout destabilizer obstruction could potentially determine the exact sharp alpha_M threshold across all (n, d, k) families on P^1.",
+    "limits": "Disproves Question 6.2 / Conjecture 3.7 over every field K (with 4 additional counterexamples verified in verify_all.py); exact classification of all (n, d, k) with finite alpha_M and other open questions in Newstead (2022) remain open."
+  },
+  "proof_file": "artifacts/sntnthb-coherent-systems-q62/Question62Counterexample.lean",
+  "artifact_file": "artifacts/sntnthb-coherent-systems-q62/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2108.08169",
+    "https://arxiv.org/abs/2001.07114",
+    "https://github.com/sntntHb/coherent-systems-q62-disproof-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "Question62.disproof_question_6_2"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/coherent-systems-q62-disproof-lean4"
+  }
+}
