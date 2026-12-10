@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21764",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Refutes the published theorems on which the source bases its 'affirmative answer to Moudafi's open question'. Theorem 3.3 and Corollary 4.2 of Chang, Wang, Tang, Wang (Fixed Point Theory Appl. 2014:215) allow any step sizes in (0, 2/L), with no positive lower bound. Lean proves that both statements, with the conclusion weakened to 'converges to some solution', are false in every nontrivial real Hilbert space: with A=B=I, f1=u constant and nonzero, f2=0, U_i=K_i={0} (respectively C=Q=H), beta_n=1/(n+2) and lambda_n=beta_n, all hypotheses hold and x_n-y_n does not tend to 0, while solutions have x=y. More generally the iteration of Corollary 4.2 fails for every alpha, beta, gamma >= 0 with sum 1 and divergent sum of beta, every lambda_n <= M beta_n, every nonzero u and every starting point. The printed proof assumes on p. 12 that limits of subsequences of lambda_n are positive. Nothing is claimed about the repaired statement or about Moudafi's question itself.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/unbowedgod-step-size-counterexample/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-step-size-counterexample/StepSizeCounterexample.lean",
+  "reduction": {
+    "target": "FORM-21764: Theorem 3.3, Corollary 4.2 and Remark 4.3 of the source (the claimed answer to Moudafi's question)",
+    "argument": "With A=B=I and no constraints the solutions are the pairs x=y, and the gap d_n=x_n-y_n satisfies d_{n+1}=(1-beta_n-2 gamma_n lambda_n) d_n + beta_n u. If d_n tended to 0, then s_n=<d_n,u> would tend to 0 and, since gamma_n lambda_n <= M beta_n, s_{n+1}-s_n >= beta_n |u|^2/2 for large n; summing contradicts the divergence of the sum of beta_n. Choosing lambda_n=beta_n=1/(n+2), alpha_n=gamma_n=(1-beta_n)/2 satisfies (i)-(iv), with |G|^2 <= 2. For Theorem 3.3 the weight gamma_n is spread over i as gamma_n 2^{-i} with U_i=K_i={0}, whose resolvents are the identity."
+  },
+  "references": [
+    "https://doi.org/10.1186/1687-1812-2014-215",
+    "https://fixedpointtheoryandalgorithms.springeropen.com/counter/pdf/10.1186/1687-1812-2014-215.pdf",
+    "https://doi.org/10.1186/s13660-024-03118-0",
+    "https://doi.org/10.1186/s13660-025-03419-y"
+  ]
+}
