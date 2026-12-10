@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21220",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Partial answer to Friedland's problem of finding mu_{k,n}, the minimum of the k-haffnian over the convex hull of the symmetric permutation matrices with zero diagonal of order 2n. Lean proves that for 2 <= k <= n and 14k <= n + 30 the uniform matrix A(K_2n)/(2n-1) is the unique minimizer, so mu_{k,n} = (2n)!/((2n-1)^k 2^k k! (2n-2k)!). The same holds on all symmetric doubly stochastic matrices with zero diagonal. Lean also proves mu_{3,3} = 29/243, the first case in which the uniform matrix is not the minimizer. Prior art: Friedland proved k = 2. In this repository, ARXM-30123 gave the six-vertex matrix with value 29/243, and PR #2912 states a prose proof for k = 3, n >= 4 and for general k in a range of order sqrt(n), leaving the six-vertex minimum open. New here: a range linear in n, a full Lean proof, and the exact six-vertex minimum. Still open: larger k, mu_{n,n} for n >= 4, the conjecture that lim log(mu_{n,n})/n is finite, and the other problems on the slides. The catalog ID is a list and is not solved by this.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-haffnian-minima/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-haffnian-minima/HaffnianMinima.lean",
+  "reduction": {
+    "target": "Friedland, arXiv:1102.2542, problem (1.3) and equality (1.4); AIM slides, slide 24",
+    "argument": "Write B = U + X with U uniform. Vertex deletion gives 2k haf_k(B) = E_{k-1} + u(2n-2k+2)(2n-2k+1) haf_{k-1}(B) with E_l = sum x_vw Phi_l({v,w}), and the same identity with E = 0 holds at U, so E_l >= 0 for l < k gives haf_k(B) >= haf_k(U). Deleting vertices one at a time and using that the rows of X sum to zero gives E_{l+2} = sum x_vw^2 Phi_{l+1}({v,w}) + (nonnegative) E_l + u(4n-7-4l) Q_l + C_l, where Q_l and C_l are sums over paths whose free ends must return to an earlier vertex. A closed walk is bounded by the sum of x_vw^2, and each extension costs a factor haf_l/haf_{l+1} <= 1/12 when 14k <= n + 30, so the first term dominates. For mu_{3,3} a ray argument from U reduces the bound to the facets of the polytope of K_6. On an entry facet a change of variables gives a cubic bounded by hand, on a triple facet an exact rational certificate with positive semidefinite forms gives 29/243, and the split matrix attains it."
+  },
+  "references": [
+    "http://homepages.math.uic.edu/~friedlan/AIM8Dec11verB.pdf",
+    "http://homepages.math.uic.edu/~friedlan/Friedland1fFeb11.pdf",
+    "https://arxiv.org/abs/1102.2542",
+    "https://arxiv.org/abs/1112.5632",
+    "https://github.com/Okidoki9903/unsolved-science/pull/389",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2912",
+    "https://arxiv.org/abs/2006.16815"
+  ]
+}
