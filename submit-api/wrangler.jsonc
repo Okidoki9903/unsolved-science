@@ -1,6 +1,6 @@
 {
   // Cloudflare Worker configuration for the SSH-signed submissions API.
-  // Replace placeholder KV / D1 IDs before running `wrangler deploy`.
+  // KV / D1 IDs below are the provisioned production resources (not secrets).
   // See docs/submit.md for full setup and deployment instructions.
   "$schema": "https://developers.cloudflare.com/workers/wrangler/configuration/schema.json",
   "name": "unsolved-submit-api",
@@ -22,18 +22,22 @@
     "NONCE_TTL_SECONDS": "900",
     "CATALOG_CACHE_TTL_SECONDS": "3600"
   },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "submit.unsolvedscience.org", "custom_domain": true }
+  ],
   "kv_namespaces": [
     {
       "binding": "SUBMIT_KV",
-      "id": "REPLACE_WITH_KV_NAMESPACE_ID",
-      "preview_id": "REPLACE_WITH_PREVIEW_KV_NAMESPACE_ID"
+      "id": "65469048fae8470e987ac826ba35ea42",
+      "preview_id": "7ee0563526d44b259ef74acb5b2a9f76"
     }
   ],
   "d1_databases": [
     {
       "binding": "SUBMIT_DB",
       "database_name": "unsolved-submissions",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+      "database_id": "21334b50-3995-4401-8bf5-9eba1cb1dc22"
     }
   ]
   // Secrets to configure via `wrangler secret put` (never commit values):
