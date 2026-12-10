@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20946",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Answers Problem 4 of the source (one of its four problems, so this is a reduction): optimal control of d^2 xi/dxdy = u + white noise on [0,X]x[0,Y] with cost E[xi^2(Z) + int u^2]. The source asks to prove that its presentations (23) and (24) of the optimal control coincide and to find the explicit form. Lean 4 proves: the unique optimal square integrable F_z-adapted control is u0(z) = -(c/(1+XY) + int_{[0,z]} dw(s,t)/(1+(X-s)(Y-t))), c = alpha(X)+beta(Y)-alpha(0), with cost c^2/(1+XY) + int_G dxdy/(1+(X-x)(Y-y)) and an exact excess-cost identity; (24) equals u0 at every z; (23) equals 1/m - m/(1+XY-xy) under the driftless law and does not coincide with u0 at any interior point, also when E_z is taken along the optimal trajectory. The reason is also proved: the infimum ln(1+XY) + c^2/(1+XY), from which (23) was derived in 1982, is strictly below the cost of every admissible control. So the first half of the question has a negative answer. Existence of the white noise is proved. Problems 1 to 3 are not addressed.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-two-parameter-control/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-two-parameter-control/Problem4.lean",
+  "reduction": {
+    "target": "Problem 4 of doi:10.20935/AL1307 (same as Problem 7 of doi:10.3390/math10030474)",
+    "argument": "Let kap(s,t) = 1/(1+(X-s)(Y-t)). For the candidate u0 the integral of u0 over a rectangle [0,p] is computed by Fubini: its noise kernel is kap times the area of [(s,t),p]. Since kap(1+area of [(s,t),Z]) = 1, the terminal state is c/(1+XY) + int_G kap dw, so u0(z) = -E[xi(Z)|F_z], which is the first-order condition of the quadratic problem. Completing the square gives J(u) = J(u0) + E(xi_u(Z)-xi_{u0}(Z))^2 + int_G E(u-u0)^2 for every square integrable F_z-adapted u, hence optimality and uniqueness. The same kernels give (24) directly. For (23), D^1 zeta = zeta'(xi(Z)) and D^2 zeta = zeta''(xi(Z)); a Gaussian computation with conditional mean m and variance v gives the ratio 1/m - m/(1+v), which cannot equal u0(z) because 1/m is not integrable for a nondegenerate Gaussian m (driftless reading) or because -M = 1/M - M/(1+V) has no real solution M (reading along the optimal trajectory). The 1982 theorem claims that the infimum is -2 ln E0 exp(-xi^2(Z)/2) = ln(1+XY) + c^2/(1+XY); int_G kap > ln(1+XY) shows that no admissible control, including feedback controls u(z,xi(z)), attains it."
+  },
+  "references": [
+    "https://doi.org/10.20935/AL1307",
+    "https://doi.org/10.3390/math10030474",
+    "https://doi.org/10.1007/BF01372359",
+    "https://www.mathnet.ru/eng/mzm6077",
+    "https://www.math.cmu.edu/~shaikhet/leonid/_docs/TSP1987.pdf",
+    "https://doi.org/10.29328/journal.ijpra.1001147"
+  ]
+}
