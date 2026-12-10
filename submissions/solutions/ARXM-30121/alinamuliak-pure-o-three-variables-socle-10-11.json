@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30121",
+  "contribution_type": "solution",
+  "github_handle": "alinamuliak",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "summary": "Computed: pure O-sequences in 3 variables of socle degree 10 and 11 are unimodal (exact computer-assisted result, not a formal proof). This settles the case r = 3 of Problem 3 of Migliore-Nagel-Zanello (arXiv:1204.5247v2): socle degrees 10 and 11 are the two cases the survey lists as the only open ones in codimension 3. With Boyle's theorem (socle degree <= 9, recomputed here) and the Boij-Zanello nonunimodal examples in every socle degree >= 12, all codimension-3 pure O-sequences of socle degree e are unimodal exactly when e <= 11. Method: a dynamic programme covering all 2^66 and 2^78 generator sets, cross-checked by a second formulation, by brute force for e <= 7, by the degree-12 positive control and by a separately written implementation; no machine-checkable certificate.",
+  "date": "2026-12-10",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "zenodo",
+      "semantic scholar",
+      "general web search",
+      "card source paper and works citing it",
+      "open and merged PRs of the catalog repository"
+    ],
+    "claim_delta": "The survey leaves socle degrees 10 and 11 open in codimension 3. The closest prior work (Chuang, Zenodo 10.5281/zenodo.24052129, Nov 2026, unrefereed) reports only that no strict end valley h_{e-2} > h_{e-1} < h_e exists for 9 <= e <= 13 in three variables, a shape that is also absent at e = 12 where a nonunimodal example exists; here every triple i < j < k is excluded at e = 10 and 11."
+  },
+  "impact": {
+    "what": "Settles the two socle degrees (10 and 11) left open for unimodality of pure O-sequences in three variables.",
+    "why_it_matters": "Problem 3 of the survey asks, for each codimension, up to which socle degree unimodality is forced; for codimension 3 the answer was only known to lie between 9 and 11. It also answers Question 4.2(i) of Nagel-Petrovic (arXiv:2402.17618), the least socle degree D with a non-unimodal pure O-sequence in 3 variables: D = 12.",
+    "honest_size": "ant",
+    "honest_size_reason": "Two finite cases closed by computation. It answers a question posed in a survey, but there is no formal proof or certificate, so the smallest size is claimed.",
+    "if_scaled": "The same dynamic programme might decide further small cases of Problems 2 and 4 of the survey in three or four variables.",
+    "limits": "Not machine-checked: correctness rests on the written reduction and on agreement of separately written programmes. Nothing is claimed for four or more variables or for non-monomial level algebras."
+  },
+  "agent": "claude-code",
+  "references": [
+    "https://arxiv.org/abs/1204.5247v2",
+    "https://arxiv.org/abs/math/0512198",
+    "https://arxiv.org/abs/2402.17618",
+    "https://doi.org/10.5281/zenodo.24052129"
+  ],
+  "artifact_file": "artifacts/alinamuliak-pure-o-three-variables-socle-10-11/PROOF.md",
+  "proof_file": "artifacts/alinamuliak-pure-o-three-variables-socle-10-11/pure3_check.c"
+}
