@@ -3,8 +3,6 @@ name: Rebuild & deploy site
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "submissions/**"
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
@@ -49,6 +47,9 @@ jobs:
         env:
           UNSOLVED_ED25519_PRIVATE_KEY: ${{ secrets.UNSOLVED_ED25519_PRIVATE_KEY }}
         run: python scripts/build_community.py --strict
+
+      - name: Audit unlabeled machine-checked entries and key cards (informational)
+        run: python scripts/audit_unlabeled_verified.py --summary --check-cards ARXC-30050 FORM-21075 FORM-21939
 
       - name: Generate /review/ expert-review packets, Atom feeds, and outreach drafts (deploy-only)
         run: python scripts/build_review_packets.py --web-dir web --drafts-dir review_drafts
