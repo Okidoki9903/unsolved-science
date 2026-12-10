@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20564",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Open Problem 4 (Dinneen [16], Section 10) from C. S. Calude and E. Calude, 'Algorithmic Complexity of Mathematical Problems: An Overview of Results and Open Problems', CDMTCS-410 / International Journal of Unconventional Computing 9(3-4) (2013), 327-343 (OpenAlex W2396918430), together with companion machine specification CDMTCS-369. Proves the exact syntactic Kraft measure sum_P 2^{-|code(P)|} = 1/5 and jump-count stratification W(k) = 6^{-(k+1)} (with all k=0 programs halting, contributing Omega_0 = 1/6) for Calude & Calude's universal binary register machine U. Formally certifies in pure standalone Init-only Lean 4 v4.36.0 (OmegaCaludeU.lean, 3,112 lines, standard axioms only): exact prefix-freeness of dom(U) (domU_prefix_free), Omega_U <= 1/5 (omega_le_one_fifth), 11/64 <= Omega_U <= 122547/655360 < 12/64 (omega_ge_eleven_sixtyfourths, omega_le_six_bit_ub, exact_initial_6_bits), proving the exact first 6 binary bits of Omega_U are 0.001011... Independently extends this in exact rational arithmetic (verify_all.py) to 46/256 <= 0.179697 <= Omega_U <= 0.183100 < 47/256, certifying the exact first 8 binary bits 0.00101110... and proving via generating functions that length-bounded enumeration up to N=60 bits leaves a tail > 2^{-8.81}, quantitatively explaining why U resists length-bounded enumeration compared to the 40-bit ASCII register machine of Calude-Dinneen-Shu (2002).",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-calude-omega-u-bits/OmegaCaludeU.lean",
+  "artifact_file": "artifacts/sntnthb-calude-omega-u-bits/README.md",
+  "references": [
+    "https://github.com/sntntHb/calude-omega-u-bits-lean4",
+    "https://openalex.org/W2396918430"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Calude & Calude CDMTCS-410 & CDMTCS-369 verbatim PDFs",
+      "OpenAlex W2396918430, W2851918 & W2916899891 citations",
+      "arXiv and web search on Omega_U bits 2013-2026"
+    ],
+    "claim_delta": "Calude & Calude (2013, Section 10, Open Problem 4, attributed to Dinneen) asked to compute exact initial bits of the halting probability Omega_U of their universal binary register machine U and compare with the 40-bit ASCII register machine of [12, 11]; this submission certifies the exact first 6 binary bits (0.001011...) in standalone Lean 4 and 8 exact bits (0.00101110...) in exact rational arithmetic, with an exact generating-function tail obstruction."
+  },
+  "impact": {
+    "what": "Certifies the exact first 6 binary bits (0.001011...) of Chaitin's Omega_U for Calude & Calude's universal binary register machine U in Init-only Lean 4 (and 8 bits 0.00101110... in exact rational arithmetic), resolving Open Problem 4 of CDMTCS-410.",
+    "why_it_matters": "Provides the first machine-checked exact initial bits of Omega_U for Calude & Calude's binary register machine and proves via jump-count stratification and generating functions why length-bounded enumeration stalls at ~8 bits.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Open Problem 4 (Dinneen) of Calude & Calude (2013) with machine-checked Lean 4 6-bit certification, exact rational 8-bit certification, and quantitative tail comparison against [12, 11].",
+    "if_scaled": "If combined with automated jump-stratified termination provers for k >= 2 jumps, this Lean 4 stratification framework could certify deeper initial segments of Omega_U for self-delimiting binary register machines.",
+    "limits": "Certifies 6 exact binary bits in Lean 4 and 8 exact binary bits in exact rational Python; Open Problems 1-3 of CDMTCS-410 (lower bounds on C_U(pi), provable Pi_1-status of Collatz/Twin Primes, and C_U(Poincare)) remain open."
+  },
+  "payload": {
+    "problem_id": "FORM-20564",
+    "paper": "C. S. Calude and E. Calude, Algorithmic Complexity of Mathematical Problems: An Overview of Results and Open Problems, CDMTCS-410 / IJUC 9(3-4) (2013), 327-343 (Section 10, Open Problem 4)",
+    "resolved_problem": "Open Problem 4 (Dinneen): Exact initial bits of Omega_U (6 bits 0.001011... certified in Lean 4; 8 bits 0.00101110... certified in exact rational arithmetic) plus quantitative tail comparison with [12, 11]",
+    "lean4_formal_verification": {
+      "file": "OmegaCaludeU.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "OmegaCaludeU.domU_prefix_free",
+        "OmegaCaludeU.omega_le_one_fifth",
+        "OmegaCaludeU.exact_initial_3_bits",
+        "OmegaCaludeU.omega_ge_eleven_sixtyfourths",
+        "OmegaCaludeU.omega_le_six_bit_ub",
+        "OmegaCaludeU.omega_lt_twelve_sixtyfourths",
+        "OmegaCaludeU.exact_initial_6_bits"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-calude-omega-u-bits/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/calude-omega-u-bits-lean4"
+  }
+}
