@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20199",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Affirmatively resolves Problem 8 (p. 106) and Problem 9 (p. 107) from A. I. Bandura and O. B. Skaskiv, 'Open problems for entire functions of bounded index in direction', Matematychni Studii 43(1) (2015), 103-109 (DOI: 10.15330/ms.43.1.103-109), strictly disjoint from PR #2365 (testing sets / Problems 10 and 12). (1) Problem 8 (Affirmative): constructs F(z_1, z_2) = exp(z_1 z_2), L(z_1, z_2) = min(|z_1|, |z_2|) + 1 in Q^2_b, b_1 = (1, 0), b_2 = (0, 1), and disjoint unbounded domains G_1 = {|z_2| < |z_1|}, G_2 = {|z_1| < |z_2|} with cl(G_1) U cl(G_2) = C^2, proving bounded L-index (m_0 = 0) on (G_1, b_1) and (G_2, b_2) and unbounded L-index on (G_1, b_2) and (G_2, b_1) via explicit witnesses (m_0 + 2, 0) in G_1 and (0, m_0 + 2) in G_2. (2) Problem 9 (Affirmative): constructs L = 1, b = (1, 1), a_1 = 1, a_2 = 2, c_1 = c_2 = 0, and F(z_1, z_2) = exp((z_1 - z_2)^2), proving (d_1 + d_2)^m F = 0 for all m >= 1 (N_b(F, 1) = 0), while G(z_1, z_2) = F(z_1, 2 z_2) = exp((z_1 - 2 z_2)^2) restricts on (t, t) to exp(t^2) with (2R)^m <= P_m(R) <= (m+1)! R^m, violating bounded index at (R, R) for R = (m_0 + 1)(m_0 + 1)! + 1 and m = m_0 + 1. Formalized in standalone Init-only Lean 4 v4.36.0 (BanduraSkaskiv2015.lean, 1,498 lines, 12 main theorems, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-bounded-index-direction/BanduraSkaskiv2015.lean",
+  "artifact_file": "artifacts/sntnthb-bounded-index-direction/README.md",
+  "references": [
+    "https://github.com/sntntHb/bounded-index-direction-lean4",
+    "https://doi.org/10.15330/ms.43.1.103-109"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Bandura & Skaskiv Mat. Stud. 43(1) 2015 verbatim PDF",
+      "Skaskiv 2018 progress survey & OpenAlex W2737191513",
+      "arXiv and web search on Problems 8 & 9 through Dec 2026"
+    ],
+    "claim_delta": "Bandura & Skaskiv (2015, Problems 8 & 9, pp. 106-107) asked for an entire function with swapped directional bounded/unbounded L-index on disjoint unbounded domains covering C^2 and for an affine change of variables destroying bounded L-index in a fixed direction; this submission resolves both affirmatively via explicit entire functions in standalone Lean 4 (strictly disjoint from PR #2365)."
+  },
+  "impact": {
+    "what": "Affirmatively resolves Problems 8 and 9 of Bandura & Skaskiv (Mat. Stud. 2015) via explicit entire functions exp(z_1 z_2) and exp((z_1 - z_2)^2) in standalone Init-only Lean 4 (strictly disjoint from PR #2365).",
+    "why_it_matters": "Establishes both domain-swapped directional L-index unboundedness across complementary unbounded sectors of C^2 and non-invariance of directional bounded L-index under diagonal affine rescalings.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves two named open problems (Problems 8 and 9) of Bandura & Skaskiv (2015) with explicit elementary entire functions formalized in standalone Init-only Lean 4, strictly disjoint from PR #2365.",
+    "if_scaled": "If applied to multi-variable directional L-index inequalities, these exact exponential-polynomial and Hermite-diagonal constructions could test invariance under broader biholomorphic transformations.",
+    "limits": "Resolves Problems 8 and 9 of Bandura & Skaskiv (2015); testing-set problems (PR #2365) and other open problems in the paper remain outside this scope."
+  },
+  "payload": {
+    "problem_id": "FORM-20199",
+    "paper": "A. I. Bandura and O. B. Skaskiv, Open problems for entire functions of bounded index in direction, Matematychni Studii 43(1) (2015), 103-109 (Problems 8 & 9, pp. 106-107)",
+    "resolved_problem": "Problem 8 (Affirmative: exp(z_1 z_2) on {|z_2|<|z_1|} and {|z_1|<|z_2|}) and Problem 9 (Affirmative: exp((z_1 - z_2)^2) vs exp((z_1 - 2 z_2)^2) in direction (1, 1)), strictly disjoint from PR #2365",
+    "lean4_formal_verification": {
+      "file": "BanduraSkaskiv2015.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "BanduraSkaskiv2015.d1Iter_expXY",
+        "BanduraSkaskiv2015.d2Iter_expXY",
+        "BanduraSkaskiv2015.L8_ge_one",
+        "BanduraSkaskiv2015.G1_G2_disjoint",
+        "BanduraSkaskiv2015.G1_G2_closure_covers",
+        "BanduraSkaskiv2015.problem8_G1_b1_bounded",
+        "BanduraSkaskiv2015.problem8_G2_b2_bounded",
+        "BanduraSkaskiv2015.problem8_G1_b2_unbounded",
+        "BanduraSkaskiv2015.problem8_G2_b1_unbounded",
+        "BanduraSkaskiv2015.problem9_F_bounded",
+        "BanduraSkaskiv2015.diag_dDiagIter_expScaledDiffSq",
+        "BanduraSkaskiv2015.problem9_G_unbounded"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-bounded-index-direction/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/bounded-index-direction-lean4"
+  }
+}
