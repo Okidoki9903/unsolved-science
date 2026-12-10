@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "INFO-10008",
+  "contribution_type": "reduction",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3",
+    "C++20",
+    "Lean 4.36.0"
+  ],
+  "summary": "A finite binary-source specialization of distributed lossy coding reduces whole intervals of flip probabilities to finitely many integer-weighted channels. Two exhaustive implementations and explicit reconstructions give exact length-two, length-three, and length-four benchmarks with one bit per encoder.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/dsbs-finite/FiniteMixture.lean",
+  "reduction": {
+    "target": "Finite-block INFO-10008 with binary symmetric sources to integer-weighted Hamming channel optimizations",
+    "argument": "On an interval with rational endpoints, expand each probability shell in the Bernstein basis. The normalized coefficients are joint laws and the basis functions are nonnegative mixture weights. A fixed code's risk is linear in the mixture. A single protocol attaining the affine target on all components, together with a lower bound for every other protocol on every component, determines the interval optimum. For lengths 2, 3, and 4 the companion table checks 21 components. The weighted minimum principle and the two-bit component inequalities have Lean proofs. The larger finite searches are computer-assisted. This specialization provides achievable long-block benchmarks through repetition; it does not determine the unrestricted rate-distortion region."
+  },
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/356",
+    "https://arxiv.org/abs/1110.3069",
+    "https://scl.ece.ucsb.edu/sites/default/files/publications/d06_1_0.pdf"
+  ]
+}
