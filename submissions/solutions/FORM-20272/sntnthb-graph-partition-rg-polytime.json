@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20272",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Affirmatively resolves Problem 3.1 from Baogang Xu, 'Graph Partitions: Recent Progresses and Some Open Problems', Advances in Mathematics (China) 45(1) (2016), p. 11: 'Can we determine r(G) polynomially?', where r(G) = max r(M) over all maximum matchings M of G and r(M) is the maximum number of disjoint unmatched pairs with distinct free-neighbor sets. Proves from first principles the Gallai-Edmonds Structure Theorem, the pairing formula r(M) = min(floor(d/2), d - L(M)), a polynomial-time characterization of good vs. bad factor-critical components (identifying non-clique bad gadgets such as the 5-vertex bowtie), and an exact integral max-flow equivalence: for every l >= 1, there exists a maximum matching M with L(M) <= l iff an O(n)-node integer-capacity flow network N(G, l) has an integral flow of value |K|. Binary search over l determines r(G) and an optimal maximum matching M* in strongly polynomial time O(n^6) (or O(n^3 m sqrt(n))). Formalized in standalone Init-only Lean 4 v4.36.0 (GraphPartitionRG.lean, 5,374 lines, standard axioms only) and verified via stdlib-only verify_all.py across 1,099 exhaustive, 1,000 random, and 100 adversarial graphs.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-graph-partition-rg-polytime/GraphPartitionRG.lean",
+  "artifact_file": "artifacts/sntnthb-graph-partition-rg-polytime/README.md",
+  "references": [
+    "https://github.com/sntntHb/graph-partition-rg-polytime-lean4",
+    "https://doi.org/10.11845/sxjz.2015001a"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Xu 2016 Adv. Math. (China) 45(1) p. 11 verbatim PDF",
+      "All 13 citing works of Xu 2016 on OpenAlex through 2026",
+      "arXiv, zbMATH, and web search through Dec 2026"
+    ],
+    "claim_delta": "Xu (2016, Problem 3.1) asked whether r(G) = max_M r(M) over all maximum matchings M of G can be computed in polynomial time; this submission proves an exact Gallai-Edmonds and integral max-flow reduction computing r(G) in strongly polynomial time, formalized from first principles in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Affirmatively resolves Baogang Xu (2016) Problem 3.1 by proving r(G) is computable in strongly polynomial time via a Gallai-Edmonds good/bad factor-critical component characterization and an exact O(n)-node integral max-flow reduction, formalized in Init-only Lean 4.",
+    "why_it_matters": "Provides a polynomial-time algorithm for optimizing the matching-based free-neighbor diversity parameter r(G) used in judicious graph partition bounds, with a from-scratch formalization of the Gallai-Edmonds Structure Theorem.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Problem 3.1 of Xu (2016) with a full from-scratch Lean 4 proof of Gallai-Edmonds, good/bad component classification, and exact max-flow equivalence (5,374 lines), while other partition conjectures in Xu (2016) remain separate.",
+    "if_scaled": "If applied to algorithmic judicious partitioning and matching-diversity optimization, this Gallai-Edmonds flow-network framework could yield polynomial-time algorithms for related maximum-matching invariants.",
+    "limits": "Resolves Problem 3.1 of Xu (2016) (polynomial-time computation of r(G)); other open conjectures in Xu (2016) (such as Conjecture 3.3 and Problem 4.1) are outside this submission's scope."
+  },
+  "payload": {
+    "problem_id": "FORM-20272",
+    "paper": "B. Xu, Graph Partitions: Recent Progresses and Some Open Problems, Advances in Mathematics (China) 45(1) (2016), 1-20 (Problem 3.1, p. 11)",
+    "resolved_problem": "Problem 3.1: Strongly polynomial-time determination of r(G) via Gallai-Edmonds structure and exact integral max-flow reduction",
+    "lean4_formal_verification": {
+      "file": "GraphPartitionRG.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "GraphPartitionRG.exists_maxMatching_L_le_iff_integralFlow",
+        "GraphPartitionRG.problem_3_1_resolution"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-graph-partition-rg-polytime/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/graph-partition-rg-polytime-lean4"
+  }
+}
