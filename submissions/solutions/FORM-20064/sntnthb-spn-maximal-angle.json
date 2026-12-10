@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20064",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves named open questions from Section 3.3 (p. 52) of Abraham Berman, Mirjam Dur, and Naomi Shaked-Monderer, 'Open problems in the theory of completely positive and copositive matrices', Electronic Journal of Linear Algebra 29 (2015), pp. 46-58 (DOI: 10.13001/1081-3810.2943), strictly disjoint from Section 4.1 (rational CP-factorizations) in PR #3068. Proves a general acute cone-sum maximal angle theorem (cone_sum_maximal_angle_bilinear, cone_sum_maximal_angle_sq): for any two acute convex cones P, N in a real inner product space and gamma in [0, 1], if <p, n> >= -gamma ||p|| ||n|| for all p in P, n in N, then <a, b> >= -gamma ||a|| ||b|| for all a, b in P + N. Instantiated on PSD_n + N_n (with acuteness of PSD_n proved constructively via symmetric Gaussian elimination / LDL^T induction for all n in SymMat.psd_acute): (1) theta_max(PSD_n + N_n) = theta_max(PSD_n, N_n) = psi_n for every n >= 2, proving that theta_max(PSD_n + N_n) is always attained at a pair (P, N) in PSD_n x N_n (SymMat.spn_maximal_angle_eq_cross); (2) combined with Diananda's theorem (COP_4 = PSD_4 + N_4) and psi_4 = 3pi/4 (four_eigenvalue_bound, spn4_attains_3pi4), yields theta_max(COP_4) = theta_max(PSD_4 + N_4) = 3pi/4; and (3) combined with Q. Zhang (ELA 37, 2021), yields theta_max(PSD_5 + N_5) = arccos(-(1+sqrt(5))/(2*sqrt(5))). Formalized in standalone Init-only Lean 4 v4.36.0 (MaximalAngleSPN.lean, 1,753 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-spn-maximal-angle/MaximalAngleSPN.lean",
+  "artifact_file": "artifacts/sntnthb-spn-maximal-angle/README.md",
+  "references": [
+    "https://github.com/sntntHb/spn-maximal-angle-lean4",
+    "https://doi.org/10.13001/1081-3810.2943"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Berman-Dur-Shaked-Monderer ELA 29 (2015) Section 3.3",
+      "Yu & Zhang ELA 41 (Feb 2025) & Gourion (Jan 2025, n=3)",
+      "Q. Zhang ELA 37 (2021) & web/arXiv audit through Dec 2026"
+    ],
+    "claim_delta": "Berman, Dur & Shaked-Monderer (2015, Section 3.3, p. 52) asked to compute theta_max(COP_n) and theta_max(PSD_n + N_n) for n > 2 and verify whether these angles are always attained at a (P, N) pair (Yu & Zhang ELA 2025 and Gourion 2025 only solved n = 3); this submission proves theta_max(PSD_n + N_n) = theta_max(PSD_n, N_n) = psi_n for all n >= 2, yielding theta_max(COP_4) = 3pi/4 and theta_max(PSD_5 + N_5) = psi_5 in standalone Lean 4 (strictly disjoint from PR #3068)."
+  },
+  "impact": {
+    "what": "Proves theta_max(PSD_n + N_n) = theta_max(PSD_n, N_n) = psi_n for all n >= 2 (always attained at a (P, N) pair), yielding exact theta_max(COP_4) = 3pi/4 and theta_max(PSD_5 + N_5) = psi_5, formalized in Init-only Lean 4 (disjoint from PR #3068).",
+    "why_it_matters": "Resolves the (P, N)-attainment question for SPN cones across all dimensions n >= 2 via a general acute cone-sum identity, extending the maximal-angle computation of copositive cones beyond the 2025 n = 3 barrier to COP_4 and SPN_5.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves the Section 3.3 attainment question for PSD_n + N_n for all n >= 2 and computes exact maximal angles for COP_4 and PSD_5 + N_5 in standalone Init-only Lean 4, strictly disjoint from PR #3068.",
+    "if_scaled": "If applied to other sums of acute or self-dual convex cones in optimization, this 6-line cone-sum identity could reduce maximal-angle computations to cross-cone extremal pairs.",
+    "limits": "Resolves attainment for PSD_n + N_n for all n >= 2, COP_4, and PSD_5 + N_5; exact values of theta_max(COP_n) for n >= 5 (where COP_n strictly contains PSD_n + N_n) and psi_n for n >= 6 remain open."
+  },
+  "payload": {
+    "problem_id": "FORM-20064",
+    "paper": "A. Berman, M. Dur, N. Shaked-Monderer, Open problems in the theory of completely positive and copositive matrices, Electronic Journal of Linear Algebra 29 (2015), 46-58 (Section 3.3, p. 52)",
+    "resolved_problem": "Section 3.3 maximal-angle problems: theta_max(PSD_n + N_n) = theta_max(PSD_n, N_n) = psi_n for all n >= 2 (attained at (P, N)), theta_max(COP_4) = 3pi/4, and theta_max(PSD_5 + N_5) = arccos(-(1+sqrt(5))/(2*sqrt(5))), strictly disjoint from PR #3068",
+    "lean4_formal_verification": {
+      "file": "MaximalAngleSPN.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "MaximalAngleSPN.cone_sum_maximal_angle_bilinear",
+        "MaximalAngleSPN.cone_sum_maximal_angle_sq",
+        "MaximalAngleSPN.SymMat.psd_acute",
+        "MaximalAngleSPN.SymMat.spn_maximal_angle_eq_cross",
+        "MaximalAngleSPN.four_eigenvalue_bound",
+        "MaximalAngleSPN.spn4_attains_3pi4"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-spn-maximal-angle/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/spn-maximal-angle-lean4"
+  }
+}
