@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20562",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "The catalog lists this 2014 paper as an open frontier, but the paper is the claimed solution of the open problem in its title, not a source of one. The abstract says that Tian and Styan 'pointed out that rank equalities for the sum P1+...+Pk with P1,...,Pk be idempotent (k>3) are still open. In this paper, by using block Gaussian elimination, we obtained rank equalities for the sum of finitely many idempotent matrices and then solved the open problem mentioned above.' The text poses no further question. Its main result, Theorem 6 (equation (9)), is checked here in Lean 4 for every k >= 1 and every matrix size over the complex numbers: r(P_1+...+P_k) = r(W(P_1,...,P_k)) - r(P_2) - ... - r(P_k). So the status 'open' is wrong as the entry stands. No new mathematics is claimed.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-spec-audit-solved-by-source/AUDIT.md",
+  "proof_file": "artifacts/unbowedgod-spec-audit-solved-by-source/Theorem6.lean",
+  "references": [
+    "https://doi.org/10.1155/2014/702413",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4121197/"
+  ],
+  "spec_issue": {
+    "loophole": "The entry has status 'open' and a statement that only says 'peer-reviewed open frontier', with the paper's title as the problem. The title refers to a problem that the paper itself says it solved: Tian and Styan's remark that rank equalities for the sum of k > 3 idempotent matrices are open. Theorem 6 gives such an equality for every k. It is correct as printed (Lean proof in Theorem6.lean; over any field in which 2 is nonzero, in lemma rank_W). A submission that restates Theorem 6, or any other rank equality for the sum, would look like an answer to the entry while being a published result. The original remark asks for 'rank equalities' without naming one, so no sharper target can be read off: Lemma 4 of the same paper already gives a rank equality for any matrices, idempotent or not.",
+    "proposed_fix": "Mark FORM-20562 as settled by its own source (Theorem 6 of doi:10.1155/2014/702413, published 2014), or retire it. If a successor entry is wanted, it must state a new precise question, with a citation showing that the question is open; the paper does not contain one."
+  }
+}
