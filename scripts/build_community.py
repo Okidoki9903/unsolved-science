@@ -460,8 +460,11 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
         "rechecked_or_known": sum(1 for e in entries if e.get("novelty_class") in rechecked_classes),
         "unlabeled": sum(1 for e in entries if e.get("novelty_class") == "unlabeled"),
     }
+    latest_date = max(dates) if dates else SEED_DATE
     return {
-        "updated_at": max(dates) if dates else SEED_DATE,
+        "updated_at": latest_date,
+        "latest_submission_date": latest_date,
+        "generated_at": _utc_now_iso(),
         "note": (
             "Machine-checked results only: Lean 4 proofs (compiled, no sorry, standard axioms) "
             "and results accepted by a registered verifier. Spec audits, reductions and dead ends are excluded."
@@ -700,8 +703,11 @@ def model_benchmark(valid: list[sl.Result], min_submissions: int = BENCHMARK_MIN
     if small:
         rows.append(row("other", "", small, grouped=True, models_grouped=len(small)))
     declared = sum(g["submissions"] for g in groups.values())
+    latest_date = max(dates) if dates else SEED_DATE
     return {
-        "updated_at": max(dates) if dates else SEED_DATE,
+        "updated_at": latest_date,
+        "latest_submission_date": latest_date,
+        "generated_at": _utc_now_iso(),
         "note": (
             "Self-reported and aggregated. Contributors may declare the model that produced a submission "
             "(optional 'model' field). It is never shown next to a proof, on /verified or on profiles: only these totals are published. "
@@ -967,6 +973,7 @@ def empirical_track(valid: list[sl.Result]) -> dict[str, Any]:
         status_counts[row["empirical_status"]] = status_counts.get(row["empirical_status"], 0) + 1
     return {
         "updated_at": _utc_today_iso(),
+        "generated_at": _utc_now_iso(),
         "note": (
             "Empirical / wet-lab verification track. Formal Lean 4 and machine-verified "
             "'solved' status is unchanged: a testable prediction, in-silico candidate, or "
@@ -1242,9 +1249,12 @@ def main() -> int:
     people = contributor_entries(valid, signer)
     contributors = sorted(people, key=lambda c: (-c["points"], c["handle"].lower())) + refs
     dates = [r.data["date"] for r in valid] + [SEED_DATE]
+    latest_date = max(dates)
     progress = progress_summary(valid, merged)
     payload = {
-        "updated_at": max(dates),
+        "updated_at": latest_date,
+        "latest_submission_date": latest_date,
+        "generated_at": _utc_now_iso(),
         "scoring_rules": {
             "verified_solution": sl.POINTS["solution"],
             "verified_milestone": sl.POINTS["milestone"],
