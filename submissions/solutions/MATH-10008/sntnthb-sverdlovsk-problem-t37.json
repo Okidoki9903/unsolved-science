@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10008",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Negatively resolves Problem T37 (Al. A. Markov) from The Sverdlovsk Notebook (1st ed. 1969; English translation by M. Petrich in L. N. Shevrin, ed., 'The Sverdlovsk tetrad', Semigroup Forum 4, 1972, p. 277). Problem T37 asks whether every maximal finitely generated free subsemigroup A of a finitely generated free semigroup F contains a left unitary element (a in A such that f in F and af in A imply f in A). In F = {0, 1}^+, we construct the 9-word maximal suffix code C = {01, 11, 000, 100, 110, 00010, 01010, 10010, 11010} and prove from first principles that A = C^+ is a proper 9-generated free subsemigroup of F, is maximal among ALL proper free subsemigroups of F (via Schutzenberger stability, exact suffix factorization over C* with 7 proper suffixes, explicit left absorbers, and one-step stability derivations forcing 0, 1 in B), and contains NO left unitary element in F (each c in C admits an explicit f_c in {0, 1, 10, 010} subset F \\ A with c*f_c in A). Formalized from first principles in standalone Init-only Lean 4 v4.36.0 (SverdlovskT37.lean, 763 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-sverdlovsk-problem-t37/SverdlovskT37.lean",
+  "artifact_file": "artifacts/sntnthb-sverdlovsk-problem-t37/README.md",
+  "references": [
+    "https://github.com/sntntHb/sverdlovsk-problem-t37-lean4",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Semigroup Forum 4 (1972) p. 277 Sverdlovsk T37 verbatim",
+      "Berstel-Perrin-Reutenauer, IJAC & arXiv on Markov T37",
+      "Lyapin's Notebook arXiv:2604.04763 & web search Dec 2026"
+    ],
+    "claim_delta": "Sverdlovsk Notebook Problem T37 (Al. A. Markov, 1969 / Semigroup Forum 1972, p. 277) asked whether every maximal finitely generated free subsemigroup A of a finitely generated free semigroup F contains a left unitary element; this submission disproves T37 via an explicit 9-word maximal suffix code C in {0, 1}^+ whose generated subsemigroup A = C^+ is maximal free yet contains no left unitary element, formalized from scratch in pure Lean 4."
+  },
+  "impact": {
+    "what": "Negatively resolves Sverdlovsk Notebook Problem T37 (Al. A. Markov): constructs an explicit 9-word maximal free subsemigroup A = C^+ of {0, 1}^+ containing no left unitary element, verified from scratch in Init-only Lean 4.36.0.",
+    "why_it_matters": "Resolves a 1969 coding-theory and free-semigroup question of Al. A. Markov by showing that maximality among all proper free subsemigroups of {0, 1}^+ does not force the existence of even a single left unitary element.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problem T37 of the Sverdlovsk Notebook with an explicit 9-word counterexample proved maximal among all free subsemigroups in 763 lines of Init-only Lean 4.36.0.",
+    "if_scaled": "If extended to higher-rank alphabets or two-sided codes, this suffix-tree and Schutzenberger-stability construction could classify which maximal finite codes admit left or right unitary synchronizing words.",
+    "limits": "Resolves Problem T37 of the Sverdlovsk Notebook; other open problems in the Sverdlovsk Notebook remain outside this scope."
+  },
+  "payload": {
+    "problem_id": "MATH-10008",
+    "paper": "L. N. Shevrin (ed.), The Sverdlovsk tetrad (English transl. M. Petrich), Semigroup Forum 4 (1972), 274-280 (Problem T37, p. 277)",
+    "resolved_problem": "Problem T37 (Al. A. Markov, Negative): 9-word maximal suffix code C in {0, 1}^+ generating a maximal free subsemigroup A = C^+ with no left unitary element",
+    "lean4_formal_verification": {
+      "file": "SverdlovskT37.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "SverdlovskT37.A_is_fg_free",
+        "SverdlovskT37.A_is_maximal_free",
+        "SverdlovskT37.sverdlovsk_T37_counterexample"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-sverdlovsk-problem-t37/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/sverdlovsk-problem-t37-lean4"
+  }
+}
