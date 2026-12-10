@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20234",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Settles the three precise questions stated in Hildebrand's 'An open problem of optimal control theory' (2004), with Lean 4 proofs. Conjecture S (p. 225 of the Russian text) is true: for every λ in (0,1) and n ≥ 1 the n-th derivative of w_s(x;λ) has exactly n-1 real zeros, with the stated sign alternation and counts on the positive half-axis. Problem 1 (p. 233) is solved. Conjecture G (p. 224) is false: for the control sequence 1,2,1,2 with h = (7/10,1/10,1/10,1/10), all weights and every n ≥ 4 the n-th derivative of the sum of the f_i has at least n+3 real zeros instead of n-1, also on the parameters allowed by system (24). G is proved for all 2-chains. Filed as a reduction because the paper's informal motivating question (describe all periodic orbits of the Fuller-type system) stays open. The first assertion of S appears to follow also from the later theory of bell-shaped functions (Kwasnicki; Kwasnicki and Simon); no source applying it here was found.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-fuller-conjectures/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-fuller-conjectures/FullerConjectures.lean",
+  "reduction": {
+    "target": "Conjecture S, Problem 1 and Conjecture G of Hildebrand, An open problem of optimal control theory",
+    "argument": "With t = e^{-x}, (1-t)^{n+1} times the n-th derivative of w_s is, up to sign, a sum of real powers of t with negative coefficients at the exponents λ+k, 1-λ+k and positive coefficients at 1,...,n, hence 2n sign changes. Descartes' rule for real exponents gives at most 2n zeros with multiplicity, n+1 of them at t = 1, so at most n-1 real zeros; Rolle's theorem with limits 0 at infinity gives the n-1 zeros and their sign pattern. Identity (30) of the paper transfers this to Problem 1. For Conjecture G, the sum of the f_i of the 4-chain 1,2,1,2 is a positive multiple (up to σ) of 3 w_s(1/10) + w_s(3/10) - 2 w_s(1/5); exact rational values of the numerator of its 4th derivative at e^{-x/10} = 4/5, 1/2, 1/5, 1/10 alternate in sign, which forces seven real zeros instead of three, and Rolle's theorem raises the count for all larger n. The open question that motivates the paper, the description of all periodic orbits, is not settled."
+  },
+  "references": [
+    "https://doi.org/10.1023/B:JOTH.0000023086.45164.f9",
+    "https://www.mathnet.ru/eng/into143",
+    "https://hal.science/hal-00397668",
+    "https://www.mathnet.ru/eng/sm176",
+    "https://arxiv.org/abs/1710.11023",
+    "https://arxiv.org/abs/1910.07752"
+  ]
+}
