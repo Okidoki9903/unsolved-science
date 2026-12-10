@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20509",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Negatively resolves the commuting finite-order linear differential operator open problem in Section 5 (p. 247) of Yuri B. Melnikov, 'Spectral analysis for a class of integral-difference operators: known facts, new results, and open problems', Discrete Dynamics in Nature and Society 2004:1 (2004), 221-249 (DOI: 10.1155/S1026022604401022). For any finite order m >= 1 and any linear differential operator L = sum_{j=0}^m a_j(x) d_x^j with a_j in C^j(I) and phi in C^m(I), proves that the off-diagonal commutator kernel C_m(a, phi)(x, s) = L_x(phi(x)/(x-s)) - phi(x) L_s^dagger(1/(x-s)) satisfies the exact leading asymptotic limit lim_{s -> x^-} (x - s)^m C_m(a, phi)(x, s) = (-1)^{m-1} m! a_m(x) phi'(x) (commutator_leading_limit). Consequently: (1) any commuting differential operator of order m >= 1 obeys a_m(x) phi'(x) = 0 identically on I (commutator_leading_obstruction); (2) whenever phi != 0 and {phi' != 0} is dense on an open interval I = (p, q) (e.g. any non-constant real-analytic equilibrium distribution such as Gaussians or non-constant polynomials), no nontrivial linear differential operator of any finite order m >= 0 commutes with K_phi or mathscr(K)_phi (order_zero_rigidity, no_nontrivial_commuting_diffop); and (3) the non-constancy hypothesis is sharp: for constant phi = c, the Legendre operator L_Leg = (x^2 - 1) d_x^2 + 2x d_x satisfies C_2(L_Leg, c)(x, s) = 0 identically for all x != s (legendre_commutator_vanishes). Formalized in standalone Init-only Lean 4 v4.36.0 (IntegralDifferenceNoCommutingDiffOp.lean, 2,898 lines, concrete OrderedField RatQ witness, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-integral-difference-commutator/IntegralDifferenceNoCommutingDiffOp.lean",
+  "artifact_file": "artifacts/sntnthb-integral-difference-commutator/README.md",
+  "references": [
+    "https://github.com/sntntHb/integral-difference-commutator-lean4",
+    "https://doi.org/10.1155/S1026022604401022"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Melnikov DDNS 2004 221-249 verbatim OA PDF",
+      "All 5 citations on OpenAlex/Crossref/S2 (2004-2026)",
+      "arXiv and web search on Melnikov operators 2004-2026"
+    ],
+    "claim_delta": "Melnikov (2004, Section 5, p. 247) asked whether a differential or pseudodifferential operator commutes with the integral-difference operator K_phi for some non-constant equilibrium distribution phi; this submission proves the exact leading singular commutator obstruction (-1)^{m-1} m! a_m(x) phi'(x), ruling out all nontrivial finite-order linear differential operators for any non-vanishing nowhere-locally-constant phi while verifying Legendre sharpness at constant phi, formalized in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Negatively resolves Melnikov (DDNS 2004, Section 5) for all finite-order linear differential operators by proving the exact leading commutator limit (-1)^{m-1} m! a_m(x) phi'(x) and Legendre sharpness at constant density, formalized in Init-only Lean 4.",
+    "why_it_matters": "Proves that the Slepian-type commuting Legendre differential operator phenomenon for Melnikov's integral-difference collision operator K_phi is rigid to constant densities and cannot extend to any non-constant analytic density via finite-order differential operators.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves the finite-order linear differential operator half of Melnikov (2004, Section 5) across all orders m >= 0 with a sharp constant-density witness (Legendre operator) in standalone Init-only Lean 4.",
+    "if_scaled": "If applied to other singular Cauchy-kernel integral-difference collision operators, this leading-pole commutator expansion could identify when finite-order differential commutants can or cannot exist.",
+    "limits": "Rules out all nontrivial finite-order linear differential operators for non-vanishing nowhere-locally-constant phi; nontrivial pseudodifferential commutants and Open Problems 2-4 of Melnikov (2004) remain open."
+  },
+  "payload": {
+    "problem_id": "FORM-20509",
+    "paper": "Yu. B. Melnikov, Spectral analysis for a class of integral-difference operators: known facts, new results, and open problems, Discrete Dynamics in Nature and Society 2004:1 (2004), 221-249 (Section 5, p. 247)",
+    "resolved_problem": "Section 5 commuting differential operator problem: Nonexistence for all finite-order linear differential operators when phi != 0 and {phi' != 0} is dense, plus sharpness via Legendre operator at constant phi",
+    "lean4_formal_verification": {
+      "file": "IntegralDifferenceNoCommutingDiffOp.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "IntegralDifference.commutator_leading_limit",
+        "IntegralDifference.commutator_leading_obstruction",
+        "IntegralDifference.order_zero_rigidity",
+        "IntegralDifference.no_nontrivial_commuting_diffop",
+        "IntegralDifference.legendre_commutator_vanishes"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-integral-difference-commutator/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/integral-difference-commutator-lean4"
+  }
+}
