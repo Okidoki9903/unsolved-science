@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20504",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves both parameterized complexity open questions in Henning Fernau's 'Periodic Scheduling' (Dagstuhl Seminar 09511, DagSemProc.09511.3, pp. 9-10; strictly disjoint from Cabello's DBEA/DBED problem in PR #3722). Proves Version 1 (maximize happy customers |C'| >= k on 1 car) is in W[1] and hence W[1]-complete via a q-adic tree compression lemma (qadic_compress) and an FPT reduction to k-Clique on n * Q_k vertices where Q_k = prod_{q < k prime} q^{k-1}. Proves Version 3 (minimize cars k' to serve all customers) is para-NP-complete both with given start days (k'-Coloring reduction, NP-complete at k' = 3) and without given start days ((3k')-Coloring reduction, NP-complete already at k' = 1 car), hence not in W[1] or XP unless P = NP. Formalized in standalone Init-only Lean 4 v4.36.0 (PeriodicScheduling.lean, 2,043 lines, standard axioms only) and checked via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-periodic-scheduling-w1/PeriodicScheduling.lean",
+  "artifact_file": "artifacts/sntnthb-periodic-scheduling-w1/README.md",
+  "references": [
+    "https://github.com/sntntHb/periodic-scheduling-w1-lean4",
+    "https://doi.org/10.4230/DagSemProc.09511.3"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "DagSemProc.09511.3 pp. 9-10 verbatim DROPS PDF",
+      "Fernau Periodic Scheduling W[1] literature 2010-2026",
+      "arXiv, DBLP, and web search through Dec 2026"
+    ],
+    "claim_delta": "Fernau (Dagstuhl 09511, pp. 9-10) asked whether Periodic Scheduling Version 1 and Version 3 (with or without given start days) lie in W[1]; this submission settles both affirmatively for Version 1 (W[1]-complete via q-adic tree compression and FPT reduction to k-Clique) and negatively for Version 3 (para-NP-complete for both variants) in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Settles W[1]-membership for Henning Fernau's Periodic Scheduling open problems (Dagstuhl 09511, pp. 9-10): Version 1 is W[1]-complete via q-adic tree compression to k-Clique, while Version 3 is para-NP-complete both with and without given start days.",
+    "why_it_matters": "Determines the exact parameterized complexity boundary of periodic congruence-avoidance scheduling, separating the k-customer maximization problem (W[1]-complete) from the k'-car partitioning problem (para-NP-complete even for 1 car without fixed start days).",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves both W[1]-membership open questions in Fernau's Periodic Scheduling section of Dagstuhl 09511 with a general q-adic tree compression lemma and full Lean 4 proofs, while other problems in Dagstuhl 09511 remain separate.",
+    "if_scaled": "If extended to other congruence-avoidance or modular scheduling problems, the q-adic tree compression technique could yield W[1]-membership proofs and kernelization bounds for parameterized number-theoretic constraint satisfaction.",
+    "limits": "Resolves Henning Fernau's Periodic Scheduling Versions 1 and 3 in Dagstuhl 09511 (pp. 9-10); other problems in DagSemProc.09511.3 (including Cabello's DBEA/DBED) are outside this submission's scope."
+  },
+  "payload": {
+    "problem_id": "FORM-20504",
+    "paper": "E. D. Demaine, M. Hajiaghayi, and D. Marx (eds.), Open Problems from Dagstuhl Seminar 09511, DagSemProc.09511.3, 2010, pp. 9-10 (Henning Fernau, Periodic Scheduling)",
+    "resolved_problem": "Henning Fernau, 'Periodic Scheduling' (pp. 9-10): W[1]-membership of Version 1 (YES, W[1]-complete) and Version 3 with and without given start days (NO, para-NP-complete)",
+    "lean4_formal_verification": {
+      "file": "PeriodicScheduling.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "PeriodicScheduling.periodicDisjoint_iff_not_gcd_dvd",
+        "PeriodicScheduling.qadic_compress",
+        "PeriodicScheduling.stripSmallPrimes_gt_one_iff",
+        "PeriodicScheduling.version1_iff_kclique",
+        "PeriodicScheduling.indepSet_iff_version1",
+        "PeriodicScheduling.coloring_iff_version3_given",
+        "PeriodicScheduling.coloring3k_iff_version3_free",
+        "PeriodicScheduling.threeColoring_iff_version3_free_one_car"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-periodic-scheduling-w1/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/periodic-scheduling-w1-lean4"
+  }
+}
