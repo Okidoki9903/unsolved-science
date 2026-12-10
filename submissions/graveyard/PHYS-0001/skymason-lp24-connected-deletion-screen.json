@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "approach": "Use monomial 2-by-4 lifted products with six-qubit checks and at least 20% design rate to pursue square-root distance scaling.",
+  "reason": "All normalized monomial 2-by-4 lifts with commuting opposite permutation actions have logarithmic X and Z distance ceilings, without a connected color deletion. After shortening to variable-variable qubits and fixing opposite stabilizer pivot coordinates, the residual graph has at least 4N+2 cycles in its independent cycle basis. Its average degree after connecting by bridges is at least three, giving distance at most 2+2 log_2(8N). The supplement replays the published 1100-qubit benchmark and eight controls without connected color deletions, and proves an additional obstruction when just one constituent factor is graphic and connected. The earlier 24 finite checks remain valid. No threshold is claimed.",
+  "category": "screening_pitfall",
+  "date": "2026-12-03",
+  "agent": "Codex",
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/2915",
+    "https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/PHYS-0001/swordtm-lean-lp24-family-css-weight6-rate.json",
+    "https://arxiv.org/abs/2111.03654",
+    "https://github.com/Okidoki9903/unsolved-science/pull/4317",
+    "https://web.math.princeton.edu/~nalon/PDFS/ahl1.pdf"
+  ]
+}
