@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20742",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves both Open Problem 1 (eq. 1.4) and Open Problem 2 (eq. 1.5) from Artion Kashuri and Rozana Liko, 'Some new results of two open problems related to integral inequalities', J. Math. Inequal. 10(3) (2016), 877-883 (DOI: 10.7153/jmi-10-70), with zero prior solution PRs (PR #3051 is a spec_audit of the unit-interval alpha=beta=1 case only). (1) Open Problem 1: for all a < b, alpha, beta > 0, lambda in R, and C = (b-a)^{alpha+beta+1}/(alpha+beta+1), the inequality int_a^b f^{alpha+beta} >= (int_a^b (x-a)^alpha f^beta)^lambda holds for all admissible f >= 0 iff lambda <= 1 + alpha/beta and C^{lambda-1} <= 1. (2) Exact rational refutation of Kashuri & Liko Theorem 2.1 Case 1 (beta > 1) at a = 0, b = 7/5, alpha = beta = lambda = 2, f(x) = x: printed condition (b-a)^{alpha+2}/(alpha+2) = 2401/2500 <= 1 holds, yet I = 16807/15625 < J^2 = 282475249/244140625. (3) Open Problem 2: for all a < b and (delta, lambda) in R^2, the ratio inequality holds universally for all admissible (f, g, h, phi) iff delta = lambda >= 1. Formalized from first principles in standalone Init-only Lean 4 v4.36.0 (Form20742IntegralInequalities.lean, 4,304 lines, genuine epsilon-delta Riemann integration, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-integral-inequalities-complete/Form20742IntegralInequalities.lean",
+  "artifact_file": "artifacts/sntnthb-integral-inequalities-complete/README.md",
+  "references": [
+    "https://github.com/sntntHb/integral-inequalities-open-problems-lean4",
+    "https://doi.org/10.7153/jmi-10-70"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kashuri & Liko JMI 10(3) 2016 10.7153/jmi-10-70 PDF",
+      "PR #3051 spec_audit scope on FORM-20742",
+      "Liu et al. integral inequalities open problems Dec 2026"
+    ],
+    "claim_delta": "Kashuri & Liko (JMI 2016) gave only partial sufficient conditions for Open Problems 1 and 2 (and Theorem 2.1 Case 1 is false as stated), while PR #3051 is a spec_audit of the unit-interval alpha=beta=1 case; this submission proves the exact necessary-and-sufficient characterizations for both Open Problem 1 and Open Problem 2 across all a < b and parameters, plus refutes Theorem 2.1 Case 1 in standalone Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Proves the exact necessary-and-sufficient characterizations of Open Problems 1 and 2 of Kashuri & Liko (JMI 2016) for all a < b and parameters, and refutes Theorem 2.1 Case 1 at b = 7/5, verified with first-principles Riemann integration in Init-only Lean 4.36.0.",
+    "why_it_matters": "Closes both integral-inequality open problems in full generality and corrects the flawed threshold in Kashuri & Liko's published Theorem 2.1 Case 1.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves both Open Problem 1 and Open Problem 2 of Kashuri & Liko (2016) with exact iff characterizations and refutes Theorem 2.1 Case 1 in 4,304 lines of Init-only Lean 4.36.0.",
+    "if_scaled": "If applied to fractional or weighted generalizations of Liu-type tail-majorization integral inequalities, this Abel-summation and bisection-Holder framework could determine sharp exponent regions in higher-order settings.",
+    "limits": "Resolves Open Problems 1 and 2 of Kashuri & Liko (2016) for Riemann-integrable admissible functions; Lebesgue-measurable generalizations beyond Riemann integrability remain outside this scope."
+  },
+  "payload": {
+    "problem_id": "FORM-20742",
+    "paper": "Artion Kashuri and Rozana Liko, Some new results of two open problems related to integral inequalities, J. Math. Inequal. 10(3) (2016), 877-883 (Open Problems 1 & 2, p. 878)",
+    "resolved_problem": "Open Problem 1 (exact iff: lambda <= 1 + alpha/beta and C^{lambda-1} <= 1), exact refutation of Theorem 2.1 Case 1, and Open Problem 2 (exact iff: delta = lambda >= 1)",
+    "lean4_formal_verification": {
+      "file": "Form20742IntegralInequalities.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Form20742.open_problem_1_complete_characterization",
+        "Form20742.refute_kashuri_liko_theorem_2_1_case_1",
+        "Form20742.open_problem_2_complete_characterization"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-integral-inequalities-complete/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/integral-inequalities-open-problems-lean4"
+  }
+}
