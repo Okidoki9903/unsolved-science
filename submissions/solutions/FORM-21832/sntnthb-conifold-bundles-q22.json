@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21832",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles negative resolution and 5,628-line standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms) formalization of Question 22 in E. Ballico, E. Gasparim, and F. Rubilar ('25 open questions about vector bundles and their moduli', Proyecciones J. Math. 41(2), 2022, pp. 403-436, arXiv:2106.06434), completely disjoint from PR #3684 (Question 19), plus a bonus refutation of the lower bound in Gasparim-Koppe (2010, Theorem 5.3) for j = 3. Over every field k, on the resolved conifold W_1 = Tot(O(-1) + O(-1)): (1) proves the exact classification for splitting type j = 2 that h^1(W_1, End(E_p)) in {6, 7, 9, 10}, realizing all four values while 8 in [6, 10] is a gap (j2_exact_classification, j2_realized_values, question22_negative_j2); (2) proves h^1 = 8 is globally impossible across all splitting types j >= 0 (question22_negative_all_j); and (3) refutes Gasparim-Koppe Theorem 5.3's claimed lower bound 17 for j = 3 by proving h^1(W_1, End(E_{p_3})) <= 15 < 17 over every field k for p_3 = (z^{-1} + z^2)u + (1 + z)v (j3_refutes_GK_lower_bound; exact value 13 < 17 verified over Q, F_2, F_3).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Ballico-Gasparim-Rubilar 2022 (arXiv:2106.06434, Q22)",
+      "Gasparim-Koppe 2010 Thm 5.3 h^1(W_1, End(E)) Dec 2026",
+      "unsolved-science FORM-21832 (disjoint from PR #3684)"
+    ],
+    "claim_delta": "Disproves Question 22 of Ballico-Gasparim-Rubilar (2022) over every field k (proving h^1 = 8 is never realized for any splitting type j >= 0) and refutes Gasparim-Koppe Theorem 5.3's lower bound for j = 3 in Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 disproof of Question 22 in Ballico-Gasparim-Rubilar (2022) over every field k (proving h^1 = 8 is impossible for all j >= 0) and refutation of Gasparim-Koppe Theorem 5.3's lower bound for j = 3.",
+    "why_it_matters": "Resolves Question 22 negatively in full generality and uncovers an overlooked nonlinear B_21 coboundary contribution that invalidates Gasparim-Koppe's Theorem 5.3 lower bound starting at j = 3.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves Question 22 negatively across all splitting types j >= 0 and refutes GK Theorem 5.3's lower bound for j = 3 in standalone Lean 4; classifying all realized h^1 values for j >= 3 and other BGR22 questions remain open.",
+    "if_scaled": "The full nonlinear B_21 Cech coboundary elimination method could potentially determine the true sharp lower bound and gap structure of h^1(W_1, End(E)) for all splitting types j >= 3.",
+    "limits": "Resolves Question 22 negatively over every field k (exact {6, 7, 9, 10} for j = 2, h^1 != 8 for all j >= 0) and proves h^1 <= 15 < 17 for j = 3; full gap classification for j >= 3 and other questions in BGR22 remain open."
+  },
+  "proof_file": "artifacts/sntnthb-conifold-bundles-q22/Question22Resolution.lean",
+  "artifact_file": "artifacts/sntnthb-conifold-bundles-q22/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2106.06434",
+    "https://github.com/sntntHb/conifold-bundles-q22-disproof-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "Question22.j2_exact_classification",
+      "Question22.j2_realized_values",
+      "Question22.question22_negative_j2",
+      "Question22.question22_negative_all_j",
+      "Question22.j3_refutes_GK_lower_bound"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/conifold-bundles-q22-disproof-lean4"
+  }
+}
