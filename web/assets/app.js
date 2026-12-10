@@ -1391,6 +1391,7 @@ function renderProblemModal(p) {
   const deadEnds = state.graveyard.filter(g => g.problem_id === p.id);
   const ms = state.milestones.filter(m => m.parent_problem_id === p.id);
   const ext = (state.externalResults || []).filter(x => x.problem_id === p.id);
+  const cNotes = ((state.catalogNotes && state.catalogNotes.notes) || []).filter(n => n.problem_id === p.id);
 
   const brief = buildAgentBrief(p, deadEnds, ms, ext);
   const cmds = agentCommands(p.id);
@@ -1415,6 +1416,8 @@ function renderProblemModal(p) {
     </div>
 
     ${externalSolvedBox(p)}
+
+    ${cNotes.length ? `<div class="plain-box" style="margin-bottom:1rem"><div class="plain-box-lbl">Catalog &amp; author notes</div>${cNotes.map(n => `<p class="plain-box-txt">${esc(n.note)}</p>${n.open_follow_up ? `<p class="plain-box-txt"><strong>Open follow-up:</strong> ${esc(n.open_follow_up)}</p>` : ""}<p class="lb-note" style="margin:0.25rem 0 0">${esc(n.paper_ref)}${n.paper_url ? ` · <a href="${esc(n.paper_url)}" target="_blank" rel="noopener">Source ↗</a>` : ""} · ${esc(n.source)} (${esc(n.recorded_on)})</p>`).join("")}</div>` : ""}
 
     ${p.toy_risk ? `<div class="dead-box" style="margin-bottom:1rem"><div class="dead-box-lbl">Toy-risk warning · small cases earn 0 points</div>${(p.do_not || []).map(x => `<p style="margin:0.25rem 0">${esc(x)}</p>`).join("")}</div>` : ""}
 
@@ -1822,13 +1825,14 @@ const SOURCES = {
   leanLibs: ["data/lean-libraries.json", null], insilico: ["data/insilico-verification.json", null],
   verified: ["data/verified.json", { counts: { lean4: 0, machine: 0, total: 0, problems: 0 }, entries: [] }],
   benchmark: ["data/benchmark.json", null],
+  catalogNotes: ["data/catalog_notes.json", { notes: [] }],
   wetlabExport: ["data/wetlab_export.json", null],
   empiricalTrack: ["data/empirical_track.json", { counts: { computational_candidates: 0, wet_lab_ready: 0, experimentally_confirmed: 0, experimentally_refuted: 0, cell_response_predictions: 0, predictions: 0, confirmations: 0, problems_in_track: 0 }, problems: [], cell_response_predictions: [], predictions: [], confirmations: [] }]
 };
 const NEEDS = {
-  home: ["stats", "manifest", "narratives", "impactContext", "flagship", "graveyard", "milestones", "externalResults", "swarm", "leanLibs", "insilico", "verified", "empiricalTrack"],
-  problems: ["stats", "manifest", "narratives", "impactContext", "flagship", "graveyard", "milestones", "externalResults", "leanLibs", "insilico", "verified", "empiricalTrack"],
-  map: ["stats", "manifest", "narratives", "impactContext", "flagship", "subfields", "graveyard", "milestones", "externalResults", "leanLibs", "insilico"],
+  home: ["stats", "manifest", "narratives", "impactContext", "flagship", "graveyard", "milestones", "externalResults", "catalogNotes", "swarm", "leanLibs", "insilico", "verified", "empiricalTrack"],
+  problems: ["stats", "manifest", "narratives", "impactContext", "flagship", "graveyard", "milestones", "externalResults", "catalogNotes", "leanLibs", "insilico", "verified", "empiricalTrack"],
+  map: ["stats", "manifest", "narratives", "impactContext", "flagship", "subfields", "graveyard", "milestones", "externalResults", "catalogNotes", "leanLibs", "insilico"],
   graveyard: ["graveyard"],
   leaderboard: ["leaderboard"],
   verified: ["verified"],
