@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20544",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Affirmatively resolves Open Problem 3 ('Is FFS3 polytope decomposable?', proposed by David Yost) from T. H. Bui, S. B. Lindstrom, and V. Roshchina, VADU 2018 Open Problem Session (J. Optim. Theory Appl. 182(1):430-437, 2019; arXiv:1806.01163). Proves that every convex 3-polytope combinatorially isomorphic to the 16-edge polytope FFS3 (V = 9, E = 16, F = 9, 5 degree-4 vertices) over any ordered field K is Minkowski indecomposable, settling the lone remaining case in the Briggs-Yost decomposability classification of 3-polytopes up to 16 edges. The proof establishes strictly alternating Cramer normal relations at the five degree-4 vertices and proves that a 5x5 submatrix B of the resulting linear system is sign-nonsingular with strictly positive determinant det(B) = p_{3,1}(p_{1,2}p_{6,6}p_{9,5}p_{8,4} + p_{1,4}p_{6,2}p_{9,6}p_{8,5}) > 0, forcing ker M(n) to have dimension 4 (translations and dilations only). Formalized in standalone Init-only Lean 4 v4.36.0 (FFS3Indecomposable.lean, 2,461 lines, standard axioms only, with explicit non-vacuity rational witness ffs3Witness) and checked via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-ffs3-polytope-indecomposable/FFS3Indecomposable.lean",
+  "artifact_file": "artifacts/sntnthb-ffs3-polytope-indecomposable/README.md",
+  "references": [
+    "https://github.com/sntntHb/ffs3-polytope-indecomposable-lean4",
+    "https://arxiv.org/abs/1806.01163",
+    "https://doi.org/10.1007/s10957-019-01483-5"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "VADU 2018 arXiv:1806.01163 verbatim PDF",
+      "Yost & Briggs FFS3 16-edge polytope literature 2018-2026",
+      "arXiv, MathSciNet, and web search through Dec 2026"
+    ],
+    "claim_delta": "Yost (VADU 2018 Open Problem 3, arXiv:1806.01163) conjectured that the 16-edge combinatorial 3-polytope FFS3 has no decomposable geometric realization; this submission proves unconditionally over any ordered field that every geometric realization of FFS3 is Minkowski indecomposable via sign-nonsingularity of the 5x5 degree-4 normal-dependence submatrix, formalized in standalone Lean 4 with an explicit rational realization witness."
+  },
+  "impact": {
+    "what": "Proves David Yost's conjecture (VADU 2018 Open Problem 3) that every geometric realization of the 16-edge 3-polytope FFS3 is Minkowski indecomposable over any ordered field, formalized in standalone Init-only Lean 4.",
+    "why_it_matters": "Settles the sole remaining unresolved combinatorial type in the Briggs-Yost Minkowski decomposability classification of all 3-polytopes with at most 16 edges.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves Open Problem 3 (Yost's FFS3 conjecture) of the 8-problem VADU 2018 Open Problem Session unconditionally over any ordered field in pure Lean 4, while the other 7 problems in the session remain separate.",
+    "if_scaled": "If applied to higher edge counts or higher-dimensional polytopes, this sign-nonsingular degree-4 normal-dependence method could yield combinatorial certificates of Minkowski indecomposability for broader polytope families.",
+    "limits": "Resolves Open Problem 3 of the VADU 2018 Open Problem Session (arXiv:1806.01163); the remaining problems in that session (Dontchev, Bui, Douglas-Rachford, Kruger, Demyanov-Ryabova, Durer) are outside this submission's scope."
+  },
+  "payload": {
+    "problem_id": "FORM-20544",
+    "paper": "T. H. Bui, S. B. Lindstrom, and V. Roshchina, VADU 2018 Open Problem Session, J. Optim. Theory Appl. 182(1):430-437, 2019 (arXiv:1806.01163)",
+    "resolved_problem": "Section 3 (David Yost): 'Is FFS3 polytope decomposable?' \u2014 proved affirmatively that every geometric realization of FFS3 is Minkowski indecomposable",
+    "lean4_formal_verification": {
+      "file": "FFS3Indecomposable.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "FFS3.ffs3_every_realization_indecomposable",
+        "FFS3.ffs3Witness_indecomposable"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-ffs3-polytope-indecomposable/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/ffs3-polytope-indecomposable-lean4"
+  }
+}
