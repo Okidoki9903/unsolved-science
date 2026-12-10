@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21571",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": ["claude-opus-5-5", "Lean 4.36.0"],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "summary": "For a real or complex Banach space X, every weakly almost periodic function R -> X is pseudo almost periodic if and only if X has the Schur property. Lean proves both directions with no assumed results (the source's definitions, Mathlib's weak topology). The catalogued paper (Zhang-Liu 2010) states that it proves WAP(R,H) in PAP(R,H) for Hilbert spaces (Corollary 2.5) and leaves 'WAP(R,X) in PAP(R,X)?' open for Banach spaces X (Remark 2.7(3)). Basit and Guenzler (2011, arXiv:1104.1827) refuted the Hilbert space claim and so answered the yes/no question; they treat l^p, c_0 and l^1. The new part here is the exact class of spaces, together with a machine-checked refutation of the published Corollary 2.5 for every Hilbert space with an orthonormal sequence. Filed as a reduction because the literal question already had a negative answer.",
+  "artifact_file": "artifacts/unbowedgod-wap-pap-schur/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-wap-pap-schur/WapPapSchur.lean",
+  "reduction": {
+    "target": "Remark 2.7(3) and Corollary 2.5 of Zhang and Liu, Appl. Math. Lett. 23 (2010) 1133-1136: for which Banach spaces X is WAP(R,X) contained in PAP(R,X)?",
+    "argument": "If X is not Schur, a bounded weakly null sequence bounded below yields blocks of vectors with few members large on any functional (either the sequence itself, or Rademacher averages when all sign patterns are realized). Tents over the concatenated blocks give f whose translates tend weakly to 0, by a Mazur-type lemma proved with Hahn-Banach, Riesz-Markov and dominated convergence, so f is weakly almost periodic; its norm has no zero mean, so f is not pseudo almost periodic. If X is Schur, a one-vector Jacobs-de Leeuw-Glicksberg decomposition (minimal invariant set plus Baire category) gives f = g + phi with g almost periodic and translates of phi tending weakly to 0 along an ultrafilter; the range of phi is totally bounded, and the same Mazur-type lemma gives M(||phi||) = 0."
+  },
+  "references": [
+    "https://www.sciencedirect.com/science/article/pii/S0893965910001680",
+    "https://arxiv.org/abs/1104.1827",
+    "https://doi.org/10.1007/s00233-024-10415-z"
+  ]
+}
