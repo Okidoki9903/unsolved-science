@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21139",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Scope: one item of the source's list, Section 3 problem 2: 'We know that 2√c(1-o(1)) <= |OBS_c| <= 2c^2. Bring these bounds closer together.' Both bounds are improved; all unconditional statements are fully proved in Lean 4. Lower bound: |OBS_c| >= 2(c-1) for every c >= 1. It comes from an exact criterion: for 1 <= r <= c-1 and every m, the grid G_{c+r,m} is c-colorable iff 2rm <= c(c+r)(c+r-1), which gives c-1 explicit elements of OBS_c and their transposes. Upper bound: for every prime power q <= c and s >= 1, |OBS_c| <= 2(sc + floor(c(c-1)/s) + 1 + c^2 - q^2). Hence |OBS_c| <= 4c(floor(√c)+1) = O(c^{3/2}) if c is a prime power, and 2|OBS_c| <= 3c^2 + 8c(floor(√c)+1) for all c >= 2 (via Bertrand). Conditional on a prime in [c - c^θ, c] for all large c (θ >= 1/2), |OBS_c| <= 12c^{1+θ} for large c; the case θ = 0.525 is the theorem of Baker, Harman and Pintz as quoted by Fenner et al.; it was neither read in the original nor formalized here. Finiteness of OBS_c is proved, so the cardinality is meaningful. Not claimed: the order of |OBS_c|, an unconditional o(c^2) bound for all c, or any other item of the list (OBS_5, the rectangle-free question, the complexity problems). The counting argument, the affine plane coloring and the case r | c are due to Fenner, Gasarch, Glover and Purewal.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-obs-size-bounds/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-obs-size-bounds/ObstructionSetBounds.lean",
+  "references": [
+    "https://doi.org/10.1145/2993749.2993758",
+    "https://www.cs.umd.edu/~gasarch/open/compgrid.pdf",
+    "https://arxiv.org/abs/1005.3750",
+    "https://doi.org/10.1137/080740702",
+    "https://arxiv.org/abs/2611.19635"
+  ],
+  "reduction": {
+    "target": "Section 3, open problem 2 of the column (bounds on |OBS_c|)",
+    "argument": "Upper bound: counting equally colored pairs in columns with the tangent line at t gives m(2tn - t(t+1)c) <= c n(n-1) for every c-coloring of G_{n,m}; with n = (s+1)c, t = s this is m <= c^2 + floor(c(c-1)/s) = M. OBS_c is a symmetric antichain with all sides > c. Elements with n <= m and n <= (s+1)c are determined by n, at most sc of them; those with n > (s+1)c have q^2 < m <= M+1 (affine plane coloring of G_{q^2,q^2}) and are determined by m. Lower bound: t = 1 gives 2rm <= c(c+r)(c+r-1). Conversely list the edges of K_{c+r} by near-1-factors, repeat the list c times, color the t-th edge t + floor(t/lcm(E,c)) mod c with E = C(c+r,2), and cut it into blocks of r; each block is a matching with distinct colors and defines a column. The thresholds floor(c(c+r)(c+r-1)/(2r)) strictly decrease for 1 <= r <= c-1, so each r gives an element of OBS_c."
+  }
+}
