@@ -2,6 +2,7 @@
 from pathlib import Path
 from parity17 import fixed_count
 import os
+import sys
 import shlex
 import subprocess
 import tempfile
@@ -44,6 +45,7 @@ def verify_program(source, directory):
 
 
 def main():
+    subprocess.run([sys.executable, "-B", str(HERE / "extensions" / "reproduce.py")], check=True)
     with tempfile.TemporaryDirectory() as directory:
         for name in ("congruences.cpp", "crosscheck.cpp"):
             counts = verify_program(HERE / name, directory)

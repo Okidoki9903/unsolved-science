@@ -1,4 +1,22 @@
-# Three Dedekind numbers modulo six and the parity of D(17)
+# Congruences for Dedekind numbers from D(10) through D(19)
+
+The [prime-power and duality calculations](extensions/README.md) strengthen three published congruences, refine the D(13) and D(14) rows below and give further results at 16 and 19. They include a table of 1,180 fixed-set counts, code to recompute every row and two independent parity checks at 19.
+
+| n | Residue | Modulus |
+|---:|---:|---:|
+| 10 | 86,416 | 151,200 |
+| 11 | 3,057 | 27,720 |
+| 12 | 252 | 360 |
+| 13 | 10 | 12 |
+| 14 | 2 | 12 |
+| 15 | 1 | 6 |
+| 16 | 0 | 4 |
+| 17 | 1 | 2 |
+| 19 | 1 | 2 |
+
+The default verifier replays the stabilizer arithmetic using the supplied counts. See the linked instructions for the high-memory recount and the separate duality and D(19) programs.
+
+## Base cases for the parity and modulo-three arguments
 
 Let D(n) be the number of monotone Boolean functions of n labeled variables, with both constants included. Then
 
