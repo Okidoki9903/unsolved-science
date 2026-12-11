@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10009",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Problem 2.70 (I. V. Lvov) from The Dniester Notebook: Unsolved Problems in the Theory of Rings and Modules (4th ed., 1993; English translation, 2006), strictly disjoint from PR #3421 (Problem 2.42), PR #4896 (Problem 3.105), and PR #4899 (Problem 3.32). Problem 2.70 asks whether every (right) primitive ring is a subdirect product of subdirectly indecomposable (right) primitive rings. We answer NO for both right primitive and left primitive rings via the skew polynomial ring R = Q(t)[x; sigma] with infinite-order automorphism sigma(t) = 2t: R is both right and left primitive (via the simple faithful module V = Q(t) and Dedekind's lemma), every nonzero two-sided ideal of R equals (x^d) for some d >= 0, R is not subdirectly indecomposable (intersection of (x^d) is 0), and no quotient R/(x^d) for d >= 2 is right or left primitive (having a nonzero nilpotent ideal), forcing x into every kernel of any putative subdirect decomposition. Formalized in standalone Init-only Lean 4 v4.36.0 (Dniester270.lean, 2,897 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-dniester-problem-2-70/Dniester270.lean",
+  "artifact_file": "artifacts/sntnthb-dniester-problem-2-70/README.md",
+  "references": [
+    "https://github.com/sntntHb/dniester-problem-2-70-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Dniester Notebook 4th ed Problem 2.70 I. V. Lvov",
+      "Primitive ring subdirect product subdirectly indecomposable",
+      "Radical theory primitive subdirectly irreducible Dec 2026"
+    ],
+    "claim_delta": "I. V. Lvov (Dniester Notebook, Problem 2.70) asked whether every (right) primitive ring is a subdirect product of subdirectly indecomposable (right) primitive rings; this submission refutes it for both right and left primitive rings via Q(t)[x; sigma] in standalone Init-only Lean 4, strictly disjoint from PRs #3421, #4896, and #4899."
+  },
+  "impact": {
+    "what": "Disproves Problem 2.70 (I. V. Lvov) from The Dniester Notebook: proves that R = Q(t)[x; sigma] (sigma(t) = 2t) is both right and left primitive yet not a subdirect product of subdirectly indecomposable right or left primitive rings, verified in Init-only Lean 4.36.0.",
+    "why_it_matters": "Shows that Birkhoff subdirect decomposition does not preserve primitivity even for left-and-right primitive Ore domains, separating the Jacobson radical from the upper radical of subdirectly indecomposable primitive rings.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problem 2.70 (I. V. Lvov) from The Dniester Notebook negatively for both right and left primitive rings in 2,897 lines of Init-only Lean 4.36.0, strictly disjoint from PRs #3421, #4896, and #4899.",
+    "if_scaled": "If applied to more general Ore extensions and simple-module lattices, this ideal-classification obstruction could characterize which primitive rings admit subdirect representations into subdirectly indecomposable primitive quotients.",
+    "limits": "Refutes the universal statement for all right (and left) primitive rings via an explicit Ore domain counterexample; classifying the subclass of primitive rings that do decompose remains open."
+  },
+  "payload": {
+    "problem_id": "MATH-10009",
+    "paper": "The Dniester Notebook: Unsolved Problems in the Theory of Rings and Modules (4th ed., 1993; English translation, 2006, Problem 2.70, I. V. Lvov)",
+    "resolved_problem": "Problem 2.70 (Negative resolution, both right and left primitive): R = Q(t)[x; sigma] (sigma(t) = 2t) is right and left primitive yet not a subdirect product of subdirectly indecomposable right or left primitive rings (strictly disjoint from PRs #3421, #4896, #4899)",
+    "lean4_formal_verification": {
+      "file": "Dniester270.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Dniester270.dniester_2_70_disproof",
+        "Dniester270.SkewPoly.isRightPrimitive",
+        "Dniester270.SkewPoly.isLeftPrimitive",
+        "Dniester270.SkewPoly.ideal_classification",
+        "Dniester270.SkewPoly.not_subdirectProduct_rightPrimitive",
+        "Dniester270.SkewPoly.not_subdirectProduct_leftPrimitive"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-dniester-problem-2-70/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/dniester-problem-2-70-lean4"
+  }
+}
