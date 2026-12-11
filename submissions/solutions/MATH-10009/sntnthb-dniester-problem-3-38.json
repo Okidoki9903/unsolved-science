@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10009",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Affirmatively resolves Problem 3.38 (A. E. Zalessky) from The Dniester Notebook: Unsolved Problems in the Theory of Rings and Modules (4th ed., 1993; English translation, 2006), strictly disjoint from PR #3421 (Problem 2.42), PR #4896 (Problem 3.105), PR #4899 (Problem 3.32), and PR #4905 (Problem 2.70). Problem 3.38 asks whether an associative algebra A over a field P of characteristic p > 0 graded by a finite Abelian group of order k with commutative zero component A_0 must satisfy the standard identity S_{kp} = 0. We answer YES and prove the strictly stronger theorem for any finite group G of order k >= 1 (not necessarily Abelian) and any associative (not necessarily unital) G-graded P-algebra A with commutative identity component A_e. By multilinearity, for homogeneous inputs each permutation sigma in S_{kp} has a canonically smallest group element h(sigma) visited >= p + 1 times by its prefix-product walk, inducing a unique primitive-return block decomposition whose S_m-orbit (m >= p) preserves the prefix-product multiset, keeps the algebra product constant by commutativity of A_e, and has signed sum divisible by p (either 0 via odd-block transposition involution or +/- m!). Formalized in standalone Init-only Lean 4 v4.36.0 (Dniester338.lean, 2,782 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-dniester-problem-3-38/Dniester338.lean",
+  "artifact_file": "artifacts/sntnthb-dniester-problem-3-38/README.md",
+  "references": [
+    "https://github.com/sntntHb/dniester-problem-3-38-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Dniester Notebook 4th ed Problem 3.38 A. E. Zalessky",
+      "Group-graded algebra characteristic p standard identity kp",
+      "Bahturin Giambruno Riley graded PI degree Dec 2026"
+    ],
+    "claim_delta": "A. E. Zalessky (Dniester Notebook, Problem 3.38) asked whether a finite Abelian group-graded algebra of order k in characteristic p > 0 with commutative A_0 satisfies S_{kp} = 0; this submission proves YES for all finite groups (not just Abelian) in standalone Init-only Lean 4, strictly disjoint from PRs #3421, #4896, #4899, and #4905."
+  },
+  "impact": {
+    "what": "Resolves Dniester Notebook Problem 3.38 (A. E. Zalessky) affirmatively in full generality: any associative algebra over a field of char p > 0 graded by a finite group of order k with commutative A_e satisfies S_{kp} = 0, verified in Init-only Lean 4.36.0.",
+    "why_it_matters": "Gives the sharp single-standard-identity bound S_{kp} = 0 in positive characteristic (contrasting with characteristic 0 where Grassmann algebras satisfy no single standard identity) via an elementary primitive-return orbit-partition argument.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problem 3.38 (A. E. Zalessky) from The Dniester Notebook affirmatively for all finite groups in 2,782 lines of Init-only Lean 4.36.0, strictly disjoint from PRs #3421, #4896, #4899, and #4905.",
+    "if_scaled": "If extended to identity components A_e satisfying a higher standard identity S_d = 0 rather than commutativity (S_2 = 0), this primitive-return orbit-partition method could yield sharp characteristic-p standard-identity degree bounds.",
+    "limits": "Assumes A_e is commutative (S_2 = 0) and char(P) = p > 0; extending the sharp single-standard-identity bound to non-commutative PI identity components A_e remains open."
+  },
+  "payload": {
+    "problem_id": "MATH-10009",
+    "paper": "The Dniester Notebook: Unsolved Problems in the Theory of Rings and Modules (4th ed., 1993; English translation, 2006, Problem 3.38, A. E. Zalessky)",
+    "resolved_problem": "Problem 3.38 (Affirmative resolution, generalized to arbitrary finite groups): any associative algebra over a field of char p > 0 graded by a finite group of order k with commutative A_e satisfies S_{kp} = 0 (strictly disjoint from PRs #3421, #4896, #4899, #4905)",
+    "lean4_formal_verification": {
+      "file": "Dniester338.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Dniester338.dniester_3_38_general",
+        "Dniester338.dniester_3_38"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-dniester-problem-3-38/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/dniester-problem-3-38-lean4"
+  }
+}
