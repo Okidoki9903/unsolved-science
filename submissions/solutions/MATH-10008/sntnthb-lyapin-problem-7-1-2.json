@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10008",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Problem 7.1(2) (E. S. Lyapin) from The Lyapin's Notebook (arXiv:2604.04763, April 2026): 'Characterize the pargoids of matrix units.' Strictly disjoint from PRs #4897 (T37), #4901 (5.3), #4903 (2.9), #4911 (3.2 & 3.3), and #4913 (2.7). We prove four theorems in standalone Init-only Lean 4 v4.36.0 (LyapinMatrixUnits.lean, 1,683 lines, standard axioms only): (1) A pargoid P is weakly representable as matrix units iff it satisfies endpoint separation (M1) on V(P)/~_P, and is a (strong) pargoid of matrix units iff it satisfies (M1) and strong closure (M2), with universal property of the canonical index set I_P = V(P)/~_P; (2) P is isomorphic to the full pargoid M(I) iff (M1), (M2), left/right local units, and connectivity hold; (3) An explicit family of finite pargoids P_n (|P_n| = 2n+4, n >= 3) where every P_n fails (M1) while every drop P_n \\ {y_j} strongly embeds into M(Fin (n+3)); (4) Via self-contained Zorn's Lemma on cofinite filters, Los's Theorem, and an explicit left-finite-cut embedding of the ultraproduct prod_U P_{n+3}, neither strong nor weak pargoids of matrix units are finitely axiomatizable in first-order logic.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-lyapin-problem-7-1-2/LyapinMatrixUnits.lean",
+  "artifact_file": "artifacts/sntnthb-lyapin-problem-7-1-2/README.md",
+  "references": [
+    "https://github.com/sntntHb/lyapin-problem-7-1-matrix-units-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Lyapin notebook Problem 7.1 pargoids of matrix units",
+      "pargoids of matrix units characterization finite axioms",
+      "arXiv:2604.04763 Problem 7.1 matrix units Dec 2026"
+    ],
+    "claim_delta": "Problem 7.1(2) of The Lyapin's Notebook (arXiv:2604.04763) asks to characterize pargoids of matrix units; this submission gives an exact iff characterization via (M1)/(M2), characterizes full M(I), and proves first-order non-finite axiomatizability via P_n and ultraproducts in 1,683 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Lyapin's Notebook Problem 7.1(2): characterizes strong, weak, and full pargoids of matrix units via intrinsic endpoint-equivalence axioms (M1)/(M2) and proves non-finite first-order axiomatizability in 1,683 lines of Init-only Lean 4.36.0.",
+    "why_it_matters": "Gives a polynomial-time intrinsic decision procedure for matrix-unit pargoid embeddability and shows that infinite chain axioms are unavoidable in first-order logic, settling E. S. Lyapin's open problem in partial semigroup theory.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problem 7.1(2) of The Lyapin's Notebook (arXiv:2604.04763) with a self-contained 1,683-line Init-only Lean 4.36.0 formalization including Zorn's Lemma and Los's Theorem, disjoint from prior PRs.",
+    "if_scaled": "If extended to transformation-projection pargoids and idempotent pargoids of other semigroup classes, this endpoint-quotient and ultraproduct framework could help address Parts (1) and (3) of Problem 7.1.",
+    "limits": "Resolves Part (2) of Problem 7.1 (pargoids of matrix units); Parts (1) (pargoids of projections) and (3) (pargoids of idempotents of basic semigroup classes) remain open."
+  },
+  "payload": {
+    "problem_id": "MATH-10008",
+    "paper": "S. Bershadsky, S. Kublanovsky, G. Mashevitzky (eds.), The Lyapin's notebook: a collection of unsolved problems in Semigroup Theory, arXiv:2604.04763 (April 2026), Problem 7.1(2) (E. S. Lyapin)",
+    "resolved_problem": "Problem 7.1(2): Intrinsic characterization of weak, strong, and full pargoids of matrix units plus first-order non-finite axiomatizability (disjoint from PRs #4897, #4901, #4903, #4911, #4913)",
+    "lean4_formal_verification": {
+      "file": "LyapinMatrixUnits.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "LyapinMatrixUnits.weak_matrix_unit_iff_M1",
+        "LyapinMatrixUnits.matrix_unit_iff_M1_M2",
+        "LyapinMatrixUnits.universal_index_set",
+        "LyapinMatrixUnits.full_matrix_unit_iff",
+        "LyapinMatrixUnits.Pn_not_weak_matrix_unit",
+        "LyapinMatrixUnits.Pn_drop_yj_is_matrix_unit",
+        "LyapinMatrixUnits.los_theorem",
+        "LyapinMatrixUnits.exists_nonprincipal_ultrafilter",
+        "LyapinMatrixUnits.ultraproduct_Pn_is_matrix_unit",
+        "LyapinMatrixUnits.matrix_unit_not_finitely_axiomatizable",
+        "LyapinMatrixUnits.weak_matrix_unit_not_finitely_axiomatizable"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-lyapin-problem-7-1-2/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/lyapin-problem-7-1-matrix-units-lean4"
+  }
+}
