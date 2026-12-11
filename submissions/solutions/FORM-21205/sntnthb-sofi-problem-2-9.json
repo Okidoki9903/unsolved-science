@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21205",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Problem 2.9 (p. 1041) from M. A. Sofi, On some open problems involving range of vector measures (Filomat 26:5, 2012, pp. 1037-1044), strictly disjoint from PR #4894 (Problem 2.23). Problem 2.9 asks whether l_p{X} subset R_{vbv}(X) for some p > 2 forces the Banach space X to be Hilbertian. We answer NO via the explicit counterexample p = 4 > 2 and X = l_{4/3}: (1) l_{4/3} is not Hilbertian (exact Rademacher average gap N^{3/2}/N = sqrt(N) -> infty via the parallelogram law); (2) l_4{l_{4/3}} subset R_{vbv}(l_{4/3}), proved from first principles via explicit diagonal factorization x_n(k) = w_k u_n(k) (u_n in B_{l_2}, w in l_4), linear isometric embedding iota : l_{4/3} -> l_infty(B_{l_4}), constructive Grothendieck-Rademacher ternary tree representation on Cantor space via Khintchine's 4th moment bound and Walsh Parseval (total tree weight 16/7), and even/odd Cantor-space threshold indicator integration yielding an explicit countably additive bounded-variation vector measure mu with total variation <= (2048/7)||w||_4 and mu(E_n) = iota(x_n). Formalized in standalone Init-only Lean 4 v4.36.0 (Problem2_9.lean, 15,943 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-sofi-problem-2-9/Problem2_9.lean",
+  "artifact_file": "artifacts/sntnthb-sofi-problem-2-9/README.md",
+  "references": [
+    "https://github.com/sntntHb/sofi-problem-2-9-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Sofi Filomat 2012 Problem 2.9 R_vbv Hilbertian",
+      "Range of vector measures bounded variation l_p Hilbertian",
+      "Vector measure range l_4/3 Grothendieck literature Dec 2026"
+    ],
+    "claim_delta": "M. A. Sofi (Filomat 26:5, 2012, Problem 2.9, p. 1041) asked whether l_p{X} subset R_{vbv}(X) for some p > 2 implies X is Hilbertian; this submission refutes it via p = 4 and X = l_{4/3} with an explicit bounded-variation vector measure in 15,943 lines of Init-only Lean 4, strictly disjoint from PR #4894."
+  },
+  "impact": {
+    "what": "Disproves Problem 2.9 of M. A. Sofi (Filomat 26:5, 2012): proves X = l_{4/3} is non-Hilbertian yet satisfies l_4{l_{4/3}} subset R_{vbv}(l_{4/3}) via an explicit bounded-variation vector measure, verified in 15,943 lines of Init-only Lean 4.36.0.",
+    "why_it_matters": "Shows that bounded-variation vector measure range inclusions l_p{X} subset R_{vbv}(X) for p > 2 do not characterize Hilbertian Banach spaces, separating strong p-summability from c_0(X) / l_infty-type Hilbertian characterizations.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problem 2.9 of M. A. Sofi (Filomat 2012) negatively with a first-principles 15,943-line Init-only Lean 4.36.0 formalization, strictly disjoint from PR #4894.",
+    "if_scaled": "If generalized to l_q (1 <= q < 2) with exponent p = 2q/(2-q), this diagonal factorization and Grothendieck-Rademacher tree method could delineate the exact sharp threshold of p separating Hilbertian from non-Hilbertian spaces.",
+    "limits": "Refutes Problem 2.9 at p = 4 with X = l_{4/3}; determining the exact set of pairs (p, X) for which l_p{X} subset R_{vbv}(X) holds remains open."
+  },
+  "payload": {
+    "problem_id": "FORM-21205",
+    "paper": "M. A. Sofi, On some open problems involving range of vector measures, Filomat 26:5 (2012), pp. 1037-1044 (Problem 2.9, p. 1041)",
+    "resolved_problem": "Problem 2.9 (Negative resolution): X = l_{4/3} is non-Hilbertian yet satisfies l_4{l_{4/3}} subset R_{vbv}(l_{4/3}) for p = 4 > 2 (strictly disjoint from PR #4894)",
+    "lean4_formal_verification": {
+      "file": "Problem2_9.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "SofiProblem29.problem_2_9_disproved",
+        "SofiProblem29.not_hilbertian_L43",
+        "SofiProblem29.L43_in_Rvbv"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-sofi-problem-2-9/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/sofi-problem-2-9-lean4"
+  }
+}
