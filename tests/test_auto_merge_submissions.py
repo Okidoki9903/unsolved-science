@@ -727,6 +727,175 @@ class RateLimitGuardTests(unittest.TestCase):
         self.assertFalse(am.GitHubClient._is_rate_limit_response(403, "Resource not accessible by integration"))
         self.assertFalse(am.GitHubClient._is_rate_limit_response(502, "rate limit mentioned in a 502 is ignored"))
 
+    def test_search_rate_limit_headers_do_not_overwrite_core_budget(self) -> None:
+        class _Resp:
+            def __init__(self, headers: dict[str, str]) -> None:
+                self.headers = headers
+
+        client = am.GitHubClient("token", "Okidoki9903/unsolved-science")
+        client._record_rate_limit(_Resp({
+            "X-RateLimit-Remaining": "950",
+            "X-RateLimit-Reset": "1730003600",
+            "X-RateLimit-Resource": "core",
+        }))
+        self.assertEqual(client.rate_remaining, 950)
+        # GitHub's /search/issues has a 30/min bucket (X-RateLimit-Remaining <= 29).
+        # It must never overwrite the core budget and trip RATE_LIMIT_STOP_REMAINING=100.
+        client._record_rate_limit(_Resp({
+            "X-RateLimit-Limit": "30",
+            "X-RateLimit-Remaining": "29",
+            "X-RateLimit-Reset": "1730000060",
+            "X-RateLimit-Resource": "search",
+        }))
+        self.assertEqual(client.rate_remaining, 950)
+        self.assertEqual(client.rate_reset, 1730003600)
+        client.ensure_rate_limit_budget()
+
+    def test_eligible_pr_merges_over_http_client_despite_search_30_per_min_header(self) -> None:
+        import base64
+        import io
+        import json
+        import urllib.error
+        from unittest.mock import patch
+
+        sub_json = json.dumps({
+            "problem_id": "MATH-10170",
+            "contribution_type": "solution",
+            "github_handle": "alice",
+            "summary": "verified solution",
+        })
+        blob_b64 = base64.b64encode(sub_json.encode("utf-8")).decode("ascii")
+
+        class _FakeHTTPResp:
+            def __init__(self, body: object, headers: dict[str, str]) -> None:
+                self._raw = json.dumps(body).encode("utf-8")
+                self.headers = headers
+
+            def read(self) -> bytes:
+                return self._raw
+
+            def __enter__(self) -> "_FakeHTTPResp":
+                return self
+
+            def __exit__(self, *args: object) -> None:
+                return None
+
+        core_headers = {
+            "X-RateLimit-Limit": "1000",
+            "X-RateLimit-Remaining": "940",
+            "X-RateLimit-Reset": "1730003600",
+            "X-RateLimit-Resource": "core",
+        }
+        search_headers = {
+            "X-RateLimit-Limit": "30",
+            "X-RateLimit-Remaining": "29",
+            "X-RateLimit-Reset": "1730000060",
+            "X-RateLimit-Resource": "search",
+        }
+
+        def fake_urlopen(req, timeout=45):
+            url = req.full_url
+            if url.endswith("/graphql"):
+                # Force fallback to REST /search/issues so the 30/min search header path is exercised too.
+                raise urllib.error.HTTPError(url, 502, "Bad Gateway", {}, io.BytesIO(b"bad gateway"))
+            if "/search/issues?" in url:
+                return _FakeHTTPResp({"total_count": 0}, search_headers)
+            if url.endswith("/pulls/42/files?per_page=100"):
+                return _FakeHTTPResp(
+                    [{"filename": "submissions/solutions/MATH-10170/alice-sol.json", "status": "added", "sha": "b1"}],
+                    core_headers,
+                )
+            if url.endswith("/git/blobs/b1"):
+                return _FakeHTTPResp({"size": len(sub_json), "encoding": "base64", "content": blob_b64}, core_headers)
+            if "/contents/submissions/solutions/MATH-10170" in url:
+                raise urllib.error.HTTPError(url, 404, "Not Found", core_headers, io.BytesIO(b'{"message":"Not Found"}'))
+            if url.endswith("/pulls/42") and req.get_method() == "GET":
+                return _FakeHTTPResp(_pr(number=42, head={"sha": "deadbeef"}), core_headers)
+            if url.endswith("/pulls/42/merge") and req.get_method() == "PUT":
+                return _FakeHTTPResp({"merged": True, "sha": "deadbeef"}, core_headers)
+            if "/issues/42/comments" in url:
+                return _FakeHTTPResp([], core_headers) if req.get_method() == "GET" else _FakeHTTPResp({"id": 1}, core_headers)
+            raise AssertionError(f"unexpected URL: {req.get_method()} {url}")
+
+        client = am.GitHubClient("token", "Okidoki9903/unsolved-science")
+        listed = _list_pr(42, "deadbeef")
+        with patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            res = am.process_pr(
+                client,
+                listed,
+                dry_run=False,
+                check_runs=_green_checks(),
+                max_per_author_day=200,
+                today_utc_iso="2026-12-01T00:00:00Z",
+            )
+        self.assertTrue(res.merged, res.reason)
+        self.assertEqual(client.rate_remaining, 940)
+
+    def test_count_author_merges_uses_graphql_before_rest_search(self) -> None:
+        import json
+        from unittest.mock import patch
+
+        class _FakeHTTPResp:
+            def __init__(self, body: object, headers: dict[str, str]) -> None:
+                self._raw = json.dumps(body).encode("utf-8")
+                self.headers = headers
+
+            def read(self) -> bytes:
+                return self._raw
+
+            def __enter__(self) -> "_FakeHTTPResp":
+                return self
+
+            def __exit__(self, *args: object) -> None:
+                return None
+
+        seen_urls: list[str] = []
+
+        def fake_urlopen(req, timeout=45):
+            seen_urls.append(req.full_url)
+            self.assertTrue(req.full_url.endswith("/graphql"))
+            return _FakeHTTPResp(
+                {"data": {"search": {"issueCount": 3}}},
+                {"X-RateLimit-Resource": "graphql", "X-RateLimit-Remaining": "4999"},
+            )
+
+        client = am.GitHubClient("token", "Okidoki9903/unsolved-science")
+        with patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            count = client.count_author_merges_since("alice", "2026-12-01T00:00:00Z")
+        self.assertEqual(count, 3)
+        self.assertEqual(len(seen_urls), 1)
+        self.assertIsNone(client.rate_remaining)
+
+    def test_non_core_403_rate_limit_reports_exhausted_resource_remaining(self) -> None:
+        import io
+        import urllib.error
+        from unittest.mock import patch
+
+        search_403_headers = {
+            "X-RateLimit-Limit": "30",
+            "X-RateLimit-Remaining": "0",
+            "X-RateLimit-Reset": "1730000099",
+            "X-RateLimit-Resource": "search",
+        }
+
+        def fake_urlopen(req, timeout=45):
+            raise urllib.error.HTTPError(
+                req.full_url,
+                403,
+                "Forbidden",
+                search_403_headers,
+                io.BytesIO(b'{"message": "API rate limit exceeded"}'),
+            )
+
+        client = am.GitHubClient("token", "Okidoki9903/unsolved-science")
+        client.rate_remaining = 900
+        with patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            with self.assertRaises(am.RateLimitBudgetExhausted) as ctx:
+                client._request("GET", "/search/issues?q=test&per_page=1")
+        self.assertEqual(ctx.exception.remaining, 0)
+        self.assertEqual(ctx.exception.reset, 1730000099)
+        self.assertEqual(client.rate_remaining, 900)
+
 
 class AttributionRateLimitAndClaimGuardTests(unittest.TestCase):
     def test_mismatched_github_handle_is_rejected_ap3(self) -> None:

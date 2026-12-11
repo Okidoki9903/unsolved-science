@@ -695,8 +695,8 @@ def squash_title(pr: dict[str, Any]) -> str:
 # GitHub REST client
 # ---------------------------------------------------------------------------
 
-def _header_int(headers: Any, name: str) -> int | None:
-    """Read an integer HTTP header, case-insensitively. Missing/invalid -> None."""
+def _header_str(headers: Any, name: str) -> str | None:
+    """Read a string HTTP header, case-insensitively. Missing/empty -> None."""
     if headers is None:
         return None
     raw = None
@@ -707,6 +707,14 @@ def _header_int(headers: Any, name: str) -> int | None:
         lowered = {str(key).lower(): value for key, value in headers.items()}
         raw = lowered.get(name.lower())
     if raw is None or raw == "":
+        return None
+    return str(raw).strip() or None
+
+
+def _header_int(headers: Any, name: str) -> int | None:
+    """Read an integer HTTP header, case-insensitively. Missing/invalid -> None."""
+    raw = _header_str(headers, name)
+    if raw is None:
         return None
     try:
         return int(raw)
@@ -768,7 +776,11 @@ class GitHubClient:
         self.min_remaining = RATE_LIMIT_STOP_REMAINING
 
     def _record_rate_limit(self, resp_or_err: Any) -> None:
-        remaining, reset = parse_rate_limit_headers(getattr(resp_or_err, "headers", None))
+        headers = getattr(resp_or_err, "headers", None)
+        resource = _header_str(headers, "X-RateLimit-Resource")
+        if resource is not None and resource.lower() != "core":
+            return
+        remaining, reset = parse_rate_limit_headers(headers)
         if remaining is not None:
             self.rate_remaining = remaining
         if reset is not None:
@@ -821,10 +833,13 @@ class GitHubClient:
                     return json.loads(raw.decode("utf-8"))
             except urllib.error.HTTPError as exc:
                 payload = exc.read().decode("utf-8", errors="replace")
+                exc.close()
                 self._record_rate_limit(exc)
                 if self._is_rate_limit_response(exc.code, payload):
-                    remaining = self.rate_remaining if self.rate_remaining is not None else 0
-                    raise RateLimitBudgetExhausted(remaining, self.rate_reset) from exc
+                    err_rem, err_reset = parse_rate_limit_headers(getattr(exc, "headers", None))
+                    remaining = err_rem if err_rem is not None else (self.rate_remaining if self.rate_remaining is not None else 0)
+                    reset = err_reset if err_reset is not None else self.rate_reset
+                    raise RateLimitBudgetExhausted(remaining, reset) from exc
                 if exc.code in {502, 503, 504}:
                     last_error = GitHubError(exc.code, exc.reason, payload)
                     time.sleep(RETRY_SLEEP_SECONDS * (attempt + 1))
@@ -871,10 +886,13 @@ class GitHubClient:
                     url = _next_link(link)
             except urllib.error.HTTPError as exc:
                 payload = exc.read().decode("utf-8", errors="replace")
+                exc.close()
                 self._record_rate_limit(exc)
                 if self._is_rate_limit_response(exc.code, payload):
-                    remaining = self.rate_remaining if self.rate_remaining is not None else 0
-                    raise RateLimitBudgetExhausted(remaining, self.rate_reset) from exc
+                    err_rem, err_reset = parse_rate_limit_headers(getattr(exc, "headers", None))
+                    remaining = err_rem if err_rem is not None else (self.rate_remaining if self.rate_remaining is not None else 0)
+                    reset = err_reset if err_reset is not None else self.rate_reset
+                    raise RateLimitBudgetExhausted(remaining, reset) from exc
                 raise GitHubError(exc.code, exc.reason, payload) from exc
         return items
 
@@ -900,6 +918,7 @@ class GitHubClient:
                 raw = json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             payload = exc.read().decode("utf-8", errors="replace")
+            exc.close()
             if self._is_rate_limit_response(exc.code, payload):
                 raise RateLimitBudgetExhausted(0, None) from exc
             raise GitHubError(exc.code, exc.reason, payload) from exc
@@ -984,12 +1003,17 @@ class GitHubClient:
 
     def count_author_merges_since(self, author_login: str, since_iso: str) -> int:
         """Count PRs by `author_login` merged on or after `since_iso` (ISO-8601 UTC)."""
-        q = urllib.parse.quote(
-            f"repo:{self.repo} is:pr is:merged author:{author_login} merged:>={since_iso}",
-            safe="",
-        )
-        data = self._request("GET", f"/search/issues?q={q}&per_page=1") or {}
-        return int(data.get("total_count") or 0)
+        query_str = f"repo:{self.repo} is:pr is:merged author:{author_login} merged:>={since_iso}"
+        try:
+            data = self.graphql(
+                "query($q: String!) { search(type: ISSUE, query: $q, first: 1) { issueCount } }",
+                {"q": query_str},
+            )
+            return int(((data.get("search") or {}).get("issueCount")) or 0)
+        except GitHubError:
+            q = urllib.parse.quote(query_str, safe="")
+            data = self._request("GET", f"/search/issues?q={q}&per_page=1") or {}
+            return int(data.get("total_count") or 0)
 
     def get_blob(self, blob_sha: str) -> str:
         data = self._request("GET", f"/repos/{self.repo}/git/blobs/{blob_sha}")
