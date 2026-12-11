@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10008",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Problem 2.7 (E. S. Lyapin) from The Lyapin's Notebook (arXiv:2604.04763, April 2026, Section 2; continuation of The Sverdlovsk Notebook), strictly disjoint from PR #4897 (Sverdlovsk T37), PR #4901 (Lyapin 5.3), PR #4903 (Lyapin 2.9), and PR #4911 (Lyapin 3.2 & 3.3). Problem 2.7 asks under what conditions a system P of identical inequalities in ordered semigroups is equivalent to a system of identities. We prove: (1) Bloom completeness for ordered semigroups (P |= s <= t iff s ->_P^* t); (2) an exact 6-way characterization (EquivToIdentities P <-> EquivToCollapse P <-> ClosedUnderDual P <-> RewriteCycle P <-> DeriveSymmetric P <-> FreeOrderDiscrete P); (3) exact top-zero and bottom-zero word reductions showing EquivToIdentities(E u E^op u {s <= w_0}) <-> EntailsEq E s w_0 (implying Sigma^0_1-completeness / algorithmic undecidability for finite systems P via Murskii/Melnichuk/Sapir); and (4) sharp structural theorems including collective collapse {x <= x^{m+1}, x^{n+1} <= x} === {x = x^{1+gcd(m,n)}} and the balanced normal-form obstruction x^2 y <= x y^2. Formalized in standalone Init-only Lean 4 v4.36.0 (LyapinProblem2_7.lean, 1,298 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-lyapin-problem-2-7/LyapinProblem2_7.lean",
+  "artifact_file": "artifacts/sntnthb-lyapin-problem-2-7/README.md",
+  "references": [
+    "https://github.com/sntntHb/lyapin-problem-2-7-lean4",
+    "https://arxiv.org/abs/2604.04763"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Lyapin's Notebook arXiv:2604.04763 Section 2 Problem 2.7",
+      "Identical inequalities equivalent to identities Makaridina",
+      "Ordered semigroup varieties identical inequalities Dec 2026"
+    ],
+    "claim_delta": "E. S. Lyapin (Lyapin's Notebook, arXiv:2604.04763, Problem 2.7) asked under what conditions a system of identical inequalities is equivalent to a system of identities (previously solved only for a single inequality by Makaridina 1981); this submission proves the exact 6-way characterization, zero-word undecidability reduction, and collective collapse theorems in Init-only Lean 4, strictly disjoint from PRs #4897, #4901, #4903, and #4911."
+  },
+  "impact": {
+    "what": "Resolves Problem 2.7 (E. S. Lyapin) from The Lyapin's Notebook (arXiv:2604.04763): proves an exact 6-way characterization of systems of identical inequalities equivalent to identities, plus exact zero-word reduction and collective collapse, in Init-only Lean 4.36.0.",
+    "why_it_matters": "Gives both the complete semantic/syntactic characterization for arbitrary systems and the exact algorithmic barrier (Sigma^0_1-completeness) explaining why no decidable syntactic criterion like Makaridina's single-inequality theorem exists for general finite systems.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problem 2.7 of E. S. Lyapin (Lyapin's Notebook 2026) with a 6-way iff characterization and zero-word reduction in 1,298 lines of Init-only Lean 4.36.0, strictly disjoint from PRs #4897, #4901, #4903, and #4911.",
+    "if_scaled": "If applied to restricted classes of systems with decidable word problem (such as commutative or periodic systems), the rewrite-cycle characterization could yield explicit decision procedures for equational collapse.",
+    "limits": "Characterizes equivalence to identities for arbitrary systems of identical inequalities and reduces the general finite decision problem to equality-to-zero; classifying decidable subclasses of finite systems remains open."
+  },
+  "payload": {
+    "problem_id": "MATH-10008",
+    "paper": "The Lyapin's Notebook: a collection of unsolved problems in Semigroup Theory (arXiv:2604.04763, April 2026, Problem 2.7, E. S. Lyapin)",
+    "resolved_problem": "Problem 2.7 (Complete characterization & algorithmic reduction): 6-way iff characterization + Bloom completeness + exact top/bottom-zero reduction + collective collapse (strictly disjoint from PRs #4897, #4901, #4903, #4911)",
+    "lean4_formal_verification": {
+      "file": "LyapinProblem2_7.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "LyapinProblem2_7.bloom_completeness",
+        "LyapinProblem2_7.problem_2_7_characterization",
+        "LyapinProblem2_7.zero_word_reduction_top",
+        "LyapinProblem2_7.zero_word_reduction_bot",
+        "LyapinProblem2_7.collective_collapse_gcd",
+        "LyapinProblem2_7.balanced_asymmetric_not_equiv"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-lyapin-problem-2-7/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/lyapin-problem-2-7-lean4"
+  }
+}
