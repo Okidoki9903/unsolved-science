@@ -1,282 +1,247 @@
-"""Exact GF(2) residual obstruction. Run with Python 3.10+ and NumPy 2."""
-from itertools import combinations
+"""Exact rank of the binary residual of PR 555. See binary.md for the proof."""
+from collections import Counter
+from itertools import combinations, combinations_with_replacement, product
 import json
 
 import numpy as np
 
 from component import PRIOR
+from distance import check as check_distance, rank, require, sums
 
 
-def require(test):
-    if not test:
-        raise AssertionError("Unexpected certificate result")
-
-
-def insert(pivots, x):
-    while x:
-        i = x.bit_length() - 1
-        if not pivots[i]:
-            pivots[i] = x
-            return 1
-        x ^= pivots[i]
-    return 0
-
-
-def rank(rows):
-    pivots = [0] * 8
-    return sum(insert(pivots, int(x)) for x in rows)
-
-
-def inverse(rows):
-    n = len(rows)
-    a = [x | (1 << (j + n)) for j, x in enumerate(rows)]
-    for i in range(n):
-        j = next(j for j in range(i, n) if a[j] >> i & 1)
-        a[i], a[j] = a[j], a[i]
-        for j in range(n):
-            if j != i and a[j] >> i & 1:
-                a[j] ^= a[i]
-    return [v >> n for v in a]
+def read_target():
+    data = json.loads((PRIOR / "residual_8x8x8.json").read_text(encoding="utf-8"))
+    terms = json.loads((PRIOR / "integer17.json").read_text(encoding="utf-8"))
+    require(len(terms) == 17)
+    entries = Counter()
+    for i, j, k, w in data["core_entries"]:
+        entries[i, j, k] += w
+    require(all(len(t) == 3 and all(len(v) == 8 and all(type(a) is int for a in v)
+                                    for v in t) for t in terms))
+    unit = [[0]*8 for _ in range(8)]
+    for i, j, k in product(range(8), repeat=3):
+        w = sum(a[i]*b[j]*c[k] for a, b, c in terms)
+        require(entries[i, j, k] == w)
+        unit[i][j] ^= (w % 2) << k
+    return [list(m) for m in zip(*(sums(col) for col in zip(*unit)))]
 
 
 def transpose(rows):
-    return [sum(((x >> j) & 1) << i for i, x in enumerate(rows))
-            for j in range(len(rows))]
+    return [sum(((v >> i) & 1) << j for j, v in enumerate(rows)) for i in range(8)]
 
 
-def table(columns):
-    """All XOR sums in increasing order of the subset bit mask."""
-    a = np.zeros(1, dtype=columns.dtype)
-    for v in columns:
-        a = np.concatenate((a, a ^ v))
-    return a
+# A acts on contraction variables, B and C on the two output vectors.
+# The last bit specifies whether to exchange those two vectors first.
+generators = [
+    ([80,83,57,24,16,92,17,255], [212,132,4,142,30,255,29,6], [75,69,4,66,228,99,77,58], 0),
+    ([1,2,37,42,19,32,64,128], [1,2,6,8,57,32,66,130], [81,103,4,8,64,32,16,208], 0),
+    ([1,161,17,108,5,81,36,82], [128,31,1,248,140,93,134,14], [4,145,208,193,134,253,179,1], 1),
+]
 
 
-def tensor():
-    entries = json.loads((PRIOR / "residual_8x8x8.json").read_text(encoding="utf-8"))["core_entries"]
-    F = np.zeros((8, 8, 8), dtype=np.int32)
-    for a, b, c, w in entries:
-        F[a, b, c] = w % 2
-    # Invertible changes on the second and third contraction variables.
-    for axis, basis in [(1, [14, 94, 12, 24, 126, 4, 65, 128]),
-                        (2, [37, 39, 70, 62, 5, 86, 36, 255])]:
-        require(rank(basis) == 8)
-        F = np.moveaxis(np.tensordot(bits[basis], F, axes=(1, axis)), 0, axis) % 2
-    return F
+def actions(S):
+    for a, b, c, swap in generators:
+        require(rank(a) == rank(b) == rank(c) == 8)
+        A, B, C = map(sums, (a, b, c))
+        for x in range(256):
+            m = transpose(S[x]) if swap else S[x]
+            image = transpose([B[v] for v in transpose([C[z] for z in m])])
+            require(image == S[A[x]])
+        yield A, B, C, swap
 
 
-def slices(F, axis):
-    f = np.transpose(F, (axis, (axis+1) % 3, (axis+2) % 3))
-    return ((np.tensordot(bits, f, axes=1) % 2) @ (1 << np.arange(8))).tolist()
+def factorizations(m):
+    # Four independent columns in col(m) determine the four partner rows.
+    columns = transpose(m)
+    space = sorted(set(sums(columns)) - {0})
+    require(len(space) == 15)
+    for b in combinations(space, 4):
+        if rank(b) < 4:
+            continue
+        span = sums(b)
+        c = transpose([span.index(v) for v in columns])[:4]
+        require(rank(c) == 4)
+        yield tuple(zip(b, c))
 
 
-def extend(spaces):
-    """Add a new least representative above every point of the old space."""
-    parts = []
-    for i in range(0, len(spaces), 256):
-        s = spaces[i:i+256]
-        y = np.arange(1, 256, dtype=np.uint8)
-        keep = y > s.max(axis=1)[:, None]
-        for col in s.T:
-            keep &= (y ^ col[:, None]) > y
-        j, k = np.where(keep)
-        t = y[k, None]
-        parts.append(np.hstack((s[j], t, s[j] ^ t)))
-    return np.vstack(parts)
+def representatives(S, R):
+    G = list(actions(S))
+    todo = {(x, pairs) for x in range(1, 256) if R[x] == 4
+            for pairs in factorizations(S[x])}
+    require(len(todo) == 81*840)
+    for start in sorted(todo):
+        if start not in todo:
+            continue
+        todo.remove(start)
+        queue = [start]
+        for x, pairs in queue:
+            for A, B, C, swap in G:
+                t = tuple(sorted((B[p[swap]], C[p[1-swap]]) for p in pairs))
+                key = (A[x], t)
+                if key in todo:
+                    todo.remove(key)
+                    queue.append(key)
+        yield start
+    require(not todo)
 
 
-def quad_basis(planes):
-    """Use the first independent point evaluations as coordinates for q."""
-    pivots = [0] * 36
-    rows = [Q[x] for g in planes for x in g if insert(pivots, Q[x])]
-    free = 36 - len(rows)
-    rows.extend(1 << j for j in range(36) if insert(pivots, 1 << j))
-    require(len(rows) == 36)
-    return np.array(transpose(inverse(rows)), dtype=np.uint64), free
+# Each pair of four-spaces spans the quotient by x. At x=3 the first
+# space already rules out every candidate.
+tests = {
+    1: ([6,26,106,136], [30,46,72,134]),
+    3: ([12,33,81,145], [1,4,16,64]),
+    4: ([9,35,81,144], [27,35,73,138]),
+    32: ([6,11,81,147], [1,6,8,128]),
+}
+
+dot = np.array([[(i & j).bit_count() % 2 for j in range(128)]
+                for i in range(128)], dtype=np.int16)
 
 
-def lower(A, lam):
-    q = np.bitwise_count(A[:, None] & qrows) % 2
-    return (R + (M[:, lam] + 2*q - R) % 4).astype(np.uint8)
+def possible(ranks):
+    """Necessary conditions for each rank profile to fit twelve terms."""
+    d = ranks.shape[1]
+    H = dot[:d, :d]
+    q = d//4
+    totals = ranks.sum(axis=1)
+    rows = np.flatnonzero(totals <= 24*q)
+    good = np.zeros(len(ranks), bool)
+    for start in range(0, len(rows), 500):
+        block = rows[start:start+500]
+        # For every parity form count the disagreements with rank parity.
+        extra = (ranks[block] % 2) @ (1-2*H) + H.sum(axis=0)
+        i, a = np.where(totals[block, None] + extra <= 24*q)
+        keep = block[i]
+        L = ranks[keep] + ((ranks[keep] ^ H[a]) & 1)
+        cap = 12 - (L @ (1-H[:, 1:]) + q-1)//q
+        ok = (cap.min(axis=1) >= 0) & (cap.sum(axis=1) >= 12)
+        ok &= (cap @ H[1:] >= L).all(axis=1)
+        good[keep[ok]] = True
+    return good
 
 
-def exclude_odd(G, spaces):
-    n = 0
-    for lam in range(1, 256):
-        hit = M[G, lam].any(axis=1)
-        v, free = quad_basis(G[hit])
-        A = table(v[36-free:])
-        n += len(A)
-        L = lower(A, lam)
-        for s in spaces[:280].reshape(-1, 20, 15):
-            L = L[(L[:, s].sum(axis=2) <= 120).all(axis=1)]
-            if not len(L):
-                break
-        require(not len(L))
-    print("Nonzero parity vectors excluded", 255, "quadratics checked", n)
+def linear_maps(columns):
+    """Rows of columns specify generator images as four-bit masks."""
+    out = np.zeros((len(columns), 1 << columns.shape[1]), np.int16)
+    for i, col in enumerate(columns.T):
+        n = 1 << i
+        out[:, n:2*n] = out[:, :n] ^ col[:, None]
+    return out
 
 
-def evaluate(v, A):
-    """Evaluate a binary linear map on 36-bit indices in three table lookups."""
-    return (table(v[:12])[A & 4095] ^ table(v[12:24])[(A >> 12) & 4095]
-            ^ table(v[24:])[A >> 24])
+nums = np.arange(65536)
+local = linear_maps((nums[:, None] >> (4*np.arange(4))) & 15)
 
 
-def even_candidates(G, spaces):
-    # Only the order of enumeration depends on this permutation.
-    g = G[[0, 1, 8, 14, 2, 3, 9, 13, 4, 5, 10, 15, 6, 7, 11, 12]]
-    v, free = quad_basis(g)
-    A = np.zeros(1, dtype=np.uint64)
-    used = 0
-    for points in g:
-        masks = np.bitwise_count(v[:, None] & qrows[points]) % 2
-        codes = (masks @ (1 << np.arange(7))).astype(np.uint8)
-        end = max(used, int(np.flatnonzero(codes)[-1]) + 1)
-        extra = np.arange(1 << (end - used), dtype=np.uint64) << used
-        A = (A[:, None] ^ extra).ravel()
-        used = end
-        A = A[np.bitwise_count(evaluate(codes, A)) <= 2]
-    require(used + free == 36)
-    print("Even restrictions", len(A), "quadratics", len(A) << free)
-    # For each of the 280 heaviest spaces, apply the 120 bound by popcount.
-    # Each possible mismatch from the least even rank bound costs two.
-    maps = []
-    for s in spaces[:280]:
-        bits15 = (1 << np.arange(15)).astype(np.uint16)
-        u = (((qrows[s, None] >> np.arange(36, dtype=np.uint64)) & 1).T @ bits15)
-        offset = ((R0[s] // 2) % 2) @ bits15
-        require(R0[s].sum() == 108)
-        maps.append((u.astype(np.uint16), int(offset)))
-    out = []
-    for j in range(1 << free):
-        a = evaluate(v, A ^ (j << used))
-        for u, offset in maps:
-            a = a[np.bitwise_count(evaluate(u, a) ^ offset) <= 6]
-        out.append(a)
-    return np.concatenate(out)
+def four_spaces():
+    # Extend by the unique smallest element of the new coset.
+    spaces = [[0]]
+    for _ in range(4):
+        spaces = [s + [u ^ y for u in s] for s in spaces
+                  for y in range(max(s)+1, 128) if all((u ^ y) > y for u in s[1:])]
+    require(len(spaces) == 11811)
+    return np.array(spaces, dtype=np.int16)
 
 
-def saturated(L, spaces, bound):
-    """Return valid rows, permitted column masks and points forced to w=L."""
-    valid = np.ones(len(L), dtype=bool)
-    allowed = np.ones_like(L, dtype=bool)
-    tight = np.zeros_like(allowed)
-    batch = 16 if len(L) > 1000 else 128
-    for i in range(0, len(spaces), batch):
-        s = spaces[i:i+batch]
-        z = L[:, s].sum(axis=2, dtype=np.uint16)
-        valid &= z.max(axis=1) <= bound
-        p, k = np.where(z == bound)
-        if len(k):
-            tight[p[:, None], s[k]] = True
-            misses = ~M[s].any(axis=1)
-            j, a = np.where(misses[k])
-            allowed[p[j], a] = False
-    return valid, allowed, tight
+def profiles(S, x, pairs, spaces):
+    A, B = tests[x]
+    basis = [x] + A
+    for t in B:
+        if rank(basis + [t]) > len(basis):
+            basis.append(t)
+    require(len(basis) == 8 and rank(basis) == 8 and rank([x]+B) == 5)
+    index = sums(basis)
+    D = list(zip(*(sums([c if b >> j & 1 else 0 for b, c in pairs]) for j in range(8))))
+    require(list(D[15]) == S[x])
+    W = np.array([[rank([a ^ b for a, b in zip(S[y], m)]) for m in D]
+                  for y in index[::2]], dtype=np.int16)
+
+    def restrict(ids):
+        # Low bit one adds the whole slice at x, toggling all four products.
+        R = W[ids >> 1, local ^ ((ids & 1)*15)]
+        return local[possible(R)]
+
+    left = restrict(np.arange(0, 32, 2))
+    if len(left) == 0:
+        return
+    ids = np.array([index.index(v) for v in sums(B)])
+    right = restrict(ids)
+    # The images on the two spaces must agree on the overlap modulo x.
+    j, = np.flatnonzero((ids >> 1) < 16)[1:]
+    r, s = np.where((left[:, ids[j] >> 1] ^ ((ids[j] & 1)*15))[:, None] == right[:, j])
+    if len(r) == 0:
+        return
+    V = np.column_stack([left[r][:, [1,2,4,8]],
+                         right[s][:, [1 << B.index(v) for v in basis[5:]]]])
+    masks = linear_maps(V)
+    require(np.array_equal(masks[:, ids >> 1] ^ ((ids & 1)*15), right[s]))
+    ranks = W[np.arange(128), masks]
+    ranks = ranks[ranks.sum(axis=1) <= 768]
+    # Try high average rank spaces first. The ordering has no proof role.
+    order = np.argsort(-W.sum(axis=1)[spaces].sum(axis=1), kind="stable")
+    for h in order[:32]:
+        if not len(ranks):
+            return
+        ranks = ranks[possible(ranks[:, spaces[h]])]
+    yield from ranks[possible(ranks)]
+
+def complete(r, spaces):
+    U = spaces[r[spaces].sum(axis=1).argmax()]
+    basis = U[[1, 2, 4, 8]].tolist()
+    while len(basis) < 7:
+        span = sums(basis)
+        y = max((v for v in range(128) if v not in span),
+                key=lambda v: sum(int(r[v ^ t]) for t in span))
+        basis.append(y)
+    require(rank(basis) == 7)
+    R = r[sums(basis)].astype(int)
+    total = int(R[:16].sum())
+    require(total > 88)
+    if total > 96:
+        return (0,)*4
+
+    # The four-space needs all twelve forms. Recover their multiplicities.
+    C = []
+    H = dot[:16, 1:16]
+    for p in combinations_with_replacement(range(1, 16), 96-total):
+        w = R[:16] + np.bincount(np.array(p, dtype=int), minlength=16)
+        m = 48 - w @ (1-H)
+        if (m >= 0).all() and (m % 4 == 0).all():
+            cols = np.repeat(np.arange(1, 16), m//4)
+            require(len(cols) == 12 and np.array_equal(dot[:16, cols].sum(axis=1), w))
+            C.append(cols)
+    counts = [len(C)]
+
+    # One more variable assigns one new bit to each of twelve forms.
+    bits = (np.arange(4096)[:, None] >> np.arange(12)) & 1
+    for d in (16, 32, 64):
+        new = set()
+        for cols in C:
+            weights = dot[:d, cols] @ (1-2*bits).T + bits.sum(axis=1)
+            ok = (weights >= R[d:2*d, None]).all(axis=0)
+            for b in bits[ok]:
+                new.add(tuple(sorted(cols + d*b)))
+        C = [np.array(t) for t in new]
+        counts.append(len(C))
+    require(not C)
+    return tuple(counts)
 
 
-def space_mask(rows):
-    return sum(1 << v for v in set(table(np.array(rows, dtype=np.uint8)).tolist()) if v)
-
-
-def support_ok(H, allowed, tight):
-    pivots = [0] * 8
-    indices = np.flatnonzero(tight & (R < 8)).tolist()
-    for a in np.flatnonzero(allowed).tolist():
-        left = right = -1
-        for x in indices:
-            if (x & a).bit_count() & 1:
-                b, c = H[x]
-                left &= b
-                right &= c
-                if not left or not right:
-                    break
-        else:
-            insert(pivots, a)
-            if all(pivots):
-                return True
-    return False
-
-
-def refine(A, S3, S4, matrices):
-    L = lower(A, 0)
-    spaces = [(S4[R0[S4].sum(axis=1) >= 102], 120),
-              (S3[R0[S3].sum(axis=1) >= 46], 60),
-              (S4[R0[S4].sum(axis=1) == 100], 120)]
-    H = [[(space_mask(m), space_mask(transpose(m))) for m in ss] for ss in matrices]
-    allowed = np.ones_like(L, dtype=bool)
-    tight = np.zeros_like(allowed)
-    for s, bound in spaces:
-        valid, cols, points = saturated(L, s, bound)
-        allowed &= cols
-        tight |= points & (L == R)
-        # Retain a case if it can survive on even one of the three axes.
-        keep = [i for i in np.flatnonzero(valid)
-                if any(support_ok(h, allowed[i], tight[i]) for h in H)]
-        A, L, allowed, tight = (v[keep] for v in (A, L, allowed, tight))
-        print("After", len(s), "spaces of size", s.shape[1]+1, "remaining", len(A))
-    keep = []
-    for i, l in enumerate(L):
-        if A[i] == 0:
-            continue  # A doubly-even binary code is self-orthogonal.
-        x = (R >= 6) & (l >= 8)
-        if l[x].sum() <= 15 * M[x].sum(axis=0).max():
-            keep.append(i)
-    print("After self-orthogonality and subset bounds", len(keep))
-    return L[keep]
-
-
-def compatible(ss, V, X, weights):
-    # D[x,b,c] = c^T M_x^{-1} b for the cyclic order of this mode.
-    Z = np.array([table(np.array(transpose(inverse(ss[x])), dtype=np.uint8))[V]
-                  for x in X])
-    D = np.packbits(M[Z][:, :, V], axis=2)
-    result = np.zeros((len(V), len(V), D.shape[2]), dtype=np.uint8)
-    for l in weights:
-        for j, a in enumerate(V):
-            active = (l[X] == 8) & (M[X, a] == 1)
-            result[j] |= np.bitwise_and.reduce(D[active], axis=0)
-    return np.unpackbits(result, axis=2, count=len(V)).astype(bool)
-
-
-def check_span(F, matrices, G, L):
-    require(len(L) == 24 and (L[:, G].sum(axis=2) == 60).all())
-    X = np.unique(G)
-    V = np.flatnonzero(M[G].any(axis=1).all(axis=0))
-    allowed = np.ones((len(V),)*3, dtype=bool)
-    for axis, ss in enumerate(matrices):
-        U = compatible(ss, V, X, L)
-        allowed &= np.transpose(U, tuple((i-axis) % 3 for i in range(3)))
-    pivots = [0] * 512
-    for i, j, k in zip(*np.where(allowed)):
-        a, b, c = int(V[i]), int(V[j]), int(V[k])
-        bc = sum(c << (8*t) for t in range(8) if b >> t & 1)
-        insert(pivots, sum(bc << (64*t) for t in range(8) if a >> t & 1))
-    dim = sum(bool(v) for v in pivots)
-    target = sum(1 << int(i) for i in np.flatnonzero(F))
-    require(insert(pivots, target))
-    print("Possible triples", allowed.sum(), "span", dim, "with target", dim+1)
-    print("PASS  GF(2) rank of the residual is at least 16")
+def verify():
+    S = read_target()
+    R = np.array(list(map(rank, S)))
+    require(Counter(R) == {0:1, 4:81, 5:6, 6:96, 8:72})
+    check_distance(R)
+    spaces = four_spaces()
+    reps = list(representatives(S, R))
+    hist = Counter(x for x, _ in reps)
+    require(hist == {1:71, 3:50, 4:81, 32:19})
+    print("Four-term slice representatives", hist)
+    counts = Counter(complete(R7, spaces) for x, pairs in reps
+                     for R7 in profiles(S, x, pairs, spaces))
+    print("Final code counts by dimension 4, 5, 6, 7", counts)
+    print("PASS  The residual has binary rank 17 and integer rank 17.")
 
 
 if __name__ == "__main__":
-    bits = (np.arange(256, dtype=np.int32)[:, None] >> np.arange(8)) & 1
-    M = ((bits @ bits.T) % 2).astype(np.int16)
-    F = tensor()
-    matrices = [slices(F, i) for i in range(3)]
-    R = np.array(list(map(rank, matrices[0])), dtype=np.int16)
-    require(min(R[1:]) > 0 and all(np.array_equal(R, list(map(rank, ss))) for ss in matrices))
-    R0 = R + R % 2
-    Q = [sum(1 << i for i, (j, k) in enumerate(combinations(range(9), 2))
-             if (x >> j) & (x >> k) & 1) for x in range(256, 512)]
-    qrows = np.array(Q, dtype=np.uint64)
-    S3 = extend(extend(np.arange(1, 256, dtype=np.uint8)[:, None]))
-    S4 = extend(S3)
-    S4 = S4[np.argsort(-R0[S4].sum(axis=1), kind="stable")]
-    G = S3[(R[S3] == 8).all(axis=1)]
-    require(len(G) == 16 and len(S3) == 97155 and len(S4) == 200787)
-    exclude_odd(G, S4)
-    A = even_candidates(G, S4)
-    print("After the 280 heaviest spaces", len(A))
-    L = refine(A, S3, S4, matrices)
-    check_span(F, matrices, G, L)
+    verify()
