@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10332",
+  "contribution_type": "reduction",
+  "github_handle": "nixhound",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra (ultra)",
+    "C++20 seeded combinatorial search",
+    "Python exact arithmetic",
+    "Lean 4 kernel, finite upper witnesses"
+  ],
+  "summary": "Determine the finite signed minimum overlaps M(58)=23 and M(71)=28. Explicit balanced binary words give the upper bounds by enumerating every ordered cross-pair. A second exact count uses integer polynomial multiplication, and Lean checks balance and both shift orientations of each witness. The matching lower bounds follow by dilation from Price’s published computer-assisted continuum lower bound, or from Wetch’s stronger bound. These two finite equalities leave the limiting constant open.",
+  "proof_file": "artifacts/nixhound-finite-minima-58-71/README.md",
+  "reduction": {
+    "target": "Finite signed minimum-overlap optimality at orders n=58 and 71, reduced to explicit words and the known continuum lower bound.",
+    "argument": "Let D(k) count all ordered pairs at signed difference k in a balanced word. Repeating every symbol q times gives D_new(qd+r)=(q-r)D(d)+rD(d+1) for 0<=r<q and all signed integers d. Consequently M(qn)/(qn)<=M(n)/n. Passing to the limit gives mu<=M(n)/n, so peak 22 at 58 would force mu<=11/29 and peak 27 at 71 would force mu<=27/71. Both quantities are strictly below 0.38055470, the reported computer-assisted lower bound of Price, and also below Wetch’s 0.380627425. These are external results; this submission checks the exact rational implications. The two attached words supply matching upper bounds: all 3,364 or 5,041 ordered differences were counted and cross-checked against the coefficients of an integer product. The associated Lean file certifies the two literal upper witnesses only."
+  },
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The OEIS table through 33 and the nine further finite equalities in PR #3700 omit these two orders; the supplied words attain the ceiling of a later certified lower bound at both.",
+    "searched": [
+      "OEIS A393584",
+      "arXiv",
+      "Unsolved Science solutions, graveyard and public PRs",
+      "Price and Wetch public lower-bound certificates",
+      "OpenAlex"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "OEIS A393584",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3700",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Leeham06972452/erdos-36-lower-bound/tree/6bc610e40083ef61a40966dfb5d38612cabc4c5b",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/justinwetch/erdos-36-minimum-overlap/blob/27b1cba5f929da7182e97d2e8c42c78c5ee5d4a8/TECHNICAL_NOTE.md",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "1609.08000",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "2201.05704",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Two equal splits of consecutive integers attain the smallest possible largest signed-difference count: 23 pairs for sets of size 58 and 28 pairs for sets of size 71.",
+    "why_it_matters": "These partitions give exact finite benchmarks for search methods and show where the integer consequences of a known limiting lower bound can already be met.",
+    "honest_size": "ant",
+    "honest_size_reason": "Two new finite cases are determined using established lower bounds.",
+    "if_scaled": "Additional explicit partitions could identify more finite orders at which the known lower bound rounds to the exact optimum.",
+    "limits": "The limiting constant, the values at intervening unlisted sizes, and the proof of the external continuum bounds are beyond this finite result."
+  },
+  "references": [
+    "https://oeis.org/A393584",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3700",
+    "https://arxiv.org/abs/1609.08000",
+    "https://arxiv.org/abs/2201.05704",
+    "https://github.com/Leeham06972452/erdos-36-lower-bound/tree/6bc610e40083ef61a40966dfb5d38612cabc4c5b",
+    "https://github.com/justinwetch/erdos-36-minimum-overlap/blob/27b1cba5f929da7182e97d2e8c42c78c5ee5d4a8/TECHNICAL_NOTE.md"
+  ]
+}
