@@ -74,18 +74,54 @@ def check_grader_readonly(files: list[str]) -> list[str]:
     return []
 
 
-def discover_changed_submission_targets(files: list[str]) -> list[tuple[str, pathlib.Path]]:
-    targets: dict[str, pathlib.Path] = {}
+def declared_lean_proof(manifest: pathlib.Path) -> pathlib.Path | None:
+    """Return the declared Lean artifact for a changed solution or milestone."""
+    if manifest.is_symlink():
+        return None
+    try:
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or data.get("contribution_type") not in ("solution", "milestone"):
+            return None
+        proof = data.get("proof_file")
+        if not isinstance(proof, str):
+            return None
+        path = (manifest.parent / proof).resolve()
+    except (OSError, ValueError, RuntimeError):
+        return None
+    if path.suffix == ".lean" and path.is_relative_to(manifest.parent.resolve() / "artifacts") and path.is_file():
+        return path
+    return None
+
+
+def discover_changed_submission_targets(files: list[str]) -> list[tuple[pathlib.Path, pathlib.Path | None]]:
+    changed_paths: dict[pathlib.Path, set[pathlib.Path]] = {}
     for rel in files:
-        if not rel.startswith("submissions/solutions/"):
+        parts = pathlib.PurePosixPath(rel).parts
+        if len(parts) < 4 or parts[:2] != ("submissions", "solutions"):
             continue
-        parts = rel.split("/")
-        if len(parts) >= 3:
-            pid = parts[2].upper()
-            sub_dir = ROOT / "submissions" / "solutions" / parts[2]
-            if sub_dir.exists():
-                targets[pid] = sub_dir
-    return sorted(targets.items())
+        sub_dir = ROOT.joinpath(*parts[:3])
+        if sub_dir.is_dir():
+            changed_paths.setdefault(sub_dir, set()).add(pathlib.Path(*parts[3:]))
+
+    targets = []
+    for sub_dir, paths in sorted(changed_paths.items()):
+        proofs: set[pathlib.Path] = set()
+        remaining = paths.copy()
+        resolved_sub_dir = sub_dir.resolve()
+        for manifest in sorted(sub_dir.glob("*.json")):
+            proof = declared_lean_proof(manifest)
+            if proof is None:
+                continue
+            bundle = pathlib.Path("artifacts") / manifest.stem
+            declared_paths = {manifest.relative_to(sub_dir), proof.relative_to(resolved_sub_dir)}
+            related = {p for p in paths if p in declared_paths or p.is_relative_to(bundle)}
+            if related:
+                proofs.add(proof)
+                remaining.difference_update(related)
+        targets.extend((sub_dir, proof) for proof in sorted(proofs))
+        if remaining:
+            targets.append((sub_dir, None))
+    return targets
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -113,8 +149,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     failed = False
-    for pid, sub_dir in targets:
-        res = run_pipeline(problem_id=pid, submission_dir=sub_dir, timeout_seconds=args.timeout)
+    for sub_dir, lean_proof in targets:
+        res = run_pipeline(
+            problem_id=sub_dir.name.upper(),
+            submission_dir=sub_dir,
+            timeout_seconds=args.timeout,
+            plugin_override="math_lean" if lean_proof is not None else None,
+            verification_path=lean_proof,
+        )
         print(json.dumps(res, indent=2, ensure_ascii=False))
         if res["triage"]["verdict"] != "PASS_TO_VERIFIER":
             failed = True

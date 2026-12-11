@@ -35,6 +35,8 @@ def run_pipeline(
     triage_backend: str | None = None,
     record_graveyard: bool = False,
     timeout_seconds: int = 120,
+    *,
+    verification_path: pathlib.Path | None = None,
 ) -> dict[str, Any]:
     gate = DecisionGate(backend=triage_backend)
     decision = gate.evaluate(problem_id=problem_id, submission_dir=submission_dir, record_graveyard=record_graveyard)
@@ -49,7 +51,7 @@ def run_pipeline(
 
     plugin = resolve_plugin(problem_id, plugin_override=plugin_override)
     with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
-        fut = pool.submit(plugin.verify, problem_id, submission_dir)
+        fut = pool.submit(plugin.verify, problem_id, verification_path or submission_dir)
         try:
             ver_res: VerificationResult = fut.result(timeout=timeout_seconds)
         except concurrent.futures.TimeoutError:
