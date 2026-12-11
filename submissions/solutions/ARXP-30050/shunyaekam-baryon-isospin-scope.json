@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30050",
+  "contribution_type": "spec_audit",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "GPT-6.2 Sol",
+    "Python exact arithmetic"
+  ],
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "summary": "Pin the degenerate-flavor phase-quenched control and require a separate real baryon-density observable check.",
+  "artifact_file": "artifacts/shunyaekam-baryon-isospin-scope/method.md",
+  "spec_issue": {
+    "loophole": "The survey §3.1 lists phase quenching and finite isospin as reference ensembles. An exact match between them can be mistaken for independent evidence of correctness for real baryon chemical potential, even though the two reference measures coincide configuration by configuration at two degenerate flavors. The matched positive measure also changes if the masses are split, and equality of reference measures establishes only matched gauge-observable expectations. The two determinants at common real quark chemical potential still require their complex phase.",
+    "proposed_fix": "For a two-degenerate-flavor lattice test, enforce D_m(−μ)=γ₅ D_m(μ)† γ₅ and compare the phase-quenched determinant modulus squared with the (+μ,−μ) isospin determinant product at identical parameters. Label this an identity check. Separately require the same-mass baryon target (+μ,+μ), the unquenched partition normalization or phase factor, and a named observable with reweighting or an independent controlled benchmark. Explicitly declare μ_B=3μ and full difference convention μ_I=2μ for the respective ensembles. Apply a determinant pairing check before carrying any claim over to unequal masses, flavors, or source-dependent derivative observables."
+  },
+  "references": [
+    "https://arxiv.org/html/2108.12423v1#S3.SS1",
+    "https://arxiv.org/pdf/hep-ph/0005225v2#page=2",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3084"
+  ],
+  "acknowledges": [
+    "ARXP-30050/jakeybakeypants-spec-audit-arxp-30050-exact-verifier-sign-loophole"
+  ]
+}
