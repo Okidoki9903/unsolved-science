@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30046",
+  "contribution_type": "reduction",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "Codex and Python exact rational arithmetic"
+  ],
+  "summary": "Determine the non-Gaussian rescaled equilibrium as the paired transfer cutoffs coalesce, with explicit O(width) Wasserstein convergence and exact limiting kurtosis.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/shunyaekam-narrow-cutoff-equilibrium/method.md",
+  "reduction": {
+    "target": "The narrow-cutoff regime of the paired transfer C-model stationary wealth law in §V.B, at every fixed interior cutoff midpoint.",
+    "argument": "Write U=s+dZ, V=s−dZ with uniform centered Z and X=1+dY. The centered fixed-point transform is (1−s−dZ)Y1+(s−dZ)Y2−2Z, a strict W2 contraction. Coupling transforms at d and zero yields a W2 bound linear in d. At zero the distribution is a weighted uniform binary tree sum. The limiting fourth cumulant is −2/[15(1−(1−s)^4−s^4)], so the standardized fluctuations remain non-Gaussian even while the gamma fit tends to a normal limit on that scale. Direct rational moments verify the known finite-width shape and the new limit."
+  },
+  "references": [
+    "https://arxiv.org/abs/physics/0611245",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2027"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "For the shared-draw C-model with a fixed interior midpoint, as the two transfer cutoffs coalesce, the rescaled stationary law converges at order equal to cutoff width in W2, with an explicit non-Gaussian limit and excess kurtosis −12/35 at midpoint 1/2.",
+    "searched": [
+      "arXiv",
+      "Unsolved Science upstream pull requests"
+    ],
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/html/physics/0611245v3",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/2027",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "In a model of random wealth exchange, the shape of small differences in wealth stays non-Gaussian as the allowed transfer range shrinks.",
+    "why_it_matters": "The limiting distribution shows what a gamma fit can miss when its spread matches the model but its shape differs.",
+    "honest_size": "ant",
+    "honest_size_reason": "One limiting regime of the shared-draw mean-field model at a fixed interior midpoint.",
+    "if_scaled": "The limiting law could serve as a benchmark for approximations to other narrow-range exchange models.",
+    "limits": "The claim concerns the shared-draw mean-field law as the two cutoffs meet, with the midpoint held fixed. Other couplings and finite populations are outside its scope."
+  }
+}
