@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10009",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Problem 2.104 (A. A. Tuganbaev) from The Dniester Notebook: Unsolved Problems in the Theory of Rings and Modules (4th ed., 1993; English translation, 2006), strictly disjoint from PR #3421 (2.42), PR #4896 (3.105), PR #4899 (3.32), PR #4905 (2.70), PR #4907 (3.38), and PR #4908 (2.34). Problem 2.104 asks whether every right Noetherian ring with a distributive lattice of right ideals can be decomposed as a direct sum of a right Artinian ring and a semiprime ring. We answer NO (for both external ring-product and internal direct-sum-of-ideals decompositions) via the twisted trivial extension R = V x K, where K = Frac(F_2[t_0, t_1, ...]), V is the t_0-adic discrete valuation ring in K, rho : V -> K is inclusion, pi : V -> K sets t_0 = 0 and shifts t_{i+1} -> t_i, and (f, a)(g, b) = (fg, rho(f)b + a pi(g)). Every right ideal of R lies in the chain 0 < {0} x K < ... < t_0^2 V x K < t_0 V x K < R, so R is a right chain ring (hence right distributive) and right Noetherian, yet neither right Artinian nor semiprime (({0} x K)^2 = 0) and directly indecomposable. Formalized in standalone Init-only Lean 4 v4.36.0 (Dniester2104.lean, 3,101 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-dniester-problem-2-104/Dniester2104.lean",
+  "artifact_file": "artifacts/sntnthb-dniester-problem-2-104/README.md",
+  "references": [
+    "https://github.com/sntntHb/dniester-problem-2-104-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Dniester Notebook 4th ed Problem 2.104 A. A. Tuganbaev",
+      "Right Noetherian right distributive Artinian semiprime",
+      "Tuganbaev right chain ring trivial extension Dec 2026"
+    ],
+    "claim_delta": "A. A. Tuganbaev (Dniester Notebook, Problem 2.104) asked whether every right Noetherian ring with a distributive lattice of right ideals decomposes as a direct sum of a right Artinian ring and a semiprime ring; this submission refutes it via the twisted trivial extension R = V x K in Init-only Lean 4, strictly disjoint from PRs #3421, #4896, #4899, #4905, #4907, and #4908."
+  },
+  "impact": {
+    "what": "Disproves Dniester Notebook Problem 2.104 (A. A. Tuganbaev): constructs a right Noetherian right chain ring R = V x K that is neither right Artinian nor semiprime and is directly indecomposable, verified in Init-only Lean 4.36.0.",
+    "why_it_matters": "Shows that Warfield's two-sided Noetherian serial decomposition into Artinian uniserial and semiprime factors fails sharply for one-sided right Noetherian right distributive (even right chain) rings.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problem 2.104 (A. A. Tuganbaev) from The Dniester Notebook negatively (both externally and internally) in 3,101 lines of Init-only Lean 4.36.0, strictly disjoint from PRs #3421, #4896, #4899, #4905, #4907, and #4908.",
+    "if_scaled": "If applied to valuation rings with non-surjective or higher-rank residue shifts, this twisted trivial extension method could classify all right Noetherian right chain rings with nonzero prime radical.",
+    "limits": "Refutes the universal decomposition for one-sided right Noetherian right distributive rings via a non-left-Noetherian right chain ring; characterizing the exact boundary between decomposable and indecomposable cases remains open."
+  },
+  "payload": {
+    "problem_id": "MATH-10009",
+    "paper": "The Dniester Notebook: Unsolved Problems in the Theory of Rings and Modules (4th ed., 1993; English translation, 2006, Problem 2.104, A. A. Tuganbaev)",
+    "resolved_problem": "Problem 2.104 (Negative resolution, both external and internal direct-sum decompositions): twisted trivial extension R = V x K is right Noetherian and right chain (hence right distributive), neither right Artinian nor semiprime, and directly indecomposable (strictly disjoint from PRs #3421, #4896, #4899, #4905, #4907, #4908)",
+    "lean4_formal_verification": {
+      "file": "Dniester2104.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Dniester2104.dniester_2_104_disproved",
+        "Dniester2104.R_isRightNoetherian",
+        "Dniester2104.R_isRightDistributive",
+        "Dniester2104.R_not_isRightArtinian",
+        "Dniester2104.R_not_isSemiprime",
+        "Dniester2104.R_not_decomposable",
+        "Dniester2104.R_not_internal_decomposable"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-dniester-problem-2-104/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/dniester-problem-2-104-lean4"
+  }
+}
