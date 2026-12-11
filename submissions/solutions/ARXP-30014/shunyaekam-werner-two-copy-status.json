@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "contribution_type": "spec_audit",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "GPT-6.2"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "problem_id": "ARXP-30014",
+  "summary": "Three July 2026 preprints prove that the two-ququart Werner state specified in Problem 5 is two-copy undistillable. The catalog's merged Problem 3 audit still lists Problem 5 among the open targets. Record the exact two-copy result as an externally proved preprint result and retire it as a target for novel credit.",
+  "spec_issue": {
+    "loophole": "Horodecki, Rudnicki and Życzkowski, arXiv:2002.03233v2, §III.B, Problem 5 and Eq. (5), ask whether ρ(4,−1/2) is two-copy distillable, where ρ(d,α)=(I+αF)/(d²+αd) and F is swap. The combined catalog target and the merged Problem 3 audit still allow a submission of the already public two-copy proof as novel work. Fu–Gao–Park (arXiv:2607.21367v3, Theorem 1.1) prove that for every d≥2 a Werner state is two-copy undistillable exactly for −1/2≤α≤1. In particular this includes d=4 at the endpoint α=−1/2. Fraser–Huber–Pozsgay–Vona (arXiv:2607.24309v1, Corollary C) and Bharti–Gajjala–Haug (arXiv:2607.24479, Corollary 1.2) reach the same conclusion through a rank-two partial-trace inequality. The example is genuinely NPT: ρ(4,−1/2)^Γ=(I−2|Ω₄⟩⟨Ω₄|)/14 for normalized |Ω₄⟩, so it has eigenvalue −1/14.",
+    "proposed_fix": "Replace the Problem 5 status with: 'Externally answered in 2026 preprints: ρ(4,−1/2) is two-copy undistillable. See Theorem 1.1 of Fu, Gao and Park (arXiv:2607.21367v3), Corollary C of Fraser et al. (arXiv:2607.24309v1), and Corollary 1.2 of Bharti et al. (arXiv:2607.24479).' Retire that specific two-copy question as an open target. An independent verification must check nonnegativity of ⟨ψ|(ρ^Γ)⊗²|ψ⟩ for all vectors of Schmidt rank at most two across A₁A₂:B₁B₂, rather than sampling vectors. The cited criterion uses exactly two copies, so it makes no inference about all-copy distillability or the status of Problem 4. Apply any status change to Problem 5 only."
+  },
+  "acknowledges": [
+    "ARXP-30014/desenyon-spec-audit-problem3-resolved"
+  ],
+  "references": [
+    "https://arxiv.org/html/2002.03233v2",
+    "https://doi.org/10.1103/PRXQuantum.3.010101",
+    "https://arxiv.org/abs/2607.21367v3",
+    "https://arxiv.org/abs/2607.24309v1",
+    "https://arxiv.org/abs/2607.24479",
+    "https://doi.org/10.1007/s11005-025-01935-y",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2428",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1693"
+  ]
+}
