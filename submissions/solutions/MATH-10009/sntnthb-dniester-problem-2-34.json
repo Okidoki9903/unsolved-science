@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10009",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Problem 2.34 (A. N. Grishkov) from The Dniester Notebook: Unsolved Problems in the Theory of Rings and Modules (4th ed., 1993; English translation, 2006), strictly disjoint from PR #3421 (2.42), PR #4896 (3.105), PR #4899 (3.32), PR #4905 (2.70), and PR #4907 (3.38). Problem 2.34 asks to prove that if every non-central element of a class-2 nilpotent Lie algebra over an algebraically closed field has finite-dimensional annihilator modulo the center, then the algebra is residually finite dimensional. We refute this over every field k of characteristic 0 (in particular every algebraically closed field of characteristic 0) via the Wronskian Lie algebra L = k(t) x k(t) with bracket [(f_1, w_1), (f_2, w_2)] = (0, f_1 D(f_2) - D(f_1) f_2): L is non-abelian class-2 nilpotent, Z(L) = {0} x k(t), every non-central element has 1-dimensional annihilator modulo Z(L), yet every ideal of finite codimension contains (0, 1) != (0, 0) via a two-step collapse using the Leibniz-Wronskian identity [(f, 0), (fQ, 0)] = (0, f^2 D(Q)). Formalized in standalone Init-only Lean 4 v4.36.0 (Dniester234.lean, 2,544 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-dniester-problem-2-34/Dniester234.lean",
+  "artifact_file": "artifacts/sntnthb-dniester-problem-2-34/README.md",
+  "references": [
+    "https://github.com/sntntHb/dniester-problem-2-34-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Dniester Notebook 4th ed Problem 2.34 A. N. Grishkov",
+      "Class-2 nilpotent Lie algebra annihilator residually finite",
+      "Grishkov residually finite Lie algebra centralizer Dec 2026"
+    ],
+    "claim_delta": "A. N. Grishkov (Dniester Notebook, Problem 2.34) conjectured that a class-2 nilpotent Lie algebra over an algebraically closed field whose non-central elements have finite-dimensional annihilators modulo the center is residually finite dimensional; this submission refutes it over every field of char 0 via the Wronskian Lie algebra in Init-only Lean 4, strictly disjoint from PRs #3421, #4896, #4899, #4905, and #4907."
+  },
+  "impact": {
+    "what": "Disproves Dniester Notebook Problem 2.34 (A. N. Grishkov) over every field of char 0: the Wronskian class-2 nilpotent Lie algebra L = k(t) x k(t) has 1D non-central annihilators mod Z(L) yet is not residually finite dimensional, verified in Init-only Lean 4.36.0.",
+    "why_it_matters": "Shows that even minimal (1-dimensional) centralizer growth modulo the center does not force residual finite-dimensionality in class-2 nilpotent Lie algebras over algebraically closed fields of characteristic 0.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problem 2.34 (A. N. Grishkov) from The Dniester Notebook negatively over every field of char 0 in 2,544 lines of Init-only Lean 4.36.0, strictly disjoint from PRs #3421, #4896, #4899, #4905, and #4907.",
+    "if_scaled": "If adapted to differential fields of positive characteristic or higher nilpotency classes, this Wronskian collapse technique could characterize when finite-codimension ideals separate central elements in metabelian Lie algebras.",
+    "limits": "Refutes Problem 2.34 over all fields of characteristic 0 (including all algebraically closed fields of characteristic 0); the positive-characteristic case remains separate."
+  },
+  "payload": {
+    "problem_id": "MATH-10009",
+    "paper": "The Dniester Notebook: Unsolved Problems in the Theory of Rings and Modules (4th ed., 1993; English translation, 2006, Problem 2.34, A. N. Grishkov)",
+    "resolved_problem": "Problem 2.34 (Negative resolution over every field of characteristic 0, including algebraically closed fields): Wronskian class-2 nilpotent Lie algebra L = k(t) x k(t) has 1-dimensional annihilators mod Z(L) yet is not residually finite dimensional (strictly disjoint from PRs #3421, #4896, #4899, #4905, #4907)",
+    "lean4_formal_verification": {
+      "file": "Dniester234.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Dniester234.dniester_2_34_disproved",
+        "Dniester234.dniester_2_34_disproved_algClosed",
+        "Dniester234.wronskian_ann_finDim_mod_center",
+        "Dniester234.wronskian_one_in_every_finCodim_ideal",
+        "Dniester234.wronskian_not_residuallyFinDim"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-dniester-problem-2-34/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/dniester-problem-2-34-lean4"
+  }
+}
