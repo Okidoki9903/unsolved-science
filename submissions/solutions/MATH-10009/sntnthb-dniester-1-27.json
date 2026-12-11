@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10009",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Problem 1.27 (A. T. Gainov) from The Dniester Notebook (4th ed., 1993): 'Is it possible to define by a finite number of identities the variety of power-commutative algebras over a field of characteristic 0?' Strictly disjoint from PRs #3421 (2.42), #4896 (3.105), #4899 (3.32), #4905 (2.70), #4907 (3.38), #4908 (2.34), and #4909 (2.104). We answer NO uniformly over every field F of characteristic 0. For each n >= 2, we construct an explicit non-associative F-algebra A_n = (CTree -> F) x F with multiplication (a, alpha)*(b, gamma) = (mu_n(a, b), beta_n(a, b)), where mu_n is a commutative binary-tree product truncated at degree 2n and beta_n is a skew-symmetric bilinear form built recursively from linear functionals D_m, S_m. We prove that A_n satisfies every single-variable power-commutativity identity of total degree <= 2n (An_power_comm_upto), yet fails at degree 2n+1 with beta_n(P_n(e_1), P_{n+1}(e_1)) = 4 != -4 (An_not_power_comm). Via first-principles finite-difference homogeneity extraction and T-ideal truncation over any CharZeroField F (dniester_1_27_disproved), no finite set of identities defines power-commutative F-algebras. Formalized in 4,127 lines of standalone Init-only Lean 4 v4.36.0 (standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-dniester-1-27/Dniester127.lean",
+  "artifact_file": "artifacts/sntnthb-dniester-1-27/README.md",
+  "references": [
+    "https://github.com/sntntHb/dniester-problem-1-27-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Dniester Notebook Problem 1.27 Gainov power-commutative",
+      "power-commutative algebras finite basis characteristic 0",
+      "power-commutative variety finitely based identities 2026"
+    ],
+    "claim_delta": "Dniester Notebook Problem 1.27 (A. T. Gainov) asks whether power-commutative algebras over a field of characteristic 0 are defined by finitely many identities; this submission refutes it uniformly over every char-0 field via an explicit algebra family A_n in 4,127 lines of Init-only Lean 4, disjoint from prior PRs."
+  },
+  "impact": {
+    "what": "Disproves Dniester Notebook Problem 1.27 (A. T. Gainov): proves over every field of characteristic 0 that power-commutative algebras are not finitely based via an explicit degree-2n truncated algebra family A_n in 4,127 lines of Init-only Lean 4.36.0.",
+    "why_it_matters": "Contrasts sharply with Albert's finite-basis theorem for power-associative algebras in characteristic 0, showing that single-variable commutativity requires infinitely many independent identities of arbitrarily high degree.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problem 1.27 (A. T. Gainov) of The Dniester Notebook uniformly over every field of characteristic 0 in 4,127 lines of Init-only Lean 4.36.0, strictly disjoint from all prior MATH-10009 PRs.",
+    "if_scaled": "If adapted to positive characteristic or other single-variable non-associative varieties, this recursive binary-tree bilinear form construction could help test finite-basis questions for related varieties.",
+    "limits": "Proves non-finite axiomatizability over every field of characteristic 0; determining a minimal irredundant infinite basis of identities for power-commutative algebras remains open."
+  },
+  "payload": {
+    "problem_id": "MATH-10009",
+    "paper": "The Dniester Notebook: Unsolved Problems in the Theory of Rings and Modules (4th ed., 1993), Problem 1.27 (A. T. Gainov)",
+    "resolved_problem": "Problem 1.27 (Negative resolution): Power-commutative algebras over any field of characteristic 0 are not finitely based (disjoint from PRs #3421, #4896, #4899, #4905, #4907, #4908, #4909)",
+    "lean4_formal_verification": {
+      "file": "Dniester127.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Dniester127.An_power_comm_upto",
+        "Dniester127.An_not_power_comm",
+        "Dniester127.dniester_1_27_disproved"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-dniester-1-27/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/dniester-problem-1-27-lean4"
+  }
+}
