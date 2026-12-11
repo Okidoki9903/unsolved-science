@@ -1,0 +1,21 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30121",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "Open Problem 7 in Section 5 of Migliore, Nagel and Zanello, 'Pure O-sequences: known results, applications, and open problems' (arXiv:1204.5247v2), asks whether all matroid f-vectors are unimodal or even log-concave, and the same for matroid h-vectors. Both are settled YES for every matroid: f-vectors by Adiprasito, Huh and Katz (Ann. of Math. 188 (2018), arXiv:1511.02888), h-vectors by Ardila, Denham and Huh (arXiv:2004.13116, Theorem 1.4).",
+ "spec_issue": {
+  "loophole": "Item 7 of the open-problem list in Section 5 of arXiv:1204.5247v2 reads: 'Stanley's Twenty-Fifth Problem ... asks ...: are all matroid f-vectors unimodal, or even log-concave? What about matroid h-vectors?' The survey notes that at the time log-concavity was known only for representable matroids (Lenz for f-vectors, Huh for h-vectors). Both parts are now settled affirmatively for all matroids. (a) f-vectors: K. Adiprasito, J. Huh, E. Katz, 'Hodge theory for combinatorial geometries', Ann. of Math. 188 (2018) 381-452, arXiv:1511.02888, prove that the f-vector of the independence complex of any matroid is log-concave (the Mason-Welsh conjecture; abstract and Theorem 9.9). (b) h-vectors: F. Ardila, G. Denham, J. Huh, 'Lagrangian geometry of matroids', arXiv:2004.13116 (J. Amer. Math. Soc. 2023), Conjecture 1.3(2) states that the h-vector of the independence complex IN(M) of any matroid M is unimodal, log-concave and flawless, and Theorem 1.4 states 'Conjecture 1.3 holds'. Log-concavity of a positive sequence without internal zeros gives unimodality, so the answer to every part of Problem 7 is yes. The card's records concern Open Problems 4 and 5 and Section 3(B); none records Problem 7, and the card has no spec audit.",
+  "proposed_fix": "Record Open Problem 7 of arXiv:1204.5247v2 as resolved affirmatively (AHK 2018 for matroid f-vectors; ADH, arXiv:2004.13116, Theorem 1.4, for matroid h-vectors), so that a submission which only restates it is scored as known_reformalization; keep the card open for its other problems."
+ },
+ "references": [
+  "https://arxiv.org/abs/1204.5247v2",
+  "https://arxiv.org/abs/1511.02888",
+  "https://arxiv.org/abs/2004.13116"
+ ]
+}
