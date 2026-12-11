@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21572",
+  "contribution_type": "solution",
+  "github_handle": "concretizzare",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Proves the sufficient-region alternative at the end of Shaikhet (2024), Section 2, on the lagged conditional noise model proposed in specification audit #2393. The union of (2.5) and a quadratic criterion for the actual distributed-delay equation is sufficient for uniform exponential mean-square stability over compatible noise laws and adapted histories. The inclusion is strict, witnessed by h=1, a0=a1=1/4, b=1/1000, and sigma=9/10. The formalization also constructs an adapted solution from the initial interval history under a complete filtration. The claim concerns the sufficient-region alternative.",
+  "date": "2026-12-01",
+  "proof_file": "artifacts/concretizzare-strict-sufficient-enlargement/FORM21572.lean",
+  "artifact_file": "artifacts/concretizzare-strict-sufficient-enlargement/README.md",
+  "references": [
+    "https://doi.org/10.15559/24-VMSTA253",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2393",
+    "https://doi.org/10.1007/BF02513094",
+    "https://doi.org/10.5281/zenodo.24702338",
+    "https://github.com/Concretizzare/distributed-delay-mean-square-stability/releases/tag/v1.0.0"
+  ]
+}
