@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3.12",
+    "NumPy 2.5.1",
+    "SciPy and SymPy (exploratory work)"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-12",
+  "summary": "Reduce the search for an integral 4 by 4 scheme on any component through the canonical rational 48-product point to at most three 8 by 8 by 8 residual tensors. All 48 products may move. Their three binary residuals are equivalent and have rank at least 16. No new matrix multiplication record is claimed.",
+  "artifact_file": "artifacts/flash631-component/README.md",
+  "proof_file": "artifacts/flash631-component/component.py",
+  "paper": "artifacts/flash631-component/README.md",
+  "payload": {
+    "scope": "Every irreducible component through the pinned ordered point, including its boundary in the affine factor space. The rank bound on the specific binary residual is unconditional.",
+    "result": "A shortened integral scheme cannot occur on these components. An integral decomposition of length 16 for any listed residual would give an integral 48-product algorithm. The existence of such a decomposition and the unrestricted rational question remain open.",
+    "finite_checks": "Exact integer identities and a modular derivative minor, integral sign classification and orbit transformations, then a binary rank obstruction by subspaces and quadratic forms. None of the scripts searches floating-point coefficients.",
+    "reproduction": "From submissions/solutions/CS-0001/artifacts/flash631-component, run python -B component.py, python -B signed.py and python -B binary.py using Python 3.12 and NumPy 2. See README.md for the optional comparison with pinned SMS data."
+  },
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/555",
+    "https://arxiv.org/abs/2609.12027",
+    "https://arxiv.org/abs/2607.15069",
+    "https://arxiv.org/abs/2609.13596",
+    "https://github.com/jgdumas/plinopt/tree/a539243938203fd1d2104a820930e8902df4aad7/data",
+    "https://github.com/Okidoki9903/unsolved-science/pull/562",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2324",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3371",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3401"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "Allow all 48 summands to vary on the components through the canonical point, classify the possible integral distinguished frames and rule out all binary decompositions of their common residual with 15 or fewer terms.",
+    "searched": [
+      "PR 555, its integer retractions and source pins",
+      "Dumas et al., PLinOpt and Li, Wang and Hu",
+      "Agarwal on local replacements and component bounds",
+      "PRs 562, 2324, 3371 and 3401, and the graveyard",
+      "ProofXiv, GitHub, Mathlib and Formal Conjectures",
+      "Local and online prior art checks with limited coverage"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/555",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2609.12027",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2607.15069",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2609.13596",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Replaces an integral search on algebraic components of the full 48-term system by three explicit smaller targets and proves that each needs at least 16 products in characteristic two.",
+    "why_it_matters": "The earlier reduction fixes 32 products. The component argument shows which patterns must persist when all products are allowed to change. An unrestricted binary lower bound for the residual then rules out removing even a single product in this class over the integers.",
+    "honest_size": "brick",
+    "honest_size_reason": "This is a restriction on a specific set of components with a finite obstruction. It does not improve a published multiplication count.",
+    "if_scaled": "A rank-16 obstruction for the common binary target could exclude integral points on these components. A 16-term integral construction for one target would instead give an integral 48-product algorithm.",
+    "limits": "Other components and rational schemes with even denominators remain outside the exclusion. A lifted solution need not belong to a component through the starting point."
+  },
+  "reduction": {
+    "target": "Find 16 integral simple tensors for one of F_000, F_022 and F_012 returned by signed.core_of, or exclude rank 16 over the common binary reduction.",
+    "argument": "The 32 distinguished summands follow a directed triangle pattern with three pairs of frames. Varying the skew matrices, bases, scales and compressed factors gives an auxiliary family of dimension 499. Appending the 512 residual directions to the 2304 derivative columns gives rank 2317 modulo three, which forces the family locally by a nonzero minor. Polynomial constraints on the 32 terms persist on each component through the starting point. Trace one makes every incident pairing a unit at integral points. This leaves 27 normalized sign choices, covered by three representatives after integral coordinate changes and cyclic rotation. Each has split integer embeddings and the same binary target up to basis. A finite argument using the first two binary digits of contraction weights gives binary rank at least 16."
+  }
+}
