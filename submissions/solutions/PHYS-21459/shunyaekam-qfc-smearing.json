@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21459",
+  "contribution_type": "spec_audit",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "Distinguish the refuted pointwise higher-curvature quantum focusing target from a cutoff-scale smeared target.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "spec_issue": {
+    "loophole": "The entry cites Bousso, Fisher, Leichenauer and Wall but leaves its quantified physical regime unstated. Two candidates give different verdicts even on the same published weak-curvature family. Fu, Koeller and Marolf exhibit a pointwise violation of quantum focusing in spacetime dimension at least five for either sign of a nonzero Gauss–Bonnet coupling. Leichenauer shows that cutoff-scale smearing removes that violation. A submission that cites the pointwise counterexample could be wrongly credited for disproving the smeared condition, or a solver could be assigned to prove a known-false pointwise claim.",
+    "proposed_fix": "Mark the unrestricted pointwise interpretation in the specified higher-curvature regime as having published counterexamples (Fu, Koeller and Marolf, 2017). For a distinct smeared target require the dimension, action, admissible states and cuts, EFT cutoff, transverse smearing prescription and width, and the inequality to be tested. As a regression, the Fu–Koeller–Marolf family must refute a universal pointwise claim that includes it; citing the same family without computing the smeared variation cannot settle the smeared target. Removing this particular violation does not prove the full smeared conjecture. The existing audits discuss missing premises and finite testing; this correction pins the physically realized counterexample and its change under smearing."
+  },
+  "references": [
+    "https://arxiv.org/abs/1506.02669",
+    "https://arxiv.org/abs/1705.03161",
+    "https://arxiv.org/abs/1705.05469",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2409",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3577"
+  ]
+}
