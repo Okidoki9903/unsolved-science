@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30092",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Lean 4.36.0 (Std)",
+    "Python 3.12"
+  ],
+  "date": "2026-12-12",
+  "summary": "Worley Problem 42. Reduce the realizability of any finite signed parameter prefix to polynomial-time integer arithmetic. A recursion counts jointly addable points and gives the exact least next value, with a separate bound for unbounded rank. For bounded-below sequences unbounded above, the necessary exponential base is 2 and is attained. Lean checks the cover-count argument for the lower bound and the combinatorial maps used by the recursion. The scalar algorithm, constructions and sharp ratio guarantees have written proofs.",
+  "payload": {
+    "question": "Problem 42, p. 4 of arXiv:2509.25446v3. What rate of growth is necessary?",
+    "result": "Eventually both r_n and r_(n+1) - r_n are at least 2^(n - O(sqrt(n))). For every integer q >= 2 the formal theorem gives r_n >= 2^floor((q-1)n/q) eventually. The sequence a*2^n is realizable for every positive integer a. Requiring r_k >= k*r_(k-1) guarantees all nondecreasing positive integer sequences, with k-1 sufficient at k > r_0 when r_0 is fixed. The multipliers above 1 are sharp.",
+    "method": "Count mixed differences on sets of simultaneously addable points. Use batches to handle signed parameters. Keep two points in reserve to force parity bounds over a growing interval of orders. Repeated adjacent addition gives the necessary rate. Invert the cover equation to construct examples.",
+    "formal_scope": "Theorem solution and Worley42.square_root_from_counts quantify over a strict order with finite ideals at every rank and the full cover balance on those ideals. The ideal representation and the existence and ratio results have written proofs. The marked element maps and choice-pool size are checked. Binomial inversion and complexity are proved in writing.",
+    "reproduction": "python -I -X utf8 -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/ARXM-30092/artifacts/flash631-worley-growth/Submission.lean",
+    "next_value_test": "For the prefix 1,2,3,4 the next value must be at least 6. Run counts.py 1 2 3 4 from the artifact directory."
+  },
+  "artifact_file": "artifacts/flash631-worley-growth/README.md",
+  "proof_file": "artifacts/flash631-worley-growth/Submission.lean",
+  "paper": "artifacts/flash631-worley-growth/README.md",
+  "references": [
+    "https://arxiv.org/abs/2509.25446v3",
+    "https://math.mit.edu/~rstan/pubs/pubfiles/78.pdf",
+    "https://arxiv.org/abs/2603.23741",
+    "https://theworld.com/~worley/Math/problem-notebook.pdf",
+    "https://github.com/Okidoki9903/unsolved-science/pull/4088"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Replace explicit lattice construction by polynomial-time binomial moment recurrences giving sharp next-term thresholds, along with a sharp exponential growth theorem.",
+    "searched": [
+      "Stanley Section 2 and both Worley notebook versions",
+      "Worley construction and related literature",
+      "Open and merged ARXM-30092 submissions, including #44",
+      "Mathlib and Formal Conjectures repository paths",
+      "Local and online prior-art tool, partial API coverage"
+    ],
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2509.25446v3",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://math.mit.edu/~rstan/pubs/pubfiles/78.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2603.23741",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Determines precisely which next parameters are attainable from an explicit prefix, with a polynomial bit bound, and proves a sharp necessary exponential rate.",
+    "why_it_matters": "A direct construction can require huge ranks. The integer test works without enumerating ideals, including when the parameters are large binary integers.",
+    "honest_size": "brick",
+    "honest_size_reason": "A new reduction for one question in a multi-question notebook. It does not resolve the entire catalog card.",
+    "if_scaled": "Sharper bounds on the full difference array could narrow the remaining gap in the factors below exponential scale.",
+    "limits": "An infinite sequence must pass every prefix test. The growth theorem assumes all ranks and a sequence bounded below and unbounded above. The inversion algorithm, complexity, representation, attainment and ratio thresholds have written proofs."
+  },
+  "reduction": {
+    "target": "Reduce the existence of a sequentially differential distributive lattice with given initial cover differences to binomial inversion and integer inequalities.",
+    "argument": "At rank s count pairs of an ideal and m addable points by the number k of their common maximal predecessors. Mark t of these predecessors and delete them. They become t simultaneously addable points at rank s-t. The mixed difference identity determines exactly how many points can be chosen above all the marks, so every binomial moment of the k distribution comes from smaller total index. Invert to get the counts. Marking arbitrary maxima gives the distribution of lower degrees at each new rank. Each supported pair forces one lower bound on the next parameter. Conversely, deleting all maxima of any ideal gives such a pair, so meeting their maximum ensures every forced insertion count is nonnegative. A positive upper degree at every ideal gives the extra condition for continuing indefinitely. There are polynomially many integer entries of polynomial bit length. The full proof is in moments.md."
+  }
+}
