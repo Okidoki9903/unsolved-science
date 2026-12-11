@@ -4,7 +4,7 @@
 
 ## Statement
 
-**An exact test for the next term.** From any feasible prefix we compute the least admissible next integer whenever the next rank is present. After $1,2,3,4$ this minimum is $6$. If the lattice has ended, all later parameters are free. A second threshold requires that the prefix admit an extension to unbounded rank. The [integer recurrence](moments.md) takes polynomial time in the bit length of the explicit input. It counts choices by their shared predecessors, without building the lattice. An infinite sequence is realizable if and only if every prefix passes.
+**An exact test for the next term.** From any feasible prefix we compute the least admissible next integer whenever the next rank is present. After $1,2,3,4$ this minimum is $6$. If the lattice has ended, all later parameters are free. A second threshold tells us when the sequence can continue to unbounded rank. The [integer recurrence](moments.md) takes polynomial time in the bit length of the explicit input. It counts choices by their shared predecessors, without building the lattice. An infinite sequence is realizable if and only if every prefix passes.
 
 **The smallest possible lower exponential rate is 2.** For any realization with the integer sequence $r$ bounded below and unbounded above, $r$ is eventually strictly increasing and
 
