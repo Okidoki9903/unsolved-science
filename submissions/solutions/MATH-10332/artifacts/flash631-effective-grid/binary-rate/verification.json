@@ -1,0 +1,64 @@
+{
+  "python": "3.12.14",
+  "command": "python -S -B check_binary_rate.py",
+  "controlSeconds": 2.79073,
+  "controls": {
+    "profiles": 165,
+    "signedMomentChecks": 3116,
+    "varianceChecks": 1558,
+    "concavityAndUpdateChecks": 6828,
+    "deterministicOutputs": 660,
+    "outputsRequiringRepair": 0,
+    "forcedRepairsFromUnderweightWords": 121,
+    "forcedRepairsFromOverweightWords": 121,
+    "balancedDependenceControls": 1,
+    "invalidInputsRejected": 4
+  },
+  "cliInput": [
+    0,
+    "1/3",
+    "2/3",
+    1
+  ],
+  "cliOutputs": {
+    "exact-path-moment": {
+      "word": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "peak": 2,
+      "beforeRepairPeak": 2,
+      "flips": 0,
+      "bound": 2,
+      "method": "exact-path-moment",
+      "tilt": "3/2",
+      "initialMassVariance": "4/9",
+      "initialMomentSum": "95/12",
+      "finalPotential": "99/95"
+    },
+    "edge-product": {
+      "word": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "peak": 2,
+      "beforeRepairPeak": 2,
+      "flips": 0,
+      "bound": 2,
+      "method": "edge-product",
+      "tilt": "3/2",
+      "initialMassVariance": "4/9",
+      "initialMomentSum": "2591/324",
+      "finalPotential": "2673/2591"
+    }
+  },
+  "sha256": {
+    "README.md": "26c4bcfadbd5223ab2f717197bc38460f2ea629c504e46640b0a5c7e80394608",
+    "round_binary.py": "3c082522853e37e214b2a324ab80e87c2b8992ccae92cf3ffd6708f52b9dad1a",
+    "check_binary_rate.py": "738d1b45a7e7b5caeb9703826d05e4d329c809aaca942eadc779524812014b48"
+  }
+}
