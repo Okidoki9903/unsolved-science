@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30137",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3.12.14",
+    "Lean 4.36.0 (Std)"
+  ],
+  "date": "2026-12-12",
+  "summary": "Reduce Ulyanov's Problem 7.1 on Isaacs flower snarks to finite transition checks on at most four claws. For both groups of order four, every nonzero boundary of total zero is attainable on every flower snark J_n with odd n >= 5. The argument classifies all seam permutations for n >= 3. Two independent integer programs verify the finite tests. Lean checks the implication from those tests to arbitrary length. The general bicritical case is open.",
+  "artifact_file": "artifacts/flash631-flower-pairs/README.md",
+  "proof_file": "artifacts/flash631-flower-pairs/Pair.lean",
+  "paper": "artifacts/flash631-flower-pairs/README.md",
+  "reduction": {
+    "target": "Almost group connectivity of the infinite family of flower snarks reduces to two finite relation checks on a single claw and products of four claws.",
+    "argument": "Use triples of nonzero strand labels as states, grouped by their sum. A letter is the four prescribed vertex boundaries on one claw. For each letter any two outputs in a sum class have at least two predecessors in the matching class. For every four-letter prefix starting with a nonzero letter, some two inputs of equal sum have all but at most one output in common. Pull their two required final states backward through an arbitrary suffix. At least two states survive, one reachable from both inputs. Select the input whose required terminal is reached. Reindex leaves at the seam so the nonzero letter comes first. Lean proves this implication and the persistence of the prefix property. Independent finite checks use incidence enumeration and forced spoke labels. The zero boundary is classified by coordinate changes over the Klein group and inclusion-exclusion."
+  },
+  "references": [
+    "https://arxiv.org/abs/2511.02892",
+    "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i4p30/pdf/#page=27"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "Replace separate graph-by-graph tests by a four-claw certificate covering every odd flower length from five on and both groups, and classify the other seams.",
+    "searched": [
+      "Workshop paper, Problem 7.1 and its reported tests",
+      "Isaacs flower snarks and bicriticality literature",
+      "Group connectivity and prescribed-flow literature",
+      "Merged and open ARXM-30137 contributions",
+      "Local and online prior-art tools, partial API coverage"
+    ],
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2511.02892",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Establishes both order-four almost-connectivity assertions on every flower snark.",
+    "why_it_matters": "The maximum length needed for the test is independent of the graph size. The same local test also handles arbitrary reconnections of the three strands.",
+    "honest_size": "brick",
+    "honest_size_reason": "A full infinite family with a finite certificate, leaving the rest of the conjecture open.",
+    "if_scaled": "Similar relations for other pieces could settle further families of bicritical snarks.",
+    "limits": "A decomposition into claws joined by three strands is essential here. Lean proves the abstract reduction. The concrete finite hypotheses are verified by two separate Python implementations."
+  }
+}
