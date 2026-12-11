@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ASTR-10052",
+  "contribution_type": "milestone",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "Codex",
+    "Python exact rational arithmetic and NumPy"
+  ],
+  "summary": "Independently reconstruct the 24-qubit Page recovery bounds through Haar Pauli moments and construct the radiation-only polar decoder, replayed across all five late cuts.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "milestone_id": "ASTR-10052.M2",
+  "artifact_file": "artifacts/shunyaekam-page-polar-decoder/method.md",
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/987",
+    "https://arxiv.org/abs/1207.3123",
+    "https://arxiv.org/abs/hep-th/9601132",
+    "https://doi.org/10.1007/BF01645492"
+  ],
+  "replication_of": "ASTR-10052/aghilliotti-late-page-recovery",
+  "novelty": {
+    "class": "reproduction",
+    "claim_delta": "A separate derivation and an explicit, state-dependent decoder reproduce the probability and overlap bounds already established in PR #987.",
+    "searched": [
+      "Unsolved Science submissions",
+      "arxiv"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/987",
+        "relation": "same_result"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/1207.3123",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/hep-th/9601132",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "An independent derivation reproduces the recovery bounds at all five late cuts of a 24-qubit random-state model. It also gives a concrete way to recover the next qubit using only the earlier radiation.",
+    "why_it_matters": "The derivation and replay let researchers check the accepted benchmark through a second method and test the recovery procedure directly.",
+    "honest_size": "ant",
+    "honest_size_reason": "This checks one accepted finite benchmark and adds a runnable decoder for that model.",
+    "if_scaled": "Following the same recipe at more sizes or cuts could help compare recovery procedures and clarify where their guarantees deteriorate.",
+    "limits": "The proof concerns one random-state model and five cuts. The decoder depends on the state and is chosen separately at each cut. The result does not establish recovery for physical black holes."
+  }
+}
