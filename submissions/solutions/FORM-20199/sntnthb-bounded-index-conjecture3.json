@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20199",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Problem 11 (Conjecture 3, p. 107) of Bandura and Skaskiv, Open problems for entire functions of bounded index in direction (Mat. Stud. 43(1), 2015, pp. 103-109), strictly disjoint from PR #2365 (Problems 10 & 12) and PR #4891 (Problems 8 & 9). Conjecture 3 asked whether an entire function on C^n of bounded L-index in every basis direction b_1,...,b_n (L in Q^n_{b_i}) must have bounded L-index in every nonzero linear combination b = sum lambda_i b_i. We construct the explicit counterexample F(z_1, z_2) = phi(z_1) + h(z_1) - phi(z_2) on C^2 with L = 1, where phi(z) = e^z + e^{-z} + e^{iz} + e^{-iz} and h(z) = (1/25) prod_{k=1}^infty (1 - z/16^k)^k, and prove from first principles that F is entire, has bounded 1-index <= 4 along both standard basis directions e_1 = (1, 0) and e_2 = (0, 1), yet has unbounded 1-index along the diagonal b = (1, 1) because F(t, t) = h(t) has a zero of exact multiplicity d at t = 16^d for every d >= 1. Formalized in standalone Init-only Lean 4 v4.36.0 (BanduraSkaskiv2015Problem11.lean, 7,510 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-bounded-index-conjecture3/BanduraSkaskiv2015Problem11.lean",
+  "artifact_file": "artifacts/sntnthb-bounded-index-conjecture3/README.md",
+  "references": [
+    "https://github.com/sntntHb/bounded-index-conjecture3-lean4",
+    "https://doi.org/10.15330/ms.43.1.103-109"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Bandura Skaskiv 2015 Problem 11 Conjecture 3",
+      "Skaskiv 2018 Mat. Stud. 49(1) progress survey",
+      "Bounded L-index in direction basis literature Dec 2026"
+    ],
+    "claim_delta": "Bandura & Skaskiv (2015, p. 107) asked in Problem 11 whether Conjecture 3 holds (bounded L-index in all basis directions implies bounded L-index in every nonzero direction); this submission refutes it via an explicit entire counterexample on C^2 with L=1 in standalone Init-only Lean 4, strictly disjoint from PRs #2365 and #4891."
+  },
+  "impact": {
+    "what": "Disproves Problem 11 (Conjecture 3) of Bandura & Skaskiv (Mat. Stud. 43(1), 2015): constructs an explicit entire function F(z_1, z_2) on C^2 with bounded 1-index <= 4 along e_1 and e_2 but unbounded 1-index along (1, 1), verified in Init-only Lean 4.36.0.",
+    "why_it_matters": "Shows that boundedness of the directional index along a basis of C^n does not propagate to linear combinations of basis directions, even for constant weight L = 1 and separable sums of 1D entire functions.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problem 11 (Conjecture 3) of Bandura & Skaskiv (2015) negatively with a first-principles Init-only Lean 4.36.0 formalization (7,510 lines), strictly disjoint from PRs #2365 and #4891.",
+    "if_scaled": "If combined with joint directional-growth hypotheses or non-cancellation conditions, this cancellation mechanism could help characterize which cones of directions inherit bounded L-index from a basis.",
+    "limits": "Refutes Conjecture 3 in C^2 (and hence all C^n, n >= 2) with L = 1; determining minimal additional hypotheses under which basis boundedness implies all-direction boundedness remains open."
+  },
+  "payload": {
+    "problem_id": "FORM-20199",
+    "paper": "A. I. Bandura and O. B. Skaskiv, Open problems for entire functions of bounded index in direction, Matematychni Studii 43(1), 2015, pp. 103-109 (Problem 11 / Conjecture 3)",
+    "resolved_problem": "Problem 11 / Conjecture 3 (Negative resolution): explicit entire counterexample F(z_1, z_2) = phi(z_1) + h(z_1) - phi(z_2) on C^2 with bounded 1-index <= 4 along e_1, e_2 and unbounded 1-index along (1, 1) (strictly disjoint from PRs #2365 and #4891)",
+    "lean4_formal_verification": {
+      "file": "BanduraSkaskiv2015Problem11.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "BanduraSkaskiv2015P11.problem11_conjecture3_disproved",
+        "BanduraSkaskiv2015P11.Fcounter_isEntire",
+        "BanduraSkaskiv2015P11.Fcounter_bounded_e1",
+        "BanduraSkaskiv2015P11.Fcounter_bounded_e2",
+        "BanduraSkaskiv2015P11.Fcounter_unbounded_diag"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-bounded-index-conjecture3/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/bounded-index-conjecture3-lean4"
+  }
+}
