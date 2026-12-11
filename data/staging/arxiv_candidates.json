@@ -1,0 +1,278 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-11T20:20:41Z",
+  "window_hours": 48,
+  "categories": [
+    "cs.DS",
+    "cs.LO",
+    "math.CO",
+    "quant-ph",
+    "q-bio.QM",
+    "cond-mat.mtrl-sci"
+  ],
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "max_candidates": 10,
+  "stats": {
+    "fetched": 100,
+    "signal_matched": 37,
+    "extracted": 25,
+    "deduplicated": 0,
+    "staged": 10
+  },
+  "candidates": [
+    {
+      "paper_id": "2612.17315",
+      "title": "Optimal Verification of Graph States with Minimal Measurement Settings",
+      "authors": [
+        "Chaoxu Li",
+        "Yiwen Wu",
+        "Zihao Li",
+        "Huangjun Zhu"
+      ],
+      "domain": "Physical Sciences",
+      "claim_or_lemma": "We show that nonadaptive Pauli measurements attain this bound for every entangled graph state, and the bound $1/2$ with only $X$ and $Z$ measurements.",
+      "implicit_invariant": "The claimed quantum bound, conjecture, algorithm, worst-case bound holds across non-commuting error channels, finite-size codes, and boundary stabilizer weights.",
+      "suggested_verifier_plugin": "physics_quantum",
+      "testable_edge_case_hint": "Test small qubit/code instances (n <= 16) under adversarial Pauli/correlated noise or degenerate Hamiltonians using exact statevector/GF(2) simulation.",
+      "arxiv_url": "https://arxiv.org/abs/2612.17315",
+      "primary_category": "quant-ph",
+      "published": "2026-12-10T18:56:55Z",
+      "signal_score": 1.0,
+      "matched_signals": [
+        "bound",
+        "conjecture",
+        "algorithm",
+        "worst-case",
+        "optimal"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2774
+    },
+    {
+      "paper_id": "2612.17040",
+      "title": "A Time-randomness Trade-off for Search on a Line",
+      "authors": [
+        "Danny Krizanc"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "The upper bound is achieved by a geometric search that uses its random bits to choose one of $2^k$ equally spaced offsets; the lower bound is proved by a standard argument that reduces the problem to a linear recurrence inequality.",
+      "implicit_invariant": "The stated bound, algorithm, upper bound, lower bound guarantee holds across all admissible inputs, tie-breaking rules, and carry-in/boundary states without unstated regularity assumptions.",
+      "suggested_verifier_plugin": "cs_algorithms",
+      "testable_edge_case_hint": "Search small finite instances (n <= 8, non-uniform weights, non-synchronous release / carry-in jobs, or adversarial tie-breaking) with a Python/SMT counterexample script and formalize any violation in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.17040",
+      "primary_category": "cs.DS",
+      "published": "2026-12-10T16:25:28Z",
+      "signal_score": 0.9,
+      "matched_signals": [
+        "bound",
+        "algorithm",
+        "upper bound",
+        "lower bound",
+        "necessary and sufficient",
+        "optimal"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2712
+    },
+    {
+      "paper_id": "2612.16986",
+      "title": "Counterexamples to a conjecture of Bouchet on the diameter of even delta-matroids",
+      "authors": [
+        "Pengxiang Wang",
+        "Qi Yan"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "Our construction yields connected tight Eulerian \\(2\\)-matroids with zero odd-component bound and arbitrarily large covering deficiency, thereby disproving the conjecture even for binary delta-matroids.",
+      "implicit_invariant": "The claimed bound, conjecture, counterexample, tight theorem holds universally over all boundary parameters without hidden non-degeneracy, parity, or small-n exceptions.",
+      "suggested_verifier_plugin": "math_lean",
+      "testable_edge_case_hint": "Exhaustively test small boundary instances (n = 2..12, degenerate/disconnected graphs, extreme ratios) to hunt for edge-case counterexamples or missing hypotheses, then check in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.16986",
+      "primary_category": "math.CO",
+      "published": "2026-12-10T16:00:29Z",
+      "signal_score": 0.78,
+      "matched_signals": [
+        "bound",
+        "conjecture",
+        "counterexample",
+        "tight"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.4417
+    },
+    {
+      "paper_id": "2612.17085",
+      "title": "The Erdős Matching Conjecture for families with no three pairwise disjoint edges: the cases r = 4, 5 and 6",
+      "authors": [
+        "Daniel-Antoniu Bence-Muk"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "The intermediate cases $r=4$, $13\\le n\\le 17$; $r=5$, $16\\le n\\le 22$; and $r=6$, $19\\le n\\le 27$ lie between Kleitman's theorem for $n=rk$ and Frankl's bound for $n\\ge (2k-1)r-k+1$.",
+      "implicit_invariant": "The claimed bound, conjecture, tight, exact theorem holds universally over all boundary parameters without hidden non-degeneracy, parity, or small-n exceptions.",
+      "suggested_verifier_plugin": "math_lean",
+      "testable_edge_case_hint": "Exhaustively test small boundary instances (n = 2..12, degenerate/disconnected graphs, extreme ratios) to hunt for edge-case counterexamples or missing hypotheses, then check in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.17085",
+      "primary_category": "math.CO",
+      "published": "2026-12-10T16:53:31Z",
+      "signal_score": 0.7,
+      "matched_signals": [
+        "bound",
+        "conjecture",
+        "tight",
+        "exact"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.3078
+    },
+    {
+      "paper_id": "2612.17305",
+      "title": "Universal local decoders for confined quantum LDPC codes",
+      "authors": [
+        "Siddhant Midha",
+        "Sarang Gopalakrishnan",
+        "Dmitry A. Abanin"
+      ],
+      "domain": "Physical Sciences",
+      "claim_or_lemma": "By introducing the concept of \\emph{bounded local descent}, we establish a hierarchy on energy landscapes of qLDPC codes governing decoding complexity, obtaining worst-case $O(n)$ decoding with both adversarial and threshold guarantees.",
+      "implicit_invariant": "The claimed quantum algorithm, worst-case, threshold bound holds across non-commuting error channels, finite-size codes, and boundary stabilizer weights.",
+      "suggested_verifier_plugin": "physics_quantum",
+      "testable_edge_case_hint": "Test small qubit/code instances (n <= 16) under adversarial Pauli/correlated noise or degenerate Hamiltonians using exact statevector/GF(2) simulation.",
+      "arxiv_url": "https://arxiv.org/abs/2612.17305",
+      "primary_category": "quant-ph",
+      "published": "2026-12-10T18:54:26Z",
+      "signal_score": 0.58,
+      "matched_signals": [
+        "algorithm",
+        "worst-case",
+        "threshold"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2406
+    },
+    {
+      "paper_id": "2612.17290",
+      "title": "Edge-mediated quantum state transfer in Su-Schrieffer-Heeger chains: Resonance, scalability, and disorder compensation",
+      "authors": [
+        "João V. Cordeiro",
+        "Rafael Vieira",
+        "Patrick J. de L. Barbosa",
+        "Edgard P. M. Amorim"
+      ],
+      "domain": "Physical Sciences",
+      "claim_or_lemma": "At fixed channel length, we derive an asymptotic upper bound of order $O(v^{-2-4/N})$ on the full-chain infidelity, where $N$ is the number of internal sites and $v=J_v/J_0$ is the ratio of the strong internal coupling to the reference external coupling.",
+      "implicit_invariant": "The claimed quantum bound, upper bound, exact, stability bound holds across non-commuting error channels, finite-size codes, and boundary stabilizer weights.",
+      "suggested_verifier_plugin": "physics_quantum",
+      "testable_edge_case_hint": "Test small qubit/code instances (n <= 16) under adversarial Pauli/correlated noise or degenerate Hamiltonians using exact statevector/GF(2) simulation.",
+      "arxiv_url": "https://arxiv.org/abs/2612.17290",
+      "primary_category": "quant-ph",
+      "published": "2026-12-10T18:49:32Z",
+      "signal_score": 0.56,
+      "matched_signals": [
+        "bound",
+        "upper bound",
+        "exact",
+        "stability"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.1762
+    },
+    {
+      "paper_id": "2612.16727",
+      "title": "Sharp Asymptotics for the Arithmetic Complexity of Erdős Matrices",
+      "authors": [
+        "Sarishti Singh",
+        "Javad Mashreghi",
+        "Frédéric Morneau-Guérin"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "The lower bound uses indecomposable matrices whose zero positions form bipartite starlike trees with three branches.",
+      "implicit_invariant": "The claimed bound, upper bound, lower bound theorem holds universally over all boundary parameters without hidden non-degeneracy, parity, or small-n exceptions.",
+      "suggested_verifier_plugin": "math_lean",
+      "testable_edge_case_hint": "Exhaustively test small boundary instances (n = 2..12, degenerate/disconnected graphs, extreme ratios) to hunt for edge-case counterexamples or missing hypotheses, then check in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.16727",
+      "primary_category": "math.CO",
+      "published": "2026-12-10T13:12:36Z",
+      "signal_score": 0.52,
+      "matched_signals": [
+        "bound",
+        "upper bound",
+        "lower bound"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2417
+    },
+    {
+      "paper_id": "2612.16770",
+      "title": "A square-root bound on the minimum out-degree deficit in prescribed-order subdigraphs",
+      "authors": [
+        "Yiming Hao",
+        "Jianing Liu",
+        "Zhijun Xu"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "Together with the tournament construction of Chen and Wang, this shows that the worst-case additive error has order $\\sqrt{s}$ in Alon's half-order and four-parameter problems and in Nash-Williams's two-order problem.",
+      "implicit_invariant": "The claimed bound, worst-case theorem holds universally over all boundary parameters without hidden non-degeneracy, parity, or small-n exceptions.",
+      "suggested_verifier_plugin": "math_lean",
+      "testable_edge_case_hint": "Exhaustively test small boundary instances (n = 2..12, degenerate/disconnected graphs, extreme ratios) to hunt for edge-case counterexamples or missing hypotheses, then check in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.16770",
+      "primary_category": "math.CO",
+      "published": "2026-12-10T13:43:09Z",
+      "signal_score": 0.52,
+      "matched_signals": [
+        "bound",
+        "worst-case"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2981
+    },
+    {
+      "paper_id": "2612.16823",
+      "title": "Truly Sublinear Passes for Exact Maximum Weight Bipartite Matching",
+      "authors": [
+        "Bojun Liu",
+        "S. Cliff Liu",
+        "Shuaibo Yang"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "Our deterministic algorithm computes a maximum weight matching in $\\widetilde{O}(\\sqrt{m})$ passes, matching the randomized pass bound of Liu et al.",
+      "implicit_invariant": "The stated bound, algorithm, exact guarantee holds across all admissible inputs, tie-breaking rules, and carry-in/boundary states without unstated regularity assumptions.",
+      "suggested_verifier_plugin": "cs_algorithms",
+      "testable_edge_case_hint": "Search small finite instances (n <= 8, non-uniform weights, non-synchronous release / carry-in jobs, or adversarial tie-breaking) with a Python/SMT counterexample script and formalize any violation in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.16823",
+      "primary_category": "cs.DS",
+      "published": "2026-12-10T14:23:13Z",
+      "signal_score": 0.52,
+      "matched_signals": [
+        "bound",
+        "algorithm",
+        "exact"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.244
+    },
+    {
+      "paper_id": "2612.16985",
+      "title": "Computing Tree-Interval-Membership Width",
+      "authors": [
+        "Michelle Döring",
+        "Laura Larios-Jones"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "Using this interpretation, we give an exact XP algorithm that decides whether the TIM width is at most $k$ in $(n+M)^{\\mathcal O(k)}$ time, where $n$ counts vertices and $M$ counts temporal edges.",
+      "implicit_invariant": "The stated algorithm, exact, approximation, hardness guarantee holds across all admissible inputs, tie-breaking rules, and carry-in/boundary states without unstated regularity assumptions.",
+      "suggested_verifier_plugin": "cs_algorithms",
+      "testable_edge_case_hint": "Search small finite instances (n <= 8, non-uniform weights, non-synchronous release / carry-in jobs, or adversarial tie-breaking) with a Python/SMT counterexample script and formalize any violation in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.16985",
+      "primary_category": "cs.DS",
+      "published": "2026-12-10T16:00:13Z",
+      "signal_score": 0.52,
+      "matched_signals": [
+        "algorithm",
+        "exact",
+        "approximation",
+        "hardness"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2041
+    }
+  ]
+}
