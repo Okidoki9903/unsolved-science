@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21178",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Lean 4.36.0 (Std)",
+    "Python 3.12",
+    "SciPy milp (finite search only)"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-12",
+  "summary": "Gionfriddo Problems 46 and 47 on L-nestings of K4 minus one edge at even and composite orders. Reduce existence to 42 complete designs and three designs on groups of size two. The construction gives distinct blocks in both layers at (5,4) for v=7 and all v>=9. At v=8 exactly two excess star occurrences are necessary and sufficient.",
+  "artifact_file": "artifacts/flash631-diamonds/README.md",
+  "proof_file": "artifacts/flash631-diamonds/Lift.lean",
+  "paper": "artifacts/flash631-diamonds/README.md",
+  "payload": {
+    "question": "Which even and composite orders support L-nesting of diamonds into four-leaf stars? Use Definition 1 and Problems 46 and 47 of the 2014 survey.",
+    "result": "Counting matched occurrences, existence for positive indices is equivalent to v>=5 and (lambda,mu)=(5h,4h) for a positive integer h with (v,h) different from (6,1).",
+    "formal_scope": "DiamondLift.doubleFrame proves the general assembly on paired rows including simplicity. DiamondOrders.even and odd prove the size reduction given finite cases and the construction rule. Cyclic.lean checks signed differences and vertex conditions for cyclic bases. Small.lean checks the witnesses at orders 6 (h=3) and 8 (h=1), including both projection sizes at 8. The paper supplies the construction rule, relabelling, obstructions and scaling. There is no single Lean theorem of unconditional existence at all orders.",
+    "reproduction": "Run python -B verify.py in the artifact directory. From the repository root run python -I -X utf8 -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/FORM-21178/artifacts/flash631-diamonds/Lift.lean and repeat for Orders.lean, Small.lean and Cyclic.lean.",
+    "finite_verification": "Literal pair counts and simplicity checks for all 42 complete seeds and all three multipartite ingredients. Separate replay of 458130 rows across every order 7 through 130 and orders 183, 195, 209, 264. A one-diamond mutation must fail."
+  },
+  "references": [
+    "https://www.m-hikari.com/ams/ams-2014/ams-121-124-2014/gionfriddoAMS121-124-2014-1.pdf",
+    "https://ajc.maths.uq.edu.au/pdf/24/ocr-ajc-v24-p59.pdf",
+    "https://www.iris.unict.it/handle/20.500.11769/46883",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1246",
+    "https://github.com/Okidoki9903/unsolved-science/pull/4924"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Reduce all orders to finite paired designs, including the nine exceptional odd orders and the even existence question, and prove the sharp repetition count at eight.",
+    "searched": [
+      "2014 survey, Definition 1 and Problems 46 and 47",
+      "Lucia Gionfriddo (2001), Result 2 and Section 4.2",
+      "Milici and Quattrocchi and the survey comparison",
+      "OpenAlex citing works and later nesting results",
+      "Merged and in-flight submissions including 1246 and 4924",
+      "Local and online searches with incomplete API coverage",
+      "Mathlib and Formal Conjectures paths"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://www.m-hikari.com/ams/ams-2014/ams-121-124-2014/gionfriddoAMS121-124-2014-1.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/24/ocr-ajc-v24-p59.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://www.iris.unict.it/handle/20.500.11769/46883",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Reduce the diamond nesting spectrum to three multipartite ingredients and a finite set of complete fillings. Give matching bounds for repeated stars at order eight.",
+    "why_it_matters": "The 2001 paper left every even order from eight and nine listed odd orders open at indices (5,4). The same recursion handles both parities, including composite orders.",
+    "honest_size": "brick",
+    "honest_size_reason": "Two related questions on one graph in a survey with fifty questions. The earlier odd-order results and the order-six obstruction are known.",
+    "if_scaled": "The same pair partition could transfer other graph nestings with suitable small multipartite designs and complete fillings.",
+    "limits": "Simplicity beyond the indicated indices is not classified. The general result uses a written proof and finite certificates in addition to Lean. No claim is made about other questions on this survey card."
+  },
+  "reduction": {
+    "target": "Reduce the unbounded problem to simple completions at orders 2k+delta for two short lists of k, and three simple paired decompositions of complete multipartite graphs of types 2^4, 2^5 and 2^6.",
+    "argument": "Use six columns in which every pair of columns runs through all ordered pairs of symbols. Shorten the last two columns by deleting symbols. Give each surviving symbol in each column two copies. A cross-column pair belongs to a unique surviving transversal block and its edges are covered by a multipartite design. Fill each column recursively, sharing a single extra point at odd orders. Disjoint edge supports keep both projections simple. The size induction reaches all k>=3 for odd orders and k>=5 for even orders. Small exceptional cases and positive multiples follow separately."
+  }
+}
