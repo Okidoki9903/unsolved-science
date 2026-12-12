@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10213",
+  "contribution_type": "reduction",
+  "github_handle": "borisalmonacid",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Rosa's conjecture holds for all 45005 triangular cacti with at most 13 blocks (graceful if t = 0,1 mod 4, near-graceful if t = 2,3 mod 4). Every labelling is attached and re-checked exactly. The conjecture is not proved: t >= 14 remains open.",
+  "date": "2026-11-30",
+  "agent": "claude-code",
+  "proof_file": "artifacts/borisalmonacid-cacti-up-to-13/verify_all.py",
+  "reduction": {
+    "target": "MATH-10213 restricted to triangular cacti with t >= 14 blocks",
+    "argument": "Finite check that removes the cases t <= 13. (1) generate.py lists connected triangular cacti up to isomorphism: attach one triangle at every vertex of every cactus with t-1 blocks (each t-block cactus has an end block, so it arises this way) and deduplicate with a canonical code of the block-vertex tree rooted at its centre. (2) The counts for t = 1..13 are 1,1,2,4,8,19,48,126,355,1037,3124,9676,30604 (total 45005), equal to OEIS A003081. (3) label.cpp finds labellings by local search; the search itself need not be trusted. (4) check.py checks for each t that every listed graph is a triangular cactus, that no two share a canonical code, that the count matches A003081, and that each has distinct vertex labels in [0,3t] with edge differences exactly 1..3t when t = 0,1 mod 4, or labels in [0,3t+1] with differences 1..3t-1 plus 3t or 3t+1 when t = 2,3 mod 4. Run verify_all.py. Therefore the conjecture is equivalent to its restriction to t >= 14. Limits: not a general proof; not formalized in Lean; completeness relies on the canonical code together with the OEIS count. We found no published exhaustive check in two web searches, but do not claim it is new. Independent of PR 1379, which reports a certification through three blocks."
+  },
+  "references": [
+    "https://oeis.org/A003081",
+    "https://en.wikipedia.org/wiki/Graceful_labeling"
+  ]
+}
