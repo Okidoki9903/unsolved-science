@@ -73,16 +73,9 @@ class ClimateEarthVerifier(DomainVerifier):
         if "climatology" in payload and len(payload["climatology"]) == len(lats):
             acc = latitude_weighted_acc(lats, fc, gt, [float(x) for x in payload["climatology"]])
 
-        record = float(payload.get("record_threshold", rmse + 1.0))
-        ok = rmse < record
-        logs = [f"WeatherBench 2 evaluation: lat_weighted_rmse={rmse} (record<{record})" + (f", ACC={acc}" if acc is not None else "")]
+        logs = [f"Latitude-weighted RMSE={rmse}, ACC={acc}. No independent reference dataset."]
         return VerificationResult(
-            problem_id=problem_id,
-            domain_plugin=self.name,
-            verdict="PASS" if ok else "FAIL",
-            metric_name="weatherbench2_lat_rmse",
-            metric_value=rmse,
-            record_threshold=record,
+            problem_id, self.name, "PASS", "weatherbench2_lat_rmse", metric_value=rmse,
             higher_is_better=False,
             logs=logs,
             details={"lat_weighted_rmse": rmse, "acc": acc, "n_grid_points": len(lats)},

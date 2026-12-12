@@ -288,7 +288,7 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
                 good_sub.write_text(json.dumps({"benchmark": "depmap", "predicted": noisy_pred}), encoding="utf-8")
                 r_good = plugin.verify("BIO-0001", good_sub)
                 self.assertEqual(r_good.verdict, "PASS")
-                self.assertTrue(r_good.can_mark_solved)
+                self.assertFalse(r_good.can_mark_solved)  # benchmark, not a clinical solution
                 self.assertGreater(r_good.details["pearson_r"], 0.72)
                 self.assertGreater(r_good.details["spearman_rho"], 0.65)
                 self.assertLess(r_good.details["pearson_r"], 0.999)
@@ -561,7 +561,10 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
         steane = ROOT / "verifiers" / "phys-0001-qldpc" / "example_steane_7_1_3.json"
         r_q = plugin.verify("PHYS-0001", steane)
         self.assertEqual(r_q.verdict, "PASS")
-        self.assertTrue(r_q.can_mark_solved)
+        self.assertFalse(r_q.can_mark_solved)
+        self.assertEqual(r_q.metric_value, 3)
+        self.assertEqual(r_q.details["distance_status"], "exact")
+        self.assertFalse(r_q.details["meets_spec_targets"])
 
         # Thomson N=2 antipodal poles -> exact Coulomb energy E = 0.5
         with tempfile.TemporaryDirectory() as td:
@@ -569,6 +572,7 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             p.write_text(json.dumps({"points": [[0, 0, 1], [0, 0, -1]], "record_threshold": 0.6}), encoding="utf-8")
             r_t = plugin.verify("PHYS-0002", p)
             self.assertEqual(r_t.verdict, "PASS")
+            self.assertFalse(r_t.strictly_beats_record)
             self.assertAlmostEqual(r_t.metric_value or 0.0, 0.5, places=6)
 
     def test_cs_algorithms_matmul_and_codetables(self) -> None:
@@ -595,6 +599,7 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             )
             r_c = plugin.verify("CS-0002", p)
             self.assertEqual(r_c.verdict, "PASS")
+            self.assertFalse(r_c.strictly_beats_record)
             self.assertEqual(r_c.metric_value, 3.0)
 
     def test_climate_earth_weatherbench2(self) -> None:
@@ -613,7 +618,55 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             )
             r = plugin.verify("GEO-0001", p)
             self.assertEqual(r.verdict, "PASS")
+            self.assertFalse(r.strictly_beats_record)
             self.assertLess(r.metric_value or 9.0, 0.5)
+
+    def test_known_directories_and_hostile_thresholds(self):
+        for pid, path in (
+            ("PHYS-0001", "phys-0001-qldpc/example_steane_7_1_3.json"),
+            ("CS-0001", "cs-0001-matmul-rank/example_strassen_2x2.json"),
+        ):
+            data = json.loads((ROOT / "verifiers" / path).read_text(encoding="utf-8"))
+            with tempfile.TemporaryDirectory() as td:
+                target = pathlib.Path(td) / "input.json"
+                for extra in ({}, {"record_threshold": -1}, {"record_threshold": 999}):
+                    target.write_text(json.dumps({**data, **extra}), encoding="utf-8")
+                    result = run_pipeline(pid, target.parent, triage_backend="local")
+                    self.assertEqual(result["verification"]["verdict"], "PASS")
+                    self.assertFalse(result["verification"]["strictly_beats_record"])
+                    self.assertFalse(result["points_eligible"])
+                    self.assertFalse(result["can_mark_solved"])
+                for extra in ([{"max_weight_limit": 9}, {"claimed_distance": 4}, {"H_X": [[2]]}]
+                              if pid == "PHYS-0001" else [{"m": 2.1}, {"U": data["U"][:-1]}]):
+                    target.write_text(json.dumps({**data, **extra}), encoding="utf-8")
+                    result = run_pipeline(pid, target, triage_backend="local")
+                    self.assertEqual(result["verification"]["verdict"], "FAIL")
+                    self.assertFalse(result["verification"]["strictly_beats_record"])
+
+    def test_exact_record_gate(self):
+        from verifiers.base import VerificationResult
+        for value, bound, higher, expected in (
+            (7, 7, False, False), (8, 7, False, False), (6, 7, False, True),
+            (2**53 + 1, 2**53, True, True), (1, None, True, False),
+            (1, float("nan"), True, False), (1, True, False, False),
+        ):
+            r = VerificationResult("TEST", "test", "PASS", "rank", value, bound, higher)
+            self.assertEqual(r.strictly_beats_record, expected)
+            self.assertFalse(r.can_mark_solved)
+        r = VerificationResult("TEST", "test", "FAIL", "rank", 1, 7, False, strictly_beats_record=True)
+        self.assertFalse(r.strictly_beats_record)
+
+    def test_tensor_decimal_is_not_rounded_to_identity(self):
+        with tempfile.TemporaryDirectory() as td:
+            target = pathlib.Path(td) / "input.json"
+            data = {"m": 1, "n": 1, "k": 1, "U": [[[1]]], "V": [[[1]]], "W": [[[1]]]}
+            target.write_text(json.dumps(data), encoding="utf-8")
+            plugin = resolve_plugin("CS-0001")
+            result = plugin.verify("CS-0001", target)
+            self.assertEqual(result.details["record_status"], "no_benchmark_on_file")
+            self.assertFalse(result.strictly_beats_record)
+            target.write_text(json.dumps(data).replace("[[[1]]]", "[[[1.00000000000000001]]]"), encoding="utf-8")
+            self.assertEqual(plugin.verify("CS-0001", target).verdict, "FAIL")
 
     def test_runner_and_readonly_grader_guard(self) -> None:
         # Read-only grader guard blocks tampering PRs
@@ -631,7 +684,8 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             triage_backend="local",
         )
         self.assertEqual(out["triage"]["verdict"], "PASS_TO_VERIFIER")
-        self.assertTrue(out["can_mark_solved"])
+        self.assertFalse(out["can_mark_solved"])
+        self.assertEqual(out["verification"]["details"]["record_status"], "matches_best_known")
 
 
 if __name__ == "__main__":
