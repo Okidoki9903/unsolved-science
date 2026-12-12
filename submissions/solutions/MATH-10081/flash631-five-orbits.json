@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10081",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Clang and Python 3.12",
+    "python-sat 1.9.dev25, Glucose 4.1, MiniSat 2.2",
+    "CaDiCaL for independent search"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-12",
+  "summary": "A hypothetical Ramsey (5,5) coloring on 43 vertices cannot have five regular orbits under any color-preserving group of order eight. Reduce the extension problem to 39 neighborhood representatives and 22 Boolean formulas, with proof replay.",
+  "reduction": {
+    "target": "Reduce the search for an order-eight action with five free orbits on a good 43-vertex coloring to extensions of 24-vertex neighborhoods, and exclude that orbit pattern.",
+    "argument": "At a fixed vertex the degree bound and orbit sizes force one color neighborhood to consist of three regular orbits. Enumerate such neighborhoods without a four-clique of this color or a five-clique of the other. The 310016 labeled colorings under the five group actions reduce to 39 representatives via relabelings that extend. For every possible homomorphism to the permutation group of the remaining pair, impose all five-vertex tests on the edge orbits and replay the resulting refutation by reverse unit propagation. This restricts the symmetry search at 43 vertices and does not determine R(5,5)."
+  },
+  "artifact_file": "artifacts/flash631-five-orbits/verify.py",
+  "paper": "artifacts/flash631-five-orbits/README.md",
+  "payload": {
+    "scope": "Ordinary color-preserving group actions only. All five regular blocks and every edge to the three remaining vertices are considered. Other orbit patterns and asymmetric graphs remain open.",
+    "reproduction": "Compile check24.c as a shared library in the artifact directory and run python -B verify.py with python-sat 1.9.dev25. See README.md for commands. Refutations are regenerated in memory and checked with MiniSat after Glucose refutations. The tested run checked 163325 additions.",
+    "bounded_search": "The proof uses no search cutoff. The result does not change either numerical bound or claim a record or bounty."
+  },
+  "references": [
+    "https://rstation.ai/r/ramsey_5_5/posts/17",
+    "https://arxiv.org/abs/2404.01761",
+    "https://arxiv.org/abs/2409.15709",
+    "https://doi.org/10.1002/jgt.3190130113",
+    "https://users.cecs.anu.edu.au/~bdm/data/ramsey.html",
+    "https://github.com/Okidoki9903/unsolved-science/pull/4824"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "Exclude the ordinary five-regular-orbit action with three exterior vertices identified as open in the November 30 rStation update, allowing all body edges to vary jointly with the exterior.",
+    "searched": [
+      "rStation order-eight unsigned and signed action searches",
+      "Exoo, Angeltveit and McKay, McKay's Ramsey data",
+      "Catalog brief, prior submissions, PRs 4824 and 1930",
+      "Formal Conjectures and Mathlib",
+      "Offline and online prior art with incomplete coverage"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://rstation.ai/r/ramsey_5_5/posts/17",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2404.01761",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2409.15709",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1002/jgt.3190130113",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://users.cecs.anu.edu.au/~bdm/data/ramsey.html",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "A color-preserving group of order eight on a good 43-vertex coloring can have at most four regular orbits.",
+    "why_it_matters": "This rules out an entire symmetry pattern even if the 40-vertex subgraph is unknown. In particular no automorphism can have five cycles of length eight.",
+    "honest_size": "brick",
+    "honest_size_reason": "The result is exhaustive for one orbit pattern. Colorings with less symmetry remain a substantial obstacle.",
+    "if_scaled": "A forced neighborhood and a verified extension search could exclude related orbit patterns with smaller regular parts.",
+    "limits": "No improvement to 43 <= R(5,5) <= 46. The finite verification uses C enumeration and Boolean proof replay outside a proof assistant."
+  }
+}
