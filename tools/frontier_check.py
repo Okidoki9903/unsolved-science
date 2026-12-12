@@ -89,6 +89,18 @@ def evaluate_frontier(
     rep = report if isinstance(report, dict) else {}
     ver_status = str(rep.get("record_status") or "").strip()
 
+    # No fallback from a shape-specific report to an unrelated scalar.
+    if (ver_status in {"invalid", "no_benchmark_on_file", "not_compared"}
+            or rep.get("verified") is False or rep.get("exact_identity_verified") is False
+            or pid == "PHYS-0001" or (pid == "CS-0001" and not ver_status)):
+        return {
+            "problem_id": pid,
+            "status": "no_frontier",
+            "forced_novelty_class": None,
+            "auto_mergeable": False,
+            "reason": "Missing verified, parameter-matched record comparison. Review required.",
+        }
+
     # 1. Reuse verifier-reported record_status directly when present (e.g. CS-0001)
     if ver_status == "new_record":
         return {

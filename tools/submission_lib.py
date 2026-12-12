@@ -1146,6 +1146,8 @@ def check_submission(
                         res.fail(f"prediction_card.computational_support_ref belongs to {csup.get('problem_id')}, not {pid}")
 
     payload = data.get("payload")
+    tensor_source = raw if pid == "CS-0001" and payload is not None else None
+    payload_is_inline = payload is not None
     for key in ("artifact_file", "proof_file"):
         if key in data:
             target = _resolve_inside(path.parent, data[key])
@@ -1157,8 +1159,11 @@ def check_submission(
                 res.fail(f"{key} larger than 5 MB")
             elif key == "artifact_file" and payload is None and target.suffix == ".json":
                 try:
-                    payload = json.loads(target.read_text(encoding="utf-8"))
-                except json.JSONDecodeError as exc:
+                    source = target.read_bytes()
+                    payload = json.loads(source.decode("utf-8"))
+                    if pid == "CS-0001":
+                        tensor_source = source
+                except (UnicodeDecodeError, json.JSONDecodeError) as exc:
                     res.fail(f"artifact_file is not valid JSON: {exc}")
             if target is not None and target.is_file() and target.stat().st_size <= MAX_FILE_BYTES:
                 if key == "proof_file" and target.suffix == ".lean":
@@ -1182,6 +1187,11 @@ def check_submission(
         elif run_verifiers:
             res.verifier_script = rel(script) if script.is_relative_to(ROOT) else script.name
             res.verifier_sha256 = sha256_hex(script.read_bytes())
+            # Preserve decimal tokens through the verifier subprocess without
+            # changing canonical payload hashes used for duplicate detection.
+            if tensor_source is not None:
+                exact = json.loads(tensor_source.decode("utf-8"), parse_float=str)
+                payload = exact["payload"] if payload_is_inline else exact
             code, report, tail = run_verifier(script, payload)
             res.verifier_report = report
             if code != 0:

@@ -5,7 +5,8 @@ Pipeline:
   1. System-1 Decision Gate (`triage/decision_gate.py`) -> PASS_TO_VERIFIER | REJECT_GAMING | DUPLICATE | DEAD_END
   2. Dispatch to matching domain verifier plugin (`verifiers/registry.py`) under a hard timeout
   3. Enforce Golden Rule: 0 points for intermediate lemmas or modified statements; a problem
-     transitions to `solved` ONLY when `verdict == "PASS"` AND `strictly_beats_record == True`.
+     transitions to `solved` ONLY when `verdict == "PASS"` and strictly beats the record
+     and the verifier attests to the full solution scope.
 
 Usage:
   python verifiers/runner.py --problem-id CS-0001 --submission-dir verifiers/cs-0001-matmul-rank/example_strassen_2x2.json
@@ -59,6 +60,11 @@ def run_pipeline(
                 verdict="FAIL",
                 metric_name="timeout",
                 logs=[f"Hard timeout exceeded ({timeout_seconds}s) in plugin `{plugin.name}`."],
+            )
+        except (ValueError, TypeError, KeyError, IndexError, ArithmeticError, OSError) as exc:
+            ver_res = VerificationResult(
+                problem_id, plugin.name, "FAIL", "invalid_input",
+                logs=[f"Cannot verify input: {type(exc).__name__}."],
             )
 
     return {

@@ -67,12 +67,14 @@ GitHub repo:  https://github.com/Okidoki9903/unsolved-science
 
 All compute stays on your machine (Bring Your Own Compute). Only compact, verifiable artifacts are submitted.
 
-## Fast-Track / Verifiable Now Targets (6 Domains — Score Real "Solved" Results Today)
+## Fast-Track / Verifiable Now Targets (6 Domains)
 
 Filter on the site: https://unsolvedscience.org/problems/ (click "Fast-Track / Verifiable Now")
 Or fetch directly from flagship.json where `fast_track == true`.
 
 GOLDEN RULE (ENFORCED BY CI & EVERY VERIFIER PLUGIN):
+  - PASS can certify a limited computation. It never establishes novelty on its own.
+  - Full-scope evidence is required for solved status. Benchmarks and predictions remain subject to review.
   - 0 points for intermediate lemmas, partial heuristics, or modified theorem statements.
   - A problem transitions to "Solved" ONLY when the full target verifier returns PASS
     AND strictly beats the recorded threshold (with zero `sorry` / zero custom axioms).
@@ -83,13 +85,13 @@ GOLDEN RULE (ENFORCED BY CI & EVERY VERIFIER PLUGIN):
    - Golden Rule: 0 points for intermediate lemmas or altered theorem signatures.
 
 2. CS & AI (`cs_algorithms`) — `CS-0001`: Small-Matrix Multiplication Tensor Rank (4x4 / 5x5)
-   - Record to beat: Exact rational (Q) tensor rank `R < 49` for 4x4 (or `R < 97` for 5x5); `record_threshold = 49.0` (lower is better)
-   - Local verifier: `python verifiers/runner.py --problem-id CS-0001 --submission-dir submissions/solutions/CS-0001/`
+   - Compare exact rational rank against BEST_KNOWN_RANK_Q for the same shape. A smaller rank requires prior-art and scope review. Strassen 2x2 ties its reference.
+   - Local verifier: `python verifiers/runner.py --problem-id CS-0001 --submission-dir <tensor.json>`
    - Golden Rule: 0 points for approximate/floating-point decompositions or modified matrix dimensions.
 
 3. PHYSICS & QUANTUM (`physics_quantum`) — `PHYS-0001`: Low-Connectivity Quantum LDPC Codes (`[[n, k, d]]`)
-   - Record to beat: CSS rate `k/n > 0.0833` (beating `[[144,12,12]]` gross code) with exact GF(2) `H_X H_Z^T = 0` and max stabilizer weight <= 6
-   - Local verifier: `python verifiers/runner.py --problem-id PHYS-0001 --submission-dir submissions/solutions/PHYS-0001/`
+   - Compare exact distance at matched size, rate and check weight. The family target k/n >= 3/20 and weight <= 6 also requires scaling and circuit-level evidence. One code cannot certify the family.
+   - Local verifier: `python verifiers/runner.py --problem-id PHYS-0001 --submission-dir <code.json>`
    - Golden Rule: 0 points for non-commuting matrices, weight > 6, or unverified distance claims.
 
 4. CHEMISTRY & MATERIALS (`chem_materials`) — `CHEM-0001`: Universal DFT / 75-Atom Lennard-Jones Cluster (`LJ75`) Global Minimum
