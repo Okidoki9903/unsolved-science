@@ -1,0 +1,23 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30123",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "Two conjectures that Friedland's survey (arXiv:1112.5632v2, the ARXM-30123 source) states as open have since been proved in refereed work: the Lower Matching Conjecture, by Csikvari (J. Eur. Math. Soc. 2017), and the asymptotic upper matching conjecture, by Davies, Jenssen, Perkins and Roberts (J. London Math. Soc. 2017).",
+ "spec_issue": {
+  "loophole": "ARXM-30123 keeps the abstract of 'Results and open problems in matchings in regular graphs' (arXiv:1112.5632v2) as one open target with an exact verifier. Section 1 states two conjectures that have since been proved. (1) The lower matching conjecture (LMC), display (1.8): lambda(k,n,r) >= C(n,k)^2 ((nr-k)/(nr))^{rn-k} (kr/n)^k for k = 1,...,n, where lambda(k,n,r) is the minimum number of k-matchings over r-regular bipartite graphs on 2n vertices. Csikvari, 'Lower matching conjecture, and a new proof of Schrijver's and Gurvits's theorems', J. Eur. Math. Soc. 19 (2017) 1811-1844, doi:10.4171/jems/706, arXiv:1406.0766, states 'In this paper, we prove the Lower Matching Conjecture'; with p = k/n his bound C(n,k)^2 ((d-p)/d)^{n(d-p)} (dp)^{np} is exactly (1.8) with d = r. One caveat: the survey's lambda minimises over bipartite multigraphs, while Csikvari writes 'd-regular bipartite graph'. He derives the bound from Gurvits's asymptotic theorem (his Theorem 1.3), and Gurvits's argument works with doubly stochastic matrices, so it should cover multigraphs. This audit has not checked every step of Csikvari's proof for multigraphs, and a reviewer may want that confirmed. (2) The asymptotic upper matching conjecture (AUMC), display (1.14): h_G(p) <= h_{infinity K_{r,r}}(p) for every infinite r-regular graph G and all p in [0,1]. Davies, Jenssen, Perkins and Roberts, 'Independent sets, matchings, and occupancy fractions', J. London Math. Soc. 96 (2017) 47-66, doi:10.1112/jlms.12056, arXiv:1508.04675, prove that for all d-regular graphs the edge-occupancy fraction of the monomer-dimer model is maximised by K_{d,d} and state 'Using this we prove the asymptotic upper matching conjecture of Friedland, Krop, Lundow, and Markstrom', the authors of the survey's reference [22]. The survey itself already notes that the asymptotic lower matching conjecture is proved ([27]). As the record stands, a writeup of either published proof could be submitted as a 'solution' of ARXM-30123. Existing work on the card (merged PRs #389 and #2912, open replication #3450) concerns the haffnian minimum and partial-matching counts of Section 6 and does not overlap.",
+  "proposed_fix": "In the ARXM-30123 constituent index, mark the LMC (1.8) as proved (Csikvari, JEMS 2017; confirm the multigraph case) and the AUMC (1.14) as proved (Davies-Jenssen-Perkins-Roberts, JLMS 2017), and exclude them from scoring together with the ALMC, which the survey already reports proved. Keep the finite upper matching conjecture (1.7), Conjecture 1.1 and the Section 6-7 haffnian and entropy questions as separate records, each with its exact statement."
+ },
+ "references": [
+  "https://arxiv.org/abs/1112.5632v2",
+  "https://arxiv.org/abs/1406.0766",
+  "https://doi.org/10.4171/jems/706",
+  "https://arxiv.org/abs/1508.04675",
+  "https://doi.org/10.1112/jlms.12056"
+ ]
+}
