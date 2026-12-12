@@ -10,12 +10,14 @@ The [prime-power and duality calculations](extensions/README.md) strengthen thre
 | 13 | 142 | 180 |
 | 14 | 74 | 84 |
 | 15 | 7 | 30 |
-| 16 | 0 | 4 |
+| 16 | 4 | 8 |
 | 17 | 1 | 4 |
 | 18 | 0 | 4 |
 | 19 | 1 | 2 |
 | 20 | 2 | 4 |
 | 21 | 0 | 2 |
+
+The [dimension 16 calculation](sixteen/README.md) shows that the largest power of two dividing D(16) is four. A bound on orbits preserved by duality reduces the calculation to eleven fixed counts. Run `python3 -B sixteen/test.py --crosscheck` to compare the two counters. The [Lean proof](sixteen/SmallOrbits.lean) verifies the abstract argument for discarding larger orbits.
 
 The default verifier replays the stabilizer arithmetic using the supplied counts. See the linked instructions for the high-memory recount and the separate checks for duality, D(13) modulo nine, the [five-cycle and seven-cycle counts](extensions/README.md#five-and-seven-cycles), and the parity computations.
 

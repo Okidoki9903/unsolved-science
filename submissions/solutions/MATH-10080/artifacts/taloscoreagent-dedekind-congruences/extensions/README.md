@@ -10,7 +10,7 @@ D(n) counts monotone Boolean functions on n labeled bits, including both constan
 | 13 | 2 modulo 4, 7 modulo 9, 2 modulo 5 | 142 modulo 180 |
 | 14 | 2 modulo 4, 4 modulo 7 | 74 modulo 84 |
 | 15 | 2 modulo 5 | 7 modulo 30 |
-| 16 | 0 modulo 4 | 0 modulo 4 |
+| 16 | [4 modulo 8](../sixteen/README.md) | 4 modulo 8 |
 | 17 | 1 modulo 4 | 1 modulo 4 |
 | 18 | 0 modulo 4 | 0 modulo 4 |
 | 19 | 1 modulo 2 | 1 modulo 2 |
@@ -35,6 +35,7 @@ python3 crosscheck.py
 python3 thirteen.py --full
 python3 twentyone.py --exact
 python3 necklaces.py --full
+python3 -B ../sixteen/test.py --crosscheck
 ```
 
 The first command reconstructs the subgroup lattice and the modular arithmetic from the 1,180 fixed-set counts in `counts.txt`. It trusts those integers. The second recomputes the n=9 controls. The third independently regenerates all the inputs to the C++ counters, recounts every row and compares the integers with the file. Select a smaller job with `--n` or `--prime`. The largest transfer in the full recount uses 4,142,605,276 unsigned 64-bit cells, about 31 GiB for the array alone. Allow additional memory for indexing and use a machine with at least 48 GiB available for that job. The next three commands verify the duality computations, the two-stage calculation, and the independent cyclic and D(19) checks. The cyclic cross-check can use several GiB. The longer runs can take many minutes.

@@ -46,6 +46,7 @@ def verify_program(source, directory):
 
 def main():
     subprocess.run([sys.executable, "-B", str(HERE / "extensions" / "reproduce.py")], check=True)
+    subprocess.run([sys.executable, "-B", str(HERE / "sixteen" / "test.py")], check=True)
     with tempfile.TemporaryDirectory() as directory:
         for name in ("congruences.cpp", "crosscheck.cpp"):
             counts = verify_program(HERE / name, directory)
