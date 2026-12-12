@@ -1,0 +1,165 @@
+{
+  "command": "python -S -B verify.py",
+  "replaySeconds": 0.301215,
+  "replay": {
+    "four": {
+      "rootedTypes": 38,
+      "byDecoratedVanes": {
+        "1": 21,
+        "2": 13,
+        "3": 3,
+        "4": 1
+      },
+      "bySeedOrder": {
+        "5": 19,
+        "8": 19
+      },
+      "uniformExtensionThreshold": 25,
+      "exceptionalOrdersChecked": 529,
+      "literalExtensionsChecked": 152
+    },
+    "five": {
+      "rootedTypes": 119,
+      "byDecoratedVanes": {
+        "1": 60,
+        "2": 42,
+        "3": 13,
+        "4": 3,
+        "5": 1
+      },
+      "bySeedOrder": {
+        "8": 115,
+        "9": 3,
+        "12": 1
+      },
+      "uniformExtensionThreshold": 37,
+      "exceptionalOrdersChecked": 2082,
+      "literalExtensionsChecked": 476
+    },
+    "distinctSuffixControls": 16
+  },
+  "sourceAttribution": "flash631",
+  "sourceWitnessesBeforePacking": {
+    "affineSha256": {
+      "4": "21845621ca7c43fcffb0eb6b9a552a551b5996ea0135c63096f8c407b0ee5d00",
+      "5": "8edda1a883eb680170803055bf52afa5f956ace6506bd1e303128768a472097c"
+    },
+    "finiteSha256": {
+      "4": "ba07815bb154d283358179a2e91d91e7b3f5a11c53d476323e735b64293f504f",
+      "5": "32480abc4ea382a7ed977e9eb7e08f68636be2fd68d8051f0534ffc5909c5f0c"
+    }
+  },
+  "independentChecks": {
+    "insertionVersusWeightedMultiset": true,
+    "packedWitnessesMatchOriginalLabels": true,
+    "rejectedCertificateMutations": [
+      "invalid triangle parent",
+      "duplicate seed vertex label",
+      "wrong hooked position",
+      "missing exceptional order",
+      "duplicate rooted type"
+    ]
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "checkerCommand": "python -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10213/artifacts/flash631-bounded-pendants/Extend.lean",
+    "compiled": true,
+    "kernelRechecked": true,
+    "declarations": 179,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "elapsedSeconds": 17.216928,
+    "stagedBlob": true
+  },
+  "priorCatalogCensus": {
+    "url": "https://github.com/Okidoki9903/unsolved-science/pull/2160",
+    "author": "borisalmonacid",
+    "head": "c1b1110c7138807ecf854a61034f34d81fa0cb66",
+    "reportedGraphCount": 45005,
+    "maximumBlocks": 13
+  },
+  "stagedFilesSha256": {
+    "README.md": "1a33cb0e8f27145f9a6379d37e645ef9d71559a43a4e400588f3627b6d7bd2ed",
+    "verify.py": "8d68b937adcc396a2071e6b03882e409bb53c0525b4123660b6915ab0090b871",
+    "four.json": "32054d628b2252eda8b0dc6f29ed50dfcf995e8da1dfe0a9e2920938011394bb",
+    "five.json": "b646b7f2ebf1bbdbcc627b0e6364e9c946653bae56568ecfa6071e28fd505796",
+    "suffix-controls.json": "1fac04d807de2613c53b641a2c7f22b07f02899215032d7fcfd27ec4cffaea99",
+    "Extend.lean": "022c92a9bdc11100613736a73f3b6ab4a3cc4049530bf066986fa4660617f57b",
+    "linear/README.md": "e34faf36524a26c7b1b4f888ebad184ddb0a44000a39d4b0d3323f837c92a2cb",
+    "linear/linear.py": "3593e11f85a9cf661dafab24438ea24f54358e96da3a5cda63afff74ceb7b813",
+    "linear/verification.json": "f547623630f2ebfa94abe3cd4755a40a042ee5953697ffb9136255561a642dec",
+    "two-hubs/README.md": "39ccba4414291cc91a66bbc884367cebd8a9692069523f99de7ccd3e1049c83b",
+    "two-hubs/check_two.py": "9765bf617cbbdafac2e2cf4dfb390ced8840fb0f537f45664d9cd9a04f853064",
+    "two-hubs/verification.json": "8f806004f5f0065b7ffca3eae8a6cf578cefcb3bc794d70b4fdef9e91e65550a",
+    "three-hubs/README.md": "12354a4d98120411fd59f9e0d12c8593a92c9ad8f4c62bc06974d41745e4348e",
+    "three-hubs/check_high.py": "ff1e5f041601f2bf66fa397a7e1bfc74aab22d69a0ad510903cffacacf1578dd",
+    "three-hubs/check_local.py": "ceb946457a88cb1505357c3c8a812dbf2801e2802d4685478b1169ff83db87bc",
+    "three-hubs/check_mixed.py": "09cfb04674f203ef7b877241096015905312940d146780badbb82ac7adadc2d5",
+    "three-hubs/mixed-witnesses.json": "999014cd8f2f5c1ffa777b350cf7b61e03ca4a1858f3cdf0b358c4b8a228d94e",
+    "three-hubs/verification.json": "e2102823382745e3ca29664ab7d4b80cd910c04f1538b534658139716e90f9b4"
+  },
+  "submissionMetadataSha256": "955a8abd2659f770b6ba19475d8758ebd0c7b6ac4aa3923e88d9b573fe5dc5d5",
+  "leanBeforeLinearIntegration": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "checkerCommand": "python -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10213/artifacts/flash631-bounded-pendants/Extend.lean",
+    "compiled": true,
+    "kernelRechecked": true,
+    "declarations": 99,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "a91c9318f6c26f5ee5c102fcc9c9a6ad4ddd9c4392c8645d358dee43fd159d0b"
+  },
+  "linearChecks": {
+    "command": "python -S -B linear/linear.py",
+    "record": "linear/verification.json",
+    "literalChecks": 1622
+  },
+  "leanBeforeTwoMarkedIntegration": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "checkerCommand": "python -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10213/artifacts/flash631-bounded-pendants/Extend.lean",
+    "compiled": true,
+    "kernelRechecked": true,
+    "declarations": 138,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "9e1a37d4ba5291951dc19a79c930a8fa132f89dc5cff3af618edb827a827bbaa"
+  },
+  "twoMarkedChecks": {
+    "command": "python -I -B two-hubs/check_two.py linear/linear.py",
+    "record": "two-hubs/verification.json",
+    "replaySeconds": 0.408227,
+    "markedCoreHistories": 944,
+    "literalLabelings": 296
+  },
+  "leanBeforeThreeMarkedIntegration": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "checkerCommand": "python -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10213/artifacts/flash631-bounded-pendants/Extend.lean",
+    "compiled": true,
+    "kernelRechecked": true,
+    "declarations": 154,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "elapsedSeconds": 14.890853,
+    "stagedBlob": true,
+    "sha256": "b13384af8d815324698b7ea25cc15449639dcc6452c206dd90f566a0415c0094"
+  },
+  "threeMarkedChecks": {
+    "record": "three-hubs/verification.json",
+    "bothHighGraphs": 60,
+    "mixedGraphs": 44,
+    "pruningControls": 9376,
+    "rejectedForcedOwners": 4
+  }
+}

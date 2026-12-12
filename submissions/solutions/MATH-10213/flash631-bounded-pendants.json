@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10213",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3.12",
+    "Lean 4.36.0"
+  ],
+  "date": "2026-12-02",
+  "summary": "Let h be a vertex of a triangular cactus. If every connected component after deleting h has at most six vertices, Rosa's labeling exists at every positive order, with zero at h. This allows arbitrary counts of all five possible branch shapes. If each nonhub vertex belongs to at most two triangles, one difference partition at each positive order covers the entire four-shape subfamily. Other all-order results cover up to two pendant triangles per vane, the diameter-four family with at most one high-degree vertex, and fixed numbers of off-hub triangles. Lean checks the one-pendant-per-vane proof from the published ruler theorem. A separate family permits one-, two- and four-triangle path branches when twice the number of four-triangle paths is at most the combined weight of the shorter branches.",
+  "artifact_file": "artifacts/flash631-bounded-pendants/README.md",
+  "proof_file": "artifacts/flash631-bounded-pendants/windmill-lean/Submission.lean",
+  "reduction": {
+    "target": "Construct Rosa labelings for all branches of up to three triangles and for a density-limited family of one-, two- and four-triangle paths.",
+    "argument": "Deleting h leaves one component with two vertices per triangle in each arm. Up to three triangles give five rooted types. For n at least 68, four-mark rulers produce disjoint groups of 12 triangles. Two partitions cover 63 regular profiles and a fixed cap partition covers all 1,338 cap profiles across the twelve residues. When a terminal profile cannot be split between one ruler and its cap, 49 certified joint placements preserve their prescribed difference triples. Peeling regular groups proves the bound of L+1 partitions across all profiles. The 329,341 profiles through 67 share one partition per order. With 207 additional joint placements, the list drops to 1+ceil(L/2) in nine cap residues; in the other three it remains L+1 within the recorded placement scheme. With no stack, a single regular partition and eight joint placements suffice. Direct certificates cover all 62,063 four-type profiles at orders 1 through 67 on one partition per order. Earlier constructions include all mixtures of same-tip and opposite-tip pendants on windmills at every size, the diameter-four corollary, a Lean proof for the fully decorated one-tip case, prescribed-hub bounds, and the four- and five-off-hub results. For one-, two- and four-triangle paths with counts a, s and q, the condition 2q <= a+2s gives a separate all-order family using one partition per order. Its finite certificates cover all feasible profiles through 67, and the large-order construction covers every feasible profile with q <= 2L+floor(T/4). A separate two-vertex lower bound concerns only the formal ruler alphabet."
+  },
+  "references": [
+    "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+    "https://doi.org/10.1016/0012-365X(83)90008-0",
+    "https://files01.core.ac.uk/download/491343147.pdf#page=66",
+    "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
+    "https://bica.the-ica.org/Volumes/84/Reprints/BICA2018-24-Main-Reprint.pdf#page=10",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2160",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3756",
+    "https://arxiv.org/abs/2510.20446",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3955",
+    "https://arxiv.org/pdf/2006.16396#page=26",
+    "https://doi.org/10.1016/j.jcta.2026.106199",
+    "https://doi.org/10.1080/00927872.2025.2451726"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "Earlier windmill papers handle up to three pendant triangles and some four-pendant arrangements. Here all five rooted branch shapes with up to three triangles can coexist at every order; without stacks they share one partition. A separate result covers one-, two- and four-triangle path mixtures when twice the number of four-triangle paths is at most the combined length of shorter paths, with one partition per order. The ruler existence theorem is published. The subfamilies and finite overlaps belong to this entry.",
+    "searched": [
+      "Published triangular cactus and windmill papers",
+      "GitHub catalog and open pull requests",
+      "Graph-labeling and complete-permutation literature",
+      "Online prior-art checker"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3955",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://arxiv.org/abs/2510.20446",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://arxiv.org/pdf/2006.16396#page=26",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Gives Rosa labelings for every rooted triangular cactus whose components after hub deletion have at most six vertices, at every positive order. It also covers a separate density-limited family with four-triangle paths.",
+    "why_it_matters": "The six-vertex condition is easy to check and permits unrestricted numbers of branches. The additional path family allows arbitrarily many branches reaching four edges from the hub under the stated condition.",
+    "honest_size": "brick",
+    "honest_size_reason": "The conclusions are infinite graph families with constructive proofs and checked finite witnesses.",
+    "if_scaled": "Handling unrestricted pendant counts at a tip or arbitrarily long branches would broaden the diameter and degree ranges.",
+    "limits": "The general conjecture remains open. The path family has a density restriction. The formal obstruction concerns the specified alphabet. Lean checks the fully decorated one-tip case; the broader proofs use written reasoning and finite certificates."
+  }
+}
