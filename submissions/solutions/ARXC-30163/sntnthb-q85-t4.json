@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30163",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Affirmative resolution of Section 8, Question 8.5 for t = 4 types of voters from Freixas, Freixas, and Kurz ('Characterization of threshold functions: state of the art, some new contributions and open problems', arXiv:1603.00329v2), formalized from first principles in 2,253 lines of standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms). Constructs an explicit closed-form infinite family of complete simple games G_k (k >= 3, m = k + 1 >= 4) with exact 5-point 3D lattice bipyramid hyperplanes and exact t = 4 strict desirability classes (yielding a new 12-voter 3-trade robust non-weighted game at k = 3), plus an 11-voter t = 4 base case at k = 2, proving G_k is k-trade robust and not (k+1)-trade robust for every k >= 2 (hence no finite m suffices for m-trade robustness to imply weightedness at t = 4, resolving column t = 4 of Table 3). Disjoint from PRs #2162 (Conjecture 6.3, t=3), #2641 (Q 8.5 for t >= 5), #2663 (t >= m + 1 hierarchy), and #3972 (Conjecture 8.4).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:1603.00329v2 (Freixas-Freixas-Kurz, Q 8.5 t=4)",
+      "trade-robust complete simple games (through Dec 2026)",
+      "unsolved-science PRs #2162, #2641, #2663, #3972 (disjoint)"
+    ],
+    "claim_delta": "Resolves Question 8.5 affirmatively at the critical t = 4 threshold for all k >= 2 via a closed-form 3D lattice bipyramid family (improving the t >= 5 bound of PR #2641 and giving a 12-voter k = 3 witness), verified in standalone pure Lean 4."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 construction of complete simple games G_k with exactly t = 4 voter types that are k-trade robust and not (k+1)-trade robust for every k >= 2.",
+    "why_it_matters": "Answers Question 8.5 for t = 4 and proves no finite m suffices for m-trade robustness to imply weightedness at t = 4 (leaving only t = 3 open in Question 8.5).",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves Question 8.5 for t = 4 across all k >= 2 in standalone pure Lean 4 with explicit coalition-level trades; the t = 3 case of Question 8.5 (equivalent to Question 8.1) remains open.",
+    "if_scaled": "The coprime lattice-bipyramid hyperplane construction could potentially be adapted to test minimal voter counts and shift-minimal winning vector counts for trade-robust simple games.",
+    "limits": "Resolves Question 8.5 for t = 4 and all k >= 2 (and asymptotic column t = 4 of Table 3); Question 8.5 for t = 3 types of voters remains open."
+  },
+  "proof_file": "artifacts/sntnthb-q85-t4/Question8_5_T4.lean",
+  "artifact_file": "artifacts/sntnthb-q85-t4/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1603.00329",
+    "https://github.com/sntntHb/threshold-q85-t4-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "ThresholdFunctionsQ85T4.question_8_5_t4_resolved",
+      "ThresholdFunctionsQ85T4.paramsGe4_kTradeRobust",
+      "ThresholdFunctionsQ85T4.paramsGe4_not_mTradeRobust",
+      "ThresholdFunctionsQ85T4.paramsGe4_exactVoterTypes",
+      "ThresholdFunctionsQ85T4.paramsK2_2TradeRobust",
+      "ThresholdFunctionsQ85T4.paramsK2_not_3TradeRobust"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/threshold-q85-t4-lean4"
+  }
+}
