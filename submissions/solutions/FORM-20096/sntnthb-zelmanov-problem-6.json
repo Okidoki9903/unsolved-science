@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20096",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Problem 6 of Efim Zelmanov, Some open problems in the theory of infinite dimensional algebras (J. Korean Math. Soc. 44(5), 2007, pp. 1185-1195) in the canonical characteristic-2 Fibonacci case \u2014 equivalently, unconditionally proves Victor Petrogradsky's Conjecture 6(2) (Fibonacci Lie algebra revisited, arXiv:2410.08832, Section 8.3) over every commutative ring (in particular every field) K of characteristic 2. Let T = K[t_0, t_1, ... | t_i^2 = 0], v_1 = d_1 + t_0 d_2 + t_0 t_1 d_3 + ..., v_2 = d_2 + t_1 d_3 + ..., and A = Assoc<v_1, v_2> <= End_K(T) (known to be graded-nil by Petrogradsky-Shestakov-Zelmanov 2010). For the explicit non-homogeneous element x = (v_1 v_2)^2 + v_2^2 in A, projecting to t_0 = 0 yields X = (d_1 v_2)^2 + v_2^2; a closed 17-rule 3-shift-invariant Fibonacci induction (IndProp K k for A_k = X^{F_{3k}} and B_k = X^{F_{3k+1}}) proves coeff_0(x^{F_{3k}}(t_{3k+4})) = t_{3k+1} != 0 for all k >= 1, whence x^n != 0 for all n and A is not nil. Formalized in 4,029 lines of standalone Init-only Lean 4 v4.36.0 (standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-12",
+  "proof_file": "artifacts/sntnthb-zelmanov-problem-6/ZelmanovProblem6.lean",
+  "artifact_file": "artifacts/sntnthb-zelmanov-problem-6/README.md",
+  "references": [
+    "https://github.com/sntntHb/zelmanov-problem-6-fibonacci-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Zelmanov 2007 Problem 6 Fibonacci associative hull nil",
+      "Petrogradsky 2024 arXiv:2410.08832 Conjecture 6 not nil",
+      "Petrogradsky Shestakov Zelmanov 2010 graded-nil char 2"
+    ],
+    "claim_delta": "Zelmanov (J. Korean Math. Soc. 44(5), 2007, Problem 6) asked whether the associative hull A of Petrogradsky's Fibonacci derivations is nil, and Petrogradsky (arXiv:2410.08832, 2024, Conjecture 6(2)) conjectured A is not nil for p = 2; this submission proves A is not nil over every char-2 ring via x = (v_1 v_2)^2 + v_2^2 in 4,029 lines of Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Zelmanov (2007) Problem 6 in characteristic 2 and proves Petrogradsky (2024) Conjecture 6(2): the associative hull A = Assoc<v_1, v_2> of the Fibonacci Lie algebra is not nil over any char-2 ring (via x = (v_1 v_2)^2 + v_2^2) in 4,029 lines of Init-only Lean 4.",
+    "why_it_matters": "Settles the flagship non-critical graded-nil case (p = 2) of Zelmanov's Problem 6, showing that graded-nil self-similar associative hulls can fail to be nil via explicit non-homogeneous Fibonacci orbits.",
+    "honest_size": "wall",
+    "honest_size_reason": "Unconditionally proves Petrogradsky (2024) Conjecture 6(2) and disproves the canonical char-2 case of Zelmanov (2007) Problem 6 in 4,029 lines of standalone Init-only Lean 4.36.0.",
+    "if_scaled": "If generalized to odd non-critical primes p >= 5 (p != m^2 + m + 1), this shift-invariant Fibonacci-power induction method could help determine whether A is non-nil in all positive characteristics.",
+    "limits": "Completely resolves characteristic p = 2 (over every commutative ring of char 2); non-critical odd primes p >= 5 with p != m^2 + m + 1 remain open."
+  },
+  "payload": {
+    "problem_id": "FORM-20096",
+    "paper": "E. Zelmanov, Some open problems in the theory of infinite dimensional algebras, J. Korean Math. Soc. 44(5), 2007, pp. 1185-1195 (Problem 6); V. Petrogradsky, Fibonacci Lie algebra revisited, arXiv:2410.08832 (2024), Conjecture 6(2)",
+    "resolved_problem": "Zelmanov (2007) Problem 6 in characteristic 2 (Disproved) = Petrogradsky (2024) Conjecture 6(2) (Proved unconditionally over every char-2 ring)",
+    "lean4_formal_verification": {
+      "file": "ZelmanovProblem6.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "ZelmanovProblem6.indProp_all",
+        "ZelmanovProblem6.XOpPow_fib_var",
+        "ZelmanovProblem6.zelmanov_problem6_char2_not_nil",
+        "ZelmanovProblem6.zelmanov_problem6_char2_disproved"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-zelmanov-problem-6/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/zelmanov-problem-6-fibonacci-lean4"
+  }
+}
