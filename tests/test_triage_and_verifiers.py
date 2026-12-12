@@ -4,17 +4,21 @@ Golden Rule enforcement, Dead-End Graveyard auto-sync, and Read-Only Grader Guar
 """
 from __future__ import annotations
 
+import io
 import json
 import math
 import pathlib
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts import ci_triage_and_verify  # noqa: E402
 from scripts.ci_triage_and_verify import check_grader_readonly  # noqa: E402
 from triage.decision_gate import DecisionGate, DecisionResult  # noqa: E402
 from verifiers.registry import PLUGINS, resolve_plugin  # noqa: E402
@@ -632,6 +636,48 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
         )
         self.assertEqual(out["triage"]["verdict"], "PASS_TO_VERIFIER")
         self.assertTrue(out["can_mark_solved"])
+
+
+class TestTriageWorkflow(unittest.TestCase):
+    def test_reduction_keeps_triage_and_routes_to_human_review(self) -> None:
+        prefix = "submissions/solutions/HLTH-20620"
+        metadata = f"{prefix}/contributor-reduction.json"
+        artifact = f"{prefix}/artifacts/contributor-reduction/repro.json"
+        other = f"{prefix}/contributor-solution.json"
+
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            (root / artifact).parent.mkdir(parents=True)
+            (root / artifact).write_text("{}", encoding="utf-8")
+            (root / metadata).write_text(
+                json.dumps({"contribution_type": "reduction", "summary": "For maintainer review."}),
+                encoding="utf-8",
+            )
+            (root / other).write_text(
+                json.dumps({"contribution_type": "solution", "summary": "For machine verification."}),
+                encoding="utf-8",
+            )
+
+            for changed in ([metadata, artifact], [artifact], [metadata, artifact, other]):
+                with (
+                    self.subTest(changed=changed),
+                    patch.object(ci_triage_and_verify, "ROOT", root),
+                    patch.object(ci_triage_and_verify, "changed_files", return_value=changed),
+                    patch.dict("os.environ", {"TRIAGE_BACKEND": "local"}),
+                    redirect_stdout(io.StringIO()) as output,
+                ):
+                    exit_code = ci_triage_and_verify.main(["--base", "main"])
+                    report = json.loads(output.getvalue())
+                    self.assertEqual(report["triage"]["verdict"], "PASS_TO_VERIFIER")
+                    self.assertFalse(report["can_mark_solved"])
+                    self.assertFalse(report["points_eligible"])
+                    if other in changed:
+                        self.assertEqual(exit_code, 1)
+                        self.assertEqual(report["verification"]["verdict"], "FAIL")
+                    else:
+                        self.assertEqual(exit_code, 0)
+                        self.assertEqual(report["stage"], "human_review")
+                        self.assertIsNone(report["verification"])
 
 
 if __name__ == "__main__":

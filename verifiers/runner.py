@@ -35,12 +35,15 @@ def run_pipeline(
     triage_backend: str | None = None,
     record_graveyard: bool = False,
     timeout_seconds: int = 120,
+    *,
+    human_review_only: bool = False,
 ) -> dict[str, Any]:
     gate = DecisionGate(backend=triage_backend)
     decision = gate.evaluate(problem_id=problem_id, submission_dir=submission_dir, record_graveyard=record_graveyard)
-    if decision.verdict != "PASS_TO_VERIFIER":
+    if decision.verdict != "PASS_TO_VERIFIER" or human_review_only:
+        stage = "human_review" if decision.verdict == "PASS_TO_VERIFIER" else "triage"
         return {
-            "stage": "triage",
+            "stage": stage,
             "triage": decision.to_dict(),
             "verification": None,
             "can_mark_solved": False,

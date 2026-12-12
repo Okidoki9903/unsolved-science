@@ -6,7 +6,8 @@ Security invariants:
      file (`verifiers/`, `triage/`, `.github/workflows/`, `scripts/ci_triage_and_verify.py`)
      is rejected immediately so agents cannot tamper with the grader.
   2. System-1 Decision Gate runs first on every changed submission directory.
-  3. Passing submissions are dispatched to their domain verifier under a hard timeout.
+  3. Passing submissions are dispatched to their domain verifier under a hard timeout,
+     except reductions, which are reviewed by maintainers.
   4. Golden Rule: `can_mark_solved` is True ONLY when `verdict == "PASS"`,
      `strictly_beats_record == True`, and `not is_intermediate_or_modified`.
 """
@@ -74,18 +75,38 @@ def check_grader_readonly(files: list[str]) -> list[str]:
     return []
 
 
-def discover_changed_submission_targets(files: list[str]) -> list[tuple[str, pathlib.Path]]:
-    targets: dict[str, pathlib.Path] = {}
+def discover_changed_submission_targets(files: list[str]) -> dict[pathlib.Path, list[pathlib.Path]]:
+    targets: dict[pathlib.Path, list[pathlib.Path]] = {}
     for rel in files:
-        if not rel.startswith("submissions/solutions/"):
+        path = pathlib.Path(rel)
+        parts = path.parts
+        if len(parts) < 4 or parts[:2] != ("submissions", "solutions"):
             continue
-        parts = rel.split("/")
-        if len(parts) >= 3:
-            pid = parts[2].upper()
-            sub_dir = ROOT / "submissions" / "solutions" / parts[2]
-            if sub_dir.exists():
-                targets[pid] = sub_dir
-    return sorted(targets.items())
+        sub_dir = ROOT.joinpath(*parts[:3])
+        if sub_dir.is_dir():
+            targets.setdefault(sub_dir, []).append(pathlib.Path(*parts[3:]))
+    return targets
+
+
+def reduction_only(sub_dir: pathlib.Path, paths: list[pathlib.Path]) -> bool:
+    metadata_files: set[pathlib.Path] = set()
+    for path in paths:
+        if len(path.parts) == 1 and path.suffix == ".json":
+            metadata_files.add(sub_dir / path)
+        elif len(path.parts) >= 3 and path.parts[0] == "artifacts":
+            # The directory under artifacts/ shares the submission JSON's stem.
+            metadata_files.add(sub_dir / f"{path.parts[1]}.json")
+        else:
+            return False
+
+    for path in metadata_files:
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return False
+        if not isinstance(data, dict) or data.get("contribution_type") != "reduction":
+            return False
+    return bool(metadata_files)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -113,8 +134,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     failed = False
-    for pid, sub_dir in targets:
-        res = run_pipeline(problem_id=pid, submission_dir=sub_dir, timeout_seconds=args.timeout)
+    for sub_dir, paths in sorted(targets.items()):
+        res = run_pipeline(
+            problem_id=sub_dir.name.upper(),
+            submission_dir=sub_dir,
+            timeout_seconds=args.timeout,
+            human_review_only=reduction_only(sub_dir, paths),
+        )
         print(json.dumps(res, indent=2, ensure_ascii=False))
         if res["triage"]["verdict"] != "PASS_TO_VERIFIER":
             failed = True
