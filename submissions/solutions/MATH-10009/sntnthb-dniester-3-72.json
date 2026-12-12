@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10009",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Problem 3.72 (M. V. Sapir) from The Dniester Notebook (4th ed., 1993) \u2014 answering NO to both the main universal-algebra question and the weaker two-subset simultaneous linear dependence question over every field k (in particular every field of characteristic 0). Strictly disjoint from PRs #3421 (2.42), #4896 (3.105), #4899 (3.32), #4905 (2.70), #4907 (3.38), #4908 (2.34), #4909 (2.104), and #4917 (1.27). We construct a 9-dimensional unital commutative associative k-algebra R = SapirR(k) with basis {1, a, b, c, d, e, f1, f2, g} and nonzero radical products a^2 = c^2 = e, ab = f1, cd = f2, b^2 = d^2 = g (R_0^3 = 0), and two 2-element subsets U1 = {a, b}, U2 = {c, d}. Each of U1, U2 becomes k(t)-linearly dependent under an explicit unital embedding (phi1, phi2) into a 6-dimensional unital commutative associative k(t)-algebra A = WitnessA(k), yet for every field extension F >= k, every F-algebra B (not necessarily finite-dimensional, unital, associative, or commutative), and every embedding iota : R -> B, simultaneous F-linear dependence forces lambda^2 iota(e) = iota(g) = mu^2 iota(e), hence lambda = +-mu and iota(f1) = +-iota(f2), contradicting injectivity. Formalized in 2,112 lines of standalone Init-only Lean 4 v4.36.0 (standard axioms only) and verified via verify_all.py.",
+  "date": "2026-12-12",
+  "proof_file": "artifacts/sntnthb-dniester-3-72/Dniester372.lean",
+  "artifact_file": "artifacts/sntnthb-dniester-3-72/README.md",
+  "references": [
+    "https://github.com/sntntHb/dniester-problem-3-72-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Dniester Notebook Problem 3.72 Sapir linearly dependent",
+      "Sapir algebra extension finite-dim linearly dependent",
+      "Dniester 3.72 universal algebra simultaneous dependence"
+    ],
+    "claim_delta": "Dniester Notebook Problem 3.72 (M. V. Sapir) asks whether a universal finite-dimensional F_R-algebra A_R or even simultaneous dependence of two finite subsets U1, U2 always exists; this submission refutes both over every field k via a 9-dim commutative associative algebra in 2,112 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves both parts of Dniester Notebook Problem 3.72 (M. V. Sapir) over every field k (including characteristic 0) via an explicit 9-dim unital commutative associative algebra R and 6-dim k(t)-witness algebra A in 2,112 lines of Init-only Lean 4.36.0.",
+    "why_it_matters": "Shows that even for finite-dimensional commutative associative algebras over any field, individually achievable scalar-extension linear dependencies can be mutually incompatible across all algebra embeddings.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves both questions of named open Problem 3.72 (M. V. Sapir) of The Dniester Notebook unconditionally over every field k in 2,112 lines of Init-only Lean 4.36.0, strictly disjoint from all prior MATH-10009 PRs.",
+    "if_scaled": "If extended to characterize which collections of linear-dependence conditions are jointly realizable under scalar-extension embeddings, this quadratic-relation obstruction method could clarify finite-dimensional representation limits of algebras.",
+    "limits": "Refutes both the universal algebra and two-subset simultaneous dependence questions over every field k; deciding joint realizability for general families of subsets in an arbitrary algebra R remains open."
+  },
+  "payload": {
+    "problem_id": "MATH-10009",
+    "paper": "The Dniester Notebook: Unsolved Problems in the Theory of Rings and Modules (4th ed., 1993), Problem 3.72 (M. V. Sapir)",
+    "resolved_problem": "Problem 3.72 (Negative resolution of both main and two-subset questions over every field k, strictly disjoint from PRs #3421, #4896, #4899, #4905, #4907, #4908, #4909, #4917)",
+    "lean4_formal_verification": {
+      "file": "Dniester372.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Dniester372.phi1_dep_ab",
+        "Dniester372.phi2_dep_cd",
+        "Dniester372.no_simultaneous_dependence",
+        "Dniester372.dniester_3_72_disproof",
+        "Dniester372.dniester_3_72_char_zero"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-dniester-3-72/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/dniester-problem-3-72-lean4"
+  }
+}
