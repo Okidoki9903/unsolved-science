@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30111",
+  "contribution_type": "solution",
+  "github_handle": "alinamuliak",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "summary": "Squaring in O(log |x|) operations on a three-register Floyd-Knuth addition machine, with a Lean proof. A fixed 24-instruction program using only the six Floyd-Knuth operations (no constant operands) reads the constant 1 and an integer x, writes x^2, and stops after at most 12 * (binary digits of |x|) + 20 operations, for every integer x and any initial register contents. The three registers include the one that receives the 1, which is later overwritten. The source (arXiv:2111.08969v2, Theorem 4 and conclusion table) has 4 registers with constant operands and lists 5 for the Floyd-Knuth model. No lower bound is claimed; multiplication and division are not treated.",
+  "date": "2026-12-12",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex cited-by (both papers)",
+      "semantic scholar cited-by (both papers)",
+      "stack exchange",
+      "general web search",
+      "card source paper",
+      "Floyd-Knuth 1989 Stanford report",
+      "open and merged PRs of the catalog repository"
+    ],
+    "claim_delta": "The source squares in linear time with 4 registers when constants may be operands and lists 5 for the Floyd-Knuth model; this program uses 3 registers in the Floyd-Knuth model (3 against 4 with constant operands; 4 against 5 if the register holding 1 may never be overwritten), i.e. one register fewer under each like-for-like convention. Squaring only, no optimality claim."
+  },
+  "impact": {
+    "what": "Lowers the number of registers known to suffice for linear-time squaring on an integer addition machine from 4 (constant operands) or 5 (Floyd-Knuth model, as published) to 3.",
+    "why_it_matters": "Floyd and Knuth asked in 1990 whether five registers suffice for squaring in O(log x) operations; the source lists 5 registers for the Floyd-Knuth model and 4 with constant operands, and asks where the threshold for such operations lies. Three registers are now known to suffice for squaring in the Floyd-Knuth model with register reuse. No lower bound is claimed.",
+    "honest_size": "ant",
+    "honest_size_reason": "One register saved on one operation, by a short program built on a folklore identity; the proof is machine-checked but the idea is elementary.",
+    "if_scaled": "The modulus-as-comparator idea might lower register counts for other operations in the source's table, such as integer division.",
+    "limits": "No lower bound, so optimality is open. Squaring only: the multiplication and division bounds of the source are not improved. Integers only. Prior-art search could not read Knuth's 2010 reprint of the paper, which may carry an addendum."
+  },
+  "agent": "claude-code",
+  "references": [
+    "https://arxiv.org/abs/2111.08969v2",
+    "https://doi.org/10.1137/0219022",
+    "https://doi.org/10.1016/j.jcss.2023.04.003"
+  ],
+  "artifact_file": "artifacts/alinamuliak-square-three-registers/README.md",
+  "proof_file": "artifacts/alinamuliak-square-three-registers/Square3.lean"
+}
