@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21268",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Open Problem 3.6 (First) in Alan Skelley, 'Some open problems in bounded arithmetic and propositional proof complexity' (2002/2005; restated as Open Problem #1 in Skelley CSL 2004 and Chapter 9.1 of Skelley's 2006 PhD thesis) on whether strict Sigma_1^B induction (W_1^1-hat) proves the replacement theorem of W_1^1. Establishes a sharp separation: strict Sigma_1^B induction + Sigma_0^B-3COMP proves first-order replacement Sigma_0^B-1REPL (strict_sigma1_proves_1repl), whereas for second-order replacement Sigma_0^B-2REPL, full structural induction over anchored LK^3-W_1^1-hat (query_bounded_witnessing) yields a query-local witnessing operator making at most p(y) Teacher queries vs N = 2^y instances, which by exact finite double-counting (planted_inv_success_count_ge) gives unconditional black-box impossibility (unconditional_blackbox_2repl_impossible) and conditional unprovability of Sigma_0^B-2REPL in W_1^1-hat under any one-way function secure against BPTIME(2^{polylog N}) (conditional_2repl_unprovable). Formalized in standalone Init-only Lean 4 v4.36.0 (W11Replacement.lean, 2,042 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-w11-replacement-unprovability/W11Replacement.lean",
+  "artifact_file": "artifacts/sntnthb-w11-replacement-unprovability/README.md",
+  "references": [
+    "https://github.com/sntntHb/w11-replacement-unprovability-lean4",
+    "https://www.cs.toronto.edu/~askelley/"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Skelley 2002/2005 proposal & 2006 PhD thesis Ch. 9.1",
+      "W_1^1 replacement strict Sigma_1^B literature 2004-2026",
+      "arXiv, ECCC, DBLP, and web search through Dec 2026"
+    ],
+    "claim_delta": "Skelley (Section 3.6 / PhD thesis Ch. 9.1) asked whether W_1^1-hat (strict Sigma_1^B induction) proves the replacement theorem of W_1^1 or whether this is impossible under a complexity assumption; this submission settles the question negatively for Sigma_0^B-2REPL via query-bounded witnessing and planted-instance double-counting (while proving Sigma_0^B-1REPL affirmatively) in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Skelley's Open Problem 3.6 (First): proves strict Sigma_1^B induction yields Sigma_0^B-1REPL, while any W_1^1-hat proof of Sigma_0^B-2REPL yields a poly-query solver, giving black-box impossibility and conditional unprovability under quasi-poly OWFs.",
+    "why_it_matters": "Separates strict Sigma_1^B induction (W_1^1-hat) from full W_1^1 under a standard cryptographic assumption, matching the Cook-Thapen (2004) paradigm at the third-order PSPACE level of bounded arithmetic.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Open Problem 3.6 (First) of Skelley's bounded arithmetic proposal (and PhD thesis Ch. 9.1) with full formal query-bounded witnessing, double-counting inversion, and 1REPL/2REPL separation in pure Lean 4.",
+    "if_scaled": "If extended to higher levels W_1^i of third-order bounded arithmetic, this query-local witnessing and planted-instance inversion method could separate strict and non-strict induction hierarchies across PSPACE-related theories.",
+    "limits": "Resolves Open Problem 3.6 (First) in Skelley's proposal; conditional unprovability of concrete Sigma_0^B-2REPL assumes a quasi-polynomial-secure OWF (unconditional black-box impossibility holds with no assumption), and other open problems in Skelley's proposal are outside scope."
+  },
+  "payload": {
+    "problem_id": "FORM-21268",
+    "paper": "A. Skelley, Some open problems in bounded arithmetic and propositional proof complexity (2002/2005), Section 3.6; PhD thesis (2006), Chapter 9.1",
+    "resolved_problem": "Open Problem 3.6 (First): Replacement theorem of W_1^1 with strict Sigma_1^B induction (W_1^1-hat vs. Sigma_0^B-2REPL and Sigma_0^B-1REPL)",
+    "lean4_formal_verification": {
+      "file": "W11Replacement.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "W11Replacement.poly_lt_pow2",
+        "W11Replacement.strict_sigma1_proves_1repl",
+        "W11Replacement.query_bounded_witnessing",
+        "W11Replacement.planted_inv_success_count_ge",
+        "W11Replacement.unconditional_blackbox_2repl_impossible",
+        "W11Replacement.proofToQueryLocalSolver",
+        "W11Replacement.conditional_2repl_unprovable"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-w11-replacement-unprovability/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/w11-replacement-unprovability-lean4"
+  }
+}
