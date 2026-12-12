@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21756",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles resolution and 3,519-line standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms) formalization of Remark 2 (zero-norm left polynomials, nu(C) = 0) from Z. Li, D. F. Scharler, and H.-P. Schrocker ('Factorization results for left polynomials in some associative real algebras: State of the art, applications, and open questions', arXiv:1803.06194, J. Comput. Appl. Math. 349, 2019, pp. 508-522). Proves: (1) explicit involutive K-algebra isomorphism Phi: S_K -> M_2(K) (normPoly_eq_zero_iff) and constructive companion-matrix row peeling over any Quadratic Factor Property (QFP) field K (row_peeling_exists); (2) Main Theorem A (zero_norm_def2_factorization_iff, conjugate_annihilation_iff_right_ideal, zero_norm_def2_two_param_family): Definition-2 factorizability C = c_n(t-h_1)...(t-h_n) holds iff c_n* C = 0 iff every c_k lies in c_n S_K, with an injective 2-parameter family whenever factorizable; (3) Main Theorem B (rank1_decomp_of_det_zero, zero_norm_sandwich_iff, zero_norm_universal_sandwich, no_mid_sandwich_t2_plus_1): exact position-k sandwich factorization iff criterion via Euclidean Bezout rank-1 decomposition M = g u v^T, proving every nonzero zero-norm C in S_K[t] has a sandwich factorization (at k = d_u), while diag(t^2+1, 0) has no k = 1 sandwich over any ordered field; (4) Main Theorem C (dualQuat_zero_norm_iff, dualQuat_zero_norm_4n_family): zero-norm dual quaternion polynomials are exactly eps*Q with 4n-parameter lifting; and (5) Main Theorem D (sharpness_qfp_cubic_obstruction): sharpness of QFP via irreducible cubics. Completely disjoint from PR #3766 and PR #3317.",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:1803.06194 (Li-Scharler-Schrocker, Remark 2)",
+      "zero-norm quaternion polynomial literature through Dec 2026",
+      "unsolved-science PRs #3766, #3317 (disjoint: Sec. 5.5)"
+    ],
+    "claim_delta": "Resolves Remark 2 of arXiv:1803.06194 for all zero-norm split and dual quaternion left polynomials (Def-2 iff criterion, universal sandwich factorization iff criterion, dual quaternion 4n-family, QFP sharpness) in standalone Init-only Lean 4, disjoint from PR #3766."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 proof establishing the complete factorization theory of zero-norm left polynomials in split and dual quaternions (Remark 2 of arXiv:1803.06194).",
+    "why_it_matters": "Resolves the zero-norm gap explicitly left open by Li-Scharler-Schrocker (2019) and Scharler-Schrocker (2021) across arbitrary degree over any QFP/ordered field.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves Remark 2 (zero-norm left polynomials in split and dual quaternions) across arbitrary degree in standalone Lean 4; unbounded non-generic motion polynomials (Sec. 5.4) and higher-dimensional Clifford algebras remain open.",
+    "if_scaled": "The companion-matrix row peeling and Bezout rank-1 decomposition framework could potentially extend to degenerate left polynomials in higher-dimensional Clifford algebras.",
+    "limits": "Resolves Remark 2 for zero-norm left polynomials in split quaternions S_K[t] (over QFP fields, char != 2) and dual quaternions DH_K[t] (over ordered fields); Sec. 5.4 unbounded motion polynomials and higher-dimensional Clifford algebras remain open."
+  },
+  "proof_file": "artifacts/sntnthb-zero-norm-factorization/Form21756ZeroNorm.lean",
+  "artifact_file": "artifacts/sntnthb-zero-norm-factorization/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1803.06194",
+    "https://github.com/sntntHb/zero-norm-quaternion-factorization-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "Form21756.normPoly_eq_zero_iff",
+      "Form21756.row_peeling_exists",
+      "Form21756.zero_norm_def2_factorization_iff",
+      "Form21756.zero_norm_def2_two_param_family",
+      "Form21756.zero_norm_sandwich_iff",
+      "Form21756.zero_norm_universal_sandwich",
+      "Form21756.no_mid_sandwich_t2_plus_1",
+      "Form21756.dualQuat_zero_norm_iff",
+      "Form21756.dualQuat_zero_norm_4n_family",
+      "Form21756.sharpness_qfp_cubic_obstruction"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/zero-norm-quaternion-factorization-lean4"
+  }
+}
