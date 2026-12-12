@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21575",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves A. Kostochka's Conjecture (Problem 15, p. 355) from J. Bang-Jensen and B. Toft, 'Unsolved problems presented at the Julius Petersen Graph Theory Conference', Discrete Mathematics 101 (1992), 351-360, for every integer k >= 2. Kostochka conjectured that every 2k-edge-connected graph with minimum degree delta(G) >= 2k + 1 has an edge-partition into simple paths of length at least 2k + 1 (true for k = 1). For every k >= 2 and every 2 <= m <= k, the graph G_{k,m} = K_{2k+3} - M_m (obtained from K_{2k+3} by deleting m pairwise vertex-disjoint edges) has minimum degree 2k + 1, is (2k + 1)-edge-connected (hence 2k-edge-connected), and has |E(G_{k,m})| = 2k^2 + 5k + 3 - m edges, which lies strictly between (k+1)(2k+2) and (k+2)(2k+1); since every simple path on 2k+3 vertices has length at most 2k+2, no partition into simple paths of length >= 2k+1 can exist. Smallest counterexample: K_7 - M_2 (7 vertices, 19 edges, delta = lambda = 5 >= 4). Formalized in standalone Init-only Lean 4 v4.36.0 (KostochkaProblem15Disproof.lean, 1,207 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-kostochka-problem15-disproof/KostochkaProblem15Disproof.lean",
+  "artifact_file": "artifacts/sntnthb-kostochka-problem15-disproof/README.md",
+  "references": [
+    "https://github.com/sntntHb/kostochka-problem15-disproof-lean4",
+    "https://doi.org/10.1016/0012-365X(92)90616-N"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Bang-Jensen & Toft 1992 Discrete Math. 101 p. 355 PDF",
+      "Favaron-Genest-Kouider 2010 & Botler-Mota-Wakabayashi",
+      "arXiv, OpenAlex, and web search through Dec 2026"
+    ],
+    "claim_delta": "Kostochka (Problem 15, Bang-Jensen & Toft 1992) conjectured that every 2k-edge-connected graph with delta(G) >= 2k + 1 admits an edge-partition into paths of length >= 2k + 1; this submission disproves the conjecture for every k >= 2 via the explicit (2k+1)-edge-connected family K_{2k+3} - M_m (2 <= m <= k), formalized in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Disproves A. Kostochka's Problem 15 (Julius Petersen Graph Theory Conference / Discrete Math. 101, 1992) for every integer k >= 2 via the explicit (2k+1)-edge-connected graph family K_{2k+3} - M_m (2 <= m <= k, smallest K_7 - M_2), formalized in Init-only Lean 4.",
+    "why_it_matters": "Shows that relaxing (2k+1)-regularity to delta(G) >= 2k + 1 causes Kostochka's long-path edge-partition conjecture to fail for every k >= 2 even under (2k+1)-edge-connectivity, explaining why later work focused on the regular case.",
+    "honest_size": "brick",
+    "honest_size_reason": "Disproves Problem 15 of the 27-problem Bang-Jensen & Toft (1992) collection for every integer k >= 2 with an explicit infinite family and full Lean 4 proof, while the (2k+1)-regular case and other problems in the collection remain separate.",
+    "if_scaled": "If combined with Frobenius-semigroup edge-count obstructions on small-order dense graphs, this method could identify sharp order or regularity thresholds required for long-path decompositions of highly edge-connected graphs.",
+    "limits": "Disproves the verbatim delta(G) >= 2k + 1 conjecture of Problem 15 for all k >= 2; the restricted (2k+1)-regular variant (Favaron-Genest-Kouider / Botler-Mota-Wakabayashi) and other problems in Bang-Jensen & Toft (1992) remain open."
+  },
+  "payload": {
+    "problem_id": "FORM-21575",
+    "paper": "J. Bang-Jensen and B. Toft, Unsolved problems presented at the Julius Petersen Graph Theory Conference, Discrete Mathematics 101 (1992), 351-360 (Problem 15, p. 355)",
+    "resolved_problem": "Problem 15 (A. Kostochka): Disproof for every integer k >= 2 via G_{k,m} = K_{2k+3} - M_m (2 <= m <= k)",
+    "lean4_formal_verification": {
+      "file": "KostochkaProblem15Disproof.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "KostochkaProblem15.kostochka_problem15_disproved_all_k_ge_2",
+        "KostochkaProblem15.kostochka_problem15_disproved_k2",
+        "KostochkaProblem15.kostochka_problem15_false"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-kostochka-problem15-disproof/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/kostochka-problem15-disproof-lean4"
+  }
+}
