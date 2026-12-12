@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10106",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "C++20 integer enumeration", "Python exact-cover cross-check"],
+  "date": "2026-12-09",
+  "summary": "An exact census excludes all proper minimal Sudoku puzzles larger than 40 clues that share at least 36 given cell-digit pairs with either published 40-clue anchor. At exact overlap 37, requiring only added clues to be essential admits 347,162,307 and 336,626,781 unique puzzles of at least 41 clues, reaching 47 clues in both neighborhoods.",
+  "artifact_file": "artifacts/siddsg7-record-neighborhoods/results.json",
+  "proof_file": "artifacts/siddsg7-record-neighborhoods/README.md",
+  "reduction": {
+    "target": "Determine the largest proper minimal puzzles near both published 40-clue examples and quantify the effect of testing new clues alone",
+    "argument": "Enumerate all completions of retained anchor clues. A unique puzzle is a hitting set of disagreement masks, with private masks certifying essentiality of additions and alternative completions certifying essentiality of each retained clue. All branch pruning follows from these conditions."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Gives exact counts by overlap with both 40-clue anchors, allowing arbitrarily many added clues and changed completed grids, plus the full distribution to 47 clues under essentiality of additions alone.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "Sudoku Players Forum discovery thread", "Dobrichev's 40-clue puzzle collection"],
+    "prior_art": [
+      {"source": "other", "ref": "https://web.archive.org/web/20241103181752/http:/forum.enjoysudoku.com/high-clue-tamagotchis-t30020-135.html", "relation": "related"},
+      {"source": "arxiv", "ref": "https://arxiv.org/abs/1201.0749", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Bounds record-sized minimal Sudoku in both published neighborhoods and counts the much larger pool that survives only the added-clue tests.",
+    "why_it_matters": "Separates the number of constraints needed to restore uniqueness from the requirement that old givens stay essential.",
+    "honest_size": "ant",
+    "honest_size_reason": "A complete result at the stated overlap thresholds for two real record-sized puzzles.",
+    "if_scaled": "The same private-witness pruning could extend to more distant neighborhoods or the known 39-clue collection.",
+    "limits": "This search leaves the unrestricted 9 by 9 maximum open. Counts concern literal puzzles and the stated exact overlaps."
+  },
+  "references": [
+    "https://web.archive.org/web/20241103181752/http:/forum.enjoysudoku.com/high-clue-tamagotchis-t30020-135.html",
+    "https://sites.google.com/site/dobrichev/sudoku-puzzle-collections",
+    "https://arxiv.org/abs/1201.0749"
+  ]
+}
