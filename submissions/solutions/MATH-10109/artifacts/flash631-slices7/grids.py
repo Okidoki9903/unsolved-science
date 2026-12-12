@@ -1,4 +1,4 @@
-"""Check the 280-point obstruction. Python 3.12 and NumPy, integer operations only."""
+"""Check the 276-point obstruction. Python 3.12 and NumPy, integer operations only."""
 from collections import defaultdict
 from itertools import product
 from pathlib import Path
@@ -21,12 +21,12 @@ def H(x, y, z):
 def allowed(x, y, z, mode="-"):
     x, y, z = sorted((x, y, z))
     n = x + y + z
-    if n > 112 or (n >= 110 and not H(x, y, z)):
+    if n > 112 or (n >= 107 and not H(x, y, z)):
         return False
     if mode == "H":
         return H(x, y, z)
     if mode == "N":
-        return y + z <= 87 and (y, z) != (42, 45)
+        return y + z <= 87
     if mode == "S":
         return y + z <= 85 or (y, z) == (41, 45)
     return mode == "-"
@@ -52,6 +52,8 @@ def check(a, b, c, modes, coeff):
             continue
         # Pair every second row with every third row. Check the nine non-row lines.
         ok = np.ones((len(B), len(D)), dtype=bool)
+        if a+b >= 221 and u[0] <= 22:
+            ok &= B[:, 0, None] > 22
         for i, j in product(range(3), repeat=2):
             ok &= legal[u[i], B[:, j, None], D[None, :, (-i-j) % 3]]
         j, k = np.nonzero(ok)
@@ -89,21 +91,20 @@ def verify():
         assert max(map(abs, weights[t][modes])) <= 100000
     cases = set()
     for a, b in product(range(113), repeat=2):
-        c = 280-a-b
+        c = 276-a-b
         if a >= b >= c >= 0:
             q, h = moments(a, b, c)
-            if q > 0 and -h*(2187-280) >= q*(280**2-2187):
+            if q > 0 and -h*(2187-276) >= q*(276**2-2187):
                 cases.add((a, b, c))
     assert set(weights) == cases
     count = total = 0
     for t in sorted(cases):
         a, b, c = t
-        # Only the four branch patterns justified in the accompanying proof.
-        expected = {"--"}
-        if a in (107, 108, 109):
-            expected = {"H-", "N-"}
-            if b >= 107 and a+b >= 216:
-                expected = {"H-", "NH", "SS" if b >= 108 else "SN"}
+        expected = {
+            (105, 105): {"H-", "NH", "NN"},
+            (106, 105): {"H-", "S-"},
+            (106, 106): {"H-", "SH", "SS"},
+        }.get((a, b), {"--"})
         assert set(weights[t]) == expected, (t, expected)
         for modes, z in weights[t].items():
             n, low = check(a, b, c, modes, z)
@@ -111,7 +112,7 @@ def verify():
             count += 1
             total += n
     print(len(cases), "anchors,", count, "branches,", total, "grids")
-    assert (len(cases), count, total) == (29, 41, 29723579)
+    assert (len(cases), count, total) == (46, 51, 19101179)
 
 
 if __name__ == "__main__":

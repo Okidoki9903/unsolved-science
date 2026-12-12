@@ -186,6 +186,29 @@ def placements(points, parts):
                         for j, y in coordinates)
 
 
+def delta():
+    # Barycentric coordinates i, j, 2-i-j. Axes over each vertex, cubes over midpoints.
+    points = []
+    for i, j in product(range(3), repeat=2):
+        if i+j <= 2:
+            vertex = 2 in (i, j, 2-i-j)
+            for v in product(range(3), repeat=3):
+                if v.count(0) == (2 if vertex else 0):
+                    points.append(encode((i, j)+v))
+    assert len(points) == 42 and cap(points)
+    counts = Counter()
+    for u in normals(1, SIZE):
+        sections = fibers(points, u)
+        sizes = tuple(sorted(map(len, sections)))
+        for r in sections:
+            if len(r) == 18:
+                assert any(len(s) == 9 for v in normals(1, SIZE) if v != u for s in fibers(r, v))
+                counts[sizes] += 1
+    assert counts == {(6, 18, 18): 8, (7, 17, 18): 18, (12, 12, 18): 6}
+    assert any(len(s) == 20 for v in normals(1, SIZE) for s in fibers(points, v))
+    print("Delta 18-sections containing a 9-point three-flat", dict(counts))
+
+
 def check():
     points, normal = template()
     parts = linear_parts(points)
@@ -219,4 +242,5 @@ def check():
 
 
 if __name__ == "__main__":
+    delta()
     check()
