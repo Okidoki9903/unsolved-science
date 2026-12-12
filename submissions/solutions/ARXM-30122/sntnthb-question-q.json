@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30122",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Affirmative resolution of Section 3.2(b) Question (Q) from Erhard Neher, 'Steinberg groups for Jordan pairs - an introduction with open problems' (arXiv:1901.01313v1), formalized from first principles in 2,054 lines of standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms). Constructs the word-quotient rank-one Steinberg group St(J) with universal property St.lift and proves central closedness for every unital quadratic division Jordan algebra J over any field F not in {F_2, F_3, F_4, F_5, F_9} (arbitrary dimension, special or exceptional, odd characteristic or characteristic 2) plus J = F_5, thereby settling Question (Q) for every finite-dimensional division Jordan algebra J not in {F_2, F_3, F_4, F_9}, with concrete non-vacuity instances over F_5, F_7, F_8, and 2D F_49/F_7. Disjoint from PRs #2858 (Conjecture C), #3252 (Loos without DCC), and #1728 (spec audit).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:1901.01313v1 (Neher 2019, Section 3.2(b) Question Q)",
+      "Loos-Neher (2019) & Voronetsky (2024-2025) through Dec 2026",
+      "unsolved-science PRs #2858, #3252, #1728 (disjoint)"
+    ],
+    "claim_delta": "Proves central closedness of rank-one Steinberg groups St(J) for all unital division Jordan algebras over fields F not in {F_2, F_3, F_4, F_5, F_9} plus J = F_5 (covering all finite-dimensional division Jordan algebras outside {F_2, F_3, F_4, F_9}) in standalone pure Lean 4."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 proof of central closedness of rank-one Steinberg groups St(J) for unital division Jordan algebras over arbitrary fields outside {F_2, F_3, F_4, F_5, F_9} and for J = F_5.",
+    "why_it_matters": "Extends Steinberg's 1981 central closedness theorem from fields to general (including non-associative and exceptional) unital division Jordan algebras, answering Neher's Section 3.2(b) Question (Q) for all finite-dimensional division Jordan algebras.",
+    "honest_size": "brick",
+    "honest_size_reason": "Answers Question (Q) affirmatively for all unital division Jordan algebras over fields outside {F_2, F_3, F_4, F_5, F_9} plus J = F_5 in standalone Lean 4; infinite-dimensional algebras with centroid in {F_2, F_3, F_4, F_9} remain open.",
+    "if_scaled": "The matrix-free torus-commutator centrality and alternating-cocycle vanishing method could potentially extend to infinite-dimensional division Jordan algebras over small finite centroids.",
+    "limits": "Proved for all unital division Jordan algebras J over any field F not in {F_2, F_3, F_4, F_5, F_9} plus J = F_5 (covering all finite-dimensional J not in {F_2, F_3, F_4, F_9}); infinite-dimensional division Jordan algebras with centroid in {F_2, F_3, F_4, F_9} remain open."
+  },
+  "proof_file": "artifacts/sntnthb-question-q/JordanSteinberg.lean",
+  "artifact_file": "artifacts/sntnthb-question-q/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1901.01313",
+    "https://github.com/sntntHb/jordan-steinberg-centrally-closed-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "JordanSteinberg.st_perfect",
+      "JordanSteinberg.st_centrally_closed_of_omega_trivial",
+      "JordanSteinberg.st_centrally_closed_char_ne_two",
+      "JordanSteinberg.st_centrally_closed_char_two",
+      "JordanSteinberg.st_centrally_closed_prime_field",
+      "JordanSteinberg.st_F5_centrally_closed",
+      "JordanSteinberg.st_F7_centrally_closed",
+      "JordanSteinberg.st_F8_centrally_closed",
+      "JordanSteinberg.st_F49OverF7_centrally_closed"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/jordan-steinberg-centrally-closed-lean4"
+  }
+}
