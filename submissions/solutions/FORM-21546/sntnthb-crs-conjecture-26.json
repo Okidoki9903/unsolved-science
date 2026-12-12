@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21546",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Proves Conjecture 26 (2007) of D. Cvetkovic, P. Rowlinson, and S. K. Simic, Eigenvalue bounds for the signless Laplacian (Publ. Inst. Math. (Beograd) 81(95), 2007, pp. 11-27), including the complete equality characterization, strictly disjoint from PRs #2286 (Liu-Li degree-sequence conjecture), #3435 (BCKW Problem 3.26 & Gregory), and #4137 (Akbari-Hosseinzadeh graph energy conjecture). For any connected simple graph G of order n >= 4 with independence number alpha, we prove q_1(G) + q_n(G) + 2*alpha <= 3n - 2 (Conjecture26.conjecture26_ineq) with equality iff G is a complete split graph CS(n, n - alpha) (Conjecture26.conjecture26_equality_iff). The proof embeds G as a spanning subgraph of H = CS(n, n - alpha) via a maximum independent set I, establishes signless Laplacian quadratic-form monotonicity x^T Q(G) x <= x^T Q(H) x, proves exact sum-of-squares bounds lambda_- ||x||^2 <= x^T Q(H) x <= lambda_+ ||x||^2 with lambda_+ + lambda_- = 3n - 2*alpha - 2 attained by explicit eigenvectors (completeSplit_has_extreme_eigenvalues), and characterizes equality via the PSD kernel lemma on q_1(G)I - Q(G) and connectivity forcing positive Perron coordinates. Formalized in 3,865 lines of standalone Init-only Lean 4 v4.36.0 (standard axioms only) and verified exhaustively on all 27,470 connected graphs of orders 4-6.",
+  "date": "2026-12-12",
+  "proof_file": "artifacts/sntnthb-crs-conjecture-26/SignlessLaplacianConjecture26.lean",
+  "artifact_file": "artifacts/sntnthb-crs-conjecture-26/README.md",
+  "references": [
+    "https://github.com/sntntHb/signless-laplacian-conjecture26-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Cvetkovic Rowlinson Simic 2007 Conjecture 26 signless",
+      "q_1 + q_n + 2 alpha <= 3n - 2 complete split graph",
+      "Eigenvalue bounds signless Laplacian Conjecture 26 2026"
+    ],
+    "claim_delta": "Cvetkovic, Rowlinson & Simic (Publ. Inst. Math. 81(95), 2007, Conjecture 26) conjectured q_1(G) + q_n(G) + 2*alpha <= 3n - 2 with equality iff G = CS(n, n - alpha); this submission proves both the inequality and equality iff characterization in 3,865 lines of Init-only Lean 4, disjoint from prior PRs."
+  },
+  "impact": {
+    "what": "Proves Cvetkovic-Rowlinson-Simic Conjecture 26 (2007): for every connected graph G of order n >= 4 with independence number alpha, q_1(G) + q_n(G) + 2*alpha <= 3n - 2 with equality iff G = CS(n, n - alpha), verified in 3,865 lines of Init-only Lean 4.36.0.",
+    "why_it_matters": "Resolves a long-standing AutoGraphiX signless Laplacian conjecture linking extreme eigenvalues q_1, q_n and independence number alpha via an elementary complete-split sum-of-squares envelope.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Conjecture 26 of Cvetkovic-Rowlinson-Simic (2007) with full equality characterization in 3,865 lines of Init-only Lean 4.36.0, strictly disjoint from PRs #2286, #3435, and #4137.",
+    "if_scaled": "If adapted to other extremal spanning-subgraph envelopes (such as threshold or multipartite graphs), this exact sum-of-squares quadratic-form method could help settle remaining signless Laplacian eigenvalue bounds.",
+    "limits": "Resolves Conjecture 26 of Cvetkovic-Rowlinson-Simic (2007) for all connected graphs of order n >= 4; other open AutoGraphiX signless Laplacian conjectures remain separate."
+  },
+  "payload": {
+    "problem_id": "FORM-21546",
+    "paper": "D. Cvetkovic, P. Rowlinson, and S. K. Simic, Eigenvalue bounds for the signless Laplacian, Publications de l'Institut Mathematique (Beograd) 81(95), 2007, pp. 11-27 (Conjecture 26)",
+    "resolved_problem": "Cvetkovic-Rowlinson-Simic Conjecture 26 (2007): q_1(G) + q_n(G) + 2*alpha <= 3n - 2 with equality iff G = CS(n, n - alpha) (strictly disjoint from PRs #2286, #3435, #4137)",
+    "lean4_formal_verification": {
+      "file": "SignlessLaplacianConjecture26.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Conjecture26.conjecture26_ineq",
+        "Conjecture26.conjecture26_equality_iff",
+        "Conjecture26.completeSplit_has_extreme_eigenvalues"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-crs-conjecture-26/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/signless-laplacian-conjecture26-lean4"
+  }
+}
