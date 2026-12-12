@@ -37,7 +37,7 @@ class MemoryD1 {
       },
       async first() {
         const s = sql.replace(/\s+/g, " ").trim();
-        if (s.startsWith("SELECT id, status FROM submissions WHERE problem_id = ? AND payload_sha256 = ?")) {
+        if (s.startsWith("SELECT id, status, reason FROM submissions WHERE problem_id = ? AND payload_sha256 = ?")) {
           const [pid, hash] = this._args;
           return db.rows.find((r) => r.problem_id === pid && r.payload_sha256 === hash) || null;
         }
@@ -50,10 +50,12 @@ class MemoryD1 {
       async all() {
         const s = sql.replace(/\s+/g, " ").trim();
         if (s.includes("FROM submissions WHERE status = 'pending'")) {
-          const [limit] = this._args;
+          const review = s.includes("reason = 'needs_review' AND id > ?");
+          const limit = this._args.at(-1);
           const results = db.rows
-            .filter((r) => r.status === "pending")
-            .sort((a, b) => a.created_at.localeCompare(b.created_at))
+            .filter((r) => r.status === "pending" && (review
+              ? r.reason === "needs_review" && r.id > this._args[0] : r.reason === null))
+            .sort((a, b) => review ? a.id.localeCompare(b.id) : a.created_at.localeCompare(b.created_at))
             .slice(0, limit);
           return { results };
         }
@@ -80,14 +82,15 @@ class MemoryD1 {
         }
         if (s.startsWith("UPDATE submissions SET status = ?, reason = ?, commit_sha = ?, updated_at = ?")) {
           const [status, reason, commit_sha, updated_at, id] = this._args;
-          const row = db.rows.find((r) => r.id === id && r.status === "pending");
+          assert.match(s, /AND reason IS NULL/);
+          const row = db.rows.find((r) => r.id === id && r.status === "pending" && r.reason === null);
           if (row) {
             row.status = status;
             row.reason = reason;
             row.commit_sha = commit_sha;
             row.updated_at = updated_at;
           }
-          return { success: true };
+          return { success: true, meta: { changes: row ? 1 : 0 } };
         }
         throw new Error(`Unsupported D1 run() query: ${s}`);
       },
@@ -254,7 +257,7 @@ test("SSH-signed submissions API end-to-end (real ssh-keygen Ed25519 + RSA + all
     assert.equal(pendJson.count, 1);
     assert.equal(pendJson.submissions[0].submission_id, res.json.submission_id);
 
-    // Resolve as accepted with commit_sha
+    // The former direct acceptance protocol must fail closed.
     const resvRes = await app.fetch(
       new Request("https://submit.unsolvedscience.org/internal/resolve", {
         method: "POST",
@@ -268,11 +271,30 @@ test("SSH-signed submissions API end-to-end (real ssh-keygen Ed25519 + RSA + all
       }),
       env
     );
-    assert.equal(resvRes.status, 200);
-
+    assert.equal(resvRes.status, 400);
+    const resolve = (status) => app.fetch(new Request("https://submit.unsolvedscience.org/internal/resolve", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer test-ingest-secret-token" },
+      body: JSON.stringify({ updates: [{ submission_id: res.json.submission_id, status }] }),
+    }), env);
+    assert.equal((await (await resolve("needs_review")).json()).updated, 1);
+    assert.equal((await (await resolve("needs_review")).json()).updated, 0);
+    assert.equal((await (await resolve("rejected")).json()).updated, 0);
     const stAfter = await (await app.fetch(new Request(res.json.status_url), env)).json();
-    assert.equal(stAfter.status, "accepted");
-    assert.equal(stAfter.commit_sha, "abc12345");
+    assert.equal(stAfter.status, "needs_review");
+    assert.equal(stAfter.commit_sha, null);
+    const remaining = await app.fetch(new Request("https://submit.unsolvedscience.org/internal/pending", {
+      headers: { Authorization: "Bearer test-ingest-secret-token" },
+    }), env);
+    assert.equal((await remaining.json()).count, 0);
+    const page = async (after) => (await app.fetch(new Request(
+      "https://submit.unsolvedscience.org/internal/pending?state=needs_review&limit=1&after=" + after,
+      { headers: { Authorization: "Bearer test-ingest-secret-token" } },
+    ), env)).json();
+    const held = await page("");
+    assert.equal(held.next_after, res.json.submission_id);
+    assert.deepEqual(held.submissions[0].payload, pendJson.submissions[0].payload);
+    assert.equal((await page(held.next_after)).count, 0);
   });
 
   await t.test("valid RSA (2048-bit) signature -> 202 pending", async () => {

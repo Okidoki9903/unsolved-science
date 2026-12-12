@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Unit tests for scripts/ingest_submissions.py (SSH-signed batch verification & grouped commit)."""
+"""Unit tests for scripts/ingest_submissions.py (SSH-signed review queue)."""
 from __future__ import annotations
 
 import json
 import os
 import pathlib
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -20,25 +19,8 @@ if str(ROOT / "scripts") not in sys.path:
 import scripts.ingest_submissions as ingest  # noqa: E402
 
 
-def _init_temp_git_repo(path: pathlib.Path) -> None:
-    (path / "submissions" / "solutions").mkdir(parents=True, exist_ok=True)
-    (path / "submissions" / "graveyard").mkdir(parents=True, exist_ok=True)
-    (path / "README.md").write_text("# temp repo\n", encoding="utf-8")
-    subprocess.run(["git", "init", "-q"], cwd=path, check=True)
-    subprocess.run(
-        ["git", "-c", "user.name=Init", "-c", "user.email=init@example.com", "add", "README.md"],
-        cwd=path,
-        check=True,
-    )
-    subprocess.run(
-        ["git", "-c", "user.name=Init", "-c", "user.email=init@example.com", "commit", "-q", "-m", "init"],
-        cwd=path,
-        check=True,
-    )
-
-
 class TestIngestSubmissions(unittest.TestCase):
-    def test_batch_groups_passing_items_into_one_commit_with_coauthors_and_rejects_bad_items(self) -> None:
+    def test_batch_holds_passing_items_with_attribution_and_rejects_invalid_items(self) -> None:
         strassen_payload = json.loads(
             (ROOT / "verifiers" / "cs-0001-matmul-rank" / "example_strassen_2x2.json").read_text(encoding="utf-8")
         )
@@ -158,47 +140,91 @@ class TestIngestSubmissions(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as td:
             tmp_repo = pathlib.Path(td)
-            _init_temp_git_repo(tmp_repo)
-
-            # Pre-load real catalog and milestones before pointing submission roots at tmp_repo
-            ingest.sl.catalog()
-            ingest.sl.milestones()
-            with (
-                mock.patch.object(ingest.sl, "ROOT", tmp_repo),
-                mock.patch.object(ingest.sl, "SUBMISSIONS", tmp_repo / "submissions"),
-                mock.patch.object(ingest.sl, "SOLUTIONS_DIR", tmp_repo / "submissions" / "solutions"),
-                mock.patch.object(ingest.sl, "GRAVEYARD_DIR", tmp_repo / "submissions" / "graveyard"),
-                mock.patch.object(ingest, "_existing_payload_hashes", return_value=set()),
-            ):
-                result = ingest.process_batch(pending, repo_root=tmp_repo, commit=True, push=False, dry_run=False)
-
+            result = ingest.process_batch(pending, repo_root=tmp_repo)
             self.assertEqual(result["processed"], 5)
-            self.assertEqual(result["accepted_count"], 2, result["rejected"])
+            self.assertEqual(result["accepted_count"], 0)
+            self.assertEqual(result["review_count"], 2, result["rejected"])
             self.assertEqual(result["rejected_count"], 3)
-            self.assertTrue(result["commit_sha"])
-
-            # Verify exactly ONE new commit was created (2 total commits including init)
-            count = subprocess.check_output(["git", "rev-list", "--count", "HEAD"], cwd=tmp_repo, text=True).strip()
-            self.assertEqual(count, "2")
-
-            # Verify anonymous committer and exact Co-authored-by trailers for both distinct authors
-            commit_msg = subprocess.check_output(["git", "log", "-1", "--format=%an <%ae>%n%B"], cwd=tmp_repo, text=True)
-            self.assertIn("Unsolved Maintainer <maintainers@unsolved.science>", commit_msg)
-            self.assertIn("Co-authored-by: alice-dev <alice-dev@users.noreply.github.com>", commit_msg)
-            self.assertIn("Co-authored-by: bob-researcher <bob-researcher@users.noreply.github.com>", commit_msg)
-            self.assertNotIn("charlie-bad", commit_msg)
-
-            # Verify rejected files were cleaned up and only the 2 accepted files exist
-            all_json = sorted(p.relative_to(tmp_repo).as_posix() for p in (tmp_repo / "submissions").rglob("*.json"))
-            self.assertEqual(len(all_json), 2, all_json)
-            self.assertTrue(any(p.startswith("submissions/solutions/CS-0001/alice-dev-") for p in all_json))
-            self.assertTrue(any(p.startswith("submissions/graveyard/PHYS-0001/bob-researcher-") for p in all_json))
+            self.assertIsNone(result["commit_sha"])
+            self.assertFalse(list(tmp_repo.iterdir()))
+            self.assertEqual({u["status"] for u in result["updates"]}, {"needs_review", "rejected"})
+            alice, bob = result["reviews"]
+            self.assertEqual(alice["coauthor"], "Co-authored-by: alice-dev <alice-dev@users.noreply.github.com>")
+            self.assertTrue(alice["machine_checked"])
+            self.assertFalse(bob["machine_checked"])
+            self.assertIn("graveyard/PHYS-0001/bob-researcher-", bob["path"])
+            self.assertEqual(ingest.process_batch(pending[:2], repo_root=tmp_repo, dry_run=True)["updates"], [])
+            self.assertEqual(ingest.process_batch([pending[0]] * 2, repo_root=tmp_repo)["reviews"], [alice])
+            path = tmp_repo / alice["path"]
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b"preserve existing content")
+            ingest.process_batch(pending[:1], repo_root=tmp_repo)
+            self.assertEqual(path.read_bytes(), b"preserve existing content")
 
             # Verify rejection reasons are populated and descriptive
             rej_by_id = {r["submission_id"]: r["reason"] for r in result["rejected"]}
             self.assertIn("verifier rejected", rej_by_id["33333333-aaaa-bbbb-cccc-000000000003"].lower())
             self.assertIn("does not match", rej_by_id["44444444-aaaa-bbbb-cccc-000000000004"])
             self.assertIn("duplicate", rej_by_id["55555555-aaaa-bbbb-cccc-000000000005"].lower())
+
+    def test_no_backdating_or_identity_path_override(self):
+        item = {"github_user": "alice", "problem_id": "CS-0001", "created_at": "2026-12-10T00:00:00Z",
+                "payload": {"date": "2026-01-01", "contribution_type": "solution"}}
+        doc, _, _ = ingest.normalize_submission_record(item)
+        self.assertEqual(doc["date"], "2026-12-10")
+        for field in ("github_user", "problem_id"):
+            self.assertIsNone(ingest.normalize_submission_record({**item, field: "../outside"})[0])
+
+    def test_ingestion_workflow_is_read_only(self):
+        workflow = (ROOT / ".github/workflows/ingest.yml").read_text(encoding="utf-8")
+        for forbidden in ("contents: write", "INGEST_GITHUB_TOKEN", "--push", "--commit"):
+            self.assertNotIn(forbidden, workflow)
+        self.assertIn("persist-credentials: false", workflow)
+        self.assertIn("github.ref == 'refs/heads/main'", workflow)
+
+    def test_draft_retry_never_implies_acceptance(self):
+        doc = {"problem_id": "CS-0001", "github_handle": "alice"}
+        plan = ingest.review_plan({"submission_id": "aaaa1111"}, doc, "solutions")
+        host = mock.Mock()
+        with self.assertRaises(ValueError):
+            ingest.stage_draft(plan, dict(doc, github_handle="other"), host)
+        host.branch_digest.return_value = None
+        host.create_branch.side_effect = TimeoutError
+        with self.assertRaises(TimeoutError):
+            ingest.stage_draft(plan, doc, host)
+        host.create_draft.assert_not_called()
+        # Branch already exists after the response was lost.
+        host.branch_digest.return_value = plan["document_sha256"]
+        host.find_pr.return_value = None
+        host.create_draft.side_effect = TimeoutError
+        with self.assertRaises(TimeoutError):
+            ingest.stage_draft(plan, doc, host)
+        host.find_pr.return_value = "draft-42"
+        self.assertEqual(ingest.stage_draft(plan, doc, host), "draft-42")
+        host.create_draft.assert_called_once()
+        host.create_branch.assert_called_once()
+        host.branch_digest.return_value = "different"
+        with self.assertRaises(ValueError):
+            ingest.stage_draft(plan, doc, host)
+        self.assertNotIn("accepted", str(plan))
+
+    def test_interrupted_resolution_and_partial_acknowledgement(self):
+        queue = [{"submission_id": "eeee1111", "github_user": "alice", "problem_id": "CS-0001",
+                  "payload": {"github_handle": "bob"}}]
+        with (
+            tempfile.TemporaryDirectory() as td,
+            mock.patch.dict(os.environ, INGEST_API_URL="https://example.invalid", INGEST_API_TOKEN="fixture"),
+            mock.patch.object(ingest, "fetch_pending", return_value=queue),
+            mock.patch.object(ingest, "post_resolve", side_effect=[
+                ingest.urllib.error.URLError("offline"), {"ok": True, "updated": 0}, {"ok": True, "updated": 1}
+            ]) as send,
+            mock.patch.object(ingest, "ROOT", pathlib.Path(td)),
+        ):
+            self.assertEqual(ingest.main([]), 1)
+            self.assertEqual(ingest.main([]), 1)
+            self.assertEqual(ingest.main([]), 0)
+            self.assertEqual(send.call_args_list[0], send.call_args_list[2])
+            self.assertEqual(send.call_args.args[2][0]["status"], "rejected")
 
     def test_skip_gracefully_when_env_not_configured(self) -> None:
         clean_env = {k: v for k, v in os.environ.items() if k not in ("INGEST_API_URL", "INGEST_API_TOKEN")}
