@@ -55,14 +55,20 @@ def _http_json(
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         raw = resp.read().decode("utf-8")
-    return json.loads(raw) if raw.strip() else {}
+    data = json.loads(raw)
+    if not isinstance(data, dict):
+        raise ValueError("expected a Worker response object")
+    return data
 
 
 def fetch_pending(api_url: str, token: str, limit: int = 50) -> list[dict[str, Any]]:
     base = api_url.rstrip("/")
     res = _http_json(f"{base}/internal/pending?limit={limit}", token=token, method="GET")
     items = res.get("submissions")
-    return items if isinstance(items, list) else []
+    if (not isinstance(items, list) or not all(isinstance(item, dict) for item in items)
+            or type(res.get("count")) is not int or res["count"] != len(items)):
+        raise ValueError("incomplete pending page")
+    return items
 
 
 def post_resolve(api_url: str, token: str, updates: list[dict[str, Any]]) -> dict[str, Any]:
@@ -268,8 +274,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         try:
             items = fetch_pending(args.api_url, token, limit=args.limit)
-        except (urllib.error.URLError, json.JSONDecodeError) as exc:
-            print(f"ERROR: failed to fetch pending submissions: {exc}", file=sys.stderr)
+        except (urllib.error.URLError, TimeoutError, ValueError):
+            print("ERROR: failed to fetch pending submissions. Retry later.", file=sys.stderr)
             return 1
 
     if not items:
@@ -290,11 +296,12 @@ def main(argv: list[str] | None = None) -> int:
     if not args.dry_run and not args.input_file and summary["updates"]:
         try:
             response = post_resolve(args.api_url, token, summary["updates"])
-            if not response.get("ok") or response.get("updated") != len(summary["updates"]):
+            if (response.get("ok") is not True or type(response.get("updated")) is not int
+                    or response["updated"] != len(summary["updates"])):
                 print("Queue changed or incompatible Worker. Re-fetch pending items.", file=sys.stderr)
                 return 1
-        except urllib.error.URLError as exc:
-            print(f"ERROR: failed to report status updates to API: {exc}", file=sys.stderr)
+        except (urllib.error.URLError, TimeoutError, ValueError):
+            print("ERROR: status update unconfirmed. Re-fetch pending items.", file=sys.stderr)
             return 1
 
     return 0

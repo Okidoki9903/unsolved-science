@@ -226,6 +226,24 @@ class TestIngestSubmissions(unittest.TestCase):
             self.assertEqual(send.call_args_list[0], send.call_args_list[2])
             self.assertEqual(send.call_args.args[2][0]["status"], "rejected")
 
+    def test_missing_pending_page_does_not_report_an_empty_queue(self):
+        for page in ({}, {"submissions": [], "count": 1}, {"submissions": [None], "count": 1}):
+            with mock.patch.object(ingest, "_http_json", return_value=page):
+                with self.assertRaises(ValueError):
+                    ingest.fetch_pending("https://example.invalid", "fixture")
+        with mock.patch.object(ingest, "_http_json", return_value={"submissions": [], "count": 0}):
+            self.assertEqual(ingest.fetch_pending("https://example.invalid", "fixture"), [])
+
+    def test_fetch_errors_do_not_echo_transport_details(self):
+        import io
+        with (
+            mock.patch.dict(os.environ, INGEST_API_URL="https://example.invalid", INGEST_API_TOKEN="fixture"),
+            mock.patch.object(ingest, "fetch_pending", side_effect=TimeoutError("private transport details")),
+            mock.patch("sys.stderr", new_callable=io.StringIO) as stream,
+        ):
+            self.assertEqual(ingest.main([]), 1)
+            self.assertNotIn("private transport details", stream.getvalue())
+
     def test_skip_gracefully_when_env_not_configured(self) -> None:
         clean_env = {k: v for k, v in os.environ.items() if k not in ("INGEST_API_URL", "INGEST_API_TOKEN")}
         with mock.patch.dict(os.environ, clean_env, clear=True):

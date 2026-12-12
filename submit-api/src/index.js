@@ -3,12 +3,12 @@
  *
  * Public endpoints:
  *   POST /submit       - Verify GitHub SSH signature + safeguards and enqueue submission
- *   GET  /status/:id   - Return current status (pending | accepted | rejected)
+ *   GET  /status/:id   - Return current status (pending | needs_review | rejected | legacy accepted)
  *   GET  /health       - Liveness check
  *
  * Internal batch-ingest endpoints (Bearer token = INGEST_API_TOKEN):
  *   GET  /internal/pending?limit=50  - Fetch pending submissions
- *   POST /internal/resolve           - Mark submissions accepted (with commit_sha) or rejected (with reason)
+ *   POST /internal/resolve           - Hold for review or record a validation rejection, never accept
  */
 
 import { canonicalJson, canonicalSigningPayload, sha256Hex } from "./canonical.js";
