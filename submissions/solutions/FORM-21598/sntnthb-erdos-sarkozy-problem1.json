@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21598",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Affirmatively and sharply resolves Problem 1 from P. Erdos and A. Sarkozy, 'Some solved and unsolved problems in combinatorial number theory, II', Colloquium Mathematicum 65 (1993), pp. 201-211 (p. 203): proves that for every epsilon in (0, 1/2) there exists an infinite planar point sequence P_0, P_1, ... such that ||A(P_i, P_j, P_k)|| > epsilon for all i < j < k (sharp since ||x|| <= 1/2), via the explicit rational hyperbola sequence P_k = (M^k, M^{-(k+1)}) for odd M >= 3, which satisfies 2*A(P_i, P_j, P_k) = (M^{u+v-1} - M^{u-1} - M^{v-1}) + (M^u + M^v - 1)/M^{u+v+1} (odd integer plus tiny positive remainder < 2/M^2). Also establishes explicit two-sided bounds on t(epsilon, N) in a disk of radius N: lower bound t(epsilon, N) >= 2*floor(log_M N) + 1 via 2r + 1 hyperbola-plus-origin points in radius M^r, and upper bound (t - 2)*epsilon < 4*N^2. Formalized from scratch in standalone Init-only Lean 4 v4.36.0 (ErdosSarkozyProblem1.lean, 1,434 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-erdos-sarkozy-problem1/ErdosSarkozyProblem1.lean",
+  "artifact_file": "artifacts/sntnthb-erdos-sarkozy-problem1/README.md",
+  "references": [
+    "https://github.com/sntntHb/erdos-sarkozy-problem1-lean4",
+    "https://www.impan.pl/shop/publication/transaction/download/product/107961?download.pdf"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Erdos & Sarkozy 1993 Colloq. Math. 65 p. 203 IMPAN PDF",
+      "erdosproblems.com & Heilbronn triangle area literature",
+      "arXiv, OpenAlex, and web search through Dec 2026"
+    ],
+    "claim_delta": "Erdos and Sarkozy (1993, Problem 1) asked whether there exist epsilon > 0 and an infinite sequence of planar points with ||A(P_i, P_j, P_k)|| > epsilon for all i < j < k and asked to estimate t(epsilon, N); this submission proves the sharp affirmative answer for every epsilon in (0, 1/2) via an explicit odd-base hyperbola sequence and proves two-sided bounds on t(epsilon, N) in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Sharply resolves Erdos & Sarkozy (1993) Problem 1 affirmatively for every epsilon in (0, 1/2) via the explicit rational hyperbola sequence P_k = (M^k, M^{-(k+1)}) (odd M >= 3), and proves explicit two-sided bounds on t(epsilon, N) in Init-only Lean 4.",
+    "why_it_matters": "Shows that planar triangle areas can stay arbitrarily close to half-integers uniformly over all triples of an infinite point sequence, settling the existence question of Problem 1 with the best possible threshold 1/2.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves the infinite-sequence existence question of Erdos-Sarkozy (1993) Problem 1 sharply up to the optimal threshold 1/2 and establishes formal two-sided disk bounds in pure Lean 4, while exact asymptotics of t(epsilon, N) remain open.",
+    "if_scaled": "If generalized to higher-dimensional simplex volumes or multi-branch algebraic curves, this parity-controlled hyperbola construction could yield sharp lower bounds for modular Heilbronn-type problems.",
+    "limits": "Sharply resolves the existence part of Problem 1 for all epsilon < 1/2 and proves formal bounds 2*floor(log_M N) + 1 <= t(epsilon, N) < 4*N^2/epsilon + 2; closing the asymptotic gap for t(epsilon, N) and other open problems in Erdos-Sarkozy (1993) remain open."
+  },
+  "payload": {
+    "problem_id": "FORM-21598",
+    "paper": "P. Erdos and A. Sarkozy, Some solved and unsolved problems in combinatorial number theory, II, Colloquium Mathematicum 65 (1993), 201-211 (Problem 1, p. 203)",
+    "resolved_problem": "Problem 1: Sharp affirmative resolution of the infinite planar sequence existence question for every epsilon in (0, 1/2) plus explicit two-sided disk bounds on t(epsilon, N)",
+    "lean4_formal_verification": {
+      "file": "ErdosSarkozyProblem1.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "ErdosSarkozyProblem1.problem1_infinite_sequence_exists",
+        "ErdosSarkozyProblem1.problem1_sharpness",
+        "ErdosSarkozyProblem1.problem1_disk_lower_bound",
+        "ErdosSarkozyProblem1.problem1_disk_upper_bound"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-erdos-sarkozy-problem1/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/erdos-sarkozy-problem1-lean4"
+  }
+}
