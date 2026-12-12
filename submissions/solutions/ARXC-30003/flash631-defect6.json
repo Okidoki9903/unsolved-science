@@ -10,16 +10,16 @@
   ],
   "agent": "Codex",
   "date": "2026-12-12",
-  "summary": "For a strongly connected synchronizing automaton with n >= 16, reduce a compression delay of 23 letters for an arbitrary set of n-6 states to a finite graph and letter test, and exclude it. This gives an avoid-or-compress upper bound of min(n-|A|,22) at defect six.",
+  "summary": "For a strongly connected synchronizing automaton with n >= 16, every set of n-6 states can be compressed within 21 letters. This gives an upper bound of min(n-|A|,21) for avoiding a member of A or compressing at defect six.",
   "reduction": {
-    "target": "Reduce a compression delay of at least 23 at defect six to letter compatibility and pair reachability on 2982 graphs of order nine to eleven.",
-    "argument": "The five-missing-state compression bound of Wang and Dong fixes the cover number of the depth-14 pair graph at six. The ranks of short images and spanning families of edges and odd cycles leave only 9, 10 or 11 nonisolated vertices. Generate the cores from an odd cycle in a complement neighborhood, critical spanning graphs and cycle decompositions. An incoming letter forces disjoint cliques in the core to fill missing isolates. Enumerate the resulting maps. Each triple of letters must respect the first and last merge layers, intermediate pair counts and ranks of common images. Repeatedly discard maps whose remaining partners cannot give all required merges and strong connectivity. No incoming letter survives. The attached proof explains why genuine alphabets survive every test."
+    "target": "Reduce a compression delay of at least 22 at defect six to letter compatibility, image ranks and pair reachability on 29,546 graphs of order eight through eleven.",
+    "argument": "The five-missing-state compression bound of Wang and Dong fixes the cover number of the depth-14 pair graph at six. The rank of images through depth seven and a spanning family of edges and odd cycles leave only 8, 9, 10 or 11 nonisolated vertices. Generate small cores from the graph atlas and larger ones from critical graphs and cycle decompositions. Enumerate the letter actions, using disjoint cliques to fill missing isolates. A genuine alphabet forces a strictly decreasing sequence of ranks when we restrict to rows staying independent for one more step. Enumerate the possible restrictions and test whether the remaining letters permit all required merges and strong connectivity. Branch on witnesses for the remaining requirements while enforcing common merge layers and short images. No choice survives."
   },
   "artifact_file": "artifacts/flash631-defect6/check.py",
   "paper": "artifacts/flash631-defect6/README.md",
   "payload": {
     "scope": "Open Problem 4 in the survey, restricted to |S|=n-6. The compression bound assumes n >= 16. The avoid-or-compress consequence holds for all admissible n and nonempty A properly contained in S.",
-    "reproduction": "Compile letters.c as a shared library and run python -I -B check.py with NetworkX 3.6.1, as described in README.md. The 562, 2082 and 338 graph classes leave no possible mixing map.",
+    "reproduction": "Compile letters.c as a shared library and run python -I -B check.py with NetworkX 3.6.1 as described in README.md. The 85, 5234, 17481 and 6746 graph classes leave no surviving alphabet.",
     "dependencies": "Wang and Dong, arXiv:2610.39833v2, Section 6.2, including the computer-assisted argument. Andrásfai's theorem as stated in Dong and Luo, Theorem 8."
   },
   "references": [
@@ -29,7 +29,7 @@
   ],
   "novelty": {
     "class": "special_case",
-    "claim_delta": "At defect six reduce the Frankl–Pin upper term from 28 to 22 by constraining the merge layers and short image families of triples of letters.",
+    "claim_delta": "At defect six lower the Frankl–Pin upper term from 28 to 21. A strict rank drop for families of short images and a search for required letters strengthen the earlier 22-letter bound in this same PR.",
     "searched": [
       "Szykuła Open Problem 4 and follow-up preprints",
       "Wang and Dong v2, Section 7 and appendices",
@@ -56,11 +56,11 @@
     ]
   },
   "impact": {
-    "what": "Every set missing six states compresses within 22 letters when n >= 16 in a strongly connected synchronizing automaton.",
-    "why_it_matters": "This lowers the general upper bound when n-|A| >= 23 for the first defect beyond Wang and Dong's exact formulas for four and five missing states.",
+    "what": "Every set missing six states compresses within 21 letters when n >= 16 in a strongly connected synchronizing automaton.",
+    "why_it_matters": "This lowers the general upper bound when n-|A| >= 22 for the first defect beyond Wang and Dong's exact formulas for four and five missing states.",
     "honest_size": "brick",
-    "honest_size_reason": "A uniform bound for one defect leaves a gap of up to five letters to the binary examples.",
-    "if_scaled": "Tracking additional merge layers could reduce the remaining gap toward the conjectured 17 letters.",
+    "honest_size_reason": "A uniform bound for one defect leaves a gap of up to four letters to the binary examples.",
+    "if_scaled": "At the next depth the images may miss a state and the core can have twelve vertices. Extending the letter test to those cases could narrow the remaining gap to 17.",
     "limits": "The proof uses a written graph argument and an exact finite search outside a proof assistant. It leaves the exact value open for n-|A| >= 18."
   }
 }
