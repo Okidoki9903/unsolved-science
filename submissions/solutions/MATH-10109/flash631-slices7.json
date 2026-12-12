@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10109",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3.12, NumPy 2.5.1",
+    "Lean 4.36.0",
+    "SciPy for discovery, Clang for independent checks"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-12",
+  "summary": "An upper bound of 279 for a ternary cap in dimension seven implies bounds of 743, 2003 and 5454 in dimensions eight through ten. A choice of a direction by a moment ratio reduces the proof to 41 finite checks and a restriction on 108-point sections.",
+  "artifact_file": "artifacts/flash631-slices7/README.md",
+  "proof_file": "artifacts/flash631-slices7/Propagation.lean",
+  "paper": "artifacts/flash631-slices7/README.md",
+  "payload": {
+    "question": "How large can a ternary affine cap be in each of dimensions seven through ten?",
+    "result": "r(7) <= 279, r(8) <= 743, r(9) <= 2003, r(10) <= 5454. This addresses upper bounds. It does not achieve the construction target of more than 512 points in dimension eight.",
+    "formal_scope": "Lean verifies the arithmetic and propagation inequality from the two aggregate identities. The incidence argument, application of Thackeray's classification and interpretation of the two finite checks are written mathematics.",
+    "reproduction": "With Python 3.12 and NumPy, run python -I -B corners.py and python -I -B grids.py in the artifact directory. At repository root run python -I -X utf8 -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10109/artifacts/flash631-slices7/Propagation.lean.",
+    "finite_verification": "10368 relative placements, 16 allowing 112-completion and all others permitting at most seven middle positions. 29 possible anchor triples with 41 branches and 29723579 grid occurrences. Minimum dot product 2785968."
+  },
+  "references": [
+    "https://doi.org/10.5281/zenodo.24850387",
+    "https://arxiv.org/abs/2206.09804",
+    "https://isitsolved.com/journal/2611.00053/a-transverse-section-test-for-extending-109-point-caps",
+    "https://isitsolved.com/journal/2611.00562/independent-reconstruction-confirms-the-109-cap-transverse",
+    "https://doi.org/10.1007/s10623-007-9132-z",
+    "https://arxiv.org/abs/2611.19543",
+    "https://leapsinbounds.org/constants/cap-set-7/",
+    "https://doi.org/10.1038/s41586-023-06924-6"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Lower Hashimoto's upper bound in dimension seven from 286 to 279 by selecting a direction with extremal moment ratio and extending a transverse completion argument to the needed 108-point sections.",
+    "searched": [
+      "Hashimoto Dec 5 preprint and code repository",
+      "Potechin and Thackeray on small caps",
+      "ExactMargin and independent reconstruction on 109",
+      "Leaps in Bounds, Is It Solved, source and related PRs",
+      "Prior art offline and online with incomplete coverage",
+      "Mathlib and Formal Conjectures paths"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.5281/zenodo.24850387",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2206.09804",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://isitsolved.com/journal/2611.00053/a-transverse-section-test-for-extending-109-point-caps",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://isitsolved.com/journal/2611.00562/independent-reconstruction-confirms-the-109-cap-transverse",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1007/s10623-007-9132-z",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "The upper bound on the largest cap in dimension seven falls from 286 to 279. Three further bounds improve by propagation.",
+    "why_it_matters": "The gap between 236 and the previous 286 upper bound shrinks from 50 to 43. The proof reduces verification to two small files of code and integer coefficients.",
+    "honest_size": "brick",
+    "honest_size_reason": "A finite improvement in four dimensions still leaves gaps in all four. This argument depends on earlier low-dimensional classifications.",
+    "if_scaled": "The same choice of a direction could simplify other finite cap bounds where strong section restrictions are available.",
+    "limits": "No improvement of the dimension-eight construction, exact maximum or asymptotic growth rate. The Lean scope is the algebraic step. The finite checks and earlier classification results are separate."
+  },
+  "reduction": {
+    "target": "Reduce exclusion of a 280-point cap in dimension seven to a finite list of affine plane inequalities and a bound on missing sums for two punctured 45-caps.",
+    "argument": "Maximize the negative ratio of the cubic to quadratic direction counts. Intersect that direction with every independent direction modulo its span. In each grid three pairs of row moments and one mixed moment have centered totals zero. For 108 and 109 points exclude exceptional 42-sections and use the transverse completion method. The endpoint weights in corners.py exclude all but Hill completions in the required cases. The resulting row restrictions admit strictly positive integer combinations in all 41 branches, contradicting zero totals. A direct inequality on direction counts propagates the seven-dimensional bound."
+  }
+}
