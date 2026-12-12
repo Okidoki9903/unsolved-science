@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10008",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Problem 3.7 (A. A. Borisov) from The Lyapin's Notebook (arXiv:2604.04763, April 2026): 'Describe finitely generated commutative separative E-semigroups.' Strictly disjoint from PRs #4897 (T37), #4901 (5.3), #4903 (2.9), #4911 (3.2 & 3.3), #4913 (2.7), #4915 (7.1(2)), and #4918 (1.2(1)). We prove (Lyapin3_7.classification_fg_comm_separative_E_semigroups) that a finitely generated commutative separative semigroup (S, +) is an E-semigroup (S iso End_pw(S) under pointwise addition) iff S is isomorphic to one of seven explicit families: (1) Z/nZ (n >= 1), (2) Z, (3) (N_{>0}, +), (4) (N, +), (5) SubringSG(n, A) = (Z/nZ x {z}) u A for any PosSubsemiring A subset (Z/nZ) x N_{>0} containing (1 mod n, 1) and closed under coordinatewise addition and multiplication (uncovering genuinely new strict subsemirings such as T_4 subsetneq S_{4,2}), (6) S_inf = (Z x {z}) u {(m, m) : m > 0}, and (7) T_3 = ({0 < 1} x N) \\ {(1, 0)}. Formalized from first principles (including Hopfian property, E-semiring lifting, integer Fourier-Motzkin/Farkas, and cyclic abelian E-rings) in 9,360 lines of standalone Init-only Lean 4 v4.36.0 (standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-12",
+  "proof_file": "artifacts/sntnthb-lyapin-problem-3-7/LyapinProblem3_7.lean",
+  "artifact_file": "artifacts/sntnthb-lyapin-problem-3-7/README.md",
+  "references": [
+    "https://github.com/sntntHb/lyapin-problem-3-7-e-semigroups-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Lyapin notebook Problem 3.7 Borisov separative E-semigroups",
+      "finitely generated commutative separative E-semigroups",
+      "arXiv:2604.04763 Problem 3.7 Borisov End(S) 2026"
+    ],
+    "claim_delta": "Problem 3.7 of The Lyapin's Notebook (arXiv:2604.04763, A. A. Borisov) asks to describe finitely generated commutative separative E-semigroups; this submission gives the exact 7-family iff classification (including new strict subsemirings like T_4) in 9,360 lines of Init-only Lean 4, disjoint from all prior MATH-10008 PRs."
+  },
+  "impact": {
+    "what": "Resolves Lyapin's Notebook Problem 3.7 (A. A. Borisov): proves the complete 7-family iff classification of finitely generated commutative separative E-semigroups (uncovering new strict subsemirings T_4) in 9,360 lines of Init-only Lean 4.36.0.",
+    "why_it_matters": "Completes Borisov's classification program beyond cancellative and Archimedean subclasses and reveals that non-congruence positive subsemirings like T_4 occur naturally as finitely generated separative E-semigroups.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problem 3.7 (A. A. Borisov) of The Lyapin's Notebook (arXiv:2604.04763) with a self-contained 9,360-line Init-only Lean 4.36.0 iff classification, strictly disjoint from prior PRs.",
+    "if_scaled": "If extended beyond separative semigroups by incorporating nilpotent/non-separative archimedean components, this E-semiring lifting and integer Farkas framework could help classify arbitrary finitely generated commutative E-semigroups.",
+    "limits": "Classifies all finitely generated commutative separative E-semigroups; the non-separative and infinitely generated commutative E-semigroup cases remain open."
+  },
+  "payload": {
+    "problem_id": "MATH-10008",
+    "paper": "S. Bershadsky, S. Kublanovsky, G. Mashevitzky (eds.), The Lyapin's notebook: a collection of unsolved problems in Semigroup Theory, arXiv:2604.04763 (April 2026), Problem 3.7 (A. A. Borisov)",
+    "resolved_problem": "Problem 3.7: Complete 7-family iff classification of finitely generated commutative separative E-semigroups (strictly disjoint from PRs #4897, #4901, #4903, #4911, #4913, #4915, #4918)",
+    "lean4_formal_verification": {
+      "file": "LyapinProblem3_7.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Lyapin3_7.at_most_one_idempotent",
+        "Lyapin3_7.fg_comm_sep_hopfian",
+        "Lyapin3_7.fg_comm_sep_E_semigroup_is_E_semiring",
+        "Lyapin3_7.fg_abelian_E_ring_cyclic",
+        "Lyapin3_7.classification_fg_comm_separative_E_semigroups"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-lyapin-problem-3-7/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/lyapin-problem-3-7-e-semigroups-lean4"
+  }
+}
