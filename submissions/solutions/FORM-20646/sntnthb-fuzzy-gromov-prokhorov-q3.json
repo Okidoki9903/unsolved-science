@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20646",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves both parts of Question 3 (p. 111) from A. Savchenko and M. Zarichnyi, Open problems in the theory of fuzzy metric spaces (Mat. Stud. 43(1), 2015, pp. 110-112), strictly disjoint from PR #2364 (Question 1) and PR #4889 (Question 2 and Completability Conjecture for CFM). Question 3 asks whether the fuzzy Gromov-Prokhorov space (CFMM, M_GP, *) of all compact fuzzy mm-spaces under the Lukasiewicz t-norm is separable and whether it is completable. We prove: (1) Separability = YES (cfmm_separable): an explicit Cantor-enumerated countable family of finite rational piecewise-linear fuzzy mm-spaces is dense in (CFMM, M_GP, *), proved via compactness, disjoint Borel partitions, rational weight quantization, Dedekind Heine-Cantor uniform continuity, and a direct single-space isometric embedding combinedFM; (2) Completability = NO (cfmm_not_completable): an explicit Cauchy sequence of 2-point fuzzy mm-spaces X_n converges to the 1-point space Y at t = 1 yet satisfies M_GP(X_n, Y, 1/4) <= 3/4 in every ambient fuzzy metric space, ruling out any isometric embedding into a complete fuzzy metric space. Formalized in standalone Init-only Lean 4 v4.36.0 (FuzzyGromovProkhorov.lean, 5,932 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-fuzzy-gromov-prokhorov-q3/FuzzyGromovProkhorov.lean",
+  "artifact_file": "artifacts/sntnthb-fuzzy-gromov-prokhorov-q3/README.md",
+  "references": [
+    "https://github.com/sntntHb/fuzzy-gromov-prokhorov-q3-lean4",
+    "https://doi.org/10.15330/ms.43.1.110-112",
+    "https://arxiv.org/abs/1105.3884"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Savchenko Zarichnyi 2015 Mat. Stud. 43(1) Question 3",
+      "Fuzzy Gromov-Prokhorov compact fuzzy mm-spaces separable",
+      "Repovs Savchenko Zarichnyi fuzzy Prokhorov metric Dec 2026"
+    ],
+    "claim_delta": "Savchenko & Zarichnyi (2015, Question 3, p. 111) asked whether the fuzzy Gromov-Prokhorov space of compact fuzzy mm-spaces is separable and completable; this submission proves YES for separability and NO for completability in standalone Init-only Lean 4, strictly disjoint from PRs #2364 and #4889."
+  },
+  "impact": {
+    "what": "Resolves both parts of Question 3 of Savchenko & Zarichnyi (Mat. Stud. 43(1), 2015): proves the fuzzy Gromov-Prokhorov space (CFMM, M_GP, *) is separable (via rational PWL spaces) and not completable (via a 2-point Cauchy obstruction), verified in Init-only Lean 4.36.0.",
+    "why_it_matters": "Contrasts sharply with fuzzy Gromov-Hausdorff spaces (non-separable) by showing that adding Borel probability measures restores separability while non-completability persists under the Lukasiewicz t-norm.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves both parts of named open Question 3 of Savchenko & Zarichnyi (2015) from first principles in 5,932 lines of Init-only Lean 4.36.0, strictly disjoint from PRs #2364 and #4889.",
+    "if_scaled": "If extended to other continuous t-norms (such as product or minimum) or non-compact Polish fuzzy mm-spaces, this PWL approximation and t-scaling obstruction method could classify separability and completability across fuzzy measure hyperspaces.",
+    "limits": "Resolves Question 3 for compact George-Veeramani fuzzy mm-spaces under the Lukasiewicz t-norm; behavior under other t-norms or for non-compact fuzzy mm-spaces remains outside this scope."
+  },
+  "payload": {
+    "problem_id": "FORM-20646",
+    "paper": "A. Savchenko and M. Zarichnyi, Open problems in the theory of fuzzy metric spaces, Matematychni Studii 43(1), 2015, pp. 110-112 (Question 3)",
+    "resolved_problem": "Question 3 (Both parts resolved): (CFMM, M_GP, *) is separable (YES) and not completable (NO) under the Lukasiewicz t-norm (strictly disjoint from PRs #2364 and #4889)",
+    "lean4_formal_verification": {
+      "file": "FuzzyGromovProkhorov.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "FuzzyGromovProkhorov.question3_resolution",
+        "FuzzyGromovProkhorov.cfmm_separable",
+        "FuzzyGromovProkhorov.cfmm_not_completable"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-fuzzy-gromov-prokhorov-q3/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/fuzzy-gromov-prokhorov-q3-lean4"
+  }
+}
