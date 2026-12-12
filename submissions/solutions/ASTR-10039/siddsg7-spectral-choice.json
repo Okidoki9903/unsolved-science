@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ASTR-10039",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Python integer branch-and-bound", "Astropy"],
+  "date": "2026-12-09",
+  "summary": "Over every choice of one released spectrum per object in a 144-source Little Red Dot cohort, Kendall tau-a for Balmer-break strength versus [O III] equivalent width lies between -0.519 and -0.427. The corresponding association with absolute line luminosity is weaker by 0.350 to 0.414 on the same sources and spectral choices.",
+  "artifact_file": "artifacts/siddsg7-spectral-choice/results.json",
+  "proof_file": "artifacts/siddsg7-spectral-choice/README.md",
+  "reduction": {
+    "target": "Determine whether the [O III] and Balmer-break association persists when a different published observation represents each object",
+    "argument": "Use one spectrum per physical object and minimize or maximize the integer concordance score over all released choices. A common-choice difference between the two oxygen diagnostics is optimized directly. Source grouping is verified against the published catalogue flags."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Certifies exact extrema over the released repeat and lensed-image observations for the equivalent-width and luminosity associations, including a paired diagnostic contrast and within-redshift sensitivity.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "de Graaff et al. LRD catalogue", "Repeat spectra and aperture dependence"],
+    "prior_art": [
+      {"source": "other", "ref": "https://doi.org/10.1093/mnras/stag1567", "relation": "related"},
+      {"source": "arxiv", "ref": "https://arxiv.org/abs/2611.24217", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Shows that the [O III] rank anticorrelation and its weakening for absolute luminosity persist across all released choices of spectrum.",
+    "why_it_matters": "Constrains which empirical line and continuum diagnostic differences survive repeat-observation and image selection.",
+    "honest_size": "ant",
+    "honest_size_reason": "An exact finite-sample robustness result for one released JWST catalogue.",
+    "if_scaled": "The same approach could test which LRD diagnostics remain stable across future spectra and extraction choices.",
+    "limits": "The bounds use catalogue posterior medians and cover the released spectra. They leave the physical origin of the associations open."
+  },
+  "references": [
+    "https://doi.org/10.1093/mnras/stag1567",
+    "https://doi.org/10.5281/zenodo.21977747",
+    "https://dawn-cph.github.io/dja/index.html",
+    "https://arxiv.org/abs/2611.24217"
+  ]
+}
