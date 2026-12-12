@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10062",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Python fractions", "SciPy assignment and linear programming"],
+  "date": "2026-12-09",
+  "summary": "Among all 147-pair maximum-cardinality matches of Aleutian Paleodictyon within station and within 5% of linear span, central-hexagonal traces average 151/147 to 621/147 more visible openings per pair than irregular traces. Similar pooled positive lower bounds hold at 2.5% and 10%. The pairwise sign and two of four station contrasts admit both directions.",
+  "artifact_file": "artifacts/siddsg7-size-matching/results.json",
+  "proof_file": "artifacts/siddsg7-size-matching/README.md",
+  "reduction": {
+    "target": "Separate measured span and station from the opening-count contrast between the two published Aleutian morphotypes",
+    "argument": "Maximum bipartite matching fixes the pairing count at each station. Integer primal witnesses and vertex-potential certificates bound opening-count totals, pairwise signs, and a squared-span opening-density proxy across all such matchings."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Adds exact worst- and best-case station-constrained size matching bounds to the published pooled morphotype contrast and quantifies sensitivity to pairing and measurement error.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "Aleutian Trench source paper", "Clarion–Clipperton and fossil geometry primary papers"],
+    "prior_art": [
+      {"source": "other", "ref": "https://doi.org/10.1038/s41598-023-34050-w", "relation": "related"},
+      {"source": "other", "ref": "https://doi.org/10.1007/s12526-017-0636-0", "relation": "related"},
+      {"source": "other", "ref": "https://doi.org/10.1016/j.earscirev.2026.105639", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Finds a positive aggregate difference in opening counts that survives every maximum-size station and size matching at three tolerances.",
+    "why_it_matters": "Constrains the difference to explain when comparing substrate, preservation and trace-building hypotheses.",
+    "honest_size": "ant",
+    "honest_size_reason": "Finite-sample analysis of 437 photographed traces at four Aleutian stations.",
+    "if_scaled": "The same endpoint certificates could compare future surveys with direct area and opening-detection measurements.",
+    "limits": "The result covers visible openings in the published images. It leaves maker identity, developmental mechanism and taxonomic status unresolved."
+  },
+  "references": [
+    "https://doi.org/10.1038/s41598-023-34050-w",
+    "https://doi.org/10.1007/s12526-017-0636-0",
+    "https://doi.org/10.1016/j.earscirev.2026.105639"
+  ]
+}
