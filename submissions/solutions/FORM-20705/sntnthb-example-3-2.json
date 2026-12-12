@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20705",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Exact resolution of every inclusion in Example 3.2 (ternary decics filtration Sigma_{3,10} = C_0 <= C_1 <= ... <= C_{18} = P_{3,10} under the non-lexicographic monomial order on I_{3,5}) of Goel, Hess, and Kuhlmann ('Separating Cones defined by Toric Varieties: Some Properties and Open Problems', arXiv:2411.06468), formalized from first principles in 3,784 lines of standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms). Proves the exact filtration Sigma_{3,10} = C_0 = ... = C_8 < C_9 < C_{10} < ... < C_{17} < C_{18} = P_{3,10} (exact count: 10 strict inclusions and 9 strictly separating intermediate cones, tightening the authors' bound of 13): all 10 individual strict separations C_8 < C_9 < ... < C_{18} are proved over any ordered field F via explicit Motzkin-multiple witnesses f_{11}..f_{20}, Zariski cubic relations + 3-term AM-GM, coordinate-by-coordinate LDL^T/Schur elimination, Motzkin SOS-domination vanishing, and leading-exponent obstruction, together with the first-principles C_8 decomposition theorem (and classical R completion via the minimal-degree scroll S(5,4) in P^{10}). Disjoint from PR #2388 and strictly refines PR #2703 (which proved only C_4 < C_9 and explicitly left all intermediate steps of Example 3.2 open).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:2411.06468 (Goel-Hess-Kuhlmann, Example 3.2)",
+      "toric separating cones literature through Dec 2026",
+      "unsolved-science PRs #2388, #2703 (refines Ex. 3.2)"
+    ],
+    "claim_delta": "Determines every individual inclusion in Example 3.2 of arXiv:2411.06468 (exact 10 strict steps C_8 < C_9 < ... < C_{18} and C_0 = ... = C_8), strictly refining PR #2703's coarse jump C_4 < C_9, with a 3,784-line standalone Lean 4 proof."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 proof of all 10 exact intermediate-step strict separations C_8 < C_9 < ... < C_{18} and the C_8 structural reduction for Example 3.2 of Goel-Hess-Kuhlmann.",
+    "why_it_matters": "Answers the open question in Example 3.2 of arXiv:2411.06468 on how many inclusions in the ternary decics filtration are strict and which ones, tightening the authors' upper bound of 13 intermediate cones to exactly 9.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves all 10 strict separations C_8 < ... < C_{18} and the algebraic C_8 reduction in standalone Lean 4; the final C_8 = Sigma_{3,10} completion uses real completeness (scroll S(5,4) / binary matrix SOS) in PROOF.md.",
+    "if_scaled": "The coordinate-by-coordinate LDL^T elimination and Motzkin SOS-domination method could potentially classify separating cone filtrations for higher degrees and dimensions.",
+    "limits": "Formalizes all 10 strict separations C_8 < ... < C_{18} and the C_8 decomposition into weighted SOS plus degree-<=2 PSD forms in standalone Lean 4; real-completeness completion C_8 = Sigma_{3,10} is proved in PROOF.md, and Open Problems 1-4 remain open."
+  },
+  "proof_file": "artifacts/sntnthb-example-3-2/Example32Separations.lean",
+  "artifact_file": "artifacts/sntnthb-example-3-2/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2411.06468",
+    "https://github.com/sntntHb/toric-example32-separations-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "Example32.all_ten_strict_separations",
+      "Example32.C8_decomposition_theorem",
+      "Example32.witness_separates",
+      "Example32.ldl_eliminate",
+      "Example32.motzkin_sos_dom_vanish"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/toric-example32-separations-lean4"
+  }
+}
