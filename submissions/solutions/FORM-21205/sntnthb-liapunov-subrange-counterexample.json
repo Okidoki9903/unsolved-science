@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21205",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Negatively resolves Problem 2.23 (p. 1043) from M. A. Sofi, 'On some open problems involving range of vector measures', Filomat 26:5 (2012), 1037-1044 (DOI: 10.2298/FIL1205037S). We construct an explicit countably additive, nonatomic, bounded-variation (tv(mu) = 1) Liapunov vector measure mu: Sigma -> c_0(N) on Cantor space Omega = {0, 1}^N = Omega_0 U Omega_1 (with Caratheodory product Bernoulli(1/2) measure m) using Walsh functions w_n on the tail coordinates: mu(E)_0 = m(E), mu(E)_{2k+1} = 2^{-(k+1)} integral_{E cap Omega_0} w_{k+1} dm, mu(E)_{2k+2} = 2^{-(k+1)} integral_{E cap Omega_1} w_{k+1} dm. Dyadic sub-cylinder approximation proves that the norm closure of rg(mu) is convex (so mu is a Liapunov measure). For p = mu(Omega_0) = mu(Omega_1) = (1/2, 0, 0, ...) in rg(mu), finite Walsh orthogonality and cylinder approximation force every Y in Sigma with mu(Y) = p to satisfy m(Y cap Omega_0) = 0 or m(Y cap Omega_1) = 0, so every x in the subrange R_mu^p satisfies x_1 = 0 or x_2 = 0. Yet x^(1) = mu(Cyl[0,0]) and x^(2) = mu(Cyl[1,0]) lie in R_mu^p with midpoint z = (x^(1)+x^(2))/2 satisfying z_1 = z_2 = 1/16, hence ||z - x||_infty >= 1/16 for all x in R_mu^p, proving that the norm closure of R_mu^p is not convex. Formalized from first principles in standalone Init-only Lean 4 v4.36.0 (Form21205.lean, 6,009 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-liapunov-subrange-counterexample/Form21205.lean",
+  "artifact_file": "artifacts/sntnthb-liapunov-subrange-counterexample/README.md",
+  "references": [
+    "https://github.com/sntntHb/liapunov-subrange-counterexample-lean4",
+    "https://doi.org/10.2298/FIL1205037S"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Sofi Filomat 26:5 2012 verbatim PDF & OpenAlex W2099221853",
+      "Dai & Feinberg PAMS 2014 arXiv:1102.2534 & citing papers",
+      "Web search on Liapunov subrange convexity through Dec 2026"
+    ],
+    "claim_delta": "Sofi (2012, Problem 2.23, p. 1043) asked whether the subrange R_mu^p of every Liapunov vector measure mu: Sigma -> X has a convex closure in Banach spaces (Dai & Feinberg 2014 proved convexity only in finite-dimensional R^m); this submission disproves Problem 2.23 via an explicit Walsh-coordinate Liapunov measure in c_0(N) formalized from scratch in pure Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Problem 2.23 of M. A. Sofi (Filomat 2012): constructs a countably additive, nonatomic, bounded-variation Liapunov vector measure in c_0(N) whose subrange R_mu^p has non-convex closure, verified in Init-only Lean 4.36.0.",
+    "why_it_matters": "Shows that Dai-Feinberg's finite-dimensional subrange convexity theorem fails in infinite-dimensional Banach spaces (including c_0 and l_p for all 1 <= p <= infinity) even for bounded-variation Liapunov measures.",
+    "honest_size": "wall",
+    "honest_size_reason": "Disproves named open Problem 2.23 of Sofi (2012) with an explicit elementary Walsh counterexample in c_0(N) formalized from first principles in 6,009 lines of Init-only Lean 4.36.0.",
+    "if_scaled": "If tested against stronger hypotheses (such as compact-range or nuclear vector measures), the Walsh level-set splitting mechanism could clarify exact conditions under which infinite-dimensional subrange closures remain convex.",
+    "limits": "Resolves Problem 2.23 of Sofi (2012); the other nine open problems in Sofi (2012) remain outside this scope."
+  },
+  "payload": {
+    "problem_id": "FORM-21205",
+    "paper": "M. A. Sofi, On some open problems involving range of vector measures, Filomat 26:5 (2012), 1037-1044 (Problem 2.23, p. 1043)",
+    "resolved_problem": "Problem 2.23 (Negative): explicit Liapunov vector measure mu: Sigma -> c_0(N) and p in rg(mu) such that the closure of R_mu^p is not convex",
+    "lean4_formal_verification": {
+      "file": "Form21205.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Form21205.counterMu_nonatomic",
+        "Form21205.counterMu_liapunov",
+        "Form21205.walsh_zero_measure_dichotomy",
+        "Form21205.subrange_targetP_coord_zero",
+        "Form21205.counterMu_subrange_closure_not_convex",
+        "Form21205.sofi_problem_2_23_disproof"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-liapunov-subrange-counterexample/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/liapunov-subrange-counterexample-lean4"
+  }
+}
