@@ -11,7 +11,7 @@ Les pull requests classiques restent **100 % compatibles** et inchangées (et re
 ### Endpoint
 
 - **`POST /submit`** : vérifie la signature SSH et les garde-fous, puis met la soumission en file (`status: "pending"`).
-- **`GET /status/<submission_id>`** : renvoie le statut courant (`pending`, `accepted` avec `commit_sha`, ou `rejected` avec `reason`).
+- **`GET /status/<submission_id>`** indique la réception (`pending`), la revue requise (`needs_review`), le rejet (`rejected`) ou une ancienne intégration (`accepted` avec `commit_sha`). La réception et la revue ne donnent aucun point.
 
 ### Format de la requête `POST /submit`
 
@@ -79,7 +79,7 @@ curl -s https://submit.unsolvedscience.org/status/550e8400-e29b-41d4-a716-446655
 - **Rate limit** : `200` requêtes par heure et par compte GitHub (`429`).
 - **Validation du catalogue** : `problem_id` doit exister dans le catalogue public (`400` sinon).
 - **Déduplication exacte** : un payload identique pour le même `problem_id` (hash SHA-256 canonique) est rejeté (`409`).
-- **Vérification par lot** : le workflow `.github/workflows/ingest.yml` exécute `scripts/ingest_submissions.py`, passe chaque soumission `pending` dans les vérifieurs existants du dépôt, regroupe toutes les soumissions valides en **un seul commit** sur `main` avec un trailer `Co-authored-by: <user> <user@users.noreply.github.com>` par auteur distinct, et marque les soumissions invalides `rejected` avec leur motif.
+- **Vérification par lot** — Le workflow en lecture seule valide chaque dossier dans un répertoire temporaire. La date de réception fait foi pour les règles de nouveauté. Une contribution recevable reste en attente de revue. Aucun commit automatique ne peut être créé par ce flux.
 
 ---
 
@@ -91,7 +91,7 @@ curl -s https://submit.unsolvedscience.org/status/550e8400-e29b-41d4-a716-446655
 # 1. Tests du Worker Cloudflare (génère de vraies clés Ed25519 & RSA avec ssh-keygen)
 node --test submit-api/test/*.test.mjs
 
-# 2. Tests Python du script d'ingestion par lot (commit groupé + Co-authored-by)
+# 2. Validation isolée, attribution, interruption et reprise
 python tests/test_ingest_submissions.py
 ```
 
@@ -140,6 +140,21 @@ Aucune ressource n'est déployée automatiquement par cette PR. Pour activer l'A
 6. **Configurer les secrets GitHub Actions** dans les réglages du dépôt pour `.github/workflows/ingest.yml` :
    - `INGEST_API_URL` : URL de base du Worker (ex. `https://submit.unsolvedscience.org`).
    - `INGEST_API_TOKEN` : même secret que celui configuré dans le Worker.
-   - `INGEST_GITHUB_TOKEN` (optionnel) : token fine-grained à portée minimale (`contents: write` uniquement sur ce dépôt) si la protection de branche exige un token dédié pour pousser le commit groupé sur `main`.
+
 
 > **État du déploiement (2026-12)** : le Worker `unsolved-submit-api` est déployé sur `https://submit.unsolvedscience.org` (domaine personnalisé déclaré dans `submit-api/wrangler.jsonc`). Les identifiants KV / D1 de production y sont commités (ce ne sont pas des secrets). Les secrets `INGEST_API_URL` et `INGEST_API_TOKEN` sont configurés ; pour faire pivoter le token, relancer `wrangler secret put INGEST_API_TOKEN` puis `gh secret set INGEST_API_TOKEN`.
+
+## Transition vers les PR de revue
+
+Cette proposition requiert une approbation. Suspendre les anciennes exécutions avec droit d’écriture avant de changer le Worker ou le workflow. Le nouveau workflow ne pousse aucune branche. Une ancienne version du Worker ne comprend pas `needs_review`. Un nombre de mises à jour incohérent fait échouer le traitement sans attribuer d’acceptation.
+
+La file conserve les données signées et le compte authentifié. Le schéma D1 reste inchangé. Une ligne à examiner a `status = 'pending'` et `reason = 'needs_review'`. La page d’entrée sélectionne uniquement les lignes en attente sans motif. La route interne authentifiée `GET /internal/pending?state=needs_review&limit=50` permet de relire la file de revue. Passer `after=<next_after>` pour la suite et repartir de la première page à chaque nouveau balayage. Un lot interrompu peut être relu sans écraser les décisions déjà écrites. Les erreurs de transport nécessitent une nouvelle lecture.
+
+Le prototype local `stage_draft` vérifie l’empreinte du document, propose une branche déterministe par identifiant et recherche une PR existante avant de créer un brouillon. Aucun client d’écriture GitHub n’est raccordé. Les solutions, records, nouveaux résultats, audits, impasses, prédictions et confirmations expérimentales restent tous soumis à revue.
+
+Avant d’activer un client réel, faire approuver les points suivants.
+
+1. Relier l’identité signée au document exact et à la branche via une attestation contrôlée en dehors de la PR. Préserver le crédit et ne jamais exempter un bot du contrôle d’attribution sur la seule base de son nom.
+2. Vérifier les protections, l’autorisation de créer une PR et les contrôles obligatoires sur le dernier SHA. Selon la [documentation GitHub](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow), les événements `opened`, `synchronize` et `reopened` générés par `GITHUB_TOKEN` peuvent nécessiter une approbation d’exécution. Une PR seule ne garantit aucun contrôle.
+3. Rejouer doublons, état de l’art, attribution et revendications concurrentes avec la version actuelle de `main`. Soumettre la fidélité et les résultats exceptionnels à expertise.
+4. Réserver la décision finale à un processus distinct et approuvé. Il devra confirmer le contenu intégré après rebase sur la branche protégée, conserver la référence de PR et le SHA d’intégration, et distinguer refus explicite, fermeture et interruption. Le point d’entrée actuel ne peut pas clore une revue ni annoncer une nouvelle acceptation.

@@ -3,12 +3,12 @@
  *
  * Public endpoints:
  *   POST /submit       - Verify GitHub SSH signature + safeguards and enqueue submission
- *   GET  /status/:id   - Return current status (pending | accepted | rejected)
+ *   GET  /status/:id   - Return current status (pending | needs_review | rejected | legacy accepted)
  *   GET  /health       - Liveness check
  *
  * Internal batch-ingest endpoints (Bearer token = INGEST_API_TOKEN):
  *   GET  /internal/pending?limit=50  - Fetch pending submissions
- *   POST /internal/resolve           - Mark submissions accepted (with commit_sha) or rejected (with reason)
+ *   POST /internal/resolve           - Hold for review or record a validation rejection, never accept
  */
 
 import { canonicalJson, canonicalSigningPayload, sha256Hex } from "./canonical.js";
@@ -382,7 +382,7 @@ async function handleSubmit(request, env, options = {}) {
   const payloadCanonical = canonicalJson(payload);
   const payloadHash = await sha256Hex(`${problem_id.toUpperCase()}:${payloadCanonical}`);
   const dupRow = await env.SUBMIT_DB.prepare(
-    "SELECT id, status FROM submissions WHERE problem_id = ? AND payload_sha256 = ? LIMIT 1"
+    "SELECT id, status, reason FROM submissions WHERE problem_id = ? AND payload_sha256 = ? LIMIT 1"
   )
     .bind(problem_id.toUpperCase(), payloadHash)
     .first();
@@ -391,7 +391,7 @@ async function handleSubmit(request, env, options = {}) {
       {
         error: "Duplicate submission: identical payload already exists for this problem",
         existing_submission_id: dupRow.id,
-        existing_status: dupRow.status,
+        existing_status: queueStatus(dupRow),
       },
       409
     );
@@ -431,6 +431,13 @@ async function handleSubmit(request, env, options = {}) {
   );
 }
 
+// Keep the existing D1 CHECK constraint. A held item retains its authenticated
+// payload and is excluded from the pending page until a separately approved review.
+const HOLD = "needs_review";
+function queueStatus(row) {
+  return row.status === "pending" && row.reason === HOLD ? HOLD : row.status;
+}
+
 async function handleStatus(submissionId, env) {
   if (!SUBMISSION_ID_RE.test(submissionId)) {
     return jsonResponse({ error: "Invalid submission_id format" }, 400);
@@ -448,8 +455,8 @@ async function handleStatus(submissionId, env) {
     submission_id: row.id,
     github_user: row.github_user,
     problem_id: row.problem_id,
-    status: row.status,
-    reason: row.reason ?? null,
+    status: queueStatus(row),
+    reason: row.reason === HOLD ? "Awaiting maintainer review. No scientific decision yet." : row.reason ?? null,
     commit_sha: row.commit_sha ?? null,
     created_at: row.created_at,
     updated_at: row.updated_at,
@@ -465,14 +472,21 @@ async function handleInternalPending(request, env) {
   const rawLimit = Number.parseInt(url.searchParams.get("limit") || "50", 10);
   const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(rawLimit, 1), 200) : 50;
 
+  const review = url.searchParams.get("state") === HOLD;
+  const after = url.searchParams.get("after") || "";
+  if (after && (!review || !SUBMISSION_ID_RE.test(after))) {
+    return jsonResponse({ error: "Invalid review cursor" }, 400);
+  }
+  // Intake and the read-only review list have separate pages. Held rows
+  // cannot starve later arrivals, including a page full of long-lived holds.
   const result = await env.SUBMIT_DB.prepare(
     `SELECT id, github_user, problem_id, payload_sha256, payload_json, key_type, created_at
      FROM submissions
-     WHERE status = 'pending'
-     ORDER BY created_at ASC
+     WHERE status = 'pending' AND ${review ? "reason = 'needs_review' AND id > ?" : "reason IS NULL"}
+     ORDER BY ${review ? "id" : "created_at, id"} ASC
      LIMIT ?`
   )
-    .bind(limit)
+    .bind(...(review ? [after, limit] : [limit]))
     .all();
 
   const submissions = (result.results || []).map((row) => ({
@@ -485,7 +499,11 @@ async function handleInternalPending(request, env) {
     created_at: row.created_at,
   }));
 
-  return jsonResponse({ count: submissions.length, submissions });
+  return jsonResponse({
+    count: submissions.length,
+    submissions,
+    next_after: review && submissions.length === limit ? submissions.at(-1).submission_id : null,
+  });
 }
 
 async function handleInternalResolve(request, env, options = {}) {
@@ -504,20 +522,25 @@ async function handleInternalResolve(request, env, options = {}) {
     return jsonResponse({ error: "Expected non-empty 'updates' array" }, 400);
   }
   const nowIso = new Date(typeof options.now === "function" ? options.now() : Date.now()).toISOString();
+  // Validate the whole request before the first write. Never accept a commit
+  // assertion from the intake endpoint, even with a valid intake credential.
+  if (updates.some((item) => !item || typeof item.submission_id !== "string"
+      || !SUBMISSION_ID_RE.test(item.submission_id)
+      || ![HOLD, "rejected"].includes(item.status) || item.commit_sha != null)) {
+    return jsonResponse({ error: "Expected needs_review or rejected without a commit" }, 400);
+  }
   let updated = 0;
   for (const item of updates) {
-    if (!item || typeof item.submission_id !== "string") continue;
-    if (item.status !== "accepted" && item.status !== "rejected") continue;
-    const reason = item.reason ? String(item.reason).slice(0, 1000) : null;
-    const commitSha = item.commit_sha ? String(item.commit_sha).slice(0, 64) : null;
-    await env.SUBMIT_DB.prepare(
+    const held = item.status === HOLD;
+    const result = await env.SUBMIT_DB.prepare(
       `UPDATE submissions
        SET status = ?, reason = ?, commit_sha = ?, updated_at = ?
-       WHERE id = ? AND status = 'pending'`
+       WHERE id = ? AND status = 'pending' AND reason IS NULL`
     )
-      .bind(item.status, reason, commitSha, nowIso, item.submission_id)
+      .bind(held ? "pending" : "rejected", held ? HOLD : String(item.reason || "Invalid input").slice(0, 1000),
+        null, nowIso, item.submission_id)
       .run();
-    updated += 1;
+    updated += result.meta.changes;
   }
   return jsonResponse({ ok: true, updated });
 }
