@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21609",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves five numbered open problems (Problems 6, 7 [both subalgebra and ideal parts], 8, 9, and 11) from W. A. Dudek, 'Unsolved Problems in BCK-Algebras', East Asian Math. J. 17(1) (2001), pp. 115-128. Proves that an algebra (G, *, 0) is a BCK-algebra (equivalently, a BCC-algebra) in which every 0-subset is a subalgebra iff it arises from a pointed poset (G, <=, 0) equipped with an isolated covering matching R via x*y = 0 if x <= y, y if R(x,y), and x otherwise. Proves every 0-subset is an ideal iff x*y = 0 for x = y and x otherwise (equivalently, all 0-subsets are subalgebras and the algebra is implicative). Proves in bounded BCK-algebras that every {0,1}-subset being a subalgebra collapses to every 0-subset being a subalgebra (Problems 8 and 9). Bridges finite cardinality conditions N(i) = C(n-1, i-1) and N_e(i) = C(n-2, i-2) on Fin n (Problems 6, 9, 11), characterizes positive implicativity (R empty), and proves non-closure under direct products (G_2 x G_2). Formalized in standalone Init-only Lean 4 v4.36.0 (BCKSubalgebraCharacterization.lean, 935 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-bck-subalgebra-characterization/BCKSubalgebraCharacterization.lean",
+  "artifact_file": "artifacts/sntnthb-bck-subalgebra-characterization/README.md",
+  "references": [
+    "https://github.com/sntntHb/bck-subalgebra-characterization-lean4",
+    "https://koreascience.kr/article/JAKO200110736856824.page"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Dudek 2001 East Asian Math. J. 17(1) pp. 115-128 PDF",
+      "BCK/BCC N(i) and 0-subset subalgebra literature 2001-2026",
+      "arXiv, Zelent 2022, MathSciNet, web search through Dec 2026"
+    ],
+    "claim_delta": "Dudek (2001, Problems 6, 7, 8, 9, 11) asked for structural characterizations of BCK- and BCC-algebras where every 0-subset (or {0,1}-subset in the bounded case) is a subalgebra or an ideal; this submission gives exact necessary-and-sufficient characterizations via pointed/bounded posets with isolated covering matchings and formalizes all five resolutions in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Gives exact structural characterizations resolving Open Problems 6, 7 (subalgebra and ideal parts), 8, 9, and 11 of W. A. Dudek (2001) on BCK- and BCC-algebras with maximal subalgebra/ideal lattices, formalized in Init-only Lean 4.",
+    "why_it_matters": "Replaces combinatorial subalgebra-counting conditions with a concrete order-theoretic classification via pointed posets and isolated covering matchings, yielding exact enumeration (e.g. Fibonacci numbers F_n on n-chains) and proving non-closure under direct products.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves five distinct numbered open problems (Problems 6, 7, 8, 9, and 11) from Dudek's 2001 BCK-algebra problem list with exact iff characterizations in pure Lean 4, while other problems in Dudek (2001) remain separate.",
+    "if_scaled": "If extended to near-maximal subalgebra counts or wider classes of residuated and BCI/BCH-algebras, this isolated-covering-matching framework could classify finite algebraic structures by their subalgebra lattice density.",
+    "limits": "Resolves Problems 6, 7, 8, 9, and 11 of Dudek (2001); Problems 2, 3, 5 were previously disproved by Zelent (2022), and other problems in Dudek (2001) are outside this submission's scope."
+  },
+  "payload": {
+    "problem_id": "FORM-21609",
+    "paper": "W. A. Dudek, Unsolved Problems in BCK-Algebras, East Asian Mathematical Journal 17(1) (2001), 115-128",
+    "resolved_problem": "Open Problems 6, 7 (subalgebra and ideal parts), 8, 9, and 11: exact characterization via pointed/bounded posets and isolated covering matchings",
+    "lean4_formal_verification": {
+      "file": "BCKSubalgebraCharacterization.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "BCKSubalgebraCharacterization.problem7_subalgebra_iff",
+        "BCKSubalgebraCharacterization.bcc_everyZeroSubsetIsSubalgebra_iff_bck",
+        "BCKSubalgebraCharacterization.problem7_ideal_iff",
+        "BCKSubalgebraCharacterization.problem7_ideal_iff_implicative_subalgebra",
+        "BCKSubalgebraCharacterization.problem8_bounded_collapse",
+        "BCKSubalgebraCharacterization.problem8_bounded_iff",
+        "BCKSubalgebraCharacterization.problem6_problem11_finite_iff",
+        "BCKSubalgebraCharacterization.problem9_finite_iff",
+        "BCKSubalgebraCharacterization.posImplicative_iff_matching_empty",
+        "BCKSubalgebraCharacterization.class_not_closed_under_direct_product"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-bck-subalgebra-characterization/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/bck-subalgebra-characterization-lean4"
+  }
+}
