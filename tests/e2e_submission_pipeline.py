@@ -12,6 +12,8 @@ byte-identical to before.
 from __future__ import annotations
 
 import copy
+import datetime as dt
+import os
 import importlib.util
 import json
 import pathlib
@@ -25,7 +27,11 @@ import submission_lib as sl  # noqa: E402
 PY = sys.executable
 SUB = ROOT / "submissions"
 DATA = ROOT / "web" / "data"
-TRACKED = [DATA / "leaderboard.json", DATA / "graveyard.json", DATA / "verified.json", DATA / "empirical_track.json"]
+FEEDS = [DATA / name for name in (
+    "leaderboard.json", "graveyard.json", "verified.json", "empirical_track.json",
+    "benchmark.json", "wetlab_export.json", "catalog_notes.json",
+)]
+BUILD_INSTANT = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 PASSED: list[str] = []
 FAILED: list[str] = []
 
@@ -36,7 +42,10 @@ def check(cond: bool, label: str) -> None:
 
 
 def run(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run([PY, *args], cwd=ROOT, capture_output=True, text=True)
+    env = os.environ.copy()
+    if args[0] == "scripts/build_community.py":
+        env["UNSOLVED_BUILD_TIMESTAMP"] = BUILD_INSTANT
+    return subprocess.run([PY, *args], cwd=ROOT, capture_output=True, text=True, env=env)
 
 
 def put(rel: str, obj) -> pathlib.Path:
@@ -79,15 +88,14 @@ def cleanup(before_files: set[pathlib.Path], before_dirs: set[pathlib.Path]) -> 
             d.rmdir()
 
 
-def main() -> int:
-    backups = {p: p.read_bytes() for p in TRACKED}
+def exercise() -> None:
     # Real contributor submissions may already exist (merged, or added by the PR under test):
     # measure the baseline first so the checks below only count the temporary e2e files.
     base_run = run("scripts/verify_submissions.py")
     m = re.search(r"Summary: (\d+) passed, (\d+) failed", base_run.stdout)
     base_passed, base_failed = (int(m.group(1)), int(m.group(2))) if m else (0, 0)
-    run("scripts/build_community.py")
-    baseline_built = {p: p.read_bytes() for p in TRACKED}
+    run("scripts/build_community.py").check_returncode()
+    baseline_built = {p: p.read_bytes() for p in FEEDS}
     before_files = {p for p in SUB.rglob("*") if p.is_file()}
     before_dirs = {p for p in SUB.rglob("*") if p.is_dir()}
     strassen = json.loads((ROOT / "verifiers/cs-0001-matmul-rank/example_strassen_2x2.json").read_text())
@@ -150,9 +158,9 @@ def main() -> int:
         gy = json.loads((DATA / "graveyard.json").read_text())
         check(any(g["id"] == "DEAD-PHYS-0001-e2e-alice-e2e-planar" and g["contributor"] == "e2e-alice" for g in gy),
               "dead end merged into web/data/graveyard.json")
-        snap = (DATA / "leaderboard.json").read_bytes(), (DATA / "graveyard.json").read_bytes()
-        run("scripts/build_community.py")
-        check(snap == ((DATA / "leaderboard.json").read_bytes(), (DATA / "graveyard.json").read_bytes()),
+        snap = {p: p.read_bytes() for p in FEEDS}
+        run("scripts/build_community.py").check_returncode()
+        check(snap == {p: p.read_bytes() for p in FEEDS},
               "build_community.py is idempotent (second run byte-identical)")
 
         # ---------------- bogus submissions must fail ------------------------------
@@ -258,13 +266,28 @@ def main() -> int:
         check(cs.verify_tensor_decomposition(strassen)[1]["record_status"] == "baseline_valid", "CS-0001 reports baseline_valid when above best known")
     finally:
         cleanup(before_files, before_dirs)
-        run("scripts/build_community.py")
+        run("scripts/build_community.py").check_returncode()
     check({p for p in SUB.rglob("*") if p.is_file()} == before_files, "temporary submission files removed")
-    check(all(p.read_bytes() == baseline_built[p] for p in TRACKED),
+    check(all(p.read_bytes() == baseline_built[p] for p in FEEDS),
           "rebuild after cleanup is byte-identical to the pre-test build (no e2e residue)")
-    for p, data in backups.items():
-        p.write_bytes(data)
-    check(all(p.read_bytes() == backups[p] for p in TRACKED), "leaderboard.json and graveyard.json restored byte-identical")
+
+
+def snapshot_feeds() -> dict[pathlib.Path, bytes | None]:
+    return {p: p.read_bytes() if p.exists() else None for p in FEEDS}
+
+
+def main() -> int:
+    # Two deploy-only exports may be absent on a fresh checkout.
+    backups = snapshot_feeds()
+    try:
+        exercise()
+    finally:
+        for p, data in backups.items():
+            if data is None:
+                p.unlink(missing_ok=True)
+            elif not p.exists() or p.read_bytes() != data:
+                p.write_bytes(data)
+    check(snapshot_feeds() == backups, "all seven generated feeds restored to original state")
     print(f"\n{len(PASSED)} passed, {len(FAILED)} failed")
     return 1 if FAILED else 0
 

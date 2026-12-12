@@ -24,6 +24,25 @@ ISO_UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 
 
 class SiteRegenPipelineTests(unittest.TestCase):
+    def test_end_to_end_restores_old_and_missing_outputs_on_error(self):
+        import e2e_submission_pipeline as e2e
+        with tempfile.TemporaryDirectory() as td:
+            before = pathlib.Path(td) / "original.json"
+            absent = pathlib.Path(td) / "deploy-only.json"
+            before.write_bytes(b"{}\r\n")
+
+            def interrupt():
+                before.write_bytes(b"changed")
+                absent.write_bytes(b"generated")
+                raise RuntimeError("simulated interrupted build")
+
+            with (mock.patch.object(e2e, "FEEDS", [before, absent]),
+                  mock.patch.object(e2e, "exercise", side_effect=interrupt)):
+                with self.assertRaisesRegex(RuntimeError, "interrupted build"):
+                    e2e.main()
+            self.assertEqual(before.read_bytes(), b"{}\r\n")
+            self.assertFalse(absent.exists())
+
     def test_pinned_export_timestamps_and_lf_bytes(self):
         stamp = "2026-12-10T02:30:00Z"
         with mock.patch.dict(os.environ, {"UNSOLVED_BUILD_TIMESTAMP": stamp}):
