@@ -1,0 +1,30 @@
+{
+  "source": "https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf",
+  "source_table": "Table XXX",
+  "source_sha256": "b60ec7272ba990a2975277b9d9109d4e6f372874d1872bae5e43e39b6716372f",
+  "units": "Offsets and standard uncertainties in 1e-17 SI relative to 6.67430e-11 SI",
+  "columns": ["name", "offset", "sigma", "lab", "method_group"],
+  "rows": [
+    ["NIST-82", -1820, 430, "NIST", "fiber_dynamic"],
+    ["TR&D-96", -1400, 500, "TR&D", "fiber_dynamic"],
+    ["LANL-97", -320, 700, "LANL", "fiber_dynamic"],
+    ["UWash-00", -45, 92, "UWash", "fiber_dynamic_compensation"],
+    ["BIPM-01", 1290, 270, "BIPM", "strip_compensation_static_deflection"],
+    ["UWup-02", -80, 980, "UWup", "suspended_body_displacement"],
+    ["MSL-03", -430, 270, "MSL", "strip_compensation"],
+    ["HUST-05", -2080, 870, "HUST", "fiber_dynamic"],
+    ["UZur-06", -50, 120, "UZur", "stationary_body_weight_change"],
+    ["HUST-09", -810, 180, "HUST", "fiber_dynamic"],
+    ["BIPM-14", 1240, 160, "BIPM", "strip_compensation_static_deflection"],
+    ["LENS-14", -2390, 990, "LENS", "double_atom_interferometer"],
+    ["UCI-14", 50, 130, "UCI", "cryogenic_dynamic"],
+    ["HUSTT-18", -116, 78, "HUST", "fiber_dynamic"],
+    ["HUSTA-18", 184, 77, "HUST", "fiber_dynamic_compensation"],
+    ["JILA-18", -1700, 250, "JILA", "suspended_body_displacement"]
+  ],
+  "correlations": [
+    ["NIST-82", "LANL-97", "0.351"],
+    ["HUST-05", "HUST-09", "0.134"],
+    ["HUST-09", "HUSTT-18", "0.068"]
+  ]
+}
