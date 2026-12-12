@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10048",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Exact rational quantile transport"],
+  "date": "2026-12-09",
+  "summary": "An exact comparison of 10,478 normalized hemispheric sunspot profiles over Solar Cycles 12–24, using all eligible Catalog B series and independent six-month boundary shifts, finds robust lead reversals in Cycles 16 and 24. For Cycle 24 every fit needs a 20–21 month lag band to cover 90% of the central cumulative activity levels.",
+  "artifact_file": "artifacts/siddsg7-hemi-timing/results.json",
+  "proof_file": "artifacts/siddsg7-hemi-timing/README.md",
+  "reduction": {
+    "target": "Bound how well a constant lag or time scaling can align the northern and southern sunspot activity distributions in each cycle",
+    "argument": "Form exact matched quantile cells from both monthly normalized count series and compute the shortest lag interval covering the prescribed mass, optimal constant shift and optimal affine alignment for every eligible series and endpoint pair."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Provides sharp phase-lag tolerance limits and optimal affine residuals robust to the available catalog columns and two independently perturbed cycle boundaries.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "Hemispheric solar phase lag and cumulative activity"],
+    "prior_art": [
+      {"source": "other", "ref": "https://arxiv.org/abs/2107.00553", "relation": "related"},
+      {"source": "other", "ref": "https://arxiv.org/abs/1001.3186", "relation": "related"},
+      {"source": "other", "ref": "https://academic.oup.com/mnras/article/419/4/3624/2908093", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Quantifies where a fixed hemispheric timing difference fails, and how much a time stretch can improve the observed fit.",
+    "why_it_matters": "Provides a precise comparison for solar dynamo models that predict relative hemispheric timing throughout the cycle.",
+    "honest_size": "ant",
+    "honest_size_reason": "A retrospective constraint on 13 observed cycles and the stated catalog and cutoff variations.",
+    "if_scaled": "The same exact timing diagnostics could compare simulated activity cycles to historical or stellar observations using equivalent activity indices.",
+    "limits": "Catalog reconstructions share observations. Counts within calendar windows measure sunspot activity and do not identify the magnetic mechanism."
+  },
+  "references": ["https://doi.org/10.24414/qnza-ac80", "https://sidc.be/SILSO/extheminum", "https://sidc.be/SILSO/cyclesminmax", "https://arxiv.org/abs/2107.00553"]
+}
