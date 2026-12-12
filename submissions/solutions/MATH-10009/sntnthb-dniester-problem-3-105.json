@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10009",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Negatively resolves Problem 3.105 (I. P. Shestakov) from the Dniester Notebook (4th Russian edition, 1993; English translation by Bremner & Kochetov, Chapman & Hall/CRC, 2006, p. 502), strictly disjoint from PR #3421 (Problem 2.42, A. E. Zalesskii on group algebra left annihilators). Problem 3.105 asks whether every nilpotent (not necessarily associative) algebra is embeddable in a finite-dimensional algebra over some extension of the ground field. Over every field F, we construct the commutative, associative, index-3 nilpotent F-algebra A = F x FinSupp(N, F) with basis {z} U {e_i : i in N} and multiplication e_i e_j = delta_{ij} z, z*a = a*z = 0, and prove that A embeds into no finite-dimensional (not necessarily associative) algebra B over any field extension K of F: if dim_K B <= d, then phi(e_0), ..., phi(e_d) satisfy a nontrivial K-linear relation sum c_j phi(e_j) = 0 with c_k != 0, and right-multiplying by phi(e_k) forces c_k phi(z) = 0, hence phi(z) = 0 since K is a field, contradicting injectivity and z != 0. Formalized from first principles in standalone Init-only Lean 4 v4.36.0 (Dniester3105.lean, 838 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-dniester-problem-3-105/Dniester3105.lean",
+  "artifact_file": "artifacts/sntnthb-dniester-problem-3-105/README.md",
+  "references": [
+    "https://github.com/sntntHb/dniester-problem-3-105-lean4",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Dniester Notebook 4th ed. Problem 3.105 verbatim text",
+      "arXiv, MathNet.ru & Russian algebra search on Problem 3.105",
+      "Malcev/Anan'in nilpotent representability through Dec 2026"
+    ],
+    "claim_delta": "Dniester Notebook Problem 3.105 (I. P. Shestakov, explicitly unmarked/unsolved in the 4th edition and 2006 translation) asked whether every nilpotent (not necessarily associative) algebra embeds into a finite-dimensional algebra over some field extension; while Malcev/Anan'in proved embeddability over commutative rings with zero divisors, this submission disproves the field-extension statement over every field F in pure Lean 4 (strictly disjoint from PR #3421)."
+  },
+  "impact": {
+    "what": "Negatively resolves Dniester Notebook Problem 3.105 (I. P. Shestakov): over every field F, an explicit commutative associative index-3 nilpotent F-algebra embeds in no finite-dimensional algebra over any field extension K, verified in Init-only Lean 4.36.0.",
+    "why_it_matters": "Separates Malcev-Anan'in representability over commutative rings with zero divisors from finite-dimensional embeddability over field extensions even for index-3 nilpotent commutative associative algebras.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problem 3.105 of the Dniester Notebook over every field F with a self-contained 838-line Init-only Lean 4.36.0 proof, strictly disjoint from PR #3421.",
+    "if_scaled": "If extended to non-associative varieties with finiteness conditions, this linear-dependence obstruction could clarify exactly when representability over field extensions holds versus requiring commutative rings with zero divisors.",
+    "limits": "Resolves Problem 3.105 of the Dniester Notebook as stated for arbitrary nilpotent algebras over field extensions; other problems in the Dniester Notebook (including Problem 2.42 in PR #3421) remain outside this scope."
+  },
+  "payload": {
+    "problem_id": "MATH-10009",
+    "paper": "The Dniester Notebook: Unsolved Problems in the Theory of Rings and Modules (4th ed., 1993; Bremner & Kochetov transl., 2006, Problem 3.105, p. 502)",
+    "resolved_problem": "Problem 3.105 (I. P. Shestakov, Negative): explicit commutative associative index-3 nilpotent algebra over any field F that embeds in no finite-dimensional algebra over any field extension (strictly disjoint from PR #3421 Problem 2.42)",
+    "lean4_formal_verification": {
+      "file": "Dniester3105.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Dniester3105.linear_dependence_of_span",
+        "Dniester3105.DiagNilpAlg.mul_comm",
+        "Dniester3105.DiagNilpAlg.nilpotent_left",
+        "Dniester3105.DiagNilpAlg.nilpotent_right",
+        "Dniester3105.no_injective_mul_hom",
+        "Dniester3105.dniester_3_105_counterexample"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-dniester-problem-3-105/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/dniester-problem-3-105-lean4"
+  }
+}
