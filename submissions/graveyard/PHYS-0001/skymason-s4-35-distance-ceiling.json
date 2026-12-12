@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": ["ChatGPT", "Exact GF(2) replay"],
+  "date": "2026-12-06",
+  "category": "theoretical_barrier",
+  "approach": "Construct native 612-qubit CSS products from two 3-by-5 factors with expanded row and column maximum three. Each factor acts through all binary sums of one S4 coordinate action on (S4 x S4)/H, where H is the fibered product of two D8 subgroups over C2. Check whether the full effective cell algebra can yield connected rate at least 15 percent with distance above three.",
+  "reason": "Orbit projection detects nonzero logicals from zero or repeated factor columns. With both factors full row rank, k=72; raising the rate requires a left-kernel dependency on a six-point orbit. Deck symmetry and incidence counting reduce all potentially connected cases to 12 normalized masks. Eleven have no crossing-compatible degree/leaf profile. For the residual four-row mask, the unique odd-cell rule and exact full operator enumeration give 3795 profile multisets, 30 feasible multisets and 48640 nonzero/distinct column-signature assignments per axis. Every assignment has a zero-syndrome triple with at least one singleton base column. Translating and projecting onto that base column yields a non-stabilizer logical of weight three.",
+  "summary": "Excludes distance above three only in the connected and rate-qualified native 3-by-5-by-3-by-5 scope on the stated fiber, with the specified effective degree caps. Nine exact example products have k=86 through 104 and both sector distances three; all nine are disconnected. The standard-library replay reconstructs all finite counts and independently verifies both native matrices, commutation, check weights, ranks and short logicals on the controls. No other degree allocations, fibers, check-basis transformations, circuit thresholds or scaling claims are made.",
+  "references": ["https://arxiv.org/html/2610.12782", "https://arxiv.org/abs/2012.09271", "https://github.com/Okidoki9903/unsolved-science/pull/4654", "https://github.com/Okidoki9903/unsolved-science/pull/4572"]
+}
