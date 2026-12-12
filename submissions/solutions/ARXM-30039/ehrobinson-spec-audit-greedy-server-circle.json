@@ -1,0 +1,21 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30039",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "The greedy-server conjecture in Section 3.1 of Foss, 'Some open problems related to stability' (arXiv:0909.0462v1, the ARXM-30039 source), was proved by Rolla and Sidoravicius (Comm. Pure Appl. Math. 70 (2017) 1961-1986, Theorem 1.1) exactly in the survey's setting: unit deterministic service, Poisson rain of rate lambda < 1, any positive finite speed.",
+ "spec_issue": {
+  "loophole": "ARXM-30039 keeps the abstract of arXiv:0909.0462v1 as one open target with an exact verifier. Section 3.1, 'Stability of a greedy server', describes a single server on the circle. Particles arrive in a Poisson stream of rate lambda at uniform positions, each takes one unit of time to serve, and after each service the server moves at a positive finite constant speed to the closest waiting particle. It states: 'The conjecture is: this model is stable for any lambda < 1', and adds that the conjecture had been open for over 20 years (Coffman-Gilbert). Rolla and Sidoravicius, 'Stability of the greedy algorithm on the circle', Comm. Pure Appl. Math. 70 (2017) 1961-1986, doi:10.1002/cpa.21712, arXiv:1112.2389, prove in Theorem 1.1: 'Suppose that the distribution of the service time T is geometric, exponential, or deterministic. For any lambda < mu and any v > 0, the greedy server on the circle is stable.' With deterministic unit service (mu = 1) this is exactly the Section 3.1 conjecture, and their abstract says 'we show that the conjecture holds true'. The record does not reflect this, so a writeup of the published proof could be scored as a 'solution' of ARXM-30039. Existing work on the card concerns Section 1.1 (merged PR #734) and Sections 1.1/2 (open PR #3027) and does not overlap.",
+  "proposed_fix": "In the ARXM-30039 constituent index, mark the Section 3.1 greedy-server conjecture as proved (Rolla-Sidoravicius, CPAM 70 (2017), Theorem 1.1) and exclude it from scoring. Record Section 1.1 as settled by PR #734, and give each remaining question (Sections 1.2-1.3, 2, 3.2, 4, 5, 6) its own record with its exact statement and hypotheses."
+ },
+ "references": [
+  "https://arxiv.org/abs/0909.0462v1",
+  "https://arxiv.org/abs/1112.2389",
+  "https://doi.org/10.1002/cpa.21712"
+ ]
+}
