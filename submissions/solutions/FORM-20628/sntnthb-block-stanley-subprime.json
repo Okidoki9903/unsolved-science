@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20628",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles resolution and 1,514-line standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms) formalization of the Section 11 subprimeness open problems in James Murdock and Theodore Murdock ('Block Stanley Decompositions II. Greedy Algorithms, Applications, and Open Problems', Bull. Iranian Math. Soc. 45, 2019, pp. 127-172). Proves two complete theorems ruling out non-subprime organized block decompositions (for cycles of any length in Gamma(D)): (1) pi_pi_organized_always_subprime_reorderable: for all dimensions n >= 1, every monomial ideal, and every permutation pi in S_n, the (pi, pi)-organized block decomposition always has an acyclic intersection graph Gamma(D) and admits an explicit subprime re-ordering via the Master Lemma (master_lemma) on the interleaved corner key Phi_pi; and (2) dim3_pi_sigma_organized_always_subprime_reorderable: in dimension 3, for every monomial ideal and every pair (pi, sigma) in S_3 x S_3 (including pi != sigma), the (pi, sigma)-organized decomposition always has an acyclic Gamma(D) and admits a subprime re-ordering via the Zero First Coordinate Lemma and 2D Disjoint-Block Acyclicity.",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Murdock & Murdock 2019 (Block Stanley Decompositions II)",
+      "organized block decomposition subprime through Dec 2026",
+      "unsolved-science FORM-20628 (zero open solution PRs)"
+    ],
+    "claim_delta": "Proves that every (pi, pi)-organized block Stanley decomposition in all dimensions n >= 1 and every (pi, sigma)-organized decomposition in dimension 3 is always subprime re-orderable with acyclic Gamma(D) in Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 proof of subprime re-orderability and intersection-graph acyclicity for all (pi, pi)-organized decompositions (all n >= 1) and all 3D (pi, sigma)-organized decompositions in Murdock & Murdock (2019) Section 11.",
+    "why_it_matters": "Resolves both Section 11 subprimeness open problems of Murdock & Murdock (2019), sharply complementing their 4D pi != sigma counterexample (Example 11.6) by proving both n = 3 and pi = sigma always yield subprime re-orderings.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves both Section 11 subprimeness open problems for (pi, pi) in all dimensions and (pi, sigma) in 3D in standalone Lean 4; general Procedure 7.4 non-special 3D decompositions and Remark 2.8 box-product questions remain open.",
+    "if_scaled": "The interleaved corner key Phi_pi and 2D disjoint-block acyclicity method could potentially analyze general Procedure 7.4 decompositions in dimension 3.",
+    "limits": "Proves subprime re-orderability for all (pi, pi)-organized decompositions (all n >= 1) and all 3D (pi, sigma)-organized decompositions via Algorithm 10.2; non-special 3D Procedure 7.4 decompositions and Remark 2.8 questions remain open."
+  },
+  "proof_file": "artifacts/sntnthb-block-stanley-subprime/BlockStanleySubprime.lean",
+  "artifact_file": "artifacts/sntnthb-block-stanley-subprime/PROOF.md",
+  "references": [
+    "https://doi.org/10.1007/s41980-018-0123-9",
+    "https://github.com/sntntHb/block-stanley-subprime-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "BlockStanley.master_lemma",
+      "BlockStanley.pi_pi_gamma_acyclic",
+      "BlockStanley.pi_pi_organized_always_subprime_reorderable",
+      "BlockStanley.zero_first_coord_lemma",
+      "BlockStanley.dim2_disjoint_blocks_acyclic",
+      "BlockStanley.dim3_pi_sigma_gamma_acyclic",
+      "BlockStanley.dim3_pi_sigma_organized_always_subprime_reorderable"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/block-stanley-subprime-lean4"
+  }
+}
