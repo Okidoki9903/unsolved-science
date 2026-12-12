@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20276",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles resolution and 1,692-line standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms) formalization of two genuinely open problems from H. Pasten, T. Pheidas, and X. Vidaux ('A survey on Buchi's problem: new presentations and open problems', Zapiski Nauchnykh Seminarov POMI 377, 2010, pp. 111-140; J. Math. Sci. 171:6, 765-781). (1) Resolves Section 13, Problem 6 (BuchiType2.section_13_problem_6): constructs the characteristic-0 commutative unital ring R = prod_{p >= 3 prime} Z/p^2 Z and proves R is of Type 2 (negative answer to B^2(R) via x_n = n + p(2n)^{-1} mod p^2 for all M >= 2 and Euclid's infinitude of odd primes, yet no infinite non-trivial Buchi sequence exists by Hensley's shift argument mod p, finite pigeonhole, and Euclid's lemma). (2) Resolves Open Problem 5.1 (2) affirmatively (BuchiType2.open_problem_5_1_part_2): constructs characteristic-0 Type 1 unital subrings A, B inside C = R x (Z/4Z) x (Z/2Z) x (Z/2Z) whose intersection A cap B isomorphic to R x (Z/4Z) is of Type 2.",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Pasten-Pheidas-Vidaux 2010 (Sec. 13.6 & Open Prob 5.1(2))",
+      "Type 2 ring for Buchi's problem through Dec 2026",
+      "unsolved-science FORM-20276 (zero open solution PRs)"
+    ],
+    "claim_delta": "Constructs an explicit characteristic-0 Type 2 ring R = prod_{p >= 3} Z/p^2 Z resolving Section 13 Problem 6, and Type 1 subrings A, B with Type 2 intersection resolving Open Problem 5.1(2) of Pasten-Pheidas-Vidaux (2010) in Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 construction of a characteristic-0 Type 2 ring R = prod_{p>=3} Z/p^2 Z (resolving Section 13 Problem 6) and Type 1 subrings A, B with Type 2 intersection (resolving Open Problem 5.1(2)) in PPV (2010).",
+    "why_it_matters": "Resolves two concrete structural open problems from Pasten-Pheidas-Vidaux's foundational survey on Buchi's problem, showing Type 2 rings exist in characteristic 0 and Type 1 rings are not closed under intersection.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves Section 13 Problem 6 and Open Problem 5.1(2) of Pasten-Pheidas-Vidaux (2010) unconditionally in standalone Lean 4; the classical 5-squares problem over Z (Open Problem 7.2) and other PPV problems remain open.",
+    "if_scaled": "The prime-power product and fibered subring technique could potentially classify Buchi-type closure properties across broader classes of characteristic-0 commutative rings.",
+    "limits": "Resolves Section 13 Problem 6 and Open Problem 5.1(2) using commutative unital characteristic-0 rings with zero divisors; whether an integral domain of Type 2 exists, Open Problem 5.1(1), and the classical 5-squares problem over Z remain open."
+  },
+  "proof_file": "artifacts/sntnthb-buchi-type2/BuchiType2.lean",
+  "artifact_file": "artifacts/sntnthb-buchi-type2/PROOF.md",
+  "references": [
+    "https://www.mathnet.ru/eng/znsl3818",
+    "https://github.com/sntntHb/buchi-type2-rings-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "BuchiType2.section_13_problem_6",
+      "BuchiType2.open_problem_5_1_part_2"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/buchi-type2-rings-lean4"
+  }
+}
