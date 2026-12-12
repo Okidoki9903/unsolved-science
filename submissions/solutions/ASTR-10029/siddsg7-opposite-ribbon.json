@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ASTR-10029",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Python", "NumPy", "SciPy"],
+  "date": "2026-12-09",
+  "summary": "An exact opposite-azimuth circle identity gives a bound on apparent radial change from center movement. Matched 2009–2011 and 2017–2019 IBEX flux maps show that the residual azimuth profiles also depend strongly on viewing direction.",
+  "artifact_file": "artifacts/siddsg7-opposite-ribbon/results.json",
+  "proof_file": "artifacts/siddsg7-opposite-ribbon/README.md",
+  "reduction": {
+    "target": "Control the contribution of changing ribbon center in comparisons of IBEX source models",
+    "argument": "Averaging peak radii at opposite azimuths cancels the leading angular dependence of a displaced circle exactly. Bound the remaining circle term analytically and compare it with the paired residuals in two viewing directions using matched sky coverage. Pairing leaves only a small center term while the residual profiles have several degrees of between-view discrepancy in the three low-energy bands."
+  },
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "Use an exact paired-circle bound and measure the between-view disagreement of paired residual profiles on matched azimuths in the public spherical harmonics and pixel maps.",
+    "searched": ["arxiv", "openalex", "IBEX Data Releases", "NASA NTRS", "ADS SciX", "Unsolved Science submissions"]
+  },
+  "impact": {
+    "what": "Measures how much of the apparent ribbon change survives a direct control for the movement of its center.",
+    "why_it_matters": "Heliosphere simulations can be compared with an observable that distinguishes a moving circular ridge from a changing radial profile.",
+    "honest_size": "ant",
+    "honest_size_reason": "A bounded sensitivity analysis of three instrument bands and two epochs.",
+    "if_scaled": "Synthetic observations from candidate source models could be filtered through both views to test which residual profiles survive the measurement process.",
+    "limits": "The map analysis leaves the source unresolved. Its uncertainties cover the mean under fixed peak and annual independence assumptions."
+  },
+  "references": [
+    "https://doi.org/10.3847/1538-4365/accf0f",
+    "https://doi.org/10.5281/zenodo.7683357",
+    "https://ibex.princeton.edu/DataRelease15",
+    "https://researchcommons.waikato.ac.nz/bitstream/handle/10289/15840/Zirnstein_2023_ApJ_949_45.pdf",
+    "https://collaborate.princeton.edu/en/publications/global-characteristics-of-the-ibex-ribbon-and-its-temporal-variat/"
+  ]
+}
