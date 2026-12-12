@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21271",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Open Problem (4) from Kiyoshi Iseki, 'Structures of BCI and Open Problems', RIMS Kokyuroku Vol. 1366 (April 2004), p. 89 (restated as Open Problem 14 in Yu. M. Movsisyan, Armenian J. Math. 10(4), 2018, p. 63) for BCI-algebras and BCH-algebras of arbitrary positive arities, plus the exact unary characterization for BCK-algebras and BCC-algebras. Constructs the borrow-subtraction BCI-algebra B_N on Nat x Fin N and proves a prime modular-inverse separation lemma yielding pure BCI-term point indicators, tuple indicators, and threshold tests. Proves that a hyperidentity w_1 = w_2 of arbitrary positive arities is a termal hyperidentity of BCI-algebras (resp. BCH-algebras) iff w_1 = w_2 syntactically, and hence the class of algebras satisfying all termal hyperidentities of BCI-algebras (resp. BCH-algebras) is the class of all algebras of that signature. Also proves the unary term dichotomy Clo_1(A) = {0, id} for BCK- and BCC-algebras, characterizing their unary termal hyperidentities. Formalized in standalone Init-only Lean 4 v4.36.0 (BCITermalHyperidentities.lean, 2,193 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-bci-termal-hyperidentities/BCITermalHyperidentities.lean",
+  "artifact_file": "artifacts/sntnthb-bci-termal-hyperidentities/README.md",
+  "references": [
+    "https://github.com/sntntHb/bci-termal-hyperidentities-lean4",
+    "https://repository.kulib.kyoto-u.ac.jp/dspace/bitstream/2433/25412/1/1366-10.pdf"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Iseki 2004 RIMS Kokyuroku 1366 p. 89 verbatim PDF",
+      "Movsisyan 2018 Armenian J. Math. 10(4) Problem 14",
+      "arXiv, Algebra Universalis, web search through Dec 2026"
+    ],
+    "claim_delta": "Iseki (2004, Open Problem (4)) and Movsisyan (2018, Problem 14) asked to characterize the termal hyperidentities of BCI-, BCH-, BCK-, and BCC-algebras and the algebras satisfying them; this submission proves arbitrary-arity syntactic triviality for BCI- and BCH-algebras via borrow-subtraction BCI-algebras and prime modular-inverse separation, plus the exact unary characterization for BCK- and BCC-algebras, in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Iseki (2004) Open Problem (4) / Movsisyan (2018) Problem 14 for BCI- and BCH-algebras of arbitrary positive arities (only syntactic tautologies are termal hyperidentities, so every algebra satisfies them) and characterizes unary BCK/BCC termal hyperidentities in Lean 4.",
+    "why_it_matters": "Shows that the term clones of BCI- and BCH-algebras are rich enough to encode arbitrary finite-domain point/tuple indicators and separate every pair of distinct hyperterms, collapsing their hyperequational theories to triviality.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves the arbitrary-arity termal hyperidentity characterization and algebra-class characterization for both BCI- and BCH-algebras plus the unary BCK/BCC case in pure Lean 4, while arbitrary-arity BCK/BCC remains open.",
+    "if_scaled": "If adapted to other non-classical logic algebras (such as hoops, BL-algebras, or residuated lattices), this borrow-subtraction and prime modular-inverse indicator construction could decide triviality of their termal hyperidentity theories.",
+    "limits": "Resolves arbitrary-arity termal hyperidentities for BCI- and BCH-algebras and unary termal hyperidentities for BCK- and BCC-algebras; arbitrary-arity termal hyperidentities for BCK/BCC-algebras and other problems in Iseki (2004) remain open."
+  },
+  "payload": {
+    "problem_id": "FORM-21271",
+    "paper": "K. Iseki, Structures of BCI and Open Problems, RIMS Kokyuroku Vol. 1366 (2004), pp. 82-90 (Problem (4), p. 89); Yu. M. Movsisyan, Armenian J. Math. 10(4) (2018), Problem 14",
+    "resolved_problem": "Open Problem (4): Arbitrary-arity termal hyperidentity characterization for BCI- and BCH-algebras and algebras satisfying them, plus exact unary characterization for BCK- and BCC-algebras",
+    "lean4_formal_verification": {
+      "file": "BCITermalHyperidentities.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "BCITermalHyperidentities.bci_termal_hyperidentity_iff",
+        "BCITermalHyperidentities.bch_termal_hyperidentity_iff",
+        "BCITermalHyperidentities.every_algebra_satisfies_bci_termal_hyperidentities",
+        "BCITermalHyperidentities.every_algebra_satisfies_bch_termal_hyperidentities",
+        "BCITermalHyperidentities.bck_unary_termal_hyperidentity_iff"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-bci-termal-hyperidentities/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/bci-termal-hyperidentities-lean4"
+  }
+}
