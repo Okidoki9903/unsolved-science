@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20711",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves three open problems from A. I. Bandura, T. M. Salo, and O. B. Skaskiv, 'Erdos-Macintyre type theorem's for multiple Dirichlet series: exceptional sets and open problems', Matematychni Studii 58(2) (2022/2023), pp. 212-221 (DOI: 10.30970/ms.58.2.212-221). (1) Problem 1 (I. V. Ostrovskii, 1995) \u2014 resolved in the negative for every eps > 0: proves a universal Wiman tail bound via Chebyshev/Rosenbloom variance and dyadic Fubini summation showing int_{E_f(eps) cap [e^T, infty)} d ln r = o(T^{-eps}), and constructs an explicit pairwise-disjoint closed-interval union E of finite logarithmic measure 1 whose tail 1/N at T = 2^{2^N} refutes the universal bound for all eps > 0 simultaneously. (2) Question 1 (p. 213) \u2014 refuted for every eps > 1/2 via an explicit interval union with int_E (ln r)^{1/2} d ln r < 2 whose tail violates o(T^{-eps}) for all eps > 1/2. (3) Conjecture 2 (p. 217) \u2014 disproved for every p >= 2 via the entire multiple Dirichlet series F(z) = prod_{j=1}^p sum_{k=0}^infty 2^{-k^4} exp(z_j k^3) in D^p(lambda^p) with lambda_k^(j) = k^3 satisfying condition (4), proving lim_{r -> infty} meas_p(E cap B_p(r)) / r^{p-1} = +infty for every exceptional set E of the Erdos-Macintyre asymptotic relations. Formalized in standalone Init-only Lean 4 v4.36.0 (MultipleDirichletExceptionalSets.lean, 2,625 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-multiple-dirichlet-exceptional-sets/MultipleDirichletExceptionalSets.lean",
+  "artifact_file": "artifacts/sntnthb-multiple-dirichlet-exceptional-sets/README.md",
+  "references": [
+    "https://github.com/sntntHb/multiple-dirichlet-exceptional-sets-lean4",
+    "https://doi.org/10.30970/ms.58.2.212-221"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Bandura-Salo-Skaskiv Mat. Stud. 58(2) verbatim PDF",
+      "OpenAlex W4317748914 & Skaskiv/Salo/Bandura 2023-2026",
+      "arXiv and web search through Dec 2026"
+    ],
+    "claim_delta": "Ostrovskii (1995, Problem 1) and Bandura-Salo-Skaskiv (2022/2023, Question 1 & Conjecture 2) asked whether every finite-log-measure (or sqrt-log-weighted) interval union can be a Wiman exceptional set and whether meas_p(E cap B_p(r)) = O(r^{p-1}) is best possible under Theorem 1; this submission resolves Problem 1 negatively for all eps > 0, refutes Question 1 for all eps > 1/2, and disproves Conjecture 2 for all p >= 2 in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Ostrovskii (1995) Problem 1 negatively for all eps > 0, refutes Bandura-Salo-Skaskiv Question 1 for all eps > 1/2, and disproves Conjecture 2 for all p >= 2 in standalone Init-only Lean 4.",
+    "why_it_matters": "Establishes a universal tail-decay obstruction o(T^{-eps}) for Wiman exceptional sets of entire functions and proves that the extra growth factor phi(r) -> infty in Theorem 1 of Lutsyshyn-Skaskiv cannot be removed to O(r^{p-1}) in any dimension p >= 2.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Ostrovskii's 1995 Problem 1 across all eps > 0, refutes Question 1 for all eps > 1/2, and disproves Conjecture 2 across all dimensions p >= 2 in pure Init-only Lean 4.",
+    "if_scaled": "If extended to finer Wiman-Valiron comparison scales, this dyadic Fubini variance-tail method could constrain admissible exceptional-set decay rates in several-variable Dirichlet and Taylor-Dirichlet series.",
+    "limits": "Resolves Problem 1 (all eps > 0), Question 1 (eps > 1/2), and Conjecture 2 (all p >= 2); the sub-range 0 < eps <= 1/2 of Question 1 and the open-ended Questions 2-3 remain open."
+  },
+  "payload": {
+    "problem_id": "FORM-20711",
+    "paper": "A. I. Bandura, T. M. Salo, O. B. Skaskiv, Erdos-Macintyre type theorem's for multiple Dirichlet series: exceptional sets and open problems, Matematychni Studii 58(2) (2022/2023), 212-221 (DOI: 10.30970/ms.58.2.212-221)",
+    "resolved_problem": "Problem 1 (I. V. Ostrovskii, 1995; negative for all eps > 0), Question 1 (negative for all eps > 1/2), and Conjecture 2 (disproved for all p >= 2)",
+    "lean4_formal_verification": {
+      "file": "MultipleDirichletExceptionalSets.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Form20711.WimanTail.chebyshev_wiman_variance_bound",
+        "Form20711.WimanTail.dyadic_block_measure_bound",
+        "Form20711.WimanTail.problem1_disjoint",
+        "Form20711.WimanTail.problem1_finite_log_measure",
+        "Form20711.WimanTail.problem1_refutes_tail_bound",
+        "Form20711.WimanTail.question1_disjoint",
+        "Form20711.WimanTail.question1_weighted_measure_lt_two",
+        "Form20711.WimanTail.question1_refutes_tail_bound_gt_half",
+        "Form20711.Conjecture2Disproof.lambda_cubed_cond4",
+        "Form20711.Conjecture2Disproof.dirPartial_uniform_bound",
+        "Form20711.Conjecture2Disproof.conjecture2_disproof"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-multiple-dirichlet-exceptional-sets/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/multiple-dirichlet-exceptional-sets-lean4"
+  }
+}
