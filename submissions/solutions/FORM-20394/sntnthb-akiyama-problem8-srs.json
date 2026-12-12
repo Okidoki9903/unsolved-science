@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20394",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Affirmatively resolves Problem 8 (p. 5) from Shigeki Akiyama, 'Finiteness and periodicity of beta expansions - number theoretical and dynamical open problems', Actes des rencontres du C.I.R.M. 1(1) (2009), 3-9 (DOI: 10.5802/acirm.2), strictly disjoint from PR #2386 (Problem 13 / Dynamical Norm Conjecture) and PR #1803 (spec_audit / Problem 9). We prove that the entire open triangle R = {(x, y) in R^2 | 0 < 2x < y < x + 1} touching the critical corner (1, 2) and boundary y = x + 1 is a 2D shift radix system (SRS) finiteness region: every integer sequence satisfying 0 <= x a_n + y a_{n+1} + a_{n+2} < 1 eventually reaches (0, 0). The proof introduces alternating-sign velocity coordinates b_n = (-1)^n a_n, w_n = b_n - b_{n+1} with alpha = x + 1 - y > 0 and beta = y - 2x > 0 (x + alpha + beta = 1), establishes exact 1-step shift symmetry and sign-monotonicity, and proves strict peak decay M' < M across every zero-crossing via an outward comparison using an integer bound B_k and 1-bit parity indicator delta(j, k), concluding termination by strong induction on M without witness sets or matrix norms. Formalized from first principles in standalone Init-only Lean 4 v4.36.0 (AkiyamaProblem8.lean, 2,974 lines, instantiated over any Archimedean linearly ordered commutative ring as well as self-contained Q and Cauchy-sequence R, standard axioms only) and independently verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-akiyama-problem8-srs/AkiyamaProblem8.lean",
+  "artifact_file": "artifacts/sntnthb-akiyama-problem8-srs/README.md",
+  "references": [
+    "https://github.com/sntntHb/akiyama-problem8-srs-lean4",
+    "https://doi.org/10.5802/acirm.2"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Akiyama ACIRM 2009 10.5802/acirm.2 verbatim PDF",
+      "Shift radix systems D_2^0 Weitzer Surer Steiner 2010-2026",
+      "arXiv and web search on Akiyama Problem 8 through Dec 2026"
+    ],
+    "claim_delta": "Akiyama (2009, Problem 8, p. 5) asked to prove or disprove that {(x, y) | 0 < 2x < y < x + 1} is an SRS region, noting that witness-set methods only handled compact subregions (e.g., x <= 0.8) and the essential difficulty lies around (1, 2); this submission proves uniformly for the entire open triangle that every SRS orbit terminates at 0, formalized from scratch in pure Lean 4 (strictly disjoint from PR #2386)."
+  },
+  "impact": {
+    "what": "Affirmatively proves Problem 8 of Akiyama (2009): every point (x, y) with 0 < 2x < y < x + 1 gives a 2D shift radix system with the finiteness property, verified from scratch over constructed reals R in Init-only Lean 4.36.0.",
+    "why_it_matters": "Resolves the finiteness behavior of 2D shift radix systems uniformly up to the critical corner (1, 2) and boundary y = x + 1 without finite witness-set algorithms.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problem 8 of Akiyama (2009) across the entire open triangle 0 < 2x < y < x + 1 with a uniform elementary proof formalized in 2,974 lines of Init-only Lean 4.36.0, strictly disjoint from PR #2386.",
+    "if_scaled": "If adapted to higher-dimensional or adjacent boundary regions of D_d^0, the alternating-sign velocity and outward zero-crossing comparison method could certify finiteness near other critical boundary corners where finite witness sets blow up.",
+    "limits": "Resolves Problem 8 of Akiyama (2009) on 0 < 2x < y < x + 1; the boundary y = x + 1 (2-cycle) and y < 2x (7-cycle) are sharp, and other problems in the paper (including Problem 13 in PR #2386) remain outside this scope."
+  },
+  "payload": {
+    "problem_id": "FORM-20394",
+    "paper": "Shigeki Akiyama, Finiteness and periodicity of beta expansions - number theoretical and dynamical open problems, Actes des rencontres du C.I.R.M. 1(1) (2009), 3-9 (Problem 8, p. 5)",
+    "resolved_problem": "Problem 8 (Affirmative): {(x, y) in R^2 | 0 < 2x < y < x + 1} is a 2D shift radix system (SRS) finiteness region (strictly disjoint from PR #2386 Problem 13)",
+    "lean4_formal_verification": {
+      "file": "AkiyamaProblem8.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "AkiyamaProblem8.akiyama_problem8_srs",
+        "AkiyamaProblem8.akiyama_problem8_srs_rat",
+        "AkiyamaProblem8.akiyama_problem8_srs_real"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-akiyama-problem8-srs/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/akiyama-problem8-srs-lean4"
+  }
+}
