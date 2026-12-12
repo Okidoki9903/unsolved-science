@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30162",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Establishes an unbounded zero-sum vs. 2-color Ramsey separation for subdivided stars T_{a,b}: R(T_{a,b}, Z_{a+b}) - R(T_{a,b}, 2) >= floor((b+1)/6) -> infinity, quantitatively strengthening Theorem 1.6 of Chi-He-Sun (arXiv:2608.01206). Proves the multi-apex lower bound, its exact sharpness at k = floor((b+1)/6) + 1, and a first-principles proof of R(T_{a,b}, 2) = 2a - 1 (including Konig bipartite theorem and handshake lemma) in 4,279 lines of standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms). Disjoint from PR #3203.",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:2608.01206v1 (Chi-He-Sun)",
+      "zero-sum Ramsey numbers for trees (through Dec 2026)",
+      "unsolved-science PR #3203 (disjoint: matchings/sunflowers)"
+    ],
+    "claim_delta": "Upgrades the constant-gap separation (>= 1) of Theorem 1.6 / Proposition 5.1 in arXiv:2608.01206 to an unbounded quantitative separation R(T_{a,b}, Z_{a+b}) - R(T_{a,b}, 2) >= floor((b+1)/6) -> infinity with exact multi-apex threshold sharpness and full machine-checked Lean 4 verification."
+  },
+  "impact": {
+    "what": "Machine-checked proof of unbounded separation between zero-sum and 2-color Ramsey numbers for trees T_{a,b}, with exact sharpness of the 3-part multi-apex construction.",
+    "why_it_matters": "Shows the discrepancy R(T, Z_{e(T)}) - R(T, 2) for trees is not bounded by any constant, quantitatively strengthening Theorem 1.6 of arXiv:2608.01206.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves unbounded tree Ramsey gap quantitatively with exact multi-apex sharpness in standalone Lean 4; does not determine exact R(T_{a,b}, Z_{a+b}) for all labelings.",
+    "if_scaled": "The multi-apex quadratic-loss framework could potentially be adapted to study zero-sum Ramsey gaps for broader families of sparse trees and forests.",
+    "limits": "Establishes exact sharpness within the 3-part multi-apex labeling family and unbounded separation for subdivided stars T_{a,b}; general upper bounds for R(T_{a,b}, Z_{a+b}) over arbitrary Z_{a+b}-labelings remain open."
+  },
+  "proof_file": "artifacts/sntnthb-tree-gap/ZeroSumTreeGap.lean",
+  "artifact_file": "artifacts/sntnthb-tree-gap/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2608.01206",
+    "https://github.com/sntntHb/zero-sum-tree-gap-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "ZeroSumTreeGap.zeroSum_lower_bound",
+      "ZeroSumTreeGap.zeroSum_multiApex_sharp",
+      "ZeroSumTreeGap.konig_bipartite",
+      "ZeroSumTreeGap.ramsey2_lower_bound",
+      "ZeroSumTreeGap.ramsey2_upper_bound",
+      "ZeroSumTreeGap.unbounded_zeroSum_ramsey_gap",
+      "ZeroSumTreeGap.exists_arbitrary_gap"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/zero-sum-tree-gap-lean4"
+  }
+}
