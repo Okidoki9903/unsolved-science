@@ -410,9 +410,9 @@ class PrStateAndEligibilityTests(unittest.TestCase):
 
 
 class ThankYouAndTitleTests(unittest.TestCase):
-    def test_squash_title_includes_number(self) -> None:
-        self.assertEqual(am.squash_title(_pr()), "Add MATH-10170 proof (#42)")
-        self.assertEqual(am.squash_title(_pr(title="Add MATH-10170 proof (#42)")), "Add MATH-10170 proof (#42)")
+    def test_display_title_includes_number(self) -> None:
+        self.assertEqual(am.display_title(_pr()), "Add MATH-10170 proof (#42)")
+        self.assertEqual(am.display_title(_pr(title="Add MATH-10170 proof (#42)")), "Add MATH-10170 proof (#42)")
 
     def test_thank_you_marker_and_dedup(self) -> None:
         body = am.thank_you_body(_pr())
@@ -774,6 +774,42 @@ class AttributionRateLimitAndClaimGuardTests(unittest.TestCase):
         self.assertFalse(results[1].merged)
         self.assertIn("daily auto-merge limit", results[1].reason)
 
+    def test_existing_claim_review_stops_rebase(self):
+        for key in ("replication_of", "supersedes"):
+            client = _FakeClient()
+            _ready_submission(client, 1, "head")
+            client.problem_submissions["MATH-10171"] = [
+                ("submissions/solutions/MATH-10171/bob-first.json",
+                 {"problem_id": "MATH-10171", "contribution_type": "solution"})]
+            client.blobs["blob-1"] = (
+                '{"problem_id":"MATH-10171","contribution_type":"solution",'
+                '"github_handle":"alice","' + key + '":"MATH-10171/bob-first"}')
+            result = am.process_pr(client, client.open_list[0], dry_run=False)
+            self.assertIn("requires review", result.reason)
+            self.assertEqual(client.merge_calls, 0)
+
+    def test_unreadable_or_truncated_claim_history_cannot_look_empty(self):
+        from unittest.mock import patch
+        client = am.GitHubClient("unused", "org/project")
+        entry = {"type": "file", "name": "previous.json", "sha": "abc"}
+        with patch.object(client, "_request", return_value=[entry]):
+            for bad in (am.GitHubError(502, "offline"), "invalid", "[]"):
+                with patch.object(client, "get_blob", side_effect=[bad]):
+                    with self.assertRaises(am.GitHubError):
+                        client.list_problem_submissions("MATH-10171")
+        for items in ([entry] * 1000, {}, [dict(entry, sha="")]):
+            with patch.object(client, "_request", return_value=items), patch.object(client, "get_blob", return_value="{}"):
+                with self.assertRaises(am.GitHubError):
+                    client.list_problem_submissions("MATH-10171")
+
+    def test_partial_search_does_not_reset_author_count(self):
+        from unittest.mock import patch
+        client = am.GitHubClient("unused", "org/project")
+        for data in ({}, {"incomplete_results": True, "total_count": 0}, {"total_count": -1}):
+            with patch.object(client, "_request", return_value=data):
+                with self.assertRaises(am.GitHubError):
+                    client.count_author_merges_since("alice", "2026-01-01")
+
     def test_concurrent_solution_prs_blocked_at_merge_time_ap6(self) -> None:
         client = _FakeClient()
         for num, author in ((101, "alice"), (102, "bob")):
@@ -814,6 +850,40 @@ class GraphQLCacheAndRebaseTests(unittest.TestCase):
         )
         self.assertTrue(results[0].merged, results[0].reason)
         self.assertEqual(client.merge_methods, ["rebase"])
+
+    def test_missing_rebase_never_falls_back(self):
+        client = _FakeClient()
+        _ready_submission(client, 1, "safe")
+        client.rebase_merge = None
+        result = am.process_pr(client, client.open_list[0], dry_run=False)
+        self.assertFalse(result.merged)
+        self.assertIn("rebase unavailable", result.reason)
+        self.assertEqual(client.merge_methods, [])
+        self.assertFalse(hasattr(am.GitHubClient, "squash_merge"))
+
+    def test_head_changed_between_inspection_and_merge(self):
+        client = _FakeClient()
+        _ready_submission(client, 1, "safe")
+        client.prs[1]["head"]["sha"] = "uninspected"
+        result = am.process_pr(client, client.open_list[0], dry_run=False)
+        self.assertIn("head changed", result.reason)
+        self.assertEqual(client.merge_methods, [])
+
+    def test_retry_never_uses_new_head(self):
+        from unittest.mock import patch
+        client = _FakeClient()
+        _ready_submission(client, 1, "safe")
+
+        def race(number, *, sha):
+            client.prs[number]["head"]["sha"] = "uninspected"
+            raise am.GitHubError(409, "transient")
+
+        with patch.object(client, "rebase_merge", side_effect=race) as merge, patch.object(am.time, "sleep"):
+            result = am.process_pr(client, client.open_list[0], dry_run=False)
+        merge.assert_called_once_with(1, sha="safe")
+        self.assertIn("head changed", result.reason)
+        self.assertFalse(result.merged)
+        self.assertEqual(client.merge_methods, [])
 
     def test_graphql_prefetched_red_and_graveyard_prs_use_zero_rest_calls(self) -> None:
         client = _FakeClient()
