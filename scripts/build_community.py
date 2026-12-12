@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build web/data/leaderboard.json, web/data/verified.json, web/data/empirical_track.json, web/data/benchmark.json, and merge dead ends into web/data/graveyard.json.
 
-Data-driven and deterministic (same repository state -> byte-identical output):
+For reproducible exports, set UNSOLVED_BUILD_TIMESTAMP to a fixed UTC instant
+(YYYY-MM-DDTHH:MM:SSZ). Otherwise freshness fields use the current clock.
   * Reference/baseline entries (clearly marked "reference": true):
       - unsolved-ci-reference: the 3 reference verifier runs, re-executed here on the
         example inputs in verifiers/ (the build fails if a reference baseline breaks);
@@ -124,9 +125,10 @@ def load_json(path: pathlib.Path, default: Any) -> Any:
 
 def write_if_changed(path: pathlib.Path, obj: Any) -> bool:
     text = json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
-    if path.exists() and path.read_text(encoding="utf-8") == text:
+    data = text.encode("utf-8")
+    if path.exists() and path.read_bytes() == data:
         return False
-    path.write_text(text, encoding="utf-8")
+    path.write_bytes(data)
     return True
 
 
@@ -743,11 +745,16 @@ def _submission_id(path: str) -> str:
 
 
 def _utc_now_iso() -> str:
+    """Keep full timestamp feeds reproducible when a UTC build instant is supplied."""
+    stamp = os.environ.get("UNSOLVED_BUILD_TIMESTAMP", "").strip()
+    if stamp:
+        datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ")
+        return stamp
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def _utc_today_iso() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    return _utc_now_iso()[:10]
 
 
 def _build_timestamp() -> str:
