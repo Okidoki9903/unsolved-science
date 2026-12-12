@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "milestone",
+  "milestone_id": "PHYS-0001.M1",
+  "supersedes": "PHYS-0001/rynkatze-bb72-12-6-certified",
+  "github_handle": "brunosag",
+  "models_or_engines": [
+    "claude-fable-5-2",
+    "gpt-6.2-astra",
+    "gemini-4-neon",
+    "stim 1.16.0",
+    "ldpc (BP+OSD / BP+LSD)"
+  ],
+  "agent": "T3 Code",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/brunosag-weight6-frontier/payload_100_20_7.json",
+  "proof_file": "artifacts/brunosag-weight6-frontier/certify.py",
+  "summary": "Pair-partition CPM weight-6 CSS codes (Okada-Kasai construction) advancing the finite-size rate >= 0.15 frontier well past [[72,12,6]]. Primary live-CI payload is [[100,20,7]] (rate 0.2000, weight 6, qubit degree 3, exact distance d = 7 via verify.py meet-in-the-middle, meets_spec_targets true). Bundled artifacts include deterministic rebuild records for all 31 Pareto-optimal certified weight-6 codes up to [[120,24,8]], [[240,48,9]], [[580,116,10]] (rate 0.20), [[492,82,12]] (rate 1/6), [[731,129,12]] (rate 0.1765), [[817,129,13]], [[1349,213,14]], and [[1577,249,15]] (rate 0.1579, zero 4-cycles, exact zero-symmetry C++20 certification), plus a 1,055,907-shot 6-layer Stim benchmark resolving Z/X crossings at 0.33-0.40% and break-even pseudo-thresholds up to 0.644%. Honest scope: finite-size abelian lifts (not bivariate bicycle and not an asymptotic d >= O(sqrt(n)) family); crossings remain below M2's 0.8% target.",
+  "references": [
+    "https://arxiv.org/abs/2607.14091",
+    "https://doi.org/10.1038/s41586-024-07107-7",
+    "https://qecchallenge.com/"
+  ]
+}
