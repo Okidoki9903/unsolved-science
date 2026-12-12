@@ -1,0 +1,22 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30163",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "acknowledges": [
+  "ARXM-30163/phase-shift-lab-spec-audit-arxm-30163"
+ ],
+ "summary": "Two of the starred open questions in Caravenna-Giacomin-Toninelli, 'Copolymers at selective interfaces: settled issues and open problems' (arXiv:1010.5587v1, the ARXM-30163 source), are trivial or false as printed. The smoothing question asks to improve the exponent in (20), F(lambda, h_c + delta) <= (1+alpha) c delta^2, but F vanishes on that side of the critical curve, so every exponent works; the paper itself uses h_c - delta in Section 5.2. The last question asks whether P(Delta_n = 0 for all n in [epsilon N, N]) tends to 0 in the interior of the delocalized phase, but an explicit admissible model keeps this probability at least 1/224 for every N and every disorder.",
+ "spec_issue": {
+  "loophole": "ARXM-30163 keeps the abstract of arXiv:1010.5587v1 as one open target. The merged audit by phase-shift-lab is a general audit of the catalog statement and does not discuss these questions. (1) Section 1.5 recalls the smoothing bound (20), printed as F(lambda, h_c(lambda) + delta) <= (1+alpha) c(lambda) delta^2 for every delta > 0, and asks: 'Can one improve (20), in the sense of replacing the exponent 2 with a larger one?' By the paper's definitions, F(lambda, h) = 0 for h >= h_c(lambda) (the delocalized side), so the printed inequality holds with any positive exponent, and the question has a trivial yes. The smoothing statement is meant for h_c - delta, which is how the paper itself uses it in Section 5.2 ('take h_0 = h_c(lambda) - delta ... F(lambda, h_c(lambda) - delta) <= c_2 delta^2 (cf. (20))'). (2) Section 5.2 ends: 'Is it true that, if (lambda, h) is in the interior of D, for every epsilon > 0 we have lim_N P_{N,omega}(Delta_n = 0 for every n in [epsilon N, N]) = 0, P(d omega)-almost surely?', where Delta_n = 1 means the monomer is below the interface. Counterexample in the paper's general renewal model: K(n) = 1/(n(n+1)) (alpha = 1), so P(tau_1 > N) = 1/(N+1); omega_n = +1 or -1 with probability 1/2; lambda = (log 2)/2 and h = 2. Each monomer below the interface then carries weight 2^{-(omega_n + 2)}, which is at most 1/2. The same estimate for every h > 1 gives F = 0, so h = 2 lies in the interior of D. A completed excursion of length l, averaged over its fair sign, has weight at most (1 + 2^{-l})/2 <= 3/4, and the unfinished one at most 1. Since P(tau_{r+1} > N) <= (r+1)^2/(N+1), Z_{N,omega} <= the sum over r >= 0 of (3/4)^r (r+1)^2/(N+1) = 112/(N+1) for every omega. The event {tau_1 > N, xi_1 = 0} has weight 1/(2(N+1)) and keeps Delta_n = 0 for all n <= N. Hence the probability in question is at least 1/224 for every N and every disorder sequence, and the printed limit 0 is false. The intended question presumably asks whether the limit is 1, or concerns a different event; this audit does not settle it. As the record stands, both observations could be scored as a 'solution' or 'disproof' of the survey's open questions. Merged PR #1235 contains the acknowledged audit. No open PR or issue concerns these questions.",
+  "proposed_fix": "Restate the Section 1.5 question for (20) with h_c(lambda) - delta (the localized side), as the paper uses it in Section 5.2. Restate the final Section 5.2 question with the intended limit and event (presumably limit 1), and do not credit answers to the printed forms. Give each starred question its own record with an exact statement."
+ },
+ "references": [
+  "https://arxiv.org/abs/1010.5587v1"
+ ]
+}
