@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "CPython 3.12 standard library"
+  ],
+  "date": "2026-12-12",
+  "summary": "For CSS checks formed from two termwise commuting triples of permutations with identity terms, reduce the rate and distance search to local kernel quotients and two group-labeled graphs. At distance at least seven the sharp rates are 1/9 through 72 qubits and 2/17 through 144, each attained by a unique code up to permutations. At distance at least 13 the rate is below 1/12 through 144. The unrestricted problem remains open.",
+  "artifact_file": "artifacts/flash631-permutation/README.md",
+  "paper": "artifacts/flash631-permutation/README.md",
+  "payload": {
+    "class": "HX=[A B], HZ=[B^T A^T], A=I+P+Q, B=I+R+S with [P,R]=[P,S]=[Q,R]=[Q,S]=0 as permutations. No transitivity or regular group requirement.",
+    "equality": "At n <= 72, d >= 7, the only code above 3/28 is the known [[72,8,8]] of Tiew and Breuckmann. At n <= 144, d >= 7 the unique maximizer is a [[136,16,8]] over the cyclic group of order 17. Equivalence allows qubit and check permutations.",
+    "checks": "Run python -B reglarge.py, python -B census.py and python -B witness.py from the artifact directory. Use CPython 3.12 with assertions enabled. Witness matrices and their exact X and Z distances are checked independently of the enumeration.",
+    "scope": "Written proof of the reduction and group enumeration with executable checks. The registered single-code verifier reports verified=true and an upper bound of eight for each example, with meets_spec_targets=false. No request for solved, milestone or record status."
+  },
+  "references": [
+    "https://doi.org/10.1038/s41586-024-07107-7",
+    "https://arxiv.org/abs/2411.03302",
+    "https://arxiv.org/abs/2610.13880",
+    "https://arxiv.org/abs/2306.16400",
+    "https://arxiv.org/abs/2404.16736",
+    "https://arxiv.org/abs/2606.17268",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3382",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3761",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3032",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2070",
+    "https://github.com/Okidoki9903/unsolved-science/pull/636",
+    "https://github.com/Okidoki9903/unsolved-science/pull/4026"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "Determine the two sharp finite rate bounds and both equality cases over arbitrary cross-commuting permutation actions by quotienting local kernels by short words, including actions outside the regular group searches.",
+    "searched": [
+      "Tiew and Breuckmann Table I and Bravyi et al.",
+      "Lin and Pryadko, Lee Table 9, Aydin et al.",
+      "Guemard Section 4.1 and Webb Lemma 2.1",
+      "PRs 636, 2070, 3032, 3382, 3761, 4026, 4572",
+      "QEC Challenge and exact parameter web searches",
+      "Mathlib and Formal Conjectures paths",
+      "Offline and online prior art with incomplete APIs"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1038/s41586-024-07107-7",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2411.03302",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2610.13880",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2306.16400",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2404.16736",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2606.17268",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3382",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3761",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3032",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "The search over four permutations reduces to two small matrices over a common group and a rank test on the parts of their kernels that can carry logical information.",
+    "why_it_matters": "The calculation identifies the best encoding rates at distance at least seven under two qubit budgets. Both fall below the 15 percent target, even when neither pair is required to commute internally.",
+    "honest_size": "brick",
+    "honest_size_reason": "This sharpens finite limits for a broad class of sparse checks. It leaves other CSS constructions and the scaling problem open.",
+    "if_scaled": "The same local rank test could prune searches for other lengths and larger distances before forming the full quantum checks.",
+    "limits": "Only the stated termwise commuting triples and finite lengths. No circuit-level threshold, asymptotic distance guarantee, unrestricted record or priority claim for the witness parameters."
+  },
+  "reduction": {
+    "target": "Reduce finite rate and distance tests for commuting triples to two small graphs over a group, kernel ranks and searches for short logical errors.",
+    "argument": "Split the joint action into transitive components and choose one of maximal positive rate. The two orbit partitions give coordinates (i,j,x) with x in a group acting regularly on their intersections. Normalize a tree in each incidence graph by check and qubit permutations. Every short kernel word supported on one orbit must be a boundary, so quotient out their span in both sectors. The two resulting cokernel dimensions add to k. Counting triple incidences bounds the orbit count. A triangular submatrix of single edges bounds the two ranks. Enumerate remaining group labels, rejecting any prefix exceeding the combined rank budget. Expand the surviving matrices and check short logical vectors or exhaust equal-syndrome pairs. The two remaining normalized pairs match the explicit witnesses. The attached write-up proves coverage and describes the independent distance checks."
+  }
+}
