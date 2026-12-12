@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20500",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Negatively resolves Kazimierz Goebel's Questions 5 and 6 (and establishes the sharp right-derivative supremum 1/(2-a) for Question 4) from T. Bermudez, M. Gonzalez, and J. Pello, 'Several Open Problems in Operator Theory', Extracta Mathematicae 28(2) (2013), 149-156, Section 2 (Rotundity of balls in two-dimensional Banach spaces), strictly disjoint from PR #4885 (Harte Q7 & Q8 and Muller Q11). For every a in (0, 2), let E_a be the class of 2D real Banach spaces with characteristic of convexity eps_0(E) = a. We prove: (1) Theorem A: every E in E_a satisfies delta_E(eps) <= (eps - a)/(2 - a) globally and has right-slope strictly less than 1/(2 - a) near eps = a^+ (strict_slope_gap); (2) Theorem B: for every c < 1/(2 - a), an explicit 4-way symmetric finite polyhedral norm E in E_a built from M parabolic-chain supporting normals achieves delta_E(eps) >= c(eps - a) on [a, a + eta] (polyhedral_family_sharp_slope). Consequently, no maximally rotund space E_a in E_a exists for any a in (0, 2) (goebel_question_5_negative, goebel_question_6_no_extremal). Formalized from first principles in standalone Init-only Lean 4 v4.36.0 (GoebelRotundity.lean, 5,167 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-goebel-rotundity-questions56/GoebelRotundity.lean",
+  "artifact_file": "artifacts/sntnthb-goebel-rotundity-questions56/README.md",
+  "references": [
+    "https://github.com/sntntHb/goebel-rotundity-questions56-lean4",
+    "https://doi.org/10.17398/2605-5686.28.2.149"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Bermudez-Gonzalez-Pello Extracta Math 28(2) 2013 Sec. 2",
+      "Goebel rotundity two-dimensional Banach spaces Q4-Q6",
+      "Modulus & characteristic of convexity extremal Dec 2026"
+    ],
+    "claim_delta": "Kazimierz Goebel (Extracta Math. 2013, Section 2, Questions 5 & 6) asked whether a maximally rotund 2D Banach space E_a exists for fixed characteristic of convexity a in (0, 2) and whether it is unique (Nordlander 1960 settled only a = 0); this submission disproves existence for every a in (0, 2) via a sharp right-slope gap (< 1/(2-a) for every single space vs supremum 1/(2-a) via polyhedral norms) in pure Lean 4, strictly disjoint from PR #4885."
+  },
+  "impact": {
+    "what": "Negatively resolves Kazimierz Goebel's Questions 5 and 6 (Extracta Math. 2013) for every characteristic of convexity a in (0, 2): no maximally rotund 2D Banach space exists, and the sharp right-derivative supremum is 1/(2-a), verified in Init-only Lean 4.36.0.",
+    "why_it_matters": "Proves a sharp dichotomy between Nordlander's Euclidean extremizer at a = 0 and every positive characteristic of convexity a in (0, 2), where no extremal 2D norm exists.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Questions 5 and 6 of Kazimierz Goebel (2013) for all a in (0, 2) in 5,167 lines of Init-only Lean 4.36.0, strictly disjoint from PR #4885.",
+    "if_scaled": "If extended to global values eps in (a, 2), this parabolic-chain polyhedral approximation could help determine the exact closed-form envelope sup_{E in E_a} delta_E(eps) in Goebel's Question 4.",
+    "limits": "Resolves Questions 5 and 6 and gives the exact right-derivative supremum at a^+ for Question 4; the exact closed-form value of sup_{E in E_a} delta_E(eps) for general eps in (a, 2) remains outside this scope."
+  },
+  "payload": {
+    "problem_id": "FORM-20500",
+    "paper": "T. Bermudez, M. Gonzalez, and J. Pello, Several Open Problems in Operator Theory, Extracta Mathematicae 28(2) (2013), 149-156 (Section 2, Kazimierz Goebel, Questions 5 & 6)",
+    "resolved_problem": "Goebel Questions 5 & 6 (Negative for all a in (0, 2)): nonexistence of a maximally rotund 2D Banach space with characteristic of convexity a, plus sharp right-derivative supremum 1/(2-a) for Question 4 (strictly disjoint from PR #4885 Q7/Q8/Q11)",
+    "lean4_formal_verification": {
+      "file": "GoebelRotundity.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "GoebelRotundity.goebel_question_5_negative",
+        "GoebelRotundity.goebel_question_6_no_extremal",
+        "GoebelRotundity.goebel_question_4_asymptotic_slope"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-goebel-rotundity-questions56/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/goebel-rotundity-questions56-lean4"
+  }
+}
