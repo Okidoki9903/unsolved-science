@@ -164,7 +164,7 @@ the subset size to four finds a logical with zero-based support
 
 ## Census
 
-The run includes 321 tables, of which 272 admit the required supports.
+The search found generating triples in 272 of the 321 group tables.
 There are 253,878 reduced pairs, 2,953 after the nullity filter and 560
 meeting the rate threshold of 1/12. The counts below classify the
 witnesses found. A witness gives an upper bound on distance.
