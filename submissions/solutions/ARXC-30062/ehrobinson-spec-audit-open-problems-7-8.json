@@ -1,0 +1,22 @@
+{
+ "schema_version": "1.0",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "problem_id": "ARXC-30062",
+ "summary": "Two of the 15 open problems in Mnich and van Bevern (arXiv:1709.01670v3) were answered in the negative by papers that cite them by number: Open Problem 7 (P|r_j,p_j=p|sum U_j is W[2]-hard parameterized by the number of machines; Heeger and Molter, arXiv:2404.14208, STACS 2025) and Open Problem 8 (interval scheduling on eligible machines is strongly W[1]-hard parameterized by the number of machines; Hermelin, Itzhaki, Molter and Shabtay, arXiv:2206.12825, IPEC 2022 and JCSS 2024). The card still lists the paper as open with no record of either answer.",
+ "spec_issue": {
+  "loophole": "ARXC-30062 bundles the 15 open problems of 'Parameterized complexity of machine scheduling: 15 open problems' (arXiv:1709.01670v3) under one open card. The only merged submission is the Open Problem 6 reduction (k-sandhu), and open PR #2457 is about Open Problem 11. Two other constituents already have published answers, and nothing on the card records them, so a 'solution' to either would restate known work. (1) Open Problem 7: 'Are P|r_j,p_j=p|sum w_jU_j and P|r_j,p_j=p|sum U_j fixed-parameter tractable parameterized by the number of machines?' The answer is no unless FPT = W[2]. Heeger and Molter, 'Minimizing the Number of Tardy Jobs with Uniform Processing Times on Parallel Machines', arXiv:2404.14208 (STACS 2025), prove that P|r_j,p_j=p|sum U_j is NP-hard and W[2]-hard parameterized by the number of machines, and hence so is the weighted version. Their abstract says this 'resolves Open Problem 7 by Mnich and van Bevern [Computers & Operations Research, 2018]', and their Section 1 restates the question and says 'We answer this question negatively'. (2) Open Problem 8: 'Is P|M_j,d_j-r_j=p_j|sum w_jU_j fixed-parameter tractable parameterized by the number of machines?' This is interval scheduling on eligible machines. The answer is no unless FPT = W[1]. Hermelin, Itzhaki, Molter and Shabtay, 'Hardness of Interval Scheduling on Unrelated Machines', arXiv:2206.12825 (IPEC 2022; journal version 'On the parameterized complexity of interval scheduling with eligible machine sets', JCSS 144 (2024) 103533), prove in Theorem 1 that Interval Scheduling on Eligible Machines is strongly W[1]-hard parameterized by m. Their abstract says this 'answers Open Problem 8 of Mnich and van Bevern's list of 15 open problems'. They also show NP-hardness when p_max = O(1) and an FPT algorithm for m + p_max.",
+  "proposed_fix": "Split ARXC-30062 into its 15 numbered constituents. Mark Open Problem 7 as answered in the negative (Heeger and Molter, arXiv:2404.14208: W[2]-hard for parameter m, already for the unweighted version) and Open Problem 8 as answered in the negative (Hermelin, Itzhaki, Molter and Shabtay, arXiv:2206.12825 and JCSS 2024: strongly W[1]-hard for parameter m), so that re-derivations score as known_reformalization. Keep the remaining open problems open, with their exact statements."
+ },
+ "references": [
+  "https://arxiv.org/abs/1709.01670v3",
+  "https://arxiv.org/abs/2404.14208",
+  "https://arxiv.org/abs/2206.12825",
+  "https://doi.org/10.1016/j.jcss.2024.103533"
+ ]
+}
