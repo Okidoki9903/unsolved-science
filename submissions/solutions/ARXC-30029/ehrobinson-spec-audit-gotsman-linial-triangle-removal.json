@@ -1,0 +1,25 @@
+{
+ "schema_version": "1.0",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "problem_id": "ARXC-30029",
+ "acknowledges": [
+  "ARXC-30029/jakeybakeypants-spec-audit-boolean-functions"
+ ],
+ "summary": "Two more problems in O'Donnell's list (arXiv:1204.6447v1) already have published answers, and the merged audit did not record them: the Gotsman-Linial Conjecture is false (Chapman, arXiv:2108.02288), and Triangle Removal in F_2^n has a polynomial bound (Fox and Lovasz, arXiv:1606.01230). The merged audit lists Gotsman-Linial among the 'genuinely open targets'.",
+ "spec_issue": {
+  "loophole": "The merged audit (jakeybakeypants) marks four problems of arXiv:1204.6447v1 as settled: Sensitivity, Tomaszewski, Bernoulli and PFR. It names Gotsman-Linial as a genuinely open target, and the merged solution (thijsmissiaen) covers Majority Is Least Stable and NICD with Erasures. Two more constituent problems already have published answers. (1) Gotsman-Linial Conjecture, the fifth problem in the list: among degree-k PTFs on n bits, total influence is maximized by sgn(p(x_1+...+x_n)), with p alternating sign on the k+1 layers closest to 0. Brynmor Chapman, 'The Gotsman-Linial Conjecture is False', arXiv:2108.02288, states exactly this conjecture and refutes it 'for almost all d and for almost all n'. Kim, Maldonado and Wellens, arXiv:1709.06650, give an infinite family of counterexamples for d = 2. The weaker O(k) sqrt(n) and O_k(1) sqrt(n) variants in the problem's remarks are not settled by this. (2) Triangle Removal in F_2^n, the fourteenth problem: if eps 2^n elements must be removed from A to make it triangle-free, is Pr[x, y, x+y in A] >= poly(eps)? Yes. Fox and Lovasz, 'A tight bound for Green's arithmetic triangle removal lemma in vector spaces', arXiv:1606.01230, prove delta = (eps/3)^{C_p} in F_p^n with C_2 = 1 + 1/(5/3 - log_2 3), about 13.239, which is essentially tight. Their abstract says 'We solve Green's problem'. Applying the lemma with X = Y = Z = A gives the problem's statement. A submission that only re-proves either of these two would be a known_reformalization.",
+  "proposed_fix": "Record two more problems of arXiv:1204.6447v1 as settled in the literature: Gotsman-Linial (refuted; Chapman arXiv:2108.02288, and Kim-Maldonado-Wellens arXiv:1709.06650 for d = 2) and Triangle Removal in F_2^n (yes; Fox-Lovasz arXiv:1606.01230). Remove Gotsman-Linial from the list of open targets in the earlier audit. Keep its weaker O(k) sqrt(n) influence bound as a separate open constituent, since the refutation leaves that bound untouched."
+ },
+ "references": [
+  "https://arxiv.org/abs/1204.6447v1",
+  "https://arxiv.org/abs/2108.02288",
+  "https://arxiv.org/abs/1709.06650",
+  "https://arxiv.org/abs/1606.01230"
+ ]
+}
