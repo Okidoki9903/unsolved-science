@@ -1,0 +1,23 @@
+{
+ "schema_version": "1.0",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5",
+  "Python 3 (exhaustive balanced-partition enumeration)"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "problem_id": "ARXC-30020",
+ "acknowledges": [
+  "ARXC-30020/unbowedgod-spec-audit-edge-bisection-status-and-scope"
+ ],
+ "summary": "Section 5.1 of 'Open Problems in (Hyper)Graph Decomposition' (arXiv:2310.11812v1) poses its data-reduction open question on top of a rule it calls valid: remove a degree-one vertex, solve the smaller instance under the same balance constraint, then put the vertex in a block with leftover capacity. The rule is not exact. On the path 0-1-2-3 with k = 2 and perfect balance, a legitimate optimal sub-solution leads to cut 2 against an optimum of 1. On a 7-vertex tree, every optimal sub-solution leads to a suboptimal partition.",
+ "spec_issue": {
+  "loophole": "Section 5.1 ('Data Reductions for (Hyper)Graph Decomposition') of arXiv:2310.11812v1 says: 'removing a vertex of degree one, then solving the smaller subproblem with same balance constraint and afterwards assigning the vertex to a block with leftover capacity, is a valid data reductions rule. This yields the natural open questions: are there more and highly effective data reduction rules ...'. The rule is not valid as stated for balanced partitioning (minimize the number of cut edges, block sizes at most ceil((1+eps) n / k)). I checked both examples by exhaustive enumeration. (a) Arbitrary optimal sub-solution: take the path 0-1-2-3, k = 2, eps = 0, with blocks of size at most 2. Removing leaf 0 leaves the path 1-2-3, whose optimum (cut 1) includes {1,2}|{3}. The only block with leftover capacity is {3}, so the rule outputs {1,2}|{0,3} with cut 2, while {0,1}|{2,3} has cut 1. (b) Every optimal sub-solution fails: take the tree with edges 0-1, 1-2, 1-4, 2-3, 0-5, 5-6, so n = 7, k = 2 and eps = 0. The leaf is 6. The original instance allows blocks of size 4 and has optimum 1, from {0,5,6}|{1,2,3,4}. The same balance constraint on the 6-vertex subproblem allows blocks of size 3 and forces a 3|3 split, whose optimum cut is 2. Adding a leaf never lowers the cut, so every output of the rule has cut at least 2. The rule fails because the balance bound for n-1 vertices is stricter than for n vertices, and because the leaf's neighbour's block may have no capacity left. Any submission that builds on, formalizes or 'extends' this rule would rest on a false premise. The open question 'are there more effective data reduction rules?' also has no correct baseline rule to compare with.",
+  "proposed_fix": "Correct Section 5.1: the degree-one reduction is safe only with conditions. One sufficient condition: solve the reduced instance with the original absolute block-size bound, and require that the leaf's neighbour's block has spare capacity (otherwise the cut may rise by one). Otherwise treat the rule as a heuristic. Then state the open question about effective exact data reductions against a correct baseline, with the balance model (relative eps versus absolute L_max) fixed."
+ },
+ "references": [
+  "https://arxiv.org/abs/2310.11812v1"
+ ]
+}
