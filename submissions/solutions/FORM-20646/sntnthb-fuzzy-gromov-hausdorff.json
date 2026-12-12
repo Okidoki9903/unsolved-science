@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20646",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves two open problems on page 111 of A. Savchenko and M. Zarichnyi, 'Open problems in the theory of fuzzy metric spaces', Matematychni Studii 43(1) (2015), 110-112 (DOI: 10.15330/ms.43.1.110-112), strictly disjoint from Question 1 (separability of CFM) in PR #2364, for every continuous t-norm *: (1) Completability Conjecture for CFM \u2014 disproved (FuzzyGH.CFM_not_completable): proves that (CFM, M_GH, *) is not completable (even its subspace of 1-point and 2-point fuzzy metric spaces has no M_GH-preserving embedding into any complete George-Veeramani fuzzy metric space), via an explicit Cauchy sequence (X_n) of 2-point spaces glued by a 4-point space Z_{n,m} whose distances to the 1-point space P satisfy M_GH(X_n, P, 1/2) >= beta via a 3-point gluing space Z'_n and M_GH(X_n, P, t') <= gamma < beta for all t' < 1/2 and large n, contradicting continuity of M_Y(y_infty, Phi(P), -) at t = 1/2. (2) Question 2 \u2014 proved affirmatively (FuzzyGH.finite_fms_dense_in_CFM, FuzzyGH.finite_fms_seq_dense_in_CFM): proves that the space of finite fuzzy metric spaces is both topologically and sequentially dense in CFM (and similarly for stationary fuzzy metric spaces), proving George-Veeramani Theorem 3.1 (openBall_isOpen) from first principles and extracting finite r/2-ball subcovers. Formalized from scratch (constructing Dedekind-cut Real) in standalone Init-only Lean 4 v4.36.0 (FuzzyGromovHausdorff.lean, 2,897 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-fuzzy-gromov-hausdorff/FuzzyGromovHausdorff.lean",
+  "artifact_file": "artifacts/sntnthb-fuzzy-gromov-hausdorff/README.md",
+  "references": [
+    "https://github.com/sntntHb/fuzzy-gromov-hausdorff-lean4",
+    "https://doi.org/10.15330/ms.43.1.110-112"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Savchenko & Zarichnyi Mat. Stud. 43(1) 2015 verbatim PDF",
+      "OpenAlex W2472528716 citing works & Macario-Sanchis",
+      "arXiv and web search on fuzzy Gromov-Hausdorff 2015-2026"
+    ],
+    "claim_delta": "Savchenko & Zarichnyi (2015, p. 111) conjectured that CFM is completable and asked (Question 2) whether finite fuzzy metric spaces are dense in CFM; this submission disproves completability of CFM and proves density of finite fuzzy metric spaces for every continuous t-norm * in standalone Lean 4 (strictly disjoint from Question 1 in PR #2364)."
+  },
+  "impact": {
+    "what": "Disproves the Completability Conjecture for CFM and affirmatively resolves Question 2 (density of finite fuzzy metric spaces in CFM) from Savchenko & Zarichnyi (2015) for every continuous t-norm *, formalized from scratch in Init-only Lean 4 (disjoint from PR #2364).",
+    "why_it_matters": "Shows that George-Veeramani fuzzy Gromov-Hausdorff hyperspaces cannot be completed even on 1- and 2-point spaces for any continuous t-norm, while finite fuzzy metric spaces still approximate every compact fuzzy metric space.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves both the Completability Conjecture (negatively) and Question 2 (affirmatively) of Savchenko & Zarichnyi (2015) for all continuous t-norms in standalone Init-only Lean 4, strictly disjoint from PR #2364.",
+    "if_scaled": "If adapted to fuzzy Gromov-Prokhorov metrics on compact fuzzy mm-spaces, this 3- and 4-point gluing discontinuity obstruction could test completability across other fuzzy hyperspace functors.",
+    "limits": "Resolves the Completability Conjecture and Question 2 of Savchenko & Zarichnyi (2015); Question 1 (handled separately in PR #2364) and Question 3 on compact fuzzy mm-spaces remain outside this scope."
+  },
+  "payload": {
+    "problem_id": "FORM-20646",
+    "paper": "A. Savchenko and M. Zarichnyi, Open problems in the theory of fuzzy metric spaces, Matematychni Studii 43(1) (2015), 110-112 (p. 111)",
+    "resolved_problem": "Completability Conjecture for CFM (DISPROVED) and Question 2 (PROVED: finite fuzzy metric spaces are dense in CFM) for every continuous t-norm *, strictly disjoint from Question 1 in PR #2364",
+    "lean4_formal_verification": {
+      "file": "FuzzyGromovHausdorff.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "FuzzyGH.CFM_not_completable",
+        "FuzzyGH.finite_fms_dense_in_CFM",
+        "FuzzyGH.finite_fms_seq_dense_in_CFM"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-fuzzy-gromov-hausdorff/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/fuzzy-gromov-hausdorff-lean4"
+  }
+}
