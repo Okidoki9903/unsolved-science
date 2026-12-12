@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22050",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles disproof and 1,625-line standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms) formalization of Question 3.3.5 in Fan Qin ('Triangular bases in quantum cluster algebras and monoidal categorification conjectures', arXiv:1501.04085, Duke Math. J. 2017). Disproves Question 3.3.5 simultaneously for both formulations of D^dagger(t) in Section 3.3 (DomDegCone and DomDegConePhi) via: (1) universal sink and source-column mutation obstructions (sink_column_unbounded, source_mutation_unbounded_cone, source_mutation_unbounded_phi); (2) a dual-cone linear functional boundedness criterion (linear_functional_bounded_from_below) and general quantization compatibility for all negative-principal-coefficient seeds and all Qin type (ii) A_1 level N categories C_N (negPrin_compatible, typeII_A1_compatible); and (3) three explicit counterexample families closed over arbitrary-length mutation sequences: an infinite multiplicity family c >= 1 including Qin's type (ii) A_1 level N = 1 category C_1 (disproof_q335_A1_multiplicity), Qin's injective-reachable connected Dynkin A_2 type (ii) level N = 2 category C_2 (disproof_q335_A1_type_ii_N2), and an arbitrary-rank n >= 1 family (disproof_q335_rank_n_product).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:1501.04085 (Fan Qin, Question 3.3.5)",
+      "Qin triangular bases bounded from below through Dec 2026",
+      "unsolved-science FORM-22050 (zero open PRs)"
+    ],
+    "claim_delta": "Disproves Question 3.3.5 of Fan Qin (arXiv:1501.04085, Duke Math. J. 2017) for both DomDegCone and DomDegConePhi via universal source-mutation obstructions and three counterexample families including Qin's type (ii) C_1 and C_2 categories in Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 disproof of Question 3.3.5 in Fan Qin (2017) for both DomDegCone and DomDegConePhi, with universal source-mutation obstructions and three explicit counterexample families.",
+    "why_it_matters": "Resolves in the negative the sole remaining open question in Fan Qin's Duke Math. J. paper (2017), showing boundedness from below of the dominance order is not mutation-invariant even for Qin's own injective-reachable type (ii) categories C_1 and C_2.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves Question 3.3.5 negatively in full generality for both Section 3.3 formulations via concrete counterexample families and universal obstructions in standalone Lean 4; classifying all mutation-invariant subfamilies remains open.",
+    "if_scaled": "The dual-cone linear functional criterion and source-column obstruction could potentially characterize exactly which reduced-word type (i) quantum cluster seeds preserve boundedness from below across all mutations.",
+    "limits": "Disproves universal mutation invariance of boundedness from below (Question 3.3.5) for both DomDegCone and DomDegConePhi; a full classification of all mutation-closed subfamilies where boundedness from below persists (such as type (i) unipotent cells) remains open."
+  },
+  "proof_file": "artifacts/sntnthb-qin-q335-disproof/QinQ335Disproof.lean",
+  "artifact_file": "artifacts/sntnthb-qin-q335-disproof/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1501.04085",
+    "https://github.com/sntntHb/qin-q335-disproof-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "QinQ335.sink_column_unbounded",
+      "QinQ335.source_mutation_unbounded_cone",
+      "QinQ335.source_mutation_unbounded_phi",
+      "QinQ335.linear_functional_bounded_from_below",
+      "QinQ335.negPrin_compatible",
+      "QinQ335.typeII_A1_compatible",
+      "QinQ335.disproof_q335_A1_multiplicity",
+      "QinQ335.disproof_q335_A1_type_ii_N2",
+      "QinQ335.disproof_q335_rank_n_product"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/qin-q335-disproof-lean4"
+  }
+}
