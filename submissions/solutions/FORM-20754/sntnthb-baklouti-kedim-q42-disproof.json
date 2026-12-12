@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20754",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Question 4.2 of Ali Baklouti and Imed Kedim (IJOPCM 6(1), 2013, p. 126) on local rigidity of discontinuous groups in exponential Lie groups. Constructs a 4-dimensional (minimum possible dimension) counterexample with exponential Lie group G = Aff_0(R) x Aff_0(R) (not abstractly isomorphic to Aff_0(R)), 1-dimensional connected non-normal non-maximal subgroup H = exp(R(E_1 + E_2)), syndetic hull L = SOL acting simply transitively on G/H, and non-abelian cocompact discontinuous subgroup Gamma = Z ltimes_A Z^2 (A = [[1,1],[1,2]] in SL_2(Z)) embedded via golden-ratio powers into L. Proves every homomorphism in an explicit open neighborhood U of iota in Hom(Gamma, G) is G-conjugate to iota (with H^1(sol_3, aff_2 x aff_2) = 0), refuting the claimed characterization. Formalized in standalone pure Lean 4 v4.36.0 (DisproofQ42.lean, 3,274 lines, Init-only, zero custom axioms, concrete Q(sqrt(5)) witness) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-baklouti-kedim-q42-disproof/DisproofQ42.lean",
+  "artifact_file": "artifacts/sntnthb-baklouti-kedim-q42-disproof/README.md",
+  "references": [
+    "https://github.com/sntntHb/baklouti-kedim-q42-disproof-lean4",
+    "https://www.i-csrs.org/Volumes/ijopcm/vol.6/1.12.pdf"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Baklouti & Kedim (2013) IJOPCM 6(1) pp. 115-131 PDF",
+      "Abdelmoula-Baklouti-Kedim (2012) IMRN & (2013) APAM",
+      "arXiv, OpenAlex, and web search through Dec 2026"
+    ],
+    "claim_delta": "Prior results established Question 4.2 positively only for maximal non-normal H (Abdelmoula-Baklouti-Kedim 2012) or abelian Gamma (Baklouti-Kedim 2013); this submission constructs the 4D non-abelian counterexample G = Aff_0(R) x Aff_0(R), H = exp(R(E_1+E_2)), Gamma = Z ltimes_A Z^2 in SOL and formalizes its complete disproof in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Question 4.2 of Baklouti and Kedim (2013) via an explicit 4-dimensional exponential Lie group counterexample with a non-abelian cocompact discontinuous subgroup and a standalone pure Lean 4 formalization.",
+    "why_it_matters": "Clarifies the exact boundary of local rigidity in the deformation theory of discontinuous groups acting on exponential homogeneous spaces: the Aff(R) characterization holds for abelian Gamma or maximal H, but fails once non-abelian solvable discontinuous subgroups are permitted.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves one named open question (Question 4.2) from an 11-problem survey paper with a minimal-dimension counterexample and machine-checked proof, while other survey questions remain open.",
+    "if_scaled": "If extended to higher dimensions, this construction could guide future classification of locally rigid non-abelian discontinuous subgroups in completely solvable and exponential Lie groups beyond the maximal-H and abelian-Gamma regimes.",
+    "limits": "Resolves Question 4.2 (p. 126) only; other open problems in Baklouti and Kedim (2013) such as Conjecture 4.1 for unstable characteristically nilpotent syndetic hulls in dim >= 8 remain open."
+  },
+  "payload": {
+    "problem_id": "FORM-20754",
+    "paper": "Ali Baklouti and Imed Kedim, Open problems in deformation theory of discontinuous groups acting on homogeneous spaces, IJOPCM Vol. 6 No. 1 (2013), pp. 115-131",
+    "resolved_problem": "Question 4.2 (p. 126) — Disproved (Answer: NO)",
+    "counterexample": {
+      "G": "Aff_0(R) x Aff_0(R) (dim 4, connected simply connected completely solvable exponential Lie group, not abstractly isomorphic to Aff_0(R))",
+      "H": "exp(R(E_1 + E_2)) = {((s,0),(s,0)) : s > 0} (dim 1, connected, neither normal nor maximal in G)",
+      "L": "SOL = {((a_1,b_1),(a_2,b_2)) in G : a_1 * a_2 = 1} (acts simply transitively / freely and properly on G/H)",
+      "Gamma": "Z ltimes_A Z^2 with A = [[1,1],[1,2]] in SL_2(Z) (non-abelian, cocompact discrete subgroup of L)",
+      "rigidity": "Explicit open neighborhood U of iota in Hom(Gamma, G) satisfies U subset Ad_G(iota) subset R(Gamma, G, H) and H^1(sol_3, aff_2 x aff_2) = 0"
+    },
+    "lean4_formal_verification": {
+      "file": "DisproofQ42.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "declarations_audited": 585,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Form20754.disproof_question_4_2",
+        "Form20754.disproof_question_4_2_concrete",
+        "Form20754.L_acts_properly_on_G_mod_H",
+        "Form20754.iota_discrete",
+        "Form20754.H_not_maximal"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-baklouti-kedim-q42-disproof/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/baklouti-kedim-q42-disproof-lean4"
+  }
+}
