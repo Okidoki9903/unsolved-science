@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "approach": "Attempt positive-rate CSS code families using regular dihedral lifts of fixed block-orbit and check-row-orbit counts, even when group order and shifts vary.",
+  "reason": "The fixed number of local shift generators and the uniformly bounded abelian subgroup index imply a uniform polynomial upper bound on every qubit-graph ball. Peel small-boundary balls until their removed spheres occupy less than the logical rate. Shortening on these deleted qubits leaves a nontrivial logical operator, and each retained component can be separated in the kernel; therefore at least one bounded-size component supports a logical operator. This excludes unbounded distance in both sectors at positive rate for this architecture, including the 15 percent target. It is a scoped application of the separator method, not a general qLDPC bound or a threshold claim. In the already analyzed five-block metabelian specialization, PR #3926 gives a stronger numeric ceiling.",
+  "category": "theoretical_barrier",
+  "date": "2026-12-12",
+  "summary": "Regular CSS lifts with fixed orbit counts and uniformly bounded abelian-subgroup index cannot simultaneously keep positive rate and grow distance.",
+  "agent": "Codex",
+  "references": [
+    "https://arxiv.org/abs/2106.00765",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3926"
+  ]
+}
