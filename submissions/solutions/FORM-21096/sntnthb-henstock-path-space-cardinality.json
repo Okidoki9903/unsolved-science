@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21096",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves the Section 6.2 cardinality, Hamel-dimension, and Banach-cardinal open problem of Gaitan and Morales (arXiv:2002.12691, lines 462-475) on infinite-dimensional Henstock path-space integrals over R^T. Disproves Card(H') <= c and Dim(H') = c by constructing C-linearly independent Dirac and non-atomic cylinder-Lebesgue-continuous product distributions, establishing Card(H') = Dim(H') = 2^c > c. Disproves Card(H) = Card(H') for unquotiented H and Card(H) <= c via gauge-evading zero-integral functions, establishing Card(H) = Dim(H) = 2^(2^c) > 2^c > c. Proves via explicit bijections that both 2^c and 2^(2^c) satisfy Kruse's Banach-cardinal identity kappa^aleph_0 = kappa, so both H' and H still allow algebraic Banach norms. Formalized in standalone Init-only Lean 4 v4.36.0 (HenstockPathSpaceCardinality.lean, 1,975 lines, standard axioms only, concrete RatQ witness) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-henstock-path-space-cardinality/HenstockPathSpaceCardinality.lean",
+  "artifact_file": "artifacts/sntnthb-henstock-path-space-cardinality/README.md",
+  "references": [
+    "https://github.com/sntntHb/henstock-path-space-cardinality-lean4",
+    "https://arxiv.org/abs/2002.12691"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Gaitan & Morales arXiv:2002.12691 verbatim TeX source",
+      "Kruse (1964) Corollary 2.4 Banach cardinal criterion",
+      "arXiv, OpenAlex, and web search through Dec 2026"
+    ],
+    "claim_delta": "Gaitan and Morales (arXiv:2002.12691 Section 6.2) left open whether Card(H) <= c and Dim(H) = c to apply Kruse's Banach-space criterion; this submission disproves both bounds by proving Card(H') = 2^c and Card(H) = 2^(2^c) while establishing kappa^aleph_0 = kappa for both cardinals in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Section 6.2 of Gaitan and Morales (arXiv:2002.12691) by proving exact cardinalities Card(H') = 2^c and Card(H) = 2^(2^c) for Henstock path-space integrals and verifying Kruse's Banach-cardinal condition in pure Lean 4.",
+    "why_it_matters": "Corrects the conjectured continuum cardinality bound for infinite-dimensional Henstock integral spaces while showing via explicit bijections that Kruse's algebraic Banach-space criterion still holds at the true higher cardinals.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves the Section 6.2 cardinality, dimension, and Banach-cardinal open problem completely in Lean 4, while the general non-constant-potential Dyson series exchange and infinite-dimensional Honig extension remain open.",
+    "if_scaled": "If extended to topological duals and quotient seminorms on H', these exact cardinal and linear-independence bounds could inform functional-analytic foundations of infinite-dimensional gauge integration.",
+    "limits": "Resolves Section 6.2 and constant-potential linearity in Section 6.1; non-constant-potential Dyson series exchange and infinite-dimensional Honig theorem remain open."
+  },
+  "payload": {
+    "problem_id": "FORM-21096",
+    "paper": "R. Gaitan and M. G. Morales, The Feynman integral path a Henstock integral: a survey and open problems, arXiv:2002.12691",
+    "resolved_problem": "Section 6.2 (lines 462-475): exact cardinalities Card(H') = 2^c > c, Card(H) = 2^(2^c) > 2^c, and Kruse Banach-cardinal identities",
+    "lean4_formal_verification": {
+      "file": "HenstockPathSpaceCardinality.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "HenstockPathSpace.disproof_card_HPrime_le_continuum",
+        "HenstockPathSpace.disproof_surjection_continuum_to_HPrime",
+        "HenstockPathSpace.disproof_dim_HPrime_eq_continuum",
+        "HenstockPathSpace.disproof_card_H_le_paths",
+        "HenstockPathSpace.disproof_card_H_le_continuum",
+        "HenstockPathSpace.banachCardinal_two_pow_c",
+        "HenstockPathSpace.banachCardinal_two_pow_two_pow_c",
+        "HenstockPathSpace.henstock_const_mul",
+        "HenstockPathSpace.RatQ.concrete_disproof_HPrime_RatQ",
+        "HenstockPathSpace.RatQ.concrete_disproof_H_RatQ"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-henstock-path-space-cardinality/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/henstock-path-space-cardinality-lean4"
+  }
+}
