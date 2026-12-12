@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21125",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Joseph O'Rourke's 2D Equi-Angular Conjecture in Problem 3 ('Tubes in Space', p. 150) of Open Problems from CCCG 2017 (Proc. 30th CCCG 2018, pp. 149-151) under both the strict inside-disk chord model (n = 4: lines y = -3/5, y = 0, y = 3/5, x = 0 achieve tube-diameter <= 7/10 < sqrt(2 - sqrt(2)) = 2*sin(pi/8)) and the literal infinite-line model (n = 2: lines y = 1/2 + x/100 and y = -1/2 - x/100 achieve tube-diameter <= 51/50 < sqrt(2)). Also formally proves 3D n = 1, 2 uselessness (diameter >= 2 for any 1 or 2 lines in R^3) and the 3D n = 3 coordinate-axes upper bound (diameter <= 2*sqrt(2/3)). Formalized from scratch (exact Q, Cauchy reals R, sqrt, 2D/3D Euclidean geometry) in standalone Init-only Lean 4 v4.36.0 (TubesInSpace.lean, 3,450 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-tubes-in-space-disproof/TubesInSpace.lean",
+  "artifact_file": "artifacts/sntnthb-tubes-in-space-disproof/README.md",
+  "references": [
+    "https://github.com/sntntHb/tubes-in-space-disproof-lean4",
+    "https://cccg.ca/proceedings/2018/proceedings.pdf",
+    "https://scholarworks.smith.edu/csc_facpubs/193/"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "CCCG 2018 Proceedings pp. 149-151 verbatim PDF",
+      "CCCG 2018-2026 proceedings & O'Rourke Smith archive",
+      "arXiv, OpenAlex, and web search through Dec 2026"
+    ],
+    "claim_delta": "O'Rourke (CCCG 2017 Problem 3, p. 150) conjectured that n equi-angular lines through the center minimize tube-diameter on the unit disk; this submission disproves the conjecture under both the strict inside-disk chord model (n = 4) and the literal infinite-line model (n = 2) and formalizes 3D n = 1, 2, 3 bounds in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Disproves O'Rourke's 2D Equi-Angular Conjecture in Problem 3 ('Tubes in Space', CCCG 2017) via explicit rational line configurations at n = 4 (strict inside-disk) and n = 2 (literal infinite-line), plus formal 3D n = 1, 2, 3 theorems in pure Lean 4.",
+    "why_it_matters": "Shows that non-concurrent chord grids strictly beat central equi-angular star arrangements for minimizing zero-cost-line transport diameter in the unit disk, resolving the 2D conjecture of Problem 3.",
+    "honest_size": "brick",
+    "honest_size_reason": "Disproves O'Rourke's 2D Equi-Angular Conjecture and proves 3D n = 1, 2, 3 theorems in Problem 3 of the 6-problem CCCG 2017 collection in pure Lean 4, while the 3D off-origin n = 3 optimality question remains open.",
+    "if_scaled": "If extended to higher dimensions or finite tube speeds s > 1, these parallel-chord-plus-spine constructions could sharpen upper bounds on geometric network diameter in unit balls.",
+    "limits": "Resolves the 2D Equi-Angular Conjecture and 3D n = 1, 2, 3 bounds in Problem 3; whether 3 off-origin lines in R^3 can beat 2*sqrt(2/3) and other CCCG 2017 problems remain open."
+  },
+  "payload": {
+    "problem_id": "FORM-21125",
+    "paper": "J. O'Rourke, Open Problems from CCCG 2017, Proc. 30th CCCG 2018, pp. 149-151",
+    "resolved_problem": "Problem 3 ('Tubes in Space', p. 150): Disproof of O'Rourke's 2D Equi-Angular Conjecture (strict inside-disk n = 4 & literal infinite-line n = 2) + 3D n = 1, 2, 3 theorems",
+    "lean4_formal_verification": {
+      "file": "TubesInSpace.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "TubesInSpace.disproof_orourke_2d_strict_n4",
+        "TubesInSpace.disproof_orourke_2d_unrestricted_n2",
+        "TubesInSpace.tubes_3d_n2_diameter_ge_2",
+        "TubesInSpace.tubes_3d_n1_diameter_ge_2",
+        "TubesInSpace.tubes_3d_axes_diameter_le"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-tubes-in-space-disproof/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/tubes-in-space-disproof-lean4"
+  }
+}
