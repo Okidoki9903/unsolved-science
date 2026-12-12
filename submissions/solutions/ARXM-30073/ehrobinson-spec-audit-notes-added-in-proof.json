@@ -1,0 +1,24 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30073",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "acknowledges": [
+  "ARXM-30073/unbowedgod-spec-audit-selection-principles-problem51-resolved"
+ ],
+ "summary": "The cited version of the ARXM-30073 source, arXiv:math/0312182v5, itself records in its 'Notes added in proof' that Problems 8.6, 10.6, 15.3, 15.4 and 16.2 have been answered (in addition to Problem 5.1, already covered by the merged audit). The single open target therefore still includes at least five constituents that its own source marks as settled.",
+ "spec_issue": {
+  "loophole": "ARXM-30073 stores Tsaban's survey 'Selection principles in mathematics: A milestone of open problems' (arXiv:math/0312182v5, Note di Matematica 22 (2003)) as one open target. The final section of that same v5, 'Notes added in proof', states: Zdomskyy answered Problem 8.6 ('Is add(U_fin(Gamma,O)) = b?') 'No'; Sakai, in 'Weak Frechet-Urysohn property in function spaces', proved that every analytic set of reals, in particular N^N, satisfies the Borel-cover hypothesis (B_Omega choose B_Omega^gp), hence its open-cover form (Omega choose Omega^gp), while N^N is not even Menger and so fails S_fin(Omega, Omega^gp); thus Problem 10.6 ('Is S_fin(Omega, Omega^gp) equivalent to (Omega choose Omega^gp)?') has answer 'No' and Problem 16.2 ('Does C_p(N^N) have the Reznichenko property?') has answer 'Yes'; and Sakai settled Problems 15.3 and 15.4 (whether countable fan tightness, respectively the monotonic sequence selection property, of C_p(X) implies the weak sequence selection property) in the negative in 'The sequence selection properties of C_p(X)', Topology Appl. 154 (2007) 552-560, doi:10.1016/j.topol.2006.07.008, whose abstract states that C_p(I) for the closed unit interval I does not have the weak sequence selection property, answering Scheepers' problems. Problem 15.3 and 15.4 in the survey are cited as [38, Problems 1 and 2], i.e. those Scheepers problems. The same note reports only 'consistently yes' for Problem 11.2 and partial progress on Projects 9.3 and 9.4, so those are not claimed resolved here. The merged audit by unbowedgod covers only Problem 5.1. As the record stands, a proof of any of these five already-answered questions (each reported as settled in the very version the card cites) could be offered as a solution of the open record.",
+  "proposed_fix": "In the constituent index for ARXM-30073, mark Problems 8.6 (No, Zdomskyy), 10.6 (No, Sakai), 15.3 and 15.4 (No, Sakai, Topology Appl. 154 (2007) 552-560) and 16.2 (Yes, Sakai) as resolved, citing the survey's own 'Notes added in proof' in v5, and exclude them from scoring. Mark Problem 11.2 as consistently answered only, and Projects 9.3/9.4 as partially settled with a pointer to Mildenberger-Shelah-Tsaban, arXiv:math/0409068. Keep the record non-scoring as the merged unbowedgod audit proposes."
+ },
+ "references": [
+  "https://arxiv.org/abs/math/0312182v5",
+  "https://doi.org/10.1016/j.topol.2006.07.008",
+  "https://arxiv.org/abs/math/0409068"
+ ]
+}
