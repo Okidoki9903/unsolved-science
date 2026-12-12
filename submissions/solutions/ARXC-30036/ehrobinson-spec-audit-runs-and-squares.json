@@ -1,0 +1,21 @@
+{
+ "schema_version": "1.0",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "problem_id": "ARXC-30036",
+ "summary": "Two conjectures that 'Ten Conferences WORDS: Open Problems and Conjectures' (arXiv:1705.04055v1) lists as open are theorems. The runs conjecture (Conjecture 1.4.09.1) was proved in 2014 by Bannai, I, Inenaga, Nakashima, Takeda and Tsuruta ('The \"Runs\" Theorem', arXiv:1406.0263), three years before the survey. The Fraenkel-Simpson square conjecture (Conjecture 1.3.05.1) was proved by Brlek and Li ('On the number of squares in a finite word', arXiv:2204.10204, Combinatorial Theory 2025).",
+ "spec_issue": {
+  "loophole": "ARXC-30036 bundles the labelled questions and conjectures of Ten Conferences WORDS (arXiv:1705.04055v1) under one open card. The only merged submission (unbowedgod, PR #592) answers Questions 1.1.03.4 and 3.1.97.2. Open PRs #2086, #3900 and #3963 address Conjecture 1.1.03.8, and #2658 addresses Questions 3.5.05.1-2. None of these touches the following. (1) Conjecture 1.4.09.1 ('runs' conjecture, Kolpakov and Kucherov): 'For a binary alphabet the number of runs is bounded by n.' The survey presents it as open, citing the 1.029n bound of Crochemore, Ilie and Tinta. Bannai, I, Inenaga, Nakashima, Takeda and Tsuruta, 'The \"Runs\" Theorem', arXiv:1406.0263 (June 2014; SIAM J. Comput. 46 (2017)), prove that the number of runs in any string of length n, over any alphabet, is less than n. So the conjecture was already a theorem when the survey appeared in May 2017. (2) Conjecture 1.3.05.1 (Fraenkel and Simpson): 'The number of different squares in a word of length n is bounded by n.' Brlek and Li, 'On the number of squares in a finite word', arXiv:2204.10204 (2022; Combinatorial Theory 5(1), 2025), prove that the number of distinct square factors of w is at most |w| - |Alph(w)| + 1 (the arXiv version; the journal version gives |w| - |Alph(w)|). This is stronger than the conjecture, and the paper says it answers Fraenkel and Simpson's 1998 conjecture. A submission that re-proves (1) or (2) would be a known_reformalization.",
+  "proposed_fix": "Mark Conjecture 1.4.09.1 as proved (Bannai et al., arXiv:1406.0263, 2014: fewer than n runs over any alphabet) and Conjecture 1.3.05.1 as proved (Brlek and Li, arXiv:2204.10204, Combinatorial Theory 2025)."
+ },
+ "references": [
+  "https://arxiv.org/abs/1705.04055v1",
+  "https://arxiv.org/abs/1406.0263",
+  "https://arxiv.org/abs/2204.10204"
+ ]
+}
