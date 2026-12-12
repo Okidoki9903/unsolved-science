@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30141",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles classification of Aut(V, J)-orbits on V and Grassmannian fixed points (Aut(V, J)-invariant subspaces) for Problem 5.2 of Bolsinov, Matveev, Miranda, and Tabachnikov (arXiv:1804.03737v2), formalized in 5,320 lines of standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms). Classifies vector orbits on all uniform Kronecker pencils K(k)^m (k, m >= 1, any field K) via exact Toeplitz/Hankel automorphism structure and constructive Hankel shear surjectivity; classifies invariant subspaces on K(k) (char K != 2: U <= Q or Q <= U); proves generalized eigenspace splitting and complete height-depth orbit classification and hyperinvariant-subspace classification on all pure Jordan pencils V_J (arbitrary distinct eigenvalues and block sizes); and establishes the exact Jordan-vs-Kronecker orbit-count separation. Disjoint from PRs #2634 (Q 5.9), #4150 (P 5.11), and #4778 (P 4.12).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:1804.03737v2 (Bolsinov-Matveev-Miranda-Tabachnikov)",
+      "Zhang (2014) and Kozlov (arXiv:2409.09855) through Dec 2026",
+      "unsolved-science PRs #2634, #4150, #4778 (disjoint)"
+    ],
+    "claim_delta": "Classifies vector orbits and Grassmannian fixed points (invariant subspaces) for all pure Jordan bi-Poisson spaces (arbitrary spectrum and block sizes) and all uniform Kronecker spaces K(k)^m in Problem 5.2, with an exact orbit-count dichotomy and 5,320-line standalone Lean 4 proof."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 classification of Aut(V, J)-orbits and invariant subspaces for pure Jordan pencils and uniform Kronecker pencils, plus exact Jordan-vs-Kronecker orbit-count separation.",
+    "why_it_matters": "Advances Problem 5.2 of Bolsinov-Matveev-Miranda-Tabachnikov by determining the orbit partitions and invariant (co)distributions for the two pure building-block families of Jordan-Kronecker bi-Poisson spaces.",
+    "honest_size": "brick",
+    "honest_size_reason": "Classifies vector orbits and Grassmannian fixed points for pure Jordan and uniform Kronecker pencils in standalone Lean 4; non-uniform Kronecker, mixed Jordan-Kronecker, and non-fixed Grassmannian orbits remain open.",
+    "if_scaled": "The Toeplitz/Hankel automorphism decomposition and 5-generator Jordan staircase reduction could potentially extend to non-uniform Kronecker sums and mixed Jordan-Kronecker pencils.",
+    "limits": "Covers pure Jordan pencils (arbitrary eigenvalues/blocks) and uniform Kronecker pencils K(k)^m (orbits for m >= 1; invariant subspaces for m = 1, char != 2). Non-uniform Kronecker, mixed Jordan-Kronecker, m >= 2 invariant subspaces, and non-fixed Grassmannian orbits remain open."
+  },
+  "proof_file": "artifacts/sntnthb-bipoisson-orbits/BiPoissonOrbits.lean",
+  "artifact_file": "artifacts/sntnthb-bipoisson-orbits/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1804.03737",
+    "https://github.com/sntntHb/bipoisson-orbits-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "BiPoisson.Kronecker.kronecker_single_orbit_iff",
+      "BiPoisson.Kronecker.kronecker_multi_orbit_iff",
+      "BiPoisson.Kronecker.kronecker_single_invariant_subspace_iff",
+      "BiPoisson.Jordan.jordan_single_orbit_iff",
+      "BiPoisson.Jordan.jordan_single_invariant_subspace_iff",
+      "BiPoisson.Jordan.multiJordan_aut_preserves_eigenspace",
+      "BiPoisson.Jordan.jordan_multi_orbit_iff",
+      "BiPoisson.Jordan.jordan_multi_invariant_subspace_iff",
+      "BiPoisson.kronecker_generic_orbit_param",
+      "BiPoisson.jordan_single_block_finite_orbits"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/bipoisson-orbits-lean4"
+  }
+}
