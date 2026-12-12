@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "GEO-10007",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Exact monotone truth-table enumeration", "ERA5 TRACK archive"],
+  "date": "2026-12-09",
+  "summary": "Among 18 distinct fixed monotone rules on four published cyclone flags, the minimum ERA5 track membership overlap is 44.41% when average annual totals and strong-link counts both agree to within one track. The extremal pair selects 6,930 versus 6,929 tracks in 1980–2023 and disagrees on 5,335 track IDs. With WCSI fixed as the comparator, the minimum overlap at the same total-count tolerance is 76.11%.",
+  "artifact_file": "artifacts/siddsg7-era5-count-membership/results.json",
+  "proof_file": "artifacts/siddsg7-era5-count-membership/README.md",
+  "reduction": {
+    "target": "Measure the maximum event-membership disagreement under near-identical tropical cyclone counting rates on one released track census",
+    "argument": "Deduplicate the summary by ERA5 track ID and reproduce the complete monotone rule class by two independent enumerations. Screen all rule pairs by exact count differences, compute Jaccard ratios, and recheck the optimizing pairs through explicit catalog set intersections."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Exhaustively bounds membership overlap conditional on count agreement with a fixed track census and published flags, and isolates the uncertainty attributable to classification alone.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "ERA5 cyclone classifier intercomparisons"],
+    "prior_art": [
+      {"source": "other", "ref": "https://doi.org/10.5281/zenodo.19825153", "relation": "related"},
+      {"source": "other", "ref": "https://doi.org/10.5194/gmd-15-6759-2022", "relation": "related"},
+      {"source": "other", "ref": "https://github.com/Okidoki9903/unsolved-science/pull/2770", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Shows that agreement in global cyclone counts on a common track archive can coexist with thousands of disagreements about which systems count.",
+    "why_it_matters": "Distinguishes correct aggregate calibration from agreement about the individual events underlying it.",
+    "honest_size": "ant",
+    "honest_size_reason": "An exact sensitivity bound for one fixed ERA5 trajectory and classification archive.",
+    "if_scaled": "The same conditional overlap criterion could test frequency agreement across climate models and tracking archives.",
+    "limits": "The results are conditional on released tracks and flags. They do not infer a physical cyclone count or establish a long-run trend."
+  },
+  "references": [
+    "https://doi.org/10.5281/zenodo.19825153",
+    "https://doi.org/10.5194/gmd-15-6759-2022",
+    "https://doi.org/10.5194/essd-2026-403"
+  ]
+}
