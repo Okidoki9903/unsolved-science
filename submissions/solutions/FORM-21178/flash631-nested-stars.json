@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21178",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Lean 4.36.0 (Std)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-12",
+  "summary": "Gionfriddo Problems 49 and 50. Reduce nesting three-leaf stars into four-leaf stars at all orders to a cyclic difference identity and an extension by one point. This yields the whole occurrence spectrum and simple layers for both lists. A direct six-point design with 30 blocks per layer contradicts the published nonexistence assertion. The earlier path-design submission on this survey concerns Problem 48.",
+  "artifact_file": "artifacts/flash631-nested-stars/README.md",
+  "proof_file": "artifacts/flash631-nested-stars/Stars.lean",
+  "paper": "artifacts/flash631-nested-stars/README.md",
+  "payload": {
+    "question": "Problems 49 and 50 on page 6130 of the 2014 survey. Which missing orders support S3 to S4 nestings at indices (3,4) and (6,8)?",
+    "result": "The admissible parameters are exactly v>=5, (lambda,mu)=(3h,4h), h positive, h(v-1) even, counting block occurrences. The explicit construction has both layers simple at indices (3,4) for odd v>=7 and at (6,8) for every v>=6.",
+    "formal_scope": "Stars.lean theorem Gion49.spectrum proves both directions of the index criterion for all orders at least five with repeated occurrences allowed. It constructs a shared list of valid rows with uniform multiplicities. Six.lean independently verifies simple layers and the bijection on six points. Simplicity at general order has a written proof.",
+    "reproduction": "From the repository root run python -I -X utf8 -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/FORM-21178/artifacts/flash631-nested-stars/Stars.lean and repeat for Six.lean.",
+    "finite_verification": "Run python -B verify.py in the artifact directory. Direct enumeration checks 52,326 pairs over the eight Problem 49 orders and 539,712 over the 47 Problem 50 orders.",
+    "prior_art_note": "Loogle matched the helper name translate. Mathlib.Algebra.Group.Translate shifts a function. Gion49.translate adds a common residue to the finite endpoints of an edge while fixing infinity. The spectrum theorem concerns two linked star decompositions."
+  },
+  "references": [
+    "https://www.m-hikari.com/ams/ams-2014/ams-121-124-2014/gionfriddoAMS121-124-2014-1.pdf",
+    "https://ajc.maths.uq.edu.au/pdf/24/ocr-ajc-v24-p59.pdf",
+    "https://arxiv.org/abs/2611.35827",
+    "https://www.sfu.ca/~lstacho/Ladislav_Stachos_site/Publications_files/design06.pdf",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1246"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Give a uniform cyclic construction and a three-row extension to all even orders. Correct the order-six exclusion and separate simplicity in the two layers from repeated block occurrences.",
+    "searched": [
+      "2001 paper, Section 4.6, and 2014 survey, Problems 49-50",
+      "OpenAlex citing works and searches for later resolutions",
+      "Strong starters and disjoint idempotent Latin squares",
+      "Merged and open FORM-21178 work including PR 1246",
+      "Local and online tools with limited API coverage",
+      "Mathlib and Formal Conjectures paths and Loogle"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://www.m-hikari.com/ams/ams-2014/ams-121-124-2014/gionfriddoAMS121-124-2014-1.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/24/ocr-ajc-v24-p59.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2611.35827",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://www.sfu.ca/~lstacho/Ladislav_Stachos_site/Publications_files/design06.pdf",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Reduces the existence spectrum for S3 to S4 nestings to a cyclic signed difference count, replaces an exceptional list by one formula, and gives a checked counterexample at six points.",
+    "why_it_matters": "The odd-order construction works directly in the cyclic group, including composite orders. A common extension by one point handles both even congruence classes and preserves the two desired edge counts.",
+    "honest_size": "brick",
+    "honest_size_reason": "Two closely related questions in a fifty-question survey. Some individual orders were already constructed in earlier work.",
+    "if_scaled": "The extension could work with other cyclic base lists containing three distinct midpoint rows. Simplicity requires separate checks.",
+    "limits": "Block occurrences may repeat at higher indices. The general simplicity proof is written. There is no general claim of distinct union graphs or resolution of the other survey problems."
+  },
+  "reduction": {
+    "target": "Reduce the S3 to S4 existence spectrum to signed cyclic difference multiplicities on odd orders and one local extension preserving all finite differences.",
+    "argument": "Use small centre 0, large centre d and common leaves x,y,d/2 with x+y=d. Signed differences of x,y must cover each nonzero class twice among representatives. The ordinary pair (-d,2d) achieves this but coincides when 3d=0. A three-row change preserves the counts and prevents this coincidence. Negating the representative rows gives the doubled indices. To add a fixed point, replace three midpoint leaves by that point and add two rows centred alternately there. These restore the finite differences and give precisely the required counts through the extra point. A second small table and three fixed subgroups keep the two star layers simple. For six points a separate Latin square construction also gives simple layers."
+  }
+}
