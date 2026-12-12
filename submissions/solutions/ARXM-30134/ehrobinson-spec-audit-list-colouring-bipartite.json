@@ -1,0 +1,19 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30134",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "Problems 2.3 and 2.4 in 'Open problems of the 32nd Workshop on Cycles and Colourings' (arXiv:2411.10046v1, the ARXM-30134 source) are printed for 'a 3-list-assignment of a cubic planar graph'. As printed, both fail for K4 with every list equal to {0,1,2}: K4 is cubic and planar but has no proper colouring from these lists. The subsection heading 'Planar bipartite graphs' and the Alon-Tarsi bound it cites show that the intended class is cubic planar bipartite graphs.",
+ "spec_issue": {
+  "loophole": "ARXM-30134 keeps the abstract of arXiv:2411.10046v1 as one open target. Section 2, under the heading 'Planar bipartite graphs', recalls Alon-Tarsi (every planar bipartite G has list-chromatic number at most 3), then says: 'For a 3-list-assignemnt of a cubic planar graph, we have the following problems: Problem 2.3 Is it possible to choose two disjoint proper colourings? Problem 2.4 Is it possible to choose three disjoint proper colourings?' The printed hypothesis drops bipartiteness. Take G = K4 (the tetrahedron, which is cubic and planar) and L(v) = {0,1,2} for every v. K4 has chromatic number 4, so G has no proper L-colouring at all. In particular it has no two, and no three, pairwise-disjoint proper L-colourings. An exhaustive check of all 3^4 = 81 maps confirms that none is proper. Both printed questions therefore have a one-line negative answer that says nothing about the question the organisers meant: with bipartiteness, Alon-Tarsi guarantees one L-colouring, and the problems ask for an L-packing of size 2 or 3. The next paragraph, which treats cubic bipartite graphs without planarity, supports this reading. As the record stands, the K4 example could be scored as a 'disproof' of Problems 2.3 and 2.4. Merged PR #590 (unbowedgod) and its JSON concern Problem 1.1. Open PR #2107 (rgoldman73-dev) is a Lean formalization that does not address Section 2. Open PR #2666 (s66lem) concerns Tuza's Problems 7.1 and 7.2. Issue #3586 lists the #590 Lean file only. None covers Problems 2.3 or 2.4.",
+  "proposed_fix": "Restate Problems 2.3 and 2.4 with the hypothesis 'cubic planar bipartite graph' (every 3-list-assignment L: is there an L-packing of size 2, respectively 3?) before either is used as a target, and do not credit counterexamples that use non-bipartite graphs such as K4. Give the other questions of the workshop their own records with exact statements."
+ },
+ "references": [
+  "https://arxiv.org/abs/2411.10046v1"
+ ]
+}
