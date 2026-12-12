@@ -1,0 +1,24 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXC-30055",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "Conjectures 3.30 and 3.31 of Belardo, Cioaba, Koolen and Wang (arXiv:1907.04349v1), on equiangular lines, are both proved in refereed work: 3.30 (Lemmens-Seidel) by Cao, Koolen, Lin and Yu (J. Combin. Theory Ser. A 2022) and 3.31 by Jiang, Tidor, Yao, Zhang and Zhao (Annals of Math. 2021). This audit complements the open audit PR #4742 (Problems 3.24, 3.33, 3.36) and covers different constituents.",
+ "spec_issue": {
+  "loophole": "ARXC-30055 keeps the abstract of 'Open problems in the spectral theory of signed graphs' (arXiv:1907.04349v1) as one open target with an exact verifier. Section 3.8 states two conjectures on N_alpha(d), the maximum number of equiangular lines in R^d with common angle arccos(alpha). Conjecture 3.30: 'If 23 <= d <= 185, N_{1/5}(d) = 276. If d >= 185, then N_{1/5}(d) = floor(3(d-1)/2).' Cao, Koolen, Lin and Yu, 'The Lemmens-Seidel conjecture and forbidden subgraphs', J. Combin. Theory Ser. A 185 (2022) 105538, doi:10.1016/j.jcta.2021.105538, arXiv:2003.07511, prove exactly this ('we show that the conjecture of Lemmens and Seidel of 1973 for systems of equiangular lines with common angle arccos(1/5) is true'); a second proof is in arXiv:2511.03396. Conjecture 3.31 (attributed to Bukh and to Balla-Draxler-Keevash-Sudakov): 'If r >= 2 is an integer, then N_{1/(2r-1)}(d) = r(d-1)/(r-1) + O(1) for d sufficiently large' (the source writes n for d). Jiang, Tidor, Yao, Zhang and Zhao, 'Equiangular lines with a fixed angle', Ann. of Math. 194 (2021) 729-743, doi:10.4007/annals.2021.194.3.3, arXiv:1907.12466, prove 'N_{1/(2k-1)}(d) = floor(k(d-1)/(k-1)) for every integer k >= 2 and all sufficiently large d', which is the conjecture with k = r and an error of at most 1. Neither result is reflected in the record, so a writeup of either published proof could be offered as a 'solution' of ARXC-30055. Our open audit PR #4742 covers Problems 3.24, 3.33 and 3.36 only. Merged PRs #750 and #2902 concern Section 3.4 and Problem 3.3, and none of them overlaps.",
+  "proposed_fix": "In the ARXC-30055 constituent index, mark Conjecture 3.30 as proved (Cao-Koolen-Lin-Yu, JCTA 185 (2022) 105538) and Conjecture 3.31 as proved in the exact form N_{1/(2r-1)}(d) = floor(r(d-1)/(r-1)) for large d (Jiang-Tidor-Yao-Zhang-Zhao, Ann. of Math. 194 (2021)), and exclude both from scoring, together with the constituents listed in PR #4742. Keep the record non-scoring as a whole and give each remaining open problem of Section 3 its own record."
+ },
+ "references": [
+  "https://arxiv.org/abs/1907.04349v1",
+  "https://arxiv.org/abs/2003.07511",
+  "https://doi.org/10.1016/j.jcta.2021.105538",
+  "https://arxiv.org/abs/1907.12466",
+  "https://doi.org/10.4007/annals.2021.194.3.3",
+  "https://arxiv.org/abs/2511.03396"
+ ]
+}
