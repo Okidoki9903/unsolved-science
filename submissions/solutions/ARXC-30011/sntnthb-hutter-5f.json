@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30011",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Quantitative resolution of Marcus Hutter's Open Problem 5f (CPCUH: posterior convergence for unbounded / slowly growing horizon) from 'Open Problems in Universal Induction & Intelligence' (arXiv:0907.0746v1), formalized from first principles in 5,538 lines of standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms; constructs Q, R, bisection, sqrt, exp, ln, Measure, Semimeasure, and ReactiveEnv from scratch). For any finite-alphabet measure mu (including active reactive AIXI interaction measures), dominating semimeasure xi >= w*mu, and horizon schedule h(t) with overlap multiplicity M_T(h), proves: (1) cumulative KL and TV^2 bounds <= M_T(h) ln(1/w); (2) universal 1/h(t)-weighted summability <= ln(1/w) for every nondecreasing h; (3) Cesaro rate <= (h(T-1)/T) ln(1/w) and mistake-count bound; (4) exact minimax tightness with constant 1 via an explicit 2-environment binary mixture; and (5) the exact sublinear phase transition M_T(h)/T -> 0 iff h(T) = o(T). Disjoint from PRs #3296 (4i), #3345 (4k), and #4754 (5j, 6d).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:0907.0746v1 (Hutter 2009, Problem 5f CPCUH)",
+      "AIXI growing horizon convergence literature (2009-2026)",
+      "unsolved-science PRs #3296, #3345, #4754 (disjoint)"
+    ],
+    "claim_delta": "Quantifies growing-horizon posterior convergence for dominating mixtures (including reactive AIXI) with cumulative KL/TV bounds, universal 1/h(t)-weighted summability, exact constant-1 minimax tightness, and the exact h(T) = o(T) phase transition in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 proof establishing exact growing-horizon posterior convergence rates, universal 1/h(t)-weighted summability, constant-1 minimax tightness, and the sharp h(T) = o(T) Cesaro phase transition for passive and reactive AIXI mixtures.",
+    "why_it_matters": "Answers Hutter's Open Problem 5f (CPCUH) by identifying the exact boundary h(T) = o(T) for fast growing-horizon convergence and matching minimax upper and lower bounds.",
+    "honest_size": "brick",
+    "honest_size_reason": "Quantifies Problem 5f (CPCUH) with exact minimax bounds and sharp sublinear phase transition in standalone Lean 4 for finite-alphabet measures and reactive AIXI; continuous alphabets and discounted horizons are not covered.",
+    "if_scaled": "The overlap-multiplicity and 1/h(t)-weighted summability framework could potentially extend to general discounted horizons and countably infinite observation alphabets.",
+    "limits": "Proved for finite-alphabet measures, semimeasures, and active reactive AIXI environments under arbitrary lookahead horizon schedules h(t) >= 1; continuous observation spaces and non-uniform discount schedules are left for future work."
+  },
+  "proof_file": "artifacts/sntnthb-hutter-5f/Hutter5fGrowingHorizon.lean",
+  "artifact_file": "artifacts/sntnthb-hutter-5f/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/0907.0746",
+    "https://github.com/sntntHb/hutter-5f-growing-horizon-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "Hutter5f.hutter5f_cumulative_kl_bound",
+      "Hutter5f.hutter5f_cumulative_tvSq_bound",
+      "Hutter5f.hutter5f_weighted_summability_nondecreasing",
+      "Hutter5f.hutter5f_cesaro_rate",
+      "Hutter5f.hutter5f_mistake_count_bound",
+      "Hutter5f.hutter5f_exact_minimax_tightness",
+      "Hutter5f.hutter5f_multiplicity_two_sided_bounds",
+      "Hutter5f.hutter5f_sublinear_phase_transition",
+      "Hutter5f.hutter5f_reactive_aixi_growing_horizon"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/hutter-5f-growing-horizon-lean4"
+  }
+}
