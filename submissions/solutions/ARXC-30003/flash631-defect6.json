@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30003",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3.12.14 and NetworkX 3.6.1"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-12",
+  "summary": "For a strongly connected synchronizing automaton with n >= 16, reduce a compression delay of 24 letters for an arbitrary set of n-6 states to a finite graph and letter test, and exclude it. This gives an avoid-or-compress upper bound of min(n-|A|,23) at defect six.",
+  "reduction": {
+    "target": "Reduce compression delay >= 24 at defect six to compatible actions on 34 ten-vertex graphs and exclude all 512 mixing choices by pair reachability.",
+    "argument": "Wang and Dong's five-state compression bound fixes the cover number of the depth-14 pair graph at six. Image ranks and a spanning family of odd cycles and edges leave ten or eleven nonisolated states. The eleven-state case contradicts co-occurrence and a forced last layer. In the ten-state case an edge-critical spanning graph must be an even subdivision of K4. Rank forces a common fiber for all letters bringing an isolate into the core. Enumerate possible maps using independent rows, and for each mixing map retain all maps compatible with its first and last layers. Even this relaxation reaches at most 13 of at least 15 required pairs. The attached proof gives the full reduction and the script exhausts its finite case."
+  },
+  "artifact_file": "artifacts/flash631-defect6/check.py",
+  "paper": "artifacts/flash631-defect6/README.md",
+  "payload": {
+    "scope": "Open Problem 4 in the survey, restricted to |S|=n-6. The compression bound assumes n >= 16. The avoid-or-compress consequence holds for all admissible n and nonempty A properly contained in S.",
+    "reproduction": "In the artifact directory run python -I -B check.py using NetworkX 3.6.1. The expected graph counts for 15, 16, 17 edges are 28, 5, 1. The maximum reached pair count over 512 mixing maps is 13.",
+    "dependencies": "Wang and Dong, arXiv:2610.39833v2, Section 6.2, including the computer-assisted argument. Andrásfai's theorem as stated in Dong and Luo, Theorem 8."
+  },
+  "references": [
+    "https://arxiv.org/abs/2608.24245",
+    "https://arxiv.org/abs/2610.39833",
+    "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v32i4p45/pdf/#page=5"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "At defect six reduce the Frankl–Pin upper term from 28 to 23 by constraining the first and last merge layers jointly across the alphabet.",
+    "searched": [
+      "Szykuła Open Problem 4 and follow-up preprints",
+      "Wang and Dong v2, Section 7 and appendices",
+      "Catalog submissions, open PRs and known dead ends",
+      "Formal Conjectures and Mathlib",
+      "Offline and online prior art with incomplete coverage"
+    ],
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2608.24245",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2610.39833",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v32i4p45/pdf/#page=5",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Every set missing six states compresses within 23 letters when n >= 16 in a strongly connected synchronizing automaton.",
+    "why_it_matters": "This lowers the general upper bound when n-|A| >= 24 for the first defect beyond Wang and Dong's exact formulas for four and five missing states.",
+    "honest_size": "brick",
+    "honest_size_reason": "A uniform bound for one defect leaves a gap of up to six letters to the binary examples.",
+    "if_scaled": "Tracking additional merge layers could reduce the remaining gap toward the conjectured 17 letters.",
+    "limits": "The proof uses a written graph argument and an exact finite search outside a proof assistant. It leaves the exact value open for n-|A| >= 18."
+  }
+}
