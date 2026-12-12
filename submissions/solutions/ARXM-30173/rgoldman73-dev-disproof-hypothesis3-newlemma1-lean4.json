@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30173",
+  "contribution_type": "solution",
+  "github_handle": "rgoldman73-dev",
+  "models_or_engines": [
+    "gemini-4-neon-high",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Lean 4.36.0 + Mathlib v4.36.0 machine-checked disproof (267 declarations, zero sorry, standard axioms only) of Hypothesis 3 and Lemma newlemma1 of ARXM-30173 (arXiv:1506.08655v61): the explicit 6-equation subsystem {x1!=x2, x2!=x1, x1*x2=x3, x3!=x4, x4!=x5, x5!=x6} in C satisfies all distinct-index constraints, has exact 2-element (finite) positive-integer solution set {(1,1,1,1,1,1), (2,2,4,24,24!,(24!)!)}, and violates the conjectured 720! bound since (24!)! > 720!. Also refutes Section 5 newlemma1 (index set {0,4,8,16} caps |S_k| <= 4 < 5) and formally verifies Lemmas 1-2, witnessS1 uniqueness, and Theorems 1-2.",
+  "date": "2026-11-30",
+  "agent": "antigravity",
+  "references": [
+    "https://arxiv.org/abs/1506.08655v61"
+  ],
+  "artifact_file": "artifacts/rgoldman73-dev-disproof-hypothesis3-newlemma1-lean4/SOLUTION.md",
+  "proof_file": "artifacts/rgoldman73-dev-disproof-hypothesis3-newlemma1-lean4/ARXM30173.lean"
+}
