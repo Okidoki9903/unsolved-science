@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "brunosag",
+  "models_or_engines": ["claude-opus-5-5", "ternary_flip_graph (GF(2) flips, plus transitions)", "exact GF(2) Hensel-step checker (pure Python)"],
+  "agent": "Claude Code",
+  "approach": "Look for an integral rank-48 scheme for 4x4 (milestone CS-0001.M1) by walking the GF(2) flip graph at rank 48 around the AlphaTensor rank-47 GF(2) scheme (one plus transition up, then flips, plus transitions and reductions at rank 48) and Hensel-lifting every rank-48 scheme visited. 2,163 distinct rank-48 GF(2) schemes were collected and every one was tested for a lift to Z/4.",
+  "reason": "None of the 2,163 schemes lifts even to Z/4, so none comes from a scheme over Z, the 2-adic integers, or Q with odd denominators. Proof for each scheme S: any Z/4 scheme reducing to S has the form x0 + 2 x1, where x0 is the 0/1 representative of S. Because the Brent residual f is cubic, f(x0 + 2 x1) = f(x0) + 2 J(x0) x1 (mod 4). A lift therefore exists if and only if the linear system J(x0) x1 = f(x0)/2 over GF(2) is consistent. For all 2,163 schemes, Gaussian elimination over GF(2) of the 4,096 x 2,304 system, augmented with the right-hand side, derives 0 = 1. The checker gf2_mod4_obstruction.py is standalone, uses no dependencies, and runs in about 10 minutes. It also re-verifies each scheme mod 2 at rank 48. Run on controls.json, it reports the AlphaTensor rank-47 GF(2) scheme as obstructed and a rank-49 GF(2) scheme from an independent descent as liftable. That rank-49 scheme lifts all the way to an integer scheme with entries in {-2,...,2} (integral_rank49_control.json), which verify.py accepts exactly. Flips do not preserve liftability in general, because lifted terms need not share factors mod 4, so this obstruction is an empirical property of the whole neighbourhood rather than a consequence of the rank-47 obstruction. Consequence: integral rank-48 searches should not be seeded from the AlphaTensor GF(2) rank-47 scheme or its flip/plus neighbourhood. Independent GF(2) descents from the naive 64-term scheme are the remaining route; in this run, each 25-minute descent with 8 runners reached 49 but not 48.",
+  "category": "optimization_trap",
+  "summary": "2,163 distinct rank-48 GF(2) schemes for 4x4, all in the flip and plus neighbourhood of AlphaTensor's rank-47 GF(2) scheme, are each obstructed at the first Hensel step (no lift to Z/4), so none yields an integral or 2-adic rank-48 algorithm. The schemes and a standalone exact checker are in artifacts/brunosag-integral-4x4-rank48-alphatensor-neighbourhood/.",
+  "date": "2026-12-01",
+  "references": [
+    "https://github.com/jakobmoosbauer/flips/blob/main/solutions/444-47-mod2.exp",
+    "https://github.com/dronperminov/ternary_flip_graph",
+    "https://arxiv.org/abs/2212.01175",
+    "https://doi.org/10.1038/s41586-022-05172-4"
+  ]
+}
