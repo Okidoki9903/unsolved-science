@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10055",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Python exact set enumeration"],
+  "date": "2026-12-09",
+  "summary": "Among 1,183 Western Channel Observatory L4 events, four diatom species were co-detected in at least 10 percent of visits in every calendar month, even after dropping any one year. Requiring this in both eras separately gives exact maxima of three species and six genera, based on joint detections at individual events.",
+  "artifact_file": "artifacts/siddsg7-l4-diatom-joint-persistence/results.json",
+  "proof_file": "artifacts/siddsg7-l4-diatom-joint-persistence/README.md",
+  "reduction": {
+    "target": "Measure the number of the same diatom taxa that recur together across all seasonal and era strata in individual field observations",
+    "argument": "An exact bit-set search maximizes cohort size under per-stratum joint detection thresholds. An independent enumeration of next-size subsets in a single stratum provides the upper bound, because every feasible cohort must occur in at least one event there."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Certifies recurring joint detections of fixed taxa and exact maxima over individual visits and temporal strata, complementing earlier metrics based on pooled richness or time series of aggregate abundances.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "L4 ecology and time-series literature"],
+    "prior_art": [
+      {"source": "other", "ref": "https://doi.org/10.1093/plankt/fbp127", "relation": "related"},
+      {"source": "other", "ref": "https://doi.org/10.1002/ece3.8234", "relation": "related"},
+      {"source": "other", "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3872", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Quantifies how many diatom taxa recur together in the same observations across seasons and decades.",
+    "why_it_matters": "Provides a finite observation target to distinguish repeated co-detection from diversity measured by pooling different visits.",
+    "honest_size": "ant",
+    "honest_size_reason": "An exact descriptive result for one coastal monitoring archive and a defined taxonomic scope.",
+    "if_scaled": "Comparable surveys could test whether these cohort sizes vary systematically across environments or sampling protocols.",
+    "limits": "Presence records reflect sampling and identification. The result leaves ecological persistence mechanisms and competitive equilibrium open."
+  },
+  "references": [
+    "https://www.dassh.ac.uk/ipt/resource?r=l4_phyto_time_series",
+    "https://doi.org/10.5285/c9386b5c-b459-782f-e053-6c86abc0d129",
+    "https://doi.org/10.1093/plankt/fbp127",
+    "https://doi.org/10.1002/ece3.8234"
+  ]
+}
