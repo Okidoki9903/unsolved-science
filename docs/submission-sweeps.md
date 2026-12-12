@@ -1,0 +1,19 @@
+# Inspecting the submission backlog
+
+The scheduled sweep walks open PRs in creation order. Completed decisions advance a cursor in the existing skip cache. Each full pass starts again from the oldest open PR. The separate workflow completion path still targets one head and never advances this cursor. A new head invalidates its old negative cache entry. The cursor carries no evidence of eligibility.
+
+The current workflow sets a maximum of 200 inspections and 40 merges per sweep, with a separate cap of 200 merges per author per UTC day. These are ceilings. Review rules, API budgets and actual scheduler availability can lower throughput considerably. Do not infer completed sweeps from the cron interval.
+
+## Reading the summary
+
+- The listed count describes the window. Decisions include cheap skips, cached skips and a possible budget stop.
+- The last completed number marks the resume point, or zero after a complete pass. A dry run leaves the saved position unchanged.
+- GitHub Search and core REST have [separate budgets](https://docs.github.com/en/rest/rate-limit/rate-limit). The core reserve stays at 100. Search pauses before another search with fewer than two requests left. A missing header means the budget is unknown.
+- A gateway error on a large GraphQL page triggers a retry with ten items. REST fallback sorts the full open list by PR number and resumes after the saved number through the end of that pass. This can cost more API calls. The next pass starts with GraphQL.
+- A lost cache restarts inspection from the beginning. A changing queue can cause repeated or deferred inspections. A token stop retries the interrupted PR. A permanently expensive PR that alone exhausts the budget needs manual investigation.
+
+## Offline regression check
+
+Run `python tests/test_sweep_coverage.py` and `python tests/test_auto_merge_submissions.py`. The snapshot models a static queue of 1,878 draft PRs. It measures traversal only. It cannot predict eligibility, the cost of downloads, or how often scheduled jobs will run. There is no per-author round robin within a window.
+
+Roll out only after review of the merge gates. Inspect successful scheduled runs for changing resume positions, check for repeated early stops, and verify cache restore and save logs. Leave merge volume subject to maintainer approval.
