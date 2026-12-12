@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30158",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Negatively resolves Open Problem 19 ('Can you peep the shape of a drum?') in Carl P. Dettmann, Recent advances in open billiards with some open problems (arXiv:1007.4166). Completely disjoint from open PR #3074 (recovering an open rectangle's reflector lengths from its survival tail). We prove that one cannot 'peep' the shape of a planar open billiard from its continuous-time survival probability P(t), even when P(t) is known identically for all t >= 0 under both the normalized interior equilibrium measure mu_Omega and the normalized hole-injection measure mu_H, and even when area, perimeter, hole length, relative hole size, and single-hole connectedness are all fixed. (1) Isometric Reflection-Folding Invariance & Transfer: any two open billiards sharing a common reflection quotient (Q, H_Q) have identical P^{flow}(t) and P^{inj}(t) for all t >= 0 (extending also to chaotic dispersing billiards such as a D_4-symmetric Sinai diamond). (2) Equal-Area, Equal-Perimeter, Equal-Hole-Length, Single-Hole Non-Congruent Pair (D_1 vs D_2): unfolding the Pythagorean convex quadrilateral Q = conv{(0,0), (2,0), (7/5, 4/5), (0,1)} (hole H_Q = (0,2) x {0}) across its two unit-length edges yields a strictly convex pentagon D_1 and a strictly non-convex hexagon D_2 with identical area (3), perimeter (6 + 2 sqrt(2)), hole length (4, single connected hole), zero unfolding overlap, provable non-congruence (7121/625 < 16), and identical P^{flow}(t) and P^{inj}(t) for all t >= 0. (3) Convex Pair (1/2 x 1 rectangle R vs right isosceles triangle T) and Infinite Convex Family (R_k = [0,k] x [0,1]) of pairwise non-congruent convex open billiards sharing identical P(t) for all t >= 0. Formalized in 784 lines of standalone Init-only Lean 4.36.0 (14 exported theorems, standard axioms only).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Negatively resolves Dettmann's Open Problem 19 in arXiv:1007.4166 by constructing non-congruent planar open billiards with identical continuous-time survival probability P(t) under both interior and hole-injection measures (matching area, perimeter, hole length, and single-hole topology), formalized in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Proves that planar open billiards are not uniquely determined by their continuous-time survival probability P(t) for all t >= 0, via an explicit equal-area, equal-perimeter, single-hole convex-vs-nonconvex pair (D_1, D_2) and an infinite convex family (R_k).",
+    "why_it_matters": "Gives a complete negative answer to Dettmann's Kac-style inverse question ('Can you peep the shape of a drum?') in open billiards theory under both interior equilibrium and hole-injection measures.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 784-line standalone Init-only Lean 4.36.0 formalization of reflection-folding isometry, k-step escape-time coupling, survival transfer, exact areas, and non-congruence (14 theorems) plus ray-tracing Python verification.",
+    "if_scaled": "The reflection-quotient transfer framework could be extended to classify iso-survival families among dispersing and higher-dimensional open billiards.",
+    "limits": "Resolves the 'Can you peep the shape of a drum?' inverse question of Open Problem 19 in arXiv:1007.4166 (excluding open PR #3074 on rectangle reflector lengths); the other 18 problems in the survey remain separate."
+  },
+  "proof_file": "artifacts/sntnthb-open-problem-19/OpenBilliardsNonPeepable.lean",
+  "artifact_file": "artifacts/sntnthb-open-problem-19/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1007.4166",
+    "https://github.com/sntntHb/open-billiards-non-peepable-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30158",
+    "subproblem": "Negative resolution of Open Problem 19 ('Can you peep the shape of a drum?') in arXiv:1007.4166 (excludes PR #3074 on open rectangle reflector lengths)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "OpenBilliardsNonPeepable.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Vec2.mirror_crossing_eq_specular",
+        "folding_preserves_survival",
+        "common_quotient_same_survival",
+        "billiard_k_step_escape_coupling",
+        "D1_D2_not_congruent",
+        "R_T_not_congruent",
+        "rect_family_pairwise_not_congruent"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-open-problem-19/verify_all.py"
+  }
+}
