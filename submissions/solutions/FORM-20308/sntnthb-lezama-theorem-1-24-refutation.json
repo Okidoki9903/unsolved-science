@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20308",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-13",
+  "summary": "Machine-verified refutation of Theorem 1.24 (theorem16.7.13, claimed as the solution to Problem 1) and Corollary 1.25 (ii) (corollary17.5.14) in Oswaldo Lezama, Some Open Problems in the Context of Skew PBW Extensions and Semi-graded Rings (Commun. Math. Stat. 9(3):347-378, 2021; arXiv:1908.04880), in standalone pure Lean 4 (v4.36.0, Init-only, 2,483 lines, 199 declarations, zero custom axioms). Over any field K (instantiated over Q), B = K[t] with B_0 = K, B_1 = K(t+1), B_n = K t^n (n >= 2) is an FSG PID satisfying (C1)-(C4) with B_under = K (noetherian, chi_1) and Gr(B) = Gamma(pi(B))_{>=0} = K[t] (noetherian, chi_1), yet qgr-B_under is the zero category while qgr-Gr(B) and qgr-Gamma(pi(B))_{>=0} are nonzero, refuting both categorical equivalences. We also prove coker(eta: B_under -> Gr(B)) is not right bounded for the first Weyl algebra A_1(Q).",
+  "proof_file": "artifacts/sntnthb-lezama-theorem-1-24-refutation/SemiGradedCounterexample.lean",
+  "artifact_file": "artifacts/sntnthb-lezama-theorem-1-24-refutation/verify_all.py",
+  "references": [
+    "https://doi.org/10.1007/s40304-021-00238-7",
+    "https://arxiv.org/abs/1908.04880",
+    "https://github.com/sntntHb/lezama-theorem-1-24-semigraded-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Lezama 2021 Theorem 1.24 Corollary 1.25 erratum",
+      "arXiv:1908.04880 semi-graded rings qgr counterexample",
+      "Chacon Reyes 2023 semi-graded Serre Artin Zhang"
+    ],
+    "claim_delta": "Lezama (2021) claimed Theorem 1.24 and Corollary 1.25 (ii) as the resolution of Problem 1 on the Serre-Artin-Zhang-Verevkin theorem for semi-graded rings, and subsequent papers built on them without errata. We refute both statements over every field K via an explicit FSG PID counterexample and show coker(eta) is unbounded even for the first Weyl algebra A_1(Q), disjoint from PRs #3465 (Problems 4-5) and #4823 (Problem 3)."
+  },
+  "impact": {
+    "what": "Disproves Theorem 1.24 and Corollary 1.25 (ii) of Lezama (2021) over every field K using B = K[t] with B_1 = K(t+1), where qgr-B_under is zero while qgr-Gr(B) and qgr-Gamma(pi(B))_{>=0} are nonzero, and shows coker(eta) is unbounded for A_1(Q).",
+    "why_it_matters": "Exposes a concrete obstruction in noncommutative projective scheme theory for semi-graded rings: finite-degree non-graded terms can collapse global homogeneous endomorphisms B_under to K without affecting the associated graded ring Gr(B) or tail section ring Gamma(pi(B))_{>=0}.",
+    "honest_size": "wall",
+    "honest_size_reason": "Refutes two main results (Theorem 1.24 and Corollary 1.25 (ii)) claimed as the solution to Problem 1 in Lezama (2021), completely formalized in standalone Init-only Lean 4 with zero custom axioms.",
+    "if_scaled": "If extended to identify minimal compatibility conditions between B_under and Gr(B) that prevent global endomorphism collapse, this obstruction could guide corrected formulations of Serre-Artin-Zhang-Verevkin equivalences for semi-graded rings.",
+    "limits": "Refutes Theorem 1.24 and Corollary 1.25 (ii) (Problem 1) of Lezama (2021); finding the exact corrected hypotheses under which a semi-graded Serre-Artin-Zhang-Verevkin equivalence holds remains open."
+  }
+}
