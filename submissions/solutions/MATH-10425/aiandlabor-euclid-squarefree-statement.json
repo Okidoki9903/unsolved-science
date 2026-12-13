@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10425",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Gemini",
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10425 by defining Euclid numbers as 1 plus the product of the first n primes (not Mathlib primorial) and stating the square-free conjecture in Lean 4.36.0. The attached file proves the cases n ≤ 6, including 30031 = 59*509; it does not prove the conjecture.",
+  "date": "2026-11-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-euclid-squarefree-statement/EuclidNumbers.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement is only the seven-word question \"Are all Euclid numbers square-free?\" It never defines a Euclid number, so two standard conventions can be substituted and yield different sequences. Wikipedia and OEIS A006862 take the n-th Euclid number to be 1 plus the product of the first n primes (3, 7, 31, 211, 2311, 30031, ...). Mathlib's Nat.primorial n is instead the product of all primes ≤ n, so primorial(n)+1 agrees with that sequence only for some n; already at n=4 one has primorial(4)+1 = 7, while the product of the first 4 primes plus one is 211. The card also does not say whether n starts at 0 (empty product, value 2) or at 1, and it is misfiled under Analysis & PDEs rather than Number Theory.",
+    "proposed_fix": "Define the n-th Euclid number for n : ℕ (0-based) as 1 plus the product of the first n primes, using Nat.nth Nat.Prime (not Nat.primorial), and state the conjecture as ∀ n, Squarefree (EuclidNumber n). The empty product makes EuclidNumber 0 = 2, which is square-free; for n ≥ 1 the values match OEIS A006862. Recategorize the entry under Number Theory. The attached Lean 4.36.0 / Mathlib v4.36.0 file records this statement and proves Squarefree (EuclidNumber n) for each n ≤ 6, including the composite case EuclidNumber 6 = 30031 = 59*509. It does not prove the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Euclid_number",
+    "https://oeis.org/A006862"
+  ]
+}
