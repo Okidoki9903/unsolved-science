@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10036",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens CS-10036 by pinning “unique elementary cellular automata” to Wolfram's 256 radius-1 two-state rules, taken up to reflection and complementation (88 inequivalent classes), and by defining Turing completeness as the ability to simulate Mathlib's universal function Nat.Partrec.Code.eval with only primitive-recursive encodings and decodings of finite windows. The attached Lean file defines the 88-class canonical filter, proves that rules 0 and 255 are nilpotent, that rule 204 is the identity, that Rule 110's class is {110, 124, 137, 193}, and that 0 and 110 are canonical while 124 and 255 are not. It does not compute the cardinality 88 in the kernel, does not prove that Rule 110 is Turing complete, and does not complete the classification.",
+  "date": "2026-12-02",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-elementary-ca-turing-status-statement/ElementaryCA.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement is only the question “What is the Turing completeness status of all unique elementary cellular automata?” It never defines an elementary cellular automaton, never says what “unique” means (all 256 Wolfram rules vs. the 88 inequivalent classes under reflection and complementation), and never defines Turing completeness. A loose reading that allowed an arbitrary computable encoder and decoder would make every rule vacuously “Turing complete,” because the decoder could itself implement a universal function at time 0. The card is also misfiled under Artificial Intelligence & Machine Learning rather than computability / cellular automata.",
+    "proposed_fix": "Take elementary CA to be Wolfram's 256 one-dimensional, two-state, radius-1 rules, and take “unique” to mean inequivalent under reflection, complementation, and both (88 canonical representatives, each the least Wolfram code in its class). Define a rule to be Turing complete when it simulates Mathlib's universal partial recursive function Nat.Partrec.Code.eval, using only primitive-recursive encodings and decodings of finite windows, so that the CA performs the unbounded computation. The open problem is to classify those 88 representatives as Turing complete or not. Recategorize the card under computability or cellular automata. The attached Lean 4.36.0 / Mathlib v4.36.0 file records this statement, proves that rules 0 and 255 are nilpotent, that rule 204 is the identity CA, that Rule 110's class is {110, 124, 137, 193}, and that 0 and 110 are canonical while 124 and 255 are not. It does not prove Cook's theorem that Rule 110 is Turing complete, and it does not complete the classification."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science#Other_problems",
+    "https://en.wikipedia.org/wiki/Elementary_cellular_automaton",
+    "https://en.wikipedia.org/wiki/Rule_110"
+  ]
+}
