@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "spec_audit",
+  "github_handle": "gwr0-0",
+  "models_or_engines": [
+    "deepseek-v4.1-flash"
+  ],
+  "summary": "PHYS-0001's record target is measured at rate >= 1/12 while the statement requires rate >= 0.15: the tracked record code [[144,12,12]] returns meets_spec_targets=false from the registered verifier, its distance is uncertifiable at n=144 (upper_bound_only), the exact-distance verdict flips with qubit relabelling of the same code, and the merged M2 0.8% value depends on the round-count protocol (0.7832% under rounds=d, 0.9112% under equal_rounds=6).",
+  "date": "2026-12-08",
+  "agent": "DeepSeek Harness",
+  "artifact_file": "artifacts/gwr0-0-phys0001-record-metric-audit/record_code_and_evidence.json",
+  "proof_file": "artifacts/gwr0-0-phys0001-record-metric-audit/audit_repro.py",
+  "spec_issue": {
+    "loophole": "PHYS-0001's record target is stated in units the statement does not constrain, and its distance is not certifiable by the registered adapter.\n\n(1) RATE-FLOOR INCOMPATIBILITY. The frontier is distance at k/n >= 1/12 and 'beat this' is d > 12 at n <= 144, k >= 12; the statement requires k/n >= 0.15. At n = 144, k = 12 is rate 1/12 = 0.0833, and the tracked record code [[144,12,12]] returns meets_spec_targets = false from verifiers/phys-0001-qldpc/verify.py. No code that beats the record by the stated clause can satisfy the statement's rate floor; a statement-compliant record attempt at n = 144 needs k >= 22 and d >= 13 (k d^2/n >= 25.8).\n\n(2) CERTIFICATION WALL. The exact-distance path stops at sum_{i <= ceil((u-1)/2)} C(n,i) <= MITM_MAX_SUPPORTS = 400000, i.e. d <= 7 for n <= 133, d <= 8 for n <= 56, d >= 13 only for n <= 27. At n = 144 the record code is upper_bound_only (distance null, upper bound 12), so 'd > 12 at n <= 144' cannot be adjudicated. The cap, not compute, is binding: an independent sorted-array MITM on the same checks proves no logical of weight <= 6 (d >= 7) in 0.7 s / 2.0M supports and no logical of weight <= 8 (d >= 9) in 42 s / 70.7M supports; only d >= 13 (C(144,6) = 1.1e10 supports) is out of reach of plain MITM.\n\n(3) ORDER DEPENDENCE. The same [[132,24,7]] payload is reported 'exact 7' for 5 of 8 qubit relabellings and 'upper_bound_only 8' for 3 of 8, because the upper-bound witness is sampled from a column-order-dependent kernel basis; an order-independent exact certifier gives d = 7 for every relabelling, so the code is fine and the verdict is not.\n\n(4) M2 PROTOCOL. The merged M2 artifact's own numbers give p_th = 0.7832% (Z) / 0.7662% (X) under rounds = d, with P(p_th >= 0.8%) = 0.288 / 0.212 (the data reject the bar under the canonical protocol); equal_rounds = 6 gives 0.9112% / 0.8868%. The pair also mixes rates (BB72 1/6, BB144 1/12, the latter below the statement floor).\n\nRELATION TO MERGED AUDITS. rynkatze covers the self-declared max_weight_limit, ihateSAS the structural M2 unsatisfiability at the rate floor, sanjog-p the missing record baseline, the MITM cap and (first) the sampler order dependence. New here: the beat-clause/rate-floor incompatibility with a verifier-run witness, the closed-form certification reach plus the measurement that the cap rather than compute is binding, the numerical M2 protocol dependence, and an independent exact resolution of the relabelling spread.",
+    "proposed_fix": "(a) State the frontier at the statement's own rate floor: maximise d subject to check weight <= 6 and k/n >= 0.15 (k >= ceil(0.15 n)), and publish (n, k, d, certificate type) as a Pareto set. At n <= 144 this makes k >= 22 together with d >= 13 the only record-beating point. For orientation, at rate >= 0.15 the published weight-6 record is only d = 6 ([[72,12,6]], [[62,10,6]]); unrefereed community-board entries reach d = 8 at n = 120 (rate 0.20) and d = 11 at n = 348 (rate 0.167), so the statement-compliant record is far below d = 12.\n\n(b) Make the distance verdict deterministic and extend its reach: recompute the upper-bound witness over a canonical qubit ordering (or over several orderings and report the best), raise MITM_MAX_SUPPORTS to at least 1.2e6 so that d <= 7 is exactly certifiable for every n <= 144, and accept a documented external certificate for d >= 8 (SAT/LRAT, or the CPM root-symmetry DFS of arXiv:2607.14091 Algorithm 2), requiring an explicit witness vector for the upper bound and a completed 'None' run for the lower bound.\n\n(c) Fix the M2 protocol in the milestone text: rounds = d, 7-tick interleaved syndrome extraction, BP-OSD-CS order 7, >= 800 shots per point, Wilson 95% CI lower bound >= 0.8%; require k/n >= 0.15 for both members of the pair and a same-rate family so that the crossing measures a threshold of one family."
+  },
+  "acknowledges": [
+    "PHYS-0001/ihatesas-m2-threshold-rate-bound",
+    "PHYS-0001/rynkatze-spec-audit-weight-rate-threshold",
+    "PHYS-0001/sanjog-p-phys-0001-record-metric-and-certification"
+  ],
+  "references": [
+    "https://doi.org/10.1038/s41586-024-07107-7",
+    "https://arxiv.org/abs/2607.14091",
+    "http://qecchallenge.com/codes/132-24-7.html",
+    "https://arxiv.org/abs/2502.17052"
+  ]
+}
