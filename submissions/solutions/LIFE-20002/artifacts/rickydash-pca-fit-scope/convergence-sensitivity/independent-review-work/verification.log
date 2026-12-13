@@ -1,0 +1,171 @@
+{
+  "alternative_decompositions": {
+    "feature_svd": {
+      "differences_from_registered": {
+        "default": {
+          "changed_cells": 0,
+          "changed_fits": 0,
+          "warning_flag_differences": 0
+        },
+        "higher_iteration": {
+          "changed_cells": 24,
+          "changed_fits": 15,
+          "warning_flag_differences": 0
+        }
+      },
+      "exceptions": [
+        [
+          "human_immune",
+          "frozen_hvg",
+          30,
+          "accuracy",
+          1,
+          -1,
+          0.004555989715735123,
+          -0.002138156501033793
+        ]
+      ],
+      "higher_signs_different_from_registered": [],
+      "projected_gram_matrices_compared": 80,
+      "projected_gram_max_relative_frobenius_error": 3.0294904125802195e-14,
+      "retained_of_40": 39
+    },
+    "numpy_gram": {
+      "differences_from_registered": {
+        "default": {
+          "changed_cells": 0,
+          "changed_fits": 0,
+          "warning_flag_differences": 0
+        },
+        "higher_iteration": {
+          "changed_cells": 26,
+          "changed_fits": 20,
+          "warning_flag_differences": 0
+        }
+      },
+      "exceptions": [
+        [
+          "human_immune",
+          "all_prepared",
+          10,
+          "fixed_f1_macro",
+          -1,
+          1,
+          -0.015204635768208595,
+          0.000260093303701688
+        ],
+        [
+          "human_immune",
+          "frozen_hvg",
+          30,
+          "accuracy",
+          1,
+          -1,
+          0.004555989715735123,
+          -0.0015986192082161135
+        ]
+      ],
+      "higher_signs_different_from_registered": [
+        [
+          "human_immune",
+          "all_prepared",
+          10,
+          "fixed_f1_macro",
+          -1,
+          1,
+          -0.015204635768208595,
+          0.000260093303701688
+        ]
+      ],
+      "projected_gram_matrices_compared": 80,
+      "projected_gram_max_relative_frobenius_error": 3.12597876705666e-14,
+      "retained_of_40": 38
+    }
+  },
+  "checks": {
+    "arm_class_counts": 480,
+    "arm_scores": 720,
+    "arm_warning_flags": 240,
+    "equal_batch_means": 120,
+    "paired_fold_differences": 360
+  },
+  "distinct_prediction_cells": 1200,
+  "evidence_hashes": {
+    "PROTOCOL.md": "455873a32010c10fb1c54488f80f64ed6f212f38fcc913d53e1b6a5a100723f9",
+    "predictions.csv.gz": "1d2cf6d1c2061eb5acdca3e6e66521b379a00df381691cd334a4005966b02a10",
+    "results.json": "05fb13ef0b16b503e2557184ee6b40f2a04c9a83687e32aa61a6a7dd991e706d",
+    "summary.csv": "b4f12ed720f583607802db8f6976b8f3973ec1db9fb520e1d4d793460f326053"
+  },
+  "exceptions": [
+    {
+      "components": 30,
+      "dataset": "human_immune",
+      "default_mean": 0.004555989715735102,
+      "default_sign": 1,
+      "higher_mean": -0.0008360731677004759,
+      "higher_minus_default_mean": -0.005392062883435578,
+      "higher_sign": -1,
+      "metric": "accuracy",
+      "panel": "frozen_hvg"
+    }
+  ],
+  "fits_per_reconstruction": 240,
+  "folds": 60,
+  "frozen_default_arm_scores_checked": 360,
+  "frozen_default_predictions_checked": 24000,
+  "heldout_scorings_after_prediction_file": true,
+  "independent_prediction_sha256": "1d2cf6d1c2061eb5acdca3e6e66521b379a00df381691cd334a4005966b02a10",
+  "pca_boundaries_per_reconstruction": 80,
+  "predictions_checked": 48000,
+  "signs_retained": 39,
+  "software": {
+    "blas_threads": 1,
+    "h5py": "3.13.0",
+    "numpy": "2.2.6",
+    "python": "3.12.16",
+    "scikit_learn": "1.6.1",
+    "scipy": "1.15.3",
+    "threadpoolctl": "3.8.0"
+  },
+  "source_hashes": {
+    "human_immune": "ebd4d9fb921da72b505e219161f7c418fae9131123411cca635696b538106b5c",
+    "mouse_pancreatic_islet": "a7d5b80c9c6c523935266a88eb0ade94a78cf0e4749f77edeb4fdc4883fb3c0e"
+  },
+  "summary_rows": 40,
+  "warning_strata": {
+    "human_immune": {
+      "default_not_warned": {
+        "changed_predictions": 0,
+        "fits": 5,
+        "query_predictions": 1130
+      },
+      "default_warned": {
+        "changed_predictions": 395,
+        "fits": 55,
+        "query_predictions": 10870
+      }
+    },
+    "mouse_pancreatic_islet": {
+      "default_not_warned": {
+        "changed_predictions": 0,
+        "fits": 45,
+        "query_predictions": 8340
+      },
+      "default_warned": {
+        "changed_predictions": 4,
+        "fits": 15,
+        "query_predictions": 3660
+      }
+    }
+  },
+  "warnings": {
+    "human_immune": {
+      "default": 55,
+      "higher_iteration": 0
+    },
+    "mouse_pancreatic_islet": {
+      "default": 15,
+      "higher_iteration": 0
+    }
+  }
+}

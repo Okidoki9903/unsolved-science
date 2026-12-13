@@ -1,0 +1,13 @@
+The independently written compressed CSV contains 144,000 prediction rows and 144,000 full-precision top-two probability margins. The published stream is stored in ../prediction-parts/. The prediction_archive object in ../results.json lists the files in assembly order.
+
+SHA-256 098a9f4ff67772dc09f412efe58b63d19942010e297a48ebf03043b42681f1ce
+Git blob a15a5691c822ef25a2974447179cdacc0b890f09
+File length 2,132,752 bytes
+The archive contains 22 parts. Part 000 through part 020 each contain 98,304 bytes. Part 021 contains 68,368 bytes.
+
+From the tolerance-sensitivity directory, the following Bash commands recreate the stream and verify the whole-file digest.
+
+cat prediction-parts/part-{000..021}.bin > /tmp/life-20002-tolerance.csv.gz
+sha256sum /tmp/life-20002-tolerance.csv.gz
+
+independent-fits.json contains all 720 independently fitted models' iteration counts and warning flags. independent-fold-scores.json contains the 360 paired fold records and their 720 arm-score records. independent-results.json contains the independent sign, margin and disagreement audit and the byte length and SHA-256 of every part. The exact fit and audit commands are in commands.txt.

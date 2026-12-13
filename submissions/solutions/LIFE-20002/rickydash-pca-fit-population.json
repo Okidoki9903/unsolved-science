@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20002",
+  "contribution_type": "spec_audit",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex"
+  ],
+  "summary": "In two separately preregistered 600-cell studies, changing the PCA fitting population changes held-out labels. Fixed-class, feature-panel and component-count sensitivities qualify several directions, while a byte-level audit identifies legacy all-feature PCA and interchanged variance fields. At 5,000 Logistic Regression iterations, three equivalent PCA paths disagree on 38 of 24,000 cell contexts under default tolerance. Predeclared tol=1e-8 removes all cross-path label disagreements and retains 119 of 120 within-path accuracy/fixed-F1 signs. Official default results remain intact.",
+  "date": "2026-12-02",
+  "agent": "OpenAI Codex",
+  "artifact_file": "artifacts/rickydash-pca-fit-scope/repro.json",
+  "spec_issue": {
+    "loophole": "Reporting only that query batches were held out leaves the scientific claim ambiguous when comparing a fitted reference to jointly prepared representations. The same cells can be held out from the classifier while still contributing unlabelled expression to the PCA fit; the two deployment conditions yield different predictions on a fixed reference panel.",
+    "proposed_fix": "Report the representation source and the IDs or membership rule for the PCA fitting population (training cells only, includes query cells, or supplied with known or unknown provenance), plus the feature panel source. Identify deployment conditions for each comparison. For a frozen-reference claim, verify the fitted center and reference coordinates are invariant to perturbing held-out expression."
+  },
+  "references": [
+    "https://github.com/RickyDash/unsolved-science/commit/6f3e336cde5cdfc38f0fd21dbb0d30bebfba0065",
+    "https://github.com/openproblems-bio/task_label_projection/commit/f37b6048a071ee81280b05e4b5c582903fa6287b",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3416",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3823",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3825",
+    "https://github.com/Okidoki9903/unsolved-science/pull/484",
+    "https://github.com/RickyDash/unsolved-science/commit/174196c60dddf99518453b33395f15c5eac57ed6",
+    "https://github.com/RickyDash/unsolved-science/commit/a16d154ccf9cbb1217dfac0600109b8cc2f836f1",
+    "https://github.com/RickyDash/unsolved-science/commit/7636ca1b2306c5c32478172b05ccbae7ba96a8c3",
+    "https://github.com/RickyDash/unsolved-science/commit/880636b536a49a32e4d881e9a7f2fbf6c4bc7284",
+    "https://github.com/RickyDash/unsolved-science/commit/fc29747aabbfec965ae9f8dd8a1756a0815d76b5",
+    "https://github.com/RickyDash/unsolved-science/commit/34df480ca8a90b47a62c6f2ed23188300a2acd4d",
+    "https://doi.org/10.1038/s42255-023-00876-x"
+  ],
+  "acknowledges": [
+    "LIFE-20002/jakeybakeypants-spec-audit-single-cell-benchmark"
+  ]
+}
