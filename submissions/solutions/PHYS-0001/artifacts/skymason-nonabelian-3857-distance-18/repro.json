@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "title": "Two finite regular covers of weight-six CSS templates with exact distances 18 and 17",
+  "entrypoint": {
+    "script": "verify_release.py",
+    "command": "python3 verify_release.py --repo \"$(git rev-parse --show-toplevel)\""
+  },
+  "environment": {
+    "python": "3.12.16",
+    "requirements": "requirements.txt",
+    "hardware": "CPU, C++20 compiler for the exhaustive support searches. The native dense-JSON check uses several hundred MB of RAM."
+  },
+  "random_seed": 609213,
+  "deterministic_notes": "The large-code proofs are exhaustive and deterministic. The seed only selects independent small CSS regression examples. Native and reconstructed dense matrices are compared byte for byte. Every nonempty generated small-code support is checked against complete enumeration.",
+  "datasets": [
+    {
+      "name": "brunosag paired-support templates and finite controls from PR 2114",
+      "version": "a0cf465f7eeac5af6a8a804938f8c5444e36b980",
+      "url": "https://raw.githubusercontent.com/Okidoki9903/unsolved-science/a0cf465f7eeac5af6a8a804938f8c5444e36b980/submissions/solutions/PHYS-0001/artifacts/brunosag-weight6-frontier/records.json",
+      "sha256": "ea9117047092f034a24f20d2d6899c319221fb094d2890f5727d03a5f692d387",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "3d3a88ab73c3339743b3e83b8169954cb796673018b0d802cc14adb31623ce54"
+    },
+    {
+      "path": "adapter_2945.json",
+      "sha256": "0f3191e48984836ff8793a0cfa94c31cff64c525ae8c060de101c5211ae17948"
+    },
+    {
+      "path": "companion_2945.md",
+      "sha256": "5f94fefa04f16b2594f23fdbb2a3973d323295e6c34fac17dbde4893c67b6592"
+    },
+    {
+      "path": "companion_2945.py",
+      "sha256": "6298a4c43c7de68194fbdfc13141ec26029bc803b10626f1d6f619e7e0ad375e"
+    },
+    {
+      "path": "construction.json",
+      "sha256": "5ee99c82bc01d822a424e0fe898280b811ff9878596f657a4e634fa9b9027ca1"
+    },
+    {
+      "path": "distance_receipt.json",
+      "sha256": "b986797001111656764251e101be14af365925624bd3b47b331d0350fd6a4083"
+    },
+    {
+      "path": "evidence.json",
+      "sha256": "dc594b152f1d9d61d931fa5c632515d261abf904fa3aa5773c2645cd59c75b43"
+    },
+    {
+      "path": "evidence_2945.json",
+      "sha256": "47ac0ae15883181342095e827be29711d05c02b6987870e28e5bdc487f485b1b"
+    },
+    {
+      "path": "logical_search.cpp",
+      "sha256": "74cf6385445bb544caaefed3a6a39deab909c45b6e346e222f2757cc12d932de"
+    },
+    {
+      "path": "native.json",
+      "sha256": "777e7f58a9771490c0fc9adc31ab4e0aaf8e6463700befe39c7fc95c310d5689"
+    },
+    {
+      "path": "orbit_audit.py",
+      "sha256": "cba134ae1deac92ff4a320edafe5bc43f02d5fb328236f1ce7568d15abf4050c"
+    },
+    {
+      "path": "orbit_receipt.json",
+      "sha256": "ca01a00e2ea1023eb119a46189d2c17f18b52c43a7779ee35ef8ce74684c118a"
+    },
+    {
+      "path": "parity_search.cpp",
+      "sha256": "8b1b2d82790d1fadcb6e281655f91f3e3df3f4d47487ef09977f36acba89e99a"
+    },
+    {
+      "path": "proof.md",
+      "sha256": "ea9d053781145c01a77bdb60393c47c141aa1addb5413054f9300a569bd8ecdb"
+    },
+    {
+      "path": "replay.py",
+      "sha256": "825b75ba1d2a0bec25697a09bc2e40c038d636da632e5b3062d660d3b52fea92"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "1fbc5f1f488fa032455f0189bf24c768718840436f478c6d05ebb49b406dd6ea"
+    },
+    {
+      "path": "search_controls.json",
+      "sha256": "6890a38e05066a3a3b776a721120b6d5ecc8cb8fabfdb3f10f7d87d268beb2e4"
+    },
+    {
+      "path": "search_controls.py",
+      "sha256": "ef014547fa8cc1c9d0764203d23ab87c137d840bb7edef234d786ba3bf17a056"
+    },
+    {
+      "path": "solution.json.gz",
+      "sha256": "f14f39e7d1258d71d2e80770ec40e0fa46b88b0c483a143af6ef12fce422da1a"
+    },
+    {
+      "path": "solution_2945.json.gz",
+      "sha256": "d17a112875ab35601f0e38a13b7e74cc1b660da0774657422e5bc6f2d0a68079"
+    },
+    {
+      "path": "verify_release.py",
+      "sha256": "99c2085b3438b76550ecad6bbb85aeb5e4722c1c55caf6f97d91c625b910ee1f"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Physical data qubits",
+      "value": 3857,
+      "output_file": "native.json"
+    },
+    {
+      "metric": "Encoded logical qubits",
+      "value": 609,
+      "output_file": "native.json"
+    },
+    {
+      "metric": "Check weight",
+      "value": 6,
+      "output_file": "native.json"
+    },
+    {
+      "metric": "Exact Z distance",
+      "value": 18,
+      "output_file": "distance_receipt.json"
+    },
+    {
+      "metric": "Exact X distance",
+      "value": 20,
+      "output_file": "distance_receipt.json"
+    },
+    {
+      "metric": "Independent minimum-weight Z orbit classes",
+      "value": 203,
+      "output_file": "orbit_receipt.json"
+    },
+    {
+      "metric": "Independent minimum-weight X orbit classes",
+      "value": 87,
+      "output_file": "orbit_receipt.json"
+    },
+    {
+      "metric": "Second finite control, exact X distance",
+      "value": 17,
+      "output_file": "evidence_2945.json"
+    },
+    {
+      "metric": "Second finite control, exact Z distance",
+      "value": 17,
+      "output_file": "evidence_2945.json"
+    }
+  ]
+}
