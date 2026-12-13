@@ -1,0 +1,14 @@
+{
+  "periods": [5,6,10], "bases": ["X","Z"], "rounds": 4,
+  "probabilities": [0.0005,0.001,0.002,0.008],
+  "schedules": ["serial","parallel"],
+  "bank_offsets": [22100000,29100000],
+  "shots_per_bank": [48,64,64,32], "lsd_prefix_per_bank": [4,8,4,1],
+  "seed_rule": "offset + 10000*period + 1000*schedule_index + 100*int(basis=='Z') + zero_based_probability_index",
+  "schedule_indices": {"serial":0,"parallel":1,"padded":2},
+  "padded_secondary": {"period":6,"bases":["X","Z"],"probabilities":[0.001,0.002],"lsd_prefix_per_bank":0},
+  "primary_endpoint": "any logical error on the full block after four rounds; physical BP plus terminal flag fallback",
+  "primary_contrast": "independent physical shots for serial and parallel on the same code, p and basis; two-sided Fisher exact with Holm correction across 24 cells",
+  "secondary": "fixed-prefix BP+LSD on identical shots within each arm; all-wires padded parallel at period 6 restoring total round time and data-idle count",
+  "stop_rule": "fixed sample counts; all sampled blocks scored, no postselection"
+}

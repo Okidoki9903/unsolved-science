@@ -1,0 +1,468 @@
+{
+  "rounds": 4,
+  "Stim_shots_per_injected_control": 4,
+  "local_flag_costs": {
+    "calendar": {
+      "X0": {
+        "word": [
+          "D1",
+          "F1",
+          "D2",
+          "F2",
+          "D3",
+          "D4",
+          "F1",
+          "D5",
+          "D6",
+          "F2"
+        ],
+        "distinct_spreading_single_fault_signatures": 17,
+        "states_checked": 256,
+        "hidden_data_patterns_checked": 64,
+        "max_hidden_reduced_weight_by_minimum_cost": {
+          "0": 0,
+          "1": 1,
+          "2": 2,
+          "3": 3
+        },
+        "violations": 0,
+        "minimal_counterexample": null
+      },
+      "X1": {
+        "word": [
+          "D1",
+          "F1",
+          "D2",
+          "F2",
+          "D3",
+          "D4",
+          "F1",
+          "D5",
+          "D6",
+          "F2"
+        ],
+        "distinct_spreading_single_fault_signatures": 17,
+        "states_checked": 256,
+        "hidden_data_patterns_checked": 64,
+        "max_hidden_reduced_weight_by_minimum_cost": {
+          "0": 0,
+          "1": 1,
+          "2": 2,
+          "3": 3
+        },
+        "violations": 0,
+        "minimal_counterexample": null
+      },
+      "Z0": {
+        "word": [
+          "F1",
+          "D1",
+          "D2",
+          "F2",
+          "D3",
+          "D4",
+          "F1",
+          "D5",
+          "F2",
+          "D6"
+        ],
+        "distinct_spreading_single_fault_signatures": 17,
+        "states_checked": 256,
+        "hidden_data_patterns_checked": 64,
+        "max_hidden_reduced_weight_by_minimum_cost": {
+          "0": 0,
+          "1": 1,
+          "2": 2,
+          "3": 3
+        },
+        "violations": 0,
+        "minimal_counterexample": null
+      },
+      "Z1": {
+        "word": [
+          "D1",
+          "F1",
+          "D2",
+          "F2",
+          "D3",
+          "D4",
+          "F1",
+          "D5",
+          "F2",
+          "D6"
+        ],
+        "distinct_spreading_single_fault_signatures": 17,
+        "states_checked": 256,
+        "hidden_data_patterns_checked": 64,
+        "max_hidden_reduced_weight_by_minimum_cost": {
+          "0": 0,
+          "1": 1,
+          "2": 2,
+          "3": 3
+        },
+        "violations": 0,
+        "minimal_counterexample": null
+      }
+    },
+    "negative_controls": {
+      "bare": {
+        "word": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6"
+        ],
+        "distinct_spreading_single_fault_signatures": 11,
+        "states_checked": 64,
+        "hidden_data_patterns_checked": 64,
+        "max_hidden_reduced_weight_by_minimum_cost": {
+          "0": 0,
+          "1": 3,
+          "2": 3,
+          "3": 3
+        },
+        "violations": 10,
+        "minimal_counterexample": {
+          "data": 48,
+          "weight_mod_check": 2,
+          "fault_cost": 1
+        }
+      },
+      "one_flag": {
+        "word": [
+          "D1",
+          "F1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "F1",
+          "D6"
+        ],
+        "distinct_spreading_single_fault_signatures": 14,
+        "states_checked": 128,
+        "hidden_data_patterns_checked": 64,
+        "max_hidden_reduced_weight_by_minimum_cost": {
+          "0": 0,
+          "1": 1,
+          "2": 3,
+          "3": 3
+        },
+        "violations": 3,
+        "minimal_counterexample": {
+          "data": 14,
+          "weight_mod_check": 3,
+          "fault_cost": 2
+        }
+      }
+    }
+  },
+  "sizes": [
+    {
+      "period": 1,
+      "n": 275,
+      "width": 935,
+      "rounds_in_Stim_controls": 4,
+      "entangling_layers": 10,
+      "ideal_transfer_matrix_discrepancies": 0,
+      "invalid_schedule_control": {
+        "swapped_ticks": [
+          1,
+          2
+        ],
+        "wrong_transfer_coefficients": 55
+      },
+      "raw_Pauli_cones_for_one_full_round": {
+        "cut_wire_sites": 10285,
+        "single_wire_Paulis_certified_by_linearity": 30855,
+        "all_two_wire_post_CNOT_Paulis_certified_by_linearity": 33000,
+        "data_or_foreign_flag_transfer_mismatches": 0
+      },
+      "ideal_clean_shots_per_basis": 4,
+      "injected_controls": [
+        {
+          "basis": "X",
+          "fault": "data",
+          "source": "data idle following ancillary preparation in the final round",
+          "masked_by_two_own_flag_readout_faults": false,
+          "physical_fault_count": 1,
+          "nonzero_flags": 0,
+          "expected_data_support": [
+            220
+          ],
+          "all_shots_agree": 4
+        },
+        {
+          "basis": "X",
+          "fault": "X",
+          "source": "post-CNOT meter Y and opposite-type data Pauli at tick 5, row 0, final round",
+          "masked_by_two_own_flag_readout_faults": false,
+          "physical_fault_count": 1,
+          "nonzero_flags": 2,
+          "expected_data_support": [
+            110
+          ],
+          "all_shots_agree": 4
+        },
+        {
+          "basis": "X",
+          "fault": "X",
+          "source": "post-CNOT meter Y and opposite-type data Pauli at tick 5, row 0, final round",
+          "masked_by_two_own_flag_readout_faults": true,
+          "physical_fault_count": 3,
+          "nonzero_flags": 0,
+          "expected_data_support": [
+            110
+          ],
+          "all_shots_agree": 4
+        },
+        {
+          "basis": "X",
+          "fault": "Z",
+          "source": "post-CNOT meter Y and opposite-type data Pauli at tick 5, row 0, final round",
+          "masked_by_two_own_flag_readout_faults": false,
+          "physical_fault_count": 1,
+          "nonzero_flags": 2,
+          "expected_data_support": [
+            0,
+            79,
+            264
+          ],
+          "all_shots_agree": 4
+        },
+        {
+          "basis": "X",
+          "fault": "Z",
+          "source": "post-CNOT meter Y and opposite-type data Pauli at tick 5, row 0, final round",
+          "masked_by_two_own_flag_readout_faults": true,
+          "physical_fault_count": 3,
+          "nonzero_flags": 0,
+          "expected_data_support": [
+            0,
+            79,
+            264
+          ],
+          "all_shots_agree": 4
+        },
+        {
+          "basis": "Z",
+          "fault": "data",
+          "source": "data idle following ancillary preparation in the final round",
+          "masked_by_two_own_flag_readout_faults": false,
+          "physical_fault_count": 1,
+          "nonzero_flags": 0,
+          "expected_data_support": [
+            220
+          ],
+          "all_shots_agree": 4
+        },
+        {
+          "basis": "Z",
+          "fault": "X",
+          "source": "post-CNOT meter Y and opposite-type data Pauli at tick 5, row 0, final round",
+          "masked_by_two_own_flag_readout_faults": false,
+          "physical_fault_count": 1,
+          "nonzero_flags": 2,
+          "expected_data_support": [
+            0,
+            134,
+            264
+          ],
+          "all_shots_agree": 4
+        },
+        {
+          "basis": "Z",
+          "fault": "X",
+          "source": "post-CNOT meter Y and opposite-type data Pauli at tick 5, row 0, final round",
+          "masked_by_two_own_flag_readout_faults": true,
+          "physical_fault_count": 3,
+          "nonzero_flags": 0,
+          "expected_data_support": [
+            0,
+            134,
+            264
+          ],
+          "all_shots_agree": 4
+        },
+        {
+          "basis": "Z",
+          "fault": "Z",
+          "source": "post-CNOT meter Y and opposite-type data Pauli at tick 5, row 0, final round",
+          "masked_by_two_own_flag_readout_faults": false,
+          "physical_fault_count": 1,
+          "nonzero_flags": 2,
+          "expected_data_support": [
+            11
+          ],
+          "all_shots_agree": 4
+        },
+        {
+          "basis": "Z",
+          "fault": "Z",
+          "source": "post-CNOT meter Y and opposite-type data Pauli at tick 5, row 0, final round",
+          "masked_by_two_own_flag_readout_faults": true,
+          "physical_fault_count": 3,
+          "nonzero_flags": 0,
+          "expected_data_support": [
+            11
+          ],
+          "all_shots_agree": 4
+        }
+      ]
+    },
+    {
+      "period": 10,
+      "n": 2750,
+      "width": 9350,
+      "rounds_in_Stim_controls": 4,
+      "entangling_layers": 10,
+      "ideal_transfer_matrix_discrepancies": 0,
+      "invalid_schedule_control": {
+        "swapped_ticks": [
+          1,
+          2
+        ],
+        "wrong_transfer_coefficients": 550
+      },
+      "raw_Pauli_cones_for_one_full_round": {
+        "cut_wire_sites": 102850,
+        "single_wire_Paulis_certified_by_linearity": 308550,
+        "all_two_wire_post_CNOT_Paulis_certified_by_linearity": 330000,
+        "data_or_foreign_flag_transfer_mismatches": 0
+      },
+      "ideal_clean_shots_per_basis": 4,
+      "injected_controls": [
+        {
+          "basis": "X",
+          "fault": "data",
+          "source": "data idle following ancillary preparation in the final round",
+          "masked_by_two_own_flag_readout_faults": false,
+          "physical_fault_count": 1,
+          "nonzero_flags": 0,
+          "expected_data_support": [
+            2200
+          ],
+          "all_shots_agree": 4
+        },
+        {
+          "basis": "X",
+          "fault": "X",
+          "source": "post-CNOT meter Y and opposite-type data Pauli at tick 5, row 0, final round",
+          "masked_by_two_own_flag_readout_faults": false,
+          "physical_fault_count": 1,
+          "nonzero_flags": 2,
+          "expected_data_support": [
+            1100
+          ],
+          "all_shots_agree": 4
+        },
+        {
+          "basis": "X",
+          "fault": "X",
+          "source": "post-CNOT meter Y and opposite-type data Pauli at tick 5, row 0, final round",
+          "masked_by_two_own_flag_readout_faults": true,
+          "physical_fault_count": 3,
+          "nonzero_flags": 0,
+          "expected_data_support": [
+            1100
+          ],
+          "all_shots_agree": 4
+        },
+        {
+          "basis": "X",
+          "fault": "Z",
+          "source": "post-CNOT meter Y and opposite-type data Pauli at tick 5, row 0, final round",
+          "masked_by_two_own_flag_readout_faults": false,
+          "physical_fault_count": 1,
+          "nonzero_flags": 2,
+          "expected_data_support": [
+            0,
+            797,
+            2641
+          ],
+          "all_shots_agree": 4
+        },
+        {
+          "basis": "X",
+          "fault": "Z",
+          "source": "post-CNOT meter Y and opposite-type data Pauli at tick 5, row 0, final round",
+          "masked_by_two_own_flag_readout_faults": true,
+          "physical_fault_count": 3,
+          "nonzero_flags": 0,
+          "expected_data_support": [
+            0,
+            797,
+            2641
+          ],
+          "all_shots_agree": 4
+        },
+        {
+          "basis": "Z",
+          "fault": "data",
+          "source": "data idle following ancillary preparation in the final round",
+          "masked_by_two_own_flag_readout_faults": false,
+          "physical_fault_count": 1,
+          "nonzero_flags": 0,
+          "expected_data_support": [
+            2200
+          ],
+          "all_shots_agree": 4
+        },
+        {
+          "basis": "Z",
+          "fault": "X",
+          "source": "post-CNOT meter Y and opposite-type data Pauli at tick 5, row 0, final round",
+          "masked_by_two_own_flag_readout_faults": false,
+          "physical_fault_count": 1,
+          "nonzero_flags": 2,
+          "expected_data_support": [
+            0,
+            1349,
+            2645
+          ],
+          "all_shots_agree": 4
+        },
+        {
+          "basis": "Z",
+          "fault": "X",
+          "source": "post-CNOT meter Y and opposite-type data Pauli at tick 5, row 0, final round",
+          "masked_by_two_own_flag_readout_faults": true,
+          "physical_fault_count": 3,
+          "nonzero_flags": 0,
+          "expected_data_support": [
+            0,
+            1349,
+            2645
+          ],
+          "all_shots_agree": 4
+        },
+        {
+          "basis": "Z",
+          "fault": "Z",
+          "source": "post-CNOT meter Y and opposite-type data Pauli at tick 5, row 0, final round",
+          "masked_by_two_own_flag_readout_faults": false,
+          "physical_fault_count": 1,
+          "nonzero_flags": 2,
+          "expected_data_support": [
+            115
+          ],
+          "all_shots_agree": 4
+        },
+        {
+          "basis": "Z",
+          "fault": "Z",
+          "source": "post-CNOT meter Y and opposite-type data Pauli at tick 5, row 0, final round",
+          "masked_by_two_own_flag_readout_faults": true,
+          "physical_fault_count": 3,
+          "nonzero_flags": 0,
+          "expected_data_support": [
+            115
+          ],
+          "all_shots_agree": 4
+        }
+      ]
+    }
+  ]
+}
