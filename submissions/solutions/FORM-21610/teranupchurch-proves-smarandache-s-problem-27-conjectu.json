@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21610",
+  "contribution_type": "solution",
+  "github_handle": "TeranUpchurch",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "summary": "Proves Smarandache's Problem 27 conjecture (ii): for k = 2 mod 8, k >= 10, no R_m = prod (p_n+k)/(p_n-k) is an integer, so infinitely many such k; and answers Problem 26: x^3+y^3+z^3=1 has infinitely many nontrivial solutions. Lean 4 + Mathlib.",
+  "date": "2026-12-02",
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "model_provider": "anthropic",
+  "payload": {
+    "result": "Resolves two of the questions in Smarandache's 'Thirty-Six Unsolved Problems in Number Theory' (arXiv:math/0010143), machine-checked in Lean 4 + Mathlib: (1) Unsolved Problem 27, second conjecture, is TRUE: for every k = 2 (mod 8) with k >= 10 and every m >= 1, R_m = prod_{n=1}^m (p_n + k)/(p_n - k) is not an integer, so infinitely many k admit no integer R_m. (2) Unsolved Problem 26: x^3 + y^3 + z^3 = 1 has infinitely many nontrivial integer solutions (via Mahler's 1936 identity), answering 'how many other nontrivial solutions are there?'.",
+    "problems_extracted": {
+      "source": "F. Smarandache, Thirty-Six Unsolved Problems in Number Theory, arXiv:math/0010143",
+      "problem_27": "Silverman asked (Guy, UPINT B48) whether prod_{n=1}^m (p_n+1)/(p_n-1) is an integer for m outside {1,2,3,4,8}. Smarandache: 'We conjecture that R_m = prod_{n=1}^m (p_n+k)/(p_n-k), with k in N*, is an integer for a finite number of values of m. There is an infinite number of k for which no R_m is an integer.' This submission proves the second sentence; the first (which contains Silverman's question for k = 1) is not addressed.",
+      "problem_26": "'The equation x^3 + y^3 + z^3 = 1 has as solutions (9, 10, -12) and (-6, -8, 9). How many other nontrivial integer solutions are there?' Trivial solutions are the permutations of (1, t, -t); a solution is called nontrivial when no two coordinates sum to 0."
+    },
+    "theorems": {
+      "smarandache27_not_integer": "forall k, k % 8 = 2 -> 10 <= k -> forall m >= 1, forall z : Int, R k m != z, where R k m = prod_{n < m} ((nth prime n) + k) / ((nth prime n) - k) in Q (Mathlib Nat.nth Nat.Prime, nth prime 0 = 2).",
+      "smarandache27_conjecture_ii": "Set.Infinite {k : N | 0 < k and forall m >= 1, forall z : Int, R k m != z}.",
+      "smarandache26_infinitely_many": "Set.Infinite {(x, y, z) : Int^3 | x^3 + y^3 + z^3 = 1 and x + y != 0 and y + z != 0 and x + z != 0}.",
+      "smarandache26_examples": "sanity check: (9, 10, -12) and (-6, -8, 9) are nontrivial solutions."
+    },
+    "proof_problem_27": "Let k = 2 (mod 8), k >= 10. Then k is even and not prime, so p_n != k for all n (no zero denominators; this matters because Lean's x/0 = 0 would otherwise make R_m an integer). Write R_m = A/B with A = prod (p_n + k), B = prod (p_n - k). For n >= 2, p_n is odd, so p_n + k and p_n - k are odd. For n = 1, p_1 = 2: 2 + k = 4 (mod 8) and 2 - k = 0 (mod 8). Hence A = 4 (mod 8) and 8 | B. If R_m = z were an integer then A = zB would be divisible by 8, a contradiction.",
+    "proof_problem_26": "Mahler (1936): (9t^4)^3 + (3t - 9t^4)^3 + (1 - 9t^3)^3 = 1 identically. For t >= 1 no two coordinates sum to 0 (the pairwise sums are 3t, 1 + 9t^3(t - 1) and 1 + 3t - 9t^3 - 9t^4, which are nonzero for t >= 1), and the first coordinate 9t^4 is injective in t, so this gives infinitely many nontrivial solutions. t = 1 gives (9, -6, -8), the problem's second example. This answer is classical; the contribution is the formal statement and proof.",
+    "numerical_context": "Exact rational computation of R_m(k) for k <= 40, m <= 2000 (smarandache27.py): k = 1 gives integers exactly at m = 1, 2, 3, 4, 8 (Silverman's list); for example k = 4: m = 1..6; k = 6: m = 1, 2, 3, 4, 10, 11; k = 9: m = 3..9, 11, 17, 18; and no integer R_m for k = 10, 18, 26, 34, as the theorem predicts.",
+    "machine_checked": "SmarandacheProblems.lean (Lean 4 v4.36.0, Mathlib at formal/), standard axioms only.",
+    "not_addressed": "Problem 27 first conjecture (finitely many m for each k) remains open; it contains Silverman's question.",
+    "reproduce": [
+      "python tools/lean_check.py SmarandacheProblems.lean",
+      "python smarandache27.py 40 2000"
+    ]
+  },
+  "artifact_file": "artifacts/teranupchurch-proves-smarandache-s-problem-27-conjectu/smarandache27.py",
+  "proof_file": "artifacts/teranupchurch-proves-smarandache-s-problem-27-conjectu/SmarandacheProblems.lean"
+}
