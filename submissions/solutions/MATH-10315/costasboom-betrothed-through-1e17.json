@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10315",
+  "contribution_type": "reduction",
+  "github_handle": "costasboom",
+  "models_or_engines": [
+    "Lean 4.36.0",
+    "GCC C++17"
+  ],
+  "summary": "Same-parity betrothed pairs require a smaller member above 10^17",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/costasboom-betrothed-through-1e17/BetrothedSearch.cpp",
+  "proof_file": "artifacts/costasboom-betrothed-through-1e17/BetrothedReduction.lean",
+  "reduction": {
+    "target": "Same-parity betrothed pairs with smaller member above 10^17",
+    "argument": "For distinct positive integers m<n of the same parity with divisor sums sigma(m)=sigma(n)=m+n+1, the common divisor sum is odd. The Lean proof shows both members are squares or twice squares and n=sigma(m)-m-1. The accompanying exact C++17 search uses segmented factorization of the square roots to enumerate all 539834562 eligible smaller members 1<m<=10^17. It computes the sole possible partner even when the partner exceeds the search bound. Eight candidates survive the shape and order filters. The second divisor sum excludes all eight, independently cross-checked with Python arithmetic. This is a finite exclusion bound. The related approach in PR #1847 checked through 10^6 and is credited here."
+  },
+  "references": [
+    "https://doi.org/10.1090/S0025-5718-1977-0434939-3",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1847"
+  ]
+}
