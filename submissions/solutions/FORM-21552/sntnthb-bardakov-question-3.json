@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21552",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-13",
+  "summary": "Affirmative resolution of V. Bardakov's Question 3 (Fenn-Ilyutko-Kauffman-Manturov, arXiv:1409.2823, Section 8.3) in standalone pure Lean 4 (v4.36.0, Init-only, 5,332 lines, 273 declarations, zero custom axioms). We construct explicit 4-strand virtual braids beta_v = V_1 V_2 gamma and beta_v' = V_2 V_1 gamma in VB_4 (length 17, 8 classical crossings, writhe 0, 1-component virtual knot closures) and prove: (1) rho_A(beta_v) = rho_A(beta_v') in Aut(F_5); (2) rho_WB(beta_v) = rho_WB(beta_v') directly from the defining relations of WB_5 (so their welded closures are equivalent as welded links); and (3) their virtual link closures are non-equivalent, distinguished by the normalized Kauffman bracket mod 13 at A = 2 (1 != 7, with exact Jones polynomials 1 and -A^-6 - A^-4 + A^-2 + 3 + A^2 - A^4 - A^6).",
+  "proof_file": "artifacts/sntnthb-bardakov-question-3/BardakovQ3.lean",
+  "artifact_file": "artifacts/sntnthb-bardakov-question-3/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1409.2823",
+    "https://doi.org/10.48550/arxiv.1409.2823",
+    "https://github.com/sntntHb/bardakov-question-3-virtual-welded-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:1409.2823 Bardakov Question 3 welded links",
+      "Chterental 2014 arXiv:1411.6313 virtual braids WB_5",
+      "Bardakov Artin representation rho_A virtual closures"
+    ],
+    "claim_delta": "Chterental (arXiv:1411.6313) answered Bardakov Question 2 on non-faithfulness of rho_A : VB_4 -> Aut(F_5) but did not address virtual vs welded braid closures. We resolve Bardakov Question 3 affirmatively by constructing explicit 4-strand braids whose WB_5 images coincide directly from the presentation while their virtual knot closures have distinct Jones polynomials."
+  },
+  "impact": {
+    "what": "Constructs two 4-strand virtual braids whose images under Bardakov's Artin map are equal in the welded braid group WB_5, while their virtual knot closures have different Jones polynomials (1 vs 7 mod 13 at A = 2), answering Bardakov Question 3 in arXiv:1409.2823.",
+    "why_it_matters": "Shows that Bardakov's Artin representation rho_A into WB_{n+1} cannot distinguish all virtual links even up to welded closure equivalence, separating virtual link equivalence from welded closure equivalence under rho_A with a small explicit 8-crossing knot pair.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves a named open question (Section 8.3, Question 3) from the Fenn-Ilyutko-Kauffman-Manturov virtual knot theory problem list, fully machine-checked in standalone Init-only Lean 4 without external faithfulness assumptions.",
+    "if_scaled": "If extended to higher strand counts or other braid representations, this commuting pure-welded factorization method could help classify kernels of welded representations on virtual link closures.",
+    "limits": "Resolves Question 3 of Section 8.3 in arXiv:1409.2823; other open questions in the same survey (such as characterizing the full kernel of rho_A on virtual links or higher-strand minimality) remain open."
+  }
+}
