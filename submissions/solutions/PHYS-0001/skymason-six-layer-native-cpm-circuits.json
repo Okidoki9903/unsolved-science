@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "Exact four-round circuit distance is seven in seven unpadded CPM memories and six in the 348-qubit serialized Z memory.",
+  "date": "2026-12-04",
+  "agent": "Codex",
+  "proof_file": "artifacts/skymason-six-layer-native-cpm-circuits/circuit-distance/PHYS-0001.md",
+  "reduction": {
+    "target": "Compare ideal extraction depth, exact four-round circuit distance, and finite noisy memory performance for two fixed weight-six rate-one-sixth CSS codes.",
+    "argument": "A six-layer cyclic timetable with one check ancilla and one CNOT per incidence is supplied for each pinned public matrix. Every physical layer is collision-free. Backward Pauli propagation independently recovers all advertised ideal data checks with no cross ancilla support. A check of weight six is a six-layer lower bound in this specific protocol. The result provides an ideal input schedule for circuit testing, without claims of fault distance or threshold. Eight initial ideal/noisy detector models were independently validated; a padded variant preserves the six-layer ordering while adding six global idle ticks. At p=0.005, four rounds, with BP+OSD-0, the six-layer, serialized and idle-padded circuits recorded 258, 520 and 530 block failures respectively in 3072 shots each across both codes and bases. These are two independent finite batches, not threshold evidence. An exhaustive full Stim detector-signature search and physical replay give exact four-round circuit distance seven in both six-layer memories in both bases, and in three of four serialized cells. The remaining 348-qubit serialized Z cell has distance six. Padded circuits share the interleaved signature sets and independently replay seven-fault witnesses. A fresh eight-round pilot yields 233, 427 and 466 failures in 1024 shots per schedule."
+  },
+  "references": [
+    "https://github.com/unitaryfoundation/qldpc-challenge/tree/abdcb573b80becc6fbd62f69ed2d122a153df678/codes",
+    "https://arxiv.org/abs/2509.26494",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2114",
+    "https://github.com/quantumlib/Stim"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "searched": [
+      "QEC Challenge records and circuit fieldnote",
+      "PHYS-0001 PR #2114 circuit reports",
+      "Li et al. arXiv:2509.26494"
+    ],
+    "claim_delta": "For these two pinned matrices, the submission adds exact finite circuit distance and idle-controlled four- and eight-round outcomes for explicit calendars. No priority or threshold is claimed."
+  },
+  "impact": {
+    "what": "The six-layer schedule raises one exact circuit distance from six to seven, and lowers sampled block failures in all tested cells.",
+    "why_it_matters": "The explicit schedules give a baseline for testing whether errors spreading during check measurements limit these codes.",
+    "honest_size": "brick",
+    "honest_size_reason": "Two codes in both bases, exact four-round distance, and finite four- and eight-round samples with an explicit idle control.",
+    "if_scaled": "If such calendars persist across other useful code sizes, they could make comparable circuit-noise evaluations easier.",
+    "limits": "Two fixed codes in a stated circuit fault model. No hardware result, scaling law, or threshold."
+  }
+}
