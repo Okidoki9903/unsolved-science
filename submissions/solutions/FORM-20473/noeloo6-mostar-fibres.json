@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20473",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an independent Python checker"
+  ],
+  "summary": "Give an effective semilinear description of every leafless realization at a specified rank and Mostar index, including an infinitude test and eventual quasipolynomial unlabelled counts by order. At rank four realize every value except the universal exception 1 and the two undetermined values 3,5. Determine the full diameter-at-most-two spectrum by order.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-mostar-fibres/README.md",
+  "proof_file": "artifacts/noeloo6-mostar-fibres/MostarFibre.lean",
+  "reduction": {
+    "target": "Finitely many explicit Presburger formulas on suppressed multigraphs and a bounded leaf census",
+    "argument": "Suppress maximal degree-two paths. At fixed rank there are finitely many cores. On each target segment distances are two-sided tents; strict comparison gives at most two intervals on each piece. Encoding the positive unit edges by a bounded ordered list yields the exact fibre. Check all 21 small witnesses directly and use the published parity tails."
+  },
+  "references": [
+    "https://doi.org/10.3390/sym17020291",
+    "https://arxiv.org/abs/2312.13083",
+    "https://github.com/Okidoki9903/unsolved-science/pull/941",
+    "https://arxiv.org/abs/cs/0211022",
+    "https://arxiv.org/abs/1211.0020",
+    "https://users.cecs.anu.edu.au/~bdm/data/graphs.html",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-20473/mostar-fibres",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46636105263"
+  ]
+}
