@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10065",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10065 by writing the Flint Hills series as the 0-indexed sum of 1/((n+1)^3 sin^2(n+1)) and stating its convergence in Lean 4.36.0, matching formal-conjectures Wikipedia/FlintCooksonHills.lean. The attached file proves sin(n+1) ≠ 0 for every n, so the intended terms are well-defined; it does not prove convergence. The doc comment records that the catalog still lists the problem as open while formal-conjectures PR #7757 marks the same statement research-solved (theorem body still sorry) via Alekseyev, Meiburg, and the OpenAI 2026 result μ(π)=2.",
+  "date": "2026-12-02",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-flint-hills-statement/FlintHills.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement is only the title \"Convergence of the Flint Hills series\". It never writes the series, so a contributor could formalize a different sum (for example 1/(n^2 sin n), a 1-indexed versus 0-indexed shift, or the sibling Cookson Hills series with cos in place of sin). A second issue is status: as of 2026-12-02 the catalog still lists MATH-10065 as open, but google-deepmind/formal-conjectures PR #7757 (merged 2026-11-28) marks flint_hills_series_converges as research solved, citing Alekseyev (arXiv:1104.5100) and Meiburg (arXiv:2208.13356) on the link to the irrationality measure of π together with the OpenAI 24 Sep 2026 preprint that μ(π)=2. The formal-conjectures theorem body remains sorry; they point at an external Lean proof rather than importing it. Leaving the catalog as a title-only open card hides both the precise series and this status split.",
+    "proposed_fix": "Define the Flint Hills series as Summable (fun n : ℕ => 1 / (((n+1 : ℝ)^3) * Real.sin (n+1)^2)), i.e. the classical sum from n=1 to ∞ of 1/(n^3 sin^2 n), matching formal-conjectures Wikipedia/FlintCooksonHills.lean. Record on the card that formal-conjectures now treats the statement as research-solved via μ(π)=2, while the catalog and this submission do not themselves prove convergence. The attached Lean 4.36.0 / Mathlib v4.36.0 file records this statement and proves sin (n+1) ≠ 0 for every n : ℕ (because π is irrational), so the intended terms have a nonzero denominator. It does not prove FlintHillsSeriesConverges. The sibling Cookson Hills series remains marked open in formal-conjectures."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Flint_Hills_series",
+    "https://mathworld.wolfram.com/FlintHillsSeries.html",
+    "https://arxiv.org/abs/1104.5100",
+    "https://arxiv.org/abs/2208.13356",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/FlintCooksonHills.lean",
+    "https://github.com/google-deepmind/formal-conjectures/pull/7757"
+  ]
+}
