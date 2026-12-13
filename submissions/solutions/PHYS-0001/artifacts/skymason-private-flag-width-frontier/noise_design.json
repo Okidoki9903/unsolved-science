@@ -1,0 +1,8 @@
+{
+  "period": 6, "rounds": 4, "bases": ["X","Z"], "lags": [6,8,10],
+  "probabilities": [0.001,0.002,0.008], "shots_per_bank": [32,24,5], "bank_starts": [41000000,47000000],
+  "seed_rule": "start + 1000*lag + 100*int(basis=='Z') + probability_index",
+  "decoder": "physical projected detector model on original mixed circuit plus all k logical outputs, 15-iteration min-sum BP (scale 0.75), order-zero localized statistics decoding; check every solution against the entire supplied syndrome",
+  "primary_comparisons": "Short lag 6 versus long lag 10, independently sampled arms, two-sided Fisher with Holm across both bases and three noise levels. Lag 8 is descriptive.",
+  "endpoint": "At least one incorrect encoded bit in the full block. No postselection, fixed prespecified shot counts."
+}

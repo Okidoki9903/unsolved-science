@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "title": "Exact time and qubit requirements for recycled two-flag CSS memories",
+  "entrypoint": {
+    "script": "replay.py",
+    "command": "python3 replay.py --workers 2"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "requirements": "requirements.txt",
+    "hardware": "CPU, several GiB of RAM for parallel decoding. The additional static distance replay uses a C++20 compiler."
+  },
+  "random_seed": 41000000,
+  "deterministic_notes": "The stored mode verifies the file hashes, independent exact integer certificates, native transfer and finite sample statistics. The optional fresh noise replay uses two fixed seed banks per cell, all logical axes, and specified batch sizes. Stim streams can depend on the platform and version. None of the width and initiation interval bounds depend on sample results.",
+  "datasets": [
+    {
+      "name": "Public native period-ten parity checks for the five-block family",
+      "url": "https://raw.githubusercontent.com/SkyMason/unsolved-science/06269ed3a856f11a3179771b86b4fc417fbd3f5e/submissions/solutions/PHYS-0001/artifacts/skymason-five-block-cayley-distance-ten/solution.json.gz",
+      "version": "06269ed3a856f11a3179771b86b4fc417fbd3f5e",
+      "sha256": "264ca9f7829fd626ea1019dba48f3b4a83f6ddc8557dff5bdce1e6db14487af5",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "CHANNEL.md",
+      "sha256": "c2b6fb8e300c4dcf8552201e2c81608933d1576039616307040c2976708f2cc4"
+    },
+    {
+      "path": "INSTRUMENT.md",
+      "sha256": "465759c230131ac6b8ae47ceda931b2e0b576fb94276738adc0fd5eac49359c2"
+    },
+    {
+      "path": "PIPELINE.md",
+      "sha256": "76237ee3898f31f49a6c443929bdc4102f9fb770efa697126894e48b6843848d"
+    },
+    {
+      "path": "STUDY.md",
+      "sha256": "7692523d5c95daef3580ef93e67bc10ce934cb460fc5e5c426ec9243acde5cf7"
+    },
+    {
+      "path": "WIDTH.md",
+      "sha256": "70b5495aa5103c94d4866c38acfb1bd64e8e797199704305d45879fbc798675e"
+    },
+    {
+      "path": "block_readout.py",
+      "sha256": "926d570bd0cc427b661ac34d8430531c1effda0919e674ee2b66160008fbf2c3"
+    },
+    {
+      "path": "calendar_family.json",
+      "sha256": "46f4b132007f91cf406117ac06b83358dd181a5bd41f7618de5a1a0b4db170b3"
+    },
+    {
+      "path": "channel_check.py",
+      "sha256": "e3eb37519984eb62b73ba0ff5aad5a917610448161837a6ca58110a5f07e9333"
+    },
+    {
+      "path": "channel_receipt.json",
+      "sha256": "24f887ab5a645a7c408858553628ae32593e9f9bee62c2115ecb1704ffb9b296"
+    },
+    {
+      "path": "family.py",
+      "sha256": "255ac6fe042d35a3ac57c185a151a9653274227380e2d4cb25f9c821a0627fdd"
+    },
+    {
+      "path": "noise_design.json",
+      "sha256": "d7c1047f857b4cfd55f38c39d187a5c3a2b9063af5b0218aa8d7e6fb0d63361a"
+    },
+    {
+      "path": "noise_results.json",
+      "sha256": "bd64eadb3b9def67fb1356233a070e2de3fef235d7cbe31af06be8228bea19af"
+    },
+    {
+      "path": "p19.json",
+      "sha256": "6578bbf118cf93e14aeefe53c9250527dce3fc5b9794274e9024da13697fae1b"
+    },
+    {
+      "path": "p20.json",
+      "sha256": "60f9717bef7131e0bdd072fabeb0e420c15255803d6e653e0604a1812f93c7ab"
+    },
+    {
+      "path": "pipeline_flow.json",
+      "sha256": "cd9ea4a6cd265f59a2c840655c33657d2ec3d70883b29df6946c4caba123c8bc"
+    },
+    {
+      "path": "pipeline_flow.py",
+      "sha256": "5a7a656e1a0de36d53723851a37241a34f6b6ea65730e1590830315a45c00610"
+    },
+    {
+      "path": "pipeline_physical.json",
+      "sha256": "3e1748e8558247213160acaa2ea9f2953c536508987a42938437840cd5ef3352"
+    },
+    {
+      "path": "pipeline_receipt.json",
+      "sha256": "b3d1eafa5cde2ca600f571c960b367843ddb15bd300bea81e1e6fa36ff45778f"
+    },
+    {
+      "path": "pipeline_stim.py",
+      "sha256": "fe24a58f9247770cb82a5462e70888f8a1fd85dc36ae47e1ca3131c8eee2a6b7"
+    },
+    {
+      "path": "recycled_controls.json",
+      "sha256": "f3f9c97ba8b73cca1c87007d9b8635fc723b22351eb1b1709260ada39c2c925f"
+    },
+    {
+      "path": "recycled_stim.py",
+      "sha256": "5dc0429d9d3792a56f6e1f99a4ab456a8526bfcd6bd2b0f87f93f52d29714dd0"
+    },
+    {
+      "path": "replay.py",
+      "sha256": "c82c999319cf1c5647040e1d347cd9c5151c5fed9acfd393c23b6a51712d6c14"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "7b0518d2cd3a0b9a47d716f085afb9441a496709dedd3263c01d18b9a7f39fb2"
+    },
+    {
+      "path": "retimed_transfer.json",
+      "sha256": "7f6661cc34d3686f6d33daa55962c72c7f5314f32bd5249da3962234026f4bc5"
+    },
+    {
+      "path": "retimed_transfer.py",
+      "sha256": "c020e37e6649234bdbbe55dcaddb56d4b9bbad3bd3d7d4a2479a038923f315ac"
+    },
+    {
+      "path": "solution.json.gz",
+      "sha256": "a7803f7a50be8268710936a15d7af717ba5460355f59dd10b26619da8301b0e1"
+    },
+    {
+      "path": "static_native.json",
+      "sha256": "90a541fae0113e7f98848d1afb89929e3cced5db934673f3dae1a29ebe9c2e66"
+    },
+    {
+      "path": "validate_recycled.py",
+      "sha256": "3359403a3328286f9aebfb572108c817e53077b3cba999ec81ad83edb76aff69"
+    },
+    {
+      "path": "verify_matched_sizes.py",
+      "sha256": "31ec4d065a7ab9d318c2fc5e752ace09a010e92780346c25841e3cc093ebc8d9"
+    },
+    {
+      "path": "verify_pipeline.py",
+      "sha256": "a018305fc29a17ccd61f2d303b6ea592844b635aa55df83501de4405b51e19d4"
+    },
+    {
+      "path": "width_certificates.json",
+      "sha256": "25cda2b4abde22c6eb0e227830621e35b45a2607a67c14d70242a4a2b621b679"
+    },
+    {
+      "path": "width_certificates.py",
+      "sha256": "4f0c9f5a43bb00ee6ede8f172a147dab840cc63a22ca90b2a0d7b90fd52e9a78"
+    },
+    {
+      "path": "width_noise.py",
+      "sha256": "c3ab6c677368946c439fb158a17b754d2bff35970d0c53642d81fc821089dd09"
+    },
+    {
+      "path": "width_observations.json",
+      "sha256": "98458ba8cd06b3e7efbc42a0dc86cb933be7826426e15b7c6ba602f66d4d2f0b"
+    },
+    {
+      "path": "width_stats.py",
+      "sha256": "a74d76a49492bd8f61bf3cee417b69d5230c13c957d54c8b947ab78278a5f3e6"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Minimum total physical wires at n=2750 with CNOT clock budget 16",
+      "value": 8250,
+      "output_file": "retimed_transfer.json"
+    },
+    {
+      "metric": "Minimum total physical wires at n=2750 with CNOT clock budget 18",
+      "value": 7150,
+      "output_file": "retimed_transfer.json"
+    },
+    {
+      "metric": "Minimum total physical wires at n=2750 with CNOT clock budget 20",
+      "value": 6050,
+      "output_file": "retimed_transfer.json"
+    },
+    {
+      "metric": "Minimum initiation interval with six ancillary banks and span at most 20, in physical clocks",
+      "value": 20,
+      "output_file": "pipeline_receipt.json"
+    },
+    {
+      "metric": "Attained minimum uniform integer initiation interval with six ancillary banks and span 21",
+      "value": 19,
+      "output_file": "pipeline_receipt.json"
+    },
+    {
+      "metric": "Physical extraction clocks for four complete period-19 rounds",
+      "value": 80,
+      "output_file": "pipeline_physical.json"
+    },
+    {
+      "metric": "Total physical shots in the independent three-lag, two-basis finite comparison",
+      "value": 732,
+      "output_file": "noise_results.json"
+    }
+  ]
+}
