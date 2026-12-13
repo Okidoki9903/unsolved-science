@@ -1,0 +1,5 @@
+# Keep exact source and data hashes stable across native checkouts.
+* text eol=lf
+kernel/kernel_vectors.json -text !eol whitespace=cr-at-eol
+audit/*.json -text !eol whitespace=cr-at-eol
+audit/*.jsonl -text !eol whitespace=cr-at-eol
