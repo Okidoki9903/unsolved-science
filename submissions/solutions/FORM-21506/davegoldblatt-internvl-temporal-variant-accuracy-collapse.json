@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21506",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "The temporal variant InternVL4Drive-T scored 0.4600 against 0.6002 for the best single model InternVL4Drive-v2 on DriveLM-nuScenes; the authors cite data format errors and leave it for further exploration.",
+  "spec_issue": {
+    "loophole": "The catalog treats a competition technical report as an open frontier. Its results are the leaderboard numbers of Table 2 (Section 4); the only item the authors mark as unresolved is the temporal model InternVL4Drive-T, which they say requires further exploration.",
+    "proposed_fix": "Scope the card to the one item the authors leave unresolved in Section 4: the temporal version InternVL4Drive-T 'had errors due to data format issues and achieved a lower score, which requires further exploration'. A resolution evaluates a temporal-input variant of the fine-tuned InternVL-1.5 model, free of those data format errors, with the metrics of Table 2 and compares it with the reported rows: InternVL4Drive-T (Accuracy 0.2080, Final Score 0.4600), InternVL4Drive-v2 (Accuracy 0.7339, Final Score 0.6002) and InternVL4Drive-v1 (Accuracy 0.7718, Final Score 0.5862, trained on about 10% of the training set). The authors state no target; 0.6002 is the reference value of their best single model, not a threshold they set. InternVL4Drive-T exceeds v1 on the ChatGPT metric (61.1232 against 59.9800) yet has Final Score 0.4600 against 0.5862, with Accuracy 0.2080 and lower values in every other column of Table 2, so a claim based on one component metric is rejected. Reproducing 0.6002 with InternVL4Drive-v2 is a replication, not an answer to the temporal question."
+  },
+  "artifact_file": "artifacts/davegoldblatt-internvl-temporal-variant-accuracy-collapse/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.2412.07247",
+    "https://arxiv.org/pdf/2412.07247"
+  ]
+}
