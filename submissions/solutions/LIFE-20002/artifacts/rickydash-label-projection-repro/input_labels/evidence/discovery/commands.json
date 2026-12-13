@@ -1,0 +1,156 @@
+[
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/continuation_setup/viash",
+      "build",
+      "src/data_processors/process_dataset/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/executables/process_dataset"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/task_continue_20261203",
+    "exit_code": 0,
+    "log": "logs/build_process_dataset.log",
+    "max_rss_kib": 171076,
+    "name": "build_process_dataset",
+    "wall_seconds": 1.4837709600000153
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/continuation_setup/viash",
+      "build",
+      "src/methods/knn/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/executables/knn"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/task_continue_20261203",
+    "exit_code": 0,
+    "log": "logs/build_knn.log",
+    "max_rss_kib": 171996,
+    "name": "build_knn",
+    "wall_seconds": 1.2359571079999796
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/continuation_setup/viash",
+      "build",
+      "src/control_methods/majority_vote/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/executables/majority_vote"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/task_continue_20261203",
+    "exit_code": 0,
+    "log": "logs/build_majority_vote.log",
+    "max_rss_kib": 171836,
+    "name": "build_majority_vote",
+    "wall_seconds": 1.268769792999933
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/continuation_setup/viash",
+      "build",
+      "src/control_methods/random_labels/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/executables/random_labels"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/task_continue_20261203",
+    "exit_code": 0,
+    "log": "logs/build_random_labels.log",
+    "max_rss_kib": 171340,
+    "name": "build_random_labels",
+    "wall_seconds": 1.196853884999996
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/executables/process_dataset/process_dataset",
+      "--input",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/source.h5ad",
+      "--seed",
+      "1",
+      "--num_test_batches",
+      "1",
+      "--output_train",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/train.h5ad",
+      "--output_test",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/test.h5ad",
+      "--output_solution",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/solution.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/task_continue_20261203",
+    "exit_code": 0,
+    "log": "logs/process_missing_labels.log",
+    "max_rss_kib": 132668,
+    "name": "process_missing_labels",
+    "wall_seconds": 0.6301765649999425
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/executables/knn/knn",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/test.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/knn.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/task_continue_20261203",
+    "exit_code": 0,
+    "log": "logs/knn.log",
+    "max_rss_kib": 173596,
+    "name": "knn",
+    "wall_seconds": 0.9986287540000376
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/executables/majority_vote/majority_vote",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/majority_vote.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/task_continue_20261203",
+    "exit_code": 0,
+    "log": "logs/majority_vote.log",
+    "max_rss_kib": 132668,
+    "name": "majority_vote",
+    "wall_seconds": 0.48018194099995526
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/executables/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/label-discovery-native-20261203/random_labels.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/task_continue_20261203",
+    "exit_code": 0,
+    "log": "logs/random_labels.log",
+    "max_rss_kib": 132668,
+    "name": "random_labels",
+    "wall_seconds": 0.511405480999997
+  }
+]

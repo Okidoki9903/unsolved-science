@@ -1,0 +1,242 @@
+[
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/viash",
+      "build",
+      "src/data_processors/process_dataset/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/executables/original/processor"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run1/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_original_processor.log",
+    "max_rss_kib": 171544,
+    "name": "build_original_processor",
+    "wall_seconds": 2.1219955279993883
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/viash",
+      "build",
+      "src/methods/logistic_regression/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/executables/original/logistic_regression"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run1/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_original_logistic_regression.log",
+    "max_rss_kib": 162316,
+    "name": "build_original_logistic_regression",
+    "wall_seconds": 1.9524377019988606
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/viash",
+      "build",
+      "src/methods/knn/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/executables/original/knn"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run1/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_original_knn.log",
+    "max_rss_kib": 169172,
+    "name": "build_original_knn",
+    "wall_seconds": 1.6368110980001802
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/viash",
+      "build",
+      "src/metrics/accuracy/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/executables/original/accuracy"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run1/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_original_accuracy.log",
+    "max_rss_kib": 168668,
+    "name": "build_original_accuracy",
+    "wall_seconds": 1.637667261000388
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/viash",
+      "build",
+      "src/metrics/f1/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/executables/original/f1"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run1/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_original_f1.log",
+    "max_rss_kib": 169536,
+    "name": "build_original_f1",
+    "wall_seconds": 1.6322783010000421
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/viash",
+      "build",
+      "src/metrics/accuracy/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/executables/candidate/accuracy"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run1/candidate",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_candidate_accuracy.log",
+    "max_rss_kib": 166964,
+    "name": "build_candidate_accuracy",
+    "wall_seconds": 1.4843494769993413
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/viash",
+      "build",
+      "src/metrics/f1/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/executables/candidate/f1"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run1/candidate",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_candidate_f1.log",
+    "max_rss_kib": 172344,
+    "name": "build_candidate_f1",
+    "wall_seconds": 1.7318562540003768
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/executables/original/processor/process_dataset",
+      "--input",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/dataset.h5ad",
+      "--seed",
+      "123",
+      "--num_test_batches",
+      "1",
+      "--obs_batch",
+      "batch",
+      "--obs_label",
+      "cell_type",
+      "--output_train",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/split/train.h5ad",
+      "--output_test",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/split/test.h5ad",
+      "--output_solution",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/split/solution.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/process_seed_123.log",
+    "max_rss_kib": 124944,
+    "name": "process_seed_123",
+    "wall_seconds": 0.9758355989997654
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/executables/original/logistic_regression/logistic_regression",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/split/test.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/results/logistic_regression_prediction.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_logistic_regression.log",
+    "max_rss_kib": 164764,
+    "name": "predict_logistic_regression",
+    "wall_seconds": 1.3958932920013467
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/executables/original/knn/knn",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/split/test.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/results/knn_prediction.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_metric_pairs",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_knn.log",
+    "max_rss_kib": 167068,
+    "name": "predict_knn",
+    "wall_seconds": 1.267926209999132
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/viash",
+      "test",
+      "src/metrics/accuracy/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run1/original-test-config",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log": "logs/original_accuracy_regression_expected_failure.log",
+    "max_rss_kib": 171268,
+    "name": "original_accuracy_regression_expected_failure",
+    "wall_seconds": 7.94759773899932
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-pairs-run1/viash",
+      "test",
+      "src/metrics/accuracy/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/metric-pairs-run1/candidate",
+    "exit_code": 1,
+    "expected_exit_code": 0,
+    "log": "logs/candidate_accuracy_tests.log",
+    "max_rss_kib": 168464,
+    "name": "candidate_accuracy_tests",
+    "wall_seconds": 25.576198339000257
+  }
+]

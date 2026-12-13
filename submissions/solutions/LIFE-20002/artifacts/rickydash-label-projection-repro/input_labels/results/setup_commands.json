@@ -1,0 +1,181 @@
+[
+  {
+    "argv": [
+      "git",
+      "clone",
+      "--no-checkout",
+      "https://github.com/openproblems-bio/core.git",
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/core"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_clone_core.log",
+    "max_rss_kib": 109892,
+    "name": "setup_clone_core",
+    "wall_seconds": 6.394965895000041
+  },
+  {
+    "argv": [
+      "git",
+      "checkout",
+      "--detach",
+      "1a25802f0a764a3edc7ec17947ac24c6d5c2a12d"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/core",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_checkout_core.log",
+    "max_rss_kib": 110020,
+    "name": "setup_checkout_core",
+    "wall_seconds": 0.014619949000007182
+  },
+  {
+    "argv": [
+      "git",
+      "clone",
+      "--no-checkout",
+      "https://github.com/openproblems-bio/task_label_projection.git",
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/original"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_clone_original.log",
+    "max_rss_kib": 110020,
+    "name": "setup_clone_original",
+    "wall_seconds": 5.853740396000148
+  },
+  {
+    "argv": [
+      "git",
+      "checkout",
+      "--detach",
+      "f37b6048a071ee81280b05e4b5c582903fa6287b"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_checkout_original.log",
+    "max_rss_kib": 110020,
+    "name": "setup_checkout_original",
+    "wall_seconds": 0.010510533000115174
+  },
+  {
+    "argv": [
+      "git",
+      "submodule",
+      "update",
+      "--init",
+      "--recursive"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_submodule_original.log",
+    "max_rss_kib": 110020,
+    "name": "setup_submodule_original",
+    "wall_seconds": 4.9655517430001055
+  },
+  {
+    "argv": [
+      "git",
+      "clone",
+      "--no-checkout",
+      "https://github.com/openproblems-bio/task_label_projection.git",
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/candidate"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_clone_candidate.log",
+    "max_rss_kib": 110020,
+    "name": "setup_clone_candidate",
+    "wall_seconds": 5.8316422919999695
+  },
+  {
+    "argv": [
+      "git",
+      "checkout",
+      "--detach",
+      "f37b6048a071ee81280b05e4b5c582903fa6287b"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/candidate",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_checkout_candidate.log",
+    "max_rss_kib": 110020,
+    "name": "setup_checkout_candidate",
+    "wall_seconds": 0.0077798190000066825
+  },
+  {
+    "argv": [
+      "git",
+      "submodule",
+      "update",
+      "--init",
+      "--recursive"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/candidate",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_submodule_candidate.log",
+    "max_rss_kib": 110020,
+    "name": "setup_submodule_candidate",
+    "wall_seconds": 6.447756219999974
+  },
+  {
+    "argv": [
+      "git",
+      "apply",
+      "/workspace/scratch/04ec67b05786/catalog_continue_20261203/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/input_labels/upstream.patch"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/candidate",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_patch_candidate.log",
+    "max_rss_kib": 110020,
+    "name": "setup_patch_candidate",
+    "wall_seconds": 0.001809395999998742
+  },
+  {
+    "argv": [
+      "curl",
+      "-fL",
+      "--retry",
+      "2",
+      "--max-time",
+      "120",
+      "-o",
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/viash",
+      "https://github.com/viash-io/viash/releases/download/0.9.7/viash"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_download_viash.log",
+    "max_rss_kib": 110020,
+    "name": "setup_download_viash",
+    "wall_seconds": 10.692216229999985
+  },
+  {
+    "argv": [
+      "curl",
+      "-fL",
+      "--retry",
+      "2",
+      "--max-time",
+      "120",
+      "-o",
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/dataset.h5ad",
+      "https://openproblems-data.s3.amazonaws.com/resources_test/common/cxg_immune_cell_atlas/dataset.h5ad"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/setup_download_dataset.log",
+    "max_rss_kib": 134084,
+    "name": "setup_download_dataset",
+    "wall_seconds": 7.3489536600000065
+  }
+]

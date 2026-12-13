@@ -1,0 +1,10 @@
+{
+  "stage": "development attempt; incomplete, no official scores computed",
+  "work_directory": "/workspace/scratch/04ec67b05786/batch-primary",
+  "commands_completed": 26,
+  "all_recorded_statuses_expected": true,
+  "reason": "The audit compared batch series with check_categorical=False but still required identical dtype. Plain string inputs may be converted back to categorical by output AnnData writing; values and group memberships should be compared independent of that storage dtype. AssertionError: Attributes of Series are different; left CategoricalDtype(categories=[A31,A35]), right object.",
+  "correction": "Add check_dtype=False to the batch value equality assertion; retain exact values, index, partition, matrix and metadata checks.",
+  "candidate_correction": "Remove inaccurate claim equating pandas lexical category sorting with AnnData natural sorting; clarify lexical order and test numeric-suffix strings. No algorithm change.",
+  "next": "Run two new complete campaigns on final sources in fresh directories. Do not count this attempt as completed reproduction."
+}

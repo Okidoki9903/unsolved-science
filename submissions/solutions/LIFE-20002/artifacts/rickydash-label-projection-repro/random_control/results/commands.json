@@ -1,0 +1,2608 @@
+[
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/viash",
+      "build",
+      "src/data_processors/process_dataset/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/processor"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_original_processor.log",
+    "max_rss_kib": 170064,
+    "name": "build_original_processor",
+    "wall_seconds": 2.1721557720011333
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/viash",
+      "build",
+      "src/methods/logistic_regression/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/logistic_regression"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_original_logistic_regression.log",
+    "max_rss_kib": 172052,
+    "name": "build_original_logistic_regression",
+    "wall_seconds": 1.4684283660026267
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/viash",
+      "build",
+      "src/methods/knn/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/knn"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_original_knn.log",
+    "max_rss_kib": 170404,
+    "name": "build_original_knn",
+    "wall_seconds": 1.6302390860000742
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/viash",
+      "build",
+      "src/metrics/accuracy/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_original_accuracy.log",
+    "max_rss_kib": 170160,
+    "name": "build_original_accuracy",
+    "wall_seconds": 1.5650519429982523
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/viash",
+      "build",
+      "src/metrics/f1/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_original_f1.log",
+    "max_rss_kib": 171688,
+    "name": "build_original_f1",
+    "wall_seconds": 1.5864602450019447
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/viash",
+      "build",
+      "src/control_methods/random_labels/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/random_labels"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_original_random_labels.log",
+    "max_rss_kib": 171540,
+    "name": "build_original_random_labels",
+    "wall_seconds": 1.494500305998372
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/viash",
+      "build",
+      "src/control_methods/majority_vote/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/majority_vote"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_original_majority_vote.log",
+    "max_rss_kib": 171080,
+    "name": "build_original_majority_vote",
+    "wall_seconds": 1.7079987559991423
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/viash",
+      "build",
+      "src/control_methods/true_labels/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/true_labels"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_original_true_labels.log",
+    "max_rss_kib": 170248,
+    "name": "build_original_true_labels",
+    "wall_seconds": 1.4484362359980878
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/viash",
+      "build",
+      "src/control_methods/random_labels/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/candidate",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/build_candidate_random_labels.log",
+    "max_rss_kib": 170996,
+    "name": "build_candidate_random_labels",
+    "wall_seconds": 1.4818571119976696
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/processor/process_dataset",
+      "--input",
+      "/workspace/scratch/04ec67b05786/random-control-run1/dataset.h5ad",
+      "--seed",
+      "123",
+      "--num_test_batches",
+      "1",
+      "--obs_batch",
+      "batch",
+      "--obs_label",
+      "cell_type",
+      "--output_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--output_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--output_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/process_seed_123.log",
+    "max_rss_kib": 127828,
+    "name": "process_seed_123",
+    "wall_seconds": 1.0837694910005666
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/logistic_regression/logistic_regression",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/logistic_regression_prediction.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_logistic_regression.log",
+    "max_rss_kib": 167144,
+    "name": "predict_logistic_regression",
+    "wall_seconds": 1.5899837559991283
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/knn/knn",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/knn_prediction.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_knn.log",
+    "max_rss_kib": 169804,
+    "name": "predict_knn",
+    "wall_seconds": 1.3904426250010147
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/majority_vote/majority_vote",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/majority_vote_prediction.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_majority_vote.log",
+    "max_rss_kib": 127828,
+    "name": "predict_majority_vote",
+    "wall_seconds": 0.6457470599998487
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/true_labels/true_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/true_labels_prediction.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_true_labels.log",
+    "max_rss_kib": 127828,
+    "name": "predict_true_labels",
+    "wall_seconds": 0.7662739340012195
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_00_prediction.h5ad",
+      "--seed",
+      "0"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_00.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_00",
+    "wall_seconds": 0.7280115670000669
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_01_prediction.h5ad",
+      "--seed",
+      "1"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_01.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_01",
+    "wall_seconds": 0.6832879270004923
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_02_prediction.h5ad",
+      "--seed",
+      "2"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_02.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_02",
+    "wall_seconds": 0.6669804570010456
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_03_prediction.h5ad",
+      "--seed",
+      "3"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_03.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_03",
+    "wall_seconds": 0.7378967529984948
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_04_prediction.h5ad",
+      "--seed",
+      "4"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_04.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_04",
+    "wall_seconds": 0.7315193180002098
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_05_prediction.h5ad",
+      "--seed",
+      "5"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_05.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_05",
+    "wall_seconds": 0.7142591419978999
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_06_prediction.h5ad",
+      "--seed",
+      "6"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_06.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_06",
+    "wall_seconds": 0.7735743900011585
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_07_prediction.h5ad",
+      "--seed",
+      "7"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_07.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_07",
+    "wall_seconds": 0.7048924250011623
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_08_prediction.h5ad",
+      "--seed",
+      "8"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_08.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_08",
+    "wall_seconds": 0.7809919479987002
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_09_prediction.h5ad",
+      "--seed",
+      "9"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_09.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_09",
+    "wall_seconds": 0.6427581540010578
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_10_prediction.h5ad",
+      "--seed",
+      "10"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_10.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_10",
+    "wall_seconds": 0.6470743259997107
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_11_prediction.h5ad",
+      "--seed",
+      "11"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_11.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_11",
+    "wall_seconds": 0.818397589999222
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_12_prediction.h5ad",
+      "--seed",
+      "12"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_12.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_12",
+    "wall_seconds": 0.673173447001318
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_13_prediction.h5ad",
+      "--seed",
+      "13"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_13.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_13",
+    "wall_seconds": 0.667537875000562
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_14_prediction.h5ad",
+      "--seed",
+      "14"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_14.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_14",
+    "wall_seconds": 0.6900550729988026
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_15_prediction.h5ad",
+      "--seed",
+      "15"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_15.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_15",
+    "wall_seconds": 0.7587676490002195
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_16_prediction.h5ad",
+      "--seed",
+      "16"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_16.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_16",
+    "wall_seconds": 0.6420963370001118
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_17_prediction.h5ad",
+      "--seed",
+      "17"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_17.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_17",
+    "wall_seconds": 0.7282809749995067
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_18_prediction.h5ad",
+      "--seed",
+      "18"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_18.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_18",
+    "wall_seconds": 0.67916708499979
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_19_prediction.h5ad",
+      "--seed",
+      "19"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_19.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_19",
+    "wall_seconds": 0.7203611879995151
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_20_prediction.h5ad",
+      "--seed",
+      "20"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_20.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_20",
+    "wall_seconds": 0.7769507449993398
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_21_prediction.h5ad",
+      "--seed",
+      "21"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_21.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_21",
+    "wall_seconds": 0.6612358880011016
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_22_prediction.h5ad",
+      "--seed",
+      "22"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_22.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_22",
+    "wall_seconds": 0.7698285000005853
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_23_prediction.h5ad",
+      "--seed",
+      "23"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_23.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_23",
+    "wall_seconds": 0.7105061129987007
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_24_prediction.h5ad",
+      "--seed",
+      "24"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_24.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_24",
+    "wall_seconds": 0.6869067080006062
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_25_prediction.h5ad",
+      "--seed",
+      "25"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_25.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_25",
+    "wall_seconds": 0.7239591850011493
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_26_prediction.h5ad",
+      "--seed",
+      "26"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_26.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_26",
+    "wall_seconds": 0.7659147220001614
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_27_prediction.h5ad",
+      "--seed",
+      "27"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_27.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_27",
+    "wall_seconds": 0.709206916999392
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_28_prediction.h5ad",
+      "--seed",
+      "28"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_28.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_28",
+    "wall_seconds": 0.7814434319989232
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_29_prediction.h5ad",
+      "--seed",
+      "29"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_29.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_29",
+    "wall_seconds": 0.7175443819978682
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_30_prediction.h5ad",
+      "--seed",
+      "30"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_30.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_30",
+    "wall_seconds": 0.6449350240000058
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_31_prediction.h5ad",
+      "--seed",
+      "31"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_seed_31.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_seed_31",
+    "wall_seconds": 0.7049254060002568
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_repeat_00_prediction.h5ad",
+      "--seed",
+      "0"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_repeat_00.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_repeat_00",
+    "wall_seconds": 0.7367386269979761
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_repeat_31_prediction.h5ad",
+      "--seed",
+      "31"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_repeat_31.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_repeat_31",
+    "wall_seconds": 0.740400213002431
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/candidate/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/solution_rotated.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_labels_rotated_truth_prediction.h5ad",
+      "--seed",
+      "0"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_random_labels_rotated_truth.log",
+    "max_rss_kib": 127828,
+    "name": "predict_random_labels_rotated_truth",
+    "wall_seconds": 0.7601231389999157
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/majority_vote/majority_vote",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/solution_rotated.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/majority_vote_rotated_truth_prediction.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_majority_vote_rotated_truth.log",
+    "max_rss_kib": 127828,
+    "name": "predict_majority_vote_rotated_truth",
+    "wall_seconds": 0.7355004710007051
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/true_labels/true_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/solution_rotated.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/true_labels_rotated_truth_prediction.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_true_labels_rotated_truth.log",
+    "max_rss_kib": 127828,
+    "name": "predict_true_labels_rotated_truth",
+    "wall_seconds": 0.7207910319993971
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-env/bin/python",
+      "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control/controlled_original.py",
+      "--source",
+      "/workspace/scratch/04ec67b05786/random-control-run1/original/src/control_methods/random_labels/script.py",
+      "--input-train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input-test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input-solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/original_controlled_00_prediction.h5ad",
+      "--seed",
+      "0"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/original_direct_reference_00.log",
+    "max_rss_kib": 127828,
+    "name": "original_direct_reference_00",
+    "wall_seconds": 0.6399894629976188
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/metric-env/bin/python",
+      "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control/controlled_original.py",
+      "--source",
+      "/workspace/scratch/04ec67b05786/random-control-run1/original/src/control_methods/random_labels/script.py",
+      "--input-train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input-test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input-solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/original_controlled_31_prediction.h5ad",
+      "--seed",
+      "31"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/original_direct_reference_31.log",
+    "max_rss_kib": 127828,
+    "name": "original_direct_reference_31",
+    "wall_seconds": 0.6359500319995277
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/viash",
+      "test",
+      "src/control_methods/random_labels/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/tests_original_random_labels.log",
+    "max_rss_kib": 171932,
+    "name": "tests_original_random_labels",
+    "wall_seconds": 12.086599860002025
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/viash",
+      "test",
+      "src/control_methods/random_labels/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/candidate",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/tests_candidate_random_labels.log",
+    "max_rss_kib": 173608,
+    "name": "tests_candidate_random_labels",
+    "wall_seconds": 14.750241997000558
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/viash",
+      "test",
+      "src/control_methods/majority_vote/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/tests_original_majority_vote.log",
+    "max_rss_kib": 169772,
+    "name": "tests_original_majority_vote",
+    "wall_seconds": 13.770790212001884
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/viash",
+      "test",
+      "src/control_methods/true_labels/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/random-control-run1/original",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/tests_original_true_labels.log",
+    "max_rss_kib": 172300,
+    "name": "tests_original_true_labels",
+    "wall_seconds": 7.20086518899916
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/random_labels/random_labels",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/test.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/original_undefined_seed_prediction.h5ad",
+      "--seed",
+      "0"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/original_undefined_seed_option.log",
+    "max_rss_kib": 127828,
+    "name": "original_undefined_seed_option",
+    "wall_seconds": 0.763474634000886
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/logistic_regression_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/logistic_regression_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_logistic_regression_accuracy.log",
+    "max_rss_kib": 151828,
+    "name": "score_logistic_regression_accuracy",
+    "wall_seconds": 1.34137680600179
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/logistic_regression_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/logistic_regression_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_logistic_regression_f1.log",
+    "max_rss_kib": 156972,
+    "name": "score_logistic_regression_f1",
+    "wall_seconds": 1.1604426550002245
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/knn_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/knn_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_knn_accuracy.log",
+    "max_rss_kib": 151180,
+    "name": "score_knn_accuracy",
+    "wall_seconds": 1.057961147002061
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/knn_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/knn_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_knn_f1.log",
+    "max_rss_kib": 157176,
+    "name": "score_knn_f1",
+    "wall_seconds": 1.272979569999734
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/majority_vote_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/majority_vote_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_majority_vote_accuracy.log",
+    "max_rss_kib": 151284,
+    "name": "score_majority_vote_accuracy",
+    "wall_seconds": 1.2230070410005283
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/majority_vote_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/majority_vote_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_majority_vote_f1.log",
+    "max_rss_kib": 156988,
+    "name": "score_majority_vote_f1",
+    "wall_seconds": 1.5212661510013277
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/true_labels_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/true_labels_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_true_labels_accuracy.log",
+    "max_rss_kib": 151256,
+    "name": "score_true_labels_accuracy",
+    "wall_seconds": 1.0662003530014772
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/true_labels_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/true_labels_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_true_labels_f1.log",
+    "max_rss_kib": 157116,
+    "name": "score_true_labels_f1",
+    "wall_seconds": 1.5333536399994045
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_00_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_00_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_00_accuracy.log",
+    "max_rss_kib": 151632,
+    "name": "score_random_seed_00_accuracy",
+    "wall_seconds": 1.2199443629979214
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_00_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_00_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_00_f1.log",
+    "max_rss_kib": 157296,
+    "name": "score_random_seed_00_f1",
+    "wall_seconds": 1.2225834769997164
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_01_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_01_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_01_accuracy.log",
+    "max_rss_kib": 151176,
+    "name": "score_random_seed_01_accuracy",
+    "wall_seconds": 1.5899677589986823
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_01_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_01_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_01_f1.log",
+    "max_rss_kib": 157148,
+    "name": "score_random_seed_01_f1",
+    "wall_seconds": 1.2194493079987296
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_02_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_02_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_02_accuracy.log",
+    "max_rss_kib": 151560,
+    "name": "score_random_seed_02_accuracy",
+    "wall_seconds": 1.1016935339976044
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_02_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_02_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_02_f1.log",
+    "max_rss_kib": 156676,
+    "name": "score_random_seed_02_f1",
+    "wall_seconds": 1.378248621000239
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_03_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_03_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_03_accuracy.log",
+    "max_rss_kib": 151364,
+    "name": "score_random_seed_03_accuracy",
+    "wall_seconds": 1.108540206001635
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_03_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_03_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_03_f1.log",
+    "max_rss_kib": 157460,
+    "name": "score_random_seed_03_f1",
+    "wall_seconds": 1.2500467710015073
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_04_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_04_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_04_accuracy.log",
+    "max_rss_kib": 151896,
+    "name": "score_random_seed_04_accuracy",
+    "wall_seconds": 1.1647272909976891
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_04_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_04_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_04_f1.log",
+    "max_rss_kib": 156968,
+    "name": "score_random_seed_04_f1",
+    "wall_seconds": 1.0653659009985859
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_05_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_05_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_05_accuracy.log",
+    "max_rss_kib": 151172,
+    "name": "score_random_seed_05_accuracy",
+    "wall_seconds": 1.0617709180005477
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_05_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_05_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_05_f1.log",
+    "max_rss_kib": 157428,
+    "name": "score_random_seed_05_f1",
+    "wall_seconds": 1.235943456998939
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_06_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_06_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_06_accuracy.log",
+    "max_rss_kib": 151696,
+    "name": "score_random_seed_06_accuracy",
+    "wall_seconds": 1.352030506997835
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_06_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_06_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_06_f1.log",
+    "max_rss_kib": 157392,
+    "name": "score_random_seed_06_f1",
+    "wall_seconds": 1.064410508999572
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_07_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_07_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_07_accuracy.log",
+    "max_rss_kib": 151512,
+    "name": "score_random_seed_07_accuracy",
+    "wall_seconds": 1.0634865679967334
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_07_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_07_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_07_f1.log",
+    "max_rss_kib": 157268,
+    "name": "score_random_seed_07_f1",
+    "wall_seconds": 1.1334617249995063
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_08_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_08_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_08_accuracy.log",
+    "max_rss_kib": 151224,
+    "name": "score_random_seed_08_accuracy",
+    "wall_seconds": 1.0869916490009928
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_08_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_08_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_08_f1.log",
+    "max_rss_kib": 156768,
+    "name": "score_random_seed_08_f1",
+    "wall_seconds": 1.1105844339981559
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_09_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_09_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_09_accuracy.log",
+    "max_rss_kib": 151408,
+    "name": "score_random_seed_09_accuracy",
+    "wall_seconds": 1.3293894410016946
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_09_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_09_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_09_f1.log",
+    "max_rss_kib": 157380,
+    "name": "score_random_seed_09_f1",
+    "wall_seconds": 1.1414495809985965
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_10_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_10_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_10_accuracy.log",
+    "max_rss_kib": 151524,
+    "name": "score_random_seed_10_accuracy",
+    "wall_seconds": 1.2324042270010978
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_10_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_10_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_10_f1.log",
+    "max_rss_kib": 157424,
+    "name": "score_random_seed_10_f1",
+    "wall_seconds": 1.1915142139987438
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_11_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_11_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_11_accuracy.log",
+    "max_rss_kib": 151272,
+    "name": "score_random_seed_11_accuracy",
+    "wall_seconds": 1.2852699979994213
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_11_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_11_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_11_f1.log",
+    "max_rss_kib": 157084,
+    "name": "score_random_seed_11_f1",
+    "wall_seconds": 1.2398841060021368
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_12_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_12_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_12_accuracy.log",
+    "max_rss_kib": 151636,
+    "name": "score_random_seed_12_accuracy",
+    "wall_seconds": 1.0913340610022715
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_12_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_12_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_12_f1.log",
+    "max_rss_kib": 157400,
+    "name": "score_random_seed_12_f1",
+    "wall_seconds": 1.2139880819995597
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_13_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_13_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_13_accuracy.log",
+    "max_rss_kib": 151096,
+    "name": "score_random_seed_13_accuracy",
+    "wall_seconds": 1.1303627109991794
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_13_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_13_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_13_f1.log",
+    "max_rss_kib": 156776,
+    "name": "score_random_seed_13_f1",
+    "wall_seconds": 1.1339705319987843
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_14_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_14_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_14_accuracy.log",
+    "max_rss_kib": 151632,
+    "name": "score_random_seed_14_accuracy",
+    "wall_seconds": 1.1011687550017086
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_14_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_14_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_14_f1.log",
+    "max_rss_kib": 156808,
+    "name": "score_random_seed_14_f1",
+    "wall_seconds": 1.0525467229999776
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_15_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_15_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_15_accuracy.log",
+    "max_rss_kib": 151324,
+    "name": "score_random_seed_15_accuracy",
+    "wall_seconds": 1.1808161320004729
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_15_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_15_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_15_f1.log",
+    "max_rss_kib": 157276,
+    "name": "score_random_seed_15_f1",
+    "wall_seconds": 1.0906379629996081
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_16_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_16_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_16_accuracy.log",
+    "max_rss_kib": 151276,
+    "name": "score_random_seed_16_accuracy",
+    "wall_seconds": 1.023002035999525
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_16_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_16_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_16_f1.log",
+    "max_rss_kib": 156956,
+    "name": "score_random_seed_16_f1",
+    "wall_seconds": 1.1680364349995216
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_17_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_17_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_17_accuracy.log",
+    "max_rss_kib": 151628,
+    "name": "score_random_seed_17_accuracy",
+    "wall_seconds": 1.0556070010024996
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_17_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_17_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_17_f1.log",
+    "max_rss_kib": 157100,
+    "name": "score_random_seed_17_f1",
+    "wall_seconds": 1.09649287999855
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_18_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_18_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_18_accuracy.log",
+    "max_rss_kib": 151320,
+    "name": "score_random_seed_18_accuracy",
+    "wall_seconds": 1.0666370990002179
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_18_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_18_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_18_f1.log",
+    "max_rss_kib": 157080,
+    "name": "score_random_seed_18_f1",
+    "wall_seconds": 1.1080732909977087
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_19_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_19_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_19_accuracy.log",
+    "max_rss_kib": 151444,
+    "name": "score_random_seed_19_accuracy",
+    "wall_seconds": 1.060479136001959
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_19_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_19_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_19_f1.log",
+    "max_rss_kib": 156784,
+    "name": "score_random_seed_19_f1",
+    "wall_seconds": 1.2212749509999412
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_20_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_20_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_20_accuracy.log",
+    "max_rss_kib": 151320,
+    "name": "score_random_seed_20_accuracy",
+    "wall_seconds": 1.2499526559986407
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_20_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_20_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_20_f1.log",
+    "max_rss_kib": 157228,
+    "name": "score_random_seed_20_f1",
+    "wall_seconds": 1.1727267919995938
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_21_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_21_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_21_accuracy.log",
+    "max_rss_kib": 151260,
+    "name": "score_random_seed_21_accuracy",
+    "wall_seconds": 1.2650826620010776
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_21_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_21_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_21_f1.log",
+    "max_rss_kib": 156892,
+    "name": "score_random_seed_21_f1",
+    "wall_seconds": 1.6222861069982173
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_22_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_22_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_22_accuracy.log",
+    "max_rss_kib": 151180,
+    "name": "score_random_seed_22_accuracy",
+    "wall_seconds": 1.506528736998007
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_22_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_22_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_22_f1.log",
+    "max_rss_kib": 157212,
+    "name": "score_random_seed_22_f1",
+    "wall_seconds": 1.36168306199761
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_23_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_23_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_23_accuracy.log",
+    "max_rss_kib": 151176,
+    "name": "score_random_seed_23_accuracy",
+    "wall_seconds": 1.057527958000719
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_23_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_23_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_23_f1.log",
+    "max_rss_kib": 157240,
+    "name": "score_random_seed_23_f1",
+    "wall_seconds": 1.2803555709979264
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_24_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_24_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_24_accuracy.log",
+    "max_rss_kib": 151728,
+    "name": "score_random_seed_24_accuracy",
+    "wall_seconds": 0.9789545590028865
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_24_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_24_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_24_f1.log",
+    "max_rss_kib": 157108,
+    "name": "score_random_seed_24_f1",
+    "wall_seconds": 1.3256943320011487
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_25_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_25_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_25_accuracy.log",
+    "max_rss_kib": 151560,
+    "name": "score_random_seed_25_accuracy",
+    "wall_seconds": 1.3432992230009404
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_25_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_25_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_25_f1.log",
+    "max_rss_kib": 157292,
+    "name": "score_random_seed_25_f1",
+    "wall_seconds": 1.2931502040009946
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_26_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_26_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_26_accuracy.log",
+    "max_rss_kib": 151316,
+    "name": "score_random_seed_26_accuracy",
+    "wall_seconds": 1.5081159559995285
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_26_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_26_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_26_f1.log",
+    "max_rss_kib": 156948,
+    "name": "score_random_seed_26_f1",
+    "wall_seconds": 1.3802625339994847
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_27_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_27_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_27_accuracy.log",
+    "max_rss_kib": 151596,
+    "name": "score_random_seed_27_accuracy",
+    "wall_seconds": 1.1344216509969556
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_27_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_27_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_27_f1.log",
+    "max_rss_kib": 157148,
+    "name": "score_random_seed_27_f1",
+    "wall_seconds": 1.4652803640019556
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_28_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_28_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_28_accuracy.log",
+    "max_rss_kib": 151244,
+    "name": "score_random_seed_28_accuracy",
+    "wall_seconds": 1.1245273790009378
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_28_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_28_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_28_f1.log",
+    "max_rss_kib": 156892,
+    "name": "score_random_seed_28_f1",
+    "wall_seconds": 1.1038780100025178
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_29_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_29_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_29_accuracy.log",
+    "max_rss_kib": 151608,
+    "name": "score_random_seed_29_accuracy",
+    "wall_seconds": 1.0930920820028405
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_29_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_29_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_29_f1.log",
+    "max_rss_kib": 156920,
+    "name": "score_random_seed_29_f1",
+    "wall_seconds": 1.1732716410006105
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_30_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_30_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_30_accuracy.log",
+    "max_rss_kib": 151520,
+    "name": "score_random_seed_30_accuracy",
+    "wall_seconds": 1.1403301940008532
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_30_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_30_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_30_f1.log",
+    "max_rss_kib": 157184,
+    "name": "score_random_seed_30_f1",
+    "wall_seconds": 1.102914637001959
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_31_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_31_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_31_accuracy.log",
+    "max_rss_kib": 151208,
+    "name": "score_random_seed_31_accuracy",
+    "wall_seconds": 1.131487794998975
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_31_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_seed_31_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_seed_31_f1.log",
+    "max_rss_kib": 156984,
+    "name": "score_random_seed_31_f1",
+    "wall_seconds": 1.1783307509977021
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_repeat_00_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_repeat_00_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_repeat_00_accuracy.log",
+    "max_rss_kib": 151256,
+    "name": "score_random_repeat_00_accuracy",
+    "wall_seconds": 0.9892774649997591
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_repeat_00_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_repeat_00_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_repeat_00_f1.log",
+    "max_rss_kib": 156956,
+    "name": "score_random_repeat_00_f1",
+    "wall_seconds": 1.1089864780005882
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/accuracy/accuracy",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_repeat_31_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_repeat_31_accuracy.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_repeat_31_accuracy.log",
+    "max_rss_kib": 151336,
+    "name": "score_random_repeat_31_accuracy",
+    "wall_seconds": 1.1265928149987303
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/random-control-run1/executables/original/f1/f1",
+      "--input_prediction",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_repeat_31_prediction.h5ad",
+      "--input_solution",
+      "/workspace/scratch/04ec67b05786/random-control-run1/split/solution.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/random-control-run1/results/random_repeat_31_f1.h5ad"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/catalog_random_control/submissions/solutions/LIFE-20002/artifacts/rickydash-label-projection-repro/random_control",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/score_random_repeat_31_f1.log",
+    "max_rss_kib": 157528,
+    "name": "score_random_repeat_31_f1",
+    "wall_seconds": 1.2256968789988605
+  }
+]

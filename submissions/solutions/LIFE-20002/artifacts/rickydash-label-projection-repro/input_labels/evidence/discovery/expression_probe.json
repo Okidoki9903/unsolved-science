@@ -1,0 +1,51 @@
+{
+  "kind": "synthetic method-boundary expression probe, not a native full component",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.8.0"
+  },
+  "source_commit": "f37b6048a071ee81280b05e4b5c582903fa6287b",
+  "source_paths": [
+    "src/methods/knn/script.py",
+    "src/control_methods/random_labels/script.py",
+    "src/control_methods/majority_vote/script.py"
+  ],
+  "null_training_labels": 5,
+  "observed_nonnull_training_labels": [
+    "A"
+  ],
+  "coerced_training_labels": [
+    "nan",
+    "nan",
+    "nan",
+    "nan",
+    "nan",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "fitted_classes": [
+    "A",
+    "nan"
+  ],
+  "knn_prediction": [
+    "nan",
+    "A"
+  ],
+  "majority_prediction": [
+    "A",
+    "A"
+  ],
+  "random_distribution": {
+    "A": 1.0
+  },
+  "random_prediction_controlled_reference": [
+    "A",
+    "A"
+  ],
+  "limitations": "Uses exact fitting and frequency expressions from source on constructed arrays. Does not exercise H5AD I/O, processor, native wrapper, schema validator, or metric components; those require later confirmation."
+}

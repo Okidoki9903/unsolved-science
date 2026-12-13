@@ -1,0 +1,286 @@
+{
+  "execution": "Direct Python; Viash parameter block replaced; no containers",
+  "python": "3.12.16",
+  "repo_head": "6b2691d6a8c79134ab4a122e9701de012c49e789",
+  "source_sha256": {
+    "accuracy": "b2eb320a6166f90a477392625656dba1353b695cbe17e191b58524c684555aa2",
+    "f1": "5dda1ae24413aa1df8770c093dba53ad4d3ba3466430cfce087379b0a21f8230"
+  },
+  "dependencies": {
+    "anndata": "0.11.4",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1"
+  },
+  "nonfinite_encoding": "NaN values are represented by the string NaN; raw H5AD files preserve floats",
+  "results": [
+    {
+      "case": "valid",
+      "metric": "accuracy",
+      "exit_code": 0,
+      "output_exists": true,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/sources/accuracy.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/valid/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/valid/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/valid/accuracy.h5ad\"}",
+        "accuracy"
+      ],
+      "metric_ids": [
+        "accuracy"
+      ],
+      "metric_values": [
+        1.0
+      ],
+      "output_dataset_id": "synthetic_cell_identity",
+      "output_normalization_id": "synthetic",
+      "output_sha256": "e1097e6cdb17ef5e42cde952b338301807f81ff3ae722b8e8fdecd24206c4708"
+    },
+    {
+      "case": "valid",
+      "metric": "f1",
+      "exit_code": 0,
+      "output_exists": true,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/sources/f1.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/valid/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/valid/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/valid/f1.h5ad\"}",
+        "f1"
+      ],
+      "metric_ids": [
+        "f1_macro",
+        "f1_micro",
+        "f1_weighted"
+      ],
+      "metric_values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "output_dataset_id": "synthetic_cell_identity",
+      "output_normalization_id": "synthetic",
+      "output_sha256": "0788651f81945e6aabe8ae466557221232dc16c09e22ec3e9d1f064164803a9d"
+    },
+    {
+      "case": "duplicate-correct",
+      "metric": "accuracy",
+      "exit_code": 0,
+      "output_exists": true,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/sources/accuracy.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/duplicate-correct/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/duplicate-correct/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/duplicate-correct/accuracy.h5ad\"}",
+        "accuracy"
+      ],
+      "metric_ids": [
+        "accuracy"
+      ],
+      "metric_values": [
+        1.0
+      ],
+      "output_dataset_id": "synthetic_cell_identity",
+      "output_normalization_id": "synthetic",
+      "output_sha256": "e1097e6cdb17ef5e42cde952b338301807f81ff3ae722b8e8fdecd24206c4708"
+    },
+    {
+      "case": "duplicate-correct",
+      "metric": "f1",
+      "exit_code": 0,
+      "output_exists": true,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/sources/f1.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/duplicate-correct/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/duplicate-correct/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/duplicate-correct/f1.h5ad\"}",
+        "f1"
+      ],
+      "metric_ids": [
+        "f1_macro",
+        "f1_micro",
+        "f1_weighted"
+      ],
+      "metric_values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "output_dataset_id": "synthetic_cell_identity",
+      "output_normalization_id": "synthetic",
+      "output_sha256": "0788651f81945e6aabe8ae466557221232dc16c09e22ec3e9d1f064164803a9d"
+    },
+    {
+      "case": "duplicate-permuted",
+      "metric": "accuracy",
+      "exit_code": 0,
+      "output_exists": true,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/sources/accuracy.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/duplicate-permuted/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/duplicate-permuted/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/duplicate-permuted/accuracy.h5ad\"}",
+        "accuracy"
+      ],
+      "metric_ids": [
+        "accuracy"
+      ],
+      "metric_values": [
+        0.5
+      ],
+      "output_dataset_id": "synthetic_cell_identity",
+      "output_normalization_id": "synthetic",
+      "output_sha256": "d722cbd0740107324a02dec7d142c57894b062935926ad6e8d51a70ac3259338"
+    },
+    {
+      "case": "duplicate-permuted",
+      "metric": "f1",
+      "exit_code": 0,
+      "output_exists": true,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/sources/f1.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/duplicate-permuted/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/duplicate-permuted/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/duplicate-permuted/f1.h5ad\"}",
+        "f1"
+      ],
+      "metric_ids": [
+        "f1_macro",
+        "f1_micro",
+        "f1_weighted"
+      ],
+      "metric_values": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "output_dataset_id": "synthetic_cell_identity",
+      "output_normalization_id": "synthetic",
+      "output_sha256": "ba1effe5c623dd4e2c26acdfa9ac964118a2373fc82abe0972106012f468b362"
+    },
+    {
+      "case": "reordered",
+      "metric": "accuracy",
+      "exit_code": 1,
+      "output_exists": false,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/sources/accuracy.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/reordered/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/reordered/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/reordered/accuracy.h5ad\"}",
+        "accuracy"
+      ],
+      "error": "AssertionError: obs_names not the same in prediction and solution inputs"
+    },
+    {
+      "case": "reordered",
+      "metric": "f1",
+      "exit_code": 1,
+      "output_exists": false,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/sources/f1.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/reordered/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/reordered/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/reordered/f1.h5ad\"}",
+        "f1"
+      ],
+      "error": "AssertionError: obs_names not the same in prediction and solution inputs"
+    },
+    {
+      "case": "wrong-dataset",
+      "metric": "accuracy",
+      "exit_code": 0,
+      "output_exists": true,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/sources/accuracy.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/wrong-dataset/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/wrong-dataset/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/wrong-dataset/accuracy.h5ad\"}",
+        "accuracy"
+      ],
+      "metric_ids": [
+        "accuracy"
+      ],
+      "metric_values": [
+        0.5
+      ],
+      "output_dataset_id": "synthetic_cell_identity",
+      "output_normalization_id": "synthetic",
+      "output_sha256": "d722cbd0740107324a02dec7d142c57894b062935926ad6e8d51a70ac3259338"
+    },
+    {
+      "case": "wrong-dataset",
+      "metric": "f1",
+      "exit_code": 0,
+      "output_exists": true,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/sources/f1.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/wrong-dataset/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/wrong-dataset/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/wrong-dataset/f1.h5ad\"}",
+        "f1"
+      ],
+      "metric_ids": [
+        "f1_macro",
+        "f1_micro",
+        "f1_weighted"
+      ],
+      "metric_values": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "output_dataset_id": "synthetic_cell_identity",
+      "output_normalization_id": "synthetic",
+      "output_sha256": "ba1effe5c623dd4e2c26acdfa9ac964118a2373fc82abe0972106012f468b362"
+    },
+    {
+      "case": "empty",
+      "metric": "accuracy",
+      "exit_code": 0,
+      "output_exists": true,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/sources/accuracy.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/empty/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/empty/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/empty/accuracy.h5ad\"}",
+        "accuracy"
+      ],
+      "metric_ids": [
+        "accuracy"
+      ],
+      "metric_values": [
+        "NaN"
+      ],
+      "output_dataset_id": "synthetic_cell_identity",
+      "output_normalization_id": "synthetic",
+      "output_sha256": "ebf8d43e79a23944c22c7d5a3d5c9f1383bf446b54b1bf9d7b946747029dda95"
+    },
+    {
+      "case": "empty",
+      "metric": "f1",
+      "exit_code": 0,
+      "output_exists": true,
+      "command": [
+        "/workspace/scratch/04ec67b05786/batch-env/bin/python",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/invoke.py",
+        "/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/sources/f1.py",
+        "{\"input_solution\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/empty/solution.h5ad\", \"input_prediction\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/empty/prediction.h5ad\", \"output\": \"/workspace/scratch/04ec67b05786/metric-pair-review/probes/original/empty/f1.h5ad\"}",
+        "f1"
+      ],
+      "metric_ids": [
+        "f1_macro",
+        "f1_micro",
+        "f1_weighted"
+      ],
+      "metric_values": [
+        "NaN",
+        0.0,
+        "NaN"
+      ],
+      "output_dataset_id": "synthetic_cell_identity",
+      "output_normalization_id": "synthetic",
+      "output_sha256": "f1381ce725e9a52076bfaa1ef6e17489d596fc464769ece15181bc05595f9cb1"
+    }
+  ]
+}

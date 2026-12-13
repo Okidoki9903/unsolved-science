@@ -1,0 +1,26 @@
+>> valid_baseline: valid labels and split preserved
+Traceback (most recent call last):
+  File "/workspace/scratch/04ec67b05786/label-patch-review-evidence-20261203/original_regression_driver.py", line 121, in <module>
+    run_case(root, "training_null", missing_train, error=missing_error)
+  File "/workspace/scratch/04ec67b05786/label-patch-review-evidence-20261203/original_regression_driver.py", line 81, in run_case
+    assert result.returncode != 0, f"{name}: processor accepted invalid labels\n{details}"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: training_null: processor accepted invalid labels
+>> Setting seed to 1
+>> Load data
+input: AnnData object with n_obs × n_vars = 4 × 3
+    obs: 'batch', 'cell_type'
+    var: 'feature_id', 'feature_name', 'hvg', 'hvg_score'
+    uns: 'dataset_description', 'dataset_id', 'dataset_name', 'dataset_organism', 'dataset_reference', 'dataset_summary', 'dataset_url', 'normalization_id'
+    obsm: 'X_pca'
+    layers: 'counts', 'normalized'
+>> Load config
+>> Selecting test batch(es)
+Batches found:  ['query', 'train']
+Selected test batches:  ['query']
+>> Figuring which data needs to be copied to which output file
+>> Creating train data
+>> Creating test data
+>> Creating solution data
+>> Writing data
+

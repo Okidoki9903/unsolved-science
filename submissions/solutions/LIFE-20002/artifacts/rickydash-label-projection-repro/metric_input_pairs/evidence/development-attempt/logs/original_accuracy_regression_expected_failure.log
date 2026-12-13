@@ -1,0 +1,69 @@
+Running tests in temporary directory: '/tmp/viash_test_accuracy_9108701188083951992'
+====================================================================
++/tmp/viash_test_accuracy_9108701188083951992/test_check_config/test_executable
+Traceback (most recent call last):
+  File "/tmp/viash_test_accuracy_9108701188083951992/test_check_config/tmp/viash-run-accuracy-doo2EG.py", line 39, in <module>
+    check_config(config)
+  File "/workspace/scratch/04ec67b05786/metric-pairs-run1/core/packages/python/openproblems/src/openproblems/project/component_tests/check_config.py", line 139, in check_config
+    check_info(metric_info, config, comp_type=comp_type)
+  File "/workspace/scratch/04ec67b05786/metric-pairs-run1/core/packages/python/openproblems/src/openproblems/project/component_tests/check_config.py", line 98, in check_info
+Check that .namespace is defined
+    check_links(links, required_links)
+Check that .info.type is 'method', 'control_method', or 'metric'
+  File "/workspace/scratch/04ec67b05786/metric-pairs-run1/core/packages/python/openproblems/src/openproblems/project/component_tests/check_config.py", line 71, in check_links
+Check component metadata fields (name, label, summary, description)
+    assert check_url(
+           ^^^^^^^^^^
+  File "/workspace/scratch/04ec67b05786/metric-pairs-run1/core/packages/python/openproblems/src/openproblems/project/component_tests/check_config.py", line 21, in check_url
+    import requests
+ModuleNotFoundError: No module named 'requests'
+====================================================================
++/tmp/viash_test_accuracy_9108701188083951992/test_run_and_check_output/test_executable
+>> Running test 'run'
+>> Checking that all required input files exist
+>> Running the component executable
+Load data
+Encode labels
+Compute prediction accuracy
+Create output data
+Write output data
+>> Checking that all required output files were created
+>> Validating the contents and format of output files
+Reading and checking output
+  AnnData object with n_obs × n_vars = 0 × 0
+    uns: 'dataset_id', 'method_id', 'metric_ids', 'metric_values', 'normalization_id'
+All checks succeeded!
+====================================================================
++/tmp/viash_test_accuracy_9108701188083951992/test_test_input_pairs/test_executable
+>> Metric input-pair case: valid
+>> Metric input-pair case: duplicate-both
+Traceback (most recent call last):
+  File "/tmp/viash_test_accuracy_9108701188083951992/test_test_input_pairs/tmp/viash-run-accuracy-zKRVia.py", line 88, in <module>
+    invoke(root, "duplicate-both", truth=duplicate_solution, guesses=duplicate_prediction,
+  File "/tmp/viash_test_accuracy_9108701188083951992/test_test_input_pairs/tmp/viash-run-accuracy-zKRVia.py", line 65, in invoke
+    assert run.returncode != 0 and error in run.stdout, run.stdout
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Load data
+/workspace/scratch/04ec67b05786/batch-env/lib/python3.12/site-packages/anndata/_core/anndata.py:1756: UserWarning: Observation names are not unique. To make them unique, call `.obs_names_make_unique`.
+  utils.warn_names_duplicates("obs")
+/workspace/scratch/04ec67b05786/batch-env/lib/python3.12/site-packages/anndata/_core/anndata.py:1756: UserWarning: Observation names are not unique. To make them unique, call `.obs_names_make_unique`.
+  utils.warn_names_duplicates("obs")
+Encode labels
+Compute prediction accuracy
+Create output data
+Write output data
+
+====================================================================
+ERROR! Only 1 out of 3 test scripts succeeded!
+Unexpected error occurred! If you think this is a bug, please post
+create an issue at https://github.com/viash-io/viash/issues containing
+a reproducible example and the stack trace below.
+
+viash - 0.9.7
+Stacktrace:
+java.lang.RuntimeException: Only 1 out of 3 test scripts succeeded!
+	at io.viash.ViashTest$.apply(ViashTest.scala:137)
+	at io.viash.Main$.mainCLI(Main.scala:287)
+	at io.viash.Main$.mainCLIOrVersioned(Main.scala:125)
+	at io.viash.Main$.main(Main.scala:60)
+	at io.viash.Main.main(Main.scala)

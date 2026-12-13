@@ -1,0 +1,73 @@
+[0.003s][warning][perf,memops] Cannot use file /tmp/hsperfdata_agent/3 because it is locked by another process (errno = 11)
+Running tests in temporary directory: '/tmp/viash_test_f1_4852403080691959572'
+====================================================================
++/tmp/viash_test_f1_4852403080691959572/test_check_config/test_executable
+Check that .namespace is defined
+Check that .info.type is 'method', 'control_method', or 'metric'
+Check component metadata fields (name, label, summary, description)
+Traceback (most recent call last):
+  File "/tmp/viash_test_f1_4852403080691959572/test_check_config/tmp/viash-run-f1-Q9GVVE.py", line 39, in <module>
+    check_config(config)
+  File "/workspace/scratch/04ec67b05786/core/packages/python/openproblems/src/openproblems/project/component_tests/check_config.py", line 139, in check_config
+    check_info(metric_info, config, comp_type=comp_type)
+  File "/workspace/scratch/04ec67b05786/core/packages/python/openproblems/src/openproblems/project/component_tests/check_config.py", line 98, in check_info
+    check_links(links, required_links)
+  File "/workspace/scratch/04ec67b05786/core/packages/python/openproblems/src/openproblems/project/component_tests/check_config.py", line 71, in check_links
+    assert check_url(
+           ^^^^^^^^^^
+  File "/workspace/scratch/04ec67b05786/core/packages/python/openproblems/src/openproblems/project/component_tests/check_config.py", line 21, in check_url
+    import requests
+ModuleNotFoundError: No module named 'requests'
+====================================================================
++/tmp/viash_test_f1_4852403080691959572/test_run_and_check_output/test_executable
+>> Running test 'run'
+>> Checking that all required input files exist
+>> Running the component executable
+Load data
+Encode labels
+Compute F1 score
+Create output data
+Write output data
+>> Checking that all required output files were created
+>> Validating the contents and format of output files
+Reading and checking output
+  AnnData object with n_obs × n_vars = 0 × 0
+    uns: 'dataset_id', 'method_id', 'metric_ids', 'metric_values', 'normalization_id'
+All checks succeeded!
+====================================================================
++/tmp/viash_test_f1_4852403080691959572/test_test_input_pairs/test_executable
+>> Metric input-pair case: valid
+>> Metric input-pair case: duplicate-solution
+>> Metric input-pair case: duplicate-prediction
+>> Metric input-pair case: duplicate-both
+/workspace/scratch/04ec67b05786/batch-env/lib/python3.12/site-packages/anndata/_core/anndata.py:1756: UserWarning: Observation names are not unique. To make them unique, call `.obs_names_make_unique`.
+  utils.warn_names_duplicates("obs")
+>> Metric input-pair case: duplicate-swapped
+>> Metric input-pair case: empty-solution
+>> Metric input-pair case: empty-prediction
+>> Metric input-pair case: empty-both
+>> Metric input-pair case: reordered
+>> Metric input-pair case: unequal-length
+>> Metric input-pair case: mismatched-dataset_id
+>> Metric input-pair case: missing-solution-dataset_id
+>> Metric input-pair case: missing-prediction-dataset_id
+>> Metric input-pair case: mismatched-normalization_id
+>> Metric input-pair case: missing-solution-normalization_id
+>> Metric input-pair case: missing-prediction-normalization_id
+>> Metric input-pair validity checks passed
+====================================================================
++/tmp/viash_test_f1_4852403080691959572/test_test_label_encoding/test_executable
+====================================================================
+ERROR! Only 3 out of 4 test scripts succeeded!
+Unexpected error occurred! If you think this is a bug, please post
+create an issue at https://github.com/viash-io/viash/issues containing
+a reproducible example and the stack trace below.
+
+viash - 0.9.7
+Stacktrace:
+java.lang.RuntimeException: Only 3 out of 4 test scripts succeeded!
+	at io.viash.ViashTest$.apply(ViashTest.scala:137)
+	at io.viash.Main$.mainCLI(Main.scala:287)
+	at io.viash.Main$.mainCLIOrVersioned(Main.scala:125)
+	at io.viash.Main$.main(Main.scala:60)
+	at io.viash.Main.main(Main.scala)
