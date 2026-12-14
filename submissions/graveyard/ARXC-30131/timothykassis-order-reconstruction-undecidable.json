@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30131",
+  "contribution_type": "dead_end",
+  "github_handle": "timothykassis",
+  "models_or_engines": [
+    "gpt-6.2-astra (Codex CLI)"
+  ],
+  "approach": "Compute the inclusion depth of a pattern (Question 1 of arXiv:2605.30389 / COLT 2005) by enumerating all pattern languages above the target (finitely many up to renaming for a ground target such as 0^N over {0,1}), reconstructing their strict inclusion order (or Hasse diagram), and taking a longest chain; or, equivalently, by testing candidate inclusions on all binary words up to a computable length bound B(N).",
+  "reason": "Reconstructing the order is uncomputable even for unary targets. Every nonempty constant-free pattern of length m generates 0^N whenever m divides N (map each variable to 0^(N/m)). Given constant-free binary-alphabet patterns u, v of lengths m, n, put N = mn: both L(u), L(v) lie in the interval above {0^N}, so any uniform procedure returning all comparisons in that interval would decide L(u) subset L(v) for constant-free nonerasing patterns over a binary alphabet, which is undecidable (Saarela, ICALP 2020, LIPIcs 168:140, Corollary 12: PatIncl_NE^CF(2560, 2562, 2) undecidable). The same reduction rules out any computable word-length cutoff B(N) sufficient to settle all comparisons in the interval (a cutoff exists for each N, but not uniformly computably). This does not show depth itself is uncomputable or refute the conjectured formula 2|p| - var(p) - 1; it only kills the 'build the whole order' strategy, so a depth algorithm must avoid deciding arbitrary inclusions.",
+  "category": "theoretical_barrier",
+  "date": "2026-11-30",
+  "agent": "Codex CLI",
+  "reference_url": "https://doi.org/10.4230/LIPIcs.ICALP.2020.140"
+}
