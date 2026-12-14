@@ -1,0 +1,19 @@
+{
+ "schema_version": "1.0",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "problem_id": "ARXC-30050",
+ "summary": "Conjecture 5.5 of Bang-Jensen and Gutin (arXiv:0805.3901v3), as printed, has no connectivity hypothesis, so two disjoint copies of a colour-doubled K_{d+1} refute it trivially (n = 2d+2, monochromatic degree d, longest properly coloured path d < 2d). The intended statement presumably assumes G connected; for connected 2-edge-coloured multigraphs with n <= 5 an exhaustive search finds no counterexample.",
+ "spec_issue": {
+  "loophole": "Conjecture 5.5 (attributed to Abouelaoualim et al. [1]) reads: every c-edge-coloured multigraph G of order n with monochromatic minimum degree delta_mon(G) = d >= 1 has a properly coloured (PC) path of length at least min{n-1, 2d}. As printed it does not require G to be connected, so it is false for a trivial reason. Example, for every d >= 1 and c = 2: take two disjoint copies of K_{d+1} and put two parallel edges, one of colour 1 and one of colour 2, between every pair of vertices inside each copy. Every vertex has exactly d neighbours in each colour, so delta_mon = d; n = 2d+2; a path stays inside one copy, so the longest PC path has d edges, while min{n-1, 2d} = 2d > d. The smallest case is n = 4, d = 1: two disjoint pairs, each joined by a red and a blue edge. (Brute force confirms longest PC path = d for d = 1, 2, 3.) A Lean 'disproof' built on this example would settle nothing anyone meant. For connected multigraphs the conjecture is untouched: an exhaustive search over all connected 2-edge-coloured multigraphs with at most one edge of each colour per pair and delta_mon >= 1 found no counterexample for n <= 5 (589,664 graphs at n = 5). I could not get the published source (J. Graph Theory 64 (2010) 63-86) to check its exact wording.",
+  "proposed_fix": "Restate Conjecture 5.5 with 'connected' added: every connected c-edge-coloured multigraph of order n with delta_mon(G) = d >= 1 has a PC path of length at least min{n-1, 2d}. Check the exact hypothesis against the published version of Abouelaoualim et al. (J. Graph Theory 64 (2010) 63-86) and treat disconnected counterexamples as out of scope."
+ },
+ "references": [
+  "https://arxiv.org/abs/0805.3901v3"
+ ]
+}
