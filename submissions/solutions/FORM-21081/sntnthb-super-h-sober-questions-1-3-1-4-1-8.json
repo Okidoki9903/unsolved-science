@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21081",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-13",
+  "summary": "Complete disproof of three open problems — Questions 1.3, 1.4, and 1.8 — from M. Jin, H. Miao, and Q. Li, On some open problems concerning strong d-spaces and super H-sober spaces (arXiv:2109.11299), disjoint from PR #4726 (Proposition 4.7 and Question 1.5), formalized in standalone pure Lean 4 (v4.36.0, Init-only, 1,080 lines, 100 declarations, zero custom axioms). Let X = (N, tau_upper), Z_0 = P_S(X x X), K_n = (up n x up 0) U (up 0 x up 1), A_0 = {K_n : n in N}, and H_ce(W) = S(W) U {f(A_0) : f : Z_0 -> W continuous}. We prove H_ce is an R-subset system and X is super H_ce-sober, yet: (Q1.3) X x X is not super H_ce-sober; (Q1.4) the pointwise function space Top_0({0,1}, X) is not super H_ce-sober; and (Q1.8) X x X has no super H_ce-sobrification, so SH-Sob is not reflective in Top_0.",
+  "proof_file": "artifacts/sntnthb-super-h-sober-questions-1-3-1-4-1-8/Main.lean",
+  "artifact_file": "artifacts/sntnthb-super-h-sober-questions-1-3-1-4-1-8/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2109.11299",
+    "https://doi.org/10.48550/arxiv.2109.11299",
+    "https://github.com/sntntHb/super-h-sober-questions-1-3-1-4-1-8-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:2109.11299 super H-sober Question 1.3 1.4 1.8",
+      "Jin Li 2024 Filomat super H-sober property M",
+      "Xu Huang 2026 arXiv:2611.05214 super H-sober"
+    ],
+    "claim_delta": "Jin, Miao, and Li (arXiv:2109.11299; Filomat 2024) claimed affirmative answers to Questions 1.3-1.8 assuming Proposition 4.7 (every R-subset system satisfies property M), whose proof fails when K cap A is empty. Disjoint from PR #4726 (Proposition 4.7 and Question 1.5), we construct an explicit R-subset system H_ce and super H_ce-sober space X refuting Questions 1.3 (products), 1.4 (pointwise function spaces), and 1.8 (reflectivity of SH-Sob in Top_0) in pure Lean 4."
+  },
+  "impact": {
+    "what": "Constructs an R-subset system H_ce and a super H_ce-sober space X = (N, tau_upper) whose square X x X and pointwise function space Top_0({0,1}, X) fail super H_ce-sobriety and lack a super H_ce-sobrification, refuting Questions 1.3, 1.4, and 1.8 of arXiv:2109.11299.",
+    "why_it_matters": "Demonstrates unconditionally that without property M, super H-sober spaces are not closed under finite products or pointwise function spaces and do not form a reflective subcategory of Top_0, correcting the categorical picture for general R-subset systems.",
+    "honest_size": "wall",
+    "honest_size_reason": "Provides a complete machine-verified disproof of three named open questions (Questions 1.3, 1.4, and 1.8) from arXiv:2109.11299 in standalone Init-only Lean 4 using only standard axioms.",
+    "if_scaled": "If extended to characterize which subclasses of R-subset systems satisfy property M or admit super H-sobrifications, this counterexample could sharpen the boundary between H-sobriety and super H-sobriety in non-Hausdorff topology.",
+    "limits": "Refutes Questions 1.3, 1.4, and 1.8 for general R-subset systems (disjoint from PR #4726 on Prop 4.7 and Q1.5); determining the weakest additional axiom on H restoring reflectivity remains open."
+  }
+}
