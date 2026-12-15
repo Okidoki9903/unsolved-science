@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21554",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Unconditionally disproves Kourovka Notebook Problem 14.3 (R. Zh. Aleev, 1999; still open on p. 74 of arXiv:1401.0300v51, 30 Nov 2026; FORM-21554 is the umbrella catalog entry for Kourovka Notebook No. 18), which asks whether every central unit of Z[G] for a finite group G is a product of a central group element g in Z(G) and a symmetric central unit w = w* in Z(Z[G])^x. Constructs an explicit finite solvable counterexample G = (C_257 rtimes Q_257) *_{C_2} H of order 257 * 2^14 = 4,210,688 with Z(G) = <z> = C_2 (so Z(G)^2 = {1}), where H of order 64 has faithful degree-4 irreps over Q(i) and class-sum identity (1 - z_H) C_{g_H}^2 = -4(1 - z_H), and Q_257 of order 512 acts on C_257 via a^x = a^9. Combining three explicit real units -- (1 + sqrt(2))^64, -(16 + sqrt(257))^2, and a quartic cyclotomic unit in L_4 = Q(zeta_257)^{<3^4>} -- yields explicit integer central elements u, v in Z(Z[G]) (support 10,537) satisfying uv = vu = 1_G, u* = z u != u, and u(x^64, 1_H) = 3059502038974549870337 != 0 = u(x^{-64}, 1_H), proving u != g w for every g in Z(G) and every symmetric central unit w = w*. Also includes structural obstructions (normal abelian 2-subgroup transfer criterion and odd-prime self-dual block obstruction; explicitly crediting Bakshi-Maheshwary-Passi Thm. 13 and JUrban/kour1 for the q(u) in Z(G)^2 reduction and nilpotent/normal-Sylow-2 cases). Includes standalone zero-float exact integer stdlib-only verifier.",
+  "date": "2026-12-01",
+  "references": [
+    "https://arxiv.org/abs/1401.0300",
+    "https://arxiv.org/abs/1805.08965",
+    "https://github.com/JUrban/kour1"
+  ],
+  "artifact_file": "artifacts/s66lem-kourovka-14-3-counterexample/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-kourovka-14-3-counterexample/Solution.lean",
+  "orcid": "0009-0007-1952-2772"
+}
