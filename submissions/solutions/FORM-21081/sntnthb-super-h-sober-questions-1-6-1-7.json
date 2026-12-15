@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21081",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-15",
+  "summary": "Complete disproof of Question 1.6 and positive resolution of the H^D and H^R parts of Question 1.7 from M. Jin, H. Miao, and Q. Li, On some open problems concerning strong d-spaces and super H-sober spaces (arXiv:2109.11299), disjoint from PR #4726 (Proposition 4.7 and Question 1.5) and PR #4959 (Questions 1.3, 1.4, and 1.8), formalized in standalone pure Lean 4 (v4.36.0, Init-only, 2,179 lines, 115 declarations, zero custom axioms). For Question 1.6, using the R-subset system BoundedIrr and the Alexandroff Rigidity Theorem, we prove (NatAlex, Sierp) has no categorical binary product in SH-Sob, so SH-Sob is not complete. For Question 1.7, using top-adjunction TopAdj Y and continuous cut extensions, we prove that whenever H has property M, both H^D and H^R inherit property M (leaving H^d open).",
+  "proof_file": "artifacts/sntnthb-super-h-sober-questions-1-6-1-7/StrongDSpacesPart2.lean",
+  "artifact_file": "artifacts/sntnthb-super-h-sober-questions-1-6-1-7/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2109.11299",
+    "https://doi.org/10.48550/arxiv.2109.11299",
+    "https://github.com/sntntHb/super-h-sober-questions-1-6-1-7-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:2109.11299 Question 1.6 Question 1.7 SH-Sob",
+      "Jin Li 2024 Filomat SH-Sob complete property M",
+      "Alexandroff rigidity binary product super H-sober"
+    ],
+    "claim_delta": "Jin, Miao, and Li (arXiv:2109.11299; Filomat 2024) relied on the erroneous Proposition 4.7 (every R-subset system satisfies property M) to claim positive answers to Questions 1.6 and 1.7. Disjoint from PR #4726 (Prop 4.7, Q1.5) and PR #4959 (Q1.3, Q1.4, Q1.8), we disprove Question 1.6 unconditionally via BoundedIrr and Alexandroff rigidity, and prove Question 1.7 for H^D and H^R under property M in standalone Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Question 1.6 of arXiv:2109.11299 (showing SH-Sob lacks even binary products for BoundedIrr, hence is not complete) and proves Question 1.7 for H^D and H^R (property M transfers from H to H^D and H^R), fully verified in pure Lean 4.",
+    "why_it_matters": "Completes the categorical picture of SH-Sob without property M (showing non-completeness via a concrete Alexandroff pair) while rescuing the valid property-M transfer for H^D and H^R without using the broken Proposition 4.7.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Question 1.6 (complete disproof of completeness of SH-Sob) and the H^D, H^R parts of Question 1.7 from arXiv:2109.11299 in standalone Init-only Lean 4 using only standard axioms.",
+    "if_scaled": "If extended to the remaining H^d case of Question 1.7 or to characterizing all R-subset systems for which SH-Sob is complete, the top-adjunction and Alexandroff rigidity lemmas could serve as reusable tools in non-Hausdorff categorical topology.",
+    "limits": "Disproves Question 1.6 and proves the H^D and H^R parts of Question 1.7 (disjoint from PRs #4726 and #4959); the H^d part of Question 1.7 remains open."
+  }
+}
