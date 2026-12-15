@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21610",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-15",
+  "summary": "Complete refutation of Unsolved Problem 9(a) for all m >= 5, Problem 9(c) for all m >= 4, and Problem 9(b) for every F-face polyhedron with m >= 3F + 1 (including cubes for m >= 19) from F. Smarandache, Thirty-Six Unsolved Problems in Number Theory (arXiv:math/0010143, p. 11), disjoint from PRs #3772 (Problem 27(ii)) and #4860 (Problem 34 Case 12), formalized in standalone pure Lean 4 (v4.36.0, Init-only, 1,395 lines, 121 declarations, zero custom axioms). Over any ordered commutative ring R with 0 < 1, the 3D moment curve P_k = (k+1, (k+1)^2, (k+1)^3) gives arbitrarily many 4-by-4 non-coplanar points with at most 4 points on any sphere (beating the naive Bezout bound of 6 via exact divided differences of complete homogeneous symmetric polynomials and 2 h_2(xs) = h_1(xs)^2 + sum x^2 >= 0), and the positive half-parabola Q_k = (k+1, (k+1)^2) gives arbitrarily many 3-by-3 non-collinear points with at most 3 points on any circle.",
+  "proof_file": "artifacts/sntnthb-smarandache-problem-9/SmarandacheProblem9.lean",
+  "artifact_file": "artifacts/sntnthb-smarandache-problem-9/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/math/0010143",
+    "https://doi.org/10.48550/arxiv.math/0010143",
+    "https://github.com/sntntHb/smarandache-problem-9-moment-curve-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:math/0010143 Smarandache Problem 9 sphere",
+      "Smarandache thirty-six unsolved problems Problem 9",
+      "twisted cubic sphere at most four intersections"
+    ],
+    "claim_delta": "Disjoint from PR #3772 (Problem 27(ii)) and PR #4860 (Problem 34 Case 12), we refute Smarandache's Unsolved Problem 9(a) for all m >= 5, 9(c) for all m >= 4, and polyhedral 9(b) for all m >= 3F + 1 (cubes m >= 19) over every ordered commutative ring with 0 < 1, sharpening the naive Bezout intersection bound 6 between a sphere and the twisted cubic to the exact bound 4 via divided differences and a sum-of-squares identity."
+  },
+  "impact": {
+    "what": "Proves that no minimum n exists in Smarandache's Problem 9(a) (spheres, m >= 5), 9(c) (circles, m >= 4), or polyhedral 9(b) (F-face polyhedra, m >= 3F+1) by constructing arbitrarily large moment-curve configurations over any ordered commutative ring.",
+    "why_it_matters": "Provides an elementary, division-free algebraic proof sharpening the sphere-twisted-cubic intersection count from the Bezout bound 6 down to the exact sharp bound 4, resolving parts (a), (c), and polyhedral (b) of Problem 9 in arXiv:math/0010143.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Problem 9(a) (all m >= 5), Problem 9(c) (all m >= 4), and polyhedral Problem 9(b) (all m >= 3F + 1) from arXiv:math/0010143 in standalone Init-only Lean 4 using only standard axioms.",
+    "if_scaled": "If extended to higher-degree quadrics or general algebraic surfaces, this divided-difference and complete-homogeneous-polynomial technique could give sharp intersection bounds for rational normal curves over ordered rings.",
+    "limits": "Refutes Problem 9(a), Problem 9(c), and F-face polyhedral Problem 9(b) for m >= 3F + 1; non-polyhedral spatial figures in 9(b) (such as general cones) and other problems in the 36-problem collection remain open."
+  }
+}
