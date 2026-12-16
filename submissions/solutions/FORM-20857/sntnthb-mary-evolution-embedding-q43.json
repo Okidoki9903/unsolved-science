@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Complete resolution of the first subquestion of Question 43 (q:mary, verbatim Question 4.7 of Costoya-Fernandez Ouaridi-Viruel arXiv:2609.32784: does every finite-dimensional commutative m-ary algebra embed into an m-ary evolution algebra?) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from PRs #2287, #3542, #3615, #3617, #4215, #4962, #4970, and #4978, formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,500 lines, 7 main theorems, zero custom axioms). Overturning the expectation that small characteristic is the obstruction, we prove the exact characteristic-free cardinality dichotomy |K| >= m: (1) mary_ideal_embedding: over ANY field K of arbitrary characteristic with |K| >= m, every n-dimensional commutative m-ary K-algebra embeds as an ideal into a finite-dimensional m-ary evolution K-algebra of dimension C(n+m-1, m) (including binary_ideal_embedding_all_fields for m=2 over all fields including char 2); (2) mary_evo_universal_identity and mary_nonembeddable_counterexample: if |K| = q < m, every m-ary evolution K-algebra of arbitrary finite or infinite dimension satisfies mu_E(x^{[q]}, y^{[m-q]}) = mu_E(x, y^{[m-1]}), refuted for every n >= 2 by an explicit n-dimensional commutative m-ary algebra; (3) mary_embedding_iff, mary_embedding_arb_iff, and mary_dim_one_always_embeds. The open-ended second sentence of Question 43 on graphs, automorphism group schemes, and universality remains outside scope.",
+  "proof_file": "artifacts/sntnthb-mary-evolution-embedding-q43/MAryEvolutionEmbedding.lean",
+  "artifact_file": "artifacts/sntnthb-mary-evolution-embedding-q43/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://arxiv.org/abs/2609.32784",
+    "https://github.com/sntntHb/mary-evolution-embedding-q43-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Question 43 m-ary evolution embed",
+      "Costoya 2609.32784 Question 4.7 m-ary evolution algebra",
+      "commutative m-ary algebra ideal m-ary evolution field"
+    ],
+    "claim_delta": "Strictly disjoint from existing FORM-20857 PRs (#2287, #3542, #3615, #3617, #4215, #4962, #4970, #4978), we settle Question 43 (first part / arXiv:2609.32784 Q4.7) via the exact characteristic-free cardinality dichotomy |K| >= m (ideal embedding of dimension C(n+m-1, m) iff |K| >= m; universal identity obstruction for arbitrary-dimensional evolution algebras when |K| < m) in 3,500 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Question 43 (first part) of arXiv:2610.22248 (= Question 4.7 of arXiv:2609.32784): for m, n >= 2, every n-dim commutative m-ary K-algebra embeds into an m-ary evolution K-algebra (as an ideal of dim C(n+m-1,m)) iff |K| >= m.",
+    "why_it_matters": "Overturns the expectation that small characteristic is the obstruction to m-ary evolution embeddings, showing characteristic is irrelevant (e.g., F_4 in char 2 succeeds for m = 3, 4) while finite field cardinality |K| < m creates a universal identity obstruction.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the complete dichotomy (ideal embedding, binary all-fields corollary, arbitrary-dimensional universal identity obstruction, explicit counterexamples, dim-1 edge case) in 3,500 lines of Init-only Lean 4 (zero custom axioms).",
+    "if_scaled": "If paired with automorphism-scheme and graph-realizability constructions on the C(n+m-1, m)-dimensional ideal embedding, this Vandermonde-evaluation framework could address the remaining second sentence of Question 43.",
+    "limits": "Settles the concrete first question of Question 43 (and Question 4.7 of arXiv:2609.32784) over every field K and all m, n >= 1; the open-ended second sentence of Question 43 on graphs, automorphism group schemes, and universality remains open."
+  }
+}
