@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30168",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Resolution over Q (and any algebraically closed field of char 0) of 14 of the 16 cases and sharp boundary obstructions for the 2 remaining cases of Problem XVI (Shafarevich gap for very compressed Artinian algebras with Hilbert function (1, 6, r), 6 <= r <= 21, d = 7 + r) from J. Jelisiejew, Open problems in deformations of Artinian algebras, Hilbert schemes and around (arXiv:2307.08777v2), strictly disjoint from PRs #2631, #3250, #4188, #4795, #4895 (which address Problems #13/#15, XIX, XXXIV, XXXV). For r in {6,7,8,9,10} (d in {13..17}), explicit sparse {-1,0,1}-coefficient ideals certify dim T_{[A]} Hilb_d(A^6) = r(21-r)+6 = dim VC_{6,d}, yielding generically reduced elementary components. For r in {13..20} (d in {20..27}), explicit point configurations in {-1,0,1}^6 certify full differential rank r(21-r) of the flat-limit map Phi, proving dominance and smoothability (with r=21 monomial). For the boundary cases r in {11,12} (d in {18,19}), we prove non-smoothability and universal failure of generic reducedness (dim T_{-1} >= 16 and >= 78). Standalone Init-only Lean 4 (v4.36.0, 1,734 lines, zero custom axioms) proves mod-p lifting, Kronecker packing soundness, universal r=11,12,21 theorems, and rational rank certificates for r=10 and r=20; verify_all.py independently certifies all 16 cases over Q.",
+  "proof_file": "artifacts/sntnthb-shafarevich-gap-dim6/ShafarevichGapDim6.lean",
+  "artifact_file": "artifacts/sntnthb-shafarevich-gap-dim6/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2307.08777",
+    "https://github.com/sntntHb/shafarevich-gap-dim6-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Jelisiejew Problem XVI Shafarevich gap dimension 6",
+      "VC_{6,d} Hilb_d A^6 elementary component smoothable",
+      "Zhao 2606.22368 Shafarevich gap embedding dimension 5 6"
+    ],
+    "claim_delta": "Strictly disjoint from existing ARXM-30168 PRs (Problems #13/#15, XIX, XXXIV, XXXV) and extending beyond Zhao (arXiv:2606.22368, n=5), we settle 14 of 16 cases of Problem XVI (Shafarevich gap) in embedding dimension n = 6 over char 0 (r in {6..10} generically reduced elementary components; r in {13..21} smoothable) and prove non-smoothability and universal failure of generic reducedness for r in {11,12}."
+  },
+  "impact": {
+    "what": "Resolves 14 of 16 cases of Jelisiejew Problem XVI (Shafarevich gap) in n = 6 over char 0 (r=6..10 generically reduced elementary components; r=13..21 smoothable) and proves non-smoothability and non-generic-reducedness for r=11,12.",
+    "why_it_matters": "Advances Shafarevich gap classification from embedding dimension n = 5 (Zhao, June 2026) to n = 6, locating the exact transition between generically reduced elementary components (r <= 10) and smoothable loci (r >= 13) around the non-reduced boundary r = 11, 12.",
+    "honest_size": "wall",
+    "honest_size_reason": "Certifies all 16 cases of n = 6 over Q via exact Fraction elimination in verify_all.py, backed by a 1,734-line Init-only Lean 4 proof (zero custom axioms) of mod-p lifting, Kronecker packing, universal r=11,12,21 bounds, and r=10,20.",
+    "if_scaled": "If paired with higher-order obstruction analysis at r = 11, 12 and larger sparse-certificate searches for n >= 7, this exact-rational tangent-space and flat-limit dominance framework could map Shafarevich gap boundaries in higher dimensions.",
+    "limits": "Settles 14/16 cases of n = 6 in char 0; for r = 11, 12 (non-smoothable and not generically reduced), whether VC_{6,d} is a generically nonreduced component or lies in a larger non-smoothable component remains open. Lean certifies r=10,11,12,20,21; verify_all.py certifies all 16."
+  }
+}
