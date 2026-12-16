@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20586",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Complete resolution of Problem 2.4 (Section 2, p. 3: additional conditions ensuring a surjective infinite totally positive matrix is one-to-one, sharpening Theorem 2.2 into sufficient and efficient invertibility conditions) from Karlheinz Grochenig, Infinite totally positive matrices: some open problems (Acta Sci. Math. (Szeged), August 2026, DOI 10.1007/s44146-026-00264-3), strictly disjoint from PR #2362 (Gaussian zeros / Problem 4.12) and PR #4973 (Question (9) variation-diminishing property), formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 4,967 lines, 15 main theorems, zero custom axioms). We prove boundary_flux_injective (bounded columns + finite boundary flux Phi(A;N,M) <= F + dual surjectivity of A^T onto {-1,1}^Z forces injectivity of A on l^infty(Z)), banded_imp_finite_boundary_flux and first_moment_imp_finite_boundary_flux (covering banded matrices and first-moment decaying Polya frequency collocation matrices), finite de Boor inverse bounds and finite-section surjectivity bridges yielding quantitative bijectivity theorems problem24_flux_invertibility, problem24_dual_section_tp_invertibility, problem24_symmetric_tp_invertibility (primal condition alone for symmetric TP matrices), problem24_banded_invertibility, and problem24_first_moment_invertibility, plus converse necessity and sharp banded TP obstructions (Grochenig Example 2.3 and bidiagZ with strictly positive diagonal).",
+  "proof_file": "artifacts/sntnthb-infinite-tp-invertibility-p24/InfiniteTPInvertibility.lean",
+  "artifact_file": "artifacts/sntnthb-infinite-tp-invertibility-p24/verify_all.py",
+  "references": [
+    "https://doi.org/10.1007/s44146-026-00264-3",
+    "https://github.com/sntntHb/infinite-tp-invertibility-p24-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Grochenig 2026 Problem 2.4 infinite totally positive",
+      "surjective totally positive matrix one-to-one Theorem 2.2",
+      "infinite totally positive matrix invertibility boundary flux"
+    ],
+    "claim_delta": "Strictly disjoint from PR #2362 (Gaussian zeros) and PR #4973 (Question 9), we resolve Problem 2.4 of Grochenig (Acta Sci. Math. 2026) via boundary-flux dual surjectivity, banded and first-moment decay criteria, symmetric primal invertibility, and sharp banded TP obstructions in 4,967 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Grochenig (Acta Sci. Math. 2026) Problem 2.4 by proving boundary-flux, banded, first-moment decay, and symmetric-primal invertibility theorems for infinite totally positive matrices on l^infty(Z) alongside sharp banded TP obstructions.",
+    "why_it_matters": "Sharpens Theorem 2.2 into quantitative bijectivity criteria with explicit inverse norm bounds M/delta covering banded TP matrices and Polya frequency collocation matrices, while proving dual surjectivity is sharp even for positive-diagonal banded TP matrices.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes all 15 main theorems (finite de Boor lemma, boundary-flux injectivity, finite-section surjectivity, banded/first-moment/symmetric invertibility, and Example 2.3 / bidiagZ obstructions) in 4,967 lines of Init-only Lean 4.",
+    "if_scaled": "If paired with Wiener-lemma spectral invariance in weighted matrix algebras, these boundary-flux and dual alternating criteria could extend quantitative l^p(Z)-invertibility bounds to broader classes of infinite totally positive operators.",
+    "limits": "Settles Problem 2.4 on l^infty(Z) under finite boundary flux (including all banded and first-moment decaying TP matrices); other open problems in Grochenig (2026) (such as Question 9 in PR #4973 and Problem 4.12 in PR #2362) are outside scope."
+  }
+}
