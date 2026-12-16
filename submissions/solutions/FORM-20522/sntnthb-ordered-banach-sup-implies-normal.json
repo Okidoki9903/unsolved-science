@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20522",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Affirmative resolution of Open Problem 3.2 (Parts 1 and 2, op:sup-implies-normal) from Jochen Gluck, Increasing sequences in ordered Banach spaces - New theorems and open problems (J. Math. Anal. Appl. 551(2), 2025, 129694, DOI 10.1016/j.jmaa.2025.129694, arXiv:2409.19768), strictly disjoint from PR #2368 (which addresses weakly convergent increasing nets in Section 6), formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,915 lines, zero custom axioms). Part (1) (OrderedBanachSupNormal.open_problem_3_2_part1): if every increasing order-bounded sequence in an ordered Banach space X (real Banach space with a closed pointed convex cone X_+) has a supremum, then X_+ is normal. Part (2) (OrderedBanachSupNormal.open_problem_3_2_part2): consequently, the normality assumption on X_+ in Theorem 3.1 (the separable-space Levi theorem) is redundant. The proof builds Q, R (Cauchy completion, completeness, exists_sSup), OrderedBanachSpace, l^infty, and the Baire Category / Closed Graph Theorem from scratch, deriving a contradiction from non-normality via an unbounded order interval [0, u], a positive linear map L : l^infty -> X defined by suprema of partial sums, closedness of graph(L), and boundedness on the unit ball of l^infty.",
+  "proof_file": "artifacts/sntnthb-ordered-banach-sup-implies-normal/SupImpliesNormal.lean",
+  "artifact_file": "artifacts/sntnthb-ordered-banach-sup-implies-normal/verify_all.py",
+  "references": [
+    "https://doi.org/10.1016/j.jmaa.2025.129694",
+    "https://arxiv.org/abs/2409.19768",
+    "https://github.com/sntntHb/ordered-banach-sup-implies-normal-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Gluck 2409.19768 Open Problem 3.2 normal cone supremum",
+      "ordered Banach space increasing sequence supremum normal",
+      "Increasing sequences in ordered Banach spaces Theorem 3.1"
+    ],
+    "claim_delta": "Strictly disjoint from PR #2368 (Section 6 weakly convergent nets), we settle both Parts (1) and (2) of Open Problem 3.2 in Gluck (JMAA 2025, arXiv:2409.19768) affirmatively: in any ordered Banach space, existence of suprema for all increasing order-bounded sequences forces normality of the cone X_+, making normality redundant in Theorem 3.1 (3,915-line Init-only Lean 4 proof)."
+  },
+  "impact": {
+    "what": "Resolves affirmatively both Parts (1) and (2) of Gluck (JMAA 2025) Open Problem 3.2: if every increasing order-bounded sequence in an ordered Banach space X has a supremum, then X_+ is normal, so normality is redundant in Theorem 3.1.",
+    "why_it_matters": "Removes the cone-normality hypothesis from Gluck Theorem 3.1 and shows that countable order-completeness for increasing sequences automatically enforces geometric normality of closed pointed cones in Banach spaces without lattice assumptions.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves both Parts (1) and (2) of Open Problem 3.2 in full generality for all ordered Banach spaces in a 3,915-line Init-only Lean 4 file (zero custom axioms) constructing R, OrderedBanachSpace, l^infty, and the Closed Graph Theorem.",
+    "if_scaled": "If combined with separable-space constructions or net-based order completeness, this positive-operator and closed-graph method from l^infty could help test remaining open problems in Gluck (2025) on Levi and monotone convergence properties.",
+    "limits": "Settles Open Problem 3.2 (Parts 1 and 2) in full generality for real ordered Banach spaces with closed pointed cones; other open problems in Gluck (2025) (such as Section 6 weakly convergent nets covered by PR #2368) are outside scope."
+  }
+}
