@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30110",
+  "supersedes": "ARXC-30110/sntnthb-orb-phys-69-sklyanin",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Constructively resolves ORB-PHYS-60 inside OpenProblemBench (ARXC-30110, arXiv:2610.11118v1; Powell, arXiv:2606.17154) on both square (z=4) and honeycomb (z=3) lattices. Shows how monomer insertions modify Powell's bipartite Grassmann integral: U(1) sublattice charge conservation forces Z=0 whenever k_A != k_B (all same-sublattice pairs vanish identically), while for k_A = k_B dual Z_2 Dirac-string branch cuts Gamma* restore punctured Kasteleyn parity and preserve the spin-sector sum (1/2) sum varpi_p Z_p(M) with exact interior gauge and endpoint invariance. Fujikawa chiral decoupling maps the pi-flux twist sigma_cut^(q) to Lambda^(1/4) e^(i q pi h), which combines with chiral fermion insertions so both chiralities collapse onto scalar magnetic vortices V_{-1}^m on A and V_{+1}^m on B (monodromy -/+ 1, Delta_m = 1/4, subleading spin-1 Delta = 5/4) alongside an exact torus Poisson-summation T-duality and Woodbury/Fisher-Hartwig normalizations C_sq = 2^(-7/12) e^(1/2) A_G^(-6) and C_hc = 2^(-5/6) 3^(1/4) e^(1/2) A_G^(-6). Note: ORB-PHYS-60 is independent of ORB-PHYS-69 (supersedes is set only for the shared ARXC-30110 index). Verified in pure Lean 4.36.0 core (248 decls, standard axioms only) and pure-stdlib Python checks (verify_all.py).",
+  "date": "2026-12-02",
+  "proof_file": "artifacts/sntnthb-orb-phys-60-dimer-monomer-bosonization/DimerMonomerBosonization.lean",
+  "artifact_file": "artifacts/sntnthb-orb-phys-60-dimer-monomer-bosonization/README.md",
+  "references": [
+    "https://arxiv.org/abs/2610.11118v1",
+    "https://huggingface.co/datasets/zyli0627/OpenProblemBench/blob/main/problems/ORB-PHYS-60/README.md",
+    "https://arxiv.org/abs/2606.17154"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30110",
+    "subproblem": "ORB-PHYS-60",
+    "relationship_to_other_arxc_30110_submissions": "Distinct OpenProblemBench subproblem (ORB-PHYS-60: constructive Grassmann-integral bosonization of dimer monomers into magnetic height vortices); independent of ORB-PHYS-69.",
+    "status": "SOLVED_COMPLETE",
+    "lean4_formal_verification": {
+      "file": "DimerMonomerBosonization.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "declarations_audited": 248,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "monomer_sublattice_charge_balance",
+        "same_sublattice_pair_impossible_AA",
+        "same_sublattice_pair_impossible_BB",
+        "bipartite_action_preserves_charge",
+        "berezin_monomer_selection_rule",
+        "dirac_string_interior_gauge_invariance",
+        "dirac_string_endpoint_invariance",
+        "puncture_parity_even",
+        "branch_cut_restores_odd_parity",
+        "powell_varpi_character_orthogonality",
+        "torus_link_coprime_cancellation",
+        "duality_spin_sector_projection",
+        "monomer_A_chiral_collapse",
+        "monomer_B_chiral_collapse",
+        "monomer_vortex_scaling_dim",
+        "monomer_subleading_spin1_dim",
+        "fisher_hartwig_exponent_match"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-orb-phys-60-dimer-monomer-bosonization/verify_all.py"
+  }
+}
