@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21168",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Affirmative resolution of Question 4.12 (Does there exist gaps in R_j(m, n)?) from Pingzhi Yuan, Zilong He, and Lihua You, New result and some open problems on the primitive degree of nonnegative tensors (arXiv:1408.3457, Section 4), disjoint from PR #2284 (Conjecture 4.5, Question 4.2, and Questions 4.11/4.12 only for n in {2,3}) and PR #4898 (Question 4.1), formalized in standalone pure Lean 4 (v4.36.0, Init-only, 3,498 lines, 98 declarations, zero custom axioms). Over any ordered semiring with PosSemiring (instantiated for Nat and NNRat), for every odd n >= 9, every j in Fin n, and every k with n^2 - 6n + 13 <= k <= n^2 - 5n + 5, we prove 1 and n^2 - 4n + 6 lie in R_j(2, n) while k does not lie in R_j(2, n), giving an infinite family of gaps of width n - 7 >= 2 (minimal instance n = 9: 40, 41 not in R_j(2, 9) while 1, 51 in R_j(2, 9)).",
+  "proof_file": "artifacts/sntnthb-primitive-tensor-gaps-q412/Question412Gaps.lean",
+  "artifact_file": "artifacts/sntnthb-primitive-tensor-gaps-q412/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1408.3457",
+    "https://doi.org/10.48550/arxiv.1408.3457",
+    "https://github.com/sntntHb/primitive-tensor-gaps-q412-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:1408.3457 Question 4.12 gaps R_j(m, n)",
+      "Yuan He You 2015 j-primitive tensor gaps",
+      "You Chen Yuan 2017 primitive degree nonnegative tensors"
+    ],
+    "claim_delta": "PR #2284 checked Questions 4.11/4.12 of arXiv:1408.3457 only for n in {2, 3} (where no gaps occur) and PR #4898 addressed Question 4.1. We resolve Question 4.12 affirmatively by proving an infinite family of gaps of width n - 7 in R_j(2, n) for every odd n >= 9 (starting at the exact minimal gap dimension n = 9), proved from first principles in standalone Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Answers Question 4.12 of Yuan-He-You (arXiv:1408.3457) affirmatively: for every odd n >= 9 and every j, R_j(2, n) contains 1 and n^2 - 4n + 6 but omits the entire interval [n^2 - 6n + 13, n^2 - 5n + 5] of width n - 7 (starting with 40, 41 at n = 9).",
+    "why_it_matters": "Establishes that unlike primitive tensor exponents (which have no gaps for m >= 3), the set R_j(m, n) of j-primitive degrees of non-primitive nonnegative tensors exhibits unbounded gaps as n grows, pinpointing n = 9 as the exact minimal dimension for m = 2.",
+    "honest_size": "wall",
+    "honest_size_reason": "Provides a complete affirmative resolution of Question 4.12 from Yuan-He-You (arXiv:1408.3457) with an infinite family of gaps for all odd n >= 9, fully verified from first principles in standalone Init-only Lean 4.",
+    "if_scaled": "If extended to higher-order tensors m >= 3 with n >= 5, this SCC-decomposition and Wielandt-block-counting approach could help determine whether R_j(m, n) also exhibits gaps for m >= 3 and characterize the full exponent set.",
+    "limits": "Resolves Question 4.12 affirmatively via an infinite family of gaps in R_j(2, n) for all odd n >= 9 (disjoint from PRs #2284 and #4898); whether gaps occur in R_j(m, n) for m >= 3, n >= 5 and general Question 4.11 remain open."
+  }
+}
