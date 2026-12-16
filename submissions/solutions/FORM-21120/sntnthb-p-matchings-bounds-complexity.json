@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21120",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Machine-checked resolution of Open Question OP-1 for independent and bipartite matchings (beta_i, beta_i^-, beta_b, beta_b^-) and Open Question OP-5 (NP-completeness via exact polynomial-time Karp reductions from Maximum Independent Set) for four Section-4 P-matchings (beta_i, beta_b, beta_cn, beta_on) from Fenstermacher, Ganguly, Hedetniemi, and Laskar, P-Matchings in Graphs: A Brief Survey with Some Open Problems (arXiv:1805.03334, Congressus Numerantium 231, 2018), strictly disjoint from PRs #2260, #2934, #4381, and #4395, formalized in standalone pure Lean 4 (v4.36.0, Init-only, 2682 lines, zero custom axioms). For OP-1 we prove the sharp upper bounds beta_i <= beta_0, 2*beta_i <= n, beta_i + omega <= n + 1, 2*beta_b + omega <= n + 2, the sharp lower bounds n <= beta_0 + |M|*Delta (maximal independent) and Delta*n <= Delta*beta_0 + |M|*(2*Delta^2 - 2*Delta + 1) plus n <= beta_0 + 2*Delta - 2 for |M|=1 (maximal bipartite), and infinite tightness/separation families K_n and B_D. For OP-5 we prove exact Karp reductions HasIndepSet(G,k) <-> HasIndepMatching(G+K_n,k), HasBipMatching(G+bar(K_n),k), HasCnbrMatching(H(5G),5k), and HasOnbrMatching(H(5G),5k).",
+  "proof_file": "artifacts/sntnthb-p-matchings-bounds-complexity/PMatchingsBoundsAndComplexity.lean",
+  "artifact_file": "artifacts/sntnthb-p-matchings-bounds-complexity/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1805.03334",
+    "https://doi.org/10.48550/arxiv.1805.03334",
+    "https://github.com/sntntHb/p-matchings-bounds-complexity-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:1805.03334 Fenstermacher P-matchings OP-1 OP-5",
+      "independent matching bipartite matching bounds NP-complete",
+      "closed open neighborhood matching beta_cn beta_on Karp"
+    ],
+    "claim_delta": "Disjoint from PRs #2260, #2934, #4381, and #4395 on arXiv:1805.03334 (and excluding Gomes et al. 2021/2023 on disconnected matchings), we establish sharp upper/lower bounds and infinite tightness/separation families (K_n, B_D) for beta_i, beta_i^-, beta_b, beta_b^- (OP-1) and exact polynomial-time Karp reductions from Maximum Independent Set to beta_i, beta_b, beta_cn, beta_on (OP-5) in standalone Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves OP-1 (sharp upper/lower bounds and infinite tightness/separation families for beta_i, beta_i^-, beta_b, beta_b^-) and OP-5 (exact Karp reductions from Independent Set to beta_i, beta_b, beta_cn, beta_on) of arXiv:1805.03334 in Init-only Lean 4.",
+    "why_it_matters": "Completes the extremal bound theory for independent and bipartite matchings (separating beta_b^- from beta_i^- via B_D) and establishes NP-completeness reductions for four previously open Section-4 P-matching parameters in Fenstermacher et al. (2018).",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves OP-1 for independent/bipartite matchings with infinite tightness witnesses and OP-5 for four Section-4 P-matchings (beta_i, beta_b, beta_cn, beta_on) via 17 machine-checked Init-only Lean 4 theorems.",
+    "if_scaled": "If extended with irrendundance conflict gadgets, this 5-copy additive-gap elimination framework could help determine the computational complexity of the remaining Section-4 parameters beta^v_IR and beta^e_IR.",
+    "limits": "Disjoint from PRs #2260, #2934, #4381, #4395 and Gomes et al. (beta_dc); OP-5 complexity for beta^v_IR and beta^e_IR, OP-2 characterizations, and OP-3 Gallai-type parameters in arXiv:1805.03334 remain open."
+  }
+}
