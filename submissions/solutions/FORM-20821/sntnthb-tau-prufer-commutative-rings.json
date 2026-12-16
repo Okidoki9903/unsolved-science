@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20821",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Affirmative resolution of the commutative finite-type conjecture in Problem 11.2 (p. 343) of R. J. Pandey and A. K. Pandey, Purity in Module Theory and Its Relatives: A Survey of Foundations, Recent Advances and Open Problems (Scholars Journal of Physics, Mathematics and Statistics 13(10), 2026, 331-349, DOI 10.36347/sjpms.2026.v13i10.002), formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,743 lines, zero custom axioms). For every commutative ring R with 1 and every hereditary torsion theory tau of finite type with tau(R) = 0 (represented by its Gabriel filter F), we prove TauPrufer.tau_prufer_iff: R is tau-Prufer (every tau-torsion-free R-module is flat) if and only if the ring of quotients R_tau = colim_{I in F} Hom_R(I, R) is von Neumann regular and every finitely generated ideal I with R_tau I = R_tau is projective. The proof builds commutative rings, modules, equational flatness, projectivity, Krull theorem via Bourbaki-Witt, determinant-free Nakayama elimination, projectivity of f.g. flat ideals with zero annihilator, and R_tau from scratch, verified by verify_all.py alongside finite-ring checks. The first sub-question of Problem 11.2 on noncommutative Goldie, Lambek, and Dickson torsion theories remains unformalized.",
+  "proof_file": "artifacts/sntnthb-tau-prufer-commutative-rings/TauPrufer.lean",
+  "artifact_file": "artifacts/sntnthb-tau-prufer-commutative-rings/verify_all.py",
+  "references": [
+    "https://doi.org/10.36347/sjpms.2026.v13i10.002",
+    "https://github.com/sntntHb/tau-prufer-commutative-rings-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Pandey 2026 Problem 11.2 tau-Prufer commutative ring",
+      "tau-torsion-free flat R_tau von Neumann regular",
+      "finite type torsion theory tau-Prufer projective ideal"
+    ],
+    "claim_delta": "First formal proof of the commutative finite-type equivalence in Problem 11.2 of Pandey & Pandey (2026): for any commutative ring R and finite-type hereditary torsion theory tau with tau(R) = 0, R is tau-Prufer iff R_tau is von Neumann regular and every finitely generated ideal I with R_tau I = R_tau is projective (TauPrufer.tau_prufer_iff in Init-only Lean 4)."
+  },
+  "impact": {
+    "what": "Proves affirmatively Problem 11.2 (second part) of Pandey & Pandey (2026): for commutative R and finite-type tau with tau(R)=0, R is tau-Prufer iff R_tau is von Neumann regular and every f.g. ideal I with R_tau I = R_tau is projective.",
+    "why_it_matters": "Characterizes commutative tau-Prufer rings entirely in terms of von Neumann regularity of the ring of quotients R_tau and projectivity of f.g. ideals extending to R_tau, unifying classical Prufer and semihereditary criteria under finite-type torsion theories.",
+    "honest_size": "wall",
+    "honest_size_reason": "Establishes both directions of the commutative finite-type tau-Prufer equivalence in full generality (2,743-line Init-only Lean 4 proof, zero custom axioms, TauPrufer.tau_prufer_iff) with finite-ring Python verification.",
+    "if_scaled": "If extended beyond finite-type commutative torsion theories, the dual-basis and idempotent-splitting machinery here could help formalize characterizations for noncommutative Goldie, Lambek, and Dickson torsion theories.",
+    "limits": "Formalizes the exact commutative finite-type conjecture (second part of Problem 11.2); the first sub-question of Problem 11.2 on general noncommutative Goldie, Lambek, and Dickson torsion theories is analyzed in REPORT.md and left unformalized."
+  }
+}
