@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20739",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Complete resolution of Problem 7 from G. Alkauskas, Algebraic functions with Fermat property, eigenvalues of transfer operator and Riemann zeros, and other open problems (arXiv:1609.09842, Section 4), disjoint from PR #2356 (Problem 3) and PR #4731 (Problem 11), formalized in standalone pure Lean 4 (v4.36.0, Init-only, 601 lines, 42 declarations, zero custom axioms). For the cyclic cubic norm form T(a,b,c) = a^3 - b^3 - c^3 - 3ab^2 - 3ac^2 + 3abc + 6b^2c - 3bc^2 of Q(alpha) (alpha^3 - 3alpha + 1 = 0), we prove over every characteristic-0 integral domain R (in particular C) that f, h : Z -> R satisfy T(f(a),f(b),f(c)) = h(T(a,b,c)) for all a,b,c in Z if and only if either f is constant C with h = -C^3 on Im(T), or f(n) = lam * n with h(m) = lam^3 * m on Im(T). As a corollary, setting f = h recovers Alkauskas's 2005 five-solution theorem.",
+  "proof_file": "artifacts/sntnthb-alkauskas-problem-7-norm-form/Problem7NormForm.lean",
+  "artifact_file": "artifacts/sntnthb-alkauskas-problem-7-norm-form/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1609.09842",
+    "https://doi.org/10.48550/arxiv.1609.09842",
+    "https://github.com/sntntHb/alkauskas-problem-7-norm-form-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:1609.09842 Alkauskas Problem 7 norm form",
+      "T(f(a), f(b), f(c)) = h(T(a, b, c)) cubic norm",
+      "Zannier Alkauskas norm form functional equation"
+    ],
+    "claim_delta": "Previously only the diagonal case f = h of Alkauskas's Problem 7 (arXiv:1609.09842, Section 4) had been resolved (Alkauskas 2005). Disjoint from PR #2356 (Problem 3) and PR #4731 (Problem 11), we classify all pairs f, h : Z -> R over every characteristic-0 integral domain (including C), proving no non-trivial periodic or character solutions exist via norm-n^3 collisions and Galois-automorphism quadratic elimination."
+  },
+  "impact": {
+    "what": "Completely classifies all pairs f, h : Z -> R (for any char-0 integral domain R, including C) satisfying T(f(a),f(b),f(c)) = h(T(a,b,c)) for the cyclic cubic norm form T of Q(alpha), proving only constant and linear families exist and resolving Alkauskas Problem 7.",
+    "why_it_matters": "Contrasts sharply with Zannier's classification for the binary quadratic form a^2 + b^2 by ruling out all non-trivial periodic and character solutions for the cyclic cubic norm form, while recovering Alkauskas's 2005 f = h theorem as a direct corollary.",
+    "honest_size": "wall",
+    "honest_size_reason": "Provides a complete machine-verified classification resolving Problem 7 (Section 4) of Alkauskas (arXiv:1609.09842) over all characteristic-0 integral domains in standalone Init-only Lean 4.",
+    "if_scaled": "If extended to higher-degree cyclic or totally real number-field norm forms, this Galois-automorphism collision and quadratic elimination method could help classify functional-equation symmetries of general norm forms.",
+    "limits": "Resolves Problem 7 of arXiv:1609.09842 (disjoint from PRs #2356 and #4731); other open problems in the same paper (such as eigenvalue and transfer-operator questions) remain open."
+  }
+}
