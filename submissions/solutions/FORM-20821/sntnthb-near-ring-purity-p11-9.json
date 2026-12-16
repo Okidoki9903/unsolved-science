@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20821",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Substantial resolution of Open Problem 11.9 (Purity for Near-Ring Modules, p. 345) from R. J. Pandey and A. K. Pandey, Purity in Module Theory and Its Relatives: A Survey of Foundations, Recent Advances and Open Problems (Scholars Journal of Physics, Mathematics and Statistics 13(10), 2026, 331-349, DOI 10.36347/sjpms.2026.v13i10.002), strictly disjoint from PR #4975 (Problem 11.2) and PR #4984 (Problem 11.10), formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,675 lines, 17 main theorems, zero custom axioms). Formalizes positive-primitive purity IsPPPure (analogue of (P3)) and homomorphic purity IsHomPure (analogue of (P2)) for N-groups over zero-symmetric right near-rings with 1; proves exact separation (P2) != (P3) for N-ideals via the split ideal K_4 in twisted B_4-group Gamma_4 over B_4 = F_2 x F_2; proves the Near-Ring Fieldhouse Theorem for all commutative rings as near-rings (commRing_fieldhouse_iff: every R-subgroup of every unital zero-symmetric R-group is pp-pure iff |R| <= 2, using Heisenberg H_3(F) for char != 2, Frobenius-twisted Gamma_Frob(F) for char = 2 and |F| >= 4, and Gamma_4 over B_4); exhibits the non-ring VNR obstruction M_0(Z_3) on H_3(F_3); and formalizes Section 9.2 prime notions (0-prime, 3-prime, completely prime, equiprime) for pure N-ideals (all_ideals_pure_zeroPrime_iff_meetIrreducible, leftDistrib_domain_pure_ideals_trivial, and separating witnesses in B_4 and M_0(Z_3)). Unrestricted Fieldhouse classification for arbitrary non-commutative/non-distributive near-rings (e.g., M_0(S_3)) remains open.",
+  "proof_file": "artifacts/sntnthb-near-ring-purity-p11-9/NearRingPurity.lean",
+  "artifact_file": "artifacts/sntnthb-near-ring-purity-p11-9/verify_all.py",
+  "references": [
+    "https://doi.org/10.36347/sjpms.2026.v13i10.002",
+    "https://github.com/sntntHb/near-ring-purity-p11-9-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Pandey 2026 Problem 11.9 purity near-ring modules",
+      "zero-symmetric near-ring pp-purity Fieldhouse theorem",
+      "near-ring pure ideal equiprime 3-prime completely prime"
+    ],
+    "claim_delta": "Strictly disjoint from PR #4975 (Problem 11.2) and PR #4984 (Problem 11.10), we formalize pp-purity vs homomorphic purity for N-groups (proving (P2) != (P3) on split N-ideals), establish the complete Fieldhouse characterization |R| <= 2 for all commutative rings as near-rings plus non-ring VNR obstruction M_0(Z_3), and classify pure N-ideals against Section 9.2 prime notions in 2,675 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves all three core components of Pandey & Pandey (2026) Problem 11.9 on purity for near-ring modules: (P2) != (P3) separation for split N-ideals, complete commutative Fieldhouse theorem |R| <= 2 plus M_0(Z_3) obstruction, and pure-ideal prime relations.",
+    "why_it_matters": "Shows that even for commutative rings treated as near-rings, dropping additivity of N-group actions collapses the Fieldhouse theorem from all VNR rings down to |R| <= 2, while cleanly separating homomorphic and pp-purity on split N-ideals.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes all 17 theorems (inductive NTerm syntax, pp/hom purity, B_4/Heisenberg/Frobenius/M_0(Z_3) obstructions, commRing_fieldhouse_iff, and 0/3/completely/equiprime ideal theorems) in 2,675 lines of Init-only Lean 4.",
+    "if_scaled": "If extended with non-abelian twisted N-group constructions over simple non-commutative VNR near-rings such as M_0(S_3), this pp-purity obstruction method could settle the unrestricted near-ring Fieldhouse classification.",
+    "limits": "Settles pp-purity foundations, (P2) != (P3) separation, the Fieldhouse characterization for all commutative rings as near-rings, non-ring VNR M_0(Z_3), and Section 9.2 prime notions; arbitrary non-commutative/non-distributive near-rings remain open."
+  }
+}
