@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Complete resolution of Question 34 (q:growth, Growth function over finite fields: describe the image of f(X) = |Aut(X)| / dim(X) on perfect, nilpotent, and non-degenerate evolution algebras over a finite field F_q) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from all 9 prior FORM-20857 PRs (#2287, #3542, #3615, #3617, #4215, #4962, #4970, #4978, #4983), formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,717 lines, zero custom axioms). The master theorem EvoGrowth.question34_growth_over_finite_fields proves that over EVERY finite field K (arbitrary order q >= 2, arbitrary characteristic), f(X) maps every nonzero finite-dimensional evolution K-algebra into Q_{>0} (growth_finite_and_pos) and its image is ALL of Q_{>0} on all three classes: (1) perfect evolution K-algebras (perfect_growth_image) via loopless digraphs Delta(a,b,s) with Aut(A_Delta) ~= Fin a x Fin b; (2) non-degenerate evolution K-algebras (nondegenerate_growth_image); (3) nilpotent evolution K-algebras (nilpotent_growth_image) via A(a,s) = B_a + C_s with explicit bijection Aut(A(a,s)) ~= mu_2(K) x K^a x K x GL_a(K) x K^a independent of s >= 4 and cyclic column-shift divisibility a | |GL_a(K)|, plus non-vacuity instances F_2 and F_3.",
+  "proof_file": "artifacts/sntnthb-evolution-growth-finite-fields-q34/GrowthFiniteFields.lean",
+  "artifact_file": "artifacts/sntnthb-evolution-growth-finite-fields-q34/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/evolution-growth-finite-fields-q34-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Question 34 growth function finite",
+      "evolution algebra Aut(X) dim(X) finite field Q_{>0}",
+      "nilpotent evolution algebra automorphism group finite field"
+    ],
+    "claim_delta": "Strictly disjoint from all 9 existing FORM-20857 PRs (#2287, #3542, #3615, #3617, #4215, #4962, #4970, #4978, #4983), we resolve Question 34 (q:growth) of arXiv:2610.22248 over every finite field F_q: the image of f(X) = |Aut(X)|/dim(X) is all of Q_{>0} on perfect, non-degenerate, and nilpotent evolution F_q-algebras (3,717 lines of Init-only Lean 4)."
+  },
+  "impact": {
+    "what": "Resolves Question 34 (q:growth) of arXiv:2610.22248: over every finite field F_q (arbitrary q >= 2 and characteristic), the automorphism growth function f(X) = |Aut(X)| / dim(X) has image equal to all of Q_{>0} on perfect, non-degenerate, and nilpotent evolution algebras.",
+    "why_it_matters": "Completes the finite-field counterpart to Theorem 16 of arXiv:2610.22248 across all three requested classes, including an explicit stabilization bijection for Aut(B_a + C_s) in the nilpotent case where automorphisms cannot be realized by rigid digraphs.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes all 5 main theorems (growth_finite_and_pos, perfect_growth_image, nondegenerate_growth_image, nilpotent_growth_image, question34_growth_over_finite_fields) and F_2, F_3 instances in 3,717 lines of Init-only Lean 4.",
+    "if_scaled": "If adapted with explicit automorphism-group stabilization gadgets, this B_a + C_s and digraph-encoding technique could quantify growth-function images for restricted subclasses such as idempotent-free or fixed-nilpotency-index evolution algebras.",
+    "limits": "Settles Question 34 (q:growth) in full generality over every finite field F_q for perfect, non-degenerate, and nilpotent evolution algebras; other open questions in arXiv:2610.22248 remain outside scope."
+  }
+}
