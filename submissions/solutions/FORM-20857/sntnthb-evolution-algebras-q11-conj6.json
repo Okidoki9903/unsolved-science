@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Affirmative resolution of the second subquestion of Question 11 (q:fields: does the class F_n of fields over which every perfect n-dimensional evolution algebra has a nonzero idempotent depend on n?) unconditionally in characteristic 0, together with resolution of Conjecture 6 (c:uniqueidemp) in dimension n = 3 over C, from Kaygorodov, Martin Gonzalez, and Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from PRs #2287, #3542, #3615, #3617, #4215, #4962, #4970. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 6,869 lines, zero custom axioms). Constructing Q, R, C, formal Laurent series, and the 6-power Puiseux field K_7 = Union_{k >= 0} C((t^{1/6^k})) from scratch, we prove K7_in_F2_and_not_in_F3 (K_7 in F_2 via square/cube roots and Cardano formula, while the Z_3-circulant 3D perfect algebra A_3(t) forces 729 z_0^7 = t^3 (z_0+1)^2 (1-8 z_0)^2 with valuation 3/7 not in Z[1/6], so K_7 not in F_3). At t = 0, A_3(0) breaks the S_3-symmetry obstruction to achieve m = 2, and together with 6 explicit 3D perfect algebras proves conjecture6_dim3_complex for all m in {2..8}. Full characterization of F_n (n >= 3) and Conjecture 6 for n >= 4 remain open.",
+  "proof_file": "artifacts/sntnthb-evolution-algebras-q11-conj6/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-evolution-algebras-q11-conj6/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/evolution-algebras-q11-conj6-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Question 11 fields depend on n",
+      "Kaygorodov 2610.22248 Conjecture 6 unique idempotent",
+      "perfect 3D evolution algebra unique nonzero idempotent"
+    ],
+    "claim_delta": "Strictly disjoint from existing FORM-20857 PRs (#2287, #3542, #3615, #3617, #4215, #4962, #4970), we prove F_2 is not contained in F_3 in char 0 via K_7 = Puiseux6(C) (settling Question 11 dependence on n) and settle Conjecture 6 in dimension 3 over C for all m in {2..8} via the Z_3-circulant family A_3(t) in Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Question 11 (second subquestion: F_n depends on n, proved via K_7 = Puiseux6(C) in F_2 \\ F_3) and Conjecture 6 in dim 3 over C (all m in {2..8}) from arXiv:2610.22248 in Init-only Lean 4.",
+    "why_it_matters": "Shows that existence of nonzero idempotents in perfect evolution algebras genuinely depends on dimension even in char 0 (via a degree-7 valuation obstruction) and breaks the S_3-symmetry obstruction for unique nonzero idempotents in dim 3.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs Q, R, C, formal Laurent series, and K_7 = Puiseux6(C) from scratch in 6,869 lines of Init-only Lean 4 (zero custom axioms) to prove K7_in_F2_and_not_in_F3 and conjecture6_dim3_complex.",
+    "if_scaled": "If extended to Z_n-circulant perturbations of prime degree 2^n - 1, this valuation-obstruction and Puiseux-field method could help separate F_n from F_{n+1} and test Conjecture 6 in dimensions n >= 4.",
+    "limits": "Settles Question 11 dependence on n (F_2 not subset F_3) and Conjecture 6 for n = 3 over C; full field-theoretic characterization of F_n for n >= 3 and Conjecture 6 for n >= 4 remain open."
+  }
+}
