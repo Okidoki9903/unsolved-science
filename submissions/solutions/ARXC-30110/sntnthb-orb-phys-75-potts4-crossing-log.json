@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30110",
+  "supersedes": "ARXC-30110/sntnthb-orb-phys-69-sklyanin",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves ORB-PHYS-75 inside OpenProblemBench (ARXC-30110, arXiv:2610.11118v1; Fukushima & Sakai, arXiv:1904.00406), deriving the 1/log(LM) finite-size correction to the critical 4-state Potts spin-cluster crossing probability. From c=1, kappa=4 BCFT W(2,4,4) = SU(2)_1/D_2: (i) level-2 BPZ null vector (with Frobenius log cancelled by L_{-1}I=0), rank-2 KZ system, Verlinde fusion, and Schwarz-Christoffel Landen duality yield P(r)=1-x; (ii) bulk perturbation by the unique S_4-invariant (1,1) marginal primary Phi_marg (1-loop running coupling g(LM) = -1/(pi log(LM/a_0))) with orbifold signs (+1,-1,-1) yields -G_orb(x)/log(LM/a_0) where G_orb(x) = x^2 log x - (1-x)^2 log(1-x) (cross-checked pointwise against free-boson vertex-operator kernels), while boundary j_1 is excluded by (12)(34) symmetry and beta=0; on non-self-matching Z^2, free-boson charge neutrality fixes the 5-pt bulk 4-arm BPZ correlator F_5 whose exact 2D integral gives (pi/2) S_4arm(x) with S_4arm(x) = -[x log x + (1-x) log(1-x)], RG exponent alpha_4 = +1, and selection rule C_{O_{0,2}, O_{0,2}}^{O_{0,2}} = 0; (iii) universality separation quantitatively reproduces arXiv:1904.00406 Fig. 5 (RMSE=0.00244) and Fig. 4 (RMSE=0.00384). Note: ORB-PHYS-75 is independent of ORB-PHYS-69 (supersedes is set only for the shared ARXC-30110 index). Verified in pure Lean 4.36.0 core (213 decls, standard axioms only) and pure-stdlib Python checks (verify_all.py).",
+  "date": "2026-12-02",
+  "proof_file": "artifacts/sntnthb-orb-phys-75-potts4-crossing-log/Potts4CrossingLog.lean",
+  "artifact_file": "artifacts/sntnthb-orb-phys-75-potts4-crossing-log/README.md",
+  "references": [
+    "https://arxiv.org/abs/2610.11118v1",
+    "https://huggingface.co/datasets/zyli0627/OpenProblemBench/blob/main/problems/ORB-PHYS-75/README.md",
+    "https://arxiv.org/abs/1904.00406",
+    "https://arxiv.org/abs/2601.16951"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30110",
+    "subproblem": "ORB-PHYS-75",
+    "relationship_to_other_arxc_30110_submissions": "Distinct OpenProblemBench subproblem (ORB-PHYS-75: 1/log(LM) finite-size scaling of critical 4-state Potts crossing probability); independent of ORB-PHYS-69.",
+    "status": "SOLVED_COMPLETE",
+    "lean4_formal_verification": {
+      "file": "Potts4CrossingLog.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "declarations_audited": 213,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "centralCharge_at_kappa4",
+        "h21_at_kappa4",
+        "crossing_prob_at_kappa4",
+        "bpz_ode_Z1_at_kappa4",
+        "G_orb_antisym",
+        "G_orb_eq_two_F_U1_sub_F_SU2",
+        "w244_S_unitary",
+        "verlinde_AB_CD",
+        "boundary_reflection_signs_AB_CD",
+        "S_4arm_sym",
+        "cyclic_partial_fraction_num",
+        "rho4_w_partial_fraction",
+        "coulomb_gas_alpha4_identity",
+        "winding_charge_selection_rule",
+        "free_boson_f5_charge_neutrality_unique",
+        "free_boson_Z1_factorization"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-orb-phys-75-potts4-crossing-log/verify_all.py"
+  }
+}
