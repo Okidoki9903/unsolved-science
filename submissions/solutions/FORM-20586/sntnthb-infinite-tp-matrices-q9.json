@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20586",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Machine-checked resolution in both directions of Question (9) (Section 4.3, p. 12) from Karlheinz Grochenig, Infinite totally positive matrices: some open problems (Acta Scientiarum Mathematicarum, August 2026, DOI 10.1007/s44146-026-00264-3), strictly disjoint from PR #2362 (Gaussian zeros), plus the non-banded one-sided exponential Toeplitz variation-diminishing theorem (base case of Problem 4.12 for finite-type Polya frequency functions), formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 6397 lines, zero custom axioms). We prove Schoenberg's finite variation-diminishing theorem from scratch over Q (Cauchy-Binet, maximal-minor reduction, strict total positivity of G_M via rearrangement inequality), disprove Question (9) D^pm(Ac) <= D^pm(c) in general via three explicit bounded surjective infinite TP families \u2014 Z x Z (A^(m)_{j,k} = delta_{mj,k}, 1/m vs 1), N x N (delta_{2^j,k}, extreme 0 vs 1), and the strictly positive exponentially decaying Polya frequency collocation matrix K_{j,k} = 2^{-|2j-k|} (1/2 vs 1, proved TP via Green's matrix factorization) \u2014 and prove the sharp positive Beurling-density variation-diminishing theorems for all banded infinite TP matrices on Z x Z and for non-banded one-sided exponential Toeplitz matrices (c_k = y_k - r y_{k-1}, r > 0). Problem 2.4 and infinite-type Problem 4.12 remain open.",
+  "proof_file": "artifacts/sntnthb-infinite-tp-matrices-q9/InfiniteTotallyPositive.lean",
+  "artifact_file": "artifacts/sntnthb-infinite-tp-matrices-q9/verify_all.py",
+  "references": [
+    "https://doi.org/10.1007/s44146-026-00264-3",
+    "https://github.com/sntntHb/infinite-tp-matrices-q9-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Infinite totally positive matrices Grochenig Question 9",
+      "Beurling density sign changes infinite totally positive",
+      "Grochenig Acta Sci Math 2026 variation diminishing"
+    ],
+    "claim_delta": "Disjoint from PR #2362 (Gaussian zeros) on Grochenig (Acta Sci. Math. 2026), we settle Question (9) in both directions: disproving D^pm(Ac) <= D^pm(c) even for strictly positive exponentially decaying Polya frequency collocation matrices K_{j,k} = 2^{-|2j-k|} (and 0-vs-1 on N x N), while proving the sharp positive theorem for all banded infinite TP matrices and non-banded one-sided exponential Toeplitz matrices in Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Question (9) of Grochenig (Acta Sci. Math. 2026) in both directions in Init-only Lean 4: disproves D^pm(Ac) <= D^pm(c) even for strictly positive Polya collocation matrices, and proves it for all banded infinite TP and exponential Toeplitz matrices.",
+    "why_it_matters": "Identifies index compression as the exact obstruction to Beurling-density variation diminution for infinite totally positive matrices, showing boundedness, surjectivity, strict positivity, and exponential decay do not prevent density inflation while finite bandwidth restores D^pm(Ac) <= D^pm(c).",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Question (9) of Grochenig (2026) in both directions (6,397 lines of Init-only Lean 4, including Schoenberg's finite theorem from scratch) plus the base exponential Toeplitz case of Problem 4.12.",
+    "if_scaled": "If extended with uniform sign-change bounds across infinite-product Polya frequency kernels, this recurrence and window-counting framework could help investigate Problem 4.12 for infinite-type Polya frequency functions.",
+    "limits": "Resolves Question (9) and the one-sided exponential Toeplitz case of Grochenig (2026, disjoint from PR #2362); Problem 2.4 and infinite-type Problem 4.12 remain open."
+  }
+}
