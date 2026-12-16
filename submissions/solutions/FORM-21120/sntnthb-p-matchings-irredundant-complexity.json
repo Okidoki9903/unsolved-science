@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21120",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Machine-checked resolution of Open Question OP-5 (Computational Complexity) for both remaining Section-4 P-matching classes \u2014 vertex-irredundant matchings (beta^v_IR, Definition 4.1) and edge-irredundant matchings (beta^e_IR, Definition 4.2) \u2014 from Fenstermacher, Ganguly, Hedetniemi, and Laskar, P-Matchings in Graphs: A Brief Survey with Some Open Problems (arXiv:1805.03334, Congressus Numerantium 231, 2018), strictly disjoint from PRs #2260, #2934, #4381, #4395, and #4969 (and excluding Gomes et al. on beta_dc), formalized in standalone pure Lean 4 (v4.36.0, Init-only, 1986 lines, zero custom axioms). Combined with PR #4969 (beta_i, beta_b, beta_cn, beta_on), this resolves OP-5 for all six Section-4 P-matching classes. We prove the literal Definition 4.2 external-neighbor characterization, hierarchy beta^v_IR <= beta^e_IR, unbounded complete-graph separation beta^v_IR(K_n) = 0 vs beta^e_IR(K_n) >= floor((n-1)/2) for n >= 3, an exact O(n^2)-vertex Karp reduction HasIndepSet(G,k) <-> HasVertexIrredMatching(S(B_{n+1}(G)), (n+1)k) onto split graphs, and a linear-size (2n + 4m + 8 vertices) Karp reduction HasIndepSet(G,k) <-> HasEdgeIrredMatching(H(2G_+), k + 2m + 3).",
+  "proof_file": "artifacts/sntnthb-p-matchings-irredundant-complexity/IrredundantMatchingsComplexity.lean",
+  "artifact_file": "artifacts/sntnthb-p-matchings-irredundant-complexity/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1805.03334",
+    "https://doi.org/10.48550/arxiv.1805.03334",
+    "https://github.com/sntntHb/p-matchings-irredundant-complexity-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:1805.03334 vertex edge irredundant matching NP",
+      "beta^v_IR beta^e_IR complexity Fenstermacher",
+      "irredundant matching split graphs Karp reduction"
+    ],
+    "claim_delta": "Disjoint from PRs #2260, #2934, #4381, #4395, and #4969 on arXiv:1805.03334, we prove exact polynomial-time Karp reductions from Maximum Independent Set to both remaining Section-4 P-matching parameters: beta^v_IR (even restricted to split graphs, O(n^2) vertices) and beta^e_IR (linear size 2n + 4m + 8 vertices), together with their exact Definition 4.2 characterization and K_n separation."
+  },
+  "impact": {
+    "what": "Resolves OP-5 complexity for both remaining Section-4 P-matching classes of arXiv:1805.03334 in Init-only Lean 4 via exact Karp reductions from Independent Set to beta^v_IR (restricted to split graphs) and beta^e_IR (linear size 2n + 4m + 8).",
+    "why_it_matters": "Together with PR #4969 (beta_i, beta_b, beta_cn, beta_on), finishes the computational complexity classification (OP-5) for all six Section-4 P-matching parameters introduced by Fenstermacher et al. (2018), proving beta^v_IR is NP-hard even on split graphs.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves OP-5 for both vertex-irredundant and edge-irredundant matchings via 9 machine-checked Init-only Lean 4 theorems (1,986 lines), while OP-2 and OP-3 of arXiv:1805.03334 remain open.",
+    "if_scaled": "If extended to parameterized or special-graph-class complexity (such as trees, bipartite, or bounded-treewidth graphs), these split-graph and 2-copy gadget constructions could help delineate the exact P vs NP-complete boundary for irredundant matchings.",
+    "limits": "Disjoint from PRs #2260, #2934, #4381, #4395, #4969 and Gomes et al. (beta_dc); OP-2 characterizations of maximum P-matchings and OP-3 non-circular Gallai-type parameters in arXiv:1805.03334 remain open."
+  }
+}
