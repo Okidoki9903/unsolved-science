@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20739",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-17",
+  "summary": "Resolution of the global algebraic quotient F/(D+Z[x]+P) and the explicitly named rational quotient P_empty (plus the torsion contrast in A_empty) from Section 1, Problem 2 of G. Alkauskas, Algebraic functions with Fermat property, eigenvalues of transfer operator and Riemann zeros, and other open problems (arXiv:1609.09842), strictly disjoint from existing FORM-20739 PRs (#2356 Problem 3, #4731 Problem 11, #4966 Problem 7, #4968 Problem 12), formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 8,223 lines, 317 theorems/lemmas, zero custom axioms). The main theorems prove: (1) alg_quotient_iso_directSumQ: F/(D+Z[x]+P) is isomorphic to the countable direct sum of Q; (2) rat_quotient_iso_directSumQ: P_empty = F_empty/(D_empty+Z[x]+P_empty) is isomorphic to the countable direct sum of Q, supported by differential descent isRat_of_isAlg_xDeriv proving U in Q(x) whenever U is algebraic over Q(x) and x*U'(x) in Q(x); and (3) A_empty_has_torsion_of_every_order: for every m >= 1, T_m(x) = x/(1-x)^(m+1) in F_empty has exact order m in A_empty = F_empty/(D_empty+Z[x]).",
+  "proof_file": "artifacts/sntnthb-alkauskas-problem-2-fermat-groups/FermatPropertyGroups.lean",
+  "artifact_file": "artifacts/sntnthb-alkauskas-problem-2-fermat-groups/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1609.09842",
+    "https://github.com/sntntHb/alkauskas-problem-2-fermat-groups-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Alkauskas 1609.09842 Problem 2 Fermat property quotient",
+      "Alkauskas Fermat property P_empty direct sum Q",
+      "algebraic functions Fermat property quotient group torsion"
+    ],
+    "claim_delta": "Strictly disjoint from existing FORM-20739 PRs (#2356 Problem 3, #4731 Problem 11, #4966 Problem 7, #4968 Problem 12), we determine the abelian group structure of F/(D+Z[x]+P) and P_empty (both isomorphic to the countable direct sum of Q) and establish exact torsion of every order m >= 1 in A_empty via 8,223 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Determines the abelian group structure of F/(D+Z[x]+P) and the explicitly named rational group P_empty from Alkauskas Problem 2 (arXiv:1609.09842) as countable direct sums of Q, and proves A_empty contains elements of exact order m for every m >= 1.",
+    "why_it_matters": "Establishes that quotienting by power-substituted series P eliminates all torsion and turns both the full algebraic and rational Fermat-property quotients into countable-rank Q-vector spaces, while differential descent identifies D_empty intrinsically inside Q(x).",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes alg_quotient_iso_directSumQ, rat_quotient_iso_directSumQ, isRat_of_isAlg_xDeriv, and A_empty_has_torsion_of_every_order from scratch in 8,223 lines of Init-only Lean 4 with standard axioms only.",
+    "if_scaled": "If combined with root-of-unity closure analysis for finite extensions Q(x, U), this prime-sieving and arithmetic-progression extraction framework could help classify A_U and P_U for cyclotomic or Galois algebraic function fields.",
+    "limits": "Determines F/(D+Z[x]+P), P_empty, and the torsion spectrum of A_empty in Problem 2; the structure of A_U and P_U for arbitrary proper algebraic extensions Q(x, U) and other numbered problems in arXiv:1609.09842 remain open."
+  }
+}
