@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20522",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Negative resolution of Open Problem 2.5 (op:oc-norm) and affirmative resolution of the companion question following Lemma 2.8 from Jochen Gluck, Increasing sequences in ordered Banach spaces - New theorems and open problems (J. Math. Anal. Appl. 551(2), 2025, 129694, DOI 10.1016/j.jmaa.2025.129694, arXiv:2409.19768), strictly disjoint from PR #2368 (Section 6 weakly convergent nets) and PR #4977 (Open Problem 3.2), formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,962 lines, zero custom axioms). The concrete ordered Banach space SplitLimit = {(a, b, x) in R x R x c : lim_{k -> infty} x_k = a + b} equipped with the supremum norm and coordinatewise cone has a closed, pointed, normal (C = 1), generating cone (order unit (1/2, 1/2, 1, 1, ...)). We prove open_problem_2_5_counterexample (every increasing net over any directed set that has a supremum u converges in norm to u, yet SplitLimit fails the Levi property) and normal_cone_minimal_upper_bound_without_supremum (the increasing order-bounded sequence (0, 0, 1_{<n}) has distinct minimal upper bounds (1, 0, 1, ...) and (0, 1, 1, ...) and hence no supremum).",
+  "proof_file": "artifacts/sntnthb-ordered-banach-open-problem-2-5/OpenProblem25.lean",
+  "artifact_file": "artifacts/sntnthb-ordered-banach-open-problem-2-5/verify_all.py",
+  "references": [
+    "https://doi.org/10.1016/j.jmaa.2025.129694",
+    "https://arxiv.org/abs/2409.19768",
+    "https://github.com/sntntHb/ordered-banach-open-problem-2-5-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Gluck 2409.19768 Open Problem 2.5 order continuous norm",
+      "ordered Banach space increasing net supremum Levi",
+      "normal cone minimal upper bound without supremum"
+    ],
+    "claim_delta": "Strictly disjoint from PR #2368 (Section 6) and PR #4977 (Open Problem 3.2), we refute Open Problem 2.5 (op:oc-norm) and settle the companion question after Lemma 2.8 in Gluck (JMAA 2025, arXiv:2409.19768) via the explicit normal-generating ordered Banach space SplitLimit in Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Gluck (JMAA 2025) Open Problem 2.5 (op:oc-norm) and settles the Lemma 2.8 companion question via SplitLimit = {(a,b,x) in R^2 x c : lim x_k = a+b}: every increasing net with a supremum converges in norm, yet the Levi property fails.",
+    "why_it_matters": "Shows that in general ordered Banach spaces (even with a normal, generating cone), order-continuity for all increasing nets with suprema strictly fails to imply the Levi property, separating it from the Banach-lattice setting.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the complete counterexample SplitLimit, universe-polymorphic net convergence to suprema, failure of the Levi property, and distinct minimal upper bounds in 3,962 lines of Init-only Lean 4 (zero custom axioms).",
+    "if_scaled": "If generalized to other coupled-limit subspaces of c or C(K), this coordinate-splitting construction could test further order-continuity and minimal-upper-bound phenomena in non-lattice ordered Banach spaces.",
+    "limits": "Settles Open Problem 2.5 (op:oc-norm) and the Lemma 2.8 companion question in full generality; other open problems in Gluck (2025) (such as Open Problem 3.2 in PR #4977 and Section 6 in PR #2368) are outside scope."
+  }
+}
