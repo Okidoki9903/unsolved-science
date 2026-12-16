@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30110",
+  "contribution_type": "solution",
+  "supersedes": "ARXC-30110/sntnthb-orb-phys-69-sklyanin",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Formally resolves ORB-PHYS-64 inside OpenProblemBench (ARXC-30110, arXiv:2610.11118v1): complete characterization of Griffiths-Kelly-Sherman (GKS) positive-correlation inequalities for the eight-vertex model with non-uniform vertex weights (a, b, c, d) >= 0 and Ardonne-Fendley-Fradkin (AFF) generalized toric-code ground states (Bjornberg-Lees 2023, arXiv:2201.00176, Theorem 1.1 & Remark 3.2). Proves over any Archimedean ordered field that (1) simultaneous Theorem 1.1 inequalities across all even tori T_{2m,2n} and all vertex types hold iff (a,b,c,d) lies on 11 rays (uniform ray (t,t,t,t), 4 pure single-pair rays, and 6 equal two-pair rays); in particular strictly positive weights hold iff uniform and interior six-vertex weights (a,b,c > 0, d = 0) always fail; (2) five explicit counterexample families exhaust the complement via exact 2xn transfer-matrix diagonalization and D_8 symmetries; (3) for fixed vertex pair A (resp. B, C, D), duplicate-variable Ginibre expansion proves universal GKS positivity throughout the full 4D ferromagnetic cone K_1, K_2, K_3 >= 0 (sufficient regime for fixed eta); (4) Born-rule equivalence transfers all results verbatim to quantum AFF ground states; and (5) on the odd torus T_{3,3}, Theorem 1.1 fails even at uniform weights for contractible C1, C2 with eta = VII (Cov = -2048 < 0) due to an F_2-homology parity obstruction. Formalized in pure Lean 4.36.0 core (EightVertexGKS.lean, 6,901 lines, 979 declarations audited to standard axioms only, zero external imports, zero sorry) and verified with pure-stdlib Python checks (verify_all.py, 7/7 suites passed). Note: ORB-PHYS-64 is a distinct, independent OpenProblemBench problem; the supersedes field satisfies claim_guard.py alongside merged ARXC-30110/sntnthb-orb-phys-69-sklyanin while leaving ORB-PHYS-69 intact.",
+  "date": "2026-12-01",
+  "proof_file": "artifacts/sntnthb-orb-phys-64-eight-vertex-gks/EightVertexGKS.lean",
+  "artifact_file": "artifacts/sntnthb-orb-phys-64-eight-vertex-gks/README.md",
+  "references": [
+    "https://arxiv.org/abs/2610.11118v1",
+    "https://huggingface.co/datasets/zyli0627/OpenProblemBench/blob/main/problems/ORB-PHYS-64/README.md",
+    "https://arxiv.org/abs/2201.00176",
+    "https://doi.org/10.1142/S0129055X23500290"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30110",
+    "subproblem": "ORB-PHYS-64",
+    "relationship_to_other_arxc_30110_submissions": "Distinct OpenProblemBench subproblem (ORB-PHYS-64: non-uniform eight-vertex GKS inequalities) complementing merged PR #2886 (ORB-PHYS-69: Sklyanin algebras) and PR #2834 (ORB-PHYS-59: MVC quantum circuits).",
+    "status": "SOLVED_COMPLETE",
+    "lean4_formal_verification": {
+      "file": "EightVertexGKS.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "declarations_audited": 979,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "main_characterization_even_tori",
+        "main_characterization_strictly_positive",
+        "main_characterization_six_vertex",
+        "ferro_GKS_A",
+        "universal_duplicate_GKS",
+        "exists_even_fail_of_not_inSEven",
+        "ZRowSpecs_eq_eigenvalues",
+        "quantum_aff_characterization_even_tori",
+        "erratum_3x3_uniform_neg"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-orb-phys-64-eight-vertex-gks/verify_all.py"
+  }
+}
