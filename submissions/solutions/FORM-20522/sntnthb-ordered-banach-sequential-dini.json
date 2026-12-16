@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20522",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Complete resolution of Open Problem 6.5 (op:dini-sequences) from Jochen Gluck, Increasing sequences in ordered Banach spaces - New theorems and open problems (J. Math. Anal. Appl. 551(2), 2025, 129694, DOI 10.1016/j.jmaa.2025.129694, arXiv:2409.19768), strictly disjoint from PR #2368 (Open Problem 6.2), PR #4977 (Open Problem 3.2), and PR #4979 (Open Problem 2.5), formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 4,537 lines, zero custom axioms). Defining the full-hull norm p(x) = inf{max(||a||, ||b||) : a <= x <= b}, we prove SequentialDini.OrderedBanachSpace.sequential_dini_characterization establishing a 6-way equivalence in every ordered Banach space X: (1) DiniSeq (every increasing weakly convergent sequence is norm convergent), (2) DecWeakNull (every decreasing weakly null sequence in X_+ is norm null), (3) WeakNormDom (0 <= x_n <= z_n, ||z_n|| -> 0, x_n ->_w 0 => ||x_n|| -> 0), (4) SingleDom (same with z_n = alpha_n u), (5) NormOrderInterval (for u in X_+ and w_n in [0,u] with ||w_n|| -> infty, w_n/||w_n|| is not weakly null), and (6) FullHullSchur (p(x_n) -> 0 and x_n ->_w 0 => ||x_n|| -> 0), proved via first-principles Hahn-Banach separation and inductive Mazur lemma, together with normal_implies_diniSeq, schur_implies_diniSeq, directSum_diniSeq_iff, and gluck_thm_6_3.",
+  "proof_file": "artifacts/sntnthb-ordered-banach-sequential-dini/SequentialDiniCharacterization.lean",
+  "artifact_file": "artifacts/sntnthb-ordered-banach-sequential-dini/verify_all.py",
+  "references": [
+    "https://doi.org/10.1016/j.jmaa.2025.129694",
+    "https://arxiv.org/abs/2409.19768",
+    "https://github.com/sntntHb/ordered-banach-sequential-dini-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Gluck 2409.19768 Open Problem 6.5 sequential Dini",
+      "ordered Banach space increasing weakly convergent norm",
+      "full-hull norm Schur property non-normal cone Dini"
+    ],
+    "claim_delta": "Strictly disjoint from PRs #2368 (Open Problem 6.2), #4977 (Open Problem 3.2), and #4979 (Open Problem 2.5), we resolve Open Problem 6.5 (op:dini-sequences) of Gluck (JMAA 2025, arXiv:2409.19768) via a 6-way intrinsic geometric characterization (sequential_dini_characterization) in 4,537 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Gluck (JMAA 2025) Open Problem 6.5 (op:dini-sequences) by proving a 6-way equivalence characterizing ordered Banach spaces (including non-normal cones) where every increasing weakly convergent sequence is norm convergent.",
+    "why_it_matters": "Provides intrinsic geometric and full-hull-norm Schur criteria for the sequential Dini property, recovering Gluck Theorem 6.3, direct-sum stability, and explicit witnesses separating C^k([-1,1]), W^{k,1}(-1,1), and l^1 + c_0.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes all 6 equivalent conditions, Hahn-Banach weak sequential closedness, inductive Mazur lemma, full-hull norm, and 4 corollaries in 4,537 lines of Init-only Lean 4 (zero custom axioms).",
+    "if_scaled": "If combined with weak* or net-based dual-cone criteria, this full-hull-norm Schur equivalence could help classify sequential vs. net Dini behavior in non-reflexive ordered Banach spaces.",
+    "limits": "Settles Open Problem 6.5 (op:dini-sequences) in full generality for real ordered Banach spaces; together with PR #2368 (OP 6.2), PR #4977 (OP 3.2), and PR #4979 (OP 2.5), all four numbered open problems of arXiv:2409.19768 are addressed."
+  }
+}
