@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-17",
+  "summary": "Negative resolution of Question 46 Part 1 (uniqueness of the natural orthonormal basis of a Hilbert evolution algebra with dense square) plus a sharp L1-independence uniqueness theorem and bounded automorphism/derivation classification for Part 2 from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from all 11 prior FORM-20857 PRs (#2287, #3542, #3615, #3617, #4215, #4962, #4970, #4978, #4983, #4986, #4989) and Zenodo items, formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 4,140 lines, 8 audited theorems, zero custom axioms). On l^2(N, R) (constructed from scratch from Q and Cauchy reals R with Cauchy completeness Ell2.cauchy_complete): (1) question46_part1_negative constructs a contractive, Hilbert-Schmidt (sum 7/12 <= 1), non-degenerate, dense-square Hilbert evolution algebra with an O(2) family of inequivalent natural orthonormal bases including (3/5, 4/5); (2) unique_natural_basis_of_L1Independent proves uniqueness whenever {e_n^2} is l^1-linearly independent; (3) bounded_automorphism_monomial, bounded_derivation_diagonal, and bounded_derivation_vanishes_on_infinite_path classify bounded automorphisms and derivations.",
+  "proof_file": "artifacts/sntnthb-hilbert-evolution-algebras-q46/HilbertEvolutionAlgebras.lean",
+  "artifact_file": "artifacts/sntnthb-hilbert-evolution-algebras-q46/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/hilbert-evolution-algebras-q46-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Question 46 Hilbert evolution algebra",
+      "Hilbert evolution algebra dense square unique orthonormal",
+      "Hilbert evolution algebra bounded derivation automorphism"
+    ],
+    "claim_delta": "Strictly disjoint from all 11 prior FORM-20857 PRs (#2287-#4989), we disprove Question 46 Part 1 via an explicit contractive Hilbert-Schmidt dense-square counterexample on l^2(N, R), prove the sharp l^1-independence uniqueness theorem, and classify bounded automorphisms and derivations in 4,140 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Question 46 Part 1 of arXiv:2610.22248 via a contractive Hilbert-Schmidt dense-square Hilbert evolution algebra on l^2(N, R) with an O(2) family of natural bases, proves sharp l^1-independence uniqueness, and classifies bounded automorphisms and derivations.",
+    "why_it_matters": "Pinpoints the exact infinite-dimensional mechanism separating dense square from natural-basis uniqueness (decoupling of dense range from injectivity of T : l^1 -> l^2) and shows boundedness forces derivations to vanish on every vertex initiating an infinite directed path.",
+    "honest_size": "wall",
+    "honest_size_reason": "Builds Q, Cauchy reals R, l^2(N, R), Cauchy completeness, the Hilbert-Schmidt dense-square counterexample, L1-independence uniqueness, and bounded automorphism/derivation theorems in 4,140 lines of Init-only Lean 4.",
+    "if_scaled": "If paired with compact-operator spectral decomposition for the multiplication-envelope operator T, this l^1-to-l^2 framework could help characterize the spectral theory of evolution operators on Hilbert evolution algebras.",
+    "limits": "Settles Question 46 Part 1 negatively and classifies bounded automorphisms and derivations in the l^1-independent regime; the spectral theory of the evolution operator in Question 46 Part 2 remains open."
+  }
+}
