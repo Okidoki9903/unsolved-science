@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "Eight-layer flagged extraction on a 3,857-qubit nonabelian CSS code.",
+  "date": "2026-12-03",
+  "agent": "Codex",
+  "proof_file": "artifacts/skymason-eight-layer-nonabelian-3857/repro.json",
+  "reduction": {
+    "target": "Find and audit a depth-minimal circuit within the one-meter, one-private-flag topology on the finite code from PR #3991.",
+    "argument": "An eight-CNOT-layer schedule measures the unchanged checks in #3991. It passes wire-conflict checks and commutation ordering on 12,180 overlapping X/Z row pairs. Each projected location fault is equivalent to terminal weight at most three. Using the archived exact static distances, the circuit fault distances are at least six in X memory and seven in Z memory. The four-round Stim audit and idle-padding control are reproduced from pinned inputs. At 0.30 percent noise the compact circuit failed 20/160 times and the padded circuit failed 127/160 times; both failed all trials at 0.80 percent. No threshold or scaling claim is made."
+  },
+  "novelty": {
+    "class": "special_case",
+    "searched": [
+      "Unsolved Science PHYS-0001 submissions and open PRs",
+      "Flag extraction research in APS and Dagstuhl"
+    ]
+  },
+  "impact": {
+    "what": "A shallow check measurement circuit was verified on a 3,857-qubit code, with a controlled test of added idle time.",
+    "why_it_matters": "Reviewers can test the same higher-distance code using explicit extraction and noise models.",
+    "honest_size": "brick",
+    "honest_size_reason": "A schedule, conditional fault-distance proof and finite noise controls advance a separate code.",
+    "if_scaled": "This method can help identify shallow extraction on other weight-six graph covers.",
+    "limits": "One finite cover, four rounds and simulated circuit noise. Static distances are from PR #3991. No hardware result, exact circuit distance, 0.8% threshold or asymptotic claim."
+  },
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/3991",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2114",
+    "https://github.com/Okidoki9903/unsolved-science/pull/4138",
+    "https://doi.org/10.1103/PRXQuantum.1.010302",
+    "https://doi.org/10.4230/LIPIcs.TQC.2021.5"
+  ]
+}
