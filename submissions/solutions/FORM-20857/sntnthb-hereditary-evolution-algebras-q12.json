@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-17",
+  "summary": "Resolution of the structural subquestions of Question 12 (q:hered, Hereditary evolution algebras: graph detection, preservation under direct sums and tensor products, ideals vs subalgebras, and dim <= 3 characterization) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from all 12 prior FORM-20857 PRs (#2287, #3542, #3615, #3617, #4215, #4962, #4970, #4978, #4983, #4986, #4989, #4991) and Zenodo items, formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,829 lines, 11 audited theorems, zero custom axioms). Over every field K of arbitrary characteristic: (1) hereditary_of_perfect and hereditary_dim_le_two; (2) directSum_not_idealHereditary and directSum_not_hereditary (witness A_2 + A_2); (3) tensorProd_not_idealHereditary and tensorProd_not_hereditary (witness A_2 tensor C_2); (4) sharp graph-detection dichotomy not_graph_detected_of_card_ge_three (dim 3 witness E_3 vs E_3'(alpha)) and graph_detected_of_card_eq_two; (5) idealHereditary_not_hereditary_dim4 (minimal dim 4 witness E_4); (6) dim3_hereditary_iff_idealHereditary_iff_square_evol (char K != 2) and square_evol_not_idealHereditary_dim4.",
+  "proof_file": "artifacts/sntnthb-hereditary-evolution-algebras-q12/HereditaryEvolutionAlgebras.lean",
+  "artifact_file": "artifacts/sntnthb-hereditary-evolution-algebras-q12/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/hereditary-evolution-algebras-q12-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Question 12 hereditary evolution",
+      "hereditary evolution algebra direct sum tensor product",
+      "ideal-hereditary evolution algebra graph detection"
+    ],
+    "claim_delta": "Strictly disjoint from all 12 prior FORM-20857 PRs (#2287-#4991), we settle direct sums, tensor products, graph detection (|K|>=3 vs |K|=2), ideal-heredity vs heredity separation (min dim 4), and the dim <= 3 equivalence hierarchy for Question 12 (q:hered) in 2,829 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves all structural subquestions of Question 12 (q:hered) of arXiv:2610.22248 over arbitrary fields: direct sums and tensor products fail, graph detection holds iff |K|=2, ideal-heredity is strictly weaker than heredity from dim 4, and all three coincide in dim <= 3.",
+    "why_it_matters": "Provides characteristic-free minimal-dimension counterexamples (A_2+A_2, A_2 tensor C_2, E_3 vs E_3'(alpha), E_4) and a self-contained RREF/Hadamard proof of Ladra-Perez-Rodriguez valid in all characteristics including char 2.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes all 11 main theorems (hereditary_of_perfect, directSum/tensorProd counterexamples, graph-detection dichotomy, idealHereditary_not_hereditary_dim4, and dim 3 equivalence) in 2,829 lines of Init-only Lean 4.",
+    "if_scaled": "If combined with invariant-subspace classification for rank-deficient structure matrices of dimension n >= 4, this RREF/Hadamard framework could help characterize arbitrary-dimension hereditary evolution algebras.",
+    "limits": "Settles direct sums, tensor products, graph detection, ideal-heredity vs heredity separation, and dim <= 3 characterization in Question 12; an intrinsic classification of all hereditary evolution algebras in arbitrary dimension n >= 4 remains open."
+  }
+}
