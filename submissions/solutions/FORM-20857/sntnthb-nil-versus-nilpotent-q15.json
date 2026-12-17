@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-17",
+  "summary": "Complete resolution of both parts of Question 15 (q:nil, Nil versus nilpotent) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from all 13 prior FORM-20857 PRs (#2287-#4993) and Zenodo items, formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,563 lines, 13 audited theorems, zero custom axioms). Over any integral domain (in particular any field) K and arbitrary basis index type I : Type u: (1) nil_iff_acyclic and nil_iff_acyclic_field prove that an arbitrary-dimensional evolution algebra A is nil with respect to principal powers iff its associated directed graph Gamma(A, B) has no oriented cycles, with quantitative bound x^(|s|+2) = 0 on support size |s|; (2) nilOfIndex_tfae, nilOfIndex_implies_full_nilpotent, nilOfBoundedIndex_iff_nilpotent, and nilOfBoundedIndex_iff_nilpotent_field prove that for every m >= 1, nil of principal index <= m iff no directed walk of length m - 1 iff right nilpotent of index <= m, so nil of bounded principal index iff nilpotent with sharp bound A^(2^(m-2)+1) = 0 for m >= 2 (without requiring finite generation); (3) companion theorems verify the 1-generated ray algebra (rayAlg_*) and sharpness chain algebras (chainAlg_*).",
+  "proof_file": "artifacts/sntnthb-nil-versus-nilpotent-q15/NilVersusNilpotent.lean",
+  "artifact_file": "artifacts/sntnthb-nil-versus-nilpotent-q15/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/nil-versus-nilpotent-evolution-algebras-q15-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Question 15 nil nilpotent",
+      "infinite dimensional nil evolution algebra acyclic graph",
+      "evolution algebra nil bounded index principal powers"
+    ],
+    "claim_delta": "Strictly disjoint from all 13 prior FORM-20857 PRs (#2287-#4993), we resolve both parts of Question 15 (q:nil) for arbitrary-dimensional evolution algebras over any integral domain (including any field), proving nil iff acyclic and bounded principal nil index iff nilpotent with sharp bound 2^(m-2)+1 in 1,563 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves both parts of Question 15 (q:nil) of arXiv:2610.22248 over arbitrary integral domains and arbitrary dimension: nil (principal powers) iff Gamma(A,B) is acyclic, and bounded principal nil index <= m iff nilpotent with sharp bound A^(2^(m-2)+1) = 0.",
+    "why_it_matters": "Extends the finite-dimensional nil-versus-nilpotent equivalence to arbitrary dimension without requiring finite generation, isolates why rings with nilpotent scalars behave differently, and formalizes both the 1-generated ray counterexample and the sharp 2^(m-2)+1 chain family.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes all 13 main and companion theorems (nil_iff_acyclic, nilOfIndex_tfae, nilOfBoundedIndex_iff_nilpotent, rayAlg_*, chainAlg_*) for arbitrary index types I : Type u in 1,563 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to commutative rings with zero divisors or topological evolution algebras with infinite sums, this chordless-cycle and walk-length method could clarify when nilpotency descends from local finiteness.",
+    "limits": "Applies to algebraic evolution algebras (finite-support basis squares) with principal powers over integral domains; plenary powers and rings with nilpotent scalars exhibit known distinct phenomena."
+  }
+}
