@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20821",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-17",
+  "summary": "Negative resolution of Problem 11.5 (first two parts: foundational theory of u-S-pure-injective modules and non-existence of u-S-pure-injective preenvelopes and envelopes) from R. J. Pandey and A. K. Pandey, Purity in Module Theory and Its Relatives: A Survey of Foundations, Recent Advances and Open Problems (Scholars J. Phys. Math. Stat. 13(10), 2026, 331-349, DOI 10.36347/sjpms.2026.v13i10.002), strictly disjoint from PRs #4975 (Problem 11.2 Part 2), #4984 (Problem 11.10), #4985 (Problem 11.9), and #4990 (Problem 11.2 Part 1), formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,165 lines, 9 audited theorems, zero custom axioms). Proves: (1) usPureInjective_iff_pext_and_factors (three-way equivalence between pure-extension u-S-pure-injectivity, Pext^1 annihilation, and factorization through a pure-injective hull); (2) closure under direct summands, finite direct sums, and arbitrary products for fixed s or weakly absorbing S; (3) preenveloping_imp_closed_under_prod; (4) over the commutative Noetherian UFD R = Z[x] with S = {x^n}, E_n = (Z[x]/(x^(n+1)))^(Nat) is u-S-torsion (hence u-S-pure-injective), yet P = Prod_n E_n is not u-S-pure-injective via a 2-adic Cohn-pure obstruction, proving not_preenveloping_usPureInjective, not_enveloping_usPureInjective, and not_enveloping_any_sandwiched_class.",
+  "proof_file": "artifacts/sntnthb-us-pure-injective-envelopes-p11-5/UspureInjectiveEnvelopes.lean",
+  "artifact_file": "artifacts/sntnthb-us-pure-injective-envelopes-p11-5/verify_all.py",
+  "references": [
+    "https://doi.org/10.36347/sjpms.2026.v13i10.002",
+    "https://github.com/sntntHb/us-pure-injective-envelopes-p11-5-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Pandey 2026 Problem 11.5 u-S-pure-injective envelopes",
+      "u-S-pure-injective preenvelope envelope Z[x] product",
+      "uniform S-pure-injective modules Ziegler spectrum"
+    ],
+    "claim_delta": "Strictly disjoint from PRs #4975, #4984, #4985, and #4990, we prove the three-way equivalence for u-S-pure-injective modules and disprove existence of u-S-pure-injective preenvelopes and envelopes over R = Z[x], S = {x^n} (plus any sandwiched class) in 1,165 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Develops the theory of u-S-pure-injective modules and disproves the existence of u-S-pure-injective preenvelopes and envelopes in general (Pandey & Pandey 2026, Problem 11.5) over the commutative Noetherian UFD R = Z[x] with S = {x^n}.",
+    "why_it_matters": "Pinpoints the exact fixed-s vs. uniform-S product-closure dichotomy and rules out envelopes for every summand-closed class sandwiched between u-S-torsion and u-S-pure-injective modules via an elementary 2-adic Cohn-pure obstruction.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes usPureInjective_iff_pext_and_factors, preenveloping_imp_closed_under_prod, sumToProd_isPureMono, not_enveloping_usPureInjective, and not_enveloping_any_sandwiched_class in 1,165 lines of Init-only Lean 4.",
+    "if_scaled": "If restricted to fixed-s pure-injectivity or multiplicative subsets S with a weakly absorbing element, this product-closure dichotomy could help delimit where relative pure-injective envelopes and Ziegler-type topologies exist.",
+    "limits": "Settles the foundational theory and envelope existence question of Problem 11.5 negatively; the third question (topological space / Ziegler-spectrum correspondence for u-S-pure definable classes) remains open."
+  }
+}
