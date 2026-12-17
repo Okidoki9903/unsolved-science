@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20821",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-17",
+  "summary": "Resolution of Problem 11.2 (first part: characterize tau-Prufer rings for the Goldie, Lambek, and Dickson torsion theories) from R. J. Pandey and A. K. Pandey, Purity in Module Theory and Its Relatives: A Survey of Foundations, Recent Advances and Open Problems (Scholars J. Phys. Math. Stat. 13(10), 2026, 331-349, DOI 10.36347/sjpms.2026.v13i10.002), strictly disjoint from PR #4975 (Problem 11.2 second part on commutative finite-type tau-Prufer rings), PR #4984 (Problem 11.10), and PR #4985 (Problem 11.9), formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 6,217 lines, 26 audited theorems, zero custom axioms). For arbitrary associative unital rings R: (1) lambek_prufer_iff: R is tau_L-Prufer iff w.gl.dim(R) <= 1, R is right coherent, and E(R) is flat; (2) goldie_prufer_iff: with Rbar = R/Z_2(R), R is tau_G-Prufer iff Rbar is flat over R, w.gl.dim(Rbar) <= 1, Rbar is right coherent, and E(Rbar) is flat over Rbar; (3) dickson_prufer_iff & dickson_prufer_iff_injective: with Rbar = R/tau_D(R), R is tau_D-Prufer iff Rbar is flat over R, w.gl.dim(Rbar) <= 1, Rbar is right coherent, and E(Rbar/K) is flat over Rbar for every left ideal K with Soc(Rbar/K) = 0; (4) comm_domain_dickson_prufer_iff plus 4 separating rings (F2, ZMod4, CommSqAlg, ZTrivZ2).",
+  "proof_file": "artifacts/sntnthb-tau-prufer-goldie-lambek-dickson/TauPruferTorsionTheories.lean",
+  "artifact_file": "artifacts/sntnthb-tau-prufer-goldie-lambek-dickson/verify_all.py",
+  "references": [
+    "https://doi.org/10.36347/sjpms.2026.v13i10.002",
+    "https://github.com/sntntHb/tau-prufer-goldie-lambek-dickson-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Pandey 2026 tau-Prufer Goldie Lambek Dickson torsion",
+      "every tau-torsion-free module is flat Goldie Lambek Dickson",
+      "tau-Prufer rings right coherent injective hull flat"
+    ],
+    "claim_delta": "Strictly disjoint from PR #4975 (Problem 11.2 second part on commutative finite-type rings), PR #4984 (Problem 11.10), and PR #4985 (Problem 11.9), we characterize tau-Prufer rings for the Lambek, Goldie, and Dickson torsion theories over arbitrary associative unital rings plus 4 separating rings in 6,217 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Characterizes tau-Prufer rings for the Lambek, Goldie, and Dickson torsion theories over arbitrary associative unital rings (Problem 11.2 first part, Pandey & Pandey 2026) and formalizes 4 separating rings in 6,217 lines of Init-only Lean 4.",
+    "why_it_matters": "Completes Problem 11.2 alongside PR #4975 by establishing exact module-theoretic criteria (via weak global dimension <= 1, right coherence, injective hulls, and radical quotient flatness) and proving all inclusions among tau_L-, tau_G-, and tau_D-Prufer rings are strict.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes flatness, Chase's theorem, Zorn's lemma, Baer's criterion, injective hulls, lambek_prufer_iff, goldie_prufer_iff, dickson_prufer_iff, and 4 separating rings in 6,217 lines of Init-only Lean 4.",
+    "if_scaled": "If paired with explicit Gabriel-filter localization functors in the noncommutative setting, this Chase-theorem and injective-hull machinery could classify tau-Prufer rings for arbitrary hereditary torsion theories of finite type.",
+    "limits": "Settles Problem 11.2 (first part) for the Goldie, Lambek, and Dickson torsion theories over arbitrary associative unital rings; other open problems in Section 11 of Pandey & Pandey (2026) remain outside scope."
+  }
+}
