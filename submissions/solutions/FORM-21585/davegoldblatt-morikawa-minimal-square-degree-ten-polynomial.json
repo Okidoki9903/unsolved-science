@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21585",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Holly and Krumm rule out a radical formula in r for the minimum side length μ(r) on any infinite subset of [1,∞). The minimizing parameter x_m satisfies a degree-ten polynomial.",
+  "spec_issue": {
+    "loophole": "The catalog labels Morikawa’s square problem an open frontier. Proposition 4.4 gives a degree-ten polynomial for the minimizing parameter x_m. Theorem 5.4 proves that the side length μ(r)=z(x_m) cannot be expressed by radicals in r on any infinite subset of [1,∞).",
+    "proposed_fix": "Reproduce Proposition 4.4. For fixed radius r >= 1 with k = sqrt(r), let x_m be the unique minimum point of the function z of Proposition 4.2 on the interval (1 - 1/sqrt(2), 1), so the minimal side length is mu(r) = z(x_m). Show that x_m is a root of the polynomial f4(f1 f7 + f2 f6 - 2 f3 f5)^2 - (f3^2 f4 + f5^2 - f1 f4 f6 - f2 f7)^2, with f1 to f7 as listed on page 19. Success is a derivation or symbolic check from z'(x_m) = 0, together with the reduction to configuration Con6 from Proposition 3.17. An arbitrary root of the degree-10 polynomial is not an answer. The polynomial condition is necessary only, and the correct statement selects the root that is the unique minimum point of z in (1 - 1/sqrt(2), 1), where z decreases before x_m and increases after it."
+  },
+  "artifact_file": "artifacts/davegoldblatt-morikawa-minimal-square-degree-ten-polynomial/source_check.py",
+  "references": [
+    "https://doi.org/10.1080/00029890.2021.1859919",
+    "https://arxiv.org/pdf/2008.00922"
+  ]
+}
