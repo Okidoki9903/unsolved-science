@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30168",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-17",
+  "summary": "Characteristic-free infinite-family disproof of Problem XVII (Section 2.3, very compressed loci VC_{n,d}^r in Quot_d^r(A^n)) from J. Jelisiejew, Open problems in deformations of Artinian algebras, Hilbert schemes and around (arXiv:2307.08777v2), strictly disjoint from all prior ARXM-30168 PRs (#2631, #3250 Problem XXXV; #4188 Problem XIX; #4795 r=1 Problems XIII & XV; #4895 Problem XXXIV; #4976 Problem XVI), formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,476 lines, zero custom axioms). The master theorem ProblemXVII.problem_XVII_disproved proves that over every field K of arbitrary characteristic and for every n >= 4, k >= 5 with r = 2k, e = kn, d = k(n+2) (plus small witnesses (5,17,5) and (4,19,7)): (1) dim VC_{n,d}^r = e(rn-e)+n > d(n+r-1) = dim Principal(Quot_d^r(A^n)), obstructing membership in the principal component; and (2) every full-rank e x (rn) matrix B in (VC_{n,d}^r)^o has an explicit affine-linear 1-parameter flat deformation X_k(t) in Quot_d^r(A^n,0) with m^3 M_t = 0 for all t, special fiber M_0 at t = 0, and m^2 M_t != 0 for all t != 0, obstructing component formation.",
+  "proof_file": "artifacts/sntnthb-very-compressed-quot-disproof/ProblemXVII.lean",
+  "artifact_file": "artifacts/sntnthb-very-compressed-quot-disproof/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2307.08777",
+    "https://github.com/sntntHb/very-compressed-quot-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Jelisiejew 2307.08777 Problem XVII VC_{n,d}^r Quot",
+      "very compressed modules principal component Quot scheme",
+      "Jelisiejew Sivic very compressed Quot component"
+    ],
+    "claim_delta": "Strictly disjoint from all prior ARXM-30168 PRs (#2631, #3250, #4188, #4795 r=1 Hilbert scheme, #4895, #4976), we disprove Problem XVII over every field K of arbitrary characteristic via an explicit two-parameter infinite family n >= 4, k >= 5, r = 2k, d = k(n+2) and universal flat deformation X_k(t) formalized in 1,476 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Jelisiejew Problem XVII (arXiv:2307.08777v2) over every field of arbitrary characteristic via an explicit two-parameter infinite family (n >= 4, k >= 5, r = 2k, d = k(n+2)) and small witnesses (5,17,5), (4,19,7) where VC_{n,d}^r is neither principal nor a component.",
+    "why_it_matters": "Shows that the principal-or-component alternative for very compressed Quot-scheme loci fails infinitely often already in the s = 1 regime (r >= 5), via an explicit characteristic-free commuting block-matrix deformation valid at every point of VC_{n,d}^r.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes vc1_flat_deformation_out, problem_XVII_infinite_family, witness_5_17_5, witness_4_19_7, and problem_XVII_disproved from scratch in 1,476 lines of Init-only Lean 4 with standard axioms only.",
+    "if_scaled": "If extended to higher cutoff degrees s >= 2 with multi-step syzygy functionals, this rank-splitting matrix deformation method could map the boundary between component and non-component very compressed loci across Quot_d^r(A^n).",
+    "limits": "Disproves Problem XVII across an infinite two-parameter family in the s = 1 regime (r >= 5); classifying all remaining (n, d, r) where VC_{n,d}^r forms a component and other open problems in arXiv:2307.08777v2 remain open."
+  }
+}
