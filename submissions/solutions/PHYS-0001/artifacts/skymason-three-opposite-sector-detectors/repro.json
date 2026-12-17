@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "title": "Opposite-sector conditional priors improve full-register decoding in two finite weight-six CSS memories",
+  "entrypoint": {
+    "script": "replay.py",
+    "command": "python3 replay.py --fresh --workers 2"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "requirements": "source/requirements.txt",
+    "hardware": "CPU for all physics and statistical replay. Stored counts require Python 3.10 or later."
+  },
+  "random_seed": 711005001,
+  "deterministic_notes": "Three study stages predefine two independent seeds per physical cell and the samples per Stim call. The two replication basis cells use 512 new shots. Reports preserve stream fingerprints and all logical wrong-bit counts. Stim samples may differ with CPU architecture or dependency versions. The stored check recomputes paired discordances and Holm with standard Python.",
+  "datasets": [
+    {
+      "name": "Published 10-layer private two-flag clock and gate ordering",
+      "url": "https://raw.githubusercontent.com/SkyMason/unsolved-science/ea2bc86ae44a95e5687cf09da5a007182a7824fc/submissions/solutions/PHYS-0001/artifacts/skymason-ten-layer-two-flag-extraction/calendar.json",
+      "version": "ea2bc86ae44a95e5687cf09da5a007182a7824fc",
+      "sha256": "5e4753c53f2775b9c2b8b76f99791e2a64d3ab87d62fde410b49805e409f73a8",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "eb58c283f2ea18fe7b2401a1d860e745a941a6c13e347e409aec8b4cb2b02672"
+    },
+    {
+      "path": "cells/T5-X-0.0015.json",
+      "sha256": "53d578350a958d9b1ff16ac9561cd8565869191d729c601e9c7f75b70648b17e"
+    },
+    {
+      "path": "cells/T5-X-0.008.json",
+      "sha256": "e545fbcf02d77473a5f007958defee7ab3489e30739c5cfca8c631124ba0e490"
+    },
+    {
+      "path": "cells/T5-Z-0.0015.json",
+      "sha256": "74df95825f6bdd15714ebc051c8cbc9d2b427dfb649ce54b74c3c45f7a2b301d"
+    },
+    {
+      "path": "cells/T5-Z-0.008.json",
+      "sha256": "6db7d5ac978e91d95fa9b2cacd1498cfe5502d27840fb2c1eda96dc3ad75647f"
+    },
+    {
+      "path": "cells/T6-X-0.0015.json",
+      "sha256": "676c9522939e61a8818c8073896896532dbe45077948cf83c25c679110997487"
+    },
+    {
+      "path": "cells/T6-X-0.008.json",
+      "sha256": "72e247d29dfd5853d4374c987c0c3b3859ad3ebb01fee7eb1064536a057f4c1c"
+    },
+    {
+      "path": "cells/T6-Z-0.0015.json",
+      "sha256": "2228996ccf3b6dbbd7125b58e75caa9b1a53de8016a116ae84c9d6578cd60693"
+    },
+    {
+      "path": "cells/T6-Z-0.008.json",
+      "sha256": "169ce7fd6086c03b34dda66aedbeef572c3629639cbccc31b0d6ff2acd9e4000"
+    },
+    {
+      "path": "controls.json",
+      "sha256": "68b439e511dce0995291deb1426141ff3472a26b7665164f2951f22186a956b1"
+    },
+    {
+      "path": "controls.py",
+      "sha256": "5755562ed603b820208b4d2627f081155593eabc9d0d73e0291c1df58d11efcf"
+    },
+    {
+      "path": "design.json",
+      "sha256": "f6d14af74910e636903dff9077643e64ea66a5e8b7a1fa797a1acde7d3a47993"
+    },
+    {
+      "path": "herald.py",
+      "sha256": "d8c03ec2e91afb9a030653bfe3f41e2e93a5e412c0bfa95d314ad276d0feaf38"
+    },
+    {
+      "path": "native.py",
+      "sha256": "893a8b919d5fe0ee0ffe3f4ad724e9775f09243fdc01861e9d5ad0848fef79ea"
+    },
+    {
+      "path": "native_reports.json",
+      "sha256": "3c1360f07a6afbf80792ce562f30d2994ef62a75d16c81fe89f3f7b7bc62e29c"
+    },
+    {
+      "path": "replay.py",
+      "sha256": "97ea3cb3003b11e0da2b0b7d79399be31fb6c69c7181be6a0b4e186b0633aad3"
+    },
+    {
+      "path": "replicate.py",
+      "sha256": "094736c7fda6295b1884455fce6be08ed8846f6ebadb5b9b0a175daeedb3a690"
+    },
+    {
+      "path": "replication/X.json",
+      "sha256": "d9d8fc0eccc3c5073b7c85404bd9762f56a95522c49fe4ef79060acbf1424575"
+    },
+    {
+      "path": "replication/Z.json",
+      "sha256": "3506ee6b488209c9a18d396ac7ccf7381986513f9d6fa723b139a651bdf37d03"
+    },
+    {
+      "path": "replication-results.json",
+      "sha256": "6ace2a9e7bc4e00d9d52ebfde5b25441d94e6665b1a4137a5696250b70c88d4f"
+    },
+    {
+      "path": "replication_design.json",
+      "sha256": "e4bc527a9ba3c2df917af1dd66b2f4a3996e82073af7e7db8912cdc264e79b40"
+    },
+    {
+      "path": "results.json",
+      "sha256": "6d677f56f0bf9c3f5b79dda821bd4405e721d894bd3050925070a415a9289a3e"
+    },
+    {
+      "path": "smoke.json",
+      "sha256": "cbce11f45a823ef06799d3e3b107d03c5f7e177693374c301e8a21bc984e86ff"
+    },
+    {
+      "path": "source/LICENSE",
+      "sha256": "a4465b73709972dc6eaa73eaa07a17da6a645073cdd47bc78144489e614567a1"
+    },
+    {
+      "path": "source/LICENSE-DATA",
+      "sha256": "f70a285ab343bbd59685a55d2cb1c74436df31cbf8663aae91407adf230ebddb"
+    },
+    {
+      "path": "source/block_readout.py",
+      "sha256": "926d570bd0cc427b661ac34d8430531c1effda0919e674ee2b66160008fbf2c3"
+    },
+    {
+      "path": "source/calendar.json",
+      "sha256": "5e4753c53f2775b9c2b8b76f99791e2a64d3ab87d62fde410b49805e409f73a8"
+    },
+    {
+      "path": "source/decoder.py",
+      "sha256": "eb46952f9a6122812f33fb93dd47f576fa5dea0c144a37374029c6b52a015bea"
+    },
+    {
+      "path": "source/family.py",
+      "sha256": "255ac6fe042d35a3ac57c185a151a9653274227380e2d4cb25f9c821a0627fdd"
+    },
+    {
+      "path": "source/flag_memory.py",
+      "sha256": "4249ac37b820b0691d58d3b6b7704c61b4c7bec0f6054e894aa96aec267619b2"
+    },
+    {
+      "path": "source/parallel_circuit.py",
+      "sha256": "d4f3d228f3d453088d01dd4fc1a09b40f6d20072a9cbe0cc61ccf36bee9c150d"
+    },
+    {
+      "path": "source/physical_dem.py",
+      "sha256": "ec81e711ed1748f4b86dbbd105dc84e427e62e85f4f9e8864615a316e3066a8b"
+    },
+    {
+      "path": "source/requirements.txt",
+      "sha256": "7b0518d2cd3a0b9a47d716f085afb9441a496709dedd3263c01d18b9a7f39fb2"
+    },
+    {
+      "path": "summarize.py",
+      "sha256": "439f47fc1399fb9dd312dc4f0e09bd30cfaa36eb0e9c410f421234259bcaea97"
+    },
+    {
+      "path": "three-cells/T5-X-0.0015.json",
+      "sha256": "145887fbb36333242498f9b44ff1d8edf91afb2fef8fa09cb7c51a52d88e5ecb"
+    },
+    {
+      "path": "three-cells/T5-X-0.008.json",
+      "sha256": "1e638a784e6b5c57e253f29a12e738787a72445f19e0bba1f0a777d3b0a99e68"
+    },
+    {
+      "path": "three-cells/T5-Z-0.0015.json",
+      "sha256": "c29bcccb661edae157b1bd1fdd71b0e9f56d4206222f7f224f0b9f52877b1506"
+    },
+    {
+      "path": "three-cells/T5-Z-0.008.json",
+      "sha256": "7740cde0a3bf07b4baf4940f26a9d98c6065f62a4ffe51498c95aca00fd3fa7b"
+    },
+    {
+      "path": "three-cells/T6-X-0.0015.json",
+      "sha256": "ab963d70b9b203e7574a29ab055d41b687ddaf3ebf37c15b403e14a4ddf72f90"
+    },
+    {
+      "path": "three-cells/T6-X-0.008.json",
+      "sha256": "cfa1ed9b51c55b74dc852f77004274142352eddfd23edc9ad3bea3beb76bb8e8"
+    },
+    {
+      "path": "three-cells/T6-Z-0.0015.json",
+      "sha256": "d581c377e925424a97746ccdaa28d4cf446b60174f0360d92e7ad1a6f2a8280d"
+    },
+    {
+      "path": "three-cells/T6-Z-0.008.json",
+      "sha256": "bfe8ce21b83d30c82d621a438313f30b9e0ffd3b3a1dbaa7b55b5b90754e1831"
+    },
+    {
+      "path": "three-controls.json",
+      "sha256": "ec85f96c74dd7a8201f285fdfffb341da29e7444394abbbc69780e8cbc0f0a8e"
+    },
+    {
+      "path": "three-results.json",
+      "sha256": "5e0a4ef537cd03eaca058b4dfffd74fe17cd89e813284fa0c5b6638aae2de0e6"
+    },
+    {
+      "path": "three-smoke.json",
+      "sha256": "292f5acdc9cf4676d91801f2cdda82a09aa1154ee26619adfde9af9c98252aa3"
+    },
+    {
+      "path": "three.py",
+      "sha256": "6333a74f1a2c1f5c0bd2aa8a44a6bc6dfdc26508e9438953154d3f817b505c4b"
+    },
+    {
+      "path": "three_controls.py",
+      "sha256": "b1243e960983f5f2b4e1fe38c2c2940ecf96c4f5792f82c4e2271a1119bc6e38"
+    },
+    {
+      "path": "three_design.json",
+      "sha256": "ce4d18384574cabe03952d77144a59187ece4124afe5ff43ea636968311067bf"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Primary fixed 0.15 percent paired full-register blocks",
+      "value": 1280,
+      "output_file": "three-results.json"
+    },
+    {
+      "metric": "Primary unconditioned full-block failures",
+      "value": 416,
+      "output_file": "three-results.json"
+    },
+    {
+      "metric": "Primary three-herald full-block failures",
+      "value": 231,
+      "output_file": "three-results.json"
+    },
+    {
+      "metric": "Replication total 0.15 percent blocks",
+      "value": 512,
+      "output_file": "replication-results.json"
+    },
+    {
+      "metric": "Replication unconditioned full-block failures",
+      "value": 172,
+      "output_file": "replication-results.json"
+    },
+    {
+      "metric": "Replication three-herald full-block failures",
+      "value": 101,
+      "output_file": "replication-results.json"
+    },
+    {
+      "metric": "Full failures among 128 primary three-herald controls at 0.8 percent",
+      "value": 128,
+      "output_file": "three-results.json"
+    }
+  ]
+}
