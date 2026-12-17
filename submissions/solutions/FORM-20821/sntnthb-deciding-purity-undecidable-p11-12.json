@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20821",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-17",
+  "summary": "Complete machine-checked negative resolution of Problem 11.12 (Deciding Purity Algorithmically: whether an algorithm decides if a finitely generated submodule N <= M of a finitely generated module M over a polynomial ring R over a computable field is cyclically pure, or RD-pure) from R. J. Pandey and A. K. Pandey, Purity in Module Theory and Its Relatives (SJPMS 13(10), 2026, DOI 10.36347/sjpms.2026.v13i10.002), strictly disjoint from all prior FORM-20821 PRs (#4975, #4984, #4985, #4990, #4992, #4995). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,784 lines, 10 audited main theorems, zero custom axioms). We construct an explicit computable characteristic-0 field K_H = Q({sqrt(p_e) : e in H}) for the Kleene halting set H with Kummer square-free independence (kField_square_prime_iff) and a uniform family of 7-dimensional finitely generated K_H[x,y]-modules M_n with 3-dimensional cyclic submodules N_n <= M_n such that N_n is cyclically pure in M_n iff N_n is RD-pure in M_n iff p_n is not a square in K_H iff n not in H (no_algorithm_deciding_cyclic_purity, no_algorithm_deciding_rd_purity).",
+  "proof_file": "artifacts/sntnthb-deciding-purity-undecidable-p11-12/DecidingPurityUndecidable.lean",
+  "artifact_file": "artifacts/sntnthb-deciding-purity-undecidable-p11-12/verify_all.py",
+  "references": [
+    "https://doi.org/10.36347/sjpms.2026.v13i10.002",
+    "https://github.com/sntntHb/deciding-purity-undecidable-p11-12-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Pandey 2026 Problem 11.12 deciding purity algorithmically",
+      "cyclically pure RD-pure polynomial ring undecidable",
+      "deciding cyclic purity finitely generated module algorithm"
+    ],
+    "claim_delta": "Disjoint from all prior FORM-20821 PRs (#4975-#4995), resolves both cyclic purity and RD-purity in Problem 11.12 negatively over K_H[x,y] via a self-contained computable Kummer tower field and Kleene halting reduction in 3,784 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Negatively resolves Problem 11.12 of Pandey & Pandey (2026): over the two-variable polynomial ring K_H[x,y] over an explicit computable characteristic-0 field K_H, neither cyclic purity nor RD-purity is algorithmically decidable for f.g. submodules.",
+    "why_it_matters": "Confirms that unlike 1-variable k[x] (decidable by Smith normal form), 2-variable K[x,y] already encodes non-square membership in K via 7-dim 1-jet modules and 3-dim cyclic submodules, yielding full Turing undecidability.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes Poly2, 7-dim 1-jet modules, cyclic/RD-purity equivalence, Q, primality, computable Kummer tower K_H, Kleene partial recursive functions, and both undecidability theorems in 3,784 lines of Init-only Lean 4.",
+    "if_scaled": "If restricted to algebraically closed or real-closed computable fields (such as Q-bar or R_alg) where square membership is decidable, similar 1-jet reductions could clarify the boundary between decidable and undecidable ground fields.",
+    "limits": "Disproves a general decision algorithm over arbitrary computable fields via K_H[x,y]; decidability over fixed fields such as Q[x,y] or finite fields F_q[x,y] remains a separate question."
+  }
+}
