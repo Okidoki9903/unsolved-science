@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-17",
+  "summary": "Complete machine-checked negative resolution of the explicit balance-invariance subquestion of Question 27 (q:invariants: whether the balance of the attached digraph Gamma(A, B) is independent of the natural basis B for arbitrary, possibly degenerate evolution algebras; also Giannelli Open Problem 3) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from all 14 prior FORM-20857 PRs (#2287-#4994) and Zenodo resolutions. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,723 lines, 5 audited main theorems, zero custom axioms). Over every field K of arbitrary characteristic (including char 2): (1) q27_counterexample_dim3_finite_balance gives a 3-dim weakly connected degenerate algebra with balances 2 vs 1; (2) q27_counterexample_dim3_indecomposable_nilpotent gives a 3-dim indecomposable nilpotent algebra with balances 0 vs 1; (3) q27_counterexample_infinite_family_indecomposable gives a (k+2)-dim indecomposable family with balances k vs 1 for all k >= 2; (4) q27_dim1_degenerate_invariant and q27_dim2_degenerate_invariant prove exact dimensional sharpness at dim 3.",
+  "proof_file": "artifacts/sntnthb-evolution-balance-q27/EvolutionBalanceQ27.lean",
+  "artifact_file": "artifacts/sntnthb-evolution-balance-q27/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/evolution-balance-invariance-q27-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Question 27 balance degenerate",
+      "evolution algebra balance natural basis degenerate",
+      "Giannelli Open Problem 3 balance evolution algebra"
+    ],
+    "claim_delta": "Strictly disjoint from all 14 prior FORM-20857 PRs (#2287-#4994), negatively resolves the balance-invariance subquestion of Question 27 over every field of arbitrary characteristic with an infinite indecomposable family and exact dim-3 sharpness in 1,723 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Negatively resolves the balance-invariance subquestion of Question 27 (q:invariants) of arXiv:2610.22248 over every field: balance is NOT natural-basis-invariant for degenerate evolution algebras from dim 3 onward, while dim <= 2 is strictly invariant.",
+    "why_it_matters": "Shows that non-degeneracy is sharp and indispensable in the Alshatnawi-Costoya-Viruel balance-invariance theorem, with explicit characteristic-free indecomposable counterexamples realizing balance drops k -> 1 for every k >= 2.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes all 5 main theorems (3D finite-balance and indecomposable nilpotent counterexamples, infinite (k+2)-dim indecomposable family, and dim 1-2 invariance sharpness) in 1,723 lines of Init-only Lean 4.",
+    "if_scaled": "If paired with quotienting by the annihilator ideal, this sharp counterexample family could guide which modified graph invariants survive for degenerate evolution algebras.",
+    "limits": "Settles the third subquestion of Question 27 (balance invariance for possibly degenerate evolution algebras); classifying all basis-independent graph invariants for non-degenerate algebras remains open."
+  }
+}
