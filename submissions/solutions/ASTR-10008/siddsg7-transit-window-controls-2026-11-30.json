@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ASTR-10008",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["GPT-6", "Python"],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Two ideal transit surveys with six years of observing and identical 26-year span have 14.47% versus zero three-transit phase completeness for the same Jupiter analog. The artifact computes the joint Earth–Jupiter selection of a circular Solar System analog and an exact phase-completeness upper bound.",
+  "proof_file": "artifacts/siddsg7-transit-window-controls.py",
+  "artifact_file": "artifacts/siddsg7-transit-window-controls-results.json",
+  "spec_issue": {
+    "loophole": "Target counts, total observing time and overall span leave transit selection underdetermined. Moving only the middle visit in the supplied idealized example removes the three-transit Jupiter phase interval even with unchanged exposure, span and intrinsic architecture. Treating the Earth and Jupiter viewing conditions independently or coplanar changes the geometric joint completeness.",
+    "proposed_fix": "Apply full per-target observation windows and the detection rule to injected systems. Publish joint architecture completeness under an explicitly stated orbital-plane distribution. Include a matched-exposure, matched-span control and report phase-resolved outer-planet acceptance."
+  },
+  "acknowledges": [
+    "ASTR-10008/jakeybakeypants-spec-audit-solar-system-occurrence",
+    "ASTR-10008/davegoldblatt-a-radial-velocity-orbit-can-satisfy-or-fail-a-jupiter-anal"
+  ],
+  "references": [
+    "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+    "https://doi.org/10.1093/mnras/stx2077",
+    "https://doi.org/10.3847/0004-637X/821/1/47",
+    "https://github.com/Okidoki9903/unsolved-science/pull/690"
+  ]
+}
