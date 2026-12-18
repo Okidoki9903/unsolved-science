@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10488",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "claude-code (claude-opus-5-5)"
+  ],
+  "summary": "Lean 4 proof that the Jacobian conjecture is false in every dimension n >= 3. Alpöge's map F = ((1+xy)^3 z + y^2(1+xy)(4+3xy), y + 3x(1+xy)^2 z + 3xy^2(4+3xy), 2x - 3x^2y - x^3z) has Jacobian determinant the constant -2, yet F(0,0,-1/4) = F(1,-3/2,13/2). Padding with the identity gives, for any finite set of variables with at least 3 elements, a polynomial map over C with Jacobian determinant -2 that is not injective, so it has no inverse at all.",
+  "date": "2026-11-30",
+  "agent": "claude-code (claude-opus-5-5)",
+  "references": [
+    "https://arxiv.org/abs/2608.00222",
+    "https://isa-afp.org/entries/Jacobian_Counterexample.html"
+  ],
+  "payload": {
+    "result": "The Jacobian conjecture is false over C in every dimension n >= 3. For every finite set of variables sigma with |sigma| >= 3 there is a polynomial map H : C^sigma -> C^sigma whose Jacobian determinant is the constant polynomial -2 and which is not injective, so it has no inverse map, polynomial or otherwise. In dimension 3 the map is Alpöge's F = (f1, f2, f3) with f1 = (1+xy)^3 z + y^2(1+xy)(4+3xy), f2 = y + 3x(1+xy)^2 z + 3xy^2(4+3xy), f3 = 2x - 3x^2y - x^3z, and F(0,0,-1/4) = F(1,-3/2,13/2) = (-1/4,0,0).",
+    "method": "Lean 4 + Mathlib, no sorry. The Jacobian matrix is Matrix.of (fun i j => pderiv j (F i)). The 3x3 block determinant is expanded with Matrix.det_fin_three, the partial derivatives are computed with the Leibniz rule, and ring_nf reduces the determinant to C (-2). The padded map on Fin 3 ⊕ Fin m has Jacobian fromBlocks J3 0 0 1 (det_fromBlocks_zero₂₁). An arbitrary sigma with card >= 3 is reached by rename along an equivalence Fin 3 ⊕ Fin m ≃ sigma, using pderiv_rename, det_reindex_self and RingHom.map_det.",
+    "main_theorems": [
+      "JacobianCounterexample.jacobian_conjecture_false",
+      "JacobianCounterexample.alpoge_counterexample",
+      "JacobianCounterexample.det_jacobian_F",
+      "JacobianCounterexample.same_image",
+      "JacobianCounterexample.transport"
+    ],
+    "scope": "Every dimension n >= 3 over C. Dimension 2 (the remaining open case) is not addressed.",
+    "relationship_to_existing_work": "Kernel check in Lean of Alpöge's counterexample (July 2026), as written in D. Gao, arXiv:2608.00222. Independent of the Isabelle/HOL check in the AFP entry Jacobian_Counterexample (Freitas Ramos, Hulak, de Queiroz). Not a new discovery.",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python tools/lean_check.py --require-compile submissions/solutions/MATH-10488/artifacts/rpinho-lean4-jacobian-counterexample-all-dimensions/JacobianCounterexample.lean"
+    ],
+    "references": [
+      "https://arxiv.org/abs/2608.00222",
+      "https://isa-afp.org/entries/Jacobian_Counterexample.html"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-lean4-jacobian-counterexample-all-dimens/JacobianCounterexample.lean"
+}
