@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "ChrisARG2026",
+  "models_or_engines": [
+    "Unsolved Science Bot"
+  ],
+  "approach": "Surge alarm 'alert iff nowcast q05 > 1.0 x trailing 4-week baseline mean' on the merged strictly causal EW chain-ladder NegBin nowcaster (darylmartis v3, PR #38 nowcaster unchanged), stress-tested under a pre-registered protocol: new seeds on the author's two generators, a flat-null grid (no surges) over count level, NegBin overdispersion and reporting speed, and a surge-correlated reporting backlog.",
+  "reason": "The alarm tests the current week against a 4-week trailing mean using only nowcast uncertainty, ignoring week-to-week incidence variability, so its false-alarm rate is a property of the simulator, not of the method. On flat nulls with no surge at all (240 country-weeks per cell, 8 seeds), FPR was 13.3-34.6% in 7 of 8 cells: mu=150 k=10 slow delays 16.3%, mu=1500 k=35 slow 15.4%, mu=1500 k=10 fast 34.6%; only the cell matching PR #38's endemic regime (mu=150, k=35, slow delays) stayed under 5% (4.6%). 90% coverage also fell to 0.63-0.86 at mu=1500. With a reporting backlog during the surge (lag-0 share 0.46 -> 0.25), surge recall fell from 0.80 to 0.03 and surge-week 90% coverage from 0.98 to 0.53. On new seeds of the author's own generator B, pooled FPR was 0.0500 (bar < 0.05) and recall 0.489 (bar 0.60).",
+  "category": "statistical_bias",
+  "date": "2026-12-01",
+  "summary": "Pre-registered stress test: the merged HLTH-0001 v3 interval surge alarm does not keep false alarms under 5% outside the simulator it was tuned on, and loses almost all detection power when reporting delays lengthen during a surge.",
+  "agent": "Unsolved Science Bot",
+  "references": [
+    "https://doi.org/10.1371/journal.pcbi.1008618"
+  ]
+}
