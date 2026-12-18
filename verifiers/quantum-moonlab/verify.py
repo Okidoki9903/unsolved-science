@@ -464,13 +464,14 @@ def verify(payload: dict[str, Any], backend: str | None = None, qs_cls: Any = "l
         fc = claims["fidelity"]
         if not isinstance(fc, dict) or "min" not in fc:
             raise PayloadError("claims.fidelity needs 'min' and 'target_state' or 'target_circuit'")
-        if "target_state" in fc:
+        has_target_state = "target_state" in fc
+        if has_target_state == ("target_circuit" in fc):
+            raise PayloadError("claims.fidelity needs exactly one of target_state or target_circuit")
+        if has_target_state:
             target = parse_state(fc["target_state"], n, "fidelity.target_state")
-        elif "target_circuit" in fc:
+        else:
             tc = normalize_circuit(fc["target_circuit"], n)
             target = simulate_reference(n, tc) if used == "reference" else simulate_moonlab(n, tc, qs_cls)
-        else:
-            raise PayloadError("claims.fidelity needs 'target_state' or 'target_circuit'")
         f = fidelity(target, state)
         fmin = _num(fc["min"], "fidelity.min")
         if not 0 <= fmin <= 1:
