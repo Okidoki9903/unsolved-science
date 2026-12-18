@@ -96,6 +96,22 @@ class ExpertReviewPipelineTests(unittest.TestCase):
                 self.assertTrue(txt.startswith(brp.DRAFT_HEADER), f"{fname} missing mandatory DRAFT header")
             self.assertIn("Arora, Maia, and Rashid", (d_dir / "author-email.md").read_text(encoding="utf-8"))
 
+    def test_atom_feeds_declare_an_author(self) -> None:
+        packet = self._pilot_packet()
+        ns = {"atom": "http://www.w3.org/2005/Atom"}
+        with tempfile.TemporaryDirectory() as tmp:
+            web_dir = pathlib.Path(tmp)
+            brp.build_all(web_dir, packets=[packet])
+            empty_feed = brp.render_atom_feed([])
+            for name, xml in (
+                ("empty", empty_feed),
+                ("main", (web_dir / "feeds" / "review.xml").read_text(encoding="utf-8")),
+                ("domain", (web_dir / "feeds" / "review-formal-sciences.xml").read_text(encoding="utf-8")),
+            ):
+                with self.subTest(feed=name):
+                    feed = ET.fromstring(xml)
+                    self.assertEqual(feed.findtext("atom:author/atom:name", namespaces=ns), "Unsolved Science")
+
     def test_idempotent_github_issue_routing_and_watchers_degradation(self) -> None:
         pkt = self._pilot_packet()
         issues: list[dict] = []
