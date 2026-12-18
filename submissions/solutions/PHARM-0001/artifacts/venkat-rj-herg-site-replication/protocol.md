@@ -1,0 +1,13 @@
+# Cross-site repeatability of a human hERG measurement rule
+
+Use all 22 measured laboratory files used by the FDA CiPA hierarchical analysis at commit 931beb426374e1ffaf4f483ad050905b1cd4b23c. Exclude the authors' control and secondary sample names. Restrict the drug set to ingredients present in at least one US FDA Orange Book prescription or OTC product, excluding discontinued listings. Treat salts as the same active ingredient for the reference list. This is a provenance check for the marketed-drug restriction.
+
+Primary test of the suggested PHARM-0001 threshold in PR #3280: restrict to nominal 10 µM bath concentration. No interpolation. Average individual percent-block observations within drug and laboratory, giving each observed cell readout one vote. Require three finite readouts per site and two qualifying sites per drug. Strictly below 20% mean block passes. Retain negative and above-100 readouts as recorded. The release does not give analytical concentration verification per cell.
+
+Report the full experimental panel flow, per-drug counts, cross-site disagreements and leave-one-site-out performance: classify a held-out site's value using the median of the other sites' means. Also report threshold calls using each site's median readout, and a four-readout minimum. Treat the drug as the unit when summarizing pairwise discordance; give pooled pair counts separately. Additional endpoint: among all matched measured concentrations, repeat the same audit per drug-concentration and report drug-balanced agreement. Fit no dose response and infer no clinical risk or safety status from this analysis.
+
+## External manual patch-clamp study
+
+After the CiPA analysis, locate the independent standardized manual patch-clamp dataset associated with the multi-laboratory study at OSF a6k5t. Before computing outcomes, fix two analyses using individual measured fractional inhibition and the same marketed-drug list, minimum 3 readouts and at least 2 labs. First restrict to nominal 10 µM. Second retain nominal 10 µM rows whose corrected concentration also lies in the closed interval 9 to 11 µM. Exclude missing corrected concentrations from the second comparison, and report attrition. Change neither the earlier study's threshold nor its denominators. Report a sparse or empty comparison directly; do not widen the concentration window after scoring.
+
+For the manual study use the main-series experiment labels “Constant perfusion”, “Direct pipetting” and “Direct pipetting, real experiment samples” at labs 1 through 5. Omit starred lab IDs and the explicitly labeled repeats or procedure variants. This avoids treating repeat protocols as independent laboratories. Use normalized drug names with surrounding whitespace removed.
