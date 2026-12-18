@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20487",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Badry (2019) argues that Pakistan's 'blasphemy laws', whose amendments go back to Zia ul-Haq's Islamization policies, have had detrimental effects. These include a significant rise in blasphemy-related cases since the 1980s, disproportionate impact on non-Muslims, and vigilante killings of the accused.",
+  "spec_issue": {
+    "loophole": "Badry (2019) states that 'blasphemy'-related cases have increased significantly since the 1980s, in particular after the 1986 amendment and the 1991 judgment of the FSC/SC. She also states that non-Muslims, above all Christians and Ahmadis, are disproportionately affected although they constitute only 3–4% of the total population. 'Affected' covers several outcomes the article itself mentions: accusations, cases, years spent proving innocence on appeal, and vigilante killings. The disproportion claim needs a defined numerator for each.",
+    "proposed_fix": "For each religious group, compute the group's share of accused persons divided by its population share, separately for registered complaints, convictions at trial, and extrajudicial killings of accused persons. Compute each ratio for periods before 1986, 1986–1991, and after 1991. This would show at which stage the disproportion Badry describes arises, and whether the post-1986 rise appears in registrations, convictions, or violence outside the courts. Badry writes that until the time of her article no one had been executed on a 'blasphemy' indictment. She attributes this to the prosecution or complainant failing to prove the case beyond reasonable doubt, or to a lack of conclusive proof. Yet accused persons have been killed by vigilante justice and may wait years to prove their innocence. Constructed paired case: an accused acquitted on appeal after years in custody and an accused killed before trial both count as 'affected'. Neither appears in a conviction or execution count, so a measure based only on formal sentences would understate the effects she describes."
+  },
+  "artifact_file": "artifacts/davegoldblatt-pakistan-blasphemy-case-disproportion/source_check.py",
+  "references": [
+    "https://doi.org/10.12797/politeja.16.2019.59.06",
+    "https://journals.akademicka.pl/politeja/article/download/1139/982"
+  ]
+}
