@@ -96,6 +96,31 @@ class PriorArtTests(unittest.TestCase):
         self.assertNotEqual(rep["status"], "novel")
         self.assertTrue(len(rep["api_errors"]) >= 1)
 
+    def test_arxiv_atom_error_degrades_to_unchecked(self) -> None:
+        def mock_fetcher(url: str, timeout: float) -> tuple[int, str]:
+            if url.startswith("https://export.arxiv.org/"):
+                return 200, """<feed xmlns="http://www.w3.org/2005/Atom">
+                    <entry>
+                        <id>http://arxiv.org/api/errors#invalid_query</id>
+                        <title>Error</title>
+                        <summary>Invalid query</summary>
+                    </entry>
+                </feed>"""
+            return 200, "{}"
+
+        report = pa.check_prior_art(
+            "MATH-99999",
+            "Obscure combinatorial invariant",
+            problem={},
+            index_entries=[],
+            online=True,
+            fetcher=mock_fetcher,
+            rate_limit_s=0.0,
+        )
+        self.assertEqual(report["status"], "unchecked")
+        self.assertEqual(report["api_errors"], [{"source": "arxiv", "error": "Invalid query"}])
+        self.assertEqual(report["hits"], [])
+
     def test_card_source_answered_suggests_known_reformalization(self) -> None:
         rep = pa.check_prior_art(
             "FORM-20119",

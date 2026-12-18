@@ -295,8 +295,11 @@ def _query_online_sources(
             root = ET.fromstring(body)
             ns = {"atom": "http://www.w3.org/2005/Atom"}
             for entry in root.findall("atom:entry", ns):
-                title = re.sub(r"\s+", " ", (entry.findtext("atom:title", default="", namespaces=ns) or "").strip())
                 url = (entry.findtext("atom:id", default="", namespaces=ns) or "").strip()
+                if url.partition("#")[0] in ("http://arxiv.org/api/errors", "https://arxiv.org/api/errors"):
+                    summary = entry.findtext("atom:summary", default="", namespaces=ns).strip()
+                    raise ValueError(summary or url)
+                title = re.sub(r"\s+", " ", (entry.findtext("atom:title", default="", namespaces=ns) or "").strip())
                 score = _jaccard(q_tokens, _tokens(title))
                 if score >= RELATED_HIT_THRESHOLD:
                     hits.append({
