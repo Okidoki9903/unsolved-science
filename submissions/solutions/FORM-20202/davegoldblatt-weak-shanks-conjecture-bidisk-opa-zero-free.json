@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20202",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Open Question 4 (Weak Shanks): for a polynomial f with no zeros in the bidisk, is the optimal polynomial approximant of 1/f in H^2(D^2) zero-free in D^2?",
+  "spec_issue": {
+    "loophole": "The catalog entry cites the survey without choosing a problem. Open Question 4 (PDF page 20) is the Weak Shanks Conjecture, which must be kept apart from the original Shanks Conjecture that the same page reports as disproved in [17].",
+    "proposed_fix": "Per Open Question 4 on PDF page 20, let f(z1, z2) be a two-variable polynomial with no zeros in the open bidisk D^2. Prove or refute that the optimal polynomial approximant of 1/f in the Hardy space H^2(D^2), in the survey's sense, has no zeros in D^2. Success is a proof covering every such f, or one explicit zero-free f together with an approximant that vanishes at a point of D^2. A counterexample must use an f that is itself zero-free in D^2; the counterexamples in [17] and [25] refute the original Shanks Conjecture, and the survey says the weak version remains open despite them. An example whose f vanishes inside the bidisk violates the hypothesis and settles nothing."
+  },
+  "artifact_file": "artifacts/davegoldblatt-weak-shanks-conjecture-bidisk-opa-zero-free/source_check.py",
+  "references": [
+    "https://doi.org/10.1007/s40627-021-00068-x",
+    "https://arxiv.org/pdf/2102.01725"
+  ]
+}
