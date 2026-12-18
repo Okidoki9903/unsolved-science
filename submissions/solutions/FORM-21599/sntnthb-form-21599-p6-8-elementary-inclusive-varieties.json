@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21599",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Complete resolution of Problem 6.8 (G. Mashevitzky) in S. Bershadsky, S. Kublanovsky, and G. Mashevitzky, 'The Lyapin's notebook: a collection of unsolved problems in Semigroup Theory' (arXiv:2604.04763, Section 6, lines 774-776). Proves that Fin(V) (respectively FG(V)) forms an elementary inclusive variety if and only if V is the trivial variety T (x_0 = x_1). In T, every semigroup has cardinality 1, so Fin(T) = FG(T) = T is defined by the single finite identical inclusion x_0 in^ {x_1}. For every nontrivial variety V (closed under subsemigroups, homomorphic images, and finite direct powers), V contains a finite nontrivial semigroup F (|F| >= 2) via cyclic subsemigroups, Z/2Z quotients, or the 6-element 2-generated free band closure, hence all finite powers F^{n+1}. Extending the Frechet filter via Zorn's Lemma to a non-principal ultrafilter U yields an ultraproduct M = prod_n F^{n+1}/U satisfying any first-order theory of Fin(V) or FG(V) by Los's Theorem, while receiving an injection (Nat -> Bool) -> M, contradicting countability of finitely generated semigroups via injective term encoding and Cantor's diagonal argument. Formalized in 1,294 lines of universe-polymorphic zero-import Lean 4.36.0 ([propext, Classical.choice, Quot.sound]) and verified in Python.",
+  "date": "2026-12-04",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Provides the first complete characterization and Lean 4.36.0 formalization solving Mashevitzky's Problem 6.8 (arXiv:2604.04763, lines 774-776): Fin(V) and FG(V) form elementary inclusive varieties uniquely for the trivial semigroup variety."
+  },
+  "impact": {
+    "what": "Proves that no nontrivial variety V of semigroups has an elementary class Fin(V) or FG(V), leaving the trivial variety as the unique positive answer to Problem 6.8.",
+    "why_it_matters": "Resolves Problem 6.8 of The Lyapin's Notebook (arXiv:2604.04763) and shows finiteness and finite generation break first-order axiomatizability in every nontrivial semigroup variety.",
+    "honest_size": "wall",
+    "honest_size_reason": "Settles Problem 6.8 completely across all semigroup varieties in universe u via Zorn's Lemma, non-principal ultraproducts, Los's Theorem, and Cantor diagonalization in 1,294 lines of zero-import Lean 4.36.0.",
+    "if_scaled": "If extended to non-elementary identical inclusions over countable sets of words, similar finite-power ultraproduct techniques could classify when Fin(V) or FG(V) forms a nonelementary inclusive variety.",
+    "limits": "Settles Problem 6.8 completely for first-order elementary inclusive varieties of nonempty semigroups in any universe u; leaves open which nontrivial varieties have nonelementary (non-first-order) inclusive varieties Fin(V) or FG(V)."
+  },
+  "proof_file": "artifacts/sntnthb-form-21599-p6-8-elementary-inclusive-varieties/LyapinProb6_8.lean",
+  "artifact_file": "artifacts/sntnthb-form-21599-p6-8-elementary-inclusive-varieties/README.md",
+  "references": [
+    "https://arxiv.org/abs/2604.04763",
+    "https://github.com/sntntHb/lyapin-prob6-8-elementary-inclusive-varieties-lean4"
+  ],
+  "payload": {
+    "problem_id": "FORM-21599",
+    "subproblem": "Problem 6.8 (G. Mashevitzky, Section 6, lines 774-776)",
+    "status": "SOLVED_COMPLETE",
+    "lean4_formalization": {
+      "file": "LyapinProb6_8.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "LyapinProb6_8.trivialVariety_isElementaryInclusive",
+        "LyapinProb6_8.trivialVariety_fin_isElementaryInclusive",
+        "LyapinProb6_8.trivialVariety_fg_isElementaryInclusive",
+        "LyapinProb6_8.nontrivial_variety_fin_not_elementary_inclusive",
+        "LyapinProb6_8.nontrivial_variety_fg_not_elementary_inclusive",
+        "LyapinProb6_8.nontrivial_equational_variety_fin_not_elementary_inclusive",
+        "LyapinProb6_8.nontrivial_equational_variety_fg_not_elementary_inclusive"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-form-21599-p6-8-elementary-inclusive-varieties/verify_all.py"
+  }
+}
