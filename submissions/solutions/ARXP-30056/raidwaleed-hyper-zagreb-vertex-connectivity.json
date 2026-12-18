@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30056",
+  "contribution_type": "solution",
+  "github_handle": "raidwaleed",
+  "models_or_engines": ["Claude Opus 5.5", "Lean 4.33.1", "Mathlib v4.33.1"],
+  "summary": "Lean 4 formalization of the published answer to the vertex-connectivity case of the open problem of Hayat et al. (2023), as resolved by Das and Bera, arXiv:2605.00044 (Theorem 2.5). For every finite simple graph G of order n with vertex connectivity k (k-connected but not (k+1)-connected; kappa(K_n) = n-1), HM(G) = sum over edges uv of (d_u + d_v)^2 satisfies HM(G) <= 4C(k,2)(n-1)^2 + 4C(n-k-1,2)(n-2)^2 + k(n-k-1)(2n-3)^2 + k(n+k-1)^2, with equality iff G is (K_1 u K_{n-k-1}) join K_k. Covers all n >= 1 and 0 <= k <= n-1, and proves sharpness: the extremal graphs have vertex connectivity exactly k. Also formalized: Lemma 2.1 (HM strictly increases when an edge is added) and Theorem 2.2 (the analogous maximum for independence number, attained by complete split graphs). Not formalized: Theorem 2.6 (edge connectivity, which needs Whitney's inequality) and Theorems 2.3/2.4. Compiles with no errors or warnings; only propext, Classical.choice, Quot.sound. The results are the authors'; no novelty is claimed.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "references": ["http://arxiv.org/abs/2605.00044v1"],
+  "artifact_file": "artifacts/raidwaleed-hyper-zagreb-vertex-connectivity/SOLUTION.md",
+  "proof_file": "artifacts/raidwaleed-hyper-zagreb-vertex-connectivity/HyperZagreb.lean"
+}
