@@ -1,0 +1,503 @@
+% arXiv: primary math.NT, secondary math.MG
+% Ancillary files: verify.py, verify_output.txt, DeKoninckKatai.lean
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A negative answer to a question of De Koninck and Katai on just touching covering systems},pdfauthor={Author Name}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\one}{\mathbf{1}}
+
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+
+\begin{document}
+
+\title[A question of De Koninck and K\'atai]{A negative answer to a question of De~Koninck and K\'atai on just touching covering systems}
+
+\author{Author Name}
+\address{Independent researcher}
+
+\subjclass[2020]{Primary 11A67; Secondary 52C22, 28A80}
+\keywords{Generalized number system, just touching covering system, self-affine tile, complete residue system, digit set}
+
+\begin{abstract}
+De Koninck and K\'atai asked whether, for an integer matrix $M=\diag(m_1,\dots,m_k)$ with pairwise distinct $|m_j|>1$ and a complete residue system $\cA\ni0$ modulo $M$, the necessary condition that the $j$-th coordinates of the digits have greatest common divisor $1$ for every $j$ is sufficient for $(\cA,M)$ to be a just touching covering system. We show that it is not, for any such $M$ with $k\ge 2$. For $M=\diag(2,5)$ and $\cA=\{(b,b):0\le b\le 9\}$ the gcd condition holds, yet the attractor $H$ has Lebesgue measure exactly $3$ and its integer translates cover the plane exactly three times almost everywhere. Here $\cA-\cA$ lies in, and $M$ preserves, the lattice $\{(x,y)\in\Z^2:x\equiv y\pmod 3\}$, i.e.\ $\cA$ is not primitive in the sense of Lagarias and Wang. A non-primitive digit set satisfying the gcd condition exists exactly when some prime $p\nmid m_i$ divides $m_i-m_j$ for some $i\ne j$; otherwise the gcd condition is equivalent to primitivity. A second, fibred construction gives counterexamples for every diagonal $M$ with $k\ge2$; for instance, for $M=\diag(2,3)$ the primitive digit set $\{(0,0),(0,2),(0,4),(1,3),(1,5),(1,7)\}$ gives $\lambda(H)=2$. Thus, for diagonal $M$, not even primitivity implies the just touching property; the mechanism is that of a known example of Lagarias and Wang for a non-diagonal matrix. The finite arithmetic core of the first counterexample is formalized in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $M$ be a $k\times k$ integer matrix all of whose eigenvalues have modulus greater than $1$, let $t=|\det M|$, and let $\cA\subset\Z^k$ be a complete residue system modulo $M$ (that is, a set of representatives of $\Z^k/M\Z^k$) with $0\in\cA$. The compact set
+\[
+H=H(\cA,M)=\Big\{\sum_{\nu\ge 1}M^{-\nu}c_\nu:\ c_\nu\in\cA\Big\}
+\]
+and the set $\Gamma$ of finite expansions $\sum_{\nu=0}^{\ell}M^\nu d_\nu$ ($d_\nu\in\cA$) are the basic objects of the theory of generalized number systems in Euclidean spaces \cite{Ka03,IKR,DK}; in the language of \cite{LW1,LW2,LW3}, $H$ is an integral self-affine tile with a standard digit set. Following \cite{DK}, $(\cA,M)$ is called a \emph{just touching covering system} (JTCS) if distinct integer translates of $H$ meet in Lebesgue null sets.
+
+In \cite{DK}, De Koninck and K\'atai ask under what condition $(\cA,M)$ is a JTCS. For diagonal $M=\diag(m_1,\dots,m_k)$ they observe that a JTCS must satisfy
+\begin{equation}\label{eq:G}
+\gcd\big(a^{(j)}_1,\dots,a^{(j)}_{t-1}\big)=1\qquad(j=1,\dots,k),\tag{G}
+\end{equation}
+where $a^{(j)}$ denotes the $j$-th coordinate of a digit $a$ and $a_1,\dots,a_{t-1}$ are the nonzero digits, and they ask whether \eqref{eq:G} is sufficient. The precise setting is recalled in Section~\ref{sec:setting}. Our main result answers the question in the negative.
+
+\begin{theorem}\label{thm:main}
+Let $M=\diag(2,5)$ and $\cA=\{(b,b):0\le b\le 9\}$. Then $M$ and $\cA$ satisfy all hypotheses of \cite{DK} and condition \eqref{eq:G}, but $(\cA,M)$ is not a JTCS. More precisely:
+\begin{enumerate}
+\item[(a)] $(1,0)$ is not of the form $\sum_{j=0}^{h}M^jd_j$ with $d_j\in\cA-\cA$; thus $\Gamma-\Gamma\neq\Z^2$;
+\item[(b)] every point of $\R^2$ lies in at least three of the sets $H+n$, $n\in\Z^2$, and almost every point lies in exactly three;
+\item[(c)] $\lambda(H)=3$, and $H$ tiles $\R^2$ by translations by the lattice $\Lambda=\{(x,y)\in\Z^2:x\equiv y\pmod 3\}$.
+\end{enumerate}
+\end{theorem}
+
+The mechanism is simple: all digit differences lie in $\Lambda$, and $M\Lambda\subseteq\Lambda$ because $2\equiv 5\pmod 3$. Part (a) together with the criterion of Indlekofer, K\'atai and Racsk\'o \cite{IKR}, as quoted in \cite{DK}, already shows that $(\cA,M)$ is not a JTCS (Section~\ref{sec:proof}). Parts (b) and (c) are proved in Section~\ref{sec:direct} directly from the definition, without \cite{IKR}: the bound $\lambda(H)\ge 3$ follows from a general lattice argument (Theorem~\ref{thm:obstruction}), and the exact value from a short hand computation. For $M$ as in \cite{DK}, such lattice obstructions compatible with \eqref{eq:G} exist if and only if some prime $p\nmid m_i$ divides $m_i-m_j$ for some $i\ne j$ (Theorem~\ref{thm:family} and Proposition~\ref{prop:escape}). The remaining matrices, such as $\diag(2,3)$, are covered by a fibred construction (Section~\ref{sec:fibred}), which works for every diagonal matrix:
+
+\begin{theorem}\label{thm:all}
+Let $M=\diag(m_1,\dots,m_k)$ with $k\ge2$ and $|m_l|\ge 2$ for all $l$, let $1\le i\le k$, and let $g\ge 2$ be an integer coprime to $m_i$. Then there is a complete residue system $\cA\ni 0$ modulo $M$ satisfying \eqref{eq:G} such that every point of $\R^k$ lies in at least $g$ of the sets $H+n$, $n\in\Z^k$, $\lambda(H)=g$, and $H$ tiles $\R^k$ by translations by the lattice $\{n\in\Z^k:\ g\mid n_i\}$. In particular, $(\cA,M)$ is not a JTCS. If $M$ satisfies the hypotheses of \cite{DK} and condition \textup{(E)} of Section~\ref{sec:primitive}, then $\cA$ is primitive.
+\end{theorem}
+
+For example, for $M=\diag(2,3)$ one can take $\cA=\{(0,0),(0,2),(0,4),(1,3),(1,5),(1,7)\}$; then $H$ lies over $[0,1]$, almost every vertical section of $H$ is an interval of length~$2$, and $\lambda(H)=2$ (Example~\ref{ex:23}). Consequently, for diagonal $M$ as in \cite{DK} condition \eqref{eq:G} is sufficient if and only if $k=1$ (Corollary~\ref{cor:answer}), and not even primitivity implies the JTCS property.
+
+\subsection*{Relation to the literature and novelty}
+Neither mechanism is new. The digit set of Theorem~\ref{thm:main} is not \emph{primitive} in the sense of Lagarias and Wang, and a non-primitive standard digit set cannot give a tiling by $\Z^k$ (Section~\ref{sec:primitive}). Primitive standard digit sets with $\lambda(H)>1$ are also known: the fibred construction of Section~\ref{sec:fibred} transplants to diagonal matrices the mechanism of an example of Lagarias and Wang \cite[Example~2.3]{LW2} for the matrix $\left(\begin{smallmatrix}2&1\\0&2\end{smallmatrix}\right)$ (Remark~\ref{rem:LW}). Moreover, the characteristic polynomial $\prod_l(x-m_l)$ of a diagonal matrix with $k\ge2$ is reducible, and according to \cite[Remark~1.2]{ST}, Lagarias and Wang characterized in \cite{LW3} the situations in which the tiling property fails for reducible characteristic polynomials. We have not been able to consult \cite{LW3}; the existence part of Theorem~\ref{thm:all} may well follow from that characterization. What this note adds is a self-contained answer to the question of \cite{DK}, with explicit counterexamples and elementary proofs for every diagonal $M$ with $k\ge2$; the observation that \eqref{eq:G} detects neither obstruction; and a description of exactly when \eqref{eq:G} is equivalent to primitivity (Proposition~\ref{prop:escape}). Only the finite arithmetic core of Theorem~\ref{thm:main}(a) is machine-checked (in Lean); the measure-theoretic arguments are proved by hand, and the computer is otherwise used only for the cross-checks and certificates of Section~\ref{sec:machine}. We are not aware of other work on the question of \cite{DK}.
+
+\section{The setting and the question}\label{sec:setting}
+
+We quote the relevant parts of \cite[\S2]{DK} verbatim. In \cite{DK}, $\R_k$ and $\Z_k$ denote $\R^k$ and $\Z^k$, vectors are underlined, and $\lambda$ denotes Lebesgue measure (the letters $\lambda_i$ below are eigenvalues). The standing hypotheses are:
+\begin{quote}\small
+Fix $k$ and let $M$ be a $k\times k$ matrix with integer elements. Assume that $M$ has $k$ distinct eigenvalues $\lambda_1,\lambda_2,\dots,\lambda_k$ such that $|\lambda_1|>|\lambda_2|>\dots>|\lambda_k|>1$. Let $\mathcal L:=M\Z_k$. Then, $\mathcal L$ is a subgroup of $\Z_k$. Let $t$ stand for the order of $\Z_k/\mathcal L$, so that $t=|\det M|$. Further let $A_0,A_1,\dots,A_{t-1}$ stand for the residue classes mod $\mathcal L$ and let $A_0=\mathcal L$. For each $j\in\{0,1,\dots,t-1\}$, choose an arbitrary element $\underline a_j\in A_j$ such that the vector $\underline a_0$ is the zero vector $\underline 0=(0,0,\dots,0)$, and then write $\cA:=\{\underline a_0,\underline a_1,\dots,\underline a_{t-1}\}$, so that $\cA$ is a $k$-dimensional complete residue system modulo $M$.
+\end{quote}
+The paper then introduces
+\[
+H:=\Big\{\sum_{\nu=1}^{\infty}M^{-\nu}\underline c_\nu:\underline c_\nu\in\cA\Big\},\qquad
+\Gamma_\ell:=\Big\{\sum_{\nu=0}^{\ell}M^{\nu}\underline d_\nu:\underline d_\nu\in\cA\Big\},\qquad
+\Gamma:=\bigcup_{\ell=0}^{\infty}\Gamma_\ell,
+\]
+and continues:
+\begin{quote}\small
+We will say that $(\cA,M)$ is just touching covering system (JTCS) if
+$\lambda\big(H+\underline n_1\cap H+\underline n_2\big)=0$ for all $\underline n_1,\underline n_2\in\Z_k$, $\underline n_1\neq\underline n_2$.
+
+In [3], it was proved that $(\cA,M)$ is a JTCS if and only if $\Gamma-\Gamma=\Z_k$, that is if every $\underline n\in\Z_k$ can be written as
+\[
+\underline n=\sum_{j=0}^{h}M^j\underline d_j,\tag{2.1}
+\]
+where the $\underline d_j$'s belong to the set $\mathcal B=\cA-\cA$.
+\end{quote}
+Reference [3] in this quotation is \cite{IKR} below; we call the equivalence the \emph{IKR criterion}. After posing the general open question (``Under what condition is it true that $(\cA,M)$ is a JTCS?''), \cite{DK} continues:
+\begin{quote}\small
+Let us consider the special case where $M=\diag(m_1,\dots,m_k)$, that is the ``diagonal matrix'', whose elements are all $0$ except the elements on the diagonal whose values are $m_1,\dots,m_k$. Let $t=|m_1\cdots m_k|$ and assume that $|m_j|>1$ for $j=1,\dots,k$. Let $\cA=\{\underline a_0=0,\underline a_1,\dots,\underline a_{t-1}\}$ be the complete residue system modulo $t$. If $(\cA,M)$ is a JTCS, let $\cA^{(j)}$ be the set of the $j$-th coordinates of $\cA$, then $(\cA^{(j)},m_j)$ should be a JTCS in $\R$, in which case every $n\in\Z$ can be written as $n=\sum_{\nu=0}^{h}b_\nu m_j^\nu$ with $b_\nu\in\cA^{(j)}-\cA^{(j)}$. This means that if $(\cA,M)$ is a JTCS, then
+$\mathrm{GCD}(a_1^{(j)},\dots,a_{t-1}^{(j)})=1$ for each $j=1,\dots,k$.
+The question is: Is this condition sufficient?
+\end{quote}
+
+Remarks on the reading. (1) The eigenvalues of $\diag(m_1,\dots,m_k)$ are the $m_j$, so the standing hypothesis requires $|m_1|,\dots,|m_k|$ to be \emph{pairwise distinct} and greater than $1$; scalar matrices are excluded. (2) A complete residue system of $\Z^k/M\Z^k$ has $t$ elements, so we read ``modulo $t$'' as ``modulo $M$'', as in the general setting; the digits of Theorem~\ref{thm:main} are $b(1,1)$ with $b$ running through a complete residue system modulo $t=10$, so the example also fits a literal reading. (3) $\lambda(H+n_1\cap H+n_2)$ means $\lambda\big((H+n_1)\cap(H+n_2)\big)$. (4) Since $0\in\cA$, expansions can be padded with zero digits, so $\Gamma-\Gamma$ is exactly the set of sums \textup{(2.1)}.
+
+\section{The counterexample via the IKR criterion}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, hypotheses and part \textup{(a)}]
+The eigenvalues of $M=\diag(2,5)$ are $5$ and $2$, with $|5|>|2|>1$, and $t=10$. Two digits $(b,b),(b',b')$ with $0\le b,b'\le 9$ are congruent modulo $M\Z^2$ if and only if $2\mid b-b'$ and $5\mid b-b'$, i.e.\ $10\mid b-b'$, i.e.\ $b=b'$. Hence the ten digits are pairwise incongruent, and since $|\Z^2/M\Z^2|=10$, $\cA$ is a complete residue system modulo $M$; it contains $a_0=(0,0)$. The digit $(1,1)$ lies in $\cA$, so both coordinate gcds in \eqref{eq:G} divide $1$.
+
+Let $\Lambda=\{(x,y)\in\Z^2:\ x\equiv y\pmod 3\}$. Then $\cA-\cA=\{(c,c):|c|\le 9\}\subseteq\Lambda$, and $M\Lambda\subseteq\Lambda$, because for $(x,y)\in\Lambda$ we have $2x-5y=2(x-y)-3y\equiv 0\pmod 3$. Writing $\sum_{j=0}^{h}M^jd_j=d_0+M(d_1+M(d_2+\cdots+Md_h))$ and using that $\Lambda$ is a group, we get $\sum_{j=0}^hM^jd_j\in\Lambda$ for all $d_j\in\cA-\cA$. As $(1,0)\notin\Lambda$, part (a) follows. By the IKR criterion, $(\cA,M)$ is not a JTCS.
+\end{proof}
+
+\begin{remark}\label{rem:ZMA}
+$\Lambda$ is the smallest $M$-invariant subgroup of $\Z^2$ containing $\cA$: such a subgroup contains $(1,1)$ and $M(1,1)=(2,5)$, and these span a lattice of index $|\det\begin{pmatrix}1&2\\1&5\end{pmatrix}|=3=[\Z^2:\Lambda]$ contained in $\Lambda$. In the notation of Section~\ref{sec:primitive}, $\Z[M,\cA]=\Lambda\neq\Z^2$.
+\end{remark}
+
+\section{A direct proof, and the exact value \texorpdfstring{$\lambda(H)=3$}{lambda(H)=3}}\label{sec:direct}
+
+In this section $M$ is any $k\times k$ integer matrix whose eigenvalues all have modulus $>1$, $t=|\det M|$, and $\cA\ni 0$ is a complete residue system modulo $M\Z^k$; distinctness of eigenvalues is not needed. We write $D_0=\{0\}$ and $D_n=\cA+M\cA+\dots+M^{n-1}\cA$ for $n\ge 1$ (so $D_n=\Gamma_{n-1}$), and for a full-rank lattice $L\subset\R^k$ we put
+\[
+N_L(x)=\#\{\gamma\in L:\ x\in H+\gamma\},\qquad N=N_{\Z^k}.
+\]
+
+\begin{lemma}\label{lem:basic}
+\textup{(i)} $H$ is nonempty and compact. \textup{(ii)} $MH=H+\cA$. \textup{(iii)} For distinct $a,a'\in\cA$, $\lambda\big((H+a)\cap(H+a')\big)=0$. \textup{(iv)} Let $\Phi(c)=\sum_{\nu\ge1}M^{-\nu}c_\nu$ for $c=(c_\nu)\in\cA^{\mathbb N}$. The set of $x\in H$ with $\#\Phi^{-1}(x)\ge2$ is a Lebesgue null set.
+\end{lemma}
+
+\begin{proof}
+(i) Since $M^{-1}$ has spectral radius $<1$, $\|M^{-j}\|\le C\rho^j$ for some $C>0$, $\rho<1$; so the series converge uniformly on $\cA^{\mathbb N}$, and $H$ is a continuous image of the compact space $\cA^{\mathbb N}$. (ii) $M\sum_{j\ge1}M^{-j}c_j=c_1+\sum_{j\ge 1}M^{-j}c_{j+1}$. (iii) By (ii), $t\lambda(H)=\lambda(MH)=\lambda\big(\bigcup_{a\in\cA}(H+a)\big)\le\sum_{a}\lambda(H+a)=t\lambda(H)$. Equality in the union bound for finitely many sets of finite measure forces all pairwise intersections to be null, since $\sum_a\one_{H+a}\ge\one_{\bigcup_a(H+a)}+\one_{(H+a_1)\cap(H+a_2)}$ for $a_1\neq a_2$. (iv) Let $x=\Phi(c)=\Phi(c')$ with $c\ne c'$, let $n$ be the first index with $c_n\neq c'_n$, and $z=\sum_{\nu<n}M^{n-1-\nu}c_\nu\in\Z^k$. Then $M^{n-1}x-z=M^{-1}\big(c_n+\Phi(c_{n+1},c_{n+2},\dots)\big)=M^{-1}\big(c'_n+\Phi(c'_{n+1},\dots)\big)$, so $x\in M^{1-n}\big(z+M^{-1}[(H+c_n)\cap(H+c'_n)]\big)$. These sets, for $n\ge1$, $z\in\Z^k$ and $c_n\ne c'_n$ in $\cA$, are countably many and null by (iii).
+\end{proof}
+
+\begin{lemma}\label{lem:counting}
+Let $L\subset\R^k$ be a full-rank lattice with a measurable fundamental domain $F$. Then $N_L$ is finite everywhere and $\int_F N_L\,dx=\lambda(H)$.
+\end{lemma}
+
+\begin{proof}
+$N_L$ is finite because $H$ is bounded and $L$ is discrete. By Tonelli, $\int_F\sum_{\gamma\in L}\one_{H+\gamma}=\sum_{\gamma}\lambda\big((F-\gamma)\cap H\big)=\lambda(H)$, as the sets $F-\gamma$ ($\gamma\in L$) partition $\R^k$.
+\end{proof}
+
+\begin{theorem}[lattice obstruction]\label{thm:obstruction}
+Let $\Lambda\subseteq\Z^k$ be a subgroup of finite index $s$ with $M\Lambda\subseteq\Lambda$ and $\cA\subseteq\Lambda$. Then:
+\begin{enumerate}
+\item[(i)] $\cA$ is a complete residue system of $\Lambda/M\Lambda$;
+\item[(ii)] $D_n+M^n\Lambda=\Lambda$ for all $n\ge 0$;
+\item[(iii)] $H+\Lambda=\R^k$;
+\item[(iv)] $N(x)\ge s$ for \emph{every} $x\in\R^k$, and $\lambda(H)\ge s$;
+\item[(v)] if $s\ge 2$, then $\lambda\big((H+n_1)\cap(H+n_2)\big)>0$ for some $n_1\neq n_2$ in $\Z^k$, so $(\cA,M)$ is not a JTCS.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Write $\Lambda=B\Z^k$ with $B$ an integer matrix. Since $M\Lambda\subseteq\Lambda$, $MB=BM'$ with $M'$ an integer matrix and $\det M'=\det M$, so $[\Lambda:M\Lambda]=[\Z^k:M'\Z^k]=t$. Distinct digits are incongruent modulo $M\Z^k\supseteq M\Lambda$, so $\cA\subseteq\Lambda$ meets $t$ distinct classes of $\Lambda/M\Lambda$, i.e.\ all of them.
+
+(ii) Induction on $n$, using $D_{n+1}=\cA+MD_n$ and (i): $D_{n+1}+M^{n+1}\Lambda=\cA+M(D_n+M^n\Lambda)=\cA+M\Lambda=\Lambda$.
+
+(iii) Let $\ell\in\Lambda$ and $n\ge 0$. By (ii), $\ell=\sum_{j=0}^{n-1}M^jb_j+M^n\ell'$ with $b_j\in\cA$, $\ell'\in\Lambda$, hence $M^{-n}\ell=\sum_{i=1}^{n}M^{-i}b_{n-i}+\ell'\in H+\Lambda$ (pad the digit sequence $b_{n-1},\dots,b_0$ with zeros). Thus $M^{-n}\Lambda\subseteq H+\Lambda$. Since $s\Z^k\subseteq\Lambda$, every point of $\R^k$ lies within distance $s\sqrt{k}\,\|M^{-n}\|$ of $sM^{-n}\Z^k\subseteq M^{-n}\Lambda$, and $\|M^{-n}\|\to 0$; so $\bigcup_nM^{-n}\Lambda$ is dense. As $H$ is compact and $\Lambda$ is discrete, $H+\Lambda$ is closed, hence equal to $\R^k$.
+
+(iv) Let $c_1,\dots,c_s$ represent the cosets of $\Lambda$ in $\Z^k$. By (iii), $x-c_r\in H+\Lambda$, so $x\in H+\gamma_r$ for some $\gamma_r\in c_r+\Lambda$. The $\gamma_r$ are distinct, so $N(x)\ge s$. Lemma~\ref{lem:counting} with $L=\Z^k$, $F=[0,1)^k$ gives $\lambda(H)\ge s$.
+
+(v) If $s\ge 2$, then by (iv) $\R^k=\bigcup_{n_1\ne n_2}(H+n_1)\cap(H+n_2)$, a countable union; one of these sets has positive measure.
+\end{proof}
+
+\begin{corollary}\label{cor:measure}
+$(\cA,M)$ is a JTCS if and only if $\lambda(H)=1$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:obstruction}(iv) with $\Lambda=\Z^k$, $N\ge 1$ everywhere. If $(\cA,M)$ is a JTCS, then $\{N\ge 2\}\subseteq\bigcup_{n_1\ne n_2}(H+n_1)\cap(H+n_2)$ is null, so $N=1$ a.e.\ and $\lambda(H)=\int_{[0,1)^k}N=1$. Conversely, if $\lambda(H)=1$, then $\int_{[0,1)^k}(N-1)=0$ with $N-1\ge 0$, so $N=1$ a.e.\ on $[0,1)^k$, hence on $\R^k$ by periodicity, and every $(H+n_1)\cap(H+n_2)\subseteq\{N\ge2\}$ with $n_1\ne n_2$ is null.
+\end{proof}
+
+\begin{remark}\label{rem:gcd-necessary}
+Theorem~\ref{thm:obstruction} also recovers the necessity of \eqref{eq:G} for diagonal $M$ observed in \cite{DK}: if an integer $g\ge 2$ divides the $j$-th coordinate of every digit, then $\Lambda=\{x\in\Z^k: g\mid x_j\}$ is $M$-invariant, contains $\cA$ and has index $g$, so $\lambda(H)\ge g$.
+\end{remark}
+
+For the example of Theorem~\ref{thm:main}, Section~\ref{sec:proof} shows $\cA\subseteq\Lambda$, $M\Lambda\subseteq\Lambda$ and $[\Z^2:\Lambda]=3$. Theorem~\ref{thm:obstruction} therefore yields, without the IKR criterion, that every point of $\R^2$ lies in at least three translates $H+n$, that $\lambda(H)\ge 3$, and that $(\cA,M)$ is not a JTCS. It remains to prove that $\lambda(H)=3$.
+
+For $\gamma\in\Z^k$ let $f(\gamma)=\lambda\big(H\cap(H+\gamma)\big)$; note $f(0)=\lambda(H)$ and $f(-\gamma)=f(\gamma)$. For $\Lambda$ as in Theorem~\ref{thm:obstruction} let $\cN_\Lambda=\{\gamma\in\Lambda:\ H\cap(H+\gamma)\ne\emptyset\}$.
+
+\begin{lemma}\label{lem:recursion}
+\textup{(a)} For every $\gamma\in\Z^k$, $\;t\,f(\gamma)=\sum_{d,d'\in\cA}f(M\gamma+d'-d)$.
+
+\textup{(b)} $\cN_\Lambda\subseteq(H-H)\cap\Lambda$, and every $\gamma\in\cN_\Lambda$ has a \emph{successor} $M\gamma+d'-d\in\cN_\Lambda$ for some $d,d'\in\cA$.
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:basic}(ii), $H\cap(H+\gamma)=\bigcup_{d,d'\in\cA}M^{-1}\big[(H+d)\cap(H+d'+M\gamma)\big]$, and by Lemma~\ref{lem:basic}(iii) two pieces with different pairs $(d,d')$ meet in a null set. Since $\lambda(M^{-1}E)=\lambda(E)/t$ and $\lambda\big((H+d)\cap(H+d'+M\gamma)\big)=f(M\gamma+d'-d)$, the formula follows.
+(b) If $x\in H\cap(H+\gamma)$ then $\gamma=x-(x-\gamma)\in H-H$. Writing $x=M^{-1}(h_1+d)=M^{-1}(h_2+d')+\gamma$ with $h_1,h_2\in H$, $d,d'\in\cA$, we get $h_1=h_2+(M\gamma+d'-d)$, so $H\cap(H+M\gamma+d'-d)\neq\emptyset$; and $M\gamma+d'-d\in\Lambda$ because $M\Lambda\subseteq\Lambda$ and $\cA-\cA\subseteq\Lambda$.
+\end{proof}
+
+\begin{lemma}\label{lem:tiling}
+If $f\equiv 0$ on $\Lambda\setminus\{0\}$, then $N_\Lambda=1$ a.e., $\lambda(H)=\covol(\Lambda)=s$, and $N=s$ a.e.
+\end{lemma}
+
+\begin{proof}
+$N_\Lambda\ge 1$ everywhere by Theorem~\ref{thm:obstruction}(iii), and $\{N_\Lambda\ge 2\}$ is covered by the countably many sets $(H+\gamma_1)\cap(H+\gamma_2)=\big(H\cap(H+\gamma_2-\gamma_1)\big)+\gamma_1$, $\gamma_1\ne\gamma_2\in\Lambda$, which are null. So $N_\Lambda=1$ a.e., and Lemma~\ref{lem:counting} gives $\lambda(H)=\covol(\Lambda)=s$. Finally $N(x)=\sum_{r=1}^sN_\Lambda(x-c_r)$ for coset representatives $c_r$ of $\Lambda$ in $\Z^k$, so $N=s$ a.e.
+\end{proof}
+
+\begin{theorem}\label{thm:exact}
+For $M=\diag(2,5)$, $\cA=\{(b,b):0\le b\le9\}$ and $\Lambda=\{x\equiv y\pmod 3\}$, we have $f\equiv 0$ on $\Lambda\setminus\{0\}$. Consequently $\lambda(H)=3$, $H+\Lambda$ is a tiling of $\R^2$, $N=3$ almost everywhere, and for every $\gamma_0\in\Z^2\setminus\Lambda$
+\[
+\sum_{\gamma\in\gamma_0+\Lambda}\lambda\big(H\cap(H+\gamma)\big)=3 .
+\]
+In particular, $H$ overlaps some translate $H+\gamma$ with $\gamma\in(1,0)+\Lambda$ in a set of positive measure.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (a parallelogram containing $H$).} A point of $H$ has the form $(x,y)=\sum_{j\ge1}\big(2^{-j}b_j,\,5^{-j}b_j\big)$ with $b_j\in\{0,\dots,9\}$. Thus $0\le y\le 9/4$, and $2x-5y=\sum_{j\ge2}(2^{1-j}-5^{1-j})b_j$, whose coefficients are positive with sum $1-\tfrac14=\tfrac34$; so $0\le 2x-5y\le\tfrac{27}{4}$. Hence every $\gamma\in(H-H)\cap\Lambda$ satisfies $|\gamma_2|\le 2$ and $|2\gamma_1-5\gamma_2|\le 6$. For $\gamma_2=0,1,2$ this leaves $\gamma_1\in\{-3,0,3\}$, $\{1,4\}$ and $\{2,5,8\}$ respectively (using $\gamma_1\equiv\gamma_2\pmod 3$), so by Lemma~\ref{lem:recursion}(b)
+\[
+\cN_\Lambda\subseteq C_0=\{0,\ \pm(3,0),\ \pm(1,1),\ \pm(4,1),\ \pm(2,2),\ \pm(5,2),\ \pm(8,2)\}.
+\]
+
+\emph{Step 2 (successors).} $\cA-\cA=\{(s,s):|s|\le 9\}$, and $(s,s)$ arises from exactly $10-|s|$ pairs $(d,d')$. The successors of $\gamma$ are $(2\gamma_1+s,\,5\gamma_2+s)$; such a point can lie in $C_0$ only if $|5\gamma_2+s|\le 2$. Since the multiset $\cA-\cA$ is symmetric, the successors of $-\gamma$ are the negatives of those of $\gamma$.
+
+\emph{Step 3 (pruning).} For $\gamma=(2,2)$ the condition $|10+s|\le2$ forces $s\in\{-9,-8\}$, giving $(-5,1)$ and $(-4,2)$, neither of which is in $C_0$. By Lemma~\ref{lem:recursion}(b), $\pm(2,2)\notin\cN_\Lambda$, so $\cN_\Lambda\subseteq S^*=C_0\setminus\{\pm(2,2)\}$.
+
+\emph{Step 4 (the successor table in $S^*$).} Listing the $s$ with $|5\gamma_2+s|\le 2$ and keeping the successors that lie in $S^*$, each with multiplicity $10-|s|$, we obtain:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$\gamma$ & admissible $s$ & successors in $S^*$ (with multiplicity)\\
+\midrule
+$(1,1)$ & $-7,\dots,-3$ & $-(5,2)\times3,\ -(4,1)\times4,\ -(3,0)\times5$\\
+$(3,0)$ & $-2,\dots,2$ & $(8,2)\times 8$\\
+$(4,1)$ & $-7,\dots,-3$ & $(3,0)\times5,\ (4,1)\times6,\ (5,2)\times7$\\
+$(5,2)$ & $-9,-8$ & $(1,1)\times 1$\\
+$(8,2)$ & $-9,-8$ & $(8,2)\times 2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, for $\gamma=(1,1)$ the candidates are $(2+s,5+s)$, $-7\le s\le-3$, and $(-2,1)$, $(-1,2)$ are discarded since they violate $|2\gamma_1-5\gamma_2|\le 6$; in general every discarded candidate violates this inequality or equals $\pm(2,2)$.
+Moreover $M\gamma+d'-d\ne0$ for $\gamma\ne 0$: otherwise $d\equiv d'\pmod{M\Z^2}$, so $d=d'$ and $M\gamma=0$. Hence $f(0)=\lambda(H)$ never occurs on the right-hand side of Lemma~\ref{lem:recursion}(a) for $\gamma\in S^*\setminus\{0\}$.
+
+\emph{Step 5 (the linear system).} Since $f=0$ on $\Lambda\setminus S^*$, Lemma~\ref{lem:recursion}(a) and $f(-\gamma)=f(\gamma)$ give
+\begin{align*}
+10f(8,2)&=2f(8,2), & 10f(4,1)&=5f(3,0)+6f(4,1)+7f(5,2),\\
+10f(3,0)&=8f(8,2), & 10f(1,1)&=3f(5,2)+4f(4,1)+5f(3,0),\\
+10f(5,2)&=f(1,1).
+\end{align*}
+Hence $f(8,2)=0$, then $f(3,0)=0$, then $4f(4,1)=7f(5,2)$, and $10f(1,1)=3f(5,2)+7f(5,2)=10f(5,2)=f(1,1)$. So $f(1,1)=0$, and then $f(5,2)=f(4,1)=0$. Thus $f\equiv 0$ on $\Lambda\setminus\{0\}$.
+
+Lemma~\ref{lem:tiling} now gives $\lambda(H)=3$, the tiling $H+\Lambda$ and $N=3$ a.e. Finally, by Tonelli, $\sum_{\gamma\in\gamma_0+\Lambda}\lambda(H\cap(H+\gamma))=\int_HN_\Lambda(x-\gamma_0)\,dx=\lambda(H)=3$; only finitely many terms are nonzero, so one of them is positive.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:main}. As an independent cross-check, the $10\times 10$ system of Step~5 has $\det(10I-C')=1013760000\neq0$, where $C'$ is the successor-count matrix on $S^*\setminus\{0\}$, and an exact integer certificate (Section~\ref{sec:machine}) gives the same conclusion.
+
+\section{A family of lattice obstructions}\label{sec:family}
+
+\begin{theorem}\label{thm:family}
+Let $M=\diag(m_1,\dots,m_k)$ with $k\ge 2$ and integers $|m_l|\ge 2$ that are pairwise distinct in absolute value. Suppose that there are a prime $p$ and indices $i\neq j$ with
+\begin{equation}\label{eq:star}
+p\nmid m_i\qquad\text{and}\qquad p\mid m_i-m_j .\tag{$\ast$}
+\end{equation}
+Let $\Lambda=\{x\in\Z^k:\ x_i\equiv x_j\pmod p\}$.
+\begin{enumerate}
+\item[(a)] If $\cA\ni 0$ is a complete residue system modulo $M$ with $\cA\subseteq\Lambda$, then $N(x)\ge p$ for all $x\in\R^k$, $\lambda(H)\ge p$, and $(\cA,M)$ is not a JTCS.
+\item[(b)] Such an $\cA$ satisfying \eqref{eq:G} exists: for $r\in R=\prod_{l=1}^k\{0,\dots,|m_l|-1\}$ let $c(r)\in\{0,\dots,p-1\}$ solve $m_ic\equiv r_j-r_i\pmod p$, and put $a(r)=r+c(r)\,m_ie_i$. Then $\cA=\{a(r):r\in R\}$ works.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$[\Z^k:\Lambda]=p$, since $\Lambda$ is the kernel of the surjection $x\mapsto x_i-x_j\bmod p$, and $M\Lambda\subseteq\Lambda$ since $(Mx)_i-(Mx)_j=m_i(x_i-x_j)+(m_i-m_j)x_j$. Part (a) is Theorem~\ref{thm:obstruction}. For (b), $c(r)$ exists as $m_i$ is invertible modulo $p$; $a(r)-r=M(c(r)e_i)\in M\Z^k$ and $R$ is a complete residue system, so $\cA$ is one too; and $a(r)_i-a(r)_j\equiv r_i-r_j+m_ic(r)\equiv 0\pmod p$, so $\cA\subseteq\Lambda$. For $r=0$ and $r=(1,\dots,1)$ (admissible as $|m_l|\ge 2$) we get $c(r)=0$, so $0\in\cA$ and $(1,\dots,1)\in\cA$, which gives \eqref{eq:G}.
+\end{proof}
+
+Condition \eqref{eq:star} holds, e.g., for $\diag(2,5)$, $\diag(2,8)$, $\diag(4,7)$, $\diag(5,8)$ ($p=3$), $\diag(2,7)$ ($p=5$), $\diag(2,9)$ ($p=7$), and for every $\diag(m_1,m_2)$ with $m_1,m_2$ odd and $|m_1|\ne|m_2|$ ($p=2$). For $\diag(2,5)$, part (b) gives a second counterexample,
+\[
+\cA=\{(0,0),(3,0),(4,1),(1,1),(2,2),(5,2),(0,3),(3,3),(4,4),(1,4)\}.
+\]
+
+\begin{corollary}\label{cor:vandermonde}
+Let $M=\diag(m_1,\dots,m_k)$ satisfy the hypotheses of \cite{DK}, with $m_1,\dots,m_k$ pairwise coprime, let $v=(1,\dots,1)$ and $\cA=\{bv:0\le b<t\}$. Then $\cA$ is a complete residue system modulo $M$ satisfying \eqref{eq:G}, and $\lambda(H)\ge\prod_{i<j}|m_i-m_j|$. Hence $(\cA,M)$ is not a JTCS whenever $k\ge 3$, and, for $k=2$, whenever $|m_1-m_2|\ge 2$.
+\end{corollary}
+
+\begin{proof}
+By the Chinese remainder theorem, $bv\equiv b'v\pmod{M\Z^k}$ iff $m_l\mid b-b'$ for all $l$ iff $t\mid b-b'$; so $\cA$ is a complete residue system, and $0,v\in\cA$. Let $\Lambda_V=\Z v+\Z Mv+\dots+\Z M^{k-1}v\supseteq\cA$. It is $M$-invariant by the Cayley--Hamilton theorem (the characteristic polynomial $\prod_l(x-m_l)$ is monic with integer coefficients), and its index is $|\det V|=\prod_{i<j}|m_j-m_i|$, where $V$ is the Vandermonde matrix with rows $(1,m_l,\dots,m_l^{k-1})$. Theorem~\ref{thm:obstruction} gives the bound. For $k\ge 3$ the product is at least $2$, since three distinct integers cannot pairwise differ by $1$.
+\end{proof}
+
+\begin{remark}\label{rem:exact-family}
+By the computer certificate of Section~\ref{sec:machine}, equality $\lambda(H)=|m_1-m_2|$ holds in Corollary~\ref{cor:vandermonde} for $\diag(2,5)$, $\diag(3,5)$, $\diag(2,9)$, $\diag(3,8)$, $\diag(5,9)$ and $\diag(7,9)$ (values $3,2,7,5,4,2$), and $\lambda(H)=p$ holds for the digit sets of Theorem~\ref{thm:family}(b) in all $28$ cases with $2\le m_1\neq m_2\le 9$ and $p\le 13$ prime satisfying \eqref{eq:star} with $(i,j)=(1,2)$. We have not proved equality in general.
+\end{remark}
+
+\section{Primitivity and the lattice obstruction}\label{sec:primitive}
+
+Following Lagarias and Wang (we use the notation of \cite[\S1]{TZ} and \cite[\S6]{AH}), let $\Z[M,\cA]$ denote the smallest $M$-invariant subgroup of $\Z^k$ containing $\cA-\cA$ (equivalently, as $0\in\cA$, containing $\cA$; by Cayley--Hamilton it is spanned by $\cA,M\cA,\dots,M^{k-1}\cA$), and call $\cA$ \emph{primitive} if $\Z[M,\cA]=\Z^k$. Every sum \textup{(2.1)} lies in $\Z[M,\cA]$, so in the language of \cite{DK} non-primitivity forces $\Gamma-\Gamma\ne\Z^k$. To apply Theorem~\ref{thm:obstruction} to $\Z[M,\cA]$ we need its index to be finite.
+
+\begin{lemma}\label{lem:finite-index}
+Let $M$ and $\cA$ be as in Section~\ref{sec:direct}. Then $\Lambda=\Z[M,\cA]$ has finite index in $\Z^k$, and $M$ induces a bijection of the finite group $\Z^k/\Lambda$.
+\end{lemma}
+
+\begin{proof}
+As $\cA\subseteq\Lambda$ is a complete residue system modulo $M\Z^k$, we have $\Lambda+M\Z^k=\Z^k$. Let $V=\operatorname{span}_\R\Lambda$ and $\Lambda'=V\cap\Z^k$. Then $MV\subseteq V$, so $M\Lambda'\subseteq\Lambda'$, and $\Z^k/\Lambda'$ is torsion-free, so some basis of $\Z^k$ begins with a basis of $\Lambda'$. In such a basis $M$ is block upper triangular, and its lower diagonal block $\bar M$ describes the action of $M$ on $W=\Z^k/\Lambda'\cong\Z^{r}$, $r=k-\dim V$. If $r\ge1$, then $|\det\bar M|$ is the product of the moduli of some eigenvalues of $M$, hence $>1$; on the other hand $\Lambda\subseteq\Lambda'$ and $\Lambda+M\Z^k=\Z^k$ give $\bar MW=W$, so $|\det\bar M|=[W:\bar MW]=1$. Hence $r=0$, i.e.\ $\Lambda$ has full rank and finite index. Finally, $\Lambda+M\Z^k=\Z^k$ says that the endomorphism of the finite group $\Z^k/\Lambda$ induced by $M$ is surjective, hence bijective.
+\end{proof}
+
+By Lemma~\ref{lem:finite-index}, Theorem~\ref{thm:obstruction} applies to $\Lambda=\Z[M,\cA]$ and gives the quantitative form
+\[
+\lambda(H)\ \ge\ [\Z^k:\Z[M,\cA]] .
+\]
+
+\emph{Known results.} We have not been able to consult \cite{LW1,LW2,LW3} directly; the statements in this paragraph are taken from the secondary sources indicated. Lagarias and Wang showed that the general case can be reduced to the primitive one by an affine change of coordinates \cite[Lemma~2.1]{LW1} (we take this reference from \cite[\S1]{TZ}). If the characteristic polynomial of $M$ is irreducible over $\mathbb{Q}$, then $H+\Z[M,\cA]$ is a tiling of $\R^k$ \cite[Corollary~6.2 and Lemma~2.1]{LW3}, as stated in \cite[\S1]{ST}; for primitive $\cA$ this gives $\lambda(H)=1$. For $k\ge 2$ the characteristic polynomial $\prod_l(x-m_l)$ of a diagonal matrix is reducible, so this theorem never applies to the question of \cite{DK}. According to \cite[Remark~1.2]{ST}, Lagarias and Wang also considered reducible characteristic polynomials, where the tiling property can fail, and characterized these situations in \cite{LW3}. As recalled in \cite{GY}, $\lambda(H)$ is always a positive integer and $H$ admits a lattice tiling by some sublattice of $\Z^k$, and \cite{GY} gives algorithms to compute $\lambda(H)$ for a given pair $(\cA,M)$.
+
+For diagonal $M$, Theorem~\ref{thm:family} produces non-primitive digit sets satisfying \eqref{eq:G}. We now determine exactly when this is possible. Say that $M=\diag(m_1,\dots,m_k)$ satisfies the \emph{escape condition} \textup{(E)} if no prime $p$ and indices $i\neq j$ satisfy \eqref{eq:star}; equivalently, for all $i\ne j$ every prime factor of $m_i-m_j$ divides $m_i$ (and hence $m_j$). For two coprime entries, (E) means $|m_1-m_2|=1$. Examples are $\diag(2,3)$, $\diag(2,4)$, $\diag(3,4)$, $\diag(4,5)$, $\diag(2,6)$ and $\diag(2,3,4)$.
+
+\begin{proposition}\label{prop:escape}
+Let $M=\diag(m_1,\dots,m_k)$ satisfy the hypotheses of \cite{DK}.
+\begin{enumerate}
+\item[(a)] If \textup{(E)} fails, there is a complete residue system $\cA\ni0$ satisfying \eqref{eq:G} with $\Z[M,\cA]\neq\Z^k$ and $\lambda(H)\ge 2$.
+\item[(b)] If \textup{(E)} holds, then for every complete residue system $\cA\ni 0$ modulo $M$, condition \eqref{eq:G} holds if and only if $\Z[M,\cA]=\Z^k$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) is Theorem~\ref{thm:family}. In (b), if \eqref{eq:G} fails, some $g\ge2$ divides the $j$-th coordinate of every digit for some $j$, and then the lattice $\{x:g\mid x_j\}$ of Remark~\ref{rem:gcd-necessary} is a proper $M$-invariant subgroup containing $\cA$, so $\cA$ is not primitive. Conversely, assume (E) and \eqref{eq:G}, let $\Lambda=\Z[M,\cA]$ and $G=\Z^k/\Lambda$. By Lemma~\ref{lem:finite-index}, $G$ is finite and $M$ acts bijectively on it.
+
+\emph{Decomposition.} Suppose $G\neq 0$, pick a prime $p$ dividing $|G|$, and let $G_p$ be the $p$-primary part, of exponent $p^e$. It is a module over $R=(\Z/p^e\Z)[x]$, with $x$ acting as $M$, annihilated by $f=\prod_l(x-m_l)$. Let $U=\{l:\ p\nmid m_l\}$ and $f_0=\prod_{l\notin U}(x-m_l)\equiv x^{a}\pmod p$, $a=k-|U|$. By (E), the residues $m_l\bmod p$, $l\in U$, are pairwise distinct and nonzero, so the factors $f_0$ and $x-m_l$ ($l\in U$) of $f$ are pairwise coprime modulo $p$, hence pairwise comaximal in $R$ (if $uh_1+vh_2=1-pw$, then $1-pw$ is a unit of $R$). By the Chinese remainder theorem there are orthogonal idempotents $\varepsilon_0,\varepsilon_l$ ($l\in U$) in $R/(f)$ with sum $1$, $\varepsilon_0\equiv 1\bmod f_0$, $\varepsilon_0\equiv0$ modulo each $x-m_l$, and $\varepsilon_l\equiv 1\bmod (x-m_l)$, $\varepsilon_l\equiv 0$ modulo $f_0$ and modulo $x-m_{l'}$ for $l'\neq l$. Thus $G_p=G_0\oplus\bigoplus_{l\in U}G_l$ with $G_0=\varepsilon_0G_p$, $G_l=\varepsilon_lG_p$.
+
+\emph{$G_0=0$.} On $G_0$, $f_0(M)=0$. Writing $f_0=x^a+ph$ with $h\in\Z[x]$, we get $M^a=-ph(M)$ and so $M^{ae}=(-p)^eh(M)^e=0$ on $G_0$. Since $M$ is injective on $G\supseteq G_0$, $G_0=0$.
+
+\emph{Contradiction.} For $l\in U$ lift $\varepsilon_l$ to $e_l\in\Z[x]$. Then $e_l(m_l)\equiv1$ and $e_l(m_{l'})\equiv 0\pmod{p^e}$ for $l'\ne l$ (for $l'\notin U$ because $f_0(m_{l'})=0$), so $e_l(M)\equiv E_{ll}\pmod{p^e}$, the diagonal matrix unit. The natural map $\pi:\Z^k\to G\to G_p$ is surjective, commutes with $M$, and kills $p^e\Z^k$; hence $\varepsilon_l\pi(x)=\pi(e_l(M)x)=x_l\,\pi(u_l)$, where $u_l$ is the $l$-th unit vector. So $G_l$ is generated by $\pi(u_l)$, and since $G_p=\bigoplus_{l\in U}G_l\neq0$, some $\pi(u_l)$, $l\in U$, has order $p^b$ with $b\ge1$. Every $a\in\cA$ lies in $\Lambda=\ker(\Z^k\to G)$, so $a^{(l)}\pi(u_l)=\varepsilon_l\pi(a)=0$, i.e.\ $p\mid a^{(l)}$ for all $a\in\cA$. This contradicts \eqref{eq:G}. Hence $G=0$.
+\end{proof}
+
+Thus, for $M$ as in \cite{DK}, the lattice obstruction of Theorem~\ref{thm:obstruction} is the mechanism behind some counterexample satisfying \eqref{eq:G} if and only if (E) fails. If (E) holds, every complete residue system satisfying \eqref{eq:G} is primitive, and a counterexample must have $\lambda(H)>1$ for a different reason. The next section shows that such counterexamples exist for every diagonal $M$ with $k\ge 2$.
+
+\section{Fibred digit sets: counterexamples for every diagonal matrix}\label{sec:fibred}
+
+Throughout this section $M=\diag(m_1,\dots,m_k)$ with $k\ge2$ and $|m_l|\ge 2$ for all $l$ (distinctness is not needed), and $i\in\{1,\dots,k\}$ is fixed. We write points of $\R^k$ as $\iota(u,w)$, with $u\in\R$ the $i$-th coordinate and $w\in\R^{k-1}$ the remaining ones, and put $M'=\diag(m_l:l\ne i)$, so that $M\iota(u,w)=\iota(m_iu,M'w)$. Let $D=\{0,1,\dots,|m_i|-1\}$ and $T_1=H(D,m_i)\subset\R$, where $H(\cdot,\cdot)$ denotes the attractor of a digit set and a matrix as in Section~\ref{sec:direct}.
+
+\begin{lemma}\label{lem:interval}
+For every integer $m$ with $|m|\ge2$, $H(\{0,\dots,|m|-1\},m)$ is a closed interval of length $1$.
+\end{lemma}
+
+\begin{proof}
+Let $n=|m|$ and $D_m=\{0,\dots,n-1\}$. If $m=n$, the attractor is $[0,1]$ by base-$n$ expansion. If $m=-n$, group the terms in pairs: $\sum_{\nu}m^{-\nu}j_\nu=\sum_{\mu\ge1}n^{-2\mu}(mj_{2\mu-1}+j_{2\mu})$, and $(j,j')\mapsto mj+j'=j'-nj$ is a bijection of $D_m^2$ onto the $n^2$ consecutive integers $-n(n-1),\dots,n-1$. Hence the attractor is $\{\sum_\mu n^{-2\mu}e_\mu:\ e_\mu\in\{-n(n-1),\dots,n-1\}\}=-\tfrac{n}{n+1}+[0,1]$, by base-$n^2$ expansion.
+\end{proof}
+
+\begin{theorem}\label{thm:fibred}
+Let $B\subset\Z^{k-1}$ be a complete residue system modulo $M'$ with $0\in B$ satisfying \eqref{eq:G} with respect to $M'$, for instance $B=\prod_{l\ne i}\{0,\dots,|m_l|-1\}$, and let $T'=H(B,M')$. Let $g\ge2$ be an integer coprime to $m_i$, and let $x_b\in m_i\Z$ $(b\in B)$ satisfy $x_0=0$ and $\gcd(g,x_b:b\in B)=1$ (for instance $x_{b^*}=m_i$ for one $b^*\in B\setminus\{0\}$ and $x_b=0$ otherwise). Put
+\[
+\cA=\{\iota(x_b+gj,\,b):\ b\in B,\ j\in D\},\qquad \Lambda_g=\{n\in\Z^k:\ g\mid n_i\}.
+\]
+\begin{enumerate}
+\item[(a)] $\cA$ is a complete residue system modulo $M$, $0\in\cA$, and $\cA$ satisfies \eqref{eq:G}.
+\item[(b)] $H+\Lambda_g=\R^k$. Consequently $N(x)\ge g$ for every $x\in\R^k$, $\lambda(H)\ge g$, and $(\cA,M)$ is not a JTCS.
+\item[(c)] $\lambda(H)=g\,\lambda(T')$. If $(B,M')$ is a JTCS, for instance if $B$ is the product set above, then $\lambda(H)=g$, $H+\Lambda_g$ is a tiling of $\R^k$, and $N=g$ almost everywhere.
+\item[(d)] If $M$ satisfies the hypotheses of \cite{DK} and \textup{(E)}, then $\cA$ is primitive.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $\beta=(\beta_\nu)\in B^{\mathbb N}$ put $\Phi'(\beta)=\sum_{\nu}M'^{-\nu}\beta_\nu\in T'$ and $c(\beta)=\sum_{\nu}m_i^{-\nu}x_{\beta_\nu}$. Digit sequences $(a_\nu)\in\cA^{\mathbb N}$ correspond bijectively to pairs $(\beta,(j_\nu))\in B^{\mathbb N}\times D^{\mathbb N}$ via $a_\nu=\iota(x_{\beta_\nu}+gj_\nu,\beta_\nu)$, and then $\sum_\nu M^{-\nu}a_\nu=\iota\big(c(\beta)+g\sum_\nu m_i^{-\nu}j_\nu,\ \Phi'(\beta)\big)$. Hence
+\begin{equation}\label{eq:fibre}
+H=\big\{\iota\big(c(\beta)+gs,\ \Phi'(\beta)\big):\ \beta\in B^{\mathbb N},\ s\in T_1\big\}.\tag{F}
+\end{equation}
+
+(a) If $\iota(x_b+gj,b)\equiv\iota(x_{b'}+gj',b')\pmod{M\Z^k}$, then $b\equiv b'\pmod{M'\Z^{k-1}}$, so $b=b'$, and then $m_i\mid g(j-j')$, so $j=j'$, as $\gcd(g,m_i)=1$ and $|j-j'|<|m_i|$. Thus the $t=|m_i|\cdot\#B$ digits are pairwise incongruent, and $\cA$ is a complete residue system; $0=\iota(x_0,0)\in\cA$. For $l\ne i$, the $l$-th coordinates of the nonzero digits are $0$ and the $l$-th coordinates of the elements of $B\setminus\{0\}$, whose gcd is $1$ by \eqref{eq:G} for $B$. The $i$-th coordinates include $g$ ($b=0$, $j=1$) and all $x_b$ ($j=0$), so their gcd divides $\gcd(g,x_b:b\in B)=1$.
+
+(b) Let $x=\iota(u,w)$. By Theorem~\ref{thm:obstruction}(iii) for $(B,M')$ and $\Lambda=\Z^{k-1}$, $w=\Phi'(\beta)+n'$ with $\beta\in B^{\mathbb N}$ and $n'\in\Z^{k-1}$; by Theorem~\ref{thm:obstruction}(iii) for $(D,m_i)$ and $\Lambda=\Z$, $u-c(\beta)=g(s+n)$ with $s\in T_1$ and $n\in\Z$. By \eqref{eq:fibre}, $x-\iota(gn,n')\in H$. So $N_{\Lambda_g}\ge1$ everywhere, and since the vectors $re_i$ ($0\le r<g$) represent the cosets of $\Lambda_g$ in $\Z^k$, $N(x)=\sum_{r=0}^{g-1}N_{\Lambda_g}(x-re_i)\ge g$. Lemma~\ref{lem:counting} gives $\lambda(H)\ge g$, and Corollary~\ref{cor:measure} shows that $(\cA,M)$ is not a JTCS.
+
+(c) For $w\in\R^{k-1}$ let $H_w=\{u\in\R:\iota(u,w)\in H\}$. By \eqref{eq:fibre}, $H_w=\emptyset$ if $w\notin T'$, and $H_w=c(\beta)+gT_1$ if $w\in T'$ has a unique coding $w=\Phi'(\beta)$. By Lemma~\ref{lem:basic}(iv) for $(B,M')$, almost every $w\in T'$ has a unique coding, and $\lambda(T_1)=1$ by Lemma~\ref{lem:interval}. As $H$ is compact, Fubini's theorem gives $\lambda(H)=\int\lambda(H_w)\,dw=g\,\lambda(T')$. If $(B,M')$ is a JTCS, then $\lambda(T')=1$ by Corollary~\ref{cor:measure}; for the product set, $T'$ is a product of intervals of length $1$ by Lemma~\ref{lem:interval}. Then $\lambda(H)=g=\covol(\Lambda_g)$. By (b), $N_{\Lambda_g}\ge 1$ everywhere, and Lemma~\ref{lem:counting} for a fundamental domain $F$ of $\Lambda_g$ gives $\int_F(N_{\Lambda_g}-1)=\lambda(H)-\lambda(F)=0$. Hence $N_{\Lambda_g}=1$ almost everywhere, i.e.\ $H+\Lambda_g$ is a tiling, and $N=\sum_rN_{\Lambda_g}(\cdot-re_i)=g$ almost everywhere.
+
+(d) follows from (a) and Proposition~\ref{prop:escape}(b).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Apply Theorem~\ref{thm:fibred} with the product set $B$ and $x_{b^*}=m_i$ for one $b^*\in B\setminus\{0\}$, $x_b=0$ otherwise.
+\end{proof}
+
+\begin{corollary}\label{cor:answer}
+Let $M=\diag(m_1,\dots,m_k)$ satisfy the hypotheses of \cite{DK}. Then \eqref{eq:G} implies that $(\cA,M)$ is a JTCS for every complete residue system $\cA\ni0$ modulo $M$ if and only if $k=1$. If $k\ge2$, then for every integer $g\ge2$ coprime to some $m_i$ there is such a digit set satisfying \eqref{eq:G} with $\lambda(H)=g$, and if moreover \textup{(E)} holds, it is primitive.
+\end{corollary}
+
+\begin{proof}
+For $k=1$ this is Michalek's theorem \cite{Mi1,Mi2} (Theorem~A of \cite{DK}) combined with the one-dimensional case of the IKR criterion, as recalled in \cite[\S1--2]{DK}. For $k\ge2$ apply Theorem~\ref{thm:fibred}.
+\end{proof}
+
+\begin{example}\label{ex:23}
+Let $M=\diag(2,3)$, which satisfies the hypotheses of \cite{DK} and (E).
+
+(i) Take $i=2$, $B=\{0,1\}$, $g=2$, $x_1=3$: $\cA=\{(0,0),(0,2),(0,4),(1,3),(1,5),(1,7)\}$. Here $T'=[0,1]$ and, by \eqref{eq:fibre}, $H$ consists of the points $(x,y)$ such that $x=\sum_\nu2^{-\nu}\beta_\nu$ with $\beta_\nu\in\{0,1\}$ and $c\le y\le c+2$ for $c=\sum_\nu 3^{1-\nu}\beta_\nu$. Every vertical section of $H$ over a non-dyadic $x\in[0,1]$ is an interval of length $2$, $\lambda(H)=2$, $H+(\Z\times2\Z)$ is a tiling, and every point of $\R^2$ lies in at least two translates $H+n$, $n\in\Z^2$. Primitivity can also be seen directly: $\Z[M,\cA]$ contains $(0,2)$, $(1,3)$ and $M(1,3)-2(1,3)=(0,3)$, hence $(0,1)$ and $(1,0)$.
+
+(ii) Take $i=1$, $B=\{0,1,2\}$, $g=3$, $x_1=2$, $x_0=x_2=0$: $\cA=\{(0,0),(3,0),(2,1),(5,1),(0,2),(3,2)\}$, with $\lambda(H)=3$ and the tiling $H+(3\Z\times\Z)$; here $\Z[M,\cA]$ contains $(3,0)$, $(2,1)$ and $M(2,1)-3(2,1)=(-2,0)$, hence $(1,0)$ and $(0,1)$.
+
+Numerically (Section~\ref{sec:machine}), Monte Carlo estimates of $\lambda(H_n)$ at levels $n=10$ and $16$ give $2.0000$ and $3.0000$, with minimal multiplicities $2$ and $3$, and the contact-graph computation of Section~\ref{sec:machine} over $\Z^2$ gives growth rate $6=t$ and no certificate of $\lambda(H)=1$.
+\end{example}
+
+\begin{remark}[Relation to an example of Lagarias and Wang]\label{rem:LW}
+Let $M_0=\left(\begin{smallmatrix}2&1\\0&2\end{smallmatrix}\right)$ and $\cA_0=\{0,3\}\times\{0,1\}$. In \cite[Example~2.3]{LW2}, as reproduced in \cite[Example~1.4]{AH}, $\cA_0$ is a complete residue system modulo $M_0$, $H_0=H(\cA_0,M_0)$ admits the lattice tiling $3\Z\times\Z$, and the $\Z^2$-translates of $H_0$ give a $3$-fold tiling. Also, $\cA_0$ is primitive, as $\Z[M_0,\cA_0]$ contains $(0,1)$ and $M_0(0,1)-2(0,1)=(1,0)$. The structure is that of Theorem~\ref{thm:fibred}: writing $M_0=2I+E$ with $E=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$, we have $M_0^{-\nu}=2^{-\nu}(I-\tfrac{\nu}{2}E)$, so
+\[
+H_0=\Big\{\Big(3s-\sum_{\nu}\nu2^{-\nu-1}\beta_\nu,\ \sum_\nu2^{-\nu}\beta_\nu\Big):\ s\in[0,1],\ \beta\in\{0,1\}^{\mathbb N}\Big\},
+\]
+a skew product over the base $[0,1]$ whose fibres are translates of $3\cdot[0,1]=gT_1$, with $g=3$ and $T_1=H(\{0,1\},2)$. Without the shear, i.e.\ for $2I_2$ and the same digits, one obtains the product $[0,3]\times[0,1]$, and $\cA_0$ is not primitive for $2I_2$ \cite[Example~6.4]{AH}. For diagonal $M$ the coupling has to come from the digits instead: writing $x_b=m_iy_b$, the digit set of Theorem~\ref{thm:fibred} is $\cA=\{\iota(gj,b)+M\iota(y_b,0)\}$, a perturbation of the product set $\{\iota(gj,b)\}\subseteq\Lambda_g$, which is not primitive. The perturbation, a correction at the next scale depending on the base digit $b$, removes the lattice obstruction but only translates the fibres of $H$. A dependence of a later-scale component on an earlier digit also underlies the skew-product-form digit sets of \cite[Definition~1.6]{AH}, which extend the product-form digit sets of Lagarias and Wang (see \cite[\S1]{AH}); those notions concern digit sets that need not be complete residue systems, and we do not attempt a precise comparison.
+\end{remark}
+
+\begin{remark}\label{rem:product}
+For \emph{product} digit sets $\cA=\cA_1\times\dots\times\cA_k$ (with $0\in\cA_l$ a complete residue system modulo $m_l$) and diagonal $M$, condition \eqref{eq:G} does imply the JTCS property: then $H=H(\cA_1,m_1)\times\dots\times H(\cA_k,m_k)$, condition \eqref{eq:G} says $\gcd(\cA_l\setminus\{0\})=1$ for each $l$, and so $\lambda(H)=1$ by the case $k=1$ of Corollary~\ref{cor:answer} and Corollary~\ref{cor:measure}. Thus every counterexample uses a digit set that is not a product; the fibred digit sets are perhaps the simplest such.
+\end{remark}
+
+\section{Machine verification}\label{sec:machine}
+
+The ancillary files of this preprint are a Python script \texttt{verify.py}, its complete output \texttt{verify\_output.txt}, and a Lean~4 file \texttt{DeKoninckKatai.lean}. No proof in Sections~\ref{sec:proof}--\ref{sec:fibred} depends on them; only the certificates quoted in Remark~\ref{rem:exact-family} do, together with the numerical cross-checks mentioned after Theorem~\ref{thm:exact} and in Example~\ref{ex:23}.
+
+\subsection*{Python} \texttt{verify.py} uses only the standard library and exact integer and rational arithmetic; \texttt{python3 verify.py} runs in about 20 seconds and ends with \texttt{ALL CHECKS PASSED}. Two runs under Python~3.13.18 produced identical output, byte for byte equal to \texttt{verify\_output.txt} (random choices use fixed seeds). For the examples of Sections~\ref{sec:proof}--\ref{sec:family} the script checks the complete residue property, the coordinate gcds, $\cA\subseteq\Lambda$, $M\Lambda\subseteq\Lambda$, $[\Z^k:\Lambda]$, that $D_n$ is a complete residue system of $\Lambda/M^n\Lambda$ for $n\le 3$, and $\Z[M,\cA]=\Lambda$ (via an integer echelon form of $\cA\cup M\cA\cup\dots\cup M^{k-1}\cA$); for the main example it re-derives every finite fact in the proof of Theorem~\ref{thm:exact}. It checks Corollary~\ref{cor:vandermonde} for $\diag(2,3,5)$, $\diag(3,5,7)$, $\diag(2,3,5,7)$, and Proposition~\ref{prop:escape}(b) on $42$ random complete residue systems satisfying \eqref{eq:G} for seven matrices satisfying (E) (this concerns primitivity only, not $\lambda(H)$). For the digit sets of Example~\ref{ex:23} and two further instances of Theorem~\ref{thm:fibred} ($\diag(4,5)$ and $\diag(2,3,4)$, $i=1$, $g=3$) it checks the complete residue property, \eqref{eq:G}, (E) and $\Z[M,\cA]=\Z^k$.
+
+\emph{Exact certificates.} For diagonal $M$ the script computes a box containing $H-H$ from the coordinatewise bounds on $H$, intersects it with $\Lambda\setminus\{0\}$, and removes points without a successor until the set $\cN^*$ is stable; by Lemma~\ref{lem:recursion}(b), $\cN_\Lambda\setminus\{0\}\subseteq\cN^*$. With $C'_{\gamma,\gamma'}=\#\{(d,d'):M\gamma+d'-d=\gamma'\}$ on $\cN^*$, Lemma~\ref{lem:recursion}(a) gives $t^Kf=C'^Kf$ on $\cN^*$ (no successor of $\gamma\neq0$ is $0$, see Step~4), so $f\equiv 0$ there as soon as the maximal row sum of the nonnegative integer matrix $C'^K$ is $<t^K$ for some $K$; Lemma~\ref{lem:tiling} then gives $\lambda(H)=[\Z^k:\Lambda]$ exactly. For the main example $|\cN^*|=10$ and $K=4$ works ($7529<10^4$). Remark~\ref{rem:exact-family} is obtained in this way. As a control, the same computation over $\Z^k$ yields no certificate for any example with $\lambda(H)>1$, including the fibred ones, as it must, but does yield one for the unit square. Monte Carlo sanity checks give, e.g., $\lambda(H)\approx 3.001$ for the main example and the values in Example~\ref{ex:23}.
+
+\subsection*{Lean} \texttt{DeKoninckKatai.lean} formalizes the arithmetic of Section~\ref{sec:proof} in Lean~4 \cite{dMU}, using only the core library (no Mathlib). It proves that $\cA$ is a complete residue system modulo $M$ (\texttt{crs\_exists}, with the witness $b=(5v_1+6v_2)\bmod 10$, and \texttt{crs\_unique}), that $(0,0),(1,1)\in\cA$ (\texttt{zero\_mem}, \texttt{gcd\_condition}), that $M\Lambda\subseteq\Lambda$ (\texttt{M\_mem\_L}), and that no finite sum $\sum_jM^j\big((b_j,b_j)-(c_j,c_j)\big)$, with arbitrary natural numbers $b_j,c_j$ and written in Horner form, equals $(1,0)$ (\texttt{not\_representable}). The command \texttt{lean DeKoninckKatai.lean} (Lean 4.33.1; no Lake project is needed) compiles it without errors; \texttt{\#print axioms} reports \texttt{propext} and \texttt{Quot.sound} for \texttt{not\_representable}, \texttt{crs\_exists}, \texttt{crs\_unique} and \texttt{M\_mem\_L}, and no axioms for \texttt{gcd\_condition} and \texttt{zero\_mem}; there is no \texttt{sorry} and no \texttt{native\_decide}. Only this finite core is machine-checked: the IKR criterion (quoted from \cite{IKR,DK}) and the measure theory of Sections~\ref{sec:direct} and~\ref{sec:fibred} are not formalized.
+
+\subsection*{Acknowledgements}
+Computations, verification scripts and drafting of this note were carried out with the help of an AI system (Claude, by Anthropic). The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{AH}
+L.-X. An and T.-T. He,
+\emph{Translational self-affine tiles in $\mathbb{R}^n$},
+preprint, arXiv:2610.16340 (2026).
+
+\bibitem{DK}
+J.-M. De Koninck and I. K\'atai,
+\emph{On an open question regarding generalized number systems in Euclidean spaces},
+Ann. Univ. Sci. Budapest. Sect. Comput. \textbf{52} (2021), 93--96.
+\href{https://doi.org/10.71352/ac.52.093}{doi:10.71352/ac.52.093}.
+
+\bibitem{GY}
+J.-P. Gabardo and X. Yu,
+\emph{Natural tiling, lattice tiling and Lebesgue measure of integral self-affine tiles},
+J. London Math. Soc. (2) \textbf{74} (2006), no.~1, 184--204.
+\href{https://doi.org/10.1112/S0024610706022915}{doi:10.1112/S0024610706022915}.
+
+\bibitem{IKR}
+K.-H. Indlekofer, I. K\'atai and P. Racsk\'o,
+\emph{Some remarks on generalized number systems},
+Acta Sci. Math. (Szeged) \textbf{57} (1993), 543--553.
+(Cited as reference~[3] in \cite{DK}; we have not consulted this paper and use only the statement quoted in \cite{DK}.)
+
+\bibitem{Ka03}
+I. K\'atai,
+\emph{Generalized number systems in Euclidean spaces},
+Math. Comput. Modelling \textbf{38} (2003), no.~7--9, 883--892.
+\href{https://doi.org/10.1016/S0895-7177(03)90073-2}{doi:10.1016/S0895-7177(03)90073-2}.
+
+\bibitem{LW2}
+J. C. Lagarias and Y. Wang,
+\emph{Self-affine tiles in $\mathbb{R}^n$},
+Adv. Math. \textbf{121} (1996), no.~1, 21--49.
+\href{https://doi.org/10.1006/aima.1996.0045}{doi:10.1006/aima.1996.0045}.
+
+\bibitem{LW1}
+J. C. Lagarias and Y. Wang,
+\emph{Integral self-affine tiles in $\mathbb{R}^n$ I. Standard and nonstandard digit sets},
+J. London Math. Soc. (2) \textbf{54} (1996), no.~1, 161--179.
+\href{https://doi.org/10.1112/jlms/54.1.161}{doi:10.1112/jlms/54.1.161}.
+
+\bibitem{LW3}
+J. C. Lagarias and Y. Wang,
+\emph{Integral self-affine tiles in $\mathbb{R}^n$. Part II: Lattice tilings},
+J. Fourier Anal. Appl. \textbf{3} (1997), no.~1, 83--102.
+\href{https://doi.org/10.1007/BF02647948}{doi:10.1007/BF02647948}.
+
+\bibitem{Mi1}
+G. E. Michalek,
+\emph{Base three just touching covering systems},
+Publ. Math. Debrecen \textbf{51} (1997), no.~3--4, 241--263.
+\href{https://doi.org/10.5486/PMD.1997.1810}{doi:10.5486/PMD.1997.1810}.
+(Page range as listed in \cite{DK}; the OpenAlex record gives 241--264.)
+
+\bibitem{Mi2}
+G. E. Michalek,
+\emph{Base $N$ just touching covering systems},
+Publ. Math. Debrecen \textbf{58} (2001), no.~4, 549--557.
+\href{https://doi.org/10.5486/PMD.2001.2356}{doi:10.5486/PMD.2001.2356}.
+
+\bibitem{dMU}
+L. de Moura and S. Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, pp.~625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{ST}
+W. Steiner and J. M. Thuswaldner,
+\emph{Rational self-affine tiles},
+Trans. Amer. Math. Soc. \textbf{367} (2015), no.~11, 7863--7894.
+\href{https://doi.org/10.1090/S0002-9947-2015-06264-3}{doi:10.1090/S0002-9947-2015-06264-3}.
+
+\bibitem{TZ}
+J. M. Thuswaldner and S. Zhang,
+\emph{On self-affine tiles whose boundary is a sphere},
+Trans. Amer. Math. Soc. \textbf{373} (2020), no.~1, 491--527.
+\href{https://doi.org/10.1090/tran/7930}{doi:10.1090/tran/7930}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,425 @@
+\documentclass{amsart}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A 5-gamma-t-critical graph of order Delta(G)+5 with Delta(G)=9 and minimum degree two},pdfauthor={Author Name}}
+
+\setlength{\textwidth}{6.0in}
+\setlength{\oddsidemargin}{0.25in}
+\setlength{\evensidemargin}{0.25in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-0.4in}
+\setlength{\headheight}{8pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{compresult}[theorem]{Computer result}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\gt}{\gamma_t}
+\newcommand{\GA}{G_{14}}
+\newcommand{\GB}{G_{12}}
+\newcommand{\GC}{G_{16}}
+\newcommand{\GD}{G_{18}}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\nd}[3]{\put(#1,#2){\color{white}\circle*{4.6}}\put(#1,#2){\circle{4.6}}\put(#1,#2){\makebox(0,0){\scriptsize #3}}}
+
+\begin{document}
+
+\title[A $5$-$\gamma_t$-critical graph of order $\Delta(G)+5$ with $\Delta(G)=9$]{A $5$-$\gamma_t$-critical graph of order $\Delta(G)+5$ with $\Delta(G)=9$ and minimum degree two}
+
+\author{Author Name}
+\address{Independent researcher}
+
+\subjclass[2020]{05C69}
+\keywords{Total domination, total domination vertex critical graph, maximum degree}
+
+\begin{abstract}
+A graph $G$ without isolated vertices is $k$-$\gt$-critical if $\gt(G)=k$ and $\gt(G-v)<k$ for every vertex $v$ that is not adjacent to a vertex of degree one. The results of Sohn, Kim, Kwon and Lee (2011), together with earlier work for $k=3$, settle the existence of $k$-$\gt$-critical graphs of order $\Delta(G)+k$ (the smallest possible order) with minimum degree at least two, except for $\Delta(G)\in\{5,7,9\}$ when $k=5$ and $\Delta(G)\in\{7,9,11\}$ when $k=7$. We exhibit a connected $5$-$\gt$-critical graph of order $14=\Delta(G)+5$ with $\Delta(G)=9$ and minimum degree $2$, with a complete proof that can be checked by hand. With the amalgamation lemma of Sohn et al., this gives a $7$-$\gt$-critical graph of order $\Delta(G)+7$ with $\Delta(G)=11$ and minimum degree $2$. According to its abstract, the other four cases are treated in a 2016 paper of Y.~Wang and C.~Wang that we could not consult in full. For them we prove that no graph exists for $(k,\Delta)=(5,5)$, record explicit graphs for $(5,7)$ and $(7,9)$, and report exhaustive but uncertified computer searches that find none for $(7,7)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+All graphs are finite and simple. A set $D\subseteq V(G)$ is a \emph{total dominating set} (TDS) of $G$ if every vertex of $G$, including every vertex of $D$, has a neighbour in $D$. A graph has a TDS if and only if it has no isolated vertex, and then the \emph{total domination number} $\gt(G)$ is the minimum size of a TDS; see \cite{HY13} for background.
+
+Total domination vertex critical graphs were introduced by Goddard, Haynes, Henning and van der Merwe \cite{GHHM04}. We use the formulation of \cite{SKKL11}. A \emph{leaf} is a vertex of degree one. A graph $G$ with no isolated vertex is \emph{$\gt$-critical} if $\gt(G-v)<\gt(G)$ for every vertex $v$ of $G$ that is not adjacent to a leaf, and it is \emph{$k$-$\gt$-critical} if moreover $\gt(G)=k$. Some authors, e.g.\ \cite{WXYW11}, require $\gt(G-v)=k-1$ instead; by Lemma~\ref{lem:minus1} below the two definitions agree.
+
+A $k$-$\gt$-critical graph $G$ with $\delta(G)\ge2$ has order at least $\Delta(G)+k$ (Lemma~\ref{lem:minus1}; \cite{SKKL11} calls this bound well known). The problem of characterizing the $k$-$\gt$-critical graphs of order $\Delta(G)+k$ is attributed in \cite[Problem~1]{SKKL11} to \cite{GHHM04}. This line of work goes back to Mojdeh and Rad \cite{MR06}; see also \cite{MR07}. As summarized in \cite{SKKL11}, they found $3$-$\gt$-critical graphs of order $\Delta(G)+3$ for every even $\Delta(G)$ and showed that none exists for $\Delta(G)\in\{3,5\}$ when $\delta(G)\ge 2$. According to \cite{WXYW11}, they also asked whether such a graph exists with $\Delta(G)$ odd. Chen and Sohn \cite{CS08} showed that none exists for $\Delta(G)=7$ and $\delta(G)\ge2$, and gave a family with $\delta(G)\ge 2$ for every odd $\Delta(G)\ge 9$ (as summarized in \cite{SKKL11}); Wang, Xu, Yang and Wang \cite{WXYW11} also constructed $3$-$\gt$-critical graphs of order $\Delta(G)+3$ for every odd $\Delta(G)\ge 9$.
+
+Sohn, Kim, Kwon and Lee \cite{SKKL11} studied general $k$; their Section~3 assumes $\delta(G)\ge 2$ throughout. Their Theorem~2 says that for even $k\ne4$ there is no $k$-$\gt$-critical graph of order $\Delta(G)+k$, and, for odd $k\ge 3$ and $\Delta=\Delta(G)$, that there is no $k$-$\gt$-critical graph of order $\Delta+k$ if $\Delta<k-1$, and that there is one for every even $\Delta\ge k-1$ and for every odd $\Delta\ge k+6$. They settle $k=4$ and every odd $k\ge 9$ completely \cite[Corollaries~13 and~15]{SKKL11}, and they close with the remark that ``the only remaining open cases are $\Delta=5,7,9$ for $m=5$ and $\Delta=7,9,11$ for $m=7$'' (their $m$ is our $k$). Together with the results for $k=3$ above, this leaves the following problem. (Here and below, numbered results, section numbers and quotations from \cite{SKKL11} refer to arXiv:1001.0797v1, the only arXiv version; we could not consult the published version, whose numbering and wording may differ.)
+
+\begin{problem}\label{prob}
+For $(k,\Delta)\in\{(5,5),(5,7),(5,9),(7,7),(7,9),(7,11)\}$, is there a $k$-$\gt$-critical graph $G$ of order $\Delta(G)+k$ with $\Delta(G)=\Delta$ and $\delta(G)\ge 2$?
+\end{problem}
+
+The hypothesis $\delta(G)\ge 2$ is essential: without it, five of the six cases have easy positive answers (Remark~\ref{rem:delta}). Y.~Wang and C.~Wang \cite{WW16} later studied this problem. We could not obtain its full text, only excerpts of its abstract returned by web searches, which we could not compare with the published article. In these excerpts the abstract recalls from \cite{SKKL11} that ``the only remaining open cases are $\Delta(G)=5,7,9$ for $k=5$ and $\Delta(G)=7,9,11$ for $k=7$'', and states that ``the existence of $\Delta(G)=5,7$ for $k=5$ are presented and the existence of $\Delta(G)=7,9$ for $k=7$ are presented'' (unverified quotations; the exact wording may differ). Taken at face value, \cite{WW16} treats $(5,5)$, $(5,7)$, $(7,7)$ and $(7,9)$, but not $(5,9)$ or $(7,11)$. As \cite{WW16} cites the published version of \cite{SKKL11} (according to OpenAlex), this also suggests that the published version leaves the same six cases open.
+
+On 30 November 2026, OpenAlex listed five works citing \cite{SKKL11}: \cite{WW16}; two papers in Discrete Appl.\ Math.\ (on $3$-$\gt$-vertex critical graphs of diameter three, and, by the authors of \cite{WW16}, on $4$-$\gt$-critical graphs of diameter two), a 2016 Trans.\ Comb.\ paper on total $k$-distance domination critical graphs, and a 2015 University of Victoria dissertation on vertex-criticality. It listed no work citing \cite{WW16}. Judging from titles and available abstracts (we did not read the full texts), none of the four works other than \cite{WW16} treats the cases of Problem~\ref{prob}, and searches of arXiv and the web found no other relevant work. The references of \cite{WW16} recorded by OpenAlex, possibly an incomplete list, are \cite{GHHM04,HR09,MR06,MR07,SKKL11} and a textbook; the first four are also cited in \cite{SKKL11}.
+
+\begin{theorem}\label{thm:main}
+There is a connected $5$-$\gt$-critical graph $G$ of order $\Delta(G)+5$ with $\Delta(G)=9$ and $\delta(G)=2$. An example is the graph $\GA$ of Section~\ref{sec:main}, which has $14$ vertices and $31$ edges.
+\end{theorem}
+
+\begin{corollary}\label{cor:711}
+There is a connected $7$-$\gt$-critical graph $G$ of order $\Delta(G)+7$ with $\Delta(G)=11$ and $\delta(G)=2$.
+\end{corollary}
+
+The case $(5,9)$ cannot be obtained from the amalgamation lemma (Lemma~\ref{lem:amalg}) and previously known graphs. Indeed, hypothesis (H) of Lemma~\ref{lem:amalg} forces $k_i-1=|S_i|$ to be even, so $k_1+k_2-1=5$ forces $k_1=k_2=3$. The lemma would thus need two $3$-$\gt$-critical graphs of orders $\Delta_i+3$ with $\delta\ge 2$ and $\Delta_1+\Delta_2=9$. Such graphs exist only for even $\Delta_i\ge 2$ and for odd $\Delta_i\ge 9$ \cite{CS08,MR06,SKKL11,WXYW11}. One of $\Delta_1,\Delta_2$ is odd, so the sum is at least $9+2=11$.
+
+To the best of our knowledge Theorem~\ref{thm:main} is new, with two caveats. First, since we could not read \cite{WW16} in full, we cannot exclude that it also covers this case. Second, since we could not consult the published version of \cite{SKKL11}, we cannot exclude that it, or some work that \cite{WW16} relies on, already settles $\Delta=k+4$; the excerpt of the abstract of \cite{WW16} quoted above speaks against this. Corollary~\ref{cor:711} is immediate from Theorem~\ref{thm:main}, but it may also be implicit in \cite{WW16} (Remark~\ref{rem:implicit}). In Section~\ref{sec:comp} we also prove that there is no graph for $(5,5)$ (Theorem~\ref{thm:55}), give explicit graphs for $(5,7)$ and $(7,9)$, and report computer searches for $(7,7)$. With \cite{SKKL11}, this settles $k=5$ completely (Section~\ref{sec:status}); these results may overlap with \cite{WW16}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+For a vertex $v$ we write $N(v)$ for its neighbourhood, $N[v]=N(v)\cup\{v\}$, and $\deg v=|N(v)|$. For $X\subseteq V(G)$, $G[X]$ is the induced subgraph and $G-v$ is $G[V(G)\setminus\{v\}]$. We write $u\sim w$ if $uw$ is an edge.
+
+\begin{lemma}\label{lem:minus1}
+Let $v$ be a non-isolated vertex of a graph $G$ such that $G-v$ has no isolated vertex. Then $\gt(G)\le\gt(G-v)+1$. Consequently, if $G$ is $k$-$\gt$-critical and $v$ is not adjacent to a leaf, then $\gt(G-v)=k-1$, no TDS of $G-v$ with $k-1$ vertices contains a neighbour of $v$, and $|V(G)|\ge\deg v+k$. In particular, a $k$-$\gt$-critical graph $G$ with $\delta(G)\ge2$ has order at least $\Delta(G)+k$.
+\end{lemma}
+
+\begin{proof}
+Let $D$ be a minimum TDS of $G-v$ and $x\in N(v)$. Every vertex of $G-v$ has a neighbour in $D$, and $v$ is adjacent to $x$, so $D\cup\{x\}$ is a TDS of $G$. For the second claim, $G-v$ has no isolated vertex, since such a vertex would be a leaf of $G$ adjacent to $v$; hence $k-1\le\gt(G-v)<k$. A TDS $T$ of $G-v$ with $k-1$ vertices that contains a neighbour of $v$ would be a TDS of $G$, which is impossible. So $T\subseteq V(G)\setminus N[v]$, and $k-1\le|V(G)|-\deg v-1$. If $\delta(G)\ge2$, no vertex is adjacent to a leaf, and we apply this to a vertex of degree $\Delta(G)$.
+\end{proof}
+
+The next lemma is \cite[Lemmas~5, 8 and~9]{SKKL11}, with part (a) due to \cite{GHHM04} (as cited in \cite{SKKL11}). It explains the shape of our examples and justifies the reduction behind the searches of Section~\ref{sec:comp}. We include a proof along the lines of \cite{SKKL11}, since Theorem~\ref{thm:55} depends on it; the proofs of Theorem~\ref{thm:main} and Corollary~\ref{cor:711} do not.
+
+\begin{lemma}\label{lem:struct}
+Let $k\ge 3$ be odd and let $G$ be a $k$-$\gt$-critical graph of order $\Delta(G)+k$ with $\delta(G)\ge2$. Let $v$ be a vertex of degree $\Delta(G)$ and $S=V(G)\setminus N[v]$. Then $G$ is connected and $|S|=k-1$. Moreover:
+\begin{enumerate}
+\item[(a)] $S$ is the unique TDS of $G-v$ of size $k-1$;
+\item[(b)] $G[S]$ is a perfect matching;
+\item[(c)] every vertex of $N(v)$ has exactly one neighbour in $S$, and every vertex of $S$ has a neighbour in $N(v)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Clearly $|S|=k-1$. By Lemma~\ref{lem:minus1}, $\gt(G-v)=k-1$ and every TDS of $G-v$ of size $k-1$ lies in $S$, so it equals $S$. This proves (a). In particular $S$ is a TDS of $G-v$, so every vertex of $S$ has a neighbour in $S$. We use the following observation.
+
+($*$) There are no $X\subseteq S$ and nonempty $Y\subseteq N(v)$ with $|Y|<|X|$ such that every vertex of $S$ has a neighbour in $(S\setminus X)\cup Y$. Otherwise $(S\setminus X)\cup Y\cup\{v\}$ would be a TDS of $G$ with at most $k-1$ vertices, since $v$ and the vertices of $Y$ dominate each other and $v$ dominates $N(v)$.
+
+Let $K$ be a component of $G[S]$ with at least three vertices, and let $x\in N(v)$. If some vertex of $K$ has degree at least $3$ in $K$, take a spanning tree of $K$ containing all edges at that vertex. It has at least three leaves, and ($*$) applies with $Y=\{x\}$ and $X$ consisting of two of them: every vertex of $K$ keeps a tree neighbour outside $X$, since otherwise the tree would be a path. Hence $K$ is a path or a cycle. If $K$ is a path $u_1\dots u_m$ with $m\ge 4$, ($*$) applies with $X=\{u_1,u_m\}$, $Y=\{x\}$. If $K$ is a cycle $u_1\dots u_mu_1$ with $m\ge4$, it applies with $X=\{u_1,u_2\}$, $Y=\{x\}$. Suppose $K$ is a triangle. If no vertex of $K$ has a neighbour outside $K$, then $S\setminus\{u_1\}$ is a TDS of $G-v$ (each vertex of $N(v)$ has a neighbour in $S\setminus K$), contradicting $\gt(G-v)=k-1$. Otherwise, as $v$ has no neighbour in $S$, some vertex of $K$, say $u_1$, has a neighbour $x'\in N(v)$, and ($*$) applies with $X=\{u_2,u_3\}$, $Y=\{x'\}$. Finally suppose $K$ is a path $u_1u_2u_3$. Since $|S|=k-1$ is even, $G[S]$ has another component $K'$, which by the above is a path with two or three vertices. If $K'=w_1w_2w_3$, ($*$) applies with $X=\{u_3,w_3\}$, $Y=\{x\}$. If $K'=w_1w_2$, then $w_1$, which has degree at least $2$, has a neighbour $x'\in N(v)$, and ($*$) applies with $X=\{u_3,w_2\}$, $Y=\{x'\}$. This proves (b).
+
+For (c), a vertex $s\in S$ has degree at least $2$ and exactly one neighbour in $S$, and $s\not\sim v$, so $s$ has a neighbour in $N(v)$. Each $x\in N(v)$ has a neighbour in $S$ by (a). Suppose $x$ has two neighbours $s_1,s_2\in S$. If $s_1\sim s_2$, ($*$) applies with $X=\{s_1,s_2\}$, $Y=\{x\}$. Otherwise let $s_i'$ be the partner of $s_i$ in the matching $G[S]$, choose $y_i\in N(s_i')\cap N(v)$, and apply ($*$) with $X=\{s_1,s_1',s_2,s_2'\}$ and $Y=\{x,y_1,y_2\}$. Finally, $G$ is connected, since every vertex of $S$ has a neighbour in $N(v)$.
+\end{proof}
+
+\begin{remark}[Why $\delta(G)\ge 2$ matters]\label{rem:delta}
+Section~3 of \cite{SKKL11}, on which their Theorem~2 rests, assumes $\delta(G)\ge 2$, and their Corollaries~13 and~15 state it. Without it the problem changes.
+
+(1) If $H$ is $k$-$\gt$-critical of order $\Delta(H)+k$ with $\Delta(H)\ge 1$, then $H'=H\cup K_2$ is $(k+2)$-$\gt$-critical of order $\Delta(H')+k+2$ with $\Delta(H')=\Delta(H)$: $\gt(H')=k+2$, both vertices of the $K_2$ are adjacent to a leaf and hence exempt, and $\gt(H'-v)=\gt(H-v)+2<k+2$ for every other non-exempt $v$. So the $3$-$\gt$-critical graphs of order $\Delta+3$ with $\Delta=9$ and $\Delta=11$ \cite{CS08,WXYW11}, with one or two copies of $K_2$ added, answer $(5,9)$, $(7,9)$ and $(7,11)$; and $C_5\cup K_2$ ($\Delta=2<4$) shows that \cite[Theorem~2(1)]{SKKL11} also needs $\delta(G)\ge2$.
+
+(2) Connectivity alone is not enough. For $n\ge3$, the corona $\mathrm{cor}(K_n)$ ($K_n$ with a pendant vertex at each vertex) is connected and $n$-$\gt$-critical of order $2n=\Delta+n$: the leaves force $\gt=n$, the vertices of $K_n$ are exempt, and deleting a leaf leaves a graph totally dominated by the other $n-1$ vertices of $K_n$. So $\mathrm{cor}(K_5)$ and $\mathrm{cor}(K_7)$ would answer $(5,5)$ and $(7,7)$ if leaves were allowed, and $\mathrm{cor}(K_6)$ shows that the first sentence of \cite[Theorem~2]{SKKL11} (no $m$-$\gt$-critical graph of order $\Delta+m$ for even $m\ne4$) also needs $\delta(G)\ge2$.
+\end{remark}
+
+\section{\texorpdfstring{The graph $\GA$}{The graph G14}}\label{sec:main}
+
+Let $\GA$ be the graph with vertex set $\{0,1,\dots,13\}$ and the $31$ edges
+\begin{center}\small
+$(0,1),(0,2),(0,3),(0,4),(0,5),(0,6),(0,7),(0,8),(0,9),(1,2),(1,3),$\\
+$(1,4),(1,10),(2,6),(2,8),(2,10),(3,9),(3,13),(4,5),(4,11),(5,6),$\\
+$(5,7),(5,11),(6,13),(7,9),(7,12),(8,9),(8,10),(9,10),(10,11),(12,13).$
+\end{center}
+Its neighbourhoods are listed in Table~\ref{tab:nbhd}, and it is drawn in Figure~\ref{fig:G14}.
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{@{}cll@{\qquad}cll@{}}
+\toprule
+$v$ & $N(v)$ & $\deg$ & $v$ & $N(v)$ & $\deg$\\
+\midrule
+0 & $1,2,3,4,5,6,7,8,9$ & 9 & 7 & $0,5,9,12$ & 4\\
+1 & $0,2,3,4,10$ & 5 & 8 & $0,2,9,10$ & 4\\
+2 & $0,1,6,8,10$ & 5 & 9 & $0,3,7,8,10$ & 5\\
+3 & $0,1,9,13$ & 4 & 10 & $1,2,8,9,11$ & 5\\
+4 & $0,1,5,11$ & 4 & 11 & $4,5,10$ & 3\\
+5 & $0,4,6,7,11$ & 5 & 12 & $7,13$ & 2\\
+6 & $0,2,5,13$ & 4 & 13 & $3,6,12$ & 3\\
+\bottomrule
+\end{tabular}
+\caption{Neighbourhoods in $\GA$.}\label{tab:nbhd}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\setlength{\unitlength}{0.85mm}
+\renewcommand{\qbeziermax}{600}
+\begin{picture}(112,62)(0,2)
+{\color[gray]{0.6}%
+\qbezier(58,58)(33,44)(8,30)
+\qbezier(58,58)(39,44)(20,30)
+\qbezier(58,58)(45,44)(32,30)
+\qbezier(58,58)(51,44)(44,30)
+\qbezier(58,58)(57,44)(56,30)
+\qbezier(58,58)(63,44)(68,30)
+\qbezier(58,58)(69,44)(80,30)
+\qbezier(58,58)(75,44)(92,30)
+\qbezier(58,58)(81,44)(104,30)
+}%
+\qbezier(32,30)(38,30)(44,30)
+\qbezier(44,30)(68,55.2)(92,30)
+\qbezier(44,30)(50,30)(56,30)
+\qbezier(32,30)(68,65.6)(104,30)
+\qbezier(20,30)(26,30)(32,30)
+\qbezier(8,30)(50,70.8)(92,30)
+\qbezier(56,30)(62,30)(68,30)
+\qbezier(68,30)(86,50)(104,30)
+\qbezier(68,30)(74,30)(80,30)
+\qbezier(8,30)(44,65.6)(80,30)
+\qbezier(8,30)(14,30)(20,30)
+\qbezier(26,6)(35,18)(44,30)
+\qbezier(26,6)(29,18)(32,30)
+\qbezier(26,6)(23,18)(20,30)
+\qbezier(26,6)(17,18)(8,30)
+\qbezier(62,6)(59,18)(56,30)
+\qbezier(62,6)(65,18)(68,30)
+\qbezier(80,6)(80,18)(80,30)
+\qbezier(98,6)(95,18)(92,30)
+\qbezier(98,6)(101,18)(104,30)
+\qbezier(26,6)(44,6)(62,6)
+\qbezier(80,6)(89,6)(98,6)
+\nd{58}{58}{0}
+\nd{8}{30}{9}
+\nd{20}{30}{8}
+\nd{32}{30}{2}
+\nd{44}{30}{1}
+\nd{56}{30}{4}
+\nd{68}{30}{5}
+\nd{80}{30}{7}
+\nd{92}{30}{3}
+\nd{104}{30}{6}
+\nd{26}{6}{10}
+\nd{62}{6}{11}
+\nd{80}{6}{12}
+\nd{98}{6}{13}
+\end{picture}
+\caption{The graph $\GA$. The middle row is $N(0)$, ordered by the vertex of $S=\{10,11,12,13\}$ (bottom row) to which each vertex is joined. The nine edges at vertex $0$ are grey. The edges inside $N(0)$ are the curved arcs and the segments along the middle row.}\label{fig:G14}
+\end{figure}
+
+$\GA$ has the shape described by Lemma~\ref{lem:struct} at $v=0$. The set $S=V\setminus N[0]=\{10,11,12,13\}$ induces the perfect matching with edges $\{10,11\}$ and $\{12,13\}$, and every vertex of $N(0)$ has exactly one neighbour in $S$. The classes $N(s)\cap N(0)$ are $\{1,2,8,9\}$, $\{4,5\}$, $\{7\}$ and $\{3,6\}$ for $s=10,11,12,13$. We found $\GA$ with the SAT-based search \texttt{sat\_search.py} of \S\ref{ss:repro}, run for $k=5$, $\Delta=9$ with leaves allowed; the graph it returned happens to have $\delta=2$. The proof below does not depend on the search.
+
+\begin{theorem}\label{thm:G14}
+$\GA$ is connected, $\Delta(\GA)=9$, $\delta(\GA)=2$, $|V(\GA)|=14=\Delta(\GA)+5$, $\gt(\GA)=5$, and $\gt(\GA-v)=4$ for every vertex $v$. Hence $\GA$ is a $5$-$\gt$-critical graph of order $\Delta+5$ with $\Delta=9$ and $\delta=2$. In particular, Theorem~\ref{thm:main} holds.
+\end{theorem}
+
+\begin{proof}
+\emph{Basic facts.} The degrees in Table~\ref{tab:nbhd} are $9,5,5,4,4,5,4,4,4,5,5,3,2,3$, so $\Delta=9$ (attained only at $0$), $\delta=2$ (attained only at $12$), and the order is $14=9+5$. The graph is connected, since $0$ is adjacent to $1,\dots,9$ and $10\sim1$, $11\sim4$, $12\sim7$, $13\sim3$.
+
+\emph{Upper bound.} For any $x\in N(0)$, the set $\{10,11,12,13,x\}$ is a TDS. The vertices $10,11$ and $12,13$ dominate each other, every vertex of $N(0)$ has a neighbour in $S$, and $0$ is adjacent to $x$. Hence $\gt(\GA)\le 5$.
+
+\emph{Lower bound.} Let $D$ be a TDS of $\GA$. Each $s\in S$ needs a neighbour in $D$, and the four sets
+\[
+N(10)=\{1,2,8,9,11\},\quad N(11)=\{4,5,10\},\quad N(12)=\{7,13\},\quad N(13)=\{3,6,12\}
+\]
+are pairwise disjoint, so $|D|\ge 4$. Suppose $|D|=4$. Then $D=\{d_{10},d_{11},d_{12},d_{13}\}$ with $d_s\in N(s)$ for each $s\in S$. These four sets partition $\{1,\dots,13\}$. So $0\notin D$, and a vertex $u\in N(s)$ lies in $D$ if and only if $u=d_s$. Since $0\notin D$, each $x\in N(0)$ needs a neighbour in $D$ inside $N'(x):=N(x)\setminus\{0\}$:
+\[
+\begin{array}{lll}
+N'(1)=\{2,3,4,10\}, & N'(2)=\{1,6,8,10\}, & N'(3)=\{1,9,13\},\\
+N'(4)=\{1,5,11\}, & N'(5)=\{4,6,7,11\}, & N'(6)=\{2,5,13\},\\
+N'(7)=\{5,9,12\}, & N'(8)=\{2,9,10\}, & N'(9)=\{3,7,8,10\}.
+\end{array}
+\]
+Moreover $0$ itself needs a neighbour in $D$, so $D\cap N(0)\neq\emptyset$. We consider the five values of $d_{10}$. In each step we pick $x\in N(0)$, list the elements of $N'(x)$ that are not in $D$, with the reason, and conclude that the remaining element of $N'(x)$ is in $D$. Elements of $N(10)\setminus\{d_{10}\}$ are not in $D$; we do not repeat this reason.
+\begin{itemize}
+\item $d_{10}=11$. In $N'(8)$, $2,9\notin D$; so $d_{11}=10$. In $N'(3)$, $1,9\notin D$; so $d_{12}=13$. In $N'(7)$, $9\notin D$ and $5\notin D$ (as $d_{11}=10$); so $d_{13}=12$. Then $D=\{10,11,12,13\}$ is disjoint from $N(0)$, a contradiction.
+\item $d_{10}=1$. In $N'(8)$, $2,9\notin D$; so $d_{11}=10$. In $N'(7)$, $9\notin D$ and $5\notin D$ (as $d_{11}=10$); so $d_{13}=12$. In $N'(5)$, $11\notin D$, $4\notin D$ (as $d_{11}=10$) and $6\notin D$ (as $d_{13}=12$); so $d_{12}=7$. Now $D=\{1,7,10,12\}$ misses $N'(6)=\{2,5,13\}$, a contradiction.
+\item $d_{10}=2$. In $N'(4)$, $1,11\notin D$; so $d_{11}=5$. In $N'(3)$, $1,9\notin D$; so $d_{12}=13$. In $N'(5)$, $11\notin D$, $4\notin D$ (as $d_{11}=5$) and $7\notin D$ (as $d_{12}=13$); so $d_{13}=6$. Now $D=\{2,5,6,13\}$ misses $N'(9)=\{3,7,8,10\}$, a contradiction.
+\item $d_{10}=8$. In $N'(8)$, $2,9\notin D$; so $d_{11}=10$. Now $D$ misses $N'(4)=\{1,5,11\}$, since $1,11\notin D$ and $5\notin D$ (as $d_{11}=10$), a contradiction.
+\item $d_{10}=9$. In $N'(4)$, $1,11\notin D$; so $d_{11}=5$. In $N'(2)$, $1,8\notin D$ and $10\notin D$ (as $d_{11}=5$); so $d_{13}=6$. Now $D$ misses $N'(1)=\{2,3,4,10\}$, since $2\notin D$, $3\notin D$ (as $d_{13}=6$) and $4,10\notin D$ (as $d_{11}=5$), a contradiction.
+\end{itemize}
+Hence $\gt(\GA)=5$.
+
+\emph{Criticality.} For each vertex $v$, Table~\ref{tab:witness} gives a set $T_v\subseteq V(\GA)\setminus\{v\}$ of size $4$ that totally dominates $\GA-v$. Each row can be checked against Table~\ref{tab:nbhd}. For example, $T_0=S$ works by the structure described above. Thus $\gt(\GA-v)\le 4$, and equality holds by Lemma~\ref{lem:minus1}. Since $\delta(\GA)=2$, no vertex is adjacent to a leaf, so $\GA$ is $5$-$\gt$-critical.
+\end{proof}
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{@{}cc@{\qquad}cc@{\qquad}cc@{}}
+\toprule
+$v$ & $T_v$ & $v$ & $T_v$ & $v$ & $T_v$\\
+\midrule
+0 & $\{10,11,12,13\}$ & 5 & $\{1,10,12,13\}$ & 10 & $\{0,3,4,7\}$\\
+1 & $\{5,6,7,9\}$ & 6 & $\{1,7,10,12\}$ & 11 & $\{0,1,3,7\}$\\
+2 & $\{3,5,7,9\}$ & 7 & $\{1,6,10,13\}$ & 12 & $\{0,1,3,4\}$\\
+3 & $\{2,5,6,7\}$ & 8 & $\{1,3,5,7\}$ & 13 & $\{0,1,4,7\}$\\
+4 & $\{6,9,10,13\}$ & 9 & $\{2,5,6,13\}$ & & \\
+\bottomrule
+\end{tabular}
+\caption{For each $v$, a TDS $T_v$ of $\GA-v$ with $|T_v|=4$.}\label{tab:witness}
+\end{table}
+
+\begin{remark}\label{rem:diam}
+In \cite[Section~1]{WXYW11} two statements are quoted, for $\Delta(G)\ge3$, as results of Mojdeh and Rad \cite{MR06}: a $k$-$\gt$-critical graph of order $\Delta(G)+k$ has diameter $2$, and none exists for $k\ge 4$. As quoted, both are contradicted by $\GA$, which has $d(10,12)=3$ (the vertices within distance $2$ of $12$ are $0,3,5,6,7,9,12,13$), and the second also by \cite[Corollary~13]{SKKL11}. Presumably the statements in \cite{MR06} are restricted (e.g.\ to $k=3$); we could not check this.
+\end{remark}
+
+\section{\texorpdfstring{Amalgamation and the case $(7,11)$}{Amalgamation and the case (7,11)}}\label{sec:amalg}
+
+For graphs $G_1,G_2$ with disjoint vertex sets and vertices $v_i\in V(G_i)$, the \emph{vertex amalgamation} of $G_1$ and $G_2$ at $v_1,v_2$ is obtained from $G_1\cup G_2$ by identifying $v_1$ and $v_2$ into a single new vertex $v$. We denote it by $G_1\circ G_2$ when $v_1,v_2$ are clear from the context. The following is essentially \cite[Lemma~4]{SKKL11}. There the hypothesis is that every component of $G_i[S_i]$ is a $P_2$, and the second half of (H) then follows from \cite[Lemma~9]{SKKL11} (Lemma~\ref{lem:struct}). The proof in \cite{SKKL11} of the lower bound on $\gt(G)$ only treats a minimum TDS that contains the identified vertex. We therefore state (H) in full and include a self-contained proof.
+
+\begin{lemma}\label{lem:amalg}
+For $i=1,2$ let $G_i$ be a $k_i$-$\gt$-critical graph of order $\Delta(G_i)+k_i$ with $\delta(G_i)\ge2$. Let $v_i$ be a vertex of degree $\Delta(G_i)$ and $S_i=V(G_i)\setminus N[v_i]$, and assume
+\begin{itemize}
+\item[(H)] $G_i[S_i]$ is a perfect matching, and every vertex of $N(v_i)$ has exactly one neighbour in $S_i$.
+\end{itemize}
+Let $G$ be the vertex amalgamation of $G_1$ and $G_2$ at $v_1,v_2$. Then $G$ is a $(k_1+k_2-1)$-$\gt$-critical graph of order $\Delta(G)+k_1+k_2-1$, where $\Delta(G)=\Delta(G_1)+\Delta(G_2)$ and $\delta(G)\ge2$. If $G_1$ and $G_2$ are connected, so is $G$.
+\end{lemma}
+
+\begin{proof}
+Write $\Delta_i=\Delta(G_i)$. Note that $|S_i|=|V(G_i)|-1-\Delta_i=k_i-1$. We have $V(G)=\{v\}\cup(V(G_1)\setminus\{v_1\})\cup(V(G_2)\setminus\{v_2\})$ and $N_G(v)=N_{G_1}(v_1)\cup N_{G_2}(v_2)$. All other adjacencies are as in $G_1$ or $G_2$, with $v_i$ renamed $v$.
+
+\emph{Order and degrees.} $|V(G)|=(\Delta_1+k_1)+(\Delta_2+k_2)-1$ and $\deg_G v=\Delta_1+\Delta_2$. Every other vertex keeps its degree, which is at least $2$ and at most $\max(\Delta_1,\Delta_2)$. So $\Delta(G)=\Delta_1+\Delta_2$ and $\delta(G)\ge2$.
+
+\emph{Upper bound.} Let $x\in N_G(v)$. Then $S_1\cup S_2\cup\{x\}$ is a TDS of $G$. Each $s\in S_i$ is dominated by its partner in the matching $G_i[S_i]$, each vertex of $N_G(v)$ by its neighbour in $S_1\cup S_2$, and $v$ by $x$. Hence $\gt(G)\le k_1+k_2-1$.
+
+\emph{Lower bound.} For $s\in S_i$ we have $N_G(s)=N_{G_i}(s)\subseteq V(G_i)\setminus\{v_i\}$. The $k_1+k_2-2$ sets $N_G(s)$, $s\in S_1\cup S_2$, are pairwise disjoint. For $s\in S_1$ and $s'\in S_2$ they lie in disjoint vertex sets. For distinct $s,s'\in S_i$, a common neighbour would be either a vertex of $S_i$ with two neighbours in $S_i$, contradicting that $G_i[S_i]$ is a perfect matching, or a vertex of $N(v_i)$ with two neighbours in $S_i$, contradicting (H). Hence every TDS $D$ of $G$ has at least $k_1+k_2-2$ vertices.
+
+Suppose $|D|=k_1+k_2-2$. Then $D$ has exactly one vertex in each $N_G(s)$ and no other vertex; in particular $v\notin D$. Vertex $v$ has a neighbour $y\in D$, and by symmetry we may assume $y\in N_{G_1}(v_1)$. Let $D_1=D\cap(V(G_1)\setminus\{v_1\})$, which is the part of $D$ lying in the sets $N_G(s)$, $s\in S_1$; so $|D_1|=k_1-1$. We claim that $D_1$ is a TDS of $G_1$. First, $v_1$ is adjacent to $y\in D_1$ in $G_1$. Next, a vertex $u\in V(G_1)\setminus\{v_1\}$ has a neighbour $d\in D$ in $G$. Since $v\notin D$, we have $d\ne v$, so $d\in V(G_1)\setminus\{v_1\}$, $d\in D_1$, and $ud\in E(G_1)$. This proves the claim. It contradicts $\gt(G_1)=k_1$, so $\gt(G)=k_1+k_2-1$.
+
+\emph{Criticality.} Since $\delta(G)\ge2$, no vertex of $G$ is adjacent to a leaf and no $G-u$ has an isolated vertex. We show that $\gt(G-u)\le k_1+k_2-2$ for every $u$. For $u=v$, the set $S_1\cup S_2$ totally dominates $G-v$, by the argument for the upper bound. Let $u\in V(G_1)\setminus\{v_1\}$ (the case $u\in V(G_2)\setminus\{v_2\}$ is symmetric). Since $G_1$ is $k_1$-$\gt$-critical and $\delta(G_1)\ge 2$, $G_1-u$ has a TDS $T_1$ with $|T_1|\le k_1-1$. Let $T_1'$ be $T_1$ with $v_1$ renamed $v$, if $v_1\in T_1$, and let $T=T_1'\cup S_2$. A vertex $w\in V(G_1)\setminus\{u,v_1\}$ has a neighbour in $T_1$ in $G_1-u$, hence a neighbour in $T_1'$ in $G$. Vertex $v_1$ has a neighbour $t\in T_1\cap N_{G_1}(v_1)$, so $v$ is adjacent to $t\in T$. Vertices of $V(G_2)\setminus\{v_2\}$ are dominated by $S_2$, as in the upper bound. So $T$ is a TDS of $G-u$ with $|T|\le k_1+k_2-2$. Connectivity of $G$ is clear when $G_1$ and $G_2$ are connected.
+\end{proof}
+
+In $G=G_1\circ G_2$ the identified vertex $v$ has degree $\Delta(G_1)+\Delta(G_2)>\max(\Delta(G_1),\Delta(G_2))$, so it is the unique vertex of maximum degree; and it is a cut vertex, since $G-v$ is the disjoint union of $G_1-v_1$ and $G_2-v_2$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:711}]
+Let $C$ be the $5$-cycle with vertices $0',14,15,16,17$ in cyclic order. It is $3$-$\gt$-critical of order $5=\Delta(C)+3$ with $\delta(C)=2$: two vertices of a $5$-cycle dominate at most four vertices, so $\gt(C)=3$, and $C-x$ is a path $P_4$, with $\gt(P_4)=2$. At the vertex $0'$ we have $S=\{15,16\}$, an edge, and $14,17$ have the single neighbours $15,16$ in $S$; so (H) holds. By Section~\ref{sec:main}, $\GA$ satisfies (H) at $0$. Let $\GD=\GA\circ C$ be the amalgamation at $0$ and $0'$, with the new vertex again called $0$. It has the $31$ edges of $\GA$ and the edges $(0,14),(14,15),(15,16),(16,17),(17,0)$. By Lemma~\ref{lem:amalg}, $\GD$ is a connected $7$-$\gt$-critical graph of order $18=\Delta(\GD)+7$ with $\Delta(\GD)=11$ and $\delta(\GD)=2$.
+\end{proof}
+
+\begin{remark}\label{rem:implicit}
+Let $H_4$ be the $3$-$\gt$-critical graph of order $7$ with $\Delta=4$ from the proof of \cite[Theorem~2(2)]{SKKL11}, with vertices $v_1,u_1,w_1,x_1,x_2,y_1,y_2$ and edges $v_1x_j$, $v_1y_j$, $u_1x_j$, $w_1y_j$ ($j=1,2$), $u_1w_1$, $x_1y_2$, $x_2y_1$; it satisfies (H) at $v_1$. By Lemmas~\ref{lem:struct} and~\ref{lem:amalg}, amalgamating $H_4$ with any $(5,7)$ graph also gives $(7,11)$. Likewise a $(5,5)$ graph and a $3$-$\gt$-critical graph of order $9$ with $\Delta=6$ and $\delta\ge2$ \cite[Theorem~2(2)]{SKKL11} would give $(7,11)$, but there is no $(5,5)$ graph (Theorem~\ref{thm:55}). So if \cite{WW16} proves existence for $(5,7)$ (or $(5,5)$), Corollary~\ref{cor:711} also follows from \cite{WW16} and \cite{SKKL11}. Without a $(5,5)$, $(5,7)$ or $(5,9)$ graph, Lemma~\ref{lem:amalg} does not give $(7,11)$ from previously known graphs. Indeed, by (H) each $k_i$ is odd, so $7$ arises only as $3+5-1$ or, applying the lemma twice, as $3+3+3-2$. Previously known $3$-$\gt$-critical graphs of order $\Delta+3$ with $\delta\ge2$ have even $\Delta\ge2$ or odd $\Delta\ge9$, and previously known $5$-$\gt$-critical ones of order $\Delta+5$ have even $\Delta\ge4$ or odd $\Delta\ge11$ \cite{CS08,MR06,SKKL11,WXYW11}. In $\Delta_1+\Delta_2=11$ or $\Delta_1+\Delta_2+\Delta_3=11$ some summand is odd, hence at least $9$, and the others are at least $2$ (at least $4$ for $k_i=5$), so the sum is at least $13$, a contradiction.
+\end{remark}
+
+\section{\texorpdfstring{The cases $(5,5)$, $(5,7)$, $(7,7)$ and $(7,9)$}{The cases (5,5), (5,7), (7,7) and (7,9)}}\label{sec:comp}
+
+According to its abstract, \cite{WW16} treats these cases; we could not check its results. We separate proofs from computer results.
+
+\subsection{\texorpdfstring{The case $(5,7)$}{The case (5,7)}}
+Let $\GB$ have vertex set $\{0,\dots,11\}$ and the $22$ edges
+\begin{center}\small
+$(0,1),(0,2),(0,3),(0,4),(0,5),(0,6),(0,7),(1,4),(1,7),(1,11),(2,6),$\\
+$(2,8),(3,5),(3,6),(3,9),(4,5),(4,8),(5,10),(6,11),(7,9),(8,9),(10,11).$
+\end{center}
+So $N(0)=\{1,\dots,7\}$ and $S=\{8,9,10,11\}$ with matching edges $\{8,9\}$ and $\{10,11\}$; all other neighbourhoods are listed in the proof below (for $x\in N(0)$, $N(x)=N'(x)\cup\{0\}$).
+
+\begin{proposition}\label{prop:G12}
+$\GB$ is a connected $5$-$\gt$-critical graph of order $12=\Delta+5$ with $\Delta=7$ and $\delta=2$, and it satisfies (H) at $0$.
+\end{proposition}
+
+\begin{proof}
+The degrees are $7,4,3,4,4,4,4,3,3,3,2,3$, and connectivity and (H) are immediate. For $x\in N(0)$, $\{8,9,10,11,x\}$ is a TDS. The sets $N(8)=\{2,4,9\}$, $N(9)=\{3,7,8\}$, $N(10)=\{5,11\}$ and $N(11)=\{1,6,10\}$ are pairwise disjoint and partition $\{1,\dots,11\}$. So every TDS has at least $4$ vertices, and a TDS of size $4$ has the form $D=\{d_8,d_9,d_{10},d_{11}\}$ with $d_s\in N(s)$, a vertex $u\in N(s)$ lies in $D$ if and only if $u=d_s$, and $0\notin D$. Then each $x\in N(0)$ needs a vertex of $D$ in $N'(x)=N(x)\setminus\{0\}$, where
+\[
+\begin{array}{llll}
+N'(1)=\{4,7,11\}, & N'(2)=\{6,8\}, & N'(3)=\{5,6,9\}, & N'(4)=\{1,5,8\},\\
+N'(5)=\{3,4,10\}, & N'(6)=\{2,3,11\}, & N'(7)=\{1,9\}. &
+\end{array}
+\]
+If $d_{10}=11$: for $d_{11}=1$, vertex $2$ forces $d_9=8$ (as $6\notin D$) and vertex $3$ forces $d_8=9$ (as $5,6\notin D$), and then $N'(5)$ misses $D$. For $d_{11}=6$, vertex $7$ forces $d_8=9$ (as $1\notin D$) and vertex $4$ forces $d_9=8$ (as $1,5\notin D$), and $N'(5)$ misses $D$. For $d_{11}=10$, vertices $2$ and $7$ force $d_9=8$ and $d_8=9$ (as $6,1\notin D$), and $D=\{8,9,10,11\}$ misses $N(0)$. If $d_{10}=5$: for $d_8=2$, vertex $1$ forces $d_9=7$ (as $4,11\notin D$) and vertex $2$ forces $d_{11}=6$ (as $8\notin D$), and $N'(7)$ misses $D$. For $d_8=4$, vertex $6$ forces $d_9=3$ (as $2,11\notin D$) and vertex $2$ forces $d_{11}=6$ (as $8\notin D$), and $N'(7)$ misses $D$. For $d_8=9$, vertex $1$ forces $d_9=7$ (as $4,11\notin D$), and then $N'(6)=\{2,3,11\}$ misses $D$. Hence $\gt(\GB)=5$. Finally, for each $v$ the set $T_v$ below totally dominates $\GB-v$:
+\[
+\begin{array}{llll}
+T_0=\{8,9,10,11\}, & T_1=\{3,5,6,9\}, & T_2=\{1,3,4,5\}, & T_3=\{1,4,8,11\},\\
+T_4=\{3,6,9,11\}, & T_5=\{1,8,9,11\}, & T_6=\{1,4,5,8\}, & T_7=\{3,4,5,6\},\\
+T_8=\{0,1,3,5\}, & T_9=\{0,1,2,5\}, & T_{10}=\{0,1,2,3\}, & T_{11}=\{0,2,3,5\}.
+\end{array}
+\]
+By Lemma~\ref{lem:minus1}, $\gt(\GB-v)=4$ for every $v$.
+\end{proof}
+
+\begin{compresult}\label{cr:unique57}
+Up to isomorphism, $\GB$ is the only $5$-$\gt$-critical graph of order $\Delta(G)+5$ with $\Delta(G)=7$ and $\delta(G)\ge2$. (This is an uncertified computer result; see \S\ref{ss:search}.)
+\end{compresult}
+
+\subsection{\texorpdfstring{The case $(7,9)$}{The case (7,9)}}
+By Lemma~\ref{lem:amalg} and Proposition~\ref{prop:G12}, the amalgamation $\GB\circ C_5$ of $\GB$ at $0$ with $C_5$ at any vertex is a connected $7$-$\gt$-critical graph of order $16=\Delta+7$ with $\Delta=9$ and $\delta=2$. A second example, found by \texttt{sat\_search.py} and verified only by computer, is the graph $\GC$ on $\{0,\dots,15\}$ with the $29$ edges
+\begin{center}\small
+$(0,1),(0,2),(0,3),(0,4),(0,5),(0,6),(0,7),(0,8),(0,9),(1,2),$\\
+$(1,3),(1,4),(1,11),(2,5),(2,12),(3,13),(4,6),(4,15),(5,10),(6,9),$\\
+$(6,14),(7,8),(7,11),(8,9),(8,12),(9,10),(10,11),(12,14),(13,15).$
+\end{center}
+The programs \texttt{verify2.py} and \texttt{chk.py} of \S\ref{ss:repro} confirm that $\gt(\GC)=7$, that $\gt(\GC-v)=6$ for all $v$ (with explicit witnesses), and that $\delta(\GC)=2$ and $\Delta(\GC)=9$; this does not depend on the search. $\GC$ is not obtained from Lemma~\ref{lem:amalg}: vertex $0$ is its only vertex of degree $9$, but $\GC-0$ is connected, as one checks from the edge list, whereas the vertex of maximum degree of an amalgamation is a cut vertex (see the remark after Lemma~\ref{lem:amalg}).
+
+\subsection{\texorpdfstring{The case $(5,5)$}{The case (5,5)}}\label{ss:55}
+
+\begin{theorem}\label{thm:55}
+There is no $5$-$\gt$-critical graph $G$ of order $\Delta(G)+5$ with $\Delta(G)=5$ and $\delta(G)\ge 2$.
+\end{theorem}
+
+\begin{proof}
+Suppose $G$ is such a graph, and let $v$ be a vertex of degree $5$. By Lemma~\ref{lem:struct}, $S=V(G)\setminus N[v]$ has four vertices and induces two disjoint edges $aa'$ and $bb'$. Every vertex of $N(v)$ has exactly one neighbour in $S$, and the classes $C(s)=N(s)\cap N(v)$, $s\in S$, are nonempty. They partition $N(v)$, so one class has two elements and the others one. The symmetries of the matching act transitively on $S$, so we may assume that $C(a)=\{x_1,x_2\}$, $C(a')=\{y\}$, $C(b)=\{z\}$ and $C(b')=\{w\}$. Thus
+\[
+N(a)=\{a',x_1,x_2\},\quad N(a')=\{a,y\},\quad N(b)=\{b',z\},\quad N(b')=\{b,w\},
+\]
+and every other edge of $G$ contains $v$ or lies inside $N(v)$. Below, whenever we claim that a $4$-set is a TDS of $G$, this is checked directly from these facts, and it contradicts $\gt(G)=5$. For $i\in\{1,2\}$ let $j=3-i$.
+
+(i) $y\not\sim x_i$, since otherwise $\{x_i,a,b,b'\}$ would be a TDS of $G$.
+
+(ii) $z\not\sim w$, since otherwise $\{a,a',b',w\}$ would be a TDS of $G$.
+
+(iii) For each $i$ there is $c_i\in\{z,w\}$ with $x_j\sim c_i$ and $x_i\not\sim c_i$. Indeed, by criticality and Lemma~\ref{lem:minus1}, $G-x_i$ has a TDS $T_i$ with four vertices, and $T_i$ contains no neighbour of $x_i$; in particular $v,a\notin T_i$. The neighbourhoods in $G-x_i$ of $a,a',b,b'$ are $\{a',x_j\}$, $\{a,y\}$, $\{b',z\}$ and $\{b,w\}$. They are pairwise disjoint and each meets $T_i$, so $T_i$ has exactly one vertex in each. Hence $y\in T_i$ (as $a\notin T_i$) and $T_i\cap N(v)\subseteq\{x_j,y,z,w\}$. The vertex $x_j$ has a neighbour in $T_i$. This neighbour is not $v$ or $a$, and not $y$ by (i), so it is some $c_i\in T_i\cap\{z,w\}$. Finally $x_i\not\sim c_i$, as $T_i$ contains no neighbour of $x_i$.
+
+By (iii), $x_2\sim c_1$, $x_1\not\sim c_1$, $x_1\sim c_2$ and $x_2\not\sim c_2$, so $c_1\ne c_2$. Exchanging the names $b\leftrightarrow b'$ and $z\leftrightarrow w$ preserves everything above, so we may assume $c_2=z$ and $c_1=w$. Thus $x_1\sim z$, $x_1\not\sim w$ and $x_2\sim w$.
+
+(iv) $y\sim w$. Take $T_2$ as in (iii). As $w\sim x_2$, $w\notin T_2$, so $b\in T_2$. Also $z=c_2\in T_2$, so $b'\notin T_2$. Hence $T_2\cap N(v)\subseteq\{x_1,y,z\}$ and $v,b'\notin T_2$. The vertex $w$ has a neighbour in $T_2$. Since $N(w)\subseteq\{v,b'\}\cup N(v)$, $w\not\sim x_1$ and $w\not\sim z$ by (ii), this neighbour is $y$.
+
+(v) Now $\{x_1,a,b',w\}$ is a TDS of $G$: $v,a,z\sim x_1$; $x_1,x_2,a'\sim a$; $b,w\sim b'$; and $y,b'\sim w$. This contradiction proves the theorem.
+\end{proof}
+
+The computer searches of \S\ref{ss:search} confirm Theorem~\ref{thm:55}. The argument does not carry over directly to $(7,7)$: there the vertices $c_1,c_2$ found as in (iii) may lie in different pairs of $S$, and step (iv) breaks down.
+
+\subsection{\texorpdfstring{The case $(7,7)$ and the searches}{The case (7,7) and the searches}}\label{ss:search}
+
+\begin{compresult}\label{cr:none}
+There is no $7$-$\gt$-critical graph of order $\Delta(G)+7$ with $\Delta(G)=7$ and $\delta(G)\ge 2$.
+\end{compresult}
+
+This is a computer result, not a theorem. No proof certificate was produced. It relies on Lemma~\ref{lem:struct} and on the correctness of the code. By Lemma~\ref{lem:struct}, we may assume $V=\{0,\dots,\Delta+k-1\}$, $N(0)=\{1,\dots,\Delta\}$ and $S=\{\Delta+1,\dots,\Delta+k-1\}$, with $G[S]$ the matching $\{\Delta+1,\Delta+2\},\{\Delta+3,\Delta+4\},\dots$. Each $x\in N(0)$ has exactly one neighbour in $S$, the class sizes form a composition of $\Delta$ into $k-1$ positive parts, and the edges inside $N(0)$ are arbitrary. Two programs that share no code search this space exhaustively. Program (A), \texttt{structsearch.py} (Python), enumerates class-size vectors up to the symmetries of the matching and, for each, handles all $2^{\binom{\Delta}{2}}$ edge sets inside $N(0)$ at once, encoded as bitsets. It imposes maximum degree $\le\Delta$, that no $(k-1)$-set totally dominates $G$, and that for every $u$ some $(k-1)$-set totally dominates $G-u$; survivors are re-checked by \texttt{verify2.py}. Program (B), \texttt{ss.c} (C), enumerates every composition and every edge set inside $N(0)$ with no symmetry reduction, keeps the graphs with all degrees in $[2,\Delta]$, and tests $\gt\ge k$ and the criticality of every $G-u$ by brute force over $(k-1)$-subsets.
+Both programs find no graph for $(5,5)$ and $(7,7)$. Program (B) tests all $3{,}072$ graphs of the reduced form with degrees in $[2,\Delta]$ for $(5,5)$ (four compositions, all of type $(2,1,1,1)$) and all $11{,}323{,}704$ for $(7,7)$ (six compositions). For $(5,7)$, (A) finds $8$ labelled solutions, all in one isomorphism class, and (B) finds $32$ among $37{,}745{,}680$ graphs, all isomorphic to $\GB$ (checked by \texttt{iso57.py}); this is Computer result~\ref{cr:unique57}. As controls, both programs agree with \cite{CS08} and \cite[Lemma~7 and Theorem~2(2)]{SKKL11} on $(3,3)$, $(3,4)$, $(3,5)$, $(3,7)$ and $(5,4)$ (with the same numbers of labelled solutions, $6$ for $(3,4)$ and $9$ for $(5,4)$), and (A) also finds graphs for $(5,6)$ and $(7,6)$.
+
+\subsection{Reproducibility}\label{ss:repro}
+All scripts and outputs are ancillary files of this preprint; \texttt{README.txt} lists the commands (Python~3.13, standard library only except \texttt{sat\_search.py}; GCC~13). \texttt{verify2.py} and the independent \texttt{chk.py} check $\GA$, $\GB$, $\GC$, $\GD$, $\GB\circ C_5$ and $\GB\circ H_4$: order, $\Delta$, $\delta$, connectivity, $\gt$ and every $\gt(G-v)$ (\texttt{verify2.py} uses two exact methods that must agree and prints a witness for each $G-v$). \texttt{verify2.py} also checks the structure of Lemma~\ref{lem:struct} at $0$ and runs positive and negative controls, and \texttt{trivial.py} checks Remark~\ref{rem:delta}. \texttt{structsearch.py} takes at most $4$\,s per case, and \texttt{ss.c} about $31$\,s for $(5,7)$ and $62$\,s for $(7,7)$. \texttt{sat\_search.py} (PySAT; we used python-sat 1.9.dev25 with CaDiCaL~1.5.3) encodes the existence of a $k$-$\gt$-critical graph of order $\Delta+k$ with $N(0)=\{1,\dots,\Delta\}$ and maximum degree at most $\Delta$ (optionally with $\delta\ge2$) as a SAT instance. Run for $(5,9)$ with leaves allowed and for $(7,9)$ with $\delta\ge2$, it returned $\GA$ and $\GC$. Other versions may return other graphs; no claim of this note depends on these runs.
+
+\section{Status of the six cases}\label{sec:status}
+
+With \cite[Theorem~2]{SKKL11}, the results of this note give the following (always with $\delta(G)\ge2$). A $5$-$\gt$-critical graph of order $\Delta(G)+5$ exists if and only if $\Delta(G)\ge4$ and $\Delta(G)\ne5$ (Theorems~\ref{thm:G14} and~\ref{thm:55}, Proposition~\ref{prop:G12}); by Computer result~\ref{cr:unique57} it is unique up to isomorphism for $\Delta(G)=7$. A $7$-$\gt$-critical graph of order $\Delta(G)+7$ exists for every $\Delta(G)\ge6$ with $\Delta(G)\ne7$ ($\GB\circ C_5$ and $\GC$ for $\Delta(G)=9$, Corollary~\ref{cor:711} for $\Delta(G)=11$), and for no $\Delta(G)<6$; for $\Delta(G)=7$ none was found (Computer result~\ref{cr:none}, uncertified). According to its abstract, \cite{WW16} also treats $(5,5)$, $(5,7)$, $(7,7)$ and $(7,9)$. We expect agreement but could not verify it: a non-existence claim there for $(5,7)$ or $(7,9)$ would be contradicted by Section~\ref{sec:comp}, an existence claim for $(5,5)$ by Theorem~\ref{thm:55}, and an existence claim for $(7,7)$ would conflict with Computer result~\ref{cr:none}. The novelty of Theorem~\ref{thm:main} and Corollary~\ref{cor:711} rests on two sources that we could check only in part, the abstract excerpt of \cite{WW16} quoted in Section~1 and the arXiv version of \cite{SKKL11}. If the published version of \cite{SKKL11}, or some work used by \cite{WW16}, already settles $\Delta=k+4$ for $k\in\{5,7\}$, these results are not new. A certified search (e.g.\ with a SAT solver emitting proof certificates) would turn Computer result~\ref{cr:none} into a theorem.
+
+\section*{Acknowledgements}
+The computations, the verification scripts and the drafting of this note were carried out with the help of an AI system (Claude, by Anthropic). The author takes full responsibility for the content of this note.
+
+\begin{thebibliography}{9}
+
+\bibitem{CS08}
+X.~Chen and M.~Y.~Sohn, \emph{A note on the total domination vertex critical graphs}, Ars Combin. \textbf{88} (2008), 289--294. (Pages from the reference list of \cite{SKKL11}; not checked independently.)
+
+\bibitem{GHHM04}
+W.~Goddard, T.~W.~Haynes, M.~A.~Henning and L.~C.~van der Merwe, \emph{The diameter of total domination vertex critical graphs}, Discrete Math. \textbf{286} (2004), no.~3, 255--261. \doi{10.1016/j.disc.2004.05.010}.
+
+\bibitem{HR09}
+M.~A.~Henning and N.~J.~Rad, \emph{On total domination vertex critical graphs of high connectivity}, Discrete Appl. Math. \textbf{157} (2009), no.~8, 1969--1973. \doi{10.1016/j.dam.2008.12.009}.
+
+\bibitem{HY13}
+M.~A.~Henning and A.~Yeo, \emph{Total Domination in Graphs}, Springer Monographs in Mathematics, Springer, 2013. \doi{10.1007/978-1-4614-6525-6}.
+
+\bibitem{MR06}
+D.~A.~Mojdeh and N.~J.~Rad, \emph{On the total domination critical graphs}, Electron. Notes Discrete Math. \textbf{24} (2006), 89--92. \doi{10.1016/j.endm.2006.06.015}.
+
+\bibitem{MR07}
+D.~A.~Mojdeh and N.~J.~Rad, \emph{On an open problem concerning total domination critical graphs}, Expo. Math. \textbf{25} (2007), no.~2, 175--179. \doi{10.1016/j.exmath.2006.10.001}.
+
+\bibitem{SKKL11}
+M.~Y.~Sohn, D.~Kim, Y.~S.~Kwon and J.~Lee, \emph{On the existence problem of the total domination vertex critical graphs}, Discrete Appl. Math. \textbf{159} (2011), no.~1, 46--52. \doi{10.1016/j.dam.2010.09.004}. Numbering and quotations here refer to \href{https://arxiv.org/abs/1001.0797v1}{arXiv:1001.0797v1}.
+
+\bibitem{WXYW11}
+H.~Wang, X.~Xu, Y.~Yang and L.~Wang, \emph{On the $3$-$\gamma_t$-critical graphs of order $\Delta(G)+3$}, preprint (2011), \href{https://arxiv.org/abs/1103.2415}{arXiv:1103.2415}. (arXiv comments: accepted by Utilitas Math.\ in 2008; we found no published version.)
+
+\bibitem{WW16}
+Y.~Wang and C.~Wang, \emph{The existence problem of $k$-$\gamma_t$-critical graphs}, Graphs Combin. \textbf{32} (2016), no.~1, 377--402. \doi{10.1007/s00373-015-1554-1}.
+
+\end{thebibliography}
+
+\end{document}
