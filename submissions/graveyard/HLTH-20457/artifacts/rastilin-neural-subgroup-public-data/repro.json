@@ -1,0 +1,249 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20457",
+  "title": "Inconclusive neural subgroup reanalysis of JCI190646 and PICs-sarcopenia",
+  "entrypoint": {
+    "script": "analysis.py",
+    "command": "python fetch_data.py && python verify.py",
+    "expected_runtime_minutes": 5
+  },
+  "environment": {
+    "python": "3.14.6",
+    "requirements": "requirements-lock.txt",
+    "hardware": "CPU; no GPU required"
+  },
+  "random_seed": 204572,
+  "deterministic_notes": "Fixed protocol before our effect calculations; prior published findings were known. Same-environment rerun checked 16 CSVs and nine NPZ arrays exactly. Static CI validates hashes, not clinical claims. Required inputs are downloaded separately and checked against data_manifest.json.",
+  "datasets": [
+    {
+      "name": "jci_data.xlsx",
+      "url": "https://dm5migu4zj3pb.cloudfront.net/manuscripts/190000/190646/JCI190646.sdval.xlsx",
+      "sha256": "1a792d7ba6cbf207e44ed6485fe45bb037a8f3d3c1b9af2489500d69b2cbd4cf",
+      "version": "JCI190646 deposited workbook; pinned bytes",
+      "license": "No license asserted here; retrieve under source terms. Raw workbook not redistributed."
+    },
+    {
+      "name": "pics_data.xlsx",
+      "url": "https://raw.githubusercontent.com/orssatto/PICs-sarcopenia/0b327e6689ed971478e4a0223e52259345e09987/dataset_github.xlsx",
+      "sha256": "5203284a52fb08e4861c3bff58957bc5c6990f529f83d56457b076ca7a24c0bc",
+      "version": "0b327e6689ed971478e4a0223e52259345e09987",
+      "license": "No license asserted here; retrieve under source terms. Raw workbook not redistributed."
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "308a40fa1d89ae5ea4390b4c9b46a0108b09f171f07898f25d451fa0c69c4e9f"
+    },
+    {
+      "path": "analysis-notes.txt",
+      "sha256": "5b6e4157f6c4d48708b663acabc0d8d0e60c900799a8dccb782fab1c0b0754aa"
+    },
+    {
+      "path": "analysis.py",
+      "sha256": "462c1f6b74512abe6d6664491faca5b8ef52bd8791a9d84683a5fb2446e03fa2"
+    },
+    {
+      "path": "assessment.txt",
+      "sha256": "f0e06e758f1c2aab9a4f8f8ddd5947f07133f576ad03738798d79ee7cb26162e"
+    },
+    {
+      "path": "closure.txt",
+      "sha256": "edbbd3ea10e1769e7420c364084335b2beba4a2dba39d4cd6f151f82a0bc3270"
+    },
+    {
+      "path": "data_io.py",
+      "sha256": "fbf37a5cd7f1d86ad8d5054f64953d4a1166447107ddf5b31bbed795e1a347c2"
+    },
+    {
+      "path": "data_manifest.json",
+      "sha256": "3a323893b2c0857d0afea140f55673a14a051868439e9396de0a05c7b53b0ec2"
+    },
+    {
+      "path": "fetch_data.py",
+      "sha256": "923f6fae49e09f06f94cc6fecc01d805a63c11bc79858a9437e38daf1f3acab6"
+    },
+    {
+      "path": "figures.py",
+      "sha256": "df7bc4a8759f29a39e676bedfdd16bb9a4012db24b56f3bfd73a90ec21f84194"
+    },
+    {
+      "path": "protocol.json",
+      "sha256": "088240c6c36ac1af9f5d28eb7c8270a3f6fe49fc54f493b217df428c9666ecec"
+    },
+    {
+      "path": "protocol.sha256",
+      "sha256": "8c4f63b476461763d56e5b1b8b26841c677a5b374149210c4272081be043031d"
+    },
+    {
+      "path": "README.txt",
+      "sha256": "591782762760d73e84fd81e4aea8a91f235526e7ad14c938b1c790d41c03f148"
+    },
+    {
+      "path": "requirements-lock.txt",
+      "sha256": "b97fddbd5039a166812e816b58773bb6d019d502364104148eff2739ebc8bf89"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "8d90973dce77bd3464efffb3af817f70f089c8bfa5d90bf772dac8ff454f4a33"
+    },
+    {
+      "path": "results/animal_interventions.pdf",
+      "sha256": "fbda0d9c4db14df120903965574ed6234c288cd89a377c8c73f82efdb77e8aeb"
+    },
+    {
+      "path": "results/animal_interventions.png",
+      "sha256": "8393a6b7157d0faf27723290b1ce992b28b3de99151a0fb273acf7272ab801fd"
+    },
+    {
+      "path": "results/bootstrap_samples.npz",
+      "sha256": "ceb168409e838de10f6759d13ad3404e22ac68652979f448dd656e030d27c223"
+    },
+    {
+      "path": "results/conclusions.json",
+      "sha256": "2eaf4e7e244fe61680a1ecbd7104a59dc926ba118b730c485831b2f9030609f2"
+    },
+    {
+      "path": "results/data_audit.json",
+      "sha256": "9b899419d2b1c77ef0960b119d21c2f7c3af61d6df9d0ad2ebfaecf3b3ae9b29"
+    },
+    {
+      "path": "results/dependency_check.txt",
+      "sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+    },
+    {
+      "path": "results/excitability.pdf",
+      "sha256": "1e14af6b88ebb6e0743eb7d61fcab3a6177fff923aaf5ac4feecf21757132087"
+    },
+    {
+      "path": "results/excitability.png",
+      "sha256": "bb7ba88e1de5fc92714d69349b3c93e16a7d5b22b353ee5004b21a69445787d5"
+    },
+    {
+      "path": "results/excitability_candidates.csv",
+      "sha256": "56307c71481a5f6781fe18357d54a44c9b7cea0a5742a65021b4b82e7eb4afa4"
+    },
+    {
+      "path": "results/excitability_contraction_means.csv",
+      "sha256": "8e1ccf9a5c533fd9f54f85c86d8a41b5145d105e313d5e254d3f9a3d5e9f286b"
+    },
+    {
+      "path": "results/excitability_duplicate_sensitivity_classification.csv",
+      "sha256": "0cf363b68a01dda2700c8d7d52e80a5e6b99a8dbeca5ed66442f007eee78a131"
+    },
+    {
+      "path": "results/excitability_held_out_predictions.csv",
+      "sha256": "f14d004e8406e89ad0cafb291faf8877fda2a13fb8c485587e142650a95375c2"
+    },
+    {
+      "path": "results/excitability_measurement_ledger.csv",
+      "sha256": "030b29ac3b1c1b8158a48fa19bb8e3a6d164dbc5e115cb48d4a3f056394630a9"
+    },
+    {
+      "path": "results/excitability_measurement_summary.csv",
+      "sha256": "b6bf07e63bfe50986411908e7252b4af0c99a1b749ebe9d37497e463c0903edc"
+    },
+    {
+      "path": "results/excitability_model_ledger.csv",
+      "sha256": "e3c440a60d04fe6795eb19454e7a1ca5476f6888fda347f4741430a5f9122646"
+    },
+    {
+      "path": "results/excitability_participants.csv",
+      "sha256": "da6c07e066f577b10214c6e3c5c1ca748057fd3589b454702a9cfc7f21101fdb"
+    },
+    {
+      "path": "results/leave_one_out_effects.csv",
+      "sha256": "ba76713686092ea5c3409dc6a98d84d828044c82d35badb7d414519cd300bf87"
+    },
+    {
+      "path": "results/mouse_transmission.csv",
+      "sha256": "a173c76ac3886cf883472b47b9cc0bb0b2855a7902bbb54b3993265f3e45a2af"
+    },
+    {
+      "path": "results/rat_acute_force.csv",
+      "sha256": "76cbaa5b3ac118525ae7a246c3069a92986ed8b4b06ab20511cf8cf4573f463f"
+    },
+    {
+      "path": "results/rat_grip.csv",
+      "sha256": "4abbae27550354c2f8ee012f2a375cc2be5baaeecfcb5a0547d4afe74d2c4f76"
+    },
+    {
+      "path": "results/run_log.txt",
+      "sha256": "45f1533fcfc0b46d92effb4a62897e7c925da07259624bd09e637cffc6154aad"
+    },
+    {
+      "path": "results/run_manifest.json",
+      "sha256": "adb0b534430d4e609757d3e406e30dec72d6e4b0c8acace36a3eae4a8003f9b7"
+    },
+    {
+      "path": "results/statistical_results.csv",
+      "sha256": "aff6b64887c2c86f3e098db0f8771f792e6388960195443d5da56ba523e3aba1"
+    },
+    {
+      "path": "results/test_results.txt",
+      "sha256": "9a0b20818bd34ad602b9df27bf38dc4637fc5ff6b306225d0842f0e379de9422"
+    },
+    {
+      "path": "results/transmission.pdf",
+      "sha256": "7d10a589977e05fd3f12bfffa709f5dcd8cb885c2a5195ea79f0d7a571664401"
+    },
+    {
+      "path": "results/transmission.png",
+      "sha256": "4dc54b83a0a4fc2105b055f094830dc194b9eb36a6bd94da975431005cf3272e"
+    },
+    {
+      "path": "results/transmission_candidates.csv",
+      "sha256": "bcae2d87bfd5f8807a8af3023f823638f89e707b42345356c44d53a892ed434a"
+    },
+    {
+      "path": "results/transmission_observations.csv",
+      "sha256": "4aace57ebf478c3043f34ce1a9db717b4499f5abb34b9f1eb9209c291d2cb0a7"
+    },
+    {
+      "path": "results/transmission_participants.csv",
+      "sha256": "6a56f0769bc0f050898e759bb8396f0c429c6c76b8af5d2a55eba9eca7a3df5f"
+    },
+    {
+      "path": "results/verification.json",
+      "sha256": "cf37106f67fb6dc80afe42d4082244f2b69c1ce7fd49ca24e8a9c8e033035036"
+    },
+    {
+      "path": "stats_core.py",
+      "sha256": "aa7504140bc4c258fdd5d1a74cea0442801d25217c31df18d47bee1932fb81db"
+    },
+    {
+      "path": "test_analysis.py",
+      "sha256": "08e1f97c6e5ae84d04dd31b804a925b70567927fb8a2658410e20a082959a3dc"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "5fae62768185e27a9b871f4e77003d541b0289fd5b70018cd7aac03bd4410c1c"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "transmission_primary_spearman_rho",
+      "value": -0.248484848485,
+      "tolerance": 1e-10,
+      "output_file": "results/statistical_results.csv"
+    },
+    {
+      "metric": "excitability_primary_holm_p",
+      "value": 0.0795803851616,
+      "tolerance": 1e-10,
+      "output_file": "results/statistical_results.csv"
+    },
+    {
+      "metric": "excitability_candidate_count",
+      "value": 3,
+      "tolerance": 0,
+      "output_file": "results/conclusions.json"
+    },
+    {
+      "metric": "rat_acute_force_change_difference_g_s",
+      "value": 131.756666667,
+      "tolerance": 1e-07,
+      "output_file": "results/statistical_results.csv"
+    }
+  ]
+}

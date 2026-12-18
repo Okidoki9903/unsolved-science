@@ -1,0 +1,139 @@
+HLTH-20457: neural subgroup route closed / inconclusive
+Recorded: 2 December 2026 (Australia/Brisbane)
+
+Decision
+
+Stop further exploratory mining of the two public workbooks below for the
+objective of identifying a causal, treatment-responsive human subgroup.
+The completed analysis produced candidate flags but did not establish that
+their measured defect causes weakness or that correcting it restores human
+strength. This closure applies to this data route and objective. HLTH-20457
+and the broader neural-mechanism hypothesis remain open; the earlier
+three-gene biomarker audit is a separate investigation.
+
+Datasets actually reanalyzed
+
+1. Human nerve-muscle junction transmission: JCI190646
+
+   Study: "Neuromuscular junction failure in sarcopenia is linked to NaV1.4
+   loss and reversed by ClC-1 inhibition"
+   DOI: 10.1172/JCI190646
+   Article: https://jci.org/articles/view/190646
+   Public workbook: JCI190646.sdval.xlsx; local copy data/jci_data.xlsx.
+   Human sheets: Table 1; Figure 1 b/c/e/f; "figure 1 d " (source spelling).
+
+   Participants: 10 older adults (nine source-labelled weak, one not weak)
+   and eight younger/middle-aged controls. Measurements include single-fibre
+   EMG jitter/blocking, strength, MRI quadriceps volume and physical function.
+
+   Test: association between blocking and strength per muscle volume within
+   older adults, with named sensitivity and mobility analyses. The older-only
+   correlation was -0.248 (95% bootstrap interval -0.810 to 0.547;
+   Holm p=0.490). The all-age correlation was stronger (-0.687), but that
+   comparison does not establish what explains weakness among older people.
+   Eight of nine weak older observations also showed blocking; this is a
+   co-occurrence flag without validated diagnostic or treatment-predictive
+   meaning. One figure observation could not be confidently linked to its
+   clinical-table ID and retains JCI_Figure1_row11_unlinked.
+
+   Limitation for this objective: only 10 older observations, restricted
+   strength variation, an unresolved clinical link and no human intervention
+   outcomes. These data cannot establish a treatment-responsive subtype.
+
+2. Human motor-neuron excitability: PICs-sarcopenia
+
+   Study: "Intrinsic Motoneuron Excitability Differentiates Sarcopenic,
+   Nonsarcopenic and Athletic Ageing Phenotypes"
+   DOI: 10.1002/jcsm.70126
+   Article: https://pmc.ncbi.nlm.nih.gov/articles/PMC12647921/
+   Repository: https://github.com/orssatto/PICs-sarcopenia
+   Pinned commit: 0b327e6689ed971478e4a0223e52259345e09987
+   Public workbook: dataset_github.xlsx; local copy data/pics_data.xlsx.
+   Original R scripts are also retained in data/pics_*.R.
+
+   Participants: 56 people: 12 with source-defined sarcopenia, 23 ordinary
+   controls and 21 athletes. The 14,326 motor-unit rows are repeated
+   measurements, not independent people. Measurements include delta-F at
+   20%, 40% and 60% maximal contraction, dorsiflexion torque, bioimpedance
+   leg muscle mass and clinical function. Athletes were excluded from the
+   primary reference and strength models.
+
+   Test: flag cases below age/sex-adjusted control prediction limits at both
+   20% and 40%; then assess whether delta-F adds to strength prediction beyond
+   age, sex and leg mass. Of nine classifiable cases, W11, W31 and W33 were
+   flagged. M27, M28 and W35 were indeterminate because of measurement or
+   reference-age limitations. The primary strength model used 32 people:
+   coefficient +0.239 log-torque units/Hz, nominal 95% CI 0.012 to 0.466,
+   Holm p=0.0796. Held-out error improved modestly, but the prespecified joint
+   criterion was not met. Within the 11 eligible sarcopenia cases alone,
+   the association was uncertain (p=0.771) and held-out prediction worsened.
+
+   Limitation for this objective: small selected sample, proxy physiology,
+   reference-model uncertainty, no independent validation cohort and no
+   intervention outcomes. Stable reference-bootstrap flags do not identify
+   causal deficits or treatment responders. Duplicate-key sensitivities
+   and alternative intensities were already examined; see assessment.txt.
+
+3. Animal intervention experiments from the SAME JCI workbook as item 1
+
+   Figure 5 e: acute NMD1226, nine old treated rats versus three old vehicle
+   rats; three adult treated rats retained as descriptive context. Difference
+   in baseline-to-post stimulated force AUC changes: +131.76 g*s
+   (95% CI 68.30 to 195.22; Holm p=0.00216).
+   Figure 5 f: grip, five treated versus four vehicle old rats. The
+   baseline-adjusted mean of days 4 and 7 was inconclusive: +0.203 g/g
+   bodyweight (95% CI -0.012 to 0.417; Holm p=0.0603).
+   Suppl Fig 7 a/b/c: 22 old mice randomized to NMD653 or vehicle, 11 each.
+   The adjusted 50 Hz transmission-response effect was +12.78 percentage
+   points (95% CI 4.61 to 20.95; exploratory p=0.00399). Supporting jitter
+   and blocking tests retaining all deposited animals were inconclusive.
+
+   These analyses support an already-published animal intervention signal.
+   Rat random allocation was not established by the available methods.
+   There are no verified IDs linking baseline rat junction severity to
+   strength response across experiments. The human PIC candidates come
+   from a different study and measure a different mechanism. Neither
+   animal experiment establishes their treatment response or a human cure.
+
+Supporting studies reviewed, NOT quantitatively reanalyzed here
+
+- Sarto et al., "Neuromuscular impairment at different stages of human
+  sarcopenia", DOI 10.1002/jcsm.13531; 88 older and 42 younger adults.
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC11446718/
+  Local article: data/sarto_counterevidence.xml. Many abnormalities separated
+  age groups but not older sarcopenia groups. Different electrophysiological
+  measurements make this contextual counterevidence, not exact replication.
+- Kerr et al., "5-HT2C agonism as a neurotherapeutic for sarcopenia:
+  preclinical proof of concept", DOI 10.1007/s11357-025-01519-7.
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC12181463/
+  Local article: data/excitability_intervention.html. Published mouse
+  intervention evidence supports excitability as a candidate mechanism.
+  Its optional DOCX supplement was unavailable; no new numerical replication
+  or exhaustive assessment of its underlying data is claimed.
+
+Reason to stop and conditions for reopening
+
+Further threshold changes or favorable subgroup searches in the same small
+human samples would not supply independent validation or treatment outcomes.
+The intended causal/clinical conclusion remains unsupported. "Closed /
+inconclusive" records this project's stopping decision, not proof that the
+neural mechanisms have no effect or that every possible use of the datasets
+has been exhausted.
+
+Reopen for an independent human cohort with repeated physiology, strength
+and muscle-specific measurements, or a randomized intervention linking
+correction of the measured impairment to strength and testing whether the
+fixed subgroup rule predicts benefit. A verified source correction can
+justify a targeted correction of this record, but cannot supply missing
+human intervention evidence.
+
+Audit trail
+
+assessment.txt contains the full methods, sensitivities and source caveats.
+data_manifest.json records exact download URLs and source SHA-256 hashes.
+protocol.json and protocol.sha256 preserve the frozen analysis choices.
+results/statistical_results.csv, candidate CSVs, data_audit.json and figures
+preserve the findings, including inconclusive comparisons and missingness.
+results/verification.json records 14 passing tests and an exact rerun of
+16 CSVs and nine bootstrap arrays. README.txt gives reproduction commands.
+This closure note changes no data, code, protocol or statistical results.

@@ -1,0 +1,262 @@
+HLTH-20457: neural impairment subgroup investigation
+Assessment date: 2 December 2026 (Australia/Brisbane)
+
+Status: this public-data route is closed / inconclusive for identifying a
+causal, treatment-responsive human subgroup. See closure.txt for the exact
+datasets, analyses completed, stopping rationale and reopening conditions.
+The broader HLTH-20457 question remains open.
+
+We identified three anonymous participants with sarcopenia and consistently
+low estimates of motor-neuron excitability: W11, W31 and W33. These are
+exploratory candidates for follow-up, not established causal subtypes or
+known treatment responders. Our human analyses did not meet the frozen
+criterion for additional explanatory value beyond age, sex and muscle mass.
+The strongest intervention result is an acute increase in stimulated force
+in old rats after a treatment targeting neuromuscular transmission. It does
+not demonstrate correction of the defect measured in these three people.
+
+This is a completed reanalysis of existing public data, not a new experiment
+in people or animals. Neither human dataset includes treatment outcomes.
+The earlier three-gene biomarker audit is a separate investigation.
+
+What we measured
+
+The two mechanisms remain separate throughout the analysis:
+
+1. Transmission: a motor-nerve signal sometimes fails to activate a muscle
+   fibre at the nerve-muscle junction. We analyzed single-fibre EMG blocking,
+   jitter and muscle strength relative to MRI muscle volume in the JCI study
+   [1]. An observed failure is not itself proof that it causes weakness.
+2. Excitability: motor neurons may provide less amplification of incoming
+   signals. The public PIC study [2,3] estimates persistent inward currents
+   using delta-F (Hz) derived from motor-unit firing during contractions.
+   Delta-F is a physiological proxy, not a direct measurement of ionic
+   current. Task intensity, recruitment and inhibitory inputs can affect it.
+
+The protocol was frozen before calculating our effects and candidate flags.
+It was informed by the published findings, schemas and example observations;
+this is not blinded discovery or an externally preregistered study. The
+protocol hash is 088240c6c36ac1af9f5d28eb7c8270a3f6fe49fc54f493b217df428c9666ecec.
+
+The human candidates
+
+For excitability, the reference was ordinary older controls, excluding
+athletes. At each of 20% and 40% maximum contraction, we fitted delta-F to
+age and sex and calculated a one-sided 95% lower individual prediction
+limit. A candidate must have the source sarcopenia label, be below BOTH
+limits, have at least two eligible contractions per intensity, and fall
+inside the same-sex control age range at both intensities.
+
+We averaged motor-unit observations within contractions, then weighted
+contractions equally. The 14,326 workbook rows represent 56 people, not
+14,326 independent participants. Of 12 source sarcopenia cases, nine were
+classifiable and three met the rule:
+
+ID    Age  Sex     Delta-F20 / limit   Delta-F40 / limit   Flag stability
+W11    79  Female     0.431 / 2.289       1.755 / 2.758       100.00%
+W31    79  Female     1.895 / 2.289       1.855 / 2.758        98.60%
+W33    84  Female     1.730 / 2.094       1.518 / 2.541        93.64%
+
+Stability is the fraction of 10,000 sex-stratified resamples of the controls
+in which the same person remains below both reference limits. The two
+intensities use the same resampled people. These percentages quantify
+reference uncertainty conditional on the measured case values and model;
+they are not probabilities of disease, causation or treatment benefit.
+Repeated intensities are correlated observations, not independent cohorts.
+The candidate rule has no externally validated sensitivity or specificity.
+
+M27 is indeterminate because it lacks two eligible 20% contractions and is
+outside the male reference age range at 40%. M28 and W35 fall outside the
+reference age ranges. They are not negative cases. The other six cases
+were not flagged. The three flags all happen to be in women; this small,
+selected sample cannot establish a sex-specific mechanism or prevalence.
+
+For transmission, eight of nine source-labelled weak older observations
+also had some observed blocking. Seven link to clinical IDs: OA Subject 1,
+2, 4, 5, 6, 7 and 8. The eighth is JCI_Figure1_row11_unlinked. Its clinical
+identity fails our locked four-decimal matching rule, so we retain the
+published measurement without assigning an uncertain participant identity.
+The remaining weak participant, OA Subject 9, had no observed blocking;
+this does not exclude an intermittently missed impairment. OA Subject 3,
+the one older participant labelled not weak, did show blocking. Thus the
+co-occurrence flag does not establish a specific weakness-producing subtype.
+
+Does the neural measurement explain strength?
+
+Transmission: among all 10 older observations, the Spearman correlation of
+blocking with strength per MRI muscle volume was -0.248 (95% participant
+bootstrap interval -0.810 to 0.547; permutation p=0.490; Holm p=0.490).
+Within the nine weak observations it was -0.200 (p=0.615). The all-age
+correlation was stronger, -0.687 (p=0.00214), but that comparison includes
+eight younger/middle-aged controls. It cannot establish a relationship
+between blocking and weakness within older adults. Linked SPPB, stair-power
+and four-square associations also remained uncertain. Small sample size
+and restricted strength variation limit what these inconclusive results
+can exclude.
+
+Excitability: the primary analysis included 32 ordinary controls and cases
+with complete data. We fitted log dorsiflexion torque to age, sex, log
+bilateral leg muscle mass and delta-F at 20%. The delta-F coefficient was
++0.239 log-torque units/Hz (nominal 95% CI 0.012 to 0.466; raw p=0.0398).
+After Holm correction for the two primary human tests, p=0.0796. Adding
+delta-F reduced leave-one-person-out log-torque RMSE from 0.4765 to 0.4513,
+approximately 5.3%. The frozen criterion required both a positive coefficient
+surviving correction and improved held-out error. It was NOT met. The
+nominal interval is not adjusted for the two-test family.
+
+The direction is suggestive, but it does not establish that the three
+flagged cases are weak because of low excitability. Within the 11 eligible
+cases alone, the coefficient was +0.091 (95% CI -0.639 to 0.820; p=0.771),
+and adding delta-F worsened held-out prediction. The combined cohort result
+can reflect differences between selected groups and residual confounding.
+Bioimpedance leg mass is an imperfect adjustment for the size and quality
+of the particular muscle generating dorsiflexion torque.
+
+The named sensitivities did not replace the primary result:
+- At 40%, n=34, coefficient +0.208, p=0.0600; at 60%, n=30, +0.099, p=0.120.
+- Adjusting additionally for recruitment threshold gave +0.274, p=0.0162.
+- Restricting to the primary same-sex control age range gave n=30,
+  coefficient +0.240, p=0.0497. These are exploratory, unadjusted p values.
+- Retaining ambiguous duplicate rows left the 20% result and candidate
+  flags unchanged; the duplicates occur only at 60% in participant W19.
+- Sit-to-stand power was associated with delta-F (p=0.00331), but screening
+  included sit-to-stand difficulty. This is not independent validation.
+  The four-square time association was uncertain (p=0.405).
+- Removing any one participant kept the primary coefficient positive,
+  ranging from 0.180 to 0.311. This is influence analysis, not replication.
+
+Does correcting transmission improve strength in animals?
+
+We reanalyzed the deposited JCI measurements [1], keeping experiments,
+species and compounds separate. Confidence intervals below are nominal
+95% intervals; the two primary strength tests use Holm-adjusted p values.
+
+- Acute stimulated force, old rats: NMD1226 n=9 versus vehicle n=3. The
+  between-group difference in after-minus-before force AUC was +131.76 g*s
+  (CI 68.30 to 195.22; Holm p=0.00216). Mean percentage changes were +14.37%
+  on drug and -3.64% on vehicle: a difference of +18.00 percentage points
+  (CI 8.22 to 27.79; exploratory p=0.00272). This is not a claim of 18%
+  higher final strength or restored youthful strength. Every leave-one-rat-
+  out effect remained positive. Allocation was not established as randomized
+  in the available rat methods, and there were only three vehicle animals.
+- Voluntary grip, old rats: drug n=5 versus vehicle n=4. The baseline-adjusted
+  effect on the preselected average of days 4 and 7 was +0.203 g/g bodyweight
+  (CI -0.012 to 0.417; Holm p=0.0603). This result is inconclusive. Day 4
+  alone was favorable; day 7 was not. We did not select the favorable day.
+  The day-8 washout comparison also had an interval spanning zero, so our
+  model does not establish reversal after withdrawal. Assessors were blinded.
+- Transmission, old mice: randomized NMD653 n=11 versus vehicle n=11. The
+  baseline-adjusted effect on the signed 50 Hz CMAP response metric was
+  +12.78 percentage points (CI 4.61 to 20.95; exploratory p=0.00399),
+  consistent with less transmission decrement. A sex-adjusted sensitivity
+  retained the direction. Supporting jitter and blocking comparisons using
+  every deposited animal were uncertain (p=0.231 and 0.275).
+
+These observations support a pharmacologically modifiable contribution to
+force in aged animals. They do not prove that correcting the measured
+transmission defect mediates the strength effect, or identify human
+responders. There are no verified IDs linking rat baseline junction
+severity to strength response across the different experiments.
+
+Evidence bearing on the excitability branch
+
+Kerr and colleagues [4] reported that lorcaserin, a 5-HT2C agonist, enhanced
+excitability measures and strength in aged mice; reported gains included
+approximately 12% in grip and 17% in weighted-cart pull. Their randomized
+treatment-order crossover included an antagonist, which produced effects
+in the opposite direction. This provides preclinical plausibility for the
+excitability branch, separately from the chloride-channel transmission work.
+It is published evidence, not a numerical replication by this analysis.
+
+The paper reports inconsistent strength measurements in an earlier
+experiment, subsequent redesigned experiments, outlier exclusions and a
+less robust crossover response. The antagonist affects several receptors,
+which limits target specificity. The paper also discusses lorcaserin's
+2020 withdrawal following a cancer signal. This is evidence about a
+mechanism, not a recommendation to use the drug. The article was retrieved;
+its optional supplement could not be downloaded, so supplement-level
+verification remains incomplete.
+
+Counterevidence matters. Sarto and colleagues [5] studied 88 older and 42
+younger adults. Many motor-unit and junction abnormalities distinguished
+age groups but did not distinguish older adults with and without sarcopenia.
+Their near-fibre jitter measure differs from stimulated single-fibre EMG
+blocking; this is contextual counterevidence, not an exact negative
+replication. Together with our older-only result, it cautions against
+equating an age-related neural abnormality with a weakness-specific cause.
+
+Source discrepancies and analysis limits
+
+- OA Subject 10's reconstructed strength/volume is 0.374450270281, rounding
+  to 0.3745; the otherwise plausible figure record is 0.3744. We did not
+  relax matching after seeing this. All 10 paired older figure measurements
+  enter the primary correlation; clinical mobility tests use nine links.
+- An extra figure strength/volume value of 0.4503 lacks electrophysiology;
+  it is not counted as another participant. Deposited older ages span
+  82-96, while the prose says 83-96. Deposited values are retained.
+- Zero stair power means unable to perform in the source, not missing data.
+  Human synapse denominators were unavailable; percentages were not
+  reverse-engineered into invented counts.
+- The PIC workbook has 36 ambiguous motor-unit keys covering 72 rows, all
+  in W19 at 60%. We excluded all rows of these keys in the primary pipeline
+  and retained them as deposited in a named sensitivity.
+- The grip workbook labels 120 mg/kg BID; article and supplemental methods
+  describe 60 mg/kg per dose twice daily. We preserve this discrepancy.
+- The JCI supplement explicitly reports removing one drug-group jitter
+  outlier using ROUT at Q=10%. Our locked reanalysis retains all 11 treated
+  mice. Its jitter test is therefore not an exact replication of the
+  published exclusion-based analysis. The exclusion was disclosed.
+- Small selected cohorts, cross-sectional human data, proxy measurements,
+  classical reference-model assumptions and multiple exploratory checks
+  limit generalization. Bootstrap stability and internal held-out prediction
+  do not substitute for a new cohort or randomized human intervention.
+
+What would establish the proposed subgroup?
+
+The next empirical test would use the fixed measurement and classification
+rules in an independent older cohort, repeat the physiology on another day,
+and measure strength with muscle-specific quantity and quality. A subsequent
+randomized intervention would need to improve the targeted physiology and
+strength, with a predeclared treatment-by-subgroup comparison against
+unflagged people. Improvement confined to selected low-baseline participants
+without a control comparison could be regression to the mean. No such human
+evidence was generated here. We also have no data connecting these neural
+flags to the three genes in the earlier audit.
+
+The concrete deliverable is a reproducible identification rule and anonymous
+candidate list, an honest negative/inconclusive human validation result,
+and a separately quantified animal intervention signal. HLTH-20457 remains
+open as a biological and clinical question.
+
+Artifacts and verification
+
+results/excitability_candidates.csv: all 12 cases, including indeterminate
+cases, thresholds, contraction counts and reference uncertainty.
+results/transmission_candidates.csv: all 10 older observations and links.
+results/statistical_results.csv: every specified comparison.
+results/data_audit.json: exclusions, discrepancies and source limitations.
+results/*.png and *.pdf: three standalone figures.
+results/verification.json: exact same-environment numerical rerun check.
+Fourteen tests passed; 16 CSV files and nine saved bootstrap arrays matched
+exactly on rerun. Raw input hashes, protocol hash, code hashes and package
+versions are recorded. README.txt gives reproduction commands and table keys.
+
+Sources
+
+[1] JCI190646, human transmission and animal intervention source.
+    https://jci.org/articles/view/190646
+    https://doi.org/10.1172/JCI190646
+    Source workbook and supplement URLs are recorded in data_manifest.json.
+[2] Human PIC/sarcopenia study.
+    https://pmc.ncbi.nlm.nih.gov/articles/PMC12647921/
+    https://doi.org/10.1002/jcsm.70126
+[3] Deposited PIC measurements and original analysis scripts, pinned commit
+    0b327e6689ed971478e4a0223e52259345e09987.
+    https://github.com/orssatto/PICs-sarcopenia/tree/0b327e6689ed971478e4a0223e52259345e09987
+[4] Kerr et al., 5-HT2C agonism as a neurotherapeutic for sarcopenia:
+    preclinical proof of concept (2025).
+    https://pmc.ncbi.nlm.nih.gov/articles/PMC12181463/
+    https://doi.org/10.1007/s11357-025-01519-7
+[5] Sarto et al., neuromuscular changes across stages of sarcopenia (2024).
+    https://pmc.ncbi.nlm.nih.gov/articles/PMC11446718/
+    https://doi.org/10.1002/jcsm.13531
