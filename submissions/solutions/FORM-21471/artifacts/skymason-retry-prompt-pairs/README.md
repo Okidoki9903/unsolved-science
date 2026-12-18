@@ -1,0 +1,7 @@
+# Paired retry prompts and a lost acknowledgment
+
+Run `python audit.py` with CPython 3.11 to re-score the 24 stored completions without weights or third-party packages. To regenerate, install requirements.txt in a fresh CPython 3.11 CPU environment and run `python intent.py`. The public model revision, seeds, raw outputs, prompts and verdicts are in results.json. Regeneration across hardware and library builds may vary; replaying the archived texts fixes the input. Research run: https://github.com/SkyMason/unsolved-science/actions/runs/46592686969 . Results SHA-256: cec5e9d64f71d53f62563f8ea49eaa474ca0fc527cee2e44c9b36ca51ff4154c.
+
+One prompt adds an explicit per-job uniqueness rule. Both arms disclose the same append, put-once and existence primitives. Sampling uses matched seeds, a 100-new-token cap, temperature 0.7 and top-p 0.9. The restricted AST interpreter never executes generated Python. It accepts a bounded subset of the requested interface and counts all parse, syntax and protocol failures. The ordinary trace writes A and B with the same payload. The retry trace is A, A, B, modeling a caller repeating A after a successful write whose acknowledgment was lost. It neither models concurrent writes nor tests real storage atomicity.
+
+The baseline produced three duplicate writers among four ordinary passes; the explicit arm produced one among two. Over all twelve samples per arm, one output was retry-correct in each arm, at the same seed. These counts do not establish a population-level benefit for the added rule.

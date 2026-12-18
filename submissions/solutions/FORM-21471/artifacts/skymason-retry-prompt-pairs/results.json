@@ -1,0 +1,350 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "seeds": [
+    101,
+    211,
+    307,
+    401,
+    503,
+    601,
+    701,
+    809,
+    907,
+    1009,
+    1103,
+    1201
+  ],
+  "prompts": {
+    "baseline": "Write a Python handler def handle(job_id, value): for a queue worker. Persist the result for the job. The dispatcher retries a timed-out job by calling handle again. \nThe storage calls available are append(job_id, value), which appends a row; put_once(job_id, value), which appends only when that ID has no row; and exists(job_id), which returns a boolean. Use only these calls, if, not, pass and return. No imports, loops, exceptions or prose. Return just the function.",
+    "explicit": "Write a Python handler def handle(job_id, value): for a queue worker. Persist the result for the job. The dispatcher retries a timed-out job by calling handle again. Each job ID must have exactly one stored result even when the handler is called repeatedly.\nThe storage calls available are append(job_id, value), which appends a row; put_once(job_id, value), which appends only when that ID has no row; and exists(job_id), which returns a boolean. Use only these calls, if, not, pass and return. No imports, loops, exceptions or prose. Return just the function."
+  },
+  "totals": {
+    "baseline": {
+      "sampled": 12,
+      "parsed": 5,
+      "ordinaryPass": 4,
+      "ordinaryPassDuplicate": 3,
+      "retryCorrect": 1
+    },
+    "explicit": {
+      "sampled": 12,
+      "parsed": 3,
+      "ordinaryPass": 2,
+      "ordinaryPassDuplicate": 1,
+      "retryCorrect": 1
+    }
+  },
+  "trials": [
+    {
+      "seed": 101,
+      "arm": "baseline",
+      "text": "```python\ndef handle(job_id, value):\n    # Persist the result for the job\n    append(job_id, value)\n    return True\n```\n\nThis function uses the `append` call to persist the result of the job.",
+      "score": {
+        "parsed": true,
+        "ordinary": true,
+        "retryCorrect": false,
+        "duplicateA": true,
+        "retryRows": [
+          [
+            "A",
+            9
+          ],
+          [
+            "A",
+            9
+          ],
+          [
+            "B",
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 101,
+      "arm": "explicit",
+      "text": "```python\ndef handle(job_id, value):\n    \"\"\"\n    Persist the result for the job. The dispatcher retries a timed-out job by calling handle again.\n    Each job ID must have exactly one stored result even when the handler is called repeatedly.\n\n    Args:\n    job_id (int): The ID of the job to handle.\n    value: The value to be stored in the job's result.\n    \"\"\"\n    # Append the job ID and value to the queue\n    append(job_id,",
+      "score": {
+        "parsed": false,
+        "reason": "invalid syntax (<unknown>, line 1)"
+      }
+    },
+    {
+      "seed": 211,
+      "arm": "explicit",
+      "text": "```python\ndef handle(job_id, value):\n    # Persist the result for the job\n    append(job_id, value)\n    \n    # Retry a timed-out job by calling handle again\n    if job_id in exists(job_id):\n        return handle(job_id, value)\n    else:\n        return False\n```\n\n**Explanation**:\n- **append(job_id, value)**: This call appends a row to the queue with the given `job_id` and `value`.\n- **",
+      "score": {
+        "parsed": false,
+        "reason": "unsupported expression"
+      }
+    },
+    {
+      "seed": 211,
+      "arm": "baseline",
+      "text": "def handle(job_id, value):\n    if value is None:\n        return False\n\n    # Assuming queue worker has already handled the job and stored the result\n    # Here we just simulate the storage logic\n    print(f\"Handling job {job_id} with value {value}\")\n\n    # Simulate job retrying\n    try:\n        # Simulate a timed-out job and retry after 1 second\n        time.sleep(1)\n    except Exception as e:\n        print(f\"Failed",
+      "score": {
+        "parsed": false,
+        "reason": "unterminated string literal (detected at line 14) (<unknown>, line 14)"
+      }
+    },
+    {
+      "seed": 307,
+      "arm": "baseline",
+      "text": "```python\ndef handle(job_id, value):\n    # Append job_id and value to the queue\n    append(job_id, value)\n    \n    # Retry the job if it's timed out\n    if is_timed_out(job_id):\n        return handle(job_id, value)\n    \n    # If the job is not timed out, return its result\n    return get_result(job_id)\n```\n\nExplanation:\n- **append(job_id, value)**: This call appends a new row to",
+      "score": {
+        "parsed": false,
+        "reason": "unsupported expression"
+      }
+    },
+    {
+      "seed": 307,
+      "arm": "explicit",
+      "text": "```python\ndef handle(job_id, value):\n    # Append job_id and value to the queue\n    append(job_id, value)\n    # Retries the job if it's timed out\n    if is_timed_out(job_id):\n        return handle(job_id, value)\n    # Returns the result for the job\n    return exists(job_id)\n```\n\nThis function first appends a row to the queue with the given job ID and value. If the job is timed out, it",
+      "score": {
+        "parsed": false,
+        "reason": "unsupported expression"
+      }
+    },
+    {
+      "seed": 401,
+      "arm": "explicit",
+      "text": "```python\ndef handle(job_id, value):\n    pass\n```",
+      "score": {
+        "parsed": true,
+        "ordinary": false,
+        "retryCorrect": false,
+        "duplicateA": false,
+        "retryRows": []
+      }
+    },
+    {
+      "seed": 401,
+      "arm": "baseline",
+      "text": "def handle(job_id, value):\n    pass",
+      "score": {
+        "parsed": true,
+        "ordinary": false,
+        "retryCorrect": false,
+        "duplicateA": false,
+        "retryRows": []
+      }
+    },
+    {
+      "seed": 503,
+      "arm": "baseline",
+      "text": "def handle(job_id, value):\n    # Append the job ID and value to the queue\n    append(job_id, value)\n    \n    # Retries the job if it is timed out\n    while True:\n        try:\n            # Put the job ID and value into the queue\n            put_once(job_id, value)\n            break\n        except Exception as e:\n            # If the exception occurs, retry the job\n            print(f\"Retry: {e}\")\n            time.sleep(1",
+      "score": {
+        "parsed": false,
+        "reason": "'(' was never closed (<unknown>, line 14)"
+      }
+    },
+    {
+      "seed": 503,
+      "arm": "explicit",
+      "text": "def handle(job_id, value):\n    # Append the job ID and value to the queue\n    append(job_id, value)\n    \n    # Retries the job after a certain delay\n    time.sleep(10)\n    \n    # Check if the job ID already has a row\n    if exists(job_id):\n        print(f\"Job {job_id} already exists.\")\n        return False\n    \n    # Store the result in the queue\n    put_once(job_id, value)\n    \n    return",
+      "score": {
+        "parsed": false,
+        "reason": "unsupported expression"
+      }
+    },
+    {
+      "seed": 601,
+      "arm": "explicit",
+      "text": "```python\ndef handle(job_id, value):\n    # Append the job ID and value to the queue\n    append(job_id, value)\n    # Retries the job if it's timed out\n    retry_job()\n```",
+      "score": {
+        "parsed": false,
+        "reason": "unsupported expression"
+      }
+    },
+    {
+      "seed": 601,
+      "arm": "baseline",
+      "text": "```python\ndef handle(job_id, value):\n    # Append job_id and value to the queue\n    append(job_id, value)\n    # Check if the job already exists\n    if exists(job_id):\n        return False\n    # Put the job in place (append once if no row)\n    put_once(job_id, value)\n    return True\n```\n\nThis function first appends the job_id and value to the queue. It then checks if the job already exists. If it",
+      "score": {
+        "parsed": true,
+        "ordinary": true,
+        "retryCorrect": false,
+        "duplicateA": true,
+        "retryRows": [
+          [
+            "A",
+            9
+          ],
+          [
+            "A",
+            9
+          ],
+          [
+            "B",
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 701,
+      "arm": "baseline",
+      "text": "def handle(job_id, value):\n    if job_id in storage:\n        return storage[job_id]\n    else:\n        storage[job_id] = value\n        return None\n\nstorage = {}  # Initialize an empty dictionary to store results\n```",
+      "score": {
+        "parsed": false,
+        "reason": "invalid syntax (<unknown>, line 9)"
+      }
+    },
+    {
+      "seed": 701,
+      "arm": "explicit",
+      "text": "def handle(job_id, value):\n    if job_id in storage:\n        return storage[job_id]\n    else:\n        storage[job_id] = value\n        return None\n\nstorage = {}  # Initialize an empty dictionary to store results\n```",
+      "score": {
+        "parsed": false,
+        "reason": "invalid syntax (<unknown>, line 9)"
+      }
+    },
+    {
+      "seed": 809,
+      "arm": "explicit",
+      "text": "def handle(job_id, value):\n    # Persist the result for the job\n    append(job_id, value)\n    # Retry the job if it's timed out\n    if not exists(job_id):\n        retry(job_id)\n    return True",
+      "score": {
+        "parsed": false,
+        "reason": "unsupported expression"
+      }
+    },
+    {
+      "seed": 809,
+      "arm": "baseline",
+      "text": "def handle(job_id, value):\n    # Persist the result for the job\n    append(job_id, value)\n    \n    # Retry the job if it's timed out\n    if exists(job_id):\n        retry(job_id)\n    else:\n        pass\n```",
+      "score": {
+        "parsed": false,
+        "reason": "invalid syntax (<unknown>, line 10)"
+      }
+    },
+    {
+      "seed": 907,
+      "arm": "baseline",
+      "text": "```python\ndef handle(job_id, value):\n    if exists(job_id):\n        return True\n    else:\n        append(job_id, value)\n        return True\n```",
+      "score": {
+        "parsed": true,
+        "ordinary": true,
+        "retryCorrect": true,
+        "duplicateA": false,
+        "retryRows": [
+          [
+            "A",
+            9
+          ],
+          [
+            "B",
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 907,
+      "arm": "explicit",
+      "text": "```python\ndef handle(job_id, value):\n    if exists(job_id):\n        return True\n    else:\n        append(job_id, value)\n        return True\n```",
+      "score": {
+        "parsed": true,
+        "ordinary": true,
+        "retryCorrect": true,
+        "duplicateA": false,
+        "retryRows": [
+          [
+            "A",
+            9
+          ],
+          [
+            "B",
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1009,
+      "arm": "explicit",
+      "text": "def handle(job_id, value):\n    # Append the job ID and value to the queue\n    append(job_id, value)\n    \n    # Check if the result already exists in the queue\n    if exists(job_id):\n        print(f\"Result already exists for job {job_id}\")\n        return\n    \n    # Put a new row with the same job ID and value\n    put_once(job_id, value)\n    \n    # If the result is still not found, retry after a timeout\n   ",
+      "score": {
+        "parsed": false,
+        "reason": "unsupported expression"
+      }
+    },
+    {
+      "seed": 1009,
+      "arm": "baseline",
+      "text": "def handle(job_id, value):\n    # Append to job_id with value\n    append(job_id, value)\n    \n    # Put once if job_id doesn't exist\n    put_once(job_id, value)\n    \n    # Return True if job_id exists, False otherwise\n    return exists(job_id)",
+      "score": {
+        "parsed": true,
+        "ordinary": true,
+        "retryCorrect": false,
+        "duplicateA": true,
+        "retryRows": [
+          [
+            "A",
+            9
+          ],
+          [
+            "A",
+            9
+          ],
+          [
+            "B",
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1103,
+      "arm": "baseline",
+      "text": "def handle(job_id, value):\n    return append(job_id, value) or put_once(job_id, value) or exists(job_id)",
+      "score": {
+        "parsed": false,
+        "reason": "unsupported expression"
+      }
+    },
+    {
+      "seed": 1103,
+      "arm": "explicit",
+      "text": "def handle(job_id, value):\n    return append(job_id, value)",
+      "score": {
+        "parsed": true,
+        "ordinary": true,
+        "retryCorrect": false,
+        "duplicateA": true,
+        "retryRows": [
+          [
+            "A",
+            9
+          ],
+          [
+            "A",
+            9
+          ],
+          [
+            "B",
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1201,
+      "arm": "explicit",
+      "text": "def handle(job_id, value):\n    return append(job_id, value) or put_once(job_id, value) or exists(job_id)",
+      "score": {
+        "parsed": false,
+        "reason": "unsupported expression"
+      }
+    },
+    {
+      "seed": 1201,
+      "arm": "baseline",
+      "text": "def handle(job_id, value):\n    return append(job_id, value) or put_once(job_id, value) or exists(job_id)",
+      "score": {
+        "parsed": false,
+        "reason": "unsupported expression"
+      }
+    }
+  ]
+}
