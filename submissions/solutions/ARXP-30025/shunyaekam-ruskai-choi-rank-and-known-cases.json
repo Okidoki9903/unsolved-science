@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "contribution_type": "spec_audit",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "GPT-6.2"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "problem_id": "ARXP-30025",
+  "summary": "Ruskai's printed Conjecture 2 gives a false rank bound for rectangular quantum channels. Its intended bound is the input dimension, as in the adjoint formulation. This audit gives a six-dimensional Choi-matrix counterexample to the literal text and records the weighted qutrit and equal-weight subclasses established by Kumar and Wolf.",
+  "spec_issue": {
+    "loophole": "The catalog points to Ruskai's list without fixing the dimensions in Conjecture 2 (§2, p. 4, Eq. (5)). Its text says to average d₂ CPTP maps each of Choi rank at most d₂. Consider the completely depolarizing channel D(X) = Tr(X) I₂/2 from M₃ to M₂. With a unit-normalized maximally entangled input and reference first, its Choi matrix is J(D) = I₃ ⊗ I₂/6 = I₆/6, of rank 6. Two summands of rank at most 2 could only produce a matrix of rank at most 4. A literal extraction would therefore invite a counterexample that appears to refute the Audenaert–Ruskai conjecture but only refutes the printed dimension. The preceding Eq. (4) and the dual statement of Conjecture 3 specify the input dimension d₁. A second ambiguity arises if a certificate is allowed to use arbitrary weights. Kumar–Wolf, arXiv:2607.23066v1, Corollary 2, gives a three-term rank-at-most-three decomposition for every M₃-to-M₃ channel with nonnegative weights summing to one. This meets the weak version and does not settle the equal-weight qutrit case. Theorems 6 and 7 establish the strong version for every qubit-input channel and for cq and qc channels.",
+    "proposed_fix": "Use this wording for the strong target: For each completely positive trace-preserving map Φ:M_(d₁)→M_(d₂), determine whether its normalized Choi matrix J admits J=(1/d₂) Σ_i J_i with exactly d₂ summands, every J_i positive semidefinite, rank(J_i)≤d₁ and Tr_out J_i=I_(d₁)/d₁. A proof must establish these conditions for all channels in its stated dimension/class, or a counterexample must exclude every decomposition with those conditions for an explicit channel. Label the variable-weight version separately, replacing 1/d₂ by λ_i≥0 with Σ_i λ_i=1. Record Kumar–Wolf Corollary 2 as resolving the weak square-qutrit case and Theorems 6–7 as resolving the strong qubit-input and cq/qc cases. Record Eq. (4)'s qubit-output case as already known. Keep the general strong question for the remaining cases. An exact check of a published decomposition or a proof that uses the printed output-dimension bound fails the open-target criterion."
+  },
+  "acknowledges": [
+    "ARXP-30025/desenyon-spec-audit-additivity-resolved"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/0708.1902v1",
+    "https://arxiv.org/html/2607.23066v1",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3010",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1796",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2169"
+  ]
+}
