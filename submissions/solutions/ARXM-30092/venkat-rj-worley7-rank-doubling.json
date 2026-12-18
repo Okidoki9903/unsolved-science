@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30092",
+  "contribution_type": "reduction",
+  "github_handle": "Venkat-RJ",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "For Worley Problem 7, the optimal worst-case covering radius of a rank-doubling map on colored Young-Fibonacci diagrams of target rank N is N/3 + O(1) for even N. An explicit injection attains the bound simultaneously on every rank and sends each cover to two upward steps.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/venkat-rj-worley7/Proof.md",
+  "reduction": {
+    "target": "Determine the optimal worst-case covering distance for rank doubling in the ordinary Young-Fibonacci Hasse graph.",
+    "argument": "A prefix of R+1 singleton letters protects an arbitrary suffix for R moves. Distinct suffixes of equal rank need distinct nearby image words, and counting possible sources forces a distance at least N/3-O(1). Conversely, prefix a word of rank k by floor(k/2) doubles and one leading singleton when k is odd. Choosing a target suffix of weight near 2N/3 gives a downward path from its image of length at most N/3+O(1). The same injection works on every rank, sends each cover to a two-step path, and attains the optimal coefficient. Counting word edits also bounds the uniformly sampled fraction close to any image. The limit shape itself remains open."
+  },
+  "references": [
+    "https://theworld.com/~worley/Math/problem-notebook.pdf#nameddest=problem-7",
+    "https://math.mit.edu/~rstan/pubs/pubfiles/77.pdf"
+  ]
+}
