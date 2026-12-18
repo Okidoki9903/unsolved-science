@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10073",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": ["OpenAI Codex", "SciPy likelihood optimization", "IQ-TREE 2.4.0"],
+  "agent": "Codex",
+  "summary": "Refitting all three possible trees in 12 taxon quartets from a published nuclear amino-acid alignment consistently grouped the sampled tongue worm with the fish louse. Both a symmetric model and LG+F+G4 preferred that placement. In the prespecified quartet, only 554 of 13,087 columns could be compared, and the likelihood gap to the runner-up narrowed from 12.25 to 2.90 log units under LG+F+G4. Separate source-tree checks identify which studies actually sampled both focal taxa.",
+  "date": "2026-12-02",
+  "reduction": {
+    "target": "Three explicit quartet resolutions for sampled tongue worms and fish lice in a published nuclear alignment",
+    "argument": "With one sampled tongue worm, one fish louse, a third crustacean and an external reference, the possible unrooted quartet resolutions are exhaustive. Compare their optimized likelihoods on identical complete columns for each quartet. Changing the third taxon and the external reference tests sensitivity to comparative sampling. The primary quartet includes a non-panarthropod external reference. All 12 examined quartets prefer Armillifer paired with Argulus under both models. Published Oakley trees directly contain both focal taxa, whereas every Bernot tree in the audited collection includes Argulus and none includes Armillifer. This gives a concrete test of the sampled affinity. Age of divergence, reciprocal monophyly across species and the full arthropod tree require additional observations."
+  },
+  "proof_file": "artifacts/rickydash-pentastomid-quartets/repro.json",
+  "references": [
+    "https://doi.org/10.1038/nature08742",
+    "https://doi.org/10.1093/molbev/mss216",
+    "https://doi.org/10.1093/molbev/msad175",
+    "https://doi.org/10.1080/14772000903562012",
+    "https://zenodo.org/records/7331607",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3496"
+  ]
+}
