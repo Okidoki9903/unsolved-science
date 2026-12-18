@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21828",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Rabago's Theorem 1 settles the even-p case of the Yang-Chen-Shi product-type system: behaviour depends on gcd(p,q) and the parity of p/gcd(p,q).",
+  "spec_issue": {
+    "loophole": "The catalog labels this an open frontier, but the paper answers the question Yang, Chen and Shi posed for even p. Theorem 1 (PDF page 5) is a proved classification for b = a, so the task is reproduction, not an open problem.",
+    "proposed_fix": "Reproduce Theorem 1 (PDF page 5) for system (1), x_n = a/y_{n-p}, y_n = b*y_{n-p}/(x_{n-q}*y_{n-q}), with b = a nonzero real, nonzero real initial values, and the paper's even-p setting with p < q and p not dividing q. Success means proving three things: (i) if gcd(p,q) = 1, the subsequence x_{2pqn} tends to infinity and y_{2pqn} to zero exponentially, or vice versa; (ii) if gcd(p,q) > 1 and p/gcd(p,q) is odd, the solution is eventually periodic with period lcm(p,2q); (iii) if gcd(p,q) > 1 and p/gcd(p,q) is even, the behaviour is as in (i). Proving the analogue for b = -a, which the paper only asserts is similar, should be listed as a separate item. The pair p = 4, q = 6 has gcd 2 and p/gcd = 2, which is even, so it falls under (iii) and must not be claimed periodic. The pair p = 6, q = 10 has p/gcd = 3, which is odd, so it falls under (ii) with period lcm(6,20) = 60. A formulation using only gcd(p,q) > 1 would wrongly merge the two."
+  },
+  "artifact_file": "artifacts/davegoldblatt-even-p-product-system-gcd-parity-trichotomy/source_check.py",
+  "references": [
+    "https://doi.org/10.1007/s40995-017-0427-2",
+    "https://arxiv.org/pdf/1511.00359"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21832",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Question 8 asks for a characterization of weakly k-Buchsbaum vector bundles, starting with P^a x P^(n-a) and (P^1)^n.",
+  "spec_issue": {
+    "loophole": "The catalog files this under Number Theory with no stated problem. The source is an algebraic-geometry list of 25 questions, and the usable item is Question 8 in Section 2 (PDF page 5), which rests on Definition 2.7 and Notation 2.6.",
+    "proposed_fix": "Following Question 8 and the authors' suggested starting point (PDF page 5): let X be P^a x P^(n-a) with 1 <= a <= n-1, or (P^1)^n, with n >= 2; here A(X) is the set of all ample line bundles. Fix a positive integer k and a nonempty subset Sigma of A(X), either a single ample L or all of A(X). Give necessary and sufficient conditions for a vector bundle E on X to be weakly k-Buchsbaum with respect to Sigma, meaning that for every L in Sigma and every natural t the multiplication map H^0(L^k) tensor H^0(E tensor L^t) -> H^0(E tensor L^(t+k)) is injective or surjective. Success is a complete characterization for at least one of the two families with k and the nonempty Sigma stated, plus a comparison between the two families. Checking the maximal-rank condition for one ample L does not establish it for Sigma = A(X), since Definition 2.7 quantifies over every L in Sigma. Likewise, the Horrocks splitting criterion for A(P^n, r) characterizes vanishing intermediate cohomology, a different condition, so restating it does not answer Question 8."
+  },
+  "artifact_file": "artifacts/davegoldblatt-weakly-k-buchsbaum-bundles-on-products-of-projective-spaces/source_check.py",
+  "references": [
+    "https://doi.org/10.22199/issn.0717-6279-5273",
+    "https://arxiv.org/pdf/2106.06434"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21836",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Decide whether two sequential compositions of the countable-closed-set enumeration problem List on Cantor space already reach the Weihrauch degree UC_{N^N}.",
+  "spec_issue": {
+    "loophole": "The catalog entry states no mathematical problem; the source is a survey mixing solved results (e.g. Theorems 1, 5, 9-11) with open questions. Open Question 13 is a precise residual question left by Theorem 10, which settles only the three-fold composition.",
+    "proposed_fix": "Following Open Question 13 (PDF p.2), let List_{{0,1}^N} be the problem 'given a countable closed subset of Cantor space, find an enumeration of its elements', and let ⋆ denote the compositional (sequential) product of Weihrauch degrees. Decide whether List_{{0,1}^N} ⋆ List_{{0,1}^N} ≡_W UC_{N^N}. Success is either a proof of this Weihrauch equivalence or a proof that it fails. Re-proving List * List * List ≡_W UC_{N^N} does not count: that is Theorem 10 (Kihara, Marcone & Pauly), which also puts a single List strictly below. Theorem 11 (DS * DS ≡_W C_{N^N}) shows that two compositions suffice for a different principle, but it does not transfer to List."
+  },
+  "artifact_file": "artifacts/davegoldblatt-list-cantor-two-fold-composition-vs-uc-baire/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.2008.11168",
+    "https://arxiv.org/pdf/2008.11168"
+  ]
+}
