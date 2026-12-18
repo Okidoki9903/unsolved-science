@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21052",
+  "contribution_type": "spec_audit",
+  "github_handle": "StartupBros",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Python 3"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit of FORM-21052: the entry wraps 'On an open problem of Liu, Ouyang and Zhang', and the abstract reports a result and the catalog statement contains no question.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "Its only source is 'On an open problem of Liu, Ouyang and Zhang' (doi:10.22541/au.170665677.73627206/v1). The abstract says: 'By using a combination of invariant sets method and the Ljusternik-Schnirelman type minimax method, we prove the existence of infinitely many sign-changing solutions.' The catalog statement contains no question, and the abstract reports a result. The card routes it to tier1_formal / exact_numeric_verifier, with the generic criteria string 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation, submitted via reproducible PR.', which names no object to prove or compute.",
+    "proposed_fix": "Give FORM-21052 a statement that poses a checkable question, and criteria that name the object to prove or compute."
+  },
+  "references": [
+    "https://doi.org/10.22541/au.170665677.73627206/v1"
+  ]
+}
