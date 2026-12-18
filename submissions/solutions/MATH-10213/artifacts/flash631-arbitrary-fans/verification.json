@@ -1,0 +1,116 @@
+{
+  "python": "3.12.14",
+  "seed": {
+    "command": "python -I -B check_seed.py",
+    "elapsedSeconds": 0.638938,
+    "replay": {
+      "ordinary": [
+        {
+          "g": 1,
+          "q": 0,
+          "p": 40,
+          "lowEnd": 364,
+          "seedOrder": 364
+        },
+        {
+          "g": 61,
+          "q": 4,
+          "p": 1000,
+          "lowEnd": 9112,
+          "seedOrder": 9104,
+          "extendedEffectiveOrder": 37057,
+          "extendedPhysicalOrder": 37049,
+          "finalOrderForBulk": 38757,
+          "modularBulk": 28
+        },
+        {
+          "g": 61,
+          "q": 200,
+          "p": 4804,
+          "lowEnd": 48640,
+          "seedOrder": 48240
+        }
+      ],
+      "hookedPaddingPhysicalOrder": 14,
+      "completeResidueCases": 2420,
+      "corruptionsRejected": 4
+    }
+  },
+  "lift": {
+    "command": "python -I -B check_lift.py",
+    "elapsedSeconds": 2.16081,
+    "replay": [
+      {
+        "modulus": 11,
+        "baseDefect": 7,
+        "checkedOrbitAllocations": 1723,
+        "freeTriangles": 572
+      },
+      {
+        "modulus": 17,
+        "baseDefect": 8,
+        "checkedOrbitAllocations": 3070,
+        "freeTriangles": 1020
+      },
+      {
+        "modulus": 31,
+        "baseDefect": 7,
+        "checkedOrbitAllocations": 4853,
+        "freeTriangles": 1612
+      }
+    ]
+  },
+  "complete": {
+    "command": "python -I -B check_complete.py",
+    "elapsedSeconds": 2.714498,
+    "replay": {
+      "combined": {
+        "order": 333509,
+        "coreBlocks": 3,
+        "markedVertices": 7,
+        "modulus": 61,
+        "seedBlocks": 37049,
+        "freeTriangles": 296460,
+        "allocatedDoubleOrbits": 9,
+        "actualAddedLoads": {
+          "0": 160146,
+          "1586": 9723,
+          "1708": 14587,
+          "7259": 1620,
+          "8967": 19452,
+          "938515": 4879,
+          "939308": 123099
+        },
+        "rejectedCorruptions": 2
+      },
+      "pruning": {
+        "arbitraryMarkedSets": 54592,
+        "cutVertexSets": 114
+      },
+      "thresholdCases": 864
+    }
+  },
+  "lean": {
+    "command": "python -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10213/artifacts/flash631-arbitrary-fans/Orbits.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "elapsedSeconds": 8.354862,
+    "compiled": true,
+    "kernelRechecked": true,
+    "declarations": 15,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "sha256": {
+    "LIFT.md": "3ed86638f80754a317a4959e31d23d251a270dd614ecc12e2b54d1a6f4d94a6c",
+    "Orbits.lean": "6ea1c92550fe0b4c6a1676979094945e93e594cf4303190f8cfc8e90befac5c1",
+    "README.md": "62a8376069a28807658c56f29130c5d7306ef42923d64abf06b4817bbee8b640",
+    "SEED.md": "94ca88168028a7e170f9d7f27cd7a422c55c9d10c1059f7962c6e01cb7bbaa25",
+    "check_complete.py": "3805e8feec97f1610a8f47e647bc4ba7ad4e103ddcbb01465a44802fd9622c30",
+    "check_lift.py": "48dba9304671944d5756b7adc903efe493f359f2480194a5ec47af729411142f",
+    "check_seed.py": "c926963062b6acd23aad759e5b9ffad1d60b06e1e6feca170dcf3d5ae2b4bf76",
+    "flash631-arbitrary-fans.json": "26c6e6e3fcc1e6ac8b69086366cc9fb16f184776fab41299d9a167a70c0c4954"
+  }
+}
