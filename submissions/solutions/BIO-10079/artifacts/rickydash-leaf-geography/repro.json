@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10079",
+  "title": "Finite sampling effects on leaf-size maxima and spatial prediction of the upper tail",
+  "entrypoint": {
+    "script": "leaves.py",
+    "command": "python leaves.py cache rerun && python check.py cache/wright-guo.csv rerun && python figure.py rerun",
+    "expected_runtime_minutes": 1
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 10079,
+  "deterministic_notes": "Deterministic site selection, geographic exclusion, least-squares fits, exact order probabilities. Fixed seed and sorting for spatial bootstrap.",
+  "datasets": [
+    {
+      "name": "Expanded Wright leaf trait and climate table",
+      "url": "https://raw.githubusercontent.com/KarinaGuo/Machine_Learning_in_Computer_Vision_for_Leaf_Traits/8992f28a2795d878ccc848bce63aeea845b4fd18/Data/Wrights_data_v2.csv",
+      "sha256": "2a9d957c364a7e15121bdaae33b0c4b3344e8e79092107b64ea7ae1601326edb",
+      "license": "Wright et al. source terms apply. Distribution repository marks its code MIT."
+    },
+    {
+      "name": "Hawai\u02bbi teaching copy of the Wright trait table",
+      "url": "https://raw.githubusercontent.com/uhm-biostats/biol220-labs/f6e4a46286f4c33669c88a42e375d6bb6f91c358/data/wright_etal_2017.csv",
+      "sha256": "bf69151793acfec3beda9087507b17f5d6304eccb8d39e1b93a3218edfddac6e",
+      "license": "Wright et al. source terms apply. No separate license identified for this CSV copy."
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "10dee1580956d9a9b842071e5bccf6f35ff899206366fcdbdc2b148dd4aa02cb"
+    },
+    {
+      "path": "check.py",
+      "sha256": "da977d036aed1405dd693b18a27044108c910e2d31547de6e3fcf0dd03b31a75"
+    },
+    {
+      "path": "figure.py",
+      "sha256": "74dde673354511b2bc360271339cd0df06e24c667535d8a967fc70c4120e25de"
+    },
+    {
+      "path": "forecasts.csv",
+      "sha256": "d2943621f354917fc68ea49979bc146b62ccafb7b9e1c0f6934cace23a5a5620"
+    },
+    {
+      "path": "leaf-size-results.png",
+      "sha256": "806b71c09dc6fb28e25150842c33acb6209c44882295355e55a007e026e0573e"
+    },
+    {
+      "path": "leaves.py",
+      "sha256": "01598d341d0111fab9068293b7450122c31cdbc3224c571dee1ceef9dca6b482"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "f85b8816e5735741a261bf45f3372f4c8dc8ed93f6fa4069f66984cfb1dc872c"
+    },
+    {
+      "path": "rarefaction.csv",
+      "sha256": "598fa05a4ab41fcb33493f9aaefb7d0e8345a55226f7f9a5c96fe370a236c21e"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "0f5d07dee2ce0fc23cdce64a01bb8a309fc53581a9f0a034dd97a1a8492ec4f2"
+    },
+    {
+      "path": "results.json",
+      "sha256": "75ad6a19671949b5b1ac72ffea8d27a556447e99157b1de38a9c32451a4bc993"
+    },
+    {
+      "path": "verification.json",
+      "sha256": "03efe9a8c9cf9d887b9361ac501affb38cc1a51474d4ec5be33dac5d33d71e66"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "eligible sites for upper-quantile forecast",
+      "value": 351,
+      "tolerance": 1e-09,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "held-out winter-temperature and moisture log10 RMSE",
+      "value": 0.5218626901786246,
+      "tolerance": 1e-09,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "held-out latitude log10 RMSE",
+      "value": 0.48549011512208046,
+      "tolerance": 1e-09,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "geometric mean factor of expected maxima, 40 vs 10 species",
+      "value": 2.2136121926301255,
+      "tolerance": 1e-09,
+      "output_file": "results.json"
+    }
+  ]
+}
