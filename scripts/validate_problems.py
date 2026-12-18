@@ -61,6 +61,9 @@ def main() -> int:
             errors.append(f"Shard manquant : {shard_file}")
             continue
         problems = json.loads(shard_file.read_text(encoding="utf-8"))
+        if not isinstance(problems, list):
+            errors.append(f"Shard invalide : {shard_file} (tableau JSON attendu)")
+            continue
         for idx, p in enumerate(problems):
             total_checked += 1
             pid = p.get("id", f"<{shard['slug']}:{idx}>")
