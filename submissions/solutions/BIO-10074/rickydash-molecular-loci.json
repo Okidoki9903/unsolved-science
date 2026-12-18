@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10074",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy",
+    "Biopython"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "At 1,478 original nuclear loci, the primary four-taxon panel gave 689 unique preferences for grouping the relic silverfish with another silverfish, 170 for a basal placement, and 140 for grouping it with a winged insect. Aggregate informative-site support favored joint silverfish in all 192 taxon, encoding and filtering comparisons. Four archived author consensus trees contain the three sampled silverfish with label 100. Their internal pair relationships differ. The result quantifies locus conflict and sensitivity under an explicit parsimony model.",
+  "reduction": {
+    "target": "Quantify which competing relic-silverfish placement is supported by the original nuclear data, and distinguish that clade from branching relationships within it.",
+    "argument": "For a fixed quartet with unordered states, a complete 2:2 pattern lowers the cost of exactly one split by one change; the other site patterns cannot distinguish the alternatives. Counting these patterns in the original masked loci gives exact quartet parsimony scores independent of tree-search heuristics. The primary panel separates 689/170/140 unique preferences from 164 ties, 90 entirely uninformative loci with comparable columns and 225 without any complete column. All tested panels favor a joint sampled-silverfish clade in aggregate, but support margins vary and four longer-locus panels per encoding have an interval including zero for an alternative. Four source consensus trees preserve the broader clade while yielding three internal arrangements. This complements existing naming and anatomical assessments."
+  },
+  "proof_file": "artifacts/rickydash-molecular-loci/repro.json",
+  "references": [
+    "https://doi.org/10.1126/science.1257570",
+    "https://doi.org/10.5061/dryad.3c0f1",
+    "https://zenodo.org/records/4978370",
+    "https://raw.githubusercontent.com/OpenTreeOfLife/phylesystem-1/295e9f638d8a572ea04eb358c1c1314f313e2705/study/ot_11/ot_211/ot_211.json",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3496",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2733",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3828"
+  ]
+}
