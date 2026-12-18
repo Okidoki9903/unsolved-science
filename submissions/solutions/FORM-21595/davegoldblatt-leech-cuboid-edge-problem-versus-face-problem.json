@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21595",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Leech's face-diagonal problem always has a rational solution with an explicit T (Theorem 5.1); only the edge problem on X, Y, Z remains unsolved.",
+  "spec_issue": {
+    "loophole": "The catalog bundles both of Leech's questions as open, but the paper proves Problem 1.2 always has a solution, giving T=(z^2-I^2J^2)/(2w) with w nonzero (Theorem 5.1, page 6), and reports only that extensive computation failed to find any solution of Problem 1.1.",
+    "proposed_fix": "Settle Leech's Problem 1.1 (equation (1.3), page 2). Either find a classical rational cuboid (X,Y,Z,A,B,C) with X^2+Y^2=A^2, X^2+Z^2=B^2, Y^2+Z^2=C^2 (equation (1.1), page 1) together with T such that T^2-X^2=E^2, T^2-Y^2=F^2, T^2-Z^2=G^2, or prove that no classical rational cuboid admits such a T. The paper states the problem over the positive rationals in the abstract and over the integers on page 2. Success = an explicit witness (X,Y,Z,A,B,C,T,E,F,G) with positive edges satisfying all six identities exactly, or an impossibility proof. A candidate that returns T making T^2-A^2, T^2-B^2 and T^2-C^2 squares is rejected as an answer here, since that is Problem 1.2, already proved for every classical rational cuboid; and even a genuine Problem 1.1 solution would still need X^2+Y^2+Z^2 to be a square before any perfect cuboid followed."
+  },
+  "artifact_file": "artifacts/davegoldblatt-leech-cuboid-edge-problem-versus-face-problem/source_check.py",
+  "references": [
+    "https://doi.org/10.3336/gm.50.2.02"
+  ]
+}
