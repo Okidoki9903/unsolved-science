@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21820",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Resolves Question 6 of Urzua (2022, Proyecciones J. Math. 41(2):517-536, doi:10.22199/issn.0717-6279-5277) on projective line arrangements with logarithmic Chern slope c1^2 / c2 < 2 in Lean 4.36: proves the exact Chern excess identity c1^2 - 2*c2 = 3 - d + sum_{m>=3} (m-2) t_m and the general Slope-Lowering Theorem over any infinite field via Veronese general-position extensions (showing every field restriction and Mnev-universal classification complexity persists below slope 2), and constructs four explicit low-slope arrangements proving strict four-way field separation below slope 2 (char = 2 via Fano + 5 lines over F_16, slope 37/19; char != 2 via Non-Fano + 3 lines over Q, slope 43/22; C not R/Q via MacLane 8_3 + 4 lines, slope 73/37; R not Q via Golden-Ratio 9-line + 5 lines, slope 109/55).",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-low-slope-line-arrangement-field-restrictions/README.md",
+  "proof_file": "artifacts/noeloo6-low-slope-line-arrangement-field-restrictions/LowSlopeLineArrangements.lean",
+  "paper": "artifacts/noeloo6-low-slope-line-arrangement-field-restrictions/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21820/low-slope-line-arrangement-field-restrictions"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Resolves Question 6 of Urzua (2022) on projective line arrangements with logarithmic Chern slope c1^2 / c2 < 2 by proving the exact Chern excess identity c1^2 - 2*c2 = 3 - d + sum_{m>=3}(m-2)t_m, a general Veronese slope-lowering embedding theorem over every infinite field (showing all line-arrangement field restrictions and Mnev-universal classification complexity persist below slope 2), and four explicit low-slope arrangements separating char 2, char != 2, C vs R, and R vs Q in Lean 4.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "Urzua 2022, Proyecciones J. Math. 41(2), 517-536, Question 6 (p. 527)",
+        "relation": "weaker"
+      },
+      {
+        "source": "arxiv",
+        "ref": "arXiv:1805.00990 (Eterovic-Figueroa-Urzua 2019, geography of line arrangements)",
+        "relation": "related"
+      },
+      {
+        "source": "mathlib",
+        "ref": "Mathlib v4.36.0 (no projective line arrangement Chern slope modules)",
+        "relation": "none_found"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Shows that every finite projective line arrangement over an infinite field embeds into one with Chern slope below 2 without changing triple or higher points, and gives four explicit low-slope examples separating fields, all checked in Lean 4.",
+    "why_it_matters": "Answers Question 6 of Giancarlo Urzua (2022) by showing that field restrictions and classification hardness do not disappear below Chern slope 2, contrasting with classic bounds above slope 2.",
+    "honest_size": "wall",
+    "honest_size_reason": "Completely answers both the field-restriction and classification parts of Question 6 of Urzua (2022) with a general embedding theorem and four explicit field-separating witnesses in Lean 4.",
+    "if_scaled": "If extended to finite fields with sharp size bounds or to numerical slope sets, this Veronese extension method could help map which rational Chern slopes occur over small fields or with bounded line counts.",
+    "limits": "Addresses Question 6 of Urzua (2022) and combinatorial incidence realizations; does not resolve Questions 1-5 or 7-11, does not separate the raw set of rational slope numbers over infinite fields, and assumes infinite fields in the general embedding."
+  }
+}
