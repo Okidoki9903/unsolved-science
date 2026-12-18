@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10421",
+  "contribution_type": "spec_audit",
+  "github_handle": "carl2sheriff",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "summary": "Spec audit of MATH-10421 (Polignac's conjecture): 'prime gaps of size n' is ambiguous, the entry is filed under Analysis & PDEs and its criterion accepts finite checks. Adds a Lean 4 statement over CONSECUTIVE primes, with proved guard-rails: the k = 1 case equals twin primes, the non-consecutive weakening is implied but is not a solution, and odd gaps fail.",
+  "date": "2026-11-30",
+  "agent": "claude-code",
+  "payload": {
+    "problem_id": "MATH-10421",
+    "title": "Polignac's conjecture",
+    "result": "spec audit + Lean 4 statement",
+    "lean_statement_file": "artifacts/carl2sheriff-spec-audit-polignac-consecutive-gaps/Polignac.lean",
+    "lean_check": "Lean file compiles with Mathlib (checked locally with Mathlib for Lean v4.33.1; uses only propext, Classical.choice, Quot.sound; no sorry). Only the main Prop is open; every theorem in the file is a proved guard-rail.",
+    "loophole": "(1) 'Infinitely many prime gaps of size n' does not say that the two primes must be consecutive; the non-consecutive reading (infinitely many p with p and p+2k prime) is a strictly weaker-looking statement that is implied by Polignac (Lean weak_of_polignac) and would be gamed by a proof of the weak form. (2) 'positive even numbers' is essential: odd gaps occur at most once, e.g. gap 3 only for (2, 5) (Lean odd_gap_three). (3) Subfield is 'Analysis & PDEs'; it is number theory. (4) the catalogue criterion 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' lets a finite computation pass as a solution. (5) Maynard-Tao/Polymath8b (some unspecified gap <= 246 occurs infinitely often) settles no specific gap and is not a solution.",
+    "proposed_fix": "Statement: ConsecutiveGap g p := p.Prime ∧ (p+g).Prime ∧ ∀ q, p < q → q < p+g → ¬ q.Prime; PolignacConjecture := ∀ k ≥ 1, {p | ConsecutiveGap (2*k) p}.Infinite (attached Lean file). Pass: Lean 4 proof of PolignacConjecture or its negation, standard axioms. Milestone suggestion: one specific gap 2k proved to occur infinitely often (already includes the twin prime conjecture for k = 1, see gap_two_iff). Non-passes: WeakPolignac, bounded-gap results, finite searches. Recategorise to Number Theory; adapter lean4.",
+    "how_to_reproduce": "lake env lean artifacts/carl2sheriff-spec-audit-polignac-consecutive-gaps/Polignac.lean inside a Mathlib project (or tools/lean_check.py); #print axioms on each theorem lists only standard axioms.",
+    "references": [
+      "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers",
+      "https://oeis.org/A001223",
+      "https://en.wikipedia.org/wiki/Polignac%27s_conjecture"
+    ]
+  },
+  "proof_file": "artifacts/carl2sheriff-spec-audit-polignac-consecutive-gaps/Polignac.lean",
+  "spec_issue": {
+    "loophole": "(1) 'Infinitely many prime gaps of size n' does not say that the two primes must be consecutive; the non-consecutive reading (infinitely many p with p and p+2k prime) is a strictly weaker-looking statement that is implied by Polignac (Lean weak_of_polignac) and would be gamed by a proof of the weak form. (2) 'positive even numbers' is essential: odd gaps occur at most once, e.g. gap 3 only for (2, 5) (Lean odd_gap_three). (3) Subfield is 'Analysis & PDEs'; it is number theory. (4) the catalogue criterion 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' lets a finite computation pass as a solution. (5) Maynard-Tao/Polymath8b (some unspecified gap <= 246 occurs infinitely often) settles no specific gap and is not a solution.",
+    "proposed_fix": "Statement: ConsecutiveGap g p := p.Prime ∧ (p+g).Prime ∧ ∀ q, p < q → q < p+g → ¬ q.Prime; PolignacConjecture := ∀ k ≥ 1, {p | ConsecutiveGap (2*k) p}.Infinite (attached Lean file). Pass: Lean 4 proof of PolignacConjecture or its negation, standard axioms. Milestone suggestion: one specific gap 2k proved to occur infinitely often (already includes the twin prime conjecture for k = 1, see gap_two_iff). Non-passes: WeakPolignac, bounded-gap results, finite searches. Recategorise to Number Theory; adapter lean4."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers",
+    "https://oeis.org/A001223",
+    "https://en.wikipedia.org/wiki/Polignac%27s_conjecture"
+  ]
+}
