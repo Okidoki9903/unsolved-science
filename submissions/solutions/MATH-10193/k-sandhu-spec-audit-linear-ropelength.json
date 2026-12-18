@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10193",
+  "contribution_type": "spec_audit",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Codex CLI (gpt-6-luna)",
+    "Python 3.13"
+  ],
+  "agent": "Codex CLI",
+  "summary": "MATH-10193 ('Is the upper bound of a closed knot\\'s minimum ropelength linear to its crossing number?') exhibits four major specification defects: (1) informal single-sentence formulation omitting the mathematical definitions of ropelength R(K) = inf Length(gamma)/Thickness(gamma) and crossing number Cr(K); (2) taxonomic misclassification under 'Formal Sciences > Mathematics > Number Theory' rather than Knot Theory and Geometric Analysis; (3) failure to contextualize state-of-the-art upper bounds, specifically Diao's (2003) O(Cr(K)^{3/2}) bound and Diao, Ernst, Por, Ziegler's (2019, J. Knot Theory Ramifications 28:1950085, DOI 10.1142/S0218216519500858) almost-linear O(Cr(K) log^p(Cr(K))) bound, alongside the Buck-Orloff / Cantarella-Kusner-Sullivan Omega(Cr(K)^{3/4}) lower bound; and (4) absence of machine verification schemas. A reproducible Python verification script verifies the hierarchy of theoretical scaling exponents.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The catalog problem has four specification defects: (1) Informal phrasing: 'Is the upper bound of a closed knot\\'s minimum ropelength linear to its crossing number?' lacks formal mathematical definitions of knot thickness tau(gamma), ropelength R(K) = inf Length(gamma)/(2 tau(gamma)), and minimum crossing number Cr(K). (2) Taxonomy misclassification: Categorized under Number Theory instead of Knot Theory / Low-Dimensional Topology / Differential Geometry. (3) Omission of benchmark progress: Omits the lower bound R(K) >= c Cr(K)^{3/4}, the classical quadratic bound, Diao's O(Cr(K)^{3/2}) bound, and Diao et al.'s (2019, DOI 10.1142/S0218216519500858) almost-linear upper bound O(Cr(K) log^p Cr(K)). (4) Pending verifier lacking machine verification schemas.",
+    "proposed_fix": "Provide formal definitions of ropelength and crossing number, reclassify taxonomy to Knot Theory / Geometric Topology, state the conjecture as 'Does there exist an absolute constant C > 0 such that every knot K has minimum ropelength R(K) <= C * Cr(K)?', and formulate machine verification criteria."
+  },
+  "artifact_file": "artifacts/k-sandhu-spec-audit-linear-ropelength/verify_linear_ropelength.py",
+  "references": [
+    "https://doi.org/10.1142/S0218216519500858"
+  ]
+}
