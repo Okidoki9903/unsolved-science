@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21120",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra"
+  ],
+  "date": "2026-11-30",
+  "summary": "Two equal grain counts at 50 and 500 nm give a number-weighted diameter of 275 nm, but with similar shapes their volume-weighted diameter is about 499.55 nm. Both lie within the review's reported saturation-size range.",
+  "artifact_file": "artifacts/davegoldblatt-grain-size-moment/evidence.md",
+  "references": [
+    "https://doi.org/10.2320/matertrans.mf201918"
+  ],
+  "spec_issue": {
+    "loophole": "Specifying a saturation diameter without its weighting can make different microstructures or measurement summaries appear comparable.",
+    "proposed_fix": "For a size-distribution test, state diameter convention, sampling geometry and number- or volume-weighting before comparing minima and saturation values."
+  }
+}
