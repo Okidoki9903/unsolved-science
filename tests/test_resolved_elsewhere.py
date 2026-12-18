@@ -16,6 +16,11 @@ import verify_submissions as vs  # noqa: E402
 
 
 class ResolvedElsewhereTests(unittest.TestCase):
+    def test_problem_schema_accepts_resolved_elsewhere(self) -> None:
+        problem = sl.catalog()["MATH-10488"]
+        schema = sl.load_schema("problem.schema.json")
+        self.assertEqual(sl.validate_schema(problem, schema), [])
+
     def test_wiki_recently_solved_block_marked_resolved_elsewhere(self) -> None:
         cat = sl.catalog()
         for num in range(10488, 10534):
