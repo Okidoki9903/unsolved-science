@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20318",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "date": "2026-12-01",
+  "summary": "Complete Lean 4 proof, for all n, of the exact enumeration of freely braided permutations (avoiding 3421, 4231, 4312, 4321), with a proof of the open recurrence conjecture on their numbers (R. J. Mathar, 24 Aug 2013, OEIS A108600, still marked 'Conjecture' there): (1-n)a(n) + (7n-10)a(n-1) + 2(1-4n)a(n-2) + 8(11-2n)a(n-3) + (n-1)a(n-4) + 3(2-n)a(n-5) + 2(11-2n)a(n-6) = 0 for every n \u2265 6. Prior art: the question of Green and Losonczy itself was answered by the source paper (Mansour 2004), which proves the generating function on paper; that part is a formal proof by a different route, a two-label generating tree plus the kernel method. New: Mathar's recurrence; the recurrence (n+3)(f(n+4) - 4f(n+3) - f(n)) = -5(5n+3)c(n) with Catalan numbers c; and a correction to the source, whose Theorem 1.3 also prints a second closed form that is false. Its denominator 1-4x-x^2 has to be 1-4x-x^4: as printed it has coefficient 3 at x^2, while |S_2| = 2. Both facts are proved in Lean. The count is stated for permutations of Fin n (f_eq_card, green_losonczy).",
+  "artifact_file": "artifacts/unbowedgod-freely-braided-enumeration-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-freely-braided-enumeration-lean4/FreelyBraidedEnumeration.lean",
+  "references": [
+    "https://doi.org/10.46298/dmtcs.327",
+    "https://dmtcs.episciences.org/327",
+    "https://oeis.org/A108600"
+  ],
+  "payload": {
+    "source_question": "Green and Losonczy (2002): enumerate the freely braided permutations; and OEIS A108600, conjecture of R. J. Mathar (2013): the P-recursive recurrence of order 6 for these numbers.",
+    "answer": "Mansour's generating function holds (formal proof for all n); its closed form is (1-3x-x^2+x^3-x^2(1+x)^2 C)/(1-4x-x^4), not the printed one; Mathar's recurrence is true for all n \u2265 6.",
+    "theorems": [
+      "FreelyBraided.mathar",
+      "FreelyBraided.recurrence_catalan",
+      "FreelyBraided.green_losonczy",
+      "FreelyBraided.closed_form",
+      "FreelyBraided.f_eq_card",
+      "FreelyBraided.printed_false'",
+      "FreelyBraided.printed_coefficient"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20318/artifacts/unbowedgod-freely-braided-enumeration-lean4/FreelyBraidedEnumeration.lean"
+  },
+  "reduction": {
+    "target": "Enumeration of freely braided permutations on Fin n (Green\u2013Losonczy / Mansour 2004)",
+    "argument": "A matching rule S pays a project a subsidy S(c) on top of the multiset c of contributions. The owner adds contributions s from identities he controls: the money comes back, each identity costs kappa, so he gains S(c+s) - S(c) - kappa*|s|. (1) No attack is ever profitable iff S(c+{x}) <= S(c) + kappa for all c, x (sybilProof_iff). (2) For every rule g the rule env(c) = min over d <= c of g(d) + kappa*(|c|-|d|) is Sybil-proof, is at most g, and dominates every Sybil-proof rule below g (isGreatest_env). (3) For quadratic funding g(c) = (sum sqrt x)^2 - sum x, the minimum is attained on an initial segment of the increasingly sorted contributions, because such a segment has the smallest match among all sub-multisets of its size and the marginal matches 2*sqrt(x_k)*sum_{j<k} sqrt(x_j) are nondecreasing in k. Hence env(c) is the sum over k of min(kappa, 2*sqrt(x_k)*sum_{j<k} sqrt(x_j)) (env_qf, isGreatest_cappedQF). It equals the quadratic match if all marginal matches are at most kappa (cappedQF_eq_qf) and is at most kappa*(n-1) (cappedQF_le). (4) Under quadratic funding n identities with b each gain n*((n-1)*b - kappa) (qf_attack), so it fails for every kappa; every rule that sums over pairs a weight that is positive on some equal pair fails for every kappa, since the match is quadratic in the number of identities and the cost linear (pairwise_not_sybilProof); with kappa = 0 a Sybil-proof rule pays nothing (free_identities). So, in this model, what remains of the question is the value of kappa: given it, the best admissible match is explicit, and without a positive lower bound on it no match is safe."
+  }
+}
