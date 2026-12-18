@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21036",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an independent Python checker"
+  ],
+  "summary": "Answer the independent landmark failure model in §3.1 with an exact greedy tree allocation, closed path and cycle formulas, a budget-only rectangular-grid reduction, and a cube coordinate search with asymptotic bounds. The proposed high-failure limit is false on every nontrivial graph, with a unique feasibility cutoff for each interior confidence.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-landmark-erasure/README.md",
+  "proof_file": "artifacts/noeloo6-landmark-erasure/ErasureAlgebra.lean",
+  "references": [
+    "https://doi.org/10.13140/RG.2.2.18774.92486",
+    "https://github.com/Okidoki9903/unsolved-science/pull/996",
+    "https://users.monash.edu/~davidwo/papers/HMSW-FaultTolerant.pdf",
+    "https://arxiv.org/abs/2609.35896",
+    "https://users.monash.edu/~davidwo/papers/MetricDimension-SJDM07.pdf",
+    "https://arxiv.org/abs/1211.1636",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21036/landmark-erasure",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46588818104"
+  ],
+  "reduction": {
+    "target": "Greedy allocation over disjoint terminal-leg groups and a rectangular grid with at most k+2 rows and columns for k sensors",
+    "argument": "The exact tree success probability factors by terminal-leg groups, where balancing and diminishing multiplicative returns imply a global greedy optimum. On rectangular grids all failure bisectors reduce to coordinate lines and quadrant pairs, so every survivor pattern is preserved by compressing occupied coordinates and endpoints."
+  }
+}
