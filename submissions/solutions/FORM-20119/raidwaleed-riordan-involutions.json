@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20119",
+  "contribution_type": "solution",
+  "github_handle": "raidwaleed",
+  "models_or_engines": ["Claude Opus 5.5", "Lean 4.33.1", "Mathlib v4.33.1"],
+  "summary": "Lean 4 formalization of the published answer of G.-S. Cheon and H. Kim (Linear Algebra Appl. 428 (2008) 930-940) to Shapiro's question Q9.1 on Riordan involutions. Over formal power series with coefficients in any field of characteristic zero, with the Riordan product (g,f)*(h,l) = (g h(xf), f l(xf)): Lemma 2.1, and Theorem 2.3 in both directions: (g,f) of order 2 implies g = +-exp[Phi(x, x f(x))] for an antisymmetric two-variable series Phi; conversely f(x)f(xf(x)) = 1 and g of that form give (g,f)^2 = I. For Theorem 2.5 (Q8) the file proves the paper's identity (13), shows that -I has order 2 but no Riordan B satisfies (-I)B = BM, that the B of formula (7) is not a Riordan matrix for D = M, and that the repaired B = (exp[Phi/2], (1-f)/2) gives DB = BM whenever g(0) = 1 and f(0) = -1. No novelty is claimed: the result is published.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "references": [
+    "https://doi.org/10.1016/j.laa.2007.08.027",
+    "https://www.sciencedirect.com/science/article/pii/S0024379507003874"
+  ],
+  "artifact_file": "artifacts/raidwaleed-riordan-involutions/SOLUTION.md",
+  "proof_file": "artifacts/raidwaleed-riordan-involutions/RiordanInvolutions.lean"
+}
