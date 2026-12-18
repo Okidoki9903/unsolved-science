@@ -149,6 +149,8 @@ def _default_http_get(url: str, timeout: int = 25) -> str:
             last_err = exc
             if exc.code not in (403, 429, 500, 502, 503, 504):
                 raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+            last_err = exc
     if last_err is not None:
         raise last_err
     raise RuntimeError("No URL attempted")
