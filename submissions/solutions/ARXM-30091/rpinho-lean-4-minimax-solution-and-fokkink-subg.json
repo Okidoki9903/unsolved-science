@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30091",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "antigravity (gemini-4-carbon-high)"
+  ],
+  "summary": "Lean 4 minimax solution and Fokkink subgame-optimality proof for the {1/2, 1}-discretized caching game",
+  "date": "2026-12-01",
+  "agent": "antigravity (gemini-4-carbon-high)",
+  "payload": {
+    "result": "Complete formal resolution in Lean 4 of the open questions posed in Section 5 ('Conclusion and variants', `main.tex`, lines 500 and 504) of Csoka and Lidbetter, 'The solution to an open problem for a caching game' (arXiv:1507.08425v3). After settling the continuous `n = 4` caching game in Section 4, Csoka and Lidbetter pose two open extensions suggested by the Associate Editor, asking (`main.tex` L500 & L504): 'In both these extensions, it is possible that the Hider's optimal strategy has the structure conjectured in [Fokkink et al.], and we leave these possibilities as questions for future research... The second extension we mention is a discretized version of the game, for example when the Hider is restricted to placing the objects at depths 1/2 or 1. For n=2 the solution remains the same, but in general this restriction on the Hider will increase the value of the game, and hopefully simplify the analysis due to the Hider's strategy space being finite.' We completely solve the `{1/2, 1}`-discretized `2`-object caching game across ALL location counts `n >= 2` and ALL real Searcher digging budgets `h in [1, n)` (`h : R`), with ZERO discretization or restriction on the Searcher (`ContinuousAdaptiveSearcher`, allowing arbitrary continuous, simultaneous, adaptive real-time digging trajectories subject only to causality and total budget `<= h`), and prove affirmatively that the Hider always possesses a minimax-optimal strategy (`hiderOptDist`) satisfying Fokkink et al.'s subgame-optimality conjecture (`discretized_caching_game_saddle_point`, `hiderOptDist_fokkink_subgame_optimal`). Explicitly, setting `m = floor(2 * h)`, `k = m / 2 = floor(h)`, and `j* = max {j <= k | j * (n + j) <= m * (m - 1)}`, the exact minimax value (`discGameValue n h`) is `k / n` if `j* = k` and `(m * (m - 1) + j* * (j* + 1)) / (n * (n + 2 * j* + 1))` if `j* < k`. We also verify `n = 2` (`1/3` on `[1, 3/2)` and `1/2` on `[3/2, 2)`, matching the continuous game), `n = 4` (`1/10, 1/4, 1/2, 3/4`, strictly exceeding Table 1 on `[3/2, 11/6)` and `[2, 7/3)`), and `h >= n / 2` (`floor(h) / n` for all `n >= 3`).",
+    "method": "Lean 4 (v4.36.0) + Mathlib, zero sorry, standard axioms only (propext, Classical.choice, Quot.sound), passing leanchecker kernel recheck (~4,223 lines). Note that the titled continuous `n = 4` caching problem of arXiv:1507.08425v3 is solved inside the paper itself; this submission resolves the genuinely open Section 5 questions (`main.tex` L500 & L504) on the `{1/2, 1}`-discretized caching game and Fokkink's subgame-optimality conjecture across all `n >= 2` and all real `h in [1, n)`. Key formal components: (1) Exact multiset Hider model (`IsValidHiderPlacement`) and complete 4-orbit partition (`mem_allValidPlacements_iff`) into `orbitD` (`binom(n, 2)` split `{1/2, 1/2}` pairs), `orbitE11` (`n` double-depth-`1` caches), `orbitE12` (`n` `{1/2, 1}` decoy caches), and `orbitE22` (`n` double-depth-`1/2` caches). (2) Subgame-optimal mixed Hider strategy `hiderOptDist = (1 - q*) * H_sub + q* * H_deep` (`q* = 1` if `j* = k`, else `2 * j* / (n + 2 * j* + 1)`), where `H_sub` assigns equal weight `2 / (n * (n + 1))` to all `binom(n + 1, 2)` placements in `orbitD cup orbitE12`; conditional on discovering the first `.half` object at `i` after inspecting any empty set `V subseteq Fin n \\ {i}`, all `n - |V|` remaining consistent placements have uniform conditional probability `1 / (n - |V|)` (`hiderOptDist_fokkink_subgame_optimal`). (3) Continuous-time adaptive upper bound (`continuousSearcher_expectedWin_le`): `traj_and_obs_eq_until` + `sInf_crossSet_props` propagate trajectory indistinguishability between arbitrary continuous simultaneous trajectories up to each unvisited threshold crossing, and strong induction on `2 * n - (|V| + |F|)` bounds the `found = 1` subgame (`subgame_winSum_le`) and `found = 0` Bellman potential (`pre_discovery_winMass_le`), closing via the factored quadratic inequality `V_disc - ((1 - q*) * A_j + q* * (j / n)) = (j - j*) * (j - j* - 1) / (n * (n + 2 * j* + 1)) >= 0` (`Aj_blend_le_discGameValue`). (4) Explicit continuous piecewise-linear adaptive Searcher lower bound (`treeSearcher`, `permSearcher`, `levelSearcher`, `searcherOptDist`, `discGameValue_le_searcherWinProb`): 1-transitive and 2-transitive `Equiv.Perm (Fin n)` averaging (`perm_avg_single`, `perm_avg_pair`) and the universal subgame identity `(n - 1) * p_D + 2 * p_E12 = (n + 1) * A_j` (`orbit_linear_identity`) achieve `>= V_disc(n, h)` against every pure valid placement.",
+    "key_numbers": {
+      "value_n2_h1_to_3half": "1/3",
+      "value_n2_h3half_to_2": "1/2",
+      "value_n4_h1_to_3half": "1/10",
+      "value_n4_h3half_to_2": "1/4",
+      "value_n4_h2_to_3": "1/2",
+      "value_n4_h3_to_4": "3/4"
+    },
+    "main_theorems": [
+      "ARXM30091.discretized_caching_game_saddle_point",
+      "ARXM30091.hiderOptDist_fokkink_subgame_optimal",
+      "ARXM30091.continuousSearcher_expectedWin_le",
+      "ARXM30091.mixedPayoff_le_discGameValue",
+      "ARXM30091.discGameValue_le_searcherWinProb",
+      "ARXM30091.discGameValue_le_mixedPayoff",
+      "ARXM30091.mem_allValidPlacements_iff",
+      "ARXM30091.discGameValue_two",
+      "ARXM30091.discGameValue_four",
+      "ARXM30091.discGameValue_large_h"
+    ],
+    "scope": "Note that the titled continuous `n = 4` caching problem of Csoka and Lidbetter (arXiv:1507.08425v3) is solved inside Section 4 of the paper itself; this submission resolves the genuinely open questions posed in Section 5 (`main.tex`, lines 500 and 504) by deriving the exact minimax game value and optimal continuous-time adaptive strategies of the `{1/2, 1}`-discretized caching game for all `n >= 2` and all real `h in [1, n)` and proving affirmatively that the Hider's optimal strategy has Fokkink et al.'s subgame-optimal structure.",
+    "relationship_to_existing_work": "Directly resolves the open Section 5 questions of Csoka and Lidbetter (arXiv:1507.08425v3) on `{1/2, 1}`-discretized caching games and Fokkink et al.'s subgame-optimality conjecture (2016).",
+    "reproduce": "cd formal && lake exe cache get && python3 ../tools/lean_check.py --require-compile --require-kernel-recheck ../submissions/solutions/ARXM-30091/artifacts/rpinho-lean-4-minimax-solution-and-fokkink-subg/CachingGameDiscretized.lean",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python3 tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/ARXM-30091/artifacts/rpinho-lean-4-minimax-solution-and-fokkink-subg/CachingGameDiscretized.lean"
+    ],
+    "references": [
+      "https://arxiv.org/abs/1507.08425v3"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-lean-4-minimax-solution-and-fokkink-subg/CachingGameDiscretized.lean"
+}
