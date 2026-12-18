@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HUM-20010",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "models_or_engines": [
+    "GPT-6",
+    "Python"
+  ],
+  "agent": "Codex",
+  "summary": "Derives the overlap-only correlation for adjacent-scale sonority densities and tests it on 154 Shakespeare sonnets. Same-start Fibonacci windows have population correlation near 0.786 on independent observations. The mean nested correlation rose after within-poem shuffling for all three Fibonacci pairs tested.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/siddsg7-sonnet-window-overlap-results.json",
+  "proof_file": "artifacts/siddsg7-sonnet-window-overlap.py",
+  "spec_issue": {
+    "loophole": "Section 3 proposes correlating peak densities at neighboring Fibonacci sizes without specifying alignment. If the windows share an origin, every observation in the small window is counted in both densities. Independent equal-variance observations then have population correlation sqrt(m/n), or about 0.786 for consecutive Fibonacci sizes. This dependence remains with corpora of equal length and frozen scale schedules. In 154 sonnets, measured nested means were 0.698–0.725 on the three tested Fibonacci pairs, compared with shuffled means of 0.723–0.771 across the same respective pairs.",
+    "proposed_fix": "Freeze window alignment and include the exact overlap-only control on independent sequences. Report excess over finite-sample surrogates with the same alignment and overlap. Compare disjoint windows and neighboring non-Fibonacci sizes. For a claim about verse or meter, test the residual against a meter-preserving null and use independent corpora."
+  },
+  "acknowledges": [
+    "HUM-20010/unbowedgod-spec-audit-fibonacci-scale-null"
+  ],
+  "references": [
+    "https://zenodo.org/records/18753186",
+    "https://www.gutenberg.org/ebooks/1041",
+    "https://github.com/cmusphinx/cmudict",
+    "https://github.com/Okidoki9903/unsolved-science/blob/c863d427694e40e6b5414d61c59eab8ab6beb55d/submissions/solutions/HUM-20010/unbowedgod-spec-audit-fibonacci-scale-null.json"
+  ]
+}
