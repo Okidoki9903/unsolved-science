@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30140",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an independent Python checker"
+  ],
+  "summary": "For two arbitrary linear codes over any field, determine which frozen-coordinate sets permit a prescribed intersection loss. A pair of affine column matroids gives the exact minimum moved support, weighted cost and a polynomial shortest swap construction. The cycle criterion also optimizes weighted swap routes, and increasing a binary intersection by one is NP-complete already for a line.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-minimum-permutation-support/README.md",
+  "proof_file": "artifacts/noeloo6-minimum-permutation-support/CoordinateSwap.lean",
+  "reduction": {
+    "target": "Common independent sets of two affine column matroids, or the duals of their truncations for weighted costs",
+    "argument": "The primal and dual intersection dimensions lose one together whenever the same two coordinate labels differ in both. The fixed subspaces give matching upper bounds. The affine ranks specify all feasible moved sets and matroid intersection optimizes the two required spanning sets."
+  },
+  "references": [
+    "https://arxiv.org/abs/2312.09482",
+    "https://github.com/Okidoki9903/unsolved-science/pull/591",
+    "https://etzion.net.technion.ac.il/files/2016/02/P46.pdf",
+    "https://doi.org/10.1109/TIT.2024.3373550",
+    "https://authors.library.caltech.edu/records/aw9vs-ann16",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXC-30140/minimum-permutation-support",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46581887390"
+  ]
+}
