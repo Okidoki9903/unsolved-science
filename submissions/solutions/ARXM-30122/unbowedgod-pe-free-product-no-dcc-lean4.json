@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30122",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "Claude Opus 5.5 (claude-opus-5-5)",
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Section 3.1(a) of arXiv:1901.01313 asks whether Loos's two theorems (perfectness and simplicity of the projective elementary group PE(V) for nondegenerate Jordan pairs with dcc on principal inner ideals) hold for more general Jordan pairs. Proved in Lean 4.36.0, standard axioms only: neither survives without a chain condition. For the first Weyl algebra W over Q the Jordan pair V=(W d, W) with {x y z}=xyz+zyx is simple and nondegenerate, and PE(V) is the free product of the additive groups V+ and V- (ping-pong on the Tits-Kantor-Koecher algebra with the order filtration), so PE(V) is neither perfect nor simple. Filed as a reduction and not as a solution: it answers the unrestricted reading in the negative but does not describe the pairs for which the theorems hold, and does not address 3.1(b), 3.2 or 3.3. Also records an erratum: section 2.10 prints zeta=(Id,Id), for which L(V) is not a Lie algebra; (Id,-Id) is meant. Loos's 1996 paper was not accessible in full.",
+  "date": "2026-11-30",
+  "reduction": {
+    "target": "arXiv:1901.01313 §3.1(a): extending Loos's perfectness and simplicity theorems for PE(V) beyond dcc on principal inner ideals",
+    "argument": "The Lean theorem JordanPE.counterexample gives a simple nondegenerate Jordan pair over Q, V=(W d, W) with W the first Weyl algebra, whose projective elementary group is isomorphic to the free product of V+ and V-. Hence simplicity, nondegeneracy, being special and characteristic 0 together do not imply that PE(V) is perfect or simple, and the chain condition in both theorems of Loos cannot simply be dropped. Problem 3.1(a) therefore reduces to finding a hypothesis weaker than dcc on principal inner ideals (for instance a condition forcing enough idempotents or invertible elements) that excludes pairs such as (W d, W). Key steps: ord is additive on W and at least 1 on nonzero elements of W d; Q_u w = u w u has order 2 ord u + ord w, so exp_+(u) and exp_-(v) play ping-pong on two disjoint subsets of the Tits-Kantor-Koecher algebra; simplicity of V follows from b[z,w] lying in I^- for b in I^-, which makes I^- a right ideal of the simple ring W."
+  },
+  "references": [
+    "https://arxiv.org/abs/1901.01313"
+  ],
+  "artifact_file": "artifacts/unbowedgod-pe-free-product-no-dcc-lean4/REDUCTION.md",
+  "proof_file": "artifacts/unbowedgod-pe-free-product-no-dcc-lean4/Reduction.lean"
+}
