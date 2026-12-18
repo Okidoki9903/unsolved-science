@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20745",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Huang (2026) argues that, on an exemplar account of categorization, two interpreters of equal competence and good faith who have encountered different ranges of instances will draw a rule's boundary differently. This divergence requires no bad faith, no negligence and no factual disagreement.",
+  "spec_issue": {
+    "loophole": "The catalog line is generic. The paper's specific claim (§7.3) is that on an exemplar account, what a person classifies as, for example, 'relevant experience' depends on the instances they have encountered under that description. Divergence between interpreters therefore requires no bad faith, no negligence and no disagreement about the facts, and neither interpreter can detect its source by inspecting the rule.",
+    "proposed_fix": "Test the mechanism directly. Give two groups of interpreters the same rule containing the predicate 'relevant experience' and the same case facts. Vary only the set of prior instances each group has classified under that term. The author's account predicts that the groups will draw the boundary differently. As a test design choice (not the author's stated prediction), also check whether groups with matched exposure agree, and ask whether interpreters can identify the source of the difference from the rule text. Constructed witness pair: two interpreters of equal competence and good faith read the same rule and the same applicant file. One has previously seen only industry-employment instances of 'relevant experience'; the other has also seen volunteer instances. The author's account predicts they may classify a volunteer-heavy applicant differently, with neither able to locate the cause in the rule. Agreement when exposure histories match is a control added by this test, not a claim made in the paper."
+  },
+  "artifact_file": "artifacts/davegoldblatt-exemplar-divergence-interpreters/source_check.py",
+  "references": [
+    "https://doi.org/10.17613/0fea8-b3s05",
+    "https://zenodo.org/records/21602430/files/interpretive-justice.pdf"
+  ]
+}

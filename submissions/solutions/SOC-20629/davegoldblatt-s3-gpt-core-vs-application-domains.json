@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20629",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Abstract-only source. Smart specialisation priorities need not be core high-tech sectors. For most of the (peripheral) regions, S3 will mean identifying production domains where general purpose technology is applied and adapted.",
+  "spec_issue": {
+    "loophole": "The abstract contrasts two kinds of priority area. The first is core general purpose technology, usually identified as high-tech sectors (ICT, biotech, etc.); the abstract says chosen areas will not necessarily belong to it. The second is production domains in which general purpose technology can be applied and adapted. The abstract says S3 will involve these for most of the (peripheral) regions. It builds the theoretical analysis around embeddedness, relatedness and connectivity. It does not say how to classify a chosen domain as one kind or the other, or how the three concepts bear on that choice.",
+    "proposed_fix": "Code each priority area in the early regional proposals as either core general purpose technology or an application domain within an existing production base (for example, digital tools in agrifood). Record whether the region is peripheral. Then check whether most peripheral regions' priorities are application domains, as the abstract expects. Relatedness, embeddedness or connectivity scores can be added as descriptive variables. The abstract does not say what values they should take, so they do not test its claim. Constructed contrast. A peripheral region that prioritizes precision agriculture built on its farm sector has chosen an application domain. The same region prioritizing generic biotech research with no local production base has chosen a core high-tech sector. The abstract's expectation concerns most peripheral regions, so one region making the second choice does not contradict it. A majority of peripheral regions choosing core sectors would."
+  },
+  "artifact_file": "artifacts/davegoldblatt-s3-gpt-core-vs-application-domains/source_check.py",
+  "references": [
+    "https://openalex.org/W3122727397",
+    "https://EconPapers.repec.org/paper/cmewpaper/1215.htm"
+  ]
+}

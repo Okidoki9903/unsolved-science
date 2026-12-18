@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20674",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "A 2024 legal-theory abstract proposes a minimal concept of analogy. The proposed test asks whether that concept separates analogy from extensive interpretation.",
+  "spec_issue": {
+    "loophole": "Under 'interpretation and adjudication', the abstract lists analogy's relationship to other legal arguments, precedent, legal principles, extensive interpretation and the nature of the source/target norm. It presents the minimal concept of analogy as an explanatory tool for navigating these questions. It does not say the concept is meant to classify cases. The record proposes to check whether the concept, once its content is known from the full paper, also separates analogy from extensive interpretation in hard cases. In such cases a court could describe the same outcome either as reading the source norm broadly or as extending it by similarity.",
+    "proposed_fix": "Collect judicial reasoning that applies a norm to a case outside its literal wording. Have independent coders, using the author's minimal concept as stated in the full paper, code whether the court treated the target case as falling within the norm's meaning (extensive interpretation) or as outside it but relevantly similar to a covered case (analogy). Report agreement between coders. Separately, report how often their codes match the court's own label. High inter-coder agreement shows the concept can draw the line. Systematic divergence from court labels shows where courts' self-descriptions and the concept part ways. If the concept, as a lowest common denominator, deliberately leaves this line open, record that rather than treat it as a failure. Constructed pair: a rule about 'letters' is applied to emails. In one version, the court reads 'letter' to mean any addressed written message (extensive interpretation). In the other, it holds that emails are not letters but share the feature the rule protects (analogy). The outcome is the same; only the stated route differs. If coders applying the minimal concept cannot place these two versions differently, the concept does not by itself separate analogy from extensive interpretation."
+  },
+  "artifact_file": "artifacts/davegoldblatt-analogy-vs-extensive-interpretation/source_check.py",
+  "references": [
+    "https://doi.org/10.22201/fder.24488933e.2024.290.90066",
+    "https://api.crossref.org/works/10.22201/fder.24488933e.2024.290.90066"
+  ]
+}
