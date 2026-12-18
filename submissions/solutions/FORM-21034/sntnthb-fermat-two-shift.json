@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21034",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Refutes Theorem 3.2(I) (th5, source/main.tex lines 412-440) and Case 3 of its proof (lines 716-811) in arXiv:2502.02940 (Mandal, Biswas, Guin, Feb 2025) and provides the complete bidirectional classification for the symmetric case c_2 = -c_1 of Open Problem 2 (line 405, Liu & Yang 2016) on transcendental meromorphic/entire solutions of f(z+c_1)^2 + f(z+c_2)^2 = f(z)^2. First, Theorem 3.2(I) claims every transcendental meromorphic/entire solution with hyper-order rho_2(f) < 1 has finite order and constant shift ratios f(z+c_1)/f(z) and f(z+c_2)/f(z). For c_1 = 1, c_2 = -1, the explicit elementary entire function f(z) = e^{-i pi z / 6} + 2 e^{i pi z / 2} - 2 e^{7 i pi z / 6} has order rho(f) = 1, hyper-order rho_2(f) = 0 < 1, and infinitely many simple zeros, satisfies f(z+1)^2 + f(z-1)^2 = f(z)^2 identically on C, yet has a non-constant meromorphic shift ratio f(z+1)/f(z) certified algebraically by a nonzero determinant -42 != 0. More generally, the full 2-parameter family h(z) e^{-i pi z / (6c)} (a + b e^{2 pi i z / (3c)} + d e^{4 pi i z / (3c)}) with b^2 + 2ad = 0 solves f(z+c)^2 + f(z-c)^2 = f(z)^2 (and a secondary counterexample with rho(f) = infinity, rho_2(f) = 1/2 < 1 refutes the finite-order claim). Second, every solution of f(z+c)^2 + f(z-c)^2 = f(z)^2 satisfies f(z+3c)^2 = -f(z)^2; decomposing f(z) = e^{-i pi z / (6c)} (A_0(z) + B_1(z) + B_2(z)) into shift-eigenvalue components gives the exact equivalence f(z+c)^2 + f(z-c)^2 = f(z)^2 iff B_1(z)^2 + 2 A_0(z) B_2(z) = 0. Disjoint from Section 2 / Theorem 2.1 (open PR #1842). Formalized in 1,405 lines of standalone Init-only Lean 4.36.0 (11 exported theorems using only [] / [propext] / [propext, Quot.sound], zero Classical.choice) plus portable Python verification.",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Refutes Theorem 3.2(I) of arXiv:2502.02940 via an explicit elementary entire counterexample with non-constant shift ratio and gives the complete shift-eigenspace classification for the symmetric case c_2 = -c_1 of Liu-Yang Open Problem 2 in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Refutes Theorem 3.2(I) of arXiv:2502.02940 via an explicit entire counterexample and proves the complete bidirectional shift-eigenspace classification for f(z+c)^2 + f(z-c)^2 = f(z)^2 in Lean 4.",
+    "why_it_matters": "Exposes a concrete counterexample and proof gap in Case 3 of Theorem 3.2(I) (Feb 2025) and completely classifies the symmetric c_2 = -c_1 regime of Liu & Yang's Open Problem 2.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 1,405-line standalone Init-only Lean 4.36.0 formalization over Z[zeta_12] and Laurent polynomials proving all 11 exported theorems without Classical.choice.",
+    "if_scaled": "The 3-component shift-eigenspace decomposition could be tested on higher-commensurability rational shift ratios c_2 / c_1 in Q for Fermat-type difference equations.",
+    "limits": "Refutes Theorem 3.2(I) and classifies the symmetric case c_2 = -c_1 of Open Problem 2; general incommensurable shifts (c_1, c_2) remain open, and Section 2 (PR #1842) is excluded."
+  },
+  "proof_file": "artifacts/sntnthb-fermat-two-shift/FermatTwoShiftClassification.lean",
+  "artifact_file": "artifacts/sntnthb-fermat-two-shift/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2502.02940",
+    "https://github.com/sntntHb/fermat-two-shift-classification-lean4"
+  ],
+  "payload": {
+    "problem_id": "FORM-21034",
+    "subproblem": "Refutation of Theorem 3.2(I) (lines 412-440) and complete symmetric c_2 = -c_1 classification of Open Problem 2 (line 405) in arXiv:2502.02940 (excludes Section 2 / PR #1842)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "FermatTwoShiftClassification.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "FermatTwoShiftClassification.counterexample_solves_equation",
+        "FermatTwoShiftClassification.counterexample_nonconstant_ratio"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-fermat-two-shift/verify_all.py"
+  }
+}
