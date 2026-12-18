@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "title": "Finite four-round flagged CSS-memory circuit distances at 2,750, 13,780 and 22,110 data qubits",
+  "entrypoint": {
+    "script": "replay_flagged.py",
+    "command": "python3 replay_flagged.py"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "requirements": "requirements.txt",
+    "hardware": "CPU with enough RAM to construct a 48,642-wire Stim circuit"
+  },
+  "random_seed": 975000,
+  "deterministic_notes": "Exact distances use exhaustive local transfer, static code certificates, and physical witnesses. The 2,750-qubit Stim sanity trials use seed offsets from 975000. The large controls use offsets from 594000. The paired decoder sweep starts at seed 843913. A fresh 512-shot replication at a selected noise point starts at 2380171. Seeded counts can vary with Stim version and instruction set. Every shot is retained.",
+  "datasets": [
+    {
+      "name": "Published 2750-qubit five-block CSS parity checks, regenerated from the group action",
+      "url": "https://raw.githubusercontent.com/SkyMason/unsolved-science/06269ed3a856f11a3179771b86b4fc417fbd3f5e/submissions/solutions/PHYS-0001/artifacts/skymason-five-block-cayley-distance-ten/solution.json.gz",
+      "sha256": "264ca9f7829fd626ea1019dba48f3b4a83f6ddc8557dff5bdce1e6db14487af5",
+      "version": "06269ed3a856f11a3179771b86b4fc417fbd3f5e",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "CIRCUIT.md",
+      "sha256": "aababd838912efa515869ce3ebe5845d5f6a07b336b8514a8e417ec83c10d77d"
+    },
+    {
+      "path": "d11_four_rounds.json",
+      "sha256": "a5fefed306791a4aedd0c21463524dc5e44dff7521723124f0950aafdf5c2404"
+    },
+    {
+      "path": "d12_four_rounds.json",
+      "sha256": "11cf0837dec351dffd1fd2a0489517dc9b82d6e0f2bd8bc6e60fb9800fd175e3"
+    },
+    {
+      "path": "decoder_controls.py",
+      "sha256": "92ce0334aaa1beef2111471dc792f8fa12e4cd1339b3de088506f260a3b5a9e1"
+    },
+    {
+      "path": "decoder_fresh.json",
+      "sha256": "90f89bb239c4f6b7806b480e1de0dea025606859aa280e33d6926be7d7a8c67d"
+    },
+    {
+      "path": "decoder_sweep.json",
+      "sha256": "addc09fc89da6f1ae2315c83006e10062281123e7ec58da8d11ee0986ab0be9a"
+    },
+    {
+      "path": "flag_decoder.py",
+      "sha256": "41ff34568e5630623784dabed91d301f0c6c642185fa3f75b0a133e35a78b046"
+    },
+    {
+      "path": "flag_memory.py",
+      "sha256": "4249ac37b820b0691d58d3b6b7704c61b4c7bec0f6054e894aa96aec267619b2"
+    },
+    {
+      "path": "flag_proof.md",
+      "sha256": "ceae87348da4c354d437dcb175135b07793f8d988ec6627c563ce747e2c3f7d2"
+    },
+    {
+      "path": "flag_transfer.py",
+      "sha256": "cc41b80933aec28cef858698115fb39f6979fbc2151f9865900ed42072463242"
+    },
+    {
+      "path": "large_memory.py",
+      "sha256": "9002c98ed2ef0442b2f2e59340aa6a0e267d1b7ae171f21b4dace74e266d81fa"
+    },
+    {
+      "path": "local_dynamic.py",
+      "sha256": "0086d089247d05bcea94f3d673d1e9a3d11eede0499d56934997e4871a7085df"
+    },
+    {
+      "path": "memory_receipt.json",
+      "sha256": "26991ec732b4bff83ef616863e4b00efaa35d54304a464fbbc54f77124b91590"
+    },
+    {
+      "path": "replay_flagged.py",
+      "sha256": "55c1e9583d6c16b5dcd032e2fc8dd31e79ce04ecaaeae4b722c4cc7f9ae7178d"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "7b0518d2cd3a0b9a47d716f085afb9441a496709dedd3263c01d18b9a7f39fb2"
+    },
+    {
+      "path": "static_matrices.py",
+      "sha256": "05e847e86fae3863b569ccb710dbecea8031952f6b4088aef48d15487ddaa99e"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "X and Z four-round circuit distance for n=2750",
+      "value": 10
+    },
+    {
+      "metric": "X and Z four-round circuit distance for n=13780",
+      "value": 11
+    },
+    {
+      "metric": "X and Z four-round circuit distance for n=22110",
+      "value": 12
+    }
+  ]
+}

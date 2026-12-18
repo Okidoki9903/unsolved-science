@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "OpenAI Codex"
+  ],
+  "summary": "Two flags per active check preserve four-round circuit distances 10, 11 and 12 in three weight-six CSS memories.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "proof_file": "artifacts/skymason-flagged-finite-circuit-distances/repro.json",
+  "reduction": {
+    "target": "Circuit-distance loss in weight-six CSS extraction under circuit-level depolarizing noise for PHYS-0001",
+    "argument": "For the Chamberland-Beverland weight-six gadget, two independent exhaustive calculations on 8192 local outcome states verify the all-fault, zero-flag sectorwise bound. Every active or idle faulty operation can be attributed to a check or a singleton data contribution. The final and temporal detectors force terminal syndrome zero. Thus an undetected logical requires at least the appropriate static distance in faulty physical locations. Stim checks exact matching upper witnesses in both memory bases over four rounds. Tests cover all 554 logical observables on the 2750 code and one chosen observable per basis on each larger code. The static lower bound holds for every logical. All noisy samples are retained. A decoded family threshold remains open."
+  },
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/3875",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3893",
+    "https://quantum-journal.org/papers/q-2018-02-08-53/",
+    "https://doi.org/10.1103/PRXQuantum.1.010302"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The cited flag protocol supplies the local gadget, and PRs #3875 and #3893 supply static codes. This submission gives lower bounds and explicit four-round circuit witnesses for these three finite memories.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3875",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3893",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://quantum-journal.org/papers/q-2018-02-08-53/",
+        "relation": "related"
+      }
+    ],
+    "searched": [
+      "Unsolved Science PHYS-0001 PRs and their evidence",
+      "Quantum journal"
+    ]
+  },
+  "impact": {
+    "what": "Four rounds of syndrome extraction with two flags per active check give circuit distances ten, eleven and twelve on the three specified CSS memories.",
+    "why_it_matters": "The circuit certificates test whether faults can spread through a weight-six measurement enough to reduce the distance of these static codes.",
+    "honest_size": "brick",
+    "honest_size_reason": "These are three finite circuits using an existing flag gadget.",
+    "if_scaled": "The local checks and witness construction could test other CSS memories with the same measurement gadget.",
+    "limits": "The lower bounds cover all logical operators. Upper witnesses were checked in both bases, with one selected observable per basis on each larger code. Four-round circuit distance does not determine a decoded family threshold."
+  }
+}
