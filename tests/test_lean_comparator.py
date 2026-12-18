@@ -72,5 +72,27 @@ class Comparator(unittest.TestCase):
                 self.assertEqual(plan.read_text(encoding="utf-8"), "files=5\nmathlib=false\n")
 
 
+class ExportSelfTest(unittest.TestCase):
+    def test_negative_fixture_must_compile_before_rejection(self):
+        sandbox = os.environ.get("UNSOLVED_LEAN_TEST_SANDBOX") == "1"
+        if lean_check.lean_bin() is None and not sandbox:
+            self.skipTest("Lean toolchain not installed")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            broken = Path(tmp) / "Broken.lean"
+            broken.write_text("theorem incomplete : Nat :=\n", encoding="utf-8")
+            args = ["--require-compile", "--require-kernel-recheck", "--expect-fail", "--audit-only"]
+            if sandbox:
+                args.append("--sandbox")
+            proc = subprocess.run(
+                [sys.executable, str(ROOT / "tools/lean_check.py"), *args,
+                 str(SELFTEST / "audit_must_fail/CustomAxiom.lean"), str(broken)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+            self.assertIn("1/2 bad files rejected", proc.stdout)
+            self.assertIn("did not compile", proc.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
