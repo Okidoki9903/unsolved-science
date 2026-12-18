@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20438",
+  "title": "Reference gait on a held-out participant and incline",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py cache/Normalized.mat rerun",
+    "expected_runtime_minutes": 5
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 20261202,
+  "deterministic_notes": "Leg-balanced chronological stride selection. All reference participants distinct from the test subject. Exact 1,024 sign assignments and fixed whole-participant resampling.",
+  "datasets": [
+    {
+      "name": "Reznick et al., Michigan normal gait, original Normalized.mat",
+      "url": "https://ndownloader.figshare.com/files/28998063",
+      "sha256": "c83cad34fca5748dd565c212a335658c2e7ea0a5be1b162c6b7d70b010c03dae",
+      "license": "CC0-1.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "418700e6ea85a5e7b8c1b370a71505a815140f58a89579c17b1e0163f27daabb"
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "8afd22a89c35df9b8f5ab655526f33d4a776a7b57143c231fb38539a230ae75e"
+    },
+    {
+      "path": "code/analyze.py",
+      "sha256": "88cd92098700a5ce597ddf9c6765f1a63fac7726fbc821958b4635a8286e2ffc"
+    },
+    {
+      "path": "code/audit.py",
+      "sha256": "ed2dc881499a63febc1e4b403ed47f1a7ed248cf06025f6cd56aef34d678f363"
+    },
+    {
+      "path": "code/extract_data.py",
+      "sha256": "02804813bc0825cad567c31072f0064aff6e016f3d90e7d519203d28f4ee8b71"
+    },
+    {
+      "path": "code/fetch_data.py",
+      "sha256": "0b3b48b090b6be9334e5cf78e2cd463f0adbd9739df550b90a587b89edc13047"
+    },
+    {
+      "path": "code/plot_results.py",
+      "sha256": "63a0e7bb0b9562812694ccaa2c579f6ff6abfe4ca121237183f2096dbdb854bb"
+    },
+    {
+      "path": "figures/reference_errors.png",
+      "sha256": "e50738df69cf71da2f5ea5226c6b0bbf03cf1aff1813def67de9f0d94ac8b92d"
+    },
+    {
+      "path": "protocol.json",
+      "sha256": "7da5ddb912ccf0a5ba43abdf9625c8d3fa600b2d12a31a65f9280b6906695a1e"
+    },
+    {
+      "path": "protocol_addendum.json",
+      "sha256": "2bd2c4756945ee84419d6289353f387a7a67e6275c978d512dcbd2e7771dc108"
+    },
+    {
+      "path": "protocol_addendum_initial.json",
+      "sha256": "2ab37e4da300a5a625ab529ea61ef0d3a36c1fc6228fc1ac32180715c080cb78"
+    },
+    {
+      "path": "protocol_initial_stopped.json",
+      "sha256": "e1ac48c59317a8cb04efdfd1af60b3ade31a668995c805d78271d5c388fb43ab"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "53ca20178ef10163c5b266fb032006ebda146477173d41ea579d28837789d2b2"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "fc8c55d9872a6b2d7bfcd7165aba223db67d6bfa461960fc51f6f8c8f5303e73"
+    },
+    {
+      "path": "results/addendum_freeze.json",
+      "sha256": "67d189ad942b75b9e47541a9ec8de90683b3dae311d2c4029e130cd7475d02ce"
+    },
+    {
+      "path": "results/addendum_freeze_initial.json",
+      "sha256": "f49b2e9b15830c68775b250b34efa5f3ec8e8615c1ccb7892c4f132dd7491437"
+    },
+    {
+      "path": "results/protocol_freeze.json",
+      "sha256": "cfd4e728c29f3e61c0b59c557393c448ba01088ddbaf59b53151bcad877d12e2"
+    },
+    {
+      "path": "results/protocol_freeze_initial.json",
+      "sha256": "43c9a75f94b86a36d8c90060433e44eb9a3a9ecaad9ecbde253292b0af5e0caa"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "participants",
+      "value": 10,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "heldout_nonlevel_leg_strides",
+      "value": 800,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "interpolation_ankle_level_rmse",
+      "value": 5.436518086362041,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "interpolation_ankle_linear_rmse",
+      "value": 4.262226926104208,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "interpolation_knee_level_rmse",
+      "value": 8.687710427433164,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "interpolation_knee_linear_rmse",
+      "value": 6.402165169792434,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "ankle_participants_improving",
+      "value": 9,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "knee_participants_improving",
+      "value": 8,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "extrapolation_knee_rmse",
+      "value": 8.1260093088361,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "extrapolation_knee_same_condition_rmse",
+      "value": 6.783806098663717,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "joint_samples_directly_checked",
+      "value": 300000,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    }
+  ]
+}
