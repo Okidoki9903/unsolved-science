@@ -236,6 +236,37 @@ def _write_feed(root: Path, entries: list[dict]) -> None:
 
 
 class SyncMissingTests(unittest.TestCase):
+    def test_doi_lookup_skips_release_snapshot(self) -> None:
+        problem_id = "CS-0001"
+        entry = {"problem_id": problem_id, "title": "Tensor rank", "handle": "contributor"}
+        other = {"problem_id": PHYS, "title": "Warp bound", "handle": "contributor"}
+        snapshot = {
+            "id": 3141,
+            "doi": "10.5281/zenodo.3141",
+            "metadata": zp.build_metadata(
+                [entry, other], [{}, {}], sha=FIXED_SHA, all_verified=True, release_tag="v1.0.0"
+            ),
+        }
+        per_problem = {
+            "id": 4242,
+            "doi": "10.5281/zenodo.4242",
+            "metadata": zp.build_metadata(
+                [entry], [{}], sha=FIXED_SHA, all_verified=False, release_tag=None
+            ),
+        }
+        for source in ("records", "depositions"):
+            with self.subTest(source=source):
+                records = [snapshot, per_problem]
+                response = {"hits": {"hits": records if source == "records" else []}}
+                depositions = [{**record, "submitted": True} for record in records]
+                request = mock.Mock(side_effect=[(200, response), (200, response), (200, depositions)])
+                result = zp.existing_zenodo_doi(
+                    problem_id, token="test-token", sandbox=False, http_request=request
+                )
+                self.assertIsNotNone(result)
+                self.assertEqual(result["doi"], per_problem["doi"])
+                self.assertEqual(result["source"], source)
+
     def test_dry_run_on_real_repo_skips_phys_0005_and_writes_nothing(self) -> None:
         before = (ROOT / "web" / "data" / "dois.json").read_text(encoding="utf-8")
         with tempfile.TemporaryDirectory() as tmp:
