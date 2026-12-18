@@ -103,6 +103,14 @@ class EvidenceLadderUnitTests(unittest.TestCase):
             ),
             "claimed_unverified",
         )
+        self.assertEqual(
+            sl.evidence_level_for(
+                {"contribution_type": "milestone", "triage": {"status": "retracted"}},
+                kind="machine",
+                report={"claim_type": "dev_set_benchmark"},
+            ),
+            "claimed_unverified",
+        )
 
     def test_verified_showcase_emits_evidence_ladder(self) -> None:
         payload = bc.verified_showcase()
@@ -143,6 +151,83 @@ class EvidenceLadderUnitTests(unittest.TestCase):
         self.assertEqual(ladder["machine_checked_partial"], 1)
         self.assertEqual(ladder["formalized_known_result"], 1)
         self.assertEqual(ladder["milestone"], 1)
+        self.assertEqual(summary["solved"], ladder["machine_checked_solution"])
+        self.assertEqual(summary["verified_solutions"], 1)
+        self.assertEqual(summary["in_progress"], 3)
+        self.assertGreaterEqual(summary["open"], 0)
+
+    def test_retracted_and_claimed_unverified_triage_excluded_from_showcase_and_solved(self) -> None:
+        import compute_tiers as ct
+
+        retracted_sol = sl.Result(
+            path="submissions/solutions/CS-0001/retracted.json",
+            ok=True,
+            data={
+                "problem_id": "CS-0001",
+                "contribution_type": "solution",
+                "github_handle": "alice",
+                "date": "2026-11-30",
+                "summary": "retracted claim",
+                "models_or_engines": ["lean4"],
+                "triage": {"status": "retracted", "reason": "withdrawn", "source": "test"},
+            },
+            verifier_report={"ok": True},
+        )
+        retracted_ms = sl.Result(
+            path="submissions/solutions/PHYS-0001/retracted-ms.json",
+            ok=True,
+            data={
+                "problem_id": "PHYS-0001",
+                "contribution_type": "milestone",
+                "milestone_id": "PHYS-0001.M1",
+                "github_handle": "bob",
+                "date": "2026-11-30",
+                "summary": "retracted milestone",
+                "models_or_engines": ["lean4"],
+                "triage": {"status": "retracted", "reason": "withdrawn", "source": "test"},
+            },
+            verifier_report={"ok": True},
+        )
+        dev_bench_sol = sl.Result(
+            path="submissions/solutions/HLTH-0001/dev-sol.json",
+            ok=True,
+            data={
+                "problem_id": "HLTH-0001",
+                "contribution_type": "solution",
+                "github_handle": "carol",
+                "date": "2026-11-30",
+                "summary": "dev-set benchmark",
+                "models_or_engines": ["python"],
+            },
+            verifier_report={"ok": True, "claim_type": "dev_set_benchmark"},
+        )
+        orphan = sl.Result(
+            path="submissions/solutions/REMOVED-9999/orphan.json",
+            ok=True,
+            data={
+                "problem_id": "REMOVED-9999",
+                "contribution_type": "solution",
+                "github_handle": "dan",
+                "date": "2026-11-30",
+                "summary": "orphan catalog id",
+                "models_or_engines": ["lean4"],
+            },
+            verifier_report={"ok": True},
+        )
+        showcase = bc.verified_showcase([retracted_sol, retracted_ms])
+        self.assertEqual(showcase["counts"]["total"], 0)
+        self.assertEqual(sum(showcase["evidence_counts"].values()), showcase["counts"]["total"])
+        summary = bc.progress_summary([retracted_sol, retracted_ms, dev_bench_sol, orphan], [])
+        self.assertEqual(summary["solved"], 0)
+        self.assertEqual(summary["verified_milestones"], 1)
+        self.assertEqual(summary["problems_with_milestones"], 1)
+        self.assertEqual(summary["claimed_unverified"], 2)
+        self.assertEqual(summary["claimed_unverified_submissions"], 1)
+        self.assertEqual(summary["in_progress"], 3)
+        self.assertGreaterEqual(summary["open"], 0)
+        self.assertEqual(sum(summary["evidence_ladder"].values()), summary["total_problems"])
+        tier = ct.compute_submission_tier(ROOT / retracted_sol.path, retracted_sol.data, kind="lean4", offline=True)
+        self.assertEqual((tier["tier"], tier["multiplier"]), ("T0", 0.0))
 
     def test_frontend_hooks_present(self) -> None:
         app = (ROOT / "web" / "assets" / "app.js").read_text(encoding="utf-8")
