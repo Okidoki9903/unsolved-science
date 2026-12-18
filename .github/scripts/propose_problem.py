@@ -23,6 +23,9 @@ from pathlib import Path
 from typing import Any, Iterable
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+from impact_context import classify as classify_real_world_impact  # noqa: E402
+
 DEFAULT_REPO = os.environ.get("GITHUB_REPOSITORY", "Okidoki9903/unsolved-science")
 API_ROOT = "https://api.github.com"
 MARKER = "<!-- unsolved-propose-problem -->"
@@ -313,7 +316,13 @@ def update_manifest_for_new_problem(root: Path, problem: dict[str, Any], shard: 
     rank = problem.get("impact_rank") or "frontier"
     by_impact[rank] = int(by_impact.get(rank) or 0) + 1
     rwi = manifest.setdefault("by_real_world_impact", {})
-    rwi["other"] = int(rwi.get("other") or 0) + 1
+    impact = classify_real_world_impact(problem)
+    category = "high" if impact["high"] else "other"
+    rwi[category] = int(rwi.get(category) or 0) + 1
+    if impact["high"]:
+        by_area = rwi.setdefault("by_area", {})
+        area = impact["area"]
+        by_area[area] = int(by_area.get(area) or 0) + 1
     path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
