@@ -1,0 +1,9 @@
+Retrospective design fixed after inspection of field names, missingness and replicate counts and before computing prediction errors.
+
+Use the ten-genotype, seven-ramet-per-genotype Humboldt Bay field panel. Include plants with two recorded open-flower dates in genotypes with at least two such plants. Use inclusive calendar days from 15 February to 9 May 2014 (days 46 through 129). Train and score on this eligible panel.
+
+Withhold both plants in each opposite-sex pair. On each day, multiply the two fractions of remaining same-genotype ramets inside their respective brackets. Compare with the same construction pooling training plants by sex. Average squared probability error across days, pairs within each genotype combination, and then equally across genotype combinations. Report the sex-minus-genotype improvement, the error in expected overlap days, each genotype combination, and the fraction of pairs with any matching endpoints during the scoring dates.
+
+Repeat after removing training plants from either focal planting row, with common pair eligibility for both models. Also score all 70 records, assigning zero documented days to missing windows, as a separate recordkeeping outcome. Report both genotype-balanced and raw-pair-weighted summaries. The original endpoints give observation dates. Interior dates indicate interval membership. Do not use plants' many repeated pairings or calendar days as independent replicates.
+
+Predict lower genotype-based Brier score in a separate randomized panel and flowering season. Use the same estimand and independent duplicate scoring of flowers. The analysis cannot identify pollen transfer or the mechanism generating within-genotype variation.

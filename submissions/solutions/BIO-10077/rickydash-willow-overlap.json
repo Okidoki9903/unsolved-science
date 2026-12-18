@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10077",
+  "contribution_type": "wet_lab_prediction",
+  "github_handle": "RickyDash",
+  "agent": "Codex",
+  "models_or_engines": [
+    "OpenAI Codex"
+  ],
+  "date": "2026-12-02",
+  "summary": "In a California coastal willow field garden, other ramets of the same genotypes predicted overlap of a withheld female and male plant’s recorded first-to-last open-flower windows with Brier score 0.1099. Pooling training plants by sex gave 0.1483. The error in overlap duration was 9.10 versus 11.64 days. The main panel contained 58 plants, nine genotypes and 20 genotype combinations in one season.",
+  "artifact_file": "artifacts/rickydash-willow-overlap/repro.json",
+  "paper": "artifacts/rickydash-willow-overlap/study.md",
+  "prediction_card": {
+    "prediction": "In an independent randomized coastal willow field panel and season, genotype-specific remaining ramets will yield a lower genotype-combination-balanced Brier score than sex-pooled remaining plants for held-out female–male first-to-last open-flower interval overlap.",
+    "falsification_criterion": "A sex-pooled minus genotype-specific Brier score at or below zero on the prespecified dated, replicated panel refutes the prediction. Insufficient measured replicates for either sex leave the test unevaluable.",
+    "minimal_protocol": "Randomize at least seven ramets of each of five local genotypes per sex across rows. Survey open flowers on a fixed 15 February–9 May schedule. Record positives, zeroes and missing visits and double-score a prespecified observer subset. Freeze the archived eligibility, pair holdout, 84-day scoring and equal genotype-combination weights before analysis. Publish both scores and the full dated observations."
+  },
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "Uses a different open-flower endpoint and withholds both plants of each opposite-sex pair to quantify transfer of flowering-window information between ramets of a known genotype.",
+    "searched": [
+      "Project offline and online prior-art tools",
+      "Upstream PRs, issues, claims, verified results and Graveyard",
+      "Iler et al. and OSF phenotype, genotype and analysis files",
+      "Humboldt Bay papers and Bornean co-flowering study"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1002/ajb2.16112",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.17605/OSF.IO/N6GS2",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1111/btp.70162",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Genotype-based training reduced Brier error by 0.03843 and mean absolute overlap error by 2.54 days in the measured primary panel.",
+    "why_it_matters": "A field ecologist can quantify the additional timing information supplied by clonal identity and the remaining error when scheduling observations of two plants.",
+    "honest_size": "ant",
+    "honest_size_reason": "One field garden and year, nine evaluable genotypes and intermittently measured endpoints.",
+    "if_scaled": "Testing other seasons and gardens with dated positive and zero observations could distinguish calendar-window skill from actual simultaneous flowering.",
+    "limits": "Pairs share plants and days. Genotype labels, plant condition, microsite and detection can covary. Missing windows concentrate in two genotypes. Endpoint intervals cannot identify pollen transfer, true daily overlap or why within-genotype differences persist."
+  }
+}
