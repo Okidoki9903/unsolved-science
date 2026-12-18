@@ -1,0 +1,452 @@
+[
+  {
+    "argv": [
+      "$WORK/downloads/viash",
+      "build",
+      "src/metrics/accuracy/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "$WORK/original/target/accuracy"
+    ],
+    "cwd": "original",
+    "exit": 0,
+    "log": "original_build_accuracy.log",
+    "name": "original_build_accuracy",
+    "peak_rss_kib": 171696,
+    "wall_s": 1.674
+  },
+  {
+    "argv": [
+      "$WORK/downloads/viash",
+      "build",
+      "src/metrics/f1/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "$WORK/original/target/f1"
+    ],
+    "cwd": "original",
+    "exit": 0,
+    "log": "original_build_f1.log",
+    "name": "original_build_f1",
+    "peak_rss_kib": 169612,
+    "wall_s": 1.574
+  },
+  {
+    "argv": [
+      "$WORK/downloads/viash",
+      "build",
+      "src/metrics/accuracy/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "$WORK/fixed/target/accuracy"
+    ],
+    "cwd": "fixed",
+    "exit": 0,
+    "log": "fixed_build_accuracy.log",
+    "name": "fixed_build_accuracy",
+    "peak_rss_kib": 168240,
+    "wall_s": 2.023
+  },
+  {
+    "argv": [
+      "$WORK/downloads/viash",
+      "test",
+      "src/metrics/accuracy/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable"
+    ],
+    "cwd": "fixed",
+    "exit": 0,
+    "log": "fixed_test_accuracy.log",
+    "name": "fixed_test_accuracy",
+    "peak_rss_kib": 171160,
+    "wall_s": 23.033
+  },
+  {
+    "argv": [
+      "$WORK/downloads/viash",
+      "build",
+      "src/metrics/f1/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable",
+      "-o",
+      "$WORK/fixed/target/f1"
+    ],
+    "cwd": "fixed",
+    "exit": 0,
+    "log": "fixed_build_f1.log",
+    "name": "fixed_build_f1",
+    "peak_rss_kib": 171284,
+    "wall_s": 2.083
+  },
+  {
+    "argv": [
+      "$WORK/downloads/viash",
+      "test",
+      "src/metrics/f1/config.vsh.yaml",
+      "-c",
+      ".engines := []",
+      "--runner",
+      "executable"
+    ],
+    "cwd": "fixed",
+    "exit": 0,
+    "log": "fixed_test_f1.log",
+    "name": "fixed_test_f1",
+    "peak_rss_kib": 173248,
+    "wall_s": 44.671
+  },
+  {
+    "argv": [
+      "$WORK/original/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/downloads/solution.h5ad",
+      "--input_prediction",
+      "$WORK/downloads/prediction.h5ad",
+      "--output",
+      "$WORK/scores/original_original_original_accuracy.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "log": "original_original_original_accuracy.log",
+    "name": "original_original_original_accuracy",
+    "peak_rss_kib": 160824,
+    "wall_s": 1.638
+  },
+  {
+    "argv": [
+      "$WORK/original/target/f1/f1",
+      "--input_solution",
+      "$WORK/downloads/solution.h5ad",
+      "--input_prediction",
+      "$WORK/downloads/prediction.h5ad",
+      "--output",
+      "$WORK/scores/original_original_original_f1.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "log": "original_original_original_f1.log",
+    "name": "original_original_original_f1",
+    "peak_rss_kib": 166948,
+    "wall_s": 1.133
+  },
+  {
+    "argv": [
+      "$WORK/original/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/solution-categorical.h5ad",
+      "--input_prediction",
+      "$WORK/prediction-categorical.h5ad",
+      "--output",
+      "$WORK/scores/original_categorical_categorical_accuracy.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "log": "original_categorical_categorical_accuracy.log",
+    "name": "original_categorical_categorical_accuracy",
+    "peak_rss_kib": 160408,
+    "wall_s": 1.242
+  },
+  {
+    "argv": [
+      "$WORK/original/target/f1/f1",
+      "--input_solution",
+      "$WORK/solution-categorical.h5ad",
+      "--input_prediction",
+      "$WORK/prediction-categorical.h5ad",
+      "--output",
+      "$WORK/scores/original_categorical_categorical_f1.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "log": "original_categorical_categorical_f1.log",
+    "name": "original_categorical_categorical_f1",
+    "peak_rss_kib": 167112,
+    "wall_s": 1.191
+  },
+  {
+    "argv": [
+      "$WORK/original/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/solution-categorical.h5ad",
+      "--input_prediction",
+      "$WORK/prediction-string-array.h5ad",
+      "--output",
+      "$WORK/scores/original_categorical_string-array_accuracy.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 1,
+    "log": "original_categorical_string-array_accuracy.log",
+    "name": "original_categorical_string-array_accuracy",
+    "peak_rss_kib": 160732,
+    "wall_s": 1.182
+  },
+  {
+    "argv": [
+      "$WORK/original/target/f1/f1",
+      "--input_solution",
+      "$WORK/solution-categorical.h5ad",
+      "--input_prediction",
+      "$WORK/prediction-string-array.h5ad",
+      "--output",
+      "$WORK/scores/original_categorical_string-array_f1.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 1,
+    "log": "original_categorical_string-array_f1.log",
+    "name": "original_categorical_string-array_f1",
+    "peak_rss_kib": 165656,
+    "wall_s": 1.546
+  },
+  {
+    "argv": [
+      "$WORK/original/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/solution-string-array.h5ad",
+      "--input_prediction",
+      "$WORK/prediction-categorical.h5ad",
+      "--output",
+      "$WORK/scores/original_string-array_categorical_accuracy.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 1,
+    "log": "original_string-array_categorical_accuracy.log",
+    "name": "original_string-array_categorical_accuracy",
+    "peak_rss_kib": 160360,
+    "wall_s": 1.148
+  },
+  {
+    "argv": [
+      "$WORK/original/target/f1/f1",
+      "--input_solution",
+      "$WORK/solution-string-array.h5ad",
+      "--input_prediction",
+      "$WORK/prediction-categorical.h5ad",
+      "--output",
+      "$WORK/scores/original_string-array_categorical_f1.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 1,
+    "log": "original_string-array_categorical_f1.log",
+    "name": "original_string-array_categorical_f1",
+    "peak_rss_kib": 165712,
+    "wall_s": 1.185
+  },
+  {
+    "argv": [
+      "$WORK/original/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/solution-string-array.h5ad",
+      "--input_prediction",
+      "$WORK/prediction-string-array.h5ad",
+      "--output",
+      "$WORK/scores/original_string-array_string-array_accuracy.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 1,
+    "log": "original_string-array_string-array_accuracy.log",
+    "name": "original_string-array_string-array_accuracy",
+    "peak_rss_kib": 160400,
+    "wall_s": 1.193
+  },
+  {
+    "argv": [
+      "$WORK/original/target/f1/f1",
+      "--input_solution",
+      "$WORK/solution-string-array.h5ad",
+      "--input_prediction",
+      "$WORK/prediction-string-array.h5ad",
+      "--output",
+      "$WORK/scores/original_string-array_string-array_f1.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 1,
+    "log": "original_string-array_string-array_f1.log",
+    "name": "original_string-array_string-array_f1",
+    "peak_rss_kib": 165324,
+    "wall_s": 1.518
+  },
+  {
+    "argv": [
+      "$WORK/fixed/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/downloads/solution.h5ad",
+      "--input_prediction",
+      "$WORK/downloads/prediction.h5ad",
+      "--output",
+      "$WORK/scores/fixed_original_original_accuracy.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "log": "fixed_original_original_accuracy.log",
+    "name": "fixed_original_original_accuracy",
+    "peak_rss_kib": 160904,
+    "wall_s": 1.296
+  },
+  {
+    "argv": [
+      "$WORK/fixed/target/f1/f1",
+      "--input_solution",
+      "$WORK/downloads/solution.h5ad",
+      "--input_prediction",
+      "$WORK/downloads/prediction.h5ad",
+      "--output",
+      "$WORK/scores/fixed_original_original_f1.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "log": "fixed_original_original_f1.log",
+    "name": "fixed_original_original_f1",
+    "peak_rss_kib": 167048,
+    "wall_s": 1.839
+  },
+  {
+    "argv": [
+      "$WORK/fixed/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/solution-categorical.h5ad",
+      "--input_prediction",
+      "$WORK/prediction-categorical.h5ad",
+      "--output",
+      "$WORK/scores/fixed_categorical_categorical_accuracy.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "log": "fixed_categorical_categorical_accuracy.log",
+    "name": "fixed_categorical_categorical_accuracy",
+    "peak_rss_kib": 160940,
+    "wall_s": 1.159
+  },
+  {
+    "argv": [
+      "$WORK/fixed/target/f1/f1",
+      "--input_solution",
+      "$WORK/solution-categorical.h5ad",
+      "--input_prediction",
+      "$WORK/prediction-categorical.h5ad",
+      "--output",
+      "$WORK/scores/fixed_categorical_categorical_f1.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "log": "fixed_categorical_categorical_f1.log",
+    "name": "fixed_categorical_categorical_f1",
+    "peak_rss_kib": 167060,
+    "wall_s": 1.784
+  },
+  {
+    "argv": [
+      "$WORK/fixed/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/solution-categorical.h5ad",
+      "--input_prediction",
+      "$WORK/prediction-string-array.h5ad",
+      "--output",
+      "$WORK/scores/fixed_categorical_string-array_accuracy.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "log": "fixed_categorical_string-array_accuracy.log",
+    "name": "fixed_categorical_string-array_accuracy",
+    "peak_rss_kib": 160960,
+    "wall_s": 1.195
+  },
+  {
+    "argv": [
+      "$WORK/fixed/target/f1/f1",
+      "--input_solution",
+      "$WORK/solution-categorical.h5ad",
+      "--input_prediction",
+      "$WORK/prediction-string-array.h5ad",
+      "--output",
+      "$WORK/scores/fixed_categorical_string-array_f1.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "log": "fixed_categorical_string-array_f1.log",
+    "name": "fixed_categorical_string-array_f1",
+    "peak_rss_kib": 166944,
+    "wall_s": 1.857
+  },
+  {
+    "argv": [
+      "$WORK/fixed/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/solution-string-array.h5ad",
+      "--input_prediction",
+      "$WORK/prediction-categorical.h5ad",
+      "--output",
+      "$WORK/scores/fixed_string-array_categorical_accuracy.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "log": "fixed_string-array_categorical_accuracy.log",
+    "name": "fixed_string-array_categorical_accuracy",
+    "peak_rss_kib": 161116,
+    "wall_s": 1.274
+  },
+  {
+    "argv": [
+      "$WORK/fixed/target/f1/f1",
+      "--input_solution",
+      "$WORK/solution-string-array.h5ad",
+      "--input_prediction",
+      "$WORK/prediction-categorical.h5ad",
+      "--output",
+      "$WORK/scores/fixed_string-array_categorical_f1.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "log": "fixed_string-array_categorical_f1.log",
+    "name": "fixed_string-array_categorical_f1",
+    "peak_rss_kib": 167564,
+    "wall_s": 1.325
+  },
+  {
+    "argv": [
+      "$WORK/fixed/target/accuracy/accuracy",
+      "--input_solution",
+      "$WORK/solution-string-array.h5ad",
+      "--input_prediction",
+      "$WORK/prediction-string-array.h5ad",
+      "--output",
+      "$WORK/scores/fixed_string-array_string-array_accuracy.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "log": "fixed_string-array_string-array_accuracy.log",
+    "name": "fixed_string-array_string-array_accuracy",
+    "peak_rss_kib": 160700,
+    "wall_s": 1.238
+  },
+  {
+    "argv": [
+      "$WORK/fixed/target/f1/f1",
+      "--input_solution",
+      "$WORK/solution-string-array.h5ad",
+      "--input_prediction",
+      "$WORK/prediction-string-array.h5ad",
+      "--output",
+      "$WORK/scores/fixed_string-array_string-array_f1.h5ad"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "log": "fixed_string-array_string-array_f1.log",
+    "name": "fixed_string-array_string-array_f1",
+    "peak_rss_kib": 167248,
+    "wall_s": 1.383
+  }
+]
