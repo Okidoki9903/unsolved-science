@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import pathlib
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -26,6 +27,30 @@ def _load(rel: str):
 
 
 class VerifierClaimTypeTests(unittest.TestCase):
+    def test_hlth_reports_score_overflow_as_valid_json(self) -> None:
+        verifier = ROOT / "verifiers/hlth-0001-nowcasting/verify.py"
+        example = verifier.with_name("example_baseline_submission.json")
+        cases = {
+            "weekly score": (1e307, 2e307, 3e307, 4e307, 5e307),
+            "mean score": (-7e307, -7e307, 1e308, 1e308, 1e308),
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            submission = pathlib.Path(tmp) / "forecast.json"
+            for case, quantiles in cases.items():
+                with self.subTest(case=case):
+                    payload = json.loads(example.read_text(encoding="utf-8"))
+                    for prediction in payload["predictions"]:
+                        prediction.update(zip(("q05", "q25", "median", "q75", "q95"), quantiles))
+                    submission.write_text(json.dumps(payload, allow_nan=False), encoding="utf-8")
+                    proc = subprocess.run(
+                        [sys.executable, str(verifier), str(submission)], capture_output=True, text=True,
+                    )
+                    self.assertEqual(proc.returncode, 1, proc.stderr)
+                    report = json.loads(proc.stdout)
+                    json.dumps(report, allow_nan=False)
+                    self.assertFalse(report["verified"])
+                    self.assertIn("weighted interval score", report["error"])
+
     def test_hlth_and_phys_reports_include_claim_type_and_unchecked_targets(self) -> None:
         hlth = _load("verifiers/hlth-0001-nowcasting/verify.py")
         hlth_payload = json.loads((ROOT / "verifiers/hlth-0001-nowcasting/example_baseline_submission.json").read_text(encoding="utf-8"))
