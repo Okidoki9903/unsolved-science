@@ -1,0 +1,77 @@
+{
+  "audit_kind": "exact_specification_inventory",
+  "audited_repository_commit": "a9760eb0b7129805cc53b0d8a660ae089b6441da",
+  "catalog": {
+    "adapter": "exact_numeric_verifier",
+    "criteria": "Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation, submitted via reproducible PR.",
+    "normalized_identical_statement_group_size": 286,
+    "record_count": 1,
+    "shard": "web/data/shards/physical-sciences.json",
+    "shard_sha256": "da5df51b348672e0d270d2cc257741ba56cea2d94c395c46bcdf24959e2d4d31",
+    "source_url": "https://doi.org/10.1070/pu2005v048n10abeh005820",
+    "spec_audit_status": "community_audit_needed",
+    "statement": "Peer-reviewed open frontier (2005, 82 citations) in Physics & Astronomy \u203a Astrophysics & Cosmology. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.",
+    "tier": "tier1_formal",
+    "title": "Matvei Bronstein and quantum gravity: 70th anniversary of the unsolved problem"
+  },
+  "conclusion": "no_machine_decidable_problem_is_currently_specified",
+  "decidable_contract_inventory": {
+    "catalog_key_presence": {
+      "acceptance_predicate": false,
+      "input_schema": false,
+      "output_schema": false,
+      "theorem_statement": false
+    },
+    "declared_verifier_path": "verifiers/pending/phys-20806",
+    "declared_verifier_path_exists": false,
+    "registered_machine_verifier": false,
+    "registered_verifier_problem_ids": [
+      "CS-0001",
+      "HLTH-0001",
+      "PHYS-0001"
+    ]
+  },
+  "formal_library_inventory": {
+    "lean_cosmology": {
+      "commit": "8a3926368b5b83c3d862422f4b72f24d8db96da5",
+      "lean_file_count": 2,
+      "matching_files_by_term": {
+        "bronstein": [],
+        "gravitational radius": [],
+        "graviton": [],
+        "planck length": [],
+        "planck mass": [],
+        "quantum gravity": [],
+        "schwarzschild": []
+      }
+    },
+    "physlib": {
+      "commit": "924dde1981d43eef02e759dc8b86788e4ce07fbf",
+      "lean_file_count": 1693,
+      "matching_files_by_term": {
+        "bronstein": [],
+        "gravitational radius": [],
+        "graviton": [],
+        "planck length": [],
+        "planck mass": [],
+        "quantum gravity": [],
+        "schwarzschild": [
+          "PhyslibAlpha/Relativity/General/Schwarzschild/IncompressibleSphere.lean",
+          "PhyslibAlpha.lean"
+        ]
+      }
+    }
+  },
+  "problem_id": "PHYS-20806",
+  "source_review": {
+    "article_type": "FROM THE HISTORY OF PHYSICS",
+    "finding": "The review reports Bronstein's operational measurability argument and explicitly characterizes that analysis as physical rather than formal mathematics; it does not state a closed theorem or numerical challenge.",
+    "official_pdf_sha256": "da35e44f8f549aaef847918114f27c30c6451f68af7159e4a3d6b1ba3204346b",
+    "provided_pdf_hash_verified": true,
+    "relevant_pages": [
+      1046,
+      1047,
+      1051
+    ]
+  }
+}
