@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KIT_DIR = ROOT / "scripts" / "cellgemma"
@@ -120,6 +121,42 @@ class CellGemmaKitTests(unittest.TestCase):
             self.assertEqual(no_w.returncode, 2)
             self.assertIn("--weights-dir", no_w.stderr)
             self.assertIn("huggingface-cli download", no_w.stderr)
+
+    def test_run_packages_mean_global_input_for_prompt_replay(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            baseline = root / "source.txt"
+            baseline.write_text("gene1 gene2\n", encoding="utf-8")
+            mean = root / "reference.txt"
+            mean.write_text(" gene2\n gene1 \n", encoding="utf-8")
+            out = root / "artifacts" / "run"
+            args = [
+                "--perturbation-kind", "clinical_treatment",
+                "--treatment-name", "synthetic fixture",
+                "--baseline-genes-file", str(baseline),
+                "--mean-global-genes-file", str(mean),
+                "--weights-dir", str(root / "weights"),
+                "--output-dir", str(out),
+                "--artifact-prefix", "artifacts/run",
+                "--seed", "42",
+            ]
+            with patch.object(rp, "compute_weight_hashes", return_value=[]), patch.object(
+                rp, "run_local_inference", return_value="+GENE1 -GENE2"
+            ) as inference:
+                self.assertEqual(rp.main(args), 0)
+
+            record = json.loads((out / "cell_response_prediction.json").read_text(encoding="utf-8"))
+            ref = record["cell"]["mean_global_genes"]
+            packaged = root / ref["file"]
+            self.assertEqual(packaged.read_bytes(), b"GENE2 GENE1\n")
+            self.assertEqual(ref["sha256"], pu.sha256_file(packaged))
+
+            prompt = pu.build_prompt(
+                pu.format_perturbation_spec(record["perturbation"]),
+                (out / "baseline_genes.txt").read_text(encoding="utf-8").split(),
+                packaged.read_text(encoding="utf-8").split(),
+            )
+            self.assertEqual(prompt, inference.call_args.args[1])
 
 
 if __name__ == "__main__":

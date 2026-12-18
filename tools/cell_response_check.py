@@ -166,6 +166,31 @@ def _validate_single_perturbation(
     return errs
 
 
+def _validate_mean_global_genes(submission_dir: pathlib.Path, entry: Any) -> list[str]:
+    field = "cell_response_prediction.cell.mean_global_genes"
+    if not isinstance(entry, dict):
+        return [f"{field} must be an object"]
+    relpath = entry.get("file")
+    checksum = entry.get("sha256")
+    if not isinstance(checksum, str) or not SHA256_RE.fullmatch(checksum):
+        return [f"{field}.sha256 must be 64 lowercase hex characters"]
+    target = resolve_artifact(submission_dir, relpath) if isinstance(relpath, str) else None
+    if target is None:
+        return [f"{field}.file must stay inside artifacts/"]
+    if not target.is_file():
+        return [f"{field}.file not found: {relpath}"]
+    try:
+        content = target.read_bytes()
+        genes = content.decode("utf-8")
+    except (OSError, UnicodeError) as exc:
+        return [f"{field}.file could not be read as UTF-8: {relpath}: {exc}"]
+    if hashlib.sha256(content).hexdigest() != checksum:
+        return [f"{field}.sha256 mismatch for {relpath}"]
+    if not genes.strip():
+        return [f"{field}.file is empty: {relpath}"]
+    return []
+
+
 def check_cell_response(
     submission_path: pathlib.Path,
     data: dict[str, Any],
@@ -220,6 +245,9 @@ def check_cell_response(
         base_tokens = baseline_target.read_text(encoding="utf-8", errors="replace").split()
         if not base_tokens:
             errs.append(f"cell_response_prediction.cell.baseline_genes_file '{baseline_rel}' is empty")
+
+    if "mean_global_genes" in cell:
+        errs.extend(_validate_mean_global_genes(sub_dir, cell["mean_global_genes"]))
 
     # Perturbation validation
     pert = crp.get("perturbation")
