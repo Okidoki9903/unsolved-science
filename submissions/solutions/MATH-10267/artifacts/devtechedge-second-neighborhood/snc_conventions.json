@@ -1,0 +1,1285 @@
+{
+  "classes": {
+    "digraph": "any combination of i->j, j->i per pair",
+    "oriented": "at most one of i->j, j->i per pair"
+  },
+  "readings": {
+    "excl_v": "N++(v) = {u != v : some w in N+(v) has w -> u} (keeps members of N+(v))",
+    "incl": "N++(v) = {u : some w in N+(v) has w -> u} (Fisher-Ryan-Thomasse-Younger convention, counts v itself)",
+    "strict": "N++(v) = {u != v, u not in N+(v) : some w in N+(v) has w -> u} (exact second out-neighbourhood, Seymour's formulation)",
+    "undirected": "distance measured in the underlying undirected graph"
+  },
+  "results": [
+    {
+      "class": "oriented",
+      "graphs": 3,
+      "graphs_min_outdeg_ge_1": 0,
+      "minimal_counterexample_by_reading": {},
+      "n": 2,
+      "violations": {
+        "excl_v": 0,
+        "incl": 0,
+        "strict": 0,
+        "undirected": 0
+      },
+      "violations_min_outdeg_ge_1": {
+        "excl_v": 0,
+        "incl": 0,
+        "strict": 0,
+        "undirected": 0
+      }
+    },
+    {
+      "class": "digraph",
+      "graphs": 4,
+      "graphs_min_outdeg_ge_1": 1,
+      "minimal_counterexample_by_reading": {
+        "excl_v": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": -1,
+          "out_degrees": [
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            0,
+            0
+          ]
+        },
+        "incl": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": 0,
+          "out_degrees": [
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            1,
+            1
+          ]
+        },
+        "strict": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": -1,
+          "out_degrees": [
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            0,
+            0
+          ]
+        },
+        "undirected": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": -1,
+          "out_degrees": [
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            0,
+            0
+          ]
+        }
+      },
+      "n": 2,
+      "violations": {
+        "excl_v": 1,
+        "incl": 0,
+        "strict": 1,
+        "undirected": 1
+      },
+      "violations_min_outdeg_ge_1": {
+        "excl_v": 1,
+        "incl": 0,
+        "strict": 1,
+        "undirected": 1
+      }
+    },
+    {
+      "class": "oriented",
+      "graphs": 27,
+      "graphs_min_outdeg_ge_1": 2,
+      "minimal_counterexample_by_reading": {
+        "excl_v": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": 0,
+          "out_degrees": [
+            1,
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            1,
+            1,
+            1
+          ]
+        },
+        "incl": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": 0,
+          "out_degrees": [
+            1,
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            1,
+            1,
+            1
+          ]
+        },
+        "strict": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": 0,
+          "out_degrees": [
+            1,
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            1,
+            1,
+            1
+          ]
+        },
+        "undirected": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": -1,
+          "out_degrees": [
+            1,
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "n": 3,
+      "violations": {
+        "excl_v": 0,
+        "incl": 0,
+        "strict": 0,
+        "undirected": 2
+      },
+      "violations_min_outdeg_ge_1": {
+        "excl_v": 0,
+        "incl": 0,
+        "strict": 0,
+        "undirected": 2
+      }
+    },
+    {
+      "class": "digraph",
+      "graphs": 64,
+      "graphs_min_outdeg_ge_1": 27,
+      "minimal_counterexample_by_reading": {
+        "excl_v": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": 0,
+          "out_degrees": [
+            1,
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            0,
+            0,
+            1
+          ]
+        },
+        "incl": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": 0,
+          "out_degrees": [
+            1,
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            1,
+            1,
+            1
+          ]
+        },
+        "strict": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "margin_max_over_vertices": -2,
+          "out_degrees": [
+            2,
+            2,
+            2
+          ],
+          "second_neighbourhood_sizes": [
+            0,
+            0,
+            0
+          ]
+        },
+        "undirected": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "margin_max_over_vertices": -2,
+          "out_degrees": [
+            2,
+            2,
+            2
+          ],
+          "second_neighbourhood_sizes": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "n": 3,
+      "violations": {
+        "excl_v": 0,
+        "incl": 0,
+        "strict": 4,
+        "undirected": 18
+      },
+      "violations_min_outdeg_ge_1": {
+        "excl_v": 0,
+        "incl": 0,
+        "strict": 4,
+        "undirected": 18
+      }
+    },
+    {
+      "class": "oriented",
+      "graphs": 729,
+      "graphs_min_outdeg_ge_1": 122,
+      "minimal_counterexample_by_reading": {
+        "excl_v": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": 0,
+          "out_degrees": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "incl": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": 0,
+          "out_degrees": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "strict": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": 0,
+          "out_degrees": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "undirected": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": -1,
+          "out_degrees": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "n": 4,
+      "violations": {
+        "excl_v": 0,
+        "incl": 0,
+        "strict": 0,
+        "undirected": 32
+      },
+      "violations_min_outdeg_ge_1": {
+        "excl_v": 0,
+        "incl": 0,
+        "strict": 0,
+        "undirected": 32
+      }
+    },
+    {
+      "class": "digraph",
+      "graphs": 4096,
+      "graphs_min_outdeg_ge_1": 2401,
+      "minimal_counterexample_by_reading": {
+        "excl_v": {
+          "arcs": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": -1,
+          "out_degrees": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "incl": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": 0,
+          "out_degrees": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "strict": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "margin_max_over_vertices": -3,
+          "out_degrees": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "second_neighbourhood_sizes": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "undirected": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "margin_max_over_vertices": -3,
+          "out_degrees": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "second_neighbourhood_sizes": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "n": 4,
+      "violations": {
+        "excl_v": 24,
+        "incl": 0,
+        "strict": 355,
+        "undirected": 867
+      },
+      "violations_min_outdeg_ge_1": {
+        "excl_v": 24,
+        "incl": 0,
+        "strict": 355,
+        "undirected": 867
+      }
+    },
+    {
+      "class": "oriented",
+      "graphs": 59049,
+      "graphs_min_outdeg_ge_1": 16168,
+      "minimal_counterexample_by_reading": {
+        "excl_v": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": 0,
+          "out_degrees": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "incl": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": 0,
+          "out_degrees": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "strict": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": 0,
+          "out_degrees": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "undirected": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "margin_max_over_vertices": -2,
+          "out_degrees": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "second_neighbourhood_sizes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "n": 5,
+      "violations": {
+        "excl_v": 0,
+        "incl": 0,
+        "strict": 0,
+        "undirected": 1444
+      },
+      "violations_min_outdeg_ge_1": {
+        "excl_v": 0,
+        "incl": 0,
+        "strict": 0,
+        "undirected": 1444
+      }
+    },
+    {
+      "class": "digraph",
+      "graphs": 1048576,
+      "graphs_min_outdeg_ge_1": 759375,
+      "minimal_counterexample_by_reading": {
+        "excl_v": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": 0,
+          "out_degrees": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "incl": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "margin_max_over_vertices": 0,
+          "out_degrees": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "second_neighbourhood_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "strict": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "margin_max_over_vertices": -4,
+          "out_degrees": [
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "second_neighbourhood_sizes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "undirected": {
+          "arcs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "margin_max_over_vertices": -4,
+          "out_degrees": [
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "second_neighbourhood_sizes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "n": 5,
+      "violations": {
+        "excl_v": 0,
+        "incl": 0,
+        "strict": 17835,
+        "undirected": 181854
+      },
+      "violations_min_outdeg_ge_1": {
+        "excl_v": 0,
+        "incl": 0,
+        "strict": 17835,
+        "undirected": 181854
+      }
+    }
+  ]
+}
