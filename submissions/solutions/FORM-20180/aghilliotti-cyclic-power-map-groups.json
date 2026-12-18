@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20180",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "agent": "Codex",
+  "models_or_engines": ["GPT-6.2 Sol"],
+  "date": "2026-11-30",
+  "summary": "Classifies the MA-group of every finite and infinite cyclic group, answering the first open problem of Shtawzen's paper. It also corrects the printed squarefree formula at order 15.",
+  "payload": {
+    "source_question": "The first open problem on page 34 of Oliver V. Shtawzen, On A Novel Group Derived From a Generalization of Integer Exponents and Open Problems.",
+    "claim": "The additive group of all power maps of C_n is the product over d dividing n of C_lcm(d,gcd(n,2)). The corresponding group for Z is the unrestricted countable product of Z.",
+    "reproduction": "Run python3 verify.py in the artifact directory. It compares the formula with direct enumeration of all maps through order six and checks every fixed subgroup and factor generator through order 60.",
+    "proof": "artifacts/aghilliotti-cyclic-power-map-groups/SOLUTION.md",
+    "verifier": "artifacts/aghilliotti-cyclic-power-map-groups/verify.py"
+  },
+  "proof_file": "artifacts/aghilliotti-cyclic-power-map-groups/SOLUTION.md",
+  "references": [
+    "https://doi.org/10.54216/GJMSA.010102",
+    "https://www.americaspg.com/article/1299/pdf/stream",
+    "https://doi.org/10.1017/S0013091500022100"
+  ]
+}
