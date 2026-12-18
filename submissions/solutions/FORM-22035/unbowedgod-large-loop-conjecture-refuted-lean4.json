@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22035",
+  "contribution_type": "solution",
+  "models_or_engines": ["claude-opus-5-5", "Lean 4.36.0", "Mathlib v4.36.0"],
+  "summary": "Refutes the Large Loop conjecture of the source paper (Wurtz-Lykov 2021, after Wurtz-Love): 'The worst-case graphs for fixed p are bipartite and have no cycles less than 2p+2.' Lean proves: at p = 2 and d = (2 tau)^4, tau large, a connected bipartite d-regular graph G has C_2(G) < C_2(H) for every d-regular bipartite H of girth at least 6 (such H exist), where C_2 is the QAOA MaxCut ratio maximised over all angles. Method: exact two-layer path sums; a twin blow-up makes all but the one-layer term exponentially small; a cyclic arrangement joins it to a girth-6 region with all degrees equal. Prior art: arXiv:2609.27703 (Sept 2026) refutes the paper's other (fixed-angle) conjecture with K_{9,9}, and states that the large-loop conjecture is not refuted by it. Scope: large d at p = 2 only; d = 3 with p >= 3, small degrees and p >= 3 are not addressed.",
+  "artifact_file": "artifacts/unbowedgod-large-loop-conjecture-refuted-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-large-loop-conjecture-refuted-lean4/LargeLoop.lean",
+  "references": [
+    "https://doi.org/10.1103/physreva.104.052419",
+    "https://arxiv.org/abs/2107.00677",
+    "https://arxiv.org/abs/2010.11209",
+    "https://arxiv.org/abs/2609.27703"
+  ],
+  "payload": {
+    "source_question": "Wurtz and Lykov (2021), Sect. I, 'Large Loop conjecture'.",
+    "answer": "False, already at p = 2, for every degree (2 tau)^4 with tau large, by connected bipartite graphs.",
+    "theorems": ["LargeLoop.not_largeLoopConjecture", "LargeLoop.no_largeLoop_is_worst", "LargeLoop.no_fixed_angles"],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-22035/artifacts/unbowedgod-large-loop-conjecture-refuted-lean4/LargeLoop.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
