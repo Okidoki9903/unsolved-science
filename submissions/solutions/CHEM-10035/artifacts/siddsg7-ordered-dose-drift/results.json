@@ -1,0 +1,307 @@
+{
+  "archive_sha256": "98fe3a30981a222dd4518fbcc3dddd45d5c0ce9b03ef6dc6fe5cf7a04cfbff5e",
+  "rows_per_batch": [
+    445,
+    1244,
+    1586,
+    161,
+    197,
+    2300,
+    3613,
+    294,
+    470,
+    3600
+  ],
+  "total_rows": 13910,
+  "batch_gas_dose_groups": 509,
+  "quantile_percentiles": [
+    5,
+    25,
+    50,
+    75,
+    95
+  ],
+  "comparisons": [
+    {
+      "min_rows_per_cell": 5,
+      "exclude_batch_7": false,
+      "features": {
+        "raw_resistance_change": {
+          "comparisons": 23136,
+          "median_reversal": 627,
+          "central_50_reversal": 15,
+          "central_90_reversal": 0
+        },
+        "normalized_resistance_change": {
+          "comparisons": 23136,
+          "median_reversal": 2694,
+          "central_50_reversal": 167,
+          "central_90_reversal": 11
+        }
+      }
+    },
+    {
+      "min_rows_per_cell": 5,
+      "exclude_batch_7": true,
+      "features": {
+        "raw_resistance_change": {
+          "comparisons": 15264,
+          "median_reversal": 373,
+          "central_50_reversal": 15,
+          "central_90_reversal": 0
+        },
+        "normalized_resistance_change": {
+          "comparisons": 15264,
+          "median_reversal": 1644,
+          "central_50_reversal": 56,
+          "central_90_reversal": 0
+        }
+      }
+    },
+    {
+      "min_rows_per_cell": 10,
+      "exclude_batch_7": false,
+      "features": {
+        "raw_resistance_change": {
+          "comparisons": 7728,
+          "median_reversal": 169,
+          "central_50_reversal": 5,
+          "central_90_reversal": 0
+        },
+        "normalized_resistance_change": {
+          "comparisons": 7728,
+          "median_reversal": 466,
+          "central_50_reversal": 63,
+          "central_90_reversal": 11
+        }
+      }
+    },
+    {
+      "min_rows_per_cell": 10,
+      "exclude_batch_7": true,
+      "features": {
+        "raw_resistance_change": {
+          "comparisons": 4192,
+          "median_reversal": 105,
+          "central_50_reversal": 5,
+          "central_90_reversal": 0
+        },
+        "normalized_resistance_change": {
+          "comparisons": 4192,
+          "median_reversal": 162,
+          "central_50_reversal": 4,
+          "central_90_reversal": 0
+        }
+      }
+    },
+    {
+      "min_rows_per_cell": 20,
+      "exclude_batch_7": false,
+      "features": {
+        "raw_resistance_change": {
+          "comparisons": 4080,
+          "median_reversal": 71,
+          "central_50_reversal": 0,
+          "central_90_reversal": 0
+        },
+        "normalized_resistance_change": {
+          "comparisons": 4080,
+          "median_reversal": 263,
+          "central_50_reversal": 45,
+          "central_90_reversal": 11
+        }
+      }
+    },
+    {
+      "min_rows_per_cell": 20,
+      "exclude_batch_7": true,
+      "features": {
+        "raw_resistance_change": {
+          "comparisons": 1744,
+          "median_reversal": 20,
+          "central_50_reversal": 0,
+          "central_90_reversal": 0
+        },
+        "normalized_resistance_change": {
+          "comparisons": 1744,
+          "median_reversal": 30,
+          "central_50_reversal": 1,
+          "central_90_reversal": 0
+        }
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "gas": "acetaldehyde",
+      "zero_based_channel": 1,
+      "one_based_archive_feature": 10,
+      "feature": "normalized_resistance_change",
+      "lower_bound_on_worst_relative_error": "1/5",
+      "profiles": [
+        {
+          "batch": 2,
+          "dose_ppmv": 100,
+          "observations": 21,
+          "nearest_rank_quantiles": [
+            "8.934878",
+            "8.978204",
+            "8.988788",
+            "9.010526",
+            "9.021436"
+          ]
+        },
+        {
+          "batch": 2,
+          "dose_ppmv": 150,
+          "observations": 21,
+          "nearest_rank_quantiles": [
+            "9.149838",
+            "9.160604",
+            "9.190945",
+            "9.253239",
+            "9.319943"
+          ]
+        },
+        {
+          "batch": 3,
+          "dose_ppmv": 100,
+          "observations": 24,
+          "nearest_rank_quantiles": [
+            "9.163336",
+            "9.187653",
+            "9.213900",
+            "9.357871",
+            "14.149276"
+          ]
+        },
+        {
+          "batch": 3,
+          "dose_ppmv": 150,
+          "observations": 24,
+          "nearest_rank_quantiles": [
+            "9.019141",
+            "9.032503",
+            "9.055356",
+            "9.072665",
+            "12.280415"
+          ]
+        }
+      ]
+    },
+    {
+      "gas": "acetone",
+      "zero_based_channel": 1,
+      "one_based_archive_feature": 10,
+      "feature": "normalized_resistance_change",
+      "lower_bound_on_worst_relative_error": "1/7",
+      "profiles": [
+        {
+          "batch": 2,
+          "dose_ppmv": 150,
+          "observations": 101,
+          "nearest_rank_quantiles": [
+            "3.925420",
+            "3.953779",
+            "3.980133",
+            "4.058596",
+            "4.174337"
+          ]
+        },
+        {
+          "batch": 2,
+          "dose_ppmv": 200,
+          "observations": 101,
+          "nearest_rank_quantiles": [
+            "4.538311",
+            "4.664860",
+            "4.686231",
+            "4.700271",
+            "4.724304"
+          ]
+        },
+        {
+          "batch": 7,
+          "dose_ppmv": 150,
+          "observations": 24,
+          "nearest_rank_quantiles": [
+            "8.477858",
+            "8.946380",
+            "9.179104",
+            "9.492481",
+            "10.047502"
+          ]
+        },
+        {
+          "batch": 7,
+          "dose_ppmv": 200,
+          "observations": 23,
+          "nearest_rank_quantiles": [
+            "5.337149",
+            "5.475260",
+            "5.558317",
+            "5.621458",
+            "5.719708"
+          ]
+        }
+      ]
+    },
+    {
+      "gas": "acetone",
+      "zero_based_channel": 12,
+      "one_based_archive_feature": 97,
+      "feature": "raw_resistance_change",
+      "lower_bound_on_worst_relative_error": "1/11",
+      "profiles": [
+        {
+          "batch": 3,
+          "dose_ppmv": 125,
+          "observations": 24,
+          "nearest_rank_quantiles": [
+            "4928.601600",
+            "4939.709000",
+            "4965.696800",
+            "4981.209500",
+            "5633.488000"
+          ]
+        },
+        {
+          "batch": 3,
+          "dose_ppmv": 150,
+          "observations": 24,
+          "nearest_rank_quantiles": [
+            "5387.884500",
+            "5398.167900",
+            "5430.710000",
+            "5442.783900",
+            "6016.168400"
+          ]
+        },
+        {
+          "batch": 6,
+          "dose_ppmv": 125,
+          "observations": 11,
+          "nearest_rank_quantiles": [
+            "3170.922100",
+            "5316.192900",
+            "5584.930400",
+            "5753.326200",
+            "5927.375000"
+          ]
+        },
+        {
+          "batch": 6,
+          "dose_ppmv": 150,
+          "observations": 61,
+          "nearest_rank_quantiles": [
+            "4537.749000",
+            "4954.042700",
+            "5104.850300",
+            "5160.433300",
+            "5619.376500"
+          ]
+        }
+      ]
+    }
+  ]
+}
