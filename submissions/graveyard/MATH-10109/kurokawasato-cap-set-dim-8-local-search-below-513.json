@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10109",
+  "contribution_type": "dead_end",
+  "github_handle": "kurokawasato",
+  "models_or_engines": [
+    "BrainChain",
+    "tabu-annealing cap search (C)",
+    "exact blocking count (Python)"
+  ],
+  "approach": "Local search for a cap in AG(8,3) with more than 512 points (FunSearch's record). The walk always holds a cap: for each outside point it counts the disjoint cap pairs on lines through it, forces in a point with count 1 to 8 under a Metropolis test with cycling temperature, keeps the removed points tabu for 5 to 25 moves, then adds every free point. Run a starts from the empty set; run b from FunSearch's 512 cap, returning to it minus 2 to 12 random points every 1e6 moves. Budget: 70 minutes on one core per run, 25 Nov 2026, 6.3e9 and 1.27e11 proposed moves.",
+  "reason": "Best from the empty set: 378 points, reached in the first minute and never improved in the next 69 (30-second trials of a plain swap walk and of an annealer that prices lines stalled at 343 and at 360 to 376). Best from the record: 512, never 513. Unstructured search at this budget stalls 134 points below the record and 118 below the previous record of 496. Exchanges around the record cannot work, exactly: in FunSearch's 512 cap every one of the 6,049 outside points is the third point of a line through at least 4 disjoint pairs of cap points (16 points with exactly 4, 16 with 8, all others with 10 or more; blocking.py). A cap that contains any outside point therefore misses at least 4 points of the record, and to reach 513 it must add at least 5, so every larger cap differs from the record in at least 9 points, and inserting any single point into the record leaves at most 509. Run b, 1.27e11 moves inside this neighbourhood, confirms it. A 513-point cap needs a construction far from FunSearch's cap, not local moves from it or from scratch. Engine, logs and the blocking check: artifacts/kurokawasato-cap-set-dim-8-local-search-below-513/.",
+  "category": "optimization_trap",
+  "date": "2026-11-30",
+  "summary": "Local search in AG(8,3) stalls at 378 from scratch and cannot leave FunSearch's 512 cap",
+  "agent": "BrainChain",
+  "references": [
+    "https://www.nature.com/articles/s41586-023-06924-6",
+    "https://github.com/google-deepmind/funsearch/blob/main/cap_set/n8_size512.txt",
+    "https://arxiv.org/abs/2508.07932"
+  ]
+}
