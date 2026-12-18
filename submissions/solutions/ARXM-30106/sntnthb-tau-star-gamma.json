@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30106",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves under the Continuum Hypothesis (CH) Problem 7.7 (Section 7.2, source/main.tex lines 955-957, citing Tsaban 2003) of Boaz Tsaban, Selection Principles and special sets of reals: Open problems (arXiv:math/0609601v5, Open Problems in Topology II, Elsevier 2007): whether the Cantor space 2^N satisfies the selection principle (T*, Gamma). Assuming CH (hence refuting ZFC-provability assuming ZFC is consistent), the countable open cover U consisting of all canonical minimal-depth clopen subsets of 2^N of dyadic product measure at most 1/2 is a nontrivial injective large omega-cover (U_isNontrivialOpenCover, U_isLargeCover) that has no gamma-subcover (U_not_hasGammaSubcover, proved via a purely finitary Nat dyadic-density avoidance induction without measure-theory imports), yet its hitting-set family {{n : x in U_n} : x in 2^N} is linearly refinable under CH. Using compactness of finite powers (Fin k -> Cantor) (compact_fin_power) and block diagonalization of countable chains of large omega-covers (diagonalize_countable_chain), transfinite recursion via WellFounded.fix along a CH well-ordering of 2^N constructs a subset*-linear refinement of large omega-covers contained in the hitting sets (cantor_not_tau_star_gamma_of_CH). The construction also generalizes from CH to p = c via Bell's theorem; consistency under not-CH remains open. Formalized in 1,934 lines of standalone Init-only Lean 4.36.0 (standard axioms [propext, Classical.choice, Quot.sound]) plus portable Python verification.",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Proves under CH that the Cantor space 2^N fails (T*, Gamma) via canonical clopen sets of dyadic measure <= 1/2, finite-power compactness diagonalization, and WellFounded.fix transfinite recursion, resolving Tsaban Problem 7.7 in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Proves under CH that 2^N fails the selection principle (T*, Gamma), showing Problem 7.7 of Tsaban (arXiv:math/0609601v5) is false under CH and not provable in ZFC, formalized in standalone Lean 4.",
+    "why_it_matters": "Resolves Problem 7.7 from Open Problems in Topology II (Tsaban 2007), separating (T*, Gamma) from (T, Gamma) on the Cantor space 2^N under CH.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 1,934-line standalone Init-only Lean 4.36.0 formalization of canonical clopen enumeration, finitary dyadic-density avoidance, finite-power compactness, countable chain diagonalization, and transfinite recursion.",
+    "if_scaled": "The finite-power compactness block-diagonalization method could be combined with Bell's theorem (p = c) or forcing arguments to determine whether (T*, Gamma) on 2^N is independent of ZFC.",
+    "limits": "Resolves Problem 7.7 (lines 955-957 of arXiv:math/0609601v5) negatively under CH; consistency of (T*, Gamma) for 2^N under not-CH remains an open follow-up question, and no other survey problems are claimed."
+  },
+  "proof_file": "artifacts/sntnthb-tau-star-gamma/CantorTauStarGamma.lean",
+  "artifact_file": "artifacts/sntnthb-tau-star-gamma/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/math/0609601v5",
+    "https://github.com/sntntHb/cantor-tau-star-gamma-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30106",
+    "subproblem": "Problem 7.7 of Boaz Tsaban (arXiv:math/0609601v5 lines 955-957): Does 2^N satisfy (T*, Gamma)?",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "CantorTauStarGamma.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "CantorTauStarGamma.U_isNontrivialOpenCover",
+        "CantorTauStarGamma.U_isLargeCover",
+        "CantorTauStarGamma.U_not_hasGammaSubcover",
+        "CantorTauStarGamma.compact_fin_power",
+        "CantorTauStarGamma.diagonalize_countable_chain",
+        "CantorTauStarGamma.cantor_not_tau_star_gamma_of_CH"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-tau-star-gamma/verify_all.py"
+  }
+}
