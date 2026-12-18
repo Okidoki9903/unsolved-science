@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20016",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "claude-code (claude-opus-5-5)"
+  ],
+  "summary": "Partial: certified counterexamples to Conjectures 2, 3 and 4 of Luis (2024), and a negative answer to Problem 1. Periodic case (Conj. 2 and 4): for p=3, alpha=(4/5,7/10,1/5), c0=1/40, c1=-3/10, sigma^2=3/2 a locally stable 3-cycle coexists with a locally stable 6-cycle in the open first quadrant, and two weakly competing copies do the same for n=2. Autonomous case (Conj. 3): with n=2 a locally stable interior equilibrium coexists with a locally stable boundary equilibrium (species 2 excluded); the same happens for 1<sigma^2<2, so Theorem 3 as stated also needs an extra hypothesis. Problem 1: with alpha=12/5>1 (c0=11/5, c1=-9/10, sigma^2=27/25) a stable E* coexists with a stable 3-cycle. Interval-arithmetic (Krawczyk) certificates.",
+  "date": "2026-11-30",
+  "agent": "claude-code (claude-opus-5-5)",
+  "references": [
+    "https://doi.org/10.3390/axioms13040246"
+  ],
+  "payload": {
+    "result": "Counterexample to Conjecture 2 of Luis (Axioms 2024): a locally asymptotically stable 3-periodic cycle that is not globally asymptotically stable, because a second locally asymptotically stable orbit (period 6) coexists with it.",
+    "status": "partial: Conjectures 2, 3 and 4 are false as stated and Problem 1 has a negative answer (certified examples); Conjecture 1 is open (dead end PR #2103) and Problems 2-5 are not addressed",
+    "model": "x(t+1) = x(t) exp(alpha(t) - u(t)^2/2 - c0 x(t)), u(t+1) = (1 - sigma^2) u(t) - c1 sigma^2 x(t)  (Model (1) of the paper)",
+    "parameters": {
+      "p": 3,
+      "alpha": [
+        "4/5",
+        "7/10",
+        "1/5"
+      ],
+      "c0": "1/40",
+      "c1": "-3/10",
+      "sigma2": "3/2"
+    },
+    "hypotheses_checked": "0 < alpha(t) < 1, 0 < sigma^2 < 2, c1 != 0; sigma^2 = 3/2 is also inside the range 1 < sigma^2 < 2 of Theorem 2",
+    "cycle_3": {
+      "phase0_point": [
+        "3.036915763791943",
+        "1.320069052098940"
+      ],
+      "monodromy_trace": "-1.3004331",
+      "monodromy_det": "0.4816961",
+      "spectral_radius": "0.694"
+    },
+    "orbit_6": {
+      "phase0_point": [
+        "2.501795659277105",
+        "1.773914426940541"
+      ],
+      "monodromy_trace": "0.3077284",
+      "monodromy_det": "0.0313744",
+      "spectral_radius": "0.177"
+    },
+    "min_u_over_both_orbits": "0.2388",
+    "certificate": "mpmath interval arithmetic (40 digits, outward rounding): Krawczyk test proves a unique zero of F^3 - id and of F^6 - id in boxes of radius 1e-9; Jury conditions det < 1 and |trace| < 1 + det hold for every matrix in the interval monodromy enclosures; all orbit boxes lie in x > 0, u > 0; the 6-orbit boxes are disjoint from the 3-cycle boxes and from each other three steps apart.",
+    "reproduce": "python3 rpinho-ricker-conj2-certificate.py (Conjectures 2 and 4), python3 rpinho-ricker-conj3-certificate.py (Conjecture 3 and Theorem 3), python3 rpinho-ricker-problem1-certificate.py (Problem 1); need mpmath, numpy, scipy; each prints CERTIFIED and exits 0",
+    "how_found": "Basin scan of 57,024 orbits over 1,188 random periodic parameter sets with a locally stable p-cycle (p = 2, 3, 4) found 5 sets with a second stable cycle; this is the one with both orbits in the open first quadrant, rounded to simple rationals.",
+    "source": "https://doi.org/10.3390/axioms13040246",
+    "conjecture_4": {
+      "n": 2,
+      "species": "two copies of the species above: same alpha(t), c_i = -3/10, sigma_i^2 = 3/2, c_ii = 1/40",
+      "c12_c21": "1/4000",
+      "result": "a locally asymptotically stable 3-periodic cycle and a locally asymptotically stable 6-periodic orbit coexist in the interior of R^2_+ x R^2_+ (c_j < 0), so neither is globally asymptotically stable",
+      "certificate": "Krawczyk test in 4 dimensions (boxes of radius 1e-8); infinity norm of the 12th power of the interval monodromy enclosure < 0.043 (3-cycle) and < 0.006 (6-orbit), so spectral radius < 1; all boxes have positive coordinates; the two orbits' boxes are disjoint"
+    },
+    "conjecture_3": {
+      "result": "n = 2, autonomous: a locally asymptotically stable interior equilibrium E* coexists with a locally asymptotically stable boundary equilibrium B = (x1*, 0, -c1 x1*, 0); interior points near B converge to B, so E* is not globally asymptotically stable",
+      "example_A_sigma2_below_1": {
+        "alpha": [
+          "2/5",
+          "71/100"
+        ],
+        "C": [
+          [
+            "11/10",
+            "3"
+          ],
+          [
+            "11/5",
+            "12/25"
+          ]
+        ],
+        "c": [
+          "-43/100",
+          "-11"
+        ],
+        "sigma2": [
+          "13/25",
+          "41/50"
+        ],
+        "E_star_x": [
+          "0.165908",
+          "0.071652"
+        ],
+        "B_x1": "0.353154"
+      },
+      "mechanism": "the trait cost c_i^2 x_i^2/2 makes the interior equations nonlinear; here there are two interior equilibria (one stable, one unstable) and a stable boundary equilibrium",
+      "certificate": "Krawczyk test (4D) for E* and B, infinity norm of J^256 < 2e-7 at both, boxes disjoint; E* has x1, x2 > 0"
+    },
+    "theorem_3_as_stated": {
+      "result": "the same bistability occurs with 1 < sigma_i^2 < 2, all c_i < 0, 0 < alpha_i < 1, so Theorem 3 as printed (proof omitted, stated as a generalisation of [15]) is false without an extra hypothesis such as a unique interior equilibrium. I did not check the exact hypotheses of the n = 2 result in [15].",
+      "example_B": {
+        "alpha": [
+          "2/5",
+          "99/100"
+        ],
+        "C": [
+          [
+            "6/5",
+            "23/10"
+          ],
+          [
+            "33/10",
+            "13/25"
+          ]
+        ],
+        "c": [
+          "-43/100",
+          "-49/5"
+        ],
+        "sigma2": [
+          "17/10",
+          "13/10"
+        ],
+        "E_star_x": [
+          "0.142431",
+          "0.098786"
+        ],
+        "B_x1": "0.325186"
+      }
+    },
+    "problem_1": {
+      "result": "Theorem 1 does not extend to alpha > 1 in general: for the autonomous single-species model with alpha = 12/5, c0 = 11/5, c1 = -9/10, sigma^2 = 27/25 (1 < sigma^2 < 2, c1 < 0) the interior equilibrium E* (x* = 0.931258, u* = 0.838132) is locally asymptotically stable (trace -1.1288, det 0.8426) and coexists with a locally asymptotically stable 3-cycle (point x = 1.795727, u = 0.383602; monodromy trace -0.0742, det 0.0390)",
+      "how_found": "basin scan of 144,000 orbits over 3,000 random parameter sets with alpha in (1, 3) and a locally stable E*; 34 sets had a second attractor, mostly stable 3-cycles for alpha above about 2",
+      "certificate": "rpinho-ricker-problem1-certificate.py: Krawczyk + interval Jury for E* and for the 3-cycle, disjoint boxes"
+    }
+  },
+  "proof_file": "artifacts/rpinho-ricker-conj2-counterexample/rpinho-ricker-conj2-certificate.py"
+}
