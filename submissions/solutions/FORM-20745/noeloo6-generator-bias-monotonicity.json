@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20745",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Addresses Question 1 of Crestani & Lucchini (2015, IJGT 4(2):49-67) on monotonicity of generator bias beta_t(G): proves beta_{t1}(G) <= beta_{t2}(G) (and monotonicity of every convex f-divergence) for all finite nilpotent and finitely generated pronilpotent groups via explicit doubly stochastic Markov kernels; proves coprime direct-product closure, Frattini invariance, and strict monotonicity for Frobenius groups C_{p^a} rtimes C_q and Sym(4); and proves exact combinatorial barrier theorems (K_4 + K_{3,3} and pointed H_m) showing pure set-system methods cannot settle arbitrary finite groups.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-generator-bias-monotonicity/README.md",
+  "proof_file": "artifacts/noeloo6-generator-bias-monotonicity/GeneratorBiasMonotonicity.lean",
+  "paper": "artifacts/noeloo6-generator-bias-monotonicity/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-20745/generator-bias-monotonicity"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Proves generator bias monotonicity (and every convex f-divergence) for all finite nilpotent, finitely generated pronilpotent, Frobenius C_{p^a} rtimes C_q, and Sym(4) groups, plus exact combinatorial barrier theorems (K_4 + K_{3,3} and H_m) ruling out pure set-system proofs for general finite groups.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "Crestani & Lucchini 2015 IJGT 4(2):49-67",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Proves generator-bias monotonicity for all finite nilpotent, pronilpotent, Frobenius, and Sym(4) groups, and proves exact combinatorial barriers against pure set-system methods.",
+    "why_it_matters": "Advances Question 1 of Crestani & Lucchini (2015) in probabilistic group theory and proves why stronger group structure is needed for general finite groups.",
+    "honest_size": "brick",
+    "honest_size_reason": "Proves monotonicity across major group families plus sharp combinatorial obstructions, while arbitrary non-nilpotent finite groups remain open.",
+    "if_scaled": "If combined with non-abelian subgroup structure beyond pure set systems, this Markov-kernel method could reach wider solvable and finite groups.",
+    "limits": "Arbitrary finite groups remain open for Question 1 of Crestani & Lucchini (2015); independent external peer review is pending."
+  }
+}
