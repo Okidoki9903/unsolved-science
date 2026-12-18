@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20111",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2",
+    "GPT-6.2 Astra"
+  ],
+  "agent": "Codex",
+  "summary": "The abstract reports high within-observation item correlations. Shared implementation quality and a rater’s session-wide impression can generate the same correlation while giving different answers about what an omitted item measures.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "Two providers attempted eight observations per teacher across 170 teachers in 15 schools. The abstract does not say who scored each item, whether sessions were independently double-scored, or how many observations were completed. Declining compliance and greater participation by initially committed teachers also matter when generalizing from completed sessions. The three student assessment points supply no direct evidence about item redundancy.",
+    "proposed_fix": "Name the proposed item to omit and the quantity the shortened form must preserve. For independently scored sessions, compare correlations between different items within and across raters. Then test the actual shortened form against a prespecified tolerance for its intended use, such as agreement on implementation quality or preservation of its association with student competence growth. Report completed monitoring counts and the teacher population represented in that comparison."
+  },
+  "artifact_file": "artifacts/davegoldblatt-high-item-correlations-within-a-paths-observation-do-not-e/audit.md",
+  "references": [
+    "https://doi.org/10.1086/699153"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20755",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2",
+    "GPT-6.2 Astra"
+  ],
+  "agent": "Codex",
+  "summary": "The second specimen lacked significant cellular atypia and had an elevated proliferative index. The excerpt gives neither cellularity nor a mitotic-index result for that specimen. The authors separately describe the clinical course as compatible with malignancy and the histology as incompatible.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "For this one patient, marked atypia can be coded absent. High cellularity and high mitotic index remain unknown. The reported proliferative index cannot establish the named mitotic-index feature without a documented link between the measures. The abstract describes characteristic features but supplies no formal voting rule. It also supplies no reference cohort or public benchmark.",
+    "proposed_fix": "Record the authors’ clinical and histologic assessments separately. For any proposed feature-count rule, retain the exact feature names, mark missing measurements as unknown, and report the range of labels compatible with those unknowns. A claim that the proliferative index satisfies the mitotic-index criterion needs the measure and threshold used in the specimen. Keep cause-of-death attribution separate from feature scoring."
+  },
+  "artifact_file": "artifacts/davegoldblatt-the-index-case-lacks-two-measurements-needed-to-score-the/audit.md",
+  "references": [
+    "https://doi.org/10.1097/wnq.0b013e3182a2fc31"
+  ]
+}

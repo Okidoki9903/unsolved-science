@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20585",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2",
+    "GPT-6.2 Astra"
+  ],
+  "agent": "Codex",
+  "summary": "The review reports that about 50% of patients discontinue within 12 months of initiation and names extended dosing intervals as a potential solution. If discontinuation is detected only through a missed scheduled dose, the opportunity to detect it depends on the interval, the observation boundary and the grace period.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The denominator for the reported figure is patients initiating treatment. The excerpt gives no schedule mix, grace period or method for detecting discontinuation. A recorded stop, an expressed intention to stop and a missed dose can have different dates. A benchmark using the reported percentage needs a compatible event definition.",
+    "proposed_fix": "Define how discontinuation is detected, when follow-up ends, how a dose due at the endpoint is handled and when any grace period expires. Report how many initiators had an observable re-dosing decision under each schedule. For a question about continuation at the next opportunity, follow each group through its next due dose and grace period. Report dose-taking while persistent separately when that is also a target."
+  },
+  "artifact_file": "artifacts/davegoldblatt-a-missed-dose-measure-can-record-different-12-month-persis/audit.md",
+  "references": [
+    "https://doi.org/10.4081/reumatismo.2009.4",
+    "https://pubmed.ncbi.nlm.nih.gov/19370181/"
+  ]
+}
