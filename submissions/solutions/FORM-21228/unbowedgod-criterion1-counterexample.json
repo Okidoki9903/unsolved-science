@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21228",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Shows that Criterion 1 of Heidel and Zhang (2010, Second Open Problem; 'For N > 3 it still needs verification') is false in every dimension N > 3. Lean gives an explicit C^infinity system in R^N with the origin as its only fixed point, such that every maximal solution has N-2 components that are periodic or a multiple of exp(-t), while its time-2pi map on a compact set of bounded solutions is conjugate to the full two-sided shift on two symbols and is chaotic in the sense of Devaney (items 1 and 6 of the paper's list of definitions). Chaos in periodically forced planar systems is classical and, taken as given, already yields the case N = 4. Not addressed: N = 3, polynomial systems, the request for a universal definition of nonchaotic solutions, and the other five problems.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/unbowedgod-criterion1-counterexample/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-criterion1-counterexample/Criterion1.lean",
+  "reduction": {
+    "target": "FORM-21228: Second Open Problem, Criterion 1 for N > 3 (p. 5)",
+    "argument": "Two coordinates rotate, so they are periodic along every solution. They kick the next two coordinates alternately through a smooth function vanishing on half of the period, so on the unit circle of the rotation the time-2pi map is (y, z) -> (y + z, z + k(y + z)) with k(y) = 5|y| - 3 - 2y for |y| >= 1/5. Its orbits satisfy y_{k+1} + y_{k-1} = 5|y_k| - 3, and the contraction principle on continuous functions of the symbol sequence gives an orbit in [-1, 1] for each bi-infinite sequence of signs, different sequences giving different orbits. Remaining coordinates satisfy x' = -x. All hypotheses of Criterion 1 hold (proved for every maximal solution, both time directions), and the conclusion 'no bounded chaos' fails for the definitions 1 (horseshoe) and 6 (Devaney) listed by the authors."
+  },
+  "references": [
+    "https://openalex.org/W2341879320",
+    "https://web.archive.org/web/20240605142923/https://www.unomaha.edu/college-of-arts-and-sciences/mathematics/about-us/directory/heidel-docs/20.pdf",
+    "https://doi.org/10.1142/S021812740701821X"
+  ]
+}
