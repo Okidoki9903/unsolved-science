@@ -142,6 +142,7 @@ DUPLICATE_JACCARD = 0.75
 DUPLICATE_MIN_SHARED = 3
 
 DOI_RE = re.compile(r"\b10\.\d{4,9}/[-._;()/:A-Z0-9]+", re.I)
+DOI_URL_RE = re.compile(r"https?://(?:(?:dx|www)\.)?doi\.org/(.*)", re.I)
 ARXIV_RE = re.compile(
     r"(?:arxiv\.org/(?:abs|pdf)/|arxiv\s*:?\s*)([a-z\-]+(?:\.[A-Z]{2})?/\d{7}|\d{4}\.\d{4,5})(?:v\d+)?",
     re.I,
@@ -427,11 +428,11 @@ def extract_sources(raw: str) -> list[dict[str, str]]:
 
     for match in URL_RE.finditer(text):
         url = strip_url_junk(match.group(0))
-        lower = url.lower()
-        if "doi.org/" in lower:
-            doi = url.split("doi.org/", 1)[1]
+        doi_match = DOI_URL_RE.fullmatch(url)
+        if doi_match:
+            doi = doi_match.group(1)
             add(f"DOI {doi}", doi_url(doi))
-        elif "arxiv.org/" in lower:
+        elif "arxiv.org/" in url.lower():
             m = ARXIV_RE.search(url)
             add(f"arXiv {m.group(1)}" if m else "arXiv", url.replace("http://", "https://"))
         else:
