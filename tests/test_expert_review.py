@@ -156,6 +156,12 @@ class ExpertReviewPipelineTests(unittest.TestCase):
             self.assertEqual(len(matched), 5)
             self.assertNotIn("unbowedgod", matched)
 
+    def test_watcher_matches_pilot_catalog_subfield(self) -> None:
+        packet = self._pilot_packet()
+        watchers = [{"handle": "networking-reviewer", "tags": ["Systems & Networking"]}]
+
+        self.assertEqual(ori.match_watchers(packet, watchers), ["networking-reviewer"])
+
     def test_no_external_http_post_anywhere_in_review_generators(self) -> None:
         """Guardrail: review scripts must never POST to any non-GitHub host."""
         for script_rel in ("scripts/build_review_packets.py", "scripts/open_review_issue.py"):
