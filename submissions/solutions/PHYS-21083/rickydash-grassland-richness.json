@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21083",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy",
+    "pandas"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "In 69 continuing Jena Experiment plots, adding sown species richness to last year’s biomass and field block reduced one-year-ahead RMSE by 1.97% on 345 held-out plot-years. Its whole-plot interval ranged from −2.22% to +5.09%. Carrying the previous year’s biomass forward gave the lowest mean absolute error.",
+  "reduction": {
+    "target": "Quantify the incremental forecasting value of sown species richness for next-year target-community biomass in established plots with prior-year observations.",
+    "argument": "Fit the two regressions on 2011–2014 and forecast 2015–2019, using a fixed training window and the same target/lag pairs. Compare each regression with persistence and each plot’s frozen training mean. Check the published planting design and resample whole plots within blocks and entire test years. Sensitivities change the training years and plot availability. The retained sample supports a bounded forecast comparison at this site rather than a causal species-addition estimate."
+  },
+  "proof_file": "artifacts/rickydash-grassland-richness/repro.json",
+  "references": [
+    "https://doi.org/10.1016/j.baae.2017.06.002",
+    "https://doi.org/10.6084/m9.figshare.21512352.v1",
+    "https://doi.org/10.1038/s41467-022-35189-2",
+    "https://doi.org/10.1594/PANGAEA.866358",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2402"
+  ]
+}
