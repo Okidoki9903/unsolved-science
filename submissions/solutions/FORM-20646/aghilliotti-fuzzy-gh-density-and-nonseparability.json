@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20646",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Answers Savchenko–Zarichnyi Question 1 negatively for the minimum t-norm in arbitrary fuzzy Gromov–Hausdorff ambient spaces. Also formalizes the finite-density corollary in Question 2.",
+  "proof_file": "artifacts/aghilliotti-fuzzy-gh-density-and-nonseparability/FuzzyGH.lean",
+  "references": [
+    "https://doi.org/10.15330/ms.43.1.110-112",
+    "https://doi.org/10.1016/j.fss.2003.09.007",
+    "https://doi.org/10.1016/S0165-0114(98)00281-4",
+    "https://journals.pnu.edu.ua/index.php/cmp/article/download/3091/3510/6135",
+    "https://arxiv.org/abs/2110.03136",
+    "https://doi.org/10.1016/j.fss.2025.109630"
+  ],
+  "payload": {
+    "source_question": "Savchenko–Zarichnyi, Open problems in the theory of fuzzy metric spaces, p. 111, §2 Questions 1 and 2.",
+    "scope": "For Question 1 the minimum t-norm supplies a continuum of two-point compact stationary spaces with no countable fuzzy Gromov–Hausdorff dense family, even when common ambient spaces are arbitrary time-dependent George–Veeramani spaces. For Question 2 the credited finite-net corollary shows that finite restricted subspaces approximate every nonempty compact fuzzy metric space for every fixed continuous t-norm.",
+    "formal_scope": "FuzzyGH.question_one_GH and FuzzyGH.question_two_GH use the exact fuzzy Gromov–Hausdorff supremum of mutual directed infimum–supremum scores. The first theorem proves failure of every candidate countable family at time 1 and threshold 3/4. The second constructs a nonempty finite restricted subspace above any threshold below 1, for every positive time.",
+    "written_proof": "artifacts/aghilliotti-fuzzy-gh-density-and-nonseparability/SOLUTION.md"
+  }
+}
