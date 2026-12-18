@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20012",
+  "contribution_type": "solution",
+  "github_handle": "unbowedgod",
+  "models_or_engines": ["claude-opus-5-5", "Lean 4.36.0", "Mathlib v4.36.0"],
+  "agent": "Claude Code",
+  "summary": "Answers, for PSPJF, the first open question of Section 2.3 of Mitzenmacher-Shahout: can the graceful-degradation constants C of Scully-Grosof-Mitzenmacher (arXiv:2110.00633v3) be improved? Their Theorem 9.1(b) proves E[T_PSJF-E] <= 1.5 (alpha/beta) E[T_SRPT], and footnote 6 reports no tight example (largest known ratio about 1.125). The best possible constant is proved to be exactly C* = sup over 0<rho<1 of [rho+(1-rho)ln(1/(1-rho))]/[rho(2-rho)], with 1.1699 < C* <= 1.17. Upper bound: with q(t,u)=(1-rho(u))/(1-rho(t)), 2*lambda*E[T] is the same double integral of u^-2 times 1/q-1+ln(1/q) for PSJF and 1/q-q for SRPT, so the comparison is pointwise; the alpha/beta step is proved directly. Sharpness: independent sizes and estimates uniform on [1,1+e], which have a joint density as the source requires. Lean theorem PSPJF.main (153 declarations, standard axioms only). Scope: both mean response times are defined by the standard M/G/1 formulas (preemptive priority by estimate; Schrage-Miller), whose derivation from the queueing process is classical and not formalized. The 3.5 constant of SRPT-with-bounce and the survey's other open questions are not addressed.",
+  "date": "2026-11-30",
+  "references": [
+    "https://doi.org/10.1287/stsy.2025.0106",
+    "https://arxiv.org/abs/2503.07545",
+    "https://arxiv.org/abs/2110.00633v3",
+    "https://doi.org/10.4230/LIPIcs.ITCS.2022.114"
+  ],
+  "artifact_file": "artifacts/unbowedgod-pspjf-sharp-constant-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-pspjf-sharp-constant-lean4/Solution.lean"
+}
