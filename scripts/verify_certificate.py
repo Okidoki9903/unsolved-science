@@ -67,11 +67,14 @@ def verify_certificate(cert: dict[str, Any], expected_public_key_hex: str | None
 def verify_leaderboard_file(path: pathlib.Path, expected_public_key_hex: str | None = None) -> tuple[int, int, list[str]]:
     """Verify every certificate in a leaderboard.json file. Returns (total, signed, errors)."""
     data = json.loads(path.read_text(encoding="utf-8"))
+    contributors = data.get("contributors") if isinstance(data, dict) else None
+    if not isinstance(contributors, list):
+        return 0, 0, [f"{path}: leaderboard contributors must be a JSON array"]
     pub = expected_public_key_hex or (data.get("certificates") or {}).get("public_key_ed25519")
     total = 0
     signed = 0
     errors: list[str] = []
-    for contributor in data.get("contributors", []):
+    for contributor in contributors:
         handle = contributor.get("handle", "?")
         for idx, rec in enumerate(contributor.get("verified_baselines", [])):
             cert = rec.get("certificate")
