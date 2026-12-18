@@ -1,5 +1,8 @@
 """End-to-end tests for the Lean CI checker, with optional Docker isolation."""
 
+from contextlib import redirect_stdout
+from io import StringIO
+import json
 import os
 from pathlib import Path
 import shutil
@@ -16,6 +19,56 @@ import lean_check  # noqa: E402
 
 
 class Comparator(unittest.TestCase):
+    def test_changed_challenge_rechecks_unchanged_solution(self):
+        sandbox = os.environ.get("UNSOLVED_LEAN_TEST_SANDBOX") == "1"
+        if lean_check.lean_bin() is None and not sandbox:
+            self.skipTest("Lean toolchain not installed")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            challenge = root / "formal" / "challenges" / "TEST-1.lean"
+            challenge.parent.mkdir(parents=True)
+            original = (SELFTEST / "ComparatorChallenge.lean").read_text(encoding="utf-8")
+            challenge.write_text(original, encoding="utf-8")
+            problem = root / "submissions" / "solutions" / "TEST-1"
+            proof = problem / "artifacts" / "Proof.lean"
+            proof.parent.mkdir(parents=True)
+            shutil.copyfile(SELFTEST / "ComparatorSolution.lean", proof)
+            auxiliary = proof.with_name("Auxiliary.lean")
+            shutil.copyfile(SELFTEST / "should_fail" / "comparator" / "FixedCase.lean", auxiliary)
+            for kind, name in (("solution", proof.name), ("reduction", auxiliary.name)):
+                (problem / f"{kind}.json").write_text(json.dumps({
+                    "problem_id": "TEST-1", "contribution_type": kind,
+                    "proof_file": f"artifacts/{name}",
+                }), encoding="utf-8")
+
+            git = ["git", "-C", tmp, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid"]
+            subprocess.run([*git, "init", "-q"], check=True)
+            subprocess.run([*git, "add", "."], check=True)
+            subprocess.run([*git, "commit", "-qm", "Pin challenge and solution"], check=True)
+            base = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
+
+            challenge.write_text(original.replace("n + 1", "n + 2"), encoding="utf-8")
+            subprocess.run([*git, "commit", "-qam", "Revise pinned definition"], check=True)
+            plan = root / "plan"
+            options = ["--changed", base, "--require-compile", "--require-kernel-recheck"]
+            if sandbox:
+                options.append("--sandbox")
+            with patch.object(lean_check, "ROOT", root):
+                with redirect_stdout(StringIO()):
+                    self.assertEqual(lean_check.main([*options, "--plan", str(plan)]), 0)
+                with redirect_stdout(StringIO()) as output:
+                    failure = lean_check.main([*options, "--json"])
+
+            self.assertEqual(failure, 1, output.getvalue())
+            self.assertEqual(plan.read_text(encoding="utf-8"), "files=2\nmathlib=false\n")
+            results, _ = json.JSONDecoder().raw_decode(output.getvalue())
+            self.assertEqual([result["path"] for result in results],
+                             [challenge.relative_to(root).as_posix(), proof.relative_to(root).as_posix()])
+            self.assertTrue(results[0]["ok"])
+            self.assertTrue(results[1]["kernel_rechecked"])
+            self.assertIn("nextNumber", " ".join(results[1]["errors"]))
+
     def test_pinned_statement(self):
         sandbox = os.environ.get("UNSOLVED_LEAN_TEST_SANDBOX") == "1"
         if lean_check.lean_bin() is None and not sandbox:
