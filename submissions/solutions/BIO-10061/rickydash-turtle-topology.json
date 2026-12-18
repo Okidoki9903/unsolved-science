@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10061",
+  "contribution_type": "spec_audit",
+  "github_handle": "RickyDash",
+  "models_or_engines": ["OpenAI Codex", "NumPy Sankoff parsimony"],
+  "agent": "Codex",
+  "summary": "Nuclear phylogenomic studies already resolve living turtles inside Diapsida, sister to archosaurs. The placement of individual fossils remains a separate empirical question. This audit proposes a revised acceptance criterion and re-scores two published backbones. Moving eight fossil turtles together to every possible edge favored the archosaur side on each backbone. The best alternatives outside the sampled archosaur–lepidosaur split cost 36 and 27 additional anatomical changes.",
+  "date": "2026-12-02",
+  "spec_issue": {
+    "loophole": "The entry treats a skull phenotype and a phylogenetic relationship as alternatives without naming the test or taxon. An amniote skull can lack temporal openings through secondary remodeling. A result about a supposed stem turtle can change while the nuclear placement of living turtles stays the same. The current review criterion would allow an analysis of one fossil's skull openings to stand in for a test of crown-turtle relationships.",
+    "proposed_fix": "Record the placement of living turtles inside Diapsida, sister to Archosauria, as the published molecular answer to the binary question. Formulate the remaining fossil question around named taxa and explicit alternative placements. Require the matrix or genomic dataset, the tested topologies, taxon sampling, character or model assumptions, and support or score margins. Label a fixed-backbone comparison explicitly and allow unrestricted or independently sampled evidence to revise the placement of individual fossils."
+  },
+  "proof_file": "artifacts/rickydash-turtle-topology/repro.json",
+  "references": [
+    "https://doi.org/10.1098/rsbl.2012.0331",
+    "https://doi.org/10.1186/1741-7007-10-65",
+    "https://doi.org/10.1038/nature14900",
+    "https://doi.org/10.1016/j.cub.2026.04.070",
+    "https://osf.io/t945w/"
+  ]
+}
