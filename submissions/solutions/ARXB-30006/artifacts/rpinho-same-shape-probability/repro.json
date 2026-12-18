@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "title": "Aldous-Janson Section 4.6: P(two DTCS(n) trees have the same shape) = rho^(n+o(n)), rho >= 0.43014 (rigorous), rho = 0.431753 (extrapolated)",
+  "entrypoint": {
+    "script": "same_shape.py",
+    "command": "python same_shape.py 3000",
+    "expected_runtime_minutes": 1
+  },
+  "environment": {
+    "python": "3.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU, under 1 GB RAM"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "No randomness (the seed is unused). The script enumerates every unordered shape with exact fractions for n <= 13 and checks the recursion against it, then evaluates the recursion in 60-digit mpmath arithmetic up to n = 3000, fits S(n)/S(n-1) = rho + a/n + b/n^2, and computes the rigorous lower bound from the doubling inequality. Output: same_shape_3000.json. The proof is in proof.md. The dataset entry is the source paper, which defines DTCS(n); the script reads no data.",
+  "datasets": [
+    {
+      "name": "Aldous & Janson, The Critical Beta-splitting Random Tree II: Overview and Open Problems, arXiv:2303.02529v3 (PDF)",
+      "url": "https://arxiv.org/pdf/2303.02529v3",
+      "sha256": "a93a520bc7e7f1579802bfb87ac8888712aadd5906c0980ca15d2efd4fa7735d",
+      "version": "v3",
+      "license": "arXiv-nonexclusive-distrib-1.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "same_shape.py",
+      "sha256": "5a4d4ebd5a9be020332254a4335f92a337c036457804f0c7ef9f3ffd750ae583"
+    },
+    {
+      "path": "proof.md",
+      "sha256": "47aad8750b5daf362bc354c5a8e37427dbc64aa84bf01a4ae66a94f874e43c33"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "54fd91356bd69611b32f7cfd4dea45e168e66c4755c75060ab6f2ff8b0d9801b"
+    },
+    {
+      "path": "same_shape_3000.json",
+      "sha256": "df55bf2298dc8e0ac1adef9142b9a112e32c19819f35ad7f4c5c6f0706fc9cbf"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "rigorous lower bound on rho = lim S(n)^(1/n)",
+      "value": 0.4301427760617479,
+      "output_file": "same_shape_3000.json"
+    },
+    {
+      "metric": "extrapolated rho (fit over 1000 <= n <= 3000)",
+      "value": 0.43175327828496546,
+      "output_file": "same_shape_3000.json"
+    },
+    {
+      "metric": "S(3000)^(1/3000)",
+      "value": 0.43331932643671706,
+      "output_file": "same_shape_3000.json"
+    },
+    {
+      "metric": "fitted prefactor exponent alpha in S(n) ~ C n^alpha rho^n",
+      "value": 1.1199891065302168,
+      "output_file": "same_shape_3000.json"
+    }
+  ]
+}
