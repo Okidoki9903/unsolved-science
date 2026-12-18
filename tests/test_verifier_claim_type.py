@@ -26,6 +26,23 @@ def _load(rel: str):
 
 
 class VerifierClaimTypeTests(unittest.TestCase):
+    def test_hlth_rejects_quantiles_outside_finite_float_range(self) -> None:
+        hlth = _load("verifiers/hlth-0001-nowcasting/verify.py")
+        example = ROOT / "verifiers/hlth-0001-nowcasting/example_baseline_submission.json"
+        baseline = example.read_text(encoding="utf-8")
+
+        for field, value in (("q05", "-Infinity"), ("median", "NaN"), ("q95", "1e309"), ("q95", 10**400)):
+            with self.subTest(field=field, value=value):
+                payload = json.loads(baseline)
+                forecast = payload["predictions"][0]
+                forecast[field] = value
+                ok, report = hlth.verify_nowcast(payload)
+                self.assertFalse(ok)
+                self.assertFalse(report["verified"])
+                json.dumps(report, allow_nan=False)
+                self.assertIn(forecast["week"], report["error"])
+                self.assertIn("quantiles", report["error"])
+
     def test_hlth_and_phys_reports_include_claim_type_and_unchecked_targets(self) -> None:
         hlth = _load("verifiers/hlth-0001-nowcasting/verify.py")
         hlth_payload = json.loads((ROOT / "verifiers/hlth-0001-nowcasting/example_baseline_submission.json").read_text(encoding="utf-8"))
