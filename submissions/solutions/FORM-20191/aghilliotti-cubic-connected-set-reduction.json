@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20191",
+  "contribution_type": "reduction",
+  "github_handle": "aghilliotti",
+  "agent": "Codex",
+  "models_or_engines": ["GPT-6.2 Sol (medium)", "Python exact rational arithmetic"],
+  "summary": "Reduces lower bounds in Vince's Question 5 to an explicit rational inequality on feasible cubic 2-core and forest proportions. The configuration count yields c3 > 1811/2000 in Vince's normalization.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/aghilliotti-cubic-connected-set-reduction/SOLUTION.md",
+  "reduction": {
+    "target": "An integer tuple with positive core and forest sizes whose explicit rational growth power exceeds the desired cubic connected-set threshold",
+    "argument": "Count configurations with an induced connected set whose 2-core is a subdivided cubic kernel and whose removed vertices form independent rooted trees attached to core stubs. Each marked induced set determines its kernel, edge paths, trees and external pairings uniquely. Local degree-three switchings restrict to simple graphs with reciprocal-polynomial loss, uniformly over the chosen crossing stubs. Connected components preserve the exponential lower bound. For any feasible base tuple and its integer multiples, the exact factorial count reduces by Stirling cancellation to the rational growth power B in the manuscript. A tuple and an exact comparison B > (2q)^n give the lower bound c3 > q. The included rational replay checks n=200, branch=10, subdivisions=46, forest=69, roots=17 and q=1811/2000. The bound concerns the lower-bound side of Question 5."
+  },
+  "references": [
+    "https://doi.org/10.1002/jgt.22643",
+    "https://people.clas.ufl.edu/avince/files/JGTfinal2.pdf",
+    "https://doi.org/10.1002/jgt.22793",
+    "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v32i1p20/pdf/"
+  ]
+}
