@@ -51,7 +51,7 @@ submissions/
 | `lab_confirmation` | `solutions/` | same, plus `lab_confirmation` (`outcome`, `lab_or_authors`, `prediction_ref`, and `evidence_doi` or `evidence_url`) | +150 | Schema + catalog + the referenced prediction must exist. Co-credits the prediction author and the lab. **Does not** change Lean / machine-verified solved status. |
 | `dead_end` | `graveyard/` | `schemas/graveyard-entry.schema.json` | +20 | Schema + catalog, then maintainer review |
 
-Problems with a machine verifier today: `CS-0001`, `PHYS-0001`, `HLTH-0001` (registry: `VERIFIER_MAP` in
+Problems with a machine verifier today: `CS-0001`, `PHYS-0001`, `HLTH-0001`, `MATH-10081` (registry: `VERIFIER_MAP` in
 `tools/unsolved.py`). For those, put the exact verifier input in `payload` (or in a `.json` file under
 `artifacts/` referenced by `artifact_file`). For every other problem, solutions and milestones are
 schema-checked and then reviewed by a maintainer.
