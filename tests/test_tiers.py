@@ -57,6 +57,21 @@ python tools/lean_check.py Proof.lean
 
 
 class MultiTierRankingTests(unittest.TestCase):
+    def test_invalid_utf8_uses_optional_tier_data_fallbacks(self) -> None:
+        defaults = {tier["id"]: tier for tier in ct.DEFAULT_TIERS}
+        loaders = (
+            (ct.load_tier_config, defaults),
+            (ct.load_registered_reviewers, frozenset()),
+            (ct.load_statement_reviews_map, {}),
+            (ct.load_known_dois, {}),
+        )
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "tier-data.json"
+            path.write_bytes(b'{"label":"\xff"}')
+            for load, fallback in loaders:
+                with self.subTest(loader=load.__name__):
+                    self.assertEqual(load(path), fallback)
+
     def test_tiers_json_config_loads_exact_multipliers(self) -> None:
         cfg = ct.load_tier_config()
         expected = {"T0": 0.0, "T1": 1.0, "T2": 1.5, "T3": 2.0, "T4": 3.0, "T5": 4.0}
