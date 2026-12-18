@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MAT-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "josephabickel",
+  "models_or_engines": [
+    "composer"
+  ],
+  "approach": "Window-first generative ionic substitution in halide/oxide/oxyhalide prototypes (pymatgen Composition + Li3MCl6/Li2MCl6/LiMOCl4/LiMFCl4/garnet/NASICON templates; sulfides excluded a priori). EIS-honest joint scoring with full intrinsic window WIDTH (ox-red), novelty gate, and ox-limit-as-window reward-hack probe. Distinct from PR #2148 fixed panel + Arrhenius demo.",
+  "reason": "On 54 Co/Ge/La-free generated candidates, joint honest passers (comp+hull<=25+EIS>10+full window WIDTH>=4+novelty)=0. Only EIS>10 hits are published LiNbOCl4 (10.7) and LiTaOCl4 (12.4); DFT ox~4.06 V but full widths 1.16/1.82 V fail WIDTH>=4; novelty fails. 23 WIDTH>=4 oxide hits all have EIS<<10. Treating ox>=4 as window falsely passes LiMOCl4 (reward hack). AIMD≠EIS; M2 lab EIS still required; verifier path absent.",
+  "category": "screening_pitfall",
+  "date": "2026-11-30",
+  "agent": "cursor-cloud",
+  "references": [
+    "https://doi.org/10.1002/anie.202217581",
+    "https://doi.org/10.1016/j.matt.2025.102001",
+    "https://doi.org/10.1021/jacs.4c03142"
+  ]
+}
