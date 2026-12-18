@@ -67,6 +67,33 @@ class CellGemmaKitTests(unittest.TestCase):
         self.assertEqual(len(h1), 64)
         self.assertEqual(h1, h2)
 
+    def test_model_hashes_include_stage1_configuration(self) -> None:
+        config_files = (
+            "config.json",
+            "generation_config.json",
+            "model.safetensors.index.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+        )
+        with tempfile.TemporaryDirectory() as td:
+            model_dir = pathlib.Path(td)
+            for name in (*rp.REQUIRED_WEIGHT_SHARDS, *config_files):
+                (model_dir / name).write_bytes(name.encode("utf-8"))
+
+            hashes = {entry["path"]: entry["sha256"] for entry in rp.compute_weight_hashes(model_dir, "none")}
+            for name in config_files:
+                self.assertIn(name, hashes)
+                self.assertEqual(hashes[name], pu.sha256_file(model_dir / name))
+
+            tokenizer = model_dir / "tokenizer.json"
+            tokenizer.write_bytes(b"changed tokenizer")
+            changed = {entry["path"]: entry["sha256"] for entry in rp.compute_weight_hashes(model_dir, "none")}
+            self.assertNotEqual(hashes[tokenizer.name], changed[tokenizer.name])
+
+            tokenizer.rename(model_dir / "tokenizer.json.bak")
+            with self.assertRaisesRegex(FileNotFoundError, r"tokenizer\.json"):
+                rp.compute_weight_hashes(model_dir, "none")
+
     def test_cli_help_prompt_only_and_refusal_without_weights(self) -> None:
         help_res = subprocess.run(
             [sys.executable, str(KIT_DIR / "run_prediction.py"), "--help"],
