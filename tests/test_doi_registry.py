@@ -135,6 +135,7 @@ class SyncFakeHTTP:
                             "id": rec.get("id", 1),
                             "doi": rec["doi"],
                             "metadata": {
+                                "publication_date": rec.get("publication_date"),
                                 "related_identifiers": [
                                     {"identifier": f"https://unsolvedscience.org/problems/#{pid}", "scheme": "url"}
                                 ]
@@ -326,8 +327,14 @@ class SyncMissingTests(unittest.TestCase):
             # Feed problem_id is CS-0001, files are the PHYS-0005 bundle.
             dois.save_doi_registry(root, dois.empty_registry())
             known = "10.5281/zenodo.4242"
-            fake = SyncFakeHTTP(existing={"CS-0001": {"doi": known, "id": 4242, "url": "https://zenodo.org/record/4242"}})
-            with mock.patch.dict(os.environ, {"ZENODO_TOKEN": "test-token"}):
+            published = "2026-11-30"
+            fake = SyncFakeHTTP(existing={
+                "CS-0001": {"doi": known, "id": 4242, "publication_date": published}
+            })
+            with (
+                mock.patch.dict(os.environ, {"ZENODO_TOKEN": "test-token"}),
+                mock.patch.object(dois, "utc_today", return_value="2026-12-03"),
+            ):
                 code = zp.main(
                     [
                         "--sync-missing",
@@ -347,9 +354,32 @@ class SyncMissingTests(unittest.TestCase):
         self.assertEqual(result["reused"], 1)
         self.assertEqual(result["minted"], 0)
         self.assertEqual(registry["entries"]["CS-0001"]["doi"], known)
+        self.assertEqual(registry["entries"]["CS-0001"]["published"], published)
         self.assertFalse(fake.published_ids)
         self.assertTrue(any(c["method"] == "GET" for c in fake.calls))
         self.assertFalse(any(str(c["url"]).endswith("/actions/publish") for c in fake.calls))
+
+    def test_existing_deposition_supplies_publication_date(self) -> None:
+        published = "2026-11-30"
+        record = {
+            "id": 4242,
+            "doi": "10.5281/zenodo.4242",
+            "submitted": True,
+            "metadata": {"publication_date": published, "title": "Verified result for CS-0001"},
+        }
+
+        def fetch(method: str, url: str, **kwargs) -> tuple[int, object]:
+            self.assertEqual(method, "GET")
+            if "/api/records" in url:
+                return 200, {"hits": {"hits": []}}
+            self.assertIn("/api/deposit/depositions", url)
+            return 200, [record]
+
+        existing = zp.existing_zenodo_doi(
+            "CS-0001", token="test-token", sandbox=False, http_request=fetch
+        )
+        self.assertIsNotNone(existing)
+        self.assertEqual(existing["publication_date"], published)
 
     def test_publish_mints_and_records_with_max_per_run_cap(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
