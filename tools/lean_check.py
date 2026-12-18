@@ -619,7 +619,7 @@ def main(argv: list[str] | None = None) -> int:
             print("  " + (p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else str(p)))
         return 0
     if not paths:
-        print("No .lean files to check.")
+        print("[]" if a.json else "No .lean files to check.")
         return 0
     if a.require_compile and not a.static_only and not lean_bin():
         print("Lean toolchain (lake) not found but --require-compile was given", file=sys.stderr)
@@ -642,13 +642,15 @@ def main(argv: list[str] | None = None) -> int:
             print_result(r, a.expect_fail)
     if a.expect_fail:
         ok = all(not r.ok for r in results)
-        print(f"\nSelf-test: {sum(not r.ok for r in results)}/{len(results)} bad files rejected.")
+        if not a.json:
+            print(f"\nSelf-test: {sum(not r.ok for r in results)}/{len(results)} bad files rejected.")
         return 0 if ok else 1
     if a.require_compile and any(r.ok and r.compiled is not True for r in results):
         print("Some files were not compiled.", file=sys.stderr)
         return 1
     n_ok = sum(r.ok for r in results)
-    print(f"\n{n_ok}/{len(results)} Lean file(s) passed.")
+    if not a.json:
+        print(f"\n{n_ok}/{len(results)} Lean file(s) passed.")
     return 0 if n_ok == len(results) else 1
 
 

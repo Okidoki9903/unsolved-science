@@ -103,6 +103,38 @@ class Matching(unittest.TestCase):
         self.assertEqual(js_ids, py_ids)
 
 
+class LeanJsonOutput(unittest.TestCase):
+    def run_checker(self, *args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [sys.executable, "tools/lean_check.py", "--json", "--static-only", *args],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+
+    def test_empty_selection_reports_empty_array(self) -> None:
+        proc = self.run_checker("--changed", "HEAD")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(json.loads(proc.stdout), [])
+
+    def test_file_checks_report_one_array(self) -> None:
+        valid = "formal/examples/CoreExample.lean"
+        invalid = "formal/selftest/should_fail/VacuousConclusion.lean"
+        for path, flags, status, ok in (
+            (valid, (), 0, True),
+            (invalid, (), 1, False),
+            (invalid, ("--expect-fail",), 0, False),
+            (valid, ("--expect-fail",), 1, True),
+        ):
+            with self.subTest(path=path, flags=flags):
+                proc = self.run_checker(*flags, path)
+                self.assertEqual(proc.returncode, status, proc.stderr)
+                reports = json.loads(proc.stdout)
+                self.assertEqual(len(reports), 1)
+                self.assertEqual(reports[0]["path"], path)
+                self.assertIs(reports[0]["ok"], ok)
+
+
 class StaticGate(unittest.TestCase):
     def scan(self, path: pathlib.Path) -> lean_check.LeanResult:
         return lean_check.check_file(path, static_only=True)
