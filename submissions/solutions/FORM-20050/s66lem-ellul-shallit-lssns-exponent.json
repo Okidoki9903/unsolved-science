@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20050",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Unconditionally resolves the exact exponential growth constant in Open Problem 6 of K. Ellul, B. Krawetz, J. Shallit, and M.-w. Wang (Regular Expressions: New Results and Open Problems, J. Autom. Lang. Comb. 10 (2005), 407-437; FORM-20050). Proves that for binary regular expressions E of alphabetic width n, both h(n) = max_{|alph(E)|=n} lssns(E) and its singleton-complement restriction h_1(n) satisfy 2^{n/2 - (1/4 + o(1))(n log_2 log_2 n / log_2 n)} <= h_1(n) <= h(n) <= 2^{n/2 + ((log_2 e)/(2 sqrt(2)) + o(1)) sqrt(n ln n)}, establishing lim_{n -> infty} (log_2 h_1(n))/n = lim_{n -> infty} (log_2 h(n))/n = 1/2 (and the same exact exponent 1/2 over every fixed alphabet |Sigma| >= 2), closing the classical factor-of-37.5 gap from 2^{n/75}. Part I gives a self-contained proof of the upper bound (reproducing the two-method Glushkov/unary-NFA architecture of Martynova-Okhotin, arXiv:2504.20555, via Schur's coin lemma and Landau's function). Part II introduces a singleton-complement lower-bound construction combining constant-weight sub-blocks in a revolving-door Hamiltonian cycle of J(b, b/2), prefix-only LSB-first cyclic carry propagation, one-sided monotone Hamming-weight checking factoring all distance-L checks into a single copy of Sigma^{L-1-b} 1, and o(k)-width CRT prime-moduli length enforcement. Includes standalone stdlib-only verifier with exhaustive Glushkov-NFA/subset-DFA exact complement proofs over all of {0,1}^*.",
+  "date": "2026-12-01",
+  "references": [
+    "https://doi.org/10.25596/jalc-2004-233",
+    "https://arxiv.org/abs/2504.20555"
+  ],
+  "artifact_file": "artifacts/s66lem-ellul-shallit-lssns-exponent/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-ellul-shallit-lssns-exponent/Solution.lean",
+  "orcid": "0009-0007-1952-2772"
+}
