@@ -76,24 +76,32 @@ def check(rel_path: str, data: dict[str, Any], existing: list[tuple[str, dict[st
     handle = str(data.get("github_handle") or "")
     others = [(r, d) for r, d in existing if r != rel_path and d.get("problem_id") == pid]
 
+    references: dict[str, str] = {}
     for key in ("supersedes", "replication_of"):
         ref = data.get(key)
-        if ref and not any(_matches(ref, r) for r, _ in others):
+        if not ref:
+            continue
+        match = next((r for r, _ in others if _matches(ref, r)), None)
+        if match is None:
             errors.append(f'"{key}": "{ref}" does not match a merged submission of {pid}. '
                           f'Use the id shown by the guard, e.g. "{pid}/<handle>-<slug>".')
+        else:
+            references[key] = submission_id(match)
 
     if ctype in CLAIM_TYPES:
         target = _target(data)
         holders = [r for r, d in others if d.get("contribution_type") == ctype and _target(d) == target
                    and not d.get("replication_of")]
-        if holders and target:
-            first = holders[0]
-            sid = submission_id(first)
-            if data.get("replication_of"):
+        if holders and target and not errors:
+            if "replication_of" in references:
+                sid = references["replication_of"]
                 review.append(f"independent replication of {sid}: credited as a replication once a maintainer confirms it")
-            elif data.get("supersedes"):
+            elif "supersedes" in references:
+                sid = references["supersedes"]
                 review.append(f"claims to supersede {sid} for {target}: a maintainer compares the verified metrics before merging")
             else:
+                first = holders[0]
+                sid = submission_id(first)
                 errors.append(
                     f"{_thanks(handle)} {target} was already claimed by {first} (first verified result wins). "
                     f"Your work can still count: (a) resubmit it as an independent replication / verification by adding "
