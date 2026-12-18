@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "Venkat-RJ",
+  "agent": "Codex",
+  "models_or_engines": [
+    "Codex",
+    "Python exact arithmetic",
+    "NumPy"
+  ],
+  "date": "2026-12-01",
+  "summary": "In the canonical 48-term orbit, retaining any of the 16 initially nonintegral terms caps total simultaneous integral retention at 12. An explicit basis attains 12. This sharp conditional bound also identifies the unique index set attaining the known unconditional maximum of 32.",
+  "artifact_file": "artifacts/venkat-rj-integral-retention/Proof.md",
+  "reduction": {
+    "target": "Find an integral 4\u00d74 matrix multiplication scheme with at most 48 products.",
+    "argument": "Rule out retaining any initially fractional canonical term in a repair that preserves at least 13 terms, even after an arbitrary common rational isotropy. Exact trace contractions exclude 320 pairs and 1280 triples. The certificate covers all subsets of the 16 initially nonintegral terms and verifies the attaining basis. Earlier PR #562 establishes the unconditional maximum of 32. The new restriction selects the possible retained terms and does not establish a lower bound for all integral algorithms."
+  },
+  "references": [
+    "https://arxiv.org/abs/2609.12027",
+    "https://github.com/Okidoki9903/unsolved-science/pull/562",
+    "https://github.com/jgdumas/plinopt/tree/a539243938203fd1d2104a820930e8902df4aad7/data"
+  ]
+}
