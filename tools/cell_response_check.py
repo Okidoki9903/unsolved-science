@@ -188,6 +188,7 @@ def check_cell_response(
     if not isinstance(weights, list) or not weights:
         errs.append("cell_response_prediction.weights must list at least one weight artifact with sha256")
     else:
+        hashes_by_path: dict[str, str] = {}
         for idx, w in enumerate(weights):
             if not isinstance(w, dict):
                 errs.append(f"cell_response_prediction.weights[{idx}] must be an object")
@@ -195,6 +196,10 @@ def check_cell_response(
             sha = str(w.get("sha256") or "")
             if not SHA256_RE.fullmatch(sha):
                 errs.append(f"cell_response_prediction.weights[{idx}].sha256 must be 64 lowercase hex characters")
+                continue
+            path = w.get("path")
+            if isinstance(path, str) and hashes_by_path.setdefault(path, sha) != sha:
+                errs.append(f"cell_response_prediction.weights[{idx}] has conflicting sha256 for weight path {path!r}")
 
     # Official CellGemma provenance check
     decoder_name = str(crp.get("decoder_name") or "").strip()
