@@ -761,7 +761,7 @@ def _problem_exists(problem_id: str, root: pathlib.Path | None = None) -> bool:
         return True
     try:
         data = json.loads(manifest.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return True
     for shard in data.get("shards") or []:
         path = (root or ROOT) / "web" / str(shard.get("path") or "").lstrip("./")
@@ -769,7 +769,7 @@ def _problem_exists(problem_id: str, root: pathlib.Path | None = None) -> bool:
             continue
         try:
             entries = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
             continue
         for item in entries:
             if str(item.get("id") or "").upper() == problem_id:

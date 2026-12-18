@@ -70,6 +70,33 @@ def pr(pid: str = "CS-0001", number: int = 640, title: str | None = None,
     )
 
 
+class CatalogLookupTests(unittest.TestCase):
+    def test_invalid_utf8_manifest_uses_existing_fallback(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            data_dir = root / "web" / "data"
+            data_dir.mkdir(parents=True)
+            (data_dir / "catalog_manifest.json").write_bytes(b"\xff")
+
+            self.assertTrue(L._problem_exists("PHYS-0001", root))
+
+    def test_invalid_utf8_shard_does_not_stop_catalog_lookup(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            web_dir = root / "web"
+            data_dir = web_dir / "data"
+            data_dir.mkdir(parents=True)
+            (data_dir / "catalog_manifest.json").write_text(
+                json.dumps({"shards": [{"path": "unreadable.json"}, {"path": "valid.json"}]}),
+                encoding="utf-8",
+            )
+            (web_dir / "unreadable.json").write_bytes(b"\xff")
+            (web_dir / "valid.json").write_text('[{"id": "PHYS-0001"}]', encoding="utf-8")
+
+            self.assertTrue(L._problem_exists("PHYS-0001", root))
+            self.assertFalse(L._problem_exists("PHYS-0002", root))
+
+
 class TtlAndExpiryTests(unittest.TestCase):
     def test_clamp_ttl_default_on_garbage(self) -> None:
         self.assertEqual(L.clamp_ttl(None), L.DEFAULT_TTL_MINUTES)
