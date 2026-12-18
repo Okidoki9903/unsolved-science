@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "In a critical beta-splitting tree, choose a clade size with probability proportional to the square root of its number of occurrences. Its logarithmic multiplicity converges to Beta(1,3/2) after division by log n. The standardized count has an independent normal limit, yet its ordinary within-tree first absolute moment tends in probability to 2.62631169. Rare large clades supply the difference. We give a two-term formula for powers approaching one half and check 67,390 finite topologies and marginal distributions through 256 leaves. Earlier parts establish joint clade-count limits, a Poisson transition and a multiplicity spectrum. The number of represented sizes divided by sqrt(n log n) tends to sqrt(3/pi) in every fixed moment. At 1,024 leaves its mean is 103.5882, versus the corrected estimate of 105.2704. The first missing size divided by sqrt(n) tends to sqrt(6)/pi, and its centered fluctuation has a reflected Gumbel limit. Certified medians are 19, 27 and 36 at 256, 512 and 1,024 leaves. The standard deviation and fixed interquantile widths of diversity have exponent one quarter. At 256 leaves its variance lies between 14.295498876 and 14.295498877. The law approaches uniformity modulo integers of order o(n^(1/4)/(log n)^(3/4)). Under uniform sampling among represented sizes, the singleton fraction has correction +1/(2 log n) to 1/2, and the doubleton fraction has correction +1/(8 (log n)^2) to 1/8. The total variation distance from the full limiting multiplicity law is asymptotic to 1/(2 log n) in every fixed moment norm, with a weighted expansion below power one half.",
+  "date": "2026-12-03",
+  "agent": "Codex",
+  "artifact_file": "artifacts/rickydash-joint-clade-counts/repro.json",
+  "proof_file": "artifacts/rickydash-joint-clade-counts/JointCounts.lean",
+  "reduction": {
+    "target": "Aldous and Janson, arXiv:2303.02529v3, section 4.8, Open Problem 9 on the joint distribution, covariances and central limit theorems of size counts in DTCS(n).",
+    "argument": "Root-split martingale increments have logarithmically bounded total magnitude by occupation monotonicity and a harmonic mass identity. Uniform dyadic exit bounds control covariance tails and the predictable bracket. Finite projections converge and the Hilbert-space tail vanishes uniformly. Trace-norm covariance convergence, all bounded-weight scalar CLTs, and the constant-weight degeneracy criterion follow. Arb enclosures through 65,536 terms plus an analytic tail certify limiting two/three-tip correlation between -0.306 and -0.238. For growing sizes, count children at their birth splits. Center the predictable number of births by removing the root indicator from the mean residual. Its variance is O(mean/H_j^2). Independent Poisson clocks for child births with adaptive intervals prove a finite total variation bound. The vector martingale bracket gives the growing-mean central limit theorem. On the transition scale, bivariate Poisson convergence controls the variance of sums of presence and multiplicity indicators. A uniform conditional bound for the remaining large clades gives an exponential block tail. Integration gives the entire frequency spectrum, and square-root mean comparisons identify the critical power sum. Compensating each subtree Poisson law for its mean error cancels the linear split term. Summing the remaining sibling and boundary errors transfers expected size frequencies to deterministic intensities with a polynomially smaller error. Inverting the smooth intensity then gives every fixed logarithmic order. For each fixed collection of growing target sizes, the compensated void recursion retains a short-distance nesting cost. Stop at n/(log n)^2 leaves and condition on the cut and the small components. Joint absences in the other independent components factor to relative error o(1) for spaced tuples and cost at most a bounded multiple for nearby tuples. Conditional factorial moments give a Poisson point process of missing sizes with intensity exp(x) dx, with a separate bound on earlier points. For diversity variance, the compensated marginal void profile bounds each revealed split. Conditioning on the rest of the tree turns selected two-leaf rearrangements into independent binary choices, yielding a lower bound with the same polynomial order. A band of identifiable direct splits concentrates. Bounding repeated host sizes leaves many independent local binary choices on typical retained trees. Conditional fair-coin smoothing controls interval probabilities and translated laws. At the critical power, deterministic weight comparison and logarithmic quadrature identify the marked size measure and its endpoint correction. Within dyadic blocks the two-size central limit theorem controls marked test functions. Replacing the far tail by a stopped tagged-leaf reward and telescoping the three-halves power of log size gives the escaped first absolute moment."
+  },
+  "references": [
+    "https://arxiv.org/abs/2303.02529v3",
+    "https://arxiv.org/abs/2505.24821v3",
+    "https://arxiv.org/abs/2412.09655",
+    "https://arxiv.org/abs/2611.00347",
+    "https://galton.uchicago.edu/~lalley/Courses/383/Lindeberg.pdf",
+    "https://arxiv.org/abs/1406.6883",
+    "https://doi.org/10.1214/24-ECP645",
+    "https://arxiv.org/html/2412.12319",
+    "https://github.com/RickyDash/unsolved-science/blob/be3e550231dd11ebc9f5be669be02800e30e3e20/submissions/solutions/ARXB-30006/artifacts/rickydash-uniform-occupation/proof.md",
+    "https://github.com/RickyDash/unsolved-science/blob/1ef3553aaea0b21f524929ca345b325608c668f0/submissions/solutions/ARXB-30006/artifacts/rickydash-largest-repeated-clade/occupation-moments.md",
+    "https://doi.org/10.1512/iumj.1968.17.17020",
+    "https://doi.org/10.1214/07-PS092",
+    "https://arxiv.org/abs/2609.24973",
+    "https://doi.org/10.1007/BF02795493",
+    "https://arxiv.org/abs/0810.3079",
+    "https://doi.org/10.1214/aoms/1177699141",
+    "https://arxiv.org/abs/2302.05066"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "The earlier critical-power result gave the leading square-root sum. This extension identifies the size and standardized multiplicity of a draw from one tree, the crossover and its first logarithmic correction, and a tagged-leaf contribution to the first absolute moment that survives the Gaussian weak limit.",
+    "searched": [
+      "upstream_pull_requests",
+      "site_claims",
+      "site_verified",
+      "site_graveyard",
+      "primary_source_papers",
+      "mathlib",
+      "formal_conjectures",
+      "arxiv"
+    ]
+  },
+  "impact": {
+    "what": "At the square-root multiplicity power the sampled count has a normal residual, while its within-tree first absolute moment tends to 2.62631169.",
+    "why_it_matters": "Rare large clades have vanishing sampling probability, yet contribute a computable amount to the mean absolute fluctuation. The proof identifies the sizes and the path statistic responsible.",
+    "honest_size": "brick",
+    "honest_size_reason": "The written argument builds on the existing two-size theorem. Separate programs check the finite laws and Lean checks the finite path identity. The asymptotics still require expert review.",
+    "if_scaled": "Sharper control of large clades could determine the growth rate and distribution of moments above order one.",
+    "limits": "One discrete critical beta-splitting model. The Gaussian mark has no finite error rate here. Ordinary within-tree moments are computed through 18 leaves. Larger finite hosts give expectations of unnormalized sums."
+  },
+  "payload": {
+    "growing_sizes": {
+      "proof": "artifacts/rickydash-joint-clade-counts/growing-counts.md",
+      "hypotheses": "J the least target size tends to infinity, d and the maximum/minimum size ratio are bounded, n at least eight times the maximum size.",
+      "poisson_tv_bound": "O((mu+sqrt(mu))/H_J) for total expected count mu",
+      "mean_at_scale_c_sqrt_n_log_n": "1/(2 zeta(2) c^2)",
+      "normal_limit": "Independent standardized normals if mu tends to infinity.",
+      "exact_joint_tv_128_sizes_14_15": [
+        "0.103136119303",
+        "0.103136119304"
+      ]
+    },
+    "size_diversity": {
+      "definition": "Count distinct internal clade leaf counts, including the root. Repeated clades of one size count once.",
+      "scale": "sqrt(n log n)",
+      "limit": "sqrt(3/pi)",
+      "singleton_proportion": "1/2",
+      "full_histogram": "Total variation convergence of the within-tree multiplicity proportions. The tail beyond k is binomial(2k,k)/4^k.",
+      "frequency_power_transition": "P(beta) scales as sqrt(n log n) below 1/2, sqrt(n)(log n)^(3/2) at 1/2 with coefficient 1/sqrt(3 pi^2), and n^beta above 1/2.",
+      "proof": "artifacts/rickydash-joint-clade-counts/size-spectrum.md",
+      "replay": "artifacts/rickydash-joint-clade-counts/size_spectrum.py",
+      "independent_verifier": "artifacts/rickydash-joint-clade-counts/verify_size_spectrum.py",
+      "finite_results": "artifacts/rickydash-joint-clade-counts/results/size-spectrum.json"
+    },
+    "first_absent_leaf_count": {
+      "definition": "least j >= 2 with no clade of j descendant leaves, including the root and using n+1 if all sizes occur",
+      "growth_exponent_in_probability": 0.5,
+      "lower_tail": "P(F_n <= J) <= C J^2/n + J^(-3) with a universal finite C.",
+      "upper_tail": "For c > sqrt(3)/pi, P(F_n > c sqrt(n log n / log log n)) tends to zero.",
+      "local_window": "For d log(d+1) = o(log n), the consecutive size counts at floor(c sqrt(n log n)) converge in total variation to d iid Poisson coordinates of mean 3/(pi^2 c^2).",
+      "finite_hosts": [
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "medians": [
+        5,
+        6,
+        8,
+        11,
+        14
+      ],
+      "survival_cells": 72,
+      "local_mask_probabilities": 96,
+      "proof": "artifacts/rickydash-joint-clade-counts/first-absent.md",
+      "finite": "artifacts/rickydash-joint-clade-counts/results/first-absent.json"
+    },
+    "expected_diversity_correction": {
+      "marginal_tv": "At n >= 8j, O(n H_j^4 / j^3) from the Poisson law of the exact mean.",
+      "expected_histogram": "For each fixed m, the expected positive multiplicity vector has an expansion through h^(-m), with error O(b/h^(m+1)) in l1. b^2=n h/zeta(2), h=log(b)+EulerGamma on the large branch.",
+      "relative_first_correction_to_sqrt_3_n_log_n_over_pi": "(log(log(n)) + 3 EulerGamma + log(2/zeta(2)))/(2 log(n))",
+      "ratios_of_expectations": "First singleton correction +1/(2 log n), first doubleton correction zero.",
+      "expectation_at_1024": [
+        "103.588194239",
+        "103.588194240"
+      ],
+      "leading_and_corrected_at_1024": [
+        82.328158224,
+        105.270424624
+      ],
+      "proof": "artifacts/rickydash-joint-clade-counts/diversity-correction.md",
+      "finite_results": "artifacts/rickydash-joint-clade-counts/results/diversity-correction.json",
+      "independent_verification": "artifacts/rickydash-joint-clade-counts/results/diversity-correction-verification.json"
+    },
+    "sharp_first_absent_size": {
+      "leading_constant": "sqrt(6)/pi in probability for F_n/sqrt(n)",
+      "centering": "s=sqrt(n/zeta(2)), h=log(s), a=s/(2h), b=s+a*(log(2h)+EulerGamma)",
+      "survival_limit": "P(F_n>b+a*x) tends to exp(-exp(x)) at each real x.",
+      "point_process": "Poisson process on the real line with intensity exp(x) dx for absent clade sizes centered by b and scaled by a.",
+      "certified_medians": {
+        "256": 19,
+        "512": 27,
+        "1024": 36
+      },
+      "first_gap_survival_at_1024_size_36": [
+        "0.495917356624",
+        "0.498021896502"
+      ],
+      "proof": "artifacts/rickydash-joint-clade-counts/gap-limit.md",
+      "replay": "artifacts/rickydash-joint-clade-counts/gap_limit.py",
+      "independent_verifier": "artifacts/rickydash-joint-clade-counts/verify_gap_limit.py",
+      "finite_results": "artifacts/rickydash-joint-clade-counts/results/gap-limit.json",
+      "moments": "All fixed absolute moments of (F_n-b)/a converge to those of log Exp(1). E F_n=s+a log(2h)+o(a) and Var F_n~n/(log(n/zeta(2)))^2."
+    },
+    "centered_size_diversity": {
+      "variance_lower_order": "sqrt(n) / log(n)^(3/2)",
+      "variance_upper_order": "sqrt(n) * log(n)^3",
+      "power_exponent_standard_deviation": 0.25,
+      "host_256_variance_interval": [
+        "14.295498876",
+        "14.295498877"
+      ],
+      "host_256_standard_deviation_interval": [
+        "3.780938888",
+        "3.780938889"
+      ],
+      "proof": "artifacts/rickydash-joint-clade-counts/diversity-variance.md"
+    },
+    "typical_diversity": {
+      "typical_centered_deviation_power_exponent": 0.25,
+      "fixed_interquantile_width_power_exponent": 0.25,
+      "translation_and_modulus_range": "o(n^(1/4) / (log n)^(3/4))",
+      "host_24_quartiles": [
+        10,
+        11,
+        12
+      ],
+      "host_24_modal_diversity": 11,
+      "proof": "artifacts/rickydash-joint-clade-counts/diversity-concentration.md"
+    },
+    "ordinary_tree_multiplicity_fractions": {
+      "meaning": "Choose a tree from its original split law and then a uniformly random represented internal clade size.",
+      "singleton_fraction": "1/2 + 1/(2 log n) + O_Lp(log log n/(log n)^2), for every fixed p >= 1",
+      "doubleton_fraction": "1/8 + 1/(8 (log n)^2) + O_Lp(log log n/(log n)^3), for every fixed p >= 1",
+      "expectation_bias_bound": "O(n^(-1/2) (log n)^2) for each multiplicity up to a fixed multiple of log n.",
+      "finite_mean_singleton_fraction_at_18": "0.64338253 (rounded), versus 0.65583922 for the ratio of means",
+      "verified_larger_hosts": [
+        64,
+        128,
+        256
+      ],
+      "enumerated_topologies": 67390,
+      "exact_multiplicity_cells": 27,
+      "proof": "artifacts/rickydash-joint-clade-counts/multiplicity-ratios.md"
+    },
+    "full_realized_multiplicity_spectrum": {
+      "probability_law": "Among distinct clade sizes present in a random n-leaf tree, choose a size uniformly and record how often it occurs.",
+      "total_variation": "log(n) times TV(R, pi) tends to 1/2 in every fixed Lp, p >= 1.",
+      "second_coefficient": "With h=log b+EulerGamma and b^2=nh/zeta(2), TV = 1/(4h) + (5-4(EulerGamma+2 log 2))/(32h^2) + o_Lp(h^-2).",
+      "centered_bound": "For 0 <= beta < 1/2, the weighted l1 distance to the normalized expected count vector is O_Lp(((log n)^3/n)^((1/2-beta)/5)).",
+      "finite_hosts": [
+        12,
+        16,
+        20,
+        22
+      ],
+      "independent_topologies": 1868275,
+      "exact_mean_tv_to_limit_at_22_rounded": 0.34756834,
+      "proof": "artifacts/rickydash-joint-clade-counts/realized-profile.md"
+    },
+    "critical_multiplicity_sampling": {
+      "sampling": "Given the realized tree, choose size j with weight N_j^(1/2+t/log n), for fixed real t.",
+      "size_and_count": "X=log(j)/log(n) has limiting density proportional to exp(t(1-2x)) sqrt(x) on (0,1/2). The limiting log-count exponent is 1-2X.",
+      "standardized_count": "With lambda=n H_(j-1)/(zeta(2) j(j-1)), (N_j-lambda)/sqrt(lambda) is asymptotically standard normal and independent of X in the conditional weak limit.",
+      "absolute_moments": "Below order one the conditional moments converge to the Gaussian moments. At order one the large-clade term is 2(1-2^(-3/2))/(3 sqrt(zeta(2)) F(t)). All higher fixed absolute moments diverge.",
+      "limiting_absolute_moment_at_zero_tilt_rounded": 2.62631169,
+      "ordinary_tree_first_absolute_moment_at_18": [
+        "0.9324988940",
+        "0.9324988941"
+      ],
+      "mean_outer_absolute_numerator_over_scale_at_256": [
+        "0.3412425386",
+        "0.3412425387"
+      ],
+      "proof": "artifacts/rickydash-joint-clade-counts/critical-sampling.md",
+      "absolute_moment_proof": "artifacts/rickydash-joint-clade-counts/critical-moments.md",
+      "finite_identity": "artifacts/rickydash-joint-clade-counts/CriticalSampling.lean",
+      "finite": "artifacts/rickydash-joint-clade-counts/results/critical-sampling.json",
+      "verification": "artifacts/rickydash-joint-clade-counts/results/critical-sampling-verification.json"
+    }
+  }
+}
