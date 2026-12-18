@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20778",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "The abstract asks what happens, if originalist meaning must 'fix' at a specific time, to state constitutional text that is carried over from a prior constitution and later reenacted or readopted. This record frames the candidate answers as fixation at first adoption versus fixation at reenactment.",
+  "spec_issue": {
+    "loophole": "The abstract poses an originalist timing problem for states that have had many constitutions, partially or wholly reenacted over their history. If meaning must 'fix' at a specific time, what happens to text carried over from a prior iteration that the public later reenacts or readopts? This record reads the competing answers as first adoption versus reenactment. The abstract does not itself name these options or state which one the authors adopt. The abstract places the inquiry after the Supreme Court of Virginia's move away from lockstep interpretation on originalist and textualist grounds. It closes with a framework for applying these questions to unenumerated rights under the Virginia Constitution.",
+    "proposed_fix": "Test the two fixation rules against each other. For each carried-over rights provision, record the date of first adoption and the date of reenactment. Then identify a term whose public meaning differed between those dates, and ask whether a court's holding changes depending on which date fixes the meaning. A provision whose meaning was stable across both dates does not distinguish the rules. Illustrative pair: a clause adopted verbatim in an earlier constitution and readopted in a later one, where a key word's ordinary public meaning shifted in between. A first-adoption rule reads it with the older sense, a reenactment rule with the newer sense. A clause first adopted in the latest constitution creates no conflict."
+  },
+  "artifact_file": "artifacts/davegoldblatt-virginia-reenacted-text-fixation-date/source_check.py",
+  "references": [
+    "https://doi.org/10.2139/ssrn.5008859",
+    "https://api.crossref.org/works/10.2139/ssrn.5008859"
+  ]
+}
