@@ -76,7 +76,13 @@ def verify_nowcast(payload: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
             return False, {"problem_id": "HLTH-0001", "error": f"missing week in submission: {w}", "verified": False}
         p = preds[w]
         try:
-            q05, q25, med, q75, q95 = (float(p[k]) for k in ("q05", "q25", "median", "q75", "q95"))
+            quantiles = []
+            for key in ("q05", "q25", "median", "q75", "q95"):
+                value = p[key]
+                if isinstance(value, bool):
+                    raise ValueError(f"{key} must be numeric, got a boolean")
+                quantiles.append(float(value))
+            q05, q25, med, q75, q95 = quantiles
         except (KeyError, TypeError, ValueError) as exc:
             return False, {"problem_id": "HLTH-0001", "error": f"bad quantiles for {w}: {exc}", "verified": False}
         if not (q05 <= q25 <= med <= q75 <= q95):
