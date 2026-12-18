@@ -27,4 +27,4 @@ See the docstring of `verify.py` and the examples: `example_bell_state.json`, `e
 
 Conventions: qubit 0 is the least significant bit; bitstrings and Pauli strings are written with qubit n-1 leftmost.
 
-Exit codes: 0 pass, 1 a claim failed, 2 malformed payload, 3 needs moonlab but it is not installed.
+Exit codes: 0 pass, 1 a claim failed, 2 malformed payload, 3 could not run the Moonlab backend.

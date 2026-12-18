@@ -42,7 +42,7 @@ ccx/toffoli cswap (3 qubits). Angles in radians in "params".
 Usage:
   python verifiers/quantum-moonlab/verify.py verifiers/quantum-moonlab/example_bell_state.json
   python tools/unsolved.py verify PHYS-0001 verifiers/quantum-moonlab/example_bell_state.json
-Exit codes: 0 pass, 1 claim failed, 2 malformed payload, 3 needs moonlab but it is not installed.
+Exit codes: 0 pass, 1 claim failed, 2 malformed payload, 3 could not run the Moonlab backend.
 """
 from __future__ import annotations
 
@@ -256,6 +256,9 @@ def simulate_moonlab(n: int, circuit: list[dict[str, Any]], qs_cls: Any = None) 
         elif g == "cswap":
             st.cnot(q[2], q[1]); st.toffoli(q[0], q[1], q[2]); st.cnot(q[2], q[1])
     vec = [complex(a) for a in st.get_statevector()]
+    expected_size = 1 << n
+    if len(vec) != expected_size:
+        raise BackendUnavailable(f"Moonlab returned {len(vec)} amplitudes; expected {expected_size} for {n} qubits")
     phase = _moonlab_global_phase(circuit)
     return [a * phase for a in vec] if phase != 1 else vec
 
