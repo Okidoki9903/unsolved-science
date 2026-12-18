@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21732",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "summary": "Partial result: negative answers to one of the six questions in section 4 of S. Uehara, RIMS Kokyuroku 1107 (1999) 24-31, and to the explicit example inside another. (A) p. 29 asks whether USCC_B(X) is homeomorphic to l_2 when X is totally bounded, locally connected and completely metrizable. Lean proves no: for the curve y = |sin(1/x)|, 0 < x < 1, with the metric of the plane (totally bounded, locally connected, completely metrizable, also connected, non-compact and homeomorphic to (0,1)), USCC_B(X) is not even locally connected. (B) p. 29 asks, for X compact and not locally connected, whether for example USCC_B(X) is homeomorphic to Sigma. Lean proves never: for every nonempty compact metric X, USCC_B(X) is a Baire space and Sigma is not; three readings of Sigma are covered because the printed definition seems to contain a misprint. Definitions follow the paper (bounded u.s.c. interval-valued functions, Hausdorff metric of graphs). The mechanism of (A) is that of the Example in Sakai-Uehara, Fund. Math. 160 (1999) p. 200, whose space is complete but not totally bounded. Searches found no earlier answer, but Uehara's 2003 paper in Bull. Pol. Acad. Sci. Math. 51 was read only in its zbMATH review. Not a solution of the ID: the classification questions of the section stay open.",
+  "reduction": {
+    "target": "S. Uehara, RIMS Kokyuroku 1107 (1999), section 4: l_2 question and Sigma example",
+    "argument": "(A) In the parameter u = 1/x let f_A be min(1, 2 sin u) on the arcs with sin u > 0 and 0 on the others; let f_B^k be f_A with the k-th zero arc switched to the profile of the neighbouring arcs. The Hausdorff distance of the graphs is at most 1/(k+1). Any element within 1/4 of f_A has, at the top of an arc, an interval value that avoids 1/2; being below and being above 1/2 there are both open conditions, so every neighbourhood of f_A inside that ball is disconnected. The space l_2 is locally connected. (B) For compact X the graphs form a G_delta subset of the complete space of closed subsets of X x R (bounded: open; empty fibre or vertical gap: F_sigma, by projection along compact sets), so USCC_B(X) is Baire. Sigma is a countable union of closed nowhere dense subsets. For the literal reading Sigma = Q, USCC_B(X) is not compact."
+  },
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/unbowedgod-uscc/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-uscc/UeharaUSCC.lean",
+  "references": [
+    "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1107-5.pdf",
+    "https://doi.org/10.4064/fm-160-3-199-218",
+    "https://tsukuba.repo.nii.ac.jp/record/17326/files/6.pdf",
+    "https://zbmath.org/2065241"
+  ]
+}
