@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21475",
+  "contribution_type": "spec_audit",
+  "github_handle": "StartupBros",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Python 3"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit of PHYS-21475: the entry wraps 'Positivity of Amplitudes, Weak Gravity Conjecture, and Modified Gravity', and the abstract reports a result and the catalog statement contains no question.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "Its only source is 'Positivity of Amplitudes, Weak Gravity Conjecture, and Modified Gravity' (doi:10.1103/physrevlett.123.251103). The abstract says: 'We derive new positivity bounds for scattering amplitudes in theories with a massless graviton in the spectrum in four spacetime dimensions, of relevance for the weak gravity conjecture and modified gravity theories.' The catalog statement contains no question, and the abstract reports a result. The card routes it to tier1_formal / exact_numeric_verifier, with the generic criteria string 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation, submitted via reproducible PR.', which names no object to prove or compute.",
+    "proposed_fix": "Give PHYS-21475 a statement that poses a checkable question, and criteria that name the object to prove or compute."
+  },
+  "references": [
+    "https://doi.org/10.1103/physrevlett.123.251103"
+  ]
+}
