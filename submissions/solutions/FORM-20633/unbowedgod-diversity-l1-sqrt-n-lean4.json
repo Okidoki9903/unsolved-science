@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20633",
+  "contribution_type": "solution",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Answers the source's Problem (find f(n) such that every n-point diversity embeds in an l1 diversity with distortion at most f(n)) up to a log^2 factor, with a complete Lean 4 proof. Upper bound: every n-point diversity embeds with distortion at most 2600*sqrt(n)*(1+log n)^2; the source and all later papers found have O(n). Lower bound: for every n >= 2 some diversity needs distortion at least sqrt(n)/8, so the O(log n) distortion that the source says 'has not been ruled out yet' is impossible, as is any power of log n. Also refutes, unconditionally, the source's conjecture that an embedding based solely on the induced metric achieves O(sqrt n): any such embedding has distortion at least n/2 - 1 for even n >= 4. Prior art: the Omega(sqrt n) lower bound is already in Kline (Zenodo, Sept 2026) and implicit in Badanidiyuru et al. (SODA 2012); Kline states that the general upper bound remains unresolved, and Jozefiak-Shepherd refute only a polynomial-time version of the conjecture assuming P != NP. Scope: the log^2 gap is not closed, constants are not optimized, the target dimension is exponential and nothing algorithmic is claimed.",
+  "artifact_file": "artifacts/unbowedgod-diversity-l1-sqrt-n-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-diversity-l1-sqrt-n-lean4/DiversityL1.lean",
+  "references": [
+    "https://arxiv.org/abs/1712.01960",
+    "https://arxiv.org/abs/2303.04199",
+    "https://doi.org/10.5281/zenodo.22731697",
+    "https://timroughgarden.org/papers/approxxos.pdf",
+    "https://arxiv.org/abs/1604.01863"
+  ],
+  "payload": {
+    "source_question": "Bryant and Tupper, arXiv:1712.01960, Section 1 (Problem) and Section 4, item 3 (induced-metric conjecture).",
+    "answer": "sqrt(n)/8 <= f(n) <= 2600*sqrt(n)*(1+log n)^2 for the optimal f and all n >= 2; the induced-metric conjecture is false (distortion at least n/2 - 1 for even n >= 4).",
+    "theorems": [
+      "DiversityL1.upper_bound",
+      "DiversityL1.lower_bound",
+      "DiversityL1.optimal_distortion",
+      "DiversityL1.not_valid_polylog",
+      "DiversityL1.metricOnly_lower",
+      "DiversityL1.induced_metric_conjecture_false"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20633/artifacts/unbowedgod-diversity-l1-sqrt-n-lean4/DiversityL1.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
