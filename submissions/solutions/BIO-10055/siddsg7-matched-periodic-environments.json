@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10055",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3 (stdlib)"
+  ],
+  "date": "2026-11-30",
+  "summary": "Two 12-step environments match every lagged pair distribution and all consecutive triple counts. With identical fertility weights and one recruitment pool, order flips the third type's rare multiplier from 0.99052 to 1.01069 and changes local exclusion to uniform persistence.",
+  "artifact_file": "artifacts/siddsg7-matched-periodic-environments/proof.md",
+  "references": [
+    "https://doi.org/10.1086/282171",
+    "https://doi.org/10.1086/283778",
+    "https://doi.org/10.1086/713066"
+  ],
+  "reduction": {
+    "target": "Identifying fluctuation-dependent coexistence from environmental summaries in a single-pool lottery model",
+    "argument": "Construct two periodic schedules with identical cyclic pair counts at every lag and identical consecutive triple counts. Exact rational enclosures certify attracting resident cycles and a sign change in the missing species' period growth. The first schedule has an attracting boundary cycle. For the second, the product of missing-type multipliers exceeds one at every boundary fixed point of the period map. Each boundary orbit converges to such a point, giving a finite neighborhood expansion argument for uniform persistence of all three types."
+  }
+}
