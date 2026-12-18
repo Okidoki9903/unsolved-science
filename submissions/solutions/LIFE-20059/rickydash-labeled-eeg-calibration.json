@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20059",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": ["OpenAI Codex", "NumPy", "SciPy"],
+  "agent": "Codex",
+  "summary": "In the original nine-participant BNCI 001-2014 dataset, a fixed cross-user EEG decoder scored 38.04% on held-out later sessions. Adding the new user's first 48 labeled trials raised four-class accuracy to 44.10%, a 6.06-percentage-point improvement across participants. All nine improved. Training on the same 48 trials alone reached 44.95%. The equal-budget control distinguishes the value of personal calibration from the incremental value of donor data.",
+  "date": "2026-12-02",
+  "reduction": {
+    "target": "Measure the later-session accuracy gained per labeled calibration run for a fixed cross-user motor-imagery decoder.",
+    "argument": "For each participant, fit other-user class prototypes only on the eight other training sessions and fit target prototypes only on the participant's chronological first 48 labeled training trials. Hold every evaluation session out of all fitting. Comparing other-user training with and without those 48 target examples isolates the effect of adding target calibration to this decoder. Comparing with a target-only model under the same label budget tests whether retaining donor training improves performance. All nine participants improved on the first comparison, while the hybrid versus target-only interval included zero. The endpoint is offline cued four-class prediction in healthy volunteers. Clinical benefit, online feedback learning and long-term stability require separate tests."
+  },
+  "proof_file": "artifacts/rickydash-labeled-eeg-calibration/repro.json",
+  "references": [
+    "https://doi.org/10.3389/neuro.01.015.2009",
+    "https://doi.org/10.3389/fnins.2012.00055",
+    "https://bnci-horizon-2020.eu/database/data-sets",
+    "https://www.bbci.de/competition/iv/desc_2a.pdf",
+    "https://github.com/Okidoki9903/unsolved-science/pull/180",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3830"
+  ]
+}
