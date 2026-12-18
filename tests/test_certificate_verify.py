@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import pathlib
+import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -14,6 +16,28 @@ import verify_certificate as vc  # noqa: E402
 
 
 class CertificateVerifyTests(unittest.TestCase):
+    def test_cli_reports_unreadable_certificate_json(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = pathlib.Path(tmpdir) / "certificate.json"
+            for contents, diagnostic in (
+                (None, "could not read"),
+                (b"{", "invalid JSON"),
+                (b"\xff", "invalid UTF-8"),
+            ):
+                with self.subTest(diagnostic=diagnostic):
+                    if contents is not None:
+                        path.write_bytes(contents)
+                    result = subprocess.run(
+                        [sys.executable, str(ROOT / "scripts" / "verify_certificate.py"), str(path)],
+                        capture_output=True,
+                        text=True,
+                    )
+                    self.assertEqual(result.returncode, 1)
+                    self.assertEqual(result.stdout, "")
+                    self.assertIn(str(path), result.stderr)
+                    self.assertIn(diagnostic, result.stderr)
+                    self.assertNotIn("Traceback", result.stderr)
+
     def test_unsigned_certificate_passes_hash_and_reports_unsigned(self) -> None:
         signer = bc.Signer()
         cert = signer.certificate({"handle": "alice", "problem_id": "CS-0001", "role": "milestone"})
