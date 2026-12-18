@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0002",
+  "title": "Dual-species half-Talbot silica nanoparticle CSL discriminator (reproducibility bundle)",
+  "entrypoint": {
+    "script": "dual_species_csl.py",
+    "command": "python3 -m unittest -v && python3 dual_species_csl.py",
+    "expected_runtime_minutes": 0.1
+  },
+  "environment": {
+    "python": "3.14.7",
+    "requirements": "requirements.txt",
+    "hardware": "Standard CPU (no GPU required)"
+  },
+  "random_seed": 20261130,
+  "deterministic_notes": "All numerical quadratures are deterministic midpoint rules; Monte Carlo 4-phase streams use numpy.random.default_rng with fixed seeds 20261130 (primary 20 nm benchmark) and 20261131 (near-term 15 nm drop-tower benchmark).",
+  "datasets": [
+    {
+      "name": "NIST CODATA Fundamental Physical Constants (allascii.txt)",
+      "url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "sha256": "77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67",
+      "version": "CODATA 2022",
+      "license": "Public Domain (NIST / U.S. Government)"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "6eaa1b03e3aee29c1ce20d14b87e08f0aab630a35bd3cba756e349b5fb4e86c2"
+    },
+    {
+      "path": "dual_species_csl.py",
+      "sha256": "6fc62e5aa176b3394687bb537a1a2f63490f9447127ffb5c8b58d4f8dfecdb0c"
+    },
+    {
+      "path": "test_dual_species_csl.py",
+      "sha256": "1dffca5b3b06da269ba532c82efd17afbc6cc0ee45d55cdcd50e1e3940d1384d"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "5c12d85e7c08038d1dd9ffbf8119d12ce808885230a47e2bf65dcd9f114659d5"
+    },
+    {
+      "path": "results.json",
+      "sha256": "eb736f7b9877639e8a1fa7a98158adc80e980a4ad9af1d6d9410b4c331ba0a00"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "primary_20nm_qm_null_clean_lambda_excl_95_s_inv",
+      "value": 1.1929830199567116e-16,
+      "tolerance": 1e-18,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "primary_20nm_qm_null_hidden_c066_lambda_excl_95_s_inv",
+      "value": 1.7469946603224642e-16,
+      "tolerance": 1e-18,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "primary_20nm_csl_5e16_hidden_c066_delta_low_95",
+      "value": 0.16473910176325673,
+      "tolerance": 1e-06,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "primary_20nm_csl_kernel_diff_rc_1e7_s",
+      "value": 1034366995100243.4,
+      "tolerance": 1000000000.0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "primary_20nm_delta_bbr_conservative",
+      "value": -0.016639692960374538,
+      "tolerance": 1e-06,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "terrestrial_15nm_qm_null_clean_lambda_excl_95_s_inv",
+      "value": 1.5025457173347694e-15,
+      "tolerance": 1e-17,
+      "output_file": "results.json"
+    }
+  ]
+}
