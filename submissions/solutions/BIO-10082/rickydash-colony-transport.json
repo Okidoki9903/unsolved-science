@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10082",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy",
+    "SQLite"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "Across 20 observed Florida harvester ant relocations, an equal-colony mean of 90.66% of charcoal trips went toward the new nest, compared with 52.97% of dark-worker trips. Matching the worker baseline to the times when charcoal was carried leaves a 35.31 percentage point gap. Seeds and brood were slightly more directional than charcoal in directly comparable samples. The original field study documented the direction of cargo transport. The quantitative contrasts bound what this behavior can establish about the adaptive function of the charcoal depot.",
+  "reduction": {
+    "target": "Distinguish active cargo transport from traffic that incidentally follows worker movement, then test whether the observed transport direction is distinctive to charcoal.",
+    "argument": "The same 1,754 positive-duration records provide charcoal and dark-worker counts in both directions. Subtracting the within-colony direction fractions, then averaging colonies equally, gives +37.69 percentage points. A second comparator weights each adjacent worker window by its matching number of charcoal trips. It gives +35.31 points across 20 colonies. Against seeds and brood the paired charcoal contrasts change sign, at −2.71 points in 20 colonies and −3.15 points in 18 colonies. These measurements distinguish directed relocation of charcoal from a claim that direction alone identifies charcoal-specific benefits. The fate of the covering and its fitness consequences remain open."
+  },
+  "proof_file": "artifacts/rickydash-colony-transport/repro.json",
+  "references": [
+    "https://doi.org/10.1371/journal.pone.0112981",
+    "https://doi.org/10.1371/journal.pone.0112981.s001",
+    "https://doi.org/10.1111/j.1365-2311.1984.tb00837.x",
+    "https://doi.org/10.1111/j.1365-2311.2006.00845.x"
+  ]
+}
