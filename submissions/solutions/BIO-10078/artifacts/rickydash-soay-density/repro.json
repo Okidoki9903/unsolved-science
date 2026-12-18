@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10078",
+  "title": "Frozen density feedback forecasts on the Hirta Soay sheep census",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py cache rerun",
+    "expected_runtime_minutes": 1
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 10078,
+  "deterministic_notes": "Year split, seeds for all block and control draws, original count-file hash, and independent model verification are fixed.",
+  "datasets": [
+    {
+      "name": "Pakeman et al., archived Hirta summer counts, Dryad release version 3",
+      "url": "https://raw.githubusercontent.com/RobinPakeman/NDVIpaper/2944da1cc1dbe32eef0a4171f8fbaaed25109c5b/HirtaPop_simplified.csv",
+      "sha256": "25680f5c00c0e12b9bd4f00224664a9f1182a3fc62909447415e591af1188779",
+      "license": "CC0 1.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "3e5fc257678e85e851245fcc345518a1ddb79c1379af5ad437d39b4d5aca7899"
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "ccf7d7978c26c8bc3868a151f9a947180764608231e33d70e66d079c710d1840"
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "79165ef9e16bc4b6ab43406243e04df0261ddf852cd5c97dcc982c1c7a0424e2"
+    },
+    {
+      "path": "density_feedback.png",
+      "sha256": "49d8b805f007bbbfb14c646a1fa9da6be3fa1a569e23a6977bf9f181ab61cb50"
+    },
+    {
+      "path": "download_counts.py",
+      "sha256": "58afa129cddde3334f122a44480bda8c6b88d23ce1ea84d333aff83371c71ede"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "29293fc0898f0813796e3a1305db65168c2999818f0bbb9a0953a8163bd59403"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "8154f38703ee2247a5984e8471b2c0e2138736b2f842228368314d4227896744"
+    },
+    {
+      "path": "sources.json",
+      "sha256": "b50cdd2ae678e443761daa65493f6ae000eef166155c7bf2e5352c09f2f87d3a"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "79f87dcaa812e79eb72087bf8cb70d0ed70b5fae1af271abb099ea0d002fe805"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "training_transitions",
+      "value": 20,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "held_out_transitions",
+      "value": 12,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "underpredicted_ricker_counts",
+      "value": 12,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "ricker_b_per_1000",
+      "value": -0.7622259103784601,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "rmse_log_count_drift",
+      "value": 0.22139981506806133,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "rmse_log_count_ricker",
+      "value": 0.3857638320451683,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "rmse_log_count_gompertz",
+      "value": 0.34919008732537016,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "ricker_excess_rmse_percent",
+      "value": 74.23855206318903,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "excess_rmse_lower_three_year_blocks",
+      "value": 48.06034332699309,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "excess_rmse_upper_three_year_blocks",
+      "value": 295.6953711194469,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "negative_slope_control_fraction_zero_log_noise",
+      "value": 0.9516,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "negative_slope_control_fraction_0_2_log_noise",
+      "value": 0.9794,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    }
+  ]
+}
