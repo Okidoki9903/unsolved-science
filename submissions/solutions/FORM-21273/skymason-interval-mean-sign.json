@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21273",
+  "contribution_type": "spec_audit",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3"
+  ],
+  "summary": "An exact rational comparison contradicts the first sign in Sun’s equation (1.4) for a = 1, b = 4, δ = 12 and r = 1/2. A covariance identity recovers the upper bound of Qi and Guo for all positive r and explains its sharpness.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/skymason-interval-mean-sign/check_sign.py",
+  "spec_issue": {
+    "loophole": "The literature entry does not specify which sign is the acceptance criterion. For 0 < r < 4/5, Sun’s published Theorem 1.2(ii) displays the first comparison in the opposite direction to Qi’s proposed upper bound. At (a,b,δ,r) = (1,4,12,1/2) the first expression is 25/81, while the fifth power of the middle expression is 1/256. Exact integer cross multiplication gives (25/81)^5 < 1/256.",
+    "proposed_fix": "Identify Qi and Guo’s 2003 bound as prior work. For fixed a > 0, compare the power and geometric means on [a,b] and [a,b+δ]. Require the ratio of power means to be strictly less than the ratio of geometric means for every r > 0. Include the r = 1/2 case as a regression check and approach r = 0 from above to test sharpness."
+  },
+  "references": [
+    "https://doi.org/10.11650/twjm/1500575060",
+    "https://www.ripublication.com/cma_files/cma1006.pdf#page=2",
+    "https://rgmia.org/papers/v7n4/algineq.pdf",
+    "https://github.com/SkyMason/unsolved-science/releases/tag/research-batch-03"
+  ]
+}
