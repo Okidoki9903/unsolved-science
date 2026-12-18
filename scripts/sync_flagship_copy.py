@@ -7,6 +7,8 @@ curated flagship problem. This script copies those two fields, by id, into
 web/data/shards/flagship.json, every domain shard that embeds a flagship copy,
 and web/data/problems.json if it exists. All other fields are left untouched.
 Offline and idempotent: safe to run after any copy edit.
+
+The catalog manifest's domain shard byte counts are refreshed when present.
 """
 from __future__ import annotations
 
@@ -43,6 +45,21 @@ def main() -> None:
             path.write_text(json.dumps(raw, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
         print(f"{path.relative_to(ROOT)}: {n} field(s) updated")
         total += n
+
+    manifest_path = DATA / "catalog_manifest.json"
+    if manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        changed = False
+        for shard in manifest["shards"]:
+            shard_path = DATA.parent / shard["path"]
+            if shard_path.is_file():
+                size = shard_path.stat().st_size
+                if shard.get("bytes") != size:
+                    shard["bytes"] = size
+                    changed = True
+        if changed:
+            manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
     print(f"Done: {total} field(s) synced from {SEED.relative_to(ROOT)}")
 
 
