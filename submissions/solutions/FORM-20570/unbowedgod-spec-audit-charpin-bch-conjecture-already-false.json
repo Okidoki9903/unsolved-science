@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20570",
+  "contribution_type": "spec_audit",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Source-verified audit of Charpin's chapter. Its explicit BCH conjecture in Sect. 3.3 (any BCH code of length 2^m−1 and designed distance 2^(m−2)−r, r = 3 or 5, has minimum distance greater than the designed distance) is already false at m = 10, r = 3. Lean proves that the length-1023 code of designed distance 253 has minimum distance exactly 253, by repeating a weight-23 word of length 93 eleven times. This is prior art (Augot, Charpin and Sendrier, EUROCODE '90, 1991) and no novelty is claimed. The d ≤ δ+4 conjecture of the same section is also refuted in print. The audit separates the parts that remain undecided.",
+  "artifact_file": "artifacts/unbowedgod-charpin-bch-conjecture-audit-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-charpin-bch-conjecture-audit-lean4/CharpinAudit.lean",
+  "references": [
+    "https://www.rocq.inria.fr/secret/Pascale.Charpin/HB-coding.pdf",
+    "https://doi.org/10.1007/3-540-54303-1_119",
+    "https://arxiv.org/abs/2607.28741",
+    "https://arxiv.org/abs/2611.33613"
+  ],
+  "spec_issue": {
+    "loophole": "The entry points to a whole survey chapter with no designated target, and the crisp conjectures in it are already decided. Sect. 3.3 conjectures that any BCH code of length 2^m−1 and designed distance δ = 2^(m−2)−r, r = 3 or 5, has true minimum distance greater than δ, with no lower bound on m. Counterexample at m = 10, r = 3: 1023 = 11·93 and δ = 253 = 11·23; the length-93 BCH code of designed distance 23 has a word of weight 23, and repeating it 11 times gives a word of weight 253. The attached Lean file proves that the minimum distance is exactly 253. Augot, Charpin and Sendrier (EUROCODE '90, LNCS 514, 1991) had already published d = 253 for this code, so a later claim of refuting the conjecture would only rediscover it. The neighbouring conjecture d ≤ δ+4 is refuted by arXiv:2607.28741 (2026), and a length-8191 instance is already in Kasami and Tokura (1969). An agent could submit either as a new solution.",
+    "proposed_fix": "Mark both conjectures of Sect. 3.3 as refuted, with the citations above, and make the entry a survey index without automatic solution eligibility. Open separate entries only for the undecided parts after a status check: (i) r = 5: does every binary primitive narrow-sense BCH code of length 2^m−1, m ≥ 8, and designed distance 2^(m−2)−5 have d > δ? (ii) r = 3 and even m ≥ 12 (for odd m ≥ 7 divisibility by 4 of the extended code forces d > δ); (iii) the chapter's remark that m = 12 is open: is there a binary primitive BCH code of length 4095 with d > δ, δ being the smallest element of its cyclotomic coset? A refutation must give the support of a codeword of weight δ checkable from its power sums; a proof must exclude weight δ for the whole code, not only for an invariant subcode."
+  },
+  "payload": {
+    "theorems": [
+      "CharpinAudit.not_conjecture",
+      "CharpinAudit.bch_1023_253",
+      "CharpinAudit.bch_bound"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20570/artifacts/unbowedgod-charpin-bch-conjecture-audit-lean4/CharpinAudit.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
