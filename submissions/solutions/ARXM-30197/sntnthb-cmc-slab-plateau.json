@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30197",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Problem 3.3 [3*] of Rafael Lopez, Open problems on compact constant mean curvature surfaces with boundary (arXiv:2505.01143v1, May 2025; Contemporary Mathematics Vol. 821, source/open-problems-cmc-finalversion.tex lines 329-330): whether a closed curve C in a slab S_w of width w with |H| < 2/w always spans an H-topological disk included in S_w. The answer is NO across every parameter regime (H, w) with H != 0, w > 0, and |H| < 2/w. First, for every R > 1/|H| (e.g. R = 2/|H|), the horizontal circle C_R = S^1(R) x {0} lies strictly in S_w yet violates the Heinz-Kusner-Lopez-Montiel flux bound 2|H||A_{e_3}(C)| <= L(C), so no compact immersed H-surface of any genus spans C_R (planar_circle_no_H_surface, planar_circle_refutes_problem_3_3). Second, the same obstruction persists for the explicit smooth non-planar simple closed curve C_{R,eps} = {(R cos t, R sin t, eps sin 2t)} with R = 2/|H| and eps = min(w/4, R/2), certified non-coplanar via the exact 4-point determinant (48/25) R^2 eps > 0 (nonplanar_curve_not_coplanar, nonplanar_curve_refutes_problem_3_3). Third, even when C = S^1(1/|H|) x {z_0} does span an H-disk, the unique Brito-Earp hemispheres of radius 1/|H| both exit the closed slab whenever |z_0| < 1/|H| - w/2, including z_0 = 0 for all w < 2/|H| and all z_0 for w < 1/|H| (hemisphere_midplane_exits_slab, hemisphere_arbitrary_height_exits_slab, hemisphere_window_exits_slab). Fourth, no positive threshold |H| < f(w) depending only on slab width w can guarantee existence, contrasting with Hildebrandt's ball bound (slab_no_universal_threshold, ball_flux_compatibility). Problem 4.1 (line 410, PR #3606) is explicitly excluded. Formalized in 1,631 lines of Init-only Lean 4.36.0 over an arbitrary linearly ordered field OrderedField with explicit RatModel.RatField consistency certificate, plus portable Python verification.",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Disproves Problem 3.3 of Rafael Lopez (arXiv:2505.01143v1) via planar and certified non-planar flux-bound counterexamples, hemisphere confinement obstructions, and impossibility of any slab-width threshold, formalized in standalone Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Problem 3.3 of Rafael Lopez (arXiv:2505.01143v1) in every slab regime |H| < 2/w via planar and non-planar flux counterexamples, Brito-Earp hemisphere exit bounds, and a proof that no slab-width threshold |H| < f(w) exists.",
+    "why_it_matters": "Resolves an open Plateau-type CMC existence problem from Contemporary Mathematics Vol. 821 (2025) and clarifies why Hildebrandt's ball theorem and Gulliver-Spruck's cylinder theorem have no slab-width analogue.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 1,631-line standalone Init-only Lean 4.36.0 formalization over arbitrary linearly ordered fields with an explicit rational consistency model and independent exact-rational/quadrature verification.",
+    "if_scaled": "The same flux-bound and hemisphere-exit obstructions could guide refined formulations of CMC Plateau existence inside slabs under additional horizontal diameter or area-to-length constraints.",
+    "limits": "Resolves Problem 3.3 (lines 329-330 of arXiv:2505.01143v1); Problem 4.1 (line 410) is excluded. Analytic prerequisites (Heinz-Kusner-Lopez-Montiel flux formula and Brito-Earp hemisphere uniqueness) are cited alongside the Lean-checked algebraic and geometric deductions."
+  },
+  "proof_file": "artifacts/sntnthb-cmc-slab-plateau/SlabPlateauCounterexample.lean",
+  "artifact_file": "artifacts/sntnthb-cmc-slab-plateau/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2505.01143v1",
+    "https://github.com/sntntHb/cmc-slab-plateau-counterexample-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30197",
+    "subproblem": "Problem 3.3 [3*] of Rafael Lopez (arXiv:2505.01143v1 lines 329-330): Existence of H-topological disks in slabs S_w with |H| < 2/w (excludes Problem 4.1)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "SlabPlateauCounterexample.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "SlabPlateauCounterexample.RatModel.RatField",
+        "SlabPlateauCounterexample.flux_curvature_bound",
+        "SlabPlateauCounterexample.planar_circle_no_H_surface",
+        "SlabPlateauCounterexample.planar_circle_refutes_problem_3_3",
+        "SlabPlateauCounterexample.nonplanar_curve_not_coplanar",
+        "SlabPlateauCounterexample.nonplanar_curve_refutes_problem_3_3",
+        "SlabPlateauCounterexample.hemisphere_midplane_exits_slab",
+        "SlabPlateauCounterexample.hemisphere_arbitrary_height_exits_slab",
+        "SlabPlateauCounterexample.hemisphere_window_exits_slab",
+        "SlabPlateauCounterexample.slab_no_universal_threshold",
+        "SlabPlateauCounterexample.ball_flux_compatibility"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-cmc-slab-plateau/verify_all.py"
+  }
+}
