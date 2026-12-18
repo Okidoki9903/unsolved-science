@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21486",
+  "contribution_type": "spec_audit",
+  "github_handle": "StartupBros",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Python 3"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit of PHYS-21486: the entry wraps 'Cobordism conjecture, anomalies, and the String Lamppost Principle', and the abstract reports a result and the catalog statement contains no question.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "Its only source is 'Cobordism conjecture, anomalies, and the String Lamppost Principle' (doi:10.1007/jhep01(2021)063). The abstract says: 'In particular, in eight and nine dimensions the only solutions to our constraints are precisely the ones realized in string theory compactifications.' The catalog statement contains no question, and the abstract reports a result. The card routes it to tier1_formal / exact_numeric_verifier, with the generic criteria string 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation, submitted via reproducible PR.', which names no object to prove or compute.",
+    "proposed_fix": "Give PHYS-21486 a statement that poses a checkable question, and criteria that name the object to prove or compute."
+  },
+  "acknowledges": [
+    "PHYS-21486/davegoldblatt-rank-mod8-nine-dimensions-enumeration"
+  ],
+  "references": [
+    "https://doi.org/10.1007/jhep01(2021)063"
+  ]
+}
