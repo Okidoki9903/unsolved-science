@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / ".github" / "scripts"))
@@ -325,6 +326,45 @@ class SchemaAndCatalogTests(unittest.TestCase):
 
 
 class IssueFormAndSafetyTests(unittest.TestCase):
+    def test_workflow_routes_unlabeled_issue_form_titles(self) -> None:
+        form = (ROOT / ".github" / "ISSUE_TEMPLATE" / "propose-problem.yml").read_text()
+        prefix = next(
+            line.split('"')[1].rstrip() for line in form.splitlines() if line.startswith("title:")
+        )
+        workflow = (ROOT / ".github" / "workflows" / "propose-problem.yml").read_text()
+        self.assertIn(f"|| startsWith(github.event.issue.title, '{prefix}')", " ".join(workflow.split()))
+
+    def test_process_issue_routes_by_label_or_form_title(self) -> None:
+        cases = (
+            ("[New problem]: Tripod packing", "open", [], "propose"),
+            ("[new problem]: Tripod packing", "open", [], "propose"),
+            ("Tripod packing", "open", ["new-problem"], "propose"),
+            ("Re: [New problem]: Tripod packing", "open", [], "skipped"),
+            ("Tripod packing", "open", ["not-new-problem"], "skipped"),
+            ("[New problem]: Tripod packing", "closed", [], "skipped"),
+        )
+        for title, state, labels, expected in cases:
+            with self.subTest(title=title, state=state, labels=labels):
+                with patch.object(pp, "GitHubClient") as github, patch.object(
+                    pp, "load_catalog", return_value=[]
+                ):
+                    client = github.return_value
+                    client.get_issue.return_value = {
+                        "title": title,
+                        "state": state,
+                        "labels": [{"name": label} for label in labels],
+                        "body": _form(),
+                    }
+                    result = pp.process_issue(
+                        root=ROOT, issue_number=99, repo="owner/repo", token="fake",
+                        commit_and_pr=False,
+                    )
+                    self.assertEqual(result.status, expected)
+                    if expected == "propose" and not labels:
+                        client.add_label.assert_called_once_with(99, "new-problem")
+                    else:
+                        client.add_label.assert_not_called()
+
     def test_issue_form_domains_and_fields_match_taxonomy(self) -> None:
         form = (ROOT / ".github" / "ISSUE_TEMPLATE" / "propose-problem.yml").read_text(encoding="utf-8")
         taxonomy = pp.Taxonomy.load(ROOT)

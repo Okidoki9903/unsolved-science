@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Validate community problem proposals, dedupe them against the catalog, and open a review PR.
 
-Triggered by `.github/workflows/propose-problem.yml` on issues labeled `new-problem`.
+Triggered by `.github/workflows/propose-problem.yml` on issues with the `new-problem`
+label or the issue form's title prefix.
 Nothing is auto-merged: the PR only touches `web/data/` (outside `submissions/`).
 """
 
@@ -32,6 +33,7 @@ GIT_AUTHOR_EMAIL = "maintainers@unsolved.science"
 COMMUNITY_ID_BASE = 50000
 SOURCE_TYPE = "community_proposal"
 NEW_PROBLEM_LABEL = "new-problem"
+NEW_PROBLEM_TITLE_PREFIX = "[New problem]:"
 DUPLICATE_LABEL = "duplicate-candidate"
 SUGGEST_FORM_URL = (
     "https://github.com/Okidoki9903/unsolved-science/issues/new?template=propose-problem.yml"
@@ -961,18 +963,23 @@ def process_issue(
     base_branch: str = "main",
 ) -> ProcessResult:
     client = GitHubClient(repo, token)
+    issue = client.get_issue(issue_number)
+    if issue.get("state") != "open":
+        return ProcessResult(status="skipped", comment="issue is not open")
+    labels = {lab.get("name") for lab in issue.get("labels") or [] if isinstance(lab, dict)}
+    has_proposal_label = NEW_PROBLEM_LABEL in labels
+    title = issue.get("title") or ""
+    if not has_proposal_label and not title.casefold().startswith(NEW_PROBLEM_TITLE_PREFIX.casefold()):
+        return ProcessResult(status="skipped", comment="issue has no proposal label or title prefix")
+
     client.ensure_label(
         NEW_PROBLEM_LABEL, "1D76DB", "Community proposal for a new catalog problem"
     )
+    if not has_proposal_label:
+        client.add_label(issue_number, NEW_PROBLEM_LABEL)
     client.ensure_label(
         DUPLICATE_LABEL, "D4C5F9", "This proposed problem may already exist in the catalog"
     )
-    issue = client.get_issue(issue_number)
-    labels = {lab.get("name") for lab in issue.get("labels") or [] if isinstance(lab, dict)}
-    if NEW_PROBLEM_LABEL not in labels:
-        return ProcessResult(status="skipped", comment="issue is not labeled new-problem")
-    if issue.get("state") != "open":
-        return ProcessResult(status="skipped", comment="issue is not open")
 
     author = ((issue.get("user") or {}).get("login")) or None
     result = evaluate_issue(
