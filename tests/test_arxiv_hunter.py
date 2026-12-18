@@ -235,6 +235,24 @@ class ArxivInvariantHunterTests(unittest.TestCase):
         self.assertEqual(fallback["extraction_mode"], "offline_heuristic")
         self.assertEqual(hunter.validate_candidate(fallback), [])
 
+    def test_deduplication_requires_a_citation_for_modern_arxiv_ids(self) -> None:
+        catalog = {
+            "CS-0001": {
+                "title": "Calibration thresholds",
+                "statement": "The measured cutoff was 2612.00501. See arXiv:2612.00502v2.",
+                "sources": [
+                    {"url": "https://doi.org/10.48550/arXiv.2612.00503"},
+                    {"url": "https://arxiv.org/pdf/2612.00504v2"},
+                    {"url": "https://publisher.example/10.2612.00505"},
+                    "http://arxiv.org/abs/math/9801060v3",
+                ],
+            },
+        }
+        self.assertEqual(
+            hunter._extract_catalog_arxiv_ids(catalog),
+            {"2612.00502", "2612.00503", "2612.00504", "math/9801060"},
+        )
+
     def test_deduplication_against_catalog_exact_lexical_and_hf_embeddings(self) -> None:
         mini_catalog = {
             "ARXM-99901": {
