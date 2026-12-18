@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30010",
+  "title": "Whole-line pulses and forbidden fronts in an animal perception model",
+  "entrypoint": {
+    "script": "check.py",
+    "command": "OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python check.py replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "Analytical proof, exact kernel identities and 160-bit Arb signs for rational log-peak brackets. Numerical checks are deterministic with single-threaded BLAS. Residuals near machine precision can vary by platform.",
+  "datasets": [
+    {
+      "name": "Wang and Salmaniw, published equation (2.9), kernels (2.3) and Open Problem 49",
+      "url": "https://arxiv.org/pdf/2201.09150v3",
+      "sha256": "5c85fd8c36dc493086dab0d797f964421fd494ef1f65fdd4b9a54a54e323cd7e",
+      "version": "arXiv:2201.09150v3",
+      "license": "See the source version at https://arxiv.org/abs/2201.09150v3"
+    }
+  ],
+  "files": [
+    {
+      "path": "FrontBalance.lean",
+      "sha256": "6753a69a01dc06c5f7e71df9fe821d57888a33ceb973318615dca9fd62f81638"
+    },
+    {
+      "path": "README.md",
+      "sha256": "577a3e7377bdc1a56cb96e6b51013a6549724dda2cf492d21496bd0ab8a090e6"
+    },
+    {
+      "path": "boundary.py",
+      "sha256": "7fabb726fd89a32875e4e0f92191210d2f793121fc673caf39cca9fc5c4026cc"
+    },
+    {
+      "path": "check.py",
+      "sha256": "2ef4c27106de5f313d5cb703177150209894f5eec7ea69939f2b45b99283da4d"
+    },
+    {
+      "path": "figure.py",
+      "sha256": "2dddb43677624fa584539d7005e40ad06b2c4b1da59a5f7a37bb77af2ec7552c"
+    },
+    {
+      "path": "near_threshold.py",
+      "sha256": "a3cf90d80ec19ccf5a09ab17c4e81082dd99a6ce9161b9031d2761a116ba170b"
+    },
+    {
+      "path": "periodic.py",
+      "sha256": "0a1f7a6187cc566f358025bb04194ae758c839146e87af9b1031a1664c5c0991"
+    },
+    {
+      "path": "proof.md",
+      "sha256": "869f37c8c5b1b3986e87f6863fe83347a3e3b683a86557d95edd68819c0aa742"
+    },
+    {
+      "path": "pulses.py",
+      "sha256": "ad7a58cfa1b5e40523df480034893e0e39174c09ab2b9fb1ad6c8fcf1f294b2c"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "18c23e6f55195c1b05814267ae1d01a62c01fb86be7179616cec00aa5511e037"
+    },
+    {
+      "path": "results/boundary.json",
+      "sha256": "1c7475f3c594067b0dc7a4e9d5f24106a442299c78125da76728add0764bcf5c"
+    },
+    {
+      "path": "results/near_threshold.json",
+      "sha256": "7873093270231017281d15da6f921fdd30e1a723a097d272a74b544c0f8fde48"
+    },
+    {
+      "path": "results/periodic.json",
+      "sha256": "3ecc97fbb6b26fdb5d703e093e0535df072255af84f95cc771a0939fae2d8ee4"
+    },
+    {
+      "path": "results/profiles.json",
+      "sha256": "b4dfbd44d66663328cfac0b10993feeb39428c25bf601b73a58e6336c51d4e54"
+    },
+    {
+      "path": "results/pulses.json",
+      "sha256": "d4adf0fc47250ae71bce17be49ee1ae072f6fc7fa4ee9946d636a02e8e6bd9de"
+    },
+    {
+      "path": "results/wave-shapes.png",
+      "sha256": "d2fc294f4490e44ec58a1ff77b685237e2e1bb671e19d97641f2e36d21a8b350"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Exponential pulse peak relative to background at \u03b3a/d = 0.5",
+      "value": 6.009142941081865,
+      "output_file": "results/pulses.json"
+    },
+    {
+      "metric": "Full width at half excess in sensing ranges at \u03b3a/d = 0.5",
+      "value": 2.846517695743707,
+      "output_file": "results/pulses.json"
+    },
+    {
+      "metric": "Largest direct spatial residual per 1\u2212\u03bb across the 12 small-amplitude solutions",
+      "value": 4.5206207666126375e-09,
+      "output_file": "results/near_threshold.json"
+    }
+  ]
+}
