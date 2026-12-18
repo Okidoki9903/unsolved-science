@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21535",
+  "contribution_type": "solution",
+  "github_handle": "tomduenas",
+  "models_or_engines": [
+    "Lean 4.36.0"
+  ],
+  "summary": "Solves Kourovka Notebook Problem 9.45 (FORM-21535) with a self-contained Lean 4.36.0 proof establishing the cyclic-coset necessary and sufficient coordinate criterion in arbitrary dimension, explicit basis construction, prime-power obstructions, and kernel-checked concrete examples.",
+  "date": "2026-11-30",
+  "references": [
+    "https://arxiv.org/abs/1401.0300",
+    "https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf",
+    "https://doi.org/10.1007/BF02674118"
+  ],
+  "payload": {
+    "problem": "Kourovka Notebook Problem 9.45 (Yu. D. Popov, I. V. Protasov)",
+    "criterion": "After reducing a mod Z^n to r/m with 0 <= r_j < m and gcd(m, r_0, ..., r_{n-1}) = 1, S(a) = Z*a + Z^n has an orthogonal Z-basis iff zeroCount(r) + |cosetSplittingList(n, m, r)| = n.",
+    "theorem": "Kourovka945.kourovka_9_45",
+    "constructive_basis_theorem": "Kourovka945.kourovka_9_45_basis",
+    "prime_power_theorems": [
+      "Kourovka945.prime_power_at_most_two_nonzero",
+      "Kourovka945.prime_power_mod4_three_at_most_one"
+    ],
+    "concrete_examples": [
+      "Kourovka945.example_sixth_sixth",
+      "Kourovka945.example_half_half_half",
+      "Kourovka945.example_sixth_5sixth_third",
+      "Kourovka945.example_denom_30_dim4",
+      "Kourovka945.example_denom_42_dim3",
+      "Kourovka945.example_denom_42_dim4"
+    ],
+    "lean_version": "4.36.0",
+    "dependencies": "Lean 4.36.0 core Init only (no Mathlib)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "reproduction": "python tools/lean_check.py --require-compile submissions/solutions/FORM-21535/artifacts/tomduenas-kourovka-9-45-orthogonal-basis/Kourovka945.lean"
+  },
+  "artifact_file": "artifacts/tomduenas-kourovka-9-45-orthogonal-basis/SOLUTION.md",
+  "proof_file": "artifacts/tomduenas-kourovka-9-45-orthogonal-basis/Kourovka945.lean"
+}
