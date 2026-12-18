@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10029",
+  "title": "Repeatable bilateral wing-size and wing-shape agreement across flies",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py cache rerun",
+    "expected_runtime_minutes": 2
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 10029,
+  "deterministic_notes": "All ordered distinct pairs within a stock and sex or species. Whole-fly bootstrap preserving all technical repeats. Independent direct pair enumeration and centroid reconstruction.",
+  "datasets": [
+    {
+      "name": "Sonnenschein et al., GigaDB jointly superimposed fruit fly coordinates and centroid sizes",
+      "url": "https://raw.githubusercontent.com/gigascience/Wing_Biometrics_2015/103d768e1df951906658c170d35a350817e67412/data/all_wings.tsv",
+      "sha256": "07dcac96465057e6b8f613a3c0292e5e12ce79937c102de3c03b3d3279733172",
+      "license": "Data made available with the article are under CC0 unless otherwise stated."
+    },
+    {
+      "name": "Rohner and Berger, sepsid landmark coordinates and measured centroid size, Dataset S11",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10175750.1/pnas.2211210120.sd11.csv",
+      "sha256": "121dd61ef6de21140540429c3b7c683ba902ddee2f3b89b88a135c3f84e26298",
+      "license": "CC BY 4.0, original article and supplement"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "db45b7d68bbc033e54483e8e39d13ba49cc1ff9e1a428339b7a3df6cb226fa8b"
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "3d1cce12d58b602d60740241aed49d6a297c6d444da62c5ba8721fc6ffb8f1c4"
+    },
+    {
+      "path": "bilateral.py",
+      "sha256": "992cd3f463117caa910e04a6f45ac8c185ca04d17d7effbb984a6192b392967e"
+    },
+    {
+      "path": "check.py",
+      "sha256": "7a5fef6ce886f980db9f7380f9602dbb2e1b19d29bd1e30bbdf436a3e54c668e"
+    },
+    {
+      "path": "coverage-sensitivity.md",
+      "sha256": "4f91258fb809336126f6eac805b934dcf28291e0f8a0ad043864a3a0441dc081"
+    },
+    {
+      "path": "figure.py",
+      "sha256": "c64afacca8e035534aa85ab01b6d05357f51fc05d0afed7df5b4c066aa3dd2df"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "8a38e737c1eae114c627c652b53b987ec78ffbc311be4755c1b21b2597c577bb"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "84052f36887ef770bbe8683b99551b07fd90121958cbcd7ce6a6e6168489f98c"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "3f6876f5bc8855f33b5bb8384cb8eee03c820c43b8b485cb09a7e7594402fef4"
+    },
+    {
+      "path": "results/bilateral-agreement.png",
+      "sha256": "e4d5780e43326711b42518439aeffacd2d5657d16e1dfa461c8f66a49557f7d8"
+    },
+    {
+      "path": "results/results.json",
+      "sha256": "5d768e1b245a449fd046a94d827c93a745d3013799afa9c37653df62abc53aab"
+    },
+    {
+      "path": "results/verification.json",
+      "sha256": "aa55f1910d9c144b9e6ad28eaf4fde133486f9a9a834fac2d944a1f95a4da72a"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "fruit_flies",
+      "value": 1015,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "size_variance_reduction_percent",
+      "value": 99.03707013610087,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "shape_variance_reduction_percent",
+      "value": 50.481446220858786,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "usual_settings_flies",
+      "value": 569,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "usual_settings_reduction_percent",
+      "value": 98.87322865259144,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "fulgens_reduction_percent",
+      "value": 99.74677122860635,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "punctum_reduction_percent",
+      "value": 99.73682178316935,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "primary_different_fly_pairs",
+      "value": 102492,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    }
+  ]
+}
