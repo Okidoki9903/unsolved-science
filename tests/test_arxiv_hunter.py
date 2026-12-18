@@ -95,6 +95,36 @@ class ArxivInvariantHunterTests(unittest.TestCase):
         self.assertEqual(papers[0]["primary_category"], "cs.DS")
         self.assertEqual(papers[0]["authors"], ["Alice Example", "Bob Researcher"])
 
+    def test_legacy_arxiv_alias_and_canonical_id_share_one_paper(self) -> None:
+        xml = _feed_xml([
+            _entry_xml(paper_id, "Enumeration of Matchings", "A conjecture on matchings.")
+            for paper_id in ("math.CO/9904150v1", "math/9904150v1")
+        ])
+
+        papers = hunter.parse_arxiv_xml(xml, window_hours=None)
+
+        self.assertEqual([paper["paper_id"] for paper in papers], ["math/9904150"])
+        self.assertEqual(papers[0]["arxiv_url"], "https://arxiv.org/abs/math/9904150")
+
+    def test_catalog_legacy_aliases_and_dois_match_canonical_ids(self) -> None:
+        catalog = {
+            "ARXM-30157": {
+                "title": "Enumeration of Matchings: Progress Report",
+                "statement": "Superseded by math.CO/9904150.",
+                "sources": [{"url": "http://arxiv.org/abs/math/9801061v3"}],
+            },
+            "CS-0010": {
+                "title": "An older computer science paper",
+                "sources": [{"url": "https://doi.org/10.48550/arXiv.cs/0601001"}],
+            },
+        }
+        candidates = [
+            {"paper_id": paper_id, "title": "An unrelated title", "claim_or_lemma": "A new bound"}
+            for paper_id in ("math/9904150", "cs/0601001")
+        ]
+
+        self.assertEqual(hunter.deduplicate_candidates(candidates, catalog=catalog), ([], 2))
+
     def test_hunt_preserves_staging_when_arxiv_returns_an_error_feed(self) -> None:
         xml = _feed_xml([
             "<entry>"
