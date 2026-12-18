@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10055",
+  "title": "UGCA 442 SPARC Figure 5 numerical baseline, supporting a spec audit",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py",
+    "expected_runtime_minutes": 1
+  },
+  "environment": {
+    "python": "3.9.13",
+    "requirements": "requirements.txt",
+    "hardware": "Windows x86_64 CPU; no GPU, no randomness"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "No RNG used. HTTPS inputs are hash-pinned and cached. SVG IDs and Date metadata are deterministic. Numeric output is the reproduction target; platform/font differences can affect plot bytes. Checks compare eight rows to independent printed Table2 transcription, not pixels. The output plots reuse public reduced observations, not raw telescope data.",
+  "datasets": [
+    {
+      "name": "SPARC Rotmod_LTG.zip (UGCA442_rotmod.dat member)",
+      "url": "https://astroweb.case.edu/SPARC/Rotmod_LTG.zip",
+      "sha256": "0a80cc90714828cc28b7dd57923576714d209f2490328c087c4a4ad607faf588",
+      "version": "SPARC Lelli+2016c; byte snapshot fetched 2026-11-30 UTC",
+      "license": "Public data; no explicit redistribution license found; cite Lelli+2016; downloaded, not bundled"
+    },
+    {
+      "name": "SPARC Table1 galaxy metadata",
+      "url": "https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt",
+      "sha256": "5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243",
+      "version": "SPARC Lelli+2016c; byte snapshot fetched 2026-11-30 UTC",
+      "license": "Public data; no explicit redistribution license found; cite Lelli+2016; downloaded, not bundled"
+    }
+  ],
+  "files": [
+    {
+      "path": "reproduce.py",
+      "sha256": "7603770ca054d5034988727796eb7887564118a6f592634dd0d84880660d33da"
+    },
+    {
+      "path": "table2-reference.json",
+      "sha256": "63d0c2146ecc1d6b70ec1e0833909c7f728e32456334d7fbc81b2394a79ee0f5"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "69281bab67a3474c342d6b409936524373a1d1960f95c5e34ff2c02f52c16fed"
+    },
+    {
+      "path": "README.md",
+      "sha256": "fccbf5a2835980bbf0c87144058b53ee49d50d1b533dccde2ca77f2d75238962"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "046032151fe6113c18a8d7d9971c557e81129ca1ba244e5263d54b7e0e6f9643"
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "c089985639038cc07dc37c07a8d0d543df7ddf9b1873a948000494a6e230530d"
+    },
+    {
+      "path": "output/results.json",
+      "sha256": "31332d0583285b49d9156d4ff5757678ff9018fd455393f88b7472a4b6b9c8e0"
+    },
+    {
+      "path": "output/curve.csv",
+      "sha256": "13bd01a45dc4012ad2e9c260dce7f0a4ba9ecf2221ce0cfed5c6a5813becbbc2"
+    },
+    {
+      "path": "output/ugca442-baseline.png",
+      "sha256": "f1b738dabdd9f519eea8f4c1986ed0f292c733a8414d3b4314660a0a357cc40a"
+    },
+    {
+      "path": "output/ugca442-baseline.svg",
+      "sha256": "54b55f80ef0433b6f6bf40c607511eb2ad77d599f69b42a6fb3080ebd048956d"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "n_points",
+      "value": 8,
+      "tolerance": 0,
+      "output_file": "output/results.json"
+    },
+    {
+      "metric": "max_vbar_kms",
+      "value": 24.487327334766444,
+      "tolerance": 1e-10,
+      "output_file": "output/results.json"
+    },
+    {
+      "metric": "outermost_vbar_kms",
+      "value": 18.35632588510021,
+      "tolerance": 1e-10,
+      "output_file": "output/results.json"
+    },
+    {
+      "metric": "outermost_residual_kms",
+      "value": 38.143674114899795,
+      "tolerance": 1e-10,
+      "output_file": "output/results.json"
+    }
+  ]
+}

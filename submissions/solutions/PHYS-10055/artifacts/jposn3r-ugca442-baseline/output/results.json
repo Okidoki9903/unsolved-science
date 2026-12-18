@@ -1,0 +1,83 @@
+{
+  "scope": "Numerical reproduction of UGCA442 rotation-curve baseline in Lelli+2016 Fig.5 lower-right; not a solution or novel result",
+  "source_comparison": "Machine-readable SPARC data versus printed Table2 (p6), plus Eq2 with Fig5 mass-to-light ratios; no pixel-level comparison",
+  "source_checks_pass": true,
+  "n_points": 8,
+  "parameters": {
+    "disk_mass_to_light": 0.5,
+    "bulge_mass_to_light": 0.7
+  },
+  "metadata": {
+    "distance_mpc": 4.35,
+    "distance_error_mpc": 0.22,
+    "inclination_deg": 64.0,
+    "inclination_error_deg": 7.0,
+    "quality_flag": 1,
+    "original_rotation_curve_reference": "Co00"
+  },
+  "comparisons": [
+    {
+      "metric": "radius_kpc",
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0051,
+      "pass": true
+    },
+    {
+      "metric": "vobs_kms",
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.051,
+      "pass": true
+    },
+    {
+      "metric": "err_vobs_kms",
+      "max_absolute_difference": 0.050000000000000044,
+      "tolerance": 0.051,
+      "pass": true
+    },
+    {
+      "metric": "vgas_kms",
+      "max_absolute_difference": 0.05000000000000071,
+      "tolerance": 0.051,
+      "pass": true
+    },
+    {
+      "metric": "vdisk_ml1_kms",
+      "max_absolute_difference": 0.040000000000000924,
+      "tolerance": 0.051,
+      "pass": true
+    },
+    {
+      "metric": "vbulge_ml1_kms",
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.051,
+      "pass": true
+    },
+    {
+      "metric": "vbar_from_rounded_table2_kms",
+      "max_absolute_difference": 0.051408512984046695,
+      "tolerance": 0.1,
+      "pass": true
+    }
+  ],
+  "max_vbar_kms": 24.487327334766444,
+  "r_at_sampled_max_vbar_kpc": 3.79,
+  "outermost_vbar_kms": 18.35632588510021,
+  "outermost_vobs_kms": 56.5,
+  "outermost_residual_kms": 38.143674114899795,
+  "outermost_vbar_over_vobs": 0.3248907236300922,
+  "environment": {
+    "python": "3.9.13",
+    "matplotlib": "3.9.4"
+  },
+  "source_sha256": {
+    "Rotmod_LTG.zip": "0a80cc90714828cc28b7dd57923576714d209f2490328c087c4a4ad607faf588",
+    "SPARC_Lelli2016c.mrt": "5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243"
+  },
+  "limitations": [
+    "Published measurement uncertainties are not numerical replication tolerances.",
+    "Distance, inclination, stellar M/L, and correlated errors are fixed, not fit or marginalized.",
+    "Tabulated Vgas already includes helium; it is not multiplied by 1.33 again.",
+    "No dark halo or modified-gravity fit, model selection, or significance claim.",
+    "Observed curve and baryonic model are reused public reductions, not an independent reduction of telescope observations."
+  ]
+}
