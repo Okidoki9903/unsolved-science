@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30092",
+  "supersedes": "ARXM-30092/brean0-tableau-tree-automorphisms-p2-p3-p8-p9",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Complete resolution of Problem 44 of Worley (arXiv:2509.25446v3, April 2026) and Stanley (Variations on differential posets, 1990, Section 2 & Example 2.5): proves that every non-empty sequentially r-differential finitary distributive lattice J_fin(Q) with arithmetic-progression r-vector r_k = r_0 + k*Delta satisfies -2 <= Delta <= 0 (via an exact covering-count step identity and a canonical rank-4 obstruction ruling out Delta >= 1), forces Q finite whenever Delta < 0, and classifies all Delta < 0 cases completely as C_2^m (Boolean lattices, Delta = -2) or C_3^m (Delta = -1) alongside the trivial C_1 (Q empty), under both full-rank and strict-interior conventions, plus Delta = 0 (Y^{r_0}) and Cartesian product closure/converse. Independent of Problems 2, 3, 8, 9 in the same notebook (supersedes is set solely for the shared ARXM-30092 catalog index). Verified in pure Lean 4.36.0 core (620 declarations, zero imports) and pure-stdlib Python across all 2,451 non-isomorphic posets up to n = 7 (103,656 triples).",
+  "date": "2026-12-03",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathscinet",
+      "zbmath"
+    ],
+    "claim_delta": "Establishes the first complete classification of sequentially r-differential distributive lattices with arithmetic-progression r-vectors (ARXM-30092 Problem 44 / Stanley 1990 Exam. 2.5), ruling out Delta >= 1 at rank 4 and proving only C_1, C_2^m, and C_3^m occur for Delta < 0."
+  },
+  "impact": {
+    "what": "Proves there are no finite distributive sequentially differential lattices with arithmetic-progression rank shifts except Boolean cubes C_2^m, chain powers C_3^m, and the trivial one-point lattice, and classifies all negative-step cases.",
+    "why_it_matters": "Resolves Stanley's 1990 classification question (Worley Problem 44) by ruling out positive progression slopes at rank 4 and giving an exact covering-count criterion that leaves only powers of 2-element and 3-element chains for negative steps.",
+    "honest_size": "wall",
+    "honest_size_reason": "Settles Problem 44 in full across finite and infinite finitary distributive lattices under both full-rank and strict-interior conventions, backed by 620 Lean 4 declarations and exhaustive poset checks.",
+    "if_scaled": "If extended to non-distributive modular lattices using quasi-differential cover bounds, similar step-identity methods could classify finite sequentially differential modular lattices with linear rank shifts.",
+    "limits": "Covers finitary distributive lattices satisfying Stanley's (S1)-(S3) with arithmetic-progression r-vectors; non-distributive lattices and non-linear r-vectors are outside scope."
+  },
+  "proof_file": "artifacts/sntnthb-arxm-30092-p44-seq-diff-distributive/SeqDiffDistributive.lean",
+  "artifact_file": "artifacts/sntnthb-arxm-30092-p44-seq-diff-distributive/README.md",
+  "references": [
+    "https://arxiv.org/abs/2509.25446v3",
+    "https://math.mit.edu/~rstan/pubs/pubfiles/78.pdf",
+    "https://github.com/sntntHb/seq-diff-distributive-lean4",
+    "https://doi.org/10.5281/zenodo.24767108",
+    "https://doi.org/10.5281/zenodo.24767109"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30092",
+    "subproblem": "Problem 44: Finite arithmetic-progression sequentially r-differential distributive lattices (Stanley 1990 Sec. 2 & Exam. 2.5)",
+    "relationship_to_other_arxm_30092_submissions": "Distinct open problem (Problem 44) in the 50-problem Worley notebook; independent of brean0 (Problems 2, 3, 8, 9) and PR #2081 (Problem 45).",
+    "status": "SOLVED_COMPLETE",
+    "zenodo_concept_doi": "10.5281/zenodo.24767108",
+    "zenodo_version_doi": "10.5281/zenodo.24767109",
+    "lean4_formal_verification": {
+      "file": "SeqDiffDistributive.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "declarations_audited": 620,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Ideal.step_identity",
+        "Ideal.ideal_S2",
+        "delta_ge_neg_two_interior",
+        "delta_ge_neg_two_full",
+        "delta_lt_zero_interior",
+        "delta_lt_zero_full",
+        "antichainOrderIso",
+        "delta_eq_neg_two_iff_full",
+        "twoChainsOrderIso",
+        "delta_eq_neg_one_iff_full",
+        "strict_interior_implies_full_rank",
+        "finitary_step_identity",
+        "finitary_rank4_obstruction",
+        "finitary_delta_neg_classification",
+        "prod_isSeqDiff_of_arithProg",
+        "prod_converse_arithProg"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-arxm-30092-p44-seq-diff-distributive/verify_all.py"
+  }
+}
