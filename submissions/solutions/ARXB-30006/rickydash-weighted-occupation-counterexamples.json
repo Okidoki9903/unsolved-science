@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "Both clauses of Aldous and Janson’s Ansatz 20 fail as stated. A bounded power-of-two reward has limiting sum below 14/31 but gives at least one at arbitrarily large starting sizes. For the increasing reward (m−1)/H_(m−1), the exact ratio of the true reward to its proposed approximation is π²/6 at every size n≥2.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/rickydash-weighted-occupation-counterexamples/repro.json",
+  "proof_file": "artifacts/rickydash-weighted-occupation-counterexamples/Occupation.lean",
+  "reduction": {
+    "target": "Resolve the two universal substitution claims in Open Problem 8 and determine their consequences for the ordinary and quadratic Colless balances of critical beta-splitting trees.",
+    "argument": "Bound the claimed sparse limit by a geometric sum. For the other clause, the conditional mean decrement is (m−1)/H_(m−1), whose path total telescopes to n−1. The fixed-state weights instead give 6(n−1)/π². A potential argument and an independent cophenetic identity yield leading coefficients 3/π² for ordinary Colless and 1 for quadratic Colless. The proof also gives its quadratic second-order coefficient γ−1−π²/6."
+  },
+  "references": [
+    "https://arxiv.org/html/2303.02529v3#S4.SS7",
+    "https://arxiv.org/html/2505.24821v3#S1.SS1",
+    "https://arxiv.org/abs/2611.00347"
+  ]
+}
