@@ -56,7 +56,7 @@ def resolve_artifact(submission_dir: pathlib.Path, relpath: str) -> pathlib.Path
     if not relpath or relpath.startswith("/") or "\\" in relpath:
         return None
     parts = pathlib.PurePosixPath(relpath).parts
-    if any(p in ("", ".", "..") for p in parts) or parts[0] != "artifacts":
+    if parts[:1] != ("artifacts",) or ".." in parts:
         return None
     art_root = (submission_dir / "artifacts").resolve()
     target = (submission_dir / relpath).resolve()
@@ -207,6 +207,23 @@ def check_cell_response(
                 f"google/cellgemma-e4b decoder_name {decoder_name!r} is not in official Hub decoders "
                 f"({', '.join(sorted(OFFICIAL_CELLGEMMA_DECODERS))})"
             )
+
+    if "stage1_prompt" in crp:
+        prompt = crp["stage1_prompt"]
+        if not isinstance(prompt, dict):
+            errs.append("cell_response_prediction.stage1_prompt must be an object")
+        else:
+            prompt_rel = str(prompt.get("path") or "")
+            prompt_sha = str(prompt.get("sha256") or "")
+            prompt_target = resolve_artifact(sub_dir, prompt_rel)
+            if prompt_target is None:
+                errs.append(f"stage1_prompt.path '{prompt_rel}' must stay inside artifacts/")
+            elif not prompt_target.is_file():
+                errs.append(f"stage1_prompt file not found: {prompt_rel}")
+            elif not SHA256_RE.fullmatch(prompt_sha):
+                errs.append("stage1_prompt.sha256 must be 64 lowercase hex characters")
+            elif file_sha256(prompt_target) != prompt_sha:
+                errs.append(f"stage1_prompt.sha256 mismatch for {prompt_rel}")
 
     # Cell baseline genes artifact
     cell = crp.get("cell") if isinstance(crp.get("cell"), dict) else {}
