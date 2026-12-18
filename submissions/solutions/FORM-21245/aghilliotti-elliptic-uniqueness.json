@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21245",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Python exact"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Answers Ramm's Problem 2 negatively. Two strictly positive self-adjoint elliptic Dirichlet operators with smooth positive variable couplings admit a nonzero solution on a solid torus.",
+  "payload": {
+    "source_question": "Ramm, Some open problems in analysis, AJMAA 6 (2009), Article 15, Problem 2, page 2. For two second-order, strictly positive, self-adjoint elliptic Dirichlet operators on a bounded domain with smooth connected boundary, must Lu+a(x)v=0 and Mv-b(x)u=0 imply u=v=0 when a and b are smooth and strictly positive?",
+    "scope": "Full negative answer to Problem 2 using a smooth solid torus in R^3. The same construction resolves the 2025 follow-up's open question for continuous nonnegative variable couplings.",
+    "method": "Two exact periodic Fourier identities give positive angular coefficients and opposite-sign couplings. An elementary transverse Dirichlet eigenfunction lifts the identities to a solid torus. The displayed quadratic forms prove strict positivity and give the self-adjoint Dirichlet realizations.",
+    "verification": "The standalone Python checker verifies the complete finite algebraic certificate with exact rational operations. It checks both coefficient identities, their positivity decompositions, their real periodic primitives, and the weighted transverse identity. The written proof verifies the Euclidean domain and operator hypotheses.",
+    "prior_scope": "Ramm (2025), Theorem 1 proves uniqueness with constant positive couplings and explicitly poses the variable-coupling question. PR #1865 is a source audit for the distinct Radon injectivity Problem 1."
+  },
+  "artifact_file": "artifacts/aghilliotti-elliptic-uniqueness/proof.md",
+  "proof_file": "artifacts/aghilliotti-elliptic-uniqueness/check_certificate.py",
+  "references": [
+    "https://ajmaa.org/searchroot/files/pdf/v6n1/v6i1p15.pdf#page=2",
+    "https://doi.org/10.17352/amp.000148"
+  ]
+}
