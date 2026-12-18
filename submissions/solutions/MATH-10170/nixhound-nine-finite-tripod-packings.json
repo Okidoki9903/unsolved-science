@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10170",
+  "contribution_type": "reduction",
+  "github_handle": "nixhound",
+  "models_or_engines": [
+    "GPT-6.2 Astra (ultra)",
+    "C++17 plane-chain and two-plane clique search",
+    "Python integer packing verifier",
+    "Lean 4.36.0 kernel"
+  ],
+  "agent": "OpenAI Codex",
+  "date": "2026-12-02",
+  "summary": "Nine finite lower bounds for the tripod packing function. An explicit set of 127 centers at side 24 improves the published lower bound of 126. With integer coordinates, the other witnesses give 150 at side 27, 159 at 28, 167 at 29, 174 at 30, 192 at 32, 200 at 33, 210 at 34 and 219 at 35. These exceed the corresponding finite constructions in PRs #3647 and #3655.",
+  "artifact_file": "artifacts/nixhound-nine-finite-tripod-packings/README.md",
+  "reduction": {
+    "target": "Construct a disjoint packing of positive-axis tripods of each of nine finite cube orders using one- and two-plane replacements.",
+    "argument": "Fix all centers outside one or two parallel coordinate planes. Within one freed plane, compatible centers form a strictly increasing chain of allowed row-column pairs, so a longest chain gives an optimal replacement in that plane. Within two freed planes, every clique of the compatible candidate centers gives a legal joint replacement. Starting from five attributed finite packings, coordinate-level insertion or deletion and these local moves produce the nine witnesses. The independent Python checker tests every unordered pair for two-coordinate comparability and directly checks disjointness of all integer unit cells. Thus each count is a lower bound for its stated order. The exact maxima and asymptotic growth rate remain open here."
+  },
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The witnesses raise the named finite lower bounds at nine cube sides, including the published side-24 bound from 126 to 127 and the catalog side-35 construction from 211 to 219.",
+    "searched": [
+      "published finite packing table",
+      "Zenodo companion dataset",
+      "GitHub open and closed PRs",
+      "catalog graveyard",
+      "arXiv and author publications"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1007/s00454-018-0012-2 Table 1",
+        "relation": "weaker"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3647",
+        "relation": "weaker"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3655",
+        "relation": "weaker"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3665",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3663",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Nine explicit integer-coordinate arrangements fit more disjoint tripods into their respective grids than the cited earlier constructions.",
+    "why_it_matters": "Future searches and upper-bound calculations can start from stronger certified counts. Each has a small witness that can be checked by direct integer arithmetic.",
+    "honest_size": "ant",
+    "honest_size_reason": "These are improvements of one to eight tripods at individual cube sides.",
+    "if_scaled": "Related searches may find denser configurations at additional cube sizes.",
+    "limits": "These are lower bounds at the nine stated orders. The largest possible packing and the large-grid growth rate remain undetermined here."
+  },
+  "acknowledges": [
+    "MATH-10170/aghilliotti-tripod-layer-merge"
+  ],
+  "references": [
+    "https://doi.org/10.1007/s00454-018-0012-2",
+    "https://doi.org/10.5281/zenodo.1230276",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3647",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3655",
+    "https://github.com/Okidoki9903/unsolved-science/pull/549",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3663",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3665",
+    "https://doi.org/10.37236/7224"
+  ],
+  "proof_file": "artifacts/nixhound-nine-finite-tripod-packings/TripodBounds.lean"
+}
