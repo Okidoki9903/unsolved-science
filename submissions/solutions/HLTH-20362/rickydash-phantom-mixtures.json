@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20362",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy",
+    "SciPy"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "Pure water and pure oil magnitude MRI cannot identify a common shift of the fat spectrum. In the original six-site Hernando phantom release, two mixture vials from the first site estimated 0.09424 ppm. On 160 independent-of-calibration curves at five held-out sites, nominal fat-fraction RMSE fell from 2.576 to 1.378 percentage points. A published fixed correction achieved 1.365 points. One measured near-balanced vial had a better-fitting signal and worse agreement with its nominal fraction. These results delimit a phantom calibration and its validation.",
+  "reduction": {
+    "target": "Determine what common fat-spectrum shift a magnitude-only phantom calibration can identify and test its transfer to other sites and untrained vial fractions.",
+    "argument": "A common shift factors into a phase multiplier of the multipeak fat spectrum. That multiplier drops out of the pure-oil magnitude and the pure-water signal has no fat component, making the shift structurally invisible in both endpoints. Mixed signals retain an interference term. Eight mixed calibration curves at Site 1 produce a shift close to a previously published room-temperature correction. Original-archive replay and an independent fit audit on 259,812 complex samples establish that the learned correction improves over the uncorrected spectrum at all five held-out sites while performing similarly to the fixed correction. The validation endpoint is agreement with nominal vial composition. Signal residual alone can prefer a worse estimate on a measured vial."
+  },
+  "proof_file": "artifacts/rickydash-phantom-mixtures/repro.json",
+  "references": [
+    "https://doi.org/10.1002/mrm.70055",
+    "https://doi.org/10.1002/mrm.26228",
+    "https://doi.org/10.5281/zenodo.48266",
+    "https://doi.org/10.1002/mrm.24951",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6593794/",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1819",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3520"
+  ]
+}
