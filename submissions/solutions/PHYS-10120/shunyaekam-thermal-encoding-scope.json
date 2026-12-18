@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10120",
+  "contribution_type": "spec_audit",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "Codex and exact rational arithmetic"
+  ],
+  "summary": "Document the initialization scope of the 3D passive-memory theorem and give an exact quantum example separating thermal and ground-input guarantees.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/shunyaekam-thermal-encoding-scope/method.md",
+  "spec_issue": {
+    "loophole": "The catalog leaves the input state implicit. BDL Theorem 1.1 uses Gibbs-syndrome initialization and §1.3 leaves efficient passive preparation open. Even for a quantum code and Gibbs-preserving Markov dynamics, the exact phase-damping witness gives thermal-input trace-norm error (2/3)^m/2 and ground-input error 1/2 at the same constant time. Thus a valid thermal-input certificate cannot be reused as an initialization-independent guarantee. Earlier PR #2493 instead used the classical-Ising loophole and ambiguous geometry/bath criteria. A second model with local bounded jumps separates decoded storage: the phase-flip repetition code with thermal gauge inputs has error at most exp(-m/18) at every time, while the ground gauge case has decoding error at least 3/8 for at least one of two logical basis states at time log(4m)/2.",
+    "proposed_fix": "Record the BDL external result with its Gibbs-syndrome input, local bath, and low-temperature lifetime assumptions. If retaining an open initialization branch, require a stated local protocol on the chosen 3D code to approach the corresponding encoded Gibbs-syndrome state within trace norm 1/10 in polynomial time uniformly over initial logical states, while preserving decodable information. Specify the initialized syndrome and do not count an equilibrium lifetime theorem as a preparation certificate."
+  },
+  "references": [
+    "https://arxiv.org/abs/2605.10943",
+    "https://arxiv.org/abs/2611.21749",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2493"
+  ]
+}
