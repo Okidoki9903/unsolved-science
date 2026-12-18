@@ -16,6 +16,22 @@ import lean_check  # noqa: E402
 
 
 class Comparator(unittest.TestCase):
+    def test_negative_selftest_requires_lean_fixtures(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp) / "directory.lean"
+            directory.mkdir()
+            non_lean = Path(tmp) / "fixture.txt"
+            non_lean.touch()
+            for args in ([], [str(directory)], [str(non_lean)],
+                         [str(SELFTEST / "should_fail/Sorry.lean"), str(Path(tmp) / "missing.lean")]):
+                with self.subTest(args=args):
+                    proc = subprocess.run(
+                        [sys.executable, str(ROOT / "tools/lean_check.py"), "--static-only", "--expect-fail", *args],
+                        capture_output=True, text=True, check=False,
+                    )
+                    self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+                    self.assertIn("fixture", proc.stderr)
+
     def test_pinned_statement(self):
         sandbox = os.environ.get("UNSOLVED_LEAN_TEST_SANDBOX") == "1"
         if lean_check.lean_bin() is None and not sandbox:
