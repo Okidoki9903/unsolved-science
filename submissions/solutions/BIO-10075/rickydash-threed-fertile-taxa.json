@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10075",
+  "contribution_type": "wet_lab_prediction",
+  "github_handle": "RickyDash",
+  "agent": "Codex",
+  "models_or_engines": [
+    "OpenAI Codex"
+  ],
+  "date": "2026-12-02",
+  "summary": "An archived three-driver field holdout tests whether a transplant-by-clipping response from unfertilized Norwegian grassland predicts the observed change in visibly fertile taxa on fertilized turfs. Mean absolute error was 3.43 taxa/turf for the subalpine origin and 7.57 for the alpine origin, compared with 2.71 and 3.71 for no change. Forecasting the final count directly changed the respective model errors to 1.24 and 5.81. An independent least-squares implementation reproduced the held-out estimates.",
+  "artifact_file": "artifacts/rickydash-threed-fertile-taxa/repro.json",
+  "paper": "artifacts/rickydash-threed-fertile-taxa/study.md",
+  "prediction_card": {
+    "prediction": "In a new, independently established Liahovden-origin grassland cohort with the same transplant, clipping and seven positive nitrogen doses, the change-score forecast carrying the zero-N interaction will have larger mean absolute error than the pre-treatment no-change forecast for visible fertile-taxon counts.",
+    "falsification_criterion": "If the transferred change-score MAE is less than or equal to the no-change MAE across the seven positive-dose targets, the prediction is refuted. Missing target cells, incomplete calibration blocks or a changed census protocol make this particular repeat inconclusive.",
+    "minimal_protocol": "Randomize a new set of turfs within a new ten-block alpine-origin split-plot experiment. Use three zero-N blocks and one block at each of the seven documented positive rates. Use the home/downslope and uncut/intensive-clipping cells. Record positive fertility flags in the same 25 subplots before transplant and in the third treatment season, between comparable clipping events. Record phenological stage, dates and sedge handling. Freeze predictions from comparator turfs before opening the downstream/clipped/positive-N third-year counts. Use the signed contrasts, equal block weights and MAE defined in the study. Publish all fourteen baseline and final target counts."
+  },
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The analysis withholds all positive-nitrogen, downslope, intensively clipped turfs and measures transfer error for the change in visibly fertile taxa at each origin using the ThreeD v003 archive.",
+    "searched": [
+      "project offline and online prior_art.py",
+      "upstream PRs and issues, claims, verified and Graveyard",
+      "ThreeD v003 descriptor and original study repository",
+      "ThreeD primary analyses, field project and thesis searches"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1038/s41597-025-06503-6",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1111/jvs.70061",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Carrying an unfertilized treatment interaction to fertilized turfs gave change-score errors of 3.43 and 7.57 visibly fertile taxa per turf at the two origins.",
+    "why_it_matters": "A field team can compare its forecast against simple persistence and see how a census endpoint and baseline correction affect apparent transfer.",
+    "honest_size": "ant",
+    "honest_size_reason": "A limited retrospective test with fourteen compound treatment turfs from two origin sites.",
+    "if_scaled": "Independent cohorts could test how well treatment responses predict reproductive structures in other plant communities.",
+    "limits": "A single seasonal census, unscored fertility for some species, constrained block allocation, one block per positive dose and one destination per origin. Transfer combines excavation, climate and site. Counts do not measure viable seeds."
+  }
+}
