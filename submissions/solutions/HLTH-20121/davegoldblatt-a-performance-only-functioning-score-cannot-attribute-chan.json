@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20121",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The paper separates intrinsic health capacity from real-world performance shaped by the environment. Constructed cases show that a benchmark scoring only performance credits an intervention for a purely environmental gain and penalises it when a real capacity gain is masked by a worsened environment.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The card asks for a simulation that beats a baseline on 'functioning' without saying which construct is scored. The source defines disability as the outcome of an interaction among intrinsic capacity, personal factors and environment, and names rehabilitation's aim as optimising functioning. A single performance trajectory therefore does not identify whether an intervention changed the person or the setting changed, so intervention-effect claims scored on performance alone are not identified.",
+    "proposed_fix": "Accept a rehabilitation-effect claim only if capacity and performance are recorded as separate variables at each time point, with the environmental context (barriers and facilitators present) documented at each time point. Claims must state which construct is the estimand. A performance change with unchanged capacity is classified as not capacity-attributable. It is assigned to the environment only when a documented environmental change accounts for it; otherwise it is left unattributed, because the source also names personal factors as part of the interaction. If the intervention itself is the environmental modification, that must be declared in advance, and the claim is then scored on performance. Capacity-only outcomes must be accompanied by performance to support any claim about daily-life impact."
+  },
+  "artifact_file": "artifacts/davegoldblatt-a-performance-only-functioning-score-cannot-attribute-chan/audit.md",
+  "references": [
+    "https://doi.org/10.3389/fresc.2020.617782",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9782683/"
+  ]
+}
