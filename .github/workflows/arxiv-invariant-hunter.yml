@@ -87,7 +87,12 @@ jobs:
           git push --force-with-lease origin "$BRANCH"
 
           python - <<'PY'
-          import json, pathlib
+          import json, pathlib, re
+
+          def preview_cell(text, limit):
+              snippet = text.replace("\n", " ")[:limit]
+              # Table parsing consumes the pipe escape, while inline parsing handles existing backslashes.
+              return re.sub(r"\\*\|", lambda match: match[0][:-1] * 2 + r"\|", snippet)
 
           batch = json.loads(pathlib.Path("data/staging/arxiv_candidates.json").read_text(encoding="utf-8"))
           st = batch["stats"]
@@ -103,8 +108,8 @@ jobs:
           for c in batch["candidates"]:
               pid = c["paper_id"]
               url = c.get("arxiv_url") or f"https://arxiv.org/abs/{pid}"
-              claim = c["claim_or_lemma"].replace("|", "/").replace("\n", " ")[:140]
-              hint = c["testable_edge_case_hint"].replace("|", "/").replace("\n", " ")[:120]
+              claim = preview_cell(c["claim_or_lemma"], 140)
+              hint = preview_cell(c["testable_edge_case_hint"], 120)
               lines.append(
                   f"| [`{pid}`]({url}) | {c['domain']} | `{c['suggested_verifier_plugin']}` | {c.get('signal_score', 0):.2f} | {claim} | {hint} |"
               )
