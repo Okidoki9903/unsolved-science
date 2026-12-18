@@ -90,7 +90,10 @@ def main() -> int:
             stmt_status = p.get("statement_status")
             if stmt_status is not None and stmt_status not in VALID_STATEMENT_STATUSES:
                 errors.append(f"[{pid}] statement_status invalide : {stmt_status}")
-            if is_template_statement(str(p.get("statement") or "")) and stmt_status != "missing":
+            statement = p["statement"]
+            if not isinstance(statement, str) or (stmt_status != "missing" and not statement.strip()):
+                errors.append(f"[{pid}] Énoncé vide ou non textuel")
+            elif is_template_statement(statement) and stmt_status != "missing":
                 errors.append(f"[{pid}] Énoncé gabarit sans statement_status='missing'")
             if stmt_status == "missing":
                 missing_statements += 1
