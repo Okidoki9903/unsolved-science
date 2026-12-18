@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30150",
+  "contribution_type": "spec_audit",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Assumption 1 of the source bounds the RKHS norm of P_h(s'|.) separately for each next state and puts no normalization on the state space, so it does not bound [P_h V], the function to be learned. Lean 4 proof that the literal class has linear minimax regret: for the continuous kernel 1 + min(a,b) on the action space [0,1], horizon 2, one initial state and known rewards, for every u > 0 and every T >= 1 there are finite state spaces and transition laws that satisfy Assumption 1 with constant u on which every algorithm, randomized or not, has expected regret at least T/2. Fix: densities with respect to a reference measure of finite mass, compact domain and continuous kernel, or a direct bound on sup_V ||[P_h V]||; and separate question (a) from question (b). The state space of the example depends on T and u. No claim is made about the intended, normalized model, for which the companion reduction proves that no-regret learning is possible.",
+  "artifact_file": "artifacts/unbowedgod-assumption-one-linear-regret-lean4/AUDIT.md",
+  "proof_file": "artifacts/unbowedgod-assumption-one-linear-regret-lean4/LinearRegret.lean",
+  "spec_issue": {
+    "loophole": "The source asks for no-regret and order-optimal algorithms 'under Assumption 1': for all h and s', P_h(s'|.) lies in H_k with norm at most u. Because the state space carries no normalization, replacing a next state by N equally likely copies divides each norm by N without changing the learning problem, so the constant u is vacuous and arbitrarily rough functions [P_h V] are allowed. Formally (KernelRLAudit.assumption_one, linear_regret, linear_regret_randomized): for k(a,b) = 1 + min(a,b) on [0,1], a continuous kernel on a compact set, every u > 0 and every T >= 1, there are 2T two-step MDPs with finite state space satisfying Assumption 1 with constant u such that every algorithm has expected regret at least T/2 on one of them. So question (a), read literally, has a trivial negative answer, and question (b) has the trivial answer 'linear'.",
+    "proposed_fix": "State the model as: Z = S x A compact, k continuous on Z, transition densities P_h(s'|z) with respect to a fixed reference measure mu on S with mu(S) < infinity, ||P_h(s'|.)|| <= u for all s' (equivalently for this purpose, sup over V: S -> [0,1] of ||[P_h V]|| <= u'), rewards known and continuous, initial states arbitrary. Then split the entry: (a) existence of a no-regret algorithm, which holds for every such kernel (companion reduction in this folder), and (b) the minimax rate for a named kernel class and the matching algorithm, with the Sobolev case credited to Hu and Simchi-Levi (arXiv:2610.34045)."
+  },
+  "references": [
+    "https://arxiv.org/abs/2406.15250",
+    "https://arxiv.org/abs/2610.34045",
+    "https://arxiv.org/abs/2306.07745"
+  ],
+  "payload": {
+    "theorems": [
+      "KernelRLAudit.assumption_one",
+      "KernelRLAudit.linear_regret",
+      "KernelRLAudit.linear_regret_randomized",
+      "KernelRLAudit.exists_feature"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/ARXC-30150/artifacts/unbowedgod-assumption-one-linear-regret-lean4/LinearRegret.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
