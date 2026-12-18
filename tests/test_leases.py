@@ -446,6 +446,27 @@ class IssueFromRawTests(unittest.TestCase):
         self.assertEqual(parsed.problem_id, "PHYS-0001")
         self.assertEqual(parsed.expires_at, "2026-11-30T07:00:00Z")
 
+    def test_expiry_is_bounded_by_ttl_from_issue_creation(self) -> None:
+        cases = [
+            ("late expiry", NOW, ts(1440), ts(60)),
+            ("future claim", ts(1440), ts(1500), ts(60)),
+            ("earlier expiry", NOW, ts(30), ts(30)),
+        ]
+        for label, claimed, expires, expected in cases:
+            with self.subTest(label=label):
+                raw = {
+                    "number": 42,
+                    "title": "[LEASE] PHYS-0001",
+                    "body": L.format_lease_body(
+                        "PHYS-0001", 60, claimed_at=claimed, expires_at=expires,
+                    ),
+                    "created_at": L.format_utc(NOW),
+                }
+                parsed = L.issue_from_raw(raw)
+                assert parsed is not None
+                self.assertEqual(L.active_leases([parsed], now=expected - timedelta(seconds=1)), [parsed])
+                self.assertEqual(L.expired_or_solved_leases([parsed], now=expected), [(parsed, "expired")])
+
     def test_pr_from_raw_uses_title_and_head_ref(self) -> None:
         raw = {
             "number": 640,
