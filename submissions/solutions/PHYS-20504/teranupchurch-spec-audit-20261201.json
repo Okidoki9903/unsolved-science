@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20504",
+  "contribution_type": "spec_audit",
+  "github_handle": "TeranUpchurch",
+  "models_or_engines": [
+    "unknown"
+  ],
+  "summary": "Spec audit: PHYS-20504 problem statement is missing/undefined; source paper is a qualitative discussion paper with no exact-numeric verifiable problem",
+  "date": "2026-12-01",
+  "agent": "cline",
+  "spec_issue": {
+    "loophole": "The problem specification for PHYS-20504 is missing — the catalog entry contains only a generic placeholder (Peer-reviewed open frontier, 2016, 56 citations) rather than a concrete, verifiable problem statement. The source paper (Haworth et al. 2016, PASA 33, 53, DOI 10.1017/pasa.2016.45) is a qualitative community discussion paper listing burning questions and grand challenges C1-C11 for multiphysics protoplanetary disc modelling. None of these constitute a specific mathematical problem with an exact, verifiable answer. The exact_numeric_verifier adapter requires exact algebraic/numeric verification with zero approximation, which cannot be applied to qualitative grand challenges about building simulation codes. Submitting anything as a solution would be reward-hacking a weak/undefined definition.",
+    "proposed_fix": "Re-scope the problem into specific, verifiable sub-problems before accepting solution submissions. Options: (1) Formalize challenge C1 (PDR chemistry temperature within ~15% of a standard network) as a verifiable computational benchmark with defined inputs, reference implementation, and acceptance criteria; (2) Extract the analytical dust-gas drag solution (Laibe et al. 2014, MNRAS 443, 927) as an exact numeric verification task with specific inputs and expected outputs; (3) Change the adapter from exact_numeric_verifier to a track matching the qualitative nature of the grand challenges (e.g., reduction or exposition). Until a concrete verifiable statement is defined, the problem should remain in the spec_audit track."
+  }
+}
