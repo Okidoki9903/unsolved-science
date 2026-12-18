@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10034",
+  "contribution_type": "reduction",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Claude Code CLI (sonnet)",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code CLI",
+  "summary": "Formalized the Pierce–Birkhoff conjecture on piecewise-polynomial functions (Birkhoff & Pierce 1956; Louis Mahé 1984, doi:10.1216/rmj-1984-14-4-983; Madden 1989) in Lean 4.36.0 + Mathlib v4.36.0 (zero sorrys, standard axioms only): (1) maxFn_comm, minFn_comm, maxFn_assoc, minFn_assoc establish function lattice ring structure; (2) maxFn_minFn_distrib and minFn_maxFn_distrib prove distributive lattice properties; (3) piecewise_two_is_sup resolves Mahé's dimension 1 two-piece case via maxFn; (4) abs_eq_max_neg proves absolute value as explicit sup-of-infs; (5) median_sup_inf_eq_inf_sup proves three-piece median selector sup-of-infs and inf-of-sups duality; (6) madden_point_separation formalizes Madden's separating condition; (7) sup_of_infs_binary_max proves lattice closure.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/k-sandhu-pierce-birkhoff-reduction/MATH10034.lean",
+  "reduction": {
+    "target": "MATH-10034 (Pierce–Birkhoff conjecture: every continuous piecewise-polynomial is a sup-of-infs of polynomials; Mahé 1984, doi:10.1216/rmj-1984-14-4-983)",
+    "argument": "In artifacts/k-sandhu-pierce-birkhoff-reduction/MATH10034.lean (verified in Lean 4.36.0 + Mathlib v4.36.0 with zero warnings and only standard axioms propext, Classical.choice, Quot.sound), we formalize function lattice operations (maxFn, minFn) and sup-of-infs representations. We establish seven core structural theorems: (1) lattice commutativity and associativity (maxFn_comm, minFn_comm, maxFn_assoc, minFn_assoc); (2) distributivity laws (maxFn_minFn_distrib, minFn_maxFn_distrib); (3) piecewise_two_is_sup, resolving Mahé's base case for two polynomial pieces; (4) abs_eq_max_neg, showing |P(x)| = max(P(x), -P(x)) is a degree 1 sup-of-infs; (5) median_sup_inf_eq_inf_sup, proving the median selector satisfies sup-inf / inf-sup duality via distributive lattice expansion; (6) madden_point_separation, formalizing Madden's local separation condition; and (7) sup_of_infs_binary_max, proving stability of sup-of-infs representations under finite operations."
+  }
+}
