@@ -96,6 +96,29 @@ class PriorArtTests(unittest.TestCase):
         self.assertNotEqual(rep["status"], "novel")
         self.assertTrue(len(rep["api_errors"]) >= 1)
 
+    def test_api_timeout_is_unchecked_even_with_a_fuzzy_hit(self) -> None:
+        def fetcher(url: str, timeout: float) -> tuple[int, str]:
+            if "export.arxiv.org" in url:
+                raise TimeoutError("simulated arXiv timeout")
+            if "api.openalex.org" in url:
+                return 200, json.dumps({"results": [{"title": "Counting acyclic orientations"}]})
+            return 200, "{}"
+
+        rep = pa.check_prior_art(
+            "MATH-99999",
+            "Counting acyclic orientations of bipartite graphs",
+            declared_class="new_result",
+            problem={},
+            index_entries=[],
+            online=True,
+            fetcher=fetcher,
+            rate_limit_s=0.0,
+        )
+        self.assertEqual([(h["source"], h["match_kind"]) for h in rep["hits"]], [("openalex", "fuzzy")])
+        self.assertEqual(rep["api_errors"], [{"source": "arxiv", "error": "simulated arXiv timeout"}])
+        self.assertEqual(rep["status"], "unchecked")
+        self.assertEqual(rep["action"], "unchecked")
+
     def test_card_source_answered_suggests_known_reformalization(self) -> None:
         rep = pa.check_prior_art(
             "FORM-20119",

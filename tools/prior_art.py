@@ -501,8 +501,8 @@ def check_prior_art(
         labels_to_add = ["needs-novelty-review"]
         auto_mergeable = False
         points_hold = True
-    elif online and api_errors and not final_hits:
-        # Critical rule: API timeout / failure degrades to "unchecked", NEVER "novel"
+    elif api_errors:
+        # Fuzzy hits do not make an incomplete online search conclusive.
         status = "unchecked"
         action = "unchecked"
     else:
