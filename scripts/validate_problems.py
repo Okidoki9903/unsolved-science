@@ -63,7 +63,11 @@ def main() -> int:
         problems = json.loads(shard_file.read_text(encoding="utf-8"))
         for idx, p in enumerate(problems):
             total_checked += 1
-            pid = p.get("id", f"<{shard['slug']}:{idx}>")
+            location = f"<{shard['slug']}:{idx}>"
+            if not isinstance(p, dict):
+                errors.append(f"[{location}] Problème invalide : objet JSON attendu")
+                continue
+            pid = p.get("id", location)
             if pid in seen_ids:
                 errors.append(f"[{pid}] ID dupliqué")
             seen_ids.add(pid)
