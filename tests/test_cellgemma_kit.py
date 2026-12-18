@@ -2,12 +2,15 @@
 """Unit tests for Block 2: CellGemma reproducibility kit (no GPU, no Hub download)."""
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import pathlib
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KIT_DIR = ROOT / "scripts" / "cellgemma"
@@ -66,6 +69,39 @@ class CellGemmaKitTests(unittest.TestCase):
         h2 = pu.sha256_bytes(FIXTURE_PATH.read_bytes())
         self.assertEqual(len(h1), 64)
         self.assertEqual(h1, h2)
+
+    def test_inference_requires_a_full_revision(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            genes = root / "genes.txt"
+            genes.write_text("GENE1\n", encoding="utf-8")
+            out = root / "out"
+            args = [
+                "--weights-dir", td,
+                "--baseline-genes-file", str(genes),
+                "--mean-global-genes-file", str(genes),
+                "--perturbation-kind", "clinical_treatment",
+                "--treatment-name", "fixture",
+                "--seed", "42",
+                "--output-dir", str(out),
+            ]
+            with (
+                mock.patch.object(rp, "compute_weight_hashes", return_value=[]),
+                mock.patch.object(rp, "run_local_inference", return_value="+GENE1") as infer,
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                for revision in ("main", "stable", pu.OFFICIAL_REVISION[:12], ""):
+                    with self.subTest(revision=revision), contextlib.redirect_stderr(io.StringIO()) as err:
+                        rc = rp.main([*args, "--revision", revision])
+                        self.assertEqual(rc, 2)
+                        self.assertIn("full 40-character", err.getvalue())
+                        infer.assert_not_called()
+                        self.assertFalse(out.exists())
+
+                self.assertEqual(rp.main(args), 0)
+                infer.assert_called_once()
+                record = json.loads((out / "cell_response_prediction.json").read_text(encoding="utf-8"))
+                self.assertEqual(record["revision"], pu.OFFICIAL_REVISION)
 
     def test_cli_help_prompt_only_and_refusal_without_weights(self) -> None:
         help_res = subprocess.run(
