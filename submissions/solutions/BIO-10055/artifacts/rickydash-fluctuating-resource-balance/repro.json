@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10055",
+  "title": "Test whether one fluctuating resource can balance seven freshwater algae",
+  "entrypoint": {
+    "script": "analyze.py",
+    "command": "python fetch.py data && python analyze.py data/DATA.zip replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "No random sampling. All 762 species-level cases use exact decimal-to-fraction conversion and independent checks. Nonlinear strain fits are checked by a second one-parameter optimizer. Rational arithmetic uses the resulting estimates rounded to eight decimal places.",
+  "datasets": [
+    {
+      "name": "Gallego and Narwani 2022, DATA.zip",
+      "url": "https://datadryad.org/api/v2/files/1751572/download",
+      "sha256": "3409a7f41dfaa531c56628036efdf1dcf321fd819d62d232894c8e58e7c25460",
+      "version": "Dryad v3, version 193517",
+      "license": "Creative Commons Zero 1.0"
+    },
+    {
+      "name": "Gallego and Narwani 2022, README.txt",
+      "url": "https://datadryad.org/api/v2/files/1751571/download",
+      "sha256": "e56b33414f8befcec324806b3c7c4b84bd71d92fda9e8f2e5e773a90a2833569",
+      "version": "Dryad v3, version 193517",
+      "license": "Creative Commons Zero 1.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "e0cb06071b54331575cec5ee039d7975ec21416b866145320780b323ba01932b"
+    },
+    {
+      "path": "ResourceBalance.lean",
+      "sha256": "9bb3a50e1ae01fb39e5412acd4e42f6200191178d0a92032901b05619a31bf94"
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "e1cea1e7d46babf6be64e5764bf5a26b5f4f41c12fa183a76288d62c704663df"
+    },
+    {
+      "path": "certificates.py",
+      "sha256": "e51364bd851337f106959a6ba6d6751ff869ddf14ff56421fefed1ef3d50ed4f"
+    },
+    {
+      "path": "fetch.py",
+      "sha256": "86c04a527e337990d77966b513ba974d71eb8e45efb79f50dbb86ea17cfdee0b"
+    },
+    {
+      "path": "figure.py",
+      "sha256": "ae96fddec4c5a74f994bafe34d7b4eb3fcd8de8e566e2eb16b69bfaeded0eb5f"
+    },
+    {
+      "path": "moments.py",
+      "sha256": "c8b7c55cf0d36c26e3ca2c76008783cc9b1a0afd88b69353e19d5b92a63f992e"
+    },
+    {
+      "path": "proof.md",
+      "sha256": "6390995aafe14fbdce16bf883fc65d84413b41804afe56be1e05e6a31f371832"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "d1b0a8d072852123a0a50cd8564f8517b1a3bb12947db5d177d5d059f20b38a2"
+    },
+    {
+      "path": "results/four-strain-witnesses.json",
+      "sha256": "84aa3f385437d326f09200c8b82d2472d75d8dca94470d0ba0a79bbbf751d2c6"
+    },
+    {
+      "path": "results/growth-ratios.png",
+      "sha256": "9b5d5c68fa2bdea45d134b15357903e01595f6488d7a87357a718125cc265b5b"
+    },
+    {
+      "path": "results/pair-witnesses.csv",
+      "sha256": "333506ff362ecaf77beae67e7c7a36ec56b832b71f13f986b0bdabe3528e9b3d"
+    },
+    {
+      "path": "results/published-traits.csv",
+      "sha256": "3aaf1a762de67259650b4dd66e2358c05d4eca10fbb06f15e5d59d225b9dfd84"
+    },
+    {
+      "path": "results/sharp-gaps.json",
+      "sha256": "a6b19371db70f9c9020a60ac43a117f67c79ca61a95b1e488af021c8303056d7"
+    },
+    {
+      "path": "results/strain-fits.csv",
+      "sha256": "700c3f41a67da96d81ab78e05cf9f93e5f68fb90bff7c76efd74fb170f23f8af"
+    },
+    {
+      "path": "results/strain-sensitivity.json",
+      "sha256": "eb1d9fcd9ed3dd38c410477746de5ee953bcc837e50074acd8a24ea8d70aae7b"
+    },
+    {
+      "path": "results/subset-summary.json",
+      "sha256": "94216e4708fcdc26adb64e9cad26666615d4c52bbe26a679313017e52ad3ce6f"
+    },
+    {
+      "path": "results/subsets.csv",
+      "sha256": "6bdc9488f2d6e29ddf7042c39a4755ec4603da79ec265ccd6e181e420f05abfb"
+    },
+    {
+      "path": "results/triple-ranges.json",
+      "sha256": "39eef15611943caa2cf57134254bd42f269713fde3a3d61398173a540de34e06"
+    },
+    {
+      "path": "strains.py",
+      "sha256": "299563059c55db1574800cab750abfc9327fc0caa71e10a02b4a1f57650b9c4f"
+    },
+    {
+      "path": "traits.py",
+      "sha256": "77acc6102a534f643290ce4262a8668428bec2cf94f45dab6e87d156491e47f7"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Nitrogen triple sharp relative growth mismatch",
+      "value": 0.03803331112486045,
+      "output_file": "results/sharp-gaps.json"
+    },
+    {
+      "metric": "Light triple sharp relative growth mismatch",
+      "value": 0.03045279703479507,
+      "output_file": "results/sharp-gaps.json"
+    },
+    {
+      "metric": "Phosphorus one-strain-per-species choices admitting a four-member group",
+      "value": 28,
+      "output_file": "results/strain-sensitivity.json"
+    },
+    {
+      "metric": "Smallest nitrogen peak for P. boryanum, C. microporum and Oocystis sp. in micromoles per liter",
+      "value": 773.7405733174905,
+      "output_file": "results/triple-ranges.json"
+    },
+    {
+      "metric": "Compatible pairs under fluctuating nitrogen from zero to 1000 micromoles per liter",
+      "value": 9,
+      "output_file": "results/subset-summary.json"
+    }
+  ]
+}
