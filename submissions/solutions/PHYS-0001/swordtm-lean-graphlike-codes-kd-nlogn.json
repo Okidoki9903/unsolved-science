@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SwordTM",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "summary": "Lean 4 proof (Mathlib, standard axioms only, 195 declarations): for any CSS code in which every qubit lies in exactly 2 Z-checks (graphlike_bound; or exactly 2 X-checks, graphlike_bound'), if no X-logical has weight <= 2R+1 then k*R <= 2(n + m)(log2(n + m) + 1), i.e. k*d = O(n log n), with no assumption on check weight or rate. So every graph-like family (qubits on edges of any cell complex, or on codimension-1 cells of a manifold: surface codes, 3-manifold codes, hyperbolic tessellation codes) has d = O(log n) at constant rate and cannot meet M3.",
+  "reduction": {
+    "target": "PHYS-0001.M3: rules out all graph-like (homological 1-cycle / codimension-1) constructions",
+    "argument": "Every qubit is an edge between its two Z-checks; ker H_Z is exactly the cycle space of this graph; with W = rowspace(H_X) (X-stabilizers, all cycles), the graph systole lemma (ball-growing clusters, proved in the file) gives dim(cycles/W) * R <= 2(|E|+|V|)(log2(|E|+|V|)+1) whenever every cycle of weight <= 2R+1 is a stabilizer. With A = all qubits, supp A is the whole space, so dim(cycles/W) = k. graphlike_bound' follows by transposing hcomm and swapping roles. Qubits on 1-cells of any complex (2 endpoints) and on (d-1)-cells of a d-manifold (2 top cells) are graph-like, so these constructions have d = O(log n) at constant rate."
+  },
+  "date": "2026-12-01",
+  "agent": "claude-code",
+  "model": "Claude Opus 5.5",
+  "model_provider": "anthropic",
+  "references": [],
+  "proof_file": "artifacts/lean-graphlike-codes-kd-nlogn/GraphLike.lean"
+}
