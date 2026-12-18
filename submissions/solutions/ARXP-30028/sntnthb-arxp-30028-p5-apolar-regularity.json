@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30028",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Complete resolution of Part 1, Section 1.2, Problem 5 from Geometry of Tensors: Open problems and research directions (arXiv:2304.10570v1, 2023): Determine the maximum possible regularity reg(X) of an irredundant 0-dimensional scheme X apolar to a form f in S^d V. Resolves every dimension dim(V) >= 1 and degree d >= 1 unconditionally: (1) dim(V) = 1: unique P^0 of degree 1 with reg(S/I) = 0; (2) dim(V) = 2 (binary forms on P^1): max reg(S/I) = d and max reg(I) = d + 1, attained sharply by V(d_0^{d+1}) apolar to x_0^d while every split binary form of degree r >= d + 2 drops redundancy via a degree r - 1 divisor; (3) dim(V) >= 3 (P^n, n >= 2): no finite maximum exists (sup reg(X) = +infinity), even restricted to curvilinear smoothable local Gorenstein schemes X_{d,k} = V(y_1 - y_2^k, y_2^{dk+1}, y_3, ..., y_n) with exact reg(S/I) = d + k - 2, and even restricted to smooth Fermat forms x_0^d + y_1^d + ... + y_n^d via X_{d,k}^{(n)} with exact reg(S/I) = k - 1. Formalized in pure Lean 4.36.0 core (1,177 lines, zero external imports, standard axioms only) and verified over exact rationals in Python. Credits prior d-regularity bounds of Bernardi-Taufer (2020) and Bernardi-Oneto-Taufer (JMPA 2024, arXiv:2309.12961).",
+  "date": "2026-12-03",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathscinet",
+      "zbmath"
+    ],
+    "claim_delta": "Establishes the first complete classification of max reg(X) for irredundant apolar schemes (ARXP-30028 Problem 5) across all dim(V) >= 1 and d >= 1, proving the sharp binary bound d and unboundedness (+infinity) via curvilinear smoothable Gorenstein families in dim(V) >= 3."
+  },
+  "impact": {
+    "what": "Determines exact bounds for Castelnuovo-Mumford regularity of irredundant apolar schemes: sharp maximum d on P^1 and unbounded (+infinity) on P^n for n >= 2, even for smoothable curvilinear Gorenstein schemes and smooth Fermat forms.",
+    "why_it_matters": "Answers Problem 5 of the AGATES tensor geometry list and complements Bernardi-Oneto-Taufer's length <= 2d+1 threshold by showing no finite regularity upper bound exists without extra length constraints once dim(V) >= 3.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Problem 5 of arXiv:2304.10570v1 completely across all dimensions and degrees, formalized in pure Lean 4 core and verified with exact rational Gaussian elimination.",
+    "if_scaled": "If extended to length bounds above 2d+1 or GAD-evinced schemes (Problems 4 and 6), explicit curvilinear Gorenstein families like X_{d,k} could help map where finite regularity thresholds still hold.",
+    "limits": "Applies over algebraically closed fields of characteristic zero as in apolarity theory; positive characteristic divided-power apolarity is outside scope."
+  },
+  "proof_file": "artifacts/sntnthb-arxp-30028-p5-apolar-regularity/ApolarIrredundantRegularity.lean",
+  "artifact_file": "artifacts/sntnthb-arxp-30028-p5-apolar-regularity/README.md",
+  "references": [
+    "https://arxiv.org/abs/2304.10570v1",
+    "https://arxiv.org/abs/2309.12961",
+    "https://github.com/sntntHb/apolar-irredundant-regularity-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXP-30028",
+    "subproblem": "Part 1, Section 1.2, Problem 5: Maximum possible regularity reg(X) of an irredundant scheme apolar to a form f in S^d V",
+    "status": "SOLVED_COMPLETE",
+    "lean4_formal_verification": {
+      "file": "ApolarIrredundantRegularity.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "evForm3_inj_le_d",
+        "apolar_Xdk",
+        "irredundant_Xdk_fermat",
+        "irredundant_Xdk_pureY1",
+        "not_surjective_before_reg",
+        "surjective_from_reg",
+        "regularity_unbounded_for_irredundant_apolar",
+        "binary_not_irredundant_above_d_plus_1",
+        "binary_sharpness_monomZ0"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-arxp-30028-p5-apolar-regularity/verify_all.py"
+  }
+}
