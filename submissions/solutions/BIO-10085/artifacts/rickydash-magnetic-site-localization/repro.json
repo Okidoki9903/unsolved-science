@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10085",
+  "title": "Sharp finite-site localization limits from monarch overwintering field signatures",
+  "entrypoint": {
+    "script": "analyze.py",
+    "command": "python analyze.py source replay && python figure.py replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "Exact rational cue thresholds for all pairs and triples, independently replayed with disk intersections. Geographic distances use spherical trigonometry. All cases are deterministic.",
+  "datasets": [
+    {
+      "name": "Guerra, Parlin and Matter source CSV",
+      "url": "https://scholar.uc.edu/downloads/bk128c376?locale=en",
+      "sha256": "5f0173a97812233dfce656c823830ed2ebb746da9d3b10384e593d1d31aedc43",
+      "version": "Scholar@UC 10.7945/74qa-e577",
+      "license": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0"
+    },
+    {
+      "name": "Guerra, Parlin and Matter source XLSX",
+      "url": "https://scholar.uc.edu/downloads/pk02cc166?locale=en",
+      "sha256": "4f550b524b69fedc44ea5bab7ca063c06ee981c69595969350abf3038627a20d",
+      "version": "Scholar@UC 10.7945/74qa-e577",
+      "license": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "Ambiguity.lean",
+      "sha256": "3d446406c5968b92d16096dbcc9351f19b02eab322e815108772aaa1939221b2"
+    },
+    {
+      "path": "README.md",
+      "sha256": "49d76d791cf05b52fcc7e63c3b9f8a368079ce7e11fc63d93c7ef03529becc39"
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "332580de40ad8b93b0c1eaedf09147ba2709fa202c31fc21ef94c795cfcdb6d3"
+    },
+    {
+      "path": "check_arrangement.py",
+      "sha256": "d1b16211032e0a3f201283950c1709e42f639854643ddce1b1b3b551da6b5532"
+    },
+    {
+      "path": "figure.py",
+      "sha256": "5fd5fd54614483d04a47a36edda338ffb55103d4f2dd062aae8fe9930e9e170d"
+    },
+    {
+      "path": "geometry.py",
+      "sha256": "a5ea70f8a2a5acce2f758c0c5ba2d1623c2a86d03d55bf95d4373ee144838b8f"
+    },
+    {
+      "path": "proof.md",
+      "sha256": "280e0043f3d6ce76479242227715344038af3cefda83d8f4abeb2bcff3c16363"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "25103943025eea4b39440e4f361f87a02160a5c724420b32b89da12dc85f972a"
+    },
+    {
+      "path": "results/localization.json",
+      "sha256": "5d3f2ee8b55a31c3cdc5f184d631caa62fa41e342dbf12e5909dac2029901080"
+    },
+    {
+      "path": "results/magnetic-localization.png",
+      "sha256": "e89e3019a9a0d8668db5764f9fd772fbd3241df7fec0377b1a3e28feaa818dc0"
+    },
+    {
+      "path": "results/site-years.csv",
+      "sha256": "947849fcff157c3d43f8db05434c8306fbdf1a8eefe0c8099d719171adef03ae"
+    },
+    {
+      "path": "results/template-transfer.json",
+      "sha256": "1ba6c9e4a2991c0fd681e164f5a93d3c81e87be05764ad15425fb46fb9ddc92a"
+    },
+    {
+      "path": "source/.gitattributes",
+      "sha256": "6bd987b6f577b6f31dc2c65dd2c21213b494c9238e3aa0a317944fda2bc98173"
+    },
+    {
+      "path": "source/fields.csv",
+      "sha256": "5f0173a97812233dfce656c823830ed2ebb746da9d3b10384e593d1d31aedc43"
+    },
+    {
+      "path": "source/fields.xlsx",
+      "sha256": "4f550b524b69fedc44ea5bab7ca063c06ee981c69595969350abf3038627a20d"
+    },
+    {
+      "path": "source.py",
+      "sha256": "c2d83520ccbcd01a004a6a17f4f467269407dff4c776fa384f4d9ab78c514a6b"
+    },
+    {
+      "path": "transfer.py",
+      "sha256": "97ec415483760f96349bc83a8808242d05649f41a85b51ab0e0dbb54361a6c32"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Sharp known-year worst location error among 129 occupied site-years at 10 nT",
+      "value": 29.786957342984426,
+      "output_file": "results/localization.json"
+    },
+    {
+      "metric": "First uncertainty radius causing ambiguity for different occupied sites",
+      "value": 1.8027756377319946,
+      "output_file": "results/localization.json"
+    },
+    {
+      "metric": "Nominal previous-year nearest-site correct from 122 occupied targets",
+      "value": 28.0,
+      "output_file": "results/template-transfer.json"
+    },
+    {
+      "metric": "Corrected one-year assignments guaranteed with 10 nT on both current readings",
+      "value": 586,
+      "output_file": "results/template-transfer.json"
+    }
+  ]
+}
