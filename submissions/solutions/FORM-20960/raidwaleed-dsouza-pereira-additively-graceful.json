@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20960",
+  "contribution_type": "solution",
+  "github_handle": "raidwaleed",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "Lean 4.33.1",
+    "Mathlib v4.33.1"
+  ],
+  "summary": "Lean 4 formalization of the published answer of B. D'Souza and J. Pereira (Ars Combinatoria 167 (2026) 29-43, doi:10.61091/ars167-02, Section 3) to four open problems on graceful labelings, all answered no by one connected graph G: the complement of K2 joined with K2 ∪ K2 (6 vertices, 10 edges). The file defines graceful labelings (Def. 1.2), additively graceful labelings of signed graphs with positive and negative edges (Def. 1.9, labels up to m + ceil((n+1)/2)), gracefulness grac (Def. 1.15), and r(f) and edge consecutive gracefulness ecg (Def. 1.16). It proves Theorem 3.2: G is not graceful, but the all-positive signed graph on G is additively graceful, via the labeling 11, 0 | 2, 6 | 1, 8 of Figure 3(a). It proves Corollary 3.3, grac(G) = 11, and ecg(G) = 10 = q, including r(f) <= q for every labeling. From these it proves, for finite connected graphs, the negations of the universal claims behind Problem 1.17 (some edge must carry the label grac(G)), Problem 1.18 (ecg(G) = q implies graceful), Problem 1.19 (grac(G) - q = q - ecg(G)) and Problem 1.21 (an additively graceful all-positive signed graph is graceful). Non-gracefulness is not proved by the paper's case analysis (Lemma 3.1). It is proved by an exhaustive search over all labelings of the six vertices with labels 0..10, evaluated by Lean's kernel (decide +kernel), together with a proved soundness lemma. Only propext, Classical.choice and Quot.sound are used. Section 2 of the paper (the necessary conditions for signed complete graphs) is not formalized. No novelty is claimed: the example and the answers are due to D'Souza and Pereira.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "references": [
+    "https://doi.org/10.61091/ars167-02"
+  ],
+  "artifact_file": "artifacts/raidwaleed-dsouza-pereira-additively-graceful/SOLUTION.md",
+  "proof_file": "artifacts/raidwaleed-dsouza-pereira-additively-graceful/DSouzaPereiraAdditivelyGraceful.lean"
+}
