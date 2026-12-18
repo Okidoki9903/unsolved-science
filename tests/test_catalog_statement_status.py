@@ -2,9 +2,14 @@
 """Tests for catalog statement_status='missing' tagging and progress accounting (audit item 11)."""
 from __future__ import annotations
 
+import contextlib
+import io
+import json
 import pathlib
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -16,6 +21,29 @@ import validate_problems as vp  # noqa: E402
 
 
 class CatalogStatementStatusTests(unittest.TestCase):
+    def test_validator_rejects_a_stale_flagship_copy(self) -> None:
+        problem = {**sl.catalog()["CS-0001"], "status": "open"}
+        with tempfile.TemporaryDirectory() as tmp:
+            web = pathlib.Path(tmp)
+            manifest = web / "catalog_manifest.json"
+            manifest.write_text(json.dumps({
+                "flagship_path": "./flagship.json",
+                "shards": [{"path": "./formal-sciences.json", "slug": "formal-sciences"}],
+            }), encoding="utf-8")
+            flagship = web / "flagship.json"
+            flagship.write_text(json.dumps([problem]), encoding="utf-8")
+            shard = web / "formal-sciences.json"
+            with patch.multiple(vp, WEB_DIR=web, MANIFEST_PATH=manifest):
+                shard.write_text(json.dumps([problem]), encoding="utf-8")
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(vp.main(), 0)
+
+                shard.write_text(json.dumps([{**problem, "status": "solved"}]), encoding="utf-8")
+                with contextlib.redirect_stdout(io.StringIO()) as output:
+                    self.assertEqual(vp.main(), 1)
+                self.assertIn("[CS-0001]", output.getvalue())
+                self.assertIn("flagship", output.getvalue())
+
     def test_every_template_entry_is_marked_missing(self) -> None:
         cat = sl.catalog()
         self.assertEqual(len(cat), 6681)

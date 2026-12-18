@@ -50,7 +50,7 @@ def main() -> int:
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
 
     errors: list[str] = []
-    seen_ids: set[str] = set()
+    problems_by_id: dict[str, dict] = {}
     domains_covered: set[str] = set()
     total_checked = 0
     missing_statements = 0
@@ -64,9 +64,9 @@ def main() -> int:
         for idx, p in enumerate(problems):
             total_checked += 1
             pid = p.get("id", f"<{shard['slug']}:{idx}>")
-            if pid in seen_ids:
+            if pid in problems_by_id:
                 errors.append(f"[{pid}] ID dupliqué")
-            seen_ids.add(pid)
+            problems_by_id[pid] = p
 
             missing = REQUIRED_FIELDS - set(p.keys())
             if missing:
@@ -106,6 +106,17 @@ def main() -> int:
             domains_covered.add(p["domain"])
             if len(errors) >= 20:
                 break
+
+    flagship_path = manifest.get("flagship_path")
+    if not errors and flagship_path:
+        flagship_file = WEB_DIR / flagship_path.lstrip("./")
+        if not flagship_file.is_file():
+            errors.append(f"Shard manquant : {flagship_file}")
+        else:
+            for p in json.loads(flagship_file.read_text(encoding="utf-8")):
+                pid = p.get("id")
+                if p != problems_by_id.get(pid):
+                    errors.append(f"[{pid}] Copie flagship différente ou absente du shard de domaine")
 
     if errors:
         print("ECHEC DE VALIDATION :")
