@@ -5,7 +5,9 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -72,6 +74,43 @@ class ReviewQueueTests(unittest.TestCase):
             triage_status=None,
         )
         self.assertIsNone(rec)
+
+    def test_scan_flags_unavailable_lean_proofs_and_continues(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "Invalid.lean").write_bytes(b"\xff\n")
+            (root / "Readable.lean").write_text(
+                "theorem readable : True := True.intro\n", encoding="utf-8"
+            )
+            entries = [
+                {
+                    "problem_id": problem_id,
+                    "submission_path": f"{problem_id}.json",
+                    "proof_path": proof,
+                    "kind": "lean4",
+                }
+                for problem_id, proof in (
+                    ("MATH-99997", "Missing.lean"),
+                    ("MATH-99998", "Invalid.lean"),
+                    ("MATH-99999", "Readable.lean"),
+                )
+            ]
+            with patch.object(rq, "ROOT", root), patch.object(
+                rq.bc, "verified_showcase", return_value={"entries": entries}
+            ):
+                result = rq.scan_verified_entries()
+
+        self.assertEqual(
+            [(item["proof_path"], item["flags"]) for item in result["queue"]],
+            [
+                ("Missing.lean", ["lean_proof_unavailable"]),
+                ("Invalid.lean", ["lean_proof_unavailable"]),
+                ("Readable.lean", ["short_lean_file"]),
+            ],
+        )
+        self.assertEqual(result["counts"]["by_flag"]["lean_proof_unavailable"], 2)
+        self.assertIsNone(result["queue"][0]["lean_lines"])
+        self.assertIsNone(result["queue"][1]["theorem_count"])
 
     def test_scan_is_read_only_and_matches_committed_queue_schema(self) -> None:
         self.assertTrue(QUEUE_PATH.is_file(), f"Missing {QUEUE_PATH}")
