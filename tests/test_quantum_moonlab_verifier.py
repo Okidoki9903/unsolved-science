@@ -125,6 +125,21 @@ class ReferenceStates(unittest.TestCase):
             r = run(payload(3, circ, {"norm": 1.0}))
             self.assertTrue(r["all_claims_hold"], g)
 
+    def test_u3_phase_preserves_each_finite_angle(self) -> None:
+        start = [{"gate": "x", "qubits": [0]}]
+        backends = [("reference", None), ("moonlab", FakeQuantumState)]
+        if REAL is not None:
+            backends.append(("moonlab", REAL))
+        for phi, lam in ((1e16, 1.0), (1e308, 1e308)):
+            phases = [{"gate": "p", "qubits": [0], "params": [angle]} for angle in (lam, phi)]
+            expected = qv.simulate_reference(1, qv.normalize_circuit(start + phases, 1))[1]
+            circuit = start + [{"gate": "u3", "qubits": [0], "params": [0, phi, lam]}]
+            for backend, qs_cls in backends:
+                with self.subTest(phi=phi, lam=lam, backend=backend, qs_cls=qs_cls):
+                    report = run(payload(1, circuit, {"amplitudes": {"1": [expected.real, expected.imag]}}),
+                                 backend=backend, qs_cls=qs_cls)
+                    self.assertTrue(report["all_claims_hold"], report)
+
 
 class InvalidClaims(unittest.TestCase):
     def test_wrong_probability_fails(self) -> None:
