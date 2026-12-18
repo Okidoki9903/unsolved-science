@@ -203,6 +203,11 @@ def strip_comments_and_strings(src: str) -> str:
     return "".join(out)
 
 
+def theorem_declaration_names(src: str) -> list[str]:
+    """Extract theorem and lemma names from Lean source for static reporting."""
+    return _THEOREM_DECL_RE.findall(strip_comments_and_strings(src))
+
+
 def imports_of(code: str) -> list[str]:
     mods: list[str] = []
     for m in re.finditer(r"(?m)^[ \t]*import[ \t]+([^\n]+)", code):
