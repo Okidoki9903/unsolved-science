@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20828",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Keglević (2013) surveys Croatian legal tools that protect individual insureds. The supplied pages do not show whether those tools reach every natural-person insured or only insureds acting as consumers.",
+  "spec_issue": {
+    "loophole": "The Croatian title frames protection around the 'osiguranik pojedinac' (individual insured). The keywords pair the terms as 'zaštita osiguranika pojedinca/potrošača' (protection of the individual insured/consumer). The English summary speaks only of consumers. The introduction reports 7,932,620 insurance contracts concluded in Croatia in 2012 and says that a large number of them were concluded with natural persons. These categories can come apart: for example, a natural person might insure for business purposes. The supplied pages do not show whether the author treats the paired terms as equivalent or as distinct. The catalog's 'open frontier' label does not say which population the analyzed instruments are meant to protect.",
+    "proposed_fix": "Take each instrument the article analyzes: (1) the pre-contractual information duty; (2) protection against unfair contract terms; (3) the meaning of general and/or specific insurance conditions; (4) the rules on payment of premium and insurance sum; (5) advertising and control of the content of accompanying materials. For each, record whether the article, in its 2013 account of Croatian law, applies the instrument to every individual (natural-person) insured or only to an insured acting as a consumer. Cite the provision the article relies on. For coding, 'consumer purpose' is a working criterion (contracting outside trade or profession). Replace it with the article's own definition wherever the article gives one. The output is a classification table: instrument × (natural person, business purpose; natural person, consumer purpose). Mark each cell protected, unprotected, or unclear on the article's reading. The 2012 statistic cannot be re-cut from the source, because it gives no natural-person or consumer breakdown. The table shows only which population each instrument's count would have to measure. Constructed case, not data. One self-employed craftsman buys two policies from the same insurer. One covers household contents (consumer purpose). The other covers workshop equipment (business purpose). If an instrument covers both policies on the article's reading, its operative category is the individual insured. If it covers only the first, its category is the consumer. In that case, any count of natural-person contracts would overstate the population that instrument protects."
+  },
+  "artifact_file": "artifacts/davegoldblatt-individual-insured-vs-consumer/source_check.py",
+  "references": [
+    "https://openalex.org/W254412660",
+    "https://hrcak.srce.hr/file/171925"
+  ]
+}
