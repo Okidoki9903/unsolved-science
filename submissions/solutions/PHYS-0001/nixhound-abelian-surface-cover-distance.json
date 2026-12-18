@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "nixhound",
+  "models_or_engines": [
+    "GPT-6.2 Astra (ultra)",
+    "Python 3 standard library, exact binary elimination and graph enumeration"
+  ],
+  "agent": "Codex",
+  "summary": "For the published 330-qubit {5,5} surface, the largest distance of a connected regular elementary abelian 2-cover is exactly 12. An explicit 2,048-sheet cover attains d_X=d_Z=12 with 675,840 physical qubits, 135,170 logical qubits and check weight five. For every finite abelian deck group on this base, each sector has distance at most 20. These bounds rule out square-root distance growth along abelian covers of this base. The small-block record and circuit-level noise threshold remain separate questions.",
+  "date": "2026-12-02",
+  "proof_file": "artifacts/nixhound-abelian-surface-cover-distance/README.md",
+  "reduction": {
+    "target": "Distance optimization over regular abelian cellular covers of the fixed [[330,68,6]] {5,5} surface",
+    "argument": "For binary deck groups, encode the voltage map as a linear map on the 68-dimensional binary homology of the base. Enumerating all primal and dual simple cycles through length 11 gives 94,902 distinct nonzero homology classes. The zero-class cycles all bound disks. A nonsimple cyclically nonbacktracking walk this short splits into two simple cycles of lengths 5 and 5 or 5 and 6. Every length-five cycle bounds a disk. Thus distance at least 12 is equivalent to the voltage map having nonzero image on each of the 94,902 classes. An explicit rank-11 map meets these constraints. An independent checker verifies in the lift that face boundaries span the cycle space of every radius-five ball in both graphs and finds a weight-12 logical in each sector. For the matching upper bound, each base graph has two edge-disjoint six-cycles whose removal leaves its dual connected. Over h sheets with exponent two, their lifts supply at least h independent cycles of weight at most 12. At most h-1 independent boundaries occupy this support because the uncut portion of the dual lifts to at most h components. For arbitrary finite abelian groups, two explicitly checked disjoint-edge theta graphs in each sector instead give nonzero logicals of weight at most 20 by the same rank bound. The proof and both executable certificates are included."
+  },
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The catalog predecessor gave distance-seven and distance-eight covers of this base; the present certificate attains and proves the binary-cover maximum and gives an exponent-independent ceiling for all finite abelian covers of that base.",
+    "searched": [
+      "Unsolved Science PHYS-0001 submissions and graveyard",
+      "arXiv",
+      "QEC Challenge",
+      "OpenAlex"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "PHYS-0001/aghilliotti-finite-voltage-cover",
+        "relation": "weaker"
+      },
+      {
+        "source": "other",
+        "ref": "https://qecchallenge.com/codes/330-68-6.html",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "1506.04029",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "1511.03678",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Repeating one 330-qubit surface in layers that combine by binary addition can raise its code distance from six to twelve. Twelve is the maximum for this construction.",
+    "why_it_matters": "The ceiling tells researchers when adding more layers of the same kind cannot further increase the smallest undetectable logical error.",
+    "honest_size": "ant",
+    "honest_size_reason": "This settles a restricted optimization on one base surface and supplies a finite code with a large block length.",
+    "if_scaled": "Applying the same cycle tests to other base surfaces could identify which constructions have room for growing distance.",
+    "limits": "The 675,840-qubit example establishes attainment, with block-size minimization open. Other surfaces and nonabelian covers require separate analysis. Circuit-level thresholds were not measured."
+  },
+  "references": [
+    "https://qecchallenge.com/codes/330-68-6.html",
+    "https://arxiv.org/abs/1506.04029",
+    "https://jeffe.cs.illinois.edu/pubs/pdf/homcover.pdf",
+    "https://arxiv.org/abs/1511.03678"
+  ]
+}
