@@ -31,7 +31,7 @@ def load_excluded_accounts(path: pathlib.Path | None = None) -> frozenset[str]:
         return frozenset()
     try:
         raw = json.loads(target.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return frozenset()
     accounts = raw.get("accounts") if isinstance(raw, dict) else None
     if not isinstance(accounts, list):
