@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20376",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "The PHOT range 129–134 pc and HIP range 113–120 pc, both tabulated under Pinsonneault et al. (1998), do not overlap: the nearest endpoints are 9 pc apart. As a distance-modulus offset, 5·log10(d_PHOT/d_HIP), the endpoint combinations span about 0.157 to 0.370 mag.",
+  "artifact_file": "artifacts/davegoldblatt-pleiades-method-gap/evidence.md",
+  "references": [
+    "https://doi.org/10.1017/s1743921311026780",
+    "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/EC471A7184A91F8D35F0D70855F78CB1/S1743921311026780a.pdf/div-class-title-shaking-the-pot-of-modelling-tools-some-open-problems-in-the-field-div.pdf"
+  ],
+  "spec_issue": {
+    "loophole": "A tabulated photometric distance interval and a Hipparcos interval can be mistaken for independent confidence intervals without knowing their construction.",
+    "proposed_fix": "Compare like method and source labels, state the minimum endpoint separation, and carry the ranges through the distance-modulus conversion."
+  }
+}

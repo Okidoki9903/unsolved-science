@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21116",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "For the Table 1 row citing reference [7] (541 mV, 35.4 mA/cm2, 65.9%), VOC x JSC x FF gives 12.62 mW/cm2, which equals the listed total-area PCE of 12.6% only if the incident power is 100 mW/cm2. The tabulated values agree at their stated precision under that illumination assumption.",
+  "artifact_file": "artifacts/davegoldblatt-device-fill-factor-recovery/evidence.md",
+  "references": [
+    "https://doi.org/10.1088/2515-7655/ab3708",
+    "https://iopscience.iop.org/article/10.1088/2515-7655/ab3708/pdf"
+  ],
+  "spec_issue": {
+    "loophole": "Voltage, current density and fill factor do not determine a dimensionless quoted efficiency without an incident power density and a consistent cell-area convention.",
+    "proposed_fix": "Reconstruct electrical power per unit area in the table's units, state the assumed irradiance, and compare with the total-area efficiency at reported precision."
+  }
+}

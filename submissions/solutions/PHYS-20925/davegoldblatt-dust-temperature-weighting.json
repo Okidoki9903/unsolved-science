@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20925",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "For a synthetic optically thin mixture of equal dust masses at 20 K and 40 K observed at 500 micrometres, assuming a single temperature of 40 K recovers 0.664 of the true mass. Assuming 20 K instead recovers 2.027 times the true mass.",
+  "artifact_file": "artifacts/davegoldblatt-dust-temperature-weighting/evidence.md",
+  "references": [
+    "https://doi.org/10.1017/s1743921316004737",
+    "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/ABAA9246DB9AE53A1CEDC2AAA9C8B482/S1743921316004737a.pdf/div-class-title-dust-formation-in-evolved-stars-and-supernovae-new-advances-and-unsolved-problems-div.pdf"
+  ],
+  "spec_issue": {
+    "loophole": "Single-band optically thin dust mass depends on the assumed grain temperature; a mixture can mimic a single-temperature flux.",
+    "proposed_fix": "Report the band, opacity and temperature model and quantify mass sensitivity with a mixture constrained by the same measured flux."
+  }
+}
