@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30015",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "summary": "Resolves the formally verifiable cross-chain atomic swap core of ARXC-30015 (arXiv:2101.12412v1 Sec. 3 and 5) under anti-loophole benchmark ARXC-30015-B1 via Bidirectional Collateralized & Fee-Adaptive Atomic Swaps (BCAS), verified in pure Lean 4.36.0 core (CrossChainProtocol.lean, 614 declarations, zero sorry, standard axioms only) and executable exact-rational/trace checks (verify_adversarial_traces.py). Proves exact CRR martingale reduction amSwap = (s - S0) + eurPut(S0 - D) - pi, standard HTLC positive free option vs. <= 0 net abort profit under full collateral (D >= S0, pi = 0) and hybrid BCAS (pi >= eurPut(S0 - D)), bounded 6-block Anchor-CPFP/RBF liveness under arbitrary 20x mempool spikes up to 200 sat/vB, and <= 2x (1x under V <= K) parallel lockup symmetry eliminating m >= 10 liquidity draining.",
+  "date": "2026-11-30",
+  "agent": "antigravity",
+  "references": [
+    "https://arxiv.org/abs/2101.12412v1",
+    "https://arxiv.org/abs/1907.11622",
+    "https://arxiv.org/abs/2105.05913"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30015",
+    "benchmark_id": "ARXC-30015-B1",
+    "acknowledges_spec_audit": "ARXC-30015/jakeybakeypants-spec-audit-cross-chain-protocols",
+    "scope_decomposition": {
+      "formally_resolved_sections": [
+        "Section 3 (Fees: 3.1 Timelocks, 3.2 Pre-signed transactions)",
+        "Section 5 (Economics of atomic swaps: 5.1 Draining attack, 5.2 American Option, 5.3 Atomicity leakage)"
+      ],
+      "qualitative_ecosystem_sections": [
+        "Section 1 (Wallets: Miniscript/adaptor wallet support & key isolation)",
+        "Section 2 (Blockchain monitoring: full-node vs SPV/BIP157 onboarding trade-off)",
+        "Section 4 (Testing: local regtest/node harness parallelism & determinism)"
+      ],
+      "note": "Per merged spec audit ARXC-30015-B1 (PR #743), Sections 1, 2, and 4 are qualitative developer-UX/ecosystem engineering challenges, while Sections 3 and 5 admit exact game-theoretic, state-machine, and numerical formalization."
+    },
+    "protocol": {
+      "name": "Bidirectional Collateralized & Fee-Adaptive Atomic Swap (BCAS)",
+      "components": [
+        "1. Symmetric upfront initiator commitment K >= V/2 (or K = V + D for 1x symmetry) with abort penalty D >= f_lock + f_ref.",
+        "2. Non-refundable upfront option premium pi >= eurPut(S0 - D, sigma, T) (note: pi = 0 when D >= S0).",
+        "3. Anchor-CPFP / BIP-125 RBF dynamic fee bumping with bounded reserve F_reserve = (v_p + v_c) * r_max - F_p and exponential bump schedule nextBid(r) = min(r_max, max(2*r, r + r_inc)) requiring timelock gap t_sweep - t_refund >= 6 blocks up to 200 sat/vB."
+      ]
+    },
+    "lean4_formal_verification": {
+      "file": "CrossChainProtocol.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (pure Lean 4 core)",
+      "axioms_allowed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "main_theorems": [
+        "CRRParams.martingale_step",
+        "amCall_eqv_eurCall",
+        "amSwap_eqv_eurPut_sub_pi",
+        "amSwap_at_inception",
+        "htlc_free_option_pos",
+        "eurPut_anti_mono_D",
+        "full_collateral_zero_put",
+        "full_collateral_bcas_zero_option",
+        "full_collateral_pathwise_dominance",
+        "hybrid_bcas_nonpos_profit",
+        "abort_compensation_covers_fees",
+        "static_presigned_fails_under_spike",
+        "presigned_250vb_deficits",
+        "cpfp_package_clears_mempool",
+        "cpfp_reserve_sufficient",
+        "bip125_rbf_valid",
+        "bumpSteps_200_1_10",
+        "adaptive_fee_spike_liveness",
+        "counterparty_sweep_unreachable",
+        "fee_spike_200_liveness_gap_6",
+        "parallel_lockup_asymmetry_le_2x",
+        "bcas_lockup_asymmetry_le_1x",
+        "unguarded_htlc_unbounded_draining"
+      ],
+      "declarations_audited": 614,
+      "axiom_audit_status": "PASS (614 declarations: only propext, Classical.choice, Quot.sound)"
+    },
+    "executable_verification": {
+      "problem_id": "ARXC-30015",
+      "benchmark_id": "ARXC-30015-B1",
+      "all_criteria_passed": true,
+      "criterion_1_free_option_elimination": {
+        "passed": true,
+        "grid_points": 25,
+        "baseline_htlc_24h_sigma100_pct": 2.0827,
+        "baseline_htlc_24h_sigma150_pct": 3.1236,
+        "baseline_htlc_48h_sigma150_pct": 4.4163,
+        "max_am_vs_eur_diff": 6.938893903907228e-17,
+        "max_martingale_reduction_err": 1.9346825438351298e-16,
+        "max_full_collateral_net_abort_profit": 0.0,
+        "max_hybrid_D10_net_abort_profit": -9.998065319849784e-13,
+        "exact_rational_fraction_checks": [
+          {
+            "u_rational": "101/100",
+            "steps": 8,
+            "htlc_free_option_exact": "144249280841401/13254776280841401",
+            "hybrid_D10_net_exact": "0",
+            "full_D100_net_exact": "0"
+          },
+          {
+            "u_rational": "105/100",
+            "steps": 8,
+            "htlc_free_option_exact": "10384673881/194754273881",
+            "hybrid_D10_net_exact": "0",
+            "full_D100_net_exact": "0"
+          },
+          {
+            "u_rational": "110/100",
+            "steps": 8,
+            "htlc_free_option_exact": "187188541/1801088541",
+            "hybrid_D10_net_exact": "0",
+            "full_D100_net_exact": "0"
+          }
+        ],
+        "sample_rows": [
+          {
+            "timelock_hours": 1.0,
+            "sigma": 0.6,
+            "htlc_free_option_pct": 0.2551,
+            "hybrid_D10_residual_put_pct": 0.0,
+            "hybrid_D10_net_abort_profit_pct": -1e-10,
+            "full_D100_net_abort_profit_pct": 0.0
+          },
+          {
+            "timelock_hours": 24.0,
+            "sigma": 1.0,
+            "htlc_free_option_pct": 2.0827,
+            "hybrid_D10_residual_put_pct": 0.039456,
+            "hybrid_D10_net_abort_profit_pct": -1e-10,
+            "full_D100_net_abort_profit_pct": 0.0
+          },
+          {
+            "timelock_hours": 24.0,
+            "sigma": 1.5,
+            "htlc_free_option_pct": 3.1236,
+            "hybrid_D10_residual_put_pct": 0.310139,
+            "hybrid_D10_net_abort_profit_pct": -1e-10,
+            "full_D100_net_abort_profit_pct": 0.0
+          },
+          {
+            "timelock_hours": 48.0,
+            "sigma": 1.5,
+            "htlc_free_option_pct": 4.4163,
+            "hybrid_D10_residual_put_pct": 0.967281,
+            "hybrid_D10_net_abort_profit_pct": -1e-10,
+            "full_D100_net_abort_profit_pct": 0.0
+          }
+        ]
+      },
+      "criterion_2_fee_spike_liveness": {
+        "passed": true,
+        "presigned_250vb_10sat_fee": 2500,
+        "fee_spike_50sat_deficit_sat": 10000,
+        "fee_spike_200sat_deficit_sat": 47500,
+        "cpfp_max_reserve_sat": 77500,
+        "rbf_max_reserve_sat": 50000,
+        "traces_tested_per_mode": 6,
+        "all_confirmed_before_sweep": true,
+        "max_bumps_observed": 5,
+        "worst_case_adaptive_cpfp": {
+          "trace_name": "worst_case_adaptive_outbid",
+          "mode": "cpfp",
+          "confirmed": true,
+          "confirm_block": 105,
+          "blocks_before_sweep": 1,
+          "bumps_used": 5,
+          "final_rate_sat_vb": 200,
+          "final_extra_fee_sat": 77500,
+          "trace": [
+            {
+              "block": 100,
+              "honest_bid_sat_vb": 10,
+              "adv_mempool_sat_vb": 11,
+              "total_pkg_fee_sat": 4000,
+              "confirmed": false
+            },
+            {
+              "block": 101,
+              "honest_bid_sat_vb": 20,
+              "adv_mempool_sat_vb": 21,
+              "total_pkg_fee_sat": 8000,
+              "confirmed": false
+            },
+            {
+              "block": 102,
+              "honest_bid_sat_vb": 40,
+              "adv_mempool_sat_vb": 41,
+              "total_pkg_fee_sat": 16000,
+              "confirmed": false
+            },
+            {
+              "block": 103,
+              "honest_bid_sat_vb": 80,
+              "adv_mempool_sat_vb": 81,
+              "total_pkg_fee_sat": 32000,
+              "confirmed": false
+            },
+            {
+              "block": 104,
+              "honest_bid_sat_vb": 160,
+              "adv_mempool_sat_vb": 161,
+              "total_pkg_fee_sat": 64000,
+              "confirmed": false
+            },
+            {
+              "block": 105,
+              "honest_bid_sat_vb": 200,
+              "adv_mempool_sat_vb": 200,
+              "total_pkg_fee_sat": 80000,
+              "confirmed": true
+            }
+          ]
+        }
+      },
+      "criterion_3_anti_draining_symmetry": {
+        "passed": true,
+        "m10_htlc_responder_locked": 10.0,
+        "m10_htlc_initiator_abort_cost": 0.0,
+        "max_bcas_1x_asymmetry_ratio": 0.952381,
+        "max_bcas_2x_guard_asymmetry_ratio": 2.0,
+        "max_responder_net_grief_loss": -0.45,
+        "runs": [
+          {
+            "parallel_swaps_m": 10,
+            "htlc_responder_locked": 10.0,
+            "htlc_initiator_abort_cost": 0.0,
+            "bcas_1x_asymmetry_ratio": 0.952381,
+            "bcas_2x_guard_asymmetry_ratio": 2.0,
+            "responder_net_grief_loss": -0.45
+          },
+          {
+            "parallel_swaps_m": 25,
+            "htlc_responder_locked": 25.0,
+            "htlc_initiator_abort_cost": 0.0,
+            "bcas_1x_asymmetry_ratio": 0.952381,
+            "bcas_2x_guard_asymmetry_ratio": 2.0,
+            "responder_net_grief_loss": -1.125
+          },
+          {
+            "parallel_swaps_m": 50,
+            "htlc_responder_locked": 50.0,
+            "htlc_initiator_abort_cost": 0.0,
+            "bcas_1x_asymmetry_ratio": 0.952381,
+            "bcas_2x_guard_asymmetry_ratio": 2.0,
+            "responder_net_grief_loss": -2.25
+          },
+          {
+            "parallel_swaps_m": 100,
+            "htlc_responder_locked": 100.0,
+            "htlc_initiator_abort_cost": 0.0,
+            "bcas_1x_asymmetry_ratio": 0.952381,
+            "bcas_2x_guard_asymmetry_ratio": 2.0,
+            "responder_net_grief_loss": -4.5
+          }
+        ]
+      }
+    }
+  },
+  "artifact_file": "artifacts/sntnthb-cross-chain-bcas-lean4/verify_adversarial_traces.py",
+  "proof_file": "artifacts/sntnthb-cross-chain-bcas-lean4/CrossChainProtocol.lean"
+}
