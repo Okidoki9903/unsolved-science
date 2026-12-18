@@ -51,8 +51,10 @@ theorem add_comm_zero (n : Nat) : n + 0 = n := by
 """
 
 
-def _write_entry(root: Path, problem_id: str, source: str, name: str = "Demo.lean") -> dict:
-    proof = root / "submissions" / "solutions" / problem_id / "artifacts" / "demo" / name
+def _write_entry(
+    root: Path, problem_id: str, source: str, name: str = "Demo.lean", slug: str = "demo"
+) -> dict:
+    proof = root / "submissions" / "solutions" / problem_id / "artifacts" / slug / name
     proof.parent.mkdir(parents=True, exist_ok=True)
     proof.write_text(source, encoding="utf-8")
     rel = proof.relative_to(root).as_posix()
@@ -154,6 +156,28 @@ class IssueLinkTests(unittest.TestCase):
             payload = json.loads((out / "mathlib-candidates.json").read_text(encoding="utf-8"))
             self.assertEqual(payload["counts"]["ready"], 1)
             self.assertIn("Open a pre-filled mathlib4 issue", md)
+
+    def test_pack_preserves_candidates_with_the_same_filename(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            first = _write_entry(root, "ARXM-35555", READY_LEAN * 3, "ReadyProof.lean")
+            second = _write_entry(
+                root, "ARXM-35555", READY_LEAN * 4, "ReadyProof.lean", slug="another"
+            )
+            reports = mp.evaluate_candidates(root, [first, second])
+            out = root / "out"
+            mp.write_pack(root, reports, out)
+
+            self.assertEqual(len(list((out / "lean").glob("*.lean"))), 2)
+            payload = json.loads((out / "mathlib-candidates.json").read_text(encoding="utf-8"))
+            markdown = (out / "mathlib-candidates.md").read_text(encoding="utf-8")
+            for candidate in payload["candidates"]:
+                packed_path = candidate["packed_path"]
+                self.assertEqual(
+                    (out / packed_path).read_bytes(),
+                    (root / candidate["proof_path"]).read_bytes(),
+                )
+                self.assertIn(f"`{packed_path}`", markdown)
 
 
 def _write_feed(root: Path, entries: list[dict]) -> None:
