@@ -1,0 +1,62 @@
+{
+  "problem_id": "BIO-10092",
+  "design_date": "2026-12-02",
+  "status": "Analysis protocol fixed after archive/schema and first-row inspection, before regression fitting; not prospective preregistration",
+  "scope": "Original measured thermal outcomes only. No synthetic eggs, experimental manipulation, evolutionary-origin or fitness claim. Existing predation/specification contributions acknowledged.",
+  "source": {
+    "paper": "10.1038/s41559-019-1003-2",
+    "dataset": "10.6084/m9.figshare.9745109.v1",
+    "license": "CC BY 4.0"
+  },
+  "primary_design": {
+    "train": "48 chicken eggs with both incubation/sun and darkroom rows; pair by exact egg id",
+    "response": "Archived temp.diff under incubation/sun minus archived temp.diff in darkroom. Both are relative to average white eggs. Units follow published Fig.5 temperature-difference endpoint (degrees C over the 25-minute assay), not degrees C/minute.",
+    "test": "All 44 chicken eggs in ambient condition; exact id-disjointness required. Predict ambient temp.diff with frozen training coefficients, without any test intercept, slope or outcome calibration.",
+    "baseline": "Intercept plus standardized mass. Also show zero-reference predictor.",
+    "primary_model": "Intercept plus standardized mass and brightness. Expected brightness coefficient negative under solar absorption mechanism.",
+    "sensitivity_models": [
+      "Intercept + mass + brightness + blue-green colour coordinate",
+      "Intercept + mass + four-level egg colour class",
+      "Intercept + mass + four-level egg colour class + brightness"
+    ],
+    "secondary_transport": "The same frozen continuous models are applied to 11 duck and 11 quail ambient eggs. These species are not an independent source study; mass ranges lie outside chicken training and this is declared extrapolation.",
+    "summary_metrics": [
+      "RMSE and MAE on all held-out chicken eggs",
+      "RMSE gain over mass-only baseline",
+      "Per-class average error and within-class sensitivity",
+      "Training partial brightness effects in sun, darkroom and paired difference"
+    ]
+  },
+  "uncertainty": {
+    "resamples": 5000,
+    "seed": 20261202,
+    "unit": "Individual egg; preserve sun/dark pairing, resample separately within the four chicken colour classes. For transport, independently resample training and held-out egg sets.",
+    "shared_white_control": "Recompute each bootstrap endpoint by subtracting the resampled white-egg mean; this propagates shared-reference centering rather than treating reference-adjusted rows as independent absolute temperatures. Never recalibrate point-estimate test predictions.",
+    "limits": "Intervals condition on archived egg summaries, composition and trial environments. Original minute-by-egg and trial-date trajectories are not in Dataset4, so between-trial/weather variation and the original averaging uncertainty cannot be estimated."
+  },
+  "interior_check": {
+    "source": "Dataset6, 24 different eggs, 3 brown and 3 white at each of 6,12,18,24 minutes",
+    "contrast": "At each time take brown-minus-white means separately for surface and interior; report all four and their equal-time average. The difference between surface and internal colour contrasts is a paired measurement bias.",
+    "bootstrap": "Resample eggs within time x colour cells preserving surface/interior pairing; 5000 resamples, fixed seed, equal time weights.",
+    "limit": "Only 3 eggs per colour/time; no embryo survival, heat flux, near-infrared spectra or incubation benefit. Do not treat shell temperature as core temperature."
+  },
+  "prior_work": {
+    "3854": "Predation endpoints and sharp loss bounds",
+    "2868": "Avian-view background matching proxies",
+    "2642": "Synthetic causal sign-reversal/specification audit; closed unmerged"
+  },
+  "scientific_limits": [
+    "Pigment/brightness is not randomized across chicken breeds; controls remove light-independent individual thermal behavior but not every genetic or structural colour correlate",
+    "Two initial-temperature regimes from one source/location do not establish transfer to wild birds or other climates",
+    "Visible brightness is not a direct measure of solar absorptance or infrared emissivity",
+    "No background detectability, predation, fitness or selection history is measured here"
+  ],
+  "additional_diagnostic_baselines": {
+    "timing": "Added after initial fitting, before packaging; the originally fixed models and primary contrast were retained. No primary model was selected using test errors.",
+    "models": [
+      "Intercept-only training mean",
+      "Colour class only, with no mass covariate"
+    ],
+    "reason": "Including mass can itself hurt transport; provide simple baselines that do not force that covariate."
+  }
+}
