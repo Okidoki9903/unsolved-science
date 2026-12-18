@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20871",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "date": "2026-11-30",
+  "summary": "Source-checked audit. The entry is a paper that reports theorems (September 2026), not an open statement. From the abstract and the cited preprint, the open statements behind it are Gyarfas's question on the smallest chi-binding function of P5-free graphs and the conjecture that (P5, kite)-free graphs satisfy chi <= floor(3*omega/2). Both stay open after the paper, which treats subclasses. The audit proposes a finite counterexample verifier for the second. The journal full text was not available to the auditor.",
+  "references": [
+    "https://doi.org/10.1142/s1793557126501147",
+    "https://api.crossref.org/works/10.1142/s1793557126501147",
+    "https://arxiv.org/abs/2204.08631",
+    "https://arxiv.org/abs/2308.08166",
+    "https://arxiv.org/abs/2512.24907"
+  ],
+  "spec_issue": {
+    "loophole": "The catalog calls the title an open frontier, but the registered abstract states results: a bound for a subclass of P5-free graphs that partially answers Gyarfas (1987), a bound that affirms the conjecture of Geisser (2022) and Huang et al. (2024) for a subclass, a colorability theorem for a third class, and extremal graphs showing that all three functions are optimal. Formalizing one of these published theorems would be a replication and not a solution. The public abstract has every formula replaced by a placeholder, so the subclasses, the bounds and even the class in the conjecture cannot be read from the catalog's source link; a contributor could choose a convenient subclass. The auditor did not have the journal text and identified the second conjecture from the preprint of Huang, Ju and Karthick (arXiv:2204.08631, Conjecture 1), which concerns (P5, kite)-free graphs; the journal text should confirm the match. Gyarfas's question is also easy to misread. A polynomial upper bound for all P5-free graphs (claimed in arXiv:2512.24907) bounds the smallest chi-binding function but does not determine it, and an optimal function for a subclass does not determine it either.",
+    "proposed_fix": "Record two parent statements separately and the journal theorems as settled. (1) Gyarfas: let f(w) be the maximum chromatic number of a P5-free graph with clique number w. Known: f(1) = 1, f(2) = 3 and f(3) = 5. A solution determines f(w) for all w; a milestone determines f(4), or improves a named numerical bound for a fixed w. (2) Kite conjecture: every graph with no induced P5 and no induced kite satisfies chi <= floor(3w/2), where a kite is a P4 plus a vertex adjacent to all of it except one end. It is proved for w <= 6 (arXiv:2204.08631, Theorem 3) and for (3K1, kite)-free graphs, so a counterexample needs w >= 7 and an independent set of size 3. Verifier for a refutation: read an edge list; test all 5-vertex subsets for an induced P5 or kite; compute w exactly; check a certificate that floor(3w/2) colors do not suffice (a DRAT or LRAT proof of the coloring formula, or a kernel-checked Lean proof for that graph). Verifier for a proof: a Lean statement over all finite simple graphs using Mathlib's chromaticNumber and cliqueNum, with induced subgraphs given by graph embeddings. Sharpness is already known from joins of copies of C5, with one extra universal vertex for odd w, and must not be counted as progress. Any subclass claim must name its extra forbidden graphs and show that it is not contained in a class listed as settled in the journal paper."
+  }
+}
