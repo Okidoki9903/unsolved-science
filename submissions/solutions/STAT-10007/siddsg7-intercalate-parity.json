@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "STAT-10007",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": ["GPT-6.2", "C++17 exact enumeration", "Python 3 integer and rational arithmetic"],
+  "date": "2026-12-01",
+  "summary": "Counts the exact joint law of intercalates and row, column, and symbol parity counts for uniform labeled Latin squares of orders 3 through 8. At order 8, the parity law is 0.00957 from the conditioned-binomial model in total variation unconditionally and 0.86098 among intercalate-free squares.",
+  "reduction": {
+    "target": "Quantify the finite-sample effect of intercalate-based restrictions on parity in Latin-square randomization.",
+    "argument": "Use the four parity-count complements induced by sign choices of label permutations, and orbit weights from exact autotopism enumeration, to restore the uniform labeled law. Complete reduced-square and independent isotopy-weighted tabulations agree at order 7. The order-8 enumeration covers 1,676,267 isotopy classes and represents 535,281,401,856 reduced squares. Three independent order-8 intercalate-free main-class stabilizer calculations reproduce the rare-stratum distribution. Relative row-cycle types also prove that an odd intercalate count excludes homogeneous parity in all three coordinate sets at order 7."
+  },
+  "acknowledges": ["STAT-10007/0jz-reduction-latin-squares-stat-to-math10070"],
+  "artifact_file": "artifacts/siddsg7-intercalate-parity/README.md",
+  "references": [
+    "https://users.cecs.anu.edu.au/~bdm/data/latin.html",
+    "https://doi.org/10.1007/s00026-005-0261-7",
+    "https://doi.org/10.1002/rsa.20216",
+    "https://arxiv.org/abs/2509.13125",
+    "https://arxiv.org/abs/2610.13487",
+    "https://users.cecs.anu.edu.au/~bdm/data/latinN2_mc8.txt"
+  ]
+}
