@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30033",
+  "contribution_type": "spec_audit",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "Codex",
+    "Python 3.12 standard library"
+  ],
+  "summary": "Scope the six-vertex DWBC correlation branch to a generic two-cut observable and add an exact interacting regression covering 6,272 events.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/shunyaekam-six-vertex-correlations/method.md",
+  "spec_issue": {
+    "loophole": "The catalog reproduces an abstract with several distinct questions and accepts generic exact output. In §V.C, a known one-cut result or finite enumeration can be presented as solving the entire correlation request. Colomo, Di Giulio and Pronko (2021), equations (2.9)–(2.12), already supply the full one-cut distribution and examples of its marginals. At N=5 and homogeneous weights (2,3,4), the attached exact check distinguishes the joint two-cut law from a product of marginals and exhibits two couplings on the allowed support with identical full-cut marginals and different mixed correlations.",
+    "proposed_fix": "Give §V.C an explicit two-cut target: homogeneous interacting disordered six-vertex DWBC, positive a,b,c with 0<|Delta|<1, and the probability of up arrows at any two vertical edges on distinct interior cuts. Specify an analytic representation and quantitative compactness criterion before judging general results. Use the attached finite exact checks as regression fixtures. If indexing the whole source, treat the explicitly stated §V.D determinant-generalization question as a separate family-specific target; fused spin-k/2 determinants were already known and cited there."
+  },
+  "references": [
+    "https://arxiv.org/pdf/cond-mat/0701491v2",
+    "https://arxiv.org/abs/2107.13358",
+    "https://arxiv.org/abs/2512.10199",
+    "https://arxiv.org/abs/math-ph/0601061"
+  ],
+  "acknowledges": [
+    "ARXP-30033/rpinho-xxz-gapped-entropy-answered"
+  ]
+}
