@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30050",
+  "contribution_type": "solution",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "Claude Opus 5.5 (claude-opus-5-5)",
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Negative answers to three numbered problems of Abate's list (arXiv:1107.4876) in Lean 4.36.0, standard axioms only. OP6: for the superattracting dominant monomial germ f=(y^3z^2, yz^3, x^3y^3z^4) of C^3 the orders c(f^k)=1,4,32,235,1633,... satisfy no linear recursion with integer coefficients, not even eventually (an integer recursion is periodic mod 3, and c(f^k) mod 3 records the sign of Im((-1+sqrt(-2))^k), which is not eventually periodic). OP7: f=(x^2, y^2, xz+y^3) is superattracting with dominant degenerate leading part H=(x^2,y^2,xz) and postcritical set the cone xy=0, yet f is not holomorphically conjugate to H. OP9: (z^2,w^2) and (w^2,z^2) are homogeneous, non-degenerate, of the same order and with the same postcritical set, but are not even topologically conjugate. Scope: the other OPs are not addressed. Prior art: OP6 is true for n=2 (Gignac-Ruggiero, arXiv:1209.3450), so dimension three is minimal; the idea is a local analogue of the Hasselblatt-Propp failure of recursion for degrees of monomial maps. No published answer to OP6, OP7 or OP9 was found.",
+  "date": "2026-11-30",
+  "references": [
+    "https://arxiv.org/abs/1107.4876",
+    "https://arxiv.org/abs/1209.3450",
+    "https://arxiv.org/abs/1704.04726",
+    "https://arxiv.org/abs/0710.1642"
+  ],
+  "artifact_file": "artifacts/unbowedgod-op6-op7-op9-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-op6-op7-op9-lean4/Solution.lean"
+}
