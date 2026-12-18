@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30094",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an exact rational counting checker"
+  ],
+  "summary": "Construct a uniformly separated, relatively dense translation set for a nonzero real Schwartz function tiling at level zero, with densities 1 and 3 on the two half-lines. A second example lacks even symmetric asymptotic density. More generally one tile accommodates arbitrary binary satellite patterns; a contraction moves the integer centers by at most one millionth, opening a common spectral gap of explicit width. This answers Section 6.1 of Kolountzakis–Lev.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-zero-level-nonuniform-density/README.md",
+  "proof_file": "artifacts/noeloo6-zero-level-nonuniform-density/GapConstants.lean",
+  "references": [
+    "https://arxiv.org/abs/2009.09410",
+    "https://arxiv.org/abs/1505.06833",
+    "https://doi.org/10.19086/da.28122",
+    "https://arxiv.org/abs/2608.09354",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXM-30094/zero-level-nonuniform-density",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46548593383",
+    "https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/ARXM-30094/unbowedgod-tiling-level-zero-aperiodic-lean4.json"
+  ],
+  "reduction": {
+    "target": "solving a uniformly contractive equation on bounded sequences for each binary density profile",
+    "argument": "The paired satellites cancel at the target frequency. The localized Fourier inverse sends the remaining spectral error into the contraction ball for displaced integer centers. Every prescribed binary density profile yields a gap, and a smooth Fourier bump in that gap gives the required zero-level tile."
+  }
+}
