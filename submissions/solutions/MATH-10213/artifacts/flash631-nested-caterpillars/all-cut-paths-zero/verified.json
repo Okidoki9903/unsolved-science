@@ -1,0 +1,109 @@
+{
+  "scope": "Every triangular cactus with 4m triangles and an induced path of cut vertices, m positive, unrestricted degree",
+  "environment": {
+    "python": "3.12.14",
+    "cpu_threads": 1,
+    "dependencies": "standard library"
+  },
+  "command": "python -I -B -O verify.py --large",
+  "wall_seconds": 82.755,
+  "finite": {
+    "small literal": {
+      "1": {
+        "literal labels": 3
+      },
+      "2": {
+        "full matching": 36
+      },
+      "3": {
+        "full matching": 528
+      }
+    },
+    "isolated complete": {
+      "4": {
+        "Davies original": 588,
+        "Table 12": 1180,
+        "Davies middle switch": 53,
+        "Davies late switch": 34,
+        "Table 12 unit turn": 225
+      },
+      "5": {
+        "Davies original": 5941,
+        "Table 12": 18009,
+        "Davies middle switch": 2271,
+        "Davies late switch": 2643,
+        "Table 12 unit turn": 4032
+      }
+    },
+    "rejected corruption controls": 1,
+    "isolated critical": {
+      "6": {
+        "halves": 12,
+        "outcomes": {
+          "literal donor with 0 switches": 52,
+          "literal donor with 1 switches": 26
+        }
+      },
+      "9": {
+        "halves": 560,
+        "outcomes": {
+          "literal donor with 0 switches": 148073,
+          "literal donor with 1 switches": 9006,
+          "full matching": 1
+        }
+      }
+    },
+    "non-isolated residual": {
+      "4": {
+        "ordinary frame matching": 34
+      },
+      "5": {
+        "ordinary frame matching": 120
+      },
+      "6": {
+        "ordinary frame matching": 1008
+      },
+      "7": {
+        "ordinary frame matching": 8960
+      },
+      "8": {
+        "ordinary frame matching": 30240
+      },
+      "9": {},
+      "10": {},
+      "11": {}
+    },
+    "independent finite controls": {
+      "direct non-isolated profiles": 6827,
+      "direct failures contained in half inventory": 34
+    },
+    "seconds": 82.552
+  },
+  "analytic_controls": {
+    "isolated": {
+      "critical turn": 135,
+      "critical graft with 1 switches": 20,
+      "critical graft with 0 switches": 104,
+      "Davies middle switch": 72,
+      "Davies late switch": 128,
+      "Table 12": 66
+    },
+    "nonisolated": {
+      "central tail, Davies F-high": 3029,
+      "central neighbor Table 12": 6288,
+      "central tail, Davies late switch": 3
+    },
+    "maximum simultaneous grafts": 145,
+    "seconds": 18.618
+  },
+  "sha256": {
+    "complete_large.py": "1e96251fd62fb148bc7d089bf7e4a74f44e4e95219b9529f57d81b791c20c6e5",
+    "finite.py": "429e4d2ce9c259fd8e835275b00f14de12d3d26420804c689aecfe813f7a0500",
+    "isolated.py": "f3762475f3cfdc012cc6b0f6ff155bf12eabfc9d0be693e8d7bd4be20627b937",
+    "README.md": "15034d661f1fdd20a221ca0d8cd3e0a19c66c3c4e68c8ecff12870e8bcc573e1",
+    "small.py": "b53f77e38ff86c0338244c9a8920f6982753a0bbec378108ec7e9262899d356d",
+    "support.py": "5fa0158318195d110cbe81e4e2e5bd628567942c76b290ae14196ae0a5a97576",
+    "verify.py": "8a470a026f256814ae5f21c5cc13e8e234e1b1bb1979296962604c282fef07f4"
+  },
+  "packaging": "The original portable receipt SHA-256 was c1b2db9535d54fa2e55be13f30ce462fb9a9816acff41f2d35854f5ff4acb4a9. The README now links separately to the independent C# checks."
+}

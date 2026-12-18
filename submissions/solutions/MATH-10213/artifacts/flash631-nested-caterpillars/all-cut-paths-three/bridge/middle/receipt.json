@@ -1,0 +1,150 @@
+{
+  "cells_by_parameter": {
+    "18": 121,
+    "19": 120,
+    "20": 120,
+    "21": 120,
+    "22": 119,
+    "23": 114,
+    "24": 114,
+    "25": 109,
+    "26": 108,
+    "27": 96,
+    "28": 96,
+    "29": 81,
+    "30": 77,
+    "31": 69
+  },
+  "coverage": "opposite central moves at n=4s-1",
+  "direct_controls": {
+    "direct-compatible": 2117,
+    "direct-excluded": 37576,
+    "validated-donor-vectors": 976
+  },
+  "frozen_replay_totals": {
+    "join donors": 5415951,
+    "join joined": 3666576786,
+    "join labeled": 230222548,
+    "join physical": 29067040479439,
+    "join signedDonors": 3436354238,
+    "join turned": 2656,
+    "physical donors": 5590,
+    "physical pairs": 20117979972,
+    "physical residual": 6067,
+    "physical signed": 4875875,
+    "physical turned": 477,
+    "whole labeled": 15736531,
+    "whole terminal": 21781
+  },
+  "graph_controls": {
+    "corruptions_rejected": 7,
+    "ordinary": 350,
+    "signed_turn": 350,
+    "terminal": 350
+  },
+  "last_cell_ordered_replay": {
+    "donors": 63196,
+    "group-pairs": 1600225,
+    "joined": 205922500,
+    "labeled": 9147024,
+    "misses": 0,
+    "physical": 11232608256,
+    "rectangles": 1,
+    "signed": 10508710144,
+    "signedDonors": 196775476,
+    "turned": 0,
+    "untested": 0
+  },
+  "method_counts": {
+    "empty": 211,
+    "integer": 6,
+    "join": 822,
+    "physical": 287,
+    "whole": 138
+  },
+  "orders": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "original_index_comparison": {
+    "cells_with_changed_intermediate_counts": [
+      {
+        "cell": 368,
+        "original_joined": 175633920,
+        "replay_joined": 42989100,
+        "s": 22
+      },
+      {
+        "cell": 368,
+        "original_joined": 176418000,
+        "replay_joined": 12109680,
+        "s": 24
+      },
+      {
+        "cell": 282,
+        "original_joined": 314094704,
+        "replay_joined": 2234540,
+        "s": 27
+      }
+    ],
+    "note": "The README first paragraph of counts describes the original indexed computations. The frozen default replay retains fewer candidate pairs in three cells. All 822 cells have identical physical and literal counts, including both types of repaired labelings. Each change in the joined count equals the change in the signed donor count."
+  },
+  "platform": {
+    "python": "3.12.14",
+    "z3": "4.13.3"
+  },
+  "recorded_cells": 1464,
+  "sha256_bundle": "72544059d69966e269fd83cfc2d0ee7fec6ed4abebc95a400e34c85723bac388",
+  "sha256_existing_inputs": {
+    "all-cut-paths-three/adaptive.py": "2949f23b4f6d398de6076a12ff58cb95d23e928774118e6677afd50048d5b519",
+    "all-cut-paths-three/bridge/ExtraHalf.cs": "4da616ff7ee3715c7b4436f9a6abe493ca1e6864e6a17de157e3f7c9c2c30bca",
+    "all-cut-paths-three/bridge/banks.py": "0755da929cec5e76145532c7ba1861fb2e2c5bf024924a1f341a8ab612a3dafb",
+    "all-cut-paths-three/bridge/certificate.json": "4e7d7f74a87b2945ecb2fe46b9836de4c21b7cfc5b3a8466b454f2a8afd333e2",
+    "all-cut-paths-three/bridge/donors.py": "9cced9adbe4591f970672dfda054d26ddcec5b0ddd656b6126a5833825d67319",
+    "all-cut-paths-three/bridge/prefixes.py": "75ced6c6ff972d2be8f824b647a696bf2c955eb705ed2d6dfbb269255fc70a7c",
+    "all-cut-paths-three/bridge/queries.py": "6cb60a64cfcf3807f9200cd2b9dc29965609a6aed72c9614c7d31af3ce8e4202",
+    "all-cut-paths-three/bridge/verify.py": "cb22ce8c46e50cf10c8ff489f44c744324d436650bd8be1aacbca6a9809e56ec",
+    "all-cut-paths-three/direct.py": "09af334b585535ac0399b1b52b498af96e83488e372d4ad4c30f7066e1c007ed",
+    "all-cut-paths-three/literal_controls.py": "330aeae272507437a5d8775895b44eb0f8942efbdbab204f89a1aef819aee8a4",
+    "all-cut-paths-three/native.py": "f6d7e5197a065bb9c41507e797d487910c747650fa673fcc324694f084eaa566",
+    "alternating/alternating_davies.py": "c6f258c42ee985ff89181702de5761dcf2254cb4efbb795b126c48b9b7be41aa",
+    "alternating/alternating_joints.py": "160d0c256247e7304a54492661bd4808d1823bec12a4fae06c7135fe7def3bc8",
+    "alternating/alternating_zero.py": "fce43160a5e2880e23e5c685e193959a9e31b415b8cdf08d8c2cf37e47ceab06",
+    "density/density_one_three.py": "bdec26623c4938722c5a57db6bcc33388ab110bb649d7d2676f2940a6ebbee4d",
+    "density/density_one_two.py": "c7e3e0f34183cd9e85558fd87fead00d65b91e222b9b29d915ba9e77d5174318",
+    "density/okee2.py": "4a0d6a8e20bdde45caf795e501b0e4eb7d26182e4d15a06c59090729a064f3bb",
+    "density/path_density.py": "d84703426381e0fc87513c4cdde423b29cdd163034d669a0b4cd667e9c5acf4d",
+    "joints/two_joint_zero.py": "7c75f397648fd4c1c461b73003bfb8af8a55c492ff08c66c35e882a4f2e932ad",
+    "joints/two_joint_zero_small.json": "62d2f265c742f359f78586132f321baee602949a1dcff60e4bcb6ed5f3a46ee1",
+    "prescribed/prescribed_one.py": "653623489c42d5203f760803fdc23df9cc1aaedce1b056e0ef175e8f93e8aa32",
+    "two-end/arbitrary_three_symbolic.py": "ac1ef5dcd129033a935e765895dd381cf782d8e3e8350d9fc01cf5da7928405a",
+    "two-end/portfolio.py": "67008fd969d421d03c50c70e6dec3991829b63ced5c72591cc61420a3da81b90"
+  },
+  "sha256_files": {
+    "FOUR-WAY.md": "ab6a3d6613b017bd3404cf1c44f8d67c5aed53b59cb3187769b5f7da70ceb7f0",
+    "Join.cs": "231bfc321e7e8e6be72d8dcaa0dcc867c128b36666dd9f13ab914ea7feb07cfd",
+    "README.md": "92c5c4d1ed03cbdffec796c2e102dc577fdf6e50aae66787823e8dd0b3508f8d",
+    "index.json": "2dd62c394c5363cc89737c2e900acaa5cb7a431ace6a4fd532f8eab18e5a2273",
+    "literal_witness.py": "a046048976b775b2c82d0abef11c5381ae8b355bfa2137b5948ade86b3c5ae0a",
+    "recorded.py": "fce91e8780accdd46b833814cab9402ef21cf2aec627bfd32e919c2635e778d6",
+    "run.py": "77eac64a8435cf2b6f9649334f352d464ff9cbec64a8ae6b5cc8046a208bc2e4"
+  },
+  "sha256_full_console": "68486513a45c254f58571685a6c55c981cf52b51a2a11532b44783f3a546b8a6",
+  "sha256_supplement_inputs": {
+    "Finite.cs": "64768169c96ea3320beba07e1641a788768f11943167d89a40ad5ce51e864377",
+    "paired.py": "6ee7cbb39405e9799f39abd54bda5ea9c6cae310d5a3a743e0c38b85184a2f53"
+  },
+  "whole_replay_wall_seconds": 3314.1291016
+}
