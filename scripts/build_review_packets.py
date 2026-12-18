@@ -226,8 +226,10 @@ def select_review_packets(
         res = by_path.get(rel_path)
         if res is None or not res.data:
             continue
-        triage = str(res.data.get("triage") or "").strip().lower()
-        if triage == "retracted":
+        triage = res.data.get("triage")
+        if isinstance(triage, dict):
+            triage = triage.get("status")
+        if str(triage or "").strip().lower() == "retracted":
             continue
         nclass = str(entry.get("novelty_class") or "")
         rec_status = str((res.verifier_report or {}).get("record_status") or "")

@@ -49,6 +49,20 @@ class ExpertReviewPipelineTests(unittest.TestCase):
             online_prior_art=False,
         )
 
+    def test_retracted_submission_is_excluded_from_review_packets(self) -> None:
+        data = json.loads((ROOT / PILOT_PATH).read_text(encoding="utf-8"))
+        submission = sl.Result(path=PILOT_PATH, data=data)
+        packets = brp.select_review_packets(submissions=[submission])
+        self.assertEqual([packet["submission_path"] for packet in packets], [PILOT_PATH])
+
+        data["triage"] = {
+            "status": "retracted",
+            "reason": "The submission was retracted after statement review.",
+            "source": "Maintainer review",
+        }
+        packets = brp.select_review_packets(submissions=[submission])
+        self.assertEqual([packet["submission_path"] for packet in packets], [])
+
     def test_pilot_packet_and_drafts_generation_and_zero_vs_one_index(self) -> None:
         pkt = self._pilot_packet()
         with tempfile.TemporaryDirectory() as td:
