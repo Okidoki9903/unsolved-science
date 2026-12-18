@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30025",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an exact Python divisor/CRT checker"
+  ],
+  "summary": "For every fixed positive power of the divisor function, determine the two-sided tight scale of the maximum backward excess and of all maximizing offsets. For the original pointwise question, a finite initial test leaves at most X exp(-c (log X)^b log log X) candidates per dyadic interval whenever b < log(2)/(1+log(2)). The all-integer divergence question remains open.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-divisor-barrier-scale/README.md",
+  "proof_file": "artifacts/noeloo6-divisor-barrier-scale/DivisorBarrier.lean",
+  "reduction": {
+    "target": "Bounded-excess survivors of the initial polylogarithmic divisor tests",
+    "argument": "For fixed B every failure of H(n)>B passes all inequalities tau(n-j)<=B+j for j<=J. A truncated CRT sieve bounds their number by X exp(-c J log log X). Each survivor is resolved exactly by checking J<j<=ceil(2 sqrt(2X)), j<n. This gives an equivalent, quantitatively sparse problem for each fixed B."
+  },
+  "references": [
+    "https://arxiv.org/abs/0705.1381",
+    "https://arxiv.org/abs/1607.08666",
+    "https://arxiv.org/html/2604.15042v2",
+    "https://www.renyi.hu/~p_erdos/1979-23.pdf",
+    "https://www.renyi.hu/~p_erdos/1980-46.pdf",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXM-30025/divisor-barrier-scale",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46544903252"
+  ]
+}
