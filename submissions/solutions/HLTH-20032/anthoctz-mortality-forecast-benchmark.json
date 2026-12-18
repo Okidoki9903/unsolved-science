@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20032",
+  "contribution_type": "reduction",
+  "github_handle": "anthoctz",
+  "models_or_engines": [
+    "claude-fable-5-2",
+    "claude-opus-5-5",
+    "Python 3 (stdlib)"
+  ],
+  "agent": "Claude Code",
+  "summary": "Machine-checkable benchmark for HLTH-20032 on real WHO Mortality Database data (135 countries, 537 country-site series, breast/cervix/uterus/ovary, age-standardised female death rates): probabilistic 1-5 year forecasting scored by WIS against two baselines, with a blinded retrospective track and a prospective hidden-holdout track. A pooled damped-trend model frozen after development scores relative WIS 0.876 (95% CI 0.837-0.913, 90% coverage 0.878) on held-out test origins and 0.906 in a frozen-2019 rehearsal; 846 forecasts for 2023-2027 are frozen for scoring when WHO publishes those years. Forecasting skill only, no change in mortality is claimed; a calibrated memoriser can pass the retrospective track, which is documented.",
+  "date": "2026-11-30",
+  "reduction": {
+    "target": "HLTH-20032-M1 (proposed): prospective probabilistic forecasting of female cancer mortality by country (WHO Mortality Database)",
+    "argument": "HLTH-20032 asks how to reduce the global burden of women's cancers; as catalogued it has no computable target, and the merged formalisation HLTH-20032-B1 uses point thresholds that pass under a null (see the open audit PR from the same author). This reduction isolates the part that can be checked by machine today: given past WHO-reported age-standardised female death rates (breast C50, cervix C53, uterus C54-C55, ovary C56) for a country, issue calibrated quantile forecasts 1-5 years ahead. A model that does this better than standard baselines is the counterfactual needed to test whether a programme changed mortality (B1's co-primary 2 then becomes 'observed rate below the frozen forecast's lower bound' instead of '>= 2.5%/yr'), and supports planning. Verification: verify_benchmark.py (stdlib) truncates every series at each origin, blinds ids, years and scale, scores WIS on log rates against a log random walk and a log-linear trend, and requires relative WIS <= 0.95 with bootstrap upper bound < 1, 90% coverage in [0.82, 0.97], every site <= 1.05, stability across blinding seeds and a plausibility floor of 0.60. Because retrospective truth is public, a calibrated memoriser passes (demonstrated in adversarial/), so leaderboard credit is reserved for the prospective track: forecasts frozen by sha256 and git timestamp for country-years WHO has not yet published, scored by score-prospective on the later release. Not shown: any effect on mortality, data quality corrections, or coverage of low-income countries without vital registration."
+  },
+  "payload": {
+    "benchmark": "HLTH-20032-M1 (proposed)",
+    "data": {
+      "source": "WHO Mortality Database raw ICD-10 files (cdn.who.int, downloaded 2026-11-30) + World Bank female population by 5-year age (SP.POP.xxxx.FE)",
+      "snapshot_file": "artifacts/anthoctz-mortality-forecast-benchmark/who_female_cancer_asr.csv",
+      "snapshot_sha256": "023e2875ecae1bd9792b1730268cd36b94e38e22554753084718b9300c1227b2",
+      "rows": 10383,
+      "series": 537,
+      "countries": 135,
+      "standard_population": "WHO World Standard 2000-2025"
+    },
+    "model": {
+      "file": "artifacts/anthoctz-mortality-forecast-benchmark/model_pooled_damped.py",
+      "sha256": "75f57f2bd2ea2dd6aed0b9f181b89f895fab2b12b40808e30e109379495bc1bb",
+      "description": "Weighted local log-linear trend (half-life 4 y), slope shrunk to the site median, damped (phi 0.85), intervals from an inner backtest on training data only",
+      "tuning": "9-point grid over 2 parameters on DEV origins only; frozen before the first TEST run"
+    },
+    "key_numbers": {
+      "dev": {"cells": 3115, "rel_wis": 0.8323, "ci95": [0.7801, 0.883], "coverage_90": 0.9053},
+      "test": {"cells": 5484, "series": 357, "countries": 99, "rel_wis": 0.8761, "ci95": [0.8367, 0.9133], "coverage_90": 0.8776,
+               "best_baseline": "loglinear_trend", "rel_wis_by_site": {"breast": 0.8569, "cervix": 0.8597, "ovary": 0.9337, "uterus": 0.8571},
+               "rel_wis_second_seed": 0.8762},
+      "rehearsal_frozen_2019_scored_2020_2022": {"cells": 796, "rel_wis": 0.9058, "ci95": [0.8697, 0.9434], "coverage_90": 0.8405},
+      "adversarial_test_rel_wis": {"baseline_copy": 1.0, "overconfident_4x": 1.1269, "memoriser": 0.0409,
+                                   "memoriser_calibrated": 0.3967, "bad_quantiles": "rejected"},
+      "prospective": {"file": "artifacts/anthoctz-mortality-forecast-benchmark/prospective_forecasts.json",
+                      "sha256": "9271709ab9949bf540b4570d330849fa11ec04df8be5c3f558f990c53928b1bc",
+                      "cells": 846, "series": 282, "target_years": "2023-2027", "status": "awaiting WHO release"}
+    },
+    "how_to_reproduce": "cd submissions/solutions/HLTH-20032/artifacts/anthoctz-mortality-forecast-benchmark && python verify_benchmark.py retro model_pooled_damped.py (exit 0, prints the report; about 30 s). Adversarial: python verify_benchmark.py retro adversarial/<file>.py (exit 1; set PYTHONHASHSEED=0 for the calibrated memoriser). Snapshot: python build_snapshot.py <dir with the WHO zips> wb_female_pop.json out.csv reproduces sha256 023e2875...7b2. Prospective scoring later: python verify_benchmark.py score-prospective prospective_forecasts.json <new_snapshot.csv>.",
+    "limitations": [
+      "Forecasting skill only: no intervention is tested and no reduction in mortality is claimed.",
+      "Retrospective truth is public; a calibrated memoriser passes the retro track, so only prospective scoring is leaderboard-grade.",
+      "Only countries with WHO vital registration data; low-income countries are almost absent (only Mauritius in Africa in the prospective set).",
+      "Registration completeness and ill-defined causes are not corrected; denominators are UN WPP estimates via the World Bank.",
+      "The skill margin over the trend baseline is modest (about 12 % lower WIS on TEST).",
+      "verify_benchmark.py is proposed for verifiers/ but kept in artifacts because contributors may not edit verifiers/."
+    ]
+  },
+  "artifact_file": "artifacts/anthoctz-mortality-forecast-benchmark/retro_results.json",
+  "proof_file": "artifacts/anthoctz-mortality-forecast-benchmark/verify_benchmark.py",
+  "references": [
+    "https://doi.org/10.1016/s0140-6736(16)31392-7",
+    "https://www.who.int/data/data-collection-tools/who-mortality-database",
+    "https://api.worldbank.org/v2/indicator/SP.POP.80UP.FE",
+    "https://doi.org/10.1371/journal.pcbi.1008618"
+  ]
+}
