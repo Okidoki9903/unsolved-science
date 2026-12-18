@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20675",
+  "title": "Whole-animal validation of adjacent native cartilage MRI against indentation mechanics",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py cache rerun",
+    "expected_runtime_minutes": 4
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 20261202,
+  "deterministic_notes": "Animal-level folds, 20,000 resamples, 999 within-group animal-bundle assignments and original measurement hashes are fixed.",
+  "datasets": [
+    {
+      "name": "Kajabi et al. (2020), equine cartilage qMRI and indentation measurements",
+      "url": "https://zenodo.org/api/records/3893218/files/Equine_qMRI_and_reference_data.zip/content",
+      "sha256": "cc0fc6a7331ba21caeb510477294cfed5deb23ce1308d53e768fd6fbbf3df413",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "LICENSE.md",
+      "sha256": "82e6fd9b689579480991b29a4a4ffb230f071791caa1150ecea8d6dac77a6944"
+    },
+    {
+      "path": "README.md",
+      "sha256": "b27906a73906d0b1a1b43215869316ba1fc482644b6036e49f2c44021baa3516"
+    },
+    {
+      "path": "analysis.py",
+      "sha256": "c65ee423885386ce4f0670c35a4a153bab845e4e5ef3f33e99f551daba359d46"
+    },
+    {
+      "path": "audit.py",
+      "sha256": "d6ea2a034738474320a50335bf5957c6e2ac69baab5b45f490df5db7291debd5"
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "9cf82a41803d652aa330034bf9b4e038d5e48cd0a1e1a64838f7116665bdcccc"
+    },
+    {
+      "path": "extract.py",
+      "sha256": "c0f4298582fd7af8678501eccf6f74aa5dd2abac5e841662849ee4a82e5c16b1"
+    },
+    {
+      "path": "mat5_source_reader.py",
+      "sha256": "3264d38be7f31f208fad558f4cf674183cc108ce71ca7a5c2337b9619769ed65"
+    },
+    {
+      "path": "protocol.json",
+      "sha256": "eeb14764a6c5ca8874fea10b12d1fc2c10992a9000c249d07265a1198f3e4f7c"
+    },
+    {
+      "path": "protocol_freeze.json",
+      "sha256": "375b8f26ee3c6e22b50fe136723eab331f8fc3e6850bdb23c7931cad5ee6990d"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "cbb00d8d50167f8dd9457552929621d4c8e0ff9c076e6a88945ae6508efbbb5a"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "a4ee9111f316419d5f1403cc45af2592f9e63e89587e47ad59e9734b45d89699"
+    },
+    {
+      "path": "transfer_and_alignment.png",
+      "sha256": "1fd5e82859ea198e1ae4d8405567d6d34c471de2126a773e533d5a5c2792e30a"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "animals",
+      "value": 10,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "explant_regions",
+      "value": 80,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "baseline_equilibrium_rmse_MPa",
+      "value": 0.4193603229869472,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "with_T2_equilibrium_rmse_MPa",
+      "value": 0.3630488990591274,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "with_CW_equilibrium_rmse_MPa",
+      "value": 0.39616825484579055,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "T2_minus_CW_MSE_bootstrap_lower_MPa2",
+      "value": -0.06750825127497617,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "T2_minus_CW_MSE_bootstrap_upper_MPa2",
+      "value": 0.011811661223739993,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "CW_correct_region_interior_rmse_MPa",
+      "value": 0.38745924872149545,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "CW_next_region_interior_rmse_MPa",
+      "value": 0.3437707033184944,
+      "tolerance": 1e-08,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "negative_CW_predictions",
+      "value": 8,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "negative_T2_predictions",
+      "value": 9,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "animal_bundle_null_tail_assignments",
+      "value": 11,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    }
+  ]
+}
