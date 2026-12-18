@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20709",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproof of Geno Nikolov's folklore conjecture on Problem 1 (Markov inequality with a majorant, Sofia_Open_problems.tex lines 653-678) in L. Kryvonos (ed.), 'Open problems on polynomials, their zero distribution and related questions: 2023' (arXiv:2312.07754). At degree n = 5 and derivative order k = 1, the smooth strictly positive even quartic majorant mu(x) = 2000 x^4 - 3215 x^2 + 1296 has unique (up to sign) 5-th snake polynomial omega(x) = 2500 x^5 - 4075 x^3 + 1656 x alternating at {1, 9/10, 4/5, -4/5, -9/10, -1} with exact derivative norm ||omega'|| = 1931 on [-1, 1], whereas p := mu in P_4 subset P_5 satisfies |p(x)| <= mu(x) on [-1, 1] and |p'(1/2)| = 2215 > 1931. Formalized in pure Lean 4.36.0 (2,256 lines, zero imports, standard axioms [propext, Classical.choice, Quot.sound]) and verified over Q in Python.",
+  "date": "2026-12-03",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Provides the first counterexample and machine-checked Lean 4.36.0 disproof of the folklore conjecture on Problem 1 (Markov inequality with a majorant) from arXiv:2312.07754 via a smooth strictly positive even polynomial majorant at n = 5, k = 1."
+  },
+  "impact": {
+    "what": "Constructs a C^infty strictly positive even polynomial majorant mu(x) = 2000 x^4 - 3215 x^2 + 1296 at n = 5 whose unique snake polynomial omega satisfies ||omega'|| = 1931 while p = mu satisfies |p'(1/2)| = 2215 > 1931.",
+    "why_it_matters": "Refutes the long-standing folklore conjecture on Problem 1 of arXiv:2312.07754 even for smooth strictly positive even majorants, proving non-negative/alternating Chebyshev expansions or convexity hypotheses in Nikolov-Shadrin criteria cannot be dropped.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves the open folklore conjecture on Problem 1 of arXiv:2312.07754 via an exact rational counterexample checked universally over arbitrary linearly ordered fields in 2,256 lines of zero-import Lean 4.36.0.",
+    "if_scaled": "If extended systematically via low-degree symmetric factorizations R(x) = (mu - omega)(x) >= 0, this method could identify minimal degree thresholds and convexity boundaries separating extremal snake polynomials from non-extremal ones.",
+    "limits": "Disproves the conjecture at n = 5, k = 1 with a non-convex even quartic majorant (mu''(0) < 0); does not settle the separate Conjecture (G.N.) for convex majorants (addressed in PR #2665)."
+  },
+  "proof_file": "artifacts/sntnthb-form-20709-nikolov-markov-majorant/MarkovMajorantCounterexample.lean",
+  "artifact_file": "artifacts/sntnthb-form-20709-nikolov-markov-majorant/README.md",
+  "references": [
+    "https://arxiv.org/abs/2312.07754",
+    "https://github.com/sntntHb/markov-majorant-snake-counterexample-lean4"
+  ],
+  "payload": {
+    "problem_id": "FORM-20709",
+    "subproblem": "Nikolov Folklore Conjecture on Problem 1: Markov inequality with a majorant (lines 653-678)",
+    "status": "SOLVED_COMPLETE",
+    "lean4_formalization": {
+      "file": "MarkovMajorantCounterexample.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "OField.poly_diff_quotient_bound",
+        "OField.snake_unique",
+        "OField.nikolov_markov_majorant_counterexample",
+        "OField.nikolov_counterexample_rat"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-form-20709-nikolov-markov-majorant/verify_all.py"
+  }
+}
