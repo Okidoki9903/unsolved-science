@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20219",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "A systematic review of 73 empirical cross-sector partnership studies argues that scholars' analytical differences, such as judging partnerships against their own aims versus their broader societal effects, limit the comparability of findings, so the reported evidence cannot simply be pooled.",
+  "spec_issue": {
+    "loophole": "Stadtler et al. (2024) report that their initial screening of the literature showed studies of cross-sector partnerships using different yardsticks. Some investigate whether a partnership achieved its aims; others investigate its societal effects more broadly. Partnerships are also described with different SGC-related aims against which the reported results should be assessed. The authors say these analytical differences influence what effects are reported and limit the comparability of findings. A single pooled 'partnership effectiveness' estimate would therefore mix different targets of inference. The authors argue that aggregating the reported evidence, such as with a meta-analysis, without a framework that delineates these differences would likely have produced misleading results.",
+    "proposed_fix": "Before combining studies, classify each one on two dimensions: (1) its reference outcome, either attainment of the partnership's own stated aim or effects on the wider problem domain, including unintended or negative effects; and (2) the grand-challenge problem the partnership targets. Report the share of positive findings within each class separately. Then test whether reported success differs by yardstick when the problem and the intervention are comparable. Illustrative case: a partnership that meets its stated aim of training a set number of farmers counts as a success under aim attainment. A study of regional livelihoods could find no change, or even harm, from the same partnership. That study belongs in the societal-effect class and should not be pooled with aim-attainment results."
+  },
+  "artifact_file": "artifacts/davegoldblatt-csp-aim-attainment-vs-societal-effect/source_check.py",
+  "references": [
+    "https://doi.org/10.1111/joms.13053",
+    "https://kclpure.kcl.ac.uk/ws/files/354656067/J_Management_Studies_-_2024_-_Stadtler_-_Cross_Sector_Partnerships_to_Address_Societal_Grand_Challenges_Systematizing.pdf"
+  ]
+}

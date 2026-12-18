@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20043",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Asks whether max SMTI admits better approximation when preferences on one or both sides come from a master list.",
+  "spec_issue": {
+    "loophole": "Max SMTI asks for a largest stable matching when preference lists may be incomplete and contain ties. This is the standard definition and is not quoted from the excerpt. The column's Figure 2 shows the gap between the most recent lower and upper approximation bounds, assuming the Unique Games Conjecture, in four cases. The four cases are: unrestricted max SMTI; 1s-max SMTI; 1s-max SMTI where each tie occurs at the end of a list, for which a tight approximation algorithm is known; and the case with ties of length at most 2, also tight. The column then says it would appear that no existing work on approximation algorithms for max SMTI has attempted to use master-list structure. It concludes that it is open whether improved upper bounds exist in the presence of master lists on one or both sides. The catalog's general wording does not identify this restricted instance class.",
+    "proposed_fix": "Define 1-sided and 2-sided master-list max SMTI precisely. Every agent's list on a master-list side must be a sublist of one common ordering with ties, keeping that ordering's ties. Then do one of two things: give a polynomial-time algorithm whose approximation ratio is strictly below the best known upper bound for the corresponding unrestricted or 1s-max SMTI case, or prove a matching hardness bound under the Unique Games Conjecture. Report results separately for master lists on one side and on both sides. Instance P: every man's list orders women consistently with the master list w1 ≻ (w2 = w3), so P is in the class. Instance Q: two men rank w1 and w2 strictly in opposite orders, so no single master ordering yields both lists, and Q is excluded. Instance R has ties on one side only, each at the end of a list, but no master list. R lies outside the master-list class and inside the 1s case that the column already marks as tight. A master-list result therefore does not apply to R and could not improve R's known bound."
+  },
+  "artifact_file": "artifacts/davegoldblatt-master-list-max-smti/source_check.py",
+  "references": [
+    "https://openalex.org/W2965343476",
+    "https://real.mtak.hu/94148/1/586-2323-1-PB.pdf"
+  ]
+}
