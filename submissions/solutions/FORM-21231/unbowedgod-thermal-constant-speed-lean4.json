@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21231",
+  "contribution_type": "solution",
+  "github_handle": "unbowedgod",
+  "models_or_engines": ["claude-opus-5-5", "Lean 4.36.0", "Mathlib v4.36.0"],
+  "agent": "Claude Code",
+  "summary": "Solves both open problems of Fisher (DagSemProc 10071.9, page 3) for EDF with arbitrary deadlines and for preemptive fixed priority with constrained deadlines, taking s as a function of time as in the source's equations (1)-(9). Problem 1 (peak temperature): the optimum is the constant speed S = sup dbf(L)/L for EDF and S = max_i min over 0<x<=D_i of rbf_i(x)/x for FP, with optimal peak max(Theta(0), (alpha S^gamma + sigma)/beta). Problem 2 (energy under a temperature cap): feasible iff T_thresh is at least that peak, and then the same S is optimal for long-run average power, in the sense that no feasible s has smaller lower-limit average power. Also proved: no scheduling algorithm whatsoever admits a schedulable s with lower peak than EDF at S, and for D_i>=T_i constant speed U is worst-case optimal even against speed functions that know the arrivals. Arrival sequences, schedules, EDF/FP, their existence and schedulability are formalized from first principles; s need only be nonnegative with s and s^gamma locally integrable. Lean: problem1_EDF, problem2_EDF, problem1_FP, problem2_FP (271 declarations, standard axioms only). Limits: other algorithms A get only the universal lower bound; gamma>=1 is used (shown to follow from equation (1)); the practical constraints of Section 4 are not modelled. Credits the EDF value as a known idealized baseline (Ahmed-Fisher-Wang-Thiele).",
+  "date": "2026-11-30",
+  "references": [
+    "https://doi.org/10.4230/dagsemproc.10071.9",
+    "https://drops.dagstuhl.de/storage/16dagstuhl-seminar-proceedings/dsp-vol10071/DagSemProc.10071.9/DagSemProc.10071.9.pdf",
+    "http://www-personal.umd.umich.edu/~shqwang/papers/periodic-resource.pdf",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1846"
+  ],
+  "artifact_file": "artifacts/unbowedgod-thermal-constant-speed-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-thermal-constant-speed-lean4/Solution.lean"
+}
