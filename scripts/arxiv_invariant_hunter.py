@@ -804,11 +804,14 @@ def run_hunt(
         )
 
     signaled = filter_signal_papers(fetched)
+    catalog = catalog if catalog is not None else sl.catalog()
+    catalog_paper_ids = _extract_catalog_arxiv_ids(catalog)
+    eligible = [paper for paper in signaled if paper["paper_id"] not in catalog_paper_ids]
     use_hf = (not offline) and (not dry_run) and bool(os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACE_API_KEY"))
 
-    # Extract up to 25 highest-signal papers before deduplication so top-10 stays full
+    # Reserve extraction slots for papers that are not already in the catalog.
     extracted: list[dict[str, Any]] = []
-    for paper in signaled[:25]:
+    for paper in eligible[:25]:
         if use_hf:
             cand = extract_candidate_with_hf(paper, model=model, http_post_json=http_post_json)
         else:
