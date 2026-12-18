@@ -67,6 +67,15 @@ class CellGemmaKitTests(unittest.TestCase):
         self.assertEqual(len(h1), 64)
         self.assertEqual(h1, h2)
 
+    def test_cli_rejects_unsupported_4bit_dtype(self) -> None:
+        result = subprocess.run(
+            [sys.executable, str(KIT_DIR / "run_prediction.py"), "--dtype", "4bit"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("argument --dtype: invalid choice: '4bit'", result.stderr)
+
     def test_cli_help_prompt_only_and_refusal_without_weights(self) -> None:
         help_res = subprocess.run(
             [sys.executable, str(KIT_DIR / "run_prediction.py"), "--help"],
