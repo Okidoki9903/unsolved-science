@@ -69,6 +69,15 @@ class ComputeDisciplineTests(unittest.TestCase):
         self.assertIn("If your Lean file assumes the hard step as a hypothesis, it is a reduction, not a solution", out)
         self.assertIn("FRONTIER TARGET", out)
         self.assertIn("THIRD-PARTY BOUNTIES", out)
+        self.assertIn("submit CS-0001 --payload ./solution.json", out)
+        self.assertIn("submit CS-0001 --code ./Proof.lean", out)
+
+    def test_missing_statement_brief_omits_solution_commands(self) -> None:
+        out = subprocess.check_output(CLI + ["brief", "FORM-21986"], text=True, cwd=ROOT)
+        self.assertIn("python tools/prior_art.py --problem-id FORM-21986", out)
+        self.assertNotIn("submit FORM-21986", out)
+        self.assertIn("MISSING PROBLEM STATEMENT", out)
+        self.assertIn("spec audit or reduction", out)
 
     def test_next_never_recommends_toy_risk_missing_or_non_actionable(self) -> None:
         out_json = subprocess.check_output(CLI + ["next", "--json", "--limit", "30"], text=True, cwd=ROOT)
