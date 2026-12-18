@@ -1,0 +1,613 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20620",
+  "title": "Sharp bounds on disagreement between paired glucose sensors under time reassignment",
+  "entrypoint": {
+    "script": "analyze.py",
+    "command": "python fetch.py data.zip && python analyze.py data.zip replay && python verify.py data.zip replay && python sensitivity.py data.zip replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 20261202,
+  "deterministic_notes": "CGMacros uses deterministic joins and a seeded participant bootstrap. Open Humans and bench checks use SQL or exact decimal replays. The arm–wrist workbook checks both label interpretations. Boston 2013 uses two PDF engines, primal and dual assignments, and certified time windows. Minnesota replays two archived layouts, clock matching and assignments. CHARM checks OOXML cells, independent assignments and a sensitivity analysis. Lausanne replays GitHub and Zenodo copies, clock alignment, assignment costs and critical windows. Boston 2014 checks rounded figure summaries with separate rational and decimal calculations, exhaustive small assignments, article totals and a repeated example figure. For Boston figure 8, Poppler and PyMuPDF agree on 1,729 marks. An independent dynamic program and dense assignments reproduce its time-restricted and unrestricted costs.",
+  "datasets": [
+    {
+      "name": "CGMacros source archive (Gutierrez-Osuna, Kerr, Mortazavi and Das)",
+      "url": "https://physionet.org/files/cgmacros/1.0.0/CGMacros_dateshifted365.zip",
+      "sha256": "05c8b0e6f1a2757050aced55ce4bf6ab2ac9b30f2fd8ca193056812d9c621d4d",
+      "version": "1.0.0",
+      "license": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0"
+    },
+    {
+      "name": "Open Humans Nightscout glucose-entry archive set (hash of the sorted digest list specified in openhumans/README.md)",
+      "url": "https://www.openhumans.org/api/public/datatype/2/datafiles/",
+      "sha256": "8a548df6b71b07059bf0863dc47c59cc5335698407a11cdc13a5b5508abb5ea5",
+      "version": "2026-12-02, 18 gzip archives",
+      "license": "Member-controlled public sharing under Open Humans terms. Aggregate results are redistributed."
+    },
+    {
+      "name": "Khoroshun, Kozlov, Ivanov and Momynaliev, Sensors 26 (2026) 7297, public supplementary archive including File S1",
+      "url": "https://www.mdpi.com/article/10.3390/s26227297/s1",
+      "sha256": "0d819f0d57c67381803a3f8237f74b1a082d7c43803d2f9ce562cc2b907cdac4",
+      "version": "Published 19 November 2026",
+      "license": "Creative Commons Attribution 4.0"
+    },
+    {
+      "name": "Yao et al., Adaptive personalization for wearable non-invasive continuous glucose sensors, figure source data",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-74531-w/MediaObjects/41467_2026_74531_MOESM4_ESM.xlsx",
+      "sha256": "74983a276866d59c88297fb2464b5b960355300641ea58fd17a3daafd43dd9c6",
+      "version": "Source Data for Nature Communications publication of 28 September 2026, Figures 5a–d and 6a/f/g",
+      "license": "Article license CC BY-NC-ND 4.0. Public workbook linked. Only aggregates redistributed."
+    },
+    {
+      "name": "Damiano et al., three continuous glucose monitors, supplementary experiment time plots",
+      "url": "https://sites.bu.edu/bionicpancreas/files/2014/07/DamianoCGM2013.pdf",
+      "sha256": "062a1c4138212e51304e4bf706c27c6e0e426b85d5f00818b1a97e7ca641c9fa",
+      "version": "Diabetes Care 36 (2013) 251–259, combined author PDF pages 11–22",
+      "license": "Article CC BY-NC-ND 3.0. Public PDF linked. Only aggregates and original code distributed."
+    },
+    {
+      "name": "Tucker et al., Minnesota bilateral blinded Libre Pro cohort, processed_data",
+      "url": "https://github.com/aptucker/glucose-predictor-dev/tree/bc8a3e3e3b17942b2f0cca175070608ddf9fa0e1/processed_data",
+      "version": "bc8a3e3e3b17942b2f0cca175070608ddf9fa0e1. SHA-256 on 13 concatenated blobs in patient-number order.",
+      "license": "Public author repository, no data license identified. Aggregate results only.",
+      "sha256": "3a31543abc3a688475b0976a748a6aada0fec107f85937aca1c06e78d8906583"
+    },
+    {
+      "name": "Saha et al., CHARM ring and commercial CGM, published clock-time series in Figures 5 and 6a",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-75980-z/MediaObjects/41467_2026_75980_MOESM7_ESM.xlsx",
+      "sha256": "c3fb19aed296d3515055f18efe2aff54d2d3f3eb7fa0a0636bb248e5bb9f55e0",
+      "version": "Source Data MOESM7, Nature Communications, DOI 10.1038/s41467-026-75980-z",
+      "license": "Paper CC BY 4.0. Only code and aggregates redistributed."
+    },
+    {
+      "name": "Phillips, Collet and Naef, Lausanne Multi-Sensor Study v1.0.0, Zenodo release with bilateral Model 1 glucose streams",
+      "url": "https://zenodo.org/api/records/8028677/files/naef-lab/MultiSensor-v1.0.0.zip/content",
+      "sha256": "2b84148782fc78d6f00506327fb0a285f290617f7aa0d47bbb2537feb50a2693",
+      "version": "v1.0.0 at fec85d8b3dd1929a87aca333b8a46bece52444d1",
+      "license": "Zenodo lists Other (Open). Source linked. Only aggregates, checksums and code redistributed."
+    },
+    {
+      "name": "Damiano et al. 2014 Boston three-monitor study, primary university article",
+      "url": "https://sites.bu.edu/bionicpancreas/files/2014/07/G4__Enlite__Nav_comparison_Damiano_JDST_2014.pdf",
+      "sha256": "f8c56d4124621674bef4562874df2fa504e158f17d61f904d5a24ac934c03125",
+      "version": "Accepted 2014, figure 1A repeated in supplemental figure 8",
+      "license": "Publisher article linked for comparison. Scientific summaries and original code only."
+    },
+    {
+      "name": "Numeric monitor summaries transcribed from supplemental figures 1–24 of Damiano et al. 2014",
+      "url": "https://raw.githubusercontent.com/RickyDash/unsolved-science/refs/heads/research/hlth-20620-retiming-glucose-monitors/submissions/solutions/HLTH-20620/artifacts/rickydash-retiming-glucose-monitors/damiano-2014/legends.csv",
+      "sha256": "0376e0b63561abe0f1d4919670ab350beb8094eb7294e39acb87c8889bae0baa",
+      "version": "Normalized summary CSV, supplemental figures 1–24, DOI 10.1177/1932296814532203",
+      "license": "Publisher supplement linked. Only numerical facts transcribed."
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "d4603ce19125c035f9d31f4f70de17fd7d39c08b3890b1f56c138f743539af63"
+    },
+    {
+      "path": "adaptive-74531/README.md",
+      "sha256": "f76b0f6f015618c8f04acbd0ed76dce444b376b3262e5ed49d64f4348c90fb51"
+    },
+    {
+      "path": "adaptive-74531/analyze.py",
+      "sha256": "70499a8ab1b65d9fee19589f0b5abfff0c3ad052c7848dd49558016e58ffa8c2"
+    },
+    {
+      "path": "adaptive-74531/protocol.md",
+      "sha256": "c683649e70212a4cfc0e3430a1917aa9ad081d4e6f3173f935e4f9655e581205"
+    },
+    {
+      "path": "adaptive-74531/requirements.txt",
+      "sha256": "40689ce4f964696bcbb61154a558938246879facab928446ca4d0895b4a6ef0a"
+    },
+    {
+      "path": "adaptive-74531/results.json",
+      "sha256": "7e2b2685fae6f92c47373f71a966fb31ffd487ad8951e2495638a2f8ad805176"
+    },
+    {
+      "path": "adaptive-74531/verification.json",
+      "sha256": "04f6e796ba07a4737ded836ba111144e929750faac83a6e016bbe8925050edbf"
+    },
+    {
+      "path": "adaptive-74531/verify.py",
+      "sha256": "22d50a3d990a3088a70c5ab9e548ed8a0192f661b8454330b831fe02cd043943"
+    },
+    {
+      "path": "agreement.png",
+      "sha256": "66800c1e125f42b05c20fdef91f1582324ef448b11a4a1824051834432d72d09"
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "9536306ec51d15ab3df31953c5287899332de910157f79ab698c3f33abe7c124"
+    },
+    {
+      "path": "bench-7297/README.md",
+      "sha256": "b13b5b6c01ca501e8c6c09a3d2772dd9bbc1b20adce7759ece95c3f1ff6298a8"
+    },
+    {
+      "path": "bench-7297/analyze_bench.py",
+      "sha256": "1c1a84d9cf25eb4046edd6ab21a2ecb494ece4d448f85b9bc56a27f9992e56e5"
+    },
+    {
+      "path": "bench-7297/protocol.md",
+      "sha256": "7dbcf9bb015bad6a2f3c678392e7f64450814b8f96de5ffecf591400b35b55fc"
+    },
+    {
+      "path": "bench-7297/requirements.txt",
+      "sha256": "45dc0ea7361f5716cd81f94ce38a7b6b1a179566a1eb74e03e5ead51143154bb"
+    },
+    {
+      "path": "bench-7297/results.json",
+      "sha256": "119d484f4f91aa5a0e69b651ad46e31bd6b70877d2d8130216c21603fc381374"
+    },
+    {
+      "path": "bench-7297/verify_bench.py",
+      "sha256": "7bc79a2788fa238a1d3d66f37f8a49d3de4feb7385b3ae4342d545f8e367a52c"
+    },
+    {
+      "path": "charm-ring/README.md",
+      "sha256": "546a8a7bd0fbed1a6519e67fff3f0db14e548e179fc0e33e66d2651aaba1fb78"
+    },
+    {
+      "path": "charm-ring/analyze.py",
+      "sha256": "c671eda8c429b5327886d088234d975f45936a5fca71a920cdf87b23691ed63e"
+    },
+    {
+      "path": "charm-ring/requirements.txt",
+      "sha256": "40689ce4f964696bcbb61154a558938246879facab928446ca4d0895b4a6ef0a"
+    },
+    {
+      "path": "charm-ring/results.json",
+      "sha256": "5dd31ed2d5e6b1403dbb8086f0b754480e52254c28eaeb0e6ba21e996e807965"
+    },
+    {
+      "path": "charm-ring/verify.py",
+      "sha256": "77b23feff4f36ac3fcba38bb6bf49ef2b9d85bdd4be7d866e200c6051fefd652"
+    },
+    {
+      "path": "damiano-2013/README.md",
+      "sha256": "20b39ed948b133c6fa8025e032d0c901682740fd0dda5ab705df77d3594950db"
+    },
+    {
+      "path": "damiano-2013/analyze.py",
+      "sha256": "dfca18aec4a4b5aa0f9d8b937e0c36147ff1a7ddf97a4c57d5e9c400ac280ac2"
+    },
+    {
+      "path": "damiano-2013/displacement-proof.md",
+      "sha256": "b44467d66f2f78665012413733b3ee3738c855e3928ced34f0053c2af3dfacc6"
+    },
+    {
+      "path": "damiano-2013/displacement-protocol.md",
+      "sha256": "6371d71c5581ecfaa4f8804021a888e73cca86faa3fb9170b447c0928cb8046c"
+    },
+    {
+      "path": "damiano-2013/displacement-results.json",
+      "sha256": "abb2ed22729a5fc1ed589c76135ff4d6befaf79f7e71649a8f77b90bdbbe7773"
+    },
+    {
+      "path": "damiano-2013/displacement-verification.json",
+      "sha256": "e492d1ef64db3318908cf40ec0a5819f2baee6af1046482308382f8983609985"
+    },
+    {
+      "path": "damiano-2013/displacement.md",
+      "sha256": "965fd0e612fbc21b2b65e3e494369f54e2aa65431f5790239234db333b3d43f4"
+    },
+    {
+      "path": "damiano-2013/displacement.py",
+      "sha256": "1a7117dfa43e12e68957cb83952c0636e50d9ce8c56c6243df1b7d14df0ba085"
+    },
+    {
+      "path": "damiano-2013/protocol.md",
+      "sha256": "7b3b1c914e49a2e9e8f6a0af2b1230957b177e5c641de329cf2c36e7e84c250c"
+    },
+    {
+      "path": "damiano-2013/requirements.txt",
+      "sha256": "95bdd4c6e558e4fa5d399749363c0fd332f36f1acd3a92a3c0082479c11db670"
+    },
+    {
+      "path": "damiano-2013/results.json",
+      "sha256": "514f813475b3ff69df76d61f4b73e5e60d3c558f73195db8659ac9d970aa6f47"
+    },
+    {
+      "path": "damiano-2013/verification.json",
+      "sha256": "09a2e5c9d06f376de135b26787bd53c6ff5406da83e45e0dd9d18a02204cb13b"
+    },
+    {
+      "path": "damiano-2013/verify.py",
+      "sha256": "c03699568f612bd5bac5151bbbdc6e7a94c4d692834ef49bb9bcd4767958a6f4"
+    },
+    {
+      "path": "damiano-2013/verify_displacement.py",
+      "sha256": "942a6d0ae329eb999b58975e8ddf124556b38646777257cfdbbf080da582acec"
+    },
+    {
+      "path": "damiano-2014/README.md",
+      "sha256": "d72bf83a497e0e0c382da6a5f7a2d7c7bcefb0379ee26861759bbb2dc3a69061"
+    },
+    {
+      "path": "damiano-2014/bounds.py",
+      "sha256": "32f9ed8311bb559480f8510d2ee823d2f46887f408b3acfd8428a44de10a428d"
+    },
+    {
+      "path": "damiano-2014/example-results.json",
+      "sha256": "9697a2dcf79fea8500e60af27bc2eda24bf3a042ccbea3bde792954dc51b1f27"
+    },
+    {
+      "path": "damiano-2014/example-verification.json",
+      "sha256": "80d84f9445d2603db3a4caa3473775b4ea242c7faa1fdce1652fc0c70a68aa3f"
+    },
+    {
+      "path": "damiano-2014/example.md",
+      "sha256": "ec80e2d4bc4a0e0bb0328364741022cb71e048e36a119a25cce311260db7534a"
+    },
+    {
+      "path": "damiano-2014/example.py",
+      "sha256": "9c8c3165820a53689eda129eb1bccee3cf1ed175f6157d309e25144d8eb1570f"
+    },
+    {
+      "path": "damiano-2014/extract_legends.py",
+      "sha256": "cff15991fdfed554b8a29d1054f9bb04dcec6a72c6cd0a45630737185ceadec3"
+    },
+    {
+      "path": "damiano-2014/legends.csv",
+      "sha256": "0376e0b63561abe0f1d4919670ab350beb8094eb7294e39acb87c8889bae0baa"
+    },
+    {
+      "path": "damiano-2014/protocol.md",
+      "sha256": "82de1fb1d5f4e89396eb4cb37a2661fa990d23325ab24e3cff89e022fa283613"
+    },
+    {
+      "path": "damiano-2014/results.json",
+      "sha256": "96d22f1d991ef83e1533bc4ae3f3f44f92a64a9de2e915abfc347c0ada595891"
+    },
+    {
+      "path": "damiano-2014/verification.json",
+      "sha256": "34a125efff19161c54183893ac33f1a074ef6c3e6c85b0f7e2c18eac88fd935d"
+    },
+    {
+      "path": "damiano-2014/verify.py",
+      "sha256": "7687d1a4eada98ed50ca2601044ee01ae951ba994bcdd7ab20f8a0a814c52ec7"
+    },
+    {
+      "path": "damiano-2014/verify_example.py",
+      "sha256": "28eaa8116772f5eba2208fb47f078a6840cc042ac9c54e8a82c6d9b49aed6e9a"
+    },
+    {
+      "path": "fetch.py",
+      "sha256": "857cdb5d6dfbc71b9c6ddda7e239e2594cdf33af99fb9f84c98e0b32a6e7e099"
+    },
+    {
+      "path": "fixed_window.py",
+      "sha256": "f1758353c587156b0933aa69ce358f92626175ab7ad7eb629f762729b05a9dcd"
+    },
+    {
+      "path": "lausanne-multisensor/README.md",
+      "sha256": "037c07bcdb9f22b94e5750458ef21ae03a345eb3a8b5ee503af2943acf9b2c87"
+    },
+    {
+      "path": "lausanne-multisensor/agreement.py",
+      "sha256": "d4402ca435da2f7ba8777c5e142a20a143a971586e7e7f7d1e85b02272a87b4d"
+    },
+    {
+      "path": "lausanne-multisensor/protocol.md",
+      "sha256": "5e78fedc096b834d6baea289c8339991ea636f38291b58599a4733899416d8b7"
+    },
+    {
+      "path": "lausanne-multisensor/results.json",
+      "sha256": "8edb1ae7bde8542daf29f81efa8ce1f85d022b61b4421e2358d33ea35825d51a"
+    },
+    {
+      "path": "lausanne-multisensor/source.json",
+      "sha256": "dc4bbb2e51d90d007125e9bece2d1fcac0ce570ec1739a0cbbe578acb20c72ba"
+    },
+    {
+      "path": "lausanne-multisensor/source.py",
+      "sha256": "e7b1d915f819a938169525807092c90dad36149105580aedecf1bb32025832da"
+    },
+    {
+      "path": "lausanne-multisensor/verification.json",
+      "sha256": "854e9365950d19c68bb7f8b37bddc9765a1442a1a5b6f956c61716552e4d685b"
+    },
+    {
+      "path": "lausanne-multisensor/verify_lausanne.py",
+      "sha256": "c0ae80d2e56085025885dd587efe2f498760a1b282f2c20e490fa074f1b810db"
+    },
+    {
+      "path": "lausanne-multisensor/verify_windows.py",
+      "sha256": "820713b710165038b154d64f0fcb059005750e3a36e0f3352e6fa74045ef3ad5"
+    },
+    {
+      "path": "lausanne-multisensor/window-results.json",
+      "sha256": "b2f47228d3648686f6f9f6ee563895ff994305c2c549e8625a8f33de8c2fabb8"
+    },
+    {
+      "path": "lausanne-multisensor/window-verification.json",
+      "sha256": "f4b418ca6656314754e6381dd3b28f77e8f0a1c7baed2f2bc2770f7e0a5a69dc"
+    },
+    {
+      "path": "lausanne-multisensor/windows-protocol.md",
+      "sha256": "f07a9fbdc17fb53f44a87d55fd17732f772129ce6b043005cdbc014226ce6108"
+    },
+    {
+      "path": "lausanne-multisensor/windows.md",
+      "sha256": "0d5fc6135e53fe604c24d351370b5223c94fe46000b20dc9b7bbf28a1dac505c"
+    },
+    {
+      "path": "lausanne-multisensor/windows.py",
+      "sha256": "daceb03b4aace305fa6cb10dfc0cdc8a84a48a28ebd53824e37687d3139dc402"
+    },
+    {
+      "path": "openhumans/README.md",
+      "sha256": "7b0d70dae752011b93df4f877ab7fd02acc87cc1f8da55486eaedff670609d8e"
+    },
+    {
+      "path": "openhumans/audit.py",
+      "sha256": "f555a8e7aa41f8a4faacd422cd9770459009b513f0992e5f2a4a2a80775b6dad"
+    },
+    {
+      "path": "openhumans/protocol.md",
+      "sha256": "274e0b89490320d863b0cf1ccf6192ec9b099c41456b048ff68d4d90481d387a"
+    },
+    {
+      "path": "openhumans/requirements.txt",
+      "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+    },
+    {
+      "path": "openhumans/results.json",
+      "sha256": "08153facb3a3ba337147117befda012a70f969fd713e68e8a65f7993737451b5"
+    },
+    {
+      "path": "openhumans/verify_sql.py",
+      "sha256": "4046d35154ef16b5070242cb5bcc3de1bf91e0824a4b8bcff89a5cf5ef59081c"
+    },
+    {
+      "path": "plot.py",
+      "sha256": "9cc548aaaceaf83cf54cec28f1ca93dd1bfc6c613e8f0f905e6eabed6a010385"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "4cf1cdecd74f97d0c7a0fcbde7e88e0550b9e6ed42f68cd97017440c73a729e3"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "7f23be70c09a55aa5d8fae7a4ae2a74cd6d50e19e23ace52f2a6437ac078ce5a"
+    },
+    {
+      "path": "results/results.json",
+      "sha256": "36fb06ae6be3f68995b5794bb30f59f0f065c0db54c825e44f1d7563cd1e16a7"
+    },
+    {
+      "path": "results/sensitivity.json",
+      "sha256": "55949abfe0e5363c605d437c67bb1a1d6765e37b75b692c2854c7a6c78338c6c"
+    },
+    {
+      "path": "sensitivity.py",
+      "sha256": "85283764329f533d7ab127f67748193759cd584679908f8aba8e61e5ac13f7e9"
+    },
+    {
+      "path": "tucker-bilateral/README.md",
+      "sha256": "c59404215ac5adedcbc5334fad69be9062b848af15f56529db33bee89b6f1ac3"
+    },
+    {
+      "path": "tucker-bilateral/analyze.py",
+      "sha256": "4653a49ad136e05f382a34b8520ac1089d5597dd253b5e40ce9ad7dc8678a9b9"
+    },
+    {
+      "path": "tucker-bilateral/decode.py",
+      "sha256": "30a012e3aeb70e05ffec554d632c94548f50855340977a5b2335a2ba650949c3"
+    },
+    {
+      "path": "tucker-bilateral/fetch.py",
+      "sha256": "8a6f215242fe2540c16e105b9fe865280412f05c4e3545da0b6bb7da437a5bce"
+    },
+    {
+      "path": "tucker-bilateral/mobility.json",
+      "sha256": "8952ee68ca6e59882210e448e78ba1b4a497562232f4575e387c28cb78131cd0"
+    },
+    {
+      "path": "tucker-bilateral/mobility.py",
+      "sha256": "9b86f65b2bf1c4b2646c1387fd5f8569b3f5e6e9f1e7cf96b9b61a34da48d202"
+    },
+    {
+      "path": "tucker-bilateral/protocol.md",
+      "sha256": "c4b0bd65547a91af0f62c6c598eb339053b345ae8b8433c4c06b2de0c2a2d7cf"
+    },
+    {
+      "path": "tucker-bilateral/recheck.py",
+      "sha256": "b583c49e654d216af770a8217ecc5e4471ff8bee7bf1c90ce1f963728921aad4"
+    },
+    {
+      "path": "tucker-bilateral/requirements.txt",
+      "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+    },
+    {
+      "path": "tucker-bilateral/results.json",
+      "sha256": "cf70a2f1ab2b214ee1a482cef820b6db74de5de1e884531246ba0ad64c190de6"
+    },
+    {
+      "path": "tucker-bilateral/source.json",
+      "sha256": "89346cdacbc9e30172a9bd900cee3239aecc77a51b7981034c91567d218c76c7"
+    },
+    {
+      "path": "tucker-bilateral/verification.json",
+      "sha256": "5247655160dd8d6cada35e673866fcc3591a0fef1209e72c638b4418750dc923"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "adb76ab55b20290010e1810ee537801fcdd1da7f1914b2c399ce6f9252937b95"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Participants with a first day and three or more later days",
+      "value": 44,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Distinct later paired minutes",
+      "value": 561158,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Synchronous mean absolute difference in mg/dL",
+      "value": 34.27637455426705,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Sharp within-day reassignment floor in mg/dL",
+      "value": 32.8903748230348,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Ratio of retiming floor to synchronous gap",
+      "value": 0.9595639927134677,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Held-day change after a day-one offset in mg/dL",
+      "value": -14.853617819812609,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Independent human donor with two manufacturer-labelled streams within two minutes",
+      "value": 1,
+      "output_file": "openhumans/results.json"
+    },
+    {
+      "metric": "Distinct time-matched pairs in the independent public-record check",
+      "value": 19,
+      "output_file": "openhumans/results.json"
+    },
+    {
+      "metric": "Fraction of original discrepancy retained under reassignment in the one-donor two-minute window",
+      "value": 1,
+      "output_file": "openhumans/results.json"
+    },
+    {
+      "metric": "Two-minute within-run pair observations, bench group 1 repeat",
+      "value": 633,
+      "output_file": "bench-7297/results.json"
+    },
+    {
+      "metric": "Common two-minute four-sensor quartets, bench group 1 repeat",
+      "value": 84,
+      "output_file": "bench-7297/results.json"
+    },
+    {
+      "metric": "Proportion of pooled pairwise cost remaining in the first bench group on its repeat day, rounded to six decimals",
+      "value": 0.995908,
+      "output_file": "bench-7297/results.json"
+    },
+    {
+      "metric": "Independent arm–wrist first-round paired test readings",
+      "value": 2871,
+      "output_file": "adaptive-74531/results.json"
+    },
+    {
+      "metric": "First-round personalized fraction remaining under time-series labels",
+      "value": 0.684627489,
+      "output_file": "adaptive-74531/results.json"
+    },
+    {
+      "metric": "First-round personalized fraction remaining under scatter and error labels",
+      "value": 0.556335856,
+      "output_file": "adaptive-74531/results.json"
+    },
+    {
+      "metric": "Repeat-round personalized fraction remaining",
+      "value": 0.654170375,
+      "output_file": "adaptive-74531/results.json"
+    },
+    {
+      "metric": "Figure-timed commercial wearable readings in the Boston cohort",
+      "value": 19010,
+      "output_file": "damiano-2013/verification.json"
+    },
+    {
+      "metric": "Two-minute complete-visit pair observations in the Boston cohort",
+      "value": 11371,
+      "output_file": "damiano-2013/results.json"
+    },
+    {
+      "metric": "Equal-complete-visit two-minute fraction remaining in the Boston cohort",
+      "value": 0.67153778,
+      "output_file": "damiano-2013/results.json"
+    },
+    {
+      "metric": "All-twelve-visit 150-second fraction remaining in the Boston cohort",
+      "value": 0.67634314,
+      "output_file": "damiano-2013/results.json"
+    },
+    {
+      "metric": "Boston 15-minute reassignment fraction of original cost on two-minute support",
+      "value": 0.99640237,
+      "output_file": "damiano-2013/displacement-results.json"
+    },
+    {
+      "metric": "Median smallest time horizon in minutes attaining unrestricted minimum in 27 visit-pairs",
+      "value": 1191.151079,
+      "output_file": "damiano-2013/displacement-results.json"
+    },
+    {
+      "metric": "Minnesota matched primary pairs",
+      "value": 54176,
+      "output_file": "tucker-bilateral/results.json"
+    },
+    {
+      "metric": "Minnesota fraction remaining under unrestricted same-day reassignment",
+      "value": 0.89312699,
+      "output_file": "tucker-bilateral/results.json"
+    },
+    {
+      "metric": "Minnesota fraction remaining with at most 15 minutes separation",
+      "value": 0.99994455,
+      "output_file": "tucker-bilateral/results.json"
+    },
+    {
+      "metric": "Minnesota days with an alternative assignment at 15 minutes",
+      "value": 112,
+      "output_file": "tucker-bilateral/mobility.json"
+    },
+    {
+      "metric": "CHARM ring and CGM common-clock pairs",
+      "value": 234,
+      "output_file": "charm-ring/results.json"
+    },
+    {
+      "metric": "CHARM equal-participant 15-minute fraction remaining",
+      "value": 0.992081847,
+      "output_file": "charm-ring/results.json"
+    },
+    {
+      "metric": "CHARM equal-participant unrestricted fraction remaining",
+      "value": 0.565993263,
+      "output_file": "charm-ring/results.json"
+    },
+    {
+      "metric": "CHARM unrestricted fraction omitting Fig 5 R16",
+      "value": 0.556835493,
+      "output_file": "charm-ring/results.json"
+    },
+    {
+      "metric": "Boston 2014 maximum-cardinality lower bound with two visually unconfirmed panels contributing zero, mg/dL",
+      "value": 8.09326496,
+      "output_file": "damiano-2014/results.json"
+    },
+    {
+      "metric": "Boston 2014 maximum-cardinality lower bound using all 24 printed legends, mg/dL",
+      "value": 9.03586845,
+      "output_file": "damiano-2014/results.json"
+    },
+    {
+      "metric": "Source-selected 2014 Boston example, two-minute initial support, unrestricted fraction remaining",
+      "value": 0.627925784,
+      "output_file": "damiano-2014/example-results.json"
+    }
+  ]
+}
