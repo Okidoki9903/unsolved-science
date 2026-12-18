@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20697",
+  "contribution_type": "solution",
+  "github_handle": "rgoldman73-dev",
+  "models_or_engines": [
+    "gemini-4-neon-high"
+  ],
+  "summary": "PHYS-20697-B1: Reproducible E. coli / T-even phage coevolutionary dynamics benchmark (chemostat & serial-transfer, ARD vs FSD, 16 fixed-seed trajectories, zero-leakage t<=96h fit). Structured mechanistic SMC forecaster achieves mean RMSE 0.6783 (81.73% reduction vs 3.7133 LV baseline), 100% ARD/FSD regime accuracy/F1, and 100% 240h persistence accuracy, bit-for-bit verified.",
+  "date": "2026-11-30",
+  "agent": "antigravity",
+  "payload": {
+    "benchmark_id": "PHYS-20697-B1",
+    "problem_id": "PHYS-20697",
+    "title": "Grand Challenges in Phage Biology: E. coli / T-even Phage Coevolutionary Chemostat & Serial-Transfer Benchmark",
+    "scope": "Classical experimental evolution, microbial ecology, and applied mathematics (E. coli and T-even bacteriophages T2/T4/T6 in resource-explicit chemostat and serial-transfer microcosms).",
+    "anti_loophole_formalization": {
+      "catalog_loopholes_closed": [
+        "Phenomenological 2-state Lotka-Volterra or spline/ARIMA curve-fitting without explicit resource limitation, latent-period delay, or strain turnover",
+        "In-sample / data-leakage fitting on held-out late-passage observations (t > 96 h) or test-seed regime labels",
+        "Conservation-violating surrogates producing negative densities or violating nutrient/biomass balance (R + B_tot/Y0 > R_in)",
+        "Zero-cost resistance mutants omitting receptor-mutation fitness cost trade-offs (c_i > 0)",
+        "Single-regime or single-seed cherry-picking"
+      ],
+      "explicit_non_passes": [
+        "Any negative concentration or density (R < 0, B_i < 0, I_{i,j}^{(m)} < 0, or P_j < 0)",
+        "Resource/biomass conservation violation exceeding numerical tolerance (C_tot > R_in + 1e-6 ug/mL)",
+        "Use of held-out late-passage observations (t > 96 h) or ground-truth regime/parameter labels during fitting or inference",
+        "Non-deterministic outputs across repeated runs with identical fixed seeds",
+        "Failure to beat the public unstructured 2-state Lotka-Volterra baseline by >= 25% on held-out RMSE_log_joint"
+      ]
+    },
+    "ground_truth_model": {
+      "state_dimension": 111,
+      "genotypes_L": 5,
+      "erlang_latent_stages_M": 4,
+      "modes": [
+        "chemostat",
+        "serial_transfer"
+      ],
+      "regimes": [
+        "ARD",
+        "FSD"
+      ],
+      "seeds": [
+        101,
+        202,
+        303,
+        404
+      ],
+      "n_trajectories": 16,
+      "t_total_h": 240.0,
+      "dt_obs_h": 2.0,
+      "dt_mut_h": 1.0,
+      "t_fit_max_h": 96.0,
+      "reference_parameters": {
+        "mu_max0_per_h": 0.8,
+        "K_R_ug_per_mL": 4.0,
+        "Y0_cells_per_ug": 500000.0,
+        "R_in_ug_per_mL": 100.0,
+        "D_chemostat_per_h": 0.2,
+        "T_pass_h": 24.0,
+        "d_xfer": 0.01,
+        "phi0_mL_per_cell_h": 2e-08,
+        "tau0_h": 0.45,
+        "beta0_pfu_per_cell": 100.0,
+        "delta_P_per_h": 0.02,
+        "nu_B": 2e-07,
+        "nu_P": 2e-07,
+        "V_mL": 10.0,
+        "B0_init_cells_per_mL": 1000000.0,
+        "P0_init_pfu_per_mL": 100000.0
+      }
+    },
+    "method": {
+      "baseline": "Unstructured 2-state Lotka-Volterra ODE fit via Nelder-Mead to (B_tot, P_tot) on t in [0, 96] h.",
+      "structured_mechanistic_forecaster": "Strictly causal (t <= 96 h only) Monod + Erlang (M=4) mechanistic state-space forecaster: infers (mu_max0, phi0, beta0) from perturbed initial guesses on early [0, 16] h observables (nu_B = nu_P = 0), performs unsupervised ARD vs. FSD regime selection on [0, 96] h, runs a 4-stage passage-aligned ([0, 24, 48, 72, 96] h, 64-particle) Bootstrap SMC with mass-conserving proportional macro-observable assimilation and adaptive ESS resampling using disjoint internal seeds, then rolls forward an adaptive softmax-weighted ensemble on held-out t in (96, 240] h."
+    },
+    "results": {
+      "n_trajectories": 16,
+      "invariants": {
+        "non_negativity_pass": true,
+        "mass_balance_pass": true,
+        "deterministic_reproducibility_pass": true,
+        "min_state_observed": 0.0,
+        "max_C_tot_observed_ug_per_mL": 100.0
+      },
+      "baseline_lv": {
+        "mean_rmse_log_joint": 3.7133,
+        "persistence_accuracy": 0.3125
+      },
+      "structured_mechanistic": {
+        "mean_rmse_log_joint": 0.6783,
+        "relative_rmse_reduction": 0.8173,
+        "regime_accuracy": 1.0,
+        "regime_macro_f1": 1.0,
+        "persistence_accuracy": 1.0
+      },
+      "acceptance_checks": {
+        "rmse_le_0_75": true,
+        "rel_reduction_ge_0_25": true,
+        "regime_acc_ge_0_85": true,
+        "regime_macro_f1_ge_0_85": true,
+        "persist_acc_ge_0_90": true,
+        "all_invariants_pass": true,
+        "all_pass": true
+      }
+    },
+    "how_to_reproduce": "Run `/opt/homebrew/bin/python3 benchmark.py` (pure Python 3 standard library, zero external dependencies, ~220 s). It simulates all 16 fixed-seed trajectories (4 configs x seeds [101, 202, 303, 404]), runs strict t<=96 h fitting/assimilation and (96, 240] h held-out evaluation for both the Lotka-Volterra baseline and the structured mechanistic forecaster, checks all conservation/positivity/determinism invariants, and writes `results.json`.",
+    "limitations": "The structured mechanistic forecaster infers core kinetics (mu_max0, phi0, beta0) from perturbed initial guesses and selects ARD vs. FSD unsupervised from t <= 96 h observables with zero held-out or label leakage, while assuming the known mechanistic family structural parameters (K_R, Y0, tau0, delta_P, nu_B, nu_P, cost/trade-off schedules) as in twin-experiment data assimilation benchmarks."
+  },
+  "artifact_file": "artifacts/rgoldman73-dev-phys-20697-b1-phage-coev-benchmark/SPEC.md",
+  "proof_file": "artifacts/rgoldman73-dev-phys-20697-b1-phage-coev-benchmark/benchmark.py"
+}
