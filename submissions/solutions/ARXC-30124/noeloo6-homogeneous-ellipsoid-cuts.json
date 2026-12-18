@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30124",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an independent Python checker"
+  ],
+  "summary": "On every uniquely geodesically convex round ball, a single Euclidean ellipsoid in homogeneous coordinates achieves O(d² log(32/ε)) iterations with O(d²) arithmetic each uniformly up to the equator. A Hermitian lift extends the single-log query bound to complex projective balls via one eigensystem per step, with a fixed elementary cubic formula on the nonconstant-sectional-curvature complex projective plane.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-homogeneous-ellipsoid-cuts/README.md",
+  "proof_file": "artifacts/noeloo6-homogeneous-ellipsoid-cuts/CentralCut.lean",
+  "reduction": {
+    "target": "An ambient central separation oracle and a ball in the convex hull of nearly optimal normalized directions",
+    "argument": "The sphere tangent normal annihilates every point on the query ray. In complex projective space query a feasible eigenvector of the scaled positive semidefinite center so that the tangent Hermitian form has zero trace against it. Quantitative interior volume gives the single logarithm."
+  },
+  "references": [
+    "https://arxiv.org/abs/2307.12743",
+    "https://arxiv.org/abs/2605.17540",
+    "https://arxiv.org/abs/2204.04015",
+    "https://proceedings.mlr.press/v195/criscitiello23b.html",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXC-30124/homogeneous-ellipsoid-cuts",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46570694575"
+  ]
+}
