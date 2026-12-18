@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "STAT-10005",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3 (stdlib)"
+  ],
+  "date": "2026-11-30",
+  "summary": "Specialize sharp binomial-moment union bounds to k-wise independent continuous null p-values. Under n times cutoff at most one, both endpoints are attained, and the independence-calibrated common cutoff undercontrols FWER whenever k is less than n. For 20 pairwise independent nulls at cutoff 0.05 the exact range is [0.525,0.9525].",
+  "artifact_file": "artifacts/siddsg7-k-wise-fwer/proof.md",
+  "references": [
+    "https://www.cambridge.org/core/journals/journal-of-applied-probability/article/abs/most-stringent-bounds-on-the-probability-of-the-union-and-intersection-of-m-events-for-systems-partially-specified-by-s-1-s-2-sk-2-k-m/FC1D79CF03535C4CF0769BEFA825D808",
+    "https://doi.org/10.1137/21M1408294",
+    "https://doi.org/10.1080/01621459.1967.10482935"
+  ],
+  "reduction": {
+    "target": "Exact family-wise error for a common threshold under k-wise independence of null p-values",
+    "argument": "Threshold indicators have prescribed binomial moments. Two dual polynomials bound the union, and moment inversion produces nonnegative count laws attaining the bounds when nt is at most one. Uniform subset sampling and conditional interval jitter turn the attaining laws into k-wise independent continuous uniform p-values. The resulting upper polynomial gives the largest strongly controlling common cutoff for a fixed error budget in this range."
+  }
+}
