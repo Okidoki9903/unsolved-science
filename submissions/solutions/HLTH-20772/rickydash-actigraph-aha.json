@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20772",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex"
+  ],
+  "summary": "In 50 participants with unilateral cerebral palsy, wrist asymmetry reduced held-out same-session AHA score error from 9.57 to 7.00 units beyond age and MACS. The 95% participant bootstrap interval for the RMSE reduction was 0.94 to 4.59.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/rickydash-actigraph-aha/repro.json",
+  "reduction": {
+    "target": "HLTH-20772 measurement of the observed motor-function endpoint over an age-and-manual-ability baseline",
+    "argument": "Separate measurement of a functional endpoint from the longitudinal and treatment-specific part of the parent target. Test the endpoint measurement using wrist and scored-video observations in the same held-out people. Future recovery validation requires measured intervention, tract and follow-up data."
+  },
+  "novelty": {
+    "class": "special_case",
+    "searched": [
+      "Beani study and Zenodo record 4061996",
+      "2025 AHA and accelerometry validation studies",
+      "Upstream PRs, claims, verified results and Graveyard",
+      "Repository offline and online prior-art checks"
+    ],
+    "claim_delta": "The 2019 paper modeled movement by group and severity. We estimate how much that same-session measure reduces held-out AHA error beyond age and MACS among affected participants alone."
+  },
+  "impact": {
+    "what": "Adding wrist movement asymmetry to age and manual-ability level lowered error in a video-rated hand-function score from 9.57 to 7.00 units in 50 held-out predictions.",
+    "why_it_matters": "The gain quantifies how much these wrist sensors add to a routine clinical baseline during the very same assessment.",
+    "honest_size": "ant",
+    "honest_size_reason": "One same-session functional measurement endpoint in 50 affected participants and one archive.",
+    "if_scaled": "External samples and pre- and post-treatment measurements could test whether this same measurement helps track change.",
+    "limits": "Internal validation in a cohort aged 3 to 25 with MACS levels I to III. No therapy, lesion, CST or follow-up endpoint is in this file. Both measures share the same activity."
+  },
+  "references": [
+    "https://doi.org/10.5281/zenodo.4061996",
+    "https://doi.org/10.1186/s12984-019-0499-7",
+    "https://doi.org/10.1186/s12984-025-01601-3",
+    "https://doi.org/10.1007/s10994-025-06950-7",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2482"
+  ]
+}

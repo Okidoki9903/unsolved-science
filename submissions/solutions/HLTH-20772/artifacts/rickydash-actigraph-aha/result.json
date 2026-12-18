@@ -1,0 +1,159 @@
+{
+  "source_sha256": "0813b9efe6e85e0ea7a15782077745579451ea91b51b8236085665cd93f232b9",
+  "n_affected": 50,
+  "n_typical_excluded": 50,
+  "age_range_years": [
+    3.0,
+    25.0
+  ],
+  "aha_range_affected": [
+    16.0,
+    89.0
+  ],
+  "distinct_aha_in_typical": [
+    100
+  ],
+  "cohort_pearson": {
+    "affected": -0.8420032648455669,
+    "including_typical": -0.9365519729861392
+  },
+  "heldout": {
+    "n": 50,
+    "clinical": {
+      "rmse": 9.565520244609651,
+      "mae": 7.502766853453469,
+      "median_absolute": 5.9530097409689375,
+      "within_5": 22,
+      "within_10": 35,
+      "signed_observed_minus_predicted": 0.022985412047829924
+    },
+    "clinical_plus_asymmetry": {
+      "rmse": 7.0014734368457,
+      "mae": 5.8754168950797165,
+      "median_absolute": 5.5158747097639065,
+      "within_5": 22,
+      "within_10": 42,
+      "signed_observed_minus_predicted": 0.013030679991503149
+    },
+    "rmse_gain": 2.564046807763951,
+    "relative_rmse_gain_pct": 26.805095198129337,
+    "mae_gain": 1.6273499583737525,
+    "people_lower_absolute_error": 30
+  },
+  "by_macs_full_training": {
+    "1": {
+      "n": 16,
+      "clinical": {
+        "rmse": 8.232298343038138,
+        "mae": 6.393248546823834,
+        "median_absolute": 6.109889468823766,
+        "within_5": 8,
+        "within_10": 12,
+        "signed_observed_minus_predicted": 0.08273934186564702
+      },
+      "clinical_plus_asymmetry": {
+        "rmse": 6.377208169145611,
+        "mae": 4.9750733335082815,
+        "median_absolute": 2.9754945569993367,
+        "within_5": 9,
+        "within_10": 13,
+        "signed_observed_minus_predicted": 0.09841054466867849
+      },
+      "rmse_gain": 1.8550901738925276,
+      "relative_rmse_gain_pct": 22.534292327504556,
+      "mae_gain": 1.4181752133155525,
+      "people_lower_absolute_error": 10
+    },
+    "2": {
+      "n": 23,
+      "clinical": {
+        "rmse": 9.761270833844971,
+        "mae": 7.4115602100205304,
+        "median_absolute": 5.767259738317364,
+        "within_5": 10,
+        "within_10": 16,
+        "signed_observed_minus_predicted": -0.027192134564913626
+      },
+      "clinical_plus_asymmetry": {
+        "rmse": 6.254970714024399,
+        "mae": 5.287999398474531,
+        "median_absolute": 5.210043208813822,
+        "within_5": 11,
+        "within_10": 21,
+        "signed_observed_minus_predicted": -0.0020442200994735863
+      },
+      "rmse_gain": 3.5063001198205725,
+      "relative_rmse_gain_pct": 35.920528991607114,
+      "mae_gain": 2.1235608115459996,
+      "people_lower_absolute_error": 14
+    },
+    "3": {
+      "n": 11,
+      "clinical": {
+        "rmse": 10.8675150235284,
+        "mae": 9.307316463001806,
+        "median_absolute": 6.567089963074025,
+        "within_5": 4,
+        "within_10": 7,
+        "signed_observed_minus_predicted": 0.04098729341219612
+      },
+      "clinical_plus_asymmetry": {
+        "rmse": 9.047670826616852,
+        "mae": 8.413244113903556,
+        "median_absolute": 8.627117071813998,
+        "within_5": 2,
+        "within_10": 8,
+        "signed_observed_minus_predicted": -0.0796379684396184
+      },
+      "rmse_gain": 1.8198441969115482,
+      "relative_rmse_gain_pct": 16.74572515401679,
+      "mae_gain": 0.8940723490982503,
+      "people_lower_absolute_error": 6
+    }
+  },
+  "under_18_within_subset": {
+    "n": 47,
+    "clinical": {
+      "rmse": 9.833463692130998,
+      "mae": 7.713605017244649,
+      "median_absolute": 5.555572036386714,
+      "within_5": 19,
+      "within_10": 33,
+      "signed_observed_minus_predicted": 0.04025396547364171
+    },
+    "clinical_plus_asymmetry": {
+      "rmse": 7.063898682680703,
+      "mae": 5.901982779404634,
+      "median_absolute": 5.5783914096500595,
+      "within_5": 22,
+      "within_10": 39,
+      "signed_observed_minus_predicted": 0.013006464754519562
+    },
+    "rmse_gain": 2.769565009450295,
+    "relative_rmse_gain_pct": 28.16469451823548,
+    "mae_gain": 1.811622237840015,
+    "people_lower_absolute_error": 29
+  },
+  "omit_one_full_rerun_rmse_gain_range": [
+    2.2911082638807816,
+    2.757686150221952
+  ],
+  "bootstrap": {
+    "draws": 4999,
+    "seed": 20772,
+    "stratified_refit_95pct": {
+      "rmse_gain": [
+        0.9412949094327562,
+        4.589499921310063
+      ],
+      "relative_rmse_gain_pct": [
+        11.475907850629284,
+        39.380086323965365
+      ],
+      "mae_gain": [
+        0.012284539534853272,
+        3.773469720993102
+      ]
+    }
+  }
+}

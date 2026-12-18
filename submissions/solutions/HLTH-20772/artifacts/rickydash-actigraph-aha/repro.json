@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20772",
+  "title": "Held-out concurrent validation of a bilateral wrist measure against scored AHA in unilateral cerebral palsy",
+  "entrypoint": {
+    "script": "audit.py",
+    "command": "python audit.py /tmp/beani-actigraph.xlsx --fetch --out /tmp/aha-result.json",
+    "expected_runtime_minutes": 1
+  },
+  "environment": {
+    "python": "3.12.14",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 20772,
+  "deterministic_notes": "One participant per held-out fold, 4,999 fixed-seed stratified bootstrap refits. Outputs contain aggregates only.",
+  "datasets": [
+    {
+      "name": "Beani Actigraph assessment in unilateral cerebral palsy, workbook",
+      "url": "https://doi.org/10.5281/zenodo.4061996",
+      "sha256": "0813b9efe6e85e0ea7a15782077745579451ea91b51b8236085665cd93f232b9",
+      "license": "CC BY 4.0",
+      "version": "Zenodo record 4061996 (2020-10-01)"
+    }
+  ],
+  "files": [
+    {
+      "path": "audit.py",
+      "sha256": "f0a42970dfeed6f87de4cee0c91583d9c915634c3fc7f978b96d5df17b09bec0"
+    },
+    {
+      "path": "crosscheck.py",
+      "sha256": "dac40c5d3a85d3bedbd196e8aa749b568eec19554f1b0fe2eb8af6fd4e49092b"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "489083188ef46e599f9d46dfd32e95c156fa8c19d3d7bafd64d105847333fad2"
+    },
+    {
+      "path": "REPORT.md",
+      "sha256": "9ab50915235dd61e3d488d6cbad40ee3085abffcd8cd3452ba030dd27480893c"
+    },
+    {
+      "path": "result.json",
+      "sha256": "c4ff09ac7190ba601ac5c2982bec5dc40027c006eb1976017c67fa8c672b38e5"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Participants with UCP",
+      "value": 50,
+      "tolerance": 0,
+      "output_file": "result.json"
+    },
+    {
+      "metric": "Clinical baseline held-out RMSE in AHA units",
+      "value": 9.56552,
+      "tolerance": 0.0001,
+      "output_file": "result.json"
+    },
+    {
+      "metric": "Augmented held-out RMSE in AHA units",
+      "value": 7.00147,
+      "tolerance": 0.0001,
+      "output_file": "result.json"
+    },
+    {
+      "metric": "Paired reduction in RMSE in AHA units",
+      "value": 2.56405,
+      "tolerance": 0.0001,
+      "output_file": "result.json"
+    },
+    {
+      "metric": "Lower endpoint of 95% stratified refit interval",
+      "value": 0.94129,
+      "tolerance": 0.0001,
+      "output_file": "result.json"
+    }
+  ]
+}
