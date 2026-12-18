@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10084",
+  "title": "Chronological prediction and resolution limits in pigeon flock turn timing",
+  "entrypoint": {
+    "script": "flights.py",
+    "command": "curl -fL https://zenodo.org/api/records/4943714/files/Data.zip/content -o Watts2016.zip && python flights.py Watts2016.zip rerun && python score.py rerun && python diagnostics.py Watts2016.zip rerun && python check.py Watts2016.zip rerun && python figure.py rerun",
+    "expected_runtime_minutes": 3
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 10084,
+  "deterministic_notes": "Stable chronological separation, distance and sample masks. Exact rational enumeration checks the fixed-seed identity permutation and the attainable score range.",
+  "datasets": [
+    {
+      "name": "Watts et al. (2016) pigeon GPS files, Dryad 508j2, Zenodo 4943714",
+      "url": "https://zenodo.org/api/records/4943714/files/Data.zip/content",
+      "sha256": "7380feccd8c2e4e1675679411d1ee8075cd29ccbd2dada98e317ca88053ffbfa",
+      "license": "CC0-1.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "7df38591c612baabb1b65622fbca293330c7fcaadf1ef1a9af92affdb8b5b061"
+    },
+    {
+      "path": "check.py",
+      "sha256": "305eaffd4b37b1a16ef78ab563abd997b9c5d9b0e46988c09f9a11d5cae79ac9"
+    },
+    {
+      "path": "diagnostics.py",
+      "sha256": "317859ce615a5ce6deae89e75d457f21d228c50dfe6966921ebb478eb47b97ee"
+    },
+    {
+      "path": "figure.py",
+      "sha256": "c7fad86f560ba7a217b29ac40a9ccf38d06d10c84db4a58b875a5ff8ab744d39"
+    },
+    {
+      "path": "flights.py",
+      "sha256": "b77b2275037c088e3412ece03a52f266a6eef8cc384af240a0fe141094c21a47"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "59044e4c276b6e7f3d51028f93595bdab4e25f47530a0d95263eeff80bc51541"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "0f5d07dee2ce0fc23cdce64a01bb8a309fc53581a9f0a034dd97a1a8492ec4f2"
+    },
+    {
+      "path": "results/diagnostic-pairs.csv",
+      "sha256": "f72aa6a1b232dcb1ba9088167e861dcfe7df71b8509c9a04cf03774bbbcc2bff"
+    },
+    {
+      "path": "results/diagnostics.json",
+      "sha256": "7f037c5fe81d2ef2692aa95f209674ee1109efdd1e24fa6f351f28638a5c5f61"
+    },
+    {
+      "path": "results/flight-forecasts.png",
+      "sha256": "3bbf35dba68ee07e832b8551cd9276a62fa0c9b2bb730383e0140f3af31fce60"
+    },
+    {
+      "path": "results/held-out-pairs.csv",
+      "sha256": "a5e4cb7549d909774c11967ae6a930152996c17638860734a3e9eb227057fa42"
+    },
+    {
+      "path": "results/pair-measures.csv",
+      "sha256": "8174f41e470ffffd2997e8076df8cbae214b7479b868037433fad0b43acc9cd4"
+    },
+    {
+      "path": "results/results.json",
+      "sha256": "82854df101994b10c692e69702e888efc6458f95fd7d19602396f8fbf9b6680a"
+    },
+    {
+      "path": "results/source-audit.json",
+      "sha256": "f439a5d10bd1243f43645f3771fb670a256b797bf6fad55386c6f428ec890efd"
+    },
+    {
+      "path": "results/track-audit.csv",
+      "sha256": "9c80886b38344e38ce4b51ac7b9fa39f577cc784e1468417cfa165e2e8d53b63"
+    },
+    {
+      "path": "results/verification.json",
+      "sha256": "b813354a751a56c3c3c4607f099f5c84f389233da172adfee4f4a2f3c3d4c49b"
+    },
+    {
+      "path": "score.py",
+      "sha256": "42aca2da44267277d1b1ef4a37e106779c4e5b4b15482ecfd2c08b037da19754"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "held-out pigeon pair observations with prior ranks",
+      "value": 105,
+      "tolerance": 1e-09,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "zero or tied turn delays",
+      "value": 76,
+      "tolerance": 1e-09,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "earlier position score for later turn-order prediction",
+      "value": 0.5125,
+      "tolerance": 1e-09,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "maximum score over all possible flock orderings",
+      "value": 0.6270833333333333,
+      "tolerance": 1e-09,
+      "output_file": "results/verification.json"
+    },
+    {
+      "metric": "exact upper-tail identity permutation probability",
+      "value": 0.3669496889467593,
+      "tolerance": 1e-09,
+      "output_file": "results/verification.json"
+    }
+  ]
+}
