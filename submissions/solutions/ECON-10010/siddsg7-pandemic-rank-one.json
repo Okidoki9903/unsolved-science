@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ECON-10010",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["openai-codex", "python-fractions", "pandas"],
+  "date": "2026-12-01",
+  "summary": "Tracks exactly how the observed 2020 growth direction changes pairwise correlation orderings. In the 16-country JST panel since 2008, adding 2020 cuts the mean gap from 0.377 to 0.020 and reverses 52 of 120 pairs.",
+  "artifact_file": "artifacts/siddsg7-pandemic-rank-one/results.json",
+  "proof_file": "artifacts/siddsg7-pandemic-rank-one/README.md",
+  "reduction": {
+    "target": "A cubic crossing test under a rank-one update to country-pair scatter",
+    "argument": "Appending a scaled historical shock changes centered scatter by a rank-one matrix linear in the square of shock amplitude. Ordering two correlations on the resulting path reduces to a signed polynomial comparison of degree at most three because its fourth-degree terms cancel. Exact rational root brackets locate every interior switch for each of 120 pairs across four baseline dates. Independent correlations on unrounded growth validate crossing signs and comparisons at fixed weights."
+  },
+  "references": [
+    "https://doi.org/10.1086/261838",
+    "https://www.macrohistory.net/database/",
+    "https://www.macrohistory.net/app/download/9834516169/JST_documentationR6.pdf?t=1676279836"
+  ]
+}
