@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10013",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy",
+    "SciPy"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "In all eight archived budding yeast Golgi tracks, late-resident Sec7 peaked after early-resident Vrg4, with a median delay of 70 seconds. A more demanding criterion for a complete switch was sensitive to smoothing (three versus seven of eight). Reconstructed image traces and a separate published cargo-fluorescence endpoint constrain how these observations bear on cisternal maturation.",
+  "reduction": {
+    "target": "Separate the time order of resident-marker replacement from the stronger claims of bounded marker switching, vesicle lineage and persistence of individual secretory cargo molecules.",
+    "argument": "Analyze 601 measurements from eight selected structures under three thresholds and two smoothing conditions. For two structures, reconstruct the three marker traces from archived movie pixels and compare local marker loss with the surrounding field. Separately recover a synchronized Axl2 cargo endpoint and published four-cell event counts. Unknown independence of source structures and the distinction between fluorescence and molecule identity limit the transport mechanisms identifiable from these data."
+  },
+  "proof_file": "artifacts/rickydash-resident-trajectories/repro.json",
+  "references": [
+    "https://doi.org/10.1038/s44318-026-00951-5",
+    "https://doi.org/10.6019/S-BIAD4138",
+    "https://doi.org/10.1083/jcb.201807194",
+    "https://doi.org/10.1038/nature04717",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2611"
+  ]
+}
