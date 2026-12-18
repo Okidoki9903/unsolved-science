@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22021",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Darvas–Rubinstein prove that smoothness of K-energy minimizers on the d1-completion implies their automorphism-quotiented properness conjecture.",
+  "spec_issue": {
+    "loophole": "The catalog gives no statement and treats the whole paper as open. The source separates proved results (Theorem 2.10; the Kähler–Einstein and soliton versions) from conjectures it poses (Conjectures 2.8 and 2.9).",
+    "proposed_fix": "Reproduce Theorem 2.10: let (M,J,ω) be compact Kähler, G = Aut(M,J)_0, E the K-energy extended as its greatest d1-lower semicontinuous extension to the d1-completion E1 of H. Assuming every minimizer of E over E1 is smooth (Conjecture 2.9), prove the equivalence of (i) a constant scalar curvature metric exists in H, (ii) E is G-invariant and d_{1,G}-proper on H/G, and (iii) E is G-invariant and J_G-proper on H/G. Success is the full three-way equivalence, with the regularity hypothesis used explicitly and not claimed as proved. The target is the quotient formulation, so a submission is out of scope if it derives an unquotiented properness statement for a manifold with aut(M,J) ≠ 0. The abstract reports counterexamples to Tian's original conjecture when continuous automorphisms are present. Conjecture 2.8 replaces that conjecture by requiring E to be G-invariant, with properness of its descent to H/G measured by d_{1,G} or J_G. Theorem 2.10 concerns only this quotient version. In the excerpts, the form without a quotient appears as Conjecture 1.2(i), stated under the hypothesis aut(M,J) = 0. A proof that drops the passage to H/G when automorphisms exist therefore does not reproduce Theorem 2.10."
+  },
+  "artifact_file": "artifacts/davegoldblatt-k-energy-minimizer-regularity-implies-quotient-properness/source_check.py",
+  "references": [
+    "https://doi.org/10.1090/jams/873",
+    "https://arxiv.org/pdf/1506.07129"
+  ]
+}

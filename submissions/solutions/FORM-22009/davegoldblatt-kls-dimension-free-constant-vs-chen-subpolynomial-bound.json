@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22009",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Chen proves a KLS isoperimetric lower bound losing only a d^{o(1)} factor; the conjectured dimension-free constant is not established by the paper.",
+  "spec_issue": {
+    "loophole": "The catalog does not separate what is proved from what is open. Theorem 1 (packet page 3) is a proved bound with a dimension-dependent factor, while Conjecture 1 (packet page 2), which asks for a universal constant, is not established.",
+    "proposed_fix": "Open target, Conjecture 1 (packet page 2): show there is a constant c independent of the dimension d such that every log-concave density p on R^d has isoperimetric coefficient ψ(p) ≥ c / sqrt(ρ(p)), where ρ(p) is the spectral norm of the covariance matrix of p. Proved benchmark, Theorem 1 (packet page 3): for every integer ℓ ≥ 1, ψ(p) ≥ 1 / ([c·ℓ·(log d + 1)]^{ℓ/2} · d^{16/ℓ} · sqrt(ρ(p))). Success on the open target requires removing all dependence on d, and reproducing Theorem 1 does not count. Theorem 1 with any fixed ℓ, or with ℓ chosen as a function of d, still carries a factor that grows without bound in d. It is therefore insufficient for Conjecture 1, which is uniform in d: one c for all dimensions, not one for each d."
+  },
+  "artifact_file": "artifacts/davegoldblatt-kls-dimension-free-constant-vs-chen-subpolynomial-bound/source_check.py",
+  "references": [
+    "https://doi.org/10.1007/s00039-021-00558-4",
+    "https://arxiv.org/pdf/2011.13661"
+  ]
+}
