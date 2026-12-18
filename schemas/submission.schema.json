@@ -143,6 +143,10 @@
           "required": ["python_version", "requirements", "hardware", "dtype"],
           "properties": {
             "python_version": {"type": "string", "minLength": 3, "maxLength": 40},
+            "torch_version": {"type": "string", "minLength": 1, "maxLength": 100},
+            "transformers_version": {"type": "string", "minLength": 1, "maxLength": 100},
+            "accelerate_version": {"type": "string", "minLength": 1, "maxLength": 100},
+            "cuda_version": {"type": ["string", "null"], "minLength": 1, "maxLength": 40},
             "requirements": {"type": "string", "minLength": 3, "maxLength": 1000},
             "container_image": {"type": "string", "pattern": "^[^\\s@]+@sha256:[0-9a-f]{64}$"},
             "hardware": {"type": "string", "minLength": 2, "maxLength": 200},

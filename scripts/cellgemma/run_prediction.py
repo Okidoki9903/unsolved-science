@@ -138,6 +138,20 @@ def run_local_inference(
     return tokenizer.decode(new_tokens, skip_special_tokens=True).strip()
 
 
+def runtime_versions() -> dict[str, str | None]:
+    """Record the inference stack loaded in this process."""
+    import accelerate
+    import torch
+    import transformers
+
+    return {
+        "torch_version": torch.__version__,
+        "transformers_version": transformers.__version__,
+        "accelerate_version": accelerate.__version__,
+        "cuda_version": torch.version.cuda,
+    }
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--hash-weights", type=pathlib.Path, default=None, help="Print SHA-256 JSON for weights in DIR and exit")
@@ -232,7 +246,8 @@ def main(argv: list[str] | None = None) -> int:
             dtype=args.dtype,
         )
         tokens = pu.parse_stage1_output(raw_stage1)
-    except (FileNotFoundError, RuntimeError, ValueError) as exc:
+        versions = runtime_versions()
+    except (FileNotFoundError, ImportError, RuntimeError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
@@ -268,6 +283,7 @@ def main(argv: list[str] | None = None) -> int:
             "requirements": "scripts/cellgemma/requirements.txt",
             "hardware": args.hardware,
             "dtype": args.dtype,
+            **versions,
         },
         "outputs": {
             "stage1_residual_genes_file": f"{prefix}/stage1_residual_genes.txt",
