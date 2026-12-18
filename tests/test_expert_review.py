@@ -2,6 +2,8 @@
 """Tests for Pivot A5 expert-review packets, GitHub-only routing, no-external-POST guard, and verdict transitions."""
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import pathlib
 import re
@@ -9,6 +11,7 @@ import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -95,6 +98,17 @@ class ExpertReviewPipelineTests(unittest.TestCase):
                 txt = fp.read_text(encoding="utf-8")
                 self.assertTrue(txt.startswith(brp.DRAFT_HEADER), f"{fname} missing mandatory DRAFT header")
             self.assertIn("Arora, Maia, and Rashid", (d_dir / "author-email.md").read_text(encoding="utf-8"))
+
+    def test_cli_rejects_blank_submission_paths_before_selecting_packets(self) -> None:
+        for paths in (["--submission-path", ""], ["--submission-path", PILOT_PATH, "--submission-path", " \t"]):
+            with self.subTest(paths=paths):
+                stderr = io.StringIO()
+                with patch.object(brp, "select_review_packets", return_value=[]) as select:
+                    with contextlib.redirect_stderr(stderr), self.assertRaises(SystemExit) as exc:
+                        ori.main(["--dry-run", *paths])
+                    select.assert_not_called()
+                self.assertEqual(exc.exception.code, 2)
+                self.assertIn("--submission-path must not be blank", stderr.getvalue())
 
     def test_idempotent_github_issue_routing_and_watchers_degradation(self) -> None:
         pkt = self._pilot_packet()
