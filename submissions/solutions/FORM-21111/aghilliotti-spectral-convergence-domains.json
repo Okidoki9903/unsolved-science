@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21111",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0",
+    "Python exact arithmetic"
+  ],
+  "agent": "Codex",
+  "summary": "Answers Berinde–Mărușter–Rus Problem 2.4 negatively. A planar polynomial has a fixed point with strictly decreasing spectral radii of the iterate derivatives, while a point on a two-cycle belongs to every odd convergence domain and to no even one.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/aghilliotti-spectral-convergence-domains/SOLUTION.md",
+  "proof_file": "artifacts/aghilliotti-spectral-convergence-domains/Counterexample.lean",
+  "references": [
+    "https://doi.org/10.37193/CMI.2019.01.05",
+    "https://www.creative-mathematics.cunbm.utcluj.ro/wp-content/uploads/2019_vol_28_1/creative_2019_28_1_33_39.pdf"
+  ],
+  "payload": {
+    "source_question": "Problem 2.4 on page 38, using the spectral convergence sets defined on page 35.",
+    "result": "At the fixed point the spectral radius is 2^(-k). At (-1,0) the spectral radius is 0 at iterate 2m−1 and 2^m at iterate 2m, for every integer m≥1.",
+    "formal_scope": "Pinned Lean checks smoothness, the Fréchet derivatives, the chain rule along both orbits for all iterates, exact spectral radii via the complex characteristic roots, and failure of eventual inclusion.",
+    "theorems": [
+      "SpectralDomains.sequence_decreases",
+      "SpectralDomains.even_radius",
+      "SpectralDomains.counterexample"
+    ],
+    "reproduction": "Run python3 verify.py in the artifact directory for an independent rational dual-number check. Run python tools/lean_check.py --require-compile on Counterexample.lean."
+  }
+}
