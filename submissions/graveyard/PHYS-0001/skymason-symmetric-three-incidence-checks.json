@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Python 3 exact enumeration",
+    "binary linear algebra"
+  ],
+  "approach": "Use the same binary parity matrix for both CSS sectors, with three incident measured rows per data qubit and rows of weight at most six, hoping to exceed distance four at 15% rate.",
+  "reason": "The sharp ceiling is d=4. Pair equally labelled triangle sides and split vertex links. Missing even stars yield a weight-two logical. The remaining code decomposes into protected surface components, each with 0, 2 or 4 logical qubits, including when a row joins two odd-valence pieces across components. At rate at least 3/20 a supporting component has at most 12 or 24 triangles respectively. A two-dimensional binary bound reduces the former case to a single stellar tetrahedron. Exhausting all 37,516 connected normalized matching realizations resolves the latter. Both cases have a logical of weight at most four, and an explicit [[18,4,4]] attains four.",
+  "category": "theoretical_barrier",
+  "date": "2026-12-01",
+  "summary": "A sharp d <= 4 bound includes all symmetric three-incidence CSS presentations, even singular or disconnected ones. It excludes this approach to PHYS-0001.",
+  "references": [
+    "https://arxiv.org/abs/quant-ph/0605138",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1980"
+  ]
+}
