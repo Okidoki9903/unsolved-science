@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30069",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an independent Python certificate"
+  ],
+  "summary": "Prove the B-family zero-location conjecture of OPSFA13 Section 7 for every real parameter. Away from the nonpositive integers all zeros are simple, negative and strictly interlacing. For positive parameters the j-th zero from the right increases to minus (alpha+j-1) cubed, and the normalized polynomials converge locally uniformly to the shifted cubic product.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-zudilin-zero-distribution/README.md",
+  "proof_file": "artifacts/noeloo6-zudilin-zero-distribution/ZeroSigns.lean",
+  "references": [
+    "https://arxiv.org/html/1607.06196v2#S7",
+    "https://arxiv.org/html/1504.07696v1#S4",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXM-30069/zudilin-zero-distribution",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46556381287",
+    "https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/ARXM-30069/noeloo6-chihara-full-line-blocks.json"
+  ],
+  "reduction": {
+    "target": "a sign and degree test for a polynomial recurrence, and a single Gauss summation",
+    "argument": "Positivity of the finite hypergeometric sum locates every root of the next polynomial below the recurrence threshold. The leading and constant coefficients then force strict interlacing by sign changes. Dominated convergence reduces the fixed-rank limits to a Gauss sum and the cubic gamma product."
+  }
+}
