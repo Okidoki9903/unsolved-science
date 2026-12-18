@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import re
+import stat
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -61,10 +62,16 @@ def doi_registry_path(root: Path) -> Path:
 
 def load_doi_registry(root: Path) -> dict[str, Any]:
     path = doi_registry_path(root)
-    if not path.is_file():
-        return empty_registry()
     try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
+        if not stat.S_ISREG(path.stat().st_mode):
+            raise DoiRegistryError(f"Cannot read DOI registry: {path} is not a regular file")
+        raw = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return empty_registry()
+    except (OSError, UnicodeError) as exc:
+        raise DoiRegistryError(f"Cannot read DOI registry: {path}") from exc
+    try:
+        payload = json.loads(raw)
     except json.JSONDecodeError as exc:
         raise DoiRegistryError(f"Invalid DOI registry JSON: {path}") from exc
     return normalize_registry(payload, source=str(path))
