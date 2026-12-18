@@ -153,7 +153,9 @@ class IssueLinkTests(unittest.TestCase):
             self.assertTrue((out / "lean" / "ARXM-35555-ReadyProof.lean").is_file())
             payload = json.loads((out / "mathlib-candidates.json").read_text(encoding="utf-8"))
             self.assertEqual(payload["counts"]["ready"], 1)
-            self.assertIn("Open a pre-filled mathlib4 issue", md)
+            candidate = payload["candidates"][0]
+            self.assertEqual(candidate.get("issue_url"), mp.issue_url(candidate))
+            self.assertIn(f"[Open a pre-filled mathlib4 issue]({candidate['issue_url']})", md)
 
 
 def _write_feed(root: Path, entries: list[dict]) -> None:
