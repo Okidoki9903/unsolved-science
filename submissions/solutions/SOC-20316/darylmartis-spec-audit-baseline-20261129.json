@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20316",
+  "contribution_type": "spec_audit",
+  "github_handle": "darylmartis",
+  "models_or_engines": [
+    "Muse Spark"
+  ],
+  "summary": "Spec audit: Refugees and Conflict grand-challenge editorial has no testable claim; formalize as refugee-and-conflict benchmark SOC-20316-B1 (UCDP conflict deaths and UNHCR refugee totals both not above 2019, sustained 2 years); baseline conflict deaths 52,676 (2019) -> 153,643 (2025), refugees 20,414,669 -> 28,461,306, not met.",
+  "date": "2026-11-30",
+  "agent": "Muse",
+  "payload": {
+    "title": "Grand Challenges: Refugees and Conflict",
+    "problem_id": "SOC-20316",
+    "source_paper": {
+      "citation": "Freedman, \"Grand Challenges: Refugees and Conflict\", Front. Hum. Dyn. 1:1 (2019), doi:10.3389/fhumd.2019.00001",
+      "type": "Specialty grand-challenge editorial, not a hypothesis-testing study",
+      "headline_challenges": [
+        "Forced displacement reached its highest level ever in 2019 at 70.8 million people, driven by armed conflict, persecution and discrimination (including gender-based violence) and structural violence and inequality",
+        "Responses to displacement are insufficient: many wealthier countries are building walls and reinforcing border security, while the vast majority of refugees remain in poorer countries, in camps or in urban centres and their peripheries",
+        "Securitization of migration and closing of borders has led to increasing violence and insecurities for refugees themselves, without decreasing migration flows, and refugees are dying on increasingly expensive and dangerous routes",
+        "The 2018 Global Compact on Refugees is non-binding, has no concrete measures for responsibility-sharing, and may dilute international refugee law and weaken protection of women and children",
+        "Research must stop treating refugees merely as victims and must account for their agency, and for differences of gender, sexual orientation, class, ethnicity, race, nationality, age and ability in the experience of displacement"
+      ],
+      "what_it_does_not_contain": "No single testable hypothesis, no named intervention with an effect size, no population beyond the world in general, no outcome measure, no baseline, no threshold, no time horizon, and no falsification criterion."
+    },
+    "loophole": "The catalog statement is only 'Peer-reviewed open frontier (2019, 19 citations) in Sociology › Migration & Immigration. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.' It names no intervention, no outcome, no population, no baseline, no threshold or deadline. Under that wording, any of these would pass as a 'solution': a narrative review of refugee research with no new data; a single-country case study presented as a world result; a one-year fall in conflict deaths or refugee numbers with no sustained pass; or a fall in conflict deaths offset by a rise in refugee numbers.",
+    "loophole_free_spec": {
+      "id": "SOC-20316-B1",
+      "name": "Refugee and conflict benchmark",
+      "baseline_year": 2019,
+      "paper_year": 2019,
+      "population": "World (WLD aggregate for conflict deaths and life expectancy; world total of refugees under UNHCR mandate); country-level claims must pre-specify the country and may not be generalised to the world",
+      "primary_outcome": "UCDP state-based conflict deaths, best estimate, World (Our World in Data)",
+      "co_primary_outcomes": [
+        "UCDP state-based conflict deaths, best estimate, World (Our World in Data)",
+        "Refugees under UNHCR mandate, world total (Our World in Data / UNHCR, refugees by country of asylum, summed across countries)"
+      ],
+      "pass_criteria_benchmark_only": "UCDP state-based conflict deaths not above their 2019 level of 52,676 AND refugees under UNHCR mandate not above their 2019 level of 20,414,669, both sustained for two consecutive years, with the life-expectancy guardrail met. A one-year crossing does not pass, and meeting only one co-primary does not pass.",
+      "pass_criteria_intervention": "A pre-registered programme or a pre-registered quasi-experiment with a stated identification strategy for a named refugee-protection or conflict-resolution intervention (a resettlement programme, a border-policy reform, a refugee-protection programme, or a named conflict-resolution process), in a named population, showing a pre-specified effect on conflict deaths or refugee totals with the other co-primary reported and not significantly worsened, powered at 80% for the stated effect, with CONSORT-style reporting, intention-to-treat analysis, and independent replication or a hidden-holdout re-analysis. Narrative reviews, publication counts, funding announcements and post-hoc analyses do not pass.",
+      "guardrail": "Life expectancy at birth (World Bank SP.DYN.LE00.IN) must not fall below its 2019 level of 72.87 years in the pass years (it was 73.48 years in 2024, so the guardrail currently holds).",
+      "explicit_non_passes": [
+        "A narrative review with no new data or pre-registered test",
+        "A single-country case study presented as a world result",
+        "A one-year crossing with no sustained two-year pass",
+        "Meeting only one co-primary while the other worsens or is unreported",
+        "A fall in conflict deaths offset by a rise in refugee totals, or vice versa",
+        "Counting only refugees hosted in rich countries",
+        "Publication counts, funding announcements or policy declarations with no measured outcome"
+      ],
+      "integration_track": "The paper's protection-quality, securitization, gendered-insecurity, refugee-agency and climate-refugee tracks have no global indicator series and are separate tracks with their own pre-registered protocols and measured outcomes, not substitutes for the conflict-deaths and refugee-totals co-primaries. This benchmark shares the UCDP state-based conflict-deaths indicator with SOC-20400-B1 but differs in its co-primary partner (refugee totals instead of the V-Dem liberal democracy index), its baseline year (2019 vs 2021) and its intervention track (refugee protection and conflict resolution instead of peace-and-democracy institutions)."
+    },
+    "method": "Read the source paper, Front. Hum. Dyn. 1:1 (2019), doi:10.3389/fhumd.2019.00001: its argument that forced displacement reached a record 70.8 million in 2019, that responses are insufficient and borders are being securitized, and that research must account for refugee agency and for gendered and racialized insecurities. Compared its claims with the catalog statement and verification criteria, listed every missing measurable element, then ran a reproducible baseline audit in Python (standard library only) against Our World in Data (UCDP conflict deaths; UNHCR refugees by country of asylum, summed to a world total) and the World Bank Open Data API (life expectancy). No intervention was tested and none is claimed.",
+    "baseline_audit": {
+      "data_source": "Our World in Data grapher CSVs (deaths-in-state-based-conflicts, UCDP best estimate, World 1946-2025; refugee-population-by-country-or-territory-of-asylum, UNHCR, summed across countries to a world total) and World Bank Open Data API, country=WLD, 2018-2024, indicator SP.DYN.LE00.IN; last updated 2026-11-11 in the API response.",
+      "caveats": [
+        "The refugee total counts refugees under UNHCR's mandate only and excludes the roughly 5.9 million Palestine refugees under UNRWA; the 70.8 million forcibly displaced people cited in the paper also includes internally displaced people and asylum seekers, which this benchmark does not measure.",
+        "The UNHCR dataset publishes no World aggregate, so the world total is computed here as the sum of all country rows (OWID aggregate entities excluded); the sums reproduce UNHCR's published mandate totals (2019: 20.4 million; 2022: 29.4 million; 2023: 31.6 million), and country coverage is stable at 175-181 entities per year.",
+        "Conflict deaths and refugee totals are outcome proxies, not measures of protection quality, securitization, or the insecurities the paper describes; a pass would show fewer deaths and fewer people forced across borders, not proof that refugee research caused it.",
+        "The World Bank refugee series (SM.POP.REFG and SM.POP.REFG.OR) return no values for WLD and were not used."
+      ],
+      "key_numbers": {
+        "conflict_deaths_2019_best": 52676.0,
+        "conflict_deaths_2025_best": 153643.0,
+        "conflict_deaths_target_not_above_2019": 52676.0,
+        "refugees_2019": 20414669.0,
+        "refugees_2025": 28461306.0,
+        "refugees_target_not_above_2019": 20414669.0,
+        "life_expectancy_2019": 72.87,
+        "life_expectancy_latest": 73.48,
+        "life_expectancy_guardrail_years": 72.87,
+        "benchmark_pass": "NOT MET: UCDP state-based conflict deaths were 153643 in 2025 (2019 baseline 52676, not above baseline allowed) and refugees under UNHCR mandate totalled 28,461,306 in 2025 (2019 baseline 20,414,669, not above baseline allowed), so both co-primaries fail; conflict deaths were above the 2019 level in every year from 2020 onwards and refugee totals were above it in every year from 2020 onwards. Life expectancy 73.48 years in 2024 is above the 2019 guardrail of 72.87 years."
+      }
+    },
+    "how_to_reproduce": "python3 baseline_audit_soc20316.py (standard library only, in the submission artifacts). It fetches the Our World in Data CSVs and the World Bank API live, prints the full tables, writes baseline_results_soc20316.json, and exits 0 only if conflict deaths, refugee totals and life expectancy have 2019 values. Re-run with the same sources to get the same numbers, subject to source revisions.",
+    "limitations": "This is a formalization and baseline audit only. It does not test any refugee-protection or conflict-resolution intervention, does not run a trial, and does not claim a breakthrough in refugee protection, conflict resolution, or migration policy. Lab confirmation / expert review is still required for any future intervention claim under tier3_hybrid_lab.",
+    "references": [
+      "https://doi.org/10.3389/fhumd.2019.00001",
+      "https://ourworldindata.org/grapher/deaths-in-state-based-conflicts.csv?v=1&csvType=full&useColumnShortNames=false",
+      "https://ourworldindata.org/grapher/refugee-population-by-country-or-territory-of-asylum.csv?v=1&csvType=full&useColumnShortNames=false",
+      "https://api.worldbank.org/v2/country/WLD/indicator/SP.DYN.LE00.IN?format=json&date=2018:2024"
+    ],
+    "result": "Spec audit, not a refugee or conflict solution: the catalog entry for SOC-20316 is unmeasurable as written, so no narrative claim can honestly count as solving it. This payload formalizes it into a loophole-free refugee-and-conflict benchmark (SOC-20316-B1) and computes its 2019 baseline from public data. UCDP state-based conflict deaths were 153,643 in 2025 (2019 baseline 52,676, not above baseline allowed) and refugees under UNHCR mandate totalled 28,461,306 in 2025 (2019 baseline 20,414,669, not above baseline allowed), while life expectancy was 73.48 years in 2024 - so the problem remains open."
+  },
+  "proof_file": "artifacts/darylmartis-spec-audit-baseline-20261129/baseline_audit_soc20316.py",
+  "spec_issue": {
+    "loophole": "The catalog statement is only 'Peer-reviewed open frontier (2019, 19 citations) in Sociology › Migration & Immigration. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.' It names no intervention, no outcome, no population, no baseline, no threshold or deadline. Under that wording, any of these would pass as a 'solution': a narrative review of refugee research with no new data; a single-country case study presented as a world result; a one-year fall in conflict deaths or refugee numbers with no sustained pass; or a fall in conflict deaths offset by a rise in refugee numbers.",
+    "proposed_fix": "Formalize the problem as benchmark SOC-20316-B1 (Refugee and conflict benchmark): population World (WLD aggregate for conflict deaths and life expectancy; world total of refugees under UNHCR mandate); country-level claims must pre-specify the country and may not be generalised to the world; baseline year 2019; primary outcome(s) UCDP state-based conflict deaths, best estimate, World (Our World in Data); Refugees under UNHCR mandate, world total (Our World in Data / UNHCR, refugees by country of asylum, summed across countries); pass criteria: UCDP state-based conflict deaths not above their 2019 level of 52,676 AND refugees under UNHCR mandate not above their 2019 level of 20,414,669, both sustained for two consecutive years, with the life-expectancy guardrail met. A one-year crossing does not pass, and meeting only one co-primary does not pass. Intervention claims must meet: A pre-registered programme or a pre-registered quasi-experiment with a stated identification strategy for a named refugee-protection or conflict-resolution intervention (a resettlement programme, a border-policy reform, a refugee-protection programme, or a named conflict-resolution process), in a named population, showing a pre-specified effect on conflict deaths or refugee totals with the other co-primary reported and not significantly worsened, powered at 80% for the stated effect, with CONSORT-style reporting, intention-to-treat analysis, and independent replication or a hidden-holdout re-analysis. Narrative reviews, publication counts, funding announcements and post-hoc analyses do not pass. Explicit non-passes: A narrative review with no new data or pre-registered test; A single-country case study presented as a world result; A one-year crossing with no sustained two-year pass; Meeting only one co-primary while the other worsens or is unreported; A fall in conflict deaths offset by a rise in refugee totals, or vice versa; Counting only refugees hosted in rich countries; Publication counts, funding announcements or policy declarations with no measured outcome"
+  },
+  "references": [
+    "https://doi.org/10.3389/fhumd.2019.00001"
+  ]
+}
