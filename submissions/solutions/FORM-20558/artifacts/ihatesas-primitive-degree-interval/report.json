@@ -62,19 +62,26 @@
     "verified_instances": {"n=5": [6, 5, 3, 6, 5], "n=6": [6, 5, 3, 6, 5, 5], "n=7": [6, 5, 3, 6, 5, 5, 5], "n=8": [6, 5, 3, 6, 5, 5, 5, 5]}
   },
   "scope": {
-    "settled": "Question 4.2 completely: yes for n<=3, no for every n>=4. Also r(3,3)=4 and R_1(3,3)={1,2,3,4}, special cases of Questions 4.13 and 4.14.",
+    "settled": "Question 4.2 completely and for every order m>=3 (see the orders section): yes for n<=3, no for every n>=4. Also r(3,3)=4 and R_1(3,3)={1,2,3,4}, special cases of Questions 4.13 and 4.14.",
     "still_open": "Question 4.1 (characterisation of gamma=(n-1)^2+1), Conjecture 4.5, the general formula for r(m,n) in Question 4.13, Question 4.14 beyond (m,n)=(3,3), and Question 4.18 on strong primitivity.",
     "note_on_quantifiers": "The paper writes a<b. For the all-ones tensor gamma_j=1 for every j, so {gamma} = {1} = [1,1] and no a<b exists; the literal reading is therefore false trivially in every dimension. The counterexample above refutes the stronger, intended a<=b reading as well, which is what makes the result substantive."
+  },
+  "orders": {
+    "statement": "The answer is the same for every order m >= 3: yes for n <= 3, no for n >= 4.",
+    "order_lifting_lemma": "If a[u][i2..im] = b[u][i2][i3] then S_k(A,j) = S_k(B,j) for all k,j, so gamma_j(A) = gamma_j(B); every order-3 example embeds into every order m >= 3.",
+    "n3_monotone_maps": {"count": 6859, "primitive": 442, "non_interval": 0, "scope": "realised exactly at order m >= 4; at m = 3 only pairs occur and the merged order-3 sweep covers that case"},
+    "n2": "gamma_j <= (n-1)^2+1 = 2, so the degree set is contained in {1,2}; swept at orders 3 and 4 (48/256 and 12288/65536 primitive patterns), max gamma = 2.",
+    "artifact": "artifacts/ihatesas-primitive-degree-orders/orders.py"
   },
   "reproduction": {
     "verify": "python3 verify.py --exhaustive",
     "compilers": "enum3.c and min6.c are plain C99, compile with cc -O3",
     "environment": "Python 3.12, no third-party packages; C sweep ran in 2.0 s (enum3) and 6.3 s (min6) on one Apple M-series core",
     "sha256": {
-      "verify.py": "8bf41bdd0931fecfef9696b70d372b15a35f3e665072c5de7984e986e23af340",
+      "verify.py": "96774513c213383f92c78ae6543e601715a4c1893ae306197154d54d17543a55",
       "enum3.c": "8c3c802086a0878b3c0701e7d6afab3e350fb7906b459c04a28c4bdad033c76f",
       "min6.c": "badc699cc3316ff06f9dee13ebfe921763a71a075a9887ae8c3b8441124f0a1a",
-      "SOLUTION.md": "a26a0fec0c9ccaf1207b096b8e556ffb5f2eb101ee4f5180d4200e9b0626d0dc"
+      "SOLUTION.md": "90c16a3801cb4b95f1611b8155d7ddd53c159a97ad8917affe4885a647fc9020"
     }
   }
 }

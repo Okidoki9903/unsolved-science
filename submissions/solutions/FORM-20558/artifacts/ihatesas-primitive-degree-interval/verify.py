@@ -179,14 +179,15 @@ check(g33[1] is None, "A is not 2-primitive, hence not primitive")
 hist = exact_M(3, R33, 12)
 check(all(hist[k][u][1] == 0 for k in range(12) for u in range(3)),
       "column 2 of M(A^k) is zero for k <= 12 (consistent with non-primitivity)")
-check(hist[3][0][0] > 0, "M(A^4) column 1 is positive, so gamma_1 = 4")
+check(all(hist[3][u][0] > 0 for u in range(3)), "M(A^4) column 1 is positive, so gamma_1 = 4")
 
 # ---------------------------------------------------------------- (D) sweeps
 print("\n== (D) exhaustive sweeps ==")
 if "--exhaustive" in sys.argv:
     cc = shutil.which("cc") or shutil.which("clang") or shutil.which("gcc")
     if not cc:
-        print("   SKIP: no C compiler found")
+        print("   FAIL: --exhaustive requested but no C compiler found")
+        FAIL.append("no C compiler for --exhaustive")
     else:
         with tempfile.TemporaryDirectory() as td:
             for src in ("enum3.c", "min6.c"):

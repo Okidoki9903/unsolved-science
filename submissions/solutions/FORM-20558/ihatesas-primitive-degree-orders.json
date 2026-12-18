@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20558",
+  "contribution_type": "reduction",
+  "github_handle": "ihateSAS",
+  "models_or_engines": [
+    "Internal Model",
+    "exhaustive enumeration of 6,859 monotone maps",
+    "order-lifting lemma"
+  ],
+  "agent": "Internal Model",
+  "summary": "The merged solution to Question 4.2 proved the positive side at dimension 3 with an order-3 sweep, while the question quantifies over every order m>=3. This closes the quantifier. Order lifting: if a[u][i2..im] = b[u][i2][i3] then S_k and every gamma_j are unchanged, so every order-3 example embeds in every order m>=3 (checked on genuine order-m tensors for m=3..6). At n=3 and order m>=4 a tuple of length m-1>=3 exhibits every subset of S, so the recursion is iteration of an arbitrary monotone map 2^[3]->2^[3] fixing the empty set; there are 19^3 = 6,859, of which 442 are primitive and none has a non-interval degree set. At order 3 only pairs occur: the merged 2^27 sweep covers that case, and the 6,859-map enumeration is a superset check. At n=2, gamma_j <= (n-1)^2+1 = 2, so the degree set lies in {1,2} (swept at orders 3 and 4: 48/256 and 12,288/65,536 primitive patterns). Hence for every order m>=3 and dimension n, the j-degree set of a primitive nonnegative tensor is an interval exactly when n<=3, and the seven-entry dimension-4 witness with degree set {3,5,6} lifts to every order. Scope: Question 4.2 only; Questions 4.1, 4.5, the general r(m,n) formula and 4.18 remain open.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/ihatesas-primitive-degree-orders/report.json",
+  "proof_file": "artifacts/ihatesas-primitive-degree-orders/orders.py",
+  "reduction": {
+    "target": "FORM-20558 Question 4.2 in orders m >= 4 (order quantifier of the merged solution)",
+    "argument": "The merged submission ihatesas-primitive-degree-interval-gaps proves the positive side at dimension 3 by enumerating all 2^27 order-3 zero patterns, but Question 4.2 quantifies over every order m >= 3. This reduction closes that quantifier.\n\n(1) Order lifting. Let B be an order-3 tensor and A the order-m tensor (m >= 3) with a[u][i2..im] = b[u][i2][i3]. Every tuple in S^(m-1) has its first two entries in S, so the recurrences coincide: S_k(A,j) = S_k(B,j) for all k,j, hence gamma_j(A) = gamma_j(B). Every order-3 example, positive or negative, therefore embeds in every order m >= 3. In particular the seven-entry dimension-4 witness with degree set {3,5,6} exists in every order m >= 3 (checked on genuine order-m tensors for m = 3..6).\n\n(2) Dimension 3, order m >= 4. A tuple of length m-1 >= 3 can exhibit every subset T of S when |S| <= 3, so the recurrence value is the union of F(T) over T subset of S, which equals F(S) for a monotone F. Thus the recurrence is iteration of a monotone map F: 2^[3] -> 2^[3] with F(empty) = empty, and conversely every such F is realised by a[u][tuple] = 1 iff u belongs to F(set(tuple)). A monotone map is a triple of monotone Boolean functions, one per output bit; F(empty) = empty excludes only the constant-1 function, leaving Dedekind(3)-1 = 19 choices per bit, hence 19^3 = 6,859 maps. All were enumerated, with S_1(A,j) = F({j}) and the map iterated: 442 are primitive and none has a non-interval degree set.\n\nAt order 3 a tuple has length 2, so only subsets of size at most 2 occur and the realisable maps are a proper subset of the 6,859 (F(full) = full is monotone and fixes the empty set but is not induced by any order-3 tensor). The merged 2^27 order-3 sweep covers m = 3 directly, and the 6,859-map enumeration is a superset check there, so the conclusion is unchanged.\n\n(3) Dimension 2. gamma_j <= (n-1)^2+1 = 2 by Theorem 1.10 of the paper, so the degree set is contained in {1,2}; for n = 1 it is {1}. Exhaustive sweeps over all n=2 zero patterns at orders 3 and 4 (256 and 65,536 patterns; 48 and 12,288 primitive) give max gamma = 2 and interval degree sets, confirming the bound directly. This replaces the merged solution's sentence 'at most two elements', which was not a sufficient argument on its own.\n\nConclusion: for every order m >= 3 and dimension n, the j-degree set of a nonnegative primitive tensor is an integer interval exactly when n <= 3; counterexamples with degree set {3,5,6} exist at every (m,n) with m >= 3 and n >= 4. The companion orders.py verifies the 6,859-map enumeration, the 19-function count, the order-lifting lemma on genuine order-m tensors, and the n=2 sweeps; it prints PASS/FAIL per claim and exits nonzero on any failure."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.laa.2015.04.009",
+    "https://arxiv.org/abs/1408.3457"
+  ]
+}
