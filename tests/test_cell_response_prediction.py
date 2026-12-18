@@ -103,6 +103,7 @@ class CellResponsePredictionTests(unittest.TestCase):
                 "line_or_type": "Human OPC baseline profile",
                 "source": "Synthetic unit-test ranked top-1000 gene list",
                 "baseline_genes_file": f"artifacts/{HANDLE}-{slug}/baseline_genes.txt",
+                "baseline_genes_sha256": _sha(base_file.read_bytes()),
             },
             "perturbation": {
                 "kind": "small_molecule",
@@ -202,6 +203,7 @@ class CellResponsePredictionTests(unittest.TestCase):
                     "line_or_type": "OPC",
                     "source": "test",
                     "baseline_genes_file": "artifacts/../../README.md",
+                    "baseline_genes_sha256": "a" * 64,
                 }
             },
         )
@@ -235,6 +237,32 @@ class CellResponsePredictionTests(unittest.TestCase):
         res9 = sl.check_submission(p9, lambda _pid: None)
         self.assertFalse(res9.ok)
         self.assertTrue(any("4-bit" in e or "4bit" in e for e in res9.errors), res9.errors)
+
+    def test_baseline_checksum_is_required_and_verified(self) -> None:
+        sub_path, entry = self._write_fixture("baseline-checksum")
+        cell = entry["cell_response_prediction"]["cell"]
+        baseline = sub_path.parent / cell["baseline_genes_file"]
+        cell.pop("baseline_genes_sha256", None)
+        sub_path.write_text(json.dumps(entry), encoding="utf-8")
+
+        with self.subTest("missing checksum"):
+            errors, _ = crc.check_cell_response(sub_path, entry)
+            self.assertTrue(any("baseline_genes_sha256" in e for e in errors), errors)
+            errors = sl.check_submission(sub_path, lambda _pid: None).errors
+            self.assertTrue(any("baseline_genes_sha256" in e for e in errors), errors)
+
+        cell["baseline_genes_sha256"] = _sha(baseline.read_bytes())
+        sub_path.write_text(json.dumps(entry), encoding="utf-8")
+        with self.subTest("matching checksum"):
+            result = sl.check_submission(sub_path, lambda _pid: None)
+            self.assertTrue(result.ok, result.errors)
+
+        baseline.write_text("GENEA GENEB\n", encoding="utf-8")
+        with self.subTest("changed baseline"):
+            errors, _ = crc.check_cell_response(sub_path, entry)
+            self.assertTrue(any("baseline_genes_sha256 mismatch" in e for e in errors), errors)
+            errors = sl.check_submission(sub_path, lambda _pid: None).errors
+            self.assertTrue(any("baseline_genes_sha256 mismatch" in e for e in errors), errors)
 
     def test_points_and_empirical_status_progression_without_double_counting(self) -> None:
         # Existing POINTS unchanged + cell_response_prediction = 30
