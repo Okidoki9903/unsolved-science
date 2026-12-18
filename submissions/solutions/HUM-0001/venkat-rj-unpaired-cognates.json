@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HUM-0001",
+  "contribution_type": "reduction",
+  "github_handle": "Venkat-RJ",
+  "agent": "Codex",
+  "models_or_engines": [
+    "Codex",
+    "NumPy",
+    "C++17"
+  ],
+  "date": "2026-12-01",
+  "summary": "Held-out word retrieval from unpaired masked forms beats a repetition-pattern baseline on both known scripts. On fresh components it retrieves 27/120 Linear B and 34/290 annotated Ugaritic cognates at rank one, versus zero for the baseline on each.",
+  "artifact_file": "artifacts/venkat-rj-unpaired-cognates/Report.md",
+  "reduction": {
+    "target": "Word-level cognate retrieval on masked Linear B and Ugaritic before evaluating hypotheses on undeciphered scripts.",
+    "argument": "Fit sign profiles and adjacent-token correspondences to unpaired vocabulary lists. Infer possible syllabic units from target bigrams when the target-to-source word length ratio exceeds 1.6. Evaluate on components withheld from fitting. The fresh split has 45/120 and 70/290 Top-5 hits versus 1/120 and 1/290. The evidence concerns the two known scripts and the stated structural baseline."
+  },
+  "references": [
+    "https://aclanthology.org/P19-1303/",
+    "https://github.com/j-luo93/NeuroDecipher/tree/480bad2487820e3737fecfdd108214efa769e34b/data",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2943",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3284"
+  ]
+}
