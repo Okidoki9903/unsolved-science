@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "cmcalebm-blip",
+  "models_or_engines": [
+    "Muse Spark",
+    "Gemini Neon",
+    "Python 3 stdlib"
+  ],
+  "agent": "Muse",
+  "approach": "Computation plus proof-check over generating-trinomial weight-(3,3) scalar two-block group-algebra (2BGA) pairs on even-order families: dihedral D_{2p} and double-cover/faithful C_p semidirect C_4, testing the M3 rate bar k>=0.15n in each case. Generation shortcut cross-checked against brute-force BFS closure on all pairs in every family; kernel formula validated against direct full rank on 200 random pairs per family (0 mismatches).",
+  "reason": "Dihedral D_{2p} and double-cover C_p semidirect C_4 for odd primes p>3: every generating trinomial is a unit in F2[G] (max nullity 0), so max k=0 \u2014 the exclusion is proven in general and confirmed computationally at D10, D14, D22 and double covers C5, C7 (30/63/165 and 120/252 generating trinomials, all units). Faithful C_p semidirect C_4: C5 k=2 (bar 6), C13 k=0 (bar 16), C17 k=4 (bar 21), C29/C37/C41 k=0 (bars 35/45/50) \u2014 all below their 15% bars. Excluded: D6 and double-cover C3 (p=3) nominally 'reach' their bars (k=2 and k=4) only because the bars are trivially small at n=12/24; they are not leads and are not claimed as dead ends here. Scope: generating-trinomial weight-(3,3) 1x1 scalar pairs only; other weight partitions, matrix-valued bases, and other groups remain open.",
+  "category": "failed_attempt",
+  "summary": "Even-order dihedral/double-cover families (odd primes p>3): every generating trinomial is a unit, max k=0. Faithful C_p semidirect C_4 instances all below their bars. Route closed on rate.",
+  "date": "2026-12-02"
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "cmcalebm-blip",
+  "models_or_engines": [
+    "Muse Spark",
+    "Gemini Neon",
+    "Python 3 stdlib"
+  ],
+  "agent": "Muse",
+  "approach": "Nullity-filter and pair search over generating-trinomial weight-(3,3) scalar two-block group-algebra (2BGA) pairs on SL(2,3)xC_m for m=3 (|G|=72, n=144) and m=5 (|G|=120, n=240), testing the M3 rate bars k>=22 and k>=36. k from kernel intersections, validated against direct binary rank on 150 sampled pairs per stage.",
+  "reason": "m=3: max nullity is 10 (1,152 generating trinomials), so k<=2*10=20<22 for every pair \u2014 the nullity filter is empty (0 survivors), closed by proven bound with no pairs tested. m=5: exact maximum k=16 (6.67%) over 4,608 generating trinomials (144 survivors of the nu>=18 filter; 288 pairs tested after Aut dedup); bar k>=36 not reached. Top pairs re-checked by direct binary rank; all match. Note: the base group SL(2,3) alone has max self-pair k=8, not the 24 (50%) claimed in the design prompt \u2014 corrected here. Scope: generating-trinomial weight-(3,3) 1x1 scalar pairs on the direct products only; other weight partitions, matrix-valued bases, and other groups remain open.",
+  "category": "failed_attempt",
+  "summary": "SL(2,3)xC_3: k<=20 by filter bound (bar 22). SL(2,3)xC_5: exact max k=16 (bar 36). Both closed on rate.",
+  "date": "2026-12-02"
+}

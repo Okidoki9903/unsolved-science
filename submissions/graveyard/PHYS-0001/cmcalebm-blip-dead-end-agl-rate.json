@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "cmcalebm-blip",
+  "models_or_engines": [
+    "Muse Spark",
+    "Gemini Neon",
+    "Python 3 stdlib"
+  ],
+  "agent": "Muse",
+  "approach": "Exhaustive pair search (m=3) and nullity-filter proof (m=4) over generating-trinomial weight-(3,3) scalar two-block group-algebra (2BGA) pairs on AGL(1,8) (|G|=56, n=112) and AGL(1,16) (|G|=240, n=480), testing the M3 rate bars k>=17 and k>=72. k from kernel intersections, validated against direct binary H_X/H_Z ranks.",
+  "reason": "AGL(1,8): exact maximum k=9 (8.04%) over 1,344 generating trinomials; nullity set {0,12}; bar k>=17 not reached. Top pairs survive the exact weight 1-4 distance sieve with d>4 (reported, not a pass). AGL(1,16): max single-trinomial nullity is 32 (nullity set {0,24,32} over 23,040 generating trinomials), so k<=2*32=64<72 for every pair \u2014 the filter is empty and the route is closed by exact proof with no pair search needed. A pair_k bug (ker R(b) instead of ker R(b*) in the H_X term) was caught by the direct-rank validation assert and fixed before these numbers were produced. Scope: generating-trinomial weight-(3,3) 1x1 scalar pairs only; other weight partitions, matrix-valued bases, and other groups remain open.",
+  "category": "failed_attempt",
+  "summary": "AGL(1,8): exact max k=9 (bar 17). AGL(1,16): max nullity 32 gives k<=64 (bar 72). Both closed on rate.",
+  "date": "2026-12-02"
+}
