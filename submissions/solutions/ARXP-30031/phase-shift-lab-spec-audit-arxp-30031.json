@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30031",
+  "contribution_type": "spec_audit",
+  "github_handle": "phase-shift-lab",
+  "models_or_engines": [
+    "Gemini 4 Neon"
+  ],
+  "agent": "Antigravity",
+  "summary": "Spec audit of ARXP-30031 (arXiv:1205.4434v1, 'Open Problems on Information and Feedback Controlled Systems'): the catalog statement truncates at 357 of 1011 characters ('recently, a general and complete...'), lacks a single self-contained open problem and problem-specific acceptance criterion, and misclassifies cond-mat.stat-mech under Quantum Physics & Quantum Information.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "ARXP-30031 has 3 specification defects verified against arXiv:1205.4434v1 ('Open Problems on Information and Feedback Controlled Systems'). First, the catalog statement truncates at 'recently, a general and complete...' (357 of 1011 characters in the extracted arXiv abstract text, including the trailing ellipsis, omitting about 65.0% of the abstract). Second, the entry wraps a broad survey, review, or multi-problem overview abstract without isolating a single concrete open problem, formal definitions, or problem-specific acceptance criteria. Third, the catalog assigns subfield 'Quantum Physics & Quantum Information' even though arXiv lists primary subject 'Statistical Mechanics (cond-mat.stat-mech)'.",
+    "proposed_fix": "Replace the catalog statement with one or more self-contained open problems extracted from arXiv:1205.4434v1 whose current open status is verified, including complete definitions and explicit problem-specific pass/fail verification criteria; reclassify the subfield from 'Quantum Physics & Quantum Information' to 'Statistical Mechanics & Thermodynamics'."
+  },
+  "references": [
+    "https://arxiv.org/abs/1205.4434v1"
+  ]
+}
