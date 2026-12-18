@@ -119,6 +119,14 @@ jobs:
           if [ -n "$EXISTING_PR" ]; then
             gh pr edit "$EXISTING_PR" --title "$PR_TITLE" --body-file /tmp/hunter_pr_body.md
             echo "Updated existing draft PR #$EXISTING_PR"
+          elif CREATE_RESULT=$(gh pr create --base main --head "$BRANCH" --draft --title "$PR_TITLE" --body-file /tmp/hunter_pr_body.md 2>&1); then
+            printf '%s\n' "$CREATE_RESULT"
+          elif [[ "$CREATE_RESULT" == *"GitHub Actions is not permitted to create or approve pull requests"* ]]; then
+            COMPARE_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH"
+            echo "::warning::Repository settings blocked automatic draft creation. The batch is on $BRANCH."
+            printf 'Repository settings blocked automatic PR creation. [Open a draft for the staged arXiv batch](%s).\n' \
+              "$COMPARE_URL" >> "$GITHUB_STEP_SUMMARY"
           else
-            gh pr create --base main --head "$BRANCH" --draft --title "$PR_TITLE" --body-file /tmp/hunter_pr_body.md
+            printf '%s\n' "$CREATE_RESULT" >&2
+            exit 1
           fi
