@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21475",
+  "contribution_type": "dead_end",
+  "github_handle": "shunyaekam",
+  "models_or_engines": ["Codex", "Python exact rational arithmetic"],
+  "agent": "Codex",
+  "date": "2026-12-04",
+  "approach": "Test whether the three basis-channel positivity inequalities in Bellazzini, Lewandowski and Serra, arXiv:1902.03250v4 Eqs. (19)–(21), suffice to establish the conjectured arbitrary real linear polarization inequality in Eq. (25) over the space of real Wilson coefficients.",
+  "reason": "For (α₁, α₂, α₃) = (1, 1/16, 1), the three basis combinations are (1, 3, 1/16), all positive. Set Σ = θ₁ + θ₂ and Δ = θ₁ − θ₂. With Δ = π and cos Σ = 4/15, Eq. (25)'s left-hand side is −1/60. This is the exact global minimum for the example. In general, minimizing over Δ at fixed x = |cos Σ| gives q(x) = 4α₂ + 4(α₁−α₂)x² − 2|α₃|x on [0,1]. This rules out a derivation from the three inequalities alone. A proof for scattering amplitudes still needs constraints on the mixed-polarization channels, with a consistent subtraction and decompactification limit. The witness involves real coefficients only. Its realizability by a unitary, analytic UV completion is open.",
+  "category": "theoretical_barrier",
+  "summary": "Three basis-channel signs do not imply the conjectured arbitrary-polarization inequality. An exact coefficient triple satisfies every basis inequality and gives an all-angle minimum of −1/60.",
+  "reference_url": "https://arxiv.org/html/1902.03250v4#S3.E25",
+  "references": [
+    "https://doi.org/10.1103/PhysRevLett.123.251103",
+    "https://arxiv.org/html/1902.03250v4#S3",
+    "https://arxiv.org/html/2007.12667#S6",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3725",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2544"
+  ]
+}
