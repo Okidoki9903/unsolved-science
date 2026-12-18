@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "Compute a most probable unordered shape at each requested leaf count and certify that the exponential rate of its probability lies between 0.48584 and 0.48610.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "references": [
+    "https://arxiv.org/html/2609.24973v1#S2",
+    "https://arxiv.org/html/2303.02529v3#S4.SS6",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2311"
+  ],
+  "payload": {
+    "question": "Most probable unordered shape of a critical beta-splitting tree",
+    "law": "M_n=eta^(n+o(n))",
+    "eta_interval": [
+      "0.48584",
+      "0.48610"
+    ],
+    "exact_finite_witnesses_through": 64,
+    "independent_full_law_through": 14,
+    "rate_certificate_prefix": 6000,
+    "formal_scope": "Lean verifies induction for the upper bound. The ranked dynamic program, lower doubling argument and correct connection to the model are documented separately.",
+    "limitation": "Returns an optimizer at every finite input size. No closed structural formula or unique optimizer is asserted."
+  },
+  "artifact_file": "artifacts/rickydash-most-likely-unordered/proof.md",
+  "proof_file": "artifacts/rickydash-most-likely-unordered/Maximum.lean",
+  "reduction": {
+    "target": "Reduce the most likely unordered tree at an arbitrary leaf count to a finite ranked dynamic program on the smaller sizes and certify its all-size exponential rate.",
+    "argument": "At equal child sizes a distinct pair receives twice the ordered multiplicity of an identical pair. Keeping a proven number of distinct highest-probability witnesses at each size preserves at least one optimizer. Doubling and rational induction bound the limiting maximum."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "The primary paper bounds most probable ordered shapes and leaves the unordered optimizer undescribed. A finite ranked recurrence returns an unordered maximizer and proves two-sided bounds for its exponential rate.",
+    "searched": [
+      "upstream_pull_requests",
+      "site_claims",
+      "site_verified",
+      "site_graveyard",
+      "primary_source_papers",
+      "mathlib",
+      "formal_conjectures",
+      "arxiv"
+    ]
+  },
+  "impact": {
+    "what": "An exact algorithm finds a most probable evolutionary tree shape when child order is ignored. The per-leaf rate of its probability lies between 0.48584 and 0.48610.",
+    "why_it_matters": "The frequency of the single most common pattern controls how strongly a random sample of branching structures can concentrate.",
+    "honest_size": "brick",
+    "honest_size_reason": "The algorithm applies at arbitrary feasible leaf counts. A separate proof bounds its limiting rate for all sizes.",
+    "if_scaled": "A structural description of the maximizing trees could lead to a simpler closed formula for their probabilities.",
+    "limits": "The result gives a computational characterization and bounds. An explicit structural formula and uniqueness remain open. Lean checks the induction used for the upper bound."
+  }
+}
