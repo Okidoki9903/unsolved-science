@@ -210,9 +210,11 @@ def parse_arxiv_xml(
     now: dt.datetime | None = None,
 ) -> list[dict[str, Any]]:
     """Parse arXiv Atom XML into normalized paper dicts, optionally filtering by recency window."""
-    if not xml_text or not xml_text.strip():
-        return []
+    if not xml_text.strip():
+        raise ValueError("arXiv returned a blank response instead of an Atom feed")
     root = ET.fromstring(xml_text)
+    if root.tag != str(ET.QName(ATOM_NS["atom"], "feed")):
+        raise ValueError("arXiv response is not an Atom feed")
     ref_now = (now or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc)
     cutoff = (ref_now - dt.timedelta(hours=window_hours)) if window_hours is not None else None
 
