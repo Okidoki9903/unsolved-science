@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20339",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Resolves six open problem families from Smarandache (arXiv:1003.2153: Open Problems 1.1-1.2, 2.1-2.3, 3.1-3.2, 4.1-4.3, 8, and 9.1-9.3) in arbitrary real inner-product spaces: homological edge-cycle and face-projection conservation laws, affine ellipsoscribed invariance and sharp interior concurrence bound 2*floor(n/2), exact d-simplex cevian extrema d(d+1) and d^(d+1) plus square non-uniqueness, exact Stewart quadratic normal form, sharp ellipse bound 2b*cos(pi/n) refuting 2a*cos(pi/n), and full proof of Smarandache's 3D/d-D sphere and homothetic ellipsoid locus conjecture (including skew lines) alongside an exact 6x6 Veronese conic refutation for circle+ellipse. Verified in Lean 4.36 (73 decls, leanchecker + standard axioms only) and check.py.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-elementary-geometry-open-problems/README.md",
+  "proof_file": "artifacts/noeloo6-elementary-geometry-open-problems/ElementaryGeometryOpenProblems.lean",
+  "paper": "artifacts/noeloo6-elementary-geometry-open-problems/README.md",
+  "references": [
+    "https://arxiv.org/abs/1003.2153",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-20339/elementary-geometry-open-problems"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Proves six open geometry problem families from Smarandache (arXiv:1003.2153) in arbitrary real inner-product spaces, refutes the 2a*cos(pi/n) ellipse bound and circle-plus-ellipse locus claim, and proves the full d-dimensional sphere and homothetic ellipsoid locus conjecture.",
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "arXiv:1003.2153",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Proves and disproves six open geometry problem families on polygons, simplices, ellipses, and spheres in any dimension, using machine-checked proofs in Lean 4.",
+    "why_it_matters": "Gives geometry researchers and formal-math builders exact formulas, sharp bounds, and explicit counterexamples where published claims failed.",
+    "honest_size": "wall",
+    "honest_size_reason": "Settles six open problem families from a published list with full machine-checked proofs and counterexamples.",
+    "if_scaled": "If extended to the remaining problems in the same collection, this work could yield a full formal library of sharp Euclidean and affine geometry theorems.",
+    "limits": "Covers the six named problem families from arXiv:1003.2153 and has not yet undergone independent external peer review."
+  }
+}
