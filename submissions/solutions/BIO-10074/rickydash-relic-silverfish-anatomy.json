@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10074",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "For the published relic-silverfish head-anatomy data, I derive a topology-independent parsimony bound. Placing Tricholepidion below the split between other silverfish and winged insects costs at least one extra change in the NEXUS matrix and at least three in the workbook, assuming winged-insect monophyly and the stated character coding.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "proof_file": "artifacts/rickydash-relic-silverfish-anatomy/repro.json",
+  "reduction": {
+    "target": "The minimum excess unordered-parsimony cost of the early-branch hypothesis across every possible winged-insect topology.",
+    "argument": "For each character, allow every possible Fitch root set on the winged subtree and compare the candidate attachments on the remaining four subtrees. Summing the per-character lower bounds gives an inequality valid for every backbone. Applying it at the optimum of the early-branch hypothesis bounds separately optimized trees. Two independently scored input files, the vector-extracted published tree, and all pairwise winged comparators are included."
+  },
+  "references": [
+    "https://doi.org/10.1186/1742-9994-11-16",
+    "https://doi.org/10.15407/zoo2026.04.383"
+  ]
+}
