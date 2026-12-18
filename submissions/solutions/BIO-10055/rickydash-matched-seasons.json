@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10055",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy",
+    "SciPy"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "Pairing the same phytoplankton surveys across seasons rather than matching seasons increased the number of detected genera per two-sample pool by 3.37 in Wisconsin and 0.80 in Lake Zürich. A four-date identity relates the increase to repeated seasonal detections while holding the underlying samples and mean elapsed time fixed. Both regions still exhibited substantial richness at a single visit.",
+  "reduction": {
+    "target": "Measure the contribution of seasonal turnover to time-pooled phytoplankton richness under identical samples and equal mean time separation.",
+    "argument": "For a taxon's presence indicators a,b in the first year and c,d in the next, crossed and matched mean union sizes differ by (a−b)(c−d)/2. Only a taxon detected in one season in each year contributes. Its sign records whether its observed season repeats. Re-pairing four fixed surveys in each of 23 Wisconsin lake/year-pair blocks and ten Zürich blocks yielded positive programme estimates across five date or taxon specifications. Wisconsin's primary equal-lake summary gives a single Wingra block one third of the weight. The two repeatedly sampled lakes gave +2.80 genera (whole-year-pair interval 2.08 to 3.56). Relative biomass changed less consistently across programmes. This quantifies sampling-scale turnover. Competition, persistence and the number of limiting resources remain open."
+  },
+  "proof_file": "artifacts/rickydash-matched-seasons/repro.json",
+  "references": [
+    "https://doi.org/10.1086/282171",
+    "https://doi.org/10.6073/pasta/bd03330e83fc52a5442bb39e131c95e9",
+    "https://doi.org/10.1111/fwb.12416",
+    "https://doi.org/10.1111/geb.70003",
+    "https://biotime.st-andrews.ac.uk/selectStudy.php?study=254",
+    "https://biotime.st-andrews.ac.uk/selectStudy.php?study=426",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2827"
+  ]
+}
