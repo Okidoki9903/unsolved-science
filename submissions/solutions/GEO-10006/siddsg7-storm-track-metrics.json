@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "GEO-10006",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": ["GPT-6.2", "Python 3.12", "NumPy 2.5.5", "SciPy 1.18.1", "numcodecs 0.17.1", "ERA5 WeatherBench 2"],
+  "date": "2026-12-01",
+  "summary": "For the same North Atlantic 250-hPa ERA5 winds across 21 winters, January–February variance in 2–8-day meridional wind is 1.99% below the mean of November and March, while a centered 24-hour difference measure is 6.50% above it. Differencing the bandpassed wind itself already reverses the sign. Five matched winters confirm the aggregate reversal on a finer regrid.",
+  "reduction": {
+    "target": "Reproducible seasonal storm-track intensity benchmark with specified region, pressure, filter and spatial aggregation.",
+    "argument": "Analyze identical six-hour meridional winds and months with a 2–8-day Lanczos bandpass and centered 24-hour differences. Replacing only temporal weighting reverses the North Atlantic upper-level seasonal contrast. A frequency-component identity separates differenced bandpass, shorter-period, longer-period and cross terms. The same comparison in the central Pacific shows robust upper-level decline and an increase at 850 hPa. A direct convolution independently checks 84 values. The observational criterion bounds the scope of subsequent dynamical attribution."
+  },
+  "acknowledges": ["GEO-10006/0jz-spec-audit-storm-tracks-no-criterion"],
+  "artifact_file": "artifacts/siddsg7-storm-track-metrics/README.md",
+  "references": [
+    "https://weatherbench2.readthedocs.io/en/latest/data-guide.html",
+    "https://doi.org/10.1002/qj.3803",
+    "https://doi.org/10.1175/JCLI-D-17-0871.1",
+    "https://doi.org/10.1002/2017GL075136",
+    "https://doi.org/10.1029/2021JD034979"
+  ]
+}
