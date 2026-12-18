@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10066",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "OpenAI preprint (23 Sep 2026) claims unique global smooth solutions of 3D one-species relativistic Vlasov–Maxwell for large compactly supported data.",
+  "spec_issue": {
+    "loophole": "The card says only 'regularity of solutions' and fixes no model, data class or solution notion. Theorem 1.1 of the OpenAI preprint dated September 23, 2026 claims a specific large-data result for the three-dimensional one-species relativistic system that the card does not record. The excerpt shows no peer review or independent verification.",
+    "proposed_fix": "Record as a reported theorem: per Theorem 1.1, every smooth admissible datum for the three-dimensional one-species relativistic Vlasov–Maxwell system yields a unique global classical solution. Admissible means the particle density is compactly supported and the fields have finite energy and bounded derivatives of all orders. On each finite [0,T], f, E and B are smooth, f has compact phase-space support, and both divergence constraints hold. The reviewer task is to check the momentum-support bound on every finite interval, which feeds the Glassey–Strauss continuation criterion (hypotheses verified in Section 10.5), with no size or symmetry restriction on the data. A large datum whose particle density has a rapidly decaying but non-compact momentum tail (the class Schaeffer treats only under smallness) lies outside the admissible class. A correct card must not say Theorem 1.1 covers it. Attribute this result to the cited preprint and record independent proof review separately."
+  },
+  "artifact_file": "artifacts/davegoldblatt-rvm-3d-one-species-large-data-global-classical/source_check.py",
+  "references": [
+    "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Global-classical-solutions-of-the-three-dimensional-relativistic-Vlasov-Maxwell-system-September-23-2026/paper.pdf",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Analysis"
+  ]
+}
