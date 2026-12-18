@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from unittest.mock import Mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -155,6 +156,42 @@ class ExpertReviewPipelineTests(unittest.TestCase):
             matched = ori.match_watchers(pkt, ori.load_watchers(watchers_file))
             self.assertEqual(len(matched), 5)
             self.assertNotIn("unbowedgod", matched)
+
+    def test_issue_routing_finds_existing_request_on_second_page(self) -> None:
+        pkt = self._pilot_packet()
+        existing = {
+            "number": 1,
+            "html_url": "https://github.com/org/repo/issues/1",
+            "body": ori.build_issue_body(pkt, []),
+        }
+
+        def respond(method: str, path: str, payload: dict | None):
+            if method == "GET" and path.startswith("/repos/org/repo/issues?"):
+                if path.endswith("&page=2"):
+                    return 200, [existing]
+                return 200, [{"number": n} for n in range(101, 1, -1)]
+            if method == "GET" and "/labels/" in path:
+                return 200, {}
+            if method == "POST" and path == "/repos/org/repo/issues":
+                return 201, {"number": 102}
+            self.fail(f"unexpected request: {method} {path}")
+
+        requester = Mock(side_effect=respond)
+        result = ori.open_review_issue_for_packet(pkt, repo="org/repo", requester=requester)
+
+        self.assertEqual(result["action"], "skipped_existing")
+        self.assertEqual(result["issue_number"], 1)
+        self.assertEqual([call.args[0] for call in requester.call_args_list], ["GET", "GET"])
+
+    def test_issue_routing_aborts_when_existing_requests_cannot_be_listed(self) -> None:
+        pkt = self._pilot_packet()
+        requester = Mock(return_value=(403, {"message": "API rate limit exceeded"}))
+
+        with self.assertRaisesRegex(RuntimeError, r"GitHub issue lookup failed \(403\)"):
+            ori.open_review_issue_for_packet(pkt, repo="org/repo", requester=requester)
+
+        requester.assert_called_once()
+        self.assertEqual(requester.call_args.args[0], "GET")
 
     def test_no_external_http_post_anywhere_in_review_generators(self) -> None:
         """Guardrail: review scripts must never POST to any non-GitHub host."""
