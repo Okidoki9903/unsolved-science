@@ -131,6 +131,12 @@ class InvalidClaims(unittest.TestCase):
         r = run(payload(2, BELL, {"probabilities": {"00": 0.6, "11": 0.4}}))
         self.assertEqual(r["status"], "claims_failed")
 
+    def test_probability_outside_unit_interval_is_invalid(self) -> None:
+        for bits, value in (("0", 1.0001), ("1", -0.0001)):
+            with self.subTest(bits=bits, value=value):
+                with self.assertRaisesRegex(qv.PayloadError, "probability.*must be in"):
+                    run(payload(1, [], {"probabilities": {bits: value}}, tolerance=0.001))
+
     def test_unlisted_mass_fails(self) -> None:
         self.assertFalse(run(payload(2, BELL, {"probabilities": {"00": 0.5}}))["all_claims_hold"])
 
