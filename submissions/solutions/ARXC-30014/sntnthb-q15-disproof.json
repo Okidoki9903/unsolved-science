@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30014",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Unconditionally disproves Question 15 (Search-to-Profile Reduction Conjecture, Section 7) of A. Romashchenko, A. Shen, and M. Zimand, 27 Open Problems in Kolmogorov Complexity (arXiv:2203.15109v1). Completely disjoint from Question 5 (open PR #2627). Question 15 asks whether a probabilistic polynomial-time algorithm, given (x_1, ..., x_k) and the complexity profile of (x_1, ..., x_k, y_1, ..., y_m), can find (y'_1, ..., y'_m) with logarithmically close profile. We prove the conjecture is unconditionally false already for (k, m) = (2, 1) (and hence for all k >= 2, m >= 1), not only for PPT algorithms with O(log n) precision, but for every total computable (clocked) probabilistic algorithm and even linear precision delta*n (delta < 1/5). The entire proof is formalized over pure Nat arithmetic in 1,998 lines of standalone Init-only Lean 4.36.0 (zero real analysis, zero external imports, zero custom axioms): (1) rigidity_common_info forces every valid output y' into a polynomial-sized set Y_q of size <= 2 n^K; (2) heavy_hitter_le bounds the computable heavy-hitter set H by |H| <= D*L = 72 n^{2K+1}, excluding H from valid outputs; (3) moment_concentration_sampling proves an exact discrete r-th falling-moment concentration bound for sampling without replacement, lifted via slice uniformity on S_N to exists_good_bijection_pair with explicit threshold n_0 = 16(K+12)^2 (asymptotic_parameters_exist); (4) disproof_Q15_search_to_profile fixes the lexicographically first computable good bijection pair (pi_1, pi_2), showing Y_q \\ H covers at most (1/4) m^2 pairs on every q-slice and thus misses at least one Kolmogorov-random pair (x_1, x_2) = (pi_1(p,q), pi_2(q,r)).",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Unconditionally disproves Question 15 (Search-to-Profile Reduction Conjecture) of arXiv:2203.15109v1 for all k >= 2, m >= 1 and all total computable probabilistic algorithms, formalized in pure Nat Lean 4 via exact discrete r-th moment concentration."
+  },
+  "impact": {
+    "what": "Unconditionally disproves Question 15 (Search-to-Profile Reduction Conjecture) of arXiv:2203.15109v1 for (k, m) = (2, 1) against every clocked computable probabilistic algorithm in standalone Lean 4.",
+    "why_it_matters": "Resolves Question 15 of Romashchenko-Shen-Zimand's 27 Open Problems in Kolmogorov Complexity and pinpoints (k, m) = (2, 1) as the exact threshold where search-to-profile reductions fail.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 1,998-line standalone Init-only Lean 4.36.0 formalization over pure Nat proving rigidity, heavy-hitter removal, exact discrete r-th moment concentration without replacement, slice uniformity, and pigeonhole escape.",
+    "if_scaled": "This pure-Nat r-th falling-moment concentration and computable good-bijection technique could help formalize further common-information lower bounds and non-extractability theorems in Kolmogorov complexity.",
+    "limits": "Resolves Question 15 (Section 7) of the 27-problem collection arXiv:2203.15109v1; other problems (including Question 5 / PR #2627) remain separate, and partial non-computable-time search under exact-profile promises is not ruled out."
+  },
+  "proof_file": "artifacts/sntnthb-q15-disproof/DisproofQ15.lean",
+  "artifact_file": "artifacts/sntnthb-q15-disproof/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2203.15109",
+    "https://github.com/sntntHb/kolmogorov-q15-disproof-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30014",
+    "subproblem": "Unconditional disproof of Question 15 (Search-to-Profile Reduction Conjecture, Section 7) in arXiv:2203.15109v1 (excludes Question 5 / PR #2627)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "DisproofQ15.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "DisproofQ15.rigidity_common_info",
+        "DisproofQ15.heavy_hitter_le",
+        "DisproofQ15.moment_concentration_sampling",
+        "DisproofQ15.exists_good_bijection_pair",
+        "DisproofQ15.asymptotic_parameters_exist",
+        "DisproofQ15.disproof_Q15_search_to_profile"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-q15-disproof/verify_all.py"
+  }
+}
