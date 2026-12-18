@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21607",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Answers three of the twelve questions of the source (Zelinskii, Mat. Studii 30 (2008) 195-197) in the negative, so this is a reduction and not a solution of the whole entry. Lean 4 proves: every subset of the distinguished torus of C^n is linearly convex, hence every compact subset of R^n is homeomorphic to a linearly convex compact subset of C^n. Question 1 (if K in C^n is a linearly convex compact set with H^i(K) nonzero, is H^j(K) nonzero for all 0<j<i?): no for every n>=3, because the sphere S^(n-1) embeds as such a K; already S^2 in C^3. Question 2 ((n,m)-convex compact sets in R^n): no for (2n,2n-2), n>=3, by the same K, under both published versions of the interval length. Question 8 (compact K with all sections by complex m-planes linearly convex, m>1; is K linearly convex?): no for all 1<m<n, with K the disc {(t,t^2,...,t^n): |t|<=1}, whose proper plane sections are finite while every complex hyperplane through (0,...,0,1) meets it. Partial result on Question 9 (domains): under the same section hypothesis every boundary point of an open set D lies on a complex hyperplane missing D; exterior points are left open. The cohomology of the sphere is not in Mathlib: the linear convexity and the homeomorphism are unconditional in Lean, and the two textbook values H^(n-1)(S^(n-1)) != 0 and H^1(S^(n-1)) = 0 enter as hypotheses of the final statements for Questions 1 and 2. Questions 3 and 4 were settled by Znamenskij (2019) and are not claimed. The sphere problem in C^2 (Question 1a) and Questions 5-7, 10-12 are not addressed.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-linear-convexity/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-linear-convexity/LinearConvexity.lean",
+  "reduction": {
+    "target": "Questions 1, 2 and 8 (and part of 9) of doi:10.30970/ms.30.2.195-197",
+    "argument": "Torus: if z is not on the torus, some |z_j| differs from 1 and the hyperplane w_j = z_j misses the torus; if z is on the torus, the linear form sum conj(z_j) w_j takes the value n on the torus only at w = z, so its level hyperplane through z misses every subset not containing z. Any compact subset of R^n embeds in the torus by x -> (exp(i x_j/R)). With X = S^(n-1), n >= 3, the resulting K has H^(n-1) nonzero and H^j = 0 for 0 < j < n-1, which answers Question 1; a complex hyperplane is a real (2n-2)-plane of R^(2n), and [2n/(2n-2)] = 2n-(2n-2)-1 = 1, so the first interval (0;1] of Question 2 contains no l with H^l(K) nonzero. Question 8: on K = {(t,...,t^n): |t| <= 1} an affine form that vanishes on a proper plane L pulls back to a nonzero polynomial, so K meets L in a finite set, which is linearly convex in L. A hyperplane through (0,...,0,1) pulls back to c_n t^n + ... + c_1 t - c_n: if c_n = 0 the root t = 0 lies in the disc, otherwise the product of the roots has modulus 1 and some root lies in the closed unit disc. So K is not linearly convex. Question 9: at a boundary point q of D on the sphere of a ball inside D, a complex (m-1)-plane through q inside an m-plane L and missing D is tangent to the ball; varying L shows that the complex tangent hyperplane at q misses D; such q are dense in the boundary and limits of hyperplanes that miss an open set miss it."
+  },
+  "references": [
+    "https://doi.org/10.30970/ms.30.2.195-197",
+    "http://matstud.org.ua/texts/2008/30_2/195-197.pdf",
+    "https://www.imath.kiev.ua/~complex/sotrudniki/zelinskiy/monografia3.pdf",
+    "https://doi.org/10.2478/auom-2014-0025",
+    "https://doi.org/10.17516/1997-1397-2019-12-4-475-482",
+    "https://arxiv.org/abs/2111.01574"
+  ]
+}
