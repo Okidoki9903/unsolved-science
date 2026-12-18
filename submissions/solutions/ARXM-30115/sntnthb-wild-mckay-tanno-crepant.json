@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30115",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Problem 4.4 of Takehiko Yasuda, Open problems in the wild McKay correspondence and related fields (arXiv:2107.07073v1, source/McKay_Proceedings-4.tex lines 486-493; Adv. Stud. Pure Math. 88, 2023): whether there is a necessary condition in terms of Tanno's invariants D_V^(0), ..., D_V^(n-1) for the existence of a crepant resolution of A_k^d / (Z/p^n Z). The answer is YES: for any prime p >= 2, any n >= 1, and any faithful pseudo-reflection-free linear Z/p^n Z-representation V = bigoplus V_{d_alpha}, existence of a crepant resolution forces S_V^(n-1) = p (equivalently A_V^(n-1) = p and B_V^(n-1) = p^n, recovering Yasuda's D_V = p for n = 1). We prove: (1) universal base-p digit monotonicity S_V^(0) >= S_V^(1) >= ... >= S_V^(n-1) via a digit-swap involution (S_rep_antitone), collapsing Tanno's n convergence inequalities (arXiv:2101.06971, Thm. 1.1) to S_V^(n-1) >= p (tanno_convergence_collapse); (2) an exact discrepancy trichotomy across all subgroup strata H_k = p^(n-k) G showing S_V^(n-1) < p diverges, S_V^(n-1) = p gives discrep = 0, and S_V^(n-1) > p gives discrep >= 1 (main_discrepancy_trichotomy, crepant_resolution_necessary_condition); and (3) sharpness via p = 2, n = 2 where V_4 and V_3 + V_3 share identical Tanno invariants (2, 2) yet A^4/(Z/4Z) has a non-polynomial stringy motive with a pole at L = -1 (z4_same_tanno_invariants, z4_V4_not_polynomial_motive). Problem 7.3 (PR #2907) is excluded. Formalized in 1,957 lines of Init-only Lean 4.36.0 (standard axioms only) and cross-checked in Python.",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Proves universal base-p digit monotonicity, collapses Tanno's n convergence inequalities to S_V^(n-1) >= p, establishes the exact discrepancy trichotomy forcing S_V^(n-1) = p for crepant resolutions, and proves sharpness via Z/4Z."
+  },
+  "impact": {
+    "what": "Establishes the exact necessary condition S_V^(n-1) = p (A_V^(n-1) = p, B_V^(n-1) = p^n) for crepant resolutions of wild Z/p^n Z quotients via base-p digit monotonicity and a full stratum discrepancy trichotomy in Lean 4.",
+    "why_it_matters": "Resolves Yasuda's Problem 4.4 (arXiv:2107.07073v1), generalizing Yasuda's n=1 condition D_V = p to all prime powers p^n and collapsing Tanno's n convergence inequalities to a single top-level invariant.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 1,957-line standalone Init-only Lean 4.36.0 formalization of digit-swap monotonicity, injectivity of lower-jump residues, exact stratum v-value bounds for all k <= n, the discrepancy trichotomy, and Z/4Z sharpness.",
+    "if_scaled": "Combining the necessary condition S_V^(n-1) = p with polynomiality of the stringy motive could narrow the classification of which wild Z/p^n Z quotients actually have crepant resolutions.",
+    "limits": "Resolves Problem 4.4 of arXiv:2107.07073v1; Problem 7.3 is excluded. Gives the exact necessary condition in terms of Tanno's invariants and proves insufficiency via Z/4Z; sufficient geometric criteria for crepant resolutions are follow-up."
+  },
+  "proof_file": "artifacts/sntnthb-wild-mckay-tanno-crepant/TannoCrepantNecessary.lean",
+  "artifact_file": "artifacts/sntnthb-wild-mckay-tanno-crepant/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2107.07073v1",
+    "https://arxiv.org/abs/2101.06971",
+    "https://github.com/sntntHb/wild-mckay-tanno-crepant-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30115",
+    "subproblem": "Problem 4.4 of Yasuda (arXiv:2107.07073v1 lines 486-493): Necessary condition in terms of Tanno invariants for crepant resolutions of A_k^d/(Z/p^n Z) (excludes Problem 7.3)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "TannoCrepantNecessary.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "WildMcKayTanno.S_block_step_le",
+        "WildMcKayTanno.S_rep_antitone",
+        "WildMcKayTanno.S_block_top_le_tri",
+        "WildMcKayTanno.N_val_mod_injective",
+        "WildMcKayTanno.pk_mul_v_rep_ge",
+        "WildMcKayTanno.connected_higher_step_bound",
+        "WildMcKayTanno.step_one_divergence",
+        "WildMcKayTanno.step_one_canonical_bound",
+        "WildMcKayTanno.step_one_canonical_exact",
+        "WildMcKayTanno.step_one_terminal_bound",
+        "WildMcKayTanno.main_discrepancy_trichotomy",
+        "WildMcKayTanno.crepant_resolution_necessary_condition",
+        "WildMcKayTanno.tanno_convergence_collapse",
+        "WildMcKayTanno.z4_same_tanno_invariants",
+        "WildMcKayTanno.z4_V4_not_polynomial_motive"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-wild-mckay-tanno-crepant/verify_all.py"
+  }
+}
