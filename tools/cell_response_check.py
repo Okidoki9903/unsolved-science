@@ -278,7 +278,9 @@ def check_cell_response(
     s2_rel = str(outputs.get("stage2_expression_file") or "").strip()
     s2_sha = str(outputs.get("stage2_expression_sha256") or "").strip()
     if s2_rel or s2_sha:
-        if not (s2_rel and s2_sha):
+        if decoder_name.lower() == "none":
+            errs.append("cell_response_prediction.decoder_name must identify a decoder for Stage 2 outputs")
+        elif not (s2_rel and s2_sha):
             errs.append("stage2_expression_file and stage2_expression_sha256 must be provided together")
         else:
             if not SHA256_RE.fullmatch(s2_sha):
