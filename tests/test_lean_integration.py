@@ -12,6 +12,7 @@ import pathlib
 import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -91,7 +92,6 @@ class Matching(unittest.TestCase):
         harness = ("const state = {leanLibs: " + (ROOT / "web/data/lean-libraries.json").read_text(encoding="utf-8") + "};\n"
                    + js[start:end] + "\nconst P = " + json.dumps(sample) + ";\n"
                    "process.stdout.write(JSON.stringify(P.map(p => leanMatches(p).map(l => l.id))));")
-        import tempfile
         with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as fh:
             fh.write(harness)
         try:
@@ -101,6 +101,25 @@ class Matching(unittest.TestCase):
         js_ids = json.loads(out)
         py_ids = [[lib["id"] for lib in leanlib.matches(p)] for p in sample]
         self.assertEqual(js_ids, py_ids)
+
+
+class ModuleImports(unittest.TestCase):
+    def test_modified_imports_pass_static_scan_and_request_mathlib(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            proof = pathlib.Path(tmp) / "Example.lean"
+            for header in ("public import", "meta import", "import all", "public meta import"):
+                with self.subTest(header=header):
+                    proof.write_text(
+                        f"module\n{header} Mathlib.Data.Nat.Basic\n"
+                        "theorem demo_add : 1 + 1 = 2 := rfl\n",
+                        encoding="utf-8",
+                    )
+                    plan = pathlib.Path(tmp) / "plan"
+                    plan.write_text("", encoding="utf-8")
+                    self.assertEqual(lean_check.main([str(proof), "--plan", str(plan)]), 0)
+                    self.assertEqual(plan.read_text(encoding="utf-8"), "files=1\nmathlib=true\n")
+                    result = lean_check.check_file(proof, static_only=True)
+                    self.assertTrue(result.ok, result.errors)
 
 
 class StaticGate(unittest.TestCase):
