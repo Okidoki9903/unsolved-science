@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30156",
+  "contribution_type": "reduction",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "The recommendation 'Dynamic Data Protection' of the source (Section 3.5: predict when file keys will be used and evict those unlikely to be used soon) reduces to ski rental with predictions, proved in Lean 4. Keeping a key costs 1 per unit of time, evicting it costs R at the next use, a predictor guesses the gap. For every predictor that does not see the future, no policy is better than 2-competitive, even with an additive constant. The policy that trusts the predictor until its first costly error is exactly optimal when the predictions are correct and never costs more than 2*optimum + R; both factors are best possible. If every single gap must be handled without an additive constant, the exact trade-off is 1+lam against 1+1/lam. The theory is known (Karlin et al.; Purohit, Svitkina and Kumar; Wei and Zhang; others), the contribution is the reduction with formal proofs. The source is a survey with no precise problem, so this is not filed as a solution; no device measurements, deterministic policies only.",
+  "artifact_file": "artifacts/unbowedgod-key-eviction-ski-rental-lean4/REDUCTION.md",
+  "proof_file": "artifacts/unbowedgod-key-eviction-ski-rental-lean4/KeyEviction.lean",
+  "reduction": {
+    "target": "Ski rental with predictions (worst-case theory), plus estimating R and the predictor (empirical)",
+    "argument": "Section 3.5 of arXiv:2105.12613 recommends to predict when file keys will be used and to evict keys unlikely to be used soon, fetching them again as needed. Let exposure cost 1 per unit of time a key is in memory and let an eviction cost R at the next use. If the next use comes after a gap g and the key is evicted at idle time x, the cost is g if g < x and x + R otherwise: one round of ski rental, with a predicted gap y as advice; gaps and keys add up. The offline optimum is the sum of min(g, R) (opt_le_cost, exists_cost_eq_opt). Lower bound: given any policy and any predictor that is a function of the past, the adversary uses the key exactly when it has just been evicted, or after time 2R if it is never evicted; each gap then costs at least R and at least twice its optimum, so total <= c*optimum + b on all such sequences forces c >= 2 (two_le_of_competitive). Upper bound: evict after idle time R if y < R; if y >= R evict at once, until this has led to a costly error (g < R), and after idle time R from then on. With correct predictions every gap costs min(g, R) (trust_exact). In general every gap costs at most 2*min(g, R), except that the first costly error adds at most R (trust_robust). Single gap: evicting at lam*R if y >= R and at R/lam otherwise costs at most (1+lam)*optimum if y = g (consistent) and at most (1+1/lam)*optimum always (robust); conversely a rule that is (1+lam)-consistent must evict by lam*R when y = 3R, and a use at that moment costs (1+1/lam) times the optimum (frontier). What remains of the recommendation is empirical: the price R and the quality of the predictor."
+  },
+  "references": [
+    "https://arxiv.org/abs/2105.12613",
+    "https://arxiv.org/abs/2010.11443",
+    "https://arxiv.org/abs/1905.05655"
+  ],
+  "payload": {
+    "theorems": [
+      "KeyEviction.opt_le_cost",
+      "KeyEviction.exists_cost_eq_opt",
+      "KeyEviction.two_le_of_competitive",
+      "KeyEviction.trust_exact",
+      "KeyEviction.trust_robust",
+      "KeyEviction.consistent",
+      "KeyEviction.robust",
+      "KeyEviction.frontier"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/ARXC-30156/artifacts/unbowedgod-key-eviction-ski-rental-lean4/KeyEviction.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-12-01"
+}
