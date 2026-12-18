@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30066",
+  "contribution_type": "spec_audit",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "GPT-6.2"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "De Angelis’s published Neumann theorem bounds the Josephson small-viscosity error on a logarithmic time window. The audit marks this case as established and uses an exact linearized Neumann-mode calculation to show why a uniform-data acceptance criterion must name its regularity class.",
+  "spec_issue": {
+    "loophole": "De Angelis, arXiv:1509.03054v2 §4, asks for estimates of diffusion produced by the εu_xxt term in Eq. (1.2). The survey-level catalog criterion could credit a reproduction of the known fixed-interval estimate, or a single time/frequency check as a uniform small-viscosity theorem. De Angelis’s later Meccanica paper, Eqs. (2.9)–(2.10) and Theorem 5.2, treats identical Neumann and initial data on a fixed interval. For fixed α>0 and 0<k<α with |U_xxt|≤b, it gives sup_x |u_ε−U| ≤ Γ ε^(1−k/α) log(ε^(−k)) for 1≤t<log(ε^(−k)), with Γ independent of ε. The separate source questions of window transmission and boundary perturbations for Eq. (1.8) have different equations or conditions.",
+    "proposed_fix": "Record the theorem’s matched data, bound and time window as prior work. Require a claimed extension to specify the equation, boundary or interface conditions, initial-data regularity and compatibility, convergence norm, ε-independent constants, and time window. For a claim uniform over data, require a uniform regularity bound. A rejection test for an L∞-bounded displacement class in the zero-bias linearization uses x∈[0,1], homogeneous Neumann data, ν_n=2πn, ε_n=ν_n^(−2), initial displacement cos(ν_n x) and zero initial velocity. Each mode solves a″+d a′+(ν_n²+1)a=0, using d=α+1 for the viscous problem and d=α for the limit. Its coefficient at t=1 is e^(−d/2)[cos ω_d+(d/(2ω_d))sin ω_d], where ω_d=√(ν_n²+1−d²/4). Since ω_d−ν_n→0, the two coefficients converge to e^(−(α+1)/2) and e^(−α/2), giving a nonzero limit of the supremum error. This tests uniformity over varying data in the linearized problem. Fixed-data convergence and nonlinear claims require their own arguments."
+  },
+  "references": [
+    "https://arxiv.org/pdf/1509.03054v2#page=9",
+    "https://arxiv.org/abs/1602.09072v1",
+    "https://doi.org/10.1007/s11012-018-0906-3",
+    "https://arxiv.org/pdf/1810.08966v1#page=13",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1715"
+  ]
+}
