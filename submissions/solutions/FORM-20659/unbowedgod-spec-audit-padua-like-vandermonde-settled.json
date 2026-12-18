@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "github_handle": "unbowedgod",
+  "date": "2026-11-30",
+  "problem_id": "FORM-20659",
+  "contribution_type": "spec_audit",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "summary": "Spec audit of FORM-20659 (Bos, De Marchi, Waldron, DRNA 2 (2009), 1-15): the open problem was settled in print in 2014. The paper's only gap is Lemma 1 (a determinant factorization for even degree); Lemmas 2 and 3 and the product formula of Theorem 2 are derived there from it. De Marchi and Usevich (arXiv:1311.6455, Linear Algebra Appl. 449 (2014), 17-27) prove a more general factorization (Proposition 1) and apply it to Padua-like points, and de Camargo and De Marchi (DRNA 8 (2015), 1-11) state that the conjecture was proved there and that these determinants do not vanish. I read the inductive proof of Proposition 1 and checked the formula of Theorem 2 up to sign in exact arithmetic at random integer nodes for n = 2, 4, 6, 8.",
+  "spec_issue": {
+    "loophole": "The catalog lists the problem as an open frontier, with no statement beyond the title. The 2009 abstract says: 'We offer a partial proof that depends on a certain technical lemma (Lemma 1 below) which seems to be true but up till now a correct proof has been elusive', and the proof of Lemma 1 on page 9 reads 'This is precisely the gap in our overall proof. If a proof of this lemma can be provided then the formula we give below will be proven.' arXiv:1311.6455 says: 'The technical Lemma 1 [BMW09, Lemma 1], very important in that paper, was conjectured to be true but up to now a correct proof has not been given. This article provides a general proof of this (special) factorization'. The follow-up in DRNA 8 (2015) says the conjecture 'was recently proved by De Marchi and Usevich'. A new proof or formalization submitted here would repeat a published result.",
+    "proposed_fix": "Mark FORM-20659 as settled in the literature, citing arXiv:1311.6455 (LAA 449 (2014), 17-27). If the entry is kept, restate it as a formalization target, for example Proposition 1 of that paper. Do not accept a proof of Lemma 1 or Theorem 2 of the 2009 paper as a new solution."
+  },
+  "references": [
+    "https://www.maths.tcd.ie/EMIS/journals/DRNA/259.html",
+    "https://www.maths.tcd.ie/EMIS/journals/DRNA/pdf/bos-2009-otv.pdf",
+    "https://arxiv.org/abs/1311.6455",
+    "https://www.math.unipd.it/~demarchi/papers/Vandermondians_Padua_0305.pdf"
+  ]
+}
