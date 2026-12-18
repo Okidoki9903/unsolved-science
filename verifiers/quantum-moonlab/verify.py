@@ -126,9 +126,15 @@ PAULI = {"I": FIXED_1Q["i"], "X": FIXED_1Q["x"], "Y": FIXED_1Q["y"], "Z": FIXED_
 
 
 def _num(v: Any, what: str) -> float:
-    if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
         raise PayloadError(f"{what} must be a finite number")
-    return float(v)
+    try:
+        number = float(v)
+    except OverflowError:
+        raise PayloadError(f"{what} must be a finite number") from None
+    if not math.isfinite(number):
+        raise PayloadError(f"{what} must be a finite number")
+    return number
 
 
 def normalize_circuit(circuit: Any, n: int) -> list[dict[str, Any]]:
