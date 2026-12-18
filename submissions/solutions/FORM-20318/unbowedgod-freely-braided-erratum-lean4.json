@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20318",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "date": "2026-12-01",
+  "summary": "The entry is listed as open, but the source (Mansour, DMTCS 6 (2004) 461-470) solves the Green-Losonczy problem. Its main Theorem 1.3 states two closed forms for the generating function as equal, and they are not: the second one is false as printed. With C the Catalan series, the paper prints F = (1-3x-x^2+x^3-x^2(1+x)^2 C)/(1-4x-x^2). The denominator has to be 1-4x-x^4. The printed form has coefficient 3 at x^2 and 11 at x^3, while |S_2| = 2 and |S_3| = 6. Lean proves over Q[[x]]: the first form (the one in the abstract) equals the corrected form; it never equals the printed second form; the recurrence f(n+4) = 4f(n+3) + f(n) - c(n+2) - 2c(n+1) - c(n) with Catalan numbers c; and, by kernel-checked enumeration of the permutations avoiding 4321, 4231, 4312, 3421, that the first form gives the true counts 1, 1, 2, 6, 20, 71, 260 for n = 0..6. Scope: the enumeration theorem for all n is Mansour's and is not reproved in this file. I found no published erratum.",
+  "spec_issue": {
+    "loophole": "A verifier or benchmark built from the displayed Theorem 1.3 of the source can take the second closed form, F = (1-3x-x^2+x^3-x^2(1+x)^2 C(x))/(1-4x-x^2), as ground truth. That expression is wrong: it begins 1 + x + 3x^2 + 11x^3 + ..., so it already disagrees with |S_2| = 2, and it is not equal to the first closed form in the same display (Lean: FreelyBraided.printed_false, printed_coefficient). A correct enumeration would be rejected and a wrong one accepted. The entry is also listed as open although the source solves the question.",
+    "proposed_fix": "Mark the entry resolved by Mansour (2004) and record the statement with the corrected display: F = (1-3x-2x^2+(1+x)s)/(1-4x-x^2+(1-x^2)s) = (1-3x-x^2+x^3-x^2(1+x)^2 C)/(1-4x-x^4), where s = sqrt(1-4x) and C = (1-s)/(2x) (Lean: FreelyBraided.corrected). Equivalently f_0..f_3 = 1, 1, 2, 6 and f(n+4) = 4f(n+3) + f(n) - c(n+2) - 2c(n+1) - c(n) with c the Catalan numbers (FreelyBraided.recurrence, initial). A numeric verifier should check against direct enumeration of the permutations avoiding 4321, 4231, 4312 and 3421: 1, 1, 2, 6, 20, 71, 260, ... (count_0 to count_6, counts_agree)."
+  },
+  "artifact_file": "artifacts/unbowedgod-freely-braided-erratum-lean4/FreelyBraided.lean",
+  "proof_file": "artifacts/unbowedgod-freely-braided-erratum-lean4/FreelyBraided.lean",
+  "references": [
+    "https://doi.org/10.46298/dmtcs.327",
+    "https://dmtcs.episciences.org/327"
+  ]
+}
