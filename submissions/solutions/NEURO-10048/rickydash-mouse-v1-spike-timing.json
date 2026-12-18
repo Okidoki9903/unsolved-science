@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "NEURO-10048",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "Across 31 mice, adding within-neuron spike timing to spike counts improved five-frequency stimulus decoding from 43.86% to 56.18% on 6,634 held-out trials. The paired gain was 12.33 percentage points with a mouse-bootstrap 95% interval from 8.85 to 15.81.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "proof_file": "artifacts/rickydash-mouse-v1-spike-timing/repro.json",
+  "reduction": {
+    "target": "Measure decodable temporal-frequency information beyond exact one-second per-neuron counts in mouse primary visual cortex.",
+    "argument": "Using 16 independently selected V1 units per animal, fit count and count-plus-rhythmicity models on earlier stimulus blocks and test on the final block. Within-bin interval jitter preserves every count while erasing progressively coarser timing. The same decoder loses 2.55 accuracy points under 20 ms jitter and 12.27 under 100 ms jitter. Shuffling training labels within block and orientation returns accuracy to 20.80%."
+  },
+  "references": [
+    "https://doi.org/10.1038/s41586-020-03171-x",
+    "https://registry.opendata.aws/allen-brain-observatory/"
+  ]
+}
