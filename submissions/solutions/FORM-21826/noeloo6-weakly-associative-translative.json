@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21826",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Resolves Matkowski (2025, Aequat. Math. 99:2581-2597) Section 7 Eq. (7) for all r != 1 (g constant, M(x,y)=ry+c), homogeneous order p != 1, and all polynomial solutions of Eq. (1) over char-0 fields (deg <= 1 only); audits Remark 6 and Corollary 3 with counterexamples; constructs infinite nonlinear continuous and real-analytic families for Eq. (1) and Eq. (6) plus a rational strict-mean non-symmetric witness (general continuous Problems 1 and 2 explicitly noted as open).",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-weakly-associative-translative/README.md",
+  "proof_file": "artifacts/noeloo6-weakly-associative-translative/WeaklyAssociativeTranslative.lean",
+  "paper": "artifacts/noeloo6-weakly-associative-translative/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21826/weakly-associative-translative"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Classifies all translative (r != 1), homogeneous (p != 1), and polynomial solutions of Matkowski (2025) weakly associative means, constructs infinite nonlinear continuous and analytic families, and identifies counterexamples to Remark 6 and Corollary 3.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "Matkowski 2025 Aequat. Math. 99:2581-2597",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Classifies translative, homogeneous, and polynomial weakly associative means from Matkowski (2025), finds new nonlinear smooth families, and spots two published errors.",
+    "why_it_matters": "Gives functional-equation researchers exact classifications for structured classes and corrects two statements in the source paper.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves major structured cases and audits two published claims, while general continuous Problems 1 and 2 remain open.",
+    "if_scaled": "If paired with regularity-bootstrap arguments, these invariants and families could help resolve the full continuous classification.",
+    "limits": "General continuous Problems 1 and 2 of Matkowski (2025) remain open; independent external peer review is pending."
+  }
+}
