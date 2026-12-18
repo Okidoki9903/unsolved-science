@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21481",
+  "contribution_type": "spec_audit",
+  "github_handle": "StartupBros",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Python 3"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit of PHYS-21481: the entry wraps 'The Swampland Distance Conjecture for Kähler moduli', and the abstract reports a result and the catalog statement contains no question.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "Its only source is 'The Swampland Distance Conjecture for Kähler moduli' (doi:10.1007/jhep08(2019)075). The abstract says: 'In particular, we show that there are always charge orbits satisfying the distance conjecture that correspond to Kaluza-Klein towers along that circle.' The catalog statement contains no question, and the abstract reports a result. The card routes it to tier1_formal / exact_numeric_verifier, with the generic criteria string 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation, submitted via reproducible PR.', which names no object to prove or compute.",
+    "proposed_fix": "Give PHYS-21481 a statement that poses a checkable question, and criteria that name the object to prove or compute. If no open question can be stated from the source, archive the entry and keep the source as a literature reference."
+  },
+  "references": [
+    "https://doi.org/10.1007/jhep08(2019)075"
+  ]
+}
