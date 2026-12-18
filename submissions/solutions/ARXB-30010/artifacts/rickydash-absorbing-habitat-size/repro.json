@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30010",
+  "title": "No critical patch size in Wang\u2013Salmaniw\u2019s absorbing movement-only model",
+  "entrypoint": {
+    "script": "check.py",
+    "command": "python check.py replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "The steady-state theorem is analytic with a Lean proof of the real-valued flux argument. The modification that includes logistic growth has an analytic sign proof and deterministic finite-element corroboration on three meshes.",
+  "datasets": [
+    {
+      "name": "Published model and Open Problem 54; the calculations use mathematical equations",
+      "url": "https://arxiv.org/pdf/2201.09150v3",
+      "sha256": "5c85fd8c36dc493086dab0d797f964421fd494ef1f65fdd4b9a54a54e323cd7e",
+      "version": "arXiv:2201.09150v3",
+      "license": "See the source version at https://arxiv.org/abs/2201.09150v3"
+    }
+  ],
+  "files": [
+    {
+      "path": "DirichletFlux.lean",
+      "sha256": "1b84ef1519ec40baef187a25ff15a9cf79f8f87bccebb6f8bb90c1975b7593e4"
+    },
+    {
+      "path": "README.md",
+      "sha256": "ea923fc930255d4bbd2d8df8ba5d77ba26dfe002b4b90e274e21cda7457722f4"
+    },
+    {
+      "path": "check.py",
+      "sha256": "77da13e9f9a8015f9969081f2a6227dd1386796ce5604d9afe42ebb72e01f133"
+    },
+    {
+      "path": "proof.md",
+      "sha256": "a1a1ccb77cdc3a4283169bfb37f73d853d2a56bab0ea6fdc0a83dfe2a3f42119"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "f4662f127d78c15d68571c470088747d1634c1b317193e70819deef8589a3bbf"
+    },
+    {
+      "path": "results/branch.csv",
+      "sha256": "1299912ea0d6e9f9dd8e2adc54e050487e3298af8dbd7f8aa7704d33911f29e0"
+    },
+    {
+      "path": "results/results.json",
+      "sha256": "45383268899fe328d4d103e2977bf2978242cfb536fcc91c3167e4c72f76fdd6"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "branch_slope",
+      "value": -0.3531919434858041,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "finest_mesh_slope",
+      "value": -0.35330126516064375,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "finest_mesh_r_amplitude_0_02",
+      "value": 0.9929425768453868,
+      "output_file": "results/results.json"
+    }
+  ]
+}

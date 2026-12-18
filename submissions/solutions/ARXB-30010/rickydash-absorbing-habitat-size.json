@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30010",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "For the movement-only equation (2.9) with two absorbing endpoints, zero is the sole finite-energy steady state for every habitat length. The same holds componentwise for (2.10). In an explicit logistic extension, positive equilibria can bifurcate below the linear growth threshold for a normalized clipped top-hat.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/rickydash-absorbing-habitat-size/repro.json",
+  "proof_file": "artifacts/rickydash-absorbing-habitat-size/DirichletFlux.lean",
+  "reduction": {
+    "target": "Reduce the stated critical-domain-size question to a one-dimensional steady-flux identity valid for every bounded Lipschitz perception potential, and distinguish it from the model with births.",
+    "argument": "At a steady state the flux J is constant. The derivative of u times exp(-V/d) is (J/d)exp(-V/d). Both boundary values vanish, forcing J and then u to vanish. The proof applies to the normalized top-hat and coupled species. For the separately specified logistic extension, the bifurcation slope is negative at L=π, d=κ=1, R=1/4, γ=3 by an explicit rational bound."
+  },
+  "references": [
+    "https://arxiv.org/abs/2201.09150v3",
+    "https://doi.org/10.1016/0022-1236(71)90015-2"
+  ]
+}
