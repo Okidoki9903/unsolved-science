@@ -60,6 +60,18 @@ def errors_of(path: pathlib.Path, **kw) -> list[str]:
 
 
 # --------------------------------------------------------------------------- fixtures
+class FixtureDiscovery(unittest.TestCase):
+    def test_empty_directory_cannot_pass_negative_selftest(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            command = [sys.executable, str(ROOT / "tools" / "sci_check.py"), directory]
+            ordinary = subprocess.run(command, capture_output=True, text=True)
+            negative = subprocess.run(command + ["--expect-fail"], capture_output=True, text=True)
+
+        self.assertEqual(ordinary.returncode, 0, ordinary.stdout + ordinary.stderr)
+        self.assertEqual(negative.returncode, 1, negative.stdout + negative.stderr)
+        self.assertIn("No artifacts found for --expect-fail", negative.stderr)
+
+
 @needs_deps
 class SelfTestFixtures(unittest.TestCase):
     def test_every_should_pass_fixture_passes(self) -> None:
