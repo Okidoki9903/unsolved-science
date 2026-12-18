@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21258",
+  "contribution_type": "spec_audit",
+  "github_handle": "SkyMason",
+  "date": "2026-12-01",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "CPython 3.11 and NumPy 1.26.4",
+    "WHOI BGEP ship CTD profiles"
+  ],
+  "summary": "Five Beaufort Gyre cruises supplied 124 usable casts in the study sector. Only two grid cells recur exactly across the five years. At six fixed centers with a cast within 50 km every year, mean upper-200-m freshwater-equivalent thickness rose 0.260748 m/year using all eligible casts and 0.258777 m/year using the repeat-location subset. The sample, interpolation, flag stratum and alternative match radii are explicit.",
+  "artifact_file": "artifacts/skymason-beaufort-repeat-stations/README.md",
+  "spec_issue": {
+    "loophole": "An annual freshwater trend can change when survey footprints or spatial matching criteria change. Identical coarse cells have almost no five-survey overlap here. Treating all stations as a common panel, or silently relaxing an exact match, obscures that support limitation.",
+    "proposed_fix": "Hold the evaluation centers, area weights, upper depth and reference salinity fixed. Separate all-station and repeat-location fits at each match radius. Show spatial support or an explicit insufficient-overlap outcome, and publish cast counts, archive flags, annual values and both slopes."
+  },
+  "references": [
+    "https://doi.org/10.1175/BAMS-D-23-0129.1",
+    "https://www2.whoi.edu/site/beaufortgyre/data/ctd-and-geochemistry/",
+    "https://www2.whoi.edu/site/beaufortgyre/data/freshwater-content-gridded-data/"
+  ],
+  "payload": {
+    "cruise_years": [
+      2006,
+      2012,
+      2015,
+      2018,
+      2019
+    ],
+    "retained_casts": 124,
+    "exact_common_cells": 2,
+    "matched_50km_centers": 6,
+    "all_m_per_year": 0.260748,
+    "repeat_m_per_year": 0.2587774
+  }
+}
