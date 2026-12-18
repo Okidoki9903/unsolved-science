@@ -1,0 +1,11 @@
+# A three-cut free-disposal allocation whose cut points admit no complete envy-free allocation
+
+Split [0,1] into quarters Q1 through Q4. Use constant densities within each quarter and quarter values in twelfths of (4,3,3,2) for A, (3,4,3,2) for B, and (3,3,4,2) for C. Give Q1, Q2 and Q3 to A, B and C respectively, and leave Q4 unallocated. Each agent values its share at 4/12 and each other share at 3/12. In a complete assignment of the four quarters, an empty bundle causes envy. The remaining assignments therefore have bundle sizes 2, 1 and 1. An agent holding quarter r, with the other singleton holding s, avoids envying the two-quarter bundle only if 2v(r)+v(s) is at least 12. Its maximum is 11. Consequently zero of the 81 complete assignments are envy-free. For cuts at 9/32 and 19/32, assign the three intervals from left to right to A, B and C. In units of 1/96 of the cake value, the valuation rows for the three bundles are (35,30,31), (28,37,31) and (27,33,36). Each diagonal entry is the largest in its row. The verifier enumerates the fixed-quarter assignments and checks the connected allocation by exact integration.
+
+## Acceptance rule
+
+State both questions for a cake modeled as an interval with normalized, nonnegative, nonatomic additive valuations accessible by evaluation and cut queries. Require complete allocation and envy-freeness for every valuation profile, with termination after finitely many queries on each profile. Ask separately whether three agents can be served using at most three cuts or at most four cuts, and whether four agents can be served using at most two connected components per agent. Label any fixed-cut assignment test as an instance-level result. Credit a protocol guarantee only if the protocol chooses its cuts through the allowed queries and satisfies the allocation requirements on every profile.
+
+Run `python3 check.py` to reproduce the numerical example.
+
+[1 2 Segal-Halevi, Erel; Hassidim, Avinatan; Aumann, Yonatan (2016-11-19). "Waste Makes Haste". ACM Transactions on ](https://arxiv.org/abs/1511.02599) · [↑ Stromquist, Walter (2008). "Envy-free cake divisions cannot be found by finite protocols" (PDF) . Electronic Jour](https://doi.org/10.37236/735)
