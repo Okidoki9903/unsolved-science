@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20388",
+  "contribution_type": "solution",
+  "github_handle": "raidwaleed",
+  "models_or_engines": ["Claude Opus 5.5", "Lean 4.33.1", "Mathlib v4.33.1"],
+  "summary": "Lean 4 formalization of the published answer to Problem 3 of Gray and MacDougall (2009), restated as Open problem 1 by Marimuthu and Kumar (2015): it cannot be proven that the graphs (2t-1)C3 u C4, or (2t)C3 u C5, never have an E-super vertex magic labeling, because both claims are false. The file defines E-super vertex magic labelings for any finite simple graph (Mathlib SimpleGraph). It builds the graphs as disjoint unions of Mathlib cycle graphs and proves a general lemma that turns a table of labels on a union of cycles into such a labeling. It then checks two explicit witnesses with decide: 5C3 u C4 (t = 3, magic constant 49) and 4C3 u C5 (t = 2, magic constant 44). These are the duals of labelings of Holden, McQuillan and McQuillan (2009). Only these two instances are formalized. The existence for all t >= 3 and all t >= 2, and the non-existence for C3 u C4, 3C3 u C4 and 2C3 u C5, are not. The result is published, not new.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "references": [
+    "https://doi.org/10.1016/j.amc.2015.06.096",
+    "https://doi.org/10.1016/j.disc.2009.04.031",
+    "https://doi.org/10.1016/j.disc.2008.12.020"
+  ],
+  "artifact_file": "artifacts/raidwaleed-esuper-magic-cycle-unions/SOLUTION.md",
+  "proof_file": "artifacts/raidwaleed-esuper-magic-cycle-unions/ESuperMagicCycleUnions.lean"
+}
