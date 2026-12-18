@@ -2,9 +2,14 @@
 """Tests for catalog statement_status='missing' tagging and progress accounting (audit item 11)."""
 from __future__ import annotations
 
+import contextlib
+import io
+import json
 import pathlib
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -13,6 +18,20 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_community as bc  # noqa: E402
 import submission_lib as sl  # noqa: E402
 import validate_problems as vp  # noqa: E402
+
+
+class CatalogManifestTests(unittest.TestCase):
+    def test_shards_must_be_a_nonempty_array(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = pathlib.Path(tmp) / "catalog_manifest.json"
+            for data in ({}, {"shards": None}, {"shards": {}}, {"shards": []}):
+                with self.subTest(manifest=data):
+                    manifest.write_text(json.dumps(data), encoding="utf-8")
+                    output = io.StringIO()
+                    with patch.object(vp, "MANIFEST_PATH", manifest), contextlib.redirect_stdout(output):
+                        self.assertEqual(vp.main(), 1)
+                    self.assertIn("catalog_manifest.json", output.getvalue())
+                    self.assertIn("shards", output.getvalue())
 
 
 class CatalogStatementStatusTests(unittest.TestCase):

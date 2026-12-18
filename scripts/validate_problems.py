@@ -48,6 +48,11 @@ def main() -> int:
     subfields = json.loads(SUBFIELDS_PATH.read_text(encoding="utf-8"))
     sf_by_id = {s["id"]: s for s in subfields}
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    shards = manifest.get("shards") if isinstance(manifest, dict) else None
+    if not isinstance(shards, list) or not shards:
+        print("ECHEC DE VALIDATION :")
+        print("  - catalog_manifest.json : shards doit être un tableau JSON non vide")
+        return 1
 
     errors: list[str] = []
     seen_ids: set[str] = set()
@@ -55,7 +60,7 @@ def main() -> int:
     total_checked = 0
     missing_statements = 0
 
-    for shard in manifest["shards"]:
+    for shard in shards:
         shard_file = WEB_DIR / shard["path"].lstrip("./")
         if not shard_file.exists():
             errors.append(f"Shard manquant : {shard_file}")
@@ -114,7 +119,7 @@ def main() -> int:
         return 1
 
     print(
-        f"OK : {total_checked:,} problèmes validés dans {len(manifest['shards'])} shards "
+        f"OK : {total_checked:,} problèmes validés dans {len(shards)} shards "
         f"sur {len(domains_covered)}/6 domaines SciNet "
         f"({total_checked - missing_statements:,} avec énoncé, {missing_statements:,} statement_status=missing, 0 erreur)."
     )
