@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HUM-20003",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": ["GPT-6.2", "Python 3 standard library", "SQLite"],
+  "date": "2026-12-01",
+  "summary": "Collates all 5,165 WikiHan evaluation rows to their source pronunciations. The exact one-answer bound on the released first choices forces at least 189 errors from identical daughter evidence. Keeping the recorded variants as additional evidence reduces the bound to 84 errors. Of 1,033 published test rows, 141 have an identical released input in training.",
+  "spec_issue": {
+    "loophole": "A protoform benchmark can score observationally identical daughter evidence against different reference labels, and row-level splits can mix train-recurrent input signatures with novel ones. On the fixed WikiHan rows the forced-error bound changes from 189 to 84 when source pronunciation variants are retained alongside the released tokens. A train-only exact lookup covers 141 published test rows and matches the reference on 74.",
+    "proposed_fix": "Specify the daughter input representation, missingness, treatment of pronunciation variants, tone, and other permitted evidence. Report exact-score collision bounds plus separate train-recurrent and novel-input scores. Use the supplied group-disjoint split for a novel-input benchmark. It preserves the original row counts, grouping rows by character and three pronunciation representations."
+  },
+  "acknowledges": ["HUM-20003/jakeybakeypants-spec-audit-held-out-loanword-detection"],
+  "artifact_file": "artifacts/siddsg7-wikihan-collisions/README.md",
+  "references": [
+    "https://doi.org/10.12688/openreseurope.16804.2",
+    "https://aclanthology.org/2022.coling-1.314/",
+    "https://aclanthology.org/2024.acl-long.788/",
+    "https://github.com/cmu-llab/dpd/tree/45a8efae7cbb36feedf1beda1f70e33dd021a4b9/data/chinese_wikihan2022",
+    "https://github.com/cmu-llab/meloni-2021-reimplementation/blob/ebf1636ba84916cc5eb783ed450465947680ac26/data/chinese_wikihan2022.tsv"
+  ]
+}
