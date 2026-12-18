@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -177,6 +178,33 @@ class LiveCatalogTests(unittest.TestCase):
         self.assertTrue(all(r["line_count"] <= mp.MAX_READY_LINES for r in ready))
         self.assertTrue(all(r["hygiene"]["static_ok"] for r in ready))
         self.assertTrue(all(r["hygiene"]["has_mathlib_import"] for r in ready))
+
+
+class AlternateRootTests(unittest.TestCase):
+    def test_invalid_verified_feed_reports_path_and_does_not_write_pack(self) -> None:
+        for content in (None, b"{", b"\xff", b"{}", b'{"entries": [null]}'):
+            with self.subTest(content=content), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                feed = root / "web" / "data" / "verified.json"
+                if content is not None:
+                    feed.parent.mkdir(parents=True)
+                    feed.write_bytes(content)
+                out = root / "out"
+                result = subprocess.run(
+                    [sys.executable, str(ROOT / "scripts" / "mathlib_prep.py"),
+                     "--root", str(root), "--output-dir", str(out)],
+                    capture_output=True, text=True, check=False,
+                )
+                self.assertEqual(result.returncode, 1)
+                self.assertTrue(result.stderr.startswith("error:"), result.stderr)
+                self.assertIn(str(feed.resolve()), result.stderr)
+                self.assertFalse(out.exists())
+
+    def test_empty_verified_feed_is_valid(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_feed(root, [])
+            self.assertEqual(mp.load_verified_lean_entries(root), [])
 
 
 if __name__ == "__main__":
