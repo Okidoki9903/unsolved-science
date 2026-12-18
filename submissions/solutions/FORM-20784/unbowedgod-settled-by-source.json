@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20784",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit: FORM-20784 lists as open a question that its source (Zhou and Tan, J. Fuzhou Univ. 34 (2006) 313-315) proves, according to its abstract: over a commutative incline, a_ii >= a_jk for all i, j, k implies A^(n-1) = adj(A). The question matches Problem 1.2 (attributed to Duan, 2004) in arXiv:1205.6891, whose Theorem 3.3 proves it again in greater generality. The full text of the 2006 paper was not available; its abstract and the arXiv paper were read.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The entry has status 'open' but states no problem, and the evidence shows the question is settled. (1) The journal's abstract page for the source says the paper proves that an n by n matrix A over a commutative incline with a_ii >= a_jk for all 1 <= i, j, k <= n satisfies A^(n-1) = adj(A). (2) arXiv:1205.6891, Section 1, attributes to Duan (2004) the open Problem 1.2: 'Does the equality A^(n-1) = adj(A) hold for an n x n matrix A over an incline satisfying a_ii >= a_jk for all i, j, k in n?' The hypothesis and the conclusion are the same as in the 2006 abstract. (3) Theorem 3.3 of arXiv:1205.6891 proves it over every commutative additively idempotent semiring, and Remark 3.4 says 'Theorem 3.3 solves Problem 1.2'. The same paper answers Duan's Problem 1.1 negatively (Theorem 3.5 and Remark 3.6). The title 'An open problem on incline matrices' names the question that the paper answers. The link between the 2006 title and Duan's Problem 1.2 is inferred from the identical statements, because the full text was not available.",
+    "proposed_fix": "Mark FORM-20784 as settled, citing Zhou and Tan (2006) and Theorem 3.3 of arXiv:1205.6891, or restate it as an explicit formalization task for that theorem with the prior art listed. A statement should fix the definitions: commutative incline, adj(A) with (i,j) entry the permanent of A with row j and column i deleted, and n >= 2."
+  },
+  "references": [
+    "https://openalex.org/W2381305105",
+    "https://xbzrb1.fzu.edu.cn/ch/reader/view_abstract.aspx?file_no=20060377&flag=1",
+    "https://arxiv.org/abs/1205.6891"
+  ]
+}
