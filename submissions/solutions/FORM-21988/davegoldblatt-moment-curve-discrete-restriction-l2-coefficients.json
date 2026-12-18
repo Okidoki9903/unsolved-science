@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21988",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Theorem 4.1: weighted L^p bound on balls of radius ≳N^n for exponential sums along the moment curve with arbitrary coefficients, via their l^2 norm.",
+  "spec_issue": {
+    "loophole": "The catalog calls the paper an open frontier, but its title result (Theorem 1.1) and the discrete restriction estimate Theorem 4.1 (PDF p. 4) are proved. No concrete statement, hypotheses or uniformity requirement appears in the catalog entry.",
+    "proposed_fix": "Reproduce Theorem 4.1 (PDF p. 4): for points t_i in ((i−1)/N, i/N], 1≤i≤N, every R≳N^n, every ball B_R in R^n, complex a_i and p≥2, bound the w_{B_R}-weighted, |B_R|-normalised L^p norm of Σ a_i e(x_1 t_i+…+x_n t_i^n) by (N^ε + N^{(1/2)(1−n(n+1)/p)+ε}) times the l^2 norm of (a_i). Success means deriving this from the decoupling inequality Theorem 1.2 with an implicit constant independent of N, R and the a_i. An argument handling only a_i=1 is insufficient. That special case is what feeds Corollary 4.2 and the solution count, but Theorem 4.1 demands a constant uniform over all complex coefficient vectors, measured by their l^2 norm."
+  },
+  "artifact_file": "artifacts/davegoldblatt-moment-curve-discrete-restriction-l2-coefficients/source_check.py",
+  "references": [
+    "https://doi.org/10.4007/annals.2016.184.2.7",
+    "https://arxiv.org/pdf/1512.01565"
+  ]
+}

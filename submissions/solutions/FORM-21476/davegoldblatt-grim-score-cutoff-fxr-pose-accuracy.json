@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21476",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "In the D3R GC2 FXR set, GRIM interaction-graph scores of top-ranked poses do not separate near-native from badly placed poses.",
+  "spec_issue": {
+    "loophole": "The catalog frames a retrospective D3R Grand Challenge 2 evaluation as an open theoretical frontier; the excerpt supplies only per-ligand pose-selection accuracy (rmsd to the X-ray solution, Table 1, page 21) and descriptors of GRIM top-ranked poses (Table 2, page 22) for 36 and 35 FXR agonists respectively.",
+    "proposed_fix": "Using Table 2 (p. 22: GRIMscore, Npol, Tc, template PDB entry and rmsd for 35 ligands), whose rmsd column reproduces the GRIM-1 column of Table 1 (p. 21) for every overlapping ligand (FXR_1 4.00, FXR_2 7.31, FXR_3 7.76, FXR_4 3.89, FXR_5 0.48, FXR_6 0.75, FXR_7 1.11, FXR_8 3.88, FXR_9 1.19), test whether any fixed threshold or monotone rule on GRIMscore alone classifies a top-ranked GRIM pose as near-native (rmsd <= 2 A) versus not near-native (rmsd > 2 A). Success = a stated rule reported with its false-positive and false-negative counts on exactly those ligands, or a demonstration from the tabulated pairs that no single-score threshold separates the two classes. FXR_3 and FXR_9 carry the identical GRIMscore 0.93 yet rmsd 7.76 A and 1.19 A (Table 2, p. 22), so no threshold or monotone rule on GRIMscore alone can separate near-native from misplaced poses on this set; a usable rule must bring in further Table 2 fields, which do differ for that pair (Npol 0 vs 3, Tc 0.55 vs 0.59). A cutoff argument resting on FXR_8 (GRIMscore 0.94, rmsd 3.88 A) is not decisive, since 3.88 A is neither near-native nor a gross failure under a 2 A / 4 A split."
+  },
+  "artifact_file": "artifacts/davegoldblatt-grim-score-cutoff-fxr-pose-accuracy/source_check.py",
+  "references": [
+    "https://doi.org/10.1007/s10822-017-0046-1",
+    "https://hal.science/hal-02158149/document"
+  ]
+}
