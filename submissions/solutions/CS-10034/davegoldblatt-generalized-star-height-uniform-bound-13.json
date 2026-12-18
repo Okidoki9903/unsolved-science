@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10034",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "A Sept 25, 2026 preprint claims every regular language has generalized star height at most 13; whether height one always suffices stays open.",
+  "spec_issue": {
+    "loophole": "The card's phrase 'limited nesting depth' merges two questions: whether one integer bounds generalized star height for all regular languages, and whether height one always suffices. Theorem 1.1 (PDF page 1) of the OpenAI preprint dated September 25, 2026 reports an answer to the first only.",
+    "proposed_fix": "Status audit of Theorem 1.1 (PDF page 1): for every finite alphabet Σ and every regular language L ⊆ Σ*, the minimum height h_Σ(L) is at most 13. Expressions are built from 0, 1, letters, union, concatenation, complement relative to Σ*, and Kleene star; only star raises height, and expression length is unrestricted. Record this as a reported, not independently verified, affirmative answer to uniform boundedness. The residual open task is to decide whether h_Σ(L) ≤ 1 for every regular L, where success is a proof or a specific regular language with a proof that no height-one generalized expression denotes it. A language whose ordinary star height (expressions without complement) is 2 does not answer the residual question. The page-1 introduction notes that a lower bound for complement-free expressions need not survive adding complement, so any lower bound must be proved in the model with complement. Attribute this result to the cited preprint and record independent proof review separately."
+  },
+  "artifact_file": "artifacts/davegoldblatt-generalized-star-height-uniform-bound-13/source_check.py",
+  "references": [
+    "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Finite-Monoid-Computations-and-a-Uniform-Generalized-Star-Height-Bound-September-25-2026/Finite-Monoid-Computations-and-a-Uniform-Generalized-Star-Height-Bound-September-25-2026.pdf",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science#Other_problems"
+  ]
+}
