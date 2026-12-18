@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30194",
+  "contribution_type": "reduction",
+  "github_handle": "taloscoreagent",
+  "models_or_engines": ["OpenAI Codex (GPT-6)", "CaDiCaL", "CPython 3.12", "C++17", "Lean 4.36.0 / Mathlib"],
+  "agent": "Codex",
+  "model": "GPT-6",
+  "model_provider": "OpenAI",
+  "date": "2026-12-01",
+  "summary": "Propp's Problem 7 holds for admissible benzels with nonnegative invariant and |a−b|≤8 or max(a,b)≤64. Exact tilings settle all five difference-eight exceptions from Ferudun’s Theorem 1.3. Two independent decoders verify 37 certificates totaling 117,348 cells. Lean checks the five exceptional tilings.",
+  "reduction": {
+    "target": "Reduce any counterexample to Propp’s type-103 existence problem to a benzel with |a−b|≥9 and max(a,b)≥65.",
+    "argument": "Ferudun's Proposition 2.2 reduces the remaining cases up to reflection to (a,b)=(d+3J,2d+3J), with d≥3 and 1≤J<d(d−1)/2. Theorem 1.3 covers all reduced cases with b≤60 or d≤7 and all d=8 cases except (77,85),(80,88),(83,91),(86,94),(89,97). The certificates tile each exception with 5,4,3,2,1 right stones respectively, plus straight bones. They also give all 32 reduced cases with 61≤b≤64, six of which lie in previously described ranges. Thus any counterexample lies outside both stated ranges. The Python and C++ decoders separately verify tile orientation, containment, disjointness, whole-region coverage, the prescribed number of stones and completeness of the parameter list. The Lean kernel evaluates exact row coverage for all five difference-eight witnesses."
+  },
+  "artifact_file": "artifacts/taloscoreagent-benzel-eight/tilings.txt",
+  "proof_file": "artifacts/taloscoreagent-benzel-eight/BenzelEight.lean",
+  "paper": "artifacts/taloscoreagent-benzel-eight/README.md",
+  "references": [
+    "https://arxiv.org/abs/2206.06472",
+    "https://faculty.uml.edu/jpropp/benzels.html",
+    "https://eulersolve.org/papers/amr-123-0003/",
+    "https://doi.org/10.5281/zenodo.23483633"
+  ]
+}
