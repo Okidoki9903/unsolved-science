@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
+from collections import Counter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WEB_DIR = ROOT / "web"
@@ -51,7 +52,7 @@ def main() -> int:
 
     errors: list[str] = []
     seen_ids: set[str] = set()
-    domains_covered: set[str] = set()
+    domain_counts: Counter[str] = Counter()
     total_checked = 0
     missing_statements = 0
 
@@ -103,7 +104,7 @@ def main() -> int:
                 if not isinstance(re_meta, dict) or not all(re_meta.get(k) for k in ("reason", "source", "marked_on")):
                     errors.append(f"[{pid}] status=resolved_elsewhere exige resolved_elsewhere.reason/source/marked_on")
 
-            domains_covered.add(p["domain"])
+            domain_counts[p["domain"]] += 1
             if len(errors) >= 20:
                 break
 
@@ -113,9 +114,19 @@ def main() -> int:
             print("  -", e)
         return 1
 
+    declared_counts = manifest.get("by_domain")
+    if (
+        not isinstance(declared_counts, dict)
+        or any(type(count) is not int for count in declared_counts.values())
+        or declared_counts != domain_counts
+    ):
+        print("ECHEC DE VALIDATION :")
+        print(f"  - catalog_manifest.json : by_domain={declared_counts!r}, attendu : {dict(domain_counts)}")
+        return 1
+
     print(
         f"OK : {total_checked:,} problèmes validés dans {len(manifest['shards'])} shards "
-        f"sur {len(domains_covered)}/6 domaines SciNet "
+        f"sur {len(domain_counts)}/6 domaines SciNet "
         f"({total_checked - missing_statements:,} avec énoncé, {missing_statements:,} statement_status=missing, 0 erreur)."
     )
     return 0

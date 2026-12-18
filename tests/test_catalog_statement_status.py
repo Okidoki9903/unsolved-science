@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Tests for catalog statement_status='missing' tagging and progress accounting (audit item 11)."""
+"""Tests for catalog validation and statement progress accounting."""
 from __future__ import annotations
 
+import contextlib
+import io
+import json
 import pathlib
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -44,6 +49,30 @@ class CatalogStatementStatusTests(unittest.TestCase):
         # Only problems with actual written statements count as open
         self.assertLess(summary["open"], 1600)
         self.assertIn("statement_missing", summary["definitions"])
+
+    def test_domain_counts_match_catalog_records(self) -> None:
+        manifest = json.loads(vp.MANIFEST_PATH.read_text(encoding="utf-8"))
+        domain = "Formal Sciences"
+        count = manifest["by_domain"][domain]
+        cases = {
+            "committed": (manifest["by_domain"], 0),
+            "stale": ({**manifest["by_domain"], domain: count - 1}, 1),
+            "float": ({**manifest["by_domain"], domain: float(count)}, 1),
+            "missing": ({name: n for name, n in manifest["by_domain"].items() if name != domain}, 1),
+            "extra": ({**manifest["by_domain"], "Test Domain": 1}, 1),
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "catalog_manifest.json"
+            for name, (counts, expected) in cases.items():
+                with self.subTest(name=name):
+                    path.write_text(json.dumps({**manifest, "by_domain": counts}), encoding="utf-8")
+                    output = io.StringIO()
+                    with patch.object(vp, "MANIFEST_PATH", path), contextlib.redirect_stdout(output):
+                        status = vp.main()
+                    self.assertEqual(status, expected, output.getvalue())
+                    if expected:
+                        self.assertIn("by_domain", output.getvalue())
+
 
     def test_frontend_stub_badge_present(self) -> None:
         app = (ROOT / "web" / "assets" / "app.js").read_text(encoding="utf-8")
