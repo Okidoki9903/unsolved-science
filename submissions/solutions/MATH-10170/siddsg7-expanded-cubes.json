@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10170",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["openai-codex", "C++17", "Python"],
+  "date": "2026-12-01",
+  "summary": "Certifies nine tripod packing lower bounds for orders 27 through 35. The packing sizes are 148, 156, 161, 169, 175, 186, 194, 202, and 211. All exceed explicit sum-and-product constructions from the verified inputs through order 26.",
+  "artifact_file": "artifacts/siddsg7-expanded-cubes/results.json",
+  "proof_file": "artifacts/siddsg7-expanded-cubes/README.md",
+  "reduction": {
+    "target": "Explicit finite lower bounds for unrestricted positive-arm tripod packings at orders 27–35",
+    "argument": "Embed a certified packing in the next cube by inserting one level per coordinate, then search by removing the blockers of low-conflict candidates and greedily filling the cube. Verify each final witness by both pairwise coordinate comparison and direct unit-cell occupancy. A separate dynamic program checks the sum-and-product baseline. The finite packings leave the asymptotic problem open."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00454-018-0012-2",
+    "https://doi.org/10.5281/zenodo.1230276",
+    "https://arxiv.org/abs/1609.08688"
+  ]
+}
