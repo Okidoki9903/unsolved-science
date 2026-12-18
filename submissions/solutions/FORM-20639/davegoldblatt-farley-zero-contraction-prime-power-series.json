@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20639",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Farley's Theorem 3: for any field k and v ≥ 2, k[[X1..Xv]] has a nonzero prime meeting k[X1..Xv] only in 0. Anderson's conjecture is proved, not open.",
+  "spec_issue": {
+    "loophole": "The catalog labels this an open frontier, but the paper proves the conjecture: Theorem 3 (PDF page 2) holds for every field k and v ≥ 2. By Proposition 1 this means the localization of k[X1,...,Xv] at (X1,...,Xv) is not weakly quasi-complete.",
+    "proposed_fix": "Recast as a reproduction task for Theorem 3 (PDF page 2): for an arbitrary field k and v ≥ 2, construct a nonzero prime ideal Q of k[[X1,...,Xv]] with Q ∩ k[X1,...,Xv] = {0}. Then use Proposition 1 (PDF page 1), with the power series ring as the completion, to conclude that the localization at (X1,...,Xv) is not weakly quasi-complete. Success is a complete argument with no cardinality restriction on k; no residual open question is stated in the excerpt. A proof that works only for countable k is insufficient, since Anderson had already settled that case. Farley's proof covers uncountable k by starting from the lemma's ideal P over the prime subfield K and expanding coefficients of g in a K-basis B of k."
+  },
+  "artifact_file": "artifacts/davegoldblatt-farley-zero-contraction-prime-power-series/source_check.py",
+  "references": [
+    "https://doi.org/10.4134/bkms.b140895",
+    "https://koreascience.or.kr/article/JAKO201606776010081.pdf"
+  ]
+}

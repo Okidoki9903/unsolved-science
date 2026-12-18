@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20668",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Mazouzi–Qi Theorem 1: for a positive linear form G and p ≥ q ≥ 1, G(g)^(p−1) ≤ G(gf)^(p−q) implies G(gf)^q ≤ G(gf^p). Proved, not open.",
+  "spec_issue": {
+    "loophole": "The catalog calls this an open frontier, but the paper gives a positive answer to Qi's problem. Theorem 1 (PDF page 3) proves a functional inequality, and Corollary 3 (PDF page 6) recovers Qi's integral inequality from it.",
+    "proposed_fix": "Recast as a reproduction of Theorem 1 (PDF page 3). Let L be a linear space of real-valued functions, G a positive linear form on L, p ≥ q ≥ 1, and f, g positive functions in L with G(g) > 0 and fg, gf^p in L. Assuming [G(g)]^(p−1) ≤ [G(gf)]^(p−q), prove [G(gf)]^q ≤ G(gf^p). Success is a derivation from the Jensen-type Lemma 1 (PDF page 4) applied to the normalized form F = G/G(g). Hypothesis (3) cannot be dropped. Take Lebesgue integration on [0,1], g ≡ 1, f ≡ 1/2, p = 2, q = 1: then G(gf) = 1/2 exceeds G(gf²) = 1/4, so (4) fails, and (3) fails too since 1 > 1/2."
+  },
+  "artifact_file": "artifacts/davegoldblatt-mazouzi-qi-positive-linear-form-power-inequality/source_check.py",
+  "references": [
+    "https://openalex.org/W1491088413",
+    "https://vuir.vu.edu.au/17800/1/mazineq-qi.pdf"
+  ]
+}
