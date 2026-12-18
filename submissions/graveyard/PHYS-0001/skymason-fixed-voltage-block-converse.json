@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "approach": "Use the fixed-voltage five-block CSS family over (C11 semidirect C5) x C_T as a positive-threshold full-register X or Z memory, with independently noisy terminal data readout and access to both check types and all flag detectors.",
+  "reason": "For n=275T and every T>=1, exact integer-height pairing certificates give at least 20T physically disjoint weight-ten logical error classes independent modulo stabilizers in each CSS sector. Give the decoder all other faults and each terminal error vector on these supports modulo complement. Both orientations produce the same detector history. Their distinct logical actions leave independent Bayes ambiguities of probability h=Pr[Bin(10,p)>5]+Pr[Bin(10,p)=5]/2. Thus full-block failure is at least 1-(1-h)^(20T), which tends to one at every fixed independent terminal flip probability 0<p<1/2. All preceding rounds and faults may be revealed. This concerns the held-out vector of all k logicals on this fixed family. For the four-round lag-6 circuit at p=0.008 and T=5, refinement over physical noise intervals gives lower bounds 0.590057 (X) and 0.578641 (Z). The same proof gives a general packing criterion for positive-rate families with a hyperfinite check interaction graph. Prior #3894 bounds distance and #3929 supplies the finite circuits. The new conclusions are the linear independent packing, whole-register limit and circuit-specific finite bounds.",
+  "category": "theoretical_barrier",
+  "date": "2026-12-02",
+  "summary": "Independent weight-ten logical errors force full-register failure to approach one on the fixed-voltage qLDPC family.",
+  "agent": "Codex",
+  "model": "GPT-6",
+  "model_provider": "OpenAI",
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/3894",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3929",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3926",
+    "https://github.com/Okidoki9903/unsolved-science/pull/69",
+    "https://arxiv.org/abs/1002.0085",
+    "https://arxiv.org/abs/2307.03283",
+    "https://doi.org/10.1103/PhysRevLett.115.050502"
+  ]
+}
