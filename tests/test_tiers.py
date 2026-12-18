@@ -91,6 +91,24 @@ class MultiTierRankingTests(unittest.TestCase):
         )
         self.assertFalse(ok_404)
 
+    def test_doi_lookup_rejects_malformed_metadata(self) -> None:
+        malformed_records = (
+            None,
+            [],
+            {"title": "Spherical Wall Bound", "author": 7},
+            {"title": "Spherical Wall Bound", "author": "Alice"},
+        )
+        for metadata in malformed_records:
+            with self.subTest(metadata=metadata):
+                ok, reason = ct.check_doi(
+                    "10.5281/zenodo.24686487",
+                    expected_title="Spherical Wall Bound",
+                    offline=False,
+                    fetcher=lambda _u, _a: (200, json.dumps(metadata)),
+                )
+                self.assertFalse(ok, reason)
+                self.assertIn("CSL JSON", reason)
+
     def test_fake_doi_rejected_and_matching_doi_accepted(self) -> None:
         for fake in ("10.1234/fake-paper", "10.0000/test", "not-a-doi", ""):
             ok, _ = ct.check_doi(fake, expected_title="Spherical Wall Bound", offline=False)
