@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30009",
+  "title": "Explain sparse motif avoidance and reconstruct two repeated sampling cycles",
+  "entrypoint": {
+    "script": "check.py",
+    "command": "python fetch.py data && python check.py data/experiment3-data.zip replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 123456789,
+  "deterministic_notes": "All enumerations and source-archive comparisons are deterministic. The historical source fixes the initial CPython seed 123456789. Checksums, CPython seed replays and an independent sparse census are included.",
+  "datasets": [
+    {
+      "name": "Pastva et al. complete experimental package, including experiment 3",
+      "url": "https://zenodo.org/api/records/13860057/files/experiments.zip/content",
+      "sha256": "ce3a29ea671f0a99fad3f776af870c021ca7c84b922fd70d3ae0d0196f1d5945",
+      "version": "Zenodo record 13860057",
+      "license": "Creative Commons Attribution 4.0"
+    },
+    {
+      "name": "Rozum et al. public random Boolean network generator",
+      "url": "https://raw.githubusercontent.com/jcrozum/pystablemotifs/4b5c88e68cc4c8d61a2358a24991bd12c50ccbd5/pystablemotifs/random_boolean_networks.py",
+      "sha256": "f762e9a0b83a8a24630f88d2baf5a3085b341f623c4b618f685753bbd8b126bc",
+      "version": "git commit 4b5c88e68cc4c8d61a2358a24991bd12c50ccbd5",
+      "license": "MIT"
+    }
+  ],
+  "files": [
+    {
+      "path": "AutonomousCore.lean",
+      "sha256": "e0d1b0558a2921f0fbc62bb15f8b39963c4db278bf6dc937371b3dc9b533eb80"
+    },
+    {
+      "path": "README.md",
+      "sha256": "14abcd40f532812519d2928e4684ef49ec43098fdd651c1fbc661d1eb5d0835f"
+    },
+    {
+      "path": "audit.md",
+      "sha256": "63871a1d3a7672a1c4511a4205db73ad8bad361940e1098c9a6e961b8ea56274"
+    },
+    {
+      "path": "census.cpp",
+      "sha256": "75cccaee4c856267de4dd862324042c92536f524a0ca5f45790529c4b1a46bbb"
+    },
+    {
+      "path": "check.py",
+      "sha256": "fb1795c53d90123cceadd831438980a09dbd9252171524815a5a4df9be4cfd28"
+    },
+    {
+      "path": "clamping.py",
+      "sha256": "d22facc80cf261d581ac41e4dff63c1173ec2ce367af8a04dadd3a3eae669d87"
+    },
+    {
+      "path": "count_archive.py",
+      "sha256": "90655662cf4afb20ea88138d6022127d2f7e9f9dfe9e80a0299c6a194fb6bf7b"
+    },
+    {
+      "path": "fetch.py",
+      "sha256": "58e9658b0273a6531dbcab9d55180d6842752a816bbd0f29b1072efc69e6b85d"
+    },
+    {
+      "path": "figure.py",
+      "sha256": "1aeed797584d905c903bb38a90659ef09345ceb0acbe1dabe0c90470c6218532"
+    },
+    {
+      "path": "independent.py",
+      "sha256": "ed4de8208677cd6ffe6b8529fca6e320a7bca122e31b424be8bbb326b69b611a"
+    },
+    {
+      "path": "probability.py",
+      "sha256": "4b9735fa9859c36b03edd1ef821f71c302430bc5672c0f6b6904952aa620509b"
+    },
+    {
+      "path": "proof.md",
+      "sha256": "0ed65bcd423769a68f0f1e2257e26bc78f775a0e92063c4d0b197322631ffbf2"
+    },
+    {
+      "path": "raw_repetition.py",
+      "sha256": "66c3fcd8c20c2faf5fe7e03af774fa5e89ed3a07c05844f0ebd5c3460422efb8"
+    },
+    {
+      "path": "repetitions.py",
+      "sha256": "7c08abd61eca71ff34c49e9f58d2dd3b546a48824f5c4686c4230fdbaa1c0a66"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "40f2dfaa0e72517017c393c6d7da8d075bdbca18629a1147a380379e30bc82a4"
+    },
+    {
+      "path": "results/archive-counts.json",
+      "sha256": "7a626a6d4c581f9de07ae1483ec55e754b754cf5fad595bc1224a0260047f5e8"
+    },
+    {
+      "path": "results/archive-periods.json",
+      "sha256": "9e2be4e4452e49e178f08246c2a0cc2fd86c1105956df333b7dd10f84d0473d9"
+    },
+    {
+      "path": "results/census-2.csv",
+      "sha256": "7e29575ae74b4515ac4d3981509ef5dae898d4ecbb402c06fa9f5b02586cc518"
+    },
+    {
+      "path": "results/census-3.csv",
+      "sha256": "767766c1413b5c7b2f8aff03fb762c6693e21851a2941836a7a1ac764a949557"
+    },
+    {
+      "path": "results/census-totals.csv",
+      "sha256": "e4711beeae026cab178f6468d7c22ace766b49672c01196759aa08a1d3041776"
+    },
+    {
+      "path": "results/constant-clamping.json",
+      "sha256": "b3424f201e4e51a13149162729c84e0357a991a6cbf78b232755e347115919ce"
+    },
+    {
+      "path": "results/direct-three-node-weights.csv",
+      "sha256": "7fd869cdbfcf705ed65f4a4432b5bc1b651d0eac652a933853a4e751cdd0b5ef"
+    },
+    {
+      "path": "results/ensemble-bounds.json",
+      "sha256": "18f2a67abe551b20114336faa6f93585b5ab3f146f37514ac95a05191af9e82e"
+    },
+    {
+      "path": "results/first-cohort-seeds.csv",
+      "sha256": "f4326070041b500d4e85194d6034b6f80d4bea750c2a00dfeb7ad8f5c995d773"
+    },
+    {
+      "path": "results/independent-sparse-census.json",
+      "sha256": "68e5763eed01996395b96fbda5751f8fe959dce1331806e625086917b3232d75"
+    },
+    {
+      "path": "results/parity-pair-rows.csv",
+      "sha256": "a2c2f5f38a9268e2b396cb31166aa40f9396c8042bc495f06458194d77e0f705"
+    },
+    {
+      "path": "results/positive-discovery.json",
+      "sha256": "96bc7607acf1e713a5f0d2dff249d13439cd4e55f2aff1016e9c40fd88a00857"
+    },
+    {
+      "path": "results/rarity-and-repetition.png",
+      "sha256": "aeea7eb661b43c2a85aeea2935642817ef94eb98127cab76476de3f658e9b85d"
+    },
+    {
+      "path": "results/raw-repetition.json",
+      "sha256": "631c7469f43fb9f116309c3c8a794d104aa254f8a24a1bc3a480787036a9d339"
+    },
+    {
+      "path": "results/replay-probes.csv",
+      "sha256": "9d80e798f4255051daab06ac6c04fe9384182a5e93856dd33dd86b910caf2b47"
+    },
+    {
+      "path": "results/seed-cycle-2.csv",
+      "sha256": "122e0879824e4f9da343e2f7aa03f7b2561c3138db58ab41406f11fe5c381643"
+    },
+    {
+      "path": "results/seed-cycle-3.csv",
+      "sha256": "5692ad61abb82acdf7c2fdc981bd726ea3f09481edfa279bbeab52b42484f2e9"
+    },
+    {
+      "path": "results/seed-validation.json",
+      "sha256": "d6e7b21f3c6d33fb2c148608c4db2a1e1d59896cac3378538293086863da588c"
+    },
+    {
+      "path": "seed_replay.cpp",
+      "sha256": "ecfb82ba708dea93ae3c8d47287ae941ae551997d72a94058860275685aadd8a"
+    },
+    {
+      "path": "validate_seed.py",
+      "sha256": "28ca849f4ef1acc3ccbb4200b96c62b0ec24569d7fbdf38942c9c33a028ad248"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Two-input 40-node periodic block in original network rows",
+      "value": 130225,
+      "output_file": "results/archive-periods.json"
+    },
+    {
+      "metric": "Two-input 40-node exact circuit population probability floor in percent",
+      "value": 0.0020113195758705705,
+      "output_file": "results/ensemble-bounds.json"
+    },
+    {
+      "metric": "Two-input 40-node percent of positive network rows counting each cohort seed once",
+      "value": 0.002315809855745958,
+      "output_file": "results/archive-periods.json"
+    },
+    {
+      "metric": "Regenerated two-node circuit-positive hosts before any repeated two-input cohort seed",
+      "value": 534,
+      "output_file": "results/seed-validation.json"
+    },
+    {
+      "metric": "Share of positive first-visit networks containing a regenerated parity circuit",
+      "value": 0.8929765886287625,
+      "output_file": "results/seed-validation.json"
+    }
+  ]
+}
