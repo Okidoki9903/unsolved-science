@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21578",
+  "contribution_type": "solution",
+  "github_handle": "TeranUpchurch",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "summary": "Counterexample to the uniqueness clause of Simpson's conjecture on distinct abelian squares in circular binary words: for n = 2 mod 4 the word (ab)^(n/2) also attains (n-2)/2. Lean-checked for n = 6, 10 (with the exact minimum); bound and corrected minimizer list verified exhaustively for n <= 28.",
+  "date": "2026-12-01",
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "model_provider": "anthropic",
+  "payload": {
+    "result": "Counterexample to the uniqueness clause (b) of Simpson's conjecture on the minimum number of distinct abelian squares in circular binary words (arXiv:1802.04481): for every n = 4m+2 >= 6 the alternating circular word (ab)^(n/2) has exactly (n-2)/2 distinct abelian squares but is not a conjugate of a^k b^(n-k) or of its complement. Machine-checked in Lean 4 (core only, kernel decide) for n = 6 and n = 10, where the minimum is also proved to be exactly (n-2)/2. The numeric part of the conjecture and the corrected list of minimizers were verified exhaustively for all n <= 28.",
+    "problem_extracted": {
+      "source": "J. Simpson, Solved and unsolved problems about abelian squares, arXiv:1802.04481 (2018), conjecture on distinct abelian squares in circular binary words",
+      "conventions": "Binary circular word of length n; factors have length <= n (an abelian square may not overlap itself); uv with |u|=|v|>=1 is an abelian square when u and v have the same number of each letter; abelian squares are counted as distinct words.",
+      "conjecture_as_stated": "MDC(n) = (n-1)/2 for odd n, attained only by a^n, a^(n-1)b and their complements and conjugates; MDC(n) = (n-2)/2 for even n, attained only by a^k b^(n-k) (k odd) and its complement and their conjugates."
+    },
+    "theorem": {
+      "statement": "For every m >= 1 and n = 4m+2, the circular word (ab)^(2m+1) contains exactly 2m = (n-2)/2 distinct abelian squares, namely (ab)^(2t) and (ba)^(2t) for t = 1..m (the alternating words of length 4t starting with either letter); and it is not a conjugate of a^k b^(n-k) or of its complement for any k.",
+      "proof": "Every factor of length 2j <= n of the circular word (ab)^(2m+1) is an alternating word. If j is odd, the two halves have odd length j and start with different letters, so one half has (j+1)/2 a's and the other (j-1)/2: not an abelian square. If j is even, each half has exactly j/2 a's: an abelian square. Since n = 4m+2, the admissible even j are j = 2, 4, ..., 2m (j = 2m+1 is odd), and for each such j both alternating words of length 2j (starting with a and starting with b) occur, because 2j < n and the circular word has a's and b's at alternating positions. Distinct lengths give distinct words, so the number of distinct abelian squares is 2m = (n-2)/2. Finally, (ab)^(2m+1) has n >= 6 letter changes around the circle, while every conjugate of a^k b^(n-k) or of its complement has at most 2, so it is not in the conjectured list. Hence either the value (n-2)/2 in clause (b) is wrong or its 'attained only by' list is incomplete; the Lean file proves the value for n = 6, 10 and the exhaustive search for all n <= 28, so it is the list that is incomplete. For n = 4m the same word has n/2 distinct abelian squares (j = 2m now also counts), which is not minimal: the extra minimizer occurs exactly when n = 2 (mod 4)."
+    },
+    "corrected_conjecture": "MDC(n) = (n-1)/2 for odd n, attained only by a^n, a^(n-1)b and their complements and conjugates; MDC(n) = (n-2)/2 for even n, attained only by a^k b^(n-k) with k odd and its complement and their conjugates, and additionally, when n = 2 (mod 4), by (ab)^(n/2) and its conjugate (ba)^(n/2).",
+    "machine_checked": {
+      "file": "CircularAbelianSquares.lean (Lean 4 v4.36.0, Lean core only, no Mathlib; kernel-checked with decide +kernel; no native_decide)",
+      "theorems": [
+        "minimum_n6: every circular binary word of length 6 has >= 2 distinct abelian squares, and (ab)^3 has exactly 2",
+        "minimum_n10: every circular binary word of length 10 has >= 4 distinct abelian squares, and (ab)^5 has exactly 4",
+        "alt_not_block_n6 / alt_not_block_n10: (ab)^(n/2) is not a rotation of a^k b^(n-k) or its complement for any k",
+        "conjecture_b_uniqueness_false_n6 / conjecture_b_uniqueness_false_n10: the 'attained only by' clause of (b) fails for n = 6 and n = 10",
+        "numDistinct_const6, abelianSquares_alt3: sanity checks of the definitions (a^6 has aa, a^4, a^6; (ab)^3 has exactly abab and baba)"
+      ]
+    },
+    "exhaustive_verification": {
+      "range": "all n from 2 to 28 (every binary necklace, FKM enumeration)",
+      "findings": "The minimum equals the conjectured value (n-1)/2 (odd n) and (n-2)/2 (even n) for every n checked. The minimizing necklaces are exactly: odd n: a^n, a^(n-1)b and complements; n = 0 (mod 4): a^k b^(n-k) with k odd; n = 2 (mod 4): a^k b^(n-k) with k odd, and (ab)^(n/2).",
+      "per_n": "n=2: min 0; n=3: min 1; n=4: min 1; n=5: min 2; n=6: min 2; n=7: min 3; n=8: min 3; n=9: min 4; n=10: min 4; n=11: min 5; n=12: min 5; n=13: min 6; n=14: min 6; n=15: min 7; n=16: min 7; n=17: min 8; n=18: min 8; n=19: min 9; n=20: min 9; n=21: min 10; n=22: min 10; n=23: min 11; n=24: min 11; n=25: min 12; n=26: min 12; n=27: min 13; n=28: min 13",
+      "alternating_family": "distinct abelian squares of circular (ab)^(n/2) computed for every even n from 4 to 202: exactly (n-2)/2 when n = 2 (mod 4) and n/2 when n = 0 (mod 4)"
+    },
+    "remark_on_related_claim": "The survey states MNC(2k+2) = k (Fraenkel-Paterson-Simpson 1997) for non-equivalent abelian squares in circular words. Under the survey's own conventions (factors of length <= n, equivalence = equal Parikh vector of the half) the computed minimum number of non-equivalent abelian squares for even n is much smaller (e.g. 1 for n = 6: the word (ab)^3 has only the class of abab/baba), so that result must use a different convention; it is not used here.",
+    "open": "The lower bound itself (clause (a) and the value in clause (b)) remains unproved for general n; it is verified only up to n = 28.",
+    "reproduce": [
+      "python circular_abelian_squares.py 2 28   (standard library only; prints min, conjectured value and the classified minimizers for each n)",
+      "python tools/lean_check.py CircularAbelianSquares.lean   (compiles in a few minutes; only core Lean)"
+    ]
+  },
+  "artifact_file": "artifacts/teranupchurch-counterexample-to-the-uniqueness-clause/circular_abelian_squares.py",
+  "proof_file": "artifacts/teranupchurch-counterexample-to-the-uniqueness-clause/CircularAbelianSquares.lean"
+}
