@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / ".github" / "scripts"))
@@ -322,6 +323,37 @@ class SchemaAndCatalogTests(unittest.TestCase):
         )
         self.assertEqual(result.status, "invalid")
         self.assertTrue(result.errors)
+
+
+class ProposalLifecycleTests(unittest.TestCase):
+    def test_invalid_edit_closes_existing_review_pr_in_pr_mode(self) -> None:
+        issue_number = 99
+        for commit_and_pr in (False, True):
+            with self.subTest(commit_and_pr=commit_and_pr), patch.object(pp, "GitHubClient") as github:
+                client = github.return_value
+                client.get_issue.return_value = {
+                    "state": "open",
+                    "labels": [{"name": pp.NEW_PROBLEM_LABEL}],
+                    "body": _form(**{"Authoritative Source": "_No response_"}),
+                }
+                client.find_open_pr.return_value = {"number": 123}
+
+                result = pp.process_issue(
+                    root=ROOT,
+                    issue_number=issue_number,
+                    repo="example/unsolved-science",
+                    token="test-token",
+                    commit_and_pr=commit_and_pr,
+                )
+
+                self.assertEqual(result.status, "invalid")
+                if commit_and_pr:
+                    client.find_open_pr.assert_called_once_with(f"{pp.BRANCH_PREFIX}{issue_number}")
+                    client.close_pr.assert_called_once()
+                    self.assertEqual(client.close_pr.call_args.args[0], 123)
+                else:
+                    client.find_open_pr.assert_not_called()
+                    client.close_pr.assert_not_called()
 
 
 class IssueFormAndSafetyTests(unittest.TestCase):
