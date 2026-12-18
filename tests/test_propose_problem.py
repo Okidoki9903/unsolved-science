@@ -298,6 +298,21 @@ class SchemaAndCatalogTests(unittest.TestCase):
         self.assertIsNotNone(result.problem)
         self.assertEqual(result.problem["id"], "FORM-50099")
 
+    def test_evaluate_issue_preserves_markdown_in_statement(self) -> None:
+        statement = (
+            "Consider packings of tripods of order n in a discrete torus, with a machine-checkable certificate.\n\n"
+            "#### Domain\n\nAssume n is even and the torus has side length at least 2n.\n\n"
+            "### Question\n\nCan such a packing exceed density 4/9?"
+        )
+        result = pp.evaluate_issue(
+            _form(**{"Exact Problem Statement": statement}),
+            root=ROOT,
+            catalog=[],
+            taxonomy=self.taxonomy,
+        )
+        self.assertEqual(result.status, "propose")
+        self.assertEqual(result.problem["statement"], statement)
+
     def test_evaluate_issue_flags_duplicates_without_building_an_id(self) -> None:
         catalog = [_problem("MATH-10170", "A constructive bound for the Tripod packing constant")]
         result = pp.evaluate_issue(
