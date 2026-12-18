@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0002",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "claude-code (claude-opus-5-5)"
+  ],
+  "summary": "Partial: Lean 4 proof of Busch's theorem in every finite dimension, including 2: a map on effects that is nonnegative, normalized and additive whenever E + F is an effect is exactly the Born rule v(E) = tr(rho E) for a density matrix rho, and conversely (busch_iff).",
+  "date": "2026-11-30",
+  "agent": "claude-code (claude-opus-5-5)",
+  "payload": {
+    "result": "Partial: Busch's theorem (Gleason for effects) is proved in Lean for every finite dimension, including dimension 2 where Gleason's theorem for projections fails. A map v on effects (0 <= E <= 1) with v >= 0, v(1) = 1 and v(E + F) = v(E) + v(F) whenever E + F is an effect is exactly the Born rule: there is a density matrix rho (positive semidefinite, trace 1) with v(E) = tr(rho E) for every effect, and conversely every density matrix gives such a v (busch_iff). No linearity, continuity or state space is assumed.",
+    "method": "Lean 4 + Mathlib, no sorry. Additivity gives v(qE) = q v(E) for rationals q in [0,1], and a floor squeeze gives it for every real t in [0,1]. E_A = (A + c)/(2c) extends v to a real-linear L on Hermitian matrices, independent of the bound c >= 1 + sum |A_ij| on |x*Ax|. L(herm X) + i L(skw X) is complex-linear, and rho_kl = LC(e_lk) represents it as a trace. Rank-one effects give rho >= 0, v(1) = 1 gives tr rho = 1. The converse uses the CFC square root of rho for tr(rho E) >= 0.",
+    "main_theorems": [
+      "BuschGleason.busch",
+      "BuschGleason.busch_iff",
+      "BuschGleason.born_genProb",
+      "BuschGleason.v_smul",
+      "BuschGleason.L_add"
+    ],
+    "scope": "This derives the Born rule and the density-matrix state space from non-contextual additivity of probabilities over effects (POVM elements). Whether that assumption is itself circular is the debated part; the file makes the implication exact and says nothing about why one outcome occurs. Finite dimension only. The theorem is Busch (2003); the Lean proof is the contribution.",
+    "relationship_to_existing_work": "Addresses the second disjunct of the PHYS-0002 criteria (an exact theorem deriving the Born rule). The merged spec audit rynkatze-spec-audit-criteria covers the first disjunct (GRW/CSL). Complements the dead ends on deterministic nonlinear collapse (ihatesas) and on linear dynamics selecting an outcome (rpinho, PR #2509).",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python tools/lean_check.py --require-compile submissions/solutions/PHYS-0002/artifacts/rpinho-lean4-busch-born-rule/PHYS0002BuschBornRule.lean"
+    ],
+    "references": [
+      "https://doi.org/10.1103/PhysRevLett.91.120403",
+      "https://arxiv.org/abs/quant-ph/0306179"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-lean4-busch-born-rule/PHYS0002BuschBornRule.lean"
+}
