@@ -14,7 +14,10 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["submission_path", "class", "reason", "source", "reviewer", "date"],
+        "required": ["submission_path"],
+        "if": {"required": ["class"]},
+        "then": {"required": ["reason", "source", "reviewer", "date"]},
+        "else": {"required": ["review_status"]},
         "properties": {
           "submission_path": {"type": "string", "pattern": "^submissions/solutions/[A-Z]{2,5}-[0-9]{4,6}/[A-Za-z0-9._-]+\\.json$"},
           "class": {"enum": ["record_improvement", "new_result", "contested_claim_check", "special_case", "reproduction", "known_reformalization", "assumed_core_step"]},
@@ -22,6 +25,9 @@
           "source": {"type": "string", "minLength": 4, "maxLength": 300},
           "reviewer": {"type": "string", "minLength": 3, "maxLength": 80},
           "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+          "review_status": {"enum": ["awaiting", "in_review", "confirmed", "issues_found", "not_new"]},
+          "review_note": {"type": "string"},
+          "triage": {"const": "retracted"},
           "impact": {
             "type": "object",
             "additionalProperties": false,
