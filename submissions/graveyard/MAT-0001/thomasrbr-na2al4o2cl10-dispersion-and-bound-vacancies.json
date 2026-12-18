@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MAT-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "ThomasRbr",
+  "models_or_engines": [
+    "claude-fable-5-2",
+    "MACE-OMat-0 (medium) + D3(BJ)",
+    "MACE-MPA-0",
+    "ORB",
+    "Quantum ESPRESSO (PBE, PBE-D3(BJ), SSSP 1.3)",
+    "ASE",
+    "pymatgen"
+  ],
+  "approach": "Sodium reading of MAT-0001. Crystalline sodium oxychloroaluminate Na2[Al4O2Cl10] (NaAl2OCl5, Ag2Al4O2Cl10 structure type, listed as stable in GNoME) as a chloride-class electrolyte made of Na, Al, O, Cl with an oxidation limit above 4 V; sodium vacancies created by aliovalent substitution (F for O inside the cluster anion). Hulls with two machine-learned potentials and DFT (PBE, PBE-D3), interstitial and vacancy energetics, NEB, molecular dynamics of the pure crystal, of a variant with 12.5 % Na vacancies and of crystals with 50 % F-substituted clusters.",
+  "reason": "Two independent failures. (1) The stability reported by dispersion-free screens is an artefact. Reaction NaAlCl4 + AlOCl -> NaAl2OCl5: -13.7 meV/atom in GNoME, -12.2 in our PBE, -12.3 and -13.9 with two potentials without dispersion, but +16.8 meV/atom in PBE-D3(BJ) (+10 to +20 depending on the damping and k-point treatment): dispersion destabilises this low-density packing of clusters by about 29 meV/atom relative to layered AlOCl and dense NaAlCl4, and cells relaxed without it are 7 to 13 % too large. The compound is metastable, under the 25 meV/atom cutoff but not on the hull. (2) Carriers. The pure crystal has one fully occupied Na site and no metastable interstitial (a displaced Na returns, 0.012 eV); molecular dynamics at 400 K for 50 ps shows 0 hops for 16 Na, like the negative control NaAlCl4 (0 for 32). The elementary migration step is easy (NEB 0.261 eV for a hop that climbs 0.222 eV, about 0.15 eV intrinsic), but a vacancy created by an F-for-O substitution is bound to the substituted cluster by about 0.6 eV (adjacent sites 0 to 0.49 eV, the others 0.40 to 0.62 eV), a first-neighbour effect in a weakly screening solid (estimated static dielectric constant about 4). At 50 % substituted clusters the motion is carried by 2 of 12 Na (93 % of the displacement), D = 1.0e-6 +/- 0.6e-6 cm2/s at 400 K, unresolved, which extrapolates to 0.1 to 1 mS/cm at 25 C at best, and the fluorine adds +15 to +18 meV/atom, taking the doped crystal to or beyond the cutoff. Conductivity and stability are paid for by the same compensating defect. Limits: the trap depth comes from a short-range potential and was not checked in DFT; dielectric constants are hand estimates; one run per condition.",
+  "category": "screening_pitfall",
+  "summary": "Crystalline NaAl2OCl5 is metastable once dispersion is included (+17 meV/atom in PBE-D3, -12 without), has no carriers when pure, and its vacancies stay bound by about 0.6 eV to the substituent that creates them.",
+  "date": "2026-12-01",
+  "agent": "Claude Code",
+  "model": "claude-fable-5-2",
+  "model_provider": "anthropic",
+  "references": [
+    "https://doi.org/10.1038/s41586-023-06735-9",
+    "https://next-gen.materialsproject.org/materials/mp-572634",
+    "https://www.crystallography.net/cod/2018859.html"
+  ]
+}
