@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20410",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The three variceal patterns are mutually exclusive and exhaustive (13 + 112 + 28 = 153), yet the abstract calls gastric and esophageal varices independent risk factors and then says isolated gastric varices are not one, without naming a reference category. With 13 patients, bleeding risk equal to the esophageal-only group and risk 1.75 times higher differ by about two expected bleeders.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "Every included patient has varices, so 'risk factor' only has meaning relative to a reference pattern. Under overlapping indicators (gastric present in 41, esophageal present in 140) the isolated group has no coefficient of its own; under a three-level coding it is compared with an unstated reference. The conclusion is worded as 'not the strongest' factor, which is weaker than no association and is not a tested hypothesis. Also, 175 of 328 patients were excluded without a breakdown, and the time origin for the hazard ratios in an endoscopy database is not stated.",
+    "proposed_fix": "Accept a statement about isolated gastric varices only if it (a) names the reference category and the coding of variceal pattern, (b) reports the bleeding and death counts in each of the three groups, (c) gives the hazard ratio for the isolated group with its confidence interval rather than a significance verdict, and (d) reads an interval that includes both 1 and the gastroesophageal estimate (2.5-3.0) as inconclusive. Require the exclusion breakdown for the 175 patients and a defined time zero and follow-up."
+  },
+  "artifact_file": "artifacts/davegoldblatt-isolated-gastric-varices-13-of-153-the-abstract-s-risk-fac/audit.md",
+  "references": [
+    "https://doi.org/10.14309/01.ajg.0000593972.33267.08"
+  ]
+}
