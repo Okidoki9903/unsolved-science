@@ -312,6 +312,26 @@ class SchemaAndCatalogTests(unittest.TestCase):
         self.assertEqual(result.duplicates[0].problem_id, "MATH-10170")
         self.assertIn("MATH-10170", result.comment)
 
+    def test_evaluate_issue_flags_reused_statement_under_another_title(self) -> None:
+        body = _form(**{"Problem Title": "Density limits in finite periodic lattices"})
+        statement = pp.parse_issue_form(body)["statement"]
+        existing = _problem("MATH-10170", "A constructive bound for the Tripod packing constant")
+        existing["statement"] = statement
+        result = pp.evaluate_issue(body, root=ROOT, catalog=[existing], taxonomy=self.taxonomy)
+
+        self.assertEqual(result.status, "duplicate")
+        self.assertIsNone(result.problem)
+        self.assertEqual(result.duplicates[0].problem_id, "MATH-10170")
+        self.assertEqual(result.duplicates[0].reason, "identical statement")
+
+        changed = body.replace("n > 10", "n >= 10")
+        result = pp.evaluate_issue(changed, root=ROOT, catalog=[existing], taxonomy=self.taxonomy)
+        self.assertEqual(result.status, "propose")
+
+        placeholder = dict(existing, statement_status="missing")
+        result = pp.evaluate_issue(body, root=ROOT, catalog=[placeholder], taxonomy=self.taxonomy)
+        self.assertEqual(result.status, "propose")
+
     def test_evaluate_issue_rejects_invalid_source(self) -> None:
         result = pp.evaluate_issue(
             _form(**{"Authoritative Source": "hi"}),

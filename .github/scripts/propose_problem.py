@@ -546,6 +546,7 @@ def find_duplicates(
     *,
     limit: int = 3,
 ) -> list[DuplicateHit]:
+    statement = statement.strip()
     hits: list[DuplicateHit] = []
     for problem in catalog:
         other_title = problem.get("title") or ""
@@ -559,6 +560,12 @@ def find_duplicates(
         norm_a, norm_b = normalize_text(title), normalize_text(other_title)
         if norm_a and norm_a == norm_b:
             score, reason = 1.0, "identical title"
+        elif (
+            statement
+            and problem.get("statement_status") != "missing"
+            and statement == (problem.get("statement") or "").strip()
+        ):
+            score, reason = 1.0, "identical statement"
         elif ratio >= DUPLICATE_RATIO:
             score, reason = ratio, f"title similarity {ratio:.2f}"
         elif jac >= DUPLICATE_JACCARD and shared >= DUPLICATE_MIN_SHARED:
