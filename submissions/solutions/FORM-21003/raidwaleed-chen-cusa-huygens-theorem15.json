@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21003",
+  "contribution_type": "solution",
+  "github_handle": "raidwaleed",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "Lean 4.33.1",
+    "Mathlib v4.33.1"
+  ],
+  "summary": "Lean 4 formalization of the published answer, PARTIAL: it covers Theorem 15 and the necessity half of the answer, NOT Theorem 18. Source: Chen Shiping, A solution to an open problem for generalized Cusa-Huygens inequality, Appl. Anal. Discrete Math. 20 (2026) 384-403, doi:10.2298/AADM260418028S. Zhu asked for the largest range of a for which (sin x/x)^a < (2/3)(1 + cos^a x/2) holds for all x in (0, pi/2); Chen's answer is exactly a < 0 or a >= a0 = ln(3/2)/ln(pi/2). Proved in Lean, with real powers: (1) Theorem 15: for 4/5 < a < a0 there is a point of (0, pi/2) where the inequality holds strictly and a point where its reverse holds strictly, so neither holds on the whole interval, in both the strict and the non-strict reading; (2) necessity: if the inequality holds for all x in (0, pi/2), then a < 0 or a >= a0; (3) 4/5 < a0 < 1 and the paper's Lemma 6, 0.89 < a0 < 0.9; (4) an explicit one-sided form of the paper's limit F(a,x)/x^4 -> a(5a-4)/60, namely F(a,x) >= x^4 (a(5a-4)/60 - x^2/5) for 0 <= a <= 1 and x^2 <= 1/2. NOT formalized: Theorem 18 (the inequality holds for every a >= a0), which the paper proves with computer-algebra certificates for high-degree polynomials, and Zhu's prior results for a < 0 and 0 < a <= 4/5. Also proved: the bound a0 < 0.8967667651 stated on p. 390 is false (Lean proves a0 > 35/39; numerically a0 = 0.89787...). The paper's proofs use only Lemma 6, so the slip does not affect them. No novelty is claimed: the result and its credit belong to Chen Shiping. The proofs use only propext, Classical.choice and Quot.sound.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "references": [
+    "https://doi.org/10.2298/AADM260418028S",
+    "http://pefmath.etf.rs/vol20num2/AADM-Vol20-No2-384-403.pdf"
+  ],
+  "artifact_file": "artifacts/raidwaleed-chen-cusa-huygens-theorem15/SOLUTION.md",
+  "proof_file": "artifacts/raidwaleed-chen-cusa-huygens-theorem15/Form21003.lean"
+}
