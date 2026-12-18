@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21252",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "summary": "Answers one of the questions behind this entry: the second half of Shapiro's Q3.2 (Adv. Appl. Math. 27 (2001) 585-596), for finite simple graphs. The catalog paper (2008, paywalled, read only in abstract) says it gives simpler proofs for Shapiro's problems on the limiting distribution of the rows of the Narayana and Fibonacci matrices. Q3.2 also asks whether there is a family of graphs so that the coefficients of the kth Narayana row come from the matching polynomial of the kth member. Lean proves that the answer is no: row n >= 1 is the sequence of matching numbers of some finite simple graph if and only if n <= 4, so every row from the fifth on fails for every graph. The statement is also proved for the coefficients of the matching polynomial. Rows 1 to 4 are the coronas of K_0 to K_3. Scope: simple graphs only (with parallel edges rows 5, 6 and 7 do occur, checked numerically); the normality half of Q3.2, already settled, and Shapiro's other questions are not treated. No earlier answer to this half was found among the works citing Shapiro's paper, most of them screened by title, abstract and citation context only.",
+  "reduction": {
+    "target": "Shapiro 2001, Q3.2, second half: are the Narayana rows matching numbers of a family of graphs?",
+    "argument": "The last entry 1 makes the maximum matching P unique. Map an edge e of P to P - e, and any other edge e to P minus the two edges of P it meets, plus e. This injects the edges into the matchings with |P|-1 edges. The row is palindromic, so the two sets have equal size and every such matching has at most one edge outside P. Hence two edges outside P meeting a common edge of P share an endpoint. Counting edges, the graph is then a complete graph with a pendant edge at each vertex, except for n = 5, where three triangles and a pendant edge at one vertex also fit. With M = n-1, the number of 2-matchings agrees with the row only when (M-2)(M-3) = 0 in the first case, and is 18 instead of 20 in the second."
+  },
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-narayana-matching-rows/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-narayana-matching-rows/NarayanaMatching.lean",
+  "references": [
+    "https://doi.org/10.1006/aama.2001.0751",
+    "https://openalex.org/W2377017091",
+    "https://doi.org/10.1017/S0013091520000334",
+    "https://arxiv.org/abs/1707.06590"
+  ]
+}
