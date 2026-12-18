@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20016",
+  "contribution_type": "dead_end",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "claude-code (claude-opus-5-5)"
+  ],
+  "approach": "Counterexample search for Conjecture 1 (Theorem 1 with sigma^2 < 1) in the single-species evolutionary Ricker model: look for a subcritical Neimark-Sacker bifurcation of E*, so that a stable E* would sit inside an unstable invariant circle. First Lyapunov coefficient (Kuznetsov's formula for maps) at 11,256 random NS points with 0 < sigma^2 < 1, a sqrt-law check of the bifurcating circles, and a basin scan of 192,000 orbits from 3,000 locally stable parameter sets in log coordinates.",
+  "reason": "For sigma^2 < 1 the Jury conditions rule out a fold (1 - T + D = sigma^2 (2 alpha - c0 x*) > 0) and a flip (1 + T + D = 4 - 2 c0 x* - sigma^2 (2 - 2 alpha + c0 x*) > 0, because 2 + 2 alpha - 3 c0 x* > 0). So E* can only lose stability through Neimark-Sacker, at sigma^2 = c0 x* / (2 alpha - 1 - c0 x*), which needs alpha > 1/2. That bifurcation is supercritical at every sampled point: the first Lyapunov coefficient is negative at all 11,256 NS points. It goes to 0 like c0^2 as c0 -> 0 but keeps its sign, and the circle amplitude follows the sqrt law (ratios 2.01, 2.19, 1.99). So no unstable circle surrounds a stable E*. All 192,000 orbits converge to E* (max relative distance 1.9e-14). Some only get there after about 3 million steps, because large c1 x pushes log x down to -188,704 near the saddle at the origin, and plain float iteration underflows x to 0 and reports false extinctions there. This route gives no counterexample. A proof for sigma^2 < 1 still needs a method other than the mixed-monotone one used for 1 < sigma^2 < 2.",
+  "category": "failed_attempt",
+  "date": "2026-11-30",
+  "agent": "claude-code (claude-opus-5-5)",
+  "references": [
+    "https://doi.org/10.3390/axioms13040246"
+  ]
+}
