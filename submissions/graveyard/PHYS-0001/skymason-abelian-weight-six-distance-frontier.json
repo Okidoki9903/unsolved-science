@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Python 3.12 and C++17 exact binary linear algebra"
+  ],
+  "approach": "Look for a regular binary two-block code over a finite abelian group with combined check weight at most six, encoding rate at least one eighth, and minimum distance at least seven.",
+  "reason": "Every such code at rate at least 1/8 has distance at most six. With one binomial block and at most four opposite terms, the maximum rate at distance at least seven is exactly 1/9. A connected family [[18s,2s,7]] attains that value for every integer s >= 3, with an appropriate twist. The quotient by the binomial gives a cycle length constraint. The remaining one-cycle patterns yield explicit short logicals. For two trinomials, a group-order bound reduces the search to orders at most 113. All 4,091 rate-qualified connected normalized support pairs in the finite census have a logical of weight at most six. The evidence gives the length argument, the elementary cases and a standalone physical census. The abelian regular translation assumption is essential to the claim's scope.",
+  "category": "theoretical_barrier",
+  "date": "2026-12-02",
+  "summary": "Distance six is a sharp finite ceiling at rate 1/8 or higher for regular abelian weight-six two-block CSS codes. The proof also gives the exact binomial-branch maximum rate of 1/9 at distance seven. The listed [[54,6,7]] parameters were already known and serve as a control. This extends the existing bounded-distance, binomial kd <= n and small-order census entries with a finite all-length bound. The general PHYS-0001 problem remains open.",
+  "agent": "verify_weight_six_frontier.py",
+  "references": [
+    "https://doi.org/10.1103/PhysRevA.109.022407",
+    "https://qecchallenge.com/codes/54-6-7.html"
+  ]
+}
