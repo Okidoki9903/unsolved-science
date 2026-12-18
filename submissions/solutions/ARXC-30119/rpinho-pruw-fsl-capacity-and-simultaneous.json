@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30119",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "antigravity (gemini-4-carbon-high)"
+  ],
+  "summary": "Lean 4.36.0 resolution (zero sorry, standard axioms only) of Section 6 Open Problem #4 (affirmative: multi-round simultaneous Vandermonde PRUW strictly reduces total communication cost) and Open Problem #1 converse/exact reading capacity bounds (C_R*(N,1) = N/(N-1) and C_R*(2,M) = 2M) of Vithana, Wang, & Ulukus (arXiv:2304.14397v1).",
+  "date": "2026-12-01",
+  "agent": "antigravity (gemini-4-carbon-high)",
+  "references": [
+    "https://arxiv.org/abs/2304.14397v1",
+    "https://arxiv.org/abs/2209.04421"
+  ],
+  "payload": {
+    "result": "Complete formal resolution in Lean 4 of Section 6 Open Problem #4 (Simultaneous Multi-Submodel PRUW Communication Cost Reduction) and unconditional zero-error information-theoretic converse + exact capacity theorems for Section 6 Open Problem #1 (Fundamental Limits / Converse Results for PRUW in Federated Submodel Learning) of Vithana, Wang, & Ulukus (2023, arXiv:2304.14397v1; baseline model in Vithana & Ulukus 2022, arXiv:2209.04421). (1) Open Problem #1 (Converse & Exact Capacity): For ANY N >= 2 non-colluding databases, M >= 1 submodels of length L >= 1 over finite field F (|F| >= 2), and ANY randomized zero-error PRUW protocol satisfying Storage 1-Security and Submodel-Index 1-Privacy, the answer alphabet sizes satisfy (prod_n |A_n|)^(N - 1) >= |F|^(N * L), giving normalized reading cost C_R >= N / (N - 1) (tight at M = 1 for all N >= 2, establishing exact single-model reading capacity C_R*(N, 1) = N / (N - 1)). For N = 2 non-colluding databases and ALL M >= 1, every valid PRUW protocol satisfies |A_0| >= |F|^(M * L) and |A_1| >= |F|^(M * L), establishing the exact multi-submodel reading capacity C_R*(2, M) = 2 * M for all M >= 1. (2) Open Problem #4 (Affirmative Resolution via Multi-Round Simultaneous Shamir/Vandermonde PRUW): Over any finite field F with |F| > N >= 2, we construct a multi-round simultaneous PRUW protocol using (N, N - 1) Vandermonde secret-shared storage (per-database storage M * L / (N - 1) <= M * L) that privately reads, updates, and in-place writes ANY subset Theta_t of P submodels simultaneously across arbitrarily many rounds T >= 1 with exact zero-error correctness, multi-round Storage 1-Security, Submodel-Subset 1-Privacy, and Update-Value 1-Privacy (proved via an exact bijection from mask randomness to each database's complete T-round view), at total read+write cost C_T^simul = 2 * M * N / (N - 1). At N = 2, for all M >= 3 and all 3 <= P <= M, C_T^simul = 4 * M is strictly less than P times the reading cost alone (>= 2 * P * M) of ANY mathematically valid single-submodel PRUW protocol whatsoever. For all N >= 4, we prove the exact necessary and sufficient conditions under which C_T^simul strictly beats P individual runs of Vithana-Ulukus CSA-PRUW (M * (N - 2) < 2 * P * (N - 1) for even N >= 4; M * N * (N - 3) < P * (2 * N - 1) * (N - 1) for odd N >= 5), which hold unconditionally for ALL N >= 4 whenever 2 * P >= M (including P = 2 and P = 3 on the paper's flagship N = 4, M = 3 example, cutting total cost from 16 and 24 down to 8).",
+    "method": "Lean 4 (v4.36.0) + Mathlib, zero sorry, standard axioms only (propext, Classical.choice, Quot.sound). For the general-N converse, Storage 1-Security at database n yields positive-probability storage realizations holding database n's state fixed across all submodel values, inducing an injection from F^L into the product of the other N - 1 answer alphabets via zero-error decoding; taking the product over all n in Fin N yields (prod_r |A_r|)^(N - 1) >= |F|^(N * L). For the N = 2 multi-submodel converse, combining Storage 1-Security at database 1 with Submodel-Index 1-Privacy at database 0 yields a single fixed query at database 0 and fixed storage at database 1 from which database 0's single answer reconstructs ALL M submodels simultaneously, giving |A_0| >= |F|^(M * L) (and symmetrically |A_1| >= |F|^(M * L)) by Fintype.card_le_of_injective without requiring real logarithms or asymptotic limits. For simultaneous multi-round PRUW, Vandermonde invertibility (Matrix.det_vandermonde_ne_zero_iff) proves exact decoding of cumulative subset updates across arbitrary rounds T, while non-vanishing leading power (alpha n)^(N - 1) != 0 gives an explicit Equiv between randomness and each database's full multi-round transcript.",
+    "main_theorems": [
+      "PruwFsl.pruw_reading_card_lower_bound_general_N",
+      "PruwFsl.pruw_reading_cost_ge_N_div_N_sub_one",
+      "PruwFsl.pruw_reading_card_lower_bound_two_db",
+      "PruwFsl.pruw_reading_cost_ge_two_M_two_db",
+      "PruwFsl.multiRound_decode_eq",
+      "PruwFsl.singleRound_write_read_correct",
+      "PruwFsl.multiRound_transcript_equiv",
+      "PruwFsl.multiRound_transcript_uniform_fiber",
+      "PruwFsl.multiRound_storage_roundT_security",
+      "PruwFsl.exact_reading_capacity_single_model",
+      "PruwFsl.exact_reading_capacity_two_db",
+      "PruwFsl.simultaneous_strictly_beats_any_individual_pruw_two_db",
+      "PruwFsl.simultaneous_strictly_beats_vu_csa_even",
+      "PruwFsl.simultaneous_strictly_beats_vu_csa_odd",
+      "PruwFsl.simultaneous_strictly_beats_vu_csa_half_models",
+      "PruwFsl.flagship_example_N4_M3_cost_reduction"
+    ],
+    "scope": "Fully resolves Open Problem #4 of Section 6 of arXiv:2304.14397v1 in the affirmative (proving strict communication cost reduction both unconditionally against ALL single-submodel PRUW protocols at N = 2, 3 <= P <= M, and with exact necessary and sufficient thresholds against Vithana-Ulukus CSA-PRUW for all N >= 4), and establishes unconditional finite-length converse bounds and exact reading capacity theorems (M = 1, N >= 2 and N = 2, M >= 1) addressing Open Problem #1 of Section 6 for PRUW-based FSL. General-N asymptotic multi-submodel writing converse bounds for N >= 3 and PSU-based FSL converse bounds remain open, as do Open Problems #2, #3, #5, and #6 of Section 6.",
+    "relationship_to_existing_work": "Builds directly on the PRUW-in-FSL formulation and Cross-Subspace-Alignment (CSA) baseline of Vithana & Ulukus (2022, arXiv:2209.04421) and the open problems posed in Section 6 of Vithana, Wang, & Ulukus (2023, arXiv:2304.14397v1); related XSTPIR reading capacity results for N >= 3 as L -> infinity were studied by Jia, Sun, & Jafar (2019, arXiv:1808.07457). The constructive finite-alphabet injection converses for PRUW in FSL, exact N = 2 multi-submodel capacity C_R*(2, M) = 2M, multi-round simultaneous Vandermonde PRUW transcript bijection, and exact simultaneous-vs-individual cost thresholds are formalized end-to-end in Lean 4.",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30119/artifacts/rpinho-pruw-fsl-capacity-and-simultaneous/PruwFslCapacityAndSimultaneous.lean"
+    ],
+    "references": [
+      "https://arxiv.org/abs/2304.14397v1",
+      "https://arxiv.org/abs/2209.04421"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-pruw-fsl-capacity-and-simultaneous/PruwFslCapacityAndSimultaneous.lean"
+}
