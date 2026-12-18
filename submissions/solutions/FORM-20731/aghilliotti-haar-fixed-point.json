@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20731",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Every positive coefficient parameter fails the weak fixed-point property for real L¹ with the same normalized Haar basis.",
+  "proof_file": "artifacts/aghilliotti-haar-fixed-point/HaarBlocks.lean",
+  "references": [
+    "https://doi.org/10.1007/s41478-019-00200-5",
+    "https://doi.org/10.1090/S0002-9939-1981-0612733-0",
+    "https://doi.org/10.14232/actasm-017-339-4",
+    "https://doi.org/10.1155/S1085337598000591",
+    "https://arxiv.org/abs/2609.16735v2",
+    "https://github.com/speckhofer/even-odd-haar-levels-lean/blob/8d31098b6566e3579b7c2b1ea38eaa3abdcebfe1/EvenOddHaarLevels/HaarDilation.lean"
+  ],
+  "payload": {
+    "source_question": "Dutta and Veeramani, A short survey on open problems in metric fixed point theory and some related results for nonexpansive mappings (J. Anal. 29, 2021, 369–381), first question immediately after Theorem 22. Does the max of the original norm and b times the supremum of normalized Schauder coefficient moduli give the weak fixed-point property for every space with a basis, for positive b?",
+    "written_proof": "artifacts/aghilliotti-haar-fixed-point/SOLUTION.md",
+    "formal_scope": "HaarBlocks.fixed_point_counterexample works on real Lebesgue L¹ equivalence classes, with signed affine repetitions, actual Haar interval-integral coordinates, and weak compactness in the Mathlib weak topology. It takes the published Alspach counterexample in original L¹ as input. The manuscript gives the normalized Haar Schauder basis, coefficient identification and weak topology equivalence.",
+    "prior_work": "Alspach supplies the original witness. Speckhofer supplies the prior use of affine dyadic isometries and disjoint copies, and Domínguez Benavides et al. use a different coefficient-weighted renorming. The new estimate shrinks the exact full Haar coefficient supremum on an isometric copy by an arbitrary dyadic factor.",
+    "scope": "This resolves the first question after Theorem 22 for the displayed renorming. The following question asks about other renormings."
+  }
+}
