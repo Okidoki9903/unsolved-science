@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20265",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "date": "2026-12-01",
+  "summary": "The entry is listed as open, but its source (Ferreyra, Lattanzi, Levis and Thome, ELA 36 (2020) 55-66) solves the question it names: Wang and Liu proved that A ≤GD B implies B{GD} ⊆ A{GD} and asked for the converse; the source shows that it is false in general and true exactly when A lies below B in the space pre-order. The statement also needs the ring and the size, because the answer depends on both. Lean proves: (1) in every ring, for elements having G-Drazin inverses, a ≤GD b iff b{GD} ⊆ a{GD} and a ∈ bR ∩ Rb (the source has complex matrices); (2) in every prime ring the inclusion alone already gives a ∈ bR or a ∈ Rb; (3) over every field and for every size n ≥ 3 there are A, B with B{GD} nonempty, B{GD} ⊆ A{GD} and not A ≤GD B, with the index defined by ranks; (4) the converse holds for invertible B, so for every nonzero 1×1 B. Prior art: the answer over the complex numbers, the criterion and the 3×3 example are from the source. Not formalized: size 2, and the block description in Theorems 2.10 and 2.11.",
+  "spec_issue": {
+    "loophole": "The entry has no statement and is marked open, although its source resolves the question. If a solver fills in the statement themselves, the answer can be steered: for 1×1 matrices with B ≠ 0, or whenever B is invertible, the converse is true (Lean: GDrazin.converse_one, converse_true_of_isUnit), so a 'proof' in a convenient special case would look like a solution, while over every field and for every n ≥ 3 the converse is false (GDrazin.converse_false). In a general ring B{GD} can be empty, and then the inclusion is vacuous and proves nothing.",
+    "proposed_fix": "Mark the entry resolved by Ferreyra et al. (2020) and state it as: for n×n matrices over a field K, with ind A the least k such that rank A^k = rank A^(k+1) and A{GD} = {X : AXA = A, XA^(k+1) = A^k = A^(k+1)X}, does B{GD} ⊆ A{GD} imply A ≤GD B? Answer: no for every field and every n ≥ 3 (GDrazin.converse_false); A ≤GD B holds iff in addition A = BU and A = WB for some U, W (GDrazin.leGD_iff), and this criterion is valid in every ring for elements that have G-Drazin inverses (GDrazin.le_iff). In a prime ring one of the two conditions is automatic (GDrazin.one_sided). Require B{GD} to be nonempty in any counterexample."
+  },
+  "artifact_file": "artifacts/unbowedgod-g-drazin-converse-lean4/GDrazinConverse.lean",
+  "proof_file": "artifacts/unbowedgod-g-drazin-converse-lean4/GDrazinConverse.lean",
+  "references": [
+    "https://doi.org/10.13001/ela.2020.4965"
+  ]
+}
