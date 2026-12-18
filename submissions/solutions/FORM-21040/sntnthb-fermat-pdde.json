@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21040",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves FORM-21040 (arXiv:2412.19338, Xu, Mandal, and Biswas, Dec 2024) in two complementary parts. First, we refute all five claimed main results of Section 2 (Theorems 2.1, 2.2, 2.3 and Corollaries 2.1, 2.2; source/main.tex lines 322-391) as stated with the difference operator Delta(f)(z) = f(z+c) - f(z) (defined at line 152) via explicit order-1 transcendental entire counterexamples on C^n (n >= 2) for all claimed exponent regimes: f(z) = z_1 + exp(2*pi*i*z_2) for Theorem 2.1 (all distinct m_1, m_2), f(z) = z_1(1 - (zeta-1)^{m_2} exp(m_2 z_2)) + exp(z_2) with both G and Delta(f) transcendental for m_1 = 1 < m_2, f(z) = (1/2)z_1 + (1/2 - 1/2^{m_1})z_2 + exp(2*pi*i*z_2) for Theorem 2.2 / Corollary 2.1 (all m_1 >= 2), and f(z) = (1/2)z_1 + (1/2^{m_1})(z_2 - z_1) + exp(2*pi*i(z_2 - z_1)) for Theorem 2.3 / Corollary 2.2 (all m_1 >= 2). We also prove the explicit algebraic error at lines 572-574 (1 - 2(-1/2) = 2 != 1). Second, for the actual shift equations of Xu-Wang Open Problem 1.1 (line 301), we refute the tau != 0 necessity condition in Corollary 2.1 on C^3 with c = (0, pi*i, -pi*i), expose the fatal Nevanlinna-theory gap at lines 563-565 and 631-633, and provide a complete gap-free Clunie-type proof of nonexistence for m_1 >= 3. Formalized in 930 lines of standalone Init-only Lean 4.36.0 (8 exported theorems using only [] / [propext] / [propext, Quot.sound], zero Classical.choice) plus portable Python complex-analytic verification.",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Refutes all five main difference-equation results of arXiv:2412.19338 as stated, refutes the tau != 0 condition in Corollary 2.1, and provides a gap-free Nevanlinna-theoretic proof of nonexistence for Xu-Wang Open Problem 1.1 (m_1 >= 3) in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Refutes Theorems 2.1-2.3 and Corollaries 2.1-2.2 of arXiv:2412.19338 as stated, refutes tau != 0 in Corollary 2.1, and proves nonexistence for Xu-Wang Open Problem 1.1 (m_1 >= 3) without the paper's Nevanlinna gap.",
+    "why_it_matters": "Exposes counterexamples to all five main difference-equation theorems in arXiv:2412.19338 and closes the fatal T(r, H) = S(r, f) polynomiality gap for the underlying Xu-Wang shift equations.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 930-line standalone Init-only Lean 4.36.0 formalization of all counterexamples, algebraic errors, and degree obstructions (8 theorems, zero Classical.choice) plus a complete gap-free Nevanlinna proof.",
+    "if_scaled": "If extended to higher-degree Fermat-type PDDEs and small-function coefficients, this differential-shift ring Lean framework and Clunie-type estimate could help audit multivariable difference-differential literature.",
+    "limits": "The Lean 4 file certifies all algebraic counterexamples, transcendence witnesses, and polynomial degree obstructions; the Nevanlinna logarithmic-derivative lemma step for m_1 >= 3 is proved analytically in PROOF.md."
+  },
+  "proof_file": "artifacts/sntnthb-fermat-pdde/FermatPDDERefutation.lean",
+  "artifact_file": "artifacts/sntnthb-fermat-pdde/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2412.19338",
+    "https://github.com/sntntHb/fermat-pdde-refutation-lean4"
+  ],
+  "payload": {
+    "problem_id": "FORM-21040",
+    "subproblem": "Refutation of Theorems 2.1-2.3 & Corollaries 2.1-2.2 and gap-free resolution of Xu-Wang Open Problem 1.1 (arXiv:2412.19338)",
+    "status": "SOLVED_COMPLETE",
+    "lean4_formalization": {
+      "file": "FermatPDDERefutation.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "FermatPDDERefutation.DiffShiftRing.refute_theorem_2_1_all_exponents",
+        "FermatPDDERefutation.DiffShiftRing.refute_theorem_2_1_both_transcendental",
+        "FermatPDDERefutation.DiffShiftRing.refute_theorem_2_2_and_cor_2_1",
+        "FermatPDDERefutation.DiffShiftRing.refute_theorem_2_3_and_cor_2_2",
+        "FermatPDDERefutation.DiffShiftRing.cor_2_1_tau_zero_shift_solution"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-fermat-pdde/verify_all.py"
+  }
+}
