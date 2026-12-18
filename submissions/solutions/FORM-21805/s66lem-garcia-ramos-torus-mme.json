@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21805",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Answers the literal endomorphism statement of Question 2.6 (Section 2.1, 'Completely positive entropy', authored by Felipe Garcia-Ramos) in Buzzi et al. ('Open questions in descriptive set theory and dynamical systems', arXiv:2305.00248, 2023; tracked under umbrella catalog ID FORM-21805, explicitly noting that open spec-audit PR #1853 proposes Su Gao's Question 1.6 as the canonical item, which is left unaddressed here). Constructs an explicit smooth non-invertible skew product f(x, y) = (g_y(x), E(y)) in C^infty(T^2, T^2) over the real-analytic parabolic degree-3 base E'(y) = 1 + (16/3) sin^4(pi y), with scaled even-degree Chebyshev fiber profile (M = 80000) on J = [1/4, 3/4] smoothly glued through an inflection homeomorphism Phi(z) = z + sin(4 pi z)/(4 pi) to a Misiurewicz mixing fiber map g_mix away from y = 0. Proves: (1) f is topologically exact (hence topologically mixing) via a singular expanding metric w(z) = |cos(pi z)|^{-5/6} canceling the order-6 critical points; (2) an induced-return Gibbs-sum entropy gap h_mu(f) <= log M - 0.94 * mu(T^1 x R) < log M for every ergodic invariant measure mu with (pi_2)_* mu != delta_0; (3) h_top(f) = log M > 0 with a unique measure of maximal entropy mu = mu_0 x delta_0 (isomorphic to the uniform M-shift Bernoulli scheme) whose support is the 1D closed segment [1/4, 3/4] x {0} != T^2. Explicitly notes that the invertible diffeomorphism variant (f in Diff^infty(T^2), the Buzzi-Crovisier-Sarig setting) remains open. Includes stdlib-only verifier.",
+  "date": "2026-12-01",
+  "references": [
+    "https://arxiv.org/abs/2305.00248",
+    "https://arxiv.org/abs/1811.02240"
+  ],
+  "artifact_file": "artifacts/s66lem-garcia-ramos-torus-mme/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-garcia-ramos-torus-mme/Solution.lean",
+  "orcid": "0009-0007-1952-2772"
+}
