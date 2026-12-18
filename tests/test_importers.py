@@ -5,11 +5,13 @@ from __future__ import annotations
 import pathlib
 import sys
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import ingest_massive as im  # noqa: E402
+import ingest_open_problems as iop  # noqa: E402
 
 
 SAMPLE_WIKITEXT = """
@@ -31,6 +33,34 @@ SAMPLE_WIKITEXT = """
 
 
 class ImporterQualityGuardTests(unittest.TestCase):
+    def test_wikipedia_importers_keep_open_headings(self) -> None:
+        wikitext = """
+== Unsolved problems ==
+=== Number theory ===
+* Twin prime conjecture: Are there infinitely many pairs of primes differing by two?
+== Unresolved questions ==
+* Inscribed square problem: Does every Jordan curve contain all four vertices of a square?
+== Problems solved since 1995 ==
+=== 2020s ===
+* Bunkbed conjecture: A counterexample was published by Gladkov, Pak and Zimin.
+== Recently resolved questions ==
+* A formerly open conjecture: This result was established in a published paper.
+"""
+        response = {"query": {"pages": [{"revisions": [{"slots": {"main": {"content": wikitext}}}]}]}}
+        subfield = {"id": "math", "subfield": "Number Theory", "tier": "tier1_formal"}
+        subfields = {("Formal Sciences", "Mathematics"): [subfield]}
+        for module, fetch in ((im, im.fetch_wikipedia_all), (iop, iop.fetch_wikipedia_problems)):
+            with (
+                self.subTest(importer=module.__name__),
+                mock.patch.object(module, "http_get_json", return_value=response),
+                mock.patch.object(module.time, "sleep"),
+            ):
+                entries = fetch(subfields, {"math": set()})
+                self.assertEqual(
+                    [entry["title"] for entry in entries],
+                    ["Twin prime conjecture", "Inscribed square problem"],
+                )
+
     def test_wikipedia_skips_nested_subsections_under_solved_heading(self) -> None:
         parsed = im.parse_wikipedia_wikitext(SAMPLE_WIKITEXT)
         titles = [t for _, t, _ in parsed]
