@@ -20,6 +20,7 @@ ROUTES = [
     ("/methodology/", "0.8", "weekly"),
     ("/map/", "0.7", "weekly"),
     ("/benchmark/", "0.7", "daily"),
+    ("/wet-lab/", "0.8", "daily"),
 ]
 
 
