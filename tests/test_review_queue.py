@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import subprocess
 import sys
 import unittest
 
@@ -18,6 +19,17 @@ QUEUE_PATH = ROOT / "audits" / "2026-11-30-verified-review-queue.json"
 
 
 class ReviewQueueTests(unittest.TestCase):
+    def test_cli_rejects_negative_minimum_lean_lines(self) -> None:
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "flag_verified_review_queue.py"),
+             "--min-lean-lines", "-1", "--stdout"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("--min-lean-lines must be nonnegative", result.stderr)
+
     def test_short_lean_and_broad_claim_flagged(self) -> None:
         entry = {
             "problem_id": "ARXM-99999",
