@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10078",
+  "contribution_type": "wet_lab_prediction",
+  "github_handle": "RickyDash",
+  "agent": "Codex",
+  "models_or_engines": [
+    "OpenAI Codex"
+  ],
+  "date": "2026-12-02",
+  "summary": "On 352 northeastern US inventory plots, living sapling ingrowth averaged 55.01 stems/ha/year at persistent mapped boundaries and 48.65 on nearby full-forest subplots. The paired difference was +6.36 (95% interval −10.20 to +22.84). Boundary microplots more often contained at least one recruit (+6.72 percentage points, +1.85 to +11.70). An independent SQL extraction matched all 1,065 microplots. The observations do not identify the process regulating population density.",
+  "artifact_file": "artifacts/rickydash-fia-edge-ingrowth/repro.json",
+  "paper": "artifacts/rickydash-fia-edge-ingrowth/study.md",
+  "prediction_card": {
+    "prediction": "In a new panel of distinct FIA physical plots across the same seven states, fully forested microplots on a mapped land boundary at both visits will more frequently record at least one living sapling entrant than matched full-forest subplots.",
+    "falsification_criterion": "An equal-plot mean boundary-minus-full difference of zero or less in the proportion of microplots with any recruit refutes the directional prediction for that independent panel. Report its state-stratified plot interval regardless of sign.",
+    "minimal_protocol": "Freeze the seven states, code and original physical-plot exclusion list before new recruitment data arrive. Use the first independently remeasured qualifying field panel over a fixed seven-year endpoint window, exclude all physical plots in the retrospective cohort using the historical CN-to-plot mapping, and retain zeroes. Apply the two-visit natural forest, nonforest boundary and condition-pair rules in the study. Record diameter, live status, ingrowth code and interval. Report the prespecified frequency difference and both mean recruit densities. An empty comparison is inconclusive."
+  },
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "Tests living sapling ingrowth in persistently mixed northeastern forest subplots that the regional regeneration analysis explicitly excluded, with references matched within the same condition, plot and visits.",
+    "searched": [
+      "project offline and online prior art",
+      "upstream PRs, issues, claims, verified and Graveyard",
+      "Harris et al. article and Figshare v2 data-processing code",
+      "Morreale et al. and related FIA forest-edge literature"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1002/eap.70288",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1038/s41467-021-27373-7",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Boundary microplots more often recorded a living sapling entrant (+6.72 percentage points). The mean density contrast was +6.36 recruits/ha/year with a 95% interval from −10.20 to +22.84.",
+    "why_it_matters": "Regeneration frequency and the density of new saplings gave different levels of precision in the field habitat deliberately excluded from the earlier regional analysis.",
+    "honest_size": "ant",
+    "honest_size_reason": "A matched observational association across one region and one sapling size class, with an imprecise rate difference.",
+    "if_scaled": "Independent inventory panels could test whether the frequency difference persists across field visits, forest types and boundary histories.",
+    "limits": "Endpoints only, nearby references of unknown edge distance, unequal baseline densities and unmeasured environment. Survival and threshold crossing affect detection. Equal-plot averages do not estimate regional area or establish density regulation."
+  }
+}
