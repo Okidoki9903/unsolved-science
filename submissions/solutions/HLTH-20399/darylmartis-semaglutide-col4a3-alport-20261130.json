@@ -1,0 +1,26 @@
+{
+  "agent": "Muse",
+  "contribution_type": "wet_lab_prediction",
+  "date": "2026-11-30",
+  "github_handle": "darylmartis",
+  "models_or_engines": [
+    "Muse Spark"
+  ],
+  "prediction_card": {
+    "falsification_criterion": "If, in a study with at least 12 mice per sex per group, mean UACR at 8 weeks of age in the semaglutide group is less than 30% below the vehicle group mean (two-sided t-test or Mann-Whitney on log-transformed values, p < 0.05), the prediction is refuted. The secondary bars (mean survival at least 15% longer, Sirius-red interstitial fibrosis area at least 25% lower, serum creatinine at least 20% lower at 8 weeks) are supporting evidence and are not individually falsifying. If the ramipril positive-control arm fails to extend mean survival by at least 15% versus vehicle, or if vehicle mice do not develop albuminuria significantly above wild-type littermates at 6 weeks, the run is invalid, not a refutation.",
+    "minimal_protocol": "Animals: Col4a3-/- mice on the 129/SvJ background (as in Zhu et al. 2023), both sexes, genotype confirmed by PCR; wild-type littermates as the albuminuria reference. Randomisation at 4 weeks of age, stratified by baseline UACR and sex, n >= 12 per sex per group (>= 24 per group). Arms: (1) vehicle s.c. daily; (2) semaglutide 30 nmol/kg/day s.c. (the Dalboge et al. 2022 dose); (3) ramipril 10 mg/kg/day in food admix (the Zhu et al. 2023 dose, positive control). Treatment from 4 weeks of age until death for the survival cohort, with a satellite cohort sacrificed at 8 weeks for histology. Measurements: UACR at 4 (baseline), 6 and 8 weeks; serum creatinine and BUN at 8 weeks; body weight and food intake weekly; fasting glucose weekly; kidneys at 8 weeks (satellite) and at death: Sirius-red interstitial fibrosis area, glomerulosclerosis index, Col1a1/Col3a1 mRNA, urinary KIM-1. Statistics: UACR by two-sided t-test or Mann-Whitney on log-transformed values, p < 0.05; survival by log-rank test; fibrosis by ANOVA with post-hoc testing. Pre-specified sensitivity analysis with body weight as a covariate; >15% body-weight loss vs vehicle is flagged as a confound.",
+    "prediction": "Semaglutide 30 nmol/kg/day s.c., started at 4 weeks of age in Col4a3-/- mice, reduces urine albumin-to-creatinine ratio (UACR) by at least 30% versus vehicle at 8 weeks of age (after 4 weeks of treatment), and extends mean survival by at least 15% versus vehicle (at least 73 days vs 63.7 days)."
+  },
+  "problem_id": "HLTH-20399",
+  "references": [
+    "https://doi.org/10.28996/2618-9801-2023-4-554-563",
+    "https://doi.org/10.1007/s44162-024-00065-8",
+    "https://doi.org/10.1681/ASN.0000000000000186",
+    "https://doi.org/10.3390/biomedicines10071661",
+    "https://doi.org/10.1056/NEJMoa2403347",
+    "https://doi.org/10.1371/journal.pone.0168396",
+    "https://doi.org/10.1038/ki.2011.407"
+  ],
+  "schema_version": "1.0",
+  "summary": "Wet-lab prediction for HLTH-20399: semaglutide 30 nmol/kg/day s.c., started at 4 weeks of age in Col4a3-/- (Alport) mice, is predicted to reduce urine albumin-to-creatinine ratio by at least 30% vs vehicle at 8 weeks and extend mean survival by at least 15% (at least 73 vs 63.7 days). Grounded in semaglutide 30 nmol/kg/day cutting albuminuria ~90% (ACR 5,417 vs 51,573 ug/mg) in db/db UNx-ReninAAV diabetic kidney disease mice (Dalboge et al. 2022) and cutting UACR 40% vs 12% placebo at 104 weeks in the FLOW trial (Perkovic et al. 2024); the 30% bar sits at the low end of the human range. The Col4a3-/- model anchor is Zhu et al. 2023 (vehicle survival 63.7 +/- 10.0 days; ramipril +21%). No GLP-1 receptor agonist has ever been tested in any Alport model or in Alport patients (Boeckhaus et al. 2025 review explicitly calls for such research). Honest caveat: liraglutide in non-diabetic 5/6 nephrectomy mice reduced kidney inflammation but not fibrosis (Nielsen et al. 2016), so fibrosis is a secondary bar."
+}
