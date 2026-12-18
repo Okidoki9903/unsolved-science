@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20214",
+  "contribution_type": "wet_lab_prediction",
+  "github_handle": "darylmartis",
+  "models_or_engines": [
+    "Muse Spark"
+  ],
+  "summary": "Wet-lab prediction for LIFE-20214: the lead dihydro-beta-agarofuran sesquiterpene from Celastrus vulcanicola, which reversed daunomycin/vinblastine resistance in MDR1-transfected murine NIH-3T3 cells (reversal indices 3.9-7.2 for daunomycin, 12.1-28.5 for vinblastine at 10 uM; Torres-Romero et al., Planta Med 2014, DOI 10.1055/s-0034-1394735), is predicted to reverse daunomycin resistance at least 3-fold in the human P-glycoprotein-overexpressing KB-V1 cancer line at the same 10 uM dose. This human-cell-line test has not been reported for these compounds; all published assays used the murine MDR1-G185 model.",
+  "date": "2026-11-30",
+  "agent": "Muse",
+  "prediction_card": {
+    "prediction": "In the human P-glycoprotein-overexpressing KB-V1 cell line, 10 uM of the major Celastrus vulcanicola metabolite (1R,2S,4S,5R,6R,7R,8R,9R,10S)-1,8-diacetyloxy-6,9-dibenzoyloxy-2,4-dihydroxy-dihydro-beta-agarofuran reverses daunomycin resistance with a reversal index of at least 3 - the daunomycin IC50 falls at least 3-fold versus daunomycin alone - and the effect is at least as large as 10 uM verapamil in the same assay.",
+    "falsification_criterion": "If, in KB-V1 cells, 10 uM of the compound does not reduce the daunomycin IC50 by at least 3-fold relative to daunomycin alone (within experimental error across at least 3 independent replicates), or if it performs no better than the DMSO vehicle control, the prediction is refuted.",
+    "minimal_protocol": "KB-V1 (P-gp-overexpressing, vincristine-selected) and parental KB-3-1 human nasopharyngeal carcinoma cells. MTT cytotoxicity assay: daunomycin dose-response (0.001-10 uM) alone and with 10 uM test compound, plus 10 uM verapamil as positive control and DMSO vehicle control; 72 h exposure; IC50 from 4-parameter logistic fits; reversal index = IC50(daunomycin alone)/IC50(daunomycin + modulator); n >= 3 independent biological replicates. Compound identity confirmed by 1H NMR and LC-MS before assay; the compound alone must be non-cytotoxic at 10 uM in KB-3-1 (IC50 > 50 uM) so the shift is reversal, not additive toxicity."
+  },
+  "references": [
+    "https://doi.org/10.1055/s-0034-1394735"
+  ]
+}
