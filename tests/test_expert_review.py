@@ -156,6 +156,25 @@ class ExpertReviewPipelineTests(unittest.TestCase):
             self.assertEqual(len(matched), 5)
             self.assertNotIn("unbowedgod", matched)
 
+    def test_issue_lookup_failure_prevents_writes(self) -> None:
+        packet = self._pilot_packet()
+        for status, response in ((503, {"message": "Unavailable"}), (200, {})):
+            with self.subTest(status=status):
+                requests = []
+
+                def fake_req(method: str, path: str, payload: dict | None = None):
+                    requests.append((method, path))
+                    if method == "GET" and "/issues?" in path:
+                        return status, response
+                    return 201, {"number": 1}
+
+                with self.assertRaisesRegex(RuntimeError, rf"lookup failed.*HTTP {status}"):
+                    ori.open_review_issue_for_packet(packet, repo="org/repo", requester=fake_req)
+
+                self.assertEqual(
+                    requests, [("GET", "/repos/org/repo/issues?labels=expert-review&state=all&per_page=100")]
+                )
+
     def test_no_external_http_post_anywhere_in_review_generators(self) -> None:
         """Guardrail: review scripts must never POST to any non-GitHub host."""
         for script_rel in ("scripts/build_review_packets.py", "scripts/open_review_issue.py"):
