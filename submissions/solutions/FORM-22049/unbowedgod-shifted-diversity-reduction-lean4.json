@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22049",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0",
+    "CP-SAT (OR-Tools) for exploratory checks"
+  ],
+  "agent": "Claude Code",
+  "summary": "Partial progress on Problem 1 (s-diversity) of Frankl and Kupavskii, arXiv:1806.08855v3, in Lean 4; the problem is not solved in general. (a) Exact equivalence for shifted families and all n>=s, k>=1: a shifted k-uniform F on [n] with nu(F)<=s and gamma_s(F)>=N exists iff a shifted k-uniform G on n-s points with #G>=N exists, any s+1 members of which cover at most (s+1)(k-1) points. (b) The problem is settled for shifted families at the lower endpoint n=k(s+1), for all k,s: the maximum of gamma_s is C(n-s-1,k), attained by A_k, so gamma_s(F)<=max_i gamma_s(A_i) holds there for all k>=2. (c) At the same endpoint shiftedness cannot be dropped for s=1: a 2-(6,3,2) design has diversity 5>4 (the source already says that the inequality fails for general families). Prior art: Lemma 13 of Frankl and Kupavskii, 'Diversity' (arXiv:1811.01111), is (a) in one direction for s=1; their Lemma 29 settles graphs (k=2); Theorem 28 settles n>n_0(k,s); the counting in (b) is Frankl's 1976 theorem on r-wise intersecting families, reproved with cyclic orders.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/unbowedgod-shifted-diversity-reduction-lean4/REDUCTION.md",
+  "proof_file": "artifacts/unbowedgod-shifted-diversity-reduction-lean4/ShiftedDiversity.lean",
+  "reduction": {
+    "target": "Problem 1 of arXiv:1806.08855v3 (s-diversity, shifted families) <-> maximum shifted k-uniform families any s+1 members of which cover at most (s+1)(k-1) points",
+    "argument": "Notation: gamma_s(F)=min over s-sets T of #{A in F: A and T disjoint}; A_i={A: |A cap [i(s+1)-1]|>=i}. The source asks, for n>=k(s+1), for the maximum of gamma_s over (shifted) k-uniform F with nu(F)<=s, and when gamma_s(F)<=max_{2<=i<=k} gamma_s(A_i). (1) Let F be shifted with nu(F)<=s and let G be its members that avoid [s]. If s+1 members of G covered more than (s+1)(k-1) points, their total overlap would be at most s; replacing the repeated elements, set by set, with distinct elements of [s] (allowed by shiftedness) would give s+1 pairwise disjoint members of F. So any s+1 members of G cover at most (s+1)(k-1) points (ShiftedDiversity.unionProp_avoid). (2) Conversely, for a shifted G on the last n-s points with this property put lift(G)={A of size k: A minus [s] is contained in some B in G}. It is shifted (lift_shifted), has nu<=s because s+1 disjoint members would use at most s points of [s] and so force a union of more than (s+1)(k-1) points in G (lift_nuLe), and its members avoiding [s] are exactly G (lift_avoid). (3) For shifted families the minimum in gamma_s is attained at T=[s] (avoid_I_le). Hence the equivalence ShiftedDiversity.reduction. By taking complements in the n-s points, the right side is the maximum problem for (s+1)-wise t-intersecting uniform families with t=n-s-(s+1)(k-1), and the families A_i become the Frankl families; for s=1 it is the 2-wise 2-intersecting problem, so the (not formalized here) Ahlswede-Khachatrian theorem gives the inequality for s=1 and all n>=2k. (4) For n=k(s+1) there are m=n-s=(s+1)(k-1)+1 points and no s+1 members of G cover all of them. In a cyclic order the s+1 arcs of length k starting at x, x+(k-1), ..., x+s(k-1) cover everything, so each such window contains an arc outside G; hence at least k of the m arcs are outside G, and averaging over all cyclic orders gives #G<=C(m-1,k)=C(n-s-1,k) (cover_bound). Since gamma_s(A_k)=C(n-s-1,k) (Afam_top_gamma), the maximum is determined (endpoint) and the inequality of the problem holds (endpoint_inequality). (5) Not claimed: any n strictly between k(s+1) and n_0(k,s). Exploratory CP-SAT runs (not part of the proof) found the inequality true for shifted families with s=2: k=3, 9<=n<=16; k=4, 12<=n<=16; k=5, 15<=n<=19; and s=3: k=3, 12<=n<=19; k=4, 16<=n<=23."
+  },
+  "references": [
+    "https://arxiv.org/abs/1806.08855v3",
+    "https://arxiv.org/abs/1811.01111",
+    "https://doi.org/10.1016/j.jctb.2022.08.002"
+  ],
+  "payload": {
+    "theorems": [
+      "ShiftedDiversity.unionProp_avoid",
+      "ShiftedDiversity.reduction",
+      "ShiftedDiversity.cover_bound",
+      "ShiftedDiversity.Afam_top_gamma",
+      "ShiftedDiversity.endpoint",
+      "ShiftedDiversity.endpoint_inequality",
+      "ShiftedDiversity.general_fails"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-22049/artifacts/unbowedgod-shifted-diversity-reduction-lean4/ShiftedDiversity.lean"
+  }
+}
