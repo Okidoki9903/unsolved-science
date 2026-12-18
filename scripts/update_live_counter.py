@@ -58,6 +58,7 @@ query LiveActivity($owner: String!, $name: String!, $since: GitTimestamp!) {
       }
     }
     pullRequests(states: OPEN, first: 100, orderBy: {field: UPDATED_AT, direction: DESC}) {
+      pageInfo { hasNextPage }
       nodes {
         updatedAt
         author { login }
@@ -82,7 +83,7 @@ def compute_live_metrics(
     now: dt.datetime,
     excluded: frozenset[str] | None = None,
 ) -> dict[str, Any]:
-    """Compute exact 60-minute contributor and CI-in-progress counts from GraphQL data."""
+    """Count contributors and PRs in CI from the returned GraphQL data."""
     cutoff = now - dt.timedelta(minutes=60)
     excluded_set = load_excluded_accounts() if excluded is None else excluded
     repo = (payload.get("data") or {}).get("repository") or {}
@@ -95,7 +96,8 @@ def compute_live_metrics(
             active_users.add(str(login).lower())
 
     open_prs_in_ci = 0
-    prs = (repo.get("pullRequests") or {}).get("nodes") or []
+    pull_requests = repo.get("pullRequests") or {}
+    prs = pull_requests.get("nodes") or []
     for pr in prs:
         if not isinstance(pr, dict):
             continue
@@ -116,12 +118,15 @@ def compute_live_metrics(
             if rollup.get("state") in ("PENDING", "EXPECTED"):
                 open_prs_in_ci += 1
 
-    return {
+    metrics = {
         "updated_at": now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "window_minutes": 60,
         "active_contributors_60m": len(active_users),
         "open_prs_in_ci": open_prs_in_ci,
     }
+    if (pull_requests.get("pageInfo") or {}).get("hasNextPage"):
+        metrics["open_prs_in_ci_sample_size"] = len(prs)
+    return metrics
 
 
 def main() -> int:
