@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20565",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Separates the formal Charter ties of specialized agencies to ECOSOC from their actual independence. Asks whether the Bank and Fund's weighted voting explains why their independence is, in Kaufmann's words, 'especially' marked.",
+  "spec_issue": {
+    "loophole": "Kaufmann (1995) notes that the specialized agencies were to be brought into relationship with the UN (Charter article 57) through agreements with ECOSOC (article 63). Such agreements were concluded, yet in practice the agencies 'act in full independence' and 'feel subordinate only to their own governing organs.' He says this is 'especially so' for the World Bank and IMF, 'but in fact also so for the other agencies.' He adds that the Bank and Fund's 'weighted vote' procedures 'presumably encourage their separateness.' Because he finds independence across agencies, weighted voting cannot be the whole explanation for independence as such. His 'especially' leaves open whether it explains the greater degree of Bank and Fund separateness.",
+    "proposed_fix": "Treat independence from ECOSOC as a matter of degree, not a yes/no state. Compare the Bank and Fund (weighted vote, per the source) with other specialized agencies under ECOSOC relationship agreements. Their voting rules are not reported in this source and must be coded separately from each agency's own constitution. Constructed indicators of ECOSOC influence could include: policy changes following ECOSOC recommendations, compliance with reporting to ECOSOC, and two-way attendance at governing meetings (Kaufmann notes the Secretary-General's former address to the Bank and Fund governors' meeting has lapsed). Read the results this way. If the weighted-vote agencies are clearly more independent, that supports the 'presumably encourage' reading for degree. If independence is equally complete across voting rules, weighted voting adds little beyond what all agencies share. The source does not identify that shared cause, so it remains an open question rather than a finding. Paired case (constructed, not data): the Bank or Fund (weighted vote, 'especially' independent) against a specialized agency that the source says also feels subordinate only to its own governing organs, whose voting rule is coded from outside this source. Independence clearly greater under weighted voting is consistent with Kaufmann's explanation for degree. Equal independence under different voting rules weakens it. A weighted-vote agency that measurably responds to ECOSOC would also weaken it."
+  },
+  "artifact_file": "artifacts/davegoldblatt-ecosoc-agency-independence-weighted-vote/source_check.py",
+  "references": [
+    "https://doi.org/10.1111/j.1759-5436.1995.mp26004011.x",
+    "https://ndownloader.figshare.com/files/48240769"
+  ]
+}
