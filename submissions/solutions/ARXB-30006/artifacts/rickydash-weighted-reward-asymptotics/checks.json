@@ -1,0 +1,45 @@
+{
+  "exact_state_rewards": 300,
+  "exact_inverse_moment_checks": 125,
+  "beta": 1.5673537531017,
+  "subtree_p_1.5_coefficient": 1.6294456766355,
+  "whole_tree_checks": 127,
+  "finite_examples": {
+    "g_j = sqrt(j), scale g_N": {
+      "normalized_difference": {
+        "64": 0.41342448,
+        "256": 0.41355133,
+        "1024": 0.41358155,
+        "2048": 0.41358652
+      },
+      "theoretical_limit": 0.413591472927
+    },
+    "g_j = log(j+2), scale g_N": {
+      "normalized_difference": {
+        "64": 0.42704915,
+        "256": 0.43084152,
+        "1024": 0.43341539,
+        "2048": 0.43438378
+      },
+      "theoretical_limit": 0.44425061413
+    },
+    "critical gamma weight, scale N^-beta H_N": {
+      "normalized_difference": {
+        "64": 0.20227474,
+        "256": 0.18204414,
+        "1024": 0.16836276,
+        "2048": 0.16314852
+      },
+      "theoretical_limit": 0.105898229747
+    },
+    "g_j = 1/((j+1)(j+2)), scale N^-beta": {
+      "normalized_difference": {
+        "64": 0.21042151,
+        "256": 0.19596676,
+        "1024": 0.18536625,
+        "2048": 0.18172626
+      },
+      "theoretical_limit": 0.170768656073
+    }
+  }
+}
