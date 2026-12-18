@@ -130,7 +130,7 @@ def main() -> int:
         return 2
     try:
         payload = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         print(json.dumps({"problem_id": "HLTH-0001", "error": f"cannot read submission: {exc}"}))
         return 1
     if not isinstance(payload, dict):

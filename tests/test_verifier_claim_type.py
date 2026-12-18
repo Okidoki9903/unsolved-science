@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import pathlib
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -26,6 +27,22 @@ def _load(rel: str):
 
 
 class VerifierClaimTypeTests(unittest.TestCase):
+    def test_hlth_verify_reports_invalid_utf8_as_json(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            submission = pathlib.Path(tmp) / "forecast.json"
+            submission.write_bytes(b'{"model_name":"\xff"}')
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "tools/unsolved.py"), "verify", "HLTH-0001", str(submission)],
+                capture_output=True,
+                text=True,
+            )
+
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stderr, "")
+        report = json.loads(result.stdout)
+        self.assertEqual(report["problem_id"], "HLTH-0001")
+        self.assertIn("cannot read submission", report["error"])
+
     def test_hlth_and_phys_reports_include_claim_type_and_unchecked_targets(self) -> None:
         hlth = _load("verifiers/hlth-0001-nowcasting/verify.py")
         hlth_payload = json.loads((ROOT / "verifiers/hlth-0001-nowcasting/example_baseline_submission.json").read_text(encoding="utf-8"))
