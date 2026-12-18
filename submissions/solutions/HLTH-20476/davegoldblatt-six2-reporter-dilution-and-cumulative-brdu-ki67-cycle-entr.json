@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20476",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "A constructed 56-cell example shows that the two hypotheses the review contrasts produce the same reporter-dilution result, the same restored cell number and, if cycle entry need not mean division, the same labelling index. A simulation benchmark scored on those observables cannot rank the hypotheses, whereas the per-clone size distribution differs sharply.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The review notes that embryonic Six2 labelling tags every adult tubular epithelial cell, so absence of dilution only excludes an extratubular source, and that BrdU or Ki67 marks cycle entry and not completed division. It also notes that normal function is compatible with half the nephrons. The card asks for a simulation or benchmark that beats a baseline but names no observable. If the score uses reporter dilution, labelling index, restored cell count or recovered function, both hypotheses fit equally and the benchmark is non-identifying. A minor point in the supplied text: both hypotheses are cross-referenced to panel B of the first figure, while the caption assigns dedifferentiation to panel A.",
+    "proposed_fix": "A submission is accepted as discriminating between the hypotheses only if it predicts, and is scored on, an observable that differs between them. The minimum is the distribution of clone sizes (completed divisions per surviving labelled cell) from labelling restricted to a defined subpopulation. Fits to reporter dilution, cycle-entry labelling index, total cell number or functional recovery are recorded as consistency checks with zero discriminating weight. Any labelling-index term must state whether entry is assumed to imply division."
+  },
+  "artifact_file": "artifacts/davegoldblatt-six2-reporter-dilution-and-cumulative-brdu-ki67-cycle-entr/audit.md",
+  "references": [
+    "https://doi.org/10.1093/ndt/gfv262",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4967725/"
+  ]
+}
