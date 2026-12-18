@@ -2,6 +2,8 @@
 """Tests for Pivot A5 expert-review packets, GitHub-only routing, no-external-POST guard, and verdict transitions."""
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import pathlib
 import re
@@ -9,6 +11,7 @@ import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -24,6 +27,19 @@ PILOT_PATH = "submissions/solutions/FORM-21939/unbowedgod-bus-arbitration-q1-lea
 
 
 class ExpertReviewPipelineTests(unittest.TestCase):
+    def test_targeted_issue_dry_run_only_checks_requested_submission(self) -> None:
+        pilot = ROOT / PILOT_PATH
+        unrelated = ROOT / "submissions/graveyard/ARXC-30004/jakeybakeypants-dead-end-greedy-triangulation.json"
+        output = io.StringIO()
+        with (
+            patch.object(sl, "all_submission_files", return_value=[unrelated, pilot]),
+            patch.object(sl, "check_submission", wraps=sl.check_submission) as check,
+            contextlib.redirect_stdout(output),
+        ):
+            self.assertEqual(ori.main(["--dry-run", "--submission-path", PILOT_PATH]), 0)
+        check.assert_called_once_with(pilot, bc.verifier_for)
+        self.assertEqual([r["submission_path"] for r in json.loads(output.getvalue())], [PILOT_PATH])
+
     def _pilot_packet(self) -> dict:
         full = ROOT / PILOT_PATH
         data = json.loads(full.read_text(encoding="utf-8"))
