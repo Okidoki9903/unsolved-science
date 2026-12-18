@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10271",
+  "contribution_type": "reduction",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Codex CLI",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Codex CLI",
+  "summary": "Formalizes Tutte's 4-Flow Conjecture (1966) in standalone Lean 4.36.0 + Mathlib v4.36.0 (namespace MATH10271, 51 declarations, standard axioms only, zero warnings) and proves: (1) hasNZ4Flow_iff_two_even_cover and hasNZ4Flow_iff_three_even_double_cover (Jaeger 1979 / Tutte: a finite simple graph admits a nowhere-zero ZMod 2 x ZMod 2-flow iff its edge set is the union of 2 even subgraphs iff it admits a 3-even-subgraph double cover); (2) cubic_hasNZ4Flow_iff_3EdgeColorable (Tait / Tutte: a cubic graph admits a nowhere-zero ZMod 2 x ZMod 2-flow iff it is 3-edge-colorable); (3) hasNZ4Flow_implies_bridgeless (proved via cut-sum conservation on G.deleteEdges {e}); (4) even_graph_hasNZ4Flow (every Eulerian/even-degree graph admits a nowhere-zero 4-flow); and (5) petersen_is_cubic, petersen_no_3EdgeColoring, and petersen_no_nz4Flow (certifying via kernel reduction that the Petersen graph P_10 admits no proper 3-edge-coloring and hence no nowhere-zero 4-flow, establishing necessity of the Petersen-minor-free hypothesis).",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/k-sandhu-tutte-4flow-reductions/Tutte4FlowReduction.lean",
+  "reduction": {
+    "target": "2-even-subgraph cover / 3-even-subgraph double cover equivalences, cubic 3-edge-colorability equivalence, bridgelessness, and Petersen obstruction (Tutte 1966; Jaeger 1979)",
+    "argument": "We formalize nowhere-zero ZMod 2 x ZMod 2-flows (IsNZ4Flow, HasNZ4Flow), even subgraphs (IsEvenEdgeSet), 2-even-subgraph covers (HasTwoEvenCover), 3-even-subgraph double covers (HasThreeEvenDoubleCover), and proper 3-edge-colorings (IsProper3EdgeColoring) in Lean 4.36.0 + Mathlib v4.36.0. Using mod-2 coordinate flow conservation, we prove the 3-way equivalence HasNZ4Flow G <-> HasTwoEvenCover G <-> HasThreeEvenDoubleCover G (hasNZ4Flow_iff_two_even_cover, hasNZ4Flow_iff_three_even_double_cover) and the Eulerian sufficiency even_graph_hasNZ4Flow. For cubic graphs, mapping nonzero elements of ZMod 2 x ZMod 2 bijectively to Fin 3 and using characteristic-2 cancellation f e_1 + f e_1 = 0 proves cubic_hasNZ4Flow_iff_3EdgeColorable. Summing flow conservation over a bridge-separated component of G.deleteEdges {e} proves hasNZ4Flow_implies_bridgeless. Finally, reducing the 15-edge coloring constraints of the Petersen graph P_10 to 6 Fin 3 parameters (5 outer-cycle edges and 1 inner-star edge) and refuting all 3^6 = 729 cases via kernel decide proves petersen_no_3EdgeColoring and petersen_no_nz4Flow."
+  },
+  "references": [
+    "https://doi.org/10.1016/S0021-9800(66)80004-2",
+    "https://doi.org/10.1016/0095-8956(79)90057-1",
+    "https://doi.org/10.1006/jctb.1997.1750"
+  ]
+}
