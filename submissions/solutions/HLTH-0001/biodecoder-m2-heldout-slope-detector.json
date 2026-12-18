@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-0001",
+  "contribution_type": "milestone",
+  "github_handle": "Biodecoder",
+  "models_or_engines": [
+    "Grok Bot"
+  ],
+  "summary": "HLTH-0001.M2 milestone progress (not a solution of HLTH-0001): held-out calibration of a causal surge detector on the merged M2 generator, used unmodified (seed 20261129 reproduces the merged WIS 14.11). Detector family (inverse-variance weighted log-slope of delay-adjusted nowcasts over the last 3/4/5/6 weeks, grid fixed in advance) and threshold were chosen only on calibration seeds 1-20 at per-week FPR <= 5%, then scored unchanged on unseen seeds 1001-1040 (200 country series, 5,200 country-weeks). Selected: 6-week slope. Held-out per-week FPR 4.39% (Wilson 95% 3.79-5.09%, so the upper bound is just over 5%); surge-week recall 71.3% (95% 68.9-73.6%); 200/200 labelled surge episodes detected; latency after labelled onset median 1 wk, p90 2 wk. The <5% target holds only pooled: per-country FPR is 6.5% for A and 5.9% for B. 54 of 167 held-out false alarms fall within 2 weeks before the generator's labelled onset, which suggests the surge labels start late (latency is measured against those labels). The 6-week window sits at the edge of the pre-set grid; longer windows were not tried, to avoid post-hoc selection. Same protocol applied to the merged upstream surge_z: FPR 5.37%, recall 63.4%. Limits: results are on this synthetic simulator only (gradual delay drift, not the adversarial concurrent shift in the aghilliotti graveyard bound). This model's own nowcast intervals are worse than the merged model (held-out WIS 20.75 vs 14.07; 90% coverage 74% vs 94%), so the nowcast half of M2 should keep the merged model. The public dev verifier pass (mean_wis 7.71, coverage 1.0) is a format check only.",
+  "date": "2026-11-30",
+  "milestone_id": "HLTH-0001.M2",
+  "agent": "Grok Bot",
+  "references": [
+    "https://doi.org/10.1371/journal.pcbi.1008618"
+  ],
+  "payload": {
+    "model_name": "Causal chain-ladder + log-slope surge detector (held-out calibrated), dev-series format check",
+    "predictions": [
+      {
+        "week": "2026-W01",
+        "q05": 95.69,
+        "q25": 111.11,
+        "median": 123.27,
+        "q75": 136.77,
+        "q95": 158.81
+      },
+      {
+        "week": "2026-W02",
+        "q05": 111.81,
+        "q25": 128.64,
+        "median": 141.81,
+        "q75": 156.32,
+        "q95": 179.84
+      },
+      {
+        "week": "2026-W03",
+        "q05": 144.45,
+        "q25": 165.42,
+        "median": 181.76,
+        "q75": 199.72,
+        "q95": 228.71
+      },
+      {
+        "week": "2026-W04",
+        "q05": 200.71,
+        "q25": 227.37,
+        "median": 247.96,
+        "q75": 270.41,
+        "q95": 306.32
+      },
+      {
+        "week": "2026-W05",
+        "q05": 253.47,
+        "q25": 285.12,
+        "median": 309.41,
+        "q75": 335.78,
+        "q95": 377.7
+      },
+      {
+        "week": "2026-W06",
+        "q05": 251.08,
+        "q25": 282.98,
+        "median": 307.52,
+        "q75": 334.18,
+        "q95": 376.64
+      }
+    ]
+  },
+  "artifact_file": "artifacts/biodecoder-m2-heldout-slope-detector/heldout_report.json",
+  "proof_file": "artifacts/biodecoder-m2-heldout-slope-detector/heldout_detection.py",
+  "replication_of": "HLTH-0001/jakeybakeypants-hlth-0001-m2-causal-nowcast"
+}
