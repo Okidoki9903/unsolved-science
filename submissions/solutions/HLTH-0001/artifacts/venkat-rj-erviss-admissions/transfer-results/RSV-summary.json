@@ -1,0 +1,328 @@
+{
+  "cohort": "RSV",
+  "releases": 130,
+  "omissions": {
+    "country_week_without_reference_count": 121,
+    "no_history_at_lag_0": 104,
+    "no_history_at_lag_1": 71,
+    "no_history_at_lag_2": 77,
+    "no_history_at_lag_3": 73,
+    "no_history_at_lag_4": 70,
+    "short_calibration_lag_0": 23,
+    "short_calibration_lag_2": 18,
+    "short_calibration_lag_3": 23,
+    "short_calibration_lag_1": 26,
+    "short_calibration_lag_4": 15,
+    "week_without_mature_reference": 5,
+    "weeks_still_pending_at_cutoff": 8
+  },
+  "countries": [
+    "France",
+    "Hungary",
+    "Ireland",
+    "Malta",
+    "Slovakia"
+  ],
+  "issued_forecasts": 860,
+  "scored_forecasts": 650,
+  "pooled": {
+    "conditional": {
+      "n": 153,
+      "wis": 4.746166585343873,
+      "coverage": 0.8431372549019608,
+      "alerts": 11,
+      "events": 30,
+      "false": 0,
+      "nonevents": 86,
+      "recall": 0.36666666666666664,
+      "fpr": 0
+    },
+    "first": {
+      "n": 153,
+      "wis": 5.939530439320327,
+      "coverage": 0.8758169934640523,
+      "alerts": 3,
+      "events": 30,
+      "false": 0,
+      "nonevents": 86,
+      "recall": 0.1,
+      "fpr": 0
+    },
+    "persistence": {
+      "n": 153,
+      "wis": 8.002420866449025,
+      "coverage": 0.869281045751634,
+      "alerts": 0,
+      "events": 30,
+      "false": 0,
+      "nonevents": 86,
+      "recall": 0,
+      "fpr": 0
+    },
+    "completion": {
+      "n": 153,
+      "wis": 4.539762990869293,
+      "coverage": 0.869281045751634,
+      "alerts": 13,
+      "events": 30,
+      "false": 0,
+      "nonevents": 86,
+      "recall": 0.43333333333333335,
+      "fpr": 0
+    }
+  },
+  "lag_analysis": {
+    "complete": 49,
+    "events": 12,
+    "by_model": {
+      "conditional": {
+        "detected": 12,
+        "mean_days": 9.166666666666666
+      },
+      "first": {
+        "detected": 12,
+        "mean_days": 15.5
+      },
+      "persistence": {
+        "detected": 0,
+        "mean_days": 35
+      },
+      "completion": {
+        "detected": 12,
+        "mean_days": 9.083333333333334
+      }
+    }
+  },
+  "per_country": {
+    "France": {
+      "conditional": {
+        "n": 10,
+        "wis": 2.2315093544351843,
+        "coverage": 0.9,
+        "alerts": 0,
+        "events": 0,
+        "false": 0,
+        "nonevents": 8,
+        "recall": null,
+        "fpr": 0
+      },
+      "first": {
+        "n": 10,
+        "wis": 3.556625332236899,
+        "coverage": 0.8,
+        "alerts": 0,
+        "events": 0,
+        "false": 0,
+        "nonevents": 8,
+        "recall": null,
+        "fpr": 0
+      },
+      "persistence": {
+        "n": 10,
+        "wis": 1.541642264626075,
+        "coverage": 1,
+        "alerts": 0,
+        "events": 0,
+        "false": 0,
+        "nonevents": 8,
+        "recall": null,
+        "fpr": 0
+      },
+      "completion": {
+        "n": 10,
+        "wis": 3.0196520162783815,
+        "coverage": 1,
+        "alerts": 0,
+        "events": 0,
+        "false": 0,
+        "nonevents": 8,
+        "recall": null,
+        "fpr": 0
+      }
+    },
+    "Hungary": {
+      "conditional": {
+        "n": 4,
+        "wis": 1.82598473088463,
+        "coverage": 1,
+        "alerts": 0,
+        "events": 1,
+        "false": 0,
+        "nonevents": 0,
+        "recall": 0,
+        "fpr": null
+      },
+      "first": {
+        "n": 4,
+        "wis": 3.651846400586239,
+        "coverage": 1,
+        "alerts": 0,
+        "events": 1,
+        "false": 0,
+        "nonevents": 0,
+        "recall": 0,
+        "fpr": null
+      },
+      "persistence": {
+        "n": 4,
+        "wis": 4.867419625332877,
+        "coverage": 1,
+        "alerts": 0,
+        "events": 1,
+        "false": 0,
+        "nonevents": 0,
+        "recall": 0,
+        "fpr": null
+      },
+      "completion": {
+        "n": 4,
+        "wis": 2.1747551926441466,
+        "coverage": 1,
+        "alerts": 0,
+        "events": 1,
+        "false": 0,
+        "nonevents": 0,
+        "recall": 0,
+        "fpr": null
+      }
+    },
+    "Ireland": {
+      "conditional": {
+        "n": 57,
+        "wis": 5.608102643080463,
+        "coverage": 0.8421052631578947,
+        "alerts": 5,
+        "events": 8,
+        "false": 0,
+        "nonevents": 42,
+        "recall": 0.625,
+        "fpr": 0
+      },
+      "first": {
+        "n": 57,
+        "wis": 6.875916531402091,
+        "coverage": 0.9473684210526315,
+        "alerts": 3,
+        "events": 8,
+        "false": 0,
+        "nonevents": 42,
+        "recall": 0.375,
+        "fpr": 0
+      },
+      "persistence": {
+        "n": 57,
+        "wis": 11.745304456680572,
+        "coverage": 0.8421052631578947,
+        "alerts": 0,
+        "events": 8,
+        "false": 0,
+        "nonevents": 42,
+        "recall": 0,
+        "fpr": 0
+      },
+      "completion": {
+        "n": 57,
+        "wis": 5.262761045483507,
+        "coverage": 0.8947368421052632,
+        "alerts": 6,
+        "events": 8,
+        "false": 0,
+        "nonevents": 42,
+        "recall": 0.75,
+        "fpr": 0
+      }
+    },
+    "Malta": {
+      "conditional": {
+        "n": 40,
+        "wis": 2.6760517575936262,
+        "coverage": 0.9,
+        "alerts": 3,
+        "events": 4,
+        "false": 0,
+        "nonevents": 21,
+        "recall": 0.75,
+        "fpr": 0
+      },
+      "first": {
+        "n": 40,
+        "wis": 2.942451359341256,
+        "coverage": 0.95,
+        "alerts": 0,
+        "events": 4,
+        "false": 0,
+        "nonevents": 21,
+        "recall": 0,
+        "fpr": 0
+      },
+      "persistence": {
+        "n": 40,
+        "wis": 2.9846019353172983,
+        "coverage": 1,
+        "alerts": 0,
+        "events": 4,
+        "false": 0,
+        "nonevents": 21,
+        "recall": 0,
+        "fpr": 0
+      },
+      "completion": {
+        "n": 40,
+        "wis": 3.0617150634751096,
+        "coverage": 0.875,
+        "alerts": 3,
+        "events": 4,
+        "false": 0,
+        "nonevents": 21,
+        "recall": 0.75,
+        "fpr": 0
+      }
+    },
+    "Slovakia": {
+      "conditional": {
+        "n": 42,
+        "wis": 6.42477462215216,
+        "coverage": 0.7619047619047619,
+        "alerts": 3,
+        "events": 17,
+        "false": 0,
+        "nonevents": 15,
+        "recall": 0.17647058823529413,
+        "fpr": 0
+      },
+      "first": {
+        "n": 42,
+        "wis": 8.308314800660158,
+        "coverage": 0.7142857142857143,
+        "alerts": 0,
+        "events": 17,
+        "false": 0,
+        "nonevents": 15,
+        "recall": 0,
+        "fpr": 0
+      },
+      "persistence": {
+        "n": 42,
+        "wis": 9.5385204756101,
+        "coverage": 0.7380952380952381,
+        "alerts": 0,
+        "events": 17,
+        "false": 0,
+        "nonevents": 15,
+        "recall": 0,
+        "fpr": 0
+      },
+      "completion": {
+        "n": 42,
+        "wis": 5.553386060430408,
+        "coverage": 0.7857142857142857,
+        "alerts": 4,
+        "events": 17,
+        "false": 0,
+        "nonevents": 15,
+        "recall": 0.23529411764705882,
+        "fpr": 0
+      }
+    }
+  }
+}
