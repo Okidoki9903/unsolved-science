@@ -92,8 +92,24 @@ class ArxivInvariantHunterTests(unittest.TestCase):
         papers = hunter.parse_arxiv_xml(xml, window_hours=48, now=REF_NOW)
         self.assertEqual(len(papers), 1)
         self.assertEqual(papers[0]["paper_id"], "2612.00101")
+        self.assertEqual(papers[0]["arxiv_url"], "https://arxiv.org/abs/2612.00101v2")
         self.assertEqual(papers[0]["primary_category"], "cs.DS")
         self.assertEqual(papers[0]["authors"], ["Alice Example", "Bob Researcher"])
+
+    def test_versionless_atom_id_uses_revision_from_abstract_link(self) -> None:
+        paper_id = "hep-ex/0307015"
+        entry = _entry_xml(paper_id, "A bound", "A testable bound for this entry.")
+        for alternate, expected in (
+            ("http://arxiv.org/abs/hep-ex/0307015v1", f"{paper_id}v1"),
+            ("http://arxiv.org/abs/hep-ex/0307016v1", paper_id),
+            ("", paper_id),
+        ):
+            with self.subTest(alternate=alternate):
+                link = f'<link rel="alternate" href="{alternate}"/>' if alternate else ""
+                xml = _feed_xml([entry.replace("</entry>", f"{link}</entry>")])
+                paper, = hunter.parse_arxiv_xml(xml, now=REF_NOW)
+                self.assertEqual(paper["paper_id"], paper_id)
+                self.assertEqual(paper["arxiv_url"], f"https://arxiv.org/abs/{expected}")
 
     def test_hunt_preserves_staging_when_arxiv_returns_an_error_feed(self) -> None:
         xml = _feed_xml([
@@ -240,8 +256,8 @@ class ArxivInvariantHunterTests(unittest.TestCase):
             "ARXM-99901": {
                 "id": "ARXM-99901",
                 "title": "Existing Catalog Card Mentioning Exact ArXiv ID",
-                "statement": "Known problem from https://arxiv.org/abs/2612.00501.",
-                "sources": ["https://arxiv.org/abs/2612.00501"],
+                "statement": "Known problem from this preprint.",
+                "sources": ["https://arxiv.org/abs/2612.00501v3"],
             },
             "CS-0001": {
                 "id": "CS-0001",
@@ -331,7 +347,7 @@ class ArxivInvariantHunterTests(unittest.TestCase):
         ]
         entries = [
             _entry_xml(
-                f"2612.{10000 + i}",
+                f"2612.{10000 + i}v2",
                 title,
                 f"We prove a tight worst-case lemma and algorithm bound (&lt;= O(n log n)) for {title.lower()} with exact invariant analysis.",
                 category=cat,
@@ -390,6 +406,9 @@ class ArxivInvariantHunterTests(unittest.TestCase):
             written = json.loads(out_file.read_text(encoding="utf-8"))
             self.assertEqual(hunter.validate_staging_batch(written), [])
             self.assertEqual(len(written["candidates"]), 10)
+            for candidate in written["candidates"]:
+                self.assertRegex(candidate["paper_id"], r"^2612\.\d{5}$")
+                self.assertEqual(candidate["arxiv_url"], f"https://arxiv.org/abs/{candidate['paper_id']}v2")
 
     def test_nightly_workflow_configuration(self) -> None:
         wf = (ROOT / ".github" / "workflows" / "arxiv-invariant-hunter.yml").read_text(encoding="utf-8")
