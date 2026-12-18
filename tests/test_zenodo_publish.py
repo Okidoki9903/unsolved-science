@@ -136,6 +136,38 @@ class BundleTests(unittest.TestCase):
             Path(second["zip_path"]).read_bytes(),
         )
 
+    def test_bundle_preserves_artifacts_with_generated_filenames(self) -> None:
+        root = self.out / "repo"
+        record = Path("submissions/solutions/CS-0001/example-result.json")
+        artifact_dir = root / record.parent / "artifacts" / record.stem
+        artifact_dir.mkdir(parents=True)
+        (root / record).write_text('{"github_handle": "example"}', encoding="utf-8")
+        artifacts = {
+            "README.md": b"Contributor's reproduction instructions\n",
+            "metadata.json": b'{"source": "contributor"}\n',
+            "verified-entry.json": b'{"data": "contributor"}\n',
+        }
+        for name, content in artifacts.items():
+            (artifact_dir / name).write_bytes(content)
+        entry = {"problem_id": "CS-0001", "submission_path": record.as_posix()}
+
+        for all_verified in (False, True):
+            with self.subTest(all_verified=all_verified):
+                bundle = zp.build_bundle(
+                    root, [entry], sha=FIXED_SHA, all_verified=all_verified,
+                    release_tag=None, output_dir=self.out / str(all_verified),
+                )
+                archive_root = f"{bundle['slug']}/"
+                entry_root = archive_root + (f"CS-0001/{record.stem}/" if all_verified else "")
+                with zipfile.ZipFile(bundle["zip_path"]) as archive:
+                    self.assertEqual(json.loads(archive.read(entry_root + "verified-entry.json")), entry)
+                    self.assertIn("metadata", json.loads(archive.read(archive_root + "metadata.json")))
+                    self.assertEqual(
+                        archive.read(archive_root + "README.md"), Path(bundle["readme_path"]).read_bytes(),
+                    )
+                    for name, content in artifacts.items():
+                        self.assertEqual(archive.read(entry_root + "submission/" + name), content)
+
     def test_unknown_problem_id_fails_cleanly(self) -> None:
         payload = zp.load_verified(ROOT)
         with self.assertRaises(zp.ZenodoPublishError) as ctx:

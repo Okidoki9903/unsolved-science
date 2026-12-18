@@ -619,7 +619,7 @@ def build_readme(
                 ]
             else:
                 lines += [
-                    f"See the submission record (`{Path(entry['submission_path']).name}`) for the verifier payload and follow the problem's registered verifier.",
+                    f"See the submission record (`{files_by_entry[0][0]}`) for the verifier payload and follow the problem's registered verifier.",
                     "",
                 ]
         lines += ["## Package contents", ""]
@@ -717,19 +717,31 @@ def build_bundle(
 
     files: dict[str, bytes] = {}
     files_by_entry: list[list[str]] = []
-    if all_verified or len(entries) > 1:
-        for entry, submission in zip(entries, submissions):
+    grouped = all_verified or len(entries) > 1
+    generated_names = {"verified-entry.json"}
+    if not grouped:
+        generated_names.update(("README.md", "metadata.json"))
+    for entry in entries:
+        entry_prefix = ""
+        if grouped:
             stem = Path(entry["submission_path"]).stem
-            folder = f"{entry['problem_id']}/{stem}"
-            collected = collect_entry_files(root, entry)
-            names = []
-            for arcname, data in collected:
-                dest = f"{folder}/{arcname}"
-                files[dest] = data
-                names.append(dest)
-            files[f"{folder}/verified-entry.json"] = dump_json(entry)
-            names.append(f"{folder}/verified-entry.json")
-            files_by_entry.append(names)
+            entry_prefix = f"{entry['problem_id']}/{stem}/"
+        collected = collect_entry_files(root, entry)
+        source_prefix = entry_prefix
+        if any(name in generated_names for name, _ in collected):
+            # Keep contributor files together when one shares a generated filename.
+            source_prefix += "submission/"
+        names = []
+        for name, data in collected:
+            dest = source_prefix + name
+            files[dest] = data
+            names.append(dest)
+        manifest_path = entry_prefix + "verified-entry.json"
+        files[manifest_path] = dump_json(entry)
+        names.append(manifest_path)
+        files_by_entry.append(names)
+
+    if grouped:
         files["verified.json"] = dump_json(
             {
                 "updated_at": sha,
@@ -739,15 +751,6 @@ def build_bundle(
                 "entries": entries,
             }
         )
-    else:
-        collected = collect_entry_files(root, entries[0])
-        names = []
-        for arcname, data in collected:
-            files[arcname] = data
-            names.append(arcname)
-        files["verified-entry.json"] = dump_json(entries[0])
-        names.append("verified-entry.json")
-        files_by_entry.append(names)
 
     readme = build_readme(
         entries,
