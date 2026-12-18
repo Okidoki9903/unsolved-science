@@ -6,6 +6,7 @@ import io
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -236,6 +237,43 @@ def _write_feed(root: Path, entries: list[dict]) -> None:
 
 
 class SyncMissingTests(unittest.TestCase):
+    def test_sync_pushes_reused_doi_to_main(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            remote = Path(tmp) / "remote.git"
+            output = Path(tmp) / "out"
+
+            def git(*args: str, cwd: Path = root) -> str:
+                return subprocess.run(
+                    ["git", *args], cwd=cwd, check=True, capture_output=True, text=True,
+                ).stdout.strip()
+
+            git("init", "--bare", "--initial-branch=main", str(remote), cwd=Path(tmp))
+            git("clone", str(remote), str(root), cwd=Path(tmp))
+            _copy_phys_tree(root, "CS-0001")
+            dois.save_doi_registry(root, dois.empty_registry())
+            git("add", ".")
+            git("-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "-m", "Initial registry")
+            git("push", "origin", "main")
+
+            known = "10.5281/zenodo.4242"
+            fake = SyncFakeHTTP(existing={"CS-0001": {"doi": known, "id": 4242}})
+            with mock.patch.dict(os.environ, {"ZENODO_TOKEN": "test-token"}):
+                code = zp.main(
+                    ["--sync-missing", "--publish", "--commit-registry", "--root", str(root),
+                     "--output-dir", str(output)],
+                    http_request=fake,
+                )
+
+            self.assertEqual(code, 0)
+            result = json.loads((output / "zenodo-result.json").read_text(encoding="utf-8"))
+            self.assertEqual(result["reused"], 1)
+            self.assertTrue(result["committed"])
+            registry = json.loads(git("show", f"main:{dois.DOI_REL.as_posix()}", cwd=remote))
+            self.assertEqual(registry["entries"]["CS-0001"]["doi"], known)
+            self.assertEqual(git("show", "--format=", "--name-only", "main", cwd=remote), dois.DOI_REL.as_posix())
+            self.assertEqual(zp.load_verified(root)["entries"][0]["doi"], known)
+
     def test_dry_run_on_real_repo_skips_phys_0005_and_writes_nothing(self) -> None:
         before = (ROOT / "web" / "data" / "dois.json").read_text(encoding="utf-8")
         with tempfile.TemporaryDirectory() as tmp:
