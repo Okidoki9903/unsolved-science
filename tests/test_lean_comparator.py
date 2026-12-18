@@ -42,6 +42,7 @@ class Comparator(unittest.TestCase):
                 result = lean_check.check_file(solution, sandbox=sandbox, base=base)
                 self.assertTrue(result.ok, result.errors)
                 self.assertTrue(result.kernel_rechecked)
+                self.assertTrue(result.comparator_checked)
                 self.assertTrue(any("matched the pinned" in n for n in result.notes), result.notes)
                 cases = {
                     "FixedCase.lean": "theorem statement do not match",
@@ -55,6 +56,7 @@ class Comparator(unittest.TestCase):
                         shutil.copyfile(fixture, path)
                         result = lean_check.check_file(path, sandbox=sandbox, base=base)
                         self.assertTrue(result.kernel_rechecked, result.errors)
+                        self.assertTrue(result.comparator_checked, result.errors)
                         self.assertFalse(result.ok)
                         self.assertIn(diagnostic, " ".join(result.errors))
 

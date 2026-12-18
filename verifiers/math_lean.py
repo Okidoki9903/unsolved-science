@@ -287,7 +287,7 @@ class MathLeanVerifier(DomainVerifier):
                     details={
                         "challenge_file": challenge_path.relative_to(ROOT).as_posix(),
                         "kernel_checked": bool(r.kernel_rechecked),
-                        "comparator_checked": True,
+                        "comparator_checked": r.comparator_checked,
                         "compiled": r.compiled,
                         "declarations": r.declarations,
                     },
