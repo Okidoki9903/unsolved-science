@@ -42,3 +42,14 @@ For equally likely service sizes 1 and 3, a perfect paid query, λ=1/4 and c=1/1
 ## Reproduction
 
 Run `python plan.py` to compare the optimized cuts against exhaustive threshold partitions and 415 unrestricted small deterministic assignments and to check the selective example. Pass a JSON file with fields `mean_probability` (pairs of posterior means and masses), `arrival_rate`, `second_moment` and `classes` to plan thresholds. Use integer or rational-string inputs. The classical priority waiting formula and earlier finite-priority guarantees are background. The exact bit-loss constant and its thresholds concern this nonpreemptive noisy-score model. The Lean certificate checks the exact split gain and the covariance algebra. [Planner](plan.py) · [Lean certificate](PriorityGain.lean) · [Earlier finite-class bounds](https://users.cms.caltech.edu/~adamw/papers/smarteps.pdf)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30031` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `PriorityGain.lean` covering `split_gain`, `covariance_pair` (no `sorry`, no custom axioms). Exact companion verification script(s): `plan.py`.
+- **Limitations and scope:** The Lean 4 artifact `PriorityGain.lean` formally certifies the supporting declarations listed above; the surrounding analytic arguments and any companion scripts remain subject to independent statement review against `ARXC-30031`.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30031/artifacts/noeloo6-priority-prediction-bit-law/PriorityGain.lean
+(cd submissions/solutions/ARXC-30031/artifacts/noeloo6-priority-prediction-bit-law && python3 plan.py)
+```

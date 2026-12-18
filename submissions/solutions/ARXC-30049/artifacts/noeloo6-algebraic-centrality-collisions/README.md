@@ -55,3 +55,15 @@ Prior submission #88 settled Problem 3 using a disconnected weighted example. It
 On two separate copies of the cyclic group of order seven take arcs with increments $\{1,2,4\}$ and $\{1,2,3\}$, respectively. Add both directions of every edge between the copies. Choose one vertex from each copy. The two-dimensional space of vectors constant on each copy has quotient with diagonal 3 and off-diagonal 7; it contributes equally to the two heat diagonals. On each copy's zero-sum space the cross-arcs act as zero. Thus the heat difference is exactly the difference of the two original circulant heat diagonals. The first rooted walk counts through length four in the original components are respectively $(1,0,0,6,12)$ and $(1,0,0,6,16)$, so the difference is nonzero.
 
 Each component is a regular tournament. Its circulant adjacency is normal and its Hermitian part is $(J-I)/2$. Each nonconstant Fourier eigenvector therefore has eigenvalue with real part $-1/2$. None of those eigenvalues is real: a rational eigenvalue of an integer matrix is an integer, ruling out $-1/2$. After multiplication by $e^{t/2}$, the heat difference is a nonzero real trigonometric polynomial with no constant term, since each heat diagonal is one seventh of the trace. Its mean is zero and both signs recur for arbitrarily large positive times. Indeed the orbit of its finite collection of phases has compact torus closure; positive-time tails are dense there and every nontrivial character appearing has Haar mean zero. A nonzero continuous real function with zero mean takes both signs on this closure. The heat curves thus cross infinitely often.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30049` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `JordanWitness.lean` covering `transfer`, `moments`, `heat_difference`, `equality_at_one` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`, `crossings.py`.
+- **Limitations and scope:** The Lean 4 artifact `JordanWitness.lean` formally certifies the supporting declarations listed above; the surrounding analytic arguments and any companion scripts remain subject to independent statement review against `ARXC-30049`.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30049/artifacts/noeloo6-algebraic-centrality-collisions/JordanWitness.lean
+(cd submissions/solutions/ARXC-30049/artifacts/noeloo6-algebraic-centrality-collisions && python3 check.py)
+(cd submissions/solutions/ARXC-30049/artifacts/noeloo6-algebraic-centrality-collisions && python3 crossings.py)
+```

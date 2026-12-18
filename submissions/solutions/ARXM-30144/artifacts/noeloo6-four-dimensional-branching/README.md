@@ -56,3 +56,14 @@ For fixed d and ρ the right side is sublinear as n→∞. The construction abov
 ## Reproduction
 
 Run `python check.py` for a degree-11 example. Eight rational light directions replace the regular polygon, with p=31/32 and t=2⁻⁶⁴. Exact integer-root intervals certify all 1,024 subsets, and a separate minimum-chord check certifies all 27 cardinality classes. `Star.lean` checks the axial and squared-norm identities and the positivity of both mixed first-order coefficients. The arbitrary-degree result, limiting argument and optimality calibration are proved above.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30144` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `Star.lean` covering `balance`, `one_heavy`, `two_heavy`, `two_heavy_margin`, `one_heavy_margin`, `light_margin` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `Star.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30144` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30144/artifacts/noeloo6-four-dimensional-branching/Star.lean
+(cd submissions/solutions/ARXM-30144/artifacts/noeloo6-four-dimensional-branching && python3 check.py)
+```

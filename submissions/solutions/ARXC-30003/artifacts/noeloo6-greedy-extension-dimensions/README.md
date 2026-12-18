@@ -21,3 +21,14 @@ For each consecutive pair $S,T$ choose a letter $f$ for which $f^{-1}(S)=T$ (map
 On a full unit-growth trajectory the proper sizes used in the length sum are $2,3,\ldots,n-1$. For $n\ge3$ their normalized dimension still has minimum $\lceil\log_2(n+1)\rceil-1$ and has maximum $n-2$. For the lower bound add zero, $\mathbf1_Q$, and the complement of the size-$(n-1)$ indicator. The latter is a singleton of a size not otherwise present, so the resulting raw span contains at least $n+1$ cube vertices. The logarithmic example in [CONSTRUCTION.md](CONSTRUCTION.md) attains it; its full-family upper bound applies after dropping the singleton. The nested-prefix binary example there attains the maximum. These statements also specify the difference between the normalized dimension and the raw span with the full set adjoined.
 
 [Small-alphabet construction and necessity](CONSTRUCTION.md) · [Lean identities](ExtensionRanks.lean) · [Exact transition and rank checker](check.py)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30003` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `ExtensionRanks.lean` covering `incompatible_steps`, `alphabet_bound`, `defect_accounting`, `cube_count` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `ExtensionRanks.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30003` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30003/artifacts/noeloo6-greedy-extension-dimensions/ExtensionRanks.lean
+(cd submissions/solutions/ARXC-30003/artifacts/noeloo6-greedy-extension-dimensions && python3 check.py)
+```

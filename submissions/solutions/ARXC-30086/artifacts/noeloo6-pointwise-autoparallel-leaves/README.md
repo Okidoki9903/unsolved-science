@@ -37,3 +37,14 @@ Let $B=E_{12}+E_{21}$ (one-based matrix indices), $A=\operatorname{diag}(1,-1,0)
 Instead take $A'=\operatorname{diag}(1,0,-1)$ together with B at $I/3$. Every first commutator of the Hermitian generators is skew and its action vanishes at the scalar state. But $[[A',B],B]=\operatorname{diag}(2,-2,0)$, whose image lies outside the original plane. Thus a check using only the torsion or first brackets **at that point** gives a false positive.
 
 Run `python decide.py` for six exact examples, including imaginary tangent data, a dependent input, and the zero plane. To test another case run `python decide.py input.json` with keys `rho` and `tangents` (or `generators` for Hermitian observables). Represent entries by integers or rational strings, and complex entries by pairs of such numbers. The program checks faithfulness, Hermiticity, trace, and computes real Lie and orbit dimensions using rational elimination. The general analytic and module arguments are written proofs. Lean certifies the noncommutative congruence bracket algebra and the higher qutrit obstruction. [Exact SLD algorithm](decide.py) · [Lean certificate](OrbitBracket.lean)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30086` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `OrbitBracket.lean` covering `action_bracket`, `diagonal`, `coupling`, `bracket`, `higher_obstruction` (no `sorry`, no custom axioms). Exact companion verification script(s): `decide.py`.
+- **Limitations and scope:** The Lean 4 artifact `OrbitBracket.lean` formally certifies the supporting declarations listed above; the surrounding analytic arguments and any companion scripts remain subject to independent statement review against `ARXC-30086`.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30086/artifacts/noeloo6-pointwise-autoparallel-leaves/OrbitBracket.lean
+(cd submissions/solutions/ARXC-30086/artifacts/noeloo6-pointwise-autoparallel-leaves && python3 decide.py)
+```

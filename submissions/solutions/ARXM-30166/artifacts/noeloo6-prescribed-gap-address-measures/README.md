@@ -34,3 +34,14 @@ Intersect the level unions of $[a_w,a_w+L_w]$ to get the limiting compact set.
 For a concrete nongeometric family choose $g_n=s/[2^{n-1}n(n+1)]$ with $0<s\le1$. Then $B_n=s/[2^n(n+1)]$ and $M=1-s$. For $s=1/2$, the cylinder masses $M(3/4)^{\#0}(1/4)^{\#1}$ give an asymmetric fat Cantor set of measure $1/2$. Placing all the same residual mass on the all-zero address leaves the interval $[0,1/2]$. For $s=1$ the unique placement is centered. Run `python3 check.py` for an independent exact comparison of the finite endpoint sum with direct two-sided deletion in all three examples, and with the reflected endpoints in the centered case. [Rational checker](check.py)
 
 The Lean proof verifies the equivalence between a feasible split and addition of its residual masses, the criterion for centering each gap, and the all-level rigidity theorem for zero remaining mass. The infinite-address and measure arguments are given above. [Lean certificate](CylinderLengths.lean)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30166` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `CylinderLengths.lean` covering `width`, `split_iff`, `centered_iff`, `zero_mass_rigidity` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `CylinderLengths.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30166` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30166/artifacts/noeloo6-prescribed-gap-address-measures/CylinderLengths.lean
+(cd submissions/solutions/ARXM-30166/artifacts/noeloo6-prescribed-gap-address-measures && python3 check.py)
+```

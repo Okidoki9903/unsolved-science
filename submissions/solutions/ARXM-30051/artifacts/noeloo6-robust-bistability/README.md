@@ -27,3 +27,14 @@ For completeness the remaining six directions are within-block contrasts. For a 
 The fixed point equation on the simplex tangent coordinates at either sink has invertible derivative I−DV. The implicit function theorem continues both solutions in disjoint interior neighborhoods under small tensor perturbations. Continuity preserves admissible positivity and the strict spectral-radius bound, including for perturbations breaking all block symmetry.
 
 At e=2/17 the two attracting block mass triples are (4/5,1/15,2/15) and its A/B reflection. Divide each mass by three to obtain all nine coordinates. Run `python check.py` for exact checks of every tensor entry, both fixed equations and the full tangent derivatives. `Bifurcation.lean` formalizes the block identities, necessary nonsymmetric amplitude equation and rational example. The structural and perturbation proofs are given above.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30051` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `Bifurcation.lean` covering `lump_difference`, `lump_hybrid`, `asymmetric_fixed_noise`, `asymmetric_amplitude`, `explicit_equilibria` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `Bifurcation.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30051` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30051/artifacts/noeloo6-robust-bistability/Bifurcation.lean
+(cd submissions/solutions/ARXM-30051/artifacts/noeloo6-robust-bistability && python3 check.py)
+```

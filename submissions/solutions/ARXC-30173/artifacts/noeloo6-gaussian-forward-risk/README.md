@@ -50,3 +50,14 @@ Completing the square gives $F(s)=\mathbb Ee^{-sU}$. Under this tilt the Gaussia
 The Lean file verifies the pooled scatter identity in each scalar projection, the scalar forward-KL majorant, and the supporting tangent for the reciprocal-moment bound. The distributional arguments and integral formula are proved above. [Lean certificate](GaussianPooling.lean)
 
 At $n=1$, a standard normal prior of weight one gives risk approximately 0.19784458 and an upper bound of 0.60615896. A prior of weight two with $b=1.5$ and $v=0.75$ gives 0.82614109 and an upper bound of 1.71144646. A standard-library script evaluates both the direct Gaussian integral and the Laplace formula for these examples. [Numerical cross-check](check_quadrature.py)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30173` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `GaussianPooling.lean` covering `pooled_scatter`, `scalar_risk_majorant`, `ridge_tangent` (no `sorry`, no custom axioms). Exact companion verification script(s): `check_quadrature.py`.
+- **Limitations and scope:** The Lean 4 artifact `GaussianPooling.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30173` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30173/artifacts/noeloo6-gaussian-forward-risk/GaussianPooling.lean
+(cd submissions/solutions/ARXC-30173/artifacts/noeloo6-gaussian-forward-risk && python3 check_quadrature.py)
+```
