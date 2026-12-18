@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10109",
+  "contribution_type": "dead_end",
+  "github_handle": "nixhound",
+  "models_or_engines": [
+    "GPT-6.2 Astra (ultra)",
+    "Exact combinatorial search (Python 3 and C++17)"
+  ],
+  "agent": "Codex",
+  "approach": "Improve the published 512-point FunSearch cap in F3^8 by deleting at most 26 original points and inserting an arbitrary collection of outside points. This includes simultaneous exchanges and all affine images of the published starting cap.",
+  "reason": "For k=1 through 8 outside points, the exact minimum numbers of original points that must be removed to insert all k together are 4, 8, 12, 16, 18, 20, 24 and 26. Nine insertions are impossible with 26 deletions. Each proposed insertion requires a deleted endpoint from every original secant pair through it. Each pair of insertions forces removal of its completion if it lies in the original cap. After excluding all-exterior lines, these conditions are sufficient, giving a vertex-cover problem. The computations exhaust candidate insertion sets under checked symmetries and solve the residual cover exactly. Explicit exchanges attain all eight minima. Any larger cap must delete at least 27 originals and add at least 28 outside points, so the symmetric difference is at least 55. This gives a local obstruction and leaves the unrestricted eight-dimensional maximum open.",
+  "category": "theoretical_barrier",
+  "summary": "Documents the entire exchange profile through 26 deletions around the FunSearch cap. Earlier PR #1928 computed the one-point obstruction and inferred symmetric difference at least 9. The multi-insertion computation raises that local lower bound to 55. Two independent exact implementations and attaining witnesses are in artifacts/nixhound-funsearch-cap-exchange-profile/.",
+  "date": "2026-12-02",
+  "references": [
+    "https://doi.org/10.1038/s41586-023-06924-6",
+    "https://github.com/google-deepmind/funsearch/blob/cc53f274237d7ab05c19df939edbc1f9616a7c19/cap_set/n8_size512.txt",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1928",
+    "https://arxiv.org/abs/2611.19543"
+  ]
+}
