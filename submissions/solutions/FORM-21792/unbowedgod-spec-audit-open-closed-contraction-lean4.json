@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21792",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-12-01",
+  "summary": "Spec audit of FORM-21792 (Liu and Zhang, eigenvalues of a square matrix and singular values of similar matrices). The abstract of the source says it solves the question 'totally', and the underlying fact is classical (Stein; Rota; Horn-Johnson Lemma 5.6.10), so the entry is not open. Lean proves the settled statement with an elementary finite Lyapunov sum, without Jordan forms: the spectral radius is < 1 iff some similar matrix has largest singular value < 1, for complex matrices and for real matrices with a real similarity, and the spectral radius is the infimum of the largest singular values over the similarity class. It also proves that the closed reading is false: for J = [[1,1],[0,1]] all eigenvalues are 1 and every similar matrix has a largest singular value > 1. The largest singular value is formalized as the operator norm. Not a solution claim. Limits: the full text is paywalled; what the source proves is taken from search index and Semantic Scholar excerpts of its abstract.",
+  "proof_file": "artifacts/unbowedgod-similarity-contraction/SimilarityContraction.lean",
+  "spec_issue": {
+    "loophole": "The statement field is boilerplate and the entry is marked open, while the abstract of the source states that a necessary and sufficient condition and an algorithm are given and that the question is solved totally. (1) The known theorem could be refiled as a solution: the attached Lean file proves it with the Euclidean operator norm standing for the largest singular value (stable_iff, stable_iff_real, lt_iff, spectralRadius_eq_iInf), together with the bound of every Mathlib singular value by that norm (singularValues_lt); the equality of the norm and the largest singular value is the standard fact and is not proved there. None of it is new. (2) The title does not say which inequality is meant, and the two natural readings have opposite truth values. Open reading: all eigenvalues of modulus < 1 iff some similar matrix has all singular values < 1 (true, stable_iff). Closed reading: all eigenvalues of modulus <= 1 imply that some similar matrix has all singular values <= 1 (false, jordan_not_le_one). (3) It does not say whether the similarity must be real for a real matrix; Lean shows that this makes no difference in the open reading. (4) 'The relation' could also mean the full set of singular value tuples attained on a similarity class, which is a different and harder question that the pass rule does not mention.",
+    "proposed_fix": "Mark the titled question as settled, pointing to the source and to the classical results. If an open entry is wanted, replace it by a statement with a truth value, for example: for a given square complex matrix A (including derogatory A) give a finite list of inequalities, depending only on the Jordan form of A, that holds for (s_1,...,s_n) exactly when some matrix similar to A has these singular values; first check the literature on the product majorization of Weyl and Horn and on prescribed singular values and Jordan forms. State the field and whether the bounds are strict. The theorems in the attached file earn no solution credit."
+  },
+  "references": [
+    "https://doi.org/10.1007/s12555-011-0626-0",
+    "https://doi.org/10.1002/cpa.3160130309"
+  ]
+}
