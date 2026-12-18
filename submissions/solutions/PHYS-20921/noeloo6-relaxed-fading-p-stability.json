@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20921",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Resolves Remark 2.3 of Shaikhet (2024, AIMS Math 9(11), 32571-32577): replaces the fast-fading condition int_0^inf rho < inf with the sharp net-drift divergence condition int_0^t (alpha - rho) ds -> +inf via an exponentially-weighted Lyapunov-Krasovskii functional and time-rescaled integrating factor, with the general-n real-p>=2 delay+Wiener+Poisson generator theorem, relaxations of Theorems 2.1 and 2.3, explicit non-integrable fading regimes, and an exact scalar iff converse.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-relaxed-fading-p-stability/README.md",
+  "proof_file": "artifacts/noeloo6-relaxed-fading-p-stability/RelaxedFadingPStability.lean",
+  "paper": "artifacts/noeloo6-relaxed-fading-p-stability/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/PHYS-20921/relaxed-fading-p-stability"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Replaces the integrable fading-noise hypothesis in Shaikhet (2024) Remark 2.3 with the sharp net-drift divergence condition int_0^t (alpha - rho) -> +infinity for general n-dimensional delay systems with Wiener and Poisson noise, plus an exact scalar converse.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "Shaikhet 2024 AIMS Math 9(11):32571-32577",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Replaces a strict fading-noise rule in stochastic delay systems with a sharp net-drift condition that allows slower-decaying noise, and proves a matching converse.",
+    "why_it_matters": "Helps control theorists and engineers certify stability for random delay systems under weaker, more realistic noise bounds.",
+    "honest_size": "wall",
+    "honest_size_reason": "Answers Shaikhet (2024) Remark 2.3 with a sharp sufficiency theorem and an exact scalar iff converse in Lean 4.",
+    "if_scaled": "If extended to nonlinear or state-dependent noise models, this weighting method could yield tighter stability criteria for wider stochastic networks.",
+    "limits": "Proves the exact converse in the scalar case and the generator theorem for p >= 2; independent external peer review is pending."
+  }
+}
