@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20793",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Lean 4 proof of the answer No to the Leland-Meyer question behind this entry: does two-block pricing only weakly (not strictly) dominate two-part tariffs solely when buyer types are degenerate? PRIOR ART: the cited note itself (F. Chen, The American Economist 65(2), 2020) already answers No, so this is not a claim to have settled an open question and is filed as a reduction, not a solution. Only the abstract of Chen's note was available; the construction here is independent. For Pareto(1,a) types (atomless), inverse demand theta*(1-q)^+, marginal cost c>0, every a>1 and c*a/(a-1)<1, the file proves that the best two-part tariff and the best two-block plan both exist and earn the same positive profit, and that no tariff of any shape with T(0)=0 earns more. We have not checked whether the any-tariff optimality appears in Chen's text or elsewhere in the screening literature.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/unbowedgod-pareto-two-block-tie-lean4/TwoBlockPricing.lean",
+  "reduction": {
+    "target": "Leland-Meyer question on weak vs strict dominance of two-block pricing over two-part tariffs (answered No in Chen 2020, doi:10.1177/0569434519899097)",
+    "argument": "Consumers have quasi-linear utility theta*v(q)-T(q) with v(q)=m-m^2/2, m=min(q,1); types are paretoMeasure 1 a. Step 1 (rent): for any tariff and measurable best response q with indirect utility U>=0, incentive compatibility between theta and lam*theta gives U(lam*theta) >= U(theta)+(lam-1)*theta*v(q(theta)). Scale invariance of the Pareto law gives E[U(lam*theta)] <= lam^a E[U], so (lam^a-1)E[U] >= (lam-1)E[theta*v(q)]; letting lam decrease to 1 gives a*E[U] >= E[theta*v(q)]. Step 2 (upper bound): profit = E[theta*v(q)-U-c*q] <= (1-1/a)E[theta*v(q)-p*q] with p=c*a/(a-1), which is at most B=(1-1/a)E[S_p], S_p(theta)=(theta-p)^2/(2*theta). Step 3 (attainment): the two-part tariff with price p and fee (1-p)^2/2, and the two-block plan with prices 1 then p and threshold (1-p)/2, both induce q(theta)=1-p/theta and both earn exactly B>0. Step 4: the Pareto law has no point masses, hence is nondegenerate, and the market satisfies the stated regularity (normalized, nondecreasing, concave utility; ordered demands), so 'not strictly dominated implies degenerate' is false. Main Lean statements: tariff_upper_bound, twoPart_isGreatest, twoBlock_isGreatest, lelandMeyer_answer_no, weak_dominance_with_continuous_types. Profits are counted only when the integrand is integrable, and the abstract alone, not the paper's full model section, was used to fix the formal statement."
+  },
+  "references": [
+    "https://doi.org/10.1177/0569434519899097",
+    "https://ideas.repec.org/a/sae/amerec/v65y2020i2p204-213.html"
+  ]
+}
