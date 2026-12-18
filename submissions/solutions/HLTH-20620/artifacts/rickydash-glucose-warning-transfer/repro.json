@@ -1,0 +1,279 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20620",
+  "title": "Transferring two early-warning rules for sustained low sensor glucose",
+  "entrypoint": {
+    "script": "evaluate.py",
+    "command": "python fetch.py cache && python evaluate.py cache rerun && python check_counts.py cache rerun/results.json",
+    "expected_runtime_minutes": 2
+  },
+  "environment": {
+    "python": "3.12.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 20261202,
+  "deterministic_notes": "Event matching and tuning are deterministic. The paired percentile intervals resample participants with the stated seed. Raw files reside in a separate cache.",
+  "datasets": [
+    {
+      "name": "HUPA0001P_free_style_sensor_2018-06-13_2018-06-27.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/c9d612bc-a9b2-4100-a4f0-395cdeefc7f4/file_downloaded",
+      "sha256": "a0a4b5f462e363c9bf9e038719ad60be0633c635895d15272c97236cd89c311c",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0002P_free_style_sensor_2018-06-13_2018-06-27.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/7965e46a-9890-4d22-a3d4-3c5d1cccde5c/file_downloaded",
+      "sha256": "4784d93fe0b047dbfc6a74288c0f9706935749e40c98880a326b9953cababc5e",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0003P_free_style_sensor_2018-06-13_2018-06-27.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/8b41266c-f525-4117-84cb-4a01f6b5b648/file_downloaded",
+      "sha256": "aec34982c1a1dbb28a47692cf17eba79321378905601e3f7c880175a935948e6",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0004P_free_style_sensor_2018-07-09_2018-07-24.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/8ef2337a-9de4-46c6-8590-686efb4dfc7a/file_downloaded",
+      "sha256": "118483182a76a4a7fefbe394e4b2f1bc65f66194b280672872ab045393b135ad",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0005P_free_style_sensor_2018-07-09_2018-07-23.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/3800054c-006b-4547-9349-874399a29e1d/file_downloaded",
+      "sha256": "fd4144536d5af428ce76fc8ee2b32477c7e9efe2ee53cd28f2ce157077776a4a",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0006P_free_style_sensor_2018-07-09_2018-07-23.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/89895794-2a01-46a1-816c-66a2b42d9677/file_downloaded",
+      "sha256": "f67477997b2ef360823673779e6799c26c90075b3e307cc652f9ad71c4d0b48b",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0007P_absys_free_style_sensor_2018-09-19_2018-10-03.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/8ed85359-d1a4-4c0f-a3ce-a9c695348b53/file_downloaded",
+      "sha256": "ceb21348b843697ad6c1de9526ca21aea0faa35187c951dd2148528f582f5d52",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0009P_free_style_sensor_2018-09-19_2018-10-03_EMPTY.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/726da3db-750c-4113-9cc1-ba104143107c/file_downloaded",
+      "sha256": "1773993cc77710b2bb87b33b153e5d55856cb2932b4495406ea622fca6ccea9d",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0010P_free_style_sensor_2018-11-07_2018-11-21.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/9e6f9742-dda4-48c7-aa7a-8ff680a29daa/file_downloaded",
+      "sha256": "fce1dec22a959d57f9e61519fcec8fe3553f5ebaa74b368dd947cd09255b3aff",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0011P_free_style_sensor_2018-11-07_2018-11-21.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/a60f41b3-abd3-497e-a5ea-483347cdd440/file_downloaded",
+      "sha256": "48dec774b3d3ed66568e363a6f3152db5fbefa13f2cd8126aa9066341f579683",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0014P_free_style_sensor_2018-11-07_2018-11-21.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/46977efd-971d-4c8b-9259-1df57957b0cf/file_downloaded",
+      "sha256": "6a50347f878323270f7f30a8e4c66b0e30d4935dcb3461cc6d74d6a9f8974704",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0015P_free_style_sensor_2019-03-27_2019-04-11.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/9c00e201-ddf3-4443-b73a-0c05e7eb33dc/file_downloaded",
+      "sha256": "0751336ed1e94082fb103ef9eb5ae64c35dd9ef5bc9526551552207d8dc78ede",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0016P_free_style_sensor_2019-03-27_2019-04-11.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/84ef66be-de4e-44fe-8ae9-d9c63281e4b0/file_downloaded",
+      "sha256": "8347c87cc648fcb84a5ad281096430a12d534fd0f2d42f03f148cf797867d346",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0017P_free_style_sensor_2019-03-27_2019-04-11.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/cd592860-02c9-46f2-926d-9fa0c64a152b/file_downloaded",
+      "sha256": "d00c989286ff41d3b6db1ea6e0e5a49620cd39965a19aa1a0aaddf3d67fef1c8",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0018P_free_style_sensor_2019-07-03_2019-07-17.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/aeb3f822-d75a-4f5c-ad0e-01a05ecad232/file_downloaded",
+      "sha256": "1e7c5455f1d5cfd2fdff0d4e1764f093bbf02ed89e3fc86ad057a61214b73ca0",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0019P_free_style_sensor_2019-07-03_2019-07-17.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/9b66d754-3c12-4c16-a2ff-f98b0be4e43b/file_downloaded",
+      "sha256": "acc40518b76224d27fc08b3ad00eaad49777111197c912f9630453d745ec84c3",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0020P_free_style_sensor_2019-07-03_2019-07-17.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/0e58d1db-a6ed-44fa-b41f-0bd33d6c3ff7/file_downloaded",
+      "sha256": "6931a7656f0e8c218b5b0ab0d0e393409f9db4df3be6a88091cdae3ae748101f",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0021P_free_style_sensor_2019-07-03_2019-07-17.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/f32b5e06-be81-4bdd-9994-456a2709696f/file_downloaded",
+      "sha256": "2fc842148c9c45ec9fb06b6e8e0541fbc7ead8c56bb6f479e7b740f8b829abcd",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0022P_free_style_sensor_2020-01-16_2020-01-31.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/f0ddaccc-9dda-47f0-933f-ed5433c96451/file_downloaded",
+      "sha256": "3953a81ad0d87c6688b52788817b2e85e7b734e9d449a9fefd1175ab1a7c6a7f",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0023P_free_style_sensor_2020-01-16_2020-01-31.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/78635aea-d54b-43ab-a7db-9b8162e0aca7/file_downloaded",
+      "sha256": "241a716c536fad8545e8731c7fe6c0af5326739384c395826c3f0ce8e9857786",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0024P_free_style_sensor_2020-01-16_2020-01-31.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/503045d2-f319-4440-b93b-24274f74f376/file_downloaded",
+      "sha256": "cd66d76cf3f010f70f1f427bfd3260657231c3333e8171ba640933515e27c52e",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0025P_free_style_sensor_2020-01-16_2020-01-31.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/ff343c0e-0762-4bf7-8e97-677fa3d3ae11/file_downloaded",
+      "sha256": "5fd5f4e7e7c5fb5907cf639fae18406a8e686afb6bbe2e11415649b690c20bed",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0026P_free_style_sensor_2020-05-16_2020-11-04.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/77f14674-171b-46c0-8982-6f90ce4fd8a0/file_downloaded",
+      "sha256": "2d978c2081af98062731e933494aae68b1860519017dcd48c338b693a3bc99b1",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0027P_free_style_sensor_2020-06-26_2020-11-04.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/64ffe1ff-c7ca-4214-9471-47a65e7c5c18/file_downloaded",
+      "sha256": "4b7eb5d234c4f379201d2cd940fc6694a4defbb6b1862b23a1bb760fbfbd2abc",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0027P_free_style_sensor_2021-11-17_2022-01-22.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/8feea677-3757-4990-837e-d148dadcc304/file_downloaded",
+      "sha256": "564016ed2501aee0f0e89fea2a08ae1958ce6caaeafca0ae6608cc3c1adc30ec",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0027P_free_style_sensor_2022-01-21.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/281c71f5-3b0b-4a4b-8a80-af0ad5f18d89/file_downloaded",
+      "sha256": "3f723fa5275c41cd7f5823ff71531dfe423f8b9c0655a0c535a97a0d6f18b190",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "HUPA0028P_free_style_sensor_2020-08-09_2022-04-24.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/3hbcscwz44/files/cacda8ea-4dfd-43a4-a62d-7c559c79fcf3/file_downloaded",
+      "sha256": "1688a35398091f99fac623c2d44d741f77a685834244833110b59e66438b5f5e",
+      "license": "CC BY 4.0",
+      "version": "HUPA-UCM v1"
+    },
+    {
+      "name": "ShanghaiT1DM and ShanghaiT2DM archive",
+      "url": "https://ndownloader.figshare.com/files/42966622",
+      "sha256": "59b5f5c4053a32bb6b7827844a0191597dc82228fe88ce332a189fdfc659c4cb",
+      "license": "CC BY 4.0",
+      "version": "v5"
+    }
+  ],
+  "files": [
+    {
+      "path": "PROTOCOL.md",
+      "sha256": "8f837a36f7c3a2a363944224e7f4eed1f556e4e2ede896d3bf50fe1e89a7255b"
+    },
+    {
+      "path": "README.md",
+      "sha256": "dfa90c789a62e4bd38e43bbd7fbafa82f2757a4a2f8745fb3ad3bd898962e296"
+    },
+    {
+      "path": "by-participant.csv",
+      "sha256": "c87773d75d7f7dab5ef60ff9a722dc8dbaaff38469effae5ee49675764c8a3f0"
+    },
+    {
+      "path": "check_counts.py",
+      "sha256": "7605f0c6b53755a3c17188f820762a2c1d00499fb329365395ac6668767737f9"
+    },
+    {
+      "path": "evaluate.py",
+      "sha256": "0cc37971ec04744b6b57bfad022febf39a462e6800eb655edd1dc68ebf786a48"
+    },
+    {
+      "path": "fetch.py",
+      "sha256": "3753e7539d97ef9d3064912b3bf2332f11648ff02781010459c8218c67c38efa"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "ab8b33488145fb3592590fde4caa89c08810cf11ac3ef93a9a760b0b0eb29909"
+    },
+    {
+      "path": "results.json",
+      "sha256": "45f4f8aa47a698373be69be45c70fbf61d5ab52daf5b236846ded7d7700603c2"
+    },
+    {
+      "path": "sources.py",
+      "sha256": "eccddc62eb0bd4c8489988cad4d0ab2e6280e6e1788dff054fa53f05203d5c27"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "ShanghaiT1DM current warned sensor episodes",
+      "value": 53,
+      "tolerance": 0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "ShanghaiT1DM trend warned sensor episodes",
+      "value": 62,
+      "tolerance": 0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "ShanghaiT2DM current warned sensor episodes",
+      "value": 132,
+      "tolerance": 0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "ShanghaiT2DM trend warned sensor episodes",
+      "value": 115,
+      "tolerance": 0,
+      "output_file": "results.json"
+    }
+  ]
+}
