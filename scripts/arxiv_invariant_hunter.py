@@ -542,6 +542,7 @@ def extract_candidate_with_hf(
                 "signal_score": float(paper.get("signal_score", 0.2)),
                 "matched_signals": list(paper.get("matched_signals") or []),
                 "extraction_mode": "hf_inference",
+                "extraction_model": mdl,
             }
             if not validate_candidate(cand):
                 return cand
@@ -572,6 +573,7 @@ def validate_candidate(cand: dict[str, Any]) -> list[str]:
         "signal_score",
         "matched_signals",
         "extraction_mode",
+        "extraction_model",
         "max_catalog_similarity",
     }
     extra = sorted(set(cand.keys()) - allowed_keys)
@@ -601,6 +603,11 @@ def validate_candidate(cand: dict[str, Any]) -> list[str]:
 
     if cand.get("suggested_verifier_plugin") not in VALID_PLUGINS:
         errors.append(f"invalid suggested_verifier_plugin: {cand.get('suggested_verifier_plugin')!r}")
+
+    if "extraction_model" in cand:
+        model = cand["extraction_model"]
+        if not isinstance(model, str) or not model.strip():
+            errors.append("extraction_model must be a non-empty string")
 
     if "signal_score" in cand:
         sc = cand["signal_score"]
@@ -832,13 +839,15 @@ def run_hunt(
         )
     )
     staged = deduped[:cap]
+    extractors = {c.get("extraction_model", "offline-heuristic") for c in staged}
+    batch_model = "mixed" if len(extractors) > 1 else next(iter(extractors), "none")
 
     batch = {
         "schema_version": "1.0",
         "generated_at": ref_now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "window_hours": int(window_hours) if window_hours is not None else 48,
         "categories": list(categories),
-        "model": model if use_hf else "offline-heuristic",
+        "model": batch_model,
         "max_candidates": cap,
         "stats": {
             "fetched": len(fetched),

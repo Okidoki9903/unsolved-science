@@ -35,7 +35,8 @@
     },
     "model": {
       "type": "string",
-      "minLength": 2
+      "minLength": 2,
+      "description": "Extractor for the staged candidates, mixed if multiple extractors were used, or none for an empty batch."
     },
     "max_candidates": {
       "type": "integer",
@@ -145,6 +146,11 @@
           "extraction_mode": {
             "type": "string",
             "enum": ["hf_inference", "offline_heuristic"]
+          },
+          "extraction_model": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Model named in the successful Hugging Face extraction request."
           },
           "max_catalog_similarity": {
             "type": "number",
