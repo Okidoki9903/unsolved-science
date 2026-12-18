@@ -1,0 +1,295 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30056",
+  "contribution_type": "solution",
+  "github_handle": "ZMlinaric",
+  "models_or_engines": [
+    "LLM research agent",
+    "python3 stdlib exact integer enumeration"
+  ],
+  "summary": "Minimum hyper-Zagreb index for connected graphs of order n with vertex- or edge-connectivity k, with all extremal graphs (the problem left open in the conclusion of arXiv:2605.00044v1). Result: k=1 (n>=3): 16n-30, only the path; k>=2 with nk even: 2nk^3, exactly the k-regular graphs of connectivity k; nk odd: 2nk^3+(2k+1)(3k+1), exactly the graphs of connectivity k with degree sequence (k+1,k,...,k); Harary graphs show both bounds are sharp for every n>=k+1. Full elementary proof in the artifact: with x_v=d_v-k and X=2m-nk, HM = 2nk^3+6k^2*X+5k*sum(x_v^2)+sum(x_v^3)+2*sum_{uv}(x_u*x_v) >= 2nk^3+(6k^2+5k+1)*X, plus handshake parity; k=1 via HM >= 58m-42n+14p. Exact integer verification: all graphs up to isomorphism on n<=9 vertices (274668 for n=9), kappa and lambda computed exactly; 72/72 (version,n,k) cases agree, including the extremal classes. Supplementary: the paper's leaves theorem fails at p=n-2 (bound not attained; true maximum (n-3)(n-1)^2+n^2+9 for connected graphs). Scope: the catalog statement is truncated; this addresses the minimum-connectivity problem only. No Lean formalisation.",
+  "date": "2026-11-30",
+  "agent": "autonomous-research-agent",
+  "references": [
+    "http://arxiv.org/abs/2605.00044v1",
+    "https://doi.org/10.1073/pnas.48.7.1142"
+  ],
+  "payload": {
+    "target": "Minimum hyper-Zagreb index HM(G)=sum_{uv in E}(d_u+d_v)^2 among connected graphs of order n with vertex-connectivity k (resp. edge-connectivity k), with extremal graphs: the problem stated as open in the conclusion of arXiv:2605.00044v1 (lower-bound half of Problem 1 of Hayat et al. 2023).",
+    "scope_note": "The catalog statement is a truncated abstract and names no target (see merged spec audit ARXP-30056/jakeybakeypants-spec-audit-hyper-zagreb-tree-extremes). This submission addresses the one problem the source paper explicitly leaves open. Not addressed: bounds for prescribed diameter or matching number.",
+    "result": {
+      "statement": "Let G be connected of order n>=2 with vertex-connectivity k (the same holds for edge-connectivity k).",
+      "cases": [
+        {
+          "case": "k=1, n=2",
+          "min_HM": "4",
+          "extremal": "K_2"
+        },
+        {
+          "case": "k=1, n>=3",
+          "min_HM": "16n-30",
+          "extremal": "only the path P_n"
+        },
+        {
+          "case": "k>=2, n*k even",
+          "min_HM": "2*n*k^3",
+          "extremal": "exactly the k-regular graphs of connectivity k (unique for k=2: the cycle C_n)"
+        },
+        {
+          "case": "k>=3, n*k odd",
+          "min_HM": "2*n*k^3+(2k+1)(3k+1)",
+          "extremal": "exactly the graphs of connectivity k with degree sequence (k+1,k,...,k)"
+        }
+      ],
+      "sharpness": "For k>=2 the Harary graph H_{k,n} lies in the extremal class for every n>=k+1 (kappa=lambda=k)."
+    },
+    "method": {
+      "proof_file": "hm-min-connectivity-proof.md (artifact_file)",
+      "key_steps": [
+        "Whitney: kappa<=lambda<=delta, so all degrees are >=k.",
+        "Identity with x_v=d_v-k, X=2m-nk: HM = 2nk^3 + 6k^2 X + 5k sum x_v^2 + sum x_v^3 + 2 sum_{uv in E} x_u x_v >= 2nk^3 + (6k^2+5k+1) X, equality iff all x_v in {0,1} and vertices with x_v=1 pairwise non-adjacent.",
+        "n*k even: X>=0, equality iff k-regular. n*k odd: handshake parity forces X odd, so X>=1, equality iff degree sequence (k+1,k,...,k).",
+        "k=1: for every connected graph with n>=3, HM >= 58m-42n+14p (p = number of leaves); m>=n gives >16n-30, trees have p>=2 giving >=16n-30 with equality iff p=2, i.e. the path.",
+        "Sharpness for k>=2: Harary graphs (Harary 1962)."
+      ]
+    },
+    "key_numbers": {
+      "exhaustive_range": "all graphs up to isomorphism with n<=9",
+      "graph_counts_by_n": {
+        "1": 1,
+        "2": 2,
+        "3": 4,
+        "4": 11,
+        "5": 34,
+        "6": 156,
+        "7": 1044,
+        "8": 12346,
+        "9": 274668
+      },
+      "connected_graphs_checked": 273192,
+      "cases_checked_type_n_k": 72,
+      "cases_agreeing_with_theorem": 72,
+      "min_HM_by_n_k": {
+        "n=2": {
+          "k=1": 4
+        },
+        "n=3": {
+          "k=1": 18,
+          "k=2": 48
+        },
+        "n=4": {
+          "k=1": 34,
+          "k=2": 64,
+          "k=3": 216
+        },
+        "n=5": {
+          "k=1": 50,
+          "k=2": 80,
+          "k=3": 340,
+          "k=4": 640
+        },
+        "n=6": {
+          "k=1": 66,
+          "k=2": 96,
+          "k=3": 324,
+          "k=4": 768,
+          "k=5": 1500
+        },
+        "n=7": {
+          "k=1": 82,
+          "k=2": 112,
+          "k=3": 448,
+          "k=4": 896,
+          "k=5": 1926,
+          "k=6": 3024
+        },
+        "n=8": {
+          "k=1": 98,
+          "k=2": 128,
+          "k=3": 432,
+          "k=4": 1024,
+          "k=5": 2000,
+          "k=6": 3456,
+          "k=7": 5488
+        },
+        "n=9": {
+          "k=1": 114,
+          "k=2": 144,
+          "k=3": 556,
+          "k=4": 1152,
+          "k=5": 2426,
+          "k=6": 3888,
+          "k=7": 6504,
+          "k=8": 9216
+        }
+      },
+      "number_of_minimisers_vertex_version": {
+        "n=2": {
+          "k=1": 1
+        },
+        "n=3": {
+          "k=1": 1,
+          "k=2": 1
+        },
+        "n=4": {
+          "k=1": 1,
+          "k=2": 1,
+          "k=3": 1
+        },
+        "n=5": {
+          "k=1": 1,
+          "k=2": 1,
+          "k=3": 1,
+          "k=4": 1
+        },
+        "n=6": {
+          "k=1": 1,
+          "k=2": 1,
+          "k=3": 2,
+          "k=4": 1,
+          "k=5": 1
+        },
+        "n=7": {
+          "k=1": 1,
+          "k=2": 1,
+          "k=3": 3,
+          "k=4": 1,
+          "k=5": 1,
+          "k=6": 1
+        },
+        "n=8": {
+          "k=1": 1,
+          "k=2": 1,
+          "k=3": 4,
+          "k=4": 5,
+          "k=5": 2,
+          "k=6": 1,
+          "k=7": 1
+        },
+        "n=9": {
+          "k=1": 1,
+          "k=2": 1,
+          "k=3": 19,
+          "k=4": 12,
+          "k=5": 14,
+          "k=6": 3,
+          "k=7": 1,
+          "k=8": 1
+        }
+      },
+      "number_of_minimisers_edge_version": {
+        "n=2": {
+          "k=1": 1
+        },
+        "n=3": {
+          "k=1": 1,
+          "k=2": 1
+        },
+        "n=4": {
+          "k=1": 1,
+          "k=2": 1,
+          "k=3": 1
+        },
+        "n=5": {
+          "k=1": 1,
+          "k=2": 1,
+          "k=3": 1,
+          "k=4": 1
+        },
+        "n=6": {
+          "k=1": 1,
+          "k=2": 1,
+          "k=3": 2,
+          "k=4": 1,
+          "k=5": 1
+        },
+        "n=7": {
+          "k=1": 1,
+          "k=2": 1,
+          "k=3": 4,
+          "k=4": 2,
+          "k=5": 1,
+          "k=6": 1
+        },
+        "n=8": {
+          "k=1": 1,
+          "k=2": 1,
+          "k=3": 4,
+          "k=4": 6,
+          "k=5": 3,
+          "k=6": 1,
+          "k=7": 1
+        },
+        "n=9": {
+          "k=1": 1,
+          "k=2": 1,
+          "k=3": 22,
+          "k=4": 16,
+          "k=5": 20,
+          "k=6": 4,
+          "k=7": 1,
+          "k=8": 1
+        }
+      },
+      "lemma_inequality_checks": {
+        "master_checked": 584816,
+        "master_failures": 0,
+        "path_checked": 273191,
+        "path_failures": 0
+      },
+      "harary_graphs": {
+        "max_n": 18,
+        "checked": 136,
+        "failures": 0
+      },
+      "random_graph_checks": {
+        "checks": 167388,
+        "failures": 0
+      },
+      "arithmetic": "Python integers only; no floating point"
+    },
+    "supplementary_finding": {
+      "claim": "The leaves theorem of arXiv:2605.00044v1 (max HM for p<=n-2 leaves, equality iff pineapple K_{n,p}) fails at p=n-2: K_{n,n-2} is the star with n-1 leaves, so the bound is not attained. For connected graphs with exactly n-2 leaves (n>=4) the maximum is (n-3)(n-1)^2+n^2+9, attained only by the double star S(n-3,1).",
+      "exhaustive_true_max_vs_paper_bound": {
+        "n=4": [
+          34,
+          48
+        ],
+        "n=5": [
+          66,
+          100
+        ],
+        "n=6": [
+          120,
+          180
+        ],
+        "n=7": [
+          202,
+          294
+        ],
+        "n=8": [
+          318,
+          448
+        ],
+        "n=9": [
+          474,
+          648
+        ]
+      },
+      "other_four_maximum_theorems": "independence number, chromatic number, vertex-connectivity, edge-connectivity: agree with exhaustive data for all n<=9"
+    },
+    "reproduce": {
+      "requirements": "Python >= 3.10, standard library only",
+      "command": "python hm_min_connectivity_verify.py --max-n 9 --harary-n 18",
+      "expected": "RESULT: ALL CHECKS PASSED (exit code 0); about 2 minutes single-process; --max-n 8 runs in seconds",
+      "script": "hm_min_connectivity_verify.py (proof_file)"
+    },
+    "limitations": [
+      "No Lean/Coq formalisation (no Lean toolchain available locally); the proof is elementary and given in full in the artifact.",
+      "Sharpness for all n relies on Harary's theorem; machine-checked here for n<=18.",
+      "Whether this is the intended target of the catalog entry is for the maintainer to confirm."
+    ]
+  },
+  "artifact_file": "artifacts/zmlinaric-min-hm-given-connectivity/hm-min-connectivity-proof.md",
+  "proof_file": "artifacts/zmlinaric-min-hm-given-connectivity/hm_min_connectivity_verify.py"
+}
