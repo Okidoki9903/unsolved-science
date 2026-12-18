@@ -332,7 +332,7 @@ def check_doi(
     if offline:
         return False, "unregistered DOI cannot be resolved in offline mode"
 
-    cache_key = f"{s.lower()}|{expected_title.lower()[:40]}|{expected_author.lower()}"
+    cache_key = f"{s.lower()}|{expected_title.lower()}|{expected_author.lower()}"
     if cache is not None and cache_key in cache:
         return cache[cache_key]
 
