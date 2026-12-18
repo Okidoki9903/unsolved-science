@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "title": "An empirical comparison of thirteen fringe shapes across 90,642 molecularly sampled taxa",
+  "entrypoint": {
+    "script": "analyze.py",
+    "command": "python fetch.py data && python analyze.py data replay && python variances.py replay && python verify.py data replay && python display.py replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "Deterministic archive indices, exact shape definitions and finite-moment recurrences. Secondary topologies share taxa. No randomized fitting or polytomy resolution.",
+  "datasets": [
+    {
+      "name": "bird-hackett.zip",
+      "url": "https://storage.googleapis.com/data.vertlife.org/birdtree/Stage1/HackettStage1_0001_1000.zip?generation=1509398163020838",
+      "sha256": "0a127d3d7eb8a8cbef1ae543cd1d936d3520aff9e74ad3504da48ef5283ffdbd",
+      "version": "BirdTree Stage 1, 0001\u20131000, immutable object generation",
+      "license": "BirdTree research use with Jetz et al. (2012) citation; raw trees external"
+    },
+    {
+      "name": "bird-ericson.zip",
+      "url": "https://storage.googleapis.com/data.vertlife.org/birdtree/Stage1/EricsonStage1_0001_1000.zip?generation=1509398145154930",
+      "sha256": "bdf17535d025dbfcb4971b14bba553d8c61c41f76322cc2bd710fd20d8451fb2",
+      "version": "BirdTree Stage 1, 0001\u20131000, immutable object generation",
+      "license": "BirdTree research use with Jetz et al. (2012) citation; raw trees external"
+    },
+    {
+      "name": "mammal-fbd.zip",
+      "url": "https://storage.googleapis.com/data.vertlife.org/mammaltree/DNAonly_4098sp_topoFree_FBDasZhouEtAl.zip?generation=1575479603176497",
+      "sha256": "2a949d4b0623350180a0f6f1c0434022bbea048b7881814f36915f25825983d8",
+      "version": "Upham et al. 2019, VertLife versioned mirror of Dryad tb03d03",
+      "license": "CC0 1.0 (Dryad)"
+    },
+    {
+      "name": "mammal-nd.zip",
+      "url": "https://storage.googleapis.com/data.vertlife.org/mammaltree/DNAonly_4098sp_topoFree_NDexp.zip?generation=1575479626665691",
+      "sha256": "fa689205624fc9654abfdd0132b71a2b3b73da2fb3ca6fc3d44d07e7ffaec6d9",
+      "version": "Upham et al. 2019, VertLife versioned mirror of Dryad tb03d03",
+      "license": "CC0 1.0 (Dryad)"
+    },
+    {
+      "name": "mammal-taxonomy.csv",
+      "url": "https://storage.googleapis.com/data.vertlife.org/mammaltree/taxonomy_mamPhy_5911species.csv?generation=1575479501352965",
+      "sha256": "cffe4e02b013c338145d9b091f9da2f8b9d0d365a5b8e05d1efccf26a51b5134",
+      "version": "Upham et al. 2019, VertLife versioned mirror of Dryad tb03d03",
+      "license": "CC0 1.0 (Dryad)"
+    },
+    {
+      "name": "plant-v0.1.zip",
+      "url": "https://github.com/FePhyFoFum/big_seed_plant_trees/releases/download/v0.1/v0.1.zip",
+      "sha256": "286d15e1ee13ea65998827f883fb642aa67f6976bd7d43c5646a81addcbdaf1e",
+      "version": "v0.1",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "66f16021217e21d32a88af6a7ef733459b004d9b78083587647cf9034ba263ca"
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "15f84188271122379b642324305f36b370cac6d70ad40ce5916121c15cc89550"
+    },
+    {
+      "path": "data.py",
+      "sha256": "3c816faee551aeab558bbfe162fdbdbd294fb4c8f82efc712dc0e1a45d26f997"
+    },
+    {
+      "path": "display.py",
+      "sha256": "508d5ac50a5ef3030ac582254f303b01b420b435ee4c7df9dea86337ba900c92"
+    },
+    {
+      "path": "fetch.py",
+      "sha256": "45121ca976cac00338982254e7efdb5af3ace269f6fdc084d7059bb14001fa63"
+    },
+    {
+      "path": "model.md",
+      "sha256": "5eb97eb06becfe7ef655d8f714bc881a7e4c9bc086cf6b47b903251a8f5af6c7"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "c54e50c6c30089124e6ce2ad208a62331d03d65eac3bc7f181ada8480ad47ef5"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "666252af70c022e9c35f1c4e39f408ec891cf069e46baa1a868982792bf1a38b"
+    },
+    {
+      "path": "results/finite-variance.json",
+      "sha256": "3f765eefa0e6725352e8bb9e37b2a76bb4b85e131c77ba883405c4e0c56028e0"
+    },
+    {
+      "path": "results/model-comparison.png",
+      "sha256": "050d3ca50ce831a6a853d393486ca46fbfcc8d17f279d2495104ba125b92b631"
+    },
+    {
+      "path": "results/per-tree-counts.csv",
+      "sha256": "adfe18378eec5e1b0ef889d5a2586b6107ce96c974251969231e711469a1ce7b"
+    },
+    {
+      "path": "results/shape-comparison.csv",
+      "sha256": "ebd52581a88dc858a41a5e943481ad73642547e6f6aeb3db72caa4b63e53491d"
+    },
+    {
+      "path": "results/summary.json",
+      "sha256": "28629c3338ad53a175144ea10e52ee49cc34da4c10de20bb2d283f614a6d7964"
+    },
+    {
+      "path": "results/verification.json",
+      "sha256": "bc966dbf2593f26ab4835b54035023bbc1966a227ef9acda89d710ec085579b1"
+    },
+    {
+      "path": "shapes.py",
+      "sha256": "f0955e4f2ac09ca02a397b48890cf8523544a2f28f441138bf9aa2c0915183e2"
+    },
+    {
+      "path": "sources.json",
+      "sha256": "2f97479bc960b19810833341d924fb39483b44bf8fda98d072a4c3bc0776b918"
+    },
+    {
+      "path": "variances.py",
+      "sha256": "c2e5391933ae254a81fb58363f15c73f2200db0418515e41f5f876888b663fab"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "58b2274507d1d4b64c2421a2196fa75875f385486132ddde476ae00987331a54"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Independently recounted topologies",
+      "value": 402,
+      "output_file": "results/verification.json"
+    },
+    {
+      "metric": "Seed-plant critical-model mean absolute error in percentage points",
+      "value": 0.6369026580537666,
+      "output_file": "results/summary.json"
+    },
+    {
+      "metric": "Seed-plant Yule-model mean absolute error in percentage points",
+      "value": 2.775625578540169,
+      "output_file": "results/summary.json"
+    },
+    {
+      "metric": "Held-out plant gain over critical, bits per size-six clade",
+      "value": -0.050849868510634,
+      "output_file": "results/summary.json"
+    }
+  ]
+}
