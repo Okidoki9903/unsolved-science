@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ASTR-10082",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["openai-codex", "NumPy", "SciPy", "Healpy", "Astropy"],
+  "date": "2026-12-01",
+  "summary": "Derives the minimum extra quadrupole needed to separate the CMB quadrupole and octopole axes by a given angle. The 30-degree thresholds on the WMAP9 ILC and Planck 2015 SMICA maps are about 2.354 and 2.055 microkelvin RMS. The Planck 2013 low-resolution Commander-Ruler mean is already above 30 degrees.",
+  "artifact_file": "artifacts/siddsg7-alignment-robustness/results.json",
+  "proof_file": "artifacts/siddsg7-alignment-robustness/README.md",
+  "reduction": {
+    "target": "A sharp map-conditional quadrupole perturbation budget for the low-multipole alignment statistic",
+    "argument": "The angular-momentum quadrupole axis is the middle eigenvector of a symmetric trace-free tensor. For a fixed target axis, eliminate the off-axis entries and project at most two eigenvalues to satisfy the middle ordering. Continuity up to the nearest repeated eigenvalue reduces the global angle threshold to a circle, which admits a uniform Lipschitz grid enclosure. Archive map coefficients, construction of attaining tensors, and synthetic analytic controls verify the calculation."
+  },
+  "references": [
+    "https://lambda.gsfc.nasa.gov/product/wmap/dr5/ilc_map_get.html",
+    "https://irsa.ipac.caltech.edu/data/Planck/release_1/all-sky-maps/previews/COM_CompMap_CMB-commrul_0256_R1.00/index.html",
+    "https://irsa.ipac.caltech.edu/data/Planck/release_2/all-sky-maps/matrix_cmb.html",
+    "https://doi.org/10.1051/0004-6361/201321534",
+    "https://doi.org/10.1051/0004-6361/201833880"
+  ]
+}
