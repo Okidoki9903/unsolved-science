@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20199",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Solves Bandura and Skaskiv’s Problem 12. A set determines every entire function’s directional L-index for every positive continuous weight exactly when its union of direction lines is dense.",
+  "proof_file": "artifacts/aghilliotti-directional-index-testing-sets/DirectionalIndex.lean",
+  "references": [
+    "https://doi.org/10.15330/ms.43.1.103-109",
+    "https://matstud.org.ua/texts/2015/43_1/103-109.pdf#page=5",
+    "https://matstud.org.ua/texts/2008/30_2/177-182.pdf",
+    "https://bmj.chnu.edu.ua/media/xxujyknv/13-20-bandura-skaskiv.pdf"
+  ],
+  "payload": {
+    "source_question": "Bandura and Skaskiv, Open problems for entire functions of bounded index in direction, Problem 12 on p. 107, the sampling equality for the exact directional index.",
+    "scope": "Universal testing sets for exact directional L-index. Necessity holds even with weights constant along each tested direction line.",
+    "formal_scope": "DirectionalIndex.problem_twelve proves equivalence for all finite index bounds, and slice_derivative equates ordinary slice derivatives with the directional jets. missing_region_has_index_gap proves tested index zero and exact global index one whenever the direction lines miss an open set.",
+    "written_proof": "artifacts/aghilliotti-directional-index-testing-sets/SOLUTION.md"
+  }
+}
