@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21723",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-12-01",
+  "summary": "Spec audit of FORM-21723 (D. Weng, J. Fuzhou Univ. Nat. Sci. 2003). The title names 'an unsolved problem on HF-matrix', but the paper solves it: its abstract states the question (does the Hadamard product of two HF-matrices satisfy the weak Oppenheim inequality?) and the answer (yes for n = 2, no for every n >= 3). So the entry is not open, and no solution is claimed here. A Lean file proves the abstract's answer, reading HF as Hadamard-Fischer (positive principal minors, det A[S∪T] det A[S∩T] <= det A[S] det A[T]) and the inequality as det(A∘B) >= det A det B: the case n = 2, and for every n >= 3 a real pair with det A = det B = 2 and det(A∘B) = -64. The article itself (in Chinese, CNKI) was not accessible, so the reading of 'HF' is ours; it reproduces both halves of the abstract.",
+  "proof_file": "artifacts/unbowedgod-hf-matrix-weak-oppenheim-lean4/HFMatrix.lean",
+  "spec_issue": {
+    "loophole": "The statement is generic boilerplate ('peer-reviewed open frontier') and the only source is an OpenAlex record whose abstract both states and settles the problem: 'Whether does Hadamard product of two HF-matrices make the weakly Oppenheim's inequality hold? Here we prove that when n=2, the above question is correct, when n>=3, there always exist two n-order HF-matrices such that the weak Oppenheim's inequality doesn't hold.' The word 'unsolved' in the title describes the problem before the paper. Anyone can therefore file a known 2003 result as a solution: the attached Lean file does exactly what such a submission would do. It proves the case n = 2 (weak_oppenheim_two), and for every n >= 3 gives A = [[4,7,-2],[2,4,-6],[-1,-2,4]] and B = [[5,6,-3],[2,5,-3],[0,-7,5]], each extended by an identity block: both are HF, det A = det B = 2, and det(A∘B) = -64 (weak_oppenheim_fails, question_settled). The entry also leaves two notions undefined: 'HF-matrix' (read here as Hadamard-Fischer) and 'weak Oppenheim inequality' (read here as det(A∘B) >= det A det B, as opposed to det(A∘B) >= det A times the product of the b_ii). The classification 'Analysis & PDEs' is also wrong: this is matrix theory.",
+    "proposed_fix": "Mark the entry as settled by its source (or remove it), and link the abstract. If a question on this topic is wanted, state definitions and a question the paper does not answer, for example: (1) let A be HF of order n >= 3 and B symmetric positive definite; is det(A∘B) >= det A det B? (2) the same for two HF-matrices that are both inverse M-matrices or both totally nonnegative, with the literature on Oppenheim-type inequalities (Fallat-Johnson 2007 and later) checked first. Accept a Lean proof for all n or one exact rational pair with a checked violation. State that the following do not count: n = 2, and any pair of general HF-matrices of order n >= 3, since both are covered by the source and by the attached file. We have not determined the status of (1) and (2)."
+  },
+  "references": [
+    "https://openalex.org/W2356130894"
+  ]
+}
