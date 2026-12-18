@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21324",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "Squaring the rule restitution values gives rebound-energy fractions of 11.97% for squash and 53.14–57.76% for tennis. The table's printed Ed values (63 J and 78 J) are reproduced only with the measured e values, and both measured values lie outside the quoted rule values.",
+  "artifact_file": "artifacts/davegoldblatt-ball-restitution-energy/evidence.md",
+  "references": [
+    "https://doi.org/10.48550/arxiv.1708.01282",
+    "https://arxiv.org/pdf/1708.01282"
+  ],
+  "spec_issue": {
+    "loophole": "Restitution is a speed ratio; using it directly for retained kinetic energy overstates rebound energy in the stated normal-impact model.",
+    "proposed_fix": "Square the tabulated speed ratios, state the translational rigid-wall assumptions, and distinguish rule values from measurements."
+  }
+}

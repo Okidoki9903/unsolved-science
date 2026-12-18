@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20563",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "In a labelled synthetic two-hour example, the peak period share (1.0), the unweighted mean of period shares (0.5) and the energy share (0.25) all differ. A penetration figure therefore needs its time basis stated.",
+  "artifact_file": "artifacts/davegoldblatt-penetration-clock/evidence.md",
+  "references": [
+    "https://doi.org/10.5194/wes-9-2087-2024",
+    "https://wes.copernicus.org/articles/9/2087/2024/wes-9-2087-2024.pdf"
+  ],
+  "spec_issue": {
+    "loophole": "Peak instantaneous wind penetration, the unweighted mean of hourly penetration and the delivered energy share need not agree when demand varies.",
+    "proposed_fix": "Report the averaging interval, energy totals and demand weighting alongside any penetration percentage."
+  }
+}

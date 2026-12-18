@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21437",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "A labelled synthetic two-term torque model gives n = 1 + 2f, where f is the dipole share of the torque. Applied to the Table 1 braking indices, no pulsar is excluded: J1734−3333 has a central value below 1 but sits only 0.5σ under the bound.",
+  "artifact_file": "artifacts/davegoldblatt-pulsar-braking-index/evidence.md",
+  "references": [
+    "https://doi.org/10.48550/arxiv.1503.09110",
+    "https://arxiv.org/pdf/1503.09110"
+  ],
+  "spec_issue": {
+    "loophole": "A single pulsar braking index does not uniquely identify a torque mechanism. A mixture can reproduce intermediate indices under constant coefficients.",
+    "proposed_fix": "State the torque exponents and physical assumptions, derive the bounded index range and compare measured indices with their stated errors."
+  }
+}

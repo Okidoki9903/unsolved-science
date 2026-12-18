@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20499",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "Applying the cited 0.5% to 2% gain to a hypothetical 100 GWh per year plant at a hypothetical 50 USD/MWh gives 500 to 2000 MWh per year and 25,000 to 100,000 USD per year of gross revenue. The result scales linearly with both assumed inputs.",
+  "artifact_file": "artifacts/davegoldblatt-aep-value-baseline/evidence.md",
+  "references": [
+    "https://doi.org/10.5194/wes-8-947-2023",
+    "https://wes.copernicus.org/articles/8/947/2023/wes-8-947-2023.pdf"
+  ],
+  "spec_issue": {
+    "loophole": "A percentage energy-production improvement cannot be valued in currency without a production baseline, sale price and time horizon.",
+    "proposed_fix": "Translate energy gains to MWh with a stated baseline and distinguish hypothetical gross revenue from realized net benefit."
+  }
+}

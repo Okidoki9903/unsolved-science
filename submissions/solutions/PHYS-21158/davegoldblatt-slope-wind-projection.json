@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21158",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "A synthetic heat-flux vector given in slope-aligned coordinates is rotated into gravity-aligned coordinates on a 10 degree slope. Both components enter the rotation, which preserves the vector magnitude.",
+  "artifact_file": "artifacts/davegoldblatt-slope-wind-projection/evidence.md",
+  "references": [
+    "https://doi.org/10.1007/s10546-023-00821-1",
+    "https://link.springer.com/content/pdf/10.1007/s10546-023-00821-1.pdf"
+  ],
+  "spec_issue": {
+    "loophole": "Slope-normal and vertical turbulent heat fluxes differ even in the absence of a mean slope-normal flux because the along-slope component projects onto gravity coordinates.",
+    "proposed_fix": "State the coordinate axes and signs, then rotate both measured covariance components before comparing vertical fluxes."
+  }
+}
