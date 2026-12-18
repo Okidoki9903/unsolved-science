@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21771",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Problem 6.4 has counterexamples at gap 1/2 and budget two. The continuous least-squares sign fit and a six-node least-squares sign fit each have exactly two absolute-error maxima and fail equioscillation.",
+  "proof_file": "artifacts/aghilliotti-sign-l2/LeastSquaresSign.lean",
+  "references": [
+    "https://arxiv.org/html/2602.05394v3#S6.SS3",
+    "https://arxiv.org/html/2504.01500",
+    "https://arxiv.org/abs/2505.16932",
+    "https://people.maths.ox.ac.uk/trefethen/ATAP/"
+  ],
+  "payload": {
+    "source_question": "Amsel et al., Linear Systems and Eigenvalue Problems: Open Questions from a Simons Workshop, §6.3, Eq. (21) and Problem 6.4. Does the sign residual of a least-squares minimizer from the exact matrix multiplication budget class equioscillate?",
+    "written_proof": "artifacts/aghilliotti-sign-l2/SOLUTION.md",
+    "formal_scope": "Lean checks that the real two-multiplication circuit class is exactly the quartics, certifies least-squares optimality for actual Lebesgue integrals and for a six-node sample, and identifies the exact absolute-error maximizers on the intervals and at the sample nodes. The manuscript gives uniqueness, the diagonal-matrix interpretation, and the dense-grid extension.",
+    "prior_work": "The circuit model is Jarlebring–Lorentzon's. Trefethen's alternation theorem and the Polar Express paper concern uniform approximation. These counterexamples address the least-squares question that remains in the August 2026 revision.",
+    "scope": "Problem 6.4 only. The continuous and sampled objectives address the unspecified measure in the printed ℓ² wording."
+  }
+}
