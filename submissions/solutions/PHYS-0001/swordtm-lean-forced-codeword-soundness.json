@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SwordTM",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "summary": "Lean 4 proof (Mathlib, standard axioms only, 11 declarations): for any weight-6 template (protograph) lifted over any finite abelian group G, a set S of template columns with positions p such that every X row meets S in 0 columns, in 2 columns with equal shift (p_u - e_iu = p_v - e_iv), or in two disjoint equal-shift pairs, gives a vector (one qubit at (u, p_u) per u in S) in ker H_X of the lift. When the shift conditions follow from the template pairing relations, such vectors exist in EVERY abelian lift, which is how fixed-template lifts (pair-partition / CPM / lifted-product records such as [[700,100,15]]) get a bounded distance and cannot meet M3 on their own.",
+  "reduction": {
+    "target": "PHYS-0001.M3: bounded distance of fixed-template (protograph) lift families",
+    "argument": "HX_mulVec_vec_apply: entry (i, g) of H_X * vec(S, p) equals the number of u in XS_i inter S with p_u - e_iu = g, mod 2. HX_mulVec_vec_eq_zero_of_even: if every such count is even, the vector is in ker H_X. HX_mulVec_vec_eq_zero_of_pairs: the counts are even when each row meets S in 0 columns, one equal-shift pair, or two disjoint equal-shift pairs; HX_mulVec_vec_eq_zero is the 0-or-2 special case. Context (computational, not in this file): a template-level invariant decides when the equal-shift conditions are implied by the pairing relations for all voltages; non-triviality is then checked in a concrete lift. On 129 SAT-generated weight-6 templates with design rate >= 0.15 every one has such a forced logical of weight <= 7, and for the [[700,100,15]] template an explicit polynomial witness certifies d <= 18 in large cyclic lifts."
+  },
+  "date": "2026-12-01",
+  "agent": "claude-code",
+  "model": "Claude Opus 5.5",
+  "model_provider": "anthropic",
+  "references": [
+    "https://github.com/unitaryfoundation/qldpc-challenge/pull/7184",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3454"
+  ],
+  "proof_file": "artifacts/lean-forced-codeword-soundness/ForcedSound.lean"
+}
