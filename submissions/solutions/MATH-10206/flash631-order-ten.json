@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10206",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": [
+    "C# exact minimax (.NET 10)",
+    "Python 3.12 named-color minimax"
+  ],
+  "date": "2026-12-01",
+  "summary": "Exact computation excludes every ten-vertex simple graph as an empty-board palette-monotonicity counterexample. It covers all 12,005,168 unlabeled graphs and every adjacent palette pair of relevance. For a fixed legal opening vertex, it also excludes a three-to-four reversal at all 120,051,680 openings. A separate Bob-first run excludes the same palette reversal on all order-ten graphs, covering a prescribed isolated opening at order eleven.",
+  "artifact_file": "artifacts/flash631-order-ten/README.md",
+  "paper": "artifacts/flash631-order-ten/README.md",
+  "reduction": {
+    "target": "Any ordinary empty-board counterexample must have at least eleven vertices, using the earlier through-nine computation.",
+    "argument": "This independently exhausts the next order after the exact through-nine search in PR #2684. For three versus four colors, it resolves each first vertex at three and then four wherever Alice wins at three. All 105,740 such openings also favor Alice at four. An empty-board win requires a winning opening, so this settles the same palette pair from the empty board. For pairs four to five through nine to ten, each graph has an independently certified lower-palette Bob win or upper-palette Alice win. The one-color case, the published two-color implication, and the maximum-degree bound cover the remaining palettes. Both production inventories close with zero unresolved comparisons. A named-color control for the secondary audit exceeded its state cap. The contribution is a finite computational reduction. The added Bob-first sweep settles all 12,005,168 order-ten graphs, with 22,083 lower-palette Alice wins and all 22,083 also winning at four. Its independent named-color audit matched 28 answers and reached its state cap twice."
+  },
+  "references": [
+    "https://doi.org/10.1006/jctb.1998.1878",
+    "https://doi.org/10.1016/j.disc.2005.11.060",
+    "https://arxiv.org/abs/2308.03528",
+    "https://users.cecs.anu.edu.au/~bdm/data/graphs.html",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2684",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2684/commits/cec252b81e6fe86774ec0ee660dd8646aa8898f0"
+  ]
+}
