@@ -9,6 +9,8 @@ import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from functools import partial
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -24,7 +26,7 @@ PILOT_PATH = "submissions/solutions/FORM-21939/unbowedgod-bus-arbitration-q1-lea
 
 
 class ExpertReviewPipelineTests(unittest.TestCase):
-    def _pilot_packet(self) -> dict:
+    def _pilot_packet(self, *, online_prior_art: bool = False) -> dict:
         full = ROOT / PILOT_PATH
         data = json.loads(full.read_text(encoding="utf-8"))
         cat = sl.catalog()
@@ -46,7 +48,7 @@ class ExpertReviewPipelineTests(unittest.TestCase):
             cat["FORM-21939"],
             reviews_map={},
             overlay_entry=overlays.get(PILOT_PATH),
-            online_prior_art=False,
+            online_prior_art=online_prior_art,
         )
 
     def test_pilot_packet_and_drafts_generation_and_zero_vs_one_index(self) -> None:
@@ -95,6 +97,35 @@ class ExpertReviewPipelineTests(unittest.TestCase):
                 txt = fp.read_text(encoding="utf-8")
                 self.assertTrue(txt.startswith(brp.DRAFT_HEADER), f"{fname} missing mandatory DRAFT header")
             self.assertIn("Arora, Maia, and Rashid", (d_dir / "author-email.md").read_text(encoding="utf-8"))
+
+    def test_packet_preserves_prior_art_search_coverage(self) -> None:
+        offline_packet = self._pilot_packet()
+        with self.subTest(mode="offline"):
+            prior_art = offline_packet["prior_art"]
+            self.assertIn("catalog_source", prior_art["sources_checked"])
+            self.assertEqual(prior_art["api_errors"], [])
+            html = brp.render_packet_html(offline_packet)
+            self.assertIn("Sources in this check", html)
+            self.assertIn("catalog_source", html)
+            self.assertNotIn("Lookup failures", html)
+
+        def fetch(url: str, timeout: float) -> tuple[int, str]:
+            if url.startswith("https://export.arxiv.org/"):
+                raise TimeoutError("arXiv request timed out")
+            return 200, "{}"
+
+        check = partial(brp.pa.check_prior_art, fetcher=fetch, rate_limit_s=0)
+        with patch.object(brp.pa, "check_prior_art", check):
+            online_packet = self._pilot_packet(online_prior_art=True)
+        with self.subTest(mode="online"):
+            prior_art = online_packet["prior_art"]
+            self.assertIn("arxiv", prior_art["sources_checked"])
+            self.assertEqual(prior_art["api_errors"], [
+                {"source": "arxiv", "error": "arXiv request timed out"},
+            ])
+            html = brp.render_packet_html(online_packet)
+            self.assertIn("Sources in this check", html)
+            self.assertIn("arXiv request timed out", html)
 
     def test_idempotent_github_issue_routing_and_watchers_degradation(self) -> None:
         pkt = self._pilot_packet()
