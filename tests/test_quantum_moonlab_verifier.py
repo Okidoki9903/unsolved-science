@@ -223,6 +223,24 @@ class CliAndRegistry(unittest.TestCase):
         self.assertEqual(unsolved.generic_verifier_for_file(VDIR / "example_bell_state.json"), SCRIPT)
         self.assertIsNone(unsolved.generic_verifier_for_file(ROOT / "verifiers/phys-0001-qldpc/example_steane_7_1_3.json"))
 
+    def test_requires_at_least_one_checked_claim(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d, "claims.json")
+            for claims in (
+                {"stabilizers": []},
+                {"expectations": None, "entanglement_entropy": []},
+            ):
+                with self.subTest(claims=claims):
+                    path.write_text(json.dumps(payload(1, [], claims)), encoding="utf-8")
+                    out = self._cli(str(SCRIPT), str(path), env={"UNSOLVED_QUANTUM_BACKEND": "reference"})
+                    self.assertEqual(out.returncode, 2, out.stdout)
+                    self.assertEqual(json.loads(out.stdout)["status"], "invalid_payload")
+
+            path.write_text(json.dumps(payload(1, [], {"stabilizers": [], "norm": 1})), encoding="utf-8")
+            out = self._cli(str(SCRIPT), str(path), env={"UNSOLVED_QUANTUM_BACKEND": "reference"})
+            self.assertEqual(out.returncode, 0, out.stdout)
+            self.assertEqual(len(json.loads(out.stdout)["checks"]), 1)
+
     def test_exit_codes(self) -> None:
         self.assertEqual(self._cli(str(SCRIPT), str(VDIR / "example_bell_state.json"),
                                    env={"UNSOLVED_QUANTUM_BACKEND": "reference"}).returncode, 0)
