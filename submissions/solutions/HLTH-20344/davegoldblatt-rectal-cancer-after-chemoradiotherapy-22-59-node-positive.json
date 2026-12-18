@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20344",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The reported percentages reconstruct to 37/59 node-negative and 22/59 node-positive. The printed 37.28% matches 22/59 = 37.288...% truncated rather than rounded (37.29%), and the Wilson 95% interval for the node-positive share is roughly 26.1% to 50.0%. The figure is a whole-cohort rate, so it bounds eligibility from above but does not give the quantity an organ-sparing decision needs, the node-positive rate among patients who look node-negative on restaging.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "(1) Transcription: 37/59 = 62.71% rounds correctly, but 22/59 = 37.288% rounds to 37.29%, and the two reported figures sum to 99.99%. (2) Precision: with 59 patients, the 'true percentage' has an interval about 24 points wide. (3) Estimand: the abstract treats pN0 as the main mandatory criterion, which makes it necessary but not sufficient. 37/59 is therefore an upper bound on the eligible share, and the whole-cohort node-positive rate is compatible with very different miss rates in the clinically selected subgroup.",
+    "proposed_fix": "Accept a quantitative claim on this card only if it (a) reports counts (37/59, 22/59) with an interval, not a bare percentage; (b) states the conditioning set, either all resected patients or only those staged node-negative after restaging; (c) for any predictive model of nodal response, reports the node-positive count among patients the model or the imaging would have labelled eligible; (d) does not present 62.71% as the eligible fraction without also requiring the primary-tumour response criteria."
+  },
+  "artifact_file": "artifacts/davegoldblatt-rectal-cancer-after-chemoradiotherapy-22-59-node-positive/audit.md",
+  "references": [
+    "https://doi.org/10.21873/anticanres.16450",
+    "https://pubmed.ncbi.nlm.nih.gov/37247907/"
+  ]
+}
