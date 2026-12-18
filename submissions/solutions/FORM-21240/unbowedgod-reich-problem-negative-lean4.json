@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21240",
+  "contribution_type": "solution",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Negative answer to Reich's problem on Halpern's iteration (Problem 6, Contemp. Math. 21, 1983), the open problem named in the title of FORM-21240: 'Let X be a Banach space. Is there a sequence (lambda_n) such that whenever a weakly compact convex subset C of X possesses the FPP for nonexpansive mappings, then (x_n) converges to a fixed point of T for all x in C and all nonexpansive T: C -> C?' (quoted in arXiv:0903.1529, in arXiv:1107.3215 as 'still open in its full generality', and as 'Reich's open question', 'unsolved in general', in Zeng, Appl. Math. Mech. 26, 2005, from the line of papers the source extends). Lean proves: in R^2 with the maximum norm EVERY sequence in [0,1] fails on a compact convex set, and the same holds in every normed space containing an isometric copy of that plane. Main step: for lambda_n -> 0 with divergent sum, an explicit nonexpansive retraction T(a,b) = (a+r-h(r), b+h(r)), r = 1-a-b, of a triangle onto its hypotenuse, with h monotone and 1-Lipschitz adapted to the sequence, makes the iterates oscillate. Sequences violating either classical condition already fail on the line. Prior art: positive answers in smooth spaces (Reich, Wittmann, Shioji-Takahashi, Xu) are not contradicted; for lambda_n = 1/(n+1) a failure in dimension 4 can be read off from Vigeral's stochastic game (2013). No earlier negative answer was found. Scope: the source paper (CNKI) was not read, only its abstract; its positive claim for p-uniformly smooth spaces and its modified iteration with errors are not addressed. Which spaces do have a good sequence is not classified.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-reich-problem-negative-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-reich-problem-negative-lean4/ReichProblem.lean",
+  "payload": {
+    "source_question": "S. Reich (1983), Problem 6, as quoted in Zeng (2005, 'Open Question'), arXiv:0903.1529 (Problem 2.19) and arXiv:1107.3215 (Problem 3.1).",
+    "answer": "No. In R^2 with the maximum norm no sequence (lambda_n) in [0,1] works.",
+    "theorems": [
+      "HalpernReich.not_reichProblem_plane",
+      "HalpernReich.not_reichProblem_of_isometry",
+      "HalpernReich.not_forall_reichProblem",
+      "HalpernReich.fails_plane",
+      "HalpernReich.halpern_conditions_fail",
+      "HalpernReich.necessary_on_line"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-21240/artifacts/unbowedgod-reich-problem-negative-lean4/ReichProblem.lean"
+  },
+  "references": [
+    "https://openalex.org/W2349056504",
+    "https://pubs-en.cstam.org.cn/article/id/amm_yysxhlx-e200509014",
+    "https://arxiv.org/abs/0903.1529",
+    "https://arxiv.org/abs/1107.3215",
+    "https://doi.org/10.1007/s00013-009-2945-4",
+    "https://doi.org/10.1007/s13235-013-0073-z"
+  ]
+}
