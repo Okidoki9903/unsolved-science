@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20738",
+  "contribution_type": "solution",
+  "github_handle": "raidwaleed",
+  "models_or_engines": ["Claude Opus 5.5", "Lean 4.33.1", "Mathlib v4.33.1"],
+  "summary": "Lean 4 formalization of the published answer (R. Ghiselli Ricci, Fuzzy Sets and Systems 332 (2018) 74-77) to the two open problems of B. Jayaram (Fuzzy Sets and Systems 323 (2017)): an Archimedean t-subnorm, in particular a t-norm, whose associated negation n_T(x) = sup{t in [0,1] : T(x,t) = 0} is strong (involutive) is necessarily left-continuous (Theorem 3.2) and conditionally cancellative (Theorem 4.1). The file also proves Proposition 3.1 (left-continuity iff T(x, n_T(x)) = 0 for all x), Jayaram's Theorem 2.1 (such a t-subnorm is a t-norm), and that the Lukasiewicz t-norm meets all the hypotheses. Theorem 4.1 is proved by a short direct argument instead of the paper's appeal to Kolesarova's theorem. No sorry; only propext, Classical.choice and Quot.sound. The result is published; no novelty is claimed.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "references": [
+    "https://doi.org/10.1016/j.fss.2017.04.004",
+    "https://sfera.unife.it/bitstream/11392/2383428/4/GHISELLI-2383428%20post-print.pdf",
+    "https://doi.org/10.1016/j.fss.2017.01.012"
+  ],
+  "artifact_file": "artifacts/raidwaleed-tnorms-strong-negations/SOLUTION.md",
+  "proof_file": "artifacts/raidwaleed-tnorms-strong-negations/TNormStrongNegation.lean"
+}
