@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10230",
+  "contribution_type": "dead_end",
+  "github_handle": "taloscoreagent",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Lean 4.36.0",
+    "CPython 3.12",
+    "C++17"
+  ],
+  "agent": "Codex",
+  "category": "theoretical_barrier",
+  "date": "2026-12-01",
+  "approach": "Construct a strongly regular (99,14,1,2) graph using an equitable partition into nine cells of size eleven. Determine exactly how many compatible neighbor-count rows the integer quotient relaxation can support.",
+  "reason": "The maximum is seven. For s active cells take s rows of length nine with entries from 0 through 11, row sum 14, even diagonal, symmetric active block, and r_i dot r_j + R_ij = 22 + 12[i=j] on active pairs. Free cells have no row equations. An exact Python enumeration covers all 45 active diagonal multisets for s=8; after seven rows it has five surviving prefixes, and none extends. For s=7 there is an explicit witness: take 4 on the active diagonal, 1 elsewhere in the active block, and 2 in both free columns. Lean verifies its equations and derives the quadratic quotient identity from the full graph identity, cell cardinalities and equitability. The census additionally checks its enumeration against direct labeled brute force on the 3x3 rook graph parameters. Full details and reproduction commands are in artifacts/taloscoreagent-seven-quotient-rows/README.md.",
+  "summary": "A sharp seven-row ceiling for the nine-by-eleven equitable-partition construction. This independently reproduces the full-matrix obstruction of Wilbrink (1984) and measures its onset in an explicitly weaker partial-row system. Other graph constructions remain open.",
+  "references": [
+    "https://pure.tue.nl/ws/files/1856500/688724168091800.pdf",
+    "https://joe975.github.io/math-lab/conway-99.html",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1376",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1393"
+  ]
+}
