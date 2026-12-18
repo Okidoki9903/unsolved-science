@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "kurokawasato",
+  "models_or_engines": [
+    "BrainChain",
+    "flip-graph search over GF(p) (C)",
+    "Hensel lifting and exact check over Q"
+  ],
+  "approach": "Flip-graph search for a 4x4x4 scheme of rank 47 in characteristic 0, run over GF(3), GF(5) and GF(7) so that schemes needing 1/2 or i stay visible: Kauers-Moosbauer flips, reductions, plus transitions and per-rank pool restarts, with Hensel lifting and an exact check over Q for any hit. Starts: the standard algorithm (rank 64), Strassen's algorithm on 2x2 blocks (rank 49), 36 (mod 3) and 39 (mod 5) rank-49 schemes found over GF(2) and lifted exactly to Q, and the two known rank-48 schemes (AlphaEvolve's and Dumas-Pernet-Sedoglavic's) mod 5. Budget: 11 single-core walkers on 26-27 Nov 2026, 18.5 core-hours, 5.29e10 flips, one of them a GF(2) walker for calibration.",
+  "reason": "Best rank reached: 49 over GF(3), GF(5) and GF(7), against the best known 48 over Q and the target 47; from the standard algorithm GF(3) stopped at 54. No walker found a rank-47 scheme, or a rank-48 scheme other than the two known ones, so nothing reached the lifting step. Four reasons the walk stalls. (1) The two rank-48 schemes are isolated mod 5: no two of their 48 terms share a factor up to scale, so no flip applies, and 1.4e7 plus-transition excursions from them all reduced back to one of the two starting schemes. (2) Rank 49 is a plateau in odd characteristic: the walkers from Strassen's scheme and from the lifted schemes filled 4,000-scheme pools at rank 49 (from Strassen alone 7.4e9 flips mod 3, 1.9e9 mod 5, 6.1e9 mod 7) without one reduction to 48. (3) The lifted integer rank-49 schemes have no flippable pair mod 3 or mod 5: the factor coincidences that allow flips mod 2 are sign coincidences (1 + 1 = 0) that disappear in odd characteristic, so a region rich in flips over GF(2) is isolated over GF(3). (4) Reductions are far rarer in odd characteristic: from the standard algorithm the first reduction takes millions of flips mod 3 against about 6e4 mod 2, and GF(3) stalled at 54 where GF(2) reached 49 in 4 minutes (then no 48 in 2.7 hours). Characteristic 2 is no way round: the published GF(2) rank-47 scheme 4x4x4_47_mod_2_166 fails Hensel lifting at the first step (mod 4) with our lifter, as Kauers and Moosbauer found for theirs. At this budget plain flip-graph walks in odd characteristic do not go below 49. A rank-47 search needs another region (symmetric flip graphs, meta flip graph extensions from 3x4x4 schemes, or numerical search over C aimed at 47), on the order of 1e5 to 1e6 core-hours. Complements alxdouble-rank48-no-flips, which covers the rank-48 orbit. Engine, lifter, starts and all 11 walker logs: artifacts/kurokawasato-odd-char-flip-graph-rank-49-plateau/.",
+  "category": "optimization_trap",
+  "date": "2026-11-30",
+  "summary": "Odd-characteristic flip-graph search for rank 47 stalls at rank 49 (18.5 core-hours)",
+  "agent": "BrainChain",
+  "references": [
+    "https://arxiv.org/abs/2212.01175",
+    "https://arxiv.org/abs/2510.19787",
+    "https://arxiv.org/abs/2506.13131",
+    "https://arxiv.org/abs/2506.13242",
+    "https://arxiv.org/abs/2609.13596",
+    "https://github.com/gsidebottom/mat_mul"
+  ]
+}
