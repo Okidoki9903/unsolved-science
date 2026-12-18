@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20377",
+  "contribution_type": "reduction",
+  "models_or_engines": ["claude-opus-5-5", "Lean 4.36.0", "Mathlib v4.36.0"],
+  "summary": "Machine-checked status of Ding and Helleseth's seventh open problem (Open Problem 7.13 in arXiv:1305.0061): for prime m ≥ 5 and e = 3^h + 5, is C(1,e) a [3^m-1, 3^m-1-2m, 4] code for all 0 ≤ h ≤ m-1? Lean proves: (1) the answer is negative: for (m, h) = (19, 11) the code has a codeword of weight 3, for every field with 3^19 elements and every primitive element; (2) in the ranges m > 3^h + 5 and m > 5·3^(m-h) + 1 there is no nonzero codeword of weight at most 3, so the question reduces, for each fixed h or m-h, to finitely many primes m. This is not claimed as a solution: the source paper (Ye and Liao, 2023) already announced a counterexample and a partial answer. Its full text is paywalled and was not read, so the counterexample here may coincide with theirs.",
+  "reduction": {
+    "target": "Open Problem 7.13 of Ding and Helleseth (the seventh of nine)",
+    "argument": "By the criterion of Ding and Helleseth (reproved in Lean as dist_of_equations), the minimum distance is at least 4 when e is even, (x+1)^e + x^e + 1 = 0 has only the solution x = 1, and (x+1)^e = x^e + 1 has only the solution x = 0. Affirmative part: for e = 3^h + 5 both equations are polynomials of degree at most e over F_3. A root outside F_3 in F_{3^m}, m prime, has degree m over F_3, so m ≤ 3^h + 5 (affirmative_low). Substituting z = x^(3^h), so that x = z^(3^k) with k = m - h, turns the equations into (z^(3^k)+1)^5 (z+1) + (z^(3^k))^5 z + 1 = 0 and (z^(3^k)+1)^5 (z+1) = (z^(3^k))^5 z + 1, of degree at most 5·3^k + 1, so m ≤ 5·3^k + 1 (affirmative_high). Hence for fixed h, or fixed k = m - h, only finitely many primes m remain, and each is decided by the gcd of an explicit polynomial with X^(3^m) - X. Negative part: for m = 19, h = 11 an explicit polynomial f of degree 19 divides X^(3^19) - X (19 Frobenius steps checked by kernel reduction) and divides (X+1)^5 (g+1) - X^5 g - 1, where g = X^(3^11) mod f. A root x in F_{3^19} is not in F_3 and satisfies (x+1)^e = x^e + 1, which gives the weight-3 codeword with entries 1, -1, -1 at the positions of x+1, x, 1 (counterexample, openProblem_false). Scope: computations outside Lean (gcds over F_3) found that h = 11 is the only failing h for m = 19, and further failures at (37, 33), (239, 234) and (419, 412); these are not part of the formal claim. Ding and Helleseth report that all primes up to 17 pass. The dimension of the code and the full characterization of good pairs (m, h) are not addressed."
+  },
+  "proof_file": "artifacts/unbowedgod-dh7-reduction/DingHelleseth7.lean",
+  "references": [
+    "https://doi.org/10.1016/j.ffa.2023.102284",
+    "https://arxiv.org/abs/1305.0061",
+    "https://arxiv.org/abs/2506.09651"
+  ],
+  "payload": {
+    "theorems": [
+      "DingHelleseth.counterexample",
+      "DingHelleseth.openProblem_false",
+      "DingHelleseth.dist_of_equations",
+      "DingHelleseth.affirmative_low",
+      "DingHelleseth.affirmative_high"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20377/artifacts/unbowedgod-dh7-reduction/DingHelleseth7.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
