@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21959",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0"
+  ],
+  "date": "2026-11-30",
+  "summary": "Sharp conditions for Dahmani–Metakkel El Ard Open Problem 1, and an exact counterexample to the 2012 proposed answer.",
+  "proof_file": "artifacts/aghilliotti-fractional-integral-ratio-sharp/SOLUTION.md",
+  "payload": {
+    "source_scope": "Dahmani and Metakkel El Ard, Generalizations of Some Integral Inequalities Using Riemann-Liouville Operator, Int. J. Open Problems Compt. Math. 4(4) (2011), 40–46, p. 45, Section 4, Open Problem 1, equation (28). Reproduced by the catalog's Meftah–Boukerrioua 2012 paper, Problem 1.1 and Theorem 3.1.",
+    "result": "For fixed alpha>0 and mu>-1, the inequality holds uniformly over all positive continuous profiles exactly when beta=gamma or (mu=0 and (beta-gamma)delta>=0). For nondecreasing profiles the two necessary and sufficient signs are (beta-gamma)delta>=0 and (beta-gamma)mu<=0. Every excluded tuple fails already at t=1. At order zero the ratios coincide.",
+    "method": "The source's sufficient comparison is a covariance inequality. Both orientations of a continuous ramp approaching a two-level profile force the sharp parameter conditions.",
+    "verification_scope": "The written proof applies the result to the exact fractional-integral kernel, proves sufficiency and covers the nondecreasing and endpoint cases. Lean proves the new unrestricted necessity for split weighted measures, including the continuous ramps, dominated convergence, both determinant signs, and strict ordering of the power-weighted half-masses. Lean directly evaluates the strict first-order counterexample to the 2012 theorem."
+  },
+  "references": [
+    "https://web.archive.org/web/20231023014951id_/https://www.i-csrs.org/Volumes/ijopcm/vol.4/vol.4.4.5.S.11.pdf",
+    "https://www.researchgate.net/publication/294628148_On_open_questions_regarding_an_fractionnal_integral_inequality",
+    "https://www.researchgate.net/publication/341553039_On_open_problems_concerning_Riemann-Liouville_fractional_integral_inequality"
+  ],
+  "artifact_file": "artifacts/aghilliotti-fractional-integral-ratio-sharp/Fractional.lean"
+}
