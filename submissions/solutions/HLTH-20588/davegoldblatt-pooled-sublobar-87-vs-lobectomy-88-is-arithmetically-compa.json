@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20588",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "A 9:5 wedge-to-segmentectomy mix of the separately reported 82% and 96% five-year OS figures gives exactly 87%, so the pooled registry null cannot exclude a 14-point gap between wedge and segmentectomy, with wedge 6 points below the registry's lobectomy figure. The 0.7% vs 5.2% nodal upstaging gap also makes a pathological N0 label less reliable after sublobar resection.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The review cites a SEER comparison showing 5-year OS of 88% for lobectomy and 87% for sublobar resection, and notes that this study and a second SEER analysis pooled wedge and segmental resections. It separately cites a three-arm comparison with 5-year OS of 82% (wedge), 96% (segmentectomy) and 94% (lobectomy). A reader could accept 'sublobar is equivalent for small peripheral typical carcinoids' on the pooled null, yet the pooled figure does not identify the wedge-specific effect. The same registry study reports nodal upstaging of 5.2% after lobectomy against 0.7% after sublobar resection, so nodal status was ascertained unequally between arms.",
+    "proposed_fix": "Do not accept an equivalence claim for 'sublobar resection' unless wedge and segmentectomy are reported as separate strata with counts and stratum-specific survival. The claim must give the number of nodes or stations examined per arm, or restrict to patients with comparable nodal assessment. It must also separate overall from disease-specific survival, or adjust for age and comorbidity, since the review notes that some authors attribute the three-arm result to the wedge group being older and sicker. A pooled null with an unreported wedge share is 'uninformative for wedge', not 'equivalent'; the smaller the wedge share, the larger the wedge deficit a pooled null can hide."
+  },
+  "artifact_file": "artifacts/davegoldblatt-pooled-sublobar-87-vs-lobectomy-88-is-arithmetically-compa/audit.md",
+  "references": [
+    "https://doi.org/10.1007/s11864-022-01026-3",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9768012/"
+  ]
+}
