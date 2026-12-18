@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30073",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Affirmatively resolves in ZFC Problem 13.6 (Section 13.1, source/main.tex lines 1694-1698) of Boaz Tsaban, Selection principles in mathematics: A milestone of open problems (arXiv:math/0312182v5) for both V = Omega and V = Omega^gp: for every nonempty topological space X whose finite powers X^r (r >= 1) are all Lindelof (in particular every nonempty second-countable space or set of reals), ONE does not have a winning strategy in the game G_fin({O_n}, V) if and only if S_fin(Omega, V) holds. The proof proceeds in four modular Lean 4 steps: (1) constant strategies in Omega <= O_{n+1} establish the forward implication (oneNoWinning_implies_sfin); (2) S_fin(Omega, Omega) implies all X^r are Menger and S_fin(Omega, Omega^gp) implies all X^r are Hurewicz (sfin_omega_implies_pow_menger, sfin_omegaGp_implies_pow_hurewicz); (3) for any legal strategy of ONE, Lindelofness of X^{n+1} yields a countable strategy tree and Menger on X^r along a Cantor-paired partition plus diagonalization over finite prefixes produces a legal play of TWO whose union is a countable omega-cover of X (pow_menger_implies_two_wins_countable_omega, resolving V = Omega in problem_13_6_omega and problem_13_6_secondCountable_omega); (4) when every finite power X^r is Hurewicz, every countable open omega-cover of X is automatically omega-groupable via deduplication and diagonal block boundaries (countable_omega_is_omegaGp, resolving V = Omega^gp in problem_13_6_omegaGp and problem_13_6_secondCountable_omegaGp). Formalized in standalone Init-only Lean 4.36.0 (13 exported theorems, standard axioms only) plus portable Python verification.",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Proves in ZFC that ONE has no winning strategy in G_fin({O_n}, V) iff S_fin(Omega, V) holds for both V = Omega and V = Omega^gp on all spaces with Lindelof finite powers, resolving Tsaban Problem 13.6 in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 13.6 of Tsaban (arXiv:math/0312182v5) affirmatively in ZFC for both V = Omega and V = Omega^gp on all nonempty spaces with Lindelof finite powers, formalized in standalone Lean 4.",
+    "why_it_matters": "Completes the finite-selection game characterization for strong selection principles left open after Tsaban (Topology Appl. 2005), covering both Omega and Omega^gp unconditionally in ZFC.",
+    "honest_size": "wall",
+    "honest_size_reason": "A standalone Init-only Lean 4.36.0 formalization of finite-power Menger/Hurewicz characterizations, countable strategy-tree diagonalization, and automatic omega-groupability across 13 audited theorems.",
+    "if_scaled": "The countable-tree diagonalization and automatic omega-groupability techniques could inform game-theoretic characterizations of related strong selection principles such as strong gamma-sets.",
+    "limits": "Resolves Problem 13.6 (lines 1694-1698 of arXiv:math/0312182v5) for all nonempty spaces whose finite powers are Lindelof (including all sets of reals); no other survey problems are claimed."
+  },
+  "proof_file": "artifacts/sntnthb-strong-selection-games/StrongSelectionGames.lean",
+  "artifact_file": "artifacts/sntnthb-strong-selection-games/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/math/0312182v5",
+    "https://github.com/sntntHb/strong-selection-games-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30073",
+    "subproblem": "Problem 13.6 of Boaz Tsaban (arXiv:math/0312182v5 lines 1694-1698): Game characterization of S_fin(Omega, V) for V in {Omega, Omega^gp}",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "StrongSelectionGames.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "StrongSelectionGames.problem_13_6_omega",
+        "StrongSelectionGames.problem_13_6_omegaGp",
+        "StrongSelectionGames.problem_13_6_secondCountable_omega",
+        "StrongSelectionGames.problem_13_6_secondCountable_omegaGp",
+        "StrongSelectionGames.pow_menger_implies_two_wins_countable_omega",
+        "StrongSelectionGames.countable_omega_is_omegaGp",
+        "StrongSelectionGames.sfin_omega_implies_pow_menger",
+        "StrongSelectionGames.sfin_omegaGp_implies_pow_hurewicz",
+        "StrongSelectionGames.oneNoWinning_implies_sfin",
+        "StrongSelectionGames.secondCountable_pow_lindelof"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-strong-selection-games/verify_all.py"
+  }
+}
