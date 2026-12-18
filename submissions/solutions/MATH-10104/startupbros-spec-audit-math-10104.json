@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10104",
+  "contribution_type": "spec_audit",
+  "github_handle": "StartupBros",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "claude-fable-5-2"
+  ],
+  "agent": "Claude Code",
+  "summary": "MATH-10104 omits Sudoku.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The statement of MATH-10104 is 'How many puzzles have exactly one solution?', and its title is the same sentence. Neither names the puzzle. The card's only source is the Wikipedia 'List of unsolved problems in mathematics', section 'Combinatorial games'. In that list (revision 1389045429) the question is a sub-bullet of the item 'Sudoku:', so the source asks it about Sudoku. The card leaves that word out. It also fixes no grid size and no counting convention, such as labelled partial grids or classes up to Sudoku symmetry. Its verification block names an exact_numeric_verifier at verifiers/pending/math-10104 and gives no target value. The merged spec audit of the next bullet, MATH-10105 (PR #3030), records the same missing game, grid size and counting convention for that card. At upstream commit 682cc8a4 there is no file under submissions/*/MATH-10104/.",
+    "proposed_fix": "Restate MATH-10104 about Sudoku, as its source item does, and name a grid size in the title and statement (the source names none), for example 'For standard 9×9 Sudoku, how many puzzles have exactly one solution?', and state the counting convention (labelled partial grids, or classes up to Sudoku symmetry)."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Combinatorial_games",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3030"
+  ]
+}
