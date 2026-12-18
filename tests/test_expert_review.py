@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import re
+import subprocess
 import sys
 import tempfile
+import textwrap
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -24,6 +27,51 @@ PILOT_PATH = "submissions/solutions/FORM-21939/unbowedgod-bus-arbitration-q1-lea
 
 
 class ExpertReviewPipelineTests(unittest.TestCase):
+    def test_push_routes_submissions_from_every_commit(self) -> None:
+        workflow = (ROOT / ".github" / "workflows" / "expert-review-request.yml").read_text(encoding="utf-8")
+        run_step = textwrap.dedent(workflow.split("        run: |\n", 1)[1])
+
+        def git(repo: pathlib.Path, *args: str) -> str:
+            return subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()
+
+        with tempfile.TemporaryDirectory() as td:
+            # Reproduce setup-python's command name with the test runner's interpreter.
+            (pathlib.Path(td) / "python").symlink_to(sys.executable)
+            env = {**os.environ, "PATH": td + os.pathsep + os.environ["PATH"]}
+            source = pathlib.Path(td) / "source"
+            checkout = pathlib.Path(td) / "checkout"
+            source.mkdir()
+            git(source, "init", "--quiet")
+            git(source, "config", "user.name", "Expert Review Test")
+            git(source, "config", "user.email", "expert-review@example.invalid")
+            router = source / "scripts" / "open_review_issue.py"
+            router.parent.mkdir()
+            router.write_text("import json, sys\nprint(json.dumps(sys.argv[1:]))\n", encoding="utf-8")
+            git(source, "add", ".")
+            git(source, "commit", "--quiet", "--no-gpg-sign", "-m", "Initial commit")
+            before = git(source, "rev-parse", "HEAD")
+
+            submissions = ["submissions/solutions/first.json", "submissions/solutions/second.json"]
+            (source / submissions[0]).parent.mkdir(parents=True)
+            for path in submissions:
+                (source / path).write_text("{}\n", encoding="utf-8")
+                git(source, "add", path)
+                git(source, "commit", "--quiet", "--no-gpg-sign", "-m", f"Add {path}")
+
+            git(source, "clone", "--quiet", "--no-local", "--depth=2", str(source), str(checkout))
+            parent = git(checkout, "rev-parse", "HEAD~1")
+            for base, expected in [(parent, submissions[1:]), (before, submissions)]:
+                with self.subTest(expected=expected):
+                    result = subprocess.run(
+                        ["bash", "-e", "-c", run_step],
+                        cwd=checkout, capture_output=True, text=True, check=True,
+                        env={**env, "EVENT_NAME": "push", "GITHUB_REPOSITORY": "org/repo", "PUSH_BEFORE": base},
+                    )
+                    expected_args = ["--repo", "org/repo"]
+                    for path in expected:
+                        expected_args += ["--submission-path", path]
+                    self.assertEqual(json.loads(result.stdout), expected_args)
+
     def _pilot_packet(self) -> dict:
         full = ROOT / PILOT_PATH
         data = json.loads(full.read_text(encoding="utf-8"))
