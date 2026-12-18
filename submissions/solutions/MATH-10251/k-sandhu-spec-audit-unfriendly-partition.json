@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10251",
+  "contribution_type": "spec_audit",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Codex CLI (gpt-6-luna)",
+    "Python 3.13"
+  ],
+  "agent": "Codex CLI",
+  "summary": "Spec audit of MATH-10251 (The unfriendly partition conjecture): the catalog statement gives an informal query ('Does every countable graph have an unfriendly partition into two parts?'), completely omitting the precise formal definition of an unfriendly partition (a 2-coloring/partition V = A \\sqcup B where every vertex v in A has at least as many neighbors in B as in A, and vice-versa), the fact that every finite graph always admits an unfriendly partition via the simple maximal-cut argument, and the landmark theorem of Shelah & Milner (1990) proving that uncountable graphs with no unfriendly partition exist (making the countability hypothesis strictly necessary). Backed by a reproducible Python script verifying the maximal-cut theorem across random finite graphs, and Crossref verification of Milner & Shelah (Cambridge Univ. Press 1990, DOI 10.1017/CBO9780511983917.031).",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "Four critical flaws leave MATH-10251 underspecified: (1) Informal query without definition: fails to define an unfriendly partition of a simple graph G = (V, E) as a partition of vertices V into two disjoint sets A and B such that for every v in A, |N(v) \\cap B| >= |N(v) \\cap A|, and for every v in B, |N(v) \\cap A| >= |N(v) \\cap B| (where N(v) is the neighborhood of v). (2) Omission of finite graph resolution: fails to note that for finite graphs, an unfriendly partition always exists and can be obtained by taking any partition (A, B) that maximizes the number of cut edges e(A, B) (if any vertex had more neighbors in its own part than across, moving it would strictly increase the cut, contradicting maximality). (3) Omission of uncountable counterexamples and necessity of countability: fails to explain why the conjecture specifies countable graphs — Shelah and Milner (1990) constructed an uncountable graph of cardinality aleph_1 that admits NO unfriendly 2-partition. (4) Missing known countable subclasses: omits that the conjecture is proved for graphs with only finitely many vertices of infinite degree (Shelah & Milner), rayless graphs, and locally finite graphs (Aharoni, Milner, Prikry 1990). Our companion Python script validates the maximal-cut unfriendly construction and confirms the Shelah–Milner DOI.",
+    "proposed_fix": "State the conjecture formally: 'Let G = (V, E) be a countable simple graph. Does there always exist a partition V = A \\sqcup B such that for all v in A, deg_B(v) >= deg_A(v), and for all v in B, deg_A(v) >= deg_B(v)?' Document the finite maximal-cut proof, explain why countability is required (citing Shelah & Milner 1990 for uncountable counterexamples), and cite E. C. Milner & S. Shelah (Graphs with no unfriendly partitions, A Tribute to Paul Erdős, Cambridge Univ. Press, 1990, DOI 10.1017/CBO9780511983917.031)."
+  },
+  "artifact_file": "artifacts/k-sandhu-spec-audit-unfriendly-partition/verify_unfriendly_partition.py",
+  "references": [
+    "https://doi.org/10.1017/CBO9780511983917.031"
+  ]
+}
