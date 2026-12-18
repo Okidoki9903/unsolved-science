@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ECON-10003",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["GPT-6", "Python exact arithmetic"],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Under a one-item-per-slot model with all goods affordable, reduces the exact set of compatible gross-value ranks to a strict difference-constraint test. Four goods give a minimal failure of pairwise inference in one round, and two price rounds illustrate exact rank identification with shared values.",
+  "proof_file": "artifacts/siddsg7-purchase-order-ranks.md",
+  "artifact_file": "artifacts/siddsg7-purchase-order-ranks-results.json",
+  "reduction": {
+    "target": "Gross-value ranking feasibility under sequential discounted purchase slots",
+    "argument": "The exchange argument sorts net values rather than gross values. Observed net comparisons and candidate gross comparisons become strict difference constraints. Negative cycle weights are necessary and sufficient, and exact rational potentials construct all compatible orders. The four-item and repeated-round examples certify failures of separate pair and rank-list checks."
+  },
+  "acknowledges": ["ECON-10003/jakeybakeypants-spec-audit-revealed-preference-choice-set-power"],
+  "references": [
+    "https://doi.org/10.2307/1912771",
+    "https://doi.org/10.1257/mic.20180028",
+    "https://github.com/Okidoki9903/unsolved-science/pull/132"
+  ]
+}
