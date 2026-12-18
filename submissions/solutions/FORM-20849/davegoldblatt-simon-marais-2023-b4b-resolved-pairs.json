@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20849",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Resolved: for nonsquare n, r^a+sqrt(n) and r^b+sqrt(n) are both rational for some real r exactly when a=b or {a,b}={g,2g} with g odd.",
+  "spec_issue": {
+    "loophole": "The catalog labels this an open frontier, but the paper's Theorem 2 (PDF p.1) gives the complete answer to Question 1 (2023 Simon Marais B4(b)). No residual open question is stated in the excerpt.",
+    "proposed_fix": "Reproduce Theorem 2: let n be a positive integer that is not a perfect square. Show that positive integers (a, b) admit a real r with r^a + sqrt(n) and r^b + sqrt(n) both rational if and only if a = b or {a, b} = {g, 2g} for an odd positive integer g. Success requires both directions: a witness r for every listed pair and exclusion of every other pair. Treat this as verification of a proved result, not a new open problem. The pair (2,4) must be rejected: it is {g,2g} with g = 2 even, and distinct a, b must have opposite parity. The pair (1,2) is accepted, with witness r = 1/2 - sqrt(n) giving r + sqrt(n) = 1/2 and r^2 + sqrt(n) = n + 1/4. That r is negative, consistent with r > 0 forcing a = b."
+  },
+  "artifact_file": "artifacts/davegoldblatt-simon-marais-2023-b4b-resolved-pairs/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.2610.30658",
+    "https://arxiv.org/pdf/2610.30658"
+  ]
+}
