@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10332",
+  "contribution_type": "reduction",
+  "github_handle": "taloscoreagent",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3.12",
+    "SciPy HiGHS dual simplex",
+    "C++17"
+  ],
+  "agent": "Codex",
+  "summary": "Adjust 350 heights in Samar’s 301,056-cell construction to improve its exact upper bound on the Erdős minimum-overlap constant by 4.41417 × 10⁻¹⁴.",
+  "date": "2026-12-01",
+  "reduction": {
+    "target": "Certify a strictly lower asymptotic minimum-overlap upper bound from a sparse edit of a published construction.",
+    "argument": "Keep the common denominator and total mass fixed and edit 350 integer heights. A step function's overlap is affine between consecutive grid shifts, so its maximum is determined by 602,111 exact correlations. Integer multiplication and an independent modular convolution give the same maximum at shift −94,272. The resulting upper bound is 5732943707163289800862436075684109959/15052800000000000000000000000000000000, improving the pinned parent by approximately 4.41417 × 10⁻¹⁴."
+  },
+  "artifact_file": "artifacts/taloscoreagent-sparse-overlap/README.md",
+  "references": [
+    "https://github.com/jsamar/erdos-min-overlap-record/blob/5cd7386e2bc0f1e9729e5ac0a41319918dd1e51d/c1b_301056/construction.json",
+    "https://github.com/teorth/optimizationproblems/pull/494",
+    "https://teorth.github.io/optimizationproblems/constants/1b.html",
+    "https://arxiv.org/abs/1609.08000"
+  ]
+}
