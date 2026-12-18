@@ -96,6 +96,20 @@ class ExpertReviewPipelineTests(unittest.TestCase):
                 self.assertTrue(txt.startswith(brp.DRAFT_HEADER), f"{fname} missing mandatory DRAFT header")
             self.assertIn("Arora, Maia, and Rashid", (d_dir / "author-email.md").read_text(encoding="utf-8"))
 
+    def test_atom_feed_uses_calendar_dates(self) -> None:
+        packet = self._pilot_packet()
+        dates = ("2026-02-29", "2024-02-28", "2024-02-29")
+        packets = [dict(packet, date=date, permanent_url=f"{packet['permanent_url']}{i}/")
+                   for i, date in enumerate(dates)]
+        root = ET.fromstring(brp.render_atom_feed(packets))
+        namespace = {"atom": "http://www.w3.org/2005/Atom"}
+
+        self.assertEqual(root.findtext("atom:updated", namespaces=namespace), "2024-02-29T00:00:00Z")
+        self.assertEqual(
+            [entry.text for entry in root.findall("atom:entry/atom:updated", namespace)],
+            ["2024-02-29T00:00:00Z", "2024-02-28T00:00:00Z", "2024-02-29T00:00:00Z"],
+        )
+
     def test_idempotent_github_issue_routing_and_watchers_degradation(self) -> None:
         pkt = self._pilot_packet()
         issues: list[dict] = []
