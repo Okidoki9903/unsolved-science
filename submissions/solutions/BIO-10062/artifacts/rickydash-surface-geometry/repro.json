@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10062",
+  "title": "Surface geometry of 437 Paleodictyon traces across Aleutian stations",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py cache rerun",
+    "expected_runtime_minutes": 2
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 10062,
+  "deterministic_notes": "10,000 draws per resampling scheme: within-station/class traces at 10062, 50-photo blocks at 10063, 100-photo blocks at 10064. Four leave-one-station-out tests. Finite-hexagon fits independently checked by derivative roots.",
+  "datasets": [
+    {
+      "name": "Miguez-Salas et al., 437 Aleutian trace measurements",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10167698.1/41598_2023_34050_MOESM1_ESM.csv",
+      "sha256": "fd0c8365f233a9984f27465733c1f260ec194f66e6aa84859997f855c589c2f8",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "Miguez-Salas et al., original survey, methods and tables",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10167698.1/PMC10167698.1.xml",
+      "sha256": "9ec2192d3f20cdf6c16d8a104bb0a784696fce493a5f9770e322334ef882618e",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "Durden et al., earlier independent Clarion–Clipperton survey",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6979535.1/PMC6979535.1.xml",
+      "sha256": "8305d71efe153cedb19174d68b3f0614170d2799778cbcc9aedf6bfa31d5bf6a",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "7c6abf5862a5d7c2c8556566260a16293ddd98d797a356619ca1ebdd5f1b8c46"
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "e8944d69bccc8278bef7aafa9ca1a58e220533222b6f028a1be6627d03d53275"
+    },
+    {
+      "path": "check.py",
+      "sha256": "0c72c528554211703c7562c2774f687a4fa652da4bc565c25393eef371135207"
+    },
+    {
+      "path": "figure.py",
+      "sha256": "5e3f1a1203f1ed344068544f8205b6180000a7648b3a7579e1c3766afc928ded"
+    },
+    {
+      "path": "geometry.py",
+      "sha256": "b639df7845f42fc168dd33b5962584a7e7aeec9db955d693430adbc9fdc19f41"
+    },
+    {
+      "path": "measurement-sensitivity.md",
+      "sha256": "9d3a4de27c1effacb413a062c1fdd6c0419fcdcc1b1fae8c240348e567e81a04"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "75060c61814526b0d2edd3bf0a4cb82f285e13addee4b0991f183813bc6411ea"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "156cf7020156346e540cef626e8d5900e31cfcc71975f91e4cba8646e4313f5d"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "c36f038dce5d840d4e3a0b67cb848276e70e601d65fcc0fc34bbb0db892a690d"
+    },
+    {
+      "path": "results.json",
+      "sha256": "90eec37ef0ce96dddad63f0b40569edf5f590dfc1547adedfab8dbfddebb0823"
+    },
+    {
+      "path": "sources.json",
+      "sha256": "48aa5eb4fc6a87ac6ff88c0d705fe9b6748f9bbefc1600f13cfcc0767d40c327"
+    },
+    {
+      "path": "surface-scaling.png",
+      "sha256": "40dfba3eb73269a0cc7254254a27af794db84e2be5030a992da956164a40cbd0"
+    },
+    {
+      "path": "verification.json",
+      "sha256": "a1a831eadba169c7955afb5569230e5a641368847ae199c7635932c4bca2f848"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "traces",
+      "value": 437,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "distinct_photos",
+      "value": 385,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "adjusted_power",
+      "value": 0.8795122538910524,
+      "tolerance": 1e-07,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "block_interval_lower",
+      "value": 0.6899853529128127,
+      "tolerance": 1e-07,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "block_interval_upper",
+      "value": 1.0727375337183813,
+      "tolerance": 1e-07,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "equal_station_area_rmse",
+      "value": 0.31377689985652296,
+      "tolerance": 1e-07,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "equal_station_linear_rmse",
+      "value": 0.23215603797236237,
+      "tolerance": 1e-07,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "equal_station_free_rmse",
+      "value": 0.2483496550559436,
+      "tolerance": 1e-07,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "fixed_finite_centered_hexagon_pm1_rmse",
+      "value": 0.24264075778495683,
+      "tolerance": 1e-07,
+      "output_file": "benchmark.json"
+    }
+  ]
+}
