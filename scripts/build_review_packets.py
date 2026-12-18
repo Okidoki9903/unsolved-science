@@ -41,6 +41,9 @@ ELIGIBLE_NOVELTY_CLASSES = frozenset({"new_result", "record_improvement", "conte
 REVIEW_STATUSES = ("awaiting", "in_review", "confirmed", "issues_found", "not_new")
 DRAFT_HEADER = "DRAFT - a human must review and post this. Do not post automatically."
 
+# XML 1.0 character production (https://www.w3.org/TR/xml/#charsets).
+INVALID_XML_CHARS_RE = re.compile(r"[^\x09\x0a\x0d\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")
+
 ERROR_PAPER_RE = re.compile(
     r"\b(?:error\s+in|unsound|flaw|bug\s+in|counterexample\s+to|omits?|missing\s+term|repairs?\s+lemma|disproves?)\b",
     re.I,
@@ -449,7 +452,7 @@ def render_atom_feed(
             "  </entry>"
         )
     entries_block = "\n".join(entries_xml)
-    return (
+    xml = (
         '<?xml version="1.0" encoding="utf-8"?>\n'
         '<feed xmlns="http://www.w3.org/2005/Atom">\n'
         f"  <id>{SITE_BASE}{_esc(feed_path)}</id>\n"
@@ -460,6 +463,7 @@ def render_atom_feed(
         f"{entries_block}\n"
         "</feed>\n"
     )
+    return INVALID_XML_CHARS_RE.sub("\ufffd", xml)
 
 
 def generate_external_drafts(packet: dict[str, Any], problem: dict[str, Any] | None = None) -> dict[str, str]:
