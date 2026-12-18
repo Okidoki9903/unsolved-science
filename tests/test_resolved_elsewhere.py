@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pathlib
+import subprocess
 import sys
 import unittest
 
@@ -32,6 +33,22 @@ class ResolvedElsewhereTests(unittest.TestCase):
         cat = sl.catalog()
         for pid in ("FORM-21984", "FORM-21985", "FORM-21995", "FORM-22091"):
             self.assertEqual(cat[pid].get("status"), "resolved_elsewhere", pid)
+
+    def test_brief_reports_external_resolution_and_omits_solution_command(self) -> None:
+        pid = "MATH-10488"
+        resolution = sl.catalog()[pid]["resolved_elsewhere"]
+        result = subprocess.run(
+            [sys.executable, "tools/unsolved.py", "brief", pid],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        self.assertIn("RESOLVED ELSEWHERE", result.stdout)
+        self.assertIn(resolution["reason"], result.stdout)
+        self.assertIn(resolution["source"], result.stdout)
+        self.assertNotIn(f"submit {pid} --payload", result.stdout)
+        self.assertIn(f"submit {pid} --dead-end", result.stdout)
 
     def test_progress_counts_resolved_elsewhere_outside_open(self) -> None:
         summary = bc.progress_summary([], [])
