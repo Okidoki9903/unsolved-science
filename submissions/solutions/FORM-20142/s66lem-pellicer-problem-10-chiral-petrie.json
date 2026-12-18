@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20142",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Unconditionally resolves Problem 10 of Daniel Pellicer (Ars Mathematica Contemporanea 5, 2012, p. 342) in the affirmative for every rank d = 4k (k >= 2, and indeed every k >= 1), constructing both infinite and finite chiral 4k-polytopes whose left and right Petrie paths have strictly different lengths under all three period notions simultaneously (vertex-return period v, combinatorial edge-walk length ell, and Petrie scheme period ord). Theorem 1 builds an A_d x Q twisted cocycle polytope factory satisfying all string rotation relations (2.4) and the full 2^d x 2^d intersection condition (2.5) with regular simplex facets {3^(d-2)}, mapping left/right Petrie monodromy onto the even/odd partition of S_d and obstructing vertex returns via H_0 = <psi_1, ..., psi_(d-1)>. Lemma 5.1 proves parity separation in Q_0 = C_2^{*(d-2)} * Z = A * B for d = 4k. Theorem 2 obtains infinite chiral 4k-polytopes of type {3^(4k-2), infty} via a 2-factor C'(1/8) small cancellation quotient with finite right Petrie paths (ord(pi_R) = 80k) and infinite polygonal left Petrie paths (v_L = ell_L = ord(pi_L) = infty). Theorem 3 uses relative hyperbolicity (Pankrat'ev 1999), peripheral undistortion (Hruska 2010), and cubulable subgroup separability (Martin-Steenbock 2017, Agol 2013, Haglund-Wise 2008) to pass to finite chiral 4k-polytopes separating all three periods for every k >= 1. Theorem 4 gives an explicit concrete finite chiral 8-polytope (A_8 x Q, Q <= S_56) of type {3,3,3,3,3,3,240} with v_L = ell_L = ord(pi_L) = 2,377,277,622,720 (divisible by 17, not 53) and v_R = ell_R = ord(pi_R) = 7,411,512,588,480 (divisible by 53, not 17), accompanied by an exact stdlib-only verifier.",
+  "date": "2026-12-01",
+  "references": [
+    "https://doi.org/10.26493/1855-3974.183.8a2",
+    "https://doi.org/10.5802/aif.3118",
+    "https://arxiv.org/abs/1204.2810",
+    "https://arxiv.org/abs/0801.4596"
+  ],
+  "artifact_file": "artifacts/s66lem-pellicer-problem-10-chiral-petrie/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-pellicer-problem-10-chiral-petrie/Solution.lean",
+  "orcid": "0009-0007-1952-2772"
+}
