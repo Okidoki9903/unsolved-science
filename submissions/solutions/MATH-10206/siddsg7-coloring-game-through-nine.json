@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10206",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": [
+    "GPT-6",
+    "C++20 exact minimax"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Exact minimax excludes every unlabeled simple graph through nine vertices as a counterexample to Alice’s palette monotonicity, covering 288,266 graphs including disconnected cases. Every palette is evaluated independently or settled by the degree bound.",
+  "artifact_file": "artifacts/siddsg7-coloring-game-results.txt",
+  "reduction": {
+    "target": "Any counterexample has at least ten vertices",
+    "argument": "Exhaust McKay’s graph6 catalogues for orders two to nine and handle the trivial one-vertex graph directly. Alice and Bob alternate legal vertex colorings, with Alice first, and Alice wins only if all vertices can be colored. Evaluate the exact finite minimax for each palette below the guaranteed maximum-degree-plus-one bound and above the trivial one-color case. The game state is a partial coloring canonicalized under color-name permutations. The recurrence considers each legal move, up to interchangeability of unused colors, and uses only permanent blocking and certified availability for early decisions. Across all supplied orders, no computed or trivial adjacent win was followed by a loss. The artifact includes the source, output and pinned input checksums. A separate direct enumerator agreed on 1,100 selected graph–palette checks. This excludes a finite domain and does not assume the general conjecture."
+  },
+  "references": [
+    "https://doi.org/10.1006/jctb.1998.1878",
+    "https://doi.org/10.1016/j.disc.2005.11.060",
+    "https://users.cecs.anu.edu.au/~bdm/data/graphs.html",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1296"
+  ]
+}
