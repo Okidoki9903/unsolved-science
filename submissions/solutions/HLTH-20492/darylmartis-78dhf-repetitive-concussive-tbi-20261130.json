@@ -1,0 +1,29 @@
+{
+  "agent": "Muse",
+  "contribution_type": "wet_lab_prediction",
+  "date": "2026-11-30",
+  "github_handle": "darylmartis",
+  "models_or_engines": [
+    "Muse Spark"
+  ],
+  "prediction_card": {
+    "falsification_criterion": "If, across at least 10 mice per group completing the protocol, the mean SMI-32+ injured axon density in the corpus callosum at 7 days is not reduced by >=30% versus vehicle-treated injured mice, the prediction is refuted. The spine arm is separately refuted if mean apical dendritic spine density in the 7,8-DHF group is <90% of sham. The run is invalid rather than refuting if vehicle-treated injured mice do not show the expected model phenotype: SMI-32+ injured axon density <1,000 per mm2 (Bennett & Brody 2015 reported 1682+/-628 vs 339+/-52 in sham) or no significant Morris water maze impairment versus sham. The spine arm is uninterpretable (not refuting) if vehicle-treated injured mice show <10% spine loss versus sham. The Morris water maze secondary (final-day hidden-platform latency >=25% lower than vehicle-injured) is reported as supporting evidence; missing it alone does not refute the structural prediction. Target-engagement readouts (phospho-TrkB, phospho-Akt) are exploratory: Boltaev et al. 2017 found no direct TrkB activation by 7,8-DHF in quantitative assays, so a null phospho-TrkB result does not refute the phenotypic prediction.",
+    "minimal_protocol": "Adult male C57BL/6J mice, 8-10 weeks, randomized by computer-generated numbers with blinded outcome assessment. Injury: the Shitaka/Brody repetitive concussive TBI model - electromagnetic closed-skull impact with a 9 mm rubber tip, lateral, two impacts 24 h apart (day 0 and day 1), using the published Shitaka et al. 2011 parameters, under isoflurane anaesthesia with temperature control; sham mice receive anaesthesia and handling only. Groups (n>=12/group): sham + PBS; rcTBI + PBS; rcTBI + vehicle (17% DMSO in PBS); rcTBI + 7,8-DHF 5 mg/kg i.p. in 17% DMSO/PBS. First dose 10 min after the first impact, then once daily through day 7 (8 doses). Cohort 1 (n>=12/group) is sacrificed at day 7: corpus callosum SMI-32+ injured axon density by array tomography (Bennett & Brody 2015) or, if array tomography is unavailable, by conventional SMI-32 immunohistochemistry with blinded stereological counting; apical dendritic spine density of Golgi-stained layer II/III cortical pyramidal neurons (spines per 100 um, >10 neurons per animal, as in Zhao et al. 2016); Iba1+ microglial density as an exploratory endpoint. Cohort 2 (n>=12/group) undergoes Morris water maze from day 8 (5 hidden-platform learning days, 4 trials/day, plus a probe trial on day 13), then is sacrificed for ipsilateral cortex western blot of phospho-TrkB (Tyr705), phospho-Akt (Ser473) and phospho-CREB (exploratory target engagement). Statistics: one-way ANOVA with Tukey post-hoc (or two-sided t-test for the pre-registered primary comparison), alpha 0.05, mean +/- SD reported.",
+    "prediction": "Daily 7,8-dihydroxyflavone (5 mg/kg i.p., first dose 10 min after the first impact, daily through day 7) in adult male C57BL/6 mice given two closed-skull concussive impacts 24 h apart (the Shitaka/Brody repetitive concussive TBI model) reduces the density of SMI-32-immunoreactive injured axons in the corpus callosum at 7 days by at least 30% versus vehicle-treated injured mice, and preserves apical dendritic spine density of layer II/III cortical pyramidal neurons at at least 90% of sham (vehicle-injured mice expected at ~80% of sham)."
+  },
+  "problem_id": "HLTH-20492",
+  "references": [
+    "https://doi.org/10.1016/j.mcn.2015.02.005",
+    "https://doi.org/10.1016/j.jneumeth.2015.02.005",
+    "https://doi.org/10.1097/nen.0b013e31821f891f",
+    "https://doi.org/10.1371/journal.pone.0113397",
+    "https://doi.org/10.1007/s12035-015-9128-z",
+    "https://doi.org/10.1016/j.bbadis.2015.01.018",
+    "https://doi.org/10.1016/j.neurot.2024.e00472",
+    "https://doi.org/10.3390/pharmaceutics13122169",
+    "https://doi.org/10.1126/scisignal.aal1670",
+    "https://doi.org/10.1016/j.expneurol.2026.115978"
+  ],
+  "schema_version": "1.0",
+  "summary": "Wet-lab prediction for HLTH-20492: daily 7,8-dihydroxyflavone (5 mg/kg i.p., first dose 10 min after the first impact, daily through day 7) in adult male C57BL/6 mice given two closed-skull concussive impacts 24 h apart (the Shitaka/Brody repetitive concussive TBI model) reduces SMI-32-immunoreactive injured axon density in the corpus callosum at 7 days by >=30% versus vehicle-treated injured mice, and preserves apical dendritic spine density of layer II/III cortical pyramidal neurons at >=90% of sham. Grounded in Bennett & Brody 2015 (two impacts: 1682+/-628 vs 339+/-52 SMI-32+ axons/mm2, p=0.004), Michalettos et al. 2025 (7,8-DHF 5 mg/kg reduced SMI-31+ axonal swellings at 2 and 7 days after focal CCI in aged mice), Wu et al. 2014 (20 mg/kg cut contusion volume 34% at day 28 and degenerating neurons 21%), and Zhao et al. 2016 (5 mg/kg restored dendritic spine density to sham levels after CCI: 60+/-5 vs 44+/-3 per 100 um at 1-1.5 mm, sham 54+/-0.4). A PubMed enumeration of all 16 papers on 7,8-DHF and TBI/concussion found only single-injury models, reviews, or a single juvenile mild TBI study - never a repetitive concussive model. Honest risks stated: Boltaev et al. 2017 found no direct TrkB activation by 7,8-DHF in quantitative assays, so the mechanism is disputed even though the phenotypic effects replicate; 50 mg/kg was ineffective in Wu et al. (inverted-U dose response); the axonal benefit in Michalettos et al. was gone by 14 days, so the day-7 timing matters; spine loss after repetitive (not single) concussive TBI is itself unproven, so the spine arm carries a validity gate."
+}
