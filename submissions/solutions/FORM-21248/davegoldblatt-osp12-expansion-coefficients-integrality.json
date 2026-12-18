@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21248",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Conjecture 1 for osp(1|2): the expansion coefficients x of the unknown polynomials P over binomials in c0+d0^2 and d0^2 are integers for all indices.",
+  "spec_issue": {
+    "loophole": "The catalog states no problem. The paper's concrete open content includes Conjecture 1 (packet page 17) on integrality of the coefficients x, which the paper supports only by computations at the lowest values of π. Theorems 1 and 2 on zero tensor operators are proved and are not open.",
+    "proposed_fix": "For osp(1|2) with parameters c0 and d0, let P^π(λ,κ) be the polynomials governing tensor products of the operators S^λ and S^κ. Expand them over binomials in (c0+d0^2) and d0^2 with coefficients x^π_m(λ,κ), which satisfy the symmetry (8.5) under exchange of λ and κ. Prove Conjecture 1 (packet page 17), that every x^π_m(λ,κ) is an integer, uniformly in π, m and the ranks, or exhibit one explicit non-integral coefficient. Success is a general proof or a single verified counterexample. A table of integer values of x for the lowest π is insufficient: the paper already has that and describes it as agreement, not proof. A proposed closed form for x that violates the symmetry (8.5) under swapping λ and κ is rejected even if it is integer-valued. Re-deriving the zero tensor operators of Theorems 1 and 2 does not address the conjecture."
+  },
+  "artifact_file": "artifacts/davegoldblatt-osp12-expansion-coefficients-integrality/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.0811.2175",
+    "https://arxiv.org/pdf/0811.2175"
+  ]
+}
