@@ -160,6 +160,15 @@ class CellResponsePredictionTests(unittest.TestCase):
         self.assertTrue(res.ok, res.errors)
         self.assertTrue(any("computational prediction, not a lab result" in h.lower() for h in res.human_review))
 
+    def test_rejects_stage2_integer_outside_float_range(self) -> None:
+        sub_path, _ = self._write_fixture(
+            "stage2-overflow",
+            stage2_obj={"genes": ["TEST1", "TEST2"], "lfc": [0.25, 10**400]},
+        )
+        res = sl.check_submission(sub_path, lambda _pid: None)
+        self.assertFalse(res.ok)
+        self.assertIn("stage2_expression_file.lfc[1] must be a finite number", res.errors)
+
     def test_rejects_mutable_revision_missing_seed_missing_smiles_bad_hash_and_prose(self) -> None:
         # 1. Mutable revision ("main")
         p1, _ = self._write_fixture("bad-rev", override_crp={"revision": "main"})
