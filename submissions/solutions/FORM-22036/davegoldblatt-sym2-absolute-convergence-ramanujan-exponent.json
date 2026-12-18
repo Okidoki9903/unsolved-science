@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22036",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Blomer–Brumley prove bounds toward Ramanujan for GL_n over any number field, with exponents 7/64, 5/14, 9/22 for n = 2, 3, 4; this is a theorem, not an open problem.",
+  "spec_issue": {
+    "loophole": "The catalog labels as an open frontier what Theorem 1 (page 2) proves: Hypothesis H_n(δ_n) with δ_2 = 7/64, δ_3 = 5/14, δ_4 = 9/22 over an arbitrary number field. Only the full Ramanujan conjecture, which page 1 says remains open, is unresolved.",
+    "proposed_fix": "Reproduce Theorem 2 (page 3). Let K be a number field with adele ring A and π a cuspidal automorphic representation of GL_n(A) with unitary central character, such that L(s, π, sym^2) converges absolutely for Re s > 1; with m = n(n+1)/2, prove the bound (1.1) toward Ramanujan with δ = 1/2 − 1/(m+1). Success is a proof valid for every number field, including those with infinite unit group. Over Q at a prime p this is equivalent to estimate (1.2): the sym^2 Dirichlet coefficient at p^ℓ is O(p^{ℓ(1 − 2/(m+1) + ε)}) for arbitrarily large ℓ. Substituting n = 3 and n = 4 gives 5/14 and 9/22, matching Theorem 1, but n = 2 gives m = 3 and δ = 1/4, not 7/64. So δ_2 is not a direct substitution and needs the deduction the paper attributes to its reference [12]. An argument that works only over Q or imaginary quadratic fields adds nothing, since the paper's improvement concerns all other fields."
+  },
+  "artifact_file": "artifacts/davegoldblatt-sym2-absolute-convergence-ramanujan-exponent/source_check.py",
+  "references": [
+    "https://doi.org/10.4007/annals.2011.174.1.18",
+    "https://arxiv.org/pdf/1003.0559"
+  ]
+}
