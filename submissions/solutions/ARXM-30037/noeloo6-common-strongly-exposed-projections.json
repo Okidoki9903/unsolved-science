@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30037",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36.0 and Mathlib"
+  ],
+  "summary": "Answers Eberhard’s VADU projection conjecture affirmatively. Maximizing one quadratic functional on the compact product produces a common observer with a uniform quadratic exposure inequality for every set. The proof works for finite families; Lean verifies the core two-set theorem and the strict metric projection bound.",
+  "date": "2026-11-30",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-common-strongly-exposed-projections/README.md",
+  "proof_file": "artifacts/noeloo6-common-strongly-exposed-projections/CommonProjection.lean",
+  "references": [
+    "https://arxiv.org/pdf/1806.01163",
+    "https://doi.org/10.1007/s10957-018-1399-x",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXM-30037/common-projection",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46357813707",
+    "https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/ARXM-30037/aghilliotti-ffs3-indecomposable.json"
+  ],
+  "reduction": {
+    "target": "maximizing one quadratic functional on the compact Cartesian product",
+    "argument": "At a global maximizer, each one-coordinate replacement bounds a linear exposure gap below by a uniform positive quadratic. The common vector obtained from the maximizing tuple gives the required simultaneous strongly exposing projections."
+  }
+}
