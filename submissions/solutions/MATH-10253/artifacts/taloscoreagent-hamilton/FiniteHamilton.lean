@@ -3,10 +3,11 @@ import Std
 /-!
 # Tight Hamilton decompositions of complete uniform hypergraphs
 
-For MATH-10253, the listed cycles partition all hyperedges in four finite
-instances: ranks 4 and 6 on ten vertices and ranks 4 and 7 on eleven vertices.
+For MATH-10253, the listed cycles partition all hyperedges in seven finite
+instances: ranks 4 and 6 on ten vertices, ranks 4 and 7 on eleven,
+and ranks 5, 6 and 7 on twelve vertices.
 The spanning theorems check every cycle visits each vertex precisely once.
-The four coverage theorems check the multiset of consecutive hyperedges.
+The seven coverage theorems check the multiset of consecutive hyperedges.
 -/
 
 namespace FiniteHamilton
@@ -40,6 +41,23 @@ def eleven : List (List Nat) :=
   develop 10 10 [10,0,4,8,7,2,6,5,9,1,3] ++
   develop 10 10 [10,0,6,7,4,1,9,3,8,2,5]
 
+def twelveFive : List (List Nat) :=
+  develop 12 12 [0,1,10,4,9,7,3,11,2,6,8,5] ++
+  develop 12 12 [0,2,4,10,5,7,11,9,6,1,3,8] ++
+  develop 12 12 [0,1,2,7,3,8,4,11,5,6,9,10] ++
+  develop 12 12 [0,1,10,2,5,8,4,6,9,11,7,3] ++
+  develop 12 12 [0,1,3,10,11,6,5,8,7,4,2,9] ++
+  develop 12 6 [0,1,5,9,10,8,2,4,3,11,7,6]
+
+def twelveSix : List (List Nat) :=
+  [[11,0,3,9,1,5,7,2,4,10,6,8],
+   [11,0,4,5,8,1,3,6,2,7,9,10],
+   [11,0,4,6,8,5,7,2,9,1,10,3],
+   [11,0,6,2,10,1,7,8,4,3,5,9],
+   [11,0,1,6,4,5,9,7,10,8,3,2],
+   [11,0,1,7,9,6,2,5,3,8,4,10],
+   [11,0,7,5,4,9,6,8,1,3,10,2]].flatMap (develop 11 11)
+
 private def insertNat (x : Nat) : List Nat → List Nat
   | [] => [x]
   | y :: ys => if x ≤ y then x :: y :: ys else y :: insertNat x ys
@@ -59,5 +77,11 @@ theorem ten_four : covers 10 4 ten = true := by decide +kernel
 theorem ten_six : covers 10 6 ten = true := by decide +kernel
 theorem eleven_four : covers 11 4 eleven = true := by decide +kernel
 theorem eleven_seven : covers 11 7 eleven = true := by decide +kernel
+
+theorem twelve_five_spanning : twelveFive.length = 66 ∧ isSpanning 12 twelveFive = true := by decide +kernel
+theorem twelve_six_spanning : twelveSix.length = 77 ∧ isSpanning 12 twelveSix = true := by decide +kernel
+theorem twelve_five : covers 12 5 twelveFive = true := by decide +kernel
+theorem twelve_six : covers 12 6 twelveSix = true := by decide +kernel
+theorem twelve_seven : covers 12 7 twelveFive = true := by decide +kernel
 
 end FiniteHamilton
