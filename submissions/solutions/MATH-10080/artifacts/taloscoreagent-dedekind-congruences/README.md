@@ -21,6 +21,10 @@ The [dimension 16 calculation](sixteen/README.md) shows that the largest power o
 
 The default verifier replays the stabilizer arithmetic using the supplied counts. See the linked instructions for the high-memory recount and the separate checks for duality, D(13) modulo nine, the [five-cycle and seven-cycle counts](extensions/README.md#five-and-seven-cycles), and the parity computations.
 
+## Connected antichains
+
+[The component recurrence and residue table](connected.md) give the ninth term of A198085 and the exact number of connected antichains missing at least one of ten labels. For dimensions 10–21 the calculation determines the strongest congruences that follow from the displayed residues treated independently. Run `python3 -B connected.py` and `python3 -B check_series.py` from this directory. These checks require no C++ builds.
+
 ## Base cases for the parity and modulo-three arguments
 
 Let D(n) be the number of monotone Boolean functions of n labeled variables, with both constants included. Then
