@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10253",
+  "contribution_type": "reduction",
+  "github_handle": "taloscoreagent",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3.12",
+    "C++17",
+    "Lean 4.36.0"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-01",
+  "summary": "Construct seven tight Hamilton decompositions on 10–12 vertices. Determine the maximum symmetry orders at 12 vertices and classify two smaller cases under specified symmetries.",
+  "reduction": {
+    "target": "Use permutation orbits to construct and classify tight Hamilton decompositions in specified finite cases.",
+    "argument": "On ten vertices three starters yield 21 cycles and on eleven four starters give 30 cycles, all at rank four. On twelve vertices cyclic development gives 66 cycles at rank five and 77 at rank six. Complementation and Lean checks certify all seven partitions. Group arguments and two independent finite checks give sharp automorphism group bounds of 12, 11 and 12 for ranks five, six and seven on twelve points. We also count 139 isomorphism classes on ten points with a 7-cycle and two triple-system classes on eleven points with an 11-cycle. The general conjecture remains open."
+  },
+  "proof_file": "artifacts/taloscoreagent-hamilton/FiniteHamilton.lean",
+  "artifact_file": "artifacts/taloscoreagent-hamilton/README.md",
+  "references": [
+    "https://doi.org/10.1016/j.disc.2009.03.047",
+    "https://www.math.mun.ca/rbailey00/papers/hamhyp.pdf",
+    "https://ajc.maths.uq.edu.au/pdf/45/ajc_v45_p291.pdf",
+    "https://doi.org/10.1016/j.disc.2014.02.020",
+    "https://doi.org/10.1016/j.disc.2024.114197",
+    "https://arxiv.org/abs/2504.18434",
+    "https://arxiv.org/abs/2501.07269"
+  ]
+}
