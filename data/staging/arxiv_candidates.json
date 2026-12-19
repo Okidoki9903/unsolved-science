@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-19T09:47:05Z",
+  "window_hours": 48,
+  "categories": [
+    "cs.DS",
+    "cs.LO",
+    "math.CO",
+    "quant-ph",
+    "q-bio.QM",
+    "cond-mat.mtrl-sci"
+  ],
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "max_candidates": 10,
+  "stats": {
+    "fetched": 100,
+    "signal_matched": 41,
+    "extracted": 25,
+    "deduplicated": 0,
+    "staged": 10
+  },
+  "candidates": [
+    {
+      "paper_id": "2612.29225",
+      "title": "Sidon sets in primes",
+      "authors": [
+        "Alexandre Bailleul",
+        "Robin Riblet"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "The lower bound improves by a multiplicative constant the bound previously obtained by the two authors for the largest Sidon subset of a set of $n$ integers, and can be improved further by assuming conjectures on the distribution of primes.",
+      "implicit_invariant": "The claimed bound, conjecture, upper bound, lower bound theorem holds universally over all boundary parameters without hidden non-degeneracy, parity, or small-n exceptions.",
+      "suggested_verifier_plugin": "math_lean",
+      "testable_edge_case_hint": "Exhaustively test small boundary instances (n = 2..12, degenerate/disconnected graphs, extreme ratios) to hunt for edge-case counterexamples or missing hypotheses, then check in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.29225",
+      "primary_category": "math.NT",
+      "published": "2026-12-17T17:36:54Z",
+      "signal_score": 0.76,
+      "matched_signals": [
+        "bound",
+        "conjecture",
+        "upper bound",
+        "lower bound"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.254
+    },
+    {
+      "paper_id": "2612.29409",
+      "title": "The price of reversing unknown quantum noise",
+      "authors": [
+        "Chenxu Li",
+        "Caisheng Cheng"
+      ],
+      "domain": "Physical Sciences",
+      "claim_or_lemma": "The transpose-channel decoder of quantum error correction inherits the exact impossibility and the ordinary-query lower bounds.",
+      "implicit_invariant": "The claimed quantum bound, worst-case, lower bound, exact bound holds across non-commuting error channels, finite-size codes, and boundary stabilizer weights.",
+      "suggested_verifier_plugin": "physics_quantum",
+      "testable_edge_case_hint": "Test small qubit/code instances (n <= 16) under adversarial Pauli/correlated noise or degenerate Hamiltonians using exact statevector/GF(2) simulation.",
+      "arxiv_url": "https://arxiv.org/abs/2612.29409",
+      "primary_category": "quant-ph",
+      "published": "2026-12-17T18:54:51Z",
+      "signal_score": 0.72,
+      "matched_signals": [
+        "bound",
+        "worst-case",
+        "lower bound",
+        "exact"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.3371
+    },
+    {
+      "paper_id": "2612.29404",
+      "title": "The Weisfeiler--Leman dimension of strongly regular graphs",
+      "authors": [
+        "Tomáš Novotný"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "For the upper bound we prove that every primitive strongly regular graph, apart from the triangular graphs, the square lattice graphs and their complements, has a set of $O(\\log n)$ vertices whose individualisation, followed by colour refinement, produces a discrete colouring.",
+      "implicit_invariant": "The claimed bound, algorithm, upper bound, lower bound theorem holds universally over all boundary parameters without hidden non-degeneracy, parity, or small-n exceptions.",
+      "suggested_verifier_plugin": "math_lean",
+      "testable_edge_case_hint": "Exhaustively test small boundary instances (n = 2..12, degenerate/disconnected graphs, extreme ratios) to hunt for edge-case counterexamples or missing hypotheses, then check in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.29404",
+      "primary_category": "math.CO",
+      "published": "2026-12-17T18:54:04Z",
+      "signal_score": 0.68,
+      "matched_signals": [
+        "bound",
+        "algorithm",
+        "upper bound",
+        "lower bound"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.4966
+    },
+    {
+      "paper_id": "2612.28993",
+      "title": "Improving the State-of-the-Art for Directed Steiner Tree is not harder than for Santa Claus or Directed Telephone Multicast",
+      "authors": [
+        "Etienne Bamas",
+        "Bundit Laekhanukit",
+        "Shi Li",
+        "Lars Rohwedder"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "We connect several long-standing open problems in the area of approximation algorithms.",
+      "implicit_invariant": "The stated bound, algorithm, upper bound, approximation guarantee holds across all admissible inputs, tie-breaking rules, and carry-in/boundary states without unstated regularity assumptions.",
+      "suggested_verifier_plugin": "cs_algorithms",
+      "testable_edge_case_hint": "Search small finite instances (n <= 8, non-uniform weights, non-synchronous release / carry-in jobs, or adversarial tie-breaking) with a Python/SMT counterexample script and formalize any violation in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.28993",
+      "primary_category": "cs.DS",
+      "published": "2026-12-17T15:55:23Z",
+      "signal_score": 0.66,
+      "matched_signals": [
+        "bound",
+        "algorithm",
+        "upper bound",
+        "approximation"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.3086
+    },
+    {
+      "paper_id": "2612.29277",
+      "title": "Maximizing Early Work on Identical Parallel Machines via the Configuration LP",
+      "authors": [
+        "Cristian Palma Foster",
+        "Kevin Schewior",
+        "José A. Soto"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "We also prove a $9/10$ upper bound and show that the optimal deterministic and randomized ratios have the same limit as $m$ grows.",
+      "implicit_invariant": "The stated bound, algorithm, tight, upper bound guarantee holds across all admissible inputs, tie-breaking rules, and carry-in/boundary states without unstated regularity assumptions.",
+      "suggested_verifier_plugin": "cs_algorithms",
+      "testable_edge_case_hint": "Search small finite instances (n <= 8, non-uniform weights, non-synchronous release / carry-in jobs, or adversarial tie-breaking) with a Python/SMT counterexample script and formalize any violation in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.29277",
+      "primary_category": "cs.DS",
+      "published": "2026-12-17T18:00:22Z",
+      "signal_score": 0.66,
+      "matched_signals": [
+        "bound",
+        "algorithm",
+        "tight",
+        "upper bound",
+        "optimal"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2236
+    },
+    {
+      "paper_id": "2612.29324",
+      "title": "Complete classification of distance-hereditary graphs and graph states: Local complementation orbits and entanglement classes",
+      "authors": [
+        "Lukas Haller",
+        "Roderich Moessner",
+        "Pieter W. Claeys"
+      ],
+      "domain": "Physical Sciences",
+      "claim_or_lemma": "In graph-theoretical terms, a DH graph is related by local complementations to every graph with the same cut-rank function, proving for DH graphs a conjecture of Bouchet that is false in general.",
+      "implicit_invariant": "The claimed quantum conjecture, algorithm, invariant bound holds across non-commuting error channels, finite-size codes, and boundary stabilizer weights.",
+      "suggested_verifier_plugin": "physics_quantum",
+      "testable_edge_case_hint": "Test small qubit/code instances (n <= 16) under adversarial Pauli/correlated noise or degenerate Hamiltonians using exact statevector/GF(2) simulation.",
+      "arxiv_url": "https://arxiv.org/abs/2612.29324",
+      "primary_category": "quant-ph",
+      "published": "2026-12-17T18:24:59Z",
+      "signal_score": 0.62,
+      "matched_signals": [
+        "conjecture",
+        "algorithm",
+        "invariant"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.4046
+    },
+    {
+      "paper_id": "2612.29222",
+      "title": "Linear Bounds for Unimodular Covers",
+      "authors": [
+        "Timm Oertel",
+        "Nicola Wengiel"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "In view of the known lower bound $d-1$, these bounds are optimal up to a constant factor.",
+      "implicit_invariant": "The claimed bound, upper bound, lower bound, optimal theorem holds universally over all boundary parameters without hidden non-degeneracy, parity, or small-n exceptions.",
+      "suggested_verifier_plugin": "math_lean",
+      "testable_edge_case_hint": "Exhaustively test small boundary instances (n = 2..12, degenerate/disconnected graphs, extreme ratios) to hunt for edge-case counterexamples or missing hypotheses, then check in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.29222",
+      "primary_category": "math.CO",
+      "published": "2026-12-17T17:35:21Z",
+      "signal_score": 0.6,
+      "matched_signals": [
+        "bound",
+        "upper bound",
+        "lower bound",
+        "optimal"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.4082
+    },
+    {
+      "paper_id": "2612.29071",
+      "title": "Prescribing color class sizes under an Ore-type degree condition",
+      "authors": [
+        "Jaehoon Kim",
+        "Zimu Xiang"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "The star $K_{1,2k-1}$ shows that the bound $2k-1$ is sharp.",
+      "implicit_invariant": "The claimed bound, conjecture theorem holds universally over all boundary parameters without hidden non-degeneracy, parity, or small-n exceptions.",
+      "suggested_verifier_plugin": "math_lean",
+      "testable_edge_case_hint": "Exhaustively test small boundary instances (n = 2..12, degenerate/disconnected graphs, extreme ratios) to hunt for edge-case counterexamples or missing hypotheses, then check in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.29071",
+      "primary_category": "math.CO",
+      "published": "2026-12-17T16:26:06Z",
+      "signal_score": 0.52,
+      "matched_signals": [
+        "bound",
+        "conjecture"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.1754
+    },
+    {
+      "paper_id": "2612.29166",
+      "title": "Quantum Thermal States Are Globally Markov at Any Temperature",
+      "authors": [
+        "Hideaki Nishikawa",
+        "Tomotaka Kuwahara"
+      ],
+      "domain": "Physical Sciences",
+      "claim_or_lemma": "The bound holds on arbitrary interaction graphs, hence in all dimensions and for regions $A$ and $C$ of arbitrary size, without any assumption on the spectral gap, mixing, or decay of correlations.",
+      "implicit_invariant": "The claimed quantum bound, conjecture, exact bound holds across non-commuting error channels, finite-size codes, and boundary stabilizer weights.",
+      "suggested_verifier_plugin": "physics_quantum",
+      "testable_edge_case_hint": "Test small qubit/code instances (n <= 16) under adversarial Pauli/correlated noise or degenerate Hamiltonians using exact statevector/GF(2) simulation.",
+      "arxiv_url": "https://arxiv.org/abs/2612.29166",
+      "primary_category": "quant-ph",
+      "published": "2026-12-17T17:11:20Z",
+      "signal_score": 0.52,
+      "matched_signals": [
+        "bound",
+        "conjecture",
+        "exact"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2309
+    },
+    {
+      "paper_id": "2612.29316",
+      "title": "Optimal learning of quantum spin chains at any temperature",
+      "authors": [
+        "Leeseok Kim",
+        "Luis Pedro García-Pintos"
+      ],
+      "domain": "Physical Sciences",
+      "claim_or_lemma": "[\\href{https://www.nature.com/articles/s41567-021-01232-0}{Nature Physics \\textbf{17}, 931-935 (2021)}], we achieve optimal sample complexity by exploiting the spatial locality of thermal correlations to bound the propagation of errors from local expectation values to Hamiltonian parameters independently of the system size.",
+      "implicit_invariant": "The claimed quantum bound, algorithm, optimal bound holds across non-commuting error channels, finite-size codes, and boundary stabilizer weights.",
+      "suggested_verifier_plugin": "physics_quantum",
+      "testable_edge_case_hint": "Test small qubit/code instances (n <= 16) under adversarial Pauli/correlated noise or degenerate Hamiltonians using exact statevector/GF(2) simulation.",
+      "arxiv_url": "https://arxiv.org/abs/2612.29316",
+      "primary_category": "quant-ph",
+      "published": "2026-12-17T18:20:39Z",
+      "signal_score": 0.52,
+      "matched_signals": [
+        "bound",
+        "algorithm",
+        "optimal"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.1564
+    }
+  ]
+}
