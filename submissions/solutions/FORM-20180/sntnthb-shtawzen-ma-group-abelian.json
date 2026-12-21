@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20180",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete machine-checked resolution of Open Problem 2 (Describe MA-group F_G for any abelian group G, Section 3, p. 34) from Oliver V. Shtawzen, On A Novel Group Derived From a Generalization of Integer Exponents and Open Problems, Galoitica (GJMSA) 1(1), 12-35 (2022), DOI 10.54216/gjmsa.010102, strictly disjoint from PR #2382 (which covers Open Problem 1 for cyclic groups only). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,892 lines, 11 audited main theorems, zero custom axioms). Proves: (1) universal orbit-stabilizer decomposition F_G ~ prod_{w in G/Aut(G)} G^{Stab(x_w)} for every abelian group G (maGroup_iso_prodFixed, stabFixed_iso_of_orbitRel); (2) Hom-orthogonal and coprime-exponent direct product theorem F_{A x B} ~ (Orbit(B) -> F_A) x (Orbit(A) -> F_B), reducing finite abelian groups to finite abelian p-groups (maGroup_prod_iso, maGroup_coprime_prod_iso); (3) exact basis-free fixed-point subgroup classification P^{Stab(x)} = <x> + P^{Aut(P)} for every finite abelian p-group P and every x in P via Baer-style inductive extension and rank-1 automorphism perturbation (finite_pgroup_stabFixed_unified); (4) complete classification F_{Z^n} ~ Z^{N_{>0}} for all n >= 1 (maGroup_freeAbelian_iso); (5) exact corrections to Shtawzen p. 33 at Z_2 (|F_{Z_2}| = 4 != 2) and Z_6 (|F_{Z_6}| = 144 != 6).",
+  "proof_file": "artifacts/sntnthb-shtawzen-ma-group-abelian/ShtawzenMAGroupAbelian.lean",
+  "artifact_file": "artifacts/sntnthb-shtawzen-ma-group-abelian/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/gjmsa.010102",
+    "https://github.com/sntntHb/shtawzen-ma-group-abelian-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Shtawzen 2022 MA-group abelian group gjmsa.010102",
+      "Shtawzen novel group integer exponents open problems",
+      "power maps commuting with automorphisms abelian p-group"
+    ],
+    "claim_delta": "Strictly disjoint from PR #2382 (Open Problem 1, cyclic groups only), resolves Open Problem 2 of Shtawzen (2022) for arbitrary abelian groups (orbit-stabilizer theorem, coprime product, all finite abelian p-groups, free abelian Z^n) in 2,892 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Problem 2 of Shtawzen (2022): classifies the MA-group F_G for arbitrary abelian groups via orbit-stabilizer decomposition, coprime primary reduction, exact p-group fixed-point formula P^{Stab(x)} = <x> + P^{Aut(P)}, and F_{Z^n} ~ Z^{N_{>0}}.",
+    "why_it_matters": "Provides a basis-free complete description of Aut(G)-equivariant power maps for all finite abelian groups and all finitely generated free abelian groups, and corrects two printed order claims in Shtawzen (2022) p. 33 (|F_{Z_2}| = 4, |F_{Z_6}| = 144).",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the universal orbit-stabilizer isomorphism, Hom-orthogonal product theorem, Baer-style extension and rank-1 automorphism proof for all finite abelian p-groups, and F_{Z^n} in 2,892 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to mixed infinitely generated abelian groups or non-abelian nilpotent groups, this orbit-stabilizer and rank-1 perturbation framework could classify power-map groups across broader classes of groups.",
+    "limits": "Resolves Open Problem 2 structurally for all abelian groups (Theorem 1) and explicitly for all finite abelian groups and all Z^n; explicit orbit enumeration for arbitrary infinitely generated mixed abelian groups remains open."
+  }
+}
