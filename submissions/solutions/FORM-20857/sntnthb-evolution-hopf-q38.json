@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete machine-checked negative resolution of both subquestions of Question 38 (q:hopf, Hopf algebras and representations: For perfect evolution algebras of arbitrary dimension, is a faithful tight p-algebra isomorphic to the Hopf algebra representing Aut(A)? Is Aut(A) = 1 equivalent to the non-existence of faithful associative commutative representations?) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from all 20 prior FORM-20857 PRs (#2287-#5006) and Zenodo items. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,136 lines, 6 audited main theorems, zero custom axioms). Proves: (1) Part 1 is false in every dimension n >= 3 over every field K (q38_part1_refuted): for A = K^n and p(a,b) = a b*, the tight universal p-algebra K^n has n characters to K whereas Aut_K(K^n) has at least n+1 distinct automorphisms; (2) Part 2 (<=) is false in dim 3 over every field K including char 2 (E3_no_faithful_rep): E_3 is perfect with nontrivial swap automorphism yet every representation into any commutative associative involution algebra satisfies sigma(e_0) = 0; (3) Part 2 (=>) is false over every field K in dim 1 (diagEvo_dim1_aut_trivial) and over Q in dim 2 non-associative perfect A_{2,2} (A22_aut_trivial via infinite descent on 2a^3 = b^3, A22_has_faithful_rep into 6D involution algebra Q[u]/(u^3-2) x Q[v]/(v^3-4)).",
+  "proof_file": "artifacts/sntnthb-evolution-hopf-q38/EvolutionHopfQ38.lean",
+  "artifact_file": "artifacts/sntnthb-evolution-hopf-q38/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/evolution-hopf-q38-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Question 38 Hopf tight p-algebra",
+      "evolution algebra faithful tight p-algebra Hopf Aut",
+      "Cabrera Casado 2407.15769 evolution algebras Hopf"
+    ],
+    "claim_delta": "Strictly disjoint from all 20 prior FORM-20857 PRs (#2287-#5006), negatively resolves both subquestions of Question 38 (Part 1 for all n >= 3 over all fields, Part 2 both directions over all fields and Q) in 3,136 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Negatively resolves both parts of Question 38 (q:hopf) of arXiv:2610.22248: tight p-algebras need not match the representing Hopf algebra for n >= 3 (K^n), and Aut(A) = 1 is not equivalent to lacking faithful commutative associative reps (E_3, K^1, A_{2,2}).",
+    "why_it_matters": "Shows that the dimension-2 equivalence in Cabrera Casado et al. (2025) does not extend to dimension >= 3 or non-algebraically-closed fields, separating tight p-algebras from representing Hopf algebras and decoupling trivial automorphisms from faithful representations.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes tight universal p-algebras, the n >= 3 pigeonhole obstruction on K^n, the characteristic-free E_3 elimination, and exact-rational A_{2,2} descent + 6D representation in 3,136 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to classify which perfect evolution algebras have faithful associative commutative representations, these elimination invariants could delineate the representable locus in dimension >= 3.",
+    "limits": "Settles both yes/no subquestions of Question 38 negatively with characteristic-free counterexamples; a full classification of representable perfect evolution algebras in dimension >= 3 remains open."
+  }
+}
