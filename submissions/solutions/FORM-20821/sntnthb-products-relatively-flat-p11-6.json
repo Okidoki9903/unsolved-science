@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20821",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete machine-checked resolution of Problem 11.6 (Products of Relatively Flat Modules for Non-Finitely Presented Test Modules) from R. J. Pandey and A. K. Pandey, Purity in Module Theory and Its Relatives (SJPMS 13(10), 2026, DOI 10.36347/sjpms.2026.v13i10.002), strictly disjoint from all prior FORM-20821 PRs (#4975, #4984, #4985, #4990, #4992, #4995, #4996, #4999). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 6,041 lines, 8 audited main theorems, zero custom axioms). For any associative unital ring R and arbitrary class S of right R-modules: (1) tor1_prod_iff_syzygy_ML and tor1_prod_iff_uniform_PPStab characterize product closure of F_S = {C : Tor_1^R(X, C) = 0 for all X in S} via F_S-Mittag-Leffler and uniform pp-stabilization of first syzygies; (2) cyclic_tor1_prod_iff and maxFlat_prod_iff specialize to cyclic/simple (max-flat) modules; (3) fp_chase_recovery recovers Chase's theorem and FP_2 for finitely presented S; (4) monoidRing_sharp_separation (F_2[x^(D>=0)]) and boolRing_maxFlat_closed_prod / boolRing_exists_non_fg_maxIdeal (prod F_2) prove both directions of classical finite-presentation criteria fail for simple test modules.",
+  "proof_file": "artifacts/sntnthb-products-relatively-flat-p11-6/ProductsRelativelyFlat.lean",
+  "artifact_file": "artifacts/sntnthb-products-relatively-flat-p11-6/verify_all.py",
+  "references": [
+    "https://doi.org/10.36347/sjpms.2026.v13i10.002",
+    "https://github.com/sntntHb/products-relatively-flat-p11-6-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Pandey 2026 Problem 11.6 relatively flat direct products",
+      "max-flat modules closed under direct products",
+      "Tor_1 direct products Mittag-Leffler non-finitely presented"
+    ],
+    "claim_delta": "Disjoint from all prior FORM-20821 PRs (#4975-#4999), completely characterizes product closure of Tor_1-orthogonal classes for arbitrary (non-f.p.) test modules S via syzygy Mittag-Leffler / uniform pp-stabilization and proves two sharp separations (dyadic monoid Bezout domain and countable Boolean product) in 6,041 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 11.6 of Pandey & Pandey (2026): F_S is closed under arbitrary direct products iff every first syzygy of X in S is F_S-Mittag-Leffler (uniform pp-stabilization), with sharp separations over F_2[x^(D>=0)] and prod F_2.",
+    "why_it_matters": "Extends Chase's theorem beyond finitely presented test modules and shows both that R^I in F_S is strictly too weak (dyadic Bezout domain) and that FP_2 is strictly too strong (Boolean ring) for simple/max-flat test modules.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes arbitrary-ring Tor_1 product closure, syzygy Mittag-Leffler, uniform pp-stabilization, Chase recovery, dyadic Bezout separation, and Boolean-ring Zorn separation in 6,041 lines of Init-only Lean 4.",
+    "if_scaled": "If paired with higher-syzygy Mittag-Leffler conditions, this uniform pp-stabilization framework could generalize to product closure of Tor_n-orthogonal classes for n >= 2.",
+    "limits": "Characterizes product closure of Tor_1^R(X, -) = 0 for arbitrary classes S of right R-modules; product closure for higher Tor_n (n >= 2) or non-unital rings is outside scope."
+  }
+}
