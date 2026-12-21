@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete machine-checked resolution of Question 21 (q:count, Counting asymptotics: Determine the asymptotic number of isomorphism classes of all, not necessarily perfect, n-dimensional evolution F_q-algebras as n -> infinity) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from Conjecture 8 (PR #3542, which treats only perfect/invertible evolution algebras) and all other FORM-20857 PRs and Zenodo items. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 4,693 lines, standard axioms [propext, Classical.choice, Quot.sound] only). Proves for every finite field K of cardinality q >= 2 that the exact number E_n(K) of isomorphism classes of all n-dimensional evolution K-algebras satisfies E_n(K) ~ q^{n^2} / (n! (q-1)^n) as n -> infinity (EvoAsymptotics.question21_asymptotic, in exact rational epsilon-N form). Key ingredients: (1) minimum-weight kernel uniqueness criterion (uniqueness_of_natural_basis): if |ker(M)| <= q^r and every nonzero w in ker(M) has Hamming weight >= r + 2, then the natural basis is unique up to permutation and scaling (proved via a pure cardinality surjection K x ker(M) ->> K^S); (2) bad-matrix double-counting bounds (orthoCount_eq, badRankMats_bound, badWeightMats_bound) showing almost all matrices in M_n(K), including almost all singular ones, satisfy the uniqueness criterion; (3) Burnside upper bound (burnside_upper_bound) via a fixed-point-free functional graph inequality and cycle-cover representatives.",
+  "proof_file": "artifacts/sntnthb-evolution-counting-asymptotics-q21/EvolutionAsymptotics.lean",
+  "artifact_file": "artifacts/sntnthb-evolution-counting-asymptotics-q21/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/evolution-counting-asymptotics-q21-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Question 21 counting asymptotics",
+      "asymptotic isomorphism classes all evolution algebras F_q",
+      "evolution algebras counting non-perfect finite field"
+    ],
+    "claim_delta": "Strictly disjoint from Conjecture 8 (PR #3542, perfect algebras only) and all other FORM-20857 PRs, resolves Question 21 (q:count) for ALL (not necessarily perfect) n-dimensional evolution F_q-algebras via E_n(K) ~ q^{n^2}/(n!(q-1)^n) in 4,693 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Question 21 (q:count) of arXiv:2610.22248: proves E_n(K) ~ q^{n^2}/(n!(q-1)^n) as n -> infinity for all (not necessarily perfect) n-dimensional evolution algebras over every finite field K of size q >= 2.",
+    "why_it_matters": "Overcomes the failure of natural-basis uniqueness for singular structure matrices by proving a minimum-weight kernel criterion that holds for almost all matrices in M_n(K), showing that almost all evolution F_q-algebras have unique natural bases and trivial automorphism groups.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the minimum-weight kernel uniqueness criterion, row-orthogonality and double-counting bad-matrix bounds, fixed-point-free Burnside upper bound, and exact rational epsilon-N asymptotics in 4,693 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to higher-order error terms or other non-associative finite-field algebra varieties, this minimum-weight kernel rigidity and Burnside-tail method could establish sharp asymptotic counts beyond the invertible-matrix regime.",
+    "limits": "Settles Question 21 completely for all finite fields K of cardinality q >= 2 as n -> infinity; exact PORC/polynomial formulas for fixed small n across all (non-perfect) evolution algebras remain separate refinements."
+  }
+}
