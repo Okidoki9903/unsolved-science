@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete machine-checked negative resolution of the explicit Noetherianity subquestion of Question 6 (q:groth, The Grothendieck ring: decide whether K_0(Evo^nd_K) is Noetherian) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from all 16 prior FORM-20857 PRs (#2287-#5000) and Zenodo items. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 4,869 lines, 3 audited main theorems, zero custom axioms). Over every field K of arbitrary characteristic (finite or infinite): (1) direct_summand_partition and Krull-Schmidt multiplicity invariance; (2) obstruction family P_d (d >= 3) with four-case digraph tensor obstruction (tensorProd_no_algP, tensorProd_no_dim_one_left); (3) augmentation homomorphism eps : K_0(K) -> Z and additive point derivations phi_d with phi_d([P_m]) = delta_{d,m} and phi_eventually_zero, proving strictly ascending ideal chain (grothendieck_ring_not_acc), non-finitely-generated ker(eps) (kerEps_not_finitely_generated), and non-Noetherianity (grothendieck_ring_not_noetherian).",
+  "proof_file": "artifacts/sntnthb-grothendieck-not-noetherian-q6/GrothendieckRingNotNoetherian.lean",
+  "artifact_file": "artifacts/sntnthb-grothendieck-not-noetherian-q6/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/grothendieck-ring-not-noetherian-q6-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Question 6 Grothendieck Noetherian",
+      "Grothendieck ring evolution algebras Noetherian",
+      "Alshatnawi Costoya Viruel 2607.15154 Grothendieck ring"
+    ],
+    "claim_delta": "Strictly disjoint from all 16 prior FORM-20857 PRs (#2287-#5000), negatively resolves the Noetherianity subquestion of Question 6 over every field K via Krull-Schmidt multiplicity point derivations on the P_d family in 4,869 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Negatively resolves the Noetherianity subquestion of Question 6 (q:groth) of arXiv:2610.22248 over every field K: K_0(Evo^nd_K) is not Noetherian, with an explicit strictly ascending chain I_k = ([P_3],...,[P_{k+2}]) and non-finitely-generated ker(eps).",
+    "why_it_matters": "Proves that the Grothendieck ring of finite-dimensional non-degenerate evolution algebras fails ACC over every field (characteristic-free) via an infinite family of point derivations arising from tensor-indecomposability of P_d.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes direct_summand_partition, Krull-Schmidt multiplicities, the P_d tensor obstruction, point derivations phi_d, and all three non-Noetherianity theorems in 4,869 lines of Init-only Lean 4.",
+    "if_scaled": "If combined with broader tensor-indecomposable families, this point-derivation method could yield lower bounds on Krull dimension and further structural invariants of K_0(Evo^nd_K).",
+    "limits": "Settles the Noetherianity subquestion of Question 6 over every field K; full generators/relations, Krull dimension, nilradical, and zero-divisor classification remain open."
+  }
+}
