@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21076",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete machine-checked disproof of Conjecture 2 (Let G be a monic group then G is meta abelian if and only if G_m and G_n are meta abelian, pp. 50-51) from Oliver V. Shtawzen, On Some Applications and Open Problems about (m-Groups), Galoitica (GJMSA) 1(1), 48-51 (2022), DOI 10.54216/gjmsa.010105, strictly disjoint from PR #2332 (which covers Conjecture 1 only). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 804 lines, zero external imports, axioms strictly [propext, Quot.sound] — not even Classical.choice). Constructs the explicit finite group G = Heis(F_7) semidirect (C_2 x C_3) of order 2058 with m = 2, n = 3 (gcd(2,3) = 1, 2 | 2058, 3 | 2058): proves G is monic via explicit closed-form square-root and cube-root maps showing G_2 = Heis(F_7) semidirect C_3 (order 1029) and G_3 = Heis(F_7) semidirect C_2 (order 686) are exact power subgroups; proves both G_2 and G_3 are metabelian (their commutator subgroups lie inside normal abelian subgroups A_2 ~ C_7^2 and A_3 ~ C_7^2); and proves G is not metabelian via the explicit nested commutator witness [[x, y], [u, v]] = (0, 0, 1, 0, 0) != 1 (ShtawzenConjecture2.shtawzen_conjecture2_false).",
+  "proof_file": "artifacts/sntnthb-shtawzen-monic-metabelian-c2/ShtawzenConjecture2Disproof.lean",
+  "artifact_file": "artifacts/sntnthb-shtawzen-monic-metabelian-c2/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/gjmsa.010105",
+    "https://github.com/sntntHb/shtawzen-monic-metabelian-c2-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Shtawzen 2022 Conjecture 2 monic group metabelian",
+      "gjmsa.010105 m-groups monic meta abelian",
+      "power subgroups G_m G_n metabelian finite group"
+    ],
+    "claim_delta": "Strictly disjoint from PR #2332 (Conjecture 1 only), disproves Conjecture 2 of Shtawzen (2022) via the explicit order-2058 monic group Heis(F_7) semidirect (C_2 x C_3) (m=2, n=3) in 804 lines of Init-only Lean 4 with axioms [propext, Quot.sound] only."
+  },
+  "impact": {
+    "what": "Disproves Conjecture 2 of Shtawzen (2022, DOI 10.54216/gjmsa.010105): G = Heis(F_7) semidirect (C_2 x C_3) (order 2058, m=2, n=3) is a finite monic group whose exact power subgroups G_2 and G_3 are both metabelian while G itself is not metabelian.",
+    "why_it_matters": "Shows that Shtawzen (2022) nilpotent-case metabelianity descent does not extend to general finite monic groups, providing an explicit smallest-prime counterexample and an infinite family Heis(F_r) semidirect (C_p x C_q).",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the full order-2058 group structure, explicit closed-form sqrt/cbrt monicity proofs, metabelianity of G_2 and G_3, and non-metabelianity of G in 804 lines of Init-only Lean 4 without Classical.choice.",
+    "if_scaled": "If extended to characterize derived-length bounds of monic groups from derived lengths of G_m and G_n, this Heisenberg semidirect-product construction could yield sharp bounds across solvable classes.",
+    "limits": "Refutes Conjecture 2 of Shtawzen (2022) completely; other conjectures in Shtawzen (2022) such as Conjecture 1 (covered separately by PR #2332) are not addressed here."
+  }
+}
