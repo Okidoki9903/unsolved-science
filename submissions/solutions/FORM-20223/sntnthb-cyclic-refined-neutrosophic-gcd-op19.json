@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete machine-checked resolution of Open Problem 19 (Find an algorithm to compute GCD in the n-cyclic refined neutrosophic ring of integers?, p. 39) from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory, JNFS 3(2), 37-42 (2022), DOI 10.54216/jnfs.030204, strictly disjoint from PR #3749 (which covers Open Problems 1-8, 11, 13, 15, and 16 only). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,402 lines, 9 audited main theorems, purely constructive axioms [propext, Quot.sound] only — not even Classical.choice). Proves the sharp dichotomy for all n >= 1 (open_problem_19_gcd_dichotomy, open_problem_19_bezout_dichotomy, open_problem_19_no_total_gcd_algorithm): (1) for n = 1, Z_1(I) is a Bezout ring and a GCD ring with explicit computable GCD algorithm gcdZ1 and Bezout witnesses bezoutZ1; (2) for every n >= 2, Z_n(I) is NOT a GCD ring (nor a Bezout ring), witnessed by the explicit pair of regular (non-zero-divisor) elements X_n = n^3 and Y_n = n^3 - n(n-1) sum_{k=1}^n I_k having common divisors C_1 = n and C_2 = n^2 - (n-1) sum I_k yet no GCD in Z_n(I), ruling out any total GCD algorithm even on regular elements.",
+  "proof_file": "artifacts/sntnthb-cyclic-refined-neutrosophic-gcd-op19/CyclicRefinedNeutrosophicGCD.lean",
+  "artifact_file": "artifacts/sntnthb-cyclic-refined-neutrosophic-gcd-op19/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/cyclic-refined-neutrosophic-gcd-op19-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Basheer Ahmad Ali 2022 Open Problem 19 GCD neutrosophic",
+      "n-cyclic refined neutrosophic ring integers GCD algorithm",
+      "jnfs.030204 GCD Bezout ring Z_n(I)"
+    ],
+    "claim_delta": "Strictly disjoint from PR #3749 (Open Problems 1-8, 11, 13, 15, 16), resolves Open Problem 19 completely via the sharp n = 1 vs n >= 2 GCD/Bezout dichotomy and explicit regular-element counterexample family in 1,402 lines of constructive Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Problem 19 of Basheer, Ahmad, and Ali (2022, DOI 10.54216/jnfs.030204): Z_n(I) is a GCD/Bezout ring iff n = 1 (explicit algorithm gcdZ1), whereas for every n >= 2 explicit regular pairs (X_n, Y_n) have no GCD, ruling out any total GCD algorithm.",
+    "why_it_matters": "Shows that unlike the non-cyclic refined ring Z(I_1, I_2) ~ Z^3 (Ibrahim & Abobala 2021), the integral group ring factor Z[C_n] inside Z_n(I) breaks the GCD property for every n >= 2 even on non-zero-divisors.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes Z_n(I) for all n >= 1, Example (c), the n = 1 GCD/Bezout algorithm, the uniform n >= 2 regular counterexample via Z[C_n] projection, and both dichotomies in 1,402 lines of constructive Init-only Lean 4.",
+    "if_scaled": "If extended to characterize which pairs in Z_n(I) for n >= 2 have a GCD (e.g. via invertible-ideal criteria in Z[C_n]), this projection method could yield partial decision procedures for GCD existence.",
+    "limits": "Settles Open Problem 19 completely for all n >= 1 under the standard ring-theoretic GCD definition of Ibrahim & Abobala (2021); partial GCD existence criteria for individual pairs when n >= 2 remain separate."
+  }
+}
