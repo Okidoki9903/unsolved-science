@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20821",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete machine-checked resolution of the standalone C2/D2 reduction question in Problem 11.7 (Direct-Injectivity Relative to a Proper Class: when do P-direct-injective and P-direct-projective modules reduce to classical C2 and D2?) from R. J. Pandey and A. K. Pandey, Purity in Module Theory and Its Relatives (SJPMS 13(10), 2026, DOI 10.36347/sjpms.2026.v13i10.002), strictly disjoint from all prior FORM-20821 PRs (#4975, #4984, #4985, #4990, #4992, #4995, #4996). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 5,129 lines, 10 audited main theorems, zero custom axioms). Over any associative unital ring R and Buchsbaum-Sklyarenko proper class P: (1) c2_reduction_iff_all (with enough P-injectives) and d2_reduction_iff_all (with enough P-projectives) prove reduction iff P = All; (2) both_reduction_iff_all proves simultaneous C2/D2 reduction iff P = All whenever P has either enough P-injectives or enough P-projectives; (3) P_Q_ne_all, P_Q_d2_fails, and P_Q_c2_holds prove a sharp asymmetry over R = Z_(2) where P_Q != All yet every P_Q-direct-injective module is C2.",
+  "proof_file": "artifacts/sntnthb-relative-direct-injective-p11-7/RelativeDirectInjective.lean",
+  "artifact_file": "artifacts/sntnthb-relative-direct-injective-p11-7/verify_all.py",
+  "references": [
+    "https://doi.org/10.36347/sjpms.2026.v13i10.002",
+    "https://github.com/sntntHb/relative-direct-injective-p11-7-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Pandey 2026 Problem 11.7 direct-injective proper class",
+      "P-direct-injective C2 D2 proper class reduction",
+      "pure-direct-injective pure-direct-projective C2 D2"
+    ],
+    "claim_delta": "Disjoint from all prior FORM-20821 PRs (#4975-#4996), resolves the C2/D2 reduction question of Problem 11.7 for general proper classes over arbitrary unital rings and constructs the sharp Z_(2) asymmetry counterexample P_Q in 5,129 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves the C2/D2 reduction question of Problem 11.7 (Pandey & Pandey 2026): under enough relative injectives or projectives, P-direct-injective and P-direct-projective reduce to C2 and D2 iff P = All, while individual C2 reduction has a sharp counterexample P_Q over Z_(2).",
+    "why_it_matters": "Unifies earlier case-by-case studies of pure-C2, pure-D2, and copure-C2 into a general proper-class theorem over arbitrary unital rings and isolates the exact homological boundary where enough relative injectives cannot be omitted.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes proper classes, relative injectives/projectives, C2/D2 reduction equivalences, Baer's criterion over Z_(2), and the P_Q asymmetry counterexample in 5,129 lines of Init-only Lean 4.",
+    "if_scaled": "If combined with structure theorems for P-pure-semisimple rings, this proper-class C2/D2 framework could help characterize pairs (R, P) where every P-direct-injective module is P-injective.",
+    "limits": "Completely settles the second question of Problem 11.7 (C2/D2 reduction); the first question (when every P-direct-injective module is P-injective) remains open."
+  }
+}
