@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete machine-checked resolution of Question 17 (q:radicals: Which algebraic properties of a non-perfect evolution algebra -- semiprimeness, primeness, regularity, existence of non-trivial radicals -- can be read off from a single natural basis, which from the family of all graphs, and which from neither?) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from all 22 prior FORM-20857 PRs (#2287-#5012) and Zenodo items. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,713 lines, master theorem EvoQ17.question17_complete_resolution, standard axioms [propext, Classical.choice, Quot.sound] only). Proves: (1) Single-natural-basis detectable (all dimensions n, arbitrary field K): zero annihilator (no sinks), non-trivial absorption radical (at least one sink), von Neumann regularity (isolated loops only, hence no non-perfect evolution algebra is von Neumann regular), and unitality (isolated loops only); (2) Detectable from neither a single natural basis nor the family of all graphs G(A) (all fields K with char(K) != 2): explicit 4D triple (A_1, A_2, A_3) sharing G(A_1) = G(A_2) = G(A_3) = {[K_4^o]}, separating perfection, semiprimeness, primeness, Baer/prime radical, solvability, and nilpotent/square-zero ideals; (3) Reductive radical M(A) strictly among non-perfect algebras (char(K) != 2, 3): explicit 5D non-perfect pair (B_1, B_2) sharing the exact same 5-element graph family while M(B_1) = 0 and M(B_2) != 0.",
+  "proof_file": "artifacts/sntnthb-evolution-radicals-detectability-q17/Question17RadicalsDetectability.lean",
+  "artifact_file": "artifacts/sntnthb-evolution-radicals-detectability-q17/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/evolution-radicals-detectability-q17-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Question 17 radicals detectability",
+      "evolution algebra radicals family of all graphs semiprime",
+      "reductive radical non-perfect evolution algebra graph"
+    ],
+    "claim_delta": "Strictly disjoint from all 22 prior FORM-20857 PRs and Zenodo items, settles Question 17 (q:radicals) by separating single-basis detectable properties from properties undetectable even from the full graph family G(A) via explicit 4D (A1,A2,A3) and 5D (B1,B2) families in 3,713 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Question 17 (q:radicals) of arXiv:2610.22248: classifies single-basis detectable properties (annihilator, absorption radical, von Neumann regularity, unitality) and proves perfection, semiprimeness, primeness, and major radicals are undetectable even from G(A).",
+    "why_it_matters": "Closes the gap left by 2D single-graph counterexamples (where G(A) still distinguishes semiprimeness) by proving that in dimension 4 and 5 even the full isomorphism family of all associated graphs G(A) cannot detect semiprimeness, primeness, perfection, or radicals.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes all single-basis equivalences for arbitrary n and K, full 4D natural-basis classification for (A1,A2,A3), and 5D non-perfect reductive-radical separation (B1,B2) in 3,713 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to characteristic 2 and 3 or infinite-dimensional evolution algebras, this bilinear-orthogonality and natural-basis rigidity method could classify combinatorial detectability across broader non-associative algebra classes.",
+    "limits": "Settles Question 17 for all fields K with char(K) != 2 (4D triple) and char(K) != 2, 3 (5D reductive-radical pair), and all fields K for single-basis properties; char 2, 3 counterexample variants remain separate small-characteristic checks."
+  }
+}
