@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete purely constructive machine-checked resolution of Open Problems 25 (Define inner products on an n-cyclic refined neutrosophic vector space), 28 (Does Cauchy-Schwarz inequality still hold true in n-cyclic refined neutrosophic vector spaces?), and 29 (Does Parseval's identity still hold true in n-cyclic refined neutrosophic vector spaces?) from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory, JNFS 3(2), 37-42 (2022), DOI 10.54216/jnfs.030204, strictly disjoint from PR #3749 (Open Problems 1-8, 11, 13, 15, 16) and Open Problems 10, 12, 17, 18, 19, 34, 35, and 39. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,059 lines, purely constructive axioms [propext, Quot.sound] only \u2014 not even Classical.choice) for any linearly ordered integral domain F, all n >= 1, and all dimensions d. Proves: (1) Open Problem 25 (open_problem_25_resolution): canonical cyclic-reversal involution * (I_j* = I_{n-j}, I_n* = I_n), faithful positive trace tr(z z*) = a_0^2 + (a_0+a_n)^2 + sum a_j^2, pointed Hermitian-square cone P_n(F), strictly positive-definite *-Hermitian inner product <X, Y>_* = sum X_i Y_i^* on F_n(I)^d, coincidence with naive bilinear pairing for n in {1, 2}, and sharp positivity failure of naive bilinear pairing for every n >= 3 via X = (I_1 - I_{n-1}, 0, ..., 0) (tr = -2 < 0); (2) Open Problem 28 (open_problem_28_resolution): exact Lagrange identity in F_n(I), universal *-Hermitian Cauchy-Schwarz inequality with exact 2x2-minor equality characterization, and sharp dichotomy for naive bilinear pairing (holds iff n in {1, 2}, fails for all n >= 3, d >= 2); (3) Open Problem 29 (open_problem_29_resolution): Bessel's identity and inequality, Fourier coefficient recovery, Plancherel's identity, and Parseval's identity for every F_n(I)-orthonormal basis for all n >= 1.",
+  "proof_file": "artifacts/sntnthb-neutrosophic-inner-product-op25-28-29/NeutrosophicInnerProduct.lean",
+  "artifact_file": "artifacts/sntnthb-neutrosophic-inner-product-op25-28-29/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-inner-product-op25-28-29-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Basheer Ahmad Ali 2022 Open Problem 25 28 29",
+      "Cauchy-Schwarz Parseval n-cyclic refined neutrosophic",
+      "jnfs.030204 inner product vector space"
+    ],
+    "claim_delta": "Strictly disjoint from PR #3749 and Open Problems 10, 12, 17, 18, 19, 34, 35, and 39, resolves Open Problems 25, 28, and 29 for all n >= 1 via *-Hermitian inner products, Lagrange identity, sharp n in {1,2} vs n >= 3 bilinear failure, and Bessel/Plancherel/Parseval in 2,059 lines of constructive Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Problems 25, 28, and 29 of Basheer, Ahmad, and Ali (2022, DOI 10.54216/jnfs.030204): defines positive-definite *-Hermitian inner products on F_n(I)^d, proves Cauchy-Schwarz and Parseval for all n >= 1, and proves naive bilinear pairing fails for all n >= 3.",
+    "why_it_matters": "Establishes the exact *-involutive algebraic structure required for Hilbert-style geometry over n-cyclic refined neutrosophic rings, proving why the naive bilinear pairing breaks positivity and Cauchy-Schwarz at n = 3 while the *-Hermitian pairing satisfies Lagrange, Bessel, and Parseval for all n >= 1.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes cyclic-reversal involution *, positive trace, Hermitian cone order, Lagrange identity, *-Hermitian Cauchy-Schwarz, n >= 3 counterexamples, and Bessel/Plancherel/Parseval in 2,059 lines of constructive Init-only Lean 4.",
+    "if_scaled": "If extended to topological completeness over R_n(I) or C_n(I) (Open Problem 27), this *-Hermitian inner-product and cone-order framework could yield full Hilbert C*-module theory for n-cyclic refined neutrosophic spaces.",
+    "limits": "Settles Open Problems 25, 28, and 29 completely in finite dimension d over any linearly ordered integral domain F for all n >= 1; infinite-dimensional norm completeness (Open Problem 27) remains a separate analytic extension."
+  }
+}
