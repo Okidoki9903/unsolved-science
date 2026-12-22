@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked resolution of Open Problem 12 (Find an algorithm to solve congruences/linear congruences in the n-cyclic refined neutrosophic ring of integers) and Open Problem 35 (Find an algorithm for division in the n-cyclic refined neutrosophic ring of integers) from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory, JNFS 3(2), 37-42 (2022), DOI 10.54216/jnfs.030204, strictly disjoint from PR #3749 (Open Problems 1-8, 11, 13, 15, 16) and Open Problems 10, 17, 19, and 39. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,833 lines, 16 audited headline theorems, standard axioms [propext, Classical.choice, Quot.sound] only). Via the canonical ring isomorphism Z_n(I) ~= Z x Z[C_n], circulant matrix representation, and a terminating unimodular integral matrix diagonalization algorithm diagDecomp (U A V = D with explicit unimodular inverses), proves for every n >= 1: (1) Open Problem 35: exact divisibility decision and complete quotient parameterization divideZNI for all a, b in Z_n(I) including zero-divisors (divideZNI_sound, divideZNI_complete, divideZNI_iff, divideZNI_all_quotients), decidable non-zero-divisor characterization (nonZeroDivisor_iff), and canonical Euclidean-style division with remainder divRemZNI with existence, bounds, exact-divisibility equivalence, and uniqueness for all non-zero-divisors a (divRemZNI_eq, divRemZNI_bounds, divRemZNI_rem_zero_iff, divRemZNI_unique); (2) Open Problem 12: exact decision and full solution-set algorithm solveLinCongZNI for any linear congruence a*x == b (mod m) including zero-divisors (solveLinCongZNI_sound, solveLinCongZNI_complete, solveLinCongZNI_iff, solveLinCongZNI_all_solutions), generalized to arbitrary finite simultaneous systems of linear congruences (solveSystemLinCongZNI_sound, solveSystemLinCongZNI_complete, solveSystemLinCongZNI_iff).",
+  "proof_file": "artifacts/sntnthb-neutrosophic-congruence-division-op12-op35/Form20223CongruenceDivision.lean",
+  "artifact_file": "artifacts/sntnthb-neutrosophic-congruence-division-op12-op35/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-congruence-division-op12-op35-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Basheer Ahmad Ali 2022 Open Problem 12 congruences",
+      "Basheer Ahmad Ali 2022 Open Problem 35 division",
+      "n-cyclic refined neutrosophic division linear congruence"
+    ],
+    "claim_delta": "Strictly disjoint from PR #3749 and Open Problems 10, 17, 19, and 39, resolves Open Problems 12 and 35 via unimodular integral diagonalization of circulant matrices, giving verified exact division, canonical divRem on non-zero-divisors, and single/simultaneous linear congruence solvers in 2,833 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Problems 12 and 35 of Basheer, Ahmad, and Ali (2022, DOI 10.54216/jnfs.030204): provides verified algorithms for exact division, canonical divRem on non-zero-divisors, and single or simultaneous linear congruences in Z_n(I) for all n >= 1.",
+    "why_it_matters": "Handles arbitrary zero-divisors in Z_n(I) without losing exactness by diagonalizing integer circulant multiplication matrices via explicit unimodular transformations U A V = D, unifying division, Euclidean remainders, and simultaneous congruences.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes Z_n(I) ~= Z x Z[C_n], unimodular matrix diagonalization, exact divisibility, canonical divRem on non-zero-divisors, and single/simultaneous congruence solvers across 16 theorems in 2,833 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to higher-degree polynomial congruences or general finite-abelian group rings Z[G], this unimodular circulant-diagonalization method could yield verified arithmetic algorithms for broader non-domain rings.",
+    "limits": "Settles Open Problems 12 and 35 completely for all n >= 1 in Z_n(I) (linear congruences, simultaneous linear systems, exact division, and non-zero-divisor divRem); nonlinear polynomial congruences in Z_n(I) remain separate open problems."
+  }
+}
