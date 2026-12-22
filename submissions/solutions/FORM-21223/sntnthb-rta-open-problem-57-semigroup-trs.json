@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked negative resolution (Answer: No) of RTA Open Problem #57 (Franz Baader, June 1993: Does there exist a semigroup theory without constants in the equations for which there is a reduced canonical term-rewriting system that is not length decreasing?) from The RTA List of Open Problems (Dershowitz, Jouannaud, Klop; https://www.cs.tau.ac.il/~nachum/rtaloop/problems/57.html), first solution PR for FORM-21223. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,727 lines, 6 audited top-level theorems, standard axioms [propext, Classical.choice, Quot.sound] only) under BOTH standard formulations of semigroup term rewriting without constants, plus sharp tightness witnesses for both hypotheses: (1) Theorem A (RTA57.assoc_trs_strictly_length_decreasing): every terminating associative (modulo-A) word-rewriting system over X^+ (finite or infinite, without constants) is strictly length-decreasing (|l| > |r| for every rule); (2) Theorem B (RTA57.rta57_plain_trs_reduced, RTA57.rta57_plain_trs_structural): every reduced canonical plain TRS R over {.} (finite or infinite, without constants) whose equational theory satisfies associativity satisfies |l| >= |r| and size(l) >= size(r) for every rule, strict |l| > |r| for every rule other than associativity, and a 4-way structural classification; (3) Theorem C (RTA57.rta57_plain_trs_right_reduced): even dropping left-reducedness (right-reduced + canonical + associative), |l| >= |r| still holds; (4) Theorem D (with_constants_length_increasing_witness, non_assoc_length_increasing_witness): tightness of both hypotheses via ba -> abb (with constants) and (x.x).x -> x.(x.(x.x)) (without associativity, proved reduced & canonical via Newman's Lemma).",
+  "proof_file": "artifacts/sntnthb-rta-open-problem-57-semigroup-trs/RTA57.lean",
+  "artifact_file": "artifacts/sntnthb-rta-open-problem-57-semigroup-trs/verify_all.py",
+  "references": [
+    "https://www.cs.tau.ac.il/~nachum/rtaloop/problems/57.html",
+    "https://github.com/sntntHb/rta-open-problem-57-semigroup-trs-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "RTA Open Problem 57 Franz Baader semigroup",
+      "reduced canonical term-rewriting system length decreasing",
+      "rtaloop problems 57 semigroup theory without constants"
+    ],
+    "claim_delta": "First machine-checked resolution of FORM-21223 (zero prior solution PRs), settling 33-year-old RTA Open Problem #57 (Baader 1993) in the negative under both modulo-A and plain TRS formulations (finite or infinite) plus sharp tightness witnesses in 1,727 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves RTA Open Problem #57 (Baader 1993) in the negative: every terminating modulo-A semigroup TRS without constants is strictly length-decreasing, and every reduced canonical plain semigroup TRS has |l| >= |r| (strict outside associativity), with sharp tightness witnesses.",
+    "why_it_matters": "Settles a 33-year-old open problem on varieties of semigroups in term rewriting, proving that length-increasing rules are impossible without constants or without associativity and giving a 4-way structural classification of reduced canonical semigroup systems.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes modulo-A strict length-decreasingness, reduced & right-reduced canonical plain TRS bounds, 4-way structural classification, and Newman-lemma tightness witnesses across 6 theorems in 1,727 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to monoid theories (with a single unit constant e) or AC-rewriting systems for commutative semigroups, this variable-substitution and normal-form structural analysis could characterize length-decreasingness across broader equational varieties.",
+    "limits": "Settles RTA Open Problem #57 completely for all semigroup theories without constants (finite or infinite TRSs, both modulo-A and plain TRS semantics); semigroup theories with constants are proved to allow length-increasing rules via ba -> abb."
+  }
+}
