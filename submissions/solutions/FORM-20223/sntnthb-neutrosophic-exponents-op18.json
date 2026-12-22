@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked resolution of Open Problem 18 (Find an algorithm to compute exponents in an n-cyclic refined neutrosophic field, especially the complex field case) from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory, JNFS 3(2), 37-42 (2022), DOI 10.54216/jnfs.030204, strictly disjoint from PR #3749 (Open Problems 1-8, 11, 13, 15, 16) and Open Problems 10, 12, 17, 19, 34, 35, and 39. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,015 lines, standard axioms [propext, Classical.choice, Quot.sound] only). Proves: (1) universal canonical splitting F_n(I) ~= F x F[C_n] (CyclicNeutro.toSplit_mul) and O(n^2 log m) binary exponentiation powBinary for arbitrary fields F and all n >= 1 (powBinary_eq_rNpow); (2) spectral DFT diagonalization F_n(I) ~= F x F^n over any field with char(F) not dividing n and primitive n-th root of unity zeta (covering C_n(I) for all n >= 1), complete orthogonal idempotent basis {e_0, f_0, ..., f_{n-1}}, closed-form natural and integer exponentiation (powSpectral_eq_rNpow, zpowSpectral_add/mul_base/mul_exp), and exact unit criterion (isUnit_iff_isSpectralUnit); (3) complex spectral exponential expNeutro, logarithm logNeutro, general neutrosophic exponentiation X^Y = exp(Y log X) agreeing with zpowSpectral on Z (neutroPow_rIntCast), and exact k-th root criterion (hasKthRoot_iff, exists_kthRoot_of_algClosed); (4) sharp characteristic obstruction (char_dvd_n_obstruction): when char(F) = p | n, u = I_{n/p} - I_n != 0 satisfies u^p = 0 so no injective ring homomorphism F_n(I) -> F^{n+1} exists; (5) concrete complex subfield instance Q(i) subset C with zeta_4 = i.",
+  "proof_file": "artifacts/sntnthb-neutrosophic-exponents-op18/OpenProblem18.lean",
+  "artifact_file": "artifacts/sntnthb-neutrosophic-exponents-op18/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-exponents-op18-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Basheer Ahmad Ali 2022 Open Problem 18 exponents",
+      "exponents n-cyclic refined neutrosophic field complex",
+      "jnfs.030204 exponentiation complex field algorithm"
+    ],
+    "claim_delta": "Strictly disjoint from PR #3749 and Open Problems 10, 12, 17, 19, 34, 35, and 39, resolves Open Problem 18 via universal binary exponentiation, spectral DFT idempotent diagonalization for C_n(I), exp/log/X^Y, k-th roots, and sharp char(F) | n nilpotent obstruction in 3,015 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Problem 18 of Basheer, Ahmad, and Ali (2022, DOI 10.54216/jnfs.030204): gives O(n^2 log m) binary exponentiation for all F_n(I), spectral DFT closed-form X^m, X^z, exp(X), X^Y, and k-th roots for C_n(I), and the sharp char(F) | n obstruction.",
+    "why_it_matters": "Diagonalizes C_n(I) ~= C^{n+1} via an explicit orthogonal idempotent basis, reducing arbitrary integer, rational, and complex neutrosophic powers X^Y to componentwise scalar operations while proving exactly why diagonalization fails when char(F) | n.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes F_n(I) ~= F x F[C_n], binary exponentiation, DFT diagonalization, orthogonal idempotents, zpow/exp/log/X^Y, k-th roots, char p | n obstruction, and Q(i)_4(I) in 3,015 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to matrix exponentials over C_n(I) or general finite-abelian group algebras F[G], this spectral idempotent framework could yield closed-form functional calculus across broader split commutative algebras.",
+    "limits": "Settles Open Problem 18 completely for all fields F and all n >= 1 (binary exponentiation universally, spectral closed forms in the split/complex regime, and sharp char(F) | n obstruction); analytic branch-cut topology of multi-valued complex logs remains standard complex analysis."
+  }
+}
