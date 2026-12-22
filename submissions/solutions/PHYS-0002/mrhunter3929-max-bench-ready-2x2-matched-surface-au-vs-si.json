@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0002",
+  "contribution_type": "wet_lab_prediction",
+  "github_handle": "mrhunter3929-max",
+  "models_or_engines": [
+    "Antigravity"
+  ],
+  "summary": "Bench-ready 2x2 matched-surface (Au vs Si, R1 vs 2R1) cryogenic optomechanical discriminator between unitary QM/Everett (Delta_S_FF=0) and mass-proportional CSL (rho^2 R^2 scaling, 5-sigma reach down to lambda=2.22e-12 s^-1 at r_C=100 nm), plus an exact Parseval R^3-cancellation no-go bound showing uniform-sphere continuum Diósi-Penrose is ~1e-10 to 6.6e-8 below thermal noise without Q >= 1.5e15.",
+  "date": "2026-12-22",
+  "prediction_card": {
+    "prediction": "In a 2x2 array of matched-surface cryogenic micro-spheres (Au rho=19300 kg/m^3 vs Si rho=2329 kg/m^3, both coated with identical 50 nm Au, radii R1 and R2=2*R1), unitary QM / decoherence / Everettian branching predict zero excess non-thermal force-noise PSD (Delta_S_FF = 0 across all four resonators). Mass-proportional CSL at r_C = 100 nm predicts a strictly positive excess PSD scaling as rho^2 * R^2: S_FF(Au)/S_FF(Si) = 68.67 (density exponent 2.000) and S_FF(2R)/S_FF(R) = 4.0006 (radius exponent 2.0002). At T=10 mK, f0=30 Hz, Q=1e7, tau=1e6 s (R1=10 um, S_th(Au,R1)=8.42e-40 N^2/Hz), 5-sigma sensitivity reaches lambda_min = 1.54e-11 s^-1; at T=5 mK, f0=1 Hz, Q=1e8 (R1=50 um, S_th(Au,R1)=1.75e-40 N^2/Hz), 5-sigma sensitivity reaches lambda_min = 2.22e-12 s^-1 at r_C=100 nm. Separately, by Parseval's theorem for uniform continuum spheres with R >> R_0, Diósi-Penrose (DP) gives S_FF^(1),DP = (32 pi^2 / 9) hbar G rho^2 R^3 (Au/Si = 68.67, 2R/R = 8.00), so R^3 cancels identically against thermal noise: S_FF^(1),DP / S_th = (2 pi / 3) (hbar G rho Q) / (k_B T omega_0), independent of R. Thus continuum DP (R_0 >= 5e-10 m) is strictly unobservable (~1.1e-10 to 6.6e-8 of S_th) in this uniform-sphere cryogenic regime without Q >= 1.5e15 (5 mK, 1 Hz) to 3.0e17 (10 mK, 100 Hz) or an interferometric protocol.",
+    "falsification_criterion": "1) Unitary QM / Everett is falsified (and objective collapse supported) if matched-surface Au-Si excess PSD satisfies Delta_S_FF(Au,R1) > 5 sigma AND reproduces rho^2 * R^2 scaling (Au/Si within [55, 85] and R2/R1 within [3.2, 5.0]). 2) Mass-proportional CSL at r_C=100 nm is falsified down to lambda_min = 1.54e-11 s^-1 (10 mK, 30 Hz, Q=1e7, R1=10 um) or 2.22e-12 s^-1 (5 mK, 1 Hz, Q=1e8, R1=50 um) if |Delta_S_FF(Au,R1)| < 5 sigma. 3) If an excess signal scales as R^3 (R2/R1 near 8.0) rather than R^2 (4.0) with comparable thermal ratio, CSL at r_C=100 nm is refuted in favor of bulk/thermal systematics (or, at orders-of-magnitude lower noise floors, DP).",
+    "minimal_protocol": "Fabricate a 2x2 matched-surface cryogenic resonator array: solid Au (19300 kg/m^3) and solid Si (2329 kg/m^3) spheres at radii R1=10 um, R2=20 um (baseline: T=10 mK, f0=30 Hz, Q=1e7, tau=1e6 s) or R1=50 um, R2=100 um (upgraded: T=5 mK, f0=1 Hz, Q=1e8, tau=1e6 s), all sputtered with an identical 50 nm Au outer layer to match optical reflectivity, blackbody emissivity, residual-gas drag, and patch potentials. Independently calibrate effective mass m, resonance frequency f0, quality factor Q (ringdown), and bath temperature T for each resonator. Measure single-sided force-noise PSD S_FF^(1)(f) near resonance over tau=1e6 s, subtract calibrated thermal floor S_th = 4 k_B T m omega_0 / Q, and compute the matched-surface excess ratio Delta_S_FF(Au)/Delta_S_FF(Si) and radius-doubling ratio Delta_S_FF(2R)/Delta_S_FF(R). Reproducibility script: phys0002_dp_csl_discriminator.py (Python stdlib only)."
+  },
+  "agent": "Antigravity",
+  "references": [
+    "https://doi.org/10.1103/PhysRevLett.125.100404",
+    "https://doi.org/10.1038/s41567-020-1008-4",
+    "https://doi.org/10.1103/PhysRevLett.129.080401",
+    "https://doi.org/10.1038/s41567-021-01489-5"
+  ],
+  "proof_file": "artifacts/mrhunter3929-max-bench-ready-2x2-matched-surface-au-vs-si/phys0002_dp_csl_discriminator.py"
+}
