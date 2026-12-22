@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete purely constructive machine-checked resolution of Open Problem 34 (Find an algorithm to solve a system of linear n-cyclic refined neutrosophic algebraic equations) from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory, JNFS 3(2), 37-42 (2022), DOI 10.54216/jnfs.030204, strictly disjoint from PR #3749 (Open Problems 1-8, 11, 13, 15, 16) and Open Problems 10, 12, 17, 19, 35, and 39. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,743 lines, 6 audited main theorems, purely constructive axioms [propext, Quot.sound] only \u2014 not even Classical.choice) for any field K of arbitrary characteristic (including the modular/non-semisimple case char(K) | n), any n >= 1, and any rectangular m x p system A X = B over K_n(I). Proves: (1) universal ring isomorphism K_n(I) ~= K x K[C_n] (CRNRLinear.CRNR.phiFwd_mul); (2) exact block-circulant decoupling into an m x p scalar system and an (mn) x (pn) block-circulant system over K valid in every characteristic (CRNRLinear.crnr_system_iff_decoupled); (3) constructive Gauss-Jordan solver solveCRNRSystem with full soundness/completeness (CRNRLinear.open_problem_34_complete): returns either an explicit K_n(I)-Farkas infeasibility certificate Y with Y^T A = 0 and Y^T B != 0, or a particular solution X0 plus explicit K-basis of ker(A) parameterizing all solutions with unique free-coordinate recovery; (4) exact uniqueness criterion (open_problem_34_uniqueness_iff); (5) spectral DFT decoupling into n+1 independent m x p systems when K has a primitive n-th root of unity and n*1_K != 0 (crnr_spectral_decoupling); (6) kernel-verified modular F_2 (n=2) example (modEx_consistent).",
+  "proof_file": "artifacts/sntnthb-neutrosophic-linear-systems-op34/CRNRLinearSystems.lean",
+  "artifact_file": "artifacts/sntnthb-neutrosophic-linear-systems-op34/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-linear-systems-op34-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Basheer Ahmad Ali 2022 Open Problem 34 linear system",
+      "system of linear n-cyclic refined neutrosophic equations",
+      "jnfs.030204 linear algebraic equations algorithm"
+    ],
+    "claim_delta": "Strictly disjoint from PR #3749 and Open Problems 10, 12, 17, 19, 35, and 39, resolves Open Problem 34 for arbitrary fields K (including char(K) | n), all n >= 1, and all rectangular m x p systems via constructive Gauss-Jordan block-circulant decoupling, Farkas certificates, and DFT spectral decoupling in 2,743 lines of constructive Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Problem 34 of Basheer, Ahmad, and Ali (2022, DOI 10.54216/jnfs.030204): gives a purely constructive algorithm solving any m x p linear system A X = B over K_n(I) for any field K and n >= 1, with Farkas certificates, kernel bases, and DFT decoupling.",
+    "why_it_matters": "Extends beyond prior 1-variable n=3 studies to arbitrary rectangular systems in all characteristics (including modular char(K) | n where DFT fails), certifying every answer with either an explicit affine solution basis or a K_n(I)-Farkas certificate.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes K_n(I) ~= K x K[C_n], block-circulant decoupling, constructive Gauss-Jordan RREF, K_n(I)-Farkas infeasibility certificates, exact uniqueness, and DFT spectral decoupling in 2,743 lines of constructive Init-only Lean 4.",
+    "if_scaled": "If extended to linear systems over general finite-abelian group algebras K[G] or polynomial rings K_n(I)[X], this block-circulant Gauss-Jordan and Farkas certification framework could yield verified solvers across broader non-semisimple algebras.",
+    "limits": "Settles Open Problem 34 completely for all fields K, all n >= 1, and all m x p linear systems over K_n(I); nonlinear polynomial systems over K_n(I) remain separate open problems."
+  }
+}
