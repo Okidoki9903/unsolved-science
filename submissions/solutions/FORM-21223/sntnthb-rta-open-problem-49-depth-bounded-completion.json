@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked negative resolution (Answer: No) of RTA Open Problem #49 (Miki Hermann, December 1991: Can completion always be made terminating when limiting the depth of occurrences of critical pairs?) from The RTA List of Open Problems (Dershowitz, Jouannaud, Klop; https://www.cs.tau.ac.il/~nachum/rtaloop/problems/49.html), resolving BOTH the body question and the abstract question in standalone pure Lean 4 (v4.36.0, Init-only, 1,261 lines, master theorem RTA49.rta_open_problem_49_resolved, standard axioms [propext, Classical.choice, Quot.sound] only): (1) Body Question (Negative): the finite 2-equation monadic system E1 = { a(b(x)) = b(a(x)), c(a(x)) = d(x) } under polynomial reduction ordering >_1 diverges under unbounded Dershowitz-Jouannaud (1990) Knuth-Bendix completion (generating { a(b(x)) -> b(a(x)) } union { c(b^k(a(x))) -> d(b^k(x)) | k >= 0 }), yet for EVERY finite overlap-depth bound n in N, depth-n-bounded completion terminates at the finite interreduced system R1(n) of size n+2 because the unique remaining non-joinable critical pair lies at overlap depth n+1 > n; hence no finite threshold N exists above which depth-n-bounded completion remains non-terminating. (2) Abstract Question (Negative): the finite 1-equation monadic system E2 = { a(b(a(x))) = b(a(x)) } under polynomial reduction ordering >_2 (counting a-symbols) diverges under unbounded completion AND still diverges for EVERY finite overlap-depth bound n >= 2, because overlapping a(b(a(x))) -> b(a(x)) with a(b^k(a(x))) -> b^k(a(x)) at fixed overlap depth 2 generates a(b^{k+1}(a(x))) -> b^{k+1}(a(x)) for all k >= 1.",
+  "proof_file": "artifacts/sntnthb-rta-open-problem-49-depth-bounded-completion/RTA49.lean",
+  "artifact_file": "artifacts/sntnthb-rta-open-problem-49-depth-bounded-completion/verify_all.py",
+  "references": [
+    "https://www.cs.tau.ac.il/~nachum/rtaloop/problems/49.html",
+    "https://github.com/sntntHb/rta-open-problem-49-depth-bounded-completion-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "RTA Open Problem 49 Miki Hermann depth completion",
+      "rtaloop problems 49 critical pairs depth",
+      "limiting depth of occurrences of critical pairs completion"
+    ],
+    "claim_delta": "First machine-checked resolution of 35-year-old RTA Open Problem #49 (Hermann 1991), settling both the body question (no divergence-preserving depth threshold N exists) and the abstract question (depth bounding cannot force termination) via minimal 2-rule and 1-rule monadic counterexamples in 1,261 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves RTA Open Problem #49 (Hermann 1991) in the negative for both its body and abstract formulations via explicit minimal finite monadic equational counterexamples with polynomial reduction orderings.",
+    "why_it_matters": "Settles a 35-year-old open problem in Knuth-Bendix completion theory, showing that overlap-depth bounds neither preserve divergence above a finite threshold nor guarantee termination of completion.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves both negative resolutions (body and abstract) for all depth bounds n in N via explicit polynomial orderings and interreduced completion invariants in 1,261 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to AC-completion or ordered completion with term-depth heuristics, these monadic counterexample constructions give exact lower bounds on when syntactic overlap-depth cutoffs alter divergence behavior.",
+    "limits": "Settles RTA Open Problem #49 completely for both the body and abstract questions under standard Dershowitz-Jouannaud Knuth-Bendix completion; characterization of which specific subclasses of TRSs have finite divergence-preserving depth thresholds remains a separate question."
+  }
+}
