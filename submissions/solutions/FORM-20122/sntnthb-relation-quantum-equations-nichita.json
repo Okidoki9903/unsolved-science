@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20122",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked resolution of the Section 4 Open Problem (p. 36) of Florin F. Nichita, Introduction to the Yang-Baxter Equation with Open Problems, Axioms 1(1), 33-37 (2012), DOI 10.3390/axioms1010033, aligned with spec_audit PR #1050 (FORM-20122-B1) to avoid degeneracy loopholes. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 976 lines, 16 audited theorems, standard axioms [propext, Classical.choice, Quot.sound] only) for arbitrary types alpha (finite or infinite). Completely characterizes relation-derived maps S_R(u,v) = (u,v) if (u,v) in R else (v,u) (Formula (4)) across ALL FOUR named quantum-group equations plus Hobby-Nichita Theorem 1: (1) Pentagonal equation (standard & reversed): S_R solves either iff S_R = id (pentagon_iff_eq_id, pentagonRev_iff_eq_id); (2) Long equation (both commutation laws): S_R solves either or both iff S_R = id (long_iff_eq_id, long12_23_iff_all_offdiag, long12_13_iff_all_offdiag); (3) Frobenius-separability (FS) equation (standard & dual): S_R solves either iff S_R = id or S_R = T (fs_iff_id_or_twist, fsRev_iff_id_or_twist); (4) Set-theoretic YBE/QYBE: Hobby-Nichita Theorem 1 and twist-complement duality S_{R*} = S_R o T (braidYBE_iff_hobbyNichita, qybe_iff_hobbyNichita_star); (5) Yang-Baxter systems (WXZ-systems, braid & QYBE forms): exact 5-clause relational characterization WXCond, opposite-relation duality XZ(X,Z) <-> WX(Z^op, X^op), twist-star duality, and common-class inclusion X subset W cap Z (braidWX_iff_wxCond, braidXZ_iff_braidWX_op, braidYBSystem_iff, qYBSystem_iff, ybSystem_subset_inter), accompanied by explicit non-trivial Fin 3 (non-YBE X) and Fin 4 bijective involutive witnesses (witness3_is_braidYBSystem, witness4_is_braidYBSystem, witness4_all_involutive).",
+  "proof_file": "artifacts/sntnthb-relation-quantum-equations-nichita/RelationQuantumEquations.lean",
+  "artifact_file": "artifacts/sntnthb-relation-quantum-equations-nichita/verify_all.py",
+  "references": [
+    "https://doi.org/10.3390/axioms1010033",
+    "https://github.com/sntntHb/relation-quantum-equations-nichita-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Nichita axioms1010033 Pentagonal Long Frobenius",
+      "S_R relation Yang-Baxter system pentagon Nichita",
+      "Hobby Nichita relation-derived Frobenius-separability"
+    ],
+    "claim_delta": "First machine-checked resolution of FORM-20122 (zero prior solution PRs; aligned with spec_audit #1050), characterizing Formula (4) relation maps S_R across all four Section 4 equations (Pentagon, Long, FS, and WXZ Yang-Baxter systems) for arbitrary sets plus bijective involutive Fin 4 witness in 976 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Section 4 of Nichita (2012, DOI 10.3390/axioms1010033): proves S_R solves Pentagon/Long iff S_R = id, FS iff S_R in {id, T}, characterizes WXZ Yang-Baxter systems via exact 5-clause WXCond, and constructs a bijective involutive Fin 4 witness.",
+    "why_it_matters": "Settles the rigidity vs richness dichotomy for Formula (4) relation-derived operators: Pentagon, Long, and Frobenius-separability collapse to trivial maps, whereas Yang-Baxter systems exhibit rich non-trivial bijective involutive solutions.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes arbitrary-set characterizations of Pentagon, Long, FS, YBE/QYBE (Hobby-Nichita Theorem 1), and WXZ Yang-Baxter systems plus Fin 3 and bijective involutive Fin 4 witnesses across 16 theorems in 976 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to multi-valued or linear bialgebra deformations of relation-derived maps S_R, this relational characterization framework could classify coupled quantum-group systems beyond set-theoretic Formula (4).",
+    "limits": "Settles the Section 4 Formula (4) relation-derived problem completely for all four named equations on arbitrary sets; linear (non-set-theoretic) Yang-Baxter operators and other survey remarks in Nichita (2012) remain separate."
+  }
+}
