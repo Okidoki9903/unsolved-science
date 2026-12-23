@@ -1,0 +1,21 @@
+{
+  "source": "Lelli, McGaugh & Schombert (2016), AJ 152:157, printed Table 2 on p6, Figure 5 on p10; https://doi.org/10.3847/0004-6256/152/6/157",
+  "provenance": "Manually transcribed from primary paper Table2 before first numerical run; numbers are rounded as printed. Coordinates and velocities are factual data. Independent reviewer should verify the transcription.",
+  "columns": ["radius_kpc", "vobs_kms", "err_vobs_kms", "vgas_kms", "vdisk_ml1_kms", "vbulge_ml1_kms"],
+  "rows": [
+    [0.42, 14.2, 1.9, 4.9, 4.8, 0.0],
+    [1.26, 28.6, 1.8, 13.1, 10.8, 0.0],
+    [2.11, 41.0, 1.7, 19.6, 13.6, 0.0],
+    [2.96, 49.0, 1.9, 22.4, 13.3, 0.0],
+    [3.79, 54.8, 2.0, 22.8, 12.6, 0.0],
+    [4.65, 56.4, 3.1, 21.4, 12.3, 0.0],
+    [5.48, 57.8, 2.8, 18.7, 12.0, 0.0],
+    [6.33, 56.5, 0.6, 16.7, 10.6, 0.0]
+  ],
+  "tolerances": {
+    "radius_kpc": 0.0051,
+    "velocity_columns_kms": 0.051,
+    "vbar_from_rounded_inputs_kms": 0.1,
+    "rationale": "Half the last printed decimal plus floating-point margin. Derived Vbar tolerance 0.1 km/s is conservative for propagation of component rounding; none is an observational significance threshold."
+  }
+}
