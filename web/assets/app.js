@@ -2140,9 +2140,18 @@ function catalogNotice(failed) {
   $("catalog-message").textContent = !state.ready ? unavailable : names ? `${partial} (${names}).` : "";
   $("retry-catalog").textContent = retry;
 }
+function catalogFailures(domains = catalogDomains()) {
+  // A shared ID can be outside the current domain. While it is missing, a
+  // failed shard may contain it. Once it loads, show only scoped failures.
+  if (state.domain && state.failedShards.size && /^#[A-Z]+-\d+$/.test(location.hash)) {
+    const id = location.hash.slice(1);
+    if (!state.allLoaded.some(p => p.id === id)) return [...state.failedShards];
+  }
+  return domains.filter(d => state.failedShards.has(d));
+}
 function retryCatalog() {
   if (!state.ready) { location.reload(); return; }
-  const failed = catalogDomains().filter(d => state.failedShards.has(d));
+  const failed = catalogFailures();
   if (!failed.length) return;
   failed.forEach(d => state.failedShards.delete(d));
   $("search").focus({preventScroll: true});
@@ -2192,7 +2201,7 @@ function render() {
   });
   const shown = items.slice(0, state.limit);
   const domains = catalogDomains();
-  const failed = domains.filter(d => state.failedShards.has(d));
+  const failed = catalogFailures(domains);
   const pending = domains.some(d => !state.loadedShards.has(d) && !state.failedShards.has(d));
   catalogNotice(failed);
   const count = tr.showing_problems(shown.length, items.length);

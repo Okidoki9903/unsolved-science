@@ -62,6 +62,41 @@ class CatalogStatementStatusTests(unittest.TestCase):
 
 
 class CatalogBrowserTests(unittest.TestCase):
+    def test_retry_follows_unresolved_shared_id_outside_the_filter(self) -> None:
+        import subprocess
+
+        app = (ROOT / "web" / "assets" / "app.js").read_text(encoding="utf-8")
+        functions = app[app.index("function catalogFailures("):app.index("function catalogText(")]
+        self.assertIn("const failed = catalogFailures(domains);", app)
+        subprocess.run(["node", "-e", functions + """
+            const assert = require("node:assert/strict");
+            const health = "Health Sciences", formal = "Formal Sciences";
+            const state = {ready:true, domain:health, failedShards:new Set([formal]), allLoaded:[]};
+            const location = {hash:""};
+            const catalogDomains = () => state.domain ? [state.domain] : [health, formal];
+            const $ = () => ({focus:()=>{}});
+            const render = () => {};
+            const calls = [];
+            const streamAllShards = domains => calls.push(domains);
+            retryCatalog();
+            assert.deepEqual(calls, []);
+            location.hash = "#wet-lab";
+            assert.deepEqual(catalogFailures(), []);
+            location.hash = "#FORM-21939";
+            assert.deepEqual(catalogFailures(), [formal]);
+            retryCatalog();
+            retryCatalog();
+            assert.deepEqual(calls, [[formal]]);
+            assert.equal(state.domain, health);
+            state.failedShards.add(formal);
+            state.allLoaded.push({id:"FORM-21939"});
+            assert.deepEqual(catalogFailures(), []);
+            state.failedShards.add(health);
+            assert.deepEqual(catalogFailures(), [health]);
+            state.domain = "";
+            assert.deepEqual(catalogFailures(), [health, formal]);
+        """], check=True)
+
     def test_card_consumes_enter_before_focusing_the_dialog(self) -> None:
         import subprocess
 
