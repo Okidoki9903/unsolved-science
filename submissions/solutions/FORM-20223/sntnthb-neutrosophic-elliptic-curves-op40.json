@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked resolution of Open Problem 40 from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, 'On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory' (JNFS 3(2), 2022, pp. 37-42, DOI 10.54216/jnfs.030204): 'Define n-cyclic refined neutrosophic elliptic curves. What are their properties?' Formalized in standalone pure Lean 4 (v4.36.0, Init-only, 4,407 lines, 22 axiom-audited theorems, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports) for every commutative ring R and every n >= 1: (1) Universal Ring Splitting (NCRNRing.ncrnSplitIso, elemIn_idempotent, ncrn_has_zero_divisors): R_n(I) ~ R x R[C_n], proving R_n(I) is never an integral domain or field for nontrivial R; (2) Projective Definition, Nonsingularity & j-Invariant (ncrn_nonsingular_iff, ncrn_spectral_nonsingular_iff, jInvariant_unit_scaling, RingHom.map_jInvariant): E_{A,B}(R_n(I)) in P^2(R_n(I)) of unimodular triples satisfying Y^2 Z = X^3 + A X Z^2 + B Z^3 with unit discriminant Delta(A,B) in R_n(I)^x; (3) Partially-at-Infinity Obstruction (partially_at_infinity_obstruction): explicit non-affine unimodular point P_mix != O proving naive affine-plus-{O} models are strictly incomplete; (4) Universal & DFT Spectral Decompositions (ncrnCurveSplitEquiv, ncrnCurveSpectralEquiv): E_{A,B}(R_n(I)) ~ E_{a_0,b_0}(R) x E_{a,b}(R[C_n]) and E_{a_0,b_0}(R) x prod_{j=0}^{n-1} E_{a_j,b_j}(R); (5) Chord-and-Tangent Addition Law & 4^{n+1} Two-Torsion Explosion (projCurveFieldEquiv, ncrnEcAdd_comm, ncrnTwoTorsionExplosion); (6) Modular Characteristic p | n (augmentation_ker_eq_principal, modular_genG_sub_one_pow, formalGroupKernelEquiv, modularNCRNFormalGroupEquiv, hensel_newton_non2torsion, weierstrass_bezout_identity, hensel_newton_2torsion): constructive formal-group kernel bijection E_1(S) ~ pi_0 S and Hensel-Newton lifting for both non-2-torsion and 2-torsion points.",
+  "proof_file": "artifacts/sntnthb-neutrosophic-elliptic-curves-op40/NCRNEllipticCurves.lean",
+  "artifact_file": "artifacts/sntnthb-neutrosophic-elliptic-curves-op40/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-elliptic-curves-op40-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "n-cyclic refined neutrosophic elliptic curve",
+      "Basheer Ahmad Ali Open Problem 40 elliptic curves",
+      "refined neutrosophic elliptic curves Weierstrass"
+    ],
+    "claim_delta": "First rigorous projective definition and complete algebraic-geometric theory of n-cyclic refined neutrosophic elliptic curves E_{A,B}(R_n(I)) for all commutative rings R and all n >= 1, covering ring/spectral splitting, partially-at-infinity obstruction, 4^{n+1} two-torsion explosion, and modular-characteristic formal-group and Hensel-Newton lifting in 4,407 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Defines n-cyclic refined neutrosophic elliptic curves projectively over R_n(I) for all commutative rings R and n >= 1, proving universal and DFT spectral splittings, partially-at-infinity obstruction, 4^{n+1} two-torsion explosion, and modular formal-group lifting.",
+    "why_it_matters": "Resolves Open Problem 40 of Basheer-Ahmad-Ali (2022) in full generality, refutes naive affine-plus-{O} models over zero-divisor rings R_n(I), and unifies split-semisimple and modular-characteristic elliptic curve arithmetic over R_n(I).",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes projective Weierstrass curves over R_n(I), unit-discriminant nonsingularity, j-invariant splitting, partially-at-infinity obstruction, 4^{n+1} two-torsion, and modular Hensel-Newton lifting in 4,407 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to complete projective group-law formulas over arbitrary local rings (Bosma-Lenstra complete addition systems) and pairing-based cryptography over finite rings (F_q)_n(I), this framework provides exact group-order and torsion bounds.",
+    "limits": "Settles Open Problem 40 completely for short Weierstrass curves with unit discriminant over R_n(I) for any commutative ring R and all n >= 1; full spectral splitting uses n in R^x and a primitive n-th root of unity, while the modular case treats nilpotent augmentation ideals (n = p^e in char p)."
+  }
+}
