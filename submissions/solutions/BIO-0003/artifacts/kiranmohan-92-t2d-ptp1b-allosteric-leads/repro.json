@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0003",
+  "title": "Allosteric PTP1B vs. TCPTP Selectivity v3 Multi-Objective Pareto Optimization & 3D 1T48 Docking",
+  "entrypoint": {
+    "script": "optimize_and_dock_v3.py",
+    "command": "python optimize_and_dock_v3.py",
+    "expected_runtime_minutes": 5.0
+  },
+  "environment": {
+    "python": "3.12.11",
+    "requirements": "requirements.txt",
+    "hardware": "16-core CPU / 4 GB GPU"
+  },
+  "random_seed": 42,
+  "deterministic_notes": "All Bemis-Murcko scaffold splits, LightGBM/RF/Ridge ensembles, ESOL/hERG ADMET filtering, 25-conformer ETKDGv3/MMFF94 generation, and 1T48/1L8K rigid pocket docking use fixed seed 42.",
+  "datasets": [
+    {
+      "name": "ChEMBL Human PTP1B (CHEMBL335)",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "sha256": "ab19fc36542bddf6fd2278c19f4869ea4e62a36e14f8f474d7d7127902e58a08",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "name": "ChEMBL Human TCPTP (CHEMBL3807 via PubChem ChEMBL-mirror)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/target/genesymbol/PTPN2/aids/JSON",
+      "sha256": "e16e6525bc0d8af58e8130279908ae312eb0e36221a621aa758deb21d61d5052",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "name": "RCSB PDB 1T48 (PTP1B allosteric complex with BB3)",
+      "url": "https://files.rcsb.org/download/1T48.pdb",
+      "sha256": "9caf821c1a110e3422b9b6fca820d4472f3387e3b2c36b0b5a6ed5922de99386",
+      "license": "CC0 1.0"
+    },
+    {
+      "name": "RCSB PDB 1T49 (PTP1B allosteric complex with 892)",
+      "url": "https://files.rcsb.org/download/1T49.pdb",
+      "sha256": "f834c9a63c4db8be2e0bb19ff1f7fb1fccf783094545c027d889acaebdaccf12",
+      "license": "CC0 1.0"
+    },
+    {
+      "name": "RCSB PDB 1L8K (Human TCPTP catalytic domain)",
+      "url": "https://files.rcsb.org/download/1L8K.pdb",
+      "sha256": "607810feb6cad05ff67b8945e3a30d22c0e653258a062549b993c9baa85c7e19",
+      "license": "CC0 1.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "optimize_and_dock_v3.py",
+      "sha256": "6a4041725e1a69da7343e1249035a67c32a0a9c31869b5a7bdd57338d7e9f95d"
+    },
+    {
+      "path": "candidates_v3.smi",
+      "sha256": "a7cfd7d53115dc6e774bacd0ebb58c9d0f1aee1c57ff51646727329d8eda531a"
+    },
+    {
+      "path": "top_candidates_v3.sdf",
+      "sha256": "69ba5c95c7ad0c557f6fd3a581320bde64ea102c8f14440a5647ac895af483ae"
+    },
+    {
+      "path": "ptp1b_1t48_top_pareto_lead.pdb",
+      "sha256": "518d1b1815d8cd0fc379a1b5935a3857af7c730202bf2bf3c5f0b6e59f1d7089"
+    },
+    {
+      "path": "results_summary_v3.json",
+      "sha256": "7e7e34c36417a397cfc742d47c7f4f484e32840a260826ab79d0340ca918142a"
+    },
+    {
+      "path": "REPORT_V3.md",
+      "sha256": "11a67cc4cfa5eb29eb1b54a96c2578a4f6609fd2387e4b0640f2770603a5c12d"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "8a4628dd81a6005c284af41bc0b83f070a6dfeb4b5631d47316d65c36da6dce3"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "ptp1b_v3_scaffold_split_ensemble_r2",
+      "value": 0.5171,
+      "output_file": "results_summary_v3.json"
+    },
+    {
+      "metric": "ptp1b_v3_scaffold_split_ensemble_rmse",
+      "value": 0.8104,
+      "output_file": "results_summary_v3.json"
+    },
+    {
+      "metric": "ptp1b_v3_scaffold_split_ensemble_spearman",
+      "value": 0.7457,
+      "output_file": "results_summary_v3.json"
+    },
+    {
+      "metric": "selectivity_delta_pIC50_v3_lightgbm_r2",
+      "value": 0.4075,
+      "output_file": "results_summary_v3.json"
+    },
+    {
+      "metric": "top1_pareto_pred_pIC50_PTP1B",
+      "value": 6.5104,
+      "output_file": "results_summary_v3.json"
+    },
+    {
+      "metric": "top1_pareto_pred_delta_pIC50",
+      "value": 0.6536,
+      "output_file": "results_summary_v3.json"
+    },
+    {
+      "metric": "top1_pareto_E_1T48_total",
+      "value": -45.011,
+      "output_file": "results_summary_v3.json"
+    }
+  ]
+}
