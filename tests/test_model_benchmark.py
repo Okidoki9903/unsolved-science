@@ -312,27 +312,79 @@ class BenchmarkPageTests(unittest.TestCase):
         harness = "\n".join([
             'const assert = require("node:assert/strict"), state = {lang: "en", vfNovelty: "all"};',
             section("function esc(", "function jsAttr("),
-            section("function setVfDomain(", "// ---------- Wet-lab track page"),
+            section("const VF_EVIDENCE_FILTERS", "// ---------- Wet-lab track page"),
             r"""
-            const domain = 'A "quoted" domain & B', listeners = {};
-            const button = { dataset: {vfDomain: domain}, addEventListener(k, cb) {listeners[k] = cb;} };
-            const host = {querySelectorAll(sel) {assert.equal(sel, "[data-vf-domain]"); return [button];}};
+            const domain = 'A "quoted" domain & B';
+            let location = new URL("https://example.org/verified/?scope=all&from=test#fragment");
+            const history = { urls: [], pushState(_, title, href) {this.urls.push(href); location = new URL(href);} };
+            const button = () => ({
+              dataset: {}, classList: {toggle() {}},
+              setAttribute(k, value) {this[k] = value;},
+              addEventListener(k, cb) {this[k] = cb;}
+            });
+            const summary = {}, results = {}, reset = button();
+            const host = {
+              dataset: {},
+              set innerHTML(value) {
+                this.html = value;
+                this.buttons = Array.from(value.matchAll(/data-vf-option/g), button);
+              },
+              querySelectorAll(sel) {assert.equal(sel, "[data-vf-option]"); return this.buttons;},
+              querySelector(sel) {
+                return {"#vf-summary": summary, "#vf-results": results, "[data-vf-reset]": reset}[sel];
+              }
+            };
             const $ = () => host, t = () => ({domains: {}}), ui = () => ({vf_showing: (n,m) => n+"/"+m});
-            const VF_DISCOVERY_CLASSES = new Set(), verifiedCounts = () => ({}), vfEvidenceLevel = () => "milestone";
-            const verifiedEntries = () => [{domain, tier_rank: 1}, {domain: "Other", tier_rank: 2}];
+            const VF_DISCOVERY_CLASSES = new Set(["new_result"]), verifiedCounts = () => ({});
+            const vfEvidenceLevel = e => e.evidence_level;
+            const verifiedEntries = () => [
+              {domain, kind: "machine", tier_rank: 1, evidence_level:"milestone"},
+              {domain:"Other", kind:"lean4", tier_rank: 2, evidence_level:"machine_checked_partial", novelty_class:"new_result"}
+            ];
             const renderVfRow = e => "<li>" + esc(e.domain) + "</li>";
+            readVerifiedFilters();
             renderVerified();
-            assert.ok(host.innerHTML.includes('data-vf-domain="A &quot;quoted&quot; domain &amp; B"'));
-            assert.ok(!host.innerHTML.includes('onclick="setVfDomain('));
-            assert.ok(host.innerHTML.includes("2/2"));
-            listeners.click();
+            assert.ok(host.html.includes("A &quot;quoted&quot; domain &amp; B"));
+            assert.ok(!host.html.includes('onclick="setVfDomain('));
+            assert.ok(host.html.includes('role="status"'));
+            assert.ok(host.html.includes('href="#vf-results"'));
+            assert.equal(summary.textContent, "2/2");
+            const chip = host.buttons.find(b => b.dataset.vfDomain === domain);
+            chip.click();
             assert.equal(state.vfDomain, domain);
-            assert.ok(host.innerHTML.includes('aria-pressed="true" data-vf-domain=""'));
-            assert.ok(host.innerHTML.includes("1/2"));
-            button.dataset.vfDomain = "";
-            listeners.click();
+            assert.equal(chip["aria-pressed"], "true");
+            assert.equal(chip.dataset.vfDomain, "");
+            assert.ok(host.buttons.includes(chip), "keep the active button in the document");
+            assert.equal(summary.textContent, "1/2");
+            assert.equal(location.searchParams.get("domain"), domain);
+            assert.equal(location.searchParams.get("from"), "test");
+            assert.equal(location.hash, "#fragment");
+            chip.click();
             assert.equal(state.vfDomain, "");
-            assert.ok(host.innerHTML.includes("2/2"));
+            assert.equal(summary.textContent, "2/2");
+            assert.equal(location.searchParams.has("domain"), false);
+            location = new URL(history.urls[0]);
+            readVerifiedFilters();
+            renderVerified();
+            assert.equal(state.vfDomain, domain);
+            assert.equal(summary.textContent, "1/2");
+            reset.click();
+            assert.equal(summary.textContent, "2/2");
+            assert.equal(location.searchParams.get("scope"), "all");
+            reset.click();
+            assert.equal(history.urls.length, 3, "an unchanged reset creates no history entry");
+            location.search = "?scope=all&kind=lean4&evidence=machine_checked_partial&domain=Other&tier=2";
+            readVerifiedFilters();
+            renderVerified();
+            assert.equal(summary.textContent, "1/2");
+            assert.equal(results.innerHTML, '<ol class="vf-list"><li>Other</li></ol>');
+            location.search = "?scope=invalid&kind=unknown&domain=unknown&evidence=other&tier=20";
+            readVerifiedFilters();
+            assert.deepEqual([state.vfNovelty,state.vfKind,state.vfDomain,state.vfEvidence,state.vfMinTier],
+                             ["discovery","all","","all",0]);
+            history.pushState = () => { throw new DOMException("blocked", "SecurityError"); };
+            setVfNovelty("all");
+            assert.equal(summary.textContent, "2/2");
             """,
         ])
         subprocess.run(["node", "-"], input=harness, text=True, check=True)
