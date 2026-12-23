@@ -252,6 +252,7 @@ class SchemaAndCatalogTests(unittest.TestCase):
             # Minimal shard files so we don't rewrite multi-megabyte fixtures.
             manifest = json.loads((tmp_root / "web" / "data" / "catalog_manifest.json").read_text(encoding="utf-8"))
             seed = [_problem("FORM-0001", "Placeholder formal problem")]
+            seed[0]["source_type"] = "curated_flagship"
             for shard in manifest["shards"]:
                 path = tmp_root / "web" / str(shard["path"]).lstrip("./")
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -260,6 +261,11 @@ class SchemaAndCatalogTests(unittest.TestCase):
                 shard["count"] = len(payload)
                 shard["bytes"] = path.stat().st_size
             manifest["total_problems"] = 1
+            # Counts must describe the temporary seed, independent of additions on main.
+            manifest["by_source"] = {"curated_flagship": 1}
+            manifest["by_tier"] = {"tier1_formal": 1}
+            manifest["by_impact"] = {"frontier": 1}
+            manifest["by_real_world_impact"] = {"high": 0, "other": 1, "by_area": {}}
             manifest["by_domain"] = {shard["domain"]: shard["count"] for shard in manifest["shards"]}
             (tmp_root / "web" / "data" / "catalog_manifest.json").write_text(
                 json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
@@ -279,7 +285,8 @@ class SchemaAndCatalogTests(unittest.TestCase):
             updated = json.loads((tmp_root / "web" / "data" / "catalog_manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(updated["total_problems"], 2)
             self.assertEqual(updated["by_domain"]["Formal Sciences"], 2)
-            self.assertEqual(updated["by_source"]["community_proposal"], 1)
+            self.assertEqual(updated["by_source"], {"curated_flagship": 1, "community_proposal": 1})
+            self.assertEqual(updated["by_tier"], {"tier1_formal": 2})
             form_shard = next(s for s in updated["shards"] if s["domain"] == "Formal Sciences")
             self.assertEqual(form_shard["count"], 2)
             self.assertEqual(form_shard["bytes"], shard_path.stat().st_size)
