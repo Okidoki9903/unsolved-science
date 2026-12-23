@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30044",
+  "contribution_type": "spec_audit",
+  "github_handle": "phase-shift-lab",
+  "models_or_engines": [
+    "Gemini 4 Neon"
+  ],
+  "agent": "Antigravity",
+  "summary": "Spec audit of ARXP-30044 (arXiv:1004.4502v1, 'Remarks on some open problems in phase-field modelling of solidification'): the catalog statement truncates at 355 of 781 characters ('sufficient to remove all thin-interface...'), lacks a single self-contained open problem and problem-specific acceptance criterion, and misclassifies cond-mat.mtrl-sci under Particle & High-Energy Physics.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "ARXP-30044 has 3 specification defects verified against arXiv:1004.4502v1 ('Remarks on some open problems in phase-field modelling of solidification'). First, the catalog statement truncates at 'sufficient to remove all thin-interface...' (355 of 781 characters in the extracted arXiv abstract text, including the trailing ellipsis, omitting about 54.9% of the abstract). Second, the entry wraps an abstract analyzing limitations of three phase-field modeling approaches for solidification without isolating a single concrete open problem, formal definitions, or problem-specific acceptance criteria. Third, the catalog assigns subfield 'Particle & High-Energy Physics' even though arXiv lists primary subject 'Materials Science (cond-mat.mtrl-sci)'.",
+    "proposed_fix": "Replace the catalog statement with one or more self-contained open problems extracted from arXiv:1004.4502v1 whose current open status is verified, including complete definitions and explicit problem-specific pass/fail verification criteria; reclassify the subfield from 'Particle & High-Energy Physics' to 'Condensed Matter Physics'."
+  },
+  "references": [
+    "https://arxiv.org/abs/1004.4502v1"
+  ]
+}
