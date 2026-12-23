@@ -1618,19 +1618,19 @@ const UI_EXTRA = {
     bm_other: (n, min) => `Other (${n} model${n === 1 ? "" : "s"} under ${min} submissions)`,
     bm_empty: "No submission declares a model yet. Add an optional \"model\" field to your submission JSON (or --declare-model in the CLI) and it is counted here on the next build.",
     bm_how: "How to declare", bm_def: "The checked share divides machine-checked solutions and milestones by all declarations for that label, including audits and dead ends. A tool list can name an agent, a verifier or a human. It cannot identify a model reliably. Checking an artifact and independently reviewing its claim are separate steps.",
-    vf_all_tiers: "All tiers", vf_empty_discovery: "No new result or record matches this filter. Choose All machine-checked to include rechecked results and small cases.",
+    vf_skip: "Skip to results", vf_reset: "Clear filters", vf_all_tiers: "All tiers", vf_empty_discovery: "No new result or record matches this filter. Choose All machine-checked to include rechecked results and small cases.",
     vf_new: "New or record", vf_all_checked: "All machine-checked", vf_other: "Re-checked / known / other",
     vf_kicker: "Machine-checked", vf_title: "Machine-checked results.",
     vf_sub: "Lean 4 proofs (no sorry, standard axioms only) and results accepted by a registered verifier. Spec audits, reductions and dead ends are not listed here.",
     vf_home_kicker: "Machine-checked", vf_home_title: "What actually checked out.",
     vf_home_sub: "Lean 4 formal proofs and results a registered verifier accepted. Spec audits and dead ends live elsewhere.",
-    vf_cta: "See all", vf_all: "All", vf_filter_lean4: "Lean 4 proofs", vf_filter_machine: "Other verifiers",
+    vf_cta: "See all", vf_all: "All verifiers", vf_filter_lean4: "Lean 4 proofs", vf_filter_machine: "Other verifiers",
     vf_badge_lean4: "Lean 4 Checked", vf_badge_machine: "Machine-checked",
     vf_count_lean4: "Lean 4 proofs", vf_count_machine: "Other verifier checks", vf_count_problems: "Problems",
     vf_proof: "Proof", vf_artifact: "Artifact", vf_submission: "Submission", vf_problem: "Problem",
     vf_solution: "Claim", vf_solution_reviewed: "Solution", vf_milestone: "Milestone", vf_empty: "Nothing in this filter.",
     vf_statement_unreviewed: "Statement not reviewed", vf_statement_disputed: "Statement disputed",
-    vf_ev_all: "All levels",
+    vf_ev_all: "All result types",
     vf_ev_machine_checked_solution: "Machine-checked solution",
     vf_ev_machine_checked_partial: "Machine-checked partial",
     vf_ev_formalized_known_result: "Formalized known result",
@@ -1714,19 +1714,19 @@ const UI_EXTRA = {
     bm_other: (n, min) => `Autres (${n} modèle${n === 1 ? "" : "s"} sous ${min} soumissions)`,
     bm_empty: "Aucune soumission ne déclare encore de modèle. Ajoute un champ optionnel \"model\" au JSON de ta soumission (ou --declare-model dans la CLI) et il sera compté ici au prochain build.",
     bm_how: "Comment déclarer", bm_def: "La part vérifiée rapporte les solutions et jalons contrôlés par machine à toutes les déclarations du même nom, audits et impasses compris. La liste d’outils peut citer un agent, un vérificateur ou une personne. Elle ne suffit pas à identifier le modèle. La vérification technique et la relecture indépendante de l’énoncé sont deux étapes distinctes.",
-    vf_all_tiers: "Tous les niveaux", vf_empty_discovery: "Aucun nouveau résultat ou record pour ce filtre. Sélectionnez Tous les résultats vérifiés pour inclure les résultats revérifiés et les cas particuliers.",
+    vf_skip: "Aller aux résultats", vf_reset: "Effacer les filtres", vf_all_tiers: "Tous les niveaux", vf_empty_discovery: "Aucun nouveau résultat ou record pour ce filtre. Sélectionnez Tous les résultats vérifiés pour inclure les résultats revérifiés et les cas particuliers.",
     vf_new: "Nouveau résultat ou record", vf_all_checked: "Tous les résultats vérifiés", vf_other: "Revérifiés, connus ou autres",
     vf_kicker: "Contrôle machine", vf_title: "Résultats vérifiés par machine.",
     vf_sub: "Preuves Lean 4 (sans sorry, axiomes standard uniquement) et résultats acceptés par un vérificateur enregistré. Les audits de spécification, réductions et impasses ne figurent pas ici.",
     vf_home_kicker: "Contrôle machine", vf_home_title: "Ce qui a réellement tenu.",
     vf_home_sub: "Preuves formelles Lean 4 et résultats acceptés par un vérificateur enregistré. Les audits et les impasses sont ailleurs.",
-    vf_cta: "Voir tout", vf_all: "Toutes", vf_filter_lean4: "Preuves Lean 4", vf_filter_machine: "Autres vérificateurs",
+    vf_cta: "Voir tout", vf_all: "Tous les vérificateurs", vf_filter_lean4: "Preuves Lean 4", vf_filter_machine: "Autres vérificateurs",
     vf_badge_lean4: "Lean 4 contrôlé", vf_badge_machine: "Contrôle machine",
     vf_count_lean4: "Preuves Lean 4", vf_count_machine: "Autres contrôles machine", vf_count_problems: "Problèmes",
     vf_proof: "Preuve", vf_artifact: "Artefact", vf_submission: "Soumission", vf_problem: "Problème",
     vf_solution: "Proposition", vf_solution_reviewed: "Solution", vf_milestone: "Jalon", vf_empty: "Aucune entrée pour ce filtre.",
     vf_statement_unreviewed: "Énoncé non revu", vf_statement_disputed: "Énoncé contesté",
-    vf_ev_all: "Tous niveaux",
+    vf_ev_all: "Tous les types de résultats",
     vf_ev_machine_checked_solution: "Solution vérifiée par machine",
     vf_ev_machine_checked_partial: "Résultat partiel vérifié",
     vf_ev_formalized_known_result: "Résultat connu formalisé",
@@ -2341,25 +2341,64 @@ function renderVerifiedHome() {
   const cta = $("vf-home-cta");
   if (cta) cta.innerHTML = `${esc(u.vf_cta)} <span class="cta-count">${discovery.length.toLocaleString()} new · ${(c.total || 0).toLocaleString()} total</span> <span aria-hidden="true">→</span>`;
 }
+const VF_EVIDENCE_FILTERS = ["machine_checked_solution", "machine_checked_partial", "formalized_known_result", "milestone"];
+function vfEvidenceOptions(entries) {
+  return VF_EVIDENCE_FILTERS.filter(level => entries.some(e => vfEvidenceLevel(e) === level));
+}
+function readVerifiedFilters() {
+  const params = new URLSearchParams(location.search);
+  const all = verifiedEntries();
+  const levels = vfEvidenceOptions(all);
+  const domain = params.get("domain");
+  state.vfNovelty = params.get("scope") === "all" ? "all" : "discovery";
+  state.vfKind = ["lean4", "machine"].includes(params.get("kind")) ? params.get("kind") : "all";
+  state.vfMinTier = ["2", "4"].includes(params.get("tier")) ? Number(params.get("tier")) : 0;
+  state.vfDomain = domain && all.some(e => e.domain === domain) ? domain : "";
+  state.vfEvidence = levels.length > 1 && levels.includes(params.get("evidence")) ? params.get("evidence") : "all";
+}
+function applyVerifiedFilters() {
+  const url = new URL(location.href);
+  const filters = {
+    scope: state.vfNovelty === "all" ? "all" : "",
+    kind: state.vfKind === "all" ? "" : state.vfKind,
+    tier: state.vfMinTier, domain: state.vfDomain,
+    evidence: state.vfEvidence === "all" ? "" : state.vfEvidence
+  };
+  for (const [name, value] of Object.entries(filters)) {
+    if (value) url.searchParams.set(name, value);
+    else url.searchParams.delete(name);
+  }
+  // A restricted browsing context can deny a history update. Filtering still works.
+  if (url.href !== location.href) {
+    try { history.pushState(history.state, "", url.href); }
+    catch (error) { if (error.name !== "SecurityError") throw error; }
+  }
+  renderVerified();
+}
+function resetVerifiedFilters() {
+  // The visitor's chosen scope is independent of the narrower filters.
+  Object.assign(state, { vfKind: "all", vfMinTier: 0, vfDomain: "", vfEvidence: "all" });
+  applyVerifiedFilters();
+}
 function setVfNovelty(mode) {
   state.vfNovelty = mode;
-  renderVerified();
+  applyVerifiedFilters();
 }
 function setVfFilter(kind) {
   state.vfKind = kind;
-  renderVerified();
+  applyVerifiedFilters();
 }
 function setVfEvidence(level) {
   state.vfEvidence = level;
-  renderVerified();
+  applyVerifiedFilters();
 }
 function setVfMinTier(minRank) {
   state.vfMinTier = minRank;
-  renderVerified();
+  applyVerifiedFilters();
 }
 function setVfDomain(domain) {
   state.vfDomain = domain;
-  renderVerified();
+  applyVerifiedFilters();
 }
 function renderVerified() {
   const host = $("view-verified");
@@ -2391,34 +2430,60 @@ function renderVerified() {
       return String(b.date || "").localeCompare(String(a.date || ""));
     });
   const domains = [...new Set(all.map(e => e.domain).filter(Boolean))].sort();
-  const evLevels = ["machine_checked_solution", "machine_checked_partial", "formalized_known_result", "milestone"];
-  const presentEv = evLevels.filter(lvl => all.some(e => vfEvidenceLevel(e) === lvl));
+  const presentEv = vfEvidenceOptions(all);
   const loc = state.lang;
-  host.innerHTML = `
-    <div class="vf-counts" aria-label="${esc(u.vf_showing(rows.length, all.length))}">
-      <div class="vf-count"><span class="vf-count-num">${newOrRecordCount.toLocaleString(loc)}</span><span class="vf-count-lbl">${esc(u.vf_new)}</span></div>
-      <div class="vf-count"><span class="vf-count-num">${recheckedCount.toLocaleString(loc)}</span><span class="vf-count-lbl">${esc(u.vf_other)}</span></div>
-      <div class="vf-count"><span class="vf-count-num">${(c.lean4 || 0).toLocaleString(loc)}</span><span class="vf-count-lbl">${esc(u.vf_count_lean4)}</span></div>
-      <div class="vf-count"><span class="vf-count-num">${(c.machine || 0).toLocaleString(loc)}</span><span class="vf-count-lbl">${esc(u.vf_count_machine)}</span></div>
-      <div class="vf-count"><span class="vf-count-num">${(c.problems || 0).toLocaleString(loc)}</span><span class="vf-count-lbl">${esc(u.vf_count_problems)}</span></div>
-    </div>
-    <div class="vf-filters" role="toolbar" aria-label="${esc(u.vf_title)}">
-      ${[["discovery", `${esc(u.vf_new)} (${newOrRecordCount})`], ["all", `${esc(u.vf_all_checked)} (${all.length})`]].map(([m, label]) =>
-        `<button type="button" class="vf-chip${novMode === m ? " is-on" : ""}" aria-pressed="${novMode === m}" onclick="setVfNovelty('${m}')">${esc(label)}</button>`).join("")}
-      ${[["all", u.vf_all], ["lean4", u.vf_filter_lean4], ["machine", u.vf_filter_machine]].map(([k, label]) =>
-        `<button type="button" class="vf-chip${kind === k ? " is-on" : ""}" aria-pressed="${kind === k}" onclick="setVfFilter('${k}')">${esc(label)}</button>`).join("")}
-      ${[[0, u.vf_all_tiers], [2, "T2+"], [4, "T4+"]].map(([rank, lbl]) =>
-        `<button type="button" class="vf-chip${minTier === rank ? " is-on" : ""}" aria-pressed="${minTier === rank}" onclick="setVfMinTier(${rank})">${esc(lbl)}</button>`).join("")}
-      ${presentEv.length > 1 ? [["all", u.vf_ev_all], ...presentEv.map(lvl => [lvl, u[`vf_ev_${lvl}`] || lvl])].map(([lvl, label]) =>
-        `<button type="button" class="vf-chip${evFilter === lvl ? " is-on" : ""}" aria-pressed="${evFilter === lvl}" onclick="setVfEvidence('${lvl}')">${esc(label)}</button>`).join("") : ""}
-      ${domains.map(d => `<button type="button" class="vf-chip${domain === d ? " is-on" : ""}" aria-pressed="${domain === d}" data-vf-domain="${esc(domain === d ? "" : d)}">${esc(t().domains[d] || d)}</button>`).join("")}
-    </div>
-    <p class="page-sub" style="margin:0 0 1rem">${esc(u.vf_showing(rows.length, all.length))}</p>
-    ${rows.length ? `<ol class="vf-list">${rows.map(e => renderVfRow(e, u, false)).join("")}</ol>` : `<p class="vf-empty">${esc(novMode === "discovery" ? u.vf_empty_discovery : u.vf_empty)}</p>`}
-  `;
-  host.querySelectorAll("[data-vf-domain]").forEach(button => {
-    button.addEventListener("click", () => setVfDomain(button.dataset.vfDomain));
+  const options = [
+    [setVfNovelty, "discovery", `${u.vf_new} (${newOrRecordCount})`, novMode],
+    [setVfNovelty, "all", `${u.vf_all_checked} (${all.length})`, novMode],
+    [setVfFilter, "all", u.vf_all, kind],
+    [setVfFilter, "lean4", u.vf_filter_lean4, kind],
+    [setVfFilter, "machine", u.vf_filter_machine, kind],
+    [setVfMinTier, 0, u.vf_all_tiers, minTier],
+    [setVfMinTier, 2, "T2+", minTier],
+    [setVfMinTier, 4, "T4+", minTier],
+    ...(presentEv.length > 1 ? [[setVfEvidence, "all", u.vf_ev_all, evFilter],
+      ...presentEv.map(lvl => [setVfEvidence, lvl, u[`vf_ev_${lvl}`] || lvl, evFilter])] : []),
+    ...domains.map(d => [setVfDomain, d, t().domains[d] || d, domain])
+  ];
+
+  // Keep buttons and the live summary mounted across filter changes. Replacing
+  // the entire panel loses keyboard focus and announces the full result list.
+  if (host.dataset.filterLang !== state.lang) {
+    host.dataset.filterLang = state.lang;
+    host.innerHTML = `
+      <div class="vf-counts">
+        <div class="vf-count"><span class="vf-count-num">${newOrRecordCount.toLocaleString(loc)}</span><span class="vf-count-lbl">${esc(u.vf_new)}</span></div>
+        <div class="vf-count"><span class="vf-count-num">${recheckedCount.toLocaleString(loc)}</span><span class="vf-count-lbl">${esc(u.vf_other)}</span></div>
+        <div class="vf-count"><span class="vf-count-num">${(c.lean4 || 0).toLocaleString(loc)}</span><span class="vf-count-lbl">${esc(u.vf_count_lean4)}</span></div>
+        <div class="vf-count"><span class="vf-count-num">${(c.machine || 0).toLocaleString(loc)}</span><span class="vf-count-lbl">${esc(u.vf_count_machine)}</span></div>
+        <div class="vf-count"><span class="vf-count-num">${(c.problems || 0).toLocaleString(loc)}</span><span class="vf-count-lbl">${esc(u.vf_count_problems)}</span></div>
+      </div>
+      <a class="vf-skip" href="#vf-results">${esc(u.vf_skip)}</a>
+      <div class="vf-filters" role="group" aria-label="${esc(u.vf_title)}">
+        ${options.map(([, , label]) =>
+          `<button type="button" class="vf-chip" data-vf-option aria-controls="vf-results">${esc(label)}</button>`).join("")}
+        <button type="button" class="vf-chip" data-vf-reset aria-controls="vf-results">${esc(u.vf_reset)}</button>
+      </div>
+      <p id="vf-summary" class="page-sub" role="status" aria-atomic="true"></p>
+      <div id="vf-results" tabindex="-1"></div>
+    `;
+    host.querySelectorAll("[data-vf-option]").forEach((button, i) => {
+      const [set, value] = options[i];
+      button.addEventListener("click", () => set(set === setVfDomain ? button.dataset.vfDomain : value));
+    });
+    host.querySelector("[data-vf-reset]").addEventListener("click", resetVerifiedFilters);
+  }
+  host.querySelectorAll("[data-vf-option]").forEach((button, i) => {
+    const [set, value, , selected] = options[i];
+    const active = value === selected;
+    button.setAttribute("aria-pressed", String(active));
+    button.classList.toggle("is-on", active);
+    if (set === setVfDomain) button.dataset.vfDomain = active ? "" : value;
   });
+  host.querySelector("#vf-summary").textContent = u.vf_showing(rows.length, all.length);
+  host.querySelector("#vf-results").innerHTML = rows.length
+    ? `<ol class="vf-list">${rows.map(e => renderVfRow(e, u, false)).join("")}</ol>`
+    : `<p class="vf-empty">${esc(novMode === "discovery" ? u.vf_empty_discovery : u.vf_empty)}</p>`;
 }
 
 // ---------- Wet-lab track page (/wet-lab/) ----------
@@ -2771,7 +2836,11 @@ const PAGES = {
   leaderboard: { init() { renderLeaderboard(); }, lang() { renderLeaderboard(); } },
   verified: {
     init() {
-      if (new URLSearchParams(location.search).get("scope") === "all") state.vfNovelty = "all";
+      readVerifiedFilters();
+      window.addEventListener("popstate", () => {
+        readVerifiedFilters();
+        renderVerified();
+      });
       renderVerified(); bindHistory(); openFromHash();
     },
     lang() { renderVerified(); }
