@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "contribution_type": "reduction",
+  "github_handle": "chrisstampar",
+  "models_or_engines": [
+    "claude-opus-5.5",
+    "FLINT (python-flint 0.9.0)",
+    "PARI/GP (cypari2)",
+    "C (exhaustive search, certificate check)"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5.5",
+  "model_provider": "anthropic",
+  "date": "2026-12-08",
+  "problem_id": "ARXC-30165",
+  "summary": "Exact conditions, for every odd m, under which Q2 and Q3 hold for the ternary cyclic code C(1,e), e = (3^(m-1)-1)/2 + 3^h + 1 (Ding-Helleseth Open Problem 9), for 20 infinite families: h = 0..9 and h = m-10..m-1. 13 of them (h = 4..9, h = m-10..m-4) are new; e.g. h = 6 fails iff 7 | m or 9 | m, h = m-5 fails iff 81 | m. For prime m the only failure in every family is h = m-1, and an exhaustive search of every h at every odd m <= 19 agrees, supporting the conjecture that for prime m, C(1,e) is optimal iff h != m-1. Family results are exact factorizations over GF(3) with quadratic-character tests, computed with FLINT and again with PARI/GP (20/20 agree), and checked against the exhaustive search (148 comparisons covering all 99 pairs (m, h) with odd 3 <= m <= 19). Write-up: artifacts/chrisstampar-dh9-families-and-prime-conjecture/SOLUTION.md. The conjecture is not proved.",
+  "artifact_file": "artifacts/chrisstampar-dh9-families-and-prime-conjecture/results.json",
+  "reduction": {
+    "target": "Ding-Helleseth 9th Open Problem (ARXC-30165): classify (m, h) for optimality of C(1,e), e = (3^(m-1)-1)/2 + 3^h + 1",
+    "argument": "For odd m, e is even and not in C_1, and |C_e| = m for prime m >= 5 (k-sandhu's merged reduction), so at prime m optimality is equivalent to Q2 and Q3 having only trivial solutions. Let N = 3^m - 1 and eta the quadratic character, x^(N/2) = eta(x). Cubing is a bijection of GF(3^m). For fixed h, 3e = N/2 + 3^(h+1) + 2, so x^(3e) = eta(x) x^2 x^T with T = 3^(h+1) and (x+1)^T = x^T + 1; with s0 = eta(x), s1 = eta(x+1), the cubed equations (the character split of k-sandhu's merged reduction, here applied to new families) are s1 (x+1)^2 (x^T+1) -+ (s0 x^2 x^T + 1) = 0. For fixed k = m - h, 3^k e = N/2 + 2*3^(k-1) + 1 (mod N), giving s1 (x+1)^t -+ (s0 x^t + 1) = 0 with t = 2*3^(k-1) + 1. These eight polynomials per family do not depend on m. A root theta of an irreducible factor of degree d lies in GF(3^m) iff d | m, and for odd m, eta_m(theta) = eta_d(theta) (m/d odd), computed as theta^((3^d-1)/2) mod the factor. So each factor is a genuine solution for every odd multiple of d or for none, and Q2/Q3 hold at odd m iff no 'bad' odd degree divides m. Factoring once gives the exact condition for all odd m. Factorizations and character tests for all 20 families were computed with FLINT and independently with PARI/GP, with identical bad-factor multisets; an exhaustive Zech-logarithm count over GF(3^m) for every h and odd m = 3..19 agrees in all 148 family-versus-search comparisons, covering all 99 pairs (m, h) with odd 3 <= m <= 19. Conditions: h = 0, 1, 3, 7 and k = 2, 9 never fail; h = 2, 5, 8 and k = 4, 7, 10 fail iff 3 | m; h = 4, 9 and k = 6 iff 5 | m; h = 6 iff 7 | m or 9 | m; k = 3 iff 9 | m; k = 5 iff 81 | m; k = 8 iff 7 | m; k = 1 always. Hence at prime m only h = m - 1 fails in these families, which with the exhaustive search for m <= 19 supports the conjecture: for prime m >= 5, C(1,e) is optimal iff h != m - 1. Composite-m failures found are all subfield-inherited (k-sandhu's lifting): from h = -1 mod d for a divisor d >= 3 of m, or from (9,6) (found by k-sandhu) and (81,76), the only failures not explained by h = -1 mod d. Families k = 3, 5, 7 have bad factors of degree 9, 81, 729, and k = 9 has none; (729,722) already fails because 722 = -1 mod 3. Open: the conjecture for 10 <= h <= m - 11, and |C_e| = m for composite m."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Exact all-odd-m conditions for 13 new infinite families of h (h = 4..9, h = m-10..m-4) and a conjecture for prime m verified for all h at m <= 19; previously h = 0..3, m-3..m-1 and a few middle values were settled.",
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "arXiv:2511.01306 (Zheng, He, Liao): h = (m+3)/2, (m-3)/2, (m+1)/3 at prime m",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "ARXC-30165/k-sandhu-dh9-frobenius-linear-reduction (merged): h = 0, m-2, m-1, even m, subfield lifting",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "Liu, Cao, Lu (Des. Codes Cryptogr. 88, 2020) and Liu, Liu (AAECC): cited by arXiv:2506.09651 and arXiv:2511.01306 as studying these problems for special h; not reviewed here (paywalled)",
+        "relation": "related"
+      }
+    ],
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web search",
+      "github PRs and issues of this repository"
+    ]
+  },
+  "impact": {
+    "what": "Found exactly when the two key equations have only trivial solutions for 20 families of a well-known ternary code family, 13 of them new (at prime m, exactly when the codes are optimal), with strong evidence that at prime m only h = m - 1 fails.",
+    "why_it_matters": "It narrows the prime-m case of Ding and Helleseth's 9th open problem to a single clean conjecture, which gives anyone attempting a proof a precise target.",
+    "honest_size": "brick",
+    "honest_size_reason": "Exact infinite-family answers and a sharp, well-tested conjecture, obtained by extending k-sandhu's character-split method, but no proof of the general case.",
+    "if_scaled": "Extending the family method to larger h, or turning the factor structure into a proof, could settle the prime case of the problem.",
+    "limits": "Does not prove the conjecture for 10 <= h <= m - 11. Results are computational (two independent libraries agree). |C_e| = m at composite m is not proved."
+  },
+  "references": [
+    "https://arxiv.org/abs/2511.01306",
+    "https://doi.org/10.1109/TIT.2013.2260795"
+  ]
+}
