@@ -1936,7 +1936,7 @@ function bindChrome() {
   if (sel) sel.addEventListener("change", e => {
     state.lang = e.target.value; localStorage.setItem("unsolved_lang", state.lang); applyLanguage();
   });
-  window.addEventListener("resize", () => { updateNavIndicator(); if (window.innerWidth > 780) toggleDrawer(false); });
+  window.addEventListener("resize", () => { updateNavIndicator(); if (!tg?.offsetWidth) toggleDrawer(false); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateNavIndicator);
   document.addEventListener("pointermove", e => {
     const c = e.target.closest && e.target.closest(".card, .gy-item, .how-card, .podium-card, .explore-card, .pipe-step");
@@ -2589,7 +2589,7 @@ function renderBenchmark() {
         <div><dt>${esc(u.bm_checked)}</dt><dd>${num(cov.machine_checked_total)}</dd></div>
         <div><dt>${esc(u.bm_without)}</dt><dd>${num(cov.machine_checked_without_model)}</dd></div>
       </dl>
-      <a href="${ROUTES.verified}?scope=all">${esc(u.bm_view_all)} →</a>
+      <a href="${ROUTES.verified}?scope=all">${esc(u.bm_view_all)}&nbsp;→</a>
       <a href="/data/benchmark.json" download>${esc(u.bm_data)}</a>
     </aside>` : ""}
     ${rows.length ? `
