@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30062",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36.0 and Mathlib"
+  ],
+  "summary": "Answers García's Questions 1 and 2: every summable power schedule fails on a fixed finite-dimensional input, while h(m)=m+1 gives error at most 1/sqrt(m) for all m and 1/sqrt(m+1) for m at least 3. Classifies all universally convergent convex schedules and proves the uniform exponent optimal. The Lean certificate checks the Hilbert-space energy calculation and supporting identities.",
+  "date": "2026-11-30",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-greedy-relaxation-schedules/README.md",
+  "proof_file": "artifacts/noeloo6-greedy-relaxation-schedules/GreedyEnergy.lean",
+  "references": [
+    "https://doi.org/10.1186/s13660-025-03254-1",
+    "https://people.math.sc.edu/devore/publications/nlacta.pdf",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXM-30062/relaxation-schedules",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46359036974",
+    "https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/ARXM-30062/aghilliotti-almost-not-semigreedy.json"
+  ],
+  "reduction": {
+    "target": "an energy recurrence and a scalar step-size criterion",
+    "argument": "The Hilbert-space energy inequality bounds the greedy trajectory by a scalar recursion. Necessity follows from fixed low-dimensional examples. Evaluating the recursion gives the improved schedule constant and classifies universal convergence."
+  }
+}
