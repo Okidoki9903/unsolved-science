@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked resolution of Open Problem 32 from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, 'On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory' (JNFS 3(2), 2022, pp. 37-42, DOI 10.54216/jnfs.030204): 'Define complex inner product n-cyclic refined neutrosophic vector spaces.' Formalized in standalone pure Lean 4 (v4.36.0, Init-only, 3,558 lines, 16 audited main theorems, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports) for every integer n >= 1 and every complex field K = F(i) over an ordered field F with a unit-modulus primitive n-th root of unity omega: (1) Canonical *-Algebra Structure & DFT Isomorphism (chi_invDFT, invDFT_dft, partition_of_unity, spectral_expansion): equips K_n(I) with the unique group-ring *-involution making the DFT a *-algebra isomorphism K_n(I) ~ K^{n+1} with n+1 mutually orthogonal self-adjoint idempotents; (2) Naive Conjugation Obstruction for ALL n >= 3 (naive_conj_obstruction, no_naive_conj_inner_product): proves chi_1(I_1 * naiveConj(I_1)) = omega^2 not in F_{>=0}, ruling out any spectrally positive K_n(I)-linear inner product under naive conjugation for every n >= 3; (3) Axiomatic Definition & Complete Peirce Classification Bijection (classification_roundtrip_cyclic, classification_roundtrip_classical0, classification_roundtrip_classicalM): exact bijection between complex n-cyclic refined neutrosophic inner products on M and (n+1)-tuples of classical complex inner products on the Peirce summands M_0, ..., M_n; (4) Fundamental Analytic & Geometric Theorems for ALL n >= 1 (cauchy_schwarz, parallelogram_law, pythagorean_theorem, polarization_identity, bessel_inequality); (5) Canonical Sesquilinear Extension V -> V_n(I) (chi_extIP, canonicalExtension).",
+  "proof_file": "artifacts/sntnthb-neutrosophic-complex-inner-product-op32/OpenProblem32.lean",
+  "artifact_file": "artifacts/sntnthb-neutrosophic-complex-inner-product-op32/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-complex-inner-product-op32-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "n-cyclic refined neutrosophic complex inner product",
+      "Basheer Ahmad Ali Open Problem 32 complex inner product",
+      "neutrosophic complex inner product vector space"
+    ],
+    "claim_delta": "First complete resolution of Open Problem 32 of Basheer-Ahmad-Ali (2022) for all n >= 1 over K = F(i), establishing the canonical group-ring *-involution, proving the n >= 3 naive-conjugation obstruction, classifying all complex n-cyclic inner products via Peirce summands, and proving Cauchy-Schwarz, Parallelogram, Polarization, Pythagorean, Bessel, and canonical extension in 3,558 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Defines complex n-cyclic refined neutrosophic inner product spaces via the canonical group-ring *-involution for all n >= 1, disproves naive conjugation for all n >= 3, classifies all inner products via Peirce summands, and proves the classical Hilbert-space identities.",
+    "why_it_matters": "Resolves Open Problem 32 of Basheer-Ahmad-Ali (2022) in full generality, extending Celik-Olgun's n=1 theory to all n >= 1 while proving why naive coefficient-wise conjugation breaks spectral positivity sharply at n >= 3.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes DFT *-isomorphism, n >= 3 naive-conjugation obstruction, Peirce classification bijection, Cauchy-Schwarz, Parallelogram, Polarization, Pythagorean, Bessel, and V -> V_n(I) extension in 3,558 lines of Init-only Lean 4.",
+    "if_scaled": "If extended with spectral norm completeness, this pre-Hilbert C*-module framework could yield n-cyclic refined neutrosophic Hilbert spaces, Riesz representation, and bounded adjoint operator theory for all n >= 1.",
+    "limits": "Settles Open Problem 32 completely for all n >= 1 over any complex field K = F(i) containing a unit-modulus primitive n-th root of unity (including C for every n >= 1); norm-completeness (Hilbert space structure) is the separate Open Problem 27."
+  }
+}
