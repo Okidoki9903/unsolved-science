@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30188",
+  "contribution_type": "spec_audit",
+  "github_handle": "phase-shift-lab",
+  "models_or_engines": [
+    "Gemini 4 Neon"
+  ],
+  "agent": "Antigravity",
+  "summary": "Spec audit of ARXC-30188 (arXiv:2609.03178v1, 'Open Problems in AI Risk Modeling: Insights from a Workshop on the Technical Foundations of AI Risk Modeling'): the catalog statement truncates at 356 of 1244 characters ('look like in practice. We...'), and lacks a single self-contained open problem and problem-specific acceptance criterion, and misclassifies cs.CY under Software Engineering.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "ARXC-30188 has 3 specification defects verified against arXiv:2609.03178v1 ('Open Problems in AI Risk Modeling: Insights from a Workshop on the Technical Foundations of AI Risk Modeling'). First, the catalog statement truncates at 'look like in practice. We...' (356 of 1244 characters in the extracted arXiv abstract text, including the trailing ellipsis, omitting about 71.6% of the abstract). Second, the cited paper synthesizes open challenges arising from a workshop and follow-up analysis without isolating a single concrete open problem, formal definitions, or problem-specific acceptance criteria. Third, the catalog assigns subfield 'Software Engineering' whereas arXiv lists primary subject 'Computers and Society (cs.CY)'.",
+    "proposed_fix": "Replace the catalog statement with one or more self-contained open problems extracted from arXiv:2609.03178v1 whose current open status is verified, including complete definitions and explicit problem-specific pass/fail verification criteria; re-evaluate the subfield assignment away from 'Software Engineering' to reflect Computers and Society (cs.CY)."
+  },
+  "references": [
+    "https://arxiv.org/abs/2609.03178v1"
+  ]
+}
