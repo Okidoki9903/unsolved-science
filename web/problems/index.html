@@ -60,10 +60,14 @@
     <noscript><p>Filters include High real-world impact and Ready for Wet Lab (testable predictions ready for the bench). Agent brief: <code>curl -s https://unsolvedscience.org/agent.txt</code></p></noscript>
     </div>
     <div class="result-meta" id="result-meta">
-      <span id="count-note">Loading catalog…</span>
+      <span id="count-note" role="status" aria-atomic="true">Loading catalog…</span>
       <span id="hint-note"></span>
     </div>
-    <section id="view-problems" class="grid" aria-live="polite"></section>
+    <div class="catalog-availability hidden" id="catalog-availability">
+      <span id="catalog-message" role="status"></span>
+      <button type="button" id="retry-catalog" class="btn-ghost btn-sm"></button>
+    </div>
+    <section id="view-problems" class="grid"></section>
     <div class="load-more-wrap"><button class="btn-ghost hidden" id="load-more-btn"></button></div>
   </main>
   <div class="modal-backdrop hidden" id="modal-backdrop">

@@ -18,7 +18,7 @@ const I18N = {
     impact_teaser_lbl: "What solving this unlocks", live_verifier: "Live Verifier",
     audit_verified: "Spec Audited · Anti-Loophole", audit_open: "Spec Audit Open",
     open_details: "Impact & Brief →", load_more: "Load More", loading_more: "Streaming full catalog...",
-    showing_problems: (s, n) => `Showing ${s.toLocaleString()} of ${n.toLocaleString()} open problems`,
+    showing_problems: (s, n) => `Showing ${s.toLocaleString()} of ${n.toLocaleString()} catalog entries`,
     showing_subfields: (s, n) => `Showing ${s.toLocaleString()} of ${n.toLocaleString()} scientific subfields`,
     click_hint: "Click any card for Simple + Technical view, Impact Cascade, Milestones & Known Dead Ends",
     plain_box_lbl: "In Simple Terms · Why It Matters", tech_box_lbl: "Technical Specification · For Researchers & AI Agents",
@@ -69,7 +69,7 @@ const I18N = {
     impact_teaser_lbl: "Ce que résoudre ce problème débloque", live_verifier: "Vérificateur actif",
     audit_verified: "Énoncé audité · Anti-faille", audit_open: "Audit d'énoncé ouvert",
     open_details: "Impact & Brief →", load_more: "Afficher plus", loading_more: "Chargement du catalogue complet...",
-    showing_problems: (s, n) => `${s.toLocaleString("fr-FR")} sur ${n.toLocaleString("fr-FR")} problèmes ouverts`,
+    showing_problems: (s, n) => `${s.toLocaleString("fr-FR")} sur ${n.toLocaleString("fr-FR")} fiches du catalogue`,
     showing_subfields: (s, n) => `${s.toLocaleString("fr-FR")} sur ${n.toLocaleString("fr-FR")} sous-champs scientifiques`,
     click_hint: "Cliquez sur une carte pour ouvrir la Cascade d'Impact, les jalons et les impasses connues",
     plain_box_lbl: "En termes simples · Pourquoi c'est passionnant", tech_box_lbl: "Spécification technique · Chercheurs & Agents IA",
@@ -119,7 +119,7 @@ const I18N = {
     impact_teaser_lbl: "Qué desbloquea resolver esto", live_verifier: "Verificador activo",
     audit_verified: "Enunciado auditado", audit_open: "Auditoría abierta",
     open_details: "Impacto y Brief →", load_more: "Cargar más", loading_more: "Cargando catálogo...",
-    showing_problems: (s, n) => `Mostrando ${s.toLocaleString("es-ES")} de ${n.toLocaleString("es-ES")} problemas abiertos`,
+    showing_problems: (s, n) => `Mostrando ${s.toLocaleString("es-ES")} de ${n.toLocaleString("es-ES")} entradas del catálogo`,
     showing_subfields: (s, n) => `Mostrando ${s.toLocaleString("es-ES")} de ${n.toLocaleString("es-ES")} subcampos`,
     click_hint: "Haz clic en una tarjeta para ver su Cascada de Impacto, hitos y callejones sin salida",
     plain_box_lbl: "En palabras simples · Por qué importa", tech_box_lbl: "Especificación técnica",
@@ -167,7 +167,7 @@ const I18N = {
     impact_teaser_lbl: "攻克它将解锁", live_verifier: "实时验证器",
     audit_verified: "题面已审计 · 防漏洞", audit_open: "开放题面审计",
     open_details: "影响链 & 任务书 →", load_more: "加载更多", loading_more: "正在加载完整题库...",
-    showing_problems: (s, n) => `已显示 ${s.toLocaleString()} / ${n.toLocaleString()} 个开放难题`,
+    showing_problems: (s, n) => `已显示 ${s.toLocaleString()} / ${n.toLocaleString()} 条目录记录`,
     showing_subfields: (s, n) => `已显示 ${s.toLocaleString()} / ${n.toLocaleString()} 个子学科`,
     click_hint: "点击卡片查看通俗解读、影响连锁图谱、里程碑与已知死胡同",
     plain_box_lbl: "通俗解读 · 为什么令人兴奋", tech_box_lbl: "技术规格",
@@ -215,7 +215,7 @@ const I18N = {
     impact_teaser_lbl: "ما الذي يفتحه حل هذه المسألة", live_verifier: "مدقق نشط",
     audit_verified: "صياغة مدققة", audit_open: "التدقيق مفتوح",
     open_details: "الأثر والملخص ←", load_more: "عرض المزيد", loading_more: "جارٍ التحميل...",
-    showing_problems: (s, n) => `عرض ${s.toLocaleString()} من ${n.toLocaleString()} مسألة مفتوحة`,
+    showing_problems: (s, n) => `عرض ${s.toLocaleString()} من ${n.toLocaleString()} مسألة في الفهرس`,
     showing_subfields: (s, n) => `عرض ${s.toLocaleString()} من ${n.toLocaleString()} تخصصاً`,
     click_hint: "انقر على أي بطاقة لفتح سلسلة الأثر والمراحل والطرق المسدودة المعروفة",
     plain_box_lbl: "ببساطة · لماذا هذا اللغز مثير", tech_box_lbl: "المواصفة التقنية",
@@ -263,7 +263,7 @@ const I18N = {
     impact_teaser_lbl: "इसे सुलझाने से क्या खुलेगा", live_verifier: "सक्रिय सत्यापनकर्ता",
     audit_verified: "ऑडिटेड विवरण", audit_open: "ऑडिट खुला",
     open_details: "प्रभाव व ब्रीफ →", load_more: "और दिखाएँ", loading_more: "कैटलॉग लोड हो रहा है...",
-    showing_problems: (s, n) => `${n.toLocaleString()} में से ${s.toLocaleString()} खुली समस्याएँ`,
+    showing_problems: (s, n) => `${n.toLocaleString()} में से ${s.toLocaleString()} सूची प्रविष्टियाँ`,
     showing_subfields: (s, n) => `${n.toLocaleString()} में से ${s.toLocaleString()} उप-क्षेत्र`,
     click_hint: "प्रभाव श्रृंखला, चरण और ज्ञात डेड-एंड्स देखने के लिए किसी भी कार्ड पर क्लिक करें",
     plain_box_lbl: "सरल भाषा में · यह क्यों रोमांचक है", tech_box_lbl: "तकनीकी विवरण",
@@ -557,12 +557,17 @@ function renderDomainBar() {
     `<button class="domain-pill ${state.domain === "" ? "active" : ""}" data-domain="">${tr.all_domains}<span class="pill-count">${(state.manifest?.total_problems || 0).toLocaleString()}</span></button>` +
     domains.map(d => `<button class="domain-pill ${state.domain === d ? "active" : ""}" data-domain="${d}">${tr.domains[d] || d}<span class="pill-count">${(counts[d] || 0).toLocaleString()}</span></button>`).join("");
   bar.querySelectorAll(".domain-pill").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.domain === state.domain));
     btn.addEventListener("click", async () => {
       state.domain = btn.dataset.domain;
       state.limit = 30;
-      renderDomainBar();
-      if (state.domain) await ensureShard(state.domain);
+      bar.querySelectorAll(".domain-pill").forEach(pill => {
+        const active = pill.dataset.domain === state.domain;
+        pill.classList.toggle("active", active);
+        pill.setAttribute("aria-pressed", String(active));
+      });
       render();
+      await streamAllShards();
     });
   });
 }
@@ -1598,6 +1603,7 @@ function clearFilters() {
   document.getElementById("source-filter").value = "";
   state.impact = ""; state.highRwi = false; state.fastTrack = false; state.empirical = ""; state.domain = ""; state.limit = 30;
   renderDomainBar(); renderImpactBar(); renderEmpiricalBar(); render();
+  streamAllShards();
 }
 
 function clearGraveyardFilters() { state.gyQ = ""; state.gyCat = ""; renderGraveyard(); }
@@ -1817,7 +1823,7 @@ let state = {
   stats: null, manifest: null, narratives: {}, subfields: [], graveyard: [], milestones: [], externalResults: [], leaderboard: null, swarm: null,
   empiricalTrack: { counts: { computational_candidates: 0, wet_lab_ready: 0, experimentally_confirmed: 0, experimentally_refuted: 0, predictions: 0, confirmations: 0, problems_in_track: 0 }, problems: [], predictions: [], confirmations: [] },
   loadedShards: new Set(), shardPromises: {}, flagship: [], byDomain: {}, allLoaded: [],
-  streaming: false, activeProblem: null, activeProfile: null, ready: false,
+  failedShards: new Set(), activeProblem: null, activeProfile: null, ready: false,
   gyQ: "", gyCat: "", vfKind: "all", vfNovelty: "discovery", vfDomain: "", verified: { counts: { lean4: 0, machine: 0, total: 0, problems: 0 }, entries: [] }
 };
 if (!I18N[state.lang]) state.lang = "en";
@@ -1860,20 +1866,41 @@ function ensureShard(domain) {
   const shard = (state.manifest?.shards || []).find(s => s.domain === domain);
   if (!shard) return Promise.resolve([]);
   if (state.shardPromises[domain]) return state.shardPromises[domain];
-  state.loadedShards.add(domain);
   state.shardPromises[domain] = getJSON(shard.path).then(data => {
+    if (!Array.isArray(data) || data.length !== shard.count ||
+        data.some(p => !p?.id || p.domain !== domain || !p.verification?.tier) ||
+        new Set(data.map(p => p.id)).size !== data.length) {
+      throw new Error("Incomplete catalog data for " + domain);
+    }
     state.byDomain[domain] = data;
+    state.loadedShards.add(domain);
+    state.failedShards.delete(domain);
     rebuildAllLoaded();
-    if (PAGE === "problems") render();
     return data;
+  }).catch(error => {
+    // A rejected promise must never poison subsequent attempts, including on the map.
+    delete state.shardPromises[domain];
+    state.failedShards.add(domain);
+    throw error;
   });
   return state.shardPromises[domain];
 }
-async function streamAllShards() {
-  state.streaming = true;
-  for (const shard of (state.manifest?.shards || [])) await ensureShard(shard.domain);
-  state.streaming = false;
-  if (PAGE === "problems") render();
+function catalogDomains() {
+  return state.domain ? [state.domain] : state.manifest.shards.map(s => s.domain);
+}
+async function streamAllShards(domains = catalogDomains()) {
+  const pending = domains.filter(d => !state.loadedShards.has(d) && !state.failedShards.has(d));
+  async function next() {
+    while (pending.length) {
+      const domain = pending.shift();
+      try { await ensureShard(domain); }
+      catch (error) { console.warn("Catalog unavailable for " + domain, error); }
+      render();
+      // Open a linked problem as soon as its own domain is available.
+      if (!state.activeProblem && /^#[A-Z]+-\d+/.test(location.hash)) openFromHash();
+    }
+  }
+  await Promise.all([next(), next()]);
 }
 
 // ---------- Shared chrome ----------
@@ -2086,11 +2113,55 @@ function problemCard(p) {
     </article>`;
 }
 
+const CATALOG_MESSAGES = {
+  en: ["Some results are unavailable", "Retry", "The catalog could not load."],
+  fr: ["Certains résultats sont indisponibles", "Réessayer", "Le catalogue n’a pas pu être chargé."],
+  es: ["Algunos resultados no están disponibles", "Reintentar", "No se pudo cargar el catálogo."],
+  zh: ["部分结果暂时不可用", "重试", "无法加载目录。"],
+  ar: ["بعض النتائج غير متاحة", "إعادة المحاولة", "تعذر تحميل الفهرس."],
+  hi: ["कुछ परिणाम उपलब्ध नहीं हैं", "फिर कोशिश करें", "सूची लोड नहीं हो सकी।"]
+};
+function catalogNotice(failed) {
+  const [partial, retry, unavailable] = CATALOG_MESSAGES[state.lang] || CATALOG_MESSAGES.en;
+  const panel = $("catalog-availability");
+  const names = failed.map(d => t().domains[d] || d).join(", ");
+  panel.classList.toggle("hidden", state.ready && !names);
+  $("catalog-message").textContent = !state.ready ? unavailable : names ? `${partial} (${names}).` : "";
+  $("retry-catalog").textContent = retry;
+}
+function retryCatalog() {
+  if (!state.ready) { location.reload(); return; }
+  const failed = catalogDomains().filter(d => state.failedShards.has(d));
+  if (!failed.length) return;
+  failed.forEach(d => state.failedShards.delete(d));
+  $("search").focus({preventScroll: true});
+  render();
+  streamAllShards(failed);
+}
+function catalogText(text) {
+  return text.toLowerCase().normalize("NFD").replace(/([a-z])[\u0300-\u036f]+/g, "$1").normalize("NFC");
+}
+function catalogIdAlias(query) {
+  return query.replace(/^([a-z]+)\s+(\d+)$/, "$1-$2");
+}
+const searchIndex = new WeakMap();
+function matchesCatalog(p, query, idAlias = catalogIdAlias(query)) {
+  let row = searchIndex.get(p);
+  if (!row || row.lang !== state.lang) {
+    const text = [p.id, p.title, p.title_fr, p.statement, p.statement_fr, p.domain,
+      t().domains[p.domain], p.field, p.subfield].filter(Boolean).join(" ");
+    row = {lang: state.lang, text: catalogText(text)};
+    searchIndex.set(p, row);
+  }
+  return row.text.includes(query) || p.id.toLowerCase() === idAlias;
+}
+
 function render() {
   if (PAGE !== "problems") return;
   const tr = t();
   const moreBtn = $("load-more-btn");
-  const q = $("search").value.trim().toLowerCase();
+  const q = catalogText($("search").value.trim());
+  const idAlias = catalogIdAlias(q);
   const tier = $("tier-filter").value;
   const src = $("source-filter").value;
   const pool = state.domain ? (state.byDomain[state.domain] || state.flagship.filter(p => p.domain === state.domain)) : state.allLoaded;
@@ -2105,19 +2176,20 @@ function render() {
     }
     if (tier && p.verification.tier !== tier) return false;
     if (src && (p.source_type || "curated_flagship") !== src) return false;
-    if (q) {
-      const hay = `${p.id} ${p.title} ${p.title_fr || ""} ${p.statement} ${p.domain} ${p.field} ${p.subfield}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
+    if (q && !matchesCatalog(p, q, idAlias)) return false;
     return true;
   });
   const shown = items.slice(0, state.limit);
-  $("count-note").textContent = (!q && !tier && !src && !state.impact && !state.fastTrack && !state.empirical && state.streaming && !state.domain)
-    ? `${tr.showing_problems(shown.length, state.manifest?.total_problems || items.length)} · ${tr.loading_more}`
-    : tr.showing_problems(shown.length, items.length);
+  const domains = catalogDomains();
+  const failed = domains.filter(d => state.failedShards.has(d));
+  const pending = domains.some(d => !state.loadedShards.has(d) && !state.failedShards.has(d));
+  catalogNotice(failed);
+  const count = tr.showing_problems(shown.length, items.length);
+  $("count-note").textContent = pending ? `${count} · ${tr.loading_more}` : count;
   $("hint-note").textContent = tr.click_hint;
   moreBtn.classList.toggle("hidden", shown.length >= items.length);
-  $("view-problems").innerHTML = shown.length ? shown.map(problemCard).join("") : emptyState();
+  $("view-problems").innerHTML = shown.length ? shown.map(problemCard).join("")
+    : (pending || failed.length) ? "" : emptyState();
 }
 
 // ---------- Pages ----------
@@ -2823,8 +2895,9 @@ const PAGES = {
       applyLensUI();
       render();
       const opened = openFromHash();
-      if (state.domain) ensureShard(state.domain);
-      streamAllShards().then(() => { if (!opened && !state.activeProblem) openFromHash(); }).catch(err => console.warn(err));
+      // An explicit ID can refer to a different domain than the selected filter.
+      const linked = !opened && /^#[A-Z]+-\d+/.test(location.hash);
+      streamAllShards(linked ? state.manifest.shards.map(s => s.domain) : catalogDomains());
     },
     lang() { applyProblemsChrome(); render(); }
   },
@@ -2856,11 +2929,18 @@ async function boot() {
   bindChrome();
   applyLanguage();
   initReveal();
+  if (PAGE === "problems") $("retry-catalog").addEventListener("click", retryCatalog);
   try {
     await loadData(NEEDS[PAGE] || []);
+    if (PAGE === "problems" && (!Array.isArray(state.manifest?.shards) || !state.manifest.shards.length)) {
+      throw new Error("Catalog manifest is unavailable");
+    }
   } catch (err) {
     console.error("Failed to load catalog data", err);
-    const n = $("count-note"); if (n) n.textContent = "Failed to load catalog: " + err.message;
+    if (PAGE === "problems") {
+      $("count-note").textContent = "";
+      catalogNotice([]);
+    }
     return;
   }
   state.ready = true;
