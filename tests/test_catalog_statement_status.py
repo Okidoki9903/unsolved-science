@@ -53,5 +53,76 @@ class CatalogStatementStatusTests(unittest.TestCase):
         self.assertIn(".stub-badge", styles)
 
 
+class CatalogBrowserTests(unittest.TestCase):
+    def test_incomplete_shards_recovery_and_localized_search(self) -> None:
+        import subprocess
+
+        app = (ROOT / "web" / "assets" / "app.js").read_text(encoding="utf-8")
+        page = (ROOT / "web" / "problems" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="retry-catalog"', page)
+        self.assertIn('id="catalog-message" role="status"', page)
+        script = "\n".join([
+            app[app.index("function ensureShard("):app.index("// ---------- Shared chrome")],
+            app[app.index("function catalogText("):app.index("function render() {")],
+            r"""
+            const assert = require("node:assert/strict");
+            const location = {hash:""}, render = () => {}, rebuildAllLoaded = () => {};
+            const names = ["Physical Sciences", "Health Sciences", "Formal Sciences"];
+            const state = {
+              domain: "", lang: "fr", manifest: {shards: names.map(domain => ({domain,path:domain,count:2}))},
+              shardPromises: {}, loadedShards: new Set(), failedShards: new Set(), byDomain: {}
+            };
+            const t = () => ({domains: {"Health Sciences": state.lang === "fr" ? "Sciences de la santé" : "Health Sciences"}});
+            const calls = [], warnings = [];
+            console.warn = message => warnings.push(message);
+            const row = (id, domain) => ({id, title: "Bound", domain, verification: {tier:"tier1_formal"}});
+            let failed = true;
+            async function getJSON(path) {
+              calls.push(path);
+              if (failed && path === names[0]) throw new Error("fixture outage");
+              if (failed && path === names[1]) return [];
+              return [row("FORM-21939",path),row("FORM-22222",path)];
+            }
+            async function run() {
+              const pair = [ensureShard(names[2]), ensureShard(names[2])];
+              assert.equal(pair[0], pair[1]);
+              await Promise.all(pair);
+              await streamAllShards();
+              assert.equal(calls.length, 3);
+              assert.deepEqual([...state.loadedShards], [names[2]]);
+              assert.equal(state.failedShards.size, 2);
+              assert.equal(warnings.length, 2);
+              assert.equal(state.shardPromises[names[0]], undefined);
+              assert.equal(state.shardPromises[names[1]], undefined);
+              failed = false;
+              const retry = [...state.failedShards];
+              state.failedShards.clear();
+              await streamAllShards(retry);
+              assert.equal(calls.length, 5);
+              assert.equal(state.loadedShards.size, 3);
+              state.domain = names[1];
+              assert.deepEqual(catalogDomains(), [names[1]]);
+              const item = state.byDomain[names[1]][0];
+              assert.ok(matchesCatalog(item, catalogText("Sciences de la sante")));
+              assert.ok(matchesCatalog(item, catalogText("Sciences de la santé")));
+              assert.ok(matchesCatalog(item, catalogText("FORM 21939")));
+              assert.ok(!matchesCatalog(item, "undefined"));
+              state.lang = "en";
+              assert.ok(!matchesCatalog(item, "sciences de la sante"));
+              assert.ok(matchesCatalog(item, "health sciences"));
+              for (const bad of [null, {}, [item, item], [item, {}], [item, row("X-1",names[0])]]) {
+                delete state.shardPromises[names[1]];
+                state.loadedShards.delete(names[1]);
+                getJSON = async () => bad;
+                await assert.rejects(ensureShard(names[1]), /Incomplete catalog/);
+                assert.ok(!state.loadedShards.has(names[1]));
+              }
+            }
+            run().catch(error => { console.error(error); process.exitCode = 1; });
+            """,
+        ])
+        subprocess.run(["node", "-"], input=script, text=True, check=True)
+
+
 if __name__ == "__main__":
     unittest.main()
