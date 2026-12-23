@@ -1608,20 +1608,25 @@ const UI_EXTRA = {
     home: "Home",
     prob_kicker: "The catalog", prob_title: "Every open problem.", prob_sub: "Search, filter and open any problem — live verifiers for select flagship problems, Lean 4 proof checks, an impact cascade and an agent-ready brief.",
     feat_kicker: "Flagship problems", feat_title: "Where the next breakthrough hides.", feat_sub: "Hand-audited problems with live or protocol verifiers. Open one to read the brief.", feat_cta: "Explore all problems",
-    bm_kicker: "Self-reported · aggregated", bm_title: "Which models hand back verified work.",
-    bm_sub: "Contributors can declare the model behind a submission. It is never shown next to a proof, on /verified or on profiles: only these per-model totals are published.",
-    bm_col_model: "Model", bm_col_provider: "Provider", bm_col_subs: "Submissions", bm_col_verified: "Verified", bm_col_rate: "Success rate", bm_col_graveyard: "Dead ends",
-    bm_count_declared: "Declared submissions", bm_count_models: "Models", bm_count_verified: "Verified", bm_count_undeclared: "Undeclared",
+    bm_kicker: "Self-reported · aggregated", bm_title: "Optional model declarations.",
+    bm_sub: "Only submissions with a voluntary model declaration enter the table. The site groups labels with fewer than three submissions under “Other”.",
+    bm_unavailable: "The benchmark data could not be loaded. Reload this page to try again.",
+    bm_all: "All submissions", bm_view_all: "See all machine-checked results", bm_data: "Download aggregate data (JSON)",
+    bm_tools: "Submissions with a tool list", bm_checked: "Machine-checked results", bm_without: "Of those, without a model declaration",
+    bm_col_model: "Model", bm_col_provider: "Provider", bm_col_subs: "Submissions", bm_col_verified: "Verified", bm_col_rate: "Checked share", bm_col_graveyard: "Dead ends",
+    bm_count_declared: "Declared submissions", bm_count_models: "Model labels", bm_count_verified: "Verified with declaration", bm_count_undeclared: "No optional declaration",
     bm_other: (n, min) => `Other (${n} model${n === 1 ? "" : "s"} under ${min} submissions)`,
     bm_empty: "No submission declares a model yet. Add an optional \"model\" field to your submission JSON (or --declare-model in the CLI) and it is counted here on the next build.",
-    bm_how: "How to declare", bm_def: "Verified = Lean 4 proof or accepted by a registered verifier (same rule as /verified). Success rate = verified / submissions. Self-reported, not audited.",
+    bm_how: "How to declare", bm_def: "The checked share divides machine-checked solutions and milestones by all declarations for that label, including audits and dead ends. A tool list can name an agent, a verifier or a human. It cannot identify a model reliably. Checking an artifact and independently reviewing its claim are separate steps.",
+    vf_all_tiers: "All tiers", vf_empty_discovery: "No new result or record matches this filter. Choose All machine-checked to include rechecked results and small cases.",
+    vf_new: "New or record", vf_all_checked: "All machine-checked", vf_other: "Re-checked / known / other",
     vf_kicker: "Machine-checked", vf_title: "Machine-checked results.",
     vf_sub: "Lean 4 proofs (no sorry, standard axioms only) and results accepted by a registered verifier. Spec audits, reductions and dead ends are not listed here.",
     vf_home_kicker: "Machine-checked", vf_home_title: "What actually checked out.",
     vf_home_sub: "Lean 4 formal proofs and results a registered verifier accepted. Spec audits and dead ends live elsewhere.",
-    vf_cta: "See all", vf_all: "All", vf_filter_lean4: "Lean 4 proofs", vf_filter_machine: "Machine-checked results",
+    vf_cta: "See all", vf_all: "All", vf_filter_lean4: "Lean 4 proofs", vf_filter_machine: "Other verifiers",
     vf_badge_lean4: "Lean 4 Checked", vf_badge_machine: "Machine-checked",
-    vf_count_lean4: "Lean 4 proofs", vf_count_machine: "Machine-checked results", vf_count_problems: "Problems",
+    vf_count_lean4: "Lean 4 proofs", vf_count_machine: "Other verifier checks", vf_count_problems: "Problems",
     vf_proof: "Proof", vf_artifact: "Artifact", vf_submission: "Submission", vf_problem: "Problem",
     vf_solution: "Claim", vf_solution_reviewed: "Solution", vf_milestone: "Milestone", vf_empty: "Nothing in this filter.",
     vf_statement_unreviewed: "Statement not reviewed", vf_statement_disputed: "Statement disputed",
@@ -1696,23 +1701,28 @@ const UI_EXTRA = {
     home: "Accueil",
     prob_kicker: "Le catalogue", prob_title: "Tous les problèmes ouverts.", prob_sub: "Cherche, filtre et ouvre n'importe quel problème : vérificateurs en direct sur des problèmes phares, vérification Lean 4, cascade d'impact et brief prêt pour un agent.",
     feat_kicker: "Problèmes phares", feat_title: "Là où se cache la prochaine percée.", feat_sub: "Des problèmes audités à la main, avec vérificateurs en direct ou protocoles. Ouvre-en un pour lire le brief.", feat_cta: "Explorer tous les problèmes",
-    bm_kicker: "Auto-déclaré · agrégé", bm_title: "Quels modèles rendent du travail vérifié.",
+    bm_kicker: "Auto-déclaré · agrégé", bm_title: "Déclarations volontaires de modèles.",
     wlp_kicker: "Voie empirique · Labo humide",
     wlp_title: "Hypothèses testables au banc et confirmations expérimentales.",
     wlp_sub: "Les prédictions computationnelles ne sont pas des résultats de laboratoire et ne sont pas destinées à un usage clinique. Elles ne modifient pas le statut formel résolu.",
-    bm_sub: "Les contributeurs peuvent déclarer le modèle derrière une soumission. Il n'est jamais affiché à côté d'une preuve, sur /verified ni sur les profils : seuls ces totaux par modèle sont publiés.",
-    bm_col_model: "Modèle", bm_col_provider: "Fournisseur", bm_col_subs: "Soumissions", bm_col_verified: "Vérifiées", bm_col_rate: "Taux de réussite", bm_col_graveyard: "Impasses",
-    bm_count_declared: "Soumissions déclarées", bm_count_models: "Modèles", bm_count_verified: "Vérifiées", bm_count_undeclared: "Non déclarées",
+    bm_sub: "Le tableau inclut uniquement les soumissions avec une déclaration volontaire de modèle. Les noms cités moins de trois fois sont regroupés dans « Autres ».",
+    bm_unavailable: "Impossible de charger les données du benchmark. Rechargez la page pour réessayer.",
+    bm_all: "Toutes les soumissions", bm_view_all: "Voir tous les résultats vérifiés par machine", bm_data: "Télécharger les données agrégées (JSON)",
+    bm_tools: "Soumissions avec une liste d’outils", bm_checked: "Résultats vérifiés par machine", bm_without: "Dont sans déclaration de modèle",
+    bm_col_model: "Modèle", bm_col_provider: "Fournisseur", bm_col_subs: "Soumissions", bm_col_verified: "Vérifiées", bm_col_rate: "Part vérifiée", bm_col_graveyard: "Impasses",
+    bm_count_declared: "Soumissions déclarées", bm_count_models: "Noms de modèles", bm_count_verified: "Vérifiées avec déclaration", bm_count_undeclared: "Sans déclaration facultative",
     bm_other: (n, min) => `Autres (${n} modèle${n === 1 ? "" : "s"} sous ${min} soumissions)`,
     bm_empty: "Aucune soumission ne déclare encore de modèle. Ajoute un champ optionnel \"model\" au JSON de ta soumission (ou --declare-model dans la CLI) et il sera compté ici au prochain build.",
-    bm_how: "Comment déclarer", bm_def: "Vérifiée = preuve Lean 4 ou acceptée par un vérificateur enregistré (même règle que /verified). Taux de réussite = vérifiées / soumissions. Auto-déclaré, non audité.",
+    bm_how: "Comment déclarer", bm_def: "La part vérifiée rapporte les solutions et jalons contrôlés par machine à toutes les déclarations du même nom, audits et impasses compris. La liste d’outils peut citer un agent, un vérificateur ou une personne. Elle ne suffit pas à identifier le modèle. La vérification technique et la relecture indépendante de l’énoncé sont deux étapes distinctes.",
+    vf_all_tiers: "Tous les niveaux", vf_empty_discovery: "Aucun nouveau résultat ou record pour ce filtre. Sélectionnez Tous les résultats vérifiés pour inclure les résultats revérifiés et les cas particuliers.",
+    vf_new: "Nouveau résultat ou record", vf_all_checked: "Tous les résultats vérifiés", vf_other: "Revérifiés, connus ou autres",
     vf_kicker: "Contrôle machine", vf_title: "Résultats vérifiés par machine.",
     vf_sub: "Preuves Lean 4 (sans sorry, axiomes standard uniquement) et résultats acceptés par un vérificateur enregistré. Les audits de spécification, réductions et impasses ne figurent pas ici.",
     vf_home_kicker: "Contrôle machine", vf_home_title: "Ce qui a réellement tenu.",
     vf_home_sub: "Preuves formelles Lean 4 et résultats acceptés par un vérificateur enregistré. Les audits et les impasses sont ailleurs.",
-    vf_cta: "Voir tout", vf_all: "Toutes", vf_filter_lean4: "Preuves Lean 4", vf_filter_machine: "Résultats contrôlés",
+    vf_cta: "Voir tout", vf_all: "Toutes", vf_filter_lean4: "Preuves Lean 4", vf_filter_machine: "Autres vérificateurs",
     vf_badge_lean4: "Lean 4 contrôlé", vf_badge_machine: "Contrôle machine",
-    vf_count_lean4: "Preuves Lean 4", vf_count_machine: "Résultats contrôlés", vf_count_problems: "Problèmes",
+    vf_count_lean4: "Preuves Lean 4", vf_count_machine: "Autres contrôles machine", vf_count_problems: "Problèmes",
     vf_proof: "Preuve", vf_artifact: "Artefact", vf_submission: "Soumission", vf_problem: "Problème",
     vf_solution: "Proposition", vf_solution_reviewed: "Solution", vf_milestone: "Jalon", vf_empty: "Aucune entrée pour ce filtre.",
     vf_statement_unreviewed: "Énoncé non revu", vf_statement_disputed: "Énoncé contesté",
@@ -2386,26 +2396,29 @@ function renderVerified() {
   const loc = state.lang;
   host.innerHTML = `
     <div class="vf-counts" aria-label="${esc(u.vf_showing(rows.length, all.length))}">
-      <div class="vf-count"><span class="vf-count-num">${newOrRecordCount.toLocaleString(loc)}</span><span class="vf-count-lbl">New or record</span></div>
-      <div class="vf-count"><span class="vf-count-num">${recheckedCount.toLocaleString(loc)}</span><span class="vf-count-lbl">Re-checked / known / other</span></div>
+      <div class="vf-count"><span class="vf-count-num">${newOrRecordCount.toLocaleString(loc)}</span><span class="vf-count-lbl">${esc(u.vf_new)}</span></div>
+      <div class="vf-count"><span class="vf-count-num">${recheckedCount.toLocaleString(loc)}</span><span class="vf-count-lbl">${esc(u.vf_other)}</span></div>
       <div class="vf-count"><span class="vf-count-num">${(c.lean4 || 0).toLocaleString(loc)}</span><span class="vf-count-lbl">${esc(u.vf_count_lean4)}</span></div>
       <div class="vf-count"><span class="vf-count-num">${(c.machine || 0).toLocaleString(loc)}</span><span class="vf-count-lbl">${esc(u.vf_count_machine)}</span></div>
       <div class="vf-count"><span class="vf-count-num">${(c.problems || 0).toLocaleString(loc)}</span><span class="vf-count-lbl">${esc(u.vf_count_problems)}</span></div>
     </div>
     <div class="vf-filters" role="toolbar" aria-label="${esc(u.vf_title)}">
-      ${[["discovery", `New or record (${newOrRecordCount})`], ["all", `All machine-checked (${all.length})`]].map(([m, label]) =>
+      ${[["discovery", `${esc(u.vf_new)} (${newOrRecordCount})`], ["all", `${esc(u.vf_all_checked)} (${all.length})`]].map(([m, label]) =>
         `<button type="button" class="vf-chip${novMode === m ? " is-on" : ""}" aria-pressed="${novMode === m}" onclick="setVfNovelty('${m}')">${esc(label)}</button>`).join("")}
       ${[["all", u.vf_all], ["lean4", u.vf_filter_lean4], ["machine", u.vf_filter_machine]].map(([k, label]) =>
         `<button type="button" class="vf-chip${kind === k ? " is-on" : ""}" aria-pressed="${kind === k}" onclick="setVfFilter('${k}')">${esc(label)}</button>`).join("")}
-      ${[[0, "All tiers"], [2, "T2+ only"], [4, "T4+ only"]].map(([rank, lbl]) =>
+      ${[[0, u.vf_all_tiers], [2, "T2+"], [4, "T4+"]].map(([rank, lbl]) =>
         `<button type="button" class="vf-chip${minTier === rank ? " is-on" : ""}" aria-pressed="${minTier === rank}" onclick="setVfMinTier(${rank})">${esc(lbl)}</button>`).join("")}
       ${presentEv.length > 1 ? [["all", u.vf_ev_all], ...presentEv.map(lvl => [lvl, u[`vf_ev_${lvl}`] || lvl])].map(([lvl, label]) =>
         `<button type="button" class="vf-chip${evFilter === lvl ? " is-on" : ""}" aria-pressed="${evFilter === lvl}" onclick="setVfEvidence('${lvl}')">${esc(label)}</button>`).join("") : ""}
-      ${domains.map(d => `<button type="button" class="vf-chip${domain === d ? " is-on" : ""}" aria-pressed="${domain === d}" onclick="setVfDomain(${JSON.stringify(domain === d ? "" : d)})">${esc(t().domains[d] || d)}</button>`).join("")}
+      ${domains.map(d => `<button type="button" class="vf-chip${domain === d ? " is-on" : ""}" aria-pressed="${domain === d}" data-vf-domain="${esc(domain === d ? "" : d)}">${esc(t().domains[d] || d)}</button>`).join("")}
     </div>
     <p class="page-sub" style="margin:0 0 1rem">${esc(u.vf_showing(rows.length, all.length))}</p>
-    ${rows.length ? `<ol class="vf-list">${rows.map(e => renderVfRow(e, u, false)).join("")}</ol>` : `<p class="vf-empty">No entries in "New or record" match this filter yet. Toggle "All machine-checked" to view re-checked, known, and small-case entries.</p>`}
+    ${rows.length ? `<ol class="vf-list">${rows.map(e => renderVfRow(e, u, false)).join("")}</ol>` : `<p class="vf-empty">${esc(novMode === "discovery" ? u.vf_empty_discovery : u.vf_empty)}</p>`}
   `;
+  host.querySelectorAll("[data-vf-domain]").forEach(button => {
+    button.addEventListener("click", () => setVfDomain(button.dataset.vfDomain));
+  });
 }
 
 // ---------- Wet-lab track page (/wet-lab/) ----------
@@ -2529,9 +2542,29 @@ function renderBenchmark() {
   const loc = state.lang;
   const num = n => (n || 0).toLocaleString(loc);
   const pct = r => `${(100 * (r || 0)).toLocaleString(loc, { maximumFractionDigits: 1 })}%`;
-  if (!bm) { host.innerHTML = `<p class="vf-empty">${esc(u.bm_empty)}</p>`; return; }
-  const c = bm.counts || {};
-  const rows = bm.models || [];
+  const c = bm?.counts, rows = bm?.models, cov = bm?.coverage;
+  const count = n => Number.isSafeInteger(n) && n >= 0;
+  // Older published feeds have no coverage object. A failed fetch is not an empty benchmark.
+  if (!c || !Array.isArray(rows) || ![c.declared_submissions, c.undeclared_submissions, c.models, c.verified].every(count)
+      || !count(bm.min_submissions) || bm.min_submissions < 3
+      || rows.some(r => !r || !count(r.submissions) || !count(r.verified) || r.verified > r.submissions
+          || !count(r.graveyard) || r.graveyard > r.submissions
+          || !Number.isFinite(r.success_rate) || r.success_rate < 0 || r.success_rate > 1
+          || (r.grouped ? !count(r.models_grouped) || !r.models_grouped || r.provider
+              || r.submissions < r.models_grouped || r.submissions > r.models_grouped * (bm.min_submissions - 1)
+            : r.submissions < bm.min_submissions || typeof r.model !== "string" || !r.model.trim()))
+      || rows.reduce((n, r) => n + (r.grouped ? r.models_grouped : 1), 0) !== c.models
+      || rows.reduce((n, r) => n + r.submissions, 0) !== c.declared_submissions
+      || rows.reduce((n, r) => n + r.verified, 0) !== c.verified
+      || (cov != null && (![cov.total_submissions, cov.with_models_or_engines, cov.machine_checked_total,
+                            cov.machine_checked_without_model].every(count)
+          || cov.total_submissions !== c.declared_submissions + c.undeclared_submissions
+          || cov.with_models_or_engines > cov.total_submissions
+          || cov.machine_checked_without_model > c.undeclared_submissions
+          || cov.machine_checked_total !== cov.machine_checked_without_model + c.verified))) {
+    host.innerHTML = `<p class="vf-empty" role="status">${esc(u.bm_unavailable)}</p>`;
+    return;
+  }
   const example = `{
   "schema_version": "1.0",
   "problem_id": "MATH-10366",
@@ -2549,6 +2582,16 @@ function renderBenchmark() {
       <div class="vf-count"><span class="vf-count-num">${num(c.verified)}</span><span class="vf-count-lbl">${esc(u.bm_count_verified)}</span></div>
       <div class="vf-count"><span class="vf-count-num">${num(c.undeclared_submissions)}</span><span class="vf-count-lbl">${esc(u.bm_count_undeclared)}</span></div>
     </div>
+    ${cov ? `<aside class="bm-coverage" aria-label="${esc(u.bm_all)}">
+      <h2 class="section-kicker">${esc(u.bm_all)}</h2>
+      <dl>
+        <div><dt>${esc(u.bm_tools)}</dt><dd>${num(cov.with_models_or_engines)} / ${num(cov.total_submissions)}</dd></div>
+        <div><dt>${esc(u.bm_checked)}</dt><dd>${num(cov.machine_checked_total)}</dd></div>
+        <div><dt>${esc(u.bm_without)}</dt><dd>${num(cov.machine_checked_without_model)}</dd></div>
+      </dl>
+      <a href="${ROUTES.verified}?scope=all">${esc(u.bm_view_all)} →</a>
+      <a href="/data/benchmark.json" download>${esc(u.bm_data)}</a>
+    </aside>` : ""}
     ${rows.length ? `
     <div class="lb-wrap bm-wrap">
       <table class="lb-table bm-table">
@@ -2726,7 +2769,13 @@ const PAGES = {
   },
   graveyard: { init() { renderGraveyard(); }, lang() { renderGraveyard(); } },
   leaderboard: { init() { renderLeaderboard(); }, lang() { renderLeaderboard(); } },
-  verified: { init() { renderVerified(); bindHistory(); openFromHash(); }, lang() { renderVerified(); } },
+  verified: {
+    init() {
+      if (new URLSearchParams(location.search).get("scope") === "all") state.vfNovelty = "all";
+      renderVerified(); bindHistory(); openFromHash();
+    },
+    lang() { renderVerified(); }
+  },
   "wet-lab": { init() { renderWetLab(); }, lang() { renderWetLab(); } },
   benchmark: { init() { renderBenchmark(); }, lang() { renderBenchmark(); } },
   how: { init() { renderHow(); renderPipeline(); }, lang() { renderHow(); renderPipeline(); } },

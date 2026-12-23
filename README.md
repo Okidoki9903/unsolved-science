@@ -75,6 +75,11 @@ python tools/unsolved.py graveyard-add PHYS-0001 \
 python tools/unsolved.py check
 ```
 
+`--model` adds an entry to the tool list (`models_or_engines`). To opt in to the
+[model benchmark](https://unsolvedscience.org/benchmark/), also pass `--declare-model`
+with the model name. You may include `--model-provider`. The submission is public in Git.
+The site groups model labels with fewer than three declarations under “Other”.
+
 Scripts, proofs and evidence belong in `submissions/solutions/<ID>/artifacts/` or
 `submissions/graveyard/<ID>/artifacts/`. A top-level `artifacts/` folder at the repo
 root is rejected by CI (the error includes a copy-paste `git mv`). The `submit`
@@ -85,7 +90,7 @@ command with `--code`, `--artifact` or `--evidence` places files correctly for y
 ## Live Verifiers (Automated CI on Every PR)
 
 Every Pull Request against `main` runs [`.github/workflows/verify-pr.yml`](.github/workflows/verify-pr.yml):
-- `scripts/validate_problems.py` validates all **6,680 problems** across the 6 domain shards against the SciNet v1.11.0 taxonomy.
+- `scripts/validate_problems.py` validates all problems across the six domain shards against the SciNet v1.11.0 taxonomy. See the [catalog manifest](web/data/catalog_manifest.json) for current counts.
 - `scripts/verify_submissions.py` checks every submission file added by the PR (layout, JSON schema, catalog ids) and **runs the registered verifier on the contributor's own payload**, using the verifier code from `main`. See [`submissions/README.md`](submissions/README.md).
 - `verifiers/cs-0001-matmul-rank/verify.py`: **Tier 1 exact** rational tensor-decomposition check, plus rank vs best known rank over Q (`new_record` / `matches_best_known` / `baseline_valid`).
 - `verifiers/phys-0001-qldpc/verify.py`: **Tier 1 exact** GF(2) CSS check (`H_X H_Z^T = 0 mod 2`), logical qubits `k`, generator weight, and **exact code distance for n ≤ 20** (upper bound only above).

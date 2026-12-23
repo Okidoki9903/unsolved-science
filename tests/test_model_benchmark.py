@@ -10,6 +10,8 @@ from __future__ import annotations
 import copy
 import json
 import os
+import shutil
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -42,6 +44,26 @@ def errors(data: dict) -> list[str]:
 
 
 class ModelFieldValidationTests(unittest.TestCase):
+    def test_cli_keeps_tool_list_separate_from_opt_in(self) -> None:
+        from unittest.mock import patch
+        import unsolved
+
+        args = ["unsolved", "submit-init", BASE["problem_id"], "--type", "spec_audit",
+                "--handle", BASE["github_handle"], "--model", "human", "--model", "lean4",
+                "--agent", "test-client", "--model-provider", SECRET_PROVIDER]
+        for opt_in in (False, True):
+            extra = ["--declare-model", SECRET] if opt_in else []
+            with patch.object(sys, "argv", args + extra), patch.object(unsolved, "_write_and_check", return_value=0) as sink:
+                self.assertEqual(unsolved.main(), 0)
+                data = sink.call_args.args[1]
+            self.assertEqual(data["agent"], "test-client")
+            self.assertEqual(data["models_or_engines"], ["human", "lean4"])
+            if opt_in:
+                self.assertEqual((data["model"], data["model_provider"]), (SECRET, SECRET_PROVIDER))
+            else:
+                self.assertNotIn("model", data)
+                self.assertNotIn("model_provider", data)
+
     def test_field_is_optional(self) -> None:
         self.assertEqual(errors(BASE), [])
 
@@ -137,6 +159,19 @@ class BenchmarkAggregationTests(unittest.TestCase):
         for row in bm["models"]:
             self.assertLessEqual(set(row), allowed)
 
+    def test_coverage_does_not_infer_optional_declaration(self) -> None:
+        rs = [self._fake("m", i=0), self._fake(None, i=1)]
+        rs[1].data["models_or_engines"] = ["legacy model", "Lean 4"]
+        bm = bc.model_benchmark(rs, min_submissions=1)
+        self.assertEqual(bm["coverage"], {
+            "total_submissions": 2,
+            "with_models_or_engines": 2,
+            "machine_checked_total": 0,
+            "machine_checked_without_model": 0,
+        })
+        self.assertEqual(bm["counts"]["undeclared_submissions"], 1)
+        self.assertNotIn("legacy model", json.dumps(bm))
+
     def test_empty_benchmark(self) -> None:
         bm = bc.model_benchmark([])
         self.assertEqual(bm["models"], [])
@@ -163,6 +198,25 @@ class PrivacyTests(unittest.TestCase):
         text = json.dumps(obj, ensure_ascii=False)
         self.assertNotIn(SECRET, text)
         self.assertNotIn(SECRET_PROVIDER, text)
+
+    def test_machine_checked_coverage_includes_non_opt_in(self) -> None:
+        d = {k: v for k, v in self.verified_result.data.items() if k not in ("model", "model_provider")}
+        bm = bc.model_benchmark([result(self.verified_result.path, d)], min_submissions=1)
+        self.assertEqual(bm["counts"]["verified"], 0)
+        self.assertEqual(bm["coverage"]["machine_checked_total"], 1)
+        self.assertEqual(bm["coverage"]["machine_checked_without_model"], 1)
+        self.assertEqual(bm["models"], [])
+
+    def test_coverage_preserves_grouped_privacy_and_matches_showcase(self) -> None:
+        checked = self.verified_result
+        anonymous = {k: v for k, v in checked.data.items() if k not in ("model", "model_provider")}
+        valid = [*self.valid, result(checked.path, anonymous)]
+        bm = bc.model_benchmark(valid)
+        self.assert_no_secret(bm)
+        self.assertTrue(bm["models"][0]["grouped"])
+        self.assertEqual(bm["counts"]["verified"], 1)
+        self.assertEqual(bm["coverage"]["machine_checked_without_model"], 1)
+        self.assertEqual(bm["coverage"]["machine_checked_total"], bc.verified_showcase(valid)["counts"]["total"])
 
     def test_not_on_verified_entries(self) -> None:
         feed = bc.verified_showcase(self.valid)
@@ -194,6 +248,95 @@ class PrivacyTests(unittest.TestCase):
 
 
 class BenchmarkPageTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "Node.js is needed for the UI test")
+    def test_render_coverage_in_both_languages_and_handle_legacy_or_failed_loads(self) -> None:
+        js = (WEB / "assets" / "app.js").read_text(encoding="utf-8")
+
+        def section(start: str, end: str) -> str:
+            return js[js.index(start):js.index(end, js.index(start))]
+
+        harness = "\n".join([
+            'const assert = require("node:assert/strict"), host = {}, state = {lang: "en"};',
+            'const $ = () => host, ROUTES = {verified: "/verified/"};',
+            section("const UI_I18N =", "function t()"),
+            section("function esc(", "function jsAttr("),
+            section("const UI_EXTRA =", "const REDUCED_MOTION"),
+            section("function renderBenchmark()", "function renderFeatured()"),
+            r"""
+            const data = {
+              min_submissions: 3,
+              counts: {declared_submissions: 3, undeclared_submissions: 10, models: 1, verified: 0},
+              models: [{model: "display & label", submissions: 3, verified: 0, success_rate: 0, graveyard: 1}],
+              coverage: {total_submissions: 13, with_models_or_engines: 12, machine_checked_total: 4,
+                         machine_checked_without_model: 4}
+            };
+            function render(feed) {
+              state.benchmark = feed;
+              renderBenchmark();
+              return host.innerHTML;
+            }
+            for (const lang of ["en", "fr"]) {
+              state.lang = lang;
+              const valid = render(data);
+              assert.ok(valid.includes(lang === "fr" ? "Dont sans déclaration de modèle" : "Of those, without a model declaration"));
+              assert.ok(valid.includes("12 / 13") && valid.includes("<dd>4</dd>"));
+              assert.ok(valid.includes("/verified/?scope=all") && valid.includes("display &amp; label"));
+              const old = render({...data, coverage: undefined});
+              assert.ok(old.includes("display &amp; label") && !old.includes("bm-coverage"));
+              const empty = render({min_submissions: 3, models: [], counts: {declared_submissions: 0,
+                undeclared_submissions: 0, models: 0, verified: 0}});
+              assert.ok(empty.includes("--declare-model") && !empty.includes(ui().bm_unavailable));
+              for (const invalid of [null, {}, {...data, models: [null]},
+                    {...data, counts: {...data.counts, models: 4}},
+                    {...data, models: [{...data.models[0], success_rate: 2}]},
+                    {...data, models: [{...data.models[0], grouped: true, models_grouped: 1, provider: "secret"}]},
+                    {...data, coverage: {...data.coverage, machine_checked_total: 0}},
+                    {...data, models: [{model: "secret", submissions: 2, verified: 0}],
+                      counts: {...data.counts, declared_submissions: 2}, coverage: undefined}]) {
+                const message = render(invalid);
+                assert.ok(message.includes(ui().bm_unavailable));
+                assert.ok(!message.includes("secret") && !message.includes("--declare-model"));
+              }
+            }
+            """,
+        ])
+        subprocess.run(["node", "-"], input=harness, text=True, check=True)
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is needed for the UI test")
+    def test_verified_domain_filter_uses_data_and_toggles(self) -> None:
+        js = (WEB / "assets" / "app.js").read_text(encoding="utf-8")
+
+        def section(start: str, end: str) -> str:
+            return js[js.index(start):js.index(end, js.index(start))]
+
+        harness = "\n".join([
+            'const assert = require("node:assert/strict"), state = {lang: "en", vfNovelty: "all"};',
+            section("function esc(", "function jsAttr("),
+            section("function setVfDomain(", "// ---------- Wet-lab track page"),
+            r"""
+            const domain = 'A "quoted" domain & B', listeners = {};
+            const button = { dataset: {vfDomain: domain}, addEventListener(k, cb) {listeners[k] = cb;} };
+            const host = {querySelectorAll(sel) {assert.equal(sel, "[data-vf-domain]"); return [button];}};
+            const $ = () => host, t = () => ({domains: {}}), ui = () => ({vf_showing: (n,m) => n+"/"+m});
+            const VF_DISCOVERY_CLASSES = new Set(), verifiedCounts = () => ({}), vfEvidenceLevel = () => "milestone";
+            const verifiedEntries = () => [{domain, tier_rank: 1}, {domain: "Other", tier_rank: 2}];
+            const renderVfRow = e => "<li>" + esc(e.domain) + "</li>";
+            renderVerified();
+            assert.ok(host.innerHTML.includes('data-vf-domain="A &quot;quoted&quot; domain &amp; B"'));
+            assert.ok(!host.innerHTML.includes('onclick="setVfDomain('));
+            assert.ok(host.innerHTML.includes("2/2"));
+            listeners.click();
+            assert.equal(state.vfDomain, domain);
+            assert.ok(host.innerHTML.includes('aria-pressed="true" data-vf-domain=""'));
+            assert.ok(host.innerHTML.includes("1/2"));
+            button.dataset.vfDomain = "";
+            listeners.click();
+            assert.equal(state.vfDomain, "");
+            assert.ok(host.innerHTML.includes("2/2"));
+            """,
+        ])
+        subprocess.run(["node", "-"], input=harness, text=True, check=True)
+
     def test_page_and_data_hooks(self) -> None:
         html = (WEB / "benchmark" / "index.html").read_text(encoding="utf-8")
         self.assertIn('data-page="benchmark"', html)
@@ -217,6 +360,9 @@ class BenchmarkPageTests(unittest.TestCase):
     def test_docs_mention_the_field(self) -> None:
         self.assertIn("--declare-model", (WEB / "agent.txt").read_text(encoding="utf-8"))
         self.assertIn('"model"', (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8"))
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("--declare-model", readme)
+        self.assertIn("web/data/catalog_manifest.json", readme)
 
 
 if __name__ == "__main__":
