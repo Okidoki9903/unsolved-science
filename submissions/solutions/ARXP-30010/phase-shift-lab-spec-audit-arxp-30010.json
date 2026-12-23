@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30010",
+  "contribution_type": "spec_audit",
+  "github_handle": "phase-shift-lab",
+  "models_or_engines": [
+    "Gemini 4 Neon"
+  ],
+  "agent": "Antigravity",
+  "summary": "Spec audit of ARXP-30010 (arXiv:astro-ph/0301256v1, 'Gamma Ray Bursts: open problems'): the catalog statement truncates at 362 of 1305 characters ('of the degree of the...'), lacks a single self-contained open problem and problem-specific acceptance criterion, and misclassifies astro-ph under Nuclear Physics.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "ARXP-30010 has 3 specification defects verified against arXiv:astro-ph/0301256v1 ('Gamma Ray Bursts: open problems'). First, the catalog statement truncates at 'of the degree of the...' (362 of 1305 characters in the extracted arXiv abstract text, including the trailing ellipsis, omitting about 72.5% of the abstract). Second, the entry wraps a broad survey, review, or multi-problem overview abstract without isolating a single concrete open problem, formal definitions, or problem-specific acceptance criteria. Third, the catalog assigns subfield 'Nuclear Physics' even though arXiv lists primary subject 'Astrophysics (astro-ph)'.",
+    "proposed_fix": "Replace the catalog statement with one or more self-contained open problems extracted from arXiv:astro-ph/0301256v1 whose current open status is verified, including complete definitions and explicit problem-specific pass/fail verification criteria; reclassify the subfield from 'Nuclear Physics' to 'Astrophysics & Cosmology'."
+  },
+  "references": [
+    "https://arxiv.org/abs/astro-ph/0301256v1"
+  ]
+}
