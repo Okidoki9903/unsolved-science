@@ -185,6 +185,15 @@ class ShowcaseFeedTests(unittest.TestCase):
             path = e["submission_path"]
             self.assertIn(path, generated_by_path, f"committed entry missing from generator: {path}")
             gen = generated_by_path[path]
+            # The strict build includes verifier reports. The fast generator
+            # and older snapshots omit them. Validate any published status
+            # against the registered verifier, never against the snapshot itself.
+            if "record_status" in e and "record_status" not in gen:
+                result = bc.sl.check_submission(ROOT / path, bc.verifier_for)
+                self.assertTrue(result.ok, result.errors)
+                status = (result.verifier_report or {}).get("record_status")
+                self.assertTrue(status, f"no verifier record status for {path}")
+                gen = {**gen, "record_status": status}
             # The live generator may attach a newly minted DOI before the
             # committed snapshot is refreshed; compare the rest exactly.
             self.assertEqual(self._strip_doi(e), self._strip_doi(gen))
@@ -194,6 +203,19 @@ class ShowcaseFeedTests(unittest.TestCase):
         self.assertLessEqual(committed["counts"]["total"], generated["counts"]["total"])
         self.assertLessEqual(committed["counts"]["lean4"], generated["counts"]["lean4"])
         self.assertLessEqual(committed["counts"]["machine"], generated["counts"]["machine"])
+
+    def test_strict_record_status_is_replayed_and_checked(self) -> None:
+        entry = next(e for e in self.entries if e["problem_id"] == "CS-0001" and e["kind"] == "machine")
+        result = bc.sl.check_submission(ROOT / entry["submission_path"], bc.verifier_for)
+        self.assertTrue(result.ok, result.errors)
+        strict = bc.verified_showcase([result])
+        record = strict["entries"][0]
+        self.assertTrue(record.get("record_status"))
+        self._assert_committed_subset_of(strict, self.payload)
+        changed = {**strict, "entries": [{**record, "record_status": "invalid-test-value"}]}
+        with self.assertRaises(AssertionError):
+            self._assert_committed_subset_of(changed, self.payload)
+        self.assertNotIn("record_status", entry)
 
     def test_phys_0005_picks_up_official_doi(self) -> None:
         phys = [e for e in self.entries if e["problem_id"] == "PHYS-0005"]
