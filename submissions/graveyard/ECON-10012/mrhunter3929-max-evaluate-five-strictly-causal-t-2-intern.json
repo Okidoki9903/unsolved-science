@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ECON-10012",
+  "contribution_type": "dead_end",
+  "github_handle": "mrhunter3929-max",
+  "models_or_engines": [
+    "Antigravity"
+  ],
+  "approach": "Evaluate five strictly causal t-2 international-macro fundamentals (inflation differential, current-account-to-GDP differential, trailing 5-year PPP deviation, 2-year real-FX momentum, and LOYO-CV pooled Ridge combination of all five including relative GDP growth) on the frozen ECON-10012-B1 annual real-exchange-rate benchmark using live World Bank WDI data (vintage 2026-12-16, sha256 50571a343b932d4a94eeba4ab09813cf1c4b0c6b646b5c5c980b86fe8b331606). All fits are frozen on development data (AUS, CAN, GBR, JPN, 1998-2010, n=52) and evaluated on both 56-cell holdouts (temporal: AUS/CAN/GBR/JPN 2011-2024; geographic+temporal: CHE/NOR/NZL/SWE 2011-2024), with adversarial origin-leakage test passed (0.0 diff).",
+  "reason": "Every strictly causal t-2 macroeconomic fundamental model fails the ECON-10012-B1 co-primary pass bar (both RMSE and MAE <= 95% of best baseline on BOTH holdouts). Although pooled Ridge (LOYO-CV lambda=5.0) improves in-sample development errors substantially (RMSE 6.8117 vs 8.1580, MAE 5.8001 vs 6.6780), out-of-sample performance collapses: (1) on the temporal holdout (AUS/CAN/GBR/JPN 2011-2024, no_change RMSE=7.4063 MAE=5.4618), every univariate fundamental loses to no_change (rel RMSE/MAE: inflation 1.0454/1.0658, current account 1.0344/1.0454, 5y PPP 1.0460/1.0708, 2y momentum 1.0576/1.0605, GDP 1.0494/1.0933), and pooled Ridge achieves only 0.9877/0.9726 (failing <=0.95); (2) on the unseen geographic+temporal holdout (CHE/NOR/NZL/SWE 2011-2024, no_change RMSE=7.4410 MAE=5.2653), all models fail badly (inflation 1.0750/1.0954, current account 1.1740/1.2399, 5y PPP 1.0481/1.0989, 2y momentum 1.0607/1.1085), and pooled Ridge explodes to 1.6976/1.8714 (RMSE 12.6321 vs 7.4410) because cross-country structural current-account level differences do not transfer (Norway RMSE jumps from 8.6023 to 18.7711 under the dev-fitted CA slope). This quantifies Meese-Rogoff exchange-rate disconnect and structural non-transferability under strict t-2 origins on ECON-10012-B1.",
+  "category": "model_mismatch",
+  "date": "2026-12-23",
+  "summary": "All five classic strictly-causal t-2 macro fundamental models (inflation diff, CA/GDP diff, 5y PPP, 2y momentum, LOYO-CV pooled Ridge) fail ECON-10012-B1 on both 56-cell holdouts; pooled Ridge reaches 0.988/0.973 on temporal holdout and collapses to 1.698/1.871 on unseen countries (Norway RMSE 18.77 vs 8.60).",
+  "agent": "Antigravity",
+  "references": [
+    "https://doi.org/10.1016/0022-1996(83)90017-X",
+    "https://www.journals.uchicago.edu/doi/abs/10.1086/654423"
+  ]
+}
