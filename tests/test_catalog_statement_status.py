@@ -62,6 +62,50 @@ class CatalogStatementStatusTests(unittest.TestCase):
 
 
 class CatalogBrowserTests(unittest.TestCase):
+    def test_card_consumes_enter_before_focusing_the_dialog(self) -> None:
+        import subprocess
+
+        app = (ROOT / "web" / "assets" / "app.js").read_text(encoding="utf-8")
+        self.assertIn('onkeydown="onProblemCardKey(event, this)"', app)
+        handler = app[app.index("function onProblemCardKey("):app.index("function problemCard(")]
+        subprocess.run(["node", "-e", handler + """
+            const assert = require("node:assert/strict");
+            const card = {dataset: {id: "FORM-21939"}};
+            const actions = [];
+            const openProblemModal = id => actions.push(id);
+            const key = {key: "Enter", target: card, preventDefault: () => actions.push("prevent")};
+            onProblemCardKey({...key, target: {}}, card);
+            onProblemCardKey({...key, key: "Tab"}, card);
+            assert.deepEqual(actions, []);
+            onProblemCardKey(key, card);
+            assert.deepEqual(actions, ["prevent", "FORM-21939"]);
+            onProblemCardKey({...key, repeat: true}, card);
+            assert.deepEqual(actions, ["prevent", "FORM-21939", "prevent"]);
+        """], check=True)
+
+    def test_catalog_uses_localized_names_and_versioned_assets(self) -> None:
+        page = (ROOT / "web" / "problems" / "index.html").read_text(encoding="utf-8")
+        for key in ("prob_search_label", "map_tiers", "prob_lens_label", "wlp_kicker"):
+            self.assertIn(f'="{key}"', page)
+        for asset in ("app.js", "styles.css"):
+            self.assertIn(f'"/assets/{asset}?v=', page)
+
+    def test_catalog_count_handles_one_result(self) -> None:
+        import re
+        import subprocess
+
+        app = (ROOT / "web" / "assets" / "app.js").read_text(encoding="utf-8")
+        counts = re.findall(r"^    showing_problems: (.*),$", app, flags=re.M)
+        self.assertGreaterEqual(len(counts), 2)
+        script = """
+            const assert = require("node:assert/strict");
+            const en = %s, fr = %s;
+            assert.equal(en(1, 1), "Showing 1 of 1 catalog entry");
+            assert.equal(fr(1, 1), "1 sur 1 fiche du catalogue");
+            assert.equal(en(1, 2), "Showing 1 of 2 catalog entries");
+            assert.equal(fr(1, 2), "1 sur 2 fiches du catalogue");
+        """ % tuple(counts[:2])
+        subprocess.run(["node", "-e", script], check=True)
     def test_incomplete_shards_recovery_and_localized_search(self) -> None:
         import subprocess
 

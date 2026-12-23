@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Open Problems · Unsolved Science</title>
-  <meta name="description" content="Search and filter thousands of open problems across physics, chemistry, biology, medicine, mathematics, computer science, economics and the humanities." />
+  <title>Research catalog · Unsolved Science</title>
+  <meta name="description" content="Search and filter research problems across physics, chemistry, biology, medicine, mathematics, computer science, economics and the humanities." />
   <link rel="canonical" href="https://unsolvedscience.org/problems/" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <meta name="theme-color" content="#000000" />
   <meta property="og:site_name" content="Unsolved Science" />
-  <meta property="og:title" content="Open Problems · Unsolved Science" />
-  <meta property="og:description" content="Search and filter thousands of open problems across physics, chemistry, biology, medicine, mathematics, computer science, economics and the humanities." />
+  <meta property="og:title" content="Research catalog · Unsolved Science" />
+  <meta property="og:description" content="Search and filter research problems across physics, chemistry, biology, medicine, mathematics, computer science, economics and the humanities." />
   <meta property="og:url" content="https://unsolvedscience.org/problems/" />
   <meta property="og:image" content="https://unsolvedscience.org/assets/og-galaxy-v3.jpg?v=3" />
   <meta property="og:image:secure_url" content="https://unsolvedscience.org/assets/og-galaxy-v3.jpg?v=3" />
@@ -21,11 +21,11 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Open Problems · Unsolved Science" />
-  <meta name="twitter:description" content="Search and filter thousands of open problems across physics, chemistry, biology, medicine, mathematics, computer science, economics and the humanities." />
+  <meta name="twitter:title" content="Research catalog · Unsolved Science" />
+  <meta name="twitter:description" content="Search and filter research problems across physics, chemistry, biology, medicine, mathematics, computer science, economics and the humanities." />
   <meta name="twitter:image" content="https://unsolvedscience.org/assets/og-galaxy-v3.jpg?v=3" />
   <link rel="stylesheet" href="/assets/tokens.css" />
-  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="stylesheet" href="/assets/styles.css?v=9309187257f7" />
 </head>
 <body data-page="problems" class="page-problems">
   <header id="site-nav" class="nav"></header>
@@ -38,11 +38,11 @@
     <div class="toolbar-sticky" id="toolbar-sticky">
       <div class="toolbar">
         <div class="search-wrap">
-          <label for="search" class="sr-only">Search open problems</label>
+          <label for="search" class="sr-only" data-ui="prob_search_label">Search the catalog</label>
           <svg class="search-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           <input type="search" class="search-input" id="search" autocomplete="off" />
         </div>
-        <select class="select-ctrl" id="tier-filter" aria-label="Verification tier"></select>
+        <select class="select-ctrl" id="tier-filter" aria-label="Verification tier" data-ui-label="map_tiers"></select>
         <select class="select-ctrl" id="source-filter" aria-label="Source"></select>
         <a class="suggest-problem-link" data-ui="suggest_problem" href="https://github.com/Okidoki9903/unsolved-science/issues/new?template=propose-problem.yml" target="_blank" rel="noopener">Suggest a problem</a>
       </div>
@@ -50,13 +50,13 @@
     <div id="view-controls">
       <div class="top-bar-row">
         <div class="domain-bar" id="domain-bar"></div>
-        <div class="lens-switch" id="lens-switch" role="group" aria-label="Reading mode">
+        <div class="lens-switch" id="lens-switch" role="group" aria-label="Reading mode" data-ui-label="prob_lens_label">
           <button class="lens-btn active" data-lens="simple" id="lens-simple"></button>
           <button class="lens-btn" data-lens="technical" id="lens-technical"></button>
         </div>
       </div>
       <div class="impact-bar" id="impact-bar"></div>
-      <div class="empirical-bar" id="empirical-bar" role="group" aria-label="Empirical / wet-lab track"></div>
+      <div class="empirical-bar" id="empirical-bar" role="group" aria-label="Empirical / wet-lab track" data-ui-label="wlp_kicker"></div>
     <noscript><p>Filters include High real-world impact and Ready for Wet Lab (testable predictions ready for the bench). Agent brief: <code>curl -s https://unsolvedscience.org/agent.txt</code></p></noscript>
     </div>
     <div class="result-meta" id="result-meta">
@@ -75,7 +75,7 @@
   </div>
   <footer id="site-footer" class="site-footer"></footer>
   <script src="/assets/gauges.js" defer></script>
-  <script src="/assets/app.js" defer></script>
+  <script src="/assets/app.js?v=30aae4b142a4" defer></script>
   <script src="/assets/live-feed.js?v=2" defer></script>
 </body>
 </html>
