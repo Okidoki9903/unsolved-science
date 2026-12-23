@@ -684,6 +684,30 @@ class GlobalBudgetTests(unittest.TestCase):
                 self.assertEqual(am.main(["--token", "unused", *args]), 0)
             self.assertEqual(client.merge_calls, 1)
 
+    def test_sweep_resumes_on_first_eligible_pr_after_daily_cap(self):
+        from unittest.mock import Mock
+        client = self.client()
+        client.open_list[0]["draft"] = True
+        client.count_automation_merges_since = Mock(return_value=5)
+        cache = {}
+        results = am.process_queue(client, client.open_list, limits=am.RunLimits(),
+                                   dry_run=False, update_behind=False, status_cache=cache)
+        self.assertEqual([r.number for r in results], [1, 2])
+        self.assertTrue(results[-1].retry_next_sweep)
+        am.advance_sweep(cache, client.open_list, results)
+        self.assertEqual(am.resume_position(cache), (1, None))
+        self.assertEqual(client.merge_calls, 0)
+        self.assertNotIn("2:sha2", cache)
+        client.count_automation_merges_since = Mock(return_value=0)
+        following = client.open_list[1:]
+        retry = am.process_queue(client, following, limits=am.RunLimits(),
+                                 dry_run=False, update_behind=False, status_cache=cache)
+        self.assertEqual([r.number for r in retry], [2])
+        self.assertTrue(retry[0].merged)
+        self.assertEqual(client.merge_calls, 1)
+        am.advance_sweep(cache, following, retry)
+        self.assertEqual(am.resume_position(cache), (2, None))
+
     def test_shared_daily_limit_across_separate_runs_and_authors(self):
         from unittest.mock import Mock
         for prior, expected in [(4, 1), (5, 0), (6, 0)]:
@@ -716,6 +740,21 @@ class GlobalBudgetTests(unittest.TestCase):
                 comment.assert_not_called()
                 self.assertEqual(client.updated, [])
                 self.assertEqual(client.merge_calls, 0)
+
+    def test_canary_skips_all_writes_even_for_a_fully_eligible_head(self):
+        from unittest.mock import patch
+        import os
+        for env, flags in [({"GITHUB_EVENT_NAME": "schedule"}, []),
+                           ({"EVENT_NAME": "workflow_run"}, ["--targeted-only", "--pr", "1"]),
+                           ({}, ["--observe-sweep"]), ({}, ["--observe-sweep", "--pr", "1"])]:
+            client = self.client()
+            with patch.object(am, "GitHubClient", return_value=client), patch.dict(os.environ, env, clear=True), \
+                    patch.object(am, "OBSERVE_AUTOMATIC_RUNS", True), patch.object(client, "post_comment") as comment:
+                self.assertEqual(am.main(["--token", "unused", *flags]), 0)
+                self.assertTrue(client.read_only)
+                self.assertEqual(client.merge_calls, 0)
+                self.assertEqual(client.updated, [])
+                comment.assert_not_called()
 
     def test_simulation_spends_only_virtual_slots(self):
         client = self.client()
@@ -1101,4 +1140,7 @@ class GraphQLCacheAndRebaseTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
+    # CI invokes this file directly. Discovery already loads the separate module.
+    from test_sweep_coverage import SweepCoverage  # noqa: F401
+
     unittest.main()
