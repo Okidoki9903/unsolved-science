@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked resolution of Open Problem 23 from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, 'On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory' (JNFS 3(2), 2022, pp. 37-42, DOI 10.54216/jnfs.030204): 'Can we define a geometrical system of n-cyclic refined neutrosophic points in a similar way of neutrosophic points? Is it Euclidean?' Formalized in standalone pure Lean 4 (v4.36.0, Init-only, 2,844 lines, 15 audited main theorems, standard axioms [propext, Classical.choice, Quot.sound] only, with concrete OrderedField RatQ non-vacuity instance) for every ordered field K, every n >= 1, and every dimension d >= 1: (1) Universal Ring Splitting (phi_mul, psi_phi, phi_psi): K_n(I) ~ K x K[C_n]; (2) Answer to Q1 (YES): constructs the geometrical system of n-cyclic points NCPoint K n d, unimodular lines NCLine K n, canonical K_n(I)-valued bilinear form ncDot and squared distance ncSqDist (symmetry, self-vanishing, translation invariance, quadratic scaling, parallelogram law), plus canonical C_n-involution ncStar, trace ncTrace, and strictly positive-definite K-valued Euclidean inner product traceInner (Parseval ncTrace_mul_star and Cauchy-Schwarz traceInner_cauchy_schwarz); (3) Answer to Q2 (NO — Complete Obstruction Hierarchy & Sharp Dichotomy): Euclid's First Postulate fails for ALL n >= 1 (euclid_first_postulate_fails: O=(0,0) and P=(I_n,0) lie on two distinct unimodular lines Y=0 and (1-I_n)X+Y=0); sharp formal-reality and metric-nondegeneracy dichotomy n <= 2 iff (forall d P, ncSqDist P 0 = 0 -> P = 0) (n1_formally_real, n2_formally_real, ge3_not_formally_real with explicit nonzero isotropic witnesses for odd n >= 3, 4 | n in d=2, and n = 2m with m >= 3 odd); and impossibility of any AH-isometry / injective ring homomorphism K_n(I) -> prod F_s into ordered fields for ALL n >= 3 (ge3_no_ordered_field_product_embedding).",
+  "proof_file": "artifacts/sntnthb-neutrosophic-geometry-op23/NCyclicNeutrosophicGeometry.lean",
+  "artifact_file": "artifacts/sntnthb-neutrosophic-geometry-op23/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-geometry-op23-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "n-cyclic refined neutrosophic geometry Euclidean",
+      "Basheer Ahmad Ali Open Problem 23 neutrosophic points",
+      "refined neutrosophic Euclidean geometry AH-isometry"
+    ],
+    "claim_delta": "First complete resolution of Open Problem 23 of Basheer-Ahmad-Ali (2022) for arbitrary ordered fields K, all n >= 1, and all d >= 1, establishing the geometrical system (Q1: YES) and the exact non-Euclidean obstruction hierarchy (Q2: NO: Euclid I failure for all n >= 1, sharp n <= 2 vs n >= 3 formal-reality/metric dichotomy, and AH-isometry impossibility for all n >= 3) in 2,844 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Constructs n-cyclic refined neutrosophic point geometry over K_n(I)^d (Q1: YES) and disproves its Euclidean nature (Q2: NO) via Euclid I failure for all n >= 1, a sharp n <= 2 vs n >= 3 metric/formal-reality dichotomy, and AH-isometry impossibility for all n >= 3.",
+    "why_it_matters": "Resolves Open Problem 23 of Basheer-Ahmad-Ali (2022) in full generality, explaining why Abobala-Hatip's n=1 AH-isometry method extends to n=2 but breaks down irreparably for every n >= 3, while constructing a scalar trace-involution Euclidean inner product.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes K_n(I) geometry, Euclid I failure for all n >= 1, the sharp n <= 2 vs n >= 3 dichotomy, AH-isometry impossibility for n >= 3, trace Cauchy-Schwarz, and RatQ non-vacuity in 2,844 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to quadric surfaces, circles, spheres, and hyperbolic or projective neutrosophic planes over K_n(I), this incidence and trace-involution framework directly classifies geometric loci and isometry groups for all n >= 1.",
+    "limits": "Settles Open Problem 23 completely for every ordered field K, every n >= 1, and every dimension d >= 1; scalar Euclidean structure holds for all n >= 1 via traceInner, whereas the ring-valued metric and AH-isometry fail sharply at n >= 3."
+  }
+}
