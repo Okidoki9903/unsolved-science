@@ -19,6 +19,19 @@ Keeping deploy-time rebuilds out of Git prevents merge conflicts across hundreds
 concurrent contributor pull requests. Committed copies in `web/data/` serve as CI baseline
 snapshots and local fallback fixtures.
 
+## Interpreting the model benchmark
+
+The optional `model` declaration controls which submissions enter `benchmark.json`'s
+`models` array. The `coverage` object separately counts all valid submissions
+(`total_submissions`), those with a nonempty tool list (`with_models_or_engines`),
+all entries eligible for `verified.json` (`machine_checked_total`), and those entries
+without a declaration (`machine_checked_without_model`). Add `counts.verified` to
+the last count to recover the total. Tool lists can mix clients, people and verifiers.
+
+Older snapshots may lack `coverage`. Rebuild the full feed before comparing counts.
+`generated_at` records the build time. `latest_submission_date` and the legacy
+`updated_at` refer to the latest dated declaration, falling back to the seed date.
+
 ## Regenerating locally
 
 ```bash
