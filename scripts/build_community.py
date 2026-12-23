@@ -643,10 +643,9 @@ def graveyard_entries(valid: list[sl.Result]) -> list[dict[str, Any]]:
 def model_benchmark(valid: list[sl.Result], min_submissions: int = BENCHMARK_MIN_SUBMISSIONS) -> dict[str, Any]:
     """Aggregated per-model benchmark from the optional, self-reported `model` field.
 
-    Privacy by construction: rows carry only counts. No handle, problem id, path or date
-    of any single submission is emitted, and models with fewer than `min_submissions`
-    declared submissions are folded into one "other" row so a rare model cannot be traced
-    back to one contribution. The field is never copied anywhere else in web/data.
+    Group labels with fewer than `min_submissions` declarations under "other".
+    Omit handles, problem ids and submission paths from this aggregate feed.
+    The original submission files remain public in Git.
 
       submissions   merged contributions declaring this model (all types, dead ends included)
       verified      of those, the ones that qualify for /verified (Lean 4 proof or accepted by a registered verifier)
@@ -655,8 +654,14 @@ def model_benchmark(valid: list[sl.Result], min_submissions: int = BENCHMARK_MIN
     """
     groups: dict[str, dict[str, Any]] = {}
     undeclared = 0
+    tool_metadata = 0
+    machine_checked_total = 0
     dates: list[str] = []
     for r in valid:
+        if r.data.get("models_or_engines"):
+            tool_metadata += 1
+        checked = bool(classify_verified(ROOT / r.path, r.data, r.verifier_report))
+        machine_checked_total += int(checked)
         decl = sl.declared_model(r.data)
         if decl is None:
             undeclared += 1
@@ -670,7 +675,7 @@ def model_benchmark(valid: list[sl.Result], min_submissions: int = BENCHMARK_MIN
         if provider:
             g["providers"][provider.casefold()] += 1
         g["submissions"] += 1
-        if classify_verified(ROOT / r.path, r.data, r.verifier_report):
+        if checked:
             g["verified"] += 1
         if r.contribution_type == "dead_end":
             g["graveyard"] += 1
@@ -705,16 +710,19 @@ def model_benchmark(valid: list[sl.Result], min_submissions: int = BENCHMARK_MIN
     if small:
         rows.append(row("other", "", small, grouped=True, models_grouped=len(small)))
     declared = sum(g["submissions"] for g in groups.values())
+    checked_declared = sum(g["verified"] for g in groups.values())
     latest_date = max(dates) if dates else SEED_DATE
     return {
         "updated_at": latest_date,
         "latest_submission_date": latest_date,
         "generated_at": _build_timestamp(),
         "note": (
-            "Self-reported and aggregated. Contributors may declare the model that produced a submission "
-            "(optional 'model' field). It is never shown next to a proof, on /verified or on profiles: only these totals are published. "
-            f"Models with fewer than {min_submissions} declared submissions are grouped as 'other'. "
-            "Verified = Lean 4 proof or accepted by a registered verifier (same rule as /verified)."
+            "This table summarizes voluntary model declarations. The underlying submission files are public. "
+            f"Labels with fewer than {min_submissions} declarations are grouped as 'other'. "
+            "Each checked share uses all submissions declaring that label as its denominator. "
+            "Coverage follows the /verified classification across all submissions. "
+            "The separate models_or_engines field may include clients, humans and verifiers. "
+            "These counts cannot authenticate model identity, establish a performance ranking or replace independent review."
         ),
         "min_submissions": min_submissions,
         "counts": {
@@ -722,7 +730,13 @@ def model_benchmark(valid: list[sl.Result], min_submissions: int = BENCHMARK_MIN
             "undeclared_submissions": undeclared,
             "models": len(groups),
             "models_listed": sum(1 for x in rows if not x.get("grouped")),
-            "verified": sum(g["verified"] for g in groups.values()),
+            "verified": checked_declared,
+        },
+        "coverage": {
+            "total_submissions": len(valid),
+            "with_models_or_engines": tool_metadata,
+            "machine_checked_total": machine_checked_total,
+            "machine_checked_without_model": machine_checked_total - checked_declared,
         },
         "models": rows,
     }

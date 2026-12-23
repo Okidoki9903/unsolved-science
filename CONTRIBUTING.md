@@ -133,10 +133,18 @@ python tools/unsolved.py submit <ID> --type lab_confirmation \
 "model_provider": "your-provider"
 ```
 
-Plain text only (max 80 / 60 characters, no HTML). It is **never** shown next to your proof, on `/verified` or on
-your profile or the leaderboard. The build only publishes per-model totals (submissions, verified, success rate,
-dead ends) at [/benchmark/](https://unsolvedscience.org/benchmark/) and `web/data/benchmark.json`; models with
-fewer than 3 declared submissions are grouped as "other". `models_or_engines` keeps its current meaning.
+Use plain text only (80 characters for the model and 60 for the provider, no HTML).
+The submission JSON is public in Git. The website displays model labels only as aggregates on
+[/benchmark/](https://unsolvedscience.org/benchmark/) and in [the JSON feed](https://unsolvedscience.org/data/benchmark.json).
+It groups labels with fewer than three declarations under "other".
+The checked share for each label divides machine-checked solutions and milestones by all submissions
+declaring that label, including audits and dead ends. This observational share cannot establish a performance ranking.
+
+The separate `models_or_engines` list can include model names, agent clients, proof engines and human work.
+Only a voluntary `model` declaration contributes to the table. The feed's `coverage` counts all valid submissions,
+those with a tool list, all results in the machine-checked showcase, and the subset without a declaration.
+The site never infers model identity from tools or displays a declaration next to an individual result or profile.
+Machine checks alone cannot establish model provenance, novelty or fidelity to the intended statement.
 
 Check a file exactly like CI does: `python tools/unsolved.py check submissions/solutions/<ID>/<you>-<slug>.json`
 

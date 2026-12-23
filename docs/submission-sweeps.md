@@ -4,6 +4,24 @@ The scheduled sweep walks open PRs in creation order. Completed decisions advanc
 
 The current workflow sets a maximum of 200 inspections, one automated merge per run and five per UTC day, including targeted runs. The separate ceiling of 200 per author cannot override these global limits. These are ceilings. Review rules, API budgets and actual scheduler availability can lower throughput considerably. Do not infer completed sweeps from the cron interval.
 
+## Canary and recovery
+
+During rollout, `OBSERVE_AUTOMATIC_RUNS = True` makes automatic runs read-only.
+The scheduled job inspects at most 50 PRs, saving only an independent observation
+checkpoint in the existing Actions cache. Targeted completions simulate only their
+own head. An explicit `--dry-run` or `AUTO_MERGE_DRY_RUN=true` never saves progress.
+An explicit zero merge cap pauses all processing. Manual dispatch continues to
+default to dry-run. To observe locally, pass `--observe-sweep --status-cache PATH`
+with a read-only token. The transport also refuses REST writes and GraphQL mutations.
+
+Check for `mode=observe`, no writes, cache save/restore, and the next window's
+`resume_after` matching the previous `last_completed`. Review the individual skip
+reasons, any retry, API reserves and simulated candidates before promotion.
+Promotion requires a separate reviewed change to the rollout gate. It never occurs
+automatically. The production sweep starts from its own checkpoint, so no PR is
+passed over because it was observed. Reverting the gate returns to observation.
+The extra checkpoint is inert to older code. No workflow permissions change.
+
 ## Reading the summary
 
 - The listed count describes the window. Decisions include cheap skips, cached skips and a possible budget stop.

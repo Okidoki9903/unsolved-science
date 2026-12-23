@@ -741,6 +741,21 @@ class GlobalBudgetTests(unittest.TestCase):
                 self.assertEqual(client.updated, [])
                 self.assertEqual(client.merge_calls, 0)
 
+    def test_canary_skips_all_writes_even_for_a_fully_eligible_head(self):
+        from unittest.mock import patch
+        import os
+        for env, flags in [({"GITHUB_EVENT_NAME": "schedule"}, []),
+                           ({"EVENT_NAME": "workflow_run"}, ["--targeted-only", "--pr", "1"]),
+                           ({}, ["--observe-sweep"]), ({}, ["--observe-sweep", "--pr", "1"])]:
+            client = self.client()
+            with patch.object(am, "GitHubClient", return_value=client), patch.dict(os.environ, env, clear=True), \
+                    patch.object(am, "OBSERVE_AUTOMATIC_RUNS", True), patch.object(client, "post_comment") as comment:
+                self.assertEqual(am.main(["--token", "unused", *flags]), 0)
+                self.assertTrue(client.read_only)
+                self.assertEqual(client.merge_calls, 0)
+                self.assertEqual(client.updated, [])
+                comment.assert_not_called()
+
     def test_simulation_spends_only_virtual_slots(self):
         client = self.client()
         results = am.process_queue(client, client.open_list, limits=None, dry_run=True, update_behind=False)

@@ -87,6 +87,10 @@ DEFAULT_MAX_MERGES_PER_AUTHOR_DAY = 200
 GRAPHQL_PAGE_SIZE = 50
 MAX_CACHE_ENTRIES = 4000
 RESUME_KEY = "_sweep_v2"
+OBSERVE_KEY = "_observe_sweep_v1"
+OBSERVE_LIMIT = 50
+# Rollout gate: no automatic repository writes until the canary has been reviewed.
+OBSERVE_AUTOMATIC_RUNS = True
 SEARCH_STOP_REMAINING = 2
 
 OPEN_PRS_GRAPHQL_QUERY = """
@@ -249,10 +253,11 @@ def save_status_cache(path: str | pathlib.Path | None, cache: dict[str, str]) ->
     if not path:
         return
     p = pathlib.Path(path)
-    # Preserve the sweep position even if targeted events add thousands of skips.
-    trimmed = dict([(k, v) for k, v in cache.items() if k != RESUME_KEY][-(MAX_CACHE_ENTRIES - 1):])
-    if RESUME_KEY in cache:
-        trimmed[RESUME_KEY] = cache[RESUME_KEY]
+    # Both positions survive even when targeted events add thousands of skips.
+    positions = {k: cache[k] for k in (RESUME_KEY, OBSERVE_KEY) if k in cache}
+    skips = [(k, v) for k, v in cache.items() if k not in positions]
+    trimmed = dict(skips[-(MAX_CACHE_ENTRIES - len(positions)):])
+    trimmed.update(positions)
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_suffix(p.suffix + ".tmp")
     tmp.write_text(json.dumps(trimmed, indent=2) + "\n", encoding="utf-8")
@@ -833,6 +838,8 @@ class GitHubClient:
         self.rate_remaining: int | None = None
         self.rate_reset: int | None = None
         self.min_remaining = RATE_LIMIT_STOP_REMAINING
+        self.read_only = False
+        self.graphql_remaining: int | None = None
         self.search_remaining: int | None = None
         self.search_reset: int | None = None
 
@@ -874,6 +881,8 @@ class GitHubClient:
         body: dict[str, Any] | None = None,
         extra_headers: dict[str, str] | None = None,
     ) -> Any:
+        if self.read_only and method != "GET":
+            raise RuntimeError("repository writes disabled in simulation")
         url = path if path.startswith("http") else f"{self.api_root}{path}"
         data = None if body is None else json.dumps(body).encode("utf-8")
         headers = {
@@ -966,7 +975,11 @@ class GitHubClient:
         return self._paginate(f"/repos/{self.repo}/pulls?state=open&sort=created&direction=asc")
 
     def graphql(self, query: str, variables: dict[str, Any]) -> dict[str, Any]:
-        """Execute a GitHub GraphQL query (separate 5,000 pts/hr budget from REST)."""
+        """Execute a query. GraphQL has a separate budget from REST."""
+        if self.read_only and not query.lstrip().startswith("query"):
+            raise RuntimeError("GraphQL writes disabled in simulation")
+        if rate_limit_budget_exhausted(self.graphql_remaining, RATE_LIMIT_STOP_REMAINING):
+            raise RateLimitBudgetExhausted(self.graphql_remaining or 0, resource="graphql")
         url = f"{self.api_root}/graphql"
         data = json.dumps({"query": query, "variables": variables}).encode("utf-8")
         headers = {
@@ -978,17 +991,20 @@ class GitHubClient:
         req = urllib.request.Request(url, data=data, headers=headers, method="POST")
         try:
             with urllib.request.urlopen(req, timeout=45) as resp:
+                self.graphql_remaining, _ = parse_rate_limit_headers(resp.headers)
                 raw = json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             payload = exc.read().decode("utf-8", errors="replace")
             if self._is_rate_limit_response(exc.code, payload):
-                raise RateLimitBudgetExhausted(0, None) from exc
+                raise RateLimitBudgetExhausted(0, resource="graphql") from exc
             raise GitHubError(exc.code, exc.reason, payload) from exc
         except (OSError, ValueError) as exc:
             raise GitHubError(0, f"graphql request failed: {exc}") from exc
         if not isinstance(raw, dict):
             raise GitHubError(200, "invalid graphql response")
         if raw.get("errors"):
+            if any(isinstance(e, dict) and e.get("type") == "RATE_LIMITED" for e in raw["errors"]):
+                raise RateLimitBudgetExhausted(0, resource="graphql")
             raise GitHubError(200, f"graphql errors: {raw['errors'][:2]}")
         return raw.get("data") or {}
 
@@ -998,6 +1014,7 @@ class GitHubClient:
         prs: list[dict[str, Any]] = []
         cursor = after
         seen_cursors = {after} if after else set()
+        seen_numbers: set[int] = set()
         page_size = GRAPHQL_PAGE_SIZE
         while len(prs) < max_prs:
             batch = min(page_size, max_prs - len(prs))
@@ -1010,6 +1027,7 @@ class GitHubClient:
                 if exc.status not in {502, 503, 504} or batch <= 10:
                     raise
                 # Retry this page once with a smaller nested query before REST fallback.
+                print(f"GraphQL {exc.status} on {batch} PRs, retrying this page with 10", flush=True)
                 page_size = 10
                 continue
             conn = ((data.get("repository") or {}).get("pullRequests")) or {}
@@ -1026,6 +1044,9 @@ class GitHubClient:
                 token = edge.get("cursor") if isinstance(edge, dict) else None
                 if not isinstance(token, str) or not token or token in seen_cursors:
                     raise GitHubError(200, "invalid or repeated sweep cursor")
+                if node["number"] in seen_numbers:
+                    raise GitHubError(200, "repeated PR in GraphQL sweep")
+                seen_numbers.add(node["number"])
                 seen_cursors.add(token)
                 prs.append(dict(normalize_graphql_pr(node), _cursor=token))
             if not page_info.get("hasNextPage"):
@@ -1589,9 +1610,12 @@ def select_prs(
             if not resume[0] or resume[1]:
                 return client.list_open_prs_graphql(max_prs=max_inspect, after=resume[1]), False
         except GitHubError as exc:
+            if exc.status in (401, 403, 429):
+                raise
             print(f"GraphQL sweep unavailable ({exc}); falling back to REST list_open_prs", flush=True)
-    remaining = sorted((pr for pr in client.list_open_prs() if pr["number"] > resume[0]),
-                       key=lambda pr: pr["number"])
+    # An open/close between REST pages can repeat a boundary row.
+    by_number = {pr["number"]: pr for pr in client.list_open_prs() if pr["number"] > resume[0]}
+    remaining = [by_number[n] for n in sorted(by_number)]
     if remaining:
         remaining[-1] = dict(remaining[-1], _end_of_sweep=True)
     return remaining[:max_inspect], False
@@ -1736,6 +1760,11 @@ def process_queue(
             results.append(MergeResult(number, False, str(exc), sha, retry_next_sweep=True))
             break
         except GitHubError as exc:
+            if exc.status in {0, 401, 403, 429, 500, 502, 503, 504}:
+                # No decision was possible. Stop before repeating a failing request
+                # on the rest of the queue and revisit this PR next time.
+                results.append(MergeResult(number, False, str(exc), sha, retry_next_sweep=True))
+                break
             result = MergeResult(number, False, str(exc), sha)
         results.append(result)
     return results
@@ -1756,7 +1785,9 @@ def main(argv: list[str] | None = None) -> int:
                         help="JSON file caching permanent skip decisions keyed by pr_number:head_sha")
     parser.add_argument("--max-per-day", type=int, default=None,
                         help="Global UTC cap on automated PR merges to main")
-    parser.add_argument("--dry-run", action="store_true", help="evaluate only; do not merge or comment")
+    parser.add_argument("--dry-run", action="store_true", help="evaluate only, never persist progress")
+    parser.add_argument("--observe-sweep", action="store_true",
+                        help="read-only canary using a separate checkpoint (up to 50 PRs)")
     parser.add_argument("--token", default="", help="override token (default: GITHUB_TOKEN env)")
     parser.add_argument(
         "--max-merges",
@@ -1794,9 +1825,23 @@ def main(argv: list[str] | None = None) -> int:
         print("error: GITHUB_TOKEN is not set", file=sys.stderr)
         return 2
 
-    max_inspect = args.max_inspect or env_int("MAX_INSPECT_PER_RUN", DEFAULT_MAX_INSPECT_PER_RUN)
-    status_cache = load_status_cache(args.status_cache)
+    max_inspect = args.max_inspect if args.max_inspect is not None else env_int("MAX_INSPECT_PER_RUN", DEFAULT_MAX_INSPECT_PER_RUN)
+    if max_inspect < 1:
+        parser.error("max-inspect must be positive")
+    event = os.environ.get("GITHUB_EVENT_NAME") or os.environ.get("EVENT_NAME")
+    automatic = OBSERVE_AUTOMATIC_RUNS and event in ("schedule", "workflow_run")
+    targeted_request = bool(args.sha or args.pr or args.targeted_only)
+    observe = (args.observe_sweep or automatic) and not targeted_request
+    simulation = args.dry_run or args.observe_sweep or automatic
+    cache = load_status_cache(args.status_cache)
+    # Do not cache simulated skips or move production's cursor in observation mode.
+    status_cache = cache.copy() if simulation else cache
+    if observe:
+        max_inspect = min(max_inspect, OBSERVE_LIMIT)
+        status_cache[RESUME_KEY] = cache.get(OBSERVE_KEY, "{}")
+    start = resume_position(status_cache)
     client = GitHubClient(token, args.repo)
+    client.read_only = simulation
     try:
         prs, targeted = select_prs(
             client,
@@ -1805,7 +1850,7 @@ def main(argv: list[str] | None = None) -> int:
             head=args.head or None,
             targeted_only=args.targeted_only,
             max_inspect=max_inspect,
-            resume=resume_position(status_cache),
+            resume=start,
         )
     except RateLimitBudgetExhausted as exc:
         print(f"rate-limit guard: {exc}", flush=True)
@@ -1821,22 +1866,36 @@ def main(argv: list[str] | None = None) -> int:
         max_inspect=max_inspect,
         max_per_author_day=args.max_per_author_day or env_int("MAX_MERGES_PER_AUTHOR_DAY", DEFAULT_MAX_MERGES_PER_AUTHOR_DAY),
     )
-    print(f"targeted={targeted} simulation={args.dry_run} run={run_cap} day={day_cap} "
-          f"max-inspect={max_inspect} cached-skips={len(status_cache)}", flush=True)
+    mode = "dry-run" if simulation else "live"
+    if observe and not args.dry_run:
+        mode = "observe"
+    print(f"mode={mode} targeted={targeted} simulation={simulation} run={run_cap} day={day_cap} "
+          f"max-inspect={max_inspect} resume_after={start[0]}", flush=True)
 
     results = process_queue(
         client,
         prs,
-        dry_run=args.dry_run,
+        dry_run=simulation,
         limits=limits,
-        update_behind=targeted and not args.dry_run,
+        update_behind=targeted and not simulation,
         status_cache=status_cache,
     )
-    if not args.dry_run:
+    if observe and not targeted and not args.dry_run:
+        advance_sweep(status_cache, prs, results)
+        if resume_position(status_cache)[0]:
+            cache[OBSERVE_KEY] = status_cache[RESUME_KEY]
+        else:
+            cache.pop(OBSERVE_KEY, None)
+        save_status_cache(args.status_cache, cache)
+    elif not simulation:
         if not targeted:
-            advance_sweep(status_cache, prs, results)
-        save_status_cache(args.status_cache, status_cache)
+            advance_sweep(cache, prs, results)
+        save_status_cache(args.status_cache, cache)
     print(f"queue: listed={len(prs)} decisions={len(results)} "
+          f"first={prs[0]['number'] if prs else 0} distinct={len({r.number for r in results})} "
+          f"retry={sum(r.retry_next_sweep for r in results)} "
+          f"would_merge={sum(r.reason.startswith('dry-run: would rebase-merge') for r in results)} "
+          f"graphql_remaining={getattr(client, 'graphql_remaining', None)} "
           f"cached={sum(r.reason.startswith('cached skip:') for r in results)} "
           f"last_completed={resume_position(status_cache)[0]} "
           f"core_remaining={getattr(client, 'rate_remaining', None)} "
