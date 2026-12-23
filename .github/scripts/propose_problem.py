@@ -760,7 +760,10 @@ class GitHubClient:
 
     def upsert_issue_comment(self, number: int, body: str) -> dict[str, Any]:
         for comment in self.list_issue_comments(number):
-            if MARKER in (comment.get("body") or ""):
+            if ((comment.get("user") or {}).get("login") == "github-actions[bot]"
+                    and (comment.get("body") or "").startswith(MARKER)):
+                if comment["body"].replace("\r\n", "\n").strip() == body.strip():
+                    return comment
                 return self._request(
                     "PATCH",
                     f"/repos/{self.repo}/issues/comments/{comment['id']}",
@@ -809,9 +812,10 @@ class GitHubClient:
             if exc.status != 422:
                 raise
 
-    def find_open_pr(self, head_branch: str) -> dict[str, Any] | None:
+    def find_proposal_pr(self, head_branch: str) -> dict[str, Any] | None:
         owner = self.repo.split("/")[0]
-        q = urllib.parse.urlencode({"head": f"{owner}:{head_branch}", "state": "open"})
+        q = urllib.parse.urlencode({"head": f"{owner}:{head_branch}", "state": "all",
+                                    "sort": "created", "direction": "desc", "per_page": 1})
         prs = self._request("GET", f"/repos/{self.repo}/pulls?{q}")
         return prs[0] if prs else None
 
@@ -826,13 +830,8 @@ class GitHubClient:
         return self._request(
             "PATCH",
             f"/repos/{self.repo}/pulls/{number}",
-            {"title": title, "body": body, "state": "open"},
+            {"title": title, "body": body},
         )
-
-    def close_pr(self, number: int, comment: str | None = None) -> None:
-        self._request("PATCH", f"/repos/{self.repo}/pulls/{number}", {"state": "closed"})
-        if comment:
-            self._request("POST", f"/repos/{self.repo}/issues/{number}/comments", {"body": comment})
 
     def dispatch_workflow(self, workflow: str, ref: str) -> None:
         try:
@@ -866,30 +865,77 @@ def run_git(args: list[str], *, cwd: Path, check: bool = True) -> subprocess.Com
     )
 
 
+REVIEW_WARNING = (
+    "> [!WARNING]\n"
+    "> The source issue changed and needs review. Check it before merging this older snapshot.\n\n"
+)
+
+
+def review_body(problem: dict[str, Any], issue_number: int, head: str) -> str:
+    return pr_body(problem, issue_number) + f"\n<!-- generated-proposal-head: {head} -->"
+
+
+def generated_head(pr: dict[str, Any], issue_number: int, repo: str, base: str) -> str | None:
+    """Allow edits only while the bot's last review snapshot is intact."""
+    head = pr.get("head") or {}
+    sha = head.get("sha") or ""
+    if (pr.get("state") != "open" or (pr.get("user") or {}).get("login") != "github-actions[bot]"
+            or (pr.get("base") or {}).get("ref") != base
+            or head.get("ref") != f"{BRANCH_PREFIX}{issue_number}"
+            or (head.get("repo") or {}).get("full_name") != repo
+            or not re.fullmatch("[0-9a-f]{40}", sha)):
+        return None
+    body = (pr.get("body") or "").replace("\r\n", "\n").strip().removeprefix(REVIEW_WARNING)
+    try:
+        old, _ = json.JSONDecoder().raw_decode(body.partition("```json\n")[2])
+        if (isinstance(old, dict) and old.get("proposed_in_issue") == issue_number
+                and old.get("source_type") == SOURCE_TYPE and pr.get("title") == pr_title(old)
+                and body == review_body(old, issue_number, sha)):
+            return sha
+    except (KeyError, ValueError, TypeError, IndexError):
+        pass
+    return None
+
+
 def commit_and_push_problem(
     root: Path,
     problem: dict[str, Any],
     issue_number: int,
     base_branch: str,
+    previous: str | None = None,
 ) -> str:
+    """Generate from the trusted checkout. Never check out or overwrite a review branch."""
     branch = f"{BRANCH_PREFIX}{issue_number}"
-    run_git(["fetch", "origin", base_branch], cwd=root)
-    run_git(["checkout", "-B", branch, f"origin/{base_branch}"], cwd=root)
+
+    def git(*args: str) -> str:
+        return run_git(list(args), cwd=root).stdout.strip()
+
+    base = git("rev-parse", "HEAD")
+    if git("status", "--porcelain", "--untracked-files=no"):
+        raise RuntimeError("Refusing to stage a proposal in a modified checkout")
+    if git("ls-remote", "--exit-code", "origin", f"refs/heads/{base_branch}").split()[0] != base:
+        raise RuntimeError("Default branch changed during evaluation, retry on the latest checkout")
+    remote = git("ls-remote", "origin", f"refs/heads/{branch}").split()
+    if previous and (not remote or remote[0] != previous):
+        raise RuntimeError("Review head changed during evaluation, leaving it for a maintainer")
     shard = add_problem_to_catalog(root, problem)
-    manifest = root / "web" / "data" / "catalog_manifest.json"
-    run_git(["add", "--", str(shard.relative_to(root)), str(manifest.relative_to(root))], cwd=root)
-    status = run_git(["status", "--porcelain"], cwd=root)
-    if not status.stdout.strip():
-        # Identical entry already on the branch; still push to be safe.
-        run_git(["push", "-u", "origin", f"HEAD:{branch}"], cwd=root, check=False)
-        return branch
+    git("add", "--", str(shard.relative_to(root)), "web/data/catalog_manifest.json")
+    tree = git("write-tree")
+    parents = ["-p", base]
+    if remote:
+        git("fetch", "--no-tags", "--depth=1", "origin", f"refs/heads/{branch}")
+        if git("rev-parse", "FETCH_HEAD") != remote[0]:
+            raise RuntimeError("Review branch changed during fetch")
+        if git("rev-parse", "FETCH_HEAD^{tree}") == tree:
+            # A previous run may have pushed successfully before PR creation failed.
+            return remote[0]
+        if not previous:
+            raise RuntimeError("An untracked review branch already exists, refusing to replace it")
+        parents = ["-p", previous, "-p", base]
     message = f"Propose {problem['id']}: {problem['title']} (closes #{issue_number})"
-    run_git(["commit", "-m", message], cwd=root)
-    push = run_git(["push", "--force-with-lease", "-u", "origin", f"HEAD:{branch}"], cwd=root, check=False)
-    if push.returncode != 0:
-        # First push of a new branch has no remote to lease against.
-        run_git(["push", "-u", "origin", f"HEAD:{branch}"], cwd=root)
-    return branch
+    commit = git("commit-tree", tree, *parents, "-m", message)
+    git("push", "origin", f"{commit}:refs/heads/{branch}")
+    return commit
 
 
 # ---------------------------------------------------------------------------
@@ -982,50 +1028,55 @@ def process_issue(
         author=author,
     )
 
-    if result.status == "invalid":
+    if result.status in {"invalid", "duplicate"}:
         client.upsert_issue_comment(issue_number, result.comment)
-        client.remove_label(issue_number, DUPLICATE_LABEL)
-        return result
-
-    if result.status == "duplicate":
-        client.upsert_issue_comment(issue_number, result.comment)
-        client.add_label(issue_number, DUPLICATE_LABEL)
+        if result.status == "duplicate" and DUPLICATE_LABEL not in labels:
+            client.add_label(issue_number, DUPLICATE_LABEL)
+        elif result.status == "invalid" and DUPLICATE_LABEL in labels:
+            client.remove_label(issue_number, DUPLICATE_LABEL)
+        # A similarity hit is advisory. Warn on the bot's snapshot, never close a review.
         if commit_and_pr:
-            existing = client.find_open_pr(f"{BRANCH_PREFIX}{issue_number}")
-            if existing:
-                client.close_pr(
-                    existing["number"],
-                    f"{MARKER}\nClosing this review PR because the issue now looks like a duplicate of "
-                    f"{result.duplicates[0].problem_id}.",
-                )
+            old = client.find_proposal_pr(f"{BRANCH_PREFIX}{issue_number}")
+            if old and generated_head(old, issue_number, repo, base_branch):
+                body = old["body"].replace("\r\n", "\n").strip()
+                if not body.startswith(REVIEW_WARNING):
+                    client.update_pr(old["number"], title=old["title"], body=REVIEW_WARNING + body)
         return result
 
     assert result.problem is not None and result.problem_id
-    client.remove_label(issue_number, DUPLICATE_LABEL)
+    if DUPLICATE_LABEL in labels:
+        client.remove_label(issue_number, DUPLICATE_LABEL)
     if not commit_and_pr:
         return result
 
-    branch = commit_and_push_problem(root, result.problem, issue_number, base_branch)
-    existing = client.find_open_pr(branch)
-    if existing:
-        pr = client.update_pr(
-            existing["number"],
-            title=pr_title(result.problem),
-            body=pr_body(result.problem, issue_number),
-        )
+    branch = f"{BRANCH_PREFIX}{issue_number}"
+    existing = client.find_proposal_pr(branch)
+    previous = generated_head(existing, issue_number, repo, base_branch) if existing else None
+    if existing and not previous:
+        # Closed, legacy, or manually edited snapshots require a maintainer.
+        return ProcessResult(status="skipped", comment="", pr_url=existing.get("html_url"),
+                             errors=["Existing review is not an intact generated snapshot. Left unchanged."])
+
+    title = pr_title(result.problem)
+    current_body = ((existing or {}).get("body") or "").replace("\r\n", "\n").strip()
+    if previous and existing and current_body.removeprefix(REVIEW_WARNING) == review_body(
+            result.problem, issue_number, previous):
+        pr = existing
+        if current_body.startswith(REVIEW_WARNING):
+            client.update_pr(existing["number"], title=title, body=current_body.removeprefix(REVIEW_WARNING))
     else:
-        pr = client.create_pr(
-            title=pr_title(result.problem),
-            body=pr_body(result.problem, issue_number),
-            head=branch,
-            base=base_branch,
-        )
-    pr_url = pr.get("html_url") or existing and existing.get("html_url")
-    result.pr_url = pr_url
-    result.comment = format_pr_comment(pr_url or branch, result.problem_id)
+        head = commit_and_push_problem(root, result.problem, issue_number, base_branch, previous)
+        body = review_body(result.problem, issue_number, head)
+        if existing:
+            pr = client.update_pr(existing["number"], title=title, body=body)
+        else:
+            pr = client.create_pr(title=title, body=body, head=branch, base=base_branch)
+        # A token push does not trigger PR checks. Only dispatch for a new snapshot.
+        client.dispatch_workflow("verify-pr.yml", branch)
+
+    result.pr_url = pr.get("html_url") or (existing or {}).get("html_url")
+    result.comment = format_pr_comment(result.pr_url or branch, result.problem_id)
     client.upsert_issue_comment(issue_number, result.comment)
-    # GITHUB_TOKEN pushes do not trigger pull_request workflows; dispatch CI on this branch.
-    client.dispatch_workflow("verify-pr.yml", branch)
     return result
 
 

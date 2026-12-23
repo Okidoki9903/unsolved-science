@@ -403,5 +403,131 @@ class IssueFormAndSafetyTests(unittest.TestCase):
         self.assertIn("submissions/", added_decision.reason)
 
 
+class ProposalReplayTests(unittest.TestCase):
+    def setUp(self):
+        from unittest.mock import patch
+        self.client = pp.GitHubClient("owner/repo", "unused")
+        self.api = self.enterContext(patch.object(self.client, "_request", side_effect=self.request))
+        self.enterContext(patch.object(pp, "GitHubClient", return_value=self.client))
+        self.enterContext(patch.object(pp, "load_catalog", return_value=[]))
+        self.push = self.enterContext(patch.object(pp, "commit_and_push_problem",
+                                                  side_effect=["a" * 40, "b" * 40]))
+        self.labels = {pp.NEW_PROBLEM_LABEL}
+        self.comments = [dict(user={"login": "alice"}, id=17, body=pp.MARKER + " human comment")]
+        self.body = _form()
+        self.review = None
+        self.writes = []
+
+    def request(self, method, path, body=None, **kwargs):
+        path = path.removeprefix("/repos/owner/repo").split("?")[0]
+        if method != "GET":
+            self.writes.append((method, path))
+        if method == "GET" and path.startswith("/labels/"):
+            return {}
+        if method == "GET" and path == "/issues/99":
+            return {"title": "[New problem]: Tripod", "state": "open", "body": self.body,
+                    "labels": [{"name": name} for name in self.labels]}
+        if method == "GET" and path == "/pulls":
+            return [self.review] if self.review else []
+        if method == "GET" and path == "/issues/99/comments":
+            return self.comments
+        if method == "POST" and path == "/issues/99/comments":
+            self.comments.append(dict(body, user={"login": "github-actions[bot]"}, id=23))
+            return self.comments[-1]
+        if method == "PATCH" and path == "/issues/comments/23":
+            self.comments[-1].update(body)
+            return self.comments[-1]
+        if method == "POST" and path == "/issues/99/labels":
+            self.labels.update(body["labels"])
+            return {}
+        if method == "DELETE" and path == "/issues/99/labels/duplicate-candidate":
+            self.labels.remove(pp.DUPLICATE_LABEL)
+            return {}
+        if method == "POST" and path == "/pulls":
+            self.review = dict(body, state="open", number=101, user={"login": "github-actions[bot]"},
+                               html_url="https://example.org/pull/101", base={"ref": body["base"]},
+                               head={"ref": body["head"], "sha": "a" * 40, "repo": {"full_name": "owner/repo"}})
+            return self.review
+        if method == "PATCH" and path == "/pulls/101":
+            self.assertEqual(set(body), {"title", "body"})
+            self.review.update(body)
+            if self.push.call_count == 2:
+                self.review["head"]["sha"] = "b" * 40
+            return self.review
+        if method == "POST" and path == "/actions/workflows/verify-pr.yml/dispatches":
+            return {}
+        self.fail((method, path))
+
+    def process(self):
+        return pp.process_issue(root=ROOT, issue_number=99, repo="owner/repo",
+                                token="unused", commit_and_pr=True)
+
+    def test_open_label_and_edit_replays_do_not_duplicate_writes(self):
+        self.assertEqual(self.process().status, "propose")
+        self.assertEqual(self.writes, [("POST", "/pulls"),
+                                       ("POST", "/actions/workflows/verify-pr.yml/dispatches"),
+                                       ("POST", "/issues/99/comments")])
+        self.writes.clear()
+        self.review["body"] = self.review["body"].replace("\n", "\r\n")
+        self.comments[-1]["body"] = self.comments[-1]["body"].replace("\n", "\r\n")
+        self.assertEqual(self.process().pr_url, self.review["html_url"])
+        self.assertEqual(self.writes, [])
+        self.assertEqual(self.push.call_count, 1)
+        self.assertEqual(self.comments[0]["body"], pp.MARKER + " human comment")
+
+    def test_new_valid_statement_updates_only_generated_snapshot_once(self):
+        self.process()
+        self.writes.clear()
+        self.body = self.body.replace("n > 10", "n > 20")
+        self.process()
+        self.assertEqual(self.push.call_args.args[-1], "a" * 40)
+        self.assertEqual(self.writes, [("PATCH", "/pulls/101"),
+                                       ("POST", "/actions/workflows/verify-pr.yml/dispatches")])
+        self.writes.clear()
+        self.process()
+        self.assertEqual(self.writes, [])
+        self.assertEqual(self.push.call_count, 2)
+
+    def test_closed_human_or_changed_review_is_not_overwritten(self):
+        self.process()
+        self.writes.clear()
+        for change in ({"state": "closed"}, {"title": "Reviewer edit"}, {"user": {"login": "alice"}},
+                       {"body": self.review["body"] + " notes"}, {"head": dict(self.review["head"], sha="b" * 40)}):
+            old = self.review
+            self.review = dict(old, **change)
+            self.assertEqual(self.process().status, "skipped")
+            self.review = old
+        self.assertEqual(self.push.call_count, 1)
+        self.assertEqual(self.writes, [])
+
+    def test_invalid_edit_warns_once_without_closing_and_recovers(self):
+        self.process()
+        self.body = ""
+        self.writes.clear()
+        self.assertEqual(self.process().status, "invalid")
+        self.assertTrue(self.review["body"].startswith(pp.REVIEW_WARNING))
+        self.assertEqual(self.review["state"], "open")
+        self.writes.clear()
+        self.process()
+        self.assertEqual(self.writes, [])
+        self.body = _form()
+        self.assertEqual(self.process().status, "propose")
+        self.assertFalse(self.review["body"].startswith(pp.REVIEW_WARNING))
+        self.assertEqual(self.push.call_count, 1)
+
+    def test_duplicate_does_not_close_or_repeat_the_label(self):
+        from unittest.mock import patch
+        self.process()
+        duplicate = pp.ProcessResult(status="duplicate", comment=pp.MARKER + " inspect potential match")
+        with patch.object(pp, "evaluate_issue", return_value=duplicate):
+            self.process()
+            self.assertIn(pp.DUPLICATE_LABEL, self.labels)
+            self.assertEqual(self.review["state"], "open")
+            self.writes.clear()
+            self.process()
+            self.assertEqual(self.writes, [])
+        self.assertEqual(self.push.call_count, 1)
+
+
 if __name__ == "__main__":
     unittest.main()
