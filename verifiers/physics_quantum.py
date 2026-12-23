@@ -10,30 +10,13 @@ Supports:
 """
 from __future__ import annotations
 
+from importlib import import_module
 import json
 import math
 import pathlib
 from typing import Any
 
 from verifiers.base import DomainVerifier, VerificationResult
-
-
-def _gf2_rank(matrix: list[list[int]]) -> int:
-    if not matrix:
-        return 0
-    rows = [r[:] for r in matrix]
-    n_rows, n_cols = len(rows), len(rows[0])
-    rank = 0
-    for col in range(n_cols):
-        pivot = next((r for r in range(rank, n_rows) if rows[r][col] % 2 == 1), None)
-        if pivot is None:
-            continue
-        rows[rank], rows[pivot] = rows[pivot], rows[rank]
-        for r in range(n_rows):
-            if r != rank and rows[r][col] % 2 == 1:
-                rows[r] = [rows[r][c] ^ rows[rank][c] for c in range(n_cols)]
-        rank += 1
-    return rank
 
 
 class PhysicsQuantumVerifier(DomainVerifier):
@@ -51,11 +34,18 @@ class PhysicsQuantumVerifier(DomainVerifier):
                 metric_name="physics_metric",
                 logs=["No JSON submission found for physics/quantum verifier."],
             )
-        payload: dict[str, Any] = json.loads(json_files[0].read_text(encoding="utf-8"))
+        if len(json_files) != 1:
+            return VerificationResult(problem_id, self.name, "FAIL", "physics_metric", logs=["Specify one JSON payload."])
+        try:
+            payload = json.loads(json_files[0].read_text(encoding="utf-8"))
+            if not isinstance(payload, dict):
+                raise ValueError("expected a JSON object")
+        except (ValueError, OSError) as exc:
+            return VerificationResult(problem_id, self.name, "FAIL", "physics_metric", logs=[str(exc)])
 
         if "H_X" in payload and "H_Z" in payload:
             return self._verify_qldpc(problem_id, payload)
-        if "points" in payload or "sphere_points" in payload:
+        if problem_id != "PHYS-0001" and ("points" in payload or "sphere_points" in payload):
             return self._verify_thomson(problem_id, payload)
 
         return VerificationResult(
@@ -67,40 +57,18 @@ class PhysicsQuantumVerifier(DomainVerifier):
         )
 
     def _verify_qldpc(self, problem_id: str, payload: dict[str, Any]) -> VerificationResult:
-        hx = [[int(v) % 2 for v in row] for row in payload["H_X"]]
-        hz = [[int(v) % 2 for v in row] for row in payload["H_Z"]]
-        max_w = int(payload.get("max_weight_limit", 6))
-        record_rate = float(payload.get("record_threshold", 0.1428))
-
-        if not hx or not hz:
-            return VerificationResult(problem_id, self.name, "FAIL", "qldpc_rate", logs=["Empty H_X or H_Z."])
-        n = len(hx[0])
-        if any(len(r) != n for r in hx) or any(len(r) != n for r in hz):
-            return VerificationResult(problem_id, self.name, "FAIL", "qldpc_rate", logs=["Row length mismatch in H_X/H_Z."])
-
-        violations = sum(
-            1 for rx in hx for rz in hz if (sum(a & b for a, b in zip(rx, rz)) % 2) != 0
-        )
-        rx_rank, rz_rank = _gf2_rank(hx), _gf2_rank(hz)
-        k = n - rx_rank - rz_rank
-        weight = max(max(sum(r) for r in hx), max(sum(r) for r in hz))
-        rate = round(k / n, 6)
-
-        logs = [
-            f"CSS qLDPC GF(2) check: n={n}, k={k}, rate={rate}, max_weight={weight} (limit<={max_w}), commutation_violations={violations}.",
-            "Stim circuit-level decoder hook ready for threshold simulation.",
-        ]
-        ok = violations == 0 and k >= 1 and weight <= max_w and rate > record_rate
+        if problem_id != "PHYS-0001":
+            return VerificationResult(problem_id, self.name, "FAIL", "qldpc_distance", logs=["Expected PHYS-0001."])
+        checker = import_module("verifiers.phys-0001-qldpc.verify")
+        ok, report = checker.verify_css_code(payload)
+        # A rate threshold is not a distance record. Neither a single code nor
+        # an upper bound certifies family scaling or circuit-level performance.
+        report.update(record_status="not_compared", novelty="not_established")
         return VerificationResult(
-            problem_id=problem_id,
-            domain_plugin=self.name,
-            verdict="PASS" if ok else "FAIL",
-            metric_name="qldpc_rate",
-            metric_value=rate,
-            record_threshold=record_rate,
-            higher_is_better=True,
-            logs=logs,
-            details={"n": n, "k": k, "commutation_violations": violations, "max_weight": weight},
+            problem_id, self.name, "PASS" if ok else "FAIL", "qldpc_distance",
+            metric_value=report.get("distance"), details=report,
+            logs=[report.get("error", f"CSS instance check: {report['verified']}. "
+                             "Compare matched code parameters and review unchecked targets separately.")],
         )
 
     def _verify_thomson(self, problem_id: str, payload: dict[str, Any]) -> VerificationResult:
@@ -130,16 +98,9 @@ class PhysicsQuantumVerifier(DomainVerifier):
                 energy += 1.0 / d
 
         energy = round(energy, 8)
-        record = float(payload.get("record_threshold", energy + 1.0))
-        ok = energy < record
         return VerificationResult(
-            problem_id=problem_id,
-            domain_plugin=self.name,
-            verdict="PASS" if ok else "FAIL",
-            metric_name="thomson_coulomb_energy",
-            metric_value=energy,
-            record_threshold=record,
-            higher_is_better=False,
-            logs=[f"Exact Thomson Coulomb energy for N={n}: E={energy} (record<{record})."],
+            problem_id, self.name, "PASS", "thomson_coulomb_energy",
+            metric_value=energy, higher_is_better=False,
+            logs=[f"Thomson energy for N={n}: E={energy}. No trusted benchmark."],
             details={"n_points": n, "energy": energy},
         )

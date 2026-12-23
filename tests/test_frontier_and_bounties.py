@@ -37,7 +37,7 @@ class FrontierAndBountiesTests(unittest.TestCase):
             self.assertIn("does not run, guarantee, or endorse", b["attribution"])
 
     def test_frontier_check_strict_equal_worse_and_missing(self) -> None:
-        prob_min = {"id": "CS-0001", "frontier": {"direction": "min", "best_known": "48"}}
+        prob_min = {"id": "MATH-TEST", "frontier": {"direction": "min", "best_known": "48"}}
         prob_max = {"id": "MATH-10109", "frontier": {"direction": "max", "best_known": "512"}}
 
         # Strict improvement -> new_record (never auto-merged)
@@ -62,6 +62,18 @@ class FrontierAndBountiesTests(unittest.TestCase):
         # Missing frontier -> no_frontier
         r_none = fc.evaluate_frontier({"rank": 10}, {"id": "MATH-99999"})
         self.assertEqual(r_none["status"], "no_frontier")
+
+    def test_shape_and_distance_require_matched_references(self):
+        for pid, report in (
+            ("CS-0001", {"rank": 1, "record_status": "no_benchmark_on_file"}),
+            ("CS-0001", {"rank": 1, "record_status": "invalid"}),
+            ("CS-0001", {"rank": 47}),
+            ("PHYS-0001", {"distance": 13, "distance_status": "upper_bound_only"}),
+        ):
+            result = fc.evaluate_frontier(report, sl.catalog()[pid])
+            self.assertEqual(result["status"], "no_frontier")
+            self.assertFalse(result["auto_mergeable"])
+            self.assertIsNone(result["forced_novelty_class"])
 
     def test_brief_cs_0001_prints_frontier_and_bounty_with_non_endorsement(self) -> None:
         res = subprocess.run(

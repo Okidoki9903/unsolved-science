@@ -55,7 +55,9 @@ def _matrix(mat: Any, rows: int, cols: int, label: str) -> list[list[fractions.F
 
 def verify_tensor_decomposition(payload: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
     try:
-        M, K, N = int(payload["m"]), int(payload["k"]), int(payload["n"])
+        M, K, N = payload["m"], payload["k"], payload["n"]
+        if any(type(d) is not int for d in (M, K, N)):
+            raise ValueError("dimensions must be integers")
         U, V, W = payload["U"], payload["V"], payload["W"]
         if not (1 <= M <= MAX_DIM and 1 <= K <= MAX_DIM and 1 <= N <= MAX_DIM):
             raise ValueError(f"dimensions must be between 1 and {MAX_DIM}")
@@ -133,7 +135,7 @@ def main() -> int:
         print("Usage: python verify.py <submission.json>")
         return 2
     try:
-        payload = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+        payload = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"), parse_float=str)
     except (OSError, json.JSONDecodeError) as exc:
         print(json.dumps({"problem_id": "CS-0001", "error": f"cannot read submission: {exc}"}))
         return 1

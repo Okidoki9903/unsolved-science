@@ -303,6 +303,7 @@ class MathLeanVerifier(DomainVerifier):
             verdict="PASS",
             metric_name="lean_proof_verified",
             metric_value=1.0,
+            solution_scope_verified=True,
             record_threshold=0.5,
             higher_is_better=True,
             is_intermediate_or_modified=False,

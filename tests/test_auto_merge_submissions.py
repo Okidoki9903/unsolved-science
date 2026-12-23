@@ -39,6 +39,8 @@ def _check(name: str, conclusion: str = "success", status: str = "completed", id
 def _green_checks(*extra: dict) -> list[dict]:
     return [
         _check("validate-and-verify", id_=10),
+        _check("triage-and-verify", id_=11),
+        _check("scientific-clearance-v1", id_=12),
         *extra,
     ]
 
@@ -187,6 +189,14 @@ class FileListTests(unittest.TestCase):
 
 
 class CheckGuardTests(unittest.TestCase):
+    def test_scientific_clearance_must_be_explicit(self):
+        for name in ("triage-and-verify", "scientific-clearance-v1"):
+            for conclusion in ("missing", "skipped", "neutral", "failure"):
+                runs = [c for c in _green_checks() if c["name"] != name]
+                if conclusion != "missing":
+                    runs.append(_check(name, conclusion))
+                self.assertFalse(am.evaluate_checks(runs, has_lean=False, requires_chembio=False))
+
     def test_green_plain_pr_is_eligible(self) -> None:
         decision = am.evaluate_checks(_green_checks(), has_lean=False, requires_chembio=False)
         self.assertTrue(decision)
@@ -239,6 +249,7 @@ class CheckGuardTests(unittest.TestCase):
         runs = [
             _check("validate-and-verify", conclusion="failure", id_=1),
             _check("validate-and-verify", conclusion="success", id_=2),
+            _check("triage-and-verify"), _check("scientific-clearance-v1"),
         ]
         self.assertTrue(am.evaluate_checks(runs, has_lean=False, requires_chembio=False))
 
@@ -410,9 +421,9 @@ class PrStateAndEligibilityTests(unittest.TestCase):
 
 
 class ThankYouAndTitleTests(unittest.TestCase):
-    def test_squash_title_includes_number(self) -> None:
-        self.assertEqual(am.squash_title(_pr()), "Add MATH-10170 proof (#42)")
-        self.assertEqual(am.squash_title(_pr(title="Add MATH-10170 proof (#42)")), "Add MATH-10170 proof (#42)")
+    def test_display_title_includes_number(self) -> None:
+        self.assertEqual(am.display_title(_pr()), "Add MATH-10170 proof (#42)")
+        self.assertEqual(am.display_title(_pr(title="Add MATH-10170 proof (#42)")), "Add MATH-10170 proof (#42)")
 
     def test_thank_you_marker_and_dedup(self) -> None:
         body = am.thank_you_body(_pr())
@@ -482,7 +493,8 @@ class _FakeClient:
             and self.check_calls >= self._raise_rate_limit_after_checks
         ):
             raise am.RateLimitBudgetExhausted(42, 1730000000)
-        return list(self.checks.get(sha, []))
+        return [{"head_sha": sha, "check_suite": {"id": 40}, "app": {"slug": "github-actions"}, **run}
+                for run in self.checks.get(sha, [])]
 
     def list_issue_comments(self, number: int) -> list[dict]:
         return list(self.comments.get(number, []))
@@ -490,6 +502,9 @@ class _FakeClient:
     def list_problem_submissions(self, problem_id: str) -> list[tuple[str, dict]]:
         self.problem_sub_calls += 1
         return list(self.problem_submissions.get(problem_id, []))
+
+    def count_automation_merges_since(self, since_iso, stop_at):
+        return 0
 
     def count_author_merges_since(self, author_login: str, since_iso: str) -> int:
         return int(self.author_merges_today.get(author_login.lower(), 0))
@@ -503,12 +518,6 @@ class _FakeClient:
     def rebase_merge(self, number: int, *, sha: str) -> dict:
         self.merge_calls += 1
         self.merge_methods.append("rebase")
-        self.merged.append(number)
-        return {"merged": True, "sha": sha}
-
-    def squash_merge(self, number: int, *, sha: str, title: str) -> dict:
-        self.merge_calls += 1
-        self.merge_methods.append("squash")
         self.merged.append(number)
         return {"merged": True, "sha": sha}
 
@@ -658,9 +667,122 @@ class SelectAndBudgetTests(unittest.TestCase):
         self.assertEqual(client.get_pr_calls, 0)
 
 
+class GlobalBudgetTests(unittest.TestCase):
+    @staticmethod
+    def client():
+        client = _FakeClient()
+        for n in range(1, 4):
+            _ready_submission(client, n, f"sha{n}")
+        return client
+
+    def test_targeted_numbers_and_sweep_use_same_limits(self):
+        from unittest.mock import patch
+        import os
+        for args in (["--pr", "1", "--pr", "2", "--targeted-only"], []):
+            client = self.client()
+            with patch.object(am, "GitHubClient", return_value=client), patch.dict(os.environ, {}, clear=True):
+                self.assertEqual(am.main(["--token", "unused", *args]), 0)
+            self.assertEqual(client.merge_calls, 1)
+
+    def test_sweep_resumes_on_first_eligible_pr_after_daily_cap(self):
+        from unittest.mock import Mock
+        client = self.client()
+        client.open_list[0]["draft"] = True
+        client.count_automation_merges_since = Mock(return_value=5)
+        cache = {}
+        results = am.process_queue(client, client.open_list, limits=am.RunLimits(),
+                                   dry_run=False, update_behind=False, status_cache=cache)
+        self.assertEqual([r.number for r in results], [1, 2])
+        self.assertTrue(results[-1].retry_next_sweep)
+        am.advance_sweep(cache, client.open_list, results)
+        self.assertEqual(am.resume_position(cache), (1, None))
+        self.assertEqual(client.merge_calls, 0)
+        self.assertNotIn("2:sha2", cache)
+        client.count_automation_merges_since = Mock(return_value=0)
+        following = client.open_list[1:]
+        retry = am.process_queue(client, following, limits=am.RunLimits(),
+                                 dry_run=False, update_behind=False, status_cache=cache)
+        self.assertEqual([r.number for r in retry], [2])
+        self.assertTrue(retry[0].merged)
+        self.assertEqual(client.merge_calls, 1)
+        am.advance_sweep(cache, following, retry)
+        self.assertEqual(am.resume_position(cache), (2, None))
+
+    def test_shared_daily_limit_across_separate_runs_and_authors(self):
+        from unittest.mock import Mock
+        for prior, expected in [(4, 1), (5, 0), (6, 0)]:
+            client = self.client()
+            client.count_automation_merges_since = Mock(return_value=prior)
+            am.process_queue(client, client.open_list, limits=am.RunLimits(max_merges=3),
+                             dry_run=False, update_behind=True)
+            self.assertEqual(client.merge_calls, expected)
+            client.count_automation_merges_since.assert_called_once_with(am.utc_day(), 5)
+
+    def test_unavailable_or_invalid_counter_blocks_every_write(self):
+        from unittest.mock import Mock
+        for count in (None, -1, True, am.GitHubError(503, "unavailable")):
+            client = self.client()
+            client.count_automation_merges_since = Mock(side_effect=[count])
+            results = am.process_queue(client, client.open_list, limits=None, dry_run=False, update_behind=False)
+            self.assertEqual(client.merge_calls, 0)
+            self.assertIn("unavailable", results[0].reason)
+
+    def test_dry_run_and_zero_cap_never_mutate(self):
+        from unittest.mock import patch
+        import os
+        for env, flags in [({}, ["--dry-run"]), ({"AUTO_MERGE_DRY_RUN": "true"}, []),
+                           ({"MAX_MERGES_PER_DAY": "0"}, []), ({}, ["--max-merges", "0"])]:
+            client = self.client()
+            with patch.object(am, "GitHubClient", return_value=client), patch.dict(os.environ, env, clear=True), \
+                    patch.object(am, "save_status_cache") as save, patch.object(client, "post_comment") as comment:
+                self.assertEqual(am.main(["--token", "unused", "--pr", "1", *flags]), 0)
+                save.assert_not_called()
+                comment.assert_not_called()
+                self.assertEqual(client.updated, [])
+                self.assertEqual(client.merge_calls, 0)
+
+    def test_simulation_spends_only_virtual_slots(self):
+        client = self.client()
+        results = am.process_queue(client, client.open_list, limits=None, dry_run=True, update_behind=False)
+        self.assertEqual(len(results), 1)
+        self.assertIn("would rebase", results[0].reason)
+        self.assertEqual(client.merge_calls, 0)
+
+    def test_counter_pages_and_utc_cutoff(self):
+        from unittest.mock import Mock
+        client = am.GitHubClient("unused", "test/repo")
+        def row(n, actor, date="2026-12-12"):
+            return dict(number=n, mergedBy=actor, mergedAt=date+"T00:00:00Z", updatedAt=date+"T10:00:00Z")
+        def page(rows, more):
+            return {"repository": {"pullRequests": {"nodes": rows, "pageInfo": {
+                "hasNextPage": more, "endCursor": "abc"}}}}
+        bot = {"__typename": "Bot", "login": "github-actions"}
+        human = {"__typename": "User", "login": "alice"}
+        first = page([row(1, human), row(2, bot)], True)
+        last = page([row(3, None), row(4, bot, "2026-12-11")], False)
+        client.graphql = Mock(side_effect=[first, last])
+        self.assertEqual(client.count_automation_merges_since("2026-12-12T00:00:00Z", 5), 2)
+        self.assertEqual(client.graphql.call_args.args[1]["after"], "abc")
+        for bad in ({}, page([], True), page([row(1, bot), row(1, bot)], False)):
+            client.graphql = Mock(return_value=bad)
+            with self.assertRaises(am.GitHubError):
+                client.count_automation_merges_since("2026-12-12T00:00:00Z", 5)
+
+    def test_midnight_and_uncertain_write_stop_the_run(self):
+        from unittest.mock import patch
+        client = self.client()
+        budget = am.MergeBudget(am.RunLimits())
+        with patch.object(am, "utc_day", return_value="other"):
+            self.assertIn("rollover", budget.reserve(client))
+        with patch.object(client, "rebase_merge", side_effect=am.GitHubError(502, "unknown")) as write:
+            am.process_queue(client, client.open_list, limits=None, dry_run=False, update_behind=False)
+            self.assertEqual(write.call_count, 1)
+
+
 class RateLimitGuardTests(unittest.TestCase):
     def test_defaults_match_the_higher_throughput_sweep(self) -> None:
-        self.assertEqual(am.DEFAULT_MAX_MERGES_PER_RUN, 40)
+        self.assertEqual(am.DEFAULT_MAX_MERGES_PER_RUN, 1)
+        self.assertEqual(am.DEFAULT_MAX_MERGES_PER_DAY, 5)
         self.assertEqual(am.DEFAULT_MAX_INSPECT_PER_RUN, 200)
         self.assertEqual(am.RATE_LIMIT_STOP_REMAINING, 100)
 
@@ -729,6 +851,23 @@ class RateLimitGuardTests(unittest.TestCase):
 
 
 class AttributionRateLimitAndClaimGuardTests(unittest.TestCase):
+    def test_ssh_intake_requires_exact_receipt_and_obeys_shared_limit(self):
+        from unittest.mock import patch
+        client = _FakeClient()
+        client.repo = "owner/repo"
+        sha, key = "a" * 40, "b" * 24
+        _ready_submission(client, 1, sha)
+        pr = client.prs[1]
+        pr["user"] = {"login": "github-actions[bot]"}
+        pr["head"].update(ref="ssh-intake/23/" + key, repo={"full_name": client.repo})
+        client.files[1][0]["filename"] = f"submissions/solutions/MATH-10171/alice-api-{key}.json"
+        with patch.object(am.intake_provenance, "verified", return_value=False):
+            self.assertIn("receipt", am.process_pr(client, pr, dry_run=True).reason)
+        with patch.object(am.intake_provenance, "verified", return_value=True):
+            self.assertIn("would rebase", am.process_pr(client, pr, dry_run=True).reason)
+            budget = am.MergeBudget(am.RunLimits(), used_today=5)
+            self.assertIn("limit reached", am.process_pr(client, pr, dry_run=False, budget=budget).reason)
+
     def test_mismatched_github_handle_is_rejected_ap3(self) -> None:
         files = [_file("submissions/solutions/MATH-10170/terencetao-fake.json")]
         spoofed = (
@@ -774,6 +913,42 @@ class AttributionRateLimitAndClaimGuardTests(unittest.TestCase):
         self.assertFalse(results[1].merged)
         self.assertIn("daily auto-merge limit", results[1].reason)
 
+    def test_existing_claim_review_stops_rebase(self):
+        for key in ("replication_of", "supersedes"):
+            client = _FakeClient()
+            _ready_submission(client, 1, "head")
+            client.problem_submissions["MATH-10171"] = [
+                ("submissions/solutions/MATH-10171/bob-first.json",
+                 {"problem_id": "MATH-10171", "contribution_type": "solution"})]
+            client.blobs["blob-1"] = (
+                '{"problem_id":"MATH-10171","contribution_type":"solution",'
+                '"github_handle":"alice","' + key + '":"MATH-10171/bob-first"}')
+            result = am.process_pr(client, client.open_list[0], dry_run=False)
+            self.assertIn("requires review", result.reason)
+            self.assertEqual(client.merge_calls, 0)
+
+    def test_unreadable_or_truncated_claim_history_cannot_look_empty(self):
+        from unittest.mock import patch
+        client = am.GitHubClient("unused", "org/project")
+        entry = {"type": "file", "name": "previous.json", "sha": "abc"}
+        with patch.object(client, "_request", return_value=[entry]):
+            for bad in (am.GitHubError(502, "offline"), "invalid", "[]"):
+                with patch.object(client, "get_blob", side_effect=[bad]):
+                    with self.assertRaises(am.GitHubError):
+                        client.list_problem_submissions("MATH-10171")
+        for items in ([entry] * 1000, {}, [dict(entry, sha="")]):
+            with patch.object(client, "_request", return_value=items), patch.object(client, "get_blob", return_value="{}"):
+                with self.assertRaises(am.GitHubError):
+                    client.list_problem_submissions("MATH-10171")
+
+    def test_partial_search_does_not_reset_author_count(self):
+        from unittest.mock import patch
+        client = am.GitHubClient("unused", "org/project")
+        for data in ({}, {"incomplete_results": True, "total_count": 0}, {"total_count": -1}):
+            with patch.object(client, "_request", return_value=data):
+                with self.assertRaises(am.GitHubError):
+                    client.count_author_merges_since("alice", "2026-01-01")
+
     def test_concurrent_solution_prs_blocked_at_merge_time_ap6(self) -> None:
         client = _FakeClient()
         for num, author in ((101, "alice"), (102, "bob")):
@@ -815,6 +990,40 @@ class GraphQLCacheAndRebaseTests(unittest.TestCase):
         self.assertTrue(results[0].merged, results[0].reason)
         self.assertEqual(client.merge_methods, ["rebase"])
 
+    def test_missing_rebase_never_falls_back(self):
+        client = _FakeClient()
+        _ready_submission(client, 1, "safe")
+        client.rebase_merge = None
+        result = am.process_pr(client, client.open_list[0], dry_run=False)
+        self.assertFalse(result.merged)
+        self.assertIn("rebase unavailable", result.reason)
+        self.assertEqual(client.merge_methods, [])
+        self.assertFalse(hasattr(am.GitHubClient, "squash_merge"))
+
+    def test_head_changed_between_inspection_and_merge(self):
+        client = _FakeClient()
+        _ready_submission(client, 1, "safe")
+        client.prs[1]["head"]["sha"] = "uninspected"
+        result = am.process_pr(client, client.open_list[0], dry_run=False)
+        self.assertIn("head changed", result.reason)
+        self.assertEqual(client.merge_methods, [])
+
+    def test_retry_never_uses_new_head(self):
+        from unittest.mock import patch
+        client = _FakeClient()
+        _ready_submission(client, 1, "safe")
+
+        def race(number, *, sha):
+            client.prs[number]["head"]["sha"] = "uninspected"
+            raise am.GitHubError(409, "transient")
+
+        with patch.object(client, "rebase_merge", side_effect=race) as merge, patch.object(am.time, "sleep"):
+            result = am.process_pr(client, client.open_list[0], dry_run=False)
+        merge.assert_called_once_with(1, sha="safe")
+        self.assertIn("head changed", result.reason)
+        self.assertFalse(result.merged)
+        self.assertEqual(client.merge_methods, [])
+
     def test_graphql_prefetched_red_and_graveyard_prs_use_zero_rest_calls(self) -> None:
         client = _FakeClient()
         red_node = {
@@ -847,6 +1056,8 @@ class GraphQLCacheAndRebaseTests(unittest.TestCase):
             "files": {"pageInfo": {"hasNextPage": False}, "nodes": [{"path": "submissions/graveyard/PHYS-0001/alice-dead.json", "changeType": "ADDED"}]},
             "commits": {"nodes": [{"commit": {"oid": "sha-dead-gql", "statusCheckRollup": {"contexts": {"nodes": [
                 {"__typename": "CheckRun", "databaseId": 2, "name": "validate-and-verify", "status": "COMPLETED", "conclusion": "SUCCESS"},
+                {"__typename": "CheckRun", "databaseId": 3, "name": "triage-and-verify", "status": "COMPLETED", "conclusion": "SUCCESS"},
+                {"__typename": "CheckRun", "databaseId": 4, "name": "scientific-clearance-v1", "status": "COMPLETED", "conclusion": "SUCCESS"},
             ]}}}}]},
         }
         prs = [am.normalize_graphql_pr(red_node), am.normalize_graphql_pr(dead_node)]
@@ -858,6 +1069,15 @@ class GraphQLCacheAndRebaseTests(unittest.TestCase):
         self.assertEqual(client.get_pr_calls, 0)
         self.assertIn("202:sha-dead-gql", cache)
         self.assertNotIn("201:sha-red-gql", cache)  # transient CI failure is not permanently cached
+
+    def test_clearance_is_bound_to_actions_suite_and_head(self):
+        for change in ({"head_sha": "other"}, {"app": {"slug": "other"}}, {"check_suite": {"id": 99}}):
+            client = _FakeClient()
+            _ready_submission(client, 3, "head")
+            client.checks["head"][-1].update(change)
+            result = am.process_pr(client, client.open_list[0], dry_run=False)
+            self.assertFalse(result.merged)
+            self.assertEqual(client.merge_calls, 0)
 
     def test_status_cache_skips_spec_audit_with_zero_rest_calls_on_second_sweep(self) -> None:
         client = _FakeClient()
@@ -905,4 +1125,7 @@ class GraphQLCacheAndRebaseTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
+    # CI invokes this file directly. Discovery already loads the separate module.
+    from test_sweep_coverage import SweepCoverage  # noqa: F401
+
     unittest.main()

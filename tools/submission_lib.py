@@ -614,10 +614,10 @@ def prediction_ref_path(ref: str, base: pathlib.Path | None = None) -> pathlib.P
 
 
 
-def is_submission_file(path: pathlib.Path) -> bool:
+def is_submission_file(path: pathlib.Path, *, submission_root: pathlib.Path | None = None) -> bool:
     """True for submissions/{solutions,graveyard}/<ID>/<file>.json (artifacts/ excluded)."""
     try:
-        rel = path.resolve().relative_to(SUBMISSIONS.resolve())
+        rel = path.resolve().relative_to((submission_root or SUBMISSIONS).resolve())
     except ValueError:
         return False
     parts = rel.parts
@@ -832,9 +832,15 @@ VerifierResolver = Callable[[str], pathlib.Path | None]
 
 
 def _resolve_inside(base: pathlib.Path, relpath: str) -> pathlib.Path | None:
-    target = (base / relpath).resolve()
+    parts = relpath.split("/")
+    if (not parts or parts[0] != "artifacts" or any(p in ("", ".", "..") for p in parts)
+            or "\\" in relpath or ":" in relpath):
+        return None
+    target = base.resolve().joinpath(*parts)
+    if target.resolve() != target or target.is_symlink():
+        return None
     try:
-        target.relative_to((base / "artifacts").resolve())
+        target.relative_to(base.resolve() / "artifacts")
     except ValueError:
         return None
     return target
@@ -1038,10 +1044,12 @@ def check_submission(
     path: pathlib.Path,
     verifier_for: VerifierResolver,
     run_verifiers: bool = True,
+    *,
+    submission_root: pathlib.Path | None = None,
 ) -> Result:
     """Validate one submission file end to end (layout, schema, catalog, verifier)."""
     res = Result(path=rel(path))
-    if not is_submission_file(path):
+    if not is_submission_file(path, submission_root=submission_root):
         res.fail("wrong location: expected submissions/{solutions,graveyard}/<PROBLEM-ID>/<handle>-<slug>.json")
         return res
     if path.stat().st_size > MAX_FILE_BYTES:
@@ -1146,6 +1154,8 @@ def check_submission(
                         res.fail(f"prediction_card.computational_support_ref belongs to {csup.get('problem_id')}, not {pid}")
 
     payload = data.get("payload")
+    tensor_source = raw if pid == "CS-0001" and payload is not None else None
+    payload_is_inline = payload is not None
     for key in ("artifact_file", "proof_file"):
         if key in data:
             target = _resolve_inside(path.parent, data[key])
@@ -1157,8 +1167,11 @@ def check_submission(
                 res.fail(f"{key} larger than 5 MB")
             elif key == "artifact_file" and payload is None and target.suffix == ".json":
                 try:
-                    payload = json.loads(target.read_text(encoding="utf-8"))
-                except json.JSONDecodeError as exc:
+                    source = target.read_bytes()
+                    payload = json.loads(source.decode("utf-8"))
+                    if pid == "CS-0001":
+                        tensor_source = source
+                except (UnicodeDecodeError, json.JSONDecodeError) as exc:
                     res.fail(f"artifact_file is not valid JSON: {exc}")
             if target is not None and target.is_file() and target.stat().st_size <= MAX_FILE_BYTES:
                 if key == "proof_file" and target.suffix == ".lean":
@@ -1182,6 +1195,11 @@ def check_submission(
         elif run_verifiers:
             res.verifier_script = rel(script) if script.is_relative_to(ROOT) else script.name
             res.verifier_sha256 = sha256_hex(script.read_bytes())
+            # Preserve decimal tokens through the verifier subprocess without
+            # changing canonical payload hashes used for duplicate detection.
+            if tensor_source is not None:
+                exact = json.loads(tensor_source.decode("utf-8"), parse_float=str)
+                payload = exact["payload"] if payload_is_inline else exact
             code, report, tail = run_verifier(script, payload)
             res.verifier_report = report
             if code != 0:

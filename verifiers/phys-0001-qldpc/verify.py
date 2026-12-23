@@ -40,7 +40,8 @@ from typing import Any
 
 EXACT_DISTANCE_MAX_N = 20
 SPEC_MAX_CHECK_WEIGHT = 6  # "check weight <= 6" in the PHYS-0001 statement
-SPEC_MIN_RATE = 0.15  # "encoding rate k/n >= 0.15" in the PHYS-0001 statement
+SPEC_RATE_NUM, SPEC_RATE_DEN = 3, 20
+SPEC_MIN_RATE = SPEC_RATE_NUM / SPEC_RATE_DEN  # "encoding rate k/n >= 0.15" in the PHYS-0001 statement
 UPPER_BOUND_SAMPLES = 4000
 MITM_MAX_SUPPORTS = 400_000  # cap on enumerated supports per half, keeps CI runs short
 MAX_N = 4096
@@ -168,11 +169,19 @@ def gf2_rank(matrix: list[list[int]]) -> int:
 
 def verify_css_code(payload: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
     try:
-        HX = [[int(v) % 2 for v in row] for row in payload["H_X"]]
-        HZ = [[int(v) % 2 for v in row] for row in payload["H_Z"]]
-        max_weight_limit = int(payload.get("max_weight_limit", SPEC_MAX_CHECK_WEIGHT))
+        HX, HZ = payload["H_X"], payload["H_Z"]
+        for matrix in (HX, HZ):
+            if not isinstance(matrix, list) or any(
+                not isinstance(row, list) or any(type(v) is not int or v not in (0, 1) for v in row)
+                for row in matrix
+            ):
+                raise ValueError("H_X and H_Z must be binary matrices")
+        max_weight_limit = payload.get("max_weight_limit", SPEC_MAX_CHECK_WEIGHT)
         claimed = payload.get("claimed_distance")
-        claimed = None if claimed is None else int(claimed)
+        if type(max_weight_limit) is not int or max_weight_limit < 1:
+            raise ValueError("max_weight_limit must be a positive integer")
+        if claimed is not None and (type(claimed) is not int or claimed < 1):
+            raise ValueError("claimed_distance must be a positive integer")
     except (KeyError, TypeError, ValueError) as exc:
         return False, {"problem_id": "PHYS-0001", "error": f"malformed payload: {exc}", "verified": False}
 
@@ -219,7 +228,7 @@ def verify_css_code(payload: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
             claim_unverified = True
 
     ok = commutation_violations == 0 and k >= 1 and max_row_weight <= max_weight_limit and claim_ok
-    meets_rate = k >= 1 and k / n >= SPEC_MIN_RATE
+    meets_rate = k >= 1 and SPEC_RATE_DEN * k >= SPEC_RATE_NUM * n
     report = {
         "problem_id": "PHYS-0001",
         "adapter": "exact_numeric_verifier",

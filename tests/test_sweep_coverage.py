@@ -64,11 +64,11 @@ class SweepCoverage(unittest.TestCase):
         client, cache = Snapshot(5), {}
         prs = window(client, cache)
         limit = am.RateLimitBudgetExhausted(1)
-        am.advance_sweep(cache, prs, [am.MergeResult(1, False, "draft"), am.MergeResult(2, False, str(limit))])
+        am.advance_sweep(cache, prs, [am.MergeResult(1, False, "draft"), am.MergeResult(2, False, str(limit), retry_next_sweep=True)])
         self.assertEqual([p["number"] for p in window(client, cache)], [2, 3, 4, 5])
         am.advance_sweep(cache, prs[1:], [am.MergeResult(2, True, "merged")])
         self.assertEqual(window(client, cache)[0]["number"], 3)
-        am.advance_sweep(cache, prs[2:], [am.MergeResult(3, False, str(limit))])
+        am.advance_sweep(cache, prs[2:], [am.MergeResult(3, False, str(limit), retry_next_sweep=True)])
         self.assertEqual(window(client, cache)[0]["number"], 3)
 
     def test_graphql_failure_retries_smaller_then_rest_resumes(self):
@@ -107,6 +107,53 @@ class SweepCoverage(unittest.TestCase):
                     self.assertEqual(am.main(["--status-cache", str(path), "--token", "unused", flag]), 0)
                     self.assertEqual(am.load_status_cache(path), cache)
             self.assertEqual(len(client.pages), 1)
+
+    def test_repeated_or_missing_cursor_falls_back_without_losing_position(self):
+        client = Snapshot(7)
+        cache = {am.RESUME_KEY: '{"number":3,"cursor":"3"}'}
+        for edges, end in (([{"cursor": "3"}], "3"), ([], "4"), ([{"cursor": "4"}], "stale")):
+            response = {"repository": {"pullRequests": {
+                "nodes": [{"number": 4}], "edges": edges,
+                "pageInfo": {"hasNextPage": True, "endCursor": end}}}}
+            with patch.object(client, "graphql", return_value=response):
+                self.assertEqual([pr["number"] for pr in window(client, cache, 2)], [4, 5])
+        self.assertEqual(client.rest, 3)
+
+    def test_resume_after_partial_batch_and_daily_stop(self):
+        client = Snapshot(6)
+        cache = {}
+        prs = window(client, cache)
+        am.advance_sweep(cache, prs, [
+            am.MergeResult(1, False, "draft"),
+            am.MergeResult(2, False, "budget paused", retry_next_sweep=True),
+        ])
+        self.assertEqual(am.resume_position(cache), (1, "1"))
+        self.assertEqual(window(client, cache)[0]["number"], 2)
+
+    def test_actual_rate_limit_keeps_first_blocked_pr(self):
+        client, cache = Snapshot(4), {}
+        prs = window(client, cache)
+        prs[1]["draft"] = False
+        prs[1].pop("_prefetched_check_runs", None)
+        with patch.object(client, "list_check_runs", side_effect=am.RateLimitBudgetExhausted(3)):
+            results = am.process_queue(client, prs, dry_run=True, limits=None, update_behind=False)
+        self.assertEqual([r.number for r in results], [1, 2])
+        self.assertTrue(results[1].retry_next_sweep)
+        am.advance_sweep(cache, prs, results)
+        self.assertEqual(am.resume_position(cache), (1, "1"))
+
+    def test_rest_resume_survives_closures_and_new_arrivals(self):
+        client, cache = Snapshot(6), {}
+        client.fail = True
+        prs = window(client, cache, 3)
+        am.advance_sweep(cache, prs, [am.MergeResult(p["number"], False, "draft") for p in prs])
+        self.assertEqual(am.resume_position(cache), (3, None))
+        with patch.object(client, "list_open_prs", return_value=[
+                {"number": i} for i in (7, 6, 5, 2, 1)]):
+            tail = window(client, cache)
+            self.assertEqual([p["number"] for p in tail], [5, 6, 7])
+            am.advance_sweep(cache, tail, [am.MergeResult(p["number"], False, "draft") for p in tail])
+            self.assertEqual(am.resume_position(cache), (0, None))
 
     def test_separate_search_and_core_budgets(self):
         client = Snapshot()
