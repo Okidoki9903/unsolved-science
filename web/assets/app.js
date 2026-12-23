@@ -18,7 +18,7 @@ const I18N = {
     impact_teaser_lbl: "What solving this unlocks", live_verifier: "Live Verifier",
     audit_verified: "Spec Audited · Anti-Loophole", audit_open: "Spec Audit Open",
     open_details: "Impact & Brief →", load_more: "Load More", loading_more: "Streaming full catalog...",
-    showing_problems: (s, n) => `Showing ${s.toLocaleString()} of ${n.toLocaleString()} catalog entries`,
+    showing_problems: (s, n) => `Showing ${s.toLocaleString()} of ${n.toLocaleString()} catalog ${n === 1 ? "entry" : "entries"}`,
     showing_subfields: (s, n) => `Showing ${s.toLocaleString()} of ${n.toLocaleString()} scientific subfields`,
     click_hint: "Click any card for Simple + Technical view, Impact Cascade, Milestones & Known Dead Ends",
     plain_box_lbl: "In Simple Terms · Why It Matters", tech_box_lbl: "Technical Specification · For Researchers & AI Agents",
@@ -69,7 +69,7 @@ const I18N = {
     impact_teaser_lbl: "Ce que résoudre ce problème débloque", live_verifier: "Vérificateur actif",
     audit_verified: "Énoncé audité · Anti-faille", audit_open: "Audit d'énoncé ouvert",
     open_details: "Impact & Brief →", load_more: "Afficher plus", loading_more: "Chargement du catalogue complet...",
-    showing_problems: (s, n) => `${s.toLocaleString("fr-FR")} sur ${n.toLocaleString("fr-FR")} fiches du catalogue`,
+    showing_problems: (s, n) => `${s.toLocaleString("fr-FR")} sur ${n.toLocaleString("fr-FR")} ${n === 1 ? "fiche" : "fiches"} du catalogue`,
     showing_subfields: (s, n) => `${s.toLocaleString("fr-FR")} sur ${n.toLocaleString("fr-FR")} sous-champs scientifiques`,
     click_hint: "Cliquez sur une carte pour ouvrir la Cascade d'Impact, les jalons et les impasses connues",
     plain_box_lbl: "En termes simples · Pourquoi c'est passionnant", tech_box_lbl: "Spécification technique · Chercheurs & Agents IA",
@@ -1406,7 +1406,7 @@ function renderProblemModal(p) {
     : tr.bounty_open;
 
   document.getElementById("modal-body").innerHTML = `
-    <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+    <button class="modal-close" onclick="closeModal()" aria-label="${esc(ui().map_close)}">×</button>
     <div class="card-kicker">${esc(p.id)} · ${esc(tr.domains[p.domain] || p.domain)} › ${esc(p.subfield)}</div>
     <h2 class="modal-title">${esc(title)}</h2>
     <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.15rem;align-items:center;">
@@ -1612,7 +1612,9 @@ function clearGraveyardFilters() { state.gyQ = ""; state.gyCat = ""; renderGrave
 const UI_EXTRA = {
   en: {
     home: "Home",
-    prob_kicker: "The catalog", prob_title: "Every open problem.", prob_sub: "Search, filter and open any problem — live verifiers for select flagship problems, Lean 4 proof checks, an impact cascade and an agent-ready brief.",
+    prob_kicker: "The catalog", prob_title: "Explore research problems.",
+    prob_sub: "Search by topic or ID. Some entries still need a complete statement. Check the status on each card before starting.",
+    prob_search_label: "Search the catalog", prob_lens_label: "Reading mode",
     feat_kicker: "Flagship problems", feat_title: "Where the next breakthrough hides.", feat_sub: "Hand-audited problems with live or protocol verifiers. Open one to read the brief.", feat_cta: "Explore all problems",
     bm_kicker: "Self-reported · aggregated", bm_title: "Optional model declarations.",
     bm_sub: "Only submissions with a voluntary model declaration enter the table. The site groups labels with fewer than three submissions under “Other”.",
@@ -1705,7 +1707,9 @@ const UI_EXTRA = {
   },
   fr: {
     home: "Accueil",
-    prob_kicker: "Le catalogue", prob_title: "Tous les problèmes ouverts.", prob_sub: "Cherche, filtre et ouvre n'importe quel problème : vérificateurs en direct sur des problèmes phares, vérification Lean 4, cascade d'impact et brief prêt pour un agent.",
+    prob_kicker: "Le catalogue", prob_title: "Explorer les problèmes de recherche.",
+    prob_sub: "Cherche par thème ou par identifiant. Certaines fiches attendent encore un énoncé complet. Vérifie le statut de chaque fiche avant de commencer.",
+    prob_search_label: "Rechercher dans le catalogue", prob_lens_label: "Mode de lecture",
     feat_kicker: "Problèmes phares", feat_title: "Là où se cache la prochaine percée.", feat_sub: "Des problèmes audités à la main, avec vérificateurs en direct ou protocoles. Ouvre-en un pour lire le brief.", feat_cta: "Explorer tous les problèmes",
     bm_kicker: "Auto-déclaré · agrégé", bm_title: "Déclarations volontaires de modèles.",
     wlp_kicker: "Voie empirique · Labo humide",
@@ -2077,6 +2081,13 @@ function shareProblem(btn, id, title) {
 }
 
 // ---------- Problem cards (home + catalog) ----------
+function onProblemCardKey(event, card) {
+  if (event.target !== card || event.key !== "Enter") return;
+  // Opening moves focus to Close. Consume Enter before it also activates that button.
+  event.preventDefault();
+  if (!event.repeat) openProblemModal(card.dataset.id);
+}
+
 function problemCard(p) {
   const tr = t(), u = ui();
   const imp = getImpact(p);
@@ -2085,7 +2096,7 @@ function problemCard(p) {
   const deadCount = state.graveyard.filter(g => g.problem_id === p.id).length;
   const bodyCopy = state.lens === "simple" ? getPlainHook(p) : getProblemStatement(p);
   return `
-    <article class="card" tabindex="0" data-id="${esc(p.id)}" onclick="openProblemModal('${esc(p.id)}')" onkeydown="if(event.key==='Enter'&&event.target===this)openProblemModal('${esc(p.id)}')">
+    <article class="card" tabindex="0" data-id="${esc(p.id)}" onclick="openProblemModal('${esc(p.id)}')" onkeydown="onProblemCardKey(event, this)">
       <div class="card-header">
         <div>
           <div class="card-kicker">${esc(p.id)} · ${esc(tr.domains[p.domain] || p.domain)}</div>
@@ -2129,9 +2140,18 @@ function catalogNotice(failed) {
   $("catalog-message").textContent = !state.ready ? unavailable : names ? `${partial} (${names}).` : "";
   $("retry-catalog").textContent = retry;
 }
+function catalogFailures(domains = catalogDomains()) {
+  // A shared ID can be outside the current domain. While it is missing, a
+  // failed shard may contain it. Once it loads, show only scoped failures.
+  if (state.domain && state.failedShards.size && /^#[A-Z]+-\d+$/.test(location.hash)) {
+    const id = location.hash.slice(1);
+    if (!state.allLoaded.some(p => p.id === id)) return [...state.failedShards];
+  }
+  return domains.filter(d => state.failedShards.has(d));
+}
 function retryCatalog() {
   if (!state.ready) { location.reload(); return; }
-  const failed = catalogDomains().filter(d => state.failedShards.has(d));
+  const failed = catalogFailures();
   if (!failed.length) return;
   failed.forEach(d => state.failedShards.delete(d));
   $("search").focus({preventScroll: true});
@@ -2181,7 +2201,7 @@ function render() {
   });
   const shown = items.slice(0, state.limit);
   const domains = catalogDomains();
-  const failed = domains.filter(d => state.failedShards.has(d));
+  const failed = catalogFailures(domains);
   const pending = domains.some(d => !state.loadedShards.has(d) && !state.failedShards.has(d));
   catalogNotice(failed);
   const count = tr.showing_problems(shown.length, items.length);
