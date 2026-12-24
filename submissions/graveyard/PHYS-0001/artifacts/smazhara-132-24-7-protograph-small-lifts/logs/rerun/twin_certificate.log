@@ -1,0 +1,31 @@
+twin pairs (sector, orbit a, orbit b, shared checks):
+  X-side  (0,1)  degree 2  checks [0, 1]
+  X-side  (3,4)  degree 3  checks [0, 2, 3]
+  X-side  (7,8)  degree 2  checks [1, 4]
+  X-side  (10,11)  degree 2  checks [3, 4]
+  Z-side  (1,7)  degree 3  checks [0, 1, 3]
+  Z-side  (1,11)  degree 3  checks [0, 1, 3]
+  Z-side  (2,3)  degree 2  checks [0, 2]
+  Z-side  (4,9)  degree 2  checks [2, 4]
+  Z-side  (5,6)  degree 2  checks [3, 4]
+  Z-side  (7,11)  degree 3  checks [0, 1, 3]
+degree-2 twin pairs: 6  degree-3 twin pairs: 4
+base code: n = 12, rank H_X = 4, rank H_Z = 4, k = 4
+  e_0 + e_1 in row space of base H_Z: False
+  e_3 + e_4 in row space of base H_Z: False
+  e_7 + e_8 in row space of base H_Z: False
+  e_10 + e_11 in row space of base H_Z: False
+  e_1 + e_7 in row space of base H_X: False
+  e_1 + e_11 in row space of base H_X: False
+  e_2 + e_3 in row space of base H_X: False
+  e_4 + e_9 in row space of base H_X: False
+  e_5 + e_6 in row space of base H_X: False
+  e_7 + e_11 in row space of base H_X: False
+base lemma holds for every twin pair: True
+commutation equations: 24 rank 23 solution dimension 37
+CERTIFICATE (smallest odd T found):
+  T = twin pairs [('X', 0, 1), ('X', 7, 8), ('X', 10, 11)]  |T| = 3
+  C = commutation equations (X check i, Z check j): [(0, 1), (1, 1), (3, 1), (4, 1)]
+  identity  sum_T t = sum_C (commutation forms)  re-checked: True
+  => on every commuting Z2 assignment sum_T t = 0, and |T| is odd, so some pair in T has t = 0.
+gauge dimension 21  gauge classes of commuting Z2 assignments: 2^16 = 65536
