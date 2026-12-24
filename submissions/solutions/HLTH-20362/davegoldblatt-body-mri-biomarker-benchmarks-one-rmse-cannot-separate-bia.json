@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20362",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The workshop's metrology point names uncertainty and bias and describes precision as repeatability and reproducibility; a single-error leaderboard, as the card's criterion implies, ranks three different failure modes as equal. Separately, if the abstract's approximate attendee percentages are whole-percent roundings, they cover at most 144 of 145 attendees.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The card's criterion (beat a public baseline on a fixed benchmark) presumes one scalar score. The source's quantitative-imaging section asks that consistency and variability (uncertainty, bias) be quantified as a performance metric for any quantitative imaging biomarker using traceable phantoms, and describes precision as repeatability and reproducibility. Treating bias, repeatability and reproducibility as three figures to be reported separately is this entry's inference from that wording; the source does not prescribe a reporting format. A scalar error metric is non-identifying across these three, and they lead to different acceptance decisions depending on use (longitudinal monitoring, single-visit thresholding, multi-site pooling). Minor cohort note: the abstract's approximate 24%, 45% and 30% of 145 sum to 99%, and under whole-percent rounding the only compatible counts are 35, 65 and 43 or 44, leaving 1–2 attendees outside the three named groups.",
+    "proposed_fix": "Accept a quantitative-biomarker submission only if it reports, against a reference value, three separate figures: bias, within-site repeatability, and between-site or between-vendor reproducibility. Each needs a pass threshold declared in advance for the stated use case. A submission that improves pooled error while worsening the component relevant to the declared use is rejected. Attendee composition should be cited as counts or flagged as not summing to the total."
+  },
+  "artifact_file": "artifacts/davegoldblatt-body-mri-biomarker-benchmarks-one-rmse-cannot-separate-bia/audit.md",
+  "references": [
+    "https://doi.org/10.1002/mrm.70055",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12620149/"
+  ]
+}

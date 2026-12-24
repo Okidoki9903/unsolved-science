@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20734",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The review's recurrence-free survival figures come from trials with different control arms (placebo, ipilimumab 10 mg/kg), different stage mixes (IIIB-C plus resected IV versus IIIA-B-C) and different landmarks (3, 3.5 and 4 years), so the card's single-baseline rule does not identify one scorable contrast. The largest contrast (52.4% versus 24.1%) is also hard to reconcile with the hazard ratio of 0.71 printed in the same sentence. The review further records an overall-survival result that is nominally significant but misses its prespecified boundary, which a naive 'beats baseline' score would accept.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The supplied text gives 4-year RFS of 52.4% versus 24.1% for nivolumab against ipilimumab 10 mg/kg in stage IIIB-C and resected stage IV (HR 0.71), 3.5-year RFS of 59.8% versus 41.4% for pembrolizumab against placebo in stage IIIA-B-C (HR 0.59), and 3-year RFS of 58% versus 39% for dabrafenib plus trametinib against placebo in stage IIIA-B-C (HR 0.47). A fourth trial compared pembrolizumab with interferon or ipilimumab and is reported only as HR 0.74. Comparator, stage mix and landmark all differ, so the three control-arm values (24.1%, 41.4%, 39%) are not interchangeable baselines. The 24.1% figure additionally needs checking: under a proportional-hazards approximation a comparator RFS of 24.1% with HR 0.71 implies roughly 36% in the experimental arm, not 52.4%, whereas the same check reproduces the pembrolizumab pair to within 1 point. On overall survival, the text states that one comparison reached p=0.0006 against a prespecified target of p=0.000019, and that another (78% versus 77%, HR 0.87, p=0.315) was underpowered because fewer events than expected occurred. The card specifies one 'public baseline' with no comparator, population, landmark or significance boundary.",
+    "proposed_fix": "Require every submission to declare its baseline as a tuple (trial, comparator arm, stage population, outcome definition, landmark time) and to score only against the control arm of that same trial. Reject cross-trial baseline substitution and cross-trial ranking of experimental arms. Require a landmark pair to be verified against the trial's primary report before use whenever it is inconsistent with the hazard ratio printed beside it. Score any claimed effect on an endpoint against the prespecified significance boundary recorded for that trial, not a nominal 0.05: a nominal p below 0.05 that misses the prespecified boundary is scored as not met, and a non-significant result flagged as underpowered is scored as inconclusive, not as equivalence."
+  },
+  "artifact_file": "artifacts/davegoldblatt-beating-the-public-baseline-is-unidentifiable-because-the/audit.md",
+  "references": [
+    "https://doi.org/10.5826/dpc.11s1a165s",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8366307/"
+  ]
+}
