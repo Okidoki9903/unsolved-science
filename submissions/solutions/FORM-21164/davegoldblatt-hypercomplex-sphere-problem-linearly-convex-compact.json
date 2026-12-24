@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21164",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Zelinskii's Problem 1a: is there a linearly convex compact in H² whose cohomology groups match those of a sphere S^m with 4 ≤ m ≤ 6?",
+  "spec_issue": {
+    "loophole": "The catalog entry names no problem. The survey lists several distinct open questions; Problem 1a on PDF page 6 is the hypercomplex analogue of the C² sphere problem (Problem 1, PDF page 4). These are PDF page indices; the journal's own pagination runs 289–297.",
+    "proposed_fix": "Following Problem 1a (PDF page 6): decide whether there exists a linearly convex compact set K in the hypercomplex space H² whose cohomology groups all coincide with the corresponding cohomology groups of some sphere S^m with 4 ≤ m ≤ 6. Success is either an explicit K with verified linear convexity and a full computation of its cohomology in every degree, or a proof that no such K exists for any m in {4, 5, 6}. The excerpt does not reproduce the definition of linear convexity in H² or name the cohomology theory used, so both must be taken from the paper itself. A compact K with nonzero cohomology in degree m but also in some degree i with 1 ≤ i < m is rejected, since all groups must agree with those of S^m. Conversely, a valid example with m ≥ 4 would have H^m(K) ≠ 0 and no nonzero group in degrees 1..m−1, answering Problem 2 negatively for n = 2."
+  },
+  "artifact_file": "artifacts/davegoldblatt-hypercomplex-sphere-problem-linearly-convex-compact/source_check.py",
+  "references": [
+    "https://doi.org/10.2478/auom-2014-0025",
+    "https://sciendo.com/pdf/10.2478/auom-2014-0025"
+  ]
+}
