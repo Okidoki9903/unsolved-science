@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "ChatGPT",
+    "Exact GF(2) replay"
+  ],
+  "category": "theoretical_barrier",
+  "date": "2026-12-05",
+  "approach": "Use an incidence-only rank screen for CSS regular opposite-action products over arbitrary finite groups. Both factor matrices are simple: each occupied template cell is one group monomial, row and column degrees are two or three, and both maxima are three. Check two 3 by 4 factors and two 4 by 5 factors, in the same orientation.",
+  "reason": "For group order N, the 3 by 4 template has row degrees (3,3,3) and column degrees (3,2,2,2). Normalize the full column and one monomial in each pair column. Two unit cancellations give a 1 by 2 factor [1+v+vu, 1+w+vw] over the appropriate group algebra (opposite order for the right action). Each residual polynomial has odd augmentation and weight at most three. The corresponding regular binary matrix has no zero columns and every row has weight at most three, so a row basis covering N columns needs at least N/3 rows. Its factor rank is at least N/3. Both compact CSS check matrices contain two disjoint copies of their respective compact factor on one qubit block. Thus k <= 5N - 4N/3 and original rate <= 11/75 < 0.15. For 4 by 5, exhaust all 6720 eligible binary footprints: every footprint has a 3 by 3 minor with a unique perfect matching. Its directed off-diagonal graph is acyclic after placing the matching on the diagonal, so the block is triangular after an index permutation with invertible group monomials on the diagonal. Cancelling this block in each factor leaves a 1 by 2 factor, so k <= 5N and original rate <= 5/41 < 0.15. The k-preservation in both cases follows by equivariant invertible row and column basis changes followed by cancelling contractible summands in the balanced total complex; all denominators refer to the native code before cancellation.",
+  "summary": "The exact sharpness controls have (n,k)=(75,11) over C3 and (246,30) over S3, respectively, with binary check ranks (32,32) and (108,108), commuting checks and maximum native weight six. Independently replayed the 4 by 5 footprint census by capped permanent dynamic programming. Excludes only the specified simple factor families. Repeated monomials in a cell, other shapes, alternative generating bases, ideal distance and circuit thresholds are outside this entry.",
+  "references": [
+    "https://arxiv.org/abs/2012.09271",
+    "https://cris.haifa.ac.il/en/publications/uniquely-restricted-matchings/",
+    "https://github.com/Okidoki9903/unsolved-science/pull/203"
+  ]
+}
