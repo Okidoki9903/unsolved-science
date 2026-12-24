@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21260",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Sun shows Qi's conjectured upper bound holds for r > 1 but reverses for 0 < r < 4/5, so the original 'all positive r' claim fails.",
+  "spec_issue": {
+    "loophole": "The catalog calls this open. The paper (Commun. Math. Anal. 1(1) (2006), pp. 41-45) resolves F. Qi's 2001 open problem (1.1) and replaces it with Theorem 1.2 (PDF p. 2, i.e. journal p. 42). That theorem shows the inequality must be split by r and holds as conjectured only when r > 1.",
+    "proposed_fix": "Reproduce Theorem 1.2 (PDF p. 2) for reals b > a > 0 and delta > 0. Let L(r) = ( ((b+delta-a)/(b-a)) * ((b^{r+1}-a^{r+1})/((b+delta)^{r+1}-a^{r+1})) )^{1/r}, where the exponent 1/r applies to the entire product, as the displayed formulas (1.1)-(1.3) show; and let U = [b^b/a^a]^{1/(b-a)} / [(b+delta)^{b+delta}/a^a]^{1/(b+delta-a)}. Part (i): prove L(r) < U for r > 1, with U best possible. Part (ii): prove L(r) > U > b/(b+delta) for 0 < r < 4/5. Take r = 1/2, which lies in (0, 4/5). By Theorem 1.2(ii), Qi's proposed bound L(r) < U is reversed there, so any argument asserting (1.1) for every positive r is refuted. A submission must also use the whole-product exponent: the variant with 1/r on the ratio alone does not approach b/(b+delta) as r tends to infinity, so it is not the quantity whose lower bound (1.2) calls best possible."
+  },
+  "artifact_file": "artifacts/davegoldblatt-qi-algebraic-inequality-r-split/source_check.py",
+  "references": [
+    "https://openalex.org/W2185373924",
+    "https://ripublication.com/cma_files/cma1006.pdf"
+  ]
+}

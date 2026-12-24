@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22001",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Klainerman-Rodnianski-Szeftel Theorem 2.10: small L2 curvature data with a volume-radius bound keep L2 control on a unit time interval.",
+  "spec_issue": {
+    "loophole": "The catalog lists the title as an open frontier, but the paper is the main part of a complete proof of the bounded L2 curvature conjecture. Its main theorem (Theorem 2.2) is reduced to the small-data statement Theorem 2.10 (Section 2.3, p. 12).",
+    "proposed_fix": "Reproduce part (1) of Theorem 2.10 (Section 2.3). Let (M,g) be an asymptotically flat solution of the Einstein vacuum equations with a maximal foliation by space-like level sets Sigma_t of a time function, whose initial slice satisfies ||R||_{L2(Sigma_0)} <= eps, ||k||_{L2(Sigma_0)} + ||grad k||_{L2(Sigma_0)} <= eps and r_vol(Sigma_0,1) >= 1/2. Show there is a universal eps_0 > 0 such that for 0 < eps < eps_0 the L2 norms of R, k and grad k on Sigma_t stay bounded by a constant times eps for 0 <= t <= 1, and the infimum over t of r_vol(Sigma_t,1) is at least 1/4. Success is control that depends on no norm stronger than those in the hypotheses. The classical theory (Theorem 1.1, p. 2) needs (g,k) ∈ H^s_loc × H^{s−1}_loc with s > 5/2 and rests only on energy estimates and classical Sobolev inequalities. An argument whose bounds, or whose length of the time interval, depend on such a higher Sobolev norm of the data does not prove Theorem 2.10. There the unit time interval and the bounds ≲ ε must depend only on ε through the L2 curvature and second-fundamental-form hypotheses and the volume-radius lower bound r_vol(Σ0,1) ≥ 1/2."
+  },
+  "artifact_file": "artifacts/davegoldblatt-small-data-l2-curvature-unit-time-control/source_check.py",
+  "references": [
+    "https://doi.org/10.1007/s00222-014-0567-3",
+    "https://arxiv.org/pdf/1204.1767"
+  ]
+}

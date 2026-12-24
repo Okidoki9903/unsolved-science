@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21262",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Wright's Problem 1: is every automorphism of the affine plane over R = k[x_1..x_n] stably tame? Known only for length ≤ 4.",
+  "spec_issue": {
+    "loophole": "The catalog gives only a generic algebra label. The source (Problem 1, p. 1) asks whether all of GA_2(R) is stably tame for R a polynomial ring over a field. Its remark records that the cases of length ≤ 3 (Edo) and length 4 (Kuttykrishnan) are already settled.",
+    "proposed_fix": "Let R = k[x_1,...,x_n] for a field k. Let GA_2(R) be the R-automorphisms of the affine plane over R, and call an element stably tame if it becomes tame after adjoining extra variables. The length of an element is the minimal number of elementary automorphisms in a factorization of it in GA_2(K), K the field of fractions of R. Decide Wright's Problem 1 (p. 1): either prove that every element of GA_2(R) is stably tame, or exhibit an element that is not. By the results cited in the remark, a counterexample must have length at least 4, and at least 5 if R satisfies the further mild condition required by Kuttykrishnan's length-4 result. A proof covering only elements of length at most 3 over a UFD reproduces Edo's theorem [1], and a length-4 proof over a UFD that also satisfies Kuttykrishnan's further mild condition reproduces his reported result; neither counts as progress, and a candidate counterexample of length at most 3 over k[x_1,...,x_n] is already ruled out. By contrast, establishing the length-4 case for every UFD, without that extra condition, is not covered by the remark and would be new."
+  },
+  "artifact_file": "artifacts/davegoldblatt-stable-tameness-ga2-polynomial-ring/source_check.py",
+  "references": [
+    "https://openalex.org/W2567391574",
+    "https://www.math.ru.nl/~maubach/Hanoi/Wright.pdf"
+  ]
+}
