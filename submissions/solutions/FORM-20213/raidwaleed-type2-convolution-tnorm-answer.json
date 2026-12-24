@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20213",
+  "contribution_type": "solution",
+  "github_handle": "raidwaleed",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "Lean 4.33.1",
+    "Mathlib v4.33.1"
+  ],
+  "summary": "Lean 4 formalization of the published answer (no) of X. Wu and G. Chen (Information Sciences 522 (2020) 124-133, doi:10.1016/j.ins.2020.03.001, arXiv:1907.12394) to Question 4 of Hernandez, Cubillo and Torres-Blanc. The question: apart from the t-norms, is there a binary operation * on I = [0,1] such that the sup-convolutions (f ^ g)(x) = sup{f(y) * g(z) : y T z = x} and (f v g)(x) = sup{f(y) * g(z) : y S z = x}, for a t-norm T and a t-conorm S, are a t_r-norm and a t_r-conorm on the set L of normal convex maps I -> I? The file defines t-norms and t-conorms on I, characteristic functions, normal and convex maps, L, the two convolutions, the Walker-Walker meet and order, and the axioms (O1)-(O7) on L. It proves the paper's Theorems 21 and 22 as stated: if ^ (with T continuous) is a t-norm on L, or v (with S continuous) is a t-conorm on L, then * is a t-norm. It also proves Lemmas 12, 13 and 19, the necessity part of Proposition 14, and the negative answer to the question (Remark 23). The proofs do not use continuity, so the conclusions are also proved for arbitrary t-norms and t-conorms. Some proof steps differ from the paper's. The neutral element is read off axiom (O3) at 1, and Lemma 19 is proved from the definition of the order. Theorem 22, which the paper states without proof, is proved by evaluating at 0. Not formalized: Theorem 24's converse (Hernandez et al., Prop. 14), Section 4, and any example of an operation that satisfies the hypotheses. No novelty is claimed: the result is due to Wu and Chen.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "references": [
+    "https://doi.org/10.1016/j.ins.2020.03.001",
+    "https://arxiv.org/abs/1907.12394"
+  ],
+  "artifact_file": "artifacts/raidwaleed-type2-convolution-tnorm-answer/SOLUTION.md",
+  "proof_file": "artifacts/raidwaleed-type2-convolution-tnorm-answer/WuChenTypeTwoTNorm.lean"
+}
