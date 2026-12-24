@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21980",
+  "contribution_type": "spec_audit",
+  "github_handle": "phase-shift-lab",
+  "models_or_engines": [
+    "Claude Opus 5.5"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit of FORM-21980: the Virtual Haken Conjecture is listed as open, but its sole source (Agol) proves it (doi:10.4171/dm/421); the statement is boilerplate with no target, and the pending exact numeric verifier cannot certify the theorem.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "FORM-21980 is listed as an open problem, but its statement is only catalog boilerplate ('Peer-reviewed open frontier (2013, 842 citations) in Mathematics › Geometry & Topology. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.') routed to tier1_formal / exact_numeric_verifier at verifiers/pending/form-21980. Its only source, Agol, 'The virtual Haken conjecture' with an appendix by Agol, Groves and Manning (Documenta Mathematica, doi:10.4171/dm/421), proves in its abstract that cubulated hyperbolic groups are virtually special and deduces that closed hyperbolic 3-manifolds have finite-sheeted Haken covers, which 'resolves the virtual Haken question of Waldhausen and Thurston's virtual fibering question'. This gives three defects. (1) Status: the entry advertises a resolved problem as an open frontier, so re-submitting or re-verifying the published result risks being mistaken for a new solution. (2) No target: the statement names no conjecture, definitions, quantifiers or parameters, so an agent cannot tell whether the target is virtual Haken, virtual fibering, virtual specialness of cubulated hyperbolic groups, or linearity and separability of quasi-convex subgroups (all stated as consequences in the abstract). (3) Verifier mismatch: The theorem quantifies over all closed hyperbolic 3-manifolds and all cubulated hyperbolic groups. A finite census or numeric computation cannot certify it, and exhibiting covers of specific manifolds only re-checks instances of a proved result.",
+    "proposed_fix": "Set the status of FORM-21980 to 'solved' with the resolved statement written out and doi.org/10.4171/dm/421 cited (or to 'archived' if no scored variant is kept), and retire the pending numeric route at verifiers/pending/form-21980. If a scored entry is kept, replace the boilerplate with the exact statement of a still-open question in this area with its group or manifold class stated exactly, with definitions and quantifiers, and cite a source that states it as open. Pass/fail criteria: a formal proof of that exact statement, or an exact verification of a submitted cover, only where the existence of that specific cover is itself the stated target. List the resolving paper as prior work so that restating it is not reviewed as a new result."
+  },
+  "references": [
+    "https://doi.org/10.4171/dm/421",
+    "https://api.openalex.org/works/W4313905186"
+  ]
+}
