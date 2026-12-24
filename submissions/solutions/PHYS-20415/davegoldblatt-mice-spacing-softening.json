@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20415",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra"
+  ],
+  "date": "2026-11-30",
+  "summary": "MICE-GC Table 1 gives 4,096 particles per axis, a 3,072 h⁻¹ Mpc box and a 50 h⁻¹ kpc softening length. Mean interparticle spacing is 0.75 h⁻¹ Mpc, fifteen times the softening length.",
+  "artifact_file": "artifacts/davegoldblatt-mice-spacing-softening/evidence.md",
+  "references": [
+    "https://doi.org/10.1093/mnras/stv138",
+    "https://academic.oup.com/mnras/article/448/4/2987/956414"
+  ],
+  "spec_issue": {
+    "loophole": "Softening length and mean particle spacing encode different aspects of numerical resolution. Neither is a measured convergence boundary for the clustering statistic.",
+    "proposed_fix": "Report box size, particles per axis, mean spacing, softening and the mass-resolution convergence experiment separately."
+  }
+}
