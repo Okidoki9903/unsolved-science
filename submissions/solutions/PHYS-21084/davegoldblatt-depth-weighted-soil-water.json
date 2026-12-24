@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21084",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "Two synthetic 1 m profiles show that ranking by top-layer water content (0.30 vs 0.15 m3/m3) can be opposite to ranking by column storage (110 vs 245 mm). The reversal depends on the thickness of the underlying layer.",
+  "artifact_file": "artifacts/davegoldblatt-depth-weighted-soil-water/evidence.md",
+  "references": [
+    "https://doi.org/10.3390/w9020140"
+  ],
+  "spec_issue": {
+    "loophole": "A surface layer can appear wetter than another site while its full root-zone column holds substantially less water.",
+    "proposed_fix": "Report sensing depth and layer thickness, and integrate volumetric water content through the specified profile before ranking stored water."
+  }
+}
