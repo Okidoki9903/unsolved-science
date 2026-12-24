@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20142",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Pellicer Problem 9: can a chiral polytope have left Petrie paths that are polygons while its right Petrie paths are not?",
+  "spec_issue": {
+    "loophole": "The catalog statement names none of the paper's 39 problems. Problem 9 (PDF p.9) is a precise existence question about the two classes of Petrie paths of a chiral polytope.",
+    "proposed_fix": "Following Problem 9 (PDF p.9): decide whether there is a chiral d-polytope K whose left Petrie paths (those associated with the Petrie map r_{d−1}r_{d−2}···r_0 of the monodromy generators) are polygons while its right Petrie paths (associated with r_{d−1}r_{d−2}···r_2 r_0 r_1) are not. Success is an explicit chiral polytope with both properties verified, or a proof that polygonal left Petrie paths force polygonal right Petrie paths for every chiral polytope. Proposition 4.2's equality of left and right Petrie path lengths for odd d does not settle the question, which asks whether the walk is a polygon and not how many edges it has. A regular polytope is not a witness, since the source notes all its Petrie paths are equivalent under the automorphism group."
+  },
+  "artifact_file": "artifacts/davegoldblatt-chiral-left-polygon-right-not-petrie/source_check.py",
+  "references": [
+    "https://doi.org/10.26493/1855-3974.183.8a2",
+    "https://amc-journal.eu/index.php/amc/article/download/183/179"
+  ]
+}
