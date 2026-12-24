@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": ["ChatGPT", "Exact GF(2) replay"],
+  "date": "2026-12-07",
+  "category": "theoretical_barrier",
+  "approach": "Increase native encoding rate by widening strictly wide monomial factors in the two-sided S4 action on the 72 cosets of the diagonal D8 subgroup of S4 x S4. Both factor row and column maxima are at most three; native CSS checks therefore have weight at most six.",
+  "reason": "A factor wider than 34/21 times its row count forces a quantum logical of weight at most eight against a strictly wide opposite factor. Two parallel degree-two columns lift an alternating cycle of at most eight sites; a short path connecting distinct singleton rows also lifts. Removing these motifs constrains singleton neighborhoods and the remaining row-incidence budget. With m rows and n columns, the resulting necessary inequality for distance at least nine is 21n <= 34m. The proof and independent finite controls are in the replay artifact.",
+  "summary": "The bound holds across base sizes only for the stated monomial 72-point diagonal-D8 family. An exact connected [[7632,1152,3]] code confirms that the wider branch can meet the 15 percent rate and weight-six checks while failing distance. This is distinct from the finite 18-point S4 fiber in PR 4672 and does not constrain narrower factors, general group-algebra blocks, other fibers, changed checks, or fault-tolerance thresholds.",
+  "references": ["https://arxiv.org/html/2610.12782", "https://arxiv.org/abs/2012.09271", "https://github.com/Okidoki9903/unsolved-science/pull/4672", "https://github.com/Okidoki9903/unsolved-science/pull/4654"]
+}
