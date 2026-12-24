@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21885",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "For 1<=k<=m, sums of products (m^2 - i_s^2) over 2-separated indices in (-m,m) equal sums of k-fold products of odd squares (Prop. 3(a)).",
+  "spec_issue": {
+    "loophole": "The catalog labels the paper an open frontier without content. Its Proposition 3(a) (Theorem 8 of the authors' reference [2]) is a proved identity derived from the walk-sum identities (11)-(12), which were found by analyzing the combinatorial meaning of spectral-gap asymptotics for potentials a cos 2x + b cos 4x. The open item, Question 2, asks for the walk-sum polynomials P_{m,n} beyond the case m = 2 settled by Proposition 1.",
+    "proposed_fix": "Reproduce Proposition 3(a) (PDF page 3): for fixed integers 1 <= k <= m, show that the sum over integer k-tuples -m < i_1 < ... < i_k < m with |i_s - i_r| >= 2 for s != r of the product over s of (m^2 - i_s^2) equals the sum over 1 <= j_1 < ... < j_k <= m of the product over s of (2j_s - 1)^2. Success is a proof valid for all such k and m, labelled as verification of a known identity and kept separate from Question 2. For m = 2, k = 2 the only admissible tuple is (-1, 1), giving 3*3 = 9, which equals the right side 1^2 * 3^2 = 9. Dropping the separation condition would add (-1,0) and (0,1), each contributing 12, and the identity would fail, so the gap condition is essential."
+  },
+  "artifact_file": "artifacts/davegoldblatt-separated-index-odd-square-product-identity/source_check.py",
+  "references": [
+    "https://doi.org/10.1007/s00020-012-2016-2",
+    "https://arxiv.org/pdf/1210.0835"
+  ]
+}
