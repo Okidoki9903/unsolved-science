@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked resolution of Open Problem 33 from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, 'On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory' (JNFS 3(2), 2022, pp. 37-42, DOI 10.54216/jnfs.030204): 'Define convexity in n-cyclic refined neutrosophic vector spaces.' Formalized in standalone pure Lean 4 (v4.36.0, Init-only, 3,561 lines, 27 audited main theorems, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports) for every linearly ordered field F, every F-vector space V, and every n >= 1: (1) Canonical Decoupling Isomorphisms (phiF_mul, phiV_smul): F_n(I) ~ F x F[C_n] and V_n(I) ~ V x V[C_n]; (2) Order-Theoretic Obstructions & Sharp Dichotomy (no_total_ringCone, sqPos_ringCone_dichotomy): no total ring-compatible order cone exists for any n >= 1, and a square-positive ring-compatible cone exists iff n in {1, 2}, proved for all n >= 3 via the unified sum-of-squares identity sum_{k=0}^{n-1} (g^k - g^{-k})^2 = -2n e_cyc; (3) Canonical Convexity Frameworks & Product-Factorization Structure Theorem (cycCone, specCone, isPConvex_cycCone_iff): S <= V_n(I) is P_cyc-convex iff Phi_V(S) = S_0 x S_1 with S_0, S_1 classically F-convex; (4) Complete Convexity Calculus (intersections, submodules, linear maps, Minkowski sums, scalar multiplication, convex hull product formula, finite convex combinations, epigraphs, sublevel sets, Jensen inequality, extreme-point factorization); (5) Strict Hierarchy Separation (weak_strictly_weaker_than_cycCone, cycCone_strictly_weaker_than_specCone, open_problem_33_resolution).",
+  "proof_file": "artifacts/sntnthb-neutrosophic-convexity-op33/CyclicRefinedNeutrosophicConvexity.lean",
+  "artifact_file": "artifacts/sntnthb-neutrosophic-convexity-op33/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-convexity-op33-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "n-cyclic refined neutrosophic convexity vector space",
+      "Basheer Ahmad Ali Open Problem 33 convexity",
+      "refined neutrosophic convex set cone order"
+    ],
+    "claim_delta": "First complete resolution of Open Problem 33 of Basheer-Ahmad-Ali (2022) for arbitrary ordered fields F, vector spaces V, and all n >= 1, proving the sharp n <= 2 vs n >= 3 square-positive cone dichotomy, the P_cyc product-factorization structure theorem, complete convexity calculus (hulls, epigraphs, Jensen, extreme points), and strict hierarchy separation in 3,561 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Defines cone-based convexity in n-cyclic refined neutrosophic vector spaces V_n(I) for all ordered fields F and n >= 1, proving the n <= 2 vs n >= 3 square-positive cone dichotomy, P_cyc product-factorization, and strict hierarchy separation.",
+    "why_it_matters": "Resolves Open Problem 33 of Basheer-Ahmad-Ali (2022) in full generality, proving via a unified sum-of-squares identity why square-positive ring cones fail sharply at n >= 3 and providing a canonical convexity calculus with Jensen inequality and extreme points.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes decoupling isomorphisms, the n <= 2 vs n >= 3 cone dichotomy, P_cyc product-factorization, full convexity calculus (hulls, epigraphs, Jensen, extreme points), and hierarchy separation in 3,561 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to topological n-cyclic refined neutrosophic vector spaces, this cone-convexity framework could support Hahn-Banach separation, Krein-Milman extreme-point theorems, and convex optimization over F_n(I).",
+    "limits": "Settles Open Problem 33 completely in algebraic generality for all ordered fields F, all F-vector spaces V, and all n >= 1; topological separation and compactness theorems (such as Krein-Milman) require an additional topological structure."
+  }
+}
