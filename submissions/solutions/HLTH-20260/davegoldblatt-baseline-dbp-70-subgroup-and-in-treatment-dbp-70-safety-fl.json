@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20260",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The paper's safety margin applies to diastolic pressure during treatment, but its proposed re-analysis selects patients by diastolic pressure at trial entry. In its 220/65 example the floor is missed by 5 mm Hg before any drug is given, so the floor cannot act as a stopping rule and the two definitions pick out different patients.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The card has no estimand. The abstract uses three distinct quantities under one label: (a) an in-treatment floor of 70 mm Hg, (b) a subgroup defined by dBP<70 at the beginning of completed randomized trials, and (c) a 45% untreated share framed as a proportion of isolated systolic hypertension patients with dBP<70, with no source population, count or definition of untreated. A submission could satisfy the card with an achieved-dBP analysis, which is post-randomization, or with a treated-versus-untreated comparison among the 45%/55% split, where treatment was withheld because of the same dBP that predicts outcome. Neither answers the question the paper actually proposes.",
+    "proposed_fix": "Accept only analyses that meet all of the following. (1) The subgroup is defined by dBP measured before randomization, with the number of visits averaged stated, because selection on a single low reading produces regression to the mean. (2) The reported result is the randomized arm contrast for all-cause mortality inside the baseline dBP<70 isolated-systolic stratum, together with the arm-by-stratum interaction against dBP>=70. (3) Any achieved or in-treatment dBP analysis is reported separately and labelled non-randomized. (4) The untreated share is quoted with its source population and its definition of untreated. Reject submissions that present achieved-dBP or treated-versus-untreated observational contrasts as the answer."
+  },
+  "artifact_file": "artifacts/davegoldblatt-baseline-dbp-70-subgroup-and-in-treatment-dbp-70-safety-fl/audit.md",
+  "references": [
+    "https://doi.org/10.1159/000508462",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7445659/"
+  ]
+}
