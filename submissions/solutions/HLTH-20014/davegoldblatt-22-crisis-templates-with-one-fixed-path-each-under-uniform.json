@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20014",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The source names fixed scenarios and repetition as a core limitation and describes a crisis manual of 22 crises as the content base for one of the lab's authoring platforms. Assuming (constructed) one fixed scenario per crisis and uniform random assignment with replacement, 22 templates give a 52.6% chance of at least one repeat within 6 sessions; under any assignment scheme a repeat is unavoidable by session 23. Template count or the existence of an authoring tool therefore does not by itself show the limitation is solved: the number of distinct realizable instances and the assignment scheme must be reported.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "Earlier audits of this card cover the container mismatch, transfer outcomes and cybersickness. None gives a measurable test for the source's first limitation, predictability from fixed scenarios. A submission could claim to overcome it by pointing to an authoring platform or to full coverage of the 22-crisis manual. Coverage of templates is not variability of experience: with one fixed path per template, repeats arrive quickly.",
+    "proposed_fix": "A claim to address the fixed-scenario limitation must report (1) N, the number of distinct realizable scenario instances a trainee can meet, counting parameterised variants and not only templates; (2) k, the intended number of sessions per trainee; and (3) the repeat-exposure probability 1 - prod_{i=0}^{k-1}(1 - i/N) under the stated assignment scheme. Accept only if this is below a pre-declared threshold at the intended k. Otherwise require evidence of within-template variation."
+  },
+  "artifact_file": "artifacts/davegoldblatt-22-crisis-templates-with-one-fixed-path-each-under-uniform/audit.md",
+  "references": [
+    "https://doi.org/10.7759/cureus.68483",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11446735/"
+  ],
+  "acknowledges": [
+    "HLTH-20014/jakeybakeypants-spec-audit-vr-healthcare-education"
+  ]
+}
