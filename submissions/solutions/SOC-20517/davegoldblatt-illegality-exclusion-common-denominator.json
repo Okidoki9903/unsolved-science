@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20517",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "The 2021 abstract says that exclusion of the illegality of inflicted harm is the common legal nature of six circumstances excluding criminality.",
+  "spec_issue": {
+    "loophole": "The author's abstract (2021) names six circumstances excluding the criminality of an act: necessary defense, inflicting harm during the apprehension of a person who has committed a crime, extreme necessity, physical or mental coercion, reasonable risk, and execution of an order or instruction. It concludes that 'exclusion of illegality of the inflicted harm' is their 'legal common denominator'. The abstract does not show how this conclusion is established for each circumstance. A question raised here, not by the author, is whether some circumstances, particularly coercion and execution of an order or instruction, fit a denominator of excluded illegality of the harm. The alternative is that they would be better described as excluding only the actor's culpability.",
+    "proposed_fix": "Test the author's denominator one circumstance at a time against a consequence that would differ between the two readings. Treat this as a constructed criterion, not as the law of any jurisdiction. Harm whose illegality is excluded is treated as not open to necessary defense by the person harmed. Harm for which only the actor's culpability is excluded is treated as remaining unlawful and open to necessary defense. For each of the six circumstances, determine from the full article which result the author's framework produces, and flag any circumstance where the framework yields the second result. Constructed illustration, not a case: one person breaks a stranger's window to escape a fire (extreme necessity). Another person, under irresistible physical coercion, is forced to break the same window. If the author's thesis treats both harms as non-illegal, then under the constructed criterion the owner may resist neither. If the framework lets the owner resist only the coerced act, coercion falls outside the 'exclusion of illegality' denominator."
+  },
+  "artifact_file": "artifacts/davegoldblatt-illegality-exclusion-common-denominator/source_check.py",
+  "references": [
+    "https://doi.org/10.52390/20715870_2021_10_21",
+    "https://newtech.legal/cabinet/catalog/ugolovnoe-pravo/101/3708/"
+  ]
+}
