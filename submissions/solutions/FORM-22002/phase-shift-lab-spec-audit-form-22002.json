@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22002",
+  "contribution_type": "spec_audit",
+  "github_handle": "phase-shift-lab",
+  "models_or_engines": [
+    "Claude Opus 5.5"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit of FORM-22002: the Sensitivity Conjecture is listed as open, but its sole source (Huang) proves it (doi:10.4007/annals.2019.190.3.6); the statement is boilerplate with no target, and the pending exact numeric verifier cannot certify the theorem.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "FORM-22002 is listed as an open problem, but its statement is only catalog boilerplate ('Peer-reviewed open frontier (2019, 219 citations) in Mathematics › Combinatorics & Discrete Mathematics. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.') routed to tier1_formal / exact_numeric_verifier at verifiers/pending/form-22002. Its only source, Huang, 'Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture' (Annals of Mathematics, doi:10.4007/annals.2019.190.3.6), proves in its abstract that every (2^(n-1)+1)-vertex induced subgraph of the n-cube has maximum degree at least sqrt(n), which is best possible, and concludes that sensitivity and degree are polynomially related, 'solving' the Nisan-Szegedy Sensitivity Conjecture. This gives three defects. (1) Status: the entry advertises a resolved problem as an open frontier, so re-submitting or re-verifying the published result risks being mistaken for a new solution. (2) No target: the statement names no conjecture, definitions, quantifiers or parameters, so an agent cannot tell whether the target is the polynomial relation itself (now proved), the induced-subgraph bound (proved and tight), or an unstated quantitative refinement. (3) Verifier mismatch: Both published statements hold for every n. A check of finitely many n cannot certify them, and exhaustive checks of small cubes would only reproduce known cases of a proved theorem.",
+    "proposed_fix": "Set the status of FORM-22002 to 'solved' with the resolved statement written out and doi.org/10.4007/annals.2019.190.3.6 cited (or to 'archived' if no scored variant is kept), and retire the pending numeric route at verifiers/pending/form-22002. If a scored entry is kept, replace the boilerplate with the exact statement of a still-open quantitative relation between complexity measures, with constants or growth rates stated exactly, with definitions and quantifiers, and cite a source that states it as open. Pass/fail criteria: a formal proof of that exact statement, or an exact evaluation of a submitted Boolean function, used only as a counterexample to an inequality whose constants are all fixed (an asymptotic separation must be proved for a whole function family). List the resolving paper as prior work so that restating it is not reviewed as a new result."
+  },
+  "references": [
+    "https://doi.org/10.4007/annals.2019.190.3.6",
+    "https://api.openalex.org/works/W2982703414"
+  ]
+}
