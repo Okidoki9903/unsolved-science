@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20637",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "A 2016 article reviews how the ICTY and ICTR interpreted aiding and abetting, including specific direction, and suggests they at times over-expanded liability.",
+  "spec_issue": {
+    "loophole": "The ICTY is the International Criminal Tribunal for the former Yugoslavia; the ICTR is the International Criminal Tribunal for Rwanda. The 2016 article examines how the tribunals interpreted aiding and abetting, in law and in fact. It pays particular attention to holding high-ranking military and political figures accountable for international crimes in which they were not directly involved. On the actus reus, it covers substantial contribution, encouragement and moral support, and the temporal alignment between an act of assistance and the knowledge that it will contribute to crimes. On the mens rea, it covers the threshold of intent, how specific the knowledge of crimes must be, and a comparison with case law on superior responsibility. It also discusses the controversial notion of specific direction. The abstract suggests the tribunals have at times over-expanded criminal liability, but it does not say which element or elements drive that over-expansion. Specific direction is one candidate channel and the one most directly at stake for physically remote high-ranking accused. The abstract does not establish that it is the author's main one.",
+    "proposed_fix": "Take tribunal judgments on aiding and abetting by high-ranking accused who were not directly involved in the crimes. For each, record which element the outcome turned on: substantial contribution, encouragement or moral support, timing of assistance relative to knowledge, intent threshold, specificity of knowledge, or specific direction. Then ask whether the outcome would differ under a standard requiring specific direction compared with one requiring only substantial contribution plus knowledge. Judgments where the outcome changes isolate the specific-direction channel of the author's over-expansion suggestion. Judgments that turn on other elements, such as how specific the knowledge must be, need separate coding, because the abstract flags those elements as well. Constructed hypothetical, not a case from the article. An official provides general assistance to an armed force's overall war effort, knowing that some of its units commit crimes, without directing the assistance toward those crimes. Under a stylized test of substantial contribution plus knowledge, that conduct could qualify. Under a stylized test that also requires specific direction, it would not. An official who supplies resources to a particular unit for an operation known to be criminal would plausibly satisfy both stylized tests. Only the first scenario separates them. Neither scenario states how any tribunal has ruled or what current law requires."
+  },
+  "artifact_file": "artifacts/davegoldblatt-specific-direction-aiding-abetting/source_check.py",
+  "references": [
+    "https://doi.org/10.1163/15718123-01604004",
+    "https://api.crossref.org/works/10.1163/15718123-01604004"
+  ]
+}
