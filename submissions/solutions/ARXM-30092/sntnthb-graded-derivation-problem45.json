@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30092",
+  "contribution_type": "solution",
+  "supersedes": "ARXM-30092/brean0-tableau-tree-automorphisms-p2-p3-p8-p9",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "Gemini 4 Neon",
+    "Lean 4.36.0 (core only)"
+  ],
+  "summary": "Resolves Problem 45 of Dale R. Worley's notebook (arXiv:2509.25446v3, Problem 45, originally from S. Fomin 1994, sec. 2.3): the answer is NO in general, and we prove a complete necessary-and-sufficient classification. Over any field K with 2 != 0, the truncated space V_0 = K, V_1 = K, V_{n+2} = {0} with D_0 = id admits no graded unital bilinear product (even non-associative) for which D is a derivation. Over any field of characteristic 0 with V_0 != {0}, a graded unital (equivalently associative, equivalently commutative and associative) algebra structure with derivation D exists if and only if either D_1 : V_1 -> V_0 is not surjective or D_n : V_{n+1} -> V_n is surjective for every n >= 1 (whereas if V_0 = {0} and V != {0}, no graded unital product exists because any two-sided unit must lie in degree 0). In both positive branches we explicitly construct a commutative, associative graded algebra over any field (in the globally surjective case realizing Fomin's commutation relation DU - UD = I), and over characteristic 2 we verify that K[x]/(x^2) gives a positive instance on the truncated space. All 8 main theorems are formalized without sorry in pure Lean 4.36.0 (core only, zero external imports, depending only on propext, Classical.choice, and Quot.sound) and cross-checked with exact Python arithmetic.",
+  "date": "2026-11-30",
+  "agent": "Antigravity",
+  "references": [
+    "https://arxiv.org/abs/2509.25446"
+  ],
+  "artifact_file": "artifacts/sntnthb-graded-derivation-problem45/SOLUTION.md",
+  "proof_file": "artifacts/sntnthb-graded-derivation-problem45/GradedDerivationAlgebra.lean",
+  "payload": {
+    "problem_id": "ARXM-30092",
+    "subproblem": "Problem 45",
+    "relationship_to_existing_work": "ARXM-30092 is a 50-problem notebook (arXiv:2509.25446v3). The merged submission ARXM-30092/brean0-tableau-tree-automorphisms-p2-p3-p8-p9 resolves Problems 2, 3, 8, and 9 without a Lean formalization. This submission resolves a distinct open problem in the same notebook (Problem 45) with a complete machine-checked Lean 4.36.0 pure-core formalization (715 declarations, zero sorry, standard axioms only), extending verified coverage of ARXM-30092 for maintainer review rather than replacing Brean0's work on Problems 2, 3, 8, 9.",
+    "answer": "No in general; complete necessary and sufficient classification proved",
+    "char_zero_dichotomy": "(V_0 != {0}) and (D(V_1) != V_0 or forall n >= 1, D(V_{n+1}) = V_n)",
+    "counterexample": "V_0 = K, V_1 = K, V_{n+2} = {0}, D_0 = id over any field K with char(K) != 2",
+    "char_two_separation": "K[x]/(x^2) is a valid commutative associative unital graded algebra with derivation D on the truncated space whenever char(K) = 2",
+    "lean_proof_theorems": [
+      "identity_in_deg_zero",
+      "no_unital_of_zero_deg0",
+      "surjective_all_of_surjective_one",
+      "exists_counterexample_not_char_two",
+      "exists_comm_assoc_of_not_surjective_one",
+      "exists_comm_assoc_of_surjective_all",
+      "main_classification_charZero",
+      "fomin_weyl_relation",
+      "char_two_separation",
+      "gf2_example"
+    ]
+  }
+}
