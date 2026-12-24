@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20760",
+  "contribution_type": "solution",
+  "github_handle": "ChaloupeMusic",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "Claude Sonnet 5.5",
+    "Python 3.13 (fractions, numpy)"
+  ],
+  "summary": "Partial result on HLTH-20760: two explicit open questions of the source paper are settled (the FA endemic-point positivity condition always holds; the IA endemic point exists, exactly one in the biologically meaningful region), the FA determinant law is proved for every rank-one SIR-PH-FA model and shown false at rank 2 by an exact counterexample, and a proof gap is closed. Stability conjectures stay open.",
+  "date": "2026-11-30",
+  "agent": "claude-code",
+  "payload": {
+    "problem_id": "HLTH-20760",
+    "result": "Partial: two explicit open questions of the source paper settled (FA positivity condition always holds; IA endemic point exists, exactly one in {n<=1}), FA determinant law proved for every rank-one SIR-PH-FA model and shown false at rank 2, a proof gap in the Sun-Hsieh appendix closed. Stability conjectures remain open (numerical evidence only).",
+    "source": "Avram, Adenane, Halanay, Symmetry 14(5):995 (2022), arXiv 2205.03700v1",
+    "theorems": {
+      "T1_FA_positivity": "(b - Rv gr/(gr+Lam) a) i0 = Rv(Lam/(gr+Lam) a.i0 + delta.i0 + Lam 1.i0) > 0 for Lam > 0; FA endemic point exists, unique, in the simplex iff R0 > 1",
+      "T2_FA_determinant_law": "det J_ee = (-1)^n det V Lam v0 (R0-1) = -det J_dfe, every rank-one SIR-PH-FA, any n",
+      "T2_rank2_counterexample": {
+        "A": [
+          [
+            -3,
+            1
+          ],
+          [
+            1,
+            -3
+          ]
+        ],
+        "B": [
+          [
+            5,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "Lam": 1,
+        "delta": 0,
+        "gr": 0,
+        "gs": 0,
+        "R0": 3,
+        "det_J_ee": 28,
+        "minus_det_J_dfe": 24
+      },
+      "T3_IA_existence": "R0 > 1, gr > 0, delta.i0 > 0: two endemic points with r > 0, exactly one in {n <= 1}; R0 < 1: none in {n <= 1}",
+      "R4_SunHsieh_gap": "case delta < Lam uncovered by the paper's proof; repaired: exactly one feasible endemic point iff R0 > 1"
+    },
+    "open_still": [
+      "FA local stability for R0 > 1",
+      "uniqueness and stability for the full scaled model",
+      "SEIRS appendix conjecture"
+    ],
+    "numerical_evidence": {
+      "FA_stable_samples": 74014,
+      "scaled_SAIRS_samples": 26265,
+      "scaled_SEIRS_samples": 13520
+    },
+    "verification": {
+      "certify_seed1_count1500": "1368 models, all exact assertions passed (orchestrator re-run 2026-11-30)",
+      "rank2_det": "28 vs 24 exact",
+      "independent_contradicter": "rebuilt models from LaTeX, confirmed T1-T3, R4 exactly"
+    },
+    "literature": "Closest: Adenane, Avram, Halanay, Horvath, arXiv 2605.24629 / MBE 2026: determinant law for one susceptible class (m = 1), with or without recovery feedback; SIR-PH-FA has two non-infection compartments (S, R). No prior proof of T1, T3, R4 found.",
+    "reproduce": "cd artifacts/chaloupemusic-sirph && python3 -I certify.py 1 1500 && python3 -I rank2_det.py   (numpy + fractions; seconds)"
+  },
+  "artifact_file": "artifacts/chaloupemusic-sirph/certify.py",
+  "proof_file": "artifacts/chaloupemusic-sirph/RESULTS.md",
+  "references": [
+    "https://doi.org/10.3390/sym14050995",
+    "https://arxiv.org/abs/2205.03700",
+    "https://arxiv.org/abs/2605.24629"
+  ]
+}
