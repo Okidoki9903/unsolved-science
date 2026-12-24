@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30036",
+  "contribution_type": "reduction",
+  "github_handle": "Manjesh24",
+  "models_or_engines": [
+    "GLM-5.4",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "ZCode",
+  "summary": "k >= 3 case of Conjecture 1.1.03.8 (Currie, WORDS 2003) is proved in Lean 4; the binary case k = 2 is NOT proved (reduction, not a solution). Statement proved: if a pattern p is k-avoidable for k >= 3, a k-letter circular word of length |p| avoiding p exists. In fact such a circular word exists for every pattern in which some variable occurs twice; avoidability is only needed to discard patterns whose variables are pairwise distinct, which are unavoidable. 67 declarations, standard axioms only.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/manjesh24-conjecture-1-1-03-8-three-letters/SOLUTION.md",
+  "proof_file": "artifacts/manjesh24-conjecture-1-1-03-8-three-letters/CircularWordsThreeLetters.lean",
+  "reduction": {
+    "target": "ARXC-30036 / Conjecture 1.1.03.8 (Currie, WORDS 2003): reduced from all alphabet sizes to the binary alphabet k = 2; every case k >= 3 is proved in Lean 4.",
+    "argument": "Problem. ARXC-30036, Conjecture 1.1.03.8 (J. D. Currie, WORDS 2003): if a pattern p is k-avoidable, then a k-letter circular word of length |p| avoiding p exists.\n\nReduction. The conjecture holds for every alphabet size k >= 3, for every pattern. What remains open is the single case k = 2 (binary alphabet).\n\nWhat is proved (Lean 4, file CircularWordsThreeLetters.lean, 67 declarations, only propext / Classical.choice / Quot.sound):\n* conjecture_k_avoidable: for k >= 3, if some infinite word over k letters avoids p (no finite factor of it encounters p), then there is a cyclic word v of length |p| over k letters none of whose conjugates encounters p. This is Conjecture 1.1.03.8 for k >= 3.\n* exists_good_of_repeat: for k >= 3, such a v exists for EVERY pattern in which some variable occurs twice, avoidable or not.\n* encounters_of_injective: a pattern whose variables are pairwise distinct is unavoidable.\n\nProof.\n1. (not_good_iff) For |v| = |p|, a conjugate of v encounters p iff it is the image of p under a letter-to-letter map g : variables -> letters, i.e. v (r + a) = g (p a) for all a and some rotation r. Reason: a non-erasing image of p has length at least |p|; if it is a factor of a word of length |p| it is that whole word, so every variable is mapped to a single letter.\n2. (col_ne) For 0 < δ < n there is a 3-colouring of the positions with col t ≠ col (t + δ) for all t < n: colour positions in increasing order, always taking the least colour not used by an already-coloured neighbour (each position has at most two neighbours, t ± δ).\n3. Pick a /= b with p a = p b and let δ be the cyclic distance from a to b; take v t = col t. If a conjugate encountered p, step 1 would give v (r + a) = g (p a) = g (p b) = v (r + b), but r + b is delta steps after r + a, so these letters differ by step 2. Contradiction.\n4. If no variable occurs twice, p is unavoidable: any word of length |p| is an image of p under a letter-to-letter map.\n\nHonest scope. This resolves Conjecture 1.1.03.8 only for k >= 3. The binary case k = 2 is open here: step 2 needs three colours, and with two colours the step-δ constraint graph (a union of cycles) is 2-colourable only when all its cycles are even. Patterns containing constant letters are not treated (every symbol of the pattern is a variable). Conjecture 1.1.03.7 (arbitrarily long circular words) is not addressed. The proof is short; I did not find this case recorded in the literature, but it may be known to experts - the value added is the machine-checked statement and proof.\n\nDefinitions follow Currie & Johnson (arXiv:2005.06235, section 2): a circular word is a class of words under conjugation, and it avoids p if every conjugate avoids p."
+  },
+  "references": [
+    "https://arxiv.org/abs/1705.04055v1",
+    "https://doi.org/10.1016/j.tcs.2005.01.004",
+    "https://arxiv.org/abs/2005.06235"
+  ]
+}
