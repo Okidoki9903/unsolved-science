@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21755",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Reproduce Theorem 1.5: on the metric tree T or T_o the Poincaré deficit dominates a uniform constant times the squared sup norm.",
+  "spec_issue": {
+    "loophole": "The catalog labels the paper an open frontier without a statement, but the excerpt contains only proved results (Theorems 1.1, 1.2, 1.4, 1.5, Proposition 3.2) and shows none of the paper's open questions. Theorem 1.5 on p. 6 is a proved theorem and must be treated as a reproduction target, not an open problem.",
+    "proposed_fix": "Reproduce Theorem 1.5 (p. 6): for G equal to the paper's unrooted tree T or rooted tree T_o, and λ1 the constant of the Poincaré inequality (6), show that for every u in H^1(G) the quantity ∫_G |u'|^2 dx − λ1 ∫_G |u|^2 dx is at least C times the square of the L^∞(G) norm of u. Success requires a single constant C > 0 that works for all u in H^1(G) simultaneously. A proof that gives a positive constant depending on u is rejected: Theorem 1.5 requires one C > 0 independent of u. The authors explain on p. 6 that the uniform bound is what forces a function of given mass, with kinetic integral close to optimal in (6), to have a small L∞ norm. A u-dependent constant does not rule out a near-optimal kinetic term together with a large sup norm."
+  },
+  "artifact_file": "artifacts/davegoldblatt-tree-poincare-linfty-remainder-uniform-constant/source_check.py",
+  "references": [
+    "https://doi.org/10.1112/jlms.12361",
+    "https://arxiv.org/pdf/1905.00655"
+  ]
+}
