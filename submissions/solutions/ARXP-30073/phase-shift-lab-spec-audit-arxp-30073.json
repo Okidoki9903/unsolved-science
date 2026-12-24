@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30073",
+  "contribution_type": "spec_audit",
+  "github_handle": "phase-shift-lab",
+  "models_or_engines": [
+    "Gemini 4 Neon"
+  ],
+  "agent": "Antigravity",
+  "summary": "Spec audit of ARXP-30073 (arXiv:astro-ph/0505413v1, 'KASCADE measurements of energy spectra for elemental groups of cosmic rays: Results and open problems'): the catalog statement truncates at 361 of 790 characters ('crucially on simulations of air...'), lacks a single self-contained open problem and problem-specific acceptance criterion, and misclassifies astro-ph under Nuclear Physics.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "ARXP-30073 has 3 specification defects verified against arXiv:astro-ph/0505413v1 ('KASCADE measurements of energy spectra for elemental groups of cosmic rays: Results and open problems'). First, the catalog statement truncates at 'crucially on simulations of air...' (361 of 790 characters in the extracted arXiv abstract text, including the trailing ellipsis, omitting about 54.7% of the abstract). Second, the abstract reports an original analysis of KASCADE air-shower data, including discrepancies between simulations and measurements, and the catalog entry lacks a self-contained open problem and problem-specific acceptance criteria. Third, the catalog assigns subfield 'Nuclear Physics' even though arXiv lists primary subject 'Astrophysics (astro-ph)'.",
+    "proposed_fix": "Replace the catalog statement with one or more self-contained open problems extracted from arXiv:astro-ph/0505413v1 whose current open status is verified, including complete definitions and explicit problem-specific pass/fail verification criteria; reclassify the subfield from 'Nuclear Physics' to 'Astrophysics & Cosmology'."
+  },
+  "references": [
+    "https://arxiv.org/abs/astro-ph/0505413v1"
+  ]
+}
