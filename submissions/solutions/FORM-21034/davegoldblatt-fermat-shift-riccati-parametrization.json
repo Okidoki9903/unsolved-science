@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21034",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Non-constant meromorphic solutions of f(z)^2+f(z+c)^2=1 have the form f=2ω/(1+ω^2), with ω obeying a Riccati-type shift relation (Theorem 2.1).",
+  "spec_issue": {
+    "loophole": "The catalog gives no statement and marks the paper as open, while the paper claims to solve the Liu–Yang open problems and proves Theorem 2.1 (PDF p.4). The equations (3.1) and (3.2) behind Open problems 1–2 are not legible in the excerpt, so the usable content is the proved Theorem 2.1.",
+    "proposed_fix": "Reproduce Theorem 2.1 (PDF p.4) for equation (1.5). Let c be a non-zero complex number and f a non-constant meromorphic function on C, of any order, with f(z)^2+f(z+c)^2=1. Show that f=2ω/(1+ω^2) for a non-constant meromorphic ω satisfying either ω(z+c)=(1+ω(z))/(1−ω(z)) or ω(z+c)=(1−ω(z))/(1+ω(z)). Success is the derivation of this form from Propositions B and C, plus a check that each Riccati relation gives f(z+c)=(1−ω^2)/(1+ω^2). Taking ω(z)=z, which Proposition B allows as an arbitrary meromorphic parameter, gives f(z)=2z/(1+z^2). This fails equation (1.5) because f(z) and f(z+c) both tend to 0 as z→∞. The correct formulation rejects it since ω(z+c)=z+c satisfies neither Riccati relation."
+  },
+  "artifact_file": "artifacts/davegoldblatt-fermat-shift-riccati-parametrization/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.2502.02940",
+    "https://arxiv.org/pdf/2502.02940"
+  ]
+}

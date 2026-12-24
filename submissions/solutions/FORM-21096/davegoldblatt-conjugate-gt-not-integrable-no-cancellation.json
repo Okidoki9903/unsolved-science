@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21096",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Example 5.1: for g^T of the source's expression (5.1), the conjugate g* is asserted not G^T-integrable, since g*·g^T = |g^T|^2 is always positive and allows no cancellation in Riemann sums.",
+  "spec_issue": {
+    "loophole": "The catalog text names no problem, and the excerpt shows none of the survey's open problems; it shows cited or proved statements (Theorem 5.1, Example 5.1, Theorem 6.2). The legible, checkable item is the non-integrability claim of Example 5.1.",
+    "proposed_fix": "Verify Example 5.1 (PDF p. 9) as a reproduction task. Take g^T and G^T as in the source's expressions (5.1)–(5.2), which the excerpt does not reproduce, with integration in the Henstock (Riemann-sum) sense on R^T. Show that for f = g*, the complex conjugate of g^T, the Riemann sums of f·g^T·|I[N]| = |g^T|^2·|I[N]| diverge. Then conclude from the equivalence in Theorem 5.1 that g* is not G^T-integrable. Contrast f = 1 with f = g* in Theorem 5.1. For f = 1, G^T is integrable on R^T by [7, Theorem 168] (PDF p. 8), so g^T·|I| is integrable too. For f = g*, the product g*·g^T = |g^T|^2 is always positive, so no cancellation occurs in the Riemann sums; the source asserts they diverge, hence g* is not G^T-integrable."
+  },
+  "artifact_file": "artifacts/davegoldblatt-conjugate-gt-not-integrable-no-cancellation/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.2002.12691",
+    "https://arxiv.org/pdf/2002.12691"
+  ]
+}
