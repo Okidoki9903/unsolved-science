@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20073",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The source defines health literacy as four competencies across three domains (12 cells) but says most studies target functional literacy in clinical settings. An instrument confined to the health-care domain covers at most 4 of 12 cells, and two constructed interventions swap rank between such an instrument and a full-grid one.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The card asks for a fixed-seed benchmark that beats a public baseline but names no outcome construct. The source's health-literacy paragraph gives a multi-part definition and then reports that the evidence base concentrates on information and structured education in clinical settings aimed at functional literacy. A benchmark built on what is commonly measured would certify 'improves health literacy' from a minority of the defined construct. Separately, the definition as printed lists 'assess' and 'appraise', which overlap; the widely used wording of this definition has 'access' as the first competency (from outside the supplied text, so it needs checking against the cited reference).",
+    "proposed_fix": "Any health-literacy benchmark claim must list the competency-by-domain cells its instrument measures, and the accepted claim is restricted to those cells. A claim of improved health literacy without qualification requires either coverage of all 12 cells or an explicit statement of the uncovered ones. The rubric must define the first competency explicitly (access versus assess) before scoring."
+  },
+  "artifact_file": "artifacts/davegoldblatt-health-literacy-benchmark-must-declare-which-of-the-12-com/audit.md",
+  "references": [
+    "https://doi.org/10.3389/fpubh.2022.917685",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9271747/"
+  ]
+}
