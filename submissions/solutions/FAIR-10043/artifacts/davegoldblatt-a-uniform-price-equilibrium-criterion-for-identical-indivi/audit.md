@@ -1,0 +1,11 @@
+# A uniform-price equilibrium criterion for identical indivisible goods
+
+For incomes (10, 7, 3) and five goods, the six largest quotients are 10, 7, 5, 7/2, 10/3, and 3. At q = 19/6 the demands are (3, 2, 0), with costs (19/2, 19/3, 0). One extra good for each agent would cost 38/3, 19/2, and 19/6, respectively. For incomes (10, 1, 2/3) and two goods, the cutoff interval is (1, 5]. At q = 3 the demands are (2, 0, 0), because only two goods are available. For incomes (2, 1, 1/2) and two goods, both cutoff quotients are 1. Prices (3/2, 3/4) support an equilibrium by allocating the first good to agent 1, the second to agent 2, and none to agent 3. The pair costs 9/4, above every budget, and either singleton exceeds agent 3's budget. With incomes (1, 1, 1) and two goods, every one of the nine assignments leaves an agent empty. A good held by another agent has price at most 1 under nonnegative prices and is therefore affordable to the empty agent. The generic grid contains 20 budget triples and six good counts. The distinct prime numerators, each greater than every grid denominator and greater than six, rule out a quotient tie for all 120 cases. The verifier checks bundle affordability and optimality by enumeration.
+
+## Acceptance rule
+
+For complete allocations of m ≥ 1 indivisible goods with positive budgets, nonnegative prices, and strictly positive constant per-good value within each agent, record the uniform-price criterion. At a positive price q, agent i demands min(m, floor(b_i/q)) goods, equal to the number of that agent's quotients b_i/k, 1 ≤ k ≤ m, that are at least q. For at least two agents, let U and L be the mth and (m+1)st largest quotients, with repetitions retained. Total demand is exactly m if and only if L < q ≤ U. A tied cutoff requires b_i/b_j = k/l for two distinct agents, placing all failures of the uniform-price construction on finitely many measure-zero hyperplanes. At a tied cutoff, allow unequal item prices when deciding whether a competitive equilibrium exists.
+
+Run `python3 check.py` to reproduce the numerical example.
+
+[↑ Segal-Halevi, Erel (2020). "Competitive equilibrium for almost all incomes: Existence and fairness". Autonomous A](https://arxiv.org/abs/1705.04212)
