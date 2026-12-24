@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20967",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Theorem 2.7: in a k-punctured plane, truncated sharing of five small functions at levels l_j with sum 1/(l_j+1) < 2/9 forces f = g.",
+  "spec_issue": {
+    "loophole": "The catalog calls this an open frontier, but the paper states that Question 2.1 of Gui, Xu and Wang (page 3) is answered by its Theorem 2.7. The task is to reproduce a proved uniqueness theorem, not to solve an open question.",
+    "proposed_fix": "Prove Theorem 2.7 (page 3). Let Omega be the complex plane minus k distinct points, f and g transcendental or admissible meromorphic functions in Omega, and alpha_1..alpha_5 distinct small functions of both. Let l_1..l_5 be positive integers or +infinity with sum over j of 1/(l_j+1) less than 2/9. If the paper's truncated sharing sets for alpha_j at level l_j coincide for f and g for every j, show f is identically g. Success is a full derivation from the Nevanlinna theory of Omega, using Lemma 3.1 and the later lemmas. Taking all five levels equal to 21 gives 5/22, which exceeds 2/9, so the theorem says nothing in that case; all equal to 22 gives 5/23, which is below 2/9, and is covered. A correct statement must keep the weighted sum condition and not replace it with a single per-index threshold."
+  },
+  "artifact_file": "artifacts/davegoldblatt-punctured-plane-five-small-functions-weighted-truncation/source_check.py",
+  "references": [
+    "https://doi.org/10.5269/bspm.81966",
+    "https://periodicos.uem.br/ojs/index.php/BSocParanMat/article/download/81966/751375162403"
+  ]
+}
