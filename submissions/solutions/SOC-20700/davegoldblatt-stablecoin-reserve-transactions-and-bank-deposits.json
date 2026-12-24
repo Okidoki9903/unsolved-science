@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20700",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "In a constructed $100 example, aggregate bank deposits are preserved when the issuer keeps the proceeds at a bank or buys a Treasury bill from a nonbank. Deposits fall by $100 when the proceeds move to a hypothetical issuer balance at the Fed or pay for a Treasury bill from a bank’s own portfolio. The bank-deposit case can change funding composition even when the aggregate deposit metric records zero loss.",
+  "reduction": {
+    "target": "A stablecoin purchase can shift bank deposits or reduce their total",
+    "argument": "Start with $1,000 in aggregate bank deposits and a household using $100 of its deposit to buy stablecoins. If the issuer keeps the proceeds at a bank, the $100 deposit shifts from the household to the issuer. With illustrative outflow weights of 3% for the household deposit and 100% for the issuer deposit, the modeled gross outflow contribution rises from $3 to $100, an increase of $97. If the issuer buys a Treasury bill from a nonbank, the seller receives the $100 bank deposit. If the issuer can hold the proceeds directly at the Fed and does so, aggregate bank deposits and bank reserves each fall by $100. If the issuer instead buys a Treasury bill from a bank’s own portfolio, aggregate bank deposits and bank securities each fall by $100, and the aggregate bank reserve change is zero. An aggregate deposit-loss criterion flags the Fed-balance and bank-portfolio cases, each of which ends with $900 in deposits. It records zero loss in the two other cases, including the one with the modeled increase in gross outflows."
+  },
+  "artifact_file": "artifacts/davegoldblatt-stablecoin-reserve-transactions-and-bank-deposits/README.md",
+  "references": [
+    "https://doi.org/10.1111/fire.70088"
+  ],
+  "payload": {
+    "scope": "The examples isolate the immediate transactions and assume no offsetting flows. Actual issuer eligibility, reserve choices, regulatory outflow classifications, effects on required HQLA, and welfare consequences require separate evidence."
+  }
+}

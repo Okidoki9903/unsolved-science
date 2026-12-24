@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20166",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "If the reported patent total counts individual grants, grouping those grants into families can reverse the comparison with scientific articles. The family count exceeds the article count only when the grants-per-article ratio exceeds the mean number of counted grants per represented family.",
+  "reduction": {
+    "target": "When grouping patent grants into families reverses the comparison with articles",
+    "argument": "For the same comparison window, let A be the article count and G the count of individual patent grants. Assign each counted grant to one family under a specified family definition. If k is the mean number of counted grants per represented family, the family count is F = G/k, so F > A exactly when G/A > k. In a constructed example with 100 articles and 120 counted grants, two grants per family give 60 families. The grants exceed the articles, but the families fall short, reversing the decision on whether the reported ordering survives family grouping."
+  },
+  "artifact_file": "artifacts/davegoldblatt-patents-vs-articles-family-denominator/README.md",
+  "references": [
+    "https://doi.org/10.1111/ijag.12087"
+  ],
+  "payload": {
+    "scope": "This is a sensitivity test for the counting unit. To apply it, first verify the unit used in the paper. If the comparison uses individual grants, group the same grants under a stated family definition and compare the resulting count with the same article count. The abstract provides no basis for estimating the actual ratio or family size."
+  }
+}

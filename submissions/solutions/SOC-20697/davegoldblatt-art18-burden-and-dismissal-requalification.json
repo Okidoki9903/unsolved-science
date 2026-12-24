@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20697",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Proposes coding post-2012 Italian individual-dismissal rulings by who bore the burden of proof and whether the type of dismissal changed during the proceedings.",
+  "spec_issue": {
+    "loophole": "The author (2014) examines individual-dismissal litigation after Law no. 92/2012 reformed Article 18 of the Italian Statute of Workers. The abstract says the article highlights the changes the legislature made to the judge's prerogatives in establishing that a termination was unlawful. The author reflects in particular on how the burden of proof is divided, on the judge's power to assess the types ('tipi') of individual dismissal, and on a change in the type of termination during the challenge proceedings. The open question here is this record's framing of those topics, not a statement taken from the article: when the type changes during proceedings, does the division of proof between employer and worker change with it?",
+    "proposed_fix": "Take a sample of individual-dismissal judgments decided under the reformed Article 18. For each case, code (a) the type of dismissal the employer asserted, (b) the type the judge found, (c) which party bore the proof of each contested fact, (d) whether the type changed during the proceedings and at whose initiative, and (e) whether the dismissal was held unlawful. Compare the division of proof and the unlawfulness finding between cases where the type was kept and cases where it changed. This is descriptive. It can show whether a change of type co-occurs with a different division of proof. It cannot show why judges change the type. Constructed pair, not data. Two challenged dismissals rest on the same facts stated in the termination letter. In case A the judge assesses the dismissal as the type the employer asserted. In case B the type changes during the challenge proceedings. If the facts the employer must prove differ between A and B, the type label is allocating proof and not merely naming the dismissal. The abstract lists burden of proof, judicial assessment of types and change of type during proceedings as the author's topics. It does not report the author's view on such a pair."
+  },
+  "artifact_file": "artifacts/davegoldblatt-art18-burden-and-dismissal-requalification/source_check.py",
+  "references": [
+    "https://doi.org/10.1441/77296",
+    "https://cris.unibo.it/handle/11585/337919"
+  ]
+}

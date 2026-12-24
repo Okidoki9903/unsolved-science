@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20131",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Messori (2007) sets out where a silent private employee's future severance accrual goes under Legislative Decree 252/2005, and contrasts competing take-up forecasts.",
+  "spec_issue": {
+    "loophole": "The catalog label names no estimand. In Messori's Italian text the testable object is the default destination of future TFR (trattamento di fine rapporto, the employee severance accrual) when a private employee makes no choice within the six months provided. A second object is the participation gain. From international experience with tacit enrolment, Messori reckons a further 55–60% of private employees could join in the years after D.Lgs. 252/05 takes effect. The Labour Ministry forecasts 40% participation for 2007, a 27-point increase. Messori argues the decree's partial and distortive design makes even that smaller increase hard to achieve.",
+    "proposed_fix": "Classify private employees by explicit choice versus silence after the six months. For silent employees, also classify by whether a specific company agreement directs TFR to another (open) fund with collective adhesion, and by whether several collective funds qualify. Record where future TFR flows go. Explicit choosers send it to the reference closed contractual fund (FPc), an open fund (FPa) or an individual pension plan (Pip). Silent employees' TFR goes to the FPc defined by collective contracts (including territorial ones), or to the open fund named by company agreement. Where several funds qualify and no different company agreement applies, it goes to the collective fund with the most members in the worker's firm. Under rule (iv), when no fund satisfies the collective-agreement criteria, future TFR goes to FondInpsC, the funded residual scheme identified in note 19. Then compare observed private-employee participation with the roughly 13% baseline, keeping the horizons apart. The Ministry's 27-point increase is a forecast for 2007. The 55–60 point figure refers to the years after entry into force. Treat Messori's own claim, that the decree makes even 27 points hard to reach, as a third benchmark. Take two silent employees who differ only in one respect: one firm has a company agreement directing TFR to an open fund with collective adhesion. That worker's flows go to the open fund, and the other worker's flows go to the contractual closed fund. A worker who was already transferring all TFR to a fund at the end of 2006 needs to make no choice (Messori's note 18), so that worker falls outside the tacit-choice comparison."
+  },
+  "artifact_file": "artifacts/davegoldblatt-tacit-tfr-default-route/source_check.py",
+  "references": [
+    "https://openalex.org/W52150374",
+    "https://www.nuoviquadernieuropei.com/wp-content/uploads/2022/02/Quaderno-N7-Febbraio-2007.pdf"
+  ]
+}
