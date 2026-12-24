@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21555",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Zhang's Question 3: does approximate amenability of a Banach algebra imply pseudo-amenability? Known when a central approximate identity exists.",
+  "spec_issue": {
+    "loophole": "The catalog entry gives no statement, and the survey mixes solved and unsolved items. Question 3 (Section 2, PDF page 6) is a specific open implication with a stated partial result and a stated route to a counterexample.",
+    "proposed_fix": "Let A be an approximately amenable Banach algebra; decide whether A must be pseudo-amenable (Question 3, p. 6). By Theorem 2.6(1) the hypothesis is equivalent to A♯ (the paper's notation) being pseudo-amenable, so the question is whether pseudo-amenability passes from A♯ down to A. Success is a proof for all Banach algebras or one explicit counterexample. By the paper's remark, an approximately amenable Banach algebra with no two-sided approximate identity would be a counterexample, which ties this to Question 4. An abelian algebra cannot be a counterexample, because the implication is proved whenever A has a central approximate identity. The algebra ℓ1 does not bear on the question either: it is boundedly pseudo-amenable but not approximately amenable, which only shows the converse implication fails."
+  },
+  "artifact_file": "artifacts/davegoldblatt-approx-amenable-implies-pseudo-amenable/source_check.py",
+  "references": [
+    "https://doi.org/10.4064/bc91-0-26",
+    "https://arxiv.org/pdf/1207.4511"
+  ]
+}
