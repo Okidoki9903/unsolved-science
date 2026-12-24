@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "smazhara",
+  "models_or_engines": [
+    "Claude (Anthropic) via Claude Code",
+    "C++/C exhaustive voltage DFS with exact meet-in-the-middle weight<=6 test",
+    "pure-Python GF(2) checkers (independent of the search code)",
+    "pynauty (Tanner-graph automorphisms and isomorphism)",
+    "verifiers/phys-0001-qldpc/verify.py"
+  ],
+  "agent": "claude-code",
+  "approach": "Shrink the repo's exact weight-6 [[132,24,7]] code (artifact sanjog-p-phys-0001-132-24-7.json, rate 2/11) to n <= 72 while keeping its structure. The code has a free Z11 symmetry; its quotient protograph has 12 qubit orbits and 5+5 check orbits, every check meeting 6 distinct orbits (single-monomial entries; base code [[12,4,2]]). Replace Z11 by every group G of order <= 6 (C2, C3, C4, C2xC2, C5, C6, S3; n = 12|G| <= 72), enumerate all commuting voltage assignments with a spanning tree gauge-fixed, and test each lifted code exactly for logical operators of weight <= 6 in both sectors. For |G| = 6 there are 30+30 checks on 72 qubits, so k >= 12 by counting and only d >= 7 is needed to beat [[72,12,6]].",
+  "reason": "No regular lift by a group of order <= 6 has d >= 7; maximum d is 2 (C2), 4 (C3, C4, C2xC2, S3), 5 (C5), 6 (C6). Mechanism: the protograph has 6 pairs of 'twin' qubit orbits of degree 2 (same two check orbits in one sector) and 4 of degree 3. If the voltage ratios of a twin pair coincide, the lift has a weight-2 logical operator (it is in the kernel, and its push-forward e_a+e_b is not a stabiliser of the base code; checked for all 10 pairs). Over Z2 the commutation equations of Z row 1, whose support is the union of the three X-twin pairs, sum to t(0,1)+t(7,8)+t(10,11) = 0, so one of these pairs always coincides: all 65,536 Z2 lifts have d = 2 (proof, plus three programs). Cover lemma (paper proof): for a free action of a group N of odd order m, the pull-back of a nontrivial logical of the quotient code is a nontrivial logical of weight m times larger, because push-forward after pull-back is multiplication by m = 1 mod 2 and push-forward maps stabilisers to stabilisers. A regular C6 or S3 lift is a 3-fold cover of a Z2 lift, hence d <= 3*2 = 6. Exhaustive counts of gauge-fixed commuting assignments (re-run 2026-12-24): C3 902,953, max d 4 (1,630 codes); C4 11,392,832, max d 4 (85,850); C2xC2 18,389,632, max d 4 (167,040); C5 36,080,773, max d 5 (exactly 300, all [[60,12,5]]); C6 without coincident degree-2 twins 5,087,680, max d 6 (exactly 12, all [[72,14,6]]; 718 with d 5); S3 without coincident degree-2 twins 5,419,184, max d 4; C6 and S3 assignments with a coincident twin have d <= 2 by the lemma. The 12 codes are 6 inequivalent codes, each found twice; the locked verifier and an independent checker give exact [[72,14,6]], ranks 29+29, with weight-6 logicals in both sectors (62..86 Z-type and 184..214 X-type words). Adding weight-<=6 stabilisers to reach k >= 12, d >= 7 is impossible for all 12 (0 closed pairs with dim A_X + dim A_Z <= 2). Limits: one protograph only. Counts are not reduced by automorphisms of G or of the protograph. C3, C4, C5 totals and maxima agree between two programs; the C2xC2, C6 and S3 enumerations come from one program. Non-regular degree-6 permutation-voltage covers (PSL(2,5), PGL(2,5), C2 wr S3) were only sampled in an earlier run that was not repeated: 257,240 leaves, all d <= 4; that is sampling, not an exclusion. Lifts with |G| >= 7 (n >= 84) and other protographs are not covered. The [[72,14,6]] codes are an observation, not a record or a novelty claim: they do not beat [[72,12,6]] on distance, and a weight-6 CSS code listed as [[70,14,6]] (same k and d, fewer qubits) is already public (Unitary Foundation qLDPC Challenge, codes/70-14-6.json, 2026-12-19).",
+  "category": "failed_attempt",
+  "summary": "Regular lifts of the protograph of the repo's weight-6 [[132,24,7]] code (12 qubit orbits, 5+5 check orbits) by any group of order <= 6 never reach d = 7 at n <= 72: twin qubit orbits force d = 2 for every Z2 lift, an odd-cover lemma then caps C6 and S3 lifts at d <= 6, and exhaustive enumeration gives max d = 4, 4, 4, 5, 6, 4 for C3, C4, C2xC2, C5, C6, S3. By-product (observation, not a record): six inequivalent weight-6 CSS [[72,14,6]] codes, exact per the locked verifier, which cannot be gauge-fixed to k >= 12, d >= 7.",
+  "date": "2026-12-24",
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/PHYS-0001/sanjog-p-phys-0001-record-metric-and-certification.json",
+    "https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/PHYS-0001/artifacts/sanjog-p-phys-0001-132-24-7.json",
+    "https://arxiv.org/abs/2308.07915",
+    "https://github.com/unitaryfoundation/qldpc-challenge",
+    "https://arxiv.org/abs/2607.14091"
+  ]
+}
