@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30009",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "claude-code (claude-opus-5-5)"
+  ],
+  "summary": "Partial result on the minimal number of delays that eliminates a motif-avoidant attractor: an exhaustive census of all 16,777,216 three-variable asynchronous Boolean networks finds 817,092 with an MAA, and every one is cleared by linear extension of at most 2 edges (813,108 need 1, 3,984 need 2, none need 3). So floor(N^2/4) = 2 from the star family is the exact worst case at N = 3, below the algorithmic upper bound of 3. Up to symmetry there are 17,363 classes, and 79 single-MAA classes need 2 delays, not only the star. It also tests the Appendix A.3 hypothesis that unreachability only blocks elimination when m = 1. At N = 3 it never does for m = 2 (2,744 networks), but it does for m = 0 (d = 2), where in 3,384 networks it is why one delay is not enough. At N = 4 the hypothesis fails for m = 2 too: 499 such networks in a 4,000,000-network sample, including one (checked by an independent brute-force script) where d = 4, m = 2, all 16 single delays fail and one of them is blocked by unreachability. A self-edge delay on a node that is constant on the MAA has unreachable memory states, so the remark that self-edge memory states are always reachable needs the node to oscillate.",
+  "date": "2026-11-30",
+  "agent": "claude-code (claude-opus-5-5)",
+  "proof_file": "artifacts/rpinho-maa-delays-n3-census/repro.json"
+}
