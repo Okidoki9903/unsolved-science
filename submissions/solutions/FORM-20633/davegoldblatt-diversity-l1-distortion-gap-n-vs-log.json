@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20633",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Worst-case distortion for embedding n-point diversities into l1 diversities: close the gap between the proved bound n and the unexcluded O(log n).",
+  "spec_issue": {
+    "loophole": "The catalog entry does not separate what the note proves from what it asks. Theorem 1 (p. 2) already gives distortion at most n for every n-point diversity, and Theorems 2 and 3 give O(log n) and O(k log n) for Steiner and hypergraph Steiner diversities, so the open part is the general bound f(n) between these.",
+    "proposed_fix": "Following the Problem on p. 1: for a diversity (X, δ) with |X| = n, and the l1 diversity on R^k given by δ̂(A) = Σ_i max over a, b in A of |a_i − b_i|, find f(n) such that every such (X, δ) admits a map into an l1 diversity with distortion at most f(n). Success is a bound asymptotically smaller than n valid for all n-point diversities, improving Theorem 1 (p. 2), or a family of diversities whose required distortion rules out O(log n). Reproducing Theorem 2 for Steiner diversities does not count. Take δ(A) = 1 for all |A| ≥ 2 on n points. Proposition 1 (p. 7) shows any random phylogenetic diversity dominating it has expected stretch at least ⌊n/2⌋, so the random-tree method behind Theorem 2 cannot give a sublinear bound in general. This obstructs one proof technique; it is not a lower bound on l1 distortion."
+  },
+  "artifact_file": "artifacts/davegoldblatt-diversity-l1-distortion-gap-n-vs-log/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.1712.01960",
+    "https://arxiv.org/pdf/1712.01960"
+  ]
+}

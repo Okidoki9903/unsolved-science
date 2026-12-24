@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20446",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "With g ≡ 0, F = f(z1) + h(z2) solves ∂²F/∂z1∂z2 = 0 yet can have unbounded L-index in directions (1,0) and (0,1) for every L, so Problem 2 needs initial conditions.",
+  "spec_issue": {
+    "loophole": "The catalog gives no statement. Page 2 shows that Problem 2 ([10, Problem 2]) is not well posed as written: without initial conditions the solution set contains functions of unbounded L-index, so the problem needs amending rather than listing as a plain open question.",
+    "proposed_fix": "Amend Problem 2 (page 2). Given an entire g of bounded L-index in directions b1 and b2, specify side conditions on solutions (the source says initial conditions are needed) together with a positive continuous L* and a direction b*, such that every entire solution of ∂²F/∂b1∂b2 = g meeting those conditions has bounded L*-index in direction b*. Success is a theorem with explicit conditions, L* and b*, whose hypotheses exclude the page-2 example. Test case: b1 = (1,0), b2 = (0,1), g ≡ 0 and F(z1,z2) = f(z1) + h(z2), where f(0) = h(0) = 0 and both have zeros of unbounded multiplicity. The source states F has unbounded L-index in directions (1,0) and (0,1) for every positive continuous L, so any claim covering all entire solutions with b* among these directions is false; the excerpt says nothing about other directions."
+  },
+  "artifact_file": "artifacts/davegoldblatt-bounded-l-index-mixed-derivative-needs-initial-data/source_check.py",
+  "references": [
+    "https://doi.org/10.15330/ms.49.1.109-112"
+  ]
+}
