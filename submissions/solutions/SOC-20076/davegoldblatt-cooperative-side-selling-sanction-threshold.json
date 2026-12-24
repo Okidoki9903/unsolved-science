@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20076",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Asks when an agreed sanction, modelled per diverted unit, makes selling outside a marketing cooperative unprofitable for a member once the market price has risen after the cooperative's agreements.",
+  "spec_issue": {
+    "loophole": "Bertini, Gambarelli, Stach and Zola (2017) describe manufacturers who pool together in cooperatives to improve the marketing of their products, for example by negotiating better prices with large buyers and sharing the risk of production losses among members. Sometimes the market price of the products may increase after such agreements are made. Some manufacturers then have an incentive to sell part of their production directly, without going through the cooperative, and the cooperative may retaliate with previously agreed sanctions. The authors say it is important to understand the best strategies for the cooperative (in terms of regulations to be approved) and for its individual members. They report that a model by Bertini et al. [5] describes this situation and leads to a Nash equilibrium that provides an attractive solution, and that this opens the way to more complex models such as oligopoly. The survey does not state the condition comparing one member's net return from a diverted unit with that unit's return through the cooperative.",
+    "proposed_fix": "Define the member's decision per diverted unit as (post-agreement market price minus the agreed sanction) compared with (the cooperative's pooled price plus the value of risk-sharing). Test whether the equilibrium share each member diverts falls to zero exactly when the sanction exceeds the price premium net of the risk-sharing value. Then test how that threshold shifts when the volume members divert lowers the price the cooperative can negotiate with large buyers. Illustrative: the cooperative pays 10 per unit, the open-market price after the agreement is 12, and risk-sharing value is set to zero. With a sanction of 3 per diverted unit, a diverted unit nets 9, so the member stays in. With a sanction of 1 it nets 11, so diverting pays. The source says only that the price may rise after such agreements are made. It does not say the agreement causes the rise, and the price-feedback step in the fix is a construction."
+  },
+  "artifact_file": "artifacts/davegoldblatt-cooperative-side-selling-sanction-threshold/source_check.py",
+  "references": [
+    "https://openalex.org/W2769957722",
+    "https://aisberg.unibg.it/bitstream/10446/110363/1/Bertini%2c%20Gambarelli%2c%20Stach%2c%20Zola%20%282017%29.pdf"
+  ]
+}
