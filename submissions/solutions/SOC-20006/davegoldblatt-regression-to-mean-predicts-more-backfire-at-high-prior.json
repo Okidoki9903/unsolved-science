@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20006",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "With a constant true gain, Gaussian measurement error and reliability 0.7, an apparent decrease can occur systematically above one SD on the prior measure. The example specifies which direction regression to the mean predicts.",
+  "reduction": {
+    "target": "When regression to the mean predicts apparent backfire among high prior scorers",
+    "argument": "Assume independent Gaussian true score T and mean-zero measurement errors e1,e2, with Var(pre)=1. Write pre=T+e1 and post=T+d+e2. If reliability is r=Var(T), conditional mean change at pre=x is d−(1−r)(x−μ). With constant true gain d=0.3 and r=0.7, mean observed change is −0.15 at x=μ+1.5 and +0.75 at x=μ−1.5. In this model conditional variance is constant, so the probability of a decrease rises, rather than falls, with the prior score. Score direction must first be aligned so an increase means improvement. This is a calibration against the reported backfire pattern, not an estimate from the participant data."
+  },
+  "artifact_file": "artifacts/davegoldblatt-regression-to-mean-predicts-more-backfire-at-high-prior/README.md",
+  "references": [
+    "https://doi.org/10.1080/0163853x.2021.1938878",
+    "https://repository.essex.ac.uk/30896/1/Emotions%20in%20Reading%20and%20Learning%20from%20Texts%20Progress%20and%20Open%20Problems.pdf"
+  ],
+  "payload": {
+    "scope": "The Gaussian illustration assumes constant reliability and no interaction with initial score. The study would need reliabilities, joint measurements and participant data to test this mechanism."
+  }
+}
