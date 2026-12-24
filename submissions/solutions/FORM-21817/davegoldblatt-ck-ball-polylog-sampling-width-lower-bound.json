@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21817",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Theorem 3: for Gaussian input measure, the sampling n-width of the C^k unit ball of operators in L^2 is at least c(1+log n)^(-k(theta+3)).",
+  "spec_issue": {
+    "loophole": "The catalog entry presents the whole survey as an open frontier. Its sharpest statement in the excerpt, Theorem 3 on page 8, is a proved hardness result (from [23, Thm. 2.12]), not an open problem.",
+    "proposed_fix": "Reproduce Theorem 3 (p. 8). Let rho be a Gaussian measure on U whose covariance eigenvalues satisfy inf_j j^(2 theta) lambda_j > 0 for some theta > 1/2, fix k in N, and let V be a Hilbert function space containing constant functions. Show there is c = c(k, theta) > 0 such that, for all n, the nonlinear sampling n-width in L^2_rho(U;V) of the set of C^k operators with C^k norm at most 1 is at least c(1+log n)^(-k(theta+3)). Success includes the paper's reduction: a C^k functional is identified with an operator taking constant-function values, so the functional lower bound transfers to operators. Under Theorem 3's hypotheses (Gaussian input measure with inf_j j^(2 theta) lambda_j(Cov(rho)) > 0 for some theta > 1/2, and V a Hilbert function space containing constant functions), any claimed method with worst-case L^2_rho(U;V) error at most C n^(-alpha), alpha > 0, uniformly over the whole C^k unit ball contradicts the bound and must be rejected, however large k is ('no method can exhibit algebraic sample complexity uniformly over K', p. 8). Algebraic ERM upper bounds for holomorphic operators (Theorem 1, Section 2) are not a countercase. They assume a holomorphic extension of the operator and an input measure supported in E_inf^{-1}(H_{r,R}), not the C^k unit ball under a Gaussian measure."
+  },
+  "artifact_file": "artifacts/davegoldblatt-ck-ball-polylog-sampling-width-lower-bound/source_check.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.2603.00819",
+    "https://arxiv.org/pdf/2603.00819"
+  ]
+}
